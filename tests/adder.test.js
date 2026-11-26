@@ -14,6 +14,10 @@ test('four cascaded adders agree with integer addition for all 256 inputs',()=>{
     const actual=addFour(correct,bits(a),bits(b));
     assert.equal(actual.values.unsigned,(a+b)%16);assert.equal(actual.carry,Math.floor((a+b)/16));
     const signedA=a<8?a:a-16,signedB=b<8?b:b-16;
+    const signedSum=signedA+signedB;
+    const signedBits=signedSum-Math.floor(signedSum/16)*16;
+    assert.equal(actual.values.unsigned,signedBits);
+    assert.equal(actual.values.signed,signedBits<8?signedBits:signedBits-16);
     assert.equal(actual.signedOverflow,signedA+signedB < -8 || signedA+signedB > 7);
     assert.equal(actual.steps.length,4);
   }
