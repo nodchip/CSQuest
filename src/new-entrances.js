@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {mirrorCompareCards,mirrorPairCards,mirrorSplitCards,mirrorStartCards} from './archive-mirror-rules.js';
 import {bridgeCompareCards,bridgeEntryCards,bridgeLoopCards,bridgeShortcutCards} from './archive-state-elimination.js';
 import {nestBoundCards,nestGrammarCards,nestRuleCards,nestTraceCards} from './archive-nested-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
@@ -444,6 +445,16 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-mirror-rules':{region:'archive',title:'鏡合わせの門から文法を作る',goal:'札を積む動きと取り出す動きを組にして、門が通す並びを文法で表す',person:'aoi',
+  endingAlt:'アオイと旅人が、両側に赤と青の花印を鏡合わせに並べた巻物を広げる',
+  intro:'門は P で a に札 X、b に札 Y を積みます。区切り # を読むと R へ移り、今度は a で X、b で Y を山札の一番上から取ります。最後に R で山札が空なら通れます。',
+  lesson:'プッシュダウンオートマトンから文脈自由文法を作れます。二つの状態を組にした変数に、山札を元に戻してその間を移るときの印を記録します。同じ札を積む動きと取り出す動きを外側で組にし、途中の状態がそろう経路は順につなぎます。',
+  scenarios:[
+   {...scenario('文法の変数 P/R は、P から R まで移り、もとからある札に触れず、山札を元に戻す道の印を表します。門全体の始まりと終わりを表す変数はどれですか。',mirrorStartCards,[0],'門は P から始まり、最後の印を読み終えたときに R にいる必要があります。'),operationTrial:'mirror-select-start'},
+   {...scenario('門は # で札 Z を積んで M に進み、M からは Z を取るだけで R に進みます。M/M は ε に置き換えられます。P/R の規則のうち、この区切りと、左右で対応する a・b を表すものを３つ選びましょう。',mirrorPairCards,[0,1,2],'外側で積んだ札は、最後に同じ種類の札として取り出します。'),operationTrial:'mirror-pair-moves'},
+   {...scenario('R では c を読んで C を積み、すぐに C を取って R に戻ることもできます。この道は R/R です。# のあとに c を置けるよう、P/R と R/R をどの順につなぎますか。',mirrorSplitCards,[0],'左の変数で終わる状態を、右の変数で始まる状態と同じにします。'),operationTrial:'mirror-join-paths'},
+   {...scenario('門の動きを文法で表す規則を、三つにまとめましょう。空の列を表す ε も考えてください。',mirrorCompareCards,[0,1,2],'山札を同じ深さに戻すには、同じ札を積んで取り出すか、そのような道を順につなぎます。'),operationTrial:'mirror-compare-grammar'},
   ]},
  'archive-state-elimination':{region:'archive',title:'門の表を一枚の規則にまとめる',goal:'通れる印の並びを保ったまま、門の表を正規表現に変える',person:'aoi',
   endingAlt:'アオイと旅人が、古い地図を巻き取り、吊り橋の模型に一枚の札を置く',

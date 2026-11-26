@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runMirrorCompare,runMirrorPairs,runMirrorSplit,runMirrorStart} from './archive-mirror-rules.js';
 import {runBridgeCompare,runBridgeEntry,runBridgeLoop,runBridgeShortcut} from './archive-state-elimination.js';
 import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-nested-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
@@ -4845,6 +4846,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'mirror-select-start':{button:'archive-mirror-rules-trial',label:'門の始まりと終わりを試す',success:'文法の開始変数を決めました',run:runMirrorStart},
+ 'mirror-pair-moves':{button:'archive-mirror-rules-trial',label:'組み合わせた規則で試す',success:'札を積む動きと取る動きを組にしました',run:runMirrorPairs},
+ 'mirror-join-paths':{button:'archive-mirror-rules-trial',label:'つないだ規則で試す',success:'同じ状態を境目に道をつなぎました',run:runMirrorSplit},
+ 'mirror-compare-grammar':{button:'archive-mirror-rules-trial',label:'門と文法を比べる',success:'門と文法が通す並びを比べました',run:runMirrorCompare},
  'bridge-add-ends':{button:'archive-state-elimination-trial',label:'入口と出口の道を試す',success:'入口と出口を分けられました',run:runBridgeEntry},
  'bridge-eliminate-b':{button:'archive-state-elimination-trial',label:'A に戻る道を試す',success:'B を経由する道をまとめました',run:runBridgeShortcut},
  'bridge-eliminate-a':{button:'archive-state-elimination-trial',label:'入口から出口まで試す',success:'門の表を一枚の式にできました',run:runBridgeLoop},

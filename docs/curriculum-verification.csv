@@ -207,3 +207,4 @@ AL-Models:outcome:cs-core:3,archive-regex-work,docs/archive-regex-work-audit.md,
 AL-Models:topic:cs-core:1.a,archive-gate-states,docs/archive-gate-states-audit.md,tests/archive-gate-states.test.js,docs/archive-gate-states-audit.md
 AL-Models:topic:cs-core:1.b,archive-nested-work,docs/archive-nested-work-audit.md,tests/archive-nested-work.test.js,docs/archive-nested-work-audit.md
 AL-Models:topic:cs-core:2.b,archive-nested-work,docs/archive-nested-work-audit.md,tests/archive-nested-work.test.js,docs/archive-nested-work-audit.md
+AL-Models:outcome:ka-core:15,archive-regex-work;archive-gate-states;archive-state-elimination;archive-nested-work;archive-mirror-rules,docs/archive-mirror-rules-audit.md,tests/archive-mirror-rules.test.js,docs/archive-mirror-rules-audit.md
