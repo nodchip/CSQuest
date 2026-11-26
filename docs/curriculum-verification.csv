@@ -229,3 +229,16 @@ AL-Models:outcome:cs-core:8,archive-reductions,docs/archive-reductions-audit.md,
 AL-Models:outcome:ka-core:14,archive-reductions,docs/archive-reductions-audit.md,tests/archive-reductions.test.js,docs/archive-reductions-audit.md
 AL-Models:outcome:ka-core:16,archive-reductions,docs/archive-reductions-audit.md,tests/archive-reductions.test.js,docs/archive-reductions-audit.md
 AL-Models:outcome:ka-core:17,archive-reductions,docs/archive-reductions-audit.md,tests/archive-reductions.test.js,docs/archive-reductions-audit.md
+AI-ML:topic:cs-core:1.a.i,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:3.a,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:5.a.i,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:5.e,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:7.a,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:7.c,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:7.d,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:non-core:20.d,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:non-core:20.f.ii,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:outcome:unspecified:3,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:outcome:unspecified:4,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:outcome:unspecified:9,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:outcome:unspecified:13,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md

@@ -1,3 +1,4 @@
+import {flowerFeatureCards,flowerLeakCards,flowerMetricCards,flowerModelCards,flowerNeighborCards,flowerSplitCards} from './observatory-iris-fieldwork.js';
 import {linkArrival,linkChoices} from './link-choice.js';
 import {transportRecovery} from './transport-needs.js';
 import {deviceTransmission} from './network-devices.js';
@@ -452,6 +453,18 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'observatory-iris-fieldwork':{region:'observatory',title:'花弁の測定値から種類を見分ける',goal:'実測の記録で分類を学び、選んだ方法を取り置いた記録で試す',person:'sena',
+  endingAlt:'セナと旅人が、観測所でアヤメの花弁を測り、テスト用の標本を別の箱に収める',
+  intro:'観測所に、二種類のアヤメの花弁を測った記録が届いたよ。長さと幅を手がかりに種類を予測しよう。最後に試す記録は最初に分けておくね。',
+  lesson:'教師あり分類では、入力となる特徴と、手本の正解ラベルから予測方法を作ります。訓練用で分類や前処理を決め、検証用で方法を選び、選んだ方法だけをテスト用で評価します。正解率とともに、間違いの種類も確認できます。',
+  scenarios:[
+   {...scenario('訓練の手本には、花弁の長さ、幅、種類が記録されています。新しい花の種類をまだ知らないとき、入力する測定値と出力する予測について、正しい説明を３つ選びましょう。',flowerFeatureCards,[0,1,2],'予測する種類は、まだ分かっていないので、新しい花の入力には使えません。'),operationTrial:'iris-fieldwork-features'},
+   {...sequence('実測100件を、訓練・検証・テスト用の三つに分けます。モデルを作り始めてから評価を終えるまでの作業を順に３枚選びましょう。',flowerSplitCards,[0,1,2],'テスト用には、選ぶ作業が終わるまで手を付けません。'),operationTrial:'iris-fieldwork-split'},
+   {...scenario('花弁の長さだけか幅だけで境界を作る方法と、測定値が一番近い手本を探す方法を試します。検証の結果を見て、正解が最も多い方法を選びましょう。',flowerModelCards,[3],'正解数を同じ20件で比べましょう。'),operationTrial:'iris-fieldwork-model'},
+   {...scenario('次は長さと幅を標準化したまま、何件の近い手本を見るかを変えます。検証の結果を見て、正解が最も多い件数を選びましょう。',flowerNeighborCards,[0],'多くの手本を見ると、遠くにある例も多数決に入ります。近い件数は検証の結果から選びましょう。'),operationTrial:'iris-fieldwork-neighbors'},
+   {...scenario('選んだ方法を固定し、ここでテスト用の記録を開きます。ヴァージニカを陽性として、数え方の説明を３つ選びましょう。',flowerMetricCards,[0,1,2],'適合率は陽性と予測した花、再現率は正解が陽性の花を分母にします。'),operationTrial:'iris-fieldwork-metrics'},
+   {...scenario('もし測定値を変換するときにテスト用の記録も混ぜると、何が起きるでしょうか。最終成績の出し方と結果の読み取りについて、正しい説明を３つ選びましょう。',flowerLeakCards,[0,1,3],'正解の種類を見なくても、平均やばらつきを求めるときにテストの測定値が入ると、変換基準が影響を受けます。'),operationTrial:'iris-fieldwork-leak'},
   ]},
  'archive-reductions':{region:'archive',title:'受け取る巻物のない門を比べる',goal:'停止するかを問うかわりに、新しい門が受け取る巻物を調べる',person:'aoi',
   endingAlt:'アオイと旅人が、空の巻物箱と、一枚だけ巻物を受け取る箱を比べる',

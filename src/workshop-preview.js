@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runFlowerFeatures,runFlowerLeak,runFlowerMetrics,runFlowerModel,runFlowerNeighbors,runFlowerSplit} from './observatory-iris-fieldwork.js';
 import {runReductionBuild,runReductionDirection,runReductionEquivalence,runReductionProblems,runReductionRice} from './archive-reductions.js';
 import {runHaltBrief,runHaltBuild,runHaltCode,runHaltDiagonal,runHaltEvidence} from './archive-halting-review.js';
 import {runPumpContext,runPumpContrast,runPumpConverse,runPumpOrder,runPumpRegular} from './archive-pumping.js';
@@ -4853,6 +4854,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'iris-fieldwork-features':{button:'observatory-iris-fieldwork-trial',label:'花の手本を確かめる',success:'測定値と予測する種類を決めました',run:runFlowerFeatures},
+ 'iris-fieldwork-split':{button:'observatory-iris-fieldwork-trial',label:'記録を分けた順を確かめる',success:'訓練・検証・テストの記録を分けられました',run:runFlowerSplit},
+ 'iris-fieldwork-model':{button:'observatory-iris-fieldwork-trial',label:'検証用の記録で試す',success:'検証で当たった方法を選べました',run:runFlowerModel},
+ 'iris-fieldwork-neighbors':{button:'observatory-iris-fieldwork-trial',label:'近い手本の件数を比べる',success:'検証から見る件数を選びました',run:runFlowerNeighbors},
+ 'iris-fieldwork-metrics':{button:'observatory-iris-fieldwork-trial',label:'取り置いた記録で評価する',success:'取り置いた記録で誤りを集計しました',run:runFlowerMetrics},
+ 'iris-fieldwork-leak':{button:'observatory-iris-fieldwork-trial',label:'変換に使う記録を比べる',success:'テストの情報が混ざる影響を確かめました',run:runFlowerLeak},
  'reduction-build':{button:'archive-reductions-trial',label:'新しい門を動かす',success:'停止に合わせて受理する門を作れました',run:runReductionBuild},
  'reduction-direction':{button:'archive-reductions-trial',label:'空かどうかから停止を調べる',success:'帰着の向きと答えの関係を確かめました',run:runReductionDirection},
  'reduction-equivalence':{button:'archive-reductions-trial',label:'二つの門を比べる',success:'受理集合の比較で空かを調べました',run:runReductionEquivalence},
