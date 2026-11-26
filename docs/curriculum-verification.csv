@@ -26,3 +26,5 @@ SE-Tools:outcome:cs-core:2,archive-version-snapshot;archive-version-merge;archiv
 AI-ML:topic:cs-core:7.b,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
 AI-ML:topic:ka-core:13.a,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
 AI-ML:topic:ka-core:13.c,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
+GIT-Rendering:topic:ka-core:4.c,garden-depth-painter;garden-depth-buffer;garden-depth-equal,docs/endgame-depth-audit.md,tests/endgame-depth.test.js,docs/endgame-depth-audit.md
+GIT-Rendering:outcome:ka-core:10,garden-depth-painter;garden-depth-buffer;garden-depth-equal,docs/endgame-depth-audit.md,tests/endgame-depth.test.js,docs/endgame-depth-audit.md
