@@ -124,3 +124,5 @@ SDF-Data-Structures:topic:cs-core:2,harbor-structure-choice,docs/harbor-structur
 SDF-Data-Structures:topic:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
 SDF-Data-Structures:outcome:cs-core:2,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
 SDF-Data-Structures:outcome:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:topic:cs-core:4,archive-title-work,docs/archive-title-work-audit.md,tests/archive-text-trial.test.js,docs/archive-title-work-audit.md
+SDF-Data-Structures:outcome:cs-core:4,archive-title-work,docs/archive-title-work-audit.md,tests/archive-text-trial.test.js,docs/archive-title-work-audit.md
