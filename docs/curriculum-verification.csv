@@ -316,3 +316,7 @@ DM-Core:outcome:cs-core:6,valley-transaction-rules,docs/valley-transaction-rules
 DM-Internals:topic:ka-core:2.a,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
 DM-Internals:topic:ka-core:2.b,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
 DM-Internals:outcome:ka-core:2,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
+DM-Internals:topic:ka-core:2.c,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
+DM-Internals:topic:ka-core:3.a,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
+DM-Internals:topic:ka-core:3.b,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
+DM-Internals:outcome:ka-core:3,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md

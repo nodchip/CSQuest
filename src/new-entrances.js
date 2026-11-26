@@ -1,3 +1,4 @@
+import {cycleCards,growthCards,lockOrderCards,scheduleText,serialOrderCards,strictLockCards,victimCards,viewOrderCards} from './valley-lock-orders.js';
 import {acidRuleCards,isolationLevelCards} from './valley-transaction-rules.js';
 import {embeddedCards,hostBindCards,hostCorrelationCards,hostFlowCards,hostLoopCards} from './valley-program-query.js';
 import {conditionCards,deleteTriggerCards,quantityTriggerCards,schemaCards,stockInsertCards,stockUpdateCards} from './valley-schema-cards.js';
@@ -767,6 +768,19 @@ export const newEntrances={
    {...scenario('自分が最初に読んだ S1 は５束。その後に別の取引が４束に変えて確定します。変更を確定してから読み直したとき、４束が見える PostgreSQL の既定の分離水準を選びましょう。',isolationLevelCards,[1],'読み取る文を実行するたびに、その時点の確定済みの台帳を見る水準です。'),operationTrial:'tx-read-committed'},
    {...scenario('３束以上ある札を読み直す間に、別の取引が新しく S4 を登録して確定します。PostgreSQL で自分の取引中は新しい札を見せない水準のうち、弱い方を選びましょう。',isolationLevelCards,[2],'最初の読み取りと同じ、確定済みの時点を保つ水準です。'),operationTrial:'tx-snapshot'},
    {...scenario('北と南の担当が同時に「もう一人がいる」ことを確かめ、自分だけを休憩にします。読み取り時点を保つだけでは、両方が休憩できてしまいます。どの水準なら、直列と同じ結果になるまで確定を制限しますか？',isolationLevelCards,[3],'二人を一人ずつ処理した場合の結果を考えましょう。直列で起きない結果を止める水準を選びます。'),operationTrial:'tx-staff'},
+  ]},
+ 'valley-lock-orders':{region:'valley',title:'台帳を使う順と鍵の渡し方を決める',goal:'競合のある作業を並べ直し、鍵の待ち合いを解く',person:'yuno',
+  endingAlt:'旅人が薬草倉庫の鍵をラックに戻し、ユノが台帳係と一緒に作業を再開する',
+  intro:'台帳を使う係が三人に増えたの。作業が途中で重なっても、何を先にしなければいけないか見分けたいね。互いに鍵が空くのを待って進めないときの方法も考えよう。',
+  lesson:'同じ欄の読み書きが競合するとき、先に行った操作から後の操作へ矢印を引きます。循環がなければ、その向きを満たす直列順があります。鍵を待つ矢印は別の意味を持ち、循環すれば誰かの取引を取り消すなどして待ちを解きます。',
+  scenarios:[
+   {...scenario('次の記録があります。'+scheduleText.chain+'。同じ欄の読み書きが起きた順番を保って、一人ずつ作業するにはどの順番にしますか？',serialOrderCards,[2],'X の書込みは B の読取りより先、Y の書込みは C の読取りより先です。'),operationTrial:'tx-serial-order'},
+   {...scenario('別の記録です。'+scheduleText.cycle+'。同じ欄の読み書きが競合する順を、先の作業から後の作業への矢印で３つ選びましょう。',cycleCards,[0,2,4],'同じ欄を使い、少なくとも一方が書く操作を探します。'),operationTrial:'tx-cycle-order'},
+   {...scenario('読み取りを伴わない書込みの記録です。'+scheduleText.blind+'。これを B → A と一人ずつ進めた場合と比べましょう。どこまで同じ結果になりますか？',viewOrderCards,[2],'元の記録では A が B の前後で書きます。一方、どちらの記録でも最後に書くのは同じ係です。'),operationTrial:'tx-view-order'},
+   {...scenario('係は X と Y の鍵を使って作業します。二相ロックで、鍵を集める段階と鍵を返す段階の約束を守る順番を選びましょう。',growthCards,[1],'一つでも鍵を返した後で、新しい鍵を取ることはできません。'),operationTrial:'tx-growth-order'},
+   {...scenario('A が X の値を変え、B が同じ欄を読もうとしています。A の変更が取り消される場合でも、B に変わる前の値を読み取らせるにはどうしますか？',strictLockCards,[1],'A の書込み鍵を、確定か取消しが終わるまで持たせましょう。'),operationTrial:'tx-strict-order'},
+   {...scenario('A は X を持って Y、B は Y を持って Z、C は Z を持って X を待ちます。D も X を待ちますが、鍵は持っていません。C は変更した札が一番少ないそうです。待ちの輪を解き、やり直しを少なくする行動を選びましょう。',victimCards,[2],'D は待ちの輪に入りません。輪の中の係から、変更が少ない係を選びます。'),operationTrial:'tx-deadlock-victim'},
+   {...scenario('A と B が X と Y の両方を使う仕事に戻ります。次から鍵の順番による待ちの輪を防ぐ約束はどれですか？',lockOrderCards,[1],'二人が同じ順に鍵を取れば、後の鍵を持ちながら先の鍵を待つことはありません。'),operationTrial:'tx-deadlock-order'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

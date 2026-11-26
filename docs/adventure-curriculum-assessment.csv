@@ -898,3 +898,7 @@ DM-Core:学習成果:CS Core:6,valley-transaction-rules,検証済み,代替評�
 DM-Internals:トピック:KA Core:2a,valley-transaction-rules,検証済み,SQL 標準と PostgreSQL の四つの水準を比較し、未確定読取り、反復不能読取り、ファントム、直列で起きない結果を操作する。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
 DM-Internals:トピック:KA Core:2b,valley-transaction-rules,検証済み,ACID の定義を、途中の失敗、在庫不足、同時注文、確定後の停止の４場面、各対策のありなしで確認する。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
 DM-Internals:学習成果:KA Core:2,valley-transaction-rules,検証済み,代替評価。性質の説明を、違反例に効く対策と在庫の結果に対応づける。自由な説明と実 DB の実装は評価外。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:2c,valley-lock-orders,検証済み,三つの取引の読取り・書込みから競合の矢印を引き、循環の有無と直列順を確認する。ブラインド書込みの例でビュー等価を区別する。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:3a,valley-lock-orders,検証済み,一つの鍵を解放した後の追加取得を比べ、書込み鍵を確定・取消しまで持つ例で未確定値が他の取引に見えるかを調べる。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:3b,valley-lock-orders,検証済み,待ちグラフから循環にいる係を見つけ、最小の手戻りで取り消す。順序を統一して循環を防ぐ場合も試す。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
+DM-Internals:学習成果:KA Core:3,valley-lock-orders,検証済み,代替評価。競合グラフの辺と対応する直列順を選び、循環のある順との違い、ビュー等価の例を比較する。自由な概説は評価外。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合

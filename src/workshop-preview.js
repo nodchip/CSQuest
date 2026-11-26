@@ -1,3 +1,4 @@
+import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
 import {runAcidRules,runDirtyRead,runSnapshot,runStaffTransactions} from './valley-transaction-rules.js';
 import {runEmbeddedQuery,runHostBind,runHostCorrelation,runHostFlow,runHostLoop} from './valley-program-query.js';
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
@@ -4872,6 +4873,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'tx-serial-order':{button:'valley-lock-orders-trial',label:'一人ずつ作業してみる',success:'競合を保った直列順ができました',run:runSerialOrder},
+ 'tx-cycle-order':{button:'valley-lock-orders-trial',label:'競合の矢印を確かめる',success:'競合の矢印の循環を見つけました',run:runSerialCycle},
+ 'tx-view-order':{button:'valley-lock-orders-trial',label:'二つの順の書込みを比べる',success:'最後に書いた係が一致しました',run:runViewOrder},
+ 'tx-growth-order':{button:'valley-lock-orders-trial',label:'鍵を取って返してみる',success:'二相ロックの順を守れました',run:runGrowth},
+ 'tx-strict-order':{button:'valley-lock-orders-trial',label:'取り消した後の値を確かめる',success:'取り消す前の値を他の係に見せずに済みました',run:runWriteLock},
+ 'tx-deadlock-victim':{button:'valley-lock-orders-trial',label:'互いに待つ輪を調べる',success:'少ないやり直しで待ちの輪を解けました',run:runVictim},
+ 'tx-deadlock-order':{button:'valley-lock-orders-trial',label:'鍵を取る順を試す',success:'二人が順に鍵を使えるようになりました',run:runLockOrder},
  'tx-acid':{button:'valley-transaction-rules-trial',label:'４つの場面で対策を試す',success:'台帳を守る４つの対策がそろいました',run:runAcidRules},
  'tx-dirty':{button:'valley-transaction-rules-trial',label:'変更前・未確定中・取消し後を読む',success:'未確定の束数が見える水準を見つけました',run:runDirtyRead},
  'tx-read-committed':{button:'valley-transaction-rules-trial',label:'同じ札を２回読む',success:'後から確定した束数を読み取れました',run:choice=>runSnapshot(choice,1)},
