@@ -127,3 +127,17 @@ test('datagram observations and stop-and-wait rules distinguish lost data from l
  assert.equal(checkNewEntrance(id,0,[0,1]),false);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,2)},{[id]:[2,1]}),true);
 });
+
+test('network growth distinguishes address sharing, route aggregation and inter-AS policy',()=>{
+ const id='tower-network-scale',quest=newEntrances[id];
+ const answers=[[1],[0],[2],[0],[2],[1],[0,1],[0,1,3,4]];
+ const wrong=[[2],[1],[0],[2],[1],[0],[0,1,2],[0,1,2,3]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(checkNewEntrance(id,7,[4,1,3,0]),true);
+ assert.equal(checkNewEntrance(id,7,[0,1,3]),false);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,7)},{[id]:[0,3]}),true);
+});

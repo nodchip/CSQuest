@@ -61,3 +61,5 @@ NC-Reliability:outcome:ka-core:3,tower-handshaketowers-first;tower-handshaketowe
 NC-Reliability:topic:ka-core:6,tower-tcp-performance,docs/endgame-tcp-performance-audit.md,tests/new-entrances.test.js,docs/endgame-tcp-performance-audit.md
 NC-Reliability:topic:ka-core:1,tower-datagram-rules,docs/endgame-datagram-rules-audit.md,tests/new-entrances.test.js,docs/endgame-datagram-rules-audit.md
 NC-Reliability:outcome:ka-core:4,tower-datagram-rules,docs/endgame-datagram-rules-audit.md,tests/stop-wait-trial.test.js,docs/endgame-datagram-rules-audit.md
+NC-Routing:topic:ka-core:3,tower-network-scale,docs/endgame-network-scale-audit.md,tests/new-entrances.test.js,docs/endgame-network-scale-audit.md
+NC-Routing:outcome:ka-core:3,tower-network-scale,docs/endgame-network-scale-audit.md,tests/new-entrances.test.js,docs/endgame-network-scale-audit.md
