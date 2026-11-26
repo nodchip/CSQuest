@@ -62,6 +62,7 @@ import {climaxSteps,validClimaxHistory,tryClimaxAction,climaxComplete} from './s
 import {workshopFunctionTrials} from './workshop-function-trial.js';
 import {runValleyLedgerTrial} from './valley-ledger-io.js';
 import {runValleyRecoveryTrial} from './valley-recovery-trial.js';
+import {runDispenserTrial} from './workshop-dispenser-trial.js';
 import {runWorkshopContractTrial} from './workshop-contract-trial.js';
 import {runArchiveStyleTrial} from './archive-style-trial.js';
 import {runWorkshopBoundaryTests,runWorkshopStateTests} from './workshop-gate-tests.js';
@@ -4826,6 +4827,7 @@ const operationTrials={
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
+ dispenser:{button:'workshop-dispenser-trial',label:'２台を作って試す',success:'２台を別々に使えました',run:runDispenserTrial},
  'harbor-format':{button:'harbor-board-trial',label:'この数で試す',success:'船向けの数の表記になりました',run:runHarborFormatTrial},
  'harbor-board':{button:'harbor-board-trial',label:'通知を送って試す',success:'到着と出発を正しい欄に掲示できました',run:runHarborBoardTrial},
  'archive-style':{button:'archive-style-trial',label:'指示書を試す',success:'読みやすい説明と動作がそろいました',run:runArchiveStyleTrial},
