@@ -2334,77 +2334,77 @@ MSF-Statistics:学習成果:KA Core:6b,MSF,MSF-Statistics,学習成果,KA Core,6
 MSF-Statistics:学習成果:KA Core:6c,MSF,MSF-Statistics,学習成果,KA Core,6c,線形回帰を曲線への当てはめに適用,部分,115で直線候補、1071で二乗特徴と切片の２係数を推定。一般の曲線・多項式や自由な実装は未評価。,coverage-msf-statistics.md,41,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6d,MSF,MSF-Statistics,学習成果,KA Core,6d,過学習の説明,部分,18・377で既知と未使用の結果を比較。一般の説明と自由記述は未評価。,coverage-msf-statistics.md,42,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6e,MSF,MSF-Statistics,学習成果,KA Core,6e,過学習・モデル選択で交差検証を適用,部分,551で実測 Iris の４分割と４手法を比較。公開済み同一標本の再利用で、一般的な分割・将来性能は未評価。,coverage-msf-statistics.md,43,原典照合結果は監査記録参照
-NC-Applications:トピック:CS Core:1,NC,NC-Applications,トピック,CS Core,1,DNS・URI などの名前と住所,部分,421で DNS の名前解決・期限と権威側の更新、669で相対参照・検索条件・フラグメントを操作。一般の名前付けや実通信は未評価。,coverage-nc-applications.md,9,原典照合結果は監査記録参照
-NC-Applications:トピック:CS Core:2,NC,NC-Applications,トピック,CS Core,2,クライアント・サーバー、P2P、クラウド、エッジ等,部分,62で端末と受付、667で中央書庫と既知の仲間からの受信・複製を比較。クラウド、エッジ等の一般の構成は未評価。,coverage-nc-applications.md,10,原典照合結果は監査記録参照
-NC-Applications:トピック:CS Core:3,NC,NC-Applications,トピック,CS Core,3,遅延・帯域・損失耐性など用途ごとの要求,部分,668で完全性・期限と、荷物の大きさ・伝送速度・伝播時間を固定例で比較。一般の要求分析と実通信は未評価。,coverage-nc-applications.md,11,原典照合結果は監査記録参照
-NC-Applications:トピック:CS Core:4,NC,NC-Applications,トピック,CS Core,4,HTTP などアプリケーション層プロトコル,部分,62で POST の再送、670で条件付き GET の固定例を操作。HTTP 全体や実通信は未評価。,coverage-nc-applications.md,12,原典照合結果は監査記録参照
-NC-Applications:トピック:CS Core:5,NC,NC-Applications,トピック,CS Core,5,TCP・UDP・ソケット API との相互作用,部分,424で接続開始、668で順序付きバイト列とデータグラムの損失時、999で順序付きバイト列から伝言を区切る固定例を操作。実ソケット API や実通信は未評価。,coverage-nc-applications.md,13,原典照合結果は監査記録参照
-NC-Applications:学習成果:CS Core:1,NC,NC-Applications,学習成果,CS Core,1,名前・住所・資源の位置の原則を定義,部分,421・669で DNS と URI の固定例を操作。一般の定義と自由な説明は未評価。,coverage-nc-applications.md,19,原典照合結果は監査記録参照
-NC-Applications:学習成果:CS Core:2,NC,NC-Applications,学習成果,CS Core,2,ネットワークアプリの要求を分析,部分,668で損失・期限と、荷物の大きさによる到着時間を比較。一般の分析や実測は未評価。,coverage-nc-applications.md,20,原典照合結果は監査記録参照
-NC-Applications:学習成果:CS Core:3,NC,NC-Applications,学習成果,CS Core,3,アプリケーション層プロトコルの詳細を説明,部分,62・670で POST 再送と条件付き GET を操作。HTTP 全体や自由な説明は未評価。,coverage-nc-applications.md,21,原典照合結果は監査記録参照
-NC-Applications:学習成果:CS Core:4,NC,NC-Applications,学習成果,CS Core,4,クライアント・サーバーのソケットアプリを実装,部分,62で端末・受付間の再送を操作する代替体験。実ソケットアプリの設計・記述・実行は直接評価しない。,coverage-nc-applications.md,22,原典照合結果は監査記録参照
-NC-Emerging:トピック:KA Core:1,NC,NC-Emerging,トピック,KA Core,1,ミドルボックス,部分,279・280・320〜322 はフィルタ、検知、NAT、負荷分散、CDN の固定模型。AI や一般の配置・運用は未評価。,coverage-nc-emerging.md,9,原典照合結果は監査記録参照
-NC-Emerging:トピック:KA Core:2,NC,NC-Emerging,トピック,KA Core,2,ネットワーク仮想化、SDN、データセンターネットワーク,部分,319 は制御側の規則設定と転送。仮想化や実運用は未評価。,coverage-nc-emerging.md,10,原典照合結果は監査記録参照
-NC-Emerging:トピック:KA Core:3,NC,NC-Emerging,トピック,KA Core,3,量子ネットワーク,部分,678 の量子テレポーテーション、1220 の三地点のもつれ交換と古典通信の固定例。損失、安全性、一般のネットワークや実機は未評価。,coverage-nc-emerging.md,11,原典照合結果は監査記録参照
-NC-Emerging:トピック:KA Core:4,NC,NC-Emerging,トピック,KA Core,4,衛星、ミリ波、可視光,部分,1161で衛星高度の伝搬下限とミリ波・可視光の遮蔽・反射の固定模型を比較。実機・一般の通信設計は未評価。,coverage-nc-emerging.md,12,原典照合結果は監査記録参照
-NC-Emerging:学習成果:KA Core:1,NC,NC-Emerging,学習成果,KA Core,1,ミドルボックスの進歩の価値を説明,部分,279・280・320〜322 の固定模型。一般の価値と自由な説明は未評価。,coverage-nc-emerging.md,18,原典照合結果は監査記録参照
-NC-Emerging:学習成果:KA Core:2,NC,NC-Emerging,学習成果,KA Core,2,SDN の重要性を説明,部分,319 の制御と転送の固定例。一般の設計・運用と自由な説明は未評価。,coverage-nc-emerging.md,19,原典照合結果は監査記録参照
-NC-Emerging:学習成果:KA Core:3,NC,NC-Emerging,学習成果,KA Core,3,量子ネットワークの付加価値を説明,部分,678 は量子状態の転送と古典通信の固定例。ネットワークの付加価値全般と自由な説明は未評価。,coverage-nc-emerging.md,20,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:1,NC,NC-Fundamentals,トピック,CS Core,1,現代の計算におけるネットワークの重要性と課題,部分,10・62 は消失や再送の例。社会的課題や重要性全般は未評価。,coverage-nc-fundamentals.md,9,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:2,NC,NC-Fundamentals,トピック,CS Core,2,インターネットの組織,部分,517 で接続事業者、相互接続、中継と複製を操作。実事業者と一般の構造は未評価。,coverage-nc-fundamentals.md,10,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:3,NC,NC-Fundamentals,トピック,CS Core,3,回線交換とパケット交換,部分,272・516 で蓄積転送と共有・予約を比較。実回線の確立や一般の遅延は未評価。,coverage-nc-fundamentals.md,11,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:4,NC,NC-Fundamentals,トピック,CS Core,4,アプリケーションから物理までの層と役割,部分,78 は２区間の封を操作。各層のプロトコルや役割全般は未評価。,coverage-nc-fundamentals.md,12,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:5,NC,NC-Fundamentals,トピック,CS Core,5,カプセル化と砂時計型等の階層原則,部分,78 の封と 558 の共通 IP 層。一般の階層設計と実装は未評価。,coverage-nc-fundamentals.md,13,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:6,NC,NC-Fundamentals,トピック,CS Core,6,ルータ・スイッチ・ハブ・アクセスポイント・ホスト,部分,556 はハブ・スイッチ・ルータの固定転送。アクセスポイントと実機の詳細は未評価。,coverage-nc-fundamentals.md,14,原典照合結果は監査記録参照
-NC-Fundamentals:トピック:CS Core:7,NC,NC-Fundamentals,トピック,CS Core,7,待ち行列と遅延・輻輳・サービス水準,部分,271 は固定容量の到着と損失。実ネットワークやサービス水準全般は未評価。,coverage-nc-fundamentals.md,15,原典照合結果は監査記録参照
-NC-Fundamentals:学習成果:CS Core:1,NC,NC-Fundamentals,学習成果,CS Core,1,インターネットの組織を説明,部分,517 は固定の接続と経路。一般の説明や実事業者は未評価。,coverage-nc-fundamentals.md,21,原典照合結果は監査記録参照
-NC-Fundamentals:学習成果:CS Core:2,NC,NC-Fundamentals,学習成果,CS Core,2,ネットワーク用語を列挙し定義,部分,複数の依頼でパケットや階層等を扱う。用語全体の体系的な定義と自由な列挙は未評価。,coverage-nc-fundamentals.md,22,原典照合結果は監査記録参照
-NC-Fundamentals:学習成果:CS Core:3,NC,NC-Fundamentals,学習成果,CS Core,3,一般的なネットワーク構成の階層を説明,部分,78 は固定された２区間の封。一般の説明は未評価。,coverage-nc-fundamentals.md,23,原典照合結果は監査記録参照
-NC-Fundamentals:学習成果:CS Core:4,NC,NC-Fundamentals,学習成果,CS Core,4,エッジやコア等の複雑さの種類を特定,部分,1015で中継と端点の返事・再送・重複処理を２つの消失例で比較。一般の中継器やネットワーク設計は未評価。,coverage-nc-fundamentals.md,24,原典照合結果は監査記録参照
-NC-Mobility:トピック:KA Core:1,NC,NC-Mobility,トピック,KA Core,1,セルラー通信の原理,部分,318 は登録区域と呼び出しの固定模型。実登録手順や無線は未評価。,coverage-nc-mobility.md,9,原典照合結果は監査記録参照
-NC-Mobility:トピック:KA Core:2,NC,NC-Mobility,トピック,KA Core,2,無線 LAN、主に 802.11 の原理,部分,317 は探索と接続先の切替え。実無線手順やセキュリティは未評価。,coverage-nc-mobility.md,10,原典照合結果は監査記録参照
-NC-Mobility:トピック:KA Core:3,NC,NC-Mobility,トピック,KA Core,3,端末間通信,部分,316 は接触時の手紙の受渡し。実端末の発見・接続や IoT は未評価。,coverage-nc-mobility.md,11,原典照合結果は監査記録参照
-NC-Mobility:トピック:KA Core:4,NC,NC-Mobility,トピック,KA Core,4,複数区間無線、アドホック、機会的・遅延耐性通信,部分,316 は切断中の保持と接触時の中継。一般の経路選択と実プロトコルは未評価。,coverage-nc-mobility.md,12,原典照合結果は監査記録参照
-NC-Mobility:学習成果:KA Core:1,NC,NC-Mobility,学習成果,KA Core,1,セルラー通信の登録等を説明,部分,318 の初期登録と移動後の更新。実プロトコルと自由な説明は未評価。,coverage-nc-mobility.md,18,原典照合結果は監査記録参照
-NC-Mobility:学習成果:KA Core:2,NC,NC-Mobility,学習成果,KA Core,2,802.11 の移動利用者支援を説明,部分,317 の２接続先と再接続。実プロトコルと自由な説明は未評価。,coverage-nc-mobility.md,19,原典照合結果は監査記録参照
-NC-Mobility:学習成果:KA Core:3,NC,NC-Mobility,学習成果,KA Core,3,端末間・複数区間通信の実用例を説明,部分,316 は不連続接続の架空例と NASA の ISS 実験装置から地上へのデータ転送事例を比較。一般的説明と実通信は未評価。,coverage-nc-mobility.md,20,原典照合結果は監査記録参照
-NC-Mobility:学習成果:KA Core:4,NC,NC-Mobility,学習成果,KA Core,4,アドホック等の移動ネットワークを説明,部分,316 は接触が途切れる３者の模型。一般的な方式と自由な説明は未評価。,coverage-nc-mobility.md,21,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:1,NC,NC-Reliability,トピック,KA Core,1,信頼性を保証しない配送,部分,668で UDP に相当する模型の消失と受信を比較。UDP の全機能や実通信は未評価。,coverage-nc-reliability.md,9,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:2,NC,NC-Reliability,トピック,KA Core,2,消失・重複・順序の乱れを避ける信頼性,部分,10・62で消失と重複、422で順序外の手紙と累積確認を操作。一般の順序の乱れや破損は未評価。,coverage-nc-reliability.md,10,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:3,NC,NC-Reliability,トピック,KA Core,3,再送・誤り訂正,部分,10・422で時間切れと再送を操作。通信における一般的な誤り訂正は未評価。,coverage-nc-reliability.md,11,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:4,NC,NC-Reliability,トピック,KA Core,4,stop-and-wait・ウィンドウによるフロー制御,部分,10の１件ずつ、422の最大３件の Go-Back-N を操作。798で受信箱の空きの変化を操作。実 TCP の動的な窓や一般のフロー制御は未評価。,coverage-nc-reliability.md,12,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:5,NC,NC-Reliability,トピック,KA Core,5,輻輳制御,部分,423で２人と固定容量の橋を使う加法増加・乗法減少を操作。実ネットワークや他の方式は未評価。,coverage-nc-reliability.md,13,原典照合結果は監査記録参照
-NC-Reliability:トピック:KA Core:6,NC,NC-Reliability,トピック,KA Core,6,TCP と性能、輻輳制御の方式,部分,424で接続開始、423で AIMD の固定模型を操作。TCP の実測・損失回復と各方式の違いは未評価。,coverage-nc-reliability.md,14,原典照合結果は監査記録参照
-NC-Reliability:学習成果:KA Core:1,NC,NC-Reliability,学習成果,KA Core,1,信頼性ある配送プロトコルの動作を説明,部分,10・422で消失・再送・重複・順序を操作。一般の動作や自由な説明は未評価。,coverage-nc-reliability.md,20,原典照合結果は監査記録参照
-NC-Reliability:学習成果:KA Core:2,NC,NC-Reliability,学習成果,KA Core,2,信頼性ある配送の性能に影響する要因を挙げる,部分,423で共有容量と送信量、668で固定通信路の伝送・伝播時間を比較。信頼性方式の一般的性能や実測は未評価。,coverage-nc-reliability.md,21,原典照合結果は監査記録参照
-NC-Reliability:学習成果:KA Core:3,NC,NC-Reliability,学習成果,KA Core,3,TCP の信頼性に関する設計課題を説明,部分,424で接続開始、668で順序待ちの固定例を操作。損失回復全般や自由な説明は未評価。,coverage-nc-reliability.md,22,原典照合結果は監査記録参照
-NC-Reliability:学習成果:KA Core:4,NC,NC-Reliability,学習成果,KA Core,4,単純な信頼性プロトコルを設計・実装,部分,10・422で既定の手順を操作する代替体験。実際の設計・プログラム記述は直接評価しない。,coverage-nc-reliability.md,23,原典照合結果は監査記録参照
-NC-Routing:トピック:KA Core:1,NC,NC-Routing,トピック,KA Core,1,経路制御の方式と階層,部分,48で固定経路、481で同期距離ベクトル、482でリンクステート、483で AS 経路を操作。集中・分散の一般比較、送信元経路、仮想回線や QoS は未評価。,coverage-nc-routing.md,9,原典照合結果は監査記録参照
-NC-Routing:トピック:KA Core:2,NC,NC-Routing,トピック,KA Core,2,転送表と照合方法,部分,48で次の塔、61で８ビットの架空宛先と文書用 IPv4 の固定表の最長接頭辞を操作。実網の転送表は未評価。,coverage-nc-routing.md,10,原典照合結果は監査記録参照
-NC-Routing:トピック:KA Core:3,NC,NC-Routing,トピック,KA Core,3,IP と規模拡張、NAT・CIDR・BGP・IP の版,部分,320で変換、480で集約、483で AS 経路、484で IPv4・IPv6 の長さと省略表記の固定例。実網や一般の規模拡張は未評価。,coverage-nc-routing.md,11,原典照合結果は監査記録参照
-NC-Routing:学習成果:KA Core:1,NC,NC-Routing,学習成果,KA Core,1,経路制御の方式と階層を説明,部分,481・482で距離ベクトルとリンクステート、483で AS 経路を操作。多様な方式や自由な説明は未評価。,coverage-nc-routing.md,17,原典照合結果は監査記録参照
-NC-Routing:学習成果:KA Core:2,NC,NC-Routing,学習成果,KA Core,2,IP 網でのパケット転送を説明,部分,48の次の塔と回数制限、61の最長接頭辞を操作。IP ヘッダー、実網の転送と自由な説明は未評価。,coverage-nc-routing.md,18,原典照合結果は監査記録参照
-NC-Routing:学習成果:KA Core:3,NC,NC-Routing,学習成果,KA Core,3,インターネットの規模拡張への対応を説明,部分,480で経路集約と例外を操作。一般の規模拡張や自由な説明は未評価。,coverage-nc-routing.md,19,原典照合結果は監査記録参照
-NC-Security:トピック:KA Core:1,NC,NC-Security,トピック,KA Core,1,脅威、脆弱性、対策の導入,部分,180・279 は攻撃経路や通信制御の固定例。一般の脅威モデルは未評価。,coverage-nc-security.md,9,原典照合結果は監査記録参照
-NC-Security:トピック:KA Core:2,NC,NC-Security,トピック,KA Core,2,ネットワーク固有の脅威・攻撃,部分,261〜263 で差し替え、改変、再送の模型。DoS、経路攻撃等と実環境は未評価。,coverage-nc-security.md,10,原典照合結果は監査記録参照
-NC-Security:トピック:KA Core:3a,NC,NC-Security,トピック,KA Core,3a,暗号による対策,部分,261・262 の鍵交換と認証の固定例。TLS と実暗号は未評価。,coverage-nc-security.md,11,原典照合結果は監査記録参照
-NC-Security:トピック:KA Core:3b,NC,NC-Security,トピック,KA Core,3b,安全なネットワークの構成,部分,274 の VLAN 転送分離。VPN、DNS、経路、ゼロトラスト等の方式と実環境は未評価。,coverage-nc-security.md,12,原典照合結果は監査記録参照
-NC-Security:トピック:KA Core:3c,NC,NC-Security,トピック,KA Core,3c,監視、侵入検知、ファイアウォール等,部分,279・280 の接続記録と検知しきい値。DoS 対策や実設定は未評価。,coverage-nc-security.md,13,原典照合結果は監査記録参照
-NC-Security:学習成果:KA Core:1,NC,NC-Security,学習成果,KA Core,1,ネットワーク安全性の脅威モデルを説明,部分,261・279 の固定した攻撃者と通信。一般のモデルと自由な説明は未評価。,coverage-nc-security.md,19,原典照合結果は監査記録参照
-NC-Security:学習成果:KA Core:2,NC,NC-Security,学習成果,KA Core,2,ネットワーク固有の対策を説明,部分,274・279 の転送分離と接続記録。一般の対策と自由な説明は未評価。,coverage-nc-security.md,20,原典照合結果は監査記録参照
-NC-Security:学習成果:KA Core:3,NC,NC-Security,学習成果,KA Core,3,事例からネットワーク安全性を分析,部分,261・279 の小さな架空事例。実事例と体系的分析は未評価。,coverage-nc-security.md,21,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:1,NC,NC-SingleHop,トピック,KA Core,1,変調、帯域、通信媒体,部分,278 は振幅と周波数を変える固定波形。帯域と実媒体は未評価。,coverage-nc-single-hop.md,9,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:2,NC,NC-SingleHop,トピック,KA Core,2,符号化とフレーミング,部分,78 の封、277 の区切りとエスケープ。一般の符号化と実通信は未評価。,coverage-nc-single-hop.md,10,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:3,NC,NC-SingleHop,トピック,KA Core,3,媒体アクセス制御,部分,275・276 は衝突と再送時刻の固定例。実乱数や方式全般は未評価。,coverage-nc-single-hop.md,11,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:4,NC,NC-SingleHop,トピック,KA Core,4,Ethernet と Wi-Fi,部分,273 の学習スイッチ、317 の無線接続先切替え。実フレームと規格全体は未評価。,coverage-nc-single-hop.md,12,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:5,NC,NC-SingleHop,トピック,KA Core,5,スイッチング、全域木、VLAN,部分,273・274・570・571 の学習、転送範囲とループ回避。BPDU 交換や実装は未評価。,coverage-nc-single-hop.md,13,原典照合結果は監査記録参照
-NC-SingleHop:トピック:KA Core:6,NC,NC-SingleHop,トピック,KA Core,6,データセンター・キャンパス等の LAN トポロジー,部分,827 で２学び舎・集約塔・書庫の接続と上り道の冗長化を比較。実際の階層、容量、ループ防止や運用は未評価。,coverage-nc-single-hop.md,14,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:1,NC,NC-SingleHop,学習成果,KA Core,1,変調・帯域・媒体の基本を説明,部分,278 の２方式の波形。帯域・媒体と自由な説明は未評価。,coverage-nc-single-hop.md,20,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:2,NC,NC-SingleHop,学習成果,KA Core,2,媒体アクセス制御プロトコルを詳しく説明,部分,275・276 の衝突と待機。実プロトコル全体と自由な説明は未評価。,coverage-nc-single-hop.md,21,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:3,NC,NC-SingleHop,学習成果,KA Core,3,符号化とフレーミングの兼ね合いを理解,部分,277 の区切りとバイト数。一般の比較は未評価。,coverage-nc-single-hop.md,22,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:4,NC,NC-SingleHop,学習成果,KA Core,4,Ethernet の実装を詳しく説明,部分,273 の学習と転送。実装の詳細と自由な説明は未評価。,coverage-nc-single-hop.md,23,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:5,NC,NC-SingleHop,学習成果,KA Core,5,スイッチングを説明,部分,273・274・570 で学習、VLAN とループを操作。一般の説明は未評価。,coverage-nc-single-hop.md,24,原典照合結果は監査記録参照
-NC-SingleHop:学習成果:KA Core:6,NC,NC-SingleHop,学習成果,KA Core,6,LAN トポロジーの一種を説明,部分,273 の中継器と２端末、827 の集約塔と冗長な上り道。一般の構成と自由な説明は未評価。,coverage-nc-single-hop.md,25,原典照合結果は監査記録参照
+NC-Applications:トピック:CS Core:1,NC,NC-Applications,トピック,CS Core,1,DNS・URI などの名前と住所,検証済み,中継塔で DNS の名前解決と IP アドレスの更新、HTTPS の URL と相対参照を扱う。[確認記録](endgame-uri-audit.md),coverage-nc-applications.md,9,原典照合結果は監査記録参照
+NC-Applications:トピック:CS Core:2,NC,NC-Applications,トピック,CS Core,2,クライアント・サーバー、P2P、クラウド、エッジ、フォグ,検証済み,中継塔で要求と応答、端末同士の共有、資源の増減、現地の警報と地域の集計を用途に応じて選ぶ。[確認記録](endgame-distributed-patterns-audit.md),coverage-nc-applications.md,10,原典照合結果は監査記録参照
+NC-Applications:トピック:CS Core:3,NC,NC-Applications,トピック,CS Core,3,遅延・帯域・損失耐性など用途ごとの要求,検証済み,中継塔で天気の合図と地図の束を比べ、期限・帯域・欠けへの対処に合う回線と受け取り方を選ぶ。[確認記録](endgame-network-needs-audit.md),coverage-nc-applications.md,11,原典照合結果は監査記録参照
+NC-Applications:トピック:CS Core:4,NC,NC-Applications,トピック,CS Core,4,HTTP などアプリケーション層プロトコル,検証済み,中継塔で HTTP の要求と応答、条件付き GET、DNS の問い合わせと応答を操作。[確認記録](endgame-application-protocols-audit.md),coverage-nc-applications.md,12,原典照合結果は監査記録参照
+NC-Applications:トピック:CS Core:5,NC,NC-Applications,トピック,CS Core,5,TCP・UDP・ソケット API との相互作用,検証済み,中継塔で TCP の待ち受け・接続・送受信と、UDP の受信・送信を組み立て、読み取りの区切りや到達保証の違いを選ぶ。[確認記録](endgame-socket-exchange-audit.md),coverage-nc-applications.md,13,原典照合結果は監査記録参照
+NC-Applications:学習成果:CS Core:1,NC,NC-Applications,学習成果,CS Core,1,名前・住所・資源の位置の原則を定義,検証済み,自由な定義の代わりに、DNS に渡す名前、接続先の IP、HTTP の要求対象と端末で参照する目印を選ぶ。[確認記録](endgame-uri-audit.md),coverage-nc-applications.md,19,原典照合結果は監査記録参照
+NC-Applications:学習成果:CS Core:2,NC,NC-Applications,学習成果,CS Core,2,ネットワークアプリの要求を分析,検証済み,中継塔で２用途の数値と優先条件を照合して選ぶ。自由な要求定義と実測は未評価。[確認記録](endgame-network-needs-audit.md),coverage-nc-applications.md,20,原典照合結果は監査記録参照
+NC-Applications:学習成果:CS Core:3,NC,NC-Applications,学習成果,CS Core,3,アプリケーション層プロトコルの詳細を説明,検証済み,中継塔で DNS の名前解決をたどる選択式の代替体験。自由な説明と実通信は未評価。[確認記録](endgame-dns-trace-audit.md),coverage-nc-applications.md,21,原典照合結果は監査記録参照
+NC-Applications:学習成果:CS Core:4,NC,NC-Applications,学習成果,CS Core,4,クライアント・サーバーのソケットアプリを実装,検証済み,実装の代替として、TCP での要求と応答、途中で切れた要求の処理、UDP の送信元への返信を選択で構成する。実際の記述と実行は未評価。[確認記録](endgame-socket-exchange-audit.md),coverage-nc-applications.md,22,原典照合結果は監査記録参照
+NC-Emerging:トピック:KA Core:1,NC,NC-Emerging,トピック,KA Core,1,ミドルボックス,検証済み,負荷分散、共有キャッシュ、NAT、フィルタ、学習モデルの警告と運用目標を扱う。[確認記録](endgame-programmable-relay-audit.md),coverage-nc-emerging.md,9,原典照合結果は監査記録参照
+NC-Emerging:トピック:KA Core:2,NC,NC-Emerging,トピック,KA Core,2,ネットワーク仮想化、SDN、データセンターネットワーク,検証済み,制御と転送を区別し、規則の配布順と、共通の物理網で仮想ネットワークを分離する条件を選ぶ。[確認記録](endgame-programmable-relay-audit.md),coverage-nc-emerging.md,10,原典照合結果は監査記録参照
+NC-Emerging:トピック:KA Core:3,NC,NC-Emerging,トピック,KA Core,3,量子ネットワーク,検証済み,もつれ交換、損失と保持、古典通信を伴うテレポーテーション、量子鍵配送の前提を扱う。[確認記録](endgame-quantum-link-audit.md),coverage-nc-emerging.md,11,原典照合結果は監査記録参照
+NC-Emerging:トピック:KA Core:4,NC,NC-Emerging,トピック,KA Core,4,衛星、ミリ波、可視光,検証済み,衛星の往復時間の下限と低軌道の切り替え、ミリ波・可視光の遮蔽と反射を比較する。[確認記録](endgame-propagation-paths-audit.md),coverage-nc-emerging.md,12,原典照合結果は監査記録参照
+NC-Emerging:学習成果:KA Core:1,NC,NC-Emerging,学習成果,KA Core,1,ミドルボックスの進歩の価値を説明,検証済み,自由な説明に代えて、処理量、遅延、判定に使えるデータを比べ、運用での判断を選ぶ。[確認記録](endgame-programmable-relay-audit.md),coverage-nc-emerging.md,18,原典照合結果は監査記録参照
+NC-Emerging:学習成果:KA Core:2,NC,NC-Emerging,学習成果,KA Core,2,SDN の重要性を説明,検証済み,自由な説明に代えて、既存規則が使える条件と、制御側から規則を調整・検証する順を選ぶ。[確認記録](endgame-programmable-relay-audit.md),coverage-nc-emerging.md,19,原典照合結果は監査記録参照
+NC-Emerging:学習成果:KA Core:3,NC,NC-Emerging,学習成果,KA Core,3,量子ネットワークの付加価値を説明,検証済み,自由な説明に代えて、離れた地点でのもつれ利用、量子状態転送、鍵配送に必要な手順と制約を選ぶ。[確認記録](endgame-quantum-link-audit.md),coverage-nc-emerging.md,20,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:1,NC,NC-Fundamentals,トピック,CS Core,1,現代の計算におけるネットワークの重要性と課題,検証済み,離れた村での情報と設備の共有、混雑・欠落・接続格差への対応、個人の記録の扱いを判断する。[確認記録](endgame-network-basics-audit.md),coverage-nc-fundamentals.md,9,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:2,NC,NC-Fundamentals,トピック,CS Core,2,インターネットの組織,検証済み,中継塔で接続事業者、中継事業者、相互接続点、配信拠点を条件に応じてたどり、網ごとの経路方針を見分ける。[確認記録](endgame-internet-networks-audit.md),coverage-nc-fundamentals.md,10,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:3,NC,NC-Fundamentals,トピック,CS Core,3,回線交換とパケット交換,検証済み,中継塔で専用回線と到着順で共有する回線を同じ到着条件で動かし、空き・送信数・待ちを比較する。[確認記録](endgame-switching-audit.md),coverage-nc-fundamentals.md,11,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:4,NC,NC-Fundamentals,トピック,CS Core,4,アプリケーションから物理までの層と役割,検証済み,中継塔で HTTP、TCP、IP、リンク層と物理層の働きを１件の通信に沿って選ぶ。[確認記録](endgame-layers-audit.md),coverage-nc-fundamentals.md,12,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:5,NC,NC-Fundamentals,トピック,CS Core,5,カプセル化と砂時計型等の階層原則,検証済み,荷札を包み、区間ごとに外側を付け替える。異なる回線と上位プロトコルをつなぐ共通の IP 層を選ぶ。[確認記録](endgame-layers-audit.md),coverage-nc-fundamentals.md,13,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:6,NC,NC-Fundamentals,トピック,CS Core,6,ルータ・スイッチ・ハブ・アクセスポイント・ホスト,検証済み,中継塔で無線端末の接続、ハブとスイッチの送信口、別の網へ送るルーターの処理を選ぶ。[確認記録](endgame-network-devices-audit.md),coverage-nc-fundamentals.md,14,原典照合結果は監査記録参照
+NC-Fundamentals:トピック:CS Core:7,NC,NC-Fundamentals,トピック,CS Core,7,待ち行列と遅延・輻輳・サービス水準,検証済み,中継塔で待ち時間を測り、１分に２通が届く回線の待ち列と、専用回線で優先する村への効果を比べる。[確認記録](endgame-switching-audit.md),coverage-nc-fundamentals.md,15,原典照合結果は監査記録参照
+NC-Fundamentals:学習成果:CS Core:1,NC,NC-Fundamentals,学習成果,CS Core,1,インターネットの組織を説明,検証済み,自由な説明の代わりに、配信元への経路と CDN の写しを受け取る経路を組み立て、異なる自律システムを区別する。[確認記録](endgame-internet-networks-audit.md),coverage-nc-fundamentals.md,21,原典照合結果は監査記録参照
+NC-Fundamentals:学習成果:CS Core:2,NC,NC-Fundamentals,学習成果,CS Core,2,ネットワーク用語を列挙し定義,検証済み,自由な列挙と定義に代えて、通信の役割と単位、遅延・容量・グッドプット・欠落・輻輳を例で見分ける。[確認記録](endgame-network-basics-audit.md),coverage-nc-fundamentals.md,22,原典照合結果は監査記録参照
+NC-Fundamentals:学習成果:CS Core:3,NC,NC-Fundamentals,学習成果,CS Core,3,一般的なネットワーク構成の階層を説明,検証済み,自由な説明の代わりに、要求の作成からルーターでの転送、信号の送受信まで各層の働きを選ぶ。[確認記録](endgame-layers-audit.md),coverage-nc-fundamentals.md,23,原典照合結果は監査記録参照
+NC-Fundamentals:学習成果:CS Core:4,NC,NC-Fundamentals,学習成果,CS Core,4,エッジやコア等の複雑さの種類を特定,検証済み,中継塔で２種類の消失を比較し、端点での確認・再送・重複排除と中継側の転送・待ち列を区別する。[確認記録](endgame-retry-effect-audit.md#端点と中継器の役割),coverage-nc-fundamentals.md,24,原典照合結果は監査記録参照
+NC-Mobility:トピック:KA Core:1,NC,NC-Mobility,トピック,KA Core,1,セルラー通信の原理,検証済み,セルと周波数再利用、5G の登録区域と呼び出し、通信中のハンドオーバーを扱う。[確認記録](endgame-mobile-handoff-audit.md),coverage-nc-mobility.md,9,原典照合結果は監査記録参照
+NC-Mobility:トピック:KA Core:2,NC,NC-Mobility,トピック,KA Core,2,無線 LAN、主に 802.11 の原理,検証済み,Wi-Fi の候補探索と切り替え、802.11k/r の役割、IP ネットワークの変更を扱う。[確認記録](endgame-mobile-handoff-audit.md),coverage-nc-mobility.md,10,原典照合結果は監査記録参照
+NC-Mobility:トピック:KA Core:3,NC,NC-Mobility,トピック,KA Core,3,端末間通信,検証済み,Bluetooth LE 計測器と受信機の探索・接続・通知を並べ、遠隔への転送と区別する。[確認記録](endgame-intermittent-delivery-audit.md),coverage-nc-mobility.md,11,原典照合結果は監査記録参照
+NC-Mobility:トピック:KA Core:4,NC,NC-Mobility,トピック,KA Core,4,複数区間無線、アドホック、機会的・遅延耐性通信,検証済み,同時につながる複数区間と、接触の間に知らせを保持する経路を比較する。[確認記録](endgame-intermittent-delivery-audit.md),coverage-nc-mobility.md,12,原典照合結果は監査記録参照
+NC-Mobility:学習成果:KA Core:1,NC,NC-Mobility,学習成果,KA Core,1,セルラー通信の登録等を説明,検証済み,自由な説明に代えて登録の順序を組み、区域を出たときの更新と呼び出し先、通信中の切り替えを判断する。[確認記録](endgame-mobile-handoff-audit.md),coverage-nc-mobility.md,18,原典照合結果は監査記録参照
+NC-Mobility:学習成果:KA Core:2,NC,NC-Mobility,学習成果,KA Core,2,802.11 の移動利用者支援を説明,検証済み,自由な説明に代えて、接続先の候補や切り替え機能を選び、接続後のアドレスと通信を判断する。[確認記録](endgame-mobile-handoff-audit.md),coverage-nc-mobility.md,19,原典照合結果は監査記録参照
+NC-Mobility:学習成果:KA Core:3,NC,NC-Mobility,学習成果,KA Core,3,端末間・複数区間通信の実用例を説明,検証済み,自由な説明に代えて、計測器、現場の調査隊、NASA の宇宙ステーションのデータに合う通信を選ぶ。[確認記録](endgame-intermittent-delivery-audit.md),coverage-nc-mobility.md,20,原典照合結果は監査記録参照
+NC-Mobility:学習成果:KA Core:4,NC,NC-Mobility,学習成果,KA Core,4,アドホック等の移動ネットワークを説明,検証済み,自由な説明に代えて、動く端末間で経路を選び直し、接触時刻と期限から配送可否を予測する。[確認記録](endgame-intermittent-delivery-audit.md),coverage-nc-mobility.md,21,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:1,NC,NC-Reliability,トピック,KA Core,1,信頼性を保証しない配送,検証済み,UDP の送受信記録から、観測期間中の欠落、順序の逆転、重複を見つける。実通信での観測は未評価。[確認記録](endgame-datagram-rules-audit.md),coverage-nc-reliability.md,9,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:2,NC,NC-Reliability,トピック,KA Core,2,消失・重複・順序の乱れを避ける信頼性,検証済み,中継塔で順序外の到着・累積確認と再送を試し、別の依頼で返事が消えたときの重複を処理する。[確認記録](endgame-window-audit.md),coverage-nc-reliability.md,10,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:3,NC,NC-Reliability,トピック,KA Core,3,再送・誤り訂正,検証済み,中継塔で時間切れ後の再送、ハミング符号による１灯の訂正、２灯の誤訂正と再送の判断を操作する。[確認記録](endgame-parity-lantern-audit.md#７灯の訂正と再送),coverage-nc-reliability.md,11,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:4,NC,NC-Reliability,トピック,KA Core,4,stop-and-wait・ウィンドウによるフロー制御,検証済み,１通と最大３通の送信時刻を比較し、受信箱が満杯のときは空くまで送信を止める。[確認記録](endgame-window-audit.md),coverage-nc-reliability.md,12,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:5,NC,NC-Reliability,トピック,KA Core,5,輻輳制御,検証済み,中継塔で送信枠の加法増加・乗法減少を操作し、損失による推定と ECN による通知を比較する。[確認記録](endgame-congestion-bridge-audit.md),coverage-nc-reliability.md,13,原典照合結果は監査記録参照
+NC-Reliability:トピック:KA Core:6,NC,NC-Reliability,トピック,KA Core,6,TCP と性能、輻輳制御の方式,検証済み,Tahoe と Reno の損失回復、Vegas の遅延からの判断、CUBIC の枠の変化を比べ、性能の練習記録で届いた量と遅延を評価する。実通信での実測は未評価。[確認記録](endgame-tcp-performance-audit.md),coverage-nc-reliability.md,14,原典照合結果は監査記録参照
+NC-Reliability:学習成果:KA Core:1,NC,NC-Reliability,学習成果,KA Core,1,信頼性ある配送プロトコルの動作を説明,検証済み,自由な説明に代えて、Go-Back-N の順序・累積確認・時間切れ後の再送を操作し、別の依頼で重複に対処する。[確認記録](endgame-window-audit.md),coverage-nc-reliability.md,20,原典照合結果は監査記録参照
+NC-Reliability:学習成果:KA Core:2,NC,NC-Reliability,学習成果,KA Core,2,信頼性ある配送の性能に影響する要因を挙げる,検証済み,送信窓の幅と確認完了の時刻を比べ、往復時間・回線容量・再送の影響を選ぶ。自由な列挙・実測は未評価。[確認記録](endgame-window-audit.md),coverage-nc-reliability.md,21,原典照合結果は監査記録参照
+NC-Reliability:学習成果:KA Core:3,NC,NC-Reliability,学習成果,KA Core,3,TCP の信頼性に関する設計課題を説明,検証済み,中継塔で初期順序番号、バイト単位の累積確認、重複ACKによる高速再送、時間切れと待ち時間の延長を選ぶ。[確認記録](endgame-handshake-towers-audit.md),coverage-nc-reliability.md,22,原典照合結果は監査記録参照
+NC-Reliability:学習成果:KA Core:4,NC,NC-Reliability,学習成果,KA Core,4,単純な信頼性プロトコルを設計・実装,検証済み,代替評価として、送信の規則と受信の処理順を組み、欠落・重複を含む４件の試験に実際にかける。自由な設計・コード記述と実通信での実行は未評価。[確認記録](endgame-datagram-rules-audit.md),coverage-nc-reliability.md,23,原典照合結果は監査記録参照
+NC-Routing:トピック:KA Core:1,NC,NC-Routing,トピック,KA Core,1,経路制御の方式と階層,検証済み,中継塔でドメイン内外と集中・分散を判別し、距離ベクトル、リンクステート、送信元経路、仮想回線、QoS の条件で判断する。実網での設定は未評価。[確認記録](endgame-routing-choices-audit.md),coverage-nc-routing.md,9,原典照合結果は監査記録参照
+NC-Routing:トピック:KA Core:2,NC,NC-Routing,トピック,KA Core,2,転送表と照合方法,検証済み,中継塔で４ビットの練習に続き、IPv4 の転送表で最長一致・既定経路・一致する行がない場合を選ぶ。[確認記録](endgame-route-prefix-audit.md),coverage-nc-routing.md,10,原典照合結果は監査記録参照
+NC-Routing:トピック:KA Core:3,NC,NC-Routing,トピック,KA Core,3,IP と規模拡張、NAT・CIDR・BGP・IP の版,検証済み,中継塔で経路集約と例外、AS 間の経路方針と撤回、アドレス・ポートの変換、IPv6 のアドレス空間を扱う。実網での設定と測定は未評価。[確認記録](endgame-network-scale-audit.md),coverage-nc-routing.md,11,原典照合結果は監査記録参照
+NC-Routing:学習成果:KA Core:1,NC,NC-Routing,学習成果,KA Core,1,経路制御の方式と階層を説明,検証済み,自由な説明に代えて、使う情報、決定する場所、組織の境界を見分け、経路と転送先を選ぶ。[確認記録](endgame-routing-choices-audit.md),coverage-nc-routing.md,17,原典照合結果は監査記録参照
+NC-Routing:学習成果:KA Core:2,NC,NC-Routing,学習成果,KA Core,2,IP 網でのパケット転送を説明,検証済み,転送表と TTL で転送・破棄を選び、別の依頼で次の区間の MAC アドレスを選ぶ。自由な説明と実網は未評価。[確認記録](endgame-route-prefix-audit.md),coverage-nc-routing.md,18,原典照合結果は監査記録参照
+NC-Routing:学習成果:KA Core:3,NC,NC-Routing,学習成果,KA Core,3,インターネットの規模拡張への対応を説明,検証済み,説明の代替として経路表、組織間の方針、外部アドレスの共有、アドレス空間の課題に合う仕組みを選ぶ。自由な説明は未評価。[確認記録](endgame-network-scale-audit.md),coverage-nc-routing.md,19,原典照合結果は監査記録参照
+NC-Security:トピック:KA Core:1,NC,NC-Security,トピック,KA Core,1,脅威、脆弱性、対策の導入,検証済み,書庫の機密性・完全性・可用性、信頼する範囲、脆弱な設定と防御を見分ける。[確認記録](endgame-defensive-review-audit.md),coverage-nc-security.md,9,原典照合結果は監査記録参照
+NC-Security:トピック:KA Core:2,NC,NC-Security,トピック,KA Core,2,ネットワーク固有の脅威・攻撃,検証済み,サービス停止、なりすまし、盗聴、改変、通信量分析、経路の異常とランサムウェアを防御側の記録から判断する。[確認記録](endgame-network-watch-audit.md),coverage-nc-security.md,10,原典照合結果は監査記録参照
+NC-Security:トピック:KA Core:3a,NC,NC-Security,トピック,KA Core,3a,暗号による対策,検証済み,TLS の接続先名の照合、公開鍵署名と共通鍵、暗号化される範囲を扱う。[確認記録](endgame-secure-paths-audit.md),coverage-nc-security.md,11,原典照合結果は監査記録参照
+NC-Security:トピック:KA Core:3b,NC,NC-Security,トピック,KA Core,3b,安全なネットワークの構成,検証済み,DNS の出所検証と暗号化、VPN、DMZ、資源ごとのアクセス制御、匿名性の限界を比べる。[確認記録](endgame-secure-paths-audit.md),coverage-nc-security.md,12,原典照合結果は監査記録参照
+NC-Security:トピック:KA Core:3c,NC,NC-Security,トピック,KA Core,3c,監視、侵入検知、ファイアウォール等,検証済み,警告・おとり・記録の照合、上流との連携と送信元の検査、RPKI・BGPsec の使い分けを扱う。[確認記録](endgame-network-watch-audit.md),coverage-nc-security.md,13,原典照合結果は監査記録参照
+NC-Security:学習成果:KA Core:1,NC,NC-Security,学習成果,KA Core,1,ネットワーク安全性の脅威モデルを説明,検証済み,自由な説明に代えて、公開窓口と内部の更新窓口で守るもの、信頼範囲、対策を判断する。[確認記録](endgame-defensive-review-audit.md),coverage-nc-security.md,19,原典照合結果は監査記録参照
+NC-Security:学習成果:KA Core:2,NC,NC-Security,学習成果,KA Core,2,ネットワーク固有の対策を説明,検証済み,自由な説明に代えて、防御策が守る範囲を選び、適用後の許可・拒否の確認を組み立てる。[確認記録](endgame-secure-paths-audit.md),coverage-nc-security.md,20,原典照合結果は監査記録参照
+NC-Security:学習成果:KA Core:3,NC,NC-Security,学習成果,KA Core,3,事例からネットワーク安全性を分析,検証済み,架空事例の記録から、観測事実と原因の推測を区別し、記録の保全、封じ込め、復旧確認を組み立てる。[確認記録](endgame-defensive-review-audit.md),coverage-nc-security.md,21,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:1,NC,NC-SingleHop,トピック,KA Core,1,変調、帯域、通信媒体,検証済み,中継塔で銅線・光・無線を比較し、振幅と周波数でビットを読み、周波数帯域・記号速度・ビット速度を区別する。[確認記録](endgame-direct-link-audit.md),coverage-nc-single-hop.md,9,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:2,NC,NC-SingleHop,トピック,KA Core,2,符号化とフレーミング,検証済み,NRZ とマンチェスターを比較し、フレーム用のエスケープを読み、区切り方式と長さ方式を比べる。[確認記録](endgame-direct-link-audit.md),coverage-nc-single-hop.md,10,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:3,NC,NC-SingleHop,トピック,KA Core,3,媒体アクセス制御,検証済み,スロット付き ALOHA の空き・成功・衝突と、固定時分割の割り当て・空き枠を比較する。[確認記録](endgame-shared-channel-audit.md),coverage-nc-single-hop.md,11,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:4,NC,NC-SingleHop,トピック,KA Core,4,Ethernet と Wi-Fi,検証済み,Ethernet のフレームと全二重、Wi-Fi の送信待機・確認・再試行と接続先切り替えを扱う。[確認記録](endgame-wired-wireless-audit.md),coverage-nc-single-hop.md,12,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:5,NC,NC-SingleHop,トピック,KA Core,5,スイッチング、全域木、VLAN,検証済み,送信元の学習、VLAN 内の転送とタグ付き区間、全域木によるループ回避と切り替えを扱う。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,13,原典照合結果は監査記録参照
+NC-SingleHop:トピック:KA Core:6,NC,NC-SingleHop,トピック,KA Core,6,データセンター・キャンパス等の LAN トポロジー,検証済み,キャンパス LAN の３層をたどり、集約装置と上り線の故障の影響、容量の制約を比べる。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,14,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:1,NC,NC-SingleHop,学習成果,KA Core,1,変調・帯域・媒体の基本を説明,検証済み,自由な説明に代えて、条件に合う媒体、２種の変調で読んだビット、帯域とビット速度を選ぶ。[確認記録](endgame-direct-link-audit.md),coverage-nc-single-hop.md,20,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:2,NC,NC-SingleHop,学習成果,KA Core,2,媒体アクセス制御プロトコルを詳しく説明,検証済み,自由な説明に代えて ALOHA の送信と再試行を順に並べ、端末数と送信確率の違いによる成功率を比べる。[確認記録](endgame-shared-channel-audit.md),coverage-nc-single-hop.md,21,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:3,NC,NC-SingleHop,学習成果,KA Core,3,符号化とフレーミングの兼ね合いを理解,検証済み,符号化の同期しやすさ、境界を表すバイト数、境界を見失ったときの再同期を比較する。実回線での測定は未評価。[確認記録](endgame-direct-link-audit.md),coverage-nc-single-hop.md,22,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:4,NC,NC-SingleHop,学習成果,KA Core,4,Ethernet の実装を詳しく説明,検証済み,自由な説明に代えてフレームの欄を組み立て、最短フレーム長、FCS の不一致、全二重での送受信を判断する。[確認記録](endgame-wired-wireless-audit.md),coverage-nc-single-hop.md,23,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:5,NC,NC-SingleHop,学習成果,KA Core,5,スイッチングを説明,検証済み,自由な説明に代えて、学習するアドレスと転送先、タグ処理、転送を止める口を選ぶ。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,24,原典照合結果は監査記録参照
+NC-SingleHop:学習成果:KA Core:6,NC,NC-SingleHop,学習成果,KA Core,6,LAN トポロジーの一種を説明,検証済み,自由な説明に代えて、端末から通る層を並べ、故障と負荷による影響を予測する。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,25,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:1,OS,OS-Advanced-Files,トピック,KA Core,1,分割、マウント、仮想ファイルシステム,部分,291で単一の接続点と名前解決、1190で Linux VFS と２種類のファイルシステムの接続をたどる。分割、マウント種別、一般の VFS 実装は未評価。,coverage-os-advanced-files.md,9,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:2,OS,OS-Advanced-Files,トピック,KA Core,2,深い実装技術,部分,77で名前と実体、290でスナップショット、736で管理情報の記録と再適用。一般のファイルシステム実装は未評価。,coverage-os-advanced-files.md,10,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:3,OS,OS-Advanced-Files,トピック,KA Core,3,メモリマップトファイル,部分,292と977で共有・私的な対応領域、ページ境界と同期を固定例で比較。実 API や実装は未評価。,coverage-os-advanced-files.md,11,原典照合結果は監査記録参照
@@ -2756,56 +2756,56 @@ PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一�
 PDC-Programs:学習成果:KA Core:3,PDC,PDC-Programs,学習成果,KA Core,3,イベントを効率的に数える関数を書く,部分,1121で毎回の共有更新と塔ごとの小計・集約を操作し、更新回数と途中の値を比較。実コードや実性能は評価しない。,coverage-pdc-programs.md,41,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:4,PDC,PDC-Programs,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,部分,130・419で分担・選択・集約を操作。実コードと一般の方式は評価しない。,coverage-pdc-programs.md,42,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:5,PDC,PDC-Programs,学習成果,KA Core,5,要求ごとに活動を作るサービスを書く,部分,452で知らせごとの活動を操作。実サービスとコードは評価しない。,coverage-pdc-programs.md,43,原典照合結果は監査記録参照
-SDF-Data-Structures:トピック:CS Core:1,SDF,SDF-Data-Structures,トピック,CS Core,1,リスト、スタック、待ち行列、集合、辞書等の抽象データ型と操作,部分,79の追加・取出し、46の集合、174の辞書、911の双方向循環リストの参照変更。各型の全操作や実言語は未評価。,coverage-sdf-core.md,13,原典照合結果は監査記録参照
-SDF-Data-Structures:トピック:CS Core:2,SDF,SDF-Data-Structures,トピック,CS Core,2,適切なデータ構造の選択と利用,部分,依頼79の順序要件、527の操作と仕事の組合せ。一般の要件・実装は未評価。,coverage-sdf-core.md,14,原典照合結果は監査記録参照
-SDF-Data-Structures:トピック:CS Core:3,SDF,SDF-Data-Structures,トピック,CS Core,3,構造選択の性能への影響,部分,依頼527で固定条件の操作点数を比較。実時間、記憶量と一般の解析は未評価。,coverage-sdf-core.md,15,原典照合結果は監査記録参照
-SDF-Data-Structures:トピック:CS Core:4,SDF,SDF-Data-Structures,トピック,CS Core,4,文字列と文字列処理,部分,522で置換、1345で正規化・ロケール別小文字化と完全一致を固定例で比較。一般の文字列処理は未評価。,coverage-sdf-core.md,16,原典照合結果は監査記録参照
+SDF-Data-Structures:トピック:CS Core:1,SDF,SDF-Data-Structures,トピック,CS Core,1,リスト、スタック、待ち行列、集合、辞書等の抽象データ型と操作,検証済み,港の札入れで、列の位置、スタックと待ち行列の順序、辞書の鍵と集合の所属を操作・判断する。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,13,原典照合結果は監査記録参照
+SDF-Data-Structures:トピック:CS Core:2,SDF,SDF-Data-Structures,トピック,CS Core,2,適切なデータ構造の選択と利用,検証済み,到着順、鍵による検索、処理の重複防止に対応する道具を選んで試す。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,14,原典照合結果は監査記録参照
+SDF-Data-Structures:トピック:CS Core:3,SDF,SDF-Data-Structures,トピック,CS Core,3,構造選択の性能への影響,検証済み,列の比較回数と鍵による操作回数を比較し、索引の準備・維持と記憶領域も考える。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,15,原典照合結果は監査記録参照
+SDF-Data-Structures:トピック:CS Core:4,SDF,SDF-Data-Structures,トピック,CS Core,4,文字列と文字列処理,検証済み,文庫の「題名の表記を整えて本を探す」で分割と結合、置換の範囲、正規化と一致の違いを扱う。[検証記録](archive-title-work-audit.md),coverage-sdf-core.md,16,原典照合結果は監査記録参照
 SDF-Data-Structures:学習成果:CS Core:1,SDF,SDF-Data-Structures,学習成果,CS Core,1,主要な抽象データ型を使うプログラムを書く,部分,依頼79・174等で固定操作を体験。実言語で各型を使うプログラム作成は直接評価しない。,coverage-sdf-core.md,17,原典照合結果は監査記録参照
-SDF-Data-Structures:学習成果:CS Core:2,SDF,SDF-Data-Structures,学習成果,CS Core,2,問題に適した構造を選ぶ,部分,依頼79・527で固定の順序要件・仕事を比較。一般の問題は未評価。,coverage-sdf-core.md,18,原典照合結果は監査記録参照
-SDF-Data-Structures:学習成果:CS Core:3,SDF,SDF-Data-Structures,学習成果,CS Core,3,構造や操作による性能の変化を説明,部分,依頼527で明示した費用模型の操作数・点数を比較。実測と自由記述は未評価。,coverage-sdf-core.md,19,原典照合結果は監査記録参照
-SDF-Data-Structures:学習成果:CS Core:4,SDF,SDF-Data-Structures,学習成果,CS Core,4,言語の文字列処理機能を使うプログラムを書く,部分,依頼522で置換を操作。実言語のプログラム作成は直接評価しない。,coverage-sdf-core.md,20,原典照合結果は監査記録参照
-SDF-Algorithms:トピック:CS Core:1,SDF,SDF-Algorithms,トピック,CS Core,1,アルゴリズムと効率の概念,部分,依頼29・88で探索と比較回数を操作。一般の効率解析は未評価。,coverage-sdf-core.md,28,原典照合結果は監査記録参照
-SDF-Algorithms:トピック:CS Core:2,SDF,SDF-Algorithms,トピック,CS Core,2,整列、探索、木・グラフ走査等,部分,依頼５・８・21・55・57で固定例、894で２〜８個・各１〜５の任意の列を挿入ソート。任意長の列と実装は未評価。,coverage-sdf-core.md,29,原典照合結果は監査記録参照
-SDF-Algorithms:トピック:CS Core:3,SDF,SDF-Algorithms,トピック,CS Core,3,アルゴリズムの時間・空間効率への影響,部分,依頼88で入力数と比較回数、369で調査回数・候補最大数と上限を比較。実時間や全メモリ量は未評価。,coverage-sdf-core.md,30,原典照合結果は監査記録参照
-SDF-Algorithms:学習成果:CS Core:1,SDF,SDF-Algorithms,学習成果,CS Core,1,プログラムにおけるアルゴリズムの役割を説明,部分,依頼29等で与えられた手順を適用。一般の役割の自由な説明は未評価。,coverage-sdf-core.md,31,原典照合結果は監査記録参照
-SDF-Algorithms:学習成果:CS Core:2,SDF,SDF-Algorithms,学習成果,CS Core,2,異なる性質のアルゴリズムで同じ問題を解く,部分,依頼29で線形探索と二分探索を比較。多様な問題と実装は未評価。,coverage-sdf-core.md,32,原典照合結果は監査記録参照
-SDF-Algorithms:学習成果:CS Core:3,SDF,SDF-Algorithms,学習成果,CS Core,3,代表的なアルゴリズムを説明,部分,整列・探索・走査の固定例と、894で値を選んだ挿入ソートを操作。一般の説明・証明は未評価。,coverage-sdf-core.md,33,原典照合結果は監査記録参照
-SDF-Algorithms:学習成果:CS Core:4,SDF,SDF-Algorithms,学習成果,CS Core,4,アルゴリズムの時間・空間性能への影響を説明,部分,依頼88の比較回数と369の候補最大数を比較。全メモリ量・実測・自由な説明は未評価。,coverage-sdf-core.md,34,原典照合結果は監査記録参照
-SDF-Practices:トピック:CS Core:1,SDF,SDF-Practices,トピック,CS Core,1,テストケース設計を含む基礎的なテスト,部分,23で候補選択、1127で入力を保存・再試験、1340で同値分割と境界の固定例を比較。実モジュールのテスト作成は未評価。,coverage-sdf-core.md,42,原典照合結果は監査記録参照
+SDF-Data-Structures:学習成果:CS Core:2,SDF,SDF-Data-Structures,学習成果,CS Core,2,問題に適した構造を選ぶ,検証済み,到着札、取消し、番号検索、重複の確認の要件に合う構造を選ぶ。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,18,原典照合結果は監査記録参照
+SDF-Data-Structures:学習成果:CS Core:3,SDF,SDF-Data-Structures,学習成果,CS Core,3,構造や操作による性能の変化を説明,ゲーム内の代替評価を検証済み,比較と検索の操作回数を区別し、索引を持つ費用と繰り返し検索の関係を説明する候補を選ぶ。実測と自由記述は評価しない。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,19,原典照合結果は監査記録参照
+SDF-Data-Structures:学習成果:CS Core:4,SDF,SDF-Data-Structures,学習成果,CS Core,4,言語の文字列処理機能を使うプログラムを書く,ゲーム内の代替評価を検証済み,目録の整形と比較方法を組み立て、操作結果を見て修正する。自由なコードの作成は直接評価しない。[検証記録](archive-title-work-audit.md),coverage-sdf-core.md,20,原典照合結果は監査記録参照
+SDF-Algorithms:トピック:CS Core:1,SDF,SDF-Algorithms,トピック,CS Core,1,アルゴリズムと効率の概念,検証済み,入力から答えを返す共通の手順を選び、同じ棚を２方式で調べる。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,28,原典照合結果は監査記録参照
+SDF-Algorithms:トピック:CS Core:2,SDF,SDF-Algorithms,トピック,CS Core,2,整列、探索、木・グラフ走査等,検証済み,順番探索、二分探索、安定な整列の選択、後行順と幅優先の順序を確かめる。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,29,原典照合結果は監査記録参照
+SDF-Algorithms:トピック:CS Core:3,SDF,SDF-Algorithms,トピック,CS Core,3,アルゴリズムの時間・空間効率への影響,検証済み,入力による比較回数の違い、再帰と反復での追加記憶量を選ぶ。実時間や全メモリ量は未評価。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,30,原典照合結果は監査記録参照
+SDF-Algorithms:学習成果:CS Core:1,SDF,SDF-Algorithms,学習成果,CS Core,1,プログラムにおけるアルゴリズムの役割を説明,ゲーム内の代替評価を検証済み,入力が変わっても使え、成功と不在を返す手順の説明を選ぶ。自由な説明は直接評価しない。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,31,原典照合結果は監査記録参照
+SDF-Algorithms:学習成果:CS Core:2,SDF,SDF-Algorithms,学習成果,CS Core,2,異なる性質のアルゴリズムで同じ問題を解く,検証済み,同じ棚を順番探索と二分探索で調べる。[検証記録](endgame-complexity-audit.md),coverage-sdf-core.md,32,原典照合結果は監査記録参照
+SDF-Algorithms:学習成果:CS Core:3,SDF,SDF-Algorithms,学習成果,CS Core,3,代表的なアルゴリズムを説明,ゲーム内の代替評価を検証済み,探索の前提、整列の同値順、木とグラフの走査を選択で説明する。自由な説明と証明は直接評価しない。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,33,原典照合結果は監査記録参照
+SDF-Algorithms:学習成果:CS Core:4,SDF,SDF-Algorithms,学習成果,CS Core,4,アルゴリズムの時間・空間性能への影響を説明,ゲーム内の代替評価を検証済み,棚の規模と比較回数、再帰と反復の追加領域を比べる。実測は評価しない。[検証記録](endgame-complexity-audit.md),coverage-sdf-core.md,34,原典照合結果は監査記録参照
+SDF-Practices:トピック:CS Core:1,SDF,SDF-Practices,トピック,CS Core,1,テストケース設計を含む基礎的なテスト,検証済み,受付の境界と期待結果を比較し、仕様変更後の既存動作を試す。[検証記録](sdf-testing-debugging-audit.md),coverage-sdf-core.md,42,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:2,SDF,SDF-Practices,トピック,CS Core,2,汎用 IDE とデバッガ,部分,依頼198で反復の状態を追う固定模型。実 IDE とデバッガの利用は未評価。,coverage-sdf-core.md,43,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:3,SDF,SDF-Practices,トピック,CS Core,3,読みやすさを高めるスタイル,部分,依頼555で名前・注釈・字下げの候補を比較。一般のプログラム作成は未評価。,coverage-sdf-core.md,44,原典照合結果は監査記録参照
-SDF-Practices:トピック:CS Core:4,SDF,SDF-Practices,トピック,CS Core,4,自然言語によるモジュール機能の仕様化,部分,依頼523で説明候補と振る舞いを照合。自由な文章作成は直接評価しない。,coverage-sdf-core.md,45,原典照合結果は監査記録参照
+SDF-Practices:トピック:CS Core:4,SDF,SDF-Practices,トピック,CS Core,4,自然言語によるモジュール機能の仕様化,検証済み,工房で、入力・結果・在庫不足の応答・状態の変化を説明する。[検証記録](workshop-order-contract-audit.md),coverage-sdf-core.md,45,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:1,SDF,SDF-Practices,学習成果,CS Core,1,モジュールのテストを作り複数の設計戦略を適用,部分,1127で入力例を保存・再試験、1340で代表値と境界値、1341で状態と操作の組合せを試す。一般の戦略比較や実際のテスト記述は未評価。,coverage-sdf-core.md,46,原典照合結果は監査記録参照
-SDF-Practices:学習成果:CS Core:2,SDF,SDF-Practices,学習成果,CS Core,2,テストの限界を説明,部分,依頼23で欠陥が一部入力では現れない例、198で有限例の限界を扱う。自由な説明は未評価。,coverage-sdf-core.md,47,原典照合結果は監査記録参照
+SDF-Practices:学習成果:CS Core:2,SDF,SDF-Practices,学習成果,CS Core,2,テストの限界を説明,ゲーム内の代替評価を検証済み,工房の「数え方を直して試す」で、元の３試験に通る別の装置に対し、未試験の並びで不一致を見つけ、結果から言えることを選ぶ。自由な説明は直接評価しない。[検証記録](endgame-debug-audit.md),coverage-sdf-core.md,47,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:3,SDF,SDF-Practices,学習成果,CS Core,3,IDE 等でビルド・実行・デバッグ,部分,依頼198で固定した状態記録を読む。実開発環境の操作は直接評価しない。,coverage-sdf-core.md,48,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:4,SDF,SDF-Practices,学習成果,CS Core,4,コメント・字下げ・名前等のスタイルを適用,部分,依頼555で候補を選び動作・処理範囲と比較。自由な記述や一般の言語は未評価。,coverage-sdf-core.md,49,原典照合結果は監査記録参照
-SDF-Practices:学習成果:CS Core:5,SDF,SDF-Practices,学習成果,CS Core,5,モジュール機能をコメントとして仕様化,部分,依頼523で説明候補を選択し照合。コメントを書く能力は直接評価しない。,coverage-sdf-core.md,50,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:1,SDF,SDF-Fundamentals,トピック,CS Core,1,変数、基本型、式と評価,部分,依頼197・198で箱の値と加算、525で識別子と演算子の固定例。基本型や一般の式は未評価。,coverage-sdf-fundamentals.md,11,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:2,SDF,SDF-Fundamentals,トピック,CS Core,2,命令実行による状態遷移と制御,部分,初期の精霊の操作と依頼198の反復で状態を追跡。一般のプログラムは未評価。,coverage-sdf-fundamentals.md,12,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:3,SDF,SDF-Fundamentals,トピック,CS Core,3,代入、条件、反復、基本 I/O,部分,依頼197・198で代入・条件・列の反復を操作。一般の I/O と実言語は未評価。,coverage-sdf-fundamentals.md,13,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:4,SDF,SDF-Fundamentals,トピック,CS Core,4,関数などの部品化、引数、スコープ、抽象化、カプセル化,部分,依頼199で引数と局所の箱、52で値を覚える固定例。一般の部品設計と実言語は未評価。,coverage-sdf-fundamentals.md,14,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:5,SDF,SDF-Fundamentals,トピック,CS Core,5,ファイルと API の入出力,部分,依頼200・519・520で保存や窓口の固定模型。実ファイル・実 API の利用は未評価。,coverage-sdf-fundamentals.md,15,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:6,SDF,SDF-Fundamentals,トピック,CS Core,6,列、連想コンテナ等の利用と選択,部分,198の列走査、174の辞書、1125で注文列と在庫辞書を併用。一般の構造や用途の選択は未評価。,coverage-sdf-fundamentals.md,16,原典照合結果は監査記録参照
+SDF-Practices:学習成果:CS Core:5,SDF,SDF-Practices,学習成果,CS Core,5,モジュール機能をコメントとして仕様化,ゲーム内の代替評価を検証済み,説明文を札で組み立て、５つの例で道具の動きと照合して修正する。自由記述は直接評価しない。[検証記録](workshop-order-contract-audit.md),coverage-sdf-core.md,50,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:1,SDF,SDF-Fundamentals,トピック,CS Core,1,変数、基本型、式と評価,検証済み,工房の「灯りの在庫を式で確かめる」で数値・文字列・真偽値を識別し、演算順と型の違い、式の評価と変数の更新を区別する。[検証記録](workshop-expressions-audit.md),coverage-sdf-fundamentals.md,11,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:2,SDF,SDF-Fundamentals,トピック,CS Core,2,命令実行による状態遷移と制御,検証済み,「花札を数える手順をたどる」で箱の数、現在の札、残り、次の命令を予測する。[検証記録](workshop-flower-trace-audit.md),coverage-sdf-fundamentals.md,12,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:3,SDF,SDF-Fundamentals,トピック,CS Core,3,代入、条件、反復、基本 I/O,検証済み,「花札を数える手順をたどる」で花札の入力と出力を区別し、初期化、条件、反復の動きを選ぶ。実言語の入出力は未評価。[検証記録](workshop-flower-trace-audit.md),coverage-sdf-fundamentals.md,13,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:4,SDF,SDF-Fundamentals,トピック,CS Core,4,関数などの部品化、引数、スコープ、抽象化、カプセル化,検証済み,「給油の計算を関数にまとめる」で関数を組み立て、局所変数と呼び出し元の変数を区別し、給油器の公開操作と独立した内部状態を選ぶ。[検証記録](workshop-functions-audit.md),coverage-sdf-fundamentals.md,14,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:5,SDF,SDF-Fundamentals,トピック,CS Core,5,ファイルと API の入出力,検証済み,谷の「薬草の記録を保存し、窓口から確かめる」で、ファイルの入出力と API の取得・設定・エラーを区別する。[検証記録](valley-ledger-io-audit.md),coverage-sdf-fundamentals.md,15,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:6,SDF,SDF-Fundamentals,トピック,CS Core,6,列、連想コンテナ等の利用と選択,検証済み,港の受付で配列やリスト、辞書、集合、レコードの役割を比べ、処理に合う道具を使う。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-fundamentals.md,16,原典照合結果は監査記録参照
 SDF-Fundamentals:トピック:CS Core:7,SDF,SDF-Fundamentals,トピック,CS Core,7,ライブラリとフレームワーク,部分,依頼518で道具の呼出しとイベント処理の登録を比較。実際の環境での利用は未評価。,coverage-sdf-fundamentals.md,17,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:8,SDF,SDF-Fundamentals,トピック,CS Core,8,再帰,部分,依頼33の呼出しと戻り、526の基底条件・再帰呼出しの固定例。一般の設計と停止性は未評価。,coverage-sdf-fundamentals.md,18,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:9,SDF,SDF-Fundamentals,トピック,CS Core,9,実行時エラーの対処,部分,依頼200で読取失敗の報告と後片付けを操作。実言語の例外と他の失敗は未評価。,coverage-sdf-fundamentals.md,19,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:10,SDF,SDF-Fundamentals,トピック,CS Core,10,エラー、テスト、デバッグの基礎,部分,複数の道で命令列を試し、結果を見直す例。一般のテスト設計・デバッグは未評価。,coverage-sdf-fundamentals.md,20,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:11,SDF,SDF-Fundamentals,トピック,CS Core,11,プログラム・モジュールの文書化,部分,依頼523で倉庫の説明候補を境界例と照合。文章の作成や実コードの文書化は直接評価しない。,coverage-sdf-fundamentals.md,21,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:8,SDF,SDF-Fundamentals,トピック,CS Core,8,再帰,検証済み,「入れ子の箱に合う数え方を選ぶ」で基底条件、呼び出しと戻り、同じ入力の再呼び出し、反復との違いを判断する。[検証記録](workshop-recursion-choice-audit.md),coverage-sdf-fundamentals.md,18,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:9,SDF,SDF-Fundamentals,トピック,CS Core,9,実行時エラーの対処,検証済み,谷で読取成功・失敗の両方を試し、例外の報告・後片付けと失敗の種類に応じた対応を選ぶ。[検証記録](valley-recover-reading-audit.md),coverage-sdf-fundamentals.md,19,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:10,SDF,SDF-Fundamentals,トピック,CS Core,10,エラー、テスト、デバッグの基礎,検証済み,工房で誤った結果を再現し、途中停止・状態の比較・修正後の試験を行う。谷では読み取り失敗を扱う。[検証記録](sdf-testing-debugging-audit.md),coverage-sdf-fundamentals.md,20,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:11,SDF,SDF-Fundamentals,トピック,CS Core,11,プログラム・モジュールの文書化,検証済み,工房で道具の目的、外から使うときの約束、処理の順序を守る理由を説明する。[検証記録](workshop-order-contract-audit.md),coverage-sdf-fundamentals.md,21,原典照合結果は監査記録参照
 SDF-Fundamentals:トピック:CS Core:12,SDF,SDF-Fundamentals,トピック,CS Core,12,セキュリティを考える姿勢,部分,依頼524で画面を通らない要求とサーバー側検証を比較。一般の脅威分析・対策は未評価。,coverage-sdf-fundamentals.md,22,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:1,SDF,SDF-Fundamentals,学習成果,CS Core,1,代入・式・I/O・条件・反復を使うプログラムの開発,部分,197・198で代入・条件・反復、1127で在庫処理の条件と進み方を組み立て試験・修正する。実言語の開発は直接評価しない。,coverage-sdf-fundamentals.md,28,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:2,SDF,SDF-Fundamentals,学習成果,CS Core,2,引数を伴う関数を使うプログラムの開発,部分,依頼199で引数と戻り値を操作。実言語による開発は直接評価しない。,coverage-sdf-fundamentals.md,29,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:3,SDF,SDF-Fundamentals,学習成果,CS Core,3,複数の構造化データを使うプログラムの開発,部分,1125で注文列と在庫辞書を併用し、1126で入力を組み立てて試す。実言語による開発と一般の選択は未評価。,coverage-sdf-fundamentals.md,30,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:4,SDF,SDF-Fundamentals,学習成果,CS Core,4,ファイル I/O により複数回の実行間で永続化,部分,依頼519で保存・再開・読戻しを操作。実ファイルによる開発は直接評価しない。,coverage-sdf-fundamentals.md,31,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:2,SDF,SDF-Fundamentals,学習成果,CS Core,2,引数を伴う関数を使うプログラムの開発,ゲーム内の代替評価を検証済み,「給油の計算を関数にまとめる」で２引数の関数を組み立て、試行結果を比較し、誤った値の原因を考える。実言語の開発は直接評価しない。[検証記録](workshop-functions-audit.md),coverage-sdf-fundamentals.md,29,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:3,SDF,SDF-Fundamentals,学習成果,CS Core,3,複数の構造化データを使うプログラムの開発,ゲーム内の代替評価を検証済み,待ち行列、辞書、集合を割り当て、受付処理を実行して構造の選択結果を見直す。実言語による開発は直接評価しない。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-fundamentals.md,30,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:4,SDF,SDF-Fundamentals,学習成果,CS Core,4,ファイル I/O により複数回の実行間で永続化,ゲーム内の代替評価を検証済み,入出力の手順を選んで起動をやり直し、書込みの有無で読み戻す数が異なることを試す。実ファイルによる開発は直接評価しない。[検証記録](valley-ledger-io-audit.md),coverage-sdf-fundamentals.md,31,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:5,SDF,SDF-Fundamentals,学習成果,CS Core,5,ライブラリ・フレームワークを使う開発,部分,依頼518で制御の流れを比較。実際のライブラリ等を使う開発は未評価。,coverage-sdf-fundamentals.md,32,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:6,SDF,SDF-Fundamentals,学習成果,CS Core,6,API によるデータの取得・更新を使う開発,部分,依頼520で固定 API の取得・更新・失敗を操作。実 API を使う開発は未評価。,coverage-sdf-fundamentals.md,33,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:6,SDF,SDF-Fundamentals,学習成果,CS Core,6,API によるデータの取得・更新を使う開発,ゲーム内の代替評価を検証済み,API への要求を選び、対象の値を取得・設定・再取得する手順を試して修正する。実 API を使う開発は直接評価しない。[検証記録](valley-ledger-io-audit.md),coverage-sdf-fundamentals.md,33,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:7,SDF,SDF-Fundamentals,学習成果,CS Core,7,クラスとインスタンスを作る開発,部分,依頼521で種類から個体を作り状態を操作。実言語による定義・開発は直接評価しない。,coverage-sdf-fundamentals.md,34,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:8,SDF,SDF-Fundamentals,学習成果,CS Core,8,再帰と適切な利用を説明する,部分,依頼33・526で固定の呼出し・戻りを操作。一般の用途判断と自由な説明は未評価。,coverage-sdf-fundamentals.md,35,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:9,SDF,SDF-Fundamentals,学習成果,CS Core,9,再帰関数を開発する,部分,依頼526で条件・呼出し・戻りを選択し有限入力を試す。実言語の開発と一般の証明は未評価。,coverage-sdf-fundamentals.md,36,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:10,SDF,SDF-Fundamentals,学習成果,CS Core,10,実行時エラーを処理するプログラムの開発,部分,依頼200で失敗報告と後片付けを操作。実プログラムの開発は未評価。,coverage-sdf-fundamentals.md,37,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:11,SDF,SDF-Fundamentals,学習成果,CS Core,11,与えられたプログラムを読み動作を説明する,部分,依頼198で固定の命令札を読み、４入力の出力と偶数の合計という説明を選ぶ。実言語や自由記述の能力は直接評価しない。,coverage-sdf-fundamentals.md,38,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:12,SDF,SDF-Fundamentals,学習成果,CS Core,12,プログラムやモジュールの説明コメントを書く,部分,依頼523で候補を選び境界例と照合。文章を書く能力は直接評価しない。,coverage-sdf-fundamentals.md,39,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:13,SDF,SDF-Fundamentals,学習成果,CS Core,13,実行時の制御の流れを追跡する,部分,初期の精霊と依頼33・198〜200の固定例。任意のプログラムは未評価。,coverage-sdf-fundamentals.md,40,原典照合結果は監査記録参照
-SDF-Fundamentals:学習成果:CS Core:14,SDF,SDF-Fundamentals,学習成果,CS Core,14,識別子・演算子・オペランド等を用語で識別,部分,依頼525で代入と二項式の札を識別。一般の構文・言語は未評価。,coverage-sdf-fundamentals.md,41,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:8,SDF,SDF-Fundamentals,学習成果,CS Core,8,再帰と適切な利用を説明する,ゲーム内の代替評価を検証済み,入れ子、一列、参照の輪、深さの上限に応じて再帰、反復、作業リストを選ぶ。自由な説明は直接評価しない。[検証記録](workshop-recursion-choice-audit.md),coverage-sdf-fundamentals.md,35,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:9,SDF,SDF-Fundamentals,学習成果,CS Core,9,再帰関数を開発する,ゲーム内の代替評価を検証済み,「止まらない手順を直す」で積を求める規則を組み立て、空や０を含む列で試して戻り値を基に修正する。実言語の開発は直接評価しない。[検証記録](endgame-recursion-audit.md),coverage-sdf-fundamentals.md,36,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:10,SDF,SDF-Fundamentals,学習成果,CS Core,10,実行時エラーを処理するプログラムの開発,ゲーム内の代替評価を検証済み,失敗報告と成功・失敗両方での後片付けを組み合わせ、試験結果を比較して修正する。プログラムの自由記述は評価しない。[検証記録](valley-recover-reading-audit.md),coverage-sdf-fundamentals.md,37,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:11,SDF,SDF-Fundamentals,学習成果,CS Core,11,与えられたプログラムを読み動作を説明する,ゲーム内の代替評価を検証済み,「花札を数える手順をたどる」で２つのプログラムを読み、複数入力に対する出力と処理対象の違いを判断する。自由な説明は直接評価しない。[検証記録](workshop-flower-trace-audit.md),coverage-sdf-fundamentals.md,38,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:12,SDF,SDF-Fundamentals,学習成果,CS Core,12,プログラムやモジュールの説明コメントを書く,ゲーム内の代替評価を検証済み,道具の目的と内部のコメントを選び、入力・結果・失敗・在庫更新の説明を組み立てる。自由記述は評価しない。[検証記録](workshop-order-contract-audit.md),coverage-sdf-fundamentals.md,39,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:13,SDF,SDF-Fundamentals,学習成果,CS Core,13,実行時の制御の流れを追跡する,検証済み,「花札を数える手順をたどる」で繰り返しの実行順、空入力で通る命令、途中終了を選ぶ。任意のプログラムは未評価。[検証記録](workshop-flower-trace-audit.md),coverage-sdf-fundamentals.md,40,原典照合結果は監査記録参照
+SDF-Fundamentals:学習成果:CS Core:14,SDF,SDF-Fundamentals,学習成果,CS Core,14,識別子・演算子・オペランド等を用語で識別,検証済み,工房の「灯りの在庫を式で確かめる」で、式の名前・演算子・オペランドと、単項・二項の違いを判断する。任意の構文は未評価。[検証記録](workshop-expressions-audit.md),coverage-sdf-fundamentals.md,41,原典照合結果は監査記録参照
 SDF-SEP:トピック:CS Core:1,SDF,SDF-SEP,トピック,CS Core,1,プログラムの知的財産権,部分,269で架空の利用条件を比較。権利の帰属や法域ごとの扱いは未評価。,coverage-sdf-sep.md,9,原典照合結果は監査記録参照
 SDF-SEP:トピック:CS Core:2,SDF,SDF-SEP,トピック,CS Core,2,剽窃と学術的誠実性,部分,270で出典と貢献の表示を選択。引用判断全般は未評価。,coverage-sdf-sep.md,10,原典照合結果は監査記録参照
 SDF-SEP:トピック:CS Core:3,SDF,SDF-SEP,トピック,CS Core,3,開発したコードに関する責任・法的責任,部分,360で架空の不具合の報告と検査。一般の法的責任は未評価。,coverage-sdf-sep.md,11,原典照合結果は監査記録参照
