@@ -1,6 +1,15 @@
+import {linkArrival,linkChoices} from './link-choice.js';
+import {transportRecovery} from './transport-needs.js';
+
 // Each request carries the facts needed for its own two situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
 const sequence=(prompt,choices,answer,hint)=>({...scenario(prompt,choices,answer,hint),mode:'sequence'});
+const smallNear=linkArrival('small','near').arrival;
+const smallWide=linkArrival('small','wide').arrival;
+const largeNear=linkArrival('large','near').arrival;
+const largeWide=linkArrival('large','wide').arrival;
+const live=transportRecovery('datagram',false,false).delivered.join('・');
+const complete=transportRecovery('stream',false,true).delivered.join('・');
 export const newEntrances={
  'workshop-steps':{region:'workshop',title:'ノノへのお願いを並べる',goal:'お願いを順番にたどって目的地を確かめる',person:'lira',
   endingAlt:'矢印の札を並べたリラの横で、ノノが目印の灯りまでたどり着く',
@@ -72,6 +81,17 @@ export const newEntrances={
   scenarios:[
    scenario('旅人は観測した場所を記録したい。携帯道具に用意する機能は？',['何も確認せず常に位置を公開する','旅人の許可を得て、現在地を記録する','場所を記録せず色だけ変える'],[1],'本人に確認し、現在地を記録できるようにします。'),
    scenario('山では通信が届かない。観測を後から届けるための機能は？',['通信がない間は記録しない','端末に記録を保存し、通信できたら送る','通信がないことを隠して記録を消す'],[1],'通信できない間も端末に保存し、後で送ります。')]},
+ 'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
+  endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',
+  intro:`近い細道は１刻に${linkChoices.near.rate}枚送り、出た札は${linkChoices.near.propagation}刻で着く。遠い広道は１刻に${linkChoices.wide.rate}枚送り、出た札は${linkChoices.wide.propagation}刻で着くよ。回線は空いているとしよう。束が着くまでの時間は、全部を送り出す時間に、最後の札が進む時間を足したものだよ。`,
+  lesson:`天気の合図は近い細道で${smallNear}刻、遠い広道で${smallWide}刻。新しい合図が古い合図に取って代わるので、欠けた札を待ちません。地図の束は損失がなければ細道で${largeNear}刻、広道で${largeWide}刻。広い帯域で、１刻に多くの札を送り出せます。地図のように欠けを復旧して順序をそろえたいときには、たとえば TCP の再送と順序制御が役立ちます。実際の到着時刻は混雑や再送の成否でも変わります。`,
+  scenarios:[
+   scenario('２枚の天気の合図は４刻以内に届けたい。別の試験では、番号２の合図が落ち、番号３が届いた。次々と変わる天気を知りたいので、古い合図が欠けても新しいものはすぐ見たい。回線と受け取り方は？',
+    ['近い細道。２の再送を待ってから３を見る','近い細道。２を待たずに３を見る','遠い広道。２を待たずに３を見る'],
+    [1],`細道なら${smallNear}刻、広道では${smallWide}刻です。この試験では届いた${live}を見て、欠けた２を待たなくても天気を更新できます。`),
+   scenario('地図の束は12枚。損失がなければ８刻以内に届けたい。別の試験では、地図を３組に分けると２組目が落ち、３組目が届いた。地図を使うには全部が必要で、欠けがあれば復旧を待てる。回線と受け取り方は？',
+    ['近い細道。欠けを再送して順序をそろえる','遠い広道。届いた組だけで作業を始める','遠い広道。欠けを再送して順序をそろえる'],
+    [2],`細道では${largeNear}刻、広道なら${largeWide}刻です。欠けた２組目が再送で届けば、${complete}の順でそろいます。`)]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){

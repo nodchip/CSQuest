@@ -10,7 +10,7 @@ async page=>{
    const openGroup=async()=>{
     await p.locator('#sky-open-quests').click();
     for(let i=0;i<20;i++){
-     const group=p.getByRole('button',{name:/宛先と送信口を確かめる/});
+     const group=p.getByRole('button',{name:/宛先と送り方を確かめる/});
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});
      if(!await next.count())break;

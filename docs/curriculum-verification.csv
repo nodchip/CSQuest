@@ -33,3 +33,5 @@ SEP-Privacy:outcome:cs-core:1,guide-privacy-safeguards,docs/endgame-privacy-audi
 SEP-Privacy:outcome:cs-core:3,guide-privacy-identity,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
 NC-Applications:outcome:cs-core:3,tower-name-lab,docs/endgame-dns-trace-audit.md,tests/endgame-names.test.js,docs/endgame-dns-trace-audit.md
 NC-Applications:topic:cs-core:4,tower-http-request;tower-http-compare;tower-http-repair;tower-etagmap-unchanged;tower-etagmap-changed;tower-etagmap-compare;tower-name-lab,docs/endgame-application-protocols-audit.md,tests/endgame-http.test.js,docs/endgame-application-protocols-audit.md
+NC-Applications:topic:cs-core:3,tower-network-needs,docs/endgame-network-needs-audit.md,tests/new-entrances.test.js,docs/endgame-network-needs-audit.md
+NC-Applications:outcome:cs-core:2,tower-network-needs,docs/endgame-network-needs-audit.md,tests/new-entrances.test.js,docs/endgame-network-needs-audit.md

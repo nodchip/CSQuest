@@ -26,3 +26,13 @@ test('shared cart must be returned before the other worker can use it',()=>{
   assert.equal(checkNewEntrance('harbor-parallel',i,[...scene.answer].reverse()),false);
  }
 });
+
+test('weather updates prioritize timely delivery and maps prioritize capacity and completeness',()=>{
+ const id='tower-network-needs';
+ assert.equal(checkNewEntrance(id,0,[1]),true);
+ assert.equal(checkNewEntrance(id,0,[0]),false);
+ assert.equal(checkNewEntrance(id,0,[2]),false);
+ assert.equal(checkNewEntrance(id,1,[2]),true);
+ assert.equal(checkNewEntrance(id,1,[0]),false);
+ assert.equal(checkNewEntrance(id,1,[1]),false);
+});
