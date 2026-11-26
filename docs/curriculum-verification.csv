@@ -276,3 +276,13 @@ AI-ML:topic:cs-core:2.a,observatory-feature-basis,docs/observatory-feature-basis
 AI-ML:topic:cs-core:6.b,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
 AI-ML:topic:non-core:23.a,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
 AI-ML:topic:non-core:23.b,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
+AI-ML:topic:cs-core:6.c,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:cs-core:8.a,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:ka-core:12.a,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:ka-core:12.c,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:non-core:18.c,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:non-core:22.a,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:non-core:22.f,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:non-core:23.c,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:outcome:unspecified:8,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:outcome:unspecified:11,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md

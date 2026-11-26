@@ -1,3 +1,4 @@
+import {learnedCurveCards,learnedForwardCards,learnedSpaceCards,learnedTransferCards,learnedUpdateCards} from './observatory-learned-features.js';
 import {basisAssumptionCards,basisCurveCards,basisProductCards,basisShapeCards,basisSquareCards} from './observatory-feature-basis.js';
 import {treeBagCards,treeBoostCards,treeForestCards,treeOobCards,treeVoteCards} from './observatory-tree-votes.js';
 import {decisionGrowCards,decisionPruneCards,decisionRegressionCards,decisionRouteCards,decisionSplitCards} from './observatory-decision-tree.js';
@@ -906,6 +907,17 @@ export const newEntrances={
    {...scenario('水晶は温度によって明るくなったり暗くなったりします。温度をそのまま使う予測と、二乗の列も使う予測を比べます。正しい説明を３つ選びましょう。',basisCurveCards,[0,2,3],'係数の掛け方は同じでも、掛ける値を変えると表せる形が変わります。'),operationTrial:'basis-curve'},
    {...scenario('風の強さによって、温度が明るさに与える影響が変わると考えます。温度と風の積を新しい列にするとき、正しい説明を３つ選びましょう。',basisProductCards,[0,1,3],'温度に掛かる値を、風の強さに応じて変えられると考えましょう。'),operationTrial:'basis-product'},
    {...scenario('同じ手本で作った予測でも、まだ見ていない２枚の札について答えが分かれました。その２枚に０か１を付ける４通りを、すべて同じ重みで比べます。正しい説明を３つ選びましょう。',basisAssumptionCards,[0,1,3],'同じ２枚について、ある予測を正しくする正解の組と、同じ予測を外す正解の組を考えます。'),operationTrial:'basis-assumptions'},
+  ]},
+ 'observatory-learned-features':{region:'observatory',title:'二枚の鏡が覚えた模様を調べる',goal:'学習で変わった鏡の映り方を見て、別の鑑定にも使ってみる',person:'sena',
+  endingAlt:'セナと旅人が、観測所で二枚の鏡を通った模様の光を紙に映す',
+  intro:'札には、横と縦それぞれに光の印があるよ。片方だけが光る札を見分けるため、二枚の鏡を順に通してみよう。鏡の調整を始める前とあとでは、途中の光がどう変わるかな。',
+  lesson:'ニューラルネットワークでは、前の段の値を次へ渡し、正解との損失から各段の係数を更新します。中間層が学んだ特徴は別の分類に使うこともできます。その特徴が役立つかは、新しい分類で何を見分けたいかによります。',
+  scenarios:[
+   {...scenario('横と縦が０か１の手本を二枚の鏡に通します。片方だけが１なら種類１とします。各段で何を計算するか、正しい説明を３つ選びましょう。',learnedForwardCards,[0,2,3],'新しい札を仕分けるときは、横と縦の印だけを鏡に渡します。'),operationTrial:'learned-forward'},
+   {...scenario('４枚を通した結果を正解と比べて、鏡の調整を１回行います。どんな計算で係数を変えるか、正しい説明を３つ選びましょう。',learnedUpdateCards,[1,2,3],'手前の係数を変えると、その値を受け取る次の段にも影響します。'),operationTrial:'learned-update'},
+   {...scenario('同じ４枚で調整を繰り返し、０・100・1000・2000回の記録を並べます。曲線の読み取り方について、正しい説明を３つ選びましょう。',learnedCurveCards,[0,1,3],'縦軸の値は、訓練に使った４枚で計算しています。'),operationTrial:'learned-curve'},
+   {...scenario('中間層の二つの値を、横と縦の座標として描きます。調整前の二段目、調整後の一段目と二段目の図を比べ、正しい説明を３つ選びましょう。',learnedSpaceCards,[0,1,3],'同じ札でも、係数が変わると図に出る場所が変わります。'),operationTrial:'learned-space'},
+   {...scenario('訓練した鏡を固定し、新しく手本を２枚だけ用意します。「縦と横の片方だけが明るいか」と「横が明るいか」の二つの分類を、別の８枚で試します。結果を読んで正しい説明を３つ選びましょう。',learnedTransferCards,[1,2,3],'２つの分類で、元の値と途中の段の値のどちらが役立つかは同じとは限りません。'),operationTrial:'learned-transfer'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

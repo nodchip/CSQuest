@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {drawLearnedLoss,drawLearnedSpace,runLearnedCurve,runLearnedForward,runLearnedSpace,runLearnedTransfer,runLearnedUpdate} from './observatory-learned-features.js';
 import {runBasisAssumptions,runBasisCurve,runBasisProduct,runBasisShapes,runBasisSquare} from './observatory-feature-basis.js';
 import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} from './observatory-tree-votes.js';
 import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
@@ -4863,6 +4864,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'learned-forward':{button:'observatory-learned-features-trial',label:'札を二枚の鏡に通す',success:'二段の映り方と予測を確かめました',run:runLearnedForward},
+ 'learned-update':{button:'observatory-learned-features-trial',label:'鏡を一回調整する',success:'損失から各段の係数を更新しました',run:runLearnedUpdate},
+ 'learned-curve':{button:'observatory-learned-features-trial',label:'訓練の損失を曲線に描く',success:'調整とともに損失が変わりました',run:runLearnedCurve,draw:drawLearnedLoss},
+ 'learned-space':{button:'observatory-learned-features-trial',label:'中間層を図に映す',success:'途中の段で覚えた特徴を調べました',run:runLearnedSpace,draw:drawLearnedSpace},
+ 'learned-transfer':{button:'observatory-learned-features-trial',label:'二つの分類に鏡を使う',success:'特徴を使い回せる範囲を確かめました',run:runLearnedTransfer},
  'basis-shapes':{button:'observatory-feature-basis-trial',label:'札を三つの測り方で比べる',success:'模様を見分ける手がかりを選びました',run:runBasisShapes},
  'basis-square':{button:'observatory-feature-basis-trial',label:'値と二乗で拾う水晶を比べる',success:'二乗で両側の水晶を拾いました',run:runBasisSquare},
  'basis-curve':{button:'observatory-feature-basis-trial',label:'二乗の列で明るさを予測する',success:'曲がった変化を予測できました',run:runBasisCurve},
@@ -5060,6 +5066,7 @@ function newQuest(){
   const {ok,lines,plot}=operationTrial.run(selected);
   trialsPassed=ok;
   const report=app.querySelector('#'+trialResults);
+  report.classList.add('quest-trial-results');
   report.innerHTML=`<h4 tabindex="-1">${ok?operationTrial.success:'操作の選び方と結果を確認しましょう'}</h4>${lines.length?`<ol>${lines.map(line=>`<li>${line}</li>`).join('')}</ol>`:'<p>操作を選んでから試しましょう。</p>'}`;
   operationTrial.draw?.(report,plot);
   report.querySelector('h4').focus();

@@ -1,7 +1,7 @@
 import {irisCalibrationResult} from './iris-calibration.js';
 import {irisLogisticCandidates,irisLogisticEvaluate} from './iris-logistic.js';
 import {logisticWorkshopTrace} from './logistic-workshop.js';
-import {drawPercentageChart} from './quest-percentage-chart.js';
+import {drawQuestChart} from './quest-chart.js';
 import {rocRanking} from './roc-curve.js';
 
 export const rankingOddsCards=[
@@ -118,7 +118,7 @@ export function runRankingRoc(choice){
 }
 
 export function drawRankingRoc(report,plot){
- drawPercentageChart(report,{
+ drawQuestChart(report,{
   caption:'ROC 曲線。横軸は誤って拾った割合、縦軸は正しく拾った割合（％）。実線はアヤメの判定、破線は偶然の順位の目安。',
   ticks:[0,50,100].map(value=>[value/100,value]),
   series:[

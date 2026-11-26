@@ -1,4 +1,4 @@
-import {drawPercentageChart} from './quest-percentage-chart.js';
+import {drawQuestChart} from './quest-chart.js';
 import {evaluateIrisCurve,irisCurveSizes} from './iris-curve.js';
 import {fitLampLine} from './observatory-lamp-regression.js';
 
@@ -104,7 +104,7 @@ export function runCurveManage(choice){
 }
 
 export function drawLearningCurve(report,plot){
- drawPercentageChart(report,{
+ drawQuestChart(report,{
   caption:'１近傍の学習曲線。横軸は訓練の件数、縦軸は正解率（％）。実線は訓練、破線は検証。',
   ticks:[0,20,40,60].map(value=>[value/60,value]),
   series:[

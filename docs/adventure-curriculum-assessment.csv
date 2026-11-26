@@ -858,3 +858,13 @@ AI-ML:トピック:CS Core:2a,observatory-feature-basis,検証済み,同じ手�
 AI-ML:トピック:CS Core:6b,observatory-feature-basis,検証済み,元の値と二乗で分類の境目を比べ、二乗を線形予測の別の列として学習する。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:23a,observatory-feature-basis,検証済み,面積・幅・高さ・位置を比較し、目的に合わせて同じ模様を見分けるための特徴を選ぶ。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:23b,observatory-feature-basis,検証済み,二乗や積を追加した基底で係数を学び、曲がり方、組み合わせ効果、別の手本での誤差を比較する。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
+AI-ML:トピック:CS Core:6c,observatory-learned-features,検証済み,手本で学習する前後の中間層を比べ、学習した二つの値を新しい特徴として使う。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:CS Core:8a,observatory-learned-features,検証済み,二枚の鏡で順伝播を追い、正解との損失から各段の係数を調整する。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:KA Core:12a,observatory-learned-features,検証済み,二つの入力から２中間層を順に通り、最終出力を計算する。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:KA Core:12c,observatory-learned-features,検証済み,２中間層の活性値を座標とし、訓練前後と段の違いを散布図と数値で確認する。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:18c,observatory-learned-features,検証済み,４手本、２隠れ層の損失と勾配を計算し、全段で１回更新した後の損失と訓練曲線を読む。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:22a,observatory-learned-features,検証済み,非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:22f,observatory-learned-features,検証済み,学習した中間層を固定し、同じ手本と未使用の８件で二つの分類に使い、正解数を比べる。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:23c,observatory-learned-features,検証済み,学習で獲得した二つの活性値を図にし、入力値と中間層を別の分類に使う。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:学習成果:未記載:8,observatory-learned-features,検証済み,代替評価。順伝播、損失、連鎖律を使った更新と、学習後の表現の変化について正しい記述を選ぶ。自由記述は評価外。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:学習成果:未記載:11,observatory-learned-features,検証済み,代替評価。ゲーム内で学習曲線と活性値の散布図を作り、軸と変化を読む。TensorBoard の設定や操作は評価外。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
