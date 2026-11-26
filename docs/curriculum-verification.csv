@@ -272,3 +272,7 @@ AI-ML:topic:ka-core:11.a,observatory-tree-votes,docs/observatory-tree-votes-audi
 AI-ML:topic:non-core:28.a,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
 AI-ML:topic:non-core:28.b,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
 AI-ML:topic:non-core:28.c,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
+AI-ML:topic:cs-core:2.a,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
+AI-ML:topic:cs-core:6.b,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
+AI-ML:topic:non-core:23.a,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md
+AI-ML:topic:non-core:23.b,observatory-feature-basis,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,docs/observatory-feature-basis-audit.md

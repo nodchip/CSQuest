@@ -854,3 +854,7 @@ AI-ML:トピック:KA Core:11a,observatory-tree-votes,検証済み,同じ判定�
 AI-ML:トピック:Non-core:28a,observatory-tree-votes,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。２種類、２特徴の教材で、自由な実装は評価外。,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:28b,observatory-tree-votes,検証済み,記録を木ごとに復元抽出する方法と、誤りに合わせて手本の重みを更新する逐次学習を実測値で比べる。２種類、２特徴の教材で、自由な実装は評価外。,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:28c,observatory-tree-votes,検証済み,各節の特徴候補を抽出し直した９本の木を作る。未抽出の札での評価を、取り置いたテストの評価と区別する。２種類、２特徴の教材で、自由な実装は評価外。,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,実装時の教材照合
+AI-ML:トピック:CS Core:2a,observatory-feature-basis,検証済み,同じ手本を保つ未観測の正解を全列挙し、一様なときの平均と偏りがあるときの差を比較する。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
+AI-ML:トピック:CS Core:6b,observatory-feature-basis,検証済み,元の値と二乗で分類の境目を比べ、二乗を線形予測の別の列として学習する。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:23a,observatory-feature-basis,検証済み,面積・幅・高さ・位置を比較し、目的に合わせて同じ模様を見分けるための特徴を選ぶ。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:23b,observatory-feature-basis,検証済み,二乗や積を追加した基底で係数を学び、曲がり方、組み合わせ効果、別の手本での誤差を比較する。固定例で、自由な設計や証明は評価外。,docs/observatory-feature-basis-audit.md,tests/observatory-feature-basis.test.js,実装時の教材照合

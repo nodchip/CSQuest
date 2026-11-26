@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runBasisAssumptions,runBasisCurve,runBasisProduct,runBasisShapes,runBasisSquare} from './observatory-feature-basis.js';
 import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} from './observatory-tree-votes.js';
 import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
 import {drawRankingRoc,runRankingCalibration,runRankingFit,runRankingOdds,runRankingRoc,runRankingThresholds,runRankingTrain} from './observatory-probability-ranking.js';
@@ -4862,6 +4863,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'basis-shapes':{button:'observatory-feature-basis-trial',label:'札を三つの測り方で比べる',success:'模様を見分ける手がかりを選びました',run:runBasisShapes},
+ 'basis-square':{button:'observatory-feature-basis-trial',label:'値と二乗で拾う水晶を比べる',success:'二乗で両側の水晶を拾いました',run:runBasisSquare},
+ 'basis-curve':{button:'observatory-feature-basis-trial',label:'二乗の列で明るさを予測する',success:'曲がった変化を予測できました',run:runBasisCurve},
+ 'basis-product':{button:'observatory-feature-basis-trial',label:'温度と風の積を使って比べる',success:'風に応じて温度の効き方が変わりました',run:runBasisProduct},
+ 'basis-assumptions':{button:'observatory-feature-basis-trial',label:'未観測の札を４通りで比べる',success:'同じ手本から違う予測が出る理由を確かめました',run:runBasisAssumptions},
  'tree-votes':{button:'observatory-tree-votes-trial',label:'票の重みを変えて数える',success:'票の重みで判定が変わりました',run:runTreeVotes},
  'tree-bagging':{button:'observatory-tree-votes-trial',label:'札を引いて９本の木を作る',success:'異なる手本から木の判定を合わせました',run:runTreeBagging},
  'tree-forest':{button:'observatory-tree-votes-trial',label:'質問のくじを加えて比べる',success:'くじで選ぶ特徴の違いを確認しました',run:runTreeForest},

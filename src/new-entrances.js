@@ -1,3 +1,4 @@
+import {basisAssumptionCards,basisCurveCards,basisProductCards,basisShapeCards,basisSquareCards} from './observatory-feature-basis.js';
 import {treeBagCards,treeBoostCards,treeForestCards,treeOobCards,treeVoteCards} from './observatory-tree-votes.js';
 import {decisionGrowCards,decisionPruneCards,decisionRegressionCards,decisionRouteCards,decisionSplitCards} from './observatory-decision-tree.js';
 import {rankingCalibrationCards,rankingFitCards,rankingOddsCards,rankingRocCards,rankingThresholdCards,rankingTrainCards} from './observatory-probability-ranking.js';
@@ -894,6 +895,17 @@ export const newEntrances={
    {...scenario('木は９本です。ランダムフォレストでは、分かれ道ごとに使える特徴をくじで選びます。バギングとの違いを比べる正しい説明を３つ選びましょう。',treeForestCards,[0,1,3],'この森では枝を作るたびに、長さと幅のどちらで質問を考えるか決めます。'),operationTrial:'tree-forest'},
    {...scenario('どの木がどの札を引いたか、記録があります。訓練用の札でも、その札を見ていない木があれば試せます。正しい説明を３つ選びましょう。',treeOobCards,[1,2,3],'１枚の札を評価するときは、その札を引いた木を投票から外しましょう。'),operationTrial:'tree-oob'},
    {...scenario('AdaBoost では木を１本ずつ作ります。札には次の木にとっての重要さ、木には投票時の重みを付けます。正しい説明を３つ選びましょう。',treeBoostCards,[0,1,3],'次の木がどんな札を間違えたかによって、誤りの重みが変わります。'),operationTrial:'tree-boosting'},
+  ]},
+ 'observatory-feature-basis':{region:'observatory',title:'観測の手がかりを作り直す',goal:'模様の大きさや測定値の組み合わせを、新しい手がかりにする',person:'sena',
+  endingAlt:'セナと旅人が、模様札と水晶用の計器を観測所の机に並べる',
+  intro:'同じ正方形でも、札の端に描いてあると別の模様に見えるね。何を数字にして残すかで、見分け方が変わりそう。水晶を測った記録でも、新しい手がかりを作れるか試してみよう。',
+  lesson:'特徴を作るときは、予測に使う違いと、同じものとして扱いたい違いを考えます。二乗や積を新しい列にする基底展開では、係数を掛けて足す形でも、元の測定値に対する曲がり方や組み合わせの効き方を表せます。',
+  scenarios:[
+   {...scenario('２枚には同じ大きさの正方形、１枚には横一列、もう１枚には斜めに２マスが塗られています。場所が違っても同じ形を分けられる特徴を考えます。正しい説明を３つ選びましょう。',basisShapeCards,[0,2,3],'何を同じとみなすかで、残すべき情報が変わります。'),operationTrial:'basis-shapes'},
+   {...scenario('中央を０として、−2・−1・1・2に水晶があります。中央から離れた両端の２つだけを拾いたいとき、正しい説明を３つ選びましょう。',basisSquareCards,[1,2,3],'負の値も正の値も、二乗すると０以上になります。'),operationTrial:'basis-square'},
+   {...scenario('水晶は温度によって明るくなったり暗くなったりします。温度をそのまま使う予測と、二乗の列も使う予測を比べます。正しい説明を３つ選びましょう。',basisCurveCards,[0,2,3],'係数の掛け方は同じでも、掛ける値を変えると表せる形が変わります。'),operationTrial:'basis-curve'},
+   {...scenario('風の強さによって、温度が明るさに与える影響が変わると考えます。温度と風の積を新しい列にするとき、正しい説明を３つ選びましょう。',basisProductCards,[0,1,3],'温度に掛かる値を、風の強さに応じて変えられると考えましょう。'),operationTrial:'basis-product'},
+   {...scenario('同じ手本で作った予測でも、まだ見ていない２枚の札について答えが分かれました。その２枚に０か１を付ける４通りを、すべて同じ重みで比べます。正しい説明を３つ選びましょう。',basisAssumptionCards,[0,1,3],'同じ２枚について、ある予測を正しくする正解の組と、同じ予測を外す正解の組を考えます。'),operationTrial:'basis-assumptions'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',
