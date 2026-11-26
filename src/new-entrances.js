@@ -1,3 +1,4 @@
+import {queryDivisionCards,queryJoinCards,queryProjectionCards,querySetCards} from './valley-query-cards.js';
 import {databaseBufferCards,databaseComponentCards,databaseIndependenceCards,databaseJournalCards,databaseOrderCards,databasePlanCards} from './valley-database-pipeline.js';
 import {somGridMoveCards,somGridQualityCards,somGridReadCards,somGridScheduleCards,somGridWinnerCards} from './observatory-som-grid.js';
 import {mixtureCompareCards,mixtureExpectationCards,mixtureMaximizationCards,mixtureModelCards,mixtureRepeatCards} from './observatory-soft-clusters.js';
@@ -716,6 +717,18 @@ export const newEntrances={
    {...scenario('窓口の作業場所には、読み込んだページを４枚まで置けます。同じ問い合わせをもう一度受けたとき、正しい説明を３つ選びましょう。',databaseBufferCards,[0,2,3],'前の問い合わせに使ったページがまだ置いてあれば、保存先へ取りに行かずに使えます。'),operationTrial:'db-buffer'},
    {...scenario('薬草４束の注文を受けました。在庫を減らす操作と、注文の札を記録する操作があります。片方で失敗したときの扱いを含め、正しい説明を３つ選びましょう。',databaseJournalCards,[1,2,3],'在庫と注文が食い違わないよう、両方を一緒に確定できるか考えます。'),operationTrial:'db-journal'},
    {...scenario('配達札に直接書いていた村名を、村番号と村の表に分けます。窓口では今までと同じ名前の列を使いたいそうです。この変更について正しい説明を３つ選びましょう。',databaseIndependenceCards,[0,1,3],'窓口で見える表を組み立てるビューに、新しい台帳の結び付け方を書けます。'),operationTrial:'db-independence'},
+  ]},
+ 'valley-query-cards':{region:'valley',title:'問い合わせの札を組み立てる',goal:'配達台帳で探したい行を、SQL の札をつないで取り出す',person:'yuno',
+  endingAlt:'薬草の絵が付いた配達札を整理し、ユノが旅人に見せる',
+  intro:'村の名前は村の表、薬草と束数は配達の表に書いてあるの。探したいものが変わるたびに、台帳係への注文も変わるでしょう。注文を伝える SQL の札を組み合わせて、どんな答えが返るか確かめよう。',
+  lesson:'SQL では探し方の手順を指示せず、ほしい結果を指定します。結合で表の行を組にし、選択で条件に合う行を選び、射影で列を取り出します。表の和、共通部分、差や「必要なものがすべてそろう」という条件も表せます。',
+  scenarios:[
+   {...sequence('10束以上の配達について、村名と束数を取り出しましょう。SELECT（返す列）、FROM（元の表）、JOIN（結ぶ条件）、WHERE（残す条件）の順に札を置きます。',queryJoinCards,[2,1,3,0],'村番号が一致する配達を結びます。10束ちょうどの配達も残しましょう。'),operationTrial:'sql-join-cards'},
+   {...scenario('配達を受けた村の名前を、同じ村が何度届けても１回だけ表示しましょう。返す列を決める札を選びます。',queryProjectionCards,[1],'DISTINCT で、返す列の値がすべて同じ行を１つにまとめられます。'),operationTrial:'sql-projection-cards'},
+   {...scenario('朝の便が届いた村は A・B・B、夕の便が届いた村は A・C です。朝か夕のどちらかに届いた村を、重複を除いて答える札を選びましょう。',querySetCards,[1],'朝と夕の両方を合わせる和のうち、重複を除くものを使います。'),operationTrial:'sql-union-cards'},
+   {...scenario('朝は A・B・B、夕は A・C です。朝と夕の両方で届いた村を答える札を選びましょう。',querySetCards,[2],'両方にある村だけを残す共通部分を使います。'),operationTrial:'sql-intersect-cards'},
+   {...scenario('朝は A・B・B、夕は A・C です。朝に届いて、夕には届いていない村を答える札を選びましょう。',querySetCards,[3],'朝の表から夕の表にある村を除く差を使います。'),operationTrial:'sql-except-cards'},
+   {...scenario('必要な薬草は薄荷（mint）とセージ（sage）。東の村には両方、北には薄荷だけ、川にはセージだけが届き、丘にはまだ何も届いていません。必要な薬草がすべて届いた村を選ぶには、どの条件を付けますか？',queryDivisionCards,[1],'届いていない必需品を内側の NOT EXISTS で探し、外側でも NOT EXISTS を使って、そのような必需品が一つもない村を残します。'),operationTrial:'sql-division-cards'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

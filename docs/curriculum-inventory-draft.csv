@@ -967,13 +967,13 @@ DM-Core:トピック:CS Core:7,DM,DM-Core,トピック,CS Core,7,大量データ
 DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみによるアプリケーションの支援,部分,依頼520で薬草記録の作成・取得・更新・削除と削除後の取得を操作。固定された例であり、実アプリや一般の設計は未評価。,coverage-dm-core.md,18,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,部分,依頼190・193・293・294で複製、集合の重なり、取引と結合の固定模型。実際の分散 DB・クラウドは未評価。,coverage-dm-core.md,19,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,部分,依頼189で同じ配達を表・項目名付きの札・自由な文章で表し、分類と束数の読み方を比較。一般のデータ形式や処理方式の網羅は未評価。,coverage-dm-core.md,20,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,部分,依頼12・13・124で条件選択と結合の固定例を操作。実際の SQL 記述は直接評価しない。,coverage-dm-core.md,21,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,検証済み,依頼 `valley-query-cards` で、読み取り手順を指定せず、ほしい列と条件を SQL の札で指定する。,coverage-dm-core.md,21,原典照合結果は監査記録参照
 DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,部分,依頼1226で発生時刻と処理時刻による時間窓を比較。一般のストリーム処理システム、保持・障害や構造化データを支える仕組みは未評価。,coverage-dm-core.md,22,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:1,DM,DM-Core,学習成果,CS Core,1,DB システムの利点を４つ以上挙げる,部分,依頼123で４つの仕組みと結果を比較。自由な列挙と一般の運用上の利点は未評価。,coverage-dm-core.md,28,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:2,DM,DM-Core,学習成果,CS Core,2,関係 DB システムの構成要素を列挙,ゲーム内の代替評価を検証済み,構成要素と役割の組を選ぶ。自由な列挙と製品ごとの違いは評価外。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,29,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:3,DM,DM-Core,学習成果,CS Core,3,構成要素による問い合わせ処理を追う,ゲーム内の代替評価を検証済み,処理の札を並べ、無効な列の停止と、書き換え・計画・実行・返却の試行を確認する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,30,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:4,DM,DM-Core,学習成果,CS Core,4,データ独立性の価値を論じる,ゲーム内の代替評価を検証済み,物理の読み方と論理表を個別に変え、既存の問い合わせが使える条件を選ぶ。自由な説明は評価外。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,31,原典照合結果は監査記録参照
-DM-Core:学習成果:CS Core:5,DM,DM-Core,学習成果,CS Core,5,選択・射影・結合を含む SQL を作る,部分,依頼664で固定データの行選択・内部結合・列の取り出しを順に実行。SQL の記述や任意の問い合わせ作成は直接評価しない。,coverage-dm-core.md,32,原典照合結果は監査記録参照
+DM-Core:学習成果:CS Core:5,DM,DM-Core,学習成果,CS Core,5,選択・射影・結合を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で４つの句を順に置き、村名と10束以上の配達数量を取り出す。構文の自由記述は評価外。,coverage-dm-core.md,32,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:6,DM,DM-Core,学習成果,CS Core,6,正しい取引管理の４性質を列挙,完了,1225で原子性・一貫性・分離性・永続性を８条件の例に対応づける。自由記述による列挙は方針上評価せず、選択操作で代替する。,coverage-dm-core.md,33,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:7,DM,DM-Core,学習成果,CS Core,7,繰返しデータを排除する利点を説明,部分,依頼67と1227で更新・挿入・削除の異常と分解を比較。自由な説明や一般の分解は未評価。,coverage-dm-core.md,34,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の並列処理を概説,部分,依頼130で４箱を２人に分け小計を集約。実基盤や一般の処理は未評価。,coverage-dm-core.md,35,原典照合結果は監査記録参照
@@ -1061,9 +1061,9 @@ DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選
 DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,部分,依頼89で検索列に名前を添え、可視性が確認済みなら元の台帳頁を読まずに返せる固定例を比較。実際の索引作成や一般の設計は未評価。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
-DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,部分,依頼12・13・125・126・664などで行選択・結合・射影・集合操作の固定例。実 SQL の作成・実行は対象外。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
+DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,検証済み,依頼 `valley-query-cards` で札から文を組み、結果を表示して条件を変えられる。ゲームは固定模型で、画面に出る文を SQLite で照合した。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,部分,依頼463で固定結果をカーソルで読み、終端と解放を操作。SQL の送信や実接続、プログラムの作成は対象外。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
-DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,部分,依頼12・13・125・126・664で選択・射影・結合・集合操作などの例。一般の式の構築と意味論は未評価。,coverage-dm-querying.md,11,原典照合結果は監査記録参照
+DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,検証済み,`valley-query-cards` で選択・射影・直積・結合・別名・和・共通部分・差・除算を SQL と比較する。式の自由構成と同値変形の証明は評価外。,coverage-dm-querying.md,11,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:3a,DM,DM-Querying,トピック,KA Core,3a,制約を含む SQL データ定義,部分,依頼464・465・472で参照、NULL、範囲等の制約を操作。SQL による定義と一般の制約・トリガは未評価。,coverage-dm-querying.md,12,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:3b,DM,DM-Querying,トピック,KA Core,3b,SQL の更新操作,部分,依頼520の API 更新に加え、1073で条件付き更新、NULL、制約違反と取消しを操作。SQL の記述や任意条件での更新は未評価。,coverage-dm-querying.md,13,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:4,DM,DM-Querying,トピック,Non-core,4,関係論理,部分,1295で条件を満たす配達が少なくとも１件存在する村を操作。一般の論理式、安全性、全称や自由な問い合わせは未評価。,coverage-dm-querying.md,14,原典照合結果は監査記録参照
@@ -1071,7 +1071,7 @@ DM-Querying:トピック:Non-core:5,DM,DM-Querying,トピック,Non-core,5,QBE �
 DM-Querying:トピック:Non-core:6,DM,DM-Querying,トピック,Non-core,6,一般言語からの非手続き問い合わせの呼出し,部分,依頼463で固定結果を反復する模型。呼出し方法の比較と実言語での実行は未評価。,coverage-dm-querying.md,16,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:7,DM,DM-Querying,トピック,Non-core,7,XPath・SPARQL などの問い合わせ言語,部分,1055で SPARQL の基本グラフパターンを参考に固定三つ組の結合を操作。SPARQL・XPath の記述や実際の実行は未評価。,coverage-dm-querying.md,17,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:8,DM,DM-Querying,トピック,Non-core,8,ストアドプロシージャ,部分,依頼1293で保存された手続きに２種類の数量を渡し、呼出し権限と在庫条件を比較。実 DB の定義・権限設定や同時実行は未評価。,coverage-dm-querying.md,18,原典照合結果は監査記録参照
-DM-Querying:学習成果:CS Core:1,DM,DM-Querying,学習成果,CS Core,1,選択・射影・結合・和・共通・差・除算を含む SQL を作る,部分,依頼664で選択・内部結合・射影を連続実行、125・126で集合演算と全称条件を別に操作。SQL の記述と任意の問い合わせの構築は対象外。,coverage-dm-querying.md,24,原典照合結果は監査記録参照
+DM-Querying:学習成果:CS Core:1,DM,DM-Querying,学習成果,CS Core,1,選択・射影・結合・和・共通・差・除算を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で選択・射影・結合の句を並べ、和・共通・差・除算で適する句を選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,24,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:2,DM,DM-Querying,学習成果,CS Core,2,入れ子の問い合わせの相関を判別,部分,依頼462で村を参照する／参照しない存在判定と空の台帳を比較。任意の SQL の分析は未評価。,coverage-dm-querying.md,25,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プログラムで取得結果を反復,部分,依頼463で２行・０行のカーソルを進め、合計し閉じる。実言語・接続・例外処理は対象外。,coverage-dm-querying.md,26,原典照合結果は監査記録参照
 DM-Querying:学習成果:KA Core:4,DM,DM-Querying,学習成果,KA Core,4,制約と削除・更新トリガを含むスキーマを SQL で定義,部分,依頼464・465・472で固定した制約や削除時の動作を比較。SQL の定義やトリガの作成は対象外。,coverage-dm-querying.md,27,原典照合結果は監査記録参照

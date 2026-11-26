@@ -297,3 +297,8 @@ DM-Core:topic:cs-core:4,valley-database-pipeline,docs/valley-database-pipeline-a
 DM-Core:outcome:cs-core:2,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
 DM-Core:outcome:cs-core:3,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
 DM-Core:outcome:cs-core:4,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:topic:cs-core:11,valley-query-cards,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,docs/valley-query-cards-audit.md
+DM-Querying:topic:cs-core:1.a,valley-query-cards,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,docs/valley-query-cards-audit.md
+DM-Querying:topic:ka-core:2,valley-query-cards,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,docs/valley-query-cards-audit.md
+DM-Core:outcome:cs-core:5,valley-query-cards,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,docs/valley-query-cards-audit.md
+DM-Querying:outcome:cs-core:1,valley-query-cards,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,docs/valley-query-cards-audit.md

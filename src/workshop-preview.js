@@ -1,3 +1,4 @@
+import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
 import {replaySharingJourney,advanceSharingJourney} from './endgame-sharing-journey.js';
 import {replayLambdaJourney,advanceLambdaJourney} from './endgame-lambda-journey.js';
@@ -4868,6 +4869,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'sql-join-cards':{button:'valley-query-cards-trial',label:'組み立てた文を試す',success:'村名と束数を取り出せました',run:runQueryJoin},
+ 'sql-projection-cards':{button:'valley-query-cards-trial',label:'返る列と重複を確かめる',success:'村名を一度ずつ取り出せました',run:runQueryProjection},
+ 'sql-union-cards':{button:'valley-query-cards-trial',label:'朝夕の表を合わせる',success:'どちらかに届いた村がそろいました',run:choice=>runQuerySet(choice,1)},
+ 'sql-intersect-cards':{button:'valley-query-cards-trial',label:'朝夕の表を照合する',success:'両方で届いた村を見つけました',run:choice=>runQuerySet(choice,2)},
+ 'sql-except-cards':{button:'valley-query-cards-trial',label:'朝夕の表を比べる',success:'朝だけ届いた村を見つけました',run:choice=>runQuerySet(choice,3)},
+ 'sql-division-cards':{button:'valley-query-cards-trial',label:'必要な薬草を全部調べる',success:'必要な薬草がそろった村を見つけました',run:runQueryDivision},
  'db-components':{button:'valley-database-pipeline-trial',label:'窓口と奥の担当を確かめる',success:'台帳の担当と役割を確かめました',run:runDatabaseComponents},
  'db-order':{button:'valley-database-pipeline-trial',label:'問い合わせを通してみる',success:'問い合わせを受けて結果を返しました',run:runDatabaseOrder},
  'db-plan':{button:'valley-database-pipeline-trial',label:'３つの読み方を比べる',success:'読むページと返す札を比べました',run:runDatabasePlans},

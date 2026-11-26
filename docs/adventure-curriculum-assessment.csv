@@ -879,3 +879,8 @@ DM-Core:トピック:CS Core:4,valley-database-pipeline,検証済み,公開ビ�
 DM-Core:学習成果:CS Core:2,valley-database-pipeline,検証済み,代替評価。構成要素と役割の組を選ぶ。自由な列挙と製品ごとの違いは評価外。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
 DM-Core:学習成果:CS Core:3,valley-database-pipeline,検証済み,代替評価。処理の札を並べ、無効な列の停止と、書き換え・計画・実行・返却の試行を確認する。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
 DM-Core:学習成果:CS Core:4,valley-database-pipeline,検証済み,代替評価。物理の読み方と論理表を個別に変え、既存の問い合わせが使える条件を選ぶ。自由な説明は評価外。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:11,valley-query-cards,検証済み,列・結合条件・選択条件を指定する宣言的な問い合わせを組み立てて試す。,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,実装時の教材照合
+DM-Querying:トピック:CS Core:1a,valley-query-cards,検証済み,SQL の札を順に置き、問い合わせの文と結果を確認し、境界を変えて再実行する。17通りの文と結果を SQLite で照合する。,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,実装時の教材照合
+DM-Querying:トピック:KA Core:2,valley-query-cards,検証済み,選択・射影・直積・結合・別名・和・共通部分・差・除算を SQL の結果と結び付ける。式の自由構成や同値変形の証明は評価外。,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:5,valley-query-cards,検証済み,代替評価。SELECT・FROM・JOIN・WHERE を順に置き、村名と10束以上の配達数量を取り出す。SQL の自由記述は評価外。,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,実装時の教材照合
+DM-Querying:学習成果:CS Core:1,valley-query-cards,検証済み,代替評価。選択・射影・結合、和・共通部分・差・除算を依頼に合わせ SQL の札で組み立て、結果を比較する。任意の表に対する自由な記述は評価外。,docs/valley-query-cards-audit.md,tests/valley-query-cards.test.js,実装時の教材照合
