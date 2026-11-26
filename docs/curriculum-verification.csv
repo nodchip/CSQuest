@@ -60,3 +60,4 @@ NC-Reliability:topic:ka-core:5,tower-congestion-grow;tower-congestion-loss;tower
 NC-Reliability:outcome:ka-core:3,tower-handshaketowers-first;tower-handshaketowers-second;tower-handshaketowers-compare,docs/endgame-handshake-towers-audit.md,tests/endgame-handshake-towers.test.js,docs/endgame-handshake-towers-audit.md
 NC-Reliability:topic:ka-core:6,tower-tcp-performance,docs/endgame-tcp-performance-audit.md,tests/new-entrances.test.js,docs/endgame-tcp-performance-audit.md
 NC-Reliability:topic:ka-core:1,tower-datagram-rules,docs/endgame-datagram-rules-audit.md,tests/new-entrances.test.js,docs/endgame-datagram-rules-audit.md
+NC-Reliability:outcome:ka-core:4,tower-datagram-rules,docs/endgame-datagram-rules-audit.md,tests/stop-wait-trial.test.js,docs/endgame-datagram-rules-audit.md
