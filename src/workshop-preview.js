@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {drawLearningCurve,runCurveBias,runCurveFit,runCurveManage,runCurveSamples} from './observatory-learning-curves.js';
 import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
 import {runLampError,runLampFit,runLampGradient,runLampHoldout,runLampNeighbor,runLampTask} from './observatory-lamp-regression.js';
 import {runFlowerFeatures,runFlowerLeak,runFlowerMetrics,runFlowerModel,runFlowerNeighbors,runFlowerSplit} from './observatory-iris-fieldwork.js';
@@ -4856,6 +4857,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'curve-fit':{button:'observatory-learning-curves-trial',label:'訓練と別の観測で試す',success:'手本に合いすぎた予測を見つけました',run:runCurveFit},
+ 'curve-bias':{button:'observatory-learning-curves-trial',label:'二つの訓練記録で比べる',success:'平均のずれとばらつきを区別しました',run:runCurveBias},
+ 'curve-samples':{button:'observatory-learning-curves-trial',label:'学習曲線を描く',success:'手本の数と二つの成績を比べました',run:runCurveSamples,draw:drawLearningCurve},
+ 'curve-manage':{button:'observatory-learning-curves-trial',label:'次に試すことを確かめる',success:'検証に合わせて手を考えました',run:runCurveManage},
  'prep-observe-scale':{button:'observatory-prepare-records-trial',label:'数値を変換して比べる',success:'訓練から決めた尺度で比べられました',run:runPrepScale},
  'prep-observe-missing':{button:'observatory-prepare-records-trial',label:'空欄の扱いを比べる',success:'欠けた位置を残せました',run:runPrepMissing},
  'prep-observe-color':{button:'observatory-prepare-records-trial',label:'色を別々の列にする',success:'未登録の色と空欄を区別できました',run:runPrepColor},
@@ -5016,10 +5021,11 @@ function newQuest(){
   report.querySelector('h4').focus();
  };
  if(operationTrial)app.querySelector('#'+trialButton).onclick=()=>{
-  const {ok,lines}=operationTrial.run(selected);
+  const {ok,lines,plot}=operationTrial.run(selected);
   trialsPassed=ok;
   const report=app.querySelector('#'+trialResults);
   report.innerHTML=`<h4 tabindex="-1">${ok?operationTrial.success:'操作の選び方と結果を確認しましょう'}</h4>${lines.length?`<ol>${lines.map(line=>`<li>${line}</li>`).join('')}</ol>`:'<p>操作を選んでから試しましょう。</p>'}`;
+  operationTrial.draw?.(report,plot);
   report.querySelector('h4').focus();
  };
  app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];persist();newQuest();app.querySelector('#new-step').focus();};

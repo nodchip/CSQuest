@@ -254,3 +254,8 @@ AI-ML:topic:cs-core:5.c,observatory-prepare-records,docs/observatory-prepare-rec
 AI-ML:topic:cs-core:5.d,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
 AI-ML:topic:non-core:20.a,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
 AI-ML:outcome:unspecified:10,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
+AI-ML:topic:cs-core:4.a,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md
+AI-ML:topic:cs-core:6.a,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md
+AI-ML:outcome:unspecified:5,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md
+AI-ML:outcome:unspecified:15,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md
+AI-ML:outcome:unspecified:16,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md

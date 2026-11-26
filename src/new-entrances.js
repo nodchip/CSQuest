@@ -1,3 +1,4 @@
+import {curveBiasCards,curveFitCards,curveManageCards,curveSamplesCards} from './observatory-learning-curves.js';
 import {prepColorCards,prepFlowCards,prepMissingCards,prepResultCards,prepScaleCards} from './observatory-prepare-records.js';
 import {lampErrorCards,lampFitCards,lampGradientCards,lampHoldoutCards,lampNeighborCards,lampTaskCards} from './observatory-lamp-regression.js';
 import {flowerFeatureCards,flowerLeakCards,flowerMetricCards,flowerModelCards,flowerNeighborCards,flowerSplitCards} from './observatory-iris-fieldwork.js';
@@ -823,6 +824,16 @@ export const newEntrances={
    {...scenario('赤・青・緑のほかに、初めて見る紫や、色が測れなかった記録があります。色の大小を仮定せず、未登録と空欄を区別できる方法を２つ選びましょう。',prepColorCards,[0,2],'紫だと分かっている札と、色の測定自体がない札は、別々の列にできます。'),operationTrial:'prep-observe-color'},
    {...sequence('訓練とテストに６件ずつ用意しました。記録を分け、欠損の補完と高さの変換を使って、二つの分類器を同じ条件で評価します。行う順に４枚選びましょう。',prepFlowCards,[0,1,2,3],'変換の基準は先に訓練だけで決めます。テスト側の正解は予測が終わってから見ます。'),operationTrial:'prep-observe-flow'},
    {...scenario('一番近い手本で決める方式と、種類ごとの特徴の中心を使う方式を比べます。用意したテストでの比較について、正しい説明を２つ選びましょう。',prepResultCards,[0,1],'同じ記録を使っても、個々の手本に近いか、種類全体の中心に近いかで違う予測を出せます。'),operationTrial:'prep-observe-results'},
+  ]},
+ 'observatory-learning-curves':{region:'observatory',title:'手本に合いすぎる予測を調べる',goal:'訓練と検証を比べ、記録の数と予測方法を変えてみる',person:'sena',
+  endingAlt:'セナと旅人が、観測所で水晶の目印に合わせた縄の形を比べる',
+  intro:'訓練に使った記録に全部当たる予測ができたよ。でも、別に測った値にも当たるとは限らないね。予測の細かさと手本の数を変えて確かめよう。',
+  lesson:'過学習では、手本の偶然のずれにも合いすぎて、別の観測への予測が悪くなります。学習曲線で訓練と検証の差を調べ、手本の数や選び方、予測の複雑さを見直せます。単純すぎる方法では、どちらでも大きな誤差が残ることがあります。',
+  scenarios:[
+   {...scenario('水晶の光を、一定の値、直線、一番近い手本の数値の三つで予測します。別の測定で何を確かめるか、正しい説明を３つ選びましょう。',curveFitCards,[0,2,3],'細かい違いに合わせやすい予測ほど、訓練の偶然のずれも覚えやすくなります。'),operationTrial:'curve-fit'},
+   {...scenario('時刻１の本来の明るさは２です。訓練に使う観測や、新しい測定の雑音を変えると、予測のずれを分けて考えられます。正しい説明を３つ選びましょう。',curveBiasCards,[0,1,3],'平均のずれ、訓練を変えたときのばらつき、新しい測定の雑音を分けて考えましょう。'),operationTrial:'curve-bias'},
+   {...scenario('実測のアヤメの訓練記録を４・８・16・32・60件に変えます。長さの境界と１近傍を使います。学習曲線を見て、正しい説明を３つ選びましょう。',curveSamplesCards,[0,2,3],'訓練で当たる割合と、同じ検証用の記録で当たる割合をそれぞれ見てください。'),operationTrial:'curve-samples'},
+   {...scenario('観測所で新しい予測方法を作ります。訓練と検証で結果が食い違うときや、どちらでも外れるときに試せることを３つ選びましょう。',curveManageCards,[0,1,3],'検証で変えた方法は、その検証で選ばれたものです。最後のテスト用の記録は取り置きます。'),operationTrial:'curve-manage'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',
