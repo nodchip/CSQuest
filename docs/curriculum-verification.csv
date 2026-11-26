@@ -11,3 +11,4 @@ MSF-Discrete:outcome:cs-core:5.a,garden-modulo-positive;garden-modulo-negative;g
 AL-Foundational:topic:cs-core:6.a,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
 AL-Foundational:outcome:cs-core:7,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
 AR-Representation:outcome:cs-core:7,forge-carrysigns-signed;forge-carrysigns-unsigned;forge-carrysigns-compare,docs/endgame-carry-signs-audit.md,tests/endgame-carry-signs.test.js,docs/endgame-carry-signs-audit.md
+OS-Devices:outcome:ka-core:5,forge-dmagems-cpu;forge-dmagems-dma;forge-dmagems-compare,docs/endgame-dma-gems-audit.md,tests/endgame-dma-gems.test.js,docs/endgame-dma-gems-audit.md

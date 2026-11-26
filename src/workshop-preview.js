@@ -21,7 +21,7 @@ import {replayFibLantern,advanceFibLantern} from './endgame-fib-lantern.js';
 import {replayBayesScrolls,advanceBayesScrolls} from './endgame-bayes-scrolls.js';
 import {replayForkTales,advanceForkTales} from './endgame-fork-tales.js';
 import {replayIpv4Pieces,advanceIpv4Pieces} from './endgame-ipv4-pieces.js';
-import {replayDmaGems,advanceDmaGems} from './endgame-dma-gems.js';
+import {advanceDmaGems,dmaComparisonCases,dmaComparisonTimes,replayDmaGems} from './endgame-dma-gems.js';
 import {fileAccessCases,replayFileAccess,advanceFileAccess} from './endgame-file-access.js';
 import {replayFileNames,advanceFileNames} from './endgame-file-names.js';
 import {handshakeCases,handshakeExpected} from './tcp-handshake.js';
@@ -3918,12 +3918,33 @@ function forkTalesLab(kind){
 
 function dmaGemsLab(kind){
  const keys={cpu:'dmaGemsCpuHistory',dma:'dmaGemsDmaHistory',compare:'dmaGemsCompareHistory'},titles={cpu:'一つずつ宝石を運ぶ',dma:'装置に宝石を運んでもらう',compare:'二つの運び方を比べる'},key=keys[kind],id=`forge-dmagems-${kind}`,history=state[key]??[],p=replayDmaGems(kind,history),t=p.trial;let body='';
- if(kind==='compare')body=p.done?'<p>この手順では、直接運ぶと７刻、DMA を使うと６刻です。装置を準備し、転送中に別の仕事を進めたためです。</p>':'<p>例として、直接方式は宝石を４刻で運び別の仕事を３刻、DMA 方式は準備１刻→別の仕事３刻→待機１刻→完了確認１刻とします。どう比べられますか？</p><div class="actions"><button data-dmagems-action="answer:always">DMA はどんな状況でも必ず速い</button><button data-dmagems-action="answer:example">この手順では直接７刻、DMA６刻</button><button data-dmagems-action="answer:none">DMA では準備も確認も不要</button></div>';
+ if(kind==='compare'){
+  const item=dmaComparisonCases[p.comparisonStep];
+  const heading=text=>`<h3 id="dmagems-comparison" tabindex="-1">${text}</h3>`;
+  const compare=item=>{
+   const {direct,dma,dmaCpuWork}=dmaComparisonTimes(item);
+   return `直接方式は ${direct} 刻、DMA は ${dma} 刻です。DMA で CPU が実際に手を動かすのは、準備・確認と別の仕事を合わせた ${dmaCpuWork} 刻です。`;
+  };
+  if(p.done){
+   body=`${heading('条件による違い')}<p>宝石４個と別の仕事３つの例では、直接７刻、DMA６刻でした。</p>
+    <ul>${dmaComparisonCases.map(example=>`<li><strong>${example.title}。</strong>${compare(example)}</li>`).join('')}</ul>
+    <p>実機では OS が、転送元と転送先、転送する量を DMA 装置に設定します。装置が転送している間、CPU は別の仕事を進められます。少量の転送では、準備と完了確認にかかる時間が見合わないことがあります。転送の終了までの時間と、CPU が使える時間は分けて考えましょう。装置が同じバスやメモリを使うと、互いに待つ場合もあります。</p>`;
+  }else if(item){
+   const previous=dmaComparisonCases[p.comparisonStep-1];
+   body=`${heading(item.title)}<p>${previous?compare(previous):'宝石４個と別の仕事３つの例では、直接７刻、DMA６刻でした。'}</p>
+    <p>宝石は ${item.gems} 個、別の仕事は ${item.work} つです。DMA を使う場合は先に１刻で準備し、転送と仕事を重ねます。両方が終わってから１刻かけて確認します。</p>
+    <p>宝石の転送とすべての仕事が終わるまでの時間を比べましょう。</p>
+    <div class="actions"><button data-dmagems-action="time:direct">直接方式が先に終わる</button><button data-dmagems-action="time:tie">同時に終わる</button><button data-dmagems-action="time:dma">DMA が先に終わる</button></div>`;
+  }else{
+   body=`${heading('宝石４個と別の仕事３つを比べる')}<p>直接方式は宝石を４刻で運び、別の仕事を３刻で進めます。DMA では準備１刻、別の仕事３刻、待機１刻、完了確認１刻です。どう比べられますか？</p>
+    <div class="actions"><button data-dmagems-action="answer:always">DMA はどんな状況でも必ず速い</button><button data-dmagems-action="answer:example">この手順では直接７刻、DMA６刻</button><button data-dmagems-action="answer:none">DMA では準備も確認も不要</button></div>`;
+  }
+ }
  else {const finished=t.transferred===4&&t.work===3&&(kind==='cpu'||t.serviced);body=`<p>経過 ${t.time} 刻。宝石 ${t.transferred}／４個、別の仕事 ${t.work}／３つ。${kind==='dma'?`装置：${!t.started?'未準備':t.transferred<4?'転送中':t.serviced?'完了確認済み':'転送済み・確認前'}。`:''}</p><p>${t.message}</p>${finished?!p.done?'<button data-dmagems-action="check">結果を確かめる</button>':'':`<div class="actions">${kind==='cpu'?`<button data-dmagems-action="do:copy" ${t.transferred===4?'disabled':''}>宝石を１つ運ぶ</button>`:`<button data-dmagems-action="do:setup" ${t.started?'disabled':''}>DMA を準備する</button>`}<button data-dmagems-action="do:work" ${t.work===3?'disabled':''}>別の仕事を１つする</button>${kind==='dma'?`<button data-dmagems-action="do:wait" ${!t.started||t.transferred===4?'disabled':''}>１刻待つ</button><button data-dmagems-action="do:finish">完了を確認する</button>`:''}</div>`}`;}
- app.innerHTML=`<h1>${titles[kind]}</h1>${dialogue('akari','宝石を運びながら別の仕事も進めましょう。')}<section class="panel"><h2>目標：${kind==='compare'?'例の二つの手順を比べる':'宝石４個と別の仕事３つを終える'}</h2><p>直接方式では CPU 役の精霊が宝石を１刻に１個運び、別の仕事も１刻に１つ進めます。DMA 方式では精霊が１刻で装置を準備すると、その次の刻から装置が１刻に１個ずつ、装置と記憶の間で運びます。</p><p>DMA の転送中も精霊は別の仕事や待機ができます。４個すべての転送が終わった後、精霊が１刻かけて完了を確認します。この模型では共通のバスや記憶による競合はなく、通知・例外も省略します。</p><p>刻数はこの架空の条件と選んだ手順に限ります。実機や別の負荷で DMA が常に速いとは限りません。</p>${body}${p.done?'<p>目標を達成しました！</p><button id="dmagems-restart">もう一度試す</button>':'<button data-dmagems-action="reset">最初から</button>'}<p id="dmagems-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'宝石と仕事の残り、装置の状態を確かめましょう。'}</p>${warning()}<p><button id="dmagems-back">鍛冶街へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="dmagems-success"><h2 id="dmagems-success">依頼達成<span class="success-detail">${titles[kind]}</span></h2><p>${kind==='compare'?'この例では直接７刻、DMA６刻です。':`宝石と別の仕事を ${t.time} 刻で終えました。`}</p>${dialogue('akari','宝石と仕事を進めてくれてありがとう！')}<button id="dmagems-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const first=()=>app.querySelector('[data-dmagems-action]:not(:disabled):not([data-dmagems-action="reset"])')??app.querySelector('#dmagems-status');
- const act=choice=>{const next=advanceDmaGems(kind,history,choice),v=next&&replayDmaGems(kind,next);if(!v){const status=app.querySelector('#dmagems-status');status.textContent='宝石の転送と装置の準備・完了状態を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();dmaGemsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else first().focus({preventScroll:true});};
- app.querySelectorAll('[data-dmagems-action]').forEach(b=>b.onclick=()=>act(b.dataset.dmagemsAction));app.querySelector('#dmagems-restart')?.addEventListener('click',()=>{state[key]=[];persist();dmaGemsLab(kind);first().focus({preventScroll:true});});app.querySelector('#dmagems-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();app.querySelector('#dmagems-status').focus({preventScroll:true});});app.querySelector('#dmagems-back').onclick=()=>show('forge');
+ app.innerHTML=`<h1>${titles[kind]}</h1>${dialogue('akari','宝石を運びながら別の仕事も進めましょう。')}<section class="panel"><h2>目標：${kind==='compare'?'転送と別の仕事が終わるまでの時間を比べる':'宝石４個と別の仕事３つを終える'}</h2><p>直接方式では CPU 役の精霊が宝石を１刻に１個運び、別の仕事も１刻に１つ進めます。DMA 方式では精霊が１刻で装置を準備すると、その次の刻から装置が１刻に１個ずつ、装置と記憶の間で運びます。</p><p>DMA の転送中も精霊は別の仕事や待機ができます。４個すべての転送が終わった後、精霊が１刻かけて完了を確認します。この模型では共通のバスや記憶による競合はなく、通知・例外も省略します。</p><p>刻数はこの架空の条件と選んだ手順に限ります。実機や別の負荷で DMA が常に速いとは限りません。</p>${body}${p.done?'<p>目標を達成しました！</p><button id="dmagems-restart">もう一度試す</button>':'<button data-dmagems-action="reset">最初から</button>'}<p id="dmagems-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'宝石と仕事の残り、装置の状態を確かめましょう。'}</p>${warning()}<p><button id="dmagems-back">鍛冶街へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="dmagems-success"><h2 id="dmagems-success">依頼達成<span class="success-detail">${titles[kind]}</span></h2><p>${kind==='compare'?'条件を変え、二つの運び方の時間を比べました。':`宝石と別の仕事を ${t.time} 刻で終えました。`}</p>${dialogue('akari','宝石と仕事を進めてくれてありがとう！')}<button id="dmagems-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const first=()=>app.querySelector('#dmagems-comparison')??app.querySelector('[data-dmagems-action]:not(:disabled):not([data-dmagems-action="reset"])')??app.querySelector('#dmagems-status');
+ const act=choice=>{const next=advanceDmaGems(kind,history,choice),v=next&&replayDmaGems(kind,next);if(!v){const status=app.querySelector('#dmagems-status');status.textContent=choice.startsWith('time:')?'直接方式では足し算、DMA では重なる時間に準備と確認を加えて確かめましょう。':'宝石の転送と装置の準備・完了状態を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();dmaGemsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else first().focus({preventScroll:true});};
+ app.querySelectorAll('[data-dmagems-action]').forEach(b=>b.onclick=()=>act(b.dataset.dmagemsAction));app.querySelector('#dmagems-restart')?.addEventListener('click',()=>{state[key]=[];persist();dmaGemsLab(kind);first().focus({preventScroll:true});});app.querySelector('#dmagems-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();(app.querySelector('#dmagems-comparison')??app.querySelector('#dmagems-status')).focus({preventScroll:true});});app.querySelector('#dmagems-back').onclick=()=>show('forge');
 }
 
 function lampNegationLab(kind){
