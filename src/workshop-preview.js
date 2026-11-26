@@ -58,8 +58,8 @@ import {windmillQuestGroups} from './windmill-quest-groups.js?v=region-navigatio
 import {worldRegionProgress,worldFinaleReady,storyRegions} from './world-progress.js?v=story-climax1';
 import {storyClueDetails,storyClueRegions,storyReflectionReady,validStoryHeard} from './adventure-rumors.js?v=story-introduction1';
 import {climaxSteps,validClimaxHistory,tryClimaxAction,climaxComplete} from './story-climax.js?v=gathering-wording1';
-import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js';
-import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=endgame-garden1';
+import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
+import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
 import {gardenBasics,gardenAdvanced,gardenAdvancedIds,gardenAdvancedReady} from './endgame-garden.js';
 import {shelf,searchCases,replaySearch} from './endgame-search.js';
 import {recordCases,replayRecords} from './endgame-records.js';
@@ -865,6 +865,9 @@ function introduction(){
 }
 function questLearning(text){
   return `<section><h3>情報科学とのつながり</h3><p>${text}</p></section>`;
+}
+function questEndingImage(id,alt){
+  return alt?`<img src="./data/art/result-${id}.webp" width="1672" height="941" alt="${alt}">`:'';
 }
 function quest(){
   const result=state.executed?runScenarios(level,state.program):null;
@@ -1848,9 +1851,18 @@ function towerGateQuest(){
 }
 function towerGateResult(){
   const id=state.towerGateActive,q=towerGateQuests[id],tower=q.region==='tower',speaker=tower?'alto':'shino';
+  const endingAlt={
+    'tower-forward':'行き先表を見たアルトが、知らせを次の伝令に手渡す',
+    'tower-packets':'アルトが三つの欠片を並べ、一枚の知らせに戻す',
+    'tower-retry':'送り直した知らせへの返事を手にして、アルトが喜ぶ',
+    'gate-verify':'シノが信頼できる名簿を開き、別便で届いた返事を確認する',
+    'gate-access':'シノが伝令に読むための帳面を渡し、記録係に鍵を渡す',
+    'gate-integrity':'シノが道しるべと控えを並べ、青い灯りの印が一致することを確認する'
+  }[id];
+  const endingImage=questEndingImage(id,endingAlt);
   const titles={'tower-forward':'知らせが次の中継所へ届きました','tower-packets':'知らせをつなぎ直しました','tower-retry':'二通の返事が届きました','gate-verify':'送り主を確かめました','gate-access':'帳面の権限を整えました','gate-integrity':'道しるべの記録を直しました'};
   const thanks={'tower-forward':'三通とも行き先に合う中継所へ渡せたよ。次の係にも伝えておこう。','tower-packets':'届いた順はばらばらでも、番号を見れば元の知らせに戻せたね。山のみんなも安心するよ。','tower-retry':'返事が見えないときも、番号を使って確かめながら送り直せたね。','gate-verify':'名簿の連絡先からユノに確認できたわ。心当たりのない知らせは、ここで預かっておきましょう。','gate-access':'それぞれの仕事に必要な権限を選べたわ。帳面を守りながら、必要な人は仕事を続けられるね。','gate-integrity':'灯りの色が控えと違っていたわ。直した道しるべを旅人に渡しましょう。'};
-  app.innerHTML=`<section class="scene"><h1>${titles[id]}</h1><img src="./data/art/${tower?'sky-tower':'mist-gate'}.png" alt="${tower?'空の中継塔':'霧の関所'}の風景">${dialogue(speaker,thanks[id])}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${tower?'中継塔':'関所'}へ戻る</button><button id="travel">旅先を選ぶ</button></div></section>`;
+  app.innerHTML=`<section class="scene"><h1>${titles[id]}</h1>${endingImage}${dialogue(speaker,thanks[id])}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${tower?'中継塔':'関所'}へ戻る</button><button id="travel">旅先を選ぶ</button></div></section>`;
   app.querySelector('#back').onclick=()=>show(tower?'sky':'mist');app.querySelector('#travel').onclick=()=>show('travel');
 }
 function towerGateEnding(){
@@ -1968,7 +1980,23 @@ function forgeStationQuest(){
  app.querySelector('#undo').onclick=()=>{state.forgeStationDrafts[id]=history.slice(0,-1);persist();forgeStationQuest();app.querySelector('#fs-status').focus({preventScroll:true});};app.querySelector('#reset').onclick=()=>{if(!window.confirm('この依頼を最初からやり直しますか？'))return;state.forgeStationDrafts[id]=[];persist();forgeStationQuest();app.querySelector('#fs-status').focus({preventScroll:true});};app.querySelector('#back').onclick=()=>show(q.region);
  const dialog=app.querySelector('#success-dialog');if(dialog){let reviewing=false;app.querySelector('#open-result').onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>{reviewing=true;dialog.close();};app.querySelector('#finish').onclick=()=>{dialog.close();state.completed=completeQuest(state.completed,id);show('forge-station-result');};dialog.addEventListener('close',()=>{if(!app.contains(dialog))return;if(reviewing){reviewing=false;app.querySelector('#fs-status').focus({preventScroll:true});}else app.querySelector('#open-result')?.focus({preventScroll:true});});}
 }
-function forgeStationResult(){const id=state.forgeStationActive,q=forgeStationQuests[id],forge=q.region==='forge';app.innerHTML=`<section class="scene"><img src="./data/art/${forge?'forge-town':'wind-station'}.png" alt="${forge?'星鉄の鍛冶街':'風待ちの駅'}の風景"><h1>${q.title}：達成</h1>${dialogue(forge?'akari':'haru',forge?'仕組みが分かって、修理を進められるよ。手伝ってくれてありがとう。':'おかげで、みんなが無理なく荷物を運べそうだ。ありがとう。')}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${forge?'鍛冶街':'駅'}へ戻る</button><button id="travel">旅先を選ぶ</button></div></section>`;app.querySelector('#back').onclick=()=>show(q.region);app.querySelector('#travel').onclick=()=>show('travel');}
+function forgeStationResult(){
+  const id=state.forgeStationActive,q=forgeStationQuests[id],forge=q.region==='forge';
+  const endingAlt={
+    'forge-bits':'作業台の三つの灯りのうち、中央と右だけを灯したアカリ',
+    'forge-cpu':'命令の札で動かした道具から、アカリが仕上がった部品を取り出す',
+    'forge-memory':'アカリが中央の箱を開き、書き直した値の札を確認する',
+    'forge-cache':'アカリが手元の棚から、再び注文された歯車を取る',
+    'station-fcfs':'ハルが見送る中、三人の伝令が荷物を一つずつ運び出す',
+    'station-round':'ハルが砂時計を持ち、交代で仕上げた二人が風向計と灯りを見せる',
+    'station-lock':'二人が荷物を運び終え、駅の置き場へ一台の台車を返す',
+    'station-memory':'ハルが、大きな箱と小さな箱が三つの区画に収まった棚を確認する'
+  }[id];
+  const endingImage=questEndingImage(id,endingAlt);
+  app.innerHTML=`<section class="scene"><h1>${q.title}：達成</h1>${endingImage}${dialogue(forge?'akari':'haru',forge?'仕組みが分かって、修理を進められるよ。手伝ってくれてありがとう。':'おかげで、みんなが無理なく荷物を運べそうだ。ありがとう。')}${dialogue('nono','一緒にできてうれしいね！')}${warning()}<div class="actions"><button id="back" class="primary">${forge?'鍛冶街':'駅'}へ戻る</button><button id="travel">旅先を選ぶ</button></div></section>`;
+  app.querySelector('#back').onclick=()=>show(q.region);
+  app.querySelector('#travel').onclick=()=>show('travel');
+}
 function forgeStationEnding(){app.innerHTML=`<section class="scene"><img src="./data/art/wind-station.png" alt="風待ちの駅"><h1>待つ土地へ、道具を</h1>${dialogue('akari','中の仕組みを確かめて、道具を直せたよ。待っている人たちに、また使ってもらえるね。')}${dialogue('haru','材料も荷物も無理なく運べた。風がちょうどいい。大切に届けよう。')}${dialogue('nono','いってらっしゃい！　向こうのみんなが喜んでくれるといいね。')}<p>修理された道具は、あたたかな風とともに待つ土地へ旅立ちました。道具を待っている人たちのもとへ、無事に届きますように。</p>${warning()}<div class="actions"><button id="back" class="primary">駅へ戻る</button><button id="travel">旅先を選ぶ</button></div></section>`;app.querySelector('#back').onclick=()=>show('station');app.querySelector('#travel').onclick=()=>show('travel');}
 
 
@@ -3807,7 +3835,13 @@ function fourQuest(){
  app.querySelector('#four-undo').onclick=()=>{state.fourDrafts[id]=draft.slice(0,-1);state.fourSelections[id]=[];persist();fourQuest();app.querySelector('#four-status').focus({preventScroll:true});};app.querySelector('#four-back').onclick=()=>show(q.region);
  if(done){const dialog=app.querySelector('#success-dialog');app.querySelector('#open-result').onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('four-result');};}
 }
-function fourResult(){const q=fourQuests[state.fourActive],person=fourPeople[q.region],result=fourResults[state.fourActive];app.innerHTML=`<section class="scene"><img src="./data/art/four-${q.region}.webp" alt="${fourRegions[q.region].name}の風景"><h1>${q.title}：達成</h1>${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${gardenAdvancedIds.includes(state.fourActive)?'':`<p>${festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`}${warning()}<button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button></section>`;app.querySelector('#four-back').onclick=()=>show(q.region);}
+function fourResult(){
+ const id=state.fourActive,q=fourQuests[id],person=fourPeople[q.region],result=fourResults[id];
+ const endingImage=questEndingImage(id,result.endingAlt);
+ const progress=gardenAdvancedIds.includes(id)?'':`<p>${festivalProgress(state.completed)[q.region]===2?'この土地の二つの準備がそろいました。':'この土地から祭りへ送る準備が、一つ進みました。'}</p>`;
+ app.innerHTML=`<section class="scene"><h1>${q.title}：達成</h1>${endingImage}${dialogue(person.id,result.thanks)}${dialogue('nono','うれしいね！')}${progress}${warning()}<button id="four-back" class="primary">${fourRegions[q.region].name}へ戻る</button></section>`;
+ app.querySelector('#four-back').onclick=()=>show(q.region);
+}
 function fourFestival(){app.innerHTML=`<section class="scene"><img src="./data/art/festival-city.png" alt="灯りの飾られた広場"><h1>四つの土地の小さな祭り</h1>${dialogue('nagi','庭から花と灯りを届けたよ。')}${dialogue('sena','空の知らせも集まったわ。')}${dialogue('dario','贈り物も、みんなの願いを聞きながら仕立てたんだ。')}${dialogue('marta','道しるべがあるから、旅人も迷わず来られたわね。')}${dialogue('nono','いろんな場所のみんなと一緒に、お祝いできてうれしいね！')}<p>灯りの下で笑い声が広がります。新しい知らせを胸に、冒険はこれからも続きます。</p>${warning()}<button id="four-back" class="primary">旅に戻る</button></section>`;app.querySelector('#four-back').onclick=()=>show(state.fourFestivalFrom??'garden');}
 
 const newRegionNames={workshop:'精霊の工房',archive:'森の文庫',windmill:'風車の里',valley:'谷の記録所',station:'風待ちの駅',river:'水辺の村',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所'};
@@ -3832,7 +3866,11 @@ function newQuest(){
  app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
  if(done){const dialog=app.querySelector('#success-dialog');app.querySelector('#open-result').onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('new-result');};}
 }
-function newResult(){const q=newEntrances[state.newActive];app.innerHTML=`<section class="scene"><h1>${q.title}：達成</h1>${dialogue(q.person,'一緒に考えてくれてありがとう。')}${dialogue('nono','うれしいね！')}${warning()}<button id="new-back" class="primary">${newRegionNames[q.region]}へ戻る</button></section>`;app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);}
+function newResult(){
+  const id=state.newActive,q=newEntrances[id];
+  app.innerHTML=`<section class="scene"><h1>${q.title}：達成</h1>${questEndingImage(id,q.endingAlt)}${dialogue(q.person,'一緒に考えてくれてありがとう。')}${dialogue('nono','うれしいね！')}${warning()}<button id="new-back" class="primary">${newRegionNames[q.region]}へ戻る</button></section>`;
+  app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
+}
 
 const finalePeople={workshop:['lira','工房から始まった旅が、こんなに広がったのね。'],river:['mizuho','川の向こうのみんなにも、この知らせを届けたいな。'],city:['mina','街のギルドからも、みんなの旅を応援するよ！'],harbor:['ren','港へ届いた知らせは、僕が次の人へ渡すよ！'],archive:['aoi','道がつながると、本もいろんな人に届けられるわね。'],windmill:['toma','旅の道具に困ったら、いつでも里へおいで。'],mountain:['sora','山道のことなら任せて。安心して通れる道を知らせるよ。'],valley:['yuno','届け先の記録は私が預かるわ。大切な荷物をつなぎましょう。'],sky:['alto','塔からも、みんなの知らせをつないでいくよ！'],mist:['shino','関所でも旅人を迎えるわ。道中、気をつけてね。'],forge:['akari','道具に困ったときは、鍛冶街にも声をかけてね。'],station:['haru','駅でもみんなの荷物を待っているよ。'],garden:['nagi','庭の花が咲いたら、みんなにも見に来てほしいな。'],observatory:['sena','空の様子も知らせるね。旅の日が晴れるといいな！'],tailor:['dario','旅の支度が必要なら、いつでも話を聞かせておくれ。'],guide:['marta','初めての土地でも、安心して歩けるように案内するわ。']};
 function openGathering(){state.storyGatheringSeen=true;state.worldFinaleFrom=state.place;state.storyClimaxHistory??=[];state.storyClimaxComplete??=false;state.storyClimaxNoticeSeen=true;show('world-finale');}
