@@ -268,3 +268,7 @@ AI-ML:topic:non-core:18.e,observatory-probability-ranking,docs/observatory-proba
 AI-ML:topic:non-core:20.f.iii,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
 AI-ML:outcome:unspecified:7,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
 AI-ML:topic:non-core:18.a,observatory-decision-tree,docs/observatory-decision-tree-audit.md,tests/observatory-decision-tree.test.js,docs/observatory-decision-tree-audit.md
+AI-ML:topic:ka-core:11.a,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
+AI-ML:topic:non-core:28.a,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
+AI-ML:topic:non-core:28.b,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md
+AI-ML:topic:non-core:28.c,observatory-tree-votes,docs/observatory-tree-votes-audit.md,tests/observatory-tree-votes.test.js,docs/observatory-tree-votes-audit.md

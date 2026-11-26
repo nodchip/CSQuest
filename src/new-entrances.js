@@ -1,3 +1,4 @@
+import {treeBagCards,treeBoostCards,treeForestCards,treeOobCards,treeVoteCards} from './observatory-tree-votes.js';
 import {decisionGrowCards,decisionPruneCards,decisionRegressionCards,decisionRouteCards,decisionSplitCards} from './observatory-decision-tree.js';
 import {rankingCalibrationCards,rankingFitCards,rankingOddsCards,rankingRocCards,rankingThresholdCards,rankingTrainCards} from './observatory-probability-ranking.js';
 import {searchFoldCards,searchGridCards,searchGroupCards,searchRandomCards,searchRefitCards} from './observatory-model-search.js';
@@ -882,6 +883,17 @@ export const newEntrances={
    {...scenario('はじめの質問で分けたあと、必要な側でさらに質問します。木を育てるとき、正しい説明を３つ選びましょう。',decisionGrowCards,[0,1,3],'その場で一番役立つ質問を選ぶ方法と、先の質問までまとめて考える方法では、結果が違うことがあります。'),operationTrial:'decision-grow'},
    {...scenario('たくさん質問できる木を作りました。一部を葉に替えて枝を減らし、検証で比べます。枝を減らすときの正しい説明を３つ選びましょう。',decisionPruneCards,[0,2,3],'枝を切るか迷ったら、その先の質問を使った場合と、その場で予測を出す場合を比べます。'),operationTrial:'decision-prune'},
    {...scenario('今度は花の種類の代わりに、照らした時間から水晶の明るさを数値で予測します。回帰の木について正しい説明を３つ選びましょう。',decisionRegressionCards,[0,2,3],'数値を予測するときは、葉に入った手本の値と予測のずれを数えます。'),operationTrial:'decision-regression'},
+  ]},
+ 'observatory-tree-votes':{region:'observatory',title:'仕分けの木の票を合わせる',goal:'木ごとの学び方を変え、投票を合わせて花を見分ける',person:'sena',
+  endingAlt:'セナと旅人が観測所のテラスで、三つの小さな仕分け器の票を籠に集める',
+  intro:'仕分け器をいくつか作ったよ。同じ花を見せても、質問の順番が違うと意見が分かれることがあるの。手本の選び方や票の重みを変えて、みんなの答えをどう合わせるか考えよう。',
+  lesson:'バギングは手本を復元抽出し、別々に作った木の票を合わせます。ランダムフォレストでは節ごとに使う特徴の候補も絞ります。AdaBoost は前の木が誤った手本を重くして次の木を作り、精度に応じた票の重みで合わせます。',
+  scenarios:[
+   {...scenario('ある花に、２本の木はヴァーシカラー、１本の木はヴァージニカと票を入れました。票の重みを変えて比べます。正しい説明を３つ選びましょう。',treeVoteCards,[0,1,3],'種類ごとに、それぞれの木が持つ票の重みを足します。'),operationTrial:'tree-votes'},
+   {...scenario('訓練の札を箱に入れ、60回引きます。１枚引くたびに番号を書き写し、札は箱へ戻します。この試し方とバギングについて正しい説明を３つ選びましょう。',treeBagCards,[0,2,3],'戻した札をまた引くことも、最後まで一度も引かないこともあります。'),operationTrial:'tree-bagging'},
+   {...scenario('木は９本です。ランダムフォレストでは、分かれ道ごとに使える特徴をくじで選びます。バギングとの違いを比べる正しい説明を３つ選びましょう。',treeForestCards,[0,1,3],'この森では枝を作るたびに、長さと幅のどちらで質問を考えるか決めます。'),operationTrial:'tree-forest'},
+   {...scenario('どの木がどの札を引いたか、記録があります。訓練用の札でも、その札を見ていない木があれば試せます。正しい説明を３つ選びましょう。',treeOobCards,[1,2,3],'１枚の札を評価するときは、その札を引いた木を投票から外しましょう。'),operationTrial:'tree-oob'},
+   {...scenario('AdaBoost では木を１本ずつ作ります。札には次の木にとっての重要さ、木には投票時の重みを付けます。正しい説明を３つ選びましょう。',treeBoostCards,[0,1,3],'次の木がどんな札を間違えたかによって、誤りの重みが変わります。'),operationTrial:'tree-boosting'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

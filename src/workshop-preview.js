@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} from './observatory-tree-votes.js';
 import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
 import {drawRankingRoc,runRankingCalibration,runRankingFit,runRankingOdds,runRankingRoc,runRankingThresholds,runRankingTrain} from './observatory-probability-ranking.js';
 import {runSearchFolds,runSearchGrid,runSearchGroups,runSearchRandom,runSearchRefit} from './observatory-model-search.js';
@@ -4861,6 +4862,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'tree-votes':{button:'observatory-tree-votes-trial',label:'票の重みを変えて数える',success:'票の重みで判定が変わりました',run:runTreeVotes},
+ 'tree-bagging':{button:'observatory-tree-votes-trial',label:'札を引いて９本の木を作る',success:'異なる手本から木の判定を合わせました',run:runTreeBagging},
+ 'tree-forest':{button:'observatory-tree-votes-trial',label:'質問のくじを加えて比べる',success:'くじで選ぶ特徴の違いを確認しました',run:runTreeForest},
+ 'tree-oob':{button:'observatory-tree-votes-trial',label:'札を見ていない木で投票する',success:'訓練に使わなかった札で判定しました',run:runTreeOob},
+ 'tree-boosting':{button:'observatory-tree-votes-trial',label:'重みを更新して木を作る',success:'誤りを次の木の学習に生かしました',run:runTreeBoosting},
  'decision-splits':{button:'observatory-decision-tree-trial',label:'境目の候補を比べる',success:'花の記録を分ける質問を選びました',run:runDecisionSplits},
  'decision-route':{button:'observatory-decision-tree-trial',label:'花の記録で質問をたどる',success:'答えに合わせて葉まで進みました',run:runDecisionRoute},
  'decision-grow':{button:'observatory-decision-tree-trial',label:'質問を増やして比べる',success:'木の深さと正解数を比べました',run:runDecisionGrow},

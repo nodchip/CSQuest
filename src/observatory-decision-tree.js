@@ -60,16 +60,16 @@ function bestSplit(candidates){
  return candidates.reduce((best,split)=>!best||split.gain>best.gain+1e-12?split:best,null);
 }
 
-export function growDecisionTree(rows,maxDepth){
+export function growDecisionTree(rows,maxDepth,selectFeatures=()=>[0,1]){
  const count=rows.length,positives=rows.reduce((sum,row)=>sum+row[2],0);
  const result={count,positives,label:Number(positives>count/2)};
  if(maxDepth===0||positives===0||positives===count)return result;
- const split=bestSplit(features.flatMap((_,feature)=>decisionSplits(rows,feature)));
+ const split=bestSplit(selectFeatures().flatMap(feature=>decisionSplits(rows,feature)));
  if(!split||split.gain<=1e-12)return result;
  const {feature,threshold}=split;
  return {...result,split,
-  low:growDecisionTree(rows.filter(row=>row[feature]<=threshold),maxDepth-1),
-  high:growDecisionTree(rows.filter(row=>row[feature]>threshold),maxDepth-1),
+  low:growDecisionTree(rows.filter(row=>row[feature]<=threshold),maxDepth-1,selectFeatures),
+  high:growDecisionTree(rows.filter(row=>row[feature]>threshold),maxDepth-1,selectFeatures),
  };
 }
 

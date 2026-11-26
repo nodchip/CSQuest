@@ -158,7 +158,7 @@ AI-ML:トピック:KA Core:10a,AI,AI-ML,トピック,KA Core,10a,目的関数,�
 AI-ML:トピック:KA Core:10b,AI,AI-ML,トピック,KA Core,10b,勾配降下,検証済み,二つの係数を負の勾配の方向へ更新し、三つの学習率による損失の変化を比べる。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,51,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:10c,AI,AI-ML,トピック,KA Core,10c,過学習を防ぐ正則化の数式,検証済み,目的関数を誤差と罰則に分け、罰則なし・適度・過大で検証誤差を比較する。[検証記録](observatory-penalty-tuning-audit.md),coverage-ai-ml.md,52,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:11,AI,AI-ML,トピック,KA Core,11,モデルのアンサンブル,部分,496・700で多数決と重み、942・943で抽出と逐次的な重み更新の固定例。一般のデータでの学習や評価は未対応。,coverage-ai-ml.md,53,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:KA Core:11a,AI,AI-ML,トピック,KA Core,11a,重み付き多数決,部分,700で３人の重み１〜３と同点時の規則を比較。一般の学習や重み選択は未評価。,coverage-ai-ml.md,54,原典照合結果は監査記録参照
+AI-ML:トピック:KA Core:11a,AI,AI-ML,トピック,KA Core,11a,重み付き多数決,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,54,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:12,AI,AI-ML,トピック,KA Core,12,深層学習の構造と表現,部分,依頼375で２隠れ層の固定ネットワークを操作。表現学習や一般の深層学習は未対応,coverage-ai-ml.md,55,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:KA Core:12a,AI,AI-ML,トピック,KA Core,12a,深い順伝播ネットワークの直感,部分,375で２隠れ層の固定例。一般の学習は未評価。,coverage-ai-ml.md,56,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:12b,AI,AI-ML,トピック,KA Core,12b,畳み込みネットワークの直感,部分,661で１次元の畳み込みとプーリング。一般の画像模型は未評価。,coverage-ai-ml.md,57,原典照合結果は監査記録参照
@@ -228,9 +228,9 @@ AI-ML:トピック:Non-core:25,AI,AI-ML,トピック,Non-core,25,グラフ解析
 AI-ML:トピック:Non-core:26,AI,AI-ML,トピック,Non-core,26,半教師あり学習,部分,依頼501で２手本を固定し、ラベルのない４頂点を隣の平均で更新。実データや一般の手法は未対応,coverage-ai-ml.md,121,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:27,AI,AI-ML,トピック,Non-core,27,グラフィカルモデル,部分,81で３変数の固定ネットワークを操作。模型の学習と一般の構築は未評価。,coverage-ai-ml.md,122,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28,AI,AI-ML,トピック,Non-core,28,アンサンブル,部分,依頼496で多数決、942で復元抽出と特徴候補、943で逐次的なブースティングの固定例。一般的な設計は未対応,coverage-ai-ml.md,123,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:Non-core:28a,AI,AI-ML,トピック,Non-core,28a,重み付き多数決,部分,700で固定６件の重み付き投票を操作。確率の平均や一般の学習は未評価。,coverage-ai-ml.md,124,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:28b,AI,AI-ML,トピック,Non-core,28b,ブースティング・バギング,部分,942で復元抽出と多数決、943で重み付き誤りを使う３段の AdaBoost を操作。一般のデータ・弱学習器の構築は未評価。,coverage-ai-ml.md,125,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:28c,AI,AI-ML,トピック,Non-core,28c,ランダムフォレスト,部分,942で復元抽出・特徴の一部・OOB を３つの浅い木で比較。一般の深い木や実用性能は未評価。,coverage-ai-ml.md,126,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:28a,AI,AI-ML,トピック,Non-core,28a,重み付き多数決,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,124,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:28b,AI,AI-ML,トピック,Non-core,28b,ブースティング・バギング,検証済み,記録を木ごとに復元抽出する方法と、誤りに合わせて手本の重みを更新する逐次学習を実測値で比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,125,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:28c,AI,AI-ML,トピック,Non-core,28c,ランダムフォレスト,検証済み,各節の特徴候補を抽出し直した９本の木を作る。未抽出の札での評価を、取り置いたテストの評価と区別する。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,126,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28d,AI,AI-ML,トピック,Non-core,28d,ゲート付きアンサンブル,部分,1160で入力別の２専門家の配分と混合予測を操作。門や専門家の学習、実データと一般化は未評価。,coverage-ai-ml.md,127,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:29,AI,AI-ML,トピック,Non-core,29,学習理論と汎化,部分,1025で VC 次元、1026で有限の固定候補と無誤差の手本に関する上限を比較。一般の学習理論は未評価。,coverage-ai-ml.md,128,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:29a,AI,AI-ML,トピック,Non-core,29a,学習理論の概要,部分,1025・1026の有限例と1268の独立性の比較。一般の学習可能性や理論全体は未評価。,coverage-ai-ml.md,129,原典照合結果は監査記録参照

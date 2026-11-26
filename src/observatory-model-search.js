@@ -1,6 +1,7 @@
 import {irisCrossPartition} from './iris-cross-validation.js';
 import {irisFit,irisPredict} from './iris-learning.js';
 import {irisFieldworkNeighbor} from './observatory-iris-fieldwork.js';
+import {observationRandom} from './observation-random.js';
 
 export const searchFoldCards=[
  '最初に、どの候補にも使わない最終テストの記録を取り置く',
@@ -59,10 +60,9 @@ function bestSearchConfig(results){
 
 export function drawSearchConfigs(seed){
  const bag=[...searchConfigs];
- let state=seed;
+ const random=observationRandom(seed);
  return Array.from({length:4},()=>{
-  state=(Math.imul(1664525,state)+1013904223)>>>0;
-  const index=Math.floor((state/2**32)*bag.length);
+  const index=Math.floor(random()*bag.length);
   return bag.splice(index,1)[0];
  });
 }
