@@ -1,3 +1,4 @@
+import {closureCards,counterexampleCards,coverCards,parcelColumns,parcelKeyCards,parcelRuleText,referenceCards} from './valley-ledger-keys.js';
 import {cycleCards,growthCards,lockOrderCards,scheduleText,serialOrderCards,strictLockCards,victimCards,viewOrderCards} from './valley-lock-orders.js';
 import {acidRuleCards,isolationLevelCards} from './valley-transaction-rules.js';
 import {embeddedCards,hostBindCards,hostCorrelationCards,hostFlowCards,hostLoopCards} from './valley-program-query.js';
@@ -781,6 +782,17 @@ export const newEntrances={
    {...scenario('A が X の値を変え、B が同じ欄を読もうとしています。A の変更が取り消される場合でも、B に変わる前の値を読み取らせるにはどうしますか？',strictLockCards,[1],'A の書込み鍵を、確定か取消しが終わるまで持たせましょう。'),operationTrial:'tx-strict-order'},
    {...scenario('A は X を持って Y、B は Y を持って Z、C は Z を持って X を待ちます。D も X を待ちますが、鍵は持っていません。C は変更した札が一番少ないそうです。待ちの輪を解き、やり直しを少なくする行動を選びましょう。',victimCards,[2],'D は待ちの輪に入りません。輪の中の係から、変更が少ない係を選びます。'),operationTrial:'tx-deadlock-victim'},
    {...scenario('A と B が X と Y の両方を使う仕事に戻ります。次から鍵の順番による待ちの輪を防ぐ約束はどれですか？',lockOrderCards,[1],'二人が同じ順に鍵を取れば、後の鍵を持ちながら先の鍵を待つことはありません。'),operationTrial:'tx-deadlock-order'},
+  ]},
+ 'valley-ledger-keys':{region:'valley',title:'配達札を一枚に絞れる列を探す',goal:'列から決まる範囲を調べ、配達台帳の候補キーと必要な規則を選ぶ',person:'yuno',
+  endingAlt:'ユノが村と薬草の印で棚の一枠を示し、旅人が対応する配達札を渡す',
+  intro:'同じ村に何種類も薬草が届くようになったの。村の番号だけでは、どの札を探しているか分からないね。どの欄が分かれば、台帳で探す札を一枚に絞れるか考えよう。',
+  lesson:'関数従属性は、ある列の値が同じなら別の列の値も決まるという規則です。すべての列を決められて、どの列も省けない組が候補キーです。外部キーは参照先を確認します。正準被覆に整理しても、元の規則から導けることは変わりません。',
+  scenarios:[
+   {...scenario('配達札は '+parcelColumns+' の順です。「村番号が同じなら村名も同じ」という規則に違反する、２枚の組を選びましょう。',counterexampleCards,[1],'村番号が一致する組の中から、村名が異なる組を探してください。'),operationTrial:'dm-fd-counterexample'},
+   {...scenario('同じ村と薬草の組には１枚の札があります。台帳の規則は '+parcelRuleText+' です。村番号だけから決まる列を、出発点自身も含めてすべて選んだ札はどれですか？',closureCards,[1],'村番号だけで使える規則を探します。それで増えた列から、さらに使える規則があるか確かめましょう。'),operationTrial:'dm-fd-closure'},
+   {...scenario('同じ規則で、一枚の札を特定でき、どの列も省けない組を２つ選びましょう。',parcelKeyCards,[0,3],'札番号はそれだけですべてを決めます。他にも、２列から札番号を決める規則があります。'),operationTrial:'dm-fd-keys'},
+   {...scenario('村の表には村番号が一意に記録されます。配達札の村番号はその表を参照します。この外部キーについて、正しい説明を選びましょう。',referenceCards,[1],'村の表では村番号が一意です。配達札では、同じ村を参照する札が何枚あっても構いません。'),operationTrial:'dm-fd-reference'},
+   {...scenario('いまの規則は '+parcelRuleText+' です。元と同じことが決まり、不要な列を省いて、左側が同じ規則をまとめた組を選びましょう。',coverCards,[1],'札番号から村番号が分かり、村番号から村名が分かります。札番号から村名を直接決める規則は省けます。'),operationTrial:'dm-fd-cover'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

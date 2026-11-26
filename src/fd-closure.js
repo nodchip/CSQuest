@@ -1,7 +1,18 @@
 export const fdClosureLevel={id:'village-fd-closure',number:'466',kind:'fd-closure',name:'三つの印と鍵の規則',tag:'関数従属性と属性閉包',title:'印から決まる範囲を探そう',story:'薬師の台帳にはＡ・Ｂ・Ｃの三つの印があります。約束を順に使い、どの印が決まるかを調べましょう。'};
 export const fdRuleSets={chain:[{left:1,right:2,label:'Ａ → Ｂ'},{left:2,right:4,label:'Ｂ → Ｃ'}],pair:[{left:3,right:4,label:'ＡとＢ → Ｃ'},{left:4,right:2,label:'Ｃ → Ｂ'}]};
 export const fdClosureCases={chain:{name:'連なる約束',rules:'chain',start:1},limited:{name:'Ａだけでは足りない約束',rules:'pair',start:1},candidate:{name:'ＡとＣの鍵',rules:'pair',start:5},redundant:{name:'三つ全部の鍵',rules:'pair',start:7}};
-export function attributeClosure(start,rules){if(!Number.isInteger(start)||start<0||start>7||!Array.isArray(rules)||rules.some(r=>!Number.isInteger(r.left)||r.left<0||r.left>7||!Number.isInteger(r.right)||r.right<0||r.right>7))throw new RangeError('印か約束が不正です。');let known=start,previous;do{previous=known;for(const r of rules)if((known&r.left)===r.left)known|=r.right;}while(known!==previous);return known;}
+export function attributeClosure(start,rules,attributeMask=7){
+ const validMask=value=>Number.isInteger(value)&&value>=0&&value<=attributeMask;
+ if(!Number.isInteger(attributeMask)||attributeMask<0||attributeMask>0x3fffffff||
+  (attributeMask&(attributeMask+1))!==0||!validMask(start)||!Array.isArray(rules)||
+  rules.some(rule=>!validMask(rule.left)||!validMask(rule.right)))throw new RangeError('印か約束が不正です。');
+ let known=start,previous;
+ do{
+  previous=known;
+  for(const rule of rules)if((known&rule.left)===rule.left)known|=rule.right;
+ }while(known!==previous);
+ return known;
+}
 export function fdKeyKind(id){if(!Object.hasOwn(fdClosureCases,id))throw new RangeError('門が不正です。');const c=fdClosureCases[id],rules=fdRuleSets[c.rules];if(attributeClosure(c.start,rules)!==7)return 'not';for(const bit of [1,2,4])if((c.start&bit)&&attributeClosure(c.start&~bit,rules)===7)return 'super';return 'candidate';}
 export const fdLabRules=[{left:1,right:2,label:'Ａ → Ｂ'},{left:1,right:4,label:'Ａ → Ｃ'},{left:2,right:1,label:'Ｂ → Ａ'},{left:2,right:4,label:'Ｂ → Ｃ'},{left:4,right:1,label:'Ｃ → Ａ'},{left:4,right:2,label:'Ｃ → Ｂ'},{left:3,right:4,label:'ＡとＢ → Ｃ'},{left:5,right:2,label:'ＡとＣ → Ｂ'},{left:6,right:1,label:'ＢとＣ → Ａ'}];
 export function createFdLab(){return {rules:9,start:1,ran:false};}

@@ -902,3 +902,9 @@ DM-Internals:トピック:KA Core:2c,valley-lock-orders,検証済み,三つの�
 DM-Internals:トピック:KA Core:3a,valley-lock-orders,検証済み,一つの鍵を解放した後の追加取得を比べ、書込み鍵を確定・取消しまで持つ例で未確定値が他の取引に見えるかを調べる。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
 DM-Internals:トピック:KA Core:3b,valley-lock-orders,検証済み,待ちグラフから循環にいる係を見つけ、最小の手戻りで取り消す。順序を統一して循環を防ぐ場合も試す。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
 DM-Internals:学習成果:KA Core:3,valley-lock-orders,検証済み,代替評価。競合グラフの辺と対応する直列順を選び、循環のある順との違い、ビュー等価の例を比較する。自由な概説は評価外。,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,実装時の教材照合
+DM-Relational:トピック:CS Core:1,valley-ledger-keys,検証済み,他表の村番号への参照と札番号の実体整合性を区別する。候補キーと不要な列を含むスーパーキーを閉包で比較する。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Relational:トピック:KA Core:5,valley-ledger-keys,検証済み,村番号と村名の反例を選び、関数従属性が表のすべての合法な行を制約することを理解する。連鎖とキーを導く。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Relational:トピック:Non-core:7a,valley-ledger-keys,検証済み,５列の属性集合の閉包を、規則から決まる列を増やして固定点まで求める。32通りの出発点を照合する。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Relational:トピック:Non-core:7b,valley-ledger-keys,検証済み,元と同値、余分な属性なし、左辺の重複なしの正準被覆を選ぶ。制約が強まる例と不足する例を比べる。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Relational:学習成果:CS Core:2,valley-ledger-keys,検証済み,代替評価。同じ村の参照を持つ複数の行と、存在しない村を参照する行を比べ、他表を参照するキーと自分の行を一意にするキーを区別する。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Relational:学習成果:KA Core:6,valley-ledger-keys,検証済み,代替評価。５列で全列を決める組、最小性、全列を決めない従属性を具体例から選ぶ。原理の自由な説明は評価外。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合

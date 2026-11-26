@@ -320,3 +320,9 @@ DM-Internals:topic:ka-core:2.c,valley-lock-orders,docs/valley-lock-orders-audit.
 DM-Internals:topic:ka-core:3.a,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
 DM-Internals:topic:ka-core:3.b,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
 DM-Internals:outcome:ka-core:3,valley-lock-orders,docs/valley-lock-orders-audit.md,tests/valley-lock-orders.test.js,docs/valley-lock-orders-audit.md
+DM-Relational:topic:cs-core:1,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Relational:topic:ka-core:5,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Relational:topic:non-core:7.a,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Relational:topic:non-core:7.b,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Relational:outcome:cs-core:2,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Relational:outcome:ka-core:6,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md

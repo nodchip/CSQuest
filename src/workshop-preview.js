@@ -1,3 +1,4 @@
+import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
 import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
 import {runAcidRules,runDirtyRead,runSnapshot,runStaffTransactions} from './valley-transaction-rules.js';
 import {runEmbeddedQuery,runHostBind,runHostCorrelation,runHostFlow,runHostLoop} from './valley-program-query.js';
@@ -4873,6 +4874,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-fd-counterexample':{button:'valley-ledger-keys-trial',label:'２枚の札を比べる',success:'村名の規則に違反する札を見つけました',run:runParcelCounterexample},
+ 'dm-fd-closure':{button:'valley-ledger-keys-trial',label:'規則から決まる列を確かめる',success:'村番号から決まる列を見つけました',run:runParcelClosure},
+ 'dm-fd-keys':{button:'valley-ledger-keys-trial',label:'すべての列が決まるか試す',success:'省ける列がない二つのキーを見つけました',run:runParcelKeys},
+ 'dm-fd-reference':{button:'valley-ledger-keys-trial',label:'村の表と札を見比べる',success:'村番号が参照する先を確かめました',run:runParcelReference},
+ 'dm-fd-cover':{button:'valley-ledger-keys-trial',label:'元と同じ列が決まるか確かめる',success:'同じ意味の短い規則がそろいました',run:runParcelCover},
  'tx-serial-order':{button:'valley-lock-orders-trial',label:'一人ずつ作業してみる',success:'競合を保った直列順ができました',run:runSerialOrder},
  'tx-cycle-order':{button:'valley-lock-orders-trial',label:'競合の矢印を確かめる',success:'競合の矢印の循環を見つけました',run:runSerialCycle},
  'tx-view-order':{button:'valley-lock-orders-trial',label:'二つの順の書込みを比べる',success:'最後に書いた係が一致しました',run:runViewOrder},
