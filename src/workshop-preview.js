@@ -82,6 +82,7 @@ import {runHeapBuild,runHeapCosts,runHeapExtract,runHeapOrder} from './archive-h
 import {runBucketDistribution,runCountingDistribution,runDistributionCosts,runRadixDistribution} from './archive-distribution-work.js';
 import {runHarborClosure,runHarborCycle,runHarborRoundTrip,runHarborTaskOrder} from './harbor-dependencies.js';
 import {runMountainFloyd,runMountainFloydCycle,runMountainPredecessors,runMountainSettlements} from './mountain-route-evidence.js';
+import {runMountainKruskal,runMountainPrim,runMountainTreeCompare,runMountainTreeForest} from './mountain-spanning-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4838,6 +4839,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'grow-mountain-tree':{button:'mountain-spanning-trial',label:'この順で木を伸ばす',success:'プリム法で集落をつなげました',run:runMountainPrim},
+ 'join-mountain-trees':{button:'mountain-spanning-trial',label:'この順で集まりを結ぶ',success:'クラスカル法で集落をつなげました',run:runMountainKruskal},
+ 'compare-mountain-trees':{button:'mountain-spanning-trial',label:'建設費と移動費を比べる',success:'二つの目的に合う道を選べました',run:runMountainTreeCompare},
+ 'mountain-tree-forest':{button:'mountain-spanning-trial',label:'それぞれの集落をつなぐ',success:'分断された地図で最小全域森を作れました',run:runMountainTreeForest},
  'mountain-fix-distance':{button:'mountain-route-evidence-trial',label:'この順で地点を確定する',success:'山の村への最短時間を確定しました',run:runMountainSettlements},
  'mountain-replay-route':{button:'mountain-route-evidence-trial',label:'前の地点を順にたどる',success:'通る順番を復元できました',run:runMountainPredecessors},
  'mountain-all-distances':{button:'mountain-route-evidence-trial',label:'経由地を増やして調べる',success:'返礼のある地図で費用を確かめました',run:runMountainFloyd},

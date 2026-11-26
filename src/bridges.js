@@ -6,7 +6,11 @@ export const bridgeScenarios={
 };
 export function createBridges(scenario){if(!Object.hasOwn(bridgeScenarios,scenario))throw new RangeError('未知の集落です。');return {scenario,processed:[],chosen:[],candidate:null,status:'playing',message:'一番安い未確認の橋を選びましょう。'};}
 export function components(state){
-  const edges=bridgeScenarios[state.scenario].edges.filter(edge=>state.chosen.includes(edge.id));const unseen=new Set(villages),groups=[];
+  const edges=bridgeScenarios[state.scenario].edges.filter(edge=>state.chosen.includes(edge.id));
+  return roadComponents(villages,edges);
+}
+export function roadComponents(vertices,edges){
+  const unseen=new Set(vertices),groups=[];
   while(unseen.size){const group=[],pending=[unseen.values().next().value];unseen.delete(pending[0]);while(pending.length){const v=pending.pop();group.push(v);for(const edge of edges){const other=edge.a===v?edge.b:edge.b===v?edge.a:null;if(other&&unseen.has(other)){unseen.delete(other);pending.push(other);}}}groups.push(group.sort());}
   return groups;
 }

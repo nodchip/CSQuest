@@ -197,3 +197,4 @@ AL-Foundational:topic:ka-core:14.b,archive-distribution-work,docs/archive-distri
 AL-Foundational:topic:ka-core:15.a,harbor-dependencies,docs/harbor-dependencies-audit.md,tests/harbor-dependencies.test.js,docs/harbor-dependencies-audit.md
 AL-Foundational:topic:ka-core:15.b,harbor-dependencies,docs/harbor-dependencies-audit.md,tests/harbor-dependencies.test.js,docs/harbor-dependencies-audit.md
 AL-Foundational:topic:cs-core:13.a,mountain-route-evidence,docs/mountain-route-evidence-audit.md,tests/mountain-route-evidence.test.js,docs/mountain-route-evidence-audit.md
+AL-Foundational:topic:cs-core:13.b,mountain-spanning-work,docs/mountain-spanning-work-audit.md,tests/mountain-spanning-work.test.js,docs/mountain-spanning-work-audit.md
