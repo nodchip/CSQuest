@@ -2775,7 +2775,7 @@ SDF-Practices:トピック:CS Core:1,SDF,SDF-Practices,トピック,CS Core,1,�
 SDF-Practices:トピック:CS Core:2,SDF,SDF-Practices,トピック,CS Core,2,汎用 IDE とデバッガ,部分,依頼198で反復の状態を追う固定模型。実 IDE とデバッガの利用は未評価。,coverage-sdf-core.md,43,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:3,SDF,SDF-Practices,トピック,CS Core,3,読みやすさを高めるスタイル,部分,依頼555で名前・注釈・字下げの候補を比較。一般のプログラム作成は未評価。,coverage-sdf-core.md,44,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:4,SDF,SDF-Practices,トピック,CS Core,4,自然言語によるモジュール機能の仕様化,検証済み,工房で、入力・結果・在庫不足の応答・状態の変化を説明する。[検証記録](workshop-order-contract-audit.md),coverage-sdf-core.md,45,原典照合結果は監査記録参照
-SDF-Practices:学習成果:CS Core:1,SDF,SDF-Practices,学習成果,CS Core,1,モジュールのテストを作り複数の設計戦略を適用,部分,1127で入力例を保存・再試験、1340で代表値と境界値、1341で状態と操作の組合せを試す。一般の戦略比較や実際のテスト記述は未評価。,coverage-sdf-core.md,46,原典照合結果は監査記録参照
+SDF-Practices:学習成果:CS Core:1,SDF,SDF-Practices,学習成果,CS Core,1,モジュールのテストを作り複数の設計戦略を適用,ゲーム内の代替評価を検証済み,工房で同値分割・境界値・状態遷移を使い、期待結果を含む試験を組んで実行・修正する。自由なテスト記述は直接評価しない。[検証記録](workshop-gate-tests-audit.md),coverage-sdf-core.md,46,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:2,SDF,SDF-Practices,学習成果,CS Core,2,テストの限界を説明,ゲーム内の代替評価を検証済み,工房の「数え方を直して試す」で、元の３試験に通る別の装置に対し、未試験の並びで不一致を見つけ、結果から言えることを選ぶ。自由な説明は直接評価しない。[検証記録](endgame-debug-audit.md),coverage-sdf-core.md,47,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:3,SDF,SDF-Practices,学習成果,CS Core,3,IDE 等でビルド・実行・デバッグ,部分,依頼198で固定した状態記録を読む。実開発環境の操作は直接評価しない。,coverage-sdf-core.md,48,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:4,SDF,SDF-Practices,学習成果,CS Core,4,コメント・字下げ・名前等のスタイルを適用,部分,依頼555で候補を選び動作・処理範囲と比較。自由な記述や一般の言語は未評価。,coverage-sdf-core.md,49,原典照合結果は監査記録参照
@@ -2814,7 +2814,7 @@ SDF-SEP:学習成果:CS Core:1,SDF,SDF-SEP,学習成果,CS Core,1,プログラ�
 SDF-SEP:学習成果:CS Core:2,SDF,SDF-SEP,学習成果,CS Core,2,他者のコードの使用と明示,部分,269・270で架空の条件と出典表示を選択。実コードや法的判断は未評価。,coverage-sdf-sep.md,19,原典照合結果は監査記録参照
 SDF-SEP:学習成果:CS Core:3,SDF,SDF-SEP,学習成果,CS Core,3,チームの成果物を含む開発者の責任,部分,360で担当者への報告と有限の検査。実チームの責任は未評価。,coverage-sdf-sep.md,20,原典照合結果は監査記録参照
 SDF-SEP:学習成果:CS Core:4,SDF,SDF-SEP,学習成果,CS Core,4,プログラマーの行動規範,部分,360で危害回避や誠実さの考え方を扱う。規範全体の説明は未評価。,coverage-sdf-sep.md,21,原典照合結果は監査記録参照
-SE-Construction:トピック:CS Core:1a,SE,SE-Construction,トピック,CS Core,1a,単体試験,部分,245で固定試験を選ぶ。実コードの記述は未評価。,coverage-se-construction.md,9,原典照合結果は監査記録参照
+SE-Construction:トピック:CS Core:1a,SE,SE-Construction,トピック,CS Core,1a,単体試験,検証済み,門の 二つの部品 を分け、初期状態を決めて入力と期待結果の一致を確かめる。[検証記録](workshop-gate-tests-audit.md),coverage-se-construction.md,9,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:1b,SE,SE-Construction,トピック,CS Core,1b,テスト駆動開発,部分,245で失敗・修正・再試験を操作。実開発は未評価。,coverage-se-construction.md,10,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:2a,SE,SE-Construction,トピック,CS Core,2a,インターフェースの文書化,部分,223で契約の固定例。自由な文書作成は未評価。,coverage-se-construction.md,11,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:2b-i,SE,SE-Construction,トピック,CS Core,2b-i,データの流れと計算の説明,部分,1112で入力・数量確認・配達・更新を３場面で追い、説明札を選ぶ。実装の自由な文書化は未評価。,coverage-se-construction.md,12,原典照合結果は監査記録参照
@@ -2842,7 +2842,7 @@ SE-Construction:トピック:Non-core:12a,SE,SE-Construction,トピック,Non-co
 SE-Construction:トピック:Non-core:12b,SE,SE-Construction,トピック,Non-core,12b,変更の実施,部分,225で固定の変更先を選ぶ。実コードの変更は未評価。,coverage-se-construction.md,34,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:13,SE,SE-Construction,トピック,Non-core,13,リリース管理,部分,236で安定版の番号を選択。実リリースは未評価。,coverage-se-construction.md,35,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:14,SE,SE-Construction,トピック,Non-core,14,DevOps,未照合,実運用と開発の実践を要照合。,coverage-se-construction.md,36,原典照合結果は監査記録参照
-SE-Construction:学習成果:CS Core:1,SE,SE-Construction,学習成果,CS Core,1,単体試験を書く,部分,245で固定された試験を選択。実試験の記述は未評価。,coverage-se-construction.md,42,原典照合結果は監査記録参照
+SE-Construction:学習成果:CS Core:1,SE,SE-Construction,学習成果,CS Core,1,単体試験を書く,ゲーム内の代替評価を検証済み,部品ごとに入力と期待結果を組み、誤った期待値や試験の不足を修正する。自由なテスト記述は直接評価しない。[検証記録](workshop-gate-tests-audit.md),coverage-se-construction.md,42,原典照合結果は監査記録参照
 SE-Construction:学習成果:CS Core:2,SE,SE-Construction,学習成果,CS Core,2,契約や実装コメントを書く,部分,223で契約を比較。自由な文書化は未評価。,coverage-se-construction.md,43,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:3,SE,SE-Construction,学習成果,KA Core,3,品質のための実装技法を説明,部分,223で入力拒否の固定例。一般の説明は未評価。,coverage-se-construction.md,44,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:4,SE,SE-Construction,学習成果,KA Core,4,例外を使う堅牢なコードを書く,部分,250で後片付けの固定例。実コードは未評価。,coverage-se-construction.md,45,原典照合結果は監査記録参照

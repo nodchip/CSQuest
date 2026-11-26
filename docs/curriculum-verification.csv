@@ -139,3 +139,6 @@ SDF-Fundamentals:topic:cs-core:11,workshop-order-contract,docs/workshop-order-co
 SDF-Fundamentals:outcome:cs-core:12,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
 SDF-Practices:topic:cs-core:4,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
 SDF-Practices:outcome:cs-core:5,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
+SDF-Practices:outcome:cs-core:1,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
+SE-Construction:topic:cs-core:1.a,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
+SE-Construction:outcome:cs-core:1,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
