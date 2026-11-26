@@ -10,6 +10,7 @@ import {spanningCases,spanningExpected} from '../src/spanning-tree-election.js';
 import {vlanRun} from '../src/vlan-separation.js';
 import {cellularStep,createCellularTrial} from '../src/cellular-registration.js';
 import {roamingStep,createRoamingTrial} from '../src/wireless-roaming.js';
+import {createDtnTrial,dtnStep} from '../src/delay-tolerant.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -201,6 +202,25 @@ test('shared channel compares collision, retry and fixed scheduling decisions',(
  assert.equal(Math.round(successful(4,0.25)*100),42);
  assert.match(quest.scenarios[3].prompt,/約25％.*約42％/);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[1,2]}),true);
+});
+
+test('intermittent delivery distinguishes direct contact, simultaneous relays and delayed forwarding',()=>{
+ const id='tower-intermittent-delivery',quest=newEntrances[id];
+ const answers=[[2,0,1],[1],[2],[0],[1,2,0],[1],[2],[0,1,3]];
+ const wrong=[[0,2,1],[0],[0],[1],[1,0,2],[0],[0],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const deliver=(trial,actions)=>actions.reduce((state,action)=>dtnStep(trial,state,action),createDtnTrial());
+ const stored=deliver('gap',['b','wait']);
+ assert.equal(stored.holder,'b');
+ assert.equal(stored.time,2);
+ assert.equal(dtnStep('gap',stored,'c').status,'delivered');
+ assert.equal(deliver('choice',['wait','c']).time,2);
+ assert.equal(deliver('choice',['b','wait','c']).time,3);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[1,2]}),true);
 });
 
 test('Ethernet and Wi-Fi choices cover frame validation and medium access',()=>{

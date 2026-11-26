@@ -81,3 +81,7 @@ NC-Mobility:topic:ka-core:1,tower-mobile-handoff,docs/endgame-mobile-handoff-aud
 NC-Mobility:topic:ka-core:2,tower-mobile-handoff,docs/endgame-mobile-handoff-audit.md,tests/new-entrances.test.js,docs/endgame-mobile-handoff-audit.md
 NC-Mobility:outcome:ka-core:1,tower-mobile-handoff,docs/endgame-mobile-handoff-audit.md,tests/new-entrances.test.js,docs/endgame-mobile-handoff-audit.md
 NC-Mobility:outcome:ka-core:2,tower-mobile-handoff,docs/endgame-mobile-handoff-audit.md,tests/new-entrances.test.js,docs/endgame-mobile-handoff-audit.md
+NC-Mobility:topic:ka-core:3,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
+NC-Mobility:topic:ka-core:4,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
+NC-Mobility:outcome:ka-core:3,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
+NC-Mobility:outcome:ka-core:4,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md

@@ -6,15 +6,15 @@
 |---:|---|---|
 | 1 | KA Core | 中継塔でセルラー通信のセル、登録・呼び出しと基地局の切り替えを扱う。[確認記録](endgame-mobile-handoff-audit.md) |
 | 2 | KA Core | 中継塔で無線 LAN の接続先探索と切り替え、IP ネットワークが変わる場合を比較する。[確認記録](endgame-mobile-handoff-audit.md) |
-| 3 | KA Core | 端末間通信。依頼316で直接会える端末同士の受け渡しを操作。実際の端末発見・接続や IoT 通信は未対応 |
-| 4 | KA Core | 複数区間の無線、アドホック、機会的・遅延耐性ネットワーク。依頼316で切断中の保存と再接続時の中継の固定例。一般的な経路選択や実プロトコルは未対応 |
+| 3 | KA Core | Bluetooth LE の計測器と受信機の直接通信を扱う。[確認記録](endgame-intermittent-delivery-audit.md) |
+| 4 | KA Core | アドホック網の複数区間と、接触時刻や期限を考えた遅延耐性通信を比べる。[確認記録](endgame-intermittent-delivery-audit.md) |
 
 | 例示学習成果 | 区分 | 対応状況 |
 |---:|---|---|
 | 1 | KA Core | 登録の手順と更新する場所を選び、更新前後の呼び出し先を判断する。自由な説明は未評価。[確認記録](endgame-mobile-handoff-audit.md) |
 | 2 | KA Core | 802.11k と 802.11r の役割を見分け、切り替え後に通信が途切れ得る条件を選ぶ。自由な説明は未評価。[確認記録](endgame-mobile-handoff-audit.md) |
-| 3 | KA Core | 端末間・複数区間通信の実用例。依頼316は不連続な接続の架空例と NASA の ISS の実験装置から地上へのデータ転送事例を比較。一般的な説明や実通信は未対応 |
-| 4 | KA Core | アドホック等の移動ネットワークの説明。依頼316は接続が途切れる３者の模型。一般的な方式の説明は未対応 |
+| 3 | KA Core | 計測器、調査隊、宇宙ステーションの実験データに合う通信を選ぶ。自由な説明は未評価。[確認記録](endgame-intermittent-delivery-audit.md) |
+| 4 | KA Core | 動く端末を経由する経路を選び、接触時刻と期限から届くかを予測する。自由な説明は未評価。[確認記録](endgame-intermittent-delivery-audit.md) |
 
 依頼316は３人の伝令、既知の接触予定、手紙１通、各時間に１回の受け渡しか待機という固定模型。中継者が接続のない時間に手紙を保持し、次の接触時に渡す。これは保存・運搬・転送の考え方の例で、配送保証、実際の複製、期限、認証や無線の詳細は扱わない。参考：[RFC 9171: Bundle Protocol Version 7](https://www.rfc-editor.org/rfc/rfc9171.html)。
 

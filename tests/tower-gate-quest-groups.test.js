@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {towerGateQuestGroups} from '../src/tower-gate-quest-groups.js';
 test('塔と関所の依頼には未開放分も含まれる',()=>{
- for(const [region,count] of [['sky',67],['mist',23]]){
+ for(const [region,count] of [['sky',68],['mist',23]]){
   const groups=towerGateQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests),local=groups.filter(g=>g.local).flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   assert.equal(towerGateQuestGroups(region,local,false).every(g=>g.complete),false);
@@ -11,7 +11,7 @@ test('塔と関所の依頼には未開放分も含まれる',()=>{
 });
 test('the relay networking quests open after the story',()=>{
  const available=endgame=>towerGateQuestGroups('sky',[],endgame).flatMap(group=>group.available);
- for(const id of ['tower-network-needs','tower-internet-networks','tower-network-devices','tower-distributed-patterns','tower-socket-exchange','tower-datagram-rules','tower-network-scale','tower-routing-choices','tower-direct-link','tower-shared-channel','tower-wired-wireless','tower-campus-lan','tower-mobile-handoff']){
+ for(const id of ['tower-network-needs','tower-internet-networks','tower-network-devices','tower-distributed-patterns','tower-socket-exchange','tower-datagram-rules','tower-network-scale','tower-routing-choices','tower-direct-link','tower-shared-channel','tower-wired-wireless','tower-campus-lan','tower-mobile-handoff','tower-intermittent-delivery']){
   assert.ok(!available(false).includes(id));
   assert.ok(available(true).includes(id));
  }
