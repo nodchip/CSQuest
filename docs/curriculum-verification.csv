@@ -176,3 +176,4 @@ SEP-Professional-Ethics:outcome:cs-core:1,guide-release-duty,docs/guide-release-
 SDF-Practices:topic:cs-core:2,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
 SDF-Practices:outcome:cs-core:3,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
 SE-Construction:topic:ka-core:5,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
+SDF-Fundamentals:outcome:cs-core:1,valley-prepare-orders,docs/valley-prepare-orders-audit.md,tests/valley-order-entrance.test.js,docs/valley-prepare-orders-audit.md

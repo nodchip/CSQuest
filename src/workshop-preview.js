@@ -61,6 +61,7 @@ import {storyClueDetails,storyClueRegions,storyReflectionReady,validStoryHeard} 
 import {climaxSteps,validClimaxHistory,tryClimaxAction,climaxComplete} from './story-climax.js?v=gathering-wording1';
 import {workshopFunctionTrials} from './workshop-function-trial.js';
 import {runValleyLedgerTrial} from './valley-ledger-io.js';
+import {runValleyOrderIO,runValleyOrderRules} from './valley-order-entrance.js';
 import {runValleyRecoveryTrial} from './valley-recovery-trial.js';
 import {runDispenserTrial} from './workshop-dispenser-trial.js';
 import {runWorkshopBuildTrial,runWorkshopDebuggerTrial} from './workshop-build-trial.js';
@@ -4829,6 +4830,8 @@ const operationTrials={
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
+ 'order-io':{button:'valley-order-trial',label:'注文を入れて試す',success:'注文と処理結果を受け渡せました',run:runValleyOrderIO},
+ 'order-rules':{button:'valley-order-trial',label:'３つの注文列で試す',success:'３つの注文列を正しく処理できました',run:runValleyOrderRules},
  'counter-build':{button:'workshop-build-trial',label:'この順で試す',success:'ビルドと実行の結果を比べました',run:choices=>runWorkshopBuildTrial('build',choices)},
  'counter-debug':{button:'workshop-build-trial',label:'この順で試す',success:'最初に数がずれる場所を見つけました',run:runWorkshopDebuggerTrial},
  'counter-repair':{button:'workshop-build-trial',label:'この順で試す',success:'修正版の二つの結果を確認できました',run:choices=>runWorkshopBuildTrial('repair',choices)},

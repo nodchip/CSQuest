@@ -4,7 +4,7 @@ const groups=[
  {id:'quorumjourney',title:'三つの写しを読んで比べる',quests:['valley-quorumjourney-overlap','valley-quorumjourney-single','valley-quorumjourney-compare']},
  {id:'shardjourney',title:'二つの棚への振り分けを調べる',quests:['valley-shardjourney-parity','valley-shardjourney-range','valley-shardjourney-compare']},
  {id:'replicajourney',title:'二つの台帳と伝令を調べる',quests:['valley-replicajourney-stale','valley-replicajourney-delivery','valley-replicajourney-compare']},
- {id:'delivery',title:'荷物と届け先を確かめる',quests:['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-recover-reading']},
+ {id:'delivery',title:'荷物と届け先を確かめる',quests:['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-prepare-orders','valley-recover-reading']},
  {id:'lists',title:'名簿と発送札を整える',quests:['valley-query-lab','valley-tables-lab','valley-integrity-lab']},
  {id:'relations',title:'記録の関係を整理する',quests:['valley-modeling-one','valley-modeling-many','valley-modeling-lookup']},
  {id:'transactions',title:'荷物の移動を記録する',quests:['valley-transaction-commit','valley-transaction-rollback','valley-transaction-isolation']},
