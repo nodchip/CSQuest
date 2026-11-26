@@ -98,3 +98,5 @@ NC-Security:outcome:ka-core:3,tower-defensive-review,docs/endgame-defensive-revi
 NC-Security:topic:ka-core:3.a,tower-secure-paths,docs/endgame-secure-paths-audit.md,tests/new-entrances.test.js,docs/endgame-secure-paths-audit.md
 NC-Security:topic:ka-core:3.b,tower-secure-paths,docs/endgame-secure-paths-audit.md,tests/new-entrances.test.js,docs/endgame-secure-paths-audit.md
 NC-Security:outcome:ka-core:2,tower-secure-paths,docs/endgame-secure-paths-audit.md,tests/new-entrances.test.js,docs/endgame-secure-paths-audit.md
+NC-Security:topic:ka-core:2,tower-network-watch,docs/endgame-network-watch-audit.md,tests/new-entrances.test.js,docs/endgame-network-watch-audit.md
+NC-Security:topic:ka-core:3.c,tower-network-watch,docs/endgame-network-watch-audit.md,tests/new-entrances.test.js,docs/endgame-network-watch-audit.md
