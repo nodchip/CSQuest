@@ -509,6 +509,7 @@ export const legacyQuestTitles={
   "valley-rowbalance-one": "二つの値を求める",
   "valley-rowbalance-clash": "食い違う約束を調べる",
   "valley-rowbalance-same": "同じ約束を調べる",
+  "valley-rowbalance-gaussian": "三つの値を行基本変形で調べる",
   "valley-leftjoin-all": "薬草と札を左結合する",
   "valley-leftjoin-on": "赤い札を条件にして結ぶ",
   "valley-leftjoin-where": "結んだ後に赤を選ぶ",
