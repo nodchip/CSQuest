@@ -114,3 +114,6 @@ SDF-Fundamentals:outcome:cs-core:2,workshop-functions,docs/workshop-functions-au
 SDF-Fundamentals:topic:cs-core:8,workshop-recursion-choice,docs/workshop-recursion-choice-audit.md,tests/endgame-recursion.test.js,docs/workshop-recursion-choice-audit.md
 SDF-Fundamentals:outcome:cs-core:8,workshop-recursion-choice,docs/workshop-recursion-choice-audit.md,tests/endgame-recursion.test.js,docs/workshop-recursion-choice-audit.md
 SDF-Fundamentals:outcome:cs-core:9,workshop-recursion-repair,docs/endgame-recursion-audit.md,tests/endgame-recursion.test.js,docs/endgame-recursion-audit.md
+SDF-Fundamentals:topic:cs-core:5,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
+SDF-Fundamentals:outcome:cs-core:4,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
+SDF-Fundamentals:outcome:cs-core:6,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
