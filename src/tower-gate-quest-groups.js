@@ -6,7 +6,7 @@ const groups={
   {id:'layers',title:'重ねた荷札を届ける',quests:['tower-layers-wrap','tower-layers-relay','tower-layers-route']},
   {id:'crypto',title:'知らせを守る',quests:['tower-crypto-encrypt','tower-crypto-digest','tower-crypto-integrity']},
   {id:'events',title:'知らせと灯りを動かす',quests:['tower-events-register','tower-events-toggle','tower-events-queue']},
-  {id:'address',title:'宛先と送り方を確かめる',quests:['tower-name-lab','tower-queue-lab','tower-network-needs']},
+  {id:'address',title:'宛先と送り方を確かめる',quests:['tower-name-lab','tower-queue-lab','tower-network-needs','tower-internet-networks']},
   {id:'adjacency-route',title:'片道の地図を記録する',quests:['tower-adjroute-list','tower-adjroute-matrix','tower-adjroute-compare']},
   {id:'retryeffect',title:'返事が消えた依頼を調べる',quests:['tower-retryeffect-set','tower-retryeffect-increment','tower-retryeffect-key']},
   {id:'paritylantern',title:'知らせの灯りを確かめる',quests:['tower-paritylantern-make','tower-paritylantern-single','tower-paritylantern-double']},

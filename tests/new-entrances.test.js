@@ -5,7 +5,7 @@ import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} fro
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
   const q=newEntrances[id];
-  assert.equal(q.scenarios.length,2);
+  assert.ok(q.scenarios.length>=2);
   assert.ok(q.intro&&q.goal&&q.lesson);
   for(const [i,s] of q.scenarios.entries()){
    assert.ok(s.prompt&&s.hint&&s.choices.length>=2);
@@ -18,6 +18,23 @@ test('new requests offer independent situations and validate saved progress',()=
  }
  assert.equal(validNewEntranceDrafts({unknown:[]},{}),false);
  assert.equal(validNewEntranceDrafts({}, {unknown:[]}),false);
+});
+
+test('the map follows only the route allowed by the case and peers remain distinct networks',()=>{
+ const id='tower-internet-networks';
+ const paths=[[2,4,0],[2,1,0],[2,3],[2]];
+ assert.equal(newEntrances[id].scenarios.length,paths.length);
+ for(const [i,path] of paths.entries()){
+  assert.equal(checkNewEntrance(id,i,path),true);
+  if(path.length>1)assert.equal(checkNewEntrance(id,i,[...path].reverse()),false);
+ }
+ assert.equal(checkNewEntrance(id,0,paths[1]),false);
+ assert.equal(checkNewEntrance(id,1,paths[0]),false);
+ assert.equal(checkNewEntrance(id,2,paths[1]),false);
+ assert.equal(checkNewEntrance(id,3,[0]),false);
+ assert.equal(checkNewEntrance(id,3,[1]),false);
+ assert.equal(validNewEntranceDrafts({[id]:paths.slice(0,2)},{[id]:[2]}),true);
+ assert.equal(validNewEntranceDrafts({[id]:paths},{[id]:[]}),true);
 });
 test('shared cart must be returned before the other worker can use it',()=>{
  const q=newEntrances['harbor-parallel'];

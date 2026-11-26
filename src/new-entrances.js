@@ -1,7 +1,7 @@
 import {linkArrival,linkChoices} from './link-choice.js';
 import {transportRecovery} from './transport-needs.js';
 
-// Each request carries the facts needed for its own two situations.
+// Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
 const sequence=(prompt,choices,answer,hint)=>({...scenario(prompt,choices,answer,hint),mode:'sequence'});
 const smallNear=linkArrival('small','near').arrival;
@@ -10,6 +10,7 @@ const largeNear=linkArrival('large','near').arrival;
 const largeWide=linkArrival('large','wide').arrival;
 const live=transportRecovery('datagram',false,false).delivered.join('・');
 const complete=transportRecovery('stream',false,true).delivered.join('・');
+const internetStops=['書庫の配信元','相互接続点（IXP）','村の接続事業者（ISP）','近くの配信拠点（CDN）','中継事業者'];
 export const newEntrances={
  'workshop-steps':{region:'workshop',title:'ノノへのお願いを並べる',goal:'お願いを順番にたどって目的地を確かめる',person:'lira',
   endingAlt:'矢印の札を並べたリラの横で、ノノが目印の灯りまでたどり着く',
@@ -92,6 +93,20 @@ export const newEntrances={
    scenario('地図の束は12枚。損失がなければ８刻以内に届けたい。別の試験では、地図を３組に分けると２組目が落ち、３組目が届いた。地図を使うには全部が必要で、欠けがあれば復旧を待てる。回線と受け取り方は？',
     ['近い細道。欠けを再送して順序をそろえる','遠い広道。届いた組だけで作業を始める','遠い広道。欠けを再送して順序をそろえる'],
     [2],`細道では${largeNear}刻、広道なら${largeWide}刻です。欠けた２組目が再送で届けば、${complete}の順でそろいます。`)]},
+ 'tower-internet-networks':{region:'sky',title:'書庫の地図が届く網をたどる',goal:'接続事業者・中継事業者・配信拠点の役割を見分ける',person:'alto',
+  endingAlt:'中継塔のバルコニーでアルトが届いた地図を広げ、谷の向こうに幾つもの集落が見える',
+  intro:'村の端末は接続事業者（ISP）を通って外の網につながるよ。遠い書庫の地図を取り寄せる道筋を、接続の取り決めと地図の写しがある場所から考えよう。',
+  lesson:'インターネットでは、さまざまな組織が運営する網がつながっています。各自律システム（AS）は網の外へどの経路を知らせるかを決めます。中継事業者を通る方法や、相互接続点（IXP）で網同士が合意して通信を直接交換する方法があります。配信サービス（CDN）は、利用者に近い拠点から有効な写しを配れます。',
+  scenarios:[
+   sequence('地図の写しはまだありません。村の ISP と書庫の網は同じ相互接続点にいますが、直接交換する取り決めはありません。村の ISP が契約した中継事業者は書庫への経路を知らせています。端末の次から、通る順に選びましょう。',
+    internetStops,[2,4,0],'同じ相互接続点にいるだけでは直接交換できません。この場面では、接続事業者から中継事業者を経由し、書庫に着きます。'),
+   sequence('村の ISP と書庫は、相互接続点で互いの経路を交換する取り決めを結びました。村の ISP は書庫へ直接渡す経路を優先します。地図の写しはまだありません。端末の次から、通る順に選びましょう。',
+    internetStops,[2,1,0],'この場面では相互接続点の設備を通り、接続事業者と書庫の網が直接通信を交換します。中継事業者は経由しません。'),
+   sequence('同じ地図をもう一度頼みます。今回は村の ISP の近くにある CDN の拠点が、有効な写しを持っていて、その拠点へ要求が案内されました。端末の次から、通る順に選びましょう。',
+    internetStops,[2,3],'端末から接続事業者を通って近くの配信拠点へ行けば、写しを受け取れます。今回の要求を遠い書庫へ送る必要はありません。'),
+   scenario('村の ISP と書庫の網には、それぞれ何台ものルーターがあります。２つの網は相互接続点でつながりましたが、外へ知らせる経路の方針は別々に決めます。このとき、自律システム（AS）はどうなりますか？',
+    ['相互接続点でつながったので１つの AS にまとまる','ルーター１台ごとに別の AS になる','外向けの経路方針を別々に持つので、２つの網は別々の AS のまま'],
+    [2],'AS は外向けの経路方針を共通にする網のまとまりです。各 AS は、その方針に従う複数のルーターを持てます。')]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){
