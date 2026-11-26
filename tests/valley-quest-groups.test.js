@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {valleyQuestGroups} from '../src/valley-quest-groups.js';
-test('未開放を含む51件の達成と現在受けられる件数を分ける',()=>{
- const local=['data-record','data-filter','data-join','valley-records','valley-ledger-io'];
+test('未開放を含む52件の達成と現在受けられる件数を分ける',()=>{
+ const local=['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-recover-reading'];
  const groups=valleyQuestGroups(local,false);
- assert.equal(groups.flatMap(g=>g.quests).length,51);assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);assert.equal(groups.every(g=>g.complete),false);
+ assert.equal(groups.flatMap(g=>g.quests).length,52);assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);assert.equal(groups.every(g=>g.complete),false);
  assert.ok(valleyQuestGroups(groups.flatMap(g=>g.quests),true).every(g=>g.complete));
 });
 test('三変数の行基本変形は同じ約束の達成後に開く',()=>{
