@@ -51,3 +51,7 @@ NC-Applications:outcome:cs-core:1,tower-name-lab;tower-http-compare,docs/endgame
 NC-Applications:topic:cs-core:2,tower-distributed-patterns,docs/endgame-distributed-patterns-audit.md,tests/new-entrances.test.js,docs/endgame-distributed-patterns-audit.md
 NC-Applications:topic:cs-core:5,tower-socket-exchange,docs/endgame-socket-exchange-audit.md,tests/new-entrances.test.js,docs/endgame-socket-exchange-audit.md
 NC-Applications:outcome:cs-core:4,tower-socket-exchange,docs/endgame-socket-exchange-audit.md,tests/new-entrances.test.js,docs/endgame-socket-exchange-audit.md
+NC-Reliability:topic:ka-core:2,tower-window-clean;tower-window-gap;tower-window-retry;tower-retryeffect-key,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md
+NC-Reliability:topic:ka-core:4,tower-window-clean;tower-window-gap;tower-window-retry,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md
+NC-Reliability:outcome:ka-core:1,tower-window-clean;tower-window-gap;tower-window-retry;tower-retryeffect-key,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md
+NC-Reliability:outcome:ka-core:2,tower-window-clean;tower-window-gap;tower-window-retry,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md

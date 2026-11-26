@@ -178,7 +178,7 @@ import {planningCases,planningActions,replayPlanning} from './endgame-planning.j
 import {crossingDepths,depthCases,replayDepth,visibilityQuestions} from './endgame-depth.js';
 import {ioSchedules,replayIo} from './endgame-io.js';
 import {parallelMapCases,replayParallelMap} from './endgame-parallel-map.js';
-import {windowScripts,replayWindow} from './endgame-window.js';
+import {windowScripts,windowTiming,windowReview,replayWindow} from './endgame-window.js';
 import {journalCases,replayJournal} from './endgame-journal.js';
 import {studyOptions,reviewSteps,replayStudyReview} from './endgame-study-review.js';
 import {logicCases,replayLogic} from './endgame-logic.js';
@@ -2691,14 +2691,49 @@ function handshakeTowersLab(kind){
  app.querySelectorAll('[data-handshaketowers-action]').forEach(b=>b.onclick=()=>act(b.dataset.handshaketowersAction));app.querySelector('#handshaketowers-restart')?.addEventListener('click',()=>{state[key]=[];persist();handshakeTowersLab(kind);first().focus({preventScroll:true});});app.querySelector('#handshaketowers-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();app.querySelector('#handshaketowers-status').focus({preventScroll:true});});app.querySelector('#handshaketowers-back').onclick=()=>show('sky');
 }
 
+function windowComparisonActivity(progress){
+ const heading=text=>`<h3 id="window-comparison-heading" tabindex="-1">${text}</h3>`;
+ if(progress.done)return `${heading('送信と受信の待ち時間を確かめました')}<p>送信した番号：${progress.state.sent.join('・')}。</p>
+  <p>${windowReview[0].explanation}</p><p>${windowReview[1].explanation}</p>
+  <p>受信箱の空きを待つと、３番を失わずに送れました。</p><button id="window-restart">もう一度試す</button>`;
+ if(progress.receiver){
+  const {buffer,read}=progress.receiver;
+  return `${heading('受信箱の空きを待つ')}
+   <p>別の場面です。受信箱は２通までで、１番・２番は届いて確認済みです。送信側には空きが伝わります。受信側で１通読み、空きができたら３番を送りましょう。</p>
+   <p>受信箱：${buffer.join('・')}。空き：${2-buffer.length}通。${read.length?'１番を読みました。':''}</p>
+   <div id="window-comparison-actions" class="actions"><button data-window-action="receiver:send">３番を送る</button><button data-window-action="receiver:read">先頭の手紙を読む</button></div>`;
+ }
+ const question=progress.timingSteps===progress.timingLength?windowReview[progress.reviewIndex]:null;
+ const one=windowTiming(1,progress.timingSteps),three=windowTiming(3,progress.timingSteps);
+ const event=row=>`${row.sent?row.sent+'番を送信、':''}${row.confirmed}通確認`;
+ return `${heading(question?.title??'送信を終える時刻を比べる')}
+  <p>回線は空いていて手紙は消えません。１刻に１通まで送れ、返事は送った時刻から３刻後に届きます。返事が届いた刻にはすぐ次を送れます。返事が来るまで１通で待つ場合と、最大３通まで待たずに送る場合を比べましょう。</p>
+  ${one.length?`<ul>${one.map((row,i)=>`<li>時刻 ${row.time}。１通ずつ：${event(row)}。最大３通：${event(three[i])}。</li>`).join('')}</ul>`:''}
+  ${question?`<p>${question.prompt}</p><div id="window-comparison-actions" class="actions">${Object.entries(question.options).map(([id,label])=>`<button data-window-action="review:${id}">${label}</button>`).join('')}</div>`:
+   '<div id="window-comparison-actions" class="actions"><button data-window-action="timing:tick">次の時刻を見る</button></div>'}`;
+}
 function windowLab(kind){
  const key={clean:'windowCleanHistory',gap:'windowGapHistory',retry:'windowRetryHistory'}[kind],id=`tower-window-${kind}`,title={clean:'三通を続けて送る',gap:'届く順番の違いを確かめる',retry:'足りない知らせから送り直す'}[kind],history=state[key]??[],p=replayWindow(kind,history),s=p.state;
+ const lesson='確認待ちの手紙を何通まで送れるかで、返事を待つ時間が変わります。受信側の空きに合わせて送り方を調整することをフロー制御と呼びます。';
  const labels={'send:1':'１番を送る','send:2':'２番を送る','send:3':'３番を送る','ack:1':'１番までの返事を届ける','ack:3':'３番までの返事を届ける',timeout:'時間切れにする','resend:2':'２番を送り直す','resend:3':'３番を送り直す'},options=Object.keys(labels),shift=p.step%options.length,ordered=[...options.slice(shift),...options.slice(0,shift)];
  const outstanding=[...new Set(s.sent)].filter(n=>n>=s.base),numbers=xs=>xs.length?xs.join('・'):'なし';
  const goal=kind==='clean'?'返事を待つ間に三通を送り、３番までの返事を受ける':kind==='gap'?'２番が消えたときの受信と返事を確かめる':'２番が消えた後、２番から送り直して三通を届ける';
- app.innerHTML=`<h1>${title}</h1>${dialogue('alto','知らせを順番に届ける仕組みを、一緒に試そう。')}<section class="panel"><h2>目標：${goal}</h2><p>進み具合：${p.step} / ${p.total}</p><p>この模型では、送信側は返事がまだ届かない手紙を最大３通まで送れます。受信側は次に期待する番号だけを保存し、順序外の手紙は保存せず、直前までの返事をもう一度作ります。</p><p>「Ｎ番まで」の返事は、１番からＮ番まで連続して受け取ったという意味です。返事を作った後、選んだ返事だけが送信側へ届く順番をこの例で試します。時間切れ後は、最も古い未確認の手紙から未確認分を送り直します。</p><p>${kind==='clean'?'この例では３通とも順番どおり届きます。':'この例では最初に送った２番の手紙そのものが消え、３番は届きます。返事の消失ではありません。'}送る操作で受信側の処理まで進み、その後に返事を届けるか時間切れを選びます。</p><p>送信した番号：${numbers(s.sent)}。送信側が未確認の番号：${numbers(outstanding)}。受信側が順に保存した番号：${numbers(s.received)}。次に期待する番号：${s.received.length===3?'三通とも受信':`${s.received.length+1}番`}。順序外で保存しなかった番号：${numbers(s.discarded)}。受信側が作り、まだ送信側に届いていない返事：${numbers(s.pendingAcks)}。送信側に届いた返事：${numbers(s.deliveredAcks)}。</p><p id="window-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':s.last||'状態を見て次の操作を選びましょう。'}</p>${p.done?`<p>${kind==='gap'?'３番は保存されず、送信側が確認できたのは１番までです。':kind==='retry'?'２番と３番を送り直し、３番までの返事を受けました。':'三通を送り、３番までの累積の返事を受けました。'}</p><button id="window-restart">もう一度試す</button>`:`<div class="actions">${ordered.map(x=>`<button data-window-action="${x}">${labels[x]}</button>`).join('')}</div>`}${warning()}<p><button id="window-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="window-success"><h2 id="window-success">依頼達成<span class="success-detail">${title}</span></h2><p>${kind==='gap'?'３番は順序外で保存されず、１番までの返事が届きました。':kind==='retry'?'２番から送り直し、三通の受信を確認しました。':'三通の連続した受信を確認しました。'}</p>${dialogue('alto','知らせの届き方を一緒に確かめられたよ。ありがとう！')}<button id="window-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],value=replayWindow(kind,next);if(!value){const status=app.querySelector('#window-status');status.textContent=`今の順番と受信・返事を確かめましょう。この例の次の操作は「${labels[windowScripts[kind][p.step]]}」です。`;status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();windowLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else{const status=app.querySelector('#window-status');status.textContent=value.state.last+'。';status.focus({preventScroll:true});}};
- app.querySelectorAll('[data-window-action]').forEach(b=>b.onclick=()=>act(b.dataset.windowAction));app.querySelector('#window-restart')?.addEventListener('click',()=>{state[key]=[];persist();windowLab(kind);app.querySelector('#window-status').focus({preventScroll:true});});app.querySelector('#window-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#window-back').onclick=()=>show('sky');
+ app.innerHTML=`<h1>${title}</h1>${dialogue('alto','知らせを順番に届ける仕組みを、一緒に試そう。')}<section class="panel"><h2>目標：${goal}</h2>${p.comparing?windowComparisonActivity(p):`<p>進み具合：${p.step} / ${p.total}</p><p>この模型では、送信側は返事がまだ届かない手紙を最大３通まで送れます。受信側は次に期待する番号だけを保存し、順序外の手紙は保存せず、直前までの返事をもう一度作ります。</p><p>「Ｎ番まで」の返事は、１番からＮ番まで連続して受け取ったという意味です。返事を作った後、選んだ返事だけが送信側へ届く順番をこの例で試します。時間切れ後は、最も古い未確認の手紙から未確認分を送り直します。</p><p>${kind==='clean'?'この例では３通とも順番どおり届きます。':'この例では最初に送った２番の手紙そのものが消え、３番は届きます。返事の消失ではありません。'}送る操作で受信側の処理まで進み、その後に返事を届けるか時間切れを選びます。</p><p>送信した番号：${numbers(s.sent)}。送信側が未確認の番号：${numbers(outstanding)}。受信側が順に保存した番号：${numbers(s.received)}。次に期待する番号：${s.received.length===3?'三通とも受信':`${s.received.length+1}番`}。順序外で保存しなかった番号：${numbers(s.discarded)}。受信側が作り、まだ送信側に届いていない返事：${numbers(s.pendingAcks)}。送信側に届いた返事：${numbers(s.deliveredAcks)}。</p>${p.done?`<p>${kind==='gap'?'３番は保存されず、送信側が確認できたのは１番までです。':kind==='retry'?'２番と３番を送り直し、３番までの返事を受けました。':'三通を送り、３番までの累積の返事を受けました。'}</p><button id="window-restart">もう一度試す</button>`:`<div class="actions">${ordered.map(x=>`<button data-window-action="${x}">${labels[x]}</button>`).join('')}</div>`}`}<p id="window-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.comparing?'':s.last||'状態を見て次の操作を選びましょう。'}</p>${warning()}<p><button id="window-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="window-success"><h2 id="window-success">依頼達成<span class="success-detail">${title}</span></h2><p>${kind==='gap'?'３番は順序外で保存されず、１番までの返事が届きました。':kind==='retry'?'２番から送り直し、三通の受信を確認しました。':'三通の連続した受信を確認しました。'}</p>${p.comparing?questLearning(lesson):''}${dialogue('alto','知らせの届き方を一緒に確かめられたよ。ありがとう！')}<button id="window-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const status=app.querySelector('#window-status');
+ app.querySelector('#window-comparison-actions')?.before(status);
+ const focusHeading=()=>(app.querySelector('#window-comparison-heading')??app.querySelector('#window-status')).focus();
+ const act=action=>{const next=[...history,action],value=replayWindow(kind,next);if(!value){status.textContent=p.receiver?'空きが０の間は送信を待ちます。１通読んでから３番を送りましょう。':
+   p.comparing?windowReview[p.reviewIndex]?.explanation??'最後の時刻まで記録を進めましょう。':`今の順番と受信・返事を確かめましょう。この例の次の操作は「${labels[windowScripts[kind][p.step]]}」です。`;status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();windowLab(kind);if(value.done){
+   if(value.comparing)focusHeading();
+   app.querySelector('#success-dialog').showModal();
+  }else if(value.comparing){
+   if(action==='timing:tick'&&value.timingSteps<value.timingLength){
+    const nextStatus=app.querySelector('#window-status');
+    nextStatus.textContent=`時刻 ${value.timingSteps-1} の記録を追加しました。`;
+    nextStatus.focus();
+   }else focusHeading();
+  }else app.querySelector('#window-status').focus({preventScroll:true});};
+ app.querySelectorAll('[data-window-action]').forEach(b=>b.onclick=()=>act(b.dataset.windowAction));app.querySelector('#window-restart')?.addEventListener('click',()=>{state[key]=[];persist();windowLab(kind);app.querySelector('#window-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#window-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#window-back').onclick=()=>show('sky');
 }
 function httpLab(kind){
  const key={request:'httpRequestHistory',compare:'httpCompareHistory',repair:'httpRepairHistory'}[kind],id=`tower-http-${kind}`,title={request:'記録を頼んで返事を読む',compare:'二つの頼み方を比べる',repair:'返事の違いを調べ直す'}[kind],history=state[key]??[],p=replayHttp(kind,history),cases=httpCases[kind],c=cases[Math.min(p.scene,cases.length-1)],names={river:'水辺の記録',hill:'丘の記録',missing:'古い記録'};
