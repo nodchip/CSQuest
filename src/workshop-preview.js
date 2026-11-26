@@ -66,7 +66,7 @@ import {shelf,searchCases,replaySearch} from './endgame-search.js';
 import {recordCases,replayRecords} from './endgame-records.js';
 import {flowerCommands,flowerCases,flowerExpected,runFlowers} from './endgame-workshop.js';
 import {swapBoxes,swapCases,runSwap} from './endgame-swap.js';
-import {nameScenes,replayNames} from './endgame-names.js';
+import {dnsTrace,nameScenes,replayNames} from './endgame-names.js';
 import {queueScenes,replayQueue} from './endgame-queue.js';
 import {accessCases,replayAccess} from './endgame-security.js';
 import {replayPaths} from './endgame-paths.js';
@@ -1909,13 +1909,80 @@ function queueLab(){
  app.querySelectorAll('[data-queue-action]').forEach(b=>b.onclick=()=>act(b.dataset.queueAction));app.querySelector('#queue-restart')?.addEventListener('click',()=>{state.queueHistory=[];persist();queueLab();app.querySelector('section.panel h3').focus();});app.querySelector('#queue-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#queue-back').onclick=()=>show('sky');
 }
 function nameLab(){
- const history=state.nameHistory??[],p=replayNames(history),scene=nameScenes[p.scene],saved=scene?p.cache[scene.name]:null,valid=saved&&scene.time<saved.until;
- const task=scene?.goal==='cache'?'今回は通信を減らすため、有効な控えを使ってみましょう。':'名前帳を調べ、宛先を確かめましょう。';
- const work=scene?(p.phase==='start'?`<p>この名前の控え：${saved?`${saved.address}番（${saved.until}分になるまで有効。${valid?'今は有効':'期限切れ'}）`:'ありません'}</p><div class="actions"><button data-name-action="cache">一時控えを使う</button><button data-name-action="lookup">名前帳を調べる</button></div>`:`<h4>名前帳</h4><ul>${scene.records.map(([name,address])=>`<li>${name}：${address}番</li>`).join('')}</ul><p>目的の名前に一致する番号を選びましょう。なければ「登録なし」を選びます。</p><div class="actions">${scene.records.map(([,address])=>`<button data-name-action="address:${address}">${address}番</button>`).join('')}<button data-name-action="missing">登録なし</button></div>`):'';
- app.innerHTML=`<h1>名前から宛先を調べる</h1>${dialogue('alto','名前しか分からない知らせが届いたんだ。宛先番号を調べて、間違えずにつなぎたいな。')}<section class="panel"><h2>目標：五つの知らせの宛先を確かめる</h2><p>名前は人が読みやすい呼び名、宛先番号は届け先を表します。名前帳で分かった番号は、この塔では二分間、一時控えに保存します。たとえば０分に調べた控えは１分では有効で、２分になったら期限切れです。期限切れや控えがない場合は、名前帳を調べ直します。</p><p>進み具合：${p.scene} / ${nameScenes.length}</p>${scene?`<h3 tabindex="-1">${p.scene+1}つ目：${scene.name}</h3><p>今は ${scene.time} 分。${task}</p>${work}`:`<h3 tabindex="-1">五つの知らせを確かめました</h3><p>宛先：${p.answers.map((answer,i)=>`${i+1}つ目 ${answer===null?'登録なし':`${answer}番`}`).join('、')}。</p><p>名前から宛先を探し、一定期間だけ控えを使うことは、名前解決とキャッシュを考える例です。この塔の規則は、現実の DNS 全体を表すものではありません。</p><button id="name-restart">もう一度試す</button>`}<p id="name-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'知らせと控えを確かめましょう。'}</p>${warning()}<button id="name-back">空の中継塔へ戻る</button></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="name-success"><h2 id="name-success">依頼達成<span class="success-detail">名前から宛先を調べる</span></h2>${dialogue('alto','届け先を確かめられたよ。ありがとう！')}${dialogue('nono','期限が切れたら調べ直すんだね！')}<button id="name-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const status=app.querySelector('#name-status'),first=app.querySelector('[data-name-action]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayNames(next);if(!value){status.textContent=p.phase==='lookup'?'名前帳で目的の名前と番号を照らし合わせ、なければ登録なしを選びましょう。':scene.goal==='cache'?'今は有効な控えを使う練習です。控えの番号と期限を確かめましょう。':'この場面では名前帳を調べます。期限切れの控えは使えません。';status.focus();return;}state.nameHistory=next;if(value.done&&!state.completed.includes('tower-name-lab'))state.completed.push('tower-name-lab');persist();nameLab();if(value.done)app.querySelector('#success-dialog').showModal();else (app.querySelector('[data-name-action]')??app.querySelector('section.panel h3')).focus({preventScroll:true});};
- app.querySelectorAll('[data-name-action]').forEach(b=>b.onclick=()=>act(b.dataset.nameAction));app.querySelector('#name-restart')?.addEventListener('click',()=>{state.nameHistory=[];persist();nameLab();app.querySelector('section.panel h3').focus();});app.querySelector('#name-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#name-back').onclick=()=>show('sky');
+ const history=state.nameHistory??[];
+ const progress=replayNames(history);
+ const scene=nameScenes[progress.scene];
+ const step=dnsTrace[progress.trace];
+ const heading=scene?`${progress.scene+1}つ目：${scene.name}`:
+  step?`DNS ${progress.trace+1} / ${dnsTrace.length}　${step.title}`:'名前から宛先を調べました';
+ const controls=options=>`<div class="actions">${options.map(([action,label])=>`<button data-name-action="${action}">${label}</button>`).join('')}</div>`;
+
+ let activity;
+ let feedback;
+ if(scene&&progress.phase==='start'){
+  const saved=progress.cache[scene.name];
+  const valid=saved&&scene.time<saved.until;
+  activity=`<p>今は ${scene.time} 分。${scene.goal==='cache'?'有効な控えを使い、問い合わせを減らしましょう。':'名前帳を調べ、宛先を確かめましょう。'}</p>
+   <p>この名前の控え：${saved?`${saved.address}番（${saved.until}分になるまで有効。${valid?'今は有効':'期限切れ'}）`:'ありません'}</p>
+   ${controls([['cache','一時控えを使う'],['lookup','名前帳を調べる']])}`;
+  feedback=scene.goal==='cache'?'控えの番号と期限を確かめましょう。':'期限切れや控えがない場合は名前帳を調べます。';
+ }else if(scene){
+  activity=`<h4>名前帳</h4><ul>${scene.records.map(([name,address])=>`<li>${name}：${address}番</li>`).join('')}</ul>
+   <p>目的の名前に一致する番号を選びましょう。なければ「登録なし」を選びます。</p>
+   ${controls([...scene.records.map(([,address])=>[`address:${address}`,`${address}番`]),['missing','登録なし']])}`;
+  feedback='名前帳で目的の名前と番号を照らし合わせ、なければ登録なしを選びましょう。';
+ }else if(step){
+  activity=`<p>${step.situation}</p><p>${step.question}</p>
+   ${controls(Object.entries(step.options).map(([id,label])=>[`dns:${id}`,label]))}`;
+  feedback=step.feedback;
+ }else{
+  activity=`<p>塔の宛先：${progress.answers.map((answer,index)=>`${index+1}つ目 ${answer===null?'登録なし':`${answer}番`}`).join('、')}。</p>
+   <p>情報科学とのつながり。DNS では、端末は名前と欲しいレコードの種類を再帰リゾルバーに送ります。リゾルバーは控えがなければ、ルートから順にサーバーの紹介をたどり、権威サーバーから得た答えを端末に返します。</p>
+   <p>TTL は答えを控えとして使える時間の上限です。途中の紹介も控えに残せるので、毎回ルートから調べる必要はありません。</p>
+   <button id="name-restart">もう一度試す</button>`;
+ }
+ const overview=scene?'<p>塔では名前帳で分かった番号を二分間控えます。０分に調べた控えは１分では有効で、２分に期限が切れます。</p>'
+  :step?'<p>塔で練習した名前解決と控えを、今度は複数のサーバーが分担する DNS の例で確かめましょう。ここで使う名前とアドレスは練習用です。</p>':'';
+ app.innerHTML=`<h1>名前から宛先を調べる</h1>
+  ${dialogue('alto','知らせの宛先を調べよう。塔で練習したあと、コンピューターが名前を調べる道筋をたどってみよう。')}
+  <section class="panel"><h2>目標：名前から宛先を見つける</h2>${overview}
+  <h3 id="name-heading" tabindex="-1">${heading}</h3>${activity}
+  <p id="name-status" role="status" tabindex="-1"></p>
+  ${warning()}<button id="name-back">空の中継塔へ戻る</button></section>
+  ${progress.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="name-success"><h2 id="name-success">依頼達成<span class="success-detail">名前から宛先を調べる</span></h2>
+  ${dialogue('alto','紹介をたどって宛先を見つけられたね。控えの期限も確かめられたよ。')}
+  <button id="name-finish" class="primary">結果を見る</button></dialog>`:''}`;
+
+ const status=app.querySelector('#name-status');
+ const actions=app.querySelector('[data-name-action]')?.parentElement;
+ actions?.before(status);
+ const focusHeading=()=>app.querySelector('#name-heading').focus();
+ const act=action=>{
+  const next=[...history,action];
+  const result=replayNames(next);
+  if(!result){
+   status.textContent=feedback;
+   status.focus();
+   return;
+  }
+  state.nameHistory=next;
+  if(result.done&&!state.completed.includes('tower-name-lab'))state.completed.push('tower-name-lab');
+  persist();
+  nameLab();
+  focusHeading();
+  if(result.done)app.querySelector('#success-dialog').showModal();
+ };
+ app.querySelectorAll('[data-name-action]').forEach(button=>button.onclick=()=>act(button.dataset.nameAction));
+ app.querySelector('#name-restart')?.addEventListener('click',()=>{
+  state.nameHistory=[];
+  persist();
+  nameLab();
+  focusHeading();
+ });
+ const dialog=app.querySelector('#success-dialog');
+ dialog?.addEventListener('close',focusHeading);
+ app.querySelector('#name-finish')?.addEventListener('click',()=>dialog.close());
+ app.querySelector('#name-back').onclick=()=>show('sky');
 }
 const towerGateQuestLessons={'tower-forward':'行き先に応じて次の中継先を選ぶことは、転送の一例です。実際のネットワークでは、転送先を決める表や経路の更新にさまざまな方法があります。','tower-packets':'分割されたデータは、届く順序が送った順と異なる場合があります。順序を示す情報を使って、元の順に組み立てられます。','tower-retry':'返事が来ないときに再送する方法があります。返事の紛失と、知らせ自体の紛失は区別できない場合があり、番号で重複を見分けられます。','gate-verify':'送り主の名前が書かれているだけでは本人確認になりません。以前から信頼できる別の経路で確認する方法があります。','gate-access':'必要な仕事に必要な権限だけを与えることは、最小権限の考え方です。人や仕事が変わったら権限の見直しも必要です。','gate-integrity':'信頼できる控えとの比較で、この例の変更箇所を見つけました。控えそのものを守ることも必要で、比較だけで送り主は証明できません。'};
 function towerGateQuest(){

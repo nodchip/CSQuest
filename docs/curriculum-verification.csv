@@ -31,3 +31,4 @@ GIT-Rendering:outcome:ka-core:10,garden-depth-painter;garden-depth-buffer;garden
 SEP-Privacy:topic:cs-core:2,guide-privacy-identity,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
 SEP-Privacy:outcome:cs-core:1,guide-privacy-safeguards,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
 SEP-Privacy:outcome:cs-core:3,guide-privacy-identity,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
+NC-Applications:outcome:cs-core:3,tower-name-lab,docs/endgame-dns-trace-audit.md,tests/endgame-names.test.js,docs/endgame-dns-trace-audit.md
