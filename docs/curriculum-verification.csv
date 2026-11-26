@@ -85,3 +85,7 @@ NC-Mobility:topic:ka-core:3,tower-intermittent-delivery,docs/endgame-intermitten
 NC-Mobility:topic:ka-core:4,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
 NC-Mobility:outcome:ka-core:3,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
 NC-Mobility:outcome:ka-core:4,tower-intermittent-delivery,docs/endgame-intermittent-delivery-audit.md,tests/new-entrances.test.js,docs/endgame-intermittent-delivery-audit.md
+NC-Emerging:topic:ka-core:1,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
+NC-Emerging:topic:ka-core:2,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
+NC-Emerging:outcome:ka-core:1,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
+NC-Emerging:outcome:ka-core:2,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md

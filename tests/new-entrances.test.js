@@ -11,6 +11,7 @@ import {vlanRun} from '../src/vlan-separation.js';
 import {cellularStep,createCellularTrial} from '../src/cellular-registration.js';
 import {roamingStep,createRoamingTrial} from '../src/wireless-roaming.js';
 import {createDtnTrial,dtnStep} from '../src/delay-tolerant.js';
+import {createSdnTrial,sdnSend} from '../src/sdn-routes.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -221,6 +222,21 @@ test('intermittent delivery distinguishes direct contact, simultaneous relays an
  assert.equal(deliver('choice',['wait','c']).time,2);
  assert.equal(deliver('choice',['b','wait','c']).time,3);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[1,2]}),true);
+});
+
+test('programmable relays distinguish local forwarding, rule updates and network isolation',()=>{
+ const id='tower-programmable-relay',quest=newEntrances[id];
+ const answers=[[1],[0],[2],[0,2],[1],[0],[2,0,1],[0],[1],[2]];
+ const wrong=[[2],[2],[1],[0,1],[0],[1],[0,2,1],[1],[0],[1]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const before=createSdnTrial('missing');
+ assert.equal(sdnSend('missing',before).outcome,'missing');
+ assert.equal(sdnSend('missing',{...before,bRule:true}).outcome,'delivered');
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,6)},{[id]:[2,0]}),true);
 });
 
 test('Ethernet and Wi-Fi choices cover frame validation and medium access',()=>{
