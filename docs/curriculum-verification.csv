@@ -220,3 +220,7 @@ AL-Models:outcome:cs-core:5.b,archive-models,docs/archive-models-audit.md,tests/
 AL-Models:topic:ka-core:8.a,archive-pumping,docs/archive-pumping-audit.md,tests/archive-pumping.test.js,docs/archive-pumping-audit.md
 AL-Models:topic:ka-core:8.b,archive-pumping,docs/archive-pumping-audit.md,tests/archive-pumping.test.js,docs/archive-pumping-audit.md
 AL-Models:outcome:ka-core:12,archive-pumping,docs/archive-pumping-audit.md,tests/archive-pumping.test.js,docs/archive-pumping-audit.md
+AL-Models:topic:cs-core:4,archive-halting-review,docs/archive-halting-review-audit.md,tests/archive-halting-review.test.js,docs/archive-halting-review-audit.md
+AL-Models:topic:ka-core:9.a,archive-halting-review,docs/archive-halting-review-audit.md,tests/archive-halting-review.test.js,docs/archive-halting-review-audit.md
+AL-Models:outcome:cs-core:7,archive-halting-review,docs/archive-halting-review-audit.md,tests/archive-halting-review.test.js,docs/archive-halting-review-audit.md
+AL-Models:outcome:ka-core:13,archive-halting-review,docs/archive-halting-review-audit.md,tests/archive-halting-review.test.js,docs/archive-halting-review-audit.md

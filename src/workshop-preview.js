@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runHaltBrief,runHaltBuild,runHaltCode,runHaltDiagonal,runHaltEvidence} from './archive-halting-review.js';
 import {runPumpContext,runPumpContrast,runPumpConverse,runPumpOrder,runPumpRegular} from './archive-pumping.js';
 import {runModelsHalting,runModelsInclusion,runModelsMemory,runModelsRegular,runModelsTape} from './archive-models.js';
 import {runListingGrammar,runListingRecognize,runListingSchedule,runListingSearch} from './archive-list-scrolls.js';
@@ -4851,6 +4852,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'halt-code':{button:'archive-halting-review-trial',label:'手順を番号にして戻す',success:'番号から手順を読み戻せました',run:runHaltCode},
+ 'halt-build':{button:'archive-halting-review-trial',label:'鏡の両方の答えを試す',success:'鏡と反対に動く手順ができました',run:runHaltBuild},
+ 'halt-diagonal':{button:'archive-halting-review-trial',label:'自身の番号で試す',success:'両方の答えで矛盾することが分かりました',run:runHaltDiagonal},
+ 'halt-evidence':{button:'archive-halting-review-trial',label:'止まる例と繰り返す例を試す',success:'試行の打ち切りと個別の根拠を区別しました',run:runHaltEvidence},
+ 'halt-brief':{button:'archive-halting-review-trial',label:'説明を順に読み上げる',success:'文庫長に鏡の限界を伝えました',run:runHaltBrief},
  'pump-order':{button:'archive-pumping-trial',label:'反例を探す順を試す',success:'門と自分が選ぶ順番を確かめました',run:runPumpOrder},
  'pump-regular':{button:'archive-pumping-trial',label:'先頭の分け方をすべて試す',success:'有限状態では二色の個数を保てませんでした',run:runPumpRegular},
  'pump-context':{button:'archive-pumping-trial',label:'二か所を縮めて試す',success:'山札の補題でも三色の個数を保てませんでした',run:runPumpContext},

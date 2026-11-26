@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {haltBriefCards,haltBuildCards,haltCodeCards,haltDiagonalCards,haltEvidenceCards} from './archive-halting-review.js';
 import {pumpContextCards,pumpContrastCards,pumpConverseCards,pumpOrderCards,pumpRegularCards} from './archive-pumping.js';
 import {modelHaltingCards,modelInclusionCards,modelMemoryCards,modelRegularCards,modelTapeCards} from './archive-models.js';
 import {listingGrammarCards,listingRecognizeCards,listingScheduleCards,listingSearchCards} from './archive-list-scrolls.js';
@@ -450,6 +451,17 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-halting-review':{region:'archive',title:'鏡の予言が外れる理由を説明する',goal:'手順を番号で表し、どの機械も判定する鏡が作れるか調べる',person:'aoi',
+  endingAlt:'アオイと旅人が、鏡とぜんまい仕掛けの鳥を使って文庫の責任者たちに説明する',
+  intro:'文庫長は、魔導機械がいつか止まるかを、どんな手順にも答えられる鏡を作りたいそうです。まず手順を数字で表し、鏡の答えに逆らう機械を考えてみましょう。',
+  lesson:'停止問題は、任意のチューリング機械と入力の組について、その機械が停止するかを問います。すべての組に正しく答える機械を仮定し、その予言と逆に動く機械に自身の番号を渡すと矛盾します。試行の打ち切りと、個別の停止や繰り返しの根拠は区別できます。',
+  scenarios:[
+   {...scenario('手順は「現在の状態・読む印・書く印・移動・次の状態」の５つの番号で書きます。手順を入力として渡すために番号にします。番号から各欄を読み戻せる方法を３つ選びましょう。',haltCodeCards,[0,1,2],'０を区切りにすると、各欄の 1 の個数が読めます。先頭の 1 は番号の最初の桁を保つための印です。'),operationTrial:'halt-code'},
+   {...scenario('鏡は、手順の番号とその入力を受け取り、「止まる」か「止まらない」と正しく答えると仮定します。鏡の答えと反対に動く手順 D を作るための規則を３つ選びましょう。',haltBuildCards,[0,1,2],'渡された番号を、調べる機械の指定と、その機械への入力に使いましょう。'),operationTrial:'halt-build'},
+   {...scenario('鏡の答えに逆らう手順 D ができたとします。この手順と鏡の矛盾を示すための操作と説明を３つ選びましょう。',haltDiagonalCards,[0,1,3],'D 自身の番号を D に渡すと、鏡が答えた手順と実際に動く手順が同じになります。'),operationTrial:'halt-diagonal'},
+   {...scenario('文庫の同僚が、いくつかの機械を決めた手数だけ試しました。個別に何が分かったか説明するための根拠を３つ選びましょう。',haltEvidenceCards,[1,2,3],'観察した停止や、決定性の機械が完全に同じ構成に戻ったことには、打ち切りとは違う根拠があります。'),operationTrial:'halt-evidence'},
+   {...sequence('文庫長と機械を整備する仲間に説明します。「鏡が作れるか」「その理由」「現場でどう結果を伝えるか」の順に、説明の札を３枚選んでください。',haltBriefCards,[0,1,2],'初めに依頼に答え、次に矛盾の例、最後に実際の検査でできることを伝えましょう。'),operationTrial:'halt-brief'},
   ]},
  'archive-pumping':{region:'archive',title:'巻物を縮めて門の限界を調べる',goal:'許される分け方をすべて考え、伸縮しても通るという仮定を試す',person:'aoi',
   endingAlt:'アオイと旅人が、三色の数がそろわない玉の列を見つけて掲げる',
