@@ -65,3 +65,7 @@ NC-Routing:topic:ka-core:3,tower-network-scale,docs/endgame-network-scale-audit.
 NC-Routing:outcome:ka-core:3,tower-network-scale,docs/endgame-network-scale-audit.md,tests/new-entrances.test.js,docs/endgame-network-scale-audit.md
 NC-Routing:topic:ka-core:1,tower-routing-choices,docs/endgame-routing-choices-audit.md,tests/new-entrances.test.js,docs/endgame-routing-choices-audit.md
 NC-Routing:outcome:ka-core:1,tower-routing-choices,docs/endgame-routing-choices-audit.md,tests/new-entrances.test.js,docs/endgame-routing-choices-audit.md
+NC-SingleHop:topic:ka-core:1,tower-direct-link,docs/endgame-direct-link-audit.md,tests/new-entrances.test.js,docs/endgame-direct-link-audit.md
+NC-SingleHop:topic:ka-core:2,tower-direct-link,docs/endgame-direct-link-audit.md,tests/new-entrances.test.js,docs/endgame-direct-link-audit.md
+NC-SingleHop:outcome:ka-core:1,tower-direct-link,docs/endgame-direct-link-audit.md,tests/new-entrances.test.js,docs/endgame-direct-link-audit.md
+NC-SingleHop:outcome:ka-core:3,tower-direct-link,docs/endgame-direct-link-audit.md,tests/new-entrances.test.js,docs/endgame-direct-link-audit.md

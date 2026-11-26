@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from '../src/new-entrances.js';
 import {vectorNext} from '../src/distance-vector.js';
 import {linkSnapshot} from '../src/link-state.js';
+import {decodeEscapedFrame,framePayload} from '../src/frame-escaping.js';
+import {modulationModes} from '../src/signal-modulation.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -159,4 +161,22 @@ test('route-control scenarios agree with the distance-vector and link-state mode
  assert.equal(settled.dist['城'],4);
  assert.deepEqual(settled.parent,{'Ａ':null,'Ｂ':'Ａ','Ｃ':'Ｂ','城':'Ｃ'});
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[2,0]}),true);
+});
+
+test('one-hop signals and framing agree with the modulation and escape models',()=>{
+ const id='tower-direct-link',quest=newEntrances[id];
+ const answers=[[2],[0],[1],[2],[1],[1],[0],[0,1]];
+ const wrong=[[1],[1],[2],[1],[0],[2],[2],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(quest.scenarios[1].choices[0],modulationModes.amplitude.bits.join(''));
+ assert.match(quest.scenarios[2].choices[1],new RegExp(modulationModes.frequency.bits.join('')));
+ const frame=quest.scenarios[5].choices[1].split(' ').map(byte=>Number.parseInt(byte,16));
+ assert.deepEqual(decodeEscapedFrame(frame),framePayload);
+ assert.equal(frame.length,8);
+ assert.equal(framePayload.length+1,5);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,7)},{[id]:[1]}),true);
 });
