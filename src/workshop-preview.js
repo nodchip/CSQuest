@@ -63,6 +63,7 @@ import {workshopFunctionTrials} from './workshop-function-trial.js';
 import {runValleyLedgerTrial} from './valley-ledger-io.js';
 import {runHarborStructureTrial} from './harbor-structure-trial.js';
 import {runArchiveTextTrial} from './archive-text-trial.js';
+import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4819,8 +4820,9 @@ function newQuest(){
  const ledgerTrial=scenario?.ledgerTrial;
  const harborTrial=scenario?.harborStructureTrial;
  const textTrial=scenario?.archiveTextTrial;
- const trialName=canTryRules?'規則を試す':canTryFunction?'関数を試す':textTrial==='match'?'比較を試す':ledgerTrial||harborTrial||textTrial?'この順で試す':null;
- const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':harborTrial?'harbor-structure-trial':textTrial?'archive-text-trial':'valley-ledger-trial';
+ const algorithmTrial=scenario?.archiveAlgorithmTrial;
+ const trialName=canTryRules?'規則を試す':canTryFunction?'関数を試す':textTrial==='match'||algorithmTrial?'比較を試す':ledgerTrial||harborTrial||textTrial?'この順で試す':null;
+ const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':harborTrial?'harbor-structure-trial':textTrial?'archive-text-trial':algorithmTrial?'archive-algorithm-trial':'valley-ledger-trial';
  const trialResults=trialButton+'-results';
  let trialsPassed=false;
  app.innerHTML=`<h1>${q.title}</h1>${dialogue(q.person,q.intro)}<section class="panel"><h2>目標：${q.goal}</h2><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(instruction=>`<li>${instruction}</li>`).join('')}</ol>`:''}<p>${scenario.prompt}</p>${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((label,i)=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div></section>${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p><dialog id="success-dialog" class="story-success" aria-labelledby="new-success"><h2 id="new-success">依頼達成<span class="success-detail">${q.title}</span></h2>${questLearning(q.lesson)}${dialogue(q.person,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div></dialog>`:''}`;
@@ -4844,11 +4846,11 @@ function newQuest(){
    `<li>必要数 ${needed}、在庫数 ${inStock}。期待値 ${expected}、${result===null?'値を返せませんでした':`戻り値 ${result}`}。</li>`).join('')}</ul>`;
   report.querySelector('h4').focus();
  };
- if(ledgerTrial||harborTrial||textTrial)app.querySelector('#'+trialButton).onclick=()=>{
-  const {ok,lines}=harborTrial?runHarborStructureTrial(selected):textTrial?runArchiveTextTrial(textTrial,selected):runValleyLedgerTrial(ledgerTrial,selected);
+ if(ledgerTrial||harborTrial||textTrial||algorithmTrial)app.querySelector('#'+trialButton).onclick=()=>{
+  const {ok,lines}=harborTrial?runHarborStructureTrial(selected):textTrial?runArchiveTextTrial(textTrial,selected):algorithmTrial?runArchiveAlgorithmTrial(selected):runValleyLedgerTrial(ledgerTrial,selected);
   trialsPassed=ok;
   const report=app.querySelector('#'+trialResults);
-  report.innerHTML=`<h4 tabindex="-1">${ok?(harborTrial?'到着順で重複を除けました':textTrial?'目的の結果になりました':'目的の値を確認できました'):'操作の選び方と結果を確認しましょう'}</h4>${lines.length?`<ol>${lines.map(line=>`<li>${line}</li>`).join('')}</ol>`:'<p>操作を選んでから試しましょう。</p>'}`;
+  report.innerHTML=`<h4 tabindex="-1">${ok?(harborTrial?'到着順で重複を除けました':textTrial?'目的の結果になりました':algorithmTrial?'二つの方法を比べました':'目的の値を確認できました'):'操作の選び方と結果を確認しましょう'}</h4>${lines.length?`<ol>${lines.map(line=>`<li>${line}</li>`).join('')}</ol>`:'<p>操作を選んでから試しましょう。</p>'}`;
   report.querySelector('h4').focus();
  };
  app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];persist();newQuest();app.querySelector('#new-step').focus();};

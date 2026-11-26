@@ -126,3 +126,8 @@ SDF-Data-Structures:outcome:cs-core:2,harbor-structure-choice,docs/harbor-struct
 SDF-Data-Structures:outcome:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
 SDF-Data-Structures:topic:cs-core:4,archive-title-work,docs/archive-title-work-audit.md,tests/archive-text-trial.test.js,docs/archive-title-work-audit.md
 SDF-Data-Structures:outcome:cs-core:4,archive-title-work,docs/archive-title-work-audit.md,tests/archive-text-trial.test.js,docs/archive-title-work-audit.md
+SDF-Algorithms:topic:cs-core:1,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
+SDF-Algorithms:topic:cs-core:2,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
+SDF-Algorithms:topic:cs-core:3,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
+SDF-Algorithms:outcome:cs-core:1,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
+SDF-Algorithms:outcome:cs-core:3,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
