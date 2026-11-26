@@ -5,6 +5,9 @@ import {vectorNext} from '../src/distance-vector.js';
 import {linkSnapshot} from '../src/link-state.js';
 import {decodeEscapedFrame,framePayload} from '../src/frame-escaping.js';
 import {modulationModes} from '../src/signal-modulation.js';
+import {campusResult} from '../src/campus-topology.js';
+import {spanningCases,spanningExpected} from '../src/spanning-tree-election.js';
+import {vlanRun} from '../src/vlan-separation.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -228,4 +231,24 @@ test('Ethernet and Wi-Fi choices cover frame validation and medium access',()=>{
  frame[frame.length-1]^=1;
  assert.equal(crc32(frame),0xB706BD61);
  assert.equal(validNewEntranceDrafts({}, {[id]:[2,1]}),true);
+});
+
+test('campus LAN choices agree with VLAN forwarding, tree roles and failure cases',()=>{
+ const id='tower-campus-lan',quest=newEntrances[id];
+ const answers=[[1],[0],[1,0,2],[2],[0],[1,2,0],[1],[2],[0,1,3]];
+ const wrong=[[0],[1],[1,2,0],[1],[2],[0,2,1],[0],[0],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const {table,events}=vlanRun(['toggle','ac','ba']);
+ assert.deepEqual(events[1].out,[2]);
+ assert.deepEqual(events[2].out,[1]);
+ assert.deepEqual(table.blue,{A:1,B:2});
+ assert.equal(spanningExpected(spanningCases.first.ids,spanningCases.first.mask).roles['BC:C'],'blocked');
+ assert.equal(spanningExpected(spanningCases.failure.ids,spanningCases.failure.mask).roles['BC:C'],'root');
+ assert.equal(campusResult('redundant','uplink'),'both');
+ assert.equal(campusResult('redundant','switch'),'neither');
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,2)},{[id]:[1,0]}),true);
 });

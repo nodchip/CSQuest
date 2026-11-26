@@ -73,3 +73,7 @@ NC-SingleHop:topic:ka-core:3,tower-shared-channel,docs/endgame-shared-channel-au
 NC-SingleHop:outcome:ka-core:2,tower-shared-channel,docs/endgame-shared-channel-audit.md,tests/new-entrances.test.js,docs/endgame-shared-channel-audit.md
 NC-SingleHop:topic:ka-core:4,tower-wired-wireless,docs/endgame-wired-wireless-audit.md,tests/new-entrances.test.js,docs/endgame-wired-wireless-audit.md
 NC-SingleHop:outcome:ka-core:4,tower-wired-wireless,docs/endgame-wired-wireless-audit.md,tests/new-entrances.test.js,docs/endgame-wired-wireless-audit.md
+NC-SingleHop:topic:ka-core:5,tower-campus-lan,docs/endgame-campus-lan-audit.md,tests/new-entrances.test.js,docs/endgame-campus-lan-audit.md
+NC-SingleHop:topic:ka-core:6,tower-campus-lan,docs/endgame-campus-lan-audit.md,tests/new-entrances.test.js,docs/endgame-campus-lan-audit.md
+NC-SingleHop:outcome:ka-core:5,tower-campus-lan,docs/endgame-campus-lan-audit.md,tests/new-entrances.test.js,docs/endgame-campus-lan-audit.md
+NC-SingleHop:outcome:ka-core:6,tower-campus-lan,docs/endgame-campus-lan-audit.md,tests/new-entrances.test.js,docs/endgame-campus-lan-audit.md
