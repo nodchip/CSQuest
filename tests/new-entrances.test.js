@@ -16,6 +16,27 @@ import {teleportBranch,teleportCorrect,teleportInputs} from '../src/teleport.js'
 import {swapBranch,swapCorrect,swapCorrelations} from '../src/entanglement-swap.js';
 import {emergingResult} from '../src/emerging-links.js';
 
+test('the lamp ledger distinguishes expression values, variable updates and operator operands',()=>{
+ const id='workshop-expressions',quest=newEntrances[id];
+ const answers=[[0,1,2],[0,2,3],[2],[0],[1],[2],[0],[2],[1]];
+ const wrong=[[0,1],[0,1,2],[0],[1],[0],[1],[1],[0],[0]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true,index);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false,index);
+ }
+ let oil=5;
+ const ready=true;
+ assert.match(quest.scenarios[2].choices[2],new RegExp(`式の値が ${oil*2+3}、oil は ${oil}`));
+ assert.equal(quest.scenarios[3].choices[0],String((oil+3)*2));
+ assert.match(quest.scenarios[4].choices[1],new RegExp(`数値の ${5+3} と、文字列の「${'5'+3}」`));
+ assert.match(quest.scenarios[5].choices[2],new RegExp(`^${!ready}。ready`));
+ oil=oil+3;
+ assert.match(quest.scenarios[8].choices[1],new RegExp(`変数は ${oil}、最後の式の値は ${oil+1}`));
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[0,3]}),true);
+ assert.equal(validNewEntranceDrafts({[id]:wrong.slice(0,1)},{}),false);
+});
+
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
   const q=newEntrances[id];
