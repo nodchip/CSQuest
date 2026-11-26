@@ -255,6 +255,20 @@ test('network watch distinguishes evidence, response and route authorization',()
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,8)},{[id]:[2]}),true);
 });
 
+test('network basics connect terminology, measured service and access needs',()=>{
+ const id='tower-network-basics',quest=newEntrances[id];
+ const answers=[[0,1,3],[1],[2],[0],[0,1,2],[1],[2],[0,2,3]];
+ const wrong=[[0,1,2],[0],[0],[1],[1,2,3],[2],[0],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(checkNewEntrance(id,4,[2,1,0]),true);
+ assert.equal(checkNewEntrance(id,4,[0,1]),false);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[2,1]}),true);
+});
+
 test('propagation cases agree with the satellite and obstruction models',()=>{
  const id='tower-propagation-paths',quest=newEntrances[id];
  const answers=[[2],[0],[1],[2],[0],[0,1,3]];
