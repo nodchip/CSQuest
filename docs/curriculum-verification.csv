@@ -48,3 +48,4 @@ NC-Routing:topic:ka-core:2,tower-routeprefix-specific;tower-routeprefix-fallback
 NC-Routing:outcome:ka-core:2,tower-routeprefix-specific;tower-routeprefix-fallback;tower-routeprefix-compare;tower-network-devices,docs/endgame-route-prefix-audit.md,tests/endgame-route-prefix.test.js,docs/endgame-route-prefix-audit.md
 NC-Applications:topic:cs-core:1,tower-name-lab;tower-http-compare,docs/endgame-uri-audit.md,tests/endgame-http.test.js,docs/endgame-uri-audit.md
 NC-Applications:outcome:cs-core:1,tower-name-lab;tower-http-compare,docs/endgame-uri-audit.md,tests/endgame-http.test.js,docs/endgame-uri-audit.md
+NC-Applications:topic:cs-core:2,tower-distributed-patterns,docs/endgame-distributed-patterns-audit.md,tests/new-entrances.test.js,docs/endgame-distributed-patterns-audit.md

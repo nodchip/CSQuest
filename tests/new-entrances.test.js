@@ -65,3 +65,17 @@ test('wireless bridging, Ethernet forwarding and routing require different choic
  }
  assert.match(newEntrances[id].scenarios[5].choices[0],/TTL を 4/);
 });
+
+test('the water level network uses distinct roles and places for each requirement',()=>{
+ const id='tower-distributed-patterns';
+ const decisions=[[0],[1],[2],[0],[2,1,0],[0,2]];
+ const wrong=[[1],[2],[0],[1],[2,0,1],[1,2]];
+ assert.equal(newEntrances[id].scenarios.length,decisions.length);
+ for(const [index,decision] of decisions.entries()){
+  assert.equal(checkNewEntrance(id,index,decision),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(checkNewEntrance(id,5,[2,0]),true);
+ assert.equal(checkNewEntrance(id,5,[0]),false);
+ assert.equal(validNewEntranceDrafts({[id]:decisions.slice(0,4)},{[id]:[2,1]}),true);
+});
