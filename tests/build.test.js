@@ -8,7 +8,7 @@ test('production build serves the workshop adventure at the top and retains old 
   const html=await readFile('dist/index.html','utf8');
   assert.match(html,/src="\.\/workshop\.js\?v=[a-f0-9]+"/);
   assert.ok((await readFile('dist/workshop.js','utf8')).includes('csquest-workshop-journey-story-v2'));
-  assert.match(html,/href="\.\/src\/workshop-preview\.css\?v=region-navigation84"/);
+  assert.match(html,/href="\.\/src\/workshop-preview\.css\?v=quest-finish1"/);
   assert.match(html,/id="preview"/);
   assert.doesNotMatch(html,/id="app"/);
   const bundle=await readFile('dist/app.js','utf8');

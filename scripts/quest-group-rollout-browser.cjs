@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{
    const allCity=await page.evaluate(async()=>{const m=await import('./src/city-quest-groups.js');return m.cityQuestGroups([],true).flatMap(g=>g.quests);});
    fixture.completed=[...new Set([...fixture.completed,...allCity])];delete fixture.questGroups;
    await page.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await page.reload();await page.locator('#continue').click();
-   if((await page.locator('#city-open-quests').getAttribute('aria-label'))!=='依頼を見る、すべて達成済み')throw Error('complete indicator missing');
+   if(!await page.locator('#city-open-quests').getByText('すべて達成済み',{exact:true}).isVisible())throw Error('complete indicator missing');
    if(errors.length)throw Error(errors.join('; '));console.log(JSON.stringify({width,ok:true}));
   }catch(e){console.log(JSON.stringify({width,ok:false,error:String(e),errors}));process.exitCode=1;}
   await context.close();
@@ -74,7 +74,16 @@ const server=http.createServer((req,res)=>{
     await page.goto(url);
     const fixture=await page.evaluate(async(place)=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place,program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true,questGroups:{known:{},pending:{}}};},place);
     await page.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await page.reload();await page.locator('#continue').click();
-    const open=page.locator(`#${region}-open-quests`);await open.focus();await page.keyboard.press('Enter');
+    const open=page.locator(`#${region}-open-quests`);
+    const layout=await open.evaluate(button=>{
+     const scene=button.closest('.scene');
+     const notices=scene.querySelector('.story-progress');
+     const travel=scene.querySelector('#travel');
+     const follows=(first,second)=>!!(first.compareDocumentPosition(second)&Node.DOCUMENT_POSITION_FOLLOWING);
+     return {ordered:follows(button,notices)&&follows(notices,travel),boxed:notices.classList.contains('panel')};
+    });
+    if(!layout.ordered||layout.boxed)throw Error('unexpected regional section layout');
+    await open.focus();await page.keyboard.press('Enter');
     if(!await page.locator('.windmill-quest-menu .quest-nav-card').count())throw Error('no selectable groups');
     if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
     await page.locator('#windmill-menu-back').focus();await page.keyboard.press('Enter');
@@ -87,7 +96,7 @@ const server=http.createServer((req,res)=>{
     for(let pageNumber=0;pageNumber<50;pageNumber++){
      const cards=page.locator('.windmill-quest-menu .quest-nav-list > button'),count=await cards.count();
      for(let index=0;index<count;index++){
-      const name=await cards.nth(index).innerText(),expected=Number(name.match(/受けられる未達成の依頼：(\d+)件/)?.[1]??0);await cards.nth(index).click();
+      const name=await cards.nth(index).innerText(),expected=Number(name.match(/今受けられる依頼：(\d+)件/)?.[1]??0);await cards.nth(index).click();
       if(!await page.locator('.windmill-quest-menu .quest-nav-list > button').count())throw Error('empty group: '+name);
       if(await page.locator('.windmill-quest-menu .quest-nav-list > button:not(.is-complete)').count()!==expected)throw Error('available count differs from actionable cards: '+name);
       await page.locator('#windmill-menu-back').click();
