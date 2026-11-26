@@ -113,3 +113,4 @@ SDF-Fundamentals:topic:cs-core:4,workshop-functions,docs/workshop-functions-audi
 SDF-Fundamentals:outcome:cs-core:2,workshop-functions,docs/workshop-functions-audit.md,tests/workshop-function-trial.test.js,docs/workshop-functions-audit.md
 SDF-Fundamentals:topic:cs-core:8,workshop-recursion-choice,docs/workshop-recursion-choice-audit.md,tests/endgame-recursion.test.js,docs/workshop-recursion-choice-audit.md
 SDF-Fundamentals:outcome:cs-core:8,workshop-recursion-choice,docs/workshop-recursion-choice-audit.md,tests/endgame-recursion.test.js,docs/workshop-recursion-choice-audit.md
+SDF-Fundamentals:outcome:cs-core:9,workshop-recursion-repair,docs/endgame-recursion-audit.md,tests/endgame-recursion.test.js,docs/endgame-recursion-audit.md

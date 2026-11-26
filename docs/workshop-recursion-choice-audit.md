@@ -12,7 +12,7 @@
 | 参照の輪 | 場所を一度だけ処理する課題では、調べ始めた場所を記録して再訪を止める。 |
 | 深い箱 | 呼び出しの深さに制限があるなら、未調査の箱を明示的な作業リストに保存する。 |
 
-直線的な再帰と反復、枝分かれする再帰については [SICP §1.2.1](https://sicp.sourceacademy.org/chapters/1.2.1.html) と [§1.2.2](https://sicp.sourceacademy.org/chapters/1.2.2.html) を参照した。自由な説明や任意の再帰関数の実装、一般の停止性の証明と実測は直接評価しない。学習成果9の再帰関数の開発は、既存の修理演習で扱う範囲の部分対応を続ける。
+直線的な再帰と反復、枝分かれする再帰については [SICP §1.2.1](https://sicp.sourceacademy.org/chapters/1.2.1.html) と [§1.2.2](https://sicp.sourceacademy.org/chapters/1.2.2.html) を参照した。自由な説明や任意の再帰関数の実装、一般の停止性の証明と実測は直接評価しない。学習成果9の再帰関数の開発は、後半の「止まらない手順を直す」で扱う。[検証記録](endgame-recursion-audit.md)
 
 `tests/endgame-recursion.test.js` は選択肢と順序の正答・誤答、途中保存に加え、既存の模型で呼び出し、戻り、空箱、停止しない条件を検証する。`scripts/workshop-recursion-choice.playwright.js` はローカル Edge の幅213・390・1200 pxで初回の導入からの到達、誤答、キーボード操作、選択途中の保存・再開、結末絵、達成表示を確認する。
 
