@@ -135,3 +135,7 @@ SDF-Fundamentals:topic:cs-core:9,valley-recover-reading,docs/valley-recover-read
 SDF-Fundamentals:outcome:cs-core:10,valley-recover-reading,docs/valley-recover-reading-audit.md,tests/valley-recovery-trial.test.js,docs/valley-recover-reading-audit.md
 SDF-Fundamentals:topic:cs-core:10,workshop-debug-trace;workshop-debug-breakpoint;workshop-debug-repair;valley-recover-reading,docs/sdf-testing-debugging-audit.md,tests/endgame-debug.test.js,docs/sdf-testing-debugging-audit.md
 SDF-Practices:topic:cs-core:1,tailor-boundary;tailor-validation;tailor-regression;workshop-debug-repair,docs/sdf-testing-debugging-audit.md,tests/endgame-validation.test.js,docs/sdf-testing-debugging-audit.md
+SDF-Fundamentals:topic:cs-core:11,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
+SDF-Fundamentals:outcome:cs-core:12,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
+SDF-Practices:topic:cs-core:4,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
+SDF-Practices:outcome:cs-core:5,workshop-order-contract,docs/workshop-order-contract-audit.md,tests/workshop-contract-trial.test.js,docs/workshop-order-contract-audit.md
