@@ -242,3 +242,10 @@ AI-ML:outcome:unspecified:3,observatory-iris-fieldwork,docs/observatory-iris-fie
 AI-ML:outcome:unspecified:4,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
 AI-ML:outcome:unspecified:9,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
 AI-ML:outcome:unspecified:13,observatory-iris-fieldwork,docs/observatory-iris-fieldwork-audit.md,tests/observatory-iris-fieldwork.test.js,docs/observatory-iris-fieldwork-audit.md
+AI-ML:topic:cs-core:1.a.ii,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:ka-core:10.a,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:ka-core:10.b,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:ka-core:13.b,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:non-core:18.b,observatory-iris-fieldwork;observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:non-core:18.d,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:outcome:unspecified:6,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md

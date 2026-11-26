@@ -1,3 +1,4 @@
+import {lampErrorCards,lampFitCards,lampGradientCards,lampHoldoutCards,lampNeighborCards,lampTaskCards} from './observatory-lamp-regression.js';
 import {flowerFeatureCards,flowerLeakCards,flowerMetricCards,flowerModelCards,flowerNeighborCards,flowerSplitCards} from './observatory-iris-fieldwork.js';
 import {linkArrival,linkChoices} from './link-choice.js';
 import {transportRecovery} from './transport-needs.js';
@@ -454,18 +455,6 @@ export const newEntrances={
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
   ]},
- 'observatory-iris-fieldwork':{region:'observatory',title:'花弁の測定値から種類を見分ける',goal:'実測の記録で分類を学び、選んだ方法を取り置いた記録で試す',person:'sena',
-  endingAlt:'セナと旅人が、観測所でアヤメの花弁を測り、テスト用の標本を別の箱に収める',
-  intro:'観測所に、二種類のアヤメの花弁を測った記録が届いたよ。長さと幅を手がかりに種類を予測しよう。最後に試す記録は最初に分けておくね。',
-  lesson:'教師あり分類では、入力となる特徴と、手本の正解ラベルから予測方法を作ります。訓練用で分類や前処理を決め、検証用で方法を選び、選んだ方法だけをテスト用で評価します。正解率とともに、間違いの種類も確認できます。',
-  scenarios:[
-   {...scenario('訓練の手本には、花弁の長さ、幅、種類が記録されています。新しい花の種類をまだ知らないとき、入力する測定値と出力する予測について、正しい説明を３つ選びましょう。',flowerFeatureCards,[0,1,2],'予測する種類は、まだ分かっていないので、新しい花の入力には使えません。'),operationTrial:'iris-fieldwork-features'},
-   {...sequence('実測100件を、訓練・検証・テスト用の三つに分けます。モデルを作り始めてから評価を終えるまでの作業を順に３枚選びましょう。',flowerSplitCards,[0,1,2],'テスト用には、選ぶ作業が終わるまで手を付けません。'),operationTrial:'iris-fieldwork-split'},
-   {...scenario('花弁の長さだけか幅だけで境界を作る方法と、測定値が一番近い手本を探す方法を試します。検証の結果を見て、正解が最も多い方法を選びましょう。',flowerModelCards,[3],'正解数を同じ20件で比べましょう。'),operationTrial:'iris-fieldwork-model'},
-   {...scenario('次は長さと幅を標準化したまま、何件の近い手本を見るかを変えます。検証の結果を見て、正解が最も多い件数を選びましょう。',flowerNeighborCards,[0],'多くの手本を見ると、遠くにある例も多数決に入ります。近い件数は検証の結果から選びましょう。'),operationTrial:'iris-fieldwork-neighbors'},
-   {...scenario('選んだ方法を固定し、ここでテスト用の記録を開きます。ヴァージニカを陽性として、数え方の説明を３つ選びましょう。',flowerMetricCards,[0,1,2],'適合率は陽性と予測した花、再現率は正解が陽性の花を分母にします。'),operationTrial:'iris-fieldwork-metrics'},
-   {...scenario('もし測定値を変換するときにテスト用の記録も混ぜると、何が起きるでしょうか。最終成績の出し方と結果の読み取りについて、正しい説明を３つ選びましょう。',flowerLeakCards,[0,1,3],'正解の種類を見なくても、平均やばらつきを求めるときにテストの測定値が入ると、変換基準が影響を受けます。'),operationTrial:'iris-fieldwork-leak'},
-  ]},
  'archive-reductions':{region:'archive',title:'受け取る巻物のない門を比べる',goal:'停止するかを問うかわりに、新しい門が受け取る巻物を調べる',person:'aoi',
   endingAlt:'アオイと旅人が、空の巻物箱と、一枚だけ巻物を受け取る箱を比べる',
   intro:'作り手が、受け取る巻物のない門を見分けられると話しています。もしその道具を作れたら、どんな機械の停止も分かるでしょうか。元の機械から新しい門を作って調べましょう。',
@@ -799,6 +788,30 @@ export const newEntrances={
   scenarios:[
    scenario('旅人は観測した場所を記録したい。携帯道具に用意する機能は？',['何も確認せず常に位置を公開する','旅人の許可を得て、現在地を記録する','場所を記録せず色だけ変える'],[1],'本人に確認し、現在地を記録できるようにします。'),
    scenario('山では通信が届かない。観測を後から届けるための機能は？',['通信がない間は記録しない','端末に記録を保存し、通信できたら送る','通信がないことを隠して記録を消す'],[1],'通信できない間も端末に保存し、後で送ります。')]},
+ 'observatory-iris-fieldwork':{region:'observatory',title:'花弁の測定値から種類を見分ける',goal:'実測の記録で分類を学び、選んだ方法を取り置いた記録で試す',person:'sena',
+  endingAlt:'セナと旅人が、観測所でアヤメの花弁を測り、テスト用の標本を別の箱に収める',
+  intro:'観測所に、二種類のアヤメの花弁を測った記録が届いたよ。長さと幅を手がかりに種類を予測しよう。最後に試す記録は最初に分けておくね。',
+  lesson:'教師あり分類では、入力となる特徴と、手本の正解ラベルから予測方法を作ります。訓練用で分類や前処理を決め、検証用で方法を選び、選んだ方法だけをテスト用で評価します。正解率とともに、間違いの種類も確認できます。',
+  scenarios:[
+   {...scenario('訓練の手本には、花弁の長さ、幅、種類が記録されています。新しい花の種類をまだ知らないとき、入力する測定値と出力する予測について、正しい説明を３つ選びましょう。',flowerFeatureCards,[0,1,2],'予測する種類は、まだ分かっていないので、新しい花の入力には使えません。'),operationTrial:'iris-fieldwork-features'},
+   {...sequence('実測100件を、訓練・検証・テスト用の三つに分けます。モデルを作り始めてから評価を終えるまでの作業を順に３枚選びましょう。',flowerSplitCards,[0,1,2],'テスト用には、選ぶ作業が終わるまで手を付けません。'),operationTrial:'iris-fieldwork-split'},
+   {...scenario('花弁の長さだけか幅だけで境界を作る方法と、測定値が一番近い手本を探す方法を試します。検証の結果を見て、正解が最も多い方法を選びましょう。',flowerModelCards,[3],'正解数を同じ20件で比べましょう。'),operationTrial:'iris-fieldwork-model'},
+   {...scenario('次は長さと幅を標準化したまま、何件の近い手本を見るかを変えます。検証の結果を見て、正解が最も多い件数を選びましょう。',flowerNeighborCards,[0],'多くの手本を見ると、遠くにある例も多数決に入ります。近い件数は検証の結果から選びましょう。'),operationTrial:'iris-fieldwork-neighbors'},
+   {...scenario('選んだ方法を固定し、ここでテスト用の記録を開きます。ヴァージニカを陽性として、数え方の説明を３つ選びましょう。',flowerMetricCards,[0,1,2],'適合率は陽性と予測した花、再現率は正解が陽性の花を分母にします。'),operationTrial:'iris-fieldwork-metrics'},
+   {...scenario('もし測定値を変換するときにテスト用の記録も混ぜると、何が起きるでしょうか。最終成績の出し方と結果の読み取りについて、正しい説明を３つ選びましょう。',flowerLeakCards,[0,1,3],'正解の種類を見なくても、平均やばらつきを求めるときにテストの測定値が入ると、変換基準が影響を受けます。'),operationTrial:'iris-fieldwork-leak'},
+  ]},
+ 'observatory-lamp-regression':{region:'observatory',title:'灯りの明るさを数値で予測する',goal:'直線と近い手本で明るさを予測し、ずれの数え方を比べる',person:'sena',
+  endingAlt:'セナが水晶の光を比べながら、旅人が明るさを調整する',
+  intro:'水晶を照らした時間と、そのときの明るさを記録したよ。まだ測っていない時間なら、何目盛になるかな。二つの予測方法を試してみよう。',
+  lesson:'回帰は数値を予測します。直線なら、傾きと切片を選んで誤差を小さくします。近傍回帰では、入力が近い手本の数値を平均できます。どの誤差を重く見るかを先に決め、訓練用とは別の記録で予測を確かめます。',
+  scenarios:[
+   {...scenario('水晶を照らしてから何時間たったかが分かっています。まだ測っていない明るさを、目盛の数で知りたいとき、入力と出力を２つ選びましょう。',lampTaskCards,[0,2],'新しい時間について、暗い・明るいの区分より細かい値を一つ予測します。'),operationTrial:'lamp-regression-task'},
+   {...scenario('時間と明るさの関係を直線で表します。最初の手本と、３時間の値だけが大きく変わった手本で比べます。直線の決め方と誤差について正しい説明を３つ選びましょう。',lampFitCards,[0,1,3],'予測より多かった分と少なかった分をそのまま足すと、打ち消し合うことがあります。'),operationTrial:'lamp-regression-fit'},
+   {...scenario('傾きと切片は０から始めます。平均二乗誤差を小さくする勾配降下について、正しい説明を３つ選びましょう。',lampGradientCards,[0,2,3],'勾配は、その場所で誤差が増える方向を示します。大きく動きすぎたときも試してみましょう。'),operationTrial:'lamp-regression-gradient'},
+   {...scenario('別の水晶では、照らした時間が近い記録を使います。３時間の明るさを数値で出す近傍回帰の手順を２つ選びましょう。',lampNeighborCards,[0,1],'種類を答える分類と違い、ここでは手本の目盛から数値を見積もります。'),operationTrial:'lamp-regression-neighbor'},
+   {...scenario('明るさが０・０・９だった３回に対し、毎回０か、毎回３を予測します。どのようにずれを数えるか、正しい説明を３つ選びましょう。',lampErrorCards,[0,1,2],'二乗すると、たとえば３のずれは９、９のずれは81になります。'),operationTrial:'lamp-regression-error'},
+   {...scenario('直線を作ったときには見なかった４件で、予測を確かめます。４時間の例は、手本の０〜３時間より先です。成績と、次に何を調べるかについて正しい説明を３つ選びましょう。',lampHoldoutCards,[0,1,3],'直線の傾きは手本の範囲から決めています。範囲の外のことは、別の観測で確かめましょう。'),operationTrial:'lamp-regression-holdout'},
+  ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',
   intro:`近い細道は１刻に${linkChoices.near.rate}枚送り、出た札は${linkChoices.near.propagation}刻で着く。遠い広道は１刻に${linkChoices.wide.rate}枚送り、出た札は${linkChoices.wide.propagation}刻で着くよ。回線は空いているとしよう。束が着くまでの時間は、全部を送り出す時間に、最後の札が進む時間を足したものだよ。`,

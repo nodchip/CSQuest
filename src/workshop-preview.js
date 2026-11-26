@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runLampError,runLampFit,runLampGradient,runLampHoldout,runLampNeighbor,runLampTask} from './observatory-lamp-regression.js';
 import {runFlowerFeatures,runFlowerLeak,runFlowerMetrics,runFlowerModel,runFlowerNeighbors,runFlowerSplit} from './observatory-iris-fieldwork.js';
 import {runReductionBuild,runReductionDirection,runReductionEquivalence,runReductionProblems,runReductionRice} from './archive-reductions.js';
 import {runHaltBrief,runHaltBuild,runHaltCode,runHaltDiagonal,runHaltEvidence} from './archive-halting-review.js';
@@ -4854,6 +4855,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'lamp-regression-task':{button:'observatory-lamp-regression-trial',label:'明るさを測った手本を見る',success:'回帰で予測する値を決めました',run:runLampTask},
+ 'lamp-regression-fit':{button:'observatory-lamp-regression-trial',label:'二つの直線を比べる',success:'誤差に合わせて直線が変わりました',run:runLampFit},
+ 'lamp-regression-gradient':{button:'observatory-lamp-regression-trial',label:'学習率を比べて動かす',success:'誤差を減らす向きと歩幅を確かめました',run:runLampGradient},
+ 'lamp-regression-neighbor':{button:'observatory-lamp-regression-trial',label:'近い手本の数値を試す',success:'近い手本の平均で予測しました',run:runLampNeighbor},
+ 'lamp-regression-error':{button:'observatory-lamp-regression-trial',label:'誤差の数え方を比べる',success:'数え方で評価が変わりました',run:runLampError},
+ 'lamp-regression-holdout':{button:'observatory-lamp-regression-trial',label:'取り置いた記録で確かめる',success:'訓練になかった明るさを調べました',run:runLampHoldout},
  'iris-fieldwork-features':{button:'observatory-iris-fieldwork-trial',label:'花の手本を確かめる',success:'測定値と予測する種類を決めました',run:runFlowerFeatures},
  'iris-fieldwork-split':{button:'observatory-iris-fieldwork-trial',label:'記録を分けた順を確かめる',success:'訓練・検証・テストの記録を分けられました',run:runFlowerSplit},
  'iris-fieldwork-model':{button:'observatory-iris-fieldwork-trial',label:'検証用の記録で試す',success:'検証で当たった方法を選べました',run:runFlowerModel},
