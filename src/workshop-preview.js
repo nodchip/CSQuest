@@ -79,6 +79,7 @@ import {runBinaryShelfPolicy,runLinearShelfPolicy,runShelfComparisonPolicy} from
 import {runInsertionWork,runSelectionWork,runSortingCosts} from './archive-sort-work.js';
 import {runArchiveDetection,runArchiveMergeGrowth,runArchiveMergeSchedule,runArchiveMergeTie} from './archive-run-sorting.js';
 import {runHeapBuild,runHeapCosts,runHeapExtract,runHeapOrder} from './archive-heap-work.js';
+import {runBucketDistribution,runCountingDistribution,runDistributionCosts,runRadixDistribution} from './archive-distribution-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4834,6 +4835,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'count-distribution':{button:'archive-distribution-trial',label:'数えて置いてみる',success:'到着順を保って置けました',run:runCountingDistribution},
+ 'radix-distribution':{button:'archive-distribution-trial',label:'桁ごとに仕分ける',success:'２桁の札を番号順に並べました',run:runRadixDistribution},
+ 'bucket-distribution':{button:'archive-distribution-trial',label:'２つの列を箱に分ける',success:'箱の中も番号順に整えました',run:runBucketDistribution},
+ 'cost-distribution':{button:'archive-distribution-trial',label:'仕分けの手間を比べる',success:'仕分けの手間を決める条件が分かりました',run:runDistributionCosts},
  'build-heap-work':{button:'archive-heap-work-trial',label:'山を組み立てる',success:'最大ヒープを作れました',run:runHeapBuild},
  'extract-heap-work':{button:'archive-heap-work-trial',label:'この順で取り出す',success:'同じ箱で位置を確定できました',run:runHeapExtract},
  'ties-heap-work':{button:'archive-heap-work-trial',label:'同じ値の札で試す',success:'同じ値の順序を確かめました',run:runHeapOrder},

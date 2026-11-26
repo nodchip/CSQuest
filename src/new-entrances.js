@@ -14,6 +14,7 @@ import {binaryPolicyCards,linearPolicyCards,searchCostCards} from './archive-sea
 import {insertionWorkCards,selectionWorkCards,sortingCostCards} from './archive-sort-work.js';
 import {mergeGrowthCards,mergeScheduleCards,mergeTieCards,runDetectionCards} from './archive-run-sorting.js';
 import {heapBuildCards,heapCostCards,heapExtractCards,heapOrderCards} from './archive-heap-work.js';
+import {bucketDistributionCards,countingDistributionCards,distributionCostCards,radixDistributionCards} from './archive-distribution-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -392,6 +393,20 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'archive-distribution-work':{region:'archive',title:'宝石を数と桁と範囲で仕分ける',goal:'番号の性質に合わせて、到着順を守りながら宝石を仕分ける',person:'aoi',
+  endingAlt:'アオイと見習いが木の仕切り箱に宝石を順に収める',
+  intro:'旅の宝石に付く札は、番号の範囲や桁数が違うの。札を比べて並べる方法のほかに、番号を使って置き場を決める方法も試しましょう。',
+  lesson:'計数整列は番号の範囲、基数整列は桁数と一桁の種類、バケット整列は各箱への偏りで手間が変わります。どの方法でも、同じ番号の札の順序をどう扱うかが大切です。',
+  scenarios:[
+   {...scenario('計数整列で 2A・0A・2B・1・0B の順に届いた札を並べます。同じ番号の順序を守り、番号ごとの最後の空き位置へ札を置く方法を２つ選びましょう。',
+    countingDistributionCards,[0,1],'同じ番号で後に来た札を先に右側へ置けば、早く来た札はその左に置けます。'),operationTrial:'count-distribution'},
+   {...scenario('一つの桁で仕分けるたび、箱を小さい番号から順に集めます。２桁の番号を小さい順に並べるため、桁を調べる順と同じ桁の札の置き方を１つずつ選びましょう。',
+    radixDistributionCards,[0,2],'最後の仕分けで大きい桁を並べ、その中では小さい桁の順を残します。'),operationTrial:'radix-distribution'},
+   {...scenario('0〜99 の番号を、0〜24、25〜49、50〜74、75〜99 の４つの箱に仕分けます。番号順になる方法を選び、均等な列と偏った列で試しましょう。',
+    bucketDistributionCards,[0],'同じ箱の中には、番号が違う札が入ります。各箱の中の順番も確かめましょう。'),operationTrial:'bucket-distribution'},
+   {...scenario('明日も宝石の札を仕分けます。札の枚数以外に、方法ごとにどんな条件がかかる手間に影響しますか？ 当てはまる札を３枚選びましょう。',
+    distributionCostCards,[0,1,2],'使わない番号の欄や桁を調べる回数、箱の中を整える回数も数えましょう。'),operationTrial:'cost-distribution'},
   ]},
  'archive-heap-work':{region:'archive',title:'宝石の最大値を末尾から確定する',goal:'最大ヒープを作り、同じ配列の中で宝石を小さい順に整列する',person:'aoi',
   endingAlt:'アオイと見習いが、最大の赤い宝石を奥に置いた箱を閉める',

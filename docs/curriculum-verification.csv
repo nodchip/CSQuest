@@ -193,3 +193,4 @@ AL-Complexity:topic:cs-core:2.b.v,archive-sort-work,docs/archive-sort-work-audit
 AL-Foundational:topic:cs-core:12.b,archive-run-sorting,docs/archive-run-sorting-audit.md,tests/archive-run-sorting.test.js,docs/archive-run-sorting-audit.md
 AL-Complexity:topic:cs-core:2.b.iv,archive-run-sorting,docs/archive-run-sorting-audit.md,tests/archive-run-sorting.test.js,docs/archive-run-sorting-audit.md
 AL-Foundational:topic:ka-core:14.a,archive-heap-work,docs/archive-heap-work-audit.md,tests/archive-heap-work.test.js,docs/archive-heap-work-audit.md
+AL-Foundational:topic:ka-core:14.b,archive-distribution-work,docs/archive-distribution-work-audit.md,tests/archive-distribution-work.test.js,docs/archive-distribution-work-audit.md
