@@ -1,3 +1,4 @@
+import {parcelAnomalyCards,parcelAtomicCards,parcelLayoutCards,parcelNormalCards,shelfLayoutCards} from './valley-ledger-normalization.js';
 import {closureCards,counterexampleCards,coverCards,parcelColumns,parcelKeyCards,parcelRuleText,referenceCards} from './valley-ledger-keys.js';
 import {cycleCards,growthCards,lockOrderCards,scheduleText,serialOrderCards,strictLockCards,victimCards,viewOrderCards} from './valley-lock-orders.js';
 import {acidRuleCards,isolationLevelCards} from './valley-transaction-rules.js';
@@ -793,6 +794,19 @@ export const newEntrances={
    {...scenario('同じ規則で、一枚の札を特定でき、どの列も省けない組を２つ選びましょう。',parcelKeyCards,[0,3],'札番号はそれだけですべてを決めます。他にも、２列から札番号を決める規則があります。'),operationTrial:'dm-fd-keys'},
    {...scenario('村の表には村番号が一意に記録されます。配達札の村番号はその表を参照します。この外部キーについて、正しい説明を選びましょう。',referenceCards,[1],'村の表では村番号が一意です。配達札では、同じ村を参照する札が何枚あっても構いません。'),operationTrial:'dm-fd-reference'},
    {...scenario('いまの規則は '+parcelRuleText+' です。元と同じことが決まり、不要な列を省いて、左側が同じ規則をまとめた組を選びましょう。',coverCards,[1],'札番号から村番号が分かり、村番号から村名が分かります。札番号から村名を直接決める規則は省けます。'),operationTrial:'dm-fd-cover'},
+  ]},
+ 'valley-ledger-normalization':{region:'valley',title:'配達台帳を元に戻せる形に分ける',goal:'重複する欄を分け、結合と規則が保たれるかを確かめる',person:'yuno',
+  endingAlt:'ユノと旅人が村の印と薬草の印が付いた別々の台帳を並べる',
+  intro:'村の名前が変わると、同じ村の札を何枚も直すことになるの。一つの台帳に書いていたことを表に分ければ、直す場所を減らせるかもしれない。前の行を復元できる分け方も探そう。',
+  lesson:'正規化では、重複や追加・変更・削除の困りごとを減らします。表を分けるときは、結合で元の行を復元できることと、各表で確かめる規則から元の規則を導けることを別々に調べます。',
+  scenarios:[
+   {...scenario('ひとまず、講座名と登録者が一緒に並ぶ台帳で確かめます。１人ごとに講座名を写し、登録者の欄は必須です。一枚の台帳で起きる困りごとを３つ選びましょう。',parcelAnomalyCards,[0,2,3],'同じ講座名を何度も書く場合と、登録者が一人もいない場合を考えましょう。'),operationTrial:'dm-normal-anomalies'},
+   {...scenario('村 E には薄荷５束とセージ２束が届きます。薬草も束数も１件ずつ扱えるように、各欄が一つの値になる記録方法を選びましょう。',parcelAtomicCards,[1],'薬草や束数を一覧にまとめず、薬草１種類につき１行に分けましょう。'),operationTrial:'dm-normal-atomic'},
+   {...scenario('先ほどの配達台帳は各欄が一つの値です。候補キーは札番号と「村番号・薬草」で、村番号だけで村名が決まります。この表が満たす最も高い正規形はどれですか？',parcelNormalCards,[1],'村番号は二つ組の候補キーの一部で、村名はどちらの候補キーにも入りません。'),operationTrial:'dm-normal-first'},
+   {...scenario('別の記録には札番号・村番号・村名だけがあり、唯一の候補キーは札番号です。札番号は村番号を、村番号は村名を決めます。各欄が一つの値のとき、最も高い正規形はどれですか？',parcelNormalCards,[3],'一つの列からなる候補キーに部分的な従属はありません。村名が村番号を通って決まる点を調べましょう。'),operationTrial:'dm-normal-second'},
+   {...scenario('配達台帳を二つの表に分けます。共通する列で結合すると元の行だけが得られ、各表の規則を合わせると元の規則が全部導ける分け方はどれですか？',parcelLayoutCards,[1],'村番号から村名が決まるので、この規則に関わる列を同じ表に入れることを考えましょう。'),operationTrial:'dm-normal-decompose'},
+   {...scenario('今度は村・薬草・棚の３列です。一つの棚には一種類の薬草を置き、村と薬草が決まると棚も決まります。各欄が一つの値のとき、この表が満たす最も高い正規形はどれですか？',parcelNormalCards,[0],'棚は薬草を決めますが、村は決めません。薬草が候補キーの中に入るかも確かめましょう。'),operationTrial:'dm-normal-third'},
+   {...scenario('その棚の表を二つに分けて、どちらも BCNF の表にします。共通する列で結合したときに元の行だけが得られる分け方を選びましょう。',shelfLayoutCards,[1],'棚は薬草を一つに決めます。分けた表の共通の列が、どちらかの表を全部決めるか考えます。'),operationTrial:'dm-normal-bcnf'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

@@ -908,3 +908,9 @@ DM-Relational:トピック:Non-core:7a,valley-ledger-keys,検証済み,５列の
 DM-Relational:トピック:Non-core:7b,valley-ledger-keys,検証済み,元と同値、余分な属性なし、左辺の重複なしの正準被覆を選ぶ。制約が強まる例と不足する例を比べる。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
 DM-Relational:学習成果:CS Core:2,valley-ledger-keys,検証済み,代替評価。同じ村の参照を持つ複数の行と、存在しない村を参照する行を比べ、他表を参照するキーと自分の行を一意にするキーを区別する。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
 DM-Relational:学習成果:KA Core:6,valley-ledger-keys,検証済み,代替評価。５列で全列を決める組、最小性、全列を決めない従属性を具体例から選ぶ。原理の自由な説明は評価外。,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:6,valley-ledger-normalization,検証済み,一枚の台帳の異常、１欄１値、候補キーと従属性、分解後の結合と規則、正規形の判定まで試す。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:7,valley-ledger-normalization,検証済み,代替評価。講座名の変更の食い違い、受講者がいない講座の追加・保持を比べ、重複を減らす利点を選ぶ。自由な説明は評価外。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合
+DM-Relational:トピック:KA Core:6a,valley-ledger-normalization,検証済み,５列の３つの分け方を、共通部分の閉包、結合結果、元の従属性の保存で比較する。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合
+DM-Relational:トピック:KA Core:6b,valley-ledger-normalization,検証済み,原子的な値、部分従属、推移的な従属、候補キーの列と BCNF のスーパーキー条件を段階的に調べる。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合
+DM-Relational:学習成果:KA Core:7,valley-ledger-normalization,検証済み,代替評価。共通部分が片方の全列を決めることと、各表の規則から元の従属性が導けることを別々に判断する。自由な論証は評価外。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合
+DM-Relational:学習成果:KA Core:8,valley-ledger-normalization,検証済み,代替評価。用意した各表の最高の正規形を選び、無損失で BCNF に分けられる組と保存されない元の規則を確認する。,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,実装時の教材照合

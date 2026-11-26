@@ -326,3 +326,9 @@ DM-Relational:topic:non-core:7.a,valley-ledger-keys,docs/valley-ledger-keys-audi
 DM-Relational:topic:non-core:7.b,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
 DM-Relational:outcome:cs-core:2,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
 DM-Relational:outcome:ka-core:6,valley-ledger-keys,docs/valley-ledger-keys-audit.md,tests/valley-ledger-keys.test.js,docs/valley-ledger-keys-audit.md
+DM-Core:topic:cs-core:6,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Core:outcome:cs-core:7,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Relational:topic:ka-core:6.a,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Relational:topic:ka-core:6.b,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Relational:outcome:ka-core:7,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Relational:outcome:ka-core:8,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md

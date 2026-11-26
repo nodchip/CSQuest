@@ -1,3 +1,4 @@
+import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
 import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
 import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
 import {runAcidRules,runDirtyRead,runSnapshot,runStaffTransactions} from './valley-transaction-rules.js';
@@ -4874,6 +4875,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-normal-anomalies':{button:'valley-ledger-normalization-trial',label:'追加・変更・削除を試す',success:'一枚の台帳で起きる３つの困りごとが分かりました',run:runParcelAnomalies},
+ 'dm-normal-atomic':{button:'valley-ledger-normalization-trial',label:'薬草と束数がどう並ぶか見る',success:'各欄に値を一つずつ記録できました',run:runParcelAtomic},
+ 'dm-normal-first':{button:'valley-ledger-normalization-trial',label:'候補キーと村名の関係を調べる',success:'候補キーの一部で決まる村名を見つけました',run:runParcelNormal},
+ 'dm-normal-second':{button:'valley-ledger-normalization-trial',label:'札番号から村名までをたどる',success:'村番号を通って決まる村名を見つけました',run:runSingleKeyNormal},
+ 'dm-normal-decompose':{button:'valley-ledger-normalization-trial',label:'分けてから行を結び直す',success:'元の行と規則を保てました',run:runParcelLayout},
+ 'dm-normal-third':{button:'valley-ledger-normalization-trial',label:'棚と薬草の関係を調べる',success:'第３正規形を満たす理由が分かりました',run:runShelfNormal},
+ 'dm-normal-bcnf':{button:'valley-ledger-normalization-trial',label:'分けた表の共通の列を調べる',success:'元の行を保ったまま BCNF に分けられました',run:runShelfLayout},
  'dm-fd-counterexample':{button:'valley-ledger-keys-trial',label:'２枚の札を比べる',success:'村名の規則に違反する札を見つけました',run:runParcelCounterexample},
  'dm-fd-closure':{button:'valley-ledger-keys-trial',label:'規則から決まる列を確かめる',success:'村番号から決まる列を見つけました',run:runParcelClosure},
  'dm-fd-keys':{button:'valley-ledger-keys-trial',label:'すべての列が決まるか試す',success:'省ける列がない二つのキーを見つけました',run:runParcelKeys},

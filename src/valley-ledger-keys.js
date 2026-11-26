@@ -1,6 +1,7 @@
 import {attributeClosure} from './fd-closure.js';
 
-const columns=[[1,'札番号'],[2,'村番号'],[4,'薬草'],[8,'村名'],[16,'束数']];
+export const parcelAttributes=[[1,'札番号'],[2,'村番号'],[4,'薬草'],[8,'村名'],[16,'束数']];
+const columns=parcelAttributes;
 const allColumns=31;
 const bits=columns.map(([bit])=>bit);
 const [R,V,H,N,Q]=bits;
