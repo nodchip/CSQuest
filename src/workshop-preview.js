@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
 import {runLampError,runLampFit,runLampGradient,runLampHoldout,runLampNeighbor,runLampTask} from './observatory-lamp-regression.js';
 import {runFlowerFeatures,runFlowerLeak,runFlowerMetrics,runFlowerModel,runFlowerNeighbors,runFlowerSplit} from './observatory-iris-fieldwork.js';
 import {runReductionBuild,runReductionDirection,runReductionEquivalence,runReductionProblems,runReductionRice} from './archive-reductions.js';
@@ -4855,6 +4856,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'prep-observe-scale':{button:'observatory-prepare-records-trial',label:'数値を変換して比べる',success:'訓練から決めた尺度で比べられました',run:runPrepScale},
+ 'prep-observe-missing':{button:'observatory-prepare-records-trial',label:'空欄の扱いを比べる',success:'欠けた位置を残せました',run:runPrepMissing},
+ 'prep-observe-color':{button:'observatory-prepare-records-trial',label:'色を別々の列にする',success:'未登録の色と空欄を区別できました',run:runPrepColor},
+ 'prep-observe-flow':{button:'observatory-prepare-records-trial',label:'選んだ順で記録を整える',success:'訓練とテストの使い方を確かめました',run:runPrepFlow},
+ 'prep-observe-results':{button:'observatory-prepare-records-trial',label:'二つの分類の結果を比べる',success:'同じ記録で二つの方式を比較しました',run:runPrepResults},
  'lamp-regression-task':{button:'observatory-lamp-regression-trial',label:'明るさを測った手本を見る',success:'回帰で予測する値を決めました',run:runLampTask},
  'lamp-regression-fit':{button:'observatory-lamp-regression-trial',label:'二つの直線を比べる',success:'誤差に合わせて直線が変わりました',run:runLampFit},
  'lamp-regression-gradient':{button:'observatory-lamp-regression-trial',label:'学習率を比べて動かす',success:'誤差を減らす向きと歩幅を確かめました',run:runLampGradient},

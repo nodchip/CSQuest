@@ -1,3 +1,4 @@
+import {prepColorCards,prepFlowCards,prepMissingCards,prepResultCards,prepScaleCards} from './observatory-prepare-records.js';
 import {lampErrorCards,lampFitCards,lampGradientCards,lampHoldoutCards,lampNeighborCards,lampTaskCards} from './observatory-lamp-regression.js';
 import {flowerFeatureCards,flowerLeakCards,flowerMetricCards,flowerModelCards,flowerNeighborCards,flowerSplitCards} from './observatory-iris-fieldwork.js';
 import {linkArrival,linkChoices} from './link-choice.js';
@@ -811,6 +812,17 @@ export const newEntrances={
    {...scenario('別の水晶では、照らした時間が近い記録を使います。３時間の明るさを数値で出す近傍回帰の手順を２つ選びましょう。',lampNeighborCards,[0,1],'種類を答える分類と違い、ここでは手本の目盛から数値を見積もります。'),operationTrial:'lamp-regression-neighbor'},
    {...scenario('明るさが０・０・９だった３回に対し、毎回０か、毎回３を予測します。どのようにずれを数えるか、正しい説明を３つ選びましょう。',lampErrorCards,[0,1,2],'二乗すると、たとえば３のずれは９、９のずれは81になります。'),operationTrial:'lamp-regression-error'},
    {...scenario('直線を作ったときには見なかった４件で、予測を確かめます。４時間の例は、手本の０〜３時間より先です。成績と、次に何を調べるかについて正しい説明を３つ選びましょう。',lampHoldoutCards,[0,1,3],'直線の傾きは手本の範囲から決めています。範囲の外のことは、別の観測で確かめましょう。'),operationTrial:'lamp-regression-holdout'},
+  ]},
+ 'observatory-prepare-records':{region:'observatory',title:'欠けた観測記録を整えて比べる',goal:'数値・色・空欄を同じ基準で整え、二つの分類方法を試す',person:'sena',
+  endingAlt:'セナと旅人が、水晶の観測札を並べ、測れなかった場所に別の印を置く',
+  intro:'水晶の高さは測れたけど、光や色が記録にないものもあるよ。数字に変える前に、何が分かっていて、何が欠けているか残しておこう。',
+  lesson:'前処理では、学習用の測定値から変換基準を作り、同じ基準を新しい記録にも使います。欠けた値を補うときは、補った場所を別の列に残せます。カテゴリは数字の大小で扱わず、種類ごとに列を作る方法があります。',
+  scenarios:[
+   {...scenario('高さと光では値の大きさが違います。訓練にある高さ160〜180をもとに変換し、その範囲にない高さ190にも同じ変換を使います。正しい説明を３つ選びましょう。',prepScaleCards,[0,1,2],'訓練の範囲にない値でも、基準を変えずに変換すると１を越える場合があります。'),operationTrial:'prep-observe-scale'},
+   {...scenario('光が未測定の水晶にも、分類に使う数値が必要です。測定できた記録と、もとから空欄だった記録を扱う正しい説明を３つ選びましょう。',prepMissingCards,[0,1,3],'平均は代わりに使う数値です。もとの光の値を測った結果ではありません。'),operationTrial:'prep-observe-missing'},
+   {...scenario('赤・青・緑のほかに、初めて見る紫や、色が測れなかった記録があります。色の大小を仮定せず、未登録と空欄を区別できる方法を２つ選びましょう。',prepColorCards,[0,2],'紫だと分かっている札と、色の測定自体がない札は、別々の列にできます。'),operationTrial:'prep-observe-color'},
+   {...sequence('訓練とテストに６件ずつ用意しました。記録を分け、欠損の補完と高さの変換を使って、二つの分類器を同じ条件で評価します。行う順に４枚選びましょう。',prepFlowCards,[0,1,2,3],'変換の基準は先に訓練だけで決めます。テスト側の正解は予測が終わってから見ます。'),operationTrial:'prep-observe-flow'},
+   {...scenario('一番近い手本で決める方式と、種類ごとの特徴の中心を使う方式を比べます。用意したテストでの比較について、正しい説明を２つ選びましょう。',prepResultCards,[0,1],'同じ記録を使っても、個々の手本に近いか、種類全体の中心に近いかで違う予測を出せます。'),operationTrial:'prep-observe-results'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

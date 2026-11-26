@@ -249,3 +249,8 @@ AI-ML:topic:ka-core:13.b,observatory-lamp-regression,docs/observatory-lamp-regre
 AI-ML:topic:non-core:18.b,observatory-iris-fieldwork;observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
 AI-ML:topic:non-core:18.d,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
 AI-ML:outcome:unspecified:6,observatory-lamp-regression,docs/observatory-lamp-regression-audit.md,tests/observatory-lamp-regression.test.js,docs/observatory-lamp-regression-audit.md
+AI-ML:topic:cs-core:5.b.i,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
+AI-ML:topic:cs-core:5.c,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
+AI-ML:topic:cs-core:5.d,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
+AI-ML:topic:non-core:20.a,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
+AI-ML:outcome:unspecified:10,observatory-prepare-records,docs/observatory-prepare-records-audit.md,tests/observatory-prepare-records.test.js,docs/observatory-prepare-records-audit.md
