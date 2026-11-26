@@ -80,6 +80,7 @@ import {runInsertionWork,runSelectionWork,runSortingCosts} from './archive-sort-
 import {runArchiveDetection,runArchiveMergeGrowth,runArchiveMergeSchedule,runArchiveMergeTie} from './archive-run-sorting.js';
 import {runHeapBuild,runHeapCosts,runHeapExtract,runHeapOrder} from './archive-heap-work.js';
 import {runBucketDistribution,runCountingDistribution,runDistributionCosts,runRadixDistribution} from './archive-distribution-work.js';
+import {runHarborClosure,runHarborCycle,runHarborRoundTrip,runHarborTaskOrder} from './harbor-dependencies.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4835,6 +4836,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'harbor-closure':{button:'harbor-dependencies-trial',label:'経由できる場所を増やす',success:'二つの道をつないで届きました',run:runHarborClosure},
+ 'harbor-round-trip':{button:'harbor-dependencies-trial',label:'すべての経由地で調べる',success:'出発地へ戻れる道を確かめました',run:runHarborRoundTrip},
+ 'harbor-task-order':{button:'harbor-dependencies-trial',label:'前提を守って進める',success:'出航準備を順番に進められました',run:runHarborTaskOrder},
+ 'harbor-stopped-work':{button:'harbor-dependencies-trial',label:'止まった作業を確かめる',success:'循環する作業と待つ作業を見分けました',run:runHarborCycle},
  'count-distribution':{button:'archive-distribution-trial',label:'数えて置いてみる',success:'到着順を保って置けました',run:runCountingDistribution},
  'radix-distribution':{button:'archive-distribution-trial',label:'桁ごとに仕分ける',success:'２桁の札を番号順に並べました',run:runRadixDistribution},
  'bucket-distribution':{button:'archive-distribution-trial',label:'２つの列を箱に分ける',success:'箱の中も番号順に整えました',run:runBucketDistribution},

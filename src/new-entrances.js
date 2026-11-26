@@ -15,6 +15,7 @@ import {insertionWorkCards,selectionWorkCards,sortingCostCards} from './archive-
 import {mergeGrowthCards,mergeScheduleCards,mergeTieCards,runDetectionCards} from './archive-run-sorting.js';
 import {heapBuildCards,heapCostCards,heapExtractCards,heapOrderCards} from './archive-heap-work.js';
 import {bucketDistributionCards,countingDistributionCards,distributionCostCards,radixDistributionCards} from './archive-distribution-work.js';
+import {harborClosureCards,harborCycleCards,harborOrderCards,harborRoundTripCards,harborRouteText} from './harbor-dependencies.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -290,6 +291,20 @@ export const newEntrances={
     '朝も夜も、登録した順で必ず到着、出発になる','朝も夜も、掲示係が改めて処理を直接呼ぶまで更新されない','朝は到着、出発。夜は出発、到着'],[2],'先に来た通知に対応する処理が呼ばれます。登録順と、通知が起きる順は別です。'),
    scenario('他の港が作った受付の新版では、通知名が arrival から ship-arrival に変わりました。到着欄を更新し続けるには？',[
     '説明書で変更を確かめ、新しい通知名で登録して到着の試験を行う','到着欄の見出しだけを変え、登録名は以前のままにする','新版の登録を全部外し、出発のたびに到着欄を書く'],[0],'仕組みが認識する通知名に登録を合わせます。版を替えるときは、処理を呼ぶ条件や引数の変更も確認します。'),
+  ]},
+ 'harbor-dependencies':{region:'harbor',title:'港の道と出航の順番を調べる',goal:'片道の道をたどれるか、港の作業を前提どおり進められるかを確かめる',person:'ren',
+  endingAlt:'レンと旅人が、準備を終えた港の桟橋から船へ届け物を渡す',
+  intro:'地図では片道の連絡を矢印で表します。道の矢印をたどって届く場所を確かめたあと、同じ形の矢印で出航準備の前後関係を調べましょう。',
+  lesson:'推移閉包は途中の場所を使って届く組を表にします。トポロジカルソートは前提が残っていない作業を順に確定します。循環があると全作業を並べられず、その先の作業も待ち続けます。',
+  scenarios:[
+   {...scenario(`片道の道は ${harborRouteText} です。経由地を A、B の順に使えるようにします。途中に置けるのは A または B だけです。このとき直接の道に加えて届く組を選びましょう。`,
+    harborClosureCards,[0],'A から B に届き、B から D に届きます。E へ行くには、途中に D を置けるようにする必要があります。'),operationTrial:'harbor-closure'},
+   {...scenario(`${harborRouteText} に D→B の片道を追加し、すべての場所を経由できるようにします。１本以上の道を通るという約束です。F には道がありません。実際に届く組を３つ選びましょう。`,
+    harborRoundTripCards,[0,1,2],'自分に戻るには、出発後に自分へ帰る道が必要です。F からは出発できません。'),operationTrial:'harbor-round-trip'},
+   {...sequence(`今度は矢印を「先に済ませる作業→その後の作業」と読みます。条件は ${harborRouteText} です。前提が済んだ作業から、５枚の札を行う順に選びましょう。`,
+    harborOrderCards,[0,1,2,3,4],'A が済めば B と C のどちらも始められます。D を始めるには両方が終わっている必要があります。'),alternateAnswers:[[0,2,1,3,4]],operationTrial:'harbor-task-order'},
+   {...scenario(`作業の前提 ${harborRouteText} に D→B を加えました。前提を守りながら進めると、どの作業がどう止まりますか？ 正しい説明を２つ選びましょう。`,
+    harborCycleCards,[0,2],'D の前に B が必要で、B の前にも D が必要になります。E は D が終わるのを待っています。'),operationTrial:'harbor-stopped-work'},
   ]},
  'harbor-manifest-tools':{region:'harbor',title:'荷札と巡回の記録を組み立てる',goal:'棚の配列、巡回リスト、取り消しのスタックを組み合わせる',person:'ren',
   endingAlt:'港でレンが荷札を棚へ戻し、取り消した変更の札を整理する',
@@ -1152,9 +1167,11 @@ export const newEntrances={
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){
- const expected=newEntrances[id]?.scenarios[index]?.answer;
- const ordered=newEntrances[id]?.scenarios[index]?.mode==='sequence';
- return !!expected&&Array.isArray(selection)&&selection.length===expected.length&&new Set(selection).size===selection.length&&selection.every((n,i)=>ordered?n===expected[i]:expected.includes(n));
+ const scenario=newEntrances[id]?.scenarios[index];
+ if(!scenario||!Array.isArray(selection)||new Set(selection).size!==selection.length)return false;
+ const answers=[scenario.answer,...(scenario.alternateAnswers??[])];
+ return answers.some(expected=>selection.length===expected.length&&selection.every((n,i)=>
+  scenario.mode==='sequence'?n===expected[i]:expected.includes(n)));
 }
 export function validNewEntranceDrafts(drafts,selections){
  if(!drafts||typeof drafts!=='object'||Array.isArray(drafts)||!selections||typeof selections!=='object'||Array.isArray(selections))return false;

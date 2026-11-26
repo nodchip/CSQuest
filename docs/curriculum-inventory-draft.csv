@@ -601,8 +601,8 @@ AL-Foundational:トピック:KA Core:14,AL,AL-Foundational,トピック,KA Core,
 AL-Foundational:トピック:KA Core:14a,AL,AL-Foundational,トピック,KA Core,14a,ヒープ整列,検証済み,配列で表した最大ヒープを下から作り、最大値を同じ配列の末尾から順に確定する。構築・取り出しの比較を４規模で調べ、同値が安定しない反例を操作する。[検証記録](archive-heap-work-audit.md),coverage-al-foundational.md,39,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:14b,AL,AL-Foundational,トピック,KA Core,14b,桶・計数・基数整列,検証済み,同値を保つ計数整列と各桁の安定な基数整列、箱内を整えるバケット整列を試す。番号の範囲・桁数・分布が比較や割り当ての回数に与える影響を調べる。[検証記録](archive-distribution-work-audit.md),coverage-al-foundational.md,40,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:15,AL,AL-Foundational,トピック,KA Core,15,追加のグラフアルゴリズム,部分,56・170で順序付けと推移閉包。一般の証明は未評価。,coverage-al-foundational.md,41,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:KA Core:15a,AL,AL-Foundational,トピック,KA Core,15a,推移閉包,部分,170で経由地を増やす固定例。一般の証明は未評価。,coverage-al-foundational.md,42,原典照合結果は監査記録参照
-AL-Foundational:トピック:KA Core:15b,AL,AL-Foundational,トピック,KA Core,15b,トポロジカルソート,部分,56で順序と閉路を操作。一般の証明は未評価。,coverage-al-foundational.md,43,原典照合結果は監査記録参照
+AL-Foundational:トピック:KA Core:15a,AL,AL-Foundational,トピック,KA Core,15a,推移閉包,検証済み,Warshall 法で経由地を増やし、以前の段階の経路を組み合わせる。循環で自分に戻る場合と、孤立した地点を区別する。[検証記録](harbor-dependencies-audit.md),coverage-al-foundational.md,42,原典照合結果は監査記録参照
+AL-Foundational:トピック:KA Core:15b,AL,AL-Foundational,トピック,KA Core,15b,トポロジカルソート,検証済み,Kahn 法で入次数０の作業を選び、複数の正しい順を試す。循環上の作業と、その後で待つ作業を区別する。[検証記録](harbor-dependencies-audit.md),coverage-al-foundational.md,43,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16,AL,AL-Foundational,トピック,KA Core,16,照合,部分,154・169・714・914で文字列の固定例。一般の実装と分析は未評価。,coverage-al-foundational.md,44,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:KA Core:16a,AL,AL-Foundational,トピック,KA Core,16a,効率的な文字列照合,部分,714で KMP の重なり表、914で Boyer–Moore 系 Horspool 法の右端からの比較と送り幅を操作。完全な Boyer–Moore 法、一般の実装や計算量の証明は未評価。,coverage-al-foundational.md,45,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16b,AL,AL-Foundational,トピック,KA Core,16b,最長共通部分列,部分,169で表と復元。一般の解析は未評価。,coverage-al-foundational.md,46,原典照合結果は監査記録参照
