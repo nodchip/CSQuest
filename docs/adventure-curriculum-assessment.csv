@@ -889,3 +889,7 @@ DM-Querying:トピック:KA Core:3b,valley-schema-cards,検証済み,追加・�
 DM-Querying:学習成果:KA Core:4,valley-schema-cards,検証済み,代替評価。固定要件に合う５つの定義を組み、更新・削除で動くトリガと記録する値の組を選ぶ。SQL の自由な定義は評価外。,docs/valley-schema-cards-audit.md,tests/valley-schema-cards.test.js,実装時の教材照合
 DM-Querying:学習成果:KA Core:5,valley-schema-cards,検証済み,代替評価。対象行と値を指定した UPDATE を選び、全行更新と文全体の取り消しを比べる。任意の式の記述は評価外。,docs/valley-schema-cards-audit.md,tests/valley-schema-cards.test.js,実装時の教材照合
 DM-Relational:学習成果:CS Core:3,valley-schema-cards,検証済み,代替評価。主キー、一意性、参照、必須、値域の役割を選び、どの制約を欠くと不正な行が入るかを試す。自由な列挙は評価外。,docs/valley-schema-cards-audit.md,tests/valley-schema-cards.test.js,実装時の教材照合
+DM-Querying:トピック:CS Core:1b,valley-program-query,検証済み,Python のライブラリで文と値を別々に渡し、１・２・０行を処理する。通常時と読取失敗時の解放も扱う。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
+DM-Querying:トピック:Non-core:6,valley-program-query,検証済み,Python のライブラリ呼出しと C の埋め込み SQL を、２つの値を渡す同じ検索で比較する。固定の文のみ。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
+DM-Querying:学習成果:CS Core:2,valley-program-query,検証済み,代替評価。外側の別名を使う EXISTS、独立した EXISTS、内側に外側の別名がない IN を文と結果で区別する。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
+DM-Querying:学習成果:CS Core:3,valley-program-query,検証済み,代替評価。終端まで１行ずつ読み数量を足す処理を選び、０・１・２行と早期終了を比べる。プログラムの自由記述は評価外。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合

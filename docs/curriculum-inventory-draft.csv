@@ -1062,18 +1062,18 @@ DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索
 DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,検証済み,依頼 `valley-query-cards` で札から文を組み、結果を表示して条件を変えられる。ゲームは固定模型で、画面に出る文を SQLite で照合した。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
-DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,部分,依頼463で固定結果をカーソルで読み、終端と解放を操作。SQL の送信や実接続、プログラムの作成は対象外。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
+DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,検証済み,`valley-program-query` で文と値を区別して渡し、返った行を反復してからカーソルを閉じる。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,検証済み,`valley-query-cards` で選択・射影・直積・結合・別名・和・共通部分・差・除算を SQL と比較する。式の自由構成と同値変形の証明は評価外。,coverage-dm-querying.md,11,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:3a,DM,DM-Querying,トピック,KA Core,3a,制約を含む SQL データ定義,検証済み,`valley-schema-cards` で列の定義と制約を選び、追加に通る行と拒否する行を比較する。,coverage-dm-querying.md,12,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:3b,DM,DM-Querying,トピック,KA Core,3b,SQL の更新操作,検証済み,`valley-schema-cards` で追加、対象を指定した更新、削除を試す。更新での制約違反も検査する。,coverage-dm-querying.md,13,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:4,DM,DM-Querying,トピック,Non-core,4,関係論理,部分,1295で条件を満たす配達が少なくとも１件存在する村を操作。一般の論理式、安全性、全称や自由な問い合わせは未評価。,coverage-dm-querying.md,14,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:5,DM,DM-Querying,トピック,Non-core,5,QBE と第４世代環境,部分,1295で村・束数・返す項目を札で選ぶ代替体験。実際の QBE と第４世代環境の機能は未評価。,coverage-dm-querying.md,15,原典照合結果は監査記録参照
-DM-Querying:トピック:Non-core:6,DM,DM-Querying,トピック,Non-core,6,一般言語からの非手続き問い合わせの呼出し,部分,依頼463で固定結果を反復する模型。呼出し方法の比較と実言語での実行は未評価。,coverage-dm-querying.md,16,原典照合結果は監査記録参照
+DM-Querying:トピック:Non-core:6,DM,DM-Querying,トピック,Non-core,6,一般言語からの非手続き問い合わせの呼出し,検証済み,`valley-program-query` で Python のライブラリと C の埋め込み SQL を、同じ台帳と条件で比べる。,coverage-dm-querying.md,16,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:7,DM,DM-Querying,トピック,Non-core,7,XPath・SPARQL などの問い合わせ言語,部分,1055で SPARQL の基本グラフパターンを参考に固定三つ組の結合を操作。SPARQL・XPath の記述や実際の実行は未評価。,coverage-dm-querying.md,17,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:8,DM,DM-Querying,トピック,Non-core,8,ストアドプロシージャ,部分,依頼1293で保存された手続きに２種類の数量を渡し、呼出し権限と在庫条件を比較。実 DB の定義・権限設定や同時実行は未評価。,coverage-dm-querying.md,18,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:1,DM,DM-Querying,学習成果,CS Core,1,選択・射影・結合・和・共通・差・除算を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で選択・射影・結合の句を並べ、和・共通・差・除算で適する句を選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,24,原典照合結果は監査記録参照
-DM-Querying:学習成果:CS Core:2,DM,DM-Querying,学習成果,CS Core,2,入れ子の問い合わせの相関を判別,部分,依頼462で村を参照する／参照しない存在判定と空の台帳を比較。任意の SQL の分析は未評価。,coverage-dm-querying.md,25,原典照合結果は監査記録参照
-DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プログラムで取得結果を反復,部分,依頼463で２行・０行のカーソルを進め、合計し閉じる。実言語・接続・例外処理は対象外。,coverage-dm-querying.md,26,原典照合結果は監査記録参照
+DM-Querying:学習成果:CS Core:2,DM,DM-Querying,学習成果,CS Core,2,入れ子の問い合わせの相関を判別,ゲーム内の代替評価を検証済み,`valley-program-query` で、内側の SELECT が外側の別名を参照するかを文から判断する。結果が等しく相関の有無が異なる固定例を含む。,coverage-dm-querying.md,25,原典照合結果は監査記録参照
+DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プログラムで取得結果を反復,ゲーム内の代替評価を検証済み,`valley-program-query` で終端まで１行ずつ処理する方法を選び、０・１・２行で集計を試す。反復処理の自由記述は評価外。,coverage-dm-querying.md,26,原典照合結果は監査記録参照
 DM-Querying:学習成果:KA Core:4,DM,DM-Querying,学習成果,KA Core,4,制約と削除・更新トリガを含むスキーマを SQL で定義,ゲーム内の代替評価を検証済み,`valley-schema-cards` で制約を組み立て、発火条件と変更前後の記録に合うトリガを選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,27,原典照合結果は監査記録参照
 DM-Querying:学習成果:KA Core:5,DM,DM-Querying,学習成果,KA Core,5,組を更新する SQL を作る,ゲーム内の代替評価を検証済み,`valley-schema-cards` で WHERE と更新値の組を選び、制約違反で元の行が保持される場合を試す。任意の式の記述は評価外。,coverage-dm-querying.md,28,原典照合結果は監査記録参照
 DM-Relational:トピック:CS Core:1,DM,DM-Relational,トピック,CS Core,1,実体・参照整合性、候補キーとスーパーキー,部分,依頼464・466・471で参照と候補キー、472で４種類の制約を固定例で操作。一般の制約設計は未評価。,coverage-dm-relational.md,9,原典照合結果は監査記録参照

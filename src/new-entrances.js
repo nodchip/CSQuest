@@ -1,3 +1,4 @@
+import {embeddedCards,hostBindCards,hostCorrelationCards,hostFlowCards,hostLoopCards} from './valley-program-query.js';
 import {conditionCards,deleteTriggerCards,quantityTriggerCards,schemaCards,stockInsertCards,stockUpdateCards} from './valley-schema-cards.js';
 import {queryDivisionCards,queryJoinCards,queryProjectionCards,querySetCards} from './valley-query-cards.js';
 import {databaseBufferCards,databaseComponentCards,databaseIndependenceCards,databaseJournalCards,databaseOrderCards,databasePlanCards} from './valley-database-pipeline.js';
@@ -742,6 +743,18 @@ export const newEntrances={
    {...scenario('元の台帳から、５束ある札 S1 だけを４束減らします。S2 と S3 は４束未満です。どの文なら束数が負にならず、意図した変更が残りますか？',conditionCards,[0],'１行でも束数が負になると UPDATE 文全体が取り消されます。対象は５束ある札だけです。'),operationTrial:'sql-stock-condition'},
    {...scenario('束数が実際に変わった後だけ、変更前後の束数を別の表に控えます。薬草名だけを直したときや、同じ束数を入れ直したときは控えを取りません。トリガの条件と記録する値の組を選びましょう。',quantityTriggerCards,[1],'UPDATE OF quantity で束数を指定した変更を拾い、WHEN で変更前 OLD と変更後 NEW の束数を比べます。'),operationTrial:'sql-stock-update-trigger'},
    {...scenario('札 S2 を台帳から取り下げます。削除が終わった後、消えた行の札番号と束数を保管箱に移すトリガを選びましょう。',deleteTriggerCards,[0],'削除の直後は AFTER DELETE です。取り下げた行の値は OLD にあります。'),operationTrial:'sql-stock-delete-trigger'},
+  ]},
+ 'valley-program-query':{region:'valley',title:'配達係の道具から台帳を調べる',goal:'値を渡して問い合わせを行い、返った行を１件ずつ集計する',person:'yuno',
+  endingAlt:'ユノが数え終えた配達の札を旅人に手渡す',
+  intro:'薬草の集計を、配達係が毎朝使う道具でもできるようにしたいの。村と最低の束数はその日ごとに変わるから、同じ問い合わせに値を渡せるようにしよう。',
+  lesson:'一般のプログラムから SQL を呼び出せます。文と値を分けて渡し、返った各行を終端まで処理してからカーソルを閉じます。内側の問い合わせに外側の行の参照があれば、相関する問い合わせです。',
+  scenarios:[
+   {...scenario('台帳を調べる文は WHERE town_id = ? AND quantity >= ? を使います。村番号 town と最低束数 minimum を、文の２つの空欄にどう渡しますか？',hostBindCards,[1],'位置で値を渡す場合、空欄の順と値の順を合わせます。'),operationTrial:'sql-host-bind'},
+   {...scenario('問い合わせから、A 村の２束以上なら５束と２束の２行が返ります。対象が０行の日にも使えるよう、束数の合計をどう求めますか？',hostLoopCards,[1],'最初の行だけで終わらず、返る行がなくなるまで各行の束数を足します。'),operationTrial:'sql-host-loop'},
+   {...sequence('プログラムから SQL を送り、返る行を集計します。エラーが起きてもカーソルを閉じるよう、４つの操作を順に並べましょう。',hostFlowCards,[0,1,2,3],'集計には、カーソルの作成と問い合わせの実行が先に必要です。finally は途中で失敗しても実行されます。'),operationTrial:'sql-host-flow'},
+   {...scenario('別の配達係は、C のプログラムに SQL を埋め込む道具を使います。C で決めた town と minimum の両方を PostgreSQL の埋め込み SQL に渡せる宣言はどれですか？',embeddedCards,[1],'変数名の前に : を付けます。引用符で囲うと、変数の値に置き換わりません。'),operationTrial:'sql-host-embedded'},
+   {...scenario('４束以上の薬草がある村を調べます。内側の SELECT が外側の現在の村を参照する文を選びましょう。',hostCorrelationCards,[1],'内側の WHERE の中で、外側の村の別名 t を使う文を探しましょう。'),operationTrial:'sql-host-correlated'},
+   {...scenario('今度は、内側の SELECT に外側の村を渡さず、４束以上の薬草がある村だけを返します。先に該当する村番号の集まりを求め、各村がそこに入るかを調べる文を選びましょう。',hostCorrelationCards,[2],'IN の左の t.id は外側の式です。かっこの内側で使っている表の別名を確認しましょう。'),operationTrial:'sql-host-uncorrelated'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

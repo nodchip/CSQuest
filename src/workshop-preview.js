@@ -1,3 +1,4 @@
+import {runEmbeddedQuery,runHostBind,runHostCorrelation,runHostFlow,runHostLoop} from './valley-program-query.js';
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
 import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
@@ -4870,6 +4871,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'sql-host-bind':{button:'valley-program-query-trial',label:'同じ文に３通りの値を渡す',success:'村番号と束数をそれぞれ渡せました',run:runHostBind},
+ 'sql-host-loop':{button:'valley-program-query-trial',label:'行を読み取って数を確かめる',success:'返った行の束数を合計できました',run:runHostLoop},
+ 'sql-host-flow':{button:'valley-program-query-trial',label:'通常とエラー時の順番を試す',success:'処理を終えたカーソルを閉じられました',run:runHostFlow},
+ 'sql-host-embedded':{button:'valley-program-query-trial',label:'C の変数で３通りの条件を試す',success:'埋め込み SQL に二つの値を渡せました',run:runEmbeddedQuery},
+ 'sql-host-correlated':{button:'valley-program-query-trial',label:'村と在庫の関係を確かめる',success:'外側の村を参照する文を見つけました',run:choice=>runHostCorrelation(choice,1)},
+ 'sql-host-uncorrelated':{button:'valley-program-query-trial',label:'村番号の集まりと照合する',success:'内側だけで村番号の集まりを作れました',run:choice=>runHostCorrelation(choice,2)},
  'sql-stock-schema':{button:'valley-schema-cards-trial',label:'８つの札で制約を試す',success:'表の５つの決まりが働きました',run:runSchemaCards},
  'sql-stock-insert':{button:'valley-schema-cards-trial',label:'選んだ札を追加する',success:'新しい在庫の札を保存できました',run:runStockInsert},
  'sql-stock-update':{button:'valley-schema-cards-trial',label:'束数の変更を試す',success:'１枚だけ束数を変更できました',run:runStockUpdate},
