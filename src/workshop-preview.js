@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runMixtureCompare,runMixtureExpectation,runMixtureMaximization,runMixtureModel,runMixtureRepeat} from './observatory-soft-clusters.js';
 import {drawClusterMap,runClusterMapNumber,runClusterMapRounds,runClusterMapScale,runClusterMapSpecies,runClusterMapStarts} from './observatory-cluster-map.js';
 import {drawLearnedLoss,drawLearnedSpace,runLearnedCurve,runLearnedForward,runLearnedSpace,runLearnedTransfer,runLearnedUpdate} from './observatory-learned-features.js';
 import {runBasisAssumptions,runBasisCurve,runBasisProduct,runBasisShapes,runBasisSquare} from './observatory-feature-basis.js';
@@ -4865,6 +4866,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'mixture-model':{button:'observatory-soft-clusters-trial',label:'記録と二つの源の条件を見る',success:'二つの分布を重ねる仕組みを確かめました',run:runMixtureModel},
+ 'mixture-expectation':{button:'observatory-soft-clusters-trial',label:'明るさから二つの見込みを出す',success:'どちらの源かを割合で見積もりました',run:runMixtureExpectation},
+ 'mixture-maximization':{button:'observatory-soft-clusters-trial',label:'平均・分散・混合比を更新する',success:'見込みの割合を使って源の特徴を更新しました',run:runMixtureMaximization},
+ 'mixture-repeat':{button:'observatory-soft-clusters-trial',label:'更新を繰り返して比べる',success:'初め方で変わる結果を比べました',run:runMixtureRepeat},
+ 'mixture-compare':{button:'observatory-soft-clusters-trial',label:'取り置いた明るさを試す',success:'一つの組と二つの見込みを比べました',run:runMixtureCompare},
  'cluster-map-rounds':{button:'observatory-cluster-map-trial',label:'近い組に入れて中心を動かす',success:'近さと平均で組を作りました',run:runClusterMapRounds},
  'cluster-map-starts':{button:'observatory-cluster-map-trial',label:'最初の中心を変えて比べる',success:'出発点によって変わる組を比べました',run:runClusterMapStarts,draw:drawClusterMap},
  'cluster-map-scale':{button:'observatory-cluster-map-trial',label:'縦の目盛を変える',success:'目盛によって近さが変わりました',run:runClusterMapScale},

@@ -1,3 +1,4 @@
+import {mixtureCompareCards,mixtureExpectationCards,mixtureMaximizationCards,mixtureModelCards,mixtureRepeatCards} from './observatory-soft-clusters.js';
 import {clusterMapNumberCards,clusterMapRoundCards,clusterMapScaleCards,clusterMapSpeciesCards,clusterMapStartsCards} from './observatory-cluster-map.js';
 import {learnedCurveCards,learnedForwardCards,learnedSpaceCards,learnedTransferCards,learnedUpdateCards} from './observatory-learned-features.js';
 import {basisAssumptionCards,basisCurveCards,basisProductCards,basisShapeCards,basisSquareCards} from './observatory-feature-basis.js';
@@ -930,6 +931,17 @@ export const newEntrances={
    {...scenario('四つの水晶はそのままに、縦の目盛だけ10倍の細かさに替えました。距離と目盛について正しい説明を２つ選びましょう。',clusterMapScaleCards,[0,3],'どちらの軸の値が、距離を測るときに強く効くかを考えましょう。'),operationTrial:'cluster-map-scale'},
    {...scenario('アヤメの花弁の長さと幅を使い、２組・３組・４組で計算します。結果から組の数を考えるとき、正しい説明を３つ選びましょう。',clusterMapNumberCards,[0,2,3],'中心から近くても、隣の組にも近い点が多いと、分かれ目が曖昧です。'),operationTrial:'cluster-map-number'},
    {...scenario('種名を隠して２組を作り、取り置いた花の名前をあとで開きます。組と種名の関係について、正しい説明を３つ選びましょう。',clusterMapSpeciesCards,[1,2,3],'組には最初から種名が付いていません。あとで名前と照らし合わせてみましょう。'),operationTrial:'cluster-map-species'},
+  ]},
+ 'observatory-soft-clusters':{region:'observatory',title:'霧の光を二つの源から読み解く',goal:'明るさからそれぞれの源の見込みを計算し、推測を見直す',person:'sena',
+  endingAlt:'セナと旅人が二色の試料の瓶を見比べ、遠くの森には二か所から霧が広がる',
+  intro:'朝の森で、光の強さだけを記録したの。たぶん発光源が二つあって、一方の光は強さがそろい、もう一方はいろいろな強さで届くみたい。どこから来たか分からない記録から、二つの特徴を推測してみよう。',
+  lesson:'ガウス混合モデルは、広がりの違う正規分布を混合比で重み付けして扱います。EM 法の E ステップでは観測ごとに各源の見込みを出し、M ステップではその見込みを重みとして平均・分散・混合比を更新します。最初の条件や分布の仮定で結果が変わります。',
+  scenarios:[
+   {...scenario('明るさの記録に発光源の名前はありません。二つの源を、それぞれ正規分布として考えます。ガウス混合モデルについて正しい説明を３つ選びましょう。',mixtureModelCards,[0,1,3],'片方の光が広くばらつくと、もう片方に近い明るさが出ることもあります。'),operationTrial:'mixture-model'},
+   {...scenario('明るさ3.6を観測しました。源１と源２のどちらから来たか、それぞれの見込みを計算します。E ステップの手順について正しい説明を３つ選びましょう。',mixtureExpectationCards,[0,2,3],'各源からその明るさが出やすいかと、その源から光が来やすいかの両方を使います。'),operationTrial:'mixture-expectation'},
+   {...scenario('すべての記録について、どの源に属しそうか計算しました。次は M ステップで、源の特徴を見直します。正しい更新を３つ選びましょう。',mixtureMaximizationCards,[0,2,3],'所属の見込みが大きい記録ほど、その源の新しい平均や分散に強く効きます。'),operationTrial:'mixture-maximization'},
+   {...scenario('源の条件を変えて E と M を繰り返します。最初の条件を二通り試し、記録をどれくらい説明できるかを対数尤度で比べます。正しい説明を３つ選びましょう。',mixtureRepeatCards,[0,2,3],'同じ条件から始めた二つの源には、最初は同じ割合が割り当てられます。'),operationTrial:'mixture-repeat'},
+   {...scenario('取り置いた新しい明るさを、k-means と混合モデルで調べます。結果をどう読むか、正しい説明を３つ選びましょう。',mixtureCompareCards,[0,2,3],'同じ記録でも、近い中心を一つ選ぶ方法と、発光源の見込みを求める方法では結果が違うことがあります。'),operationTrial:'mixture-compare'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

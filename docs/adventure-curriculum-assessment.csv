@@ -870,3 +870,5 @@ AI-ML:学習成果:未記載:8,observatory-learned-features,検証済み,代替�
 AI-ML:学習成果:未記載:11,observatory-learned-features,検証済み,代替評価。ゲーム内で学習曲線と活性値の散布図を作り、軸と変化を読む。TensorBoard の設定や操作は評価外。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
 AI-ML:トピック:CS Core:1c.i,observatory-cluster-map,検証済み,種名を使わずに測定値で組を作り、目的に合う個数と後から照合した種名の違いを確かめる。２次元の教材で、高次元の実装や一般の収束証明は評価外。,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:24a,observatory-cluster-map,検証済み,２次元で割り当てと中心の平均への更新を行い、局所解、初期値、尺度、組の数、シルエットを比較する。２次元の教材で、高次元の実装や一般の収束証明は評価外。,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:24b,observatory-soft-clusters,検証済み,分散・混合比の異なる二つの正規分布を重ね、取り置いた観測で所属確率と固定の組を比較する。合成の１次元・２成分で、任意のデータや一般の証明は評価外。,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:24c,observatory-soft-clusters,検証済み,E と M で所属の見込み、平均、分散、混合比を反復計算し、対数尤度・初期値の違いを比べる。合成の１次元・２成分で、任意のデータや一般の証明は評価外。,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,実装時の教材照合
