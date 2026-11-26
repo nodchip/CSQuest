@@ -1,6 +1,7 @@
 import {linkArrival,linkChoices} from './link-choice.js';
 import {transportRecovery} from './transport-needs.js';
 import {deviceTransmission} from './network-devices.js';
+import {frameStreamTrace,frameIssueTrace} from './message-frame.js';
 
 // Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
@@ -15,6 +16,8 @@ const internetStops=['書庫の配信元','相互接続点（IXP）','村の接�
 const devicePorts=['Ｂの口だけ','ルーターの口だけ','Ｂとルーターの両方の口'];
 const localPortAnswer=kind=>[deviceTransmission(kind,'B').ports-1];
 const forwardedTtl=deviceTransmission('remote','G').ttl;
+const partialSocketRequest=frameStreamTrace('split')[1].buffer.join('・');
+const closedSocketRequest=frameIssueTrace('body').at(-1).buffer.join('・');
 export const newEntrances={
  'workshop-steps':{region:'workshop',title:'ノノへのお願いを並べる',goal:'お願いを順番にたどって目的地を確かめる',person:'lira',
   endingAlt:'矢印の札を並べたリラの横で、ノノが目印の灯りまでたどり着く',
@@ -156,6 +159,32 @@ export const newEntrances={
    scenario('同じ仕組みの中で組み合わせられるものをすべて選んでください。',
     ['閲覧端末がクラウド上のサーバーに記録を頼む','P2P と呼ぶには、利用者が全員同じサーバーから地図を受け取る必要がある','書庫が仲間の一覧を提供し、実際の地図は端末同士で渡す'],
     [0,2],'クライアント・サーバーは要求と応答の役割、クラウドは計算資源の使い方を表します。P2P で地図を共有しながら、仲間を探す一覧を別のサービスに置くこともできます。')]},
+ 'tower-socket-exchange':{region:'sky',title:'塔の窓口と伝令をつなぐ',goal:'TCP と UDP で要求を送り、返事を受け取る手順を組み立てる',person:'alto',
+  endingAlt:'中継塔でアルトが返事の札を手にし、伝令の前の台に依頼と返事が並ぶ',
+  intro:'伝令の端末と塔の受付をつなごう。ソケットは、アプリが通信に使う窓口だよ。TCP で地図を頼む手順と、UDP で短い合図に返事する手順を、操作の札から組み立てよう。',
+  lesson:'TCP の受付は接続を待ち、accept が返す別のソケットで送受信します。TCP は順番のあるバイト列を渡すので、アプリで長さを読み、要求の区切りを決めます。UDP の例では recvfrom で１個のデータグラムと送信元を受け取り、sendto でその送信元へ返事を送ります。UDP は到着や順序を保証しません。',
+  scenarios:[
+   sequence('地図の受付は TCP のポート5000を使います。伝令は受付が待ち受けてから接続します。受付が接続を受け入れるまでの操作を順に選んでください。',
+    ['listen で接続を待ち受ける','socket で TCP のソケットを作る','sendto で先に伝令へ送る','bind で自分のアドレスと5000番ポートを割り当てる','accept で接続済みのソケットを受け取る'],
+    [1,3,0,4],'受付側は TCP のソケットを作り、自分の宛先を指定して待ち受けます。伝令が接続すると accept が通信用のソケットを返します。'),
+   sequence('受付は待ち受けています。伝令は TCP で、長さを付けた地図の要求を１通送ってから返事を読み始めます。伝令の操作を順に選んでください。',
+    ['connect で受付の IP とポート5000に接続する','recv で返事を読み始める','socket で TCP のソケットを作る','sendall で要求の全バイトを送る','accept で受付からの接続を待つ'],
+    [2,0,3,1],'伝令は受付へ接続してから要求を送り、返事を読み始めます。受付は accept が返したソケットを使います。'),
+   scenario(`受付のアプリは、先頭２バイトを「形式・本文の長さ」として読みます。接続を受け入れた後、最初の２回の recv で ${partialSocketRequest} がそろいました。本文は２バイトですが、いま届いた本文は１バイトです。どうしますか？`,
+    ['受け取った１バイトだけを地図の要求として処理する','受け取った分を残し、接続済みのソケットから残りを読む','待ち受け用のソケットで本文の続きを読む'],
+    [1],'TCP の recv の区切りと、アプリの要求の区切りは別です。長さを見て、本文が全部そろうまで接続済みのソケットで読みます。'),
+   scenario(`別の TCP 接続では ${closedSocketRequest} が届きました。先頭２バイトが「形式・本文の長さ」で、本文の長さは４です。その後、正の長さを指定した recv が空のバイト列を返し、受信が終わりました。どうしますか？`,
+    ['残りは０で埋めて要求を成功とみなす','次の接続の先頭を本文の続きに使う','今回は途中で終わった要求として処理を打ち切る'],
+    [2],'この TCP 接続から届くデータは終わりました。宣言された長さの本文がそろっていないので、要求は完成していません。'),
+   sequence('地図の要求が最後までそろった TCP 接続に戻ります。この例では１接続につき１回だけ応答し、次の伝令も受け付けます。受付の操作を順に選んでください。',
+    ['待ち受け用のソケットに地図を送る','accept が返したソケットで、長さを付けた地図を sendall で送る','使い終わった接続済みのソケットを close で閉じる','待ち受け用のソケットで次の伝令を受け入れる'],
+    [1,2,3],'返事にはすでに接続しているソケットを使います。その接続を閉じても、別にある待ち受け用のソケットで次の伝令を受け入れられます。'),
+   sequence('今度は UDP で短い合図を受け取ります。受付はポート5001で１通を受け、届いた合図の送信元に返事を送りたい。受信の入れ物には合図が全部入ります。受付の操作を順に選んでください。',
+    ['recvfrom で合図と送信元のアドレスを受け取る','accept で合図ごとに新しいソケットを受け取る','sendto で受け取った送信元へ返事を送る','socket で UDP のソケットを作る','bind で自分のアドレスと5001番ポートを割り当てる'],
+    [3,4,0,2],'この UDP の例は接続を待ち受けません。recvfrom でデータと送信元を受け取り、その送信元を sendto に渡します。'),
+   scenario('UDP で返事を送る sendto は成功しましたが、伝令には返事が見えていません。受付に分かることはどれですか？',
+    ['送信操作は成功した。相手に届いたかは別の確認が必要','伝令が返事を受け取ったことまで分かる','UDP が自動で返事を再送して順番をそろえる'],
+    [0],'UDP の送信の成功は、相手への到着の確認ではありません。到着を確認したいアプリは返事や待ち時間を使う約束を設けられます。')]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){

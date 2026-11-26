@@ -79,3 +79,17 @@ test('the water level network uses distinct roles and places for each requiremen
  assert.equal(checkNewEntrance(id,5,[0]),false);
  assert.equal(validNewEntranceDrafts({[id]:decisions.slice(0,4)},{[id]:[2,1]}),true);
 });
+
+test('a socket exchange distinguishes listening, connected TCP and UDP endpoint choices',()=>{
+ const id='tower-socket-exchange';
+ const plans=[[1,3,0,4],[2,0,3,1],[1],[2],[1,2,3],[3,4,0,2],[0]];
+ const wrong=[[1,0,3,4],[2,3,0,1],[2],[1],[0,2,3],[3,4,1,2],[1]];
+ assert.equal(newEntrances[id].scenarios.length,plans.length);
+ for(const [index,plan] of plans.entries()){
+  assert.equal(checkNewEntrance(id,index,plan),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.match(newEntrances[id].scenarios[2].prompt,/0・2・1/);
+ assert.match(newEntrances[id].scenarios[3].prompt,/0・4・1・2/);
+ assert.equal(validNewEntranceDrafts({[id]:plans.slice(0,5)},{[id]:[3,4]}),true);
+});
