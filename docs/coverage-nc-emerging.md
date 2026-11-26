@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | KA Core | ミドルボックス | 検証済み | 負荷分散、共有キャッシュ、NAT、フィルタ、学習モデルの警告と運用目標を扱う。[確認記録](endgame-programmable-relay-audit.md) |
 | 2 | KA Core | ネットワーク仮想化、SDN、データセンターネットワーク | 検証済み | 制御と転送を区別し、規則の配布順と、共通の物理網で仮想ネットワークを分離する条件を選ぶ。[確認記録](endgame-programmable-relay-audit.md) |
-| 3 | KA Core | 量子ネットワーク | 部分 | 678 の量子テレポーテーション、1220 の三地点のもつれ交換と古典通信の固定例。損失、安全性、一般のネットワークや実機は未評価。 |
+| 3 | KA Core | 量子ネットワーク | 検証済み | もつれ交換、損失と保持、古典通信を伴うテレポーテーション、量子鍵配送の前提を扱う。[確認記録](endgame-quantum-link-audit.md) |
 | 4 | KA Core | 衛星、ミリ波、可視光 | 部分 | 1161で衛星高度の伝搬下限とミリ波・可視光の遮蔽・反射の固定模型を比較。実機・一般の通信設計は未評価。 |
 
 ## 例示学習成果
@@ -17,6 +17,6 @@
 |---|---|---|---|---|
 | 1 | KA Core | ミドルボックスの進歩の価値を説明 | 検証済み | 自由な説明に代えて、処理量、遅延、判定に使えるデータを比べ、運用での判断を選ぶ。[確認記録](endgame-programmable-relay-audit.md) |
 | 2 | KA Core | SDN の重要性を説明 | 検証済み | 自由な説明に代えて、既存規則が使える条件と、制御側から規則を調整・検証する順を選ぶ。[確認記録](endgame-programmable-relay-audit.md) |
-| 3 | KA Core | 量子ネットワークの付加価値を説明 | 部分 | 678 は量子状態の転送と古典通信の固定例。ネットワークの付加価値全般と自由な説明は未評価。 |
+| 3 | KA Core | 量子ネットワークの付加価値を説明 | 検証済み | 自由な説明に代えて、離れた地点でのもつれ利用、量子状態転送、鍵配送に必要な手順と制約を選ぶ。[確認記録](endgame-quantum-link-audit.md) |
 
 依頼1161は [NASA の軌道解説](https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/)、[NIST の遮蔽測定](https://www.nist.gov/ctl/wireless-networks-division/millimeter-wave-channel-sounding-and-modeling)、[IEEE 802.11 の光通信資料](https://mentor.ieee.org/802.11/dcn/17/11-17-1048-02-00lc-lc-for-802-11-pdf.pdf)を参考にした比較用模型。衛星は高度の２倍を伝搬距離の下限とし、ミリ波・光の経路強度は架空の仮定。反射や遮蔽の普遍的な効果、実機の速度や接続は評価しない。`tests/emerging-links.test.js` は８条件の計算・復元・達成を検査する。

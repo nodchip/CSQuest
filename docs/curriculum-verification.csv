@@ -89,3 +89,5 @@ NC-Emerging:topic:ka-core:1,tower-programmable-relay,docs/endgame-programmable-r
 NC-Emerging:topic:ka-core:2,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
 NC-Emerging:outcome:ka-core:1,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
 NC-Emerging:outcome:ka-core:2,tower-programmable-relay,docs/endgame-programmable-relay-audit.md,tests/new-entrances.test.js,docs/endgame-programmable-relay-audit.md
+NC-Emerging:topic:ka-core:3,tower-quantum-link,docs/endgame-quantum-link-audit.md,tests/new-entrances.test.js,docs/endgame-quantum-link-audit.md
+NC-Emerging:outcome:ka-core:3,tower-quantum-link,docs/endgame-quantum-link-audit.md,tests/new-entrances.test.js,docs/endgame-quantum-link-audit.md

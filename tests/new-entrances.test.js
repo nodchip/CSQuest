@@ -12,6 +12,8 @@ import {cellularStep,createCellularTrial} from '../src/cellular-registration.js'
 import {roamingStep,createRoamingTrial} from '../src/wireless-roaming.js';
 import {createDtnTrial,dtnStep} from '../src/delay-tolerant.js';
 import {createSdnTrial,sdnSend} from '../src/sdn-routes.js';
+import {teleportBranch,teleportCorrect,teleportInputs} from '../src/teleport.js';
+import {swapBranch,swapCorrect,swapCorrelations} from '../src/entanglement-swap.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -237,6 +239,24 @@ test('programmable relays distinguish local forwarding, rule updates and network
  assert.equal(sdnSend('missing',before).outcome,'missing');
  assert.equal(sdnSend('missing',{...before,bRule:true}).outcome,'delivered');
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,6)},{[id]:[2,0]}),true);
+});
+
+test('quantum link choices agree with the teleportation and swapping models',()=>{
+ const id='tower-quantum-link',quest=newEntrances[id];
+ const answers=[[1],[2,1,0],[2],[0],[1,2,0],[1],[0],[0,2]];
+ const wrong=[[0],[1,2,0],[0],[1],[2,1,0],[0],[1],[0,1]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const branch=teleportBranch('plus','10');
+ const corrected=teleportCorrect(branch.before,false,true);
+ assert.ok(corrected.every((value,i)=>Math.abs(value-teleportInputs.plus.vector[i])<1e-9));
+ const swapped=swapCorrect(swapBranch('10').vector,false,true);
+ const {zz,xx}=swapCorrelations(swapped);
+ assert.ok(Math.abs(zz-1)<1e-9&&Math.abs(xx-1)<1e-9);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[1,2]}),true);
 });
 
 test('Ethernet and Wi-Fi choices cover frame validation and medium access',()=>{
