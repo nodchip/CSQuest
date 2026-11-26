@@ -75,6 +75,7 @@ import {runHarborShelfTrial,runHarborRouteTrial,runHarborUndoTrial} from './harb
 import {runHarborStructureTrial} from './harbor-structure-trial.js';
 import {runArchiveTextTrial} from './archive-text-trial.js';
 import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
+import {runBinaryShelfPolicy,runLinearShelfPolicy,runShelfComparisonPolicy} from './archive-search-policy.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4830,6 +4831,9 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'search-linear-policy':{button:'archive-search-policy-trial',label:'３つの棚で試す',success:'順不同の棚で最初の本を探せました',run:runLinearShelfPolicy},
+ 'search-binary-policy':{button:'archive-search-policy-trial',label:'４つの棚で試す',success:'番号順の棚で境目を見つけました',run:runBinaryShelfPolicy},
+ 'search-cost-policy':{button:'archive-search-policy-trial',label:'棚の大きさを変えて試す',success:'本の冊数と比較回数を確かめました',run:runShelfComparisonPolicy},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
  'manifest-shelf':{button:'harbor-manifest-trial',label:'３つの棚で試す',success:'棚の位置と荷札が合いました',run:runHarborShelfTrial},

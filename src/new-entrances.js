@@ -10,6 +10,7 @@ import {valleyApiChoices,valleyFileChoices} from './valley-ledger-io.js';
 import {harborStructureChoices} from './harbor-structure-trial.js';
 import {archiveMatchCards,archiveTextCards} from './archive-text-trial.js';
 import {archiveAlgorithmChoices} from './archive-algorithm-trial.js';
+import {binaryPolicyCards,linearPolicyCards,searchCostCards} from './archive-search-policy.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -388,6 +389,18 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'archive-search-policy':{region:'archive',title:'番号棚で最初の一冊を探す',goal:'番号の並びに合わせて探し方を組み立て、同じ番号なら左端の一冊を見つける',person:'aoi',
+  endingAlt:'アオイが、真鍮の目印でしぼった棚から、同じ番号の青い本のうち左側の一冊を取り出す',
+  intro:'同じ番号の本が何冊かあったら、その中で一番左の本を貸し出したいの。どこに本があるか、棚の並びに合わせて調べましょう。',
+  lesson:'線形探索は並びに関係なく先頭から確認できます。不在なら全冊を比べます。二分探索は番号順の棚で候補を半分以下に絞るので、この探し方では、棚の冊数が倍になると、範囲を絞るための比較は最悪の場合で１回増えます。最初の一致を探すときは、番号が同じでも止まらず、目的以上の最初の位置を探して最後に一致を確かめます。',
+  scenarios:[
+   {...scenario('順不同の棚で最初に一致する本を探します。次に何をするか決めるための、正しい札を３枚選びましょう。',
+    linearPolicyCards,[0,1,2],'順不同の棚では、大きい番号のあとに小さい番号が置いてあるかもしれません。'),operationTrial:'search-linear-policy'},
+   {...scenario('今度は番号の小さい順に並ぶ棚です。目的以上の最初の位置を境目と呼びます。境目より左の番号は目的より小さく、境目から右には目的以上の番号が並びます。中央を調べて境目をしぼり、一致を確認するための札を３枚選びましょう。',
+    binaryPolicyCards,[0,1,2],'中央に同じ番号があっても左側に同じ番号があるかもしれません。境目が棚の端や、目的と異なる番号になることもあります。'),operationTrial:'search-binary-policy'},
+   {...scenario('目的の番号は棚のすべての番号より小さいものとします。番号順に並んだ棚で、棚の大きさと探索にかかる手間をどう数えるか、正しい札を４枚選びましょう。',
+    searchCostCards,[0,1,2,3],'１回の比較で順番探索は１冊、中央からの探索は中央と片側を除けます。整列の手間は別に考えます。'),operationTrial:'search-cost-policy'},
   ]},
  'archive-searches':{region:'archive',title:'二つの棚を調べる',goal:'順番に並んだ棚から探す範囲をしぼる',person:'aoi',
   endingAlt:'アオイが、目印で範囲をしぼった本棚から探していた本を取り出す',
