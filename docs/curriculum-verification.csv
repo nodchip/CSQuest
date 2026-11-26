@@ -142,3 +142,12 @@ SDF-Practices:outcome:cs-core:5,workshop-order-contract,docs/workshop-order-cont
 SDF-Practices:outcome:cs-core:1,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
 SE-Construction:topic:cs-core:1.a,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
 SE-Construction:outcome:cs-core:1,workshop-gate-tests,docs/workshop-gate-tests-audit.md,tests/workshop-gate-tests.test.js,docs/workshop-gate-tests-audit.md
+SDF-Practices:topic:cs-core:3,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SDF-Practices:outcome:cs-core:4,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:cs-core:2.a,workshop-order-contract,docs/archive-style-handoff-audit.md,tests/workshop-contract-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:cs-core:2.b.i,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:cs-core:2.b.ii,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:ka-core:3.a,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:ka-core:3.b,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:topic:ka-core:3.c,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SE-Construction:outcome:cs-core:2,workshop-order-contract;archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
