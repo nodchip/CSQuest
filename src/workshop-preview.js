@@ -67,7 +67,7 @@ import {recordCases,replayRecords} from './endgame-records.js';
 import {flowerCommands,flowerCases,flowerExpected,runFlowers} from './endgame-workshop.js';
 import {swapBoxes,swapCases,runSwap} from './endgame-swap.js';
 import {dnsTrace,nameScenes,replayNames} from './endgame-names.js';
-import {queueScenes,replayQueue} from './endgame-queue.js';
+import {queueComparison,queueComparisonCases,queueScenes,replayQueue} from './endgame-queue.js';
 import {accessCases,replayAccess} from './endgame-security.js';
 import {replayPaths} from './endgame-paths.js';
 import {queryJoinCases,replayQueryJoin} from './endgame-query-join.js';
@@ -1909,12 +1909,84 @@ function pathsLab(){
  app.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>act(b.dataset.path));app.querySelector('#paths-restart')?.addEventListener('click',()=>{state.pathsHistory=[];persist();pathsLab();app.querySelector('section.panel h3').focus();});app.querySelector('#paths-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#paths-back').onclick=()=>show('mist');
 }
 function queueLab(){
- const history=state.queueHistory??[],p=replayQueue(history),tasks=queueScenes[p.scene];
- const summary=rows=>rows.map(([id,time])=>`${id}は${time}分待ち`).join('、');
- app.innerHTML=`<h1>塔の送信口を手伝う</h1>${dialogue('alto','塔の送信口は一つだけなんだ。届いた知らせを順番に送り、待つ時間を確かめたいな。')}<section class="panel"><h2>目標：四つの場面ですべての知らせを送る</h2><p>この塔の模型では、届いた知らせは待ち列の最後尾に並びます。同時に届いた場合は、下の到着予定に書かれた順番です。送信口は一つで、一通の送信に１分かかります。待っている知らせがないときは１分待ってください。</p><p>待ち時間は、到着してから送信を始めるまでの時間です。送信中の１分は含めません。</p><p>進み具合：${p.scene} / ${queueScenes.length}</p>${tasks?`<h3 tabindex="-1">${p.scene+1}つ目の場面：今は ${p.time} 分</h3><p>到着予定：${tasks.map(([id,time])=>`${id} は ${time} 分`).join('、')}。</p><p>待ち列：${p.pending.length?p.pending.join(' → '):'知らせはありません'}。</p><p>送信済み：${p.waits.length?summary(p.waits):'まだありません'}。</p><div class="actions">${tasks.map(([id])=>`<button data-queue-action="send:${id}">${id} を送る</button>`).join('')}<button data-queue-action="wait">１分待つ</button></div>`:`<h3 tabindex="-1">四つの場面で知らせを送りました</h3><p>${p.results.map((rows,i)=>`${i+1}つ目：${summary(rows)}`).join('。')}。</p><p>同じ送信口に知らせが集まると、先に届いたものの送信を待つ時間が生まれます。実際の通信には、この模型で扱わない遅延もあります。</p><button id="queue-restart">もう一度試す</button>`}<p id="queue-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'待ち列を確かめましょう。'}</p>${warning()}<button id="queue-back">空の中継塔へ戻る</button></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="queue-success"><h2 id="queue-success">依頼達成<span class="success-detail">塔の送信口を手伝う</span></h2>${dialogue('alto','順番に送ってくれてありがとう。待つ時間も分かったよ！')}${dialogue('nono','一緒に届くと、後の知らせは少し待つんだね。')}<button id="queue-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const status=app.querySelector('#queue-status'),first=app.querySelector('[data-queue-action]');if(first)first.before(status);
- const act=action=>{const next=[...history,action],value=replayQueue(next);if(!value){status.textContent=p.pending.length?`今は ${p.pending[0]} が待ち列の先頭です。先に送りましょう。`:'今は知らせがありません。１分待って次の到着を確かめましょう。';status.focus();return;}state.queueHistory=next;if(value.done&&!state.completed.includes('tower-queue-lab'))state.completed.push('tower-queue-lab');persist();queueLab();if(value.done)app.querySelector('#success-dialog').showModal();else{const focus=app.querySelector('#queue-status');focus.textContent=`${value.scene+1}つ目の場面。今は${value.time}分。待ち列は${value.pending.length?value.pending.join('、'):'空'}。`;focus.focus();}};
- app.querySelectorAll('[data-queue-action]').forEach(b=>b.onclick=()=>act(b.dataset.queueAction));app.querySelector('#queue-restart')?.addEventListener('click',()=>{state.queueHistory=[];persist();queueLab();app.querySelector('section.panel h3').focus();});app.querySelector('#queue-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#queue-back').onclick=()=>show('sky');
+ const history=state.queueHistory??[];
+ const progress=replayQueue(history);
+ const tasks=queueScenes[progress.scene];
+ const comparison=tasks?null:queueComparisonCases[progress.comparison];
+ const waitSummary=rows=>rows.map(([id,time])=>`${id}は${time}分待ち`).join('、');
+ const village=id=>id==='A'?'Ａ村':'Ｂ村';
+ let activity;
+ let explanation;
+ if(tasks){
+  explanation='<p>届いた知らせは待ち列の最後に並びます。同時に届いた場合は、到着予定に書かれた順番です。送信口は一つで、一通の送信に１分かかります。知らせがないときは１分待ってください。待ち時間は、到着してから送信を始めるまでの時間です。</p>';
+  activity=`<h3 id="queue-heading" tabindex="-1">${progress.scene+1}つ目の場面：今は ${progress.time} 分</h3>
+   <p>到着予定：${tasks.map(([id,time])=>`${id} は ${time} 分`).join('、')}。</p>
+   <p>待ち列：${progress.pending.length?progress.pending.join(' → '):'知らせはありません'}。</p>
+   <p>送信済み：${progress.waits.length?waitSummary(progress.waits):'まだありません'}。</p>
+   <div class="actions">${tasks.map(([id])=>`<button data-queue-action="send:${id}">${id} を送る</button>`).join('')}<button data-queue-action="wait">１分待つ</button></div>`;
+ }else if(comparison){
+  explanation='<p>回線交換では、通信の前に回線を確保します。この実験ではＡ村の専用回線を確保済みです。パケット交換では、両村の伝言を同じ回線で１通ずつ到着順に送ります。どちらの回線も１分に１通を送ります。同時に着いた場合はＡ村を先に並べます。</p>';
+  const {reserved,shared}=queueComparison(comparison.pattern,progress.minutes);
+  const sent=row=>row.sent?`${village(row.sent)}（${row.wait}分待ち）`:'送信なし';
+  const timeline=shared.trace.map((row,i)=>`<li>${i+1}分目。到着 ${row.arrivals.map(village).join('・')}。専用 ${sent(reserved.trace[i])}。共有 ${sent(row)}。</li>`);
+  const totals=result=>`Ａ村 ${result.delivered.A}通、Ｂ村 ${result.delivered.B}通`;
+  activity=`<h3 id="queue-heading" tabindex="-1">比較 ${progress.comparison+1} / ${queueComparisonCases.length}　${comparison.title}</h3>
+   <p>経過 ${progress.minutes} / 4 分</p>
+   <p>専用で送信済み ${totals(reserved)}。空き ${reserved.idle}分、回線を使えなかったＢ村の伝言 ${reserved.blocked}通。</p>
+   <p>共有で送信済み ${totals(shared)}。待ち列に残る伝言 ${shared.queue.length}通。</p>
+   ${timeline.length?`<ol>${timeline.join('')}</ol>`:''}
+   ${shared.finished?`<p>${comparison.prompt}</p><div class="actions">${Object.entries(comparison.options).map(([id,label])=>`<button data-queue-action="switch:${id}">${label}</button>`).join('')}</div>`:
+    '<div class="actions"><button data-queue-action="switch:tick">両方の回線で１分進める</button></div>'}`;
+ }else{
+  explanation='';
+  activity=`<h3 id="queue-heading" tabindex="-1">送信口と２つの回線を確かめました</h3>
+   <p>送信口の待ち時間。${progress.results.map((rows,i)=>`${i+1}つ目：${waitSummary(rows)}`).join('。')}。</p>
+   <ul>${queueComparisonCases.map(item=>`<li>${item.explanation}</li>`).join('')}</ul>
+   <button id="queue-restart">もう一度試す</button>`;
+ }
+ const lesson='回線交換は通信のために前もって容量を確保します。パケット交換はそのとき必要な送信に回線を使えます。同時に送る量が回線の容量を上回ると待ち列が伸び、送信までの待ち時間が増えます。';
+ app.innerHTML=`<h1>塔の送信口を手伝う</h1>${dialogue('alto','送信口の待ち列を調べよう。そのあと、Ａ村専用の回線と、Ｂ村も使える回線を比べてみよう。')}
+  <section class="panel"><h2>目標：知らせを送り、回線の使い方を比べる</h2>
+  ${explanation}${activity}<p id="queue-status" role="status" tabindex="-1"></p>
+  ${warning()}<button id="queue-back">空の中継塔へ戻る</button></section>
+  ${progress.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="queue-success">
+   <h2 id="queue-success">依頼達成<span class="success-detail">塔の送信口を手伝う</span></h2>
+   ${questLearning(lesson)}${dialogue('alto','待ち時間が増えるときと、回線が空くときを確かめられたね。')}
+   <button id="queue-finish" class="primary">結果を見る</button></dialog>`:''}`;
+
+ const status=app.querySelector('#queue-status');
+ const buttons=app.querySelector('[data-queue-action]')?.parentElement;
+ buttons?.before(status);
+ const focusHeading=()=>app.querySelector('#queue-heading').focus();
+ const act=action=>{
+  const next=[...history,action];
+  const result=replayQueue(next);
+  if(!result){
+   status.textContent=comparison?comparison.explanation:
+    progress.pending.length?`今は ${progress.pending[0]} が待ち列の先頭です。先に送りましょう。`:'今は知らせがありません。１分待って次の到着を確かめましょう。';
+   status.focus();return;
+  }
+  state.queueHistory=next;
+  if(result.done&&!state.completed.includes('tower-queue-lab'))state.completed.push('tower-queue-lab');
+  persist();
+  queueLab();
+  if(result.done){
+   focusHeading();app.querySelector('#success-dialog').showModal();
+  }else if(result.scene!==progress.scene||result.comparison!==progress.comparison||result.minutes===4){
+   focusHeading();
+  }else{
+   const feedback=app.querySelector('#queue-status');
+   feedback.textContent=comparison?`${result.minutes}分経過しました。`:
+    `今は${result.time}分。待ち列は${result.pending.length?result.pending.join('、'):'空'}。`;
+   feedback.focus();
+  }
+ };
+ app.querySelectorAll('[data-queue-action]').forEach(button=>button.onclick=()=>act(button.dataset.queueAction));
+ app.querySelector('#queue-restart')?.addEventListener('click',()=>{state.queueHistory=[];persist();queueLab();focusHeading();});
+ const dialog=app.querySelector('#success-dialog');
+ dialog?.addEventListener('close',focusHeading);
+ app.querySelector('#queue-finish')?.addEventListener('click',()=>dialog.close());
+ app.querySelector('#queue-back').onclick=()=>show('sky');
 }
 function nameLab(){
  const history=state.nameHistory??[];
