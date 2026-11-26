@@ -201,3 +201,6 @@ AL-Foundational:topic:cs-core:13.b,mountain-spanning-work,docs/mountain-spanning
 AL-Foundational:topic:ka-core:16.a,archive-pattern-work,docs/archive-pattern-work-audit.md,tests/archive-pattern-work.test.js,docs/archive-pattern-work-audit.md
 AL-Foundational:topic:ka-core:16.b,archive-common-work,docs/archive-common-work-audit.md,tests/archive-common-work.test.js,docs/archive-common-work-audit.md
 AL-Strategies:topic:cs-core:1.e.iv,archive-common-work,docs/archive-common-work-audit.md,tests/archive-common-work.test.js,docs/archive-common-work-audit.md
+AL-Foundational:topic:ka-core:16.c,archive-regex-work,docs/archive-regex-work-audit.md,tests/archive-regex-work.test.js,docs/archive-regex-work-audit.md
+AL-Models:topic:cs-core:2.a.i,archive-regex-work,docs/archive-regex-work-audit.md,tests/archive-regex-work.test.js,docs/archive-regex-work-audit.md
+AL-Models:outcome:cs-core:3,archive-regex-work,docs/archive-regex-work-audit.md,tests/archive-regex-work.test.js,docs/archive-regex-work-audit.md

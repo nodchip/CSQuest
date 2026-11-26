@@ -85,6 +85,7 @@ import {runMountainFloyd,runMountainFloydCycle,runMountainPredecessors,runMounta
 import {runMountainKruskal,runMountainPrim,runMountainTreeCompare,runMountainTreeForest} from './mountain-spanning-work.js';
 import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,runArchiveSuffixShift} from './archive-pattern-work.js';
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
+import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4841,6 +4842,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'regex-build-union':{button:'archive-regex-trial',label:'巻物を選り分ける',success:'選択と繰り返しを組み立てました',run:runRegexUnion},
+ 'regex-build-optional':{button:'archive-regex-trial',label:'別の巻物を選り分ける',success:'省略と一文字以上の条件を作れました',run:runRegexOptional},
+ 'regex-keep-branches':{button:'archive-regex-trial',label:'残った候補をたどる',success:'次に読める印をすべて見つけました',run:runRegexBranch},
+ 'regex-match-scope':{button:'archive-regex-trial',label:'全体と途中を比べる',success:'全体と途中の一致を区別できました',run:runRegexScope},
  'archive-common-candidates':{button:'archive-common-trial',label:'両方の巻物で試す',success:'共通する最も長い並びを見つけました',run:runCommonCandidates},
  'archive-common-cells':{button:'archive-common-trial',label:'表のマスに記録する',success:'小さい問いから長さの表を作れました',run:runCommonCells},
  'archive-common-trace':{button:'archive-common-trial',label:'二つの方向からたどる',success:'同じ長さの別の答えを見つけました',run:runCommonTrace},

@@ -606,7 +606,7 @@ AL-Foundational:トピック:KA Core:15b,AL,AL-Foundational,トピック,KA Core
 AL-Foundational:トピック:KA Core:16,AL,AL-Foundational,トピック,KA Core,16,照合,部分,154・169・714・914で文字列の固定例。一般の実装と分析は未評価。,coverage-al-foundational.md,44,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:KA Core:16a,AL,AL-Foundational,トピック,KA Core,16a,効率的な文字列照合,検証済み,KMP の重なり表と Boyer–Moore の不一致文字・一致した末尾による送りを試す。重複した一致を検出し、入力による比較回数と前処理を区別する。[検証記録](archive-pattern-work-audit.md),coverage-al-foundational.md,45,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16b,AL,AL-Foundational,トピック,KA Core,16b,最長共通部分列,検証済み,印を飛ばして共通する並びを選び、接頭辞ごとの表を作る。表の同値から異なる最長解を復元し、長さだけの場合の記憶量と比べる。[検証記録](archive-common-work-audit.md),coverage-al-foundational.md,46,原典照合結果は監査記録参照
-AL-Foundational:トピック:KA Core:16c,AL,AL-Foundational,トピック,KA Core,16c,正規表現照合,部分,154で限定された表現。一般の照合と計算量は未評価。,coverage-al-foundational.md,47,原典照合結果は監査記録参照
+AL-Foundational:トピック:KA Core:16c,AL,AL-Foundational,トピック,KA Core,16c,正規表現照合,検証済み,選択・繰り返しの規則を作り、文字を読むたびに候補の状態を更新する。巻物全体を読む場合と途中を探す場合を比較する。[検証記録](archive-regex-work-audit.md),coverage-al-foundational.md,47,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:17,AL,AL-Foundational,トピック,Non-core,17,暗号関連アルゴリズム,部分,601で Web Crypto の SHA-256 と HMAC を比較。SHA-256 の内部アルゴリズムは未評価。,coverage-al-foundational.md,48,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:18,AL,AL-Foundational,トピック,Non-core,18,並列アルゴリズム,部分,285の累積和、446の並列整列は固定模型。実並列実行と一般の分析は未評価。,coverage-al-foundational.md,49,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:19,AL,AL-Foundational,トピック,Non-core,19,合意アルゴリズム,部分,607で固定難易度の枝を比較。実際の分散合意は未評価。,coverage-al-foundational.md,50,原典照合結果は監査記録参照・親子重複候補
@@ -637,7 +637,7 @@ AL-Models:トピック:CS Core:1c,AL,AL-Models,トピック,CS Core,1c,線形拘
 AL-Models:トピック:CS Core:1d,AL,AL-Models,トピック,CS Core,1d,チューリング機械,部分,417で帯の読書きと移動を操作。任意の機械は未評価。,coverage-al-models.md,13,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2,AL,AL-Models,トピック,CS Core,2,形式言語・文法と Chomsky 階層,部分,644で４クラスの包含と４例を比較し、647・698でも限定例を操作。一般の証明と機械の構成は未評価。,coverage-al-models.md,14,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:2a,AL,AL-Models,トピック,CS Core,2a,正規言語,部分,31・647で有限状態と限定された正規表現を操作。一般の関係は未評価。,coverage-al-models.md,15,原典照合結果は監査記録参照・親子重複候補
-AL-Models:トピック:CS Core:2a-i,AL,AL-Models,トピック,CS Core,2a-i,正規表現,部分,647で和・連結・星を組む固定例。一般の式は未評価。,coverage-al-models.md,16,原典照合結果は監査記録参照
+AL-Models:トピック:CS Core:2a-i,AL,AL-Models,トピック,CS Core,2a-i,正規表現,検証済み,連結・選択・星を組み立て、空の列、省略、１回以上、文字クラスの意味と照合を確認する。[検証記録](archive-regex-work-audit.md),coverage-al-models.md,16,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2b,AL,AL-Models,トピック,CS Core,2b,文脈自由言語,部分,644で aⁿbⁿ の山札と文法に触れる。一般の文法は未評価。,coverage-al-models.md,17,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2c,AL,AL-Models,トピック,CS Core,2c,文脈依存言語,部分,697で aⁿbⁿcⁿ の限定された入力を帯内で照合、698で n≧1 の同言語の文脈依存文法の導出を操作。一般の文法と等価性は未評価。,coverage-al-models.md,18,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2d,AL,AL-Models,トピック,CS Core,2d,帰納的可算言語,部分,862で認識と判定、863で言語と補集合の認識器を交互に動かす。無限の入力の列挙や自由な証明は未評価。,coverage-al-models.md,19,原典照合結果は監査記録参照
@@ -673,7 +673,7 @@ AL-Models:学習成果:CS Core:1a,AL,AL-Models,学習成果,CS Core,1a,各オー
 AL-Models:学習成果:CS Core:1b,AL,AL-Models,学習成果,CS Core,1b,入力に対する動作と受理を説明,部分,31・80・644で遷移を操作。全機械と自由な説明は未評価。,coverage-al-models.md,54,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:1c,AL,AL-Models,学習成果,CS Core,1c,受理・不受理の入力を例示,部分,80・644で固定入力を比較。全機械は未評価。,coverage-al-models.md,55,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:2,AL,AL-Models,学習成果,CS Core,2,問題に適したオートマトンを構築,部分,31で偶奇を記憶する２状態の遷移を組む。一般の構築は未評価。,coverage-al-models.md,56,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:3,AL,AL-Models,学習成果,CS Core,3,自然言語の条件から正規表現を作成,部分,647で３条件と限定された札を組む。一般の条件は未評価。,coverage-al-models.md,57,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:3,AL,AL-Models,学習成果,CS Core,3,自然言語の条件から正規表現を作成,ゲーム内の代替評価を検証済み,二つの自然言語の条件を札で組み立て、満たす例と外れる例を照合する。任意の記法や式の自由記述は評価外。[検証記録](archive-regex-work-audit.md),coverage-al-models.md,57,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:4,AL,AL-Models,学習成果,CS Core,4,理論と実言語の正規表現の違い,部分,647で理論の操作と JavaScript 後方参照を比較。全処理系は未評価。,coverage-al-models.md,58,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:5,AL,AL-Models,学習成果,CS Core,5,各形式モデルの特徴と例を説明,部分,644で限定された門と文法を比較。階層全体と自由な説明は未評価。,coverage-al-models.md,59,原典照合結果は監査記録参照・親子重複候補
 AL-Models:学習成果:CS Core:5a,AL,AL-Models,学習成果,CS Core,5a,形式モデルの定義・特徴を比較,部分,644で限定された門と文法を比較。階層全体は未評価。,coverage-al-models.md,60,原典照合結果は監査記録参照

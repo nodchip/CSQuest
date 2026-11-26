@@ -20,6 +20,7 @@ import {mountainCycleCards,mountainFloydCards,mountainPositiveRoads,mountainRewa
 import {mountainForestCards,mountainSeparateMap,mountainTreeCards,mountainTreeCompareCards,mountainTreeMap} from './mountain-spanning-work.js';
 import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} from './archive-pattern-work.js';
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
+import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -440,6 +441,20 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-regex-work':{region:'archive',title:'巻物を通す印の規則を作る',goal:'正規表現の札を組み立て、全体と途中の一致を調べる',person:'aoi',
+  endingAlt:'アオイと見習いが、印の規則を並べた札で文庫の棚を開く',
+  intro:'巻物にどんな順で印が付くか、規則を札で作りましょう。括弧の中の | はどちらかを選び、* は直前の印やまとまりが０回以上続くことを表します。',
+  lesson:'正規表現は印の連結・選択・繰り返しを表します。文字を読むたびに進める状態の集合を持てば、途中で一つの選び方に決めずに照合できます。全体を読む場合は最後に、途中も探す場合は読み終わる前にも、出口に着いたか確かめます。',
+  scenarios:[
+   {...sequence('最初は A、最後は E。その間は B または CD のまとまりを０回以上置けます。巻物全体の規則になるよう、３枚を右へ読む順に選びましょう。',
+    regexUnionCards,[0,1,2],'CD は二文字で一まとまりです。間に何も置かない AE も通るようにします。'),operationTrial:'regex-build-union'},
+   {...sequence('今度は最初に A、次に B があってもなくてもよく、その次に C または D が１文字以上、最後に E が続きます。? は０回か１回、角括弧は１文字を選び、+ は１回以上です。札を４枚並べましょう。',
+    regexOptionalCards,[0,1,2,3],'B は高々一つです。C または D を少なくとも一つ入れたいので、* と + を区別しましょう。'),operationTrial:'regex-build-optional'},
+   {...scenario('A(B|BC)*E の照合で、先頭の AB まで読みました。B を一組として終えた可能性と、BC の途中にいる可能性があります。次に読める印を３つ選びましょう。',
+    regexBranchCards,[0,1,2],'一組を終えた場合は、次の組を始めても、最後に進んでも構いません。'),operationTrial:'regex-keep-branches'},
+   {...scenario('XABCEZ の全体を調べる方法と、途中に A(B|BC)*E の形があるか探す方法を比べます。状態の扱いも含め、正しい札を３つ選びましょう。',
+    regexScopeCards,[0,1,2],'途中を探すなら X のあとからも始められます。同じ場所に着いた二つの候補から、その先に進める道は同じです。'),operationTrial:'regex-match-scope'},
   ]},
  'archive-common-work':{region:'archive',title:'二つの巻物から同じ順に印を拾う',goal:'途中の印を飛ばしながら、共通する最も長い並びを見つける',person:'aoi',
   endingAlt:'アオイと見習いが、二つの巻物から拾った共通の印を小さな箱に並べる',
