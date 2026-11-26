@@ -1,5 +1,17 @@
 // A small, deliberately bounded instruction set for counting blue petals.
 export const flowerCommands=['clear','loop','take','blue','again','report'];
+export const flowerInstructionNames={
+ clear:'数の箱を０にする',
+ loop:'札が残る間、繰り返す。残っていなければ繰り返しの終わりの次へ進む',
+ take:'先頭の札を一枚取って、今の札にする',
+ blue:'今の札が青なら数を１増やす',
+ again:'繰り返しの終わり。繰り返しの始まりに戻る',
+ report:'箱の数を知らせて、手順を終える',
+};
+export const flowerTracePrograms={
+ all:['clear','loop','take','blue','again','report'],
+ first:['clear','loop','take','blue','report','again','report'],
+};
 export const flowerCases=[['blue','red','blue'],['red','red'],[],['blue']];
 export const flowerExpected=[2,0,0,1];
 

@@ -10,7 +10,18 @@ async page=>{
     return {place:'choices',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};
    });
    await p.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await p.reload();await p.locator('#continue').click();
-   stage='entry';await p.locator('#flower-lab').click();await p.locator('[data-flower-add="loop"]').click();await p.locator('#flower-start').click();
+   const flowerQuest=p.getByRole('button',{name:/花びらの仕分け機/,exact:false});
+   const open=async()=>{
+    await p.locator('#workshop-open-quests').click();
+    const group=p.getByRole('button',{name:/花びらの仕分け機を作る/});
+    while(!await group.count()){
+     const next=p.getByRole('button',{name:'次の種類 →'});
+     if(!await next.count())throw Error('flower quest group missing');
+     await next.click();
+    }
+    await group.click();
+   };
+   stage='entry';await open();await flowerQuest.click();await p.locator('[data-flower-add="loop"]').click();await p.locator('#flower-start').click();
    if(!(await p.locator('#flower-retry').getAttribute('aria-label')).includes('繰り返しは一組'))throw Error('empty trace error not announced');
    await p.locator('#flower-retry').click();await p.locator('#flower-undo').click();
    await p.locator('[data-flower-add="report"]').click();await p.locator('#flower-start').click();await p.locator('#flower-step').click();
@@ -34,8 +45,8 @@ async page=>{
    }
    if(!emptyConditionSeen)throw Error('empty loop condition not explained');
    if(!await p.locator('#success-dialog').isVisible())throw Error('success not shown');
-   await p.locator('#flower-finish').click();await p.locator('#flower-back').click();
-   if(!(await p.locator('#flower-lab').innerText()).includes('達成済み'))throw Error('completion missing');
+   await p.locator('#flower-finish').click();await p.locator('#flower-back').click();await open();
+   if(!(await flowerQuest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
    results.push({width,ok:errors.length===0,errors});
   }catch(e){results.push({width,ok:false,stage,error:String(e),errors});}finally{await c.close();}
  }

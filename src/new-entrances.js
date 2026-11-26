@@ -4,10 +4,12 @@ import {deviceTransmission} from './network-devices.js';
 import {frameStreamTrace,frameIssueTrace} from './message-frame.js';
 import {framePayload,makeEscapedFrame} from './frame-escaping.js';
 import {emergingOrbits,emergingResult} from './emerging-links.js';
+import {flowerTracePrograms,flowerInstructionNames} from './endgame-workshop.js';
 
 // Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
 const sequence=(prompt,choices,answer,hint)=>({...scenario(prompt,choices,answer,hint),mode:'sequence'});
+const flowerTrace=(program,question)=>({...question,instructions:flowerTracePrograms[program].map(id=>flowerInstructionNames[id])});
 const hexBytes=bytes=>bytes.map(byte=>byte.toString(16).toUpperCase().padStart(2,'0')).join(' ');
 const escapedLinkFrame=makeEscapedFrame([false,true,true,false]);
 const satelliteMinimum=orbit=>Math.round(2*emergingResult('satellite','clear',orbit).ms);
@@ -54,6 +56,28 @@ export const newEntrances={
     'true。油が３本以上ならよい','数値の 3。棚の油の本数が返る','false。油の条件は満たすが、点検が済んでいない'],[2],'比較 oil >= 3 は true です。ここでは && の両側が真偽値で、両方が true のときだけ true です。'),
    scenario('油が届きました。oil が 5 のとき、代入 oil = oil + 3 を１回行い、その後 oil + 1 を計算するとどうなる？',[
     '変数は 9、最後の式の値も 9','変数は 8、最後の式の値は 9','変数は 5、最後の式の値は 6'],[1],'代入では右側を先に計算し、左の変数へ 8 を記録します。最後の足し算は新しい値を読みますが、変数は更新しません。'),
+  ]},
+ 'workshop-flower-trace':{region:'workshop',title:'花札を数える手順をたどる',goal:'次の命令と途中の状態を予測し、最後に何を知らせるか考える',person:'lira',
+  endingAlt:'工房の作業台で、リラが数えた青い花びらのかごをノノに見せる',
+  intro:'花札を数える仕掛けには、よく似た二つの手順があります。箱に記録する数と残りの札に注目しましょう。どちらの手順も１番から始め、特に指示がないときは次の番号へ進みます。',
+  lesson:'札の列は入力、箱の数・今の札・残りの札は実行中の状態です。代入や条件分岐で状態が変わり、繰り返しの判定や停止の命令で次に実行する番号が変わります。出力が同じ入力があっても、別の入力をたどると手順の違いが分かります。',
+  scenarios:[
+   flowerTrace('all',scenario('この仕掛けの入力と出力、１番の命令について当てはまるものをすべて選びましょう。',[
+    '入力は花札の並び','出力は１番で記録した０に決まる','１番は箱に０を代入する','出力は手順が最後に知らせる数'],[0,2,3],'入力は最初に渡すもの、出力は手順から受け取るものです。１番は実行途中で使う箱を初期化します。')),
+   flowerTrace('all',sequence('青の札が１枚です。１番は済みました。最初の繰り返しで、次に実行する４枚の命令札を順に選びましょう。',[
+    '５番：繰り返しの終わり','３番：先頭の札を取る','２番：残りの札を調べる','４番：青なら数を１増やす','６番：数を知らせる'],[2,1,3,0],'２番の時点では青の札が残っています。繰り返しに入り、３番、４番、５番の順に進みます。')),
+   flowerTrace('all',scenario('札は青・赤・青です。２枚目の赤い札を取って４番を実行した直後、箱の数、残りの札、次に実行する番号は？',[
+    '箱は２。残りは青。次は５番','箱は１。残りは青。次は５番','箱は１。残りはなし。次は２番'],[1],'最初の青で箱が１になりました。赤を調べても箱は変わらず、３枚目の青はまだ残っています。')),
+   flowerTrace('all',sequence('札を１枚も渡しません。実行される命令だけを、最初から順に選びましょう。',[
+    '２番：残りの札を調べる','４番：青なら数を１増やす','６番：数を知らせる','１番：箱を０にする','３番：先頭の札を取る'],[3,0,2],'１番で箱を０にしてから、２番で札がないことを確認します。５番の終わりの次は６番です。')),
+   flowerTrace('all',scenario('入力が青・赤・青なら２、赤・青なら１を知らせました。この手順が花札を処理する方法を説明するものは？',[
+    '先頭の札が青かどうかだけを知らせる','赤を除かず、札の総数を知らせる','最後の札まで調べ、青い札の枚数を知らせる'],[2],'札がなくなるまで先頭から１枚ずつ取り、青のときだけ箱に１を足します。')),
+   flowerTrace('first',scenario('別の手順を青・赤・青で動かします。１枚目の青を取って４番まで実行したあと、どうなる？',[
+    '５番で１を知らせ、赤・青が残ったまま止まる','６番に進み、最後の青まで数えてから２を知らせる','５番で０を知らせ、すべての札を捨てる'],[0],'５番の「知らせて、手順を終える」が繰り返しの中にあります。６番には進みません。')),
+   flowerTrace('first',scenario('２つ目の手順で、最初から札がなければ、どの番号で何を知らせる？',[
+    '５番で０','７番で０','７番で１'],[1],'２番で残りが空だと分かるので、繰り返しの中の５番を通らず、６番の次の７番で０を知らせます。')),
+   flowerTrace('first',scenario('２つ目の手順は、赤・青と赤・赤でどちらも０を知らせました。この手順の動きを説明するものは？',[
+    '青い札が１枚でもあれば、最後に１を知らせる','２枚以上の入力では、札を調べる前に０を知らせる','空なら０。札があれば先頭１枚だけを調べ、青なら１、赤なら０を知らせる'],[2],'札があると最初の１枚を調べたあと、繰り返しの途中で終わります。だから２枚目の青は数えません。')),
   ]},
  'archive-searches':{region:'archive',title:'二つの棚を調べる',goal:'順番に並んだ棚から探す範囲をしぼる',person:'aoi',
   endingAlt:'アオイが、目印で範囲をしぼった本棚から探していた本を取り出す',

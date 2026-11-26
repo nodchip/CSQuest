@@ -105,3 +105,7 @@ NC-Fundamentals:outcome:cs-core:2,tower-network-basics,docs/endgame-network-basi
 SDF-Practices:outcome:cs-core:2,workshop-debug-repair,docs/endgame-debug-audit.md,tests/endgame-debug.test.js,docs/endgame-debug-audit.md
 SDF-Fundamentals:topic:cs-core:1,workshop-expressions,docs/workshop-expressions-audit.md,tests/new-entrances.test.js,docs/workshop-expressions-audit.md
 SDF-Fundamentals:outcome:cs-core:14,workshop-expressions,docs/workshop-expressions-audit.md,tests/new-entrances.test.js,docs/workshop-expressions-audit.md
+SDF-Fundamentals:topic:cs-core:2,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
+SDF-Fundamentals:topic:cs-core:3,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
+SDF-Fundamentals:outcome:cs-core:11,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
+SDF-Fundamentals:outcome:cs-core:13,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md

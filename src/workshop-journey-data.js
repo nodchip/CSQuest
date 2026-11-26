@@ -8,7 +8,7 @@ export const journeyQuests={
 };
 
 export const workshopQuestIds=['forest','branch','loop'];
-export const workshopHelpingIds=[...workshopQuestIds,'workshop-steps','workshop-expressions'];
+export const workshopHelpingIds=[...workshopQuestIds,'workshop-steps','workshop-expressions','workshop-flower-trace'];
 export function unlocked(completed){return workshopHelpingIds.filter(id=>completed.includes(id)).length>=2;}
 export function completeQuest(completed,id){return completed.includes(id)?completed:[...completed,id];}
 export function emptyDraft(){return {program:[],executed:false};}
