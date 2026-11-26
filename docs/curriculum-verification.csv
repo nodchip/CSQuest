@@ -291,3 +291,9 @@ AI-ML:topic:non-core:24.a,observatory-cluster-map,docs/observatory-cluster-map-a
 AI-ML:topic:non-core:24.b,observatory-soft-clusters,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,docs/observatory-soft-clusters-audit.md
 AI-ML:topic:non-core:24.c,observatory-soft-clusters,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,docs/observatory-soft-clusters-audit.md
 AI-ML:topic:non-core:24.d,observatory-som-grid,docs/observatory-som-grid-audit.md,tests/observatory-som-grid.test.js,docs/observatory-som-grid-audit.md
+DM-Core:topic:cs-core:2,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:topic:cs-core:3,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:topic:cs-core:4,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:outcome:cs-core:2,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:outcome:cs-core:3,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md
+DM-Core:outcome:cs-core:4,valley-database-pipeline,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,docs/valley-database-pipeline-audit.md

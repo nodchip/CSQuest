@@ -1,3 +1,4 @@
+import {databaseBufferCards,databaseComponentCards,databaseIndependenceCards,databaseJournalCards,databaseOrderCards,databasePlanCards} from './valley-database-pipeline.js';
 import {somGridMoveCards,somGridQualityCards,somGridReadCards,somGridScheduleCards,somGridWinnerCards} from './observatory-som-grid.js';
 import {mixtureCompareCards,mixtureExpectationCards,mixtureMaximizationCards,mixtureModelCards,mixtureRepeatCards} from './observatory-soft-clusters.js';
 import {clusterMapNumberCards,clusterMapRoundCards,clusterMapScaleCards,clusterMapSpeciesCards,clusterMapStartsCards} from './observatory-cluster-map.js';
@@ -704,6 +705,18 @@ export const newEntrances={
   scenarios:[
    scenario('棚の番号は左から10、20、30、40、50。40を探し、中央の30を見た。次に探す範囲は？',['30より左','30より右','すべての棚を最初から'],[1],'40は30より大きく、番号は小さい順に並んでいます。'),
    scenario('棚の番号は左から10、20、30、40、50。20を探し、中央の30を見た。次に探す範囲は？',['30より右','すべての棚を最初から','30より左'],[2],'20は30より小さいので、左側にあります。')]},
+ 'valley-database-pipeline':{region:'valley',title:'薬草の台帳が答えを返すまでを調べる',goal:'問い合わせの順を組み、同じ答えを少ない読み取りで返す',person:'yuno',
+  endingAlt:'ユノが薬草の台帳と索引を調べ終え、見つけた配達札を旅人に渡す',
+  intro:'窓口で、薬草を一度に10束以上届ける札を探してほしいと頼まれたの。奥の台帳では、読み方をいくつか選べるみたい。問い合わせを受け取ってから札を渡すまで、一緒に見てくれる？',
+  lesson:'データベースは、問い合わせの意味を確かめ、読み取り方を選び、必要なページから結果を組み立てます。バッファはページを再利用し、取引管理は関連する変更を一緒に確定します。窓口の表が同じなら、内部の台帳や索引を変えても同じ問い合わせを使えます。',
+  scenarios:[
+   {...scenario('窓口から受け取った問い合わせは、担当が違ういくつかの仕組みを通ります。担当の説明で正しいものを３つ選びましょう。',databaseComponentCards,[0,1,3],'問い合わせの意味を調べる担当、読み方を決める担当、記録を扱う担当がいます。'),operationTrial:'db-components'},
+   {...sequence('薬草を10束以上届ける札を調べます。問い合わせを受け取った後の操作を順に並べましょう。',databaseOrderCards,[1,3,2,4,0],'列の名前を先に確認します。窓口の表を内部の表に読み替えてから、読む計画を選びます。'),operationTrial:'db-order'},
+   {...scenario('同じ結果を、全ページ、種類だけの索引、種類と数量の索引の三つで探します。読み方を比べて、正しい説明を３つ選びましょう。',databasePlanCards,[0,2,3],'索引を調べるにも読み取りが必要です。候補がどのページに散らばるかも見ましょう。'),operationTrial:'db-plan'},
+   {...scenario('窓口の作業場所には、読み込んだページを４枚まで置けます。同じ問い合わせをもう一度受けたとき、正しい説明を３つ選びましょう。',databaseBufferCards,[0,2,3],'前の問い合わせに使ったページがまだ置いてあれば、保存先へ取りに行かずに使えます。'),operationTrial:'db-buffer'},
+   {...scenario('薬草４束の注文を受けました。在庫を減らす操作と、注文の札を記録する操作があります。片方で失敗したときの扱いを含め、正しい説明を３つ選びましょう。',databaseJournalCards,[1,2,3],'在庫と注文が食い違わないよう、両方を一緒に確定できるか考えます。'),operationTrial:'db-journal'},
+   {...scenario('配達札に直接書いていた村名を、村番号と村の表に分けます。窓口では今までと同じ名前の列を使いたいそうです。この変更について正しい説明を３つ選びましょう。',databaseIndependenceCards,[0,1,3],'窓口で見える表を組み立てるビューに、新しい台帳の結び付け方を書けます。'),operationTrial:'db-independence'},
+  ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',
   intro:'荷物の札には行き先と準備の状態が書いてあるの。両方の条件に合う札だけを集めましょう。',

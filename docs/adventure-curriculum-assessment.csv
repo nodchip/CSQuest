@@ -873,3 +873,9 @@ AI-ML:トピック:Non-core:24a,observatory-cluster-map,検証済み,２次元�
 AI-ML:トピック:Non-core:24b,observatory-soft-clusters,検証済み,分散・混合比の異なる二つの正規分布を重ね、取り置いた観測で所属確率と固定の組を比較する。合成の１次元・２成分で、任意のデータや一般の証明は評価外。,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:24c,observatory-soft-clusters,検証済み,E と M で所属の見込み、平均、分散、混合比を反復計算し、対数尤度・初期値の違いを比べる。合成の１次元・２成分で、任意のデータや一般の証明は評価外。,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:24d,observatory-som-grid,検証済み,実測の測定値で２次元格子を学習し、地図上の距離による更新、学習率と更新範囲の縮小、未使用の花での二つの誤差を比べる。固定の格子で、一般の収束と位相保存の証明は評価外。,docs/observatory-som-grid-audit.md,tests/observatory-som-grid.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:2,valley-database-pipeline,検証済み,解析・書き換え・計画・実行、バッファ、保存、取引管理の役割を操作して区別する。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:3,valley-database-pipeline,検証済み,三つの読み方、バッファの再利用と追い出し、取引の確定と取り消しを同じ台帳で比較する。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:4,valley-database-pipeline,検証済み,公開ビューと内部表を区別し、表の分割と索引の変更の前後で同じ問い合わせを実行する。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:2,valley-database-pipeline,検証済み,代替評価。構成要素と役割の組を選ぶ。自由な列挙と製品ごとの違いは評価外。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:3,valley-database-pipeline,検証済み,代替評価。処理の札を並べ、無効な列の停止と、書き換え・計画・実行・返却の試行を確認する。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:4,valley-database-pipeline,検証済み,代替評価。物理の読み方と論理表を個別に変え、既存の問い合わせが使える条件を選ぶ。自由な説明は評価外。,docs/valley-database-pipeline-audit.md,tests/valley-database-pipeline.test.js,実装時の教材照合

@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runDatabaseBuffer,runDatabaseComponents,runDatabaseIndependence,runDatabaseJournal,runDatabaseOrder,runDatabasePlans} from './valley-database-pipeline.js';
 import {drawSomGrid,runSomGridMove,runSomGridQuality,runSomGridRead,runSomGridSchedule,runSomGridWinner} from './observatory-som-grid.js';
 import {runMixtureCompare,runMixtureExpectation,runMixtureMaximization,runMixtureModel,runMixtureRepeat} from './observatory-soft-clusters.js';
 import {drawClusterMap,runClusterMapNumber,runClusterMapRounds,runClusterMapScale,runClusterMapSpecies,runClusterMapStarts} from './observatory-cluster-map.js';
@@ -4867,6 +4868,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'db-components':{button:'valley-database-pipeline-trial',label:'窓口と奥の担当を確かめる',success:'台帳の担当と役割を確かめました',run:runDatabaseComponents},
+ 'db-order':{button:'valley-database-pipeline-trial',label:'問い合わせを通してみる',success:'問い合わせを受けて結果を返しました',run:runDatabaseOrder},
+ 'db-plan':{button:'valley-database-pipeline-trial',label:'３つの読み方を比べる',success:'読むページと返す札を比べました',run:runDatabasePlans},
+ 'db-buffer':{button:'valley-database-pipeline-trial',label:'同じ問い合わせを２回試す',success:'残っていたページを使って調べました',run:runDatabaseBuffer},
+ 'db-journal':{button:'valley-database-pipeline-trial',label:'確定と取り消しを試す',success:'在庫と注文の結果がそろいました',run:runDatabaseJournal},
+ 'db-independence':{button:'valley-database-pipeline-trial',label:'台帳を分けて窓口で確かめる',success:'台帳を変えても同じ答えが返りました',run:runDatabaseIndependence},
  'som-grid-winner':{button:'observatory-som-grid-trial',label:'一番近いマスを探す',success:'入力に最も近いマスを見つけました',run:runSomGridWinner},
  'som-grid-move':{button:'observatory-som-grid-trial',label:'勝者と周りを動かす',success:'地図の位置に応じた動きを確かめました',run:runSomGridMove},
  'som-grid-schedule':{button:'observatory-som-grid-trial',label:'アヤメの記録で地図を育てる',success:'学習で変わったマスの並び方を確かめました',run:runSomGridSchedule,draw:drawSomGrid},
