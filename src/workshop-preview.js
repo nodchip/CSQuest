@@ -165,7 +165,7 @@ import {guideEstimate,replayAstarGuide} from './endgame-astar-guide.js';
 import {roundingStoneCases,roundingStoneComparison,replayRoundingStones} from './endgame-rounding-stones.js';
 import {sqlNullRows,sqlNullCases,replaySqlNull} from './endgame-sql-null.js';
 import {interquartileCases,replayInterquartile} from './endgame-interquartile.js';
-import {congestionBridgeCases,replayCongestionBridge} from './endgame-congestion-bridge.js';
+import {congestionBridgeCases,congestionSignalSteps,replayCongestionBridge} from './endgame-congestion-bridge.js';
 import {dependencyFlowCases,replayDependencyFlow} from './endgame-dependency-flow.js';
 import {scatterCases,replayScatter} from './endgame-scatter.js';
 import {pageSequence,replayPages as replayReplacement} from './endgame-page-replacement.js';
@@ -2679,13 +2679,25 @@ function routePrefixLab(kind){
 }
 function congestionBridgeLab(kind){
  const key={grow:'congestionGrowHistory',loss:'congestionLossHistory',recover:'congestionRecoverHistory'}[kind],id=`tower-congestion-${kind}`,title={grow:'送る数を少しずつ増やす',loss:'混雑したら数を減らす',recover:'混雑の後の送信枠を調べる'}[kind],history=state[key]??[],p=replayCongestionBridge(kind,history),task=congestionBridgeCases[kind],summary=p.results.map((r,i)=>`${['１','２','３','４'][i]}回目：${r.sent}通を送り、${r.delivered}通が到着。次の枠${r.next}通。`).join(' ');
- let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='recover'?'この例では枠を増やした後に混雑し、減らした枠で次の送信を行いました。':'送信枠の調整を確かめました。'}</p><button id="congestion-restart">もう一度試す</button>`;
+ const signal=p.comparing?congestionSignalSteps[p.signalIndex]:null;
+ const lesson='送信側は損失を手がかりに混雑を推定できます。ECN を使える場合は、橋で IP パケットに CE を付け、受信側が確認応答で混雑を知らせられます。届いたパケットがあっても、混雑の通知を受ければ送信量を調整します。';
+ let body='';
+ if(signal)body=`<h3 id="congestion-heading" tabindex="-1">${p.signalIndex+1} / ${congestionSignalSteps.length}　${signal.title}</h3>
+  <p>${signal.situation}</p><div id="congestion-signal-actions" class="actions">
+  ${Object.entries(signal.options).map(([id,label])=>`<button data-congestion-action="signal:${id}">${label}</button>`).join('')}</div>`;
+ else if(p.comparing)body=`<h3 id="congestion-heading" tabindex="-1">混雑の手がかりを比べました</h3>
+  <p>印を使わない試験では１通を捨て、返事を待つ時間が切れました。ECN の試験では印付きの１通が届き、受信側から混雑を知らせる返事が戻りました。どちらも、この模型の送信枠は４通から２通です。</p>
+  <button id="congestion-restart">もう一度試す</button>`;
+ else if(p.done)body=`<p>${summary}</p><p>${kind==='recover'?'この例では枠を増やした後に混雑し、減らした枠で次の送信を行いました。':'送信枠の調整を確かめました。'}</p><button id="congestion-restart">もう一度試す</button>`;
  else if(p.pending)body=`<p>${p.pending.sent}通を送った結果：${p.pending.congested?'混雑の知らせ。模型では０通が到着。':`${p.pending.delivered}通すべて到着。`}</p><p>次の送信枠をどうしますか？</p><div class="actions"><button data-congestion-action="adjust:half">半分にする</button><button data-congestion-action="adjust:up">１通増やす</button></div>`;
- else if(p.round===task.rounds)body='<button data-congestion-action="check">この結果を確かめる</button>';
+ else if(p.round===task.rounds)body=`<button data-congestion-action="check">${kind==='recover'?'混雑を知らせる方法を比べる':'この結果を確かめる'}</button>`;
  else body='<button data-congestion-action="send">枠の数だけ知らせを送る</button>';
- app.innerHTML=`<h1>${title}</h1>${dialogue('alto','道が混みすぎないよう、送る数を確かめよう。')}<section class="panel"><h2>目標：${task.rounds}回の送信と枠の調整を試す</h2><p>この模型では送信者は一人、１回に通れるのは２通までです。送信枠の数だけ必ず送ります。２通以下なら全部到着し、３通以上ならこの例では０通が届き、混雑の知らせがすぐ返ります。</p><p>全部届けば次の枠を１通増やします。混雑の知らせが来れば次の枠を半分にし、端数は切り捨て、最低１通とします。</p><p>調整済み：${p.round} / ${task.rounds}。送信枠：${p.window}通。</p>${body}${summary?`<p>これまでの結果：${summary}</p>`:''}<p id="congestion-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'知らせと送信枠を確かめましょう。'}</p>${!p.done?'<button data-congestion-action="reset">最初から試す</button>':''}<p>決められた模型で、実際の通信では到着・損失や知らせの時間は異なります。届かなかった知らせの送り直しはこの依頼では行いません。</p>${warning()}<p><button id="congestion-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="congestion-success"><h2 id="congestion-success">依頼達成<span class="success-detail">${title}</span></h2><p>${summary}</p>${dialogue('alto','送る数を調べてくれてありがとう！')}<button id="congestion-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],value=replayCongestionBridge(kind,next);if(!value){const status=app.querySelector('#congestion-status');status.textContent='到着と混雑の知らせ、それに応じた枠の調整を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();congestionBridgeLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else app.querySelector('#congestion-status').focus({preventScroll:true});};
- app.querySelectorAll('[data-congestion-action]').forEach(b=>b.onclick=()=>act(b.dataset.congestionAction));app.querySelector('#congestion-restart')?.addEventListener('click',()=>{state[key]=[];persist();congestionBridgeLab(kind);app.querySelector('#congestion-status').focus({preventScroll:true});});app.querySelector('#congestion-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#congestion-back').onclick=()=>show('sky');
+ app.innerHTML=`<h1>${title}</h1>${dialogue('alto','道が混みすぎないよう、送る数を確かめよう。')}<section class="panel"><h2>目標：${p.comparing?'損失と印の違いを確かめる':`${task.rounds}回の送信と枠の調整を試す`}</h2>${p.comparing?'':`<p>この模型では送信者は一人、１回に通れるのは２通までです。送信枠の数だけ必ず送ります。２通以下なら全部到着し、３通以上ならこの例では０通が届き、混雑の知らせがすぐ返ります。</p><p>全部届けば次の枠を１通増やします。混雑の知らせが来れば次の枠を半分にし、端数は切り捨て、最低１通とします。</p><p>調整済み：${p.round} / ${task.rounds}。送信枠：${p.window}通。</p>`}${body}${summary&&(!p.comparing||p.done)?`<p>これまでの結果：${summary}</p>`:''}<p id="congestion-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.comparing?'':'知らせと送信枠を確かめましょう。'}</p>${!p.done?'<button data-congestion-action="reset">最初から試す</button>':''}<p>決められた模型で、実際の通信では到着・損失や知らせの時間は異なります。届かなかった知らせの送り直しはこの依頼では行いません。</p>${warning()}<p><button id="congestion-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="congestion-success"><h2 id="congestion-success">依頼達成<span class="success-detail">${title}</span></h2>${p.comparing?questLearning(lesson):`<p>${summary}</p>`}${dialogue('alto','送る数を調べてくれてありがとう！')}<button id="congestion-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const status=app.querySelector('#congestion-status');
+ app.querySelector('#congestion-signal-actions')?.before(status);
+ const focusHeading=()=>(app.querySelector('#congestion-heading')??app.querySelector('#congestion-status')).focus();
+ const act=action=>{const next=[...history,action],value=replayCongestionBridge(kind,next);if(!value){status.textContent=signal?.hint??'到着と混雑の知らせ、それに応じた枠の調整を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();congestionBridgeLab(kind);focusHeading();if(value.done)app.querySelector('#success-dialog').showModal();};
+ app.querySelectorAll('[data-congestion-action]').forEach(b=>b.onclick=()=>act(b.dataset.congestionAction));app.querySelector('#congestion-restart')?.addEventListener('click',()=>{state[key]=[];persist();congestionBridgeLab(kind);app.querySelector('#congestion-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#congestion-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#congestion-back').onclick=()=>show('sky');
 }
 function pagerankJourneyLab(kind){
  const keys={east:'pagerankJourneyEastHistory',west:'pagerankJourneyWestHistory',compare:'pagerankJourneyCompareHistory'},titles={east:'太陽へ向かう光を巡らせる',west:'星へ戻る光を巡らせる',compare:'変わらない分布を比べる'},key=keys[kind],id=`tower-pagerankjourney-${kind}`,history=state[key]??[],p=replayPagerankJourney(kind,history),names=['星','月','太陽'];let body='';

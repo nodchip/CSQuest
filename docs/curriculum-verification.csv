@@ -56,3 +56,4 @@ NC-Reliability:topic:ka-core:4,tower-window-clean;tower-window-gap;tower-window-
 NC-Reliability:outcome:ka-core:1,tower-window-clean;tower-window-gap;tower-window-retry;tower-retryeffect-key,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md
 NC-Reliability:outcome:ka-core:2,tower-window-clean;tower-window-gap;tower-window-retry,docs/endgame-window-audit.md,tests/endgame-window.test.js,docs/endgame-window-audit.md
 NC-Reliability:topic:ka-core:3,tower-paritylantern-make;tower-paritylantern-single;tower-paritylantern-double;tower-window-retry,docs/endgame-parity-lantern-audit.md,tests/endgame-parity-lantern.test.js,docs/endgame-parity-lantern-audit.md
+NC-Reliability:topic:ka-core:5,tower-congestion-grow;tower-congestion-loss;tower-congestion-recover,docs/endgame-congestion-bridge-audit.md,tests/endgame-congestion-bridge.test.js,docs/endgame-congestion-bridge-audit.md
