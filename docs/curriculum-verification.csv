@@ -182,3 +182,6 @@ SEC-Foundations:topic:cs-core:2,gate-ledger-policy,docs/gate-ledger-policy-audit
 SEC-Foundations:outcome:cs-core:2,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
 SE-Design:topic:non-core:12.a,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
 SE-Design:topic:non-core:12.b,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
+SDF-Data-Structures:outcome:cs-core:1,harbor-manifest-tools;harbor-structure-choice,docs/harbor-manifest-tools-audit.md,tests/harbor-manifest-trial.test.js,docs/harbor-manifest-tools-audit.md
+AL-Foundational:topic:cs-core:3,harbor-manifest-tools;workshop-two-dispensers,docs/harbor-manifest-tools-audit.md,tests/harbor-manifest-trial.test.js,docs/harbor-manifest-tools-audit.md
+AL-Foundational:topic:cs-core:5,harbor-manifest-tools,docs/harbor-manifest-tools-audit.md,tests/harbor-manifest-trial.test.js,docs/harbor-manifest-tools-audit.md

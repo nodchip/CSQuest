@@ -573,10 +573,10 @@ AL-Foundational:トピック:CS Core:1a,AL,AL-Foundational,トピック,CS Core,
 AL-Foundational:トピック:CS Core:2,AL,AL-Foundational,トピック,CS Core,2,配列,部分,173で３×３配列の配置、1129で文字表現の固定例を比較。一般の型・実装は未評価。,coverage-al-foundational.md,11,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:2a,AL,AL-Foundational,トピック,CS Core,2a,数値・非数値配列、文字列,部分,173で数値の配置、1129・1344で符号単位・符号位置・書記素と正規化を固定例で比較。配列の各型と一般の文字処理は未評価。,coverage-al-foundational.md,12,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:2b,AL,AL-Foundational,トピック,CS Core,2b,一次元・多次元配列,部分,173で３×３の２通りの配置。一般の添字・実装は未評価。,coverage-al-foundational.md,13,原典照合結果は監査記録参照
-AL-Foundational:トピック:CS Core:3,AL,AL-Foundational,トピック,CS Core,3,レコード・タプル・オブジェクト,部分,511でレコード型、65でオブジェクト、1128で位置で読むタプルと名前で読む記録を比較。一般の言語・実装は未評価。,coverage-al-foundational.md,14,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:3,AL,AL-Foundational,トピック,CS Core,3,レコード・タプル・オブジェクト,検証済み,港で位置を使うタプルと名前を使うレコードの違いを試し、工房で状態と操作を持つオブジェクトを作る。[検証記録](harbor-manifest-tools-audit.md),coverage-al-foundational.md,14,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:4,AL,AL-Foundational,トピック,CS Core,4,連結リスト,部分,171・911で参照の変更を操作。一般の実装は未評価。,coverage-al-foundational.md,15,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:4a,AL,AL-Foundational,トピック,CS Core,4a,単方向・双方向、直線・循環リスト,部分,171で単方向の挿入・切離し、911で双方向循環リストの参照変更を操作。一般の実装、番兵やメモリ管理は未評価。,coverage-al-foundational.md,16,原典照合結果は監査記録参照
-AL-Foundational:トピック:CS Core:5,AL,AL-Foundational,トピック,CS Core,5,スタック,部分,21で探索の足跡を操作。一般の実装は未評価。,coverage-al-foundational.md,17,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:5,AL,AL-Foundational,トピック,CS Core,5,スタック,検証済み,変更前の記録を積み、一番上を取り出さずに読み、取り出して直前の変更を戻す。空の場合も考える。[検証記録](harbor-manifest-tools-audit.md),coverage-al-foundational.md,17,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:6,AL,AL-Foundational,トピック,CS Core,6,キュー・両端キュー,部分,79・559で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,18,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:6a,AL,AL-Foundational,トピック,CS Core,6a,ヒープによる優先度付きキュー,部分,79・559・164で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,19,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:7,AL,AL-Foundational,トピック,CS Core,7,ハッシュ表,部分,19・345〜347・1342・1343で衝突と拡張を操作。一般の実装と費用は未評価。,coverage-al-foundational.md,20,原典照合結果は監査記録参照・親子重複候補
@@ -2760,7 +2760,7 @@ SDF-Data-Structures:トピック:CS Core:1,SDF,SDF-Data-Structures,トピック,
 SDF-Data-Structures:トピック:CS Core:2,SDF,SDF-Data-Structures,トピック,CS Core,2,適切なデータ構造の選択と利用,検証済み,到着順、鍵による検索、処理の重複防止に対応する道具を選んで試す。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,14,原典照合結果は監査記録参照
 SDF-Data-Structures:トピック:CS Core:3,SDF,SDF-Data-Structures,トピック,CS Core,3,構造選択の性能への影響,検証済み,列の比較回数と鍵による操作回数を比較し、索引の準備・維持と記憶領域も考える。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,15,原典照合結果は監査記録参照
 SDF-Data-Structures:トピック:CS Core:4,SDF,SDF-Data-Structures,トピック,CS Core,4,文字列と文字列処理,検証済み,文庫の「題名の表記を整えて本を探す」で分割と結合、置換の範囲、正規化と一致の違いを扱う。[検証記録](archive-title-work-audit.md),coverage-sdf-core.md,16,原典照合結果は監査記録参照
-SDF-Data-Structures:学習成果:CS Core:1,SDF,SDF-Data-Structures,学習成果,CS Core,1,主要な抽象データ型を使うプログラムを書く,部分,依頼79・174等で固定操作を体験。実言語で各型を使うプログラム作成は直接評価しない。,coverage-sdf-core.md,17,原典照合結果は監査記録参照
+SDF-Data-Structures:学習成果:CS Core:1,SDF,SDF-Data-Structures,学習成果,CS Core,1,主要な抽象データ型を使うプログラムを書く,ゲーム内の代替評価を検証済み,港で配列・タプル・レコード・リスト・スタックと、待ち行列・辞書・集合を使う手順を組んで試す。自由なコード記述は直接評価しない。[検証記録](harbor-manifest-tools-audit.md),coverage-sdf-core.md,17,原典照合結果は監査記録参照
 SDF-Data-Structures:学習成果:CS Core:2,SDF,SDF-Data-Structures,学習成果,CS Core,2,問題に適した構造を選ぶ,検証済み,到着札、取消し、番号検索、重複の確認の要件に合う構造を選ぶ。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,18,原典照合結果は監査記録参照
 SDF-Data-Structures:学習成果:CS Core:3,SDF,SDF-Data-Structures,学習成果,CS Core,3,構造や操作による性能の変化を説明,ゲーム内の代替評価を検証済み,比較と検索の操作回数を区別し、索引を持つ費用と繰り返し検索の関係を説明する候補を選ぶ。実測と自由記述は評価しない。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,19,原典照合結果は監査記録参照
 SDF-Data-Structures:学習成果:CS Core:4,SDF,SDF-Data-Structures,学習成果,CS Core,4,言語の文字列処理機能を使うプログラムを書く,ゲーム内の代替評価を検証済み,目録の整形と比較方法を組み立て、操作結果を見て修正する。自由なコードの作成は直接評価しない。[検証記録](archive-title-work-audit.md),coverage-sdf-core.md,20,原典照合結果は監査記録参照

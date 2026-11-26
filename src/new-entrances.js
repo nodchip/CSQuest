@@ -20,6 +20,7 @@ import {guideNoticeCards,guideCorrectionCards} from './guide-release-trial.js';
 import {workshopBuildCards,workshopDebuggerCards,workshopRepairCards} from './workshop-build-trial.js';
 import {orderInputOutputCards,orderRuleCards} from './valley-order-entrance.js';
 import {gatePolicyCards} from './gate-ledger-policy.js';
+import {harborShelfCards,harborRouteCards,harborUndoCards} from './harbor-manifest-trial.js';
 
 // Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
@@ -284,6 +285,22 @@ export const newEntrances={
     '朝も夜も、登録した順で必ず到着、出発になる','朝も夜も、掲示係が改めて処理を直接呼ぶまで更新されない','朝は到着、出発。夜は出発、到着'],[2],'先に来た通知に対応する処理が呼ばれます。登録順と、通知が起きる順は別です。'),
    scenario('他の港が作った受付の新版では、通知名が arrival から ship-arrival に変わりました。到着欄を更新し続けるには？',[
     '説明書で変更を確かめ、新しい通知名で登録して到着の試験を行う','到着欄の見出しだけを変え、登録名は以前のままにする','新版の登録を全部外し、出発のたびに到着欄を書く'],[0],'仕組みが認識する通知名に登録を合わせます。版を替えるときは、処理を呼ぶ条件や引数の変更も確認します。'),
+  ]},
+ 'harbor-manifest-tools':{region:'harbor',title:'荷札と巡回の記録を組み立てる',goal:'棚の配列、巡回リスト、取り消しのスタックを組み合わせる',person:'ren',
+  endingAlt:'港でレンが荷札を棚へ戻し、取り消した変更の札を整理する',
+  intro:'荷物を棚に置き、巡回係に順路を渡そう。荷札には番号と品名があり、棚は１番から３番までだね。順路を直したあとは、直前の発送印だけを取り消せるようにしよう。',
+  lesson:'配列は位置を添字で指定します。組の各要素は位置で、レコードの項目は名前で区別できます。連結リストは各要素が次を指し、挿入や削除はつながりを変えます。スタックは最後に積んだものから取り出すため、直前の変更を戻せます。待ち行列は先に入ったものを先に取り出し、辞書は鍵から情報を読み、集合は同じ要素を重ねて持ちません。',
+  scenarios:[
+   {...scenario('荷札は「番号、品名」の組です。棚１には（A、薬草）、棚２は空、棚３には（B、手紙）が置かれています。棚の番号で荷札を読めるよう、レコードの作り方と配列の使い方を選びましょう。',
+    harborShelfCards,[0,2],'番号と品名を別の項目にします。空いている棚２を詰めると、本来棚３の荷札が棚２に見えてしまいます。'),operationTrial:'manifest-shelf'},
+   scenario('棚の番号は１からですが、この配列の添字は０から始まります。棚３にある荷札を読むときは？',[
+    '添字３を読み、それを棚３として扱う','添字１を読み、それを棚３として扱う','添字２を読み、空ならその棚は空だと扱う'],[2],'棚番号から１を引いた値が、この配列の添字です。空きは位置を詰めず、その位置の値として扱います。'),
+   {...sequence('巡回先は A → B → C です。まず B をたどれるまま A の次に X を挿入し、次に B を巡回先から外します。先頭 A から A → X → C へ変える３操作を並べましょう。',
+    harborRouteCards,[0,1,2],'X の次を B にしてから A の次を X にすると、元のつながりを失いません。B を飛ばすときは X の次を C にします。'),operationTrial:'manifest-route'},
+   {...sequence('荷札Ａ、Ｂの順に発送済みにし、直前のＢの変更だけを取り消します。取り出す前に、戻す状態を一番上で確かめます。操作を順に選びましょう。',
+    harborUndoCards,[0,1,2,3],'変更前の状態を順に積みます。一番上を見るだけでは記録は減りません。取り出して使うと、Ｂを変更する前に戻ります。'),operationTrial:'manifest-undo'},
+   scenario('取り消しの記録が空で、発送済みはＡだけです。もう一度取り消そうとしたら？',[
+    '戻せる変更がないと知らせ、Ａは発送済みのままにする','Ａの発送印を、記録がなくても消す','昔の荷札を待ち行列の先頭から取り出して使う'],[0],'空のスタックからは取り出せません。何も戻さず、操作できなかったことを伝えます。'),
   ]},
  'harbor-structure-choice':{region:'harbor',title:'港の受付に合う札入れを選ぶ',goal:'処理順、番号による検索、重複の確認に合う構造を選ぶ',person:'ren',
   endingAlt:'レンが港の受付で処理済みの札を整理し、係が荷物を順番に受け取る',

@@ -71,6 +71,7 @@ import {runWorkshopContractTrial} from './workshop-contract-trial.js';
 import {runArchiveStyleTrial} from './archive-style-trial.js';
 import {runWorkshopBoundaryTests,runWorkshopStateTests} from './workshop-gate-tests.js';
 import {runHarborFormatTrial,runHarborBoardTrial} from './harbor-board-trial.js';
+import {runHarborShelfTrial,runHarborRouteTrial,runHarborUndoTrial} from './harbor-manifest-trial.js';
 import {runHarborStructureTrial} from './harbor-structure-trial.js';
 import {runArchiveTextTrial} from './archive-text-trial.js';
 import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
@@ -4831,6 +4832,9 @@ const operationTrials={
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
+ 'manifest-shelf':{button:'harbor-manifest-trial',label:'３つの棚で試す',success:'棚の位置と荷札が合いました',run:runHarborShelfTrial},
+ 'manifest-route':{button:'harbor-manifest-trial',label:'この順で試す',success:'巡回先を正しくつなげました',run:runHarborRouteTrial},
+ 'manifest-undo':{button:'harbor-manifest-trial',label:'この順で試す',success:'直前の変更だけを戻せました',run:runHarborUndoTrial},
  'gate-policy':{button:'gate-policy-trial',label:'６つの操作で試す',success:'許可・拒否と記録を確かめました',run:runGateLedgerPolicy},
  'order-io':{button:'valley-order-trial',label:'注文を入れて試す',success:'注文と処理結果を受け渡せました',run:runValleyOrderIO},
  'order-rules':{button:'valley-order-trial',label:'３つの注文列で試す',success:'３つの注文列を正しく処理できました',run:runValleyOrderRules},
