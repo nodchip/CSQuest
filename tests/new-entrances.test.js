@@ -246,6 +246,19 @@ test('propagation cases agree with the satellite and obstruction models',()=>{
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,5)},{[id]:[0,3]}),true);
 });
 
+test('defensive review requires evidence and validation of both service paths',()=>{
+ const id='tower-defensive-review',quest=newEntrances[id];
+ const answers=[[0,1,3],[1],[0],[0,2],[1,2,0],[2],[0,1,3]];
+ const wrong=[[0,1,2],[0],[1],[0,3],[2,0,1],[0],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(checkNewEntrance(id,3,[0]),false);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[1,2]}),true);
+});
+
 test('programmable relays distinguish local forwarding, rule updates and network isolation',()=>{
  const id='tower-programmable-relay',quest=newEntrances[id];
  const answers=[[1],[0],[2],[0,2],[1],[0],[2,0,1],[0],[1],[2]];

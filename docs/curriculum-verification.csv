@@ -92,3 +92,6 @@ NC-Emerging:outcome:ka-core:2,tower-programmable-relay,docs/endgame-programmable
 NC-Emerging:topic:ka-core:3,tower-quantum-link,docs/endgame-quantum-link-audit.md,tests/new-entrances.test.js,docs/endgame-quantum-link-audit.md
 NC-Emerging:outcome:ka-core:3,tower-quantum-link,docs/endgame-quantum-link-audit.md,tests/new-entrances.test.js,docs/endgame-quantum-link-audit.md
 NC-Emerging:topic:ka-core:4,tower-propagation-paths,docs/endgame-propagation-paths-audit.md,tests/new-entrances.test.js,docs/endgame-propagation-paths-audit.md
+NC-Security:topic:ka-core:1,tower-defensive-review,docs/endgame-defensive-review-audit.md,tests/new-entrances.test.js,docs/endgame-defensive-review-audit.md
+NC-Security:outcome:ka-core:1,tower-defensive-review,docs/endgame-defensive-review-audit.md,tests/new-entrances.test.js,docs/endgame-defensive-review-audit.md
+NC-Security:outcome:ka-core:3,tower-defensive-review,docs/endgame-defensive-review-audit.md,tests/new-entrances.test.js,docs/endgame-defensive-review-audit.md
