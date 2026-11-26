@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-nested-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4843,6 +4844,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'nested-do-stack':{button:'archive-nested-trial',label:'山札に積んで試す',success:'正しい入れ子だけを通せました',run:runNestRules},
+ 'nested-do-grammar':{button:'archive-nested-trial',label:'文法で印を調べる',success:'入れ子の文法を組み立てました',run:runNestGrammar},
+ 'nested-grammar-stack':{button:'archive-nested-trial',label:'規則を山札でたどる',success:'文法の規則を山札で確かめました',run:runNestTrace},
+ 'nested-stack-bound':{button:'archive-nested-trial',label:'山札の深さを比べる',success:'積める深さによる違いを確かめました',run:runNestBound},
  'gate-states-start':{button:'archive-gate-states-trial',label:'印を読まずにたどる',success:'最初の候補をすべて見つけました',run:runGateStart},
  'gate-states-steps':{button:'archive-gate-states-trial',label:'表の行を調べる',success:'候補の集合で行き先を決めました',run:runGateTransitions},
  'gate-states-accept':{button:'archive-gate-states-trial',label:'五つの巻物を通す',success:'入力を読み終えた状態で判定できました',run:runGateAcceptance},

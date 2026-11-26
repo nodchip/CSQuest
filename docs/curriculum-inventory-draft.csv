@@ -632,13 +632,13 @@ AL-Foundational:学習成果:KA Core:8b,AL,AL-Foundational,学習成果,KA Core,
 AL-Foundational:学習成果:Non-core:9,AL,AL-Foundational,学習成果,Non-core,9,量子計算と応用への理解,部分,610で因数分解の後処理、820・861で探索の反転と反復、821・822でオラクル問題の固定例。一般的な応用・実機や自由な説明は未評価。,coverage-al-foundational.md,75,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1,AL,AL-Models,トピック,CS Core,1,形式オートマトン,部分,31・80・417・697で異なる機械の固定例を操作。一般の機械と構築は未評価。,coverage-al-models.md,9,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:1a,AL,AL-Models,トピック,CS Core,1a,有限状態機械,検証済み,一文字ごとの遷移、空遷移、開始と受理、空集合を試し、非決定性から決定性への部分集合構成と等価性を確かめる。[検証記録](archive-gate-states-audit.md),coverage-al-models.md,10,原典照合結果は監査記録参照
-AL-Models:トピック:CS Core:1b,AL,AL-Models,トピック,CS Core,1b,プッシュダウン機械,部分,80・644で括弧と aⁿbⁿ の山札を操作。一般の機械は未評価。,coverage-al-models.md,11,原典照合結果は監査記録参照
+AL-Models:トピック:CS Core:1b,AL,AL-Models,トピック,CS Core,1b,プッシュダウン機械,検証済み,二種類の括弧で山札の操作と深さ制限を比較する。一般の機械の設計は未評価。[検証記録](archive-nested-work-audit.md),coverage-al-models.md,11,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1c,AL,AL-Models,トピック,CS Core,1c,線形拘束オートマトン,部分,697で入力長の帯を使い三色を照合する決定的な固定模型。非決定性や一般の構成は未評価。,coverage-al-models.md,12,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1d,AL,AL-Models,トピック,CS Core,1d,チューリング機械,部分,417で帯の読書きと移動を操作。任意の機械は未評価。,coverage-al-models.md,13,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2,AL,AL-Models,トピック,CS Core,2,形式言語・文法と Chomsky 階層,部分,644で４クラスの包含と４例を比較し、647・698でも限定例を操作。一般の証明と機械の構成は未評価。,coverage-al-models.md,14,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:2a,AL,AL-Models,トピック,CS Core,2a,正規言語,部分,31・647で有限状態と限定された正規表現を操作。一般の関係は未評価。,coverage-al-models.md,15,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:2a-i,AL,AL-Models,トピック,CS Core,2a-i,正規表現,検証済み,連結・選択・星を組み立て、空の列、省略、１回以上、文字クラスの意味と照合を確認する。[検証記録](archive-regex-work-audit.md),coverage-al-models.md,16,原典照合結果は監査記録参照
-AL-Models:トピック:CS Core:2b,AL,AL-Models,トピック,CS Core,2b,文脈自由言語,部分,644で aⁿbⁿ の山札と文法に触れる。一般の文法は未評価。,coverage-al-models.md,17,原典照合結果は監査記録参照
+AL-Models:トピック:CS Core:2b,AL,AL-Models,トピック,CS Core,2b,文脈自由言語,検証済み,二種類の括弧の文法を選び、山札上の展開を追う。一般の文法の設計は未評価。[検証記録](archive-nested-work-audit.md),coverage-al-models.md,17,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2c,AL,AL-Models,トピック,CS Core,2c,文脈依存言語,部分,697で aⁿbⁿcⁿ の限定された入力を帯内で照合、698で n≧1 の同言語の文脈依存文法の導出を操作。一般の文法と等価性は未評価。,coverage-al-models.md,18,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:2d,AL,AL-Models,トピック,CS Core,2d,帰納的可算言語,部分,862で認識と判定、863で言語と補集合の認識器を交互に動かす。無限の入力の列挙や自由な証明は未評価。,coverage-al-models.md,19,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:3,AL,AL-Models,トピック,CS Core,3,オートマトン・言語・文法の関係,部分,644で有限状態、山札と文法を比較、697・698で帯内認識と文脈依存文法の例を扱う。一般の等価性や階層全体は未評価。,coverage-al-models.md,20,原典照合結果は監査記録参照
@@ -687,7 +687,7 @@ AL-Models:学習成果:KA Core:11,AL,AL-Models,学習成果,KA Core,11,各オー
 AL-Models:学習成果:KA Core:12,AL,AL-Models,学習成果,KA Core,12,ポンピング補題などによる限界の証明,部分,644で有限状態の限界を同一状態の論法、696で aⁿbⁿcⁿ の非文脈自由性を扱う。任意の言語の自由な証明は未評価。,coverage-al-models.md,68,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:13,AL,AL-Models,学習成果,KA Core,13,算術化と対角化による停止問題の証明,部分,416で自己入力の矛盾を扱う。算術化と自由な証明は未評価。,coverage-al-models.md,69,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:14,AL,AL-Models,学習成果,KA Core,14,既知の決定不能言語から帰着を適用,部分,648の固定構成を操作。一般の帰着の構築は未評価。,coverage-al-models.md,70,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:15,AL,AL-Models,学習成果,KA Core,15,等価な表記の変換,部分,巻物の規則を NFA にし、門の例で ε-NFA を DFA にする。DFA から正規表現、プッシュダウンオートマトンと文法の相互変換は別途扱う。[検証記録](archive-gate-states-audit.md),coverage-al-models.md,71,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:15,AL,AL-Models,学習成果,KA Core,15,等価な表記の変換,部分,巻物の規則を NFA にし、門の例で ε-NFA を DFA にする。括弧の文法を山札の操作に変換する。DFA から正規表現、任意のプッシュダウンオートマトンから文法への変換は未評価。[検証記録](archive-gate-states-audit.md),coverage-al-models.md,71,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:16,AL,AL-Models,学習成果,KA Core,16,Rice の定理と意義,部分,695で非自明な言語の性質と記述上・自明な性質を分類し、０受理への帰着を操作。一般の場合の自由な証明は未評価。,coverage-al-models.md,72,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:17,AL,AL-Models,学習成果,KA Core,17,既知の問題からの帰着による計算不能性の証明例,部分,648で空判定から停止判定を得る矛盾を扱う。一般の証明は未評価。,coverage-al-models.md,73,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:18,AL,AL-Models,学習成果,KA Core,18,原始・一般再帰関数と機械による実現,部分,646で後者関数、864で最小化と部分性の固定例。関数体系と機械による一般の実現は未評価。,coverage-al-models.md,74,原典照合結果は監査記録参照

@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {nestBoundCards,nestGrammarCards,nestRuleCards,nestTraceCards} from './archive-nested-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -442,6 +443,20 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-nested-work':{region:'archive',title:'二種類の入れ子を山札で確かめる',goal:'開き印を覚えて正しい順で閉じ、同じ並びを文法で表す',person:'aoi',
+  endingAlt:'アオイと見習いが、二種類の印を入れ子に並べる',
+  intro:'丸括弧と角括弧の印があるの。先に開いたものの中に、別の組を置くこともできます。どこから閉じるか、山札で確かめましょう。',
+  lesson:'プッシュダウンオートマトンは、有限個の状態に加えて、深さを固定しない山札を使います。入れ子では開き印を積み、対応する閉じ印で一番上から取り出します。同じ並びを、文脈自由文法の生成規則でも表せます。',
+  scenarios:[
+   {...scenario('([]) は通し、([)] は通さない門を作ります。すべての開き印と閉じ印が対応するよう、山札の規則を３つ選びましょう。',
+    nestRuleCards,[0,1,2],'直前に開いた括弧を、次に閉じる必要があります。下にある印を先に取り出すと正しく確認できません。'),operationTrial:'nested-do-stack'},
+   {...scenario('S は、正しく閉じた印の並びです。中に別の組を入れたり、組のあとに別の組を続けたりできるよう、文法の規則を３つ選びましょう。',
+    nestGrammarCards,[0,1,2],'括弧の内と後ろは別々に作れます。何も入れない場合は S を空に置き換えます。'),operationTrial:'nested-do-grammar'},
+   {...scenario('文法の規則でも、入力 ([])[] を確認できます。山札の最初に S を置き、文法の右辺は左から読める順に積みます。入力と山札を使う規則を３つ選びましょう。',
+    nestTraceCards,[0,1,2],'一番上の S は文法で広げ、文字そのものが現れたら入力の次の文字と比べます。'),operationTrial:'nested-grammar-stack'},
+   {...scenario('丸括弧と角括弧を混ぜた (([])) を考えます。２枚までしか積めない門と、必要なだけ積める門の違いについて、正しい説明を２つ選びましょう。',
+    nestBoundCards,[0,1],'最初の閉じ印が出るまでに、開き印が何個あるか数えてください。'),operationTrial:'nested-stack-bound'},
   ]},
  'archive-gate-states':{region:'archive',title:'分かれる門の道を一つの表にまとめる',goal:'同時に残る候補を表の一行にまとめ、門が開く条件を確かめる',person:'aoi',
   endingAlt:'アオイと旅人が、分かれ道から一つに合流する通路を抜けて文庫の門を通る',

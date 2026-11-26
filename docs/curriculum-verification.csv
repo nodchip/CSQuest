@@ -205,3 +205,5 @@ AL-Foundational:topic:ka-core:16.c,archive-regex-work,docs/archive-regex-work-au
 AL-Models:topic:cs-core:2.a.i,archive-regex-work,docs/archive-regex-work-audit.md,tests/archive-regex-work.test.js,docs/archive-regex-work-audit.md
 AL-Models:outcome:cs-core:3,archive-regex-work,docs/archive-regex-work-audit.md,tests/archive-regex-work.test.js,docs/archive-regex-work-audit.md
 AL-Models:topic:cs-core:1.a,archive-gate-states,docs/archive-gate-states-audit.md,tests/archive-gate-states.test.js,docs/archive-gate-states-audit.md
+AL-Models:topic:cs-core:1.b,archive-nested-work,docs/archive-nested-work-audit.md,tests/archive-nested-work.test.js,docs/archive-nested-work-audit.md
+AL-Models:topic:cs-core:2.b,archive-nested-work,docs/archive-nested-work-audit.md,tests/archive-nested-work.test.js,docs/archive-nested-work-audit.md
