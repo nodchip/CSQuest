@@ -168,8 +168,8 @@ AI-ML:トピック:KA Core:13,AI,AI-ML,トピック,KA Core,13,分類・回帰�
 AI-ML:トピック:KA Core:13a,AI,AI-ML,トピック,KA Core,13a,分類の誤り・適合率・再現率等,検証済み,誤り率、適合率と再現率の分母を区別し、陽性予測がない場合の適合率を確認する。[検証記録](observatory-iris-fieldwork-audit.md) [観測札の検証](endgame-confusion-cards-audit.md),coverage-ai-ml.md,61,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:13b,AI,AI-ML,トピック,KA Core,13b,回帰の性能指標,検証済み,MAE・MSE・RMSE の計算と単位を区別し、取り置いた記録の誤差も比較する。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,62,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:13c,AI,AI-ML,トピック,KA Core,13c,混同行列,検証済み,陽性の正解・誤りと陰性の正解・誤りの４区分を実測の例から数える。[検証記録](observatory-iris-fieldwork-audit.md) [観測札の検証](endgame-confusion-cards-audit.md),coverage-ai-ml.md,63,原典照合結果は監査記録参照
-AI-ML:トピック:KA Core:13d,AI,AI-ML,トピック,KA Core,13d,交差検証,部分,551で４分割。任意の分割や独立な最終標本は未評価。,coverage-ai-ml.md,64,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:KA Core:13d.i,AI,AI-ML,トピック,KA Core,13d.i,交差検証によるパラメータ調整,部分,551で４手法を交差検証で選択。一般のパラメータ探索は未評価。,coverage-ai-ml.md,65,原典照合結果は監査記録参照
+AI-ML:トピック:KA Core:13d,AI,AI-ML,トピック,KA Core,13d,交差検証,検証済み,実測の４分割で毎回学習し直す。繰り返し測定の例で、札ごとと個体ごとの分割結果を比べる。[検証記録](observatory-model-search-audit.md),coverage-ai-ml.md,64,原典照合結果は監査記録参照・親子重複候補
+AI-ML:トピック:KA Core:13d.i,AI,AI-ML,トピック,KA Core,13d.i,交差検証によるパラメータ調整,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。[検証記録](observatory-model-search-audit.md),coverage-ai-ml.md,65,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:14,AI,AI-ML,トピック,KA Core,14,強化学習の手法,部分,依頼379で決定的な２状態における Q 学習の固定例。一般の手法や不確実な環境は未対応,coverage-ai-ml.md,66,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:15,AI,AI-ML,トピック,KA Core,15,複数分野への応用,部分,705で医療予測研究の集計、936で手書き数字分類の実データを扱う。実際の運用や他分野への一般化は未評価。,coverage-ai-ml.md,67,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:KA Core:15a,AI,AI-ML,トピック,KA Core,15a,医療・経済・視覚・言語・ロボット・ゲーム等の応用,部分,705で医療、936で視覚の限定例。経済・言語・ロボット・ゲーム等や実運用の検証はこの２例では扱わない。,coverage-ai-ml.md,68,原典照合結果は監査記録参照
@@ -196,9 +196,9 @@ AI-ML:トピック:Non-core:20a,AI,AI-ML,トピック,Non-core,20a,データ準�
 AI-ML:トピック:Non-core:20b,AI,AI-ML,トピック,Non-core,20b,仮説空間,部分,378で固定の候補と特徴。一般の空間は未評価。,coverage-ai-ml.md,89,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20c,AI,AI-ML,トピック,Non-core,20c,アルゴリズム・探索の偏り,部分,1262で有限候補の探索順序と候補制限を比較。一般の最適化や社会的公平性は未評価。,coverage-ai-ml.md,90,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20d,AI,AI-ML,トピック,Non-core,20d,層化と訓練・検証・テストの分割,検証済み,２種を各分割に同数ずつ割り付け、各分割に元の記録が重複しないことを確認する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,91,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:20e,AI,AI-ML,トピック,Non-core,20e,交差検証によるパラメータ調整,部分,551で４手法を比較。一般の探索は未評価。,coverage-ai-ml.md,92,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:20e,AI,AI-ML,トピック,Non-core,20e,交差検証によるパラメータ調整,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。[検証記録](observatory-model-search-audit.md),coverage-ai-ml.md,92,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20f,AI,AI-ML,トピック,Non-core,20f,性能評価,部分,118・551で固定指標と検証。一般の評価は未評価。,coverage-ai-ml.md,93,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:Non-core:20f.i,AI,AI-ML,トピック,Non-core,20f.i,交差検証,部分,551で４分割。一般の分割は未評価。,coverage-ai-ml.md,94,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:20f.i,AI,AI-ML,トピック,Non-core,20f.i,交差検証,検証済み,実測の４分割で毎回学習し直す。繰り返し測定の例で、札ごとと個体ごとの分割結果を比べる。[検証記録](observatory-model-search-audit.md),coverage-ai-ml.md,94,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20f.ii,AI,AI-ML,トピック,Non-core,20f.ii,誤り・適合率・再現率・混同行列,検証済み,実測データの混同行列を各指標につなげ、全件を陰性とする方式との違いを確認する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,95,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20f.iii,AI,AI-ML,トピック,Non-core,20f.iii,ROC 曲線と AUC,部分,703で４件・２種類の点数の境界、曲線と同点を含む AUC を操作。一般のデータや推定精度は未評価。,coverage-ai-ml.md,96,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21,AI,AI-ML,トピック,Non-core,21,ベイズ学習,部分,依頼497で二種類のベータ事前分布と８回までの二値観測を比較。一般のモデルや導出は未対応,coverage-ai-ml.md,97,原典照合結果は監査記録参照・親子重複候補

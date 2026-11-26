@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runSearchFolds,runSearchGrid,runSearchGroups,runSearchRandom,runSearchRefit} from './observatory-model-search.js';
 import {runPenaltyCoefficients,runPenaltyObjective,runPenaltyScale,runPenaltyValidation} from './observatory-penalty-tuning.js';
 import {drawLearningCurve,runCurveBias,runCurveFit,runCurveManage,runCurveSamples} from './observatory-learning-curves.js';
 import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
@@ -4858,6 +4859,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'search-folds':{button:'observatory-model-search-trial',label:'四つの組を順に検証に回す',success:'訓練と検証の組を入れ替えました',run:runSearchFolds},
+ 'search-grid':{button:'observatory-model-search-trial',label:'10候補をすべて試す',success:'全候補の検証結果から鑑定法を選びました',run:runSearchGrid},
+ 'search-random':{button:'observatory-model-search-trial',label:'４候補を引いて比べる',success:'引いた候補を使って鑑定法を選びました',run:runSearchRandom},
+ 'search-refit':{button:'observatory-model-search-trial',label:'作り直して最後の束で試す',success:'鑑定法を固定して最終テストを行いました',run:runSearchRefit},
+ 'search-groups':{button:'observatory-model-search-trial',label:'札の分け方を比べる',success:'同じ水晶の記録を一緒の組にしました',run:runSearchGroups},
  'penalty-objective':{button:'observatory-penalty-tuning-trial',label:'二つの罰則を計算する',success:'誤差と罰則を分けて計算しました',run:runPenaltyObjective},
  'penalty-coefficients':{button:'observatory-penalty-tuning-trial',label:'二つの方法で係数を求める',success:'罰則に応じて係数を調整しました',run:runPenaltyCoefficients},
  'penalty-scale':{button:'observatory-penalty-tuning-trial',label:'測り方や手本を変えて試す',success:'目盛や特徴の関係で係数が変わりました',run:runPenaltyScale},

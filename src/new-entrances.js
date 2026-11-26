@@ -1,3 +1,4 @@
+import {searchFoldCards,searchGridCards,searchGroupCards,searchRandomCards,searchRefitCards} from './observatory-model-search.js';
 import {penaltyCoefficientCards,penaltyObjectiveCards,penaltyScaleCards,penaltyValidationCards} from './observatory-penalty-tuning.js';
 import {curveBiasCards,curveFitCards,curveManageCards,curveSamplesCards} from './observatory-learning-curves.js';
 import {prepColorCards,prepFlowCards,prepMissingCards,prepResultCards,prepScaleCards} from './observatory-prepare-records.js';
@@ -845,6 +846,17 @@ export const newEntrances={
    {...scenario('温度と風をそれぞれ −1 と 1 に振った４件を使います。罰則なしの係数は温度が３、風が１です。λ を１にして求め直すと、何が変わるでしょうか。正しい説明を３つ選びましょう。',penaltyCoefficientCards,[0,2,3],'この例の L1 では係数の大きさから１を引き、残りがなければ０にします。L2 では係数を２で割ります。'),operationTrial:'penalty-coefficients'},
    {...scenario('風の目盛を10倍にした場合と、温度が高いほど風の値も上がる別の観測を試します。係数を求めるときの注意を３つ選びましょう。',penaltyScaleCards,[0,1,2],'値を10倍の目盛で読んでも、その係数を10分の１にすれば、二つを掛けた結果は同じです。'),operationTrial:'penalty-scale'},
    {...scenario('同じ訓練記録で、罰則の種類と強さを変えて係数を求めます。この装置に採用する予測と、決めた後の確認について、適切な判断を２つ選びましょう。',penaltyValidationCards,[1,3],'一覧では検証の誤差が最も小さいものを探します。採用後の確認には、方式の選択に使っていない別の観測を使います。'),operationTrial:'penalty-validation'},
+  ]},
+ 'observatory-model-search':{region:'observatory',title:'記録を入れ替えて鑑定法を選ぶ',goal:'四つの組を順に検証し、花の見分け方を決める',person:'sena',
+  endingAlt:'セナと旅人が、アヤメの鉢のそばで四つの観測札の盆を片付ける',
+  intro:'同じアヤメの記録でも、どれを手本にするかで成績が変わるね。今日は記録を４組に分けて、検証する組を入れ替えてみよう。最後に開く束は、ここに置いておこうね。',
+  lesson:'交差検証では、検証に使う組を交代し、そのたびに残りの組で学習します。格子探索は定めた組み合わせをすべて、ランダム探索は無作為に引いた候補を試します。同じ個体の繰り返し測定は、未知の個体への予測を調べるときには同じ組に入れます。',
+  scenarios:[
+   {...scenario('アヤメの実測記録は100件です。20件を最終テストに取り置き、残りで４分割の交差検証をします。記録の使い方について正しい説明を３つ選びましょう。',searchFoldCards,[0,1,2],'検証の組を入れ替えるたびに、その回の訓練用の組だけで学習し直します。'),operationTrial:'search-folds'},
+   {...scenario('元の測定値と標準化した値を比べます。近傍の数は１・３・５・９・15。格子探索ですべての組み合わせを試すとき、手順として正しい説明を３つ選びましょう。',searchGridCards,[0,1,3],'１通りの組み合わせにつき、検証の組を替えながら４回学習します。'),operationTrial:'search-grid'},
+   {...scenario('今度は試せる回数を減らします。10候補の札をよく混ぜ、４枚を引いて試します。ランダム探索について正しい説明を３つ選びましょう。',searchRandomCards,[0,2,3],'札の引き順が変わると、前の回に試した候補が入らないこともあります。'),operationTrial:'search-random'},
+   {...scenario('格子探索では、標準化した１近傍が最も多く当たりました。今使う予測器を作り、最後の成績を確かめる手順を２つ選びましょう。',searchRefitCards,[1,2],'候補を決めるために使った80件と、最後の評価で初めて開く20件では役割が違います。'),operationTrial:'search-refit'},
+   {...scenario('別の実験では、一つの水晶を２回測って札を作りました。これから初めて見る水晶の種類を当てたいとき、正しい説明を３つ選びましょう。',searchGroupCards,[0,1,3],'同じ水晶の札が訓練にも検証にもあると、まだ見たことのない水晶の予測とは条件が変わります。'),operationTrial:'search-groups'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

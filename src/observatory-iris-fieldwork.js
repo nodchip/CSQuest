@@ -32,7 +32,8 @@ export const flowerLeakCards=[
 export function irisFieldworkNeighbor(model,row,k){
  if(k===1)return irisPredict(model,row);
  const ranked=model.train.map(known=>({
-  label:known[2],distance:((row[0]-known[0])**2/model.variances[0])+((row[1]-known[1])**2/model.variances[1]),
+  label:known[2],distance:[0,1].reduce((sum,index)=>sum+
+   (row[index]-known[index])**2/(model.method===3?model.variances[index]:1),0),
  }));
  ranked.sort((a,b)=>a.distance-b.distance);
  return Number(ranked.slice(0,k).reduce((votes,item)=>votes+item.label,0)>k/2);

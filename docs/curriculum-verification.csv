@@ -261,3 +261,6 @@ AI-ML:outcome:unspecified:15,observatory-learning-curves,docs/observatory-learni
 AI-ML:outcome:unspecified:16,observatory-learning-curves,docs/observatory-learning-curves-audit.md,tests/observatory-learning-curves.test.js,docs/observatory-learning-curves-audit.md
 AI-ML:topic:ka-core:10.c,observatory-penalty-tuning,docs/observatory-penalty-tuning-audit.md,tests/observatory-penalty-tuning.test.js,docs/observatory-penalty-tuning-audit.md
 AI-ML:topic:non-core:19.b,observatory-penalty-tuning,docs/observatory-penalty-tuning-audit.md,tests/observatory-penalty-tuning.test.js,docs/observatory-penalty-tuning-audit.md
+AI-ML:topic:ka-core:13.d.i,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
+AI-ML:topic:non-core:20.e,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
+AI-ML:topic:non-core:20.f.i,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
