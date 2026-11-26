@@ -109,3 +109,5 @@ SDF-Fundamentals:topic:cs-core:2,workshop-flower-trace,docs/workshop-flower-trac
 SDF-Fundamentals:topic:cs-core:3,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
 SDF-Fundamentals:outcome:cs-core:11,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
 SDF-Fundamentals:outcome:cs-core:13,workshop-flower-trace,docs/workshop-flower-trace-audit.md,tests/endgame-workshop.test.js,docs/workshop-flower-trace-audit.md
+SDF-Fundamentals:topic:cs-core:4,workshop-functions,docs/workshop-functions-audit.md,tests/workshop-function-trial.test.js,docs/workshop-functions-audit.md
+SDF-Fundamentals:outcome:cs-core:2,workshop-functions,docs/workshop-functions-audit.md,tests/workshop-function-trial.test.js,docs/workshop-functions-audit.md
