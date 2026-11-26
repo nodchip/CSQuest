@@ -3,23 +3,34 @@ export const linearBoundedLevel={id:'archive-linear-bounded',number:'697',kind:'
 // The position at length denotes the right boundary, not a writable tape cell.
 export function boundedTrace(a,b,c,steps=128){
  if(![a,b,c].every(n=>Number.isInteger(n)&&n>=0&&n<=3)||!Number.isInteger(steps)||steps<0||steps>128)throw new RangeError('入力または手数が不正です。');
- const tape=[...'a'.repeat(a)+'b'.repeat(b)+'c'.repeat(c)]; let head=0,phase='a',count=0;
+ return runBoundedTape('a'.repeat(a)+'b'.repeat(b)+'c'.repeat(c),steps);
+}
+
+export function boundedWordTrace(word){
+ if(!/^a*b*c*(?![\s\S])/.test(word))return {tape:[...word],head:0,phase:'reject',steps:0,marked:[],ordered:false};
+ const marked=[];
+ const result=runBoundedTape(word,Infinity,(position,tape)=>marked.push({position,tape:tape.join('')}));
+ return {...result,marked,ordered:true};
+}
+
+function runBoundedTape(word,steps,onMark){
+ const tape=[...word]; let head=0,phase='a',count=0;
  while(count<steps&&!['accept','reject'].includes(phase)){
   const ch=tape[head];
   if(phase==='a'){
    if(head===tape.length)phase='accept';
    else if(ch==='X')head++;
-   else if(ch==='a'){tape[head]='X';head++;phase='b';}
+   else if(ch==='a'){tape[head]='X';onMark?.(head,tape);head++;phase='b';}
    else phase='verify';
   }else if(phase==='b'){
    if(head===tape.length)phase='reject';
    else if(ch==='a'||ch==='Y')head++;
-   else if(ch==='b'){tape[head]='Y';head++;phase='c';}
+   else if(ch==='b'){tape[head]='Y';onMark?.(head,tape);head++;phase='c';}
    else phase='reject';
   }else if(phase==='c'){
    if(head===tape.length)phase='reject';
    else if(ch==='b'||ch==='Z')head++;
-   else if(ch==='c'){tape[head]='Z';phase='return';}
+   else if(ch==='c'){tape[head]='Z';onMark?.(head,tape);phase='return';}
    else phase='reject';
   }else if(phase==='return'){
    if(head===0)phase='a';else head--;

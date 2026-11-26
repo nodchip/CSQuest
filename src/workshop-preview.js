@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runBoundedCompare,runBoundedMark,runBoundedRewrite,runBoundedSearch} from './archive-bounded-scroll.js';
 import {runMirrorCompare,runMirrorPairs,runMirrorSplit,runMirrorStart} from './archive-mirror-rules.js';
 import {runBridgeCompare,runBridgeEntry,runBridgeLoop,runBridgeShortcut} from './archive-state-elimination.js';
 import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-nested-work.js';
@@ -4846,6 +4847,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'bounded-mark-three':{button:'archive-bounded-scroll-trial',label:'入力の帯で試す',success:'帯の中で三色を照合しました',run:runBoundedMark},
+ 'bounded-derive-three':{button:'archive-bounded-scroll-trial',label:'選んだ順で書き換える',success:'書き換えの札で aabbcc を作れました',run:runBoundedRewrite},
+ 'bounded-compare-three':{button:'archive-bounded-scroll-trial',label:'門と文法を比べる',success:'空の列の扱いを見分けました',run:runBoundedCompare},
+ 'bounded-search-three':{button:'archive-bounded-scroll-trial',label:'書き換えの候補を調べる',success:'どこまで調べればよいか確かめました',run:runBoundedSearch},
  'mirror-select-start':{button:'archive-mirror-rules-trial',label:'門の始まりと終わりを試す',success:'文法の開始変数を決めました',run:runMirrorStart},
  'mirror-pair-moves':{button:'archive-mirror-rules-trial',label:'組み合わせた規則で試す',success:'札を積む動きと取る動きを組にしました',run:runMirrorPairs},
  'mirror-join-paths':{button:'archive-mirror-rules-trial',label:'つないだ規則で試す',success:'同じ状態を境目に道をつなぎました',run:runMirrorSplit},

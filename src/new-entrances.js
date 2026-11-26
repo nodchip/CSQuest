@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {boundedCheckCards,boundedCompareCards,boundedRewriteCards,boundedSearchCards} from './archive-bounded-scroll.js';
 import {mirrorCompareCards,mirrorPairCards,mirrorSplitCards,mirrorStartCards} from './archive-mirror-rules.js';
 import {bridgeCompareCards,bridgeEntryCards,bridgeLoopCards,bridgeShortcutCards} from './archive-state-elimination.js';
 import {nestBoundCards,nestGrammarCards,nestRuleCards,nestTraceCards} from './archive-nested-work.js';
@@ -445,6 +446,16 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-bounded-scroll':{region:'archive',title:'三色の帯を決められた広さで照合する',goal:'入力と同じ長さの帯で三色を調べ、書き換えの文法と比べる',person:'aoi',
+  endingAlt:'アオイが三色の印を二枚ずつ並べた帯を旅人に渡す',
+  intro:'三色の目印 a・b・c が、色ごとにまとまって、同じ数ずつ並ぶ巻物を通します。ここでは巻物の上に印を書き替えられます。端の外には書けません。',
+  lesson:'線形拘束オートマトンは、入力の長さに応じた広さで読み書きします。三色の巻物は、同じ長さの帯の上で印を付け直して調べられます。長さを減らさない１型文法でも、三色が同数になる巻物を作れます。',
+  scenarios:[
+   {...scenario('門が aabbcc を通し、aabbc と abcabc を拒否できるようにします。入力のマスだけで照合する規則を３つ選びましょう。',boundedCheckCards,[0,1,2],'使い終えた印は、そのマスの上で別の文字に書き替えられます。'),operationTrial:'bounded-mark-three'},
+   {...sequence('書き換えの最初は S です。a を二つ作り、その後ろに途中の印 B を二つ、C を二つ並べましょう。aaBBCC を作るまでの札を順に３枚選んでください。',boundedRewriteCards,[0,1,2],'まず S を残して１組増やし、次の書き換えで S を使い切ります。'),operationTrial:'bounded-derive-three'},
+   {...scenario('帯の門は、空の列も受け入れます。文法は S から始め、ここで使った規則では長さを減らせません。両方の結果と１型文法について、正しい説明を３つ選びましょう。',boundedCompareCards,[0,1,2],'空の列を作る特別な規則は、右辺に現れない開始記号だけに使えます。'),operationTrial:'bounded-compare-three'},
+   {...scenario('門と文法で、調べる候補を絞れるのはなぜでしょうか。帯の機械と書き換えの探索について、正しい説明を３つ選びましょう。',boundedSearchCards,[0,1,2],'同じ状態と位置と帯の内容に戻ることはあっても、すでに調べた組は繰り返し調べずに済みます。'),operationTrial:'bounded-search-three'},
   ]},
  'archive-mirror-rules':{region:'archive',title:'鏡合わせの門から文法を作る',goal:'札を積む動きと取り出す動きを組にして、門が通す並びを文法で表す',person:'aoi',
   endingAlt:'アオイと旅人が、両側に赤と青の花印を鏡合わせに並べた巻物を広げる',
