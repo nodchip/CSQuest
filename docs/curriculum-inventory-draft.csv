@@ -1064,8 +1064,8 @@ DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBM
 DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,検証済み,依頼 `valley-query-cards` で札から文を組み、結果を表示して条件を変えられる。ゲームは固定模型で、画面に出る文を SQLite で照合した。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,部分,依頼463で固定結果をカーソルで読み、終端と解放を操作。SQL の送信や実接続、プログラムの作成は対象外。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,検証済み,`valley-query-cards` で選択・射影・直積・結合・別名・和・共通部分・差・除算を SQL と比較する。式の自由構成と同値変形の証明は評価外。,coverage-dm-querying.md,11,原典照合結果は監査記録参照
-DM-Querying:トピック:KA Core:3a,DM,DM-Querying,トピック,KA Core,3a,制約を含む SQL データ定義,部分,依頼464・465・472で参照、NULL、範囲等の制約を操作。SQL による定義と一般の制約・トリガは未評価。,coverage-dm-querying.md,12,原典照合結果は監査記録参照
-DM-Querying:トピック:KA Core:3b,DM,DM-Querying,トピック,KA Core,3b,SQL の更新操作,部分,依頼520の API 更新に加え、1073で条件付き更新、NULL、制約違反と取消しを操作。SQL の記述や任意条件での更新は未評価。,coverage-dm-querying.md,13,原典照合結果は監査記録参照
+DM-Querying:トピック:KA Core:3a,DM,DM-Querying,トピック,KA Core,3a,制約を含む SQL データ定義,検証済み,`valley-schema-cards` で列の定義と制約を選び、追加に通る行と拒否する行を比較する。,coverage-dm-querying.md,12,原典照合結果は監査記録参照
+DM-Querying:トピック:KA Core:3b,DM,DM-Querying,トピック,KA Core,3b,SQL の更新操作,検証済み,`valley-schema-cards` で追加、対象を指定した更新、削除を試す。更新での制約違反も検査する。,coverage-dm-querying.md,13,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:4,DM,DM-Querying,トピック,Non-core,4,関係論理,部分,1295で条件を満たす配達が少なくとも１件存在する村を操作。一般の論理式、安全性、全称や自由な問い合わせは未評価。,coverage-dm-querying.md,14,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:5,DM,DM-Querying,トピック,Non-core,5,QBE と第４世代環境,部分,1295で村・束数・返す項目を札で選ぶ代替体験。実際の QBE と第４世代環境の機能は未評価。,coverage-dm-querying.md,15,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:6,DM,DM-Querying,トピック,Non-core,6,一般言語からの非手続き問い合わせの呼出し,部分,依頼463で固定結果を反復する模型。呼出し方法の比較と実言語での実行は未評価。,coverage-dm-querying.md,16,原典照合結果は監査記録参照
@@ -1074,8 +1074,8 @@ DM-Querying:トピック:Non-core:8,DM,DM-Querying,トピック,Non-core,8,ス�
 DM-Querying:学習成果:CS Core:1,DM,DM-Querying,学習成果,CS Core,1,選択・射影・結合・和・共通・差・除算を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で選択・射影・結合の句を並べ、和・共通・差・除算で適する句を選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,24,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:2,DM,DM-Querying,学習成果,CS Core,2,入れ子の問い合わせの相関を判別,部分,依頼462で村を参照する／参照しない存在判定と空の台帳を比較。任意の SQL の分析は未評価。,coverage-dm-querying.md,25,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プログラムで取得結果を反復,部分,依頼463で２行・０行のカーソルを進め、合計し閉じる。実言語・接続・例外処理は対象外。,coverage-dm-querying.md,26,原典照合結果は監査記録参照
-DM-Querying:学習成果:KA Core:4,DM,DM-Querying,学習成果,KA Core,4,制約と削除・更新トリガを含むスキーマを SQL で定義,部分,依頼464・465・472で固定した制約や削除時の動作を比較。SQL の定義やトリガの作成は対象外。,coverage-dm-querying.md,27,原典照合結果は監査記録参照
-DM-Querying:学習成果:KA Core:5,DM,DM-Querying,学習成果,KA Core,5,組を更新する SQL を作る,部分,1073で５条件と３変更から選び、対象行を確認して確定・取消しする代替体験。SQL や任意条件の記述は直接評価しない。,coverage-dm-querying.md,28,原典照合結果は監査記録参照
+DM-Querying:学習成果:KA Core:4,DM,DM-Querying,学習成果,KA Core,4,制約と削除・更新トリガを含むスキーマを SQL で定義,ゲーム内の代替評価を検証済み,`valley-schema-cards` で制約を組み立て、発火条件と変更前後の記録に合うトリガを選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,27,原典照合結果は監査記録参照
+DM-Querying:学習成果:KA Core:5,DM,DM-Querying,学習成果,KA Core,5,組を更新する SQL を作る,ゲーム内の代替評価を検証済み,`valley-schema-cards` で WHERE と更新値の組を選び、制約違反で元の行が保持される場合を試す。任意の式の記述は評価外。,coverage-dm-querying.md,28,原典照合結果は監査記録参照
 DM-Relational:トピック:CS Core:1,DM,DM-Relational,トピック,CS Core,1,実体・参照整合性、候補キーとスーパーキー,部分,依頼464・466・471で参照と候補キー、472で４種類の制約を固定例で操作。一般の制約設計は未評価。,coverage-dm-relational.md,9,原典照合結果は監査記録参照
 DM-Relational:トピック:CS Core:2,DM,DM-Relational,トピック,CS Core,2,関係データベースの設計,部分,依頼67・101・102で重複、分割と一意性を比較。一般の要件からの設計は未評価。,coverage-dm-relational.md,10,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:3,DM,DM-Relational,トピック,KA Core,3,概念スキーマから関係スキーマへの対応,部分,依頼101・102で多対多・１対多・１対１の固定例。任意の概念図の変換は未評価。,coverage-dm-relational.md,11,原典照合結果は監査記録参照
@@ -1091,7 +1091,7 @@ DM-Relational:トピック:Non-core:8b,DM,DM-Relational,トピック,Non-core,8b
 DM-Relational:トピック:Non-core:8c,DM,DM-Relational,トピック,Non-core,8c,表現理論,未照合,対応する体験と一般の理論は未確認。,coverage-dm-relational.md,21,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関係モデルの特徴を説明,部分,依頼13・67の行と結合の固定例。一般の特徴や自由な説明は未評価。,coverage-dm-relational.md,27,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:2,DM,DM-Relational,学習成果,CS Core,2,外部キーとスーパーキーの違いを論じる,部分,依頼471で一意性と参照先を比較。一般の制約・自由な議論は未評価。,coverage-dm-relational.md,28,原典照合結果は監査記録参照
-DM-Relational:学習成果:CS Core:3,DM,DM-Relational,学習成果,CS Core,3,整合性制約の種類を列挙,部分,依頼472で必須・範囲・一意性・参照を選択。自由な列挙と他の制約は未評価。,coverage-dm-relational.md,29,原典照合結果は監査記録参照
+DM-Relational:学習成果:CS Core:3,DM,DM-Relational,学習成果,CS Core,3,整合性制約の種類を列挙,ゲーム内の代替評価を検証済み,`valley-schema-cards` で主キー・一意性・参照・必須・値域を選び、どの行に効くかを比較する。自由な列挙は評価外。,coverage-dm-relational.md,29,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:4,DM,DM-Relational,学習成果,KA Core,4,１対１・１対多・多対多を含む概念スキーマから関係スキーマを作る,部分,依頼101・102の固定された関係と制約を選択。任意の概念スキーマからの構築は未評価。,coverage-dm-relational.md,30,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:5,DM,DM-Relational,学習成果,KA Core,5,関係と索引に適切なファイル構造を対応づける,部分,依頼469で固定された配置・範囲について走査を選択。一般のファイル構造の設計は未評価。,coverage-dm-relational.md,31,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:6,DM,DM-Relational,学習成果,KA Core,6,関数従属性理論によるキー概念の一般化を説明,部分,依頼466で閉包・候補キー・最小性を操作。自由な説明や一般の理論は未評価。,coverage-dm-relational.md,32,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
 import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
 import {replayListJourney,advanceListJourney} from './endgame-list-journey.js';
 import {replaySharingJourney,advanceSharingJourney} from './endgame-sharing-journey.js';
@@ -4869,6 +4870,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'sql-stock-schema':{button:'valley-schema-cards-trial',label:'８つの札で制約を試す',success:'表の５つの決まりが働きました',run:runSchemaCards},
+ 'sql-stock-insert':{button:'valley-schema-cards-trial',label:'選んだ札を追加する',success:'新しい在庫の札を保存できました',run:runStockInsert},
+ 'sql-stock-update':{button:'valley-schema-cards-trial',label:'束数の変更を試す',success:'１枚だけ束数を変更できました',run:runStockUpdate},
+ 'sql-stock-condition':{button:'valley-schema-cards-trial',label:'束数を減らしてみる',success:'束数の条件を守って変更できました',run:runStockCondition},
+ 'sql-stock-update-trigger':{button:'valley-schema-cards-trial',label:'４種類の変更を試す',success:'束数が変わったときだけ記録できました',run:runStockQuantityTrigger},
+ 'sql-stock-delete-trigger':{button:'valley-schema-cards-trial',label:'札を取り下げて箱を確かめる',success:'取り下げた札を保管できました',run:runStockDeleteTrigger},
  'sql-join-cards':{button:'valley-query-cards-trial',label:'組み立てた文を試す',success:'村名と束数を取り出せました',run:runQueryJoin},
  'sql-projection-cards':{button:'valley-query-cards-trial',label:'返る列と重複を確かめる',success:'村名を一度ずつ取り出せました',run:runQueryProjection},
  'sql-union-cards':{button:'valley-query-cards-trial',label:'朝夕の表を合わせる',success:'どちらかに届いた村がそろいました',run:choice=>runQuerySet(choice,1)},

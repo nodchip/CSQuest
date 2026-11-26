@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {valleyQuestGroups} from '../src/valley-quest-groups.js';
-test('未開放を含む55件の達成と現在受けられる件数を分ける',()=>{
- const local=['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-prepare-orders','valley-recover-reading','valley-database-pipeline','valley-query-cards'];
+test('未開放を含む56件の達成と現在受けられる件数を分ける',()=>{
+ const local=['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-prepare-orders','valley-recover-reading','valley-database-pipeline','valley-query-cards','valley-schema-cards'];
  const groups=valleyQuestGroups(local,false);
- assert.equal(groups.flatMap(g=>g.quests).length,55);assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);assert.equal(groups.every(g=>g.complete),false);
+ assert.equal(groups.flatMap(g=>g.quests).length,56);assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);assert.equal(groups.every(g=>g.complete),false);
  assert.ok(valleyQuestGroups(groups.flatMap(g=>g.quests),true).every(g=>g.complete));
 });
 test('三変数の行基本変形は同じ約束の達成後に開く',()=>{
@@ -17,6 +17,8 @@ test('SQL の札を並べる依頼は台帳の流れを調べてから開く',()
  const available=done=>valleyQuestGroups(done,false).flatMap(group=>group.available);
  assert.equal(available(['data-filter','data-join']).includes('valley-query-cards'),false);
  assert.equal(available(['valley-database-pipeline']).includes('valley-query-cards'),true);
+ assert.equal(available(['valley-database-pipeline']).includes('valley-schema-cards'),false);
+ assert.equal(available(['valley-query-cards']).includes('valley-schema-cards'),true);
 });
 test('各追加依頼は対応する二件を終えてから開く',()=>{
  for(const [id,inputs] of Object.entries({'valley-twophasejourney-compare':['valley-twophasejourney-crash','valley-twophasejourney-reject'],'valley-distributedjourney-compare':['valley-distributedjourney-all','valley-distributedjourney-semi'],'valley-quorumjourney-compare':['valley-quorumjourney-overlap','valley-quorumjourney-single'],'valley-shardjourney-compare':['valley-shardjourney-parity','valley-shardjourney-range'],'valley-replicajourney-compare':['valley-replicajourney-stale','valley-replicajourney-delivery'],'valley-rowbalance-same':['valley-rowbalance-one','valley-rowbalance-clash'],'valley-leftjoin-where':['valley-leftjoin-all','valley-leftjoin-on'],'valley-groupledger-compare':['valley-groupledger-count','valley-groupledger-sum'],'valley-sqlnull-compound':['valley-sqlnull-equal','valley-sqlnull-missing'],'valley-integrity-lab':['valley-query-lab','valley-tables-lab'],'valley-modeling-lookup':['valley-modeling-one','valley-modeling-many'],'valley-transaction-isolation':['valley-transaction-commit','valley-transaction-rollback'],'valley-query-compose':['valley-query-join','valley-query-select'],'valley-ledgersplit-name':['valley-ledgersplit-update','valley-ledgersplit-village'],'valley-journal-decide':['valley-journal-undo','valley-journal-redo']})){

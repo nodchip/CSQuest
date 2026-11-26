@@ -1,3 +1,4 @@
+import {conditionCards,deleteTriggerCards,quantityTriggerCards,schemaCards,stockInsertCards,stockUpdateCards} from './valley-schema-cards.js';
 import {queryDivisionCards,queryJoinCards,queryProjectionCards,querySetCards} from './valley-query-cards.js';
 import {databaseBufferCards,databaseComponentCards,databaseIndependenceCards,databaseJournalCards,databaseOrderCards,databasePlanCards} from './valley-database-pipeline.js';
 import {somGridMoveCards,somGridQualityCards,somGridReadCards,somGridScheduleCards,somGridWinnerCards} from './observatory-som-grid.js';
@@ -729,6 +730,18 @@ export const newEntrances={
    {...scenario('朝は A・B・B、夕は A・C です。朝と夕の両方で届いた村を答える札を選びましょう。',querySetCards,[2],'両方にある村だけを残す共通部分を使います。'),operationTrial:'sql-intersect-cards'},
    {...scenario('朝は A・B・B、夕は A・C です。朝に届いて、夕には届いていない村を答える札を選びましょう。',querySetCards,[3],'朝の表から夕の表にある村を除く差を使います。'),operationTrial:'sql-except-cards'},
    {...scenario('必要な薬草は薄荷（mint）とセージ（sage）。東の村には両方、北には薄荷だけ、川にはセージだけが届き、丘にはまだ何も届いていません。必要な薬草がすべて届いた村を選ぶには、どの条件を付けますか？',queryDivisionCards,[1],'届いていない必需品を内側の NOT EXISTS で探し、外側でも NOT EXISTS を使って、そのような必需品が一つもない村を残します。'),operationTrial:'sql-division-cards'},
+  ]},
+ 'valley-schema-cards':{region:'valley',title:'薬草台帳の決まりと変更の記録を作る',goal:'台帳の制約を選び、更新や削除に合わせて記録を残す',person:'yuno',
+  endingAlt:'ユノが取り下げた札を保管箱へしまい、旅人が新しい在庫の記録を付ける',
+  intro:'台帳係が増えて、同じ薬草の札を二度作ったり、別の村の束数を直したりすることがあるの。先に台帳の決まりを作って、どの札を直したかも後から分かるようにしたいな。',
+  lesson:'CREATE TABLE で列と制約を定め、INSERT・UPDATE・DELETE で行を変えます。主キーは行を識別し、外部キーは参照先を確認します。トリガは指定した変更をきっかけに動き、OLD や NEW から変更前後の値を読めます。',
+  scenarios:[
+   {...scenario('札番号は一意で、村番号・薬草・束数は必須。村番号は村の表にあり、束数は０以上です。同じ村と薬草の組は１枚までですが、別の村では同じ薬草を扱えます。表を作る札を５枚選びましょう。',schemaCards,[0,1,2,3,4],'PRIMARY KEY は札番号、REFERENCES は村番号の参照先、NOT NULL は必須、CHECK は束数の条件、UNIQUE は村と薬草の組に使います。'),operationTrial:'sql-stock-schema'},
+   {...scenario('いまの札は S1・A 村・薄荷５束、S2・A 村・セージ２束、S3・B 村・薄荷３束です。B 村にセージを０束から追加しましょう。mint は薄荷、sage はセージです。',stockInsertCards,[1],'A・B は存在する村です。B 村の薄荷はすでに入っています。０束のセージの行を加えましょう。'),operationTrial:'sql-stock-insert'},
+   {...scenario('元の台帳に戻して、A 村のセージの札 S2 だけに２束足しましょう。対象を指定する文を選びます。',stockUpdateCards,[2],'A 村を指定すると S1 も変更されます。札番号 S2 だけを WHERE に指定しましょう。'),operationTrial:'sql-stock-update'},
+   {...scenario('元の台帳から、５束ある札 S1 だけを４束減らします。S2 と S3 は４束未満です。どの文なら束数が負にならず、意図した変更が残りますか？',conditionCards,[0],'１行でも束数が負になると UPDATE 文全体が取り消されます。対象は５束ある札だけです。'),operationTrial:'sql-stock-condition'},
+   {...scenario('束数が実際に変わった後だけ、変更前後の束数を別の表に控えます。薬草名だけを直したときや、同じ束数を入れ直したときは控えを取りません。トリガの条件と記録する値の組を選びましょう。',quantityTriggerCards,[1],'UPDATE OF quantity で束数を指定した変更を拾い、WHEN で変更前 OLD と変更後 NEW の束数を比べます。'),operationTrial:'sql-stock-update-trigger'},
+   {...scenario('札 S2 を台帳から取り下げます。削除が終わった後、消えた行の札番号と束数を保管箱に移すトリガを選びましょう。',deleteTriggerCards,[0],'削除の直後は AFTER DELETE です。取り下げた行の値は OLD にあります。'),operationTrial:'sql-stock-delete-trigger'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',
