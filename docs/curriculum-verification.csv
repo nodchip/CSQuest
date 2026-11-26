@@ -71,3 +71,5 @@ NC-SingleHop:outcome:ka-core:1,tower-direct-link,docs/endgame-direct-link-audit.
 NC-SingleHop:outcome:ka-core:3,tower-direct-link,docs/endgame-direct-link-audit.md,tests/new-entrances.test.js,docs/endgame-direct-link-audit.md
 NC-SingleHop:topic:ka-core:3,tower-shared-channel,docs/endgame-shared-channel-audit.md,tests/new-entrances.test.js,docs/endgame-shared-channel-audit.md
 NC-SingleHop:outcome:ka-core:2,tower-shared-channel,docs/endgame-shared-channel-audit.md,tests/new-entrances.test.js,docs/endgame-shared-channel-audit.md
+NC-SingleHop:topic:ka-core:4,tower-wired-wireless,docs/endgame-wired-wireless-audit.md,tests/new-entrances.test.js,docs/endgame-wired-wireless-audit.md
+NC-SingleHop:outcome:ka-core:4,tower-wired-wireless,docs/endgame-wired-wireless-audit.md,tests/new-entrances.test.js,docs/endgame-wired-wireless-audit.md

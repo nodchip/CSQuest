@@ -197,3 +197,35 @@ test('shared channel compares collision, retry and fixed scheduling decisions',(
  assert.match(quest.scenarios[3].prompt,/約25％.*約42％/);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[1,2]}),true);
 });
+
+test('Ethernet and Wi-Fi choices cover frame validation and medium access',()=>{
+ const id='tower-wired-wireless',quest=newEntrances[id];
+ const answers=[[2,1,3,4,0],[0],[2],[0],[1],[2],[0],[1]];
+ const wrong=[[1,2,3,4,0],[2],[1],[1],[0],[0],[1],[0]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const frame=Buffer.concat([
+  Buffer.from('ffffffffffff02000000000a0806','hex'),
+  Buffer.from('000108000604000102000000000ac0000201000000000000c0000202','hex'),
+  Buffer.alloc(18)
+ ]);
+ const crc32=bytes=>{
+  let remainder=0xffffffff;
+  for(const byte of bytes){
+   remainder^=byte;
+   for(let bit=0;bit<8;bit++){
+    const feedback=(remainder&1)?0xedb88320:0;
+    remainder=(remainder>>>1)^feedback;
+   }
+  }
+  return (remainder^0xffffffff)>>>0;
+ };
+ assert.equal(frame.length+4,64);
+ assert.equal(crc32(frame),0xC0018DF7);
+ frame[frame.length-1]^=1;
+ assert.equal(crc32(frame),0xB706BD61);
+ assert.equal(validNewEntranceDrafts({}, {[id]:[2,1]}),true);
+});
