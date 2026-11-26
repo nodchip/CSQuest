@@ -129,3 +129,6 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .confusion-matrix th,
 .confusion-matrix td { border: 1px solid #849c81; padding: .3rem .15rem; overflow-wrap: anywhere; }
 .confusion-matrix th { background: #f1f6ee; }
+#archive-pattern-trial-results {
+  overflow-wrap: anywhere;
+}

@@ -18,6 +18,7 @@ import {bucketDistributionCards,countingDistributionCards,distributionCostCards,
 import {harborClosureCards,harborCycleCards,harborOrderCards,harborRoundTripCards,harborRouteText} from './harbor-dependencies.js';
 import {mountainCycleCards,mountainFloydCards,mountainPositiveRoads,mountainRewardRoads,mountainRouteCards,mountainStopCards} from './mountain-route-evidence.js';
 import {mountainForestCards,mountainSeparateMap,mountainTreeCards,mountainTreeCompareCards,mountainTreeMap} from './mountain-spanning-work.js';
+import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} from './archive-pattern-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -438,6 +439,20 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-pattern-work':{region:'archive',title:'巻物の重なる合図を見つける',goal:'見つかった文字を手がかりに、合図を見逃さず巻物を調べる',person:'aoi',
+  endingAlt:'アオイと見習いが、短い札を巻物に重ね、繰り返し現れる印を見つける',
+  intro:'巻物には、同じ合図が一部重なって現れることがあるの。調べ終えた文字を手がかりにして、合図を全部見つけましょう。',
+  lesson:'KMP 法は接頭辞と接尾辞の重なりを使い、巻物の位置を戻さず調べます。Boyer–Moore 法は合図の右から比べ、不一致の文字と一致した末尾の両方から、試す必要のない開始位置を除きます。',
+  scenarios:[
+   {...scenario('KMP 法で巻物 ABABAB から合図 ABAB を探します。合図の各部分について、先頭と末尾で一致する最長の長さを表にします。部分の全体と同じ長さは除きます。正しい表と使い方を１つずつ選びましょう。',
+    prefixPatternCards,[0,2],'最初の４文字で一致しますが、３文字目からも同じ合図が始まっています。'),operationTrial:'archive-pattern-prefix'},
+   {...scenario('Boyer–Moore 法で巻物 XBABABA の先頭に合図 ABABA を重ね、右から比べました。BABA は合い、先頭の X と A が違います。一致した末尾に合図を重ね直すには、次に何文字送りますか？',
+    suffixShiftCards,[1],'すでに合っている末尾の ABA と、合図の先頭の ABA を重ねてみましょう。'),operationTrial:'archive-pattern-suffix'},
+   {...scenario('同じ合図 ABABA を巻物 ZZZZZABABA の先頭に重ねます。右端は Z で、合図のどこにも Z はありません。この位置を手がかりにどう進みますか？',
+    badCharacterCards,[1],'この Z を合図のどの文字に重ねても外れます。合図の左端が Z より先に来る位置まで送れます。'),operationTrial:'archive-pattern-letter'},
+   {...scenario('巻物を１文字ずつ調べる方法と、表を使う２つの方法を比べます。調べる手間について正しい説明を３つ選びましょう。',
+    patternCostCards,[0,1,2],'巻物の並びによって飛び越せる範囲が変わります。合図ごとに、探索前の準備もあります。'),operationTrial:'archive-pattern-costs'},
   ]},
  'archive-distribution-work':{region:'archive',title:'宝石を数と桁と範囲で仕分ける',goal:'番号の性質に合わせて、到着順を守りながら宝石を仕分ける',person:'aoi',
   endingAlt:'アオイと見習いが木の仕切り箱に宝石を順に収める',

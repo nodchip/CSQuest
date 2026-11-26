@@ -83,6 +83,7 @@ import {runBucketDistribution,runCountingDistribution,runDistributionCosts,runRa
 import {runHarborClosure,runHarborCycle,runHarborRoundTrip,runHarborTaskOrder} from './harbor-dependencies.js';
 import {runMountainFloyd,runMountainFloydCycle,runMountainPredecessors,runMountainSettlements} from './mountain-route-evidence.js';
 import {runMountainKruskal,runMountainPrim,runMountainTreeCompare,runMountainTreeForest} from './mountain-spanning-work.js';
+import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,runArchiveSuffixShift} from './archive-pattern-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4839,6 +4840,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'archive-pattern-prefix':{button:'archive-pattern-trial',label:'重なりの表で試す',success:'重なる合図を見つけました',run:runArchivePrefixPattern},
+ 'archive-pattern-suffix':{button:'archive-pattern-trial',label:'合図を送って試す',success:'一致した末尾から送り幅を決めました',run:runArchiveSuffixShift},
+ 'archive-pattern-letter':{button:'archive-pattern-trial',label:'不一致の文字で試す',success:'合図にない文字を飛び越せました',run:runArchiveBadCharacter},
+ 'archive-pattern-costs':{button:'archive-pattern-trial',label:'巻物を変えて比べる',success:'照合ごとの比較回数を確かめました',run:runArchivePatternCosts},
  'grow-mountain-tree':{button:'mountain-spanning-trial',label:'この順で木を伸ばす',success:'プリム法で集落をつなげました',run:runMountainPrim},
  'join-mountain-trees':{button:'mountain-spanning-trial',label:'この順で集まりを結ぶ',success:'クラスカル法で集落をつなげました',run:runMountainKruskal},
  'compare-mountain-trees':{button:'mountain-spanning-trial',label:'建設費と移動費を比べる',success:'二つの目的に合う道を選べました',run:runMountainTreeCompare},

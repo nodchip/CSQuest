@@ -604,7 +604,7 @@ AL-Foundational:トピック:KA Core:15,AL,AL-Foundational,トピック,KA Core,
 AL-Foundational:トピック:KA Core:15a,AL,AL-Foundational,トピック,KA Core,15a,推移閉包,検証済み,Warshall 法で経由地を増やし、以前の段階の経路を組み合わせる。循環で自分に戻る場合と、孤立した地点を区別する。[検証記録](harbor-dependencies-audit.md),coverage-al-foundational.md,42,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:15b,AL,AL-Foundational,トピック,KA Core,15b,トポロジカルソート,検証済み,Kahn 法で入次数０の作業を選び、複数の正しい順を試す。循環上の作業と、その後で待つ作業を区別する。[検証記録](harbor-dependencies-audit.md),coverage-al-foundational.md,43,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16,AL,AL-Foundational,トピック,KA Core,16,照合,部分,154・169・714・914で文字列の固定例。一般の実装と分析は未評価。,coverage-al-foundational.md,44,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:KA Core:16a,AL,AL-Foundational,トピック,KA Core,16a,効率的な文字列照合,部分,714で KMP の重なり表、914で Boyer–Moore 系 Horspool 法の右端からの比較と送り幅を操作。完全な Boyer–Moore 法、一般の実装や計算量の証明は未評価。,coverage-al-foundational.md,45,原典照合結果は監査記録参照
+AL-Foundational:トピック:KA Core:16a,AL,AL-Foundational,トピック,KA Core,16a,効率的な文字列照合,検証済み,KMP の重なり表と Boyer–Moore の不一致文字・一致した末尾による送りを試す。重複した一致を検出し、入力による比較回数と前処理を区別する。[検証記録](archive-pattern-work-audit.md),coverage-al-foundational.md,45,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16b,AL,AL-Foundational,トピック,KA Core,16b,最長共通部分列,部分,169で表と復元。一般の解析は未評価。,coverage-al-foundational.md,46,原典照合結果は監査記録参照
 AL-Foundational:トピック:KA Core:16c,AL,AL-Foundational,トピック,KA Core,16c,正規表現照合,部分,154で限定された表現。一般の照合と計算量は未評価。,coverage-al-foundational.md,47,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:17,AL,AL-Foundational,トピック,Non-core,17,暗号関連アルゴリズム,部分,601で Web Crypto の SHA-256 と HMAC を比較。SHA-256 の内部アルゴリズムは未評価。,coverage-al-foundational.md,48,原典照合結果は監査記録参照
