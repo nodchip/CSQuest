@@ -3,12 +3,14 @@ import {transportRecovery} from './transport-needs.js';
 import {deviceTransmission} from './network-devices.js';
 import {frameStreamTrace,frameIssueTrace} from './message-frame.js';
 import {framePayload,makeEscapedFrame} from './frame-escaping.js';
+import {emergingOrbits,emergingResult} from './emerging-links.js';
 
 // Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
 const sequence=(prompt,choices,answer,hint)=>({...scenario(prompt,choices,answer,hint),mode:'sequence'});
 const hexBytes=bytes=>bytes.map(byte=>byte.toString(16).toUpperCase().padStart(2,'0')).join(' ');
 const escapedLinkFrame=makeEscapedFrame([false,true,true,false]);
+const satelliteMinimum=orbit=>Math.round(2*emergingResult('satellite','clear',orbit).ms);
 const smallNear=linkArrival('small','near').arrival;
 const smallWide=linkArrival('small','wide').arrival;
 const largeNear=linkArrival('large','near').arrival;
@@ -539,6 +541,29 @@ export const newEntrances={
    scenario('二つの塔が、公開の道で後から暗号に使う鍵を作りたいそうです。量子鍵配送を使う計画として正しいものをすべて選んでください。',
     ['量子信号を送り、測った記録の一部などから誤りの多さを評価する','量子信号を使えば、古典の通信で相手の確認をしなくてもよい','古典通信で相手を認証し、装置や誤りについての条件を満たせるときに鍵を作る','量子鍵配送だけで、アプリの記録や端末そのものも必ず守られる'],
     [0,2],'量子鍵配送は条件を満たすときに離れた地点で鍵を作る方法です。古典通信の認証や誤りの評価も必要です。作った鍵を使う通信や端末の保護は別に考えます。')]},
+ 'tower-propagation-paths':{region:'sky',title:'見通しの変わる通信路を選ぶ',goal:'衛星・ミリ波・可視光を、距離や遮蔽の条件で比べる',person:'alto',
+  endingAlt:'星空の観測台でアルトたちが反射板を調整し、遠くの塔に灯りがともる',
+  intro:'山の向こうの村と、谷の中の工房をつなぎたい。返事にかかる時間や、道を遮るものを調べて、場所ごとに通信路を選ぼう。',
+  lesson:'衛星回線では電波が通る距離が応答の速さに影響し、低軌道では地上から見える衛星が変わります。ミリ波と可視光では、直達路を遮る物や反射経路によって受信状態が変わります。軌道の高さだけで実際の遅延を決めず、設置場所で使える経路と通信の条件を測ります。',
+  scenarios:[
+   scenario(`二つの地上局は衛星１機を経由して往復します。高さ ${emergingOrbits.geo.altitude.toLocaleString('en-US')} km の静止衛星に地上から上り、地上へ下る区間が片道で１回ずつあります。光速を毎秒約30万 km として、往復の伝搬時間は少なくとも約何ミリ秒ですか？ 地上区間などは数えません。`,
+    ['約４ミリ秒','約239ミリ秒',`約${satelliteMinimum('geo')}ミリ秒`],
+    [2],'衛星へ上る距離と地上へ下る距離は、どちらも最低で高度と同じです。往復では高度４回分を進むので、約477ミリ秒が下限です。'),
+   scenario(`低軌道の例では高度 ${emergingOrbits.low.altitude} km、衛星区間の往復の下限は約 ${satelliteMinimum('low')} ミリ秒です。村の往復応答の目標は100ミリ秒以内です。二つの衛星の例について言えることはどれですか？`,
+    ['静止衛星の例は下限が100ミリ秒を超える。低軌道の例は下限に収まるが、実際の遅延は測る必要がある','低軌道なら処理時間も含めて、往復は必ず約８ミリ秒になる','電波の速さが同じなら、両方の往復応答時間は同じになる'],
+    [0],'電波の速さが同じでも、距離が違えば伝搬時間が違います。低軌道の下限は目標を下回りますが、実際の経路や他の処理で時間は増えます。'),
+   scenario('低軌道の衛星は、地上の村から見ると空を移動します。今つないでいる衛星が見えなくなったあとも通信するには、何を準備しますか？',
+    ['静止衛星と同じように、ずっと１機へ向けて使う','見えて通信できる別の衛星へ切り替えられるか、空が遮られないかを確かめる','低軌道では衛星が近いので、空が遮られても必ずつながる'],
+    [1],'低軌道の衛星が見える時間には限りがあります。通信を続けるには、次に使える経路や、山などによる空の遮り方を確認します。'),
+   scenario('工房のミリ波の測定では、受信できる下限は −90 dBm です。見通しがあると −80 dBm、木箱で遮ると −102 dBm、金属板の反射を使うと −85 dBm でした。受信できる測定はどれですか？',
+    ['木箱で遮った場合だけ','見通しがある場合だけ','見通しがある場合と、金属板の反射を使う場合'],
+    [2],'値が −90 dBm 以上なら、この試験では受信できます。反射経路は設置や角度に依存し、どんな遮蔽でも使えるとは限りません。'),
+   scenario('別の部屋では照明を使って可視光で送ります。この測定では受信の下限が0.01、直接の光は0.04、不透明な衝立の裏では0、白い壁の反射光を受けると0.02でした。衝立の裏で使えるのはどの方法ですか？',
+    ['反射光が受信器に届く位置に置く。この測定では下限を満たす','衝立が不透明でも、直接の光が衝立を通るのでそのまま使う','反射した光はどんな場合にも通信に使えない'],
+    [0],'この部屋の反射光は下限を上回っています。壁や受信器の位置、背景の光が変わると受信できるかも変わります。'),
+   scenario('谷の作業場では人や荷物が行き来します。ミリ波か可視光を採用する前に、試験しておくとよい項目をすべて選んでください。',
+    ['普段の位置に人や荷物を置いて、遮られたときの受信状態を測る','使えると思う反射経路で、受信器を置ける範囲を調べる','一度だけ良い値が出れば、機器や位置が変わっても同じとみなす','必要な応答時間と途切れ方を見て、使えないときの経路も検討する'],
+    [0,1,3],'見通しや反射が変わる条件と、利用者が必要とする応答や通信の継続を合わせて確認します。測定した条件を残すと、置き方を変えたときに比べられます。')]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){

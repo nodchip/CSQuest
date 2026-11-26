@@ -14,6 +14,7 @@ import {createDtnTrial,dtnStep} from '../src/delay-tolerant.js';
 import {createSdnTrial,sdnSend} from '../src/sdn-routes.js';
 import {teleportBranch,teleportCorrect,teleportInputs} from '../src/teleport.js';
 import {swapBranch,swapCorrect,swapCorrelations} from '../src/entanglement-swap.js';
+import {emergingResult} from '../src/emerging-links.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -224,6 +225,25 @@ test('intermittent delivery distinguishes direct contact, simultaneous relays an
  assert.equal(deliver('choice',['wait','c']).time,2);
  assert.equal(deliver('choice',['b','wait','c']).time,3);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[1,2]}),true);
+});
+
+test('propagation cases agree with the satellite and obstruction models',()=>{
+ const id='tower-propagation-paths',quest=newEntrances[id];
+ const answers=[[2],[0],[1],[2],[0],[0,1,3]];
+ const wrong=[[1],[1],[0],[1],[1],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(Math.round(2*emergingResult('satellite','clear','geo').ms),477);
+ assert.equal(Math.round(2*emergingResult('satellite','clear','low').ms),8);
+ assert.equal(quest.scenarios[0].choices[2],'約477ミリ秒');
+ for(const kind of ['millimeter','visible']){
+  assert.equal(emergingResult(kind,'blocked','geo').passes,false);
+  assert.equal(emergingResult(kind,'reflected','geo').passes,true);
+ }
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,5)},{[id]:[0,3]}),true);
 });
 
 test('programmable relays distinguish local forwarding, rule updates and network isolation',()=>{

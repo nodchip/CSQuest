@@ -7,7 +7,7 @@
 | 1 | KA Core | 中継塔で負荷分散、CDN、NAT、フィルタと学習モデルの警告を扱う。[確認記録](endgame-programmable-relay-audit.md) |
 | 2 | KA Core | 中継塔で SDN の制御・転送、規則の配り直し、VXLAN の識別子と包みを扱う。[確認記録](endgame-programmable-relay-audit.md) |
 | 3 | KA Core | 量子ネットワークのもつれ交換、損失と保持、テレポーテーション、鍵配送を扱う。[確認記録](endgame-quantum-link-audit.md) |
-| 4 | KA Core | 衛星、ミリ波、可視光。1161で衛星の伝搬距離と遮蔽・反射の固定例を比較。実機や一般の通信設計は未評価 |
+| 4 | KA Core | 衛星の往復時間の下限と切り替え、ミリ波・可視光の直達路および反射経路を比べる。実機の測定は未評価。[確認記録](endgame-propagation-paths-audit.md) |
 
 | 例示学習成果 | 区分 | 対応状況 |
 |---:|---|---|
