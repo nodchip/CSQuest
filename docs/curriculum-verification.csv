@@ -199,3 +199,5 @@ AL-Foundational:topic:ka-core:15.b,harbor-dependencies,docs/harbor-dependencies-
 AL-Foundational:topic:cs-core:13.a,mountain-route-evidence,docs/mountain-route-evidence-audit.md,tests/mountain-route-evidence.test.js,docs/mountain-route-evidence-audit.md
 AL-Foundational:topic:cs-core:13.b,mountain-spanning-work,docs/mountain-spanning-work-audit.md,tests/mountain-spanning-work.test.js,docs/mountain-spanning-work-audit.md
 AL-Foundational:topic:ka-core:16.a,archive-pattern-work,docs/archive-pattern-work-audit.md,tests/archive-pattern-work.test.js,docs/archive-pattern-work-audit.md
+AL-Foundational:topic:ka-core:16.b,archive-common-work,docs/archive-common-work-audit.md,tests/archive-common-work.test.js,docs/archive-common-work-audit.md
+AL-Strategies:topic:cs-core:1.e.iv,archive-common-work,docs/archive-common-work-audit.md,tests/archive-common-work.test.js,docs/archive-common-work-audit.md

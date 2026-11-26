@@ -84,6 +84,7 @@ import {runHarborClosure,runHarborCycle,runHarborRoundTrip,runHarborTaskOrder} f
 import {runMountainFloyd,runMountainFloydCycle,runMountainPredecessors,runMountainSettlements} from './mountain-route-evidence.js';
 import {runMountainKruskal,runMountainPrim,runMountainTreeCompare,runMountainTreeForest} from './mountain-spanning-work.js';
 import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,runArchiveSuffixShift} from './archive-pattern-work.js';
+import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4840,6 +4841,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'archive-common-candidates':{button:'archive-common-trial',label:'両方の巻物で試す',success:'共通する最も長い並びを見つけました',run:runCommonCandidates},
+ 'archive-common-cells':{button:'archive-common-trial',label:'表のマスに記録する',success:'小さい問いから長さの表を作れました',run:runCommonCells},
+ 'archive-common-trace':{button:'archive-common-trial',label:'二つの方向からたどる',success:'同じ長さの別の答えを見つけました',run:runCommonTrace},
+ 'archive-common-memory':{button:'archive-common-trial',label:'何回調べるか比べる',success:'同じ問いの答えを使い回せました',run:runCommonMemory},
  'archive-pattern-prefix':{button:'archive-pattern-trial',label:'重なりの表で試す',success:'重なる合図を見つけました',run:runArchivePrefixPattern},
  'archive-pattern-suffix':{button:'archive-pattern-trial',label:'合図を送って試す',success:'一致した末尾から送り幅を決めました',run:runArchiveSuffixShift},
  'archive-pattern-letter':{button:'archive-pattern-trial',label:'不一致の文字で試す',success:'合図にない文字を飛び越せました',run:runArchiveBadCharacter},

@@ -19,6 +19,7 @@ import {harborClosureCards,harborCycleCards,harborOrderCards,harborRoundTripCard
 import {mountainCycleCards,mountainFloydCards,mountainPositiveRoads,mountainRewardRoads,mountainRouteCards,mountainStopCards} from './mountain-route-evidence.js';
 import {mountainForestCards,mountainSeparateMap,mountainTreeCards,mountainTreeCompareCards,mountainTreeMap} from './mountain-spanning-work.js';
 import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} from './archive-pattern-work.js';
+import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -439,6 +440,20 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-common-work':{region:'archive',title:'二つの巻物から同じ順に印を拾う',goal:'途中の印を飛ばしながら、共通する最も長い並びを見つける',person:'aoi',
+  endingAlt:'アオイと見習いが、二つの巻物から拾った共通の印を小さな箱に並べる',
+  intro:'二つの巻物を比べて、どちらにも同じ順で現れる印の並びを残しましょう。途中の印は飛ばせます。できるだけ多く拾ってね。',
+  lesson:'最長共通部分列は、印の順序を保ちながら途中を飛ばして作ります。二つの先頭部分の長さを目印に、小さい問いの答えを表に記録する方法は動的計画法です。同じ長さの答えが複数ある場合は、表をたどる道順によって別の答えが見つかります。',
+  scenarios:[
+   {...scenario('巻物 ABCBDAB と BDCABA を調べます。順序を保って途中の印を飛ばせます。どちらからも拾える、最も長い並びを３つ選びましょう。',
+    commonCandidateCards,[0,1,2],'候補の印を一つずつ、左から順に拾えるか確かめましょう。同じ文字が並んでいなくても、出てくる順を保てば拾えます。'),operationTrial:'archive-common-candidates'},
+   {...scenario('表に、二つの巻物の先頭から何文字かを使った場合の長さを記録します。空の巻物、末尾が同じとき、末尾が違うときの規則を１つずつ選びましょう。',
+    commonCellCards,[0,1,2],'二つの末尾の印が違うとき、両方を同時に拾えません。どちらかを先に外した二つの場合を比べます。'),operationTrial:'archive-common-cells'},
+   {...scenario('短い巻物 ABC と ACB の表をたどります。末尾は C と B で異なり、どちらの末尾を外しても表の値は２です。長さ２の並びを見つけるため、使える方向を２つ選びましょう。',
+    commonTraceCards,[0,1],'拾うのは両方の末尾が同じときです。どちらを外しても同じ長さを保てるなら、どちらへも進めます。'),operationTrial:'archive-common-trace'},
+   {...scenario('末尾を順に外して調べると、同じ組を何度も調べることがあります。答えを使い回す目印と、長さの表について正しい説明を３つ選びましょう。',
+    commonMemoryCards,[0,1,2],'二つの巻物でどの部分を比べているか、組として記録します。長さだけ分かればよい場合は、すでに参照し終わった昔の行は使いません。'),operationTrial:'archive-common-memory'},
   ]},
  'archive-pattern-work':{region:'archive',title:'巻物の重なる合図を見つける',goal:'見つかった文字を手がかりに、合図を見逃さず巻物を調べる',person:'aoi',
   endingAlt:'アオイと見習いが、短い札を巻物に重ね、繰り返し現れる印を見つける',
