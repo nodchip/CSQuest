@@ -123,9 +123,11 @@ async page=>{
   await click('#queue-finish');await click('#queue-back');
   stage='relay-internet-networks';
   await newQuest('tower-internet-networks');
+  stage='relay-network-devices';
+  await newQuest('tower-network-devices');
   const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')));
   const entries=['observatory-evaluate','archive-searches','forge-bits','valley-records','river-signals','garden-mosaic','guide-access','garden-sets','tower-forward','station-sharing','harbor-parallel','workshop-steps','tailor-testing','gate-access','guide-privacy','windmill-signals','observatory-devices','tower-name-lab','tower-http-request','tower-network-needs'];
-  entries.push('tower-layers-wrap','tower-layers-relay','tower-layers-route','tower-queue-lab','tower-internet-networks');
+  entries.push('tower-layers-wrap','tower-layers-relay','tower-layers-route','tower-queue-lab','tower-internet-networks','tower-network-devices');
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
   return {ok:saved.storyClimaxComplete&&saved.storyReflectionSeen&&saved.storyGatheringSeen&&!missingStories.length&&saved.completed.includes('garden-shelter')&&regions.every(r=>r.quests.every(q=>saved.completed.includes(q.id)))&&!errors.length&&!missing.length,stage,reverse,completed:saved.completed.length,missing,missingStories,errors};
  }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),body:(await p.locator('body').innerText()).slice(0,1500),errors};}

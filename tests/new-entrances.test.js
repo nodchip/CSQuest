@@ -53,3 +53,15 @@ test('weather updates prioritize timely delivery and maps prioritize capacity an
  assert.equal(checkNewEntrance(id,1,[0]),false);
  assert.equal(checkNewEntrance(id,1,[1]),false);
 });
+
+test('wireless bridging, Ethernet forwarding and routing require different choices',()=>{
+ const id='tower-network-devices';
+ const expected=[2,2,0,2,1,0];
+ assert.equal(newEntrances[id].scenarios.length,expected.length);
+ for(const [index,correct] of expected.entries()){
+  for(const choice of [0,1,2]){
+   assert.equal(checkNewEntrance(id,index,[choice]),choice===correct);
+  }
+ }
+ assert.match(newEntrances[id].scenarios[5].choices[0],/TTL を 4/);
+});

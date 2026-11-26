@@ -1,5 +1,6 @@
 import {linkArrival,linkChoices} from './link-choice.js';
 import {transportRecovery} from './transport-needs.js';
+import {deviceTransmission} from './network-devices.js';
 
 // Each request carries the facts needed to solve its situations.
 const scenario=(prompt,choices,answer,hint)=>({prompt,choices,answer,hint});
@@ -11,6 +12,9 @@ const largeWide=linkArrival('large','wide').arrival;
 const live=transportRecovery('datagram',false,false).delivered.join('・');
 const complete=transportRecovery('stream',false,true).delivered.join('・');
 const internetStops=['書庫の配信元','相互接続点（IXP）','村の接続事業者（ISP）','近くの配信拠点（CDN）','中継事業者'];
+const devicePorts=['Ｂの口だけ','ルーターの口だけ','Ｂとルーターの両方の口'];
+const localPortAnswer=kind=>[deviceTransmission(kind,'B').ports-1];
+const forwardedTtl=deviceTransmission('remote','G').ttl;
 export const newEntrances={
  'workshop-steps':{region:'workshop',title:'ノノへのお願いを並べる',goal:'お願いを順番にたどって目的地を確かめる',person:'lira',
   endingAlt:'矢印の札を並べたリラの横で、ノノが目印の灯りまでたどり着く',
@@ -107,6 +111,28 @@ export const newEntrances={
    scenario('村の ISP と書庫の網には、それぞれ何台ものルーターがあります。２つの網は相互接続点でつながりましたが、外へ知らせる経路の方針は別々に決めます。このとき、自律システム（AS）はどうなりますか？',
     ['相互接続点でつながったので１つの AS にまとまる','ルーター１台ごとに別の AS になる','外向けの経路方針を別々に持つので、２つの網は別々の AS のまま'],
     [2],'AS は外向けの経路方針を共通にする網のまとまりです。各 AS は、その方針に従う複数のルーターを持てます。')]},
+ 'tower-network-devices':{region:'sky',title:'知らせをつなぐ機器を見分ける',goal:'同じ LAN の通信と、別のネットワークへの通信を区別する',person:'alto',
+  endingAlt:'中継塔の作業台でアルトが光る灯りを見守る。窓の向こうでも中継の灯りがともる',
+  intro:'端末Ａが、塔の端末Ｂや、別の網にいる端末Ｃへ知らせを送るよ。区間ごとの届け先には MAC アドレスを使い、最終届け先は IP アドレスで表す。機器によって、どの情報を見て届けるかが違うんだ。',
+  lesson:`端末は知らせを作ったり受け取ったりし、アクセスポイントは無線の端末を LAN につなぎます。ハブは信号をほかの口へ繰り返し、スイッチは MAC アドレスを見てフレームを転送します。別の網へ送るときはルーターが宛先 IP アドレスを見て次の区間を決めます。この例の IPv4 パケットはルーターで TTL が５から${forwardedTtl}に変わり、新しいフレームで先へ進みました。`,
+  scenarios:[
+   scenario('無線で通信する端末Ａと有線の端末Ｂを同じ LAN につなぎたい。Ａから有線 LAN への入り口を用意する機器は？',
+    ['有線の信号を繰り返すハブ','別の網へ渡すルーター','無線アクセスポイント'],
+    [2],'この構成のアクセスポイントは、無線の端末と有線 LAN の間でフレームを渡します。'),
+   scenario('有線 LAN を使う別の試験です。端末Ａの信号がハブに届きました。ハブにはＡ、Ｂ、ルーターの３本の線があります。知らせはＢ宛てです。信号はどの口から出ますか？',
+    devicePorts,localPortAnswer('hub'),'ハブは入ってきた口以外の口に信号を繰り返します。それぞれの受け手は自分宛てのフレームか確かめます。'),
+   scenario('ハブを同じ３本の線につながるスイッチに替えました。スイッチはＢの MAC アドレスがＢの口にあると知っています。このフレームはどこへ送られますか？',
+    devicePorts,localPortAnswer('known'),'宛先 MAC が表にあるので、スイッチは覚えているＢの口へ送ります。'),
+   scenario('ふたたびＡがＢ宛てのフレームを送ります。今度は同じスイッチの表に、Ｂの MAC アドレスがありません。この１つの LAN では、スイッチはどこへ送りますか？',
+    devicePorts,localPortAnswer('unknown'),'宛先 MAC が表にないときは、入ってきた口以外の口へフレームを出します。Ｂから返事が来れば、その送信元 MAC と入ってきた口を覚えられます。'),
+   scenario('今度はＡから別の網のＣへ送ります。Ａは同じ LAN につながるルーターを次の中継先に選びました。Ａが送る IP パケットとフレームには、どの宛先を書きますか？',
+    ['宛先 IP はＣ、宛先 MAC もＣ','宛先 IP はＣ、宛先 MAC はルーターのＡ側','宛先 IP も宛先 MAC もルーターのＡ側'],
+    [1],'最終届け先はＣです。最初の LAN では、その LAN にいるルーターへフレームを渡します。'),
+   scenario('ルーターが受け取った IPv4 パケットは宛先Ｃ、TTL は５です。Ｃはルーターの向こう側の LAN につながっています。この模型では転送時に TTL を１減らします。ルーターは何を送りますか？',
+    [`送信元 MAC をルーターのＣ側、宛先 MAC をＣ、宛先 IP をＣ、TTL を ${forwardedTtl} にしたもの`,
+     `送信元 MAC をＡのまま、宛先 MAC をＣ、宛先 IP をＣ、TTL を ${forwardedTtl} にしたもの`,
+     '送信元 MAC をルーターのＣ側、宛先 MAC をＣ、宛先 IP をＣ、TTL を５のままにしたもの'],
+    [0],`ルーターは宛先 IP を見てＣ側に転送します。TTL を ${forwardedTtl} にし、その区間の送信元と宛先の MAC を使って新しいフレームで包みます。`)]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){
