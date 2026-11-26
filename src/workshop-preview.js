@@ -135,7 +135,8 @@ import {replayBoxCollection,advanceBoxCollection} from './endgame-box-collection
 import {gcCases} from './garbage-collection.js';
 import {refCounts} from './reference-counting.js';
 import {replayNondeterministicGate,advanceNondeterministicGate,nondeterministicWords} from './endgame-nondeterministic-gate.js';
-import {replayRetryEffect,advanceRetryEffect} from './endgame-retry-effect.js';
+import {replayRetryEffect,advanceRetryEffect,endToEndQuestions} from './endgame-retry-effect.js';
+import {endToEndActions,endToEndCases} from './end-to-end.js';
 import {replayRopeGcd,advanceRopeGcd,ropeGcdCases} from './endgame-rope-gcd.js';
 import {replayConfusionCards,advanceConfusionCards,confusionData,classificationMetrics,confusionComparison,repairClassifiers} from './endgame-confusion-cards.js';
 import {replayDialogRoute,advanceDialogRoute} from './endgame-dialog-route.js';
@@ -2525,12 +2526,55 @@ function adjacencyRouteLab(kind){
  const act=action=>{const next=[...history,action],value=replayAdjacencyRoute(kind,next);if(!value){const status=app.querySelector('#adjacency-route-status');status.textContent='出発と到着の向き、直接の道を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();adjacencyRouteLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else app.querySelector('#adjacency-route-status').focus({preventScroll:true});};
  app.querySelectorAll('[data-adjacency-route-action]').forEach(b=>b.onclick=()=>act(b.dataset.adjacencyRouteAction));app.querySelector('#adjacency-route-restart')?.addEventListener('click',()=>{state[key]=[];persist();adjacencyRouteLab(kind);app.querySelector('#adjacency-route-status').focus({preventScroll:true});});app.querySelector('#adjacency-route-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#adjacency-route-back').onclick=()=>show('sky');
 }
+function retryEffectTrace(progress){
+ const {trial,results,reviewIndex,done}=progress;
+ if(trial){
+  const places=['端点Ａ','中継塔１','中継塔２','端点Ｂ'];
+  const packet=trial.packet;
+  return `<h3 id="retryeffect-heading" tabindex="-1">${results.length+1} / 2　${endToEndCases[trial.id].name}</h3>
+   <p>順路は 端点Ａ → 中継塔１ → 中継塔２ → 端点Ｂ。返事は逆の順で戻ります。各中継塔はどちらへ渡すかを決めます。</p>
+   <p>移動中：${packet?`${packet.kind==='data'?'手紙':'返事'}は${places[packet.at]}にあります。`:'手紙も返事も移動していません。'}</p>
+   <p>Ａの送信 ${trial.attempt} 回。Ｂに到着 ${trial.arrivals} 回。Ｂが利用者へ渡した回数 ${trial.delivered} 回。</p>
+   ${trial.phase==='done'?'<button data-retryeffect-action="next-case">次へ進む</button>':
+    `<div class="actions">${Object.entries(endToEndActions).map(([id,label])=>`<button data-retryeffect-action="${id}">${label}</button>`).join('')}</div>`}`;
+ }
+ const counts=`<ul>${results.map(result=>`<li>${endToEndCases[result.id].name}。Ａの送信 ${result.attempt} 回、Ｂに到着 ${result.arrivals} 回、Ｂが利用者へ渡した回数 ${result.delivered} 回。</li>`).join('')}</ul>`;
+ if(done)return `<h3 id="retryeffect-heading" tabindex="-1">手紙と返事が消えた場合を比べました</h3>
+  ${counts}<ul>${endToEndQuestions.map(item=>`<li>${item.explanation}</li>`).join('')}</ul>
+  <button id="retryeffect-restart">もう一度試す</button>`;
+ const question=endToEndQuestions[reviewIndex];
+ return `<h3 id="retryeffect-heading" tabindex="-1">役割を考える ${reviewIndex+1} / ${endToEndQuestions.length}</h3>${counts}
+  <p>${question.prompt}</p><div class="actions">${Object.entries(question.options).map(([id,label])=>`<button data-retryeffect-action="review:${id}">${label}</button>`).join('')}</div>`;
+}
 function retryEffectLab(kind){
  const key={set:'retryEffectSetHistory',increment:'retryEffectIncrementHistory',key:'retryEffectKeyHistory'}[kind],id=`tower-retryeffect-${kind}`,title={set:'灯りを点灯にする',increment:'届けた数を増やす',key:'依頼番号で重複を調べる'}[kind],history=state[key]??[],p=replayRetryEffect(kind,history),effect=kind==='set'?`灯り：${p.lamp?'点灯':'消灯'}`:`届けた数：${p.number}`,phase=['依頼を送る前','依頼は届いて処理され、返事はまだ確認していない','最初の返事が消えた','同じ依頼を再送し、返事を受け取った','結果を確認した'][p.step];
- let body='';if(!p.done){if(p.step===0)body='<button data-retryeffect-action="send">依頼を送る</button>';else if(p.step===1)body='<button data-retryeffect-action="lose">返事が消える場面を進める</button>';else if(p.step===2)body='<button data-retryeffect-action="retry">同じ依頼を再送する</button>';else if(kind==='set')body='<p>点灯にする依頼を２回処理した後、灯りはどうなりますか？</p><div class="actions"><button data-retryeffect-action="answer:different">消灯に戻る</button><button data-retryeffect-action="answer:same">点灯のまま</button></div>';else body=`<p>同じ依頼を２回受け取った後、届けた数はいくつですか？</p><div class="actions"><button data-retryeffect-action="answer:two">２</button><button data-retryeffect-action="answer:one">１</button></div>`;}
- app.innerHTML=`<h1>${title}</h1>${dialogue('alto','返事が届かなかった依頼を、もう一度送ってみよう。')}<section class="panel"><h2>目標：同じ依頼を再送したときの効果を確かめる</h2><p>この固定模型では、最初の依頼は届いて処理された後に返事だけが消えます。再送も届き、返事を受け取ると仮定します。実際に返事が届かないだけでは、処理済みか未処理か分からない場合があります。</p><p>${kind==='set'?'依頼は「灯りを点灯状態にする」です。最初は消灯です。':kind==='increment'?'依頼は「届けた数を１増やす」です。最初の数は０で、受け取るたび増やします。':'依頼番号Ｋ付きの「届けた数を１増やす」です。最初の数は０で、この模型では同じ番号を記憶し、再送では加算しません。番号と処理結果を保持できる単一の動作中の塔を仮定します。'}</p><p>同じ依頼を繰り返しても依頼した効果が１回と同じ性質を冪等と呼びます。依頼の受信や処理が１回という意味ではなく、依頼の記録など別の副作用や返事まで同じとは限りません。番号の記憶によるこの例は、再起動・記録消失・同時到着を含む一般の一度だけの実行を保証しません。</p><p>状態：${phase}。${effect}。塔が受け取った依頼：${p.requests} 回。${kind==='key'?`番号Ｋ：${p.keyRecorded?'記憶済み':'未記憶'}。`:''}</p>${p.done?`<p>${kind==='set'?'２回受け取っても灯りを点灯にする効果は同じです。':kind==='increment'?'２回加算したため数は２です。': '同じ番号の再送を加算せず、数は１のままです。'}</p><button id="retryeffect-restart">もう一度試す</button>`:body}${p.done?'':'<button data-retryeffect-action="reset">最初から</button>'}<p id="retryeffect-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'依頼と返事の状態を確かめましょう。'}</p>${warning()}<p><button id="retryeffect-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="retryeffect-success"><h2 id="retryeffect-success">依頼達成<span class="success-detail">${title}</span></h2><p>${effect}。塔は依頼を２回受け取りました。</p>${dialogue('alto','再送の効果を確かめてくれてありがとう！')}<button id="retryeffect-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const first=()=>app.querySelector('[data-retryeffect-action]:not([data-retryeffect-action="reset"])')??app.querySelector('#retryeffect-status');const act=action=>{const next=advanceRetryEffect(kind,history,action),v=next&&replayRetryEffect(kind,next);if(!v){const status=app.querySelector('#retryeffect-status');status.textContent='塔が何回処理し、その結果がどう変わったか確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();retryEffectLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else first().focus({preventScroll:true});};
- app.querySelectorAll('[data-retryeffect-action]').forEach(b=>b.onclick=()=>act(b.dataset.retryeffectAction));app.querySelector('#retryeffect-restart')?.addEventListener('click',()=>{state[key]=[];persist();retryEffectLab(kind);first().focus({preventScroll:true});});app.querySelector('#retryeffect-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();app.querySelector('#retryeffect-status').focus({preventScroll:true});});app.querySelector('#retryeffect-back').onclick=()=>show('sky');
+ const comparing=kind==='key'&&p.step===4;
+ let body='';if(!p.done&&!comparing){if(p.step===0)body='<button data-retryeffect-action="send">依頼を送る</button>';else if(p.step===1)body='<button data-retryeffect-action="lose">返事が消える場面を進める</button>';else if(p.step===2)body='<button data-retryeffect-action="retry">同じ依頼を再送する</button>';else if(kind==='set')body='<p>点灯にする依頼を２回処理した後、灯りはどうなりますか？</p><div class="actions"><button data-retryeffect-action="answer:different">消灯に戻る</button><button data-retryeffect-action="answer:same">点灯のまま</button></div>';else body=`<p>同じ依頼を２回受け取った後、届けた数はいくつですか？</p><div class="actions"><button data-retryeffect-action="answer:two">２</button><button data-retryeffect-action="answer:one">１</button></div>`;}
+ app.innerHTML=`<h1>${title}</h1>${dialogue('alto','返事が届かなかった依頼を、もう一度送ってみよう。')}<section class="panel"><h2>目標：${comparing?'手紙と返事が消えたときの役割を比べる':'同じ依頼を再送したときの効果を確かめる'}</h2>${comparing?'':`<p>この固定模型では、最初の依頼は届いて処理された後に返事だけが消えます。再送も届き、返事を受け取ると仮定します。実際に返事が届かないだけでは、処理済みか未処理か分からない場合があります。</p><p>${kind==='set'?'依頼は「灯りを点灯状態にする」です。最初は消灯です。':kind==='increment'?'依頼は「届けた数を１増やす」です。最初の数は０で、受け取るたび増やします。':'依頼番号Ｋ付きの「届けた数を１増やす」です。最初の数は０で、この模型では同じ番号を記憶し、再送では加算しません。番号と処理結果を保持できる単一の動作中の塔を仮定します。'}</p><p>同じ依頼を繰り返しても依頼した効果が１回と同じ性質を冪等と呼びます。依頼の受信や処理が１回という意味ではなく、依頼の記録など別の副作用や返事まで同じとは限りません。番号の記憶によるこの例は、再起動・記録消失・同時到着を含む一般の一度だけの実行を保証しません。</p><p>状態：${phase}。${effect}。塔が受け取った依頼：${p.requests} 回。${kind==='key'?`番号Ｋ：${p.keyRecorded?'記憶済み':'未記憶'}。`:''}</p>`}${comparing?retryEffectTrace(p):p.done?`<p>${kind==='set'?'２回受け取っても灯りを点灯にする効果は同じです。':kind==='increment'?'２回加算したため数は２です。': '同じ番号の再送を加算せず、数は１のままです。'}</p><button id="retryeffect-restart">もう一度試す</button>`:body}${p.done?'':'<button data-retryeffect-action="reset">最初から</button>'}<p id="retryeffect-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.trial?p.trial.message:comparing?'':'依頼と返事の状態を確かめましょう。'}</p>${warning()}<p><button id="retryeffect-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="retryeffect-success"><h2 id="retryeffect-success">依頼達成<span class="success-detail">${title}</span></h2><p>${comparing?'どちらの場面でも、Ｂは利用者へ手紙を１回渡しました。':`${effect}。塔は依頼を２回受け取りました。`}</p>${comparing?questLearning('中継器は次の区間を選び、端点は返事や番号を使って再送と重複に対処します。'):''}${dialogue('alto','再送の効果を確かめてくれてありがとう！')}<button id="retryeffect-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const status=app.querySelector('#retryeffect-status');
+ const first=()=>app.querySelector('[data-retryeffect-action]:not([data-retryeffect-action="reset"])')??app.querySelector('#retryeffect-status');
+ const focusHeading=()=>(app.querySelector('#retryeffect-heading')??app.querySelector('#retryeffect-status')).focus();
+ if(comparing){const control=first();if(control!==status)(control.closest('.actions')??control).before(status);}
+ const act=action=>{
+  const next=advanceRetryEffect(kind,history,action);
+  if(!next){
+   status.textContent=p.trial?'手紙や返事の位置と、Ａが返事を待っているかを確かめましょう。'
+    :comparing?endToEndQuestions[p.reviewIndex].explanation:'塔が何回処理し、その結果がどう変わったか確かめましょう。';
+   status.focus();return;
+  }
+  const result=replayRetryEffect(kind,next);
+  state[key]=next;
+  if(result.done&&!state.completed.includes(id))state.completed.push(id);
+  persist();retryEffectLab(kind);
+  if(result.done){
+   if(comparing)focusHeading();
+   app.querySelector('#success-dialog').showModal();
+  }else if(kind==='key'&&result.step===4){
+   if(!comparing||result.trial?.id!==p.trial?.id||result.reviewIndex!==p.reviewIndex)focusHeading();
+   else app.querySelector('#retryeffect-status').focus();
+  }else first().focus({preventScroll:true});
+ };
+ app.querySelectorAll('[data-retryeffect-action]').forEach(b=>b.onclick=()=>act(b.dataset.retryeffectAction));app.querySelector('#retryeffect-restart')?.addEventListener('click',()=>{state[key]=[];persist();retryEffectLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#retryeffect-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#retryeffect-back').onclick=()=>show('sky');
 }
 function parityLanternLab(kind){
  const key={make:'parityLanternMakeHistory',single:'parityLanternSingleHistory',double:'parityLanternDoubleHistory'}[kind],id=`tower-paritylantern-${kind}`,title={make:'確認の灯りを用意する',single:'一つの変化を見つける',double:'二つの変化を調べる'}[kind],history=state[key]??[],p=replayParityLantern(kind,history),count=p.bits.reduce((a,b)=>a+b,0);
