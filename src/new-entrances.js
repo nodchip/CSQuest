@@ -1,3 +1,4 @@
+import {clusterMapNumberCards,clusterMapRoundCards,clusterMapScaleCards,clusterMapSpeciesCards,clusterMapStartsCards} from './observatory-cluster-map.js';
 import {learnedCurveCards,learnedForwardCards,learnedSpaceCards,learnedTransferCards,learnedUpdateCards} from './observatory-learned-features.js';
 import {basisAssumptionCards,basisCurveCards,basisProductCards,basisShapeCards,basisSquareCards} from './observatory-feature-basis.js';
 import {treeBagCards,treeBoostCards,treeForestCards,treeOobCards,treeVoteCards} from './observatory-tree-votes.js';
@@ -918,6 +919,17 @@ export const newEntrances={
    {...scenario('同じ４枚で調整を繰り返し、０・100・1000・2000回の記録を並べます。曲線の読み取り方について、正しい説明を３つ選びましょう。',learnedCurveCards,[0,1,3],'縦軸の値は、訓練に使った４枚で計算しています。'),operationTrial:'learned-curve'},
    {...scenario('中間層の二つの値を、横と縦の座標として描きます。調整前の二段目、調整後の一段目と二段目の図を比べ、正しい説明を３つ選びましょう。',learnedSpaceCards,[0,1,3],'同じ札でも、係数が変わると図に出る場所が変わります。'),operationTrial:'learned-space'},
    {...scenario('訓練した鏡を固定し、新しく手本を２枚だけ用意します。「縦と横の片方だけが明るいか」と「横が明るいか」の二つの分類を、別の８枚で試します。結果を読んで正しい説明を３つ選びましょう。',learnedTransferCards,[1,2,3],'２つの分類で、元の値と途中の段の値のどちらが役立つかは同じとは限りません。'),operationTrial:'learned-transfer'},
+  ]},
+ 'observatory-cluster-map':{region:'observatory',title:'二つの測定で水晶をまとめる',goal:'測定値の近さで組を作り、中心や目盛を変えて比べる',person:'sena',
+  endingAlt:'セナと旅人が、観測所で二つの丸い目印の周りに水晶を分けて置く',
+  intro:'今度の水晶には、種類を書いた札が付いていないよ。二つの目盛で測った値から、似たものを一緒にできるかな。置く場所の目印を決めて、近い水晶を寄せてみよう。',
+  lesson:'クラスタリングは、正解の種類を使わずに似た記録をまとめます。k-means は近い中心への割り当てと、平均への中心の移動を繰り返します。最初の中心、測定の尺度、組の数によって得られるまとまりが変わります。',
+  scenarios:[
+   {...scenario('水晶４個を二つの目盛で測りました。二つの組を作る k-means の手順として、正しい説明を３つ選びましょう。',clusterMapRoundCards,[0,2,3],'組の中心は、その組に入った水晶の二つの値の平均に動かします。'),operationTrial:'cluster-map-rounds'},
+   {...scenario('同じ４点で、最初の中心を横に離す場合と、縦に離す場合を試します。変わることについて正しい説明を３つ選びましょう。',clusterMapStartsCards,[0,2,3],'同じ点でも、近い中心が違うと、最初の組が変わることがあります。'),operationTrial:'cluster-map-starts'},
+   {...scenario('四つの水晶はそのままに、縦の目盛だけ10倍の細かさに替えました。距離と目盛について正しい説明を２つ選びましょう。',clusterMapScaleCards,[0,3],'どちらの軸の値が、距離を測るときに強く効くかを考えましょう。'),operationTrial:'cluster-map-scale'},
+   {...scenario('アヤメの花弁の長さと幅を使い、２組・３組・４組で計算します。結果から組の数を考えるとき、正しい説明を３つ選びましょう。',clusterMapNumberCards,[0,2,3],'中心から近くても、隣の組にも近い点が多いと、分かれ目が曖昧です。'),operationTrial:'cluster-map-number'},
+   {...scenario('種名を隠して２組を作り、取り置いた花の名前をあとで開きます。組と種名の関係について、正しい説明を３つ選びましょう。',clusterMapSpeciesCards,[1,2,3],'組には最初から種名が付いていません。あとで名前と照らし合わせてみましょう。'),operationTrial:'cluster-map-species'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

@@ -868,3 +868,5 @@ AI-ML:トピック:Non-core:22f,observatory-learned-features,検証済み,学習
 AI-ML:トピック:Non-core:23c,observatory-learned-features,検証済み,学習で獲得した二つの活性値を図にし、入力値と中間層を別の分類に使う。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
 AI-ML:学習成果:未記載:8,observatory-learned-features,検証済み,代替評価。順伝播、損失、連鎖律を使った更新と、学習後の表現の変化について正しい記述を選ぶ。自由記述は評価外。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
 AI-ML:学習成果:未記載:11,observatory-learned-features,検証済み,代替評価。ゲーム内で学習曲線と活性値の散布図を作り、軸と変化を読む。TensorBoard の設定や操作は評価外。,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,実装時の教材照合
+AI-ML:トピック:CS Core:1c.i,observatory-cluster-map,検証済み,種名を使わずに測定値で組を作り、目的に合う個数と後から照合した種名の違いを確かめる。２次元の教材で、高次元の実装や一般の収束証明は評価外。,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:24a,observatory-cluster-map,検証済み,２次元で割り当てと中心の平均への更新を行い、局所解、初期値、尺度、組の数、シルエットを比較する。２次元の教材で、高次元の実装や一般の収束証明は評価外。,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,実装時の教材照合

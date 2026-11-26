@@ -80,7 +80,7 @@ const chains={
   ['quantifiers','relations','logic-rules','garden-advanced','constraint','flowerunion','squareinduction','modulo-wheel']
  ],
  observatory:[
-  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14'],
+  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14','local-16'],
   ['local-2','forecast','probability','event-independence','threedraws','warningprior','statistics','variance','interquartile','regression','supervised','confusioncards','foldchoice','pcajourney','cluster'],
   ['agent','planning','local-search','descent','derivative','lightintegral','eulerlantern','guardian','reward-route','layers']
  ]

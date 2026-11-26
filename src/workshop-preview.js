@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {drawClusterMap,runClusterMapNumber,runClusterMapRounds,runClusterMapScale,runClusterMapSpecies,runClusterMapStarts} from './observatory-cluster-map.js';
 import {drawLearnedLoss,drawLearnedSpace,runLearnedCurve,runLearnedForward,runLearnedSpace,runLearnedTransfer,runLearnedUpdate} from './observatory-learned-features.js';
 import {runBasisAssumptions,runBasisCurve,runBasisProduct,runBasisShapes,runBasisSquare} from './observatory-feature-basis.js';
 import {runTreeBagging,runTreeBoosting,runTreeForest,runTreeOob,runTreeVotes} from './observatory-tree-votes.js';
@@ -4864,6 +4865,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'cluster-map-rounds':{button:'observatory-cluster-map-trial',label:'近い組に入れて中心を動かす',success:'近さと平均で組を作りました',run:runClusterMapRounds},
+ 'cluster-map-starts':{button:'observatory-cluster-map-trial',label:'最初の中心を変えて比べる',success:'出発点によって変わる組を比べました',run:runClusterMapStarts,draw:drawClusterMap},
+ 'cluster-map-scale':{button:'observatory-cluster-map-trial',label:'縦の目盛を変える',success:'目盛によって近さが変わりました',run:runClusterMapScale},
+ 'cluster-map-number':{button:'observatory-cluster-map-trial',label:'組の数を変えて試す',success:'三つのまとまり方を比べました',run:runClusterMapNumber},
+ 'cluster-map-species':{button:'observatory-cluster-map-trial',label:'名前を開いて組と比べる',success:'名前と測定値のまとまりを比べました',run:runClusterMapSpecies},
  'learned-forward':{button:'observatory-learned-features-trial',label:'札を二枚の鏡に通す',success:'二段の映り方と予測を確かめました',run:runLearnedForward},
  'learned-update':{button:'observatory-learned-features-trial',label:'鏡を一回調整する',success:'損失から各段の係数を更新しました',run:runLearnedUpdate},
  'learned-curve':{button:'observatory-learned-features-trial',label:'訓練の損失を曲線に描く',success:'調整とともに損失が変わりました',run:runLearnedCurve,draw:drawLearnedLoss},

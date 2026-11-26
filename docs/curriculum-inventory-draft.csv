@@ -121,7 +121,7 @@ AI-ML:トピック:CS Core:1a.i,AI,AI-ML,トピック,CS Core,1a.i,分類,検証
 AI-ML:トピック:CS Core:1a.ii,AI,AI-ML,トピック,CS Core,1a.ii,回帰,検証済み,明るさの目盛を数値で予測し、分類との違いと二つの回帰を試す。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,14,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:1b,AI,AI-ML,トピック,CS Core,1b,強化学習,部分,379で２状態の Q 更新。一般の手法は未評価。,coverage-ai-ml.md,15,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:1c,AI,AI-ML,トピック,CS Core,1c,教師なし学習,部分,380で固定点を群に分ける。一般の教師なし学習は未評価。,coverage-ai-ml.md,16,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:CS Core:1c.i,AI,AI-ML,トピック,CS Core,1c.i,クラスタリング,部分,380で一次元 k-means。一般の群数やデータは未評価。,coverage-ai-ml.md,17,原典照合結果は監査記録参照
+AI-ML:トピック:CS Core:1c.i,AI,AI-ML,トピック,CS Core,1c.i,クラスタリング,検証済み,種名を使わずに測定値で組を作り、目的に合う個数と後から照合した種名の違いを確かめる。[検証記録](observatory-cluster-map-audit.md),coverage-ai-ml.md,17,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:2,AI,AI-ML,トピック,CS Core,2,学習方法の限界、誤りの原因,部分,依頼495で出所不明の学習札と入力変更、554で実測 Iris の未学習の種類と距離による保留を比較。他の手法と一般の限界は未対応,coverage-ai-ml.md,18,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:CS Core:2a,AI,AI-ML,トピック,CS Core,2a,万能の学習法がないことと表現設計の影響,検証済み,同じ手本を保つ未観測の正解を全列挙し、一様なときの平均と偏りがあるときの差を比較する。[検証記録](observatory-feature-basis-audit.md),coverage-ai-ml.md,19,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:2b,AI,AI-ML,トピック,CS Core,2b,誤りの原因と決定不能性,部分,898で特徴と分類誤り、899で全入力の性質を停止問題から帰着して比較。一般の誤り原因・学習モデルの検証・自由な証明は未評価。,coverage-ai-ml.md,20,原典照合結果は監査記録参照
@@ -220,7 +220,7 @@ AI-ML:トピック:Non-core:23a,AI,AI-ML,トピック,Non-core,23a,手作りの�
 AI-ML:トピック:Non-core:23b,AI,AI-ML,トピック,Non-core,23b,基底展開,検証済み,二乗や積を追加した基底で係数を学び、曲がり方、組み合わせ効果、別の手本での誤差を比較する。[検証記録](observatory-feature-basis-audit.md),coverage-ai-ml.md,113,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:23c,AI,AI-ML,トピック,Non-core,23c,学習された表現,検証済み,学習で獲得した二つの活性値を図にし、入力値と中間層を別の分類に使う。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,114,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24,AI,AI-ML,トピック,Non-core,24,教師なし学習とクラスタリング,部分,依頼380で１次元・２群の k-means、937で固定分散の２成分ガウス混合と EM を操作。一般の手法や評価は未対応,coverage-ai-ml.md,115,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:Non-core:24a,AI,AI-ML,トピック,Non-core,24a,k-means,部分,380で一次元・２群。一般の群数やデータは未評価。,coverage-ai-ml.md,116,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:24a,AI,AI-ML,トピック,Non-core,24a,k-means,検証済み,２次元で割り当てと中心の平均への更新を行い、局所解、初期値、尺度、組の数、シルエットを比較する。[検証記録](observatory-cluster-map-audit.md),coverage-ai-ml.md,116,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24b,AI,AI-ML,トピック,Non-core,24b,ガウス混合モデル,部分,937で固定分散の２つの正規分布と混合比を比較。一般の次元・成分数・分散の推定は未評価。,coverage-ai-ml.md,117,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24c,AI,AI-ML,トピック,Non-core,24c,期待値最大化法,部分,937で所属確率の計算と重み付き平均・混合比の更新を反復。一般の EM や収束証明は未評価。,coverage-ai-ml.md,118,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24d,AI,AI-ML,トピック,Non-core,24d,自己組織化写像,部分,940で２次元入力と１次元４ノードの勝者・近傍更新を比較。一般の格子・学習率調整・収束は未評価。,coverage-ai-ml.md,119,原典照合結果は監査記録参照

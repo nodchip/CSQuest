@@ -286,3 +286,5 @@ AI-ML:topic:non-core:22.f,observatory-learned-features,docs/observatory-learned-
 AI-ML:topic:non-core:23.c,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
 AI-ML:outcome:unspecified:8,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
 AI-ML:outcome:unspecified:11,observatory-learned-features,docs/observatory-learned-features-audit.md,tests/observatory-learned-features.test.js,docs/observatory-learned-features-audit.md
+AI-ML:topic:cs-core:1.c.i,observatory-cluster-map,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,docs/observatory-cluster-map-audit.md
+AI-ML:topic:non-core:24.a,observatory-cluster-map,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,docs/observatory-cluster-map-audit.md
