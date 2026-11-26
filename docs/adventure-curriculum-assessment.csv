@@ -893,3 +893,8 @@ DM-Querying:トピック:CS Core:1b,valley-program-query,検証済み,Python の
 DM-Querying:トピック:Non-core:6,valley-program-query,検証済み,Python のライブラリ呼出しと C の埋め込み SQL を、２つの値を渡す同じ検索で比較する。固定の文のみ。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
 DM-Querying:学習成果:CS Core:2,valley-program-query,検証済み,代替評価。外側の別名を使う EXISTS、独立した EXISTS、内側に外側の別名がない IN を文と結果で区別する。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
 DM-Querying:学習成果:CS Core:3,valley-program-query,検証済み,代替評価。終端まで１行ずつ読み数量を足す処理を選び、０・１・２行と早期終了を比べる。プログラムの自由記述は評価外。,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:5,valley-transaction-rules,検証済み,四つの性質の対策を選び、複数の取引が同時に進むときの読み取り、確定と取消し、取引の再試行を比較する。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:6,valley-transaction-rules,検証済み,代替評価。原子性、一貫性、分離性、永続性を各場面の対策と対応づけ、変更後の状態を確認する。自由な列挙は評価外。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:2a,valley-transaction-rules,検証済み,SQL 標準と PostgreSQL の四つの水準を比較し、未確定読取り、反復不能読取り、ファントム、直列で起きない結果を操作する。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:2b,valley-transaction-rules,検証済み,ACID の定義を、途中の失敗、在庫不足、同時注文、確定後の停止の４場面、各対策のありなしで確認する。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合
+DM-Internals:学習成果:KA Core:2,valley-transaction-rules,検証済み,代替評価。性質の説明を、違反例に効く対策と在庫の結果に対応づける。自由な説明と実 DB の実装は評価外。,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,実装時の教材照合

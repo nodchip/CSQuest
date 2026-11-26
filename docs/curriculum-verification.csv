@@ -311,3 +311,8 @@ DM-Querying:topic:cs-core:1.b,valley-program-query,docs/valley-program-query-aud
 DM-Querying:topic:non-core:6,valley-program-query,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,docs/valley-program-query-audit.md
 DM-Querying:outcome:cs-core:2,valley-program-query,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,docs/valley-program-query-audit.md
 DM-Querying:outcome:cs-core:3,valley-program-query,docs/valley-program-query-audit.md,tests/valley-program-query.test.js,docs/valley-program-query-audit.md
+DM-Core:topic:cs-core:5,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
+DM-Core:outcome:cs-core:6,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
+DM-Internals:topic:ka-core:2.a,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
+DM-Internals:topic:ka-core:2.b,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md
+DM-Internals:outcome:ka-core:2,valley-transaction-rules,docs/valley-transaction-rules-audit.md,tests/valley-transaction-rules.test.js,docs/valley-transaction-rules-audit.md

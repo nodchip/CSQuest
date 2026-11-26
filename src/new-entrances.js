@@ -1,3 +1,4 @@
+import {acidRuleCards,isolationLevelCards} from './valley-transaction-rules.js';
 import {embeddedCards,hostBindCards,hostCorrelationCards,hostFlowCards,hostLoopCards} from './valley-program-query.js';
 import {conditionCards,deleteTriggerCards,quantityTriggerCards,schemaCards,stockInsertCards,stockUpdateCards} from './valley-schema-cards.js';
 import {queryDivisionCards,queryJoinCards,queryProjectionCards,querySetCards} from './valley-query-cards.js';
@@ -755,6 +756,17 @@ export const newEntrances={
    {...scenario('別の配達係は、C のプログラムに SQL を埋め込む道具を使います。C で決めた town と minimum の両方を PostgreSQL の埋め込み SQL に渡せる宣言はどれですか？',embeddedCards,[1],'変数名の前に : を付けます。引用符で囲うと、変数の値に置き換わりません。'),operationTrial:'sql-host-embedded'},
    {...scenario('４束以上の薬草がある村を調べます。内側の SELECT が外側の現在の村を参照する文を選びましょう。',hostCorrelationCards,[1],'内側の WHERE の中で、外側の村の別名 t を使う文を探しましょう。'),operationTrial:'sql-host-correlated'},
    {...scenario('今度は、内側の SELECT に外側の村を渡さず、４束以上の薬草がある村だけを返します。先に該当する村番号の集まりを求め、各村がそこに入るかを調べる文を選びましょう。',hostCorrelationCards,[2],'IN の左の t.id は外側の式です。かっこの内側で使っている表の別名を確認しましょう。'),operationTrial:'sql-host-uncorrelated'},
+  ]},
+ 'valley-transaction-rules':{region:'valley',title:'二つの窓口で薬草台帳を守る',goal:'取引の４性質と分離水準を使い、同時の作業でも記録と窓口を守る',person:'yuno',
+  endingAlt:'ユノと二人の担当者が薬草の台帳を片付け、北と南の窓口を開けている',
+  intro:'北と南の窓口が一つの台帳を使うことになったの。片方が作業している途中に、もう片方も同じ記録を読みます。二人がそれぞれ正しいつもりで作業しても、困ることが起きるかな？',
+  lesson:'取引では原子性、一貫性、分離性、永続性を守ります。分離水準によって、同時の取引で見える値や許される結果が変わります。直列化できなければ、取引を初めからやり直します。',
+  scenarios:[
+   {...scenario('台帳の４つの性質を守るため、途中の失敗、在庫不足、同時注文、確定直後の停止にそれぞれ備えます。性質に対応する対策を４枚選びましょう。',acidRuleCards,[0,2,3,5],'途中の失敗では全体を戻します。確定を伝える前に、再起動しても戻せる状態にしておきます。'),operationTrial:'tx-acid'},
+   {...scenario('在庫は５束。別の係が１束に変えてから取り消すまでの間にも、同じ札を読みます。SQL 標準で、未確定の１束を一度でも読める分離水準はどれですか？',isolationLevelCards,[0],'確定していない変更も読める水準を選びましょう。'),operationTrial:'tx-dirty'},
+   {...scenario('自分が最初に読んだ S1 は５束。その後に別の取引が４束に変えて確定します。変更を確定してから読み直したとき、４束が見える PostgreSQL の既定の分離水準を選びましょう。',isolationLevelCards,[1],'読み取る文を実行するたびに、その時点の確定済みの台帳を見る水準です。'),operationTrial:'tx-read-committed'},
+   {...scenario('３束以上ある札を読み直す間に、別の取引が新しく S4 を登録して確定します。PostgreSQL で自分の取引中は新しい札を見せない水準のうち、弱い方を選びましょう。',isolationLevelCards,[2],'最初の読み取りと同じ、確定済みの時点を保つ水準です。'),operationTrial:'tx-snapshot'},
+   {...scenario('北と南の担当が同時に「もう一人がいる」ことを確かめ、自分だけを休憩にします。読み取り時点を保つだけでは、両方が休憩できてしまいます。どの水準なら、直列と同じ結果になるまで確定を制限しますか？',isolationLevelCards,[3],'二人を一人ずつ処理した場合の結果を考えましょう。直列で起きない結果を止める水準を選びます。'),operationTrial:'tx-staff'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

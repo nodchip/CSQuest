@@ -22,23 +22,27 @@
       }
     },
     "DM-Core:トピック:CS Core:5": {
-      "date": "2026-11-04",
-      "status": "部分",
+      "date": "2026-11-27",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-dm-data-core.md",
-      "row_sha256": "76e1ff780756d8514d84b40e71e7ec7ba6a896ad69025ff913e8ab100afbdbdd",
+      "row_sha256": "5831d55a72c8fca5efe1cb9b5ddcdf162e8a3075073aa7687dc43f02b44aef13",
       "files": {
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
-        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890"
+        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
+        "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
+        "tests/valley-transaction-rules.test.js": "86385884a57fb77bbcc2f6ecffa178c0fa9532101318cfb6d9efeae41a02fad6"
       }
     },
     "DM-Core:学習成果:CS Core:6": {
-      "date": "2026-11-04",
-      "status": "完了",
+      "date": "2026-11-27",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-dm-data-core.md",
-      "row_sha256": "12b52628e3a1b9bbd6ea4002eabc70294141e7dac7664866f43112283188c593",
+      "row_sha256": "d1b828d47b6a93583b01d68e0414ecd59b14cf1f76aecb7e0a70ed2a880a6589",
       "files": {
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
-        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890"
+        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
+        "src/valley-transaction-rules.js": "14d4710e2104c0a22764f938e9bff7aefeee8a455efb4168f0002a69f5403f18",
+        "tests/valley-transaction-rules.test.js": "86385884a57fb77bbcc2f6ecffa178c0fa9532101318cfb6d9efeae41a02fad6"
       }
     },
     "NC-Applications:トピック:CS Core:3": {

@@ -1,3 +1,4 @@
+import {runAcidRules,runDirtyRead,runSnapshot,runStaffTransactions} from './valley-transaction-rules.js';
 import {runEmbeddedQuery,runHostBind,runHostCorrelation,runHostFlow,runHostLoop} from './valley-program-query.js';
 import {runSchemaCards,runStockCondition,runStockDeleteTrigger,runStockInsert,runStockQuantityTrigger,runStockUpdate} from './valley-schema-cards.js';
 import {runQueryDivision,runQueryJoin,runQueryProjection,runQuerySet} from './valley-query-cards.js';
@@ -4871,6 +4872,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'tx-acid':{button:'valley-transaction-rules-trial',label:'４つの場面で対策を試す',success:'台帳を守る４つの対策がそろいました',run:runAcidRules},
+ 'tx-dirty':{button:'valley-transaction-rules-trial',label:'変更前・未確定中・取消し後を読む',success:'未確定の束数が見える水準を見つけました',run:runDirtyRead},
+ 'tx-read-committed':{button:'valley-transaction-rules-trial',label:'同じ札を２回読む',success:'後から確定した束数を読み取れました',run:choice=>runSnapshot(choice,1)},
+ 'tx-snapshot':{button:'valley-transaction-rules-trial',label:'３束以上の札を２回探す',success:'同じ時点の台帳から札を読めました',run:choice=>runSnapshot(choice,2)},
+ 'tx-staff':{button:'valley-transaction-rules-trial',label:'二人の休憩を確定してみる',success:'窓口に担当者が残りました',run:runStaffTransactions},
  'sql-host-bind':{button:'valley-program-query-trial',label:'同じ文に３通りの値を渡す',success:'村番号と束数をそれぞれ渡せました',run:runHostBind},
  'sql-host-loop':{button:'valley-program-query-trial',label:'行を読み取って数を確かめる',success:'返った行の束数を合計できました',run:runHostLoop},
  'sql-host-flow':{button:'valley-program-query-trial',label:'通常とエラー時の順番を試す',success:'処理を終えたカーソルを閉じられました',run:runHostFlow},
