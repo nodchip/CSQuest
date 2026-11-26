@@ -1,4 +1,5 @@
 source_id,quest_ids,content_evidence,test_evidence,browser_evidence
+AR-Representation:topic:cs-core:3,forge-integer-unsigned;forge-integer-reading;forge-signedlamps-minus;forge-signedlamps-zero;forge-signedlamps-limit,docs/endgame-integers-audit.md,tests/endgame-integers.test.js,docs/endgame-integers-audit.md
 AR-Representation:outcome:cs-core:3,forge-signedlamps-minus;forge-signedlamps-zero;forge-signedlamps-limit,docs/endgame-signed-lamps-audit.md,tests/endgame-signed-lamps.test.js,docs/endgame-signed-lamps-audit.md
 MSF-Discrete:outcome:cs-core:5.b,mountain-ropegcd-first;mountain-ropegcd-second;mountain-ropegcd-third,docs/endgame-rope-gcd-audit.md,tests/endgame-rope-gcd.test.js,docs/endgame-rope-gcd-audit.md
 MSF-Linear:outcome:ka-core:2.c,garden-matrix-product-shape,docs/endgame-product-shape-audit.md,tests/endgame-product-shape.test.js,docs/endgame-product-shape-audit.md
