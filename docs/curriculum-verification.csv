@@ -267,3 +267,4 @@ AI-ML:topic:non-core:20.f.i,observatory-model-search,docs/observatory-model-sear
 AI-ML:topic:non-core:18.e,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
 AI-ML:topic:non-core:20.f.iii,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
 AI-ML:outcome:unspecified:7,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
+AI-ML:topic:non-core:18.a,observatory-decision-tree,docs/observatory-decision-tree-audit.md,tests/observatory-decision-tree.test.js,docs/observatory-decision-tree-audit.md

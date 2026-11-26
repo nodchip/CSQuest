@@ -849,3 +849,4 @@ AI-ML:トピック:Non-core:20f.i,observatory-model-search,検証済み,実測�
 AI-ML:トピック:Non-core:18e,observatory-probability-ranking,検証済み,点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:20f.iii,observatory-probability-ranking,検証済み,実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
 AI-ML:学習成果:未記載:7,observatory-probability-ranking,検証済み,代替評価。札でロジスティック回帰の更新を組み、学習と検証で予測器を選んで未使用の観測に適用する。ソースコードの自由記述は評価外。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:18a,observatory-decision-tree,検証済み,実測アヤメの分岐候補を重み付きジニ不純度で比較し、枝をたどって予測し、検証で枝刈りの強さを選ぶ。数値を予測する葉の平均も試す。欠損のある資料や任意の実装は評価外。,docs/observatory-decision-tree-audit.md,tests/observatory-decision-tree.test.js,実装時の教材照合

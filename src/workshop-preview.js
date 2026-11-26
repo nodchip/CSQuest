@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runDecisionGrow,runDecisionPrune,runDecisionRegression,runDecisionRoute,runDecisionSplits} from './observatory-decision-tree.js';
 import {drawRankingRoc,runRankingCalibration,runRankingFit,runRankingOdds,runRankingRoc,runRankingThresholds,runRankingTrain} from './observatory-probability-ranking.js';
 import {runSearchFolds,runSearchGrid,runSearchGroups,runSearchRandom,runSearchRefit} from './observatory-model-search.js';
 import {runPenaltyCoefficients,runPenaltyObjective,runPenaltyScale,runPenaltyValidation} from './observatory-penalty-tuning.js';
@@ -4860,6 +4861,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'decision-splits':{button:'observatory-decision-tree-trial',label:'境目の候補を比べる',success:'花の記録を分ける質問を選びました',run:runDecisionSplits},
+ 'decision-route':{button:'observatory-decision-tree-trial',label:'花の記録で質問をたどる',success:'答えに合わせて葉まで進みました',run:runDecisionRoute},
+ 'decision-grow':{button:'observatory-decision-tree-trial',label:'質問を増やして比べる',success:'木の深さと正解数を比べました',run:runDecisionGrow},
+ 'decision-prune':{button:'observatory-decision-tree-trial',label:'枝の減らし方を比べる',success:'検証の結果で枝を減らしました',run:runDecisionPrune},
+ 'decision-regression':{button:'observatory-decision-tree-trial',label:'明るさの予測を試す',success:'葉の平均から明るさを予測しました',run:runDecisionRegression},
  'ranking-odds':{button:'observatory-probability-ranking-trial',label:'点を確率に変換する',success:'予測の点から確率を求めました',run:runRankingOdds},
  'ranking-train':{button:'observatory-probability-ranking-trial',label:'手本で係数を更新する',success:'正解に近づくように係数を更新しました',run:runRankingTrain},
  'ranking-fit':{button:'observatory-probability-ranking-trial',label:'４つの候補を学習して比べる',success:'検証の損失で候補を選びました',run:runRankingFit},

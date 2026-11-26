@@ -1,3 +1,4 @@
+import {decisionGrowCards,decisionPruneCards,decisionRegressionCards,decisionRouteCards,decisionSplitCards} from './observatory-decision-tree.js';
 import {rankingCalibrationCards,rankingFitCards,rankingOddsCards,rankingRocCards,rankingThresholdCards,rankingTrainCards} from './observatory-probability-ranking.js';
 import {searchFoldCards,searchGridCards,searchGroupCards,searchRandomCards,searchRefitCards} from './observatory-model-search.js';
 import {penaltyCoefficientCards,penaltyObjectiveCards,penaltyScaleCards,penaltyValidationCards} from './observatory-penalty-tuning.js';
@@ -870,6 +871,17 @@ export const newEntrances={
    {...scenario('選んだ予測器を変えず、予測確率がしきい値以上の花をヴァージニカと判定します。取り置いた20件でしきい値を比べると、正しい説明はどの２つでしょうか。',rankingThresholdCards,[1,3],'確率は同じままで、しきい値以上の花だけを拾います。'),operationTrial:'ranking-thresholds'},
    {...scenario('しきい値の位置を順に変え、誤って拾った割合と正しく拾った割合を点にします。ROC 曲線とその下の面積（AUC）について、正しい説明を３つ選びましょう。',rankingRocCards,[0,2,3],'点の並び順を比べるため、１か所の判定だけでなく、すべてのしきい値を見ます。'),operationTrial:'ranking-roc'},
    {...scenario('点を 0.5 や２で割ってから確率にすると、花の並び順は同じでも、確率は変わります。確率の読み取りについて正しい説明を２つ選びましょう。',rankingCalibrationCards,[0,2],'たとえば同じ80％と出した観測をたくさん集めたとき、本当にその種類だった割合が８割に近いかを確かめます。'),operationTrial:'ranking-calibration'},
+  ]},
+ 'observatory-decision-tree':{region:'observatory',title:'花を見分ける質問を枝にする',goal:'記録をよく分ける質問を選び、少ない質問で鑑定する',person:'sena',
+  endingAlt:'セナと旅人が観測所で、二つのアヤメの籠に分かれる木製の仕分け器を整える',
+  intro:'花弁の長さを聞いて、それから幅を聞く。答えによって次に聞くことを変えられる仕分け器を作りたいの。まずは手本をうまく分けられる質問を見つけよう。',
+  lesson:'決定木は、訓練の記録を分ける質問を節に置き、質問の答えをたどって葉で予測します。分類なら葉の多数派、回帰なら葉の平均が使えます。枝を増やすほど手本に合わせやすくなるので、別の記録で木の大きさを選びます。',
+  scenarios:[
+   {...scenario('まず一つだけ質問します。長さや幅の境目の候補から、種類の混ざり具合をよく減らすものを選びます。候補を比べる手順として正しい説明を３つ選びましょう。',decisionSplitCards,[0,1,2],'件数の多い側の混ざり具合を、全体の結果にも大きく反映します。'),operationTrial:'decision-splits'},
+   {...scenario('真ん中の分かれ目を節、行き止まりを葉と呼びます。新しい花の種類を知るために、木をどうたどりますか。正しい説明を２つ選びましょう。',decisionRouteCards,[0,2],'一つの質問に答えるたびに、どちらか一方の枝へ進みます。'),operationTrial:'decision-route'},
+   {...scenario('はじめの質問で分けたあと、必要な側でさらに質問します。木を育てるとき、正しい説明を３つ選びましょう。',decisionGrowCards,[0,1,3],'その場で一番役立つ質問を選ぶ方法と、先の質問までまとめて考える方法では、結果が違うことがあります。'),operationTrial:'decision-grow'},
+   {...scenario('たくさん質問できる木を作りました。一部を葉に替えて枝を減らし、検証で比べます。枝を減らすときの正しい説明を３つ選びましょう。',decisionPruneCards,[0,2,3],'枝を切るか迷ったら、その先の質問を使った場合と、その場で予測を出す場合を比べます。'),operationTrial:'decision-prune'},
+   {...scenario('今度は花の種類の代わりに、照らした時間から水晶の明るさを数値で予測します。回帰の木について正しい説明を３つ選びましょう。',decisionRegressionCards,[0,2,3],'数値を予測するときは、葉に入った手本の値と予測のずれを数えます。'),operationTrial:'decision-regression'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

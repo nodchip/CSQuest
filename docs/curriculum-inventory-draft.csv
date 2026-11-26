@@ -181,7 +181,7 @@ AI-ML:トピック:KA Core:16d,AI,AI-ML,トピック,KA Core,16d,知的財産,�
 AI-ML:トピック:KA Core:16e,AI,AI-ML,トピック,KA Core,16e,説明可能性,部分,620で固定の予測理由。一般的な説明は未評価。,coverage-ai-ml.md,74,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:17,AI,AI-ML,トピック,Non-core,17,統計的学習とパラメータ推定,部分,依頼431で４回の二値観測に対する５候補の尤度と最尤推定を比較、497でベータ分布の事後平均を更新。一般のモデルと推定は未評価,coverage-ai-ml.md,75,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18,AI,AI-ML,トピック,Non-core,18,教師あり学習の諸手法,部分,550で近傍分類、701・702で決定木、707〜709でロジスティック回帰、903・904で SVM、905で近傍回帰の固定例。ガウス過程や一般の手法・汎化は未評価。,coverage-ai-ml.md,76,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:Non-core:18a,AI,AI-ML,トピック,Non-core,18a,決定木,部分,701で２特徴・２分類の樹、702で枝刈りの固定例。一般の学習・枝刈りや実データは未評価。,coverage-ai-ml.md,77,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:18a,AI,AI-ML,トピック,Non-core,18a,決定木,検証済み,実測アヤメの分岐候補を重み付きジニ不純度で比較し、枝をたどって予測し、検証で枝刈りの強さを選ぶ。数値を予測する葉の平均も試す。[検証記録](observatory-decision-tree-audit.md),coverage-ai-ml.md,77,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18b,AI,AI-ML,トピック,Non-core,18b,最近傍分類と回帰,検証済み,分類では近傍ラベル、回帰では近傍の数値の平均を用いる。複数件と同距離の例も試す。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,78,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18c,AI,AI-ML,トピック,Non-core,18c,単純なニューラルネットワークの学習,部分,552で２例・１隠れユニットの更新。一般のネットワークは未評価。,coverage-ai-ml.md,79,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18d,AI,AI-ML,トピック,Non-core,18d,線形回帰,検証済み,傾きと切片を最小二乗で求め、大きな値を含む場合の予測、勾配による調整、取り置いた例を比較する。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,80,原典照合結果は監査記録参照
