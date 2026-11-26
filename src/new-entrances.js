@@ -1,3 +1,4 @@
+import {badgeModelCards,conceptualPartsCards,diagramCards,modelPartsCards,questModelCards,villageModelCards} from './valley-er-model.js';
 import {parcelAnomalyCards,parcelAtomicCards,parcelLayoutCards,parcelNormalCards,shelfLayoutCards} from './valley-ledger-normalization.js';
 import {closureCards,counterexampleCards,coverCards,parcelColumns,parcelKeyCards,parcelRuleText,referenceCards} from './valley-ledger-keys.js';
 import {cycleCards,growthCards,lockOrderCards,scheduleText,serialOrderCards,strictLockCards,victimCards,viewOrderCards} from './valley-lock-orders.js';
@@ -807,6 +808,18 @@ export const newEntrances={
    {...scenario('配達台帳を二つの表に分けます。共通する列で結合すると元の行だけが得られ、各表の規則を合わせると元の規則が全部導ける分け方はどれですか？',parcelLayoutCards,[1],'村番号から村名が決まるので、この規則に関わる列を同じ表に入れることを考えましょう。'),operationTrial:'dm-normal-decompose'},
    {...scenario('今度は村・薬草・棚の３列です。一つの棚には一種類の薬草を置き、村と薬草が決まると棚も決まります。各欄が一つの値のとき、この表が満たす最も高い正規形はどれですか？',parcelNormalCards,[0],'棚は薬草を決めますが、村は決めません。薬草が候補キーの中に入るかも確かめましょう。'),operationTrial:'dm-normal-third'},
    {...scenario('その棚の表を二つに分けて、どちらも BCNF の表にします。共通する列で結合したときに元の行だけが得られる分け方を選びましょう。',shelfLayoutCards,[1],'棚は薬草を一つに決めます。分けた表の共通の列が、どちらかの表を全部決めるか考えます。'),operationTrial:'dm-normal-bcnf'},
+  ]},
+ 'valley-er-model':{region:'valley',title:'登録所の関係を図にして台帳を作る',goal:'実体と関係を見つけ、１対１・１対多・多対多を表に置き換える',person:'yuno',
+  endingAlt:'登録所のユノが旅人に紋章を渡し、係が依頼の札を棚に整理する',
+  intro:'登録所に、冒険者の所属、紋章の貸出、依頼への参加を残したいの。それぞれ何を記録して、どの組をいくつ作ってよいかを図にしてから、台帳の表に移そう。',
+  lesson:'概念モデルでは、記録する実体・属性・関係と、関係に参加できる件数を示します。関係モデルに移すときは、主キー・外部キー・一意性や参加専用の表で、登録できる組を制限します。',
+  scenarios:[
+   {...scenario('冒険者は村に所属し、紋章を借り、依頼に参加します。冒険者がいつ各依頼に参加したかも残します。この環境の実体・関係・属性の説明で正しいものを３つ選びましょう。',conceptualPartsCards,[0,2,3],'同じ冒険者でも、依頼ごとに参加の受付時刻が異なります。'),operationTrial:'dm-er-concepts'},
+   {...scenario('冒険者は必ず一つの村に所属します。村には何人でも所属でき、０人でも構いません。冒険者一人が借りられる紋章は高々一つで、紋章一つを借りられるのは高々一人です。依頼に参加する人数と、冒険者一人の参加件数には上限がなく、どちらも０件で構いません。各端の参加件数を選びましょう。',diagramCards,[1],'最小件数は、参加しなくてもよい場合に０です。最大件数は何件まで関係を作れるかを表します。'),operationTrial:'dm-er-diagram'},
+   {...scenario('図を関係モデルに移して、行と列で記録します。表の構成を説明している札を４つ選びましょう。',modelPartsCards,[0,2,3,4],'行を並べ替えても、同じ番号なら同じ冒険者を指します。'),operationTrial:'dm-er-relational'},
+   {...scenario('所属は１対多です。一人につき必ず一つの村ですが、同じ村に複数人が所属できます。冒険者表のどの定義が条件に合いますか？',villageModelCards,[1],'村番号は必須で、村の表を参照します。冒険者表で同じ村番号が繰り返される場合も考えます。'),operationTrial:'dm-er-village'},
+   {...scenario('紋章を借りる関係は、冒険者側も紋章側も高々一つです。貸出中の組だけを登録できる表にするには、どの定義を選びますか？',badgeModelCards,[2],'冒険者が二つ借りることと、同じ紋章を二人が借りることを両方防ぎましょう。'),operationTrial:'dm-er-badge'},
+   {...scenario('依頼への参加は多対多です。同じ人が違う依頼を受け、同じ依頼を別の人が受けられます。同じ人と依頼の組は１回までです。受付時刻をどの表に置きますか？',questModelCards,[0],'冒険者と依頼の両方の番号で一行を特定できる表を使います。'),operationTrial:'dm-er-quest'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

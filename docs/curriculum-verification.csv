@@ -332,3 +332,13 @@ DM-Relational:topic:ka-core:6.a,valley-ledger-normalization,docs/valley-ledger-n
 DM-Relational:topic:ka-core:6.b,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
 DM-Relational:outcome:ka-core:7,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
 DM-Relational:outcome:ka-core:8,valley-ledger-normalization,docs/valley-ledger-normalization-audit.md,tests/valley-ledger-normalization.test.js,docs/valley-ledger-normalization-audit.md
+DM-Modeling:topic:cs-core:1,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Modeling:topic:cs-core:2,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Modeling:topic:ka-core:3,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Modeling:outcome:cs-core:1,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Modeling:outcome:ka-core:3,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Modeling:outcome:ka-core:4,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Relational:topic:cs-core:2,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Relational:topic:ka-core:3,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Relational:outcome:cs-core:1,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Relational:outcome:ka-core:4,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md

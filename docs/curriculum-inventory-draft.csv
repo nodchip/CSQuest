@@ -1005,9 +1005,9 @@ DM-Internals:トピック:Non-core:6b,DM,DM-Internals,トピック,Non-core,6b,A
 DM-Internals:学習成果:KA Core:1,DM,DM-Internals,学習成果,KA Core,1,DBMS のバッファプール管理を説明,部分,89で役割、固定・書戻し・入替えの固定例を操作。一般の管理と自由な説明は未評価。,coverage-dm-internals.md,28,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:2,DM,DM-Internals,学習成果,KA Core,2,トランザクションの４性質を説明,ゲーム内の代替評価を検証済み,違反時の動作と対策を対応づける。原理の自由な説明と実 DB の実装は評価外。,coverage-dm-internals.md,29,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:3,DM,DM-Internals,学習成果,KA Core,3,直列化可能性の原理を概説,ゲーム内の代替評価を検証済み,`valley-lock-orders` で競合の向き、循環、直列順、ビュー等価を固定例から判定する。原理の自由な概説は評価外。,coverage-dm-internals.md,30,原典照合結果は監査記録参照
-DM-Modeling:トピック:CS Core:1,DM,DM-Modeling,トピック,CS Core,1,データモデリング,部分,依頼101・102で与えられた参加・所属関係の保存方法を比較。一般の要件分析や自由な設計は未評価。,coverage-dm-modeling.md,9,原典照合結果は監査記録参照
-DM-Modeling:トピック:CS Core:2,DM,DM-Modeling,トピック,CS Core,2,関係データモデル,部分,依頼13・67・101で行・結合・分解・キー・参照の固定例。要素の体系的理解や一般の設計は未評価。,coverage-dm-modeling.md,10,原典照合結果は監査記録参照
-DM-Modeling:トピック:KA Core:3,DM,DM-Modeling,トピック,KA Core,3,ER・UML などの概念モデル,部分,依頼101で実体・関係・関係の属性と参加の上限・任意性を選択。ER・UML の図記法と一般の構築は未評価。,coverage-dm-modeling.md,11,原典照合結果は監査記録参照
+DM-Modeling:トピック:CS Core:1,DM,DM-Modeling,トピック,CS Core,1,データモデリング,検証済み,`valley-er-model` で登録所の要件から実体、関係、受付時刻、参加件数を選び、登録の制約まで試す。,coverage-dm-modeling.md,9,原典照合結果は監査記録参照
+DM-Modeling:トピック:CS Core:2,DM,DM-Modeling,トピック,CS Core,2,関係データモデル,検証済み,`valley-er-model` で関係、スキーマ、属性、値域、組、キーと制約を登録例で比べる。,coverage-dm-modeling.md,10,原典照合結果は監査記録参照
+DM-Modeling:トピック:KA Core:3,DM,DM-Modeling,トピック,KA Core,3,ER・UML などの概念モデル,検証済み,`valley-er-model` でER の実体・関係・属性と、両端の最小・最大の参加件数を図にする。,coverage-dm-modeling.md,11,原典照合結果は監査記録参照
 DM-Modeling:トピック:KA Core:4,DM,DM-Modeling,トピック,KA Core,4,半構造化データモデルとスキーマ,部分,依頼189で項目名付きの札を比較し、必須項目・型・最小値に相当する規則を選んで７例を検査。実際の DTD・XML・JSON Schema の記述や一般の検証器は未評価。,coverage-dm-modeling.md,12,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:5,DM,DM-Modeling,トピック,Non-core,5,表計算モデル,部分,依頼1228で相対・絶対参照のコピーと値の変更を比較。一般の関数、循環参照や実ソフトは未評価。,coverage-dm-modeling.md,13,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:6,DM,DM-Modeling,トピック,Non-core,6,オブジェクト指向モデル,未照合,関連するオブジェクトの例とデータモデルとの対応は未確認。,coverage-dm-modeling.md,14,原典照合結果は監査記録参照・親子重複候補
@@ -1017,10 +1017,10 @@ DM-Modeling:トピック:Non-core:8a,DM,DM-Modeling,トピック,Non-core,8a,時
 DM-Modeling:トピック:Non-core:8b,DM,DM-Modeling,トピック,Non-core,8b,グラフデータとリンクの走査,部分,依頼192で有向ラベル付きの２種類の関係をたどり、経路と重複しない始点を求める。一般のグラフ DB や問合せは未評価。,coverage-dm-modeling.md,18,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:8c,DM,DM-Modeling,トピック,Non-core,8c,実体化ビューや特殊構造による生データアクセスの効率化,部分,1074で保存済み集計の鮮度、全件更新と模型内の読取行数を比較。差分更新、並行性と実測性能は未評価。,coverage-dm-modeling.md,19,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:8d,DM,DM-Modeling,トピック,Non-core,8d,地理空間データ,部分,1170で緯度経度の固定領域を２方式で投影。一般の地理データ型・索引・実データは未評価。,coverage-dm-modeling.md,20,原典照合結果は監査記録参照
-DM-Modeling:学習成果:CS Core:1,DM,DM-Modeling,学習成果,CS Core,1,関係モデルの構成要素を説明,部分,依頼13・67・101で行・結合・キーの固定例。構成要素の体系的・自由な説明は未評価。,coverage-dm-modeling.md,26,原典照合結果は監査記録参照
-DM-Modeling:学習成果:CS Core:2,DM,DM-Modeling,学習成果,CS Core,2,１対１・１対多・多対多を関係モデルで表す,部分,依頼101で多対多の保存方式、102で１対１と１対多の一意性を選択。一般の構築や完全参加の保証は未評価。,coverage-dm-modeling.md,27,原典照合結果は監査記録参照
-DM-Modeling:学習成果:KA Core:3,DM,DM-Modeling,学習成果,KA Core,3,ER など関係以外のモデルの構成要素を説明,部分,依頼101で実体・関係・属性を選択。一般の ER 表記や自由な説明は未評価。,coverage-dm-modeling.md,28,原典照合結果は監査記録参照
-DM-Modeling:学習成果:KA Core:4,DM,DM-Modeling,学習成果,KA Core,4,与えられた環境を概念モデルで表す,部分,依頼101で指定された要件から実体・関係・属性・参加条件を選択。自由な概念モデルの構築は未評価。,coverage-dm-modeling.md,29,原典照合結果は監査記録参照
+DM-Modeling:学習成果:CS Core:1,DM,DM-Modeling,学習成果,CS Core,1,関係モデルの構成要素を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で表とスキーマ、組、値域、キーと制約の説明を選ぶ。自由記述は評価外。,coverage-dm-modeling.md,26,原典照合結果は監査記録参照
+DM-Modeling:学習成果:CS Core:2,DM,DM-Modeling,学習成果,CS Core,2,１対１・１対多・多対多を関係モデルで表す,ゲーム内の代替評価を検証済み,`valley-er-model` で所属、紋章の貸出、依頼への参加の３種類の対応を異なる制約で実現する。,coverage-dm-modeling.md,27,原典照合結果は監査記録参照
+DM-Modeling:学習成果:KA Core:3,DM,DM-Modeling,学習成果,KA Core,3,ER など関係以外のモデルの構成要素を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で何が実体か、関係の属性はどこに付くか、最小・最大参加数はどう表すかを選ぶ。,coverage-dm-modeling.md,28,原典照合結果は監査記録参照
+DM-Modeling:学習成果:KA Core:4,DM,DM-Modeling,学習成果,KA Core,4,与えられた環境を概念モデルで表す,ゲーム内の代替評価を検証済み,`valley-er-model` で指定された登録所の概念図を組み立てる。任意の図の作成は評価外。,coverage-dm-modeling.md,29,原典照合結果は監査記録参照
 DM-Modeling:学習成果:KA Core:5,DM,DM-Modeling,学習成果,KA Core,5,与えられた環境を文書型またはキー値型で表す,部分,依頼189で既に与えられた記録を２種類の箱で検索・更新。要件からモデルを設計する操作は未評価。,coverage-dm-modeling.md,30,原典照合結果は監査記録参照
 DM-NoSQL:トピック:KA Core:1,DM,DM-NoSQL,トピック,KA Core,1,NoSQL の動機,部分,189で鍵取得と構造化された文書検索を比較。実アプリケーションと関係 DB の総合選択は未評価。,coverage-dm-nosql.md,9,原典照合結果は監査記録参照
 DM-NoSQL:トピック:KA Core:2,DM,DM-NoSQL,トピック,KA Core,2,キー・バリューと文書モデル,部分,189で鍵取得と札・索引の更新を操作。一般のモデルと製品差は未評価。,coverage-dm-nosql.md,10,原典照合結果は監査記録参照
@@ -1077,8 +1077,8 @@ DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プロ�
 DM-Querying:学習成果:KA Core:4,DM,DM-Querying,学習成果,KA Core,4,制約と削除・更新トリガを含むスキーマを SQL で定義,ゲーム内の代替評価を検証済み,`valley-schema-cards` で制約を組み立て、発火条件と変更前後の記録に合うトリガを選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,27,原典照合結果は監査記録参照
 DM-Querying:学習成果:KA Core:5,DM,DM-Querying,学習成果,KA Core,5,組を更新する SQL を作る,ゲーム内の代替評価を検証済み,`valley-schema-cards` で WHERE と更新値の組を選び、制約違反で元の行が保持される場合を試す。任意の式の記述は評価外。,coverage-dm-querying.md,28,原典照合結果は監査記録参照
 DM-Relational:トピック:CS Core:1,DM,DM-Relational,トピック,CS Core,1,実体・参照整合性、候補キーとスーパーキー,検証済み,`valley-ledger-keys` で候補キーとスーパーキーを判別し、参照先がない行を拒む理由と主キーの役割を確かめる。,coverage-dm-relational.md,9,原典照合結果は監査記録参照
-DM-Relational:トピック:CS Core:2,DM,DM-Relational,トピック,CS Core,2,関係データベースの設計,部分,依頼67・101・102で重複、分割と一意性を比較。一般の要件からの設計は未評価。,coverage-dm-relational.md,10,原典照合結果は監査記録参照
-DM-Relational:トピック:KA Core:3,DM,DM-Relational,トピック,KA Core,3,概念スキーマから関係スキーマへの対応,部分,依頼101・102で多対多・１対多・１対１の固定例。任意の概念図の変換は未評価。,coverage-dm-relational.md,11,原典照合結果は監査記録参照
+DM-Relational:トピック:CS Core:2,DM,DM-Relational,トピック,CS Core,2,関係データベースの設計,検証済み,`valley-er-model` で実体と関係の要件から表を設計する。表の分解は別の依頼 `valley-ledger-normalization` で扱う。,coverage-dm-relational.md,10,原典照合結果は監査記録参照
+DM-Relational:トピック:KA Core:3,DM,DM-Relational,トピック,KA Core,3,概念スキーマから関係スキーマへの対応,検証済み,`valley-er-model` で１対１・１対多・多対多の表と制約を選び、登録で照合する。,coverage-dm-relational.md,11,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:4,DM,DM-Relational,トピック,KA Core,4,物理設計：ファイルと保存構造,部分,依頼469で固定されたページ配置と索引走査を比較。一般の物理設計・更新は未評価。,coverage-dm-relational.md,12,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:5,DM,DM-Relational,トピック,KA Core,5,関数従属性の基礎,検証済み,`valley-ledger-keys` で同じ村番号と異なる村名の反例を選び、規則の連鎖とキーを求める。,coverage-dm-relational.md,13,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:6a,DM,DM-Relational,トピック,KA Core,6a,分解、無損失結合と依存性保存,検証済み,`valley-ledger-normalization` で３つの分解の結合、共通列の閉包、従属性の保存を比べる。,coverage-dm-relational.md,14,原典照合結果は監査記録参照
@@ -1089,10 +1089,10 @@ DM-Relational:トピック:Non-core:7b,DM,DM-Relational,トピック,Non-core,7b
 DM-Relational:トピック:Non-core:8a,DM,DM-Relational,トピック,Non-core,8a,多値従属性と 4NF,部分,依頼467で独立する２種類の札と分解を比較。一般の 4NF 判定は未評価。,coverage-dm-relational.md,19,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8b,DM,DM-Relational,トピック,Non-core,8b,結合従属性と PJNF・5NF,部分,依頼468で３属性２値の射影と結合を比較。一般の 5NF 判定は未評価。,coverage-dm-relational.md,20,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8c,DM,DM-Relational,トピック,Non-core,8c,表現理論,未照合,対応する体験と一般の理論は未確認。,coverage-dm-relational.md,21,原典照合結果は監査記録参照
-DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関係モデルの特徴を説明,部分,依頼13・67の行と結合の固定例。一般の特徴や自由な説明は未評価。,coverage-dm-relational.md,27,原典照合結果は監査記録参照
+DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関係モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で組の集合、行の順序、属性の値域、表に設定する制約の役割を選ぶ。,coverage-dm-relational.md,27,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:2,DM,DM-Relational,学習成果,CS Core,2,外部キーとスーパーキーの違いを論じる,ゲーム内の代替評価を検証済み,村を参照する列と、配達台帳で行を一意にする列の組を比較する。自由な説明は評価外。,coverage-dm-relational.md,28,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:3,DM,DM-Relational,学習成果,CS Core,3,整合性制約の種類を列挙,ゲーム内の代替評価を検証済み,`valley-schema-cards` で主キー・一意性・参照・必須・値域を選び、どの行に効くかを比較する。自由な列挙は評価外。,coverage-dm-relational.md,29,原典照合結果は監査記録参照
-DM-Relational:学習成果:KA Core:4,DM,DM-Relational,学習成果,KA Core,4,１対１・１対多・多対多を含む概念スキーマから関係スキーマを作る,部分,依頼101・102の固定された関係と制約を選択。任意の概念スキーマからの構築は未評価。,coverage-dm-relational.md,30,原典照合結果は監査記録参照
+DM-Relational:学習成果:KA Core:4,DM,DM-Relational,学習成果,KA Core,4,１対１・１対多・多対多を含む概念スキーマから関係スキーマを作る,ゲーム内の代替評価を検証済み,`valley-er-model` で３種類の対応を条件どおりに移し、成立する組と成立しない組を比べる。自由な設計は評価外。,coverage-dm-relational.md,30,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:5,DM,DM-Relational,学習成果,KA Core,5,関係と索引に適切なファイル構造を対応づける,部分,依頼469で固定された配置・範囲について走査を選択。一般のファイル構造の設計は未評価。,coverage-dm-relational.md,31,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:6,DM,DM-Relational,学習成果,KA Core,6,関数従属性理論によるキー概念の一般化を説明,ゲーム内の代替評価を検証済み,`valley-ledger-keys` で全列を決める場合と一部しか決めない場合を区別し、候補キーを特定する。自由な説明は評価外。,coverage-dm-relational.md,32,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:7,DM,DM-Relational,学習成果,KA Core,7,分解の無損失性・依存性保存を論証,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で両条件に合う分解を選び、別々の根拠を操作で確認する。自由な論証は評価外。,coverage-dm-relational.md,33,原典照合結果は監査記録参照

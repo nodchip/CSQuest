@@ -1,3 +1,4 @@
+import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelationalModel} from './valley-er-model.js';
 import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
 import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
 import {runGrowth,runLockOrder,runSerialCycle,runSerialOrder,runVictim,runViewOrder,runWriteLock} from './valley-lock-orders.js';
@@ -4875,6 +4876,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-er-concepts':{button:'valley-er-model-trial',label:'何を記録するか確かめる',success:'実体・関係・受付時刻を区別できました',run:runConceptualParts},
+ 'dm-er-diagram':{button:'valley-er-model-trial',label:'選んだ参加件数を図にする',success:'三つの関係の参加件数を表せました',run:runDiagramChoice,draw:drawErDiagram},
+ 'dm-er-relational':{button:'valley-er-model-trial',label:'表の構成を確かめる',success:'表の行・列・値域・制約を説明できました',run:runModelParts},
+ 'dm-er-village':{button:'valley-er-model-trial',label:'所属する冒険者を登録する',success:'複数の冒険者を同じ村に登録できました',run:choice=>runRelationalModel(choice,'village')},
+ 'dm-er-badge':{button:'valley-er-model-trial',label:'紋章の貸出を登録する',success:'一人に一つの紋章を貸し出せました',run:choice=>runRelationalModel(choice,'badge')},
+ 'dm-er-quest':{button:'valley-er-model-trial',label:'依頼への参加を登録する',success:'冒険者と依頼の組を登録できました',run:choice=>runRelationalModel(choice,'quest')},
  'dm-normal-anomalies':{button:'valley-ledger-normalization-trial',label:'追加・変更・削除を試す',success:'一枚の台帳で起きる３つの困りごとが分かりました',run:runParcelAnomalies},
  'dm-normal-atomic':{button:'valley-ledger-normalization-trial',label:'薬草と束数がどう並ぶか見る',success:'各欄に値を一つずつ記録できました',run:runParcelAtomic},
  'dm-normal-first':{button:'valley-ledger-normalization-trial',label:'候補キーと村名の関係を調べる',success:'候補キーの一部で決まる村名を見つけました',run:runParcelNormal},
