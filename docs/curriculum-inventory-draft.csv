@@ -648,8 +648,8 @@ AL-Models:トピック:CS Core:6,AL,AL-Models,トピック,CS Core,6,アルゴ�
 AL-Models:トピック:CS Core:6a,AL,AL-Models,トピック,CS Core,6a,正しさと不変条件,部分,69で二分探索の候補範囲と反例を調べる。一般の証明は未評価。,coverage-al-models.md,24,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:7,AL,AL-Models,トピック,KA Core,7,決定性・非決定性,部分,561・565で有限状態の候補集合と空遷移を操作。他の機械は未評価。,coverage-al-models.md,25,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:8,AL,AL-Models,トピック,KA Core,8,ポンピング補題による証明,部分,696で文脈自由言語の固定例を扱う。正規言語の補題や一般の証明は未評価。,coverage-al-models.md,26,原典照合結果は監査記録参照・親子重複候補
-AL-Models:トピック:KA Core:8a,AL,AL-Models,トピック,KA Core,8a,正規言語・有限状態の限界の証明,部分,644で同一状態の接頭辞、ポンピング補題による aⁿbⁿ の非正規性、補題を満たす非正規言語を扱う。任意の言語での証明は未評価。,coverage-al-models.md,27,原典照合結果は監査記録参照
-AL-Models:トピック:KA Core:8b,AL,AL-Models,トピック,KA Core,8b,文脈自由言語・山札機械の限界の証明,部分,696で aⁿbⁿcⁿ の分割とポンピング補題の量化を扱い、aⁿbⁿ の対照例を比較。任意の言語の証明は未評価。,coverage-al-models.md,28,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:8a,AL,AL-Models,トピック,KA Core,8a,正規言語・有限状態の限界の証明,検証済み,正規言語のポンピング補題を二色の列に適用し、許された任意の分割で a だけが減る理由を選ぶ。逆が成り立たない例も区別する。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,27,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:8b,AL,AL-Models,トピック,KA Core,8b,文脈自由言語・山札機械の限界の証明,検証済み,文脈自由言語の補題を三色の列に適用し、すべての分割で減る色と変わらない色がある理由を選ぶ。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,28,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:9,AL,AL-Models,トピック,KA Core,9,決定可能性,部分,416で停止判定を仮定した矛盾を操作。算術化や一般の問題は未評価。,coverage-al-models.md,29,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:9a,AL,AL-Models,トピック,KA Core,9a,算術化と対角化,部分,416で仮定の停止判定と自己入力を操作。算術化は未評価。,coverage-al-models.md,30,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:10,AL,AL-Models,トピック,KA Core,10,帰着可能性と帰着,部分,648で停止問題から空言語判定、899で全入力に対する判定器の性質への構成を操作。一般の構成は未評価。,coverage-al-models.md,31,原典照合結果は監査記録参照
@@ -684,7 +684,7 @@ AL-Models:学習成果:CS Core:8,AL,AL-Models,学習成果,CS Core,8,代表的�
 AL-Models:学習成果:CS Core:9,AL,AL-Models,学習成果,CS Core,9,Church–Turing のテーゼと意義,部分,646で帯と２箱の固定例、テーゼと等価性を比較。一般の説明は未評価。,coverage-al-models.md,65,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:10,AL,AL-Models,学習成果,CS Core,10,不変条件による正しさの証明,部分,69で初期・維持・終了と反例を扱う。自由な証明は未評価。,coverage-al-models.md,66,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:11,AL,AL-Models,学習成果,KA Core,11,各オートマトンの決定性・非決定性,部分,561・565で有限状態の固定例。他の機械は未評価。,coverage-al-models.md,67,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:12,AL,AL-Models,学習成果,KA Core,12,ポンピング補題などによる限界の証明,部分,644で有限状態の限界を同一状態の論法、696で aⁿbⁿcⁿ の非文脈自由性を扱う。任意の言語の自由な証明は未評価。,coverage-al-models.md,68,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:12,AL,AL-Models,学習成果,KA Core,12,ポンピング補題などによる限界の証明,ゲーム内の代替評価を検証済み,補題の量化の順に札を組み、有限状態と山札の限界を反例で確認する。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,68,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:13,AL,AL-Models,学習成果,KA Core,13,算術化と対角化による停止問題の証明,部分,416で自己入力の矛盾を扱う。算術化と自由な証明は未評価。,coverage-al-models.md,69,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:14,AL,AL-Models,学習成果,KA Core,14,既知の決定不能言語から帰着を適用,部分,648の固定構成を操作。一般の帰着の構築は未評価。,coverage-al-models.md,70,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:15,AL,AL-Models,学習成果,KA Core,15,等価な表記の変換,ゲーム内の代替評価を検証済み,正規表現・有限オートマトンの変換と、文法・プッシュダウンオートマトンの双方向を固定例で操作する。任意の機械や文法の自由な変換は評価外。[検証記録](archive-mirror-rules-audit.md),coverage-al-models.md,71,原典照合結果は監査記録参照

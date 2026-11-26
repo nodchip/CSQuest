@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {pumpContextCards,pumpContrastCards,pumpConverseCards,pumpOrderCards,pumpRegularCards} from './archive-pumping.js';
 import {modelHaltingCards,modelInclusionCards,modelMemoryCards,modelRegularCards,modelTapeCards} from './archive-models.js';
 import {listingGrammarCards,listingRecognizeCards,listingScheduleCards,listingSearchCards} from './archive-list-scrolls.js';
 import {tapeCarryCards,tapeExtendCards,tapeMarkCards,tapeRestoreCards} from './archive-copy-tape.js';
@@ -449,6 +450,17 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-pumping':{region:'archive',title:'巻物を縮めて門の限界を調べる',goal:'許される分け方をすべて考え、伸縮しても通るという仮定を試す',person:'aoi',
+  endingAlt:'アオイと旅人が、三色の数がそろわない玉の列を見つけて掲げる',
+  intro:'門番は、どんな長さでも色の数がそろっているか見分けられると言います。有限個の状態や山札を使う門には、長い巻物の一部を繰り返しても通るような分け方があるはずです。それを利用して調べましょう。',
+  lesson:'ポンピング補題は、正規言語や文脈自由言語の長い列には、繰り返しても言語に残る分割があるという条件です。限界を示すには、どの分割でも言語から外れる回数があるような列を選びます。たまたま失敗する分割を見つけても、別の分割が残ります。',
+  scenarios:[
+   {...sequence('門には繰り返しに耐える分け方があると仮定します。補題を使ってその仮定を調べる操作を、行う順に４枚選びましょう。',pumpOrderCards,[0,1,2,3],'門が示す長さを知ってから巻物を選び、門が巻物を分けてから回数を選びます。'),operationTrial:'pump-order'},
+   {...scenario('有限状態の門に、a を p 個、続けて b を p 個並べた巻物を渡します。先頭 p 文字の中の y を繰り返せます。門の限界を示す説明を３つ選びましょう。',pumpRegularCards,[0,2,3],'先頭 p 文字に b は含まれません。繰り返す部分 y の長さは１以上です。'),operationTrial:'pump-regular'},
+   {...scenario('文脈自由言語では、長さ p 以下の範囲 vxy の中に、同じ回数だけ繰り返せる v と y があります。a、b、c を p 個ずつ並べた巻物で、正しい説明を３つ選びましょう。',pumpContextCards,[0,1,2],'どこを分けても、三色のうち少なくとも一色の個数は変わりません。'),operationTrial:'pump-context'},
+   {...scenario('同じ数の a と b を並べた aabb を、山札の門で試します。ある分け方では a と b の数が崩れます。ほかの分け方と補題について、正しい説明を２つ選びましょう。',pumpContrastCards,[1,2],'a と b を同じ個数ずつ増やす分け方が残っていないか確かめましょう。'),operationTrial:'pump-contrast'},
+   {...scenario('別の門は a、b、c の順の列だけを調べます。a がちょうど１個のときだけ、b と c が同数でなければ通しません。正規言語の補題に合う分割と、有限状態で扱えるかどうかについて正しい説明を２つ選びましょう。',pumpConverseCards,[1,2],'a が１個の列では、b の個数に合わせて c を並べる必要があります。'),operationTrial:'pump-converse'},
   ]},
  'archive-models':{region:'archive',title:'四つの門が扱える巻物を比べる',goal:'有限状態・山札・長さを制限した帯・制限のない帯を比べる',person:'aoi',
   endingAlt:'アオイと旅人が、状態を示す門、山札、短い帯、遠くまで伸びる帯の展示を眺める',
