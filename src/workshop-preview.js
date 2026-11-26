@@ -243,6 +243,19 @@ import {towerGateQuests,towerGateIds,towerIds,gateIds,towerGateOpen,towerGateCon
 import {expansionQuests,expansionIds,searchIds,searchButtonOrder,recordNames,roads,shipments,destinations,expansionReplay,validExpansionDrafts} from './adventure-expansion.js';
 
 const app=document.querySelector('#preview');
+const adventureHeader=document.querySelector('header');
+const titleReturn=document.createElement('button');
+titleReturn.id='title-return';
+titleReturn.type='button';
+titleReturn.textContent='タイトルへ戻る';
+titleReturn.hidden=true;
+adventureHeader.append(titleReturn);
+titleReturn.onclick=()=>{
+  if(error&&!window.confirm('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
+  title();
+  focusNewView();
+  window.scrollTo(0,0);
+};
 const level=levels.find(item=>item.id==='sequence');
 const forestLevel={cols:2,rows:2,start:[0,0],direction:1,goal:[1,1],walls:[[0,1]],available:['forward','right'],max:4};
 const debugGathering=GATHERING_DEBUG_ENABLED&&new URLSearchParams(location.search).get('debug')==='gathering';
@@ -844,6 +857,9 @@ function focusNewView(){if(document.activeElement!==document.body)return;const h
 function show(place){if(place==='outside')state.storyKaedeMet=true;if(place==='travel'){const origin=state.place==='world-finale'?(state.worldFinaleFrom==='travel'?state.travelFrom:state.worldFinaleFrom):state.place;state.travelFrom=travelOrigins.includes(origin)?origin:'choices';}const destination=travelPlaces.find(p=>p.target===place);if(destination){state.mapVisited??=[];if(!state.mapVisited.includes(destination.id))state.mapVisited.push(destination.id);state.travelNew=(state.travelNew??[]).filter(id=>id!==destination.id);}state.place=place;persist();render();focusNewView();window.scrollTo(0,0);}
 function dialogue(id,line){const who={lira:'リラ',nono:'ノノ',kaede:'カエデ',mizuho:'ミズホ',mina:'ミナ',sara:'サラ',ren:'レン',aoi:'アオイ',toma:'ゲン',sora:'ソラ',yuno:'ユノ',alto:'アルト',shino:'シノ',akari:'アカリ',haru:'ハル',nagi:'ナギ',sena:'セナ',dario:'ダリオ',marta:'マルタ'}[id];return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>「${line}」</p></div>`;}
 function title(){
+  titleReturn.hidden=true;
+  document.documentElement.dataset.region='workshop';
+  adventureHeader.querySelector('small').textContent='はじまりの工房';
   app.innerHTML=`<section class="scene title-screen"><img src="./data/art/spirit-workshop.png" alt="森のそばの精霊の工房"><h1>CS QUEST<span class="title-subtitle">～はじまりの工房～</span></h1><p>精霊とともに、小さな冒険へ。</p><p>この冒険は開発中です。遊べる地域は今後増えていきます。</p>${warning()}<div class="actions"><button class="${state?'':'primary'}" id="new">冒険を始める</button><button id="continue" ${state?'':'disabled'}>続きから</button><button id="settings">設定</button></div><details><summary>この体験版について</summary><p>風景・人物のイラストは CS Quest のために画像生成ツールを使って制作しました。学習内容の参考：<a href="https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm">Computer Science Curricula 2023</a>。</p></details></section>`;
   app.querySelector('#new').onclick=()=>{if(state&&!window.confirm('体験版の現在の冒険を最初から始めます。よろしいですか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();};
   app.querySelector('#continue').onclick=()=>{render();focusNewView();};
@@ -890,7 +906,7 @@ function choices(){
   const count=[...workshopQuestIds,'workshop-steps'].filter(id=>state.completed.includes(id)).length;
   const ready=unlocked(state.completed);
   const journeyAdvice=ready?'ノノとなら、少し遠くまで行けそうね。川向こうの村にも、灯りに困っている人がいるそうよ。':count?'ありがとう。ほかにも困っている人がいるみたい。一緒に様子を見に行きましょう。':'ノノ、ほかの道も歩いてみたいのね。まずは近くで困っている人たちを手伝いながら、一緒に道に慣れていきましょう。';
-  app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.png" alt="森のそばの精霊の工房"><h1>精霊の工房</h1>${dialogue('lira',journeyAdvice)}<h2>工房で過ごす</h2><div class="actions"><button id="talk">ノノと話す</button></div><h2>近くのお手伝い</h2><div class="actions"><button id="outside">森の入口へ：薬草の届けもの${state.completed.includes('forest')?'（達成済み）':''}</button><button data-encounter="branch">木立の道へ：届けもの${state.completed.includes('branch')?'（達成済み）':''}</button><button data-encounter="loop">工房の水路へ：消えた灯り${state.completed.includes('loop')?'（達成済み）':''}</button>${newButtons('workshop')}</div>${ready?'<h2>旅立ち</h2><div class="actions"><button id="travel">旅先を選ぶ</button></div>':''}${selection}${warning()}<p><button id="title">タイトルへ戻る</button></p></section>`;
+  app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.png" alt="森のそばの精霊の工房"><h1>精霊の工房</h1>${dialogue('lira',journeyAdvice)}<h2>工房で過ごす</h2><div class="actions"><button id="talk">ノノと話す</button></div><h2>近くのお手伝い</h2><div class="actions"><button id="outside">森の入口へ：薬草の届けもの${state.completed.includes('forest')?'（達成済み）':''}</button><button data-encounter="branch">木立の道へ：届けもの${state.completed.includes('branch')?'（達成済み）':''}</button><button data-encounter="loop">工房の水路へ：消えた灯り${state.completed.includes('loop')?'（達成済み）':''}</button>${newButtons('workshop')}</div>${ready?'<h2>旅立ち</h2><div class="actions"><button id="travel">旅先を選ぶ</button></div>':''}${selection}${warning()}</section>`;
   bindNewButtons();
   if(state.storyClimaxComplete&&festivalReady(state.completed)){
    const ready=['workshop-instructions-name','workshop-instructions-comment'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>指示書の名前と説明を整える依頼</h2><p>リラと、引き継ぐ人に伝わる指示書を作りましょう。</p><div class="actions"><button id="instructions-name">意味が伝わる名前を選ぶ${state.completed.includes('workshop-instructions-name')?'（達成済み）':''}</button><button id="instructions-comment">手順の理由を伝える${state.completed.includes('workshop-instructions-comment')?'（達成済み）':''}</button>${ready?`<button id="instructions-revise">変わった手順と説明をそろえる${state.completed.includes('workshop-instructions-revise')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つの依頼を終えると、変更された手順の相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['name','comment','revise'])section.querySelector(`#instructions-${kind}`)?.addEventListener('click',()=>{const key={name:'instructionsNameHistory',comment:'instructionsCommentHistory',revise:'instructionsReviseHistory'}[kind];state[key]??=[];show(`workshop-instructions-${kind}`);});
@@ -928,7 +944,6 @@ function choices(){
   app.querySelector('#outside').onclick=()=>show('outside');
   app.querySelectorAll('[data-encounter]').forEach(button=>button.onclick=()=>{state.activeQuest=button.dataset.encounter;show('encounter');});
   app.querySelector('#travel')?.addEventListener('click',()=>show('travel'));
-  app.querySelector('#title')?.addEventListener('click',title);
   const opening=document.createElement('button');opening.id='opening-replay';opening.textContent='工房に灯りを届ける';opening.onclick=()=>show('quest');app.querySelector('#outside').parentElement.append(opening);
   setupMidQuestNavigation('workshop');
 }
@@ -3984,7 +3999,7 @@ function storyConversation(kind,region){
  app.innerHTML=`<section class="scene"><h1>${heading}</h1>${dialogue(speaker,line)}${kind==='gathering'?dialogue('nono','みんなに相談して、手紙を届けよう！'):''}<p>${kind==='gathering'?'あとから地域の「知らせ・出来事」からも向かえます。':'聞いた話は、これまでの出来事から振り返れます。'}</p>${warning()}${kind==='gathering'?'<div class="actions"><button id="story-gathering-open" class="primary">仲間に相談する</button><button id="story-conversation-next">あとで</button></div>':'<button id="story-conversation-next" class="primary">続きを見る</button>'}</section>`;
  app.querySelector('#story-conversation-next').onclick=()=>{if(kind==='clue'){state.storyHeard??=[];if(!state.storyHeard.includes(region))state.storyHeard.push(region);}else if(kind==='reflection')state.storyReflectionSeen=true;else state.storyGatheringSeen=true;persist();render();};app.querySelector('#story-gathering-open')?.addEventListener('click',openGathering);app.querySelector(kind==='gathering'?'#story-gathering-open':'#story-conversation-next').focus({preventScroll:true});
 }
-function render(){renderView();focusNewView();}
+function render(){titleReturn.hidden=!state;renderView();focusNewView();}
 function renderView(){
   if(state&&!state.storyClimaxComplete){const place=state.place,atHub=[...travelPlaces.map(p=>p.target),'travel'].includes(place),region=atHub?storyRegionAt(place):null,progress=worldRegionProgress(state.completed),heard=state.storyHeard??[];
    if(region&&storyClueDetails[region]&&!heard.includes(region)&&(region==='workshop'?state.completed.includes('forest'):progress[region]>=1)){storyConversation('clue',region);return;}
