@@ -1,7 +1,7 @@
 async page=>{
  const results=[];
  for(const width of [213,390,1200]){
-  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));let stage='fixture';
+  const c=await page.context().browser().newContext({viewport:{width,height:900}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(6000);let stage='fixture';
   try{
    await p.goto(new URL('./',page.url()).href);const fixture=await p.evaluate(async()=>{const w=await import('./src/world-progress.js'),s=await import('./src/story-climax.js');return {place:'observatory',program:['forward','forward'],executed:true,completed:[...new Set([...w.storyRegions.flatMap(r=>w.worldRegionQuests[r].slice(0,2)),'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs'])],storyClimaxHistory:s.climaxSteps.map(x=>x.answer),storyClimaxComplete:true};});
    await p.evaluate(v=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(v)),fixture);await p.reload();await p.locator('#continue').click();
@@ -10,7 +10,64 @@ async page=>{
    await open();if(await p.getByRole('button',{name:/二つの予測の割合を比べる/}).count())throw Error('advanced opened early');
    stage='narrow';await p.getByRole('button',{name:/予測Ａの結果を仕分ける/}).click();await act('place:tn');if(!(await p.locator('#confusioncards-status').innerText()).includes('実際'))throw Error('wrong choice hint missing');for(let i=0;i<6;i++){await act('place:tp');await act('reset');}await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('仕分け済み 0／８'))throw Error('reset state lost');await p.locator('[data-confusioncards-action="place:tp"]').focus();await p.keyboard.press('Enter');if(!(await p.locator('[data-confusioncards-action="place:tp"]').evaluate(e=>document.activeElement===e)))throw Error('action focus lost');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('仕分け済み 1／８'))throw Error('partial state lost');await seq(narrow.slice(1));await act('check');await p.locator('#confusioncards-finish').focus();await p.keyboard.press('Enter');if(!(await p.locator('#confusioncards-status').evaluate(e=>document.activeElement===e)))throw Error('result focus lost');await p.locator('#confusioncards-back').click();await open();if(await p.getByRole('button',{name:/二つの予測の割合を比べる/}).count())throw Error('advanced opened after one');
    stage='wide';await p.getByRole('button',{name:/予測Ｂの結果を仕分ける/}).click();await seq(wide);await act('check');await p.locator('#confusioncards-finish').click();await p.locator('#confusioncards-back').click();await open();
-   stage='compare';await p.getByRole('button',{name:/二つの予測の割合を比べる/}).click();await act('recall:narrow');if(!(await p.locator('#confusioncards-status').innerText()).includes('分母'))throw Error('wrong comparison hint missing');await seq(['recall:wide','precision:narrow']);if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#confusioncards-finish').click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');await p.locator('#confusioncards-back').click();await p.reload();await p.locator('#continue').click();await open();if(!(await p.getByRole('button',{name:/二つの予測の割合を比べる/}).getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion lost');
+   stage='compare';
+   const quest=p.getByRole('button',{name:/二つの予測の割合を比べる/});
+   const heading=p.locator('#confusioncards-step'),status=p.locator('#confusioncards-status');
+   const assertFocused=async target=>p.waitForFunction(e=>e===document.activeElement,await target.elementHandle(),{timeout:2000});
+   await quest.click();
+   await act('recall:narrow');
+   if(!(await status.innerText()).includes('分母'))throw Error('wrong comparison hint missing');
+   const original=['recall:wide','precision:narrow'];
+   await seq(original);
+   stage='imbalanced predictions';
+   await assertFocused(heading);
+   const table=p.getByRole('table',{name:'予測Ｃの混同行列'});
+   if(await table.getByRole('columnheader').count()!==2||await table.getByRole('rowheader').count()!==2)throw Error('table headers missing');
+   const cells=await table.getByRole('cell').allTextContents();
+   if(cells.slice(-4).join(',')!=='0,2,0,18')throw Error('matrix counts wrong');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('table overflows the page');
+   await act('accuracy:detector');
+   await assertFocused(status);
+   await p.locator('[data-confusioncards-action="accuracy:baseline"]').focus();
+   await p.keyboard.press('Enter');
+   await assertFocused(heading);
+   await act('recall:detector');
+   await p.reload();
+   await p.locator('#continue').click();
+   if(!(await heading.innerText()).includes('一つもない'))throw Error('precision stage did not resume');
+   await act('precision:zero');
+   await assertFocused(status);
+   await act('precision:undefined');
+   const dialog=p.locator('#success-dialog[open]');
+   if(!await dialog.isVisible())throw Error('success missing');
+   await p.keyboard.press('Escape');
+   await assertFocused(heading);
+   const review=await p.locator('main').innerText();
+   for(const text of ['正解率 90％','誤り率 10％','適合率 未定義','再現率 100％']){
+    if(!review.includes(text))throw Error('missing review '+text);
+   }
+   await p.locator('#confusioncards-back').click();
+   await p.reload();
+   await p.locator('#continue').click();
+   await open();
+   if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion lost');
+   stage='older completed save';
+   await p.evaluate(history=>{
+    const key='csquest-workshop-journey-story-v2', saved=JSON.parse(localStorage.getItem(key));
+    saved.place='observatory-confusioncards-compare';
+    saved.confusionCardsCompareHistory=history;
+    localStorage.setItem(key,JSON.stringify(saved));
+   },original);
+   await p.reload();
+   await p.locator('#continue').click();
+   if(!(await heading.innerText()).includes('修理が少ない'))throw Error('older history did not resume');
+   await seq(['accuracy:baseline','recall:detector','precision:undefined']);
+   await dialog.locator('#confusioncards-finish').click();
+   await p.locator('#confusioncards-restart').click();
+   if(!await p.locator('[data-confusioncards-action="recall:wide"]').isVisible())throw Error('retry failed');
+   await p.locator('#confusioncards-back').click();
+   await open();
+   if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('retry erased achievement');
    results.push({width,ok:errors.length===0,errors});
   }catch(e){results.push({width,ok:false,stage,error:String(e),errors});}finally{await c.close();}
  }

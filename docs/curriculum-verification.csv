@@ -23,3 +23,6 @@ SDF-Algorithms:outcome:cs-core:4,archive-complexity-linear;archive-complexity-bi
 SF-Performance:topic:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
 SF-Performance:outcome:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
 SE-Tools:outcome:cs-core:2,archive-version-snapshot;archive-version-merge;archive-version-release,docs/endgame-versioning-audit.md,tests/endgame-versioning.test.js,docs/endgame-versioning-audit.md
+AI-ML:topic:cs-core:7.b,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
+AI-ML:topic:ka-core:13.a,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
+AI-ML:topic:ka-core:13.c,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
