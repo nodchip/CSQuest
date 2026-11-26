@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {replayRecursion,repairResult} from '../src/endgame-recursion.js';
+import {checkNewEntrance,validNewEntranceDrafts} from '../src/new-entrances.js';
 test('empty list returns zero and parent frames add on the way back',()=>{
  const h=['base','next','call','call','base'];
  assert.equal(replayRecursion('sum',h).stack.at(-1).child,0);
@@ -22,4 +23,16 @@ test('base case and progress are separate requirements, including empty input',(
  assert.equal(replayRecursion('repair',first).scene,1);
  assert.equal(replayRecursion('repair',[...first,'test:0','test:1','test:2','check']),null);
  assert.equal(replayRecursion('repair',[...first,'progress:rest','test:0','test:1','test:2','check']).done,true);
+});
+test('strategy questions distinguish recursion, progress, and an explicit work list',()=>{
+ const id='workshop-recursion-choice',answers=[[0],[1],[2],[2,1,0,3],[1],[2],[0],[1]];
+ const wrong=[[2],[0],[0],[2,0,1,3],[2],[0],[1],[2]];
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true,index);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false,index);
+ }
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,3)},{[id]:[2,1]}),true);
+ assert.equal(validNewEntranceDrafts({[id]:wrong.slice(0,1)},{}),false);
+ const trace=['base','next','call','call','base','add','add'];
+ assert.equal(replayRecursion('sum',trace).result,5);
 });

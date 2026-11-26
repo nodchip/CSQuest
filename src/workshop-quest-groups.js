@@ -1,5 +1,5 @@
 const groups=[
- {id:'start',title:'工房の近くを手伝う',local:true,quests:['workshop-opening','forest','branch','loop','workshop-steps','workshop-expressions','workshop-flower-trace','workshop-functions']},
+ {id:'start',title:'工房の近くを手伝う',local:true,quests:['workshop-opening','forest','branch','loop','workshop-steps','workshop-expressions','workshop-flower-trace','workshop-functions','workshop-recursion-choice']},
  {id:'sharingjourney',title:'精霊の計算を分け合う',quests:['workshop-sharingjourney-value','workshop-sharingjourney-name','workshop-sharingjourney-need']},
  {id:'lambdajourney',title:'名前を守って巻物を簡約する',quests:['workshop-lambdajourney-simple','workshop-lambdajourney-capture','workshop-lambdajourney-compare']},
  {id:'streamjourney',title:'灯の列を取り出す',quests:['workshop-streamjourney-eager','workshop-streamjourney-lazy','workshop-streamjourney-infinite']},
