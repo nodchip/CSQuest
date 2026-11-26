@@ -846,3 +846,6 @@ AI-ML:トピック:Non-core:19b,observatory-penalty-tuning,検証済み,直交�
 AI-ML:トピック:KA Core:13d.i,observatory-model-search,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:20e,observatory-model-search,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
 AI-ML:トピック:Non-core:20f.i,observatory-model-search,検証済み,実測の４分割で毎回学習し直す。繰り返し測定の例で、札ごとと個体ごとの分割結果を比べる。別地域の資料や自由な実装は評価していない。,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:18e,observatory-probability-ranking,検証済み,点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
+AI-ML:トピック:Non-core:20f.iii,observatory-probability-ranking,検証済み,実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合
+AI-ML:学習成果:未記載:7,observatory-probability-ranking,検証済み,代替評価。札でロジスティック回帰の更新を組み、学習と検証で予測器を選んで未使用の観測に適用する。ソースコードの自由記述は評価外。,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,実装時の教材照合

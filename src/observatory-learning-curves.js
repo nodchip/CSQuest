@@ -1,3 +1,4 @@
+import {drawPercentageChart} from './quest-percentage-chart.js';
 import {evaluateIrisCurve,irisCurveSizes} from './iris-curve.js';
 import {fitLampLine} from './observatory-lamp-regression.js';
 
@@ -103,40 +104,12 @@ export function runCurveManage(choice){
 }
 
 export function drawLearningCurve(report,plot){
- const document=report.ownerDocument;
- const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
- const width=Math.min(480,Math.max(150,report.clientWidth-18)),height=164;
- canvas.width=width;
- canvas.height=height;
- canvas.setAttribute('aria-hidden','true');
- const ctx=canvas.getContext('2d');
- if(!ctx)return;
- const left=34,right=width-18,top=12,bottom=height-28;
- const x=amount=>left+(right-left)*amount/60,y=accuracy=>bottom-(bottom-top)*accuracy;
- ctx.fillStyle='#fbfbff';
- ctx.fillRect(0,0,width,height);
- ctx.font='11px system-ui, sans-serif';
- ctx.fillStyle='#26354c';
- ctx.strokeStyle='#c0ccd9';
- for(const value of [0,0.5,1]){
-  ctx.fillText(String(value*100),6,y(value)+4);
-  ctx.beginPath();ctx.moveTo(left,y(value));ctx.lineTo(right,y(value));ctx.stroke();
- }
- for(const value of [0,20,40,60])ctx.fillText(String(value),x(value)-4,bottom+17);
- for(const [key,color,dash] of [['training','#24598c',[]],['validation','#8e3f25',[6,4]]]){
-  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);
-  ctx.beginPath();
-  for(const [index,row] of plot.entries()){
-   const draw=index===0?'moveTo':'lineTo';
-   ctx[draw](x(row.n),y(row[key]));
-  }
-  ctx.stroke();
-  for(const row of plot){
-   ctx.beginPath();ctx.arc(x(row.n),y(row[key]),2.5,0,2*Math.PI);ctx.fill();
-  }
- }
- figure.className='learning-curve-figure';
- caption.textContent='１近傍の学習曲線。横軸は訓練の件数、縦軸は正解率（％）。実線は訓練、破線は検証。';
- figure.append(canvas,caption);
- report.querySelector('ol').before(figure);
+ drawPercentageChart(report,{
+  caption:'１近傍の学習曲線。横軸は訓練の件数、縦軸は正解率（％）。実線は訓練、破線は検証。',
+  ticks:[0,20,40,60].map(value=>[value/60,value]),
+  series:[
+   {points:plot.map(row=>[row.n/60,row.training]),color:'#24598c',dash:[]},
+   {points:plot.map(row=>[row.n/60,row.validation]),color:'#8e3f25',dash:[6,4]},
+  ],
+ });
 }

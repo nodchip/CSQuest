@@ -264,3 +264,6 @@ AI-ML:topic:non-core:19.b,observatory-penalty-tuning,docs/observatory-penalty-tu
 AI-ML:topic:ka-core:13.d.i,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
 AI-ML:topic:non-core:20.e,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
 AI-ML:topic:non-core:20.f.i,observatory-model-search,docs/observatory-model-search-audit.md,tests/observatory-model-search.test.js,docs/observatory-model-search-audit.md
+AI-ML:topic:non-core:18.e,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
+AI-ML:topic:non-core:20.f.iii,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md
+AI-ML:outcome:unspecified:7,observatory-probability-ranking,docs/observatory-probability-ranking-audit.md,tests/observatory-probability-ranking.test.js,docs/observatory-probability-ranking-audit.md

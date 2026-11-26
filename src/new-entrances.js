@@ -1,3 +1,4 @@
+import {rankingCalibrationCards,rankingFitCards,rankingOddsCards,rankingRocCards,rankingThresholdCards,rankingTrainCards} from './observatory-probability-ranking.js';
 import {searchFoldCards,searchGridCards,searchGroupCards,searchRandomCards,searchRefitCards} from './observatory-model-search.js';
 import {penaltyCoefficientCards,penaltyObjectiveCards,penaltyScaleCards,penaltyValidationCards} from './observatory-penalty-tuning.js';
 import {curveBiasCards,curveFitCards,curveManageCards,curveSamplesCards} from './observatory-learning-curves.js';
@@ -857,6 +858,18 @@ export const newEntrances={
    {...scenario('今度は試せる回数を減らします。10候補の札をよく混ぜ、４枚を引いて試します。ランダム探索について正しい説明を３つ選びましょう。',searchRandomCards,[0,2,3],'札の引き順が変わると、前の回に試した候補が入らないこともあります。'),operationTrial:'search-random'},
    {...scenario('格子探索では、標準化した１近傍が最も多く当たりました。今使う予測器を作り、最後の成績を確かめる手順を２つ選びましょう。',searchRefitCards,[1,2],'候補を決めるために使った80件と、最後の評価で初めて開く20件では役割が違います。'),operationTrial:'search-refit'},
    {...scenario('別の実験では、一つの水晶を２回測って札を作りました。これから初めて見る水晶の種類を当てたいとき、正しい説明を３つ選びましょう。',searchGroupCards,[0,1,3],'同じ水晶の札が訓練にも検証にもあると、まだ見たことのない水晶の予測とは条件が変わります。'),operationTrial:'search-groups'},
+  ]},
+ 'observatory-probability-ranking':{region:'observatory',title:'花の見込みから仕分けを決める',goal:'花の見込みを計算し、仕分けの境目で何が変わるか調べる',person:'sena',
+  endingAlt:'セナが花の鑑定器の目印を動かし、旅人がアヤメを籠に分ける',
+  intro:'花を「どちらの種類か」だけで仕分けていたけれど、どれくらい自信があるかも知りたいの。見込みの数字を出せれば、境目を変えて、見落とした花や入れ違えた花も数えられるね。',
+  lesson:'ロジスティック回帰は特徴から計算した点を確率に変え、正解に割り当てた確率から学びます。ROC 曲線は判定の境目を動かしたときの誤判定と検出の関係を表し、AUC は点の並び順を要約します。確率の数字が実際の割合に合うかは、校正で別に確かめます。',
+  scenarios:[
+   {...scenario('ヴァージニカという種類の見込みを、花弁の長さと幅から求めます。ロジスティック回帰の予測について正しい説明を３つ選びましょう。',rankingOddsCards,[0,2,3],'合計点は０から１の外にも出ます。曲線を使って確率に変換しましょう。'),operationTrial:'ranking-odds'},
+   {...sequence('係数を１回更新します。今の係数を使ってから更新するまでの手順を順に選びましょう。',rankingTrainCards,[1,3,2,0],'点が求まったら確率にします。確率を正解と比べて損失を求め、その損失を減らす方向に更新します。'),operationTrial:'ranking-train'},
+   {...scenario('実測のアヤメで、罰則の強さと更新回数を変えて学習します。検証の対数損失が最も小さい組み合わせを選びましょう。',rankingFitCards,[1],'検証の対数損失は、正しい種類に割り当てた確率が低いほど大きくなります。'),operationTrial:'ranking-fit'},
+   {...scenario('選んだ予測器を変えず、予測確率がしきい値以上の花をヴァージニカと判定します。取り置いた20件でしきい値を比べると、正しい説明はどの２つでしょうか。',rankingThresholdCards,[1,3],'確率は同じままで、しきい値以上の花だけを拾います。'),operationTrial:'ranking-thresholds'},
+   {...scenario('しきい値の位置を順に変え、誤って拾った割合と正しく拾った割合を点にします。ROC 曲線とその下の面積（AUC）について、正しい説明を３つ選びましょう。',rankingRocCards,[0,2,3],'点の並び順を比べるため、１か所の判定だけでなく、すべてのしきい値を見ます。'),operationTrial:'ranking-roc'},
+   {...scenario('点を 0.5 や２で割ってから確率にすると、花の並び順は同じでも、確率は変わります。確率の読み取りについて正しい説明を２つ選びましょう。',rankingCalibrationCards,[0,2],'たとえば同じ80％と出した観測をたくさん集めたとき、本当にその種類だった割合が８割に近いかを確かめます。'),operationTrial:'ranking-calibration'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',
