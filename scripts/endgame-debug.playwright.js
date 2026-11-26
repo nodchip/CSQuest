@@ -24,7 +24,33 @@ async page=>{
    stage='trace';await open();await traceQuest.click();await act('step');await act('mark');if(!(await p.locator('#debug-status').innerText()).includes('期待値'))throw Error('early mark feedback missing');await act('step');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('装置の数：2、赤だけを数えた期待値：1'))throw Error('trace not restored');for(const x of ['mark','next','step','mark','next'])await act(x);await finish();await open();if(await repairQuest.count())throw Error('advanced opened after one');
    await traceQuest.click();await p.locator('#debug-restart').click();await trace();await finish();await open();if(await repairQuest.count())throw Error('replay opened advanced');
    stage='breakpoint';await breakpointQuest.click();for(const x of ['point:1','run','step','mark'])await act(x);if(!(await p.locator('#debug-status').innerText()).includes('青い札'))throw Error('wrong stop feedback missing');for(const x of ['reset','point:2','run'])await act(x);if(!(await p.locator('body').innerText()).includes('処理する直前：処理済み1枚、装置の数1、赤だけの期待値1'))throw Error('before state incorrect');for(const x of ['step','mark','next','point:1','run','step','mark','next'])await act(x);await finish();await open();if(!await repairQuest.isVisible())throw Error('advanced missing');
-   stage='repair';await repairQuest.click();for(const x of ['rule:all','test:0','test:1','test:2','finish'])await act(x);if(!(await p.locator('#debug-status').innerText()).includes('期待値'))throw Error('bad repair feedback missing');await act('rule:赤');if(!(await p.locator('body').innerText()).includes('まだ試していません'))throw Error('old test results remain');for(const x of ['test:0','test:1','test:2','finish'])await act(x);await p.locator('#debug-finish').click();if(!(await p.locator('body').innerText()).includes('すべての入力で正しいとは証明できません'))throw Error('test limitation missing');if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');await p.locator('#debug-back').click();await p.reload();await p.locator('#continue').click();await open();if(!(await repairQuest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion not restored');results.push({width,ok:errors.length===0,errors});
+   stage='repair';await repairQuest.click();
+   for(const action of ['rule:all','test:0','test:1','test:2','review'])await act(action);
+   if(!(await p.locator('#debug-status').innerText()).includes('期待値'))throw Error('bad repair feedback missing');
+   await act('rule:赤');
+   if(!(await p.locator('body').innerText()).includes('まだ試していません'))throw Error('old test results remain');
+   for(const action of ['test:0','test:1','test:2','review'])await act(action);
+   if(await p.evaluate(()=>document.activeElement.id)!=='debug-review')throw Error('review heading lacks focus');
+   await act('probe:0');
+   if(!(await p.locator('#debug-probe-result').innerText()).includes('期待値は2枚で一致'))throw Error('matching example missing');
+   await act('conclude:untested');
+   if(await p.locator('#success-dialog').count())throw Error('finished without a mismatch');
+   await p.locator('[data-debug-action="probe:2"]').focus();
+   await p.keyboard.press('Space');
+   if(await p.evaluate(()=>document.activeElement.id)!=='debug-probe-result')throw Error('probe result lacks focus');
+   await p.reload();await p.locator('#continue').click();
+   if(!(await p.locator('#debug-probe-result').innerText()).includes('装置は1枚、期待値は2枚で不一致'))throw Error('mismatch not restored');
+   await act('conclude:all');
+   if(await p.locator('#success-dialog').count())throw Error('incorrect explanation accepted');
+   await act('conclude:untested');
+   if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');
+   await p.keyboard.press('Escape');
+   await p.waitForFunction(()=>document.activeElement.id==='debug-result');
+   if(!(await p.locator('body').innerText()).includes('すべての入力で正しいとは証明できません'))throw Error('test limitation missing');
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');
+   await p.locator('#debug-back').click();await p.reload();await p.locator('#continue').click();await open();
+   if(!(await repairQuest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion not restored');
+   results.push({width,ok:errors.length===0,errors});
   }catch(e){results.push({width,ok:false,stage,error:String(e),errors});}finally{await c.close();}
  }
  return {ok:results.every(r=>r.ok),results};

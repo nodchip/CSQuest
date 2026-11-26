@@ -78,8 +78,27 @@ async page=>{
   stage='endgame';await choose('garden','garden-shelter','[data-four-quest="garden-shelter"]');for(const answer of [[1,2,3],[2],[1]]){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');
   await choose('garden','garden-counterexample','[data-four-quest="garden-counterexample"]');if(!await p.locator('[data-four-choice]').count())throw Error('以前のお手伝いに戻れません');
   await p.reload();await click('#continue');if(!await p.locator('[data-four-choice]').count())throw Error('保存したお手伝いを再開できません');
+  stage='workshop-debug';
+  await click('#four-back');await travel('workshop');
+  for(const [name,sequence] of [
+   ['name',['answer:minutes','answer:open']],
+   ['comment',['answer:reason','answer:why']],
+  ]){
+   await choose('workshop','workshop-instructions-'+name,'#instructions-'+name);
+   await actions('data-instructions-action',sequence);
+   await click('#instructions-finish');await click('#instructions-back');
+  }
+  for(const [name,sequence] of [
+   ['trace',['step','step','mark','next','step','mark','next']],
+   ['breakpoint',['point:2','run','step','mark','next','point:1','run','step','mark','next']],
+   ['repair',['rule:赤','test:0','test:1','test:2','review','probe:2','conclude:untested']],
+  ]){
+   await choose('workshop','workshop-debug-'+name,'#debug-'+name);
+   await actions('data-debug-action',sequence);
+   await click('#debug-finish');await click('#debug-back');
+  }
   stage='relay-application-protocols';
-  await click('#four-back');await travel('sky');
+  await travel('sky');
   await choose('sky','tower-name-lab','#name-lab');
   await actions('data-name-action',['lookup','address:21','lookup','address:35','lookup','missing','cache','lookup','address:48','dns:a','dns:tld','dns:authority','dns:a','dns:expiry']);
   await click('#name-finish');await click('#name-back');
@@ -187,6 +206,7 @@ async page=>{
   const entries=['observatory-evaluate','archive-searches','forge-bits','valley-records','river-signals','garden-mosaic','guide-access','garden-sets','tower-forward','station-sharing','harbor-parallel','workshop-steps','tailor-testing','gate-access','guide-privacy','windmill-signals','observatory-devices','tower-name-lab','tower-http-request','tower-network-needs'];
   entries.push('tower-layers-wrap','tower-layers-relay','tower-layers-route','tower-queue-lab','tower-internet-networks','tower-network-devices','tower-direct-link','tower-shared-channel','tower-wired-wireless','tower-campus-lan','tower-mobile-handoff','tower-intermittent-delivery','tower-network-basics','tower-routing-choices');
   entries.push('tower-http-compare','tower-distributed-patterns','tower-socket-exchange','tower-datagram-rules','tower-dnsexpiry-short','tower-dnsexpiry-long','tower-routeprefix-specific','tower-routeprefix-fallback','tower-routeprefix-compare','tower-network-scale','tower-programmable-relay','tower-quantum-link','tower-propagation-paths','tower-defensive-review','tower-secure-paths','tower-network-watch');
+  entries.push('workshop-debug-trace','workshop-debug-breakpoint','workshop-debug-repair');
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
   return {ok:saved.storyClimaxComplete&&saved.storyReflectionSeen&&saved.storyGatheringSeen&&!missingStories.length&&saved.completed.includes('garden-shelter')&&regions.every(r=>r.quests.every(q=>saved.completed.includes(q.id)))&&!errors.length&&!missing.length,stage,reverse,completed:saved.completed.length,missing,missingStories,errors};
  }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),body:(await p.locator('body').innerText()).slice(0,1500),errors};}

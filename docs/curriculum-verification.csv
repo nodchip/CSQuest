@@ -102,3 +102,4 @@ NC-Security:topic:ka-core:2,tower-network-watch,docs/endgame-network-watch-audit
 NC-Security:topic:ka-core:3.c,tower-network-watch,docs/endgame-network-watch-audit.md,tests/new-entrances.test.js,docs/endgame-network-watch-audit.md
 NC-Fundamentals:topic:cs-core:1,tower-network-basics,docs/endgame-network-basics-audit.md,tests/new-entrances.test.js,docs/endgame-network-basics-audit.md
 NC-Fundamentals:outcome:cs-core:2,tower-network-basics,docs/endgame-network-basics-audit.md,tests/new-entrances.test.js,docs/endgame-network-basics-audit.md
+SDF-Practices:outcome:cs-core:2,workshop-debug-repair,docs/endgame-debug-audit.md,tests/endgame-debug.test.js,docs/endgame-debug-audit.md
