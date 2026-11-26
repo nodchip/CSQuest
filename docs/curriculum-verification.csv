@@ -117,3 +117,10 @@ SDF-Fundamentals:outcome:cs-core:9,workshop-recursion-repair,docs/endgame-recurs
 SDF-Fundamentals:topic:cs-core:5,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
 SDF-Fundamentals:outcome:cs-core:4,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
 SDF-Fundamentals:outcome:cs-core:6,valley-ledger-io,docs/valley-ledger-io-audit.md,tests/valley-ledger-io.test.js,docs/valley-ledger-io-audit.md
+SDF-Fundamentals:topic:cs-core:6,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Fundamentals:outcome:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:topic:cs-core:1,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:topic:cs-core:2,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:topic:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:outcome:cs-core:2,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
+SDF-Data-Structures:outcome:cs-core:3,harbor-structure-choice,docs/harbor-structure-choice-audit.md,tests/harbor-structure-trial.test.js,docs/harbor-structure-choice-audit.md
