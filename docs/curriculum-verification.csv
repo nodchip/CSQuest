@@ -22,3 +22,4 @@ SDF-Algorithms:outcome:cs-core:2,archive-complexity-linear;archive-complexity-bi
 SDF-Algorithms:outcome:cs-core:4,archive-complexity-linear;archive-complexity-binary;archive-complexity-compare,docs/endgame-complexity-audit.md,tests/endgame-complexity.test.js,docs/endgame-complexity-audit.md
 SF-Performance:topic:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
 SF-Performance:outcome:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
+SE-Tools:outcome:cs-core:2,archive-version-snapshot;archive-version-merge;archive-version-release,docs/endgame-versioning-audit.md,tests/endgame-versioning.test.js,docs/endgame-versioning-audit.md

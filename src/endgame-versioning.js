@@ -7,11 +7,31 @@ export const mergeCases=[
  {base:{route:'森の道',notice:'注意なし'},a:{route:'橋の道'},b:{route:'舟の道'},goal:{route:'舟の道',notice:'注意なし'}}
 ];
 export const releaseCases=[{passed:'v1',target:'v2'},{passed:'v2',target:'v1'}];
+export const releaseReview=[
+ {title:'試験に合格した版に印を付ける',
+  prompt:'道案内帳の新版Ｂは公開前の試験に合格しました。開発ブランチの最新の版Ｃはまだ試験していません。今回の公開版が分かるように、公開用のタグ「第３版」をどこに付けますか？',
+  choices:[['old','以前の公開版Ａ'],['approved','今回検証した版Ｂ'],['branch','開発ブランチの最新の版Ｃ']],
+  answer:'approved',review:'公開する版Ｂをタグで指します。開発ブランチは更新されても、タグを付け替えなければ版Ｂを指し続けます。'},
+ {title:'後日、公開した版を取り出す',
+  prompt:'開発ブランチの先端は版Ｄに進みました。公開中の案内帳で誤りが見つかりました。利用者が受け取った版の内容を調べるには、何を取り出しますか？',
+  choices:[['latest','開発ブランチの最新の版Ｄ'],['draft','担当者が作業中の書きかけ'],['tag','公開タグが指す版Ｂ']],
+  answer:'tag',review:'タグを使えば、報告があった時点の開発中の内容から、利用者に届けた版を区別できます。'},
+ {title:'公開した成果物を確かめる',
+  prompt:'同じ版から案内帳を作り直すとき、別の版の変換道具を使うとページの並びが変わることがあります。公開時の成果物と照合するには、タグのほかに何を残しますか？',
+  choices:[['source','タグの名前だけ'],['artifact','公開した成果物と、使用した道具・設定の記録'],['branch','開発ブランチの最新の名前']],
+  answer:'artifact',review:'タグは元の内容を特定します。配った成果物と作成時の道具・設定も残すと、利用者に渡ったものを照合できます。'}
+];
 export function replayVersioning(kind,history){
  if(!['snapshot','merge','release'].includes(kind)||!Array.isArray(history))return null;
  let scene=0,viewed=[],current=null,applied=[],merged={...mergeCases[0].base},conflict=false,pending=false,passed=[releaseCases[0].passed],done=false;
  for(const action of history){
   if(typeof action!=='string'||done)return null;
+  if(kind==='release'&&scene>=releaseCases.length){
+   if(action!==`review:${releaseReview[scene-releaseCases.length].answer}`)return null;
+   scene++;
+   done=scene===releaseCases.length+releaseReview.length;
+   continue;
+  }
   if(action==='reset'){viewed=[];current=null;applied=[];merged={...mergeCases[scene].base};conflict=false;pending=false;passed=[releaseCases[scene].passed];continue;}
   if(kind==='snapshot'){
    const v=/^view:(v[12])$/.exec(action);
@@ -32,7 +52,7 @@ export function replayVersioning(kind,history){
   }
   const t=/^test:(v[12])$/.exec(action);
   if(t){if(!passed.includes(t[1]))passed.push(t[1]);continue;}
-  if(action===`release:${releaseCases[scene].target}`&&passed.includes(releaseCases[scene].target)){scene++;done=scene===releaseCases.length;if(!done)passed=[releaseCases[scene].passed];continue;}
+  if(action===`release:${releaseCases[scene].target}`&&passed.includes(releaseCases[scene].target)){scene++;if(scene<releaseCases.length)passed=[releaseCases[scene].passed];continue;}
   return null;
  }
  return {scene,viewed,current,applied,merged,conflict,pending,passed,done};
