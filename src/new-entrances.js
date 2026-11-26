@@ -16,6 +16,7 @@ import {mergeGrowthCards,mergeScheduleCards,mergeTieCards,runDetectionCards} fro
 import {heapBuildCards,heapCostCards,heapExtractCards,heapOrderCards} from './archive-heap-work.js';
 import {bucketDistributionCards,countingDistributionCards,distributionCostCards,radixDistributionCards} from './archive-distribution-work.js';
 import {harborClosureCards,harborCycleCards,harborOrderCards,harborRoundTripCards,harborRouteText} from './harbor-dependencies.js';
+import {mountainCycleCards,mountainFloydCards,mountainPositiveRoads,mountainRewardRoads,mountainRouteCards,mountainStopCards} from './mountain-route-evidence.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -408,6 +409,20 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'mountain-route-evidence':{region:'mountain',title:'山の村への最短路を記録する',goal:'片道の費用を比べ、山の村へ実際に通る道順を確かめる',person:'sora',
+  endingAlt:'ソラと旅人が、薬を包んだ荷物を山の中継所まで届ける',
+  intro:'薬を山の村へ運ぶ道を調べよう。最初は道ごとに時間を比べ、次は返礼がある道の費用も調べるよ。',
+  lesson:'ダイクストラ法は重みが０以上のとき、一番小さい候補を確定できます。直前の地点を残せば道順を戻せます。フロイド・ワーシャル法は経由地を増やして全地点間を調べます。負の循環を途中で使える組では、有限の最小費用がありません。',
+  scenarios:[
+   {...sequence(`薬を S から G へ届けます。片道の時間は分で ${mountainPositiveRoads}。Z に通じる道はありません。ダイクストラ法で、S から始めて時間を確定する順に４地点を選びましょう。`,
+    mountainStopCards,[0,2,1,3],'まだ確定していない中で、いまの合計時間が一番小さい地点を選びます。S を調べたら、A の５分より先に B の１分が見つかります。'),operationTrial:'mountain-fix-distance'},
+   {...sequence(`片道の時間は分で ${mountainPositiveRoads}。早く着く候補を記録するとき、直前に通った地点もメモしました。到着地 G から出発地 S まで、メモを逆向きにたどる順に選びましょう。`,
+    mountainRouteCards,[0,1,2,3],'G のメモは A です。S から A へ直接行くより、B を通ると A までの時間が短くなります。'),operationTrial:'mountain-replay-route'},
+   {...scenario(`別の地図で通行の費用を調べます。片道の費用は ${mountainRewardRoads}。負の費用は返礼です。中継できる地点を一つずつ増やすフロイド・ワーシャル法の結果を３つ選びましょう。`,
+    mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
+   {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
+    mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
   ]},
  'archive-distribution-work':{region:'archive',title:'宝石を数と桁と範囲で仕分ける',goal:'番号の性質に合わせて、到着順を守りながら宝石を仕分ける',person:'aoi',
   endingAlt:'アオイと見習いが木の仕切り箱に宝石を順に収める',

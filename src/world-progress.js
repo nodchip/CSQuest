@@ -18,7 +18,7 @@ export const worldRegionQuests={
  harbor:['harbor-message',...idsFor(newEntrances,'harbor')],
  archive:[...idsFor(midQuests,'archive'),...idsFor(newEntrances,'archive')],
  windmill:[...idsFor(midQuests,'windmill'),...idsFor(newEntrances,'windmill')],
- mountain:[...mountainIds,...idsFor(expansionQuests,'mountain')],
+ mountain:[...mountainIds,...idsFor(expansionQuests,'mountain'),...idsFor(newEntrances,'mountain')],
  valley:[...idsFor(expansionQuests,'valley'),...idsFor(newEntrances,'valley')],
  sky:idsFor(towerGateQuests,'tower'),
  mist:idsFor(towerGateQuests,'gate'),

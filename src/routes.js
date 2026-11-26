@@ -10,22 +10,23 @@ export const roads = {
 };
 export const labels = { S:'出発地', A:'峠', B:'泉', G:'山の村' };
 
-export function createRouteSearch() {
-  return { distances:{S:0,A:null,B:null,G:null}, parents:{S:null}, settled:[], status:'playing', message:'出発地の時間を０として始めます。' };
+export function createRouteSearch(graph=roads,start='S') {
+  const distances=Object.fromEntries(Object.keys(graph).map(id=>[id,id===start?0:null]));
+  return { distances, parents:{[start]:null}, settled:[], status:'playing', message:'出発地の時間を０として始めます。' };
 }
 
-export function settlePlace(state, place) {
+export function settlePlace(state, place, graph=roads, goal='G') {
   if (state.status !== 'playing') throw new Error('探索は終了しています。');
-  if (!Object.hasOwn(roads,place) || state.settled.includes(place) || state.distances[place] === null) throw new RangeError('確定できない地点です。');
-  const unsettled=Object.keys(roads).filter(id=>!state.settled.includes(id) && state.distances[id]!==null);
+  if (!Object.hasOwn(graph,place) || state.settled.includes(place) || state.distances[place] === null) throw new RangeError('確定できない地点です。');
+  const unsettled=Object.keys(graph).filter(id=>!state.settled.includes(id) && state.distances[id]!==null);
   const minimum=Math.min(...unsettled.map(id=>state.distances[id]));
   if (state.distances[place]!==minimum) return {...state, message:`${place} より小さい時間の地点が残っています。`};
   const settled=[...state.settled,place];
   const distances={...state.distances};
   const parents={...state.parents};
-  if (place==='G') return {...state,settled,status:'found',message:'山の村までの最短時間が確定しました。'};
+  if (place===goal) return {...state,settled,status:'found',message:'山の村までの最短時間が確定しました。'};
   const updates=[];
-  for (const [neighbor,weight] of Object.entries(roads[place])) {
+  for (const [neighbor,weight] of Object.entries(graph[place])) {
     if (settled.includes(neighbor)) continue;
     const candidate=distances[place]+weight;
     if (distances[neighbor]===null || candidate<distances[neighbor]) {
