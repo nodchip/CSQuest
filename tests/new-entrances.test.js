@@ -8,6 +8,8 @@ import {modulationModes} from '../src/signal-modulation.js';
 import {campusResult} from '../src/campus-topology.js';
 import {spanningCases,spanningExpected} from '../src/spanning-tree-election.js';
 import {vlanRun} from '../src/vlan-separation.js';
+import {cellularStep,createCellularTrial} from '../src/cellular-registration.js';
+import {roamingStep,createRoamingTrial} from '../src/wireless-roaming.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -251,4 +253,26 @@ test('campus LAN choices agree with VLAN forwarding, tree roles and failure case
  assert.equal(campusResult('redundant','uplink'),'both');
  assert.equal(campusResult('redundant','switch'),'neither');
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,2)},{[id]:[1,0]}),true);
+});
+
+test('mobile handoff distinguishes stale registration from a Wi-Fi access point change',()=>{
+ const id='tower-mobile-handoff',quest=newEntrances[id];
+ const answers=[[0],[1,2,0],[2],[1],[0],[0,2],[1],[2]];
+ const wrong=[[1],[2,1,0],[1],[0],[1],[0,1],[2],[0]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const moved=cellularStep('move',createCellularTrial('move'),'move');
+ const missed=cellularStep('move',moved,'page');
+ assert.equal(missed.missed,true);
+ assert.equal(missed.delivered,false);
+ const updated=['detect','register','page'].reduce((state,action)=>cellularStep('move',state,action),missed);
+ assert.equal(updated.delivered,true);
+ const overlap=roamingStep('overlap',createRoamingTrial('overlap'),'move');
+ assert.equal(overlap.connected,'a');
+ const joined=['scan','b','auth','associate'].reduce((state,action)=>roamingStep('overlap',state,action),overlap);
+ assert.equal(joined.connected,'b');
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[1,2]}),true);
 });
