@@ -86,6 +86,7 @@ import {runMountainKruskal,runMountainPrim,runMountainTreeCompare,runMountainTre
 import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,runArchiveSuffixShift} from './archive-pattern-work.js';
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
+import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4842,6 +4843,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'gate-states-start':{button:'archive-gate-states-trial',label:'印を読まずにたどる',success:'最初の候補をすべて見つけました',run:runGateStart},
+ 'gate-states-steps':{button:'archive-gate-states-trial',label:'表の行を調べる',success:'候補の集合で行き先を決めました',run:runGateTransitions},
+ 'gate-states-accept':{button:'archive-gate-states-trial',label:'五つの巻物を通す',success:'入力を読み終えた状態で判定できました',run:runGateAcceptance},
+ 'gate-states-compare':{button:'archive-gate-states-trial',label:'二つの表を一緒にたどる',success:'二つの表の違いを見分けました',run:runGateEquivalence},
  'regex-build-union':{button:'archive-regex-trial',label:'巻物を選り分ける',success:'選択と繰り返しを組み立てました',run:runRegexUnion},
  'regex-build-optional':{button:'archive-regex-trial',label:'別の巻物を選り分ける',success:'省略と一文字以上の条件を作れました',run:runRegexOptional},
  'regex-keep-branches':{button:'archive-regex-trial',label:'残った候補をたどる',success:'次に読める印をすべて見つけました',run:runRegexBranch},

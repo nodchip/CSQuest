@@ -56,23 +56,28 @@ export function compileScroll(expr){
  return {...build(expr),states};
 }
 
-export function traceScroll({start,end,states},word,search=false){
- function closure(seeds){
-  const marked=new Set(seeds),open=[...marked];
-  for(let i=0;i<open.length;i++)for(const {character,to} of states[open[i]]){
-   if(character===null&&!marked.has(to)){marked.add(to);open.push(to);}
-  }
-  return marked;
+export function scrollEpsilonClosure(states,seeds){
+ const marked=new Set(seeds),open=[...marked];
+ for(let i=0;i<open.length;i++)for(const {character,to} of states[open[i]]){
+  if(character===null&&!marked.has(to)){marked.add(to);open.push(to);}
  }
- const heads=closure([start]);
+ return marked;
+}
+
+export function advanceScroll(states,active,character,restart=[]){
+ const moved=new Set(restart);
+ for(const id of active)for(const edge of states[id]){
+  if(edge.character===character)moved.add(edge.to);
+ }
+ return scrollEpsilonClosure(states,moved);
+}
+
+export function traceScroll({start,end,states},word,search=false){
+ const heads=scrollEpsilonClosure(states,[start]);
  let active=heads,accepted=active.has(end);
  const snapshots=[];
  for(const character of word){
-  const moved=new Set(search?[start]:[]);
-  for(const id of active)for(const edge of states[id]){
-   if(edge.character===character)moved.add(edge.to);
-  }
-  active=closure(moved);
+  active=advanceScroll(states,active,character,search?[start]:[]);
   accepted||=active.has(end);
   snapshots.push({character,active:active.size});
  }

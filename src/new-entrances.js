@@ -21,6 +21,7 @@ import {mountainForestCards,mountainSeparateMap,mountainTreeCards,mountainTreeCo
 import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} from './archive-pattern-work.js';
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
+import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -441,6 +442,20 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-gate-states':{region:'archive',title:'分かれる門の道を一つの表にまとめる',goal:'同時に残る候補を表の一行にまとめ、門が開く条件を確かめる',person:'aoi',
+  endingAlt:'アオイと旅人が、分かれ道から一つに合流する通路を抜けて文庫の門を通る',
+  intro:'門は a と b の印を読みます。始めは A。A→B は印を読まずに進めます。B で a を読むと B と C の両方へ進め、C で b を読むと出口 D に着きます。ほかの道はありません。',
+  lesson:'非決定性有限オートマトンは、同じ印を読んでも複数の行き先を残せます。候補の集合を一つの状態とする決定性有限オートマトンを作ると、同じ印ごとに行き先を一つに決められます。表の行が増えても、受理する列は元の門と同じです。',
+  scenarios:[
+   {...scenario('A から始め、A→B のように印を読まずに進める道も調べます。何も読んでいないとき、最初に表へ書く候補の集合を選びましょう。',
+    gateStartCards,[1],'B へ進むために印は要りません。その場に留まった A も候補に残ります。'),operationTrial:'gate-states-start'},
+   {...scenario('候補の集合ごとに、次の印でどこへ進めるかを記録します。B は a で B または C へ進み、C は b で D へ進みます。正しい行を３つ選びましょう。',
+    gateTransitionCards,[0,1,2],'集まりの中で、次の印で進める地点をすべて合わせます。どこからも進めなければ空です。'),operationTrial:'gate-states-steps'},
+   {...scenario('入力を最後まで読んだとき、出口 D に着ける候補があれば通れます。b から始めた入力や、D に着いたあと a が残っている入力も考え、正しい説明を３つ選びましょう。',
+    gateAcceptanceCards,[0,1,2],'D からさらに印を読む道はありません。最後の印を読んだときに候補に D があるか確かめます。'),operationTrial:'gate-states-accept'},
+   {...scenario('二つの表で同じ印を読んで、結果が異なる巻物がないかを調べます。どの確認方法なら、すべての巻物について判断できますか？ 正しい説明を３つ選びましょう。',
+    gateEquivalenceCards,[0,1,2],'両方の表でいまいる行を組にすると、その先で同じ印を読んだときの組も決まります。'),operationTrial:'gate-states-compare'},
   ]},
  'archive-regex-work':{region:'archive',title:'巻物を通す印の規則を作る',goal:'正規表現の札を組み立て、全体と途中の一致を調べる',person:'aoi',
   endingAlt:'アオイと見習いが、印の規則を並べた札で文庫の棚を開く',
