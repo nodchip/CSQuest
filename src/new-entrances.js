@@ -11,6 +11,7 @@ import {harborStructureChoices} from './harbor-structure-trial.js';
 import {archiveMatchCards,archiveTextCards} from './archive-text-trial.js';
 import {archiveAlgorithmChoices} from './archive-algorithm-trial.js';
 import {binaryPolicyCards,linearPolicyCards,searchCostCards} from './archive-search-policy.js';
+import {insertionWorkCards,selectionWorkCards,sortingCostCards} from './archive-sort-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -389,6 +390,18 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'archive-sort-work':{region:'archive',title:'魔石の並べ方と手間を調べる',goal:'同じ値の札の並びと、札が増えたときの比較回数を確かめる',person:'aoi',
+  endingAlt:'アオイと見習いが、大きさ順の魔石と二つの同じ大きさの青い魔石に付けた目印を確かめる',
+  intro:'魔石を値の小さい順に置きましょう。同じ値の札は、受け取った順を保ちたいの。ＡとＢの目印を付けた札で、並べ方を試しましょう。',
+  lesson:'同じ値の札の順序を保つ整列を「安定」といいます。挿入ソートは厳密に大きい札だけを追い越す規則なら安定です。ここで使った選択ソートは、最小の札を先頭と交換するため安定ではありません。選択ソートの比較と、逆順での挿入ソートの比較はどちらも n(n−1)/2 回です。',
+  scenarios:[
+   {...scenario('左から１枚ずつ取り込み、左隣と比べて入れる位置を決めるのが挿入ソートです。同じ値の順序を守るため、２枚の指示を選びましょう。',
+    insertionWorkCards,[0,1],'札を取り込むたび、左側の整列済みの部分に札が１枚増えます。同じ値の札を追い越す必要はありません。'),operationTrial:'sort-insertion-work'},
+   {...scenario('選択ソートでは、まだ並べていない札を全部比べ、一番小さい札を未整列の先頭と交換します。同じ値なら先に見た札を最小候補にします。この方法で同じ値の順序が変わる列を選び、試しましょう。',
+    selectionWorkCards,[0],'最小の札と交換したときに、元の先頭の札がどこへ動くか考えましょう。'),operationTrial:'sort-selection-work'},
+   {...scenario('大きい順（逆順）と小さい順（昇順）の札を、それぞれ挿入ソートと選択ソートで並べます。札の値を比べる回数について正しい説明を３つ選びましょう。',
+    sortingCostCards,[0,1,2],'選択ソートは先頭を確定するたびに、未整列の残りの札を全部調べます。挿入ソートでは札を左に動かす距離が並びによって変わります。'),operationTrial:'sort-cost-work'},
   ]},
  'archive-search-policy':{region:'archive',title:'番号棚で最初の一冊を探す',goal:'番号の並びに合わせて探し方を組み立て、同じ番号なら左端の一冊を見つける',person:'aoi',
   endingAlt:'アオイが、真鍮の目印でしぼった棚から、同じ番号の青い本のうち左側の一冊を取り出す',

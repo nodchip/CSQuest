@@ -76,6 +76,7 @@ import {runHarborStructureTrial} from './harbor-structure-trial.js';
 import {runArchiveTextTrial} from './archive-text-trial.js';
 import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
 import {runBinaryShelfPolicy,runLinearShelfPolicy,runShelfComparisonPolicy} from './archive-search-policy.js';
+import {runInsertionWork,runSelectionWork,runSortingCosts} from './archive-sort-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4831,6 +4832,9 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'sort-insertion-work':{button:'archive-sort-work-trial',label:'札を１枚ずつ入れる',success:'同じ値の札の順序を守れました',run:runInsertionWork},
+ 'sort-selection-work':{button:'archive-sort-work-trial',label:'最小の札を順に選ぶ',success:'同じ値の順序が変わる列を見つけました',run:runSelectionWork},
+ 'sort-cost-work':{button:'archive-sort-work-trial',label:'札の枚数を変えて試す',success:'二つの手順の比較回数を確かめました',run:runSortingCosts},
  'search-linear-policy':{button:'archive-search-policy-trial',label:'３つの棚で試す',success:'順不同の棚で最初の本を探せました',run:runLinearShelfPolicy},
  'search-binary-policy':{button:'archive-search-policy-trial',label:'４つの棚で試す',success:'番号順の棚で境目を見つけました',run:runBinaryShelfPolicy},
  'search-cost-policy':{button:'archive-search-policy-trial',label:'棚の大きさを変えて試す',success:'本の冊数と比較回数を確かめました',run:runShelfComparisonPolicy},

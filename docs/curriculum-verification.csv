@@ -188,3 +188,5 @@ AL-Foundational:topic:cs-core:5,harbor-manifest-tools,docs/harbor-manifest-tools
 AL-Foundational:topic:cs-core:11.a,archive-search-policy,docs/archive-search-policy-audit.md,tests/archive-search-policy.test.js,docs/archive-search-policy-audit.md
 AL-Foundational:topic:cs-core:11.b,archive-search-policy,docs/archive-search-policy-audit.md,tests/archive-search-policy.test.js,docs/archive-search-policy-audit.md
 AL-Complexity:topic:cs-core:1.c,archive-search-policy,docs/archive-search-policy-audit.md,tests/archive-search-policy.test.js,docs/archive-search-policy-audit.md
+AL-Foundational:topic:cs-core:12.a,archive-sort-work,docs/archive-sort-work-audit.md,tests/archive-sort-work.test.js,docs/archive-sort-work-audit.md
+AL-Complexity:topic:cs-core:2.b.v,archive-sort-work,docs/archive-sort-work-audit.md,tests/archive-sort-work.test.js,docs/archive-sort-work-audit.md

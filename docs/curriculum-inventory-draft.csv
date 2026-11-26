@@ -528,7 +528,7 @@ AL-Complexity:トピック:CS Core:2b-i,AL,AL-Complexity,トピック,CS Core,2b
 AL-Complexity:トピック:CS Core:2b-ii,AL,AL-Complexity,トピック,CS Core,2b-ii,対数,部分,88・334で二分探索などを比較。一般の導出は未評価。,coverage-al-complexity.md,26,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-iii,AL,AL-Complexity,トピック,CS Core,2b-iii,線形,部分,88・334で逐次操作を比較。一般の導出は未評価。,coverage-al-complexity.md,27,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-iv,AL,AL-Complexity,トピック,CS Core,2b-iv,n log n,部分,342で２のべきの入力について併合段階の書戻しを調べる。一般の証明は未評価。,coverage-al-complexity.md,28,原典照合結果は監査記録参照
-AL-Complexity:トピック:CS Core:2b-v,AL,AL-Complexity,トピック,CS Core,2b-v,二次,部分,334で二重の操作回数を比較。一般の証明は未評価。,coverage-al-complexity.md,29,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:2b-v,AL,AL-Complexity,トピック,CS Core,2b-v,二次,検証済み,４規模で選択ソートと逆順に対する挿入ソートを動かし、比較回数の和が n(n−1)/2 になることを確かめる。昇順に対する挿入ソートの n−1 回と比べる。[検証記録](archive-sort-work-audit.md),coverage-al-complexity.md,29,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-vi,AL,AL-Complexity,トピック,CS Core,2b-vi,多項式,部分,334の二次の例。一般の多項式と代表例の比較は未評価。,coverage-al-complexity.md,30,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-vii,AL,AL-Complexity,トピック,CS Core,2b-vii,指数,部分,334で３・４個の全部分集合の数、336で４個の全候補を調べる。一般の増大と他の問題は未評価。,coverage-al-complexity.md,31,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-viii,AL,AL-Complexity,トピック,CS Core,2b-viii,階乗,部分,334で３・４個の全順列の数を比較。一般の証明や実際の巡回問題は未評価。,coverage-al-complexity.md,32,原典照合結果は監査記録参照
@@ -592,7 +592,7 @@ AL-Foundational:トピック:CS Core:11a,AL,AL-Foundational,トピック,CS Core
 AL-Foundational:トピック:CS Core:11b,AL,AL-Foundational,トピック,CS Core,11b,二分探索,検証済み,整列済みの棚で目的以上の最初の位置を求め、範囲の半減と最悪比較回数を確認する。同番号が続く場合と不在を区別する。[検証記録](archive-search-policy-audit.md),coverage-al-foundational.md,30,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:11c,AL,AL-Foundational,トピック,CS Core,11c,木の深さ・幅優先探索,部分,08・21で固定グラフを探索し、369で深さ２〜６の完全二分木の左端・右端を探す調査数を比較。一般の解析は未評価。,coverage-al-foundational.md,31,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:12,AL,AL-Foundational,トピック,CS Core,12,整列アルゴリズム,部分,05・55・713・894・909で固定例を操作。一般の正しさと分析は未評価。,coverage-al-foundational.md,32,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:CS Core:12a,AL,AL-Foundational,トピック,CS Core,12a,二次時間の整列,部分,05で隣接交換、713で選択ソート、894で挿入ソートと安定性を操作。一般の正しさと計算量の証明は未評価。,coverage-al-foundational.md,33,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:12a,AL,AL-Foundational,トピック,CS Core,12a,二次時間の整列,検証済み,挿入ソート・選択ソートの整列済み部分を追い、同値の順序と昇順・逆順での比較回数を試す。反復ごとの比較回数から最悪二次となる根拠を確かめる。[検証記録](archive-sort-work-audit.md),coverage-al-foundational.md,33,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:12b,AL,AL-Foundational,トピック,CS Core,12b,対数線形時間の整列,部分,55で安定なマージ、909で３分割クイックソートの基準選択と重複を比較。Tim sort、一般の平均計算量や正しさの証明は未評価。,coverage-al-foundational.md,34,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:13,AL,AL-Foundational,トピック,CS Core,13,グラフアルゴリズム,部分,09・32・913で最短路と全域木の例。一般の証明は未評価。,coverage-al-foundational.md,35,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:13a,AL,AL-Foundational,トピック,CS Core,13a,最短路,部分,09・138でダイクストラ法と負辺の緩和、912で全域木との目的、913で全点対の更新と負の閉路を比較、1309で負の閉路の到達可能性と地点間への影響を分類、1310で閉路を断ち二つの届け先への到達を確保、1311で５本の門を組み替え負の辺・閉路と最短路の関係を比較し、1312で同じ２地図の経路表を段階更新する。一般の証明・経路復元は未評価。,coverage-al-foundational.md,36,原典照合結果は監査記録参照
