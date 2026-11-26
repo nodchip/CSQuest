@@ -1,7 +1,7 @@
-const literal=character=>({kind:'literal',character});
-const sequence=(...parts)=>({kind:'sequence',parts});
-const either=(...parts)=>({kind:'either',parts});
-const again=part=>({kind:'star',part});
+export const literal=character=>({kind:'literal',character});
+export const sequence=(...parts)=>({kind:'sequence',parts});
+export const either=(...parts)=>({kind:'either',parts});
+export const again=part=>({kind:'star',part});
 
 const [A,B,C,D,E]='ABCDE'.split('').map(literal);
 const pair=sequence(C,D);

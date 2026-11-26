@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {bridgeCompareCards,bridgeEntryCards,bridgeLoopCards,bridgeShortcutCards} from './archive-state-elimination.js';
 import {nestBoundCards,nestGrammarCards,nestRuleCards,nestTraceCards} from './archive-nested-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
@@ -443,6 +444,16 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-state-elimination':{region:'archive',title:'門の表を一枚の規則にまとめる',goal:'通れる印の並びを保ったまま、門の表を正規表現に変える',person:'aoi',
+  endingAlt:'アオイと旅人が、古い地図を巻き取り、吊り橋の模型に一枚の札を置く',
+  intro:'A から始め、A に着いたら通れます。どちらの場所からも a ならその場に残り、b なら A と B の間を移ります。この門の表を、持ち運べる一枚の規則にしましょう。',
+  lesson:'有限オートマトンを正規表現に変える方法の一つが状態除去です。消す状態に入る道、その状態を０回以上回る道、出る道を順につなぎます。もとからある道も選択肢として残します。状態を消す順によって式は変わりますが、通れる並びは同じです。',
+  scenarios:[
+   {...scenario('新しい入口と出口を作ります。もとの門は A から始まり、A で読み終えたときだけ通れます。通れる並びを変えないための規則を３つ選びましょう。',bridgeEntryCards,[0,1,2],'印を一枚も読まずに通れるという条件も残しましょう。'),operationTrial:'bridge-add-ends'},
+   {...scenario('B を表から消します。A から b で B に入り、B では a で何周でも回ってから、b で A に戻れます。A で a を読んでそのまま戻る道も含め、どの札が A から A への道を表しますか。',bridgeShortcutCards,[1],'* は直前の印や括弧の中を０回以上並べます。縦線は左右のどちらかを選ぶ印です。'),operationTrial:'bridge-eliminate-b'},
+   {...scenario('B を消すと、A に戻る一周は a または ba*b です。入口から A へ、A から出口へは印を読みません。A も消すと、入口から出口までを表す札はどれですか。',bridgeLoopCards,[0],'そのまま出ることも、A まで戻る道を何周かしてから出ることもできます。'),operationTrial:'bridge-eliminate-a'},
+   {...scenario('A を先に消すと、途中に B が残り、別の式ができます。消す順番と、通れる並びについて、正しい説明を３つ選びましょう。',bridgeCompareCards,[0,1,2],'印を読まない道があることと、道そのものがないことを区別しましょう。'),operationTrial:'bridge-compare-order'},
   ]},
  'archive-nested-work':{region:'archive',title:'二種類の入れ子を山札で確かめる',goal:'開き印を覚えて正しい順で閉じ、同じ並びを文法で表す',person:'aoi',
   endingAlt:'アオイと見習いが、二種類の印を入れ子に並べる',

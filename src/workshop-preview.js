@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runBridgeCompare,runBridgeEntry,runBridgeLoop,runBridgeShortcut} from './archive-state-elimination.js';
 import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-nested-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
@@ -4844,6 +4845,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'bridge-add-ends':{button:'archive-state-elimination-trial',label:'入口と出口の道を試す',success:'入口と出口を分けられました',run:runBridgeEntry},
+ 'bridge-eliminate-b':{button:'archive-state-elimination-trial',label:'A に戻る道を試す',success:'B を経由する道をまとめました',run:runBridgeShortcut},
+ 'bridge-eliminate-a':{button:'archive-state-elimination-trial',label:'入口から出口まで試す',success:'門の表を一枚の式にできました',run:runBridgeLoop},
+ 'bridge-compare-order':{button:'archive-state-elimination-trial',label:'消す順番を変えて比べる',success:'二つの式が通す並びを比べました',run:runBridgeCompare},
  'nested-do-stack':{button:'archive-nested-trial',label:'山札に積んで試す',success:'正しい入れ子だけを通せました',run:runNestRules},
  'nested-do-grammar':{button:'archive-nested-trial',label:'文法で印を調べる',success:'入れ子の文法を組み立てました',run:runNestGrammar},
  'nested-grammar-stack':{button:'archive-nested-trial',label:'規則を山札でたどる',success:'文法の規則を山札で確かめました',run:runNestTrace},
