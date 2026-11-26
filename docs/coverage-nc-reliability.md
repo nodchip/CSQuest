@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | 1 | KA Core | 信頼性ある配送プロトコルの動作を説明 | 検証済み | 自由な説明に代えて、Go-Back-N の順序・累積確認・時間切れ後の再送を操作し、別の依頼で重複に対処する。[確認記録](endgame-window-audit.md) |
 | 2 | KA Core | 信頼性ある配送の性能に影響する要因を挙げる | 検証済み | 送信窓の幅と確認完了の時刻を比べ、往復時間・回線容量・再送の影響を選ぶ。自由な列挙・実測は未評価。[確認記録](endgame-window-audit.md) |
-| 3 | KA Core | TCP の信頼性に関する設計課題を説明 | 部分 | 424で接続開始、668で順序待ちの固定例を操作。損失回復全般や自由な説明は未評価。 |
+| 3 | KA Core | TCP の信頼性に関する設計課題を説明 | 検証済み | 中継塔で初期順序番号、バイト単位の累積確認、重複ACKによる高速再送、時間切れと待ち時間の延長を選ぶ。[確認記録](endgame-handshake-towers-audit.md) |
 | 4 | KA Core | 単純な信頼性プロトコルを設計・実装 | 部分 | 10・422で既定の手順を操作する代替体験。実際の設計・プログラム記述は直接評価しない。 |
 
 `tests/delivery.test.js`、`tests/sliding-window.test.js`、`tests/congestion-aimd.test.js`、`tests/tcp-handshake.test.js`、`tests/transport-needs.test.js` 等は固定模型の一部を検査する。詳細な前提と出典は[既存の調査](nc-reliability.md)を参照。
