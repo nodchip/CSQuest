@@ -1,0 +1,84 @@
+async page=>{
+  const results=[];
+  for(const width of [320,1280]){
+    const context=await page.context().browser().newContext({viewport:{width,height:850},hasTouch:width===320});
+    const p=await context.newPage(),errors=[];
+    p.on('pageerror',error=>errors.push(String(error)));
+    p.setDefaultTimeout(5000);
+    let stage='fixture';
+    try{
+      await p.goto(new URL('./',page.url()).href);
+      const save=await p.evaluate(async()=>{
+        const world=await import('./src/world-progress.js');
+        const story=await import('./src/story-climax.js');
+        return {place:'garden',program:['forward','forward'],executed:true,storyClimaxComplete:true,
+          storyClimaxHistory:story.climaxSteps.map(step=>step.answer),
+          completed:[...new Set([...world.storyRegions.flatMap(region=>world.worldRegionQuests[region].slice(0,2)),
+            'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing',
+            'guide-needs','guide-signs','garden-matrix-shear','garden-matrix-rotate'])]};
+      });
+      await p.evaluate(value=>localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify(value)),save);
+      await p.reload();
+      await p.locator('#continue').click();
+      const openGroup=async()=>{
+        await p.locator('#garden-open-quests').click();
+        const group=p.getByRole('button',{name:/庭の矢印を動かす/});
+        while(!await group.count())await p.getByRole('button',{name:'次の種類 →'}).click();
+        await group.click();
+      };
+      const quest=p.getByRole('button',{name:/庭の配置を行列で計算する/});
+      await openGroup();
+      if(await quest.count())throw Error('matrix operations unlocked early');
+      stage='unlock';
+      await p.getByRole('button',{name:/変える順番を比べる/}).click();
+      for(const pair of [[4,1],[-1,4],[-1,2],[3,2]]){
+        for(const number of pair){
+          await p.locator('#matrix-answer').selectOption(String(number));
+          await p.locator('#matrix-submit').click();
+        }
+        await p.locator('[data-matrix-action="next"]').click();
+      }
+      await p.locator('#matrix-finish').click();
+      await p.locator('#matrix-back').click();
+      await openGroup();
+      await quest.click();
+      stage='answer and resume';
+      const answer=value=>p.locator(`[data-matrixops-action="${value}"]`);
+      await answer('shape:2x2').click();
+      if(!await p.locator('#matrixops-feedback').evaluate(el=>el===document.activeElement&&el.textContent.includes('加算'))){
+        throw Error('missing focused shape feedback');
+      }
+      await answer('shape:2x3').focus();
+      await p.keyboard.press('Enter');
+      if((await answer('cell:3').boundingBox()).height<44)throw Error('small answer control');
+      await answer('cell:3').click();
+      await p.reload();
+      await p.locator('#continue').click();
+      if(!(await p.locator('#matrixops-step').innerText()).includes('1 行 2 列'))throw Error('lost saved cell position');
+      await answer('cell:2').click();
+      if(!await p.locator('#matrixops-feedback').isVisible())throw Error('missing feedback after resume');
+      for(const action of ['cell:1','cell:3','cell:-2','cell:2','cell:0','shape:none',
+        'shape:2x3','cell:-2','cell:-4','cell:0','cell:0','cell:-2','cell:2',
+        'shape:3x2','cell:1','cell:0','cell:2','cell:1','cell:0','cell:-1',
+        'shape:2x2','cell:1','cell:2','cell:-1','cell:0','shape:3x3',
+        'cell:1','cell:2','cell:0','cell:0','cell:1','cell:-1','cell:1','cell:3','cell:-1','shape:none']){
+        await answer(action).click();
+      }
+      stage='completion';
+      await p.locator('#success-dialog[open] #matrixops-finish').click();
+      if(await p.locator('details ol li').count()!==7)throw Error('incomplete calculation review');
+      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+      await p.locator('#matrixops-back').click();
+      await p.reload();
+      await p.locator('#continue').click();
+      await openGroup();
+      if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('lost completion');
+      results.push({width,ok:errors.length===0,errors});
+    }catch(error){
+      results.push({width,ok:false,stage,error:String(error),errors});
+    }finally{
+      await context.close();
+    }
+  }
+  return {ok:results.every(result=>result.ok),results};
+}
