@@ -12,3 +12,5 @@ AL-Foundational:topic:cs-core:6.a,station-heap-queue;station-heap-insert;station
 AL-Foundational:outcome:cs-core:7,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
 AR-Representation:outcome:cs-core:7,forge-carrysigns-signed;forge-carrysigns-unsigned;forge-carrysigns-compare,docs/endgame-carry-signs-audit.md,tests/endgame-carry-signs.test.js,docs/endgame-carry-signs-audit.md
 OS-Devices:outcome:ka-core:5,forge-dmagems-cpu;forge-dmagems-dma;forge-dmagems-compare,docs/endgame-dma-gems-audit.md,tests/endgame-dma-gems.test.js,docs/endgame-dma-gems-audit.md
+PDC-Coordination:topic:cs-core:2.a,harbor-join;harbor-rendezvous-free;harbor-rendezvous-barrier;harbor-rendezvous-compare,docs/endgame-cooperation-audit.md,tests/endgame-rendezvous.test.js,docs/endgame-cooperation-audit.md
+PDC-Coordination:outcome:cs-core:2,harbor-join,docs/endgame-cooperation-audit.md,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md

@@ -9,3 +9,13 @@ CS2023 PDC-Programs（印字219–220ページ）と PDC-Coordination（222–22
 これは部分的な操作練習で、実言語で競合を修正することや、一般的な終了・排他の正しさを保証することは未対応。実際のスクリーンリーダー音声は未確認。
 
 2026-11-10、実装担当と別の `review_candidate` が [CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=208) 印字208ページの OS-Concurrency、CS Core トピック２と模型を照合した。共有札の更新消失は競合の例、同じ鍵を読む前から書き戻し後まで保持する部分はクリティカル領域の一例として部分対応にあたる。画面では「クリティカル領域」という用語を確認できず、割込みの役割や実際のスレッド・メモリ可視性も扱わない。今回のレビューはコード・保存の検証と関連単体テストの確認であり、ブラウザやスクリーンリーダーは再操作していない。
+
+## CS2023 のトピック PDC-Coordination 2a と学習成果 2
+
+2026-11-26 に原典の印字222–223頁と現行教材を照合した。「知らせがそろうまで待つ」では二つの結果を待つ練習の後、三つの仕事の終了条件を選ぶ。特定の一仕事の完了や通知の回数だけで判定すると、残りが終わる前に送ってしまう。各仕事の完了を個別に確認する条件を選び、任意の順に作業を終えてから送る。単体テストで三つの仕事の全６順序について、早すぎる送付と完了の重複が結果に影響しないことを確認した。[CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) [OpenMP のタスク完了待ち](https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-5-2.pdf)
+
+トピック 2a は、まとめ役が終了を待つ合流と、各参加者が待ち合わせてから先に進むバリアを含む。バリアの有無で読み取る集計結果がどう変わるかは「精霊の待ち合わせを調べる」で操作する。[待ち合わせ教材の監査](endgame-rendezvous-audit.md) [OpenMP のバリア仕様](https://www.openmp.org/spec-html/6.0/openmpsu151.html)
+
+実コードを書く代わりに、明示された仕事集合に対して条件を選び、完了順を変えて試す。仕事の失敗と取り消し、動的に増える仕事、実際のスレッドとメモリモデルは評価しない。二段階の並列処理を組み立てる別の学習成果は引き続き部分対応とする。
+
+現行の港の分類から、ローカルの Edge の幅213・390・1200pxで操作した。結末後の準備済みセーブから、誤答、合流の途中再開、達成、後続依頼の解放を確認した。以前の達成記録は保持され、二仕事までの履歴を再開すると追加問題へ進める。操作は `scripts/endgame-cooperation.playwright.js` と `scripts/endgame-rendezvous.playwright.js`、判定は `tests/endgame-cooperation.test.js` と `tests/endgame-rendezvous.test.js` を参照。

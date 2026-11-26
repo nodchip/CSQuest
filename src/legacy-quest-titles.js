@@ -277,7 +277,7 @@ export const legacyQuestTitles={
   "harbor-performance-parallel": "二人と三人で分担する",
   "harbor-performance-overhead": "調整時間も入れて比べる",
   "harbor-count": "荷数の札を調べる",
-  "harbor-join": "二つの知らせを待つ",
+  "harbor-join": "知らせがそろうまで待つ",
   "harbor-lock": "荷数の札を鍵で守る",
   "harbor-onebox-empty": "空の箱で受け手を待たせる",
   "harbor-onebox-full": "満杯の箱で送り手を待たせる",

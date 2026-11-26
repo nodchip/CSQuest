@@ -34,15 +34,32 @@ export function replayCount(history,locked=false){
  return {scene,state,results,done:scene===cases.length};
 }
 export const joinCases=[{initial:[]},{initial:['B']}];
+export const joinTaskNames={A:'森',B:'港',C:'灯台'};
 export function replayJoin(history){
- if(!Array.isArray(history))return null;let scene=0,finished=[];const results=[];
+ if(!Array.isArray(history))return null;let scene=0,finished=[],ruleChosen=false,done=false;const results=[];
  for(const action of history){
-  const task=joinCases[scene];if(!task||typeof action!=='string')return null;
+  if(done||typeof action!=='string')return null;
+  const task=joinCases[scene];
+  if(!task){
+   if(!ruleChosen){
+    if(action!=='plan:all')return null;
+    ruleChosen=true;
+   }else if(action==='send'){
+    if(!Object.keys(joinTaskNames).every(id=>finished.includes(id)))return null;
+    results.push([...finished]);
+    scene++;
+    done=true;
+   }else if(Object.hasOwn(joinTaskNames,action)&&!finished.includes(action)){
+    finished.push(action);
+   }else return null;
+   continue;
+  }
   const ready=[...new Set([...task.initial,...finished])];
   if(action==='send'){
    if(!ready.includes('A')||!ready.includes('B'))return null;
    results.push(ready);scene++;finished=[];
   }else if(['A','B'].includes(action)&&!ready.includes(action))finished.push(action);else return null;
  }
- return {scene,ready:scene<joinCases.length?[...new Set([...joinCases[scene].initial,...finished])]:[],results,done:scene===joinCases.length};
+ const ready=[...new Set([...(joinCases[scene]?.initial??[]),...finished])];
+ return {scene,ready,results,ruleChosen,done};
 }
