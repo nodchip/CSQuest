@@ -1,3 +1,4 @@
+import {somGridMoveCards,somGridQualityCards,somGridReadCards,somGridScheduleCards,somGridWinnerCards} from './observatory-som-grid.js';
 import {mixtureCompareCards,mixtureExpectationCards,mixtureMaximizationCards,mixtureModelCards,mixtureRepeatCards} from './observatory-soft-clusters.js';
 import {clusterMapNumberCards,clusterMapRoundCards,clusterMapScaleCards,clusterMapSpeciesCards,clusterMapStartsCards} from './observatory-cluster-map.js';
 import {learnedCurveCards,learnedForwardCards,learnedSpaceCards,learnedTransferCards,learnedUpdateCards} from './observatory-learned-features.js';
@@ -942,6 +943,17 @@ export const newEntrances={
    {...scenario('すべての記録について、どの源に属しそうか計算しました。次は M ステップで、源の特徴を見直します。正しい更新を３つ選びましょう。',mixtureMaximizationCards,[0,2,3],'所属の見込みが大きい記録ほど、その源の新しい平均や分散に強く効きます。'),operationTrial:'mixture-maximization'},
    {...scenario('源の条件を変えて E と M を繰り返します。最初の条件を二通り試し、記録をどれくらい説明できるかを対数尤度で比べます。正しい説明を３つ選びましょう。',mixtureRepeatCards,[0,2,3],'同じ条件から始めた二つの源には、最初は同じ割合が割り当てられます。'),operationTrial:'mixture-repeat'},
    {...scenario('取り置いた新しい明るさを、k-means と混合モデルで調べます。結果をどう読むか、正しい説明を３つ選びましょう。',mixtureCompareCards,[0,2,3],'同じ記録でも、近い中心を一つ選ぶ方法と、発光源の見込みを求める方法では結果が違うことがあります。'),operationTrial:'mixture-compare'},
+  ]},
+ 'observatory-som-grid':{region:'observatory',title:'似た観測が隣り合う地図を作る',goal:'観測に近いマスとその周りを動かし、似たものを地図に並べる',person:'sena',
+  endingAlt:'セナと旅人が、観測所の木の盤に色の似た星形の石を隣り合わせに並べる',
+  intro:'水晶や花を組に分けるだけでなく、似たものが近くに並ぶ地図も作りたいの。九つのマスにそれぞれ代表の値を置いて、観測が来るたびに値を少しずつ動かしてみよう。',
+  lesson:'自己組織化写像は、入力に値が近いマスを探し、そのマスと地図上の周囲の値を入力に近づけます。学習率や近くまで更新する広さを調整し、観測と代表値との距離、地図の隣り合い方を調べます。',
+  scenarios:[
+   {...scenario('３行３列の地図です。各マスに観測を代表する二つの値があります。入力と一番近いマスの見つけ方について、正しい説明を３つ選びましょう。',somGridWinnerCards,[0,2,3],'まず、各マスが持つ二つの値と入力を比べます。'),operationTrial:'som-grid-winner'},
+   {...scenario('入力に一番近い代表値のマスを見つけました。勝者と、地図の上でその周りにあるマスの値を動かします。正しい説明を３つ選びましょう。',somGridMoveCards,[0,2,3],'入力に一番近いマスで、代表値を最も強く動かします。'),operationTrial:'som-grid-move'},
+   {...scenario('アヤメの測定記録で地図を学ばせます。調整を繰り返しながら、学習率と周りのマスへの影響の広さを変えます。正しい説明を３つ選びましょう。',somGridScheduleCards,[0,1,2],'広い範囲でマスの並び方を整えたあと、少しずつ細部を調整します。'),operationTrial:'som-grid-schedule'},
+   {...scenario('勝者だけを動かした地図、動かす範囲を狭めた地図、広範囲を動かし続けた地図を比べます。確かめるべきことを３つ選びましょう。',somGridQualityCards,[0,1,3],'元の測定値に近いかと、地図の上で近くに並んだかを別々に数えます。'),operationTrial:'som-grid-quality'},
+   {...scenario('最後に、新しい花を地図のマスに置いてから実際の種名を開きました。この地図の読み方として、正しい説明を３つ選びましょう。',somGridReadCards,[0,2,3],'地図は手がかりです。正確な測定値が必要なら、観測札を確認しましょう。'),operationTrial:'som-grid-read'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

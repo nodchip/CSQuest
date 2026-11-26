@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {drawSomGrid,runSomGridMove,runSomGridQuality,runSomGridRead,runSomGridSchedule,runSomGridWinner} from './observatory-som-grid.js';
 import {runMixtureCompare,runMixtureExpectation,runMixtureMaximization,runMixtureModel,runMixtureRepeat} from './observatory-soft-clusters.js';
 import {drawClusterMap,runClusterMapNumber,runClusterMapRounds,runClusterMapScale,runClusterMapSpecies,runClusterMapStarts} from './observatory-cluster-map.js';
 import {drawLearnedLoss,drawLearnedSpace,runLearnedCurve,runLearnedForward,runLearnedSpace,runLearnedTransfer,runLearnedUpdate} from './observatory-learned-features.js';
@@ -4866,6 +4867,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'som-grid-winner':{button:'observatory-som-grid-trial',label:'一番近いマスを探す',success:'入力に最も近いマスを見つけました',run:runSomGridWinner},
+ 'som-grid-move':{button:'observatory-som-grid-trial',label:'勝者と周りを動かす',success:'地図の位置に応じた動きを確かめました',run:runSomGridMove},
+ 'som-grid-schedule':{button:'observatory-som-grid-trial',label:'アヤメの記録で地図を育てる',success:'学習で変わったマスの並び方を確かめました',run:runSomGridSchedule,draw:drawSomGrid},
+ 'som-grid-quality':{button:'observatory-som-grid-trial',label:'三つの地図を比べる',success:'二つの測り方で地図を比べました',run:runSomGridQuality},
+ 'som-grid-read':{button:'observatory-som-grid-trial',label:'取り置いた花を地図に置く',success:'新しい花と種名を地図で照らし合わせました',run:runSomGridRead},
  'mixture-model':{button:'observatory-soft-clusters-trial',label:'記録と二つの源の条件を見る',success:'二つの分布を重ねる仕組みを確かめました',run:runMixtureModel},
  'mixture-expectation':{button:'observatory-soft-clusters-trial',label:'明るさから二つの見込みを出す',success:'どちらの源かを割合で見積もりました',run:runMixtureExpectation},
  'mixture-maximization':{button:'observatory-soft-clusters-trial',label:'平均・分散・混合比を更新する',success:'見込みの割合を使って源の特徴を更新しました',run:runMixtureMaximization},

@@ -290,3 +290,4 @@ AI-ML:topic:cs-core:1.c.i,observatory-cluster-map,docs/observatory-cluster-map-a
 AI-ML:topic:non-core:24.a,observatory-cluster-map,docs/observatory-cluster-map-audit.md,tests/observatory-cluster-map.test.js,docs/observatory-cluster-map-audit.md
 AI-ML:topic:non-core:24.b,observatory-soft-clusters,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,docs/observatory-soft-clusters-audit.md
 AI-ML:topic:non-core:24.c,observatory-soft-clusters,docs/observatory-soft-clusters-audit.md,tests/observatory-soft-clusters.test.js,docs/observatory-soft-clusters-audit.md
+AI-ML:topic:non-core:24.d,observatory-som-grid,docs/observatory-som-grid-audit.md,tests/observatory-som-grid.test.js,docs/observatory-som-grid-audit.md

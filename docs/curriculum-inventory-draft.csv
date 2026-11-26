@@ -223,7 +223,7 @@ AI-ML:トピック:Non-core:24,AI,AI-ML,トピック,Non-core,24,教師なし学
 AI-ML:トピック:Non-core:24a,AI,AI-ML,トピック,Non-core,24a,k-means,検証済み,２次元で割り当てと中心の平均への更新を行い、局所解、初期値、尺度、組の数、シルエットを比較する。[検証記録](observatory-cluster-map-audit.md),coverage-ai-ml.md,116,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24b,AI,AI-ML,トピック,Non-core,24b,ガウス混合モデル,検証済み,分散・混合比の異なる二つの正規分布を重ね、取り置いた観測で所属確率と固定の組を比較する。[検証記録](observatory-soft-clusters-audit.md),coverage-ai-ml.md,117,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:24c,AI,AI-ML,トピック,Non-core,24c,期待値最大化法,検証済み,E と M で所属の見込み、平均、分散、混合比を反復計算し、対数尤度・初期値の違いを比べる。[検証記録](observatory-soft-clusters-audit.md),coverage-ai-ml.md,118,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:24d,AI,AI-ML,トピック,Non-core,24d,自己組織化写像,部分,940で２次元入力と１次元４ノードの勝者・近傍更新を比較。一般の格子・学習率調整・収束は未評価。,coverage-ai-ml.md,119,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:24d,AI,AI-ML,トピック,Non-core,24d,自己組織化写像,検証済み,実測の測定値で２次元格子を学習し、地図上の距離による更新、学習率と更新範囲の縮小、未使用の花での二つの誤差を比べる。[検証記録](observatory-som-grid-audit.md),coverage-ai-ml.md,119,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:25,AI,AI-ML,トピック,Non-core,25,グラフ解析,部分,依頼301で３頂点の PageRank、501で６頂点のラベル伝播を操作。一般のグラフ解析は未評価,coverage-ai-ml.md,120,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:26,AI,AI-ML,トピック,Non-core,26,半教師あり学習,部分,依頼501で２手本を固定し、ラベルのない４頂点を隣の平均で更新。実データや一般の手法は未対応,coverage-ai-ml.md,121,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:27,AI,AI-ML,トピック,Non-core,27,グラフィカルモデル,部分,81で３変数の固定ネットワークを操作。模型の学習と一般の構築は未評価。,coverage-ai-ml.md,122,原典照合結果は監査記録参照
