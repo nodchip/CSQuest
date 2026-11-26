@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {towerGateQuestGroups} from '../src/tower-gate-quest-groups.js';
 test('塔と関所の依頼には未開放分も含まれる',()=>{
- for(const [region,count] of [['sky',58],['mist',23]]){
+ for(const [region,count] of [['sky',59],['mist',23]]){
   const groups=towerGateQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests),local=groups.filter(g=>g.local).flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   assert.equal(towerGateQuestGroups(region,local,false).every(g=>g.complete),false);
@@ -15,6 +15,9 @@ test('the relay networking quests open after the story',()=>{
   assert.ok(!available(false).includes(id));
   assert.ok(available(true).includes(id));
  }
+ const group=endgame=>towerGateQuestGroups('sky',[],endgame).find(group=>group.id==='congestion');
+ assert.ok(!group(false).available.includes('tower-tcp-performance'));
+ assert.ok(group(true).available.includes('tower-tcp-performance'));
 });
 test('各発展依頼は対応する二件の達成後に開く',()=>{
  for(const [region,id,needs] of [

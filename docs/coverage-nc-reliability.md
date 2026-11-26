@@ -11,7 +11,7 @@
 | 3 | KA Core | 再送・誤り訂正 | 検証済み | 中継塔で時間切れ後の再送、ハミング符号による１灯の訂正、２灯の誤訂正と再送の判断を操作する。[確認記録](endgame-parity-lantern-audit.md#７灯の訂正と再送) |
 | 4 | KA Core | stop-and-wait・ウィンドウによるフロー制御 | 検証済み | １通と最大３通の送信時刻を比較し、受信箱が満杯のときは空くまで送信を止める。[確認記録](endgame-window-audit.md) |
 | 5 | KA Core | 輻輳制御 | 検証済み | 中継塔で送信枠の加法増加・乗法減少を操作し、損失による推定と ECN による通知を比較する。[確認記録](endgame-congestion-bridge-audit.md) |
-| 6 | KA Core | TCP と性能、輻輳制御の方式 | 部分 | 424で接続開始、423で AIMD の固定模型を操作。TCP の実測・損失回復と各方式の違いは未評価。 |
+| 6 | KA Core | TCP と性能、輻輳制御の方式 | 検証済み | Tahoe と Reno の損失回復、Vegas の遅延からの判断、CUBIC の枠の変化を比べ、性能の練習記録で届いた量と遅延を評価する。実通信での実測は未評価。[確認記録](endgame-tcp-performance-audit.md) |
 
 ## 例示学習成果
 
