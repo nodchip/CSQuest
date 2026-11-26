@@ -151,3 +151,8 @@ SE-Construction:topic:ka-core:3.a,archive-style-handoff,docs/archive-style-hando
 SE-Construction:topic:ka-core:3.b,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
 SE-Construction:topic:ka-core:3.c,archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
 SE-Construction:outcome:cs-core:2,workshop-order-contract;archive-style-handoff,docs/archive-style-handoff-audit.md,tests/archive-style-trial.test.js,docs/archive-style-handoff-audit.md
+SDF-Fundamentals:topic:cs-core:7,harbor-board-tools,docs/harbor-board-tools-audit.md,tests/harbor-board-trial.test.js,docs/harbor-board-tools-audit.md
+SDF-Fundamentals:outcome:cs-core:5,harbor-board-tools,docs/harbor-board-tools-audit.md,tests/harbor-board-trial.test.js,docs/harbor-board-tools-audit.md
+SE-Construction:topic:ka-core:7,harbor-board-tools,docs/harbor-board-tools-audit.md,tests/harbor-board-trial.test.js,docs/harbor-board-tools-audit.md
+FPL-Event-Driven:topic:ka-core:5.a,harbor-board-tools,docs/harbor-board-tools-audit.md,tests/harbor-board-trial.test.js,docs/harbor-board-tools-audit.md
+FPL-Event-Driven:outcome:cs-core:1,harbor-board-tools,docs/harbor-board-tools-audit.md,tests/harbor-board-trial.test.js,docs/harbor-board-tools-audit.md

@@ -65,6 +65,7 @@ import {runValleyRecoveryTrial} from './valley-recovery-trial.js';
 import {runWorkshopContractTrial} from './workshop-contract-trial.js';
 import {runArchiveStyleTrial} from './archive-style-trial.js';
 import {runWorkshopBoundaryTests,runWorkshopStateTests} from './workshop-gate-tests.js';
+import {runHarborFormatTrial,runHarborBoardTrial} from './harbor-board-trial.js';
 import {runHarborStructureTrial} from './harbor-structure-trial.js';
 import {runArchiveTextTrial} from './archive-text-trial.js';
 import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
@@ -4825,6 +4826,8 @@ const operationTrials={
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
+ 'harbor-format':{button:'harbor-board-trial',label:'この数で試す',success:'船向けの数の表記になりました',run:runHarborFormatTrial},
+ 'harbor-board':{button:'harbor-board-trial',label:'通知を送って試す',success:'到着と出発を正しい欄に掲示できました',run:runHarborBoardTrial},
  'archive-style':{button:'archive-style-trial',label:'指示書を試す',success:'読みやすい説明と動作がそろいました',run:runArchiveStyleTrial},
  'test-boundary':{button:'workshop-gate-trial',label:'試験を実行する',success:'選んだ試験で不具合を見つけました',run:runWorkshopBoundaryTests},
  'test-state':{button:'workshop-gate-trial',label:'試験を実行する',success:'選んだ試験で不具合を見つけました',run:runWorkshopStateTests},

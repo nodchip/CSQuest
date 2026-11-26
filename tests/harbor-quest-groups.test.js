@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {harborQuestGroups} from '../src/harbor-quest-groups.js';
-test('港の27件は重複せず未開放の依頼を含めて達成判定する',()=>{
+test('港の28件は重複せず未開放の依頼を含めて達成判定する',()=>{
  const groups=harborQuestGroups([],false),all=groups.flatMap(g=>g.quests);
- assert.equal(all.length,27);assert.equal(new Set(all).size,27);
+ assert.equal(all.length,28);assert.equal(new Set(all).size,28);
  assert.equal(harborQuestGroups(groups[0].quests,false).every(g=>g.complete),false);
  assert.ok(harborQuestGroups(all,true).every(g=>g.complete));
 });
