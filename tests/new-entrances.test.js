@@ -180,3 +180,20 @@ test('one-hop signals and framing agree with the modulation and escape models',(
  assert.equal(framePayload.length+1,5);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,7)},{[id]:[1]}),true);
 });
+
+test('shared channel compares collision, retry and fixed scheduling decisions',()=>{
+ const id='tower-shared-channel',quest=newEntrances[id];
+ const answers=[[0],[1,2,0],[2],[0],[1],[2],[0,1,3]];
+ const wrong=[[1],[1,0,2],[0],[2],[0],[1],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ const successful=(count,p)=>count*p*(1-p)**(count-1);
+ assert.equal(successful(2,0.5),0.5);
+ assert.equal(successful(4,0.5),0.25);
+ assert.equal(Math.round(successful(4,0.25)*100),42);
+ assert.match(quest.scenarios[3].prompt,/約25％.*約42％/);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,1)},{[id]:[1,2]}),true);
+});
