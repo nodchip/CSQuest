@@ -4,10 +4,13 @@ export function createMerge(id){
   if(!Object.hasOwn(mergeCases,id))throw new RangeError('未知の祭壇です。');
   return {id,runs:mergeCases[id].items.map(item=>[{...item}]),pair:0,left:0,right:0,merged:[],next:[],comparisons:0,history:[],done:false,message:'先頭の魔石を比べ、小さい方を選びましょう。'};
 }
+export function mergeSide(left,right,preferLeftOnEqual=true){
+  return (left.value<right.value||preferLeftOnEqual&&left.value===right.value)?'left':'right';
+}
 export function chooseMerge(state,side){
   if(state.done||!['left','right'].includes(side))throw new RangeError('操作できません。');
   const left=state.runs[state.pair],right=state.runs[state.pair+1],a=left[state.left],b=right[state.right];
-  const expected=a.value<=b.value?'left':'right';
+  const expected=mergeSide(a,b);
   if(side!==expected)return {...state,message:a.value===b.value?'同じ値なら、元の列で先にあった左の魔石を選びます。':'先頭を比べて、値の小さい魔石を選びましょう。'};
   const merged=[...state.merged,side==='left'?a:b];let li=state.left+(side==='left'?1:0),ri=state.right+(side==='right'?1:0);
   let {runs,pair}=state,next=state.next,done=false,message='先頭を比べて、次の魔石を選びましょう。';

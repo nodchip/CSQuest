@@ -190,3 +190,5 @@ AL-Foundational:topic:cs-core:11.b,archive-search-policy,docs/archive-search-pol
 AL-Complexity:topic:cs-core:1.c,archive-search-policy,docs/archive-search-policy-audit.md,tests/archive-search-policy.test.js,docs/archive-search-policy-audit.md
 AL-Foundational:topic:cs-core:12.a,archive-sort-work,docs/archive-sort-work-audit.md,tests/archive-sort-work.test.js,docs/archive-sort-work-audit.md
 AL-Complexity:topic:cs-core:2.b.v,archive-sort-work,docs/archive-sort-work-audit.md,tests/archive-sort-work.test.js,docs/archive-sort-work-audit.md
+AL-Foundational:topic:cs-core:12.b,archive-run-sorting,docs/archive-run-sorting-audit.md,tests/archive-run-sorting.test.js,docs/archive-run-sorting-audit.md
+AL-Complexity:topic:cs-core:2.b.iv,archive-run-sorting,docs/archive-run-sorting-audit.md,tests/archive-run-sorting.test.js,docs/archive-run-sorting-audit.md

@@ -77,6 +77,7 @@ import {runArchiveTextTrial} from './archive-text-trial.js';
 import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
 import {runBinaryShelfPolicy,runLinearShelfPolicy,runShelfComparisonPolicy} from './archive-search-policy.js';
 import {runInsertionWork,runSelectionWork,runSortingCosts} from './archive-sort-work.js';
+import {runArchiveDetection,runArchiveMergeGrowth,runArchiveMergeSchedule,runArchiveMergeTie} from './archive-run-sorting.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4832,6 +4833,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'detect-natural-runs':{button:'archive-run-sorting-trial',label:'並びを探して試す',success:'到着順を保つ並びを作れました',run:runArchiveDetection},
+ 'merge-run-ties':{button:'archive-run-sorting-trial',label:'二つの列を合わせる',success:'同じ番号の到着順を保てました',run:runArchiveMergeTie},
+ 'measure-merge-order':{button:'archive-run-sorting-trial',label:'この順に併合する',success:'書き戻す枚数を減らせました',run:runArchiveMergeSchedule},
+ 'measure-merge-growth':{button:'archive-run-sorting-trial',label:'巻物の枚数を変えて試す',success:'整列方法ごとの手間を確かめました',run:runArchiveMergeGrowth},
  'sort-insertion-work':{button:'archive-sort-work-trial',label:'札を１枚ずつ入れる',success:'同じ値の札の順序を守れました',run:runInsertionWork},
  'sort-selection-work':{button:'archive-sort-work-trial',label:'最小の札を順に選ぶ',success:'同じ値の順序が変わる列を見つけました',run:runSelectionWork},
  'sort-cost-work':{button:'archive-sort-work-trial',label:'札の枚数を変えて試す',success:'二つの手順の比較回数を確かめました',run:runSortingCosts},

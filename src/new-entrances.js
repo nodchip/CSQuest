@@ -12,6 +12,7 @@ import {archiveMatchCards,archiveTextCards} from './archive-text-trial.js';
 import {archiveAlgorithmChoices} from './archive-algorithm-trial.js';
 import {binaryPolicyCards,linearPolicyCards,searchCostCards} from './archive-search-policy.js';
 import {insertionWorkCards,selectionWorkCards,sortingCostCards} from './archive-sort-work.js';
+import {mergeGrowthCards,mergeScheduleCards,mergeTieCards,runDetectionCards} from './archive-run-sorting.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -390,6 +391,20 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'archive-run-sorting':{region:'archive',title:'整っている巻物の列を生かす',goal:'巻物の順番を守って列を合わせ、併合と分割にかかる手間を比べる',person:'aoi',
+  endingAlt:'アオイと見習いが、二つの木箱から集めた巻物を長い木箱に順に収める',
+  intro:'届いた巻物はところどころ番号順になっているわ。同じ番号の巻物は、届いた順を守って並べ直しましょう。',
+  lesson:'TimSort は、すでに昇順または降順になっている部分を利用する安定な整列です。短い列は挿入で伸ばし、隣り合う列を併合します。マージソートは併合の段数、クイックソートは基準による分割の偏りが手間に影響します。',
+  scenarios:[
+   {...scenario('巻物の列は 7・5A・5B・2・8。同じ番号の順を守りながら並びを見つけ、短い列を４枚まで伸ばします。この TimSort の模型で使う札を３枚選びましょう。',
+    runDetectionCards,[0,1,2],'降順を昇順へ裏返すとき、同じ番号まで裏返すと到着順も逆になります。差し込む札は、先に来た同じ番号の後ろに入れます。'),operationTrial:'detect-natural-runs'},
+   {...scenario('左に 1・2A・9、右に 2B・4 の巻物があります。小さい番号をそれぞれの先頭から選ぶ「併合」で、同じ番号の場合はどちらを先に選びますか？',
+    mergeTieCards,[0],'併合する前、左の列は右の列よりも先に並んでいました。'),operationTrial:'merge-run-ties'},
+   {...scenario('左から８枚・４枚・４枚の列があります。併合するたび、その列の全てを新しい置き場へ書き戻す模型です。合計の書き戻しを減らすには、最初にどの２列を合わせますか？',
+    mergeScheduleCards,[1],'最後には16枚を書き戻します。その前に、少ない枚数の２列を合わせる方法を試してください。'),operationTrial:'measure-merge-order'},
+   {...scenario('マージソート、クイックソート、TimSort の手間を比べます。正しい説明を４つ選びましょう。',
+    mergeGrowthCards,[0,1,2,3],'半分ずつに分かれる場合と、１枚ずつしか小さくならない場合で、分ける段数がどう違うか考えましょう。'),operationTrial:'measure-merge-growth'},
   ]},
  'archive-sort-work':{region:'archive',title:'魔石の並べ方と手間を調べる',goal:'同じ値の札の並びと、札が増えたときの比較回数を確かめる',person:'aoi',
   endingAlt:'アオイと見習いが、大きさ順の魔石と二つの同じ大きさの青い魔石に付けた目印を確かめる',
