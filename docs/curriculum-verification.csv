@@ -212,3 +212,8 @@ AL-Models:topic:cs-core:1.c,archive-bounded-scroll,docs/archive-bounded-scroll-a
 AL-Models:topic:cs-core:2.c,archive-bounded-scroll,docs/archive-bounded-scroll-audit.md,tests/archive-bounded-scroll.test.js,docs/archive-bounded-scroll-audit.md
 AL-Models:topic:cs-core:1.d,archive-copy-tape,docs/archive-copy-tape-audit.md,tests/archive-copy-tape.test.js,docs/archive-copy-tape-audit.md
 AL-Models:topic:cs-core:2.d,archive-list-scrolls,docs/archive-list-scrolls-audit.md,tests/archive-list-scrolls.test.js,docs/archive-list-scrolls-audit.md
+AL-Models:topic:cs-core:3,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md
+AL-Models:outcome:cs-core:1.a,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md
+AL-Models:outcome:cs-core:1.b,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md
+AL-Models:outcome:cs-core:5.a,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md
+AL-Models:outcome:cs-core:5.b,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md

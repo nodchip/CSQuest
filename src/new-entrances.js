@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {modelHaltingCards,modelInclusionCards,modelMemoryCards,modelRegularCards,modelTapeCards} from './archive-models.js';
 import {listingGrammarCards,listingRecognizeCards,listingScheduleCards,listingSearchCards} from './archive-list-scrolls.js';
 import {tapeCarryCards,tapeExtendCards,tapeMarkCards,tapeRestoreCards} from './archive-copy-tape.js';
 import {boundedCheckCards,boundedCompareCards,boundedRewriteCards,boundedSearchCards} from './archive-bounded-scroll.js';
@@ -448,6 +449,17 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-models':{region:'archive',title:'四つの門が扱える巻物を比べる',goal:'有限状態・山札・長さを制限した帯・制限のない帯を比べる',person:'aoi',
+  endingAlt:'アオイと旅人が、状態を示す門、山札、短い帯、遠くまで伸びる帯の展示を眺める',
+  intro:'文庫に四つの門を並べました。どの門も印を調べられますが、覚えておけるものと、通せる巻物の種類が違います。一つずつ試してから、文法とも比べましょう。',
+  lesson:'チョムスキー階層では、正規、文脈自由、文脈依存、チューリング認識可能な言語の順に、扱える言語の範囲が広がります。それぞれ有限オートマトン、プッシュダウンオートマトン、非決定性の線形拘束オートマトン、チューリング機械と対応し、文法でも表せます。',
+  scenarios:[
+   {...scenario('四つの門が覚えるものを比べます。門の仕組みについて、正しい説明を４つ選びましょう。',modelMemoryCards,[0,1,3,4],'山札では一番上、帯では読み書きする位置のマスを調べます。'),operationTrial:'models-memory'},
+   {...scenario('最初の門は a だけでできた列を通します。始まりは受理状態 A、b を読んだら拒否状態 D です。門の動きと、この並びを作る文法について正しい説明を２つ選びましょう。',modelRegularCards,[0,1],'a を何回読んでも A に残ります。文法でも a を増やし、最後は A を空にできます。'),operationTrial:'models-regular'},
+   {...scenario('山札を使う門は同じ数の a と b、長さを制限した帯の門は同じ数の a、b、c を、この順で並べると通します。門と文法について正しい説明を３つ選びましょう。',modelTapeCards,[0,2,3],'山札に残った印や、足りない色がないか調べましょう。'),operationTrial:'models-tapes'},
+   {...scenario('最後の門には、機械の手順と入力を組にして渡します。手順を模倣し、停止したところを見つけたら受理します。０型文法の規則も含めて、正しい説明を３つ選びましょう。',modelHaltingCards,[0,2,3],'試行の手数を増やすと、あとから停止するところを見つける場合があります。'),operationTrial:'models-halting'},
+   {...scenario('門が使える記憶を増やすと、どんな巻物の種類を扱えるようになりますか。四つの範囲と停止について、正しい説明を４つ選びましょう。',modelInclusionCards,[0,1,2,4],'複雑な門でも簡単な規則は使えます。認識できることと、すべての入力で答えを返せることは別です。'),operationTrial:'models-inclusion'},
   ]},
  'archive-list-scrolls':{region:'archive',title:'受理された巻物を帳面に載せる',goal:'まだ答えが出ない巻物も残しながら、受理されたものを集める',person:'aoi',
   endingAlt:'アオイと旅人が、灯りのともった巻物を丸い机の中央に集める',

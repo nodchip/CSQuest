@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runModelsHalting,runModelsInclusion,runModelsMemory,runModelsRegular,runModelsTape} from './archive-models.js';
 import {runListingGrammar,runListingRecognize,runListingSchedule,runListingSearch} from './archive-list-scrolls.js';
 import {runTapeCarry,runTapeExtend,runTapeMark,runTapeRestore} from './archive-copy-tape.js';
 import {runBoundedCompare,runBoundedMark,runBoundedRewrite,runBoundedSearch} from './archive-bounded-scroll.js';
@@ -4849,6 +4850,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'models-memory':{button:'archive-models-trial',label:'四つの門の記憶を比べる',success:'門が覚えられることを比べました',run:runModelsMemory},
+ 'models-regular':{button:'archive-models-trial',label:'有限状態で巻物を読む',success:'状態と文法の両方で確かめました',run:runModelsRegular},
+ 'models-tapes':{button:'archive-models-trial',label:'山札と帯で巻物を読む',success:'山札と帯の動きで違いを確かめました',run:runModelsTape},
+ 'models-halting':{button:'archive-models-trial',label:'停止するまでの動きを試す',success:'停止と試行の打ち切りを区別しました',run:runModelsHalting},
+ 'models-inclusion':{button:'archive-models-trial',label:'四つの範囲を見比べる',success:'四つの言語の範囲を比べました',run:runModelsInclusion},
  'listing-recognize':{button:'archive-list-scrolls-trial',label:'認識器と判定器を比べる',success:'受理と停止の違いを確かめました',run:runListingRecognize},
  'listing-schedule':{button:'archive-list-scrolls-trial',label:'帳面に載せる順を試す',success:'止まらない巻物があっても調べられました',run:runListingSchedule},
  'listing-search':{button:'archive-list-scrolls-trial',label:'探す列を帳面で待つ',success:'見つかったときに受理できました',run:runListingSearch},
