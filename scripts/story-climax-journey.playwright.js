@@ -52,8 +52,32 @@ async page=>{
   stage='climax';await dismiss();await p.getByRole('button',{name:'これまでの出来事を見る'}).click();await p.getByRole('button',{name:/各地をつなぐ集い/}).click();const steps=await p.evaluate(async()=>(await import('./src/story-climax.js')).climaxSteps);for(let i=0;i<steps.length;i++){await click(`[data-climax-action="${steps[i].answer}"]`);if(i===steps.length-1||steps[i+1].quest!==steps[i].quest)await click('#climax-continue');}await click('#climax-finish');
   stage='four-regions';if(await p.locator('#unlock-map').count())await p.locator('#unlock-map').click();if(!(await p.locator('.travel-scene').innerText()).includes('今いる場所：風待ちの駅'))throw Error('集いの後に旅の出発地点が変わりました');const regions=await p.evaluate(async()=>{const m=await import('./src/four-regions.js'),needed={garden:'garden-sets',observatory:'observatory-evaluate',tailor:'tailor-testing',guide:'guide-access'};return m.fourRegionIds.map(region=>{const entries=Object.entries(m.fourRegions[region].quests),chosen=entries.slice(0,2),required=entries.find(([id])=>id===needed[region]);if(required&&!chosen.some(([id])=>id===required[0]))chosen.push(required);return {region,quests:chosen.map(([id,q])=>({id,answers:q.scenarios.map(s=>s.answer)}))};});});
   for(const [index,r] of regions.entries()){if(index)await click('#travel');await click(`[data-travel-place="${r.region}"]`);await click('#travel-depart');for(const q of r.quests){await choose(r.region,q.id,`[data-four-quest="${q.id}"]`);for(const answer of q.answers){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');}const extra={garden:'garden-mosaic',observatory:'observatory-devices',guide:'guide-privacy'}[r.region];if(extra)await newQuest(extra);}
-  stage='endgame';await travel('garden');await choose('garden','garden-shelter','[data-four-quest="garden-shelter"]');for(const answer of [[1,2,3],[2],[1]]){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');
+  stage='garden-prerequisites';await travel('garden');
+  for(const [name,sequence] of [
+   ['simple',['answer:1:1','counter:none','witness:0','next','answer:0:1','counter:1','witness:2','next','answer:0:0','counter:0','witness:none','next']],
+   ['negation',['answer:1:0','counter:1','witness:0','next','answer:1:1','counter:2','witness:none','next','answer:0:0','counter:none','witness:1','next']],
+  ]){
+   await choose('garden',`garden-quantifiers-${name}`,`#quantifiers-${name}`);
+   await actions('data-quantifiers-action',sequence);await click('#quantifiers-finish');await click('#quantifiers-back');
+  }
+  for(const [name,scenes] of [
+   ['relation',[['0:0','0:1','1:1'],['0:1','2:0']]],
+   ['function',[['0:0','1:0','2:1'],['0:1','1:0','2:0']]],
+  ]){
+   await choose('garden',`garden-relations-${name}`,`#relations-${name}`);
+   for(const pairs of scenes){await actions('data-relation-pair',pairs);await click('#relation-check');}
+   await click('#relation-finish');await click('#relation-back');
+  }
+  for(const [name,sequence] of [
+   ['derive',['answer:アオ','check','answer:ビー','check']],
+   ['unify',['answer:アオ','check','answer:なし','check','answer:ビー','check','answer:なし','check']],
+  ]){
+   await choose('garden',`garden-logic-${name}`,`#logic-${name}`);
+   await actions('data-logic-action',sequence);await click('#logic-finish');await click('#logic-back');
+  }
+  stage='endgame';await choose('garden','garden-shelter','[data-four-quest="garden-shelter"]');for(const answer of [[1,2,3],[2],[1]]){for(const i of answer)await click(`[data-four-choice="${i}"]`);await click('#four-check');}await click('#finish');await click('#four-back');
   await choose('garden','garden-counterexample','[data-four-quest="garden-counterexample"]');if(!await p.locator('[data-four-choice]').count())throw Error('以前のお手伝いに戻れません');
+  await p.reload();await click('#continue');if(!await p.locator('[data-four-choice]').count())throw Error('保存したお手伝いを再開できません');
   const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')));
   const entries=['observatory-evaluate','archive-searches','forge-bits','valley-records','river-signals','garden-mosaic','guide-access','garden-sets','tower-forward','station-sharing','harbor-parallel','workshop-steps','tailor-testing','gate-access','guide-privacy','windmill-signals','observatory-devices'];
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
