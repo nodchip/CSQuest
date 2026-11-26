@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {listingGrammarCards,listingRecognizeCards,listingScheduleCards,listingSearchCards} from './archive-list-scrolls.js';
 import {tapeCarryCards,tapeExtendCards,tapeMarkCards,tapeRestoreCards} from './archive-copy-tape.js';
 import {boundedCheckCards,boundedCompareCards,boundedRewriteCards,boundedSearchCards} from './archive-bounded-scroll.js';
 import {mirrorCompareCards,mirrorPairCards,mirrorSplitCards,mirrorStartCards} from './archive-mirror-rules.js';
@@ -447,6 +448,16 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-list-scrolls':{region:'archive',title:'受理された巻物を帳面に載せる',goal:'まだ答えが出ない巻物も残しながら、受理されたものを集める',person:'aoi',
+  endingAlt:'アオイと旅人が、灯りのともった巻物を丸い机の中央に集める',
+  intro:'巻物の印は a と b です。a が二つ続くか、最後が b なら帳面に載せます。認識器は、この条件を満たさない巻物を調べ続けることがあります。',
+  lesson:'チューリング機械が受理する言語は帰納的可算です。短い候補から順に加え、調べている各候補を一手ずつ進めると、受理できる候補はいつか帳面に現れます。帳面の出力に一致するものを待つ方法でも認識できます。制限のない０型文法も、同じ種類の言語を表せます。',
+  scenarios:[
+   {...scenario('認識器と判定器に同じ巻物を渡します。判定器は受理か拒否を答えて停止します。この二つの動きの違いについて、正しい説明を３つ選びましょう。',listingRecognizeCards,[0,1,3],'認識器で、受理も拒否も返っていない巻物をどう扱うか考えてください。'),operationTrial:'listing-recognize'},
+   {...scenario('空の列、a、b、aa の順に、巻物の候補を用意します。先に始めた巻物が止まらなくても、後ろの候補を調べられる方法を３つ選びましょう。',listingScheduleCards,[0,2,3],'次の巻物を始めても、まだ調べている巻物を少しずつ進められます。'),operationTrial:'listing-schedule'},
+   {...scenario('今度は、ふだんの帳面を使って、探している巻物が対象か調べます。帳面には受理された巻物だけが追加されます。探し方を２つ選びましょう。',listingSearchCards,[1,2],'帳面にまだ載っていなくても、あとから載ることがあります。'),operationTrial:'listing-search'},
+   {...sequence('文法でも帳面に載る巻物を作れます。Q は調べている場所、H は受理した後に右を調べる印、L と R は両端です。LQbR から始め、末尾の b を受理し、右端を K に変え、K を左へ一つ動かす札を順に３枚選びましょう。',listingGrammarCards,[0,1,2],'まず QbR を探します。K を左へ動かし終えると、残りの補助記号を消せます。'),operationTrial:'listing-grammar'},
   ]},
  'archive-copy-tape':{region:'archive',title:'帯の右側に印を写す',goal:'読んだ印を状態に覚え、空いたマスへ同じ並びを写す',person:'aoi',
   endingAlt:'旅人が複写機を動かし、アオイが同じ花印の並びを二つ写した帯を広げる',

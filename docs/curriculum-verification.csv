@@ -211,3 +211,4 @@ AL-Models:outcome:ka-core:15,archive-regex-work;archive-gate-states;archive-stat
 AL-Models:topic:cs-core:1.c,archive-bounded-scroll,docs/archive-bounded-scroll-audit.md,tests/archive-bounded-scroll.test.js,docs/archive-bounded-scroll-audit.md
 AL-Models:topic:cs-core:2.c,archive-bounded-scroll,docs/archive-bounded-scroll-audit.md,tests/archive-bounded-scroll.test.js,docs/archive-bounded-scroll-audit.md
 AL-Models:topic:cs-core:1.d,archive-copy-tape,docs/archive-copy-tape-audit.md,tests/archive-copy-tape.test.js,docs/archive-copy-tape-audit.md
+AL-Models:topic:cs-core:2.d,archive-list-scrolls,docs/archive-list-scrolls-audit.md,tests/archive-list-scrolls.test.js,docs/archive-list-scrolls-audit.md

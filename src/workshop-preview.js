@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runListingGrammar,runListingRecognize,runListingSchedule,runListingSearch} from './archive-list-scrolls.js';
 import {runTapeCarry,runTapeExtend,runTapeMark,runTapeRestore} from './archive-copy-tape.js';
 import {runBoundedCompare,runBoundedMark,runBoundedRewrite,runBoundedSearch} from './archive-bounded-scroll.js';
 import {runMirrorCompare,runMirrorPairs,runMirrorSplit,runMirrorStart} from './archive-mirror-rules.js';
@@ -4848,6 +4849,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'listing-recognize':{button:'archive-list-scrolls-trial',label:'認識器と判定器を比べる',success:'受理と停止の違いを確かめました',run:runListingRecognize},
+ 'listing-schedule':{button:'archive-list-scrolls-trial',label:'帳面に載せる順を試す',success:'止まらない巻物があっても調べられました',run:runListingSchedule},
+ 'listing-search':{button:'archive-list-scrolls-trial',label:'探す列を帳面で待つ',success:'見つかったときに受理できました',run:runListingSearch},
+ 'listing-grammar':{button:'archive-list-scrolls-trial',label:'選んだ順で書き換える',success:'受理した巻物の印だけが残りました',run:runListingGrammar},
  'tape-copy-mark':{button:'archive-copy-tape-trial',label:'複写する印を探して試す',success:'複写した印に目印を付けました',run:runTapeMark},
  'tape-copy-carry':{button:'archive-copy-tape-trial',label:'印を運んで試す',success:'区切りの先に印を写せました',run:runTapeCarry},
  'tape-copy-restore':{button:'archive-copy-tape-trial',label:'元の印を戻して試す',success:'複写を残して元の印を戻しました',run:runTapeRestore},
