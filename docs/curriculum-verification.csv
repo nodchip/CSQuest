@@ -20,3 +20,5 @@ HCI-Evaluation:outcome:cs-core:1,guide-usability-lab,docs/endgame-hci-audit.md,t
 HCI-Evaluation:outcome:ka-core:2,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
 SDF-Algorithms:outcome:cs-core:2,archive-complexity-linear;archive-complexity-binary;archive-complexity-compare,docs/endgame-complexity-audit.md,tests/endgame-complexity.test.js,docs/endgame-complexity-audit.md
 SDF-Algorithms:outcome:cs-core:4,archive-complexity-linear;archive-complexity-binary;archive-complexity-compare,docs/endgame-complexity-audit.md,tests/endgame-complexity.test.js,docs/endgame-complexity-audit.md
+SF-Performance:topic:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
+SF-Performance:outcome:cs-core:2,forge-cache-temporal;forge-cache-spatial;forge-cache-mapping,docs/endgame-cache-audit.md,tests/endgame-cache.test.js,docs/endgame-cache-audit.md
