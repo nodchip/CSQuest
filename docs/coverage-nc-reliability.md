@@ -6,7 +6,7 @@
 
 | 番号 | 区分 | 要約 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
-| 1 | KA Core | 信頼性を保証しない配送 | 部分 | 668で UDP に相当する模型の消失と受信を比較。UDP の全機能や実通信は未評価。 |
+| 1 | KA Core | 信頼性を保証しない配送 | 検証済み | UDP の送受信記録から、観測期間中の欠落、順序の逆転、重複を見つける。実通信での観測は未評価。[確認記録](endgame-datagram-rules-audit.md) |
 | 2 | KA Core | 消失・重複・順序の乱れを避ける信頼性 | 検証済み | 中継塔で順序外の到着・累積確認と再送を試し、別の依頼で返事が消えたときの重複を処理する。[確認記録](endgame-window-audit.md) |
 | 3 | KA Core | 再送・誤り訂正 | 検証済み | 中継塔で時間切れ後の再送、ハミング符号による１灯の訂正、２灯の誤訂正と再送の判断を操作する。[確認記録](endgame-parity-lantern-audit.md#７灯の訂正と再送) |
 | 4 | KA Core | stop-and-wait・ウィンドウによるフロー制御 | 検証済み | １通と最大３通の送信時刻を比較し、受信箱が満杯のときは空くまで送信を止める。[確認記録](endgame-window-audit.md) |
@@ -20,7 +20,7 @@
 | 1 | KA Core | 信頼性ある配送プロトコルの動作を説明 | 検証済み | 自由な説明に代えて、Go-Back-N の順序・累積確認・時間切れ後の再送を操作し、別の依頼で重複に対処する。[確認記録](endgame-window-audit.md) |
 | 2 | KA Core | 信頼性ある配送の性能に影響する要因を挙げる | 検証済み | 送信窓の幅と確認完了の時刻を比べ、往復時間・回線容量・再送の影響を選ぶ。自由な列挙・実測は未評価。[確認記録](endgame-window-audit.md) |
 | 3 | KA Core | TCP の信頼性に関する設計課題を説明 | 検証済み | 中継塔で初期順序番号、バイト単位の累積確認、重複ACKによる高速再送、時間切れと待ち時間の延長を選ぶ。[確認記録](endgame-handshake-towers-audit.md) |
-| 4 | KA Core | 単純な信頼性プロトコルを設計・実装 | 部分 | 10・422で既定の手順を操作する代替体験。実際の設計・プログラム記述は直接評価しない。 |
+| 4 | KA Core | 単純な信頼性プロトコルを設計・実装 | 部分 | 中継塔で送信・受信の規則を選び、欠落と重複があるときの結果を予測する。組み立てた規則の実行、自由な設計と実装は未評価。[確認記録](endgame-datagram-rules-audit.md) |
 
 `tests/delivery.test.js`、`tests/sliding-window.test.js`、`tests/congestion-aimd.test.js`、`tests/tcp-handshake.test.js`、`tests/transport-needs.test.js` 等は固定模型の一部を検査する。詳細な前提と出典は[既存の調査](nc-reliability.md)を参照。
 

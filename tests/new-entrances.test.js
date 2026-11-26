@@ -113,3 +113,17 @@ test('TCP performance compares recovery, delay, curve growth and measured result
  assert.equal(checkNewEntrance(id,5,[0,1,2]),false);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,5)},{[id]:[2]}),true);
 });
+
+test('datagram observations and stop-and-wait rules distinguish lost data from lost acknowledgements',()=>{
+ const id='tower-datagram-rules',quest=newEntrances[id];
+ const answers=[[0,1,4],[0,2,3],[2,1,0],[1],[2],[0],[1]];
+ const wrong=[[0,1,2],[0,1,3],[2,0,1],[0],[0],[1],[0]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.equal(checkNewEntrance(id,0,[4,0,1]),true);
+ assert.equal(checkNewEntrance(id,0,[0,1]),false);
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,2)},{[id]:[2,1]}),true);
+});

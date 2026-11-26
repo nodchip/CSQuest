@@ -2,7 +2,7 @@ const groups={
  sky:[
   {id:'pagerankjourney',title:'三つの塔を巡る光を調べる',quests:['tower-pagerankjourney-east','tower-pagerankjourney-west','tower-pagerankjourney-compare']},
   {id:'local',title:'知らせを中継する',local:true,quests:['tower-forward','tower-packets','tower-retry']},
-  {id:'http',title:'塔の記録を受け取る',quests:['tower-http-request','tower-http-compare','tower-http-repair','tower-distributed-patterns','tower-socket-exchange']},
+  {id:'http',title:'塔の記録を受け取る',quests:['tower-http-request','tower-http-compare','tower-http-repair','tower-distributed-patterns','tower-socket-exchange','tower-datagram-rules']},
   {id:'layers',title:'重ねた荷札を届ける',quests:['tower-layers-wrap','tower-layers-relay','tower-layers-route']},
   {id:'crypto',title:'知らせを守る',quests:['tower-crypto-encrypt','tower-crypto-digest','tower-crypto-integrity']},
   {id:'events',title:'知らせと灯りを動かす',quests:['tower-events-register','tower-events-toggle','tower-events-queue']},
