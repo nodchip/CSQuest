@@ -2806,14 +2806,14 @@ SDF-Fundamentals:学習成果:CS Core:11,SDF,SDF-Fundamentals,学習成果,CS Co
 SDF-Fundamentals:学習成果:CS Core:12,SDF,SDF-Fundamentals,学習成果,CS Core,12,プログラムやモジュールの説明コメントを書く,ゲーム内の代替評価を検証済み,道具の目的と内部のコメントを選び、入力・結果・失敗・在庫更新の説明を組み立てる。自由記述は評価しない。[検証記録](workshop-order-contract-audit.md),coverage-sdf-fundamentals.md,39,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:13,SDF,SDF-Fundamentals,学習成果,CS Core,13,実行時の制御の流れを追跡する,検証済み,「花札を数える手順をたどる」で繰り返しの実行順、空入力で通る命令、途中終了を選ぶ。任意のプログラムは未評価。[検証記録](workshop-flower-trace-audit.md),coverage-sdf-fundamentals.md,40,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:14,SDF,SDF-Fundamentals,学習成果,CS Core,14,識別子・演算子・オペランド等を用語で識別,検証済み,工房の「灯りの在庫を式で確かめる」で、式の名前・演算子・オペランドと、単項・二項の違いを判断する。任意の構文は未評価。[検証記録](workshop-expressions-audit.md),coverage-sdf-fundamentals.md,41,原典照合結果は監査記録参照
-SDF-SEP:トピック:CS Core:1,SDF,SDF-SEP,トピック,CS Core,1,プログラムの知的財産権,部分,269で架空の利用条件を比較。権利の帰属や法域ごとの扱いは未評価。,coverage-sdf-sep.md,9,原典照合結果は監査記録参照
-SDF-SEP:トピック:CS Core:2,SDF,SDF-SEP,トピック,CS Core,2,剽窃と学術的誠実性,部分,270で出典と貢献の表示を選択。引用判断全般は未評価。,coverage-sdf-sep.md,10,原典照合結果は監査記録参照
-SDF-SEP:トピック:CS Core:3,SDF,SDF-SEP,トピック,CS Core,3,開発したコードに関する責任・法的責任,部分,360で架空の不具合の報告と検査。一般の法的責任は未評価。,coverage-sdf-sep.md,11,原典照合結果は監査記録参照
-SDF-SEP:トピック:CS Core:4,SDF,SDF-SEP,トピック,CS Core,4,プログラマーの職業倫理,部分,360で不確実性・報告・協力を扱う。職業倫理全般は未評価。,coverage-sdf-sep.md,12,原典照合結果は監査記録参照
-SDF-SEP:学習成果:CS Core:1,SDF,SDF-SEP,学習成果,CS Core,1,プログラムに関する知的財産の問題,部分,269で利用条件の固定例を比較。一般の説明は未評価。,coverage-sdf-sep.md,18,原典照合結果は監査記録参照
-SDF-SEP:学習成果:CS Core:2,SDF,SDF-SEP,学習成果,CS Core,2,他者のコードの使用と明示,部分,269・270で架空の条件と出典表示を選択。実コードや法的判断は未評価。,coverage-sdf-sep.md,19,原典照合結果は監査記録参照
-SDF-SEP:学習成果:CS Core:3,SDF,SDF-SEP,学習成果,CS Core,3,チームの成果物を含む開発者の責任,部分,360で担当者への報告と有限の検査。実チームの責任は未評価。,coverage-sdf-sep.md,20,原典照合結果は監査記録参照
-SDF-SEP:学習成果:CS Core:4,SDF,SDF-SEP,学習成果,CS Core,4,プログラマーの行動規範,部分,360で危害回避や誠実さの考え方を扱う。規範全体の説明は未評価。,coverage-sdf-sep.md,21,原典照合結果は監査記録参照
+SDF-SEP:トピック:CS Core:1,SDF,SDF-SEP,トピック,CS Core,1,プログラムの知的財産権,検証済み,開発した部分と借りた部分の権利・許諾を確認する。閲覧できることと再配布の許可を区別する。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,9,原典照合結果は監査記録参照
+SDF-SEP:トピック:CS Core:2,SDF,SDF-SEP,トピック,CS Core,2,剽窃と学術的誠実性,検証済み,再利用の許諾と課題の規則を分け、他者の貢献と自分の仕事を示す。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,10,原典照合結果は監査記録参照
+SDF-SEP:トピック:CS Core:3,SDF,SDF-SEP,トピック,CS Core,3,開発したコードに関する責任・法的責任,検証済み,共同開発の案内の誤りを報告・訂正し、法的責任の判断には契約や事情の確認が必要だと学ぶ。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,11,原典照合結果は監査記録参照
+SDF-SEP:トピック:CS Core:4,SDF,SDF-SEP,トピック,CS Core,4,プログラマーの職業倫理,検証済み,他者の仕事を尊重し、利用者への影響を考え、誤りと未確認の範囲を伝える。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,12,原典照合結果は監査記録参照
+SDF-SEP:学習成果:CS Core:1,SDF,SDF-SEP,学習成果,CS Core,1,プログラムに関する知的財産の問題,ゲーム内の代替評価を検証済み,作者と権利者、閲覧と再利用、自分たちの変更と元の条件を選択で区別する。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,18,原典照合結果は監査記録参照
+SDF-SEP:学習成果:CS Core:2,SDF,SDF-SEP,学習成果,CS Core,2,他者のコードの使用と明示,ゲーム内の代替評価を検証済み,利用条件に合う素材と表示を選び、出典と変更箇所を知らせる。実コードでの許諾判断は未評価。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,19,原典照合結果は監査記録参照
+SDF-SEP:学習成果:CS Core:3,SDF,SDF-SEP,学習成果,CS Core,3,チームの成果物を含む開発者の責任,ゲーム内の代替評価を検証済み,担当外の不具合も報告し、修正・確認・配布先の差し替えを組んで試す。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,20,原典照合結果は監査記録参照
+SDF-SEP:学習成果:CS Core:4,SDF,SDF-SEP,学習成果,CS Core,4,プログラマーの行動規範,ゲーム内の代替評価を検証済み,ACM の倫理規範を手がかりに、貢献の明示、影響の抑制、確認済みと未確認を伝える行動を選ぶ。[検証記録](guide-release-duty-audit.md),coverage-sdf-sep.md,21,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:1a,SE,SE-Construction,トピック,CS Core,1a,単体試験,検証済み,門の 二つの部品 を分け、初期状態を決めて入力と期待結果の一致を確かめる。[検証記録](workshop-gate-tests-audit.md),coverage-se-construction.md,9,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:1b,SE,SE-Construction,トピック,CS Core,1b,テスト駆動開発,部分,245で失敗・修正・再試験を操作。実開発は未評価。,coverage-se-construction.md,10,原典照合結果は監査記録参照
 SE-Construction:トピック:CS Core:2a,SE,SE-Construction,トピック,CS Core,2a,インターフェースの文書化,検証済み,工房で注文の範囲、戻り値、失敗、在庫が変わる条件を利用者向けの契約として組む。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,11,原典照合結果は監査記録参照
@@ -3356,7 +3356,7 @@ SEP-IP:トピック:CS Core:1,SEP,SEP-IP,トピック,CS Core,1,知的財産権,
 SEP-IP:トピック:CS Core:2,SEP,SEP-IP,トピック,CS Core,2,無形のデジタル知的財産,部分,956でデジタル文章の複製と物理媒体を区別。デジタル固有の性質や一般の例は未評価。,coverage-sep-ip.md,10,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:3,SEP,SEP-IP,トピック,CS Core,3,法的基礎,部分,1304で米国憲法の立法権限と著作権法の対象・権利と制限を読み分ける。米国外や制度全体は未評価。,coverage-sep-ip.md,11,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:4,SEP,SEP-IP,トピック,CS Core,4,代表的なライセンス,部分,269で MIT・GPL-3.0、399で CC BY・BY-NC の固定条件を比較。他の条項・利用形態は未評価。,coverage-sep-ip.md,12,原典照合結果は監査記録参照
-SEP-IP:トピック:CS Core:5,SEP,SEP-IP,トピック,CS Core,5,剽窃と著作者,部分,270で引用・言換え・合意した共同執筆者を扱う。一般の判断は未評価。,coverage-sep-ip.md,13,原典照合結果は監査記録参照
+SEP-IP:トピック:CS Core:5,SEP,SEP-IP,トピック,CS Core,5,剽窃と著作者,検証済み,課題の規則と再利用許諾を区別し、ひな形の作者とチームの変更を明示する。[検証記録](guide-release-duty-audit.md),coverage-sep-ip.md,13,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:6,SEP,SEP-IP,トピック,KA Core,6,哲学的基礎,未照合,関連体験は未確認。,coverage-sep-ip.md,14,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:7,SEP,SEP-IP,トピック,KA Core,7,著作権・特許・営業秘密・商標,部分,956で米国制度に基づく各保護対象と重なり、秘密の独立発見を比較。要件・期間・救済や一般の事案は未評価。,coverage-sep-ip.md,15,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:8,SEP,SEP-IP,トピック,KA Core,8,著作権の限界,部分,957で米国フェアユースの４要因と判決例を整理。first sale、一般の事案や法域ごとの条件は未評価。,coverage-sep-ip.md,16,原典照合結果は監査記録参照
@@ -3414,7 +3414,7 @@ SEP-Professional-Ethics:トピック:KA Core:12,SEP,SEP-Professional-Ethics,ト�
 SEP-Professional-Ethics:トピック:KA Core:13,SEP,SEP-Professional-Ethics,トピック,KA Core,13,専門資格の形態,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,21,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:14,SEP,SEP-Professional-Ethics,トピック,KA Core,14,人間工学と健康な計算環境,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,22,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:15,SEP,SEP-Professional-Ethics,トピック,KA Core,15,市場投入の速さ・費用と専門職の品質基準,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,23,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:CS Core:1,SEP,SEP-Professional-Ethics,学習成果,CS Core,1,設計・開発・配備に生じる倫理問題を特定,部分,依頼360・367の欠陥と報告に関する固定例。一般的な特定は未評価,coverage-sep-professional-ethics.md,29,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:CS Core:1,SEP,SEP-Professional-Ethics,学習成果,CS Core,1,設計・開発・配備に生じる倫理問題を特定,ゲーム内の代替評価を検証済み,ひな形の選定、休日表示の開発、配布先での利用者への影響を各段階で判断する。自由な分析は直接評価しない。[検証記録](guide-release-duty-audit.md),coverage-sep-professional-ethics.md,29,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:2,SEP,SEP-Professional-Ethics,学習成果,CS Core,2,特定の状況での対応を議論,部分,依頼360・367の選択式の対応。自由な議論は未評価,coverage-sep-professional-ethics.md,30,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:3,SEP,SEP-Professional-Ethics,学習成果,CS Core,3,正しさ・信頼性・安全性を確保する倫理的責任とその根拠,部分,依頼360・367で綱領を参照し有限検査と報告を扱う。法令や規範全体からの説明は未対応,coverage-sep-professional-ethics.md,31,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:4,SEP,SEP-Professional-Ethics,学習成果,CS Core,4,倫理に関する継続的学習の仕組み,部分,1197で資料・本人の意見・仲間の確認・再評価を固定例でたどる。実際の学習計画や継続は未評価。,coverage-sep-professional-ethics.md,32,原典照合結果は監査記録参照

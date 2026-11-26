@@ -163,3 +163,13 @@ FPL-OOP:topic:cs-core:7.a,workshop-two-dispensers,docs/workshop-two-dispensers-a
 FPL-OOP:topic:cs-core:7.b,workshop-two-dispensers,docs/workshop-two-dispensers-audit.md,tests/workshop-dispenser-trial.test.js,docs/workshop-two-dispensers-audit.md
 FPL-OOP:outcome:cs-core:2,workshop-two-dispensers,docs/workshop-two-dispensers-audit.md,tests/workshop-dispenser-trial.test.js,docs/workshop-two-dispensers-audit.md
 FPL-OOP:outcome:cs-core:9,workshop-two-dispensers,docs/workshop-two-dispensers-audit.md,tests/workshop-dispenser-trial.test.js,docs/workshop-two-dispensers-audit.md
+SDF-SEP:topic:cs-core:1,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:topic:cs-core:2,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:topic:cs-core:3,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:topic:cs-core:4,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:outcome:cs-core:1,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:outcome:cs-core:2,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:outcome:cs-core:3,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-SEP:outcome:cs-core:4,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SEP-IP:topic:cs-core:5,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SEP-Professional-Ethics:outcome:cs-core:1,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
