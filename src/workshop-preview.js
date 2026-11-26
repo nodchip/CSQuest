@@ -117,7 +117,7 @@ import {replayRendezvous} from './endgame-rendezvous.js';
 import {dnsExpiryScenes,replayDnsExpiry} from './endgame-dns-expiry.js';
 import {textContrastScenes,contrastOnWhite,replayTextContrast} from './endgame-text-contrast.js';
 import {scopeLightScenes,replayScopeLight} from './endgame-scope-light.js';
-import {replayEventIndependence} from './endgame-event-independence.js';
+import {independenceDraws,independenceTotals,replayEventIndependence} from './endgame-event-independence.js';
 import {barrierCaseCorrect} from './barrier.js';
 import {orthogonalCases,orthogonalResult} from './orthogonal-projection.js';
 import {adjacencyNodes as routeAdjNodes,adjacencyCases as routeAdjCases,routeAdjacencyQueries,replayAdjacencyRoute} from './endgame-adjacency-route.js';
@@ -3866,14 +3866,79 @@ function warningPriorLab(kind){
  app.querySelectorAll('[data-warningprior-action]').forEach(b=>b.onclick=()=>act(b.dataset.warningpriorAction));app.querySelector('#warningprior-restart')?.addEventListener('click',()=>{state[key]=[];persist();warningPriorLab(kind);first().focus({preventScroll:true});});app.querySelector('#warningprior-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();app.querySelector('#warningprior-status').focus({preventScroll:true});});app.querySelector('#warningprior-back').onclick=()=>show('observatory');
 }
 function eventIndependenceLab(kind){
- const key={balanced:'eventIndependenceBalancedHistory',linked:'eventIndependenceLinkedHistory',disjoint:'eventIndependenceDisjointHistory'}[kind],id=`observatory-eventindependence-${kind}`,title={balanced:'印の配置Ａを調べる',linked:'印の配置Ｂを調べる',disjoint:'重ならない印を調べる'}[kind],history=state[key]??[],p=replayEventIndependence(kind,history),summary=`全体で鐘は ${p.bell}/${p.total}、晴れの中で鐘は ${p.overlap}/${p.sun}`;let body='';
- if(p.phase===0)body=`<p>晴れと鐘の両方の印がある札をすべて選んでください。なければ何も選ばず確かめます。</p><div class="actions">${p.cards.map((c,i)=>`<button data-eventindependence-action="toggle:${i}" aria-pressed="${p.selected.includes(i)}">札 ${i+1}：${c.sun?'晴れ':'晴れでない'}・${c.bell?'鐘あり':'鐘なし'}</button>`).join('')}</div><p>選んだ札：${p.selected.length} 枚。</p><button data-eventindependence-action="check">選んだ札を確かめる</button>`;
- else if(p.phase===1)body=`<p>${summary}。晴れと分かったとき、鐘の割合は全体と同じでしょうか？</p><div class="actions">${(kind==='linked'?['independent','dependent']:['dependent','independent']).map(x=>`<button data-eventindependence-action="relation:${x}">${x==='independent'?'同じなので独立':'異なるので独立ではない'}</button>`).join('')}</div>`;
- else if(!p.done)body=`<p>${summary}。</p><p>この配置では二つの印について何が言えますか？</p><div class="actions"><button data-eventindependence-action="answer:exclusive-independent">同時に起きず、独立でもある</button><button data-eventindependence-action="answer:exclusive-dependent">同時に起きず、独立ではない</button></div>`;
- if(p.done)body=`<p>${summary}。${kind==='balanced'?'割合が同じなので、この二つの事象は独立です。':kind==='linked'?'割合が異なるので、この二つの事象は独立ではありません。':'同時に起きる札は０枚で、それぞれの事象は起こり得ます。晴れと分かると鐘は起きず、独立ではありません。'}</p><button id="eventindependence-restart">もう一度試す</button>`;
- app.innerHTML=`<h1>${title}</h1>${dialogue('sena','晴れと鐘の記録の札を一緒に調べよう。')}<section class="panel"><h2>目標：${kind==='disjoint'?'重なりと独立性を調べる':'印の重なりを選び、独立性を調べる'}</h2><p>８枚の札はそれぞれ同じ確率で選ばれます。晴れの印がある事象と、鐘の印がある事象を考えます。晴れの確率が０でないとき、晴れの札に限った鐘の割合が、全体の鐘の割合と同じなら、この二つは独立です。各札は別の結果です。</p>${body}<p id="eventindependence-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'札の印を確かめましょう。'}</p>${warning()}<p><button id="eventindependence-back">観測所へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="eventindependence-success"><h2 id="eventindependence-success">依頼達成<span class="success-detail">${title}</span></h2><p>${summary}。${kind==='balanced'?'割合は同じです。':'割合は異なります。'}</p>${dialogue('sena','二つの印を調べてくれてありがとう！')}<button id="eventindependence-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const v=replayEventIndependence(kind,[...history,action]);if(!v){const status=app.querySelector('#eventindependence-status');status.textContent=p.phase===0?'晴れと鐘の両方がある札だけを選びましょう。':p.phase===1?'晴れの中の鐘の割合と全体の鐘の割合を比べましょう。':'同時に起きる札の数と、それぞれの事象が起こる割合を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=[...history,action];if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();eventIndependenceLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else if(action.startsWith('toggle:'))app.querySelector(`[data-eventindependence-action="${action}"]`).focus({preventScroll:true});else app.querySelector('#eventindependence-status').focus({preventScroll:true});};
- app.querySelectorAll('[data-eventindependence-action]').forEach(b=>b.onclick=()=>act(b.dataset.eventindependenceAction));app.querySelector('#eventindependence-restart')?.addEventListener('click',()=>{state[key]=[];persist();eventIndependenceLab(kind);});app.querySelector('#eventindependence-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#eventindependence-back').onclick=()=>show('observatory');
+  const key={balanced:'eventIndependenceBalancedHistory',linked:'eventIndependenceLinkedHistory',disjoint:'eventIndependenceDisjointHistory'}[kind];
+  const id=`observatory-eventindependence-${kind}`;
+  const title={balanced:'印の配置Ａを調べる',linked:'印の配置Ｂを調べる',disjoint:'重ならない印を調べる'}[kind];
+  const history=state[key]??[];
+  const p=replayEventIndependence(kind,history);
+  const summary=`全体で鐘は ${p.bell}/${p.total}、晴れの中で鐘は ${p.overlap}/${p.sun}`;
+  const placementResult={
+    balanced:'割合が同じなので、この二つの事象は独立です。',
+    linked:'割合が異なるので、この二つの事象は独立ではありません。',
+    disjoint:'晴れと鐘はそれぞれ起こり得ます。両方の印がある札はなく、積は０より大きいので、独立ではありません。'
+  }[kind];
+  const question=text=>`<h3 id="eventindependence-question" tabindex="-1">${text}</h3>`;
+  const button=(action,label)=>`<button data-eventindependence-action="${action}">${label}</button>`;
+  const productRule='<p>晴れの確率 × 鐘の確率が、両方が起こる確率と等しければ、二つの事象は独立です。この判定には、晴れの確率が０のときも使える積の式を用います。</p>';
+  let body;
+  if(p.done){
+    const review=kind==='disjoint'?`<ul>${independenceDraws.map(({title,counts})=>{
+      const {both,sun,bell,total,independent}=independenceTotals(counts);
+      const note=sun===0?'晴れに限った鐘の割合は分母が０なので求められません。積の式なら判定できます。':'札の種類数が同じでも、引かれる確率の違いが結果を変えます。';
+      return `<li><strong>${title}。</strong> 両方は ${both}/${total}。晴れと鐘の確率の積は ${sun}/${total} × ${bell}/${total} = ${sun*bell}/${total*total}。${independent?'等しいので独立です。':'異なるので独立ではありません。'}${note}</li>`;
+    }).join('')}</ul>`:'';
+    body=`${question('調べた結果')}<p>${summary}。${placementResult}</p>${review}<button id="eventindependence-restart">もう一度試す</button>`;
+  }else if(p.phase===0){
+    body=`${question('晴れと鐘の両方の印がある札を選ぶ')}<p>該当する札がなければ、何も選ばず確かめます。</p><div class="actions">${p.cards.map((c,i)=>`<button data-eventindependence-action="toggle:${i}" aria-pressed="${p.selected.includes(i)}">札 ${i+1}：${c.sun?'晴れ':'晴れでない'}・${c.bell?'鐘あり':'鐘なし'}</button>`).join('')}</div><p>選んだ札：${p.selected.length} 枚。</p>${button('check','選んだ札を確かめる')}`;
+  }else if(p.phase===1){
+    const choices=kind==='linked'?['independent','dependent']:['dependent','independent'];
+    body=`${question('晴れと分かると、鐘の割合は変わる？')}<p>${summary}。</p><div class="actions">${choices.map(value=>button(`relation:${value}`,value==='independent'?'同じなので独立':'異なるので独立ではない')).join('')}</div>`;
+  }else if(p.phase===2){
+    body=`${question('重ならない二つの印は独立？')}<p>${summary}。</p><div class="actions">${button('answer:exclusive-independent','同時に起きず、独立でもある')}${button('answer:exclusive-dependent','同時に起きず、独立ではない')}</div>`;
+  }else{
+    const {title,counts}=independenceDraws[p.phase-3];
+    const {total}=independenceTotals(counts);
+    body=`${question(title)}<p>${p.phase===3?placementResult:'前の例では、両方の確率 2/5 と、晴れと鐘の確率の積 9/25 は異なりました。'}</p>${productRule}
+      <p>袋には ${total} 枚の札があり、どの札も同じ確率で引きます。</p>
+      <ul><li>晴れと鐘の両方がある札は ${counts.both} 枚</li><li>晴れだけの札は ${counts.sunOnly} 枚</li><li>鐘だけの札は ${counts.bellOnly} 枚</li><li>どちらもない札は ${counts.neither} 枚</li></ul>
+      <p>晴れと鐘は独立ですか？</p><div class="actions">${button('product:independent','積と両方の確率が等しいので独立')}${button('product:dependent','積と両方の確率が異なるので独立ではない')}</div>`;
+  }
+  const rules=p.phase<3?'<p>８枚の札はそれぞれ同じ確率で選ばれます。晴れの印がある事象と、鐘の印がある事象を考えます。晴れの確率が０でないとき、晴れの札に限った鐘の割合が、全体の鐘の割合と同じなら、この二つは独立です。</p>':'';
+  app.innerHTML=`<h1>${title}</h1>${dialogue('sena','晴れと鐘の記録の札を一緒に調べよう。')}<section class="panel"><h2>目標：晴れと鐘が独立かどうかを調べる</h2>${rules}${body}<p id="eventindependence-status" role="status" tabindex="-1"></p>${warning()}<p><button id="eventindependence-back">観測所へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="eventindependence-success"><h2 id="eventindependence-success">依頼達成<span class="success-detail">${title}</span></h2><p>${kind==='disjoint'?'重ならない場合や、晴れの確率が０の場合の独立性を確かめました。':placementResult}</p>${dialogue('sena','二つの印を調べてくれてありがとう！')}<button id="eventindependence-finish" class="primary">結果を見る</button></dialog>`:''}`;
+  const focusQuestion=()=>app.querySelector('#eventindependence-question').focus();
+  const act=action=>{
+    const next=[...history,action];
+    const result=replayEventIndependence(kind,next);
+    if(!result){
+      const status=app.querySelector('#eventindependence-status');
+      const hints=[
+        '晴れと鐘の両方がある札だけを選びましょう。',
+        '晴れの中の鐘の割合と全体の鐘の割合を比べましょう。',
+        '同時に起きる札の数と、それぞれの事象が起こる割合を確かめましょう。'
+      ];
+      status.textContent=hints[p.phase]??'晴れと鐘それぞれの確率を掛けて、両方の印がある札の割合と比べましょう。';
+      status.focus();
+      return;
+    }
+    state[key]=next;
+    if(result.done&&!state.completed.includes(id))state.completed.push(id);
+    persist();
+    eventIndependenceLab(kind);
+    if(result.done)app.querySelector('#success-dialog').showModal();
+    else if(action.startsWith('toggle:'))app.querySelector(`[data-eventindependence-action="${action}"]`).focus({preventScroll:true});
+    else focusQuestion();
+  };
+  app.querySelectorAll('[data-eventindependence-action]').forEach(b=>b.onclick=()=>act(b.dataset.eventindependenceAction));
+  app.querySelector('#eventindependence-restart')?.addEventListener('click',()=>{
+    state[key]=[];
+    persist();
+    eventIndependenceLab(kind);
+    focusQuestion();
+  });
+  const dialog=app.querySelector('#success-dialog');
+  dialog?.addEventListener('close',focusQuestion);
+  app.querySelector('#eventindependence-finish')?.addEventListener('click',()=>dialog.close());
+  app.querySelector('#eventindependence-back').onclick=()=>show('observatory');
 }
 function probabilityLab(kind){
  const draw=kind==='draws',key={weather:'probabilityWeatherHistory',draws:'probabilityDrawsHistory',reports:'probabilityReportsHistory'}[kind],id=`observatory-probability-${kind}`,title={weather:'空模様の札を分ける',draws:'二枚の札で灯りを用意',reports:'雲の知らせを読み直す'}[kind],history=state[key]??[],replay=draw?replayDraws:h=>replayEvents(kind,h),p=replay(history),cards=draw?drawCases[p.scene]:eventCases[kind][p.scene],total=draw?2:4;
