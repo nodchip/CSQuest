@@ -147,7 +147,7 @@ import {replayGardenConstraint} from './endgame-garden-constraint.js';
 import {replayFlowerUnion,flowerSets} from './endgame-flower-union.js';
 import {replayOneBox} from './endgame-one-box.js';
 import {replaySharingShelves} from './endgame-sharing-shelves.js';
-import {replayParityLantern} from './endgame-parity-lantern.js';
+import {parityCorrectionTrial,replayParityLantern} from './endgame-parity-lantern.js';
 import {replayGuardianStrategy,strategyTrials} from './endgame-guardian-strategy.js';
 import {replaySpaceFit} from './endgame-space-fit.js';
 import {freeRuns} from './free-space.js';
@@ -2576,11 +2576,48 @@ function retryEffectLab(kind){
  };
  app.querySelectorAll('[data-retryeffect-action]').forEach(b=>b.onclick=()=>act(b.dataset.retryeffectAction));app.querySelector('#retryeffect-restart')?.addEventListener('click',()=>{state[key]=[];persist();retryEffectLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#retryeffect-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#retryeffect-back').onclick=()=>show('sky');
 }
+function parityCorrectionActivity(progress){
+ const heading=text=>`<h3 id="paritylantern-heading" tabindex="-1">${text}</h3>`;
+ const list=bits=>bits.map((bit,index)=>`${index+1}番：${bit}`).join('、');
+ const single=parityCorrectionTrial('single'),double=parityCorrectionTrial('double');
+ const button=(action,label)=>`<button data-paritylantern-action="hamming:${action}">${label}</button>`;
+ const controls=body=>`<div id="parity-correction-actions" class="actions">${body}</div>`;
+ if(progress.done)return `${heading('訂正と再送を使い分けました')}
+  <p>１灯だけが変わる例では、検査結果が示す位置を元に戻せました。２灯が変わる例では、同じ検査結果でも元の並びに戻りませんでした。</p>
+  <button id="paritylantern-restart">もう一度試す</button>`;
+ if(progress.correction==='checks'){
+  const groups=Object.entries(single.groups).map(([id,positions])=>`<button data-paritylantern-action="hamming:group:${id}" aria-pressed="${progress.oddGroups.includes(Number(id))}">検査${id}（灯${positions.join('・')}）</button>`);
+  return `${heading('７灯を３つの組で検査する')}
+   <p>４灯のデータに確認灯を３つ足し、７灯で送ります。点灯を１として数えます。送る前は、どの組も点灯数が偶数でした。今回は１灯だけが変わりました。</p>
+   <p>受信した灯り。${list(single.bits)}。</p>
+   <p>点灯数が奇数になった組をすべて選びましょう。</p>
+   ${controls(groups.join('')+button('check','選んだ組を確かめる'))}`;
+ }
+ if(progress.correction==='single'){
+  const lights=single.bits.map((bit,index)=>button('correct:'+(index+1),`${index+1}番（${bit}）を反転`));
+  return `${heading('変わった灯りを直す')}
+   <p>奇数になった検査の番号 ${progress.oddGroups.join(' と ')} を足すと ${single.syndrome} です。変わったのが１灯だけなら、この合計がその灯りの位置を示します。該当する灯りを反転してください。</p>
+   ${controls(lights.join(''))}`;
+ }
+ if(progress.correction==='double')return `${heading('検査結果が同じ場合を試す')}
+  <p>先ほどは ${single.syndrome}番を反転すると、送信した並びに戻りました。</p>
+  <p>別の受信例。${list(double.bits)}。この並びも奇数の検査の番号を足すと ${double.syndrome} です。同じ位置を反転するとどうなるでしょう。</p>
+  ${controls(button('try',`${double.syndrome}番を試しに反転`))}`;
+ return `${heading('訂正できたか判断する')}
+  <p>反転後。${list(double.corrected)}。３つの検査はすべて偶数です。</p>
+  <p>実験で送信した並び。${list(double.original)}。実際には ${double.changed.join('番と ')}番が変わったので、６番を反転しても元の並びに戻っていません。</p>
+  <p>受信側では何灯が変わったか分かりません。２灯まで変わり得る回線で、元の並びが必要なときはどうしますか？</p>
+  ${controls(button('certain','すべての検査が偶数なので、元の並びとみなす')+button('retry','この検査だけで決めず、再送を頼む'))}`;
+}
 function parityLanternLab(kind){
  const key={make:'parityLanternMakeHistory',single:'parityLanternSingleHistory',double:'parityLanternDoubleHistory'}[kind],id=`tower-paritylantern-${kind}`,title={make:'確認の灯りを用意する',single:'一つの変化を見つける',double:'二つの変化を調べる'}[kind],history=state[key]??[],p=replayParityLantern(kind,history),count=p.bits.reduce((a,b)=>a+b,0);
- app.innerHTML=`<h1>${title}</h1>${dialogue('alto','知らせの灯りに確認用の灯りを付けてみよう。')}<section class="panel"><h2>目標：${kind==='make'?'４灯の点灯数を偶数にする':kind==='single'?'１灯を変えて検査結果を確かめる':'２灯を変えて検査結果を確かめる'}</h2><p>左から３灯はデータ、４灯目は確認用です。点灯を１、消灯を０とし、送る前に４灯の点灯数が偶数になるよう確認灯を選びます。受け取った４灯の点灯数が奇数なら、少なくとも１灯が変わったと分かります。</p><p>確認灯も通信中に変わり得ます。１つの偶数パリティでは、変化した位置を特定して訂正することはできません。２灯など偶数個が変化すると、偶数のままで見逃す場合があり、偶数でも誤りがないとは言えません。これは固定データの例で、通信の安全全体を保証しません。</p><p>${kind==='make'?'データは１・１・１。４灯目を調整しましょう。':`送信した４灯は１・０・１・０です。受け取る前に、${kind==='single'?'１灯':'異なる２灯'}を押して変化させてください。`}</p><div class="actions">${p.bits.map((b,i)=>`<button data-paritylantern-action="flip:${i+1}" aria-label="${i===3?'確認灯':`データ灯 ${i+1}`}、${b?'点灯':'消灯'}" aria-pressed="${!!b}" ${p.done||p.checked||kind==='make'&&i!==3?'disabled':''}>${i===3?'確認灯':`データ${i+1}`}：${b}</button>`).join('')}</div><p>点灯 ${count} 灯。${p.checked?`検査結果：${p.odd?'奇数':'偶数'}。`:''}</p>${p.done?`<p>${kind==='make'?'点灯数が偶数になる確認灯を付けました。':kind==='single'?'奇数になり、変化を検出しました。ただし位置は分かりません。':'２灯が変わっても偶数になり、検査では変化を見逃します。'}</p><button id="paritylantern-restart">もう一度試す</button>`:p.checked?'<p>この検査で変化を検出できますか？</p><div class="actions"><button data-paritylantern-action="answer:undetected">検出できない</button><button data-paritylantern-action="answer:detected">検出できる</button></div>':'<button data-paritylantern-action="check">灯りを確かめる</button>'}${p.done?'':'<button data-paritylantern-action="reset">最初から</button>'}<p id="paritylantern-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'点灯数と変えた灯りを確かめましょう。'}</p>${warning()}<p><button id="paritylantern-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="paritylantern-success"><h2 id="paritylantern-success">依頼達成<span class="success-detail">${title}</span></h2><p>${kind==='make'?'４灯の点灯数が偶数になりました。':kind==='single'?'１灯の変化で奇数になり、変化を検出しました。':'２灯の変化は偶数のままで、検査を通ります。'}</p>${dialogue('alto','灯りを確かめてくれてありがとう！')}<button id="paritylantern-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const first=()=>app.querySelector('[data-paritylantern-action]:not(:disabled):not([data-paritylantern-action="reset"])')??app.querySelector('#paritylantern-status');const act=action=>{const v=replayParityLantern(kind,[...history,action]);if(!v){const status=app.querySelector('#paritylantern-status');status.textContent=kind==='make'?'４灯の点灯数が偶数になるよう、確認灯を調整しましょう。':p.checked?'点灯数が奇数なら検出、偶数なら検査では検出できません。':`指定された数の灯りを変えてから確かめましょう。`;status.focus({preventScroll:true});return;}state[key]=[...history,action];if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();parityLanternLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else{const target=app.querySelector(`[data-paritylantern-action="${action}"]:not(:disabled)`);(target??first()).focus({preventScroll:true});}};
- app.querySelectorAll('[data-paritylantern-action]').forEach(b=>b.onclick=()=>act(b.dataset.paritylanternAction));app.querySelector('#paritylantern-restart')?.addEventListener('click',()=>{state[key]=[];persist();parityLanternLab(kind);first().focus({preventScroll:true});});app.querySelector('#paritylantern-finish')?.addEventListener('click',()=>{app.querySelector('#success-dialog').close();app.querySelector('#paritylantern-status').focus({preventScroll:true});});app.querySelector('#paritylantern-back').onclick=()=>show('sky');
+ app.innerHTML=`<h1>${title}</h1>${dialogue('alto','知らせの灯りに確認用の灯りを付けてみよう。')}<section class="panel"><h2>目標：${kind==='make'?'４灯の点灯数を偶数にする':kind==='single'?'１灯を変えて検査結果を確かめる':'複数の変化を調べ、訂正できる条件を確かめる'}</h2>${p.correction?parityCorrectionActivity(p):`<p>左から３灯はデータ、４灯目は確認用です。点灯を１、消灯を０とし、送る前に４灯の点灯数が偶数になるよう確認灯を選びます。受け取った４灯の点灯数が奇数なら、少なくとも１灯が変わったと分かります。</p><p>確認灯も通信中に変わり得ます。１つの偶数パリティでは、変化した位置を特定して訂正することはできません。２灯など偶数個が変化すると、偶数のままで見逃す場合があり、偶数でも誤りがないとは言えません。これは固定データの例で、通信の安全全体を保証しません。</p><p>${kind==='make'?'データは１・１・１。４灯目を調整しましょう。':`送信した４灯は１・０・１・０です。受け取る前に、${kind==='single'?'１灯':'異なる２灯'}を押して変化させてください。`}</p><div class="actions">${p.bits.map((b,i)=>`<button data-paritylantern-action="flip:${i+1}" aria-label="${i===3?'確認灯':`データ灯 ${i+1}`}、${b?'点灯':'消灯'}" aria-pressed="${!!b}" ${p.done||p.checked||kind==='make'&&i!==3?'disabled':''}>${i===3?'確認灯':`データ${i+1}`}：${b}</button>`).join('')}</div><p>点灯 ${count} 灯。${p.checked?`検査結果：${p.odd?'奇数':'偶数'}。`:''}</p>${p.done?`<p>${kind==='make'?'点灯数が偶数になる確認灯を付けました。':kind==='single'?'奇数になり、変化を検出しました。ただし位置は分かりません。':'２灯が変わっても偶数になり、検査では変化を見逃します。'}</p><button id="paritylantern-restart">もう一度試す</button>`:p.checked?'<p>この検査で変化を検出できますか？</p><div class="actions"><button data-paritylantern-action="answer:undetected">検出できない</button><button data-paritylantern-action="answer:detected">検出できる</button></div>':'<button data-paritylantern-action="check">灯りを確かめる</button>'}`}${p.done?'':'<button data-paritylantern-action="reset">最初から</button>'}<p id="paritylantern-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':p.correction?'':'点灯数と変えた灯りを確かめましょう。'}</p>${warning()}<p><button id="paritylantern-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="paritylantern-success"><h2 id="paritylantern-success">依頼達成<span class="success-detail">${title}</span></h2><p>${p.correction?'検査結果を比べ、再送が必要な場面を選べました。':kind==='make'?'４灯の点灯数が偶数になりました。':kind==='single'?'１灯の変化で奇数になり、変化を検出しました。':'２灯の変化は偶数のままで、検査を通ります。'}</p>${p.correction?questLearning('確認の組を重ねたハミング符号で、１灯の変化の位置を見つけて直せます。２灯の変化があり得る場合は、この符号だけで元に戻ったと判断せず、再送など別の確認方法を使います。'):''}${dialogue('alto','灯りを確かめてくれてありがとう！')}<button id="paritylantern-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const status=app.querySelector('#paritylantern-status');
+ app.querySelector('#parity-correction-actions')?.before(status);
+ const focusHeading=()=>(app.querySelector('#paritylantern-heading')??app.querySelector('#paritylantern-status')).focus();
+ const first=()=>app.querySelector('[data-paritylantern-action]:not(:disabled):not([data-paritylantern-action="reset"])')??app.querySelector('#paritylantern-status');const act=action=>{const v=replayParityLantern(kind,[...history,action]);if(!v){const hints={checks:'各組に含まれる灯りの番号を見て、点灯数が奇数になる組を選びましょう。',single:'奇数だった検査の番号を足し、その合計に当たる灯りを選びましょう。',confirm:'検査がすべて偶数でも、送信した並びと異なっています。'};
+  status.textContent=p.correction?hints[p.correction]:kind==='make'?'４灯の点灯数が偶数になるよう、確認灯を調整しましょう。':p.checked?'点灯数が奇数なら検出、偶数なら検査では検出できません。':`指定された数の灯りを変えてから確かめましょう。`;status.focus({preventScroll:true});return;}state[key]=[...history,action];if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();parityLanternLab(kind);if(v.done){if(v.correction)focusHeading();app.querySelector('#success-dialog').showModal();}else if(v.correction&&v.correction!==p.correction)focusHeading();else{const target=app.querySelector(`[data-paritylantern-action="${action}"]:not(:disabled)`);(target??first()).focus({preventScroll:true});}};
+ app.querySelectorAll('[data-paritylantern-action]').forEach(b=>b.onclick=()=>act(b.dataset.paritylanternAction));app.querySelector('#paritylantern-restart')?.addEventListener('click',()=>{state[key]=[];persist();parityLanternLab(kind);first().focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#paritylantern-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#paritylantern-back').onclick=()=>show('sky');
 }
 function etagMapLab(kind){
  const key={unchanged:'etagMapUnchangedHistory',changed:'etagMapChangedHistory',compare:'etagMapCompareHistory'}[kind],id=`tower-etagmap-${kind}`,title={unchanged:'変わらない地図を確かめる',changed:'更新された地図を受け取る',compare:'二つの受取り方を比べる'}[kind],history=state[key]??[],p=replayEtagMap(kind,history),summary=p.results.map(r=>`${r.mode==='full'?'毎回取得':'条件付き取得'}：返事 ${r.reports.map(x=>x.status).join(' → ')}、地図本体 ${r.units} 単位`).join('。');let body='';
