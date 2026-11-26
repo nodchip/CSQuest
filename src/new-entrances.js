@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {tapeCarryCards,tapeExtendCards,tapeMarkCards,tapeRestoreCards} from './archive-copy-tape.js';
 import {boundedCheckCards,boundedCompareCards,boundedRewriteCards,boundedSearchCards} from './archive-bounded-scroll.js';
 import {mirrorCompareCards,mirrorPairCards,mirrorSplitCards,mirrorStartCards} from './archive-mirror-rules.js';
 import {bridgeCompareCards,bridgeEntryCards,bridgeLoopCards,bridgeShortcutCards} from './archive-state-elimination.js';
@@ -446,6 +447,16 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-copy-tape':{region:'archive',title:'帯の右側に印を写す',goal:'読んだ印を状態に覚え、空いたマスへ同じ並びを写す',person:'aoi',
+  endingAlt:'旅人が複写機を動かし、アオイが同じ花印の並びを二つ写した帯を広げる',
+  intro:'帯の左側には a と b の印、右の端には区切り # があります。# の先には空きマスが続きます。左側の印を一つずつ読み、右側に同じ順で写しましょう。',
+  lesson:'チューリング機械は、現在の状態と読んだ記号で次の動きを決めます。マスを書き換え、左右に移動し、状態を変えます。複写では、帯の印で処理済みの位置を覚え、運ぶ状態で a と b を区別し、最初の入力に使っていなかったマスにも書きます。',
+  scenarios:[
+   {...scenario('左から次の印を探します。小文字は未処理、X と Y は複写済みの目印です。a と b を順に一度ずつ写せるよう、動き方を３つ選びましょう。',tapeMarkCards,[0,1,2],'元の印を目印に書き換えると、左から探し直したときに同じ印を繰り返し写さずに済みます。'),operationTrial:'tape-copy-mark'},
+   {...scenario('a を運ぶ状態と、b を運ぶ状態を使い分けます。# の先の空きへ書き、左へ戻って次を探すまでの動き方を３つ選びましょう。',tapeCarryCards,[0,1,2],'運ぶ途中で # を見ても、まだ右側の空きマスに着いていません。'),operationTrial:'tape-copy-carry'},
+   {...scenario('次の印を探しに戻ると、すべての印が X か Y になり、区切り # まで着きました。XY#ab を ab#ab に仕上げるため、どの動き方を選びますか。',tapeRestoreCards,[0],'X は元の a、Y は元の b を表しています。'),operationTrial:'tape-copy-restore'},
+   {...scenario('左の印が空の帯や、印が多い帯でも試します。帯の使い方と機械の動きについて、正しい説明を３つ選びましょう。',tapeExtendCards,[0,1,2],'印を運ぶときの # と、次を探すときの # は、同じ記号でも違う働きをします。'),operationTrial:'tape-copy-extend'},
   ]},
  'archive-bounded-scroll':{region:'archive',title:'三色の帯を決められた広さで照合する',goal:'入力と同じ長さの帯で三色を調べ、書き換えの文法と比べる',person:'aoi',
   endingAlt:'アオイが三色の印を二枚ずつ並べた帯を旅人に渡す',

@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runTapeCarry,runTapeExtend,runTapeMark,runTapeRestore} from './archive-copy-tape.js';
 import {runBoundedCompare,runBoundedMark,runBoundedRewrite,runBoundedSearch} from './archive-bounded-scroll.js';
 import {runMirrorCompare,runMirrorPairs,runMirrorSplit,runMirrorStart} from './archive-mirror-rules.js';
 import {runBridgeCompare,runBridgeEntry,runBridgeLoop,runBridgeShortcut} from './archive-state-elimination.js';
@@ -4847,6 +4848,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'tape-copy-mark':{button:'archive-copy-tape-trial',label:'複写する印を探して試す',success:'複写した印に目印を付けました',run:runTapeMark},
+ 'tape-copy-carry':{button:'archive-copy-tape-trial',label:'印を運んで試す',success:'区切りの先に印を写せました',run:runTapeCarry},
+ 'tape-copy-restore':{button:'archive-copy-tape-trial',label:'元の印を戻して試す',success:'複写を残して元の印を戻しました',run:runTapeRestore},
+ 'tape-copy-extend':{button:'archive-copy-tape-trial',label:'帯の長さと手数を比べる',success:'入力の外に書くときの動きを確かめました',run:runTapeExtend},
  'bounded-mark-three':{button:'archive-bounded-scroll-trial',label:'入力の帯で試す',success:'帯の中で三色を照合しました',run:runBoundedMark},
  'bounded-derive-three':{button:'archive-bounded-scroll-trial',label:'選んだ順で書き換える',success:'書き換えの札で aabbcc を作れました',run:runBoundedRewrite},
  'bounded-compare-three':{button:'archive-bounded-scroll-trial',label:'門と文法を比べる',success:'空の列の扱いを見分けました',run:runBoundedCompare},

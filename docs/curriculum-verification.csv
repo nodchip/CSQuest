@@ -210,3 +210,4 @@ AL-Models:topic:cs-core:2.b,archive-nested-work,docs/archive-nested-work-audit.m
 AL-Models:outcome:ka-core:15,archive-regex-work;archive-gate-states;archive-state-elimination;archive-nested-work;archive-mirror-rules,docs/archive-mirror-rules-audit.md,tests/archive-mirror-rules.test.js,docs/archive-mirror-rules-audit.md
 AL-Models:topic:cs-core:1.c,archive-bounded-scroll,docs/archive-bounded-scroll-audit.md,tests/archive-bounded-scroll.test.js,docs/archive-bounded-scroll-audit.md
 AL-Models:topic:cs-core:2.c,archive-bounded-scroll,docs/archive-bounded-scroll-audit.md,tests/archive-bounded-scroll.test.js,docs/archive-bounded-scroll-audit.md
+AL-Models:topic:cs-core:1.d,archive-copy-tape,docs/archive-copy-tape-audit.md,tests/archive-copy-tape.test.js,docs/archive-copy-tape-audit.md
