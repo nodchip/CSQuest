@@ -20,7 +20,7 @@ const groups={
   {id:'window',title:'三通の知らせを順に届ける',quests:['tower-window-clean','tower-window-gap','tower-window-retry']},
  ],
  mist:[
-  {id:'local',title:'送り主と記録を確かめる',local:true,quests:['gate-verify','gate-access','gate-integrity']},
+  {id:'local',title:'送り主と記録を確かめる',local:true,quests:['gate-verify','gate-access','gate-integrity','gate-ledger-policy']},
   {id:'automata',title:'関所の合図機を作る',quests:['gate-automata-even','gate-automata-last','gate-automata-both']},
   {id:'security',title:'帳面を守る仕掛けを確かめる',quests:['gate-access-lab','gate-paths-lab']},
   {id:'nfagate',title:'分かれる門の行き先を調べる',quests:['gate-nfagate-one','gate-nfagate-accept','gate-nfagate-reject']},

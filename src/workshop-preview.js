@@ -65,6 +65,7 @@ import {runValleyOrderIO,runValleyOrderRules} from './valley-order-entrance.js';
 import {runValleyRecoveryTrial} from './valley-recovery-trial.js';
 import {runDispenserTrial} from './workshop-dispenser-trial.js';
 import {runWorkshopBuildTrial,runWorkshopDebuggerTrial} from './workshop-build-trial.js';
+import {runGateLedgerPolicy} from './gate-ledger-policy.js';
 import {runGuideNoticeTrial,runGuideCorrectionTrial} from './guide-release-trial.js';
 import {runWorkshopContractTrial} from './workshop-contract-trial.js';
 import {runArchiveStyleTrial} from './archive-style-trial.js';
@@ -1859,10 +1860,10 @@ function towerGateRegion(place){
   app.querySelector('#milestone')?.addEventListener('click',()=>{state.towerGateSeen=true;show('tower-gate-ending');});
   app.querySelector('#travel').onclick=()=>show('travel');
   if(state.towerGateSeen){const milestone=app.querySelector('#milestone');if(milestone){const message=milestone.parentElement.previousElementSibling;if(message)message.textContent='塔と関所の手がかりを谷に伝えました。';milestone.hidden=true;}}
-  if(tower&&state.storyClimaxComplete&&festivalReady(state.completed)){
+  if(!tower||state.storyClimaxComplete&&festivalReady(state.completed)){
     const section=document.createElement('section');
     section.className='panel';
-    section.innerHTML=`<h2>送り方を決める依頼</h2><div class="actions">${newButtons('sky')}</div>`;
+    section.innerHTML=`<h2>${tower?'送り方を決める依頼':'帳面を守る依頼'}</h2><div class="actions">${newButtons(place)}</div>`;
     app.querySelector('h2').before(section);
     bindNewButtons();
   }
@@ -4809,7 +4810,7 @@ function fourResult(){
 }
 function fourFestival(){app.innerHTML=`<section class="scene"><img src="./data/art/festival-city.png" alt="灯りの飾られた広場"><h1>四つの土地の小さな祭り</h1>${dialogue('nagi','庭から花と灯りを届けたよ。')}${dialogue('sena','空の知らせも集まったわ。')}${dialogue('dario','贈り物も、みんなの願いを聞きながら仕立てたんだ。')}${dialogue('marta','道しるべがあるから、旅人も迷わず来られたわね。')}${dialogue('nono','いろんな場所のみんなと一緒に、お祝いできてうれしいね！')}<p>灯りの下で笑い声が広がります。新しい知らせを胸に、冒険はこれからも続きます。</p>${warning()}<button id="four-back" class="primary">旅に戻る</button></section>`;app.querySelector('#four-back').onclick=()=>show(state.fourFestivalFrom??'garden');}
 
-const newRegionNames={sky:'空の中継塔',workshop:'精霊の工房',archive:'森の文庫',windmill:'風車の里',valley:'谷の記録所',station:'風待ちの駅',river:'水辺の村',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所'};
+const newRegionNames={sky:'空の中継塔',mist:'霧の関所',workshop:'精霊の工房',archive:'森の文庫',windmill:'風車の里',valley:'谷の記録所',station:'風待ちの駅',river:'水辺の村',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所'};
 const newRegionTargets={workshop:'choices',archive:'mid-archive',windmill:'mid-windmill'};
 function newButtons(region){return newEntranceIds.filter(id=>newEntrances[id].region===region).map(id=>`<button data-new-quest="${id}">${newEntrances[id].title}${state.completed.includes(id)?'（達成済み）':''}</button>`).join('');}
 function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(button=>button.onclick=()=>{
@@ -4830,6 +4831,7 @@ const operationTrials={
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
  algorithm:{button:'archive-algorithm-trial',label:'比較を試す',success:'二つの方法を比べました',run:runArchiveAlgorithmTrial},
  contract:{button:'workshop-contract-trial',label:'説明と道具を比べる',success:'説明と道具の動きが一致しました',run:runWorkshopContractTrial},
+ 'gate-policy':{button:'gate-policy-trial',label:'６つの操作で試す',success:'許可・拒否と記録を確かめました',run:runGateLedgerPolicy},
  'order-io':{button:'valley-order-trial',label:'注文を入れて試す',success:'注文と処理結果を受け渡せました',run:runValleyOrderIO},
  'order-rules':{button:'valley-order-trial',label:'３つの注文列で試す',success:'３つの注文列を正しく処理できました',run:runValleyOrderRules},
  'counter-build':{button:'workshop-build-trial',label:'この順で試す',success:'ビルドと実行の結果を比べました',run:choices=>runWorkshopBuildTrial('build',choices)},

@@ -2791,7 +2791,7 @@ SDF-Fundamentals:トピック:CS Core:8,SDF,SDF-Fundamentals,トピック,CS Cor
 SDF-Fundamentals:トピック:CS Core:9,SDF,SDF-Fundamentals,トピック,CS Core,9,実行時エラーの対処,検証済み,谷で読取成功・失敗の両方を試し、例外の報告・後片付けと失敗の種類に応じた対応を選ぶ。[検証記録](valley-recover-reading-audit.md),coverage-sdf-fundamentals.md,19,原典照合結果は監査記録参照
 SDF-Fundamentals:トピック:CS Core:10,SDF,SDF-Fundamentals,トピック,CS Core,10,エラー、テスト、デバッグの基礎,検証済み,工房で誤った結果を再現し、途中停止・状態の比較・修正後の試験を行う。谷では読み取り失敗を扱う。[検証記録](sdf-testing-debugging-audit.md),coverage-sdf-fundamentals.md,20,原典照合結果は監査記録参照
 SDF-Fundamentals:トピック:CS Core:11,SDF,SDF-Fundamentals,トピック,CS Core,11,プログラム・モジュールの文書化,検証済み,工房で道具の目的、外から使うときの約束、処理の順序を守る理由を説明する。[検証記録](workshop-order-contract-audit.md),coverage-sdf-fundamentals.md,21,原典照合結果は監査記録参照
-SDF-Fundamentals:トピック:CS Core:12,SDF,SDF-Fundamentals,トピック,CS Core,12,セキュリティを考える姿勢,部分,依頼524で画面を通らない要求とサーバー側検証を比較。一般の脅威分析・対策は未評価。,coverage-sdf-fundamentals.md,22,原典照合結果は監査記録参照
+SDF-Fundamentals:トピック:CS Core:12,SDF,SDF-Fundamentals,トピック,CS Core,12,セキュリティを考える姿勢,検証済み,関所で守る情報と影響を選び、本人確認、必要な権限、確認できないときの停止、拒否の記録を試す。[検証記録](gate-ledger-policy-audit.md),coverage-sdf-fundamentals.md,22,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:1,SDF,SDF-Fundamentals,学習成果,CS Core,1,代入・式・I/O・条件・反復を使うプログラムの開発,ゲーム内の代替評価を検証済み,谷で入力と出力、計算と代入、在庫の条件分岐、次の注文への反復を組み、試行して修正する。自由なコード記述は直接評価しない。[検証記録](valley-prepare-orders-audit.md),coverage-sdf-fundamentals.md,28,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:2,SDF,SDF-Fundamentals,学習成果,CS Core,2,引数を伴う関数を使うプログラムの開発,ゲーム内の代替評価を検証済み,「給油の計算を関数にまとめる」で２引数の関数を組み立て、試行結果を比較し、誤った値の原因を考える。実言語の開発は直接評価しない。[検証記録](workshop-functions-audit.md),coverage-sdf-fundamentals.md,29,原典照合結果は監査記録参照
 SDF-Fundamentals:学習成果:CS Core:3,SDF,SDF-Fundamentals,学習成果,CS Core,3,複数の構造化データを使うプログラムの開発,ゲーム内の代替評価を検証済み,待ち行列、辞書、集合を割り当て、受付処理を実行して構造の選択結果を見直す。実言語による開発は直接評価しない。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-fundamentals.md,30,原典照合結果は監査記録参照
@@ -2877,8 +2877,8 @@ SE-Design:トピック:KA Core:8b,SE,SE-Design,トピック,KA Core,8b,保存シ
 SE-Design:トピック:KA Core:9a,SE,SE-Design,トピック,KA Core,9a,設計が満たす要件の追跡,部分,223で規則と固定の期待結果を比較。一般の追跡は未評価。,coverage-se-design.md,32,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:10,SE,SE-Design,トピック,Non-core,10,クラス図・ER 図・シーケンス図,部分,226で送り手・受け手と順序を配置。一般の図法は未評価。,coverage-se-design.md,33,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:11,SE,SE-Design,トピック,Non-core,11,設計品質の測定・分析,未照合,関連依頼との対応は未確認。,coverage-se-design.md,34,原典照合結果は監査記録参照
-SE-Design:トピック:Non-core:12a,SE,SE-Design,トピック,Non-core,12a,最小権限,部分,11で役割別の許可を選択。一般の設計は未評価。,coverage-se-design.md,35,原典照合結果は監査記録参照
-SE-Design:トピック:Non-core:12b,SE,SE-Design,トピック,Non-core,12b,安全側の初期値,部分,1118で明示の許可を基準にする場合と拒否を基準にする場合を比較。一般の設計や障害時の振る舞いは未評価。,coverage-se-design.md,36,原典照合結果は監査記録参照
+SE-Design:トピック:Non-core:12a,SE,SE-Design,トピック,Non-core,12a,最小権限,検証済み,関所で伝令と記録係の作業に必要な権限を選び、過剰な権限を与えたときと比較する。[検証記録](gate-ledger-policy-audit.md),coverage-se-design.md,35,原典照合結果は監査記録参照
+SE-Design:トピック:Non-core:12b,SE,SE-Design,トピック,Non-core,12b,安全側の初期値,検証済み,規則にない役割・操作、本人確認の失敗では許可しない設計を試す。正当な利用への影響と復旧後の再確認も扱う。[検証記録](gate-ledger-policy-audit.md),coverage-se-design.md,36,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心理的受容性,部分,916で復旧方法と本人・第三者の結果を比較。実利用者の操作や受容性は未評価。,coverage-se-design.md,37,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:13,SE,SE-Design,トピック,Non-core,13,効率・信頼性・使いやすさ等のトレードオフ,部分,680で重複・変更時の不一致と振る舞いを比較。一般の効率・安全性評価は未評価。,coverage-se-design.md,38,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,部分,1010で各模型を操作して３方式に対応づける。一般の設計図・自由な説明は未評価。,coverage-se-design.md,44,原典照合結果は監査記録参照
@@ -3204,10 +3204,10 @@ SEC-Forensics:学習成果:KA Core:10,SEC,SEC-Forensics,学習成果,KA Core,10,
 SEC-Forensics:学習成果:KA Core:11,SEC,SEC-Forensics,学習成果,KA Core,11,ツールによる侵害調査,未照合,対応教材を要照合。,coverage-sec-forensics.md,31,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:12,SEC,SEC-Forensics,学習成果,KA Core,12,調査妨害の特定と軽減,未照合,対応教材を要照合。,coverage-sec-forensics.md,32,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:1,SEC,SEC-Foundations,トピック,CS Core,1,機密性・完全性・可用性、リスク、システム・攻撃者・利用者の視点,部分,493で３性質、328で資産・攻撃経路・架空の影響点と対策を比較。リスクや各視点の体系的検討は未評価。,coverage-sec-foundations.md,9,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:2,SEC,SEC-Foundations,トピック,CS Core,2,認証・認可とアクセス制御,部分,11・490で本人確認結果と権限、329で設定修正前後を比較。実際の本人確認や権限設定は未評価。,coverage-sec-foundations.md,10,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:2,SEC,SEC-Foundations,トピック,CS Core,2,認証・認可とアクセス制御,検証済み,本人確認の成否と、役割ごとの閲覧・更新の許可を区別する。役割が変わった場合も判断する。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,10,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,3,脆弱性・脅威・攻撃面・攻撃経路,部分,328で受付・通信・保管の３経路と、鍵や設定の前提が崩れる場合を操作し、329で公開設定と鍵の漏出を扱う。一般の脆弱性分析や多様な攻撃面は未評価。,coverage-sec-foundations.md,11,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,部分,492で単一・複数・共有送信元と回数制限の固定例。実通信と一般の防御は未評価。,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,部分,11で役割と場所の許可、328で３経路の対策を比較。公開設計・ゼロトラスト等の原則全体と実装は未評価。,coverage-sec-foundations.md,13,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,部分,関所で最小権限と安全な既定値の設計を試す。公開設計・多層防御・ゼロトラストの体系的な適用は未評価。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,13,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,部分,328で対策枠と架空の影響点、916で復旧の可用性と第三者の受付を比較。実際の性能・プライバシー・費用を含む評価は未対応。,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:7,SEC,SEC-Foundations,トピック,CS Core,7,AI が防御・攻撃に与える影響,部分,495で学習札の細工と入力変更、496で多数決の固定例を操作。実際の攻防や AI を使った攻撃能力の一般評価は未対応。,coverage-sec-foundations.md,15,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:8,SEC,SEC-Foundations,トピック,KA Core,8,裁量・強制・役割・属性に基づくアクセス制御,部分,490で２方式による読取り方針の表現を比較。全モデルと実装は未評価。,coverage-sec-foundations.md,16,原典照合結果は監査記録参照
@@ -3220,7 +3220,7 @@ SEC-Foundations:トピック:KA Core:14,SEC,SEC-Foundations,トピック,KA Core
 SEC-Foundations:トピック:KA Core:15,SEC,SEC-Foundations,トピック,KA Core,15,AI 構築・運用上のリスク,部分,495で不正な学習札と運用時の入力変更を比較。偏り・知財など一般のリスクは未評価。,coverage-sec-foundations.md,23,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:16,SEC,SEC-Foundations,トピック,KA Core,16,ハードウェアと安全性,部分,494で投機実行後の痕跡を固定模型で扱う。暗号処理の加速や一般の安全なハードウェアは未評価。,coverage-sec-foundations.md,24,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:CS Core:1,SEC,SEC-Foundations,学習成果,CS Core,1,攻撃可能性を評価,部分,328・329で固定された攻撃経路と修正前後を試す。一般の脅威分析や実システムは未評価。,coverage-sec-foundations.md,30,原典照合結果は監査記録参照
-SEC-Foundations:学習成果:CS Core:2,SEC,SEC-Foundations,学習成果,CS Core,2,特定した脅威への保護を設計・開発,部分,328で提示された対策を選び、329で設定変更を操作。独自設計や実装は未評価。,coverage-sec-foundations.md,31,原典照合結果は監査記録参照
+SEC-Foundations:学習成果:CS Core:2,SEC,SEC-Foundations,学習成果,CS Core,2,特定した脅威への保護を設計・開発,ゲーム内の代替評価を検証済み,送り先の漏えい、時刻の誤変更を防ぐ権限規則を組み、６条件で試す。実システムの設計・実装は直接評価しない。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,31,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:3,SEC,SEC-Foundations,学習成果,KA Core,3,プライバシー被害の回避を説明,部分,194〜196で収集・閲覧・集計推論の固定例を扱う。自由な説明や被害全般は未評価。,coverage-sec-foundations.md,32,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:4,SEC,SEC-Foundations,学習成果,KA Core,4,安全性とプライバシー原則を組み込んだシステムを開発,部分,194〜196・328で提示済みの選択肢を操作。実システムの設計・開発は評価しない。,coverage-sec-foundations.md,33,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:5,SEC,SEC-Foundations,学習成果,KA Core,5,アクセス制御モデルの機能と性能を比較,部分,490で２方式の読取り方針を比較。実測性能や全モデルは未評価。,coverage-sec-foundations.md,34,原典照合結果は監査記録参照

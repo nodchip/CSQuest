@@ -177,3 +177,8 @@ SDF-Practices:topic:cs-core:2,workshop-build-counter,docs/workshop-build-counter
 SDF-Practices:outcome:cs-core:3,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
 SE-Construction:topic:ka-core:5,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
 SDF-Fundamentals:outcome:cs-core:1,valley-prepare-orders,docs/valley-prepare-orders-audit.md,tests/valley-order-entrance.test.js,docs/valley-prepare-orders-audit.md
+SDF-Fundamentals:topic:cs-core:12,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
+SEC-Foundations:topic:cs-core:2,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
+SEC-Foundations:outcome:cs-core:2,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
+SE-Design:topic:non-core:12.a,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
+SE-Design:topic:non-core:12.b,gate-ledger-policy,docs/gate-ledger-policy-audit.md,tests/gate-ledger-policy.test.js,docs/gate-ledger-policy-audit.md
