@@ -13,6 +13,7 @@ import {archiveAlgorithmChoices} from './archive-algorithm-trial.js';
 import {binaryPolicyCards,linearPolicyCards,searchCostCards} from './archive-search-policy.js';
 import {insertionWorkCards,selectionWorkCards,sortingCostCards} from './archive-sort-work.js';
 import {mergeGrowthCards,mergeScheduleCards,mergeTieCards,runDetectionCards} from './archive-run-sorting.js';
+import {heapBuildCards,heapCostCards,heapExtractCards,heapOrderCards} from './archive-heap-work.js';
 import {valleyRecoveryChoices} from './valley-recovery-trial.js';
 import {workshopContractCards} from './workshop-contract-trial.js';
 import {boundaryTestCards,stateTestCards} from './workshop-gate-tests.js';
@@ -391,6 +392,20 @@ export const newEntrances={
     'Ａ、Ｂ、Ｄ、Ｃ。奥の枝を優先する','Ａ、Ｂ、Ｃ、Ｄ、Ａ。戻ったＡをもう一度数える','Ａ、Ｂ、Ｃ、Ｄ。近い順に調べ、登録済みの場所には戻らない'],[2],'今回の幅優先ではＢ、Ｃの順に待ち行列へ入れます。訪問候補に入れた印を記録し、輪の中で同じ場所を何度も調べないようにします。'),
    scenario('同じ番号順の棚で二分探索をします。再帰版は呼び出すたび控えを残し、反復版は範囲と中央を書き換えます。何が違う？',[
     '比較する番号が同じでも、反復版は追加の控えを一定に保てる','反復版は二分探索なので全冊の写しが必要','控えの枚数が同じなら比較回数も必ず同じ'],[0],'反復版は小さくなった範囲を同じ変数に書き込めます。比較回数と、同時に覚えておく追加の量は別の指標です。'),
+  ]},
+ 'archive-heap-work':{region:'archive',title:'宝石の最大値を末尾から確定する',goal:'最大ヒープを作り、同じ配列の中で宝石を小さい順に整列する',person:'aoi',
+  endingAlt:'アオイと見習いが、最大の赤い宝石を奥に置いた箱を閉める',
+  intro:'宝石を別の箱へ移さず、同じ箱の中で整列しましょう。箱の位置を０から数えると、位置 i の子は 2i+1 と 2i+2 です。箱の外に出る位置に子はありません。',
+  lesson:'最大ヒープは親が子以上なので、根が最大です。ヒープ整列は葉に近い親から山を作り、最大値を配列の右端から順に確定します。構築は線形、全体の最悪時間は Θ(n log n) です。同値の札の順序は変わることがあります。',
+  scenarios:[
+   {...scenario('宝石は左から 1・2・3・4・5・6・7。最大ヒープを作るには、どの順に親を整えますか？ 親が子より小さければ、大きいほうの子と交換し、同じ札をさらに下で調べます。',
+    heapBuildCards,[0],'子を根とする部分が先に整っていれば、親の札だけを下へ動かして全体を整えられます。'),operationTrial:'build-heap-work'},
+   {...sequence('根にある最大の宝石を右端から順に確定します。１回分の手順を順番に３つ選びましょう。',
+    heapExtractCards,[0,1,2],'最大を未確定部分の末尾へ置き、そこをもう触らないようにしてから、新しい根を整えます。'),operationTrial:'extract-heap-work'},
+   {...scenario('到着順に 2A・2B・1 の札が並んでいます。親と子が同じ値なら交換しません。左右の子が同じ値で親より大きい場合は、左と交換します。完成した順を予想し、確かめましょう。',
+    heapOrderCards,[1],'同値どうしを直接交換しなくても、根と末尾の交換で順番が変わることがあります。'),operationTrial:'ties-heap-work'},
+   {...scenario('小さい値から順に入った宝石で、枚数を変えて比較します。構築と取り出し、それに使う置き場について正しい説明を３つ選びましょう。',
+    heapCostCards,[0,1,2],'葉に近い親は数が多くても少ししか降りられません。取り出しの後は、毎回いちばん上の根から整えます。'),operationTrial:'measure-heap-work'},
   ]},
  'archive-run-sorting':{region:'archive',title:'整っている巻物の列を生かす',goal:'巻物の順番を守って列を合わせ、併合と分割にかかる手間を比べる',person:'aoi',
   endingAlt:'アオイと見習いが、二つの木箱から集めた巻物を長い木箱に順に収める',

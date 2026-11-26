@@ -78,6 +78,7 @@ import {runArchiveAlgorithmTrial} from './archive-algorithm-trial.js';
 import {runBinaryShelfPolicy,runLinearShelfPolicy,runShelfComparisonPolicy} from './archive-search-policy.js';
 import {runInsertionWork,runSelectionWork,runSortingCosts} from './archive-sort-work.js';
 import {runArchiveDetection,runArchiveMergeGrowth,runArchiveMergeSchedule,runArchiveMergeTie} from './archive-run-sorting.js';
+import {runHeapBuild,runHeapCosts,runHeapExtract,runHeapOrder} from './archive-heap-work.js';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
@@ -4833,6 +4834,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'build-heap-work':{button:'archive-heap-work-trial',label:'山を組み立てる',success:'最大ヒープを作れました',run:runHeapBuild},
+ 'extract-heap-work':{button:'archive-heap-work-trial',label:'この順で取り出す',success:'同じ箱で位置を確定できました',run:runHeapExtract},
+ 'ties-heap-work':{button:'archive-heap-work-trial',label:'同じ値の札で試す',success:'同じ値の順序を確かめました',run:runHeapOrder},
+ 'measure-heap-work':{button:'archive-heap-work-trial',label:'枚数を変えて試す',success:'構築と整え直しの手間を比べました',run:runHeapCosts},
  'detect-natural-runs':{button:'archive-run-sorting-trial',label:'並びを探して試す',success:'到着順を保つ並びを作れました',run:runArchiveDetection},
  'merge-run-ties':{button:'archive-run-sorting-trial',label:'二つの列を合わせる',success:'同じ番号の到着順を保てました',run:runArchiveMergeTie},
  'measure-merge-order':{button:'archive-run-sorting-trial',label:'この順に併合する',success:'書き戻す枚数を減らせました',run:runArchiveMergeSchedule},
