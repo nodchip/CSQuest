@@ -72,6 +72,7 @@ export const legacyQuestTitles={
   "garden-lightdot-positive": "同じ側の光を探す",
   "garden-lightdot-zero": "直角の光を探す",
   "garden-lightdot-negative": "反対向きの光を探す",
+  "garden-lightdot-angle": "光の角度を計算する",
   "garden-constraint-chain": "並んだ花壇の候補を絞る",
   "garden-constraint-triangle": "二色の三角形を試す",
   "garden-constraint-three": "三色で花壇を飾る",

@@ -2234,7 +2234,7 @@ MSF-Linear:トピック:KA Core:7,MSF,MSF-Linear,トピック,KA Core,7,固有�
 MSF-Linear:トピック:KA Core:8,MSF,MSF-Linear,トピック,KA Core,8,PCA・SVD・PageRank・グラフィックス,部分,300・301・302で固定例を操作。一般の計算や各応用は未評価。,coverage-msf-linear.md,16,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1a,MSF,MSF-Linear,学習成果,CS Core,1a,ベクトルの代数・幾何表現と加算・スカラー倍・内積,部分,50で２次元の内積、1069で２本の矢印の和・スカラー倍・内積と図を比較。一般次元や自由な計算は未評価。,coverage-msf-linear.md,22,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1b,MSF,MSF-Linear,学習成果,CS Core,1b,ベクトルの性質を列挙,部分,50で内積の符号、1069で加算とスカラー倍の分配を操作。一般の性質の列挙と証明は未評価。,coverage-msf-linear.md,23,原典照合結果は監査記録参照
-MSF-Linear:学習成果:CS Core:1c,MSF,MSF-Linear,学習成果,CS Core,1c,ベクトル間の角度を計算,部分,1069で２次元の整数成分の矢印、内積、長さ、角度を比較し、零ベクトルの角度は定義しない。任意次元や自由な計算は未評価。,coverage-msf-linear.md,24,原典照合結果は監査記録参照
+MSF-Linear:学習成果:CS Core:1c,MSF,MSF-Linear,学習成果,CS Core,1c,ベクトル間の角度を計算,部分,1069で２次元、庭園の「光の角度を計算する」で３・４次元の内積・長さ・角度を求める。零ベクトルとの角度は定まらないと確認する。未知の入力での自力計算や証明は未評価。,coverage-msf-linear.md,24,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2a,MSF,MSF-Linear,学習成果,KA Core,2a,行列の加算・スカラー倍・積・転置,部分,86で行列とベクトルの積、長方形行列の４組の積を比較。一般の行列演算は未評価。,coverage-msf-linear.md,25,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2b,MSF,MSF-Linear,学習成果,KA Core,2b,行列と同次連立方程式の関係,部分,1068で２つの２×３行列と３成分の入力の積を操作し、両出力が０となる組を比較。任意の同次系や独力の計算は未評価。,coverage-msf-linear.md,26,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2c,MSF,MSF-Linear,学習成果,KA Core,2c,２行列の積の可否,部分,86で４組の内側の次元、積の大きさと左上の値を比較。任意の行列や一般の証明は未評価。,coverage-msf-linear.md,27,原典照合結果は監査記録参照

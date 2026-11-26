@@ -26,7 +26,7 @@ test('庭園の発展依頼は基礎二件と祭りの両方が必要',()=>{
  assert.equal(visible(['garden-sets','garden-logic'],true).includes('garden-shelter'),true);
 });
 test('庭園と観測所の依頼は重複せず発展依頼の条件を保つ',()=>{
- for(const [r,count] of [['garden',61],['observatory',76]]){
+ for(const [r,count] of [['garden',62],['observatory',76]]){
   const groups=lateRegionQuestGroups(r,[],false),all=groups.flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   assert.ok(lateRegionQuestGroups(r,all,true).every(g=>g.complete));
@@ -42,6 +42,7 @@ test('庭園と観測所の依頼は重複せず発展依頼の条件を保つ',
   ['garden','garden-spanjourney-outside',['garden-spanjourney-basis','garden-spanjourney-repeat']],
   ['garden','garden-eigenjourney-rotate',['garden-eigenjourney-stretch','garden-eigenjourney-flatten']],
   ['garden','garden-lightdot-negative',['garden-lightdot-positive','garden-lightdot-zero']],
+  ['garden','garden-lightdot-angle',['garden-lightdot-negative']],
   ['garden','garden-constraint-three',['garden-constraint-chain','garden-constraint-triangle']],
   ['garden','garden-flowerunion-three',['garden-flowerunion-two','garden-flowerunion-overlap']],
   ['garden','garden-squareinduction-proof',['garden-squareinduction-one','garden-squareinduction-two']],
@@ -73,7 +74,8 @@ test('庭園と観測所の依頼は重複せず発展依頼の条件を保つ',
   ['observatory','observatory-probability-reports',['observatory-probability-weather','observatory-probability-draws']],
   ['observatory','observatory-statistics-spread',['observatory-statistics-frequency','observatory-statistics-center']]]){
   const visible=done=>lateRegionQuestGroups(r,done,true).flatMap(g=>g.available).includes(id);
-  assert.equal(visible([needs[0]]),false,id);assert.equal(visible(needs),true,id);
+  needs.forEach((_,missing)=>assert.equal(visible(needs.filter((_,i)=>i!==missing)),false,id));
+  assert.equal(visible(needs),true,id);
  }
 });
 test('分散の依頼は統計の異なる２件の後に開き、地図の全達成にも含まれる',()=>{
