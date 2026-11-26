@@ -173,3 +173,6 @@ SDF-SEP:outcome:cs-core:3,guide-release-duty,docs/guide-release-duty-audit.md,te
 SDF-SEP:outcome:cs-core:4,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
 SEP-IP:topic:cs-core:5,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
 SEP-Professional-Ethics:outcome:cs-core:1,guide-release-duty,docs/guide-release-duty-audit.md,tests/guide-release-trial.test.js,docs/guide-release-duty-audit.md
+SDF-Practices:topic:cs-core:2,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
+SDF-Practices:outcome:cs-core:3,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md
+SE-Construction:topic:ka-core:5,workshop-build-counter,docs/workshop-build-counter-audit.md,tests/workshop-build-trial.test.js,docs/workshop-build-counter-audit.md

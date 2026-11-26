@@ -2772,12 +2772,12 @@ SDF-Algorithms:学習成果:CS Core:2,SDF,SDF-Algorithms,学習成果,CS Core,2,
 SDF-Algorithms:学習成果:CS Core:3,SDF,SDF-Algorithms,学習成果,CS Core,3,代表的なアルゴリズムを説明,ゲーム内の代替評価を検証済み,探索の前提、整列の同値順、木とグラフの走査を選択で説明する。自由な説明と証明は直接評価しない。[検証記録](archive-algorithm-choice-audit.md),coverage-sdf-core.md,33,原典照合結果は監査記録参照
 SDF-Algorithms:学習成果:CS Core:4,SDF,SDF-Algorithms,学習成果,CS Core,4,アルゴリズムの時間・空間性能への影響を説明,ゲーム内の代替評価を検証済み,棚の規模と比較回数、再帰と反復の追加領域を比べる。実測は評価しない。[検証記録](endgame-complexity-audit.md),coverage-sdf-core.md,34,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:1,SDF,SDF-Practices,トピック,CS Core,1,テストケース設計を含む基礎的なテスト,検証済み,受付の境界と期待結果を比較し、仕様変更後の既存動作を試す。[検証記録](sdf-testing-debugging-audit.md),coverage-sdf-core.md,42,原典照合結果は監査記録参照
-SDF-Practices:トピック:CS Core:2,SDF,SDF-Practices,トピック,CS Core,2,汎用 IDE とデバッガ,部分,依頼198で反復の状態を追う固定模型。実 IDE とデバッガの利用は未評価。,coverage-sdf-core.md,43,原典照合結果は監査記録参照
+SDF-Practices:トピック:CS Core:2,SDF,SDF-Practices,トピック,CS Core,2,汎用 IDE とデバッガ,ゲーム内の代替評価を検証済み,工房で編集、ビルド、実行、ブレークポイント、ステップ、途中の値の確認を使う。実 IDE は直接評価しない。[検証記録](workshop-build-counter-audit.md),coverage-sdf-core.md,43,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:3,SDF,SDF-Practices,トピック,CS Core,3,読みやすさを高めるスタイル,検証済み,文庫で命名・コメント・字下げを整え、読みやすさと実際の動作を比べる。[検証記録](archive-style-handoff-audit.md),coverage-sdf-core.md,44,原典照合結果は監査記録参照
 SDF-Practices:トピック:CS Core:4,SDF,SDF-Practices,トピック,CS Core,4,自然言語によるモジュール機能の仕様化,検証済み,工房で、入力・結果・在庫不足の応答・状態の変化を説明する。[検証記録](workshop-order-contract-audit.md),coverage-sdf-core.md,45,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:1,SDF,SDF-Practices,学習成果,CS Core,1,モジュールのテストを作り複数の設計戦略を適用,ゲーム内の代替評価を検証済み,工房で同値分割・境界値・状態遷移を使い、期待結果を含む試験を組んで実行・修正する。自由なテスト記述は直接評価しない。[検証記録](workshop-gate-tests-audit.md),coverage-sdf-core.md,46,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:2,SDF,SDF-Practices,学習成果,CS Core,2,テストの限界を説明,ゲーム内の代替評価を検証済み,工房の「数え方を直して試す」で、元の３試験に通る別の装置に対し、未試験の並びで不一致を見つけ、結果から言えることを選ぶ。自由な説明は直接評価しない。[検証記録](endgame-debug-audit.md),coverage-sdf-core.md,47,原典照合結果は監査記録参照
-SDF-Practices:学習成果:CS Core:3,SDF,SDF-Practices,学習成果,CS Core,3,IDE 等でビルド・実行・デバッグ,部分,依頼198で固定した状態記録を読む。実開発環境の操作は直接評価しない。,coverage-sdf-core.md,48,原典照合結果は監査記録参照
+SDF-Practices:学習成果:CS Core:3,SDF,SDF-Practices,学習成果,CS Core,3,IDE 等でビルド・実行・デバッグ,ゲーム内の代替評価を検証済み,書き方の誤りを直してビルドし、誤出力を再現、途中停止で原因を確認して修正・再試験する。[検証記録](workshop-build-counter-audit.md),coverage-sdf-core.md,48,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:4,SDF,SDF-Practices,学習成果,CS Core,4,コメント・字下げ・名前等のスタイルを適用,ゲーム内の代替評価を検証済み,合計重量と単位を伝える名前、仕様や理由を伝えるコメント、処理範囲を示す字下げを選び、３例で確認する。自由なコード記述は直接評価しない。[検証記録](archive-style-handoff-audit.md),coverage-sdf-core.md,49,原典照合結果は監査記録参照
 SDF-Practices:学習成果:CS Core:5,SDF,SDF-Practices,学習成果,CS Core,5,モジュール機能をコメントとして仕様化,ゲーム内の代替評価を検証済み,説明文を札で組み立て、５つの例で道具の動きと照合して修正する。自由記述は直接評価しない。[検証記録](workshop-order-contract-audit.md),coverage-sdf-core.md,50,原典照合結果は監査記録参照
 SDF-Fundamentals:トピック:CS Core:1,SDF,SDF-Fundamentals,トピック,CS Core,1,変数、基本型、式と評価,検証済み,工房の「灯りの在庫を式で確かめる」で数値・文字列・真偽値を識別し、演算順と型の違い、式の評価と変数の更新を区別する。[検証記録](workshop-expressions-audit.md),coverage-sdf-fundamentals.md,11,原典照合結果は監査記録参照
@@ -2825,7 +2825,7 @@ SE-Construction:トピック:KA Core:3c,SE,SE-Construction,トピック,KA Core,
 SE-Construction:トピック:KA Core:4a,SE,SE-Construction,トピック,KA Core,4a,防御的なコーディング,部分,223で入力拒否と状態保持の固定例。実装は未評価。,coverage-se-construction.md,17,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:4b,SE,SE-Construction,トピック,KA Core,4b,安全なコーディング,未照合,安全な実コードの構築を要照合。,coverage-se-construction.md,18,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:4c,SE,SE-Construction,トピック,KA Core,4c,例外処理,部分,250で通知と後片付けの固定例。実言語の実装は未評価。,coverage-se-construction.md,19,原典照合結果は監査記録参照
-SE-Construction:トピック:KA Core:5,SE,SE-Construction,トピック,KA Core,5,デバッグ,部分,198で反復状態を追う固定例。実デバッガは未評価。,coverage-se-construction.md,20,原典照合結果は監査記録参照
+SE-Construction:トピック:KA Core:5,SE,SE-Construction,トピック,KA Core,5,デバッグ,検証済み,入力と期待値から不具合を再現し、停止と一手実行で最初のずれを調べ、修正を再試験する。[検証記録](workshop-build-counter-audit.md),coverage-se-construction.md,20,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:6,SE,SE-Construction,トピック,KA Core,6,ログ,部分,247で固定記録を照合。実運用・ログ管理は未評価。,coverage-se-construction.md,21,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:7,SE,SE-Construction,トピック,KA Core,7,外部ライブラリとフレームワーク,ゲーム内の代替評価を検証済み,既存の数値整形と通知の仕組みを使い、他の港が提供する新版の通知名に合わせて登録・試験する方法を選ぶ。外部パッケージの実導入は直接評価しない。[検証記録](harbor-board-tools-audit.md),coverage-se-construction.md,22,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:8a,SE,SE-Construction,トピック,Non-core,8a,テストダブル,部分,246で成功・失敗を返す代役を操作。実ライブラリは未評価。,coverage-se-construction.md,23,原典照合結果は監査記録参照
@@ -3003,7 +3003,7 @@ SE-Tools:トピック:KA Core:4b,SE,SE-Tools,トピック,KA Core,4b,継続的�
 SE-Tools:トピック:KA Core:4c,SE,SE-Tools,トピック,KA Core,4c,依存関係管理,部分,656で材料表とキャッシュの固定例。実パッケージ管理は未評価。,coverage-se-tools.md,16,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:5,SE,SE-Tools,トピック,KA Core,5,設計・意思疎通の道具,未照合,実ツールの選択と利用を要照合。,coverage-se-tools.md,17,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:6,SE,SE-Tools,トピック,KA Core,6,道具の統合,未照合,実際の統合を要照合。,coverage-se-tools.md,18,原典照合結果は監査記録参照
-SE-Tools:トピック:KA Core:7,SE,SE-Tools,トピック,KA Core,7,IDE のデバッグ・検索等,未照合,実 IDE の機能を要照合。,coverage-se-tools.md,19,原典照合結果は監査記録参照
+SE-Tools:トピック:KA Core:7,SE,SE-Tools,トピック,KA Core,7,IDE のデバッグ・検索等,部分,工房で実行・停止・一手実行を使う。検索・索引、リファクタリング、コード支援、実 IDE の操作は直接評価しない。[検証記録](workshop-build-counter-audit.md),coverage-se-tools.md,19,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:1,SE,SE-Tools,学習成果,CS Core,1,集中型と分散型の構成管理の違いを説明,部分,依頼655で切断中の編集・版の記録、共有先の先行変更と統合を比較。一般の実装や自由な説明は未対応,coverage-se-tools.md,25,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:2,SE,SE-Tools,学習成果,CS Core,2,リリース管理への版管理の利用を説明,部分,依頼655で固定した目印と先端の版・試験結果を比較。実際のリリースや自由な説明は未対応,coverage-se-tools.md,26,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:3,SE,SE-Tools,学習成果,CS Core,3,チームで構成項目を特定し版管理ツールを使う,部分,固定された記録の統合のみ。実ツールとチーム作業は未対応,coverage-se-tools.md,27,原典照合結果は監査記録参照
