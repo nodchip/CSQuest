@@ -156,7 +156,7 @@ import {sealSignatureCases,signatureCases as sealSignatureMessages,replaySealSig
 import {energyWindowModes,energyWindowResult,replayEnergyWindow} from './endgame-energy-window.js';
 import {clusterPoints as crystalClusterPoints,replayCrystalCluster} from './endgame-crystal-cluster.js';
 import {derivativePulseCases,derivativeSteps,derivativeMeasure,replayDerivativePulse} from './endgame-derivative-pulse.js';
-import {routePrefixTable,routePrefixCases,matchingPrefix,replayRoutePrefix} from './endgame-route-prefix.js';
+import {routePrefixTable,routePrefixCases,matchingPrefix,ipv4ForwardingCases,ipv4ForwardingCase,replayRoutePrefix} from './endgame-route-prefix.js';
 import {replayRewardRoute} from './endgame-reward-route.js';
 import {gradientSlope as descentSlope,gradientLoss as descentLoss,gradientModes as descentModes} from './gradient.js';
 import {replayDescentStep} from './endgame-descent-step.js';
@@ -2605,14 +2605,40 @@ function dnsExpiryLab(kind){
  const act=action=>{const v=replayDnsExpiry(kind,[...history,action]);if(!v){const status=app.querySelector('#dnsexpiry-status');status.textContent='問い合わせ時刻が控えの期限より前か、期限と同時以降か確かめましょう。';status.focus({preventScroll:true});return;}state[key]=[...history,action];if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();dnsExpiryLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else app.querySelector('#dnsexpiry-status').focus({preventScroll:true});};
  app.querySelectorAll('[data-dnsexpiry-action]').forEach(b=>b.onclick=()=>act(b.dataset.dnsexpiryAction));app.querySelector('#dnsexpiry-restart')?.addEventListener('click',()=>{state[key]=[];persist();dnsExpiryLab(kind);});app.querySelector('#dnsexpiry-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#dnsexpiry-back').onclick=()=>show('sky');
 }
+function routePrefixLesson(exercise){
+ const matchNames=exercise.rows.filter(row=>exercise.matches.includes(row.id)).map(row=>row.label).join('、');
+ if(exercise.decision==='no-route')return '一致する行がなく、既定経路もありません。パケットを捨てます。';
+ if(exercise.decision==='expired')return `${matchNames} に一致します。転送時に TTL を１減らすと０になるため、パケットを捨てます。`;
+ const route=exercise.rows.find(row=>row.id===exercise.decision);
+ return `一致する行は ${matchNames}。最も長い ${route.label} を使って${route.next}へ送り、TTL を ${exercise.ttl-1} にします。`;
+}
 function routePrefixLab(kind){
  const key={specific:'routeprefixSpecificHistory',fallback:'routeprefixFallbackHistory',compare:'routeprefixCompareHistory'}[kind],id=`tower-routeprefix-${kind}`,title={specific:'重なる道しるべを調べる',fallback:'既定の道を選ぶ',compare:'四つの宛先を送り分ける'}[kind],history=state[key]??[],p=replayRoutePrefix(kind,history),cases=routePrefixCases[kind],address=cases[p.scene],name=r=>r.prefix||'既定',summary=p.results.map(r=>`${r.address} → ${r.to}出口`).join('、');
- let body='';if(p.done)body=`<p>送り先：${summary}。</p><p>一致する印の中で最も長い印を使いました。</p><button id="route-prefix-restart">もう一度試す</button>`;
+ const ipv4=kind==='compare'&&p.scene===cases.length;
+ const exercise=ipv4?ipv4ForwardingCase(p.ipv4Results.length):null;
+ const lesson='ルーターはパケットの宛先 IP と転送表を照らし合わせます。一致する最長の接頭辞に従って次の区間を選び、TTL を減らします。経路がなく、次の区間を選べない場合や、TTL が０になる場合は捨てます。';
+ let body='';
+ if(exercise){
+  body=`<h3 id="route-prefix-heading" tabindex="-1">IPv4 ${p.ipv4Results.length+1} / ${ipv4ForwardingCases.length}　${exercise.title}</h3>
+   <p>宛先 ${exercise.address}。最後の８ビットは ${exercise.lastBits}。TTL は ${exercise.ttl} です。</p>
+   <p>/ の後の数字は、左端から一致するビットの数です。/0 は既定経路で、どの宛先にも一致します。この模型では転送するときに TTL を１減らし、０になる場合は捨てます。</p>
+   <p>今の転送表</p><ul>${exercise.rows.map(row=>`<li>${row.label} → ${row.next}</li>`).join('')}</ul>
+   <p>このパケットをどう扱いますか？</p>
+   <div id="route-prefix-choices" class="actions">
+   ${exercise.rows.map(row=>`<button data-route-prefix-action="ipv4:${row.id}">${row.label} で${row.next}へ送る</button>`).join('')}
+   <button data-route-prefix-action="ipv4:no-route">経路がないので捨てる</button>
+   <button data-route-prefix-action="ipv4:expired">TTL が０になるので捨てる</button></div>`;
+ }else if(ipv4){
+  body=`<h3 id="route-prefix-heading" tabindex="-1">IPv4 の転送結果</h3><ol>${ipv4ForwardingCases.map((item,index)=>`<li>${item.title}。${routePrefixLesson(ipv4ForwardingCase(index))}</li>`).join('')}</ol><button id="route-prefix-restart">もう一度試す</button>`;
+ }else if(p.done)body=`<p>送り先：${summary}。</p><p>一致する印の中で最も長い印を使いました。</p><button id="route-prefix-restart">もう一度試す</button>`;
  else if(p.phase==='match')body=`<p>宛先：${address}。先頭に一致する印をすべて選びましょう。既定はどの宛先にも一致します。</p><p>選んだ印：${routePrefixTable.filter(r=>p.selected.includes(r.id)).map(name).join('、')||'なし'}。</p><div class="actions">${routePrefixTable.map(r=>`<button data-route-prefix-action="toggle:${r.id}" aria-pressed="${p.selected.includes(r.id)}">${name(r)}</button>`).join('')}</div><button data-route-prefix-action="check">一致を確かめる</button>`;
  else body=`<p>宛先：${address}。一致する印：${matchingPrefix(address).map(k=>name(routePrefixTable.find(r=>r.id===k))).join('、')}。</p><p>最も長い印に対応する出口を選びましょう。</p><div class="actions">${['A','B','C','R'].map(x=>`<button data-route-prefix-action="route:${x}">${x}出口</button>`).join('')}</div>`;
- app.innerHTML=`<h1>${title}</h1>${dialogue('alto','宛先の先頭を見て、知らせの出口を選ぼう。')}<section class="panel"><h2>目標：${kind==='compare'?'四つの宛先の出口を選ぶ':'一致する印と出口を確かめる'}</h2><p>この模型の宛先は０と１の４桁です。印は左端からの並びです。既定の印は空で、すべての宛先に一致します。複数の印が一致するときは、最も長い印の出口を使います。</p><h3>塔の道しるべ</h3><ul>${routePrefixTable.map(r=>`<li>${name(r)} → ${r.to}出口</li>`).join('')}</ul>${body}${summary?`<p>確かめた送り先：${summary}。</p>`:''}<p id="route-prefix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'先頭の印と長さを確かめましょう。'}</p>${!p.done?'<button data-route-prefix-action="reset">この宛先を最初から</button>':''}<p>４桁と固定された道しるべの模型で、実際のネットワークの全体を表しません。</p>${warning()}<p><button id="route-prefix-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="route-prefix-success"><h2 id="route-prefix-success">依頼達成<span class="success-detail">${title}</span></h2><p>${summary}。</p>${dialogue('alto','道しるべを確かめてくれてありがとう！')}<button id="route-prefix-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],value=replayRoutePrefix(kind,next);if(!value){const status=app.querySelector('#route-prefix-status');status.textContent='宛先の先頭に一致する印と、その長さを確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();routePrefixLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else app.querySelector('#route-prefix-status').focus({preventScroll:true});};
- app.querySelectorAll('[data-route-prefix-action]').forEach(b=>b.onclick=()=>act(b.dataset.routePrefixAction));app.querySelector('#route-prefix-restart')?.addEventListener('click',()=>{state[key]=[];persist();routePrefixLab(kind);app.querySelector('#route-prefix-status').focus({preventScroll:true});});app.querySelector('#route-prefix-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#route-prefix-back').onclick=()=>show('sky');
+ app.innerHTML=`<h1>${title}</h1>${dialogue('alto','宛先の先頭を見て、知らせの出口を選ぼう。')}<section class="panel"><h2>目標：${kind==='compare'?'架空の宛先と IPv4 の転送を確かめる':'一致する印と出口を確かめる'}</h2>${ipv4?'':`<p>この模型の宛先は０と１の４桁です。印は左端からの並びです。既定の印は空で、すべての宛先に一致します。複数の印が一致するときは、最も長い印の出口を使います。</p><h3>塔の道しるべ</h3><ul>${routePrefixTable.map(r=>`<li>${name(r)} → ${r.to}出口</li>`).join('')}</ul>`}${body}${summary?`<p>確かめた送り先：${summary}。</p>`:''}<p id="route-prefix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':ipv4?'':'先頭の印と長さを確かめましょう。'}</p>${!p.done&&!ipv4?'<button data-route-prefix-action="reset">この宛先を最初から</button>':''}${warning()}<p><button id="route-prefix-back">空の中継塔へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="route-prefix-success"><h2 id="route-prefix-success">依頼達成<span class="success-detail">${title}</span></h2>${ipv4?questLearning(lesson):`<p>${summary}。</p>`}${dialogue('alto','道しるべを確かめてくれてありがとう！')}<button id="route-prefix-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const status=app.querySelector('#route-prefix-status');
+ app.querySelector('#route-prefix-choices')?.before(status);
+ const focusHeading=()=>(app.querySelector('#route-prefix-heading')??app.querySelector('#route-prefix-status')).focus();
+ const act=action=>{const next=[...history,action],value=replayRoutePrefix(kind,next);if(!value){status.textContent=exercise?routePrefixLesson(exercise):'宛先の先頭に一致する印と、その長さを確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();routePrefixLab(kind);focusHeading();if(value.done)app.querySelector('#success-dialog').showModal();};
+ app.querySelectorAll('[data-route-prefix-action]').forEach(b=>b.onclick=()=>act(b.dataset.routePrefixAction));app.querySelector('#route-prefix-restart')?.addEventListener('click',()=>{state[key]=[];persist();routePrefixLab(kind);app.querySelector('#route-prefix-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');dialog?.addEventListener('close',focusHeading);app.querySelector('#route-prefix-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#route-prefix-back').onclick=()=>show('sky');
 }
 function congestionBridgeLab(kind){
  const key={grow:'congestionGrowHistory',loss:'congestionLossHistory',recover:'congestionRecoverHistory'}[kind],id=`tower-congestion-${kind}`,title={grow:'送る数を少しずつ増やす',loss:'混雑したら数を減らす',recover:'混雑の後の送信枠を調べる'}[kind],history=state[key]??[],p=replayCongestionBridge(kind,history),task=congestionBridgeCases[kind],summary=p.results.map((r,i)=>`${['１','２','３','４'][i]}回目：${r.sent}通を送り、${r.delivered}通が到着。次の枠${r.next}通。`).join(' ');

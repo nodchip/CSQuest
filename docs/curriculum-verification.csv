@@ -44,3 +44,5 @@ NC-Fundamentals:topic:cs-core:2,tower-internet-networks,docs/endgame-internet-ne
 NC-Fundamentals:outcome:cs-core:1,tower-internet-networks,docs/endgame-internet-networks-audit.md,tests/new-entrances.test.js,docs/endgame-internet-networks-audit.md
 NC-Fundamentals:topic:cs-core:6,tower-network-devices,docs/endgame-network-devices-audit.md,tests/new-entrances.test.js,docs/endgame-network-devices-audit.md
 NC-Fundamentals:outcome:cs-core:4,tower-retryeffect-key;tower-layers-route;tower-queue-lab,docs/endgame-retry-effect-audit.md,tests/endgame-retry-effect.test.js,docs/endgame-retry-effect-audit.md
+NC-Routing:topic:ka-core:2,tower-routeprefix-specific;tower-routeprefix-fallback;tower-routeprefix-compare,docs/endgame-route-prefix-audit.md,tests/endgame-route-prefix.test.js,docs/endgame-route-prefix-audit.md
+NC-Routing:outcome:ka-core:2,tower-routeprefix-specific;tower-routeprefix-fallback;tower-routeprefix-compare;tower-network-devices,docs/endgame-route-prefix-audit.md,tests/endgame-route-prefix.test.js,docs/endgame-route-prefix-audit.md

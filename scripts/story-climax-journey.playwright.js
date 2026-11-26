@@ -125,9 +125,25 @@ async page=>{
   await newQuest('tower-internet-networks');
   stage='relay-network-devices';
   await newQuest('tower-network-devices');
+  stage='relay-ipv4-forwarding';
+  for(const [kind,answers] of [['short',['old','new']],['long',['old','old','new']]]){
+   await choose('sky','tower-dnsexpiry-'+kind,'#dnsexpiry-'+kind);
+   await actions('data-dnsexpiry-action',answers.map(answer=>'answer:'+answer));
+   await click('#dnsexpiry-finish');await click('#dnsexpiry-back');
+  }
+  const prefix=steps=>actions('data-route-prefix-action',steps);
+  const finishPrefix=async()=>{await click('#route-prefix-finish');await click('#route-prefix-back');};
+  await choose('sky','tower-routeprefix-specific','#routeprefix-specific');
+  await prefix(['toggle:default','toggle:one','toggle:two','check','route:B']);await finishPrefix();
+  await choose('sky','tower-routeprefix-fallback','#routeprefix-fallback');
+  await prefix(['toggle:default','check','route:R']);await finishPrefix();
+  await choose('sky','tower-routeprefix-compare','#routeprefix-compare');
+  await prefix(['route:B','route:A','route:C','route:R','ipv4:quarter','ipv4:half','ipv4:default','ipv4:no-route','ipv4:expired']);
+  await finishPrefix();
   const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('csquest-workshop-journey-story-v2')));
   const entries=['observatory-evaluate','archive-searches','forge-bits','valley-records','river-signals','garden-mosaic','guide-access','garden-sets','tower-forward','station-sharing','harbor-parallel','workshop-steps','tailor-testing','gate-access','guide-privacy','windmill-signals','observatory-devices','tower-name-lab','tower-http-request','tower-network-needs'];
   entries.push('tower-layers-wrap','tower-layers-relay','tower-layers-route','tower-queue-lab','tower-internet-networks','tower-network-devices');
+  entries.push('tower-dnsexpiry-short','tower-dnsexpiry-long','tower-routeprefix-specific','tower-routeprefix-fallback','tower-routeprefix-compare');
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
   return {ok:saved.storyClimaxComplete&&saved.storyReflectionSeen&&saved.storyGatheringSeen&&!missingStories.length&&saved.completed.includes('garden-shelter')&&regions.every(r=>r.quests.every(q=>saved.completed.includes(q.id)))&&!errors.length&&!missing.length,stage,reverse,completed:saved.completed.length,missing,missingStories,errors};
  }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),body:(await p.locator('body').innerText()).slice(0,1500),errors};}
