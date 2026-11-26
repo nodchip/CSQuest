@@ -28,3 +28,6 @@ AI-ML:topic:ka-core:13.a,observatory-confusioncards-narrow;observatory-confusion
 AI-ML:topic:ka-core:13.c,observatory-confusioncards-narrow;observatory-confusioncards-wide;observatory-confusioncards-compare,docs/endgame-confusion-cards-audit.md,tests/endgame-confusion-cards.test.js,docs/endgame-confusion-cards-audit.md
 GIT-Rendering:topic:ka-core:4.c,garden-depth-painter;garden-depth-buffer;garden-depth-equal,docs/endgame-depth-audit.md,tests/endgame-depth.test.js,docs/endgame-depth-audit.md
 GIT-Rendering:outcome:ka-core:10,garden-depth-painter;garden-depth-buffer;garden-depth-equal,docs/endgame-depth-audit.md,tests/endgame-depth.test.js,docs/endgame-depth-audit.md
+SEP-Privacy:topic:cs-core:2,guide-privacy-identity,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
+SEP-Privacy:outcome:cs-core:1,guide-privacy-safeguards,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md
+SEP-Privacy:outcome:cs-core:3,guide-privacy-identity,docs/endgame-privacy-audit.md,tests/endgame-privacy.test.js,docs/endgame-privacy-audit.md

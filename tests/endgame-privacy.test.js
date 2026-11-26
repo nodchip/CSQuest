@@ -16,9 +16,23 @@ test('pseudonyms, linkability and hypothetical unlinkability are distinct',()=>{
  assert.equal(replayPrivacy('unknown',[]),null);
 });
 test('combined records and small aggregates need context-specific safeguards',()=>{
- assert.equal(replayPrivacy('safeguards',['choose:private','test','choose:combine','test','choose:risk','test']).done,true);
+ assert.equal(replayPrivacy('safeguards',['choose:private','test','choose:combine','test','choose:risk','test']).scene,3);
  assert.equal(replayPrivacy('safeguards',['choose:public','test']),null);
  assert.equal(replayPrivacy('safeguards',['choose:public','choose:private','test']).scene,1);
  assert.equal(replayPrivacy('safeguards',['choose:private','test','choose:anonymous','test']),null);
  assert.equal(replayPrivacy('safeguards',['choose:private','test','choose:combine','test','choose:always','test']),null);
+});
+
+test('transactions and consolidated reports have different access and disclosure requirements',()=>{
+ const history=['choose:private','test','choose:combine','test','choose:risk','test'];
+ for(const [incorrect,correct] of [['locks-only','roles'],['coded','totals'],['redact-only','review']]){
+  assert.equal(replayPrivacy('safeguards',[...history,`choose:${incorrect}`,'test']),null);
+  history.push(`choose:${correct}`);
+  const saved=replayPrivacy('safeguards',JSON.parse(JSON.stringify(history)));
+  assert.equal(saved.choice,correct);
+  assert.equal(saved.done,false);
+  history.push('test');
+ }
+ assert.equal(replayPrivacy('safeguards',history).done,true);
+ assert.equal(replayPrivacy('safeguards',[...history,'test']),null);
 });
