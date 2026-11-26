@@ -1,6 +1,6 @@
 # 増えた村を中継網につなぐ
 
-[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字199–200頁、NC-Routing の KA Core トピック3と学習成果3に対応する。物語の結末後、空の中継塔の「宛先の先頭から道を選ぶ」から開く。
+[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字199–200頁、NC-Routing の KA Core トピック3と学習成果3に対応する。物語の結末後、空の中継塔の「宛先と経路を調べる」から開く。
 
 | 場面 | 選択で確かめること |
 | --- | --- |

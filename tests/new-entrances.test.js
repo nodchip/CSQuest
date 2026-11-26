@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from '../src/new-entrances.js';
+import {vectorNext} from '../src/distance-vector.js';
+import {linkSnapshot} from '../src/link-state.js';
 
 test('new requests offer independent situations and validate saved progress',()=>{
  for(const id of newEntranceIds){
@@ -140,4 +142,21 @@ test('network growth distinguishes address sharing, route aggregation and inter-
  assert.equal(checkNewEntrance(id,7,[4,1,3,0]),true);
  assert.equal(checkNewEntrance(id,7,[0,1,3]),false);
  assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,7)},{[id]:[0,3]}),true);
+});
+
+test('route-control scenarios agree with the distance-vector and link-state models',()=>{
+ const id='tower-routing-choices',quest=newEntrances[id];
+ const answers=[[2],[0],[1],[2],[2,0,1],[0],[2],[1],[0,1]];
+ const wrong=[[0],[2],[2],[0],[0,2,1],[1],[1],[2],[0,1,2]];
+ assert.equal(quest.scenarios.length,answers.length);
+ for(const [index,answer] of answers.entries()){
+  assert.equal(checkNewEntrance(id,index,answer),true);
+  assert.equal(checkNewEntrance(id,index,wrong[index]),false);
+ }
+ assert.deepEqual(vectorNext('initial',0),{a:2,b:1});
+ assert.deepEqual(vectorNext('failure',0),{a:2,b:3});
+ const settled=linkSnapshot(['Ａ','Ｂ','Ｃ','城']);
+ assert.equal(settled.dist['城'],4);
+ assert.deepEqual(settled.parent,{'Ａ':null,'Ｂ':'Ａ','Ｃ':'Ｂ','城':'Ｃ'});
+ assert.equal(validNewEntranceDrafts({[id]:answers.slice(0,4)},{[id]:[2,0]}),true);
 });

@@ -24,7 +24,7 @@ async page=>{
    const open=async()=>{
     await click('#sky-open-quests');
     for(let i=0;i<20;i++){
-     const group=p.getByRole('button',{name:/宛先の先頭から道を選ぶ/});
+     const group=p.getByRole('button',{name:/宛先と経路を調べる/});
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});
      if(!await next.count())break;

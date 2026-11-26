@@ -12,7 +12,7 @@ const groups={
   {id:'paritylantern',title:'知らせの灯りを確かめる',quests:['tower-paritylantern-make','tower-paritylantern-single','tower-paritylantern-double']},
   {id:'etagmap',title:'地図の版を確かめる',quests:['tower-etagmap-unchanged','tower-etagmap-changed','tower-etagmap-compare']},
   {id:'dns-expiry',title:'住所の控えの期限を調べる',quests:['tower-dnsexpiry-short','tower-dnsexpiry-long','tower-dnsexpiry-compare']},
-  {id:'route-prefix',title:'宛先の先頭から道を選ぶ',quests:['tower-routeprefix-specific','tower-routeprefix-fallback','tower-routeprefix-compare','tower-network-scale']},
+  {id:'route-prefix',title:'宛先と経路を調べる',quests:['tower-routeprefix-specific','tower-routeprefix-fallback','tower-routeprefix-compare','tower-network-scale','tower-routing-choices']},
   {id:'congestion',title:'伝令路の混雑を調べる',quests:['tower-congestion-grow','tower-congestion-loss','tower-congestion-recover','tower-tcp-performance']},
   {id:'clockjourney',title:'伝令と二つの時計を調べる',quests:['tower-clockjourney-even','tower-clockjourney-asymmetric','tower-clockjourney-ambiguity']},
   {id:'ipv4pieces',title:'大きな知らせを分けて届ける',quests:['tower-ipv4pieces-capacity','tower-ipv4pieces-parts','tower-ipv4pieces-offset']},
