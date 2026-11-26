@@ -1,3 +1,4 @@
+import {penaltyCoefficientCards,penaltyObjectiveCards,penaltyScaleCards,penaltyValidationCards} from './observatory-penalty-tuning.js';
 import {curveBiasCards,curveFitCards,curveManageCards,curveSamplesCards} from './observatory-learning-curves.js';
 import {prepColorCards,prepFlowCards,prepMissingCards,prepResultCards,prepScaleCards} from './observatory-prepare-records.js';
 import {lampErrorCards,lampFitCards,lampGradientCards,lampHoldoutCards,lampNeighborCards,lampTaskCards} from './observatory-lamp-regression.js';
@@ -834,6 +835,16 @@ export const newEntrances={
    {...scenario('時刻１の本来の明るさは２です。訓練に使う観測や、新しい測定の雑音を変えると、予測のずれを分けて考えられます。正しい説明を３つ選びましょう。',curveBiasCards,[0,1,3],'平均のずれ、訓練を変えたときのばらつき、新しい測定の雑音を分けて考えましょう。'),operationTrial:'curve-bias'},
    {...scenario('実測のアヤメの訓練記録を４・８・16・32・60件に変えます。長さの境界と１近傍を使います。学習曲線を見て、正しい説明を３つ選びましょう。',curveSamplesCards,[0,2,3],'訓練で当たる割合と、同じ検証用の記録で当たる割合をそれぞれ見てください。'),operationTrial:'curve-samples'},
    {...scenario('観測所で新しい予測方法を作ります。訓練と検証で結果が食い違うときや、どちらでも外れるときに試せることを３つ選びましょう。',curveManageCards,[0,1,3],'検証で変えた方法は、その検証で選ばれたものです。最後のテスト用の記録は取り置きます。'),operationTrial:'curve-manage'},
+  ]},
+ 'observatory-penalty-tuning':{region:'observatory',title:'水晶の予測器を調整する',goal:'温度と風の効き方を調整し、別の観測で予測を確かめる',person:'sena',
+  endingAlt:'セナと旅人が、水晶の明るさを予測する装置のつまみを調整し終える',
+  intro:'観測所では、水晶を灯す前に明るさを知りたいの。温度と風に合わせて予測する装置を作ったけれど、帳面の手本に合いすぎているみたい。つまみの効き方を変えて、別の観測にも当ててみよう。',
+  lesson:'正則化では、訓練誤差に係数の大きさに応じた罰則を足します。L1 は絶対値の和を使い、係数が０になることがあります。L2 は二乗を使い、係数を小さくします。測定の目盛をそろえ、罰則の強さは検証用の観測で選びます。',
+  scenarios:[
+   {...scenario('温度と風から水晶の明るさを予測します。係数の大きさに応じた値を訓練誤差に足します。これを罰則と呼びます。罰則の強さは λ（ラムダ）で表します。目的について正しい説明を３つ選びましょう。',penaltyObjectiveCards,[0,1,2],'この装置の切片は、温度と風が０のときの明るさです。罰則をかけるのは温度と風の係数です。'),operationTrial:'penalty-objective'},
+   {...scenario('温度と風をそれぞれ −1 と 1 に振った４件を使います。罰則なしの係数は温度が３、風が１です。λ を１にして求め直すと、何が変わるでしょうか。正しい説明を３つ選びましょう。',penaltyCoefficientCards,[0,2,3],'この例の L1 では係数の大きさから１を引き、残りがなければ０にします。L2 では係数を２で割ります。'),operationTrial:'penalty-coefficients'},
+   {...scenario('風の目盛を10倍にした場合と、温度が高いほど風の値も上がる別の観測を試します。係数を求めるときの注意を３つ選びましょう。',penaltyScaleCards,[0,1,2],'値を10倍の目盛で読んでも、その係数を10分の１にすれば、二つを掛けた結果は同じです。'),operationTrial:'penalty-scale'},
+   {...scenario('同じ訓練記録で、罰則の種類と強さを変えて係数を求めます。この装置に採用する予測と、決めた後の確認について、適切な判断を２つ選びましょう。',penaltyValidationCards,[1,3],'一覧では検証の誤差が最も小さいものを探します。採用後の確認には、方式の選択に使っていない別の観測を使います。'),operationTrial:'penalty-validation'},
   ]},
  'tower-network-needs':{region:'sky',title:'知らせに合う届け方を選ぶ',goal:'天気の合図と地図に合う回線と受け取り方を選ぶ',person:'alto',
   endingAlt:'中継塔でアルトが天気の札を手にする。灯りのそばに、そろった地図の束が置いてある',

@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runPenaltyCoefficients,runPenaltyObjective,runPenaltyScale,runPenaltyValidation} from './observatory-penalty-tuning.js';
 import {drawLearningCurve,runCurveBias,runCurveFit,runCurveManage,runCurveSamples} from './observatory-learning-curves.js';
 import {runPrepColor,runPrepFlow,runPrepMissing,runPrepResults,runPrepScale} from './observatory-prepare-records.js';
 import {runLampError,runLampFit,runLampGradient,runLampHoldout,runLampNeighbor,runLampTask} from './observatory-lamp-regression.js';
@@ -4857,6 +4858,10 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'penalty-objective':{button:'observatory-penalty-tuning-trial',label:'二つの罰則を計算する',success:'誤差と罰則を分けて計算しました',run:runPenaltyObjective},
+ 'penalty-coefficients':{button:'observatory-penalty-tuning-trial',label:'二つの方法で係数を求める',success:'罰則に応じて係数を調整しました',run:runPenaltyCoefficients},
+ 'penalty-scale':{button:'observatory-penalty-tuning-trial',label:'測り方や手本を変えて試す',success:'目盛や特徴の関係で係数が変わりました',run:runPenaltyScale},
+ 'penalty-validation':{button:'observatory-penalty-tuning-trial',label:'検証の誤差を比べる',success:'別の観測を使って予測を選びました',run:runPenaltyValidation},
  'curve-fit':{button:'observatory-learning-curves-trial',label:'訓練と別の観測で試す',success:'手本に合いすぎた予測を見つけました',run:runCurveFit},
  'curve-bias':{button:'observatory-learning-curves-trial',label:'二つの訓練記録で比べる',success:'平均のずれとばらつきを区別しました',run:runCurveBias},
  'curve-samples':{button:'observatory-learning-curves-trial',label:'学習曲線を描く',success:'手本の数と二つの成績を比べました',run:runCurveSamples,draw:drawLearningCurve},
