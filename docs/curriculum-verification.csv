@@ -8,3 +8,5 @@ FPL-Abstraction:topic:ka-core:8,workshop-scopelight-lexical;workshop-scopelight-
 FPL-Abstraction:outcome:ka-core:1,workshop-scopelight-lexical;workshop-scopelight-dynamic;workshop-scopelight-compare,docs/endgame-scope-light-audit.md,tests/endgame-scope-light.test.js,docs/endgame-scope-light-audit.md
 MSF-Discrete:topic:cs-core:5,garden-modulo-positive;garden-modulo-negative;garden-modulo-compare,docs/endgame-modulo-wheel-audit.md,tests/endgame-modulo-wheel.test.js,docs/endgame-modulo-wheel-audit.md
 MSF-Discrete:outcome:cs-core:5.a,garden-modulo-positive;garden-modulo-negative;garden-modulo-compare,docs/endgame-modulo-wheel-audit.md,tests/endgame-modulo-wheel.test.js,docs/endgame-modulo-wheel-audit.md
+AL-Foundational:topic:cs-core:6.a,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
+AL-Foundational:outcome:cs-core:7,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
