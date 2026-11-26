@@ -71,7 +71,7 @@
       "document": "docs/curriculum-audit-spd-common.md",
       "topics": 12,
       "outcomes": 4,
-      "scope_sha256": "aa25dc5309a7e48281ffbcdbc419af7a6fee635d12945e90eb2fb37267468dfe"
+      "scope_sha256": "d6c200daeb17b82f7f11d6c3f7a8b494c8c92db61ffca1ad2fb9113278e2060a"
     },
     "DM-Distributed": {
       "date": "2026-11-04",
@@ -79,7 +79,7 @@
       "document": "docs/curriculum-audit-dm-distributed.md",
       "topics": 8,
       "outcomes": 0,
-      "scope_sha256": "4996556e68e720b81499a7134252a1a4494dc3dee5414b359f5f665123245f95"
+      "scope_sha256": "8a1309a9fd01018e6c28944fb2baebd33fb2b1f685ba1b9202619cd3d547431e"
     },
     "DM-Data": {
       "date": "2026-11-04",
@@ -119,7 +119,7 @@
       "document": "docs/curriculum-audit-dm-unstructured.md",
       "topics": 12,
       "outcomes": 0,
-      "scope_sha256": "be3e4f477eac365e3baf95ab667b37c1982ca5e0347a12e66cbf45566cdb5fe2"
+      "scope_sha256": "539814491c25a695314943e6f63f7406a7688cc46f5c86a72cee7c43eef57ccd"
     },
     "DM-Querying": {
       "date": "2026-11-04",
@@ -135,7 +135,7 @@
       "document": "docs/curriculum-audit-dm-processing.md",
       "topics": 20,
       "outcomes": 9,
-      "scope_sha256": "5f70ac36175b396cd2ba186e791c003d2036e4437933b5b41d2643b044932aaa"
+      "scope_sha256": "362a2ffda2386c5c7c611f5f61f65595e5b2365b0d26b13447c8b827ca0b02a1"
     },
     "DM-Internals": {
       "date": "2026-11-04",
@@ -167,7 +167,7 @@
       "document": "docs/curriculum-audit-dm-analytics.md",
       "topics": 8,
       "outcomes": 6,
-      "scope_sha256": "1ec594b144e36fa02bc341ec7d9e6f66aadd8bdffdd2bcf009bb653bab068738"
+      "scope_sha256": "346130c20e6dcb9a70c0ad700234f49c777e658e10810f742a3203f8d8efe41c"
     },
     "DM-SEP": {
       "date": "2026-11-04",
@@ -319,7 +319,7 @@
       "document": "docs/curriculum-audit-os-process.md",
       "topics": 5,
       "outcomes": 5,
-      "scope_sha256": "75ee7014dc72f84ca0a255112ef4af99efc9cc052b962f48c8a72b038edcf274"
+      "scope_sha256": "47f76d37906c2fc2075cacc942f69ee9abb0f144d73fd0fff950f16327a90341"
     },
     "OS-Memory": {
       "date": "2026-11-05",
@@ -1151,7 +1151,7 @@
       "document": "docs/curriculum-audit-se-design.md",
       "topics": 28,
       "outcomes": 12,
-      "scope_sha256": "51530e6a11689c23da790507858d1c4291611cbfc4d2e59c03fde7cb1b603bf5"
+      "scope_sha256": "7a27e7687e7d1646901687894202f68cea830f3a67840a498e5d78ac9ceab37c"
     },
     "SEP-Sustainability": {
       "date": "2026-11-11",

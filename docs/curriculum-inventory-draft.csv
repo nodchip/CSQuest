@@ -943,20 +943,20 @@ AR-SEP:トピック:Non-core:1b,AR,AR-SEP,トピック,Non-core,1b,炭素排出�
 AR-SEP:トピック:Non-core:1c,AR,AR-SEP,トピック,Non-core,1c,データセンターの負荷とエネルギー,部分,844で２仕事量・稼働台数・設備を含む電力量を架空の条件で比較。実機測定や電力源は未評価。,coverage-ar-sep.md,12,原典照合結果は監査記録参照
 AR-SEP:トピック:Non-core:1d,AR,AR-SEP,トピック,Non-core,1d,持続可能な設計基準,部分,858で ENERGY STAR の待機時間の一部を参考に設定と架空の電力量を比較。製品認証や基準全体は未評価。,coverage-ar-sep.md,13,原典照合結果は監査記録参照
 AR-SEP:学習成果:Non-core:1,AR,AR-SEP,学習成果,Non-core,1,プロジェクト配備の環境影響を評価,部分,91で製造と使用、844で仮想化と稼働台数・設備を含む電力量の架空比較。CPU・GPU、電子廃棄物や実環境の影響評価は未対応。,coverage-ar-sep.md,19,原典照合結果は監査記録参照
-DM-Analytics:トピック:未記載:1,DM,DM-Analytics,トピック,未記載,1,探索的手法・記述統計・可視化,部分,47・111〜114で代表値・図・度数・四分位範囲を操作。未知の実データの一般的探索は未評価。,coverage-dm-analytics.md,9,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:2,DM,DM-Analytics,トピック,未記載,2,データ科学のライフサイクル,部分,122で目的・データ理解・準備・模型・評価・現場試用を架空の判断でたどる。実際の分析・配備や利用者の受容は未評価。,coverage-dm-analytics.md,10,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:3,DM,DM-Analytics,トピック,未記載,3,分類・クラスタリング・関連・回帰,部分,17で分類、115で回帰、380で k-means、549・550で Iris の固定例。968で６件の買い物と４規則の支持度・確信度、969で同じ記録の頻出項目集合と部分集合による枝刈り、970で確信度と全体割合を比べリフトを扱う。一般のデータと手法の適用は未評価。,coverage-dm-analytics.md,11,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:4,DM,DM-Analytics,トピック,未記載,4,データ取得とガバナンス,部分,27・331で架空の収集・利用範囲を検討。一般の取得・管理は未評価。,coverage-dm-analytics.md,12,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:5,DM,DM-Analytics,トピック,未記載,5,データの安全性・プライバシー,部分,27・194・196で収集、閲覧と集計からの推測を比較。実データの保護は未評価。,coverage-dm-analytics.md,13,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:6,DM,DM-Analytics,トピック,未記載,6,データの公平性・偏り,部分,118で集団別の分類指標を比較。実際の収集過程や公平性の評価は未評価。,coverage-dm-analytics.md,14,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:7,DM,DM-Analytics,トピック,未記載,7,データ分析の可視化,部分,111〜113で尺度・条件別集計・度数を比較。一般の設計や実利用者の解釈は未評価。,coverage-dm-analytics.md,15,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:トピック:未記載:8,DM,DM-Analytics,トピック,未記載,8,同一実体の記録の照合,部分,127で確認済み番号・名前から統合・分離・保留を選択。誤った番号や実データは未評価。,coverage-dm-analytics.md,16,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:1,DM,DM-Analytics,学習成果,未記載,1,可視化を含む複数の探索手法を説明,部分,47・111〜114で固定例を比較。未知のデータや自由な説明は未評価。,coverage-dm-analytics.md,22,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:2,DM,DM-Analytics,学習成果,未記載,2,未知のデータ集合に複数の探索手法を適用,部分,111〜114で固定データを操作。未知の実データへの適用は未評価。,coverage-dm-analytics.md,23,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:3,DM,DM-Analytics,学習成果,未記載,3,基本手法と適切な場面を説明,部分,17・115・380で分類・回帰・クラスタリングの固定例。一般の選択や自由な説明は未評価。,coverage-dm-analytics.md,24,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:4,DM,DM-Analytics,学習成果,未記載,4,複数の機械学習・データマイニング手法を適用,部分,17・115・380の固定例と、549・550の Iris の分類例。一般のデータや実装は未評価。,coverage-dm-analytics.md,25,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:5,DM,DM-Analytics,学習成果,未記載,5,取得・利用・変更の法的・倫理的考慮を説明,部分,27・127で架空の収集・照合の影響を扱う。法域に応じた判断と自由な説明は未評価。,coverage-dm-analytics.md,26,原典照合結果は監査記録参照・区分を要確認
-DM-Analytics:学習成果:未記載:6,DM,DM-Analytics,学習成果,未記載,6,収集・利用における公平性と偏りを説明,部分,118で２集団の指標を比較。収集過程を含む実データの分析は未評価。,coverage-dm-analytics.md,27,原典照合結果は監査記録参照・区分を要確認
+DM-Analytics:トピック:KA Core:1,DM,DM-Analytics,トピック,KA Core,1,探索的手法・記述統計・可視化,部分,47・111〜114で代表値・図・度数・四分位範囲を操作。未知の実データの一般的探索は未評価。,coverage-dm-analytics.md,9,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:2,DM,DM-Analytics,トピック,KA Core,2,データ科学のライフサイクル,部分,122で目的・データ理解・準備・模型・評価・現場試用を架空の判断でたどる。実際の分析・配備や利用者の受容は未評価。,coverage-dm-analytics.md,10,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:3,DM,DM-Analytics,トピック,KA Core,3,分類・クラスタリング・関連・回帰,部分,17で分類、115で回帰、380で k-means、549・550で Iris の固定例。968で６件の買い物と４規則の支持度・確信度、969で同じ記録の頻出項目集合と部分集合による枝刈り、970で確信度と全体割合を比べリフトを扱う。一般のデータと手法の適用は未評価。,coverage-dm-analytics.md,11,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:4,DM,DM-Analytics,トピック,KA Core,4,データ取得とガバナンス,部分,27・331で架空の収集・利用範囲を検討。一般の取得・管理は未評価。,coverage-dm-analytics.md,12,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:5,DM,DM-Analytics,トピック,KA Core,5,データの安全性・プライバシー,部分,27・194・196で収集、閲覧と集計からの推測を比較。実データの保護は未評価。,coverage-dm-analytics.md,13,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:6,DM,DM-Analytics,トピック,KA Core,6,データの公平性・偏り,部分,118で集団別の分類指標を比較。実際の収集過程や公平性の評価は未評価。,coverage-dm-analytics.md,14,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:7,DM,DM-Analytics,トピック,KA Core,7,データ分析の可視化,部分,111〜113で尺度・条件別集計・度数を比較。一般の設計や実利用者の解釈は未評価。,coverage-dm-analytics.md,15,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:8,DM,DM-Analytics,トピック,KA Core,8,同一実体の記録の照合,部分,127で確認済み番号・名前から統合・分離・保留を選択。誤った番号や実データは未評価。,coverage-dm-analytics.md,16,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:1,DM,DM-Analytics,学習成果,KA Core,1,可視化を含む複数の探索手法を説明,部分,47・111〜114で固定例を比較。未知のデータや自由な説明は未評価。,coverage-dm-analytics.md,22,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:2,DM,DM-Analytics,学習成果,KA Core,2,未知のデータ集合に複数の探索手法を適用,部分,111〜114で固定データを操作。未知の実データへの適用は未評価。,coverage-dm-analytics.md,23,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:3,DM,DM-Analytics,学習成果,KA Core,3,基本手法と適切な場面を説明,部分,17・115・380で分類・回帰・クラスタリングの固定例。一般の選択や自由な説明は未評価。,coverage-dm-analytics.md,24,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:4,DM,DM-Analytics,学習成果,KA Core,4,複数の機械学習・データマイニング手法を適用,部分,17・115・380の固定例と、549・550の Iris の分類例。一般のデータや実装は未評価。,coverage-dm-analytics.md,25,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:5,DM,DM-Analytics,学習成果,KA Core,5,取得・利用・変更の法的・倫理的考慮を説明,部分,27・127で架空の収集・照合の影響を扱う。法域に応じた判断と自由な説明は未評価。,coverage-dm-analytics.md,26,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:6,DM,DM-Analytics,学習成果,KA Core,6,収集・利用における公平性と偏りを説明,部分,118で２集団の指標を比較。収集過程を含む実データの分析は未評価。,coverage-dm-analytics.md,27,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:1,DM,DM-Core,トピック,CS Core,1,データベースシステムの目的と利点,部分,依頼123で一意性、権限、原子性、同時更新を固定条件で比較。実際の設定・運用と一般の保証は未評価。,coverage-dm-core.md,11,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:2,DM,DM-Core,トピック,CS Core,2,データベースシステムの構成要素,部分,依頼89で解析・計画・実行・バッファ・保存・取引管理の役割を選択。一般の構成と実装は未評価。,coverage-dm-core.md,12,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:3,DM,DM-Core,トピック,CS Core,3,問い合わせ・取引・バッファ・アクセス方法の設計,部分,依頼89で候補数と問い合わせ処理、35・38・39で取引の固定例。一般の DBMS 設計は未評価。,coverage-dm-core.md,13,原典照合結果は監査記録参照
@@ -980,14 +980,14 @@ DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の�
 DM-Core:学習成果:CS Core:9,DM,DM-Core,学習成果,CS Core,9,構造化と半構造・非構造データの違いを評価,部分,依頼189で３種類の固定記録の項目と集計方法を比較。実 DB の比較や一般の評価、自由な説明は未評価。,coverage-dm-core.md,36,原典照合結果は監査記録参照
 DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理、確認・報告、保管・検索、廃棄,部分,122で配達数を記録・集計・報告・保管・読出し・削除。1224で２事例の再集計と保管継続も操作。実データの消去、法的義務や一般の事例は未評価。,coverage-dm-data.md,9,原典照合結果は監査記録参照
 DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,完了,原典が列挙する５段階の識別を122と1224で扱う。1224は２事例・14場面で段階と行動を選び、誤答から再挑戦・途中再開できる。自由記述や実務上の判断能力は直接評価しない。,coverage-dm-data.md,15,原典照合結果は監査記録参照
-DM-Distributed:トピック:未記載:1a,DM,DM-Distributed,トピック,未記載,1a,分散 DBMS のデータ保存,部分,190・191で２複製の配送と２棚への分割を操作。実際の保存・障害時の振る舞いは未評価。,coverage-dm-distributed.md,7,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:1b,DM,DM-Distributed,トピック,未記載,1b,分散問い合わせ処理,部分,294で全行転送と半結合による絞込みを比較。一般の最適化や実装は未評価。,coverage-dm-distributed.md,8,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:1c,DM,DM-Distributed,トピック,未記載,1c,分散トランザクション,部分,293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:1d,DM,DM-Distributed,トピック,未記載,1d,同種・異種の解決策,部分,1123で同じ台帳間の接続と異なる台帳向けの仲介を比較。実製品の変換・互換性は未評価。,coverage-dm-distributed.md,10,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:1e,DM,DM-Distributed,トピック,未記載,1e,クライアント・サーバー型分散 DB,部分,1123で依頼人・受付サーバー・遠隔サーバーの読取りを追う。実ネットワークと一般の構成は未評価。,coverage-dm-distributed.md,11,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:2a,DM,DM-Distributed,トピック,未記載,2a,共有メモリ・共有ディスク・共有なし,部分,1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:2b,DM,DM-Distributed,トピック,未記載,2b,速度向上・規模拡大と MapReduce,部分,130で固定の分担・集約、285で累積和を操作。実 DB の評価と規模拡大の一般分析は未評価。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照・区分を要確認
-DM-Distributed:トピック:未記載:2c,DM,DM-Distributed,トピック,未記載,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照・区分を要確認
+DM-Distributed:トピック:Non-core:1a,DM,DM-Distributed,トピック,Non-core,1a,分散 DBMS のデータ保存,部分,190・191で２複製の配送と２棚への分割を操作。実際の保存・障害時の振る舞いは未評価。,coverage-dm-distributed.md,7,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:1b,DM,DM-Distributed,トピック,Non-core,1b,分散問い合わせ処理,部分,294で全行転送と半結合による絞込みを比較。一般の最適化や実装は未評価。,coverage-dm-distributed.md,8,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,1c,分散トランザクション,部分,293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:1d,DM,DM-Distributed,トピック,Non-core,1d,同種・異種の解決策,部分,1123で同じ台帳間の接続と異なる台帳向けの仲介を比較。実製品の変換・互換性は未評価。,coverage-dm-distributed.md,10,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:1e,DM,DM-Distributed,トピック,Non-core,1e,クライアント・サーバー型分散 DB,部分,1123で依頼人・受付サーバー・遠隔サーバーの読取りを追う。実ネットワークと一般の構成は未評価。,coverage-dm-distributed.md,11,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,部分,1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,部分,130で固定の分担・集約、285で累積和を操作。実 DB の評価と規模拡大の一般分析は未評価。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,部分,89で固定された頁の退去拒否と変更頁の書戻し・入替えを操作。一般の置換方式や実 DBMS は未評価。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2a,DM,DM-Internals,トピック,KA Core,2a,分離水準,部分,38で未確定値を読む例と確定済み値を返す例を比較。水準全般・実 DBMS は未評価。,coverage-dm-internals.md,10,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2b,DM,DM-Internals,トピック,KA Core,2b,ACID,部分,35・38・123に加え、1225で４性質の固定例を対策あり・なしで比較。一般の実装や自由な説明は未評価。,coverage-dm-internals.md,11,原典照合結果は監査記録参照
@@ -1032,35 +1032,35 @@ DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce �
 DM-NoSQL:トピック:Non-core:8,DM,DM-NoSQL,トピック,Non-core,8,クラウド保存等の事例と NoSQL が不適な場合,部分,189で架空の箱を比較し、S3 の鍵と DynamoDB の複数項目取引を参照。実サービスの操作や実際の要件に基づく製品選択は未評価。,coverage-dm-nosql.md,16,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,部分,189で検索方法と２つの架空用途を比較。実際の要件に基づく用途の設計は未評価。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:2,DM,DM-NoSQL,学習成果,KA Core,2,キー・バリューと文書モデルの特徴を説明,部分,189で鍵取得と札の構造・索引を操作。一般的な特徴の自由な説明は未評価。,coverage-dm-nosql.md,23,原典照合結果は監査記録参照
-DM-Processing:トピック:未記載:1,DM,DM-Processing,トピック,未記載,1,ページ構造,部分,依頼662で葉と案内頁の容量・分割。実際の頁のヘッダーや配置は未評価。,coverage-dm-processing.md,9,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:2a,DM,DM-Processing,トピック,未記載,2a,B+ 木索引,部分,依頼662で一意な６鍵の挿入、探索、範囲走査。削除・重複・実頁の実装は未評価。,coverage-dm-processing.md,10,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:2b,DM,DM-Processing,トピック,未記載,2b,静的・動的ハッシュ索引,部分,依頼663で拡張可能ハッシュの固定例。静的ハッシュ、削除や一般の衝突は未評価。,coverage-dm-processing.md,11,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:2c,DM,DM-Processing,トピック,未記載,2c,SQL による索引作成,部分,依頼89で名前・表・列順を札で選び、３種類の作成指示を組み立てる。実際の実行と任意の SQL 記述は未評価。,coverage-dm-processing.md,12,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:3a,DM,DM-Processing,トピック,未記載,3a,ヒープファイル,部分,依頼1201で空き頁への挿入・削除・全走査を操作。可変長レコード、実ファイルや同時実行は未評価。,coverage-dm-processing.md,13,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:3b,DM,DM-Processing,トピック,未記載,3b,ハッシュファイル,部分,依頼663で桶と案内表を操作。ファイル構造全般や実ディスクの利用は未評価。,coverage-dm-processing.md,14,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:4a,DM,DM-Processing,トピック,未記載,4a,外部整列,部分,依頼665で８頁を３・４頁の机で整列・併合し、４条件で回数を見積もる。一般の最適化や実装は未評価。,coverage-dm-processing.md,15,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:4b,DM,DM-Processing,トピック,未記載,4b,選択のアルゴリズム,部分,依頼89で固定索引の候補と２条件の処理を比較。一般の演算や I/O 費用は未評価。,coverage-dm-processing.md,16,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:4c,DM,DM-Processing,トピック,未記載,4c,重複除去あり・なしの射影,部分,依頼125で列と重複の扱いによる結果を比較。射影演算子の実装アルゴリズムと I/O は未評価。,coverage-dm-processing.md,17,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:4d,DM,DM-Processing,トピック,未記載,4d,結合：ネステッドループ・ソートマージ・ハッシュ,部分,依頼664で総当たり、666で２桶のハッシュ結合と整列済み台帳のソートマージ結合を操作。一般の自然結合・整列費用・実装は未評価。,coverage-dm-processing.md,18,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:4e,DM,DM-Processing,トピック,未記載,4e,アルゴリズムの効率分析,部分,依頼665で４条件の列数・併合回数・読書きを見積もり、664・666で固定行の照合回数を比較。一般の導出・実性能は未評価。,coverage-dm-processing.md,19,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:5,DM,DM-Processing,トピック,未記載,5,問い合わせ変換,部分,依頼664で内部結合の条件移動と左外部結合の違いを比較。一般の等価変換は未評価。,coverage-dm-processing.md,20,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:6a,DM,DM-Processing,トピック,未記載,6a,アクセス経路,部分,依頼89で４経路の候補数を比較。索引走査の全費用と一般の選択は未評価。,coverage-dm-processing.md,21,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:6b,DM,DM-Processing,トピック,未記載,6b,実行計画の構築,部分,依頼89の２条件と664の固定計画を実行。任意の計画構築・実最適化器は未評価。,coverage-dm-processing.md,22,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:6c,DM,DM-Processing,トピック,未記載,6c,選択率の推定,部分,依頼89で既知データの候補数を比較。未知の分布からの推定・誤差は未評価。,coverage-dm-processing.md,23,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:6d,DM,DM-Processing,トピック,未記載,6d,索引のみの計画,部分,依頼89で索引への名前追加と頁の可視性の４条件を比較。実際の走査・トランザクションや最適化器は未評価。,coverage-dm-processing.md,24,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:7,DM,DM-Processing,トピック,未記載,7,並列問い合わせ処理,部分,依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。,coverage-dm-processing.md,25,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:8a,DM,DM-Processing,トピック,未記載,8a,索引選択,部分,依頼89で固定２条件の候補数を比較。複数の問い合わせ全体と更新費用は未評価。,coverage-dm-processing.md,26,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:8b,DM,DM-Processing,トピック,未記載,8b,索引の性能への影響,部分,依頼89・469で候補や頁の模型を比較。実測・更新費用・環境への影響は未評価。,coverage-dm-processing.md,27,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:トピック:未記載:8c,DM,DM-Processing,トピック,未記載,8c,非正規化,部分,依頼470で結合と写しの更新漏れを比較。実測や一般のチューニングは未評価。,coverage-dm-processing.md,28,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:1,DM,DM-Processing,学習成果,未記載,1,B+ 木・ハッシュ索引の目的と構成を説明,部分,依頼662・663で木と桶を探索。一般の構成や自由な説明は未評価。,coverage-dm-processing.md,34,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:2,DM,DM-Processing,学習成果,未記載,2,SQL で索引を作る,部分,依頼89で３つの作成指示を札の選択で組み立てる代替体験。任意の SQL の記述や実 DB の操作は直接評価しない。,coverage-dm-processing.md,35,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:3,DM,DM-Processing,学習成果,未記載,3,外部整列・重複除去・各結合アルゴリズムの手順を示す,部分,依頼665・666で外部整列、ハッシュ結合と整列済み台帳の併合結合の固定手順。その他の演算子や自由な説明は未評価。,coverage-dm-processing.md,36,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:4,DM,DM-Processing,学習成果,未記載,4,各アルゴリズムの I/O 数を導く,部分,依頼665で４条件の列数・併合回数から読書きを予測。一般の導出や他の演算子は未評価。,coverage-dm-processing.md,37,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:5,DM,DM-Processing,学習成果,未記載,5,関係代数を左深・パイプライン向けに変換,部分,依頼664で条件の位置を比較。左深木・パイプラインへの一般の変換は未評価。,coverage-dm-processing.md,38,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:6,DM,DM-Processing,学習成果,未記載,6,選択・結合の選択率を計算,部分,依頼89で既知の８行に対する候補数を調べる。結合の推定や一般の選択率計算は未評価。,coverage-dm-processing.md,39,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:7,DM,DM-Processing,学習成果,未記載,7,索引のみの操作向けに索引を変更,部分,依頼89で検索列に名前を添え、可視性が確認済みなら元の台帳頁を読まずに返せる固定例を比較。実際の索引作成や一般の設計は未評価。,coverage-dm-processing.md,40,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:8,DM,DM-Processing,学習成果,未記載,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照・区分を要確認
-DM-Processing:学習成果:未記載:9,DM,DM-Processing,学習成果,未記載,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照・区分を要確認
+DM-Processing:トピック:KA Core:1,DM,DM-Processing,トピック,KA Core,1,ページ構造,部分,依頼662で葉と案内頁の容量・分割。実際の頁のヘッダーや配置は未評価。,coverage-dm-processing.md,9,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:2a,DM,DM-Processing,トピック,KA Core,2a,B+ 木索引,部分,依頼662で一意な６鍵の挿入、探索、範囲走査。削除・重複・実頁の実装は未評価。,coverage-dm-processing.md,10,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:2b,DM,DM-Processing,トピック,KA Core,2b,静的・動的ハッシュ索引,部分,依頼663で拡張可能ハッシュの固定例。静的ハッシュ、削除や一般の衝突は未評価。,coverage-dm-processing.md,11,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:2c,DM,DM-Processing,トピック,KA Core,2c,SQL による索引作成,部分,依頼89で名前・表・列順を札で選び、３種類の作成指示を組み立てる。実際の実行と任意の SQL 記述は未評価。,coverage-dm-processing.md,12,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:3a,DM,DM-Processing,トピック,KA Core,3a,ヒープファイル,部分,依頼1201で空き頁への挿入・削除・全走査を操作。可変長レコード、実ファイルや同時実行は未評価。,coverage-dm-processing.md,13,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:3b,DM,DM-Processing,トピック,KA Core,3b,ハッシュファイル,部分,依頼663で桶と案内表を操作。ファイル構造全般や実ディスクの利用は未評価。,coverage-dm-processing.md,14,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4a,DM,DM-Processing,トピック,KA Core,4a,外部整列,部分,依頼665で８頁を３・４頁の机で整列・併合し、４条件で回数を見積もる。一般の最適化や実装は未評価。,coverage-dm-processing.md,15,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4b,DM,DM-Processing,トピック,KA Core,4b,選択のアルゴリズム,部分,依頼89で固定索引の候補と２条件の処理を比較。一般の演算や I/O 費用は未評価。,coverage-dm-processing.md,16,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4c,DM,DM-Processing,トピック,KA Core,4c,重複除去あり・なしの射影,部分,依頼125で列と重複の扱いによる結果を比較。射影演算子の実装アルゴリズムと I/O は未評価。,coverage-dm-processing.md,17,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4d,DM,DM-Processing,トピック,KA Core,4d,結合：ネステッドループ・ソートマージ・ハッシュ,部分,依頼664で総当たり、666で２桶のハッシュ結合と整列済み台帳のソートマージ結合を操作。一般の自然結合・整列費用・実装は未評価。,coverage-dm-processing.md,18,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4e,DM,DM-Processing,トピック,KA Core,4e,アルゴリズムの効率分析,部分,依頼665で４条件の列数・併合回数・読書きを見積もり、664・666で固定行の照合回数を比較。一般の導出・実性能は未評価。,coverage-dm-processing.md,19,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:5,DM,DM-Processing,トピック,KA Core,5,問い合わせ変換,部分,依頼664で内部結合の条件移動と左外部結合の違いを比較。一般の等価変換は未評価。,coverage-dm-processing.md,20,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6a,DM,DM-Processing,トピック,KA Core,6a,アクセス経路,部分,依頼89で４経路の候補数を比較。索引走査の全費用と一般の選択は未評価。,coverage-dm-processing.md,21,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6b,DM,DM-Processing,トピック,KA Core,6b,実行計画の構築,部分,依頼89の２条件と664の固定計画を実行。任意の計画構築・実最適化器は未評価。,coverage-dm-processing.md,22,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6c,DM,DM-Processing,トピック,KA Core,6c,選択率の推定,部分,依頼89で既知データの候補数を比較。未知の分布からの推定・誤差は未評価。,coverage-dm-processing.md,23,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6d,DM,DM-Processing,トピック,KA Core,6d,索引のみの計画,部分,依頼89で索引への名前追加と頁の可視性の４条件を比較。実際の走査・トランザクションや最適化器は未評価。,coverage-dm-processing.md,24,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:7,DM,DM-Processing,トピック,KA Core,7,並列問い合わせ処理,部分,依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。,coverage-dm-processing.md,25,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8a,DM,DM-Processing,トピック,KA Core,8a,索引選択,部分,依頼89で固定２条件の候補数を比較。複数の問い合わせ全体と更新費用は未評価。,coverage-dm-processing.md,26,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8b,DM,DM-Processing,トピック,KA Core,8b,索引の性能への影響,部分,依頼89・469で候補や頁の模型を比較。実測・更新費用・環境への影響は未評価。,coverage-dm-processing.md,27,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8c,DM,DM-Processing,トピック,KA Core,8c,非正規化,部分,依頼470で結合と写しの更新漏れを比較。実測や一般のチューニングは未評価。,coverage-dm-processing.md,28,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:1,DM,DM-Processing,学習成果,KA Core,1,B+ 木・ハッシュ索引の目的と構成を説明,部分,依頼662・663で木と桶を探索。一般の構成や自由な説明は未評価。,coverage-dm-processing.md,34,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:2,DM,DM-Processing,学習成果,KA Core,2,SQL で索引を作る,部分,依頼89で３つの作成指示を札の選択で組み立てる代替体験。任意の SQL の記述や実 DB の操作は直接評価しない。,coverage-dm-processing.md,35,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:3,DM,DM-Processing,学習成果,KA Core,3,外部整列・重複除去・各結合アルゴリズムの手順を示す,部分,依頼665・666で外部整列、ハッシュ結合と整列済み台帳の併合結合の固定手順。その他の演算子や自由な説明は未評価。,coverage-dm-processing.md,36,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:4,DM,DM-Processing,学習成果,KA Core,4,各アルゴリズムの I/O 数を導く,部分,依頼665で４条件の列数・併合回数から読書きを予測。一般の導出や他の演算子は未評価。,coverage-dm-processing.md,37,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:5,DM,DM-Processing,学習成果,KA Core,5,関係代数を左深・パイプライン向けに変換,部分,依頼664で条件の位置を比較。左深木・パイプラインへの一般の変換は未評価。,coverage-dm-processing.md,38,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選択・結合の選択率を計算,部分,依頼89で既知の８行に対する候補数を調べる。結合の推定や一般の選択率計算は未評価。,coverage-dm-processing.md,39,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,部分,依頼89で検索列に名前を添え、可視性が確認済みなら元の台帳頁を読まずに返せる固定例を比較。実際の索引作成や一般の設計は未評価。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,部分,依頼12・13・125・126・664などで行選択・結合・射影・集合操作の固定例。実 SQL の作成・実行は対象外。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,部分,依頼463で固定結果をカーソルで読み、終端と解放を操作。SQL の送信や実接続、プログラムの作成は対象外。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,部分,依頼12・13・125・126・664で選択・射影・結合・集合操作などの例。一般の式の構築と意味論は未評価。,coverage-dm-querying.md,11,原典照合結果は監査記録参照
@@ -1128,18 +1128,18 @@ DM-SEP:学習成果:CS Core:3,DM,DM-SEP,学習成果,CS Core,3,所有につい�
 DM-SEP:学習成果:CS Core:4,DM,DM-SEP,学習成果,CS Core,4,実在するデータ中心の応用の意図しない負の結果を３つ挙げる,部分,1031で映画評価の照合、友人情報の取得、医療費の代理指標による偏りを比較。自由な列挙、各事例の全影響や一般化は未評価。,coverage-dm-sep.md,26,原典照合結果は監査記録参照
 DM-SEP:学習成果:KA Core:5,DM,DM-SEP,学習成果,KA Core,5,来歴と系譜の意味を説明,部分,330で元の版と集計処理を追う。一般の説明は未評価。,coverage-dm-sep.md,27,原典照合結果は監査記録参照
 DM-SEP:学習成果:KA Core:6,DM,DM-SEP,学習成果,KA Core,6,DB が安全性に寄与する点と不安を生む点を特定,部分,194・195・329の閲覧・監査・設定例。一般の比較は未評価。,coverage-dm-sep.md,28,原典照合結果は監査記録参照
-DM-Unstructured:トピック:未記載:1,DM,DM-Unstructured,トピック,未記載,1,非構造データのベクトル化・ベクトル保存,部分,120で単語頻度の２次元ベクトルを巻物番号と対応づけ、距離と類似度を比較。実 DB への保存、埋込みや実データは未評価。,coverage-dm-unstructured.md,7,原典照合結果は監査記録参照・区分を要確認・親子重複候補
-DM-Unstructured:トピック:未記載:1a,DM,DM-Unstructured,トピック,未記載,1a,N グラム付き TF-IDF,部分,120で隣接２語の出現回数と文書頻度から TF-IDF を求める。一般の N グラム・分割・検索品質は未評価。,coverage-dm-unstructured.md,8,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:1b,DM,DM-Unstructured,トピック,未記載,1b,Word2Vec,部分,1037で全語 softmax、1038で１手本・１対比の負例サンプリングによる２次元ベクトルの更新を操作。実コーパスや一般の埋込み品質は未評価。,coverage-dm-unstructured.md,9,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:1c,DM,DM-Unstructured,トピック,未記載,1c,配列 DB・配列型,部分,依頼1212で日付ごとの２次元配列から矩形を切り出す固定模型。実 DB・一般の配列型や検索は未評価。,coverage-dm-unstructured.md,10,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2-本体,DM,DM-Unstructured,トピック,未記載,2-本体,半構造化データベースの概要,部分,189で名前付き項目・任意項目・検証規則と文書内検索を固定例で操作。一般の半構造 DB や実製品の操作は未評価。,coverage-dm-unstructured.md,11,原典照合結果は監査記録参照・番号を要確認・区分を要確認
-DM-Unstructured:トピック:未記載:2a-i,DM,DM-Unstructured,トピック,未記載,2a-i,入れ子データの符号化・圧縮,部分,189で境界・有効性と辞書の固定例を操作。実際のバイト表現、汎用圧縮や一般の入れ子構造は未評価。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2b-i,DM,DM-Unstructured,トピック,未記載,2b-i,B 木・スキップ索引・Bloom filter,部分,120で Bloom filter、662で B+ 木、189で入れ子の束数の区画範囲による読み飛ばしを操作。実 DB・一般の索引や性能は未評価。,coverage-dm-unstructured.md,13,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2b-ii,DM,DM-Unstructured,トピック,未記載,2b-ii,転置索引とビットマップ圧縮,部分,120で単語の転置索引と４冊のビット列・連続区間を操作。半構造データへの適用、実際の圧縮形式や性能は未評価。,coverage-dm-unstructured.md,14,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2b-iii,DM,DM-Unstructured,トピック,未記載,2b-iii,空間充填曲線による索引,部分,1169で位置と目印を持つ16札を Z 順に並べ、矩形の１区間・複数区間の候補を比較。実際の半構造 DB、連続座標や性能は未評価。,coverage-dm-unstructured.md,15,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2c-本体,DM,DM-Unstructured,トピック,未記載,2c-本体,OLTP・OLAP 用途での問い合わせ処理,部分,189で入れ子の配達札の個別更新・追加・削除と全件集計、控えの更新を操作。実 DB と一般の処理は未評価。,coverage-dm-unstructured.md,16,原典照合結果は監査記録参照・番号を要確認・区分を要確認
-DM-Unstructured:トピック:未記載:2c-i,DM,DM-Unstructured,トピック,未記載,2c-i,挿入・選択・更新・削除のトレードオフ,部分,189で更新等に追随しない集計の控えと再集計を比較。一般の選択・更新費用や実性能は未評価。,coverage-dm-unstructured.md,17,原典照合結果は監査記録参照・区分を要確認
-DM-Unstructured:トピック:未記載:2c-ii,DM,DM-Unstructured,トピック,未記載,2c-ii,半構造データを扱う製品事例,部分,189で PostgreSQL の JSON 経路取得を３固定例で予測。実 PostgreSQL の実行、MongoDB・Snowflake や一般の製品比較は未評価。,coverage-dm-unstructured.md,18,原典照合結果は監査記録参照・区分を要確認
+DM-Unstructured:トピック:Non-core:1,DM,DM-Unstructured,トピック,Non-core,1,非構造データのベクトル化・ベクトル保存,部分,120で単語頻度の２次元ベクトルを巻物番号と対応づけ、距離と類似度を比較。実 DB への保存、埋込みや実データは未評価。,coverage-dm-unstructured.md,7,原典照合結果は監査記録参照・親子重複候補
+DM-Unstructured:トピック:Non-core:1a,DM,DM-Unstructured,トピック,Non-core,1a,N グラム付き TF-IDF,部分,120で隣接２語の出現回数と文書頻度から TF-IDF を求める。一般の N グラム・分割・検索品質は未評価。,coverage-dm-unstructured.md,8,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:1b,DM,DM-Unstructured,トピック,Non-core,1b,Word2Vec,部分,1037で全語 softmax、1038で１手本・１対比の負例サンプリングによる２次元ベクトルの更新を操作。実コーパスや一般の埋込み品質は未評価。,coverage-dm-unstructured.md,9,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:1c,DM,DM-Unstructured,トピック,Non-core,1c,配列 DB・配列型,部分,依頼1212で日付ごとの２次元配列から矩形を切り出す固定模型。実 DB・一般の配列型や検索は未評価。,coverage-dm-unstructured.md,10,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2-本体,DM,DM-Unstructured,トピック,Non-core,2-本体,半構造化データベースの概要,部分,189で名前付き項目・任意項目・検証規則と文書内検索を固定例で操作。一般の半構造 DB や実製品の操作は未評価。,coverage-dm-unstructured.md,11,原典照合結果は監査記録参照・番号を要確認
+DM-Unstructured:トピック:Non-core:2a-i,DM,DM-Unstructured,トピック,Non-core,2a-i,入れ子データの符号化・圧縮,部分,189で境界・有効性と辞書の固定例を操作。実際のバイト表現、汎用圧縮や一般の入れ子構造は未評価。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2b-i,DM,DM-Unstructured,トピック,Non-core,2b-i,B 木・スキップ索引・Bloom filter,部分,120で Bloom filter、662で B+ 木、189で入れ子の束数の区画範囲による読み飛ばしを操作。実 DB・一般の索引や性能は未評価。,coverage-dm-unstructured.md,13,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2b-ii,DM,DM-Unstructured,トピック,Non-core,2b-ii,転置索引とビットマップ圧縮,部分,120で単語の転置索引と４冊のビット列・連続区間を操作。半構造データへの適用、実際の圧縮形式や性能は未評価。,coverage-dm-unstructured.md,14,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2b-iii,DM,DM-Unstructured,トピック,Non-core,2b-iii,空間充填曲線による索引,部分,1169で位置と目印を持つ16札を Z 順に並べ、矩形の１区間・複数区間の候補を比較。実際の半構造 DB、連続座標や性能は未評価。,coverage-dm-unstructured.md,15,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2c-本体,DM,DM-Unstructured,トピック,Non-core,2c-本体,OLTP・OLAP 用途での問い合わせ処理,部分,189で入れ子の配達札の個別更新・追加・削除と全件集計、控えの更新を操作。実 DB と一般の処理は未評価。,coverage-dm-unstructured.md,16,原典照合結果は監査記録参照・番号を要確認
+DM-Unstructured:トピック:Non-core:2c-i,DM,DM-Unstructured,トピック,Non-core,2c-i,挿入・選択・更新・削除のトレードオフ,部分,189で更新等に追随しない集計の控えと再集計を比較。一般の選択・更新費用や実性能は未評価。,coverage-dm-unstructured.md,17,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2c-ii,DM,DM-Unstructured,トピック,Non-core,2c-ii,半構造データを扱う製品事例,部分,189で PostgreSQL の JSON 経路取得を３固定例で予測。実 PostgreSQL の実行、MongoDB・Snowflake や一般の製品比較は未評価。,coverage-dm-unstructured.md,18,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:1,FPL,FPL-Abstraction,トピック,KA Core,1,BNF と正規表現,部分,154で正規表現、309・788で固定の文法・拡張記法。一般の記述は未評価。,coverage-fpl-abstraction.md,9,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:2,FPL,FPL-Abstraction,トピック,KA Core,2,プログラムを入力とする翻訳器等,部分,311・315・789で翻訳、型確認と最適化の固定模型。文書生成器や一般の実装は未評価。,coverage-fpl-abstraction.md,10,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:3,FPL,FPL-Abstraction,トピック,KA Core,3,言語の構成要素,部分,字母などの定義と構文・意味の区別は子項目を参照。一般の定義と区別は未評価。,coverage-fpl-abstraction.md,11,原典照合結果は監査記録参照・親子重複候補
@@ -2513,16 +2513,16 @@ OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS 
 OS-Principles:学習成果:CS Core:6,OS,OS-Principles,学習成果,CS Core,6,モード分離が安全性・性能に与える影響,部分,54 の直接操作の制限、381 の故障影響と切替え回数。実性能は未評価。,coverage-os-principles.md,32,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:7,OS,OS-Principles,学習成果,CS Core,7,多重プログラミングでの割込みの利点と欠点,部分,105 の装置待ち、672 の別作業への移行。実費用と欠点の定量評価は未評価。,coverage-os-principles.md,33,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,部分,671 の受付権限・照合。一般の攻撃分析と実 OS は未評価。,coverage-os-principles.md,34,原典照合結果は監査記録参照
-OS-Process:トピック:未記載:1,OS,OS-Process,トピック,未記載,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,部分,依頼53で状態、179・627で共有と分離、385で仮想頁と共有、386で親子を操作。一般の実装やすべての保護境界は未評価。,coverage-os-process.md,9,原典照合結果は監査記録参照・区分を要確認
-OS-Process:トピック:未記載:2,OS,OS-Process,トピック,未記載,2,メモリの構成・区分,部分,依頼388で呼出しの局所領域と明示的に確保する領域の寿命を比較。コード・静的領域など全構成や言語別の実配置は未評価。,coverage-os-process.md,10,原典照合結果は監査記録参照・区分を要確認
-OS-Process:トピック:未記載:3,OS,OS-Process,トピック,未記載,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,部分,依頼386で子の実行内容の置換え、392で共有部品とシンボル解決を操作。実ファイル、検索順や遅延結合は未評価。,coverage-os-process.md,11,原典照合結果は監査記録参照・区分を要確認
-OS-Process:トピック:未記載:4,OS,OS-Process,トピック,未記載,4,ディスパッチとコンテキスト切替え,部分,依頼390で割込み後の保存・選択・復元を操作。実 CPU・OS の全状態と実際の処理費用は未評価。,coverage-os-process.md,12,原典照合結果は監査記録参照・区分を要確認
-OS-Process:トピック:未記載:5,OS,OS-Process,トピック,未記載,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,部分,依頼385で共有枠、389でパイプ、386で終了通知、153で子の起動時に渡す環境情報を比較。一般の IPC・実 API は未評価。,coverage-os-process.md,13,原典照合結果は監査記録参照・区分を要確認
-OS-Process:学習成果:未記載:1,OS,OS-Process,学習成果,未記載,1,並行性を用いるプロセス・スレッドと制御の仮想化,部分,依頼53・390・627で仕事の交代とスレッド・プロセスの固定例。一般の仮想化機構は未評価。,coverage-os-process.md,19,原典照合結果は監査記録参照・区分を要確認
-OS-Process:学習成果:未記載:2,OS,OS-Process,学習成果,未記載,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,部分,依頼390でタイマー後の保存と復元、623で鐘による制御の回復を比較。一般の割込みや実装は未評価。,coverage-os-process.md,20,原典照合結果は監査記録参照・区分を要確認
-OS-Process:学習成果:未記載:3,OS,OS-Process,学習成果,未記載,3,タスクの状態と多数のタスクを管理するデータ構造,部分,依頼391で３仕事の実行待ち列と入出力待ちを操作。一般の状態遷移や管理構造の実装は未評価。,coverage-os-process.md,21,原典照合結果は監査記録参照・区分を要確認
-OS-Process:学習成果:未記載:4,OS,OS-Process,学習成果,未記載,4,タスクのメモリ割当てと長所・短所,部分,依頼387で先頭適合・最小適合と外部断片化を比較。仮想メモリを含む方式全般と実測は未評価。,coverage-os-process.md,22,原典照合結果は監査記録参照・区分を要確認
-OS-Process:学習成果:未記載:5,OS,OS-Process,学習成果,未記載,5,目的に応じた IPC を選びプログラムに適用,部分,依頼389でパイプの操作と３用途の手段・注意点を選択。実プログラムや一般の設計・API は対象外。,coverage-os-process.md,23,原典照合結果は監査記録参照・区分を要確認
+OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,部分,依頼53で状態、179・627で共有と分離、385で仮想頁と共有、386で親子を操作。一般の実装やすべての保護境界は未評価。,coverage-os-process.md,9,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,部分,依頼388で呼出しの局所領域と明示的に確保する領域の寿命を比較。コード・静的領域など全構成や言語別の実配置は未評価。,coverage-os-process.md,10,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:3,OS,OS-Process,トピック,KA Core,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,部分,依頼386で子の実行内容の置換え、392で共有部品とシンボル解決を操作。実ファイル、検索順や遅延結合は未評価。,coverage-os-process.md,11,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:4,OS,OS-Process,トピック,KA Core,4,ディスパッチとコンテキスト切替え,部分,依頼390で割込み後の保存・選択・復元を操作。実 CPU・OS の全状態と実際の処理費用は未評価。,coverage-os-process.md,12,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:5,OS,OS-Process,トピック,KA Core,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,部分,依頼385で共有枠、389でパイプ、386で終了通知、153で子の起動時に渡す環境情報を比較。一般の IPC・実 API は未評価。,coverage-os-process.md,13,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:1,OS,OS-Process,学習成果,KA Core,1,並行性を用いるプロセス・スレッドと制御の仮想化,部分,依頼53・390・627で仕事の交代とスレッド・プロセスの固定例。一般の仮想化機構は未評価。,coverage-os-process.md,19,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:2,OS,OS-Process,学習成果,KA Core,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,部分,依頼390でタイマー後の保存と復元、623で鐘による制御の回復を比較。一般の割込みや実装は未評価。,coverage-os-process.md,20,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:3,OS,OS-Process,学習成果,KA Core,3,タスクの状態と多数のタスクを管理するデータ構造,部分,依頼391で３仕事の実行待ち列と入出力待ちを操作。一般の状態遷移や管理構造の実装は未評価。,coverage-os-process.md,21,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:4,OS,OS-Process,学習成果,KA Core,4,タスクのメモリ割当てと長所・短所,部分,依頼387で先頭適合・最小適合と外部断片化を比較。仮想メモリを含む方式全般と実測は未評価。,coverage-os-process.md,22,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:5,OS,OS-Process,学習成果,KA Core,5,目的に応じた IPC を選びプログラムに適用,部分,依頼389でパイプの操作と３用途の手段・注意点を選択。実プログラムや一般の設計・API は対象外。,coverage-os-process.md,23,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:1,OS,OS-Protection,トピック,CS Core,1,OS セキュリティ機構の概要,部分,54で保護された装置、180で媒体・起動・受付を比較。機構全体は未評価。,coverage-os-protection.md,9,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:2,OS,OS-Protection,トピック,CS Core,2,攻撃と敵対的な振る舞い、スケジューリング等,部分,177で継続到着による飢餓、180で固定された３経路を比較。スケジューリングへの意図的妨害や一般の攻撃は未評価。,coverage-os-protection.md,10,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:3,OS,OS-Protection,トピック,CS Core,3,実 OS の主な脆弱性を検討,部分,491で Dirty COW の概要と架空の競合模型。ほかの脆弱性や実際の手順は未評価。,coverage-os-protection.md,11,原典照合結果は監査記録参照
@@ -2865,11 +2865,11 @@ SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準ア
 SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の境界・依存,部分,224・225で画面・受付・倉庫の依存を比較。一般の設計は未評価。,coverage-se-design.md,20,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,部分,681で受付試験と利用者の段階移行を接続。実チームや大規模開発は未評価。,coverage-se-design.md,21,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,部分,680で重複と変更時の食い違いを比較。一般のコード品質は未評価。,coverage-se-design.md,22,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性,部分,223で規則と結果を比較。一般の API 設計は未評価。,coverage-se-design.md,23,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,部分,223で規則と結果を比較。学びやすさ、API 間の一貫性、一般の API 設計は未評価。,coverage-se-design.md,23,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,部分,227で２操作の失敗時の状態を比較。一般の組合せは未評価。,coverage-se-design.md,24,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,契約・事前事後条件・不変条件,部分,223で操作の規則と６試験を照合。実 API 契約の文書化は未評価。,coverage-se-design.md,25,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,実装方法と分けて操作の影響を記す契約。事前条件・事後条件・不変条件,部分,223で操作の規則と６試験を照合。実 API 契約の文書化は未評価。,coverage-se-design.md,25,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5d,SE,SE-Design,トピック,KA Core,5d,API の拡張性,部分,234で新旧窓口と利用者の互換性、237で既定値が異なる新窓口への移行を比較。一般の拡張設計・実 API は未評価。,coverage-se-design.md,26,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5e,SE,SE-Design,トピック,KA Core,5e,明確で扱いやすいエラー報告,部分,223で拒否と状態保持を選択。一般のエラー表現と実装は未評価。,coverage-se-design.md,27,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5e,SE,SE-Design,トピック,KA Core,5e,明確で予測でき、次の行動が分かるエラー報告。契約違反の通知と、通知せず確実に扱える問題の処理,部分,223で拒否と状態保持を選択。一般のエラー表現や通知せず処理する条件は未評価。,coverage-se-design.md,27,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:6,SE,SE-Design,トピック,KA Core,6,データと時間の不変条件,部分,223で在庫の非負と拒否時の保持を確認。時間の不変条件は未評価。,coverage-se-design.md,28,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:7,SE,SE-Design,トピック,KA Core,7,構造・振る舞いのモデル,部分,226で部品間の伝言と順序を配置。一般のモデル作成は未評価。,coverage-se-design.md,29,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:8a,SE,SE-Design,トピック,KA Core,8a,データ構造の設計,部分,228で固定棚と番号帳の操作を比較。一般の設計は未評価。,coverage-se-design.md,30,原典照合結果は監査記録参照
@@ -3568,22 +3568,22 @@ SF-SEP:トピック:KA Core:3,SF,SF-SEP,トピック,KA Core,3,コンピュー�
 SF-SEP:学習成果:KA Core:1,SF,SF-SEP,学習成果,KA Core,1,知的財産権を説明,未照合,権利一般の説明・検証を確認できていない。,coverage-sf-sep.md,17,原典照合結果は監査記録参照
 SF-SEP:学習成果:KA Core:2,SF,SF-SEP,学習成果,KA Core,2,代表的ライセンスを列挙し違いを比較,部分,依頼269で MIT と GPL-3.0 の固定された条件を比較。自由な列挙、一般の解釈や組合せは未評価。,coverage-sf-sep.md,18,原典照合結果は監査記録参照
 SF-SEP:学習成果:KA Core:3,SF,SF-SEP,学習成果,KA Core,3,代表的なコンピュータ犯罪を列挙,未照合,犯罪の類型を列挙する教材と検証を確認できていない。,coverage-sf-sep.md,19,原典照合結果は監査記録参照
-SPD-Common:トピック:未記載:1-本体,SPD,SPD-Common,トピック,未記載,1-本体,Web・モバイル・ゲーム・ロボット・組込み・対話型の各開発プラットフォームの概要,部分,1325で６分野の視点を比較し、案内ロボットの通信・停止・操作の固定模型に適用。一般の開発環境や実装は未評価。,coverage-spd-common.md,9,原典照合結果は監査記録参照・番号を要確認・区分を要確認
-SPD-Common:トピック:未記載:1a,SPD,SPD-Common,トピック,未記載,1a,入力・センサー・操作・触覚機器,部分,219〜222 で光センサーの固定模型、351 で画面上の入力。実機や触覚機器は未評価。,coverage-spd-common.md,10,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1b-i,SPD,SPD-Common,トピック,未記載,1b-i,計算資源の制約,部分,356 の架空の仕事量と保存・通信との比較。計算能力・費用の体系的比較や実測は未評価。,coverage-spd-common.md,11,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1b-ii,SPD,SPD-Common,トピック,未記載,1b-ii,保存資源の制約,部分,356 の保存上限と圏外要件、保存失敗後の控え削除と再試行の固定模型。実際のプラットフォームの容量や削除挙動は未評価。,coverage-spd-common.md,12,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1b-iii,SPD,SPD-Common,トピック,未記載,1b-iii,メモリの制約,部分,356 で作業メモリの上限と保存容量を区別する固定模型。実機の使用量やメモリ管理は未評価。,coverage-spd-common.md,13,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1b-iv,SPD,SPD-Common,トピック,未記載,1b-iv,通信の制約,部分,354 の圏外と再送、356 の送信回数・待ち時間の模型。実環境は未評価。,coverage-spd-common.md,14,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1c,SPD,SPD-Common,トピック,未記載,1c,安全性・可用性・耐障害性などの要件,部分,353 は復旧と訓練の固定例。全プラットフォームの要件は未評価。,coverage-spd-common.md,15,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:1d,SPD,SPD-Common,トピック,未記載,1d,出力・駆動・触覚機器,部分,219 はセンサーから角度指示を出す固定模型。実機と触覚機器は未評価。,coverage-spd-common.md,16,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:2,SPD,SPD-Common,トピック,未記載,2,固有 API と従来のアプリ構築,部分,354 の通信断と再送の固定模型。実 API によるプログラミングとの比較は未評価。,coverage-spd-common.md,17,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:3,SPD,SPD-Common,トピック,未記載,3,プラットフォーム向け言語の概要,部分,1289で Web の HTML・CSS・JavaScript の固定例を比較。他のプラットフォームの言語や実際の記述は未評価。,coverage-spd-common.md,18,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:4,SPD,SPD-Common,トピック,未記載,4,プラットフォームの制約・要件下でのプログラミング,部分,356 で固定の通信・待ち時間制約を比較。実際のプログラムと安全性は未評価。,coverage-spd-common.md,19,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:トピック:未記載:5,SPD,SPD-Common,トピック,未記載,5,固有言語の学習・習熟方法,未照合,学習方法と実際の習熟の照合が必要。,coverage-spd-common.md,20,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:学習成果:未記載:1,SPD,SPD-Common,学習成果,未記載,1,モバイルプログラミングの制約を列挙,部分,354・356 で通信断と遅れを操作。他の制約や自由な列挙は未評価。,coverage-spd-common.md,26,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:学習成果:未記載:2,SPD,SPD-Common,学習成果,未記載,2,スクリプト言語の特徴を列挙,部分,151で道具の連結と複数入力への繰返し、失敗を区別する固定例を操作。一般の言語の特徴や自由な列挙は未評価。,coverage-spd-common.md,27,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:学習成果:未記載:3,SPD,SPD-Common,学習成果,未記載,3,Web の３層モデルを説明,部分,803 で画面・処理・データの役割と固定の申込みを操作。一般の構成や自由な説明は未評価。,coverage-spd-common.md,28,原典照合結果は監査記録参照・区分を要確認
-SPD-Common:学習成果:未記載:4,SPD,SPD-Common,学習成果,未記載,4,Web の状態維持を説明,部分,354 の端末内の送信待ち、804 の Cookie とサーバー側の記録による状態維持の模型。実装や他の方法は未評価。,coverage-spd-common.md,29,原典照合結果は監査記録参照・区分を要確認
+SPD-Common:トピック:CS Core:1-本体,SPD,SPD-Common,トピック,CS Core,1-本体,Web・モバイル・ゲーム・ロボット・組込み・対話型の各開発プラットフォームの概要,部分,1325で６分野の視点を比較し、案内ロボットの通信・停止・操作の固定模型に適用。一般の開発環境や実装は未評価。,coverage-spd-common.md,9,原典照合結果は監査記録参照・番号を要確認
+SPD-Common:トピック:CS Core:1a,SPD,SPD-Common,トピック,CS Core,1a,入力・センサー・操作・触覚機器,部分,219〜222 で光センサーの固定模型、351 で画面上の入力。実機や触覚機器は未評価。,coverage-spd-common.md,10,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1b-i,SPD,SPD-Common,トピック,CS Core,1b-i,計算資源の制約,部分,356 の架空の仕事量と保存・通信との比較。計算能力・費用の体系的比較や実測は未評価。,coverage-spd-common.md,11,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1b-ii,SPD,SPD-Common,トピック,CS Core,1b-ii,保存資源の制約,部分,356 の保存上限と圏外要件、保存失敗後の控え削除と再試行の固定模型。実際のプラットフォームの容量や削除挙動は未評価。,coverage-spd-common.md,12,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1b-iii,SPD,SPD-Common,トピック,CS Core,1b-iii,メモリの制約,部分,356 で作業メモリの上限と保存容量を区別する固定模型。実機の使用量やメモリ管理は未評価。,coverage-spd-common.md,13,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1b-iv,SPD,SPD-Common,トピック,CS Core,1b-iv,通信の制約,部分,354 の圏外と再送、356 の送信回数・待ち時間の模型。実環境は未評価。,coverage-spd-common.md,14,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1c,SPD,SPD-Common,トピック,CS Core,1c,安全性・可用性・耐障害性などの要件,部分,353 は復旧と訓練の固定例。全プラットフォームの要件は未評価。,coverage-spd-common.md,15,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1d,SPD,SPD-Common,トピック,CS Core,1d,出力・駆動・触覚機器,部分,219 はセンサーから角度指示を出す固定模型。実機と触覚機器は未評価。,coverage-spd-common.md,16,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:2,SPD,SPD-Common,トピック,CS Core,2,固有 API と従来のアプリ構築,部分,354 の通信断と再送の固定模型。実 API によるプログラミングとの比較は未評価。,coverage-spd-common.md,17,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:3,SPD,SPD-Common,トピック,CS Core,3,プラットフォーム向け言語の概要,部分,1289で Web の HTML・CSS・JavaScript の固定例を比較。他のプラットフォームの言語や実際の記述は未評価。,coverage-spd-common.md,18,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:4,SPD,SPD-Common,トピック,CS Core,4,プラットフォームの制約・要件下でのプログラミング,部分,356 で固定の通信・待ち時間制約を比較。実際のプログラムと安全性は未評価。,coverage-spd-common.md,19,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:5,SPD,SPD-Common,トピック,CS Core,5,固有言語の学習・習熟方法,未照合,学習方法と実際の習熟の照合が必要。,coverage-spd-common.md,20,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:1,SPD,SPD-Common,学習成果,CS Core,1,モバイルプログラミングの制約を列挙,部分,354・356 で通信断と遅れを操作。他の制約や自由な列挙は未評価。,coverage-spd-common.md,26,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:2,SPD,SPD-Common,学習成果,CS Core,2,スクリプト言語の特徴を列挙,部分,151で道具の連結と複数入力への繰返し、失敗を区別する固定例を操作。一般の言語の特徴や自由な列挙は未評価。,coverage-spd-common.md,27,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:3,SPD,SPD-Common,学習成果,CS Core,3,Web の３層モデルを説明,部分,803 で画面・処理・データの役割と固定の申込みを操作。一般の構成や自由な説明は未評価。,coverage-spd-common.md,28,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:4,SPD,SPD-Common,学習成果,CS Core,4,Web の状態維持を説明,部分,354 の端末内の送信待ち、804 の Cookie とサーバー側の記録による状態維持の模型。実装や他の方法は未評価。,coverage-spd-common.md,29,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1-本体,SPD,SPD-Embedded,トピック,KA Core,1-本体,組込みシステム固有の特徴の導入,部分,1325で小さな温度監視装置の容量と期限を他のプラットフォームの例と比較。特徴の全体像や実機は未評価。,coverage-spd-embedded.md,9,原典照合結果は監査記録参照・番号を要確認
 SPD-Embedded:トピック:KA Core:1a,SPD,SPD-Embedded,トピック,KA Core,1a,リアルタイム、ソフトリアルタイム、非リアルタイム,部分,依頼133で２仕事の期限を扱い、期限超過を許せるかの違いに触れる。用途別の体系的な比較は未対応,coverage-spd-embedded.md,10,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1b,SPD,SPD-Embedded,トピック,KA Core,1b,メモリや期限などの資源制約,部分,依頼133で期限、387で空き領域の割当を別々に操作。組込み機器全体の資源設計は未対応,coverage-spd-embedded.md,11,原典照合結果は監査記録参照

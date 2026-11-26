@@ -80,11 +80,11 @@
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890"
       }
     },
-    "DM-Unstructured:トピック:未記載:2-本体": {
+    "DM-Unstructured:トピック:Non-core:2-本体": {
       "date": "2026-11-05",
       "status": "部分",
       "document": "docs/curriculum-assessment-dm-unstructured-overview.md",
-      "row_sha256": "ed3fd4ec53c3d3a658b398277f7eaa92234f27b423e14e515dc475fb58c247e6",
+      "row_sha256": "367d032f3ad4c9f545c152f1e8eb3029f48a60234f34291749a6e427ecf26bc6",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/nosql-models.js": "47617c746b8faa207613bbbdc583c1f80a3565a0152aae551a9e51dcfc21f2f9",
