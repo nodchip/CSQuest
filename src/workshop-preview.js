@@ -217,7 +217,7 @@ import {productShape,productShapeCases,replayProductShape} from './endgame-produ
 import {cpuCases,replayCpu} from './endgame-cpu.js';
 import {osCases,replayOs} from './endgame-os.js';
 import {invariantInputs,proofCards,replayInvariant} from './endgame-invariant.js';
-import {parcels,villages,helpers,jobs,modelingOneCases,modelingManyCases,modelingLookupCases,replayModeling} from './endgame-modeling.js';
+import {parcels,villages,helpers,jobs,modelingOneCases,modelingManyCases,modelingLookupCases,loanBoxes,loanTags,loanAttempts,replayModeling} from './endgame-modeling.js';
 import {weatherCases,riskCases,replayAgent} from './endgame-agent.js';
 import {loads,elapsed,replayPerformance} from './endgame-parallel-performance.js';
 import {snapshotCases,mergeCases,releaseCases,replayVersioning} from './endgame-versioning.js';
@@ -3115,9 +3115,33 @@ function modelingLab(kind){
   if(kind==='many')body=`${source}<p>${helpers.map(h=>`${personName[h]}は${manyCase.filter(x=>x.startsWith(`${h}:`)).map(x=>jobName[x.split(':')[1]]).join('と')}`).join('、')}を手伝います。該当する組を選びましょう。もう一度押すと取り消せます。</p><p>中間表の行：${p.pairs.length?p.pairs.map(x=>x.replace(':','・')).join('、'):'なし'}。</p>${p.done?'<p>二つの場面の組を記録しました。</p>':`<div class="actions">${[...helpers].reverse().flatMap(h=>[...jobs].reverse().map(j=>`<button data-modeling-action="pair:${h}:${j}" aria-pressed="${p.pairs.includes(`${h}:${j}`)}">${h} ${personName[h]}・${j} ${jobName[j]}</button>`)).join('')}</div>`}`;
   else body=`${source}<p>中間表の行：${lookupCase.pairs.map(x=>x.replace(':','・')).join('、')}。${lookupCase.job}（${jobName[lookupCase.job]}）を手伝う人をすべて選び、同じ組と名簿にない人の追加も試しましょう。</p><p>人番号と依頼番号の組を主キーにすると、同じ組の重複を防げます。両番号をそれぞれの名簿への外部キーにすると、存在しない番号を防げます。役割や日時ごとに複数行が必要なら別の設計もあります。</p><p>選んだ人：${p.selected.length?p.selected.join('、'):'なし'}。重複の拒否：${p.duplicate?'確認済み':'未確認'}。存在しない人の拒否：${p.missing?'確認済み':'未確認'}。</p>${p.done?'<p>二つの場面を確かめました。重複と参照先の存在は別々に確かめます。</p>':`<div class="actions">${[...helpers].reverse().map(h=>`<button data-modeling-action="select:${h}" aria-pressed="${p.selected.includes(h)}">${h} ${personName[h]}</button>`).join('')}<button data-modeling-action="duplicate">既存の ${lookupCase.duplicate.replace(':','・')} を追加してみる</button><button data-modeling-action="missing">名簿にない 人３・${lookupCase.job} を追加してみる</button></div>`}<p>この模型は削除を扱いません。実際の設計では、参照中の行を削除するときの扱いなども決めます。</p>`;
  }
- app.innerHTML=`<h1>${title}</h1>${dialogue('yuno','記録を見やすく整理して、一緒に確かめましょう。')}<section class="panel"><h2>目標：${kind==='one'?'三つの荷物に村番号を記録する':kind==='many'?'手伝う組をすべて記録する':'手伝う人と二つの条件を確かめる'}</h2><p>進み具合：${p.scene} / 2</p>${body}<p id="modeling-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="modeling-restart">もう一度試す</button>':'<div class="actions"><button data-modeling-action="check" class="primary">記録を確かめる</button><button data-modeling-action="reset">最初から試す</button></div>'}${warning()}<p><button id="modeling-back">谷の記録所へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="modeling-success"><h2 id="modeling-success">依頼達成<span class="success-detail">${title}</span></h2>${dialogue('yuno','つながりを整理できたわ。ありがとう！')}<button id="modeling-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],value=replayModeling(kind,next);if(!value){const status=app.querySelector('#modeling-status');status.textContent=kind==='one'?'各荷物の届け先と選んだ村番号を比べましょう。':kind==='many'?'手伝う人と依頼を比べ、余分な組も確かめましょう。':'指定された依頼の行にある人と、二つの追加の結果を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();modelingLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else{const status=app.querySelector('#modeling-status');status.textContent=action==='duplicate'?'同じ組は主キーの条件で拒否されました。':action==='missing'?'人３は名簿にないため外部キーの条件で拒否されました。':action==='reset'?'この場面を最初の状態に戻しました。':action==='check'?'次の場面を確かめましょう。':'現在の記録を表示しました。';status.focus({preventScroll:true});}};
- app.querySelectorAll('[data-modeling-action]').forEach(button=>button.onclick=()=>act(button.dataset.modelingAction));app.querySelector('#modeling-restart')?.addEventListener('click',()=>{state[key]=[];persist();modelingLab(kind);app.querySelector('#modeling-status').focus({preventScroll:true});});app.querySelector('#modeling-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#modeling-back').onclick=()=>show('valley');
+ const loanPhase=kind==='lookup'&&p.scene===modelingLookupCases.length;
+ if(loanPhase){
+  const heading=text=>`<h3 id="modeling-loan-step" tabindex="-1">${text}</h3>`;
+  const help='<p>保管箱と貸出札は、それぞれ０件か１件だけ対応します。使っていない保管箱や貸出札もあります。貸出表の１行には、使っている箱と札の番号を両方記録します。</p>';
+  const record=([box,tag])=>`箱${box}・札${tag??'なし'}`;
+  if(p.done){
+   body=`${heading('三つの関係を確かめた結果')}<ul>
+    <li>１対１では、貸出表の箱番号を主キーにし、札番号も重複を禁止します。両番号を必須とし、外部キーで名簿にある番号だけを記録できます。</li>
+    <li>１対多では、荷物の行に村番号を一つ記録します。複数の荷物が同じ村を参照できます。</li>
+    <li>多対多では、中間表に人番号と依頼番号を記録します。同じ番号でも、組が異なれば記録できます。</li></ul>
+    <p>貸出表に残った組は ${p.loans.map(record).join('、')} です。箱Ｃと札３のように使っていないものは、名簿にだけ載せます。</p>`;
+  }else if(p.loanStep===null){
+   body=`${heading('１対１を表す貸出表を選ぶ')}${help}
+    <p>箱番号と札番号はどちらも必須で、箱と札の名簿を外部キーで参照します。どの列に重複を許しますか？</p>
+    <div class="actions"><button data-modeling-action="schema:box">箱だけ重複を禁止する</button><button data-modeling-action="schema:pair">箱と札の組だけ重複を禁止する</button><button data-modeling-action="schema:unique">箱と札の各列で重複を禁止する</button></div>`;
+  }else{
+   const attempt=loanAttempts[p.loanStep];
+   body=`${heading('貸出表への追加を判定する')}
+    <p>箱の名簿は ${loanBoxes.join('、')}、札の名簿は ${loanTags.join('、')} です。</p>
+    <p>貸出表の記録は ${p.loans.map(record).join('、')} です。箱番号と札番号は必須で、どちらも同じ番号を再利用できません。</p>
+    <p>${record(attempt)} を追加するとどうなりますか？</p>
+    <div class="actions"><button data-modeling-action="loan:record">追加できる</button><button data-modeling-action="loan:box">箱番号が重複する</button><button data-modeling-action="loan:tag">札番号が重複する</button><button data-modeling-action="loan:reference">名簿に番号がない</button><button data-modeling-action="loan:missing">必要な番号が空欄</button></div>`;
+  }
+ }
+ app.innerHTML=`<h1>${title}</h1>${dialogue('yuno','記録を見やすく整理して、一緒に確かめましょう。')}<section class="panel"><h2>目標：${kind==='one'?'三つの荷物に村番号を記録する':kind==='many'?'手伝う組をすべて記録する':'手伝う人を探し、貸出表の条件を選ぶ'}</h2>${loanPhase?'':`<p>進み具合：${p.scene} / 2</p>`}${body}<p id="modeling-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作して確かめましょう。'}</p>${p.done?'<button id="modeling-restart">もう一度試す</button>':loanPhase?'':'<div class="actions"><button data-modeling-action="check" class="primary">記録を確かめる</button><button data-modeling-action="reset">最初から試す</button></div>'}${warning()}<p><button id="modeling-back">谷の記録所へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="modeling-success"><h2 id="modeling-success">依頼達成<span class="success-detail">${title}</span></h2>${dialogue('yuno','つながりを整理できたわ。ありがとう！')}<button id="modeling-finish" class="primary">結果を見る</button></dialog>`:''}`;
+ const act=action=>{const next=[...history,action],value=replayModeling(kind,next);if(!value){const status=app.querySelector('#modeling-status');status.textContent=loanPhase?(p.loanStep===null?'同じ箱を別の札に、同じ札を別の箱に登録できない条件を選びましょう。':'箱と札の番号が両方あるか、名簿に載っているか、すでに使われていないかを確かめましょう。'):kind==='one'?'各荷物の届け先と選んだ村番号を比べましょう。':kind==='many'?'手伝う人と依頼を比べ、余分な組も確かめましょう。':'指定された依頼の行にある人と、二つの追加の結果を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();modelingLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else{const loanHeading=app.querySelector('#modeling-loan-step');if(loanHeading){loanHeading.focus();return;}const status=app.querySelector('#modeling-status');status.textContent=action==='duplicate'?'同じ組は主キーの条件で拒否されました。':action==='missing'?'人３は名簿にないため外部キーの条件で拒否されました。':action==='reset'?'この場面を最初の状態に戻しました。':action==='check'?'次の場面を確かめましょう。':'現在の記録を表示しました。';status.focus({preventScroll:true});}};
+ app.querySelectorAll('[data-modeling-action]').forEach(button=>button.onclick=()=>act(button.dataset.modelingAction));app.querySelector('#modeling-restart')?.addEventListener('click',()=>{state[key]=[];persist();modelingLab(kind);app.querySelector('#modeling-status').focus({preventScroll:true});});const dialog=app.querySelector('#success-dialog');if(loanPhase)dialog?.addEventListener('close',()=>app.querySelector('#modeling-loan-step').focus());app.querySelector('#modeling-finish')?.addEventListener('click',()=>dialog.close());app.querySelector('#modeling-back').onclick=()=>show('valley');
 }
 function invariantLab(kind){
  const key={trace:'invariantTraceHistory',proof:'invariantProofHistory',compare:'invariantCompareHistory'}[kind],id=`workshop-invariant-${kind}`,title={trace:'数える途中を調べる',proof:'数え方の理由を組み立てる',compare:'止める条件を比べる'}[kind],history=state[key]??[],p=replayInvariant(kind,history);let body='';
