@@ -15,3 +15,6 @@ OS-Devices:outcome:ka-core:5,forge-dmagems-cpu;forge-dmagems-dma;forge-dmagems-c
 PDC-Coordination:topic:cs-core:2.a,harbor-join;harbor-rendezvous-free;harbor-rendezvous-barrier;harbor-rendezvous-compare,docs/endgame-cooperation-audit.md,tests/endgame-rendezvous.test.js,docs/endgame-cooperation-audit.md
 PDC-Coordination:outcome:cs-core:2,harbor-join,docs/endgame-cooperation-audit.md,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
 DM-Modeling:outcome:cs-core:2,valley-modeling-one;valley-modeling-many;valley-modeling-lookup,docs/endgame-modeling-audit.md,tests/endgame-modeling.test.js,docs/endgame-modeling-audit.md
+HCI-Evaluation:topic:cs-core:1.a,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
+HCI-Evaluation:outcome:cs-core:1,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
+HCI-Evaluation:outcome:ka-core:2,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md

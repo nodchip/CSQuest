@@ -7,3 +7,13 @@ CS2023 HCI-Accessibility および HCI-Evaluation（報告書の印字ページ 
 独立レビューで評価を時期だけで分類しないよう修正し、正解位置を変えた。模型の操作を強制しないため、達成時には操作済みと断定しない。読み上げ名の表示は実際の読み上げではないことも明記した。
 
 検証：単体テストと `scripts/endgame-hci.playwright.js`。後者は誤答と再選択、Enter による模型の操作、名前、保存からの再開、達成表示を複数画面幅で確認する。実機のスクリーンリーダーによる確認は未実施。
+
+## CS2023 の評価方法 HCI-Evaluation 1a・学習成果 1 と 2
+
+2026-11-26 に原典の印字178–179頁と現行教材を照合した。「旅人の迷いを調べる」では形成的評価と総括的評価を目的で区別する。改善を目的とする完成間近の案内と、要件を満たすか判定する試作品を比べ、開発時期だけでは評価の種類は決まらないことを確かめる。[CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
+
+案内を作る前には困った経験を聞き、試作品では地図を使う様子を観察して迷った理由を尋ねる。公開前は、初めて来た旅人を対象に、課題・制限時間・助けの有無を揃え、事前に決めた達成基準と結果を比べる方法を選ぶ。試行の７人という結果と８人の基準を比べ、他の利用者について断定せずに判断する。[NIST の形成的評価の資料](https://www.nist.gov/publications/towards-design-effective-formative-test-reports) [NIST の総括的評価の資料](https://www.nist.gov/publications/standard-reporting-format-summative-usability-evaluations)
+
+自由な議論の代わりに、目的・方法・試行結果の解釈を選ぶ。架空の事例を用い、実際の調査、倫理承認、統計的推論は評価しない。
+
+現行の案内所の分類から Edge の幅213・390・1200pxで到達し、誤答、キーボード、途中保存・再開、達成と再挑戦を確認した。以前の達成済みセーブも、新しい問題から進める。操作は `scripts/endgame-hci.playwright.js`、判定は `tests/endgame-usability.test.js` を参照。
