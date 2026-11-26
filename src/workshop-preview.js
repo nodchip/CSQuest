@@ -87,6 +87,7 @@ import {runArchiveBadCharacter,runArchivePatternCosts,runArchivePrefixPattern,ru
 import {runCommonCandidates,runCommonCells,runCommonMemory,runCommonTrace} from './archive-common-work.js';
 import {runRegexBranch,runRegexOptional,runRegexScope,runRegexUnion} from './archive-regex-work.js';
 import {runGateAcceptance,runGateEquivalence,runGateStart,runGateTransitions} from './archive-gate-states.js';
+import {runReductionBuild,runReductionDirection,runReductionEquivalence,runReductionProblems,runReductionRice} from './archive-reductions.js';
 import {runHaltBrief,runHaltBuild,runHaltCode,runHaltDiagonal,runHaltEvidence} from './archive-halting-review.js';
 import {runPumpContext,runPumpContrast,runPumpConverse,runPumpOrder,runPumpRegular} from './archive-pumping.js';
 import {runModelsHalting,runModelsInclusion,runModelsMemory,runModelsRegular,runModelsTape} from './archive-models.js';
@@ -4852,6 +4853,11 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'reduction-build':{button:'archive-reductions-trial',label:'新しい門を動かす',success:'停止に合わせて受理する門を作れました',run:runReductionBuild},
+ 'reduction-direction':{button:'archive-reductions-trial',label:'空かどうかから停止を調べる',success:'帰着の向きと答えの関係を確かめました',run:runReductionDirection},
+ 'reduction-equivalence':{button:'archive-reductions-trial',label:'二つの門を比べる',success:'受理集合の比較で空かを調べました',run:runReductionEquivalence},
+ 'reduction-problems':{button:'archive-reductions-trial',label:'問いの違いを比べる',success:'機械によって判定できる範囲が違うと分かりました',run:runReductionProblems},
+ 'reduction-rice':{button:'archive-reductions-trial',label:'判定したい性質を試す',success:'Rice の定理が当てはまる性質を確かめました',run:runReductionRice},
  'halt-code':{button:'archive-halting-review-trial',label:'手順を番号にして戻す',success:'番号から手順を読み戻せました',run:runHaltCode},
  'halt-build':{button:'archive-halting-review-trial',label:'鏡の両方の答えを試す',success:'鏡と反対に動く手順ができました',run:runHaltBuild},
  'halt-diagonal':{button:'archive-halting-review-trial',label:'自身の番号で試す',success:'両方の答えで矛盾することが分かりました',run:runHaltDiagonal},

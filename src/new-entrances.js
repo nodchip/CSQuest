@@ -22,6 +22,7 @@ import {badCharacterCards,patternCostCards,prefixPatternCards,suffixShiftCards} 
 import {commonCandidateCards,commonCellCards,commonMemoryCards,commonTraceCards} from './archive-common-work.js';
 import {regexBranchCards,regexOptionalCards,regexScopeCards,regexUnionCards} from './archive-regex-work.js';
 import {gateAcceptanceCards,gateEquivalenceCards,gateStartCards,gateTransitionCards} from './archive-gate-states.js';
+import {reductionBuildCards,reductionDirectionCards,reductionEquivalenceCards,reductionProblemCards,reductionRiceCards} from './archive-reductions.js';
 import {haltBriefCards,haltBuildCards,haltCodeCards,haltDiagonalCards,haltEvidenceCards} from './archive-halting-review.js';
 import {pumpContextCards,pumpContrastCards,pumpConverseCards,pumpOrderCards,pumpRegularCards} from './archive-pumping.js';
 import {modelHaltingCards,modelInclusionCards,modelMemoryCards,modelRegularCards,modelTapeCards} from './archive-models.js';
@@ -451,6 +452,17 @@ export const newEntrances={
     mountainFloydCards,[0,2,3],'S から B、B から A、A から G の費用を足しましょう。Z は G への道を持ちます。'),operationTrial:'mountain-all-distances'},
    {...scenario(`片道の費用は ${mountainRewardRoads}。さらに A→B に費用１の道ができました。どの地点間の費用に影響するか、正しい説明を３つ選びましょう。`,
     mountainCycleCards,[0,1,2],'一周の費用が負でも、その循環を途中で使えるかどうかは、出発地と目的地によって変わります。'),operationTrial:'mountain-negative-route'},
+  ]},
+ 'archive-reductions':{region:'archive',title:'受け取る巻物のない門を比べる',goal:'停止するかを問うかわりに、新しい門が受け取る巻物を調べる',person:'aoi',
+  endingAlt:'アオイと旅人が、空の巻物箱と、一枚だけ巻物を受け取る箱を比べる',
+  intro:'作り手が、受け取る巻物のない門を見分けられると話しています。もしその道具を作れたら、どんな機械の停止も分かるでしょうか。元の機械から新しい門を作って調べましょう。',
+  lesson:'帰着では、元の問いの答えを別の問いから得られるよう、入力を変換します。機械の停止を受理集合の空・非空に置き換えると、空かどうかの判定から停止を判定できてしまいます。Rice の定理は、受理集合だけで決まり、場合によって答えが変わる性質にこの限界があることを示します。',
+  scenarios:[
+   {...scenario('元の機械とその入力は決まっています。元が止まれば 0 だけを受理し、止まらなければ何も受理しない門にします。そのための規則を３つ選びましょう。',reductionBuildCards,[0,1,2],'新しい門の入力 0 と、元の機械への固定した入力は別です。停止までの手数に上限を置く必要はありません。'),operationTrial:'reduction-build'},
+   {...scenario('「何も受理しない門か」を判定する道具があると仮定します。元の機械が停止するかを調べるための構成と読み取りを３つ選びましょう。',reductionDirectionCards,[0,2,3],'新しい門が受理する巻物がなければ、元の停止は起きなかったことになります。'),operationTrial:'reduction-direction'},
+   {...scenario('別の道具は、二つの門が同じ集合を受理するかを判定できるとします。この道具で受理集合が空か調べる方法を２つ選びましょう。',reductionEquivalenceCards,[0,2],'比較の相手には、受理する集合が空だと分かっている門を使えます。'),operationTrial:'reduction-equivalence'},
+   {...scenario('停止・受理・空かどうか・等価性は、それぞれどんな問いでしょうか。機械の種類も含め、正しい説明を３つ選びましょう。',reductionProblemCards,[0,1,3],'たとえば拒否して停止する機械では、停止と受理の答えが違います。'),operationTrial:'reduction-problems'},
+   {...scenario('受理集合だけで決まる性質について、どんな機械にも答えられるか調べます。Rice の定理の条件と、停止から帰着する仕組みを３つ選びましょう。',reductionRiceCards,[0,1,2],'まず空の集合で性質の答えを考え、それとは答えが違う受理集合を用意します。'),operationTrial:'reduction-rice'},
   ]},
  'archive-halting-review':{region:'archive',title:'鏡の予言が外れる理由を説明する',goal:'手順を番号で表し、どの機械も判定する鏡が作れるか調べる',person:'aoi',
   endingAlt:'アオイと旅人が、鏡とぜんまい仕掛けの鳥を使って文庫の責任者たちに説明する',

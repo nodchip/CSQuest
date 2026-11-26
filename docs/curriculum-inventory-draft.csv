@@ -652,7 +652,7 @@ AL-Models:トピック:KA Core:8a,AL,AL-Models,トピック,KA Core,8a,正規言
 AL-Models:トピック:KA Core:8b,AL,AL-Models,トピック,KA Core,8b,文脈自由言語・山札機械の限界の証明,検証済み,文脈自由言語の補題を三色の列に適用し、すべての分割で減る色と変わらない色がある理由を選ぶ。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,28,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:9,AL,AL-Models,トピック,KA Core,9,決定可能性,部分,416で停止判定を仮定した矛盾を操作。算術化や一般の問題は未評価。,coverage-al-models.md,29,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:9a,AL,AL-Models,トピック,KA Core,9a,算術化と対角化,検証済み,遷移を自然数に符号化して復元し、自身の番号を使った対角化を操作する。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,30,原典照合結果は監査記録参照
-AL-Models:トピック:KA Core:10,AL,AL-Models,トピック,KA Core,10,帰着可能性と帰着,部分,648で停止問題から空言語判定、899で全入力に対する判定器の性質への構成を操作。一般の構成は未評価。,coverage-al-models.md,31,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:10,AL,AL-Models,トピック,KA Core,10,帰着可能性と帰着,検証済み,元の手順・入力の組を、受理集合が空かどうかを問う記述に変換する。空言語から等価性への変換も行う。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,31,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:11,AL,AL-Models,トピック,KA Core,11,チューリング機械に基づく時間計算量,部分,865の単一記号の処理と、印を複写する機械で遷移の手数を比べる。一般の機械や時間階層は未評価。,coverage-al-models.md,32,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:12,AL,AL-Models,トピック,KA Core,12,領域計算量・Savitch の定理,部分,865で決定性１帯機械の訪問マス、866で中継点分割と領域再利用を扱う。非決定性機械の一般的構成や定理の証明は未評価。,coverage-al-models.md,33,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13,AL,AL-Models,トピック,KA Core,13,計算モデルの等価性,部分,283・646・864で各模型の限定例を扱う。一般の等価性の証明は未評価。,coverage-al-models.md,34,原典照合結果は監査記録参照・親子重複候補
@@ -680,16 +680,16 @@ AL-Models:学習成果:CS Core:5a,AL,AL-Models,学習成果,CS Core,5a,形式モ
 AL-Models:学習成果:CS Core:5b,AL,AL-Models,学習成果,CS Core,5b,言語・文法に含まれる入力と含まれない入力,ゲーム内の代替評価を検証済み,四種類それぞれで、受理または生成できる入力とできない入力を比べる。[検証記録](archive-models-audit.md),coverage-al-models.md,61,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:6,AL,AL-Models,学習成果,CS Core,6,万能チューリング機械,部分,645で限定された規則表を共通機構で模倣。任意の機械や符号化は未評価。,coverage-al-models.md,62,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:7,AL,AL-Models,学習成果,CS Core,7,停止問題の不可能性と実務上の意義を発表,ゲーム内の代替評価を検証済み,万能の停止判定の不可能性と理由、現場の報告方法を、責任者と同僚に向けて順に伝える。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,63,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:8,AL,AL-Models,学習成果,CS Core,8,代表的な計算不能問題,部分,648で機械の受理言語の空判定を扱う。他の例は未評価。,coverage-al-models.md,64,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:8,AL,AL-Models,学習成果,CS Core,8,代表的な計算不能問題,ゲーム内の代替評価を検証済み,停止、受理、空言語、等価性の問いを区別し、有限オートマトンの場合と比べる。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,64,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:9,AL,AL-Models,学習成果,CS Core,9,Church–Turing のテーゼと意義,部分,646で帯と２箱の固定例、テーゼと等価性を比較。一般の説明は未評価。,coverage-al-models.md,65,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:10,AL,AL-Models,学習成果,CS Core,10,不変条件による正しさの証明,部分,69で初期・維持・終了と反例を扱う。自由な証明は未評価。,coverage-al-models.md,66,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:11,AL,AL-Models,学習成果,KA Core,11,各オートマトンの決定性・非決定性,部分,561・565で有限状態の固定例。他の機械は未評価。,coverage-al-models.md,67,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:12,AL,AL-Models,学習成果,KA Core,12,ポンピング補題などによる限界の証明,ゲーム内の代替評価を検証済み,補題の量化の順に札を組み、有限状態と山札の限界を反例で確認する。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,68,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:13,AL,AL-Models,学習成果,KA Core,13,算術化と対角化による停止問題の証明,ゲーム内の代替評価を検証済み,手順の数への符号化、逆に動く手順の構成、自己入力の二つの矛盾を順に確認する。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,69,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:14,AL,AL-Models,学習成果,KA Core,14,既知の決定不能言語から帰着を適用,部分,648の固定構成を操作。一般の帰着の構築は未評価。,coverage-al-models.md,70,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:14,AL,AL-Models,学習成果,KA Core,14,既知の決定不能言語から帰着を適用,ゲーム内の代替評価を検証済み,空言語の機械と常に拒否する機械の組を作り、等価性の判定で空言語を判定できることを確認する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,70,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:15,AL,AL-Models,学習成果,KA Core,15,等価な表記の変換,ゲーム内の代替評価を検証済み,正規表現・有限オートマトンの変換と、文法・プッシュダウンオートマトンの双方向を固定例で操作する。任意の機械や文法の自由な変換は評価外。[検証記録](archive-mirror-rules-audit.md),coverage-al-models.md,71,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:16,AL,AL-Models,学習成果,KA Core,16,Rice の定理と意義,部分,695で非自明な言語の性質と記述上・自明な性質を分類し、０受理への帰着を操作。一般の場合の自由な証明は未評価。,coverage-al-models.md,72,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:17,AL,AL-Models,学習成果,KA Core,17,既知の問題からの帰着による計算不能性の証明例,部分,648で空判定から停止判定を得る矛盾を扱う。一般の証明は未評価。,coverage-al-models.md,73,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:16,AL,AL-Models,学習成果,KA Core,16,Rice の定理と意義,ゲーム内の代替評価を検証済み,受理集合の性質、記述の性質、自明な性質を区別し、空の集合と答えが異なる機械を使って停止から帰着する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,72,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:17,AL,AL-Models,学習成果,KA Core,17,既知の問題からの帰着による計算不能性の証明例,ゲーム内の代替評価を検証済み,空言語の判定結果を反転すると停止を判定できる理由を、両方の例で説明する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,73,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:18,AL,AL-Models,学習成果,KA Core,18,原始・一般再帰関数と機械による実現,部分,646で後者関数、864で最小化と部分性の固定例。関数体系と機械による一般の実現は未評価。,coverage-al-models.md,74,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:19,AL,AL-Models,学習成果,KA Core,19,ラムダ計算と α・β 変換,部分,283で捕捉を避ける名前の変更と簡約を選択。任意の式は未評価。,coverage-al-models.md,75,原典照合結果は監査記録参照
 AL-Models:学習成果:Non-core:20,AL,AL-Models,学習成果,Non-core,20,量子系の公準を例で説明,部分,74・676・677で固定状態と操作を比較。一般の状態と自由な説明は未評価。,coverage-al-models.md,76,原典照合結果は監査記録参照・親子重複候補
