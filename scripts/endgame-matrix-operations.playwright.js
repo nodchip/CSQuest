@@ -41,6 +41,8 @@ async page=>{
       await p.locator('#matrix-finish').click();
       await p.locator('#matrix-back').click();
       await openGroup();
+      const productQuest=p.getByRole('button',{name:/二つの行列を掛けられるか調べる/});
+      if(await productQuest.count())throw Error('product shape exercise unlocked early');
       await quest.click();
       stage='answer and resume';
       const answer=value=>p.locator(`[data-matrixops-action="${value}"]`);
@@ -73,6 +75,33 @@ async page=>{
       await p.locator('#continue').click();
       await openGroup();
       if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('lost completion');
+      stage='product shape';
+      await productQuest.click();
+      const select=value=>p.locator(`[data-productshape-action="${value}"]`);
+      await select('dimensions:left-rows-right-columns').click();
+      if(!await p.locator('#productshape-feedback').evaluate(el=>el===document.activeElement && el.textContent.includes('列数'))){
+        throw Error('missing inner dimension feedback');
+      }
+      const compare='dimensions:left-columns-right-rows';
+      await select(compare).focus();
+      await p.keyboard.press('Enter');
+      await p.reload();
+      await p.locator('#continue').click();
+      await select('shape:2x4').click();
+      for(const shape of ['none','none','4x5','1x1','4x4']){
+        await select(compare).click();
+        await select(`shape:${shape}`).click();
+      }
+      await p.locator('#success-dialog[open] #productshape-finish').click();
+      if(await p.locator('details ol li').count()!==6)throw Error('product shape results missing');
+      if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('product shape overflow');
+      await p.locator('#productshape-restart').click();
+      if(!await select(compare).isVisible()||await p.locator('details ol li').count())throw Error('product shape retry did not reset');
+      await p.locator('#productshape-back').click();
+      await p.reload();
+      await p.locator('#continue').click();
+      await openGroup();
+      if(!(await productQuest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('lost product shape completion');
       results.push({width,ok:errors.length===0,errors});
     }catch(error){
       results.push({width,ok:false,stage,error:String(error),errors});

@@ -438,6 +438,7 @@ export const legacyQuestTitles={
   "garden-matrix-rotate": "矢印を回す",
   "garden-matrix-compare": "変える順番を比べる",
   "garden-matrix-operations": "庭の配置を行列で計算する",
+  "garden-matrix-product-shape": "二つの行列を掛けられるか調べる",
   "garden-vector-add": "灯りの矢印をつなぐ",
   "garden-vector-scale": "同じ向きの道しるべ",
   "garden-vector-basis": "灯り絵を運ぶ",

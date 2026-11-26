@@ -85,7 +85,7 @@ const ordinaryEndgame=[...after].filter(id=>!before.has(id)&&!gardenAdvancedIds.
 const catalogMainStory=Object.values(mainStory).flat();
 const catalogMatches=before.size===61&&new Set(catalogMainStory).size===before.size
   &&catalogMainStory.length===before.size&&catalogMainStory.every(id=>before.has(id))
-  &&ordinaryEndgame.length===532&&gardenAdvancedIds.length===2
+  &&ordinaryEndgame.length===533&&gardenAdvancedIds.length===2
   &&gardenAdvancedIds.every(id=>after.has(id)&&!before.has(id));
 const gardenArt=illustrations(gardenAdvancedIds);
 const gardenStoryEndgame={art:gardenArt,missing:missingFor(gardenArt)};
