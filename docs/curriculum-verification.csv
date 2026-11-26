@@ -18,3 +18,5 @@ DM-Modeling:outcome:cs-core:2,valley-modeling-one;valley-modeling-many;valley-mo
 HCI-Evaluation:topic:cs-core:1.a,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
 HCI-Evaluation:outcome:cs-core:1,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
 HCI-Evaluation:outcome:ka-core:2,guide-usability-lab,docs/endgame-hci-audit.md,tests/endgame-usability.test.js,docs/endgame-hci-audit.md
+SDF-Algorithms:outcome:cs-core:2,archive-complexity-linear;archive-complexity-binary;archive-complexity-compare,docs/endgame-complexity-audit.md,tests/endgame-complexity.test.js,docs/endgame-complexity-audit.md
+SDF-Algorithms:outcome:cs-core:4,archive-complexity-linear;archive-complexity-binary;archive-complexity-compare,docs/endgame-complexity-audit.md,tests/endgame-complexity.test.js,docs/endgame-complexity-audit.md
