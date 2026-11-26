@@ -116,3 +116,11 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .story-progress > .quest-nav-card{margin-top:.7rem}.region-story-event{margin:.8rem 0}.region-story-event h3{margin:.6rem 0}.region-story-event > .quest-nav-card{margin-top:.4rem}
 
 .travel-unlock-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.8rem}.travel-unlock-list li{margin:0;padding:.5rem;border:2px solid #9bb598;border-radius:.7rem;background:#fffef1;text-align:center}.travel-unlock-list img{display:block;width:100%;height:clamp(6rem,20vh,10rem);object-fit:cover;border-radius:.4rem;margin-bottom:.35rem}.travel-unlock .actions{margin-top:1rem}
+.scopelight-program {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: .6rem;
+  border: 1px solid #849c81;
+  border-radius: .4rem;
+  background: #f1f6ee;
+}

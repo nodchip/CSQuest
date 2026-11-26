@@ -4,3 +4,5 @@ AR-Representation:outcome:cs-core:3,forge-signedlamps-minus;forge-signedlamps-ze
 MSF-Discrete:outcome:cs-core:5.b,mountain-ropegcd-first;mountain-ropegcd-second;mountain-ropegcd-third,docs/endgame-rope-gcd-audit.md,tests/endgame-rope-gcd.test.js,docs/endgame-rope-gcd-audit.md
 MSF-Linear:outcome:ka-core:2.c,garden-matrix-product-shape,docs/endgame-product-shape-audit.md,tests/endgame-product-shape.test.js,docs/endgame-product-shape-audit.md
 MSF-Probability:outcome:cs-core:1.c,observatory-eventindependence-balanced;observatory-eventindependence-linked;observatory-eventindependence-disjoint,docs/endgame-event-independence-audit.md,tests/endgame-event-independence.test.js,docs/endgame-event-independence-audit.md
+FPL-Abstraction:topic:ka-core:8,workshop-scopelight-lexical;workshop-scopelight-dynamic;workshop-scopelight-compare,docs/endgame-scope-light-audit.md,tests/endgame-scope-light.test.js,docs/endgame-scope-light-audit.md
+FPL-Abstraction:outcome:ka-core:1,workshop-scopelight-lexical;workshop-scopelight-dynamic;workshop-scopelight-compare,docs/endgame-scope-light-audit.md,tests/endgame-scope-light.test.js,docs/endgame-scope-light-audit.md

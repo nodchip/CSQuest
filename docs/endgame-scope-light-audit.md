@@ -1,5 +1,17 @@
 # FPL-Abstraction：二つの光とスコープ
 
+## CS2023 のトピック 8 と学習成果 1
+
+2026-11-26 に CS2023 印字140–141頁と現行教材を照合した。トピックは静的・動的スコープ、変数の可視性、副作用を扱う。学習成果は短いプログラムを用いて変数のスコープと可視性を例示すること。[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
+
+最初の二つの依頼では、工房と作業部屋の模型で定義位置と呼び出し元を区別する。応用依頼では、同じ名前を持つ内側・外側の変数と、ブロックで宣言した別の名前を含む JavaScript を読む。三つの行について、内側の変数の値４、関数の副作用で１から２になった外側の変数、ブロックの外から参照できない名前による `ReferenceError` を選ぶ。表示したコードそのものを単体テストで実行し、三つの判定と照合した。[JavaScript のブロックの仕様](https://tc39.es/ecma262/#sec-block)
+
+自分でプログラムを書いて示す代わりに、提示されたプログラムの参照先と結果を選ぶ。任意のプログラムでの例示、他の言語の規則、初期化前の参照やクロージャの寿命は評価しない。副作用は外側の変数の変更を例に扱う。
+
+ローカルビルドを Edge の幅213・390・1200pxで確認した。準備済み記録から工房の三依頼を開き、解放、誤答、キーボード操作、コードの幅、途中再開、達成、再挑戦を確認した。以前の達成記録は維持され、履歴の続きで JavaScript の問題を遊べる。操作は `scripts/endgame-scope-light.playwright.js`、判定は `tests/endgame-scope-light.test.js` を参照。
+
+## 当初の監査
+
 原典：[CS2023](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字 pp.140–141、FPL-Abstraction 8 の静的・動的スコープ。旧依頼308 `src/scope-resolution.js` と同じ二つの箱・同じ４条件を現行の工房から操作するため、旧教材と独立の範囲として重複計上しない。現行の再帰や箱の教材はこの二つの名前解決の違いを扱っていない。
 
 工房に光１、作業部屋に光２。読み取り自体には光の局所変数がなく、工房に定義される。工房から直接呼ぶと両方式とも工房１。工房から作業部屋を呼び、その中から読み取りを呼ぶと、静的方式は定義位置の工房１、動的方式は直近の実行中の呼び出し元の作業部屋２。静的スコープについて [MDN の JavaScript の説明](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures)、動的束縛について [GNU Emacs Lisp の説明](https://www.gnu.org/software/emacs/manual/html_node/elisp/Dynamic-Binding.html) を参照。
