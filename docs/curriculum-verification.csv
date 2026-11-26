@@ -133,3 +133,5 @@ SDF-Algorithms:outcome:cs-core:1,archive-algorithm-choice,docs/archive-algorithm
 SDF-Algorithms:outcome:cs-core:3,archive-algorithm-choice,docs/archive-algorithm-choice-audit.md,tests/archive-algorithm-trial.test.js,docs/archive-algorithm-choice-audit.md
 SDF-Fundamentals:topic:cs-core:9,valley-recover-reading,docs/valley-recover-reading-audit.md,tests/valley-recovery-trial.test.js,docs/valley-recover-reading-audit.md
 SDF-Fundamentals:outcome:cs-core:10,valley-recover-reading,docs/valley-recover-reading-audit.md,tests/valley-recovery-trial.test.js,docs/valley-recover-reading-audit.md
+SDF-Fundamentals:topic:cs-core:10,workshop-debug-trace;workshop-debug-breakpoint;workshop-debug-repair;valley-recover-reading,docs/sdf-testing-debugging-audit.md,tests/endgame-debug.test.js,docs/sdf-testing-debugging-audit.md
+SDF-Practices:topic:cs-core:1,tailor-boundary;tailor-validation;tailor-regression;workshop-debug-repair,docs/sdf-testing-debugging-audit.md,tests/endgame-validation.test.js,docs/sdf-testing-debugging-audit.md
