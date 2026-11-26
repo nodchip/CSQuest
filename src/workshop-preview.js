@@ -111,7 +111,7 @@ import {inductionSteps} from './induction.js';
 import {scrolls,searches} from './retrieval.js';
 import {groupLedgerRows,groupLedgerStats,replayGroupLedger} from './endgame-group-ledger.js';
 import {utf8MessageCases,replayUtf8Message} from './endgame-utf8-message.js';
-import {moduloWheelCases,replayModuloWheel} from './endgame-modulo-wheel.js';
+import {modularAnswers,modularPractice,moduloWheelCases,replayModuloWheel} from './endgame-modulo-wheel.js';
 import {replayRayProjection,rayProjectionValues} from './endgame-ray-projection.js';
 import {replayRendezvous} from './endgame-rendezvous.js';
 import {dnsExpiryScenes,replayDnsExpiry} from './endgame-dns-expiry.js';
@@ -2848,13 +2848,78 @@ function rayProjectionLab(kind){
  app.querySelectorAll('[data-rayprojection-action]').forEach(b=>b.onclick=()=>act(b.dataset.rayprojectionAction));app.querySelector('#rayprojection-restart')?.addEventListener('click',()=>{state[key]=[];persist();rayProjectionLab(kind);});app.querySelector('#rayprojection-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#rayprojection-back').onclick=()=>show('garden');
 }
 function moduloWheelLab(kind){
- const key={positive:'moduloPositiveHistory',negative:'moduloNegativeHistory',compare:'moduloCompareHistory'}[kind],id=`garden-modulo-${kind}`,title={positive:'８歩進んでみる',negative:'２歩戻ってみる',compare:'二つの進み方を比べる'}[kind],history=state[key]??[],p=replayModuloWheel(kind,history),cases=moduloWheelCases[kind],steps=cases[p.scene],format=n=>n<0?`${-n}歩戻る`:`${n}歩進む`,summary=p.results.map((r,i)=>`${i+1}つ目：合計 ${r.total}、位置 ${r.position}。`).join(' ');
- let body='';if(p.done)body=`<p>${summary}</p><p>${kind==='compare'?'合計２と12は５の倍数だけ違うため、同じ位置２になりました。':'０から輪を巡った位置を確かめました。'}</p><button id="modulo-wheel-restart">もう一度試す</button>`;
- else if(!steps)body=`<p>${summary}</p><p>二つの最後の位置は同じですか？</p><div class="actions"><button data-modulo-wheel-action="answer:different">異なる</button><button data-modulo-wheel-action="answer:same">同じ</button></div>`;
- else body=`<p>${p.scene+1}つ目の進み方：${steps.map(format).join('、その後 ')}。進行：${p.index} / ${steps.length}。</p><p>現在の位置：${p.position}。合計の歩数：${p.total}。</p><p aria-label="灯りの位置">${[0,1,2,3,4].map(n=>n===p.position?`【${n}：現在】`:String(n)).join(' → ')} → ０に戻る</p>${p.index<steps.length?`<p>指示に合う動きを選びましょう。</p><div class="actions">${[-2,4,8].map(n=>`<button data-modulo-wheel-action="step:${n}">${format(n)}</button>`).join('')}</div>`:`<p>最後の位置を選びましょう。</p><div class="actions">${[2,4,0,3,1].map(n=>`<button data-modulo-wheel-action="position:${n}">${n}</button>`).join('')}</div>`}<button data-modulo-wheel-action="reset">この進み方を最初から</button>`;
- app.innerHTML=`<h1>${title}</h1>${dialogue('nagi','庭の灯りの輪を一緒に巡ろう。')}<section class="panel"><h2>目標：${kind==='compare'?'二つの進み方の最後の位置を比べる':'輪を巡って最後の位置を確かめる'}</h2><p>灯りは０・１・２・３・４の順に並び、４の次は０、０から１歩戻ると４です。０から始めます。進む歩数を正、戻る歩数を負で表します。</p><p>この輪では整数 n を n＝５q＋r、０≦r＜５と書くと、r が位置です。例えば８＝５×１＋３、−２＝５×(−１)＋３なので、８と−２はどちらも位置３です。５を法として合同といいます。</p>${body}${summary?`<p>確かめた結果：${summary}</p>`:''}<p id="modulo-wheel-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'歩数と輪の位置を確かめましょう。'}</p><p>これは５つの位置と決められた歩数の例です。言語の剰余演算子は、負の数の扱いが異なる場合があります。</p>${warning()}<p><button id="modulo-wheel-back">${fourRegions.garden.name}へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="modulo-wheel-success"><h2 id="modulo-wheel-success">依頼達成<span class="success-detail">${title}</span></h2><p>${summary}</p>${dialogue('nagi','灯りの輪を一緒に巡ってくれてありがとう！')}<button id="modulo-wheel-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],value=replayModuloWheel(kind,next);if(!value){const status=app.querySelector('#modulo-wheel-status');status.textContent='指示された歩数と、輪を巡った位置を確かめましょう。';status.focus({preventScroll:true});return;}state[key]=next;if(value.done&&!state.completed.includes(id))state.completed.push(id);persist();moduloWheelLab(kind);if(value.done)app.querySelector('#success-dialog').showModal();else app.querySelector('#modulo-wheel-status').focus({preventScroll:true});};
- app.querySelectorAll('[data-modulo-wheel-action]').forEach(b=>b.onclick=()=>act(b.dataset.moduloWheelAction));app.querySelector('#modulo-wheel-restart')?.addEventListener('click',()=>{state[key]=[];persist();moduloWheelLab(kind);app.querySelector('#modulo-wheel-status').focus({preventScroll:true});});app.querySelector('#modulo-wheel-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#modulo-wheel-back').onclick=()=>show('garden');
+  const key={positive:'moduloPositiveHistory',negative:'moduloNegativeHistory',compare:'moduloCompareHistory'}[kind];
+  const id=`garden-modulo-${kind}`;
+  const title={positive:'８歩進んでみる',negative:'２歩戻ってみる',compare:'二つの進み方を比べる'}[kind];
+  const history=state[key]??[];
+  const p=replayModuloWheel(kind,history);
+  const steps=moduloWheelCases[kind][p.scene];
+  const practice=modularPractice[p.practiceStep];
+  const format=n=>n<0?`${-n}歩戻る`:`${n}歩進む`;
+  const summary=p.results.map((r,i)=>`${i+1}つ目：合計 ${r.total}、位置 ${r.position}。`).join(' ');
+  const question=text=>`<h3 id="modulo-wheel-question" tabindex="-1">${text}</h3>`;
+  const button=(action,label)=>`<button data-modulo-wheel-action="${action}">${label}</button>`;
+  const choiceLabel=value=>value==='none'?'当てはまる数はない':String(value).replaceAll(',',' と ');
+  const explain=item=>{
+    const answers=modularAnswers(item);
+    if(item.value!==undefined){
+      const remainder=answers[0], quotient=(item.value-remainder)/item.modulus;
+      return `普通に計算すると ${item.value}。${item.modulus} × (${quotient}) ＋ ${remainder} と表せるので、位置は ${remainder} です。`;
+    }
+    if(!answers.length)return '４を何倍かしても偶数です。６の倍数を引いても偶数なので、余りを１にはできません。';
+    const checks=answers.map(x=>`${item.factor} × ${x} は ${item.factor*x}`).join('、');
+    return `${checks}。${item.modulus} で割ると余りは ${item.target} なので、答えは ${choiceLabel(answers.join(','))} です。`;
+  };
+  let body;
+  if(p.done){
+    const review=kind==='compare'?`<p>合計２と12は５の倍数だけ違うため、同じ位置２になりました。</p>
+      <ol>${modularPractice.map(item=>`<li><strong>法 ${item.modulus} で ${item.expression}。</strong> ${explain(item)}</li>`).join('')}</ol>
+      <p>掛け算の逆元が存在するのは、掛ける数と法の最大公約数が１のときです。逆元がないとき、掛け算を元に戻す式には、解がない場合や複数ある場合があります。</p>`:'';
+    body=`${question('確かめた結果')}<p>${summary}</p>${review}<button id="modulo-wheel-restart">もう一度試す</button>`;
+  }else if(practice){
+    const {title,expression,modulus,hint,target}=practice;
+    const positions=Array.from({length:modulus},(_,i)=>i);
+    const choices=practice.options??(target===undefined?positions:[...positions,'none']);
+    const previous=modularPractice[p.practiceStep-1];
+    body=`${question(title)}<p>${previous?explain(previous):'輪の位置の数を法といいます。法を変えると同じ計算でも位置が変わります。'}</p>
+      <p>法は ${modulus} です。輪の位置は０から ${modulus-1} まであります。</p>
+      <p>${expression} ${target===undefined?'の結果はどの位置ですか？':'を満たす x はどれですか？'}</p>
+      <p>${hint}</p><div class="actions">${choices.map(value=>button(`practice:${value}`,choiceLabel(value))).join('')}</div>`;
+  }else if(!steps){
+    body=`${question('二つの最後の位置は同じ？')}<p>${summary}</p><div class="actions">${button('answer:different','異なる')}${button('answer:same','同じ')}</div>`;
+  }else{
+    const moving=p.index<steps.length;
+    body=`${question(moving?'指示に合う動きを選ぶ':'最後の位置を選ぶ')}
+      <p>${p.scene+1}つ目の進み方：${steps.map(format).join('、その後 ')}。進行：${p.index} / ${steps.length}。</p>
+      <p>現在の位置：${p.position}。合計の歩数：${p.total}。</p>
+      <p>${[0,1,2,3,4].map(n=>n===p.position?`【${n}：現在】`:String(n)).join(' → ')} → ０に戻る</p>
+      <div class="actions">${moving?[-2,4,8].map(n=>button(`step:${n}`,format(n))).join(''):[2,4,0,3,1].map(n=>button(`position:${n}`,n)).join('')}</div>${button('reset','この進み方を最初から')}`;
+  }
+  const introduction=p.practiceStep===null?'<p>灯りは０・１・２・３・４の順に並び、４の次は０、０から１歩戻ると４です。０から始めます。進む歩数を正、戻る歩数を負で表します。</p><p>この輪では整数 n を n＝５q＋r、０≦r＜５と書くと、r が位置です。例えば８＝５×１＋３、−２＝５×(−１)＋３なので、８と−２はどちらも位置３です。５を法として合同といいます。</p>':'';
+  app.innerHTML=`<h1>${title}</h1>${dialogue('nagi','庭の灯りの輪を一緒に巡ろう。')}<section class="panel"><h2>目標：${kind==='compare'?'灯りの輪の位置を比べ、法を変えて計算する':'輪を巡って最後の位置を確かめる'}</h2>${introduction}${body}<p id="modulo-wheel-status" role="status" tabindex="-1"></p>${warning()}<p><button id="modulo-wheel-back">${fourRegions.garden.name}へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="modulo-wheel-success"><h2 id="modulo-wheel-success">依頼達成<span class="success-detail">${title}</span></h2><p>${kind==='compare'?'法を変えながら、灯りの輪の位置を求めました。':summary}</p>${dialogue('nagi','灯りの輪を一緒に巡ってくれてありがとう！')}<button id="modulo-wheel-finish" class="primary">結果を見る</button></dialog>`:''}`;
+  const focusQuestion=()=>app.querySelector('#modulo-wheel-question').focus();
+  const act=action=>{
+    const next=[...history,action];
+    const value=replayModuloWheel(kind,next);
+    if(!value){
+      const status=app.querySelector('#modulo-wheel-status');
+      status.textContent=practice?.hint??'指示された歩数と、輪を巡った位置を確かめましょう。';
+      status.focus();
+      return;
+    }
+    state[key]=next;
+    if(value.done&&!state.completed.includes(id))state.completed.push(id);
+    persist();
+    moduloWheelLab(kind);
+    if(value.done)app.querySelector('#success-dialog').showModal();
+    else focusQuestion();
+  };
+  app.querySelectorAll('[data-modulo-wheel-action]').forEach(b=>b.onclick=()=>act(b.dataset.moduloWheelAction));
+  app.querySelector('#modulo-wheel-restart')?.addEventListener('click',()=>{state[key]=[];persist();moduloWheelLab(kind);focusQuestion();});
+  const dialog=app.querySelector('#success-dialog');
+  dialog?.addEventListener('close',focusQuestion);
+  app.querySelector('#modulo-wheel-finish')?.addEventListener('click',()=>dialog.close());
+  app.querySelector('#modulo-wheel-back').onclick=()=>show('garden');
 }
 function crystalClusterLab(kind){
  const key={far:'clusterFarHistory',near:'clusterNearHistory',compare:'clusterCompareHistory'}[kind],id=`observatory-cluster-${kind}`,title={far:'離れた中心から分ける',near:'近い中心から分ける',compare:'二つの始め方を比べる'}[kind],history=state[key]??[],p=replayCrystalCluster(kind,history),s=p.state,fmt=x=>Math.abs(x-19/3)<1e-9?'19/3（約6.33）':String(x),summary=p.results.map(r=>`${r.mode==='far'?'離れた中心':'近い中心'}：${['０','１','２','３'][r.rounds]}回、中心 ${r.centers.map(fmt).join('・')}。`).join(' ');
