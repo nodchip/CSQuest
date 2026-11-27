@@ -23,6 +23,7 @@ import {countTrials,drawCountDistribution} from './observatory-lamp-counts.js';
 import {clockTrials,drawLampCdf} from './observatory-clock-waits.js';
 import {bellTrials} from './observatory-bell-conditions.js';
 import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
+import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4974,6 +4975,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-tools-prediction':{button:'observatory-forecast-tools-trial',label:'記録を数えて次を予測する',success:'記録から推定するときと模型から予測するときを区別できました',run:forecastToolTrials.prediction.run},
+ 'msf-tools-collision':{button:'observatory-forecast-tools-trial',label:'三冊が別の箱に入る場合を数える',success:'少なくとも二冊が重なる確率を求められました',run:forecastToolTrials.collision.run},
+ 'msf-tools-model':{button:'observatory-forecast-tools-trial',label:'模型と実際の仕分け方を比べる',success:'箱が均等に使われるという仮定を確かめられました',run:forecastToolTrials.model.run},
+ 'msf-tools-assignment':{button:'observatory-forecast-tools-trial',label:'両端の旗の色を比べる',success:'色が違う塔を結ぶ三本を確認できました',run:forecastToolTrials.assignment.run},
+ 'msf-tools-expectation':{button:'observatory-forecast-tools-trial',label:'すべての組で橋を数える',success:'橋ごとの期待値から全体の平均を求められました',run:forecastToolTrials.expectation.run},
+ 'msf-tools-retry':{button:'observatory-forecast-tools-trial',label:'独立に三回試す確率を求める',success:'試行を増やすと成功の確率がどう変わるか分かりました',run:forecastToolTrials.retry.run},
  'msf-averages-near':{button:'observatory-lamp-averages-trial',label:'同じ幅に入る割合を比べる',success:'回数が増えると平均が近づく確率を確かめられました',run:averageTrials.near.run,draw:drawAverageSummary},
  'msf-averages-shared':{button:'observatory-lamp-averages-trial',label:'一回の結果を写す場合を試す',success:'独立な試行との違いを確認できました',run:averageTrials.shared.run},
  'msf-averages-shrink':{button:'observatory-lamp-averages-trial',label:'16回と64回のばらつきを比べる',success:'標準偏差が縮む割合を求められました',run:averageTrials.shrink.run},

@@ -656,3 +656,6 @@ MSF-Probability:outcome:cs-core:5.b,observatory-bell-conditions,docs/observatory
 MSF-Probability:outcome:cs-core:5.c,observatory-bell-conditions,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,docs/observatory-bell-conditions-audit.md
 MSF-Probability:topic:cs-core:4,observatory-lamp-averages,docs/observatory-lamp-averages-audit.md,tests/observatory-lamp-averages.test.js,docs/observatory-lamp-averages-audit.md
 MSF-Probability:outcome:cs-core:4.c,observatory-lamp-averages,docs/observatory-lamp-averages-audit.md,tests/observatory-lamp-averages.test.js,docs/observatory-lamp-averages-audit.md
+MSF-Probability:topic:cs-core:6,observatory-forecast-tools,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,docs/observatory-forecast-tools-audit.md
+MSF-Probability:outcome:cs-core:6.a,observatory-forecast-tools,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,docs/observatory-forecast-tools-audit.md
+MSF-Probability:outcome:cs-core:6.b,observatory-forecast-tools,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,docs/observatory-forecast-tools-audit.md
