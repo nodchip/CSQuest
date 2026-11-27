@@ -1,3 +1,4 @@
+import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
@@ -1121,6 +1122,18 @@ export const newEntrances={
    {...scenario('同じ仕事で記録を８回読み、３回は手元の棚にありません。毎回の確認は１ ns。ミスで追加20 ns の場合と、追加50 ns の場合では、全体で何 ns かかりますか？一度に１件ずつ実行します。',memoryProcessingTrials.penalty.choices,[memoryProcessingTrials.penalty.answer],'確認は８回、追加の待ち時間が掛かるのは３回です。'),operationTrial:'ar-processing-penalty'},
    {...scenario('実際のブラウザーでも読み方を比べます。次に読む番地は、今の番地に入っています。近い順をたどる場合と、ばらばらの順をたどる場合に、所要時間以外でそろえる条件は？',memoryProcessingTrials.sample.choices,[memoryProcessingTrials.sample.answer],'同じ番地の数と同じ計算で比べます。一方だけ最初に測る影響も考えます。'),operationTrial:'ar-processing-sample'},
    {...scenario('実際に測った結果を受け取りました。この時間から、どこまで言えるでしょうか？',memoryProcessingTrials.limits.choices,[memoryProcessingTrials.limits.answer],'ブラウザーで測ったのは、記憶だけを切り離した値ではありません。実行環境と時計の細かさも関わります。'),operationTrial:'ar-processing-limits'},
+  ]},
+ 'forge-virtual-workbenches':{region:'forge',title:'一つの炉で二つの作業場を分ける',goal:'二つの道具の番地を分け、必要な記憶と作業時間を割り当てる',person:'akari',
+  endingAlt:'一つの炉から二つの作業台へ道が延び、アカリと見習いたちがそれぞれの記録を確かめる',
+  intro:'大きな炉で、古い土台が必要な道具と、新しい土台で動く道具を動かすよ。同じ番号を使う記録もあるけど、それぞれの場所に届いてほしい。片方が忙しくても、もう片方の仕事を続けられるか調べてくれる？',
+  lesson:'仮想メモリは仕事ごとの番地を物理的な枠へ対応させ、権限、必要な頁の読込み、共有と入替えを管理します。仮想マシンではゲストとホストで二段階の変換を使う方式があります。処理時間をどのように分けるかで、一つの作業の速さと予測しやすさが変わります。',
+  scenarios:[
+   {...scenario('１頁は256バイト。琥珀と青の炉の仕事はどちらも仮想番地670を読み、各ゲストの頁２は枠１に対応します。ホストではこの枠を、琥珀は実際の枠５、青は枠７に割り当てています。どの番地を読みますか？',forgeVirtualTrials.address.choices,[forgeVirtualTrials.address.answer],'番地を256で割った余りは、どの頁へ移っても同じです。ゲストの変換とホストの変換を続けて行います。'),operationTrial:'sf-virtual-address'},
+   {...scenario('琥珀の炉の頁３は主記憶にあり、読取りだけが許されています。頁４の読取りは許されていますが、その頁はまだ主記憶にありません。頁３への書込みと頁４の読取りをどう扱いますか？',forgeVirtualTrials.protect.choices,[forgeVirtualTrials.protect.answer],'主記憶にあるかと、その操作が許されるかは別の条件です。頁４を用意できる場合もあります。'),operationTrial:'sf-virtual-protect'},
+   {...sequence('頁４を読もうとした命令が止まり、OS に頁がないことが伝わりました。読み直せるように、OS が行う操作の順番を並べましょう。',faultSteps,faultAnswer,'番地と権限を確認し、枠を用意して内容を読み込みます。対応表を更新してから、止まった命令を再開します。'),operationTrial:'sf-virtual-fault'},
+   {...scenario('二つの仕事は同じ番号を使います。別々の記録を守り、必要な場合だけ同じ内容を共有し、不足した記憶も補いたいです。仮想メモリを管理する仕組みが担う役割をすべて選びましょう。',managementCards,managementAnswer,'番地の対応、権限、アクセスに必要な頁、物理枠の割当てと入替えを確かめます。'),operationTrial:'sf-virtual-management'},
+   {...scenario('古い道具は土台１のカーネルを、新しい道具は土台２のカーネルを必要とします。ホストでそのまま使える土台は２です。両方を動かすための構成を選びます。',forgeVirtualTrials.machines.choices,[forgeVirtualTrials.machines.answer],'カーネルを共有する構成と、別のカーネルをゲストとして起動できる構成を区別します。'),operationTrial:'sf-virtual-machines'},
+   {...scenario('炉は１刻に４個まで処理できます。Ａは毎回４個の仕事を頼み、Ｂは休むか３個を頼みます。Ｂを優先して４個を共用する場合と、各自が２個までの枠を持つ場合を試します。Ｂが忙しくてもＡが２個を終えられる割当ては？',forgeVirtualTrials.budgets.choices,[forgeVirtualTrials.budgets.answer],'Ｂから頼まれた数を先に引く場合と、Ｂへの割当てを２個までにする場合で、Ａが使える枠を比べます。'),operationTrial:'sf-virtual-budgets'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

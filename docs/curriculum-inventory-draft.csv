@@ -838,7 +838,7 @@ AR-Memory:トピック:CS Core:9c,AR,AR-Memory,トピック,CS Core,9c,データ
 AR-Memory:トピック:KA Core:10,AR,AR-Memory,トピック,KA Core,10,メモリ内処理,検証済み,専用の記憶の３作業行で列ごとの多数決を行い、定数で AND・OR を選ぶ。入出力が装置外を通る量と前提を比較する。,coverage-ar-memory.md,25,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:1,AR,AR-Memory,学習成果,CS Core,1,図から記憶技術と相対的な費用・性能を特定,ゲーム内の代替評価を検証済み,記憶階層の図を読み、SRAM、DRAM、SSD の用途と相対的な速さ、枠の費用を区別する。,coverage-ar-memory.md,31,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:2,AR,AR-Memory,学習成果,CS Core,2,メモリ遅延の実行時間への影響を計測,ゲーム内の代替評価を検証済み,代替評価。定めたミス遅延の違いで全体の時間を求め、ブラウザーで同じ個数の二つの読み方を実測する。実機の遅延を分離する能力は評価外。,coverage-ar-memory.md,32,原典照合結果は監査記録参照
-AR-Memory:学習成果:CS Core:3,AR,AR-Memory,学習成果,CS Core,3,仮想記憶管理の機能を列挙,部分,40 の固定変換。管理機能の一般的な列挙は未評価。,coverage-ar-memory.md,33,原典照合結果は監査記録参照
+AR-Memory:学習成果:CS Core:3,AR,AR-Memory,学習成果,CS Core,3,仮想記憶管理の機能を列挙,ゲーム内の代替評価を検証済み,代替評価。番地変換、権限・共有、頁の読込み、枠の割当てと入替えを選ぶ。任意の実装での機能列挙は評価外。,coverage-ar-memory.md,33,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:4,AR,AR-Memory,学習成果,CS Core,4,複数構成・命令とデータの参照混合で平均アクセス時間を計算,ゲーム内の代替評価を検証済み,代替評価。合計２枠で命令とデータを共通・別々に保ち、命令４対データ４と命令７対データ１の平均を求める。自由な計算と実機は評価外。,coverage-ar-memory.md,34,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:1,AR,AR-Organization,トピック,KA Core,1,単純なデータパスとパイプライン、ハザード検出・解決,部分,158 で１つの依存と待機・転送を比較。一般の設計や他のハザードは未評価。,coverage-ar-organization.md,9,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:2,AR,AR-Organization,トピック,KA Core,2,制御装置,部分,1033で固定回路とマイクロプログラムの２刻の信号を比較。一般の制御装置設計は未評価。,coverage-ar-organization.md,10,原典照合結果は監査記録参照・親子重複候補
@@ -3524,15 +3524,15 @@ SF-Performance:トピック:CS Core:2,SF,SF-Performance,トピック,CS Core,2,�
 SF-Performance:トピック:CS Core:3,SF,SF-Performance,トピック,CS Core,3,複数システムにおけるキャッシュと一貫性,部分,依頼104の共有値と無効化は固定模型。実プロトコルや各システムでの一貫性は未評価。,coverage-sf-performance.md,13,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:4,SF,SF-Performance,トピック,CS Core,4,プロセッサの記憶階層の導入,検証済み,レジスター、L1、L2、主記憶、SSD を並べて使い方を区別し、SRAM・DRAM の配置を費用と待ち時間で選ぶ。,coverage-sf-performance.md,14,原典照合結果は監査記録参照
 SF-Performance:トピック:KA Core:5,SF,SF-Performance,トピック,KA Core,5,平均メモリアクセス時間の式,検証済み,確認時間とミス時だけ加わる費用から平均を求め、２段目に進む場合は条件付きミス率で計算する。,coverage-sf-performance.md,15,原典照合結果は監査記録参照
-SF-Performance:トピック:KA Core:6,SF,SF-Performance,トピック,KA Core,6,仮想化と隔離の理由,部分,依頼135で共有カーネルと別ゲストの互換性、２ VM の架空の資源上限と処理数を比較。実際の保護や性能保証は未評価。,coverage-sf-performance.md,16,原典照合結果は監査記録参照
-SF-Performance:トピック:KA Core:7,SF,SF-Performance,トピック,KA Core,7,仮想メモリによる間接参照,部分,依頼40・385で仮想頁から物理枠への対応を操作。一般のページング機構は未評価。,coverage-sf-performance.md,17,原典照合結果は監査記録参照
-SF-Performance:トピック:KA Core:8,SF,SF-Performance,トピック,KA Core,8,仮想メモリと VM の実装方法,部分,依頼40・135は頁表と環境の固定模型。一般の VM・仮想メモリの実装や実機は未評価。,coverage-sf-performance.md,18,原典照合結果は監査記録参照
+SF-Performance:トピック:KA Core:6,SF,SF-Performance,トピック,KA Core,6,仮想化と隔離の理由,検証済み,異なるカーネルを必要とする道具を別のゲストに置き、別々の枠への変換と、処理数の変化を抑える割当てを比べる。,coverage-sf-performance.md,16,原典照合結果は監査記録参照
+SF-Performance:トピック:KA Core:7,SF,SF-Performance,トピック,KA Core,7,仮想メモリによる間接参照,検証済み,同じ番地と頁内位置から、ゲストの頁表とホスト側の割当てを通じて異なる物理枠へ変換する。,coverage-sf-performance.md,17,原典照合結果は監査記録参照
+SF-Performance:トピック:KA Core:8,SF,SF-Performance,トピック,KA Core,8,仮想メモリと VM の実装方法,検証済み,権限と頁の有無の区別、フォールト後の読込みと対応表の更新、ゲストとホストの二段階変換を操作する。,coverage-sf-performance.md,18,原典照合結果は監査記録参照
 SF-Performance:学習成果:CS Core:1,SF,SF-Performance,学習成果,CS Core,1,メモリ・ディスク・ネットワークの遅延の内訳を説明,ゲーム内の代替評価を検証済み,代替評価。主記憶、ディスク、塔で待つ項目ごとに値を見て、待ち行列や送出速度を変えた経路を選ぶ。実機と自由な説明は評価外。,coverage-sf-performance.md,24,原典照合結果は監査記録参照
 SF-Performance:学習成果:CS Core:2,SF,SF-Performance,学習成果,CS Core,2,局所性と性能の関係を説明,ゲーム内の代替評価を検証済み,時間的・空間的局所性を示す二つの読み方を比較し、命中を増やす並べ方を選ぶ。自由な説明は評価外。,coverage-sf-performance.md,25,原典照合結果は監査記録参照
 SF-Performance:学習成果:CS Core:3,SF,SF-Performance,学習成果,CS Core,3,平均アクセス時間を計算し容量・ヒット率・時間の兼ね合いを説明,ゲーム内の代替評価を検証済み,代替評価。３構成と２段階のキャッシュで、確認時間と条件付きミス率から平均を選ぶ。自由な計算・説明は評価外。,coverage-sf-performance.md,26,原典照合結果は監査記録参照
-SF-Performance:学習成果:KA Core:4,SF,SF-Performance,学習成果,KA Core,4,実行環境の隔離・保護の重要性を説明,部分,依頼385で別枠と共有枠を比較。一般の VM の保護や自由な説明は未評価。,coverage-sf-performance.md,27,原典照合結果は監査記録参照
-SF-Performance:学習成果:KA Core:5,SF,SF-Performance,学習成果,KA Core,5,間接参照による専用資源の見かけを説明,部分,依頼385の同じ仮想頁から異なる物理枠への固定対応。専用機械全体の見かけや自由な説明は未評価。,coverage-sf-performance.md,28,原典照合結果は監査記録参照
-SF-Performance:学習成果:KA Core:6,SF,SF-Performance,学習成果,KA Core,6,別 VM の２アプリの性能分離を評価,部分,依頼135で４条件の１刻の処理数と未使用容量を比較。固定した優先順・上限の模型で、実 VM の実測や一般的な性能分離は未評価。,coverage-sf-performance.md,29,原典照合結果は監査記録参照
+SF-Performance:学習成果:KA Core:4,SF,SF-Performance,学習成果,KA Core,4,実行環境の隔離・保護の重要性を説明,ゲーム内の代替評価を検証済み,代替評価。同じ番号でも他の仕事の記録を使わない対応と、仕事量が変わっても処理数を保つ割当てを選ぶ。,coverage-sf-performance.md,27,原典照合結果は監査記録参照
+SF-Performance:学習成果:KA Core:5,SF,SF-Performance,学習成果,KA Core,5,間接参照による専用資源の見かけを説明,ゲーム内の代替評価を検証済み,代替評価。同じゲスト内の番地に別々の物理領域を割り当て、物理装置を共有しても独立した記録を使えることを確かめる。,coverage-sf-performance.md,28,原典照合結果は監査記録参照
+SF-Performance:学習成果:KA Core:6,SF,SF-Performance,学習成果,KA Core,6,別 VM の２アプリの性能分離を評価,ゲーム内の代替評価を検証済み,代替評価。１刻４枠の装置で B の仕事量を変え、共用と固定枠で A・B の処理数と余りを比べる。実 VM の性能計測は評価外。,coverage-sf-performance.md,29,原典照合結果は監査記録参照
 SF-Reliability:トピック:CS Core:1,SF,SF-Reliability,トピック,CS Core,1,バグ・故障・障害の区別,部分,依頼23で門の書き間違い、記憶破損、内部結果と約束違反を比較。一般の分類と障害連鎖は未評価。,coverage-sf-reliability.md,9,原典照合結果は監査記録参照
 SF-Reliability:トピック:CS Core:2,SF,SF-Reliability,トピック,CS Core,2,信頼性と可用性,部分,依頼108で同じ稼働割合の２記録と４刻連続の航海を比較。一般の確率モデルや将来の推定は未対応。,coverage-sf-reliability.md,10,原典照合結果は監査記録参照
 SF-Reliability:トピック:CS Core:3,SF,SF-Reliability,トピック,CS Core,3,冗長性による信頼性,部分,再送・符号・複製の固定例は子項目に記載。一般の信頼性設計は未評価。,coverage-sf-reliability.md,11,原典照合結果は監査記録参照・親子重複候補

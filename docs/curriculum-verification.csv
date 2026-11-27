@@ -519,3 +519,10 @@ AR-Memory:topic:cs-core:9.b,forge-memory-recovery,docs/forge-memory-recovery-aud
 AR-Memory:topic:cs-core:9.c,forge-memory-recovery,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,docs/forge-memory-recovery-audit.md
 AR-Memory:topic:ka-core:10,forge-memory-processing,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,docs/forge-memory-processing-audit.md
 AR-Memory:outcome:cs-core:2,forge-memory-processing,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,docs/forge-memory-processing-audit.md
+AR-Memory:outcome:cs-core:3,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:topic:ka-core:6,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:topic:ka-core:7,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:topic:ka-core:8,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:outcome:ka-core:4,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:outcome:ka-core:5,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md
+SF-Performance:outcome:ka-core:6,forge-virtual-workbenches,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,docs/forge-virtual-workbenches-audit.md

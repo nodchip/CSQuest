@@ -1,3 +1,4 @@
+import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
@@ -5007,6 +5008,12 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'sf-virtual-address':{button:'forge-virtual-workbenches-trial',label:'二つの炉の番地を順に変換する',success:'同じ仮想番地を別々の物理枠へ置けました',run:forgeVirtualTrials.address.run},
+ 'sf-virtual-protect':{button:'forge-virtual-workbenches-trial',label:'主記憶と権限を確かめる',success:'書けない頁と、用意すれば読める頁を区別できました',run:forgeVirtualTrials.protect.run},
+ 'sf-virtual-fault':{button:'forge-virtual-workbenches-trial',label:'止まった読取りを再開する',success:'頁を確保し、止まった命令を続けられました',run:forgeFaultSequence},
+ 'sf-virtual-management':{button:'forge-virtual-workbenches-trial',label:'二つの仕事で記憶を管理する',success:'番地の対応表、権限、入替えを組み合わせられました',run:forgeManagementTrial},
+ 'sf-virtual-machines':{button:'forge-virtual-workbenches-trial',label:'二つの道具の動作を確かめる',success:'それぞれに必要な土台で道具を動かせました',run:forgeVirtualTrials.machines.run},
+ 'sf-virtual-budgets':{button:'forge-virtual-workbenches-trial',label:'Ｂが休む場合と忙しい場合を比べる',success:'Ａが２個を処理できる割当てを選べました',run:forgeVirtualTrials.budgets.run},
  'ar-processing-and':{button:'forge-memory-processing-trial',label:'作業行の多数決で共通する模様を調べる',success:'両方に１がある列を残せました',run:memoryProcessingPlans.and.run},
  'ar-processing-or':{button:'forge-memory-processing-trial',label:'作業行の多数決でどちらかの模様を調べる',success:'どちらかに１がある列を残せました',run:memoryProcessingPlans.or.run},
  'ar-processing-traffic':{button:'forge-memory-processing-trial',label:'記憶と計算器の間を通る行を数える',success:'処理する場所で運ぶ内容が変わることを確かめました',run:memoryProcessingTrials.traffic.run},

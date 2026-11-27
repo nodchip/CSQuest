@@ -1103,3 +1103,10 @@ AR-Memory:トピック:CS Core:9b,forge-memory-recovery,検証済み,可逆な�
 AR-Memory:トピック:CS Core:9c,forge-memory-recovery,検証済み,訂正不能な枠の利用を止め、別の装置にある検査済みの必要な版から復旧する。内容を確認できる旧版と区別する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
 AR-Memory:トピック:KA Core:10,forge-memory-processing,検証済み,専用の記憶の３作業行で列ごとの多数決を行い、定数で AND・OR を選ぶ。入出力が装置外を通る量と前提を比較する。,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,実装時の教材照合
 AR-Memory:学習成果:CS Core:2,forge-memory-processing,検証済み,代替評価。定めたミス遅延の違いで全体の時間を求め、ブラウザーで同じ個数の二つの読み方を実測する。実機の遅延を分離する能力は評価外。,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:3,forge-virtual-workbenches,検証済み,代替評価。番地変換、権限・共有、頁の読込み、枠の割当てと入替えを選ぶ。任意の実装での機能列挙は評価外。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:トピック:KA Core:6,forge-virtual-workbenches,検証済み,異なるカーネルを必要とする道具を別のゲストに置き、別々の枠への変換と、処理数の変化を抑える割当てを比べる。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:トピック:KA Core:7,forge-virtual-workbenches,検証済み,同じ番地と頁内位置から、ゲストの頁表とホスト側の割当てを通じて異なる物理枠へ変換する。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:トピック:KA Core:8,forge-virtual-workbenches,検証済み,権限と頁の有無の区別、フォールト後の読込みと対応表の更新、ゲストとホストの二段階変換を操作する。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:学習成果:KA Core:4,forge-virtual-workbenches,検証済み,代替評価。同じ番号でも他の仕事の記録を使わない対応と、仕事量が変わっても処理数を保つ割当てを選ぶ。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:学習成果:KA Core:5,forge-virtual-workbenches,検証済み,代替評価。同じゲスト内の番地に別々の物理領域を割り当て、物理装置を共有しても独立した記録を使えることを確かめる。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
+SF-Performance:学習成果:KA Core:6,forge-virtual-workbenches,検証済み,代替評価。１刻４枠の装置で B の仕事量を変え、共用と固定枠で A・B の処理数と余りを比べる。実 VM の性能計測は評価外。,docs/forge-virtual-workbenches-audit.md,tests/forge-virtual-workbenches.test.js,実装時の教材照合
