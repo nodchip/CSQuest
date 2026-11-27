@@ -15,6 +15,7 @@ import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
+import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4183,6 +4184,16 @@ export const newEntrances={
    {...scenario('トップダウンで、() の ( を照合できました。内側の S が山の先頭で、次に見える札は ) です。何をしますか？',workshopParserDirectionsTrials.top.choices,[workshopParserDirectionsTrials.top.answer],'S の右辺を選ぶ展開と、札を一つ消費する照合を分けます。'),operationTrial:'fpl-workshop-parser-directions-top'},
    {...scenario('ボトムアップの読み取り機に (a) を通します。札を積む操作と、積んだ札を一つにまとめる操作の順はどうなりますか？',workshopParserDirectionsTrials.bottom.choices,[workshopParserDirectionsTrials.bottom.answer],'規則の右辺が山にそろってから、現在の状態を使ってまとめます。'),operationTrial:'fpl-workshop-parser-directions-bottom'},
    {...scenario('二台に空の巻物、a、((a))、閉じ括弧が欠けた (a を通します。組み立てる向きと受理結果を比べましょう。',workshopParserDirectionsTrials.compare.choices,[workshopParserDirectionsTrials.compare.answer],'同じ文法を使うので、順が違っても正しい形の巻物はどちらでも読めます。'),operationTrial:'fpl-workshop-parser-directions-compare'},
+  ]},
+ 'workshop-parser-plates':{region:'workshop',title:'規則の札から読み取り機を組み立てる',goal:'字句規則と文法を渡し、二つの解析器を作って巻物を通そう。',person:'lira',
+  endingAlt:'工房の木製の機械に旅人が規則の札を差し込み、リラが出てきた巻物の札を並べている。',
+  intro:'工房の読み取り機は、手順を書き直さなくても規則の札から組み直せます。札の切り分け方を渡し、文法を変えて、灯りの指示に数が必要な場合と省ける場合を試してください。',
+  lesson:'宣言的仕様に、札の形や文の並びを記します。その仕様から字句解析用の規則と構文解析用の先読み表を作れます。先読み表の同じ場所に規則が二つ入ったら、一つの先読みでは選べません。共通する先頭を一つにまとめると、その後の札で選べる場合があります。',
+  scenarios:[
+   {...scenario('set と setup を読む規則札を渡しました。字句解析器はどちらを予約語の札にしますか？',workshopParserPlatesTrials.scanner.choices,[workshopParserPlatesTrials.scanner.answer],'まず最も長い一致を探します。同じ長さのときは、先に並んだ規則を使います。'),operationTrial:'fpl-workshop-parser-plates-scanner'},
+   {...scenario('S → WORD と S → WORD EQ NUM を渡します。次に見えた札が WORD なら、先読み表はどうなりますか？',workshopParserPlatesTrials.conflict.choices,[workshopParserPlatesTrials.conflict.answer],'先頭の WORD を一度読んでから、後ろの違いを調べる規則を考えます。'),operationTrial:'fpl-workshop-parser-plates-conflict'},
+   {...scenario('値を省ける読み取り機から、値が必須の読み取り機を作ります。どの仕様を変えて、どの表を作り直しますか？',workshopParserPlatesTrials.generate.choices,[workshopParserPlatesTrials.generate.answer],'数の形を変える必要があるか、値が無い文を許す必要があるかを分けます。'),operationTrial:'fpl-workshop-parser-plates-generate'},
+   {...scenario('lamp= と lamp=@ を読み取り機に渡します。どの段階で止まるかを比べてください。',workshopParserPlatesTrials.verify.choices,[workshopParserPlatesTrials.verify.answer],'二枚とも等号までは同じです。その先に札が無い場合と、読めない文字がある場合を分けます。'),operationTrial:'fpl-workshop-parser-plates-verify'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

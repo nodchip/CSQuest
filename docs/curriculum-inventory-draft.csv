@@ -1484,10 +1484,10 @@ FPL-Syntax:トピック:Non-core:6a,FPL,FPL-Syntax,トピック,Non-core,6a,チ�
 FPL-Syntax:トピック:Non-core:6b,FPL,FPL-Syntax,トピック,Non-core,6b,左端・右端導出と曖昧性,検証済み,同じ解析木に至る左端導出と右端導出を別の解析木と比べる。,coverage-fpl-syntax.md,17,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6c,FPL,FPL-Syntax,トピック,Non-core,6c,文法変換,部分,1299で直接左再帰の除去前後の規則から３文字列を導出し、構文木の違いを考える。一般の変換や実解析器は未評価。,coverage-fpl-syntax.md,18,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:7,FPL,FPL-Syntax,トピック,Non-core,7,解析器のエラー回復,部分,792で区切りまで札を捨てて再開し、次の文を失う場合を比較。一般の回復・入れ子・実解析器は未評価。,coverage-fpl-syntax.md,19,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:8,FPL,FPL-Syntax,トピック,Non-core,8,宣言的仕様からの字句・構文解析器の生成,未照合,実際の生成器を用いる教材は未確認。,coverage-fpl-syntax.md,20,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:8,FPL,FPL-Syntax,トピック,Non-core,8,宣言的仕様からの字句・構文解析器の生成,検証済み,宣言した規則の最長一致字句解析器と、文法を変更すると再生成される先読み表の結果を比べる。,coverage-fpl-syntax.md,20,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:1,FPL,FPL-Syntax,学習成果,Non-core,1,形式文法で言語の構文を指定,ゲーム内の代替評価を検証済み,複数の文法候補から、括弧、左結合、乗算の優先を満たす式のBNFを選ぶ。,coverage-fpl-syntax.md,26,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:2,FPL,FPL-Syntax,学習成果,Non-core,2,先読み表の役割を例示,ゲーム内の代替評価を検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,coverage-fpl-syntax.md,27,原典照合結果は監査記録参照
-FPL-Syntax:学習成果:Non-core:3,FPL,FPL-Syntax,学習成果,Non-core,3,宣言的ツールで解析器を生成,未照合,実ツールの利用・生成は未確認。,coverage-fpl-syntax.md,28,原典照合結果は監査記録参照
+FPL-Syntax:学習成果:Non-core:3,FPL,FPL-Syntax,学習成果,Non-core,3,宣言的ツールで解析器を生成,ゲーム内の代替評価を検証済み,固定の正規表現規則と文法を選び、生成された二つの解析器をつないで巻物を検証する。,coverage-fpl-syntax.md,28,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:4,FPL,FPL-Syntax,学習成果,Non-core,4,曖昧性・結合・優先順位,ゲーム内の代替評価を検証済み,引き算の2種の木と足し算・掛け算の2通りのまとまりを比べ、期待する文法を選ぶ。,coverage-fpl-syntax.md,29,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:1,FPL,FPL-Systems,トピック,CS Core,1,翻訳・実行・コード移動等のスタック、ヒープ、別名、添字付き列、文字列,部分,93で長さと終端を使う文字列の固定例、171でリスト、173で配列配置、203・782で別名、388・560・774でスタックやヒープ。コード移動や一般の実行時表現は未評価。,coverage-fpl-systems.md,9,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:2,FPL,FPL-Systems,トピック,CS Core,2,メモリ位置への直接・間接・添字アクセス,部分,782で固定された棚の３通りの読取りと別名による書換え。任意のアドレスや実際の命令規則は未評価。,coverage-fpl-systems.md,10,原典照合結果は監査記録参照
