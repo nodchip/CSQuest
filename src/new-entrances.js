@@ -1,3 +1,4 @@
+import {exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {exhibitAnswer,exhibitCards,visionTrials} from './garden-vision-access.js';
 import {viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
@@ -2068,6 +2069,20 @@ export const newEntrances={
    {...scenario('東の門は通れて、西の門は閉鎖中です。色の違いが分かりにくい人や、色が付かない画面でも伝わる表示を作ります。どんな見本にしますか？',visionTrials.design.choices,[visionTrials.design.answer],'色が付かなくても、文字と形で状態を見分けられるようにします。'),operationTrial:'git-vision-design'},
    {...scenario('閉鎖中の門の案内は、展示を通りかかったときにいつでも読める必要があります。強く点滅する表示が苦手な人もいます。どんな表示にしますか？',visionTrials.steady.choices,[visionTrials.steady.answer],'「閉鎖」の文字と記号はその場所に保ちます。動く場面を待たずに確認できます。'),operationTrial:'git-vision-steady'},
    {...scenario('小道を見る展示に、左右の目で違う像が見える見本があります。立体として見るのが難しい旅人にも、東の門までの順番を伝えるには？',visionTrials.flat.choices,[visionTrials.flat.answer],'平らな地図と目印を通る順番を示します。どちらからでも行く先を確認できます。'),operationTrial:'git-vision-flat'},
+  ]},
+ 'garden-exhibit-sources':{region:'garden',title:'春の庭の展示を開く',goal:'作品や観測を伝える方法を選び、素材の出典と来場者の情報を守る',person:'nagi',
+  endingAlt:'花の咲く庭でナギが絵を見せ、来場者が工房の模型や観測の展示を見る',
+  intro:'春の庭が展覧会になるよ。芝居の記録、工房の新しい棚、庭で測った気温を一緒に並べるんだ。来た人が作品と記録の違いを確かめられるように、見せ方を選んでくれる？',
+  lesson:'画像や音、手で操作する見本は、観測、案内、創作など目的に合わせて使います。作品は作者が認めた条件で使い、記録の出典と加工を確かめます。人を照合する仕組みでは誤判定による影響を考え、目的に必要な情報に絞ります。',
+  scenarios:[
+   {...scenario('芝居を撮った映像には、魔法の光を後から加えます。実際にはない庭の絵も飾り、来場者が札を引くたびに違う物語になる遊びを置きます。どう組み立てますか？',exhibitSourceTrials.theater.choices,[exhibitSourceTrials.theater.answer],'場面の順や光を加工する映像、創作としての絵、来場者の操作で変わる遊びを区別します。'),operationTrial:'git-exhibit-theater'},
+   {...scenario('工房は、庭の小屋に収まる棚を売りたいと考えています。買う人が寸法を選べて、実物の小屋に置く前に見た目を確かめられます。どんな道具を使いますか？',exhibitSourceTrials.craft.choices,[exhibitSourceTrials.craft.answer],'買う人が使う画面、棚の寸法を指定できる図、加工の手順を用意します。実物に重ねて見る仕組みも使えます。'),operationTrial:'git-exhibit-craft'},
+   {...scenario('同じ日に庭の気温を３回測りました。朝は14℃、正午は21℃、夕方は17℃です。来場者が気温の違いを見比べられる展示にするには？',exhibitSourceTrials.weather.choices,[exhibitSourceTrials.weather.answer],'測った時刻と温度を、共通の単位と目盛りで見せます。'),operationTrial:'git-exhibit-weather'},
+   {...scenario('来場者は、作られた庭の中に入る見学、現実の庭に案内を重ねて歩く見学、実物の台の上で仮想の鉢を動かす見学を選べます。この三つをどう説明しますか？',exhibitSourceTrials.reality.choices,[exhibitSourceTrials.reality.answer],'何を表示するか、実物との位置を合わせるか、手で操作できるかを見比べます。'),operationTrial:'git-exhibit-reality'},
+   {...scenario('庭の地図を見せながら、見学が始まる時刻を知らせます。地図に目を向けていない人や、周りの声で合図が聞こえない人にも伝えたいです。どうしますか？',exhibitSourceTrials.audio.choices,[exhibitSourceTrials.audio.answer],'位置を確かめる地図と、時刻を知らせる音や文字は、それぞれ違う状況で役に立ちます。'),operationTrial:'git-exhibit-audio'},
+   {...scenario('公開画帳から絵を選びます。屋内に限って利用できる絵、出典と作者を示せば屋外にも展示できる絵があります。屋外の展示にどのように使いますか？',exhibitSourceTrials.rights.choices,[exhibitSourceTrials.rights.answer],'庭に飾ってよいかと、作者や出典など何を表示する必要があるかを作品ごとに調べます。'),operationTrial:'git-exhibit-rights'},
+   {...scenario('庭の係とそっくりの顔と声で「東の門を閉じた」と話す映像が届きました。送った人が分かりません。庭の知らせに載せる前にどう確かめますか？',exhibitSourceTrials.origin.choices,[exhibitSourceTrials.origin.answer],'普段使っている連絡先に問い合わせ、映像の出典と、門が本当に閉じたかを別々に調べます。'),operationTrial:'git-exhibit-origin'},
+   {...scenario('見学は予約制です。予約札でも照合できますが、顔写真での照合も提案されました。候補の装置の試験では、別人を同じ人と判定することも、同じ人を別人と判定することもあります。何を使いますか？',exhibitSourceTrials.privacy.choices,[exhibitSourceTrials.privacy.answer],'この場面で必要なのは予約の確認です。顔写真の保管を省き、札がないときにも係が対応できる方法を考えます。'),operationTrial:'git-exhibit-privacy'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

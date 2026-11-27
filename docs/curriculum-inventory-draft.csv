@@ -1608,8 +1608,8 @@ GIT-Animation:学習成果:KA Core:4,GIT,GIT-Animation,学習成果,KA Core,4,�
 GIT-Animation:学習成果:KA Core:5,GIT,GIT-Animation,学習成果,KA Core,5,スプライン補間のプログラム,部分,634で１次元の Catmull–Rom を操作。一般の位置・向きと実際のプログラム作成は評価しない。,coverage-git-animation.md,41,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:6,GIT,GIT-Animation,学習成果,KA Core,6,既存ソフトで単純な有機的形状を構築・リグ付け・アニメーション制作,未照合,実際のソフトでの制作は未評価。,coverage-git-animation.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:1,GIT,GIT-Fundamentals,トピック,CS Core,1,グラフィックス・対話技術の用途とリスク,部分,用途とリスクの固定例は子項目を参照。一般的な比較は未評価。,coverage-git-fundamentals.md,9,原典照合結果は監査記録参照・親子重複候補
-GIT-Fundamentals:トピック:CS Core:1a,GIT,GIT-Fundamentals,トピック,CS Core,1a,娯楽・事業・科学での用途,部分,83・514で画像標本、641で描画を操作。用途全般の比較は未評価。,coverage-git-fundamentals.md,10,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:1b,GIT,GIT-Fundamentals,トピック,CS Core,1b,知的財産・偽画像・顔認識・プライバシー,部分,399で画像素材の利用条件、397で生成下書きの照合を検討。偽画像・顔認識の一般的リスクは未評価。,coverage-git-fundamentals.md,11,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:1a,GIT,GIT-Fundamentals,トピック,CS Core,1a,娯楽・事業・科学での用途,検証済み,芝居の加工と創作、操作で変わる遊び、注文・設計・加工、実測に基づく可視化、画像からの計測、VR・AR・MR の用途を区別する。,coverage-git-fundamentals.md,10,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:1b,GIT,GIT-Fundamentals,トピック,CS Core,1b,知的財産・偽画像・顔認識・プライバシー,検証済み,展示の許可と出典、映像の署名と発言の事実、顔照合の二種類の誤りと必要な情報を区別する。,coverage-git-fundamentals.md,11,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2,GIT,GIT-Fundamentals,トピック,CS Core,2,グラフィックスの出力,部分,装置と出力の概念は子項目を参照。一般的な出力の比較は未評価。,coverage-git-fundamentals.md,12,原典照合結果は監査記録参照・親子重複候補
 GIT-Fundamentals:トピック:CS Core:2a,GIT,GIT-Fundamentals,トピック,CS Core,2a,ディスプレイ,検証済み,液晶の背面光、偏光板、赤・緑・青の 3 色の小窓を操作し、有機 EL が発光する方式と比べる。,coverage-git-fundamentals.md,13,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2b,GIT,GIT-Fundamentals,トピック,CS Core,2b,プリンター,検証済み,等面積の網点で濃淡を比較し、紙の物理的な点と画像の画素を区別する。,coverage-git-fundamentals.md,14,原典照合結果は監査記録参照
@@ -1641,7 +1641,7 @@ GIT-Fundamentals:トピック:CS Core:8,GIT,GIT-Fundamentals,トピック,CS Cor
 GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Core,9,静止画列としてのアニメーション,検証済み,月の位置が異なる４枚を順に見せ、正順・逆順・同じコマの動きの違いを確かめる。,coverage-git-fundamentals.md,40,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:KA Core:10,GIT,GIT-Fundamentals,トピック,KA Core,10,対話的グラフィックスの実装,未照合,実際のライブラリを使う実装は未確認。,coverage-git-fundamentals.md,41,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:KA Core:11,GIT,GIT-Fundamentals,トピック,KA Core,11,ディスプレイのプロトコル・ポート,未照合,実機の表示接続に関する教材は未確認。,coverage-git-fundamentals.md,42,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:1,GIT,GIT-Fundamentals,学習成果,CS Core,1,デジタル表現の一般的な用途を特定,部分,83・514で画像を操作。音声等を含む用途全般は未評価。,coverage-git-fundamentals.md,48,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:1,GIT,GIT-Fundamentals,学習成果,CS Core,1,デジタル表現の一般的な用途を特定,ゲーム内の代替評価を検証済み,展示の位置を地図で見せ、開始を短い音や文字で知らせるなど、伝えたい情報と利用時の状況から表現方法を選ぶ。,coverage-git-fundamentals.md,48,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Core,2,アナログ信号を離散標本で表す方法を説明,ゲーム内の代替評価を検証済み,代替評価。画素の位置と時刻で標本を取り、有限の記録へ写す方法を選ぶ。自由な説明は評価外。,coverage-git-fundamentals.md,49,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。640 × 480画素と８ビットの RGB ３成分から１枚の容量を選ぶ。自由な計算は評価外。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:4,GIT,GIT-Fundamentals,学習成果,CS Core,4,知覚の限界とデジタル表現の選択を図で示す,ゲーム内の代替評価を検証済み,代替評価。輝度を図と数値で示し、見え方の補足を組み合わせる。自由な作図と説明は評価外。,coverage-git-fundamentals.md,51,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {drawExhibitWeather,exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {drawGrayPair,drawPathLabels,drawVisionRamp,runVisionExhibit,visionTrials} from './garden-vision-access.js';
 import {drawGardenProjection,viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
@@ -4999,6 +5000,14 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'git-exhibit-theater':{button:'garden-exhibit-sources-trial',label:'三つの展示の動きを確かめる',success:'記録と創作、操作で変わる遊びを区別できました',run:exhibitSourceTrials.theater.run},
+ 'git-exhibit-craft':{button:'garden-exhibit-sources-trial',label:'棚を作る道具を確かめる',success:'注文、設計、加工、見本をつなげられました',run:exhibitSourceTrials.craft.run},
+ 'git-exhibit-weather':{button:'garden-exhibit-sources-trial',label:'観測に基づく展示を試す',success:'共通の目盛りで観測値を比べられました',run:exhibitSourceTrials.weather.run,draw:drawExhibitWeather},
+ 'git-exhibit-reality':{button:'garden-exhibit-sources-trial',label:'三つの見学方法を確認する',success:'実物と仮想の風景の使い方を区別できました',run:exhibitSourceTrials.reality.run},
+ 'git-exhibit-audio':{button:'garden-exhibit-sources-trial',label:'知らせの伝わり方を確かめる',success:'音や文字で同じ知らせを届けられました',run:exhibitSourceTrials.audio.run},
+ 'git-exhibit-rights':{button:'garden-exhibit-sources-trial',label:'選んだ作品の条件を確認する',success:'展示する作品の許可と出典を確認できました',run:exhibitSourceTrials.rights.run},
+ 'git-exhibit-origin':{button:'garden-exhibit-sources-trial',label:'知らせの確認結果を見る',success:'映像の来歴と門の状態を分けて確認できました',run:exhibitSourceTrials.origin.run},
+ 'git-exhibit-privacy':{button:'garden-exhibit-sources-trial',label:'入場方法と照合試験の記録を見る',success:'予約の確認に必要な情報を選べました',run:exhibitSourceTrials.privacy.run},
  'git-vision-blur':{button:'garden-vision-access-trial',label:'写した光の軌跡を確かめる',success:'灯が途中を通った跡も残せました',run:visionTrials.blur.run,draw:drawOutputSwatch},
  'git-vision-flicker':{button:'garden-vision-access-trial',label:'見えた回数の記録を比べる',success:'条件ごとにちらつきの境を求められました',run:visionTrials.flicker.run},
  'git-vision-contrast':{button:'garden-vision-access-trial',label:'二つの背景で灰色を比べる',success:'同じ中央の値と異なる背景を確かめられました',run:visionTrials.contrast.run,draw:drawGrayPair},

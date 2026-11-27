@@ -1074,3 +1074,6 @@ GIT-Fundamentals:トピック:CS Core:3d,garden-vision-access,検証済み,同�
 GIT-Fundamentals:トピック:CS Core:3g,garden-vision-access,検証済み,色を消しても形と文字で状態を読めることを確かめ、点滅に頼らない警告と片眼で使える案内を選ぶ。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:4,garden-vision-access,検証済み,代替評価。輝度を図と数値で示し、見え方の補足を組み合わせる。自由な作図と説明は評価外。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:KA Core:13,garden-vision-access,検証済み,代替評価。形と文字を選び、色を消した見本で二つの状態を区別できることを確かめる。自由な設計と実利用者による評価は範囲外。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:1a,garden-exhibit-sources,検証済み,芝居の加工と創作、操作で変わる遊び、注文・設計・加工、実測に基づく可視化、画像からの計測、VR・AR・MR の用途を区別する。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:1b,garden-exhibit-sources,検証済み,展示の許可と出典、映像の署名と発言の事実、顔照合の二種類の誤りと必要な情報を区別する。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:1,garden-exhibit-sources,検証済み,展示の位置を地図で見せ、開始を短い音や文字で知らせるなど、伝えたい情報と利用時の状況から表現方法を選ぶ。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合

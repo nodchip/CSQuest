@@ -490,3 +490,6 @@ GIT-Fundamentals:topic:cs-core:3.d,garden-vision-access,docs/garden-vision-acces
 GIT-Fundamentals:topic:cs-core:3.g,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
 GIT-Fundamentals:outcome:cs-core:4,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
 GIT-Fundamentals:outcome:ka-core:13,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
+GIT-Fundamentals:topic:cs-core:1.a,garden-exhibit-sources,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,docs/garden-exhibit-sources-audit.md
+GIT-Fundamentals:topic:cs-core:1.b,garden-exhibit-sources,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,docs/garden-exhibit-sources-audit.md
+GIT-Fundamentals:outcome:cs-core:1,garden-exhibit-sources,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,docs/garden-exhibit-sources-audit.md
