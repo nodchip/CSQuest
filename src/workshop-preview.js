@@ -70,6 +70,7 @@ import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
+import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5127,6 +5128,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'必要な引数を取り出してから、指定の値だけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-signal-subscriptions-values':{button:'workshop-signal-subscriptions-trial',label:'通知の列から合計へ届く値を追う',success:'北の合計に2と3が届くことを確かめました。',run:workshopSignalSubscriptionsTrials.values.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-signal-subscriptions-lifecycle':{button:'workshop-signal-subscriptions-trial',label:'購読の開始・解除を比較する',success:'同じ発生源から、選んだ時点以降に購読別の結果を得られました。',run:workshopSignalSubscriptionsTrials.lifecycle.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-cistern-views-roles':{button:'workshop-cistern-views-trial',label:'モデル・ビュー・コントローラーを割り当てる',success:'状態を一つにし、二つの用途で表示できました。',run:workshopCisternViewsTrials.roles.run,draw:drawNoticeLogicTable},
  'fpl-workshop-cistern-views-stateless':{button:'workshop-cistern-views-trial',label:'無状態の変換と状態の扱いを比べる',success:'水位を持たずにできる部分と、水位を読まないとできない部分を分けられました。',run:workshopCisternViewsTrials.stateless.run,draw:drawNoticeLogicTable},
  'fpl-workshop-cistern-views-order':{button:'workshop-cistern-views-trial',label:'イベントの順番で状態遷移を試す',success:'閉じるときの水位により、最後の状態が変わりました。',run:workshopCisternViewsTrials.order.run,draw:drawNoticeLogicTable},

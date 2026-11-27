@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | 1 | CS Core | イベント処理を実装 | ゲーム内の代替評価を検証済み | 通知と掲示欄の組を選び、未登録と誤登録の結果を見て直す。自由なコード記述は直接評価しない。[検証記録](harbor-board-tools-audit.md) |
 | 2 | CS Core | 外部イベントに反応する分野での自然さを検討 | ゲーム内の代替評価を検証済み | 時刻の測定、短い変化、過去の記録の要件に応じて見回り・通知・記録を選ぶ。 |
-| 3 | KA Core | 反応型フレームワークを定義・利用 | 未照合 | 実フレームワークに関する対応は未確認。 |
+| 3 | KA Core | 反応型フレームワークを定義・利用 | ゲーム内の代替評価を検証済み | 発生源と購読、選別・集計、解除の決まりを選び、RxJS の演算子を使う固定例で二つの板と三つの購読を試す。 |
 | 4 | KA Core | 対話システムを MVC で説明 | ゲーム内の代替評価を検証済み | 固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。 |
 
 `tests/events.test.js`、`tests/mvc-lantern.test.js`、`tests/callback-signs.test.js` は各固定模型の一部を検査する。前提と出典は[既存の調査](fpl-event-driven.md)を参照。未照合は未実装の証拠ではない。
@@ -38,3 +38,5 @@
 依頼 `workshop-two-news-sources` の操作、検証、評価の範囲は[外の鐘と予約の知らせを一つの係へ届ける](workshop-two-news-sources-audit.md)を参照。
 
 依頼 `workshop-cistern-views` の操作、検証、評価の範囲は[一つの水槽の状態を二枚の板に伝える](workshop-cistern-views-audit.md)を参照。
+
+依頼 `workshop-signal-subscriptions` の操作、検証、評価の範囲は[届く知らせを選んで板の合計を更新する](workshop-signal-subscriptions-audit.md)を参照。

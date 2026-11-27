@@ -70,6 +70,7 @@ import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
+import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4777,6 +4778,16 @@ export const newEntrances={
    {...scenario('注ぐ取っ手の信号は毎回同じです。今の水位が0、1、2のとき、信号の変換と水位の更新のどちらが前の状態を知る必要がありますか？',workshopCisternViewsTrials.stateless.choices,[workshopCisternViewsTrials.stateless.answer],'同じ信号を命令に直す段階と、現在の量に足す段階を比べます。'),operationTrial:'fpl-workshop-cistern-views-stateless'},
    {...scenario('満水のときだけ閉じます。注ぐ・閉じる・注ぐと、注ぐ・注ぐ・閉じるでは、最後はどうなりますか？',workshopCisternViewsTrials.order.choices,[workshopCisternViewsTrials.order.answer],'初めて閉じようとする時点の水位を比べます。'),operationTrial:'fpl-workshop-cistern-views-order'},
    {...scenario('閉じたあとに放水の操作をします。モデルと二つの表示をどう扱いますか？',workshopCisternViewsTrials.views.choices,[workshopCisternViewsTrials.views.answer],'閉じた状態では水位を保ちます。'),operationTrial:'fpl-workshop-cistern-views-views'},
+  ]},
+ 'workshop-signal-subscriptions':{region:'workshop',title:'届く知らせを選んで板の合計を更新する',goal:'受け取りを始める時と止める時を決め、別々の板を集計しよう。',person:'lira',
+  endingAlt:'川辺で旅人とリラが知らせを受け取る二つの入口を開き、水面に光の列が映る。',
+  intro:'荷物の知らせが来るたびに、北と南の板の合計を更新します。届いた情報を取り出し、その板の正の数だけを足してください。受け取りを途中で始める場合と、途中でやめる場合も比べます。',
+  lesson:'反応型の仕組みでは、通知を出す対象と、その値を受け取り続ける購読を分けます。RxJS の例では受け取ったイベントを map で変換し、filter で選び、scan で合計を保ちます。購読を解除すると、その購読の処理は止まります。あとから購読した場合に過去が届くかは、使う仕組みで決まります。',
+  scenarios:[
+   {...scenario('北と南で同じ反応型の仕組みを使います。どの情報と役割を決めれば、違う板でも利用できますか？',workshopSignalSubscriptionsTrials.contract.choices,[workshopSignalSubscriptionsTrials.contract.answer],'通知を出す、変換・選別する、登録する、解除する役を考えます。'),operationTrial:'fpl-workshop-signal-subscriptions-contract'},
+   {...scenario('RxJS の fromEvent、map、filter、scan で、イベントから合計までつなぎます。どの順ですか？',workshopSignalSubscriptionsTrials.wiring.choices,[workshopSignalSubscriptionsTrials.wiring.answer],'まずイベントを受け、合計に入る値だけを残します。'),operationTrial:'fpl-workshop-signal-subscriptions-wiring'},
+   {...scenario('北2、北−1、南3、北1、北4が届きます。最後の北4の前に最初の北の購読を解除します。その購読に何が届きますか？',workshopSignalSubscriptionsTrials.values.choices,[workshopSignalSubscriptionsTrials.values.answer],'板が北で数が正の場合だけ、解除までは合計に足します。'),operationTrial:'fpl-workshop-signal-subscriptions-values'},
+   {...scenario('南の購読は最初から最後まで、二つ目の北の購読は南3の直前に始めます。三つの購読で合計を比べましょう。',workshopSignalSubscriptionsTrials.lifecycle.choices,[workshopSignalSubscriptionsTrials.lifecycle.answer],'受取りを始める時点と、止める時点が購読ごとに異なります。'),operationTrial:'fpl-workshop-signal-subscriptions-lifecycle'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

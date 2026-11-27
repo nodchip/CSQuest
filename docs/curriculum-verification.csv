@@ -1266,3 +1266,4 @@ FPL-Event-Driven:topic:cs-core:3,workshop-cistern-views,docs/workshop-cistern-vi
 FPL-Event-Driven:topic:ka-core:6,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
 FPL-Event-Driven:topic:ka-core:7,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
 FPL-Event-Driven:outcome:ka-core:4,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
+FPL-Event-Driven:outcome:ka-core:3,workshop-signal-subscriptions,docs/workshop-signal-subscriptions-audit.md,tests/workshop-signal-subscriptions.test.js,docs/workshop-signal-subscriptions-audit.md

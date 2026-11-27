@@ -1246,7 +1246,7 @@ FPL-Event-Driven:トピック:KA Core:6,FPL,FPL-Event-Driven,トピック,KA Cor
 FPL-Event-Driven:トピック:KA Core:7,FPL,FPL-Event-Driven,トピック,KA Core,7,イベント駆動プログラムの状態遷移,検証済み,イベントの順序を比べ、満水のときだけ閉じることと閉鎖後の放水拒否を確かめる。,coverage-fpl-event-driven.md,17,原典照合結果は監査記録参照
 FPL-Event-Driven:学習成果:CS Core:1,FPL,FPL-Event-Driven,学習成果,CS Core,1,イベント処理を実装,ゲーム内の代替評価を検証済み,通知と掲示欄の組を選び、未登録と誤登録の結果を見て直す。自由なコード記述は直接評価しない。[検証記録](harbor-board-tools-audit.md),coverage-fpl-event-driven.md,23,原典照合結果は監査記録参照
 FPL-Event-Driven:学習成果:CS Core:2,FPL,FPL-Event-Driven,学習成果,CS Core,2,外部イベントに反応する分野での自然さを検討,ゲーム内の代替評価を検証済み,時刻の測定、短い変化、過去の記録の要件に応じて見回り・通知・記録を選ぶ。,coverage-fpl-event-driven.md,24,原典照合結果は監査記録参照
-FPL-Event-Driven:学習成果:KA Core:3,FPL,FPL-Event-Driven,学習成果,KA Core,3,反応型フレームワークを定義・利用,未照合,実フレームワークに関する対応は未確認。,coverage-fpl-event-driven.md,25,原典照合結果は監査記録参照
+FPL-Event-Driven:学習成果:KA Core:3,FPL,FPL-Event-Driven,学習成果,KA Core,3,反応型フレームワークを定義・利用,ゲーム内の代替評価を検証済み,発生源と購読、選別・集計、解除の決まりを選び、RxJS の演算子を使う固定例で二つの板と三つの購読を試す。,coverage-fpl-event-driven.md,25,原典照合結果は監査記録参照
 FPL-Event-Driven:学習成果:KA Core:4,FPL,FPL-Event-Driven,学習成果,KA Core,4,対話システムを MVC で説明,ゲーム内の代替評価を検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,coverage-fpl-event-driven.md,26,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:1,FPL,FPL-Formalism,トピック,Non-core,1,構文と意味の違い,部分,281で命令と遷移規則を区別。一般の言語の体系的比較は未評価。,coverage-fpl-formalism.md,9,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:2,FPL,FPL-Formalism,トピック,Non-core,2,公理的・操作的・表示的・型による意味,部分,771で有限状態の操作・状態関数・事前事後条件を比較し、767で型安全性を扱う。各意味論の体系的比較は未評価。,coverage-fpl-formalism.md,10,原典照合結果は監査記録参照

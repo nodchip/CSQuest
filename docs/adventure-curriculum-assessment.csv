@@ -1840,3 +1840,4 @@ FPL-Event-Driven:トピック:CS Core:3,workshop-cistern-views,検証済み,操�
 FPL-Event-Driven:トピック:KA Core:6,workshop-cistern-views,検証済み,入力を解釈する係、状態を管理する一つの模型、状態を表示する二つのビューで役割を分ける。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
 FPL-Event-Driven:トピック:KA Core:7,workshop-cistern-views,検証済み,イベントの順序を比べ、満水のときだけ閉じることと閉鎖後の放水拒否を確かめる。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
 FPL-Event-Driven:学習成果:KA Core:4,workshop-cistern-views,検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
+FPL-Event-Driven:学習成果:KA Core:3,workshop-signal-subscriptions,検証済み,発生源と購読、選別・集計、解除の決まりを選び、RxJS の演算子を使う固定例で二つの板と三つの購読を試す。,docs/workshop-signal-subscriptions-audit.md,tests/workshop-signal-subscriptions.test.js,実装時の教材照合
