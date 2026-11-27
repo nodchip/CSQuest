@@ -1818,3 +1818,5 @@ FPL-Logic:トピック:Non-core:10,workshop-reused-records,検証済み,記録�
 FPL-Logic:学習成果:Non-core:6,workshop-reused-records,検証済み,F(5) の計算を二度たずね、通常版15・30回と表付き6・6回の計算および表の負担を比べる。,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,実装時の教材照合
 FPL-Logic:トピック:Non-core:12,workshop-rules-as-input,検証済み,述語を引数として選別を変え、有限領域の制約を解き、手本を説明する候補規則を新しい例で比較する。,docs/workshop-rules-as-input-audit.md,tests/workshop-rules-as-input.test.js,実装時の教材照合
 FPL-Logic:トピック:Non-core:13,workshop-lantern-facts,検証済み,個体の状態管理と論理の関係・規則を事実の受渡しで結び、変化に対する写しの更新を検証する。,docs/workshop-lantern-facts-audit.md,tests/workshop-lantern-facts.test.js,実装時の教材照合
+FPL-Logic:トピック:Non-core:14,workshop-parcel-lists,検証済み,開いた末尾の単一化と利用者定義の複合項、findall・bagof・setof の実行を比較する。,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,実装時の教材照合
+FPL-Logic:学習成果:KA Core:1,workshop-parcel-lists,検証済み,固定の札で逆順の基本と再帰を選び、通常・空・重複の入力を SWI-Prolog の結果と照合する。,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,実装時の教材照合

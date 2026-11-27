@@ -61,6 +61,7 @@ import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
+import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5118,6 +5119,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-parcel-lists-different':{button:'workshop-parcel-lists-trial',label:'差分リストの開いた末尾をつなぐ',success:'最初の要素を並べ直さず、開いた末尾へ後ろの列を渡せました。',run:workshopParcelListsTrials.different.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parcel-lists-reverse':{button:'workshop-parcel-lists-trial',label:'逆順を作る再帰の規則を組む',success:'末尾まで読んで、一時の列に逆順を作れました。',run:workshopParcelListsTrials.reverse.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parcel-lists-examples':{button:'workshop-parcel-lists-trial',label:'通常・空・重複の入力で試す',success:'三種類の入力で逆順の結果を確かめられました。',run:workshopParcelListsTrials.examples.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parcel-lists-solutions':{button:'workshop-parcel-lists-trial',label:'構造化した項から答えを集める',success:'答えがある場合と空の場合、重複を保つ場合と消す場合を比べられました。',run:workshopParcelListsTrials.solutions.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-lantern-facts-role':{button:'workshop-lantern-facts-trial',label:'状態と推論の間で渡す情報を選ぶ',success:'点灯を事実として渡す役割を決められました。',run:workshopLanternFactsTrials.role.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-facts-rule':{button:'workshop-lantern-facts-trial',label:'灯りの事実を通行規則へ渡す',success:'初めに通れるのは橋だと分かりました。',run:workshopLanternFactsTrials.rule.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-facts-update':{button:'workshop-lantern-facts-trial',label:'点灯の変更を事実に反映する',success:'前の状態の写しを更新すると、通れる道の結果が変わりました。',run:workshopLanternFactsTrials.update.run,draw:drawNoticeLogicTable},

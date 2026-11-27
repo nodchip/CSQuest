@@ -61,6 +61,7 @@ import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
+import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4683,6 +4684,16 @@ export const newEntrances={
    {...scenario('灯りの点灯は道ごとに変えます。通れる道を判断する規則は共通です。灯りと通行規則にどう仕事を分けますか？',workshopLanternFactsTrials.role.choices,[workshopLanternFactsTrials.role.answer],'変更する状態と、条件を組み合わせる問い合わせを分けます。'),operationTrial:'fpl-workshop-lantern-facts-role'},
    {...scenario('初めは橋と森に灯りがあります。橋と門には許可証があり、門は閉鎖中です。どこを通れますか？',workshopLanternFactsTrials.rule.choices,[workshopLanternFactsTrials.rule.answer],'三つの条件を同じ道の名前で確かめます。'),operationTrial:'fpl-workshop-lantern-facts-rule'},
    {...scenario('橋の灯りを消しました。記録を更新する前と後で、通行の答えはどう変わりますか？',workshopLanternFactsTrials.update.choices,[workshopLanternFactsTrials.update.answer],'実際の点灯の状態と、推論に渡した写しを見比べます。'),operationTrial:'fpl-workshop-lantern-facts-update'},
+  ]},
+ 'workshop-parcel-lists':{region:'workshop',title:'荷物の列をつなぎ、逆順と集め方を決める',goal:'列の末尾を合わせ、届いた札を必要な順に取り出そう。',person:'lira',
+  endingAlt:'旅人とリラが赤いひもに銅の荷札をつなぎ、川辺の工房で葦や油の荷物を仕分ける。',
+  intro:'灯り、油、葦の札を一つの列にします。列の最後を閉じる前につないでください。次に札を逆順にし、荷物を全部集める場合と、場所ごとや重複なしで集める場合を試しましょう。',
+  lesson:'差分リストは、列の先頭と開いた末尾を組で持ちます。つなぐときは一方の開いた末尾を次の先頭と合わせます。逆順は、読んだ物を一時の列の前に付ける再帰で作れます。Prolog では自分で決めた構造の項を使い、問い合わせの答えを重複込みや集合として集められます。',
+  scenarios:[
+   {...scenario('最初の列は [灯り, 油 | M]、後ろは [葦 | E] です。二つをつないで閉じるには、どこを合わせますか？',workshopParcelListsTrials.different.choices,[workshopParcelListsTrials.different.answer],'先の列の開いた末尾へ、後ろの列を入れます。'),operationTrial:'fpl-workshop-parcel-lists-different'},
+   {...scenario('灯り、油、葦を順に読みます。読んだ物をどこに置き、空になったら何を返しますか？',workshopParcelListsTrials.reverse.choices,[workshopParcelListsTrials.reverse.answer],'各回で、一時の列が読んだ物の逆順になるようにします。'),operationTrial:'fpl-workshop-parcel-lists-reverse'},
+   {...scenario('逆順の規則を、三つの札、空の列、二つの同じ札がある列に使います。どの結果になりますか？',workshopParcelListsTrials.examples.choices,[workshopParcelListsTrials.examples.answer],'列の長さと各種類の個数は保ちます。'),operationTrial:'fpl-workshop-parcel-lists-examples'},
+   {...scenario('parcel(場所, 種類) の記録に、橋の灯りが二件あります。全件、場所別、重複なしの問いをどこで区別しますか？',workshopParcelListsTrials.solutions.choices,[workshopParcelListsTrials.solutions.answer],'同じ種類を残すか、自由な場所で組を分けるかを見ます。'),operationTrial:'fpl-workshop-parcel-lists-solutions'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
