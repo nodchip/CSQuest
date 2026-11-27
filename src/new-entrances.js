@@ -49,6 +49,7 @@ import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
+import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4552,6 +4553,17 @@ export const newEntrances={
    {...scenario('同じ double という名でも、LampとBrightで必要な引数の数が違います。どの情報を、どの実物から調べますか？',workshopMoldAndMirrorTrials.info.choices,[workshopMoldAndMirrorTrials.info.answer],'実物から、処理を実行する前に分かることを探します。'),operationTrial:'fpl-workshop-mold-and-mirror-info'},
    {...scenario('Lamp用の札を残したままBrightへ交換しました。前の札では数が足りません。何を取り直しますか？',workshopMoldAndMirrorTrials.revising.choices,[workshopMoldAndMirrorTrials.revising.answer],'今の相手が受け取る形を調べ、使える札をそろえます。'),operationTrial:'fpl-workshop-mold-and-mirror-revising'},
    {...scenario('ひな型から関数を作るしくみと、実物が持つ操作の情報を調べるしくみは、どう使い分けますか？',workshopMoldAndMirrorTrials.phases.choices,[workshopMoldAndMirrorTrials.phases.answer],'作ったり変えたりする対象が何かを確かめます。'),operationTrial:'fpl-workshop-mold-and-mirror-phases'},
+  ]},
+ 'workshop-waiting-equations':{region:'workshop',title:'明るさを満たす種を規則から見つける',goal:'等式で求める値と、調べる途中で決まる種を結びつけよう。',person:'lira',
+  endingAlt:'旅人とリラが二つの枝から届く灯りを見比べ、一つの枝に条件に合う種を置く。',
+  intro:'工房では、種を入れると灯りの数が決まります。先に必要な数だけが分かったとき、どの種を使えるか調べてください。種を選んで規則を使う場合と、別の仕事が種を決めるまで待つ場合も試します。',
+  lesson:'関数の等式は、条件に合う式を値へ置き換えます。狭義化では、未知の変数を規則に合う形にしてから式を置き換えられます。待機では、ほかの処理が必要な変数を決めるまで計算を止めます。意味的単一化では、形が違う式も、計算した値同士を照合できます。',
+  scenarios:[
+   {...scenario('glow(Dry) は0、glow(Wet) は2を返す規則があります。Wetの種を受け取ったら、どの等式を使いますか？',workshopWaitingEquationsTrials.equations.choices,[workshopWaitingEquationsTrials.equations.answer],'種の種類が左に合う規則を選び、右の値に置き換えます。'),operationTrial:'fpl-workshop-waiting-equations-equations'},
+   {...scenario('glow(S) で灯りを2にしたいです。Sが決まっていないとき、何を決めてどの枝の値を確かめますか？',workshopWaitingEquationsTrials.narrowed.choices,[workshopWaitingEquationsTrials.narrowed.answer],'規則の左にある種にSを合わせ、それぞれの右側を比べます。'),operationTrial:'fpl-workshop-waiting-equations-narrowed'},
+   {...scenario('別の職人がSを決める予定です。その前に glow(S) の計算を頼まれました。まだ分からない場合と、値が届いた場合をどう扱いますか？',workshopWaitingEquationsTrials.wait.choices,[workshopWaitingEquationsTrials.wait.answer],'いつ答えが決まるかと、条件に合う種が存在するかを分けます。'),operationTrial:'fpl-workshop-waiting-equations-wait'},
+   {...scenario('glow(Wet) と2は、見た目の形が異なります。二つに同じ値があるかは、どこまで調べますか？',workshopWaitingEquationsTrials.unification.choices,[workshopWaitingEquationsTrials.unification.answer],'呼び出しの形と、等式で計算した後の値を比べます。'),operationTrial:'fpl-workshop-waiting-equations-unification'},
+   {...scenario('0、1、2の数をそれぞれ求めます。どの数なら、条件を満たす種を選べますか？',workshopWaitingEquationsTrials.solutions.choices,[workshopWaitingEquationsTrials.solutions.answer],'両方の規則で作れる値を、一つずつ目的の数と比べます。'),operationTrial:'fpl-workshop-waiting-equations-solutions'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

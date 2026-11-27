@@ -49,6 +49,7 @@ import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
+import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5106,6 +5107,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-waiting-equations-equations':{button:'workshop-waiting-equations-trial',label:'等式の規則に従って値を求める',success:'種に合う規則から、灯りの数を求められました。',run:workshopWaitingEquationsTrials.equations.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-equations-narrowed':{button:'workshop-waiting-equations-trial',label:'規則を使えるように種を決める',success:'規則に合わせて枝を試し、条件を満たす種を選べました。',run:workshopWaitingEquationsTrials.narrowed.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-equations-wait':{button:'workshop-waiting-equations-trial',label:'必要な値をもらうまで待つ',success:'値が未定の場合は待ち、値が来たら条件を確かめられました。',run:workshopWaitingEquationsTrials.wait.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-equations-unification':{button:'workshop-waiting-equations-trial',label:'式を計算してから値を照合する',success:'二つの形を値へ直してから、同じ灯りの数を得られました。',run:workshopWaitingEquationsTrials.unification.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-equations-solutions':{button:'workshop-waiting-equations-trial',label:'条件を満たす種を全部調べる',success:'種が見つかる場合と、この規則では見つからない場合を区別できました。',run:workshopWaitingEquationsTrials.solutions.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-mold-and-mirror-generated':{button:'workshop-mold-and-mirror-trial',label:'ひな型から二つの関数を作る',success:'同じ形から違う計算を作り、それぞれの結果を確かめました。',run:workshopMoldAndMirrorTrials.generated.run,draw:drawNoticeLogicTable},
  'fpl-workshop-mold-and-mirror-info':{button:'workshop-mold-and-mirror-trial',label:'使う道具から操作の情報を得る',success:'まだ実行していなくても、引数がいくつ要るか確かめられました。',run:workshopMoldAndMirrorTrials.info.run,draw:drawNoticeLogicTable},
  'fpl-workshop-mold-and-mirror-revising':{button:'workshop-mold-and-mirror-trial',label:'変わった相手に合わせて札を作る',success:'古い札のまま動かさず、今の引数をそろえて使えました。',run:workshopMoldAndMirrorTrials.revising.run,draw:drawNoticeLogicTable},

@@ -1791,3 +1791,5 @@ FPL-OOP:学習成果:KA Core:11,workshop-gathered-lanterns,検証済み,同じID
 FPL-Functional:学習成果:Non-core:13,workshop-shared-mailbox,検証済み,同じ容量付きバッファに逐次と並行の送受信を行い、満杯と空の待ち、再開、受信順を選ぶ。,docs/workshop-shared-mailbox-audit.md,tests/workshop-shared-mailbox.test.js,実装時の教材照合
 FPL-Functional:トピック:KA Core:5,workshop-mold-and-mirror,検証済み,Rustでひな型から二つの関数を作り、実物の操作情報を取得して呼ぶ場合の引数を用意する。,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,実装時の教材照合
 FPL-OOP:トピック:KA Core:12,workshop-mold-and-mirror,検証済み,操作情報を実物から取得し、署名の違う相手に合わせて入力の札を生成し直す。,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,実装時の教材照合
+FPL-Functional:トピック:Non-core:9,workshop-waiting-equations,検証済み,関数を等式で計算して、規則に合う変数束縛の探索、待機、計算した値の一致へつなげる。,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,実装時の教材照合
+FPL-Functional:学習成果:Non-core:12,workshop-waiting-equations,検証済み,同じ種と灯りの条件を、規則に合わせた探索、値が決まるまで待つ計算、値まで評価してからの一致で比較する。,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,実装時の教材照合
