@@ -154,6 +154,7 @@ import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
+import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3808,6 +3809,16 @@ export const newEntrances={
    {...scenario('束数はB列、係数は1行目にあります。計算を縦と横に写すなら、行と列のどちらを固定しますか？',valleySpreadsheetSuppliesTrials.mixed.choices,[valleySpreadsheetSuppliesTrials.mixed.answer],'上下で束数の行、左右で係数の列を変えます。'),operationTrial:'dm-valley-spreadsheet-supplies-mixed'},
    {...scenario('薬草Bの束数を5から6に直しました。二つの列の小計・合計はどうなりますか？',valleySpreadsheetSuppliesTrials.recompute.choices,[valleySpreadsheetSuppliesTrials.recompute.answer],'入力、入力を使う小計、小計を足す合計の順に見ます。'),operationTrial:'dm-valley-spreadsheet-supplies-recompute'},
    {...scenario('縦に足した合計を置き、その行の小計が20以上なら印を付けます。どの範囲やセルを参照しますか？',valleySpreadsheetSuppliesTrials.cycle.choices,[valleySpreadsheetSuppliesTrials.cycle.answer],'合計に自分自身を含めないようにします。'),operationTrial:'dm-valley-spreadsheet-supplies-cycle'},
+  ]},
+ 'valley-object-requests':{region:'valley',title:'所属先の札から必要な欄を選ぶ',goal:'どの人の、どの欄を渡すかを組み立て、空欄と返さない欄を見分けよう。',person:'yuno',
+  endingAlt:'谷の受付で、ユノと旅人が必要な所属札だけを小さな入れ子の封筒に分けて渡している。',
+  intro:'冒険者の受付で、名前と所属先の名前だけを知りたい人がいます。所属先にはいくつかの欄があり、所属先がない旅人もいます。返す欄を選んで、どんな形で結果が返るか確かめましょう。',
+  lesson:'GraphQL では、型で返せる欄を決め、問い合わせで欲しい欄を選びます。オブジェクトの中からも必要な欄を指定します。選んだ欄の値がないときに null が返る場合と、選ばなかった欄が結果にない場合を区別します。対象を選ぶ引数や、誰に返してよいかも確かめます。',
+  scenarios:[
+   {...scenario('冒険者の名前と、所属先の名前・設立年は、どんな型の記録にすると調べられますか？',valleyObjectRequestsTrials.types.choices,[valleyObjectRequestsTrials.types.answer],'一つの値と、いくつかの欄を持つ記録を区別します。'),operationTrial:'dm-valley-object-requests-types'},
+   {...scenario('所属先の情報がある場合、ない場合、欄を選ばない場合を比べます。中の欄が必要な要求では、それも選んだ三つの要求を試してください。',valleyObjectRequestsTrials.query.choices,valleyObjectRequestsTrials.query.answer,'所属先が組織なら、その中から必要な欄を選びます。名前だけを要求する場合、所属先の欄は選びません。'),operationTrial:'dm-valley-object-requests-query'},
+   {...scenario('どの冒険者を探すかは、どう指定しますか？　番号がない場合、該当する人がいない場合、人が見つかった場合を確かめます。',valleyObjectRequestsTrials.ids.choices,[valleyObjectRequestsTrials.ids.answer],'番号を条件に指定してから、欲しい欄を選びます。'),operationTrial:'dm-valley-object-requests-ids'},
+   {...scenario('同じ名前の欄が返りました。所属先の欄がない場合と、値が空の場合をどう読みますか？',valleyObjectRequestsTrials.reflect.choices,[valleyObjectRequestsTrials.reflect.answer],'要求した欄に所属先があったか、誰がその欄を見られるかを考えます。'),operationTrial:'dm-valley-object-requests-reflect'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

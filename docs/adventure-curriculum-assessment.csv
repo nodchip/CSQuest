@@ -1597,3 +1597,4 @@ DM-NoSQL:トピック:Non-core:5,valley-graph-supplies,検証済み,頂点、種
 DM-NoSQL:トピック:Non-core:8,valley-graph-supplies,検証済み,S3 のオブジェクト取得、Neo4j の関係をたどる例、複数表と取引を扱う関係 DB の条件を選び比較する。,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8b,valley-graph-supplies,検証済み,種類と向きを持つ二辺をたどり、見本棚ごとの経路と重複のない採取者を数える。,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:5,valley-spreadsheet-supplies,検証済み,相対・絶対・混合参照、二方向のコピー、再計算、条件に使う値と合計範囲、循環参照を固定の表で比較する。,docs/valley-spreadsheet-supplies-audit.md,tests/valley-spreadsheet-supplies.test.js,実装時の教材照合
+DM-Modeling:トピック:Non-core:6a,valley-object-requests,検証済み,型のあるオブジェクトと基本の値の欄、子の選択、対象を選ぶ引数、未選択と nullable の結果、権限の違いを確かめる。,docs/valley-object-requests-audit.md,tests/valley-object-requests.test.js,実装時の教材照合

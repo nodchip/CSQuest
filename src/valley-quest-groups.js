@@ -26,9 +26,10 @@ const groups=[
  {id:'analysis-pilot',title:'予測を現場で試して見直す',quests:['valley-analysis-pilot']},
  {id:'storage-patterns',title:'保存場所と写しの役割を決める',quests:['valley-archive-storage','valley-partitioned-storage']},
  {id:'graph-supplies',title:'見本と集めた人の関係を調べる',quests:['valley-graph-supplies']},
- {id:'model-views',title:'記録の形と参照を決める',quests:['valley-spreadsheet-supplies']},
+ {id:'model-views',title:'記録の形と参照を決める',quests:['valley-spreadsheet-supplies','valley-object-requests']},
 ];
 const prerequisites={
+ 'valley-object-requests':['valley-spreadsheet-supplies'],
  'valley-spreadsheet-supplies':['valley-graph-supplies'],
  'valley-graph-supplies':['valley-partitioned-storage'],
  'valley-partitioned-storage':['valley-archive-storage'],

@@ -154,6 +154,7 @@ import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
+import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5039,6 +5040,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-object-requests-types':{button:'valley-object-requests-trial',label:'返せる記録と型を比べる',success:'文字や整数の欄と、組織の欄の持ち方を選べました。',run:valleyObjectRequestsTrials.types.run,draw:drawNoticeLogicTable},
+ 'dm-valley-object-requests-query':{button:'valley-object-requests-trial',label:'三つの問い合わせを比べる',success:'内容のある欄、値が空の欄、選びに含めない欄を分けられました。',run:valleyObjectRequestsTrials.query.run,draw:drawNoticeLogicTable},
+ 'dm-valley-object-requests-ids':{button:'valley-object-requests-trial',label:'番号の条件による結果を調べる',success:'対象を指定することと、返す欄を選ぶことを区別できました。',run:valleyObjectRequestsTrials.ids.run,draw:drawNoticeLogicTable},
+ 'dm-valley-object-requests-reflect':{button:'valley-object-requests-trial',label:'返った結果を説明する',success:'値を知らない場合と、結果に欄がない場合を区別できました。',run:valleyObjectRequestsTrials.reflect.run},
+
  'dm-valley-spreadsheet-supplies-relative':{button:'valley-spreadsheet-supplies-trial',label:'四つの式を下の行で試す',success:'束数を変える参照と係数を固定する参照を選べました。',run:valleySpreadsheetSuppliesTrials.relative.run,draw:drawNoticeLogicTable},
  'dm-valley-spreadsheet-supplies-mixed':{button:'valley-spreadsheet-supplies-trial',label:'行と列を分けて固定する',success:'縦と横で参照する場所を変えられました。',run:valleySpreadsheetSuppliesTrials.mixed.run,draw:drawNoticeLogicTable},
  'dm-valley-spreadsheet-supplies-recompute':{button:'valley-spreadsheet-supplies-trial',label:'束数を直した表を調べる',success:'小計の変化と合計の更新を確認できました。',run:valleySpreadsheetSuppliesTrials.recompute.run,draw:drawNoticeLogicTable},

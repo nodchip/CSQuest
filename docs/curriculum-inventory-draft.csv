@@ -1011,7 +1011,7 @@ DM-Modeling:トピック:KA Core:3,DM,DM-Modeling,トピック,KA Core,3,ER・UM
 DM-Modeling:トピック:KA Core:4,DM,DM-Modeling,トピック,KA Core,4,半構造化データモデルとスキーマ,検証済み,`valley-document-model` で入れ子の明細と任意の備考に JSON Schema の規則を選び、型と欠損を試す。,coverage-dm-modeling.md,12,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:5,DM,DM-Modeling,トピック,Non-core,5,表計算モデル,検証済み,相対・絶対・混合参照、二方向のコピー、再計算、条件に使う値と合計範囲、循環参照を固定の表で比較する。,coverage-dm-modeling.md,13,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:6,DM,DM-Modeling,トピック,Non-core,6,オブジェクト指向モデル,未照合,関連するオブジェクトの例とデータモデルとの対応は未確認。,coverage-dm-modeling.md,14,原典照合結果は監査記録参照・親子重複候補
-DM-Modeling:トピック:Non-core:6a,DM,DM-Modeling,トピック,Non-core,6a,GraphQL,部分,1168で固定スキーマのフィールド選択、オブジェクトの下位選択と null・未選択を比較。実サーバー、引数や一般の型・検証は未評価。,coverage-dm-modeling.md,15,原典照合結果は監査記録参照
+DM-Modeling:トピック:Non-core:6a,DM,DM-Modeling,トピック,Non-core,6a,GraphQL,検証済み,型のあるオブジェクトと基本の値の欄、子の選択、対象を選ぶ引数、未選択と nullable の結果、権限の違いを確かめる。,coverage-dm-modeling.md,15,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:7,DM,DM-Modeling,トピック,Non-core,7,SQL の新機能,未照合,原典の意図する対象と関連教材を要確認。,coverage-dm-modeling.md,16,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:8a,DM,DM-Modeling,トピック,Non-core,8a,時系列の集計・結合,部分,1074で固定取引を同時刻・直前価格で結合し、２区間の数量と金額を集計。一般の時系列 SQL や欠損・タイムゾーンは未評価。,coverage-dm-modeling.md,17,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:8b,DM,DM-Modeling,トピック,Non-core,8b,グラフデータとリンクの走査,検証済み,種類と向きを持つ二辺をたどり、見本棚ごとの経路と重複のない採取者を数える。,coverage-dm-modeling.md,18,原典照合結果は監査記録参照
