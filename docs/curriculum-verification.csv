@@ -1243,3 +1243,4 @@ FPL-Logic:topic:non-core:9,workshop-reused-records,docs/workshop-reused-records-
 FPL-Logic:topic:non-core:10,workshop-reused-records,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,docs/workshop-reused-records-audit.md
 FPL-Logic:outcome:non-core:6,workshop-reused-records,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,docs/workshop-reused-records-audit.md
 FPL-Logic:topic:non-core:12,workshop-rules-as-input,docs/workshop-rules-as-input-audit.md,tests/workshop-rules-as-input.test.js,docs/workshop-rules-as-input-audit.md
+FPL-Logic:topic:non-core:13,workshop-lantern-facts,docs/workshop-lantern-facts-audit.md,tests/workshop-lantern-facts.test.js,docs/workshop-lantern-facts-audit.md

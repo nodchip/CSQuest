@@ -60,6 +60,7 @@ import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
+import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4673,6 +4674,15 @@ export const newEntrances={
    {...scenario('X と Y は1から4。合計は5で、X が Y より小さくなります。制約を置いたあと何を試しますか？',workshopRulesAsInputTrials.constraints.choices,[workshopRulesAsInputTrials.constraints.answer],'片方だけで決まらない場合は、残った組合せを検査します。'),operationTrial:'fpl-workshop-rules-as-input-constraints'},
    {...scenario('二つの手本の道だけを覚える規則と、二歩で行ける道の規則が、同じ手本に合います。どう比べますか？',workshopRulesAsInputTrials.induction.choices,[workshopRulesAsInputTrials.induction.answer],'手本にない A から F の道で予想を照合します。'),operationTrial:'fpl-workshop-rules-as-input-induction'},
    {...scenario('述語を渡す操作、門の数字を絞る操作、道の規則を探す操作では、何を変えたり求めたりしますか？',workshopRulesAsInputTrials.compare.choices,[workshopRulesAsInputTrials.compare.answer],'関係そのもの、条件を満たす値、規則の候補を区別します。'),operationTrial:'fpl-workshop-rules-as-input-compare'},
+  ]},
+ 'workshop-lantern-facts':{region:'workshop',title:'灯りの点検結果を通行の規則へ渡す',goal:'点灯を変えたら記録を更新し、通行の条件をもう一度確かめよう。',person:'lira',
+  endingAlt:'川沿いの橋で旅人とリラが灯りと許可証を照合し、消したばかりの灯りを点検台に置く。',
+  intro:'道ごとに置いた灯りは、点灯したり消えたりします。通れる道には灯りと許可証が必要で、閉鎖の道は通れません。点灯の状態を読み直し、通行の判断に使う事実へ渡してください。',
+  lesson:'オブジェクト指向の処理で灯りの状態を操作し、論理型の処理で点灯・許可・閉鎖を合わせて道を導きます。推論に渡す事実が状態の写しなら、灯りを変えたあとに事実を更新します。どの情報を共有するかと、いつ読み直すかを決めることで二つの方式を組み合わせられます。',
+  scenarios:[
+   {...scenario('灯りの点灯は道ごとに変えます。通れる道を判断する規則は共通です。灯りと通行規則にどう仕事を分けますか？',workshopLanternFactsTrials.role.choices,[workshopLanternFactsTrials.role.answer],'変更する状態と、条件を組み合わせる問い合わせを分けます。'),operationTrial:'fpl-workshop-lantern-facts-role'},
+   {...scenario('初めは橋と森に灯りがあります。橋と門には許可証があり、門は閉鎖中です。どこを通れますか？',workshopLanternFactsTrials.rule.choices,[workshopLanternFactsTrials.rule.answer],'三つの条件を同じ道の名前で確かめます。'),operationTrial:'fpl-workshop-lantern-facts-rule'},
+   {...scenario('橋の灯りを消しました。記録を更新する前と後で、通行の答えはどう変わりますか？',workshopLanternFactsTrials.update.choices,[workshopLanternFactsTrials.update.answer],'実際の点灯の状態と、推論に渡した写しを見比べます。'),operationTrial:'fpl-workshop-lantern-facts-update'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

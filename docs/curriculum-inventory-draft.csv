@@ -1314,7 +1314,7 @@ FPL-Logic:トピック:Non-core:9,FPL,FPL-Logic,トピック,Non-core,9,反復�
 FPL-Logic:トピック:Non-core:10,FPL,FPL-Logic,トピック,Non-core,10,部分計算の保存と探索木の枝刈り,検証済み,記録付きの計算回数を観察し、費用が増えるだけの探索で安全に捨てられる枝を選ぶ。,coverage-fpl-logic.md,18,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:11,FPL,FPL-Logic,トピック,Non-core,11,等式論理・ナローイング・待機・意味的単一化と関数型の統合,検証済み,固定の関数の等式に従って項を値に直し、未知の引数を規則に合わせて探索する。別の束縛まで待つ場合と評価後の値を合わせる場合を区別する。,coverage-fpl-logic.md,19,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:12,FPL,FPL-Logic,トピック,Non-core,12,高階・制約・帰納論理プログラミング,検証済み,述語を引数として選別を変え、有限領域の制約を解き、手本を説明する候補規則を新しい例で比較する。,coverage-fpl-logic.md,20,原典照合結果は監査記録参照
-FPL-Logic:トピック:Non-core:13,FPL,FPL-Logic,トピック,Non-core,13,オブジェクト指向等との統合,未照合,対応する教材を未確認。,coverage-fpl-logic.md,21,原典照合結果は監査記録参照
+FPL-Logic:トピック:Non-core:13,FPL,FPL-Logic,トピック,Non-core,13,オブジェクト指向等との統合,検証済み,個体の状態管理と論理の関係・規則を事実の受渡しで結び、変化に対する写しの更新を検証する。,coverage-fpl-logic.md,21,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:14,FPL,FPL-Logic,トピック,Non-core,14,差分リスト・利用者定義構造・集合取得等,部分,1238で開いた末尾の接続と共有を比較。利用者定義構造、集合取得、実言語や一般の実装は未評価。,coverage-fpl-logic.md,22,原典照合結果は監査記録参照
 FPL-Logic:学習成果:KA Core:1,FPL,FPL-Logic,学習成果,KA Core,1,論理言語で通常のアルゴリズムを実装,部分,1236で列の連結関係の再帰と分割探索を操作。実言語での実装能力と任意のアルゴリズムは評価しない。,coverage-fpl-logic.md,28,原典照合結果は監査記録参照
 FPL-Logic:学習成果:KA Core:2,FPL,FPL-Logic,学習成果,KA Core,2,節・関係・カットによる暗黙探索を実装,ゲーム内の代替評価を検証済み,二つの関係とカットを含む固定節を選び、適切な位置と早すぎる位置の挙動を試す。,coverage-fpl-logic.md,29,原典照合結果は監査記録参照

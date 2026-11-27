@@ -60,6 +60,7 @@ import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
+import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5117,6 +5118,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-lantern-facts-role':{button:'workshop-lantern-facts-trial',label:'状態と推論の間で渡す情報を選ぶ',success:'点灯を事実として渡す役割を決められました。',run:workshopLanternFactsTrials.role.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-facts-rule':{button:'workshop-lantern-facts-trial',label:'灯りの事実を通行規則へ渡す',success:'初めに通れるのは橋だと分かりました。',run:workshopLanternFactsTrials.rule.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-facts-update':{button:'workshop-lantern-facts-trial',label:'点灯の変更を事実に反映する',success:'前の状態の写しを更新すると、通れる道の結果が変わりました。',run:workshopLanternFactsTrials.update.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-rules-as-input-higher':{button:'workshop-rules-as-input-trial',label:'選別に使う述語を入れ替える',success:'同じ手順に二つの条件を渡して、異なる場所を選べました。',run:workshopRulesAsInputTrials.higher.run,draw:drawNoticeLogicTable},
  'fpl-workshop-rules-as-input-constraints':{button:'workshop-rules-as-input-trial',label:'二つの条件で値を絞って解を探す',success:'二つの条件を両方満たす二組を確認できました。',run:workshopRulesAsInputTrials.constraints.run,draw:drawNoticeLogicTable},
  'fpl-workshop-rules-as-input-induction':{button:'workshop-rules-as-input-trial',label:'手本と別の例で二つの候補を比べる',success:'手本だけでは区別できない規則を、新しい例で試せました。',run:workshopRulesAsInputTrials.induction.run,draw:drawNoticeLogicTable},
