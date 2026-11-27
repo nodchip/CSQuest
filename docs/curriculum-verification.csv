@@ -712,3 +712,6 @@ MSF-Calculus:outcome:ka-core:4.b,observatory-orbit-lights,docs/observatory-orbit
 MSF-Calculus:topic:ka-core:5,observatory-taylor-lamps,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,docs/observatory-taylor-lamps-audit.md
 MSF-Calculus:outcome:ka-core:5.a,observatory-taylor-lamps,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,docs/observatory-taylor-lamps-audit.md
 MSF-Calculus:outcome:ka-core:5.b,observatory-taylor-lamps,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,docs/observatory-taylor-lamps-audit.md
+MSF-Calculus:topic:ka-core:6,observatory-beam-gradient,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,docs/observatory-beam-gradient-audit.md
+MSF-Calculus:outcome:ka-core:6.a,observatory-beam-gradient,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,docs/observatory-beam-gradient-audit.md
+MSF-Calculus:outcome:ka-core:6.b,observatory-beam-gradient,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,docs/observatory-beam-gradient-audit.md

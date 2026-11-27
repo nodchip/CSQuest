@@ -35,6 +35,7 @@ import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials} from './observatory-stream-integrals.js';
 import {orbitLightTrials} from './observatory-orbit-lights.js';
 import {taylorLampTrials} from './observatory-taylor-lamps.js';
+import {beamGradientTrials} from './observatory-beam-gradient.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2578,6 +2579,17 @@ export const newEntrances={
    {...scenario('光が揺れるときの明るさのずれは sin x です。角度０の近くで５次まで近似します。正弦を繰り返し微分して中心に代入すると、どの項が残りますか？',taylorLampTrials.sine.choices,[taylorLampTrials.sine.answer],'sin、cos、−sin、−cos の順に巡ります。中心０で消える項を見つけます。'),operationTrial:'msf-taylor-lamp-sine'},
    {...scenario('今度は目盛り１の近くで eˣ を測ります。中心を０から１に動かし、２次までの式を作るときは何を変えますか？',taylorLampTrials.centered.choices,[taylorLampTrials.centered.answer],'導関数を新しい中心１で評価し、目盛りとの差 x−1 を使います。'),operationTrial:'msf-taylor-lamp-centered'},
    {...scenario('別の装置では f(x)=1/(1−x) を使います。中心０で 1 + x + x² + … として近似するとき、どの範囲なら項を増やすほど元の値に近づきますか？',taylorLampTrials.radius.choices,[taylorLampTrials.radius.answer],'有限個の等比和を使い、残った量が０に近づく条件を調べます。'),operationTrial:'msf-taylor-lamp-radius'},
+  ]},
+ 'observatory-beam-gradient':{region:'observatory',title:'二つのつまみで光の高さを調べる',goal:'つまみを別々に動かし、次に両方を動かしたときの変化を求める',person:'sena',
+  endingAlt:'セナたちが二本のレールで調整台を動かし、光が透明な板に当たる様子を調べる',
+  intro:'この台には横と奥に動くつまみがあるよ。片方ずつ動かせば、それぞれの変化が分かるね。その結果を使って、斜めや曲がった道を進むときの光も調べよう。',
+  lesson:'偏微分は一つの変数だけを動かしたときの変化率で、勾配はそれらを並べたベクトルです。勾配と速度の内積で経路に沿った変化率を求めます。出力がいくつもある場合は、それぞれの勾配を行に並べたヤコビ行列を使えます。',
+  scenarios:[
+   {...scenario('調整台を横に x、奥に y 動かすと、模型の光の高さは f(x,y)=x²+xy+2y² です。どちらかのつまみだけを動かしたとき、高さはどんな率で変わりますか？',beamGradientTrials.partials.choices,[beamGradientTrials.partials.answer],'片方の変数について微分するときは、もう片方を変えずに保ちます。'),operationTrial:'msf-beam-gradient-partials'},
+   {...scenario('点 (1,1) から、横へ３、奥へ４の割合で調整台を動かせます。この向きに進むとき、出発点での距離あたりの高さの変化率を求めます。どの計算を使いますか？',beamGradientTrials.direction.choices,[beamGradientTrials.direction.answer],'方向を示すベクトルの長さを１にしてから、勾配との内積を求めます。'),operationTrial:'msf-beam-gradient-direction'},
+   {...scenario('点 (1,1) で、光の高さをその瞬間に変えない横と奥の向きを探します。どの方向が高さの等しい線に接し、決まった長さを進んだときはどうなりますか？',beamGradientTrials.level.choices,[beamGradientTrials.level.answer],'出発点で、勾配と内積を取って０になる方向を調べます。'),operationTrial:'msf-beam-gradient-level'},
+   {...scenario('今度は部品が曲線 r(t)=(t,t²) に沿って動きます。高さ f が時刻１にどれだけ変わるか、位置の速度から求めるには？',beamGradientTrials.path.choices,[beamGradientTrials.path.answer],'曲線上の速度は成分ごとに微分して求めます。その点での高さの勾配も必要です。'),operationTrial:'msf-beam-gradient-path'},
+   {...scenario('同じ台の位置に応じて、測定器は二つの値 F(x,y)=(x²+y, xy) を返します。点 (1,1) を速度 (1,2) で通るとき、二つの読みがどう変わるか求めます。どの計算を使いますか？',beamGradientTrials.jacobian.choices,[beamGradientTrials.jacobian.answer],'二つの出力ごとに x と y の偏微分を求め、一行ずつ並べます。'),operationTrial:'msf-beam-gradient-jacobian'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
