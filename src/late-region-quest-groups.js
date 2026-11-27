@@ -66,6 +66,7 @@ const prerequisites={
  'garden-mirror-directions':['garden-bend-path'],
  'observatory-clock-waits':['observatory-lamp-counts'],
  'observatory-lamp-averages':['observatory-bell-conditions'],
+ 'observatory-wind-records':['observatory-forecast-tools'],
  'guide-study-findings':['guide-sign-study'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],

@@ -2304,14 +2304,14 @@ MSF-Probability:学習成果:CS Core:5b,MSF,MSF-Probability,学習成果,CS Core
 MSF-Probability:学習成果:CS Core:5c,MSF,MSF-Probability,学習成果,CS Core,5c,条件付き期待値の計算,ゲーム内の代替評価を検証済み,雨と印で荷物の条件付き平均を求め、鐘の遅い時刻を固定した条件付きの密度から早い時刻の平均を積分して求める。,coverage-msf-probability.md,34,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:6a,MSF,MSF-Probability,学習成果,CS Core,6a,確率による現実・計算のモデル化,ゲーム内の代替評価を検証済み,前の語から次を予測する割合を推定し、八つの箱へ名前を一様に割り当てる模型で衝突を計算する。偏った仕分け器を反例に仮定を評価する。,coverage-msf-probability.md,35,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:6b,MSF,MSF-Probability,学習成果,CS Core,6b,計算問題への確率的過程の適用,ゲーム内の代替評価を検証済み,塔の色を独立な札で決める計算問題で一つの候補を検査し、一回の期待値と独立に再試行したときの成功確率を計算する。,coverage-msf-probability.md,36,原典照合結果は監査記録参照
-MSF-Statistics:トピック:CS Core:1,MSF,MSF-Statistics,トピック,CS Core,1,母集団・標本・代表値・分散,部分,47・84・113で平均・分散・度数を操作。一般の抽出と推論は未評価。,coverage-msf-statistics.md,9,原典照合結果は監査記録参照
+MSF-Statistics:トピック:CS Core:1,MSF,MSF-Statistics,トピック,CS Core,1,母集団・標本・代表値・分散,検証済み,知りたい28日と測った８日を区別し、度数表、ヒストグラムと代表値を求める。既存の観測所の依頼で平均との差の二乗から分散を計算する。,coverage-msf-statistics.md,9,原典照合結果は監査記録参照
 MSF-Statistics:トピック:CS Core:2,MSF,MSF-Statistics,トピック,CS Core,2,一変量の点推定と信頼区間,部分,431〜435・717で候補の尤度・事前分布・区間を比較。一般の推定や未知の母標準偏差は未評価。,coverage-msf-statistics.md,10,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:3,MSF,MSF-Statistics,トピック,KA Core,3,多変量の推定・相関・回帰,部分,115で１説明変数の直線、708で２特徴の分類回帰を操作。一般の多変量推定や相関分析は未評価。,coverage-msf-statistics.md,11,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:4,MSF,MSF-Statistics,トピック,KA Core,4,次元削減・平滑化,部分,300で２次元の射影、718で中心付き移動平均を比較。一般の平滑化や次元削減は未評価。,coverage-msf-statistics.md,12,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:5,MSF,MSF-Statistics,トピック,KA Core,5,統計モデル・アルゴリズム,部分,18・115・551で固定例の適合や交差検証を比較。一般的なモデル設計と検証は未評価。,coverage-msf-statistics.md,13,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:6,MSF,MSF-Statistics,トピック,KA Core,6,仮説検定,部分,436で二値観測の厳密検定、1142で実研究の区間と p 値を読み、1143で固定条件の多重検定を比較。一般の検定設計や検出力の定量評価は未評価。原典に独立の例示成果はない。,coverage-msf-statistics.md,14,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:CS Core:1a,MSF,MSF-Statistics,学習成果,CS Core,1a,度数表を作成し解釈,部分,113で10札を３区間に分ける。一般の区間設計は未評価。,coverage-msf-statistics.md,20,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:CS Core:1b,MSF,MSF-Statistics,学習成果,CS Core,1b,ヒストグラムなどの描画と解釈,部分,113で等幅３区間を操作。一般の幅や他の図は未評価。,coverage-msf-statistics.md,21,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:CS Core:1a,MSF,MSF-Statistics,学習成果,CS Core,1a,度数表を作成し解釈,ゲーム内の代替評価を検証済み,８件の観測を三つの区間に分類し、境目が重複しない度数表を作る。選んだ日数と実際の度数を比較する。,coverage-msf-statistics.md,20,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:CS Core:1b,MSF,MSF-Statistics,学習成果,CS Core,1b,ヒストグラムなどの描画と解釈,ゲーム内の代替評価を検証済み,幅が同じ棒を度数で描き、幅が異なる棒を密度で描く。高さと面積を区別して最も多くの観測を含む区間を読む。,coverage-msf-statistics.md,21,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:1c,MSF,MSF-Statistics,学習成果,CS Core,1c,平均・中央値・分位点の理解と計算,ゲーム内の代替評価を検証済み,日ごとの観測を並べ、最大値が変わる二例で平均と中央値を計算する。中央の広がりを調べる依頼では、偶数と奇数の例で二つの四分位点を求める。,coverage-msf-statistics.md,22,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:1d,MSF,MSF-Statistics,学習成果,CS Core,1d,分散・四分位範囲の理解と計算,ゲーム内の代替評価を検証済み,偏差を二乗して分散を求める。中央の広がりを調べる依頼で二つの四分位点の差を計算し、最大値の変更によって範囲だけが変わる例を比べる。,coverage-msf-statistics.md,23,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2a,MSF,MSF-Statistics,学習成果,CS Core,2a,線形ガウス模型の最尤推定と最小二乗,部分,432で正規誤差と３直線の候補を比較。一般の定式化・導出は未評価。,coverage-msf-statistics.md,24,原典照合結果は監査記録参照

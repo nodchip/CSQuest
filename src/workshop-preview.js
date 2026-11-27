@@ -24,6 +24,7 @@ import {clockTrials,drawLampCdf} from './observatory-clock-waits.js';
 import {bellTrials} from './observatory-bell-conditions.js';
 import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
+import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-wind-records.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4975,6 +4976,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-wind-population':{button:'observatory-wind-records-trial',label:'知りたい日と測った日を比べる',success:'母集団と標本を見分けられました',run:summaryTrials.population.run},
+ 'msf-wind-boundaries':{button:'observatory-wind-records-trial',label:'区間ごとに記録を数える',success:'区間の境目を含めて度数表を作れました',run:summaryTrials.boundaries.run,draw:drawWindFrequency},
+ 'msf-wind-equal':{button:'observatory-wind-records-trial',label:'同じ幅の棒を描く',success:'同じ幅のヒストグラムに観測を表せました',run:summaryTrials.equal.run,draw:drawWindHistogram},
+ 'msf-wind-density':{button:'observatory-wind-records-trial',label:'幅の違う棒を描く',success:'それぞれの面積を日数の割合に合わせられました',run:summaryTrials.density.run,draw:drawWindHistogram},
+ 'msf-wind-read':{button:'observatory-wind-records-trial',label:'高さと面積を比べる',success:'最も多い区間を棒の面積から読み取れました',run:summaryTrials.read.run,draw:drawWindHistogram},
+ 'msf-wind-center':{button:'observatory-wind-records-trial',label:'元の記録から代表値を求める',success:'平均、中央値、四分位範囲を求められました',run:summaryTrials.center.run},
  'msf-tools-prediction':{button:'observatory-forecast-tools-trial',label:'記録を数えて次を予測する',success:'記録から推定するときと模型から予測するときを区別できました',run:forecastToolTrials.prediction.run},
  'msf-tools-collision':{button:'observatory-forecast-tools-trial',label:'三冊が別の箱に入る場合を数える',success:'少なくとも二冊が重なる確率を求められました',run:forecastToolTrials.collision.run},
  'msf-tools-model':{button:'observatory-forecast-tools-trial',label:'模型と実際の仕分け方を比べる',success:'箱が均等に使われるという仮定を確かめられました',run:forecastToolTrials.model.run},

@@ -661,3 +661,6 @@ MSF-Probability:outcome:cs-core:6.a,observatory-forecast-tools,docs/observatory-
 MSF-Probability:outcome:cs-core:6.b,observatory-forecast-tools,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,docs/observatory-forecast-tools-audit.md
 MSF-Statistics:outcome:cs-core:1.c,observatory-statistics-center,docs/msf-statistics-summary-audit.md,tests/endgame-statistics.test.js,docs/msf-statistics-summary-audit.md
 MSF-Statistics:outcome:cs-core:1.d,observatory-variance-deviation; observatory-variance-variance; observatory-variance-compare,docs/msf-statistics-summary-audit.md,tests/endgame-variance.test.js,docs/msf-statistics-summary-audit.md
+MSF-Statistics:topic:cs-core:1,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md
+MSF-Statistics:outcome:cs-core:1.a,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md
+MSF-Statistics:outcome:cs-core:1.b,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md

@@ -24,6 +24,7 @@ import {clockTrials} from './observatory-clock-waits.js';
 import {bellTrials} from './observatory-bell-conditions.js';
 import {averageTrials} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
+import {summaryTrials} from './observatory-wind-records.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2436,6 +2437,18 @@ export const newEntrances={
    {...scenario('四つの塔 A、B、C、D を赤と青に分けます。橋は A–B、B–C、C–A、C–D。色が異なる塔を結ぶ橋を３本にできる組はどれですか？',forecastToolTrials.assignment.choices,[forecastToolTrials.assignment.answer],'各橋で、両端が別の色になっているかを一本ずつ調べます。'),operationTrial:'msf-tools-assignment'},
    {...scenario('四つの塔それぞれについて、独立に同じ確率で赤か青を選びます。異なる色の塔を結ぶ橋は平均で何本になりますか？',forecastToolTrials.expectation.choices,[forecastToolTrials.expectation.answer],'一つの橋の両端が赤青または青赤になる確率を求め、四本分の期待値を足します。'),operationTrial:'msf-tools-expectation'},
    {...scenario('札で色を決める場合、16通りのうち橋が３本になる配置は６通りです。新しい札で三回独立に試し、橋が３本の配置が得られたら残します。一回以上見つけられる確率はどう求めますか？',forecastToolTrials.retry.choices,[forecastToolTrials.retry.answer],'三回とも橋が３本にならない確率を求め、１から引きます。'),operationTrial:'msf-tools-retry'},
+  ]},
+ 'observatory-wind-records':{region:'observatory',title:'山の風の記録を絵にする',goal:'風の記録を区間に分け、幅が違う棒の絵から日数を読む',person:'sena',
+  endingAlt:'セナと仲間が観測所の窓辺に、幅の違う木枠に色ガラスの記録を並べる',
+  intro:'四週間の山の風を知りたいんだ。八日分を選んで測ったから、どんな強さの日が多かったか、旅人も読めるように並べてくれる？',
+  lesson:'標本は、知りたい母集団の一部です。値を区間に分けると、度数表とヒストグラムで分布を見られます。密度で描くヒストグラムでは、棒の面積がその区間の観測の割合です。区間の幅が違うと、最も高い棒と面積が最大の棒は異なる場合があります。',
+  scenarios:[
+   {...scenario('観測所では四週間、28日分の風の強さを知りたいそうです。そのうち選んだ８日だけで風の強さを測りました。この調査の母集団と標本はどれですか？',summaryTrials.population.choices,[summaryTrials.population.answer],'知りたい日全体と、実際に選んで測った日を区別します。'),operationTrial:'msf-wind-population'},
+   {...scenario('８日の観測値は 0.25、0.75、1、2.5、3.5、4.5、5.5、7.5 です。区間は０以上１未満、１以上６未満、６以上８以下です。ちょうど１の日をどこに入れ、各区間で何日と数えますか？',summaryTrials.boundaries.choices,[summaryTrials.boundaries.answer],'「未満」はその境目の値を入れません。「以上」は境目の値も入れます。'),operationTrial:'msf-wind-boundaries'},
+   {...scenario('同じ記録を、幅２で０から８までの四つの区間に分けます。区間の幅が同じとき、日数をヒストグラムの高さとしてどう表しますか？',summaryTrials.equal.choices,[summaryTrials.equal.answer],'それぞれの区間について何日あったかを数えます。この絵ではどの棒も幅が同じです。'),operationTrial:'msf-wind-equal'},
+   {...scenario('また０から１、１から６、６から８の三区間に戻ります。棒の面積が全８日中の割合になるように描くには、三本の高さをどう決めますか？',summaryTrials.density.choices,[summaryTrials.density.answer],'面積は横の幅と高さを掛けた値です。棒ごとに、記録の割合をその棒の幅で割ります。'),operationTrial:'msf-wind-density'},
+   {...scenario('密度の棒を、横幅１、５、２、高さ 0.25、0.125、0.0625 にしました。一番多くの観測が入っているのはどの区間ですか？',summaryTrials.read.choices,[summaryTrials.read.answer],'一番高い棒を探すだけでなく、各棒の高さに幅を掛けます。'),operationTrial:'msf-wind-read'},
+   {...scenario('元の８日分 0.25、0.75、1、2.5、3.5、4.5、5.5、7.5 から、平均、中央値、四分位範囲を求めます。記録から求めた三つの値の組はどれですか？',summaryTrials.center.choices,[summaryTrials.center.answer],'平均は合計を８で割ります。中央値は真ん中の二つの平均、四分位範囲は上下半分の中央値の差です。'),operationTrial:'msf-wind-center'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

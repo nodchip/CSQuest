@@ -1234,3 +1234,6 @@ MSF-Probability:学習成果:CS Core:4c,observatory-lamp-averages,検証済み,�
 MSF-Probability:トピック:CS Core / KA Core:6,observatory-forecast-tools,検証済み,知らせの記録から割合を推定する操作と模型で予測する操作を区別し、ハッシュ表の衝突と塔を分ける乱択アルゴリズムに確率を使う。,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:6a,observatory-forecast-tools,検証済み,前の語から次を予測する割合を推定し、八つの箱へ名前を一様に割り当てる模型で衝突を計算する。偏った仕分け器を反例に仮定を評価する。,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:6b,observatory-forecast-tools,検証済み,塔の色を独立な札で決める計算問題で一つの候補を検査し、一回の期待値と独立に再試行したときの成功確率を計算する。,docs/observatory-forecast-tools-audit.md,tests/observatory-forecast-tools.test.js,実装時の教材照合
+MSF-Statistics:トピック:CS Core:1,observatory-wind-records,検証済み,知りたい28日と測った８日を区別し、度数表、ヒストグラムと代表値を求める。既存の観測所の依頼で平均との差の二乗から分散を計算する。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:1a,observatory-wind-records,検証済み,８件の観測を三つの区間に分類し、境目が重複しない度数表を作る。選んだ日数と実際の度数を比較する。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:1b,observatory-wind-records,検証済み,幅が同じ棒を度数で描き、幅が異なる棒を密度で描く。高さと面積を区別して最も多くの観測を含む区間を読む。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
