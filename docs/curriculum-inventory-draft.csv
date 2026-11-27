@@ -828,7 +828,7 @@ AR-Memory:トピック:CS Core:5a,AR,AR-Memory,トピック,CS Core,5a,キャッ
 AR-Memory:トピック:CS Core:5b,AR,AR-Memory,トピック,CS Core,5b,ブロックの大きさ,部分,103 は１・２頁を比較。一般の構成と転送費用は未評価。,coverage-ar-memory.md,15,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:5c,AR,AR-Memory,トピック,CS Core,5c,置換・書込み方式,部分,487 で置換、574 で書込み、795 で組内 LRU。全方式や並行処理は未評価。,coverage-ar-memory.md,16,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:5d,AR,AR-Memory,トピック,CS Core,5d,先読み,部分,796 でミス時の次ブロック先読み、不要な転送と追出しを比較。実機の時間・並行処理や他の方式は未評価。,coverage-ar-memory.md,17,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:6,AR,AR-Memory,トピック,CS Core,6,複数プロセッサのキャッシュ一貫性,部分,104 の単一値・順次操作。実プロトコルと通信競合は未評価。,coverage-ar-memory.md,18,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:6,AR,AR-Memory,トピック,CS Core,6,複数プロセッサのキャッシュ一貫性,検証済み,`forge-smp-scheduling` でMSI の模型で更新後の持ち主からの読取り、他方の写しの無効化、更新データの書き戻しを行う。,coverage-ar-memory.md,18,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:7,AR,AR-Memory,トピック,CS Core,7,仮想記憶のハードウェア支援,部分,40 の固定ページ変換。実機支援は未評価。,coverage-ar-memory.md,19,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:8,AR,AR-Memory,トピック,CS Core,8,故障処理と信頼性,部分,1009で一時的な１・２ビット誤りと巡回点検、訂正不能時の利用停止を比較。故障処理の全体像や実機は未評価。,coverage-ar-memory.md,20,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:9,AR,AR-Memory,トピック,CS Core,9,信頼性,部分,106・107・110・1009で誤り訂正、圧縮、点検を扱う。一般の障害・信頼性は未評価。,coverage-ar-memory.md,21,原典照合結果は監査記録参照・親子重複候補
@@ -2565,7 +2565,7 @@ OS-Real-time:学習成果:KA Core:3,OS,OS-Real-time,学習成果,KA Core,3,リ�
 OS-Real-time:学習成果:Non-core:4,OS,OS-Real-time,学習成果,Non-core,4,特定のリアルタイム OS の機能・仕組みを説明,部分,761で FreeRTOS の切替え設定と協調方式の譲渡を固定例で比較。実 OS の設定・実行と自由記述は未評価。,coverage-os-real-time.md,23,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:1,OS,OS-Scheduling,トピック,KA Core,1,プリエンプティブ・非プリエンプティブな方式,検証済み,`forge-scheduler-policies` で先着順と時間切れでの交代、最短の仕事を選んで続ける方法と途中で残り時間に応じて交代する方法を比較する。,coverage-os-scheduling.md,9,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:2,OS,OS-Scheduling,トピック,KA Core,2,スケジューラと方針,検証済み,`forge-scheduler-policies` で先着順、最短ジョブ、固定優先度、ラウンドロビン、多段フィードバックを時刻と作業に対応づける。,coverage-os-scheduling.md,10,原典照合結果は監査記録参照
-OS-Scheduling:トピック:KA Core:3,OS,OS-Scheduling,トピック,KA Core,3,対称型マルチプロセッサのスケジューリングとキャッシュ一貫性,部分,依頼624で２炉の割当てとキャッシュ親和性を比較。一貫性の実装や一般の設計は未評価。,coverage-os-scheduling.md,11,原典照合結果は監査記録参照
+OS-Scheduling:トピック:KA Core:3,OS,OS-Scheduling,トピック,KA Core,3,対称型マルチプロセッサのスケジューリングとキャッシュ一貫性,検証済み,`forge-smp-scheduling` で負荷分散とキャッシュ親和性を比較し、写しの無効化と更新値の引渡しを操作する。,coverage-os-scheduling.md,11,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:4,OS,OS-Scheduling,トピック,KA Core,4,タイマー,検証済み,`forge-scheduler-policies` で一つのハードウェアタイマーに最も早いソフトウェアタイマーを設定し、同時刻の予定をまとめて処理する。,coverage-os-scheduling.md,12,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:5,OS,OS-Scheduling,トピック,KA Core,5,公平性と飢餓,検証済み,`forge-scheduler-policies` でエイジングで古い修理の飢餓を避ける効果と手紙の滞留を比較し、比例配分で重みごとの時間枠を求める。,coverage-os-scheduling.md,13,原典照合結果は監査記録参照
 OS-Scheduling:トピック:Non-core:6,OS,OS-Scheduling,トピック,Non-core,6,省エネルギー・リアルタイムのスケジューリング,部分,依頼133・632で期限、1285で速さ・基本電力・待機・期限を比較。実 OS の電力・一般のリアルタイム方針は未評価。,coverage-os-scheduling.md,14,原典照合結果は監査記録参照
@@ -2573,7 +2573,7 @@ OS-Scheduling:トピック:Non-core:7,OS,OS-Scheduling,トピック,Non-core,7,�
 OS-Scheduling:学習成果:KA Core:1,OS,OS-Scheduling,学習成果,KA Core,1,一般的な方式の優先度・性能・公平性を比較,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で優先度・初回待ち・完了までの時間・比例配分を比べて方式を選ぶ。自由な説明は評価外。,coverage-os-scheduling.md,21,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:2,OS,OS-Scheduling,学習成果,KA Core,2,方式とアプリケーション分野の関係,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で応答が重要な対話処理と期限を守る処理で異なる方式を選ぶ。任意の用途の説明は評価外。,coverage-os-scheduling.md,22,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:3,OS,OS-Scheduling,学習成果,KA Core,3,短期・中期・長期・I/O スケジューラの違い,部分,依頼625で受付、CPU、退避・復帰、ディスク要求の選択を操作。一般の実装と自由な説明は未評価。,coverage-os-scheduling.md,23,原典照合結果は監査記録参照
-OS-Scheduling:学習成果:KA Core:4,OS,OS-Scheduling,学習成果,KA Core,4,非対称・対称マルチプロセッシングの適否を評価,部分,依頼626で仕事数と故障の２方式を比較。一般の性能と障害対応は未評価。,coverage-os-scheduling.md,24,原典照合結果は監査記録参照
+OS-Scheduling:学習成果:KA Core:4,OS,OS-Scheduling,学習成果,KA Core,4,非対称・対称マルチプロセッシングの適否を評価,ゲーム内の代替評価を検証済み,`forge-smp-scheduling` で準備済みの単一の仕事と受付担当の故障という二場面で、対称・非対称の構成を選ぶ。任意の機器・要件の設計は評価外。,coverage-os-scheduling.md,24,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:5,OS,OS-Scheduling,学習成果,KA Core,5,プロセスとスレッドの適否を評価,部分,依頼627で共有・通信・終了後の固定例を比較。一般の選択や障害は未評価。,coverage-os-scheduling.md,25,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:6,OS,OS-Scheduling,学習成果,KA Core,6,プリエンプション・期限付き方式が有益な状況,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で初回応答を早める交代と、途中で届いた仕事の期限を守る交代を選ぶ。自由な列挙は評価外。,coverage-os-scheduling.md,26,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:Non-core:7,OS,OS-Scheduling,学習成果,Non-core,7,他の OS 機構や計算機以外への順序付けの応用,部分,依頼625でディスク要求の先着順と距離優先を比較。ネットワーク、計画、計算機外への一般化は未評価。,coverage-os-scheduling.md,27,原典照合結果は監査記録参照

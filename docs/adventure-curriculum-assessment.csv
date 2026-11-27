@@ -982,3 +982,6 @@ OS-Scheduling:トピック:KA Core:5,forge-scheduler-policies,検証済み,エ�
 OS-Scheduling:学習成果:KA Core:1,forge-scheduler-policies,検証済み,代替評価。優先度・初回待ち・完了までの時間・比例配分を比べて方式を選ぶ。自由な説明は評価外。,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,実装時の教材照合
 OS-Scheduling:学習成果:KA Core:2,forge-scheduler-policies,検証済み,代替評価。応答が重要な対話処理と期限を守る処理で異なる方式を選ぶ。任意の用途の説明は評価外。,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,実装時の教材照合
 OS-Scheduling:学習成果:KA Core:6,forge-scheduler-policies,検証済み,代替評価。初回応答を早める交代と、途中で届いた仕事の期限を守る交代を選ぶ。自由な列挙は評価外。,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,実装時の教材照合
+OS-Scheduling:トピック:KA Core:3,forge-smp-scheduling,検証済み,負荷分散とキャッシュ親和性を比較し、写しの無効化と更新値の引渡しを操作する。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合
+OS-Scheduling:学習成果:KA Core:4,forge-smp-scheduling,検証済み,代替評価。準備済みの単一の仕事と受付担当の故障という二場面で、対称・非対称の構成を選ぶ。任意の機器・要件の設計は評価外。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:6,forge-smp-scheduling,検証済み,MSI の模型で更新後の持ち主からの読取り、他方の写しの無効化、更新データの書き戻しを行う。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合

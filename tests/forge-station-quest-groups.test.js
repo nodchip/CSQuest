@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
 test('鍛冶街と駅の依頼は重複せず未開放も全達成の判定に含める',()=>{
- for(const [region,count] of [['forge',58],['station',30]]){
+ for(const [region,count] of [['forge',59],['station',30]]){
   const groups=forgeStationQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   const local=groups.filter(g=>g.local).flatMap(g=>g.quests);
@@ -46,4 +46,11 @@ test('炉のスケジューリング教材は追加の依頼が開いた後に�
   .find(group=>group.id==='cpu').available.includes('forge-scheduler-policies');
  assert.equal(available(false),false);
  assert.equal(available(true),true);
+});
+test('二つの炉の依頼は、最初のスケジューリング依頼から続けて受けられる',()=>{
+ const available=(done,endgame)=>forgeStationQuestGroups('forge',done,endgame)
+  .find(group=>group.id==='cpu').available.includes('forge-smp-scheduling');
+ assert.equal(available([],true),false);
+ assert.equal(available(['forge-scheduler-policies'],false),false);
+ assert.equal(available(['forge-scheduler-policies'],true),true);
 });

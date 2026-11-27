@@ -1,3 +1,4 @@
+import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwnerRead,runStealWork} from './forge-smp-scheduling.js';
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
@@ -4885,6 +4886,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-smp-affinity':{button:'forge-smp-scheduling-trial',label:'控えを持つ炉と空いた炉を比べる',success:'控えの取り直しを含めて早く終えられました',run:runForgeAffinity},
+ 'os-smp-balance':{button:'forge-smp-scheduling-trial',label:'待つ仕事を分ける',success:'空いた炉にも待っていた仕事を回せました',run:runStealWork},
+ 'os-smp-small':{button:'forge-smp-scheduling-trial',label:'１件の仕事の準備を比べる',success:'１件の仕事を早く始められました',run:choice=>runDispatchRoles(choice,'small')},
+ 'os-smp-failure':{button:'forge-smp-scheduling-trial',label:'炉１が止まったときの仕事を試す',success:'残った炉で次の仕事を受け付けられました',run:choice=>runDispatchRoles(choice,'failure')},
+ 'os-smp-read':{button:'forge-smp-scheduling-trial',label:'炉２で最新の値を読む',success:'更新した炉から最新の値を受け取れました',run:runOwnerRead},
+ 'os-smp-write':{button:'forge-smp-scheduling-trial',label:'写しを更新して読み直す',success:'古い写しを無効にして更新できました',run:runInvalidateWrite},
+ 'os-smp-evict':{button:'forge-smp-scheduling-trial',label:'写しを外して値を読む',success:'写しを外しても最新の値を読めました',run:runEviction},
  'os-policy-response':{button:'forge-scheduler-policies-trial',label:'返事を待つ時間を比べる',success:'新しい仕事を早く始められました',run:runForgeResponse},
  'os-policy-short':{button:'forge-scheduler-policies-trial',label:'作業と完了の順番を試す',success:'完了までの合計時間を短くできました',run:runShortWork},
  'os-policy-feedback':{button:'forge-scheduler-policies-trial',label:'炉を使った時間を数える',success:'待つ前に使った時間も数えられました',run:runFeedbackQueue},

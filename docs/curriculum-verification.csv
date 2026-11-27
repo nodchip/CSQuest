@@ -399,3 +399,6 @@ OS-Scheduling:topic:ka-core:5,forge-scheduler-policies,docs/forge-scheduler-poli
 OS-Scheduling:outcome:ka-core:1,forge-scheduler-policies,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,docs/forge-scheduler-policies-audit.md
 OS-Scheduling:outcome:ka-core:2,forge-scheduler-policies,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,docs/forge-scheduler-policies-audit.md
 OS-Scheduling:outcome:ka-core:6,forge-scheduler-policies,docs/forge-scheduler-policies-audit.md,tests/forge-scheduler-policies.test.js,docs/forge-scheduler-policies-audit.md
+OS-Scheduling:topic:ka-core:3,forge-smp-scheduling,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,docs/forge-smp-scheduling-audit.md
+OS-Scheduling:outcome:ka-core:4,forge-smp-scheduling,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,docs/forge-smp-scheduling-audit.md
+AR-Memory:topic:cs-core:6,forge-smp-scheduling,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,docs/forge-smp-scheduling-audit.md

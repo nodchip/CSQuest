@@ -1,3 +1,4 @@
+import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,ownerReadCards,stealWorkCards} from './forge-smp-scheduling.js';
 import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
@@ -934,6 +935,19 @@ export const newEntrances={
    {...scenario('A と B が同時に届きました。A は３刻かかり時刻３が期限、B は２刻かかり時刻５が期限です。どちらも期限に間に合わせる必要があるとき、どの方針を選びますか？',purposeCards,[0],'A は届いてすぐに３刻を使えないと、時刻３の期限を過ぎます。'),operationTrial:'os-policy-deadline'},
    {...scenario('同じ二つの仕事で、今度は A の期限がなくなりました。B の旅人に炉での作業を１刻以内に始めたと伝える必要があります。A を最初の１刻で進めた場合、どの方針が合いますか？',purposeCards,[1],'最初の１刻が終わったところで、まだ終わっていない A から B へ交代します。'),operationTrial:'os-policy-interactive'},
    {...scenario('今度は５刻かかる A が時刻０に届き、期限は時刻６です。１刻かかる B はあとから時刻１に届き、期限は時刻２です。交代の時間は省きます。両方の期限を守るために、炉をどう使いますか？',lateDeadlineCards,[1],'最初の１刻は A を進めます。B が届いたら期限を比べて交代し、B が終わったら A を再開します。'),operationTrial:'os-policy-late-deadline'},
+  ]},
+ 'forge-smp-scheduling':{region:'forge',title:'二つの炉に仕事と写しを分ける',goal:'仕事を分担し、どちらの炉でも最新の値を読めるようにする',person:'akari',
+  endingAlt:'旅人が作業札を渡し、アカリたちがそれぞれの炉で歯車を仕上げる',
+  intro:'隣の炉も使えるようになったよ。待っている仕事は分けたいけれど、手元の控えも使いたいね。二つの炉が同じ値を確かめられるかも見ておこう。',
+  lesson:'対称型マルチプロセッシングでは各 CPU が仕事を実行できます。空いた CPU への移動は待ち時間を減らす一方、キャッシュに残ったデータを取り直すことがあります。同じデータの複数の写しは、書込みの持ち主を決め、古い写しを無効にすることで一貫性を保てます。',
+  scenarios:[
+   {...scenario('A と B の手元の控えはどちらも炉１に残っています。控えがある炉なら１件２刻、取り直す炉なら１件３刻かかります。別々の炉では同時に進められます。両方を早く終える割当ては？',affinityPlaceCards,[1],'控えのある炉に集めると一件ずつです。二つの炉を使うと、長くかかるほうが終わったときに両方そろいます。'),operationTrial:'os-smp-affinity'},
+   {...scenario('炉１の待ち列には A・B・C・D があり、炉２は空です。A は４刻、残りは２刻で終わります。炉２に移る仕事は控えを取り直すため１刻余分にかかります。早く終えられる進め方は？',stealWorkCards,[1],'空いている炉だけが、もう片方の待ち列から仕事を受け取れば、すでに進んでいる作業を移さずに分担できます。'),operationTrial:'os-smp-balance'},
+   {...scenario('修理は１件で、炉１はいつもの受付と作業の用意が済んでいます。二つとも受け付けられる方式に切り替えると、準備に１刻かかります。今の１件を待たせない方式は？',dispatchRoleCards,[0],'一つの炉で進められるなら、受付を切り替える準備を省けます。'),operationTrial:'os-smp-small'},
+   {...scenario('これから新しい依頼を受けます。炉１が受付前に止まり、炉２は動きます。受付を引き継ぐ仕組みは別に用意しません。仕事を始められる構成は？',dispatchRoleCards,[1],'残った炉も受付役になれる構成なら、片方が止まっても依頼を選んで進められます。'),operationTrial:'os-smp-failure'},
+   {...scenario('同じ番地を二つの炉で使います。炉１が０を６に変え、更新した写しを持つ状態 M です。主記憶にはまだ０があります。写しを持たない炉２が今読むとき、どうしますか？',ownerReadCards,[1],'主記憶には古い値があります。更新した写しを持つ炉１から、最新の６を受け取ります。'),operationTrial:'os-smp-read'},
+   {...scenario('両炉が６の写しを共有しています。炉２が７に変えます。そのあと炉１が古い値を使わないようにするには？',invalidateWriteCards,[1],'共有していた炉１の写しを無効にし、炉２が更新した７を持ちます。'),operationTrial:'os-smp-write'},
+   {...scenario('炉２だけが更新した７の写しを持ち、主記憶は６です。炉２の手元がいっぱいになり、その写しを外すことになりました。次にどちらの炉が読んでも７が返るようにするには？',evictionCards,[0],'更新した値は、その写しにしかありません。外す前に主記憶へ書き戻します。'),operationTrial:'os-smp-evict'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
