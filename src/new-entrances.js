@@ -37,6 +37,7 @@ import {orbitLightTrials} from './observatory-orbit-lights.js';
 import {taylorLampTrials} from './observatory-taylor-lamps.js';
 import {beamGradientTrials} from './observatory-beam-gradient.js';
 import {lensBalanceTrials} from './observatory-lens-balance.js';
+import {windSimulationTrials} from './observatory-wind-simulation.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2603,6 +2604,18 @@ export const newEntrances={
    {...scenario('次は二つの腕の長さ x、y を合わせて６にし、どちらも０以上に保ちます。費用は K=x²+2y² です。途中の位置で費用が最小なら、どの方向の微分が０になりますか？',lensBalanceTrials.feasible.choices,[lensBalanceTrials.feasible.answer],'x を少し増やしたとき、合計を保つには y をどう動かすか考えます。'),operationTrial:'msf-lens-balance-feasible'},
    {...scenario('同じ費用で、x+y=6、x と y は０以上です。未定乗数 λ を使うと候補はどこになりますか。端点とも比べてみましょう。',lensBalanceTrials.lagrange.choices,[lensBalanceTrials.lagrange.answer],'費用の勾配を、合計が一定の線に垂直な (1,1) の倍数にします。'),operationTrial:'msf-lens-balance-lagrange'},
    {...scenario('腕が引っかからないように x≤3 も必要になりました。費用 K を最も小さくする位置はどう変わりますか？',lensBalanceTrials.boundary.choices,[lensBalanceTrials.boundary.answer],'合計の線で y=6−x と置き、x が０から３で費用が増えるか減るかを見ます。'),operationTrial:'msf-lens-balance-boundary'},
+  ]},
+ 'observatory-wind-simulation':{region:'observatory',title:'風に乗る灯りの行き先を予測する',goal:'短い時間ごとの変化をつないで、灯りの動きと風の力を近似する',person:'sena',
+  endingAlt:'セナたちが風見の台で、渦に沿って浮かぶ小さな灯りの行方を見守る',
+  intro:'風に浮かぶ灯りを見失わないように、少し先の動きを予測しよう。短い一歩の変化をつなぐ方法と、くじで選んだ時刻から風の力を見積もる方法を試すよ。',
+  lesson:'前進オイラー法では現在の変化率を使って次の値を近似します。複数の座標は同じ時刻から一緒に進め、刻み幅が誤差や安定性にどう効くかを確かめます。モンテカルロ積分は無作為に選んだ点で値を測り、平均で積分を見積もります。',
+  scenarios:[
+   {...scenario('時刻と明るさによって、観測所の灯りの変化率が決まります。今から何秒か先の明るさを短い歩幅で予測するには、何を先に決めて、どう進めますか？',windSimulationTrials.initial.choices,[windSimulationTrials.initial.answer],'今の時刻と明るさから変化率を求め、一歩ぶんの増減を計算します。'),operationTrial:'msf-wind-simulation-initial'},
+   {...scenario('時刻 t で風が t² の割合で力を加えます。たまった量は最初０です。時刻１までを前進オイラー法で近似すると、どの時刻の風を使って足しますか？',windSimulationTrials.quadrature.choices,[windSimulationTrials.quadrature.answer],'前進オイラー法では各区間が始まる時点の値を使います。'),operationTrial:'msf-wind-simulation-quadrature'},
+   {...scenario('別の灯りは現在の明るさ y に応じて y′=−3y で冷えます。初めは１です。１秒を一歩で進めたときと、半秒ずつ進めたときで、数値の変化はどう違いますか？',windSimulationTrials.cooling.choices,[windSimulationTrials.cooling.answer],'一歩ぶんの差を足すと、現在値に何を掛けたことになるか比べます。'),operationTrial:'msf-wind-simulation-cooling'},
+   {...scenario('渦の中の灯りは x′=−y、y′=x で動きます。初めは (1,0)。１秒を半秒ずつ二歩で近似すると、更新する順序と結果はどうなりますか？',windSimulationTrials.rotation.choices,[windSimulationTrials.rotation.answer],'同じ一歩の x と y は、どちらも一歩を始める前の位置から求めます。'),operationTrial:'msf-wind-simulation-rotation'},
+   {...scenario('風の力 t² を時刻０から１まで積分します。等間隔に測る代わりに、時刻を一様な抽選で選ぶ方法を試します。選んだ点から何を計算しますか？',windSimulationTrials.sampling.choices,[windSimulationTrials.sampling.answer],'選んだ時刻を二乗し、それぞれの重みをどう合わせるか考えます。'),operationTrial:'msf-wind-simulation-sampling'},
+   {...scenario('抽選の結果を何度か比べると、測定点を増やしても前より 1/3 から離れる組があります。独立な点を16から64に増やしたとき、予測のばらつきはどうなりますか？',windSimulationTrials.uncertainty.choices,[windSimulationTrials.uncertainty.answer],'独立な値の平均を取ると、分散は測定点の数の逆数に比例します。'),operationTrial:'msf-wind-simulation-uncertainty'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

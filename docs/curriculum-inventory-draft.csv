@@ -2157,7 +2157,7 @@ MSF-Calculus:トピック:KA Core:4,MSF,MSF-Calculus,トピック,KA Core,4,媒�
 MSF-Calculus:トピック:KA Core:5,MSF,MSF-Calculus,トピック,KA Core,5,テイラー級数,検証済み,指数と正弦の展開、中心別の近似、剰余の上限、等比級数の収束範囲を比較。,coverage-msf-calculus.md,13,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:6,MSF,MSF-Calculus,トピック,KA Core,6,多変数微積分・偏微分・勾配,検証済み,偏微分、方向微分、曲線に沿う連鎖律、複数出力を持つ関数とそのヤコビ行列を比較する。,coverage-msf-calculus.md,14,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:7,MSF,MSF-Calculus,トピック,KA Core,7,凸性・最適化・制約,検証済み,凸性、局所と大域の最小点、勾配降下の刻み、制約に沿う方向と未定乗数、境界を比較。,coverage-msf-calculus.md,15,原典照合結果は監査記録参照
-MSF-Calculus:トピック:KA Core:8,MSF,MSF-Calculus,トピック,KA Core,8,常微分方程式・オイラー法・応用,部分,475で初期値問題を３刻み幅で近似。一般の方程式と安定性は未評価。,coverage-msf-calculus.md,16,原典照合結果は監査記録参照
+MSF-Calculus:トピック:KA Core:8,MSF,MSF-Calculus,トピック,KA Core,8,常微分方程式・オイラー法・応用,検証済み,初期値、積分、安定性、連立した更新、擬似乱数による積分とばらつきを比較。,coverage-msf-calculus.md,16,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:9,MSF,MSF-Calculus,トピック,KA Core,9,機械学習等への応用,部分,116で１データの誤差を最小化。一般の学習や多変数は未評価。,coverage-msf-calculus.md,17,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:1a,MSF,MSF-Calculus,学習成果,KA Core,1a,無限集合と数列の違い,ゲーム内の代替評価を検証済み,正の整数を順に並べる列と１を間に入れる列で、同じ無限集合と異なる数列を区別。,coverage-msf-calculus.md,23,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:1b,MSF,MSF-Calculus,学習成果,KA Core,1b,極限の形式的定義,ゲーム内の代替評価を検証済み,任意の正の ε に対し、逆数列の開始番号 N と二次関数の近傍 δ を選び、範囲内の全ての値を評価。,coverage-msf-calculus.md,24,原典照合結果は監査記録参照
@@ -2180,9 +2180,9 @@ MSF-Calculus:学習成果:KA Core:5b,MSF,MSF-Calculus,学習成果,KA Core,5b,�
 MSF-Calculus:学習成果:KA Core:6a,MSF,MSF-Calculus,学習成果,KA Core,6a,偏微分と勾配を計算,ゲーム内の代替評価を検証済み,混合項を含む二変数関数で片方ずつ差商と偏微分を求め、勾配と単位方向の内積を計算する。,coverage-msf-calculus.md,41,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:6b,MSF,MSF-Calculus,学習成果,KA Core,6b,ベクトル値関数と勾配表記,ゲーム内の代替評価を検証済み,曲線を成分別に微分し、スカラーの勾配または複数出力のヤコビ行列を速度に掛ける。,coverage-msf-calculus.md,42,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:6c,MSF,MSF-Calculus,学習成果,KA Core,6c,最適化への応用,ゲーム内の代替評価を検証済み,二変数の勾配から誤差を減らす更新を選び、制約付きでは接方向、候補と境界の費用を調べる。,coverage-msf-calculus.md,43,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:7a,MSF,MSF-Calculus,学習成果,KA Core,7a,積分にオイラー法を適用,部分,475で増加率を用いた離散的な更新を操作。一般の積分への適用は未評価。,coverage-msf-calculus.md,44,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:7b,MSF,MSF-Calculus,学習成果,KA Core,7b,一変数の微分方程式にオイラー法を適用,部分,475で初期値問題を３刻み幅で近似。一般の方程式は未評価。,coverage-msf-calculus.md,45,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:7c,MSF,MSF-Calculus,学習成果,KA Core,7c,複数変数の微分方程式にオイラー法を適用,部分,1162の風を1163で２座標の同時更新に再利用し、３場・３刻みを厳密解と比較。一般の連立方程式・自由な導出は未評価。,coverage-msf-calculus.md,46,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:7a,MSF,MSF-Calculus,学習成果,KA Core,7a,積分にオイラー法を適用,ゲーム内の代替評価を検証済み,時間だけに依存する導関数 t² を左端で積み上げ、分割を変えて厳密値に近づく様子を確認する。,coverage-msf-calculus.md,44,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:7b,MSF,MSF-Calculus,学習成果,KA Core,7b,一変数の微分方程式にオイラー法を適用,ゲーム内の代替評価を検証済み,冷却の初期値問題で更新倍率の符号と大きさを使い、刻み幅ごとの安定性や近似値を比べる。,coverage-msf-calculus.md,45,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:7c,MSF,MSF-Calculus,学習成果,KA Core,7c,複数変数の微分方程式にオイラー法を適用,ゲーム内の代替評価を検証済み,回転の連立方程式を二座標同時に更新し、近似の半径を厳密な円の半径と比較する。,coverage-msf-calculus.md,46,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:1,MSF,MSF-Discrete,トピック,CS Core / KA Core,1,集合・関係・関数・濃度,部分,46・401〜403で有限集合、写像と対角線の例。一般の構築・証明は未評価。,coverage-msf-discrete.md,9,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:2,MSF,MSF-Discrete,トピック,CS Core / KA Core,2,再帰的な数学的定義,部分,33・408で並べ方と階段の数え上げ。一般の構造・漸化式は未評価。,coverage-msf-discrete.md,10,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:3,MSF,MSF-Discrete,トピック,CS Core / KA Core,3,帰納法・背理法等の証明法,部分,95・400・407で帰納と鳩の巣の例。一般的な証明の構築は未評価。,coverage-msf-discrete.md,11,原典照合結果は監査記録参照

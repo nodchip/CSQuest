@@ -37,6 +37,7 @@ import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
 import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
 import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js';
 import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
+import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4988,6 +4989,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-wind-simulation-initial':{button:'observatory-wind-simulation-trial',label:'初めの値から一歩進める',success:'変化率と初期値から更新を始められました',run:windSimulationTrials.initial.run},
+ 'msf-wind-simulation-quadrature':{button:'observatory-wind-simulation-trial',label:'積み上げを分割ごとに求める',success:'積分を前進オイラー法で近似できました',run:windSimulationTrials.quadrature.run,draw:drawWindSimulationTable},
+ 'msf-wind-simulation-cooling':{button:'observatory-wind-simulation-trial',label:'二つの刻みで冷える灯りを試す',success:'刻みで数値が不安定になる理由を確かめられました',run:windSimulationTrials.cooling.run},
+ 'msf-wind-simulation-rotation':{button:'observatory-wind-simulation-trial',label:'二つの座標を同時に更新する',success:'連立した変化率から二つの座標を近似できました',run:windSimulationTrials.rotation.run},
+ 'msf-wind-simulation-sampling':{button:'observatory-wind-simulation-trial',label:'二組のくじで積分を見積もる',success:'無作為な測定点で積分を近似できました',run:windSimulationTrials.sampling.run,draw:drawWindSimulationTable},
+ 'msf-wind-simulation-uncertainty':{button:'observatory-wind-simulation-trial',label:'測る数とばらつきを比べる',success:'測定点の数と典型的な誤差を結びつけられました',run:windSimulationTrials.uncertainty.run},
  'msf-lens-balance-convex':{button:'observatory-lens-balance-trial',label:'谷の形と一番低い点を調べる',success:'二つのつまみの誤差が凸になる理由を確かめられました',run:lensBalanceTrials.convex.run},
  'msf-lens-balance-minima':{button:'observatory-lens-balance-trial',label:'近くの谷と一番深い谷を比べる',success:'局所最小点と大域最小点を見分けられました',run:lensBalanceTrials.minima.run},
  'msf-lens-balance-descent':{button:'observatory-lens-balance-trial',label:'刻み幅を変えて調整する',success:'勾配降下の向きと刻み幅の影響を比べられました',run:lensBalanceTrials.descent.run,draw:drawLensSteps},

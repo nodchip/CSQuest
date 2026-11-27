@@ -1290,3 +1290,7 @@ MSF-Calculus:学習成果:KA Core:6a,observatory-beam-gradient,検証済み,混�
 MSF-Calculus:学習成果:KA Core:6b,observatory-beam-gradient,検証済み,曲線を成分別に微分し、スカラーの勾配または複数出力のヤコビ行列を速度に掛ける。,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,実装時の教材照合
 MSF-Calculus:トピック:KA Core:7,observatory-lens-balance,検証済み,凸性、局所と大域の最小点、勾配降下の刻み、制約に沿う方向と未定乗数、境界を比較。,docs/observatory-lens-balance-audit.md,tests/observatory-lens-balance.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:6c,observatory-lens-balance,検証済み,二変数の勾配から誤差を減らす更新を選び、制約付きでは接方向、候補と境界の費用を調べる。,docs/observatory-lens-balance-audit.md,tests/observatory-lens-balance.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:8,observatory-wind-simulation,検証済み,初期値、積分、安定性、連立した更新、擬似乱数による積分とばらつきを比較。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:7a,observatory-wind-simulation,検証済み,時間だけに依存する導関数 t² を左端で積み上げ、分割を変えて厳密値に近づく様子を確認する。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:7b,observatory-wind-simulation,検証済み,冷却の初期値問題で更新倍率の符号と大きさを使い、刻み幅ごとの安定性や近似値を比べる。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:7c,observatory-wind-simulation,検証済み,回転の連立方程式を二座標同時に更新し、近似の半径を厳密な円の半径と比較する。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
