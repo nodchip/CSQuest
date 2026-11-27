@@ -1,3 +1,4 @@
+import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
@@ -5211,6 +5212,16 @@ export const newEntrances={
    {...scenario("扉と橋を共通の作り方からどう組み立てますか？",workshopModelledMachinesTrials.generator.choices,[workshopModelledMachinesTrials.generator.answer],"動く規則は別々の模型から読みます。"),operationTrial:"fpl-workshop-modelled-machines-generator"},
    {...scenario("正しい手順と、不足する手順を試すと何が起こりますか？",workshopModelledMachinesTrials.test.choices,[workshopModelledMachinesTrials.test.answer],"その道具の模型にある操作だけを使います。"),operationTrial:"fpl-workshop-modelled-machines-test"},
    {...scenario("作り方を共用すると何が変わり、何を試しますか？",workshopModelledMachinesTrials.tradeoffs.choices,[workshopModelledMachinesTrials.tradeoffs.answer],"構造、品質、作業量を分けます。"),operationTrial:"fpl-workshop-modelled-machines-tradeoffs"},
+  ]},
+ 'workshop-writing-as-pattern-or-rule':{region:'workshop',title:"札の文字を取り出す・処理として動かす",goal:"同じ文字を、表示、置換、計算で使い分けよう。",person:'lira',
+  endingAlt:"見習いが品の札の種類と番号を並べ替え、隣で計算を確かめる。",
+  intro:"工房の札の種類と番号を読み取って並べ直し、別に届いた在庫の式を確かめます。",
+  lesson:"正規表現は文字の並びを調べ、一致した部分を取り出せます。動的な評価は実行時に文字を処理として解釈します。文字を表示する時と、今の値を読んで計算する時は結果が変わります。",
+  scenarios:[
+   {...scenario("種類と2桁の番号でできた札はどれですか？",workshopWritingAsPatternOrRuleTrials.extracting.choices,[workshopWritingAsPatternOrRuleTrials.extracting.answer],"札全体の形を比べます。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-extracting"},
+   {...scenario("番号を種類より先に並べるにはどうしますか？",workshopWritingAsPatternOrRuleTrials.replacing.choices,[workshopWritingAsPatternOrRuleTrials.replacing.answer],"抜き出した二つの部分を使います。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-replacing"},
+   {...scenario("同じ文字を表示する場合と、在庫を使って評価する場合で何が変わりますか？",workshopWritingAsPatternOrRuleTrials.interpreting.choices,[workshopWritingAsPatternOrRuleTrials.interpreting.answer],"在庫4と9を比べます。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-interpreting"},
+   {...scenario("札の文字の検査と、一つの計算を行う仕事はどう使い分けますか？",workshopWritingAsPatternOrRuleTrials.difference.choices,[workshopWritingAsPatternOrRuleTrials.difference.answer],"受け取った文字を整えることと計算を分けます。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-difference"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

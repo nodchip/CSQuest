@@ -1941,3 +1941,5 @@ FPL-Constructs:学習成果:Non-core:3,workshop-restarted-routes,検証済み,�
 FPL-Constructs:トピック:Non-core:6,workshop-two-character-tools,検証済み,PythonとRustの共用の仕組み、Clojureで二つの引数から処理を選ぶ仕組みを比べる。,docs/workshop-two-character-tools-audit.md,tests/workshop-two-character-tools.test.js,実装時の教材照合
 FPL-Constructs:トピック:Non-core:7,workshop-modelled-machines,検証済み,条件構文の展開、状態表からの処理生成、模型と実行結果の照合を区別する。,docs/workshop-modelled-machines-audit.md,tests/workshop-modelled-machines.test.js,実装時の教材照合
 FPL-Constructs:学習成果:Non-core:2,workshop-modelled-machines,検証済み,規則と動作生成の分離、共通の試験、生成器の誤りの影響と作業量を比較する。,docs/workshop-modelled-machines-audit.md,tests/workshop-modelled-machines.test.js,実装時の教材照合
+FPL-Constructs:トピック:Non-core:8,workshop-writing-as-pattern-or-rule,検証済み,札の全体一致、部分の抜き出し、置換を適合例と失敗例で比較する。,docs/workshop-writing-as-pattern-or-rule-audit.md,tests/workshop-writing-as-pattern-or-rule.test.js,実装時の教材照合
+FPL-Constructs:トピック:Non-core:9,workshop-writing-as-pattern-or-rule,検証済み,同じ文字の表示と実行時の評価を比較。あらかじめ決めた計算との関係を選ぶ。,docs/workshop-writing-as-pattern-or-rule-audit.md,tests/workshop-writing-as-pattern-or-rule.test.js,実装時の教材照合

@@ -1,3 +1,4 @@
+import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
@@ -5167,6 +5168,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-writing-as-pattern-or-rule-extracting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"一致する札と抜き出す部分を選ぶ",success:"形に合う札を見分けられました。",run:workshopWritingAsPatternOrRuleTrials.extracting.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-writing-as-pattern-or-rule-replacing":{button:'workshop-writing-as-pattern-or-rule-trial',label:"取り出した部分を並べ替える",success:"札を決めた順序にできました。",run:workshopWritingAsPatternOrRuleTrials.replacing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-writing-as-pattern-or-rule-interpreting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の表示と動的な評価を比べる",success:"現在の在庫が計算に入ると確かめました。",run:workshopWritingAsPatternOrRuleTrials.interpreting.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-writing-as-pattern-or-rule-difference":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の処理と計算を選ぶ",success:"仕事ごとに使う操作が分かりました。",run:workshopWritingAsPatternOrRuleTrials.difference.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modelled-machines-expansion":{button:'workshop-modelled-machines-trial',label:"マクロの展開を選ぶ",success:"条件と操作に展開できました。",run:workshopModelledMachinesTrials.expansion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modelled-machines-generator":{button:'workshop-modelled-machines-trial',label:"模型から動く道具を組み立てる",success:"共用する部分と規則を分けられました。",run:workshopModelledMachinesTrials.generator.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modelled-machines-test":{button:'workshop-modelled-machines-trial',label:"模型と実行を照合する",success:"動く条件を試せました。",run:workshopModelledMachinesTrials.test.run,draw:drawNoticeLogicTable},
