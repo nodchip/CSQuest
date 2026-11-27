@@ -170,6 +170,7 @@ import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
 import {valleyMappedParcelsTrials} from './valley-mapped-parcels.js';
+import {valleyLedgerWorkloadsTrials} from './valley-ledger-workloads.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3986,6 +3987,17 @@ export const newEntrances={
    {...scenario('4×4の中央の四地点は番号3・6・9・12です。一つの区間を読む場合と、四区間に分ける場合を比べましょう。',valleyMappedParcelsTrials.ranges.choices,[valleyMappedParcelsTrials.ranges.answer],'番号3から12までの件数を数え、そのうち地図の中央にある札を区別します。'),operationTrial:'dm-valley-mapped-parcels-ranges'},
    {...scenario('中央の場所のうち、入れ子の目印が結晶の札を返します。番号で候補を得た後、何を確かめますか？',valleyMappedParcelsTrials.field.choices,[valleyMappedParcelsTrials.field.answer],'座標は番号に反映しました。品を表す札はそれとは別に記録されています。'),operationTrial:'dm-valley-mapped-parcels-field'},
    {...scenario('中央で札を一枚読む手間を1とします。区間を一つ開く手間を1、次に3として、結果がどう変わるか比べましょう。',valleyMappedParcelsTrials.cost.choices,[valleyMappedParcelsTrials.cost.answer],'開く区間は一つまたは四つで、読む札は10枚または4枚です。'),operationTrial:'dm-valley-mapped-parcels-cost'},
+  ]},
+ 'valley-ledger-workloads':{region:'valley',title:'窓口の配達と月の集計を支える',goal:'一件ずつの台帳を直し、現在の合計と控えを区別して、適した操作を選ぼう。',person:'yuno',
+  endingAlt:'谷の配達窓口で一つの荷を渡す係と、複数の台帳を集めて集計するユノと旅人。',
+  intro:'配達窓口は一件ずつ荷を届け、ユノは月の束数を村ごとに知りたがっています。変更した札だけを見る場面と、多くの札を集計する場面を分け、書庫の控えをどう使うか考えましょう。',
+  lesson:'OLTP は窓口の受付のような短い読取り・更新を扱い、OLAP は多くの記録から集計や比較をする用途です。集計済みの控えがあれば読む手間を減らせますが、札の追加・更新・削除をいつ反映するか決める必要があります。半構造データでは、各製品の入れ子の読取り、更新、配列を展開する機能を確かめます。',
+  scenarios:[
+   {...scenario('窓口はBの配達の束数をすぐ直します。報告係は北村の束数を合わせて調べます。それぞれ台帳で何をしますか？',valleyLedgerWorkloadsTrials.needs.choices,[valleyLedgerWorkloadsTrials.needs.answer],'一件を選ぶ仕事と、複数の記録を読んでまとめる仕事を考えます。'),operationTrial:'dm-valley-ledger-workloads-needs'},
+   {...scenario('全村でA2・B3・C1・D4束です。Bを4に更新し、Eの2束を追加し、Cを削除したときの合計を追いましょう。',valleyLedgerWorkloadsTrials.changes.choices,[valleyLedgerWorkloadsTrials.changes.answer],'各操作が加えた値と減らした値を順に数えます。'),operationTrial:'dm-valley-ledger-workloads-changes'},
+   {...scenario('その場で集計すると12束、最後に作った控えは10束です。控えを使う理由と、確かめることを選びましょう。',valleyLedgerWorkloadsTrials.summary.choices,[valleyLedgerWorkloadsTrials.summary.answer],'すぐ読み出せることと、その数がどの時点のものかを分けます。'),operationTrial:'dm-valley-ledger-workloads-summary'},
+   {...scenario('一つの値を読む、文書の束数を更新する、分析のため配列を行に広げる。それぞれどの製品の機能で試せますか？',valleyLedgerWorkloadsTrials.products.choices,[valleyLedgerWorkloadsTrials.products.answer],'例の命令と、値を返すのか保存内容を変えるのかを確認します。'),operationTrial:'dm-valley-ledger-workloads-products'},
+   {...scenario('窓口では記録の書換えも多く、報告は繰り返し読まれます。何を調べて、索引や集計の控えを持つか決めますか？',valleyLedgerWorkloadsTrials.decision.choices,[valleyLedgerWorkloadsTrials.decision.answer],'読む回数、書く回数、控えを最新に保つ手間を考えます。'),operationTrial:'dm-valley-ledger-workloads-decision'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

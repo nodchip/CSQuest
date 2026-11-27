@@ -36,8 +36,10 @@ const groups=[
  {id:'shared-procedures',title:'台帳に共通の手続きを置く',quests:['valley-procedure-calls']},
  {id:'structured-scrolls',title:'巻物を数や配列で表す',quests:['valley-scroll-meaning','valley-array-and-lists']},
  {id:'nested-indexes',title:'入れ子の配達札を早く探す',quests:['valley-parcel-indexes','valley-mapped-parcels']},
+ {id:'working-ledgers',title:'受付と収穫報告の台帳を運用する',quests:['valley-ledger-workloads']},
 ];
 const prerequisites={
+ 'valley-ledger-workloads':['valley-mapped-parcels'],
  'valley-mapped-parcels':['valley-parcel-indexes'],
  'valley-parcel-indexes':['valley-array-and-lists'],
  'valley-array-and-lists':['valley-scroll-meaning'],

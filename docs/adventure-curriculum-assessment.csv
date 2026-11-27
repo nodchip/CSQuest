@@ -1624,3 +1624,6 @@ DM-Unstructured:トピック:Non-core:2a-i,valley-array-and-lists,検証済み,�
 DM-Unstructured:トピック:Non-core:2b-i,valley-parcel-indexes,検証済み,B+木の範囲、区画の最大値と更新による見逃し、Bloom フィルタの偽陽性を比較する。,docs/valley-parcel-indexes-audit.md,tests/valley-parcel-indexes.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2b-ii,valley-parcel-indexes,検証済み,入れ子の荷のタグから文書番号を引き、固定した順のビット列を組み合わせて連続区間で表す。,docs/valley-parcel-indexes-audit.md,tests/valley-parcel-indexes.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2b-iii,valley-mapped-parcels,検証済み,座標をビットで交ぜて鍵を求め、矩形の範囲分割、地物の再検査と区間費用を比較する。,docs/valley-mapped-parcels-audit.md,tests/valley-mapped-parcels.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2c-本体,valley-ledger-workloads,検証済み,個別の選択・更新と村別・全村の計算の違いを判断し、現在値と集計の控えを比較する。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2c-i,valley-ledger-workloads,検証済み,文書の挿入・更新・削除を追い、選択と集計の頻度、控えの更新費用、鮮度を比較する。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2c-ii,valley-ledger-workloads,検証済み,PostgreSQL JSONB の文字列取得、MongoDB の文書内更新、Snowflake の配列の行展開を対応づける。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合

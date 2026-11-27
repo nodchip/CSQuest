@@ -170,6 +170,7 @@ import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
 import {valleyMappedParcelsTrials} from './valley-mapped-parcels.js';
+import {valleyLedgerWorkloadsTrials} from './valley-ledger-workloads.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5055,6 +5056,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-ledger-workloads-needs':{button:'valley-ledger-workloads-trial',label:'窓口と集計の処理を比べる',success:'それぞれの目的に合う処理を選べました。',run:valleyLedgerWorkloadsTrials.needs.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-workloads-changes':{button:'valley-ledger-workloads-trial',label:'更新・追加・削除の効果を追う',success:'現在の全村の束数を12と計算できました。',run:valleyLedgerWorkloadsTrials.changes.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-workloads-summary':{button:'valley-ledger-workloads-trial',label:'控えを作り直す場合と比べる',success:'集計を速く読むことと、控えの鮮度を区別できました。',run:valleyLedgerWorkloadsTrials.summary.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-workloads-products':{button:'valley-ledger-workloads-trial',label:'三つの製品の道具を照らし合わせる',success:'入れ子のデータに対する読み出し、更新、展開の違いを確認できました。',run:valleyLedgerWorkloadsTrials.products.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-workloads-decision':{button:'valley-ledger-workloads-trial',label:'窓口と報告の運用を決める',success:'読取りと書込みにかかる手間や、求める鮮度が違う場合を整理できました。',run:valleyLedgerWorkloadsTrials.decision.run,draw:drawNoticeLogicTable},
+
  'dm-valley-mapped-parcels-key':{button:'valley-mapped-parcels-trial',label:'座標からZ順の番号を求める',success:'一列の順で探せる番号を求められました。',run:valleyMappedParcelsTrials.key.run,draw:drawNoticeLogicTable},
  'dm-valley-mapped-parcels-ranges':{button:'valley-mapped-parcels-trial',label:'地図の範囲と候補を比べる',success:'区間を分けると、読む札と余分な候補が減りました。',run:valleyMappedParcelsTrials.ranges.run,draw:drawNoticeLogicTable},
  'dm-valley-mapped-parcels-field':{button:'valley-mapped-parcels-trial',label:'座標と荷の目印で確かめる',success:'二つの読み方で、同じ結晶の札を見つけられました。',run:valleyMappedParcelsTrials.field.run,draw:drawNoticeLogicTable},

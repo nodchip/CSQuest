@@ -13,9 +13,9 @@
 | 2b-i | Non-core | B 木・スキップ索引・Bloom filter | 検証済み | B+木の範囲、区画の最大値と更新による見逃し、Bloom フィルタの偽陽性を比較する。 |
 | 2b-ii | Non-core | 転置索引とビットマップ圧縮 | 検証済み | 入れ子の荷のタグから文書番号を引き、固定した順のビット列を組み合わせて連続区間で表す。 |
 | 2b-iii | Non-core | 空間充填曲線による索引 | 検証済み | 座標をビットで交ぜて鍵を求め、矩形の範囲分割、地物の再検査と区間費用を比較する。 |
-| 2c-本体 | Non-core | OLTP・OLAP 用途での問い合わせ処理 | 部分 | 189で入れ子の配達札の個別更新・追加・削除と全件集計、控えの更新を操作。実 DB と一般の処理は未評価。 |
-| 2c-i | Non-core | 挿入・選択・更新・削除のトレードオフ | 部分 | 189で更新等に追随しない集計の控えと再集計を比較。一般の選択・更新費用や実性能は未評価。 |
-| 2c-ii | Non-core | 半構造データを扱う製品事例 | 部分 | 189で PostgreSQL の JSON 経路取得を３固定例で予測。実 PostgreSQL の実行、MongoDB・Snowflake や一般の製品比較は未評価。 |
+| 2c-本体 | Non-core | OLTP・OLAP 用途での問い合わせ処理 | 検証済み | 個別の選択・更新と村別・全村の計算の違いを判断し、現在値と集計の控えを比較する。 |
+| 2c-i | Non-core | 挿入・選択・更新・削除のトレードオフ | 検証済み | 文書の挿入・更新・削除を追い、選択と集計の頻度、控えの更新費用、鮮度を比較する。 |
+| 2c-ii | Non-core | 半構造データを扱う製品事例 | 検証済み | PostgreSQL JSONB の文字列取得、MongoDB の文書内更新、Snowflake の配列の行展開を対応づける。 |
 
 依頼120の頻度・IDF の前提は [DM-Unstructured](dm-unstructured.md)、189の文書模型は [DM-NoSQL](dm-nosql.md) を参照。`tests/word-index.test.js` は固定した転置索引と得点を検査し、実データ・製品の機能を保証しない。
 
@@ -58,3 +58,5 @@
 依頼 `valley-parcel-indexes` の操作、検証、評価の範囲は[配達の札に四つの索引を使う](valley-parcel-indexes-audit.md)を参照。
 
 依頼 `valley-mapped-parcels` の操作、検証、評価の範囲は[地図の範囲を番号で探す](valley-mapped-parcels-audit.md)を参照。
+
+依頼 `valley-ledger-workloads` の操作、検証、評価の範囲は[窓口の配達と月の集計を支える](valley-ledger-workloads-audit.md)を参照。
