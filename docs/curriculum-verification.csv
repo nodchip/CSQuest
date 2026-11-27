@@ -547,3 +547,13 @@ FPL-Functional:topic:cs-core:4,workshop-function-seals,docs/workshop-function-se
 FPL-Functional:outcome:cs-core:2,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
 FPL-Functional:topic:ka-core:6.b,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
 FPL-Functional:outcome:ka-core:7,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
+HCI-Evaluation:topic:cs-core:1.b,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:2.c,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:2.e,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:2.g,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:3.a,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:3.b,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:topic:ka-core:3.e,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:outcome:ka-core:3,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:outcome:ka-core:5,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
+HCI-Evaluation:outcome:ka-core:6,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md

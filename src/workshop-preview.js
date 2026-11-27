@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {drawSignStudy,signStudyTrials} from './guide-sign-study.js';
 import {counterTrials,runCounterOrder} from './guide-web-counter.js';
 import {runPlatformScript,runPlatformStudy,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
@@ -4954,6 +4955,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'hci-sign-task':{button:'guide-sign-study-trial',label:'課題を試す',success:'渡す課題を決められました',run:signStudyTrials.task.run,draw:drawSignStudy},
+ 'hci-sign-measures':{button:'guide-sign-study-trial',label:'記録する項目を確かめる',success:'評価の観点を分けられました',run:signStudyTrials.measures.run},
+ 'hci-sign-plan':{button:'guide-sign-study-trial',label:'参加者の分け方を試す',success:'参加者と試行を分けられました',run:signStudyTrials.plan.run},
+ 'hci-sign-observe':{button:'guide-sign-study-trial',label:'旅人の行動と言葉を記録する',success:'観察と言葉を分けて記録できました',run:signStudyTrials.observe.run},
+ 'hci-sign-count':{button:'guide-sign-study-trial',label:'到着した人数を数える',success:'始めた全員の結果を集められました',run:signStudyTrials.count.run},
+ 'hci-sign-interpret':{button:'guide-sign-study-trial',label:'報告と次の調査を確かめる',success:'調べた範囲に沿って報告できました',run:signStudyTrials.interpret.run},
  'spd-counter-tiers':{button:'guide-web-counter-trial',label:'三つの係で受け付ける',success:'入力と規則、在庫を別の役割として扱えました',run:counterTrials.tiers.run},
  'spd-counter-order':{button:'guide-web-counter-trial',label:'１個の申込みを試す',success:'受理を伝え、在庫を１個に更新できました',run:runCounterOrder},
  'spd-counter-shortage':{button:'guide-web-counter-trial',label:'３個の申込みを試す',success:'在庫不足を伝え、在庫を保てました',run:counterTrials.shortage.run},

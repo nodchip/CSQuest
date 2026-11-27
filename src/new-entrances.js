@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {signStudyTrials} from './guide-sign-study.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
 import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
@@ -2075,6 +2076,18 @@ export const newEntrances={
    {...scenario('Ａのしおりを端末で消した場合と、しおりを残したまま受付で記録の期限が切れた場合を比べます。改めて窓口を開くとどうなりますか？',counterTrials.expiry.choices,[counterTrials.expiry.answer],'端末の目印と受付の記録は別々です。現在使える目印と記録がそろえば、前の結果を取り出せます。'),operationTrial:'spd-counter-expiry'},
    {...scenario('文字サイズはこの端末だけで使います。予約した薬草の控えは、本人が別の端末で窓口を開いても読みたいそうです。どこに何を残しますか？',counterTrials.place.choices,[counterTrials.place.answer],'端末の好みはブラウザーで、別端末でも読む予約は受付で、本人に対応づけて保存します。'),operationTrial:'spd-counter-place'},
    {...scenario('山道では薬草の窓口につながりません。地図は手元にあり、区間の時間を計算する道具もあります。窓口用の画面と、手元の道具で何ができますか？',counterTrials.offline.choices,[counterTrials.offline.answer],'手元の値だけで合計は出せます。予約が受理されたかは、窓口の返事で確かめます。'),operationTrial:'spd-counter-offline'},
+  ]},
+ 'guide-sign-study':{region:'guide',title:'旅人と案内板を試す',goal:'旅人が目的の道を見つけられるか調べ、案内を直す',person:'marta',
+  endingAlt:'新しい案内板の前でマルタが旅人に地図を手渡し、旅人が石橋へ向かう',
+  intro:'新しい案内板を作ったわ。初めてこの町へ来た旅人に、行きたい場所の道を探してもらいましょう。どこで迷うかも聞いておくと、次に直すところが見つかりそうね。',
+  lesson:'使いやすさの評価では、目的に合う課題と成功の条件を先に決めます。行動や発言を観察すると迷った理由を探れます。数を比べるときは、誰が試し、どの条件で成功したかも記録します。',
+  scenarios:[
+   {...scenario('二つの案内をそれぞれ初めて見る人に試します。水辺の村への道を自分で見つけられるか知るには、旅人に何を頼みますか？',signStudyTrials.task.choices,[signStudyTrials.task.answer],'届け物と行き先を伝えると、どの札を選ぶかを観察できます。'),operationTrial:'hci-sign-task'},
+   {...scenario('必要な道が載っていても、初めての人が操作に迷うことがあります。案内のどこが役に立ち、使いやすかったかを知るには、何を別々に調べますか？',signStudyTrials.measures.choices,[signStudyTrials.measures.answer],'必要な情報の有無、達成、時間、学習のしやすさ、本人が感じたことを分けます。'),operationTrial:'hci-sign-measures'},
+   {...scenario('案Ａには「進む」など、案Ｂには「水辺の村への道」などが書いてあります。札に行き先を書くと、２分以内に助けなしで到着する人が増えるかを確かめます。参加する人をどう分けますか？',signStudyTrials.plan.choices,[signStudyTrials.plan.answer],'初めての旅人をくじで二組に分け、同じ課題で一人一案を試します。'),operationTrial:'hci-sign-plan'},
+   {...scenario('案Ａのどの札で迷ったかも知りたいそうです。時間を測る回とは別に、旅人が試す様子を見ながらどのように尋ね、記録しますか？',signStudyTrials.observe.choices,[signStudyTrials.observe.answer],'言葉で評価を誘導せず、押した札と本人の説明を分けて記録します。'),operationTrial:'hci-sign-observe'},
+   {...scenario('二組が同じ届け物の課題を始めました。道を教えてもらった人や、時間切れの人もいます。最初に決めた「２分以内に助けなしで到着」の割合をどう比べますか？',signStudyTrials.count.choices,[signStudyTrials.count.answer],'分母は始めた全員です。助けがあった到着と時間切れも、別に数を残します。'),operationTrial:'hci-sign-count'},
+   {...scenario('助けなしの到着は案Ａで４人のうち２人、案Ｂで４人のうち３人でした。別の聞き取りでは「進むの先に何があるか分からなかった」という声もありました。マルタにどう報告しますか？',signStudyTrials.interpret.choices,[signStudyTrials.interpret.answer],'観察した違いと理由の候補を伝え、次に条件の違う旅人にも試します。'),operationTrial:'hci-sign-interpret'},
   ]},
  'garden-output-works':{region:'garden',title:'花の絵を窓と紙とフィルムに出す',goal:'花の絵の出力を比べ、濃淡・細かさ・形を確かめる',person:'nagi',
   endingAlt:'ナギたちが花の印を光る窓で映し、紙の刷り物とフィルムのネガを並べて見る',

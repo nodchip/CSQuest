@@ -1131,3 +1131,13 @@ FPL-Functional:トピック:CS Core:4,workshop-function-seals,検証済み,二�
 FPL-Functional:学習成果:CS Core:2,workshop-function-seals,検証済み,合成の順番を選び、返された関数を別々の入力で試す。任意の関数定義は評価外。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
 FPL-Functional:トピック:KA Core:6b,workshop-function-seals,検証済み,同じ配列処理に別の関数を渡し、ボタンから個別の札を覚えたコールバックを呼び出す。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
 FPL-Functional:学習成果:KA Core:7,workshop-function-seals,検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
+HCI-Evaluation:トピック:CS Core:1b,guide-sign-study,検証済み,案内の有用性、達成、所要時間、別の道での再試行、満足度と不安を評価の観点に分ける。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:2c,guide-sign-study,検証済み,発話と観察を時間の測定とは別の架空の回で記録し、到着の割合と発言を合わせて解釈する。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:2e,guide-sign-study,検証済み,実際に操作できる二つの試作に対し、選ぶ札を教えず、届け物と行き先を伝える課題を選ぶ。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:2g,guide-sign-study,検証済み,各４人の小標本の結論を限定し、案内への慣れや操作方法が異なる参加者の観察を次に選ぶ。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:3a,guide-sign-study,検証済み,案内を初めて利用する人が目的地を見つけられるかを、時間内かつ助けなしの到着で確かめる。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:3b,guide-sign-study,検証済み,札に行き先を書くと助けなしの到着の割合が上がるという、観測で確かめられる予想を選ぶ。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:3e,guide-sign-study,検証済み,同じ人が二案を使うと学習や順序の影響があると確かめ、初めての利用を比べる回では一人一案へ割り当てる。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:学習成果:KA Core:3,guide-sign-study,検証済み,到着割合の差と札の解釈の発言を結びつけ、変更の候補と次の確認を選ぶ。自由な議論は評価外。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:学習成果:KA Core:5,guide-sign-study,検証済み,目的、誘導を避ける課題、達成の指標、検証できる仮説、参加者の割当を選び、経験差と学習効果を考慮する。自由な計画作成は評価外。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
+HCI-Evaluation:学習成果:KA Core:6,guide-sign-study,検証済み,二案を操作し、架空の利用者の観察、助けの有無を分けた集計、この試行に限った報告を選ぶ。実利用者への試験は評価外。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合

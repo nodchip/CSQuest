@@ -2051,22 +2051,22 @@ HCI-Design:学習成果:KA Core:7,HCI,HCI-Design,学習成果,KA Core,7,視覚�
 HCI-Design:学習成果:Non-core:8,HCI,HCI-Design,学習成果,Non-core,8,VR・AR・MR のプライバシー影響を評価,部分,824 は AR の位置合わせで映像の端末内処理・外部保存・停止を固定条件で比較。実機、周囲の人の意向、VR・MR 全般は未評価。,coverage-hci-design.md,66,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:CS Core:1,HCI,HCI-Evaluation,トピック,CS Core,1,利用者と行う評価の方法,部分,評価の目的・対象・倫理承認は子を参照。一般の評価計画と実施は未評価。,coverage-hci-evaluation.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:CS Core:1a,HCI,HCI-Evaluation,トピック,CS Core,1a,形成的・総括的評価,部分,60 で改善のための観察と評価の違いを提示。実利用者や総括的評価は未評価。,coverage-hci-evaluation.md,10,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:CS Core:1b,HCI,HCI-Evaluation,トピック,CS Core,1b,有用性、効率、学習しやすさ、満足度、感情等,部分,60・535 で架空の所要時間と発言を比較。各評価対象の全体像と実測は未評価。,coverage-hci-evaluation.md,11,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:CS Core:1b,HCI,HCI-Evaluation,トピック,CS Core,1b,有用性、効率、学習しやすさ、満足度、感情等,検証済み,案内の有用性、達成、所要時間、別の道での再試行、満足度と不安を評価の観点に分ける。,coverage-hci-evaluation.md,11,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:CS Core:1c,HCI,HCI-Evaluation,トピック,CS Core,1c,利用者研究前の倫理承認要件,部分,532 で架空の同意範囲と保存期限を比較。実際の倫理審査・承認要件の適用は未評価。,coverage-hci-evaluation.md,12,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2,HCI,HCI-Evaluation,トピック,KA Core,2,利用者と行う評価の方法,部分,質的・量的・混合的方法や課題は子を参照。実利用者の評価は未実施。,coverage-hci-evaluation.md,13,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:KA Core:2a,HCI,HCI-Evaluation,トピック,KA Core,2a,質的な分類とテーマ分析,部分,535 は固定の２観点の分類。観点の発見、解釈や合意は未評価。,coverage-hci-evaluation.md,14,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2b,HCI,HCI-Evaluation,トピック,KA Core,2b,量的方法と統計検定,部分,529 で固定４組の置換検定。一般の統計手法は未評価。,coverage-hci-evaluation.md,15,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:2c,HCI,HCI-Evaluation,トピック,KA Core,2c,混合的方法,部分,535 で発言の分類と所要時間を比較。実利用者や一般の混合研究は未評価。,coverage-hci-evaluation.md,16,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2c,HCI,HCI-Evaluation,トピック,KA Core,2c,混合的方法,検証済み,発話と観察を時間の測定とは別の架空の回で記録し、到着の割合と発言を合わせて解釈する。,coverage-hci-evaluation.md,16,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2d,HCI,HCI-Evaluation,トピック,KA Core,2d,報告書やペルソナ等の提示要件,部分,観察や報告の固定例がある。実際の報告書作成と提示要件全般は未評価。,coverage-hci-evaluation.md,17,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:2e,HCI,HCI-Evaluation,トピック,KA Core,2e,利用者中心の試験,部分,60・287 は架空の利用者の観察と試作品の固定例。実利用者による試験は未評価。,coverage-hci-evaluation.md,18,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2e,HCI,HCI-Evaluation,トピック,KA Core,2e,利用者中心の試験,検証済み,実際に操作できる二つの試作に対し、選ぶ札を教えず、届け物と行き先を伝える課題を選ぶ。,coverage-hci-evaluation.md,18,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2f,HCI,HCI-Evaluation,トピック,KA Core,2f,ヒューリスティック評価,部分,534 は３原則で架空の試作品を点検。実評価者や全原則は未評価。,coverage-hci-evaluation.md,19,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:2g,HCI,HCI-Evaluation,トピック,KA Core,2g,標本や一般化等の課題,部分,60・535 は架空の少人数の例と一般化の限界を示す。標本設計一般は未評価。,coverage-hci-evaluation.md,20,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2g,HCI,HCI-Evaluation,トピック,KA Core,2g,標本や一般化等の課題,検証済み,各４人の小標本の結論を限定し、案内への慣れや操作方法が異なる参加者の観察を次に選ぶ。,coverage-hci-evaluation.md,20,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:3,HCI,HCI-Evaluation,トピック,KA Core,3,研究の計画,部分,目的・仮説・承認・事前登録・参加者割当は子を参照。一般の研究計画と実施は未評価。,coverage-hci-evaluation.md,21,原典照合結果は監査記録参照・親子重複候補
-HCI-Evaluation:トピック:KA Core:3a,HCI,HCI-Evaluation,トピック,KA Core,3a,調査目的の設定,部分,530 で固定候補から目的と測定を選ぶ。一般の計画立案は未評価。,coverage-hci-evaluation.md,22,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:3b,HCI,HCI-Evaluation,トピック,KA Core,3b,仮説の設計,部分,530 で固定候補の検定計画を選ぶ。自由な仮説立案は未評価。,coverage-hci-evaluation.md,23,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:3a,HCI,HCI-Evaluation,トピック,KA Core,3a,調査目的の設定,検証済み,案内を初めて利用する人が目的地を見つけられるかを、時間内かつ助けなしの到着で確かめる。,coverage-hci-evaluation.md,22,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:3b,HCI,HCI-Evaluation,トピック,KA Core,3b,仮説の設計,検証済み,札に行き先を書くと助けなしの到着の割合が上がるという、観測で確かめられる予想を選ぶ。,coverage-hci-evaluation.md,23,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:3c,HCI,HCI-Evaluation,トピック,KA Core,3c,研究倫理委員会等の承認,部分,532 で架空の窓口への提出・修正・通知を順にたどる。実際の審査・承認の実施は未評価。,coverage-hci-evaluation.md,24,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:3d,HCI,HCI-Evaluation,トピック,KA Core,3d,研究の事前登録,部分,530 は固定計画を封じて変更を明示。外部登録は未評価。,coverage-hci-evaluation.md,25,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:3e,HCI,HCI-Evaluation,トピック,KA Core,3e,被験者内・被験者間の設計,部分,531・533 で順序と参加者割当の固定例。実験計画全般は未評価。,coverage-hci-evaluation.md,26,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:3e,HCI,HCI-Evaluation,トピック,KA Core,3e,被験者内・被験者間の設計,検証済み,同じ人が二案を使うと学習や順序の影響があると確かめ、初めての利用を比べる回では一人一案へ割り当てる。,coverage-hci-evaluation.md,26,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4,HCI,HCI-Evaluation,トピック,KA Core,4,設計による影響,部分,環境・素材・社会・安全・プライバシー・倫理と広い影響は子を参照。全体の評価は未対応。,coverage-hci-evaluation.md,27,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:KA Core:4a,HCI,HCI-Evaluation,トピック,KA Core,4a,設計の環境への影響,部分,536 は仮定した１台の電力量を比較。ライフサイクルは未評価。,coverage-hci-evaluation.md,28,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4b,HCI,HCI-Evaluation,トピック,KA Core,4b,設計の素材への影響,部分,536 で固定期間の修理と本体交換の材料量を比較。材質、採掘、製造や廃棄は未評価。,coverage-hci-evaluation.md,29,原典照合結果は監査記録参照
@@ -2085,10 +2085,10 @@ HCI-Evaluation:トピック:Non-core:6a,HCI,HCI-Evaluation,トピック,Non-core
 HCI-Evaluation:トピック:Non-core:6b,HCI,HCI-Evaluation,トピック,Non-core,6b,機微性と識別可能性,部分,532 は元記録と集計候補を比較。再識別や匿名性の保証は未評価。,coverage-hci-evaluation.md,42,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:CS Core:1,HCI,HCI-Evaluation,学習成果,CS Core,1,形成的・総括的評価の違いと役割を論じる,部分,60 の固定例。自由な議論は未評価。,coverage-hci-evaluation.md,48,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:2,HCI,HCI-Evaluation,学習成果,KA Core,2,設計段階に合う形成的・総括的評価方法を選ぶ,部分,60・287 の試作品の例。多様な段階や方法は未評価。,coverage-hci-evaluation.md,49,原典照合結果は監査記録参照
-HCI-Evaluation:学習成果:KA Core:3,HCI,HCI-Evaluation,学習成果,KA Core,3,質的・量的方法を併用する利点を論じる,部分,535 で発言と時間を比較。自由な議論と一般化は未評価。,coverage-hci-evaluation.md,50,原典照合結果は監査記録参照
+HCI-Evaluation:学習成果:KA Core:3,HCI,HCI-Evaluation,学習成果,KA Core,3,質的・量的方法を併用する利点を論じる,ゲーム内の代替評価を検証済み,到着割合の差と札の解釈の発言を結びつけ、変更の候補と次の確認を選ぶ。自由な議論は評価外。,coverage-hci-evaluation.md,50,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:4,HCI,HCI-Evaluation,学習成果,KA Core,4,設計の広い影響を評価,部分,536 の固定４観点。実際の利害関係者と実測は未評価。,coverage-hci-evaluation.md,51,原典照合結果は監査記録参照
-HCI-Evaluation:学習成果:KA Core:5,HCI,HCI-Evaluation,学習成果,KA Core,5,目的・仮説・研究設計を正当化し評価を計画,部分,60 で図の課題・参加者・記録・同意・順序、530・531・533 で固定の仮説と割当を選ぶ。自由な計画作成と倫理審査は未評価。,coverage-hci-evaluation.md,52,原典照合結果は監査記録参照
-HCI-Evaluation:学習成果:KA Core:6,HCI,HCI-Evaluation,学習成果,KA Core,6,利用者評価を実施し、研究設計に即した結論を出す,部分,架空の小標本からの限定的な結論。実際の評価実施は未評価。,coverage-hci-evaluation.md,53,原典照合結果は監査記録参照
+HCI-Evaluation:学習成果:KA Core:5,HCI,HCI-Evaluation,学習成果,KA Core,5,目的・仮説・研究設計を正当化し評価を計画,ゲーム内の代替評価を検証済み,目的、誘導を避ける課題、達成の指標、検証できる仮説、参加者の割当を選び、経験差と学習効果を考慮する。自由な計画作成は評価外。,coverage-hci-evaluation.md,52,原典照合結果は監査記録参照
+HCI-Evaluation:学習成果:KA Core:6,HCI,HCI-Evaluation,学習成果,KA Core,6,利用者評価を実施し、研究設計に即した結論を出す,ゲーム内の代替評価を検証済み,二案を操作し、架空の利用者の観察、助けの有無を分けた集計、この試行に限った報告を選ぶ。実利用者への試験は評価外。,coverage-hci-evaluation.md,53,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:Non-core:7,HCI,HCI-Evaluation,学習成果,Non-core,7,提示されたデータの有意性を調べる統計検定を選び実施,部分,529 の固定された置換検定。一般的選択と実データは未評価。,coverage-hci-evaluation.md,54,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:Non-core:8,HCI,HCI-Evaluation,学習成果,Non-core,8,統計計画を含め研究を事前登録,部分,530 の計画と変更明示。実際の登録・計画の記述は未評価。,coverage-hci-evaluation.md,55,原典照合結果は監査記録参照
 HCI-SEP:トピック:CS Core:1,HCI,HCI-SEP,トピック,CS Core,1,ユニバーサル・利用者中心の設計,部分,188・287・359・823 は架空の声と試作。実際の利用者中心設計は未評価。,coverage-hci-sep.md,9,原典照合結果は監査記録参照
