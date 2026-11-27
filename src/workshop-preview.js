@@ -153,6 +153,7 @@ import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
+import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5038,6 +5039,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-spreadsheet-supplies-relative':{button:'valley-spreadsheet-supplies-trial',label:'四つの式を下の行で試す',success:'束数を変える参照と係数を固定する参照を選べました。',run:valleySpreadsheetSuppliesTrials.relative.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spreadsheet-supplies-mixed':{button:'valley-spreadsheet-supplies-trial',label:'行と列を分けて固定する',success:'縦と横で参照する場所を変えられました。',run:valleySpreadsheetSuppliesTrials.mixed.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spreadsheet-supplies-recompute':{button:'valley-spreadsheet-supplies-trial',label:'束数を直した表を調べる',success:'小計の変化と合計の更新を確認できました。',run:valleySpreadsheetSuppliesTrials.recompute.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spreadsheet-supplies-cycle':{button:'valley-spreadsheet-supplies-trial',label:'合計と条件で使う参照を選ぶ',success:'必要な範囲を選び、循環する参照を避けられました。',run:valleySpreadsheetSuppliesTrials.cycle.run,draw:drawNoticeLogicTable},
+
  'dm-valley-graph-supplies-model':{button:'valley-graph-supplies-trial',label:'頂点、辺、経路を照合する',success:'関係の向きと種類を使う記録を選びました。',run:valleyGraphSuppliesTrials.model.run,draw:drawNoticeLogicTable},
  'dm-valley-graph-supplies-paths':{button:'valley-graph-supplies-trial',label:'冬の棚までの経路に辺があるか試す',success:'二種類の辺でつながるすべての経路を見つけられました。',run:valleyGraphSuppliesTrials.paths.run,draw:drawNoticeLogicTable},
  'dm-valley-graph-supplies-distinct':{button:'valley-graph-supplies-trial',label:'冬と夏で経路と採取者を数える',success:'経路の数と人の数を分けられました。',run:valleyGraphSuppliesTrials.distinct.run,draw:drawNoticeLogicTable},

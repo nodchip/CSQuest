@@ -1596,3 +1596,4 @@ DM-NoSQL:トピック:Non-core:6,valley-partitioned-storage,検証済み,更新�
 DM-NoSQL:トピック:Non-core:5,valley-graph-supplies,検証済み,頂点、種類と向きのある辺、属性、二辺のパターンと経路を手掛かりに、指定の棚に着く人の重複を除く。,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,実装時の教材照合
 DM-NoSQL:トピック:Non-core:8,valley-graph-supplies,検証済み,S3 のオブジェクト取得、Neo4j の関係をたどる例、複数表と取引を扱う関係 DB の条件を選び比較する。,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8b,valley-graph-supplies,検証済み,種類と向きを持つ二辺をたどり、見本棚ごとの経路と重複のない採取者を数える。,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,実装時の教材照合
+DM-Modeling:トピック:Non-core:5,valley-spreadsheet-supplies,検証済み,相対・絶対・混合参照、二方向のコピー、再計算、条件に使う値と合計範囲、循環参照を固定の表で比較する。,docs/valley-spreadsheet-supplies-audit.md,tests/valley-spreadsheet-supplies.test.js,実装時の教材照合

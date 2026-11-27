@@ -1009,7 +1009,7 @@ DM-Modeling:トピック:CS Core:1,DM,DM-Modeling,トピック,CS Core,1,デー�
 DM-Modeling:トピック:CS Core:2,DM,DM-Modeling,トピック,CS Core,2,関係データモデル,検証済み,`valley-er-model` で関係、スキーマ、属性、値域、組、キーと制約を登録例で比べる。,coverage-dm-modeling.md,10,原典照合結果は監査記録参照
 DM-Modeling:トピック:KA Core:3,DM,DM-Modeling,トピック,KA Core,3,ER・UML などの概念モデル,検証済み,`valley-er-model` でER の実体・関係・属性と、両端の最小・最大の参加件数を図にする。,coverage-dm-modeling.md,11,原典照合結果は監査記録参照
 DM-Modeling:トピック:KA Core:4,DM,DM-Modeling,トピック,KA Core,4,半構造化データモデルとスキーマ,検証済み,`valley-document-model` で入れ子の明細と任意の備考に JSON Schema の規則を選び、型と欠損を試す。,coverage-dm-modeling.md,12,原典照合結果は監査記録参照
-DM-Modeling:トピック:Non-core:5,DM,DM-Modeling,トピック,Non-core,5,表計算モデル,部分,依頼1228で相対・絶対参照のコピーと値の変更を比較。一般の関数、循環参照や実ソフトは未評価。,coverage-dm-modeling.md,13,原典照合結果は監査記録参照
+DM-Modeling:トピック:Non-core:5,DM,DM-Modeling,トピック,Non-core,5,表計算モデル,検証済み,相対・絶対・混合参照、二方向のコピー、再計算、条件に使う値と合計範囲、循環参照を固定の表で比較する。,coverage-dm-modeling.md,13,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:6,DM,DM-Modeling,トピック,Non-core,6,オブジェクト指向モデル,未照合,関連するオブジェクトの例とデータモデルとの対応は未確認。,coverage-dm-modeling.md,14,原典照合結果は監査記録参照・親子重複候補
 DM-Modeling:トピック:Non-core:6a,DM,DM-Modeling,トピック,Non-core,6a,GraphQL,部分,1168で固定スキーマのフィールド選択、オブジェクトの下位選択と null・未選択を比較。実サーバー、引数や一般の型・検証は未評価。,coverage-dm-modeling.md,15,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:7,DM,DM-Modeling,トピック,Non-core,7,SQL の新機能,未照合,原典の意図する対象と関連教材を要確認。,coverage-dm-modeling.md,16,原典照合結果は監査記録参照

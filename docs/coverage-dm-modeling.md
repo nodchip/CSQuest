@@ -10,7 +10,7 @@
 | 2 | CS Core | 関係データモデル | 検証済み | `valley-er-model` で関係、スキーマ、属性、値域、組、キーと制約を登録例で比べる。 |
 | 3 | KA Core | ER・UML などの概念モデル | 検証済み | `valley-er-model` でER の実体・関係・属性と、両端の最小・最大の参加件数を図にする。 |
 | 4 | KA Core | 半構造化データモデルとスキーマ | 検証済み | `valley-document-model` で入れ子の明細と任意の備考に JSON Schema の規則を選び、型と欠損を試す。 |
-| 5 | Non-core | 表計算モデル | 部分 | 依頼1228で相対・絶対参照のコピーと値の変更を比較。一般の関数、循環参照や実ソフトは未評価。 |
+| 5 | Non-core | 表計算モデル | 検証済み | 相対・絶対・混合参照、二方向のコピー、再計算、条件に使う値と合計範囲、循環参照を固定の表で比較する。 |
 | 6 | Non-core | オブジェクト指向モデル | 未照合 | 関連するオブジェクトの例とデータモデルとの対応は未確認。 |
 | 6a | Non-core | GraphQL | 部分 | 1168で固定スキーマのフィールド選択、オブジェクトの下位選択と null・未選択を比較。実サーバー、引数や一般の型・検証は未評価。 |
 | 7 | Non-core | SQL の新機能 | 未照合 | 原典の意図する対象と関連教材を要確認。 |
@@ -50,3 +50,5 @@
 依頼 `valley-document-model` の操作、外部実装との照合、評価の限界は[村の配達の控えをしまう場所を決める](valley-document-model-audit.md)を参照。
 
 依頼 `valley-graph-supplies` の操作、検証、評価の範囲は[見本をたどり、冬と夏の棚の係を探す](valley-graph-supplies-audit.md)を参照。
+
+依頼 `valley-spreadsheet-supplies` の操作、検証、評価の範囲は[薬草の計算表を縦と横に写す](valley-spreadsheet-supplies-audit.md)を参照。

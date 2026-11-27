@@ -153,6 +153,7 @@ import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
+import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3797,6 +3798,16 @@ export const newEntrances={
    {...scenario('採取者が集めた見本を経由して冬の棚へ行ける経路を三つ選んでください。アオは月草と星草、ビオは月草を集めます。冬の棚にはどちらの見本もあります。',valleyGraphSuppliesTrials.paths.choices,valleyGraphSuppliesTrials.paths.answer,'見本が棚に載っていても、その人から見本への辺もあるか調べます。'),operationTrial:'dm-valley-graph-supplies-paths'},
    {...scenario('夏の棚には星草だけあります。冬と夏で、経路の数と違う採取者の数はどうなりますか？',valleyGraphSuppliesTrials.distinct.choices,[valleyGraphSuppliesTrials.distinct.answer],'同じ一人から複数の経路が続く場合があります。'),operationTrial:'dm-valley-graph-supplies-distinct'},
    {...scenario('地図、見本のつながり、注文と出荷の台帳を整えます。どんな仕組みが合うか、何から考えますか？',valleyGraphSuppliesTrials.select.choices,[valleyGraphSuppliesTrials.select.answer],'欲しい情報に達する方法と、更新時に必要な規則を見ます。'),operationTrial:'dm-valley-graph-supplies-select'},
+  ]},
+ 'valley-spreadsheet-supplies':{region:'valley',title:'薬草の計算表を縦と横に写す',goal:'固定する行と列を決め、束数を変えたときに結果が更新されるか確かめよう。',person:'yuno',
+  endingAlt:'谷の机で、ユノと旅人が二つの係数で使う束の量を、広げた表と照らしている。',
+  intro:'調合ごとに違う係数で、束の量を表にしたいそうです。薬草ごとの束数と係数を使い、同じ計算を縦と横に写せるようにします。',
+  lesson:'表計算では、セルに値や計算の式を置きます。相対参照は式を写す方向で変わり、絶対参照は固定されます。混合参照では行か列だけを固定できます。値が変わると、その値を参照する計算の結果が変わります。合計の式が自分を参照すると循環するので、足す範囲を確認します。',
+  scenarios:[
+   {...scenario('同じ係数を使い、次の行の薬草の束数を掛けます。式を下に写すとき、何を固定しますか？',valleySpreadsheetSuppliesTrials.relative.choices,[valleySpreadsheetSuppliesTrials.relative.answer],'束数を読む先は一つ下に移し、係数は元の行を使います。'),operationTrial:'dm-valley-spreadsheet-supplies-relative'},
+   {...scenario('束数はB列、係数は1行目にあります。計算を縦と横に写すなら、行と列のどちらを固定しますか？',valleySpreadsheetSuppliesTrials.mixed.choices,[valleySpreadsheetSuppliesTrials.mixed.answer],'上下で束数の行、左右で係数の列を変えます。'),operationTrial:'dm-valley-spreadsheet-supplies-mixed'},
+   {...scenario('薬草Bの束数を5から6に直しました。二つの列の小計・合計はどうなりますか？',valleySpreadsheetSuppliesTrials.recompute.choices,[valleySpreadsheetSuppliesTrials.recompute.answer],'入力、入力を使う小計、小計を足す合計の順に見ます。'),operationTrial:'dm-valley-spreadsheet-supplies-recompute'},
+   {...scenario('縦に足した合計を置き、その行の小計が20以上なら印を付けます。どの範囲やセルを参照しますか？',valleySpreadsheetSuppliesTrials.cycle.choices,[valleySpreadsheetSuppliesTrials.cycle.answer],'合計に自分自身を含めないようにします。'),operationTrial:'dm-valley-spreadsheet-supplies-cycle'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
