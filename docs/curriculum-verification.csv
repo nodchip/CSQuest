@@ -1129,3 +1129,4 @@ FPL-Syntax:topic:non-core:8,workshop-parser-plates,docs/workshop-parser-plates-a
 FPL-Syntax:outcome:non-core:3,workshop-parser-plates,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,docs/workshop-parser-plates-audit.md
 FPL-Syntax:topic:non-core:6.c,workshop-grammar-repair,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,docs/workshop-grammar-repair-audit.md
 FPL-Syntax:topic:non-core:7,workshop-broken-scrolls,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,docs/workshop-broken-scrolls-audit.md
+FPL-Syntax:topic:non-core:6.a,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md

@@ -1703,3 +1703,4 @@ FPL-Syntax:トピック:Non-core:8,workshop-parser-plates,検証済み,宣言し
 FPL-Syntax:学習成果:Non-core:3,workshop-parser-plates,検証済み,固定の正規表現規則と文法を選び、生成された二つの解析器をつないで巻物を検証する。,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:6c,workshop-grammar-repair,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:7,workshop-broken-scrolls,検証済み,既存の区切りで再開する解析に加え、すぐ止まる方法と局所的な区切り挿入を比較し、保持した文と診断を検査する。,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:6a,archive-models,検証済み,代替評価。正規・文脈自由・文脈依存・チューリング認識可能の各モデル、言語の厳密な包含と境界の例、文法の規則の違いを比較する。一般の文法設計・包含の自由な証明は評価外。,森の文庫で到達、試行、誤答、途中保存と再開、結末を3幅で確認。,CS2023 印字141頁、tests/archive-models.test.js、scripts/archive-models.playwright.js,docs/archive-models-audit.md

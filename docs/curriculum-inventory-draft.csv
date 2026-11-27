@@ -1480,7 +1480,7 @@ FPL-Syntax:トピック:Non-core:4,FPL,FPL-Syntax,トピック,Non-core,4,トー
 FPL-Syntax:トピック:Non-core:5,FPL,FPL-Syntax,トピック,Non-core,5,トップダウン・ボトムアップ解析,部分,314で予測構文解析、587で CYK の表を操作。LR・GLR や一般の比較は未評価。,coverage-fpl-syntax.md,13,原典照合結果は監査記録参照・親子重複候補
 FPL-Syntax:トピック:Non-core:5a,FPL,FPL-Syntax,トピック,Non-core,5a,先読み表と解析への適用,検証済み,FIRSTとFOLLOWから作るLL表で空規則を選び、親項目のトップダウンLLとボトムアップSLRを同じ規則で比較する。,coverage-fpl-syntax.md,14,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6,FPL,FPL-Syntax,トピック,Non-core,6,言語理論,部分,階層、導出・曖昧性と文法変換は子項目を参照。一般の言語理論は未評価。,coverage-fpl-syntax.md,15,原典照合結果は監査記録参照・親子重複候補
-FPL-Syntax:トピック:Non-core:6a,FPL,FPL-Syntax,トピック,Non-core,6a,チョムスキー階層,部分,644で４言語と４クラスの包含を比較。一般の証明や機械・文法の構成は未評価。,coverage-fpl-syntax.md,16,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:6a,FPL,FPL-Syntax,トピック,Non-core,6a,チョムスキー階層,検証済み,正規・文脈自由・文脈依存・チューリング認識可能の各モデル、言語の厳密な包含と境界の例、文法の規則の違いを比較する。 [検証記録](archive-models-audit.md),coverage-fpl-syntax.md,16,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6b,FPL,FPL-Syntax,トピック,Non-core,6b,左端・右端導出と曖昧性,検証済み,同じ解析木に至る左端導出と右端導出を別の解析木と比べる。,coverage-fpl-syntax.md,17,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6c,FPL,FPL-Syntax,トピック,Non-core,6c,文法変換,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,coverage-fpl-syntax.md,18,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:7,FPL,FPL-Syntax,トピック,Non-core,7,解析器のエラー回復,検証済み,既存の区切りで再開する解析に加え、すぐ止まる方法と局所的な区切り挿入を比較し、保持した文と診断を検査する。,coverage-fpl-syntax.md,19,原典照合結果は監査記録参照

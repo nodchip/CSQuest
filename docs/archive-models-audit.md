@@ -1,6 +1,6 @@
 # 文庫の「四つの門が扱える巻物を比べる」の検証
 
-[CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字93〜94頁の AL-Models トピック3、学習成果1a・1b・5a・5bに対応する。森の文庫の「文庫と橋を手入れする」から開く。
+[CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) 印字93〜94頁の AL-Models トピック3、学習成果1a・1b・5a・5bに対応する。 印字141頁の FPL-Syntax トピック6aにも対応する。森の文庫の「文庫と橋を手入れする」から開く。
 
 | 場面 | 操作と解説 |
 | --- | --- |
