@@ -21,8 +21,10 @@ const groups=[
  {id:'private-counter',title:'荷を渡す窓口の記録を守る',quests:['valley-private-counter','valley-record-protection']},
  {id:'restore-audit',title:'台帳の変化を調べて立て直す',quests:['valley-restore-audit','valley-safe-summary']},
  {id:'record-responsibility',title:'村の記録を預かる約束を決める',quests:['valley-custody-agreement','valley-collection-effects']},
+ {id:'harvest-reports',title:'何から作った報告かを残す',quests:['valley-harvest-reports']},
 ];
 const prerequisites={
+ 'valley-harvest-reports':['valley-collection-effects'],
  'valley-collection-effects':['valley-custody-agreement'],
  'valley-custody-agreement':['valley-safe-summary'],
  'valley-safe-summary':['valley-restore-audit'],

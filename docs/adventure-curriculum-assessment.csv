@@ -1571,3 +1571,8 @@ DM-SEP:学習成果:CS Core:3,valley-custody-agreement,検証済み,固定の台
 DM-SEP:トピック:CS Core:1,valley-collection-effects,検証済み,広い収集とデータの結合、参加しない人への影響、元の目的外の利用の範囲を選択で比べる。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
 DM-SEP:学習成果:CS Core:1,valley-collection-effects,検証済み,社会上は信頼・参加・影響の拡大を、GDPR が適用される法的条件の例では透明性・目的の限定・最小化を選び分類する。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
 DM-SEP:学習成果:CS Core:4,valley-collection-effects,検証済み,Facebook のデータを使う GSRApp の事例一つで、知らされた範囲を超える識別、使わなかった友人への収集、選挙向けの分析・利用を資料から選ぶ。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
+DM-SEP:トピック:KA Core:6,valley-harvest-reports,検証済み,訂正前後の合計、資料の版と処理、測定・日時・単位・欠落の照合を選び、来歴があっても残る不確実性を説明する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
+DM-SEP:トピック:KA Core:7,valley-harvest-reports,検証済み,出所・担当・日時・単位・版と入力・処理・出力のつながり、訂正が影響する報告を管理する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
+DM-SEP:トピック:KA Core:8,valley-harvest-reports,検証済み,DB の権限・監査・制約・復元の利点と、統合・バックアップ・過剰な権限による問題を比べる。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
+DM-SEP:学習成果:KA Core:5,valley-harvest-reports,検証済み,二つの元の版と集計で到達した値をたどり、誰がいつ元の資料を扱ったかと、どんな処理で結果に至ったかを区別する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
+DM-SEP:学習成果:KA Core:6,valley-harvest-reports,検証済み,保護と危険の両方を持つ制約・権限・監査・バックアップ・結合を目的ごとに判断する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合

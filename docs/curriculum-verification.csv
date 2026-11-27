@@ -998,3 +998,8 @@ DM-SEP:outcome:cs-core:3,valley-custody-agreement,docs/valley-custody-agreement-
 DM-SEP:topic:cs-core:1,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md
 DM-SEP:outcome:cs-core:1,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md
 DM-SEP:outcome:cs-core:4,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md
+DM-SEP:topic:ka-core:6,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
+DM-SEP:topic:ka-core:7,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
+DM-SEP:topic:ka-core:8,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
+DM-SEP:outcome:ka-core:5,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
+DM-SEP:outcome:ka-core:6,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md

@@ -145,6 +145,7 @@ import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
+import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3708,6 +3709,16 @@ export const newEntrances={
    {...scenario('大勢の記録を集めるときに起き得る社会の課題を三つ選んでください。',valleyCollectionEffectsTrials.social.choices,valleyCollectionEffectsTrials.social.answer,'信頼、参加しづらさ、記録が広がる相手を考えます。'),operationTrial:'dm-valley-collection-effects-social'},
    {...scenario('EUの一般データ保護規則が適用されるとします。確認する法的な論点を三つ選んでください。',valleyCollectionEffectsTrials.legal.choices,valleyCollectionEffectsTrials.legal.answer,'何を伝え、どの目的で、どの範囲の情報を扱うかが関係します。'),operationTrial:'dm-valley-collection-effects-legal'},
    {...scenario('現実の例を確認します。米国の連邦取引委員会（FTC）が調べた、Facebook のデータを使うアプリで起きたことを三つ選んでください。',valleyCollectionEffectsTrials.caseStudy.choices,valleyCollectionEffectsTrials.caseStudy.answer,'収集した情報と利用先を確認し、投票結果への影響と区別します。'),operationTrial:'dm-valley-collection-effects-caseStudy'},
+  ]},
+ 'valley-harvest-reports':{region:'valley',title:'畑の集計を直し、元の記録をたどる',goal:'違う版の記録から報告を作り、信頼できるか見直そう。',person:'yuno',
+  endingAlt:'ユノと旅人が、畑の係から届いた訂正の札と二つの報告を並べて確認している。',
+  intro:'収穫の報告を貼ったあと、西の畑から数え直した札が届きました。誰がいつ元の札を書き、どの札からいくつと数えたかを調べます。',
+  lesson:'データの来歴は、出所・担当・時刻など、どんな経緯で作られたかを示します。系譜では、入力と処理、結果のつながりをたどります。版や手順を残すと報告は作り直せますが、測定の正しさは元の記録と照合します。台帳を使って守れる情報と、集約や控えで増えるリスクも調べます。',
+  scenarios:[
+   {...scenario('西の畑の数が7から4に訂正されました。東は8のままです。元の報告と訂正後の報告をどう分けますか？',valleyHarvestReportsTrials.rebuild.choices,[valleyHarvestReportsTrials.rebuild.answer],'報告がいつ、どの版の札から作られたかをたどります。'),operationTrial:'dm-valley-harvest-reports-rebuild'},
+   {...scenario('報告を作った経緯を、あとから確かめられるようにします。記録する項目を選んでください。',valleyHarvestReportsTrials.fields.choices,valleyHarvestReportsTrials.fields.answer,'使った版、何をしたか、訂正の理由と、そのときの係を考えます。'),operationTrial:'dm-valley-harvest-reports-fields'},
+   {...scenario('どの二枚の札を使ったか分かりました。合計や最初に数えた値をどのように確かめますか？',valleyHarvestReportsTrials.quality.choices,[valleyHarvestReportsTrials.quality.answer],'合計を作り直せることと、一つの値が実際に正しいかを分けます。'),operationTrial:'dm-valley-harvest-reports-quality'},
+   {...scenario('収穫の情報を一つの台帳に集めます。台帳で守れることと、集めることで増える問題は何ですか？',valleyHarvestReportsTrials.controls.choices,[valleyHarvestReportsTrials.controls.answer],'権限、復元、更新、控え、他の資料との結合を調べます。'),operationTrial:'dm-valley-harvest-reports-controls'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
