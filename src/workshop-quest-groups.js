@@ -32,8 +32,10 @@ const groups=[
  {id:'parallel-work',title:'複数の作業を同時に進める',quests:['workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-confirmed-parcels','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places','workshop-reservation-models']},
  {id:'aspect-tools',title:'共通の処理を一か所で扱う',quests:['workshop-advice-paths','workshop-woven-records','workshop-marked-tools']},
  {id:'low-level-craft',title:'道具の中の置き場所をたどる',quests:['workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays','workshop-branching-machine','workshop-reused-call-frames','workshop-energy-balance']},
+ {id:'analysis-tools',title:'道具の動きを実行前に調べる',quests:['workshop-joined-definitions']},
 ];
 const prerequisites={
+ 'workshop-joined-definitions':['workshop-branching-machine','workshop-compiler-checks'],
  'workshop-energy-balance':['workshop-reused-call-frames'],
  'workshop-reused-call-frames':['workshop-branching-machine'],
  'workshop-branching-machine':['workshop-machine-trays'],

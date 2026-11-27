@@ -93,6 +93,7 @@ import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
+import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5029,6 +5030,16 @@ export const newEntrances={
    {...scenario('Aの電力は1kWhあたり100g、Bは300gと仮定します。どちらが運転時の排出が小さいですか？',workshopEnergyBalanceTrials.carbon.choices,[workshopEnergyBalanceTrials.carbon.answer],'使う電力量と、電力の排出原単位を組にします。'),operationTrial:'fpl-workshop-energy-balance-carbon'},
    {...scenario('同じ50件を、毎回一から探す場合と、索引を作ってから探す場合で比べます。何を同じにし、何の回数を数えますか？',workshopEnergyBalanceTrials.work.choices,[workshopEnergyBalanceTrials.work.answer],'必要な結果、索引を作る仕事、検索の仕事を分けます。'),operationTrial:'fpl-workshop-energy-balance-work'},
    {...scenario('この二つの処理を現場で比べ、環境への負荷も調べます。測るものをどう選びますか？',workshopEnergyBalanceTrials.choose.choices,[workshopEnergyBalanceTrials.choose.answer],'時間や電力と、機器を作る負荷などの範囲を分けます。'),operationTrial:'fpl-workshop-energy-balance-choose'},
+  ]},
+ 'workshop-joined-definitions':{region:'workshop',title:'分かれ道で作った値を合流で選ぶ',goal:'どこを通ったかと、どの値を使うかを別々に確かめよう。',person:'lira',
+  endingAlt:'旅人とリラが別々の台から板を持ち寄り、一つの合流台でその場に届いた方を使う。',
+  intro:'一つの数から、2を足す道と、2倍する道があります。通った道から来た値だけを使い、最後にもとの数を足してください。次に進む場所を表す矢印と、値を渡す矢印は別々に確かめます。',
+  lesson:'基本ブロックは途中で別の道へ分かれない命令のまとまりです。制御フローは実行の順を、データフローは値の定義から使う場所への関係を表します。SSA では値を一箇所で定義する名前に分け、φ で通ってきた枝の値を選びます。',
+  scenarios:[
+   {...scenario('入口で条件を調べます。真は2を足し、偽は2倍します。選んだ値を使う最後の命令へ向けて、道をどうつなぎますか？',workshopJoinedDefinitionsTrials.graph.choices,[workshopJoinedDefinitionsTrials.graph.answer],'一つの実行で両方の枝を通るか考えます。'),operationTrial:'fpl-workshop-joined-definitions-graph'},
+   {...scenario('元の base、加算で作る t、倍増で作る f は、それぞれどこで使いますか？',workshopJoinedDefinitionsTrials.values.choices,[workshopJoinedDefinitionsTrials.values.answer],'別の場所で作った値が、実行の順に沿ってどこへ届くかを見ます。'),operationTrial:'fpl-workshop-joined-definitions-values'},
+   {...scenario('合流では φ で前の枝から届いた値を選びます。base が3の場合と0の場合に、どの値が最後に出ますか？',workshopJoinedDefinitionsTrials.phi.choices,[workshopJoinedDefinitionsTrials.phi.answer],'合流の直前に通った場所から一つだけ値を受け取ります。'),operationTrial:'fpl-workshop-joined-definitions-phi'},
+   {...scenario('入口から加算へ進む矢印と、入口の base を最後の加算が使う矢印は、何が違いますか？',workshopJoinedDefinitionsTrials.representations.choices,[workshopJoinedDefinitionsTrials.representations.answer],'実行する次の場所と、使う値の出所を分けます。'),operationTrial:'fpl-workshop-joined-definitions-representations'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

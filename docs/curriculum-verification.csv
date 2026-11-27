@@ -1331,3 +1331,5 @@ FPL-Systems:topic:cs-core:7,workshop-energy-balance,docs/workshop-energy-balance
 FPL-Systems:topic:cs-core:6.c,workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-memory-rooms.test.js,docs/workshop-memory-layout-mapping-audit.md
 FPL-Systems:topic:cs-core:6.d,workshop-collection-tradeoffs;workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-collection-tradeoffs.test.js,docs/workshop-memory-layout-mapping-audit.md
 FPL-Systems:outcome:cs-core:3,workshop-machine-trays;workshop-collection-tradeoffs;workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-machine-trays.test.js,docs/workshop-memory-layout-mapping-audit.md
+FPL-Analysis:topic:non-core:4,workshop-joined-definitions,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,docs/workshop-joined-definitions-audit.md
+FPL-Analysis:outcome:non-core:1,workshop-joined-definitions,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,docs/workshop-joined-definitions-audit.md

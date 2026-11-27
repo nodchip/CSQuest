@@ -1905,3 +1905,5 @@ FPL-Systems:トピック:CS Core:7,workshop-energy-balance,検証済み,電力�
 FPL-Systems:トピック:CS Core:6c,workshop-memory-rooms,検証済み,空き領域から必要な箱を確保し、長さの条件で選ぶ。解放後に同じ棚を再利用できる状態と、以前の参照を区別する。,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-memory-rooms.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:6d,workshop-collection-tradeoffs;workshop-memory-rooms,検証済み,根から追った到達済みの箱だけを残す。到達しない輪、位置を変える回収後の参照、参照カウントの違いを比較する。,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-collection-tradeoffs.test.js,実装時の教材照合
 FPL-Systems:学習成果:CS Core:3,workshop-machine-trays;workshop-collection-tradeoffs;workshop-memory-rooms,検証済み,作業で使わない箱に参照を保ち続ける場合、参照計数の循環、手動解放で無効な参照が残る場合を選ぶ。保持する参照の見直しと解放後の参照の無効化を比べる。,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:4,workshop-joined-definitions,検証済み,一つの分岐の基本ブロック、定義から使用への矢印、合流ブロックのφを四入力で比較する。,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,実装時の教材照合
+FPL-Analysis:学習成果:Non-core:1,workshop-joined-definitions,検証済み,手順の矢印と定義から使う場所への矢印の両方を、同じプログラムから選ぶ。,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,実装時の教材照合
