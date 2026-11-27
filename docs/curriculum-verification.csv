@@ -637,3 +637,4 @@ MSF-Linear:outcome:ka-core:7.g,garden-mirror-directions,docs/garden-mirror-direc
 MSF-Linear:outcome:ka-core:7.h,garden-mirror-directions,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,docs/garden-mirror-directions-audit.md
 MSF-Linear:outcome:cs-core:1.b,garden-delivery-ledger,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,docs/garden-delivery-ledger-audit.md
 MSF-Linear:outcome:ka-core:3.e,garden-delivery-ledger,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,docs/garden-delivery-ledger-audit.md
+MSF-Probability:outcome:cs-core:1.b,observatory-probability-weather,docs/msf-probability-cards-audit.md,tests/endgame-probability.test.js,docs/msf-probability-cards-audit.md

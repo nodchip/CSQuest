@@ -2288,7 +2288,7 @@ MSF-Probability:トピック:CS Core / KA Core:4,MSF,MSF-Probability,トピッ�
 MSF-Probability:トピック:CS Core / KA Core:5,MSF,MSF-Probability,トピック,CS Core / KA Core,5,条件付き分布と条件付き期待値,部分,81・429・651で有限分布や条件付き平均を扱う。連続変数の一般的な計算は未評価。,coverage-msf-probability.md,13,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:6,MSF,MSF-Probability,トピック,CS Core / KA Core,6,計算への応用、確率と統計の違い,部分,264で印の衝突、693で無作為配置の平均、717で確率による予測と固定観測の尤度比較。体系的な比較や一般の応用は未評価。,coverage-msf-probability.md,14,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:1a,MSF,MSF-Probability,学習成果,CS Core,1a,過程を標本空間・結果の確率・事象に対応づける,部分,651で公平な２枚の札の４結果を扱う。一般の過程は未評価。,coverage-msf-probability.md,20,原典照合結果は監査記録参照
-MSF-Probability:学習成果:CS Core:1b,MSF,MSF-Probability,学習成果,CS Core,1b,単純な事象の確率を計算,部分,20・651で有限の等確率例。一般の計算は未評価。,coverage-msf-probability.md,21,原典照合結果は監査記録参照
+MSF-Probability:学習成果:CS Core:1b,MSF,MSF-Probability,学習成果,CS Core,1b,単純な事象の確率を計算,ゲーム内の代替評価を検証済み,二つの箱で、同じ確率を持つ雨の札を過不足なく集め、全体の枚数と比べて 3/6 と 4/6 を得る。,coverage-msf-probability.md,21,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:1c,MSF,MSF-Probability,学習成果,CS Core,1c,二事象の独立性を判定,部分,430で８札の３配置を比較。確率０の条件や一般の場合は未評価。,coverage-msf-probability.md,22,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:1d,MSF,MSF-Probability,学習成果,CS Core,1d,条件付き確率とベイズ則の適用・説明,部分,20で固定度数表の逆向きの割合を求め、990で秘匿転送模型の依頼値と事前割合を変えて観測後の割合を比較する。一般計算と自由な説明は未評価。,coverage-msf-probability.md,23,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:2a,MSF,MSF-Probability,学習成果,CS Core,2a,確率変数・指示変数の定義,部分,651で結果への数の対応と指示変数を選ぶ。一般の定義と自由記述は未評価。,coverage-msf-probability.md,24,原典照合結果は監査記録参照
