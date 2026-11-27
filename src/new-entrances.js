@@ -78,6 +78,7 @@ import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
+import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3250,6 +3251,18 @@ export const newEntrances={
    {...scenario('ある部品では GPL-2.0 のみ、別のものでは GPL のある版以降も選べます。本体と一緒に配る前に何を確かめますか？',guideLicenseChoicesTrials.versions.choices,[guideLicenseChoicesTrials.versions.answer],'同じ名前でも、どの版を使えるかと他の部品の要件に違いがあります。'),operationTrial:'sep-guide-license-choices-versions'},
    {...scenario('販売する地図に、別の人が描いた風車の絵を使います。CC BY と CC BY-NC が付いた二つの絵のうち、どんな条件なら使えるかを調べましょう。',guideLicenseChoicesTrials.pictures.choices,[guideLicenseChoicesTrials.pictures.answer],'販売で使える範囲と、作者や変更した点を表示する条件を見ます。'),operationTrial:'sep-guide-license-choices-pictures'},
    {...scenario('工房の案内ができました。配る前に、受け取った人も使う条件を確認できるように、何を揃えますか？',guideLicenseChoicesTrials.release.choices,[guideLicenseChoicesTrials.release.answer],'版、出所、使える範囲、配布の時に必要な資料を考えます。'),operationTrial:'sep-guide-license-choices-release'},
+  ]},
+ 'guide-open-repair':{region:'guide',title:'町の道具を協力して直せるようにする',goal:'学んで変えて再配布する条件と、修理や共同作業に必要なものを選ぶ',person:'marta',
+  endingAlt:'マルタが見守る中、職人たちが道具の説明と共用の修理帳面を読み、直した部品を確かめる',
+  intro:'案内の道具を町のどの工房でも直せるようにしたいそうです。ソースを読むことのほか、直したものを配ったり、部品を交換したりできるには、何が必要でしょうか。',
+  lesson:'自由ソフトウェアとオープンソースでは、使う人が仕組みを学び、改変し、配れることを大切にします。許諾が扱う範囲と、協力して検証する運用を確かめます。修理には説明や部品、使う道具、修理後の確認が必要な場合もあります。',
+  scenarios:[
+   {...scenario('工房は読むことだけを許してきました。使う人が仕事に合わせて学び、変更を仲間にも渡せるには、どんなことを許せるようにしますか？',guideOpenRepairTrials.freedoms.choices,[guideOpenRepairTrials.freedoms.answer],'無償で読めることと、実際に使って変えられる範囲を考えます。'),operationTrial:'sep-guide-open-repair-freedoms'},
+   {...scenario('ある工房は、変更や商業目的で使うことを禁止した上で、ソースを見る場所を用意しました。オープンソースの定義に照らして、何を読みますか？',guideOpenRepairTrials.definition.choices,[guideOpenRepairTrials.definition.answer],'ソースを読めることと、目的や配ることにどんな条件があるかを分けます。'),operationTrial:'sep-guide-open-repair-definition'},
+   {...scenario('自分の案内を作る時に、LGPL の部品を使います。変更した部品で動かしたい人、案内を受け取る人に何を確認しますか？',guideOpenRepairTrials.library.choices,[guideOpenRepairTrials.library.answer],'どの部品を変えられ、その結果を使うときに何が必要かを見ます。'),operationTrial:'sep-guide-open-repair-library'},
+   {...scenario('町が変更した AGPL の案内は、離れた端末から使えます。完成品を持ち帰る場合と、遠くから利用する場合のどの条件を読みますか？',guideOpenRepairTrials.network.choices,[guideOpenRepairTrials.network.answer],'別の場所から変更版を使う人に何を知らせるか考えます。'),operationTrial:'sep-guide-open-repair-network'},
+   {...scenario('道具を直す案を、離れた工房からも受け取ります。許諾に加え、どうすれば工房同士が使って試し、改良を続けられますか？',guideOpenRepairTrials.governance.choices,[guideOpenRepairTrials.governance.answer],'提案を誰が確認し、変更や理由をどう残すかを考えます。'),operationTrial:'sep-guide-open-repair-governance'},
+   {...scenario('同じ考え方を、持ち主や地域の工房が装置を修理することにも使えそうです。ソースの許諾と別に、道具を直すとき何を調べますか？',guideOpenRepairTrials.repair.choices,[guideOpenRepairTrials.repair.answer],'装置に使う物、記録と安全を確かめる必要があります。'),operationTrial:'sep-guide-open-repair-repair'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -3362,7 +3362,7 @@ SEP-IP:トピック:KA Core:7,SEP,SEP-IP,トピック,KA Core,7,著作権・特�
 SEP-IP:トピック:KA Core:8,SEP,SEP-IP,トピック,KA Core,8,著作権の限界,部分,957で米国フェアユースの４要因と判決例を整理。first sale、一般の事案や法域ごとの条件は未評価。,coverage-sep-ip.md,16,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:9,SEP,SEP-IP,トピック,KA Core,9,著作権執行に関わる法律・条約,未照合,関連体験は未確認。,coverage-sep-ip.md,17,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:10,SEP,SEP-IP,トピック,KA Core,10,海賊版・DRM 等,未照合,関連体験は未確認。,coverage-sep-ip.md,18,原典照合結果は監査記録参照
-SEP-IP:トピック:KA Core:11,SEP,SEP-IP,トピック,KA Core,11,オープンソース運動の道徳・法的基礎,部分,959で利用・改変・再配布の自由と架空の条件、商用制限・表示・同条件を比較。運動の歴史、倫理的対立や実ライセンスの全条項は未評価。,coverage-sep-ip.md,19,原典照合結果は監査記録参照
+SEP-IP:トピック:KA Core:11,SEP,SEP-IP,トピック,KA Core,11,オープンソース運動の道徳・法的基礎,検証済み,学び、変更、協力や再配布の目的、OSI の定義と著作権に基づく許諾、LGPL と AGPL の例、共同の判断を比べる。,coverage-sep-ip.md,19,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:12,SEP,SEP-IP,トピック,KA Core,12,他者のデータを用いるシステム,部分,1267で他者の絵を学習資料とする架空の模型の来歴・条件・生成物を確認。実際の権利や法域別の判断は未評価。,coverage-sep-ip.md,20,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:1,SEP,SEP-IP,学習成果,CS Core,1,デジタル著作権侵害の法令・判例を説明し批評,部分,957で米国 Google 対 Oracle 判決の限定された結論を確認。判例の自由な批評や他法域・判例は未評価。,coverage-sep-ip.md,26,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:2,SEP,SEP-IP,学習成果,CS Core,2,無形のデジタル知的財産の例を特定,ゲーム内の代替評価を検証済み,デジタル地図、プログラム、録音などを記録媒体や利用契約から分け、何が保護対象に関係するか選ぶ。,coverage-sep-ip.md,27,原典照合結果は監査記録参照
@@ -3377,7 +3377,7 @@ SEP-IP:学習成果:KA Core:10,SEP,SEP-IP,学習成果,KA Core,10,ソフトウ�
 SEP-IP:学習成果:KA Core:11,SEP,SEP-IP,学習成果,KA Core,11,権利の保護と義務を比較,ゲーム内の代替評価を検証済み,複製・配布、発明の実施、出所を示す印、秘密の取得と開示について、調べる権利や条件を対応づける。,coverage-sep-ip.md,36,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:12,SEP,SEP-IP,学習成果,KA Core,12,法的保護の根拠を説明,ゲーム内の代替評価を検証済み,米国憲法で議会が一定期間の保護を設ける目的と、著作権法や特許制度が具体的な対象、条件や制限を定めることを区別する。,coverage-sep-ip.md,37,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:13,SEP,SEP-IP,学習成果,KA Core,13,fair use と first sale による分析,部分,957で米国フェアユースの要因を整理。first sale と個別事案の法的分析は未評価。,coverage-sep-ip.md,38,原典照合結果は監査記録参照
-SEP-IP:学習成果:KA Core:14,SEP,SEP-IP,学習成果,KA Core,14,オープンソース運動の目的と他分野への影響,部分,959で自由ソフトウェアの４つの自由とオープンソース定義の一部を比較。歴史・他分野への影響や自由な説明は未評価。,coverage-sep-ip.md,39,原典照合結果は監査記録参照
+SEP-IP:学習成果:KA Core:14,SEP,SEP-IP,学習成果,KA Core,14,オープンソース運動の目的と他分野への影響,ゲーム内の代替評価を検証済み,利用する人の自由を識別し、説明、部品や工具、検証と修理の機会を確かめる例に応用する。,coverage-sep-ip.md,39,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:15,SEP,SEP-IP,学習成果,KA Core,15,海賊版の国際性を要約,未照合,関連体験は未確認。,coverage-sep-ip.md,40,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:16,SEP,SEP-IP,学習成果,KA Core,16,DRM を複数の立場から批評,未照合,関連体験は未確認。,coverage-sep-ip.md,41,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:17,SEP,SEP-IP,学習成果,KA Core,17,回避禁止法を議論,未照合,法域を指定した教材は未確認。,coverage-sep-ip.md,42,原典照合結果は監査記録参照

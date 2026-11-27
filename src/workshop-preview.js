@@ -78,6 +78,7 @@ import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
+import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4992,6 +4993,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-open-repair-freedoms':{button:'guide-open-repair-trial',label:'利用・改変・再配布の自由を比べる',success:'読むことと協力して使うための条件を区別できました',run:guideOpenRepairTrials.freedoms.run,draw:drawNoticeLogicTable},
+ 'sep-guide-open-repair-definition':{button:'guide-open-repair-trial',label:'公開したコードの条件を定義から読む',success:'公開の有無と自由に利用できる範囲を確認できました',run:guideOpenRepairTrials.definition.run},
+ 'sep-guide-open-repair-library':{button:'guide-open-repair-trial',label:'ライブラリの条件と一緒に使う案内を区別する',success:'利用する人が部品を変更する条件を調べられました',run:guideOpenRepairTrials.library.run,draw:drawNoticeLogicTable},
+ 'sep-guide-open-repair-network':{button:'guide-open-repair-trial',label:'遠くから変更版を使う人への条件を確かめる',success:'ネットワーク越しに使う場合の条件に気づけました',run:guideOpenRepairTrials.network.run,draw:drawNoticeLogicTable},
+ 'sep-guide-open-repair-governance':{button:'guide-open-repair-trial',label:'直し方を共有し、変更を確かめる手順を選ぶ',success:'他の工房も参加しながら改善できるようになりました',run:guideOpenRepairTrials.governance.run,draw:drawNoticeLogicTable},
+ 'sep-guide-open-repair-repair':{button:'guide-open-repair-trial',label:'修理に必要な資料、部品と試し方を考える',success:'道具を長く使うために共有することを選べました',run:guideOpenRepairTrials.repair.run,draw:drawNoticeLogicTable},
+
  'sep-guide-license-choices-purpose':{button:'guide-license-choices-trial',label:'目的に合う許諾を読み分ける',success:'使う目的と許諾で示したい条件を比べられました',run:guideLicenseChoicesTrials.purpose.run,draw:drawNoticeLogicTable},
  'sep-guide-license-choices-apache':{button:'guide-license-choices-trial',label:'Apache の表示と特許条項の範囲を読む',success:'ライセンスと表示、許諾の範囲を確かめられました',run:guideLicenseChoicesTrials.apache.run,draw:drawNoticeLogicTable},
  'sep-guide-license-choices-files':{button:'guide-license-choices-trial',label:'MPL の条件で対象のファイルを確かめる',success:'配る部品と公開しておくソースの範囲を調べられました',run:guideLicenseChoicesTrials.files.run,draw:drawNoticeLogicTable},

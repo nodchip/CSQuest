@@ -1472,3 +1472,5 @@ SEP-IP:学習成果:KA Core:12,guide-invention-policy,検証済み,米国憲法�
 SEP-IP:トピック:CS Core:4,guide-license-choices,検証済み,MIT、Apache 2.0、MPL 2.0、GPL と版、CC BY・BY-NC の著作物の利用範囲、表示、特許と対応するソースを比べる。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
 SEP-IP:学習成果:CS Core:3,guide-license-choices,検証済み,幅広い再利用、特許の明示、配布の際にも改変やソースを利用できることなどの要望を照合し、目的を満たす許諾と配り方を選ぶ。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
 SEP-IP:学習成果:CS Core:5,guide-license-choices,検証済み,プログラムの条件と絵の条件、版、ファイルの範囲、特許条項、変更や作者の表示と対応する版のソースを比較する。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:11,guide-open-repair,検証済み,学び、変更、協力や再配布の目的、OSI の定義と著作権に基づく許諾、LGPL と AGPL の例、共同の判断を比べる。,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:14,guide-open-repair,検証済み,利用する人の自由を識別し、説明、部品や工具、検証と修理の機会を確かめる例に応用する。,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,実装時の教材照合
