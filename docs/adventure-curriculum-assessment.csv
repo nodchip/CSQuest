@@ -992,3 +992,6 @@ OS-Process:学習成果:KA Core:2,forge-task-contexts,検証済み,代替評価�
 OS-Process:学習成果:KA Core:3,forge-task-contexts,検証済み,代替評価。実行可能、実行中、装置待ち、完了を区別し、実行待ちの列と装置待ちの列を使う。任意のデータ構造の設計は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
 OS-Scheduling:学習成果:KA Core:3,forge-task-contexts,検証済み,代替評価。新しい仕事の受付、次の CPU の仕事、退避と復帰、装置要求を４種の判断に割り当てる。自由な説明は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
 OS-Scheduling:学習成果:KA Core:5,forge-task-contexts,検証済み,代替評価。記録の即時共有にはスレッド、終了の影響を分けて記録を渡すにはプロセスとメッセージを選ぶ。任意の用途での設計は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Process:トピック:KA Core:2,forge-memory-layout,検証済み,コード、値を持つ静的データ、ゼロで始まる静的データと、呼出しのスタック、動的なヒープを用途と寿命で使い分ける。,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:4,forge-memory-layout,検証済み,代替評価。空き一覧、頁、バディ方式について、連続性、内外の断片化、解放を比べて用途に合う割当てを選ぶ。自由な設計は評価外。,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,実装時の教材照合
+OS-Memory:トピック:KA Core:5,forge-memory-layout,検証済み,空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,実装時の教材照合

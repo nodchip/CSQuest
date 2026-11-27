@@ -409,3 +409,6 @@ OS-Process:outcome:ka-core:2,forge-task-contexts,docs/forge-task-contexts-audit.
 OS-Process:outcome:ka-core:3,forge-task-contexts,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,docs/forge-task-contexts-audit.md
 OS-Scheduling:outcome:ka-core:3,forge-task-contexts,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,docs/forge-task-contexts-audit.md
 OS-Scheduling:outcome:ka-core:5,forge-task-contexts,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,docs/forge-task-contexts-audit.md
+OS-Process:topic:ka-core:2,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md
+OS-Process:outcome:ka-core:4,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md
+OS-Memory:topic:ka-core:5,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md

@@ -1,3 +1,4 @@
+import {runForgeBuddyMerge,runForgeBuddySplit,runForgeFit,runForgeFrames,runForgeImage,runForgeLifetime} from './forge-memory-layout.js';
 import {runForgeContextRestore,runForgeProtectedPages,runForgeSchedulerRoles,runForgeTaskQueue,runForgeThreadPurpose} from './forge-task-contexts.js';
 import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwnerRead,runStealWork} from './forge-smp-scheduling.js';
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
@@ -4887,6 +4888,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-layout-image':{button:'forge-memory-layout-trial',label:'ファイルから道具を動かす',success:'命令と変更する記録を別々に置けました',run:choice=>runForgeImage(choice,0)},
+ 'os-layout-zero':{button:'forge-memory-layout-trial',label:'起動時に必要な値を用意する',success:'初めに０になる領域を用意できました',run:choice=>runForgeImage(choice,1)},
+ 'os-layout-lifetime':{button:'forge-memory-layout-trial',label:'関数から戻って箱を確かめる',success:'呼出しの後も使える箱を残せました',run:runForgeLifetime},
+ 'os-layout-fit':{button:'forge-memory-layout-trial',label:'４枠と６枠の空きを探す',success:'続いた６枠を後の仕事に残せました',run:runForgeFit},
+ 'os-layout-frames':{button:'forge-memory-layout-trial',label:'離れた枠を二つ使う',success:'連続する二つの仮想頁を割り当てられました',run:runForgeFrames},
+ 'os-layout-buddy':{button:'forge-memory-layout-trial',label:'箱を半分に分ける',success:'５枠が入る最小の箱を渡せました',run:runForgeBuddySplit},
+ 'os-layout-merge':{button:'forge-memory-layout-trial',label:'空いた箱を合わせる',success:'空いた片割れを合わせて８枠に戻せました',run:runForgeBuddyMerge},
  'os-task-wait':{button:'forge-task-contexts-trial',label:'材料待ちと実行待ちを分ける',success:'材料を待つ間に別の仕事を進められました',run:choice=>runForgeTaskQueue(choice,'blocked')},
  'os-task-slice':{button:'forge-task-contexts-trial',label:'時間切れのあとで並べ直す',success:'終わっていない仕事を待ち列に戻せました',run:choice=>runForgeTaskQueue(choice,'sliced')},
  'os-task-wake':{button:'forge-task-contexts-trial',label:'通知を受けて札を移す',success:'材料の届いた仕事が実行待ちに戻りました',run:choice=>runForgeTaskQueue(choice,'signaled')},

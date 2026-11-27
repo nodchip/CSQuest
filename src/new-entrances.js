@@ -1,3 +1,4 @@
+import {buddyMergeCards,buddySplitCards,fitCards,frameAllocationCards,imageSectionCards,lifetimeCards,zeroSectionCards} from './forge-memory-layout.js';
 import {contextRestoreCards,protectedPageCards,schedulerRoleCards,sliceTaskCards,threadPurposeCards,waitingTaskCards,wakeTaskCards} from './forge-task-contexts.js';
 import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,ownerReadCards,stealWorkCards} from './forge-smp-scheduling.js';
 import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
@@ -963,6 +964,19 @@ export const newEntrances={
    {...scenario('同じ仕事の二つの担当が、番地表を分けずに一つの記録をその場で更新したいそうです。仕事には命令の位置を別々に持たせます。どの構成にしますか？',threadPurposeCards,[0],'同じプロセスのスレッドはデータを共有しながら、それぞれの実行位置を持てます。'),operationTrial:'os-task-threads'},
    {...scenario('今度は窓口 B を、検査の担当 A が終了したあとも残したいそうです。A は終了する前に、検査結果１を B に届けます。結果を受け取れて、B の実行も続く構成は？',threadPurposeCards,[2],'別のプロセスなら A の終了後も B を動かせます。値はあらかじめメッセージで渡しておきます。'),operationTrial:'os-task-processes'},
    {...scenario('炉の受付、次に炉を使う仕事の選択、場所が足りないときの退避と復帰、装置への要求の選択があります。長期・短期・中期・入出力の担当にどう割り振りますか？',schedulerRoleCards,[0],'新しい仕事を受け付ける担当と、実行待ちから次の仕事を選ぶ担当を分けて考えます。退避と装置の順番も別の判断です。'),operationTrial:'os-task-roles'},
+  ]},
+ 'forge-memory-layout':{region:'forge',title:'仕事のために記憶の箱を割り振る',goal:'命令とデータを置き、空きの形と必要な期間に合う箱を選ぶ',person:'akari',
+  endingAlt:'アカリと旅人が、記憶を入れる仕切り付きの木箱を整える',
+  intro:'新しい道具は命令と記録を置く場所がいるの。長く使う記録も、一度きりの途中メモもある。使い終わった箱を空けながら、仕事の場所を作ろう。',
+  lesson:'実行中のプログラムには、コード、静的なデータ、呼出しのスタック、動的に確保するヒープなどがあります。連続した空きを探すと小さな隙間が残り、頁や決まった大きさで配ると箱の内側が余る場合があります。',
+  scenarios:[
+   {...scenario('道具が実行する命令と、最初の値が７で後で変える記録があります。命令は読み込んだ後に書き換えない決まりです。それぞれどこに置きますか？',imageSectionCards,[0],'命令と書き換える記録を別々にすれば、用途と書込みの許可を分けられます。'),operationTrial:'os-layout-image'},
+   {...scenario('道具の起動から終了まで使うカウンターがあり、最初の値は０です。初期値の列を実行ファイルに持たずに、この記録を用意するには？',zeroSectionCards,[1],'領域の大きさを覚えておけば、起動時にその範囲を０で埋められます。'),operationTrial:'os-layout-zero'},
+   {...scenario('関数が動いている間に作った箱の中身を、呼び出した側で関数が戻った後も使います。どの箱なら、使い終わるまで残せますか？',lifetimeCards,[2],'呼出し中の手元は関数と一緒に片付きます。ヒープに用意した箱は、使ってから解放します。'),operationTrial:'os-layout-lifetime'},
+   {...scenario('空き箱は先頭から３・６・４枠の順で、間には使用中の箱があります。連続４枠を取ったあとに、連続６枠も必要です。最初の４枠をどう選びますか？',fitCards,[0],'最初の仕事にちょうど合う４枠を使えば、後の仕事のために６枠を残せます。'),operationTrial:'os-layout-fit'},
+   {...scenario('一つが４単位の物理枠が並び、枠０と２は空き、１と３は使用中です。仕事には連続する６単位の仮想アドレスが必要です。頁で割り振る方法は？',frameAllocationCards,[1],'連続した二つの仮想頁を、離れた物理枠に対応させられます。'),operationTrial:'os-layout-frames'},
+   {...scenario('16枠の箱は半分ずつに分けられます。バディ方式で最初の仕事 A に５枠を渡したいとき、どのように確保しますか？',buddySplitCards,[1],'16枠を半分にした８枠には入ります。さらに半分にした４枠には入りません。'),operationTrial:'os-layout-buddy'},
+   {...scenario('前半８枠を A が使い、後半は２枠の B、空いた２枠、４枠の C に分かれています。B を解放し、そのあと C を解放すると、バディ方式ではどこまで元の箱に戻せますか？',buddyMergeCards,[2],'B が空くと隣の２枠と一緒になり、C も空くと、同じ分割でできた二つの４枠をまとめられます。'),operationTrial:'os-layout-merge'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',

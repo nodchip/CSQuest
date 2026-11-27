@@ -2482,7 +2482,7 @@ OS-Memory:トピック:KA Core:1,OS,OS-Memory,トピック,KA Core,1,物理メ�
 OS-Memory:トピック:KA Core:2,OS,OS-Memory,トピック,KA Core,2,キャッシュを含むメモリ階層が OS の仕組みと方針に与える影響,部分,依頼25でキャッシュの固定例。CPU ごとのキャッシュや OS 方針への影響は未対応,coverage-os-memory.md,10,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:3,OS,OS-Memory,トピック,KA Core,3,論理・物理アドレスとアドレス空間の仮想化,部分,依頼40で４頁と３枠、依頼385で２プロセスの同じ仮想頁が別または同じ物理枠に対応する固定例。一般の仕組みは未対応,coverage-os-memory.md,11,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:4,OS,OS-Memory,トピック,KA Core,4,ページング、置換、スラッシング、ページと枠の割当,部分,依頼34・137の固定例と、依頼487で５種類・最大12参照の列を組み立て、３・４枠の FIFO・LRU・理想方式を比較。実際のスラッシングや一般の割当は未対応,coverage-os-memory.md,12,原典照合結果は監査記録参照
-OS-Memory:トピック:KA Core:5,OS,OS-Memory,トピック,KA Core,5,メモリの確保・解放・格納手法の性能と柔軟性,部分,依頼387で先頭適合・最小適合、外部断片化と隣接空きの結合の固定例。実時間や一般の割当は未対応,coverage-os-memory.md,13,原典照合結果は監査記録参照
+OS-Memory:トピック:KA Core:5,OS,OS-Memory,トピック,KA Core,5,メモリの確保・解放・格納手法の性能と柔軟性,検証済み,`forge-memory-layout` で空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,coverage-os-memory.md,13,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:6,OS,OS-Memory,トピック,KA Core,6,メモリキャッシュ、一貫性、脆弱性対策としてのフラッシュ,部分,依頼485で TLB の切替時消去と空間識別を操作。一般のキャッシュや脆弱性対策は未対応,coverage-os-memory.md,14,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:7,OS,OS-Memory,トピック,KA Core,7,サンドボックス、保護、分離と攻撃経路,部分,依頼40で読み取り専用頁、385で別枠と共有枠、491で Dirty COW の概要と参照先の変化を扱う架空模型。一般の保護や実際の攻撃手順は未対応,coverage-os-memory.md,15,原典照合結果は監査記録参照
 OS-Memory:トピック:Non-core:8,OS,OS-Memory,トピック,Non-core,8,仮想メモリのハードウェアを利用した OS の効率化,部分,依頼486で頁保護と書込み時の複製を操作する固定例。一般の仮想化や実装は未対応,coverage-os-memory.md,16,原典照合結果は監査記録参照
@@ -2514,14 +2514,14 @@ OS-Principles:学習成果:CS Core:6,OS,OS-Principles,学習成果,CS Core,6,モ
 OS-Principles:学習成果:CS Core:7,OS,OS-Principles,学習成果,CS Core,7,多重プログラミングでの割込みの利点と欠点,部分,105 の装置待ち、672 の別作業への移行。実費用と欠点の定量評価は未評価。,coverage-os-principles.md,33,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,部分,671 の受付権限・照合。一般の攻撃分析と実 OS は未評価。,coverage-os-principles.md,34,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,検証済み,`forge-task-contexts` で実行位置を分けるスレッドとプロセス、記録の共有、番地の保護と状態を、３件の交代と頁の対応で確かめる。,coverage-os-process.md,9,原典照合結果は監査記録参照
-OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,部分,依頼388で呼出しの局所領域と明示的に確保する領域の寿命を比較。コード・静的領域など全構成や言語別の実配置は未評価。,coverage-os-process.md,10,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,検証済み,`forge-memory-layout` でコード、値を持つ静的データ、ゼロで始まる静的データと、呼出しのスタック、動的なヒープを用途と寿命で使い分ける。,coverage-os-process.md,10,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:3,OS,OS-Process,トピック,KA Core,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,部分,依頼386で子の実行内容の置換え、392で共有部品とシンボル解決を操作。実ファイル、検索順や遅延結合は未評価。,coverage-os-process.md,11,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:4,OS,OS-Process,トピック,KA Core,4,ディスパッチとコンテキスト切替え,検証済み,`forge-task-contexts` で割込み後に命令位置とレジスタを保存し、別の仕事を選んで、以前の位置から処理を再開する。,coverage-os-process.md,12,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:5,OS,OS-Process,トピック,KA Core,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,部分,依頼385で共有枠、389でパイプ、386で終了通知、153で子の起動時に渡す環境情報を比較。一般の IPC・実 API は未評価。,coverage-os-process.md,13,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:1,OS,OS-Process,学習成果,KA Core,1,並行性を用いるプロセス・スレッドと制御の仮想化,ゲーム内の代替評価を検証済み,`forge-task-contexts` で一つの炉を交代で使い、作業が各自の命令位置から進む様子とスレッドの共有を確かめる。自由な説明は評価外。,coverage-os-process.md,19,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:2,OS,OS-Process,学習成果,KA Core,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,ゲーム内の代替評価を検証済み,`forge-task-contexts` でタイマーと装置の通知を受けて待ち列を変え、選んだ仕事の状態を保存・復元する。任意の処理機構の設計は評価外。,coverage-os-process.md,20,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:3,OS,OS-Process,学習成果,KA Core,3,タスクの状態と多数のタスクを管理するデータ構造,ゲーム内の代替評価を検証済み,`forge-task-contexts` で実行可能、実行中、装置待ち、完了を区別し、実行待ちの列と装置待ちの列を使う。任意のデータ構造の設計は評価外。,coverage-os-process.md,21,原典照合結果は監査記録参照
-OS-Process:学習成果:KA Core:4,OS,OS-Process,学習成果,KA Core,4,タスクのメモリ割当てと長所・短所,部分,依頼387で先頭適合・最小適合と外部断片化を比較。仮想メモリを含む方式全般と実測は未評価。,coverage-os-process.md,22,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:4,OS,OS-Process,学習成果,KA Core,4,タスクのメモリ割当てと長所・短所,ゲーム内の代替評価を検証済み,`forge-memory-layout` で空き一覧、頁、バディ方式について、連続性、内外の断片化、解放を比べて用途に合う割当てを選ぶ。自由な設計は評価外。,coverage-os-process.md,22,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:5,OS,OS-Process,学習成果,KA Core,5,目的に応じた IPC を選びプログラムに適用,部分,依頼389でパイプの操作と３用途の手段・注意点を選択。実プログラムや一般の設計・API は対象外。,coverage-os-process.md,23,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:1,OS,OS-Protection,トピック,CS Core,1,OS セキュリティ機構の概要,部分,54で保護された装置、180で媒体・起動・受付を比較。機構全体は未評価。,coverage-os-protection.md,9,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:2,OS,OS-Protection,トピック,CS Core,2,攻撃と敵対的な振る舞い、スケジューリング等,部分,177で継続到着による飢餓、180で固定された３経路を比較。スケジューリングへの意図的妨害や一般の攻撃は未評価。,coverage-os-protection.md,10,原典照合結果は監査記録参照
