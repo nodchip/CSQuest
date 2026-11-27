@@ -72,6 +72,7 @@ import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
+import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3076,6 +3077,18 @@ export const newEntrances={
    {...scenario('研究で利用や政治意見に関わる指標を調べても、この町の道の知らせが届くかは直接測っていません。町で有効かをどう調べますか？',guideNoticeExposureTrials.evaluate.choices,[guideNoticeExposureTrials.evaluate.answer],'同じ目的を測る指標か、町での使い方を反映するかを考えます。'),operationTrial:'sep-guide-notice-exposure-evaluate'},
    {...scenario('古い道の案内で危ない所へ向かった人、侮辱が目に入って集まりづらい人、支払いの案内を間違えた人がいました。どのように影響と対応を調べますか？',guideNoticeExposureTrials.wellbeing.choices,[guideNoticeExposureTrials.wellbeing.answer],'安全、気持ち、費用に関わる困りごとをそれぞれ確かめます。'),operationTrial:'sep-guide-notice-exposure-wellbeing'},
    {...scenario('町では掲示を続けます。参加しやすくして、大切な知らせを取りこぼさないためにどんな方法を試しますか？',guideNoticeExposureTrials.decision.choices,[guideNoticeExposureTrials.decision.answer],'誰がどんな情報を見つけるか選べるようにし、結果を見直します。'),operationTrial:'sep-guide-notice-exposure-decision'},
+  ]},
+ 'guide-accessible-services':{region:'guide',title:'町の受付をいくつかの方法で使えるようにする',goal:'違う道具や言葉で受付を使い、どこで困るかを調べる',person:'marta',
+  endingAlt:'町の受付で利用する人が低い台の操作部と大きな文字を試し、案内係が窓口を開けて相談を受ける',
+  intro:'町の受付を、自分で操作できるようにしたつもりでした。文字を大きくした人、読み上げを使う人、町の言葉をよく知らない人は途中で困ったそうです。使う人と作る人が集まり、何を確かめるか決めます。',
+  lesson:'設計で想定した画面や入力、言葉は、誰が手続きできるかに関わります。WCAG の基準を使って試し、適用される規則を別に確認します。いろいろな経験を持つ人が作る仕事や評価に参加できるようにし、本人の道具で使えたか調べ直します。',
+  scenarios:[
+   {...scenario('文字を大きくしたとき、指で押さずに試したとき、読み上げや慣れない言葉で試したとき、どこで手続きが止まったかを聞きました。何を前提にしていたと分かりますか？',guideAccessibleServicesTrials.assumptions.choices,[guideAccessibleServicesTrials.assumptions.answer],'実際にできなかった操作から、作る時に想定した条件を調べます。'),operationTrial:'sep-guide-accessible-services-assumptions'},
+   {...scenario('白い背景に普通の大きさの文字を使います。文字が読みやすいかを調べるため、WCAG 2.1 のコントラストの条件と二つの色の候補を見ます。どう選びますか？',guideAccessibleServicesTrials.contrast.choices,[guideAccessibleServicesTrials.contrast.answer],'しきい値より小さいかを、丸める前の値で確かめます。'),operationTrial:'sep-guide-accessible-services-contrast'},
+   {...scenario('文字の色を変えてから、受付の最後まで進めるか試します。押す道具、読み上げ、大きい文字での試し方を選びましょう。',guideAccessibleServicesTrials.interactions.choices,[guideAccessibleServicesTrials.interactions.answer],'色以外に、必要な操作と結果の知らせを受け取れるかも試します。'),operationTrial:'sep-guide-accessible-services-interactions'},
+   {...scenario('現実の公共機関には、ウェブやアプリを使えるようにする規則があります。技術の基準と、その基準を求める規則はどう調べますか？',guideAccessibleServicesTrials.laws.choices,[guideAccessibleServicesTrials.laws.answer],'何に対する技術基準か、どの制度のどの組織に適用されるかを区別します。'),operationTrial:'sep-guide-accessible-services-laws'},
+   {...scenario('これまでは、受付を作る係も町の窓口と同じ道具や言葉を使っていました。新しい試行には、どんな経験や意見を含めて仕事を進めますか？',guideAccessibleServicesTrials.team.choices,[guideAccessibleServicesTrials.team.answer],'開発の場で話せる条件や、誰の使い方が製品に反映されるかを考えます。'),operationTrial:'sep-guide-accessible-services-team'},
+   {...scenario('受付を修正して終わりにせず、町で手続きが使えるかを続けて調べます。どんな方法で確認し、困ったときに何を残しますか？',guideAccessibleServicesTrials.access.choices,[guideAccessibleServicesTrials.access.answer],'いろいろな道具で目的を果たせるか、相談や別の手段も確かめます。'),operationTrial:'sep-guide-accessible-services-access'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

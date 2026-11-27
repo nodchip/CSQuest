@@ -860,3 +860,7 @@ SEP-Context:topic:cs-core:2,guide-notice-exposure,docs/guide-notice-exposure-aud
 SEP-Context:outcome:cs-core:1,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
 SEP-Context:outcome:cs-core:4,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
 SEP-Context:outcome:cs-core:5,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
+SEP-Context:topic:cs-core:4,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
+SEP-Context:topic:ka-core:7,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
+SEP-Context:outcome:cs-core:2,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
+SEP-Context:outcome:ka-core:8,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md

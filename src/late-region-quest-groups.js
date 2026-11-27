@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-accessible-services':['guide-notice-exposure'],
  'guide-context-directions':['guide-river-observations'],
  'guide-system-footprint':['guide-lantern-lifecycle'],
  'guide-ewaste-policy':['guide-technology-values'],

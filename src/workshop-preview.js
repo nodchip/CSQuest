@@ -72,6 +72,7 @@ import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
+import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4979,6 +4980,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-accessible-services-assumptions':{button:'guide-accessible-services-trial',label:'受付を作った時の前提を調べる',success:'使う人の操作と、作る人が考えた条件の違いを見つけられました',run:guideAccessibleServicesTrials.assumptions.run,draw:drawNoticeLogicTable},
+ 'sep-guide-accessible-services-contrast':{button:'guide-accessible-services-trial',label:'普通の文字と背景の比を比べる',success:'文字と背景の比を確認できました',run:guideAccessibleServicesTrials.contrast.run,draw:drawNoticeLogicTable},
+ 'sep-guide-accessible-services-interactions':{button:'guide-accessible-services-trial',label:'同じ手続きを別の方法で試す',success:'操作方法や知らせ方が違っても使えるか確認できました',run:guideAccessibleServicesTrials.interactions.run,draw:drawNoticeLogicTable},
+ 'sep-guide-accessible-services-laws':{button:'guide-accessible-services-trial',label:'使う技術基準と適用される制度を区別する',success:'地域やサービスに合う制度と条件を調べる方法を選べました',run:guideAccessibleServicesTrials.laws.run},
+ 'sep-guide-accessible-services-team':{button:'guide-accessible-services-trial',label:'作る仕事と評価に参加できる条件を考える',success:'経験の異なる人の判断が設計に届く方法を選べました',run:guideAccessibleServicesTrials.team.run,draw:drawNoticeLogicTable},
+ 'sep-guide-accessible-services-access':{button:'guide-accessible-services-trial',label:'実際の受付と相談する方法を確かめる',success:'使い続けられる窓口と再確認を選べました',run:guideAccessibleServicesTrials.access.run,draw:drawNoticeLogicTable},
+
  'sep-guide-notice-exposure-exchange':{button:'guide-notice-exposure-trial',label:'個別の伝言と集まりの知らせを比べる',success:'一人の連絡と集まりの相談を分けて使えました',run:guideNoticeExposureTrials.exchange.run,draw:drawNoticeLogicTable},
  'sep-guide-notice-exposure-culture':{button:'guide-notice-exposure-trial',label:'表示順と、人や地区で違う条件を確かめる',success:'地域の習慣や言葉で届き方が変わることを考えられました',run:guideNoticeExposureTrials.culture.run},
  'sep-guide-notice-exposure-summary':{button:'guide-notice-exposure-trial',label:'元の意見と要約を照合できるようにする',success:'要点を追いながら、元の情報を確認できるようにしました',run:guideNoticeExposureTrials.summary.run,draw:drawNoticeLogicTable},

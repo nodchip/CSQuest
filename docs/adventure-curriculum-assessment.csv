@@ -1433,3 +1433,7 @@ SEP-Context:トピック:CS Core:2,guide-notice-exposure,検証済み,古い道�
 SEP-Context:学習成果:CS Core:1,guide-notice-exposure,検証済み,携帯の個別伝言、同時の会合、後から読める集団掲示と自動要約の使い方と影響を対応づける。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
 SEP-Context:学習成果:CS Core:4,guide-notice-exposure,検証済み,表示順の実証研究の比較条件、0.11標準偏差の指標、検出されなかった場合の読み方を確認し、町の案内目的を測る別の指標を選ぶ。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
 SEP-Context:学習成果:CS Core:5,guide-notice-exposure,検証済み,参加する時刻、慣習や言葉の違いが、投稿の並び方、要約に含まれる内容、受け取る人の交流にどう関わるかを判定する。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
+SEP-Context:トピック:CS Core:4,guide-accessible-services,検証済み,手続きの障壁が支援や情報へのアクセスに与える影響、設計者や利用者の参加、代替手段と再評価を組み立てる。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
+SEP-Context:トピック:KA Core:7,guide-accessible-services,検証済み,WCAG 2.1 のコントラスト、キーボード、折り返し、読み上げの例と、米国 ADA Title II の技術基準の適用範囲を区別する。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
+SEP-Context:学習成果:CS Core:2,guide-accessible-services,検証済み,画面、入力、視覚に頼る状況通知、地域の言葉や知識を仮定して手続きが止まる場面を対応づける。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
+SEP-Context:学習成果:KA Core:8,guide-accessible-services,検証済み,異なる経験を持つ人が職場で発言しにくいことや、開発チームが利用条件を見落とすことを区別し、決定や評価への参加を選ぶ。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
