@@ -93,6 +93,7 @@ import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
+import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3442,6 +3443,17 @@ export const newEntrances={
    {...scenario('丘の人から、交通が気になるという声が届きました。学び舎は、差が生まれた理由をどう調べますか？',guideLearningRoutesTrials.cause.choices,[guideLearningRoutesTrials.cause.answer],'記録だけで理由を決めず、申し込まなかった人のことも考えます。'),operationTrial:'sep-guide-learning-routes-cause'},
    {...scenario('開発をする職人や、学び舎で教える人が変えられることは何ですか？',guideLearningRoutesTrials.professionals.choices,[guideLearningRoutesTrials.professionals.answer],'入口だけでなく、誰が学び、評価され、決めるかを考えます。'),operationTrial:'sep-guide-learning-routes-professionals'},
    {...scenario('申込みを支援する案を試します。差が残ったかどうか、どのように見直しますか？',guideLearningRoutesTrials.evaluate.choices,[guideLearningRoutesTrials.evaluate.answer],'同じ対象、期間、段階で比べ、数字と本人の声を合わせます。'),operationTrial:'sep-guide-learning-routes-evaluate'},
+  ]},
+ 'guide-structural-routes':{region:'guide',title:'参加を妨げる決まりと設備を見直す',goal:'学び舎と島の港で、誰が手段や条件を決め、どう変えられるか調べよう。',person:'marta',
+  endingAlt:'花の町と島を結ぶ渡し場で、関係者が使いやすい案内を立て、別の受付や交通の手段を用意している',
+  intro:'学び舎の記録をまとめたマルタのもとへ、島の港から相談が届きました。学び舎で条件に合う手立てを組み合わせ、島ではどんな決まりや設備が乗船を妨げ、誰と変えられるか調べましょう。',
+  lesson:'学び舎は案内や授業の時間を改め、島では回線や言葉が異なる人も使える渡しの受付を現地の人と試すことになりました。利用者も、残る障壁を調べて次の判断に参加します。',
+  scenarios:[
+   {...scenario('NACA のラングレー研究所では、人種で仕事場が分かれていました。計算をした人と、仕事場や職を決める制度について、資料をどう読みますか？',guideStructuralRoutesTrials.history.choices,[guideStructuralRoutesTrials.history.answer],'仕事への貢献と、その仕事にどんな条件で就けたかは別々に調べます。'),operationTrial:'sep-guide-structural-routes-history'},
+   {...scenario('花の町の学び舎で、今の方法では申し込みにくい人がいます。誰が参加の条件を変えられますか？',guideStructuralRoutesTrials.power.choices,[guideStructuralRoutesTrials.power.answer],'設計、予算や規則を決める人と、それを使う人を見ます。'),operationTrial:'sep-guide-structural-routes-power'},
+   {...scenario('六人が案内・別の時間・移動のうち必要な支援を伝えました。全部に使える予算は四です。手立てを二つ選び、使える人が最も多くなる組合せを試しましょう。',guideStructuralRoutesTrials.plan.choices,guideStructuralRoutesTrials.plan.answer,'各手立てに二かかります。一つだけ必要な人と、二つとも必要な人がいます。結果を試して比べます。'),operationTrial:'sep-guide-structural-routes-plan'},
+   {...scenario('知らない島の港で、予約には速い回線と一つの言葉が使われています。現地の人と、何を調べて変えますか？',guideStructuralRoutesTrials.unfamiliar.choices,[guideStructuralRoutesTrials.unfamiliar.answer],'その場所で使われる設備、言葉、窓口、決める人を調べます。'),operationTrial:'sep-guide-structural-routes-unfamiliar'},
+   {...scenario('学び舎と島で手立てを試した後、誰と何を見直しますか？',guideStructuralRoutesTrials.followup.choices,[guideStructuralRoutesTrials.followup.answer],'変更によって使えるようになった人と、まだ困る人を両方調べます。'),operationTrial:'sep-guide-structural-routes-followup'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

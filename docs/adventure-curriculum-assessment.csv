@@ -1511,3 +1511,6 @@ SEP-DEIA:学習成果:CS Core:2,guide-shared-terminology,検証済み,通信手�
 SEP-DEIA:トピック:CS Core:6,guide-learning-routes,検証済み,専門家が設計、業務、評価や選考、指導と意思決定を通じて参加の条件を変える場合を選択,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:5,guide-learning-routes,検証済み,架空の機関で申込と参加の段階の比率を調べ、考えられる要因と調査を選択,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,実装時の教材照合
 SEP-DEIA:学習成果:KA Core:11,guide-learning-routes,検証済み,地域の対象者と学び舎の構成、段階別比率を比較し、交通その他の仮説を区別,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,実装時の教材照合
+SEP-DEIA:トピック:KA Core:8,guide-structural-routes,検証済み,ラングレーの資料、地域ごとの通信・言葉・設備・使う権限の差を比べる,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,実装時の教材照合
+SEP-DEIA:学習成果:KA Core:9,guide-structural-routes,検証済み,仕事に就ける条件や設備へのアクセス、設計・予算・運用を決定する人、影響を受ける人を区別,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,実装時の教材照合
+SEP-DEIA:学習成果:KA Core:10,guide-structural-routes,検証済み,予算内で学び舎の施策を組み合わせ、未知の港では回線・言葉・窓口・運用の改善策を選択,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,実装時の教材照合

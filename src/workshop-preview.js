@@ -93,6 +93,7 @@ import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
+import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5007,6 +5008,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-structural-routes-history':{button:'guide-structural-routes-trial',label:'歴史の記録と制度を調べる',success:'技能と仕事の条件への影響を分けて読み取れました。',run:guideStructuralRoutesTrials.history.run},
+ 'sep-guide-structural-routes-power':{button:'guide-structural-routes-trial',label:'参加条件を誰が決めるか調べる',success:'使う人も意見を伝え、参加の条件を決める話し合いに関われる案を考えられました。',run:guideStructuralRoutesTrials.power.run,draw:drawNoticeLogicTable},
+ 'sep-guide-structural-routes-plan':{button:'guide-structural-routes-trial',label:'組合せで利用できる人を調べる',success:'予算内で四人が利用できる組合せと、残る条件を確認しました。',run:guideStructuralRoutesTrials.plan.run,draw:drawNoticeLogicTable},
+ 'sep-guide-structural-routes-unfamiliar':{button:'guide-structural-routes-trial',label:'島で使える条件を調べる',success:'島で予約できない条件を比べ、現地の人と試す方法を考えられました。',run:guideStructuralRoutesTrials.unfamiliar.run,draw:drawNoticeLogicTable},
+ 'sep-guide-structural-routes-followup':{button:'guide-structural-routes-trial',label:'残る障壁と次の判断を決める',success:'どの条件を変えたかを記録し、次の運用や費用を決めることにつなげられました。',run:guideStructuralRoutesTrials.followup.run,draw:drawNoticeLogicTable},
+
  'sep-guide-learning-routes-population':{button:'guide-learning-routes-trial',label:'地域と学び舎の構成を比べる',success:'比べる対象と、割合に使う人数の違いが分かりました。',run:guideLearningRoutesTrials.population.run,draw:drawNoticeLogicTable},
  'sep-guide-learning-routes-steps':{button:'guide-learning-routes-trial',label:'申込みと参加に分けて比べる',success:'今の記録では、申込みまでの段階に差があると分かりました。',run:guideLearningRoutesTrials.steps.run,draw:drawNoticeLogicTable},
  'sep-guide-learning-routes-cause':{button:'guide-learning-routes-trial',label:'数字と地域の声を照合する',success:'考えられる理由を比べ、本人が無理なく伝えられる方法を考えられました。',run:guideLearningRoutesTrials.cause.run,draw:drawNoticeLogicTable},

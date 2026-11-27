@@ -938,3 +938,6 @@ SEP-DEIA:outcome:cs-core:2,guide-shared-terminology,docs/guide-shared-terminolog
 SEP-DEIA:topic:cs-core:6,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md
 SEP-DEIA:outcome:cs-core:5,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md
 SEP-DEIA:outcome:ka-core:11,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md
+SEP-DEIA:topic:ka-core:8,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md
+SEP-DEIA:outcome:ka-core:9,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md
+SEP-DEIA:outcome:ka-core:10,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md

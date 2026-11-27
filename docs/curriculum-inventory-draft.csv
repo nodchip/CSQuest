@@ -3296,7 +3296,7 @@ SEP-DEIA:トピック:CS Core:4,SEP,SEP-DEIA,トピック,CS Core,4,包摂的な
 SEP-DEIA:トピック:CS Core:5,SEP,SEP-DEIA,トピック,CS Core,5,アクセシビリティを考慮した技術の設計・開発,検証済み,計画、設計、開発・変更、運用の各段階で障壁を調べ、試作品の変更を検査,coverage-sep-deia.md,13,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が DEIA に与える影響,検証済み,専門家が設計、業務、評価や選考、指導と意思決定を通じて参加の条件を変える場合を選択,coverage-sep-deia.md,14,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:7,SEP,SEP-DEIA,トピック,KA Core,7,多様な専門家と実践,部分,依頼498で３人の業績と資料上の状況を照合。専門家や実践の網羅は未対応,coverage-sep-deia.md,15,原典照合結果は監査記録参照
-SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,部分,依頼498で人種分離と同性間の行為を処罰した制度の史料を紹介。制度全体や現在への影響は未対応,coverage-sep-deia.md,16,原典照合結果は監査記録参照
+SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,検証済み,ラングレーの資料、地域ごとの通信・言葉・設備・使う権限の差を比べる,coverage-sep-deia.md,16,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,未照合,対応例を要照合。,coverage-sep-deia.md,17,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平等・多様性・包摂・アクセシビリティの定義と区別,ゲーム内の代替評価を検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,coverage-sep-deia.md,23,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:2,SEP,SEP-DEIA,学習成果,CS Core,2,職場・チームの包摂的な言葉や行動を特定,ゲーム内の代替評価を検証済み,通信手引きと会話の表現、本人との確認、守秘を考えた相談先を選択,coverage-sep-deia.md,24,原典照合結果は監査記録参照
@@ -3306,8 +3306,8 @@ SEP-DEIA:学習成果:CS Core:5,SEP,SEP-DEIA,学習成果,CS Core,5,所属機関
 SEP-DEIA:学習成果:CS Core:6,SEP,SEP-DEIA,学習成果,CS Core,6,設計に埋め込まれた開発者の前提と価値,ゲーム内の代替評価を検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,coverage-sep-deia.md,28,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:7,SEP,SEP-DEIA,学習成果,CS Core,7,多様なチームの利点と不足のコスト,ゲーム内の代替評価を検証済み,三つの相談方法で届く指摘の数と補修の時間を調べ、限界を含む比較を選択,coverage-sep-deia.md,29,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:8,SEP,SEP-DEIA,学習成果,KA Core,8,多様な専門家の業績の分析,部分,依頼498で３人の業績を資料と照合。自由な分析や幅広い業績は未対応,coverage-sep-deia.md,30,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:KA Core:9,SEP,SEP-DEIA,学習成果,KA Core,9,計算分野の権力・特権の影響を評価,部分,依頼498で制度が働く場や資格に影響した史料を紹介。一般的な評価は未対応,coverage-sep-deia.md,31,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:KA Core:10,SEP,SEP-DEIA,学習成果,KA Core,10,身近・未知の文脈における構造的な改善例を考案,部分,1318で架空の希望者の条件と予算に基づき案内・時間・移動の組合せを比較。自由な改善案や実際の協働・効果は未評価。,coverage-sep-deia.md,32,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:KA Core:9,SEP,SEP-DEIA,学習成果,KA Core,9,計算分野の権力・特権の影響を評価,ゲーム内の代替評価を検証済み,仕事に就ける条件や設備へのアクセス、設計・予算・運用を決定する人、影響を受ける人を区別,coverage-sep-deia.md,31,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:KA Core:10,SEP,SEP-DEIA,学習成果,KA Core,10,身近・未知の文脈における構造的な改善例を考案,ゲーム内の代替評価を検証済み,予算内で学び舎の施策を組み合わせ、未知の港では回線・言葉・窓口・運用の改善策を選択,coverage-sep-deia.md,32,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:11,SEP,SEP-DEIA,学習成果,KA Core,11,所属機関と地域社会の構成・格差要因を比較,ゲーム内の代替評価を検証済み,地域の対象者と学び舎の構成、段階別比率を比較し、交通その他の仮説を区別,coverage-sep-deia.md,33,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:1,SEP,SEP-Economies,トピック,KA Core,1,経済モデル、独占、ネットワーク効果、知識・注意の経済,検証済み,連絡網の組数、接続、移行費用、自由市場と規制、知識や広告への誘因を比較,coverage-sep-economies.md,9,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:2,SEP,SEP-Economies,トピック,KA Core,2,価格と提供方式：サブスクリプション、フリーミアム、ライセンス等,検証済み,提供と費用、利用許諾、有料機能、計画的陳腐化の説明を比較,coverage-sep-economies.md,10,原典照合結果は監査記録参照
