@@ -1220,3 +1220,8 @@ MSF-Probability:学習成果:CS Core:2a,observatory-cloud-model,検証済み,四
 MSF-Probability:トピック:CS Core / KA Core:2,observatory-lamp-counts,検証済み,離散一様、ベルヌーイ、二項、幾何を、確率を付ける値と試行の手順から区別し、二つの確率変数の同時確率も扱う。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:2b,observatory-lamp-counts,検証済み,すべての値の組で同時確率と周辺確率の積を比べ、共分散が零でも積が一致しない反例と区別する。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:2c,observatory-lamp-counts,検証済み,番号を選ぶ、一回の成否を測る、決まった回数の成否を数える、初めて成功するまで待つという四つの設定を、各分布と対応づける。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
+MSF-Probability:トピック:CS Core / KA Core:3,observatory-clock-waits,検証済み,一様・指数・正規を密度の形と値の範囲で比べ、累積分布の差で区間の確率を求める。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:3a,observatory-clock-waits,検証済み,等しい幅の区間、発生率一定の待ち時間、左右対称の誤差を、それぞれ一様・指数・正規の模型と対応づける。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:3b,observatory-clock-waits,検証済み,一様と指数の二つの区間で累積確率を引き、連続分布で一点の確率が零になる場合と比較する。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:4a,observatory-clock-waits,検証済み,確率で重みづけした平均と、平均との差の二乗の平均を選び、和と積分での計算方法を比較する。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:4b,observatory-clock-waits,検証済み,ベルヌーイ変数の二乗の平均と、一様な待ち時間の二乗を密度で積分した平均から、両方の分散を求める。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合

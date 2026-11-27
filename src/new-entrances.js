@@ -20,6 +20,7 @@ import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials} from './observatory-cloud-model.js';
 import {countTrials} from './observatory-lamp-counts.js';
+import {clockTrials} from './observatory-clock-waits.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2383,6 +2384,19 @@ export const newEntrances={
    {...scenario('点灯する確率は一回ごとに 1/2、各回は独立です。今度は、初めて点灯するまでにかかった回数を、成功した回を含めて数えます。分布と、２回目が初点灯となる確率は？',countTrials.geometric.choices,[countTrials.geometric.answer],'１回目の消灯と２回目の点灯がこの順序で起きます。'),operationTrial:'msf-count-geometric'},
    {...scenario('表と裏が同じ確率の札を、別々に独立して二枚投げます。一枚目が表なら X=1、二枚目が表なら Y=1、裏ならそれぞれ０です。二つの数は独立だと言えますか？',countTrials.independent.choices,[countTrials.independent.answer],'同時に起こる確率を、X と Y それぞれの確率を掛けたものと比べます。'),operationTrial:'msf-count-independent'},
    {...scenario('同じ二枚で別の数を作ります。X は両方表なら−１、違う面なら０、両方裏なら１。Y は同じ面なら１、違う面なら０です。共分散が０のとき、独立かどうかは何を見て判断しますか？',countTrials.dependent.choices,[countTrials.dependent.answer],'X=0 の場合の Y を調べ、同時確率とそれぞれの確率の積を比べます。'),operationTrial:'msf-count-dependent'},
+  ]},
+ 'observatory-clock-waits':{region:'observatory',title:'時計の待ち時間を調べる',goal:'時計の針が指す区間の確率と、待ち時間のばらつきを計算する',person:'sena',
+  endingAlt:'セナと仲間が山の観測所の窓辺で砂時計と振り子の時間を確認する',
+  intro:'観測所の時計で時間を細かく測れるようになったよ。灯りがともるまでにかかった時間と、時計の誤差を、いくつかの模型で比べてみよう。',
+  lesson:'累積分布関数 F(t) は、値が t 以下になる確率です。二つの時刻までの累積値の差で、その間の確率を求められます。分散は、平均との差を二乗して平均した値です。',
+  scenarios:[
+   {...scenario('三つの模型を考えます。決まった範囲で等しい幅の区間が同じ確率、誤差が中央に多く左右対称の釣り鐘形、一定の発生率で最初の灯りまでの待ち時間です。この順に当てはまる分布はどれですか？',clockTrials.models.choices,[clockTrials.models.answer],'三つの模型で、値の取りうる範囲と、確率密度の形を比べます。'),operationTrial:'msf-clock-models'},
+   {...scenario('灯りがともる時刻 T が２刻から６刻までの一様分布だとします。F(t) は t 刻までに点灯する確率です。３刻より後から５刻までの確率と、ちょうど４刻の確率はそれぞれいくつですか？',clockTrials.uniform.choices,[clockTrials.uniform.answer],'５刻までの確率から、３刻までの確率を引きます。ちょうど一つの時刻には幅がありません。'),operationTrial:'msf-clock-uniform'},
+   {...scenario('別の灯りの待ち時間は指数分布とします。この模型の累積分布は t が０以上で F(t)=1−(1/2)ᵗです。F(1)=1/2、F(2)=3/4 のとき、１刻より後から２刻までの確率はいくつですか？',clockTrials.exponential.choices,[clockTrials.exponential.answer],'２刻までの確率に含まれる、最初の１刻の分を引きます。'),operationTrial:'msf-clock-exponential'},
+   {...scenario('時計が正しい時刻より遅れたら負、進んだら正の誤差とします。誤差が平均０、標準偏差１の正規分布に従うとき、誤差が０以下になる確率と、ちょうど０になる確率はいくつですか？',clockTrials.normal.choices,[clockTrials.normal.answer],'誤差の正負が左右対称であることと、ちょうど一つの値の幅が０であることを使います。'),operationTrial:'msf-clock-normal'},
+   {...scenario('観測所の記録には、平均的に何が起きるかと、結果がどれだけばらつくかを書きます。期待値と分散をどう定義しますか？',clockTrials.moments.choices,[clockTrials.moments.answer],'確率で重みを付けて平均を取り、広がりでは平均との差を二乗してから平均を取ります。'),operationTrial:'msf-clock-moments'},
+   {...scenario('以前の灯りを一回試すと、1/4 の確率で点灯します。点灯を１、消灯を０とした場合の期待値と分散を求めましょう。',clockTrials.discreteMoments.choices,[clockTrials.discreteMoments.answer],'この場合、値を二乗しても０と１です。二乗の平均から平均の二乗を引きます。'),operationTrial:'msf-clock-discrete-moments'},
+   {...scenario('待ち時間が２刻から６刻まで一様に分布する時計に戻ります。密度はこの範囲で 1/4、範囲外は０です。待ち時間の期待値と分散はいくつですか？',clockTrials.continuousMoments.choices,[clockTrials.continuousMoments.answer],'範囲の中心は４です。時刻の二乗に密度を掛けて積分し、平均の二乗を引きます。'),operationTrial:'msf-clock-continuous-moments'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

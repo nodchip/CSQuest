@@ -64,6 +64,7 @@ const prerequisites={
  'garden-compress-patterns':['garden-projected-light'],
  'garden-nullspace-lights':['garden-subspace-paths'],
  'garden-mirror-directions':['garden-bend-path'],
+ 'observatory-clock-waits':['observatory-lamp-counts'],
  'guide-study-findings':['guide-sign-study'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],

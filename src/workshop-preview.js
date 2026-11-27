@@ -20,6 +20,7 @@ import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials,drawWeatherWeights} from './observatory-cloud-model.js';
 import {countTrials,drawCountDistribution} from './observatory-lamp-counts.js';
+import {clockTrials,drawLampCdf} from './observatory-clock-waits.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4971,6 +4972,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-clock-models':{button:'observatory-clock-waits-trial',label:'三つの模型の特徴を比べる',success:'連続する三つの分布を見分けられました',run:clockTrials.models.run},
+ 'msf-clock-uniform':{button:'observatory-clock-waits-trial',label:'累積確率で区間を切り出す',success:'一様分布の区間と一点の確率を比べられました',run:clockTrials.uniform.run,draw:drawLampCdf},
+ 'msf-clock-exponential':{button:'observatory-clock-waits-trial',label:'二つの時刻の累積値を比べる',success:'指数分布の区間の確率を求められました',run:clockTrials.exponential.run,draw:drawLampCdf},
+ 'msf-clock-normal':{button:'observatory-clock-waits-trial',label:'正負の誤差を比べる',success:'正規分布の対称性と一点の確率を確かめられました',run:clockTrials.normal.run,draw:drawLampCdf},
+ 'msf-clock-moments':{button:'observatory-clock-waits-trial',label:'平均とばらつきの計算を比べる',success:'期待値と分散の求め方を確かめられました',run:clockTrials.moments.run},
+ 'msf-clock-discrete-moments':{button:'observatory-clock-waits-trial',label:'確率を掛けて足す',success:'離散変数の平均と分散を求められました',run:clockTrials.discreteMoments.run},
+ 'msf-clock-continuous-moments':{button:'observatory-clock-waits-trial',label:'密度を使って区間で積分する',success:'待ち時間の平均と分散を求められました',run:clockTrials.continuousMoments.run},
  'msf-count-uniform':{button:'observatory-lamp-counts-trial',label:'番号ごとの確率を比べる',success:'四つの番号が等しい確率になることを確かめられました',run:countTrials.uniform.run,draw:drawCountDistribution},
  'msf-count-bernoulli':{button:'observatory-lamp-counts-trial',label:'一回の点灯を調べる',success:'一回の成功と失敗の分布を見分けられました',run:countTrials.bernoulli.run,draw:drawCountDistribution},
  'msf-count-binomial':{button:'observatory-lamp-counts-trial',label:'点灯する二つの位置を数える',success:'二項分布で点灯の回数を数えられました',run:countTrials.binomial.run,draw:drawCountDistribution},

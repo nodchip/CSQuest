@@ -645,3 +645,8 @@ MSF-Probability:outcome:cs-core:2.a,observatory-cloud-model,docs/observatory-clo
 MSF-Probability:topic:cs-core:2,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md
 MSF-Probability:outcome:cs-core:2.b,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md
 MSF-Probability:outcome:cs-core:2.c,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md
+MSF-Probability:topic:cs-core:3,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
+MSF-Probability:outcome:cs-core:3.a,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
+MSF-Probability:outcome:cs-core:3.b,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
+MSF-Probability:outcome:cs-core:4.a,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
+MSF-Probability:outcome:cs-core:4.b,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
