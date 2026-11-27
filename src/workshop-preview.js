@@ -98,6 +98,7 @@ import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
+import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5155,6 +5156,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-two-inspections-setup':{button:'workshop-two-inspections-trial',label:'解析器と入力の段階を選ぶ',success:'目的に合う入力と解析を組にできました。',run:workshopTwoInspectionsTrials.setup.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-inspections-sample':{button:'workshop-two-inspections-trial',label:'実行試験で確認できた範囲を確かめる',success:'正常な二入力の結果と、未試験の経路を区別できました。',run:workshopTwoInspectionsTrials.sample.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-inspections-warnings':{button:'workshop-two-inspections-trial',label:'原因の経路を直し、解析と試験を繰り返す',success:'0を除く条件を入れ、正常な二つの結果を保てました。',run:workshopTwoInspectionsTrials.warnings.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-inspections-evidence':{button:'workshop-two-inspections-trial',label:'検証済みの性質と評価の限界を選ぶ',success:'この検査で何が分かるかを確認し、別の性質と分けられました。',run:workshopTwoInspectionsTrials.evidence.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-possible-branches-constraints':{button:'workshop-possible-branches-trial',label:'同時に満たせない経路を除く',success:'通れる道の条件だけを保てました。',run:workshopPossibleBranchesTrials.constraints.run,draw:drawNoticeLogicTable},
  'fpl-workshop-possible-branches-verified':{button:'workshop-possible-branches-trial',label:'有限の全入力で条件を検査する',success:'許可を確認する版で、0のまま計算しないことを確かめました。',run:workshopPossibleBranchesTrials.verified.run,draw:drawNoticeLogicTable},
  'fpl-workshop-possible-branches-broken':{button:'workshop-possible-branches-trial',label:'条件の変化から違反の入力を見つける',success:'要請があり、許可がない入力で条件を破りました。',run:workshopPossibleBranchesTrials.broken.run,draw:drawNoticeLogicTable},

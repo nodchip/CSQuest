@@ -98,6 +98,7 @@ import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
+import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5084,6 +5085,16 @@ export const newEntrances={
    {...scenario('計算へ進むには許可と要請が両方必要です。四組の入力のうち、nが0で計算する例はありますか？',workshopPossibleBranchesTrials.verified.choices,[workshopPossibleBranchesTrials.verified.answer],'計算する条件と、値が決まる条件を同じ経路で調べます。'),operationTrial:'fpl-workshop-possible-branches-verified'},
    {...scenario('最後に要請だけを確かめ、許可は見ません。どの入力でnが0のまま計算に進みますか？',workshopPossibleBranchesTrials.broken.choices,[workshopPossibleBranchesTrials.broken.answer],'値を設定しない場合でも要請が届くか考えます。'),operationTrial:'fpl-workshop-possible-branches-broken'},
    {...scenario('規則を破る例を他の係にも伝えます。最初の入力と、その後どの道を通ったことを記録しますか？',workshopPossibleBranchesTrials.counter.choices,[workshopPossibleBranchesTrials.counter.answer],'nが0のまま残る理由と、計算に進んだ理由を示します。'),operationTrial:'fpl-workshop-possible-branches-counter'},
+  ]},
+ 'workshop-two-inspections':{region:'workshop',title:'試した結果と、実行せずに見つけた問題を比べる',goal:'道具を調べる方法を使い分け、分かった範囲を記録しよう。',person:'lira',
+  endingAlt:'旅人とリラが拡大鏡で記録を確かめ、隣の机では同じ道具を実際に試す。',
+  intro:'数で割る道具を二つの入力で試しました。検査の道具は、まだ試していない0の入力を知らせました。原因の道を確かめて直し、正常だった時の結果が変わっていないかを調べてください。',
+  lesson:'静的解析はプログラムの実行前に、条件や値の関係を調べます。使う解析によって渡すもの、出る警告、確かめられる性質が違います。実際に動かす試験は、選んだ入力の結果を検査できます。両方を使うときは、確かめた性質と残っている範囲を記録します。',
+  scenarios:[
+   {...scenario('0で割る可能性、参照が重なる可能性、値の定義の構造を調べます。何をどの解析に渡しますか？',workshopTwoInspectionsTrials.setup.choices,[workshopTwoInspectionsTrials.setup.answer],'ソースから条件を読む道具と、中間表現を読む道具を区別します。'),operationTrial:'fpl-workshop-two-inspections-setup'},
+   {...scenario('n=2とn=−1で正常に終わり、期待値が得られました。まだ試していないn=0について何が言えますか？',workshopTwoInspectionsTrials.sample.choices,[workshopTwoInspectionsTrials.sample.answer],'実際に処理を通った入力を確かめます。'),operationTrial:'fpl-workshop-two-inspections-sample'},
+   {...scenario('警告は、n=0で計算が実行されることを示しています。条件をどう直し、何を確認し直しますか？',workshopTwoInspectionsTrials.warnings.choices,[workshopTwoInspectionsTrials.warnings.answer],'警告の原因の道を閉じ、正常だった入力も再び試します。'),operationTrial:'fpl-workshop-two-inspections-warnings'},
+   {...scenario('修正後はこの警告が出ず、二つの試験も通りました。どこまでを確認済みと記録しますか？',workshopTwoInspectionsTrials.evidence.choices,[workshopTwoInspectionsTrials.evidence.answer],'調べた性質と、試した入力を分けます。'),operationTrial:'fpl-workshop-two-inspections-evidence'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
