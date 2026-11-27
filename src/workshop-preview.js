@@ -98,6 +98,7 @@ import {guideComputingContributorsTrials} from './guide-computing-contributors.j
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
+import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5012,6 +5013,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-incident-evidence-theft':{button:'guide-incident-evidence-trial',label:'持ち出された記録の影響を調べる',success:'誰にどんな被害が届いたかと、まだ分からないことを区別できました。',run:guideIncidentEvidenceTrials.theft.run,draw:drawNoticeLogicTable},
+ 'sep-guide-incident-evidence-money':{button:'guide-incident-evidence-trial',label:'止まった窓口の報告を確かめる',success:'要求する文と、窓口や住民への実際の影響を別々に記録しました。',run:guideIncidentEvidenceTrials.money.run,draw:drawNoticeLogicTable},
+ 'sep-guide-incident-evidence-protest':{button:'guide-incident-evidence-trial',label:'声明と起きたことを比べる',success:'主張、行為、影響を分けて調べることができました。',run:guideIncidentEvidenceTrials.protest.run,draw:drawNoticeLogicTable},
+ 'sep-guide-incident-evidence-intimidation':{button:'guide-incident-evidence-trial',label:'脅しと影響の記録を調べる',success:'危険を調べながら、原因と法の判断には別の証拠が要ると分かりました。',run:guideIncidentEvidenceTrials.intimidation.run,draw:drawNoticeLogicTable},
+ 'sep-guide-incident-evidence-redress':{button:'guide-incident-evidence-trial',label:'相談と法的な対応を比べる',success:'身の回りの回復を進め、担当の組織と法律の条件を調べる手順を見つけました。',run:guideIncidentEvidenceTrials.redress.run,draw:drawNoticeLogicTable},
+ 'sep-guide-incident-evidence-report':{button:'guide-incident-evidence-trial',label:'確かめた内容と相談先を伝える',success:'被害の記録と、確認できた公の案内を必要なところへ届けられました。',run:guideIncidentEvidenceTrials.report.run,draw:drawNoticeLogicTable},
+
  'sep-guide-service-continuity-families':{button:'guide-service-continuity-trial',label:'見つかった動きと分類を比べる',success:'動きと被害を分け、異なる特徴が重なる場合もあると分かりました。',run:guideServiceContinuityTrials.families.run,draw:drawNoticeLogicTable},
  'sep-guide-service-continuity-evidence':{button:'guide-service-continuity-trial',label:'取り消しの記録と推計を比べる',success:'報告で確認したことと、推計や不明だったことを区別できました。',run:guideServiceContinuityTrials.evidence.run,draw:drawNoticeLogicTable},
  'sep-guide-service-continuity-dependency':{button:'guide-service-continuity-trial',label:'共有する設備と仕事の関係を調べる',success:'台帳が止まったときに、別の地域や窓口で必要な仕事を見つけました。',run:guideServiceContinuityTrials.dependency.run,draw:drawNoticeLogicTable},

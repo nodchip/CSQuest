@@ -98,6 +98,7 @@ import {guideComputingContributorsTrials} from './guide-computing-contributors.j
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
+import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3503,6 +3504,18 @@ export const newEntrances={
    {...scenario('道具や案内が止まると、別の場所や仕事にも影響します。何を調べて重要な仕事を守りますか？',guideServiceContinuityTrials.dependency.choices,[guideServiceContinuityTrials.dependency.answer],'使えない道具を数えることと、道具を共有していた人や別の窓口を調べることを分けます。'),operationTrial:'sep-guide-service-continuity-dependency'},
    {...scenario('診療所は急ぎの予約5件を案内します。紙の控えで4件を確認でき、別の窓口に1件の空きがあります。どう対応しますか？',guideServiceContinuityTrials.continuity.choices,[guideServiceContinuityTrials.continuity.answer],'急ぐ仕事を安全な手段で続け、後から案内し直す仕事も記録します。'),operationTrial:'sep-guide-service-continuity-continuity'},
    {...scenario('共有の台帳をもう一度使うために、係は何を確かめ、どんな順で戻しますか？',guideServiceContinuityTrials.recovery.choices,[guideServiceContinuityTrials.recovery.answer],'控えの記録を使えるかと、回復した道具をつないでよいかを分けます。'),operationTrial:'sep-guide-service-continuity-recovery'},
+  ]},
+ 'guide-incident-evidence':{region:'guide',title:'町の窓口に届いた被害の記録を調べる',goal:'確認した事実、考えられる動機、被害を受けた人への対応を分けよう。',person:'marta',
+  endingAlt:'花の町の相談室で、マルタと町の係が封をした記録を整理し、相談に来た人の話を聞いている',
+  intro:'町の窓口に四つの報告が集まりました。窓口が使えない場合でも、何を求める文が届き、誰に何が起きたかは同じではありません。マルタと記録を読み、確かめた事実と考えられる動機、相談や手続きに必要なことを分けましょう。',
+  lesson:'町の相談室は、確かめられた被害を記録し、住民が利用を回復する方法を案内できました。動機や責任はまだ調べる点を残し、必要な記録を担当する組織に渡します。',
+  scenarios:[
+   {...scenario('注文者の連絡先が公開され、知らない相手から連絡が来た人がいます。どのような影響を調べますか？',guideIncidentEvidenceTrials.theft.choices,[guideIncidentEvidenceTrials.theft.answer],'持ち出された情報、実際の連絡、金銭以外の影響をそれぞれ調べます。'),operationTrial:'sep-guide-incident-evidence-theft'},
+   {...scenario('台帳が開けず、金銭を求める文が残っています。何が分かり、何を別に確かめますか？',guideIncidentEvidenceTrials.money.choices,[guideIncidentEvidenceTrials.money.answer],'使えないこと、金銭の要求、記録が外へ出たかを分けます。'),operationTrial:'sep-guide-incident-evidence-money'},
+   {...scenario('案内が止まった時、政策への抗議だとする文が届きました。動機と行為をどう確かめますか？',guideIncidentEvidenceTrials.protest.choices,[guideIncidentEvidenceTrials.protest.answer],'主張する文と、誰が何をしたかは別に証拠を確かめます。'),operationTrial:'sep-guide-incident-evidence-protest'},
+   {...scenario('住民を脅す文と仕事の停止が報告されました。どのような範囲を確認しますか？',guideIncidentEvidenceTrials.intimidation.choices,[guideIncidentEvidenceTrials.intimidation.answer],'安全を守る対応、文や停止の事実、法律の定義を分けます。'),operationTrial:'sep-guide-incident-evidence-intimidation'},
+   {...scenario('事件の影響を受けた人と、今の支援や法律に関わる対応を話します。何を分けて説明しますか？',guideIncidentEvidenceTrials.redress.choices,[guideIncidentEvidenceTrials.redress.answer],'相談や利用の回復、刑事の手続き、補償を求める条件を区別します。'),operationTrial:'sep-guide-incident-evidence-redress'},
+   {...scenario('記録を町の係や住民に伝えるとき、何をどこに届けますか？',guideIncidentEvidenceTrials.report.choices,[guideIncidentEvidenceTrials.report.answer],'確かめた事実、支援や公式の案内、相談にだけ必要な記録の扱いを考えます。'),operationTrial:'sep-guide-incident-evidence-report'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

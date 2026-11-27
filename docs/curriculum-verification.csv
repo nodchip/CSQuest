@@ -948,3 +948,6 @@ SEP-Security:topic:cs-core:2,guide-trusted-reports,docs/guide-trusted-reports-au
 SEP-Security:outcome:cs-core:1,guide-trusted-reports,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,docs/guide-trusted-reports-audit.md
 SEP-Security:topic:cs-core:4,guide-service-continuity,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,docs/guide-service-continuity-audit.md
 SEP-Security:topic:cs-core:5,guide-service-continuity,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,docs/guide-service-continuity-audit.md
+SEP-Security:topic:cs-core:1,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md
+SEP-Security:topic:cs-core:3,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md
+SEP-Security:outcome:cs-core:3,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md

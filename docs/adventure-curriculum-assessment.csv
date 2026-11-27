@@ -1521,3 +1521,6 @@ SEP-Security:トピック:CS Core:2,guide-trusted-reports,検証済み,確認済
 SEP-Security:学習成果:CS Core:1,guide-trusted-reports,検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,実装時の教材照合
 SEP-Security:トピック:CS Core:4,guide-service-continuity,検証済み,ウイルス、ワーム、トロイの木馬、ランサムウェアを観察された動きと影響で区別し、分類の重なりと防御的な対応を確認,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,実装時の教材照合
 SEP-Security:トピック:CS Core:5,guide-service-continuity,検証済み,医療への実際の影響と、電気・燃料供給への影響の例、記録の共有、止まったときの代替窓口、バックアップ確認と段階的な回復を比較,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:1,guide-incident-evidence,検証済み,被害者や公共サービスへの影響、支援と回復、刑事手続きと条件つきの補償・差し止めを区別,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:3,guide-incident-evidence,検証済み,記録の持ち出し、金銭の要求、社会的・政治的な主張と住民への脅しを事実、動機、法の定義に分ける,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合
+SEP-Security:学習成果:CS Core:3,guide-incident-evidence,検証済み,持ち出し、金銭要求、抗議や脅しと、利用の停止、金銭やプライバシーへの影響を比較して報告案を選ぶ,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合

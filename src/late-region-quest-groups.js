@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-incident-evidence':['guide-service-continuity'],
  'guide-trusted-reports':['guide-festival-cultures'],
  'guide-computing-contributors':['guide-structural-routes'],
  'guide-learning-routes':['guide-shared-terminology'],
