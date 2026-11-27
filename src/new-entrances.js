@@ -59,6 +59,7 @@ import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
+import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4662,6 +4663,16 @@ export const newEntrances={
    {...scenario('F(5) の答えを二回求めます。表に残した部分計算がある場合、何回計算し、何を保持しますか？',workshopReusedRecordsTrials.reuse.choices,[workshopReusedRecordsTrials.reuse.answer],'同じ n の値が表に残っていたら使います。'),operationTrial:'fpl-workshop-reused-records-reuse'},
    {...scenario('使える費用は5までです。どの段階でも追加の費用が負になることはありません。どのときに途中で止められますか？',workshopReusedRecordsTrials.pruned.choices,[workshopReusedRecordsTrials.pruned.answer],'残っている費用で、今の部分合計を下げられるかを考えます。'),operationTrial:'fpl-workshop-reused-records-pruned'},
    {...scenario('計算結果の保存と、条件から枝を止める工夫は、それぞれどんな仕事を減らしますか？',workshopReusedRecordsTrials.compare.choices,[workshopReusedRecordsTrials.compare.answer],'同じ問いを繰り返す場合と、一つの枝が成立しない場合を比べます。'),operationTrial:'fpl-workshop-reused-records-compare'},
+  ]},
+ 'workshop-rules-as-input':{region:'workshop',title:'条件を渡して選び、手本から決まりを探す',goal:'条件を受け取る場合、値を絞る場合、規則を考える場合を試そう。',person:'lira',
+  endingAlt:'旅人とリラが二つの門の灯りへ合う覆いを選び、窓の向こうに続く道を見比べる。',
+  intro:'同じ場所を、許可証と灯りの別々の条件で選別します。次に、門の数を条件から絞ります。最後に配達の手本を使い、どの道の規則が手本と新しい例を説明するか調べてください。',
+  lesson:'高階の論理プログラムでは、別の述語を呼ぶ処理に引数として渡せます。制約論理では、条件を伝えると値の候補が絞られます。帰納論理プログラミングでは、既知の背景と手本から候補の規則を比較できます。新しい例は、同じ手本に合う規則の違いを調べる材料になります。',
+  scenarios:[
+   {...scenario('選別を同じまま使い、許可証を持つ場所と灯りがある場所を別々に選びます。どこを変えますか？',workshopRulesAsInputTrials.higher.choices,[workshopRulesAsInputTrials.higher.answer],'述語そのものを選別へ引数で渡します。'),operationTrial:'fpl-workshop-rules-as-input-higher'},
+   {...scenario('X と Y は1から4。合計は5で、X が Y より小さくなります。制約を置いたあと何を試しますか？',workshopRulesAsInputTrials.constraints.choices,[workshopRulesAsInputTrials.constraints.answer],'片方だけで決まらない場合は、残った組合せを検査します。'),operationTrial:'fpl-workshop-rules-as-input-constraints'},
+   {...scenario('二つの手本の道だけを覚える規則と、二歩で行ける道の規則が、同じ手本に合います。どう比べますか？',workshopRulesAsInputTrials.induction.choices,[workshopRulesAsInputTrials.induction.answer],'手本にない A から F の道で予想を照合します。'),operationTrial:'fpl-workshop-rules-as-input-induction'},
+   {...scenario('述語を渡す操作、門の数字を絞る操作、道の規則を探す操作では、何を変えたり求めたりしますか？',workshopRulesAsInputTrials.compare.choices,[workshopRulesAsInputTrials.compare.answer],'関係そのもの、条件を満たす値、規則の候補を区別します。'),operationTrial:'fpl-workshop-rules-as-input-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

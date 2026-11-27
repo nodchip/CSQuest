@@ -59,6 +59,7 @@ import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
+import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5116,6 +5117,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-rules-as-input-higher':{button:'workshop-rules-as-input-trial',label:'選別に使う述語を入れ替える',success:'同じ手順に二つの条件を渡して、異なる場所を選べました。',run:workshopRulesAsInputTrials.higher.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-rules-as-input-constraints':{button:'workshop-rules-as-input-trial',label:'二つの条件で値を絞って解を探す',success:'二つの条件を両方満たす二組を確認できました。',run:workshopRulesAsInputTrials.constraints.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-rules-as-input-induction':{button:'workshop-rules-as-input-trial',label:'手本と別の例で二つの候補を比べる',success:'手本だけでは区別できない規則を、新しい例で試せました。',run:workshopRulesAsInputTrials.induction.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-rules-as-input-compare':{button:'workshop-rules-as-input-trial',label:'三つの論理プログラミングの使い方を比べる',success:'入力と答えが異なる三つの使い方を見分けられました。',run:workshopRulesAsInputTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-reused-records-copy':{button:'workshop-reused-records-trial',label:'反復で変数をコピーする負担を数える',success:'四組の保持に八つ、一組の再利用に二つ分の場所と比べられました。',run:workshopReusedRecordsTrials.copy.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-records-reuse':{button:'workshop-reused-records-trial',label:'計算結果の表を使って二度目を試す',success:'計算回数を減らす代わりに結果を持つことを確かめました。',run:workshopReusedRecordsTrials.reuse.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-records-pruned':{button:'workshop-reused-records-trial',label:'同じ答えを保つ条件で枝を絞る',success:'三計画を保ったまま、調べる枝を減らせました。',run:workshopReusedRecordsTrials.pruned.run,draw:drawNoticeLogicTable},
