@@ -1,3 +1,4 @@
+import {runForgeExecutableLoad,runForgeLazyBinding,runForgeOptimization,runForgePipeline,runForgeRelativeCall,runForgeSharedCode,runForgeSharedModule,runForgeSymbol} from './forge-link-and-load.js';
 import {runForgeBuddyMerge,runForgeBuddySplit,runForgeFit,runForgeFrames,runForgeImage,runForgeLifetime} from './forge-memory-layout.js';
 import {runForgeContextRestore,runForgeProtectedPages,runForgeSchedulerRoles,runForgeTaskQueue,runForgeThreadPurpose} from './forge-task-contexts.js';
 import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwnerRead,runStealWork} from './forge-smp-scheduling.js';
@@ -4888,6 +4889,14 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-link-pipeline':{button:'forge-link-and-load-trial',label:'巻物を翻訳して実行できる形にする',success:'巻物を実行まで順に用意できました',run:runForgePipeline},
+ 'os-link-opt':{button:'forge-link-and-load-trial',label:'短くした命令で計算する',success:'短い命令で同じ結果を得られました',run:runForgeOptimization},
+ 'os-link-symbol':{button:'forge-link-and-load-trial',label:'名前と定義をつなぐ',success:'呼出し先を一つに決められました',run:runForgeSymbol},
+ 'os-link-relative':{button:'forge-link-and-load-trial',label:'次の位置から進む距離を試す',success:'置く位置を変えても呼出し先に届きました',run:runForgeRelativeCall},
+ 'os-link-load':{button:'forge-link-and-load-trial',label:'命令と値を読み込んで動かす',success:'実行に必要な領域と開始位置を用意できました',run:runForgeExecutableLoad},
+ 'os-link-shared':{button:'forge-link-and-load-trial',label:'共有巻物を探して名前を結ぶ',success:'必要な名前がある共有巻物で動かせました',run:runForgeSharedModule},
+ 'os-link-lazy':{button:'forge-link-and-load-trial',label:'名前を結ぶ時点を比べる',success:'関数を初めて呼ぶときに名前を結べました',run:runForgeLazyBinding},
+ 'os-link-private':{button:'forge-link-and-load-trial',label:'同じ命令を使う二つの仕事を動かす',success:'命令を共有して回数は別々に記録できました',run:runForgeSharedCode},
  'os-layout-image':{button:'forge-memory-layout-trial',label:'ファイルから道具を動かす',success:'命令と変更する記録を別々に置けました',run:choice=>runForgeImage(choice,0)},
  'os-layout-zero':{button:'forge-memory-layout-trial',label:'起動時に必要な値を用意する',success:'初めに０になる領域を用意できました',run:choice=>runForgeImage(choice,1)},
  'os-layout-lifetime':{button:'forge-memory-layout-trial',label:'関数から戻って箱を確かめる',success:'呼出しの後も使える箱を残せました',run:runForgeLifetime},

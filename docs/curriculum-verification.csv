@@ -412,3 +412,5 @@ OS-Scheduling:outcome:ka-core:5,forge-task-contexts,docs/forge-task-contexts-aud
 OS-Process:topic:ka-core:2,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md
 OS-Process:outcome:ka-core:4,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md
 OS-Memory:topic:ka-core:5,forge-memory-layout,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,docs/forge-memory-layout-audit.md
+FPL-Translation:topic:cs-core:8,forge-link-and-load,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,docs/forge-link-and-load-audit.md
+OS-Process:topic:ka-core:3,forge-link-and-load,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,docs/forge-link-and-load-audit.md

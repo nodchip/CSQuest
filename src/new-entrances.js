@@ -1,3 +1,4 @@
+import {compileFoldCards,executableLoadCards,lazyBindingCards,linkSymbolCards,pipelineCards,relativeCallCards,sharedCodeCards,sharedModuleCards} from './forge-link-and-load.js';
 import {buddyMergeCards,buddySplitCards,fitCards,frameAllocationCards,imageSectionCards,lifetimeCards,zeroSectionCards} from './forge-memory-layout.js';
 import {contextRestoreCards,protectedPageCards,schedulerRoleCards,sliceTaskCards,threadPurposeCards,waitingTaskCards,wakeTaskCards} from './forge-task-contexts.js';
 import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,ownerReadCards,stealWorkCards} from './forge-smp-scheduling.js';
@@ -977,6 +978,20 @@ export const newEntrances={
    {...scenario('一つが４単位の物理枠が並び、枠０と２は空き、１と３は使用中です。仕事には連続する６単位の仮想アドレスが必要です。頁で割り振る方法は？',frameAllocationCards,[1],'連続した二つの仮想頁を、離れた物理枠に対応させられます。'),operationTrial:'os-layout-frames'},
    {...scenario('16枠の箱は半分ずつに分けられます。バディ方式で最初の仕事 A に５枠を渡したいとき、どのように確保しますか？',buddySplitCards,[1],'16枠を半分にした８枠には入ります。さらに半分にした４枠には入りません。'),operationTrial:'os-layout-buddy'},
    {...scenario('前半８枠を A が使い、後半は２枠の B、空いた２枠、４枠の C に分かれています。B を解放し、そのあと C を解放すると、バディ方式ではどこまで元の箱に戻せますか？',buddyMergeCards,[2],'B が空くと隣の２枠と一緒になり、C も空くと、同じ分割でできた二つの４枠をまとめられます。'),operationTrial:'os-layout-merge'},
+  ]},
+ 'forge-link-and-load':{region:'forge',title:'別々の巻物をつないで灯りをともす',goal:'命令を作ってつなぎ、共有巻物と一緒に読み込む',person:'akari',
+  endingAlt:'アカリが命令の巻物を機関に差し込み、旅人とともに灯りをともす',
+  intro:'灯をともす道具は、ここで書いた巻物と、別の工房から届いた巻物の両方を使うんだ。どの段階で名前を結び、どこに置けば動くのか、一緒に試そう。',
+  lesson:'コンパイラは元の記述を分析し、意味を保って命令に変えます。リンカーは部品の名前を定義に結び付け、ローダーは実行のための記憶と開始位置を用意します。共有ライブラリを使うと、実行時にも名前を結び付けられます。',
+  scenarios:[
+   {...scenario('巻物には「２ ＋ ３ × ４」とあります。型が合うかを調べる翻訳機を使い、翻訳した部品を別の部品と合わせてから動かします。どの手順で進めますか？',pipelineCards,[1],'まず印を読み取り、構造と型を確かめます。命令への変換とリンクを済ませ、読込みで動かせる状態にします。'),operationTrial:'os-link-pipeline'},
+   {...scenario('元の巻物は「２ ＋ ３ × ４」です。最初に掛け算を行います。元と同じ答えを返すように、実行時の命令を短くするには？',compileFoldCards,[2],'先に３と４を掛け、その結果に２を足します。変わらない計算なら、翻訳のときに一つの数へまとめられます。'),operationTrial:'os-link-opt'},
+   {...scenario('本体の部品には「灯を増やす」を呼ぶ命令があります。その名前が付いた仕事の定義は別の巻物にあります。定義がない場合や同名の強い定義が二つある場合も試せます。どのつなぎ方で動かせますか？',linkSymbolCards,[0],'呼出し先を見つけるには、名前が一つの定義に決まる必要があります。'),operationTrial:'os-link-symbol'},
+   {...scenario('位置100に呼出し命令があり、その次の命令は位置105です。呼出し先は位置200です。機関が「次の命令位置」に距離を足して進むなら、どの距離を入れますか？',relativeCallCards,[1],'進む出発点は呼出し命令の先頭100から５進んだ105です。200から105を引きます。'),operationTrial:'os-link-relative'},
+   {...scenario('実行ファイルには、コードを100番から、データを200番から置く情報があります。データの最初の２枠は値が入り、続く２枠はファイルに値が入っていません。開始位置は100です。どう読み込みますか？',executableLoadCards,[1],'指定位置に置き、ファイルに値がないデータの末尾は０にします。開始位置の情報を読み取って動かします。'),operationTrial:'os-link-load'},
+   {...scenario('「灯を増やす」は、本体に取り込んでいない共有巻物にあります。古い共有巻物には、この名前の定義がありません。装置を起動する前に何をそろえますか？',sharedModuleCards,[1],'巻物が見つかるだけでなく、そこから必要な名前の定義を見つけられる必要があります。'),operationTrial:'os-link-shared'},
+   {...scenario('共有巻物に含まれる関数を呼んだときにだけ使う部品があります。起動時にすべての名前を結ぶ方式と、関数の名前を遅らせて結ぶ方式の違いは？',lazyBindingCards,[2],'この方式でも共有巻物は読み込みます。関数の名前を結ぶ時点だけを、最初に呼び出すところまで遅らせられます。'),operationTrial:'os-link-lazy'},
+   {...scenario('二つの仕事が同じ共有巻物の命令を使います。使用回数は仕事ごとに別々に数えます。命令の写しを一つだけ置き、回数が混ざらないようにするには？',sharedCodeCards,[1],'読み込んだ同じ命令は共有できます。書き換える回数の記録は、それぞれで持ちます。'),operationTrial:'os-link-private'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',

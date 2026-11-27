@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
 test('鍛冶街と駅の依頼は重複せず未開放も全達成の判定に含める',()=>{
- for(const [region,count] of [['forge',61],['station',30]]){
+ for(const [region,count] of [['forge',62],['station',30]]){
   const groups=forgeStationQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   const local=groups.filter(g=>g.local).flatMap(g=>g.quests);
@@ -66,4 +66,10 @@ test('記憶の箱は中断と再開の達成から続けて調べられる',()=
   .find(group=>group.id==='cpu').available.includes('forge-memory-layout');
  assert.equal(available(['forge-scheduler-policies','forge-smp-scheduling']),false);
  assert.equal(available(['forge-task-contexts']),true);
+});
+test('リンクと読込みは記憶の箱の達成後に開く',()=>{
+ const available=done=>forgeStationQuestGroups('forge',done,true)
+  .find(group=>group.id==='cpu').available.includes('forge-link-and-load');
+ assert.equal(available(['forge-task-contexts']),false);
+ assert.equal(available(['forge-memory-layout']),true);
 });
