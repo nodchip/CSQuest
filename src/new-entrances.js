@@ -21,6 +21,7 @@ import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials} from './observatory-cloud-model.js';
 import {countTrials} from './observatory-lamp-counts.js';
 import {clockTrials} from './observatory-clock-waits.js';
+import {bellTrials} from './observatory-bell-conditions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2397,6 +2398,19 @@ export const newEntrances={
    {...scenario('観測所の記録には、平均的に何が起きるかと、結果がどれだけばらつくかを書きます。期待値と分散をどう定義しますか？',clockTrials.moments.choices,[clockTrials.moments.answer],'確率で重みを付けて平均を取り、広がりでは平均との差を二乗してから平均を取ります。'),operationTrial:'msf-clock-moments'},
    {...scenario('以前の灯りを一回試すと、1/4 の確率で点灯します。点灯を１、消灯を０とした場合の期待値と分散を求めましょう。',clockTrials.discreteMoments.choices,[clockTrials.discreteMoments.answer],'この場合、値を二乗しても０と１です。二乗の平均から平均の二乗を引きます。'),operationTrial:'msf-clock-discrete-moments'},
    {...scenario('待ち時間が２刻から６刻まで一様に分布する時計に戻ります。密度はこの範囲で 1/4、範囲外は０です。待ち時間の期待値と分散はいくつですか？',clockTrials.continuousMoments.choices,[clockTrials.continuousMoments.answer],'範囲の中心は４です。時刻の二乗に密度を掛けて積分し、平均の二乗を引きます。'),operationTrial:'msf-clock-continuous-moments'},
+  ]},
+ 'observatory-bell-conditions':{region:'observatory',title:'二つの鐘が鳴る時刻を調べる',goal:'雨の印と鐘の時刻で、条件が変わったときの確率と平均を調べる',person:'sena',
+  endingAlt:'セナと仲間が山の観測所の回廊で色の違うひもを結んだ二つの鐘を鳴らす',
+  intro:'二つの鐘を使う観測を始めるよ。遅い鐘の時刻が分かったとき、早い鐘の時刻がどのくらい絞れるか考えたいんだ。まずは前に使った雨と雲の印の表で練習しよう。',
+  lesson:'同時分布は二つの値の組に確率を割り当てます。片方を足し合わせたり積分したりすると、もう片方の周辺分布が得られます。条件に合う部分を取り出して全体が１になるようにすると、条件付き分布が得られます。その分布で期待値を求めると、条件付き期待値になります。',
+  scenarios:[
+   {...scenario('前の雨の模型では、雨と雲の印がそろう確率は 3/20、雨かどうかを問わず印が出る確率は 7/20、印が出た場合に雨となる確率は 3/7 でした。三つはそれぞれどの種類の分布の値ですか？',bellTrials.kinds.choices,[bellTrials.kinds.answer],'二つの値の組を見る、一方の種類をまとめる、決まった印だけに絞るという違いです。'),operationTrial:'msf-bells-kinds'},
+   {...scenario('同じ模型の表では、雨の「印あり、なし」が順に 3/20、1/20、雨なしの「印あり、なし」が 4/20、12/20 です。印全体の確率と、印ありと印なしそれぞれで雨の確率を求めましょう。',bellTrials.discrete.choices,[bellTrials.discrete.answer],'印の列を縦に足します。条件付きの確率は、雨のマスをそれぞれの列の合計で割ります。'),operationTrial:'msf-bells-discrete'},
+   {...scenario('雨の日には避難所に荷物４袋、雨でない日には１袋を運びます。印ありと印なしそれぞれの場合に、平均で何袋を運ぶことになりますか？',bellTrials.stock.choices,[bellTrials.stock.answer],'４袋と１袋に、それぞれの条件の中での雨と雨なしの確率を掛けて足します。'),operationTrial:'msf-bells-stock'},
+   {...scenario('二つの鐘が鳴る時刻を、それぞれ０から１刻の間で独立かつ一様に選びます。そのあと、先に鳴る時刻を x、後に鳴る時刻を y として記録します。x と y の組はどの範囲で、同時密度はいくつですか？',bellTrials.triangle.choices,[bellTrials.triangle.answer],'早い時刻は遅い時刻より前です。元の二時刻の順番の両方が、並べ替えた同じ組に移ります。'),operationTrial:'msf-bells-triangle'},
+   {...scenario('三角形の内側の同時密度は２、外側は０です。０と１の間で、早い時刻 x だけ、遅い時刻 y だけを調べたときの周辺密度はそれぞれどうなりますか？',bellTrials.marginals.choices,[bellTrials.marginals.answer],'x を決めると y の範囲は x から１。y を決めると x の範囲は０から y です。'),operationTrial:'msf-bells-marginals'},
+   {...scenario('遅い鐘が 3/4 刻に鳴ったとします。早い鐘の条件付き密度と、早い鐘が 1/4 刻までに鳴った確率を求めましょう。',bellTrials.given.choices,[bellTrials.given.answer],'y=3/4 で切ったところの同時密度を、その時刻の周辺密度で割って調整します。'),operationTrial:'msf-bells-given'},
+   {...scenario('遅い鐘が 3/4 刻に鳴ると分かっている場合、早い鐘の時刻の条件付き期待値はいくつですか？',bellTrials.mean.choices,[bellTrials.mean.answer],'この場合、早い鐘の時刻は０から 3/4 までの一様分布です。その中心が平均になります。'),operationTrial:'msf-bells-mean'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

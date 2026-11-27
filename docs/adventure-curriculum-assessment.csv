@@ -1225,3 +1225,7 @@ MSF-Probability:学習成果:CS Core:3a,observatory-clock-waits,検証済み,等
 MSF-Probability:学習成果:CS Core:3b,observatory-clock-waits,検証済み,一様と指数の二つの区間で累積確率を引き、連続分布で一点の確率が零になる場合と比較する。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:4a,observatory-clock-waits,検証済み,確率で重みづけした平均と、平均との差の二乗の平均を選び、和と積分での計算方法を比較する。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:4b,observatory-clock-waits,検証済み,ベルヌーイ変数の二乗の平均と、一様な待ち時間の二乗を密度で積分した平均から、両方の分散を求める。,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,実装時の教材照合
+MSF-Probability:トピック:CS Core / KA Core:5,observatory-bell-conditions,検証済み,離散表で列を足して分母を変え、連続の同時密度で積分と密度の比を使って条件付き分布と期待値を求める。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:5a,observatory-bell-conditions,検証済み,雨と雲の印の同時確率、印の周辺確率、印から雨を求める条件付き確率を表の異なる集計として区別する。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:5b,observatory-bell-conditions,検証済み,離散表の列の合計と三角形の連続密度を積分した値を使い、元の同時分布から周辺分布と条件付き分布を求める。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:5c,observatory-bell-conditions,検証済み,雨と印で荷物の条件付き平均を求め、鐘の遅い時刻を固定した条件付きの密度から早い時刻の平均を積分して求める。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合

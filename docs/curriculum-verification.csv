@@ -650,3 +650,7 @@ MSF-Probability:outcome:cs-core:3.a,observatory-clock-waits,docs/observatory-clo
 MSF-Probability:outcome:cs-core:3.b,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
 MSF-Probability:outcome:cs-core:4.a,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
 MSF-Probability:outcome:cs-core:4.b,observatory-clock-waits,docs/observatory-clock-waits-audit.md,tests/observatory-clock-waits.test.js,docs/observatory-clock-waits-audit.md
+MSF-Probability:topic:cs-core:5,observatory-bell-conditions,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,docs/observatory-bell-conditions-audit.md
+MSF-Probability:outcome:cs-core:5.a,observatory-bell-conditions,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,docs/observatory-bell-conditions-audit.md
+MSF-Probability:outcome:cs-core:5.b,observatory-bell-conditions,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,docs/observatory-bell-conditions-audit.md
+MSF-Probability:outcome:cs-core:5.c,observatory-bell-conditions,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,docs/observatory-bell-conditions-audit.md

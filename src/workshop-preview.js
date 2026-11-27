@@ -21,6 +21,7 @@ import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials,drawWeatherWeights} from './observatory-cloud-model.js';
 import {countTrials,drawCountDistribution} from './observatory-lamp-counts.js';
 import {clockTrials,drawLampCdf} from './observatory-clock-waits.js';
+import {bellTrials} from './observatory-bell-conditions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4972,6 +4973,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-bells-kinds':{button:'observatory-bell-conditions-trial',label:'同時・周辺・条件付きを比べる',success:'三つの分布で異なる全体を見分けられました',run:bellTrials.kinds.run,draw:drawWeatherWeights},
+ 'msf-bells-discrete':{button:'observatory-bell-conditions-trial',label:'印を列ごとに集める',success:'離散の表から周辺と条件付きの確率を求められました',run:bellTrials.discrete.run,draw:drawWeatherWeights},
+ 'msf-bells-stock':{button:'observatory-bell-conditions-trial',label:'雨と雨なしの袋数を合わせる',success:'印ごとの平均を求められました',run:bellTrials.stock.run},
+ 'msf-bells-triangle':{button:'observatory-bell-conditions-trial',label:'早い順に鐘の時刻を並べる',success:'二つの時刻の同時密度を求められました',run:bellTrials.triangle.run},
+ 'msf-bells-marginals':{button:'observatory-bell-conditions-trial',label:'範囲に沿って密度を積分する',success:'早い時刻と遅い時刻の周辺密度を求められました',run:bellTrials.marginals.run},
+ 'msf-bells-given':{button:'observatory-bell-conditions-trial',label:'遅い時刻を決めて密度を比べる',success:'連続の条件付き密度を求められました',run:bellTrials.given.run},
+ 'msf-bells-mean':{button:'observatory-bell-conditions-trial',label:'早い鐘の時刻の平均を求める',success:'遅い時刻が分かったときの期待値を求められました',run:bellTrials.mean.run},
  'msf-clock-models':{button:'observatory-clock-waits-trial',label:'三つの模型の特徴を比べる',success:'連続する三つの分布を見分けられました',run:clockTrials.models.run},
  'msf-clock-uniform':{button:'observatory-clock-waits-trial',label:'累積確率で区間を切り出す',success:'一様分布の区間と一点の確率を比べられました',run:clockTrials.uniform.run,draw:drawLampCdf},
  'msf-clock-exponential':{button:'observatory-clock-waits-trial',label:'二つの時刻の累積値を比べる',success:'指数分布の区間の確率を求められました',run:clockTrials.exponential.run,draw:drawLampCdf},
