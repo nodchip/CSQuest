@@ -2154,7 +2154,7 @@ MSF-Calculus:トピック:KA Core:1,MSF,MSF-Calculus,トピック,KA Core,1,数�
 MSF-Calculus:トピック:KA Core:2,MSF,MSF-Calculus,トピック,KA Core,2,一変数の導関数、計算規則と応用,検証済み,差商から導関数を作り、両側の極限、和・積・商・連鎖律と三角・指数・対数、速度と加速度を比較。,coverage-msf-calculus.md,10,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:3,MSF,MSF-Calculus,トピック,KA Core,3,一変数の積分,検証済み,分割の和、原始関数、基本定理、置換・部分積分、道のりと変位、密度の積分を固定例で扱う。,coverage-msf-calculus.md,11,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:4,MSF,MSF-Calculus,トピック,KA Core,4,媒介変数・極座標,検証済み,楕円とサイクロイド、負の半径、らせんと原点を通る輪を、等しい縮尺の座標図と説明で比較。,coverage-msf-calculus.md,12,原典照合結果は監査記録参照
-MSF-Calculus:トピック:KA Core:5,MSF,MSF-Calculus,トピック,KA Core,5,テイラー級数,部分,476で指数関数を４次まで近似。一般の級数や誤差評価は未評価。,coverage-msf-calculus.md,13,原典照合結果は監査記録参照
+MSF-Calculus:トピック:KA Core:5,MSF,MSF-Calculus,トピック,KA Core,5,テイラー級数,検証済み,指数と正弦の展開、中心別の近似、剰余の上限、等比級数の収束範囲を比較。,coverage-msf-calculus.md,13,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:6,MSF,MSF-Calculus,トピック,KA Core,6,多変数微積分・偏微分・勾配,部分,477で二変数の二次関数を操作。一般の関数やベクトル値関数は未評価。,coverage-msf-calculus.md,14,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:7,MSF,MSF-Calculus,トピック,KA Core,7,凸性・最適化・制約,部分,116で勾配降下、479で線形制約下の固定例。一般の凸性や制約は未評価。,coverage-msf-calculus.md,15,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:8,MSF,MSF-Calculus,トピック,KA Core,8,常微分方程式・オイラー法・応用,部分,475で初期値問題を３刻み幅で近似。一般の方程式と安定性は未評価。,coverage-msf-calculus.md,16,原典照合結果は監査記録参照
@@ -2175,8 +2175,8 @@ MSF-Calculus:学習成果:KA Core:3c,MSF,MSF-Calculus,学習成果,KA Core,3c,�
 MSF-Calculus:学習成果:KA Core:3d,MSF,MSF-Calculus,学習成果,KA Core,3d,積分を問題に適用,ゲーム内の代替評価を検証済み,符号が変わる速度から変位と道のりを別々に求め、密度の面積を確率に結びつける。,coverage-msf-calculus.md,36,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:4a,MSF,MSF-Calculus,学習成果,KA Core,4a,媒介変数による曲線,ゲーム内の代替評価を検証済み,楕円の時刻を変えた向きと速さを選び、車輪の縁で媒介変数の値から三点の位置を求める。,coverage-msf-calculus.md,37,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:4b,MSF,MSF-Calculus,学習成果,KA Core,4b,極座標を適用,ゲーム内の代替評価を検証済み,負の半径や周期を含む位置を特定し、らせんの点や円の中心を直交座標へ変換する。,coverage-msf-calculus.md,38,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:5a,MSF,MSF-Calculus,学習成果,KA Core,5a,重要な関数のテイラー級数を導出,部分,476で指数関数の原点周りの固定近似。一般の導出は未評価。,coverage-msf-calculus.md,39,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:5b,MSF,MSF-Calculus,学習成果,KA Core,5b,テイラー級数を近似に適用,部分,476で４次までの近似を比較。一般の誤差評価は未評価。,coverage-msf-calculus.md,40,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:5a,MSF,MSF-Calculus,学習成果,KA Core,5a,重要な関数のテイラー級数を導出,ゲーム内の代替評価を検証済み,中心での導関数から係数を求め、指数、正弦、幾何級数の形になる逆数を固定例で導く。,coverage-msf-calculus.md,39,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:5b,MSF,MSF-Calculus,学習成果,KA Core,5b,テイラー級数を近似に適用,ゲーム内の代替評価を検証済み,次数と展開の中心で近似を比べ、第４・第６の導関数を使って誤差の上限を判断する。,coverage-msf-calculus.md,40,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:6a,MSF,MSF-Calculus,学習成果,KA Core,6a,偏微分と勾配を計算,部分,477で二変数二次関数の固定例を操作。一般の関数は未評価。,coverage-msf-calculus.md,41,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:6b,MSF,MSF-Calculus,学習成果,KA Core,6b,ベクトル値関数と勾配表記,部分,1101で曲線の速度とスカラー関数の勾配、連鎖律の内積を３時刻で比較。一般のベクトル値関数、任意次元や自由な導出は未評価。,coverage-msf-calculus.md,42,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:6c,MSF,MSF-Calculus,学習成果,KA Core,6c,最適化への応用,部分,116・477・479で固定条件の最小化を操作。一般の最適化は未評価。,coverage-msf-calculus.md,43,原典照合結果は監査記録参照

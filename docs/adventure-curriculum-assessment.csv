@@ -1282,3 +1282,6 @@ MSF-Calculus:学習成果:KA Core:3d,observatory-stream-integrals,検証済み,�
 MSF-Calculus:トピック:KA Core:4,observatory-orbit-lights,検証済み,楕円とサイクロイド、負の半径、らせんと原点を通る輪を、等しい縮尺の座標図と説明で比較。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:4a,observatory-orbit-lights,検証済み,楕円の時刻を変えた向きと速さを選び、車輪の縁で媒介変数の値から三点の位置を求める。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:4b,observatory-orbit-lights,検証済み,負の半径や周期を含む位置を特定し、らせんの点や円の中心を直交座標へ変換する。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:5,observatory-taylor-lamps,検証済み,指数と正弦の展開、中心別の近似、剰余の上限、等比級数の収束範囲を比較。,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:5a,observatory-taylor-lamps,検証済み,中心での導関数から係数を求め、指数、正弦、幾何級数の形になる逆数を固定例で導く。,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:5b,observatory-taylor-lamps,検証済み,次数と展開の中心で近似を比べ、第４・第６の導関数を使って誤差の上限を判断する。,docs/observatory-taylor-lamps-audit.md,tests/observatory-taylor-lamps.test.js,実装時の教材照合

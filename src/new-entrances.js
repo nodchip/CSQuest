@@ -34,6 +34,7 @@ import {lightLimitTrials} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials} from './observatory-stream-integrals.js';
 import {orbitLightTrials} from './observatory-orbit-lights.js';
+import {taylorLampTrials} from './observatory-taylor-lamps.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2565,6 +2566,18 @@ export const newEntrances={
    {...scenario('中心からの距離と角度で灯りを指定します。角度は右向きから反時計回りに測ります。r が負でも使えるとして、(−2, π/2) と (2, 3π/2) はどこを指しますか？',orbitLightTrials.signs.choices,[orbitLightTrials.signs.answer],'x = r cos θ、y = r sin θ にそれぞれ入れて比べます。'),operationTrial:'msf-orbit-light-signs'},
    {...scenario('針を回しながら、中心からの距離 r を角度 θ と同じだけ増やします。r = θ、角度は０から 2π です。位置はどう変わりますか？',orbitLightTrials.spiral.choices,[orbitLightTrials.spiral.answer],'一周すると向きは元に戻ります。最初と最後で中心からの距離も同じか調べます。'),operationTrial:'msf-orbit-light-spiral'},
    {...scenario('別の仕掛けは r = 2 sin θ に従って、角度０から π まで光を動かします。直交座標へ置き換えると、光はどんな形を描きますか？',orbitLightTrials.convert.choices,[orbitLightTrials.convert.answer],'両辺に r を掛けると、r² と r sin θ を直交座標に置き換えられます。'),operationTrial:'msf-orbit-light-convert'},
+  ]},
+ 'observatory-taylor-lamps':{region:'observatory',title:'少ない計算で灯りの変化を見積もる',goal:'灯りの変化を近似し、使う次数と中心を決める',person:'sena',
+  endingAlt:'セナと弟子たちが観測所の工房で測定器を調整し、一つの光を目印にぴたりと合わせる',
+  intro:'調整つまみを少し回したとき、灯りがどう変わるか知りたいんだ。毎回測り直さなくても、今の明るさと変わり方から近くの値を見積もってみよう。',
+  lesson:'テイラー多項式は、中心での値と何階かの導関数を合わせて作る近似です。中心との距離、次数、次の階の導関数から誤差を見積もります。級数として元の関数に一致する範囲も確かめます。',
+  scenarios:[
+   {...scenario('灯りの明るさ f(x) を、目盛り a の周りで多項式に置き換えます。値と、何度か微分したときの値を a でそろえたいなら、(x−a) の k 乗の係数をどう選びますか？',taylorLampTrials.coefficients.choices,[taylorLampTrials.coefficients.answer],'(x−a) の k 乗を k 回微分すると k! になることを使います。'),operationTrial:'msf-taylor-lamp-coefficients'},
+   {...scenario('灯りは eˣ のように強くなります。目盛り０を中心に、３次までのテイラー多項式を作って、目盛り 0.25 の明るさを見積もります。どの係数になりますか？',taylorLampTrials.exponential.choices,[taylorLampTrials.exponential.answer],'eˣ を何回微分しても、中心０に入れた値は同じです。'),operationTrial:'msf-taylor-lamp-exponential'},
+   {...scenario('同じ３次の多項式を少し離れた場所でも使いたいとき、誤差の上限を保証するには何を調べますか？',taylorLampTrials.remainder.choices,[taylorLampTrials.remainder.answer],'３次の次にあたる４階導関数の大きさを、中心から予測点までの区間で抑えます。'),operationTrial:'msf-taylor-lamp-remainder'},
+   {...scenario('光が揺れるときの明るさのずれは sin x です。角度０の近くで５次まで近似します。正弦を繰り返し微分して中心に代入すると、どの項が残りますか？',taylorLampTrials.sine.choices,[taylorLampTrials.sine.answer],'sin、cos、−sin、−cos の順に巡ります。中心０で消える項を見つけます。'),operationTrial:'msf-taylor-lamp-sine'},
+   {...scenario('今度は目盛り１の近くで eˣ を測ります。中心を０から１に動かし、２次までの式を作るときは何を変えますか？',taylorLampTrials.centered.choices,[taylorLampTrials.centered.answer],'導関数を新しい中心１で評価し、目盛りとの差 x−1 を使います。'),operationTrial:'msf-taylor-lamp-centered'},
+   {...scenario('別の装置では f(x)=1/(1−x) を使います。中心０で 1 + x + x² + … として近似するとき、どの範囲なら項を増やすほど元の値に近づきますか？',taylorLampTrials.radius.choices,[taylorLampTrials.radius.answer],'有限個の等比和を使い、残った量が０に近づく条件を調べます。'),operationTrial:'msf-taylor-lamp-radius'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

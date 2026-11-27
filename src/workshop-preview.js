@@ -34,6 +34,7 @@ import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.j
 import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integrals.js';
 import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
+import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4985,6 +4986,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-taylor-lamp-coefficients':{button:'observatory-taylor-lamps-trial',label:'中心で値と導関数を合わせる',success:'次数ごとの係数を求められました',run:taylorLampTrials.coefficients.run},
+ 'msf-taylor-lamp-exponential':{button:'observatory-taylor-lamps-trial',label:'小さい次数から近似を比べる',success:'指数関数の近似を３次まで作れました',run:taylorLampTrials.exponential.run,draw:drawTaylorComparison},
+ 'msf-taylor-lamp-remainder':{button:'observatory-taylor-lamps-trial',label:'中心からの距離と誤差を調べる',success:'近似値から外れる量の上限を求められました',run:taylorLampTrials.remainder.run},
+ 'msf-taylor-lamp-sine':{button:'observatory-taylor-lamps-trial',label:'正弦の係数と近似を比べる',success:'正弦の近似に残る項と符号を確かめられました',run:taylorLampTrials.sine.run,draw:drawTaylorComparison},
+ 'msf-taylor-lamp-centered':{button:'observatory-taylor-lamps-trial',label:'近い中心に置き直す',success:'中心を変えて近くの値を見積もれました',run:taylorLampTrials.centered.run},
+ 'msf-taylor-lamp-radius':{button:'observatory-taylor-lamps-trial',label:'級数が収束する範囲を調べる',success:'関数が定義される範囲と級数が収束する範囲を比べられました',run:taylorLampTrials.radius.run},
  'msf-orbit-light-ellipse':{button:'observatory-orbit-lights-trial',label:'楕円の形と進む向きを調べる',success:'同じ形を異なる時間や向きでたどれると確かめました',run:orbitLightTrials.ellipse.run,draw:drawOrbitLight},
  'msf-orbit-light-rolling':{button:'observatory-orbit-lights-trial',label:'車輪の縁の光を追う',success:'車輪の進みと回転を合わせた軌跡を確かめられました',run:orbitLightTrials.rolling.run,draw:drawOrbitLight},
  'msf-orbit-light-signs':{button:'observatory-orbit-lights-trial',label:'負の半径を直交座標へ移す',success:'二通りの指定が同じ位置になることを確かめられました',run:orbitLightTrials.signs.run},
