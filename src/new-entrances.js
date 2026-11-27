@@ -70,6 +70,7 @@ import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
+import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3049,6 +3050,18 @@ export const newEntrances={
    {...sequence('次の地区で小さく試すときの指針を作ります。必要な知らせの決め方、試行で確認すること、動き始めた後の見直しの順に選んでください。',guideRiverObservationsTrials.deployment.choices,guideRiverObservationsTrials.deployment.answer,'観測する理由、観測できない時の扱い、誰が直すかを順に決めます。'),operationTrial:'sep-guide-river-observations-deployment'},
    {...scenario('来年には観測する係が変わり、費用や工房との契約も見直します。装置が壊れなくても知らせを続けられなくなる場合があります。どう備えますか？',guideRiverObservationsTrials.maintenance.choices,[guideRiverObservationsTrials.maintenance.answer],'知識の引き継ぎ、予算、契約、地域で決める条件を見ます。'),operationTrial:'sep-guide-river-observations-maintenance'},
    {...scenario('別の地区では家庭の電力を知らせ、川の観測から改善を提案する活動を始めます。市場の調査で使った考え方をどう使いますか？',guideRiverObservationsTrials.transfer.choices,[guideRiverObservationsTrials.transfer.answer],'観測を行動につなげる時には、負担や測れなかった条件も調べます。'),operationTrial:'sep-guide-river-observations-transfer'},
+  ]},
+ 'guide-context-directions':{region:'guide',title:'旅人が渡し場の案内を選べるようにする',goal:'岸や運航の記録に合わせて知らせ方を変え、旅人が選び直せるようにする',person:'marta',
+  endingAlt:'霧が晴れ始めた運河で、旅人が地図から別の渡り方を選び、案内係が渡し場の休止の掲示を示す',
+  intro:'渡し場の知らせを、旅人がいる岸と今の運航に合わせて出したいそうです。手元の道具が知らせる位置や、当番が書き込んだ時刻も、いつも確かに分かるとは限りません。今分かることを伝え、旅人が道を選び直せるように考えましょう。',
+  lesson:'時間や場所、周囲の状態、本人の目的や希望から案内を変える仕組みを、状況に応じた計算と呼びます。推定と本人の選択を分け、分からないときは明示します。位置を使う範囲を選べるようにし、本人が理由を確かめ、別の方法で操作できるようにします。',
+  scenarios:[
+   {...scenario('近くの渡し場を知らせるために、旅人の道具が返す位置と、本人が選んだ岸、当番の記録を使う案が出ました。どんな違いを確かめますか？',guideContextDirectionsTrials.signals.choices,[guideContextDirectionsTrials.signals.answer],'端末の推定、本人が望むこと、運航を確認した時刻を分けます。'),operationTrial:'sep-guide-context-directions-signals'},
+   {...scenario('今は東の岸にいると分かりましたが、開航を確認したのは昨日です。町の当番が確認した現在の記録を使える時と、古いものしかない時で、どんな知らせを選びますか？',guideContextDirectionsTrials.timely.choices,[guideContextDirectionsTrials.timely.answer],'岸の記録があっても、今の運航が分からない場合があります。'),operationTrial:'sep-guide-context-directions-timely'},
+   {...scenario('すべての旅人が、自分の位置を案内に使うことを望むわけではありません。どのように案内を作りますか？',guideContextDirectionsTrials.privacy.choices,[guideContextDirectionsTrials.privacy.answer],'位置を使うかと、位置を知らなくても渡せる案内を考えます。'),operationTrial:'sep-guide-context-directions-privacy'},
+   {...scenario('道具は東の岸を示しましたが、旅人が西の岸の地図を選びました。どちらの案内が出ているか旅人が分かるようにするには、どうしますか？',guideContextDirectionsTrials.correction.choices,[guideContextDirectionsTrials.correction.answer],'本人が選んだ岸が、今いる岸か行きたい岸かも考えます。'),operationTrial:'sep-guide-context-directions-correction'},
+   {...scenario('案内が分かりやすいという人も、表示を信じて休止した渡し場へ歩いたという人もいます。試し直すとき、どんな場合を確かめますか？',guideContextDirectionsTrials.wider.choices,[guideContextDirectionsTrials.wider.answer],'位置の当たり具合に加え、使えないときの案内、訂正、利用した人の結果を調べます。'),operationTrial:'sep-guide-context-directions-wider'},
+   {...scenario('別の工房では、部屋に人がいると予想して灯りを付ける仕掛けを考えています。渡し場で調べた考えをどう使いますか？',guideContextDirectionsTrials.transfer.choices,[guideContextDirectionsTrials.transfer.answer],'使う目的と、機械の推定が違ったときに人ができることを考えます。'),operationTrial:'sep-guide-context-directions-transfer'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

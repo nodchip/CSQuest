@@ -3277,7 +3277,7 @@ SEP-Context:トピック:CS Core:4,SEP,SEP-Context,トピック,CS Core,4,多様
 SEP-Context:トピック:KA Core:5,SEP,SEP-Context,トピック,KA Core,5,インターネット・データ・AI の成長と支配,未照合,対応例を要照合。,coverage-sep-context.md,13,原典照合結果は監査記録参照
 SEP-Context:トピック:KA Core:6,SEP,SEP-Context,トピック,KA Core,6,デジタル格差と、声を届けにくい人々への責任,部分,依頼358で通信手段や読み上げを必要とする四人の固定例。所得・地理等の実証的分析や責任の議論は未対応,coverage-sep-context.md,14,原典照合結果は監査記録参照
 SEP-Context:トピック:KA Core:7,SEP,SEP-Context,トピック,KA Core,7,アクセシビリティと関連要件,部分,依頼358で読み上げ対応を選択。規格・法令や実際の検証は未対応,coverage-sep-context.md,15,原典照合結果は監査記録参照
-SEP-Context:トピック:KA Core:8,SEP,SEP-Context,トピック,KA Core,8,状況に応じた計算,未照合,対応例を要照合。,coverage-sep-context.md,16,原典照合結果は監査記録参照
+SEP-Context:トピック:KA Core:8,SEP,SEP-Context,トピック,KA Core,8,状況に応じた計算,検証済み,端末が推定した位置、本人の目的、運航と時刻のような状況を区別し、案内を調整する条件と最新の情報がない場合の動作を選ぶ。,coverage-sep-context.md,16,原典照合結果は監査記録参照
 SEP-Context:学習成果:CS Core:1,SEP,SEP-Context,学習成果,CS Core,1,ネットワーク等が個人・集団の交流を媒介する方法,部分,1139で個別伝言、生放送、記録の残る集団掲示を２時刻で比較。実際の交流や幅広い技術は未評価。,coverage-sep-context.md,22,原典照合結果は監査記録参照
 SEP-Context:学習成果:CS Core:2,SEP,SEP-Context,学習成果,CS Core,2,設計に埋め込まれた前提や価値を特定,部分,依頼358で水晶だけの受付と四人の利用条件を比較。一般的な分析は未対応,coverage-sep-context.md,23,原典照合結果は監査記録参照
 SEP-Context:学習成果:CS Core:3,SEP,SEP-Context,学習成果,CS Core,3,設計・実装の社会的文脈を解釈,部分,依頼358の架空の申請受付のみ。一般的な解釈は未評価,coverage-sep-context.md,24,原典照合結果は監査記録参照
@@ -3286,7 +3286,7 @@ SEP-Context:学習成果:CS Core:5,SEP,SEP-Context,学習成果,CS Core,5,アイ
 SEP-Context:学習成果:KA Core:6,SEP,SEP-Context,学習成果,KA Core,6,市民・政府間のインターネット通信の役割,未照合,対応例を要照合。,coverage-sep-context.md,27,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:7,SEP,SEP-Context,学習成果,KA Core,7,社会サービス・電子投票などでの計算機依存の影響,部分,依頼358で架空の支援申請が単一経路に依存する影響を比較。実例の分析は未対応,coverage-sep-context.md,28,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:8,SEP,SEP-Context,学習成果,KA Core,8,計算機分野での代表性の不足による影響,未照合,対応例を要照合。,coverage-sep-context.md,29,原典照合結果は監査記録参照
-SEP-Context:学習成果:KA Core:9,SEP,SEP-Context,学習成果,KA Core,9,状況に応じた計算の影響,未照合,対応例を要照合。,coverage-sep-context.md,30,原典照合結果は監査記録参照
+SEP-Context:学習成果:KA Core:9,SEP,SEP-Context,学習成果,KA Core,9,状況に応じた計算の影響,ゲーム内の代替評価を検証済み,位置の誤差・古い情報・未共有、目的外の記録、選び直す手段と利便性・安全の影響を、道案内と照明の例で比較する。,coverage-sep-context.md,30,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:10,SEP,SEP-Context,学習成果,KA Core,10,社会ごとのインターネット・計算機へのアクセスの影響,部分,依頼358は四人の架空の条件のみ。社会間の比較は未対応,coverage-sep-context.md,31,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:11,SEP,SEP-Context,学習成果,KA Core,11,インターネットへのアクセスを人権として考える理由,未照合,対応例を要照合。,coverage-sep-context.md,32,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:1,SEP,SEP-DEIA,トピック,CS Core,1,アイデンティティと計算技術・環境との相互作用,部分,1199で架空の３人の名前と公開希望に対する入力・表示の影響を比較。実際の個人や社会の幅広い影響は未評価。,coverage-sep-deia.md,9,原典照合結果は監査記録参照

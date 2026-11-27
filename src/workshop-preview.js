@@ -70,6 +70,7 @@ import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
+import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4977,6 +4978,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-context-directions-signals':{button:'guide-context-directions-trial',label:'案内に使う情報の種類を確かめる',success:'何を知る手がかりか、どう分かったかを区別できました',run:guideContextDirectionsTrials.signals.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-directions-timely':{button:'guide-context-directions-trial',label:'運航の記録の時刻に合わせて案内を変える',success:'記録の時刻や使える範囲で案内を変えられました',run:guideContextDirectionsTrials.timely.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-directions-privacy':{button:'guide-context-directions-trial',label:'位置を使う条件と別の案内を選ぶ',success:'旅人が位置を共有せずに案内を選べるようにできました',run:guideContextDirectionsTrials.privacy.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-directions-correction':{button:'guide-context-directions-trial',label:'推定を見直し、選び直せるようにする',success:'どの情報を使ったかを示して選び直せるようにできました',run:guideContextDirectionsTrials.correction.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-directions-wider':{button:'guide-context-directions-trial',label:'助かったことと誤った案内の影響を比べる',success:'利便性のほか、選択や安全への影響も確認できました',run:guideContextDirectionsTrials.wider.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-directions-transfer':{button:'guide-context-directions-trial',label:'状況に合わせる仕組みを別の道具で考える',success:'何を手がかりにし、人がどう直せるかを別の場面でも選べました',run:guideContextDirectionsTrials.transfer.run},
+
  'sep-guide-river-observations-purpose':{button:'guide-river-observations-trial',label:'川の知らせを誰がいつ使うか調べる',success:'観測を暮らしの判断に結び付けられました',run:guideRiverObservationsTrials.purpose.run,draw:drawNoticeLogicTable},
  'sep-guide-river-observations-sample':{button:'guide-river-observations-trial',label:'測る間隔と消費電力量を比べる',success:'電力量と記録の両方の条件を満たす案を選べました',run:guideRiverObservationsTrials.sample.run,draw:drawNoticeLogicTable},
  'sep-guide-river-observations-validation':{button:'guide-river-observations-trial',label:'観測の方法と記録が足りない場所を調べる',success:'観測の数と資料の確かさを区別できました',run:guideRiverObservationsTrials.validation.run,draw:drawNoticeLogicTable},

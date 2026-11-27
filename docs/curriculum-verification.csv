@@ -853,3 +853,5 @@ SEP-Sustainability:topic:ka-core:6,guide-river-observations,docs/guide-river-obs
 SEP-Sustainability:outcome:ka-core:6,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
 SEP-Sustainability:outcome:ka-core:7,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
 SEP-Sustainability:outcome:ka-core:8,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Context:topic:ka-core:8,guide-context-directions,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,docs/guide-context-directions-audit.md
+SEP-Context:outcome:ka-core:9,guide-context-directions,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,docs/guide-context-directions-audit.md
