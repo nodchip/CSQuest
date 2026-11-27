@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {drawLanternSchedule,harborWorkTrials} from './harbor-work-span.js';
 import {drawSignAssignments,signPlanTallyMarkup,signPlanTrials} from './guide-study-plan.js';
 import {findingNotesMarkup,findingTrials} from './guide-study-findings.js';
 import {drawSignStudy,signStudyTrials} from './guide-sign-study.js';
@@ -4959,6 +4960,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'pdc-work-graph':{button:'harbor-work-span-trial',label:'つないだ矢印で試す',success:'答えを渡す順序を図にできました',run:harborWorkTrials.graph.run,draw:drawLanternSchedule},
+ 'pdc-work-timeline':{button:'harbor-work-span-trial',label:'二人で計算する',success:'同時に進められるところを分けられました',run:harborWorkTrials.timeline.run,draw:drawLanternSchedule},
+ 'pdc-work-bounds':{button:'harbor-work-span-trial',label:'一人の時間と最長経路を比べる',success:'仕事量とスパンを見分けられました',run:harborWorkTrials.bounds.run,draw:drawLanternSchedule},
+ 'pdc-work-repair':{button:'harbor-work-span-trial',label:'古い手順と比べる',success:'不要な待ちを外して１刻短くできました',run:harborWorkTrials.repair.run,draw:drawLanternSchedule},
+ 'pdc-work-grain':{button:'harbor-work-span-trial',label:'荷物の束を数える',success:'準備の回数を減らし、二人で分担できました',run:harborWorkTrials.grain.run},
  'hci-plan-register':{button:'guide-study-plan-trial',label:'調べ方を窓口へ預ける',success:'記録を開く前に調べ方を預けました',run:signPlanTrials.plan.run},
  'hci-plan-count':{button:'guide-study-plan-trial',label:'案ごとの達成を数える',success:'二組を決めた条件で数えられました',run:signPlanTrials.count.run},
  'hci-plan-test':{button:'guide-study-plan-trial',label:'割当を入れ替えて数える',success:'登録していた両側の検定ができました',run:signPlanTrials.test.run,draw:drawSignAssignments},

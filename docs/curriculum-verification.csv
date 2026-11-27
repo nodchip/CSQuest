@@ -573,3 +573,8 @@ PDC-Coordination:topic:cs-core:1.a,harbor-lock,docs/pdc-parallel-foundations-aud
 PDC-Coordination:outcome:cs-core:1,harbor-lock,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,docs/pdc-parallel-foundations-audit.md
 PDC-Algorithms:topic:cs-core:1.a,harbor-parallel-pipeline,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,docs/pdc-parallel-foundations-audit.md
 PDC-Algorithms:outcome:cs-core:2,valley-parallel-queries,docs/pdc-parallel-foundations-audit.md,tests/valley-parallel-queries.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Programs:topic:cs-core:3.e,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
+PDC-Programs:outcome:cs-core:1,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
+PDC-Coordination:topic:cs-core:1.b,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
+PDC-Evaluation:topic:ka-core:6.f,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
+PDC-Evaluation:outcome:ka-core:8,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md

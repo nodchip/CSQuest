@@ -1156,3 +1156,8 @@ PDC-Programs:トピック:CS Core:4a,harbor-count,検証済み,二人の読み�
 PDC-Coordination:トピック:CS Core:1a,harbor-lock,検証済み,鍵を手にしてから共有札を読む順を試す。別の課題ではすべての完了がそろってから終了する。,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,実装時の教材照合
 PDC-Algorithms:トピック:CS Core:1a,harbor-parallel-pipeline,検証済み,０や同じ値の別札も別々に変換し、二つの部分和をどちらからでも計算して合流する。実装は評価外。,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,実装時の教材照合
 PDC-Algorithms:学習成果:CS Core:2,valley-parallel-queries,検証済み,頁を重複なく分け、担当ごとの合計と件数から平均を求める作業を組み立てる。自由なコードは評価外。,docs/pdc-parallel-foundations-audit.md,tests/valley-parallel-queries.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:3e,harbor-work-span,検証済み,荷物12個を１・６・12個の束で扱い、２人の準備回数と完了時間を比べる。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
+PDC-Programs:学習成果:CS Core:1,harbor-work-span,検証済み,数値式の４作業を直接の依存で結び、二つの加算を同時に始める依存図を作る。任意のグラフ作成は評価外。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
+PDC-Coordination:トピック:CS Core:1b,harbor-work-span,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
+PDC-Evaluation:トピック:KA Core:6f,harbor-work-span,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
+PDC-Evaluation:学習成果:KA Core:8,harbor-work-span,検証済み,先にＡを終える必要がないＢを同時に開始し、正しい計算結果を保って８刻を７刻に短縮する。実機の診断や実装は評価外。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合

@@ -2665,7 +2665,7 @@ PDC-Communication:学習成果:KA Core:12,PDC,PDC-Communication,学習成果,KA 
 PDC-Communication:学習成果:KA Core:13,PDC,PDC-Communication,学習成果,KA Core,13,複製ストア上で障害時も map を維持するプログラム,部分,依頼190・193の複製の固定模型は関連例。実プラットフォーム上の耐障害プログラムは未評価。,coverage-pdc-communication.md,55,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:1,PDC,PDC-Coordination,トピック,CS Core,1,作業間の依存関係,部分,16・30・90で排他、循環、作業完了を比較。一般の依存関係は未評価。,coverage-pdc-coordination.md,11,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:1a,PDC,PDC-Coordination,トピック,CS Core,1a,依存により競合回避・終了を保証,検証済み,鍵を手にしてから共有札を読む順を試す。別の課題ではすべての完了がそろってから終了する。,coverage-pdc-coordination.md,12,原典照合結果は監査記録参照
-PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Core,1b,依存循環の回避・単調条件・不要な依存の除去,部分,30・631で鍵の循環と共通順序を比較。単調条件や一般の進行保証は未評価。,coverage-pdc-coordination.md,13,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Core,1b,依存循環の回避・単調条件・不要な依存の除去,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,coverage-pdc-coordination.md,13,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2,PDC,PDC-Coordination,トピック,CS Core,2,制御構造と設計パターン,部分,90・178・629で完了待ち、キュー、条件確認を操作。一般の制御や実装は未評価。,coverage-pdc-coordination.md,14,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:2a,PDC,PDC-Coordination,トピック,CS Core,2a,完了に基づくバリア・join・終了制御,部分,90でバリア、628で終了待ちを操作。一般の終了制御は未評価。,coverage-pdc-coordination.md,15,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Core,2b,キュー・生産者消費者,部分,178で容量１とセマフォを操作。一般のキューや実装は未評価。,coverage-pdc-coordination.md,16,原典照合結果は監査記録参照
@@ -2711,7 +2711,7 @@ PDC-Evaluation:トピック:KA Core:6b,PDC,PDC-Evaluation,トピック,KA Core,6
 PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6c,UML・TLA・プログラム論理等の道具,部分,439で２つの時相論理式を有限表現の循環に適用。実際の TLA ツール、UML や一般の論理の使用は未評価。,coverage-pdc-evaluation.md,17,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6d,PDC,PDC-Evaluation,トピック,KA Core,6d,敵対者・誤動作下の安全性・活性と通信の性質,部分,492で到着集中と送信元別制限を比較。層をまたぐ漏洩、入力検査や一般的な攻撃下の性質は未評価。,coverage-pdc-evaluation.md,18,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6e,正しさ・性能・資源・エネルギーの静的解析,部分,1288で固定された２主体の有限模型を状態探索し、更新喪失と鍵の効果を調べる。実プログラムや性能・資源・エネルギーの静的解析は未評価。,coverage-pdc-evaluation.md,19,原典照合結果は監査記録参照
-PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,部分,418で仕事の依存・段階と分担を操作。一般の DAG の解析や実行時性能は未評価。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,部分,15で更新喪失の順序を比較、1243で固定された記録の鍵による競合候補と誤警告を調査。実レース検出器、ロック依存検査、負荷試験や生成器を使う能力は未評価。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6h,PDC,PDC-Evaluation,トピック,KA Core,6h,スループット・待ち・競合・通信等の測定と比較,部分,437・492で模型、1286でブラウザ内の Worker 往復と処理量を実測。実ネットワーク・局所性・資源の分析は未評価。,coverage-pdc-evaluation.md,22,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6i,PDC,PDC-Evaluation,トピック,KA Core,6i,応用分野固有の分析・評価,未照合,特定領域の実システムに対する固有の評価手法は未確認。,coverage-pdc-evaluation.md,23,原典照合結果は監査記録参照
@@ -2722,7 +2722,7 @@ PDC-Evaluation:学習成果:CS Core:4,PDC,PDC-Evaluation,学習成果,CS Core,4,
 PDC-Evaluation:学習成果:CS Core:5,PDC,PDC-Evaluation,学習成果,CS Core,5,並列化の性能・エネルギーへの影響,部分,66・161で仮定の時間と電力を比較。実測と一般の説明は未評価。,coverage-pdc-evaluation.md,33,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:6,PDC,PDC-Evaluation,学習成果,CS Core,6,固定規模・変動規模での拡張と効率,部分,66・437・1052で固定・変動仕事量の模型を比較。逐次依存の緩和を含む一般的な分析や実測は未評価。,coverage-pdc-evaluation.md,34,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:7,PDC,PDC-Evaluation,学習成果,KA Core,7,多数の要求時の挙動の仕様・測定,部分,492で固定到着と回数制限を比較。実サービスの仕様策定と計測は未評価。,coverage-pdc-evaluation.md,35,原典照合結果は監査記録参照
-PDC-Evaluation:学習成果:KA Core:8,PDC,PDC-Evaluation,学習成果,KA Core,8,逐次ボトルネックの特定と修正,部分,66で準備の限界、715で準備の改善と増員を時間・予算で比較。実装や一般の特定と修正は未評価。,coverage-pdc-evaluation.md,36,原典照合結果は監査記録参照
+PDC-Evaluation:学習成果:KA Core:8,PDC,PDC-Evaluation,学習成果,KA Core,8,逐次ボトルネックの特定と修正,ゲーム内の代替評価を検証済み,先にＡを終える必要がないＢを同時に開始し、正しい計算結果を保って８刻を７刻に短縮する。実機の診断や実装は評価外。,coverage-pdc-evaluation.md,36,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:9,PDC,PDC-Evaluation,学習成果,KA Core,9,複数実装のスループットを実測比較,部分,1286で１枚ずつ・16枚ずつの Worker への送り方を２規模で実測。固定計算・逐次往復であり、一般の並列実装やネットワークは未評価。,coverage-pdc-evaluation.md,37,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:10,PDC,PDC-Evaluation,学習成果,KA Core,10,通信・データ遅延の問題を特定・修正,部分,1286で送信単位を切り替え、往復回数・初回応答と全体時間を実測。一般の実装の原因特定や修正は未評価。,coverage-pdc-evaluation.md,38,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:11,PDC,PDC-Evaluation,学習成果,KA Core,11,通信・データ遅延の問題を特定・修正,部分,原典の10と同文。1286で送信単位と実測を比較するが、一般の実装の原因特定や修正は未評価。,coverage-pdc-evaluation.md,39,原典照合結果は監査記録参照
@@ -2740,7 +2740,7 @@ PDC-Programs:トピック:CS Core:3a,PDC,PDC-Programs,トピック,CS Core,3a,�
 PDC-Programs:トピック:CS Core:3b,PDC,PDC-Programs,トピック,CS Core,3b,手続きによる複数活動の開始,部分,628で作業の生成と終了待ちを操作。実スレッドの生成は未評価。,coverage-pdc-programs.md,20,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:3c,PDC,PDC-Programs,トピック,CS Core,3c,イベントに反応する活動の開始,部分,452で知らせごとに活動を作る。実サービスや一般のイベント処理は未評価。,coverage-pdc-programs.md,21,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:3d,PDC,PDC-Programs,トピック,CS Core,3d,他の完了に依存する活動,検証済み,変換がそろうまでは集計を開始せず、両方の小計ができてから最終合計を求める。,coverage-pdc-programs.md,22,原典照合結果は監査記録参照
-PDC-Programs:トピック:CS Core:3e,PDC,PDC-Programs,トピック,CS Core,3e,粒度と活動開始の費用,部分,418で袋数と固定の準備時間を比較。実環境の費用・一般の粒度は未評価。,coverage-pdc-programs.md,23,原典照合結果は監査記録参照
+PDC-Programs:トピック:CS Core:3e,PDC,PDC-Programs,トピック,CS Core,3e,粒度と活動開始の費用,検証済み,荷物12個を１・６・12個の束で扱い、２人の準備回数と完了時間を比べる。,coverage-pdc-programs.md,23,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4a,PDC,PDC-Programs,トピック,CS Core,4a,順序のない動作の非決定性,検証済み,二人の読み・加算・書戻しの順を変え、同じ二つの更新の結果が１または２になることを試す。,coverage-pdc-programs.md,24,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4b,PDC,PDC-Programs,トピック,CS Core,4b,一貫性・安全性・原子性,部分,16・39で排他と競合順序を比較。一般の合意や一貫性は未評価。,coverage-pdc-programs.md,25,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4c,PDC,PDC-Programs,トピック,CS Core,4c,障害耐性,部分,502で成功・例外時の中止を比較。分散障害やビザンチン障害は未評価。,coverage-pdc-programs.md,26,原典照合結果は監査記録参照
@@ -2751,7 +2751,7 @@ PDC-Programs:トピック:KA Core:5c,PDC,PDC-Programs,トピック,KA Core,5c,�
 PDC-Programs:トピック:KA Core:5d,PDC,PDC-Programs,トピック,KA Core,5d,クラスタ・クラウド・伸縮,部分,1120で固定人数と手動の水平伸縮を比較。実クラスタ・クラウドの構成や自動調整は未評価。,coverage-pdc-programs.md,31,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5e,PDC,PDC-Programs,トピック,KA Core,5e,ネットワーク分散システム,部分,129・667で通信と複製の固定例。実網と一般の方式は未評価。,coverage-pdc-programs.md,32,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,量子・分子などの新技術,部分,677〜679で量子状態の固定模型。分子計算や実機は未評価。,coverage-pdc-programs.md,33,原典照合結果は監査記録参照
-PDC-Programs:学習成果:CS Core:1,PDC,PDC-Programs,学習成果,CS Core,1,数値式の並列化を DAG で表す,部分,418で４計算の依存を選び分担。一般の式や自由なグラフ作成は未評価。,coverage-pdc-programs.md,39,原典照合結果は監査記録参照
+PDC-Programs:学習成果:CS Core:1,PDC,PDC-Programs,学習成果,CS Core,1,数値式の並列化を DAG で表す,ゲーム内の代替評価を検証済み,数値式の４作業を直接の依存で結び、二つの加算を同時に始める依存図を作る。任意のグラフ作成は評価外。,coverage-pdc-programs.md,39,原典照合結果は監査記録参照
 PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一貫性・障害耐性と逐次実行の関係,部分,1043で逐次更新・競合・複製遅延と停止を比較。逐次の抽象モデルと実装装置の故障を区別し、自由な説明や一般の保証は未評価。,coverage-pdc-programs.md,40,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:3,PDC,PDC-Programs,学習成果,KA Core,3,イベントを効率的に数える関数を書く,部分,1121で毎回の共有更新と塔ごとの小計・集約を操作し、更新回数と途中の値を比較。実コードや実性能は評価しない。,coverage-pdc-programs.md,41,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:4,PDC,PDC-Programs,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,部分,130・419で分担・選択・集約を操作。実コードと一般の方式は評価しない。,coverage-pdc-programs.md,42,原典照合結果は監査記録参照

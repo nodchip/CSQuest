@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {harborWorkTrials} from './harbor-work-span.js';
 import {signPlanTrials} from './guide-study-plan.js';
 import {findingTrials} from './guide-study-findings.js';
 import {signStudyTrials} from './guide-sign-study.js';
@@ -2102,6 +2103,17 @@ export const newEntrances={
    {...scenario('他の旅人の記録も届きました。「押す前に何が開くか知りたい」というテーマは、どんな利用者に当てはまりますか？　ほかに共通した困りごとはありますか？',findingTrials.revise.choices,findingTrials.revise.answer,'すでに札を覚えた人の経験と、地図で橋を選ぶときに起きたことも反映します。'),operationTrial:'hci-findings-revise'},
    {...scenario('案内板と地図を別の係が作っています。どちらの係も改善点とその理由が分かるように、どんな報告にしますか？',findingTrials.report.choices,findingTrials.report.answer,'試した人と状況、観察の根拠、修正案を一緒に伝えます。'),operationTrial:'hci-findings-report'},
    {...scenario('次の試作で確認したい利用者の代表像を、記録から作ります。案内の札を設計する人に渡す案はどれですか？',findingTrials.persona.choices,findingTrials.persona.answer,'記録から分かる目標、状況、困った場面を組み合わせます。'),operationTrial:'hci-findings-persona'},
+  ]},
+ 'harbor-work-span':{region:'harbor',title:'港の灯りの計算を二人で分ける',goal:'必要な順番を図にし、二人で作業する時間を短くする',person:'ren',
+  endingAlt:'レンと灯り係がそれぞれ用意したランプを持ち寄り、港の灯台に灯りをともす',
+  intro:'船から見える灯台に灯りを戻すんだ。二つの小さな灯りの強さを測って、それをもとに灯台を調整するよ。先にそろえる数字と、二人で同時に出せる数字を分けよう。',
+  lesson:'有向非巡回グラフの矢印は、先に終わらせる仕事を表します。全作業の時間の合計が仕事量、依存をたどった最長時間がスパンです。本当に必要な順序を残し、準備時間と分担の偏りを考えて仕事の大きさを決めます。',
+  scenarios:[
+   {...scenario('灯りの強さは（２＋３）×（４＋２）＋１です。Ａで２＋３、Ｂで４＋２、Ｃで二つの答えの掛け算、Ｄで最後に１を足します。答えを直接渡す作業の間だけ、矢印を付けましょう。',harborWorkTrials.graph.choices,harborWorkTrials.graph.answer,'ＣはＡとＢの答えを使い、ＤはＣの答えを使います。'),operationTrial:'pdc-work-graph'},
+   {...scenario('Ａは４刻、Ｂは１刻、Ｃは２刻、Ｄは１刻かかります。二人が同時に作業できます。同じ強さを求める中で、できる仕事を早く始めるには？',harborWorkTrials.timeline.choices,harborWorkTrials.timeline.answer,'ＡとＢは同時に始められます。Ｃは両方を待ち、ＤはＣを待ちます。'),operationTrial:'pdc-work-timeline'},
+   {...scenario('一つの仕事をさらに分けることはできません。一人で行うときの時間の合計と、何人でも使えるときに依存のため残る時間は何刻ですか？',harborWorkTrials.bounds.choices,harborWorkTrials.bounds.answer,'全部の仕事の時間を足します。人を増やしても、矢印をたどる途中の時間は重ねられません。'),operationTrial:'pdc-work-bounds'},
+   {...scenario('古い手順ではＡが終わるまでＢを始められず、終わるまで８刻でした。結果を保ったまま、二人で作業する時間を短くするにはどの矢印を外しますか？',harborWorkTrials.repair.choices,harborWorkTrials.repair.answer,'ＡとＢは互いの答えを使いません。Ｃへつなぐ二本と、ＣからＤへの矢印は残します。'),operationTrial:'pdc-work-repair'},
+   {...scenario('次は荷物12個を二人で数えます。荷物はどれも１刻で数えられますが、束を受け取るたびに担当者自身の準備が１刻かかります。まとめ方を変えて、かかる時間を短くしましょう。',harborWorkTrials.grain.choices,harborWorkTrials.grain.answer,'一つの束を一人が担当します。二人に分けながら準備の回数を減らせる案を試します。'),operationTrial:'pdc-work-grain'},
   ]},
  'guide-study-plan':{region:'guide',title:'調査の約束を預けてから試す',goal:'比較の条件と検定方法を先に決め、結果を報告する',person:'marta',
   endingAlt:'マルタが封の付いた調査計画と、新しく調べた結果の記録を窓口で見せる',
