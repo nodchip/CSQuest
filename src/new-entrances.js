@@ -83,6 +83,7 @@ import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
+import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3316,6 +3317,18 @@ export const newEntrances={
    {...scenario('安く配るもの、作者が無料で配るもの、許可されずに写したものが、いくつかの場所で見つかりました。何を区別しますか？',guideCrossBorderRightsTrials.piracy.choices,[guideCrossBorderRightsTrials.piracy.answer],'値段だけでなく、どこで誰がどんな条件で配ったかを確認します。'),operationTrial:'sep-guide-cross-border-rights-piracy'},
    {...scenario('調べた資料には、疑わしい場所を見た回数や、鑑定に出された件数があります。EUIPO の報告も参考にすると、何を比べられますか？',guideCrossBorderRightsTrials.evidence.choices,[guideCrossBorderRightsTrials.evidence.answer],'数字が何を記録し、どの地域や時期を扱うかを見ます。'),operationTrial:'sep-guide-cross-border-rights-evidence'},
    {...scenario('外国から来た案内でも、許諾を確認して配り直せるものが見つかりました。どんな根拠や相談の窓口を用意しますか？',guideCrossBorderRightsTrials.response.choices,[guideCrossBorderRightsTrials.response.answer],'合法な利用を続け、確認できない場合は正規の方法や相談先を考えます。'),operationTrial:'sep-guide-cross-border-rights-response'},
+  ]},
+ 'guide-reading-controls':{region:'guide',title:'本を守る方法と読める条件を比べる',goal:'作品を保護する仕組みと読者や図書室が使い続けられる条件を選ぶ',person:'marta',
+  endingAlt:'マルタの図書室で旅人が読みやすい版を試し、作者と案内係が配る条件を確かめる',
+  intro:'町の読書室で、本に写しを作る条件や、読める人や場所を決める仕組みを使いたいそうです。作者、旅人、図書室の人が、どんなときに助かり、どこで使いづらくなるかを考えます。',
+  lesson:'作品を守る技術には、暗号化、透かし、複製と地域の制限などがあります。作者の条件と、読者が使いやすいこと、図書室が保存できることを見ます。法で例外がある場合は、作品と制度、利用の条件を確認し、正規に読める方法を探します。',
+  scenarios:[
+   {...sequence('本を守る技術として、暗号化、透かし、写しを扱う制限と、地域による条件があります。この順でどんな働きをするか選んでください。',guideReadingControlsTrials.controls.choices,guideReadingControlsTrials.controls.answer,'何を止めるかと、調べるために印を付けることを分けます。'),operationTrial:'sep-guide-reading-controls-controls'},
+   {...scenario('本の透かしには、配った先が分かる印が付いている場合があります。実際に誰が使ったか調べるとき、何を確認しますか？',guideReadingControlsTrials.evaluation.choices,[guideReadingControlsTrials.evaluation.answer],'透かしが入った記録と、誰がコピーを公開したかは別に確かめます。'),operationTrial:'sep-guide-reading-controls-evaluation'},
+   {...scenario('作者、購入した読者、図書室では、同じ本を使うために必要なことが違います。道具や提供元が変わった時も考えて、どんな比較をしますか？',guideReadingControlsTrials.interests.choices,[guideReadingControlsTrials.interests.answer],'正規に読める方法、保存、別の使い方や相談先を確かめます。'),operationTrial:'sep-guide-reading-controls-interests'},
+   {...scenario('本を開く仕組みのソースを公開していないそうです。秘密を守ることと、長く使えることについてどんな条件を見ますか？',guideReadingControlsTrials.secrecy.choices,[guideReadingControlsTrials.secrecy.answer],'秘密として保護する条件と、仕組みの保守や不具合を分けます。'),operationTrial:'sep-guide-reading-controls-secrecy'},
+   {...scenario('米国の1201条を例にします。作品の利用を認めることと、利用を制限する技術に関する法が、どんな関係にあるか読みましょう。',guideReadingControlsTrials.law.choices,[guideReadingControlsTrials.law.answer],'誰がどの行為に関わるかと、どんな場合に例外があるかを確認します。'),operationTrial:'sep-guide-reading-controls-law'},
+   {...scenario('町の読者が買った本の文字を読めず、図書室に相談しました。読者、作者と図書室が使える方法を調べるには、次に何をしますか？',guideReadingControlsTrials.response.choices,[guideReadingControlsTrials.response.answer],'別の版や正規の入手の方法、適用される制度を確かめます。'),operationTrial:'sep-guide-reading-controls-response'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

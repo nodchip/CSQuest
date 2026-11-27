@@ -911,3 +911,6 @@ SEP-IP:topic:ka-core:12,guide-training-sources,docs/guide-training-sources-audit
 SEP-IP:outcome:cs-core:4,guide-training-sources,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,docs/guide-training-sources-audit.md
 SEP-IP:topic:ka-core:9,guide-cross-border-rights,docs/guide-cross-border-rights-audit.md,tests/guide-cross-border-rights.test.js,docs/guide-cross-border-rights-audit.md
 SEP-IP:outcome:ka-core:15,guide-cross-border-rights,docs/guide-cross-border-rights-audit.md,tests/guide-cross-border-rights.test.js,docs/guide-cross-border-rights-audit.md
+SEP-IP:topic:ka-core:10,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
+SEP-IP:outcome:ka-core:16,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
+SEP-IP:outcome:ka-core:17,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md

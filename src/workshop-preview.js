@@ -83,6 +83,7 @@ import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
+import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4997,6 +4998,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-reading-controls-controls':{button:'guide-reading-controls-trial',label:'四つの働きを対応づける',success:'利用に関わる技術の違いを区別できました',run:guideReadingControlsTrials.controls.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-controls-evaluation':{button:'guide-reading-controls-trial',label:'透かしから分かることと記録を扱う条件を調べる',success:'印だけでは分からないことと個人情報を確認できました',run:guideReadingControlsTrials.evaluation.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-controls-interests':{button:'guide-reading-controls-trial',label:'作者、読者、保管する図書室それぞれの条件を比べる',success:'保護する目的と利用できる条件の両方を確認できました',run:guideReadingControlsTrials.interests.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-controls-secrecy':{button:'guide-reading-controls-trial',label:'仕組みを非公開にすることと保守を比べる',success:'秘密を保つ条件と記録や修正の条件を分けられました',run:guideReadingControlsTrials.secrecy.run},
+ 'sep-guide-reading-controls-law':{button:'guide-reading-controls-trial',label:'作品の権利と技術に関する規定を区別する',success:'作品の利用と技術の条件をそれぞれ確認できました',run:guideReadingControlsTrials.law.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-controls-response':{button:'guide-reading-controls-trial',label:'読みやすい版と継続できる提供方法を探す',success:'困ったときに相談して読める方法を選べました',run:guideReadingControlsTrials.response.run,draw:drawNoticeLogicTable},
+
  'sep-guide-cross-border-rights-licensing':{button:'guide-cross-border-rights-trial',label:'利用する地域と許諾を確かめる',success:'根拠と国や地域による扱いを確認できました',run:guideCrossBorderRightsTrials.licensing.run,draw:drawNoticeLogicTable},
  'sep-guide-cross-border-rights-roles':{button:'guide-cross-border-rights-trial',label:'条約と適用される制度を比べる',success:'どの仕組みで何を調べるか分かりました',run:guideCrossBorderRightsTrials.roles.run,draw:drawNoticeLogicTable},
  'sep-guide-cross-border-rights-local':{button:'guide-cross-border-rights-trial',label:'権利、サービスの責任と異議の条件を確認する',success:'異なる立場の手続を区別できました',run:guideCrossBorderRightsTrials.local.run,draw:drawNoticeLogicTable},

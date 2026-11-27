@@ -1484,3 +1484,6 @@ SEP-IP:トピック:KA Core:12,guide-training-sources,検証済み,資料の来�
 SEP-IP:学習成果:CS Core:4,guide-training-sources,検証済み,許諾と用途を照合し、出典や作者、出力の影響、保留と代替手段を含む利用案を選ぶ。,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,実装時の教材照合
 SEP-IP:トピック:KA Core:9,guide-cross-border-rights,検証済み,ベルヌ条約、TRIPS、WCT と国内法を区別し、米国512条の条件と通知や異議の役割を読む。,docs/guide-cross-border-rights-audit.md,tests/guide-cross-border-rights.test.js,実装時の教材照合
 SEP-IP:学習成果:KA Core:15,guide-cross-border-rights,検証済み,無断配布と正規利用、異なる国の配布、販売、価格・入手の条件を区別し、EUIPO のアクセス推計と実際の複製・損失の違いを確認する。,docs/guide-cross-border-rights-audit.md,tests/guide-cross-border-rights.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:10,guide-reading-controls,検証済み,暗号化、透かし、複製と地域の制限、ソースを秘密に管理する方式、正規利用と検証の問題を区別する。,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:16,guide-reading-controls,検証済み,四つの保護の働きと、作者、読者、図書室への費用・分かりやすさ・アクセシビリティ・保存・個人の記録への影響を比較する。,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:17,guide-reading-controls,検証済み,米国1201条が扱うアクセスの保護、作品の利用に関わる著作権の制限、特定の例外や適用条件、正規の別手段を区別する。,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,実装時の教材照合

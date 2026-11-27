@@ -3361,7 +3361,7 @@ SEP-IP:トピック:KA Core:6,SEP,SEP-IP,トピック,KA Core,6,哲学的基礎,
 SEP-IP:トピック:KA Core:7,SEP,SEP-IP,トピック,KA Core,7,著作権・特許・営業秘密・商標,検証済み,四種類が守る対象、権利が重なる場合、独立した発見、秘密管理、特許の公開や地域・期間を比べる。,coverage-sep-ip.md,15,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:8,SEP,SEP-IP,トピック,KA Core,8,著作権の限界,検証済み,米国のフェアユースの四要因と first sale を比較し、合法な同じ本の譲渡と新しい複製を区別する。,coverage-sep-ip.md,16,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:9,SEP,SEP-IP,トピック,KA Core,9,著作権執行に関わる法律・条約,検証済み,ベルヌ条約、TRIPS、WCT と国内法を区別し、米国512条の条件と通知や異議の役割を読む。,coverage-sep-ip.md,17,原典照合結果は監査記録参照
-SEP-IP:トピック:KA Core:10,SEP,SEP-IP,トピック,KA Core,10,海賊版・DRM 等,未照合,関連体験は未確認。,coverage-sep-ip.md,18,原典照合結果は監査記録参照
+SEP-IP:トピック:KA Core:10,SEP,SEP-IP,トピック,KA Core,10,海賊版・DRM 等,検証済み,暗号化、透かし、複製と地域の制限、ソースを秘密に管理する方式、正規利用と検証の問題を区別する。,coverage-sep-ip.md,18,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:11,SEP,SEP-IP,トピック,KA Core,11,オープンソース運動の道徳・法的基礎,検証済み,学び、変更、協力や再配布の目的、OSI の定義と著作権に基づく許諾、LGPL と AGPL の例、共同の判断を比べる。,coverage-sep-ip.md,19,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:12,SEP,SEP-IP,トピック,KA Core,12,他者のデータを用いるシステム,検証済み,資料の来歴、利用の許諾、学習と生成の段階、出力と元の表現、著作権への対応、作者の相談を点検する。,coverage-sep-ip.md,20,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:1,SEP,SEP-IP,学習成果,CS Core,1,デジタル著作権侵害の法令・判例を説明し批評,ゲーム内の代替評価を検証済み,Google 対 Oracle の仮定と利用の結論、ReDigi の複製権、EU UsedSoft のプログラムに関する条件と法域を区別する。,coverage-sep-ip.md,26,原典照合結果は監査記録参照
@@ -3379,8 +3379,8 @@ SEP-IP:学習成果:KA Core:12,SEP,SEP-IP,学習成果,KA Core,12,法的保護�
 SEP-IP:学習成果:KA Core:13,SEP,SEP-IP,学習成果,KA Core,13,fair use と first sale による分析,ゲーム内の代替評価を検証済み,米国での批評の抜粋、所有する適法な一冊の譲渡、デジタル転送で作られる複製を区別する。,coverage-sep-ip.md,38,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:14,SEP,SEP-IP,学習成果,KA Core,14,オープンソース運動の目的と他分野への影響,ゲーム内の代替評価を検証済み,利用する人の自由を識別し、説明、部品や工具、検証と修理の機会を確かめる例に応用する。,coverage-sep-ip.md,39,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:15,SEP,SEP-IP,学習成果,KA Core,15,海賊版の国際性を要約,ゲーム内の代替評価を検証済み,無断配布と正規利用、異なる国の配布、販売、価格・入手の条件を区別し、EUIPO のアクセス推計と実際の複製・損失の違いを確認する。,coverage-sep-ip.md,40,原典照合結果は監査記録参照
-SEP-IP:学習成果:KA Core:16,SEP,SEP-IP,学習成果,KA Core,16,DRM を複数の立場から批評,未照合,関連体験は未確認。,coverage-sep-ip.md,41,原典照合結果は監査記録参照
-SEP-IP:学習成果:KA Core:17,SEP,SEP-IP,学習成果,KA Core,17,回避禁止法を議論,未照合,法域を指定した教材は未確認。,coverage-sep-ip.md,42,原典照合結果は監査記録参照
+SEP-IP:学習成果:KA Core:16,SEP,SEP-IP,学習成果,KA Core,16,DRM を複数の立場から批評,ゲーム内の代替評価を検証済み,四つの保護の働きと、作者、読者、図書室への費用・分かりやすさ・アクセシビリティ・保存・個人の記録への影響を比較する。,coverage-sep-ip.md,41,原典照合結果は監査記録参照
+SEP-IP:学習成果:KA Core:17,SEP,SEP-IP,学習成果,KA Core,17,回避禁止法を議論,ゲーム内の代替評価を検証済み,米国1201条が扱うアクセスの保護、作品の利用に関わる著作権の制限、特定の例外や適用条件、正規の別手段を区別する。,coverage-sep-ip.md,42,原典照合結果は監査記録参照
 SEP-Privacy:トピック:CS Core:1,SEP,SEP-Privacy,トピック,CS Core,1,広範なデータ収集の影響,検証済み,門と料金の記録、顔の照合・携帯端末、クラウドと AI における収集と再利用の影響を操作し、不要な項目を減らす。,coverage-sep-privacy.md,9,原典照合結果は監査記録参照
 SEP-Privacy:トピック:CS Core:2,SEP,SEP-Privacy,トピック,CS Core,2,匿名性・仮名性・身元,検証済み,番号・対応表・追加情報によって識別できる条件を比較し、匿名性と仮名性を区別する。 [検証記録](endgame-privacy-audit.md),coverage-sep-privacy.md,10,原典照合結果は監査記録参照
 SEP-Privacy:トピック:CS Core:3,SEP,SEP-Privacy,トピック,CS Core,3,技術による保護,検証済み,本文を開く場所、メタデータ、端末の扱いを暗号化の方式ごとに比較し、局所差分プライバシーの確率比と精度を調べる。,coverage-sep-privacy.md,11,原典照合結果は監査記録参照
