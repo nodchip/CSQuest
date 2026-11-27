@@ -1,3 +1,4 @@
+import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
@@ -5183,6 +5184,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-induction-through-trees-base":{button:'workshop-induction-through-trees-trial',label:"一つの葉で証明を始める",success:"一番小さな形で性質を示せました。",run:workshopInductionThroughTreesTrials.base.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-induction-through-trees-combine":{button:'workshop-induction-through-trees-trial',label:"小さい式の性質を組み合わせる",success:"二つから全体へ性質をつなげました。",run:workshopInductionThroughTreesTrials.combine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-induction-through-trees-examples":{button:'workshop-induction-through-trees-trial',label:"組み立てた性質を実行例で確かめる",success:"固定の実行も性質と一致しました。",run:workshopInductionThroughTreesTrials.examples.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-induction-through-trees-scope":{button:'workshop-induction-through-trees-trial',label:"任意の式に通用する範囲を決める",success:"証明が使える構文の範囲を確認できました。",run:workshopInductionThroughTreesTrials.scope.run,draw:drawNoticeLogicTable},
  "fpl-workshop-functions-with-free-names-bindings":{button:'workshop-functions-with-free-names-trial',label:"束縛名を変えてから引数を渡す",success:"自由な名前を保って簡約できました。",run:workshopFunctionsWithFreeNamesTrials.bindings.run,draw:drawNoticeLogicTable},
  "fpl-workshop-functions-with-free-names-construction":{button:'workshop-functions-with-free-names-trial',label:"二度適用する関数の式を組む",success:"受け取るものと適用する順を選べました。",run:workshopFunctionsWithFreeNamesTrials.construction.run,draw:drawNoticeLogicTable},
  "fpl-workshop-functions-with-free-names-evaluation":{button:'workshop-functions-with-free-names-trial',label:"式を正規形まで簡約する",success:"簡約を続けて最後の式を確かめられました。",run:workshopFunctionsWithFreeNamesTrials.evaluation.run,draw:drawNoticeLogicTable},

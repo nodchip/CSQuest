@@ -1,3 +1,4 @@
+import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
@@ -5381,6 +5382,16 @@ export const newEntrances={
    {...scenario("自由なyを渡す前に、内側ですでに使う名前yをどう扱いますか？",workshopFunctionsWithFreeNamesTrials.bindings.choices,[workshopFunctionsWithFreeNamesTrials.bindings.answer],"自由なyを、内側の別の意味に結び付けないようにします。"),operationTrial:"fpl-workshop-functions-with-free-names-bindings"},
    {...scenario("同じ関数fを、受け取った値xに二度使う式を選びます。",workshopFunctionsWithFreeNamesTrials.construction.choices,[workshopFunctionsWithFreeNamesTrials.construction.answer],"一度目の値を二度目の引数にします。"),operationTrial:"fpl-workshop-functions-with-free-names-construction"},
    {...scenario("恒等関数を二度使う式にaを渡します。何が正規形に残りますか？",workshopFunctionsWithFreeNamesTrials.evaluation.choices,[workshopFunctionsWithFreeNamesTrials.evaluation.answer],"簡約できる関数の適用がまだ残っているかを見ます。"),operationTrial:"fpl-workshop-functions-with-free-names-evaluation"},
+  ]},
+ 'workshop-induction-through-trees':{region:'workshop',title:"葉から組み上げて、すべての式の性質を調べる",goal:"一つの数で調べた性質を、左右に結び付けた式にも確かめよう。",person:'lira',
+  endingAlt:"見習いが木の葉から枝を組み、師匠とつなぎ目を確かめる。",
+  intro:"数の札を葉にして、二つを足す式を枝でつないでいきます。すべての葉に書いた数を1増やすと、全体の計算結果はどれだけ増えるでしょうか。葉と枝の規則を使って確かめます。",
+  lesson:"構造的帰納法は、まず一番小さな式を調べ、次に式を作る規則ごとに、部分式で成り立つ性質から全体の性質を導きます。実行例で結果を確かめた後、規則のすべての場合に根拠があるか調べます。",
+  scenarios:[
+   {...scenario("式が一つの数字だけの場合、増える数はどう確かめますか？",workshopInductionThroughTreesTrials.base.choices,[workshopInductionThroughTreesTrials.base.answer],"この式にある葉は一つです。"),operationTrial:"fpl-workshop-induction-through-trees-base"},
+   {...scenario("二つの小さな式を足す場合、何を仮定して全体の性質を導きますか？",workshopInductionThroughTreesTrials.combine.choices,[workshopInductionThroughTreesTrials.combine.answer],"左右は全体より小さい式です。"),operationTrial:"fpl-workshop-induction-through-trees-combine"},
+   {...scenario("葉の数が3、もとの値が6の式で、各葉を1増やすとどうなりますか？",workshopInductionThroughTreesTrials.examples.choices,[workshopInductionThroughTreesTrials.examples.answer],"葉の数は変えず、書かれた値だけを変えます。"),operationTrial:"fpl-workshop-induction-through-trees-examples"},
+   {...scenario("この証明の範囲として、どの式を含められますか？",workshopInductionThroughTreesTrials.scope.choices,[workshopInductionThroughTreesTrials.scope.answer],"式の作り方と、示した規則を見ます。"),operationTrial:"fpl-workshop-induction-through-trees-scope"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
