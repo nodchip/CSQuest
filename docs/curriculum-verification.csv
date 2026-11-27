@@ -864,3 +864,7 @@ SEP-Context:topic:cs-core:4,guide-accessible-services,docs/guide-accessible-serv
 SEP-Context:topic:ka-core:7,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
 SEP-Context:outcome:cs-core:2,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
 SEP-Context:outcome:ka-core:8,guide-accessible-services,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,docs/guide-accessible-services-audit.md
+SEP-Context:topic:cs-core:3,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
+SEP-Context:outcome:cs-core:3,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
+SEP-Context:outcome:ka-core:6,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
+SEP-Context:outcome:ka-core:7,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md

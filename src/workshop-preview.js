@@ -73,6 +73,7 @@ import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
+import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4980,6 +4981,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-civic-review-communication':{button:'guide-civic-review-trial',label:'誰が何を伝えるかを確かめる',success:'公の知らせ、相談、本人の手続を分けて選べました',run:guideCivicReviewTrials.communication.run,draw:drawNoticeLogicTable},
+ 'sep-guide-civic-review-service':{button:'guide-civic-review-trial',label:'現地で申込みにかかる手順と条件を調べる',success:'住民の事情と、支援を受ける目的に合う条件を見つけられました',run:guideCivicReviewTrials.service.run,draw:drawNoticeLogicTable},
+ 'sep-guide-civic-review-biometric':{button:'guide-civic-review-trial',label:'二種類の誤りを割合で比べる',success:'本人と別人について、間違え方と割合を区別できました',run:guideCivicReviewTrials.biometric.run,draw:drawNoticeLogicTable},
+ 'sep-guide-civic-review-review':{button:'guide-civic-review-trial',label:'自動の結果を人が確かめる手順を選ぶ',success:'別の証拠や、本人が訂正を求める手段を残せました',run:guideCivicReviewTrials.review.run,draw:drawNoticeLogicTable},
+ 'sep-guide-civic-review-ballots':{button:'guide-civic-review-trial',label:'投票の秘密と集計を確かめる方法を選ぶ',success:'利用する人が票を選べて、集めた結果も調べられる条件を選べました',run:guideCivicReviewTrials.ballots.run,draw:drawNoticeLogicTable},
+ 'sep-guide-civic-review-compare':{button:'guide-civic-review-trial',label:'支援と投票の手続を比べ、監督を決める',success:'使える条件と、問題が起きた時の別の手段を選べました',run:guideCivicReviewTrials.compare.run,draw:drawNoticeLogicTable},
+
  'sep-guide-accessible-services-assumptions':{button:'guide-accessible-services-trial',label:'受付を作った時の前提を調べる',success:'使う人の操作と、作る人が考えた条件の違いを見つけられました',run:guideAccessibleServicesTrials.assumptions.run,draw:drawNoticeLogicTable},
  'sep-guide-accessible-services-contrast':{button:'guide-accessible-services-trial',label:'普通の文字と背景の比を比べる',success:'文字と背景の比を確認できました',run:guideAccessibleServicesTrials.contrast.run,draw:drawNoticeLogicTable},
  'sep-guide-accessible-services-interactions':{button:'guide-accessible-services-trial',label:'同じ手続きを別の方法で試す',success:'操作方法や知らせ方が違っても使えるか確認できました',run:guideAccessibleServicesTrials.interactions.run,draw:drawNoticeLogicTable},

@@ -1437,3 +1437,7 @@ SEP-Context:トピック:CS Core:4,guide-accessible-services,検証済み,手続
 SEP-Context:トピック:KA Core:7,guide-accessible-services,検証済み,WCAG 2.1 のコントラスト、キーボード、折り返し、読み上げの例と、米国 ADA Title II の技術基準の適用範囲を区別する。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
 SEP-Context:学習成果:CS Core:2,guide-accessible-services,検証済み,画面、入力、視覚に頼る状況通知、地域の言葉や知識を仮定して手続きが止まる場面を対応づける。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:8,guide-accessible-services,検証済み,異なる経験を持つ人が職場で発言しにくいことや、開発チームが利用条件を見落とすことを区別し、決定や評価への参加を選ぶ。,docs/guide-accessible-services-audit.md,tests/guide-accessible-services.test.js,実装時の教材照合
+SEP-Context:トピック:CS Core:3,guide-civic-review,検証済み,支援の本人確認、AI の候補と資格、公共の場所での照合、異議と独立した証拠の条件を確認する。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
+SEP-Context:学習成果:CS Core:3,guide-civic-review,検証済み,支援を受ける目的や生活・接続・窓口、誤って本人を通さない影響、地域の制度と監督が設計にどう関係するかを選ぶ。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
+SEP-Context:学習成果:KA Core:6,guide-civic-review,検証済み,行政から住民への公開、住民から行政への意見や申請、住民同士の相談と、それぞれの公開範囲を対応づける。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
+SEP-Context:学習成果:KA Core:7,guide-civic-review,検証済み,支援と投票それぞれで、アクセス・秘密・独立した確認・訂正と、停止時の手段を比較する。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合

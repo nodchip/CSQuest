@@ -73,6 +73,7 @@ import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
+import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3089,6 +3090,18 @@ export const newEntrances={
    {...scenario('現実の公共機関には、ウェブやアプリを使えるようにする規則があります。技術の基準と、その基準を求める規則はどう調べますか？',guideAccessibleServicesTrials.laws.choices,[guideAccessibleServicesTrials.laws.answer],'何に対する技術基準か、どの制度のどの組織に適用されるかを区別します。'),operationTrial:'sep-guide-accessible-services-laws'},
    {...scenario('これまでは、受付を作る係も町の窓口と同じ道具や言葉を使っていました。新しい試行には、どんな経験や意見を含めて仕事を進めますか？',guideAccessibleServicesTrials.team.choices,[guideAccessibleServicesTrials.team.answer],'開発の場で話せる条件や、誰の使い方が製品に反映されるかを考えます。'),operationTrial:'sep-guide-accessible-services-team'},
    {...scenario('受付を修正して終わりにせず、町で手続きが使えるかを続けて調べます。どんな方法で確認し、困ったときに何を残しますか？',guideAccessibleServicesTrials.access.choices,[guideAccessibleServicesTrials.access.answer],'いろいろな道具で目的を果たせるか、相談や別の手段も確かめます。'),operationTrial:'sep-guide-accessible-services-access'},
+  ]},
+ 'guide-civic-review':{region:'guide',title:'町の申込みと投票を確かめられるようにする',goal:'町の手続を比べ、機械の結果を人が確認し、直せる方法を選ぶ',person:'marta',
+  endingAlt:'町の広間で住民が申込みの確認を受け、別の台では複数の当番が投票の記録と集計を照合する',
+  intro:'町は、支援の申込みと、広場の使い方を決める投票に、新しい道具を使う案を考えています。便利なところを取り入れて、申込みや票を確かめられるようにするにはどうすればよいでしょうか。',
+  lesson:'公の知らせ、住民同士の相談、本人の手続、投票には、それぞれ守る条件があります。AI や生体情報を使うときは、誤りを調べ、機械とは別の証拠で人が確かめ、異議や他の手段を用意します。投票の秘密と、票を本人や監査する人が確かめられることも考えます。',
+  scenarios:[
+   {...scenario('町から締切を知らせ、住民が倉庫の使い方を話し合い、支援を希望する人には受付を知らせます。誰から誰へ、何を伝えるかに合わせてどう分けますか？',guideCivicReviewTrials.communication.choices,[guideCivicReviewTrials.communication.answer],'公開の知らせと、本人に知らせる記録の範囲を分けます。'),operationTrial:'sep-guide-civic-review-communication'},
+   {...scenario('窓口の支援申込みを、家からもできるようにしたいそうです。回線や本人確認、働く時刻の違いがある中で、何を調べますか？',guideCivicReviewTrials.service.choices,[guideCivicReviewTrials.service.answer],'役所の仕事がしやすいかに加え、住民の手続が続けられるかを見ます。'),operationTrial:'sep-guide-civic-review-service'},
+   {...scenario('顔が同じ人かという照合を、明るい窓口と暗い場所で試しました。本人を通さなかった数と、別の人を通した数をどう比べますか？',guideCivicReviewTrials.biometric.choices,[guideCivicReviewTrials.biometric.answer],'率を比べる時は、条件ごとに何回試したうちの何回かを見ます。'),operationTrial:'sep-guide-civic-review-biometric'},
+   {...scenario('顔の照合や AI の提案を、支援を受けられる人の判断にも使う案が出ています。機械が誤った場合でも、誰が何を確認し、本人は何ができますか？',guideCivicReviewTrials.review.choices,[guideCivicReviewTrials.review.answer],'本人を確認する仕事と、支援の条件を確認する仕事を考えます。'),operationTrial:'sep-guide-civic-review-review'},
+   {...scenario('町の投票で選択を画面に表示して、機械で数えることを考えています。誰に投票したかを秘密にして、記録と集計を確かめるには何を調べますか？',guideCivicReviewTrials.ballots.choices,[guideCivicReviewTrials.ballots.answer],'本人が投票の記録を確かめられることと、後で独立して点検できることを考えます。'),operationTrial:'sep-guide-civic-review-ballots'},
+   {...scenario('道具がある場合と止まった場合を含め、支援の申込みと投票に使う仕組みを比べます。町はどんな結果と対応を確認しておくとよいでしょうか？',guideCivicReviewTrials.compare.choices,[guideCivicReviewTrials.compare.answer],'誰が使えるか、誤りや通信の問題が起きた時、誰が調べられるかを考えます。'),operationTrial:'sep-guide-civic-review-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
