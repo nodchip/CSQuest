@@ -1428,9 +1428,9 @@ FPL-Run-Time:トピック:Non-core:7,FPL,FPL-Run-Time,トピック,Non-core,7,�
 FPL-Run-Time:トピック:Non-core:8,FPL,FPL-Run-Time,トピック,Non-core,8,手動・回収・参照計数・リージョン,検証済み,手動の確保と解放、マーク・スイープ、移動と参照更新を伴うコピー、参照計数の循環、リージョンによる一括解放を試す。,coverage-fpl-run-time.md,16,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:9,FPL,FPL-Run-Time,トピック,Non-core,9,JIT・動的再コンパイル,検証済み,実行時の観測、1回目の翻訳、前提が外れた時の復帰、観測を追加した再コンパイルの順を試す。,coverage-fpl-run-time.md,17,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:10,FPL,FPL-Run-Time,トピック,Non-core,10,初期化等の OS とのインターフェース,検証済み,OS・ローダーとCランタイムの起動、引数・環境・別々の標準ストリーム・終了の受け渡しを追う。,coverage-fpl-run-time.md,18,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:11,FPL,FPL-Run-Time,トピック,Non-core,11,言語間相互運用・引数とデータ表現,部分,831で共通形式の数値交換。実言語の引数渡しや呼出し規約は未評価。,coverage-fpl-run-time.md,19,原典照合結果は監査記録参照・親子重複候補
-FPL-Run-Time:トピック:Non-core:11a,FPL,FPL-Run-Time,トピック,Non-core,11a,バイト順,部分,460・831で２バイトの順序を比較。実機全般は未評価。,coverage-fpl-run-time.md,20,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:11b,FPL,FPL-Run-Time,トピック,Non-core,11b,配列等の複合データ配置,部分,173で行優先・列優先の固定例。言語間交換は未評価。,coverage-fpl-run-time.md,21,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:11,FPL,FPL-Run-Time,トピック,Non-core,11,言語間相互運用・引数とデータ表現,検証済み,PythonとC間で配列の参照、行数、戻り値を扱い、共通の配置とバイト順を子項目で確認する。[検証記録](workshop-exchanged-tiles-audit.md),coverage-fpl-run-time.md,19,原典照合結果は監査記録参照・親子重複候補
+FPL-Run-Time:トピック:Non-core:11a,FPL,FPL-Run-Time,トピック,Non-core,11a,バイト順,検証済み,同じ12 34を異なる順で解釈して4660・13330を得、メモリで使う順と送り先の約束を区別する。,coverage-fpl-run-time.md,20,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:11b,FPL,FPL-Run-Time,トピック,Non-core,11b,配列等の複合データ配置,検証済み,Cの16ビットの二次元配列をPythonから渡し、行と列の位置・行数と、行間隔6バイトを照合する。,coverage-fpl-run-time.md,21,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:12,FPL,FPL-Run-Time,トピック,Non-core,12,クラスロード・スレッド・セキュリティ検査等の VM 機能,部分,787で仮想機械向け中間コードと対応する実行環境の固定模型。実 VM の各機能は未評価。,coverage-fpl-run-time.md,22,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:13,FPL,FPL-Run-Time,トピック,Non-core,13,サンドボックス,部分,依頼1207で固定 iframe のオリジン設定と親文書へのアクセスを実際に比較。実行環境全般や完全な隔離は未評価。,coverage-fpl-run-time.md,23,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:1,FPL,FPL-Run-Time,学習成果,Non-core,1,自動メモリ管理の利点と限界,ゲーム内の代替評価を検証済み,手動で全ての使用終了時点を決めずに回収する利点と、停止や記憶、自動では回収時点を選べない制約を比べる。,coverage-fpl-run-time.md,29,原典照合結果は監査記録参照

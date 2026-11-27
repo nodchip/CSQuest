@@ -1760,3 +1760,5 @@ FPL-Run-Time:トピック:Non-core:10,workshop-starting-tools,検証済み,OS・
 FPL-Run-Time:学習成果:Non-core:7,workshop-starting-tools,検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:9,workshop-recompiling-tools,検証済み,実行時の観測、1回目の翻訳、前提が外れた時の復帰、観測を追加した再コンパイルの順を試す。,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:5,workshop-recompiling-tools,検証済み,安定する場合と入力が変わる場合の準備・実行・頻繁な再コンパイルの費用、状態の復元と追加記憶を比較する。,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:11a,workshop-exchanged-tiles,検証済み,同じ12 34を異なる順で解釈して4660・13330を得、メモリで使う順と送り先の約束を区別する。,docs/workshop-exchanged-tiles-audit.md,tests/workshop-exchanged-tiles.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:11b,workshop-exchanged-tiles,検証済み,Cの16ビットの二次元配列をPythonから渡し、行と列の位置・行数と、行間隔6バイトを照合する。,docs/workshop-exchanged-tiles-audit.md,tests/workshop-exchanged-tiles.test.js,実装時の教材照合

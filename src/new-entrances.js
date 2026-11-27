@@ -41,6 +41,7 @@ import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
+import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4466,6 +4467,16 @@ export const newEntrances={
    {...sequence('箱Aを何度も使い、速い処理を作れました。そのあと箱Bを受け取りました。最初の観測、前提の違い、次の翻訳を順に並べてください。',workshopRecompilingToolsTrials.order.choices,workshopRecompilingToolsTrials.order.answer,'新しい形でよく使う処理を調べ直すには、安全に続けられる手順が必要です。'),operationTrial:'fpl-workshop-recompiling-tools-order'},
    {...scenario('Aを20回、AとBを4回ずつ切り替える仕事、毎回切り替える仕事を比べます。どんな場合に合計の負担が減りますか？',workshopRecompilingToolsTrials.costs.choices,[workshopRecompilingToolsTrials.costs.answer],'翻訳の費用も数え、速い処理を何回使えたかを確かめます。'),operationTrial:'fpl-workshop-recompiling-tools-costs'},
    {...scenario('速い処理を使っている途中で前提が変わりました。いまの仕事を正しく終え、次の仕事に備えるために何を保ちますか？',workshopRecompilingToolsTrials.strategies.choices,[workshopRecompilingToolsTrials.strategies.answer],'途中で使った値と、どの入力が来たかの情報を分けて考えます。'),operationTrial:'fpl-workshop-recompiling-tools-strategies'},
+  ]},
+ 'workshop-exchanged-tiles':{region:'workshop',title:'二つの言語で同じ数の箱を受け渡す',goal:'型と行数をそろえ、どの順に値を置くか確かめよう。',person:'lira',
+  endingAlt:'案内役と旅人が、粒を二列に置いた浅い盆を、形の違う二台の道具へ順に渡す。',
+  intro:'工房では二つの言語の道具を一緒に使います。数が二行に並んだ箱から同じ値を読めるよう、要素の大きさ、置く順、渡すものをそろえてください。別の工房へ箱の内容を送るときの方法も考えます。',
+  lesson:'言語の異なるプログラム間で値を渡すには、引数と戻る値の型、配列の形、何個の要素を読むかをそろえます。バイト順は、一つの数の中で上位と下位をどちらから並べるかです。配列を行から並べる順とは別の約束です。外へ送るときは値をバイト列などの形にして、相手が読める情報を添えます。',
+  scenarios:[
+   {...scenario('Pythonから、Cの道具へ3枚一組の行を二つ渡します。各数が16ビットなら、何を引数にし、何を結果として受け取りますか？',workshopExchangedTilesTrials.agreement.choices,[workshopExchangedTilesTrials.agreement.answer],'タイプと行の形、行数を別々に確かめます。'),operationTrial:'fpl-workshop-exchanged-tiles-agreement'},
+   {...scenario('数が1、2、3と4、5、6の二行です。一つ2バイトで行ごとに並べたら、2行目の真ん中は先頭からどれだけ先ですか？',workshopExchangedTilesTrials.layout.choices,[workshopExchangedTilesTrials.layout.answer],'前の行を一つ飛ばし、その行で目的の列まで進みます。'),operationTrial:'fpl-workshop-exchanged-tiles-layout'},
+   {...scenario('二枚の札に 12 34 と16進で書かれています。どちらが上位かを変えると、全体でいくつになりますか？',workshopExchangedTilesTrials.endianness.choices,[workshopExchangedTilesTrials.endianness.answer],'上位にした札は重み256、下位の札は重み1で読みます。'),operationTrial:'fpl-workshop-exchanged-tiles-endianness'},
+   {...scenario('同じ工房でCを呼ぶ場合と、遠くへ箱の内容を伝える場合があります。箱の場所をそのまま渡して読めますか？',workshopExchangedTilesTrials.transfer.choices,[workshopExchangedTilesTrials.transfer.answer],'呼ぶ側と呼ばれた側が同じ記憶を使うかどうかを確かめます。'),operationTrial:'fpl-workshop-exchanged-tiles-transfer'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
