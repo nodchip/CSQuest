@@ -1,3 +1,4 @@
+import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
@@ -5297,6 +5298,15 @@ export const newEntrances={
    {...scenario("引き算が二回続く場合、どちらからまとめるとどう変わりますか？",workshopExpressionRulesTrials.associativity.choices,[workshopExpressionRulesTrials.associativity.answer],"括弧に入る数を見ます。"),operationTrial:"fpl-workshop-expression-rules-associativity"},
    {...scenario("値を返すときに記録する関数は、JavaScriptで何から呼ばれますか？",workshopExpressionRulesTrials.evaluation.choices,[workshopExpressionRulesTrials.evaluation.answer],"演算のまとまりと、値を取る順番を分けます。"),operationTrial:"fpl-workshop-expression-rules-evaluation"},
    {...scenario("規則の違いで観測が変わる例を選びます。",workshopExpressionRulesTrials.cases.choices,[workshopExpressionRulesTrials.cases.answer],"答え、呼出し順、途中の更新も比べます。"),operationTrial:"fpl-workshop-expression-rules-cases"},
+  ]},
+ 'workshop-delayed-decisions':{region:'workshop',title:"必要になったときだけ道具を動かす",goal:"値を先に作る場合と、選んだ操作だけを後で動かす場合を比べよう。",person:'lira',
+  endingAlt:"見習いが二つある操作のうち片方を選び、その先にある灯りだけが灯る。",
+  intro:"工房の灯りには二つの手続きがあります。選ぶ前に両方を動かすと、使わない側の仕掛けにまで触れてしまいます。必要になってから計算する例も試しましょう。",
+  lesson:"先行評価では必要かを判断する前に値を作ります。遅延評価では必要になったときに値を求められます。手続きを受け取る独自の選択や、終わりのない列から一部だけを取り出す処理に使えます。",
+  scenarios:[
+   {...scenario("値を先に作る場合と、手続きだけを渡す場合はどう変わりますか？",workshopDelayedDecisionsTrials.timing.choices,[workshopDelayedDecisionsTrials.timing.answer],"選ぶ関数へ渡す前に行うことと、選んだ後を比較します。"),operationTrial:"fpl-workshop-delayed-decisions-timing"},
+   {...scenario("選ばない側の手続きで異常が起きます。点灯する側だけ動かすにはどうしますか？",workshopDelayedDecisionsTrials.unused.choices,[workshopDelayedDecisionsTrials.unused.answer],"手続きの選択と実行を分けます。"),operationTrial:"fpl-workshop-delayed-decisions-unused"},
+   {...scenario("終わりを決めていない列から最初の3個を受け取ります。いつ止めればよいですか？",workshopDelayedDecisionsTrials.streams.choices,[workshopDelayedDecisionsTrials.streams.answer],"足りない分だけ次の値を求めます。"),operationTrial:"fpl-workshop-delayed-decisions-streams"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
@@ -5175,6 +5176,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-delayed-decisions-timing":{button:'workshop-delayed-decisions-trial',label:"値を求める時点を比べる",success:"どの側の操作を呼ぶか確認できました。",run:workshopDelayedDecisionsTrials.timing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-delayed-decisions-unused":{button:'workshop-delayed-decisions-trial',label:"必要な側だけ実行する",success:"使わない処理を呼ばずに点灯できました。",run:workshopDelayedDecisionsTrials.unused.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-delayed-decisions-streams":{button:'workshop-delayed-decisions-trial',label:"必要な個数だけ値を作る",success:"全体を待たずに必要な値を取り出せました。",run:workshopDelayedDecisionsTrials.streams.run,draw:drawNoticeLogicTable},
  "fpl-workshop-expression-rules-precedence":{button:'workshop-expression-rules-trial',label:"優先した演算と結果を照合する",success:"まとまりと値が変わることを確認できました。",run:workshopExpressionRulesTrials.precedence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-expression-rules-associativity":{button:'workshop-expression-rules-trial',label:"同じ演算のまとまりを変えて試す",success:"向きと結果の関係が分かりました。",run:workshopExpressionRulesTrials.associativity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-expression-rules-evaluation":{button:'workshop-expression-rules-trial',label:"呼出しの順と計算の順を比べる",success:"途中の記録を確認できました。",run:workshopExpressionRulesTrials.evaluation.run,draw:drawNoticeLogicTable},

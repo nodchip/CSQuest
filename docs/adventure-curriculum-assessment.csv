@@ -1956,3 +1956,5 @@ FPL-Pragmatics:学習成果:Non-core:2,workshop-consistent-defaults,検証済み
 FPL-Pragmatics:トピック:Non-core:3b,workshop-defined-rounds,検証済み,条件を前後に置く場合、回数指定の初期化と更新、continueとbreakの制御を比較して手順を選ぶ。,docs/workshop-defined-rounds-audit.md,tests/workshop-defined-rounds.test.js,実装時の教材照合
 FPL-Pragmatics:トピック:Non-core:4,workshop-expression-rules,検証済み,異なる演算をまとめる優先順位、同じ演算の結合の向き、値を得る呼出し順を比べる。,docs/workshop-expression-rules-audit.md,tests/workshop-expression-rules.test.js,実装時の教材照合
 FPL-Pragmatics:学習成果:Non-core:3,workshop-expression-rules,検証済み,括弧と値を得る手続きを選び、数や記録が変わる固定例を組み立てて実行する。,docs/workshop-expression-rules-audit.md,tests/workshop-expression-rules.test.js,実装時の教材照合
+FPL-Pragmatics:トピック:Non-core:5,workshop-delayed-decisions,検証済み,引数を先に求める場合と後に求める場合の処理順、使わない側の異常、無限列から取る場合を比較する。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
+FPL-Pragmatics:学習成果:Non-core:4,workshop-delayed-decisions,検証済み,手続きを使って利用者が定義した条件選択と、必要な分だけ作る列を使い分ける。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
