@@ -1506,3 +1506,5 @@ SEP-DEIA:トピック:CS Core:2,guide-team-review,検証済み,別々の経験�
 SEP-DEIA:トピック:CS Core:4,guide-team-review,検証済み,希望を聞き、情報と発言の機会を整え、参加・貢献・提案を決定に反映する機会を分けて確認,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:4,guide-team-review,検証済み,本人の希望を尋ね、敬意を持って発言機会・共同検証・貢献の記録を整える案を選択,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:7,guide-team-review,検証済み,三つの相談方法で届く指摘の数と補修の時間を調べ、限界を含む比較を選択,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
+SEP-DEIA:トピック:CS Core:3,guide-shared-terminology,検証済み,機能を伝えること、限られた経験や名称の押し付けを避けること、実際の技術用語の変更を比較,docs/guide-shared-terminology-audit.md,tests/guide-shared-terminology.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:2,guide-shared-terminology,検証済み,通信手引きと会話の表現、本人との確認、守秘を考えた相談先を選択,docs/guide-shared-terminology-audit.md,tests/guide-shared-terminology.test.js,実装時の教材照合

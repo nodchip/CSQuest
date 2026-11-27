@@ -91,6 +91,7 @@ import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
+import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5005,6 +5006,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-shared-terminology-describe':{button:'guide-shared-terminology-trial',label:'使い方が伝わる表現を選ぶ',success:'誰が読んでも、仕事と役割の意味を確かめられる説明にできました。',run:guideSharedTerminologyTrials.describe.run,draw:drawNoticeLogicTable},
+ 'sep-guide-shared-terminology-flags':{button:'guide-shared-terminology-trial',label:'名前と通信の動作を見比べる',success:'文書の役割名と、やり取りする情報を分けて確かめました。',run:guideSharedTerminologyTrials.flags.run,draw:drawNoticeLogicTable},
+ 'sep-guide-shared-terminology-transition':{button:'guide-shared-terminology-trial',label:'町の入力の移行を試す',success:'古い記録を使いつつ、新しい入力で同じ役割を表せる案を見つけました。',run:guideSharedTerminologyTrials.transition.run,draw:drawNoticeLogicTable},
+ 'sep-guide-shared-terminology-workplace':{button:'guide-shared-terminology-trial',label:'仕事中に使う言葉や振る舞いを確かめる',success:'本人と相談して名前を扱い、困った時に声を届けられるようにしました。',run:guideSharedTerminologyTrials.workplace.run,draw:drawNoticeLogicTable},
+ 'sep-guide-shared-terminology-maintain':{button:'guide-shared-terminology-trial',label:'手引きと道具の移行を確かめる',success:'初めて使う人も、以前の資料を持つ人も、同じ仕事を調べられる道ができました。',run:guideSharedTerminologyTrials.maintain.run,draw:drawNoticeLogicTable},
+
  'sep-guide-team-review-perspectives':{button:'guide-team-review-trial',label:'仲間の経験と試せることを確かめる',success:'異なる経験から、受付の違う条件を確かめられると分かりました。',run:guideTeamReviewTrials.perspectives.run,draw:drawNoticeLogicTable},
  'sep-guide-team-review-compare':{button:'guide-team-review-trial',label:'意見が届いた条件を比べる',success:'参加できる方法を用意すると、伝わる発見が増えました。',run:guideTeamReviewTrials.compare.run,draw:drawNoticeLogicTable},
  'sep-guide-team-review-cost':{button:'guide-team-review-trial',label:'相談とやり直しの時間を比べる',success:'公開してから直す時間も含めて、試した三つの方法を比べられました。',run:guideTeamReviewTrials.cost.run,draw:drawNoticeLogicTable},

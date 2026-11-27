@@ -91,6 +91,7 @@ import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
+import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3418,6 +3419,17 @@ export const newEntrances={
    {...scenario('準備した会合の時間と、公開した後に足りない所を直す時間を合わせると、三つの方法をどう比べられますか？',guideTeamReviewTrials.cost.choices,[guideTeamReviewTrials.cost.answer],'相談と後からの直しに使った時間を両方読みます。'),operationTrial:'sep-guide-team-review-cost'},
    {...scenario('会合で話を途中で止められた仲間がいます。違う参加方法を使いたい仲間もいます。どのように相談しますか？',guideTeamReviewTrials.response.choices,[guideTeamReviewTrials.response.answer],'個人的な事情は無理に尋ねず、希望する参加方法で意見を届けられるようにします。'),operationTrial:'sep-guide-team-review-response'},
    {...scenario('次の試作品を作る人へ、今回の相談で分かったことをどう伝えますか？',guideTeamReviewTrials.decide.choices,[guideTeamReviewTrials.decide.answer],'誰の指摘をどう確かめて、決定に入れたかも考えます。'),operationTrial:'sep-guide-team-review-decide'},
+  ]},
+ 'guide-shared-terminology':{region:'guide',title:'誰にも役割が伝わる手引きに直す',goal:'働く仲間と使い手に意味が伝わる言葉を選び、手引きと道具の変更を分けて試そう。',person:'marta',
+  endingAlt:'花の町の通信作業場で、職人が古い手引きと新しい手引きを開いて役割を仲間に説明している',
+  intro:'通信の手引きに、初めて来た仲間には仕事が伝わりにくい表現が残っています。マルタと新しい説明を考え、使われ続けている古い手引きや道具への影響も調べましょう。',
+  lesson:'役割と仕事が伝わる新しい手引きができました。以前の資料からも同じ役割を調べられます。仕事の途中で言い方や操作に困った人が、係に伝えられる場所もできました。',
+  scenarios:[
+   {...scenario('接続を許す一覧の説明と、経験の違う仲間に向けた手引きをどう直しますか？',guideSharedTerminologyTrials.describe.choices,[guideSharedTerminologyTrials.describe.answer],'機能や必要な経験を、決めつけを避けながら具体的に伝えます。'),operationTrial:'sep-guide-shared-terminology-describe'},
+   {...scenario('通信の規則を記した RFC では、役割の名前が変わりました。やり取りする旗の値はどう変わりましたか？',guideSharedTerminologyTrials.flags.choices,[guideSharedTerminologyTrials.flags.answer],'同じ値で、表示が前と後でどう違うか比べます。'),operationTrial:'sep-guide-shared-terminology-flags'},
+   {...scenario('町に古い入力を使う記録が残っています。新しい言葉に移行するまで、何を試しますか？',guideSharedTerminologyTrials.transition.choices,[guideSharedTerminologyTrials.transition.answer],'古い入力、新しい入力を同じ機能に対応させられるか見ます。'),operationTrial:'sep-guide-shared-terminology-transition'},
+   {...scenario('仲間から「別の呼び方にしたい」「同じ言い方で何度も困った」と相談されました。どう応じますか？',guideSharedTerminologyTrials.workplace.choices,[guideSharedTerminologyTrials.workplace.answer],'どう呼ばれたいか、何を誰に伝えてよいかを確認します。'),operationTrial:'sep-guide-shared-terminology-workplace'},
+   {...scenario('新しい手引きを受け取る人が、仕事を始める時に困らないよう、最後に何を見直しますか？',guideSharedTerminologyTrials.maintain.choices,[guideSharedTerminologyTrials.maintain.answer],'言葉が伝わるか、旧資料でも同じ仕事ができるかを別に試します。'),operationTrial:'sep-guide-shared-terminology-maintain'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
