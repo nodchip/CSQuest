@@ -1701,3 +1701,4 @@ FPL-Syntax:トピック:Non-core:5a,workshop-parser-directions,検証済み,FIRS
 FPL-Syntax:学習成果:Non-core:2,workshop-parser-directions,検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:8,workshop-parser-plates,検証済み,宣言した規則の最長一致字句解析器と、文法を変更すると再生成される先読み表の結果を比べる。,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,実装時の教材照合
 FPL-Syntax:学習成果:Non-core:3,workshop-parser-plates,検証済み,固定の正規表現規則と文法を選び、生成された二つの解析器をつないで巻物を検証する。,docs/workshop-parser-plates-audit.md,tests/workshop-parser-plates.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:6c,workshop-grammar-repair,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,実装時の教材照合

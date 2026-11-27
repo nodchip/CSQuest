@@ -436,14 +436,16 @@
       }
     },
     "FPL-Syntax:トピック:Non-core:6c": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-syntax-transformation.md",
-      "row_sha256": "cccd7abc7c60c6b0c296b888c8216fcd15bec336aa2f84f876e627cd155f64c0",
+      "row_sha256": "4b5da887ed78f2cb536fbb3a2ddc197596432c5741992ad59d5766d9809963bd",
       "files": {
         "src/left-recursion.js": "ff899a29afd6a6584a3f4e8960f24efd703fca7b1fc02a7af923ff5b34c5a91a",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/left-recursion.test.js": "4b2a91b48b5c69e3a6df526b4c8811ce1150fe2b5efa1a37ffb5a3b9d642ea31"
+        "tests/left-recursion.test.js": "4b2a91b48b5c69e3a6df526b4c8811ce1150fe2b5efa1a37ffb5a3b9d642ea31",
+        "src/workshop-grammar-repair.js": "524caf754b437c6f2a9a987157f814478a237bce6db8c8312fd0693ab732eaa3",
+        "tests/workshop-grammar-repair.test.js": "766aeedad8cba538826d315f16cb0ef16376cbbe1bd0c28841a80d8eb6e955fb"
       }
     },
     "FPL-Semantics:トピック:Non-core:8": {

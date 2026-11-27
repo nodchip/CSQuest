@@ -16,6 +16,7 @@ import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
+import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4194,6 +4195,15 @@ export const newEntrances={
    {...scenario('S → WORD と S → WORD EQ NUM を渡します。次に見えた札が WORD なら、先読み表はどうなりますか？',workshopParserPlatesTrials.conflict.choices,[workshopParserPlatesTrials.conflict.answer],'先頭の WORD を一度読んでから、後ろの違いを調べる規則を考えます。'),operationTrial:'fpl-workshop-parser-plates-conflict'},
    {...scenario('値を省ける読み取り機から、値が必須の読み取り機を作ります。どの仕様を変えて、どの表を作り直しますか？',workshopParserPlatesTrials.generate.choices,[workshopParserPlatesTrials.generate.answer],'数の形を変える必要があるか、値が無い文を許す必要があるかを分けます。'),operationTrial:'fpl-workshop-parser-plates-generate'},
    {...scenario('lamp= と lamp=@ を読み取り機に渡します。どの段階で止まるかを比べてください。',workshopParserPlatesTrials.verify.choices,[workshopParserPlatesTrials.verify.answer],'二枚とも等号までは同じです。その先に札が無い場合と、読めない文字がある場合を分けます。'),operationTrial:'fpl-workshop-parser-plates-verify'},
+  ]},
+ 'workshop-grammar-repair':{region:'workshop',title:'読み取りが止まる文法を組み直す',goal:'同じ巻物を受け取りながら、その巻物が表す計算の順も保とう。',person:'lira',
+  endingAlt:'机に絡まった木の枝をほどいたリラと旅人が、灯った札を三枚、左から並べる。',
+  intro:'古い読み取り機は、文法を広げても最初の数字までたどり着けません。リラと規則を組み直し、前に使えた巻物が今も読めるか、計算の数が変わっていないかを試しましょう。',
+  lesson:'左再帰では、規則の左辺と同じ記号が右辺の先頭に現れます。単純なトップダウン解析でその規則を選び続けると、入力を一つも読みません。最初に数を読み、続く部分を別の規則へ移すと、次の札が見えてから分岐できます。文法を変えたあとも、計算用の木を左から組んで引き算の順を保てます。',
+  scenarios:[
+   {...scenario('E → E - num | num を、数を先に読む規則に変えます。元の規則と同じ列を作れる組はどれですか？',workshopGrammarRepairTrials.language.choices,[workshopGrammarRepairTrials.language.answer],'最初に数字が一つあります。引く記号と次の数字は、組にして繰り返します。'),operationTrial:'fpl-workshop-grammar-repair-language'},
+   {...scenario('規則を組み直すと、先読み表の衝突が消えました。最初の数を読んだあと、何を見て操作を選びますか？',workshopGrammarRepairTrials.parse.choices,[workshopGrammarRepairTrials.parse.answer],'先を読んで減算記号が見える場合と、巻物の末尾の場合を分けます。'),operationTrial:'fpl-workshop-grammar-repair-parse'},
+   {...scenario('8-3-2 を両方の文法で読めても、別の順で枝を組むと値が変わります。どうすれば元の引く順を保てますか？',workshopGrammarRepairTrials.meaning.choices,[workshopGrammarRepairTrials.meaning.answer],'最初の8から、3、2を順に引く木になるか確かめます。'),operationTrial:'fpl-workshop-grammar-repair-meaning'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
