@@ -12,7 +12,7 @@ async page=>{
     const world=await import('./src/world-progress.js');
     const story=await import('./src/story-climax.js');
     const completed=[...world.storyRegions.flatMap(region=>world.worldRegionQuests[region].slice(0,2)),
-     'guide-needs','guide-signs','guide-access','guide-observe','guide-privacy','guide-release-duty','guide-platform-budgets','guide-platform-io','guide-platform-workbench','guide-web-counter','guide-sign-study','guide-study-findings','guide-study-plan','guide-notice-arguments','guide-community-notices','guide-ethical-lenses','guide-notice-review','guide-bridge-briefing','guide-relay-team','guide-technical-manual','guide-travel-data','guide-private-reports','guide-privacy-context','guide-research-privacy','guide-public-notices','guide-release-quality','guide-lantern-lifecycle','guide-work-conditions','guide-mentored-work','guide-credentials-codes','guide-technology-values','guide-ewaste-policy'];
+     'guide-needs','guide-signs','guide-access','guide-observe','guide-privacy','guide-release-duty','guide-platform-budgets','guide-platform-io','guide-platform-workbench','guide-web-counter','guide-sign-study','guide-study-findings','guide-study-plan','guide-notice-arguments','guide-community-notices','guide-ethical-lenses','guide-notice-review','guide-bridge-briefing','guide-relay-team','guide-technical-manual','guide-travel-data','guide-private-reports','guide-privacy-context','guide-research-privacy','guide-public-notices','guide-release-quality','guide-safety-dissent','guide-work-conditions','guide-mentored-work','guide-credentials-codes','guide-technology-values','guide-ewaste-policy'];
     localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify({
      place:'guide',program:['forward','forward'],executed:true,completed:[...new Set(completed)],
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
@@ -40,7 +40,9 @@ async page=>{
     if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
    };
    const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();await quest.click();
+   await resume();await open();
+   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
+   await quest.click();
    stage='boundaries and electricity';
    await answer([0]);await mustShow('期間と提供する案内');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('unmatched times accepted');
