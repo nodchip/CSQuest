@@ -87,6 +87,7 @@ import {workshopReservationModelsTrials} from './workshop-reservation-models.js'
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
+import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4963,6 +4964,16 @@ export const newEntrances={
    {...scenario('書く操作と修理に @Trace を付けました。直接呼ぶ場合と、目印を調べる係を通す場合で、どこに記録が出ますか？',workshopMarkedToolsTrials.marks.choices,[workshopMarkedToolsTrials.marks.answer],'目印を付けたことと、実際に目印を読んだことを区別します。'),operationTrial:'fpl-workshop-marked-tools-marks'},
    {...scenario('目印を使う代わりに、既存の記録を一つの共通処理にまとめます。手作業やIDEで、どう呼び出しますか？',workshopMarkedToolsTrials.alternatives.choices,[workshopMarkedToolsTrials.alternatives.answer],'どの処理を共通にし、どこから呼ぶかを決めます。'),operationTrial:'fpl-workshop-marked-tools-alternatives'},
    {...scenario('修理に記録を足します。読む処理には足しません。関数の呼出しと注釈では、何を見て正しいか確かめますか？',workshopMarkedToolsTrials.changes.choices,[workshopMarkedToolsTrials.changes.answer],'実際の呼出し箇所と、注釈を読んでから動く入口を確かめます。'),operationTrial:'fpl-workshop-marked-tools-changes'},
+  ]},
+ 'workshop-tile-addresses':{region:'workshop',title:'棚の番号を三つの方法で調べる',goal:'配列と記録の置き方から、必要な道具が入った場所を見つけよう。',person:'lira',
+  endingAlt:'旅人とリラが二行三列の仕切りの一枚を取り出し、机の参照札を比べる。',
+  intro:'棚の番号を直接指す札、番号を持つ別の札、行と列の番号を使う札があります。同じ道具を三通りで探してください。記録の間に空きがある場合と、次の道具を指す札をたどる場合も考えます。',
+  lesson:'メモリの読取りには、既知の位置を使う方法、参照が持つ番地を読む方法、先頭から添字に応じた位置を計算する方法があります。並んだ配列や可変長ベクトルでは要素の大きさを使います。レコードには整列の空きが入り、リンクの次の要素は参照をたどります。',
+  scenarios:[
+   {...scenario('既知の棚、札が持つ番地、行1・列2の指定から番号を求めます。棚の中身をどう読みますか？',workshopTileAddressesTrials.address.choices,[workshopTileAddressesTrials.address.answer],'札の名前、札に入る番地、計算した位置を分けます。'),operationTrial:'fpl-workshop-tile-addresses-address'},
+   {...scenario('二行三列です。一つの数は2バイトで、最初の行と列を0と数えます。行1、列2に行くには何バイト進みますか？',workshopTileAddressesTrials.grid.choices,[workshopTileAddressesTrials.grid.answer],'前の行は3要素あり、そのあと目的の列へ進みます。'),operationTrial:'fpl-workshop-tile-addresses-grid'},
+   {...scenario('一件のレコードは8バイトで、power の相対位置は2です。配列の二件目の power はどこですか？',workshopTileAddressesTrials.record.choices,[workshopTileAddressesTrials.record.answer],'一件全体の長さには整列のための空きも入ります。'),operationTrial:'fpl-workshop-tile-addresses-record'},
+   {...scenario('一つの変数、要素が並んだベクトル、next を持つレコード、値を持つオブジェクトから、どう値を見つけますか？',workshopTileAddressesTrials.structures.choices,[workshopTileAddressesTrials.structures.answer],'並ぶ順に計算する場合と、参照やメソッドを使う場合を分けます。'),operationTrial:'fpl-workshop-tile-addresses-structures'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1889,3 +1889,6 @@ FPL-Aspect:トピック:Non-core:4-本体,workshop-woven-records,検証済み,�
 FPL-Aspect:トピック:Non-core:4a,workshop-woven-records,検証済み,execution と call、within、メソッド名のパターンを組み合わせ、一つのメソッドで実行を確かめる。,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,実装時の教材照合
 FPL-Aspect:トピック:Non-core:5,workshop-woven-records,検証済み,静的なコンパイル時と動的なクラス読込み時を実際に比較し、すでに入った処理の設定変更と実行中の書換えも区別する。,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,実装時の教材照合
 FPL-Aspect:トピック:Non-core:6,workshop-marked-tools,検証済み,注釈を読み取って共通処理を呼ぶ場合と、明示した関数または IDE による置換を比較する。,docs/workshop-marked-tools-audit.md,tests/workshop-marked-tools.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:2,workshop-tile-addresses,検証済み,同じ 棚の位置を直接、番地を持つ参照、添字付きの式から求め、値22に一致することを検査する。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:3,workshop-tile-addresses,検証済み,並んだバイト、可変長の要素列、フィールド、小さなリンクと個体から値を読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:6a,workshop-tile-addresses,検証済み,2バイトの値の二次元配列と整列込みの8バイトの記録を作り、添字と項目内位置で読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合

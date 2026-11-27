@@ -55,7 +55,8 @@ const chains={
   ['script-tools'],
   ['event-signals'],
   ['parallel-work'],
-  ['aspect-tools']
+  ['aspect-tools'],
+  ['low-level-craft']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

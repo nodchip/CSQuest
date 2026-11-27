@@ -87,6 +87,7 @@ import {workshopReservationModelsTrials} from './workshop-reservation-models.js'
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
+import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5144,6 +5145,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-tile-addresses-address':{button:'workshop-tile-addresses-trial',label:'直接・間接・添字の読取りを比べる',success:'違う読取りで同じ数22を得られました。',run:workshopTileAddressesTrials.address.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-tile-addresses-grid':{button:'workshop-tile-addresses-trial',label:'多次元配列の相対位置を見つける',success:'行ごとに進む長さと列の長さを分けられました。',run:workshopTileAddressesTrials.grid.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-tile-addresses-record':{button:'workshop-tile-addresses-trial',label:'レコードを並べたときの位置を求める',success:'二件目の始まりと、項目内の位置を組み合わせられました。',run:workshopTileAddressesTrials.record.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-tile-addresses-structures':{button:'workshop-tile-addresses-trial',label:'実行時データの表し方を比べる',success:'連続した配置と、参照する構造の読み方を区別できました。',run:workshopTileAddressesTrials.structures.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-marked-tools-marks':{button:'workshop-marked-tools-trial',label:'注釈と注釈を使う処理を分ける',success:'目印を読む入口に通ったときだけ、記録が出ることを確かめました。',run:workshopMarkedToolsTrials.marks.run,draw:drawNoticeLogicTable},
  'fpl-workshop-marked-tools-alternatives':{button:'workshop-marked-tools-trial',label:'共通の関数とIDEで明示する方法を選ぶ',success:'記録をまとめながら、適用箇所を明示できました。',run:workshopMarkedToolsTrials.alternatives.run,draw:drawNoticeLogicTable},
  'fpl-workshop-marked-tools-changes':{button:'workshop-marked-tools-trial',label:'記録を追加する対象と入口を確認する',success:'各方式で記録が付く操作と付かない操作を確認できました。',run:workshopMarkedToolsTrials.changes.run,draw:drawNoticeLogicTable},

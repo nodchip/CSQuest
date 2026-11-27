@@ -1315,3 +1315,6 @@ FPL-Aspect:topic:non-core:4,workshop-woven-records,docs/workshop-woven-records-a
 FPL-Aspect:topic:non-core:4.a,workshop-woven-records,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,docs/workshop-woven-records-audit.md
 FPL-Aspect:topic:non-core:5,workshop-woven-records,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,docs/workshop-woven-records-audit.md
 FPL-Aspect:topic:non-core:6,workshop-marked-tools,docs/workshop-marked-tools-audit.md,tests/workshop-marked-tools.test.js,docs/workshop-marked-tools-audit.md
+FPL-Systems:topic:cs-core:2,workshop-tile-addresses,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,docs/workshop-tile-addresses-audit.md
+FPL-Systems:topic:cs-core:3,workshop-tile-addresses,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,docs/workshop-tile-addresses-audit.md
+FPL-Systems:topic:cs-core:6.a,workshop-tile-addresses,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,docs/workshop-tile-addresses-audit.md
