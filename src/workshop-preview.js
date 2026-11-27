@@ -1,3 +1,4 @@
+import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
 import {counterTrials,runCounterOrder} from './guide-web-counter.js';
@@ -4960,6 +4961,14 @@ const operationTrials={
  'git-frame-video':{button:'garden-frame-works-trial',label:'４秒分の容量を調べる',success:'96枚すべてを置く容量を求められました',run:frameTrials.video.run},
  'git-frame-scan':{button:'garden-frame-works-trial',label:'１回の走査と送る速さを調べる',success:'表示しない時間も含めて速さを求められました',run:frameTrials.scan.run},
  'git-frame-budget':{button:'garden-frame-works-trial',label:'２種類の更新を比べる',success:'信号の上限に収まる更新を選べました',run:frameTrials.budget.run},
+ 'git-media-photo':{button:'garden-media-choices-trial',label:'写真の容量と形式を確かめる',success:'容量に収まる写真の見本を選べました',run:mediaTrials.photo.run,draw:drawCodecSample},
+ 'git-media-logo':{button:'garden-media-choices-trial',label:'紋章の画素と透明度を確かめる',success:'画素と半透明を保つ見本を選べました',run:mediaTrials.logo.run,draw:drawCodecSample},
+ 'git-media-banner':{button:'garden-media-choices-trial',label:'動く旗と色の表を確かめる',success:'透ける箇所がある動く旗を選べました',run:mediaTrials.banner.run},
+ 'git-media-song':{button:'garden-media-choices-trial',label:'受取側の音声の道具を確かめる',success:'相手が再生できる歌を選べました',run:mediaTrials.song.run},
+ 'git-media-story':{button:'garden-media-choices-trial',label:'映像と声が届くか試す',success:'映像と声を両方届けられました',run:mediaTrials.story.run},
+ 'git-media-vector':{button:'garden-media-choices-trial',label:'三角の印を拡大する',success:'大きさに合わせて三角の印を描けました',run:mediaTrials.vector.run,draw:drawOutputSwatch},
+ 'git-media-capacity':{button:'garden-media-choices-trial',label:'容量と１枚の時間を比べる',success:'容量が少ない窓で12枚を映せました',run:mediaTrials.capacity.run},
+ 'git-media-time':{button:'garden-media-choices-trial',label:'４ミリ秒の条件を試す',success:'12枚を１枚４ミリ秒以内で映せました',run:mediaTrials.time.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

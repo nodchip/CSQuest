@@ -1,3 +1,4 @@
+import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
@@ -1990,6 +1991,20 @@ export const newEntrances={
    {...scenario('同じ640 × 480画素の RGB の絵を１秒に24枚、４秒間表示します。１枚921,600バイトで、圧縮や音声はありません。全部を置くには何バイトですか？',frameTrials.video.choices,[frameTrials.video.answer],'４秒で96枚です。１枚に必要なバイト数を96倍します。'),operationTrial:'git-frame-video'},
    {...scenario('窓の１回の更新で見える範囲は640 × 480画素です。表示しない時間も数えると800 × 525の位置を通ります。60 Hz で映す際に必要な画素クロックをどう求めますか？',frameTrials.scan.choices,[frameTrials.scan.answer],'１回で通るすべての位置を数え、１秒に60回の分を求めます。'),operationTrial:'git-frame-scan'},
    {...scenario('高さ720画素の別の窓には、表示しない時間を含めて１回1650 × 750の位置が必要です。60 Hz か120 Hz を選べます。信号の上限は90 MHz です。どの速さにしますか？',frameTrials.budget.choices,[frameTrials.budget.answer],'60 Hzなら1650 × 750 × 60で上限内です。120 Hzではその２倍の速さが必要です。'),operationTrial:'git-frame-budget'},
+  ]},
+ 'garden-media-choices':{region:'garden',title:'祭りの絵と音に合う形式を選ぶ',goal:'絵・音・動画の形式を選び、保存と描き直しを比べる',person:'nagi',
+  endingAlt:'ナギと伝令が祭りの絵や音の記録を箱に詰め、奥で大きな花の旗が飾られる',
+  intro:'ほかの町にも庭の祭りを知らせたいな。写真と花の印、動く旗、歌、音声付きの物語があるよ。相手の道具で使えて、必要なものが伝わる形にまとめよう。',
+  lesson:'画像や音声は、受け取る道具、残す情報と容量に合わせて形式を選びます。ラスターは画素、ベクタは形を残します。可逆圧縮では画素などの値を復元でき、近似や減色をした時点で元の値の一部を失います。コマを保存する方法と表示時に描き直す方法は、容量と時間を比べて使い分けます。',
+  scenarios:[
+   {...scenario('色の多い風景の写真を届けます。細部の変化は少しあってもよく、100 KB以下の静止画が必要です。見本は静止 PNG が240 KB、GIF のアニメが90 KB、JPG の写真が70 KBです。送るのは？',mediaTrials.photo.choices,[mediaTrials.photo.answer],'この写真の JPG は、条件に必要な色数と容量を満たします。'),operationTrial:'git-media-photo'},
+   {...scenario('紋章は背景へ重ねるため、半透明を含めて元の画素を正確に保ちます。100 KB以下で、用意した三つの形式を受取側で開けます。どれを送りますか？',mediaTrials.logo.choices,[mediaTrials.logo.answer],'半透明と各画素の値を保つ見本を選びます。今回は静止 PNG が80 KBです。'),operationTrial:'git-media-logo'},
+   {...scenario('４色の旗が動く絵を、音声なしで届けます。背景を完全に透かす箇所が必要で、半透明は使いません。候補の中で、絵が動いて背景も透ける見本は？',mediaTrials.banner.choices,[mediaTrials.banner.answer],'見本の GIF は、色数が少ない動く絵と、透ける箇所を表せます。'),operationTrial:'git-media-banner'},
+   {...scenario('歌だけを届けます。受取側の道具は MP3 に対応しています。用意された100 KB以下の見本からどれを送りますか？',mediaTrials.song.choices,[mediaTrials.song.answer],'映像のない歌の記録を、相手が再生できる音声形式で届けます。'),operationTrial:'git-media-song'},
+   {...scenario('祭りの物語には動く絵と語り声があります。500 KB以下で両方が入り、受取側は候補の MP4 の映像・音声方式に対応します。どの見本を送りますか？',mediaTrials.story.choices,[mediaTrials.story.answer],'用意した MP4 は映像と音声を同じファイルに入れられ、受取側で両方を使えます。'),operationTrial:'git-media-story'},
+   {...scenario('小さな三角の印を大きな旗にも描きます。傾いた辺の位置を保ち、細かな画素で作り直せる記録を残すには？',mediaTrials.vector.choices,[mediaTrials.vector.answer],'三角の位置と線を残すと、大きくした先の画素の位置から描けます。'),operationTrial:'git-media-vector'},
+   {...scenario('128 × 128画素の RGB の絵を12枚映します。１画素は３バイトです。記憶量は96,000バイト、１枚の時間は10ミリ秒まで。２方式を試し、どちらを使いますか？',mediaTrials.capacity.choices,[mediaTrials.capacity.answer],'今回は絵の材料とコマごとの位置だけを保存して描き直せば、容量にも時間にも収まります。'),operationTrial:'git-media-capacity'},
+   {...scenario('別の窓では同じ12枚を映します。容量は1,000,000バイトまで増えましたが、１枚の時間は４ミリ秒までです。どちらを使いますか？',mediaTrials.time.choices,[mediaTrials.time.answer],'全部の絵を先に描いておくと、表示の際に形から描く時間を省けます。'),operationTrial:'git-media-time'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

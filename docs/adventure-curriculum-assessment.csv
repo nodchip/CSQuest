@@ -1044,3 +1044,8 @@ GIT-Fundamentals:学習成果:CS Core:7,garden-frame-works,検証済み,代替�
 GIT-Fundamentals:学習成果:CS Core:9,garden-frame-works,検証済み,代替評価。月の４枚を表示順に対応させ、時刻とコマ番号を確認する。自由な説明と知覚の測定は評価外。,docs/garden-frame-works-audit.md,tests/garden-frame-works.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:11,garden-frame-works,検証済み,代替評価。RGB・RGBA と、４ビットを行境界にそろえる画像の容量を選ぶ。任意の表現や自由な計算は評価外。,docs/garden-frame-works-audit.md,tests/garden-frame-works.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:12,garden-frame-works,検証済み,代替評価。表示しない時間を含む走査からクロックと１回の時間を求め、上限を満たす方式を選ぶ。実機の測定と自由な計算は評価外。,docs/garden-frame-works-audit.md,tests/garden-frame-works.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:4a-i,garden-media-choices,検証済み,小さな PNG の画素と透明度を実際に符号化・復号して比べる。TIFF の可逆方式にも触れる。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:4a-ii,garden-media-choices,検証済み,写真の非可逆 JPG を容量の条件で選び、復号した画像を比較する。GIF の減色と番号列の可逆圧縮を区別する。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:4b,garden-media-choices,検証済み,画素の拡大と、三角形の位置を記述し大きさに合わせて再描画する方式の出力を比較する。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:7,garden-media-choices,検証済み,容量が少ない場合と表示時間が短い場合で、用意したコマを読む方式と絵の材料から描く方式を選ぶ。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:5,garden-media-choices,検証済み,代替評価。写真、半透明、短い動く印、歌、音声付き映像に合う形式を選ぶ。製品の全互換性や自由な説明は評価外。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
