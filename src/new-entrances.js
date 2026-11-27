@@ -84,6 +84,7 @@ import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
+import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4932,6 +4933,15 @@ export const newEntrances={
    {...scenario('受け取った予約と今の在庫から、次の在庫と返信を作ります。どの形なら一覧でも通知でも同じ検査を使えますか？',workshopReservationModelsTrials.functional.choices,[workshopReservationModelsTrials.functional.answer],'渡した記録を壊さず、次の記録を返す形を考えます。'),operationTrial:'fpl-workshop-reservation-models-functional'},
    {...scenario('残り1を二人が同時に読み、異なる番号の依頼へ別々に返事します。記録を直接変えない方法なら安全ですか？',workshopReservationModelsTrials.independence.choices,[workshopReservationModelsTrials.independence.answer],'誰が作った次の記録と返信を確定するか考えます。'),operationTrial:'fpl-workshop-reservation-models-independence'},
    {...scenario('チェックするのは在庫と済んだ番号です。共有メモリを使う案と、メッセージを使う案をそれぞれどう作りますか？',workshopReservationModelsTrials.compare.choices,[workshopReservationModelsTrials.compare.answer],'確認し始めてから、どこまでを一つの更新として扱うか考えます。'),operationTrial:'fpl-workshop-reservation-models-compare'},
+  ]},
+ 'workshop-advice-paths':{region:'workshop',title:'道具を使うときの記録を一か所にまとめる',goal:'書くときだけ記録し、成功、例外、保留を見分けよう。',person:'lira',
+  endingAlt:'二つの道具台で旅人とリラが木の引出しを確かめ、共通の小さな合図を一つ置く。',
+  intro:'書く道具を使うたび、前後の動きを記録します。読む道具には同じ記録を付けません。正常に書く場合、故障する場合、書く前に保留する場合で、どの記録が残るか選んでください。',
+  lesson:'アスペクトは複数の操作に共通する記録をまとめます。ジョインポイントは実行中の節目です。アドバイスは実行前、正常に戻った後、例外の後、どちらでも実行する終了後などに置けます。周囲のアドバイスは内側を呼ぶか選び、この例では保留のときに本体へ進みません。',
+  scenarios:[
+   {...scenario('書く時に同じ記録を付けますが、読むときは付けません。共通の処理と、適用する節目をどう置きますか？',workshopAdvicePathsTrials.scope.choices,[workshopAdvicePathsTrials.scope.answer],'どの種類の仕事に記録を使うか選びます。'),operationTrial:'fpl-workshop-advice-paths-scope'},
+   {...scenario('書く本体が正常に戻る場合と、故障で例外が出る場合があります。実行前、結果別の後、どちらでも行う終了後をどう扱いますか？',workshopAdvicePathsTrials.paths.choices,[workshopAdvicePathsTrials.paths.answer],'本体を始める時点と、本体を終えた理由を分けます。'),operationTrial:'fpl-workshop-advice-paths-paths'},
+   {...scenario('周囲の処理で保留と判断したら本体へ進みません。正常、故障、保留で本体はどう呼ばれますか？',workshopAdvicePathsTrials.around.choices,[workshopAdvicePathsTrials.around.answer],'本体に進む場合にだけ、内側の処理も動きます。'),operationTrial:'fpl-workshop-advice-paths-around'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

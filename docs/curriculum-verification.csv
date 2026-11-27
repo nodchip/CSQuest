@@ -1306,3 +1306,8 @@ FPL-Parallel:outcome:ka-core:8,workshop-compute-places,docs/workshop-compute-pla
 FPL-Parallel:topic:cs-core:2.b,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
 FPL-Parallel:topic:ka-core:13,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
 FPL-Parallel:outcome:cs-core:2,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
+FPL-Aspect:topic:non-core:1,workshop-advice-paths,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,docs/workshop-advice-paths-audit.md
+FPL-Aspect:topic:non-core:2,workshop-advice-paths,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,docs/workshop-advice-paths-audit.md
+FPL-Aspect:topic:non-core:3.a,workshop-advice-paths,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,docs/workshop-advice-paths-audit.md
+FPL-Aspect:topic:non-core:3.b,workshop-advice-paths,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,docs/workshop-advice-paths-audit.md
+FPL-Aspect:topic:non-core:3.c,workshop-advice-paths,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,docs/workshop-advice-paths-audit.md

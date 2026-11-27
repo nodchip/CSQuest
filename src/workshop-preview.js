@@ -84,6 +84,7 @@ import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
+import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5141,6 +5142,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-advice-paths-scope':{button:'workshop-advice-paths-trial',label:'アスペクトとジョインポイントを決める',success:'書く操作の節目で共通の記録を使えました。',run:workshopAdvicePathsTrials.scope.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-advice-paths-paths':{button:'workshop-advice-paths-trial',label:'実行前・正常後・例外後・終了後を比べる',success:'二つの結果で、必要な記録がどれか分かりました。',run:workshopAdvicePathsTrials.paths.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-advice-paths-around':{button:'workshop-advice-paths-trial',label:'周囲のアドバイスから本体へ進む場合を選ぶ',success:'周囲の処理で保留し、書込みを行わずに結果を返せました。',run:workshopAdvicePathsTrials.around.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-reservation-models-modes':{button:'workshop-reservation-models-trial',label:'手続き・反応・受信箱の制御を比べる',success:'三つの方式で、それぞれの処理の始まり方と同じ結果を確かめました。',run:workshopReservationModelsTrials.modes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reservation-models-functional':{button:'workshop-reservation-models-trial',label:'同じ状態の計算を複数の方式へ組み込む',success:'同じ仕事を二度変えず、別の処理から状態の更新を使えました。',run:workshopReservationModelsTrials.functional.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reservation-models-independence':{button:'workshop-reservation-models-trial',label:'独立した計算と共有する在庫を区別する',success:'前の同じ値から二件を受理しないための仕組みを確認できました。',run:workshopReservationModelsTrials.independence.run,draw:drawNoticeLogicTable},

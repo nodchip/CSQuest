@@ -54,7 +54,8 @@ const chains={
   ['logic-rules'],
   ['script-tools'],
   ['event-signals'],
-  ['parallel-work']
+  ['parallel-work'],
+  ['aspect-tools']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

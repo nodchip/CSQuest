@@ -1880,3 +1880,8 @@ FPL-Parallel:学習成果:KA Core:8,workshop-compute-places,検証済み,分割�
 FPL-Parallel:トピック:CS Core・例:2b,workshop-reservation-models,検証済み,用意した列を処理する方式と、イベントで登録関数を動かす方式を同じ入力で比較する。,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,実装時の教材照合
 FPL-Parallel:トピック:KA Core:13,workshop-reservation-models,検証済み,純粋な状態更新をイベント駆動とアクターのメッセージ処理に組み、共有状態を確定する条件を検査する。,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,実装時の教材照合
 FPL-Parallel:学習成果:CS Core:2,workshop-reservation-models,検証済み,共有メモリの排他と単一アクターによるメッセージ処理を固定の操作で構成し、過剰予約と再送を同じ入力で確かめる。,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:1,workshop-advice-paths,検証済み,複数の書き込みの共通記録を、本体のコードから独立した一つの定義へ置く。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:2,workshop-advice-paths,検証済み,読む操作と書く操作を区別し、書くメソッドの実行を適用する節目として選ぶ。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:3a,workshop-advice-paths,検証済み,本体を実行する二例で、成功・例外の双方で実行前の記録が出ることを確かめる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:3b,workshop-advice-paths,検証済み,正常後、例外後、両方で実行する終了後の記録を比べる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:3c,workshop-advice-paths,検証済み,周囲から proceed する二例と、内側を呼ばずに保留の値を返す場合を比べる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
