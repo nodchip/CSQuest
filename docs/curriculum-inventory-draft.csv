@@ -1168,7 +1168,7 @@ FPL-Abstraction:学習成果:KA Core:6,FPL,FPL-Abstraction,学習成果,KA Core,
 FPL-Abstraction:学習成果:KA Core:7,FPL,FPL-Abstraction,学習成果,KA Core,7,コード表現を処理するプログラムを実装,ゲーム内の代替評価を検証済み,後順の走査、定数の計算、木の再構成と比較の手順を選んで定数畳み込みを動かす。,coverage-fpl-abstraction.md,39,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:4,FPL,FPL-Analysis,トピック,Non-core,4,基本ブロック・制御フロー・定義使用連鎖・SSA,検証済み,一つの分岐の基本ブロック、定義から使用への矢印、合流ブロックのφを四入力で比較する。,coverage-fpl-analysis.md,9,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:5,FPL,FPL-Analysis,トピック,Non-core,5,決定不能性と解析への帰結,検証済み,任意の P の後へ印を置き、印への到達の正確な判定は停止判定を与える構成を選ぶ。,coverage-fpl-analysis.md,10,原典照合結果は監査記録参照
-FPL-Analysis:トピック:Non-core:6,FPL,FPL-Analysis,トピック,Non-core,6,フロー非依存の型・ポインタ・別名解析,部分,1181で制約から指し先候補を伝播し、分岐の２候補を統合。一般の解析や実ツールは未評価。,coverage-fpl-analysis.md,11,原典照合結果は監査記録参照
+FPL-Analysis:トピック:Non-core:6,FPL,FPL-Analysis,トピック,Non-core,6,フロー非依存の型・ポインタ・別名解析,検証済み,位置ごとに分けず代入の制約を伝播し、候補となる型と指し先をまとめ、重なりを確かめる。,coverage-fpl-analysis.md,11,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:7,FPL,FPL-Analysis,トピック,Non-core,7,前向き・後向きのデータフロー解析,部分,205・206で到達定義と固定点、207で必要な書込み、833で生存値、1186で２経路の確実な代入を扱う。任意のプログラムや一般の解析は未評価。,coverage-fpl-analysis.md,12,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:8,FPL,FPL-Analysis,トピック,Non-core,8,経路依存のモデル検査・検証,部分,282で固定の条件分岐を記号実行。一般の経路解析は未評価。,coverage-fpl-analysis.md,13,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:9,FPL,FPL-Analysis,トピック,Non-core,9,解析器のツールと枠組み,未照合,対応教材を要照合。,coverage-fpl-analysis.md,14,原典照合結果は監査記録参照
@@ -1180,7 +1180,7 @@ FPL-Analysis:トピック:Non-core:12b,FPL,FPL-Analysis,トピック,Non-core,12
 FPL-Analysis:学習成果:Non-core:1,FPL,FPL-Analysis,学習成果,Non-core,1,データフローグラフと制御フローグラフの違いを説明,ゲーム内の代替評価を検証済み,手順の矢印と定義から使う場所への矢印の両方を、同じプログラムから選ぶ。,coverage-fpl-analysis.md,25,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:2,FPL,FPL-Analysis,学習成果,Non-core,2,健全な非自明解析に近似が必要な理由,ゲーム内の代替評価を検証済み,完全な到達判定の限界と、負を除きながら真の値を含む非自明な区間を比べる。,coverage-fpl-analysis.md,26,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:3,FPL,FPL-Analysis,学習成果,Non-core,3,解析の健全性と停止性を論じる,ゲーム内の代替評価を検証済み,有限上限で見逃す例と、拡大して次の更新で同じになる区間、精度を比較する。,coverage-fpl-analysis.md,27,原典照合結果は監査記録参照
-FPL-Analysis:学習成果:Non-core:4,FPL,FPL-Analysis,学習成果,Non-core,4,別名が解析を制約する理由と別名解析,部分,1181で候補集合と具体実行を比較し、書込み後の読取り省略を判断。一般の解析・自由な説明は未評価。,coverage-fpl-analysis.md,28,原典照合結果は監査記録参照
+FPL-Analysis:学習成果:Non-core:4,FPL,FPL-Analysis,学習成果,Non-core,4,別名が解析を制約する理由と別名解析,ゲーム内の代替評価を検証済み,具体的な書込みと候補の重なりを比べ、後の読取りを省略できない例とできる場合を選ぶ。,coverage-fpl-analysis.md,28,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:5,FPL,FPL-Analysis,学習成果,Non-core,5,解析結果を最適化または部分的正しさに利用,部分,207で固定例の不要な書込みを外して出力を比較。任意のプログラムの解析・証明は未評価。,coverage-fpl-analysis.md,29,原典照合結果は監査記録参照
 FPL-Aspect:トピック:Non-core:1,FPL,FPL-Aspect,トピック,Non-core,1,アスペクト,検証済み,複数の書き込みの共通記録を、本体のコードから独立した一つの定義へ置く。,coverage-fpl-aspect.md,7,原典照合結果は監査記録参照
 FPL-Aspect:トピック:Non-core:2,FPL,FPL-Aspect,トピック,Non-core,2,ジョインポイント,検証済み,読む操作と書く操作を区別し、書くメソッドの実行を適用する節目として選ぶ。,coverage-fpl-aspect.md,8,原典照合結果は監査記録参照

@@ -1910,3 +1910,5 @@ FPL-Analysis:学習成果:Non-core:1,workshop-joined-definitions,検証済み,�
 FPL-Analysis:トピック:Non-core:5,workshop-bounded-claims,検証済み,任意の P の後へ印を置き、印への到達の正確な判定は停止判定を与える構成を選ぶ。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
 FPL-Analysis:学習成果:Non-core:2,workshop-bounded-claims,検証済み,完全な到達判定の限界と、負を除きながら真の値を含む非自明な区間を比べる。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
 FPL-Analysis:学習成果:Non-core:3,workshop-bounded-claims,検証済み,有限上限で見逃す例と、拡大して次の更新で同じになる区間、精度を比較する。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:6,workshop-possible-aliases,検証済み,位置ごとに分けず代入の制約を伝播し、候補となる型と指し先をまとめ、重なりを確かめる。,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,実装時の教材照合
+FPL-Analysis:学習成果:Non-core:4,workshop-possible-aliases,検証済み,具体的な書込みと候補の重なりを比べ、後の読取りを省略できない例とできる場合を選ぶ。,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,実装時の教材照合

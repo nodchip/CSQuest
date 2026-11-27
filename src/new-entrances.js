@@ -95,6 +95,7 @@ import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
+import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5051,6 +5052,16 @@ export const newEntrances={
    {...scenario('0から1ずつ何回でも増やせます。0〜3、0以上の全て、全整数の三つの範囲で、起こり得る値はどれに入りますか？',workshopBoundedClaimsTrials.precision.choices,[workshopBoundedClaimsTrials.precision.answer],'四回増やした値と、負の値を考えます。'),operationTrial:'fpl-workshop-bounded-claims-precision'},
    {...scenario('範囲の上限は更新するたびに0、1、2、3と増えます。毎回の増加を続ける場合と、上限を広げる場合を比べます。',workshopBoundedClaimsTrials.rounds.choices,[workshopBoundedClaimsTrials.rounds.answer],'次に値を足しても範囲が変わらないと更新を終えられます。'),operationTrial:'fpl-workshop-bounded-claims-rounds'},
    {...scenario('範囲を使って、値が0以上であることを確かめたいです。解析の更新が止まること、全ての値を含むこと、何を判断できるかをどう比べますか？',workshopBoundedClaimsTrials.proof.choices,[workshopBoundedClaimsTrials.proof.answer],'判定の速さだけで、正しい情報が含まれるとは限りません。'),operationTrial:'fpl-workshop-bounded-claims-proof'},
+  ]},
+ 'workshop-possible-aliases':{region:'workshop',title:'同じ箱を指すかもしれない札を調べる',goal:'札が指し得る箱をそろえ、値を読み直す場面を見つけよう。',person:'lira',
+  endingAlt:'旅人とリラが違う二つの箱を見比べ、どちらかへつながる同じ札を二人で手に取る。',
+  intro:'二つの箱を指す札を、仕事の途中で付け替えます。全部の代入を合わせた候補を作り、決まった順に実行したときの指し先と比べてください。片方への書込みの後で、もう一度読む必要があるか判断します。',
+  lesson:'制御の位置を区別しない解析では、代入の制約を合わせて、指し得る場所や種類の集合を作ります。別名解析は、二つの操作が同じ場所に触れるかを調べます。同じかもしれない場合、片方の書込みで、以前読んだ値が変わる可能性があります。',
+  scenarios:[
+   {...scenario('pへAを入れ、qへ写し、pへBを入れます。各位置を区別しない解析では、pとqの候補をどう集めますか？',workshopPossibleAliasesTrials.summary.choices,[workshopPossibleAliasesTrials.summary.answer],'代入の制約で届く候補を、前の候補を残して合わせます。'),operationTrial:'fpl-workshop-possible-aliases-summary'},
+   {...scenario('今度は決まった順に処理します。qへ番地を写した後にpをBへ変えると、qはどこを指しますか？',workshopPossibleAliasesTrials.program.choices,[workshopPossibleAliasesTrials.program.answer],'どの時点で番地を写したか追います。'),operationTrial:'fpl-workshop-possible-aliases-program'},
+   {...scenario('pは条件でAまたはBを指し、AとBは異なる箱です。どの二つなら、同じ場所を読み書きする可能性がありますか？',workshopPossibleAliasesTrials.pairs.choices,[workshopPossibleAliasesTrials.pairs.answer],'参照先の候補集合を比べます。'),operationTrial:'fpl-workshop-possible-aliases-pairs'},
+   {...scenario('Aから3を読んだ後、pを使って9を書きます。pがAの場合とBの場合で、続けてAを読む値はどうなりますか？',workshopPossibleAliasesTrials.reads.choices,[workshopPossibleAliasesTrials.reads.answer],'書いた場所が以前読んだ場所と同じかを見ます。'),operationTrial:'fpl-workshop-possible-aliases-reads'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

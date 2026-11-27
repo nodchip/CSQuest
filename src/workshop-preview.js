@@ -95,6 +95,7 @@ import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
+import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5152,6 +5153,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-possible-aliases-summary':{button:'workshop-possible-aliases-trial',label:'指し先と種類の候補集合を作る',success:'二つの記録の種類と、指し得る箱をまとめられました。',run:workshopPossibleAliasesTrials.summary.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-aliases-program':{button:'workshop-possible-aliases-trial',label:'近似の集合と決まった順の実行を比べる',success:'候補の集合と、実行中に得た指し先を区別できました。',run:workshopPossibleAliasesTrials.program.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-aliases-pairs':{button:'workshop-possible-aliases-trial',label:'候補の重なりから別名を探す',success:'同じ場所を指す可能性のある組を見つけられました。',run:workshopPossibleAliasesTrials.pairs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-aliases-reads':{button:'workshop-possible-aliases-trial',label:'別名で値が変わり、読み直す場合を確認する',success:'以前の値で置き換えられる条件を確かめられました。',run:workshopPossibleAliasesTrials.reads.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-bounded-claims-limit':{button:'workshop-bounded-claims-trial',label:'到達をいつでも判定する場合の限界を調べる',success:'印に届く条件を、Pが止まる条件と結びつけられました。',run:workshopBoundedClaimsTrials.limit.run,draw:drawNoticeLogicTable},
  'fpl-workshop-bounded-claims-precision':{button:'workshop-bounded-claims-trial',label:'起こり得る値を落とさない範囲を選ぶ',success:'上限3の見逃しと、広げすぎた場合の違いを確かめました。',run:workshopBoundedClaimsTrials.precision.run,draw:drawNoticeLogicTable},
  'fpl-workshop-bounded-claims-rounds':{button:'workshop-bounded-claims-trial',label:'拡大を使い、範囲の変化が止まるか確かめる',success:'拡大の後、次の増加を考えても同じ範囲を得られました。',run:workshopBoundedClaimsTrials.rounds.run,draw:drawNoticeLogicTable},

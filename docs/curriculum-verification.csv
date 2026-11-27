@@ -1336,3 +1336,5 @@ FPL-Analysis:outcome:non-core:1,workshop-joined-definitions,docs/workshop-joined
 FPL-Analysis:topic:non-core:5,workshop-bounded-claims,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,docs/workshop-bounded-claims-audit.md
 FPL-Analysis:outcome:non-core:2,workshop-bounded-claims,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,docs/workshop-bounded-claims-audit.md
 FPL-Analysis:outcome:non-core:3,workshop-bounded-claims,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,docs/workshop-bounded-claims-audit.md
+FPL-Analysis:topic:non-core:6,workshop-possible-aliases,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,docs/workshop-possible-aliases-audit.md
+FPL-Analysis:outcome:non-core:4,workshop-possible-aliases,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,docs/workshop-possible-aliases-audit.md
