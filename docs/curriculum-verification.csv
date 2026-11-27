@@ -941,3 +941,5 @@ SEP-DEIA:outcome:ka-core:11,guide-learning-routes,docs/guide-learning-routes-aud
 SEP-DEIA:topic:ka-core:8,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md
 SEP-DEIA:outcome:ka-core:9,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md
 SEP-DEIA:outcome:ka-core:10,guide-structural-routes,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,docs/guide-structural-routes-audit.md
+SEP-DEIA:topic:ka-core:7,guide-computing-contributors,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,docs/guide-computing-contributors-audit.md
+SEP-DEIA:outcome:ka-core:8,guide-computing-contributors,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,docs/guide-computing-contributors-audit.md

@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-computing-contributors':['guide-structural-routes'],
  'guide-learning-routes':['guide-shared-terminology'],
  'guide-team-review':['guide-access-workshop'],
  'guide-identity-registration':['guide-attention-consent'],

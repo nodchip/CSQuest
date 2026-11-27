@@ -94,6 +94,7 @@ import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
+import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3454,6 +3455,17 @@ export const newEntrances={
    {...scenario('六人が案内・別の時間・移動のうち必要な支援を伝えました。全部に使える予算は四です。手立てを二つ選び、使える人が最も多くなる組合せを試しましょう。',guideStructuralRoutesTrials.plan.choices,guideStructuralRoutesTrials.plan.answer,'各手立てに二かかります。一つだけ必要な人と、二つとも必要な人がいます。結果を試して比べます。'),operationTrial:'sep-guide-structural-routes-plan'},
    {...scenario('知らない島の港で、予約には速い回線と一つの言葉が使われています。現地の人と、何を調べて変えますか？',guideStructuralRoutesTrials.unfamiliar.choices,[guideStructuralRoutesTrials.unfamiliar.answer],'その場所で使われる設備、言葉、窓口、決める人を調べます。'),operationTrial:'sep-guide-structural-routes-unfamiliar'},
    {...scenario('学び舎と島で手立てを試した後、誰と何を見直しますか？',guideStructuralRoutesTrials.followup.choices,[guideStructuralRoutesTrials.followup.answer],'変更によって使えるようになった人と、まだ困る人を両方調べます。'),operationTrial:'sep-guide-structural-routes-followup'},
+  ]},
+ 'guide-computing-contributors':{region:'guide',title:'計算技術を支えた三つの仕事を展示する',goal:'働いた人と共同の仕事を調べ、どんな問題を解いたかを旅行者に伝えよう。',person:'marta',
+  endingAlt:'花の町の展示机で、学び手が計算機、編集する札、中継塔の模型を囲んでいる',
+  intro:'集いに来た人が試せるよう、マルタが三つの展示を準備しました。計算の手順を電子計算機に伝える仕事、二人で文書を直す仕事、通信の道を選ぶ仕事を比べ、誰がどんな形で貢献したかを資料から確かめましょう。',
+  lesson:'計算手順、同時の編集、輪のない通信の三つを試せる展示が開きました。働いた人と協力した人、当時の道具や制度をあわせて、何が変わったかを紹介できました。',
+  scenarios:[
+   {...scenario('手作業で計算する部門から、電子計算機を使う部門へ移るとき、ドロシー・ヴォーンが担った仕事をどう伝えますか？',guideComputingContributorsTrials.transition.choices,[guideComputingContributorsTrials.transition.answer],'人をまとめる計算の仕事と、手順を機械に伝え、確かめる仕事を見ます。'),operationTrial:'sep-guide-computing-contributors-transition'},
+   {...scenario('A・B・C が並んだ文書で、一人は B の前に X を、もう一人は C の前に Y を入れたいと言います。先に X を入れた場合、Y はどこに挿しますか？',guideComputingContributorsTrials.edit.choices,[guideComputingContributorsTrials.edit.answer],'X が入る前の C の位置と、入った後の位置を比べます。'),operationTrial:'sep-guide-computing-contributors-edit'},
+   {...scenario('クラレンス・エリスとサイモン・ギブズの研究を、札の例からどう説明しますか？',guideComputingContributorsTrials.collaboration.choices,[guideComputingContributorsTrials.collaboration.answer],'この例で試した二つの挿入と、他の編集の場合を分けます。'),operationTrial:'sep-guide-computing-contributors-collaboration'},
+   {...scenario('ラディア・パールマンの研究を示す中継塔の模型です。すべての塔に届き、輪がない設定はありますか？',guideComputingContributorsTrials.bridge.choices,[guideComputingContributorsTrials.bridge.answer],'A、B、C の塔をつなぎ、いずれの塔にも道があるか見ます。'),operationTrial:'sep-guide-computing-contributors-bridge'},
+   {...scenario('三つの仕事を初めて見る人のため、どのように展示の説明をまとめますか？',guideComputingContributorsTrials.exhibit.choices,[guideComputingContributorsTrials.exhibit.answer],'何の問題を解き、誰と働き、後の仕事に何ができるようになったかを比べます。'),operationTrial:'sep-guide-computing-contributors-exhibit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

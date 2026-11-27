@@ -94,6 +94,7 @@ import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
+import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5008,6 +5009,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-computing-contributors-transition':{button:'guide-computing-contributors-trial',label:'電子計算に移る時の仕事を調べる',success:'新しい道具を動かす知識と、それを学び合う人の仕事を見つけました。',run:guideComputingContributorsTrials.transition.run,draw:drawNoticeLogicTable},
+ 'sep-guide-computing-contributors-edit':{button:'guide-computing-contributors-trial',label:'同時に考えた編集の結果を試す',success:'二人が意図した位置を確かめながら、両方の札を残せました。',run:guideComputingContributorsTrials.edit.run,draw:drawNoticeLogicTable},
+ 'sep-guide-computing-contributors-collaboration':{button:'guide-computing-contributors-trial',label:'同時編集の仕事と模型を比べる',success:'複数の人の編集を合わせる問題と、模型で確かめられた範囲が分かりました。',run:guideComputingContributorsTrials.collaboration.run,draw:drawNoticeLogicTable},
+ 'sep-guide-computing-contributors-bridge':{button:'guide-computing-contributors-trial',label:'中継塔をつなぐ道を確かめる',success:'全ての塔がつながり、輪ができない経路を確認しました。',run:guideComputingContributorsTrials.bridge.run,draw:drawNoticeLogicTable},
+ 'sep-guide-computing-contributors-exhibit':{button:'guide-computing-contributors-trial',label:'仕事と貢献を展示の説明にする',success:'技術とそれを使う人、共同の仕事をあわせて紹介できました。',run:guideComputingContributorsTrials.exhibit.run,draw:drawNoticeLogicTable},
+
  'sep-guide-structural-routes-history':{button:'guide-structural-routes-trial',label:'歴史の記録と制度を調べる',success:'技能と仕事の条件への影響を分けて読み取れました。',run:guideStructuralRoutesTrials.history.run},
  'sep-guide-structural-routes-power':{button:'guide-structural-routes-trial',label:'参加条件を誰が決めるか調べる',success:'使う人も意見を伝え、参加の条件を決める話し合いに関われる案を考えられました。',run:guideStructuralRoutesTrials.power.run,draw:drawNoticeLogicTable},
  'sep-guide-structural-routes-plan':{button:'guide-structural-routes-trial',label:'組合せで利用できる人を調べる',success:'予算内で四人が利用できる組合せと、残る条件を確認しました。',run:guideStructuralRoutesTrials.plan.run,draw:drawNoticeLogicTable},
