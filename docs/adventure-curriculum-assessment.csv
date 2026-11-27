@@ -1893,3 +1893,6 @@ FPL-Systems:トピック:CS Core:2,workshop-tile-addresses,検証済み,同じ �
 FPL-Systems:トピック:CS Core:3,workshop-tile-addresses,検証済み,並んだバイト、可変長の要素列、フィールド、小さなリンクと個体から値を読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:6a,workshop-tile-addresses,検証済み,2バイトの値の二次元配列と整列込みの8バイトの記録を作り、添字と項目内位置で読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:1,workshop-travelling-code,検証済み,バイト列のコピーと参照、文字列の長さと終端、リンクと別メモリでの Wasm コードを一つの流れで検証する。,docs/workshop-travelling-code-audit.md,tests/workshop-travelling-code.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:4,workshop-machine-trays,検証済み,固定命令の列を選んで実行し、命令ごとに呼出しの枠、大域の参照、ヒープの値を追う。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:6b,workshop-machine-trays,検証済み,復帰するごとに局所データを持つ枠を外し、別に確保したヒープの領域の寿命と区別する。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
+FPL-Systems:学習成果:CS Core:2,workshop-machine-trays,検証済み,四つの領域を選び、三つの再帰枠を戻し、大域の参照から同じヒープを扱う場面を代替評価する。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合

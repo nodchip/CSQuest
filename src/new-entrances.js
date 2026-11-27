@@ -89,6 +89,7 @@ import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
+import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4985,6 +4986,16 @@ export const newEntrances={
    {...scenario('バイト列は A、0、é の2バイト、0 です。最初の0で止める場合と、先頭4バイトを読む場合はどうなりますか？',workshopTravellingCodeTrials.text.choices,[workshopTravellingCodeTrials.text.answer],'途中の0は、長さを使う場合にも終わりとは限りません。'),operationTrial:'fpl-workshop-travelling-code-text'},
    {...scenario('同じ WebAssembly のコードを A と B に読み込みました。どちらも初期値7です。Aの値を12にすると、同じ相対番地をBで読んだ値はどうなりますか？',workshopTravellingCodeTrials.machine.choices,[workshopTravellingCodeTrials.machine.answer],'同じ番号が、別のメモリを指す場合を考えます。'),operationTrial:'fpl-workshop-travelling-code-machine'},
    {...scenario('別に翻訳したコードが catalog_count を使います。コードやデータを置く場所を決めるとき、何をつなぎ、結果をどう検証しますか？',workshopTravellingCodeTrials.linkage.choices,[workshopTravellingCodeTrials.linkage.answer],'翻訳した時点で、外部の名前がどの記録を指すか分かるかを確かめます。'),operationTrial:'fpl-workshop-travelling-code-linkage'},
+  ]},
+ 'workshop-machine-trays':{region:'workshop',title:'作業の呼出しを重ね、別の箱で数える',goal:'呼出しの枠と、別に確保した箱を片付ける時点を分けよう。',person:'lira',
+  endingAlt:'旅人が積んだ作業台から道具を返し、リラが別に置いた箱の中身を数える。',
+  intro:'働く道具は、小さい仕事をさらに呼び出せます。枠に引数と戻る先を置き、別に確保した箱の中の数を増やしてください。仕事が終わった順と、箱を片付ける時点を確かめます。',
+  lesson:'抽象機械はコード上の命令を読み、呼出しスタック、ヒープ、大域のデータを扱います。呼出しごとの値と戻り先は枠に置きます。枠を戻すとその局所データの寿命が終わります。別に確保した箱は枠とは別に管理します。大域の参照と参照先を、それぞれ片付けます。',
+  scenarios:[
+   {...scenario('何をするかの命令、その回の引数と戻り先、いつでも使う札、別に確保する箱は、どこに置きますか？',workshopMachineTraysTrials.areas.choices,[workshopMachineTraysTrials.areas.answer],'処理中だけ使うものと、呼出しが変わっても持つものを分けます。'),operationTrial:'fpl-workshop-machine-trays-areas'},
+   {...scenario('引数2の仕事が1を呼び、1の仕事が0を呼びます。枠が積まれる順と外れる順はどうなりますか？',workshopMachineTraysTrials.call.choices,[workshopMachineTraysTrials.call.answer],'後から呼ばれた仕事を先に終えます。'),operationTrial:'fpl-workshop-machine-trays-call'},
+   {...scenario('0の仕事はすぐ帰ります。0以外は、同じヒープの値を一ずつ増やしてから呼出します。命令と箱の中はどう変わりますか？',workshopMachineTraysTrials.execution.choices,[workshopMachineTraysTrials.execution.answer],'増やすたびに別の箱を作るか、同じ箱を使うかを考えます。'),operationTrial:'fpl-workshop-machine-trays-execution'},
+   {...scenario('最後の仕事から戻りました。呼出しの枠、ヒープの箱、大域の参照をどの順に片付け、どこが残りますか？',workshopMachineTraysTrials.lifetime.choices,[workshopMachineTraysTrials.lifetime.answer],'呼出しを終えることと、ヒープの確保を終えることを分けます。'),operationTrial:'fpl-workshop-machine-trays-lifetime'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

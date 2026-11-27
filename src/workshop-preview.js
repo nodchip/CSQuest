@@ -89,6 +89,7 @@ import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
+import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5146,6 +5147,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-machine-trays-areas':{button:'workshop-machine-trays-trial',label:'コード・大域・スタック・ヒープに置き分ける',success:'四つの領域を使う理由を確かめられました。',run:workshopMachineTraysTrials.areas.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-trays-call':{button:'workshop-machine-trays-trial',label:'再帰の枠と復帰の順をたどる',success:'内側から一つずつ枠を戻せました。',run:workshopMachineTraysTrials.call.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-trays-execution':{button:'workshop-machine-trays-trial',label:'成功した命令と四つの領域の変化を追う',success:'増加命令を二回行い、値を2にできました。',run:workshopMachineTraysTrials.execution.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-trays-lifetime':{button:'workshop-machine-trays-trial',label:'局所データと手動の解放を区別する',success:'枠を戻した後も使える箱と、解放後の参照を区別できました。',run:workshopMachineTraysTrials.lifetime.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-travelling-code-storage':{button:'workshop-travelling-code-trial',label:'スタック・ヒープへのコピーと別名を比べる',success:'二つの場所を分け、同じヒープだけに変更できました。',run:workshopTravellingCodeTrials.storage.run,draw:drawNoticeLogicTable},
  'fpl-workshop-travelling-code-text':{button:'workshop-travelling-code-trial',label:'長さと終端で読む範囲を分ける',success:'同じバイトから、読み方ごとに中身を取り出せました。',run:workshopTravellingCodeTrials.text.run,draw:drawNoticeLogicTable},
  'fpl-workshop-travelling-code-machine':{button:'workshop-travelling-code-trial',label:'同じコードを別のメモリで動かす',success:'同じコードから始めても、別々の値を持てることを確認しました。',run:workshopTravellingCodeTrials.machine.run,draw:drawNoticeLogicTable},
