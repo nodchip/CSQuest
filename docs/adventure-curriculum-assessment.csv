@@ -1032,3 +1032,8 @@ FPL-Scripting:学習成果:CS Core:1,guide-platform-workbench,部分対応,巻�
 SPD-Common:学習成果:CS Core:3,guide-web-counter,検証済み,代替評価。表示・処理・データの担当を選び、受理と不足の場合の処理・更新を試す。自由な説明は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
 SPD-Common:学習成果:CS Core:4,guide-web-counter,検証済み,代替評価。Cookie と記録、端末での消去と受付の失効、端末の好みと端末をまたぐ予約を比較する。実運用と自由な説明は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
 SPD-Web:学習成果:KA Core:3,guide-web-counter,検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:2a,garden-output-works,検証済み,液晶の背面光、偏光板、赤・緑・青の 3 色の小窓を操作し、有機 EL が発光する方式と比べる。,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:2b,garden-output-works,検証済み,等面積の網点で濃淡を比較し、紙の物理的な点と画像の画素を区別する。,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:2c,garden-output-works,検証済み,光を感光する膜に記録し、白黒２値のネガと印画紙の正像、露光なしを比べる。,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:2d-i,garden-output-works,検証済み,同じ画素数の画像を２サイズで印刷し、300・150 ppi と印刷機の600 dpiを区別する。,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:2d-ii,garden-output-works,検証済み,4:3の絵を16:9の枠に合わせ、余白、中心での切取り、形の変化を比較する。,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,実装時の教材照合

@@ -1,3 +1,4 @@
+import {outputTrials} from './garden-output-works.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
 import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
@@ -1962,6 +1963,18 @@ export const newEntrances={
    {...scenario('Ａのしおりを端末で消した場合と、しおりを残したまま受付で記録の期限が切れた場合を比べます。改めて窓口を開くとどうなりますか？',counterTrials.expiry.choices,[counterTrials.expiry.answer],'端末の目印と受付の記録は別々です。現在使える目印と記録がそろえば、前の結果を取り出せます。'),operationTrial:'spd-counter-expiry'},
    {...scenario('文字サイズはこの端末だけで使います。予約した薬草の控えは、本人が別の端末で窓口を開いても読みたいそうです。どこに何を残しますか？',counterTrials.place.choices,[counterTrials.place.answer],'端末の好みはブラウザーで、別端末でも読む予約は受付で、本人に対応づけて保存します。'),operationTrial:'spd-counter-place'},
    {...scenario('山道では薬草の窓口につながりません。地図は手元にあり、区間の時間を計算する道具もあります。窓口用の画面と、手元の道具で何ができますか？',counterTrials.offline.choices,[counterTrials.offline.answer],'手元の値だけで合計は出せます。予約が受理されたかは、窓口の返事で確かめます。'),operationTrial:'spd-counter-offline'},
+  ]},
+ 'garden-output-works':{region:'garden',title:'花の絵を窓と紙とフィルムに出す',goal:'花の絵の出力を比べ、濃淡・細かさ・形を確かめる',person:'nagi',
+  endingAlt:'ナギたちが花の印を光る窓で映し、紙の刷り物とフィルムのネガを並べて見る',
+  intro:'花壇の印を、光る窓でも、手渡す紙でも見せたいんだ。前に作った絵を残しておけるように、光に反応するフィルムにも写してみよう。',
+  lesson:'表示装置は光を調節し、印刷は紙の点で濃淡を表し、フィルムは光が当たった状態を写します。画像の画素と印刷機の点は別々に数えます。窓の縦横比が異なると、全体と形を保つには余白が必要な場合があります。',
+  scenarios:[
+   {...scenario('液晶の窓には背後の白い灯があり、赤・緑・青の色の小窓があります。黄の印を出すには、背後の灯と小窓をどうしますか？',outputTrials.lcd.choices,[outputTrials.lcd.answer],'背後の灯をつけ、赤と緑の小窓から光を通します。'),operationTrial:'git-output-lcd'},
+   {...scenario('液晶の窓と、赤・緑・青の小窓自身が発光する有機 EL の見本を並べます。赤を映すとき、どこで光を作り、どこで調節しますか？',outputTrials.emission.choices,[outputTrials.emission.answer],'液晶では背後からの光を通します。有機 EL の見本では、制御された小窓から光が出ます。'),operationTrial:'git-output-emission'},
+   {...scenario('この印刷機は、白い紙の４か所に同じ大きさの黒点を置けます。遠くから見て、真っ黒と白の中間の濃さにしたいそうです。どこに点を置きますか？',outputTrials.print.choices,[outputTrials.print.answer],'４か所のうち２か所を黒にすると、黒点の占める面積は半分です。'),operationTrial:'git-output-print'},
+   {...scenario('花の印を、計算機から出した光で感光フィルムに写します。記録されたネガは元の絵と明暗が逆になります。元と同じ明暗の紙を残すには？',outputTrials.film.choices,[outputTrials.film.answer],'ネガができたら、そこから印画紙に焼き付けて明暗を反転させます。'),operationTrial:'git-output-film'},
+   {...scenario('900 × 600 画素の写真を、画素数を変えずに幅３インチまたは幅６インチで印刷します。プリンターは600 dpi です。横１インチに入る画像の画素数はどうなりますか？',outputTrials.density.choices,[outputTrials.density.answer],'横900画素を３インチに割り当てるか、６インチに広げるかで１インチの画素数が変わります。'),operationTrial:'git-output-density'},
+   {...scenario('丸い花の印がある1280 × 960画素の絵を、1920 × 1080画素の窓に映します。絵は一部分も切らず、花の丸さも保ちます。どの置き方にしますか？',outputTrials.fit.choices,[outputTrials.fit.answer],'元の縦横比に合わせて絵を大きくし、窓の左右を余白にします。'),operationTrial:'git-output-fit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

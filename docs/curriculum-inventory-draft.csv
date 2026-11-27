@@ -1611,12 +1611,12 @@ GIT-Fundamentals:トピック:CS Core:1,GIT,GIT-Fundamentals,トピック,CS Cor
 GIT-Fundamentals:トピック:CS Core:1a,GIT,GIT-Fundamentals,トピック,CS Core,1a,娯楽・事業・科学での用途,部分,83・514で画像標本、641で描画を操作。用途全般の比較は未評価。,coverage-git-fundamentals.md,10,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:1b,GIT,GIT-Fundamentals,トピック,CS Core,1b,知的財産・偽画像・顔認識・プライバシー,部分,399で画像素材の利用条件、397で生成下書きの照合を検討。偽画像・顔認識の一般的リスクは未評価。,coverage-git-fundamentals.md,11,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2,GIT,GIT-Fundamentals,トピック,CS Core,2,グラフィックスの出力,部分,装置と出力の概念は子項目を参照。一般的な出力の比較は未評価。,coverage-git-fundamentals.md,12,原典照合結果は監査記録参照・親子重複候補
-GIT-Fundamentals:トピック:CS Core:2a,GIT,GIT-Fundamentals,トピック,CS Core,2a,ディスプレイ,部分,953で理想化した TN 型 LCD のバックライト、偏光板、電圧と３色の小窓を操作。実機の透過率・階調・他方式は未評価。,coverage-git-fundamentals.md,13,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:2b,GIT,GIT-Fundamentals,トピック,CS Core,2b,プリンター,部分,954で白紙と等面積の黒点による５段階の印刷模型を操作。実際の印刷機構・インクや紙は未評価。,coverage-git-fundamentals.md,14,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:2c,GIT,GIT-Fundamentals,トピック,CS Core,2c,アナログフィルム,部分,1106で計算機の絵を光でフィルムに露光し、ネガと印画紙のポジを比較。白黒２値の固定模型で、実フィルムの階調・化学・カラーは未評価。,coverage-git-fundamentals.md,15,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2a,GIT,GIT-Fundamentals,トピック,CS Core,2a,ディスプレイ,検証済み,液晶の背面光、偏光板、赤・緑・青の 3 色の小窓を操作し、有機 EL が発光する方式と比べる。,coverage-git-fundamentals.md,13,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2b,GIT,GIT-Fundamentals,トピック,CS Core,2b,プリンター,検証済み,等面積の網点で濃淡を比較し、紙の物理的な点と画像の画素を区別する。,coverage-git-fundamentals.md,14,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2c,GIT,GIT-Fundamentals,トピック,CS Core,2c,アナログフィルム,検証済み,光を感光する膜に記録し、白黒２値のネガと印画紙の正像、露光なしを比べる。,coverage-git-fundamentals.md,15,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2d,GIT,GIT-Fundamentals,トピック,CS Core,2d,グラフィックス出力の基本概念,部分,解像度・縦横比・フレームレートの固定例は子項目を参照。一般的な出力は未評価。,coverage-git-fundamentals.md,16,原典照合結果は監査記録参照・親子重複候補
-GIT-Fundamentals:トピック:CS Core:2d-i,GIT,GIT-Fundamentals,トピック,CS Core,2d-i,解像度,部分,83・514で異なる画素数を比較。表示・印刷装置の一般的な解像度は未評価。,coverage-git-fundamentals.md,17,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:2d-ii,GIT,GIT-Fundamentals,トピック,CS Core,2d-ii,縦横比,部分,947で正方形の絵を正方形・16:9 の枠に収め、保持と引き伸ばしを比較。実機や一般の画像は未評価。,coverage-git-fundamentals.md,18,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2d-i,GIT,GIT-Fundamentals,トピック,CS Core,2d-i,解像度,検証済み,同じ画素数の画像を２サイズで印刷し、300・150 ppi と印刷機の600 dpiを区別する。,coverage-git-fundamentals.md,17,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2d-ii,GIT,GIT-Fundamentals,トピック,CS Core,2d-ii,縦横比,検証済み,4:3の絵を16:9の枠に合わせ、余白、中心での切取り、形の変化を比較する。,coverage-git-fundamentals.md,18,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2d-iii,GIT,GIT-Fundamentals,トピック,CS Core,2d-iii,フレームレート,部分,947で２・４ fps のコマと実際のプレビューを比較。端末のリフレッシュや再生精度は未評価。,coverage-git-fundamentals.md,19,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3,GIT,GIT-Fundamentals,トピック,CS Core,3,人間の視覚系,部分,色・投影・時間・知覚とアクセシビリティの固定例は子項目を参照。視覚系全般は未評価。,coverage-git-fundamentals.md,20,原典照合結果は監査記録参照・親子重複候補
 GIT-Fundamentals:トピック:CS Core:3a,GIT,GIT-Fundamentals,トピック,CS Core,3a,三刺激と色の受容,部分,515で理想的な RGB の組合せ。実際の視細胞・知覚は未評価。,coverage-git-fundamentals.md,21,原典照合結果は監査記録参照

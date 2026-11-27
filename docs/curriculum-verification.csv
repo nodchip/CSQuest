@@ -448,3 +448,8 @@ FPL-Scripting:topic:cs-core:9,guide-platform-workbench,docs/guide-platform-workb
 SPD-Common:outcome:cs-core:3,guide-web-counter,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,docs/guide-web-counter-audit.md
 SPD-Common:outcome:cs-core:4,guide-web-counter,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,docs/guide-web-counter-audit.md
 SPD-Web:outcome:ka-core:3,guide-web-counter,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,docs/guide-web-counter-audit.md
+GIT-Fundamentals:topic:cs-core:2.a,garden-output-works,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,docs/garden-output-works-audit.md
+GIT-Fundamentals:topic:cs-core:2.b,garden-output-works,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,docs/garden-output-works-audit.md
+GIT-Fundamentals:topic:cs-core:2.c,garden-output-works,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,docs/garden-output-works-audit.md
+GIT-Fundamentals:topic:cs-core:2.d.i,garden-output-works,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,docs/garden-output-works-audit.md
+GIT-Fundamentals:topic:cs-core:2.d.ii,garden-output-works,docs/garden-output-works-audit.md,tests/garden-output-works.test.js,docs/garden-output-works-audit.md

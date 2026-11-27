@@ -1,3 +1,4 @@
+import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
 import {counterTrials,runCounterOrder} from './guide-web-counter.js';
 import {runPlatformScript,runPlatformStudy,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
@@ -4944,6 +4945,12 @@ const operationTrials={
  'spd-counter-expiry':{button:'guide-web-counter-trial',label:'消去と期限切れで開き直す',success:'どこに何が残るかを区別できました',run:counterTrials.expiry.run},
  'spd-counter-place':{button:'guide-web-counter-trial',label:'端末を替えた場合を試す',success:'端末ごとの好みと本人の予約を分けられました',run:counterTrials.place.run},
  'spd-counter-offline':{button:'guide-web-counter-trial',label:'つながる日と圏外の日を試す',success:'手元で出せる結果と窓口で決まる結果を分けられました',run:counterTrials.offline.run},
+ 'git-output-lcd':{button:'garden-output-works-trial',label:'液晶の小窓に光を通す',success:'赤と緑を通して黄の印を出せました',run:outputTrials.lcd.run,draw:drawOutputSwatch},
+ 'git-output-emission':{button:'garden-output-works-trial',label:'二つの表示装置を比べる',success:'光を出す部分と通す部分を区別できました',run:outputTrials.emission.run},
+ 'git-output-print':{button:'garden-output-works-trial',label:'黒点を紙に刷る',success:'紙の半分を黒点で覆えました',run:outputTrials.print.run,draw:drawOutputSwatch},
+ 'git-output-film':{button:'garden-output-works-trial',label:'フィルムと印画紙に写す',success:'元の絵と同じ明暗に戻せました',run:outputTrials.film.run,draw:drawOutputSwatch},
+ 'git-output-density':{button:'garden-output-works-trial',label:'画素と印刷の点を数える',success:'２種類の幅で画素の密度を求められました',run:outputTrials.density.run},
+ 'git-output-fit':{button:'garden-output-works-trial',label:'花の印を窓に映す',success:'絵の全体と花の丸さを保てました',run:outputTrials.fit.run,draw:drawOutputFit},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

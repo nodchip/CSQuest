@@ -132,6 +132,46 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .quest-trial-results {
   overflow-wrap: anywhere;
 }
+.garden-output-example {
+  margin: 1rem 0 0;
+}
+.garden-output-example figcaption {
+  margin-block-end: .4rem;
+}
+.garden-output-swatches {
+  display: grid;
+  width: min(100%, 8rem);
+  gap: 2px;
+  padding: 2px;
+  background: #765c41;
+}
+.garden-output-swatches span {
+  aspect-ratio: 1;
+}
+.garden-output-window {
+  position: relative;
+  width: min(100%, 20rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid #765c41;
+  background: #332b27;
+}
+.garden-output-picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  background: #f6e3b4;
+}
+.garden-output-picture span {
+  width: 67.5%;
+  height: 90%;
+  border: .2rem solid #724025;
+  border-radius: 50%;
+  background: #a85536;
+}
 
 .quest-er {
   display: grid;
