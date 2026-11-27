@@ -3294,7 +3294,7 @@ SEP-DEIA:トピック:CS Core:2,SEP,SEP-DEIA,トピック,CS Core,2,多様な開
 SEP-DEIA:トピック:CS Core:3,SEP,SEP-DEIA,トピック,CS Core,3,包摂的な言葉と問題のある用語,検証済み,機能を伝えること、限られた経験や名称の押し付けを避けること、実際の技術用語の変更を比較,coverage-sep-deia.md,11,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:4,SEP,SEP-DEIA,トピック,CS Core,4,包摂的な行動とその意義,検証済み,希望を聞き、情報と発言の機会を整え、参加・貢献・提案を決定に反映する機会を分けて確認,coverage-sep-deia.md,12,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:5,SEP,SEP-DEIA,トピック,CS Core,5,アクセシビリティを考慮した技術の設計・開発,検証済み,計画、設計、開発・変更、運用の各段階で障壁を調べ、試作品の変更を検査,coverage-sep-deia.md,13,原典照合結果は監査記録参照
-SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が DEIA に与える影響,部分,依頼366で支援と参加機会の固定例。制度や職業環境への一般的影響は未対応,coverage-sep-deia.md,14,原典照合結果は監査記録参照
+SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が DEIA に与える影響,検証済み,専門家が設計、業務、評価や選考、指導と意思決定を通じて参加の条件を変える場合を選択,coverage-sep-deia.md,14,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:7,SEP,SEP-DEIA,トピック,KA Core,7,多様な専門家と実践,部分,依頼498で３人の業績と資料上の状況を照合。専門家や実践の網羅は未対応,coverage-sep-deia.md,15,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,部分,依頼498で人種分離と同性間の行為を処罰した制度の史料を紹介。制度全体や現在への影響は未対応,coverage-sep-deia.md,16,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,未照合,対応例を要照合。,coverage-sep-deia.md,17,原典照合結果は監査記録参照
@@ -3302,13 +3302,13 @@ SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平
 SEP-DEIA:学習成果:CS Core:2,SEP,SEP-DEIA,学習成果,CS Core,2,職場・チームの包摂的な言葉や行動を特定,ゲーム内の代替評価を検証済み,通信手引きと会話の表現、本人との確認、守秘を考えた相談先を選択,coverage-sep-deia.md,24,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:3,SEP,SEP-DEIA,学習成果,CS Core,3,教室・実習室・Web ページのアクセシビリティ評価,ゲーム内の代替評価を検証済み,各環境で障壁を検査する案を選び、受付のキーボード操作・操作名・状態通知を変更して結果を比較,coverage-sep-deia.md,25,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:4,SEP,SEP-DEIA,学習成果,CS Core,4,異なるアイデンティティを持つチーム員への敬意と協働,ゲーム内の代替評価を検証済み,本人の希望を尋ね、敬意を持って発言機会・共同検証・貢献の記録を整える案を選択,coverage-sep-deia.md,26,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:CS Core:5,SEP,SEP-DEIA,学習成果,CS Core,5,所属機関の専攻者の構成と格差の要因を比較,部分,1317で架空の２地域の対象者・申込み・参加を比べ、原因を断定せず追加調査を考える。実際の所属機関の構成・要因分析は未評価。,coverage-sep-deia.md,27,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:CS Core:5,SEP,SEP-DEIA,学習成果,CS Core,5,所属機関の専攻者の構成と格差の要因を比較,ゲーム内の代替評価を検証済み,架空の機関で申込と参加の段階の比率を調べ、考えられる要因と調査を選択,coverage-sep-deia.md,27,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:6,SEP,SEP-DEIA,学習成果,CS Core,6,設計に埋め込まれた開発者の前提と価値,ゲーム内の代替評価を検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,coverage-sep-deia.md,28,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:7,SEP,SEP-DEIA,学習成果,CS Core,7,多様なチームの利点と不足のコスト,ゲーム内の代替評価を検証済み,三つの相談方法で届く指摘の数と補修の時間を調べ、限界を含む比較を選択,coverage-sep-deia.md,29,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:8,SEP,SEP-DEIA,学習成果,KA Core,8,多様な専門家の業績の分析,部分,依頼498で３人の業績を資料と照合。自由な分析や幅広い業績は未対応,coverage-sep-deia.md,30,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:9,SEP,SEP-DEIA,学習成果,KA Core,9,計算分野の権力・特権の影響を評価,部分,依頼498で制度が働く場や資格に影響した史料を紹介。一般的な評価は未対応,coverage-sep-deia.md,31,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:10,SEP,SEP-DEIA,学習成果,KA Core,10,身近・未知の文脈における構造的な改善例を考案,部分,1318で架空の希望者の条件と予算に基づき案内・時間・移動の組合せを比較。自由な改善案や実際の協働・効果は未評価。,coverage-sep-deia.md,32,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:KA Core:11,SEP,SEP-DEIA,学習成果,KA Core,11,所属機関と地域社会の構成・格差要因を比較,未照合,対応例を要照合。,coverage-sep-deia.md,33,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:KA Core:11,SEP,SEP-DEIA,学習成果,KA Core,11,所属機関と地域社会の構成・格差要因を比較,ゲーム内の代替評価を検証済み,地域の対象者と学び舎の構成、段階別比率を比較し、交通その他の仮説を区別,coverage-sep-deia.md,33,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:1,SEP,SEP-Economies,トピック,KA Core,1,経済モデル、独占、ネットワーク効果、知識・注意の経済,検証済み,連絡網の組数、接続、移行費用、自由市場と規制、知識や広告への誘因を比較,coverage-sep-economies.md,9,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:2,SEP,SEP-Economies,トピック,KA Core,2,価格と提供方式：サブスクリプション、フリーミアム、ライセンス等,検証済み,提供と費用、利用許諾、有料機能、計画的陳腐化の説明を比較,coverage-sep-economies.md,10,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:3,SEP,SEP-Economies,トピック,KA Core,3,計算資源へのアクセス差、熟練労働の需給と品質,検証済み,計算資源の利用条件、技能のある職人の数と確認の量、品質の測り方を比較,coverage-sep-economies.md,11,原典照合結果は監査記録参照

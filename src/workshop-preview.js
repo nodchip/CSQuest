@@ -92,6 +92,7 @@ import {guideIdentityRegistrationTrials} from './guide-identity-registration.js'
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
+import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5006,6 +5007,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-learning-routes-population':{button:'guide-learning-routes-trial',label:'地域と学び舎の構成を比べる',success:'比べる対象と、割合に使う人数の違いが分かりました。',run:guideLearningRoutesTrials.population.run,draw:drawNoticeLogicTable},
+ 'sep-guide-learning-routes-steps':{button:'guide-learning-routes-trial',label:'申込みと参加に分けて比べる',success:'今の記録では、申込みまでの段階に差があると分かりました。',run:guideLearningRoutesTrials.steps.run,draw:drawNoticeLogicTable},
+ 'sep-guide-learning-routes-cause':{button:'guide-learning-routes-trial',label:'数字と地域の声を照合する',success:'考えられる理由を比べ、本人が無理なく伝えられる方法を考えられました。',run:guideLearningRoutesTrials.cause.run,draw:drawNoticeLogicTable},
+ 'sep-guide-learning-routes-professionals':{button:'guide-learning-routes-trial',label:'職人と講師の役割を確かめる',success:'技術や運営の選択を通じて、参加の条件を変えられると分かりました。',run:guideLearningRoutesTrials.professionals.run},
+ 'sep-guide-learning-routes-evaluate':{button:'guide-learning-routes-trial',label:'支援を試す時の記録を決める',success:'割合と、手続きや参加で困ることの両方を確かめる計画ができました。',run:guideLearningRoutesTrials.evaluate.run,draw:drawNoticeLogicTable},
+
  'sep-guide-shared-terminology-describe':{button:'guide-shared-terminology-trial',label:'使い方が伝わる表現を選ぶ',success:'誰が読んでも、仕事と役割の意味を確かめられる説明にできました。',run:guideSharedTerminologyTrials.describe.run,draw:drawNoticeLogicTable},
  'sep-guide-shared-terminology-flags':{button:'guide-shared-terminology-trial',label:'名前と通信の動作を見比べる',success:'文書の役割名と、やり取りする情報を分けて確かめました。',run:guideSharedTerminologyTrials.flags.run,draw:drawNoticeLogicTable},
  'sep-guide-shared-terminology-transition':{button:'guide-shared-terminology-trial',label:'町の入力の移行を試す',success:'古い記録を使いつつ、新しい入力で同じ役割を表せる案を見つけました。',run:guideSharedTerminologyTrials.transition.run,draw:drawNoticeLogicTable},

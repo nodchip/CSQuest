@@ -935,3 +935,6 @@ SEP-DEIA:outcome:cs-core:4,guide-team-review,docs/guide-team-review-audit.md,tes
 SEP-DEIA:outcome:cs-core:7,guide-team-review,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,docs/guide-team-review-audit.md
 SEP-DEIA:topic:cs-core:3,guide-shared-terminology,docs/guide-shared-terminology-audit.md,tests/guide-shared-terminology.test.js,docs/guide-shared-terminology-audit.md
 SEP-DEIA:outcome:cs-core:2,guide-shared-terminology,docs/guide-shared-terminology-audit.md,tests/guide-shared-terminology.test.js,docs/guide-shared-terminology-audit.md
+SEP-DEIA:topic:cs-core:6,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md
+SEP-DEIA:outcome:cs-core:5,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md
+SEP-DEIA:outcome:ka-core:11,guide-learning-routes,docs/guide-learning-routes-audit.md,tests/guide-learning-routes.test.js,docs/guide-learning-routes-audit.md

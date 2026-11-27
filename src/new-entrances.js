@@ -92,6 +92,7 @@ import {guideIdentityRegistrationTrials} from './guide-identity-registration.js'
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {guideTeamReviewTrials} from './guide-team-review.js';
 import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
+import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3430,6 +3431,17 @@ export const newEntrances={
    {...scenario('町に古い入力を使う記録が残っています。新しい言葉に移行するまで、何を試しますか？',guideSharedTerminologyTrials.transition.choices,[guideSharedTerminologyTrials.transition.answer],'古い入力、新しい入力を同じ機能に対応させられるか見ます。'),operationTrial:'sep-guide-shared-terminology-transition'},
    {...scenario('仲間から「別の呼び方にしたい」「同じ言い方で何度も困った」と相談されました。どう応じますか？',guideSharedTerminologyTrials.workplace.choices,[guideSharedTerminologyTrials.workplace.answer],'どう呼ばれたいか、何を誰に伝えてよいかを確認します。'),operationTrial:'sep-guide-shared-terminology-workplace'},
    {...scenario('新しい手引きを受け取る人が、仕事を始める時に困らないよう、最後に何を見直しますか？',guideSharedTerminologyTrials.maintain.choices,[guideSharedTerminologyTrials.maintain.answer],'言葉が伝わるか、旧資料でも同じ仕事ができるかを別に試します。'),operationTrial:'sep-guide-shared-terminology-maintain'},
+  ]},
+ 'guide-learning-routes':{region:'guide',title:'どの地域から学び舎に来られるか調べる',goal:'学び舎と地域の記録を比べ、どの段階で参加しにくくなるか調べよう。',person:'marta',
+  endingAlt:'花の町の学び舎に丘からの乗合車が着き、案内役マルタと講師が旅人を迎えている',
+  intro:'川と丘の地域から学び舎に通う人の記録が届きました。マルタと、学び舎に入る前後で人数をどう比べるか考え、次に学ぶ人のために職人や講師が見直せる条件を調べましょう。',
+  lesson:'学び舎は、申し込む前に案内や支援が届く方法を試します。職人と講師が、何人申し込めたか、どんな困りごとが残るかを地域の人と確かめていきます。',
+  scenarios:[
+   {...scenario('川と丘の地域、学び舎の記録があります。地域にいる人と、参加者の構成をどう比べますか？',guideLearningRoutesTrials.population.choices,[guideLearningRoutesTrials.population.answer],'丘の人数を、それぞれどの全体で割るか考えます。'),operationTrial:'sep-guide-learning-routes-population'},
+   {...scenario('申し込む前と、申し込んだ後に実際に参加する時で、どこに大きな差がありますか？',guideLearningRoutesTrials.steps.choices,[guideLearningRoutesTrials.steps.answer],'対象者と申込者を、それぞれの段階で分母にします。'),operationTrial:'sep-guide-learning-routes-steps'},
+   {...scenario('丘の人から、交通が気になるという声が届きました。学び舎は、差が生まれた理由をどう調べますか？',guideLearningRoutesTrials.cause.choices,[guideLearningRoutesTrials.cause.answer],'記録だけで理由を決めず、申し込まなかった人のことも考えます。'),operationTrial:'sep-guide-learning-routes-cause'},
+   {...scenario('開発をする職人や、学び舎で教える人が変えられることは何ですか？',guideLearningRoutesTrials.professionals.choices,[guideLearningRoutesTrials.professionals.answer],'入口だけでなく、誰が学び、評価され、決めるかを考えます。'),operationTrial:'sep-guide-learning-routes-professionals'},
+   {...scenario('申込みを支援する案を試します。差が残ったかどうか、どのように見直しますか？',guideLearningRoutesTrials.evaluate.choices,[guideLearningRoutesTrials.evaluate.answer],'同じ対象、期間、段階で比べ、数字と本人の声を合わせます。'),operationTrial:'sep-guide-learning-routes-evaluate'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
