@@ -158,6 +158,7 @@ import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
+import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5043,6 +5044,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-further-normal-forms-independent':{button:'valley-further-normal-forms-trial',label:'二つの元の約束を比べる',success:'組が独立する場合と、余分な組が出る場合を区別できました。',run:valleyFurtherNormalFormsTrials.independent.run,draw:drawNoticeLogicTable},
+ 'dm-valley-further-normal-forms-fourth':{button:'valley-further-normal-forms-trial',label:'二種類の関係に分ける理由を選ぶ',success:'薬師が一行を決めない場合の多値従属性を確かめました。',run:valleyFurtherNormalFormsTrials.fourth.run,draw:drawNoticeLogicTable},
+ 'dm-valley-further-normal-forms-fifth':{button:'valley-further-normal-forms-trial',label:'関係の組合せを四通り試す',success:'三つの関係を残す場合だけ元の行に戻る例を確かめました。',run:valleyFurtherNormalFormsTrials.fifth.run,draw:drawNoticeLogicTable},
+ 'dm-valley-further-normal-forms-evidence':{button:'valley-further-normal-forms-trial',label:'七組から元にない組が増えるか試す',success:'行の一意性だけでは保てない規則を区別できました。',run:valleyFurtherNormalFormsTrials.evidence.run,draw:drawNoticeLogicTable},
+
  'dm-valley-spatial-shelves-format':{button:'valley-spatial-shelves-trial',label:'座標と距離の単位を比べる',success:'地図の形の種類と、距離の基準を確認できました。',run:valleySpatialShelvesTrials.format.run,draw:drawNoticeLogicTable},
  'dm-valley-spatial-shelves-nearby':{button:'valley-spatial-shelves-trial',label:'四つの棚の候補と距離を比べる',success:'候補の四角から本当の距離を調べ、以内の二つを選べました。',run:valleySpatialShelvesTrials.nearby.run,draw:drawNoticeLogicTable},
  'dm-valley-spatial-shelves-boundary':{button:'valley-spatial-shelves-trial',label:'区画に含む点を二通りで調べる',success:'境の扱いを選び、外の棚を区別できました。',run:valleySpatialShelvesTrials.boundary.run,draw:drawNoticeLogicTable},

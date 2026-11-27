@@ -1029,3 +1029,5 @@ DM-Modeling:topic:non-core:7,valley-timed-prices,docs/valley-timed-prices-audit.
 DM-Modeling:topic:non-core:8.a,valley-timed-prices,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,docs/valley-timed-prices-audit.md
 DM-Modeling:topic:non-core:8.c,valley-materialized-counts,docs/valley-materialized-counts-audit.md,tests/valley-materialized-counts.test.js,docs/valley-materialized-counts-audit.md
 DM-Modeling:topic:non-core:8.d,valley-spatial-shelves,docs/valley-spatial-shelves-audit.md,tests/valley-spatial-shelves.test.js,docs/valley-spatial-shelves-audit.md
+DM-Relational:topic:non-core:8.a,valley-further-normal-forms,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,docs/valley-further-normal-forms-audit.md
+DM-Relational:topic:non-core:8.b,valley-further-normal-forms,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,docs/valley-further-normal-forms-audit.md

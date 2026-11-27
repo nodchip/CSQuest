@@ -1602,3 +1602,5 @@ DM-Modeling:トピック:Non-core:7,valley-timed-prices,検証済み,ウィン�
 DM-Modeling:トピック:Non-core:8a,valley-timed-prices,検証済み,同時刻で結合する場合と発生時刻以前の最新単価で結ぶ場合、時刻の区間集計と遅れた注文を比較する。,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8c,valley-materialized-counts,検証済み,保存した集計を更新前後で比べ、ビットマップの照合と HyperLogLog のレジスタ更新や標準誤差の目安を試す。,docs/valley-materialized-counts-audit.md,tests/valley-materialized-counts.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8d,valley-spatial-shelves,検証済み,点・線・多角形、座標系と距離の単位、500m以内の候補と実距離、境界を含む判定と含まない判定を比較する。,docs/valley-spatial-shelves-audit.md,tests/valley-spatial-shelves.test.js,実装時の教材照合
+DM-Relational:トピック:Non-core:8a,valley-further-normal-forms,検証済み,独立する草・届け先の全組と、許された二組だけを比較し、左辺がスーパーキーかで第4正規形を判定する。,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,実装時の教材照合
+DM-Relational:トピック:Non-core:8b,valley-further-normal-forms,検証済み,四行の二者関係を二組・三組残す場合と、七行の一意性が三者関係を保証しない反例を比べる。,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,実装時の教材照合

@@ -1086,8 +1086,8 @@ DM-Relational:トピック:KA Core:6b,DM,DM-Relational,トピック,KA Core,6b,�
 DM-Relational:トピック:KA Core:6c,DM,DM-Relational,トピック,KA Core,6c,効率のための非正規化,検証済み,`valley-index-tuning` で注文に村名を写して結合を省く方式と、村台帳にまとめて注文と結合する方式の費用を比べる。,coverage-dm-relational.md,16,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:7a,DM,DM-Relational,トピック,Non-core,7a,属性集合の閉包,検証済み,`valley-ledger-keys` で５列のうち決まった列をたどって固定点を求める。全32通りを自動で照合した。,coverage-dm-relational.md,17,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:7b,DM,DM-Relational,トピック,Non-core,7b,正準被覆,検証済み,`valley-ledger-keys` で同値な閉包、不要な列、同じ左辺を確認して被覆を選ぶ。,coverage-dm-relational.md,18,原典照合結果は監査記録参照
-DM-Relational:トピック:Non-core:8a,DM,DM-Relational,トピック,Non-core,8a,多値従属性と 4NF,部分,依頼467で独立する２種類の札と分解を比較。一般の 4NF 判定は未評価。,coverage-dm-relational.md,19,原典照合結果は監査記録参照
-DM-Relational:トピック:Non-core:8b,DM,DM-Relational,トピック,Non-core,8b,結合従属性と PJNF・5NF,部分,依頼468で３属性２値の射影と結合を比較。一般の 5NF 判定は未評価。,coverage-dm-relational.md,20,原典照合結果は監査記録参照
+DM-Relational:トピック:Non-core:8a,DM,DM-Relational,トピック,Non-core,8a,多値従属性と 4NF,検証済み,独立する草・届け先の全組と、許された二組だけを比較し、左辺がスーパーキーかで第4正規形を判定する。,coverage-dm-relational.md,19,原典照合結果は監査記録参照
+DM-Relational:トピック:Non-core:8b,DM,DM-Relational,トピック,Non-core,8b,結合従属性と PJNF・5NF,検証済み,四行の二者関係を二組・三組残す場合と、七行の一意性が三者関係を保証しない反例を比べる。,coverage-dm-relational.md,20,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8c,DM,DM-Relational,トピック,Non-core,8c,表現理論,未照合,対応する体験と一般の理論は未確認。,coverage-dm-relational.md,21,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関係モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で組の集合、行の順序、属性の値域、表に設定する制約の役割を選ぶ。,coverage-dm-relational.md,27,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:2,DM,DM-Relational,学習成果,CS Core,2,外部キーとスーパーキーの違いを論じる,ゲーム内の代替評価を検証済み,村を参照する列と、配達台帳で行を一意にする列の組を比較する。自由な説明は評価外。,coverage-dm-relational.md,28,原典照合結果は監査記録参照

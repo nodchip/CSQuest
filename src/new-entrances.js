@@ -158,6 +158,7 @@ import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
+import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3852,6 +3853,16 @@ export const newEntrances={
    {...scenario('集荷所を基準に、東と北の座標で棚の位置を調べます。500メートル以内の候補をどう絞りますか？',valleySpatialShelvesTrials.nearby.choices,[valleySpatialShelvesTrials.nearby.answer],'東と北の値が両方500以内でも、斜めの長さが500を超える場合があります。'),operationTrial:'dm-valley-spatial-shelves-nearby'},
    {...scenario('東と北が0から100の区画があります。境の棚も使いたいとき、内部だけの判定とどこが変わりますか？',valleySpatialShelvesTrials.boundary.choices,[valleySpatialShelvesTrials.boundary.answer],'境目の点を含める条件と、区画の内側の点を含める条件を比べます。'),operationTrial:'dm-valley-spatial-shelves-boundary'},
    {...scenario('棚が何千もある地図で、空間索引を使います。候補を見つけたあとに必要な確認は何ですか？',valleySpatialShelvesTrials.index.choices,[valleySpatialShelvesTrials.index.answer],'距離や境の正確な条件を、候補に一つずつ当てはめます。'),operationTrial:'dm-valley-spatial-shelves-index'},
+  ]},
+ 'valley-further-normal-forms':{region:'valley',title:'分けた台帳で余分な約束が生まれないか調べる',goal:'独立した二つの一覧と三者の取引を、どんな条件なら元に戻せるか確かめよう。',person:'yuno',
+  endingAlt:'谷の仕事机で三者が帳面の札を照合し、元の約束にない札を脇に置いている。',
+  intro:'谷のみんなが使う帳面をいくつかに分けたいそうです。草と届け先の約束、薬師と商人と村の取引は、あらかじめ決めた規則が違います。分けた台帳を結び直したとき、新しい組を作ってしまわないか試しましょう。',
+  lesson:'第4正規形は、独立する複数の値が表に繰り返される規則を調べます。第5正規形は、いくつかの射影を結んで元の関係を作る結合従属性を扱います。実際に一つの記録を復元できた場合も、どの許される記録で復元できるかは制約から確かめます。',
+  scenarios:[
+   {...scenario('一人の薬師の草と届け先が、独立している場合と決められた組だけの場合があります。二つの表に分けて戻すとどうなりますか？',valleyFurtherNormalFormsTrials.independent.choices,[valleyFurtherNormalFormsTrials.independent.answer],'同じ人で重ねられる全組と、元々あった組を見比べます。'),operationTrial:'dm-valley-further-normal-forms-independent'},
+   {...scenario('一人の薬師について草と届け先のすべての組を記録しています。第4正規形の考え方で何を調べますか？',valleyFurtherNormalFormsTrials.fourth.choices,[valleyFurtherNormalFormsTrials.fourth.answer],'薬師が分かると表の一行まで決まるか考えます。'),operationTrial:'dm-valley-further-normal-forms-fourth'},
+   {...scenario('薬師、商人、村について、三つの二者関係がそろえば取引が成立します。分解する方法をどう比べますか？',valleyFurtherNormalFormsTrials.fifth.choices,[valleyFurtherNormalFormsTrials.fifth.answer],'三つの二者の条件をすべて確かめた場合と、一つを外した場合を見ます。'),operationTrial:'dm-valley-further-normal-forms-fifth'},
+   {...scenario('当初の表では三つの関係で取引を復元できました。三列の組が重複しないだけでも同じですか？',valleyFurtherNormalFormsTrials.evidence.choices,[valleyFurtherNormalFormsTrials.evidence.answer],'一つだけ成立しない三者の組がある場合を試します。'),operationTrial:'dm-valley-further-normal-forms-evidence'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
