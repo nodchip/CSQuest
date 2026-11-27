@@ -94,6 +94,7 @@ import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
+import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5040,6 +5041,16 @@ export const newEntrances={
    {...scenario('元の base、加算で作る t、倍増で作る f は、それぞれどこで使いますか？',workshopJoinedDefinitionsTrials.values.choices,[workshopJoinedDefinitionsTrials.values.answer],'別の場所で作った値が、実行の順に沿ってどこへ届くかを見ます。'),operationTrial:'fpl-workshop-joined-definitions-values'},
    {...scenario('合流では φ で前の枝から届いた値を選びます。base が3の場合と0の場合に、どの値が最後に出ますか？',workshopJoinedDefinitionsTrials.phi.choices,[workshopJoinedDefinitionsTrials.phi.answer],'合流の直前に通った場所から一つだけ値を受け取ります。'),operationTrial:'fpl-workshop-joined-definitions-phi'},
    {...scenario('入口から加算へ進む矢印と、入口の base を最後の加算が使う矢印は、何が違いますか？',workshopJoinedDefinitionsTrials.representations.choices,[workshopJoinedDefinitionsTrials.representations.answer],'実行する次の場所と、使う値の出所を分けます。'),operationTrial:'fpl-workshop-joined-definitions-representations'},
+  ]},
+ 'workshop-bounded-claims':{region:'workshop',title:'終わりの見えない調査で、確かに言えることを残す',goal:'途中まで調べて決めつけず、起こり得る値を見落とさないようにしよう。',person:'lira',
+  endingAlt:'旅人とリラが短い階段と先の見えない道を見比べ、必要な範囲を伸ばせる定規で測る。',
+  intro:'一つの道具は終わった後で印を押します。中に入れる仕事が止まるときと止まらないときを比べてください。別の道具は0から一ずついくらでも増やします。調査が終わり、しかも起きる値を落とさない範囲を選びます。',
+  lesson:'どんな処理でも止まるかを判定できるとは限りません。解析の健全性は、実際に起きる値を見落とさないことなど、分析の目的に応じて定めます。広い範囲を使う拡大では、値を含みながら更新を止められる場合があります。広げた分だけ、判断できない性質が出ることもあります。',
+  scenarios:[
+   {...scenario('任意の処理 P を動かし、終わったら印へ進む機械を作ります。全ての P で印に届くか正しく決められたら、何が分かりますか？',workshopBoundedClaimsTrials.limit.choices,[workshopBoundedClaimsTrials.limit.answer],'印の前に置いた P が終わることを条件にします。'),operationTrial:'fpl-workshop-bounded-claims-limit'},
+   {...scenario('0から1ずつ何回でも増やせます。0〜3、0以上の全て、全整数の三つの範囲で、起こり得る値はどれに入りますか？',workshopBoundedClaimsTrials.precision.choices,[workshopBoundedClaimsTrials.precision.answer],'四回増やした値と、負の値を考えます。'),operationTrial:'fpl-workshop-bounded-claims-precision'},
+   {...scenario('範囲の上限は更新するたびに0、1、2、3と増えます。毎回の増加を続ける場合と、上限を広げる場合を比べます。',workshopBoundedClaimsTrials.rounds.choices,[workshopBoundedClaimsTrials.rounds.answer],'次に値を足しても範囲が変わらないと更新を終えられます。'),operationTrial:'fpl-workshop-bounded-claims-rounds'},
+   {...scenario('範囲を使って、値が0以上であることを確かめたいです。解析の更新が止まること、全ての値を含むこと、何を判断できるかをどう比べますか？',workshopBoundedClaimsTrials.proof.choices,[workshopBoundedClaimsTrials.proof.answer],'判定の速さだけで、正しい情報が含まれるとは限りません。'),operationTrial:'fpl-workshop-bounded-claims-proof'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

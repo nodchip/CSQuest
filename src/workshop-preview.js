@@ -94,6 +94,7 @@ import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
+import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5151,6 +5152,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-bounded-claims-limit':{button:'workshop-bounded-claims-trial',label:'到達をいつでも判定する場合の限界を調べる',success:'印に届く条件を、Pが止まる条件と結びつけられました。',run:workshopBoundedClaimsTrials.limit.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-bounded-claims-precision':{button:'workshop-bounded-claims-trial',label:'起こり得る値を落とさない範囲を選ぶ',success:'上限3の見逃しと、広げすぎた場合の違いを確かめました。',run:workshopBoundedClaimsTrials.precision.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-bounded-claims-rounds':{button:'workshop-bounded-claims-trial',label:'拡大を使い、範囲の変化が止まるか確かめる',success:'拡大の後、次の増加を考えても同じ範囲を得られました。',run:workshopBoundedClaimsTrials.rounds.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-bounded-claims-proof':{button:'workshop-bounded-claims-trial',label:'健全性・停止・精度を区別する',success:'解析を終えても使える情報と、判断できなくなる情報を区別できました。',run:workshopBoundedClaimsTrials.proof.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-joined-definitions-graph':{button:'workshop-joined-definitions-trial',label:'基本ブロックと実行順をつなぐ',success:'入口、二つの枝、合流の順を作れました。',run:workshopJoinedDefinitionsTrials.graph.run,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-definitions-values':{button:'workshop-joined-definitions-trial',label:'値の定義と使う場所をつなぐ',success:'同じ base と、枝ごとに違う値の定義を追えました。',run:workshopJoinedDefinitionsTrials.values.run,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-definitions-phi':{button:'workshop-joined-definitions-trial',label:'φ で選ぶ値と結果を確かめる',success:'枝が違う場合も、正しい値から結果を作れました。',run:workshopJoinedDefinitionsTrials.phi.run,draw:drawNoticeLogicTable},

@@ -1907,3 +1907,6 @@ FPL-Systems:トピック:CS Core:6d,workshop-collection-tradeoffs;workshop-memor
 FPL-Systems:学習成果:CS Core:3,workshop-machine-trays;workshop-collection-tradeoffs;workshop-memory-rooms,検証済み,作業で使わない箱に参照を保ち続ける場合、参照計数の循環、手動解放で無効な参照が残る場合を選ぶ。保持する参照の見直しと解放後の参照の無効化を比べる。,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:4,workshop-joined-definitions,検証済み,一つの分岐の基本ブロック、定義から使用への矢印、合流ブロックのφを四入力で比較する。,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,実装時の教材照合
 FPL-Analysis:学習成果:Non-core:1,workshop-joined-definitions,検証済み,手順の矢印と定義から使う場所への矢印の両方を、同じプログラムから選ぶ。,docs/workshop-joined-definitions-audit.md,tests/workshop-joined-definitions.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:5,workshop-bounded-claims,検証済み,任意の P の後へ印を置き、印への到達の正確な判定は停止判定を与える構成を選ぶ。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
+FPL-Analysis:学習成果:Non-core:2,workshop-bounded-claims,検証済み,完全な到達判定の限界と、負を除きながら真の値を含む非自明な区間を比べる。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
+FPL-Analysis:学習成果:Non-core:3,workshop-bounded-claims,検証済み,有限上限で見逃す例と、拡大して次の更新で同じになる区間、精度を比較する。,docs/workshop-bounded-claims-audit.md,tests/workshop-bounded-claims.test.js,実装時の教材照合
