@@ -1704,3 +1704,11 @@ FPL-Syntax:学習成果:Non-core:3,workshop-parser-plates,検証済み,固定の
 FPL-Syntax:トピック:Non-core:6c,workshop-grammar-repair,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:7,workshop-broken-scrolls,検証済み,既存の区切りで再開する解析に加え、すぐ止まる方法と局所的な区切り挿入を比較し、保持した文と診断を検査する。,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:6a,archive-models,検証済み,代替評価。正規・文脈自由・文脈依存・チューリング認識可能の各モデル、言語の厳密な包含と境界の例、文法の規則の違いを比較する。一般の文法設計・包含の自由な証明は評価外。,森の文庫で到達、試行、誤答、途中保存と再開、結末を3幅で確認。,CS2023 印字141頁、tests/archive-models.test.js、scripts/archive-models.playwright.js,docs/archive-models-audit.md
+FPL-Abstraction:トピック:KA Core:2,workshop-program-tools,検証済み,同じ関数を、値・命令・型の診断・説明書を返す四種類の道具に渡して比べる。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:14,workshop-program-tools,検証済み,文字列、木、スタック命令、UTF-8のJSON表現に向く処理を区別して、復元した木を実行する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:4,workshop-program-tools,検証済み,入力として使う式や引数の宣言と、道具ごとの出力を対応づける。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:6,workshop-program-tools,検証済み,文字列より子をたどりやすい木と、目的のVMにそのまま渡せる命令、構造を復元できる伝送表現を選ぶ。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:7,workshop-program-tools,検証済み,後順の走査、定数の計算、木の再構成と比較の手順を選んで定数畳み込みを動かす。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:2,workshop-program-tools,検証済み,ASTをバイトコードに変換し、最適化前後を同じスタックVMで実行する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:2,workshop-program-tools,検証済み,定数、名前、二項演算のASTを、子から走査して定数のみの部分を置換する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:4a,workshop-program-tools,検証済み,名前の宣言と子の型を照合し、未定義名とInt・Bool混在の診断を比べる。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合

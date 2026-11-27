@@ -1141,7 +1141,7 @@ DM-Unstructured:トピック:Non-core:2c-本体,DM,DM-Unstructured,トピック,
 DM-Unstructured:トピック:Non-core:2c-i,DM,DM-Unstructured,トピック,Non-core,2c-i,挿入・選択・更新・削除のトレードオフ,検証済み,文書の挿入・更新・削除を追い、選択と集計の頻度、控えの更新費用、鮮度を比較する。,coverage-dm-unstructured.md,17,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2c-ii,DM,DM-Unstructured,トピック,Non-core,2c-ii,半構造データを扱う製品事例,検証済み,PostgreSQL JSONB の文字列取得、MongoDB の文書内更新、Snowflake の配列の行展開を対応づける。,coverage-dm-unstructured.md,18,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:1,FPL,FPL-Abstraction,トピック,KA Core,1,BNF と正規表現,検証済み,文字の種類で字句を作る正規表現と、括弧の入れ子を定めるBNFを比較する。,coverage-fpl-abstraction.md,9,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:KA Core:2,FPL,FPL-Abstraction,トピック,KA Core,2,プログラムを入力とする翻訳器等,部分,311・315・789で翻訳、型確認と最適化の固定模型。文書生成器や一般の実装は未評価。,coverage-fpl-abstraction.md,10,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:KA Core:2,FPL,FPL-Abstraction,トピック,KA Core,2,プログラムを入力とする翻訳器等,検証済み,同じ関数を、値・命令・型の診断・説明書を返す四種類の道具に渡して比べる。,coverage-fpl-abstraction.md,10,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:3,FPL,FPL-Abstraction,トピック,KA Core,3,言語の構成要素,部分,字母などの定義と構文・意味の区別は子項目を参照。一般の定義と区別は未評価。,coverage-fpl-abstraction.md,11,原典照合結果は監査記録参照・親子重複候補
 FPL-Abstraction:トピック:KA Core:3a,FPL,FPL-Abstraction,トピック,KA Core,3a,字母、区切り、文、構文、意味の定義,検証済み,使う文字、空白・等号の区切り、文の札の並び、構文と文が行う動作を区別する。,coverage-fpl-abstraction.md,12,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:3b,FPL,FPL-Abstraction,トピック,KA Core,3b,構文と意味の違い,検証済み,型付きの式で構文解析、型の照合、評価が別々に失敗し得る例を区別する。,coverage-fpl-abstraction.md,13,原典照合結果は監査記録参照
@@ -1155,17 +1155,17 @@ FPL-Abstraction:トピック:Non-core:10,FPL,FPL-Abstraction,トピック,Non-co
 FPL-Abstraction:トピック:Non-core:11,FPL,FPL-Abstraction,トピック,Non-core,11,環境とストア,部分,791で名前→場所または値、場所→値を操作。一般の形式的意味論は未評価。,coverage-fpl-abstraction.md,21,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:12,FPL,FPL-Abstraction,トピック,Non-core,12,データと制御の抽象化,部分,199で関数、224でモジュール境界。一般の抽象化設計は未評価。,coverage-fpl-abstraction.md,22,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:13,FPL,FPL-Abstraction,トピック,Non-core,13,プログラム単位間の情報交換,部分,306で値・参照、224で境界、790で名前解決。一般の方式と実言語の実装は未評価。,coverage-fpl-abstraction.md,23,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:Non-core:14,FPL,FPL-Abstraction,トピック,Non-core,14,実行・翻訳・伝送のためのコード表現,部分,75で抽象構文木、787で中間コード、790で固定の呼出し先。一般の表現・伝送は未評価。,coverage-fpl-abstraction.md,24,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:Non-core:14,FPL,FPL-Abstraction,トピック,Non-core,14,実行・翻訳・伝送のためのコード表現,検証済み,文字列、木、スタック命令、UTF-8のJSON表現に向く処理を区別して、復元した木を実行する。,coverage-fpl-abstraction.md,24,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:15,FPL,FPL-Abstraction,トピック,Non-core,15,仮想機械・アセンブリ・二進の命令表現,部分,73・783で架空の命令、787で VM 向け表現の概念。実機の符号化は未評価。,coverage-fpl-abstraction.md,25,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:16,FPL,FPL-Abstraction,トピック,Non-core,16,ラムダ計算、束縛と名前の変更,検証済み,入れ子の式で自由変数の捕捉を見つけ、α 変換による新鮮な名前への変更から β 置換へ進む。,coverage-fpl-abstraction.md,26,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:17,FPL,FPL-Abstraction,トピック,Non-core,17,意味論の種類、抽象・具体構文木,部分,771で操作的・表示的・公理的な見方、75で式の木。振る舞い意味論と具体構文木との一般の比較は未評価。,coverage-fpl-abstraction.md,27,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:1,FPL,FPL-Abstraction,学習成果,KA Core,1,変数のスコープと可視性を例示,部分,308・791でスコープや名前の隠蔽。一般の説明は未評価。,coverage-fpl-abstraction.md,33,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:2,FPL,FPL-Abstraction,学習成果,KA Core,2,複数の引数渡しを例示,部分,306で値・参照・値結果と同じ箱の扱い。一般の方式や実言語は未評価。,coverage-fpl-abstraction.md,34,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:3,FPL,FPL-Abstraction,学習成果,KA Core,3,大域・非局所変数の副作用と修正,部分,307で共有箱と明示入力を比較。一般の修正・自由記述は未評価。,coverage-fpl-abstraction.md,35,原典照合結果は監査記録参照
-FPL-Abstraction:学習成果:KA Core:4,FPL,FPL-Abstraction,学習成果,KA Core,4,プログラムを処理するプログラムの入力,部分,311・315で巻物を入力とする翻訳と検査。一般の説明は未評価。,coverage-fpl-abstraction.md,36,原典照合結果は監査記録参照
+FPL-Abstraction:学習成果:KA Core:4,FPL,FPL-Abstraction,学習成果,KA Core,4,プログラムを処理するプログラムの入力,ゲーム内の代替評価を検証済み,入力として使う式や引数の宣言と、道具ごとの出力を対応づける。,coverage-fpl-abstraction.md,36,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:5,FPL,FPL-Abstraction,学習成果,KA Core,5,小言語の文法と抽象構文木,ゲーム内の代替評価を検証済み,小さな式言語のBNFを選び、括弧付きの式の抽象構文木に必要な枝を選ぶ。,coverage-fpl-abstraction.md,37,原典照合結果は監査記録参照
-FPL-Abstraction:学習成果:KA Core:6,FPL,FPL-Abstraction,学習成果,KA Core,6,ソース文字列以外の表現の利点,部分,75・309で木、787で中間コードを操作。表現間の一般的な比較は未評価。,coverage-fpl-abstraction.md,38,原典照合結果は監査記録参照
-FPL-Abstraction:学習成果:KA Core:7,FPL,FPL-Abstraction,学習成果,KA Core,7,コード表現を処理するプログラムを実装,部分,311・315で入力の巻物を処理する固定模型。実際のプログラムを書く能力は方針上評価しない。,coverage-fpl-abstraction.md,39,原典照合結果は監査記録参照
+FPL-Abstraction:学習成果:KA Core:6,FPL,FPL-Abstraction,学習成果,KA Core,6,ソース文字列以外の表現の利点,ゲーム内の代替評価を検証済み,文字列より子をたどりやすい木と、目的のVMにそのまま渡せる命令、構造を復元できる伝送表現を選ぶ。,coverage-fpl-abstraction.md,38,原典照合結果は監査記録参照
+FPL-Abstraction:学習成果:KA Core:7,FPL,FPL-Abstraction,学習成果,KA Core,7,コード表現を処理するプログラムを実装,ゲーム内の代替評価を検証済み,後順の走査、定数の計算、木の再構成と比較の手順を選んで定数畳み込みを動かす。,coverage-fpl-abstraction.md,39,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:4,FPL,FPL-Analysis,トピック,Non-core,4,基本ブロック・制御フロー・定義使用連鎖・SSA,部分,204で固定の制御フロー、205で届く定義。SSA 等は未評価。,coverage-fpl-analysis.md,9,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:5,FPL,FPL-Analysis,トピック,Non-core,5,決定不能性と解析への帰結,部分,416で停止問題、1241で型不一致の判定への帰着、1244で増大する区間と拡大を扱う。一般の解析器は未評価。,coverage-fpl-analysis.md,10,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:6,FPL,FPL-Analysis,トピック,Non-core,6,フロー非依存の型・ポインタ・別名解析,部分,1181で制約から指し先候補を伝播し、分岐の２候補を統合。一般の解析や実ツールは未評価。,coverage-fpl-analysis.md,11,原典照合結果は監査記録参照
@@ -1452,10 +1452,10 @@ FPL-Scripting:トピック:CS Core:9,FPL,FPL-Scripting,トピック,CS Core,9,�
 FPL-Scripting:学習成果:CS Core:1,FPL,FPL-Scripting,学習成果,CS Core,1,システムの仕事を自動化するスクリプトを作成・実行,部分,依頼151と現行冒険の `guide-platform-workbench` で巻物の集計を組み立て、３種類の入力に適用する。複数のシステム作業、実環境への配備、自由記述は評価外。,coverage-fpl-scripting.md,23,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:2,FPL,FPL-Scripting,学習成果,CS Core,2,スクリプトを用いて様々なテキスト処理を解く,部分,151で固定の選択・整列・件数、154で文字パターンを操作。実言語による多様な処理は評価しない。,coverage-fpl-scripting.md,24,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:1,FPL,FPL-Semantics,トピック,Non-core,1,抽象構文木と具体構文,部分,75で固定の算術式の木を組む。具体構文との一般的な比較は未評価。,coverage-fpl-semantics.md,9,原典照合結果は監査記録参照
-FPL-Semantics:トピック:Non-core:2,FPL,FPL-Semantics,トピック,Non-core,2,高水準の表現の定義・走査・変更,部分,75で固定の木を構築し、779で固定の式の根または子から順に走査・変換。任意の表現や実言語全般は未評価。,coverage-fpl-semantics.md,10,原典照合結果は監査記録参照
+FPL-Semantics:トピック:Non-core:2,FPL,FPL-Semantics,トピック,Non-core,2,高水準の表現の定義・走査・変更,検証済み,定数、名前、二項演算のASTを、子から走査して定数のみの部分を置換する。,coverage-fpl-semantics.md,10,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:3,FPL,FPL-Semantics,トピック,Non-core,3,スコープと束縛の解決,部分,308で静的・動的スコープ、791で名前と場所の対応の固定例。実言語の名前解決は未評価。,coverage-fpl-semantics.md,11,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:4,FPL,FPL-Semantics,トピック,Non-core,4,静的意味解析,部分,型検査、使用前の定義、注釈と検査は子項目を参照。一般の静的意味解析は未評価。,coverage-fpl-semantics.md,12,原典照合結果は監査記録参照・親子重複候補
-FPL-Semantics:トピック:Non-core:4a,FPL,FPL-Semantics,トピック,Non-core,4a,型検査,部分,24・315で固定の型の組合せを検査。一般の型検査器は未評価。,coverage-fpl-semantics.md,13,原典照合結果は監査記録参照
+FPL-Semantics:トピック:Non-core:4a,FPL,FPL-Semantics,トピック,Non-core,4a,型検査,検証済み,名前の宣言と子の型を照合し、未定義名とInt・Bool混在の診断を比べる。,coverage-fpl-semantics.md,13,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:4b,FPL,FPL-Semantics,トピック,Non-core,4b,使用前の定義,部分,1186で２経路の確実な代入を共通部分で求め、不足する代入を修正。一般の言語・経路は未評価。,coverage-fpl-semantics.md,14,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:4c,FPL,FPL-Semantics,トピック,Non-core,4c,注釈と拡張静的検査の枠組み,部分,510で空を許す注釈と条件分岐による検査を比較。実際の検査器や一般の注釈は未評価。,coverage-fpl-semantics.md,15,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:5,FPL,FPL-Semantics,トピック,Non-core,5,左辺値と右辺値,部分,306の値と箱への参照、791の名前・場所・値の固定例。左辺値と右辺値の一般的な区別は未評価。,coverage-fpl-semantics.md,16,原典照合結果は監査記録参照
@@ -1507,7 +1507,7 @@ FPL-Systems:学習成果:CS Core:1,FPL,FPL-Systems,学習成果,CS Core,1,デー
 FPL-Systems:学習成果:CS Core:2,FPL,FPL-Systems,学習成果,CS Core,2,大域・コード・ヒープ・スタックと再帰・メモリ管理,部分,388・560・774で寿命・呼出し・環境、785で命令・大域・枠・ヒープの固定実行。一般の説明は未評価。,coverage-fpl-systems.md,29,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:3,FPL,FPL-Systems,学習成果,CS Core,3,リークとダングリング参照の原因・対策,部分,171・201・202・203で参照喪失、回収、循環と解放後の別名、786で世代付きキーを操作。一般の対策や自由な説明は未評価。,coverage-fpl-systems.md,30,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:1,FPL,FPL-Translation,トピック,CS Core,1,JIT・コンパイラ・インタプリタの実行モデル,部分,311・312で解釈、事前翻訳と実行時翻訳を比較。一般の実行系は未評価。,coverage-fpl-translation.md,9,原典照合結果は監査記録参照
-FPL-Translation:トピック:CS Core:2,FPL,FPL-Translation,トピック,CS Core,2,中間コードの利用,部分,787で仮想機械向け中間コードを異なる機関で実行。実際のバイトコード命令や検証は未評価。,coverage-fpl-translation.md,10,原典照合結果は監査記録参照
+FPL-Translation:トピック:CS Core:2,FPL,FPL-Translation,トピック,CS Core,2,中間コードの利用,検証済み,ASTをバイトコードに変換し、最適化前後を同じスタックVMで実行する。,coverage-fpl-translation.md,10,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:3,FPL,FPL-Translation,トピック,CS Core,3,各方式の利点と限界,部分,311で変更後の成果物、312で回数と翻訳費用を比較。実測や一般的な評価は未対応。,coverage-fpl-translation.md,11,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:4,FPL,FPL-Translation,トピック,CS Core,4,クロスコンパイラ・トランスパイラ,部分,787で工房Ａで塔Ｂ向け成果物を作る。実ツールチェーンとソース間翻訳は未評価。,coverage-fpl-translation.md,12,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:5,FPL,FPL-Translation,トピック,CS Core,5,BNF・拡張 BNF と文脈自由文法,検証済み,式をBNFの再帰と拡張BNFの反復で記述する規則を比較し、木を作るときの左累積を確かめる。,coverage-fpl-translation.md,13,原典照合結果は監査記録参照

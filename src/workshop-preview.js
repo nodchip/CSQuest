@@ -18,6 +18,7 @@ import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
+import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5075,6 +5076,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-program-tools-tools':{button:'workshop-program-tools-trial',label:'巻物を四台の道具に渡す',success:'同じ巻物から、道具の目的に合う四つの出力を得られました。',run:workshopProgramToolsTrials.tools.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-program-tools-formats':{button:'workshop-program-tools-trial',label:'目的に合う表し方を選ぶ',success:'道具の目的に合わせて巻物を表し、伝送先で復元できました。',run:workshopProgramToolsTrials.formats.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-program-tools-types':{button:'workshop-program-tools-trial',label:'名前の宣言と子の型を確かめる',success:'演算の子の型と、宣言にない名前を区別できました。',run:workshopProgramToolsTrials.types.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-program-tools-fold':{button:'workshop-program-tools-trial',label:'定数だけをまとめる手順を実行する',success:'書き換えた木は少ない命令で、別々の引数に対して元と同じ数を返しました。',run:workshopProgramToolsTrials.fold.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-broken-scrolls-panic':{button:'workshop-broken-scrolls-trial',label:'区切りまで読み飛ばす',success:'区切りの欠落で、次の正常な文まで失うことを確かめました。',run:workshopBrokenScrollsTrials.panic.run,draw:drawNoticeLogicTable},
  'fpl-workshop-broken-scrolls-repair':{button:'workshop-broken-scrolls-trial',label:'次の指示の手がかりを使う',success:'新しい文の印があるときだけ、区切りを仮に補えました。',run:workshopBrokenScrollsTrials.repair.run,draw:drawNoticeLogicTable},
  'fpl-workshop-broken-scrolls-verify':{button:'workshop-broken-scrolls-trial',label:'復旧した札と診断を渡す',success:'正常な指示、仮に補った箇所、確定できない指示を区別できました。',run:workshopBrokenScrollsTrials.verify.run,draw:drawNoticeLogicTable},

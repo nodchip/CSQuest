@@ -18,6 +18,7 @@ import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
+import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4214,6 +4215,16 @@ export const newEntrances={
    {...scenario('読み取り機は、誤りのあと次の ; まで読み飛ばします。水の数が消えた場合と、水の ; が消えた場合に、風の指示はどうなりますか？',workshopBrokenScrollsTrials.panic.choices,[workshopBrokenScrollsTrials.panic.answer],'最初に見つかる ; がどの文の末尾かを比べます。'),operationTrial:'fpl-workshop-broken-scrolls-panic'},
    {...scenario('水=2 のあとすぐ 風=3; が来ました。水の数がない別の巻物もあります。何を補うと元の意図を壊しにくいですか？',workshopBrokenScrollsTrials.repair.choices,[workshopBrokenScrollsTrials.repair.answer],'区切り記号と、実際の灯りの数を分けて考えます。次の文を見分けられる場合だけ仮に直します。'),operationTrial:'fpl-workshop-broken-scrolls-repair'},
    {...scenario('確定した指示と一緒に、何を知らせてから届けますか？',workshopBrokenScrollsTrials.verify.choices,[workshopBrokenScrollsTrials.verify.answer],'元の巻物に戻ったとき、どの札が抜け、何を補ったかが分かるようにします。'),operationTrial:'fpl-workshop-broken-scrolls-verify'},
+  ]},
+ 'workshop-program-tools':{region:'workshop',title:'一枚の巻物から計算と説明書を作る',goal:'四台の道具が受け取る情報を選び、巻物の計算を少ない命令で再現しよう。',person:'lira',
+  endingAlt:'リラと旅人が一本の巻物を囲み、木の機械から光の模型、命令の板、説明書が出てくる。',
+  intro:'工房に一枚の灯りの巻物が届きました。作った人は、実行、命令への翻訳、型の確認、説明書づくりに使いたいそうです。リラと巻物をそれぞれの道具に渡し、計算の枝の一部を短くしても灯りの数が保たれるか確かめてください。',
+  lesson:'プログラムを処理する道具は、別のプログラムをデータとして読み取ります。文字列、抽象構文木、中間コードには、それぞれ向いた役割があります。木を処理するときは、子の式だけに分けて型を調べたり、前もって計算できる部分だけを書き換えたりできます。',
+  scenarios:[
+   {...scenario('同じ灯りの巻物を、インタプリタ、コンパイラ、型検査器、説明書の生成器に渡します。何が返りますか？',workshopProgramToolsTrials.tools.choices,[workshopProgramToolsTrials.tools.answer],'値を求める仕事、後で使う命令を作る仕事、宣言や式を調べる仕事を分けます。'),operationTrial:'fpl-workshop-program-tools-tools'},
+   {...scenario('計算の一部を変える、機械で動かす、別の工房に構造を渡す。どの形で巻物を使いますか？',workshopProgramToolsTrials.formats.choices,[workshopProgramToolsTrials.formats.answer],'もとの文字、演算のまとまり、機械が読む命令、相手が元に戻すデータを比べます。'),operationTrial:'fpl-workshop-program-tools-formats'},
+   {...scenario('n: Int という宣言がある巻物に、n*(2+3)、n*true、m*5 が残っています。型検査器はどんな順で調べますか？',workshopProgramToolsTrials.types.choices,[workshopProgramToolsTrials.types.answer],'演算の子と、名前に対応した宣言を確かめます。'),operationTrial:'fpl-workshop-program-tools-types'},
+   {...sequence('n*(2+3) を短くする道具の手順を組みます。どの順に木をたどり、何を変えて、元の動きと比べますか？',workshopProgramToolsTrials.fold.choices,workshopProgramToolsTrials.fold.answer,'引数が未定でも計算できる部分だけを、木の内側から探します。'),operationTrial:'fpl-workshop-program-tools-fold'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

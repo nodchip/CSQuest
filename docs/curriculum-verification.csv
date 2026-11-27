@@ -1130,3 +1130,11 @@ FPL-Syntax:outcome:non-core:3,workshop-parser-plates,docs/workshop-parser-plates
 FPL-Syntax:topic:non-core:6.c,workshop-grammar-repair,docs/workshop-grammar-repair-audit.md,tests/workshop-grammar-repair.test.js,docs/workshop-grammar-repair-audit.md
 FPL-Syntax:topic:non-core:7,workshop-broken-scrolls,docs/workshop-broken-scrolls-audit.md,tests/workshop-broken-scrolls.test.js,docs/workshop-broken-scrolls-audit.md
 FPL-Syntax:topic:non-core:6.a,archive-models,docs/archive-models-audit.md,tests/archive-models.test.js,docs/archive-models-audit.md
+FPL-Abstraction:topic:ka-core:2,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Abstraction:topic:non-core:14,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Abstraction:outcome:ka-core:4,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Abstraction:outcome:ka-core:6,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Abstraction:outcome:ka-core:7,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Translation:topic:cs-core:2,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Semantics:topic:non-core:2,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Semantics:topic:non-core:4.a,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md

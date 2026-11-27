@@ -21,8 +21,10 @@ const groups=[
  {id:'valid-transformations',title:'式が一手ずつ進むことを確かめる',quests:['workshop-safe-transform','workshop-type-equations']},
  {id:'propositions-and-types',title:'証明と型を一緒に組む',quests:['workshop-proofs-as-tools','workshop-counted-vectors']},
  {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes','workshop-parser-directions','workshop-parser-plates','workshop-grammar-repair','workshop-broken-scrolls']},
+ {id:'programs-as-data',title:'巻物を別の道具に渡す',quests:['workshop-program-tools']},
 ];
 const prerequisites={
+ 'workshop-program-tools':['workshop-grammar-trees','workshop-typed-lanterns'],
  'workshop-broken-scrolls':['workshop-grammar-repair'],
  'workshop-grammar-repair':['workshop-parser-plates'],
  'workshop-parser-plates':['workshop-parser-directions'],
