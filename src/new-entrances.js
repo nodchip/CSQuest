@@ -73,6 +73,7 @@ import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
+import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4810,6 +4811,16 @@ export const newEntrances={
    {...scenario('加熱、冷却、留め具が読む・書く記録を見ます。どの仕事からどの仕事にデータが伝わりますか？',workshopOrderedCraftsTrials.dependency.choices,[workshopOrderedCraftsTrials.dependency.answer],'一方が書く記録を、もう一方が読むか確かめます。'),operationTrial:'fpl-workshop-ordered-crafts-dependency'},
    {...scenario('2を足す・3を足す操作と、4に置く・2倍にする操作を入れ替えます。別の記録の仕事も含めて、何が可換で何が独立ですか？',workshopOrderedCraftsTrials.effects.choices,[workshopOrderedCraftsTrials.effects.answer],'最後の結果がそろうことと、同じ記録を使わないことを分けます。'),operationTrial:'fpl-workshop-ordered-crafts-effects'},
    {...scenario('検査を一つずつ行い、失敗があれば止めます。二つの検査の結果が違うと、何が実行されますか？',workshopOrderedCraftsTrials.control.choices,[workshopOrderedCraftsTrials.control.answer],'次を試す条件と、最後に届ける条件を分けます。'),operationTrial:'fpl-workshop-ordered-crafts-control'},
+  ]},
+ 'workshop-quiet-relays':{region:'workshop',title:'返事を待つ作業が終わったか確かめる',goal:'動きが見えないときも、残る知らせと作業を確かめよう。',person:'lira',
+  endingAlt:'霧の中、旅人とリラが近い伝令小屋で灯りを保ち、向こうから来る伝令を待つ。',
+  intro:'三つの伝令から返事を待っています。返事が届かないとき、何が起きたか分かるかを比べてください。係がみんな休んでいても仕事が残る場合や、中止を頼んだあとで終了を確認する方法も調べます。',
+  lesson:'通信の故障モデルでは、相手の停止、メッセージが失われる場合、通信の遅れを区別します。期限まで返事がないことだけでは原因を決められません。新しい外部の仕事が発生しない模型では、全員が作業を終え、移動中の仕事もなくなってから終了を記録します。中止時は担当が片付けたことも確かめます。',
+  scenarios:[
+   {...scenario('返事が時刻2までに届きません。担当の停止、返事だけの損失、遅れのうち何があり得ますか？',workshopQuietRelaysTrials.fault.choices,[workshopQuietRelaysTrials.fault.answer],'観察したことと、相手で起きたことを分けます。'),operationTrial:'fpl-workshop-quiet-relays-fault'},
+   {...scenario('全員が現在休んでいます。前の作業から次の仕事を頼む知らせがまだ移動中なら、終了してよいですか？',workshopQuietRelaysTrials.completion.choices,[workshopQuietRelaysTrials.completion.answer],'移動中の知らせが届くと仕事が始まる場合があります。'),operationTrial:'fpl-workshop-quiet-relays-completion'},
+   {...scenario('互いの鍵を待って動かなくなった二人と、全部の作業を終えた二人をどう見分けますか？',workshopQuietRelaysTrials.waiting.choices,[workshopQuietRelaysTrials.waiting.answer],'進めない場合には、終えていない作業が残ります。'),operationTrial:'fpl-workshop-quiet-relays-waiting'},
+   {...scenario('作業を中止する知らせを送りました。どの時点で担当の終了を確認できますか？',workshopQuietRelaysTrials.cancel.choices,[workshopQuietRelaysTrials.cancel.answer],'中止を送り、担当が受け取り、片付けて返す順を追います。'),operationTrial:'fpl-workshop-quiet-relays-cancel'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

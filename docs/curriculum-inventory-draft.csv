@@ -1366,8 +1366,8 @@ FPL-OOP:学習成果:CS Core:10,FPL,FPL-OOP,学習成果,CS Core,10,反復子・
 FPL-OOP:学習成果:KA Core:11,FPL,FPL-OOP,学習成果,KA Core,11,コレクションと反復子による問題解決,ゲーム内の代替評価を検証済み,同じIDの準備済みを一件残し、集合、対応表、反復子を組んで東西の合計を求める。,coverage-fpl-oop.md,41,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1a,FPL,FPL-Parallel,トピック,CS Core,1a,競合状態,検証済み,両方が0を読んだ後、1を書いて一件を失う順序を調べる。,coverage-fpl-parallel.md,9,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1b,FPL,FPL-Parallel,トピック,CS Core,1b,依存関係・前提条件,検証済み,加熱が書く値を冷却の前提とし、順を逆にしたときと独立した仕事を比べる。,coverage-fpl-parallel.md,10,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core:1c,FPL,FPL-Parallel,トピック,CS Core,1c,故障モデル,部分,293 は分散取引の調整役停止。一般の故障モデルは未評価。,coverage-fpl-parallel.md,11,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core:1d,FPL,FPL-Parallel,トピック,CS Core,1d,停止,部分,30 の二重鍵待ち、502 の探索隊への中止依頼の模型。一般の停止判定や進行保証は未評価。,coverage-fpl-parallel.md,12,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core:1c,FPL,FPL-Parallel,トピック,CS Core,1c,故障モデル,検証済み,停止、返事の損失、通信の遅延で、時刻2までの観察が一致する場合を比較する。,coverage-fpl-parallel.md,11,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core:1d,FPL,FPL-Parallel,トピック,CS Core,1d,停止,検証済み,分散作業で手元と転送中の仕事がなくなる終点を選び、循環待ちや協調中止後の片付けと区別する。,coverage-fpl-parallel.md,12,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2a,FPL,FPL-Parallel,トピック,CS Core・例,2a,アクターモデル,部分,829 で一つの受付が自分の状態を持ち FIFO の箱から伝言を一通ずつ処理。実装、配送損失や一般のアクターシステムは未評価。,coverage-fpl-parallel.md,13,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2b,FPL,FPL-Parallel,トピック,CS Core・例,2b,手続き型・リアクティブモデル,部分,92 のイベント処理。モデル全般や実言語は未評価。,coverage-fpl-parallel.md,14,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2c,FPL,FPL-Parallel,トピック,CS Core・例,2c,同期・非同期のプログラミングモデル,部分,129・157 の通信と将来の結果。一般の意味論は未評価。,coverage-fpl-parallel.md,15,原典照合結果は監査記録参照

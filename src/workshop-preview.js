@@ -73,6 +73,7 @@ import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
+import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5130,6 +5131,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-quiet-relays-fault':{button:'workshop-quiet-relays-trial',label:'停止・損失・遅れを観察から比べる',success:'同じ観察で複数の原因があり得ると分かりました。',run:workshopQuietRelaysTrials.fault.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-quiet-relays-completion':{button:'workshop-quiet-relays-trial',label:'休んでいる係と移動中の仕事を確かめる',success:'全員の作業と移動中の知らせがなくなる時点を見つけました。',run:workshopQuietRelaysTrials.completion.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-quiet-relays-waiting':{button:'workshop-quiet-relays-trial',label:'先へ進めない場合と終了を分ける',success:'待ちが循環する場合には仕事が残ると確かめられました。',run:workshopQuietRelaysTrials.waiting.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-quiet-relays-cancel':{button:'workshop-quiet-relays-trial',label:'中止から片付けまでの時点を追う',success:'担当の終了を確認してから、全体が終わったと記録できました。',run:workshopQuietRelaysTrials.cancel.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-ordered-crafts-access':{button:'workshop-ordered-crafts-trial',label:'実行前に必要な成果を調べる',success:'先に結果が必要な仕事と、別に進められる仕事を選べました。',run:workshopOrderedCraftsTrials.access.run,draw:drawNoticeLogicTable},
  'fpl-workshop-ordered-crafts-dependency':{button:'workshop-ordered-crafts-trial',label:'読書きから作業の依存をつなぐ',success:'作業間の依存を共有する記録から見つけられました。',run:workshopOrderedCraftsTrials.dependency.run,draw:drawNoticeLogicTable},
  'fpl-workshop-ordered-crafts-effects':{button:'workshop-ordered-crafts-trial',label:'可換性と独立性を結果から比べる',success:'同じ値を使う加算と、別々の作業を区別できました。',run:workshopOrderedCraftsTrials.effects.run,draw:drawNoticeLogicTable},
