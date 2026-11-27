@@ -1,3 +1,4 @@
+import {viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
@@ -2036,6 +2037,21 @@ export const newEntrances={
    {...scenario('赤の印の色相 H と最大の成分 V を保ち、赤から灰色に少し近づけます。HSV のどの値を変えますか？',colorPerceptionTrials.hsv.choices,[colorPerceptionTrials.hsv.answer],'彩度 S を小さくすると、元の色相を保ちながら、色の成分同士が近づきます。'),operationTrial:'git-color-hsv'},
    {...scenario('赤は RGB が255・０・０、青は０・０・255です。どちらも HSV の V は１です。同じ窓で表示したときの相対輝度はどうなりますか？',colorPerceptionTrials.luminance.choices,[colorPerceptionTrials.luminance.answer],'光の明るさへの各成分の寄与は異なります。V は最大の RGB 成分から決まります。'),operationTrial:'git-color-luminance'},
    {...scenario('小道と花壇を一枚で見せます。元の光の強さには0.05から16まで幅があり、窓で表示できるのは０から１です。明るい側で花びらが同じ白になるのを防ぎつつ、全体を展示するには？',colorPerceptionTrials.tones.choices,[colorPerceptionTrials.tones.answer],'上限でまとめて切ると、元の明るさが違う花びらも同じ白になります。明るい側をなだらかに圧縮します。'),operationTrial:'git-color-tones'},
+  ]},
+ 'garden-viewing-geometry':{region:'garden',title:'庭をいろいろな場所から写す',goal:'視点から点を映し、位置と奥行きの違いを確かめる',person:'nagi',
+  endingAlt:'ナギたちが花壇の小道を二つの箱で撮り、手前と奥の鉢を見比べる',
+  intro:'花壇の小道がどこまでも続くように見える絵を作りたいんだ。片方の窓から見えることと、左右二つの窓を使って分かることを調べよう。',
+  lesson:'透視投影では、カメラからの右・上の位置を奥行きで割ります。カメラを動かすと場面全体が別の座標から見えます。同じ向きに伸びる線には消失点があり、左右の視点で像の位置が違うことも奥行きの手がかりです。',
+  scenarios:[
+   {...scenario('小さな穴のある箱で、上に置いた花の印を穴の後ろの板に写します。私たちの目が外の光を受け取る仕組みとは、どんな関係がありますか？',viewingTrials.eye.choices,[viewingTrials.eye.answer],'小さな穴では光が通る線を追えます。目では角膜や水晶体が光を曲げ、網膜に像を結びます。'),operationTrial:'git-view-eye'},
+   {...scenario('カメラから右・上・奥行きの順に、点Ａは（２・４・２）、点Ｂは（２・４・８）です。正面の奥行き１にある面へ透視投影すると、どこに写りますか？',viewingTrials.similar.choices,[viewingTrials.similar.answer],'投影する面の奥行きは１です。元の右と上の位置を、それぞれ元の奥行きで割ります。'),operationTrial:'git-view-similar'},
+   {...scenario('同じ二つの点を、カメラの正面で奥行き１と２に置いた面に写します。目標は中心からの距離の変化を確かめることです。どんな結果になりますか？',viewingTrials.lens.choices,[viewingTrials.lens.answer],'透視投影で面を１から２に遠ざけると、同じ光の線をより外側で受けるので両方の像が２倍外へ広がります。'),operationTrial:'git-view-lens'},
+   {...scenario('正面の奥行き１の面に、点Ａ（１・２・２）、Ｂ（２・４・４）、Ｃ（２・２・２）を写します。カメラから同じ方向にあり、同じ点へ写る組は？',viewingTrials.ray.choices,[viewingTrials.ray.answer],'Ｂの三つの座標はＡの２倍です。奥行きで割ると、残りの二つの位置は一致します。'),operationTrial:'git-view-ray'},
+   {...scenario('地図上でカメラを（１・１・１）に置き、地図の右へ90度向けます。点Ａは地図の（５・２・３）です。カメラからの位置を知るにはどうしますか？',viewingTrials.camera.choices,[viewingTrials.camera.answer],'カメラを新しい原点にします。そのあと、カメラが向く方向を前として点の位置を測り直します。'),operationTrial:'git-view-camera'},
+   {...scenario('窓に二つの鉢ＡとＢを映します。Ａだけを右へ動かす場合と、二つの鉢を置いたままカメラを右へ動かす場合を比べます。窓にはどんな違いが出ますか？',viewingTrials.motion.choices,[viewingTrials.motion.answer],'Ａを動かすとＡだけが移ります。カメラが右へ動くと、どちらの鉢もカメラからより左に見えます。'),operationTrial:'git-view-motion'},
+   {...scenario('庭の小道の２辺は平行で、地図では右にも奥にも同じ量ずつ進みます。カメラで見ると、２辺の像は奥でどうなりますか？',viewingTrials.vanish.choices,[viewingTrials.vanish.answer],'奥の点ほど、出発地点の横の差の影響が小さくなります。２辺の像は同じ方向へ近づきます。'),operationTrial:'git-view-vanish'},
+   {...scenario('同じ向きのカメラを左右にずらして置き、中央にある灯を撮ります。奥行き２と８を比べ、間隔０でも試します。左右の像の差はどう変わりますか？',viewingTrials.stereo.choices,[viewingTrials.stereo.answer],'同じカメラの間隔なら、近い灯ほど視点の違いの影響が強く出ます。カメラが同じ位置なら差は０です。'),operationTrial:'git-view-stereo'},
+   {...scenario('一枚の絵で、どちらの鉢が近いか案内します。二つの鉢は同じ大きさで、手前の鉢が奥の鉢に重なります。一枚から使える手がかりは？',viewingTrials.single.choices,[viewingTrials.single.answer],'遠い鉢は小さく写ります。前の鉢に隠れている部分も、奥と手前を区別する手がかりです。'),operationTrial:'git-view-single'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

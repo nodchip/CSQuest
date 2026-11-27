@@ -1061,3 +1061,11 @@ GIT-Fundamentals:トピック:CS Core:3a,garden-color-perception,検証済み,�
 GIT-Fundamentals:トピック:CS Core:3e,garden-color-perception,検証済み,320倍の明暗を表示に収める際の飽和と圧縮を比較し、目の暗順応、表示の調整、sRGBの符号化を区別する。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
 GIT-Fundamentals:トピック:CS Core:6,garden-color-perception,検証済み,RGB の光、CMYK の印刷、HSV の変更を操作し、彩度と V、相対輝度の違いを比べる。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:6,garden-color-perception,検証済み,代替評価。表示装置の RGB とインクを区別し、彩度と輝度を比べて目的に合う操作を選ぶ。自由な説明と実機の測定は評価外。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3b,garden-viewing-geometry,検証済み,小さな穴の後ろでの像の反転を確認し、実際の眼の角膜と水晶体、網膜の役割を判断する。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3f,garden-viewing-geometry,検証済み,奥行きと二つの視点の間隔を変えて視差を比べ、一枚の絵に残る奥行きの手がかりも確かめる。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:8,garden-viewing-geometry,検証済み,地図上の位置と、カメラの位置と向きに対する座標を区別する。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Rendering:トピック:KA Core:2a,garden-viewing-geometry,検証済み,穴から仮想の面までの距離と、点の奥行きの比から像の横位置と高さを選ぶ。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Rendering:トピック:KA Core:2b,garden-viewing-geometry,検証済み,正面の面への透視と平行投影を比べ、面の距離、カメラの場所と90度の向きを選んで像を確かめる。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Rendering:トピック:KA Core:2c,garden-viewing-geometry,検証済み,同じ光線上で尺度だけ異なる点は同じ像になる。庭の平行な２辺の像が消失点へ近づくことを確かめる。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Rendering:学習成果:KA Core:6,garden-viewing-geometry,検証済み,代替評価。奥行き２と８を使い、横と縦の位置を z で割る二つの結果を選ぶ。自由な計算や導出は評価外。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Rendering:学習成果:KA Core:14,garden-viewing-geometry,検証済み,代替評価。模型ひとつとカメラを別々に動かし、二つの像のどこが変わるか判断する。自由な比較は評価外。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合

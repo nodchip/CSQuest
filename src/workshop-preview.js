@@ -1,3 +1,4 @@
+import {drawGardenProjection,viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
@@ -4988,6 +4989,15 @@ const operationTrials={
  'git-color-hsv':{button:'garden-color-perception-trial',label:'色相や彩度を動かす',success:'色相と V を保って彩度を下げられました',run:colorPerceptionTrials.hsv.run,draw:drawOutputSwatch},
  'git-color-luminance':{button:'garden-color-perception-trial',label:'赤と青の相対輝度を比べる',success:'V と相対輝度の違いを確かめられました',run:colorPerceptionTrials.luminance.run,draw:drawOutputSwatch},
  'git-color-tones':{button:'garden-color-perception-trial',label:'暗い側から明るい側まで窓に映す',success:'表示範囲の中に明るさの違いを残せました',run:colorPerceptionTrials.tones.run,draw:drawOutputSwatch},
+ 'git-view-eye':{button:'garden-viewing-geometry-trial',label:'穴から板へ光の線をたどる',success:'光が届いて像ができる位置を確かめました',run:viewingTrials.eye.run},
+ 'git-view-similar':{button:'garden-viewing-geometry-trial',label:'近い点と遠い点を映す',success:'相似な三角形から像の位置を求められました',run:viewingTrials.similar.run,draw:drawGardenProjection},
+ 'git-view-lens':{button:'garden-viewing-geometry-trial',label:'投影する面を動かす',success:'面の距離で像の位置がどう変わるか分かりました',run:viewingTrials.lens.run},
+ 'git-view-ray':{button:'garden-viewing-geometry-trial',label:'三つの点を同じ窓に映す',success:'同じ方向にある二つの点を見つけられました',run:viewingTrials.ray.run},
+ 'git-view-camera':{button:'garden-viewing-geometry-trial',label:'別の場所にカメラを置く',success:'地図上の点をカメラから見た位置へ変えられました',run:viewingTrials.camera.run,draw:drawGardenProjection},
+ 'git-view-motion':{button:'garden-viewing-geometry-trial',label:'鉢とカメラを動かして比べる',success:'一つの鉢と場面全体の変化を区別できました',run:viewingTrials.motion.run},
+ 'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
+ 'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
+ 'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

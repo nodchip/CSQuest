@@ -115,7 +115,7 @@ const prerequisites={
 };
 export function lateRegionQuestGroups(region,completed,endgameAvailable){
  const done=new Set(completed),local=[...Object.keys(fourRegions[region].quests),...Object.entries(newEntrances).filter(([,q])=>q.region===region).map(([id])=>id)];
- const titles={tailor:['旅の持ち物を作る','作った道具を試す','仕立ての相談'],guide:['旅人の声と道しるべ','案内を使って確かめる','案内の公開と訂正','案内を届ける道具を選ぶ','案内を作る道具を使う'],garden:['花の札を整える','灯りの門を確かめる','花壇の絵を作る','動く絵を映す','絵と光を記録する'],observatory:['雲を見分け予測する','予測を確かめる','観測道具と花の記録を調べる','予測の方法を試す','予測のばらつきを調べる','鑑定の方法を比べる','質問を枝分かれさせる','測定値から手がかりを作る','水晶や花のまとまりを調べる','観測の地図を育てる']}[region];
+ const titles={tailor:['旅の持ち物を作る','作った道具を試す','仕立ての相談'],guide:['旅人の声と道しるべ','案内を使って確かめる','案内の公開と訂正','案内を届ける道具を選ぶ','案内を作る道具を使う'],garden:['花の札を整える','灯りの門を確かめる','花壇の絵を作る','動く絵を映す','絵と光を記録する','視点と奥行きを調べる'],observatory:['雲を見分け予測する','予測を確かめる','観測道具と花の記録を調べる','予測の方法を試す','予測のばらつきを調べる','鑑定の方法を比べる','質問を枝分かれさせる','測定値から手がかりを作る','水晶や花のまとまりを調べる','観測の地図を育てる']}[region];
  const basics=[];for(let i=0;i<local.length;i+=2)basics.push({id:`local-${i}`,title:titles[i/2],local:true,quests:local.slice(i,i+2)});
  const statisticsReady=['observatory-statistics-frequency','observatory-statistics-center','observatory-statistics-spread'].filter(id=>done.has(id)).length>=2;
  return [...basics,...extra[region]].map(g=>{const available=g.quests.filter(id=>done.has(id)||(g.local||endgameAvailable&&(!g.advanced||gardenAdvancedReady(completed))&&(!g.requiresStatistics||statisticsReady))&&(!prerequisites[id]||prerequisites[id].every(x=>done.has(x))));return {...g,available,remaining:available.filter(id=>!done.has(id)).length,complete:g.quests.every(id=>done.has(id))};});

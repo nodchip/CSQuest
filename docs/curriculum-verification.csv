@@ -477,3 +477,11 @@ GIT-Fundamentals:topic:cs-core:3.a,garden-color-perception,docs/garden-color-per
 GIT-Fundamentals:topic:cs-core:3.e,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
 GIT-Fundamentals:topic:cs-core:6,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
 GIT-Fundamentals:outcome:cs-core:6,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
+GIT-Fundamentals:topic:cs-core:3.b,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Fundamentals:topic:cs-core:3.f,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Fundamentals:topic:cs-core:8,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Rendering:topic:ka-core:2.a,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Rendering:topic:ka-core:2.b,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Rendering:topic:ka-core:2.c,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Rendering:outcome:ka-core:6,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Rendering:outcome:ka-core:14,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
