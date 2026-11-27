@@ -38,7 +38,7 @@ test('各段階の試行結果と進行判定が一致し、案内所から開�
  }
  const groups=lateRegionQuestGroups('guide',[],false);
  const group=groups.find(({quests})=>quests.includes(id));
- assert.deepEqual(group.quests,[id]);
+ assert.deepEqual(group.quests,[id,'guide-study-findings']);
  assert.ok(group.available.includes(id));
  assert.equal(groups.flatMap(({quests})=>quests).filter(quest=>quest===id).length,1);
 });

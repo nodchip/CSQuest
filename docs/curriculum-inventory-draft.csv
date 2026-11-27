@@ -2054,10 +2054,10 @@ HCI-Evaluation:トピック:CS Core:1a,HCI,HCI-Evaluation,トピック,CS Core,1
 HCI-Evaluation:トピック:CS Core:1b,HCI,HCI-Evaluation,トピック,CS Core,1b,有用性、効率、学習しやすさ、満足度、感情等,検証済み,案内の有用性、達成、所要時間、別の道での再試行、満足度と不安を評価の観点に分ける。,coverage-hci-evaluation.md,11,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:CS Core:1c,HCI,HCI-Evaluation,トピック,CS Core,1c,利用者研究前の倫理承認要件,部分,532 で架空の同意範囲と保存期限を比較。実際の倫理審査・承認要件の適用は未評価。,coverage-hci-evaluation.md,12,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2,HCI,HCI-Evaluation,トピック,KA Core,2,利用者と行う評価の方法,部分,質的・量的・混合的方法や課題は子を参照。実利用者の評価は未実施。,coverage-hci-evaluation.md,13,原典照合結果は監査記録参照・親子重複候補
-HCI-Evaluation:トピック:KA Core:2a,HCI,HCI-Evaluation,トピック,KA Core,2a,質的な分類とテーマ分析,部分,535 は固定の２観点の分類。観点の発見、解釈や合意は未評価。,coverage-hci-evaluation.md,14,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2a,HCI,HCI-Evaluation,トピック,KA Core,2a,質的な分類とテーマ分析,検証済み,発言と推測を分け、一つの発言に二つの分類を付ける。共通の意味をテーマにし、別の経験で範囲を見直す。,coverage-hci-evaluation.md,14,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2b,HCI,HCI-Evaluation,トピック,KA Core,2b,量的方法と統計検定,部分,529 で固定４組の置換検定。一般の統計手法は未評価。,coverage-hci-evaluation.md,15,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2c,HCI,HCI-Evaluation,トピック,KA Core,2c,混合的方法,検証済み,発話と観察を時間の測定とは別の架空の回で記録し、到着の割合と発言を合わせて解釈する。,coverage-hci-evaluation.md,16,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:2d,HCI,HCI-Evaluation,トピック,KA Core,2d,報告書やペルソナ等の提示要件,部分,観察や報告の固定例がある。実際の報告書作成と提示要件全般は未評価。,coverage-hci-evaluation.md,17,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2d,HCI,HCI-Evaluation,トピック,KA Core,2d,報告書やペルソナ等の提示要件,検証済み,対象と方法、所見と根拠、範囲と次の変更を報告に含め、観察した目的や状況から利用者の代表像を選ぶ。,coverage-hci-evaluation.md,17,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2e,HCI,HCI-Evaluation,トピック,KA Core,2e,利用者中心の試験,検証済み,実際に操作できる二つの試作に対し、選ぶ札を教えず、届け物と行き先を伝える課題を選ぶ。,coverage-hci-evaluation.md,18,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2f,HCI,HCI-Evaluation,トピック,KA Core,2f,ヒューリスティック評価,部分,534 は３原則で架空の試作品を点検。実評価者や全原則は未評価。,coverage-hci-evaluation.md,19,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2g,HCI,HCI-Evaluation,トピック,KA Core,2g,標本や一般化等の課題,検証済み,各４人の小標本の結論を限定し、案内への慣れや操作方法が異なる参加者の観察を次に選ぶ。,coverage-hci-evaluation.md,20,原典照合結果は監査記録参照

@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-study-findings':['guide-sign-study'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],
  'garden-spanjourney-outside':['garden-spanjourney-basis','garden-spanjourney-repeat'],

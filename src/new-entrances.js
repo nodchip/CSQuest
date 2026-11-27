@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {findingTrials} from './guide-study-findings.js';
 import {signStudyTrials} from './guide-sign-study.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
 import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
@@ -2088,6 +2089,18 @@ export const newEntrances={
    {...scenario('案Ａのどの札で迷ったかも知りたいそうです。時間を測る回とは別に、旅人が試す様子を見ながらどのように尋ね、記録しますか？',signStudyTrials.observe.choices,[signStudyTrials.observe.answer],'言葉で評価を誘導せず、押した札と本人の説明を分けて記録します。'),operationTrial:'hci-sign-observe'},
    {...scenario('二組が同じ届け物の課題を始めました。道を教えてもらった人や、時間切れの人もいます。最初に決めた「２分以内に助けなしで到着」の割合をどう比べますか？',signStudyTrials.count.choices,[signStudyTrials.count.answer],'分母は始めた全員です。助けがあった到着と時間切れも、別に数を残します。'),operationTrial:'hci-sign-count'},
    {...scenario('助けなしの到着は案Ａで４人のうち２人、案Ｂで４人のうち３人でした。別の聞き取りでは「進むの先に何があるか分からなかった」という声もありました。マルタにどう報告しますか？',signStudyTrials.interpret.choices,[signStudyTrials.interpret.answer],'観察した違いと理由の候補を伝え、次に条件の違う旅人にも試します。'),operationTrial:'hci-sign-interpret'},
+  ]},
+ 'guide-study-findings':{region:'guide',title:'旅人の記録から案内を直す',goal:'旅人の発言を照合し、札と地図の改善点を報告する',person:'marta',
+  endingAlt:'マルタたちが案内板と橋についての記録を、案内所の壁に分けて貼る',
+  intro:'試してくれた旅人の言葉を並べましょう。案内の札を押すときと、地図が開いたあととでは、迷った理由が違うかもしれないわ。',
+  lesson:'質的分析では、観察や発言の一部に短い分類を付け、複数の記録に共通する意味をテーマにします。合わない事例で解釈を見直し、誰に何を試したかと、判断の根拠を報告に残します。',
+  scenarios:[
+   {...scenario('最初の記録を読みます。旅人が実際に話したこととして、そのまま残せる文はどれですか？',findingTrials.observation.choices,findingTrials.observation.answer,'本人の言葉と、その言葉から考えた理由を分けておきます。'),operationTrial:'hci-findings-observation'},
+   {...scenario('同じ旅人が二つの出来事を振り返りました。記録を読み、起きたことそれぞれに付けられる札をすべて選びましょう。',findingTrials.coding.choices,findingTrials.coding.answer,'道の地図を開くときと、地図で橋を選ぶときの両方を読み取ります。'),operationTrial:'hci-findings-coding'},
+   {...scenario('初めて来た二人の記録を読み返します。押さずに止まった場面と、別の情報が開いた場面に共通することは何ですか？',findingTrials.theme.choices,findingTrials.theme.answer,'表面上は違う行動ですが、どちらも札の先を見通しにくい場面です。'),operationTrial:'hci-findings-theme'},
+   {...scenario('他の旅人の記録も届きました。「押す前に何が開くか知りたい」というテーマは、どんな利用者に当てはまりますか？　ほかに共通した困りごとはありますか？',findingTrials.revise.choices,findingTrials.revise.answer,'すでに札を覚えた人の経験と、地図で橋を選ぶときに起きたことも反映します。'),operationTrial:'hci-findings-revise'},
+   {...scenario('案内板と地図を別の係が作っています。どちらの係も改善点とその理由が分かるように、どんな報告にしますか？',findingTrials.report.choices,findingTrials.report.answer,'試した人と状況、観察の根拠、修正案を一緒に伝えます。'),operationTrial:'hci-findings-report'},
+   {...scenario('次の試作で確認したい利用者の代表像を、記録から作ります。案内の札を設計する人に渡す案はどれですか？',findingTrials.persona.choices,findingTrials.persona.answer,'記録から分かる目標、状況、困った場面を組み合わせます。'),operationTrial:'hci-findings-persona'},
   ]},
  'garden-output-works':{region:'garden',title:'花の絵を窓と紙とフィルムに出す',goal:'花の絵の出力を比べ、濃淡・細かさ・形を確かめる',person:'nagi',
   endingAlt:'ナギたちが花の印を光る窓で映し、紙の刷り物とフィルムのネガを並べて見る',
