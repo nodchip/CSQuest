@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {signPlanTrials} from './guide-study-plan.js';
 import {findingTrials} from './guide-study-findings.js';
 import {signStudyTrials} from './guide-sign-study.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
@@ -2101,6 +2102,17 @@ export const newEntrances={
    {...scenario('他の旅人の記録も届きました。「押す前に何が開くか知りたい」というテーマは、どんな利用者に当てはまりますか？　ほかに共通した困りごとはありますか？',findingTrials.revise.choices,findingTrials.revise.answer,'すでに札を覚えた人の経験と、地図で橋を選ぶときに起きたことも反映します。'),operationTrial:'hci-findings-revise'},
    {...scenario('案内板と地図を別の係が作っています。どちらの係も改善点とその理由が分かるように、どんな報告にしますか？',findingTrials.report.choices,findingTrials.report.answer,'試した人と状況、観察の根拠、修正案を一緒に伝えます。'),operationTrial:'hci-findings-report'},
    {...scenario('次の試作で確認したい利用者の代表像を、記録から作ります。案内の札を設計する人に渡す案はどれですか？',findingTrials.persona.choices,findingTrials.persona.answer,'記録から分かる目標、状況、困った場面を組み合わせます。'),operationTrial:'hci-findings-persona'},
+  ]},
+ 'guide-study-plan':{region:'guide',title:'調査の約束を預けてから試す',goal:'比較の条件と検定方法を先に決め、結果を報告する',person:'marta',
+  endingAlt:'マルタが封の付いた調査計画と、新しく調べた結果の記録を窓口で見せる',
+  intro:'今度は別の旅人たちに、二つの案内をもう一度試すわ。記録を見たあとで「最初からそうするつもりだった」とならないよう、調べ方を先に相談窓口へ預けたいの。',
+  lesson:'事前登録には、調べる問い、参加人数、測る指標、分析方法を残します。割当を入れ替える検定では、案内による差がないとしたときに今回以上の差が出る割当を数えます。後から分析を変えた場合は、先に決めた分析と分けて報告します。',
+  scenarios:[
+   {...scenario('初めて来た旅人をくじで二組に分け、同じ届け物の課題で二つの案内を比べます。良くなる場合と悪くなる場合の両方を知りたいそうです。記録を見る前にどんな計画を預けますか？',signPlanTrials.plan.choices,[signPlanTrials.plan.answer],'参加人数、助けなしの到着、両方の方向での比較、５％の基準を事前に決めます。'),operationTrial:'hci-plan-register'},
+   {...scenario('計画を預けた後、試用記録が届きました。決めた達成条件に沿って、どの人数を比べますか？',signPlanTrials.count.choices,[signPlanTrials.count.answer],'各案を試した６人を分母にします。助けなしで時間内に到着した人と、それ以外を分けて数えます。'),operationTrial:'hci-plan-count'},
+   {...scenario('助けなしの到着はＡで１人、Ｂで５人でした。案内の違いで達成が変わらないとした場合、差が４人以上になることはどれほどあるでしょう。預けた両側の方法に合う調べ方を選びましょう。',signPlanTrials.test.choices,[signPlanTrials.test.answer],'同じ12人と達成・未達の記録で、６人ずつへの割当を入れ替えます。観察した以上の差を両方向で数えます。'),operationTrial:'hci-plan-test'},
+   {...scenario('両側で数えると、今回と同じか大きな差が出る割当は約８％でした。最初に決めた５％の基準に沿う報告はどれですか？',signPlanTrials.conclude.choices,[signPlanTrials.conclude.answer],'今回の差を伝え、５％の基準では差があると結論づけられなかったことも伝えます。'),operationTrial:'hci-plan-conclude'},
+   {...scenario('記録を見た仲間が「案Ｂが良かった割当だけを数えると５％未満になる」と気づきました。最初の計画と、後から気づいた結果をどう報告しますか？',signPlanTrials.disclose.choices,[signPlanTrials.disclose.answer],'登録した両側の結果を残し、後から調べた分析は別に書きます。'),operationTrial:'hci-plan-disclose'},
   ]},
  'garden-output-works':{region:'garden',title:'花の絵を窓と紙とフィルムに出す',goal:'花の絵の出力を比べ、濃淡・細かさ・形を確かめる',person:'nagi',
   endingAlt:'ナギたちが花の印を光る窓で映し、紙の刷り物とフィルムのネガを並べて見る',

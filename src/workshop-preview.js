@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {drawSignAssignments,signPlanTallyMarkup,signPlanTrials} from './guide-study-plan.js';
 import {findingNotesMarkup,findingTrials} from './guide-study-findings.js';
 import {drawSignStudy,signStudyTrials} from './guide-sign-study.js';
 import {counterTrials,runCounterOrder} from './guide-web-counter.js';
@@ -4904,6 +4905,7 @@ function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(butto
  const id=button.dataset.newQuest;state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
 });}
 function newActivity(id,scenario,selected,index){
+ if(scenario?.operationTrial==='hci-plan-count')return signPlanTallyMarkup();
  if(id==='guide-study-findings')return findingNotesMarkup(scenario.operationTrial);
  if(scenario?.operationTrial==='ar-memory-technology')return memoryTechnologyMarkup();
  if(id!=='garden-mosaic')return '';
@@ -4957,6 +4959,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'hci-plan-register':{button:'guide-study-plan-trial',label:'調べ方を窓口へ預ける',success:'記録を開く前に調べ方を預けました',run:signPlanTrials.plan.run},
+ 'hci-plan-count':{button:'guide-study-plan-trial',label:'案ごとの達成を数える',success:'二組を決めた条件で数えられました',run:signPlanTrials.count.run},
+ 'hci-plan-test':{button:'guide-study-plan-trial',label:'割当を入れ替えて数える',success:'登録していた両側の検定ができました',run:signPlanTrials.test.run,draw:drawSignAssignments},
+ 'hci-plan-conclude':{button:'guide-study-plan-trial',label:'５％の基準と比べる',success:'決めた基準に沿って報告できました',run:signPlanTrials.conclude.run},
+ 'hci-plan-disclose':{button:'guide-study-plan-trial',label:'分析の記録を確かめる',success:'事前の検定と後からの探索を分けられました',run:signPlanTrials.disclose.run},
  'hci-findings-observation':{button:'guide-study-findings-trial',label:'元の発言と照らす',success:'旅人の言葉を残せました',run:findingTrials.observation.run},
  'hci-findings-coding':{button:'guide-study-findings-trial',label:'記録に札を付ける',success:'二つの出来事を分類できました',run:findingTrials.coding.run},
  'hci-findings-theme':{button:'guide-study-findings-trial',label:'二つの記録を比べる',success:'二つの記録に共通する意味を見つけました',run:findingTrials.theme.run},

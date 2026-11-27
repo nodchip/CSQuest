@@ -151,6 +151,11 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .quest-trial-results {
   overflow-wrap: anywhere;
 }
+.quest-study-plan{margin-block:1rem}
+.quest-study-table{inline-size:100%;margin-block:1rem;border-collapse:collapse}
+.quest-study-table caption{font-weight:700;text-align:start;margin-block-end:.35rem}
+.quest-study-table th,.quest-study-table td{padding:.25rem;border-block-end:1px solid currentColor;text-align:center}
+.quest-study-table th[scope="row"]{font-weight:600}
 .quest-trial-figure,
 .garden-output-example {
   margin: 1rem 0 0;

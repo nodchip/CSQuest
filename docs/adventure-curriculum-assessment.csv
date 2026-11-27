@@ -1144,3 +1144,7 @@ HCI-Evaluation:学習成果:KA Core:6,guide-sign-study,検証済み,二案を操
 HCI-Evaluation:トピック:KA Core:2a,guide-study-findings,検証済み,発言と推測を分け、一つの発言に二つの分類を付ける。共通の意味をテーマにし、別の経験で範囲を見直す。,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,実装時の教材照合
 HCI-Evaluation:トピック:KA Core:2d,guide-study-findings,検証済み,対象と方法、所見と根拠、範囲と次の変更を報告に含め、観察した目的や状況から利用者の代表像を選ぶ。,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,実装時の教材照合
 HCI-Evaluation:トピック:KA Core:3c,guide-study-review,検証済み,架空の審査窓口に計画を提出し、指摘への修正、再提出、承認通知を経て募集を始める。承認と本人の同意を区別する。,docs/endgame-study-review-audit.md,tests/endgame-study-review.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:2b,guide-study-plan,検証済み,均等に割り当てた二群で時間内の達成を比べ、924通りの割当のうち今回以上の差になる74件を集計する。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:3d,guide-study-plan,検証済み,目的、人数と達成基準、両側の検定と５％の基準を開封前に保存し、開封後も確認する。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
+HCI-Evaluation:学習成果:Non-core:7,guide-study-plan,検証済み,一人一案の二群で無作為化検定を選び、両側74／924を５％と比較する。任意の実データからの検定選択は評価外。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
+HCI-Evaluation:学習成果:Non-core:8,guide-study-plan,検証済み,先に両側の統計計画を預け、後から片側で分析した結果は探索として分ける。外部への登録や自由な計画作成は評価外。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合

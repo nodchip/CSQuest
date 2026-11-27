@@ -560,3 +560,7 @@ HCI-Evaluation:outcome:ka-core:6,guide-sign-study,docs/guide-sign-study-audit.md
 HCI-Evaluation:topic:ka-core:2.a,guide-study-findings,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,docs/guide-study-findings-audit.md
 HCI-Evaluation:topic:ka-core:2.d,guide-study-findings,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,docs/guide-study-findings-audit.md
 HCI-Evaluation:topic:ka-core:3.c,guide-study-review,docs/endgame-study-review-audit.md,tests/endgame-study-review.test.js,docs/endgame-study-review-audit.md
+HCI-Evaluation:topic:ka-core:2.b,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
+HCI-Evaluation:topic:ka-core:3.d,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
+HCI-Evaluation:outcome:non-core:7,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
+HCI-Evaluation:outcome:non-core:8,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
