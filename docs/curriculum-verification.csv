@@ -901,3 +901,7 @@ SEP-IP:outcome:cs-core:3,guide-license-choices,docs/guide-license-choices-audit.
 SEP-IP:outcome:cs-core:5,guide-license-choices,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,docs/guide-license-choices-audit.md
 SEP-IP:topic:ka-core:11,guide-open-repair,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,docs/guide-open-repair-audit.md
 SEP-IP:outcome:ka-core:14,guide-open-repair,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,docs/guide-open-repair-audit.md
+SEP-IP:topic:ka-core:8,guide-reading-permissions,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,docs/guide-reading-permissions-audit.md
+SEP-IP:outcome:cs-core:1,guide-reading-permissions,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,docs/guide-reading-permissions-audit.md
+SEP-IP:outcome:cs-core:6,guide-reading-permissions,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,docs/guide-reading-permissions-audit.md
+SEP-IP:outcome:ka-core:13,guide-reading-permissions,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,docs/guide-reading-permissions-audit.md

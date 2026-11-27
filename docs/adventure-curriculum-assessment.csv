@@ -1474,3 +1474,7 @@ SEP-IP:学習成果:CS Core:3,guide-license-choices,検証済み,幅広い再利
 SEP-IP:学習成果:CS Core:5,guide-license-choices,検証済み,プログラムの条件と絵の条件、版、ファイルの範囲、特許条項、変更や作者の表示と対応する版のソースを比較する。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
 SEP-IP:トピック:KA Core:11,guide-open-repair,検証済み,学び、変更、協力や再配布の目的、OSI の定義と著作権に基づく許諾、LGPL と AGPL の例、共同の判断を比べる。,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,実装時の教材照合
 SEP-IP:学習成果:KA Core:14,guide-open-repair,検証済み,利用する人の自由を識別し、説明、部品や工具、検証と修理の機会を確かめる例に応用する。,docs/guide-open-repair-audit.md,tests/guide-open-repair.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:8,guide-reading-permissions,検証済み,米国のフェアユースの四要因と first sale を比較し、合法な同じ本の譲渡と新しい複製を区別する。,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:1,guide-reading-permissions,検証済み,Google 対 Oracle の仮定と利用の結論、ReDigi の複製権、EU UsedSoft のプログラムに関する条件と法域を区別する。,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:6,guide-reading-permissions,検証済み,批評に必要な使用と元の代わりになる再掲を、目的、作品、部分の重要性、市場への影響から比較する。,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:13,guide-reading-permissions,検証済み,米国での批評の抜粋、所有する適法な一冊の譲渡、デジタル転送で作られる複製を区別する。,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,実装時の教材照合

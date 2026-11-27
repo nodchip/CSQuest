@@ -79,6 +79,7 @@ import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
+import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4993,6 +4994,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-reading-permissions-factors':{button:'guide-reading-permissions-trial',label:'四つの観点と利用の事実を対応させる',success:'批評のために必要な資料を四つの観点で調べられました',run:guideReadingPermissionsTrials.factors.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-critique':{button:'guide-reading-permissions-trial',label:'二つの利用の目的と影響を比べる',success:'どの事実が判断に関わるかを選べました',run:guideReadingPermissionsTrials.critique.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-oracle':{button:'guide-reading-permissions-trial',label:'判決が仮定したことと判断したことを読む',success:'ある事例での判断を別の利用に広げずに説明できました',run:guideReadingPermissionsTrials.oracle.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-physical':{button:'guide-reading-permissions-trial',label:'所有する一冊と新たな写しを区別する',success:'譲ることと複製することが別の行為だと確認できました',run:guideReadingPermissionsTrials.physical.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-digital':{button:'guide-reading-permissions-trial',label:'転送で別の複製が作られる場合を調べる',success:'紙の一冊を渡す場合と、別の写しを作る場合を分けられました',run:guideReadingPermissionsTrials.digital.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-contexts':{button:'guide-reading-permissions-trial',label:'異なる法と作品を扱う事例を照合する',success:'結論がどんな条件に関係したかを区別できました',run:guideReadingPermissionsTrials.contexts.run,draw:drawNoticeLogicTable},
+ 'sep-guide-reading-permissions-justification':{button:'guide-reading-permissions-trial',label:'批評で作品を使った根拠を示す',success:'配る前に調べた事情と、残る確認を伝えられました',run:guideReadingPermissionsTrials.justification.run,draw:drawNoticeLogicTable},
+
  'sep-guide-open-repair-freedoms':{button:'guide-open-repair-trial',label:'利用・改変・再配布の自由を比べる',success:'読むことと協力して使うための条件を区別できました',run:guideOpenRepairTrials.freedoms.run,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-definition':{button:'guide-open-repair-trial',label:'公開したコードの条件を定義から読む',success:'公開の有無と自由に利用できる範囲を確認できました',run:guideOpenRepairTrials.definition.run},
  'sep-guide-open-repair-library':{button:'guide-open-repair-trial',label:'ライブラリの条件と一緒に使う案内を区別する',success:'利用する人が部品を変更する条件を調べられました',run:guideOpenRepairTrials.library.run,draw:drawNoticeLogicTable},

@@ -79,6 +79,7 @@ import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
+import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3263,6 +3264,19 @@ export const newEntrances={
    {...scenario('町が変更した AGPL の案内は、離れた端末から使えます。完成品を持ち帰る場合と、遠くから利用する場合のどの条件を読みますか？',guideOpenRepairTrials.network.choices,[guideOpenRepairTrials.network.answer],'別の場所から変更版を使う人に何を知らせるか考えます。'),operationTrial:'sep-guide-open-repair-network'},
    {...scenario('道具を直す案を、離れた工房からも受け取ります。許諾に加え、どうすれば工房同士が使って試し、改良を続けられますか？',guideOpenRepairTrials.governance.choices,[guideOpenRepairTrials.governance.answer],'提案を誰が確認し、変更や理由をどう残すかを考えます。'),operationTrial:'sep-guide-open-repair-governance'},
    {...scenario('同じ考え方を、持ち主や地域の工房が装置を修理することにも使えそうです。ソースの許諾と別に、道具を直すとき何を調べますか？',guideOpenRepairTrials.repair.choices,[guideOpenRepairTrials.repair.answer],'装置に使う物、記録と安全を確かめる必要があります。'),operationTrial:'sep-guide-open-repair-repair'},
+  ]},
+ 'guide-reading-permissions':{region:'guide',title:'案内の批評と本の譲り方を考える',goal:'他の作品の一部を使うことと、すでに持っている一冊を譲ることを比べる',person:'marta',
+  endingAlt:'町の読書室で本の持ち主が一冊を譲り、マルタたちは批評に使う箇所を別の資料で確かめる',
+  intro:'町で案内の本を批評する集まりが開かれます。本の一部を使う案、本を一冊譲る案、写しを作って渡す案があります。何を使い、どんな権利に関わるかを調べます。',
+  lesson:'米国のフェアユースでは、目的、元の作品、使う量や重要性、市場への影響を合わせて考えます。適法なコピーを持つ人がその一冊を譲ることと、新たにコピーを作ることには異なる権利が関わります。判決が扱った法や作品と事実を確かめます。',
+  scenarios:[
+   {...sequence('作品の一部を使って、案内の本の批評を作ります。利用の目的、元の作品、使う部分、市場や価値への影響の順に、何を調べるか選んでください。',guideReadingPermissionsTrials.factors.choices,guideReadingPermissionsTrials.factors.answer,'同じ事実でも、いくつかの観点から関係を考えることがあります。'),operationTrial:'sep-guide-reading-permissions-factors'},
+   {...scenario('作品を評価するために必要な一節を使う案と、読者が元を買わずに読めるほど多く載せる案を比べます。どんな理由から判断しますか？',guideReadingPermissionsTrials.critique.choices,[guideReadingPermissionsTrials.critique.answer],'使う文字数だけで判断せず、内容、目的、利用した場合の影響を見ます。'),operationTrial:'sep-guide-reading-permissions-critique'},
+   {...scenario('米国最高裁の Google 対 Oracle では、ソフトウェアの一部を別の環境で使った事例を扱いました。判決がどこまで判断したかを読みましょう。',guideReadingPermissionsTrials.oracle.choices,[guideReadingPermissionsTrials.oracle.answer],'どんな著作権があるかの判断と、例外として扱うことを分けます。'),operationTrial:'sep-guide-reading-permissions-oracle'},
+   {...scenario('持っている適法な紙の本を一冊、中古で譲ろうとしています。同じ本を読めるように写しを作って配る場合と、どんな違いがありますか？',guideReadingPermissionsTrials.physical.choices,[guideReadingPermissionsTrials.physical.answer],'持っているその一冊を渡す場合と、新たに複製する場合を分けます。'),operationTrial:'sep-guide-reading-permissions-physical'},
+   {...scenario('別の人に音楽ファイルを渡す時、相手の装置には新しいファイルができます。米国の ReDigi の事例では、どんな権利の違いがありましたか？',guideReadingPermissionsTrials.digital.choices,[guideReadingPermissionsTrials.digital.answer],'元の写しを残すことだけでなく、別の場所に何が作られるかを調べます。'),operationTrial:'sep-guide-reading-permissions-digital'},
+   {...scenario('EU の UsedSoft で扱われたソフトウェアは、音楽ファイルとは違う制度で調べられました。二つの事例をどう比べますか？',guideReadingPermissionsTrials.contexts.choices,[guideReadingPermissionsTrials.contexts.answer],'著作物の種類、使う権利の条件、どの制度で判断されたかを見ます。'),operationTrial:'sep-guide-reading-permissions-contexts'},
+   {...scenario('批評の本を配る前に、作者や読者に、どんな根拠で作品を使ったかを伝えます。何を確認すると説明できますか？',guideReadingPermissionsTrials.justification.choices,[guideReadingPermissionsTrials.justification.answer],'作品を使う条件と、作者や使った範囲を分かるようにすることを考えます。'),operationTrial:'sep-guide-reading-permissions-justification'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
