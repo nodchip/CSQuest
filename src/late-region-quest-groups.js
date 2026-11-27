@@ -81,6 +81,7 @@ const prerequisites={
  'guide-private-reports':['guide-travel-data'],
  'guide-research-privacy':['guide-privacy-context'],
  'guide-release-quality':['guide-public-notices'],
+ 'guide-work-conditions':['guide-safety-dissent'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],
  'garden-spanjourney-outside':['garden-spanjourney-basis','garden-spanjourney-repeat'],

@@ -62,6 +62,7 @@ import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
+import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5110,6 +5111,12 @@ const operationTrials={
  'sep-guide-dissent-urgent':{button:'guide-safety-dissent-trial',label:'危険を減らす連絡と、経緯を調べる連絡を分ける',success:'今できる案内の切り替えと調査につなげられました',run:guideDissentTrials.urgent.run},
  'sep-guide-dissent-protections':{button:'guide-safety-dissent-trial',label:'内部、外部、公表の条件を比べる',success:'どの窓口が使え、どんな保護があるかを確かめられました',run:guideDissentTrials.protections.run,draw:drawNoticeLogicTable},
  'sep-guide-dissent-safeguard':{button:'guide-safety-dissent-trial',label:'相談の記録と不利益を防ぐ方法を選ぶ',success:'相談した人を守りながら確認を進められました',run:guideDissentTrials.safeguard.run},
+ 'sep-guide-work-patterns':{button:'guide-work-conditions-trial',label:'嫌がる行為や参加の制限に気づく',success:'どの行動が仕事への参加を妨げるか確認できました',run:guideWorkConditionsTrials.patterns.run,draw:drawNoticeLogicTable},
+ 'sep-guide-work-assistance':{button:'guide-work-conditions-trial',label:'同じ上司以外に相談できる先を調べる',success:'本人がどう相談でき、情報がどう扱われるかを説明できました',run:guideWorkConditionsTrials.assistance.run},
+ 'sep-guide-work-response':{button:'guide-work-conditions-trial',label:'不利益を防ぎ、事実を確かめる対応を選ぶ',success:'事情を必要な範囲で調べ、対応のあとも確認できます',run:guideWorkConditionsTrials.response.run},
+ 'sep-guide-work-posture':{button:'guide-work-conditions-trial',label:'画面と入力台、身体の支えを合わせる',success:'使う人と作業に合わせて負担を減らせました',run:guideWorkConditionsTrials.posture.run,draw:drawNoticeLogicTable},
+ 'sep-guide-work-light':{button:'guide-work-conditions-trial',label:'明かりと画面の位置を確かめる',success:'見やすさを保ちながら反射を減らせました',run:guideWorkConditionsTrials.light.run,draw:drawNoticeLogicTable},
+ 'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
  'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},

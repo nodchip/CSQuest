@@ -62,6 +62,7 @@ import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
+import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2940,6 +2941,18 @@ export const newEntrances={
    {...scenario('内部告発に関する制度の例として、EU の指令を読みます。仕事で気づいた違反の疑いについて、保護や相談経路を考えるときはどの条件を調べますか？',guideDissentTrials.protections.choices,[guideDissentTrials.protections.answer],'対象となる根拠と経路、組織や地域によって違う相談先を確かめます。'),operationTrial:'sep-guide-dissent-protections'},
    {...scenario('独立した点検係に相談が届きました。報告した人、表示を直す人、他の係がいます。報告した人への不利益を防ぎながら、記録を公平に調べるにはどうしますか？',guideDissentTrials.safeguard.choices,[guideDissentTrials.safeguard.answer],'報告内容を読む必要のある人、経過を伝える相手、相談先を考えます。'),operationTrial:'sep-guide-dissent-safeguard'},
    {...scenario('一つ目は公開日についての意見の違いです。二つ目には、危険な試験結果をまとめから外した疑いがあります。二つにどう対応しますか？',guideDissentTrials.distinguish.choices,[guideDissentTrials.distinguish.answer],'話し合いで条件を決められることと、別の経路で確認が必要なことを分けます。'),operationTrial:'sep-guide-dissent-distinguish'},
+  ]},
+ 'guide-work-conditions':{region:'guide',title:'案内所で働く人の相談と作業台を見直す',goal:'困ったことを相談できる手段と、身体に負担が少ない作業の条件を決める',person:'marta',
+  endingAlt:'案内所で係たちが画面の台や椅子の高さを合わせ、立つ場所も使って仕事をする',
+  intro:'案内所で新しい道具を使い始めたら、仕事を相談しにくいという話と、長く同じ姿勢で疲れるという話を聞きました。安心して相談できる経路と、作業を続けやすい環境をそれぞれ整えましょう。',
+  lesson:'参加しにくくする言動や不利益に気づいたら、相談する経路と事実を公平に確かめる手順を揃えます。人間工学では、使う人と作業に合わせて道具や明かりを調整し、無理な姿勢を続ける時間を減らします。',
+  scenarios:[
+   {...scenario('工房で四つの場面を聞きました。言動や担当の決め方によって参加しにくくなり、事情と支援を確認する必要がある場面をすべて選びましょう。',guideWorkConditionsTrials.patterns.choices,guideWorkConditionsTrials.patterns.answer,'誰に何を言ったか、仕事上の理由、参加の機会への影響を分けて考えます。'),operationTrial:'sep-guide-work-patterns'},
+   {...scenario('係の一人が「会議で話し方をからかわれ、今の担当を失うかもしれない」と話しました。担当を決める上司もその場にいたそうです。どんな相談先を一緒に探しますか？',guideWorkConditionsTrials.assistance.choices,[guideWorkConditionsTrials.assistance.answer],'まず現在の困りごとと、本人が安心して話せる経路を確認します。'),operationTrial:'sep-guide-work-assistance'},
+   {...scenario('相談を受けた係が、これから事実を確認します。ほかの人への説明や、相談した人が働き続けるために何をしますか？',guideWorkConditionsTrials.response.choices,[guideWorkConditionsTrials.response.answer],'相談への対応と事実を調べる手順、本人への連絡を考えます。'),operationTrial:'sep-guide-work-response'},
+   {...scenario('案内所の作業台で画面が高く、札を選ぶたび離れた台へ手を伸ばします。首や手首が疲れると聞きました。どのように台と姿勢を変えますか？',guideWorkConditionsTrials.posture.choices,[guideWorkConditionsTrials.posture.answer],'よく見る物や使う物に、無理な姿勢を続けずに届く位置を探します。'),operationTrial:'sep-guide-work-posture'},
+   {...scenario('昼は窓の光が画面に反射します。紙の帳面を読むときには手元の光が必要です。目や姿勢の負担を減らすには何を試しますか？',guideWorkConditionsTrials.light.choices,[guideWorkConditionsTrials.light.answer],'画面に光が映る場所と、帳面を見る場所を分けます。'),operationTrial:'sep-guide-work-light'},
+   {...scenario('台の位置は体に合いましたが、長い当番の間に同じ姿勢を続けることがあります。どんな時間の使い方に変えますか？',guideWorkConditionsTrials.rhythm.choices,[guideWorkConditionsTrials.rhythm.answer],'体を動かす機会や、担当する作業が変わる時間を考えます。'),operationTrial:'sep-guide-work-rhythm'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

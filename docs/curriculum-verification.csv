@@ -821,3 +821,7 @@ SEP-Professional-Ethics:topic:cs-core:7,guide-safety-dissent,docs/guide-safety-d
 SEP-Professional-Ethics:topic:ka-core:10,guide-safety-dissent,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,docs/guide-safety-dissent-audit.md
 SEP-Professional-Ethics:outcome:cs-core:2,guide-safety-dissent,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,docs/guide-safety-dissent-audit.md
 SEP-Professional-Ethics:outcome:ka-core:9,guide-safety-dissent,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,docs/guide-safety-dissent-audit.md
+SEP-Professional-Ethics:topic:ka-core:12,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
+SEP-Professional-Ethics:topic:ka-core:14,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
+SEP-Professional-Ethics:outcome:ka-core:11,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
+SEP-Professional-Ethics:outcome:ka-core:13,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md

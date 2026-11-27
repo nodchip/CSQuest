@@ -3410,9 +3410,9 @@ SEP-Professional-Ethics:トピック:KA Core:8,SEP,SEP-Professional-Ethics,ト�
 SEP-Professional-Ethics:トピック:KA Core:9,SEP,SEP-Professional-Ethics,トピック,KA Core,9,結果を意識し続けること,検証済み,公開後の異なる天候・通信・混雑を考え、案内に従った人への影響を調べ、停止の条件を引き継ぐ。,coverage-sep-professional-ethics.md,17,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:10,SEP,SEP-Professional-Ethics,トピック,KA Core,10,倫理的な異議と内部告発,検証済み,日程を巡る異議と危険や違反の疑いを区別し、内部・外部の相談と公表の条件、報告する人の保護を照合する。,coverage-sep-professional-ethics.md,18,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:11,SEP,SEP-Professional-Ethics,トピック,KA Core,11,地域文化と倫理的ジレンマ,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,19,原典照合結果は監査記録参照
-SEP-Professional-Ethics:トピック:KA Core:12,SEP,SEP-Professional-Ethics,トピック,KA Core,12,ハラスメントと差別への対応,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,20,原典照合結果は監査記録参照
+SEP-Professional-Ethics:トピック:KA Core:12,SEP,SEP-Professional-Ethics,トピック,KA Core,12,ハラスメントと差別への対応,検証済み,嫌がる行為や参加への不利益を見分け、独立した相談、守秘の範囲、公平な確認、報告後の対応を選ぶ。,coverage-sep-professional-ethics.md,20,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:13,SEP,SEP-Professional-Ethics,トピック,KA Core,13,専門資格の形態,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,21,原典照合結果は監査記録参照
-SEP-Professional-Ethics:トピック:KA Core:14,SEP,SEP-Professional-Ethics,トピック,KA Core,14,人間工学と健康な計算環境,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,22,原典照合結果は監査記録参照
+SEP-Professional-Ethics:トピック:KA Core:14,SEP,SEP-Professional-Ethics,トピック,KA Core,14,人間工学と健康な計算環境,検証済み,表示と入力台、照明、座面や足の支え、作業と姿勢を変える時間を仕事と体の負担に合わせる。,coverage-sep-professional-ethics.md,22,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:15,SEP,SEP-Professional-Ethics,トピック,KA Core,15,市場投入の速さ・費用と専門職の品質基準,検証済み,祭りの日程と費用、危険の残る機能、既存案内や限定試行を比較し、公開の範囲と条件を選ぶ。,coverage-sep-professional-ethics.md,23,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:1,SEP,SEP-Professional-Ethics,学習成果,CS Core,1,設計・開発・配備に生じる倫理問題を特定,ゲーム内の代替評価を検証済み,ひな形の選定、休日表示の開発、配布先での利用者への影響を各段階で判断する。自由な分析は直接評価しない。[検証記録](guide-release-duty-audit.md),coverage-sep-professional-ethics.md,29,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:2,SEP,SEP-Professional-Ethics,学習成果,CS Core,2,特定の状況での対応を議論,ゲーム内の代替評価を検証済み,表示の停止と経緯の確認、内部の利害と報復の心配、事実の区別と守秘を組み合わせて対応を選ぶ。,coverage-sep-professional-ethics.md,30,原典照合結果は監査記録参照
@@ -3424,9 +3424,9 @@ SEP-Professional-Ethics:学習成果:KA Core:7,SEP,SEP-Professional-Ethics,学�
 SEP-Professional-Ethics:学習成果:KA Core:8,SEP,SEP-Professional-Ethics,学習成果,KA Core,8,不適切な専門職行動の結果,ゲーム内の代替評価を検証済み,試行の限界や誤表示を隠して公開すると、旅人や当番が危険を引き受けることを説明し、確認と修正を選ぶ。,coverage-sep-professional-ethics.md,36,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:9,SEP,SEP-Professional-Ethics,学習成果,KA Core,9,内部告発の知識,ゲーム内の代替評価を検証済み,架空の報告先と EU の制度資料で対象・条件を確かめ、適用される相談先、保護、公開の違いを選ぶ。,coverage-sep-professional-ethics.md,37,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:10,SEP,SEP-Professional-Ethics,学習成果,KA Core,10,文化と倫理的ジレンマ,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,38,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:KA Core:11,SEP,SEP-Professional-Ethics,学習成果,KA Core,11,ハラスメント・差別と支援先,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,39,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:KA Core:11,SEP,SEP-Professional-Ethics,学習成果,KA Core,11,ハラスメント・差別と支援先,ゲーム内の代替評価を検証済み,侮辱・圧力・参加の制限を区別し、本人が使える相談経路と必要な情報の範囲を選ぶ。,coverage-sep-professional-ethics.md,39,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:12,SEP,SEP-Professional-Ethics,学習成果,KA Core,12,専門資格の評価,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,40,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:KA Core:13,SEP,SEP-Professional-Ethics,学習成果,KA Core,13,人間工学と健康,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,41,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:KA Core:13,SEP,SEP-Professional-Ethics,学習成果,KA Core,13,人間工学と健康,ゲーム内の代替評価を検証済み,首・手首の負担、明かりの反射、長く同じ姿勢をとる影響を、台の調整と作業の分け方に対応づける。,coverage-sep-professional-ethics.md,41,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:14,SEP,SEP-Professional-Ethics,学習成果,KA Core,14,市場投入の速さと品質基準の問題,ゲーム内の代替評価を検証済み,祭りの期限を前に、公開延期または制約つきの試行を、既存案内、安全の確認、費用や日程の共有とともに選ぶ。,coverage-sep-professional-ethics.md,42,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:1,SEP,SEP-Security,トピック,CS Core,1,コンピュータ犯罪、法的救済、被害者・社会への影響,部分,986で WannaCry による医療サービスへの影響を公的報告から読む。法的救済や一般の社会的影響は未評価。,coverage-sep-security.md,9,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:2,SEP,SEP-Security,トピック,CS Core,2,ソーシャルエンジニアリング、詐欺、なりすましと回復,部分,依頼365で合言葉を求める偽の伝令と正規の連絡を別経路で確認。実際の被害回復は未対応,coverage-sep-security.md,10,原典照合結果は監査記録参照
