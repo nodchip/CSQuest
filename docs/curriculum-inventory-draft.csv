@@ -1136,7 +1136,7 @@ DM-Unstructured:トピック:Non-core:2-本体,DM,DM-Unstructured,トピック,N
 DM-Unstructured:トピック:Non-core:2a-i,DM,DM-Unstructured,トピック,Non-core,2a-i,入れ子データの符号化・圧縮,検証済み,境界と有効性で空と欠測を分け、辞書と番号の組を変えて復元し、容量を比較する。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-i,DM,DM-Unstructured,トピック,Non-core,2b-i,B 木・スキップ索引・Bloom filter,検証済み,B+木の範囲、区画の最大値と更新による見逃し、Bloom フィルタの偽陽性を比較する。,coverage-dm-unstructured.md,13,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-ii,DM,DM-Unstructured,トピック,Non-core,2b-ii,転置索引とビットマップ圧縮,検証済み,入れ子の荷のタグから文書番号を引き、固定した順のビット列を組み合わせて連続区間で表す。,coverage-dm-unstructured.md,14,原典照合結果は監査記録参照
-DM-Unstructured:トピック:Non-core:2b-iii,DM,DM-Unstructured,トピック,Non-core,2b-iii,空間充填曲線による索引,部分,1169で位置と目印を持つ16札を Z 順に並べ、矩形の１区間・複数区間の候補を比較。実際の半構造 DB、連続座標や性能は未評価。,coverage-dm-unstructured.md,15,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2b-iii,DM,DM-Unstructured,トピック,Non-core,2b-iii,空間充填曲線による索引,検証済み,座標をビットで交ぜて鍵を求め、矩形の範囲分割、地物の再検査と区間費用を比較する。,coverage-dm-unstructured.md,15,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2c-本体,DM,DM-Unstructured,トピック,Non-core,2c-本体,OLTP・OLAP 用途での問い合わせ処理,部分,189で入れ子の配達札の個別更新・追加・削除と全件集計、控えの更新を操作。実 DB と一般の処理は未評価。,coverage-dm-unstructured.md,16,原典照合結果は監査記録参照・番号を要確認
 DM-Unstructured:トピック:Non-core:2c-i,DM,DM-Unstructured,トピック,Non-core,2c-i,挿入・選択・更新・削除のトレードオフ,部分,189で更新等に追随しない集計の控えと再集計を比較。一般の選択・更新費用や実性能は未評価。,coverage-dm-unstructured.md,17,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2c-ii,DM,DM-Unstructured,トピック,Non-core,2c-ii,半構造データを扱う製品事例,部分,189で PostgreSQL の JSON 経路取得を３固定例で予測。実 PostgreSQL の実行、MongoDB・Snowflake や一般の製品比較は未評価。,coverage-dm-unstructured.md,18,原典照合結果は監査記録参照

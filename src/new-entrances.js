@@ -169,6 +169,7 @@ import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
+import {valleyMappedParcelsTrials} from './valley-mapped-parcels.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3975,6 +3976,16 @@ export const newEntrances={
    {...scenario('最初の区画でBが3束から7束に変わりました。7束以上を探すとき、区画の最大値が3のままだとどうなりますか？',valleyParcelIndexesTrials.upkeep.choices,[valleyParcelIndexesTrials.upkeep.answer],'最初の区画を読まなければ、札を見て再確認することもできません。'),operationTrial:'dm-valley-parcel-indexes-upkeep'},
    {...scenario('月草がビット0・2、別の分類が1・4を立てました。薬草は0・4、炎は3・5を見ます。どんな結論が出ますか？',valleyParcelIndexesTrials.bloom.choices,[valleyParcelIndexesTrials.bloom.answer],'全部1のときに、それぞれの1を立てた分類が同じとは限りません。'),operationTrial:'dm-valley-parcel-indexes-bloom'},
    {...scenario('番号順はA、B、C、Dです。冷蔵はA・B、速達はA・C。両方に当てはまるのはどれで、ビット列をどうまとめますか？',valleyParcelIndexesTrials.inverted.choices,[valleyParcelIndexesTrials.inverted.answer],'両ビットが1の場所だけを残し、同じ値が続く長さを見ます。'),operationTrial:'dm-valley-parcel-indexes-inverted'},
+  ]},
+ 'valley-mapped-parcels':{region:'valley',title:'地図の範囲を番号で探す',goal:'二つの座標を一つの番号にして、範囲外の札も含む候補から配達先を見つけよう。',person:'yuno',
+  endingAlt:'谷を見下ろす場所で旅人が、地図の中央と角に沿って折れ曲がる糸をたどる。',
+  intro:'谷の荷札には、行き先の座標と運ぶ品の目印があります。倉番は中央の区画の結晶だけを探したいそうです。地図の位置を一列の番号にし、中央の外側の札は除いて、必要な品を数えましょう。',
+  lesson:'Z 順は、二つの座標のビットを交互に取って一つの鍵にする空間充填曲線の例です。矩形の検索では、番号の区間を広げてまとめて読むか、細かく分けて余分な候補を減らすかを選べます。取得した札で座標の条件と、品の目印の条件を確かめます。',
+  scenarios:[
+   {...scenario('座標 (1, 1) の x と y はどちらも01です。右へ1、上へ2の (1, 2) と見比べて、Z順の番号をどう作りますか？',valleyMappedParcelsTrials.key.choices,[valleyMappedParcelsTrials.key.answer],'xとyの上位から一桁ずつ交互に取り、次に下位を交互に取ります。'),operationTrial:'dm-valley-mapped-parcels-key'},
+   {...scenario('4×4の中央の四地点は番号3・6・9・12です。一つの区間を読む場合と、四区間に分ける場合を比べましょう。',valleyMappedParcelsTrials.ranges.choices,[valleyMappedParcelsTrials.ranges.answer],'番号3から12までの件数を数え、そのうち地図の中央にある札を区別します。'),operationTrial:'dm-valley-mapped-parcels-ranges'},
+   {...scenario('中央の場所のうち、入れ子の目印が結晶の札を返します。番号で候補を得た後、何を確かめますか？',valleyMappedParcelsTrials.field.choices,[valleyMappedParcelsTrials.field.answer],'座標は番号に反映しました。品を表す札はそれとは別に記録されています。'),operationTrial:'dm-valley-mapped-parcels-field'},
+   {...scenario('中央で札を一枚読む手間を1とします。区間を一つ開く手間を1、次に3として、結果がどう変わるか比べましょう。',valleyMappedParcelsTrials.cost.choices,[valleyMappedParcelsTrials.cost.answer],'開く区間は一つまたは四つで、読む札は10枚または4枚です。'),operationTrial:'dm-valley-mapped-parcels-cost'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

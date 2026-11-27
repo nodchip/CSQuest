@@ -1623,3 +1623,4 @@ DM-Unstructured:トピック:Non-core:1c,valley-array-and-lists,検証済み,二
 DM-Unstructured:トピック:Non-core:2a-i,valley-array-and-lists,検証済み,境界と有効性で空と欠測を分け、辞書と番号の組を変えて復元し、容量を比較する。,docs/valley-array-and-lists-audit.md,tests/valley-array-and-lists.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2b-i,valley-parcel-indexes,検証済み,B+木の範囲、区画の最大値と更新による見逃し、Bloom フィルタの偽陽性を比較する。,docs/valley-parcel-indexes-audit.md,tests/valley-parcel-indexes.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2b-ii,valley-parcel-indexes,検証済み,入れ子の荷のタグから文書番号を引き、固定した順のビット列を組み合わせて連続区間で表す。,docs/valley-parcel-indexes-audit.md,tests/valley-parcel-indexes.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2b-iii,valley-mapped-parcels,検証済み,座標をビットで交ぜて鍵を求め、矩形の範囲分割、地物の再検査と区間費用を比較する。,docs/valley-mapped-parcels-audit.md,tests/valley-mapped-parcels.test.js,実装時の教材照合

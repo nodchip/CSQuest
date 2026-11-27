@@ -169,6 +169,7 @@ import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
+import {valleyMappedParcelsTrials} from './valley-mapped-parcels.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5054,6 +5055,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-mapped-parcels-key':{button:'valley-mapped-parcels-trial',label:'座標からZ順の番号を求める',success:'一列の順で探せる番号を求められました。',run:valleyMappedParcelsTrials.key.run,draw:drawNoticeLogicTable},
+ 'dm-valley-mapped-parcels-ranges':{button:'valley-mapped-parcels-trial',label:'地図の範囲と候補を比べる',success:'区間を分けると、読む札と余分な候補が減りました。',run:valleyMappedParcelsTrials.ranges.run,draw:drawNoticeLogicTable},
+ 'dm-valley-mapped-parcels-field':{button:'valley-mapped-parcels-trial',label:'座標と荷の目印で確かめる',success:'二つの読み方で、同じ結晶の札を見つけられました。',run:valleyMappedParcelsTrials.field.run,draw:drawNoticeLogicTable},
+ 'dm-valley-mapped-parcels-cost':{button:'valley-mapped-parcels-trial',label:'区間を開く手間も足して比べる',success:'読む札を減らすことと、区間を多く開くことを比べられました。',run:valleyMappedParcelsTrials.cost.run,draw:drawNoticeLogicTable},
+
  'dm-valley-parcel-indexes-tree':{button:'valley-parcel-indexes-trial',label:'配送番号の範囲を探す',success:'最初の葉から順に必要な範囲の番号を取り出せました。',run:valleyParcelIndexesTrials.tree.run,draw:drawNoticeLogicTable},
  'dm-valley-parcel-indexes-skips':{button:'valley-parcel-indexes-trial',label:'最大値で区画を読み飛ばす',success:'読む区画を絞り、DとFが条件に合うことを見つけました。',run:valleyParcelIndexesTrials.skips.run,draw:drawNoticeLogicTable},
  'dm-valley-parcel-indexes-upkeep':{button:'valley-parcel-indexes-trial',label:'更新で検索結果が欠けるか試す',success:'束数の要約を更新し、探すべき札が消えないようにできました。',run:valleyParcelIndexesTrials.upkeep.run,draw:drawNoticeLogicTable},
