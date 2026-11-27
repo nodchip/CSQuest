@@ -48,7 +48,8 @@ const chains={
   ['reading-spell-scrolls'],
   ['programs-as-data'],
   ['machine-workshop'],
-  ['runtime-craft']
+  ['runtime-craft'],
+  ['functional-machines']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

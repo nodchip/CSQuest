@@ -1198,3 +1198,6 @@ FPL-OOP:topic:cs-core:10.b,workshop-matching-tools,docs/workshop-oop-mapping-aud
 FPL-OOP:topic:cs-core:10.c,workshop-matching-tools,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-oop-mapping-audit.md
 FPL-OOP:outcome:cs-core:4,workshop-named-methods;workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,docs/workshop-oop-mapping-audit.md
 FPL-OOP:outcome:cs-core:8,workshop-matching-tools;workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-oop-mapping-audit.md
+FPL-Functional:topic:non-core:7,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md
+FPL-Functional:topic:non-core:8,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md
+FPL-Functional:outcome:non-core:10,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md

@@ -1285,8 +1285,8 @@ FPL-Functional:トピック:KA Core:6a,FPL,FPL-Functional,トピック,KA Core,6
 FPL-Functional:トピック:KA Core:6b,FPL,FPL-Functional,トピック,KA Core,6b,コールバック・反復子・関数引数の再利用,検証済み,同じ配列処理に別の関数を渡し、ボタンから個別の札を覚えたコールバックを呼び出す。,coverage-fpl-functional.md,24,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6c,FPL,FPL-Functional,トピック,KA Core,6c,クロージャによる環境内データの隠蔽,検証済み,生成時の倍率を各封印の環境に保ち、呼出しは倍率に直接触れずに異なる計算結果を得る。,coverage-fpl-functional.md,25,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6d,FPL,FPL-Functional,トピック,KA Core,6d,遅延評価と先行評価,検証済み,引数を先に評価する方法と参照が来てから評価する方法を比べ、必要な分だけ列を生成する。,coverage-fpl-functional.md,26,原典照合結果は監査記録参照
-FPL-Functional:トピック:Non-core:7,FPL,FPL-Functional,トピック,Non-core,7,グラフ簡約機械と必要時評価,部分,326で計算の共有、775で共有・別々の節の更新と未使用引数を操作。一般のグラフ簡約機械や実装は未評価。,coverage-fpl-functional.md,27,原典照合結果は監査記録参照
-FPL-Functional:トピック:Non-core:8,FPL,FPL-Functional,トピック,Non-core,8,遅延評価の実装,部分,325・326で遅延と結果の共有を操作。一般のサンク・実言語での実装は評価しない。,coverage-fpl-functional.md,28,原典照合結果は監査記録参照
+FPL-Functional:トピック:Non-core:7,FPL,FPL-Functional,トピック,Non-core,7,グラフ簡約機械と必要時評価,検証済み,共有の節を初回だけ評価して更新し、次の参照は値を読むグラフを追う。,coverage-fpl-functional.md,27,原典照合結果は監査記録参照
+FPL-Functional:トピック:Non-core:8,FPL,FPL-Functional,トピック,Non-core,8,遅延評価の実装,検証済み,遅延時は式と自由な名前の環境を持ち、必要時に値を作って節を評価済みにする。,coverage-fpl-functional.md,28,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:9,FPL,FPL-Functional,トピック,Non-core,9,等式論理・狭義化・待機・意味的単一化による論理型との統合,部分,776で未知入力の待機、規則との単一化による枝分け、結果の等式条件を操作。一般の等式理論は未評価。,coverage-fpl-functional.md,29,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:10,FPL,FPL-Functional,トピック,Non-core,10,手続き型・オブジェクト指向などとの統合,部分,593で同一課題に対する３設計を比較。言語内の統合・実装は未評価。,coverage-fpl-functional.md,30,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:1,FPL,FPL-Functional,学習成果,CS Core,1,変更可能な状態への代入や参照同一性を考慮しないアルゴリズムを開発,ゲーム内の代替評価を検証済み,代替評価。参照先ではなく中の値に基づいて数え、元の束を残して選別と合計を組む。任意の実装は評価外。,coverage-fpl-functional.md,36,原典照合結果は監査記録参照
@@ -1298,7 +1298,7 @@ FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,
 FPL-Functional:学習成果:KA Core:7,FPL,FPL-Functional,学習成果,KA Core,7,クロージャ・モジュールでカプセル化,ゲーム内の代替評価を検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,coverage-fpl-functional.md,42,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:8,FPL,FPL-Functional,学習成果,KA Core,8,状態を持つ実行と持たない実行を比較,ゲーム内の代替評価を検証済み,代替評価。同じ入力を２回使い、毎回０から数える場合と前の合計を持ち越す場合の結果を比べる。,coverage-fpl-functional.md,43,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:9,FPL,FPL-Functional,学習成果,KA Core,9,複数言語で反復子や集約操作を定義・利用,部分,51・773で用意された列・木の集約。複数の実言語での定義は評価しない。,coverage-fpl-functional.md,44,原典照合結果は監査記録参照
-FPL-Functional:学習成果:Non-core:10,FPL,FPL-Functional,学習成果,Non-core,10,共有部分式のラムダ式でグラフ簡約を例示,部分,775で引数を２回使う式について共有節・別々の節を更新し、１回と２回の計算を比較。任意のラムダ式や一般の機械は未評価。,coverage-fpl-functional.md,45,原典照合結果は監査記録参照
+FPL-Functional:学習成果:Non-core:10,FPL,FPL-Functional,学習成果,Non-core,10,共有部分式のラムダ式でグラフ簡約を例示,ゲーム内の代替評価を検証済み,(λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。,coverage-fpl-functional.md,45,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:11,FPL,FPL-Functional,学習成果,Non-core,11,入れ子のラムダ式を抽象機械で実行,部分,774で数を覚える関数を返して呼ぶ固定の抽象機械を操作。任意の式や SECD・ABC 機械は未評価。,coverage-fpl-functional.md,46,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:12,FPL,FPL-Functional,学習成果,Non-core,12,狭義化・待機・意味的単一化を例示,部分,776で２規則に対する待機・枝分けと結果の等式条件を比較。一般の意味的単一化は未評価。,coverage-fpl-functional.md,47,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:13,FPL,FPL-Functional,学習成果,Non-core,13,並行・逐次のバッファなどを用いた並行構文の例示,部分,178で一つの箱の送り手と受け手を交互に操作。実言語の構文や逐次との比較は未評価。,coverage-fpl-functional.md,48,原典照合結果は監査記録参照

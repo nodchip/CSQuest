@@ -43,6 +43,7 @@ import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
+import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4488,6 +4489,16 @@ export const newEntrances={
    {...scenario('この仮想機械の足し算にはIntが二つ要ります。IntとInt、IntとRef、Int一つの札は検査に通りますか？',workshopGuestMachinesTrials.check.choices,[workshopGuestMachinesTrials.check.answer],'動かす前に、命令が必要な値の種類と個数を調べます。'),operationTrial:'fpl-workshop-guest-machines-check'},
    {...scenario('仕事AとBは別々の枠に2と3を持ちます。二人が同じ箱の数に足すには、どう進めますか？',workshopGuestMachinesTrials.threads.choices,[workshopGuestMachinesTrials.threads.answer],'各仕事だけが使う枠と、二つの仕事が触れる箱を分けます。'),operationTrial:'fpl-workshop-guest-machines-threads'},
    {...scenario('届いた部品は emit で知らせを出します。元の工房にある道具をどれだけ使えるようにしますか？',workshopGuestMachinesTrials.access.choices,[workshopGuestMachinesTrials.access.answer],'部品が実行に必要とする操作と、元の工房だけが使う操作を分けます。'),operationTrial:'fpl-workshop-guest-machines-access'},
+  ]},
+ 'workshop-shared-reductions':{region:'workshop',title:'二つの枝で同じ計算を一度だけ行う',goal:'引数の節を共有し、必要なときにだけ計算しよう。',person:'lira',
+  endingAlt:'工房で旅人とリラが二本のひもを一つの灯りの節へつなぎ、同じ灯りを二つの枝へ届ける。',
+  intro:'二つの計算が、どちらも同じ引数を見ています。一方が答えを出したら、もう一方もその値を使えるようにしてください。見た目が同じだけの別の節や、実際には引数が使われない巻物も試しましょう。',
+  lesson:'グラフ簡約では、同じ式を指す枝を一つの節へつなげます。必要呼びでは、その節が初めて使われるときに式を計算し、節を値へ更新します。後の参照は同じ値を読めます。遅らせた式で使う自由な名前の環境も、値が必要になるまで保ちます。',
+  scenarios:[
+   {...scenario('(λx. x + x) (2 + 3) と、(λx. 7) (2 + 3) を実行します。必要呼びでは、引数を何回計算しますか？',workshopSharedReductionsTrials.strategy.choices,[workshopSharedReductionsTrials.strategy.answer],'使われる回数と、評価の結果を置いておける回数を分けます。'),operationTrial:'fpl-workshop-shared-reductions-strategy'},
+   {...sequence('二つの x が同じ引数を読む木です。引数を一度だけ評価し、二つの枝で使う手順を組みましょう。',workshopSharedReductionsTrials.graph.choices,workshopSharedReductionsTrials.graph.answer,'一つの節を共有し、はじめに値が必要になったときにだけ差し替えます。'),operationTrial:'fpl-workshop-shared-reductions-graph'},
+   {...scenario('引数 seed + 3 を後で計算したいです。seed の値が違う部屋もあります。何を保ち、計算したら何を置きますか？',workshopSharedReductionsTrials.cell.choices,[workshopSharedReductionsTrials.cell.answer],'式の形が同じでも、使う名前の値を見つける場所は異なります。'),operationTrial:'fpl-workshop-shared-reductions-cell'},
+   {...scenario('同じ形の 2 + 3 を別々の節に作る場合と、一つの節を共有する場合で、計算する回数は同じですか？',workshopSharedReductionsTrials.identity.choices,[workshopSharedReductionsTrials.identity.answer],'式が同じかと、同じ節に置いた値を読めるかを分けます。'),operationTrial:'fpl-workshop-shared-reductions-identity'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1772,3 +1772,6 @@ FPL-OOP:トピック:CS Core:10b,workshop-matching-tools,検証済み,受け入�
 FPL-OOP:トピック:CS Core:10c,workshop-matching-tools,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,既存の操作と原典の照合
 FPL-OOP:学習成果:CS Core:4,workshop-named-methods;workshop-lamp-dispatch,検証済み,基本と派生の実物に同じ名前を呼び、上書きと継承の探索経路、変更される状態、返る値を予想し、実行と照合。,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,既存の操作と原典の照合
 FPL-OOP:学習成果:CS Core:8,workshop-matching-tools;workshop-lamp-dispatch,検証済み,上位型で使うこと、実装を引き継ぐこと、契約を満たすことを事例ごとに区別する。,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,既存の操作と原典の照合
+FPL-Functional:トピック:Non-core:7,workshop-shared-reductions,検証済み,共有の節を初回だけ評価して更新し、次の参照は値を読むグラフを追う。,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,実装時の教材照合
+FPL-Functional:トピック:Non-core:8,workshop-shared-reductions,検証済み,遅延時は式と自由な名前の環境を持ち、必要時に値を作って節を評価済みにする。,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,実装時の教材照合
+FPL-Functional:学習成果:Non-core:10,workshop-shared-reductions,検証済み,(λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,実装時の教材照合

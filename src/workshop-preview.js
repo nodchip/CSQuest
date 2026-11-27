@@ -43,6 +43,7 @@ import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
+import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5100,6 +5101,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-shared-reductions-strategy':{button:'workshop-shared-reductions-trial',label:'値・名前・必要呼びの回数を比べる',success:'引数を使う回数と、同じ式を実際に計算した回数を比べられました。',run:workshopSharedReductionsTrials.strategy.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-reductions-graph':{button:'workshop-shared-reductions-trial',label:'グラフの節を共有して簡約する',success:'同じ節を二つの枝から読み、式の計算を一度にできました。',run:workshopSharedReductionsTrials.graph.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-reductions-cell':{button:'workshop-shared-reductions-trial',label:'遅らせた式の環境と値を持つ',success:'式と環境を保ってから値を求め、同じ節から再利用できました。',run:workshopSharedReductionsTrials.cell.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-reductions-identity':{button:'workshop-shared-reductions-trial',label:'同じ式と同じ節を見分ける',success:'式の印だけでなく、実際に同じ節を使ったかで計算回数を比較できました。',run:workshopSharedReductionsTrials.identity.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-guest-machines-loading':{button:'workshop-guest-machines-trial',label:'仮想機械が読み込む段階を分ける',success:'読み込み、検査、初期化を順に確かめられました。',run:workshopGuestMachinesTrials.loading.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guest-machines-check':{button:'workshop-guest-machines-trial',label:'命令に必要な型を検査する',success:'値の種類や個数が足りない命令を、開始する前に区別できました。',run:workshopGuestMachinesTrials.check.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guest-machines-threads':{button:'workshop-guest-machines-trial',label:'実行ごとの枠と共有する箱を調べる',success:'局所の値は別々に保ち、共有の箱への書き込みを順に進められました。',run:workshopGuestMachinesTrials.threads.run,draw:drawNoticeLogicTable},
