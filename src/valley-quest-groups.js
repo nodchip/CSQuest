@@ -24,9 +24,10 @@ const groups=[
  {id:'harvest-reports',title:'何から作った報告かを残す',quests:['valley-harvest-reports','valley-harvest-exploration']},
  {id:'analysis-methods',title:'分析の方法と確かめ方を選ぶ',quests:['valley-analysis-methods','valley-data-acquisition']},
  {id:'analysis-pilot',title:'予測を現場で試して見直す',quests:['valley-analysis-pilot']},
- {id:'storage-patterns',title:'保存場所と写しの役割を決める',quests:['valley-archive-storage']},
+ {id:'storage-patterns',title:'保存場所と写しの役割を決める',quests:['valley-archive-storage','valley-partitioned-storage']},
 ];
 const prerequisites={
+ 'valley-partitioned-storage':['valley-archive-storage'],
  'valley-archive-storage':['valley-analysis-pilot'],
  'valley-analysis-pilot':['valley-data-acquisition'],
  'valley-data-acquisition':['valley-analysis-methods'],

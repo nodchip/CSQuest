@@ -151,6 +151,7 @@ import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
+import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5036,6 +5037,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-partitioned-storage-placement':{button:'valley-partitioned-storage-trial',label:'二つの分割で棚ごとの回数を数える',success:'依頼が偏る分け方と、写しの役割を区別できました。',run:valleyPartitionedStorageTrials.placement.run,draw:drawNoticeLogicTable},
+ 'dm-valley-partitioned-storage-reads':{button:'valley-partitioned-storage-trial',label:'二つの応答方針を試す',success:'分断中の応答と復旧後の値を比べられました。',run:valleyPartitionedStorageTrials.reads.run,draw:drawNoticeLogicTable},
+ 'dm-valley-partitioned-storage-quorum':{button:'valley-partitioned-storage-trial',label:'クォーラムで応答数を比べる',success:'重なりと、決めた数の場所から応答が得られることを区別できました。',run:valleyPartitionedStorageTrials.quorum.run,draw:drawNoticeLogicTable},
+ 'dm-valley-partitioned-storage-law':{button:'valley-partitioned-storage-trial',label:'分断中に守れる条件を選ぶ',success:'どの性質を守るかは仕事の条件で判断できました。',run:valleyPartitionedStorageTrials.law.run},
+
  'dm-valley-archive-storage-choose':{button:'valley-archive-storage-trial',label:'三つの保存の仕組みを比べる',success:'取り出す単位と探し方が仕事によって違うことを確認できました。',run:valleyArchiveStorageTrials.choose.run,draw:drawNoticeLogicTable},
  'dm-valley-archive-storage-prefix':{button:'valley-archive-storage-trial',label:'二つの接頭辞で探す',success:'照合する文字によって一覧の件数が変わりました。',run:valleyArchiveStorageTrials.prefix.run,draw:drawNoticeLogicTable},
  'dm-valley-archive-storage-keys':{button:'valley-archive-storage-trial',label:'四つの鍵を比べる',success:'接頭辞と、取り出す対象を指定する鍵を区別できました。',run:valleyArchiveStorageTrials.keys.run,draw:drawNoticeLogicTable},

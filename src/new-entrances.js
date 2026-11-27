@@ -151,6 +151,7 @@ import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
+import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3775,6 +3776,16 @@ export const newEntrances={
    {...scenario('北の地図を探すため、二つの接頭辞を比べてください。',valleyArchiveStorageTrials.prefix.choices,valleyArchiveStorageTrials.prefix.answer,'同じ「north」から始まる鍵も、そのあとに続く文字が違います。'),operationTrial:'dm-valley-archive-storage-prefix'},
    {...scenario('地図のファイル名の末尾が同じです。倉庫は何を使ってどちらか指定しますか？',valleyArchiveStorageTrials.keys.choices,[valleyArchiveStorageTrials.keys.answer],'鍵を先頭から最後まで見ます。'),operationTrial:'dm-valley-archive-storage-keys'},
    {...scenario('元の版も整理した表も保って分析したいそうです。別々の資料をどう説明しておきますか？',valleyArchiveStorageTrials.lake.choices,[valleyArchiveStorageTrials.lake.answer],'元の資料と加工した資料を探せるように、どの版で何をして使えるかを記録します。'),operationTrial:'dm-valley-archive-storage-lake'},
+  ]},
+ 'valley-partitioned-storage':{region:'valley',title:'台帳を分け、連絡が途切れた時の返事を決める',goal:'鍵ごとの置き場所と複製を選び、分館がどこまで答えられるか試そう。',person:'yuno',
+  endingAlt:'谷の連絡所で、二冊の台帳を見直すユノの元に橋を渡った伝令が戻る。',
+  intro:'二つの棚に記録を分け、交換でよく使う鍵を調べます。伝令が止まっている間にも分館は問い合わせを受け付けるため、いつ値を返すかを決める必要があります。',
+  lesson:'分割では違う鍵を別々の場所に置き、複製では同じ鍵の写しを増やします。伝令が届かない時、最新の値を守るために待つ方針と、古い値でも返す方針を比べました。CAP 定理は分断下での整合性と可用性の制約を扱います。クォーラムでは何か所の応答が必要かも考えます。',
+  scenarios:[
+   {...scenario('K1とK2が4回ずつ、K3とK4が1回ずつ読まれます。範囲か奇数・偶数で分けると、棚ごとの回数はどうなりますか？',valleyPartitionedStorageTrials.placement.choices,[valleyPartitionedStorageTrials.placement.answer],'記録の数と問い合わせの数は別です。鍵ごとに依頼の数を足します。'),operationTrial:'dm-valley-partitioned-storage-placement'},
+   {...scenario('本館で4から3に更新しました。分館への伝令が止まった時の二つの読み方を試してください。',valleyPartitionedStorageTrials.reads.choices,valleyPartitionedStorageTrials.reads.answer,'分館が今の値を使う場合と、更新を確認するまで待つ場合を選びます。'),operationTrial:'dm-valley-partitioned-storage-reads'},
+   {...scenario('同じ鍵の写しが三つあります。二つに書いて二つから読む場合、今答えられる場所が一つなら何を確かめますか？',valleyPartitionedStorageTrials.quorum.choices,[valleyPartitionedStorageTrials.quorum.answer],'書いた場所と読む場所が重なる条件と、応答の数が足りることを分けます。'),operationTrial:'dm-valley-partitioned-storage-quorum'},
+   {...scenario('伝令が長く届かないとき、最新の更新と、それぞれの分館での応答をどう考えますか？',valleyPartitionedStorageTrials.law.choices,[valleyPartitionedStorageTrials.law.answer],'その場で返すときと、完了した更新を確かめるときに起きることを思い出します。'),operationTrial:'dm-valley-partitioned-storage-law'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

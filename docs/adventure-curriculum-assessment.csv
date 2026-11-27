@@ -1591,3 +1591,5 @@ DM-Analytics:トピック:KA Core:2,valley-analysis-pilot,検証済み,目的・
 DM-Analytics:トピック:KA Core:6,valley-analysis-pilot,検証済み,二地域で収集率75%と37.5%を比べ、評価の不足発見率87.5%と50%、結果が使われる場面と追加確認を選ぶ。,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:6,valley-analysis-pilot,検証済み,どこから記録が集まらないか、地域別の見落としと件数、使う人への影響と補う方法を区別する。,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,実装時の教材照合
 DM-NoSQL:トピック:Non-core:3,valley-archive-storage,検証済み,キー・バリュー、オブジェクトの鍵と接頭辞、元資料・加工した表と目録を持つデータレイクの仕事を区別する。,docs/valley-archive-storage-audit.md,tests/valley-archive-storage.test.js,実装時の教材照合
+DM-NoSQL:トピック:Non-core:4,valley-partitioned-storage,検証済み,範囲と奇偶で四鍵を分け、同じ件数の鍵でも読取り負荷が異なる場合と、同じ鍵の複製を比べる。,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,実装時の教材照合
+DM-NoSQL:トピック:Non-core:6,valley-partitioned-storage,検証済み,更新が届く前に古い値を返す場合と保留する場合、クォーラムの交差と応答不足、分断下で保証が両立しない範囲を確認する。,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,実装時の教材照合

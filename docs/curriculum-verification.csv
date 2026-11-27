@@ -1018,3 +1018,5 @@ DM-Analytics:topic:ka-core:2,valley-analysis-pilot,docs/valley-analysis-pilot-au
 DM-Analytics:topic:ka-core:6,valley-analysis-pilot,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,docs/valley-analysis-pilot-audit.md
 DM-Analytics:outcome:ka-core:6,valley-analysis-pilot,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,docs/valley-analysis-pilot-audit.md
 DM-NoSQL:topic:non-core:3,valley-archive-storage,docs/valley-archive-storage-audit.md,tests/valley-archive-storage.test.js,docs/valley-archive-storage-audit.md
+DM-NoSQL:topic:non-core:4,valley-partitioned-storage,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,docs/valley-partitioned-storage-audit.md
+DM-NoSQL:topic:non-core:6,valley-partitioned-storage,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,docs/valley-partitioned-storage-audit.md

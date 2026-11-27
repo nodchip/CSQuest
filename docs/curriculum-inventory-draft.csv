@@ -1025,9 +1025,9 @@ DM-Modeling:学習成果:KA Core:5,DM,DM-Modeling,学習成果,KA Core,5,与え�
 DM-NoSQL:トピック:KA Core:1,DM,DM-NoSQL,トピック,KA Core,1,NoSQL の動機,検証済み,`valley-document-model` で村の表示が使う入れ子を一つの文書にする場合と、複数の表の行から組み立てる場合を比べる。,coverage-dm-nosql.md,9,原典照合結果は監査記録参照
 DM-NoSQL:トピック:KA Core:2,DM,DM-NoSQL,トピック,KA Core,2,キー・バリューと文書モデル,検証済み,`valley-document-model` で番号で値を取得する方法と、複数の明細を持つ文書の取得・集計を比べる。,coverage-dm-nosql.md,10,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:3,DM,DM-NoSQL,トピック,Non-core,3,保存方式,検証済み,キー・バリュー、オブジェクトの鍵と接頭辞、元資料・加工した表と目録を持つデータレイクの仕事を区別する。,coverage-dm-nosql.md,11,原典照合結果は監査記録参照
-DM-NoSQL:トピック:Non-core:4,DM,DM-NoSQL,トピック,Non-core,4,分割と複製,部分,190で２複製への配送、191で２棚の分割を操作。実際の方式や運用は未評価。,coverage-dm-nosql.md,12,原典照合結果は監査記録参照
+DM-NoSQL:トピック:Non-core:4,DM,DM-NoSQL,トピック,Non-core,4,分割と複製,検証済み,範囲と奇偶で四鍵を分け、同じ件数の鍵でも読取り負荷が異なる場合と、同じ鍵の複製を比べる。,coverage-dm-nosql.md,12,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:5,DM,DM-NoSQL,トピック,Non-core,5,グラフ DB,部分,192で有向ラベル付き関係を２段階たどる。問合せ言語と実 DB は未評価。,coverage-dm-nosql.md,13,原典照合結果は監査記録参照
-DM-NoSQL:トピック:Non-core:6,DM,DM-NoSQL,トピック,Non-core,6,更新・読取り、クォーラムと CAP,部分,190で分断中の古い応答・待機、193で書込みと読取りの重なりを比較。一般の証明・同時更新は未評価。,coverage-dm-nosql.md,14,原典照合結果は監査記録参照
+DM-NoSQL:トピック:Non-core:6,DM,DM-NoSQL,トピック,Non-core,6,更新・読取り、クォーラムと CAP,検証済み,更新が届く前に古い値を返す場合と保留する場合、クォーラムの交差と応答不足、分断下で保証が両立しない範囲を確認する。,coverage-dm-nosql.md,14,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce と段階的処理,検証済み,`valley-map-reduce` でMapReduce の振り分けを操作し、二段階の集計と再送を除いた追加更新を試す。,coverage-dm-nosql.md,15,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:8,DM,DM-NoSQL,トピック,Non-core,8,クラウド保存等の事例と NoSQL が不適な場合,部分,189で架空の箱を比較し、S3 の鍵と DynamoDB の複数項目取引を参照。実サービスの操作や実際の要件に基づく製品選択は未評価。,coverage-dm-nosql.md,16,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,ゲーム内の代替評価を検証済み,`valley-document-model` で限定された明細を村ごとに一緒に読む用途と、表をまたぐ照会を比較して方式を選ぶ。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
