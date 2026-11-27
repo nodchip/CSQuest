@@ -1427,7 +1427,7 @@ FPL-Run-Time:トピック:Non-core:6,FPL,FPL-Run-Time,トピック,Non-core,6,�
 FPL-Run-Time:トピック:Non-core:7,FPL,FPL-Run-Time,トピック,Non-core,7,引数と非局所変数・静的リンクのメモリ確保の比較,検証済み,仮引数を持つ枠と、静的リンクから読む外側の値を、呼び出し元の制御リンクと比べる。,coverage-fpl-run-time.md,15,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:8,FPL,FPL-Run-Time,トピック,Non-core,8,手動・回収・参照計数・リージョン,検証済み,手動の確保と解放、マーク・スイープ、移動と参照更新を伴うコピー、参照計数の循環、リージョンによる一括解放を試す。,coverage-fpl-run-time.md,16,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:9,FPL,FPL-Run-Time,トピック,Non-core,9,JIT・動的再コンパイル,部分,312で固定回数後の翻訳と費用を比較。動的再コンパイルと実測は未評価。,coverage-fpl-run-time.md,17,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:10,FPL,FPL-Run-Time,トピック,Non-core,10,初期化等の OS とのインターフェース,部分,382で OS からの起動情報、実行時の初期化と終了を操作。実装ごとの詳細は未評価。,coverage-fpl-run-time.md,18,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:10,FPL,FPL-Run-Time,トピック,Non-core,10,初期化等の OS とのインターフェース,検証済み,OS・ローダーとCランタイムの起動、引数・環境・別々の標準ストリーム・終了の受け渡しを追う。,coverage-fpl-run-time.md,18,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:11,FPL,FPL-Run-Time,トピック,Non-core,11,言語間相互運用・引数とデータ表現,部分,831で共通形式の数値交換。実言語の引数渡しや呼出し規約は未評価。,coverage-fpl-run-time.md,19,原典照合結果は監査記録参照・親子重複候補
 FPL-Run-Time:トピック:Non-core:11a,FPL,FPL-Run-Time,トピック,Non-core,11a,バイト順,部分,460・831で２バイトの順序を比較。実機全般は未評価。,coverage-fpl-run-time.md,20,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:11b,FPL,FPL-Run-Time,トピック,Non-core,11b,配列等の複合データ配置,部分,173で行優先・列優先の固定例。言語間交換は未評価。,coverage-fpl-run-time.md,21,原典照合結果は監査記録参照
@@ -1439,7 +1439,7 @@ FPL-Run-Time:学習成果:Non-core:3,FPL,FPL-Run-Time,学習成果,Non-core,3,�
 FPL-Run-Time:学習成果:Non-core:4,FPL,FPL-Run-Time,学習成果,Non-core,4,復帰時に解放できないデータと回収の必要性,ゲーム内の代替評価を検証済み,返された関数から読み続ける捕捉環境を例に、枠の終了と必要な値が届かなくなる時点を区別する。,coverage-fpl-run-time.md,32,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:5,FPL,FPL-Run-Time,学習成果,Non-core,5,JIT・動的再コンパイルの利点・欠点,部分,312で固定費用と回数を比較。実際の最適化や自由な議論は未評価。,coverage-fpl-run-time.md,33,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:6,FPL,FPL-Run-Time,学習成果,Non-core,6,移動コードのサンドボックス,部分,依頼1207で固定コードの実行と親文書へのアクセス制限を比較。外部コードの取得・安全性の保証は未評価。,coverage-fpl-run-time.md,34,原典照合結果は監査記録参照
-FPL-Run-Time:学習成果:Non-core:7,FPL,FPL-Run-Time,学習成果,Non-core,7,現代の言語実行時システムのサービス,部分,201・202・312・785の個別模型。サービスの全体像や一般的な特定は未評価。,coverage-fpl-run-time.md,35,原典照合結果は監査記録参照
+FPL-Run-Time:学習成果:Non-core:7,FPL,FPL-Run-Time,学習成果,Non-core,7,現代の言語実行時システムのサービス,ゲーム内の代替評価を検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,coverage-fpl-run-time.md,35,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:1,FPL,FPL-Scripting,トピック,CS Core,1,エラー・例外処理,部分,依頼151で失敗と空入力、152で終了状態を比較。一般の例外処理は未評価。,coverage-fpl-scripting.md,9,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:2,FPL,FPL-Scripting,トピック,CS Core,2,パイプ,部分,151で固定の処理を連結し、152で出口の変更順と３係の pipefail を比較。実際の並行実行やファイル書込みは未評価。,coverage-fpl-scripting.md,10,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:3,FPL,FPL-Scripting,トピック,CS Core,3,システムコマンドと OS との接点,部分,151で仮想の読込み・保存と権限による拒否を操作。実際のコマンドやシステム呼出しは未評価。,coverage-fpl-scripting.md,11,原典照合結果は監査記録参照

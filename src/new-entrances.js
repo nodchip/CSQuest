@@ -39,6 +39,7 @@ import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
+import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4445,6 +4446,16 @@ export const newEntrances={
    {...scenario('明るい灯りには独自の light があり、基本の灯りから heal や wave を借りています。呼ばれた名前ごとにどの表を見ますか？',workshopNamedMethodsTrials.traversal.choices,[workshopNamedMethodsTrials.traversal.answer],'実際の受け手から探し、無かった場合に見る表を確かめます。'),operationTrial:'fpl-workshop-named-methods-traversal'},
    {...scenario('同じ明るい灯りを別の名前で呼び、もう一つ基本の灯りを作りました。別名から light を呼ぶと、どの灯りの数が変わりますか？',workshopNamedMethodsTrials.identity.choices,[workshopNamedMethodsTrials.identity.answer],'名前が同じかどうかより、同じ実物を指すかを見ます。'),operationTrial:'fpl-workshop-named-methods-identity'},
    {...scenario('名前を使うハッシュ表と、決まった欄を使うメソッド表は、どこが違いますか？',workshopNamedMethodsTrials.comparison.choices,[workshopNamedMethodsTrials.comparison.answer],'入口を決めるときに、名前を使う場合と欄の番号が決まっている場合を比べます。'),operationTrial:'fpl-workshop-named-methods-comparison'},
+  ]},
+ 'workshop-starting-tools':{region:'workshop',title:'工房の道具を起動して結果を受け取る',goal:'何を起動時に渡し、どこに結果が届くかを確かめよう。',person:'lira',
+  endingAlt:'作業台でリラと旅人が届いた指示を受け取り、二つの出口へ別々の札を返す。',
+  intro:'工房で新しい道具を使います。作業を始める前に使う数と部屋の設定を伝え、成功した数と、使い方に問題があった知らせを区別してください。道具そのものと、道具を動かす周りの仕組みが、それぞれ何を受け持つか調べましょう。',
+  lesson:'OSがプロセスを起動すると、言語のランタイムが使う記憶、入出力、実行する関数などを準備します。アプリは与えられた引数や環境を使い、結果や診断を別の流れへ返せます。ランタイムは実行中の記憶、呼び出しと例外、処理系によっては回収や実行時の翻訳も扱います。',
+  scenarios:[
+   {...sequence('Cの道具を起動します。プロセスの準備、mainを実行するための準備、実際の処理と終了をどう並べますか？',workshopStartingToolsTrials.order.choices,workshopStartingToolsTrials.order.answer,'OSとローダー、ランタイム、道具自身の順に持ち場を考えます。'),operationTrial:'fpl-workshop-starting-tools-order'},
+   {...scenario('同じ数5を引数で渡し、部屋の設定 quiet を渡す場合と省く場合を比べます。どこから数と設定を受け取りますか？',workshopStartingToolsTrials.input.choices,[workshopStartingToolsTrials.input.answer],'回ごとに渡す数と、起動時に受け継ぐ設定を分けます。'),operationTrial:'fpl-workshop-starting-tools-input'},
+   {...scenario('この道具は0から8の数を受け取ります。9を渡したとき、結果はどの流れに出て、終了値は何になりますか？',workshopStartingToolsTrials.result.choices,[workshopStartingToolsTrials.result.answer],'成功したときの値と、問題を伝える知らせを分けます。'),operationTrial:'fpl-workshop-starting-tools-result'},
+   {...scenario('道具が動く前、動いている間、終わるときに、言語のランタイムはどんな仕事を受け持ちますか？',workshopStartingToolsTrials.services.choices,[workshopStartingToolsTrials.services.answer],'OSから使うしくみと、言語や実装によって変わる働きを分けます。'),operationTrial:'fpl-workshop-starting-tools-services'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

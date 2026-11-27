@@ -1756,3 +1756,5 @@ FPL-Run-Time:学習成果:Non-core:2,workshop-machine-shelves,検証済み,ク�
 FPL-Run-Time:学習成果:Non-core:3,workshop-machine-shelves,検証済み,呼出しの前後で静的・局所・ヒープのデータが作られ、残る期間を比べる。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:2,workshop-named-methods,検証済み,入口が衝突する名前を順に照合し、空での終了や親の表から動作を借りる例を追う。,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:6,workshop-named-methods,検証済み,生成した実物、継承と上書きの探索、メソッドの呼び出し、同じ実物の別名を通じた状態の変化を比較する。,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:10,workshop-starting-tools,検証済み,OS・ローダーとCランタイムの起動、引数・環境・別々の標準ストリーム・終了の受け渡しを追う。,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,実装時の教材照合
+FPL-Run-Time:学習成果:Non-core:7,workshop-starting-tools,検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,実装時の教材照合

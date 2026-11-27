@@ -23,9 +23,10 @@ const groups=[
  {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes','workshop-parser-directions','workshop-parser-plates','workshop-grammar-repair','workshop-broken-scrolls']},
  {id:'programs-as-data',title:'巻物を別の道具に渡す',quests:['workshop-program-tools','workshop-name-boxes','workshop-binding-paths','workshop-shared-lanterns','workshop-stored-steps','workshop-lantern-procedures','workshop-module-boundaries','workshop-passing-lanterns','workshop-lantern-meanings','workshop-attribute-trees','workshop-nullable-lanterns']},
  {id:'machine-workshop',title:'巻物を機械の命令に直す',quests:['workshop-machine-runes','workshop-execution-plans','workshop-cross-targets','workshop-runtime-holders','workshop-compiler-checks','workshop-collection-tradeoffs']},
- {id:'runtime-craft',title:'機械の中の記憶を管理する',quests:['workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods']},
+ {id:'runtime-craft',title:'機械の中の記憶を管理する',quests:['workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods','workshop-starting-tools']},
 ];
 const prerequisites={
+ 'workshop-starting-tools':['workshop-named-methods'],
  'workshop-named-methods':['workshop-machine-shelves'],
  'workshop-machine-shelves':['workshop-call-frames'],
  'workshop-call-frames':['workshop-memory-rooms'],
