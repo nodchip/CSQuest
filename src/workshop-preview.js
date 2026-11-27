@@ -1,3 +1,4 @@
+import {forgeLatencyTrials,orderForgeHierarchy} from './forge-memory-latencies.js';
 import {assembleGardenPanel,drawGardenPanel,gardenDisplayTrials,simulateGardenRedraw} from './garden-display-controls.js';
 import {drawExhibitWeather,exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {drawGrayPair,drawPathLabels,drawVisionRamp,runVisionExhibit,visionTrials} from './garden-vision-access.js';
@@ -5001,6 +5002,14 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'sf-latency-signal':{button:'forge-memory-latencies-trial',label:'信号が進む時間を周期で調べる',success:'距離の影響を二つの時計で確かめられました',run:forgeLatencyTrials.signal.run},
+ 'sf-latency-routes':{button:'forge-memory-latencies-trial',label:'手元と塔の読取りを比べる',success:'伝搬、送出、待ち、読取りを分けられました',run:forgeLatencyTrials.routes.run},
+ 'sf-latency-link':{button:'forge-memory-latencies-trial',label:'送る速さを２倍にする',success:'送出時間の変化と伝搬を区別できました',run:forgeLatencyTrials.link.run},
+ 'sf-latency-hierarchy':{button:'forge-memory-latencies-trial',label:'記録の置き場所の順を確かめる',success:'計算器から長く残る記録までの階層をたどれました',run:orderForgeHierarchy},
+ 'sf-latency-cells':{button:'forge-memory-latencies-trial',label:'棚と倉の費用と時間を調べる',success:'速い棚と大きな主記憶の両方を用意できました',run:forgeLatencyTrials.cells.run},
+ 'sf-latency-locality':{button:'forge-memory-latencies-trial',label:'二つの読み方で棚を使ってみる',success:'まとまりを変えたときのミスと時間を比べられました',run:forgeLatencyTrials.locality.run},
+ 'sf-latency-mean':{button:'forge-memory-latencies-trial',label:'三つの棚の平均を比べる',success:'ミスの割合と確認時間から構成を選べました',run:forgeLatencyTrials.mean.run},
+ 'sf-latency-twolevels':{button:'forge-memory-latencies-trial',label:'２段の棚の平均を求める',success:'各段で掛かる時間とその割合を確かめられました',run:forgeLatencyTrials.twolevels.run},
  'git-display-build':{button:'garden-display-controls-trial',label:'選んだ部品で案内板を作る',success:'灯を動かし、位置を文字でも確かめられる案内板ができました',run:assembleGardenPanel,draw:drawGardenPanel},
  'git-display-update':{button:'garden-display-controls-trial',label:'操作を受け取って絵を描く',success:'前の絵を消して、灯と文字が新しい位置を示しました',run:simulateGardenRedraw},
  'git-display-paint':{button:'garden-display-controls-trial',label:'描く順番を確かめる',success:'小道の上に灯が見える順に描けました',run:gardenDisplayTrials.paint.run},

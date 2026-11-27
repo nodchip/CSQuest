@@ -1080,3 +1080,10 @@ GIT-Fundamentals:学習成果:CS Core:1,garden-exhibit-sources,検証済み,展�
 GIT-Fundamentals:トピック:KA Core:10,garden-display-controls,検証済み,状態を持ち、ボタンで変化させ、Canvas 2D で背景と灯を描き直す。入力や描画の順を変えたときの出力も比べる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
 GIT-Fundamentals:トピック:KA Core:11,garden-display-controls,検証済み,HDMI–VGA の信号変換、USB-C の DisplayPort Alt Mode、画素に必要な容量、EDID と接続経路で共通する表示条件を確かめる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:KA Core:14,garden-display-controls,検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:1a,forge-memory-latencies,検証済み,真空中を３ m 進む時間を計算し、同じ時間が1 GHz・2 GHz の計算器で何周期かを比べる。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:1b,forge-memory-latencies,検証済み,主記憶の読取り、ディスクの機械的な待ち、遠隔の伝搬・送出・塔での処理を区別して比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:CS Core:4,forge-memory-latencies,検証済み,レジスター、L1、L2、主記憶、SSD を並べて使い方を区別し、SRAM・DRAM の配置を費用と待ち時間で選ぶ。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:学習成果:CS Core:1,forge-memory-latencies,検証済み,代替評価。主記憶、ディスク、塔で待つ項目ごとに値を見て、待ち行列や送出速度を変えた経路を選ぶ。実機と自由な説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:学習成果:CS Core:3,forge-memory-latencies,検証済み,代替評価。３構成と２段階のキャッシュで、確認時間と条件付きミス率から平均を選ぶ。自由な計算・説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+SF-Performance:トピック:KA Core:5,forge-memory-latencies,検証済み,確認時間とミス時だけ加わる費用から平均を求め、２段目に進む場合は条件付きミス率で計算する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:1,forge-memory-latencies,検証済み,内側から主記憶までの階層を並べ、４頁のキャッシュで１頁単位と２頁単位、連続読取りと飛ばし読みの命中率と時間を比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合

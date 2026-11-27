@@ -1,3 +1,4 @@
+import {forgeLatencyTrials,hierarchyAnswer,hierarchySteps} from './forge-memory-latencies.js';
 import {gardenDisplayTrials,panelAnswer,panelPieces,updateAnswer,updateSteps} from './garden-display-controls.js';
 import {exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {exhibitAnswer,exhibitCards,visionTrials} from './garden-vision-access.js';
@@ -1053,6 +1054,20 @@ export const newEntrances={
    {...scenario('炉は再起動しました。記録した設定が使えることと、新しい合図が届くことを確かめてから「準備できた」と知らせたいそうです。いつ表示を戻しますか？',checkedRestartCards,[2],'起動、設定の確認、新しい合図の確認は別の出来事です。二つの確認がそろうまで待ちます。'),operationTrial:'os-recover-restart'},
    {...scenario('FreeRTOS の模型です。時刻２に優先度の高い仕事が実行可能になり、１刻で終わります。低い優先度の仕事はまだ終わらず、自分から譲りません。急ぐ仕事を時刻３までに終える設定は？',rtosPreemptCards,[0],'優先度の高い仕事が実行可能になったとき、進行中の仕事から途中で切り替えます。'),operationTrial:'os-recover-rtos'},
    {...scenario('時刻２に届く点検を時刻４までに終える必要があります。処理は１刻で、必要な頁が外れていると取寄せに３刻かかります。低い優先度の仕事は途中で自分から譲りません。頁の準備と切替えをどう組み合わせますか？',recoveryPairCards,[0],'点検をすぐに始めるには、CPU の順番と、頁が手元にあることの両方が必要です。'),operationTrial:'os-recover-pair'},
+  ]},
+ 'forge-memory-latencies':{region:'forge',title:'記録が届くまでの時間を調べる',goal:'手元と遠くの記録を比べ、よく使う記録を速く取り出せるようにする',person:'akari',
+  endingAlt:'鍛冶師のアカリが手元の青い記憶石と砂時計を確かめ、旅人が谷の向こうの塔を眺める',
+  intro:'同じ記録を手元の棚、回る記録装置、谷の先の塔から読んでみよう。どこで時間がかかるか分かれば、手元に用意しておく記録も選びやすいね。工房の道具で一緒に調べてくれない？',
+  lesson:'距離に応じた伝搬、ビットを送り出す時間、待ち行列や読取りを足すと、記録を受け取るまでの時間を見積もれます。近くで繰り返し使う記録をキャッシュに置けば待ち時間を減らせます。平均を求めるには、確認する時間と、記録が見つからないときに追加で掛かる時間を区別します。',
+  scenarios:[
+   {...scenario('信号が真空中の光の速さで３ m を片道進むと仮定します。真空中では約 0.30 m を１ ns で進みます。１ GHz の計算器と２ GHz の計算器では、この移動は何周期分でしょうか？',forgeLatencyTrials.signal.choices,[forgeLatencyTrials.signal.answer],'距離を速さで割ります。１ GHz と２ GHz では、同じ時間に刻む周期の数が違います。'),operationTrial:'sf-latency-signal'},
+   {...scenario('塔までの道は300 km。光の信号は毎秒２億 m 進みます。片道で記録を線に出す時間は0.20 ms、塔で読む時間は0.10 ms。手元のディスクは７ ms です。塔が空いている場合と、順番待ちが４ ms ある場合を比べると？',forgeLatencyTrials.routes.choices,[forgeLatencyTrials.routes.answer],'信号の伝搬と送出は往復の分を足します。塔で読む時間と順番待ちはそれぞれ１回足します。'),operationTrial:'sf-latency-routes'},
+   {...scenario('塔への光の道の長さは変えず、同じ量の記録を送ります。片道で１秒に送れるビット数を２倍にしました。何が変わりますか？',forgeLatencyTrials.link.choices,[forgeLatencyTrials.link.answer],'距離が変わらないとき、先頭の信号が道を進む時間と、同じビット列を線に出す時間を分けます。'),operationTrial:'sf-latency-link'},
+   {...sequence('計算器に近いものから、主記憶の外で長く記録を保つものまで、置き場所を順に並べましょう。',hierarchySteps,hierarchyAnswer,'計算に直接使うものが先です。一次、二次のキャッシュを経て、主記憶より外側に記録装置があります。'),operationTrial:'sf-latency-hierarchy'},
+   {...scenario('手元の棚に４枠、大きな倉に12枠が必要です。手元の棚は１刻以内、合計費用は30までとします。この模型では SRAM は１枠の費用４、読取り１刻。DRAM は費用１、読取り４刻です。どう組み合わせますか？',forgeLatencyTrials.cells.choices,[forgeLatencyTrials.cells.answer],'手元の４枠が１刻で読め、全部で30以内に収まる組合せを選びます。DRAM では値を保つ動作も必要です。'),operationTrial:'sf-latency-cells'},
+   {...scenario('手元の棚に４頁まで置けます。書庫から１頁ずつ運ぶ案と、隣の２頁を組にして運ぶ案があります。頁０・１・２・３を２回読む場合と、頁０・２・４・６を２回読む場合では？',forgeLatencyTrials.locality.choices,[forgeLatencyTrials.locality.answer],'４頁分の棚には、１頁ずつなら４組、２頁ずつなら２組が入ります。運んだ隣の頁を次に使うかを確かめます。'),operationTrial:'sf-latency-locality'},
+   {...scenario('速さの異なる３つの棚から選びます。記録があるか毎回確認し、見つからない場合は、その棚の確認時間に24 ns を追加します。平均で一番短くなる棚は？',forgeLatencyTrials.mean.choices,[forgeLatencyTrials.mean.answer],'確認時間に、ミスの割合を24 ns に掛けた時間を足します。'),operationTrial:'sf-latency-mean'},
+   {...scenario('L1 を１ ns で確認し、20%の要求が L2 へ進みます。L2 の確認は５ ns で、L2 まで来た要求のうち30%だけが主記憶に進み、さらに50 ns が掛かります。１回当たりの平均は？',forgeLatencyTrials.twolevels.choices,[forgeLatencyTrials.twolevels.answer],'L2 以降に掛かる平均を先に求めます。その時間を足すのは、全体の20%です。'),operationTrial:'sf-latency-twolevels'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

@@ -496,3 +496,10 @@ GIT-Fundamentals:outcome:cs-core:1,garden-exhibit-sources,docs/garden-exhibit-so
 GIT-Fundamentals:topic:ka-core:10,garden-display-controls,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,docs/garden-display-controls-audit.md
 GIT-Fundamentals:topic:ka-core:11,garden-display-controls,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,docs/garden-display-controls-audit.md
 GIT-Fundamentals:outcome:ka-core:14,garden-display-controls,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,docs/garden-display-controls-audit.md
+SF-Performance:topic:cs-core:1.a,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+SF-Performance:topic:cs-core:1.b,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+SF-Performance:topic:cs-core:4,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+SF-Performance:outcome:cs-core:1,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+SF-Performance:outcome:cs-core:3,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+SF-Performance:topic:ka-core:5,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+AR-Memory:topic:cs-core:1,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
