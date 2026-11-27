@@ -1,3 +1,4 @@
+import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
@@ -5265,6 +5266,16 @@ export const newEntrances={
    {...scenario("仕事の変化に合わせてどんな機能が役立ちますか？",workshopChangingLanguageNeedsTrials.needs.choices,[workshopChangingLanguageNeedsTrials.needs.answer],"待ち時間、保管方法、共用する機能を比べます。"),operationTrial:"fpl-workshop-changing-language-needs-needs"},
    {...scenario("返事を待つ処理と、別の仕事を進める順を選びます。",workshopChangingLanguageNeedsTrials.waiting.choices,[workshopChangingLanguageNeedsTrials.waiting.answer],"待つ処理だけを中断します。"),operationTrial:"fpl-workshop-changing-language-needs-waiting"},
    {...scenario("台帳、機器、道具の状態、集計にどういう表現を使いますか？",workshopChangingLanguageNeedsTrials.paradigms.choices,[workshopChangingLanguageNeedsTrials.paradigms.answer],"結果、手順、状態、値の変換を分けます。"),operationTrial:"fpl-workshop-changing-language-needs-paradigms"},
+  ]},
+ 'workshop-consistent-defaults':{region:'workshop',title:"操作の組合せと、省略したときの動きを決める",goal:"表示順と記録方法を工房の条件に合わせて選ぼう。",person:'lira',
+  endingAlt:"職人が異なる二つの操作盤の動きを比べる。",
+  intro:"確認と記録、受付順と名前順を選べます。省略時には受付順で確認し、指定したときだけ記録したいそうです。",
+  lesson:"直交性は独立した機能を無理なく組み合わせる性質です。よい既定値は省略した場合も予想しやすく、意図しない変更を防ぎます。設計は共通の条件と同じ例で比べます。",
+  scenarios:[
+   {...scenario("確認と記録、受付順と名前順をどう組み合わせますか？",workshopConsistentDefaultsTrials.orthogonal.choices,[workshopConsistentDefaultsTrials.orthogonal.answer],"一方を選ぶともう一方がどう変わるかを見ます。"),operationTrial:"fpl-workshop-consistent-defaults-orthogonal"},
+   {...scenario("指定がない場合と片方だけの場合、どう動きますか？",workshopConsistentDefaultsTrials.defaultTests.choices,[workshopConsistentDefaultsTrials.defaultTests.answer],"省略したときは元の順で確認する約束です。"),operationTrial:"fpl-workshop-consistent-defaults-defaultTests"},
+   {...scenario("二つの案を比べる条件を選びます。",workshopConsistentDefaultsTrials.evidence.choices,[workshopConsistentDefaultsTrials.evidence.answer],"組合せと、意図しない書換えを比べます。"),operationTrial:"fpl-workshop-consistent-defaults-evidence"},
+   {...scenario("何が分かり、何を別に調べますか？",workshopConsistentDefaultsTrials.evaluation.choices,[workshopConsistentDefaultsTrials.evaluation.answer],"使える組と、使う人や実行時間を分けます。"),operationTrial:"fpl-workshop-consistent-defaults-evaluation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

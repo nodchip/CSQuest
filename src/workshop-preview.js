@@ -1,3 +1,4 @@
+import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
@@ -5172,6 +5173,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-consistent-defaults-orthogonal":{button:'workshop-consistent-defaults-trial',label:"独立した指定を組み合わせる",success:"四つの組を選べました。",run:workshopConsistentDefaultsTrials.orthogonal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-consistent-defaults-defaultTests":{button:'workshop-consistent-defaults-trial',label:"省略した部分の既定値を選ぶ",success:"指定の影響を確かめられました。",run:workshopConsistentDefaultsTrials.defaultTests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-consistent-defaults-evidence":{button:'workshop-consistent-defaults-trial',label:"設計を同じ条件で試す",success:"条件と結果から案を選べました。",run:workshopConsistentDefaultsTrials.evidence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-consistent-defaults-evaluation":{button:'workshop-consistent-defaults-trial',label:"結果と残る調査を選ぶ",success:"確かめた範囲を記録できました。",run:workshopConsistentDefaultsTrials.evaluation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-changing-language-needs-needs":{button:'workshop-changing-language-needs-trial',label:"変わった要求に合う機能を選ぶ",success:"要求と表現を結び付けられました。",run:workshopChangingLanguageNeedsTrials.needs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-changing-language-needs-waiting":{button:'workshop-changing-language-needs-trial',label:"待つ間にできる処理を選ぶ",success:"再開までに進められる仕事が分かりました。",run:workshopChangingLanguageNeedsTrials.waiting.run,draw:drawNoticeLogicTable},
  "fpl-workshop-changing-language-needs-paradigms":{button:'workshop-changing-language-needs-trial',label:"問題に合う考え方を選ぶ",success:"表したいことに合う考え方を選べました。",run:workshopChangingLanguageNeedsTrials.paradigms.run,draw:drawNoticeLogicTable},
