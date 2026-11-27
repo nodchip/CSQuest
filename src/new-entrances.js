@@ -88,6 +88,7 @@ import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
+import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3381,6 +3382,18 @@ export const newEntrances={
    {...scenario('住民がどう選んだかを試しました。掲示二つの結果から、何が分かりますか？',guideAttentionConsentTrials.measure.choices,[guideAttentionConsentTrials.measure.answer],'選んだ人数と、使い方を説明できた人数を分けます。'),operationTrial:'sep-guide-attention-consent-measure'},
    {...scenario('広告に記録を使ってもよいとした人から、後でやめたいと申し出がありました。どう対応しますか？',guideAttentionConsentTrials.withdraw.choices,[guideAttentionConsentTrials.withdraw.answer],'他に申し込んだサービスと、以前に預かった記録を分けます。'),operationTrial:'sep-guide-attention-consent-withdraw'},
    {...scenario('掲示を町で続けて使うなら、どんな点を調べますか？',guideAttentionConsentTrials.review.choices,[guideAttentionConsentTrials.review.answer],'収入とともに、住民が情報を使えるか、自分で選べるかを確かめます。'),operationTrial:'sep-guide-attention-consent-review'},
+  ]},
+ 'guide-identity-registration':{region:'guide',title:'集いで名乗る方法を旅人と見直す',goal:'本人の希望を確かめ、受付に参加できて名札に出す名前を選べるようにしよう。',person:'marta',
+  endingAlt:'花の町の集いで旅人が自分の選んだ名札を見せ、係が受付の記録をしまっている',
+  intro:'花の町の集いでは、受付に使う名前がそのまま名札に出ます。三人の旅人が名前や公開したい範囲について伝えました。マルタと試作品を変え、迎える側の想定がどこで旅人の参加に影響するか確かめましょう。',
+  lesson:'旅人が自分で伝えた名前で受付を済ませ、名札に使う名前も決められるようになりました。集いの係は、入口や掲示が使えるか、届いた意見が決定に含まれるかを続けて調べます。',
+  scenarios:[
+   {...scenario('受付で姓と名の二つと英字を求め、入力した名前を公開します。この設計は何を前提にしていますか？',guideIdentityRegistrationTrials.assumptions.choices,[guideIdentityRegistrationTrials.assumptions.answer],'受付を済ませられるかと、名札に何が出るかを分けます。'),operationTrial:'sep-guide-identity-registration-assumptions'},
+   {...scenario('三人が伝えた条件で受付できるように、変更する札を選んで試しましょう。',guideIdentityRegistrationTrials.setup.choices,guideIdentityRegistrationTrials.setup.answer,'名前の数、文字、公開する名札の三つを見直します。'),operationTrial:'sep-guide-identity-registration-setup'},
+   {...scenario('受付の決まりによって人が名前の伝え方を変えることと、旅人の声を聞いて受付を直すことは、どう関係しますか？',guideIdentityRegistrationTrials.reciprocal.choices,[guideIdentityRegistrationTrials.reciprocal.answer],'技術や周囲の決まりが人に与える影響と、人の希望が技術を変えることを考えます。'),operationTrial:'sep-guide-identity-registration-reciprocal'},
+   {...scenario('集いにいろいろな背景の人が来ます。全員に同じ発言時間を取り、通訳を用意することをどう説明しますか？',guideIdentityRegistrationTrials.principles.choices,[guideIdentityRegistrationTrials.principles.answer],'人の違い、同じ条件を渡すこと、参加を妨げる条件を取り除くことを分けます。'),operationTrial:'sep-guide-identity-registration-principles'},
+   {...scenario('掲示を読み上げで使うことと、会合で出した意見が決定に含まれることは、どう違いますか？',guideIdentityRegistrationTrials.access.choices,[guideIdentityRegistrationTrials.access.answer],'道具や会場を使うことと、活動や決定に参加することを比べます。'),operationTrial:'sep-guide-identity-registration-access'},
+   {...scenario('次の集いでも新しい受付を使います。係は何を試してから広げますか？',guideIdentityRegistrationTrials.release.choices,[guideIdentityRegistrationTrials.release.answer],'旅人の希望と、表示・参加・後から選び直す場合を比べます。'),operationTrial:'sep-guide-identity-registration-release'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

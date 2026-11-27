@@ -88,6 +88,7 @@ import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
+import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5002,6 +5003,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-identity-registration-assumptions':{button:'guide-identity-registration-trial',label:'受付が想定した使い方を調べる',success:'受付の欄や公開の決まりに含まれる前提を見つけました。',run:guideIdentityRegistrationTrials.assumptions.run,draw:drawNoticeLogicTable},
+ 'sep-guide-identity-registration-setup':{button:'guide-identity-registration-trial',label:'三人の希望で受付を試す',success:'三人が希望する表記と公開の範囲で参加できました。',run:guideIdentityRegistrationTrials.setup.run,draw:drawNoticeLogicTable},
+ 'sep-guide-identity-registration-reciprocal':{button:'guide-identity-registration-trial',label:'仕組みと生き方の関係を考える',success:'受付と集いの決まりを、人の参加や希望に合わせて直せると分かりました。',run:guideIdentityRegistrationTrials.reciprocal.run,draw:drawNoticeLogicTable},
+ 'sep-guide-identity-registration-principles':{button:'guide-identity-registration-trial',label:'多様性・平等・公平を見分ける',success:'同じ扱いと、必要な条件を調べて整えることを区別できました。',run:guideIdentityRegistrationTrials.principles.run,draw:drawNoticeLogicTable},
+ 'sep-guide-identity-registration-access':{button:'guide-identity-registration-trial',label:'アクセシビリティと包摂を見分ける',success:'会場や道具を使えるかと、活動の中で意見が届くかを別に確かめられました。',run:guideIdentityRegistrationTrials.access.run,draw:drawNoticeLogicTable},
+ 'sep-guide-identity-registration-release':{button:'guide-identity-registration-trial',label:'次の集いで確かめることを決める',success:'参加する人と、受付で困った時に変えられる手段を確かめることになりました。',run:guideIdentityRegistrationTrials.release.run,draw:drawNoticeLogicTable},
+
  'sep-guide-attention-consent-attention':{button:'guide-attention-consent-trial',label:'掲示と広告の役割を調べる',success:'急ぐ知らせと、広告を分けて並べる理由を確認しました。',run:guideAttentionConsentTrials.attention.run},
  'sep-guide-attention-consent-purpose':{button:'guide-attention-consent-trial',label:'目的ごとに使う記録を確かめる',success:'目的ごとに、どんな記録が要るかを決められました。',run:guideAttentionConsentTrials.purpose.run,draw:drawNoticeLogicTable},
  'sep-guide-attention-consent-terms':{button:'guide-attention-consent-trial',label:'分かりやすい条件を選ぶ',success:'住民が理由を知ってから選べる説明になりました。',run:guideAttentionConsentTrials.terms.run,draw:drawNoticeLogicTable},

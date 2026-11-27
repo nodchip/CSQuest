@@ -3289,7 +3289,7 @@ SEP-Context:学習成果:KA Core:8,SEP,SEP-Context,学習成果,KA Core,8,計算
 SEP-Context:学習成果:KA Core:9,SEP,SEP-Context,学習成果,KA Core,9,状況に応じた計算の影響,ゲーム内の代替評価を検証済み,位置の誤差・古い情報・未共有、目的外の記録、選び直す手段と利便性・安全の影響を、道案内と照明の例で比較する。,coverage-sep-context.md,30,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:10,SEP,SEP-Context,学習成果,KA Core,10,社会ごとのインターネット・計算機へのアクセスの影響,ゲーム内の代替評価を検証済み,接続の異なる町と村、所得区分の推計を比較し、学び、仕事、行政手続、文化の発信と参加に使える条件を選ぶ。,coverage-sep-context.md,31,原典照合結果は監査記録参照
 SEP-Context:学習成果:KA Core:11,SEP,SEP-Context,学習成果,KA Core,11,インターネットへのアクセスを人権として考える理由,ゲーム内の代替評価を検証済み,情報を得る、意見を表明する、学ぶ、社会に参加する機会と接続を関係づけ、具体的な義務は適用される制度に沿って確認する。,coverage-sep-context.md,32,原典照合結果は監査記録参照
-SEP-DEIA:トピック:CS Core:1,SEP,SEP-DEIA,トピック,CS Core,1,アイデンティティと計算技術・環境との相互作用,部分,1199で架空の３人の名前と公開希望に対する入力・表示の影響を比較。実際の個人や社会の幅広い影響は未評価。,coverage-sep-deia.md,9,原典照合結果は監査記録参照
+SEP-DEIA:トピック:CS Core:1,SEP,SEP-DEIA,トピック,CS Core,1,アイデンティティと計算技術・環境との相互作用,検証済み,受付と名札の決まりが参加・自己表現に影響し、本人の希望や慣習によって技術を変えられることを確認,coverage-sep-deia.md,9,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:2,SEP,SEP-DEIA,トピック,CS Core,2,多様な開発チームの利点と不足の影響,部分,1193で３人の経験と参加条件を変え、設計上の気づきの不足を比較。実際のチームの結果や一般化は未評価。,coverage-sep-deia.md,10,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:3,SEP,SEP-DEIA,トピック,CS Core,3,包摂的な言葉と問題のある用語,部分,1017で OSPF の用語更新と、架空入力の互換性を比較。一般の用語・文化や実践は未評価。,coverage-sep-deia.md,11,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:4,SEP,SEP-DEIA,トピック,CS Core,4,包摂的な行動とその意義,部分,依頼359で声を聞き試作品を見直す固定例。実際のチーム行動は未対応,coverage-sep-deia.md,12,原典照合結果は監査記録参照
@@ -3298,12 +3298,12 @@ SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が
 SEP-DEIA:トピック:KA Core:7,SEP,SEP-DEIA,トピック,KA Core,7,多様な専門家と実践,部分,依頼498で３人の業績と資料上の状況を照合。専門家や実践の網羅は未対応,coverage-sep-deia.md,15,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,部分,依頼498で人種分離と同性間の行為を処罰した制度の史料を紹介。制度全体や現在への影響は未対応,coverage-sep-deia.md,16,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,未照合,対応例を要照合。,coverage-sep-deia.md,17,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平等・多様性・包摂・アクセシビリティの定義と区別,部分,依頼366で平等な追加時間と条件を考えた配分を比較。残る概念と一般的な定義の区別は未対応,coverage-sep-deia.md,23,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平等・多様性・包摂・アクセシビリティの定義と区別,ゲーム内の代替評価を検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,coverage-sep-deia.md,23,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:2,SEP,SEP-DEIA,学習成果,CS Core,2,職場・チームの包摂的な言葉や行動を特定,部分,依頼359で架空の声を聞く固定例。職場の実践や用語の分析は未対応,coverage-sep-deia.md,24,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:3,SEP,SEP-DEIA,学習成果,CS Core,3,教室・実習室・Web ページのアクセシビリティ評価,部分,1016で小さな Web 試作品の鍵盤操作・操作名・状態通知を確認し修正。教室や実サイト全体、利用者・支援技術による評価は未実施。,coverage-sep-deia.md,25,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:4,SEP,SEP-DEIA,学習成果,CS Core,4,異なるアイデンティティを持つチーム員への敬意と協働,部分,依頼359は固定された選択。実際の協働は未評価,coverage-sep-deia.md,26,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:5,SEP,SEP-DEIA,学習成果,CS Core,5,所属機関の専攻者の構成と格差の要因を比較,部分,1317で架空の２地域の対象者・申込み・参加を比べ、原因を断定せず追加調査を考える。実際の所属機関の構成・要因分析は未評価。,coverage-sep-deia.md,27,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:CS Core:6,SEP,SEP-DEIA,学習成果,CS Core,6,設計に埋め込まれた開発者の前提と価値,部分,依頼358で単一の申請経路の前提を比較。一般的な分析は未評価,coverage-sep-deia.md,28,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:CS Core:6,SEP,SEP-DEIA,学習成果,CS Core,6,設計に埋め込まれた開発者の前提と価値,ゲーム内の代替評価を検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,coverage-sep-deia.md,28,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:7,SEP,SEP-DEIA,学習成果,CS Core,7,多様なチームの利点と不足のコスト,部分,1193で参加者・参加方法を比較し、固定例の見落としを確かめる。実際の成果や費用の測定、自由な説明は未評価。,coverage-sep-deia.md,29,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:8,SEP,SEP-DEIA,学習成果,KA Core,8,多様な専門家の業績の分析,部分,依頼498で３人の業績を資料と照合。自由な分析や幅広い業績は未対応,coverage-sep-deia.md,30,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:KA Core:9,SEP,SEP-DEIA,学習成果,KA Core,9,計算分野の権力・特権の影響を評価,部分,依頼498で制度が働く場や資格に影響した史料を紹介。一般的な評価は未対応,coverage-sep-deia.md,31,原典照合結果は監査記録参照

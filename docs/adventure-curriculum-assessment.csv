@@ -1497,3 +1497,6 @@ SEP-Economies:学習成果:KA Core:3,guide-workforce-access,検証済み,ITU の
 SEP-Economies:学習成果:KA Core:4,guide-workforce-access,検証済み,ILO の推計が示す範囲を選び、地域の雇用と案内の条件を比べる,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,実装時の教材照合
 SEP-Economies:トピック:KA Core:5,guide-attention-consent,検証済み,公共のお知らせ、広告用データの目的、最小化、理解しやすい約束と拒否・変更手段を比較,docs/guide-attention-consent-audit.md,tests/guide-attention-consent.test.js,実装時の教材照合
 SEP-Economies:学習成果:KA Core:5,guide-attention-consent,検証済み,広告収入との関係と、配信・許可・理解・利用の四指標を区別し、検証の案を選ぶ,docs/guide-attention-consent-audit.md,tests/guide-attention-consent.test.js,実装時の教材照合
+SEP-DEIA:トピック:CS Core:1,guide-identity-registration,検証済み,受付と名札の決まりが参加・自己表現に影響し、本人の希望や慣習によって技術を変えられることを確認,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:1,guide-identity-registration,検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:6,guide-identity-registration,検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合

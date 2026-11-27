@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-identity-registration':['guide-attention-consent'],
  'guide-workforce-access':['guide-message-market'],
  'guide-market-services':['guide-reading-controls'],
  'guide-cross-border-rights':['guide-training-sources'],
