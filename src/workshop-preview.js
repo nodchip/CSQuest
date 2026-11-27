@@ -91,6 +91,7 @@ import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
+import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5148,6 +5149,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-reused-call-frames-compare':{button:'workshop-reused-call-frames-trial',label:'三つの処理で結果と枠を比べる',success:'同じ和を作り、通常の再帰では枠が増えることを確かめられました。',run:workshopReusedCallFramesTrials.compare.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-call-frames-tail':{button:'workshop-reused-call-frames-trial',label:'call と末尾のジャンプを区別する',success:'この翻訳例で、枠を戻して次の処理へ移れました。',run:workshopReusedCallFramesTrials.tail.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'値の渡し方と参照先の変更を確かめる',success:'同じ戻り値でも、元の値に変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-call-frames-call':{button:'workshop-reused-call-frames-trial',label:'引数・戻り先・返す値を対応させる',success:'呼出しと復帰の間で情報がどう伝わるかを確かめられました。',run:workshopReusedCallFramesTrials.call.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-branching-machine-graph':{button:'workshop-branching-machine-trial',label:'選択と反復の矢印をつなぐ',success:'二つの道が合流してから、次の条件へ戻れました。',run:workshopBranchingMachineTrials.graph.run,draw:drawNoticeLogicTable},
  'fpl-workshop-branching-machine-lower':{button:'workshop-branching-machine-trial',label:'低水準の分岐を番地で指定する',success:'図の矢印に、条件と飛び先の番号を割り当てられました。',run:workshopBranchingMachineTrials.lower.run,draw:drawNoticeLogicTable},
  'fpl-workshop-branching-machine-trace':{button:'workshop-branching-machine-trial',label:'分岐を一つずつ実行して値を追う',success:'命令の順と、現在の n・合計の変化を追えました。',run:workshopBranchingMachineTrials.trace.run,draw:drawNoticeLogicTable},

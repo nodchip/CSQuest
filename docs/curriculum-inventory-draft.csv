@@ -1496,8 +1496,8 @@ FPL-Systems:トピック:CS Core:4,FPL,FPL-Systems,トピック,CS Core,4,命令
 FPL-Systems:トピック:CS Core:5,FPL,FPL-Systems,トピック,CS Core,5,活性化記録、静的データ、呼出しスタックとヒープの配置,部分,388で局所とヒープの寿命、560で戻り先、774で捕捉環境、785で命令・大域・枠・ヒープを一体で操作。一般の配置と各ポインタは未評価。,coverage-fpl-systems.md,13,原典照合結果は監査記録参照・親子重複候補
 FPL-Systems:トピック:CS Core:5a,FPL,FPL-Systems,トピック,CS Core,5a,選択・反復から制御フロー図への翻訳,検証済み,ループの条件、偶奇の枝、合流、戻る矢印を同じ手順に対応させる。,coverage-fpl-systems.md,14,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:5b,FPL,FPL-Systems,トピック,CS Core,5b,制御フロー図から低水準コードへの翻訳,検証済み,条件付き分岐と無条件のジャンプを対象の番地に結び、五入力で解釈して結果を比べる。,coverage-fpl-systems.md,15,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:5c,FPL,FPL-Systems,トピック,CS Core,5c,ループ、再帰、末尾呼出しの実装,部分,526・566で再帰と反復、783で分岐と戻り、784で末尾呼出し時の枠積みと再利用を比較。一般の実装は未評価。,coverage-fpl-systems.md,16,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:5d,FPL,FPL-Systems,トピック,CS Core,5d,抽象機械による呼出し、復帰、各種引数渡し,部分,306で値の写し・参照、560で戻り先、774で呼出し枠、790で配置された呼出し先と復帰。一般の引数渡しや一体の機械は未評価。,coverage-fpl-systems.md,17,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:5c,FPL,FPL-Systems,トピック,CS Core,5c,ループ、再帰、末尾呼出しの実装,検証済み,反復・通常の再帰・末尾再帰の結果を比較し、通常の呼出しと musttail のジャンプで枠の扱いを検証する。,coverage-fpl-systems.md,16,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:5d,FPL,FPL-Systems,トピック,CS Core,5d,抽象機械による呼出し、復帰、各種引数渡し,検証済み,値のコピーと間接参照を使う実際の呼出しで、引数・戻り位置・返値・呼出し元への効果を区別する。,coverage-fpl-systems.md,17,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6a,FPL,FPL-Systems,トピック,CS Core,6a,基本値・多次元配列・レコード等の低水準確保とアクセス,検証済み,2バイトの値の二次元配列と整列込みの8バイトの記録を作り、添字と項目内位置で読む。,coverage-fpl-systems.md,18,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6b,FPL,FPL-Systems,トピック,CS Core,6b,復帰時の局所データの自動解放,検証済み,復帰するごとに局所データを持つ枠を外し、別に確保したヒープの領域の寿命と区別する。,coverage-fpl-systems.md,19,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6c,FPL,FPL-Systems,トピック,CS Core,6c,ヒープの手動確保・解放・再利用,部分,388で箱の確保と解放、203で解放後の別名、786で同じ棚の再利用と古いキーを比較。一般のアロケータや実ポインタは未評価。,coverage-fpl-systems.md,20,原典照合結果は監査記録参照

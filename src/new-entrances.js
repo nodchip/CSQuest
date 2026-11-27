@@ -91,6 +91,7 @@ import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
+import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5007,6 +5008,16 @@ export const newEntrances={
    {...scenario('0は反復の条件、1は偶奇の条件です。3で n を減らし、6で返します。条件とジャンプをどの番号に結びますか？',workshopBranchingMachineTrials.lower.choices,[workshopBranchingMachineTrials.lower.answer],'どちらへも行ける条件と、常に決まった先がある命令を分けます。'),operationTrial:'fpl-workshop-branching-machine-lower'},
    {...scenario('入力3のとき、n はどの順で変わり、どの値を合計へ足して返しますか？',workshopBranchingMachineTrials.trace.choices,[workshopBranchingMachineTrials.trace.answer],'一周ごとに変わった n から、改めて偶奇を調べます。'),operationTrial:'fpl-workshop-branching-machine-trace'},
    {...scenario('入力が−1、0、1、3、4のとき、反復の回数と合計はどうなりますか？',workshopBranchingMachineTrials.outputs.choices,[workshopBranchingMachineTrials.outputs.answer],'条件を最初に調べるため、反復を始めない場合もあります。'),operationTrial:'fpl-workshop-branching-machine-outputs'},
+  ]},
+ 'workshop-reused-call-frames':{region:'workshop',title:'前の作業台へ戻らずに、次へ合計を渡す',goal:'反復、再帰、末尾の呼出しで同じ合計を作ろう。',person:'lira',
+  endingAlt:'旅人が合計を一枚の真鍮の台で持ち、リラが前の木の台を片付ける。',
+  intro:'値の合計を出す仕事を、繰り返す方法と小さな仕事を呼び足す方法で作ります。最後の呼出しへ途中の合計を渡す場合に、作業台をいつ片付けられるか確かめてください。値を写す引数と、同じ箱を指す引数も試します。',
+  lesson:'通常の再帰では、内側から戻った後の作業に備えて枠を保ちます。末尾呼出しでは、続く処理の結果をそのまま返すので、処理系が同じ枠を使い直せる場合があります。通常の呼出しでは引数と戻り先を用意し、返る値を受け取ります。渡した値が参照なら、参照先への変更を共有できます。',
+  scenarios:[
+   {...scenario('0から4まで、nから1までの和を求めます。繰返し、戻った後で足す再帰、合計を渡す末尾呼出しで何が共通し何が違いますか？',workshopReusedCallFramesTrials.compare.choices,[workshopReusedCallFramesTrials.compare.answer],'戻った後にも使う値を持つか考えます。'),operationTrial:'fpl-workshop-reused-call-frames-compare'},
+   {...scenario('Clang が普通の再帰と末尾呼出しを翻訳しました。命令と最初の枠の扱いは、どう違いますか？',workshopReusedCallFramesTrials.tail.choices,[workshopReusedCallFramesTrials.tail.answer],'次の結果を使ってから足す場合と、そのまま返す場合を分けます。'),operationTrial:'fpl-workshop-reused-call-frames-tail'},
+   {...scenario('呼んだ側の値は5です。整数を渡して2足す処理と、位置を渡してそこへ2足す処理で、返る値と元の値はどうなりますか？',workshopReusedCallFramesTrials.arguments.choices,[workshopReusedCallFramesTrials.arguments.answer],'整数の写しを変える場合と、同じ場所の記録を変える場合を比べます。'),operationTrial:'fpl-workshop-reused-call-frames-arguments'},
+   {...scenario('呼ぶとき、処理の中、戻るときにはそれぞれ何が必要ですか？',workshopReusedCallFramesTrials.call.choices,[workshopReusedCallFramesTrials.call.answer],'引数、続ける位置、結果をどこで使うかを追います。'),operationTrial:'fpl-workshop-reused-call-frames-call'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1899,3 +1899,5 @@ FPL-Systems:学習成果:CS Core:2,workshop-machine-trays,検証済み,四つの
 FPL-Systems:トピック:CS Core:5a,workshop-branching-machine,検証済み,ループの条件、偶奇の枝、合流、戻る矢印を同じ手順に対応させる。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:5b,workshop-branching-machine,検証済み,条件付き分岐と無条件のジャンプを対象の番地に結び、五入力で解釈して結果を比べる。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合
 FPL-Systems:学習成果:CS Core:1,workshop-branching-machine,検証済み,条件の読取り、二通りの合計更新、反復の n の書換えを命令から追う。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:5c,workshop-reused-call-frames,検証済み,反復・通常の再帰・末尾再帰の結果を比較し、通常の呼出しと musttail のジャンプで枠の扱いを検証する。,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:5d,workshop-reused-call-frames,検証済み,値のコピーと間接参照を使う実際の呼出しで、引数・戻り位置・返値・呼出し元への効果を区別する。,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,実装時の教材照合
