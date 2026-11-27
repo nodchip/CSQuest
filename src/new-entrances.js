@@ -54,6 +54,7 @@ import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
+import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4607,6 +4608,16 @@ export const newEntrances={
    {...scenario('点灯、色、記録を関数で重ねます。記録には最終的な色を残したいです。どの順に処理しますか？',workshopSwappableToolsTrials.order.choices,[workshopSwappableToolsTrials.order.answer],'前の処理が返す灯りを次に渡します。'),operationTrial:'fpl-workshop-swappable-tools-order'},
    {...scenario('青い灯りを一回使った後、赤い色を付けてもう二回使います。油の残りとこれまでの記録を保つにはどうしますか？',workshopSwappableToolsTrials.swap.choices,[workshopSwappableToolsTrials.swap.answer],'取り替える色の処理と、そのままにする状態を分けます。'),operationTrial:'fpl-workshop-swappable-tools-swap'},
    {...scenario('新しく赤色を追加します。この例のクラス案と合成案で、どこに変更が入り、何を決める必要がありますか？',workshopSwappableToolsTrials.tradeoff.choices,[workshopSwappableToolsTrials.tradeoff.answer],'組合せ別のクラスと、部品をつなぐ順番を比較します。'),operationTrial:'fpl-workshop-swappable-tools-tradeoff'},
+  ]},
+ 'workshop-spirits-and-properties':{region:'workshop',title:'精霊を選ぶ問いと性質を選ぶ問いを見分ける',goal:'全員、少なくとも一人、どちらかを使い分け、門で聞く問いを作ろう。',person:'lira',
+  endingAlt:'石門の前でアオとビオがそれぞれの灯りと許可証を見せ、旅人とリラが使える条件を調べる。',
+  intro:'門を守る精霊はアオとビオです。二人の灯りの色や許可証を確認します。精霊を選ぶ問いと、当てはまる性質を選ぶ問いでは何を調べるかも比べましょう。',
+  lesson:'一階述語論理では、固定した性質が当てはまる個体を量化します。性質そのものを量化する問いは高階論理の例です。AND は両方、OR は少なくとも片方、NOT は真偽を反対にします。全称と存在の順を変えると、同じ個体が全てに対応する必要があるかが変わります。',
+  scenarios:[
+   {...scenario('青い灯りを持つのはアオだけです。全員が青いか、青い精霊がいるかをそれぞれ調べます。',workshopSpiritsAndPropertiesTrials.individual.choices,[workshopSpiritsAndPropertiesTrials.individual.answer],'条件を満たす精霊と、満たさない精霊を確かめます。'),operationTrial:'fpl-workshop-spirits-and-properties-individual'},
+   {...scenario('アオには当てはまり、ビオには当てはまらない性質があるか調べます。何を変えて試しますか？',workshopSpiritsAndPropertiesTrials.higher.choices,[workshopSpiritsAndPropertiesTrials.higher.answer],'個体を選ぶ問いと、当てはまる範囲を変える問いを分けます。'),operationTrial:'fpl-workshop-spirits-and-properties-higher'},
+   {...scenario('二人とも許可証を持ち、アオだけに青い灯りがあります。AND、OR、NOT で作った条件に当てはまる精霊を選びます。',workshopSpiritsAndPropertiesTrials.connect.choices,[workshopSpiritsAndPropertiesTrials.connect.answer],'OR は二つの条件を満たす場合も含みます。'),operationTrial:'fpl-workshop-spirits-and-properties-connect'},
+   {...scenario('アオとビオにそれぞれ一人ずつ、別々の案内係がいます。精霊ごとに係を選ぶ問いと、一人の係に絞る問いの結果は同じですか？',workshopSpiritsAndPropertiesTrials.scope.choices,[workshopSpiritsAndPropertiesTrials.scope.answer],'どの段階で係を一人に決めるか確かめます。'),operationTrial:'fpl-workshop-spirits-and-properties-scope'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

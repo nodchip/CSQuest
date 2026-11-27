@@ -1226,3 +1226,6 @@ FPL-OOP:topic:cs-core:7.c,workshop-shared-promises,docs/workshop-shared-promises
 FPL-OOP:topic:cs-core:8,workshop-labeled-lamps,docs/workshop-labeled-lamps-audit.md,tests/workshop-labeled-lamps.test.js,docs/workshop-labeled-lamps-audit.md
 FPL-OOP:topic:cs-core:9,workshop-swappable-tools,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,docs/workshop-swappable-tools-audit.md
 FPL-OOP:outcome:cs-core:7,workshop-swappable-tools,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,docs/workshop-swappable-tools-audit.md
+FPL-Logic:topic:ka-core:1,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
+FPL-Logic:topic:ka-core:2,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
+FPL-Logic:topic:ka-core:3,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md

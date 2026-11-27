@@ -50,7 +50,8 @@ const chains={
   ['machine-workshop'],
   ['runtime-craft'],
   ['functional-machines'],
-  ['object-design']
+  ['object-design'],
+  ['logic-rules']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

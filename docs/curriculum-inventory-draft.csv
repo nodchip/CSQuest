@@ -1302,9 +1302,9 @@ FPL-Functional:学習成果:Non-core:10,FPL,FPL-Functional,学習成果,Non-core
 FPL-Functional:学習成果:Non-core:11,FPL,FPL-Functional,学習成果,Non-core,11,入れ子のラムダ式を抽象機械で実行,ゲーム内の代替評価を検証済み,3を捕捉した関数を返し、4で呼び、SECDの制御と環境から7を得る。,coverage-fpl-functional.md,46,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:12,FPL,FPL-Functional,学習成果,Non-core,12,狭義化・待機・意味的単一化を例示,ゲーム内の代替評価を検証済み,同じ種と灯りの条件を、規則に合わせた探索、値が決まるまで待つ計算、値まで評価してからの一致で比較する。,coverage-fpl-functional.md,47,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:13,FPL,FPL-Functional,学習成果,Non-core,13,並行・逐次のバッファなどを用いた並行構文の例示,ゲーム内の代替評価を検証済み,同じ容量付きバッファに逐次と並行の送受信を行い、満杯と空の待ち、再開、受信順を選ぶ。,coverage-fpl-functional.md,48,原典照合結果は監査記録参照
-FPL-Logic:トピック:KA Core:1,FPL,FPL-Logic,トピック,KA Core,1,全称・存在量化,部分,539で全員と存在の順序、682で全称・存在の固定例。一般の論理は未評価。,coverage-fpl-logic.md,9,原典照合結果は監査記録参照
-FPL-Logic:トピック:KA Core:2,FPL,FPL-Logic,トピック,KA Core,2,一階述語論理と高階論理,部分,1235で２個体と４つの単項性質から個体・性質の量化を比較。一般の高階論理・意味論や自由な証明は未評価。,coverage-fpl-logic.md,10,原典照合結果は監査記録参照
-FPL-Logic:トピック:KA Core:3,FPL,FPL-Logic,トピック,KA Core,3,単純な関係と論理結合子による複合関係,部分,147・149で道の二つの前提を組合せ。一般の論理結合子は未評価。,coverage-fpl-logic.md,11,原典照合結果は監査記録参照
+FPL-Logic:トピック:KA Core:1,FPL,FPL-Logic,トピック,KA Core,1,全称・存在量化,検証済み,固定の青色の条件について全称と存在を比べ、係の例で量化の順も確認する。,coverage-fpl-logic.md,9,原典照合結果は監査記録参照
+FPL-Logic:トピック:KA Core:2,FPL,FPL-Logic,トピック,KA Core,2,一階述語論理と高階論理,検証済み,精霊の個体と、二人への真偽を表す四つの単項述語のどちらを選ぶかを比べる。,coverage-fpl-logic.md,10,原典照合結果は監査記録参照
+FPL-Logic:トピック:KA Core:3,FPL,FPL-Logic,トピック,KA Core,3,単純な関係と論理結合子による複合関係,検証済み,青色・許可証の条件を AND・OR・NOT で組み、二人への真偽を求める。,coverage-fpl-logic.md,11,原典照合結果は監査記録参照
 FPL-Logic:トピック:KA Core:4,FPL,FPL-Logic,トピック,KA Core,4,Horn 節・事実・目標と副目標,部分,147・149で道の事実と規則。節の一般的定義や自由な構築は未評価。,coverage-fpl-logic.md,12,原典照合結果は監査記録参照
 FPL-Logic:トピック:KA Core:5,FPL,FPL-Logic,トピック,KA Core,5,単一化と表明・式評価との違い,部分,146で有限項の単一化、776で規則との単一化と評価。一般の比較は未評価。,coverage-fpl-logic.md,13,原典照合結果は監査記録参照
 FPL-Logic:トピック:KA Core:6,FPL,FPL-Logic,トピック,KA Core,6,関係と関数の混合,部分,776で関数の結果を目標と比較し、未知の入力を規則で探索。一般の統合は未評価。,coverage-fpl-logic.md,14,原典照合結果は監査記録参照

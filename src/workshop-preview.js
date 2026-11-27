@@ -54,6 +54,7 @@ import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
+import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5111,6 +5112,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-spirits-and-properties-individual':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の問いを比べる',success:'全員に当てはまる条件と、一人で確かめられる条件を分けられました。',run:workshopSpiritsAndPropertiesTrials.individual.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-spirits-and-properties-higher':{button:'workshop-spirits-and-properties-trial',label:'個体と性質を量化する問いを比べる',success:'性質自体を選ぶ問いを、四つの範囲から確かめられました。',run:workshopSpiritsAndPropertiesTrials.higher.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-spirits-and-properties-connect':{button:'workshop-spirits-and-properties-trial',label:'論理結合子で作った条件を調べる',success:'同じ性質を組み合わせ、別の条件で使えました。',run:workshopSpiritsAndPropertiesTrials.connect.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-spirits-and-properties-scope':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の順番を入れ替える',success:'量化の順番で、同じ係が必要になるかを見分けられました。',run:workshopSpiritsAndPropertiesTrials.scope.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-swappable-tools-base':{button:'workshop-swappable-tools-trial',label:'継承と合成で同じ機能を実行する',success:'四つの組合せで、どちらの方式も同じ点灯と記録を行えました。',run:workshopSwappableToolsTrials.base.run,draw:drawNoticeLogicTable},
  'fpl-workshop-swappable-tools-order':{button:'workshop-swappable-tools-trial',label:'高階関数を重ねる順番を選ぶ',success:'色の確定後に記録し、油切れは記録しませんでした。',run:workshopSwappableToolsTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-swappable-tools-swap':{button:'workshop-swappable-tools-trial',label:'状態を保って部品を交換する',success:'灯りの油と同じ記録を保ち、次の色だけを変えられました。',run:workshopSwappableToolsTrials.swap.run,draw:drawNoticeLogicTable},

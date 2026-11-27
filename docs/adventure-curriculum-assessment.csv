@@ -1800,3 +1800,6 @@ FPL-OOP:トピック:CS Core:7c,workshop-shared-promises,検証済み,必須メ�
 FPL-OOP:トピック:CS Core:8,workshop-labeled-lamps,検証済み,メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。,docs/workshop-labeled-lamps-audit.md,tests/workshop-labeled-lamps.test.js,実装時の教材照合
 FPL-OOP:トピック:CS Core:9,workshop-swappable-tools,検証済み,組合せ用の子クラスと、別々の高階関数を重ねる方式で同じ制約と結果を確認する。,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:7,workshop-swappable-tools,検証済み,今回の設計で共通の油の規則、独立の色変更、追加するクラス数、処理を接続する順を比較する。,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:1,workshop-spirits-and-properties,検証済み,固定の青色の条件について全称と存在を比べ、係の例で量化の順も確認する。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:2,workshop-spirits-and-properties,検証済み,精霊の個体と、二人への真偽を表す四つの単項述語のどちらを選ぶかを比べる。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:3,workshop-spirits-and-properties,検証済み,青色・許可証の条件を AND・OR・NOT で組み、二人への真偽を求める。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
