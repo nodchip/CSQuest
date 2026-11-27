@@ -75,6 +75,7 @@ import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
+import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5132,6 +5133,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-waiting-results-timing':{button:'workshop-waiting-results-trial',label:'結果を待つ仕事と先にできる仕事を選ぶ',success:'同期の呼出しと、後から結果を受け取る処理を分けられました。',run:workshopWaitingResultsTrials.timing.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-results-await':{button:'workshop-waiting-results-trial',label:'await で止まる部分と再開をたどる',success:'呼んだ側が続き、await の後は値3で再開しました。',run:workshopWaitingResultsTrials.await.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-results-states':{button:'workshop-waiting-results-trial',label:'Promise の三つの状態を調べる',success:'待つ、値で続ける、例外を受け取る場合を分けられました。',run:workshopWaitingResultsTrials.states.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-waiting-results-futures':{button:'workshop-waiting-results-trial',label:'Python の Future の値と失敗を取り出す',success:'完了前、成功した完了、失敗した完了の違いを確かめられました。',run:workshopWaitingResultsTrials.futures.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-two-tower-accord-votes':{button:'workshop-two-tower-accord-trial',label:'過半数で値を確定する',success:'二つの塔で一つの値を確定できました。',run:workshopTwoTowerAccordTrials.votes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-tower-accord-promote':{button:'workshop-two-tower-accord-trial',label:'返事から前に受理した値を採用する',success:'過半数が重なるBから、前の値を引き継げました。',run:workshopTwoTowerAccordTrials.promote.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-tower-accord-retries':{button:'workshop-two-tower-accord-trial',label:'古い提案と少数の返事を検査する',success:'古い提案を拒否し、十分な返事がある場合だけ先へ進めました。',run:workshopTwoTowerAccordTrials.retries.run,draw:drawNoticeLogicTable},

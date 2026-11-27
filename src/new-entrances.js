@@ -75,6 +75,7 @@ import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
+import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4832,6 +4833,16 @@ export const newEntrances={
    {...scenario('番号1でAとBが琥珀を受理しました。番号2ではBとCから返事が来て、Bが琥珀を受理済みです。番号2では何を出しますか？',workshopTwoTowerAccordTrials.promote.choices,[workshopTwoTowerAccordTrials.promote.answer],'大きい番号を使う前に、返事にある以前の受理を見ます。'),operationTrial:'fpl-workshop-two-tower-accord-promote'},
    {...scenario('番号2を約束したBとCに、古い番号1が再び届きます。番号2で返事が一つしかない場合も考えましょう。',workshopTwoTowerAccordTrials.retries.choices,[workshopTwoTowerAccordTrials.retries.answer],'古い番号へ戻らない規則と、進めるための返事の数を分けます。'),operationTrial:'fpl-workshop-two-tower-accord-retries'},
    {...scenario('まとめた返事に、番号1の琥珀と番号3の赤がありました。新しい青を出したいときも含め、どう値を選びますか？',workshopTwoTowerAccordTrials.highest.choices,[workshopTwoTowerAccordTrials.highest.answer],'受理した番号と、受理がない場合を区別します。'),operationTrial:'fpl-workshop-two-tower-accord-highest'},
+  ]},
+ 'workshop-waiting-results':{region:'workshop',title:'届け物を待つ間に、別の仕事を進める',goal:'結果を待つ部分だけを止め、届いた値や失敗を受け取ろう。',person:'lira',
+  endingAlt:'旅人が巻物が着くのを待つ間、リラは独立した荷物の整理を続ける。',
+  intro:'別の係に修理を頼みます。修理の結果を使う仕事と、先にできる仕事を分けてください。JavaScript と Python で、結果がまだ届かない場合、成功する場合、失敗する場合も試しましょう。',
+  lesson:'JavaScript の Promise は将来の結果を表します。await すると非同期関数の続きが待ち、値が決まればその値を使い、拒否なら例外を扱います。Python の concurrent.futures.Future も作業の結果を表しますが、result() は未完了なら呼んだスレッドを待たせます。どこで待つかを使う機能ごとに確かめます。',
+  scenarios:[
+   {...scenario('作業を呼んだら終わるまで待つ手順と、まだ結果が決まっていないものを受け取る手順を比べます。別の仕事はいつ進められますか？',workshopWaitingResultsTrials.timing.choices,[workshopWaitingResultsTrials.timing.answer],'何を受け取った時点で、次の指示を出せるか考えます。'),operationTrial:'fpl-workshop-waiting-results-timing'},
+   {...scenario('JavaScript で await に到着し、別の仕事のあとで resolve(3) を呼びます。どこで続きが実行されますか？',workshopWaitingResultsTrials.await.choices,[workshopWaitingResultsTrials.await.answer],'resolve を呼ぶ処理と、再開する処理の順番を追います。'),operationTrial:'fpl-workshop-waiting-results-await'},
+   {...scenario('まだ何も決まっていない場合、3が届いた場合、エラーが届いた場合は、待っている処理に何が伝わりますか？',workshopWaitingResultsTrials.states.choices,[workshopWaitingResultsTrials.states.answer],'結果の値、理由、未確定を区別します。'),operationTrial:'fpl-workshop-waiting-results-states'},
+   {...scenario('Python で別のスレッドに仕事を頼み、Future の result() を使います。仕事が終わる前と後の動作を比べます。',workshopWaitingResultsTrials.futures.choices,[workshopWaitingResultsTrials.futures.answer],'結果を求める関数が、呼んだ側のスレッドを待たせるかに注意します。'),operationTrial:'fpl-workshop-waiting-results-futures'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

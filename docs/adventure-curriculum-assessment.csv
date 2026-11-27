@@ -1854,3 +1854,7 @@ FPL-Parallel:学習成果:CS Core:6,workshop-ordered-crafts,検証済み,検査�
 FPL-Parallel:トピック:CS Core:1c,workshop-quiet-relays,検証済み,停止、返事の損失、通信の遅延で、時刻2までの観察が一致する場合を比較する。,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:1d,workshop-quiet-relays,検証済み,分散作業で手元と転送中の仕事がなくなる終点を選び、循環待ちや協調中止後の片付けと区別する。,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:3bii,workshop-two-tower-accord,検証済み,三つの受理者の多数派で一つの値を確定し、後の提案は重なりで得た最大の受理番号の値を引き継ぐ。,docs/workshop-two-tower-accord-audit.md,tests/workshop-two-tower-accord.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core・例:2c,workshop-waiting-results,検証済み,同期の結果待ちと非同期の独立作業、結果依存の再開を比較する。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:4a,workshop-waiting-results,検証済み,await の段階で非同期関数の続きが止まり、現在の処理後に再開する順を実行して確かめる。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:4b,workshop-waiting-results,検証済み,JavaScript の未確定・成功・失敗と、値・例外を扱う再開を区別する。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
+FPL-Parallel:トピック:KA Core:6,workshop-waiting-results,検証済み,Python の Future の実行中、result() の待ち、正常値または例外の取得を比べる。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合

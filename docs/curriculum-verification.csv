@@ -1280,3 +1280,7 @@ FPL-Parallel:outcome:cs-core:6,workshop-ordered-crafts,docs/workshop-ordered-cra
 FPL-Parallel:topic:cs-core:1.c,workshop-quiet-relays,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,docs/workshop-quiet-relays-audit.md
 FPL-Parallel:topic:cs-core:1.d,workshop-quiet-relays,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,docs/workshop-quiet-relays-audit.md
 FPL-Parallel:topic:cs-core:3.b.ii,workshop-two-tower-accord,docs/workshop-two-tower-accord-audit.md,tests/workshop-two-tower-accord.test.js,docs/workshop-two-tower-accord-audit.md
+FPL-Parallel:topic:cs-core:2.c,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
+FPL-Parallel:topic:cs-core:4.a,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
+FPL-Parallel:topic:cs-core:4.b,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
+FPL-Parallel:topic:ka-core:6,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
