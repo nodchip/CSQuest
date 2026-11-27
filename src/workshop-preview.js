@@ -1,3 +1,4 @@
+import {runForgeContextRestore,runForgeProtectedPages,runForgeSchedulerRoles,runForgeTaskQueue,runForgeThreadPurpose} from './forge-task-contexts.js';
 import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwnerRead,runStealWork} from './forge-smp-scheduling.js';
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
@@ -4886,6 +4887,14 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-task-wait':{button:'forge-task-contexts-trial',label:'材料待ちと実行待ちを分ける',success:'材料を待つ間に別の仕事を進められました',run:choice=>runForgeTaskQueue(choice,'blocked')},
+ 'os-task-slice':{button:'forge-task-contexts-trial',label:'時間切れのあとで並べ直す',success:'終わっていない仕事を待ち列に戻せました',run:choice=>runForgeTaskQueue(choice,'sliced')},
+ 'os-task-wake':{button:'forge-task-contexts-trial',label:'通知を受けて札を移す',success:'材料の届いた仕事が実行待ちに戻りました',run:choice=>runForgeTaskQueue(choice,'signaled')},
+ 'os-task-context':{button:'forge-task-contexts-trial',label:'控えから作業を再開する',success:'止めた仕事の続きから動かせました',run:runForgeContextRestore},
+ 'os-task-memory':{button:'forge-task-contexts-trial',label:'頁が参照する枠を確かめる',success:'番地が同じでも別の枠を読めました',run:runForgeProtectedPages},
+ 'os-task-threads':{button:'forge-task-contexts-trial',label:'二つの作業で値を共有する',success:'二つの作業が一つの記録を使えました',run:choice=>runForgeThreadPurpose(choice,0)},
+ 'os-task-processes':{button:'forge-task-contexts-trial',label:'結果を渡して終了後を確かめる',success:'検査が終わっても窓口は値を使えました',run:choice=>runForgeThreadPurpose(choice,2)},
+ 'os-task-roles':{button:'forge-task-contexts-trial',label:'四つの担当に分ける',success:'受付から装置まで判断を分けられました',run:runForgeSchedulerRoles},
  'os-smp-affinity':{button:'forge-smp-scheduling-trial',label:'控えを持つ炉と空いた炉を比べる',success:'控えの取り直しを含めて早く終えられました',run:runForgeAffinity},
  'os-smp-balance':{button:'forge-smp-scheduling-trial',label:'待つ仕事を分ける',success:'空いた炉にも待っていた仕事を回せました',run:runStealWork},
  'os-smp-small':{button:'forge-smp-scheduling-trial',label:'１件の仕事の準備を比べる',success:'１件の仕事を早く始められました',run:choice=>runDispatchRoles(choice,'small')},

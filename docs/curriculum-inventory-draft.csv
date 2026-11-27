@@ -2513,14 +2513,14 @@ OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS 
 OS-Principles:学習成果:CS Core:6,OS,OS-Principles,学習成果,CS Core,6,モード分離が安全性・性能に与える影響,部分,54 の直接操作の制限、381 の故障影響と切替え回数。実性能は未評価。,coverage-os-principles.md,32,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:7,OS,OS-Principles,学習成果,CS Core,7,多重プログラミングでの割込みの利点と欠点,部分,105 の装置待ち、672 の別作業への移行。実費用と欠点の定量評価は未評価。,coverage-os-principles.md,33,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,部分,671 の受付権限・照合。一般の攻撃分析と実 OS は未評価。,coverage-os-principles.md,34,原典照合結果は監査記録参照
-OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,部分,依頼53で状態、179・627で共有と分離、385で仮想頁と共有、386で親子を操作。一般の実装やすべての保護境界は未評価。,coverage-os-process.md,9,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,検証済み,`forge-task-contexts` で実行位置を分けるスレッドとプロセス、記録の共有、番地の保護と状態を、３件の交代と頁の対応で確かめる。,coverage-os-process.md,9,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,部分,依頼388で呼出しの局所領域と明示的に確保する領域の寿命を比較。コード・静的領域など全構成や言語別の実配置は未評価。,coverage-os-process.md,10,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:3,OS,OS-Process,トピック,KA Core,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,部分,依頼386で子の実行内容の置換え、392で共有部品とシンボル解決を操作。実ファイル、検索順や遅延結合は未評価。,coverage-os-process.md,11,原典照合結果は監査記録参照
-OS-Process:トピック:KA Core:4,OS,OS-Process,トピック,KA Core,4,ディスパッチとコンテキスト切替え,部分,依頼390で割込み後の保存・選択・復元を操作。実 CPU・OS の全状態と実際の処理費用は未評価。,coverage-os-process.md,12,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:4,OS,OS-Process,トピック,KA Core,4,ディスパッチとコンテキスト切替え,検証済み,`forge-task-contexts` で割込み後に命令位置とレジスタを保存し、別の仕事を選んで、以前の位置から処理を再開する。,coverage-os-process.md,12,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:5,OS,OS-Process,トピック,KA Core,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,部分,依頼385で共有枠、389でパイプ、386で終了通知、153で子の起動時に渡す環境情報を比較。一般の IPC・実 API は未評価。,coverage-os-process.md,13,原典照合結果は監査記録参照
-OS-Process:学習成果:KA Core:1,OS,OS-Process,学習成果,KA Core,1,並行性を用いるプロセス・スレッドと制御の仮想化,部分,依頼53・390・627で仕事の交代とスレッド・プロセスの固定例。一般の仮想化機構は未評価。,coverage-os-process.md,19,原典照合結果は監査記録参照
-OS-Process:学習成果:KA Core:2,OS,OS-Process,学習成果,KA Core,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,部分,依頼390でタイマー後の保存と復元、623で鐘による制御の回復を比較。一般の割込みや実装は未評価。,coverage-os-process.md,20,原典照合結果は監査記録参照
-OS-Process:学習成果:KA Core:3,OS,OS-Process,学習成果,KA Core,3,タスクの状態と多数のタスクを管理するデータ構造,部分,依頼391で３仕事の実行待ち列と入出力待ちを操作。一般の状態遷移や管理構造の実装は未評価。,coverage-os-process.md,21,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:1,OS,OS-Process,学習成果,KA Core,1,並行性を用いるプロセス・スレッドと制御の仮想化,ゲーム内の代替評価を検証済み,`forge-task-contexts` で一つの炉を交代で使い、作業が各自の命令位置から進む様子とスレッドの共有を確かめる。自由な説明は評価外。,coverage-os-process.md,19,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:2,OS,OS-Process,学習成果,KA Core,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,ゲーム内の代替評価を検証済み,`forge-task-contexts` でタイマーと装置の通知を受けて待ち列を変え、選んだ仕事の状態を保存・復元する。任意の処理機構の設計は評価外。,coverage-os-process.md,20,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:3,OS,OS-Process,学習成果,KA Core,3,タスクの状態と多数のタスクを管理するデータ構造,ゲーム内の代替評価を検証済み,`forge-task-contexts` で実行可能、実行中、装置待ち、完了を区別し、実行待ちの列と装置待ちの列を使う。任意のデータ構造の設計は評価外。,coverage-os-process.md,21,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:4,OS,OS-Process,学習成果,KA Core,4,タスクのメモリ割当てと長所・短所,部分,依頼387で先頭適合・最小適合と外部断片化を比較。仮想メモリを含む方式全般と実測は未評価。,coverage-os-process.md,22,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:5,OS,OS-Process,学習成果,KA Core,5,目的に応じた IPC を選びプログラムに適用,部分,依頼389でパイプの操作と３用途の手段・注意点を選択。実プログラムや一般の設計・API は対象外。,coverage-os-process.md,23,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:1,OS,OS-Protection,トピック,CS Core,1,OS セキュリティ機構の概要,部分,54で保護された装置、180で媒体・起動・受付を比較。機構全体は未評価。,coverage-os-protection.md,9,原典照合結果は監査記録参照
@@ -2572,9 +2572,9 @@ OS-Scheduling:トピック:Non-core:6,OS,OS-Scheduling,トピック,Non-core,6,�
 OS-Scheduling:トピック:Non-core:7,OS,OS-Scheduling,トピック,Non-core,7,協調的スケジューリング,部分,依頼623で自発的な譲渡を比較。futex やユーザー空間スケジューラの具体的な仕組みは未評価。,coverage-os-scheduling.md,15,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:1,OS,OS-Scheduling,学習成果,KA Core,1,一般的な方式の優先度・性能・公平性を比較,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で優先度・初回待ち・完了までの時間・比例配分を比べて方式を選ぶ。自由な説明は評価外。,coverage-os-scheduling.md,21,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:2,OS,OS-Scheduling,学習成果,KA Core,2,方式とアプリケーション分野の関係,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で応答が重要な対話処理と期限を守る処理で異なる方式を選ぶ。任意の用途の説明は評価外。,coverage-os-scheduling.md,22,原典照合結果は監査記録参照
-OS-Scheduling:学習成果:KA Core:3,OS,OS-Scheduling,学習成果,KA Core,3,短期・中期・長期・I/O スケジューラの違い,部分,依頼625で受付、CPU、退避・復帰、ディスク要求の選択を操作。一般の実装と自由な説明は未評価。,coverage-os-scheduling.md,23,原典照合結果は監査記録参照
+OS-Scheduling:学習成果:KA Core:3,OS,OS-Scheduling,学習成果,KA Core,3,短期・中期・長期・I/O スケジューラの違い,ゲーム内の代替評価を検証済み,`forge-task-contexts` で新しい仕事の受付、次の CPU の仕事、退避と復帰、装置要求を４種の判断に割り当てる。自由な説明は評価外。,coverage-os-scheduling.md,23,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:4,OS,OS-Scheduling,学習成果,KA Core,4,非対称・対称マルチプロセッシングの適否を評価,ゲーム内の代替評価を検証済み,`forge-smp-scheduling` で準備済みの単一の仕事と受付担当の故障という二場面で、対称・非対称の構成を選ぶ。任意の機器・要件の設計は評価外。,coverage-os-scheduling.md,24,原典照合結果は監査記録参照
-OS-Scheduling:学習成果:KA Core:5,OS,OS-Scheduling,学習成果,KA Core,5,プロセスとスレッドの適否を評価,部分,依頼627で共有・通信・終了後の固定例を比較。一般の選択や障害は未評価。,coverage-os-scheduling.md,25,原典照合結果は監査記録参照
+OS-Scheduling:学習成果:KA Core:5,OS,OS-Scheduling,学習成果,KA Core,5,プロセスとスレッドの適否を評価,ゲーム内の代替評価を検証済み,`forge-task-contexts` で記録の即時共有にはスレッド、終了の影響を分けて記録を渡すにはプロセスとメッセージを選ぶ。任意の用途での設計は評価外。,coverage-os-scheduling.md,25,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:KA Core:6,OS,OS-Scheduling,学習成果,KA Core,6,プリエンプション・期限付き方式が有益な状況,ゲーム内の代替評価を検証済み,`forge-scheduler-policies` で初回応答を早める交代と、途中で届いた仕事の期限を守る交代を選ぶ。自由な列挙は評価外。,coverage-os-scheduling.md,26,原典照合結果は監査記録参照
 OS-Scheduling:学習成果:Non-core:7,OS,OS-Scheduling,学習成果,Non-core,7,他の OS 機構や計算機以外への順序付けの応用,部分,依頼625でディスク要求の先着順と距離優先を比較。ネットワーク、計画、計算機外への一般化は未評価。,coverage-os-scheduling.md,27,原典照合結果は監査記録参照
 OS-SEP:トピック:KA Core:1,OS,OS-SEP,トピック,KA Core,1,OS におけるオープンソース,部分,846で公開された修正の調査・適用とその限界を扱う架空例。実際の開発や修正は未評価。,coverage-os-sep.md,9,原典照合結果は監査記録参照

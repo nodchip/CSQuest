@@ -985,3 +985,10 @@ OS-Scheduling:学習成果:KA Core:6,forge-scheduler-policies,検証済み,代�
 OS-Scheduling:トピック:KA Core:3,forge-smp-scheduling,検証済み,負荷分散とキャッシュ親和性を比較し、写しの無効化と更新値の引渡しを操作する。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合
 OS-Scheduling:学習成果:KA Core:4,forge-smp-scheduling,検証済み,代替評価。準備済みの単一の仕事と受付担当の故障という二場面で、対称・非対称の構成を選ぶ。任意の機器・要件の設計は評価外。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:6,forge-smp-scheduling,検証済み,MSI の模型で更新後の持ち主からの読取り、他方の写しの無効化、更新データの書き戻しを行う。,docs/forge-smp-scheduling-audit.md,tests/forge-smp-scheduling.test.js,実装時の教材照合
+OS-Process:トピック:KA Core:1,forge-task-contexts,検証済み,実行位置を分けるスレッドとプロセス、記録の共有、番地の保護と状態を、３件の交代と頁の対応で確かめる。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Process:トピック:KA Core:4,forge-task-contexts,検証済み,割込み後に命令位置とレジスタを保存し、別の仕事を選んで、以前の位置から処理を再開する。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:1,forge-task-contexts,検証済み,代替評価。一つの炉を交代で使い、作業が各自の命令位置から進む様子とスレッドの共有を確かめる。自由な説明は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:2,forge-task-contexts,検証済み,代替評価。タイマーと装置の通知を受けて待ち列を変え、選んだ仕事の状態を保存・復元する。任意の処理機構の設計は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:3,forge-task-contexts,検証済み,代替評価。実行可能、実行中、装置待ち、完了を区別し、実行待ちの列と装置待ちの列を使う。任意のデータ構造の設計は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Scheduling:学習成果:KA Core:3,forge-task-contexts,検証済み,代替評価。新しい仕事の受付、次の CPU の仕事、退避と復帰、装置要求を４種の判断に割り当てる。自由な説明は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合
+OS-Scheduling:学習成果:KA Core:5,forge-task-contexts,検証済み,代替評価。記録の即時共有にはスレッド、終了の影響を分けて記録を渡すにはプロセスとメッセージを選ぶ。任意の用途での設計は評価外。,docs/forge-task-contexts-audit.md,tests/forge-task-contexts.test.js,実装時の教材照合

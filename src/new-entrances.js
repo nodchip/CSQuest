@@ -1,3 +1,4 @@
+import {contextRestoreCards,protectedPageCards,schedulerRoleCards,sliceTaskCards,threadPurposeCards,waitingTaskCards,wakeTaskCards} from './forge-task-contexts.js';
 import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,ownerReadCards,stealWorkCards} from './forge-smp-scheduling.js';
 import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
@@ -948,6 +949,20 @@ export const newEntrances={
    {...scenario('同じ番地を二つの炉で使います。炉１が０を６に変え、更新した写しを持つ状態 M です。主記憶にはまだ０があります。写しを持たない炉２が今読むとき、どうしますか？',ownerReadCards,[1],'主記憶には古い値があります。更新した写しを持つ炉１から、最新の６を受け取ります。'),operationTrial:'os-smp-read'},
    {...scenario('両炉が６の写しを共有しています。炉２が７に変えます。そのあと炉１が古い値を使わないようにするには？',invalidateWriteCards,[1],'共有していた炉１の写しを無効にし、炉２が更新した７を持ちます。'),operationTrial:'os-smp-write'},
    {...scenario('炉２だけが更新した７の写しを持ち、主記憶は６です。炉２の手元がいっぱいになり、その写しを外すことになりました。次にどちらの炉が読んでも７が返るようにするには？',evictionCards,[0],'更新した値は、その写しにしかありません。外す前に主記憶へ書き戻します。'),operationTrial:'os-smp-evict'},
+  ]},
+ 'forge-task-contexts':{region:'forge',title:'中断した仕事を続きから動かす',goal:'待ち列と仕事ごとの記録を使い、炉を交代して作業を続ける',person:'akari',
+  endingAlt:'旅人が作業札を別々の箱に置き、アカリが仕事の控えを渡す',
+  intro:'材料が届くまで続けられない仕事があるの。その間もほかの人が炉を使えるよう、どの仕事を止めたか、どこから再開するかを控えておこう。',
+  lesson:'OS は実行できる仕事と装置を待つ仕事を分けて管理します。割込みで制御を取り戻し、命令の位置やレジスタを保存して次の仕事に交代します。スレッドは同じプロセスのデータを共有し、実行位置はそれぞれが持ちます。',
+  scenarios:[
+   {...scenario('A が炉を使い、B と C は実行待ちです。途中で A は、次の作業に必要な材料を取り寄せることになりました。材料の到着までに炉を使い続ける必要はありません。３件をどう扱いますか？',waitingTaskCards,[0],'A は次の作業に必要なものを待っています。炉を空ければ、準備できている B や C を選べます。'),operationTrial:'os-task-wait'},
+   {...scenario('A が材料を待つ間、B が炉を使いました。B の作業は残っていますが、１刻の持ち時間が過ぎ、C が先に実行待ちに並んでいます。時計の割込みのあと、どの仕事を選びますか？',sliceTaskCards,[1],'時間切れでも B は完了していません。B は待ち列の後ろに戻り、先に並んでいた C が次です。'),operationTrial:'os-task-slice'},
+   {...scenario('C と B の順に実行待ちに並んでいます。C に交代する直前に、A の材料が届いたと通知がありました。A の残りの作業はまだ終わっていません。どこに札を置きますか？',wakeTaskCards,[1],'材料が届くと A は作業を再開できます。先に並んでいる C や B の後ろに置きます。'),operationTrial:'os-task-wake'},
+   {...scenario('A の作業中に時計が割り込み、いったん B へ交代しました。続きの命令と途中の値は A の控えにあります。A の番が戻ったとき、どの控えを使いますか？',contextRestoreCards,[1],'実行の途中だった A の命令位置とレジスタを復元すれば、止めた先から続けられます。'),operationTrial:'os-task-context'},
+   {...scenario('A と B は別々のプロセスで、共有頁はありません。A が自分の頁０に７を書きます。B の頁０は初めは０です。B が自分の頁０を読むと、何が返りますか？',protectedPageCards,[1],'同じ仮想頁の番号でも、別のプロセスは別の物理枠に対応づけられます。'),operationTrial:'os-task-memory'},
+   {...scenario('同じ仕事の二つの担当が、番地表を分けずに一つの記録をその場で更新したいそうです。仕事には命令の位置を別々に持たせます。どの構成にしますか？',threadPurposeCards,[0],'同じプロセスのスレッドはデータを共有しながら、それぞれの実行位置を持てます。'),operationTrial:'os-task-threads'},
+   {...scenario('今度は窓口 B を、検査の担当 A が終了したあとも残したいそうです。A は終了する前に、検査結果１を B に届けます。結果を受け取れて、B の実行も続く構成は？',threadPurposeCards,[2],'別のプロセスなら A の終了後も B を動かせます。値はあらかじめメッセージで渡しておきます。'),operationTrial:'os-task-processes'},
+   {...scenario('炉の受付、次に炉を使う仕事の選択、場所が足りないときの退避と復帰、装置への要求の選択があります。長期・短期・中期・入出力の担当にどう割り振りますか？',schedulerRoleCards,[0],'新しい仕事を受け付ける担当と、実行待ちから次の仕事を選ぶ担当を分けて考えます。退避と装置の順番も別の判断です。'),operationTrial:'os-task-roles'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
