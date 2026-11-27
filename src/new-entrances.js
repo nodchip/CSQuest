@@ -33,6 +33,7 @@ import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
+import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4380,6 +4381,15 @@ export const newEntrances={
    {...scenario('10を覚える計算の巻物AとBを別々に作り、両方を外へ渡します。それぞれ何を覚え、どの手順を使っていますか？',workshopRuntimeHoldersTrials.closures.choices,[workshopRuntimeHoldersTrials.closures.answer],'使う処理が同じでも、作ったときの値の置き場はどうなるか考えます。'),operationTrial:'fpl-workshop-runtime-holders-closures'},
    {...scenario('Aが13を覚えた時点で、Aの環境を共有する読み取りと、数を写した巻物を作ります。Aを14にしたあと、どの値が見えますか？',workshopRuntimeHoldersTrials.capture.choices,[workshopRuntimeHoldersTrials.capture.answer],'同じ箱を使う場合と、前の値を別の箱へ写した場合を分けます。'),operationTrial:'fpl-workshop-runtime-holders-capture'},
    {...scenario('メソッド表を使う方法と、クロージャを使う方法を比べます。呼び出すには何を取り出しますか？',workshopRuntimeHoldersTrials.compare.choices,[workshopRuntimeHoldersTrials.compare.answer],'方法ごとに、選ぶ処理と渡す状態を確かめます。'),operationTrial:'fpl-workshop-runtime-holders-compare'},
+  ]},
+ 'workshop-compiler-checks':{region:'workshop',title:'灯りを翻訳する道具の約束を守る',goal:'受け取れない指示の結果と、翻訳の道具を用意する手順を確かめよう。',person:'lira',
+  endingAlt:'リラと旅人が、作った命令板を元の図面と照合し、欠けた板を分けて置く。',
+  intro:'灯りの数は0から8までにすると約束しました。巻物を翻訳する道具を新しくしたので、読めない指示や範囲を越える指示で、ふだんの数が書き換わらないか確かめてください。隣から借りた道具の出どころと、出来上がりも確認します。',
+  lesson:'コンパイラを安全に開発するために、指示の形と範囲を確かめ、翻訳したあとも拒否すべき場合の動きを保ちます。仕様の結果と照合するテストに加え、対応を証明する方法もあります。使う道具の出どころと権限、同じ設定で同じ結果を作れるかは、それぞれ確かめます。',
+  scenarios:[
+   {...scenario('lamp 4、lamp 9、lamp ?、lamp 4 5 が届きます。灯りを0から8に保ち、わからない指示を受け付けない条件を選びましょう。',workshopCompilerChecksTrials.validate.choices,[workshopCompilerChecksTrials.validate.answer],'数が一つ、指示を最後まで読み、書き込む前に範囲を確かめます。'),operationTrial:'fpl-workshop-compiler-checks-validate'},
+   {...scenario('翻訳機を置き換えました。元の約束と同じことをするか、どの入力と状態で確かめますか？',workshopCompilerChecksTrials.preserve.choices,[workshopCompilerChecksTrials.preserve.answer],'普段の入力、許す範囲の端、拒否するときの状態を比べます。'),operationTrial:'fpl-workshop-compiler-checks-preserve'},
+   {...scenario('借りた翻訳の道具を使い、別の部屋でも同じ仕事を作ります。出どころ、作る権限、同じ結果に対して、何を確かめますか？',workshopCompilerChecksTrials.build.choices,[workshopCompilerChecksTrials.build.answer],'同じ結果が出たことだけから、誰がどの道具を届けたかは分かりません。'),operationTrial:'fpl-workshop-compiler-checks-build'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

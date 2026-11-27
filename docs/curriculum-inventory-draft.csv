@@ -1515,7 +1515,7 @@ FPL-Translation:トピック:CS Core:6,FPL,FPL-Translation,トピック,CS Core,
 FPL-Translation:トピック:CS Core:7,FPL,FPL-Translation,トピック,CS Core,7,ネイティブコード・仮想機械上の実行,検証済み,同じCの関数をWindowsのCPU命令とWebAssemblyに翻訳し、異なる処理から同じ32ビット結果を求める。,coverage-fpl-translation.md,15,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:8,FPL,FPL-Translation,トピック,CS Core,8,字句・構文・型・生成・最適化・リンク・読込み・実行の段階,検証済み,`forge-link-and-load` で式の字句・構文・型の検査、命令生成と最適化、リンク、読込み、実行の順番と結果を確かめる。,coverage-fpl-translation.md,16,原典照合結果は監査記録参照
 FPL-Translation:トピック:KA Core:9,FPL,FPL-Translation,トピック,KA Core,9,メソッド表やクロージャの実行時表現,検証済み,実物が使うメソッド表の欄、クロージャの処理の参照と環境、返した関数を引数で呼ぶ場合、状態の共有とコピーを比較する。,coverage-fpl-translation.md,17,原典照合結果は監査記録参照
-FPL-Translation:トピック:KA Core:10,FPL,FPL-Translation,トピック,KA Core,10,安全なコンパイラ開発,部分,789で折り返し算術を持つ条件の最適化と意味の保存を検査。一般の安全なコンパイラ設計・実装や攻撃者モデルは未評価。,coverage-fpl-translation.md,18,原典照合結果は監査記録参照
+FPL-Translation:トピック:KA Core:10,FPL,FPL-Translation,トピック,KA Core,10,安全なコンパイラ開発,検証済み,構文と範囲の確認、拒否と状態保持を含む意味の保存、提供元の検証とビルド分離・成果物の照合を比べる。,coverage-fpl-translation.md,18,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:1,FPL,FPL-Translation,学習成果,CS Core,1,コンパイル・JIT・解釈の違いと利点・限界,ゲーム内の代替評価を検証済み,同じ仮の費用の設定で三方式の短・長の負担を照合し、実行時の前提が外れたときの動作を選ぶ。,coverage-fpl-translation.md,24,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:2,FPL,FPL-Translation,学習成果,CS Core,2,構文解析と意味・評価の区別,ゲーム内の代替評価を検証済み,文法不成立、型不一致、ゼロ除算をそれぞれの段階で区別する。,coverage-fpl-translation.md,25,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:3,FPL,FPL-Translation,学習成果,CS Core,3,実在言語の構文を BNF・拡張 BNF で指定,ゲーム内の代替評価を検証済み,C11のifとelse、int・longの宣言、whileの小部分について、構文を表すBNFと拡張BNFの規則を選ぶ。,coverage-fpl-translation.md,26,原典照合結果は監査記録参照

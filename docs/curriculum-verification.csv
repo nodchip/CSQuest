@@ -1169,3 +1169,4 @@ FPL-Translation:outcome:cs-core:1,workshop-execution-plans,docs/workshop-executi
 FPL-Translation:topic:cs-core:4,workshop-cross-targets,docs/workshop-cross-targets-audit.md,tests/workshop-cross-targets.test.js,docs/workshop-cross-targets-audit.md
 FPL-Translation:topic:ka-core:9,workshop-runtime-holders,docs/workshop-runtime-holders-audit.md,tests/workshop-runtime-holders.test.js,docs/workshop-runtime-holders-audit.md
 FPL-Run-Time:topic:non-core:5,workshop-runtime-holders,docs/workshop-runtime-holders-audit.md,tests/workshop-runtime-holders.test.js,docs/workshop-runtime-holders-audit.md
+FPL-Translation:topic:ka-core:10,workshop-compiler-checks,docs/workshop-compiler-checks-audit.md,tests/workshop-compiler-checks.test.js,docs/workshop-compiler-checks-audit.md

@@ -1743,3 +1743,4 @@ FPL-Translation:学習成果:CS Core:1,workshop-execution-plans,検証済み,同
 FPL-Translation:トピック:CS Core:4,workshop-cross-targets,検証済み,Windowsホストからx86-64 COFFとAArch64 ELFを作る指定、CからPythonのソースを出す変換、値の上限での意味の保存を比べる。,docs/workshop-cross-targets-audit.md,tests/workshop-cross-targets.test.js,実装時の教材照合
 FPL-Translation:トピック:KA Core:9,workshop-runtime-holders,検証済み,実物が使うメソッド表の欄、クロージャの処理の参照と環境、返した関数を引数で呼ぶ場合、状態の共有とコピーを比較する。,docs/workshop-runtime-holders-audit.md,tests/workshop-runtime-holders.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:5,workshop-runtime-holders,検証済み,同じメソッド番号が実物の型で異なる処理を表す実装を、二つのC++仮想表と間接呼び出しで照合する。,docs/workshop-runtime-holders-audit.md,tests/workshop-runtime-holders.test.js,実装時の教材照合
+FPL-Translation:トピック:KA Core:10,workshop-compiler-checks,検証済み,構文と範囲の確認、拒否と状態保持を含む意味の保存、提供元の検証とビルド分離・成果物の照合を比べる。,docs/workshop-compiler-checks-audit.md,tests/workshop-compiler-checks.test.js,実装時の教材照合
