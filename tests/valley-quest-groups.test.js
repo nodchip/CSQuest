@@ -1,11 +1,17 @@
 import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {valleyQuestGroups} from '../src/valley-quest-groups.js';
-test('未開放を含む70件の達成と現在受けられる件数を分ける',()=>{
+test('未開放を含む達成の対象と現在受けられる件数を分ける',()=>{
  const local=['data-record','data-filter','data-join','valley-records','valley-ledger-io','valley-prepare-orders','valley-recover-reading','valley-database-pipeline','valley-query-cards','valley-schema-cards','valley-program-query','valley-transaction-rules','valley-lock-orders','valley-ledger-keys','valley-ledger-normalization','valley-er-model','valley-document-model','valley-map-reduce','valley-ledger-pages','valley-ledger-indexes','valley-query-operators','valley-query-plans','valley-index-tuning','valley-parallel-queries'];
  const groups=valleyQuestGroups(local,false);
- assert.equal(groups.flatMap(g=>g.quests).length,70);assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);assert.equal(groups.every(g=>g.complete),false);
- assert.ok(valleyQuestGroups(groups.flatMap(g=>g.quests),true).every(g=>g.complete));
+ const quests=groups.flatMap(group=>group.quests);
+ const available=groups.flatMap(group=>group.available);
+ assert.deepEqual(available,local);
+ assert.ok(quests.length>available.length);
+ assert.equal(new Set(quests).size,quests.length);
+ assert.equal(groups.reduce((count,group)=>count+group.remaining,0),0);
+ assert.equal(groups.every(group=>group.complete),false);
+ assert.ok(valleyQuestGroups(quests,true).every(group=>group.complete));
 });
 test('三変数の行基本変形は同じ約束の達成後に開く',()=>{
  const visible=(done,endgame)=>valleyQuestGroups(done,endgame).flatMap(group=>group.available).includes('valley-rowbalance-gaussian');

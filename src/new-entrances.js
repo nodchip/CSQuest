@@ -136,6 +136,7 @@ import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuf
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
+import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3605,6 +3606,17 @@ export const newEntrances={
    {...scenario('遠い保管所の一つの区画が止まるとき、台帳の仕事をどう続けますか？',valleyCloudLedgersTrials.standby.choices,[valleyCloudLedgersTrials.standby.answer],'同時に止まり得る場所と、再接続する条件を調べます。'),operationTrial:'dm-valley-cloud-ledgers-standby'},
    {...scenario('昨日の正しい配達記録を誤って削除しました。同期が済んだあとに、どの方法で戻せますか？',valleyCloudLedgersTrials.restore.choices,[valleyCloudLedgersTrials.restore.answer],'今の台帳の写しと、削除前の記録を使う方法を比べます。'),operationTrial:'dm-valley-cloud-ledgers-restore'},
    {...scenario('村の受付と保管所で、何を分担しておくとよいですか？',valleyCloudLedgersTrials.choose.choices,[valleyCloudLedgersTrials.choose.answer],'どこで読み、止まったら誰が何をするかを決めます。'),operationTrial:'dm-valley-cloud-ledgers-choose'},
+  ]},
+ 'valley-stream-ledger':{region:'valley',title:'遅れて届く報告を台帳に入れる',goal:'報告をずれた時刻で数え、仕事が止まっても重複や見落としを防ごう。',person:'yuno',
+  endingAlt:'雨にぬれた報告を受け取ったユノが、灯りが戻った谷の机で時刻の違う報告を仕分ける。',
+  intro:'雨で森の報告が前後して届き、集計の途中で灯りも消えました。誰がいつ何を運んだか、台帳に残した記録と順番に届く報告を使って整理しましょう。',
+  lesson:'表では型、必須項目、一意な番号などで記録をそろえます。ストリーム処理では、発生と処理の時刻を分け、どこまで時間が進んだと見なすかで遅れて届く報告の扱いを決めます。再開時は入力の位置・処理の状態・出力への反映の組合せを確かめます。',
+  scenarios:[
+   {...scenario('配達の報告を、あとで正しく数えられる台帳に入れるには何を確かめますか？',valleyStreamLedgerTrials.rows.choices,[valleyStreamLedgerTrials.rows.answer],'番号と数量が何を表し、同じ番号がまた届く場合を見ます。'),operationTrial:'dm-valley-stream-ledger-rows'},
+   {...scenario('四件の報告を発生時刻と処理時刻で数えます。結果はどう違いますか？',valleyStreamLedgerTrials.clocks.choices,[valleyStreamLedgerTrials.clocks.answer],'報告ごとに、発生と処理の二つの時刻を調べます。'),operationTrial:'dm-valley-stream-ledger-clocks'},
+   {...scenario('二つの設定で、遅れて届いた銀の報告をどこに入れるか比べてください。',valleyStreamLedgerTrials.late.choices,valleyStreamLedgerTrials.late.answer,'ここでは、見た発生時刻の最大から選んだ差を引き、進み具合を一度も戻さず記録します。窓の終わりに達したら閉じます。'),operationTrial:'dm-valley-stream-ledger-late'},
+   {...scenario('四件のうち二件を処理したところで止まりました。どこから再開しますか？',valleyStreamLedgerTrials.restart.choices,[valleyStreamLedgerTrials.restart.answer],'集計の途中の値と、次に読む報告の両方を考えます。'),operationTrial:'dm-valley-stream-ledger-restart'},
+   {...scenario('止まる直前に集計を受け取った村へ、結果を二度加えないようにするには何を確認しますか？',valleyStreamLedgerTrials.output.choices,[valleyStreamLedgerTrials.output.answer],'処理を再開して同じ結果を渡すとき、渡す先がどう記録するかを見ます。'),operationTrial:'dm-valley-stream-ledger-output'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

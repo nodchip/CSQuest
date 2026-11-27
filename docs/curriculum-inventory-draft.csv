@@ -968,7 +968,7 @@ DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみに�
 DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,検証済み,同種・異種接続で二村の合計を試し、分散配置、クラウドの運用分担、待機系と別の保存からの復元を区別する。,coverage-dm-core.md,19,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,検証済み,`valley-document-model` で固定表、JSON の入れ子、自由な文章の形と、束数を読む方法を比べる。,coverage-dm-core.md,20,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,検証済み,依頼 `valley-query-cards` で、読み取り手順を指定せず、ほしい列と条件を SQL の札で指定する。,coverage-dm-core.md,21,原典照合結果は監査記録参照
-DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,部分,依頼1226で発生時刻と処理時刻による時間窓を比較。一般のストリーム処理システム、保持・障害や構造化データを支える仕組みは未評価。,coverage-dm-core.md,22,原典照合結果は監査記録参照
+DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,検証済み,表の型・一意性、発生と処理の時刻窓、進捗時刻での遅延処理、入力位置と状態を戻す再開や出力の重複を試す。,coverage-dm-core.md,22,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:1,DM,DM-Core,学習成果,CS Core,1,DB システムの利点を４つ以上挙げる,ゲーム内の代替評価を検証済み,四つの試験で役に立つデータベースの仕組みを選択し、一意性、閲覧権限、原子性、並行実行の結果を確かめる,coverage-dm-core.md,28,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:2,DM,DM-Core,学習成果,CS Core,2,関係 DB システムの構成要素を列挙,ゲーム内の代替評価を検証済み,構成要素と役割の組を選ぶ。自由な列挙と製品ごとの違いは評価外。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,29,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:3,DM,DM-Core,学習成果,CS Core,3,構成要素による問い合わせ処理を追う,ゲーム内の代替評価を検証済み,処理の札を並べ、無効な列の停止と、書き換え・計画・実行・返却の試行を確認する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,30,原典照合結果は監査記録参照

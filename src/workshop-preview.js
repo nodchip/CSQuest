@@ -136,6 +136,7 @@ import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,ru
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
+import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5020,6 +5021,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-stream-ledger-rows':{button:'valley-stream-ledger-trial',label:'四枚の報告を表の条件と照らす',success:'確認が必要な札と重ねて数えない札を区別できました。',run:valleyStreamLedgerTrials.rows.run,draw:drawNoticeLogicTable},
+ 'dm-valley-stream-ledger-clocks':{button:'valley-stream-ledger-trial',label:'三つの時間窓を確認する',success:'時刻の選び方で窓ごとの数が変わりました。',run:valleyStreamLedgerTrials.clocks.run,draw:drawNoticeLogicTable},
+ 'dm-valley-stream-ledger-late':{button:'valley-stream-ledger-trial',label:'二つの設定で遅れた報告を試す',success:'進んだとみなす時刻を変えると、集計に含める報告が変わりました。',run:valleyStreamLedgerTrials.late.run,draw:drawNoticeLogicTable},
+ 'dm-valley-stream-ledger-restart':{button:'valley-stream-ledger-trial',label:'三つの再開方法を比べる',success:'最初の報告を失わず、再送の二重集計を防げました。',run:valleyStreamLedgerTrials.restart.run,draw:drawNoticeLogicTable},
+ 'dm-valley-stream-ledger-output':{button:'valley-stream-ledger-trial',label:'再開後の集計の伝え方を選ぶ',success:'同じ窓の集計が二度足されない条件を確認できました。',run:valleyStreamLedgerTrials.output.run},
+
  'dm-valley-cloud-ledgers-compare':{button:'valley-cloud-ledgers-trial',label:'四つの構成を比べる',success:'台帳を分けるか、基盤をどこから借りるかを区別できました。',run:valleyCloudLedgersTrials.compare.run,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-read':{button:'valley-cloud-ledgers-trial',label:'二つの経路で読取りを試す',success:'二村の値がそろわない場合を見分けられました。',run:valleyCloudLedgersTrials.read.run,draw:drawNoticeLogicTable},
  'dm-valley-cloud-ledgers-standby':{button:'valley-cloud-ledgers-trial',label:'待機系と切り替えを確かめる',success:'待機系を使って仕事を戻す条件が分かりました。',run:valleyCloudLedgersTrials.standby.run,draw:drawNoticeLogicTable},

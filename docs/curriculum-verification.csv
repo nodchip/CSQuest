@@ -967,3 +967,4 @@ DM-Data:outcome:cs-core:1,valley-record-lifecycle,docs/valley-record-lifecycle-a
 DM-Core:topic:cs-core:1,valley-ledger-benefits,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,docs/valley-ledger-benefits-audit.md
 DM-Core:outcome:cs-core:1,valley-ledger-benefits,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,docs/valley-ledger-benefits-audit.md
 DM-Core:topic:cs-core:9,valley-cloud-ledgers,docs/valley-cloud-ledgers-audit.md,tests/valley-cloud-ledgers.test.js,docs/valley-cloud-ledgers-audit.md
+DM-Core:topic:ka-core:12,valley-stream-ledger,docs/valley-stream-ledger-audit.md,tests/valley-stream-ledger.test.js,docs/valley-stream-ledger-audit.md
