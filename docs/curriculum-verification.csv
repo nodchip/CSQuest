@@ -760,3 +760,7 @@ MSF-Discrete:outcome:cs-core:7.b,garden-path-graphs,docs/garden-path-graphs-audi
 MSF-Discrete:outcome:cs-core:7.c,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
 MSF-Discrete:outcome:cs-core:7.d,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
 MSF-Discrete:topic:cs-core:8,garden-growth-orders,docs/garden-growth-orders-audit.md,tests/garden-growth-orders.test.js,docs/garden-growth-orders-audit.md
+SEP-Ethical-Analysis:topic:cs-core:1,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:2,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:3,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:4,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md

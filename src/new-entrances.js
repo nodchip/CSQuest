@@ -48,6 +48,7 @@ import {noticeLogicTrials} from './garden-notice-logic.js';
 import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials,gardenTreeOrderPrompt} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
+import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2750,6 +2751,19 @@ export const newEntrances={
    {...scenario('全ての n ≥ 1 について 3n² ≤ T(n) ≤ 6n² です。この不等式から、n² や n³ を使ってどのように説明できますか？',gardenGrowthTrials.tight.choices,[gardenGrowthTrials.tight.answer],'上だけを押さえる場合と、上下を同じ次数で押さえる場合を比べます。'),operationTrial:'msf-garden-growth-tight'},
    {...scenario('庭に二つの棚があります。札の枚数 n が 2 のべきのとき、分けて合流する棚は 12n × log₂(n) 回、全組を照合する棚は n² 回です。少ない回数で済む棚は、枚数が増えるとどう変わりますか？',gardenGrowthTrials.crossover.choices,[gardenGrowthTrials.crossover.answer],'n = 2ᵏ として、二つの回数の比を比べます。'),operationTrial:'msf-garden-growth-crossover'},
    {...scenario('整列済みの札から一枚を探します。左端から順に探す方法と、候補を半分ずつに絞る方法があります。順に探す場合の回数について、何を区別しますか？',gardenGrowthTrials.cases.choices,[gardenGrowthTrials.cases.answer],'先頭にある場合と、最後まで調べる場合を分けます。'),operationTrial:'msf-garden-growth-cases'},
+  ]},
+ 'guide-notice-arguments':{region:'guide',title:'案内の提案と根拠を読み解く',goal:'マルタと一緒に、案内を変える理由と記録を確かめる',person:'marta',
+  endingAlt:'案内所でマルタと旅人たちが卓を囲み、橋の絵と聞き取りの札を見比べる',
+  intro:'橋が通れない夜の知らせを変えたいけれど、窓口では違う意見が出ました。誰が何を言っていて、どの記録で確かめられるのか、会議の前に札を並べておきましょう。',
+  lesson:'提案を検討するときは、観察や判断の基準が結論を支えているかを調べます。選べる案の見落とし、少ない記録からの早まった一般化、発言の取り違え、同時に起きた変化からの因果の断定を見直します。類推では影響につながる仕組みの共通点と、今回の条件の違いを両方確かめます。',
+  scenarios:[
+   {...sequence('マルタは夜に困った人を見て、到着した人が閉橋を知る手段を用意したいと考えました。それを理由に、夜の案内を試す案を出しました。観察された事実、判断の基準、提案の順に札を置いてください。',guideArgumentTrials.premises.choices,guideArgumentTrials.premises.answer,'見聞きしたことと、どうあるべきかという基準が、提案を支えています。'),operationTrial:'sep-guide-arguments-premises'},
+   {...scenario('空いている入口を知らせたいと話すと、「誰がどこにいるか名前を並べるか、案内を何も出さないかだ」と言われました。どの返事なら、必要な情報と選べる案を整理できますか？',guideArgumentTrials.dilemma.choices,[guideArgumentTrials.dilemma.answer],'目的は入口選びです。案内そのものを出すかと、何を載せるかを分けます。'),operationTrial:'sep-guide-arguments-dilemma'},
+   {...scenario('昼に聞いた 10 人のうち 8 人が画面での案内を希望しました。同じ日に夜に聞いた 10 人のうち、希望したのは 2 人です。案内の公開を決める会議で、どこまで報告できますか？',guideArgumentTrials.sample.choices,[guideArgumentTrials.sample.answer],'誰に、いつ聞いたのかを分けて考えます。'),operationTrial:'sep-guide-arguments-sample'},
+   {...scenario('旅人はこう言いました。「音の案内で助かる人がいます。ただ、音だけだと気づけない人もいるので、文字も残せませんか？」 話し合いの札には、どのように記すとよいですか？',guideArgumentTrials.paraphrase.choices,[guideArgumentTrials.paraphrase.answer],'提案しているのは、音をどうすることかを確かめます。'),operationTrial:'sep-guide-arguments-paraphrase'},
+   {...scenario('案内を変えた二日目に平均待ち時間が 12 分から 6 分になりました。同じ日に、受付窓口も一つから二つになりました。マルタは掲示だけの効果について、どう報告しますか？',guideArgumentTrials.cause.choices,[guideArgumentTrials.cause.answer],'何が一緒に変わったかを帳面で確かめます。'),operationTrial:'sep-guide-arguments-cause'},
+   {...scenario('以前、担当だけがその日に見る帳面でも、橋と通過時刻の組で知り合いの行動が分かりました。今度は入口と通過時刻を全旅人に数日間公開する案です。以前の例をどう使うとよいですか？',guideArgumentTrials.analogy.choices,[guideArgumentTrials.analogy.answer],'行動が分かる仕組みと、見られる人や期間の違いを考えます。'),operationTrial:'sep-guide-arguments-analogy'},
+   {...sequence('昼と夜で違う希望があり、聞き取れなかった人もいます。閉橋の知らせを届けるために次の試行を提案します。記録から言えること、判断の基準、試行案を順に置きましょう。',guideArgumentTrials.revise.choices,guideArgumentTrials.revise.answer,'観察できたことと大切にしたいことを示し、その両方に沿う次の行動を置きます。'),operationTrial:'sep-guide-arguments-revise'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

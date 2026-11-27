@@ -48,6 +48,7 @@ import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
 import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
+import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5018,6 +5019,13 @@ const operationTrials={
  'msf-garden-growth-tight':{button:'garden-growth-orders-trial',label:'上界と増え方の違いを調べる',success:'上界の広さと Θ の意味を区別できました',run:gardenGrowthTrials.tight.run},
  'msf-garden-growth-crossover':{button:'garden-growth-orders-trial',label:'二種類の棚で回数が逆転する所を調べる',success:'枚数が増えたあとの回数の違いを説明できました',run:gardenGrowthTrials.crossover.run,draw:drawNoticeLogicTable},
  'msf-garden-growth-cases':{button:'garden-growth-orders-trial',label:'同じ方法で対象の位置を変えて比べる',success:'回数を比べる条件を区別できました',run:gardenGrowthTrials.cases.run,draw:drawNoticeLogicTable},
+ 'sep-guide-arguments-premises':{button:'guide-notice-arguments-trial',label:'前提と結論の札を確かめる',success:'一つの提案を支える二つの前提を特定できました',run:guideArgumentTrials.premises.run},
+ 'sep-guide-arguments-dilemma':{button:'guide-notice-arguments-trial',label:'二つ以外の案があるかを調べる',success:'目的に合う別の案を見つけられました',run:guideArgumentTrials.dilemma.run},
+ 'sep-guide-arguments-sample':{button:'guide-notice-arguments-trial',label:'聞き取った範囲と主張の広さを比べる',success:'記録から言える範囲を判断できました',run:guideArgumentTrials.sample.run,draw:drawNoticeLogicTable},
+ 'sep-guide-arguments-paraphrase':{button:'guide-notice-arguments-trial',label:'旅人の希望を元の発言と照合する',success:'旅人の立場を保ったまま言い換えられました',run:guideArgumentTrials.paraphrase.run},
+ 'sep-guide-arguments-cause':{button:'guide-notice-arguments-trial',label:'変わった条件と待ち時間を比べる',success:'観察された差と原因の主張を区別できました',run:guideArgumentTrials.cause.run,draw:drawNoticeLogicTable},
+ 'sep-guide-arguments-analogy':{button:'guide-notice-arguments-trial',label:'二つの記録の共通点と違いを確かめる',success:'以前の例を使って新しい場面を調べられました',run:guideArgumentTrials.analogy.run},
+ 'sep-guide-arguments-revise':{button:'guide-notice-arguments-trial',label:'根拠を保って提案を組み直す',success:'事実と配慮を使って試行を提案できました',run:guideArgumentTrials.revise.run},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
  'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
  'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
