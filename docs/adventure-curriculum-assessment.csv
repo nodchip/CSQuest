@@ -1926,3 +1926,7 @@ FPL-Code:トピック:Non-core:1,workshop-two-machine-codes,検証済み,x86-64�
 FPL-Code:トピック:Non-core:2,workshop-two-machine-codes,検証済み,xが正かを条件分岐でたどり、元のC、LLVM IR、二つのアセンブリの経路と出力を照合する。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
 FPL-Code:トピック:Non-core:5,workshop-two-machine-codes,検証済み,別々の部品の定義名と呼出し名を対応付け、リンク後に三つの入力の出力を調べる。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
 FPL-Code:学習成果:Non-core:1,workshop-two-machine-codes,検証済み,前処理、字句・構文・型、中間表現、対象のコード、アセンブルとリンクの固定例で、順序と受け渡す情報を選ぶ。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:3,workshop-agreed-call-slots,検証済み,大域の記号を指す読取り、スタック枠の確保と回復、ヒープライブラリーの呼出しを生成コードから対応付ける。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:4,workshop-agreed-call-slots,検証済み,直接呼出しで引数を渡し、別の例で仮想メソッドの表から実際の種類に合う入口を読み、結果を照合する。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
+FPL-Code:学習成果:Non-core:2,workshop-agreed-call-slots,検証済み,呼出し側が引数を置く場所と結果を受ける場所、間接呼出しの入口を選ぶ。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
+FPL-Code:学習成果:Non-core:3,workshop-agreed-call-slots,検証済み,二つの部品が引数の場所を一致させる場合と、逆に解釈して結果74となる失敗の模型を比べる。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合

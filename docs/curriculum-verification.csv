@@ -1352,3 +1352,7 @@ FPL-Code:topic:non-core:1,workshop-two-machine-codes,docs/workshop-two-machine-c
 FPL-Code:topic:non-core:2,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
 FPL-Code:topic:non-core:5,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
 FPL-Code:outcome:non-core:1,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
+FPL-Code:topic:non-core:3,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
+FPL-Code:topic:non-core:4,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
+FPL-Code:outcome:non-core:2,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
+FPL-Code:outcome:non-core:3,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md

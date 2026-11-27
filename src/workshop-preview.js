@@ -103,6 +103,7 @@ import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
+import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5160,6 +5161,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-agreed-call-slots-abi':{button:'workshop-agreed-call-slots-trial',label:'機械の呼出し規約に従って値を渡す',success:'引数と戻り値を対応する場所に置けました。',run:workshopAgreedCallSlotsTrials.abi.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-agreed-call-slots-agreement':{button:'workshop-agreed-call-slots-trial',label:'規約が一致する場合と食い違う場合を比べる',success:'呼出しの名前と、値を受け渡す場所を分けて調べられました。',run:workshopAgreedCallSlotsTrials.agreement.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-agreed-call-slots-dispatch':{button:'workshop-agreed-call-slots-trial',label:'実物の種類から呼出し先を選ぶ',success:'同じ式でも実物の種類に応じて入口が変わることを確認できました。',run:workshopAgreedCallSlotsTrials.dispatch.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-agreed-call-slots-memory':{button:'workshop-agreed-call-slots-trial',label:'置き場所ごとの命令と片付け方を選ぶ',success:'三つの置き場所に対する機械の命令を見つけられました。',run:workshopAgreedCallSlotsTrials.memory.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-two-machine-codes-stages':{button:'workshop-two-machine-codes-trial',label:'翻訳の段階を選ぶ',success:'各段階で必要な情報と、その出力をたどれました。',run:workshopTwoMachineCodesTrials.stages.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-machine-codes-paths':{button:'workshop-two-machine-codes-trial',label:'命令の条件と結果を照合する',success:'異なる命令で同じ条件と処理を表すことを読み取れました。',run:workshopTwoMachineCodesTrials.paths.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-machine-codes-linked':{button:'workshop-two-machine-codes-trial',label:'部品をつないだ結果を確認する',success:'呼出し名と定義を結び、三つの入力で確認できました。',run:workshopTwoMachineCodesTrials.linked.run,draw:drawNoticeLogicTable},
