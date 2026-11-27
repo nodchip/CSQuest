@@ -1003,3 +1003,7 @@ DM-SEP:topic:ka-core:7,valley-harvest-reports,docs/valley-harvest-reports-audit.
 DM-SEP:topic:ka-core:8,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
 DM-SEP:outcome:ka-core:5,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
 DM-SEP:outcome:ka-core:6,valley-harvest-reports,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,docs/valley-harvest-reports-audit.md
+DM-Analytics:topic:ka-core:1,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
+DM-Analytics:topic:ka-core:7,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
+DM-Analytics:outcome:ka-core:1,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
+DM-Analytics:outcome:ka-core:2,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md

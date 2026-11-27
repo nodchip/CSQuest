@@ -1576,3 +1576,7 @@ DM-SEP:トピック:KA Core:7,valley-harvest-reports,検証済み,出所・担�
 DM-SEP:トピック:KA Core:8,valley-harvest-reports,検証済み,DB の権限・監査・制約・復元の利点と、統合・バックアップ・過剰な権限による問題を比べる。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
 DM-SEP:学習成果:KA Core:5,valley-harvest-reports,検証済み,二つの元の版と集計で到達した値をたどり、誰がいつ元の資料を扱ったかと、どんな処理で結果に至ったかを区別する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
 DM-SEP:学習成果:KA Core:6,valley-harvest-reports,検証済み,保護と危険の両方を持つ制約・権限・監査・バックアップ・結合を目的ごとに判断する。,docs/valley-harvest-reports-audit.md,tests/valley-harvest-reports.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:1,valley-harvest-exploration,検証済み,資料の目的と単位・欠損、有効七件の平均と中央値、区間の度数と散布図を順に比較する。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:7,valley-harvest-exploration,検証済み,分布の件数図と変数の組の散布図を使い分け、図と表で一件の値の違い・欠損・条件を調べる。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
+DM-Analytics:学習成果:KA Core:1,valley-harvest-exploration,検証済み,平均・中央値・度数・散布図でそれぞれ何が分かり、どんな条件で再確認するか選ぶ。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
+DM-Analytics:学習成果:KA Core:2,valley-harvest-exploration,検証済み,初見の八件で欠損を見つけ、代表値・区間度数・二つの列を組にした図から分布の読み取りを判断する。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合

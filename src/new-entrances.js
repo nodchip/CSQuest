@@ -146,6 +146,7 @@ import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
+import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3719,6 +3720,16 @@ export const newEntrances={
    {...scenario('報告を作った経緯を、あとから確かめられるようにします。記録する項目を選んでください。',valleyHarvestReportsTrials.fields.choices,valleyHarvestReportsTrials.fields.answer,'使った版、何をしたか、訂正の理由と、そのときの係を考えます。'),operationTrial:'dm-valley-harvest-reports-fields'},
    {...scenario('どの二枚の札を使ったか分かりました。合計や最初に数えた値をどのように確かめますか？',valleyHarvestReportsTrials.quality.choices,[valleyHarvestReportsTrials.quality.answer],'合計を作り直せることと、一つの値が実際に正しいかを分けます。'),operationTrial:'dm-valley-harvest-reports-quality'},
    {...scenario('収穫の情報を一つの台帳に集めます。台帳で守れることと、集めることで増える問題は何ですか？',valleyHarvestReportsTrials.controls.choices,[valleyHarvestReportsTrials.controls.answer],'権限、復元、更新、控え、他の資料との結合を調べます。'),operationTrial:'dm-valley-harvest-reports-controls'},
+  ]},
+ 'valley-harvest-exploration':{region:'valley',title:'干し場の八件を数え、図で比べる',goal:'初めて届いた報告の欠けや広がりを調べ、図と表で作業の違いを伝えよう。',person:'yuno',
+  endingAlt:'谷の干し場でユノと旅人が束を並べて数え、大きな束の記録を確かめる。',
+  intro:'谷の二か所の干し場から、作業時間とできた束の数を記録した札が届きました。次の仕事の割り振りを考える前に、最初の八件から分かることを調べてください。',
+  lesson:'探索的データ解析では、仮説や模型を決める前に資料の意味、欠け、分布、複数の値の関係を調べます。度数で束数の広がり、散布図で作業時間と束数の関係を見ました。図と表を合わせて、どの値があり、どの値が記録されていないか確認できます。',
+  scenarios:[
+   {...scenario('二つの干し場の記録を初めて受け取りました。何を調べてから値を比べますか？',valleyHarvestExplorationTrials.inspect.choices,[valleyHarvestExplorationTrials.inspect.answer],'記録の目的、欄が表す意味、値の欠けや大きさを見ます。'),operationTrial:'dm-valley-harvest-exploration-inspect'},
+   {...scenario('束の数に差があります。平均、中央値、値の幅をどう読み取りますか？',valleyHarvestExplorationTrials.center.choices,[valleyHarvestExplorationTrials.center.answer],'未記録の値を除き、並べた中央と、全部を足して件数で割ったものを比べます。'),operationTrial:'dm-valley-harvest-exploration-center'},
+   {...scenario('取得した束数の広がりは、区間ごとの件数からどう読めますか？',valleyHarvestExplorationTrials.distribution.choices,[valleyHarvestExplorationTrials.distribution.answer],'束数の範囲ごとに件数を数えます。欠けた値は0束にはしません。'),operationTrial:'dm-valley-harvest-exploration-distribution'},
+   {...scenario('作業時間と束数の関係を見る場合はどの図を使い、どんな条件を確かめますか？',valleyHarvestExplorationTrials.compare.choices,[valleyHarvestExplorationTrials.compare.answer],'一つの値の広がりと、同じ報告から得た二つの値の組を分けます。'),operationTrial:'dm-valley-harvest-exploration-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
