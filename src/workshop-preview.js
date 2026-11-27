@@ -1,3 +1,4 @@
+import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
 import {runGrowHash,runLeafSteps,runLedgerSqlIndex,runStaticBucket,runTreeDeletion,runTreeSplit} from './valley-ledger-indexes.js';
 import {runBufferMove,runBufferPolicy,runHeapPage,runPageParts,runPageRoom,runStorageChoice} from './valley-ledger-pages.js';
 import {runMapCombine,runMapFit,runMapIncrement,runMapScale,runMapSecondPass,runMapStages} from './valley-map-reduce.js';
@@ -4880,6 +4881,15 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-op-sort':{button:'valley-query-operators-trial',label:'小さな列を整列して合わせる',success:'出力の枠を残して整列できました',run:runExternalOperator},
+ 'dm-op-sort-cost':{button:'valley-query-operators-trial',label:'初めの列と読み書きを数える',success:'整列に必要な読み書きを求められました',run:runSortCost},
+ 'dm-op-project':{button:'valley-query-operators-trial',label:'村番号を取り出して並べる',success:'村番号を重複なく並べられました',run:runProjectionOperator},
+ 'dm-op-projection-cost':{button:'valley-query-operators-trial',label:'重複を省く費用を比べる',success:'射影の読み書きを見積もれました',run:runProjectionCost},
+ 'dm-op-nested':{button:'valley-query-operators-trial',label:'全ての組を照合する',success:'全ての候補から一致する組を見つけました',run:choice=>runJoinOperator(choice,0)},
+ 'dm-op-merge':{button:'valley-query-operators-trial',label:'両側の先頭を比べる',success:'並んだ行を順にたどれました',run:choice=>runJoinOperator(choice,1)},
+ 'dm-op-match':{button:'valley-query-operators-trial',label:'同じ番号の組を数える',success:'同じ番号から４組を取り出せました',run:runJoinGroup},
+ 'dm-op-hash':{button:'valley-query-operators-trial',label:'桶ごとに番号を照合する',success:'同じ桶から一致する組を見つけました',run:choice=>runJoinOperator(choice,2)},
+ 'dm-op-io':{button:'valley-query-operators-trial',label:'三つの方式で読む頁を比べる',success:'結合にかかる読み書きを比べられました',run:runOperatorCost},
  'dm-index-tree-split':{button:'valley-ledger-indexes-trial',label:'葉を分けて案内を確かめる',success:'葉を分けて根から案内できました',run:runTreeSplit},
  'dm-index-tree-range':{button:'valley-ledger-indexes-trial',label:'葉をたどって鍵を探す',success:'必要な範囲の鍵がそろいました',run:runLeafSteps},
  'dm-index-tree-delete':{button:'valley-ledger-indexes-trial',label:'削除したあとの葉を調べる',success:'残った鍵への案内を保てました',run:runTreeDeletion},

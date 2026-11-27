@@ -1,3 +1,4 @@
+import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
 import {growHashCards,indexSqlCards,leafStepsCards,staticBucketCards,treeDeleteCards,treeSplitCards} from './valley-ledger-indexes.js';
 import {bufferMoveCards,bufferPolicyCards,heapPageCards,pagePartsCards,pageRoomCards,storageChoiceCards} from './valley-ledger-pages.js';
 import {batchFitCards,combineCards,incrementalCards,mapStageCards,parallelScaleCards,secondPassCards} from './valley-map-reduce.js';
@@ -873,6 +874,21 @@ export const newEntrances={
    {...scenario('今度は、満杯の桶に合わせて案内表を増やせる索引です。案内表とその桶がどちらも末尾１桁で分かれています。満杯の桶をどう分けますか？',growHashCards,[1],'満杯になった桶だけに着目します。その桶を区別するため、必要な末尾の桁を増やしましょう。'),operationTrial:'dm-index-dynamic'},
    {...scenario('SQL で配達表 delivery の索引を作ります。東の村 village = E に絞り、10束以上の quantity をたどるときは、どの文で索引を作りますか？',indexSqlCards,[1],'村が一致する区間へ先に進んでから、束数をたどれる列の順を選びます。'),operationTrial:'dm-index-sql-local'},
    {...scenario('今度は村を問わず、10束以上の配達を探します。どの索引なら、束数の範囲へ先に進めますか？',indexSqlCards,[0],'最初に使いたい条件が束数の場合は、束数を先頭に置きます。'),operationTrial:'dm-index-sql-wide'},
+  ]},
+ 'valley-query-operators':{region:'valley',title:'少ない机で表を並べ替えて照らし合わせる',goal:'外部整列と重複の除去を試し、結合方法ごとの比較と読取りを見積もる',person:'yuno',
+  endingAlt:'ユノと旅人が整列した二組の配達札から、一致する札を並べる',
+  intro:'大きな台帳を広げたいけれど、机に置ける頁は限られています。先に少しずつ整列したり、同じ番号をまとめたりして、無理なく二つの表を照らし合わせよう。',
+  lesson:'メモリに収まらない表は、少しずつ整列してから併合できます。重複を省く場合は、同じ値を隣に並べたりハッシュで見つけたりします。結合は、整列の有無や机の空きによって、読むページ数が変わります。',
+  scenarios:[
+   {...scenario('８頁を整列します。机の３枠は頁１枚ずつ使えます。あとで整列済みの列を合わせるときは、結果をためる１枠も必要です。どの手順で進めますか？',externalOperatorCards,[0],'初めは３頁をまとめて整列できます。併合では、結果を書き出すために１枠を残します。'),operationTrial:'dm-op-sort'},
+   {...scenario('今度は12頁で机は４枠です。小さな列を作り、整列済みの列をできるだけ一度に合わせます。各回で全頁を読み書きする場合、最初の列数、併合回数、合計の読み書き数はいくつですか？',sortCostCards,[0],'12を４頁ずつに分けます。併合で使える入力の枠は、机の４枠から出力の１枠を引いた数です。'),operationTrial:'dm-op-sort-cost'},
+   {...scenario('E・W・E・C・E・W の順に村番号が現れます。村番号だけを番号順で１回ずつ返すには、どうしますか？',projectionOperatorCards,[1],'同じ番号を隣に合わせれば、一つだけ残せます。'),operationTrial:'dm-op-project'},
+   {...scenario('取り出した列の値が、順不同の８頁にあります。机は４枠です。重複を残す場合、外部整列の結果を保存してから読み直して重複を省く場合、見た番号がすべて手元のハッシュ表に収まる場合を比べます。最終結果の書出しを除いた読み書きの見積りは？',projectionCostCards,[0],'重複を残す場合やハッシュに収まる場合は、一通り読みます。外部整列では、整列した列を保存したあとにもう一度読みます。'),operationTrial:'dm-op-projection-cost'},
+   {...scenario('左の台帳は４行、右は５行です。どちらも整列、索引、ハッシュ表を使わず、同じ番号の組を見つけたいそうです。全ての組を調べる方法を選びます。',joinOperatorCards,[0],'左の各行について、右の行を一つずつ照らし合わせます。'),operationTrial:'dm-op-nested'},
+   {...scenario('両方の台帳が番号順で、番号１の行が左と右に２行ずつあります。両方の先頭から進み、行を何度も読み返さずに結合する方法を選びましょう。',joinOperatorCards,[1],'番号が小さい側だけを進め、同じ番号のまとまりが両側にあれば組を取ります。'),operationTrial:'dm-op-merge'},
+   {...scenario('同じ番号１について、左に A と B、右に甲と乙があります。結合の結果は何組になりますか？',joinCountCards,[1],'A も B も、甲と乙の両方に結び付きます。'),operationTrial:'dm-op-match'},
+   {...scenario('整列していない二つの台帳があります。番号が等しい組を探し、片方の表は手元で桶に分けて置けます。毎回すべての右の行を調べずに済む方法を選びましょう。',joinOperatorCards,[2],'番号から桶を選べれば、照らし合わせる候補を絞れます。'),operationTrial:'dm-op-hash'},
+   {...scenario('左12頁、右28頁、メモリは５枠です。左を３頁ずつ読むブロック入れ子、全頁を振り分けてから各桶が収まる２段階ハッシュ、整列済みの両側を一度ずつ読むマージを比べます。結果の書出しを除く読み書きの見積りはどれですか？',ioOperatorCards,[1],'ブロック入れ子は右を３頁の組ごとに読み直します。２段階ハッシュは振り分けで読み書きし、合わせるときに読みます。'),operationTrial:'dm-op-io'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

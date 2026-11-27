@@ -368,3 +368,9 @@ DM-Processing:topic:ka-core:2.c,valley-ledger-indexes,docs/valley-ledger-indexes
 DM-Processing:topic:ka-core:3.b,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
 DM-Processing:outcome:ka-core:1,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
 DM-Processing:outcome:ka-core:2,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:topic:ka-core:4.a,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md
+DM-Processing:topic:ka-core:4.c,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md
+DM-Processing:topic:ka-core:4.d,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md
+DM-Processing:topic:ka-core:4.e,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md
+DM-Processing:outcome:ka-core:3,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md
+DM-Processing:outcome:ka-core:4,valley-query-operators,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,docs/valley-query-operators-audit.md

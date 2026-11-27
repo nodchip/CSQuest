@@ -951,3 +951,9 @@ DM-Processing:トピック:KA Core:2c,valley-ledger-indexes,検証済み,SQL の
 DM-Processing:トピック:KA Core:3b,valley-ledger-indexes,検証済み,ハッシュファイルの固定の桶に行本体を置き、満杯の桶に追加した頁から行を取得する。索引で参照する場合と区別する。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:1,valley-ledger-indexes,検証済み,代替評価。B+ 木の境目と葉、ハッシュの桶と案内を選んで検索し、適する条件を比べる。一般の自由な説明は評価外。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:2,valley-ledger-indexes,検証済み,代替評価。用意された文から、村の一致と束数の範囲、村を問わない範囲に合う列順を選ぶ。SQL の自由記述は評価外。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:4a,valley-query-operators,検証済み,机の枠に合わせて小さな整列済みの列を作り、出力に１枠を割り当てて併合する。枠数で回数と読み書きが変わる。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:4c,valley-query-operators,検証済み,重複を保つ射影、整列で隣接する重複を省く方法、ハッシュで既出の値を調べる方法と読み書きを比較する。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:4d,valley-query-operators,検証済み,ネステッドループ、ソートマージ、ハッシュ結合で同じ行の組を求める。両方の表に同じキーが複数ある場合を扱う。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:4e,valley-query-operators,検証済み,結合の比較と入出力を区別し、外部整列、射影、ブロック入れ子、２段階ハッシュ、整列済みマージの費用を見積もる。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:3,valley-query-operators,検証済み,代替評価。整列と併合の順、重複の除去、３種類の結合の手順と、ブロック入れ子の再読を選び、結果を確かめる。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:4,valley-query-operators,検証済み,代替評価。外部整列、投影の重複除去、各結合の読み書き数を与えられた枠数・頁数・仮定で選ぶ。自由な数式と導出は評価外。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
