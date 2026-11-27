@@ -80,6 +80,7 @@ import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
+import {archiveAiHistoryTrials} from './archive-ai-history.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4987,6 +4988,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-ai-history-tracks':{button:'archive-ai-history-trial',label:'目的と研究のやり方の違いを比べる',success:'一つの方法だけが使われ続けたわけではないと分かりました',run:archiveAiHistoryTrials.tracks.run,draw:drawNoticeLogicTable},
+ 'archive-ai-history-rules':{button:'archive-ai-history-trial',label:'規則を使った判断の範囲を確かめる',success:'何を規則で確かめるかを説明できました',run:archiveAiHistoryTrials.rules.run,draw:drawNoticeLogicTable},
+ 'archive-ai-history-recommend':{button:'archive-ai-history-trial',label:'同じ人がよく借りた巻物を比べる',success:'一緒に借りた数と全体の人気を区別できました',run:archiveAiHistoryTrials.recommend.run,draw:drawNoticeLogicTable},
+ 'archive-ai-history-learns':{button:'archive-ai-history-trial',label:'学習と、別の資料での確認を考える',success:'学習後にどんな画像で確かめるかを選べました',run:archiveAiHistoryTrials.learns.run,draw:drawNoticeLogicTable},
+ 'archive-ai-history-generates':{button:'archive-ai-history-trial',label:'研究で試したことと生成物を照合する',success:'研究の範囲と使う時の確認を区別できました',run:archiveAiHistoryTrials.generates.run,draw:drawNoticeLogicTable},
+ 'archive-ai-history-humanWork':{button:'archive-ai-history-trial',label:'道具に任せることと人が確かめることを選ぶ',success:'仕事によって役割が変わる条件に気づけました',run:archiveAiHistoryTrials.humanWork.run},
+
  'archive-mobile-cloud-portable':{button:'archive-mobile-cloud-trial',label:'持ち歩く機器の使い方を比べる',success:'端末とサービスの違いを確かめられました',run:archiveMobileCloudTrials.portable.run,draw:drawNoticeLogicTable},
  'archive-mobile-cloud-payments':{button:'archive-mobile-cloud-trial',label:'携帯電話を使った送金の条件を調べる',success:'暮らしの中で何が使う条件になったかを比べられました',run:archiveMobileCloudTrials.payments.run,draw:drawNoticeLogicTable},
  'archive-mobile-cloud-cloud':{button:'archive-mobile-cloud-trial',label:'クラウドで使う資源の特徴を選ぶ',success:'離れた設備を使う方法の違いを調べられました',run:archiveMobileCloudTrials.cloud.run,draw:drawNoticeLogicTable},

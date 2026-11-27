@@ -3345,7 +3345,7 @@ SEP-History:トピック:KA Core:4,SEP,SEP-History,トピック,KA Core,4,初期
 SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,検証済み,マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。,coverage-sep-history.md,13,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,検証済み,ARPANET などのネットワークと TCP/IP、CERN の Web、初期のブラウザーと標準、検索・商取引、分散処理を区別する。,coverage-sep-history.md,14,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:7,SEP,SEP-History,トピック,KA Core,7,モバイル・クラウドの時代,検証済み,携帯ネット、スマートフォン、モバイル送金、クラウドの特徴と SaaS・PaaS・IaaS、遠隔保存、交流や記録の保護を比較する。,coverage-sep-history.md,15,原典照合結果は監査記録参照
-SEP-History:トピック:KA Core:8,SEP,SEP-History,トピック,KA Core,8,AI の時代,部分,依頼363で1955・1980・2012・2017年の４つの文献を扱う。多様な研究系統や社会的文脈を含む時代全体は未対応,coverage-sep-history.md,16,原典照合結果は監査記録参照
+SEP-History:トピック:KA Core:8,SEP,SEP-History,トピック,KA Core,8,AI の時代,検証済み,研究計画、規則に基づく判断、同時利用による推奨、画像分類、生成モデルと出典の検証、作業の分担を資料で区別する。,coverage-sep-history.md,16,原典照合結果は監査記録参照
 SEP-History:学習成果:CS Core:1,SEP,SEP-History,学習成果,CS Core,1,歴史と現在・将来を複数の文化的視点から理解,部分,依頼363は三つの出来事と人々の役割のみ。複数文化・現在と将来への関係は未対応,coverage-sep-history.md,22,原典照合結果は監査記録参照
 SEP-History:学習成果:CS Core:2,SEP,SEP-History,学習成果,CS Core,2,現在の見方が歴史から形作られることや異なる視点を議論,部分,依頼1305で ENIAC の設計とプログラミングに焦点を当てた資料を比べ、物語に含める貢献を選ぶ固定例。複数文化や自由な議論は未評価,coverage-sep-history.md,23,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:3,SEP,SEP-History,学習成果,KA Core,3,歴史上の形成的・重大な傾向を特定,部分,依頼363で三時点を並べる固定例。傾向の一般的な分析は未対応,coverage-sep-history.md,24,原典照合結果は監査記録参照

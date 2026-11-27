@@ -2,10 +2,10 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {archiveQuestGroups} from '../src/archive-quest-groups.js';
 
-test('文庫の依頼は重複なく97件あり未開放が残ると全体は未達成',()=>{
+test('文庫の依頼は重複なく98件あり未開放が残ると全体は未達成',()=>{
  const groups=archiveQuestGroups(['archive-search','archive-filter','archive-searches','archive-title-work','archive-algorithm-choice','archive-search-policy','archive-sort-work','archive-run-sorting','archive-heap-work','archive-distribution-work','archive-pattern-work','archive-common-work','archive-regex-work','archive-gate-states','archive-nested-work','archive-state-elimination','archive-mirror-rules','archive-bounded-scroll','archive-copy-tape','archive-list-scrolls','archive-models','archive-pumping','archive-halting-review','archive-reductions','archive-style-handoff'],false);
  const all=groups.flatMap(g=>g.quests);
- assert.equal(all.length,97);assert.equal(new Set(all).size,97);
+ assert.equal(all.length,98);assert.equal(new Set(all).size,98);
  assert.equal(groups.reduce((n,g)=>n+g.remaining,0),0);
  assert.equal(groups.every(g=>g.complete),false);
 });

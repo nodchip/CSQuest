@@ -80,6 +80,7 @@ import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
+import {archiveAiHistoryTrials} from './archive-ai-history.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3183,6 +3184,18 @@ export const newEntrances={
    {...sequence('完成して運用されるアプリを使うこと、自分のアプリを載せること、計算や保存の基盤から使うことの順に、合う説明を並べます。',archiveMobileCloudTrials.models.choices,archiveMobileCloudTrials.models.answer,'どこから自分で用意し、どこまで貸してもらうかを見ます。'),operationTrial:'archive-mobile-cloud-models'},
    {...scenario('書庫から離れると通信が途切れます。持ち歩く道具で開いた帳面について、通信がない時と戻った時に何を確かめますか？',archiveMobileCloudTrials.continuity.choices,[archiveMobileCloudTrials.continuity.answer],'端末にある資料と、遠くにありまだ届いていない資料を区別します。'),operationTrial:'archive-mobile-cloud-continuity'},
    {...scenario('離れていても同じ掲示で交流できます。本人が端末で選ぶ範囲と、遠くの設備を運営する人の仕事について、何を比べますか？',archiveMobileCloudTrials.social.choices,[archiveMobileCloudTrials.social.answer],'いつでも話せることと、写真や位置を誰に渡すかを分けます。'),operationTrial:'archive-mobile-cloud-social'},
+  ]},
+ 'archive-ai-history':{region:'archive',title:'AI ができる仕事の違いを展示する',goal:'規則、推奨、分類と生成を比べ、人が確かめる仕事を選ぶ',person:'aoi',
+  endingAlt:'アオイたちが規則の札、関連して借りられた本と、元の記録を調べるための巻物を並べる',
+  intro:'書庫に、規則で部品を選ぶ機械、よく一緒に読まれた本から勧める道具、文章を書く道具の記録が届きました。同じ AI の名があっても、何をして何が残るでしょうか。',
+  lesson:'規則を人が作る方法、使った記録から勧める方法、例から学び分類や生成をする方法では、できることと確認することが違います。どんな目的で作り、何で確かめたかを資料で調べ、人が確かめる役割を考えます。',
+  scenarios:[
+   {...scenario('AI を研究しようとした提案、規則を使う仕組み、画像の研究、文章を扱う仕組みの資料が並んでいます。どう説明すると仕事の違いが伝わりますか？',archiveAiHistoryTrials.tracks.choices,[archiveAiHistoryTrials.tracks.answer],'提案、発表と実際に評価したことを分けます。'),operationTrial:'archive-ai-history-tracks'},
+   {...scenario('部品を選ぶ規則を工房の人が決めました。このような仕組みでは、選んだ部品と結果の理由をどう確認しますか？',archiveAiHistoryTrials.rules.choices,[archiveAiHistoryTrials.rules.answer],'規則から選べる条件と、規則にない条件を区別します。'),operationTrial:'archive-ai-history-rules'},
+   {...scenario('以前に山の地図を借りた六人の記録があります。その人たちが一緒に借りた巻物が一番多い候補を選び、気をつけることを確かめます。',archiveAiHistoryTrials.recommend.choices,[archiveAiHistoryTrials.recommend.answer],'全員の人気と、一緒に使う人の数を分けます。'),operationTrial:'archive-ai-history-recommend'},
+   {...scenario('いろいろな町の画像を、種類で分ける仕事です。画像の例を使って学ぶ場合、新しい画像で何を調べますか？',archiveAiHistoryTrials.learns.choices,[archiveAiHistoryTrials.learns.answer],'学んだ画像と、新しく試す画像を区別します。'),operationTrial:'archive-ai-history-learns'},
+   {...scenario('文章を作る道具を展示します。Transformer という研究で試したことと、案内の文章を作るときに調べることをどう分けますか？',archiveAiHistoryTrials.generates.choices,[archiveAiHistoryTrials.generates.answer],'読みやすい文か、元の資料に合うか、目的に役立つかを分けます。'),operationTrial:'archive-ai-history-generates'},
+   {...scenario('道具でできる仕事が広がると、書庫の仕事はどう変わりますか？人の手が要るところと合わせて考えてください。',archiveAiHistoryTrials.humanWork.choices,[archiveAiHistoryTrials.humanWork.answer],'省ける作業と、人が新しく確認する作業を別に見ます。'),operationTrial:'archive-ai-history-humanWork'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

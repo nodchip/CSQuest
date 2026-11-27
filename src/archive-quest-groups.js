@@ -24,9 +24,10 @@ const groups = [
  {id:'versions', title:'道案内帳の版を整える', quests:['archive-version-snapshot','archive-version-merge','archive-version-release']},
  {id:'history-calculation',title:'計算の道具と作った人を調べる',quests:['archive-calculation-instruments','archive-early-computers']},
  {id:'history-networks',title:'一人の机から書庫をつなぐ',quests:['archive-personal-computers','archive-network-history']},
- {id:'history-mobile',title:'持ち歩く道具と新しい計算を調べる',quests:['archive-mobile-cloud']},
+ {id:'history-mobile',title:'持ち歩く道具と新しい計算を調べる',quests:['archive-mobile-cloud','archive-ai-history']},
 ];
 const prerequisites={
+ 'archive-ai-history':['archive-mobile-cloud'],
  'archive-network-history':['archive-personal-computers'],
  'archive-early-computers':['archive-calculation-instruments'],
  'archive-listjourney-compare':['archive-listjourney-mutable','archive-listjourney-persistent'],
