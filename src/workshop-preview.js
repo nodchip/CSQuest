@@ -142,6 +142,7 @@ import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
+import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5026,6 +5027,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-safe-summary-inspect':{button:'valley-safe-summary-trial',label:'八件の記録を見渡す',success:'欠けた値と特に確認が必要な値に気づきました。',run:valleySafeSummaryTrials.inspect.run,draw:drawNoticeLogicTable},
+ 'dm-valley-safe-summary-explore':{button:'valley-safe-summary-trial',label:'選んだ調べ方を試す',success:'三つの調べ方から、記録の分布と次に調べることが見えました。',run:valleySafeSummaryTrials.explore.run,draw:drawNoticeLogicTable},
+ 'dm-valley-safe-summary-compare':{button:'valley-safe-summary-trial',label:'二つの村の集計を比べる',success:'平均と中央値の違いを記録の特徴から説明できました。',run:valleySafeSummaryTrials.compare.run,draw:drawNoticeLogicTable},
+ 'dm-valley-safe-summary-release':{button:'valley-safe-summary-trial',label:'三つの公開方法を比べる',success:'伝えたい範囲と、他の公開と合わせて確認する条件を選べました。',run:valleySafeSummaryTrials.release.run,draw:drawNoticeLogicTable},
+
  'dm-valley-restore-audit-plan':{button:'valley-restore-audit-trial',label:'選んだ監査の設定を試す',success:'調べるための記録と守り方、業務を組み合わせられました。',run:valleyRestoreAuditTrials.plan.run,draw:drawNoticeLogicTable},
  'dm-valley-restore-audit-read':{button:'valley-restore-audit-trial',label:'四件の控えを照合する',success:'調査に使える手掛かりとまだ分からない点を区別できました。',run:valleyRestoreAuditTrials.read.run,draw:drawNoticeLogicTable},
  'dm-valley-restore-audit-preserve':{button:'valley-restore-audit-trial',label:'三つの控えの条件を試す',success:'すでに届いた控えと、届かなかった記録の違いが分かりました。',run:valleyRestoreAuditTrials.preserve.run,draw:drawNoticeLogicTable},

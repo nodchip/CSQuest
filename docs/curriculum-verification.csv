@@ -987,3 +987,5 @@ DM-Security:topic:ka-core:6,valley-restore-audit,docs/valley-restore-audit-audit
 DM-Security:topic:non-core:9,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
 DM-Security:topic:non-core:10,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
 DM-Security:outcome:ka-core:4,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
+DM-Security:topic:ka-core:7,valley-safe-summary,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,docs/valley-safe-summary-audit.md
+DM-Security:outcome:ka-core:5,valley-safe-summary,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,docs/valley-safe-summary-audit.md

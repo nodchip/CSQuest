@@ -1560,3 +1560,5 @@ DM-Security:トピック:KA Core:6,valley-restore-audit,検証済み,監査の�
 DM-Security:トピック:Non-core:9,valley-restore-audit,検証済み,誤入力、同時更新と書込み権限を区別し、制約・取引・照合・独立した控えを使い分ける。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
 DM-Security:トピック:Non-core:10,valley-restore-audit,検証済み,別権限・独立のコピー、定期的な復旧テストと、事故時の隔離・復元の役割を選ぶ。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
 DM-Security:学習成果:KA Core:4,valley-restore-audit,検証済み,拒否・大量取得・更新・権限変更に必要な記録、別権限、途切れの通知、保存と確認の組み合わせを試す。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
+DM-Security:トピック:KA Core:7,valley-safe-summary,検証済み,重なりのある公開と少数の範囲が推測を許す可能性を確認し、目的に合わせた集計・審査・公開範囲を選ぶ。,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,実装時の教材照合
+DM-Security:学習成果:KA Core:5,valley-safe-summary,検証済み,八件で未記録、平均・中央値、村による分布、極端な値と元の記録を調べて解釈を選ぶ。,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,実装時の教材照合

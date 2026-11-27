@@ -142,6 +142,7 @@ import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
+import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3674,6 +3675,16 @@ export const newEntrances={
    {...scenario('元の記録が消えました。控えの保管条件の違いをどう調べますか？',valleyRestoreAuditTrials.preserve.choices,[valleyRestoreAuditTrials.preserve.answer],'誰が保管し、記録のどこまで届いたかを確認します。'),operationTrial:'dm-valley-restore-audit-preserve'},
    {...scenario('変化した記録を調べます。入力の誤り、同時の更新、無権限の変更を防ぐ方法はどれですか？',valleyRestoreAuditTrials.integrity.choices,[valleyRestoreAuditTrials.integrity.answer],'三つの問題で、値と操作に必要な制約を別々に考えます。'),operationTrial:'dm-valley-restore-audit-integrity'},
    {...scenario('記録を開けなくされ、支払いを求められました。谷はどんな備えと復旧を選びますか？',valleyRestoreAuditTrials.recovery.choices,[valleyRestoreAuditTrials.recovery.answer],'普段の台帳と同じ操作で書き換えられない控えを保ち、準備を試します。'),operationTrial:'dm-valley-restore-audit-recovery'},
+  ]},
+ 'valley-safe-summary':{region:'valley',title:'荷の記録を調べ、掲示する集計を選ぶ',goal:'初めて見る台帳の欠けや数の違いを調べ、掲示が伝えすぎない方法を選ぼう。',person:'yuno',
+  endingAlt:'市場の掲示板で旅人が谷の人たちに報告を示し、ユノが元の台帳を保管している。',
+  intro:'薬草を集めた人たちが、谷の荷の様子をもっと知りたいそうです。ユノは初めて届いた台帳を持ってきました。数字の意味を調べ、掲示してよい集計を決めましょう。',
+  lesson:'データ探索で件数・欠けた値・値の幅を確かめ、平均と中央値、集団別の違い、元の記録を見ます。掲示では個人の欄を外し、目的に必要な集計を選び、少数の集計や過去の公開と組み合わせたときに分かることを調べます。',
+  scenarios:[
+   {...scenario('谷で初めて受け取った八件の台帳を調べます。まずどんな調べ方をしますか？',valleySafeSummaryTrials.inspect.choices,[valleySafeSummaryTrials.inspect.answer],'空の欄と0束の違いを確かめ、先に元の記録を確認します。'),operationTrial:'dm-valley-safe-summary-inspect'},
+   {...scenario('束数を理解するため、いくつかの調べ方を選んで結果を比べてください。',valleySafeSummaryTrials.explore.choices,valleySafeSummaryTrials.explore.answer,'欠けた値、全体と村ごとの値、特に大きな値を調べます。'),operationTrial:'dm-valley-safe-summary-explore'},
+   {...scenario('東と西の集計を見ています。どのように違いを読み取りますか？',valleySafeSummaryTrials.compare.choices,[valleySafeSummaryTrials.compare.answer],'平均と中央値だけでなく、有効件数や極端な値も見ましょう。'),operationTrial:'dm-valley-safe-summary-compare'},
+   {...scenario('少ない範囲で分けた集計をいくつも出してほしいと言われました。何を調べて掲示しますか？',valleySafeSummaryTrials.release.choices,[valleySafeSummaryTrials.release.answer],'個々の欄を隠しても、過去の掲示と合わせて分かることがあると考えます。'),operationTrial:'dm-valley-safe-summary-release'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
