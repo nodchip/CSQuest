@@ -1209,7 +1209,7 @@ FPL-Code:学習成果:Non-core:5,FPL,FPL-Code,学習成果,Non-core,5,単純な�
 FPL-Constructs:トピック:Non-core:1,FPL,FPL-Constructs,トピック,Non-core,1,カプセル化,検証済み,名前付きのモジュール公開と、閉じ込めた状態を操作からのみ使える仕組みを確認する。,coverage-fpl-constructs.md,9,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,2,遅延評価と無限列,検証済み,有限列の生成数を比べ、無限列では必要時に作って先頭３個を取り出す。,coverage-fpl-constructs.md,10,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,検証済み,値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,部分,146の単一化、281の式評価。３者の比較は未評価。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,検証済み,束縛、条件失敗、評価結果を同じ印や式で区別する。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,部分,250・513の例外と後始末、513で継続と Maybe の固定模型。実言語の継続、一般のモナドや法則は未評価。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,部分,778の C3 順序、780のミックスイン。トレイト、多重メソッドと一般の実装は未評価。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,部分,779は公開操作情報から操作札を生成する模型。マクロやモデル駆動開発は要照合。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照

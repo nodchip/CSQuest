@@ -1,3 +1,4 @@
+import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -5163,6 +5164,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-three-rule-actions-roles":{button:'workshop-three-rule-actions-trial',label:"三つの仕事に合う操作を選ぶ",success:"操作が返すものの違いが分かりました。",run:workshopThreeRuleActionsTrials.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-rule-actions-expression":{button:'workshop-three-rule-actions-trial',label:"式の形と計算結果を比較する",success:"同じ値を表す二つの形を区別できました。",run:workshopThreeRuleActionsTrials.expression.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-rule-actions-check":{button:'workshop-three-rule-actions-trial',label:"条件が崩れたときの動きを選ぶ",success:"条件が崩れた地点を確認できました。",run:workshopThreeRuleActionsTrials.check.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reviewed-suggestions-request':{button:'workshop-reviewed-suggestions-trial',label:'提案してもらう処理の条件を選ぶ',success:'受付で必要な条件をまとめて伝えられました。',run:workshopReviewedSuggestionsTrials.request.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reviewed-suggestions-compare':{button:'workshop-reviewed-suggestions-trial',label:'提案を実際に試して選ぶ',success:'必要な処理を行い、受付順も保つ提案を選べました。',run:workshopReviewedSuggestionsTrials.compare.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reviewed-suggestions-review':{button:'workshop-reviewed-suggestions-trial',label:'採用の根拠と追加調査を選ぶ',success:'分かった範囲を、受付の人が分かる形で残せました。',run:workshopReviewedSuggestionsTrials.review.run,draw:drawNoticeLogicTable},

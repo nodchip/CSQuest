@@ -1,3 +1,4 @@
+import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
@@ -5168,6 +5169,15 @@ export const newEntrances={
    {...scenario('受付に必要な処理を提案してもらいます。何を伝えますか？',workshopReviewedSuggestionsTrials.request.choices,[workshopReviewedSuggestionsTrials.request.answer],'何を捨てるか、どの順で返すか、元の記録を変更してよいかを考えます。'),operationTrial:'fpl-workshop-reviewed-suggestions-request'},
    {...scenario('三つの提案を、空白と空欄、重複、順番を変えた例で比べましょう。どれを採用しますか？',workshopReviewedSuggestionsTrials.compare.choices,[workshopReviewedSuggestionsTrials.compare.answer],'試した結果と、候補が行う操作をどちらも確かめます。'),operationTrial:'fpl-workshop-reviewed-suggestions-compare'},
    {...scenario('提案が選べました。確認した範囲はどう残しますか？',workshopReviewedSuggestionsTrials.review.choices,[workshopReviewedSuggestionsTrials.review.answer],'実際に使った条件と、まだ決めていない入力の扱いを分けます。'),operationTrial:'fpl-workshop-reviewed-suggestions-review'},
+  ]},
+ 'workshop-three-rule-actions':{region:'workshop',title:"印を合わせる・条件を確かめる・値を出す",goal:"三つの仕事に合う操作を選ぼう。",person:'lira',
+  endingAlt:"見習いが印を照合し、条件の札と計算の道具を使い分ける。",
+  intro:"道具の印から種類と数を読み、予定と照らし合わせ、新しく加える分を計算します。",
+  lesson:"単一化は、項の形が合うよう変数を値と結び付けます。表明は成り立つはずの条件を検査し、式の評価は演算から値を得ます。",
+  scenarios:[
+   {...scenario("印から値を読み、条件を確かめ、数を計算するには何を使いますか？",workshopThreeRuleActionsTrials.roles.choices,[workshopThreeRuleActionsTrials.roles.answer],"結び付く値、成否、計算の答えを別々に見ます。"),operationTrial:"fpl-workshop-three-rule-actions-roles"},
+   {...scenario("4 + 2と6を照合する場合と、4 + 2を計算する場合を比べます。",workshopThreeRuleActionsTrials.expression.choices,[workshopThreeRuleActionsTrials.expression.answer],"式の形と値を分けます。"),operationTrial:"fpl-workshop-three-rule-actions-expression"},
+   {...scenario("個数は4だと表明しました。記録に5があるとどうなりますか？",workshopThreeRuleActionsTrials.check.choices,[workshopThreeRuleActionsTrials.check.answer],"表明は記録を直す操作でしょうか。"),operationTrial:"fpl-workshop-three-rule-actions-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
