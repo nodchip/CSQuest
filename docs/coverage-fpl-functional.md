@@ -45,7 +45,7 @@
 | 10 | Non-core | 共有部分式のラムダ式でグラフ簡約を例示 | ゲーム内の代替評価を検証済み | (λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。 |
 | 11 | Non-core | 入れ子のラムダ式を抽象機械で実行 | ゲーム内の代替評価を検証済み | 3を捕捉した関数を返し、4で呼び、SECDの制御と環境から7を得る。 |
 | 12 | Non-core | 狭義化・待機・意味的単一化を例示 | 部分 | 776で２規則に対する待機・枝分けと結果の等式条件を比較。一般の意味的単一化は未評価。 |
-| 13 | Non-core | 並行・逐次のバッファなどを用いた並行構文の例示 | 部分 | 178で一つの箱の送り手と受け手を交互に操作。実言語の構文や逐次との比較は未評価。 |
+| 13 | Non-core | 並行・逐次のバッファなどを用いた並行構文の例示 | ゲーム内の代替評価を検証済み | 同じ容量付きバッファに逐次と並行の送受信を行い、満杯と空の待ち、再開、受信順を選ぶ。 |
 
 `tests/tree-fold.test.js`、`tests/closure-boxes.test.js`、`tests/closure-machine.test.js`、`tests/evaluation-sharing.test.js`、`tests/graph-reduction.test.js`、`tests/narrowing.test.js`、`tests/evaluation-rescue.test.js`、`tests/lazy-stream.test.js`、`tests/semaphore-buffer.test.js` は各固定模型・操作を検査し、原典の範囲全体や学習効果を保証しない。
 
@@ -68,3 +68,5 @@
 依頼 `workshop-three-styles` の操作、検証、評価の範囲は[同じ灯りの箱を三つの作り方で扱う](workshop-three-styles-audit.md)を参照。
 
 依頼 `workshop-gathered-lanterns` の操作、検証、評価の範囲は[届いた灯りを場所ごとに集める](workshop-gathered-lanterns-audit.md)を参照。
+
+依頼 `workshop-shared-mailbox` の操作、検証、評価の範囲は[送る仕事と読む仕事で同じ箱を使う](workshop-shared-mailbox-audit.md)を参照。

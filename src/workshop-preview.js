@@ -47,6 +47,7 @@ import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
+import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5104,6 +5105,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-shared-mailbox-wait':{button:'workshop-shared-mailbox-trial',label:'容量がいっぱいの箱から一件読む',success:'Aが出るまでCを待たせ、空いた場所にCを入れられました。',run:workshopSharedMailboxTrials.wait.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-mailbox-schedules':{button:'workshop-shared-mailbox-trial',label:'一つの順と、二つの仕事の動きを比べる',success:'一人なら順を変え、二つの仕事なら受け手を進めて三件を届けられました。',run:workshopSharedMailboxTrials.schedules.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-mailbox-patterns':{button:'workshop-shared-mailbox-trial',label:'満杯と空を待つ方法を選ぶ',success:'札の順を保ち、受け渡せる仕事だけ先に進められました。',run:workshopSharedMailboxTrials.patterns.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-gathered-lanterns-order':{button:'workshop-gathered-lanterns-trial',label:'条件と集計の手順を組む',success:'準備済みを選び、重複を除いて、東2と西4を求められました。',run:workshopGatheredLanternsTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-gathered-lanterns-sequences':{button:'workshop-gathered-lanterns-trial',label:'処理の順を変えた結果を比べる',success:'同じ札を使っていても、処理の順番で西の合計が変わると分かりました。',run:workshopGatheredLanternsTrials.sequences.run,draw:drawNoticeLogicTable},
  'fpl-workshop-gathered-lanterns-styles':{button:'workshop-gathered-lanterns-trial',label:'二つの言語の反復と集約を比べる',success:'使う件数に応じて、一件ずつ進める方法と全件の処理を選べました。',run:workshopGatheredLanternsTrials.styles.run,draw:drawNoticeLogicTable},

@@ -1788,3 +1788,4 @@ FPL-Functional:学習成果:KA Core:9,workshop-gathered-lanterns,検証済み,�
 FPL-OOP:トピック:KA Core:11,workshop-gathered-lanterns,検証済み,集合、キーと値の表、順を保つ配列と反復子を準備・除外・集計に使い分ける。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:10,workshop-gathered-lanterns,検証済み,JavaScriptの配列とfunction*、Pythonのyield・filter・mapとreduceを使う二方式を照合する。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
 FPL-OOP:学習成果:KA Core:11,workshop-gathered-lanterns,検証済み,同じIDの準備済みを一件残し、集合、対応表、反復子を組んで東西の合計を求める。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
+FPL-Functional:学習成果:Non-core:13,workshop-shared-mailbox,検証済み,同じ容量付きバッファに逐次と並行の送受信を行い、満杯と空の待ち、再開、受信順を選ぶ。,docs/workshop-shared-mailbox-audit.md,tests/workshop-shared-mailbox.test.js,実装時の教材照合
