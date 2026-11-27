@@ -152,6 +152,7 @@ import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
+import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3786,6 +3787,16 @@ export const newEntrances={
    {...scenario('本館で4から3に更新しました。分館への伝令が止まった時の二つの読み方を試してください。',valleyPartitionedStorageTrials.reads.choices,valleyPartitionedStorageTrials.reads.answer,'分館が今の値を使う場合と、更新を確認するまで待つ場合を選びます。'),operationTrial:'dm-valley-partitioned-storage-reads'},
    {...scenario('同じ鍵の写しが三つあります。二つに書いて二つから読む場合、今答えられる場所が一つなら何を確かめますか？',valleyPartitionedStorageTrials.quorum.choices,[valleyPartitionedStorageTrials.quorum.answer],'書いた場所と読む場所が重なる条件と、応答の数が足りることを分けます。'),operationTrial:'dm-valley-partitioned-storage-quorum'},
    {...scenario('伝令が長く届かないとき、最新の更新と、それぞれの分館での応答をどう考えますか？',valleyPartitionedStorageTrials.law.choices,[valleyPartitionedStorageTrials.law.answer],'その場で返すときと、完了した更新を確かめるときに起きることを思い出します。'),operationTrial:'dm-valley-partitioned-storage-law'},
+  ]},
+ 'valley-graph-supplies':{region:'valley',title:'見本をたどり、冬と夏の棚の係を探す',goal:'採取した人と見本の関係をたどり、どの保存方法が仕事に合うか考えよう。',person:'yuno',
+  endingAlt:'谷の見本棚で、ユノと旅人が選んだ見本を並べ、集めた人を仲間に知らせる。',
+  intro:'谷の見本棚の札が増え、同じ人が別の見本を集めることも分かりました。冬と夏で見本をどこから受け取ったか、二つの関係を順にたどって調べます。',
+  lesson:'グラフでは頂点の間に向きや種類のある辺を持ち、関係を何段かたどります。一人の採取者から複数の経路が見つかる場合もあります。鍵でファイルを読む、関係をたどる、表の制約や取引を使うなど、必要な仕事に合わせて保存の仕組みを選びます。',
+  scenarios:[
+   {...scenario('採取した人、見本、見本棚のつながりを、どう記録すると調べられますか？',valleyGraphSuppliesTrials.model.choices,[valleyGraphSuppliesTrials.model.answer],'どれが一つの点で、どのつながりに向きと伝えることがあるかを考えます。'),operationTrial:'dm-valley-graph-supplies-model'},
+   {...scenario('採取者が集めた見本を経由して冬の棚へ行ける経路を三つ選んでください。アオは月草と星草、ビオは月草を集めます。冬の棚にはどちらの見本もあります。',valleyGraphSuppliesTrials.paths.choices,valleyGraphSuppliesTrials.paths.answer,'見本が棚に載っていても、その人から見本への辺もあるか調べます。'),operationTrial:'dm-valley-graph-supplies-paths'},
+   {...scenario('夏の棚には星草だけあります。冬と夏で、経路の数と違う採取者の数はどうなりますか？',valleyGraphSuppliesTrials.distinct.choices,[valleyGraphSuppliesTrials.distinct.answer],'同じ一人から複数の経路が続く場合があります。'),operationTrial:'dm-valley-graph-supplies-distinct'},
+   {...scenario('地図、見本のつながり、注文と出荷の台帳を整えます。どんな仕組みが合うか、何から考えますか？',valleyGraphSuppliesTrials.select.choices,[valleyGraphSuppliesTrials.select.answer],'欲しい情報に達する方法と、更新時に必要な規則を見ます。'),operationTrial:'dm-valley-graph-supplies-select'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -152,6 +152,7 @@ import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
+import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5037,6 +5038,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-graph-supplies-model':{button:'valley-graph-supplies-trial',label:'頂点、辺、経路を照合する',success:'関係の向きと種類を使う記録を選びました。',run:valleyGraphSuppliesTrials.model.run,draw:drawNoticeLogicTable},
+ 'dm-valley-graph-supplies-paths':{button:'valley-graph-supplies-trial',label:'冬の棚までの経路に辺があるか試す',success:'二種類の辺でつながるすべての経路を見つけられました。',run:valleyGraphSuppliesTrials.paths.run,draw:drawNoticeLogicTable},
+ 'dm-valley-graph-supplies-distinct':{button:'valley-graph-supplies-trial',label:'冬と夏で経路と採取者を数える',success:'経路の数と人の数を分けられました。',run:valleyGraphSuppliesTrials.distinct.run,draw:drawNoticeLogicTable},
+ 'dm-valley-graph-supplies-select':{button:'valley-graph-supplies-trial',label:'三つの保存の仕組みを仕事に合わせる',success:'目的ごとに向く保存先と調べる条件を選べました。',run:valleyGraphSuppliesTrials.select.run,draw:drawNoticeLogicTable},
+
  'dm-valley-partitioned-storage-placement':{button:'valley-partitioned-storage-trial',label:'二つの分割で棚ごとの回数を数える',success:'依頼が偏る分け方と、写しの役割を区別できました。',run:valleyPartitionedStorageTrials.placement.run,draw:drawNoticeLogicTable},
  'dm-valley-partitioned-storage-reads':{button:'valley-partitioned-storage-trial',label:'二つの応答方針を試す',success:'分断中の応答と復旧後の値を比べられました。',run:valleyPartitionedStorageTrials.reads.run,draw:drawNoticeLogicTable},
  'dm-valley-partitioned-storage-quorum':{button:'valley-partitioned-storage-trial',label:'クォーラムで応答数を比べる',success:'重なりと、決めた数の場所から応答が得られることを区別できました。',run:valleyPartitionedStorageTrials.quorum.run,draw:drawNoticeLogicTable},
