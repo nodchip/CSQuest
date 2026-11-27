@@ -85,6 +85,7 @@ import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
+import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5142,6 +5143,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-woven-records-select':{button:'workshop-woven-records-trial',label:'名前と型でポイントカットを組む',success:'条件を全て満たすメソッドを選べました。',run:workshopWovenRecordsTrials.select.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-woven-records-points':{button:'workshop-woven-records-trial',label:'call と execution の節目を区別する',success:'別々の節目の記録を確認できました。',run:workshopWovenRecordsTrials.points.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-woven-records-phases':{button:'workshop-woven-records-trial',label:'組み込む時点と設定変更を区別する',success:'三つの時点の扱いを整理できました。',run:workshopWovenRecordsTrials.phases.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-woven-records-logs':{button:'workshop-woven-records-trial',label:'実行ログとクラスファイルを照合する',success:'二通りで同じ記録が出ながら、元ファイルが保たれることを確かめました。',run:workshopWovenRecordsTrials.logs.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-advice-paths-scope':{button:'workshop-advice-paths-trial',label:'アスペクトとジョインポイントを決める',success:'書く操作の節目で共通の記録を使えました。',run:workshopAdvicePathsTrials.scope.run,draw:drawNoticeLogicTable},
  'fpl-workshop-advice-paths-paths':{button:'workshop-advice-paths-trial',label:'実行前・正常後・例外後・終了後を比べる',success:'二つの結果で、必要な記録がどれか分かりました。',run:workshopAdvicePathsTrials.paths.run,draw:drawNoticeLogicTable},
  'fpl-workshop-advice-paths-around':{button:'workshop-advice-paths-trial',label:'周囲のアドバイスから本体へ進む場合を選ぶ',success:'周囲の処理で保留し、書込みを行わずに結果を返せました。',run:workshopAdvicePathsTrials.around.run,draw:drawNoticeLogicTable},

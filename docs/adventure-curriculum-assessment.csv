@@ -1885,3 +1885,6 @@ FPL-Aspect:トピック:Non-core:2,workshop-advice-paths,検証済み,読む操�
 FPL-Aspect:トピック:Non-core:3a,workshop-advice-paths,検証済み,本体を実行する二例で、成功・例外の双方で実行前の記録が出ることを確かめる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
 FPL-Aspect:トピック:Non-core:3b,workshop-advice-paths,検証済み,正常後、例外後、両方で実行する終了後の記録を比べる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
 FPL-Aspect:トピック:Non-core:3c,workshop-advice-paths,検証済み,周囲から proceed する二例と、内側を呼ばずに保留の値を返す場合を比べる。,docs/workshop-advice-paths-audit.md,tests/workshop-advice-paths.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:4-本体,workshop-woven-records,検証済み,名前、型、定義場所、call・execution によって適用する実行上の節目を指定する。,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:4a,workshop-woven-records,検証済み,execution と call、within、メソッド名のパターンを組み合わせ、一つのメソッドで実行を確かめる。,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,実装時の教材照合
+FPL-Aspect:トピック:Non-core:5,workshop-woven-records,検証済み,静的なコンパイル時と動的なクラス読込み時を実際に比較し、すでに入った処理の設定変更と実行中の書換えも区別する。,docs/workshop-woven-records-audit.md,tests/workshop-woven-records.test.js,実装時の教材照合

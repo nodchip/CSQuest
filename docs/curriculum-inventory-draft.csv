@@ -1187,9 +1187,9 @@ FPL-Aspect:トピック:Non-core:2,FPL,FPL-Aspect,トピック,Non-core,2,ジョ
 FPL-Aspect:トピック:Non-core:3a,FPL,FPL-Aspect,トピック,Non-core,3a,実行前のアドバイス,検証済み,本体を実行する二例で、成功・例外の双方で実行前の記録が出ることを確かめる。,coverage-fpl-aspect.md,9,原典照合結果は監査記録参照
 FPL-Aspect:トピック:Non-core:3b,FPL,FPL-Aspect,トピック,Non-core,3b,正常・例外・終了後のアドバイス,検証済み,正常後、例外後、両方で実行する終了後の記録を比べる。,coverage-fpl-aspect.md,10,原典照合結果は監査記録参照
 FPL-Aspect:トピック:Non-core:3c,FPL,FPL-Aspect,トピック,Non-core,3c,周囲のアドバイス,検証済み,周囲から proceed する二例と、内側を呼ばずに保留の値を返す場合を比べる。,coverage-fpl-aspect.md,11,原典照合結果は監査記録参照
-FPL-Aspect:トピック:Non-core:4-本体,FPL,FPL-Aspect,トピック,Non-core,4-本体,ポイントカット,部分,323で選んだ操作の節目に記録を適用。一般の節目の集合と実言語は未評価。,coverage-fpl-aspect.md,12,原典照合結果は監査記録参照・番号を要確認
-FPL-Aspect:トピック:Non-core:4a,FPL,FPL-Aspect,トピック,Non-core,4a,ポイントカット指定子,部分,323で書込みまたは全操作を選ぶ固定例。実際の指定子や構文は未評価。,coverage-fpl-aspect.md,13,原典照合結果は監査記録参照
-FPL-Aspect:トピック:Non-core:5,FPL,FPL-Aspect,トピック,Non-core,5,静的・動的ウィービング,部分,1247で準備時・読込み時・実行中の織込みと、既存の処理の有効化を固定模型で比較。実処理系や一般的な実装は未評価。,coverage-fpl-aspect.md,14,原典照合結果は監査記録参照
+FPL-Aspect:トピック:Non-core:4-本体,FPL,FPL-Aspect,トピック,Non-core,4-本体,ポイントカット,検証済み,名前、型、定義場所、call・execution によって適用する実行上の節目を指定する。,coverage-fpl-aspect.md,12,原典照合結果は監査記録参照・番号を要確認
+FPL-Aspect:トピック:Non-core:4a,FPL,FPL-Aspect,トピック,Non-core,4a,ポイントカット指定子,検証済み,execution と call、within、メソッド名のパターンを組み合わせ、一つのメソッドで実行を確かめる。,coverage-fpl-aspect.md,13,原典照合結果は監査記録参照
+FPL-Aspect:トピック:Non-core:5,FPL,FPL-Aspect,トピック,Non-core,5,静的・動的ウィービング,検証済み,静的なコンパイル時と動的なクラス読込み時を実際に比較し、すでに入った処理の設定変更と実行中の書換えも区別する。,coverage-fpl-aspect.md,14,原典照合結果は監査記録参照
 FPL-Aspect:トピック:Non-core:6,FPL,FPL-Aspect,トピック,Non-core,6,注釈や IDE などの代替手段,部分,1248で手作業と注釈を読む生成ツールの固定模型を比較。実言語の注釈処理や IDE は未評価。,coverage-fpl-aspect.md,15,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:1,FPL,FPL-Code,トピック,Non-core,1,命令セット,部分,73で架空命令の実行。実 ISA や一般の命令生成は未評価。,coverage-fpl-code.md,9,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:2,FPL,FPL-Code,トピック,Non-core,2,制御フロー,部分,783で固定ループの条件分岐とジャンプを対応付ける。一般の生成は未評価。,coverage-fpl-code.md,10,原典照合結果は監査記録参照

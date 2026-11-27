@@ -85,6 +85,7 @@ import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
+import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4942,6 +4943,16 @@ export const newEntrances={
    {...scenario('書く時に同じ記録を付けますが、読むときは付けません。共通の処理と、適用する節目をどう置きますか？',workshopAdvicePathsTrials.scope.choices,[workshopAdvicePathsTrials.scope.answer],'どの種類の仕事に記録を使うか選びます。'),operationTrial:'fpl-workshop-advice-paths-scope'},
    {...scenario('書く本体が正常に戻る場合と、故障で例外が出る場合があります。実行前、結果別の後、どちらでも行う終了後をどう扱いますか？',workshopAdvicePathsTrials.paths.choices,[workshopAdvicePathsTrials.paths.answer],'本体を始める時点と、本体を終えた理由を分けます。'),operationTrial:'fpl-workshop-advice-paths-paths'},
    {...scenario('周囲の処理で保留と判断したら本体へ進みません。正常、故障、保留で本体はどう呼ばれますか？',workshopAdvicePathsTrials.around.choices,[workshopAdvicePathsTrials.around.answer],'本体に進む場合にだけ、内側の処理も動きます。'),operationTrial:'fpl-workshop-advice-paths-around'},
+  ]},
+ 'workshop-woven-records':{region:'workshop',title:'記録を付ける仕事を型と名前でしぼる',goal:'条件を満たす仕事だけを選び、いつ記録を組み込むか比べよう。',person:'lira',
+  endingAlt:'旅人とリラが木の台の二つの新しい銅印を見比べ、読むだけの机には手を加えずにいる。',
+  intro:'書く仕事には、名前や受け取る値が違うものがあります。書く処理の中でも、指定した形に合うものだけに記録を付けてください。先に組み込む場合と、道具を読み込むときに組み込む場合も比べます。',
+  lesson:'ポイントカットは、名前と型などの条件でジョインポイントを選びます。AspectJ では呼出し側の call と、実行する側の execution を区別できます。織り込みはコンパイル時やクラスの読込み時に行えます。組み込んだ処理を条件によって動かすことと、実行中にコードを差し替えることは別です。',
+  scenarios:[
+   {...scenario('名前が write で始まり、引数と戻り値が String のメソッドの実行にだけ記録を付けます。どの仕事を選びますか？',workshopWovenRecordsTrials.select.choices,[workshopWovenRecordsTrials.select.answer],'名前だけで選ばず、引数と結果の型を比べます。'),operationTrial:'fpl-workshop-woven-records-select'},
+   {...scenario('呼出し側の call とメソッドの execution の両方に記録を付けます。本体と合わせてどの順になりますか？',workshopWovenRecordsTrials.points.choices,[workshopWovenRecordsTrials.points.answer],'呼ぶ場所と、呼ばれてから入る場所を区別します。'),operationTrial:'fpl-workshop-woven-records-points'},
+   {...scenario('コンパイル時、JVM が読むとき、実行中に設定だけを変えるときで、組み込む時点はどう違いますか？',workshopWovenRecordsTrials.phases.choices,[workshopWovenRecordsTrials.phases.answer],'コードの組込みと、そのコードを使うかの設定を分けます。'),operationTrial:'fpl-workshop-woven-records-phases'},
+   {...scenario('AspectJ でコンパイル時と読込み時の二通りを実行します。実行ログと元のクラスファイルはどうなりますか？',workshopWovenRecordsTrials.logs.choices,[workshopWovenRecordsTrials.logs.answer],'実行したものと、保存されているファイルを別々に調べます。'),operationTrial:'fpl-workshop-woven-records-logs'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
