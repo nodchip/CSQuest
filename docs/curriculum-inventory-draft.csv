@@ -3352,20 +3352,20 @@ SEP-History:学習成果:KA Core:3,SEP,SEP-History,学習成果,KA Core,3,歴史
 SEP-History:学習成果:KA Core:4,SEP,SEP-History,学習成果,KA Core,4,先駆者・組織の貢献を特定,ゲーム内の代替評価を検証済み,ポーランドの研究者、ブレッチリー・パーク、ENIAC のプログラマー、米国国勢調査局、ベル研究所と IBM を資料と貢献に対応づける。,coverage-sep-history.md,25,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:5,SEP,SEP-History,学習成果,KA Core,5,重要な出来事の歴史的文脈を議論,ゲーム内の代替評価を検証済み,TRADIC、OS/360、GUI、プログラミング方法、初期のウイルス、インターネットと Web、事業、Y2K、携帯端末の資料から出来事の目的と普及の条件を選ぶ。,coverage-sep-history.md,26,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:6,SEP,SEP-History,学習成果,KA Core,6,大きな発展の前後の日常生活の比較,ゲーム内の代替評価を検証済み,個人の机と共用機での仕事の違いに続けて、ネットを使う前後の資料、連絡、注文と、接続・公開・記録の条件を比較する。,coverage-sep-history.md,27,原典照合結果は監査記録参照
-SEP-IP:トピック:CS Core:1,SEP,SEP-IP,トピック,CS Core,1,知的財産権,部分,956で著作権・特許・商標・営業秘密の保護対象と重なりを米国制度の固定例で比較。権利の全体や一般の事案は未評価。,coverage-sep-ip.md,9,原典照合結果は監査記録参照
-SEP-IP:トピック:CS Core:2,SEP,SEP-IP,トピック,CS Core,2,無形のデジタル知的財産,部分,956でデジタル文章の複製と物理媒体を区別。デジタル固有の性質や一般の例は未評価。,coverage-sep-ip.md,10,原典照合結果は監査記録参照
+SEP-IP:トピック:CS Core:1,SEP,SEP-IP,トピック,CS Core,1,知的財産権,検証済み,形のない作品、発明、出所の表示、管理する秘密の別々の利用や条件を比較し、許諾と例外を確かめる。,coverage-sep-ip.md,9,原典照合結果は監査記録参照
+SEP-IP:トピック:CS Core:2,SEP,SEP-IP,トピック,CS Core,2,無形のデジタル知的財産,検証済み,案内画像、プログラム、録音やデータの選択・配列を、記録する物の所有や公の事実と区別する。,coverage-sep-ip.md,10,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:3,SEP,SEP-IP,トピック,CS Core,3,法的基礎,部分,1304で米国憲法の立法権限と著作権法の対象・権利と制限を読み分ける。米国外や制度全体は未評価。,coverage-sep-ip.md,11,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:4,SEP,SEP-IP,トピック,CS Core,4,代表的なライセンス,部分,269で MIT・GPL-3.0、399で CC BY・BY-NC の固定条件を比較。他の条項・利用形態は未評価。,coverage-sep-ip.md,12,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:5,SEP,SEP-IP,トピック,CS Core,5,剽窃と著作者,検証済み,課題の規則と再利用許諾を区別し、ひな形の作者とチームの変更を明示する。[検証記録](guide-release-duty-audit.md),coverage-sep-ip.md,13,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:6,SEP,SEP-IP,トピック,KA Core,6,哲学的基礎,未照合,関連体験は未確認。,coverage-sep-ip.md,14,原典照合結果は監査記録参照
-SEP-IP:トピック:KA Core:7,SEP,SEP-IP,トピック,KA Core,7,著作権・特許・営業秘密・商標,部分,956で米国制度に基づく各保護対象と重なり、秘密の独立発見を比較。要件・期間・救済や一般の事案は未評価。,coverage-sep-ip.md,15,原典照合結果は監査記録参照
+SEP-IP:トピック:KA Core:7,SEP,SEP-IP,トピック,KA Core,7,著作権・特許・営業秘密・商標,検証済み,四種類が守る対象、権利が重なる場合、独立した発見、秘密管理、特許の公開や地域・期間を比べる。,coverage-sep-ip.md,15,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:8,SEP,SEP-IP,トピック,KA Core,8,著作権の限界,部分,957で米国フェアユースの４要因と判決例を整理。first sale、一般の事案や法域ごとの条件は未評価。,coverage-sep-ip.md,16,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:9,SEP,SEP-IP,トピック,KA Core,9,著作権執行に関わる法律・条約,未照合,関連体験は未確認。,coverage-sep-ip.md,17,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:10,SEP,SEP-IP,トピック,KA Core,10,海賊版・DRM 等,未照合,関連体験は未確認。,coverage-sep-ip.md,18,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:11,SEP,SEP-IP,トピック,KA Core,11,オープンソース運動の道徳・法的基礎,部分,959で利用・改変・再配布の自由と架空の条件、商用制限・表示・同条件を比較。運動の歴史、倫理的対立や実ライセンスの全条項は未評価。,coverage-sep-ip.md,19,原典照合結果は監査記録参照
 SEP-IP:トピック:KA Core:12,SEP,SEP-IP,トピック,KA Core,12,他者のデータを用いるシステム,部分,1267で他者の絵を学習資料とする架空の模型の来歴・条件・生成物を確認。実際の権利や法域別の判断は未評価。,coverage-sep-ip.md,20,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:1,SEP,SEP-IP,学習成果,CS Core,1,デジタル著作権侵害の法令・判例を説明し批評,部分,957で米国 Google 対 Oracle 判決の限定された結論を確認。判例の自由な批評や他法域・判例は未評価。,coverage-sep-ip.md,26,原典照合結果は監査記録参照
-SEP-IP:学習成果:CS Core:2,SEP,SEP-IP,学習成果,CS Core,2,無形のデジタル知的財産の例を特定,部分,956でデジタル文章と記録媒体を区別。一般の例と自由な説明は未評価。,coverage-sep-ip.md,27,原典照合結果は監査記録参照
+SEP-IP:学習成果:CS Core:2,SEP,SEP-IP,学習成果,CS Core,2,無形のデジタル知的財産の例を特定,ゲーム内の代替評価を検証済み,デジタル地図、プログラム、録音などを記録媒体や利用契約から分け、何が保護対象に関係するか選ぶ。,coverage-sep-ip.md,27,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:3,SEP,SEP-IP,学習成果,CS Core,3,目的に合うソフトウェアライセンスを選択,部分,269は改変ソース配布の２条件を比較。399は販売用の画像素材であり、ソフトウェアライセンスの選定ではない。一般の選定は未評価。,coverage-sep-ip.md,28,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:4,SEP,SEP-IP,学習成果,CS Core,4,著作物の合法的・倫理的利用を擁護,部分,399で販売用の絵の条件と表示を比較し、1267で架空の許諾と来歴を確認。実事案の法的判断や自由な擁護は未評価。,coverage-sep-ip.md,29,原典照合結果は監査記録参照
 SEP-IP:学習成果:CS Core:5,SEP,SEP-IP,学習成果,CS Core,5,ライセンスの意図と実装を解釈,部分,269で表示・変更明示・許諾の３条件を比較。全条項と自由な解釈は未評価。,coverage-sep-ip.md,30,原典照合結果は監査記録参照
@@ -3374,7 +3374,7 @@ SEP-IP:学習成果:CS Core:7,SEP,SEP-IP,学習成果,CS Core,7,剽窃検出の�
 SEP-IP:学習成果:CS Core:8,SEP,SEP-IP,学習成果,CS Core,8,言換え・著者偽装・不適切な出典等を特定,部分,270で４つの固定例を比較。一般の判定は未評価。,coverage-sep-ip.md,33,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:9,SEP,SEP-IP,学習成果,KA Core,9,適切な文脈で哲学的基礎を議論,未照合,関連体験は未確認。,coverage-sep-ip.md,34,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:10,SEP,SEP-IP,学習成果,KA Core,10,ソフトウェア特許の対立点を区別,未照合,関連体験は未確認。,coverage-sep-ip.md,35,原典照合結果は監査記録参照
-SEP-IP:学習成果:KA Core:11,SEP,SEP-IP,学習成果,KA Core,11,権利の保護と義務を比較,部分,956で４種の対象と秘密の独立発見を比較。各権利の義務・範囲・期間の体系的比較は未評価。,coverage-sep-ip.md,36,原典照合結果は監査記録参照
+SEP-IP:学習成果:KA Core:11,SEP,SEP-IP,学習成果,KA Core,11,権利の保護と義務を比較,ゲーム内の代替評価を検証済み,複製・配布、発明の実施、出所を示す印、秘密の取得と開示について、調べる権利や条件を対応づける。,coverage-sep-ip.md,36,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:12,SEP,SEP-IP,学習成果,KA Core,12,法的保護の根拠を説明,部分,1304で米国憲法の進歩を促す権限と著作権法の一部を対応付ける。自由な説明や他法域・権利は未評価。,coverage-sep-ip.md,37,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:13,SEP,SEP-IP,学習成果,KA Core,13,fair use と first sale による分析,部分,957で米国フェアユースの要因を整理。first sale と個別事案の法的分析は未評価。,coverage-sep-ip.md,38,原典照合結果は監査記録参照
 SEP-IP:学習成果:KA Core:14,SEP,SEP-IP,学習成果,KA Core,14,オープンソース運動の目的と他分野への影響,部分,959で自由ソフトウェアの４つの自由とオープンソース定義の一部を比較。歴史・他分野への影響や自由な説明は未評価。,coverage-sep-ip.md,39,原典照合結果は監査記録参照

@@ -75,6 +75,7 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
+import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4989,6 +4990,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-rights-exhibit-digital':{button:'guide-rights-exhibit-trial',label:'形のない作品と記録する道具を区別する',success:'同じ道具に記録されても使う条件が異なると分かりました',run:guideRightsExhibitTrials.digital.run,draw:drawNoticeLogicTable},
+ 'sep-guide-rights-exhibit-classify':{button:'guide-rights-exhibit-trial',label:'保護の種類と守るものを対応づける',success:'四種類の保護の対象を区別できました',run:guideRightsExhibitTrials.classify.run,draw:drawNoticeLogicTable},
+ 'sep-guide-rights-exhibit-emblem':{button:'guide-rights-exhibit-trial',label:'同じ印に関わる二つの役割を調べる',success:'絵としての表現と、出所を示す印を区別できました',run:guideRightsExhibitTrials.emblem.run,draw:drawNoticeLogicTable},
+ 'sep-guide-rights-exhibit-publication':{button:'guide-rights-exhibit-trial',label:'公開した特許と、秘密にして守る情報を比べる',success:'どんな保護がどの条件で続くかを確認できました',run:guideRightsExhibitTrials.publication.run,draw:drawNoticeLogicTable},
+ 'sep-guide-rights-exhibit-obligations':{button:'guide-rights-exhibit-trial',label:'どんな利用にどんな条件が付くか調べる',success:'配布や利用に関わる確認を種類ごとに選べました',run:guideRightsExhibitTrials.obligations.run,draw:drawNoticeLogicTable},
+ 'sep-guide-rights-exhibit-exhibit':{button:'guide-rights-exhibit-trial',label:'展示する資料と配る資料の範囲を決める',success:'工房と来場者の両方が扱い方を確かめられる展示になりました',run:guideRightsExhibitTrials.exhibit.run,draw:drawNoticeLogicTable},
+
  'archive-history-perspectives-practices':{button:'archive-history-perspectives-trial',label:'違う場所の技術と暮らしを比べる',success:'同じような道具でも違う仕事に役立ったと分かりました',run:archiveHistoryPerspectivesTrials.practices.run,draw:drawNoticeLogicTable},
  'archive-history-perspectives-milestones':{button:'archive-history-perspectives-trial',label:'部品、互換性、共有する標準を対応させる',success:'技術の変化を三つの観点で整理できました',run:archiveHistoryPerspectivesTrials.milestones.run,draw:drawNoticeLogicTable},
  'archive-history-perspectives-ranges':{button:'archive-history-perspectives-trial',label:'試作、製品、普及と運用の記録を比べる',success:'資料が示す時期と変化を分けて説明できました',run:archiveHistoryPerspectivesTrials.ranges.run,draw:drawNoticeLogicTable},

@@ -75,6 +75,7 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
+import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3210,6 +3211,18 @@ export const newEntrances={
    {...scenario('部品の数の伸びについての見通しを、設計の目標にした人と、費用や使う仕事も別に見た人がいます。なぜ違う見方をしたかを考えます。',archiveHistoryPerspectivesTrials.change.choices,[archiveHistoryPerspectivesTrials.change.answer],'観測した量と、その結果を何に使うかを分けます。'),operationTrial:'archive-history-perspectives-change'},
    {...scenario('AI を使うと事務の一部が変わるという人と、新しい仕事で人を支えるという人がいます。昔の書庫や事務の変化と比べ、どう調べますか？',archiveHistoryPerspectivesTrials.work.choices,[archiveHistoryPerspectivesTrials.work.answer],'減る作業や増える仕事、結果を確かめる人を考えます。'),operationTrial:'archive-history-perspectives-work'},
    {...scenario('今の書庫では机の端末でも遠い設備でも計算します。部品やプログラム、仕事の歴史から、これから使う技術についてどう考えますか？',archiveHistoryPerspectivesTrials.trends.choices,[archiveHistoryPerspectivesTrials.trends.answer],'どこで何が役立ち、どんな人が使えるかを含めて考えます。'),operationTrial:'archive-history-perspectives-trends'},
+  ]},
+ 'guide-rights-exhibit':{region:'guide',title:'案内の絵・仕組み・印を守る方法を調べる',goal:'何を守る権利かを分け、展示や配布の条件を作品ごとに確かめる',person:'marta',
+  endingAlt:'旅人とマルタが工房の展示で地図の複製、発明した道具と工房の印を別々に並べる',
+  intro:'工房の展示に、描いた地図、案内装置、工房の印が届きました。見せること、同じ物を作ること、持ち帰れるように配ることでは、必要な許可も違いそうです。何を誰が調べるか考えましょう。',
+  lesson:'同じ品にも、創作した表現、発明、商品などの出所、秘密の情報を守る仕組みがそれぞれ関わります。記録する道具を持つこと、読んで使うこと、コピーを配ることを分け、権利、期間と地域、許諾の条件を確認します。',
+  scenarios:[
+   {...scenario('案内の地図の画像、録音、案内のプログラム、町で読める目録が一つの道具に入っています。何を持ち、どんな利用ができるかを分けて考えます。',guideRightsExhibitTrials.digital.choices,[guideRightsExhibitTrials.digital.answer],'入れ物と、中に記録した作品、情報の出所と使う条件を分けます。'),operationTrial:'sep-guide-rights-exhibit-digital'},
+   {...sequence('米国の制度の例を参考にします。創作した表現、技術上の発明、商品などの出所、価値があり秘密として管理する情報の順に、合うものを選んでください。',guideRightsExhibitTrials.classify.choices,guideRightsExhibitTrials.classify.answer,'何を守る仕組みかに注目します。'),operationTrial:'sep-guide-rights-exhibit-classify'},
+   {...scenario('工房の印は独創的な絵でもあり、商品を作る工房を示すためにも使っています。絵を配る場合と、別の工房の品に印を付ける場合はどう考えますか？',guideRightsExhibitTrials.emblem.choices,[guideRightsExhibitTrials.emblem.answer],'表現をコピーすることと、商品がどこから来たと思われるかを見ます。'),operationTrial:'sep-guide-rights-exhibit-emblem'},
+   {...scenario('公開された特許の資料を読みました。別の工房は製法を秘密にしています。同じ技術を独自に作った場合や、別の場所で使う場合には何を見ますか？',guideRightsExhibitTrials.publication.choices,[guideRightsExhibitTrials.publication.answer],'発明の公開、認められた範囲と、秘密を保つための条件を区別します。'),operationTrial:'sep-guide-rights-exhibit-publication'},
+   {...scenario('展示の記録を持ち帰りたい人や、作る手順を自分の工房で使いたい人もいます。行動によって何を聞いたり調べたりする必要がありますか？',guideRightsExhibitTrials.obligations.choices,[guideRightsExhibitTrials.obligations.answer],'許可を出せる相手と、いつどこでどのように使うかを考えます。'),operationTrial:'sep-guide-rights-exhibit-obligations'},
+   {...scenario('展示で見せる資料と、見学した人が持ち帰る資料を用意します。どのように表示すると、見た人も使える範囲が分かりますか？',guideRightsExhibitTrials.exhibit.choices,[guideRightsExhibitTrials.exhibit.answer],'何の資料かと、どんな条件で複製してよいかを確認します。'),operationTrial:'sep-guide-rights-exhibit-exhibit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

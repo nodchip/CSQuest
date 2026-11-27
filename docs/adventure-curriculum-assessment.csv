@@ -1459,3 +1459,8 @@ SEP-History:学習成果:CS Core:1,archive-history-perspectives,検証済み,Min
 SEP-History:学習成果:CS Core:2,archive-history-perspectives,検証済み,ムーアの法則を研究開発の目標にする見方と適用条件を見直す見方、AI で減る作業と人を支える仕事の条件を比較する。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
 SEP-History:学習成果:KA Core:3,archive-history-perspectives,検証済み,切り替え素子、小型化、機種間の互換性と通信の標準、処理を端末や遠隔設備に分ける傾向を資料に対応づける。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
 SEP-History:学習成果:KA Core:5,archive-history-perspectives,検証済み,TRADIC、OS/360、GUI、プログラミング方法、初期のウイルス、インターネットと Web、事業、Y2K、携帯端末の資料から出来事の目的と普及の条件を選ぶ。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-IP:トピック:CS Core:1,guide-rights-exhibit,検証済み,形のない作品、発明、出所の表示、管理する秘密の別々の利用や条件を比較し、許諾と例外を確かめる。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
+SEP-IP:トピック:CS Core:2,guide-rights-exhibit,検証済み,案内画像、プログラム、録音やデータの選択・配列を、記録する物の所有や公の事実と区別する。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:7,guide-rights-exhibit,検証済み,四種類が守る対象、権利が重なる場合、独立した発見、秘密管理、特許の公開や地域・期間を比べる。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:2,guide-rights-exhibit,検証済み,デジタル地図、プログラム、録音などを記録媒体や利用契約から分け、何が保護対象に関係するか選ぶ。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:11,guide-rights-exhibit,検証済み,複製・配布、発明の実施、出所を示す印、秘密の取得と開示について、調べる権利や条件を対応づける。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
