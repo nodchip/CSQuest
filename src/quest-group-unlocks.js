@@ -48,7 +48,8 @@ const chains={
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
   ['tree','treeorders','bst-delete','avlbranches','quickstones'],
-  ['complexity','lowerbound','hash','shelfresize','bloomjourney','scrollretrieval','bayesscrolls']
+  ['complexity','lowerbound','hash','shelfresize','bloomjourney','scrollretrieval','bayesscrolls'],
+  ['history-calculation']
  ],
  windmill:[['village','reliability','energy-window'],['scatter'],['patterns','prefix']],
  valley:[

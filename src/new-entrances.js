@@ -75,6 +75,7 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
+import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3116,6 +3117,20 @@ export const newEntrances={
    {...scenario('町の掲示を別の会社に移す場合、資料を持ち出せるか分かりません。小さな村では他の回線が選べるとは限りません。何を先に試しますか？',guideNetworkAccessTrials.resilience.choices,[guideNetworkAccessTrials.resilience.answer],'費用や会社の選択、記録の移し方と、回線が止まった時の案内を考えます。'),operationTrial:'sep-guide-network-access-resilience'},
    {...scenario('インターネットで町の情報や学校の資料を読み、住民が意見を伝えます。接続できることが、人の権利に関わると説明するなら、どんな理由になりますか？',guideNetworkAccessTrials.rights.choices,[guideNetworkAccessTrials.rights.answer],'権利を実際に使うために必要なものと、地域で適用される制度を考えます。'),operationTrial:'sep-guide-network-access-rights'},
    {...scenario('今度は、声が届きにくい地区にも知らせや意見を伝える機会を広げます。便利さを保ちつつ、今の案を利用できない人にはどんな手段を残しますか？',guideNetworkAccessTrials.commitment.choices,[guideNetworkAccessTrials.commitment.answer],'接続する条件と、その手段がなくてもできることを考えます。'),operationTrial:'sep-guide-network-access-commitment'},
+  ]},
+ 'archive-calculation-instruments':{region:'archive',title:'電子計算機より前の道具を展示する',goal:'資料を比べ、日や数、計算する手順をどんな方法で表したか調べる',person:'aoi',
+  endingAlt:'アオイと見習いが、古い歯車の破片と再現した装置、時計を分けて書庫の展示に並べる',
+  intro:'書庫に、石の配置を写した紙、歯車の破片、時計、計算の巻物が集まりました。電子計算機が生まれる前、何をどう調べたか分かるように展示しましょう。',
+  lesson:'日や時間を測る道具、手で計算する手順や表、機械や記号で計算する考え方は、それぞれ別の問題に使われました。残った破片、設計や証明、実際に動いた装置を区別し、誰が作り、どこで使ったかを資料から確かめます。',
+  scenarios:[
+   {...scenario('ストーンヘンジの石を調べると、至点の太陽の方向と対応する配置があります。展示では、どのことまで言えますか？',archiveCalculationInstrumentsTrials.alignment.choices,[archiveCalculationInstrumentsTrials.alignment.answer],'観察できる配置と、その配置を作った理由を分けます。'),operationTrial:'archive-calculation-instruments-alignment'},
+   {...scenario('古いギリシャのアンティキティラ装置の破片に、歯車と文字が残っています。どんな調べ方で、何が分かると書きますか？',archiveCalculationInstrumentsTrials.gears.choices,[archiveCalculationInstrumentsTrials.gears.answer],'歯車が一周する間隔や、それを天体の周期と比べることを考えます。'),operationTrial:'archive-calculation-instruments-gears'},
+   {...scenario('ソールズベリー大聖堂の時計にも歯車があります。天体の動きを表した道具と並べる時、どう説明しますか？',archiveCalculationInstrumentsTrials.clock.choices,[archiveCalculationInstrumentsTrials.clock.answer],'同じ部品があっても、何を測り誰が使うかは違います。'),operationTrial:'archive-calculation-instruments-clock'},
+   {...scenario('船や観測に使う多くの数を、何人かで計算して表にしたとします。計算する人と表を使う人が、正しい値を共有できるようにするにはどうしますか？',archiveCalculationInstrumentsTrials.handTables.choices,[archiveCalculationInstrumentsTrials.handTables.answer],'数を作る、確かめる、使う仕事を分けて考えます。'),operationTrial:'archive-calculation-instruments-handTables'},
+   {...sequence('長さ30と18の両方を、ぴったり測れる一番長い物差しをユークリッドの方法で求めます。短い長さを引いて残りと比べる札を順に選びましょう。',archiveCalculationInstrumentsTrials.commonMeasure.choices,archiveCalculationInstrumentsTrials.commonMeasure.answer,'長いほうを引き算の残りに取り替えて考えます。'),operationTrial:'archive-calculation-instruments-commonMeasure'},
+   {...scenario('解析機関の設計と、ラブレスが付けた注記を読みます。どんなことをする構想で、何が実際に動いたと説明できますか？',archiveCalculationInstrumentsTrials.engine.choices,[archiveCalculationInstrumentsTrials.engine.answer],'設計図、書いた手順、当時動いたことの証拠を比べます。'),operationTrial:'archive-calculation-instruments-engine'},
+   {...scenario('ゲーデル、チャーチ、チューリングが調べたことを並べます。記号の規則や抽象的な機械の資料は、実際に作った機械とどう違いますか？',archiveCalculationInstrumentsTrials.theory.choices,[archiveCalculationInstrumentsTrials.theory.answer],'何を証明できるかを調べることと、計算の手順を表すモデルを比べます。'),operationTrial:'archive-calculation-instruments-theory'},
+   {...scenario('ツーゼが作った装置の記録に、電気で部品を動かして接点を切り替えたとあります。歯車だけの道具や真空管を使う機械と比べ、何を示しますか？',archiveCalculationInstrumentsTrials.relays.choices,[archiveCalculationInstrumentsTrials.relays.answer],'電気を使うことと、実際にどう切り替えるかを区別します。'),operationTrial:'archive-calculation-instruments-relays'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

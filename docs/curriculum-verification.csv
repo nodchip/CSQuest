@@ -872,3 +872,4 @@ SEP-Context:topic:ka-core:5,guide-network-access,docs/guide-network-access-audit
 SEP-Context:topic:ka-core:6,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
 SEP-Context:outcome:ka-core:10,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
 SEP-Context:outcome:ka-core:11,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
+SEP-History:topic:ka-core:3,archive-calculation-instruments,docs/archive-calculation-instruments-audit.md,tests/archive-calculation-instruments.test.js,docs/archive-calculation-instruments-audit.md

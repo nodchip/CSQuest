@@ -3340,7 +3340,7 @@ SEP-Ethical-Analysis:学習成果:KA Core:9,SEP,SEP-Ethical-Analysis,学習成�
 SEP-Ethical-Analysis:学習成果:KA Core:10,SEP,SEP-Ethical-Analysis,学習成果,KA Core,10,複数の倫理的枠組みでジレンマを分析,ゲーム内の代替評価を検証済み,三案について結果と地区別割合を計算し、約束、本人の選択、関係や合意の条件からも評価する。,coverage-sep-ethical-analysis.md,32,原典照合結果は監査記録参照
 SEP-History:トピック:CS Core:1,SEP,SEP-History,トピック,CS Core,1,ハードウェア・ソフトウェア・人や組織の歴史,部分,依頼363で解析機関の注記、ENIAC を準備した女性たち、CERN での Web 提案を時系列で扱う。歴史全体は未対応,coverage-sep-history.md,9,原典照合結果は監査記録参照
 SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在・異なる社会的文脈・将来における歴史の役割,部分,依頼363で人々の仕事と組織の目的に触れる。複数の社会的文脈と現在・将来への影響の比較は未対応,coverage-sep-history.md,10,原典照合結果は監査記録参照
-SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,部分,依頼363で1843年の解析機関の注記を紹介。他の古代・機械式・理論史は未対応,coverage-sep-history.md,11,原典照合結果は監査記録参照
+SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,coverage-sep-history.md,11,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:4,SEP,SEP-History,トピック,KA Core,4,初期の現代計算機,部分,依頼363で1945年の ENIAC の仕事を紹介。他の機械・組織・文脈は未対応,coverage-sep-history.md,12,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,未照合,対応例を要照合。,coverage-sep-history.md,13,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,部分,依頼363で1989年の Web 提案を紹介。ネットワーク、標準、ブラウザーなどの発展は未対応,coverage-sep-history.md,14,原典照合結果は監査記録参照

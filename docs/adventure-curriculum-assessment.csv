@@ -1445,3 +1445,4 @@ SEP-Context:トピック:KA Core:5,guide-network-access,検証済み,回線の�
 SEP-Context:トピック:KA Core:6,guide-network-access,検証済み,実際の都市・農村、所得区分の利用推計を読み、料金、機器、技能、言葉や安全など格差が重なる条件と代替手段を調べる。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:10,guide-network-access,検証済み,接続の異なる町と村、所得区分の推計を比較し、学び、仕事、行政手続、文化の発信と参加に使える条件を選ぶ。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:11,guide-network-access,検証済み,情報を得る、意見を表明する、学ぶ、社会に参加する機会と接続を関係づけ、具体的な義務は適用される制度に沿って確認する。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
+SEP-History:トピック:KA Core:3,archive-calculation-instruments,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,docs/archive-calculation-instruments-audit.md,tests/archive-calculation-instruments.test.js,実装時の教材照合

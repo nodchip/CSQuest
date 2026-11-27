@@ -75,6 +75,7 @@ import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
+import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4982,6 +4983,15 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-calculation-instruments-alignment':{button:'archive-calculation-instruments-trial',label:'配置の証拠と目的を区別する',success:'観察したものと、そこから調べたいことを分けられました',run:archiveCalculationInstrumentsTrials.alignment.run,draw:drawNoticeLogicTable},
+ 'archive-calculation-instruments-gears':{button:'archive-calculation-instruments-trial',label:'歯車の周期と資料から分かることを調べる',success:'発見された物と、復元して調べたことを区別できました',run:archiveCalculationInstrumentsTrials.gears.run,draw:drawNoticeLogicTable},
+ 'archive-calculation-instruments-clock':{button:'archive-calculation-instruments-trial',label:'時計と天体を示す道具を比べる',success:'歯車が表すものを道具ごとに確かめられました',run:archiveCalculationInstrumentsTrials.clock.run,draw:drawNoticeLogicTable},
+ 'archive-calculation-instruments-handTables':{button:'archive-calculation-instruments-trial',label:'数の表を作り確かめる人の仕事を選ぶ',success:'手作業でたくさん計算できる仕組みを考えられました',run:archiveCalculationInstrumentsTrials.handTables.run},
+ 'archive-calculation-instruments-commonMeasure':{button:'archive-calculation-instruments-trial',label:'共通に測れる長さを求める順を試す',success:'共通に割り切れる長さを保って調べられました',run:archiveCalculationInstrumentsTrials.commonMeasure.run},
+ 'archive-calculation-instruments-engine':{button:'archive-calculation-instruments-trial',label:'解析機関の設計と手順を照合する',success:'計算の構想と、当時の装置の状態を区別できました',run:archiveCalculationInstrumentsTrials.engine.run},
+ 'archive-calculation-instruments-theory':{button:'archive-calculation-instruments-trial',label:'計算の理論が調べたことを選ぶ',success:'理論ごとの問いと、装置を作る仕事を分けられました',run:archiveCalculationInstrumentsTrials.theory.run,draw:drawNoticeLogicTable},
+ 'archive-calculation-instruments-relays':{button:'archive-calculation-instruments-trial',label:'リレーが電気と機械を組み合わせる点を調べる',success:'切り替えを行う部品で装置を比べられました',run:archiveCalculationInstrumentsTrials.relays.run},
+
  'sep-guide-network-access-use':{button:'guide-network-access-trial',label:'利用の推計と地域の違いを読む',success:'集計で分かることと住民ごとの事情を区別できました',run:guideNetworkAccessTrials.use.run,draw:drawNoticeLogicTable},
  'sep-guide-network-access-barriers':{button:'guide-network-access-trial',label:'回線だけでは分からない使いにくさを調べる',success:'人や地域によって条件が重なることを確かめられました',run:guideNetworkAccessTrials.barriers.run},
  'sep-guide-network-access-opportunities':{button:'guide-network-access-trial',label:'接続が暮らしの機会に関わることを調べる',success:'地域をまたいでどんな機会が変わるかを比べられました',run:guideNetworkAccessTrials.opportunities.run,draw:drawNoticeLogicTable},
