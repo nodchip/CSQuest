@@ -559,3 +559,4 @@ HCI-Evaluation:outcome:ka-core:5,guide-sign-study,docs/guide-sign-study-audit.md
 HCI-Evaluation:outcome:ka-core:6,guide-sign-study,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,docs/guide-sign-study-audit.md
 HCI-Evaluation:topic:ka-core:2.a,guide-study-findings,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,docs/guide-study-findings-audit.md
 HCI-Evaluation:topic:ka-core:2.d,guide-study-findings,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,docs/guide-study-findings-audit.md
+HCI-Evaluation:topic:ka-core:3.c,guide-study-review,docs/endgame-study-review-audit.md,tests/endgame-study-review.test.js,docs/endgame-study-review-audit.md

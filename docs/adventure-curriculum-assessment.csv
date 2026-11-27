@@ -1143,3 +1143,4 @@ HCI-Evaluation:学習成果:KA Core:5,guide-sign-study,検証済み,目的、誘
 HCI-Evaluation:学習成果:KA Core:6,guide-sign-study,検証済み,二案を操作し、架空の利用者の観察、助けの有無を分けた集計、この試行に限った報告を選ぶ。実利用者への試験は評価外。,docs/guide-sign-study-audit.md,tests/guide-sign-study.test.js,実装時の教材照合
 HCI-Evaluation:トピック:KA Core:2a,guide-study-findings,検証済み,発言と推測を分け、一つの発言に二つの分類を付ける。共通の意味をテーマにし、別の経験で範囲を見直す。,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,実装時の教材照合
 HCI-Evaluation:トピック:KA Core:2d,guide-study-findings,検証済み,対象と方法、所見と根拠、範囲と次の変更を報告に含め、観察した目的や状況から利用者の代表像を選ぶ。,docs/guide-study-findings-audit.md,tests/guide-study-findings.test.js,実装時の教材照合
+HCI-Evaluation:トピック:KA Core:3c,guide-study-review,検証済み,架空の審査窓口に計画を提出し、指摘への修正、再提出、承認通知を経て募集を始める。承認と本人の同意を区別する。,docs/endgame-study-review-audit.md,tests/endgame-study-review.test.js,実装時の教材照合
