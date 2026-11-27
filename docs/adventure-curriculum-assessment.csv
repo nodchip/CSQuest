@@ -1451,3 +1451,4 @@ SEP-History:学習成果:KA Core:4,archive-early-computers,検証済み,ポー�
 SEP-History:トピック:KA Core:5,archive-personal-computers,検証済み,マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。,docs/archive-personal-computers-audit.md,tests/archive-personal-computers.test.js,実装時の教材照合
 SEP-History:トピック:KA Core:6,archive-network-history,検証済み,ARPANET などのネットワークと TCP/IP、CERN の Web、初期のブラウザーと標準、検索・商取引、分散処理を区別する。,docs/archive-network-history-audit.md,tests/archive-network-history.test.js,実装時の教材照合
 SEP-History:学習成果:KA Core:6,archive-network-history,検証済み,個人の机と共用機での仕事の違いに続けて、ネットを使う前後の資料、連絡、注文と、接続・公開・記録の条件を比較する。,docs/archive-network-history-audit.md,tests/archive-network-history.test.js,実装時の教材照合
+SEP-History:トピック:KA Core:7,archive-mobile-cloud,検証済み,携帯ネット、スマートフォン、モバイル送金、クラウドの特徴と SaaS・PaaS・IaaS、遠隔保存、交流や記録の保護を比較する。,docs/archive-mobile-cloud-audit.md,tests/archive-mobile-cloud.test.js,実装時の教材照合

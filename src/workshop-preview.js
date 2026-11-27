@@ -79,6 +79,7 @@ import {archiveCalculationInstrumentsTrials} from './archive-calculation-instrum
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
+import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4986,6 +4987,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-mobile-cloud-portable':{button:'archive-mobile-cloud-trial',label:'持ち歩く機器の使い方を比べる',success:'端末とサービスの違いを確かめられました',run:archiveMobileCloudTrials.portable.run,draw:drawNoticeLogicTable},
+ 'archive-mobile-cloud-payments':{button:'archive-mobile-cloud-trial',label:'携帯電話を使った送金の条件を調べる',success:'暮らしの中で何が使う条件になったかを比べられました',run:archiveMobileCloudTrials.payments.run,draw:drawNoticeLogicTable},
+ 'archive-mobile-cloud-cloud':{button:'archive-mobile-cloud-trial',label:'クラウドで使う資源の特徴を選ぶ',success:'離れた設備を使う方法の違いを調べられました',run:archiveMobileCloudTrials.cloud.run,draw:drawNoticeLogicTable},
+ 'archive-mobile-cloud-models':{button:'archive-mobile-cloud-trial',label:'SaaS、PaaS、IaaS に合う使い方を選ぶ',success:'管理する役割の違いを分けられました',run:archiveMobileCloudTrials.models.run,draw:drawNoticeLogicTable},
+ 'archive-mobile-cloud-continuity':{button:'archive-mobile-cloud-trial',label:'つながらない時に帳面を使う条件を決める',success:'通信と記録を合わせる手順を確認できました',run:archiveMobileCloudTrials.continuity.run},
+ 'archive-mobile-cloud-social':{button:'archive-mobile-cloud-trial',label:'携帯の交流と、記録を守る条件を比べる',success:'暮らしでの使いやすさと守る記録を比べられました',run:archiveMobileCloudTrials.social.run,draw:drawNoticeLogicTable},
+
  'archive-network-history-networks':{button:'archive-network-history-trial',label:'網同士を結ぶ通信と使うサービスを比べる',success:'網をつなぐ規則と、上でできる仕事を区別できました',run:archiveNetworkHistoryTrials.networks.run,draw:drawNoticeLogicTable},
  'archive-network-history-hypertext':{button:'archive-network-history-trial',label:'Web で離れた文書を開く条件を選ぶ',success:'リンクの名前と文書や通信を組み合わせられました',run:archiveNetworkHistoryTrials.hypertext.run,draw:drawNoticeLogicTable},
  'archive-network-history-browsers':{button:'archive-network-history-trial',label:'初期のブラウザーと Web が広まった条件を比べる',success:'公開され共通の条件で使える仕組みに気づけました',run:archiveNetworkHistoryTrials.browsers.run,draw:drawNoticeLogicTable},

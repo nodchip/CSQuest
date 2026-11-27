@@ -79,6 +79,7 @@ import {archiveCalculationInstrumentsTrials} from './archive-calculation-instrum
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
+import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3170,6 +3171,18 @@ export const newEntrances={
    {...scenario('書庫の目録を探すことと、遠い店の注文を受けることを、何台かの計算機で行います。仕事を分ける場合の良い点と、調べることは何でしょうか？',archiveNetworkHistoryTrials.distributed.choices,[archiveNetworkHistoryTrials.distributed.answer],'別の場所にある計算機で記録がどう変わるか考えます。'),operationTrial:'archive-network-history-distributed'},
    {...scenario('検索の会社や、ネットで品を注文できる店が増えた頃、投資の期待も変わりました。どのように事業の記録と利用する人の変化を比べますか？',archiveNetworkHistoryTrials.firms.choices,[archiveNetworkHistoryTrials.firms.answer],'新しい仕事ができることと、続けられる企業かを分けます。'),operationTrial:'archive-network-history-firms'},
    {...scenario('書庫を訪ねたり手紙を送ったりする方法と、リンクや電子メールを使う方法を、来館者に試してもらいます。どんなことを比べますか？',archiveNetworkHistoryTrials.compare.choices,[archiveNetworkHistoryTrials.compare.answer],'仕事の速さや範囲の変化と、利用に必要な条件を調べます。'),operationTrial:'archive-network-history-compare'},
+  ]},
+ 'archive-mobile-cloud':{region:'archive',title:'持ち歩く道具と遠くの帳面を比べる',goal:'端末と遠い計算機がそれぞれ担う仕事と、その使われ方を調べる',person:'aoi',
+  endingAlt:'書庫でアオイと旅人が携帯できる地図と台に置いた資料を比べ、記録のある場所を確認する',
+  intro:'今度の展示には、外に持って出て通信できる道具が届きました。道具を持つ人と、遠くの設備を使う人の暮らしに、どんな変化があったかを調べましょう。',
+  lesson:'携帯の道具と回線、遠くで共有する設備は、地域ごとに違う仕事や交流に使われました。クラウドで何を貸してもらうかを分け、記録を守る人、通信がないときの手段や社会での使い方を確認します。',
+  scenarios:[
+   {...scenario('日本の iモードと、タッチ画面や Web を組み合わせたスマートフォンの資料があります。広がり方を比べるとき、どんな条件を見ますか？',archiveMobileCloudTrials.portable.choices,[archiveMobileCloudTrials.portable.answer],'携帯の道具のほかに、回線やアプリ、用途と地域を見ます。'),operationTrial:'archive-mobile-cloud-portable'},
+   {...scenario('ケニアでは携帯電話で送金し、近くの代理店などで現金を扱う仕組みが広まりました。何を見れば、どんな条件で使えたか分かりますか？',archiveMobileCloudTrials.payments.choices,[archiveMobileCloudTrials.payments.answer],'通信と端末だけでなく、お金を使う仕事や持ち込める場所を考えます。'),operationTrial:'archive-mobile-cloud-payments'},
+   {...scenario('別の場所の設備を使えるそうです。固定した一台を借りる場合と、クラウドで資源を使う場合にどんな違いがありますか？',archiveMobileCloudTrials.cloud.choices,[archiveMobileCloudTrials.cloud.answer],'共有すること、必要に応じて設備を使えること、利用した量を記録することを考えます。'),operationTrial:'archive-mobile-cloud-cloud'},
+   {...sequence('完成して運用されるアプリを使うこと、自分のアプリを載せること、計算や保存の基盤から使うことの順に、合う説明を並べます。',archiveMobileCloudTrials.models.choices,archiveMobileCloudTrials.models.answer,'どこから自分で用意し、どこまで貸してもらうかを見ます。'),operationTrial:'archive-mobile-cloud-models'},
+   {...scenario('書庫から離れると通信が途切れます。持ち歩く道具で開いた帳面について、通信がない時と戻った時に何を確かめますか？',archiveMobileCloudTrials.continuity.choices,[archiveMobileCloudTrials.continuity.answer],'端末にある資料と、遠くにありまだ届いていない資料を区別します。'),operationTrial:'archive-mobile-cloud-continuity'},
+   {...scenario('離れていても同じ掲示で交流できます。本人が端末で選ぶ範囲と、遠くの設備を運営する人の仕事について、何を比べますか？',archiveMobileCloudTrials.social.choices,[archiveMobileCloudTrials.social.answer],'いつでも話せることと、写真や位置を誰に渡すかを分けます。'),operationTrial:'archive-mobile-cloud-social'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -12,7 +12,7 @@
 | 4 | KA Core | 初期の現代計算機 | 検証済み | ボンブの先行研究・設計と運用、ENIAC の回路と計算準備、UNIVAC I の調査集計、TRADIC、IBMのSystem/360とOS/360を比べる。 |
 | 5 | KA Core | PC の時代 | 検証済み | マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。 |
 | 6 | KA Core | インターネットの時代 | 検証済み | ARPANET などのネットワークと TCP/IP、CERN の Web、初期のブラウザーと標準、検索・商取引、分散処理を区別する。 |
-| 7 | KA Core | モバイル・クラウドの時代 | 未照合 | 対応例を要照合。 |
+| 7 | KA Core | モバイル・クラウドの時代 | 検証済み | 携帯ネット、スマートフォン、モバイル送金、クラウドの特徴と SaaS・PaaS・IaaS、遠隔保存、交流や記録の保護を比較する。 |
 | 8 | KA Core | AI の時代 | 部分 | 依頼363で1955・1980・2012・2017年の４つの文献を扱う。多様な研究系統や社会的文脈を含む時代全体は未対応 |
 
 ## 例示学習成果
@@ -35,3 +35,5 @@
 依頼 `archive-personal-computers` の操作、検証、評価の範囲は[一人の机で計算する道具を展示する](archive-personal-computers-audit.md)を参照。
 
 依頼 `archive-network-history` の操作、検証、評価の範囲は[離れた書庫をつなぐ記録を展示する](archive-network-history-audit.md)を参照。
+
+依頼 `archive-mobile-cloud` の操作、検証、評価の範囲は[持ち歩く道具と遠くの帳面を比べる](archive-mobile-cloud-audit.md)を参照。
