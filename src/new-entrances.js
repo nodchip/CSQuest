@@ -33,6 +33,7 @@ import {lampTestTrials} from './observatory-lamp-test.js';
 import {lightLimitTrials} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials} from './observatory-stream-integrals.js';
+import {orbitLightTrials} from './observatory-orbit-lights.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2553,6 +2554,17 @@ export const newEntrances={
    {...scenario('水門の光の強さは 2t cos(t²)。時刻０から１までに受け取る符号付きの合計を、余弦の中身を置き換えて計算します。どの式と上下端を用いますか？',integralWorkTrials.substitution.choices,[integralWorkTrials.substitution.answer],'t² の変化率を確かめ、同じ変数で積分の式と両端を表します。'),operationTrial:'msf-stream-integral-substitution'},
    {...scenario('別の灯りの強さは t eᵗ。時刻０から１までの合計を求めます。積の微分規則から原始関数を組み立てるとどの手順になりますか？',integralWorkTrials.parts.choices,[integralWorkTrials.parts.answer],'t eᵗ を微分し、t eᵗ に加わる余分な項を調べます。'),operationTrial:'msf-stream-integral-parts'},
    {...scenario('観測所の模型では、雨の強さ x は０から１までにあり、確率密度は 2x です。雨が弱すぎず強すぎない 1/4 から 3/4 の間に入る確率をどう求めますか？',integralWorkTrials.density.choices,[integralWorkTrials.density.answer],'密度を縦の高さにして、1/4 と 3/4 の間の面積を求めます。'),operationTrial:'msf-stream-integral-density'},
+  ]},
+ 'observatory-orbit-lights':{region:'observatory',title:'回る灯りが描く軌道を選ぶ',goal:'時刻や角度から灯りの位置を求め、仕掛けごとの軌道を比べる',person:'sena',
+  endingAlt:'セナたちが観測所の中庭で、楕円のレールと広がるらせんの灯りを見守る',
+  intro:'中庭に、小さな灯りが回る仕掛けを作るよ。角度を変えると、灯りはどう進むのかな。楕円、車輪の跡、らせんの三つを描いてみよう。',
+  lesson:'媒介変数表示では、一つの時刻や角度から二つの座標を求めます。極座標では角度と半径で位置を指定し、x = r cos θ、y = r sin θ で直交座標へ移せます。どちらの表示でも、同じ曲線上をたどる向きや速さを別に考えられます。',
+  scenarios:[
+   {...scenario('円盤上の光の位置を、時刻 t ごとの x = 3 cos t、y = 2 sin t で表します。二つの式の t をどちらも −t や 2t に置き換えると、描く形や動き方はどう変わりますか？',orbitLightTrials.ellipse.choices,[orbitLightTrials.ellipse.answer],'一番外側の x と y は変わりません。時刻が増えると最初にどちらへ動くか比べます。'),operationTrial:'msf-orbit-light-ellipse'},
+   {...scenario('半径１の車輪が滑らずに回ります。縁の光は x = t − sin t、y = 1 − cos t をたどります。角度 t が０、π、2π のときの位置を順番に比べると、どうなりますか？',orbitLightTrials.rolling.choices,[orbitLightTrials.rolling.answer],'回転による動きに、車輪全体が進む距離 t を加えます。'),operationTrial:'msf-orbit-light-rolling'},
+   {...scenario('中心からの距離と角度で灯りを指定します。角度は右向きから反時計回りに測ります。r が負でも使えるとして、(−2, π/2) と (2, 3π/2) はどこを指しますか？',orbitLightTrials.signs.choices,[orbitLightTrials.signs.answer],'x = r cos θ、y = r sin θ にそれぞれ入れて比べます。'),operationTrial:'msf-orbit-light-signs'},
+   {...scenario('針を回しながら、中心からの距離 r を角度 θ と同じだけ増やします。r = θ、角度は０から 2π です。位置はどう変わりますか？',orbitLightTrials.spiral.choices,[orbitLightTrials.spiral.answer],'一周すると向きは元に戻ります。最初と最後で中心からの距離も同じか調べます。'),operationTrial:'msf-orbit-light-spiral'},
+   {...scenario('別の仕掛けは r = 2 sin θ に従って、角度０から π まで光を動かします。直交座標へ置き換えると、光はどんな形を描きますか？',orbitLightTrials.convert.choices,[orbitLightTrials.convert.answer],'両辺に r を掛けると、r² と r sin θ を直交座標に置き換えられます。'),operationTrial:'msf-orbit-light-convert'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

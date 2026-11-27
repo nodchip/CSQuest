@@ -33,6 +33,7 @@ import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js'
 import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integrals.js';
+import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4984,6 +4985,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-orbit-light-ellipse':{button:'observatory-orbit-lights-trial',label:'楕円の形と進む向きを調べる',success:'同じ形を異なる時間や向きでたどれると確かめました',run:orbitLightTrials.ellipse.run,draw:drawOrbitLight},
+ 'msf-orbit-light-rolling':{button:'observatory-orbit-lights-trial',label:'車輪の縁の光を追う',success:'車輪の進みと回転を合わせた軌跡を確かめられました',run:orbitLightTrials.rolling.run,draw:drawOrbitLight},
+ 'msf-orbit-light-signs':{button:'observatory-orbit-lights-trial',label:'負の半径を直交座標へ移す',success:'二通りの指定が同じ位置になることを確かめられました',run:orbitLightTrials.signs.run},
+ 'msf-orbit-light-spiral':{button:'observatory-orbit-lights-trial',label:'角度とともに光を外へ動かす',success:'角度と半径の両方で位置が決まることを確かめられました',run:orbitLightTrials.spiral.run,draw:drawOrbitLight},
+ 'msf-orbit-light-convert':{button:'observatory-orbit-lights-trial',label:'極座標の輪を直交座標で描く',success:'極座標の式から輪の中心と半径を求められました',run:orbitLightTrials.convert.run,draw:drawOrbitLight},
  'msf-stream-integral-sums':{button:'observatory-stream-integrals-trial',label:'分割と長方形の和を比べる',success:'回数を増やしたときの変位の近似を比べられました',run:integralWorkTrials.sums.run,draw:drawIntegralSums},
  'msf-stream-integral-antiderivatives':{button:'observatory-stream-integrals-trial',label:'区間で積んだ量と原始関数を分ける',success:'定積分の値と原始関数の集まりを区別できました',run:integralWorkTrials.antiderivatives.run},
  'msf-stream-integral-signed':{button:'observatory-stream-integrals-trial',label:'逆向きと正向きの移動を合わせる',success:'変位と道のりを別々に求められました',run:integralWorkTrials.signed.run},

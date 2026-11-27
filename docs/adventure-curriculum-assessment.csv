@@ -1279,3 +1279,6 @@ MSF-Calculus:学習成果:KA Core:3a,observatory-stream-integrals,検証済み,�
 MSF-Calculus:学習成果:KA Core:3b,observatory-stream-integrals,検証済み,三角関数の合成に対する置換積分と、指数関数との積に対する部分積分を選ぶ。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:3c,observatory-stream-integrals,検証済み,端点を動かした積分の導関数と、固定区間に原始関数の端点差を使う手順を比べる。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:3d,observatory-stream-integrals,検証済み,符号が変わる速度から変位と道のりを別々に求め、密度の面積を確率に結びつける。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:4,observatory-orbit-lights,検証済み,楕円とサイクロイド、負の半径、らせんと原点を通る輪を、等しい縮尺の座標図と説明で比較。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:4a,observatory-orbit-lights,検証済み,楕円の時刻を変えた向きと速さを選び、車輪の縁で媒介変数の値から三点の位置を求める。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:4b,observatory-orbit-lights,検証済み,負の半径や周期を含む位置を特定し、らせんの点や円の中心を直交座標へ変換する。,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,実装時の教材照合

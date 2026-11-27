@@ -706,3 +706,6 @@ MSF-Calculus:outcome:ka-core:3.a,observatory-stream-integrals,docs/observatory-s
 MSF-Calculus:outcome:ka-core:3.b,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
 MSF-Calculus:outcome:ka-core:3.c,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
 MSF-Calculus:outcome:ka-core:3.d,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
+MSF-Calculus:topic:ka-core:4,observatory-orbit-lights,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,docs/observatory-orbit-lights-audit.md
+MSF-Calculus:outcome:ka-core:4.a,observatory-orbit-lights,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,docs/observatory-orbit-lights-audit.md
+MSF-Calculus:outcome:ka-core:4.b,observatory-orbit-lights,docs/observatory-orbit-lights-audit.md,tests/observatory-orbit-lights.test.js,docs/observatory-orbit-lights-audit.md

@@ -1,7 +1,8 @@
-export function drawQuestChart(report,{caption:description,ticks,verticalTicks=[[0,0],[0.5,50],[1,100]],series}){
+export function drawQuestChart(report,{caption:description,ticks,verticalTicks=[[0,0],[0.5,50],[1,100]],series,equalScale=false}){
  const document=report.ownerDocument;
  const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
- const width=Math.min(480,Math.max(150,report.clientWidth-18)),height=164;
+ const width=Math.min(equalScale?300:480,Math.max(150,report.clientWidth-18));
+ const height=equalScale?width-12:164;
  canvas.width=width;
  canvas.height=height;
  canvas.setAttribute('aria-hidden','true');
@@ -30,6 +31,7 @@ export function drawQuestChart(report,{caption:description,ticks,verticalTicks=[
    }
    ctx.stroke();
   }
+  if(marker==='none')continue;
   for(const [horizontal,vertical] of points){
    const left=x(horizontal),top=y(vertical);
    if(marker==='square')ctx.fillRect(left-3,top-3,6,6);
