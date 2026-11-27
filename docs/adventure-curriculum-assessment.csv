@@ -1674,3 +1674,5 @@ FPL-Types:学習成果:KA Core:9,workshop-analysis-limits,検証済み,停止か
 FPL-Types:トピック:Non-core:12,workshop-safe-transform,検証済み,数、灯り、加算、分岐の閉じた式で、二つの性質とそれぞれが破れる場合を比較する。,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:15,workshop-safe-transform,検証済み,型が付く閉じた式、値か一手、進む前後の同じ型を選ぶ。自由な記述の代替。,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:16,workshop-safe-transform,検証済み,値、加算の中身と値、分岐の条件と枝を場合分けし、導出の帰納法と多段へつなぐ札を選ぶ。証明の自由記述の代替。,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:13,workshop-type-equations,検証済み,関数へ値を渡すときの等式を立て、分解・置換・衝突・出現検査を通して結果型を選ぶ。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合
+FPL-Types:学習成果:Non-core:17,workshop-type-equations,検証済み,型の制約を作る、分解と置換、誤り検査、置換を結果型に当てる各処理を札で組み立てる。コードの自由記述の代替。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合

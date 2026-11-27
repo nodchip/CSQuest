@@ -1100,3 +1100,5 @@ FPL-Types:outcome:ka-core:9,workshop-analysis-limits,docs/workshop-analysis-limi
 FPL-Types:topic:non-core:12,workshop-safe-transform,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,docs/workshop-safe-transform-audit.md
 FPL-Types:outcome:non-core:15,workshop-safe-transform,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,docs/workshop-safe-transform-audit.md
 FPL-Types:outcome:non-core:16,workshop-safe-transform,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,docs/workshop-safe-transform-audit.md
+FPL-Types:topic:non-core:13,workshop-type-equations,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,docs/workshop-type-equations-audit.md
+FPL-Types:outcome:non-core:17,workshop-type-equations,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,docs/workshop-type-equations-audit.md

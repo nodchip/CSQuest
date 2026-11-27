@@ -8,6 +8,7 @@ import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
+import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4102,6 +4103,16 @@ export const newEntrances={
    {...scenario('型のある式について進行を示します。数と灯り、1を足す式、分岐について、どんな場合に値か一手が得られますか？',workshopSafeTransformTrials.progress.choices,[workshopSafeTransformTrials.progress.answer],'型の付いた小さな部分式はすでに分かっているとして、値か一手かで場合分けします。'),operationTrial:'fpl-workshop-safe-transform-progress'},
    {...scenario('数を足す式の中身が進む場合と、分岐が一つの枝に進む場合で、型の保存を何から示しますか？',workshopSafeTransformTrials.preservation.choices,[workshopSafeTransformTrials.preservation.answer],'中身の元の型と、分岐を作るときに二つの枝に求めた型に注目します。'),operationTrial:'fpl-workshop-safe-transform-preservation'},
    {...sequence('進行と保存を使い、何手か進んだ先でも動けなくならない理由を組み立てます。三枚の札を順に並べてください。',workshopSafeTransformTrials.repeat.choices,workshopSafeTransformTrials.repeat.answer,'初めの型、各手で守る型、到達した式に適用する規則を考えます。'),operationTrial:'fpl-workshop-safe-transform-repeat'},
+  ]},
+ 'workshop-type-equations':{region:'workshop',title:'見えなくなった型の札を復元する',goal:'引数と結果の等式を作り、置き換えを続けて型を見つけよう。',person:'lira',
+  endingAlt:'工房でリラと旅人が、形の合う鍵と留め具を選び直し、つないだ道具を確かめる。',
+  intro:'工房の品に、入口や出口の型を示す札が残っていません。手順とつなぎ方から分かる条件を作って、道具と値の型を見つけましょう。どんな型を当てても条件が合わない札も見分けてください。',
+  lesson:'型推論では、式の作り方から型に必要な等式を集め、単一化で型変数を置き換えます。関数の等式は入口と出口に分けます。異なる基本型を同じにする条件や、自分自身を含む有限の型を求める条件は解けません。得られた置換を結果の型に当てると、その式の型が分かります。',
+  scenarios:[
+   {...scenario('同じ型を返す道具に灯りを渡します。道具に未知の型α、結果に未知のβを使って、どの等式を作りますか？',workshopTypeEquationsTrials.collect.choices,[workshopTypeEquationsTrials.collect.answer],'関数の入口には引数の型、出口には式の結果の型が入ります。'),operationTrial:'fpl-workshop-type-equations-collect'},
+   {...scenario('α→α と 灯り→β が同じ型です。関数の型をどう分け、αとβを何に決めますか？',workshopTypeEquationsTrials.solve.choices,[workshopTypeEquationsTrials.solve.answer],'入口どうし、出口どうしをそれぞれ整理します。先に求めた置換を残りにも使います。'),operationTrial:'fpl-workshop-type-equations-solve'},
+   {...scenario('αが数と灯りの両方である条件と、αが自分を中身に持つ袋である条件を調べます。有限の型を選ぶこの規則では何が起きますか？',workshopTypeEquationsTrials.errors.choices,[workshopTypeEquationsTrials.errors.answer],'基本型の食い違いと、自分を繰り返し含む場合を分けます。'),operationTrial:'fpl-workshop-type-equations-errors'},
+   {...sequence('この小さな式の推論器が行う三つの仕事を、最初から順に並べましょう。',workshopTypeEquationsTrials.order.choices,workshopTypeEquationsTrials.order.answer,'式と等式を調べた後、結果の型に置換を適用します。'),operationTrial:'fpl-workshop-type-equations-order'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
