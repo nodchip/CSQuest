@@ -144,6 +144,7 @@ import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
+import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3697,6 +3698,16 @@ export const newEntrances={
    {...scenario('氏名の欄を番号に替えました。知らない人に見せてもよいか、何を調べますか？',valleyCustodyAgreementTrials.anonymity.choices,[valleyCustodyAgreementTrials.anonymity.answer],'番号を氏名に結びつける表や、少人数の集計を使う場合も考えます。'),operationTrial:'dm-valley-custody-agreement-anonymity'},
    {...scenario('次の受付を作るとき、いつプライバシーを考え、どんな初期設定を決めますか？',valleyCustodyAgreementTrials.design.choices,[valleyCustodyAgreementTrials.design.answer],'用途と必要な項目から考え、最初の設定でも情報が広がりすぎないようにします。'),operationTrial:'dm-valley-custody-agreement-design'},
    {...scenario('台帳の使い方を変えると聞いた人に、なぜプライバシーのための仕組みを持つか伝えます。どう説明しますか？',valleyCustodyAgreementTrials.benefit.choices,[valleyCustodyAgreementTrials.benefit.answer],'本人が情報の扱いを確かめられることと、必要なサービスを使うことをつなげます。'),operationTrial:'dm-valley-custody-agreement-benefit'},
+  ]},
+ 'valley-collection-effects':{region:'valley',title:'村の台帳を一つに集める前に調べる',goal:'資料が集まると起きる社会の問題と、確認が必要な法律の条件を分けよう。',person:'yuno',
+  endingAlt:'谷の寄合でユノと旅人が預かった資料を確認し、知らせる範囲を話し合っている。',
+  intro:'各村の受取記録を大きな台帳に一つにまとめる案が出ました。村人と預かる係の立場から調べ、最後に現実のサービスの事例も読んで、考えをまとめましょう。',
+  lesson:'大勢の記録を集めると、元の目的からは想定されなかった新しい用途や、直接関わらなかった人への影響が広がります。社会の課題と、当てはまる法令で確認する条件を分け、資料で確かめられた結果と推測を区別します。',
+  scenarios:[
+   {...scenario('村が持つ記録を一つに集めると、何が変わりますか？',valleyCollectionEffectsTrials.scale.choices,[valleyCollectionEffectsTrials.scale.answer],'数が増えるほかに、資料を結びつけることや、記録に載りにくい人を考えます。'),operationTrial:'dm-valley-collection-effects-scale'},
+   {...scenario('大勢の記録を集めるときに起き得る社会の課題を三つ選んでください。',valleyCollectionEffectsTrials.social.choices,valleyCollectionEffectsTrials.social.answer,'信頼、参加しづらさ、記録が広がる相手を考えます。'),operationTrial:'dm-valley-collection-effects-social'},
+   {...scenario('EUの一般データ保護規則が適用されるとします。確認する法的な論点を三つ選んでください。',valleyCollectionEffectsTrials.legal.choices,valleyCollectionEffectsTrials.legal.answer,'何を伝え、どの目的で、どの範囲の情報を扱うかが関係します。'),operationTrial:'dm-valley-collection-effects-legal'},
+   {...scenario('現実の例を確認します。米国の連邦取引委員会（FTC）が調べた、Facebook のデータを使うアプリで起きたことを三つ選んでください。',valleyCollectionEffectsTrials.caseStudy.choices,valleyCollectionEffectsTrials.caseStudy.answer,'収集した情報と利用先を確認し、投票結果への影響と区別します。'),operationTrial:'dm-valley-collection-effects-caseStudy'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

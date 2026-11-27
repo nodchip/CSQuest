@@ -995,3 +995,6 @@ DM-SEP:topic:cs-core:4,valley-custody-agreement,docs/valley-custody-agreement-au
 DM-SEP:topic:cs-core:5,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
 DM-SEP:outcome:cs-core:2,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
 DM-SEP:outcome:cs-core:3,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:topic:cs-core:1,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md
+DM-SEP:outcome:cs-core:1,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md
+DM-SEP:outcome:cs-core:4,valley-collection-effects,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,docs/valley-collection-effects-audit.md

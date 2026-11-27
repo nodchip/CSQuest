@@ -144,6 +144,7 @@ import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
 import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
+import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5028,6 +5029,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-collection-effects-scale':{button:'valley-collection-effects-trial',label:'集める範囲の効果を確かめる',success:'調べられることと、影響が広がる条件を整理できました。',run:valleyCollectionEffectsTrials.scale.run},
+ 'dm-valley-collection-effects-social':{button:'valley-collection-effects-trial',label:'選んだ社会上の課題を確認する',success:'収集の規模が人の行動や受ける支援にどう影響するかを整理できました。',run:valleyCollectionEffectsTrials.social.run,draw:drawNoticeLogicTable},
+ 'dm-valley-collection-effects-legal':{button:'valley-collection-effects-trial',label:'選んだ法律の論点を確認する',success:'説明、目的、必要な情報の範囲を確認できました。',run:valleyCollectionEffectsTrials.legal.run,draw:drawNoticeLogicTable},
+ 'dm-valley-collection-effects-caseStudy':{button:'valley-collection-effects-trial',label:'資料が根拠になる三つの結果を整理する',success:'識別、友人への広がり、選挙向け利用を確認できました。',run:valleyCollectionEffectsTrials.caseStudy.run,draw:drawNoticeLogicTable},
+
  'dm-valley-custody-agreement-parties':{button:'valley-custody-agreement-trial',label:'台帳に関わる人の希望を整理する',success:'預かる責任と人ごとの目的を整理できました。',run:valleyCustodyAgreementTrials.parties.run,draw:drawNoticeLogicTable},
  'dm-valley-custody-agreement-sharing':{button:'valley-custody-agreement-trial',label:'選んだ三つの対応を試す',success:'受取、集計、宣伝に使う情報を分けられました。',run:valleyCustodyAgreementTrials.sharing.run,draw:drawNoticeLogicTable},
  'dm-valley-custody-agreement-anonymity':{button:'valley-custody-agreement-trial',label:'三つの種類の公開範囲を比べる',success:'対応表の有無や他の記録で個人と結び付く場合を分けられました。',run:valleyCustodyAgreementTrials.anonymity.run,draw:drawNoticeLogicTable},

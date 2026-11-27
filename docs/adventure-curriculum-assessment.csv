@@ -1568,3 +1568,6 @@ DM-SEP:トピック:CS Core:4,valley-custody-agreement,検証済み,預かる側
 DM-SEP:トピック:CS Core:5,valley-custody-agreement,検証済み,受取番号と約束した集計の提供、元の用途にない宣伝の保留を操作する。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
 DM-SEP:学習成果:CS Core:2,valley-custody-agreement,検証済み,本人が知り、訂正し、情報を必要な範囲で扱わせることが、サービス利用と不利益の減少を支える理由を選ぶ。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
 DM-SEP:学習成果:CS Core:3,valley-custody-agreement,検証済み,固定の台帳で配達係、調査員、商人、本人と管理係の類似と違いを確認し、三つの提供方法を判断する。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:トピック:CS Core:1,valley-collection-effects,検証済み,広い収集とデータの結合、参加しない人への影響、元の目的外の利用の範囲を選択で比べる。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
+DM-SEP:学習成果:CS Core:1,valley-collection-effects,検証済み,社会上は信頼・参加・影響の拡大を、GDPR が適用される法的条件の例では透明性・目的の限定・最小化を選び分類する。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
+DM-SEP:学習成果:CS Core:4,valley-collection-effects,検証済み,Facebook のデータを使う GSRApp の事例一つで、知らされた範囲を超える識別、使わなかった友人への収集、選挙向けの分析・利用を資料から選ぶ。,docs/valley-collection-effects-audit.md,tests/valley-collection-effects.test.js,実装時の教材照合
