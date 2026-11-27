@@ -23,9 +23,10 @@ const groups = [
  {id:'expressions', title:'計算札を組み立てる', quests:['archive-expression-precedence','archive-expression-association','archive-expression-evaluate']},
  {id:'versions', title:'道案内帳の版を整える', quests:['archive-version-snapshot','archive-version-merge','archive-version-release']},
  {id:'history-calculation',title:'計算の道具と作った人を調べる',quests:['archive-calculation-instruments','archive-early-computers']},
- {id:'history-networks',title:'一人の机から書庫をつなぐ',quests:['archive-personal-computers']},
+ {id:'history-networks',title:'一人の机から書庫をつなぐ',quests:['archive-personal-computers','archive-network-history']},
 ];
 const prerequisites={
+ 'archive-network-history':['archive-personal-computers'],
  'archive-early-computers':['archive-calculation-instruments'],
  'archive-listjourney-compare':['archive-listjourney-mutable','archive-listjourney-persistent'],
  'archive-bloomjourney-candidate':['archive-bloomjourney-register','archive-bloomjourney-absent'],

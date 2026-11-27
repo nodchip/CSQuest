@@ -78,6 +78,7 @@ import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
+import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3157,6 +3158,18 @@ export const newEntrances={
    {...scenario('画面で押したものに応じて、違う仕事が始まります。対象を組み合わせる考え方と、手順を順に書く考え方を、展示でどう比べますか？',archivePersonalComputersTrials.paradigm.choices,[archivePersonalComputersTrials.paradigm.answer],'何を一つの単位にし、操作で何が起きると考えたかを調べます。'),operationTrial:'archive-personal-computers-paradigm'},
    {...scenario('小さな部品の数は増えていくと予測されたそうです。すべての仕事の速さも同じ割合で良くなると説明できますか？',archivePersonalComputersTrials.growth.choices,[archivePersonalComputersTrials.growth.answer],'予測した量と、仕事をする速さや電力が変わる理由を分けます。'),operationTrial:'archive-personal-computers-growth'},
    {...scenario('古い道具には、1999年を99と書く記録が残っています。100年の区切りで何を調べれば、日付が関係する仕事を続けられますか？',archivePersonalComputersTrials.dates.choices,[archivePersonalComputersTrials.dates.answer],'保存している値、年の比べ方、別の装置へ渡した記録を見ます。'),operationTrial:'archive-personal-computers-dates'},
+  ]},
+ 'archive-network-history':{region:'archive',title:'離れた書庫をつなぐ記録を展示する',goal:'ネットワーク、Web、ブラウザーと遠い場所からできる仕事を比べる',person:'aoi',
+  endingAlt:'アオイたちが離れた書庫の絵を結び、二人の来館者が同じ資料を別の場所で開く',
+  intro:'離れた書庫にある巻物を、道を歩かずに読みたいと言った人がいました。網と網をつなぎ、名前とリンクで資料を開けるようになるまで、どんなことがあったか調べましょう。',
+  lesson:'違う網をつなぐ通信の規則があり、その上で Web の文書をリンクして開けます。ブラウザーや共通の形式と、遠くのサーバーで行う仕事が、資料、連絡、買い物を変えました。ネットが使えるか、記録の扱いがどう変わったかも調べます。',
+  scenarios:[
+   {...scenario('一つの地域の中だけで使う網と、違う種類の網をまたいで届けるときの約束を調べます。これらは文書を表示する道具とどう違いますか？',archiveNetworkHistoryTrials.networks.choices,[archiveNetworkHistoryTrials.networks.answer],'データを届けることと、届いた文書を表示することを区別します。'),operationTrial:'archive-network-history-networks'},
+   {...scenario('CERN で離れた計算機を使う人たちが、研究の資料をリンクして開こうと考えました。名前を知って別の場所の資料を読むには、何を組み合わせますか？',archiveNetworkHistoryTrials.hypertext.choices,[archiveNetworkHistoryTrials.hypertext.answer],'資料の名前、内容、届け方と表示を考えます。'),operationTrial:'archive-network-history-hypertext'},
+   {...scenario('古いブラウザーと、多くの人が後に使えるようになったブラウザーの資料を並べます。何が変わり、何を共通にしたかを調べましょう。',archiveNetworkHistoryTrials.browsers.choices,[archiveNetworkHistoryTrials.browsers.answer],'表示するアプリと、同じ文書を開くための規則を比べます。'),operationTrial:'archive-network-history-browsers'},
+   {...scenario('書庫の目録を探すことと、遠い店の注文を受けることを、何台かの計算機で行います。仕事を分ける場合の良い点と、調べることは何でしょうか？',archiveNetworkHistoryTrials.distributed.choices,[archiveNetworkHistoryTrials.distributed.answer],'別の場所にある計算機で記録がどう変わるか考えます。'),operationTrial:'archive-network-history-distributed'},
+   {...scenario('検索の会社や、ネットで品を注文できる店が増えた頃、投資の期待も変わりました。どのように事業の記録と利用する人の変化を比べますか？',archiveNetworkHistoryTrials.firms.choices,[archiveNetworkHistoryTrials.firms.answer],'新しい仕事ができることと、続けられる企業かを分けます。'),operationTrial:'archive-network-history-firms'},
+   {...scenario('書庫を訪ねたり手紙を送ったりする方法と、リンクや電子メールを使う方法を、来館者に試してもらいます。どんなことを比べますか？',archiveNetworkHistoryTrials.compare.choices,[archiveNetworkHistoryTrials.compare.answer],'仕事の速さや範囲の変化と、利用に必要な条件を調べます。'),operationTrial:'archive-network-history-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -3343,7 +3343,7 @@ SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在
 SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,coverage-sep-history.md,11,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:4,SEP,SEP-History,トピック,KA Core,4,初期の現代計算機,検証済み,ボンブの先行研究・設計と運用、ENIAC の回路と計算準備、UNIVAC I の調査集計、TRADIC、IBMのSystem/360とOS/360を比べる。,coverage-sep-history.md,12,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,検証済み,マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。,coverage-sep-history.md,13,原典照合結果は監査記録参照
-SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,部分,依頼363で1989年の Web 提案を紹介。ネットワーク、標準、ブラウザーなどの発展は未対応,coverage-sep-history.md,14,原典照合結果は監査記録参照
+SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,検証済み,ARPANET などのネットワークと TCP/IP、CERN の Web、初期のブラウザーと標準、検索・商取引、分散処理を区別する。,coverage-sep-history.md,14,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:7,SEP,SEP-History,トピック,KA Core,7,モバイル・クラウドの時代,未照合,対応例を要照合。,coverage-sep-history.md,15,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:8,SEP,SEP-History,トピック,KA Core,8,AI の時代,部分,依頼363で1955・1980・2012・2017年の４つの文献を扱う。多様な研究系統や社会的文脈を含む時代全体は未対応,coverage-sep-history.md,16,原典照合結果は監査記録参照
 SEP-History:学習成果:CS Core:1,SEP,SEP-History,学習成果,CS Core,1,歴史と現在・将来を複数の文化的視点から理解,部分,依頼363は三つの出来事と人々の役割のみ。複数文化・現在と将来への関係は未対応,coverage-sep-history.md,22,原典照合結果は監査記録参照
@@ -3351,7 +3351,7 @@ SEP-History:学習成果:CS Core:2,SEP,SEP-History,学習成果,CS Core,2,現在
 SEP-History:学習成果:KA Core:3,SEP,SEP-History,学習成果,KA Core,3,歴史上の形成的・重大な傾向を特定,部分,依頼363で三時点を並べる固定例。傾向の一般的な分析は未対応,coverage-sep-history.md,24,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:4,SEP,SEP-History,学習成果,KA Core,4,先駆者・組織の貢献を特定,ゲーム内の代替評価を検証済み,ポーランドの研究者、ブレッチリー・パーク、ENIAC のプログラマー、米国国勢調査局、ベル研究所と IBM を資料と貢献に対応づける。,coverage-sep-history.md,25,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:5,SEP,SEP-History,学習成果,KA Core,5,重要な出来事の歴史的文脈を議論,部分,依頼363で研究者間の情報共有という Web の目的に触れる。広い文脈の議論は未対応,coverage-sep-history.md,26,原典照合結果は監査記録参照
-SEP-History:学習成果:KA Core:6,SEP,SEP-History,学習成果,KA Core,6,大きな発展の前後の日常生活の比較,部分,依頼1306で紙の目録とリンクによる研究記録の探索を架空の模型で比較。日常生活全体や地域による違いは未対応,coverage-sep-history.md,27,原典照合結果は監査記録参照
+SEP-History:学習成果:KA Core:6,SEP,SEP-History,学習成果,KA Core,6,大きな発展の前後の日常生活の比較,ゲーム内の代替評価を検証済み,個人の机と共用機での仕事の違いに続けて、ネットを使う前後の資料、連絡、注文と、接続・公開・記録の条件を比較する。,coverage-sep-history.md,27,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:1,SEP,SEP-IP,トピック,CS Core,1,知的財産権,部分,956で著作権・特許・商標・営業秘密の保護対象と重なりを米国制度の固定例で比較。権利の全体や一般の事案は未評価。,coverage-sep-ip.md,9,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:2,SEP,SEP-IP,トピック,CS Core,2,無形のデジタル知的財産,部分,956でデジタル文章の複製と物理媒体を区別。デジタル固有の性質や一般の例は未評価。,coverage-sep-ip.md,10,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:3,SEP,SEP-IP,トピック,CS Core,3,法的基礎,部分,1304で米国憲法の立法権限と著作権法の対象・権利と制限を読み分ける。米国外や制度全体は未評価。,coverage-sep-ip.md,11,原典照合結果は監査記録参照

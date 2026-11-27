@@ -78,6 +78,7 @@ import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
+import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4985,6 +4986,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-network-history-networks':{button:'archive-network-history-trial',label:'網同士を結ぶ通信と使うサービスを比べる',success:'網をつなぐ規則と、上でできる仕事を区別できました',run:archiveNetworkHistoryTrials.networks.run,draw:drawNoticeLogicTable},
+ 'archive-network-history-hypertext':{button:'archive-network-history-trial',label:'Web で離れた文書を開く条件を選ぶ',success:'リンクの名前と文書や通信を組み合わせられました',run:archiveNetworkHistoryTrials.hypertext.run,draw:drawNoticeLogicTable},
+ 'archive-network-history-browsers':{button:'archive-network-history-trial',label:'初期のブラウザーと Web が広まった条件を比べる',success:'公開され共通の条件で使える仕組みに気づけました',run:archiveNetworkHistoryTrials.browsers.run,draw:drawNoticeLogicTable},
+ 'archive-network-history-distributed':{button:'archive-network-history-trial',label:'遠い計算機で仕事を分ける場合を確かめる',success:'使える場所と、記録が揃う条件の違いを調べられました',run:archiveNetworkHistoryTrials.distributed.run,draw:drawNoticeLogicTable},
+ 'archive-network-history-firms':{button:'archive-network-history-trial',label:'Web で始まった事業と広がり方を調べる',success:'使う人が増えることと事業が続く条件を区別できました',run:archiveNetworkHistoryTrials.firms.run,draw:drawNoticeLogicTable},
+ 'archive-network-history-compare':{button:'archive-network-history-trial',label:'日常の用事で使い方が変わったことを選ぶ',success:'便利になった用事と、新たに頼る設備を調べられました',run:archiveNetworkHistoryTrials.compare.run,draw:drawNoticeLogicTable},
+
  'archive-personal-computers-ecosystem':{button:'archive-personal-computers-trial',label:'机で仕事に使うための組み合わせを考える',success:'部品とソフトウェアが仕事の広がりに関わると分かりました',run:archivePersonalComputersTrials.ecosystem.run,draw:drawNoticeLogicTable},
  'archive-personal-computers-daily':{button:'archive-personal-computers-trial',label:'帳面を使う場所と仕事の前後を比べる',success:'手元でできる仕事と、記録を守る仕事の変化を調べられました',run:archivePersonalComputersTrials.daily.run,draw:drawNoticeLogicTable},
  'archive-personal-computers-graphical':{button:'archive-personal-computers-trial',label:'画面で選ぶ操作の研究と製品を比べる',success:'操作の研究と、利用できる形になったことを分けて紹介できました',run:archivePersonalComputersTrials.graphical.run},
