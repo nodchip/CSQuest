@@ -66,6 +66,7 @@ import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
+import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2993,6 +2994,19 @@ export const newEntrances={
    {...scenario('地図を紙、声、文字で渡す試行が始まりました。「違う方法を試すと何が起きるか」を調べて判断を見直すには、何をしますか？',guideTechnologyValuesTrials.inquiry.choices,[guideTechnologyValuesTrials.inquiry.answer],'何人が使ったかと、誰がどんな場面で使えなかったかを比べます。'),operationTrial:'sep-guide-technology-values-inquiry'},
    {...scenario('丘では以前、外の組織が道の資料を持ち帰り、誰に渡すかも自分たちで決めました。今回は丘の人たちとどんな決め方を相談しますか？',guideTechnologyValuesTrials.governance.choices,[guideTechnologyValuesTrials.governance.answer],'誰が記録を管理するかと、地域のためにどんな使い方ができるかを考えます。'),operationTrial:'sep-guide-technology-values-governance'},
    {...scenario('町が使う共通の案内、丘と川辺の慣習、旅行者が使える手段に、全部配るか配らないかのほかにも案があります。次にどうしますか？',guideTechnologyValuesTrials.proposal.choices,[guideTechnologyValuesTrials.proposal.answer],'名前や資料ごとに希望を確かめ、安全に試して改められる範囲を考えます。'),operationTrial:'sep-guide-technology-values-proposal'},
+  ]},
+ 'guide-ewaste-policy':{region:'guide',title:'壊れた案内の道具の行き先を決める',goal:'修理、回収と再資源化を比べ、現場と行政がどう決めるか考える',person:'marta',
+  endingAlt:'運河沿いの工房で、修理係と行政の担当者が、直った三台と回収箱に入った三台の記録を照合する',
+  intro:'村の案内の道具が六台壊れました。回収箱に入れるだけで、直したり材料を再利用したりできるでしょうか。集めた後に何が必要か、誰が方針を決めるかを確かめます。',
+  lesson:'電子廃棄物の調査では、発生量、回収量、修理、再資源化を区別し、分からない範囲も示します。技術者と専門職団体は検査、標準や意見を通して公共政策に関われます。作業する人や住民の経験を聞き、行政が担当する範囲で決めたあとの結果も見直します。',
+  scenarios:[
+   {...scenario('ITU と UNITAR が 2022 年分を調べた世界推計を読みます。正式に回収・再資源化された記録は、全体の 22.3％でした。どんなことが分かりますか？',guideEwastePolicyTrials.estimate.choices,[guideEwastePolicyTrials.estimate.answer],'発生した量、記録された量、この資料だけでは分からないことを分けます。'),operationTrial:'sep-guide-ewaste-policy-estimate'},
+   {...scenario('この村には六台あります。回収の窓口があれば六台を集められます。仕分けは準備が整ってから行い、部品があれば三台を修理できるとします。どの案でどんな結果になりますか？',guideEwastePolicyTrials.plans.choices,[guideEwastePolicyTrials.plans.answer],'持ち込んだ数と、修理や再資源化を済ませた数は場合により違います。'),operationTrial:'sep-guide-ewaste-policy-plans'},
+   {...scenario('いろいろな地区で回収を始めると、遠い地区から運びにくいという話も聞きました。保管や再資源化の記録を、政策を決める人にどう伝えますか？',guideEwastePolicyTrials.evidence.choices,[guideEwastePolicyTrials.evidence.answer],'同じ道具を二重に数えず、地域や期間ごとに違う条件を調べます。'),operationTrial:'sep-guide-ewaste-policy-evidence'},
+   {...scenario('道具が直ったか調べる人、実際に使う人、回収する人、制度を決める人が集まりました。どのように分担すると相談を進められますか？',guideEwastePolicyTrials.roles.choices,[guideEwastePolicyTrials.roles.answer],'何を知っている人かと、何を決める仕事かを考えます。'),operationTrial:'sep-guide-ewaste-policy-roles'},
+   {...scenario('専門職団体も、新しい回収の決まりについて行政から意見を聞かれました。何を調べ、どう伝えると、決まりを検討する人の助けになりますか？',guideEwastePolicyTrials.societies.choices,[guideEwastePolicyTrials.societies.answer],'標準や勧告、利害関係の説明、決まりの効力を分けます。'),operationTrial:'sep-guide-ewaste-policy-societies'},
+   {...scenario('村では処理できない道具を国境の向こうへ運ぶ案が出ました。渡す前に確認する情報を選んでください。',guideEwastePolicyTrials.borders.choices,[guideEwastePolicyTrials.borders.answer],'機器の状態、移動の目的、関係する国や地域の制度を確かめます。'),operationTrial:'sep-guide-ewaste-policy-borders'},
+   {...scenario('行政が試行を進めることになりました。技術者から結果が届いたあと、誰の声を聞き、どんな条件で方針を変えられるようにしますか？',guideEwastePolicyTrials.decision.choices,[guideEwastePolicyTrials.decision.answer],'回収だけでなく処理や保管の結果と、参加する人の負担も調べます。'),operationTrial:'sep-guide-ewaste-policy-decision'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

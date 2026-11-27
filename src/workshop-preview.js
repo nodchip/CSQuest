@@ -66,6 +66,7 @@ import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
+import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4973,6 +4974,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-ewaste-policy-estimate':{button:'guide-ewaste-policy-trial',label:'世界推計の二つの数を読み分ける',success:'記録された割合と、分からない行き先を区別できました',run:guideEwastePolicyTrials.estimate.run,draw:drawNoticeLogicTable},
+ 'sep-guide-ewaste-policy-plans':{button:'guide-ewaste-policy-trial',label:'村の三つの計画を比べる',success:'回収した六台を、その後の行き先で数えられました',run:guideEwastePolicyTrials.plans.run,draw:drawNoticeLogicTable},
+ 'sep-guide-ewaste-policy-evidence':{button:'guide-ewaste-policy-trial',label:'実績と記録に入らなかった範囲を調べる',success:'地域の条件と行き先を確かめる記録を選べました',run:guideEwastePolicyTrials.evidence.run,draw:drawNoticeLogicTable},
+ 'sep-guide-ewaste-policy-roles':{button:'guide-ewaste-policy-trial',label:'計画に関わる人の役割を確かめる',success:'現場の知識と技術、制度を決める役割を区別できました',run:guideEwastePolicyTrials.roles.run,draw:drawNoticeLogicTable},
+ 'sep-guide-ewaste-policy-societies':{button:'guide-ewaste-policy-trial',label:'専門職団体が意見を出す方法を選ぶ',success:'専門職団体が根拠を出して政策に参加する方法を選べました',run:guideEwastePolicyTrials.societies.run,draw:drawNoticeLogicTable},
+ 'sep-guide-ewaste-policy-borders':{button:'guide-ewaste-policy-trial',label:'国を越えて運ぶ前に確かめる条件を選ぶ',success:'適用される制度と同意の条件を先に調べることができました',run:guideEwastePolicyTrials.borders.run},
+ 'sep-guide-ewaste-policy-decision':{button:'guide-ewaste-policy-trial',label:'方針を実施し、結果を見直す方法を決める',success:'試した結果が次の判断につながる計画を作れました',run:guideEwastePolicyTrials.decision.run,draw:drawNoticeLogicTable},
+
  'sep-guide-technology-values-norms':{button:'guide-technology-values-trial',label:'地区と町で大切にしていることを調べる',success:'法と慣習、仕事の約束の違いを確認できました',run:guideTechnologyValuesTrials.norms.run,draw:drawNoticeLogicTable},
  'sep-guide-technology-values-neutrality':{button:'guide-technology-values-trial',label:'道具としての見方と中立性の問いを比べる',success:'目的と、作り方で影響を受ける人の違いを分けられました',run:guideTechnologyValuesTrials.neutrality.run,draw:drawNoticeLogicTable},
  'sep-guide-technology-values-sociology':{button:'guide-technology-values-trial',label:'道具と仕事や暮らしの変化を調べる',success:'設計と暮らしが互いにどう変わるかを確認できました',run:guideTechnologyValuesTrials.sociology.run,draw:drawNoticeLogicTable},

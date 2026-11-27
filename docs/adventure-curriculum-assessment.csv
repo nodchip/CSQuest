@@ -1409,3 +1409,6 @@ SEP-Professional-Ethics:トピック:CS Core:1,guide-technology-values,検証済
 SEP-Professional-Ethics:トピック:CS Core:6,guide-technology-values,検証済み,道具としての見方、中立性の主張、技術と社会、障害の正義、プラグマティズム、脱植民地化を道の記録の場面で比べる。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
 SEP-Professional-Ethics:トピック:KA Core:11,guide-technology-values,検証済み,地域の記録と慣習、利用する人の違い、使う目的と法や約束の範囲を比較し、意見を確かめる手順を選ぶ。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:10,guide-technology-values,検証済み,町の共通の案内、地区の名前の扱い、旅人に届く手段の間で、関係者の参加と試行後の確認を含む対応を選ぶ。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:8,guide-ewaste-policy,検証済み,技術者の検査と限界の提示、専門職団体の標準案と公開意見、行政の決定と監督を照合する。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:CS Core:6,guide-ewaste-policy,検証済み,電子廃棄物の世界推計と架空の六台の役割分担を分け、回収と処理の台数、評価期間、行き先の条件を選ぶ。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:7,guide-ewaste-policy,検証済み,専門職団体の方法審査、標準案、意見募集、利害関係の開示と、行政による決定や見直しを対応づける。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合

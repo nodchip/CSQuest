@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-ewaste-policy':['guide-technology-values'],
  'garden-compress-patterns':['garden-projected-light'],
  'garden-nullspace-lights':['garden-subspace-paths'],
  'garden-mirror-directions':['garden-bend-path'],

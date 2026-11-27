@@ -836,3 +836,6 @@ SEP-Professional-Ethics:topic:cs-core:1,guide-technology-values,docs/guide-techn
 SEP-Professional-Ethics:topic:cs-core:6,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
 SEP-Professional-Ethics:topic:ka-core:11,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
 SEP-Professional-Ethics:outcome:ka-core:10,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
+SEP-Professional-Ethics:topic:ka-core:8,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
+SEP-Professional-Ethics:outcome:cs-core:6,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
+SEP-Professional-Ethics:outcome:ka-core:7,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
