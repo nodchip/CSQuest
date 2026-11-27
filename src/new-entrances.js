@@ -167,6 +167,7 @@ import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
+import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3952,6 +3953,16 @@ export const newEntrances={
    {...scenario('中心の語が火で、近くに暖かい、または水が出ていました。Skip-gram はどんな手掛かりで値を変えますか？',valleyScrollMeaningTrials.context.choices,[valleyScrollMeaningTrials.context.answer],'同じ中心語でも、周りに実際に出た語を変えた二つの試行を見ます。'),operationTrial:'dm-valley-scroll-meaning-context'},
    {...scenario('火と暖かいは実際の組です。水や冷たいを負例として使う場合、何をするように学びますか？',valleyScrollMeaningTrials.contrast.choices,[valleyScrollMeaningTrials.contrast.answer],'全部の語を毎回候補にする方法に対し、手本と選んだ少数を区別します。'),operationTrial:'dm-valley-scroll-meaning-contrast'},
    {...scenario('月草と解毒の頻度で作ったベクトルを (1, 0) と比べます。距離とコサイン類似度では、近い巻物がどう変わりますか？',valleyScrollMeaningTrials.lookup.choices,[valleyScrollMeaningTrials.lookup.answer],'距離は点と点の間、コサイン類似度は向きに注目します。長さ0の向きも考えます。'),operationTrial:'dm-valley-scroll-meaning-lookup'},
+  ]},
+ 'valley-array-and-lists':{region:'valley',title:'観測の地図と色のリストを保存する',goal:'行と列を保って切り出し、中身がないリストと欠測を区別して戻そう。',person:'yuno',
+  endingAlt:'谷の観測係と旅人が、四つに区切った小さな苗の箱と、色の札を分けて記録する。',
+  intro:'観測係は、日ごとの値を地図の行と列のまま保存しています。土の色のリストは日によって長さが違います。欲しい場所を切り出し、色のない日の記録も消さずに保つ方法を考えましょう。',
+  lesson:'配列型は値と位置の対応を保ち、複数の次元で範囲を切り出せます。配列データベースでは範囲に合わせた区画から読み出す設計もあります。可変長のリストは値を一列にして境界で分け、有効性の印で空と欠測を区別できます。同じ値が多いときは辞書と番号で保存する方法があります。',
+  scenarios:[
+   {...scenario('1日目の行1〜2・列2〜3は、上が4と6、下が欠測と5です。取り出した値とその形はどうなりますか？',valleyArrayAndListsTrials.crop.choices,[valleyArrayAndListsTrials.crop.answer],'元の行と列の対応を保ち、分かる値と欠測を分けます。'),operationTrial:'dm-valley-array-and-lists-crop'},
+   {...scenario('広い観測地図でも一部の矩形を読みたいとき、配列のできることと保存の工夫は何ですか？',valleyArrayAndListsTrials.shape.choices,[valleyArrayAndListsTrials.shape.answer],'どの区画が行と列の範囲に重なるか考えます。'),operationTrial:'dm-valley-array-and-lists-shape'},
+   {...scenario('赤・青、空、記録なし、緑の四つを一列にします。二番目と三番目を分けて戻すには何が必要ですか？',valleyArrayAndListsTrials.nulls.choices,[valleyArrayAndListsTrials.nulls.answer],'二番目も三番目も値の数は0です。有効かどうかを別に残せます。'),operationTrial:'dm-valley-array-and-lists-nulls'},
+   {...scenario('赤が0、青が1の辞書で色の列を保存しました。辞書の順を逆にするときに、何を更新しますか？',valleyArrayAndListsTrials.codes.choices,[valleyArrayAndListsTrials.codes.answer],'番号と色を対応させます。リストの区切りを表す記録も確認します。'),operationTrial:'dm-valley-array-and-lists-codes'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

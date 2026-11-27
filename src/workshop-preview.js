@@ -167,6 +167,7 @@ import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
+import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5052,6 +5053,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-array-and-lists-crop':{button:'valley-array-and-lists-trial',label:'配列から矩形を切り出す',success:'値の位置が分かる形で、欠測も含めて取り出せました。',run:valleyArrayAndListsTrials.crop.run,draw:drawNoticeLogicTable},
+ 'dm-valley-array-and-lists-shape':{button:'valley-array-and-lists-trial',label:'大きい配列で読む範囲を決める',success:'必要な場所の座標と、それを含む区画を区別できました。',run:valleyArrayAndListsTrials.shape.run,draw:drawNoticeLogicTable},
+ 'dm-valley-array-and-lists-nulls':{button:'valley-array-and-lists-trial',label:'境界と有効性の札を読む',success:'四つのリストを元どおりに分け、空と欠測を区別できました。',run:valleyArrayAndListsTrials.nulls.run,draw:drawNoticeLogicTable},
+ 'dm-valley-array-and-lists-codes':{button:'valley-array-and-lists-trial',label:'辞書と番号列から色を戻す',success:'辞書を替えたときの番号を直し、同じリストを戻せました。',run:valleyArrayAndListsTrials.codes.run,draw:drawNoticeLogicTable},
+
  'dm-valley-scroll-meaning-pair':{button:'valley-scroll-meaning-trial',label:'二語の得点を比べる',success:'並びの頻度と巻物の数から、二語の得点を計算できました。',run:valleyScrollMeaningTrials.pair.run,draw:drawNoticeLogicTable},
  'dm-valley-scroll-meaning-scale':{button:'valley-scroll-meaning-trial',label:'二語と三語の回数を比べる',success:'組の長さを変えると、巻物に出る回数と重みが変わると分かりました。',run:valleyScrollMeaningTrials.scale.run,draw:drawNoticeLogicTable},
  'dm-valley-scroll-meaning-context':{button:'valley-scroll-meaning-trial',label:'周りの語を手本に予測する',success:'違う手本に対して、学習後の予測が変わりました。',run:valleyScrollMeaningTrials.context.run,draw:drawNoticeLogicTable},

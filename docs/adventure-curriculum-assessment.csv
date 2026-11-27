@@ -1619,3 +1619,5 @@ DM-Internals:トピック:KA Core:2d,valley-agreed-ledgers,検証済み,二か�
 DM-Internals:トピック:KA Core:3c,valley-partitioned-storage,検証済み,三つの複製で書込みと読取りの集合の重なり、応答が不足する分断時の保留を試す。一度の更新の固定例で、並行する書込みや版の決定は評価対象外。,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:1a,valley-scroll-meaning,検証済み,二語の順と文書頻度、出現回数を区別し、三語で組にした場合の違いを試す。,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:1b,valley-scroll-meaning,検証済み,二つの手本を使った Skip-gram と、実例と選んだ負例を区別する更新を比較する。,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:1c,valley-array-and-lists,検証済み,二次元の添字と範囲を使い、欠測と0を含む結果を比較。配列 DB の区画に触れる。,docs/valley-array-and-lists-audit.md,tests/valley-array-and-lists.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2a-i,valley-array-and-lists,検証済み,境界と有効性で空と欠測を分け、辞書と番号の組を変えて復元し、容量を比較する。,docs/valley-array-and-lists-audit.md,tests/valley-array-and-lists.test.js,実装時の教材照合

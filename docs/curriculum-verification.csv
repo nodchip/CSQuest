@@ -1046,3 +1046,5 @@ DM-Internals:topic:ka-core:2.d,valley-agreed-ledgers,docs/valley-agreed-ledgers-
 DM-Internals:topic:ka-core:3.c,valley-partitioned-storage,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,docs/valley-partitioned-storage-audit.md
 DM-Unstructured:topic:non-core:1.a,valley-scroll-meaning,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,docs/valley-scroll-meaning-audit.md
 DM-Unstructured:topic:non-core:1.b,valley-scroll-meaning,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,docs/valley-scroll-meaning-audit.md
+DM-Unstructured:topic:non-core:1.c,valley-array-and-lists,docs/valley-array-and-lists-audit.md,tests/valley-array-and-lists.test.js,docs/valley-array-and-lists-audit.md
+DM-Unstructured:topic:non-core:2.a.i,valley-array-and-lists,docs/valley-array-and-lists-audit.md,tests/valley-array-and-lists.test.js,docs/valley-array-and-lists-audit.md

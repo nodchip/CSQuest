@@ -1131,9 +1131,9 @@ DM-SEP:学習成果:KA Core:6,DM,DM-SEP,学習成果,KA Core,6,DB が安全性�
 DM-Unstructured:トピック:Non-core:1,DM,DM-Unstructured,トピック,Non-core,1,非構造データのベクトル化・ベクトル保存,部分,120で単語頻度の２次元ベクトルを巻物番号と対応づけ、距離と類似度を比較。実 DB への保存、埋込みや実データは未評価。,coverage-dm-unstructured.md,7,原典照合結果は監査記録参照・親子重複候補
 DM-Unstructured:トピック:Non-core:1a,DM,DM-Unstructured,トピック,Non-core,1a,N グラム付き TF-IDF,検証済み,二語の順と文書頻度、出現回数を区別し、三語で組にした場合の違いを試す。,coverage-dm-unstructured.md,8,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:1b,DM,DM-Unstructured,トピック,Non-core,1b,Word2Vec,検証済み,二つの手本を使った Skip-gram と、実例と選んだ負例を区別する更新を比較する。,coverage-dm-unstructured.md,9,原典照合結果は監査記録参照
-DM-Unstructured:トピック:Non-core:1c,DM,DM-Unstructured,トピック,Non-core,1c,配列 DB・配列型,部分,依頼1212で日付ごとの２次元配列から矩形を切り出す固定模型。実 DB・一般の配列型や検索は未評価。,coverage-dm-unstructured.md,10,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:1c,DM,DM-Unstructured,トピック,Non-core,1c,配列 DB・配列型,検証済み,二次元の添字と範囲を使い、欠測と0を含む結果を比較。配列 DB の区画に触れる。,coverage-dm-unstructured.md,10,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2-本体,DM,DM-Unstructured,トピック,Non-core,2-本体,半構造化データベースの概要,検証済み,`valley-document-model` で14件の JSON の形を検証し、入れ子の取得、配列をたどる集計を試す。保存・索引・製品の子項目は別に追跡する。,coverage-dm-unstructured.md,11,原典照合結果は監査記録参照・番号を要確認
-DM-Unstructured:トピック:Non-core:2a-i,DM,DM-Unstructured,トピック,Non-core,2a-i,入れ子データの符号化・圧縮,部分,189で境界・有効性と辞書の固定例を操作。実際のバイト表現、汎用圧縮や一般の入れ子構造は未評価。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照
+DM-Unstructured:トピック:Non-core:2a-i,DM,DM-Unstructured,トピック,Non-core,2a-i,入れ子データの符号化・圧縮,検証済み,境界と有効性で空と欠測を分け、辞書と番号の組を変えて復元し、容量を比較する。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-i,DM,DM-Unstructured,トピック,Non-core,2b-i,B 木・スキップ索引・Bloom filter,部分,120で Bloom filter、662で B+ 木、189で入れ子の束数の区画範囲による読み飛ばしを操作。実 DB・一般の索引や性能は未評価。,coverage-dm-unstructured.md,13,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-ii,DM,DM-Unstructured,トピック,Non-core,2b-ii,転置索引とビットマップ圧縮,部分,120で単語の転置索引と４冊のビット列・連続区間を操作。半構造データへの適用、実際の圧縮形式や性能は未評価。,coverage-dm-unstructured.md,14,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-iii,DM,DM-Unstructured,トピック,Non-core,2b-iii,空間充填曲線による索引,部分,1169で位置と目印を持つ16札を Z 順に並べ、矩形の１区間・複数区間の候補を比較。実際の半構造 DB、連続座標や性能は未評価。,coverage-dm-unstructured.md,15,原典照合結果は監査記録参照
