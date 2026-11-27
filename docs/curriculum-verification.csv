@@ -787,3 +787,10 @@ SEP-Communication:topic:ka-core:7,guide-bridge-briefing,docs/guide-bridge-briefi
 SEP-Communication:outcome:cs-core:2,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
 SEP-Communication:outcome:cs-core:3,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
 SEP-Communication:outcome:cs-core:5,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:topic:cs-core:4,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:topic:ka-core:8,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:outcome:cs-core:4,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:outcome:cs-core:6,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:outcome:cs-core:7,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:outcome:ka-core:8,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md
+SEP-Communication:outcome:ka-core:9,guide-relay-team,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,docs/guide-relay-team-audit.md

@@ -53,6 +53,7 @@ import {guideCommunityTrials} from './guide-community-notices.js';
 import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
+import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2819,6 +2820,19 @@ export const newEntrances={
    {...sequence('広場で橋の状況を伝える短い発表をします。聞く人・読む人が途中からでも大事な点を追えるよう、話し始めから最後までの準備を順に選びましょう。',guideBriefingTrials.prepare.choices,guideBriefingTrials.prepare.answer,'目的を共有し、根拠を示し、次にできることと質問を伝えます。'),operationTrial:'sep-guide-briefing-prepare'},
    {...scenario('発表を始めます。図を読み取れない人、音声を聞き取りにくい人もいます。水車橋の話をするとき、何を実際に示して言いますか？',guideBriefingTrials.present.choices,[guideBriefingTrials.present.answer],'指した位置や色だけに頼らず、同じ内容を別の方法でも示します。'),operationTrial:'sep-guide-briefing-present'},
    {...scenario('案内は送れましたが、木立橋へ行こうとした人もいました。町の係に引き継ぎ、直す所を調べるためにどんな確認をしますか？',guideBriefingTrials.verify.choices,[guideBriefingTrials.verify.answer],'案内の記録と、受け取った人がどう理解したかを両方見ます。'),operationTrial:'sep-guide-briefing-verify'},
+  ]},
+ 'guide-relay-team':{region:'guide',title:'時間の違う案内係と引き継ぐ',goal:'参加できる手段をそろえ、意見の違いや気づいた問題を次の係につなぐ',person:'marta',
+  endingAlt:'夜明けの案内所で、マルタと係たちが時間をまたいで案内の札を引き継ぐ',
+  intro:'橋の案内を、違う時間に働く係と交代で出します。顔を合わせる人と、あとで知らせを読む人がいます。心配や提案を出せて、誰でも次の仕事を引き受けられるよう、記録を整えましょう。',
+  lesson:'時間や言葉、使う道具が違うチームでは、共有記録と話す場を用意し、互いの理由を確かめます。対立では目指すことを出し、両方を扱える案を試します。自分の試行を振り返って役を選び、繊細な懸念は、確認した事実と影響を必要な相手に伝えます。',
+  scenarios:[
+   {...scenario('窓口、点検、川辺の運び手、案内を描く係で次の案を決めます。窓口は10〜14時、点検は6〜10時、川辺は18〜22時に話せます。資料を文字でも読めれば、川辺の運び手は翌朝に返信できます。どんな話し合いなら全員から意見を受け取れますか？',guideRelayTeamTrials.plan.choices,[guideRelayTeamTrials.plan.answer],'その場にいない人がいつ、どう返事を出せるか考えます。'),operationTrial:'sep-guide-team-plan'},
+   {...sequence('窓口係は急いで案内を書き換えたいと言い、点検係は確認してからにしたいそうです。話し合いでは、相手の理由を確認し、両方の理由を扱える案を比べ、次の手順を残します。この順に札を選びましょう。',guideRelayTeamTrials.disagreement.choices,guideRelayTeamTrials.disagreement.answer,'古い情報と未確認の情報のどちらも困りごとになります。'),operationTrial:'sep-guide-team-disagreement'},
+   {...scenario('町の人は「日暮れ前」、川辺の運び手は出発の時刻で案内を読みます。同じ札を読んで違う道へ向かうことがありました。異なる経験があるチームで、どうやって次の案内を直しますか？',guideRelayTeamTrials.collaboration.choices,[guideRelayTeamTrials.collaboration.answer],'意見の違いは読み間違いを見つける手がかりです。違う人が確認できる機会を作ります。'),operationTrial:'sep-guide-team-collaboration'},
+   {...scenario('練習では、あなたが書いた要点は揃いました。会話の進行では意見を整理できましたが、話しながらの記録が一つ抜けました。次は会話に出られない日もあります。やってみて分かったことを使い、補い方も示した役を一つ選んでください。',guideRelayTeamTrials.selfAssess.choices,[guideRelayTeamTrials.selfAssess.answer],'仕事の得意なところ、時間などの条件、別の人と補えることを組み合わせます。'),alternateAnswers:guideRelayTeamTrials.selfAssess.alternateAnswers,operationTrial:'sep-guide-team-selfAssess'},
+   {...scenario('点検中、公開しない約束の旅人の行き先が画面に現れました。町の手順には、公開への懸念を非公開で受け取る当番がいます。何をどこへ伝えますか？',guideRelayTeamTrials.sensitive.choices,[guideRelayTeamTrials.sensitive.answer],'確かめた事実、起こり得る影響、急ぐ理由、止める案をまとめます。'),operationTrial:'sep-guide-team-sensitive'},
+   {...sequence('音だけで知らせる昇降口では気づかなかったという相談を受けました。困りごとを確認し、改善を提案し、試して引き継ぐ順で札を選んでください。',guideRelayTeamTrials.recommendation.choices,guideRelayTeamTrials.recommendation.answer,'何が起きたか、何を変えるか、変えたあと使えるかを順に確かめます。'),operationTrial:'sep-guide-team-recommendation'},
+   {...scenario('決定を夜の当番へ引き継ぎます。話し合いのまとめに何があれば、読んだ人が今すぐすることと、まだ調べることを区別できますか？',guideRelayTeamTrials.handoff.choices,[guideRelayTeamTrials.handoff.answer],'決定と理由、保留と担当、次に確かめる時期を残します。'),operationTrial:'sep-guide-team-handoff'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

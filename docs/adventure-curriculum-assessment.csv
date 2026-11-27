@@ -1360,3 +1360,10 @@ SEP-Communication:トピック:KA Core:7,guide-bridge-briefing,検証済み,即�
 SEP-Communication:学習成果:CS Core:2,guide-bridge-briefing,検証済み,点検の原記録を参照し、場所、交通手段、時刻を明示して未確認の再開や不要な個人情報を省く案を選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
 SEP-Communication:学習成果:CS Core:3,guide-bridge-briefing,検証済み,目的、結果、次の行動と質問の順に発表を組み、図と文字・口頭で同じ結論を示す方法を選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
 SEP-Communication:学習成果:CS Core:5,guide-bridge-briefing,検証済み,聴衆、使える手段、伝達の時期と記録、理解や変更の確認が、案内の目的にどう関わるか選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:トピック:CS Core:4,guide-relay-team,検証済み,対面と共有記録を組み合わせ、急いで案内する理由と確認を待つ理由から、暫定案と見直しを決める。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:トピック:KA Core:8,guide-relay-team,検証済み,非公開の担当に必要な事実と影響を伝え、音だけで案内が届かない事例では改善と再確認を組み立てる。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:4,guide-relay-team,検証済み,異なる時刻と手段の参加者が事前資料や非同期の記録を使い、決める前に意見を出せる計画を選ぶ。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:6,guide-relay-team,検証済み,両方の理由を聞き、試行すべき暫定案と確認担当・時刻を記録する手順を組む。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:7,guide-relay-team,検証済み,ことばと時間の読み方、役割と経験の違いを使う共同の読み合わせ・試行と当番の分担を選ぶ。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:学習成果:KA Core:8,guide-relay-team,検証済み,ゲーム内の会話・記録の試行結果に基づいて、役割と困る条件を確認し、別の係との補い方を選ぶ。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合
+SEP-Communication:学習成果:KA Core:9,guide-relay-team,検証済み,非公開で指定の担当へ、氏名を省き確認した表示と影響・急ぐ理由、当面の対策を伝える方法を選ぶ。,docs/guide-relay-team-audit.md,tests/guide-relay-team.test.js,実装時の教材照合

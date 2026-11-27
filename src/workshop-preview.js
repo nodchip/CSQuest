@@ -53,6 +53,7 @@ import {guideCommunityTrials} from './guide-community-notices.js';
 import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
+import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5052,6 +5053,13 @@ const operationTrials={
  'sep-guide-briefing-documents':{button:'guide-bridge-briefing-trial',label:'手短な報告を元の記録と照合する',success:'必要な情報を正確に、あいまいさを減らして伝えられました',run:guideBriefingTrials.documents.run,draw:drawNoticeLogicTable},
  'sep-guide-briefing-prepare':{button:'guide-bridge-briefing-trial',label:'発表の流れを組み立てる',success:'最初の目的、根拠、行動の順に並べられました',run:guideBriefingTrials.prepare.run},
  'sep-guide-briefing-present':{button:'guide-bridge-briefing-trial',label:'話す内容と資料、質問の受け方を選ぶ',success:'図と声のどちらからも要点をたどれる発表にできました',run:guideBriefingTrials.present.run},
+ 'sep-guide-team-plan':{button:'guide-relay-team-trial',label:'対面と時間を分けた参加を組み合わせる',success:'時間や使う手段が違う人の参加を確保できました',run:guideRelayTeamTrials.plan.run,draw:drawNoticeLogicTable},
+ 'sep-guide-team-disagreement':{button:'guide-relay-team-trial',label:'対立している提案の理由を確かめる',success:'両方の理由を扱う案と見直しを組み立てられました',run:guideRelayTeamTrials.disagreement.run,draw:drawNoticeLogicTable},
+ 'sep-guide-team-collaboration':{button:'guide-relay-team-trial',label:'言葉や時間の読み方をチームで確認する',success:'異なる読み方が改善に役立つようにできました',run:guideRelayTeamTrials.collaboration.run},
+ 'sep-guide-team-selfAssess':{button:'guide-relay-team-trial',label:'試行の結果から役と補い方を選ぶ',success:'得意なことと困る条件を確かめ、助けを頼めました',run:guideRelayTeamTrials.selfAssess.run},
+ 'sep-guide-team-sensitive':{button:'guide-relay-team-trial',label:'必要な人に懸念を伝える内容を選ぶ',success:'個人情報を広げず、対応に必要な懸念を届けられました',run:guideRelayTeamTrials.sensitive.run},
+ 'sep-guide-team-recommendation':{button:'guide-relay-team-trial',label:'使えなかった場面から改善を提案する',success:'事実と提案を伝え、本人と見直す段取りを作れました',run:guideRelayTeamTrials.recommendation.run},
+ 'sep-guide-team-handoff':{button:'guide-relay-team-trial',label:'話し合いから引き継ぎに必要な点を選ぶ',success:'参加できなかった人が判断と次の作業を確認できます',run:guideRelayTeamTrials.handoff.run},
  'sep-guide-briefing-verify':{button:'guide-bridge-briefing-trial',label:'案内を受け取った人の理解と変更を確かめる',success:'送信とは別に受け取りと理解を確認できました',run:guideBriefingTrials.verify.run},
  'sep-guide-review-next':{button:'guide-notice-review-trial',label:'残す案内と次の点検を決める',success:'案内を試す条件と見直しの担当を決められました',run:guideReviewTrials.next.run},
  'sep-guide-lenses-justify':{button:'guide-ethical-lenses-trial',label:'案と理由、次の確認を一緒に選ぶ',success:'試行の理由と見直す点を示せました',run:guideEthicalLensTrials.justify.run},
