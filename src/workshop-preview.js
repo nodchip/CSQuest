@@ -65,6 +65,7 @@ import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
+import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4972,6 +4973,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-technology-values-norms':{button:'guide-technology-values-trial',label:'地区と町で大切にしていることを調べる',success:'法と慣習、仕事の約束の違いを確認できました',run:guideTechnologyValuesTrials.norms.run,draw:drawNoticeLogicTable},
+ 'sep-guide-technology-values-neutrality':{button:'guide-technology-values-trial',label:'道具としての見方と中立性の問いを比べる',success:'目的と、作り方で影響を受ける人の違いを分けられました',run:guideTechnologyValuesTrials.neutrality.run,draw:drawNoticeLogicTable},
+ 'sep-guide-technology-values-sociology':{button:'guide-technology-values-trial',label:'道具と仕事や暮らしの変化を調べる',success:'設計と暮らしが互いにどう変わるかを確認できました',run:guideTechnologyValuesTrials.sociology.run,draw:drawNoticeLogicTable},
+ 'sep-guide-technology-values-disability':{button:'guide-technology-values-trial',label:'案を決める人と使える手段を確かめる',success:'当事者が決定に参加できる方法を選べました',run:guideTechnologyValuesTrials.disability.run},
+ 'sep-guide-technology-values-inquiry':{button:'guide-technology-values-trial',label:'経験を聞き、次の試し方を決める',success:'数と実際の困りごとを使って案を見直せました',run:guideTechnologyValuesTrials.inquiry.run,draw:drawNoticeLogicTable},
+ 'sep-guide-technology-values-governance':{button:'guide-technology-values-trial',label:'記録を使う目的と決める権限を考える',success:'地区が記録の扱いと利益を決める方法を選べました',run:guideTechnologyValuesTrials.governance.run,draw:drawNoticeLogicTable},
+ 'sep-guide-technology-values-proposal':{button:'guide-technology-values-trial',label:'関わる人と、試す範囲と見直す条件を決める',success:'地区の人と利用者が相談しながら試せる提案になりました',run:guideTechnologyValuesTrials.proposal.run},
+
  file:{button:'valley-ledger-trial',label:'この順で試す',success:'目的の値を確認できました',run:choices=>runValleyLedgerTrial('file',choices)},
  api:{button:'valley-ledger-trial',label:'この順で試す',success:'目的の値を確認できました',run:choices=>runValleyLedgerTrial('api',choices)},
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},

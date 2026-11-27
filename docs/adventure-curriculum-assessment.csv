@@ -1405,3 +1405,7 @@ SEP-Professional-Ethics:トピック:CS Core:4,guide-credentials-codes,検証済
 SEP-Professional-Ethics:トピック:KA Core:13,guide-credentials-codes,検証済み,修了証、職業上の認定、免許、学位、教育課程の認定を区別する。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:CS Core:5,guide-credentials-codes,検証済み,規範を使って責任を確かめ、追加で調べる事実、法、責任が衝突した場合の判断を選ぶ。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:12,guide-credentials-codes,検証済み,募集に必要な能力と、証明の発行者、評価内容、更新、実際の経験との対応を確かめる。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:1,guide-technology-values,検証済み,町の条例と地区の慣習、当事者との約束の範囲を分け、誰に尋ねるかを選ぶ。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:6,guide-technology-values,検証済み,道具としての見方、中立性の主張、技術と社会、障害の正義、プラグマティズム、脱植民地化を道の記録の場面で比べる。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:11,guide-technology-values,検証済み,地域の記録と慣習、利用する人の違い、使う目的と法や約束の範囲を比較し、意見を確かめる手順を選ぶ。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:10,guide-technology-values,検証済み,町の共通の案内、地区の名前の扱い、旅人に届く手段の間で、関係者の参加と試行後の確認を含む対応を選ぶ。,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,実装時の教材照合

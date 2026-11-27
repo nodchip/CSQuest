@@ -65,6 +65,7 @@ import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
+import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2979,6 +2980,19 @@ export const newEntrances={
    {...sequence('三つの専門職団体の資料を読みます。ACM の倫理規範、ACM と IEEE-CS のソフトウェア技術者の規範、AAAI の AI に関わる人の倫理規範の順に、どの仕事の考え方が書かれているか選んでください。',guideCredentialsTrials.rules.choices,guideCredentialsTrials.rules.answer,'計算機の仕事、ソフトウェアを作って運用する仕事、AI の開発・利用を見ることを分けます。'),operationTrial:'sep-guide-credentials-rules'},
    {...scenario('仲間は倫理規範を読んで、危害を減らす必要があると気づきました。案内が届かない原因や、適用される法律、守るべき約束はまだ調べていません。次にどんな役割を規範に持たせますか？',guideCredentialsTrials.scope.choices,[guideCredentialsTrials.scope.answer],'規範を判断の根拠として使い、まだ確認していない事実も考えます。'),operationTrial:'sep-guide-credentials-scope'},
    {...scenario('試しに、旅人が必要とする案内を AI で選ぶ仕事が来ました。任せる人と、公開前に何を確かめるかを決めるとき、証明と規範をどう使いますか？',guideCredentialsTrials.practice.choices,[guideCredentialsTrials.practice.answer],'仕事に必要な能力と、使う人への責任を確認します。'),operationTrial:'sep-guide-credentials-practice'},
+  ]},
+ 'guide-technology-values':{region:'guide',title:'地域で道の記録を使う仕組みを考える',goal:'地域で何を大切にしているかを聞き、道の記録の使い方を相談する',person:'marta',
+  endingAlt:'丘と川辺の人たちが地図を囲み、マルタと一緒にどの道の記録を旅人へ渡すか話し合う',
+  intro:'丘と川辺から、道を案内する記録が届きました。町では同じ仕組みで配りたいそうですが、地区が大切にする使い方は違います。どこまで共有するか、どんな考え方で調べられるかを見ましょう。',
+  lesson:'道具が目的に役立つか、誰が設計し、誰が使えるかを問い分けると、同じ選択のいろいろな影響が見えてきます。地域の慣習と法と専門職の責任を確かめ、使う人が目的や共有先の決定に関わり、試した結果から見直せるようにします。',
+  scenarios:[
+   {...scenario('町の条例は一般の地図を配ることを認めています。丘では、名前を出す場所と出さない場所を一緒に歩いて伝えています。町の案を決める前に何を確認しますか？',guideTechnologyValuesTrials.norms.choices,[guideTechnologyValuesTrials.norms.answer],'町で認められていること、地区との約束、誰に影響するかを分けます。'),operationTrial:'sep-guide-technology-values-norms'},
+   {...sequence('「道具として目的に役立つか」に注目する見方と、「技術は価値から独立しているか」を問う見方があります。この順に、それぞれが注目することを選んでください。',guideTechnologyValuesTrials.neutrality.choices,guideTechnologyValuesTrials.neutrality.answer,'目的への役立ち方と、設定によって誰が使えるかを調べる違いに注目します。'),operationTrial:'sep-guide-technology-values-neutrality'},
+   {...scenario('町の窓口に来る人を想定して、町の札がある人だけに紙の地図を渡す設計でした。川辺では夕方に渡し船を待つ間に道を尋ねます。技術と社会の関係をどう調べますか？',guideTechnologyValuesTrials.sociology.choices,[guideTechnologyValuesTrials.sociology.answer],'道具で暮らしが変わることと、暮らしに合わせて道具が変わることを両方考えます。'),operationTrial:'sep-guide-technology-values-sociology'},
+   {...scenario('窓口の札を使いにくいと相談が来ました。いつも使いにくさを経験する人が、町の案の決め方にも参加できるにはどうしますか？',guideTechnologyValuesTrials.disability.choices,[guideTechnologyValuesTrials.disability.answer],'入口に立てる条件だけでなく、誰が決めるかと支援が続くかも考えます。'),operationTrial:'sep-guide-technology-values-disability'},
+   {...scenario('地図を紙、声、文字で渡す試行が始まりました。「違う方法を試すと何が起きるか」を調べて判断を見直すには、何をしますか？',guideTechnologyValuesTrials.inquiry.choices,[guideTechnologyValuesTrials.inquiry.answer],'何人が使ったかと、誰がどんな場面で使えなかったかを比べます。'),operationTrial:'sep-guide-technology-values-inquiry'},
+   {...scenario('丘では以前、外の組織が道の資料を持ち帰り、誰に渡すかも自分たちで決めました。今回は丘の人たちとどんな決め方を相談しますか？',guideTechnologyValuesTrials.governance.choices,[guideTechnologyValuesTrials.governance.answer],'誰が記録を管理するかと、地域のためにどんな使い方ができるかを考えます。'),operationTrial:'sep-guide-technology-values-governance'},
+   {...scenario('町が使う共通の案内、丘と川辺の慣習、旅行者が使える手段に、全部配るか配らないかのほかにも案があります。次にどうしますか？',guideTechnologyValuesTrials.proposal.choices,[guideTechnologyValuesTrials.proposal.answer],'名前や資料ごとに希望を確かめ、安全に試して改められる範囲を考えます。'),operationTrial:'sep-guide-technology-values-proposal'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

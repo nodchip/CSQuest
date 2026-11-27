@@ -832,3 +832,7 @@ SEP-Professional-Ethics:topic:cs-core:4,guide-credentials-codes,docs/guide-crede
 SEP-Professional-Ethics:topic:ka-core:13,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
 SEP-Professional-Ethics:outcome:cs-core:5,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
 SEP-Professional-Ethics:outcome:ka-core:12,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
+SEP-Professional-Ethics:topic:cs-core:1,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
+SEP-Professional-Ethics:topic:cs-core:6,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
+SEP-Professional-Ethics:topic:ka-core:11,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
+SEP-Professional-Ethics:outcome:ka-core:10,guide-technology-values,docs/guide-technology-values-audit.md,tests/guide-technology-values.test.js,docs/guide-technology-values-audit.md
