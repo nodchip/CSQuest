@@ -25,6 +25,7 @@ import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
+import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4290,6 +4291,17 @@ export const newEntrances={
    {...scenario('品数の一覧を、名前で引く表に取り替えます。貸した道具の使い方を保つには、何をそろえますか？',workshopModuleBoundariesTrials.representation.choices,[workshopModuleBoundariesTrials.representation.answer],'外から渡した札と、操作が返す結果に注目します。'),operationTrial:'fpl-workshop-module-boundaries-representation'},
    {...scenario('違う修理作業の日も、台を開き、作業して、閉じたいです。どこをまとめれば、どの作業でも同じ片付けをできますか？',workshopModuleBoundariesTrials.control.choices,[workshopModuleBoundariesTrials.control.answer],'いつも行う前後の処理と、日により変わる修理を分けます。'),operationTrial:'fpl-workshop-module-boundaries-control'},
    {...scenario('予備がない場合と、材質の札が読めない場合があります。どこで何を知らせ、作業台はどの状態で返しますか？',workshopModuleBoundariesTrials.recover.choices,[workshopModuleBoundariesTrials.recover.answer],'原因が分かる場合だけ処理し、どの結果でも片付ける手順を考えます。'),operationTrial:'fpl-workshop-module-boundaries-recover'},
+  ]},
+ 'workshop-passing-lanterns':{region:'workshop',title:'精霊へ渡した箱がどう戻るか確かめる',goal:'数や箱の場所を渡し、いつ計算され、どの値が書き戻るかを比べよう。',person:'lira',
+  endingAlt:'リラが木の机の上で光る玉を渡し、旅人が手元に残った箱と返ってきた箱を確かめる。',
+  intro:'精霊は、灯りの箱を二つ受け取って、片方に1、もう片方に2を足すことができます。別々の箱を渡すつもりで同じ箱を二度渡したときや、作業を途中で止めたとき、手元の数がどうなるか試しましょう。',
+  lesson:'値渡しは値を写し、参照渡しは呼び出し元の場所を使います。値結果渡しでは、一度局所に写してから正常に戻るときに書き戻す方式があります。局所の値を読む時点も、先に計算する値呼び、使うたび評価する名前呼び、最初の結果を保存する必要呼びで異なります。',
+  scenarios:[
+   {...scenario('10の箱を同じ手続きに二回渡します。aを1、bを2増やすと、三つの引数渡しで外側の箱はいくつになりますか？',workshopPassingLanternsTrials.pass.choices,[workshopPassingLanternsTrials.pass.answer],'同じ場所に書くか、別々に写してから書き戻すかを区別します。'),operationTrial:'fpl-workshop-passing-lanterns-pass'},
+   {...scenario('箱を指す参照を値として渡し、元の箱の数を増やしたあと、局所の参照を別の箱に差し替えます。外からはどう見えますか？',workshopPassingLanternsTrials.reference.choices,[workshopPassingLanternsTrials.reference.answer],'参照が指す箱を変えることと、参照を入れていた変数を変えることを分けます。'),operationTrial:'fpl-workshop-passing-lanterns-reference'},
+   {...scenario('呼ぶたび次の数を作る式を渡します。その式の値を二回使う場合と、一度も使わない場合を比べてください。',workshopPassingLanternsTrials.delayed.choices,[workshopPassingLanternsTrials.delayed.answer],'渡したとき、使うたび、初めて使うときのどこで式を評価しますか？'),operationTrial:'fpl-workshop-passing-lanterns-delayed'},
+   {...scenario('一つ目の箱を1増やしたところで例外が起きました。正常に戻るときだけ書き戻す方式と、直接渡した方式では何が残りますか？',workshopPassingLanternsTrials.exits.choices,[workshopPassingLanternsTrials.exits.answer],'もう外に書き込んだ値と、まだ局所にある値を分けます。'),operationTrial:'fpl-workshop-passing-lanterns-exits'},
+   {...scenario('隣の工房の機能を借りながら、値を伝える場所を決めます。引数・戻り値、非局所、大域、モジュールをどう使い分けますか？',workshopPassingLanternsTrials.interfaces.choices,[workshopPassingLanternsTrials.interfaces.answer],'引数と戻り値で何を見せるか、別の巻物に何を公開するかを考えます。'),operationTrial:'fpl-workshop-passing-lanterns-interfaces'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

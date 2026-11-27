@@ -25,6 +25,7 @@ import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
+import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5082,6 +5083,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-passing-lanterns-pass':{button:'workshop-passing-lanterns-trial',label:'同じ箱を渡す三つの方法を比べる',success:'外の数に差が出た理由を、箱の共有と書き戻す順から特定できました。',run:workshopPassingLanternsTrials.pass.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'参照という値を写して試す',success:'元の箱への変更と、局所の参照の入れ替えを区別できました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-delayed':{button:'workshop-passing-lanterns-trial',label:'式を評価する回数を比べる',success:'式を評価する時点と、最初の値の再利用を見分けられました。',run:workshopPassingLanternsTrials.delayed.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-exits':{button:'workshop-passing-lanterns-trial',label:'正常に戻るときと例外を比べる',success:'例外で戻るときに、すでに行った更新に気付けました。',run:workshopPassingLanternsTrials.exits.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-passing-lanterns-interfaces':{button:'workshop-passing-lanterns-trial',label:'工房同士で情報を渡す方法を選ぶ',success:'渡す値と借りる機能を明示し、共有する場合の変更先も整理できました。',run:workshopPassingLanternsTrials.interfaces.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-module-boundaries-api':{button:'workshop-module-boundaries-trial',label:'公開する操作と内側の値を選ぶ',success:'別の巻物から使える操作を残し、初めの数は中にしまえました。',run:workshopModuleBoundariesTrials.api.run,draw:drawNoticeLogicTable},
  'fpl-workshop-module-boundaries-representation':{button:'workshop-module-boundaries-trial',label:'保管方法を変えて同じ操作を試す',success:'台帳の形を交換しても、使う側の操作と結果が保たれました。',run:workshopModuleBoundariesTrials.representation.run,draw:drawNoticeLogicTable},
  'fpl-workshop-module-boundaries-control':{button:'workshop-module-boundaries-trial',label:'同じ片付けのしくみを別の仕事にも使う',success:'毎回変わる作業と、開け閉めの共通手順を分けられました。',run:workshopModuleBoundariesTrials.control.run,draw:drawNoticeLogicTable},

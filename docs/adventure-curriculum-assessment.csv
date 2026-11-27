@@ -1725,3 +1725,7 @@ FPL-Abstraction:トピック:KA Core:6,workshop-stored-steps,検証済み,同じ
 FPL-Abstraction:トピック:KA Core:5,workshop-module-boundaries,検証済み,前の依頼の宣言・式・命令・選択・反復子・関数に加え、モジュールの公開と例外への対応を確かめる。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合
 FPL-Abstraction:トピック:Non-core:12,workshop-module-boundaries,検証済み,一覧か表かを隠す共通操作と、引数で受け取る仕事に前後処理を提供する制御を使い分ける。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合
 FPL-Constructs:トピック:Non-core:1,workshop-module-boundaries,検証済み,名前付きのモジュール公開と、閉じ込めた状態を操作からのみ使える仕組みを確認する。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:13,workshop-passing-lanterns,検証済み,明示した引数・戻り値を、非局所、大域、公開した操作を読み込むモジュール境界の例と比べる。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:2,workshop-passing-lanterns,検証済み,擬似言語の値、参照、値結果、名前、必要による渡し方を例の出力で区別する。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:6,workshop-passing-lanterns,検証済み,仮引数と呼び出し元の値の対応、順序、正常終了後の書き戻し、例外の経路を調べる。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:7,workshop-passing-lanterns,検証済み,参照の値渡し、別名の値結果の順序、名前呼びと必要呼びの違いを固定の評価回数と値で比べる。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合

@@ -1151,3 +1151,7 @@ FPL-Abstraction:topic:ka-core:6,workshop-stored-steps,docs/workshop-stored-steps
 FPL-Abstraction:topic:ka-core:5,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md
 FPL-Abstraction:topic:non-core:12,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md
 FPL-Constructs:topic:non-core:1,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md
+FPL-Abstraction:topic:non-core:13,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
+FPL-Abstraction:outcome:ka-core:2,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
+FPL-Semantics:topic:non-core:6,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
+FPL-Semantics:topic:non-core:7,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
