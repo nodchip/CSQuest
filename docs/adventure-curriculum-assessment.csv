@@ -1530,3 +1530,6 @@ SEP-Security:学習成果:CS Core:4,guide-access-law,検証済み,閲覧の権�
 SEP-Security:トピック:CS Core:6,guide-workplace-safeguards,検証済み,人が守れる方針、守秘、役割、研修、報告、委託先と引き継ぎを確認,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合
 SEP-Security:トピック:KA Core:8,guide-workplace-safeguards,検証済み,小さく試す、手順の説明と相談、例外や回復、遵守と記録の期間の確認を選択,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合
 SEP-Security:学習成果:KA Core:7,guide-workplace-safeguards,検証済み,本人確認、漏えい対応、必要なログと保管期間、目的、権限と運用を組み合わせる,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合
+SEP-Security:トピック:KA Core:9,guide-release-safeguards,検証済み,作る前から運用と廃止まで、安全、検査、部品と変更の記録、報告・回復、利用者への連絡の役割を条件ごとに比べる,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
+SEP-Security:学習成果:CS Core:5,guide-release-safeguards,検証済み,早い修正、変更の確認、サービスの継続、個人情報、支援終了の条件を比較,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
+SEP-Security:学習成果:KA Core:6,guide-release-safeguards,検証済み,個人の確認と報告、組織の安全な設定や更新、行政の連携や支援を比較し、評価の記録を選ぶ,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合

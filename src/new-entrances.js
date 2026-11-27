@@ -101,6 +101,7 @@ import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
+import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3543,6 +3544,18 @@ export const newEntrances={
    {...scenario('過去7日間の記録から、同じアカウントの10分間以内の失敗3回を探します。必要な項目と保存する期間を選んで試しましょう。',guideWorkplaceSafeguardsTrials.logs.choices,guideWorkplaceSafeguardsTrials.logs.answer,'伝言の内容ではなく、アカウントごとの時刻と成否を調べます。この試験の保管期間は一つ選びます。'),operationTrial:'sep-guide-workplace-safeguards-logs'},
    {...scenario('働く人が新しい方針に慣れ、いつでも疑問を伝えられるように、どう導入しますか？',guideWorkplaceSafeguardsTrials.rollout.choices,[guideWorkplaceSafeguardsTrials.rollout.answer],'変更の説明、練習、例外や回復の経路を用意します。'),operationTrial:'sep-guide-workplace-safeguards-rollout'},
    {...scenario('方針を使い始めました。誰と何を見直し、記録の目的が変わる場合はどうしますか？',guideWorkplaceSafeguardsTrials.review.choices,[guideWorkplaceSafeguardsTrials.review.answer],'紙の方針と運用を比べ、守られたことと困ることを確認します。'),operationTrial:'sep-guide-workplace-safeguards-review'},
+  ]},
+ 'guide-release-safeguards':{region:'guide',title:'案内の道具を作るときから使い終わるまで守る',goal:'道具を作って公開し、更新して使い終えるまでの守り方と責任を決めよう。',person:'marta',
+  endingAlt:'花の町で職人が新しい案内の道具を小さな作業台で試し、マルタが紙の案内で旅人を迎えている',
+  intro:'町で作った案内の道具は、使い始めた後も修理や更新が必要になります。マルタと、道具の役目を考えるところから使い終えるところまで、誰がどう守るかを決めましょう。',
+  lesson:'新しい版の道具が、確認した場所から少しずつ使われ始めました。旅人は困った時に別の案内を使えます。作る人と使う人、地域で支援する人が、それぞれ何を確かめるか相談できました。',
+  scenarios:[
+   {...sequence('この町で初めて案内の道具を作ります。計画、設計と検査、公開、運用の順に行う仕事を並べてください。',guideReleaseSafeguardsTrials.lifecycle.choices,guideReleaseSafeguardsTrials.lifecycle.answer,'使いたい情報を決める段階と、作って試し、使った後に直す段階を分けます。'),operationTrial:'sep-guide-release-safeguards-lifecycle'},
+   {...scenario('道具で危険が見つかりました。案内を待つ人もいます。更新する時、専門家は誰と何を決めますか？',guideReleaseSafeguardsTrials.tradeoff.choices,[guideReleaseSafeguardsTrials.tradeoff.answer],'危険のある機能、途切れると困る案内、新しい版を試す条件を分けます。'),operationTrial:'sep-guide-release-safeguards-tradeoff'},
+   {...scenario('旅人、作る工房や案内所、行政は、それぞれどう備え、問題が起きたら何をしますか？',guideReleaseSafeguardsTrials.prevention.choices,[guideReleaseSafeguardsTrials.prevention.answer],'正しい知らせを確認する人、道具を直す組織、複数の組織を支援する人を考えます。'),operationTrial:'sep-guide-release-safeguards-prevention'},
+   {...scenario('まだ分からないことがある中で、住民や他の窓口に何を知らせますか？',guideReleaseSafeguardsTrials.publish.choices,[guideReleaseSafeguardsTrials.publish.answer],'今使える方法、分かった影響、必要なことを区別します。'),operationTrial:'sep-guide-release-safeguards-publish'},
+   {...scenario('古い案内の道具を使う仕事が終わります。どんな条件を確かめてから終えますか？',guideReleaseSafeguardsTrials.retire.choices,[guideReleaseSafeguardsTrials.retire.answer],'いつ終わるか、記録を使い続ける必要、前の権限や相談先を見ます。'),operationTrial:'sep-guide-release-safeguards-retire'},
+   {...scenario('次の更新を考えるために、前の記録から何を調べ、誰と見直しますか？',guideReleaseSafeguardsTrials.evaluate.choices,[guideReleaseSafeguardsTrials.evaluate.answer],'件数のほかに、困った人が相談し、どれだけで案内を使えたかも考えます。'),operationTrial:'sep-guide-release-safeguards-evaluate'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

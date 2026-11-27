@@ -101,6 +101,7 @@ import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
+import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5015,6 +5016,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-release-safeguards-lifecycle':{button:'guide-release-safeguards-trial',label:'道具を守る仕事を順に確かめる',success:'計画の時から使い終わる時まで、守る仕事を考えられました。',run:guideReleaseSafeguardsTrials.lifecycle.run},
+ 'sep-guide-release-safeguards-tradeoff':{button:'guide-release-safeguards-trial',label:'更新の危険と続ける仕事を比べる',success:'安全と案内を受け取る手段を確かめながら更新する方法が決まりました。',run:guideReleaseSafeguardsTrials.tradeoff.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-safeguards-prevention':{button:'guide-release-safeguards-trial',label:'困る前と後の備えを比べる',success:'違う責任を持つ人が、連絡と対策を組み合わせられました。',run:guideReleaseSafeguardsTrials.prevention.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-safeguards-publish':{button:'guide-release-safeguards-trial',label:'情報を守りながら状況を知らせる',success:'分かった事実と、使える案内を必要な人に伝えられました。',run:guideReleaseSafeguardsTrials.publish.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-safeguards-retire':{button:'guide-release-safeguards-trial',label:'古い道具を終える準備を決める',success:'必要な記録と仕事を引き継ぎ、古い道具を閉じる条件を決められました。',run:guideReleaseSafeguardsTrials.retire.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-safeguards-evaluate':{button:'guide-release-safeguards-trial',label:'更新と回復を調べ直す',success:'役割、準備、回復の手続きについて、次に試す点を決められました。',run:guideReleaseSafeguardsTrials.evaluate.run,draw:drawNoticeLogicTable},
+
  'sep-guide-workplace-safeguards-roles':{button:'guide-workplace-safeguards-trial',label:'職場の役割と秘密を守る条件を決める',success:'部署や委託先ごとに使える記録と、困るときの連絡先を整理しました。',run:guideWorkplaceSafeguardsTrials.roles.run,draw:drawNoticeLogicTable},
  'sep-guide-workplace-safeguards-password':{button:'guide-workplace-safeguards-trial',label:'本人確認の決まりを調べる',success:'安全のための条件と、職員が無理なく使える方法を合わせて考えられました。',run:guideWorkplaceSafeguardsTrials.password.run},
  'sep-guide-workplace-safeguards-compromise':{button:'guide-workplace-safeguards-trial',label:'合言葉が漏れたときの対応を決める',success:'状況を調べて、本人が安心して戻れる手続きと連絡先を確認できました。',run:guideWorkplaceSafeguardsTrials.compromise.run},
