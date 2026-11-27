@@ -37,6 +37,7 @@ import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
+import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5094,6 +5095,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-machine-shelves-layout':{button:'workshop-machine-shelves-trial',label:'欄と余白を配置する',success:'各欄の位置と、箱一つに必要な幅を確かめられました。',run:workshopMachineShelvesTrials.layout.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-shelves-stride':{button:'workshop-machine-shelves-trial',label:'配列の要素の位置を求める',success:'一つの箱の幅を使い、どの位置に次の箱があるか分かりました。',run:workshopMachineShelvesTrials.stride.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-shelves-storage':{button:'workshop-machine-shelves-trial',label:'三つの置き場と寿命を比べる',success:'呼び出しをまたぐ値と、その枠だけの値を区別できました。',run:workshopMachineShelvesTrials.storage.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-shelves-metadata':{button:'workshop-machine-shelves-trial',label:'値と枠を扱う付帯情報を選ぶ',success:'型や長さを調べる情報と、復帰や枠を扱う情報の役割を選べました。',run:workshopMachineShelvesTrials.metadata.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-call-frames-stack':{button:'workshop-call-frames-trial',label:'呼び出しと復帰の順を追う',success:'呼んだ順に枠を積み、戻る順に値を受け取れました。',run:workshopCallFramesTrials.stack.run,draw:drawNoticeLogicTable},
  'fpl-workshop-call-frames-native':{button:'workshop-call-frames-trial',label:'機械の枠と戻り先を確認する',success:'引数の場所、枠の基準、呼んだあとに戻る位置を見分けました。',run:workshopCallFramesTrials.native.run,draw:drawNoticeLogicTable},
  'fpl-workshop-call-frames-chains':{button:'workshop-call-frames-trial',label:'静的リンクと呼び出し元を比べる',success:'値を探す範囲と、制御が戻る相手の違いを追えました。',run:workshopCallFramesTrials.chains.run,draw:drawNoticeLogicTable},

@@ -1,0 +1,106 @@
+const kind={name:'kind',size:1,alignment:1};
+const lights={name:'lights',size:4,alignment:4};
+const flags={name:'flags',size:2,alignment:2};
+const align=(offset,n)=>Math.ceil(offset/n)*n;
+
+function place(fields){
+ let used=0;
+ const locations=[];
+ for(const field of fields){
+  const offset=align(used,field.alignment);
+  locations.push([field.name,offset]);
+  used=offset+field.size;
+ }
+ const boundary=Math.max(...fields.map(field=>field.alignment));
+ return {locations,size:align(used,boundary)};
+}
+const wide=place([kind,lights,flags]),tight=place([lights,flags,kind]);
+const layout={
+ caption:'構造体のフィールドの位置と、配列で使う幅',
+ columns:['並べ方','フィールドと先頭からの位置','一つの大きさ','3つ並べる大きさ'],
+ rows:[['kind → lights → flags',wide],['lights → flags → kind',tight]].map(([label,{locations,size}])=>[
+  label,locations.map(([name,offset])=>name+' '+offset).join(' ／ '),size+'バイト',3*size+'バイト',
+ ]),
+};
+const stride={
+ caption:'同じ大きさの構造体が三つ並ぶ',
+ columns:['構造体の順','0番の位置','1番の位置','2番の位置'],
+ rows:[['最初の並べ方',wide],['大きい欄を先にする並べ方',tight]].map(([name,shape])=>[
+  name,...[0,1,2].map(index=>String(index*shape.size)),
+ ]),
+};
+function modelAllocation(){
+ let saved=0;
+ function call(){
+  let local=0;
+  saved++;
+  local++;
+  return {saved,local,heap:{count:local+4}};
+ }
+ const a=call(),b=call();
+ return [
+  ['静的な値',String(a.saved),String(b.saved),'呼び出しの間も残る'],
+  ['スタックの自動変数',String(a.local),String(b.local),'呼ぶたびに初期化。この枠の復帰で不要'],
+  ['ヒープで確保した箱',String(a.heap.count),String(b.heap.count),'呼び出し元が受け取れば、復帰後も使える'],
+ ];
+}
+const storage={
+ caption:'データを置く場所と、値が必要な期間',
+ columns:['場所','最初の呼び出し','次の呼び出し','そこでの寿命'],
+ rows:modelAllocation(),
+};
+const managedArray=[{lamp:1},{lamp:2},{lamp:3}];
+const metadata={
+ caption:'プログラムの値を使うための付帯情報',
+ columns:['情報','教示例','何に必要か'],
+ rows:[
+  ['クラスを選ぶポインタ','実際の型で対応する表へ','呼ぶメソッドの参照を選ぶ'],
+  ['配列の長さ','管理される配列の長さ '+managedArray.length,'指定した番号が範囲に入るかを調べる'],
+  ['戻り先','callで一つ後の命令を保存','呼んだ所の続きへ戻る'],
+  ['フレームポインタ','この出力では rbp を使う','引数や途中の値を、基準からの差で見つける'],
+ ],
+};
+function single(choices,answer,feedback,plot){
+ return {choices,answer,run(selected){
+  if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
+  return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
+ }};
+}
+export const workshopMachineShelvesTrials={
+ layout:single([
+  '1・4・2バイトの欄をどんな順で並べても必ず合計7バイトにぴったり収まります。',
+  'この処理系では、各欄の位置がそろうよう余白が入り、最後にも余白が入ります。順を変えると12から8バイトに変わります。',
+  '余白を減らすために、最初の欄と二番目の欄を同じ位置に置きます。',
+ ],1,[
+  '各欄を決まった間隔に置くため、欄の大きさを足しただけの値と全体の大きさは異なります。',
+  'lightsのような4バイトの欄は、この例で4の倍数の位置に置きます。配列の次の箱でも、それが保たれる幅を使います。',
+  '二つの欄を同じ位置に置けば、独立した値を保てません。',
+ ],layout),
+ stride:single([
+  '元の並びの2番は最初から24バイト、新しい並びでは16バイト目です。各要素の幅だけ同じ間隔で進みます。',
+  '2番は元の並びでも新しい並びでも、フィールド数が同じなので2バイト目です。',
+  '配列の要素の位置はそれぞれの灯りの数によって変わります。',
+ ],0,[
+  '3つ並べると、次の要素へ進む間隔は一つの構造体の大きさです。',
+  'フィールドをいくつ持つかと、要素が何バイトあるかは別です。',
+  '一つに必要な大きさが決まっているので、内容の値で場所は変わりません。',
+ ],stride),
+ storage:single([
+  '呼び出しから戻ると、静的な値も、外に返したヒープの箱も、すべてすぐ無くなります。',
+  '一度作ったスタックの局所変数は、次の呼び出しで必ず前の値の続きになります。',
+  '静的な値は呼び出しをまたいで残ります。枠の値は戻ったら不要です。別に確保して返した箱は後から使えます。',
+ ],2,[
+  '置いた場所や確保した方法によって、返す時点が違います。',
+  'この局所変数は呼ぶたびに初期化されます。前の数を引き継ぐのは静的な値です。',
+  '手動で確保した箱は呼び出し元が後で解放します。自動回収も、まだ届くものを残します。',
+ ],storage),
+ metadata:single([
+  'どのメタデータも品物の計算結果で、命令をどこへ戻すかには関わりません。',
+  'クラスと配列長は使い方を知る情報です。戻る位置と枠の基準は、呼び出しを動かすための情報です。',
+  'どの言語でもCの配列のポインタを一つ渡すだけで、実行時に配列の長さを同じ位置から読み取れます。',
+ ],1,[
+  '戻り先は指示の続きへ戻るために使います。数の結果とは別の情報です。',
+  'データと合わせて何を覚えるかは、型の使い方や呼び出しの進め方で決まります。',
+  '配列の長さを管理する処理系や表現がありますが、Cで渡した一般のポインタには長さが付いていません。',
+ ],metadata),
+};

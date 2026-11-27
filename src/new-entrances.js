@@ -37,6 +37,7 @@ import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
+import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4423,6 +4424,16 @@ export const newEntrances={
    {...scenario('Windows x86-64向けに翻訳した命令で、rbp、引数のレジスタ、call、ret を使います。どれが戻る場所や枠を扱いますか？',workshopCallFramesTrials.native.choices,[workshopCallFramesTrials.native.answer],'計算する数と、実行する命令の位置は別の情報です。'),operationTrial:'fpl-workshop-call-frames-native'},
    {...scenario('outer の中で定義した read を helper が呼びました。read はどこから oil を読み、終わったらどこへ戻りますか？',workshopCallFramesTrials.chains.choices,[workshopCallFramesTrials.chains.answer],'定義を囲む範囲と、いま呼び出した相手を分けます。'),operationTrial:'fpl-workshop-call-frames-chains'},
    {...scenario('outer から返った read が、次の仕事でも油の数を読みます。outer が戻った直後に、何を片付け、何を残しますか？',workshopCallFramesTrials.lifetime.choices,[workshopCallFramesTrials.lifetime.answer],'手順の途中だけ必要な値と、返された関数が使い続ける環境を分けます。'),operationTrial:'fpl-workshop-call-frames-lifetime'},
+  ]},
+ 'workshop-machine-shelves':{region:'workshop',title:'値を置く棚の幅と目印を調べる',goal:'空ける位置、値が残る期間、その値を扱う目印を確かめよう。',person:'lira',
+  endingAlt:'工房の机で旅人が大きさの違う木箱を引き出しに並べ、リラが箱の間に必要な空きを示す。',
+  intro:'灯りの数や印を一つの箱へまとめます。箱の並べ方によって見えない余白ができるため、次の箱の場所もずれます。作業を呼ぶたび作る値と、続けて使う値をどこに置くかも、リラに伝えてください。',
+  lesson:'アラインメントは、種類ごとに値を置ける位置の決まりです。各欄の境目や箱の末尾に余白があれば、中の値を足した数より箱の幅は大きくなります。静的な値、呼び出しの枠、ヒープの値は、作る時点と必要な期間も違います。型や長さ、戻る位置などの付帯情報を使うことで、機械は値や呼び出しを扱えます。',
+  scenarios:[
+   {...scenario('1バイト、4バイト、2バイトの欄を箱に並べます。順を変えても全体は7バイトになりますか？',workshopMachineShelvesTrials.layout.choices,[workshopMachineShelvesTrials.layout.answer],'欄が置ける境目と、次の箱を置くために必要な末尾の余白を確かめます。'),operationTrial:'fpl-workshop-machine-shelves-layout'},
+   {...scenario('幅12バイトの箱を三つ並べます。幅8バイトに変えた場合と、0番、1番、2番の位置を比べましょう。',workshopMachineShelvesTrials.stride.choices,[workshopMachineShelvesTrials.stride.answer],'先頭から箱一つ分の幅ずつ進みます。'),operationTrial:'fpl-workshop-machine-shelves-stride'},
+   {...scenario('同じ仕事を二度呼びます。静的な値、枠の局所変数、別に確保して外へ返した箱のうち、戻ったあとも何を使えますか？',workshopMachineShelvesTrials.storage.choices,[workshopMachineShelvesTrials.storage.answer],'次の呼び出しに残す値と、今の枠だけで使う値を分けます。'),operationTrial:'fpl-workshop-machine-shelves-storage'},
+   {...scenario('灯りの箱と呼び出しの枠を扱います。クラスへの参照、配列長、戻り先、フレームポインタは何に使いますか？',workshopMachineShelvesTrials.metadata.choices,[workshopMachineShelvesTrials.metadata.answer],'値を使うための目印と、呼び出しを進める目印を分けます。'),operationTrial:'fpl-workshop-machine-shelves-metadata'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

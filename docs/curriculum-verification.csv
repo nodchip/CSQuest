@@ -1176,3 +1176,7 @@ FPL-Run-Time:topic:non-core:8,workshop-memory-rooms,docs/workshop-memory-rooms-a
 FPL-Run-Time:topic:non-core:1,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md
 FPL-Run-Time:topic:non-core:7,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md
 FPL-Run-Time:outcome:non-core:4,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md
+FPL-Run-Time:topic:non-core:3,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
+FPL-Run-Time:topic:non-core:4,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
+FPL-Run-Time:outcome:non-core:2,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
+FPL-Run-Time:outcome:non-core:3,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md

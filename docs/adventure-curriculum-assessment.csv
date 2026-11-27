@@ -1750,3 +1750,7 @@ FPL-Run-Time:トピック:Non-core:8,workshop-memory-rooms,検証済み,手動�
 FPL-Run-Time:トピック:Non-core:1,workshop-call-frames,検証済み,入れ子のCの関数で枠、フレームポインタ、引数と戻り先を追い、呼出し後も使う環境を別の場所へ残す。,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:7,workshop-call-frames,検証済み,仮引数を持つ枠と、静的リンクから読む外側の値を、呼び出し元の制御リンクと比べる。,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:4,workshop-call-frames,検証済み,返された関数から読み続ける捕捉環境を例に、枠の終了と必要な値が届かなくなる時点を区別する。,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:3,workshop-machine-shelves,検証済み,アラインメントと余白を含むCのオブジェクトと配列、前の依頼のフレームポインタを使う活性化記録を比べる。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:4,workshop-machine-shelves,検証済み,関数内で確保したヒープのデータを外に返し、呼出し後に読み終えて解放する例を追う。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
+FPL-Run-Time:学習成果:Non-core:2,workshop-machine-shelves,検証済み,クラスの選択、配列長、戻り先とフレームポインタそれぞれの役割を例で選ぶ。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
+FPL-Run-Time:学習成果:Non-core:3,workshop-machine-shelves,検証済み,呼出しの前後で静的・局所・ヒープのデータが作られ、残る期間を比べる。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
