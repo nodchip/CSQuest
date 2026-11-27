@@ -36,6 +36,7 @@ import {integralWorkTrials} from './observatory-stream-integrals.js';
 import {orbitLightTrials} from './observatory-orbit-lights.js';
 import {taylorLampTrials} from './observatory-taylor-lamps.js';
 import {beamGradientTrials} from './observatory-beam-gradient.js';
+import {lensBalanceTrials} from './observatory-lens-balance.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2590,6 +2591,18 @@ export const newEntrances={
    {...scenario('点 (1,1) で、光の高さをその瞬間に変えない横と奥の向きを探します。どの方向が高さの等しい線に接し、決まった長さを進んだときはどうなりますか？',beamGradientTrials.level.choices,[beamGradientTrials.level.answer],'出発点で、勾配と内積を取って０になる方向を調べます。'),operationTrial:'msf-beam-gradient-level'},
    {...scenario('今度は部品が曲線 r(t)=(t,t²) に沿って動きます。高さ f が時刻１にどれだけ変わるか、位置の速度から求めるには？',beamGradientTrials.path.choices,[beamGradientTrials.path.answer],'曲線上の速度は成分ごとに微分して求めます。その点での高さの勾配も必要です。'),operationTrial:'msf-beam-gradient-path'},
    {...scenario('同じ台の位置に応じて、測定器は二つの値 F(x,y)=(x²+y, xy) を返します。点 (1,1) を速度 (1,2) で通るとき、二つの読みがどう変わるか求めます。どの計算を使いますか？',beamGradientTrials.jacobian.choices,[beamGradientTrials.jacobian.answer],'二つの出力ごとに x と y の偏微分を求め、一行ずつ並べます。'),operationTrial:'msf-beam-gradient-jacobian'},
+  ]},
+ 'observatory-lens-balance':{region:'observatory',title:'二つの腕でレンズの釣り合いを取る',goal:'誤差の小さい調整点を探し、動かせる範囲で最も費用が小さい位置を選ぶ',person:'sena',
+  endingAlt:'セナと職人が、二つの腕で支えられたレンズに光を通し、釣り合いを確かめる',
+  intro:'つまみを動かして、レンズのずれが一番小さくなる位置を探そう。支えの腕の長さを合わせる必要があるときは、動かし方も変わるよ。',
+  lesson:'最適化では、近くで最良の点と全体で最良の点を区別します。勾配降下は負の勾配に沿って進み、刻み幅で結果が変わります。制約がある場合は許された向きと境界を調べ、等式制約の内部候補を未定乗数法で求めます。',
+  scenarios:[
+   {...scenario('二つのつまみの誤差を J(x,y)=(x−4)² + 2(y−2)² で表します。二つの調整点を結ぶ線に沿って部品を動かしたとき、凸関数なら途中の誤差にはどんな性質がありますか？',lensBalanceTrials.convex.choices,[lensBalanceTrials.convex.answer],'両端の誤差の値を直線で結び、途中で実際に取る値と比べます。'),operationTrial:'msf-lens-balance-convex'},
+   {...scenario('別の調整台の高さを横に切ると、g(x)=x⁴/4 − x³/3 − x² です。導関数が０になる x=−1、0、2 で、近くの最小点と全体の最小点を見分けます。どの結果になりますか？',lensBalanceTrials.minima.choices,[lensBalanceTrials.minima.answer],'三つの点の前後で、導関数の符号がどう変わるかを見ます。谷の深さも比較します。'),operationTrial:'msf-lens-balance-minima'},
+   {...scenario('再び凸な調整台で、出発点 (0,0) から誤差を小さくします。勾配で次の位置を決め、刻み幅 1/4 と 3/4 を比べると、どうなりますか？',lensBalanceTrials.descent.choices,[lensBalanceTrials.descent.answer],'負の勾配を足すと低い方へ向きます。次の位置が谷をどれだけ飛び越すかも調べます。'),operationTrial:'msf-lens-balance-descent'},
+   {...scenario('次は二つの腕の長さ x、y を合わせて６にし、どちらも０以上に保ちます。費用は K=x²+2y² です。途中の位置で費用が最小なら、どの方向の微分が０になりますか？',lensBalanceTrials.feasible.choices,[lensBalanceTrials.feasible.answer],'x を少し増やしたとき、合計を保つには y をどう動かすか考えます。'),operationTrial:'msf-lens-balance-feasible'},
+   {...scenario('同じ費用で、x+y=6、x と y は０以上です。未定乗数 λ を使うと候補はどこになりますか。端点とも比べてみましょう。',lensBalanceTrials.lagrange.choices,[lensBalanceTrials.lagrange.answer],'費用の勾配を、合計が一定の線に垂直な (1,1) の倍数にします。'),operationTrial:'msf-lens-balance-lagrange'},
+   {...scenario('腕が引っかからないように x≤3 も必要になりました。費用 K を最も小さくする位置はどう変わりますか？',lensBalanceTrials.boundary.choices,[lensBalanceTrials.boundary.answer],'合計の線で y=6−x と置き、x が０から３で費用が増えるか減るかを見ます。'),operationTrial:'msf-lens-balance-boundary'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1288,3 +1288,5 @@ MSF-Calculus:学習成果:KA Core:5b,observatory-taylor-lamps,検証済み,次�
 MSF-Calculus:トピック:KA Core:6,observatory-beam-gradient,検証済み,偏微分、方向微分、曲線に沿う連鎖律、複数出力を持つ関数とそのヤコビ行列を比較する。,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:6a,observatory-beam-gradient,検証済み,混合項を含む二変数関数で片方ずつ差商と偏微分を求め、勾配と単位方向の内積を計算する。,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:6b,observatory-beam-gradient,検証済み,曲線を成分別に微分し、スカラーの勾配または複数出力のヤコビ行列を速度に掛ける。,docs/observatory-beam-gradient-audit.md,tests/observatory-beam-gradient.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:7,observatory-lens-balance,検証済み,凸性、局所と大域の最小点、勾配降下の刻み、制約に沿う方向と未定乗数、境界を比較。,docs/observatory-lens-balance-audit.md,tests/observatory-lens-balance.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:6c,observatory-lens-balance,検証済み,二変数の勾配から誤差を減らす更新を選び、制約付きでは接方向、候補と境界の費用を調べる。,docs/observatory-lens-balance-audit.md,tests/observatory-lens-balance.test.js,実装時の教材照合

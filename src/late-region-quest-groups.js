@@ -68,6 +68,7 @@ const prerequisites={
  'observatory-lamp-averages':['observatory-bell-conditions'],
  'observatory-wind-records':['observatory-forecast-tools'],
  'observatory-curve-fit':['observatory-brightness-inference'],
+ 'observatory-lens-balance':['observatory-beam-gradient'],
  'observatory-stream-integrals':['observatory-pulse-rates'],
  'observatory-sample-plans':['observatory-pattern-summary'],
  'guide-study-findings':['guide-sign-study'],

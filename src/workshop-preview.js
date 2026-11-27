@@ -36,6 +36,7 @@ import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integral
 import {orbitLightTrials,drawOrbitLight} from './observatory-orbit-lights.js';
 import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.js';
 import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js';
+import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4987,6 +4988,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-lens-balance-convex':{button:'observatory-lens-balance-trial',label:'谷の形と一番低い点を調べる',success:'二つのつまみの誤差が凸になる理由を確かめられました',run:lensBalanceTrials.convex.run},
+ 'msf-lens-balance-minima':{button:'observatory-lens-balance-trial',label:'近くの谷と一番深い谷を比べる',success:'局所最小点と大域最小点を見分けられました',run:lensBalanceTrials.minima.run},
+ 'msf-lens-balance-descent':{button:'observatory-lens-balance-trial',label:'刻み幅を変えて調整する',success:'勾配降下の向きと刻み幅の影響を比べられました',run:lensBalanceTrials.descent.run,draw:drawLensSteps},
+ 'msf-lens-balance-feasible':{button:'observatory-lens-balance-trial',label:'許される動きだけを試す',success:'制約に沿う方向と費用の勾配を関係づけられました',run:lensBalanceTrials.feasible.run},
+ 'msf-lens-balance-lagrange':{button:'observatory-lens-balance-trial',label:'二つの勾配を揃えて費用を比べる',success:'制約の中で費用が最小の点を見つけられました',run:lensBalanceTrials.lagrange.run},
+ 'msf-lens-balance-boundary':{button:'observatory-lens-balance-trial',label:'短くなった範囲の端を確かめる',success:'新しい制約の境界にある最小点を見つけられました',run:lensBalanceTrials.boundary.run},
  'msf-beam-gradient-partials':{button:'observatory-beam-gradient-trial',label:'片方ずつつまみを動かす',success:'二つの偏微分を求めて勾配にまとめられました',run:beamGradientTrials.partials.run,draw:drawBeamSlopes},
  'msf-beam-gradient-direction':{button:'observatory-beam-gradient-trial',label:'単位距離あたりの変化を比べる',success:'向きごとの傾きを勾配で求められました',run:beamGradientTrials.direction.run},
  'msf-beam-gradient-level':{button:'observatory-beam-gradient-trial',label:'等しい高さの線に沿う向きを調べる',success:'等高線の接線と、有限の移動との差を確かめられました',run:beamGradientTrials.level.run},
