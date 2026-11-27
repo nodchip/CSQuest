@@ -45,6 +45,7 @@ import {trellisRecurrenceTrials} from './garden-trellis-recurrences.js';
 import {tileProofTrials} from './garden-tile-proofs.js';
 import {gardenFeastTrials} from './garden-feast-counts.js';
 import {noticeLogicTrials} from './garden-notice-logic.js';
+import {gardenLoanTrials} from './garden-loan-logic.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2708,6 +2709,19 @@ export const newEntrances={
    {...scenario('村 x で係 y が担当するとき C(x,y) は真です。「どの村にも配達の係が少なくとも一人いる」を式にします。北はミナ、南はハルだけが担当します。どんな順で量化しますか？',noticeLogicTrials.quantifiers.choices,[noticeLogicTrials.quantifiers.answer],'「村ごとに係がいる」と「同じ係が全村を担当する」を区別します。'),operationTrial:'msf-notice-logic-quantifiers'},
    {...scenario('「全ての村に係がいる」という先ほどの式を否定します。どの村が担当されていないと、否定が成り立ちますか？',noticeLogicTrials.negate.choices,[noticeLogicTrials.negate.answer],'全村についての条件を一つの村で破り、その村の係を全員調べます。'),operationTrial:'msf-notice-logic-negate'},
    {...scenario('北と南の担当が揃ってから、東が加わりました。北と南それぞれに担当がいることを一つずつ書いた条件と、村全体に担当がいる条件は、どこまで同じ意味ですか？',noticeLogicTrials.scope.choices,[noticeLogicTrials.scope.answer],'新しい村の担当を決めたことが、前の二つの命題に含まれているか考えます。'),operationTrial:'msf-notice-logic-scope'},
+  ]},
+ 'garden-loan-logic':{region:'garden',title:'貸し出す袋の知らせを確かめる',goal:'規則と実際の記録を使い、受取口に出せる袋を判断する',person:'nagi',
+  endingAlt:'ナギたちが袋を乾き具合と目印で分け、貸し出せる袋を旅人に渡す',
+  intro:'受取口に並べる袋を調べよう。乾いていることと名前の札は、別々に確かめるよ。決まりから何が言えるか、順にたどってみよう。',
+  lesson:'妥当な推論では、前提が全て真なら結論も真です。含意を順につなぎ、全称の規則を具体例に使えます。存在を示すには一つの具体例で足ります。現場で結論を使うときは、規則に必要な事実を確かめます。',
+  scenarios:[
+   {...scenario('庭の仕事で使う袋について、「どの袋 x も、乾いていて札が付いていれば貸し出せる」と決めます。P(x) は乾く、Q(x) は札がある、L(x) は貸し出せるです。この決まりはどの式ですか？',gardenLoanTrials.model.choices,[gardenLoanTrials.model.answer],'どの袋にも使える条件として、二つの状態を「かつ」でつなぎます。'),operationTrial:'msf-garden-loan-model'},
+   {...sequence('帳面には「袋が整った P なら台に出せる Q」「台に出せる Q なら受取口に届ける予定 R」「この袋は整った P」があります。R を導く順番に札を選んでください。',gardenLoanTrials.chain.choices,gardenLoanTrials.chain.answer,'初めの事実を、一つ目の規則の前提に使います。'),operationTrial:'msf-garden-loan-chain'},
+   {...scenario('別の袋について、「部品が全て揃う P なら、道具箱を閉められる Q」という規則を使います。閉められなかったと分かったとき、どの推論が使えますか？',gardenLoanTrials.reverse.choices,[gardenLoanTrials.reverse.answer],'結果が偽の場合から前提を確かめます。結果が真の場合と結論が同じとは限りません。'),operationTrial:'msf-garden-loan-reverse'},
+   {...scenario('P と P→Q から Q を出す場合と、Q と P→Q から P を出す場合を比べます。どんな行で推論を壊せるか、真理値表で確かめます。',gardenLoanTrials.valid.choices,[gardenLoanTrials.valid.answer],'前提は全部真なのに、結論だけが偽になる行を探します。'),operationTrial:'msf-garden-loan-valid'},
+   {...sequence('全ての袋について、乾いて札が付けば貸し出せます。青い袋は乾いていて札もあります。少なくとも一つ貸し出せると示すため、規則を使う順に札を選んでください。',gardenLoanTrials.witnessIntroduction.choices,gardenLoanTrials.witnessIntroduction.answer,'全体の規則から青い袋の場合を取り出し、青い袋を「ある」の例にします。'),operationTrial:'msf-garden-loan-witnessIntroduction'},
+   {...scenario('白い袋は乾いていますが札がありません。緑の袋は濡れていますが札があります。「乾いた袋がある」と「札のある袋がある」の二つから、両方を満たす袋があることは言えますか？',gardenLoanTrials.witnesses.choices,[gardenLoanTrials.witnesses.answer],'二つの条件を、同じ袋が満たしているか調べます。'),operationTrial:'msf-garden-loan-witnesses'},
+   {...scenario('最後の袋は札が付いています。乾いたかはまだ確認していません。どの袋にも使える規則から、ナギはこの袋を貸し出せると今すぐ言えるでしょうか？',gardenLoanTrials.records.choices,[gardenLoanTrials.records.answer],'推論の形式を使えることと、今回の前提が確認できたことを分けます。'),operationTrial:'msf-garden-loan-records'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

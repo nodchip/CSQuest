@@ -748,3 +748,9 @@ MSF-Discrete:outcome:cs-core:4.c,garden-feast-counts,docs/garden-feast-counts-au
 MSF-Discrete:outcome:cs-core:4.d,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
 MSF-Discrete:outcome:cs-core:6.a,garden-notice-logic,docs/garden-notice-logic-audit.md,tests/garden-notice-logic.test.js,docs/garden-notice-logic-audit.md
 MSF-Discrete:outcome:cs-core:6.f,garden-notice-logic,docs/garden-notice-logic-audit.md,tests/garden-notice-logic.test.js,docs/garden-notice-logic-audit.md
+MSF-Discrete:topic:cs-core:6,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:outcome:cs-core:6.b,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:outcome:cs-core:6.c,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:outcome:cs-core:6.d,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:outcome:cs-core:6.e,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:outcome:cs-core:6.g,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md

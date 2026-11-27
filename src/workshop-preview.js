@@ -45,6 +45,7 @@ import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recur
 import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
 import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
+import {gardenLoanTrials} from './garden-loan-logic.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4996,6 +4997,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-garden-loan-model':{button:'garden-loan-logic-trial',label:'袋の貸し出しの決まりを式にする',success:'袋の事実と判断の規則を別々に記録できました',run:gardenLoanTrials.model.run},
+ 'msf-garden-loan-chain':{button:'garden-loan-logic-trial',label:'事実から二つの含意を順に使う',success:'二つの規則から受取口への予定を導けました',run:gardenLoanTrials.chain.run},
+ 'msf-garden-loan-reverse':{button:'garden-loan-logic-trial',label:'前提と結果のどちらを否定したか調べる',success:'後件否定と逆向きの誤りを区別できました',run:gardenLoanTrials.reverse.run},
+ 'msf-garden-loan-valid':{button:'garden-loan-logic-trial',label:'前提が真なのに結論が偽の行を探す',success:'妥当な推論と反例がある推論を区別できました',run:gardenLoanTrials.valid.run,draw:drawNoticeLogicTable},
+ 'msf-garden-loan-witnessIntroduction':{button:'garden-loan-logic-trial',label:'青い袋で規則を使い、存在を示す',success:'全称の具体化と存在の導入を使えました',run:gardenLoanTrials.witnessIntroduction.run},
+ 'msf-garden-loan-witnesses':{button:'garden-loan-logic-trial',label:'二つの存在の証拠を見比べる',success:'違う例から同じ袋の性質を結論できないことを確かめられました',run:gardenLoanTrials.witnesses.run,draw:drawNoticeLogicTable},
+ 'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
  'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
  'msf-notice-logic-implication':{button:'garden-notice-logic-trial',label:'含意と同値の真偽を比べる',success:'前提と結果で含意が偽になる行を見分けられました',run:noticeLogicTrials.implication.run,draw:drawNoticeLogicTable},
  'msf-notice-logic-forms':{button:'garden-notice-logic-trial',label:'二つの標準形で判定を比べる',success:'同じ条件の選言標準形と連言標準形を作れました',run:noticeLogicTrials.forms.run,draw:drawNoticeLogicTable},
