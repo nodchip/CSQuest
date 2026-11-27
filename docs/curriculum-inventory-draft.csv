@@ -821,7 +821,7 @@ AR-Logic:学習成果:KA Core:5,AR,AR-Logic,学習成果,KA Core,5,簡単なコ�
 AR-Logic:学習成果:KA Core:6,AR,AR-Logic,学習成果,KA Core,6,パイプラインのタイミングとデータ依存を分析,部分,158で２命令の依存・待機・転送を比較。一般のハザードと実機は未評価。,coverage-ar-logic.md,32,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:1,AR,AR-Memory,トピック,CS Core,1,階層と時間・空間局所性,検証済み,内側から主記憶までの階層を並べ、４頁のキャッシュで１頁単位と２頁単位、連続読取りと飛ばし読みの命中率と時間を比較する。,coverage-ar-memory.md,9,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:2,AR,AR-Memory,トピック,CS Core,2,主記憶の構成と操作,検証済み,バンクで行を開いて二つの列を読み、書込み後に別の行へ切り替える。閉じた状態でリフレッシュし元の値を読み直す。,coverage-ar-memory.md,10,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:3,AR,AR-Memory,トピック,CS Core,3,永続記憶,部分,455 で保存・電源断を操作。実機のストレージ構造と障害は未評価。,coverage-ar-memory.md,11,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:3,AR,AR-Memory,トピック,CS Core,3,永続記憶,検証済み,回転ディスクの待ち時間、主記憶と SSD の保持の違い、フラッシュの別位置への書込みと有効頁の退避・消去を確かめる。,coverage-ar-memory.md,11,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:4,AR,AR-Memory,トピック,CS Core,4,遅延・サイクル時間・帯域・インタリーブ,検証済み,１要求の４刻、同じバンクが再発行できる間隔、全８件の処理量を区別し、４バンクでの連続要求、競合、依存を比べる。,coverage-ar-memory.md,12,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:5,AR,AR-Memory,トピック,CS Core,5,キャッシュメモリ,部分,487・573・795・796で対応付け、置換、先読みを比較。実機と一般の設計は未評価。,coverage-ar-memory.md,13,原典照合結果は監査記録参照・親子重複候補
 AR-Memory:トピック:CS Core:5a,AR,AR-Memory,トピック,CS Core,5a,キャッシュのアドレス対応付け,検証済み,16ビット番地、４バイト単位、４組の直接対応でタグ・組・組内の位置を求め、固定の命令・データの列で命中を確認する。,coverage-ar-memory.md,14,原典照合結果は監査記録参照
@@ -829,7 +829,7 @@ AR-Memory:トピック:CS Core:5b,AR,AR-Memory,トピック,CS Core,5b,ブロッ
 AR-Memory:トピック:CS Core:5c,AR,AR-Memory,トピック,CS Core,5c,置換・書込み方式,検証済み,満杯の棚で LRU の入替えを操作し、ライトスルー・ライトバックで下位への書込みが行われる時点と回数を比べる。,coverage-ar-memory.md,16,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:5d,AR,AR-Memory,トピック,CS Core,5d,先読み,検証済み,ミスの次の番号を先に運び、連続と飛ばしの二つの列で要求ミス、転送数、追い出し、到着時点の意味を比べる。,coverage-ar-memory.md,17,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:6,AR,AR-Memory,トピック,CS Core,6,複数プロセッサのキャッシュ一貫性,検証済み,`forge-smp-scheduling` でMSI の模型で更新後の持ち主からの読取り、他方の写しの無効化、更新データの書き戻しを行う。,coverage-ar-memory.md,18,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:7,AR,AR-Memory,トピック,CS Core,7,仮想記憶のハードウェア支援,部分,40 の固定ページ変換。実機支援は未評価。,coverage-ar-memory.md,19,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:7,AR,AR-Memory,トピック,CS Core,7,仮想記憶のハードウェア支援,検証済み,同じ仮想頁を別々の物理枠へ変換し、切替え時の TLB の消去とアドレス空間の印による照合、頁表への参照を比較する。,coverage-ar-memory.md,19,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:8,AR,AR-Memory,トピック,CS Core,8,故障処理と信頼性,部分,1009で一時的な１・２ビット誤りと巡回点検、訂正不能時の利用停止を比較。故障処理の全体像や実機は未評価。,coverage-ar-memory.md,20,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:9,AR,AR-Memory,トピック,CS Core,9,信頼性,部分,106・107・110・1009で誤り訂正、圧縮、点検を扱う。一般の障害・信頼性は未評価。,coverage-ar-memory.md,21,原典照合結果は監査記録参照・親子重複候補
 AR-Memory:トピック:CS Core:9a,AR,AR-Memory,トピック,CS Core,9a,誤り符号,部分,106・107 で符号の１ビット訂正と２ビット検出。一般の故障や符号は未評価。,coverage-ar-memory.md,22,原典照合結果は監査記録参照

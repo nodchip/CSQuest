@@ -511,3 +511,5 @@ AR-Memory:outcome:cs-core:4,forge-memory-workloads,docs/forge-memory-workloads-a
 AR-Memory:topic:cs-core:5.c,forge-cache-temporal;forge-cacheways-two;forge-writepolicy-compare,docs/forge-cache-replacement-write-audit.md,tests/endgame-write-policy.test.js,docs/forge-cache-replacement-write-audit.md
 AR-Memory:topic:cs-core:2,forge-memory-maintenance,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,docs/forge-memory-maintenance-audit.md
 AR-Memory:topic:cs-core:5.d,forge-memory-maintenance,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,docs/forge-memory-maintenance-audit.md
+AR-Memory:topic:cs-core:3,forge-flashshelves-combined;forge-memory-latencies;forge-memory-workloads,docs/forge-memory-storage-translation-audit.md,tests/endgame-flash-shelves.test.js,docs/forge-memory-storage-translation-audit.md
+AR-Memory:topic:cs-core:7,station-tlbjourney-unsafe;station-tlbjourney-flush;station-tlbjourney-tagged,docs/forge-memory-storage-translation-audit.md,tests/endgame-tlb-journey.test.js,docs/forge-memory-storage-translation-audit.md
