@@ -1042,3 +1042,5 @@ DM-Querying:topic:non-core:4,valley-example-ledger,docs/valley-example-ledger-au
 DM-Querying:topic:non-core:5,valley-example-ledger,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,docs/valley-example-ledger-audit.md
 DM-Querying:topic:non-core:7,valley-paths-and-links,docs/valley-paths-and-links-audit.md,tests/valley-paths-and-links.test.js,docs/valley-paths-and-links-audit.md
 DM-Querying:topic:non-core:8,valley-procedure-calls,docs/valley-procedure-calls-audit.md,tests/valley-procedure-calls.test.js,docs/valley-procedure-calls-audit.md
+DM-Internals:topic:ka-core:2.d,valley-agreed-ledgers,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,docs/valley-agreed-ledgers-audit.md
+DM-Internals:topic:ka-core:3.c,valley-partitioned-storage,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,docs/valley-partitioned-storage-audit.md
