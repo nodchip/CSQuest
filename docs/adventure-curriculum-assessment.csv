@@ -1873,3 +1873,5 @@ FPL-Parallel:トピック:CS Core:5d,workshop-joined-batches,検証済み,二つ
 FPL-Parallel:トピック:KA Core:7,workshop-joined-batches,検証済み,独立なデータへの変換と集約、二要素ずつの展開、余りと順の違いを固定の入力で検証する。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
 FPL-Parallel:トピック:KA Core:9,workshop-archive-api,検証済み,資源パスと HTTP メソッド、状態、JSON の表現を使い、読み書きと再送を検証する。,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,実装時の教材照合
 FPL-Parallel:学習成果:KA Core:7,workshop-archive-api,検証済み,倉庫から取得、必要な記録だけ選択、台帳に置く、応答と実データを照合する統合手順を選ぶ。,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,実装時の教材照合
+FPL-Parallel:トピック:KA Core:11,workshop-packet-load,検証済み,八件の送信を8・2・1往復で実行し、固定費用と中身の費用を分けて時間を比べる。,docs/workshop-packet-load-audit.md,tests/workshop-packet-load.test.js,実装時の教材照合
+FPL-Parallel:トピック:KA Core:12,workshop-packet-load,検証済み,準備費用と重さの違いがある二人の作業で、四通りの粒度の終了時刻を比較する。,docs/workshop-packet-load-audit.md,tests/workshop-packet-load.test.js,実装時の教材照合

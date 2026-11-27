@@ -81,6 +81,7 @@ import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
+import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4898,6 +4899,16 @@ export const newEntrances={
    {...scenario('同じ L1 へ同じ内容を PUT し直します。初回は201、もう一度は200です。台帳はどうなりますか？',workshopArchiveApiTrials.retry.choices,[workshopArchiveApiTrials.retry.answer],'二つの応答の状態と、残る記録の数を別々に見ます。'),operationTrial:'fpl-workshop-archive-api-retry'},
    {...scenario('表示を読み直して L1 と L2 を比べます。まだ台帳に置いたのは L1 だけです。何を確認できますか？',workshopArchiveApiTrials.verification.choices,[workshopArchiveApiTrials.verification.answer],'読む資源が実際に存在するか、返る状態と内容を確かめます。'),operationTrial:'fpl-workshop-archive-api-verification'},
    {...scenario('次も同じ確認を自動で行います。倉庫から読んだ値を台帳へ反映する前後で何を検査しますか？',workshopArchiveApiTrials.automate.choices,[workshopArchiveApiTrials.automate.answer],'読み取りの状態、番号、保存した内容を確認します。'),operationTrial:'fpl-workshop-archive-api-automate'},
+  ]},
+ 'workshop-packet-load':{region:'workshop',title:'便に何件ずつ積むかを決める',goal:'最初に届く時刻、全部が届く時刻、担当の偏りを比べよう。',person:'lira',
+  endingAlt:'工房の前で旅人とリラが三人の伝令の大きさの違う袋を見比べる。',
+  intro:'八件の荷物を伝令へ渡します。一件ずつ送ると早く使える荷物もありますが、出発の準備を繰り返します。まとめる場合は、一人に重い仕事が寄らないかも確かめてください。',
+  lesson:'伝言は、一通を送る固定の費用と、内容の大きさで変わる費用がかかる場合があります。まとめると固定費用を減らせますが、最初の結果まで待つ場合があります。並行の仕事の粒度を大きくすると準備は減り、小さくすると空いた係へ次を渡しやすくなります。',
+  scenarios:[
+   {...scenario('一通に固定3、内容一件に1かかります。八件を一件ずつ送る場合とまとめる場合で、何回分の固定費用を払いますか？',workshopPacketLoadTrials.messages.choices,[workshopPacketLoadTrials.messages.answer],'同じ八件でも、出発の回数を数えます。'),operationTrial:'fpl-workshop-packet-load-messages'},
+   {...scenario('別々に走る便を一つずつ出します。最初の一件が届く時刻と、八件が終わる時刻を比べると、どう違いますか？',workshopPacketLoadTrials.first.choices,[workshopPacketLoadTrials.first.answer],'早く最初を使う目的と、全て届ける目的を分けます。'),operationTrial:'fpl-workshop-packet-load-first'},
+   {...scenario('重さ6、6、1、1、1、1、1、1の仕事を空いた係へ順に渡します。準備は一組2です。一、二、四、八件ずつのどれが早く終わりますか？',workshopPacketLoadTrials.parallel.choices,[workshopPacketLoadTrials.parallel.answer],'大きい組の偏りと、小さい組の準備を両方数えます。'),operationTrial:'fpl-workshop-packet-load-parallel'},
+   {...scenario('すぐ一件を使いたい場合と、八件を全部終えたい場合では、何を比べて分け方を選びますか？',workshopPacketLoadTrials.tradeoff.choices,[workshopPacketLoadTrials.tradeoff.answer],'固定費用・待つ時刻・余る係がいる時間に注目します。'),operationTrial:'fpl-workshop-packet-load-tradeoff'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

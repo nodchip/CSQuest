@@ -1392,8 +1392,8 @@ FPL-Parallel:トピック:KA Core:7,FPL,FPL-Parallel,トピック,KA Core,7,fora
 FPL-Parallel:トピック:KA Core:8,FPL,FPL-Parallel,トピック,KA Core,8,メモリ整合性モデルと言語意味論・正しいコード生成,検証済み,逐次一貫と release/acquire の条件を確認し、Clang が対象ごとに保つ順序を異なる命令で検査する。,coverage-fpl-parallel.md,34,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:9,FPL,FPL-Parallel,トピック,KA Core,9,REST API,検証済み,資源パスと HTTP メソッド、状態、JSON の表現を使い、読み書きと再送を検証する。,coverage-fpl-parallel.md,35,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:10,FPL,FPL-Parallel,トピック,KA Core,10,クラウド、HPC、量子、ユビキタス計算,未照合,各技術と並行・分散の関連を扱う教材を要照合。,coverage-fpl-parallel.md,36,原典照合結果は監査記録参照
-FPL-Parallel:トピック:KA Core:11,FPL,FPL-Parallel,トピック,KA Core,11,メッセージ通信のオーバーヘッド,部分,830 で固定費用と枚数に応じた費用を持つ袋の送り方を比較。実ネットワークの費用や重なりは未評価。,coverage-fpl-parallel.md,37,原典照合結果は監査記録参照
-FPL-Parallel:トピック:KA Core:12,FPL,FPL-Parallel,トピック,KA Core,12,並行性を効率よく使う粒度,部分,418 の袋数と準備時間、830 のまとめ送りと最初・全体の到着時間。実際の並行処理や一般の性能は未評価。,coverage-fpl-parallel.md,38,原典照合結果は監査記録参照
+FPL-Parallel:トピック:KA Core:11,FPL,FPL-Parallel,トピック,KA Core,11,メッセージ通信のオーバーヘッド,検証済み,八件の送信を8・2・1往復で実行し、固定費用と中身の費用を分けて時間を比べる。,coverage-fpl-parallel.md,37,原典照合結果は監査記録参照
+FPL-Parallel:トピック:KA Core:12,FPL,FPL-Parallel,トピック,KA Core,12,並行性を効率よく使う粒度,検証済み,準備費用と重さの違いがある二人の作業で、四通りの粒度の終了時刻を比較する。,coverage-fpl-parallel.md,38,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:13,FPL,FPL-Parallel,トピック,KA Core,13,他のパラダイムとの並行性,未照合,対応教材を要照合。,coverage-fpl-parallel.md,39,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:1,FPL,FPL-Parallel,学習成果,CS Core,1,データ競合時の逐次一貫性と言語上の対策を説明,ゲーム内の代替評価を検証済み,二つのスレッドの順を保つ全体順を列挙し、普通の競合と、原子操作・release/acquire で同期する対策を選ぶ。,coverage-fpl-parallel.md,45,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:2,FPL,FPL-Parallel,学習成果,CS Core,2,複数モデルで正しい並行プログラムを実装,部分,15・16・129・130・157 の操作を代替とする。実言語での実装能力は直接評価しない。,coverage-fpl-parallel.md,46,原典照合結果は監査記録参照
