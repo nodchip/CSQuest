@@ -55,3 +55,5 @@
 依頼 `workshop-shared-lanterns` の操作、検証、評価の範囲は[灯りの数が知らない間に変わる理由を探す](workshop-shared-lanterns-audit.md)を参照。
 
 依頼 `workshop-stored-steps` の操作、検証、評価の範囲は[古い帳面と数え直さず使える途中の合計を守る](workshop-stored-steps-audit.md)を参照。
+
+依頼 `workshop-lantern-procedures` の操作、検証、評価の範囲は[灯りの手入れをくり返す巻物を組む](workshop-lantern-procedures-audit.md)を参照。

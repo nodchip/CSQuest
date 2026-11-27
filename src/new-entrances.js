@@ -23,6 +23,7 @@ import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
+import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4268,6 +4269,16 @@ export const newEntrances={
    {...scenario('帳面の外側だけを写してから東の枝を変えると、古い東の数は残りますか？',workshopStoredStepsTrials.alias.choices,[workshopStoredStepsTrials.alias.answer],'外側の箱を写したとき、内側の枝は同じか、別かを確かめます。'),operationTrial:'fpl-workshop-stored-steps-alias'},
    {...scenario('先頭3件、先頭2件、先頭3件の合計を頼まれました。毎回数える方法と、途中の合計を保存する方法はどう違いますか？',workshopStoredStepsTrials.partial.choices,[workshopStoredStepsTrials.partial.answer],'どちらの結果も比べ、計算した回数と、保存が必要な数を数えます。'),operationTrial:'fpl-workshop-stored-steps-partial'},
    {...scenario('帳面の最初の数を2から5にしました。前の帳面で保存した途中の合計を、今の合計にも使えますか？',workshopStoredStepsTrials.invalidation.choices,[workshopStoredStepsTrials.invalidation.answer],'保存した合計を作ったときの入力と、新しい版の入力を比べます。'),operationTrial:'fpl-workshop-stored-steps-invalidation'},
+  ]},
+ 'workshop-lantern-procedures':{region:'workshop',title:'灯りの手入れをくり返す巻物を組む',goal:'名前を宣言し、数を求める式と帳面を書く命令を選び、札の列を読み切ろう。',person:'lira',
+  endingAlt:'工房の仕分け台で旅人が色の違う灯りをそろえ、小さな精霊が残った札を一枚ずつ引き出す。',
+  intro:'リラは、灯りの箱を順に調べ、必要な数と、手入れした記録を分けて残したいそうです。どの名前を作るか、どの条件で命令を続けるかを選び、すべての札を読み切ってください。',
+  lesson:'宣言は名前の結びつきを作り、代入は変数の値を書き換えます。式は値を求め、命令は処理を行います。関数に値を求める計算を任せ、手続きに帳面の更新を任せることができます。回数が決まった反復と、条件で終わる反復を使い分けます。反復子は次の値があるかを知らせます。',
+  scenarios:[
+   {...scenario('外に定数 limit と変数 total があり、内側に別の total を宣言しました。内側の代入と外側の代入はどこへ届きますか？',workshopLanternProceduresTrials.names.choices,[workshopLanternProceduresTrials.names.answer],'同じ名前でも、その場で一番近い宣言に結びつきます。'),operationTrial:'fpl-workshop-lantern-procedures-names'},
+   {...scenario('灯りごとに、点灯できるかで必要数を求め、帳面に確認した印を一行加えます。関数と手続きは何をしますか？',workshopLanternProceduresTrials.commands.choices,[workshopLanternProceduresTrials.commands.answer],'使う数を返す処理と、変化を起こすために呼ぶ処理を分けます。'),operationTrial:'fpl-workshop-lantern-procedures-commands'},
+   {...scenario('札が5枚ある作業と、準備ができるまで続ける作業があります。どちらも回数を先に決められますか？',workshopLanternProceduresTrials.repeat.choices,[workshopLanternProceduresTrials.repeat.answer],'0回で終わる場合や、途中で条件が変わる場合も試します。'),operationTrial:'fpl-workshop-lantern-procedures-repeat'},
+   {...sequence('反復子から2、0、3の順で札が届きます。値が0の札も扱って、列の終わりで止まる手順を組んでください。',workshopLanternProceduresTrials.iterator.choices,workshopLanternProceduresTrials.iterator.answer,'値を読むたびに、反復子の done にも注目します。'),operationTrial:'fpl-workshop-lantern-procedures-iterator'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

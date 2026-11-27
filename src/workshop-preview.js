@@ -23,6 +23,7 @@ import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
+import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5080,6 +5081,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-lantern-procedures-names':{button:'workshop-lantern-procedures-trial',label:'入れ子の宣言と代入を追う',success:'内側の変数と外側の変数を分け、値を更新できました。',run:workshopLanternProceduresTrials.names.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-procedures-commands':{button:'workshop-lantern-procedures-trial',label:'値を求める式と命令を選ぶ',success:'条件で決まる値と、帳面を更新する命令を区別できました。',run:workshopLanternProceduresTrials.commands.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-procedures-repeat':{button:'workshop-lantern-procedures-trial',label:'回数と条件のどちらで止めるか選ぶ',success:'回数が決まるときと、状態で止まるときを区別できました。',run:workshopLanternProceduresTrials.repeat.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-procedures-iterator':{button:'workshop-lantern-procedures-trial',label:'次の札を順に受け取る',success:'値の0と列の終わりを区別できました。',run:workshopLanternProceduresTrials.iterator.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-stored-steps-update':{button:'workshop-stored-steps-trial',label:'更新する場所と新しい版を比べる',success:'更新の費用と狙いに応じて、同じ箱と新しい版を選べました。',run:workshopStoredStepsTrials.update.run,draw:drawNoticeLogicTable},
  'fpl-workshop-stored-steps-alias':{button:'workshop-stored-steps-trial',label:'古い版を保つために写す枝を選ぶ',success:'変える東の枝を写し、変えない西の枝は共有できました。',run:workshopStoredStepsTrials.alias.run,draw:drawNoticeLogicTable},
  'fpl-workshop-stored-steps-partial':{button:'workshop-stored-steps-trial',label:'途中の合計を保存して使う',success:'加算の回数と保管する合計の数を比べられました。',run:workshopStoredStepsTrials.partial.run,draw:drawNoticeLogicTable},
