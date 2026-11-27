@@ -58,6 +58,7 @@ import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
+import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2885,6 +2886,19 @@ export const newEntrances={
    {...scenario('原典に出てくる法制度の例を見ます。EU 基本権憲章の 7 条は私生活などの尊重、8 条は個人データの保護を記しています。記録の扱いを決めるとき、何を読み分けますか？',guidePrivacyContextTrials.charter.choices,[guidePrivacyContextTrials.charter.answer],'誰が情報を何に使い、本人に何ができるかと、適用される制度を考えます。'),operationTrial:'sep-guide-context-charter'},
    {...scenario('町の平和な集まりに、広場の定員を守るため入口で記録する案が出ました。国際人権文書を手がかりに、どんな記録で参加する人の自由と安全を一緒に考えますか？',guidePrivacyContextTrials.assembly.choices,[guidePrivacyContextTrials.assembly.answer],'回数を数えること、個々の氏名を集めること、長く公開することの影響を比べます。'),operationTrial:'sep-guide-context-assembly'},
    {...scenario('集まりにはどの人も入りやすくします。困ったときには手当ての係に連絡を頼めます。この二つに合う受付と、受け取った情報の扱いを選んでください。',guidePrivacyContextTrials.support.choices,[guidePrivacyContextTrials.support.answer],'必要な人に届く支援と、全員に求める条件を区別します。'),operationTrial:'sep-guide-context-support'},
+  ]},
+ 'guide-research-privacy':{region:'guide',title:'調査に使う記録と参加の条件を確かめる',goal:'地域や仕事によって異なる制度を調べ、旅人が自分で参加を選べる計画を作る',person:'marta',
+  endingAlt:'案内所の調査で旅人が参加するかを選び、どちらの旅人にも同じ案内が渡る',
+  intro:'広場で案内を試すため、旅人の記録を預かります。ほかの地域の制度を学ぶ巻物も届きました。集められることと、調査を引き受ける人にどう尋ねるかを、どちらも確かめましょう。',
+  lesson:'個人データの保護、診療など特定分野の規則、AI の使い方の制度ではそれぞれ適用の条件があります。人を対象に調べるときは、法を確かめたうえで、本人の選択、危険と利益、負担の分かれ方を見ます。',
+  scenarios:[
+   {...sequence('案内所に、三つの地方の制度を比べる資料が届きました。EU にある団体の予約記録、米国で適用対象になる診療所の委託、EU の職場で生体情報から感情を推測する装置。この順に、まず確かめる制度を選びましょう。',guideResearchPrivacyTrials.jurisdictions.choices,guideResearchPrivacyTrials.jurisdictions.answer,'地域と組織、扱うデータ、AI の用途を確認します。'),operationTrial:'sep-guide-research-privacy-jurisdictions'},
+   {...scenario('GDPR が適用される団体で、配達に必要な住所を記録します。別の係が、同じ住所を広告にも使いたいと言いました。何を先に考えますか？',guideResearchPrivacyTrials.purposes.choices,[guideResearchPrivacyTrials.purposes.answer],'集めた理由が異なるときは、新しい目的で使える根拠を調べます。'),operationTrial:'sep-guide-research-privacy-purposes'},
+   {...scenario('GDPR が適用される配達の帳面で、自分の住所を見たい、前の住所を直したい、終わった注文の記録を消せるか知りたいと連絡がありました。この三つにどう答えますか？',guideResearchPrivacyTrials.rights.choices,[guideResearchPrivacyTrials.rights.answer],'どんな権利があるか、条件や保存の理由が残るかをそれぞれ調べます。'),operationTrial:'sep-guide-research-privacy-rights'},
+   {...scenario('米国で HIPAA の適用対象である診療所が、診療記録の保管を委託します。別に、個人が自分で選んだ健康メモのアプリもあります。情報の名前が似ていても、まず何を確かめますか？',guideResearchPrivacyTrials.health.choices,[guideResearchPrivacyTrials.health.answer],'誰がどの仕事のために情報を扱うかを確認します。'),operationTrial:'sep-guide-research-privacy-health'},
+   {...scenario('EU の職場で、仕事の速さを上げるために、顔の特徴から働く人の感情を推測する装置を使う案が出ました。医療や安全を目的としていません。この使い方と制度をどう照合しますか？',guideResearchPrivacyTrials.ai.choices,[guideResearchPrivacyTrials.ai.answer],'職場かどうかと、医療や安全の例外に当たるかを確かめます。'),operationTrial:'sep-guide-research-privacy-ai'},
+   {...sequence('案内の分かりやすさを調べるため、旅人に参加を頼みます。ベルモント・レポートの「人格の尊重」「善行」「正義」の順に、この調査で確認することを選んでください。',guideResearchPrivacyTrials.belmont.choices,guideResearchPrivacyTrials.belmont.answer,'説明して選べること、利益と危険、負担を引き受ける人を分けます。'),operationTrial:'sep-guide-research-privacy-belmont'},
+   {...scenario('担当者は、調査が明文で禁止されていないなら、そのまま始められると考えています。世界人権宣言の私生活や意見の尊重にも触れながら、どんな確認を提案しますか？',guideResearchPrivacyTrials.beyond.choices,[guideResearchPrivacyTrials.beyond.answer],'法を守る条件と、自分で選べることや負担への配慮をどちらも考えます。'),operationTrial:'sep-guide-research-privacy-beyond'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -804,3 +804,7 @@ SEP-Privacy:topic:cs-core:4,guide-privacy-context,docs/guide-privacy-context-aud
 SEP-Privacy:topic:ka-core:5,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
 SEP-Privacy:outcome:cs-core:5,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
 SEP-Privacy:outcome:ka-core:6,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
+SEP-Privacy:topic:ka-core:6,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
+SEP-Privacy:topic:ka-core:7,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
+SEP-Privacy:topic:ka-core:8,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
+SEP-Privacy:outcome:ka-core:7,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md

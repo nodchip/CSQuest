@@ -58,6 +58,7 @@ import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
+import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5083,6 +5084,13 @@ const operationTrials={
  'sep-guide-context-cultures':{button:'guide-privacy-context-trial',label:'地区の経験と個々の希望を照合する',success:'慣習と本人の希望がどう違うかを確かめられました',run:guidePrivacyContextTrials.cultures.run,draw:drawNoticeLogicTable},
  'sep-guide-context-charter':{button:'guide-privacy-context-trial',label:'私生活の尊重と個人データの保護を比べる',success:'二つの権利と制度を確かめる範囲を区別できました',run:guidePrivacyContextTrials.charter.run,draw:drawNoticeLogicTable},
  'sep-guide-context-assembly':{button:'guide-privacy-context-trial',label:'広場の人数と参加する人の自由を考える',success:'安全の目的と、記録が参加に与える影響を比べられました',run:guidePrivacyContextTrials.assembly.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-jurisdictions':{button:'guide-research-privacy-trial',label:'三つの事例と制度の目的を照合する',success:'地域や組織、用途のどの条件から調べるか区別できました',run:guideResearchPrivacyTrials.jurisdictions.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-purposes':{button:'guide-research-privacy-trial',label:'二つの目的で集める情報と根拠を比べる',success:'必要な情報と別用途の確認を区別できました',run:guideResearchPrivacyTrials.purposes.run},
+ 'sep-guide-research-privacy-rights':{button:'guide-research-privacy-trial',label:'知る・訂正する・消去を求める条件を分ける',success:'申出に応じて調べる条件と返事を整理できました',run:guideResearchPrivacyTrials.rights.run},
+ 'sep-guide-research-privacy-health':{button:'guide-research-privacy-trial',label:'診療所と委託、個人用アプリの範囲を比べる',success:'条件がどの組織や委託先に関わるか確かめられました',run:guideResearchPrivacyTrials.health.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-ai':{button:'guide-research-privacy-trial',label:'装置の目的と AI の規則の条件を照合する',success:'禁止が問題になる場面と対象を区別できました',run:guideResearchPrivacyTrials.ai.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-belmont':{button:'guide-research-privacy-trial',label:'人を対象とする研究の三つの原則を比べる',success:'調査の説明、危険を減らすこと、負担の分かれ方を確かめられました',run:guideResearchPrivacyTrials.belmont.run,draw:drawNoticeLogicTable},
+ 'sep-guide-research-privacy-beyond':{button:'guide-research-privacy-trial',label:'法の条件と調査の倫理をそれぞれ確認する',success:'人の権利を守るため調査で調べるべきことを整理できました',run:guideResearchPrivacyTrials.beyond.run,draw:drawNoticeLogicTable},
  'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},
  'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},

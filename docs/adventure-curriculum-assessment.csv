@@ -1377,3 +1377,7 @@ SEP-Privacy:トピック:CS Core:4,guide-privacy-context,検証済み,二地区�
 SEP-Privacy:トピック:KA Core:5,guide-privacy-context,検証済み,私的生活への干渉、自律、文脈で変わる情報の流れを比べ、EU 基本権憲章と自由権規約での保護の例を照合する。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
 SEP-Privacy:学習成果:CS Core:5,guide-privacy-context,検証済み,家の印を掲示する習慣と担当だけに伝える習慣を読み、地区内の希望や参加への影響も扱う。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
 SEP-Privacy:学習成果:KA Core:6,guide-privacy-context,検証済み,私生活への干渉を避ける考え方と情報の扱いの自己決定・訂正の理由を、EU 基本権憲章 7・8 条の対象に照らして選ぶ。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:6,guide-research-privacy,検証済み,GDPR が対象とする場面で、目的、必要な範囲、根拠の確認と本人のアクセス・訂正・消去を区別する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:7,guide-research-privacy,検証済み,米国 HIPAA の診療所・委託先と、EU AI Act の職場での感情推測の例を、目的や適用条件・例外で照合する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:8,guide-research-privacy,検証済み,ベルモント・レポートの三原則、世界人権宣言の私生活・意見の尊重、法の条件と必要な審査を調査例に適用する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
+SEP-Privacy:学習成果:KA Core:7,guide-research-privacy,検証済み,EU の個人データ利用と AI の用途、米国の健康情報の範囲を比較し、法の手続きと別に参加の自由・利益と負担を点検する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
