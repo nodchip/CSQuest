@@ -742,14 +742,16 @@
       }
     },
     "FPL-Systems:トピック:CS Core:6c": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-systems-reuse.md",
-      "row_sha256": "50a14c688185f3545a6048f38c01389d1988eb89dc1a7c3beb0af9f53dd20132",
+      "row_sha256": "7cb80d740f1f7c7b35bb876eb68764bb1af04b2037f790bef389965ece608a59",
       "files": {
         "src/arena-reuse.js": "a457dccbc81a8317e390c1cf1071151642a95c8871490101c97ac8c5b4cadd15",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/arena-reuse.test.js": "78aedc9126381cdd92531645854b541dd30540e914e3423b2c48fb89cfb63823"
+        "tests/arena-reuse.test.js": "78aedc9126381cdd92531645854b541dd30540e914e3423b2c48fb89cfb63823",
+        "src/workshop-memory-rooms.js": "d3638ce4d97403fbf5dfccf8bcfa0becb2ed3809115a76b923ada43c76eae258",
+        "tests/workshop-memory-rooms.test.js": "6b6909d780ab2ed2208bdee6089f728e06a63f230734ba95e647da7e763639ff"
       }
     },
     "FPL-Translation:トピック:KA Core:9": {

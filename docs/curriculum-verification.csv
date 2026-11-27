@@ -1328,3 +1328,6 @@ FPL-Systems:outcome:cs-core:1,workshop-branching-machine,docs/workshop-branching
 FPL-Systems:topic:cs-core:5.c,workshop-reused-call-frames,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,docs/workshop-reused-call-frames-audit.md
 FPL-Systems:topic:cs-core:5.d,workshop-reused-call-frames,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,docs/workshop-reused-call-frames-audit.md
 FPL-Systems:topic:cs-core:7,workshop-energy-balance,docs/workshop-energy-balance-audit.md,tests/workshop-energy-balance.test.js,docs/workshop-energy-balance-audit.md
+FPL-Systems:topic:cs-core:6.c,workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-memory-rooms.test.js,docs/workshop-memory-layout-mapping-audit.md
+FPL-Systems:topic:cs-core:6.d,workshop-collection-tradeoffs;workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-collection-tradeoffs.test.js,docs/workshop-memory-layout-mapping-audit.md
+FPL-Systems:outcome:cs-core:3,workshop-machine-trays;workshop-collection-tradeoffs;workshop-memory-rooms,docs/workshop-memory-layout-mapping-audit.md,tests/workshop-machine-trays.test.js,docs/workshop-memory-layout-mapping-audit.md

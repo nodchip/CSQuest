@@ -1500,12 +1500,12 @@ FPL-Systems:トピック:CS Core:5c,FPL,FPL-Systems,トピック,CS Core,5c,ル�
 FPL-Systems:トピック:CS Core:5d,FPL,FPL-Systems,トピック,CS Core,5d,抽象機械による呼出し、復帰、各種引数渡し,検証済み,値のコピーと間接参照を使う実際の呼出しで、引数・戻り位置・返値・呼出し元への効果を区別する。,coverage-fpl-systems.md,17,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6a,FPL,FPL-Systems,トピック,CS Core,6a,基本値・多次元配列・レコード等の低水準確保とアクセス,検証済み,2バイトの値の二次元配列と整列込みの8バイトの記録を作り、添字と項目内位置で読む。,coverage-fpl-systems.md,18,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6b,FPL,FPL-Systems,トピック,CS Core,6b,復帰時の局所データの自動解放,検証済み,復帰するごとに局所データを持つ枠を外し、別に確保したヒープの領域の寿命と区別する。,coverage-fpl-systems.md,19,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:6c,FPL,FPL-Systems,トピック,CS Core,6c,ヒープの手動確保・解放・再利用,部分,388で箱の確保と解放、203で解放後の別名、786で同じ棚の再利用と古いキーを比較。一般のアロケータや実ポインタは未評価。,coverage-fpl-systems.md,20,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:6d,FPL,FPL-Systems,トピック,CS Core,6d,到達可能性に基づく自動回収,部分,201・774で根から到達する箱、202で参照カウントの循環。実際の GC 戦略全般は未評価。,coverage-fpl-systems.md,21,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:6c,FPL,FPL-Systems,トピック,CS Core,6c,ヒープの手動確保・解放・再利用,検証済み,空き領域から必要な箱を確保し、長さの条件で選ぶ。解放後に同じ棚を再利用できる状態と、以前の参照を区別する。,coverage-fpl-systems.md,20,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:6d,FPL,FPL-Systems,トピック,CS Core,6d,到達可能性に基づく自動回収,検証済み,根から追った到達済みの箱だけを残す。到達しない輪、位置を変える回収後の参照、参照カウントの違いを比較する。,coverage-fpl-systems.md,21,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:7,FPL,FPL-Systems,トピック,CS Core,7,グリーンコンピューティング,検証済み,電力・時間・エネルギー・運転時の排出を固定条件で比較し、同じ出力を保つ効率の判断と測定範囲を選ぶ。,coverage-fpl-systems.md,22,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:1,FPL,FPL-Systems,学習成果,CS Core,1,データ・制御の基本構成の実行を説明,ゲーム内の代替評価を検証済み,条件の読取り、二通りの合計更新、反復の n の書換えを命令から追う。,coverage-fpl-systems.md,28,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:2,FPL,FPL-Systems,学習成果,CS Core,2,大域・コード・ヒープ・スタックと再帰・メモリ管理,ゲーム内の代替評価を検証済み,四つの領域を選び、三つの再帰枠を戻し、大域の参照から同じヒープを扱う場面を代替評価する。,coverage-fpl-systems.md,29,原典照合結果は監査記録参照
-FPL-Systems:学習成果:CS Core:3,FPL,FPL-Systems,学習成果,CS Core,3,リークとダングリング参照の原因・対策,部分,171・201・202・203で参照喪失、回収、循環と解放後の別名、786で世代付きキーを操作。一般の対策や自由な説明は未評価。,coverage-fpl-systems.md,30,原典照合結果は監査記録参照
+FPL-Systems:学習成果:CS Core:3,FPL,FPL-Systems,学習成果,CS Core,3,リークとダングリング参照の原因・対策,ゲーム内の代替評価を検証済み,作業で使わない箱に参照を保ち続ける場合、参照計数の循環、手動解放で無効な参照が残る場合を選ぶ。保持する参照の見直しと解放後の参照の無効化を比べる。,coverage-fpl-systems.md,30,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:1,FPL,FPL-Translation,トピック,CS Core,1,JIT・コンパイラ・インタプリタの実行モデル,検証済み,先に翻訳する実行、読み解く実行、稼働中に翻訳する実行の時点・出力・動作を比較する。,coverage-fpl-translation.md,9,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:2,FPL,FPL-Translation,トピック,CS Core,2,中間コードの利用,検証済み,ASTをバイトコードに変換し、最適化前後を同じスタックVMで実行する。,coverage-fpl-translation.md,10,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:3,FPL,FPL-Translation,トピック,CS Core,3,各方式の利点と限界,検証済み,初回の負担・繰り返し・対象への配布、翻訳コードの記憶と前提の違いを比較する。,coverage-fpl-translation.md,11,原典照合結果は監査記録参照
