@@ -1784,3 +1784,7 @@ FPL-OOP:トピック:CS Core:1,workshop-three-styles,検証済み,オブジェ�
 FPL-OOP:学習成果:CS Core:1,workshop-three-styles,検証済み,手続きが受け取る外側の帳面と、受け手自身の状態を変えるメソッドを区別する。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:5,workshop-three-styles,検証済み,同じ入力で三方式を実行し、同じ結果と、それぞれの状態の扱いを比べる。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:6,workshop-three-styles,検証済み,引数として渡す外の記録、前の値を保持する計算、非公開の変数を公開操作が守る方法を選ぶ。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-Functional:学習成果:KA Core:9,workshop-gathered-lanterns,検証済み,両言語で条件に合う行を返すジェネレータとfilter・map・reduceの手順を選び、集計と一件だけ読む作業を比べる。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
+FPL-OOP:トピック:KA Core:11,workshop-gathered-lanterns,検証済み,集合、キーと値の表、順を保つ配列と反復子を準備・除外・集計に使い分ける。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:10,workshop-gathered-lanterns,検証済み,JavaScriptの配列とfunction*、Pythonのyield・filter・mapとreduceを使う二方式を照合する。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
+FPL-OOP:学習成果:KA Core:11,workshop-gathered-lanterns,検証済み,同じIDの準備済みを一件残し、集合、対応表、反復子を組んで東西の合計を求める。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合

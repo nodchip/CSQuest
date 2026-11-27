@@ -46,6 +46,7 @@ import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
+import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5103,6 +5104,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-gathered-lanterns-order':{button:'workshop-gathered-lanterns-trial',label:'条件と集計の手順を組む',success:'準備済みを選び、重複を除いて、東2と西4を求められました。',run:workshopGatheredLanternsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-gathered-lanterns-sequences':{button:'workshop-gathered-lanterns-trial',label:'処理の順を変えた結果を比べる',success:'同じ札を使っていても、処理の順番で西の合計が変わると分かりました。',run:workshopGatheredLanternsTrials.sequences.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-gathered-lanterns-styles':{button:'workshop-gathered-lanterns-trial',label:'二つの言語の反復と集約を比べる',success:'使う件数に応じて、一件ずつ進める方法と全件の処理を選べました。',run:workshopGatheredLanternsTrials.styles.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-gathered-lanterns-containers':{button:'workshop-gathered-lanterns-trial',label:'集合・対応表・反復子を使い分ける',success:'各段階に必要な情報を、合う種類の道具に持たせられました。',run:workshopGatheredLanternsTrials.containers.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-three-styles-study':{button:'workshop-three-styles-trial',label:'三つの設計へ同じ指示を渡す',success:'同じ結果を出しながら、道具ごとに状態を扱う方法が違うことを確かめました。',run:workshopThreeStylesTrials.study.run,draw:drawNoticeLogicTable},
  'fpl-workshop-three-styles-safety':{button:'workshop-three-styles-trial',label:'値を定義し変更を守る方法を比べる',success:'各設計の、記録を渡す範囲と変更を守る仕組みを選べました。',run:workshopThreeStylesTrials.safety.run,draw:drawNoticeLogicTable},
  'fpl-workshop-three-styles-imperative':{button:'workshop-three-styles-trial',label:'箱の中の命令型の処理を確かめる',success:'公開の操作から箱の内側の命令を呼び、変更する場所を確かめました。',run:workshopThreeStylesTrials.imperative.run,draw:drawNoticeLogicTable},

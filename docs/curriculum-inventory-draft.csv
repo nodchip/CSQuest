@@ -1297,7 +1297,7 @@ FPL-Functional:学習成果:KA Core:5,FPL,FPL-Functional,学習成果,KA Core,5,
 FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,クロージャの変数と静的スコープを解釈,ゲーム内の代替評価を検証済み,代替評価。別々に生成した封印がどの倍率の束縛を使うか判断し、各結果を選ぶ。自由な説明は評価外。,coverage-fpl-functional.md,41,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:7,FPL,FPL-Functional,学習成果,KA Core,7,クロージャ・モジュールでカプセル化,ゲーム内の代替評価を検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,coverage-fpl-functional.md,42,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:8,FPL,FPL-Functional,学習成果,KA Core,8,状態を持つ実行と持たない実行を比較,ゲーム内の代替評価を検証済み,代替評価。同じ入力を２回使い、毎回０から数える場合と前の合計を持ち越す場合の結果を比べる。,coverage-fpl-functional.md,43,原典照合結果は監査記録参照
-FPL-Functional:学習成果:KA Core:9,FPL,FPL-Functional,学習成果,KA Core,9,複数言語で反復子や集約操作を定義・利用,部分,51・773で用意された列・木の集約。複数の実言語での定義は評価しない。,coverage-fpl-functional.md,44,原典照合結果は監査記録参照
+FPL-Functional:学習成果:KA Core:9,FPL,FPL-Functional,学習成果,KA Core,9,複数言語で反復子や集約操作を定義・利用,ゲーム内の代替評価を検証済み,両言語で条件に合う行を返すジェネレータとfilter・map・reduceの手順を選び、集計と一件だけ読む作業を比べる。,coverage-fpl-functional.md,44,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:10,FPL,FPL-Functional,学習成果,Non-core,10,共有部分式のラムダ式でグラフ簡約を例示,ゲーム内の代替評価を検証済み,(λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。,coverage-fpl-functional.md,45,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:11,FPL,FPL-Functional,学習成果,Non-core,11,入れ子のラムダ式を抽象機械で実行,ゲーム内の代替評価を検証済み,3を捕捉した関数を返し、4で呼び、SECDの制御と環境から7を得る。,coverage-fpl-functional.md,46,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:12,FPL,FPL-Functional,学習成果,Non-core,12,狭義化・待機・意味的単一化を例示,部分,776で２規則に対する待機・枝分けと結果の等式条件を比較。一般の意味的単一化は未評価。,coverage-fpl-functional.md,47,原典照合結果は監査記録参照
@@ -1351,7 +1351,7 @@ FPL-OOP:トピック:CS Core:9,FPL,FPL-OOP,トピック,CS Core,9,合成と継�
 FPL-OOP:トピック:CS Core:10a,FPL,FPL-OOP,トピック,CS Core,10a,サブタイプ多相と暗黙のアップキャスト,検証済み,MoonLampを基底型Lampの変数に暗黙に入れて呼び、派生の実装と逆向きの代入の診断を照合。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,21,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10b,FPL,FPL-OOP,トピック,CS Core,10b,振る舞いによる置換,検証済み,受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,22,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10c,FPL,FPL-OOP,トピック,CS Core,10c,サブタイプと継承の関係,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,23,原典照合結果は監査記録参照
-FPL-OOP:トピック:KA Core:11,FPL,FPL-OOP,トピック,KA Core,11,コレクションと反復子,部分,583で２つの反復子と削除を操作。幅広いコレクションや実言語は未評価。,coverage-fpl-oop.md,24,原典照合結果は監査記録参照
+FPL-OOP:トピック:KA Core:11,FPL,FPL-OOP,トピック,KA Core,11,コレクションと反復子,検証済み,集合、キーと値の表、順を保つ配列と反復子を準備・除外・集計に使い分ける。,coverage-fpl-oop.md,24,原典照合結果は監査記録参照
 FPL-OOP:トピック:KA Core:12,FPL,FPL-OOP,トピック,KA Core,12,メタプログラミングとリフレクション,部分,779で実行中の種類の操作情報から札を生成し、対象の交代と古い札を検査。実言語での実装・一般の反射機構は未評価。,coverage-fpl-oop.md,25,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:1,FPL,FPL-OOP,学習成果,CS Core,1,命令型とオブジェクト指向の違い,ゲーム内の代替評価を検証済み,手続きが受け取る外側の帳面と、受け手自身の状態を変えるメソッドを区別する。,coverage-fpl-oop.md,31,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:2,FPL,FPL-OOP,学習成果,CS Core,2,要件を満たすクラスの設計・実装・試験,ゲーム内の代替評価を検証済み,初期化と操作の規則を組み、独立した在庫、境界値、失敗例を試して修正する。自由なコード記述は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,32,原典照合結果は監査記録参照
@@ -1362,8 +1362,8 @@ FPL-OOP:学習成果:CS Core:6,FPL,FPL-OOP,学習成果,CS Core,6,各方式の�
 FPL-OOP:学習成果:CS Core:7,FPL,FPL-OOP,学習成果,CS Core,7,継承・合成の利点と費用を比較,部分,580で交換と追加の費用を比較。高階関数を使った合成・一般化は未評価。,coverage-fpl-oop.md,37,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:8,FPL,FPL-OOP,学習成果,CS Core,8,継承とサブタイプの関係,ゲーム内の代替評価を検証済み,上位型で使うこと、実装を引き継ぐこと、契約を満たすことを事例ごとに区別する。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,38,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:9,FPL,FPL-OOP,学習成果,CS Core,9,インターフェースと非公開メンバーの利用,ゲーム内の代替評価を検証済み,非公開の在庫と公開メソッドを選び、読み取り、操作、値の直接変更の試行を比べる。実言語のインターフェース宣言は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,39,原典照合結果は監査記録参照
-FPL-OOP:学習成果:CS Core:10,FPL,FPL-OOP,学習成果,CS Core,10,反復子・高階の集約操作を複数言語で定義・使用,部分,583で反復子、592で関数の合成を別々に操作。関数を受け取る集約操作と複数言語の比較は未評価。,coverage-fpl-oop.md,40,原典照合結果は監査記録参照
-FPL-OOP:学習成果:KA Core:11,FPL,FPL-OOP,学習成果,KA Core,11,コレクションと反復子による問題解決,部分,583で列の走査と削除。一般のコレクションの選択や実言語は未評価。,coverage-fpl-oop.md,41,原典照合結果は監査記録参照
+FPL-OOP:学習成果:CS Core:10,FPL,FPL-OOP,学習成果,CS Core,10,反復子・高階の集約操作を複数言語で定義・使用,ゲーム内の代替評価を検証済み,JavaScriptの配列とfunction*、Pythonのyield・filter・mapとreduceを使う二方式を照合する。,coverage-fpl-oop.md,40,原典照合結果は監査記録参照
+FPL-OOP:学習成果:KA Core:11,FPL,FPL-OOP,学習成果,KA Core,11,コレクションと反復子による問題解決,ゲーム内の代替評価を検証済み,同じIDの準備済みを一件残し、集合、対応表、反復子を組んで東西の合計を求める。,coverage-fpl-oop.md,41,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1a,FPL,FPL-Parallel,トピック,CS Core,1a,競合状態,部分,15 の更新喪失。実言語の一般の競合は未評価。,coverage-fpl-parallel.md,9,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1b,FPL,FPL-Parallel,トピック,CS Core,1b,依存関係・前提条件,部分,156 は固定の操作順。一般の依存分析は未評価。,coverage-fpl-parallel.md,10,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1c,FPL,FPL-Parallel,トピック,CS Core,1c,故障モデル,部分,293 は分散取引の調整役停止。一般の故障モデルは未評価。,coverage-fpl-parallel.md,11,原典照合結果は監査記録参照

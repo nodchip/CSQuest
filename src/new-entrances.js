@@ -46,6 +46,7 @@ import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
+import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4520,6 +4521,16 @@ export const newEntrances={
    {...scenario('先に数えた値を残す場合と、使う側に箱の数を直接変えさせない場合があります。三つの作り方はどう対応しますか？',workshopThreeStylesTrials.safety.choices,[workshopThreeStylesTrials.safety.answer],'前の値を変えない方法と、値を変える窓口を限る方法を分けます。'),operationTrial:'fpl-workshop-three-styles-safety'},
    {...scenario('箱の操作 add で、値を確かめてから数を増やします。オブジェクトの操作の中に、順に行う書き換えの命令を置けますか？',workshopThreeStylesTrials.imperative.choices,[workshopThreeStylesTrials.imperative.answer],'箱の内側で行う仕事と、使う側が呼ぶ操作を分けます。'),operationTrial:'fpl-workshop-three-styles-imperative'},
    {...scenario('ある日は5まで使い、別の日は2個を予備に残します。箱の変更のしくみを保ちながら、どの規則を交換すればよいですか？',workshopThreeStylesTrials.integration.choices,[workshopThreeStylesTrials.integration.answer],'容量の判断をする計算と、判断したあとに箱を更新する所を分けます。'),operationTrial:'fpl-workshop-three-styles-integration'},
+  ]},
+ 'workshop-gathered-lanterns':{region:'workshop',title:'届いた灯りを場所ごとに集める',goal:'準備ができた記録を選び、重複を避け、場所ごとの数を足そう。',person:'lira',
+  endingAlt:'旅人とリラが短い木の盆を順に動かして、重複した札を横へよけ、二つの場所の灯りをそろえる。',
+  intro:'工房に灯りの記録が続けて届きます。まだ準備中の札や、同じ番号の札があるので、準備済みの最初の一件ずつを集めたいそうです。JavaScriptとPythonで、先に全件を調べる場合と、一件ずつ読み進める場合を選んでください。',
+  lesson:'反復子は次の記録を順に取り出します。条件で選ぶ処理、必要な情報に写す処理、まとまった値を作る処理を順に使えます。集合で見た番号を覚え、対応表で場所ごとの数を残します。全件を使わないときは、必要な所まで返すジェネレータも選べます。',
+  scenarios:[
+   {...sequence('準備済みの最初の一件だけを使い、東と西の数を出したいです。四つの処理をどの順に並べますか？',workshopGatheredLanternsTrials.order.choices,workshopGatheredLanternsTrials.order.answer,'まだ準備中の札が、あとで準備済みになって届く場合を考えます。'),operationTrial:'fpl-workshop-gathered-lanterns-order'},
+   {...scenario('bは最初は未準備で、あとから準備済みになります。IDの重複を先に除くと、どの結果が変わりますか？',workshopGatheredLanternsTrials.sequences.choices,[workshopGatheredLanternsTrials.sequences.answer],'最初に来たbと、あとから来たbのうち何を残すか確かめます。'),operationTrial:'fpl-workshop-gathered-lanterns-sequences'},
+   {...scenario('最初に一件だけ読む場合と、全件の合計を作る場合があります。JavaScriptとPythonでは、処理をどんな形にしますか？',workshopGatheredLanternsTrials.styles.choices,[workshopGatheredLanternsTrials.styles.answer],'配列を一度に調べる方法と、次の値を頼むたび進める方法を比べます。'),operationTrial:'fpl-workshop-gathered-lanterns-styles'},
+   {...scenario('IDが既出か、場所ごとの合計、次に読む札を覚えるには、どの道具を使い分けますか？',workshopGatheredLanternsTrials.containers.choices,[workshopGatheredLanternsTrials.containers.answer],'一つの値の集合と、値をキーに対応づける表を分けます。'),operationTrial:'fpl-workshop-gathered-lanterns-containers'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

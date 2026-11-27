@@ -1210,3 +1210,7 @@ FPL-OOP:topic:cs-core:1,workshop-three-styles,docs/workshop-three-styles-audit.m
 FPL-OOP:outcome:cs-core:1,workshop-three-styles,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,docs/workshop-three-styles-audit.md
 FPL-OOP:outcome:cs-core:5,workshop-three-styles,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,docs/workshop-three-styles-audit.md
 FPL-OOP:outcome:cs-core:6,workshop-three-styles,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,docs/workshop-three-styles-audit.md
+FPL-Functional:outcome:ka-core:9,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
+FPL-OOP:topic:ka-core:11,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
+FPL-OOP:outcome:cs-core:10,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
+FPL-OOP:outcome:ka-core:11,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
