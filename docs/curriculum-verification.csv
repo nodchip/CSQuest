@@ -701,3 +701,8 @@ MSF-Calculus:outcome:ka-core:2.b,observatory-pulse-rates,docs/observatory-pulse-
 MSF-Calculus:outcome:ka-core:2.c,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
 MSF-Calculus:outcome:ka-core:2.d,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
 MSF-Calculus:outcome:ka-core:2.e,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:topic:ka-core:3,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
+MSF-Calculus:outcome:ka-core:3.a,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
+MSF-Calculus:outcome:ka-core:3.b,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
+MSF-Calculus:outcome:ka-core:3.c,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md
+MSF-Calculus:outcome:ka-core:3.d,observatory-stream-integrals,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,docs/observatory-stream-integrals-audit.md

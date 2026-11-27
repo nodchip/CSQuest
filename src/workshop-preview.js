@@ -32,6 +32,7 @@ import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js
 import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
 import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
+import {integralWorkTrials,drawIntegralSums} from './observatory-stream-integrals.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4983,6 +4984,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-stream-integral-sums':{button:'observatory-stream-integrals-trial',label:'分割と長方形の和を比べる',success:'回数を増やしたときの変位の近似を比べられました',run:integralWorkTrials.sums.run,draw:drawIntegralSums},
+ 'msf-stream-integral-antiderivatives':{button:'observatory-stream-integrals-trial',label:'区間で積んだ量と原始関数を分ける',success:'定積分の値と原始関数の集まりを区別できました',run:integralWorkTrials.antiderivatives.run},
+ 'msf-stream-integral-signed':{button:'observatory-stream-integrals-trial',label:'逆向きと正向きの移動を合わせる',success:'変位と道のりを別々に求められました',run:integralWorkTrials.signed.run},
+ 'msf-stream-integral-accumulation':{button:'observatory-stream-integrals-trial',label:'積んだ量が増える速さを調べる',success:'区間で積み上げる関数と瞬間の速度を結びつけられました',run:integralWorkTrials.accumulation.run},
+ 'msf-stream-integral-substitution':{button:'observatory-stream-integrals-trial',label:'余弦の中身と上下端を置き換える',success:'置換積分で光の合計を求められました',run:integralWorkTrials.substitution.run},
+ 'msf-stream-integral-parts':{button:'observatory-stream-integrals-trial',label:'積の微分から原始関数を作る',success:'部分積分で灯りの合計を求められました',run:integralWorkTrials.parts.run},
+ 'msf-stream-integral-density':{button:'observatory-stream-integrals-trial',label:'密度を区間で積み上げる',success:'雨の強さが範囲に収まる確率を求められました',run:integralWorkTrials.density.run},
  'msf-pulse-rate-derive':{button:'observatory-pulse-rates-trial',label:'差商を順番に変形する',success:'どの時刻にも使える導関数を求められました',run:pulseRateTrials.derive.run},
  'msf-pulse-rate-graph':{button:'observatory-pulse-rates-trial',label:'二つの時刻の傾きを測る',success:'位置と変化率を別の関数として読めました',run:pulseRateTrials.graph.run},
  'msf-pulse-rate-corner':{button:'observatory-pulse-rates-trial',label:'折り返す点の両側を調べる',success:'折り返す点で導関数が存在しない理由を確かめられました',run:pulseRateTrials.corner.run},

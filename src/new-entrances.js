@@ -32,6 +32,7 @@ import {samplePlanTrials} from './observatory-sample-plans.js';
 import {lampTestTrials} from './observatory-lamp-test.js';
 import {lightLimitTrials} from './observatory-light-limits.js';
 import {pulseRateTrials} from './observatory-pulse-rates.js';
+import {integralWorkTrials} from './observatory-stream-integrals.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2539,6 +2540,19 @@ export const newEntrances={
    {...scenario('二つの装置を合わせると、明るさの模型は t² eᵗ + sin t になりました。各装置が時間で変化するとき、明るさが増減する率はどの式ですか？',pulseRateTrials.product.choices,[pulseRateTrials.product.answer],'掛け合わせた二つの値はどちらも変化します。片方ずつ微分し、残りの項の変化も足します。'),operationTrial:'msf-pulse-rate-product'},
    {...scenario('温度を灯りの数で割った目安を作ります。分子 u=t²+1、分母 v=t+1 のどちらも変化します。商の変化率を求める手順は？',pulseRateTrials.quotient.choices,[pulseRateTrials.quotient.answer],'分子の変化と分母の変化は、商をそれぞれ反対の向きに動かします。'),operationTrial:'msf-pulse-rate-quotient'},
    {...scenario('最後の精霊の位置は p(t)=3 sin(2t) + ln(1+t)。時刻 t ≥ 0 での動きとして、位置の一度目と二度目の微分をどのように計算しますか？',pulseRateTrials.motion.choices,[pulseRateTrials.motion.answer],'三角関数と自然対数をそれぞれ微分し、内側の式の変化も掛けます。'),operationTrial:'msf-pulse-rate-motion'},
+  ]},
+ 'observatory-stream-integrals':{region:'observatory',title:'水路を進む小舟の道のりを測る',goal:'速さを積み上げて変位と道のりを求め、同じ考え方で光や雨を測る',person:'sena',
+  endingAlt:'セナと舟守が橋の上で、小舟が灯りを積んで水路を進むのを見守る',
+  intro:'水路を進む小舟は、途中で逆向きに流されることもあるよ。速度の記録から、出発場所とのずれと、実際にどれだけ進んだかを調べたいんだ。',
+  lesson:'定積分は区間を細かく分け、符号付きの量を足した極限です。不定積分では、微分すると元の式に戻る関数を積分定数とともに表します。積み上げる式を使うと、変位、道のり、密度から求める確率を計算できます。',
+  scenarios:[
+   {...scenario('観測所の小舟は時刻０から３まで、速度 v(t)=2t−2 で水路を進みます。負の速度は逆向きです。小さな区間の記録から、元の場所とのずれをどう求めますか？',integralWorkTrials.sums.choices,[integralWorkTrials.sums.answer],'短い区間で速度に区間の幅を掛けます。負の速度が表す向きも残します。'),operationTrial:'msf-stream-integral-sums'},
+   {...scenario('同じ 2t−2 について、区間の端を指定した定積分と、区間を指定しない不定積分の二つがあります。求める答えはそれぞれ何ですか？',integralWorkTrials.antiderivatives.choices,[integralWorkTrials.antiderivatives.answer],'微分すると 2t−2 になる関数に、どんな定数を足せるか考えます。'),operationTrial:'msf-stream-integral-antiderivatives'},
+   {...scenario('小舟が時刻０から３までに通った道のりと、最初の位置から最後の位置への変位を比べます。途中で向きが変わると、この二つはどう違いますか？',integralWorkTrials.signed.choices,[integralWorkTrials.signed.answer],'時刻１で速度が０になります。前半と後半を別々に足してみましょう。'),operationTrial:'msf-stream-integral-signed'},
+   {...scenario('時刻０から時刻 t まで小舟が移動した量を A(t) とします。A(t) がその瞬間にどの速さで変わるか小舟の速度と比べると、どんな関係になりますか？',integralWorkTrials.accumulation.choices,[integralWorkTrials.accumulation.answer],'時刻 t のすぐそばで、積み増す量を短い時間の幅で割ります。'),operationTrial:'msf-stream-integral-accumulation'},
+   {...scenario('水門の光の強さは 2t cos(t²)。時刻０から１までに受け取る符号付きの合計を、余弦の中身を置き換えて計算します。どの式と上下端を用いますか？',integralWorkTrials.substitution.choices,[integralWorkTrials.substitution.answer],'t² の変化率を確かめ、同じ変数で積分の式と両端を表します。'),operationTrial:'msf-stream-integral-substitution'},
+   {...scenario('別の灯りの強さは t eᵗ。時刻０から１までの合計を求めます。積の微分規則から原始関数を組み立てるとどの手順になりますか？',integralWorkTrials.parts.choices,[integralWorkTrials.parts.answer],'t eᵗ を微分し、t eᵗ に加わる余分な項を調べます。'),operationTrial:'msf-stream-integral-parts'},
+   {...scenario('観測所の模型では、雨の強さ x は０から１までにあり、確率密度は 2x です。雨が弱すぎず強すぎない 1/4 から 3/4 の間に入る確率をどう求めますか？',integralWorkTrials.density.choices,[integralWorkTrials.density.answer],'密度を縦の高さにして、1/4 と 3/4 の間の面積を求めます。'),operationTrial:'msf-stream-integral-density'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

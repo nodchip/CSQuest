@@ -1274,3 +1274,8 @@ MSF-Calculus:学習成果:KA Core:2b,observatory-pulse-rates,検証済み,位置
 MSF-Calculus:学習成果:KA Core:2c,observatory-pulse-rates,検証済み,二次関数の差商の展開、非零の h の約分、極限を取る順序を並べ、時刻を変数として計算する。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:2d,observatory-pulse-rates,検証済み,積と和を組み合わせた例と商の例で公式を使い分け、元の式の定義域を確認する。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:2e,observatory-pulse-rates,検証済み,二次、指数、正弦、余弦と自然対数を扱い、連鎖律と二階微分で速度と加速度を求める。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:3,observatory-stream-integrals,検証済み,分割の和、原始関数、基本定理、置換・部分積分、道のりと変位、密度の積分を固定例で扱う。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:3a,observatory-stream-integrals,検証済み,符号付きの長方形の和を比べ、その極限と原始関数の集まりを区別する。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:3b,observatory-stream-integrals,検証済み,三角関数の合成に対する置換積分と、指数関数との積に対する部分積分を選ぶ。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:3c,observatory-stream-integrals,検証済み,端点を動かした積分の導関数と、固定区間に原始関数の端点差を使う手順を比べる。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:3d,observatory-stream-integrals,検証済み,符号が変わる速度から変位と道のりを別々に求め、密度の面積を確率に結びつける。,docs/observatory-stream-integrals-audit.md,tests/observatory-stream-integrals.test.js,実装時の教材照合

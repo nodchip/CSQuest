@@ -2152,7 +2152,7 @@ HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・
 HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,部分,188で旅人と維持担当の事情を確認。実際の複数利用者システムは未評価。,coverage-hci-user.md,59,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:1,MSF,MSF-Calculus,トピック,KA Core,1,数列・級数・極限,検証済み,二つの数列、数列と関数の極限、部分和の収束と発散、比の極限を操作で比較。,coverage-msf-calculus.md,9,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:2,MSF,MSF-Calculus,トピック,KA Core,2,一変数の導関数、計算規則と応用,検証済み,差商から導関数を作り、両側の極限、和・積・商・連鎖律と三角・指数・対数、速度と加速度を比較。,coverage-msf-calculus.md,10,原典照合結果は監査記録参照
-MSF-Calculus:トピック:KA Core:3,MSF,MSF-Calculus,トピック,KA Core,3,一変数の積分,部分,474で速度の長方形近似と基本定理の固定例。一般の積分規則は未評価。,coverage-msf-calculus.md,11,原典照合結果は監査記録参照
+MSF-Calculus:トピック:KA Core:3,MSF,MSF-Calculus,トピック,KA Core,3,一変数の積分,検証済み,分割の和、原始関数、基本定理、置換・部分積分、道のりと変位、密度の積分を固定例で扱う。,coverage-msf-calculus.md,11,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:4,MSF,MSF-Calculus,トピック,KA Core,4,媒介変数・極座標,部分,478で半径２の円を５角度で操作。一般の曲線は未評価。,coverage-msf-calculus.md,12,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:5,MSF,MSF-Calculus,トピック,KA Core,5,テイラー級数,部分,476で指数関数を４次まで近似。一般の級数や誤差評価は未評価。,coverage-msf-calculus.md,13,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:6,MSF,MSF-Calculus,トピック,KA Core,6,多変数微積分・偏微分・勾配,部分,477で二変数の二次関数を操作。一般の関数やベクトル値関数は未評価。,coverage-msf-calculus.md,14,原典照合結果は監査記録参照
@@ -2169,10 +2169,10 @@ MSF-Calculus:学習成果:KA Core:2b,MSF,MSF-Calculus,学習成果,KA Core,2b,�
 MSF-Calculus:学習成果:KA Core:2c,MSF,MSF-Calculus,学習成果,KA Core,2c,極限から基本的な導関数を計算,ゲーム内の代替評価を検証済み,二次関数の差商の展開、非零の h の約分、極限を取る順序を並べ、時刻を変数として計算する。,coverage-msf-calculus.md,30,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:2d,MSF,MSF-Calculus,学習成果,KA Core,2d,和・積・商の微分規則,ゲーム内の代替評価を検証済み,積と和を組み合わせた例と商の例で公式を使い分け、元の式の定義域を確認する。,coverage-msf-calculus.md,31,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:2e,MSF,MSF-Calculus,学習成果,KA Core,2e,重要な関数の例を扱う,ゲーム内の代替評価を検証済み,二次、指数、正弦、余弦と自然対数を扱い、連鎖律と二階微分で速度と加速度を求める。,coverage-msf-calculus.md,32,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:3a,MSF,MSF-Calculus,学習成果,KA Core,3a,定積分と不定積分の定義,部分,474で区間の面積と位置の変化を比較。不定積分の一般の定義は未評価。,coverage-msf-calculus.md,33,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:3b,MSF,MSF-Calculus,学習成果,KA Core,3b,積分規則を重要な関数に適用,部分,1100でべき・逆数・三角・指数の５固定例について原始関数と定積分を選択。一般の積分法や自由な計算は未評価。,coverage-msf-calculus.md,34,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:3c,MSF,MSF-Calculus,学習成果,KA Core,3c,微積分の基本定理の利用,部分,474で速度と位置変化の固定例を比較。一般の証明は未評価。,coverage-msf-calculus.md,35,原典照合結果は監査記録参照
-MSF-Calculus:学習成果:KA Core:3d,MSF,MSF-Calculus,学習成果,KA Core,3d,積分を問題に適用,部分,474で区間の移動距離を扱う。一般の問題は未評価。,coverage-msf-calculus.md,36,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:3a,MSF,MSF-Calculus,学習成果,KA Core,3a,定積分と不定積分の定義,ゲーム内の代替評価を検証済み,符号付きの長方形の和を比べ、その極限と原始関数の集まりを区別する。,coverage-msf-calculus.md,33,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:3b,MSF,MSF-Calculus,学習成果,KA Core,3b,積分規則を重要な関数に適用,ゲーム内の代替評価を検証済み,三角関数の合成に対する置換積分と、指数関数との積に対する部分積分を選ぶ。,coverage-msf-calculus.md,34,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:3c,MSF,MSF-Calculus,学習成果,KA Core,3c,微積分の基本定理の利用,ゲーム内の代替評価を検証済み,端点を動かした積分の導関数と、固定区間に原始関数の端点差を使う手順を比べる。,coverage-msf-calculus.md,35,原典照合結果は監査記録参照
+MSF-Calculus:学習成果:KA Core:3d,MSF,MSF-Calculus,学習成果,KA Core,3d,積分を問題に適用,ゲーム内の代替評価を検証済み,符号が変わる速度から変位と道のりを別々に求め、密度の面積を確率に結びつける。,coverage-msf-calculus.md,36,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:4a,MSF,MSF-Calculus,学習成果,KA Core,4a,媒介変数による曲線,部分,478で円の固定例。一般の曲線は未評価。,coverage-msf-calculus.md,37,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:4b,MSF,MSF-Calculus,学習成果,KA Core,4b,極座標を適用,部分,478で円の５角度を操作。一般の曲線は未評価。,coverage-msf-calculus.md,38,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:5a,MSF,MSF-Calculus,学習成果,KA Core,5a,重要な関数のテイラー級数を導出,部分,476で指数関数の原点周りの固定近似。一般の導出は未評価。,coverage-msf-calculus.md,39,原典照合結果は監査記録参照
