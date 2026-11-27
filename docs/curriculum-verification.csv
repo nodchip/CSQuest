@@ -839,3 +839,8 @@ SEP-Professional-Ethics:outcome:ka-core:10,guide-technology-values,docs/guide-te
 SEP-Professional-Ethics:topic:ka-core:8,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
 SEP-Professional-Ethics:outcome:cs-core:6,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
 SEP-Professional-Ethics:outcome:ka-core:7,guide-ewaste-policy,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,docs/guide-ewaste-policy-audit.md
+SEP-Sustainability:topic:cs-core:2,guide-lantern-lifecycle,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,docs/guide-lantern-lifecycle-audit.md
+SEP-Sustainability:topic:cs-core:3,guide-lantern-lifecycle,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,docs/guide-lantern-lifecycle-audit.md
+SEP-Sustainability:outcome:cs-core:1,guide-lantern-lifecycle,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,docs/guide-lantern-lifecycle-audit.md
+SEP-Sustainability:outcome:cs-core:2,guide-lantern-lifecycle,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,docs/guide-lantern-lifecycle-audit.md
+SEP-Sustainability:outcome:cs-core:3,guide-lantern-lifecycle,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,docs/guide-lantern-lifecycle-audit.md

@@ -1,0 +1,74 @@
+async page=>{
+ const results=[];
+ for(const width of [213,390,1200]){
+  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const p=await context.newPage(),errors=[];
+  p.on('pageerror',error=>errors.push(String(error)));
+  p.setDefaultTimeout(7500);
+  let stage='open';
+  try{
+   await p.goto(new URL('./',page.url()).href);
+   await p.evaluate(async()=>{
+    const world=await import('./src/world-progress.js');
+    const story=await import('./src/story-climax.js');
+    const completed=[...world.storyRegions.flatMap(region=>world.worldRegionQuests[region].slice(0,2)),
+     'guide-needs','guide-signs','guide-access','guide-observe','guide-privacy','guide-release-duty','guide-platform-budgets','guide-platform-io','guide-platform-workbench','guide-web-counter','guide-sign-study','guide-study-findings','guide-study-plan','guide-notice-arguments','guide-community-notices','guide-ethical-lenses','guide-notice-review','guide-bridge-briefing','guide-relay-team','guide-technical-manual','guide-travel-data','guide-private-reports','guide-privacy-context','guide-research-privacy','guide-public-notices','guide-release-quality','guide-lantern-lifecycle','guide-work-conditions','guide-mentored-work','guide-credentials-codes','guide-technology-values','guide-ewaste-policy'];
+    localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify({
+     place:'guide',program:['forward','forward'],executed:true,completed:[...new Set(completed)],
+     storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
+    }));
+   });
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const open=async()=>{
+    await p.locator('#guide-open-quests').click();
+    const group=p.getByRole('button',{name:/案内を続ける環境負荷を調べる/});
+    for(let i=0;i<20;i++){
+     if(await group.count()){await group.click();return;}
+     await p.getByRole('button',{name:'次の種類 →'}).click();
+    }
+    throw Error('guide-lantern-lifecycle group missing');
+   };
+   const quest=p.getByRole('button',{name:/案内の灯りを修理するか比べる/});
+   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const check=()=>p.locator('#new-check').click();
+   const trial=async()=>{
+    await p.locator('#guide-lantern-lifecycle-trial').click();
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('guide-lantern-lifecycle overflow '+await p.locator('#new-step').innerText());
+   };
+   const report=p.locator('#guide-lantern-lifecycle-trial-results');
+   const mustShow=async phrase=>{
+    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   await resume();await open();await quest.click();
+   stage='boundaries and electricity';
+   await answer([0]);await mustShow('期間と提供する案内');await check();
+   if(!(await p.locator('#new-step').innerText()).includes('1 / 7'))throw Error('unmatched times accepted');
+   await choice(0).click();await choice(1).focus();await p.keyboard.press('Space');await resume();
+   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('comparison choice not saved');
+   await trial();await mustShow('機能単位');await check();
+   await answer([2]);await mustShow('15＋60＋2');
+   const totals=report.getByRole('table',{name:'電力の条件を変えたときの合計（kg CO₂e）'});
+   if((await totals.getByRole('row').last().getByRole('cell').allInnerTexts()).join(',')!=='96,132')throw Error('emissions comparison differs');
+   await check();
+   await answer([0]);await mustShow('感度分析');await check();
+   await answer([1]);await mustShow('二重計上');await check();
+   stage='regional effects and guidelines';
+   await answer([2]);await mustShow('買い替え頻度');await check();
+   await answer([0]);await mustShow('ITU-T L.1410');await check();
+   await answer([1]);await mustShow('同じ働き');await check();
+   if(!(await p.locator('#success-dialog').innerText()).includes('機能単位'))throw Error('lesson missing');
+   stage='ending';
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
+   await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
+   const art=p.locator('img[src$="result-guide-lantern-lifecycle.webp"]');
+   await art.evaluate(img=>img.decode());
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
+   await p.locator('#new-back').click();await open();
+   if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
+   results.push({width,ok:errors.length===0,errors});
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
+  finally{await context.close();}
+ }
+ return {ok:results.every(result=>result.ok),results};
+}

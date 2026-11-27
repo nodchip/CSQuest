@@ -67,6 +67,7 @@ import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
+import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3007,6 +3008,19 @@ export const newEntrances={
    {...scenario('専門職団体も、新しい回収の決まりについて行政から意見を聞かれました。何を調べ、どう伝えると、決まりを検討する人の助けになりますか？',guideEwastePolicyTrials.societies.choices,[guideEwastePolicyTrials.societies.answer],'標準や勧告、利害関係の説明、決まりの効力を分けます。'),operationTrial:'sep-guide-ewaste-policy-societies'},
    {...scenario('村では処理できない道具を国境の向こうへ運ぶ案が出ました。渡す前に確認する情報を選んでください。',guideEwastePolicyTrials.borders.choices,[guideEwastePolicyTrials.borders.answer],'機器の状態、移動の目的、関係する国や地域の制度を確かめます。'),operationTrial:'sep-guide-ewaste-policy-borders'},
    {...scenario('行政が試行を進めることになりました。技術者から結果が届いたあと、誰の声を聞き、どんな条件で方針を変えられるようにしますか？',guideEwastePolicyTrials.decision.choices,[guideEwastePolicyTrials.decision.answer],'回収だけでなく処理や保管の結果と、参加する人の負担も調べます。'),operationTrial:'sep-guide-ewaste-policy-decision'},
+  ]},
+ 'guide-lantern-lifecycle':{region:'guide',title:'案内の灯りを修理するか比べる',goal:'同じ働きで材料、製造、使用、使い終わった後の負担を比べる',person:'marta',
+  endingAlt:'修理した灯りを案内台に戻し、案内係と職人が道具の電力量と部品の記録を確かめる',
+  intro:'案内所に、省電力の新しい灯りが届きました。今の灯りは部品を交換すると使えます。三年間同じ案内を続けるために、何をどう比べればよいでしょうか。',
+  lesson:'同じ働きと期間をそろえる機能単位を決め、材料・製造、使用、使用後の範囲を示して比べます。電力の条件が変わると温室効果ガスの換算量も変わります。遠隔の設備や地域の資源、修理や廃棄の行き先も調べ、結果から案を見直します。',
+  scenarios:[
+   {...scenario('新しい灯りは使う電力量が少なく、今の灯りは製造済みです。ここから三年使う二つの案について、同じ働きで比べるには何をそろえますか？',guideLanternLifecycleTrials.sameService.choices,[guideLanternLifecycleTrials.sameService.answer],'期間と届ける案内、数える段階を決めます。'),operationTrial:'sep-guide-lantern-lifecycle-sameService'},
+   {...scenario('ここでは、電力1 kWhを使うと0.2 kg CO₂eの温室効果ガスが発生すると仮定します。材料から製造・輸送、使用、使用後の値を合わせたとき、全体を表すことができる説明はどれですか？',guideLanternLifecycleTrials.totals.choices,[guideLanternLifecycleTrials.totals.answer],'電力量を先に温室効果ガスの換算量にしてから足します。'),operationTrial:'sep-guide-lantern-lifecycle-totals'},
+   {...scenario('別の地区では、電力を作るときに1 kWhあたり0.5 kg CO₂e発生すると想定します。案内の働きと使用期間は前と同じです。前に選んだ案はどんな条件でも使えますか？',guideLanternLifecycleTrials.sensitivity.choices,[guideLanternLifecycleTrials.sensitivity.answer],'電力を作る条件が変わると、負担の比べ方がどう変わるか見ます。'),operationTrial:'sep-guide-lantern-lifecycle-sensitivity'},
+   {...scenario('町の灯りは、離れた工房にある記録を読んだり、新しい知らせを受け取ったりします。案内所の電力量以外に何を数えますか？',guideLanternLifecycleTrials.network.choices,[guideLanternLifecycleTrials.network.answer],'画面の外でどの設備が動き、他の仕事とどう分けるかを考えます。'),operationTrial:'sep-guide-lantern-lifecycle-network'},
+   {...scenario('部品は他の地域から届き、捨てた道具も町の外へ運ぶことがあります。温室効果ガスの集計とは別に、どんな資料を確かめますか？',guideLanternLifecycleTrials.broader.choices,[guideLanternLifecycleTrials.broader.answer],'資源を取る人、作る人、使う人、廃棄を引き受ける人を考えます。'),operationTrial:'sep-guide-lantern-lifecycle-broader'},
+   {...scenario('別の工房でも結果を確かめられるよう記録を残します。ICT の環境影響を調べる指針を使うとき、どんなことを書き残しますか？',guideLanternLifecycleTrials.guidelines.choices,[guideLanternLifecycleTrials.guidelines.answer],'同じ条件で確認できる期間と範囲、値を見積もるときの前提を示します。'),operationTrial:'sep-guide-lantern-lifecycle-guidelines'},
+   {...scenario('実際の地域によって条件が違いそうです。手元の灯りについてどんな作業や調査を続けますか？',guideLanternLifecycleTrials.practice.choices,[guideLanternLifecycleTrials.practice.answer],'案内を続けることも確かめ、負担が増えたり減ったりする条件を残します。'),operationTrial:'sep-guide-lantern-lifecycle-practice'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

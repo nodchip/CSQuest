@@ -1412,3 +1412,8 @@ SEP-Professional-Ethics:学習成果:KA Core:10,guide-technology-values,検証�
 SEP-Professional-Ethics:トピック:KA Core:8,guide-ewaste-policy,検証済み,技術者の検査と限界の提示、専門職団体の標準案と公開意見、行政の決定と監督を照合する。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:CS Core:6,guide-ewaste-policy,検証済み,電子廃棄物の世界推計と架空の六台の役割分担を分け、回収と処理の台数、評価期間、行き先の条件を選ぶ。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:7,guide-ewaste-policy,検証済み,専門職団体の方法審査、標準案、意見募集、利害関係の開示と、行政による決定や見直しを対応づける。,docs/guide-ewaste-policy-audit.md,tests/guide-ewaste-policy.test.js,実装時の教材照合
+SEP-Sustainability:トピック:CS Core:2,guide-lantern-lifecycle,検証済み,案内端末、通信、遠隔の設備、部品の採掘・製造・廃棄を集計し、地域ごとの電力と水・資源・労働や廃棄の行き先を区別する。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
+SEP-Sustainability:トピック:CS Core:3,guide-lantern-lifecycle,検証済み,ITU-T L.1410 の働きと集計範囲、ライフサイクル、共用設備の配分、未確定の段階と条件の報告を適用する。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:CS Core:1,guide-lantern-lifecycle,検証済み,同じ案内を続ける修理・交換や設定と、電力、回収、利用時の結果に基づく見直しを選ぶ。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:CS Core:2,guide-lantern-lifecycle,検証済み,製造・使用・廃棄の温室効果ガス換算量を比較し、電力の条件により順序が変わることを確かめる。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:CS Core:3,guide-lantern-lifecycle,検証済み,案内の裏で動く遠隔設備、材料を得る地域での水や資源、働く条件、修理と廃棄の行き先を区別する。電子廃棄物の世界推計は関連する村の依頼でも扱う。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合

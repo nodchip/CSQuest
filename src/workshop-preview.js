@@ -67,6 +67,7 @@ import {guideMentoringTrials} from './guide-mentored-work.js';
 import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
+import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4974,6 +4975,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-lantern-lifecycle-sameService':{button:'guide-lantern-lifecycle-trial',label:'比べる働きと範囲を決める',success:'同じ案内を同じ期間続ける条件をそろえられました',run:guideLanternLifecycleTrials.sameService.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lantern-lifecycle-totals':{button:'guide-lantern-lifecycle-trial',label:'電力を換算し三つの段階を比べる',success:'段階ごとの値をそろえて全体を比べられました',run:guideLanternLifecycleTrials.totals.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lantern-lifecycle-sensitivity':{button:'guide-lantern-lifecycle-trial',label:'電源の違いで結果が変わるか試す',success:'条件を変えて、どちらを選ぶか確かめられました',run:guideLanternLifecycleTrials.sensitivity.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lantern-lifecycle-network':{button:'guide-lantern-lifecycle-trial',label:'案内の裏で動く設備を調べる',success:'共用の設備も二重に数えずに比べられました',run:guideLanternLifecycleTrials.network.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lantern-lifecycle-broader':{button:'guide-lantern-lifecycle-trial',label:'温室効果ガスとは別の影響も調べる',success:'使う地域の外で生じる負担にも目を向けられました',run:guideLanternLifecycleTrials.broader.run},
+ 'sep-guide-lantern-lifecycle-guidelines':{button:'guide-lantern-lifecycle-trial',label:'環境評価の指針に沿って範囲を共有する',success:'調べた段階と調べられなかった段階を伝えられました',run:guideLanternLifecycleTrials.guidelines.run},
+ 'sep-guide-lantern-lifecycle-practice':{button:'guide-lantern-lifecycle-trial',label:'修理・交換と使い続ける条件を決める',success:'実際の結果から見直せる計画になりました',run:guideLanternLifecycleTrials.practice.run},
+
  'sep-guide-ewaste-policy-estimate':{button:'guide-ewaste-policy-trial',label:'世界推計の二つの数を読み分ける',success:'記録された割合と、分からない行き先を区別できました',run:guideEwastePolicyTrials.estimate.run,draw:drawNoticeLogicTable},
  'sep-guide-ewaste-policy-plans':{button:'guide-ewaste-policy-trial',label:'村の三つの計画を比べる',success:'回収した六台を、その後の行き先で数えられました',run:guideEwastePolicyTrials.plans.run,draw:drawNoticeLogicTable},
  'sep-guide-ewaste-policy-evidence':{button:'guide-ewaste-policy-trial',label:'実績と記録に入らなかった範囲を調べる',success:'地域の条件と行き先を確かめる記録を選べました',run:guideEwastePolicyTrials.evidence.run,draw:drawNoticeLogicTable},
