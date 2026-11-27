@@ -485,3 +485,8 @@ GIT-Rendering:topic:ka-core:2.b,garden-viewing-geometry,docs/garden-viewing-geom
 GIT-Rendering:topic:ka-core:2.c,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
 GIT-Rendering:outcome:ka-core:6,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
 GIT-Rendering:outcome:ka-core:14,garden-viewing-geometry,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,docs/garden-viewing-geometry-audit.md
+GIT-Fundamentals:topic:cs-core:3.c,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
+GIT-Fundamentals:topic:cs-core:3.d,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
+GIT-Fundamentals:topic:cs-core:3.g,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
+GIT-Fundamentals:outcome:cs-core:4,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md
+GIT-Fundamentals:outcome:ka-core:13,garden-vision-access,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,docs/garden-vision-access-audit.md

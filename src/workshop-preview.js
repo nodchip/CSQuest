@@ -1,3 +1,4 @@
+import {drawGrayPair,drawPathLabels,drawVisionRamp,runVisionExhibit,visionTrials} from './garden-vision-access.js';
 import {drawGardenProjection,viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
@@ -4998,6 +4999,15 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'git-vision-blur':{button:'garden-vision-access-trial',label:'写した光の軌跡を確かめる',success:'灯が途中を通った跡も残せました',run:visionTrials.blur.run,draw:drawOutputSwatch},
+ 'git-vision-flicker':{button:'garden-vision-access-trial',label:'見えた回数の記録を比べる',success:'条件ごとにちらつきの境を求められました',run:visionTrials.flicker.run},
+ 'git-vision-contrast':{button:'garden-vision-access-trial',label:'二つの背景で灰色を比べる',success:'同じ中央の値と異なる背景を確かめられました',run:visionTrials.contrast.run,draw:drawGrayPair},
+ 'git-vision-mach':{button:'garden-vision-access-trial',label:'見本と指定した値を照らし合わせる',success:'画面に指定した明暗と見え方を区別できました',run:visionTrials.mach.run,draw:drawVisionRamp},
+ 'git-vision-dither':{button:'garden-vision-access-trial',label:'白と黒の点の割合を試す',success:'４点の配置で中間の濃さを作れました',run:visionTrials.dither.run,draw:drawOutputSwatch},
+ 'git-vision-exhibit':{button:'garden-vision-access-trial',label:'選んだ部品で見本を作る',success:'灰色と二つの背景を比べる図を作れました',run:runVisionExhibit,draw:drawGrayPair},
+ 'git-vision-design':{button:'garden-vision-access-trial',label:'門の案内を試作する',success:'色が見分けにくくても状態を読める見本ができました',run:visionTrials.design.run,draw:drawPathLabels},
+ 'git-vision-steady':{button:'garden-vision-access-trial',label:'いつ読んでも分かるか確かめる',success:'閉鎖中の案内をいつでも確認できました',run:visionTrials.steady.run},
+ 'git-vision-flat':{button:'garden-vision-access-trial',label:'平らな地図で道をたどる',success:'位置の順を手がかりに東の門へ進めました',run:visionTrials.flat.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

@@ -1069,3 +1069,8 @@ GIT-Rendering:トピック:KA Core:2b,garden-viewing-geometry,検証済み,正�
 GIT-Rendering:トピック:KA Core:2c,garden-viewing-geometry,検証済み,同じ光線上で尺度だけ異なる点は同じ像になる。庭の平行な２辺の像が消失点へ近づくことを確かめる。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
 GIT-Rendering:学習成果:KA Core:6,garden-viewing-geometry,検証済み,代替評価。奥行き２と８を使い、横と縦の位置を z で割る二つの結果を選ぶ。自由な計算や導出は評価外。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
 GIT-Rendering:学習成果:KA Core:14,garden-viewing-geometry,検証済み,代替評価。模型ひとつとカメラを別々に動かし、二つの像のどこが変わるか判断する。自由な比較は評価外。,docs/garden-viewing-geometry-audit.md,tests/garden-viewing-geometry.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3c,garden-vision-access,検証済み,動く光を２点・４点で時間平均し、架空の観察記録でちらつきの境目が条件により変わることを確認する。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3d,garden-vision-access,検証済み,同じ灰色と異なる背景、線形輝度の斜面と見かけの帯を比べ、ディザと標本化による模様の変化を区別する。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3g,garden-vision-access,検証済み,色を消しても形と文字で状態を読めることを確かめ、点滅に頼らない警告と片眼で使える案内を選ぶ。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:4,garden-vision-access,検証済み,代替評価。輝度を図と数値で示し、見え方の補足を組み合わせる。自由な作図と説明は評価外。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:KA Core:13,garden-vision-access,検証済み,代替評価。形と文字を選び、色を消した見本で二つの状態を区別できることを確かめる。自由な設計と実利用者による評価は範囲外。,docs/garden-vision-access-audit.md,tests/garden-vision-access.test.js,実装時の教材照合

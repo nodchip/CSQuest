@@ -1,3 +1,4 @@
+import {exhibitAnswer,exhibitCards,visionTrials} from './garden-vision-access.js';
 import {viewingTrials} from './garden-viewing-geometry.js';
 import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
@@ -2052,6 +2053,21 @@ export const newEntrances={
    {...scenario('庭の小道の２辺は平行で、地図では右にも奥にも同じ量ずつ進みます。カメラで見ると、２辺の像は奥でどうなりますか？',viewingTrials.vanish.choices,[viewingTrials.vanish.answer],'奥の点ほど、出発地点の横の差の影響が小さくなります。２辺の像は同じ方向へ近づきます。'),operationTrial:'git-view-vanish'},
    {...scenario('同じ向きのカメラを左右にずらして置き、中央にある灯を撮ります。奥行き２と８を比べ、間隔０でも試します。左右の像の差はどう変わりますか？',viewingTrials.stereo.choices,[viewingTrials.stereo.answer],'同じカメラの間隔なら、近い灯ほど視点の違いの影響が強く出ます。カメラが同じ位置なら差は０です。'),operationTrial:'git-view-stereo'},
    {...scenario('一枚の絵で、どちらの鉢が近いか案内します。二つの鉢は同じ大きさで、手前の鉢が奥の鉢に重なります。一枚から使える手がかりは？',viewingTrials.single.choices,[viewingTrials.single.answer],'遠い鉢は小さく写ります。前の鉢に隠れている部分も、奥と手前を区別する手がかりです。'),operationTrial:'git-view-single'},
+  ]},
+ 'garden-vision-access':{region:'garden',title:'見え方に合わせて庭を案内する',goal:'見え方の違いを確かめ、色や動きがなくても分かる案内を作る',person:'nagi',
+  endingAlt:'ナギが庭の案内板に丸とばつの印を付け、旅人が平らな地図を見て小道を確かめる',
+  intro:'同じ庭の展示でも、旅人によって見え方が違うね。光の見え方を説明する見本を作ろう。どの道を通れるか、色や動きが頼りにならないときも分かる案内にしたいな。',
+  lesson:'動く光を写すと、時間に沿った位置の違いが一枚の中に重なります。明暗の見え方は周りの色や変化にも影響されます。案内では色、動き、奥行きの感じ方だけに頼らず、文字や形、平らな地図などでも同じ情報を伝えます。',
+  scenarios:[
+   {...scenario('灯が左から順に４か所を通ります。灯の軌跡を１枚に残し、通った真ん中の位置にも明るさを残すには？',visionTrials.blur.choices,[visionTrials.blur.answer],'最初と最後を写すだけでは、その間の位置は記録されません。４時刻の光を場所ごとに平均します。'),operationTrial:'git-vision-blur'},
+   {...scenario('書庫に、灯のちらつきが見えた回数の記録があります。小さな灯と大きな灯があり、10回中５回以下または１回以下になったときを境にします。どんなことが分かりますか？',visionTrials.flicker.choices,[visionTrials.flicker.answer],'何回見えたら境とするかで、同じ記録から求まる値が変わります。灯の条件でも違いが出ます。'),operationTrial:'git-vision-flicker'},
+   {...scenario('明るい背景と暗い背景に、同じ値の灰色を置きました。中央の灰色が、人によって違う明るさに見えることがあります。何を確かめますか？',visionTrials.contrast.choices,[visionTrials.contrast.answer],'中央はどちらも同じ値です。周りの明るさが違い、中央との明暗差が変わります。'),operationTrial:'git-vision-contrast'},
+   {...scenario('展示に、暗い一定の部分からだんだん明るくなり、また一定になる見本を置きました。見た人は境に細い明暗の帯があると言います。どんな説明を添えますか？',visionTrials.mach.choices,[visionTrials.mach.answer],'実際に指定した値がどう変わっているかを示し、見え方と比べます。'),operationTrial:'git-vision-mach'},
+   {...scenario('表示器は白か黒の点だけを出せます。４個の小さな点を遠くから見たときに、白と黒の中間の濃さを伝えるには？',visionTrials.dither.choices,[visionTrials.dither.answer],'近い小さな点のうち、半分を黒にして濃さを表します。'),operationTrial:'git-vision-dither'},
+   {...scenario('同じ物の明るさが周りによって違って見えることを、来場者に示す図を作ります。見え方と画面に指定した値を比べられるよう、使う部品をすべて選びましょう。',exhibitCards,exhibitAnswer,'同じ中央を使い、背景だけを変えます。指定した値と、見え方が変わる理由の説明を添えます。'),operationTrial:'git-vision-exhibit'},
+   {...scenario('東の門は通れて、西の門は閉鎖中です。色の違いが分かりにくい人や、色が付かない画面でも伝わる表示を作ります。どんな見本にしますか？',visionTrials.design.choices,[visionTrials.design.answer],'色が付かなくても、文字と形で状態を見分けられるようにします。'),operationTrial:'git-vision-design'},
+   {...scenario('閉鎖中の門の案内は、展示を通りかかったときにいつでも読める必要があります。強く点滅する表示が苦手な人もいます。どんな表示にしますか？',visionTrials.steady.choices,[visionTrials.steady.answer],'「閉鎖」の文字と記号はその場所に保ちます。動く場面を待たずに確認できます。'),operationTrial:'git-vision-steady'},
+   {...scenario('小道を見る展示に、左右の目で違う像が見える見本があります。立体として見るのが難しい旅人にも、東の門までの順番を伝えるには？',visionTrials.flat.choices,[visionTrials.flat.answer],'平らな地図と目印を通る順番を示します。どちらからでも行く先を確認できます。'),operationTrial:'git-vision-flat'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
