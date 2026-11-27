@@ -1959,3 +1959,5 @@ FPL-Pragmatics:学習成果:Non-core:3,workshop-expression-rules,検証済み,�
 FPL-Pragmatics:トピック:Non-core:5,workshop-delayed-decisions,検証済み,引数を先に求める場合と後に求める場合の処理順、使わない側の異常、無限列から取る場合を比較する。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
 FPL-Pragmatics:学習成果:Non-core:4,workshop-delayed-decisions,検証済み,手続きを使って利用者が定義した条件選択と、必要な分だけ作る列を使い分ける。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
 FPL-Pragmatics:トピック:Non-core:3c,workshop-modular-workbenches,検証済み,担当と公開操作を設定し、利用側を変えずに置換できる条件と、共有部分の依存の向きを選ぶ。,docs/workshop-modular-workbenches-audit.md,tests/workshop-modular-workbenches.test.js,実装時の教材照合
+FPL-Pragmatics:トピック:Non-core:7,workshop-system-library-links,検証済み,Cランタイムの関数名を解決し、ポインターとサイズ型、UTF-8と終端の規約を合わせる。,docs/workshop-system-library-links-audit.md,tests/workshop-system-library-links.test.js,実装時の教材照合
+FPL-Pragmatics:学習成果:Non-core:5,workshop-system-library-links,検証済み,既存機能を再利用する理由と、OS、ライブラリー、型、呼出し規約とメモリーの違いを選ぶ。,docs/workshop-system-library-links-audit.md,tests/workshop-system-library-links.test.js,実装時の教材照合

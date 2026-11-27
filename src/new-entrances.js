@@ -1,3 +1,4 @@
+import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
@@ -5317,6 +5318,15 @@ export const newEntrances={
    {...scenario("配達、台帳、料金をどんな担当に分けますか？",workshopModularWorkbenchesTrials.designs.choices,[workshopModularWorkbenchesTrials.designs.answer],"両方が使う規則と、担当ごとの記録を区別します。"),operationTrial:"fpl-workshop-modular-workbenches-designs"},
    {...scenario("共通料金の処理を置き換えます。どの結果を確かめますか？",workshopModularWorkbenchesTrials.examples.choices,[workshopModularWorkbenchesTrials.examples.answer],"使い方だけでなく、各料金と合計を比べます。"),operationTrial:"fpl-workshop-modular-workbenches-examples"},
    {...scenario("共通料金が台帳の内側に依存しないようにするにはどうしますか？",workshopModularWorkbenchesTrials.boundary.choices,[workshopModularWorkbenchesTrials.boundary.answer],"利用側で持っている値だけを渡せるか考えます。"),operationTrial:"fpl-workshop-modular-workbenches-boundary"},
+  ]},
+ 'workshop-system-library-links':{region:'workshop',title:"工房の外にある道具を呼び出す",goal:"外の道具を見つけ、渡す文字の形と返ってくる値を確かめよう。",person:'lira',
+  endingAlt:"工房の係が、外から借りた道具へ包んだ札を入れて長さを確かめる。",
+  intro:"工房では、札を数えるために外の道具を借ります。道具は文字を一つずつ数えるのではなく、決められた区切りまでをバイトで数えます。借りる方法と渡す札の形を調べましょう。",
+  lesson:"外部呼出しは、別の言語やシステムライブラリーにある機能を再利用します。関数を見つけるだけでなく、呼出し規約、引数と戻り値の型、文字の表し方と渡した領域の寿命を合わせます。",
+  scenarios:[
+   {...scenario("別の言語の関数を呼ぶには、どんな情報を合わせますか？",workshopSystemLibraryLinksTrials.call.choices,[workshopSystemLibraryLinksTrials.call.answer],"名前と値の受渡しを別々に考えます。"),operationTrial:"fpl-workshop-system-library-links-call"},
+   {...scenario("文字を渡すと、strlenは何を数えますか？",workshopSystemLibraryLinksTrials.representation.choices,[workshopSystemLibraryLinksTrials.representation.answer],"バイトと文字は同じとは限らず、最初のゼロが区切りです。"),operationTrial:"fpl-workshop-system-library-links-representation"},
+   {...scenario("別のOSでも外部の機能を利用したい場合、何を調べますか？",workshopSystemLibraryLinksTrials.portability.choices,[workshopSystemLibraryLinksTrials.portability.answer],"読み込む場所と値の意味、失敗する場合を分けます。"),operationTrial:"fpl-workshop-system-library-links-portability"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

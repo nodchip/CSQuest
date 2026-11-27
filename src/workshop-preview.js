@@ -1,3 +1,4 @@
+import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
@@ -5177,6 +5178,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-system-library-links-call":{button:'workshop-system-library-links-trial',label:"外部の関数の呼出しを準備する",success:"関数と値を受け渡す方法を確認しました。",run:workshopSystemLibraryLinksTrials.call.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-system-library-links-representation":{button:'workshop-system-library-links-trial',label:"文字の表し方と長さを確認する",success:"外から返る値を正しく読めました。",run:workshopSystemLibraryLinksTrials.representation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-system-library-links-portability":{button:'workshop-system-library-links-trial',label:"外の機能を使う利点と条件を選ぶ",success:"環境が変わっても確かめるべき点が分かりました。",run:workshopSystemLibraryLinksTrials.portability.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modular-workbenches-designs":{button:'workshop-modular-workbenches-trial',label:"担当と公開する操作を選ぶ",success:"共通する処理をまとめられました。",run:workshopModularWorkbenchesTrials.designs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modular-workbenches-examples":{button:'workshop-modular-workbenches-trial',label:"二つの担当で同じ結果になるか確かめる",success:"使い方と結果を保つ置換が分かりました。",run:workshopModularWorkbenchesTrials.examples.run,draw:drawNoticeLogicTable},
  "fpl-workshop-modular-workbenches-boundary":{button:'workshop-modular-workbenches-trial',label:"依存の向きと渡す値を選ぶ",success:"共通の部品を単独で調べられる形にできました。",run:workshopModularWorkbenchesTrials.boundary.run,draw:drawNoticeLogicTable},
