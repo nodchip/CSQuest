@@ -657,14 +657,16 @@
       }
     },
     "FPL-Scripting:トピック:CS Core:4": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-script-environment.md",
-      "row_sha256": "b3190a9597af9856afe9bb73add935eb8d445ece71c043034a8ece51f914e3b6",
+      "row_sha256": "39a08e074693777a4eec9dc013826ff54674a42feab009c0531f337a13a739fe",
       "files": {
         "src/environment.js": "256cfa805807a20956820cbd7d53e9de69efa17336c4a8e7c25d2b84804618e7",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789"
+        "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789",
+        "src/workshop-courier-environment.js": "a5d0a0748259f357aa2b9aea33ea336a53350e41cb9c1f443975c137faf50245",
+        "tests/workshop-courier-environment.test.js": "c5b830306223c1b6ad4e52692eeb01eb0904c85b14050dbba46b316adb620bfc"
       }
     },
     "FPL-Aspect:トピック:Non-core:4-本体": {

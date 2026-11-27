@@ -63,6 +63,7 @@ import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
+import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4705,6 +4706,15 @@ export const newEntrances={
    {...scenario('読み込みは二行のデータと、一行の診断を出します。標準出力だけをつなぐ場合と、標準エラーもつなぐ場合で何行になりますか？',workshopPipeStatusTrials.streams.choices,[workshopPipeStatusTrials.streams.answer],'データと診断は最初は別の出力先です。'),operationTrial:'fpl-workshop-pipe-status-streams'},
    {...scenario('最初の道具は行を出した後に7で終了し、後の二つは0で終了しました。通常の Bash と pipefail を設定した Bash の結果はどうなりますか？',workshopPipeStatusTrials.statuses.choices,[workshopPipeStatusTrials.statuses.answer],'表示された行数と、各段階の終了状態は別に見ます。'),operationTrial:'fpl-workshop-pipe-status-statuses'},
    {...scenario('同じ bash のプログラムを二回別々に起動します。OS は二回の実行をどう見分けますか？',workshopPipeStatusTrials.processes.choices,[workshopPipeStatusTrials.processes.answer],'実行ファイルと、その一回の実行を見分けます。'),operationTrial:'fpl-workshop-pipe-status-processes'},
+  ]},
+ 'workshop-courier-environment':{region:'workshop',title:'届け先ごとに違う設定を一回だけ渡す',goal:'案内係の子の仕事に、必要な値だけを渡そう。',person:'lira',
+  endingAlt:'旅人が二つの受付窓へ異なる色の小袋を渡し、リラが工房に残った元の小袋を見守る。',
+  intro:'二人の伝令に別々の色の指示を渡します。工房に残す値と子に渡す値、今回だけ変える値を区別してください。色の値を空にした場合と、値を取り除いた場合も比べます。',
+  lesson:'シェルで export した値は、子プロセスの環境変数として渡せます。コマンドの前で値を設定すると、その起動だけ環境を変えられます。子の変更は親へ戻りません。空の値が存在する場合と、変数が未設定の場合は、代わりの値を選ぶ条件を変えられます。',
+  scenarios:[
+   {...scenario('COLOR は export、LOCAL は親のシェルだけに設定しました。新しく起動した子に何が渡りますか？',workshopCourierEnvironmentTrials.inheritance.choices,[workshopCourierEnvironmentTrials.inheritance.answer],'親で値を持つことと、子に渡すことを分けます。'),operationTrial:'fpl-workshop-courier-environment-inheritance'},
+   {...scenario('一回の起動にだけ COLOR=blue を指定します。別の子が自分の中で green にした場合、親とそれぞれの子は何を見ますか？',workshopCourierEnvironmentTrials.override.choices,[workshopCourierEnvironmentTrials.override.answer],'起動時に渡す環境と、そのあと子の中で変えた値を分けます。'),operationTrial:'fpl-workshop-courier-environment-override'},
+   {...scenario('COLOR に空の値を渡す場合と、環境から取り除いた場合を比べます。未設定の場合だけ代替を使うと、どんな違いがありますか？',workshopCourierEnvironmentTrials.empty.choices,[workshopCourierEnvironmentTrials.empty.answer],'空文字が入っていることと、名前が存在しないことは別です。'),operationTrial:'fpl-workshop-courier-environment-empty'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

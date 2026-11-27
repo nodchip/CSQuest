@@ -63,6 +63,7 @@ import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
+import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5120,6 +5121,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'子へ渡す環境変数を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-courier-environment-override':{button:'workshop-courier-environment-trial',label:'起動ごとに値を変え、親への影響を確かめる',success:'起動ごとに値を分け、親の設定を保てました。',run:workshopCourierEnvironmentTrials.override.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-courier-environment-empty':{button:'workshop-courier-environment-trial',label:'空と未設定で代わりの値を選ぶ',success:'空と未設定の違いが処理に反映されました。',run:workshopCourierEnvironmentTrials.empty.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-pipe-status-pipeline':{button:'workshop-pipe-status-trial',label:'外部コマンドの入出力をパイプでつなぐ',success:'行の受渡しを、読み込み・並べ替え・件数の順に組めました。',run:workshopPipeStatusTrials.pipeline.run,draw:drawNoticeLogicTable},
  'fpl-workshop-pipe-status-streams':{button:'workshop-pipe-status-trial',label:'標準出力と診断を別々に扱う',success:'診断を集計に入れるかで、行数の違いを確かめられました。',run:workshopPipeStatusTrials.streams.run,draw:drawNoticeLogicTable},
  'fpl-workshop-pipe-status-statuses':{button:'workshop-pipe-status-trial',label:'各段階とパイプ全体の終了状態を比べる',success:'末尾が成功しても、前の段階に失敗がある状態を見つけられました。',run:workshopPipeStatusTrials.statuses.run,draw:drawNoticeLogicTable},

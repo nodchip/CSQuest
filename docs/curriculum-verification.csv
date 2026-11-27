@@ -1249,3 +1249,4 @@ FPL-Logic:outcome:ka-core:1,workshop-parcel-lists,docs/workshop-parcel-lists-aud
 FPL-Scripting:topic:cs-core:2,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
 FPL-Scripting:topic:cs-core:3.a,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
 FPL-Scripting:topic:cs-core:8,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
+FPL-Scripting:topic:cs-core:4,workshop-courier-environment,docs/workshop-courier-environment-audit.md,tests/workshop-courier-environment.test.js,docs/workshop-courier-environment-audit.md
