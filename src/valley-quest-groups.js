@@ -34,8 +34,10 @@ const groups=[
  {id:'concurrent-orders',title:'同時の注文を受ける',quests:['valley-transaction-stamps']},
  {id:'query-languages',title:'台帳の問いを組み立てる',quests:['valley-example-ledger','valley-paths-and-links']},
  {id:'shared-procedures',title:'台帳に共通の手続きを置く',quests:['valley-procedure-calls']},
+ {id:'structured-scrolls',title:'巻物を数や配列で表す',quests:['valley-scroll-meaning']},
 ];
 const prerequisites={
+ 'valley-scroll-meaning':['valley-procedure-calls'],
  'valley-procedure-calls':['valley-paths-and-links'],
  'valley-paths-and-links':['valley-example-ledger'],
  'valley-example-ledger':['valley-transaction-stamps'],

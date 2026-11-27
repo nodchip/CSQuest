@@ -1044,3 +1044,5 @@ DM-Querying:topic:non-core:7,valley-paths-and-links,docs/valley-paths-and-links-
 DM-Querying:topic:non-core:8,valley-procedure-calls,docs/valley-procedure-calls-audit.md,tests/valley-procedure-calls.test.js,docs/valley-procedure-calls-audit.md
 DM-Internals:topic:ka-core:2.d,valley-agreed-ledgers,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,docs/valley-agreed-ledgers-audit.md
 DM-Internals:topic:ka-core:3.c,valley-partitioned-storage,docs/valley-partitioned-storage-audit.md,tests/valley-partitioned-storage.test.js,docs/valley-partitioned-storage-audit.md
+DM-Unstructured:topic:non-core:1.a,valley-scroll-meaning,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,docs/valley-scroll-meaning-audit.md
+DM-Unstructured:topic:non-core:1.b,valley-scroll-meaning,docs/valley-scroll-meaning-audit.md,tests/valley-scroll-meaning.test.js,docs/valley-scroll-meaning-audit.md

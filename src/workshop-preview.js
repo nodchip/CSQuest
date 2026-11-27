@@ -166,6 +166,7 @@ import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
+import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5051,6 +5052,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-scroll-meaning-pair':{button:'valley-scroll-meaning-trial',label:'二語の得点を比べる',success:'並びの頻度と巻物の数から、二語の得点を計算できました。',run:valleyScrollMeaningTrials.pair.run,draw:drawNoticeLogicTable},
+ 'dm-valley-scroll-meaning-scale':{button:'valley-scroll-meaning-trial',label:'二語と三語の回数を比べる',success:'組の長さを変えると、巻物に出る回数と重みが変わると分かりました。',run:valleyScrollMeaningTrials.scale.run,draw:drawNoticeLogicTable},
+ 'dm-valley-scroll-meaning-context':{button:'valley-scroll-meaning-trial',label:'周りの語を手本に予測する',success:'違う手本に対して、学習後の予測が変わりました。',run:valleyScrollMeaningTrials.context.run,draw:drawNoticeLogicTable},
+ 'dm-valley-scroll-meaning-contrast':{button:'valley-scroll-meaning-trial',label:'負例に選んだ語の変化を見る',success:'確かめる組を絞り、手本と負例の得点を違う方向へ調整できました。',run:valleyScrollMeaningTrials.contrast.run,draw:drawNoticeLogicTable},
+ 'dm-valley-scroll-meaning-lookup':{button:'valley-scroll-meaning-trial',label:'同じベクトルを二つの尺度で比べる',success:'保存した座標の作り方をそろえ、尺度によって順位が変わることを確かめました。',run:valleyScrollMeaningTrials.lookup.run,draw:drawNoticeLogicTable},
+
  'dm-valley-procedure-calls-call':{button:'valley-procedure-calls-trial',label:'手続きの札を試す',success:'台帳に置いた手続きに数量を渡せました。',run:valleyProcedureCallsTrials.call.run,draw:drawNoticeLogicTable},
  'dm-valley-procedure-calls-allowed':{button:'valley-procedure-calls-trial',label:'数を変えて呼び出す',success:'在庫が足りる場合と足りない場合を確認できました。',run:valleyProcedureCallsTrials.allowed.run,draw:drawNoticeLogicTable},
  'dm-valley-procedure-calls-denied':{button:'valley-procedure-calls-trial',label:'呼出しの許可を確かめる',success:'呼出しが拒まれれば在庫確認や更新に入らないと分かりました。',run:valleyProcedureCallsTrials.denied.run,draw:drawNoticeLogicTable},

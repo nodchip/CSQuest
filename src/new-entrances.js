@@ -166,6 +166,7 @@ import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
+import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3940,6 +3941,17 @@ export const newEntrances={
    {...scenario('呼出しを許された薬師が、5束ある台帳に2束と7束を別々に頼みます。それぞれ何束残りますか？',valleyProcedureCallsTrials.allowed.choices,[valleyProcedureCallsTrials.allowed.answer],'各試行は在庫5束から。必要な数がすべてそろったときだけ取り置きします。'),operationTrial:'dm-valley-procedure-calls-allowed'},
    {...scenario('呼出しを許されていない旅人が同じ2束と7束を頼みました。どちらの場合もどうなりますか？',valleyProcedureCallsTrials.denied.choices,[valleyProcedureCallsTrials.denied.answer],'手続きが開始する条件と、開始した後の在庫確認を分けます。'),operationTrial:'dm-valley-procedure-calls-denied'},
    {...scenario('窓口が増えたとき、同じ手続きを台帳に置く利点と、別に確かめることは何ですか？',valleyProcedureCallsTrials.shared.choices,[valleyProcedureCallsTrials.shared.answer],'各窓口が同じ決まりで取り置きできることと、注文が競合したとき在庫が守られることを分けます。'),operationTrial:'dm-valley-procedure-calls-shared'},
+  ]},
+ 'valley-scroll-meaning':{region:'valley',title:'巻物の言葉を数と座標で表す',goal:'続けて出る語の重みを調べ、周りの語から学ぶ座標と比べよう。',person:'yuno',
+  endingAlt:'谷の書庫で旅人が隣り合う言葉を表す札を集め、ユノと四冊の巻物を見比べる。',
+  intro:'ユノが、決まった言葉の並びが出る巻物を探しています。言葉の使われ方が似た巻物も探したいそうです。並びの得点を付け、語の周りに出る言葉を手掛かりにする方法と比べましょう。',
+  lesson:'nグラムは続く n 個の語の組です。TF-IDF は巻物内でよく出る組に得点を付け、どの巻物にも出る組の重みを下げます。Word2Vec の Skip-gram は中心語から周りの語を予測するようにベクトルを学びます。巻物のベクトルを保存して検索する場合は、座標の作り方と距離の尺度をそろえます。',
+  scenarios:[
+   {...scenario('月・草・月・草のA、月・草のB、草・月のC、炎・石のDで、月のすぐ後に草が出る組を数えましょう。',valleyScrollMeaningTrials.pair.choices,[valleyScrollMeaningTrials.pair.answer],'巻物の中で何回出るかと、いくつの巻物に出るかを分けて数えます。'),operationTrial:'dm-valley-scroll-meaning-pair'},
+   {...scenario('同じ巻物で月・草・月という三語の組を探したら、何冊で何回見つかりますか？',valleyScrollMeaningTrials.scale.choices,[valleyScrollMeaningTrials.scale.answer],'二語から三語にすると、最後に月もある並びが必要です。'),operationTrial:'dm-valley-scroll-meaning-scale'},
+   {...scenario('中心の語が火で、近くに暖かい、または水が出ていました。Skip-gram はどんな手掛かりで値を変えますか？',valleyScrollMeaningTrials.context.choices,[valleyScrollMeaningTrials.context.answer],'同じ中心語でも、周りに実際に出た語を変えた二つの試行を見ます。'),operationTrial:'dm-valley-scroll-meaning-context'},
+   {...scenario('火と暖かいは実際の組です。水や冷たいを負例として使う場合、何をするように学びますか？',valleyScrollMeaningTrials.contrast.choices,[valleyScrollMeaningTrials.contrast.answer],'全部の語を毎回候補にする方法に対し、手本と選んだ少数を区別します。'),operationTrial:'dm-valley-scroll-meaning-contrast'},
+   {...scenario('月草と解毒の頻度で作ったベクトルを (1, 0) と比べます。距離とコサイン類似度では、近い巻物がどう変わりますか？',valleyScrollMeaningTrials.lookup.choices,[valleyScrollMeaningTrials.lookup.answer],'距離は点と点の間、コサイン類似度は向きに注目します。長さ0の向きも考えます。'),operationTrial:'dm-valley-scroll-meaning-lookup'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
