@@ -1,3 +1,4 @@
+import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
@@ -5170,6 +5171,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-parallel-workrooms-round":{button:'workshop-parallel-workrooms-trial',label:"部分結果をまとめる",success:"同じ答えを得られました。",run:workshopParallelWorkroomsTrials.round.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parallel-workrooms-infrastructure":{button:'workshop-parallel-workrooms-trial',label:"メモリーの使い方を選ぶ",success:"値の渡し方の違いを理解できました。",run:workshopParallelWorkroomsTrials.infrastructure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parallel-workrooms-networks":{button:'workshop-parallel-workrooms-trial',label:"集約に必要な段階を比べる",success:"待つ段階数の違いが分かりました。",run:workshopParallelWorkroomsTrials.networks.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parallel-workrooms-scaling":{button:'workshop-parallel-workrooms-trial',label:"規模を変えた比較を選ぶ",success:"比べる仕事量と時間を指定できました。",run:workshopParallelWorkroomsTrials.scaling.run,draw:drawNoticeLogicTable},
  "fpl-workshop-task-languages-sql":{button:'workshop-task-languages-trial',label:"条件に合う行を取り出す",success:"必要な札を選べました。",run:workshopTaskLanguagesTrials.sql.run,draw:drawNoticeLogicTable},
  "fpl-workshop-task-languages-formula":{button:'workshop-task-languages-trial',label:"分析で使う列を選ぶ",success:"結果に必要な列が分かりました。",run:workshopTaskLanguagesTrials.formula.run,draw:drawNoticeLogicTable},
  "fpl-workshop-task-languages-embedded":{button:'workshop-task-languages-trial',label:"機器の入力と出力を選ぶ",success:"入力の値に合う出力を選べました。",run:workshopTaskLanguagesTrials.embedded.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
@@ -5244,6 +5245,16 @@ export const newEntrances={
    {...scenario("明るさ2、3、5を読み、3未満だけ点灯します。どうなりますか？",workshopTaskLanguagesTrials.embedded.choices,[workshopTaskLanguagesTrials.embedded.answer],"境目の3を確認します。"),operationTrial:"fpl-workshop-task-languages-embedded"},
    {...scenario("一つ前の刻の知らせを出すとき、初めの表示はどうしますか？",workshopTaskLanguagesTrials.synchronous.choices,[workshopTaskLanguagesTrials.synchronous.answer],"初めには前の刻がありません。"),operationTrial:"fpl-workshop-task-languages-synchronous"},
    {...scenario("準備も要求もそろっているときだけ信号を出します。どの回路を選びますか？",workshopTaskLanguagesTrials.circuit.choices,[workshopTaskLanguagesTrials.circuit.answer],"片方だけの入力も確かめます。"),operationTrial:"fpl-workshop-task-languages-circuit"},
+  ]},
+ 'workshop-parallel-workrooms':{region:'workshop',title:"いくつもの作業台から答えを集める",goal:"仕事を分け、同じ答えになるまとめ方を選ぼう。",person:'lira',
+  endingAlt:"いくつかの作業台から職人が途中の答えを持ち寄る。",
+  intro:"同じ棚を使える場合と、道具が離れていて値を渡す場合で、仕事を分けて結果を集めます。",
+  lesson:"並列計算では入力を分け、部分結果をまとめます。同じメモリーを読める場合と、別の場所から値を受け取る場合で、必要な処理が変わります。台が増えるときはまとめる段階とやり取りも確かめます。",
+  scenarios:[
+   {...scenario("二つの台が分けて計算した二乗和はどうまとめますか？",workshopParallelWorkroomsTrials.round.choices,[workshopParallelWorkroomsTrials.round.answer],"両方の部分結果を使います。"),operationTrial:"fpl-workshop-parallel-workrooms-round"},
+   {...scenario("同じ配列を使う場合と、台の間で値を送る場合は何が違いますか？",workshopParallelWorkroomsTrials.infrastructure.choices,[workshopParallelWorkroomsTrials.infrastructure.answer],"どの台が入力を持つかを見ます。"),operationTrial:"fpl-workshop-parallel-workrooms-infrastructure"},
+   {...scenario("8台の答えを直列と木の形で集めます。何が変わりますか？",workshopParallelWorkroomsTrials.networks.choices,[workshopParallelWorkroomsTrials.networks.answer],"足す総数と、同時に足せる組を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-networks"},
+   {...scenario("台数を増やした効果を測るとき、仕事の量をどう決めますか？",workshopParallelWorkroomsTrials.scaling.choices,[workshopParallelWorkroomsTrials.scaling.answer],"総量を固定する場合と台ごとの量を保つ場合を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-scaling"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

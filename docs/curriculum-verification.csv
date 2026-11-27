@@ -1371,3 +1371,4 @@ FPL-Constructs:topic:non-core:8,workshop-writing-as-pattern-or-rule,docs/worksho
 FPL-Constructs:topic:non-core:9,workshop-writing-as-pattern-or-rule,docs/workshop-writing-as-pattern-or-rule-audit.md,tests/workshop-writing-as-pattern-or-rule.test.js,docs/workshop-writing-as-pattern-or-rule-audit.md
 FPL-Constructs:topic:non-core:10,workshop-checked-stock-rules,docs/workshop-checked-stock-rules-audit.md,tests/workshop-checked-stock-rules.test.js,docs/workshop-checked-stock-rules-audit.md
 FPL-Constructs:topic:non-core:11,workshop-task-languages,docs/workshop-task-languages-audit.md,tests/workshop-task-languages.test.js,docs/workshop-task-languages-audit.md
+FPL-Constructs:topic:non-core:12,workshop-parallel-workrooms,docs/workshop-parallel-workrooms-audit.md,tests/workshop-parallel-workrooms.test.js,docs/workshop-parallel-workrooms-audit.md
