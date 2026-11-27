@@ -1344,3 +1344,8 @@ SEP-Ethical-Analysis:トピック:KA Core:8,guide-community-notices,検証済み
 SEP-Ethical-Analysis:学習成果:CS Core:1,guide-community-notices,検証済み,対面で教える道歌と広場で配る地図の慣習を読み、受け取り方や公開の相談をどう変えるか選ぶ。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:CS Core:5,guide-community-notices,検証済み,条例を満たす版の影響を再評価し、慣習だけで許可を置き換えず、通行の情報を別に届ける案を選ぶ。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:KA Core:7,guide-community-notices,検証済み,対面で教える人、店で配る人、夜に着く人、訂正を受ける人の経験と関心を対応づける。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:CS Core:2,guide-ethical-lenses,検証済み,結果、義務・権利、公正、ケア、徳、合意の問いを使い、案を比べて根拠と再確認を選ぶ。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:KA Core:9,guide-ethical-lenses,検証済み,功利主義、義務・権利、公正、ケア、徳、契約論を、雨の知らせの届き方と公開のジレンマに使う。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:CS Core:6,guide-ethical-lenses,検証済み,断った情報を守る共通の約束、届き方、残る負担から、二つの理由の揃った試行の一つを選ぶ。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:KA Core:9,guide-ethical-lenses,検証済み,合計で見える結果と未知の影響、義務や権利の衝突、公正の尺度、ケアで届く範囲を比較。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:KA Core:10,guide-ethical-lenses,検証済み,三案について結果と地区別割合を計算し、約束、本人の選択、関係や合意の条件からも評価する。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合

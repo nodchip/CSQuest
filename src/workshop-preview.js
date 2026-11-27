@@ -50,6 +50,7 @@ import {gardenGraphTrials} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {guideCommunityTrials} from './guide-community-notices.js';
+import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5032,6 +5033,13 @@ const operationTrials={
  'sep-guide-community-permission':{button:'guide-community-notices-trial',label:'条例、慣習、倫理の違いを確かめる',success:'掲示に必要な許可と公開後の影響を区別できました',run:guideCommunityTrials.permission.run,draw:drawNoticeLogicTable},
  'sep-guide-community-expectations':{button:'guide-community-notices-trial',label:'今できる案内と地図の再利用を分ける',success:'許可と案内の目的を両方扱えました',run:guideCommunityTrials.expectations.run,draw:drawNoticeLogicTable},
  'sep-guide-community-reuse':{button:'guide-community-notices-trial',label:'もとの合意で許された使い方を確かめる',success:'別の用途について改めて相談する点が分かりました',run:guideCommunityTrials.reuse.run},
+ 'sep-guide-lenses-dilemma':{button:'guide-ethical-lenses-trial',label:'案内と公開の間にある問題を見つける',success:'案内が広がる利点と公開の負担を見つけました',run:guideEthicalLensTrials.dilemma.run},
+ 'sep-guide-lenses-effects':{button:'guide-ethical-lenses-trial',label:'案ごとの合計と含まれない影響を調べる',success:'計算した合計と、これから調べる影響を区別できました',run:guideEthicalLensTrials.effects.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lenses-duties':{button:'guide-ethical-lenses-trial',label:'約束と本人の選択を確かめる',success:'案内を得る手段も残しながら本人の選択を守れました',run:guideEthicalLensTrials.duties.run},
+ 'sep-guide-lenses-fairness':{button:'guide-ethical-lenses-trial',label:'届きにくい地区への届き方を比べる',success:'合計に隠れていた差を見られました',run:guideEthicalLensTrials.fairness.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lenses-otherLenses':{button:'guide-ethical-lenses-trial',label:'三つの見方に沿う取り組みを照合する',success:'同じ案内でも見方によって違う問いを立てられました',run:guideEthicalLensTrials.otherLenses.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lenses-limits':{button:'guide-ethical-lenses-trial',label:'見方ごとに分かることと残る問いを比べる',success:'各観点を使って案内の抜けを見直せました',run:guideEthicalLensTrials.limits.run,draw:drawNoticeLogicTable},
+ 'sep-guide-lenses-justify':{button:'guide-ethical-lenses-trial',label:'案と理由、次の確認を一緒に選ぶ',success:'試行の理由と見直す点を示せました',run:guideEthicalLensTrials.justify.run},
  'sep-guide-community-nextPlan':{button:'guide-community-notices-trial',label:'影響を確かめながら試せる案を選ぶ',success:'どの資料を使うかと、使えるかの確認方法が決まりました',run:guideCommunityTrials.nextPlan.run},
  'sep-guide-arguments-revise':{button:'guide-notice-arguments-trial',label:'根拠を保って提案を組み直す',success:'事実と配慮を使って試行を提案できました',run:guideArgumentTrials.revise.run},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},

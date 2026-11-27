@@ -50,6 +50,7 @@ import {gardenGraphTrials,gardenTreeOrderPrompt} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {guideCommunityTrials} from './guide-community-notices.js';
+import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2778,6 +2779,19 @@ export const newEntrances={
    {...scenario('別の地図は店先で写して配る慣習がありました。描き手は案内板への掲載を許可していません。夜に橋を渡れない旅人を案内するとき、どの対応を取れますか？',guideCommunityTrials.expectations.choices,[guideCommunityTrials.expectations.answer],'許可が必要な地図と、通路の事実だけを知らせる案を分けます。'),operationTrial:'sep-guide-community-expectations'},
    {...scenario('丘で道歌を習う場では、録音してその場で聞き返すことに合意しました。案内所は後日、別の場所で旅人にも聞かせたいと考えています。次に何をしますか？',guideCommunityTrials.reuse.choices,[guideCommunityTrials.reuse.answer],'新しい利用者、用途、見直し方を、資料を預けた人に伝えます。'),operationTrial:'sep-guide-community-reuse'},
    {...scenario('地図や録音の再利用については相談を続けます。旅人に通れる道を今から伝えられます。誰かの地図や録音は使わず、夜にも試して改善できる案を一つ選びましょう。',guideCommunityTrials.nextPlan.choices,[guideCommunityTrials.nextPlan.answer],'今必要な事実を、了承がまだない資料に頼らずに届けます。'),alternateAnswers:guideCommunityTrials.nextPlan.alternateAnswers,operationTrial:'sep-guide-community-nextPlan'},
+  ]},
+ 'guide-ethical-lenses':{region:'guide',title:'雨の知らせを届ける三つの案を比べる',goal:'案が人に与える結果、守る約束、届きにくさを比べて試行を選ぶ',person:'marta',
+  endingAlt:'雨がやんだ川辺で、マルタと運び手が灯りを置き、旅人が絵の案内板と窓口の札を使う',
+  intro:'雨のあと、川辺と町で橋の通れる場所が変わりました。三つの案を小さく試したら、伝わった人数と、困ったことが案ごとに違いました。次の雨に備えて、どの案をどう試し直すか考えましょう。',
+  lesson:'倫理の枠組みは、同じ技術が人に与える影響を違う問いから調べます。結果、義務と権利、公正、ケア、徳、合意を考え、観察したことと守ることを理由にします。複数の案が条件を満たすなら、残る課題と次に確かめることを明示します。',
+  scenarios:[
+   {...scenario('大雨で橋の行き来が止まり、町と川辺に通れる道を知らせます。町は、公開を断った人の記録は外へ出さないと約束しました。一つの画面なら早く届きますが、試作では拒んだ人の記録まで映ります。どんな点を一緒に考えますか？',guideEthicalLensTrials.dilemma.choices,[guideEthicalLensTrials.dilemma.answer],'どの案でも、届く範囲と、知らない人に情報が見える影響を調べます。'),operationTrial:'sep-guide-lenses-dilemma'},
+   {...scenario('道の情報が伝わった人を数えました。町と川辺の順に、一つの画面は 18 人と 6 人、絵と音と個別札は 14 人と 8 人、近所の案内係は 9 人と 8 人です。目先の合計だけを比べると、どうなりますか？',guideEthicalLensTrials.effects.choices,[guideEthicalLensTrials.effects.answer],'地区の人数を案ごとに足してから、そこに含まれない影響を考えます。'),operationTrial:'sep-guide-lenses-effects'},
+   {...scenario('町が守る約束は、本人が断った記録を公開しないことです。一つの画面では拒んだ人の記録も映り、個別札なら希望者だけに渡せます。約束と本人の選択を守るには？',guideEthicalLensTrials.duties.choices,[guideEthicalLensTrials.duties.answer],'約束の内容と、本人が選べるかを分けて確かめます。'),operationTrial:'sep-guide-lenses-duties'},
+   {...scenario('町の参加者は 20 人、川辺は 10 人です。届いた数は一つの画面が 18 人と 6 人、絵と音と個別札が 14 人と 8 人、近所の案内係が 9 人と 8 人です。各案で届いた割合が低い方を取り、その割合が最も高い案はどれですか？',guideEthicalLensTrials.fairness.choices,[guideEthicalLensTrials.fairness.answer],'まず地区ごとの割合を出し、各案で低いほうを比較します。'),operationTrial:'sep-guide-lenses-fairness'},
+   {...sequence('さらに、個々の事情と支え合う関係に注目するケア、行為する人の誠実さに注目する徳、受け入れられる決まりに注目する契約論の順に、問いに沿う取り組みを置きましょう。',guideEthicalLensTrials.otherLenses.choices,guideEthicalLensTrials.otherLenses.answer,'誰の事情を見るか、どんな態度で行動するか、どう決まりを作るかを分けます。'),operationTrial:'sep-guide-lenses-otherLenses'},
+   {...scenario('人数を比較しただけでは、公開による負担や届かない人の事情は分かりません。会議で、結果・権利・公正・ケアの見方をどう使いますか？',guideEthicalLensTrials.limits.choices,[guideEthicalLensTrials.limits.answer],'一つの見方で分かることと、ほかに確かめたいことを考えます。'),operationTrial:'sep-guide-lenses-limits'},
+   {...scenario('今は一つの案を選んで試し、次の雨の前に見直します。拒んだ人の記録を出さず、試行でまだ届かなかった人を確かめる計画と、その理由を選んでください。',guideEthicalLensTrials.justify.choices,[guideEthicalLensTrials.justify.answer],'守る約束を明示し、どの人にどう届け、何を次に調べるかを合わせます。'),alternateAnswers:guideEthicalLensTrials.justify.alternateAnswers,operationTrial:'sep-guide-lenses-justify'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

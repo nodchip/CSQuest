@@ -771,3 +771,8 @@ SEP-Ethical-Analysis:topic:ka-core:8,guide-community-notices,docs/guide-communit
 SEP-Ethical-Analysis:outcome:cs-core:1,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
 SEP-Ethical-Analysis:outcome:cs-core:5,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
 SEP-Ethical-Analysis:outcome:ka-core:7,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:topic:cs-core:2,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
+SEP-Ethical-Analysis:topic:ka-core:9,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:6,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
+SEP-Ethical-Analysis:outcome:ka-core:9,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
+SEP-Ethical-Analysis:outcome:ka-core:10,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md

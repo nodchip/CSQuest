@@ -3320,24 +3320,24 @@ SEP-Economies:学習成果:KA Core:3,SEP,SEP-Economies,学習成果,KA Core,3,�
 SEP-Economies:学習成果:KA Core:4,SEP,SEP-Economies,学習成果,KA Core,4,自動化・AI の社会への影響,未照合,対応例を要照合。,coverage-sep-economies.md,22,原典照合結果は監査記録参照
 SEP-Economies:学習成果:KA Core:5,SEP,SEP-Economies,学習成果,KA Core,5,注意とデータに依存する経済の倫理的影響,未照合,対応例を要照合。,coverage-sep-economies.md,23,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:1,SEP,SEP-Ethical-Analysis,トピック,CS Core,1,議論における誤謬や誤った表現を避ける,検証済み,案内を巡る偽の二分法、早まった一般化、わら人形論法、因果の断定を、記録と発言に戻って見直す。,coverage-sep-ethical-analysis.md,9,原典照合結果は監査記録参照
-SEP-Ethical-Analysis:トピック:CS Core:2,SEP,SEP-Ethical-Analysis,トピック,CS Core,2,倫理理論と意思決定,部分,依頼63で関係者の声、500で限定した結果・同意・配分の物差しを比較。理論の体系的な適用は未対応,coverage-sep-ethical-analysis.md,10,原典照合結果は監査記録参照
+SEP-Ethical-Analysis:トピック:CS Core:2,SEP,SEP-Ethical-Analysis,トピック,CS Core,2,倫理理論と意思決定,検証済み,結果、義務・権利、公正、ケア、徳、合意の問いを使い、案を比べて根拠と再確認を選ぶ。,coverage-sep-ethical-analysis.md,10,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:3,SEP,SEP-Ethical-Analysis,トピック,CS Core,3,文化が技術の理解・設計・利用に果たす役割,検証済み,対面で習う道歌と広場で配る地図について、伝え方、意味、資料の公開や再利用の希望を調べる。,coverage-sep-ethical-analysis.md,11,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:4,SEP,SEP-Ethical-Analysis,トピック,CS Core,4,コンピューティング倫理と法・社会規範の関係,検証済み,掲示の許可、店での慣習、公開で影響を受ける人への配慮を区別して案を選ぶ。,coverage-sep-ethical-analysis.md,12,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:KA Core:5,SEP,SEP-Ethical-Analysis,トピック,KA Core,5,専門的なチェックリスト,未照合,対応例を要照合。,coverage-sep-ethical-analysis.md,13,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:KA Core:6,SEP,SEP-Ethical-Analysis,トピック,KA Core,6,評価ルーブリック,未照合,対応例を要照合。,coverage-sep-ethical-analysis.md,14,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:KA Core:7,SEP,SEP-Ethical-Analysis,トピック,KA Core,7,関係者の分析,検証済み,地区の資料を作る人、内容を使う人、表示を直す人、会におらず影響を受ける人を分ける。,coverage-sep-ethical-analysis.md,15,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:KA Core:8,SEP,SEP-Ethical-Analysis,トピック,KA Core,8,立場性の理論,検証済み,窓口中心の集計から抜けた人と現地を見て、作る側の前提と案内が届いたかの判断を見直す。,coverage-sep-ethical-analysis.md,16,原典照合結果は監査記録参照
-SEP-Ethical-Analysis:トピック:KA Core:9,SEP,SEP-Ethical-Analysis,トピック,KA Core,9,結果、義務、権利、公正、ケアなど複数の倫理枠組み,部分,依頼500で支援人数、同意の条件、少ない方への配分を限定的に比較。各理論全体やケアの分析は未対応,coverage-sep-ethical-analysis.md,17,原典照合結果は監査記録参照
+SEP-Ethical-Analysis:トピック:KA Core:9,SEP,SEP-Ethical-Analysis,トピック,KA Core,9,結果、義務、権利、公正、ケアなど複数の倫理枠組み,検証済み,功利主義、義務・権利、公正、ケア、徳、契約論を、雨の知らせの届き方と公開のジレンマに使う。,coverage-sep-ethical-analysis.md,17,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:CS Core:1,SEP,SEP-Ethical-Analysis,学習成果,CS Core,1,文化的背景が意思決定に与える影響を説明,ゲーム内の代替評価を検証済み,対面で教える道歌と広場で配る地図の慣習を読み、受け取り方や公開の相談をどう変えるか選ぶ。,coverage-sep-ethical-analysis.md,23,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:CS Core:2,SEP,SEP-Ethical-Analysis,学習成果,CS Core,2,倫理的議論における例と類推の利用を表現,ゲーム内の代替評価を検証済み,行動を推測できる二つの記録について、関連する共通点と公開範囲・期間の違いを根拠として選ぶ。,coverage-sep-ethical-analysis.md,24,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:CS Core:3,SEP,SEP-Ethical-Analysis,学習成果,CS Core,3,議論の基本的な誤謬を分析・回避,ゲーム内の代替評価を検証済み,限られた選択肢や記録の解釈、取り違えた発言、観察された因果の主張を修正する。,coverage-sep-ethical-analysis.md,25,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:CS Core:4,SEP,SEP-Ethical-Analysis,学習成果,CS Core,4,議論の前提と結論を特定,ゲーム内の代替評価を検証済み,案内の提案から観察されたことと価値判断を分け、何を結論としたかを札で組み立てる。,coverage-sep-ethical-analysis.md,26,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:CS Core:5,SEP,SEP-Ethical-Analysis,学習成果,CS Core,5,倫理と文化・価値・法の関係を評価,ゲーム内の代替評価を検証済み,条例を満たす版の影響を再評価し、慣習だけで許可を置き換えず、通行の情報を別に届ける案を選ぶ。,coverage-sep-ethical-analysis.md,27,原典照合結果は監査記録参照
-SEP-Ethical-Analysis:学習成果:CS Core:6,SEP,SEP-Ethical-Analysis,学習成果,CS Core,6,倫理的根拠に基づく決定を正当化,部分,依頼63は固定の選択肢の影響を比較するのみ。自由な根拠の提示は未対応,coverage-sep-ethical-analysis.md,28,原典照合結果は監査記録参照
+SEP-Ethical-Analysis:学習成果:CS Core:6,SEP,SEP-Ethical-Analysis,学習成果,CS Core,6,倫理的根拠に基づく決定を正当化,ゲーム内の代替評価を検証済み,断った情報を守る共通の約束、届き方、残る負担から、二つの理由の揃った試行の一つを選ぶ。,coverage-sep-ethical-analysis.md,28,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:KA Core:7,SEP,SEP-Ethical-Analysis,学習成果,KA Core,7,関係者の立場を文化的背景とともに区別,ゲーム内の代替評価を検証済み,対面で教える人、店で配る人、夜に着く人、訂正を受ける人の経験と関心を対応づける。,coverage-sep-ethical-analysis.md,29,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:KA Core:8,SEP,SEP-Ethical-Analysis,学習成果,KA Core,8,技術的決定における倫理的課題の先送りを分析,未照合,対応例を要照合。,coverage-sep-ethical-analysis.md,30,原典照合結果は監査記録参照
-SEP-Ethical-Analysis:学習成果:KA Core:9,SEP,SEP-Ethical-Analysis,学習成果,KA Core,9,倫理枠組みの長所と短所を議論,部分,依頼500で各物差しが何を含み省くかを示す。実際の自由な議論は未対応,coverage-sep-ethical-analysis.md,31,原典照合結果は監査記録参照
-SEP-Ethical-Analysis:学習成果:KA Core:10,SEP,SEP-Ethical-Analysis,学習成果,KA Core,10,複数の倫理的枠組みでジレンマを分析,部分,依頼500で架空の２案を３つの限定した物差しで比較。理論全体や実際のジレンマの分析は未対応,coverage-sep-ethical-analysis.md,32,原典照合結果は監査記録参照
+SEP-Ethical-Analysis:学習成果:KA Core:9,SEP,SEP-Ethical-Analysis,学習成果,KA Core,9,倫理枠組みの長所と短所を議論,ゲーム内の代替評価を検証済み,合計で見える結果と未知の影響、義務や権利の衝突、公正の尺度、ケアで届く範囲を比較。,coverage-sep-ethical-analysis.md,31,原典照合結果は監査記録参照
+SEP-Ethical-Analysis:学習成果:KA Core:10,SEP,SEP-Ethical-Analysis,学習成果,KA Core,10,複数の倫理的枠組みでジレンマを分析,ゲーム内の代替評価を検証済み,三案について結果と地区別割合を計算し、約束、本人の選択、関係や合意の条件からも評価する。,coverage-sep-ethical-analysis.md,32,原典照合結果は監査記録参照
 SEP-History:トピック:CS Core:1,SEP,SEP-History,トピック,CS Core,1,ハードウェア・ソフトウェア・人や組織の歴史,部分,依頼363で解析機関の注記、ENIAC を準備した女性たち、CERN での Web 提案を時系列で扱う。歴史全体は未対応,coverage-sep-history.md,9,原典照合結果は監査記録参照
 SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在・異なる社会的文脈・将来における歴史の役割,部分,依頼363で人々の仕事と組織の目的に触れる。複数の社会的文脈と現在・将来への影響の比較は未対応,coverage-sep-history.md,10,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,部分,依頼363で1843年の解析機関の注記を紹介。他の古代・機械式・理論史は未対応,coverage-sep-history.md,11,原典照合結果は監査記録参照

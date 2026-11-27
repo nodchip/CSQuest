@@ -75,6 +75,7 @@ const prerequisites={
  'observatory-sample-plans':['observatory-pattern-summary'],
  'guide-study-findings':['guide-sign-study'],
  'guide-notice-arguments':['guide-study-plan'],
+ 'guide-ethical-lenses':['guide-community-notices'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],
  'garden-spanjourney-outside':['garden-spanjourney-basis','garden-spanjourney-repeat'],
