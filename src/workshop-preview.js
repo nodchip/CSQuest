@@ -76,6 +76,7 @@ import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
+import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5133,6 +5134,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-confirmed-parcels-actor':{button:'workshop-confirmed-parcels-trial',label:'アクターの受信箱と状態を分ける',success:'受付が一通ずつ読み、自分の在庫を管理できました。',run:workshopConfirmedParcelsTrials.actor.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-confirmed-parcels-channel':{button:'workshop-confirmed-parcels-trial',label:'容量1のチャネルで待つ条件を確かめる',success:'一通受け取った後で、次の送信が進みました。',run:workshopConfirmedParcelsTrials.channel.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-confirmed-parcels-retry':{button:'workshop-confirmed-parcels-trial',label:'返信を失った依頼の再送を調べる',success:'同じ番号で在庫を減らさずに、返信を受け取れました。',run:workshopConfirmedParcelsTrials.retry.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-confirmed-parcels-correlation':{button:'workshop-confirmed-parcels-trial',label:'返信の番号と元の依頼を合わせる',success:'確認した依頼を番号から見つけられました。',run:workshopConfirmedParcelsTrials.correlation.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-waiting-results-timing':{button:'workshop-waiting-results-trial',label:'結果を待つ仕事と先にできる仕事を選ぶ',success:'同期の呼出しと、後から結果を受け取る処理を分けられました。',run:workshopWaitingResultsTrials.timing.run,draw:drawNoticeLogicTable},
  'fpl-workshop-waiting-results-await':{button:'workshop-waiting-results-trial',label:'await で止まる部分と再開をたどる',success:'呼んだ側が続き、await の後は値3で再開しました。',run:workshopWaitingResultsTrials.await.run,draw:drawNoticeLogicTable},
  'fpl-workshop-waiting-results-states':{button:'workshop-waiting-results-trial',label:'Promise の三つの状態を調べる',success:'待つ、値で続ける、例外を受け取る場合を分けられました。',run:workshopWaitingResultsTrials.states.run,draw:drawNoticeLogicTable},

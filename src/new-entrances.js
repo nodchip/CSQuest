@@ -76,6 +76,7 @@ import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
+import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4843,6 +4844,16 @@ export const newEntrances={
    {...scenario('JavaScript で await に到着し、別の仕事のあとで resolve(3) を呼びます。どこで続きが実行されますか？',workshopWaitingResultsTrials.await.choices,[workshopWaitingResultsTrials.await.answer],'resolve を呼ぶ処理と、再開する処理の順番を追います。'),operationTrial:'fpl-workshop-waiting-results-await'},
    {...scenario('まだ何も決まっていない場合、3が届いた場合、エラーが届いた場合は、待っている処理に何が伝わりますか？',workshopWaitingResultsTrials.states.choices,[workshopWaitingResultsTrials.states.answer],'結果の値、理由、未確定を区別します。'),operationTrial:'fpl-workshop-waiting-results-states'},
    {...scenario('Python で別のスレッドに仕事を頼み、Future の result() を使います。仕事が終わる前と後の動作を比べます。',workshopWaitingResultsTrials.futures.choices,[workshopWaitingResultsTrials.futures.answer],'結果を求める関数が、呼んだ側のスレッドを待たせるかに注意します。'),operationTrial:'fpl-workshop-waiting-results-futures'},
+  ]},
+ 'workshop-confirmed-parcels':{region:'workshop',title:'返信が届かなくても荷物は一度だけ予約する',goal:'受信箱で伝言を受け、同じ依頼には同じ返信を返そう。',person:'lira',
+  endingAlt:'橋の受付で旅人とリラが同じ封印の二通を照合し、一つの荷物だけ取り置く。',
+  intro:'受付に荷物の予約が届きます。返事だけが失われることがあるので、同じ仕事を二度申し込んだように見えることがあります。番号で照合し、次の知らせを受信箱に入れる場所も確かめてください。',
+  lesson:'アクターは自分の状態を持ち、受信箱のメッセージを順に扱います。容量の限られたチャネルでは、空きができるまで送り手が待つ方式を選べます。返信に依頼番号を入れると元の依頼と照合できます。同じ番号の再送には前の返信を使い、予約を重複して実行しません。',
+  scenarios:[
+   {...scenario('在庫を持つ受付を一つ置きます。外から予約を頼む係と、在庫を変更する係の仕事をどう分けますか？',workshopConfirmedParcelsTrials.actor.choices,[workshopConfirmedParcelsTrials.actor.answer],'送り手は番号と個数を伝えます。受信側は自分の記録を変更します。'),operationTrial:'fpl-workshop-confirmed-parcels-actor'},
+   {...scenario('チャネルには一通だけ入ります。番号41をまだ取り出していないとき、次の送信はどうなりますか？',workshopConfirmedParcelsTrials.channel.choices,[workshopConfirmedParcelsTrials.channel.answer],'新しい知らせを入れる場所が空く時点を考えます。'),operationTrial:'fpl-workshop-confirmed-parcels-channel'},
+   {...scenario('在庫は2です。番号41で1個を予約し、返事だけが失われました。同じ41と新しい42が順に届きます。在庫と返信をどう扱いますか？',workshopConfirmedParcelsTrials.retry.choices,[workshopConfirmedParcelsTrials.retry.answer],'依頼の番号が同じなら実行の記録を使い、別の仕事なら新しく更新します。'),operationTrial:'fpl-workshop-confirmed-parcels-retry'},
+   {...scenario('41の返信はまだ来ず、42の返信だけ届きました。どの依頼を確認できたと扱いますか？',workshopConfirmedParcelsTrials.correlation.choices,[workshopConfirmedParcelsTrials.correlation.answer],'行われたかどうか分からない話と、返信で確認した話を分けます。'),operationTrial:'fpl-workshop-confirmed-parcels-correlation'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

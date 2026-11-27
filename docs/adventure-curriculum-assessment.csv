@@ -1858,3 +1858,7 @@ FPL-Parallel:トピック:CS Core・例:2c,workshop-waiting-results,検証済み
 FPL-Parallel:トピック:CS Core:4a,workshop-waiting-results,検証済み,await の段階で非同期関数の続きが止まり、現在の処理後に再開する順を実行して確かめる。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:4b,workshop-waiting-results,検証済み,JavaScript の未確定・成功・失敗と、値・例外を扱う再開を区別する。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
 FPL-Parallel:トピック:KA Core:6,workshop-waiting-results,検証済み,Python の Future の実行中、result() の待ち、正常値または例外の取得を比べる。,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core・例:2a,workshop-confirmed-parcels,検証済み,受信箱を持つ受付が一件ずつメッセージを処理し、在庫と返信の記録を所有する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5b,workshop-confirmed-parcels,検証済み,依頼番号、個数、同じ番号の返信を使用し、観察できた返事で依頼を確認する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5f,workshop-confirmed-parcels,検証済み,容量1の送受信で、満杯で送信を止めて後から再開する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
+FPL-Parallel:学習成果:CS Core:3,workshop-confirmed-parcels,検証済み,返信の損失から同じ番号による再送と一度だけの状態更新を追い、新しい番号の依頼と区別する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合

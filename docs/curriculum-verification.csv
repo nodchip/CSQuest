@@ -1284,3 +1284,7 @@ FPL-Parallel:topic:cs-core:2.c,workshop-waiting-results,docs/workshop-waiting-re
 FPL-Parallel:topic:cs-core:4.a,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
 FPL-Parallel:topic:cs-core:4.b,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
 FPL-Parallel:topic:ka-core:6,workshop-waiting-results,docs/workshop-waiting-results-audit.md,tests/workshop-waiting-results.test.js,docs/workshop-waiting-results-audit.md
+FPL-Parallel:topic:cs-core:2.a,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
+FPL-Parallel:topic:cs-core:5.b,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
+FPL-Parallel:topic:cs-core:5.f,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
+FPL-Parallel:outcome:cs-core:3,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
