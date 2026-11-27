@@ -1896,3 +1896,6 @@ FPL-Systems:トピック:CS Core:1,workshop-travelling-code,検証済み,バイ�
 FPL-Systems:トピック:CS Core:4,workshop-machine-trays,検証済み,固定命令の列を選んで実行し、命令ごとに呼出しの枠、大域の参照、ヒープの値を追う。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:6b,workshop-machine-trays,検証済み,復帰するごとに局所データを持つ枠を外し、別に確保したヒープの領域の寿命と区別する。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
 FPL-Systems:学習成果:CS Core:2,workshop-machine-trays,検証済み,四つの領域を選び、三つの再帰枠を戻し、大域の参照から同じヒープを扱う場面を代替評価する。,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:5a,workshop-branching-machine,検証済み,ループの条件、偶奇の枝、合流、戻る矢印を同じ手順に対応させる。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:5b,workshop-branching-machine,検証済み,条件付き分岐と無条件のジャンプを対象の番地に結び、五入力で解釈して結果を比べる。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合
+FPL-Systems:学習成果:CS Core:1,workshop-branching-machine,検証済み,条件の読取り、二通りの合計更新、反復の n の書換えを命令から追う。,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,実装時の教材照合

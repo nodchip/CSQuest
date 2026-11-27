@@ -90,6 +90,7 @@ import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
+import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5147,6 +5148,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-branching-machine-graph':{button:'workshop-branching-machine-trial',label:'選択と反復の矢印をつなぐ',success:'二つの道が合流してから、次の条件へ戻れました。',run:workshopBranchingMachineTrials.graph.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-branching-machine-lower':{button:'workshop-branching-machine-trial',label:'低水準の分岐を番地で指定する',success:'図の矢印に、条件と飛び先の番号を割り当てられました。',run:workshopBranchingMachineTrials.lower.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-branching-machine-trace':{button:'workshop-branching-machine-trial',label:'分岐を一つずつ実行して値を追う',success:'命令の順と、現在の n・合計の変化を追えました。',run:workshopBranchingMachineTrials.trace.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-branching-machine-outputs':{button:'workshop-branching-machine-trial',label:'異なる入力を同じ命令列で検査する',success:'反復しない例から複数回までの結果を確認できました。',run:workshopBranchingMachineTrials.outputs.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-machine-trays-areas':{button:'workshop-machine-trays-trial',label:'コード・大域・スタック・ヒープに置き分ける',success:'四つの領域を使う理由を確かめられました。',run:workshopMachineTraysTrials.areas.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-trays-call':{button:'workshop-machine-trays-trial',label:'再帰の枠と復帰の順をたどる',success:'内側から一つずつ枠を戻せました。',run:workshopMachineTraysTrials.call.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-trays-execution':{button:'workshop-machine-trays-trial',label:'成功した命令と四つの領域の変化を追う',success:'増加命令を二回行い、値を2にできました。',run:workshopMachineTraysTrials.execution.run,draw:drawNoticeLogicTable},

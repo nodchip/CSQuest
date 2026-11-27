@@ -1322,3 +1322,6 @@ FPL-Systems:topic:cs-core:1,workshop-travelling-code,docs/workshop-travelling-co
 FPL-Systems:topic:cs-core:4,workshop-machine-trays,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,docs/workshop-machine-trays-audit.md
 FPL-Systems:topic:cs-core:6.b,workshop-machine-trays,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,docs/workshop-machine-trays-audit.md
 FPL-Systems:outcome:cs-core:2,workshop-machine-trays,docs/workshop-machine-trays-audit.md,tests/workshop-machine-trays.test.js,docs/workshop-machine-trays-audit.md
+FPL-Systems:topic:cs-core:5.a,workshop-branching-machine,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,docs/workshop-branching-machine-audit.md
+FPL-Systems:topic:cs-core:5.b,workshop-branching-machine,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,docs/workshop-branching-machine-audit.md
+FPL-Systems:outcome:cs-core:1,workshop-branching-machine,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,docs/workshop-branching-machine-audit.md

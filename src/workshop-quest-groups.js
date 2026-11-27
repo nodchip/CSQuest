@@ -31,9 +31,10 @@ const groups=[
  {id:'event-signals',title:'知らせが来たときに動く',quests:['workshop-brief-signals','workshop-two-news-sources','workshop-cistern-views','workshop-signal-subscriptions']},
  {id:'parallel-work',title:'複数の作業を同時に進める',quests:['workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-confirmed-parcels','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places','workshop-reservation-models']},
  {id:'aspect-tools',title:'共通の処理を一か所で扱う',quests:['workshop-advice-paths','workshop-woven-records','workshop-marked-tools']},
- {id:'low-level-craft',title:'道具の中の置き場所をたどる',quests:['workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays']},
+ {id:'low-level-craft',title:'道具の中の置き場所をたどる',quests:['workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays','workshop-branching-machine']},
 ];
 const prerequisites={
+ 'workshop-branching-machine':['workshop-machine-trays'],
  'workshop-machine-trays':['workshop-travelling-code'],
  'workshop-travelling-code':['workshop-tile-addresses'],
  'workshop-tile-addresses':['workshop-exchanged-tiles','workshop-machine-shelves'],

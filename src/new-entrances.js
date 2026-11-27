@@ -90,6 +90,7 @@ import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
 import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
+import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4996,6 +4997,16 @@ export const newEntrances={
    {...scenario('引数2の仕事が1を呼び、1の仕事が0を呼びます。枠が積まれる順と外れる順はどうなりますか？',workshopMachineTraysTrials.call.choices,[workshopMachineTraysTrials.call.answer],'後から呼ばれた仕事を先に終えます。'),operationTrial:'fpl-workshop-machine-trays-call'},
    {...scenario('0の仕事はすぐ帰ります。0以外は、同じヒープの値を一ずつ増やしてから呼出します。命令と箱の中はどう変わりますか？',workshopMachineTraysTrials.execution.choices,[workshopMachineTraysTrials.execution.answer],'増やすたびに別の箱を作るか、同じ箱を使うかを考えます。'),operationTrial:'fpl-workshop-machine-trays-execution'},
    {...scenario('最後の仕事から戻りました。呼出しの枠、ヒープの箱、大域の参照をどの順に片付け、どこが残りますか？',workshopMachineTraysTrials.lifetime.choices,[workshopMachineTraysTrials.lifetime.answer],'呼出しを終えることと、ヒープの確保を終えることを分けます。'),operationTrial:'fpl-workshop-machine-trays-lifetime'},
+  ]},
+ 'workshop-branching-machine':{region:'workshop',title:'道の分かれ目を道具の命令にする',goal:'繰り返す条件と、飛び先の番号を正しくつなごう。',person:'lira',
+  endingAlt:'旅人が水路の入口と分かれ道を通り、リラが後ろから次の通路を確かめる。',
+  intro:'残りの数を一つずつ減らします。偶数なら2、奇数なら1を合計へ足し、0以下なら終わりです。どこへ進むかを矢印にし、道具の命令を置く番号へ結びつけてください。',
+  lesson:'制御フローでは条件から進む道、合流、反復の戻りを矢印で表します。低水準のコードへ変えると、条件付きの分岐や、決まった番地へのジャンプになります。実行するときは現在の n を読んで分かれ、合計や n を書き換え、次の条件に進みます。',
+  scenarios:[
+   {...scenario('n が正なら、偶数と奇数のうち一方の数を足します。n を減らしてから、どこへ戻りますか？',workshopBranchingMachineTrials.graph.choices,[workshopBranchingMachineTrials.graph.answer],'二つの枝をつないで、次の反復でも n の条件を見ます。'),operationTrial:'fpl-workshop-branching-machine-graph'},
+   {...scenario('0は反復の条件、1は偶奇の条件です。3で n を減らし、6で返します。条件とジャンプをどの番号に結びますか？',workshopBranchingMachineTrials.lower.choices,[workshopBranchingMachineTrials.lower.answer],'どちらへも行ける条件と、常に決まった先がある命令を分けます。'),operationTrial:'fpl-workshop-branching-machine-lower'},
+   {...scenario('入力3のとき、n はどの順で変わり、どの値を合計へ足して返しますか？',workshopBranchingMachineTrials.trace.choices,[workshopBranchingMachineTrials.trace.answer],'一周ごとに変わった n から、改めて偶奇を調べます。'),operationTrial:'fpl-workshop-branching-machine-trace'},
+   {...scenario('入力が−1、0、1、3、4のとき、反復の回数と合計はどうなりますか？',workshopBranchingMachineTrials.outputs.choices,[workshopBranchingMachineTrials.outputs.answer],'条件を最初に調べるため、反復を始めない場合もあります。'),operationTrial:'fpl-workshop-branching-machine-outputs'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
