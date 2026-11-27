@@ -36,6 +36,7 @@ import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
+import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4412,6 +4413,16 @@ export const newEntrances={
    {...scenario('根から届くのはAとBだけです。元の場所で回収する方法と、届く箱を別の領域に写す方法では何が違いますか？',workshopMemoryRoomsTrials.copying.choices,[workshopMemoryRoomsTrials.copying.answer],'残った箱の位置と、間にあった空きがどうなるかを比べます。'),operationTrial:'fpl-workshop-memory-rooms-copying'},
    {...scenario('AはBの古い位置5を覚えていました。Bを新しい位置2へ移したあと、参照はどう変えればよいですか？',workshopMemoryRoomsTrials.forwarding.choices,[workshopMemoryRoomsTrials.forwarding.answer],'根からの参照と、箱が持っていた参照の両方を確認します。'),operationTrial:'fpl-workshop-memory-rooms-forwarding'},
    {...scenario('今日の作業だけ使う箱は一緒に返せます。次の日も使う箱や、互いに参照する輪がある場合はどうしますか？',workshopMemoryRoomsTrials.areas.choices,[workshopMemoryRoomsTrials.areas.answer],'まとめて返す条件と、参照を数えて返す条件を分けます。'),operationTrial:'fpl-workshop-memory-rooms-areas'},
+  ]},
+ 'workshop-call-frames':{region:'workshop',title:'呼んだ仕事の続きに戻る目印を追う',goal:'引数、戻る位置、名前を探す範囲を分け、戻ったあとも必要な情報を残そう。',person:'lira',
+  endingAlt:'旅人とリラが、積んだ作業皿を一枚ずつ外しながら、ひもが元の皿と別の小箱につながる様子を追う。',
+  intro:'工房の指示には、調べる仕事の途中で別の仕事を呼ぶものがあります。戻ったら次の作業を続け、外側の部屋にある数は決めた範囲から読んでください。どの記録が必要で、どの箱を片付けられるかを選びましょう。',
+  lesson:'呼び出しの枠は、引数や途中の値、戻る位置を扱うための記録です。スタックに枠を積むと、最後に呼んだ側から戻せます。名前を解決する静的リンクは、呼び出した相手とは違う範囲を指すことがあります。関数を返したあとも使う環境は、元の呼び出しの枠とは別に残せます。',
+  scenarios:[
+   {...scenario('main が outer(3) を呼び、outer は inner(3) を呼びます。inner が1足して返すと、どの枠へ戻って何をしますか？',workshopCallFramesTrials.stack.choices,[workshopCallFramesTrials.stack.answer],'枠の一番上から外し、呼び出しの次の指示へ戻ります。'),operationTrial:'fpl-workshop-call-frames-stack'},
+   {...scenario('Windows x86-64向けに翻訳した命令で、rbp、引数のレジスタ、call、ret を使います。どれが戻る場所や枠を扱いますか？',workshopCallFramesTrials.native.choices,[workshopCallFramesTrials.native.answer],'計算する数と、実行する命令の位置は別の情報です。'),operationTrial:'fpl-workshop-call-frames-native'},
+   {...scenario('outer の中で定義した read を helper が呼びました。read はどこから oil を読み、終わったらどこへ戻りますか？',workshopCallFramesTrials.chains.choices,[workshopCallFramesTrials.chains.answer],'定義を囲む範囲と、いま呼び出した相手を分けます。'),operationTrial:'fpl-workshop-call-frames-chains'},
+   {...scenario('outer から返った read が、次の仕事でも油の数を読みます。outer が戻った直後に、何を片付け、何を残しますか？',workshopCallFramesTrials.lifetime.choices,[workshopCallFramesTrials.lifetime.answer],'手順の途中だけ必要な値と、返された関数が使い続ける環境を分けます。'),operationTrial:'fpl-workshop-call-frames-lifetime'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1173,3 +1173,6 @@ FPL-Translation:topic:ka-core:10,workshop-compiler-checks,docs/workshop-compiler
 FPL-Translation:outcome:ka-core:7,workshop-collection-tradeoffs,docs/workshop-collection-tradeoffs-audit.md,tests/workshop-collection-tradeoffs.test.js,docs/workshop-collection-tradeoffs-audit.md
 FPL-Run-Time:outcome:non-core:1,workshop-collection-tradeoffs,docs/workshop-collection-tradeoffs-audit.md,tests/workshop-collection-tradeoffs.test.js,docs/workshop-collection-tradeoffs-audit.md
 FPL-Run-Time:topic:non-core:8,workshop-memory-rooms,docs/workshop-memory-rooms-audit.md,tests/workshop-memory-rooms.test.js,docs/workshop-memory-rooms-audit.md
+FPL-Run-Time:topic:non-core:1,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md
+FPL-Run-Time:topic:non-core:7,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md
+FPL-Run-Time:outcome:non-core:4,workshop-call-frames,docs/workshop-call-frames-audit.md,tests/workshop-call-frames.test.js,docs/workshop-call-frames-audit.md

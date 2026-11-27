@@ -36,6 +36,7 @@ import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
+import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5093,6 +5094,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-call-frames-stack':{button:'workshop-call-frames-trial',label:'呼び出しと復帰の順を追う',success:'呼んだ順に枠を積み、戻る順に値を受け取れました。',run:workshopCallFramesTrials.stack.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-native':{button:'workshop-call-frames-trial',label:'機械の枠と戻り先を確認する',success:'引数の場所、枠の基準、呼んだあとに戻る位置を見分けました。',run:workshopCallFramesTrials.native.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-chains':{button:'workshop-call-frames-trial',label:'静的リンクと呼び出し元を比べる',success:'値を探す範囲と、制御が戻る相手の違いを追えました。',run:workshopCallFramesTrials.chains.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-call-frames-lifetime':{button:'workshop-call-frames-trial',label:'関数を返したあとも使う情報を残す',success:'呼び出しの枠を返しても、後で使う環境を保てました。',run:workshopCallFramesTrials.lifetime.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-memory-rooms-manual':{button:'workshop-memory-rooms-trial',label:'連続した空きと手動で返す条件を調べる',success:'合計と連続する空きを区別し、返せる条件を確かめられました。',run:workshopMemoryRoomsTrials.manual.run,draw:drawNoticeLogicTable},
  'fpl-workshop-memory-rooms-copying':{button:'workshop-memory-rooms-trial',label:'印を付ける回収とコピーする回収を比べる',success:'届かない箱を置かず、残る箱を詰める方法を選べました。',run:workshopMemoryRoomsTrials.copying.run,draw:drawNoticeLogicTable},
  'fpl-workshop-memory-rooms-forwarding':{button:'workshop-memory-rooms-trial',label:'動かした箱への参照を直す',success:'箱の新しい位置へ参照がつながるようにできました。',run:workshopMemoryRoomsTrials.forwarding.run,draw:drawNoticeLogicTable},
