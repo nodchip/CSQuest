@@ -149,6 +149,7 @@ import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
+import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5034,6 +5035,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-analysis-pilot-order':{button:'valley-analysis-pilot-trial',label:'分析の順番を組み立てて確かめる',success:'目的から現場までの仕事をつなげられました。',run:valleyAnalysisPilotTrials.order.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-pilot-coverage':{button:'valley-analysis-pilot-trial',label:'二つの場所で記録が届いた割合を比べる',success:'収集しづらさと、知らないままになりやすい条件を見つけました。',run:valleyAnalysisPilotTrials.coverage.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-pilot-evaluate':{button:'valley-analysis-pilot-trial',label:'全体と二つの場所の結果を比べる',success:'割合の差と、それぞれの件数を確認できました。',run:valleyAnalysisPilotTrials.evaluate.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-pilot-acceptance':{button:'valley-analysis-pilot-trial',label:'試行を始めて見直す条件を選ぶ',success:'利用する人の確認と、直す条件を決められました。',run:valleyAnalysisPilotTrials.acceptance.run,draw:drawNoticeLogicTable},
+
  'dm-valley-data-acquisition-limits':{button:'valley-data-acquisition-trial',label:'三種類の資料を受け取る条件を比べる',success:'資料の使い方、管理の担当、確認する期限を整理できました。',run:valleyDataAcquisitionTrials.limits.run,draw:drawNoticeLogicTable},
  'dm-valley-data-acquisition-privacy':{button:'valley-data-acquisition-trial',label:'照合に使う情報と見る人を選ぶ',success:'必要な情報を使い、別の対応表や閲覧の範囲も守れました。',run:valleyDataAcquisitionTrials.privacy.run,draw:drawNoticeLogicTable},
  'dm-valley-data-acquisition-matches':{button:'valley-data-acquisition-trial',label:'四組の照合結果を確認する',success:'確認済みの組と、根拠を集める組を分けられました。',run:valleyDataAcquisitionTrials.matches.run,draw:drawNoticeLogicTable},

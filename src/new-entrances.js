@@ -149,6 +149,7 @@ import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
+import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3753,6 +3754,16 @@ export const newEntrances={
    {...scenario('二つの窓口の札を照らし合わせる人に、どこまで情報を見せますか？',valleyDataAcquisitionTrials.privacy.choices,[valleyDataAcquisitionTrials.privacy.answer],'使う項目、誰に見せるか、照合する番号を守る方法を考えます。'),operationTrial:'dm-valley-data-acquisition-privacy'},
    {...scenario('四組の札があります。同じ人か別の人かを決められる組と、保留する組を見分けてください。',valleyDataAcquisitionTrials.matches.choices,[valleyDataAcquisitionTrials.matches.answer],'同じ名前と同じ番号だけで判断せず、その番号が確認済みかを調べます。'),operationTrial:'dm-valley-data-acquisition-matches'},
    {...scenario('記録の誤りを直して今後の分析で使いたいとき、何を残し、何を試しますか？',valleyDataAcquisitionTrials.changes.choices,[valleyDataAcquisitionTrials.changes.answer],'誤って二人をまとめた場合と、一人を二人にしてしまった場合を考えます。'),operationTrial:'dm-valley-data-acquisition-changes'},
+  ]},
+ 'valley-analysis-pilot':{region:'valley',title:'不足の予測を小さく試し、村の声を聞く',goal:'記録が集まりやすい場所だけで決めず、使う人と予測を試そう。',person:'yuno',
+  endingAlt:'谷の奥の小さな集落でユノと旅人が荷を届け、使い方について村人の話を聞いている。',
+  intro:'薬草が足りなくなる日を知らせたいそうです。谷の奥からは記録が集まりにくく、使い始める前に、どこで役立つかを試すことになりました。',
+  lesson:'データ分析では、目的、データの理解と準備、模型づくり、評価、導入と使う人の確認をつなげます。記録が集まりやすい場所と、予測を使ったときの差を別々に比べ、割合と件数を伝えます。試行で問題が見つかれば、収集や目的に戻って見直します。',
+  scenarios:[
+   {...sequence('この試行を、目的を決めてから現場で役に立つか調べるところまで並べてください。',valleyAnalysisPilotTrials.order.choices,valleyAnalysisPilotTrials.order.answer,'この例では、目的、集めた記録の確認、準備、試す方法づくり、評価、現場の順に進めます。必要なら途中の準備に戻ります。'),operationTrial:'dm-valley-analysis-pilot-order'},
+   {...scenario('大きな市と離れた村に記録を求めました。どこが集まりにくく、何を見直しますか？',valleyAnalysisPilotTrials.coverage.choices,[valleyAnalysisPilotTrials.coverage.answer],'届いた数を、もともと頼んだ数と比べます。'),operationTrial:'dm-valley-analysis-pilot-coverage'},
+   {...scenario('学習に使わなかった資料で、不足を見つけられた割合を調べます。何を伝えますか？',valleyAnalysisPilotTrials.evaluate.choices,[valleyAnalysisPilotTrials.evaluate.answer],'場所ごとに実際に不足した件数と、当てられた件数を分けて比べます。'),operationTrial:'dm-valley-analysis-pilot-evaluate'},
+   {...scenario('この結果で、すぐ谷全体に予測を使ってもらいますか？',valleyAnalysisPilotTrials.acceptance.choices,[valleyAnalysisPilotTrials.acceptance.answer],'実際に受取をする人、別の方法で困りごとを伝えること、見直す担当を考えます。'),operationTrial:'dm-valley-analysis-pilot-acceptance'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

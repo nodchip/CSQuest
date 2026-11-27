@@ -23,8 +23,10 @@ const groups=[
  {id:'record-responsibility',title:'村の記録を預かる約束を決める',quests:['valley-custody-agreement','valley-collection-effects']},
  {id:'harvest-reports',title:'何から作った報告かを残す',quests:['valley-harvest-reports','valley-harvest-exploration']},
  {id:'analysis-methods',title:'分析の方法と確かめ方を選ぶ',quests:['valley-analysis-methods','valley-data-acquisition']},
+ {id:'analysis-pilot',title:'予測を現場で試して見直す',quests:['valley-analysis-pilot']},
 ];
 const prerequisites={
+ 'valley-analysis-pilot':['valley-data-acquisition'],
  'valley-data-acquisition':['valley-analysis-methods'],
  'valley-analysis-methods':['valley-harvest-exploration'],
  'valley-harvest-exploration':['valley-harvest-reports'],

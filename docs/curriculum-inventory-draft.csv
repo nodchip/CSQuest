@@ -944,11 +944,11 @@ AR-SEP:トピック:Non-core:1c,AR,AR-SEP,トピック,Non-core,1c,データセ�
 AR-SEP:トピック:Non-core:1d,AR,AR-SEP,トピック,Non-core,1d,持続可能な設計基準,部分,858で ENERGY STAR の待機時間の一部を参考に設定と架空の電力量を比較。製品認証や基準全体は未評価。,coverage-ar-sep.md,13,原典照合結果は監査記録参照
 AR-SEP:学習成果:Non-core:1,AR,AR-SEP,学習成果,Non-core,1,プロジェクト配備の環境影響を評価,部分,91で製造と使用、844で仮想化と稼働台数・設備を含む電力量の架空比較。CPU・GPU、電子廃棄物や実環境の影響評価は未対応。,coverage-ar-sep.md,19,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:1,DM,DM-Analytics,トピック,KA Core,1,探索的手法・記述統計・可視化,検証済み,資料の目的と単位・欠損、有効七件の平均と中央値、区間の度数と散布図を順に比較する。,coverage-dm-analytics.md,9,原典照合結果は監査記録参照
-DM-Analytics:トピック:KA Core:2,DM,DM-Analytics,トピック,KA Core,2,データ科学のライフサイクル,部分,122で目的・データ理解・準備・模型・評価・現場試用を架空の判断でたどる。実際の分析・配備や利用者の受容は未評価。,coverage-dm-analytics.md,10,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:2,DM,DM-Analytics,トピック,KA Core,2,データ科学のライフサイクル,検証済み,目的・理解・準備・模型・評価・導入の六段階を並べ、利用者と受入れを試し、求めた結果に戻る条件を選ぶ。,coverage-dm-analytics.md,10,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:3,DM,DM-Analytics,トピック,KA Core,3,分類・クラスタリング・関連・回帰,検証済み,種類・似た集まり・連続値・共起を区別し、最近傍・k-means の一反復・二候補の回帰・支持度と確信度を試す。,coverage-dm-analytics.md,11,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:4,DM,DM-Analytics,トピック,KA Core,4,データ取得とガバナンス,検証済み,取得の目的、資料の出所と利用条件、管理、精度、保管と訂正を受入判断に結び付ける。,coverage-dm-analytics.md,12,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:5,DM,DM-Analytics,トピック,KA Core,5,データの安全性・プライバシー,検証済み,番号と対応する資料を保護し、必要な照合欄と権限、集計公開の条件を選ぶ。,coverage-dm-analytics.md,13,原典照合結果は監査記録参照
-DM-Analytics:トピック:KA Core:6,DM,DM-Analytics,トピック,KA Core,6,データの公平性・偏り,部分,118で集団別の分類指標を比較。実際の収集過程や公平性の評価は未評価。,coverage-dm-analytics.md,14,原典照合結果は監査記録参照
+DM-Analytics:トピック:KA Core:6,DM,DM-Analytics,トピック,KA Core,6,データの公平性・偏り,検証済み,二地域で収集率75%と37.5%を比べ、評価の不足発見率87.5%と50%、結果が使われる場面と追加確認を選ぶ。,coverage-dm-analytics.md,14,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:7,DM,DM-Analytics,トピック,KA Core,7,データ分析の可視化,検証済み,分布の件数図と変数の組の散布図を使い分け、図と表で一件の値の違い・欠損・条件を調べる。,coverage-dm-analytics.md,15,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:8,DM,DM-Analytics,トピック,KA Core,8,同一実体の記録の照合,検証済み,番号確定済み・不同・不明・転記中の四組で統合・分離・保留を判断し、二種の誤りを区別する。,coverage-dm-analytics.md,16,原典照合結果は監査記録参照
 DM-Analytics:学習成果:KA Core:1,DM,DM-Analytics,学習成果,KA Core,1,可視化を含む複数の探索手法を説明,ゲーム内の代替評価を検証済み,平均・中央値・度数・散布図でそれぞれ何が分かり、どんな条件で再確認するか選ぶ。,coverage-dm-analytics.md,22,原典照合結果は監査記録参照
@@ -956,7 +956,7 @@ DM-Analytics:学習成果:KA Core:2,DM,DM-Analytics,学習成果,KA Core,2,未�
 DM-Analytics:学習成果:KA Core:3,DM,DM-Analytics,学習成果,KA Core,3,基本手法と適切な場面を説明,ゲーム内の代替評価を検証済み,四つの用件と必要なデータを比較し、種類、量、群、共起の場面で得たい結果を選ぶ。,coverage-dm-analytics.md,24,原典照合結果は監査記録参照
 DM-Analytics:学習成果:KA Core:4,DM,DM-Analytics,学習成果,KA Core,4,複数の機械学習・データマイニング手法を適用,ゲーム内の代替評価を検証済み,固定入力で二つの分類と中心更新を判定し、予測候補の誤差と確信度・支持度の分母を検査する。,coverage-dm-analytics.md,25,原典照合結果は監査記録参照
 DM-Analytics:学習成果:KA Core:5,DM,DM-Analytics,学習成果,KA Core,5,取得・利用・変更の法的・倫理的考慮を説明,ゲーム内の代替評価を検証済み,適用される条件を調べ、資料の必要性、利用や変更の根拠、責任、本人の不利益や訂正を選ぶ。,coverage-dm-analytics.md,26,原典照合結果は監査記録参照
-DM-Analytics:学習成果:KA Core:6,DM,DM-Analytics,学習成果,KA Core,6,収集・利用における公平性と偏りを説明,部分,118で２集団の指標を比較。収集過程を含む実データの分析は未評価。,coverage-dm-analytics.md,27,原典照合結果は監査記録参照
+DM-Analytics:学習成果:KA Core:6,DM,DM-Analytics,学習成果,KA Core,6,収集・利用における公平性と偏りを説明,ゲーム内の代替評価を検証済み,どこから記録が集まらないか、地域別の見落としと件数、使う人への影響と補う方法を区別する。,coverage-dm-analytics.md,27,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:1,DM,DM-Core,トピック,CS Core,1,データベースシステムの目的と利点,検証済み,記録の検索・共有・条件の管理、整合性、権限、取引と同時更新、維持と費用を比較,coverage-dm-core.md,11,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:2,DM,DM-Core,トピック,CS Core,2,データベースシステムの構成要素,検証済み,解析・書き換え・計画・実行、バッファ、保存、取引管理の役割を操作して区別する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,12,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:3,DM,DM-Core,トピック,CS Core,3,問い合わせ・取引・バッファ・アクセス方法の設計,検証済み,三つの読み方、バッファの再利用と追い出し、取引の確定と取り消しを同じ台帳で比較する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,13,原典照合結果は監査記録参照
