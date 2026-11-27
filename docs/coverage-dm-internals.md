@@ -19,7 +19,7 @@
 | 5a | Non-core | 楽観的並行性制御 | 部分 | 451で版確認と競合時の拒否を比較。一般の DBMS の検証・確定手順は未評価。 |
 | 5b | Non-core | タイムスタンプによる制御 | 部分 | 1034で１項目の基本的な読取り・書込みの時刻順序判定を操作。複数項目、確定・復旧、実 DBMS は未評価。 |
 | 6a | Non-core | 先行ログ | 検証済み | 頁のログを先に耐久化する制約と確定ログの耐久化を区別する。 |
-| 6b | Non-core | ARIES | 部分 | 1167で２取引・２頁の分析、REDO、UNDO、補償ログと復旧中の再障害を操作。一般のチェックポイント・並行更新や実 DBMS は未評価。 |
+| 6b | Non-core | ARIES | 検証済み | 二取引・二頁について頁の LSN、分析と REDO、未確定の UNDO と補償ログ再適用、次に戻す位置を調べる。 |
 
 ## 例示学習成果
 
@@ -42,3 +42,5 @@
 依頼 `valley-ledger-pages` の操作と評価の限界は[配達札のページを詰めて読み直す](valley-ledger-pages-audit.md)を参照。
 
 依頼 `valley-before-page` の操作、検証、評価の範囲は[頁より先に変更を控える](valley-before-page-audit.md)を参照。
+
+依頼 `valley-recovery-twice` の操作、検証、評価の範囲は[復旧の途中で止まった台帳を戻す](valley-recovery-twice-audit.md)を参照。

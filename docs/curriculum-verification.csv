@@ -1035,3 +1035,4 @@ DM-Relational:topic:non-core:8.c,valley-equivalent-ledgers,docs/valley-equivalen
 DM-Internals:topic:ka-core:4,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
 DM-Internals:topic:ka-core:4.a,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
 DM-Internals:topic:non-core:6.a,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
+DM-Internals:topic:non-core:6.b,valley-recovery-twice,docs/valley-recovery-twice-audit.md,tests/valley-recovery-twice.test.js,docs/valley-recovery-twice-audit.md

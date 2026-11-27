@@ -1001,7 +1001,7 @@ DM-Internals:トピック:KA Core:4a,DM,DM-Internals,トピック,KA Core,4a,復
 DM-Internals:トピック:Non-core:5a,DM,DM-Internals,トピック,Non-core,5a,楽観的並行性制御,部分,451で版確認と競合時の拒否を比較。一般の DBMS の検証・確定手順は未評価。,coverage-dm-internals.md,19,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:5b,DM,DM-Internals,トピック,Non-core,5b,タイムスタンプによる制御,部分,1034で１項目の基本的な読取り・書込みの時刻順序判定を操作。複数項目、確定・復旧、実 DBMS は未評価。,coverage-dm-internals.md,20,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:6a,DM,DM-Internals,トピック,Non-core,6a,先行ログ,検証済み,頁のログを先に耐久化する制約と確定ログの耐久化を区別する。,coverage-dm-internals.md,21,原典照合結果は監査記録参照
-DM-Internals:トピック:Non-core:6b,DM,DM-Internals,トピック,Non-core,6b,ARIES,部分,1167で２取引・２頁の分析、REDO、UNDO、補償ログと復旧中の再障害を操作。一般のチェックポイント・並行更新や実 DBMS は未評価。,coverage-dm-internals.md,22,原典照合結果は監査記録参照
+DM-Internals:トピック:Non-core:6b,DM,DM-Internals,トピック,Non-core,6b,ARIES,検証済み,二取引・二頁について頁の LSN、分析と REDO、未確定の UNDO と補償ログ再適用、次に戻す位置を調べる。,coverage-dm-internals.md,22,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:1,DM,DM-Internals,学習成果,KA Core,1,DBMS のバッファプール管理を説明,ゲーム内の代替評価を検証済み,`valley-ledger-pages` で変更を失わずに枠を空ける順と、使用中の頁を避けた交換を選ぶ。自由な説明は評価外。,coverage-dm-internals.md,28,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:2,DM,DM-Internals,学習成果,KA Core,2,トランザクションの４性質を説明,ゲーム内の代替評価を検証済み,違反時の動作と対策を対応づける。原理の自由な説明と実 DB の実装は評価外。,coverage-dm-internals.md,29,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:3,DM,DM-Internals,学習成果,KA Core,3,直列化可能性の原理を概説,ゲーム内の代替評価を検証済み,`valley-lock-orders` で競合の向き、循環、直列順、ビュー等価を固定例から判定する。原理の自由な概説は評価外。,coverage-dm-internals.md,30,原典照合結果は監査記録参照

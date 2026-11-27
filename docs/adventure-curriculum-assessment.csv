@@ -1608,3 +1608,4 @@ DM-Relational:トピック:Non-core:8c,valley-equivalent-ledgers,検証済み,�
 DM-Internals:トピック:KA Core:4-本体,valley-before-page,検証済み,部分書出しと確定の有無を変え、UNDO、REDO、独立した控えの役割を比較する。,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,実装時の教材照合
 DM-Internals:トピック:KA Core:4a,valley-before-page,検証済み,STEAL と FORCE の組を変えて必要になる処理を比較する。,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,実装時の教材照合
 DM-Internals:トピック:Non-core:6a,valley-before-page,検証済み,頁のログを先に耐久化する制約と確定ログの耐久化を区別する。,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,実装時の教材照合
+DM-Internals:トピック:Non-core:6b,valley-recovery-twice,検証済み,二取引・二頁について頁の LSN、分析と REDO、未確定の UNDO と補償ログ再適用、次に戻す位置を調べる。,docs/valley-recovery-twice-audit.md,tests/valley-recovery-twice.test.js,実装時の教材照合

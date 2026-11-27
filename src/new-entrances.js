@@ -161,6 +161,7 @@ import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
+import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3885,6 +3886,16 @@ export const newEntrances={
    {...scenario('変更した頁が先に選ばれました。頁を書き出す前と、確定の返事を返す前に何をしますか？',valleyBeforePageTrials.writeAhead.choices,[valleyBeforePageTrials.writeAhead.answer],'書き途中の頁があっても、取引のどこまで進んだかを後からたどれるようにします。'),operationTrial:'dm-valley-before-page-writeAhead'},
    {...scenario('保存された口座が7と2です。確定の記録がある場合とない場合で、何を復旧しますか？',valleyBeforePageTrials.recover.choices,[valleyBeforePageTrials.recover.answer],'変更前は10と2、変更後は7と5です。片方に残った値だけでは決まりません。'),operationTrial:'dm-valley-before-page-recover'},
    {...scenario('書庫が止まった場合と、保存したログごと失った場合をどう備えますか？',valleyBeforePageTrials.scope.choices,[valleyBeforePageTrials.scope.answer],'使える記録が違うと、同じ復旧手順を使えないことがあります。'),operationTrial:'dm-valley-before-page-scope'},
+  ]},
+ 'valley-recovery-twice':{region:'valley',title:'復旧の途中で止まった台帳を戻す',goal:'残ったログを調べ、戻している途中でまた止まっても続けられる手順を選ぼう。',person:'yuno',
+  endingAlt:'谷の書庫で何冊かの台帳が棚へ戻り、旅人とユノが一冊ずつ確かめている。',
+  intro:'倉番が台帳を復旧している途中で、書庫がまた止まりました。変更を取り消した記録は残っています。確定済みの取引は保ち、途中だった取引だけを取り消してください。',
+  lesson:'ARIES はログを分析し、REDO で障害までの履歴を再現し、UNDO で未確定の変更を取り消します。頁の LSN は再適用が必要かを見分ける手掛かりです。補償ログ（CLR）は取り消しの結果と次に戻す場所を記録します。復旧中にまた停止したときは、補償ログの結果も REDO して続きを行います。',
+  scenarios:[
+   {...scenario('何が確定し、どの頁を復旧する必要があるか、どこから調べますか？',valleyRecoveryTwiceTrials.start.choices,[valleyRecoveryTwiceTrials.start.answer],'チェックポイントの完了と、停止までに続いた記録の両方を確かめます。'),operationTrial:'dm-valley-recovery-twice-start'},
+   {...sequence('三枚の札を、最初に行うものから順に並べましょう。',valleyRecoveryTwiceTrials.order.choices,valleyRecoveryTwiceTrials.order.answer,'台帳の値を直す前に、どの取引と頁が関係しているかを調べます。'),operationTrial:'dm-valley-recovery-twice-order'},
+   {...scenario('Aの頁にLSN10は反映済み、BにはLSN20・30が残っていません。REDOでどうしますか？',valleyRecoveryTwiceTrials.redo.choices,[valleyRecoveryTwiceTrials.redo.answer],'この方式ではまず障害までの履歴を再現します。取り消しはそのあとです。'),operationTrial:'dm-valley-recovery-twice-redo'},
+   {...scenario('最初の取り消しを記したCLR50を残してまた止まりました。どう再開しますか？',valleyRecoveryTwiceTrials.repeat.choices,[valleyRecoveryTwiceTrials.repeat.answer],'Bを25に戻した頁は消えました。ログには、次にLSN20を戻すとあります。'),operationTrial:'dm-valley-recovery-twice-repeat'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
