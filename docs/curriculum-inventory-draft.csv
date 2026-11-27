@@ -964,9 +964,9 @@ DM-Core:トピック:CS Core:4,DM,DM-Core,トピック,CS Core,4,アーキテク
 DM-Core:トピック:CS Core:5,DM,DM-Core,トピック,CS Core,5,取引管理,検証済み,`valley-transaction-rules` で ACID、確定と取消し、並行する読取り、直列化に失敗した取引の再試行を扱う。,coverage-dm-core.md,15,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:6,DM,DM-Core,トピック,CS Core,6,正規化,検証済み,`valley-ledger-normalization` で重複の異常、１欄１値、候補キーと従属性、無損失の分解と正規形を比較する。,coverage-dm-core.md,16,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:7,DM,DM-Core,トピック,CS Core,7,大量データの管理、NoSQL・MapReduce 等,部分,依頼130で分担と小計、189〜191で鍵・文書や複製・分割の固定例。実際の大規模基盤と MapReduce は未評価。,coverage-dm-core.md,17,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみによるアプリケーションの支援,部分,依頼520で薬草記録の作成・取得・更新・削除と削除後の取得を操作。固定された例であり、実アプリや一般の設計は未評価。,coverage-dm-core.md,18,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみによるアプリケーションの支援,検証済み,`valley-document-model` で控え番号をキーに、作成、読取り、更新、削除と、存在しない番号を探す操作を試す。,coverage-dm-core.md,18,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,部分,依頼190・193・293・294で複製、集合の重なり、取引と結合の固定模型。実際の分散 DB・クラウドは未評価。,coverage-dm-core.md,19,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,部分,依頼189で同じ配達を表・項目名付きの札・自由な文章で表し、分類と束数の読み方を比較。一般のデータ形式や処理方式の網羅は未評価。,coverage-dm-core.md,20,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,検証済み,`valley-document-model` で固定表、JSON の入れ子、自由な文章の形と、束数を読む方法を比べる。,coverage-dm-core.md,20,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,検証済み,依頼 `valley-query-cards` で、読み取り手順を指定せず、ほしい列と条件を SQL の札で指定する。,coverage-dm-core.md,21,原典照合結果は監査記録参照
 DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,部分,依頼1226で発生時刻と処理時刻による時間窓を比較。一般のストリーム処理システム、保持・障害や構造化データを支える仕組みは未評価。,coverage-dm-core.md,22,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:1,DM,DM-Core,学習成果,CS Core,1,DB システムの利点を４つ以上挙げる,部分,依頼123で４つの仕組みと結果を比較。自由な列挙と一般の運用上の利点は未評価。,coverage-dm-core.md,28,原典照合結果は監査記録参照
@@ -977,7 +977,7 @@ DM-Core:学習成果:CS Core:5,DM,DM-Core,学習成果,CS Core,5,選択・射影
 DM-Core:学習成果:CS Core:6,DM,DM-Core,学習成果,CS Core,6,正しい取引管理の４性質を列挙,ゲーム内の代替評価を検証済み,依頼 `valley-transaction-rules` と1225で四つの性質を違反例と対策に対応づける。自由な列挙は評価外。,coverage-dm-core.md,33,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:7,DM,DM-Core,学習成果,CS Core,7,繰返しデータを排除する利点を説明,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で更新・挿入・削除の異常を識別し、分解後と比べる。自由な説明は評価外。,coverage-dm-core.md,34,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の並列処理を概説,部分,依頼130で４箱を２人に分け小計を集約。実基盤や一般の処理は未評価。,coverage-dm-core.md,35,原典照合結果は監査記録参照
-DM-Core:学習成果:CS Core:9,DM,DM-Core,学習成果,CS Core,9,構造化と半構造・非構造データの違いを評価,部分,依頼189で３種類の固定記録の項目と集計方法を比較。実 DB の比較や一般の評価、自由な説明は未評価。,coverage-dm-core.md,36,原典照合結果は監査記録参照
+DM-Core:学習成果:CS Core:9,DM,DM-Core,学習成果,CS Core,9,構造化と半構造・非構造データの違いを評価,ゲーム内の代替評価を検証済み,`valley-document-model` で三つの形式の違いと、同じように集計できるかを判定する。自由な説明は評価外。,coverage-dm-core.md,36,原典照合結果は監査記録参照
 DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理、確認・報告、保管・検索、廃棄,部分,122で配達数を記録・集計・報告・保管・読出し・削除。1224で２事例の再集計と保管継続も操作。実データの消去、法的義務や一般の事例は未評価。,coverage-dm-data.md,9,原典照合結果は監査記録参照
 DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,完了,原典が列挙する５段階の識別を122と1224で扱う。1224は２事例・14場面で段階と行動を選び、誤答から再挑戦・途中再開できる。自由記述や実務上の判断能力は直接評価しない。,coverage-dm-data.md,15,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1a,DM,DM-Distributed,トピック,Non-core,1a,分散 DBMS のデータ保存,部分,190・191で２複製の配送と２棚への分割を操作。実際の保存・障害時の振る舞いは未評価。,coverage-dm-distributed.md,7,原典照合結果は監査記録参照
@@ -1008,7 +1008,7 @@ DM-Internals:学習成果:KA Core:3,DM,DM-Internals,学習成果,KA Core,3,直�
 DM-Modeling:トピック:CS Core:1,DM,DM-Modeling,トピック,CS Core,1,データモデリング,検証済み,`valley-er-model` で登録所の要件から実体、関係、受付時刻、参加件数を選び、登録の制約まで試す。,coverage-dm-modeling.md,9,原典照合結果は監査記録参照
 DM-Modeling:トピック:CS Core:2,DM,DM-Modeling,トピック,CS Core,2,関係データモデル,検証済み,`valley-er-model` で関係、スキーマ、属性、値域、組、キーと制約を登録例で比べる。,coverage-dm-modeling.md,10,原典照合結果は監査記録参照
 DM-Modeling:トピック:KA Core:3,DM,DM-Modeling,トピック,KA Core,3,ER・UML などの概念モデル,検証済み,`valley-er-model` でER の実体・関係・属性と、両端の最小・最大の参加件数を図にする。,coverage-dm-modeling.md,11,原典照合結果は監査記録参照
-DM-Modeling:トピック:KA Core:4,DM,DM-Modeling,トピック,KA Core,4,半構造化データモデルとスキーマ,部分,依頼189で項目名付きの札を比較し、必須項目・型・最小値に相当する規則を選んで７例を検査。実際の DTD・XML・JSON Schema の記述や一般の検証器は未評価。,coverage-dm-modeling.md,12,原典照合結果は監査記録参照
+DM-Modeling:トピック:KA Core:4,DM,DM-Modeling,トピック,KA Core,4,半構造化データモデルとスキーマ,検証済み,`valley-document-model` で入れ子の明細と任意の備考に JSON Schema の規則を選び、型と欠損を試す。,coverage-dm-modeling.md,12,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:5,DM,DM-Modeling,トピック,Non-core,5,表計算モデル,部分,依頼1228で相対・絶対参照のコピーと値の変更を比較。一般の関数、循環参照や実ソフトは未評価。,coverage-dm-modeling.md,13,原典照合結果は監査記録参照
 DM-Modeling:トピック:Non-core:6,DM,DM-Modeling,トピック,Non-core,6,オブジェクト指向モデル,未照合,関連するオブジェクトの例とデータモデルとの対応は未確認。,coverage-dm-modeling.md,14,原典照合結果は監査記録参照・親子重複候補
 DM-Modeling:トピック:Non-core:6a,DM,DM-Modeling,トピック,Non-core,6a,GraphQL,部分,1168で固定スキーマのフィールド選択、オブジェクトの下位選択と null・未選択を比較。実サーバー、引数や一般の型・検証は未評価。,coverage-dm-modeling.md,15,原典照合結果は監査記録参照
@@ -1021,17 +1021,17 @@ DM-Modeling:学習成果:CS Core:1,DM,DM-Modeling,学習成果,CS Core,1,関係�
 DM-Modeling:学習成果:CS Core:2,DM,DM-Modeling,学習成果,CS Core,2,１対１・１対多・多対多を関係モデルで表す,ゲーム内の代替評価を検証済み,`valley-er-model` で所属、紋章の貸出、依頼への参加の３種類の対応を異なる制約で実現する。,coverage-dm-modeling.md,27,原典照合結果は監査記録参照
 DM-Modeling:学習成果:KA Core:3,DM,DM-Modeling,学習成果,KA Core,3,ER など関係以外のモデルの構成要素を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で何が実体か、関係の属性はどこに付くか、最小・最大参加数はどう表すかを選ぶ。,coverage-dm-modeling.md,28,原典照合結果は監査記録参照
 DM-Modeling:学習成果:KA Core:4,DM,DM-Modeling,学習成果,KA Core,4,与えられた環境を概念モデルで表す,ゲーム内の代替評価を検証済み,`valley-er-model` で指定された登録所の概念図を組み立てる。任意の図の作成は評価外。,coverage-dm-modeling.md,29,原典照合結果は監査記録参照
-DM-Modeling:学習成果:KA Core:5,DM,DM-Modeling,学習成果,KA Core,5,与えられた環境を文書型またはキー値型で表す,部分,依頼189で既に与えられた記録を２種類の箱で検索・更新。要件からモデルを設計する操作は未評価。,coverage-dm-modeling.md,30,原典照合結果は監査記録参照
-DM-NoSQL:トピック:KA Core:1,DM,DM-NoSQL,トピック,KA Core,1,NoSQL の動機,部分,189で鍵取得と構造化された文書検索を比較。実アプリケーションと関係 DB の総合選択は未評価。,coverage-dm-nosql.md,9,原典照合結果は監査記録参照
-DM-NoSQL:トピック:KA Core:2,DM,DM-NoSQL,トピック,KA Core,2,キー・バリューと文書モデル,部分,189で鍵取得と札・索引の更新を操作。一般のモデルと製品差は未評価。,coverage-dm-nosql.md,10,原典照合結果は監査記録参照
+DM-Modeling:学習成果:KA Core:5,DM,DM-Modeling,学習成果,KA Core,5,与えられた環境を文書型またはキー値型で表す,ゲーム内の代替評価を検証済み,`valley-document-model` で読む単位をもとに村の文書と番号で取り出す控えを設計する。自由な設計は評価外。,coverage-dm-modeling.md,30,原典照合結果は監査記録参照
+DM-NoSQL:トピック:KA Core:1,DM,DM-NoSQL,トピック,KA Core,1,NoSQL の動機,検証済み,`valley-document-model` で村の表示が使う入れ子を一つの文書にする場合と、複数の表の行から組み立てる場合を比べる。,coverage-dm-nosql.md,9,原典照合結果は監査記録参照
+DM-NoSQL:トピック:KA Core:2,DM,DM-NoSQL,トピック,KA Core,2,キー・バリューと文書モデル,検証済み,`valley-document-model` で番号で値を取得する方法と、複数の明細を持つ文書の取得・集計を比べる。,coverage-dm-nosql.md,10,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:3,DM,DM-NoSQL,トピック,Non-core,3,保存方式,部分,189で鍵による固定模型と S3 を参照したオブジェクトの鍵・接頭辞を操作。データレイクや実装・運用は未評価。,coverage-dm-nosql.md,11,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:4,DM,DM-NoSQL,トピック,Non-core,4,分割と複製,部分,190で２複製への配送、191で２棚の分割を操作。実際の方式や運用は未評価。,coverage-dm-nosql.md,12,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:5,DM,DM-NoSQL,トピック,Non-core,5,グラフ DB,部分,192で有向ラベル付き関係を２段階たどる。問合せ言語と実 DB は未評価。,coverage-dm-nosql.md,13,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:6,DM,DM-NoSQL,トピック,Non-core,6,更新・読取り、クォーラムと CAP,部分,190で分断中の古い応答・待機、193で書込みと読取りの重なりを比較。一般の証明・同時更新は未評価。,coverage-dm-nosql.md,14,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce と段階的処理,部分,130で分担した小計を集約。実基盤と増分処理は未評価。,coverage-dm-nosql.md,15,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:8,DM,DM-NoSQL,トピック,Non-core,8,クラウド保存等の事例と NoSQL が不適な場合,部分,189で架空の箱を比較し、S3 の鍵と DynamoDB の複数項目取引を参照。実サービスの操作や実際の要件に基づく製品選択は未評価。,coverage-dm-nosql.md,16,原典照合結果は監査記録参照
-DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,部分,189で検索方法と２つの架空用途を比較。実際の要件に基づく用途の設計は未評価。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
-DM-NoSQL:学習成果:KA Core:2,DM,DM-NoSQL,学習成果,KA Core,2,キー・バリューと文書モデルの特徴を説明,部分,189で鍵取得と札の構造・索引を操作。一般的な特徴の自由な説明は未評価。,coverage-dm-nosql.md,23,原典照合結果は監査記録参照
+DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,ゲーム内の代替評価を検証済み,`valley-document-model` で限定された明細を村ごとに一緒に読む用途と、表をまたぐ照会を比較して方式を選ぶ。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
+DM-NoSQL:学習成果:KA Core:2,DM,DM-NoSQL,学習成果,KA Core,2,キー・バリューと文書モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-document-model` でキーの一意性と取得、文書の項目と入れ子を使う問合せの違いを確認する。,coverage-dm-nosql.md,23,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:1,DM,DM-Processing,トピック,KA Core,1,ページ構造,部分,依頼662で葉と案内頁の容量・分割。実際の頁のヘッダーや配置は未評価。,coverage-dm-processing.md,9,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:2a,DM,DM-Processing,トピック,KA Core,2a,B+ 木索引,部分,依頼662で一意な６鍵の挿入、探索、範囲走査。削除・重複・実頁の実装は未評価。,coverage-dm-processing.md,10,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:2b,DM,DM-Processing,トピック,KA Core,2b,静的・動的ハッシュ索引,部分,依頼663で拡張可能ハッシュの固定例。静的ハッシュ、削除や一般の衝突は未評価。,coverage-dm-processing.md,11,原典照合結果は監査記録参照
@@ -1132,7 +1132,7 @@ DM-Unstructured:トピック:Non-core:1,DM,DM-Unstructured,トピック,Non-core
 DM-Unstructured:トピック:Non-core:1a,DM,DM-Unstructured,トピック,Non-core,1a,N グラム付き TF-IDF,部分,120で隣接２語の出現回数と文書頻度から TF-IDF を求める。一般の N グラム・分割・検索品質は未評価。,coverage-dm-unstructured.md,8,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:1b,DM,DM-Unstructured,トピック,Non-core,1b,Word2Vec,部分,1037で全語 softmax、1038で１手本・１対比の負例サンプリングによる２次元ベクトルの更新を操作。実コーパスや一般の埋込み品質は未評価。,coverage-dm-unstructured.md,9,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:1c,DM,DM-Unstructured,トピック,Non-core,1c,配列 DB・配列型,部分,依頼1212で日付ごとの２次元配列から矩形を切り出す固定模型。実 DB・一般の配列型や検索は未評価。,coverage-dm-unstructured.md,10,原典照合結果は監査記録参照
-DM-Unstructured:トピック:Non-core:2-本体,DM,DM-Unstructured,トピック,Non-core,2-本体,半構造化データベースの概要,部分,189で名前付き項目・任意項目・検証規則と文書内検索を固定例で操作。一般の半構造 DB や実製品の操作は未評価。,coverage-dm-unstructured.md,11,原典照合結果は監査記録参照・番号を要確認
+DM-Unstructured:トピック:Non-core:2-本体,DM,DM-Unstructured,トピック,Non-core,2-本体,半構造化データベースの概要,検証済み,`valley-document-model` で14件の JSON の形を検証し、入れ子の取得、配列をたどる集計を試す。保存・索引・製品の子項目は別に追跡する。,coverage-dm-unstructured.md,11,原典照合結果は監査記録参照・番号を要確認
 DM-Unstructured:トピック:Non-core:2a-i,DM,DM-Unstructured,トピック,Non-core,2a-i,入れ子データの符号化・圧縮,部分,189で境界・有効性と辞書の固定例を操作。実際のバイト表現、汎用圧縮や一般の入れ子構造は未評価。,coverage-dm-unstructured.md,12,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-i,DM,DM-Unstructured,トピック,Non-core,2b-i,B 木・スキップ索引・Bloom filter,部分,120で Bloom filter、662で B+ 木、189で入れ子の束数の区画範囲による読み飛ばしを操作。実 DB・一般の索引や性能は未評価。,coverage-dm-unstructured.md,13,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2b-ii,DM,DM-Unstructured,トピック,Non-core,2b-ii,転置索引とビットマップ圧縮,部分,120で単語の転置索引と４冊のビット列・連続区間を操作。半構造データへの適用、実際の圧縮形式や性能は未評価。,coverage-dm-unstructured.md,14,原典照合結果は監査記録参照

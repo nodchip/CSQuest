@@ -1,3 +1,4 @@
+import {dataKindCards,documentCrudCards,documentFitCards,documentStoreCards,keyedCards,nestedSchemaCards} from './valley-document-model.js';
 import {badgeModelCards,conceptualPartsCards,diagramCards,modelPartsCards,questModelCards,villageModelCards} from './valley-er-model.js';
 import {parcelAnomalyCards,parcelAtomicCards,parcelLayoutCards,parcelNormalCards,shelfLayoutCards} from './valley-ledger-normalization.js';
 import {closureCards,counterexampleCards,coverCards,parcelColumns,parcelKeyCards,parcelRuleText,referenceCards} from './valley-ledger-keys.js';
@@ -820,6 +821,18 @@ export const newEntrances={
    {...scenario('所属は１対多です。一人につき必ず一つの村ですが、同じ村に複数人が所属できます。冒険者表のどの定義が条件に合いますか？',villageModelCards,[1],'村番号は必須で、村の表を参照します。冒険者表で同じ村番号が繰り返される場合も考えます。'),operationTrial:'dm-er-village'},
    {...scenario('紋章を借りる関係は、冒険者側も紋章側も高々一つです。貸出中の組だけを登録できる表にするには、どの定義を選びますか？',badgeModelCards,[2],'冒険者が二つ借りることと、同じ紋章を二人が借りることを両方防ぎましょう。'),operationTrial:'dm-er-badge'},
    {...scenario('依頼への参加は多対多です。同じ人が違う依頼を受け、同じ依頼を別の人が受けられます。同じ人と依頼の組は１回までです。受付時刻をどの表に置きますか？',questModelCards,[0],'冒険者と依頼の両方の番号で一行を特定できる表を使います。'),operationTrial:'dm-er-quest'},
+  ]},
+ 'valley-document-model':{region:'valley',title:'村の配達の控えをしまう場所を決める',goal:'表、入れ子の記録、報告文を比べ、文書と番号の控えの保存方法を決める',person:'yuno',
+  endingAlt:'ユノが村ごとの配達の控えを引き出しにしまい、旅人が報告の手紙を束ねる',
+  intro:'配達の台帳以外に、村ごとの控えと、伝令が自由に書いた報告も届くの。全部同じ棚に入れるより、何をどんな単位で読み返すかを考えてからしまおう。',
+  lesson:'表、項目名のある入れ子の文書、自由な文章では、同じ情報でも探し方が違います。文書の形は JSON Schema で確かめられます。村の内訳を一度に読む場合、番号だけで控えを取る場合、村をまたいで集計する場合で保存方法を選べます。',
+  scenarios:[
+   {...scenario('列名の決まった配達表、村名に配達の一覧が付いた控え、伝令が自由に書いた報告文があります。それぞれの構造を説明している札を選びましょう。',dataKindCards,[0],'同じ項目が全行にあるか、項目名や入れ子があるか、自由な文章かを比べます。'),operationTrial:'dm-doc-kinds'},
+   {...scenario('窓口で村を選ぶと、いつもその村の少数の配達明細をまとめて読みます。他の村の明細を開かずに済むように、文書をどう分けますか？',documentStoreCards,[1],'１回で読む範囲に、文書の単位を合わせましょう。'),operationTrial:'dm-doc-store'},
+   {...scenario('控え番号 P1 と P2 があり、どちらも東の村へ届いた別々の配達です。番号を渡すだけで該当する１枚をすぐ取り出せるように、キーと値の組を選びましょう。',keyedCards,[2],'同じ村の控えが何枚もあると、村名で控えを一枚に絞れません。'),operationTrial:'dm-doc-key'},
+   {...scenario('村名と配達一覧は必須で、配達が０件でも構いません。配達ごとに薬草名と０以上の整数の束数を入れます。備考はなくてもよく、あれば文字で書きます。定める規則を４つ選びましょう。',nestedSchemaCards,[0,1,2,3],'外側の項目、配達１件ずつの項目、束数の型と範囲、任意の備考の型を分けて考えます。'),operationTrial:'dm-doc-schema'},
+   {...scenario('一つの窓口では少数の明細を村ごとに一緒に読みます。別の窓口では、全村の薬草を種類別に集計し、村の表に存在するかも確かめます。アプリの処理に合った考え方はどれですか？',documentFitCards,[1],'いつも一緒に読むまとまりと、ほかの表を使う条件の違いを考えましょう。'),operationTrial:'dm-doc-fit'},
+   {...sequence('控え番号 P4 の新しい控えを０束で作って読み、２束に変更してから削除します。最後に同じ番号をもう一度読み、残っていないことを確かめましょう。',documentCrudCards,[2,0,3,1,4],'控えを作れば読取りと変更ができ、削除した後は同じ番号で探しても見つからなくなります。'),operationTrial:'dm-doc-crud'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

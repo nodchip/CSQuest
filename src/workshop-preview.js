@@ -1,3 +1,4 @@
+import {runDataKinds,runDocumentCrud,runDocumentFit,runDocumentStore,runKeyedStorage,runNestedSchema} from './valley-document-model.js';
 import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelationalModel} from './valley-er-model.js';
 import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
 import {runParcelClosure,runParcelCounterexample,runParcelCover,runParcelKeys,runParcelReference} from './valley-ledger-keys.js';
@@ -4876,6 +4877,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-doc-kinds':{button:'valley-document-model-trial',label:'３種類の記録を比べる',success:'表・入れ子・報告文の違いが分かりました',run:runDataKinds},
+ 'dm-doc-store':{button:'valley-document-model-trial',label:'東の村の文書を読む',success:'東の村の配達を一つの文書で読めました',run:runDocumentStore},
+ 'dm-doc-key':{button:'valley-document-model-trial',label:'控え番号 P2 で取得する',success:'番号に対応する控えを取得できました',run:runKeyedStorage},
+ 'dm-doc-schema':{button:'valley-document-model-trial',label:'配達の控えで規則を試す',success:'配達の控えに合う規則がそろいました',run:runNestedSchema},
+ 'dm-doc-fit':{button:'valley-document-model-trial',label:'村別の閲覧と全村の集計を比べる',success:'読む範囲に合わせて保存方法を選べました',run:runDocumentFit},
+ 'dm-doc-crud':{button:'valley-document-model-trial',label:'作成から削除まで実行する',success:'控えの作成・変更・削除を確認できました',run:runDocumentCrud},
  'dm-er-concepts':{button:'valley-er-model-trial',label:'何を記録するか確かめる',success:'実体・関係・受付時刻を区別できました',run:runConceptualParts},
  'dm-er-diagram':{button:'valley-er-model-trial',label:'選んだ参加件数を図にする',success:'三つの関係の参加件数を表せました',run:runDiagramChoice,draw:drawErDiagram},
  'dm-er-relational':{button:'valley-er-model-trial',label:'表の構成を確かめる',success:'表の行・列・値域・制約を説明できました',run:runModelParts},

@@ -925,3 +925,13 @@ DM-Relational:トピック:CS Core:2,valley-er-model,検証済み,記録の要�
 DM-Relational:トピック:KA Core:3,valley-er-model,検証済み,概念モデルの３種類の対応を、外部キー、必須、一意性、中間表、複合主キーの表定義に移す。,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,実装時の教材照合
 DM-Relational:学習成果:CS Core:1,valley-er-model,検証済み,代替評価。関係は固有の行順がない組の集合であり、値域とスキーマ、キーと制約で記録を定めることを選んで確かめる。,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,実装時の教材照合
 DM-Relational:学習成果:KA Core:4,valley-er-model,検証済み,代替評価。１対１・１対多・多対多を含む概念図を表に変え、成立すべき組や成立してはいけない組を試す。自由な SQL の記述は評価外。,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:8,valley-document-model,検証済み,控え番号をキーにし、作成、取得、更新、削除と、存在しない対象の処理を試す。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:10,valley-document-model,検証済み,同じ種類の配達を固定の表、JSON の入れ子、自由な文章で表し、形と読取り方を比較する。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:9,valley-document-model,検証済み,代替評価。表・入れ子・文章の分類を選び、同じ形式で集計できる情報と、人が読み取る情報の違いを確かめる。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-Modeling:トピック:KA Core:4,valley-document-model,検証済み,JSON Schema の必須、任意、型、整数の範囲、入れ子の配列の規則を組み立て、14種類の記録を照合する。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-Modeling:学習成果:KA Core:5,valley-document-model,検証済み,代替評価。村ごとに明細をまとめる文書と、控え番号をキーにした値を要件から選ぶ。任意の設計と記述は評価外。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-NoSQL:トピック:KA Core:1,valley-document-model,検証済み,画面にまとめて表示する入れ子のデータをその形で保存する場合と、関係表の取得と組み立てを使う場合を比べる。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-NoSQL:トピック:KA Core:2,valley-document-model,検証済み,キーの一意性と検索、文書の任意項目、配列、文書内の項目を使う集計を操作する。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-NoSQL:学習成果:KA Core:1,valley-document-model,検証済み,代替評価。単位が小さく一緒に読む村の文書と、全村の横断照会を区別して保存方式を選ぶ。自由な用途設計は評価外。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-NoSQL:学習成果:KA Core:2,valley-document-model,検証済み,代替評価。控え番号で値を取得する方法と、項目名・配列を使う文書の方法を試す。自由な説明は評価外。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合
+DM-Unstructured:トピック:Non-core:2-本体,valley-document-model,検証済み,任意項目と入れ子の配列を持つ JSON を検証し、文書単位の取得と各村の明細の集計を比較する。,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,実装時の教材照合

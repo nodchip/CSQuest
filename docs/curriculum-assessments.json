@@ -87,10 +87,10 @@
       }
     },
     "DM-Unstructured:トピック:Non-core:2-本体": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-27",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-dm-unstructured-overview.md",
-      "row_sha256": "367d032f3ad4c9f545c152f1e8eb3029f48a60234f34291749a6e427ecf26bc6",
+      "row_sha256": "bd4c0ca90d8fd8fbac578f518a4a770d1e1d1392a294f408b6bd130f944e8f32",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/nosql-models.js": "47617c746b8faa207613bbbdc583c1f80a3565a0152aae551a9e51dcfc21f2f9",
@@ -98,7 +98,9 @@
         "src/document-schema.js": "309277d61a120def08e8e018f5995472f1797e301decd1fa137ce47554eaf7a3",
         "tests/nosql-models.test.js": "fc3f361374eb38c9c7e72441e6af645d5c56cc34db8de75b790a46cce07a3aa8",
         "tests/data-formats.test.js": "6dfb0e7aff5e5fabe75c6e597c3aa0aa77a778446aaa828a829cfd8308e1fbf5",
-        "tests/document-schema.test.js": "ea509eaf8c66ab1d5d05dc2ac8bc9d54b39d561048848686c3fab83ac0689d03"
+        "tests/document-schema.test.js": "ea509eaf8c66ab1d5d05dc2ac8bc9d54b39d561048848686c3fab83ac0689d03",
+        "src/valley-document-model.js": "4023a998b7b9ecf8af61001d4fbe2d33bfdc3f70a14f4a453679234e2d745e91",
+        "tests/valley-document-model.test.js": "70fdae9dcda26aca24d1ef70e5edc6cbe2af4332aa7c39dd40ab0be67363b916"
       }
     },
     "NC-Mobility:トピック:KA Core:3": {

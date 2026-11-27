@@ -342,3 +342,13 @@ DM-Relational:topic:cs-core:2,valley-er-model,docs/valley-er-model-audit.md,test
 DM-Relational:topic:ka-core:3,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
 DM-Relational:outcome:cs-core:1,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
 DM-Relational:outcome:ka-core:4,valley-er-model,docs/valley-er-model-audit.md,tests/valley-er-model.test.js,docs/valley-er-model-audit.md
+DM-Core:topic:cs-core:8,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Core:topic:cs-core:10,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Core:outcome:cs-core:9,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Modeling:topic:ka-core:4,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Modeling:outcome:ka-core:5,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-NoSQL:topic:ka-core:1,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-NoSQL:topic:ka-core:2,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-NoSQL:outcome:ka-core:1,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-NoSQL:outcome:ka-core:2,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Unstructured:topic:non-core:2,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
