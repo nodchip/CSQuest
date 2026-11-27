@@ -1,3 +1,4 @@
+import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
@@ -5169,6 +5170,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-task-languages-sql":{button:'workshop-task-languages-trial',label:"条件に合う行を取り出す",success:"必要な札を選べました。",run:workshopTaskLanguagesTrials.sql.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-task-languages-formula":{button:'workshop-task-languages-trial',label:"分析で使う列を選ぶ",success:"結果に必要な列が分かりました。",run:workshopTaskLanguagesTrials.formula.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-task-languages-embedded":{button:'workshop-task-languages-trial',label:"機器の入力と出力を選ぶ",success:"入力の値に合う出力を選べました。",run:workshopTaskLanguagesTrials.embedded.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-task-languages-synchronous":{button:'workshop-task-languages-trial',label:"初めと前の刻の値を使い分ける",success:"刻が変わったときの結果が分かりました。",run:workshopTaskLanguagesTrials.synchronous.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-task-languages-circuit":{button:'workshop-task-languages-trial',label:"回路の入力と出力を照合する",success:"四通りの組に対する出力を確かめました。",run:workshopTaskLanguagesTrials.circuit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checked-stock-rules-rules":{button:'workshop-checked-stock-rules-trial',label:"条件を検査する時点を選ぶ",success:"入口と出口の条件を区別できました。",run:workshopCheckedStockRulesTrials.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checked-stock-rules-results":{button:'workshop-checked-stock-rules-trial',label:"条件に合う更新を記録する",success:"正しい結果だけ反映できました。",run:workshopCheckedStockRulesTrials.results.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checked-stock-rules-checks":{button:'workshop-checked-stock-rules-trial',label:"条件の指定場所を選ぶ",success:"どこで何を検査するか分かりました。",run:workshopCheckedStockRulesTrials.checks.run,draw:drawNoticeLogicTable},

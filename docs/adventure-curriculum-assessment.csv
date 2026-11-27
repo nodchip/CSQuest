@@ -1944,3 +1944,4 @@ FPL-Constructs:学習成果:Non-core:2,workshop-modelled-machines,検証済み,�
 FPL-Constructs:トピック:Non-core:8,workshop-writing-as-pattern-or-rule,検証済み,札の全体一致、部分の抜き出し、置換を適合例と失敗例で比較する。,docs/workshop-writing-as-pattern-or-rule-audit.md,tests/workshop-writing-as-pattern-or-rule.test.js,実装時の教材照合
 FPL-Constructs:トピック:Non-core:9,workshop-writing-as-pattern-or-rule,検証済み,同じ文字の表示と実行時の評価を比較。あらかじめ決めた計算との関係を選ぶ。,docs/workshop-writing-as-pattern-or-rule-audit.md,tests/workshop-writing-as-pattern-or-rule.test.js,実装時の教材照合
 FPL-Constructs:トピック:Non-core:10,workshop-checked-stock-rules,検証済み,要求の範囲、指定した減少、非負を別々に確かめ、違反した更新を記録しない。,docs/workshop-checked-stock-rules-audit.md,tests/workshop-checked-stock-rules.test.js,実装時の教材照合
+FPL-Constructs:トピック:Non-core:11,workshop-task-languages,検証済み,問合せ、分析、機器の入出力、同期処理の初期値と前の値、回路の記述を使い分ける。,docs/workshop-task-languages-audit.md,tests/workshop-task-languages.test.js,実装時の教材照合

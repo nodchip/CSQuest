@@ -1,3 +1,4 @@
+import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
@@ -5232,6 +5233,17 @@ export const newEntrances={
    {...scenario("入口、出口、記録で保つ数にどんな条件を使いますか？",workshopCheckedStockRulesTrials.rules.choices,[workshopCheckedStockRulesTrials.rules.answer],"要求の範囲、減る数、非負を区別します。"),operationTrial:"fpl-workshop-checked-stock-rules-rules"},
    {...scenario("四つの要求と計算結果を試します。どれが記録に残りますか？",workshopCheckedStockRulesTrials.results.choices,[workshopCheckedStockRulesTrials.results.answer],"要求の違反と結果の違反を分けます。"),operationTrial:"fpl-workshop-checked-stock-rules-results"},
    {...scenario("言語の機能を、どの場所で使いますか？",workshopCheckedStockRulesTrials.checks.choices,[workshopCheckedStockRulesTrials.checks.answer],"記録に触れるほかの操作も考えます。"),operationTrial:"fpl-workshop-checked-stock-rules-checks"},
+  ]},
+ 'workshop-task-languages':{region:'workshop',title:"仕事に合う指示の書き方を選ぶ",goal:"台帳、分析、機器、時刻、回路に合う指示を選ぼう。",person:'lira',
+  endingAlt:"工房に台帳、計測器、時計、小さな回路が並ぶ。",
+  intro:"五つの作業台から指示が届きました。それぞれ何を指定し、どんな結果になるか調べます。",
+  lesson:"領域固有言語は一つの分野の仕事を表現しやすくします。台帳の問合せ、分析の式、機器の入出力、刻をそろえた値、回路ではそれぞれ決めることが異なります。",
+  scenarios:[
+   {...scenario("明るさ4以上の札を明るい順に表示するにはどうしますか？",workshopTaskLanguagesTrials.sql.choices,[workshopTaskLanguagesTrials.sql.answer],"行の条件と並び方を見ます。"),operationTrial:"fpl-workshop-task-languages-sql"},
+   {...scenario("風と大きさを分析の式で使うには何を指定しますか？",workshopTaskLanguagesTrials.formula.choices,[workshopTaskLanguagesTrials.formula.answer],"観測値を変えず使う列を決めます。"),operationTrial:"fpl-workshop-task-languages-formula"},
+   {...scenario("明るさ2、3、5を読み、3未満だけ点灯します。どうなりますか？",workshopTaskLanguagesTrials.embedded.choices,[workshopTaskLanguagesTrials.embedded.answer],"境目の3を確認します。"),operationTrial:"fpl-workshop-task-languages-embedded"},
+   {...scenario("一つ前の刻の知らせを出すとき、初めの表示はどうしますか？",workshopTaskLanguagesTrials.synchronous.choices,[workshopTaskLanguagesTrials.synchronous.answer],"初めには前の刻がありません。"),operationTrial:"fpl-workshop-task-languages-synchronous"},
+   {...scenario("準備も要求もそろっているときだけ信号を出します。どの回路を選びますか？",workshopTaskLanguagesTrials.circuit.choices,[workshopTaskLanguagesTrials.circuit.answer],"片方だけの入力も確かめます。"),operationTrial:"fpl-workshop-task-languages-circuit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
