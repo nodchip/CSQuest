@@ -1147,3 +1147,4 @@ FPL-Semantics:topic:non-core:4.b,workshop-binding-paths,docs/workshop-binding-pa
 FPL-Semantics:outcome:non-core:2,workshop-binding-paths,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,docs/workshop-binding-paths-audit.md
 FPL-Abstraction:topic:ka-core:9,workshop-shared-lanterns,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,docs/workshop-shared-lanterns-audit.md
 FPL-Abstraction:outcome:ka-core:3,workshop-shared-lanterns,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,docs/workshop-shared-lanterns-audit.md
+FPL-Abstraction:topic:ka-core:6,workshop-stored-steps,docs/workshop-stored-steps-audit.md,tests/workshop-stored-steps.test.js,docs/workshop-stored-steps-audit.md

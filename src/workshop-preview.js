@@ -22,6 +22,7 @@ import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
+import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5079,6 +5080,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-stored-steps-update':{button:'workshop-stored-steps-trial',label:'更新する場所と新しい版を比べる',success:'更新の費用と狙いに応じて、同じ箱と新しい版を選べました。',run:workshopStoredStepsTrials.update.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stored-steps-alias':{button:'workshop-stored-steps-trial',label:'古い版を保つために写す枝を選ぶ',success:'変える東の枝を写し、変えない西の枝は共有できました。',run:workshopStoredStepsTrials.alias.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stored-steps-partial':{button:'workshop-stored-steps-trial',label:'途中の合計を保存して使う',success:'加算の回数と保管する合計の数を比べられました。',run:workshopStoredStepsTrials.partial.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stored-steps-invalidation':{button:'workshop-stored-steps-trial',label:'保存した合計を帳面の版に合わせる',success:'保存した合計と入力の版の対応を保てました。',run:workshopStoredStepsTrials.invalidation.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-shared-lanterns-global':{button:'workshop-shared-lanterns-trial',label:'大域の帳面を更新した結果を追う',success:'後の呼び出しが、先に書き換えた値を読むと分かりました。',run:workshopSharedLanternsTrials.global.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の変数を持つ数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-lanterns-alias':{button:'workshop-shared-lanterns-trial',label:'札の別名と箱の複製を比べる',success:'共有している場合だけ、片方からの更新がもう片方に見えました。',run:workshopSharedLanternsTrials.alias.run,draw:drawNoticeLogicTable},

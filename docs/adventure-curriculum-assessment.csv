@@ -1721,3 +1721,4 @@ FPL-Semantics:トピック:Non-core:4b,workshop-binding-paths,検証済み,定�
 FPL-Semantics:学習成果:Non-core:2,workshop-binding-paths,検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
 FPL-Abstraction:トピック:KA Core:9,workshop-shared-lanterns,検証済み,大域の保存値、別々のクロージャが持つ非局所の値、別名で共有する場所への変更を追跡する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合
 FPL-Abstraction:学習成果:KA Core:3,workshop-shared-lanterns,検証済み,連続呼び出しの隠れた依存を、明示の入力と戻り値を呼ぶ側がつなぐ設計で修正する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:6,workshop-stored-steps,検証済み,同じ場所での更新、浅いコピー、変更枝のコピーと共有、再計算と部分和の保存量・加算回数・無効化を比較する。,docs/workshop-stored-steps-audit.md,tests/workshop-stored-steps.test.js,実装時の教材照合

@@ -22,6 +22,7 @@ import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
+import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4257,6 +4258,16 @@ export const newEntrances={
    {...scenario('同じしくみで、工房A用とB用の小さな数取りを別々に作りました。AとBを交互に呼んだとき、どの数が変わりますか？',workshopSharedLanternsTrials.nonlocal.choices,[workshopSharedLanternsTrials.nonlocal.answer],'外側の関数を一度呼ぶごとに、その数取り用の変数が作られます。'),operationTrial:'fpl-workshop-shared-lanterns-nonlocal'},
    {...scenario('一つの箱を二枚の札で呼びます。箱を複製して札をつけた場合と比べると、更新した数はどこから見えますか？',workshopSharedLanternsTrials.alias.choices,[workshopSharedLanternsTrials.alias.answer],'札を増やすことと、札の付いた箱そのものを複製することを分けます。'),operationTrial:'fpl-workshop-shared-lanterns-alias'},
    {...scenario('別々の仕事に同じ10を渡し、順につなぐときだけ前の数を渡したいです。数える巻物をどう直しますか？',workshopSharedLanternsTrials.repair.choices,[workshopSharedLanternsTrials.repair.answer],'巻物が裏で帳面を読む代わりに、何を読んで何を返すかを選びます。'),operationTrial:'fpl-workshop-shared-lanterns-repair'},
+  ]},
+ 'workshop-stored-steps':{region:'workshop',title:'古い帳面と数え直さず使える途中の合計を守る',goal:'どこを写すと古い版が残るか、何を保存すると計算が減るかを調べよう。',person:'lira',
+  endingAlt:'装置の引き出しを並べた工房で、同じ枝の部品を使う二つの花の記録と、途中の種の集計を旅人が比べる。',
+  intro:'東と西の灯りを記録する帳面で、東の数が変わりました。前の帳面を見られるようにしながら、新しい帳面を取り出せるようにしてください。何度も頼まれる途中の合計も、いまの数と合うか確かめましょう。',
+  lesson:'同じ場所を更新すると新しい箱を作らずに済みます。不変の版を保つには、変える枝の道だけを写し、変更しない枝を共有できます。共有する枝を後で直接変更すると、古い版も変わります。途中の計算を保存すると同じ入力で繰り返し使えます。保存する場所が要り、入力が変わったときは計算との対応を保ちます。',
+  scenarios:[
+   {...scenario('前の帳面を使わない日と、前の数も記録に残す日があります。同じ場所への書き込みと、新しい版を作る方法をどう使い分けますか？',workshopStoredStepsTrials.update.choices,[workshopStoredStepsTrials.update.answer],'作る箱の数と、更新後に読める古い数を比べます。'),operationTrial:'fpl-workshop-stored-steps-update'},
+   {...scenario('帳面の外側だけを写してから東の枝を変えると、古い東の数は残りますか？',workshopStoredStepsTrials.alias.choices,[workshopStoredStepsTrials.alias.answer],'外側の箱を写したとき、内側の枝は同じか、別かを確かめます。'),operationTrial:'fpl-workshop-stored-steps-alias'},
+   {...scenario('先頭3件、先頭2件、先頭3件の合計を頼まれました。毎回数える方法と、途中の合計を保存する方法はどう違いますか？',workshopStoredStepsTrials.partial.choices,[workshopStoredStepsTrials.partial.answer],'どちらの結果も比べ、計算した回数と、保存が必要な数を数えます。'),operationTrial:'fpl-workshop-stored-steps-partial'},
+   {...scenario('帳面の最初の数を2から5にしました。前の帳面で保存した途中の合計を、今の合計にも使えますか？',workshopStoredStepsTrials.invalidation.choices,[workshopStoredStepsTrials.invalidation.answer],'保存した合計を作ったときの入力と、新しい版の入力を比べます。'),operationTrial:'fpl-workshop-stored-steps-invalidation'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

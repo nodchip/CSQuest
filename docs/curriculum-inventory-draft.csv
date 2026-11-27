@@ -1147,7 +1147,7 @@ FPL-Abstraction:トピック:KA Core:3a,FPL,FPL-Abstraction,トピック,KA Core
 FPL-Abstraction:トピック:KA Core:3b,FPL,FPL-Abstraction,トピック,KA Core,3b,構文と意味の違い,検証済み,型付きの式で構文解析、型の照合、評価が別々に失敗し得る例を区別する。,coverage-fpl-abstraction.md,13,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:4,FPL,FPL-Abstraction,トピック,KA Core,4,曖昧でなく意味のある文としてのプログラム,検証済み,二通りの読み方を許す規則を、結合と優先順位を定める文法に置き換えて値を確かめる。,coverage-fpl-abstraction.md,14,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:5,FPL,FPL-Abstraction,トピック,KA Core,5,基本的な構成要素・手続き・モジュール・例外,部分,01〜04・197〜199・224・513・583で命令、呼出し、境界、例外、反復子の固定例。全構成の一般的な設計は未評価。,coverage-fpl-abstraction.md,15,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:KA Core:6,FPL,FPL-Abstraction,トピック,KA Core,6,可変・不変、コピーと再利用、部分計算と再計算,部分,590で版の共有、593で不変値と変更、777で結果の再利用。一般の費用・設計は未評価。,coverage-fpl-abstraction.md,16,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:KA Core:6,FPL,FPL-Abstraction,トピック,KA Core,6,可変・不変、コピーと再利用、部分計算と再計算,検証済み,同じ場所での更新、浅いコピー、変更枝のコピーと共有、再計算と部分和の保存量・加算回数・無効化を比較する。,coverage-fpl-abstraction.md,16,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:7,FPL,FPL-Abstraction,トピック,KA Core,7,静的・局所・非局所・大域の変数と課題,検証済み,Cの静的寿命とブロックの可視性を分け、Pythonの局所、非局所、大域に更新が届く例を比較する。,coverage-fpl-abstraction.md,17,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:8,FPL,FPL-Abstraction,トピック,KA Core,8,静的・動的スコープ、可視性と副作用,検証済み,定義の位置と呼び出し元の違い、ブロックの可視性と外側の変数への効果を操作する。[検証記録](endgame-scope-light-audit.md),coverage-fpl-abstraction.md,18,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:9,FPL,FPL-Abstraction,トピック,KA Core,9,非局所・大域・別名による副作用,検証済み,大域の保存値、別々のクロージャが持つ非局所の値、別名で共有する場所への変更を追跡する。,coverage-fpl-abstraction.md,19,原典照合結果は監査記録参照
