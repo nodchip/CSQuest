@@ -156,6 +156,7 @@ import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
+import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3830,6 +3831,16 @@ export const newEntrances={
    {...scenario('遅れて届いたDは、発生時刻2の注文です。二つの区間の数量と代金をどう数えますか？',valleyTimedPricesTrials.buckets.choices,[valleyTimedPricesTrials.buckets.answer],'届いた時刻ではなく、売った時刻がどの区間に入るかを見ます。'),operationTrial:'dm-valley-timed-prices-buckets'},
    {...scenario('元の注文を一行ずつ残し、各行までの束数を添えます。同じ時刻の行もある場合、どう計算しますか？',valleyTimedPricesTrials.window.choices,[valleyTimedPricesTrials.window.answer],'元の行を残して、時刻と注文番号で一行ずつ足します。'),operationTrial:'dm-valley-timed-prices-window'},
    {...scenario('Aを12束に直し、新しいCを7束にする通知が届きました。通知にないBが3束あるとき、どこをどう変えますか？',valleyTimedPricesTrials.merge.choices,[valleyTimedPricesTrials.merge.answer],'すでにある番号への変更、初めての番号の追加、今回の通知にない行を区別します。'),operationTrial:'dm-valley-timed-prices-merge'},
+  ]},
+ 'valley-materialized-counts':{region:'valley',title:'元の台帳を何度も読まずに数える',goal:'保存した集計、条件を重ねる印、概算の箱を使い分けよう。',person:'yuno',
+  endingAlt:'谷の受付で、ユノと旅人が原本の札を保ちながら、手元の集計と小さな数え札を確認する。',
+  intro:'同じ取引を何度も数えるのに時間がかかります。ユノは集計を手元に置き、よく使う条件を印にすることにしました。正確な一覧が要る場合と、件数のおおよその値で足りる場合も分けましょう。',
+  lesson:'実体化ビューは計算した結果を保存します。更新まで古い結果を返す場合があります。ビットマップでは同じ順の行に印を付けて条件を重ねます。HyperLogLog は箱に印の最大を残し、異なる値の個数を概算します。元の行の代わりに使えるかは、新しさや誤差の要件で決まります。',
+  scenarios:[
+   {...scenario('取引を加える前に、最初の区間の合計を保存しました。追加の後に元の記録、前の集計、更新した集計を読むとどうなりますか？',valleyMaterializedCountsTrials.saved.choices,[valleyMaterializedCountsTrials.saved.answer],'同じ時点の集計か分け、調べる行数と結果を比べます。'),operationTrial:'dm-valley-materialized-counts-saved'},
+   {...scenario('行の順をそろえて、西の札と到着済みの札に印を付けました。両方の条件に合う札をどう選びますか？',valleyMaterializedCountsTrials.bitmap.choices,[valleyMaterializedCountsTrials.bitmap.answer],'同じ場所の二つの印を重ね、両方が1の列を調べます。'),operationTrial:'dm-valley-materialized-counts-bitmap'},
+   {...scenario('異なる札の件数を概算する準備をします。頭の二つの印で箱を選んで、残りの印をどう記録しますか？',valleyMaterializedCountsTrials.sketch.choices,[valleyMaterializedCountsTrials.sketch.answer],'残りの先頭から数えた最初の1の位置を、その箱にすでにある値と比べます。'),operationTrial:'dm-valley-materialized-counts-sketch'},
+   {...scenario('件数のおおよその値と、正確な記録の一覧が必要です。いつ保存した要約や概算が使えますか？',valleyMaterializedCountsTrials.choose.choices,[valleyMaterializedCountsTrials.choose.answer],'それぞれの用途で、計算の新しさ、正確さ、読む範囲、使う量を比べます。'),operationTrial:'dm-valley-materialized-counts-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

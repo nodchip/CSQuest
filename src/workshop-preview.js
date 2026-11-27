@@ -156,6 +156,7 @@ import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
+import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5041,6 +5042,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-materialized-counts-saved':{button:'valley-materialized-counts-trial',label:'三つの読取りで集計の値を比べる',success:'更新するまで前の合計を読む場合を区別できました。',run:valleyMaterializedCountsTrials.saved.run,draw:drawNoticeLogicTable},
+ 'dm-valley-materialized-counts-bitmap':{button:'valley-materialized-counts-trial',label:'二つの条件の印を重ねる',success:'同じ札に二つの印が付いた場合を選べました。',run:valleyMaterializedCountsTrials.bitmap.run,draw:drawNoticeLogicTable},
+ 'dm-valley-materialized-counts-sketch':{button:'valley-materialized-counts-trial',label:'箱ごとの印がどう変わるか試す',success:'同じ札を再び見ても最大が増えないことを確認しました。',run:valleyMaterializedCountsTrials.sketch.run,draw:drawNoticeLogicTable},
+ 'dm-valley-materialized-counts-choose':{button:'valley-materialized-counts-trial',label:'使う仕組みと誤差の目安を選ぶ',success:'要約や概算を使える場合と、元を確かめる場合を区別できました。',run:valleyMaterializedCountsTrials.choose.run,draw:drawNoticeLogicTable},
+
  'dm-valley-timed-prices-atTime':{button:'valley-timed-prices-trial',label:'四件の注文と単価を照合する',success:'同時刻の照合と、その時点で有効な単価を選ぶ照合を区別できました。',run:valleyTimedPricesTrials.atTime.run,draw:drawNoticeLogicTable},
  'dm-valley-timed-prices-buckets':{button:'valley-timed-prices-trial',label:'二つの区間の束数と代金を比べる',success:'発生の時刻と単価を使って、遅れた注文を数えられました。',run:valleyTimedPricesTrials.buckets.run,draw:drawNoticeLogicTable},
  'dm-valley-timed-prices-window':{button:'valley-timed-prices-trial',label:'注文ごとの累計を表示する',success:'それぞれの行に対応した累計を確かめました。',run:valleyTimedPricesTrials.window.run,draw:drawNoticeLogicTable},
