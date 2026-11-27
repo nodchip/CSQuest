@@ -42,6 +42,7 @@ import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
+import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5099,6 +5100,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-guest-machines-loading':{button:'workshop-guest-machines-trial',label:'仮想機械が読み込む段階を分ける',success:'読み込み、検査、初期化を順に確かめられました。',run:workshopGuestMachinesTrials.loading.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guest-machines-check':{button:'workshop-guest-machines-trial',label:'命令に必要な型を検査する',success:'値の種類や個数が足りない命令を、開始する前に区別できました。',run:workshopGuestMachinesTrials.check.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guest-machines-threads':{button:'workshop-guest-machines-trial',label:'実行ごとの枠と共有する箱を調べる',success:'局所の値は別々に保ち、共有の箱への書き込みを順に進められました。',run:workshopGuestMachinesTrials.threads.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guest-machines-access':{button:'workshop-guest-machines-trial',label:'外へ出る操作を一つにしぼる',success:'部品が伝える知らせを受け取りながら、使わせる操作を決められました。',run:workshopGuestMachinesTrials.access.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-exchanged-tiles-agreement':{button:'workshop-exchanged-tiles-trial',label:'二つの言語で引数の約束をそろえる',success:'行への参照と行数を渡し、合計を正しい型で受け取れました。',run:workshopExchangedTilesTrials.agreement.run,draw:drawNoticeLogicTable},
  'fpl-workshop-exchanged-tiles-layout':{button:'workshop-exchanged-tiles-trial',label:'配列の位置と中身を調べる',success:'行の幅と一つの要素の幅で、値5の置き場所を確かめました。',run:workshopExchangedTilesTrials.layout.run,draw:drawNoticeLogicTable},
  'fpl-workshop-exchanged-tiles-endianness':{button:'workshop-exchanged-tiles-trial',label:'バイト順をそろえて値を読む',success:'同じ札の並びでも、重みの約束で値が変わると分かりました。',run:workshopExchangedTilesTrials.endianness.run,draw:drawNoticeLogicTable},

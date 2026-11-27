@@ -1431,14 +1431,14 @@ FPL-Run-Time:トピック:Non-core:10,FPL,FPL-Run-Time,トピック,Non-core,10,
 FPL-Run-Time:トピック:Non-core:11,FPL,FPL-Run-Time,トピック,Non-core,11,言語間相互運用・引数とデータ表現,検証済み,PythonとC間で配列の参照、行数、戻り値を扱い、共通の配置とバイト順を子項目で確認する。[検証記録](workshop-exchanged-tiles-audit.md),coverage-fpl-run-time.md,19,原典照合結果は監査記録参照・親子重複候補
 FPL-Run-Time:トピック:Non-core:11a,FPL,FPL-Run-Time,トピック,Non-core,11a,バイト順,検証済み,同じ12 34を異なる順で解釈して4660・13330を得、メモリで使う順と送り先の約束を区別する。,coverage-fpl-run-time.md,20,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:11b,FPL,FPL-Run-Time,トピック,Non-core,11b,配列等の複合データ配置,検証済み,Cの16ビットの二次元配列をPythonから渡し、行と列の位置・行数と、行間隔6バイトを照合する。,coverage-fpl-run-time.md,21,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:12,FPL,FPL-Run-Time,トピック,Non-core,12,クラスロード・スレッド・セキュリティ検査等の VM 機能,部分,787で仮想機械向け中間コードと対応する実行環境の固定模型。実 VM の各機能は未評価。,coverage-fpl-run-time.md,22,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:13,FPL,FPL-Run-Time,トピック,Non-core,13,サンドボックス,部分,依頼1207で固定 iframe のオリジン設定と親文書へのアクセスを実際に比較。実行環境全般や完全な隔離は未評価。,coverage-fpl-run-time.md,23,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:12,FPL,FPL-Run-Time,トピック,Non-core,12,クラスロード・スレッド・セキュリティ検査等の VM 機能,検証済み,クラスのロード・リンク・初期化、型やスタックの検証、各スレッドの枠と共有更新を区別する。,coverage-fpl-run-time.md,22,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:13,FPL,FPL-Run-Time,トピック,Non-core,13,サンドボックス,検証済み,受け取ったWebAssemblyをホストの操作から分け、一つの許可した外部関数だけを渡す。,coverage-fpl-run-time.md,23,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:1,FPL,FPL-Run-Time,学習成果,Non-core,1,自動メモリ管理の利点と限界,ゲーム内の代替評価を検証済み,手動で全ての使用終了時点を決めずに回収する利点と、停止や記憶、自動では回収時点を選べない制約を比べる。,coverage-fpl-run-time.md,29,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:2,FPL,FPL-Run-Time,学習成果,Non-core,2,オブジェクトと活性化記録のメタデータの用途,ゲーム内の代替評価を検証済み,クラスの選択、配列長、戻り先とフレームポインタそれぞれの役割を例で選ぶ。,coverage-fpl-run-time.md,30,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:3,FPL,FPL-Run-Time,学習成果,Non-core,3,静的・スタック・ヒープ割当ての比較,ゲーム内の代替評価を検証済み,呼出しの前後で静的・局所・ヒープのデータが作られ、残る期間を比べる。,coverage-fpl-run-time.md,31,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:4,FPL,FPL-Run-Time,学習成果,Non-core,4,復帰時に解放できないデータと回収の必要性,ゲーム内の代替評価を検証済み,返された関数から読み続ける捕捉環境を例に、枠の終了と必要な値が届かなくなる時点を区別する。,coverage-fpl-run-time.md,32,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:5,FPL,FPL-Run-Time,学習成果,Non-core,5,JIT・動的再コンパイルの利点・欠点,ゲーム内の代替評価を検証済み,安定する場合と入力が変わる場合の準備・実行・頻繁な再コンパイルの費用、状態の復元と追加記憶を比較する。,coverage-fpl-run-time.md,33,原典照合結果は監査記録参照
-FPL-Run-Time:学習成果:Non-core:6,FPL,FPL-Run-Time,学習成果,Non-core,6,移動コードのサンドボックス,部分,依頼1207で固定コードの実行と親文書へのアクセス制限を比較。外部コードの取得・安全性の保証は未評価。,coverage-fpl-run-time.md,34,原典照合結果は監査記録参照
+FPL-Run-Time:学習成果:Non-core:6,FPL,FPL-Run-Time,学習成果,Non-core,6,移動コードのサンドボックス,ゲーム内の代替評価を検証済み,別の工房から来たコードの内部動作と外部への機能を分け、何も渡さない場合と限定した関数だけを渡す場合を比べる。,coverage-fpl-run-time.md,34,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:7,FPL,FPL-Run-Time,学習成果,Non-core,7,現代の言語実行時システムのサービス,ゲーム内の代替評価を検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,coverage-fpl-run-time.md,35,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:1,FPL,FPL-Scripting,トピック,CS Core,1,エラー・例外処理,部分,依頼151で失敗と空入力、152で終了状態を比較。一般の例外処理は未評価。,coverage-fpl-scripting.md,9,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:2,FPL,FPL-Scripting,トピック,CS Core,2,パイプ,部分,151で固定の処理を連結し、152で出口の変更順と３係の pipefail を比較。実際の並行実行やファイル書込みは未評価。,coverage-fpl-scripting.md,10,原典照合結果は監査記録参照

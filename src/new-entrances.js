@@ -42,6 +42,7 @@ import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
 import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
+import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4477,6 +4478,16 @@ export const newEntrances={
    {...scenario('数が1、2、3と4、5、6の二行です。一つ2バイトで行ごとに並べたら、2行目の真ん中は先頭からどれだけ先ですか？',workshopExchangedTilesTrials.layout.choices,[workshopExchangedTilesTrials.layout.answer],'前の行を一つ飛ばし、その行で目的の列まで進みます。'),operationTrial:'fpl-workshop-exchanged-tiles-layout'},
    {...scenario('二枚の札に 12 34 と16進で書かれています。どちらが上位かを変えると、全体でいくつになりますか？',workshopExchangedTilesTrials.endianness.choices,[workshopExchangedTilesTrials.endianness.answer],'上位にした札は重み256、下位の札は重み1で読みます。'),operationTrial:'fpl-workshop-exchanged-tiles-endianness'},
    {...scenario('同じ工房でCを呼ぶ場合と、遠くへ箱の内容を伝える場合があります。箱の場所をそのまま渡して読めますか？',workshopExchangedTilesTrials.transfer.choices,[workshopExchangedTilesTrials.transfer.answer],'呼ぶ側と呼ばれた側が同じ記憶を使うかどうかを確かめます。'),operationTrial:'fpl-workshop-exchanged-tiles-transfer'},
+  ]},
+ 'workshop-guest-machines':{region:'workshop',title:'届いた道具を囲いの中で試す',goal:'命令を調べ、別々の仕事の枠を用意し、外にできることを絞ろう。',person:'lira',
+  endingAlt:'旅人とリラが小さく囲った舞台に灯りを渡し、必要な入口だけ開けて動きを確かめる。',
+  intro:'旅先の工房から、灯りを試せる部品が届きました。何をする命令か、安全に使える形かを先に調べます。部品が必要な知らせだけを届けられるようにし、工房のほかの仕事と分けて試してください。',
+  lesson:'仮想機械は、コードを読み込み、命令が準備できる形かを検査します。実行の流れごとに枠があっても、共有の値には同期が必要なときがあります。外から届いたコードはサンドボックスへ置き、外に対して使える操作を必要なものだけにできます。実行時間や記憶の上限も別に考えます。',
+  scenarios:[
+   {...scenario('Lampのクラスを使います。ロード、命令を検査するリンク、初期化はいつどんな仕事をしますか？',workshopGuestMachinesTrials.loading.choices,[workshopGuestMachinesTrials.loading.answer],'定義を読み、使える準備をし、必要なときに最初の値を用意します。'),operationTrial:'fpl-workshop-guest-machines-loading'},
+   {...scenario('この仮想機械の足し算にはIntが二つ要ります。IntとInt、IntとRef、Int一つの札は検査に通りますか？',workshopGuestMachinesTrials.check.choices,[workshopGuestMachinesTrials.check.answer],'動かす前に、命令が必要な値の種類と個数を調べます。'),operationTrial:'fpl-workshop-guest-machines-check'},
+   {...scenario('仕事AとBは別々の枠に2と3を持ちます。二人が同じ箱の数に足すには、どう進めますか？',workshopGuestMachinesTrials.threads.choices,[workshopGuestMachinesTrials.threads.answer],'各仕事だけが使う枠と、二つの仕事が触れる箱を分けます。'),operationTrial:'fpl-workshop-guest-machines-threads'},
+   {...scenario('届いた部品は emit で知らせを出します。元の工房にある道具をどれだけ使えるようにしますか？',workshopGuestMachinesTrials.access.choices,[workshopGuestMachinesTrials.access.answer],'部品が実行に必要とする操作と、元の工房だけが使う操作を分けます。'),operationTrial:'fpl-workshop-guest-machines-access'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

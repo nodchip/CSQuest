@@ -1762,3 +1762,6 @@ FPL-Run-Time:トピック:Non-core:9,workshop-recompiling-tools,検証済み,実
 FPL-Run-Time:学習成果:Non-core:5,workshop-recompiling-tools,検証済み,安定する場合と入力が変わる場合の準備・実行・頻繁な再コンパイルの費用、状態の復元と追加記憶を比較する。,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:11a,workshop-exchanged-tiles,検証済み,同じ12 34を異なる順で解釈して4660・13330を得、メモリで使う順と送り先の約束を区別する。,docs/workshop-exchanged-tiles-audit.md,tests/workshop-exchanged-tiles.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:11b,workshop-exchanged-tiles,検証済み,Cの16ビットの二次元配列をPythonから渡し、行と列の位置・行数と、行間隔6バイトを照合する。,docs/workshop-exchanged-tiles-audit.md,tests/workshop-exchanged-tiles.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:12,workshop-guest-machines,検証済み,クラスのロード・リンク・初期化、型やスタックの検証、各スレッドの枠と共有更新を区別する。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:13,workshop-guest-machines,検証済み,受け取ったWebAssemblyをホストの操作から分け、一つの許可した外部関数だけを渡す。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
+FPL-Run-Time:学習成果:Non-core:6,workshop-guest-machines,検証済み,別の工房から来たコードの内部動作と外部への機能を分け、何も渡さない場合と限定した関数だけを渡す場合を比べる。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
