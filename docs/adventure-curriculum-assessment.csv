@@ -1308,3 +1308,9 @@ MSF-Discrete:学習成果:CS Core:2c,garden-trellis-recurrences,検証済み,３
 MSF-Discrete:学習成果:CS Core:2d,garden-trellis-recurrences,検証済み,最後の動きが１段か２段かで重複なく区別し、空の１通りを含む基底と漸化式を選ぶ。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:2e,garden-trellis-recurrences,検証済み,与えた二つの再帰呼び出しとその場の１回から T(n) を作り、有限の表から予想した式を帰納法で確かめる。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:3e,garden-trellis-recurrences,検証済み,木の再帰的な定義を、葉の基底と左右それぞれに仮定を使う構造的帰納法に対応づける。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:3,garden-tile-proofs,検証済み,偶奇、無理数、敷石と部品の例を直接・対偶・背理・普通と強い帰納法で比較。構造的帰納法は花の棚でも扱う。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3a,garden-tile-proofs,検証済み,定義からの組み立て、否定からの矛盾、どの段を仮定するかで証明法を判別する。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3b,garden-tile-proofs,検証済み,奇数の和、互いに素な比の仮定、帰納法の基底と更新を札で区別する。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3c,garden-tile-proofs,検証済み,直接証明と背理法は順序札を並べ、二種類の帰納法の仮定と結論を選ぶ。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3d,garden-tile-proofs,検証済み,定義、矛盾、一段前、四段前という使える手がかりを四つの証明法に対応づける。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3f,garden-tile-proofs,検証済み,一つ前と四つ前を使う二例と、すべての小さい場合を普通の帰納法の主張にまとめる方法を比べる。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合

@@ -735,3 +735,9 @@ MSF-Discrete:outcome:cs-core:2.c,garden-trellis-recurrences,docs/garden-trellis-
 MSF-Discrete:outcome:cs-core:2.d,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
 MSF-Discrete:outcome:cs-core:2.e,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
 MSF-Discrete:outcome:cs-core:3.e,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:topic:cs-core:3,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:outcome:cs-core:3.a,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:outcome:cs-core:3.b,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:outcome:cs-core:3.c,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:outcome:cs-core:3.d,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:outcome:cs-core:3.f,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md

@@ -42,6 +42,7 @@ import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
 import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patterns.js';
 import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recurrences.js';
+import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4993,6 +4994,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-tile-proof-direct':{button:'garden-tile-proofs-trial',label:'二つの奇数を足す順序を確かめる',success:'奇数の和が偶数になることを直接証明できました',run:tileProofTrials.direct.run},
+ 'msf-tile-proof-parity':{button:'garden-tile-proofs-trial',label:'元の主張と対偶を照らし合わせる',success:'逆と対偶を区別して偶奇を証明できました',run:tileProofTrials.parity.run},
+ 'msf-tile-proof-contradiction':{button:'garden-tile-proofs-trial',label:'対角線の仮定から矛盾を確かめる',success:'対角線の長さを分数で表せないことを示せました',run:tileProofTrials.contradiction.run},
+ 'msf-tile-proof-ordinary':{button:'garden-tile-proofs-trial',label:'一段ずつ正方形を広げる',success:'普通の帰納法の基底と一段の更新を確かめられました',run:tileProofTrials.ordinary.run},
+ 'msf-tile-proof-strong':{button:'garden-tile-proofs-trial',label:'基底の四つと、四つ前からの更新を試す',success:'強い帰納法で作れる長さを確かめられました',run:tileProofTrials.strong.run,draw:drawTileLengths},
+ 'msf-tile-proof-choose':{button:'garden-tile-proofs-trial',label:'問題と証明の組を照らし合わせる',success:'使う仮定に合わせて証明法を選べました',run:tileProofTrials.choose.run},
  'msf-trellis-structures':{button:'garden-trellis-recurrences-trial',label:'二つの小さな木から大きな木を作る',success:'木の再帰的な作り方に沿って葉と分岐を数えられました',run:trellisRecurrenceTrials.structures.run},
  'msf-trellis-structural':{button:'garden-trellis-recurrences-trial',label:'葉の条件を左右の木から確かめる',success:'木の作り方と構造的帰納法の関係を確かめられました',run:trellisRecurrenceTrials.structural.run},
  'msf-trellis-stairs':{button:'garden-trellis-recurrences-trial',label:'最後の一歩で登り方を分ける',success:'小さい問題から登り方を数える漸化式を作れました',run:trellisRecurrenceTrials.stairs.run,draw:drawTrellisNumbers},

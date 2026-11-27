@@ -75,7 +75,7 @@ const chains={
   ['requirements','study-review','ethics','privacy']
  ],
  garden:[
-  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14','local-16','local-18','local-20','local-22'],
+  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14','local-16','local-18','local-20','local-22','local-24'],
   ['local-2','vector','lightdot','matrix','spanjourney','eigenjourney','svdjourney','rayprojection','color','image','pixelwindow','depth'],
   ['quantifiers','relations','logic-rules','garden-advanced','constraint','flowerunion','squareinduction','modulo-wheel']
  ],

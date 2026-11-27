@@ -42,6 +42,7 @@ import {mirrorArmTrials} from './observatory-mirror-arm.js';
 import {flowerRouteTrials} from './garden-flower-routes.js';
 import {infinitePlantTrials} from './garden-infinite-patterns.js';
 import {trellisRecurrenceTrials} from './garden-trellis-recurrences.js';
+import {tileProofTrials} from './garden-tile-proofs.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2668,6 +2669,18 @@ export const newEntrances={
    {...scenario('木の飾りは最初 A₀=1 個です。次の段では前の段の数を３倍し、２個足します。前の値を毎回求めずに i 段目の数を出すには、式をどのように変えますか？',trellisRecurrenceTrials.solve.choices,[trellisRecurrenceTrials.solve.answer],'両辺に１を足すと、前の段と今の段の間に一定の倍率ができます。'),operationTrial:'msf-trellis-solve'},
    {...scenario('点検する札の枚数 n は２のべき乗です。命令札の手順が最初の呼び出しを含めて何回呼ばれるか、n を使った漸化式にします。',trellisRecurrenceTrials.code.choices,[trellisRecurrenceTrials.code.answer],'今の呼び出しの点検を１回数え、左右で始まる呼び出しも足します。'),instructions:['inspect(n) を始めたら、この場所の札を一回点検する','もし n = 1 なら、ここで呼び出しを終える','inspect(n/2) を左の棚で呼ぶ','inspect(n/2) を右の棚で呼ぶ'],operationTrial:'msf-trellis-code'},
    {...sequence('表から、札が n 枚のとき点検回数は 2n−1 と予想しました。n が２のべき乗の全ての場合について、式を確かめる札を順番に選んでください。',trellisRecurrenceTrials.proof.choices,trellisRecurrenceTrials.proof.answer,'一枚の場合から始め、半分で成り立つ式を左右の両方に使います。'),operationTrial:'msf-trellis-proof'},
+  ]},
+ 'garden-tile-proofs':{region:'garden',title:'庭の敷石がぴたりと合う理由を示す',goal:'石の数や長さに関する決まりを、証明の札で確かめる',person:'nagi',
+  endingAlt:'ナギと仲間が庭園の門のそばで、正方形の敷石と木の部品をぴたりと揃える',
+  intro:'庭の入り口に石を敷きたいんだ。並べてうまくいったとき、その一例から分かることと、どんな数や長さでも言えることを区別しよう。',
+  lesson:'直接証明では仮定から結論を導き、背理法では結論を否定して矛盾を導きます。帰納法では基底から次の場合を作ります。一つ前を使う普通の帰納法と、必要な小さい場合を使う強い帰納法を、問題に合わせて選びます。',
+  scenarios:[
+   {...sequence('奇数の数だけ石を置いた二つの列を、一つにつなげます。全部の石が必ず二枚ずつに分けられると、奇数の定義を使って示してください。札を順に選びます。',tileProofTrials.direct.choices,tileProofTrials.direct.answer,'最初の二つの数を、２の整数倍に１を足した形で表します。'),operationTrial:'msf-tile-proof-direct'},
+   {...scenario('整数 n の二乗が偶数なら、n も偶数だと示したいそうです。対偶を作って証明するには、どんな主張を確かめますか？',tileProofTrials.parity.choices,[tileProofTrials.parity.answer],'元の結論を否定したことから始め、元の仮定の否定につなげます。'),operationTrial:'msf-tile-proof-parity'},
+   {...sequence('一辺１の正方形を作り、対角線の長さ √2 が分数で表せるか調べます。互いに素な分数を仮定して背理法で示す札を、順に並べてください。',tileProofTrials.contradiction.choices,tileProofTrials.contradiction.answer,'前に確かめた性質を p² と q² に使い、分数を約分できないことと比べます。'),operationTrial:'msf-tile-proof-contradiction'},
+   {...scenario('１、３、５、…枚の石を順に足して正方形を大きくします。最初の n 個の奇数の和は n² になると、普通の帰納法でどう示しますか？',tileProofTrials.ordinary.choices,[tileProofTrials.ordinary.answer],'石が０枚のときから始め、k 段までの和に次の奇数を足します。'),operationTrial:'msf-tile-proof-ordinary'},
+   {...scenario('長さ４と７の部品だけで、18以上の整数の長さを作れると示します。必要な長さが一つ前の結果だけでは得られないとき、どのような帰納法の仮定を使いますか？',tileProofTrials.strong.choices,[tileProofTrials.strong.answer],'今より４短いものを作ってから、長さ４の部品を一つ足します。どこからこれを使えるか調べます。'),operationTrial:'msf-tile-proof-strong'},
+   {...scenario('今日の四つの作業について、ナギが証明の手順を一つずつ記録します。どんな仮定を使ったかと、使った証明法の組を選んでください。',tileProofTrials.choose.choices,[tileProofTrials.choose.answer],'定義を使って進む、反対から矛盾を出す、前の結果を使って次を作るという違いを比べます。'),operationTrial:'msf-tile-proof-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
