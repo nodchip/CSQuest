@@ -1299,3 +1299,5 @@ MSF-Discrete:学習成果:CS Core:1a,garden-flower-routes,検証済み,元と部
 MSF-Discrete:学習成果:CS Core:1b,garden-flower-routes,検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:1c,garden-flower-routes,検証済み,花の種類を集合、村と許される色を関係、色別の時刻と村別の色を合成可能な関数として扱う。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:1d,garden-flower-routes,検証済み,重ならない二種類を和の法則、花壇を区別した直積を積の法則、三花壇の種類数を包除で求める。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:1,garden-infinite-patterns,検証済み,花の札と配達の依頼で集合・関係・関数を扱い、有限の大きさと、正の整数で挙げられるかによる無限集合の大きさを比較する。,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:1e,garden-infinite-patterns,検証済み,最後がある札、偶数と有理数の列挙、無限二色列の対角線論法と三進小数を比較する。,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,実装時の教材照合

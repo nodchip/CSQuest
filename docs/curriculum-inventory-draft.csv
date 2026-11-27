@@ -2183,7 +2183,7 @@ MSF-Calculus:学習成果:KA Core:6c,MSF,MSF-Calculus,学習成果,KA Core,6c,�
 MSF-Calculus:学習成果:KA Core:7a,MSF,MSF-Calculus,学習成果,KA Core,7a,積分にオイラー法を適用,ゲーム内の代替評価を検証済み,時間だけに依存する導関数 t² を左端で積み上げ、分割を変えて厳密値に近づく様子を確認する。,coverage-msf-calculus.md,44,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:7b,MSF,MSF-Calculus,学習成果,KA Core,7b,一変数の微分方程式にオイラー法を適用,ゲーム内の代替評価を検証済み,冷却の初期値問題で更新倍率の符号と大きさを使い、刻み幅ごとの安定性や近似値を比べる。,coverage-msf-calculus.md,45,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:7c,MSF,MSF-Calculus,学習成果,KA Core,7c,複数変数の微分方程式にオイラー法を適用,ゲーム内の代替評価を検証済み,回転の連立方程式を二座標同時に更新し、近似の半径を厳密な円の半径と比較する。,coverage-msf-calculus.md,46,原典照合結果は監査記録参照
-MSF-Discrete:トピック:CS Core / KA Core:1,MSF,MSF-Discrete,トピック,CS Core / KA Core,1,集合・関係・関数・濃度,部分,46・401〜403で有限集合、写像と対角線の例。一般の構築・証明は未評価。,coverage-msf-discrete.md,9,原典照合結果は監査記録参照
+MSF-Discrete:トピック:CS Core / KA Core:1,MSF,MSF-Discrete,トピック,CS Core / KA Core,1,集合・関係・関数・濃度,検証済み,花の札と配達の依頼で集合・関係・関数を扱い、有限の大きさと、正の整数で挙げられるかによる無限集合の大きさを比較する。,coverage-msf-discrete.md,9,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:2,MSF,MSF-Discrete,トピック,CS Core / KA Core,2,再帰的な数学的定義,部分,33・408で並べ方と階段の数え上げ。一般の構造・漸化式は未評価。,coverage-msf-discrete.md,10,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:3,MSF,MSF-Discrete,トピック,CS Core / KA Core,3,帰納法・背理法等の証明法,部分,95・400・407で帰納と鳩の巣の例。一般的な証明の構築は未評価。,coverage-msf-discrete.md,11,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:4,MSF,MSF-Discrete,トピック,CS Core / KA Core,4,順列・組合せ・数え上げ・鳩の巣原理,部分,33・46・400・404で固定例。一般の数え上げと証明は未評価。,coverage-msf-discrete.md,12,原典照合結果は監査記録参照
@@ -2195,7 +2195,7 @@ MSF-Discrete:学習成果:CS Core:1a,MSF,MSF-Discrete,学習成果,CS Core,1a,�
 MSF-Discrete:学習成果:CS Core:1b,MSF,MSF-Discrete,学習成果,CS Core,1b,集合・関数・関係の操作,ゲーム内の代替評価を検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,coverage-msf-discrete.md,23,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1c,MSF,MSF-Discrete,学習成果,CS Core,1c,具体例をモデルに対応づけ解釈,ゲーム内の代替評価を検証済み,花の種類を集合、村と許される色を関係、色別の時刻と村別の色を合成可能な関数として扱う。,coverage-msf-discrete.md,24,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1d,MSF,MSF-Discrete,学習成果,CS Core,1d,有限集合の大きさ、和・積・包除,ゲーム内の代替評価を検証済み,重ならない二種類を和の法則、花壇を区別した直積を積の法則、三花壇の種類数を包除で求める。,coverage-msf-discrete.md,25,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:1e,MSF,MSF-Discrete,学習成果,CS Core,1e,有限・可算・非可算の区別,部分,403で偶数との対応と対角線の例。一般の集合と自由な説明は未評価。,coverage-msf-discrete.md,26,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:1e,MSF,MSF-Discrete,学習成果,CS Core,1e,有限・可算・非可算の区別,ゲーム内の代替評価を検証済み,最後がある札、偶数と有理数の列挙、無限二色列の対角線論法と三進小数を比較する。,coverage-msf-discrete.md,26,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:2a,MSF,MSF-Discrete,学習成果,CS Core,2a,再帰定義の適用,部分,408で階段の道順。構文木など他の構造は未評価。,coverage-msf-discrete.md,27,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:2b,MSF,MSF-Discrete,学習成果,CS Core,2b,再帰定義に関する帰納的証明,部分,95・407で帰納段階を選ぶ例。一般の構造や自由な証明は未評価。,coverage-msf-discrete.md,28,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:2c,MSF,MSF-Discrete,学習成果,CS Core,2c,基本的な漸化式の解法,部分,408・409で固定した漸化式。多様な式の解法は未評価。,coverage-msf-discrete.md,29,原典照合結果は監査記録参照

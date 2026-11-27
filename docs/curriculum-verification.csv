@@ -726,3 +726,5 @@ MSF-Discrete:outcome:cs-core:1.a,garden-flower-routes,docs/garden-flower-routes-
 MSF-Discrete:outcome:cs-core:1.b,garden-flower-routes,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,docs/garden-flower-routes-audit.md
 MSF-Discrete:outcome:cs-core:1.c,garden-flower-routes,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,docs/garden-flower-routes-audit.md
 MSF-Discrete:outcome:cs-core:1.d,garden-flower-routes,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,docs/garden-flower-routes-audit.md
+MSF-Discrete:topic:cs-core:1,garden-infinite-patterns,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,docs/garden-infinite-patterns-audit.md
+MSF-Discrete:outcome:cs-core:1.e,garden-infinite-patterns,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,docs/garden-infinite-patterns-audit.md

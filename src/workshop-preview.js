@@ -40,6 +40,7 @@ import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
 import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
+import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patterns.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4991,6 +4992,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-infinite-plant-sizes':{button:'garden-infinite-patterns-trial',label:'番号を偶数の札に対応づける',success:'有限の集まりと可算無限の集まりを区別できました',run:infinitePlantTrials.sizes.run},
+ 'msf-infinite-plant-ratios':{button:'garden-infinite-patterns-trial',label:'分数を有限の段に分けて並べる',success:'全ての有理数に番号が付くことを確かめられました',run:infinitePlantTrials.ratios.run,draw:drawInfinitePlantRows},
+ 'msf-infinite-plant-strings':{button:'garden-infinite-patterns-trial',label:'長さがある並びを段に分ける',success:'任意の有限長と無限に続く長さを区別できました',run:infinitePlantTrials.strings.run},
+ 'msf-infinite-plant-diagonal':{button:'garden-infinite-patterns-trial',label:'対角線の色で新しい並びを作る',success:'各行と異なる位置を持つ並びを作れました',run:infinitePlantTrials.diagonal.run,draw:drawInfinitePlantRows},
+ 'msf-infinite-plant-proof':{button:'garden-infinite-patterns-trial',label:'無限の一覧と反例の順を確かめる',success:'どんな一覧にも載らない並びがあると示せました',run:infinitePlantTrials.proof.run},
+ 'msf-infinite-plant-real':{button:'garden-infinite-patterns-trial',label:'三進小数で並びと数を比べる',success:'可算無限と非可算を例で見分けられました',run:infinitePlantTrials.real.run},
  'msf-flower-route-members':{button:'garden-flower-routes-trial',label:'札と札の集まりを見比べる',success:'集合の元と部分集合を区別できました',run:flowerRouteTrials.members.run},
  'msf-flower-route-operations':{button:'garden-flower-routes-trial',label:'三つの条件で札を仕分ける',success:'共通部分・差集合・補集合を求められました',run:flowerRouteTrials.operations.run,draw:drawFlowerRouteRecords},
  'msf-flower-route-counts':{button:'garden-flower-routes-trial',label:'重なった札を数え直す',success:'包除原理で花の種類数を求められました',run:flowerRouteTrials.counts.run},

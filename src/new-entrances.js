@@ -40,6 +40,7 @@ import {lensBalanceTrials} from './observatory-lens-balance.js';
 import {windSimulationTrials} from './observatory-wind-simulation.js';
 import {mirrorArmTrials} from './observatory-mirror-arm.js';
 import {flowerRouteTrials} from './garden-flower-routes.js';
+import {infinitePlantTrials} from './garden-infinite-patterns.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2642,6 +2643,18 @@ export const newEntrances={
    {...scenario('今度はⅠかⅡの片方だけにある札の数と、ⅠとⅡから一枚ずつ取る組の数が知りたいそうです。組は一番目をⅠ、二番目をⅡと区別します。どの計算ですか？',flowerRouteTrials.tagged.choices,[flowerRouteTrials.tagged.answer],'「一方だけ」の二組は重なりません。「一枚ずつ」なら選び方を組み合わせます。'),operationTrial:'msf-flower-route-tagged'},
    {...scenario('花の種類を札で記録したあと、届けられる花の色を村ごとに調べました。北には赤と青を届けられます。東には白、南には届けられる色がまだありません。この情報をどう記録しますか？',flowerRouteTrials.relation.choices,[flowerRouteTrials.relation.answer],'一つの村から何本の結びつきが出るかを調べ、関数の条件と比べます。'),operationTrial:'msf-flower-route-relation'},
    {...scenario('次は各村に一色ずつ届ける別の計画です。荷札の色が一つに決まり、北と東は赤、南は青です。赤なら朝、青なら昼、白なら夕に届けます。二つの規則をつなげると、どんな時刻になりますか？',flowerRouteTrials.compose.choices,[flowerRouteTrials.compose.answer],'村から色を求め、その色を次の規則に渡します。赤から元の村が一つに決まるかも考えます。'),operationTrial:'msf-flower-route-compose'},
+  ]},
+ 'garden-infinite-patterns':{region:'garden',title:'終わりのない花の並びを数える',goal:'数えられる並びと、どんな一覧にも入りきらない並びを見分ける',person:'nagi',
+  endingAlt:'ナギと仲間が、奥まで続く花の列のそばに、どの列とも色が異なる花の列を植える',
+  intro:'白と紫の花を、並びを変えながら植えてみよう。列をずっと伸ばせるとしたら、全ての並びに番号を付けられるかな。',
+  lesson:'可算無限の集まりでは、正の整数と各元を一対一に対応づけられます。無限に続く二色の並びは、一覧の対角線の色を反転するとどの行とも違う並びができるので、全てに番号を付けることはできません。',
+  scenarios:[
+   {...scenario('番号札が１から６までの花壇と、番号が１、２、３、…と限りなく続く庭を考えます。後者で偶数の札だけ取り出すと、全ての番号札と同じ数だけあると言えるでしょうか？',infinitePlantTrials.sizes.choices,[infinitePlantTrials.sizes.answer],'正の整数 n に偶数 2n を対応させ、逆向きにも一つに決められるか考えます。'),operationTrial:'msf-infinite-plant-sizes'},
+   {...scenario('花の水やりの比を分数で書きます。すべての有理数に重複のない番号を付けたいとき、分子 p と分母 q の組をどんな順で調べますか？',infinitePlantTrials.ratios.choices,[infinitePlantTrials.ratios.answer],'項目が無限にある一段を先に終えるのは無理です。候補が有限の段に分けます。'),operationTrial:'msf-infinite-plant-ratios'},
+   {...scenario('白い花を０、紫の花を１とします。どこかで終わる並びと、終わりがなく続く並びを比べます。どんな長さでもよいとして、それぞれを長さ順に並べられるでしょうか？',infinitePlantTrials.strings.choices,[infinitePlantTrials.strings.answer],'何色で終わるかを決められる並びは、一つの長さの段に入れられます。'),operationTrial:'msf-infinite-plant-strings'},
+   {...scenario('終わりなく続く並びを一行ずつ記録しました。１行目からの先頭４色は 0100、1110、1011、0110。各行と一か所ずつ違う一つの並びを作ります。先頭４色はどうしますか？',infinitePlantTrials.diagonal.choices,[infinitePlantTrials.diagonal.answer],'行番号と同じ位置の色を読んで反転させます。'),operationTrial:'msf-infinite-plant-diagonal'},
+   {...sequence('今度は行も並びの長さも無限です。全ての並びを１、２、３、…と数えられるという仮定に、反例を示す順に札を選んでください。',infinitePlantTrials.proof.choices,infinitePlantTrials.proof.answer,'全体を挙げたと仮定し、それぞれの行と異なる位置のある一つの並びを作ります。'),operationTrial:'msf-infinite-plant-proof'},
+   {...scenario('二色の並びを三進小数にします。白い花の桁は０、紫の花の桁は２です。違う並びが違う数になるのはなぜでしょうか。実数全体の大きさについて何が分かりますか？',infinitePlantTrials.real.choices,[infinitePlantTrials.real.answer],'最初に異なる桁と、それより後の桁を全部変えたときの差を比べます。'),operationTrial:'msf-infinite-plant-real'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
