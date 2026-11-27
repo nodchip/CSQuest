@@ -621,3 +621,5 @@ MSF-Linear:outcome:ka-core:8.d,garden-compress-patterns,docs/garden-compress-pat
 MSF-Linear:outcome:ka-core:8.e,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
 MSF-Linear:outcome:ka-core:8.g,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
 MSF-Linear:outcome:ka-core:8.h,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:topic:ka-core:8,garden-compress-patterns; tower-pagerankjourney-compare; garden-matrix-compare,docs/msf-linear-applications-audit.md,tests/garden-compress-patterns.test.js,docs/msf-linear-applications-audit.md
+MSF-Linear:outcome:ka-core:8.f,tower-pagerankjourney-east; tower-pagerankjourney-west; tower-pagerankjourney-compare,docs/msf-linear-applications-audit.md,tests/endgame-pagerank-journey.test.js,docs/msf-linear-applications-audit.md

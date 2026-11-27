@@ -2231,7 +2231,7 @@ MSF-Linear:トピック:KA Core:4,MSF,MSF-Linear,トピック,KA Core,4,線形�
 MSF-Linear:トピック:KA Core:5,MSF,MSF-Linear,トピック,KA Core,5,直交・射影・最小二乗・直交基底,検証済み,二方向を直交化し、直交基底と元の基底を使って射影と残差の二乗和を求める。直交補空間は零空間の依頼を参照。,coverage-msf-linear.md,13,原典照合結果は監査記録参照
 MSF-Linear:トピック:KA Core:6,MSF,MSF-Linear,トピック,KA Core,6,多項式の線形結合・ベジェ曲線,部分,142で２次の重みと曲線を操作。一般の多項式・直交性は未評価。,coverage-msf-linear.md,14,原典照合結果は監査記録参照
 MSF-Linear:トピック:KA Core:7,MSF,MSF-Linear,トピック,KA Core,7,固有ベクトルと固有値,検証済み,伸縮、射影、回転で変換前後の矢印と倍率を比べ、実固有ベクトルの向きと固有値を求める。,coverage-msf-linear.md,15,原典照合結果は監査記録参照
-MSF-Linear:トピック:KA Core:8,MSF,MSF-Linear,トピック,KA Core,8,PCA・SVD・PageRank・グラフィックス,部分,300・301・302で固定例を操作。一般の計算や各応用は未評価。,coverage-msf-linear.md,16,原典照合結果は監査記録参照
+MSF-Linear:トピック:KA Core:8,MSF,MSF-Linear,トピック,KA Core,8,PCA・SVD・PageRank・グラフィックス,検証済み,主成分と特異成分で絵を復元し、PageRank の固定点や、せん断と回転の適用順を操作する。,coverage-msf-linear.md,16,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1a,MSF,MSF-Linear,学習成果,CS Core,1a,ベクトルの代数・幾何表現と加算・スカラー倍・内積,ゲーム内の代替評価を検証済み,二つの移動を足し、矢印を正・負・零で拡大する。別の依頼で成分の積の和から内積を選ぶ。自由な説明は評価外。,coverage-msf-linear.md,22,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1b,MSF,MSF-Linear,学習成果,CS Core,1b,ベクトルの性質を列挙,部分,50で内積の符号、1069で加算とスカラー倍の分配を操作。一般の性質の列挙と証明は未評価。,coverage-msf-linear.md,23,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1c,MSF,MSF-Linear,学習成果,CS Core,1c,ベクトル間の角度を計算,ゲーム内の代替評価を検証済み,３・４次元の６組の内積、長さと角度を順に選ぶ。零ベクトルとの角度は定まらない。任意の計算は評価外。,coverage-msf-linear.md,24,原典照合結果は監査記録参照
@@ -2278,7 +2278,7 @@ MSF-Linear:学習成果:KA Core:8b,MSF,MSF-Linear,学習成果,KA Core,8b,PCA �
 MSF-Linear:学習成果:KA Core:8c,MSF,MSF-Linear,学習成果,KA Core,8c,PCA と最小二乗,ゲーム内の代替評価を検証済み,中心化後の第一軸、45度、第二軸で、全点の距離の二乗和０、９、18を比較する。,coverage-msf-linear.md,65,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8d,MSF,MSF-Linear,学習成果,KA Core,8d,PCA と固有ベクトル,ゲーム内の代替評価を検証済み,中心化した共分散の固有値６と０を見て、第一主成分に最大固有値の方向を選ぶ。,coverage-msf-linear.md,66,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8e,MSF,MSF-Linear,学習成果,KA Core,8e,高次元データに PCA を適用,ゲーム内の代替評価を検証済み,12マスの絵を八枚復元し、係数１、２、３個で二乗誤差５、１、０を比べて、誤差１以下の最小構成を選ぶ。,coverage-msf-linear.md,67,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8f,MSF,MSF-Linear,学習成果,KA Core,8f,PageRank と固有ベクトルの関係,部分,301で３塔の分布を反復。一般の導出や大規模なグラフは未評価。,coverage-msf-linear.md,68,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8f,MSF,MSF-Linear,学習成果,KA Core,8f,PageRank と固有ベクトルの関係,ゲーム内の代替評価を検証済み,三塔の二つの分布を反復し、有限回の結果を、変換で変わらない固有値１の固有ベクトルと区別する。自由な導出は評価外。,coverage-msf-linear.md,68,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8g,MSF,MSF-Linear,学習成果,KA Core,8g,SVD と PCA の幾何的な違い,ゲーム内の代替評価を検証済み,元の行列では一定の第二方向が大きく、中心化した PCA では変動する第一方向を選ぶ。,coverage-msf-linear.md,69,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8h,MSF,MSF-Linear,学習成果,KA Core,8h,SVD を具体例に適用,ゲーム内の代替評価を検証済み,３行２列の光の変換を入出力の単位方向と特異値で表し、第一の成分だけで復元する。,coverage-msf-linear.md,70,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:1,MSF,MSF-Probability,トピック,CS Core / KA Core,1,標本空間・事象・確率・条件付き確率・ベイズ則,部分,20・81・651の有限例と、1063で変えられる６個の配分・事象を扱う。一般の標本空間や定理の導出は未評価。,coverage-msf-probability.md,9,原典照合結果は監査記録参照
