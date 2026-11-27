@@ -1319,3 +1319,5 @@ MSF-Discrete:学習成果:CS Core:4a,garden-feast-counts,検証済み,飾り・�
 MSF-Discrete:学習成果:CS Core:4b,garden-feast-counts,検証済み,全ての棚が３個以下という仮定から上限12を導き、13個と矛盾する順序を選ぶ。余りでも適用する。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:4c,garden-feast-counts,検証済み,前後の役を区別した二人の選び方と同じ役の組を数え、一般の k! による重複の除去を読む。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:4d,garden-feast-counts,検証済み,円卓で回転を同一視し隣席の制約を数え、５枚の手札を三枚組と二枚組に分ける。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:6a,garden-notice-logic,検証済み,水路・門と長雨の条件を命題式にし、村ごとの担当と全村に共通する係を量化で区別する。,docs/garden-notice-logic-audit.md,tests/garden-notice-logic.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:6f,garden-notice-logic,検証済み,名指しの二命題と範囲を指定した全称条件を比べ、村が増えたときの表現と対象範囲の指定を確認する。,docs/garden-notice-logic-audit.md,tests/garden-notice-logic.test.js,実装時の教材照合

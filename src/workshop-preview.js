@@ -44,6 +44,7 @@ import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patte
 import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recurrences.js';
 import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
+import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4995,6 +4996,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
+ 'msf-notice-logic-implication':{button:'garden-notice-logic-trial',label:'含意と同値の真偽を比べる',success:'前提と結果で含意が偽になる行を見分けられました',run:noticeLogicTrials.implication.run,draw:drawNoticeLogicTable},
+ 'msf-notice-logic-forms':{button:'garden-notice-logic-trial',label:'二つの標準形で判定を比べる',success:'同じ条件の選言標準形と連言標準形を作れました',run:noticeLogicTrials.forms.run,draw:drawNoticeLogicTable},
+ 'msf-notice-logic-quantifiers':{button:'garden-notice-logic-trial',label:'村ごとの係と共通の係を調べる',success:'量化の順で同じ表の真偽が変わることを確かめられました',run:noticeLogicTrials.quantifiers.run,draw:drawNoticeLogicTable},
+ 'msf-notice-logic-negate':{button:'garden-notice-logic-trial',label:'全員に係がいる条件の反例を探す',success:'二つの量化記号と関係の否定を確かめられました',run:noticeLogicTrials.negate.run,draw:drawNoticeLogicTable},
+ 'msf-notice-logic-scope':{button:'garden-notice-logic-trial',label:'名指しの条件と全体の条件を比べる',success:'命題と述語で表せる範囲を見分けられました',run:noticeLogicTrials.scope.run},
  'msf-garden-feast-rules':{button:'garden-feast-counts-trial',label:'条件ごとに和・積・包除を使う',success:'組み合わせと重なりに合う数え方を選べました',run:gardenFeastTrials.rules.run},
  'msf-garden-feast-sums':{button:'garden-feast-counts-trial',label:'等差と等比の札を合計する',success:'増え方が異なる二つの数列の和を求められました',run:gardenFeastTrials.sums.run},
  'msf-garden-feast-roles':{button:'garden-feast-counts-trial',label:'並ぶ順を数える場合と省く場合を比べる',success:'順列と組合せを選び分けられました',run:gardenFeastTrials.roles.run},

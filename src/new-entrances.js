@@ -44,6 +44,7 @@ import {infinitePlantTrials} from './garden-infinite-patterns.js';
 import {trellisRecurrenceTrials} from './garden-trellis-recurrences.js';
 import {tileProofTrials} from './garden-tile-proofs.js';
 import {gardenFeastTrials} from './garden-feast-counts.js';
+import {noticeLogicTrials} from './garden-notice-logic.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2695,6 +2696,18 @@ export const newEntrances={
    {...scenario('13種類の数字に各４種類の紋章があり、一枚ずつ計52枚の札があります。手札は順を区別しない５枚です。別の数字の三枚組と二枚組からなるフルハウスは、どう数えますか？',gardenFeastTrials.hands.choices,[gardenFeastTrials.hands.answer],'三枚組の数字と二枚組の数字を順に選び、各数字の中で紋章を選びます。'),operationTrial:'msf-garden-feast-hands'},
    {...sequence('13個の荷物を４つの棚に入れます。少なくとも一つの棚に４個以上が入ると示す札を、根拠から結論の順に並べてください。',gardenFeastTrials.pigeonhole.choices,gardenFeastTrials.pigeonhole.answer,'全部の棚に３個以下しか入らないとした場合の合計を調べます。'),operationTrial:'msf-garden-feast-pigeonhole'},
    {...scenario('番号の異なる札が６枚あります。どんな番号でも、差が５の倍数になる二枚があることを示すには、何を同じ棚に入れますか？',gardenFeastTrials.residues.choices,[gardenFeastTrials.residues.answer],'番号を５で割った余りは何種類あるかを数えます。'),operationTrial:'msf-garden-feast-residues'},
+  ]},
+ 'garden-notice-logic':{region:'garden',title:'庭の配達の知らせを条件の札にする',goal:'配達できる条件と村の担当の約束を、式にして確認する',person:'nagi',
+  endingAlt:'ナギが庭の門の知らせを整え、二人の配達係にそれぞれの村の札を渡す',
+  intro:'門と水路のどちらを使えるかで、配達できる日が変わるよ。条件を札にして、村ごとの担当の決め方も間違いがないか確かめよう。',
+  lesson:'論理式は、かっこや結び方を変えると真になる場合が変わります。真理値表で式を比較し、同じ条件を異なる標準形で表せます。村ごとの担当のように対象が変わる条件は、述語と量化を使って表し、量化の順や否定を確かめます。',
+  scenarios:[
+   {...scenario('水路が使えるを P、庭の門が開くを Q、長雨が降るを R とします。水路か門の少なくとも一方が使えて、長雨が降っていないときに配達します。どの式ですか？',noticeLogicTrials.wording.choices,[noticeLogicTrials.wording.answer],'二つの経路のうち少なくとも一方と、長雨が降らない条件を分けて考えます。'),operationTrial:'msf-notice-logic-wording'},
+   {...scenario('別の決まりは「水路が使えるなら庭の門を開ける」です。水路が使える P と門が開く Q の真偽のうち、どの組で P→Q が偽になりますか？',noticeLogicTrials.implication.choices,[noticeLogicTrials.implication.answer],'決まりの前提が成り立ち、求める結果が成り立たない場合を探します。'),operationTrial:'msf-notice-logic-implication'},
+   {...scenario('配達の条件 D は水路か門が使え、長雨がないという条件です。これと同じ真偽になる選言標準形と連言標準形を選んでください。',noticeLogicTrials.forms.choices,[noticeLogicTrials.forms.answer],'二つの経路それぞれに長雨がない条件を付けても、配達できる日が変わらないか確認します。'),operationTrial:'msf-notice-logic-forms'},
+   {...scenario('村 x で係 y が担当するとき C(x,y) は真です。「どの村にも配達の係が少なくとも一人いる」を式にします。北はミナ、南はハルだけが担当します。どんな順で量化しますか？',noticeLogicTrials.quantifiers.choices,[noticeLogicTrials.quantifiers.answer],'「村ごとに係がいる」と「同じ係が全村を担当する」を区別します。'),operationTrial:'msf-notice-logic-quantifiers'},
+   {...scenario('「全ての村に係がいる」という先ほどの式を否定します。どの村が担当されていないと、否定が成り立ちますか？',noticeLogicTrials.negate.choices,[noticeLogicTrials.negate.answer],'全村についての条件を一つの村で破り、その村の係を全員調べます。'),operationTrial:'msf-notice-logic-negate'},
+   {...scenario('北と南の担当が揃ってから、東が加わりました。北と南それぞれに担当がいることを一つずつ書いた条件と、村全体に担当がいる条件は、どこまで同じ意味ですか？',noticeLogicTrials.scope.choices,[noticeLogicTrials.scope.answer],'新しい村の担当を決めたことが、前の二つの命題に含まれているか考えます。'),operationTrial:'msf-notice-logic-scope'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

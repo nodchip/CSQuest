@@ -2213,12 +2213,12 @@ MSF-Discrete:学習成果:CS Core:4c,MSF,MSF-Discrete,学習成果,CS Core,4c,�
 MSF-Discrete:学習成果:CS Core:4d,MSF,MSF-Discrete,学習成果,CS Core,4d,現実の応用を数え上げの形式に対応,ゲーム内の代替評価を検証済み,円卓で回転を同一視し隣席の制約を数え、５枚の手札を三枚組と二枚組に分ける。,coverage-msf-discrete.md,41,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:5a,MSF,MSF-Discrete,学習成果,CS Core,5a,合同算術の計算,ゲーム内の代替評価を検証済み,法５、６、７の固定模型で正負の剰余、四則の成否と累乗を試す。[教材監査](endgame-modulo-wheel-audit.md)。,coverage-msf-discrete.md,42,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:5b,MSF,MSF-Discrete,学習成果,CS Core,5b,最大公約数とユークリッドの互除法,ゲーム内の代替評価を検証済み,山の綱の３例で余りを選び、共通約数を保つ理由を読み、元の長さを割り切る最大の数を選ぶ。[教材監査](endgame-rope-gcd-audit.md)。,coverage-msf-discrete.md,43,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:6a,MSF,MSF-Discrete,学習成果,CS Core,6a,自然言語から命題・述語論理への変換,部分,126・499で固定の条件を扱う。一般的な変換は未評価。,coverage-msf-discrete.md,44,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:6a,MSF,MSF-Discrete,学習成果,CS Core,6a,自然言語から命題・述語論理への変換,ゲーム内の代替評価を検証済み,水路・門と長雨の条件を命題式にし、村ごとの担当と全村に共通する係を量化で区別する。,coverage-msf-discrete.md,44,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6b,MSF,MSF-Discrete,学習成果,CS Core,6b,妥当性・標準形・否定などの形式的操作,部分,72・406で推論と標準形、1060で３命題式の同値変形。一般の論理式や述語論理の変換は未評価。,coverage-msf-discrete.md,45,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6c,MSF,MSF-Discrete,学習成果,CS Core,6c,推論規則による命題・述語論理の証明,部分,72で含意と事実から推論。一般の証明構築は未評価。,coverage-msf-discrete.md,46,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6d,MSF,MSF-Discrete,学習成果,CS Core,6d,現実や計算の状況を論理でモデル化,部分,69で不変条件、126で全称条件を操作。多様な状況のモデル化は未評価。,coverage-msf-discrete.md,47,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6e,MSF,MSF-Discrete,学習成果,CS Core,6e,論理的推論を現実の問題に適用,部分,72の固定例。一般の現実問題への適用は未評価。,coverage-msf-discrete.md,48,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:6f,MSF,MSF-Discrete,学習成果,CS Core,6f,命題・述語論理の強みと限界,部分,981で名指しの２命題の連言と、対象範囲が変わる全称命題を比較。一般の表現力・推論や自由な説明は未評価。,coverage-msf-discrete.md,49,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:6f,MSF,MSF-Discrete,学習成果,CS Core,6f,命題・述語論理の強みと限界,ゲーム内の代替評価を検証済み,名指しの二命題と範囲を指定した全称条件を比べ、村が増えたときの表現と対象範囲の指定を確認する。,coverage-msf-discrete.md,49,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6g,MSF,MSF-Discrete,学習成果,CS Core,6g,論理的証明の妥当性の説明,部分,72・499で推論と反例。一般の妥当性と自由な説明は未評価。,coverage-msf-discrete.md,50,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:7a,MSF,MSF-Discrete,学習成果,CS Core,7a,グラフ・木の用語と性質,部分,56・57・172で辺、探索木、表現を操作。一般の用語と性質は未評価。,coverage-msf-discrete.md,51,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:7b,MSF,MSF-Discrete,学習成果,CS Core,7b,木・グラフの走査,部分,08・21で幅・深さ優先探索、716で２種類の木の先行・中間・後行走査。一般の木の構築・走査の実装は未評価。,coverage-msf-discrete.md,52,原典照合結果は監査記録参照
