@@ -477,27 +477,31 @@
       }
     },
     "FPL-Code:トピック:Non-core:6": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
-      "row_sha256": "af28946f707966d0192e1771c9e750a76ea5fdae162516cee3a4e973b26a8646",
+      "row_sha256": "decbf7324d7f75ab45a6223ced5db831ad90eee744b95173e20bffde2598ae0d",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
-        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d"
+        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
+        "src/workshop-less-machine-work.js": "862f437c7b0794745840328cde6f980ec9fce8b6e6848fcb0e9dcbb1765e90ea",
+        "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
       }
     },
     "FPL-Code:トピック:Non-core:7": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
-      "row_sha256": "87472f8f5c002650c384a8bb8b3e1f68827a5973f844fe3feb553e64d31d3470",
+      "row_sha256": "97d60fe8e8df0bdc1e3befb6c87e25958dc9f9395e7d61fce68f7b25dd8da11c",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
-        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d"
+        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
+        "src/workshop-less-machine-work.js": "862f437c7b0794745840328cde6f980ec9fce8b6e6848fcb0e9dcbb1765e90ea",
+        "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
       }
     },
     "FPL-Code:トピック:Non-core:10": {

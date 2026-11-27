@@ -1930,3 +1930,7 @@ FPL-Code:トピック:Non-core:3,workshop-agreed-call-slots,検証済み,大域�
 FPL-Code:トピック:Non-core:4,workshop-agreed-call-slots,検証済み,直接呼出しで引数を渡し、別の例で仮想メソッドの表から実際の種類に合う入口を読み、結果を照合する。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
 FPL-Code:学習成果:Non-core:2,workshop-agreed-call-slots,検証済み,呼出し側が引数を置く場所と結果を受ける場所、間接呼出しの入口を選ぶ。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
 FPL-Code:学習成果:Non-core:3,workshop-agreed-call-slots,検証済み,二つの部品が引数の場所を一致させる場合と、逆に解釈して結果74となる失敗の模型を比べる。,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:6,workshop-less-machine-work,検証済み,二つの命令セットで同じ式になる組を選び、実Clangのx86-64・RISC-Vの出力を比較する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:7,workshop-less-machine-work,検証済み,読み出しの準備時刻と無関係な命令の時刻を調べ、依存を満たす4刻の発行順を選ぶ。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:8,workshop-less-machine-work,検証済み,同時に必要な値を照合し、二つのレジスターで退避を最少にする。Clangによる退避・復元も観察する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
+FPL-Code:学習成果:Non-core:5,workshop-less-machine-work,検証済み,写し、命令列、依存がない間、同時に必要な値から最適化を選び、隣り合うマスクをまとめる変換を照合する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合

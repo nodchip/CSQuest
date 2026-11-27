@@ -33,9 +33,10 @@ const groups=[
  {id:'aspect-tools',title:'共通の処理を一か所で扱う',quests:['workshop-advice-paths','workshop-woven-records','workshop-marked-tools']},
  {id:'low-level-craft',title:'道具の中の置き場所をたどる',quests:['workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays','workshop-branching-machine','workshop-reused-call-frames','workshop-energy-balance']},
  {id:'analysis-tools',title:'道具の動きを実行前に調べる',quests:['workshop-joined-definitions','workshop-bounded-claims','workshop-possible-aliases','workshop-flow-rounds','workshop-possible-branches','workshop-two-inspections','workshop-intervening-calls','workshop-independent-iterations','workshop-lock-evidence']},
- {id:'machine-code',title:'道具を機械の命令に訳す',quests:['workshop-two-machine-codes','workshop-agreed-call-slots']},
+ {id:'machine-code',title:'道具を機械の命令に訳す',quests:['workshop-two-machine-codes','workshop-agreed-call-slots','workshop-less-machine-work']},
 ];
 const prerequisites={
+ 'workshop-less-machine-work':['workshop-agreed-call-slots'],
  'workshop-agreed-call-slots':['workshop-two-machine-codes'],
  'workshop-two-machine-codes':['workshop-branching-machine','workshop-travelling-code'],
  'workshop-lock-evidence':['workshop-independent-iterations'],

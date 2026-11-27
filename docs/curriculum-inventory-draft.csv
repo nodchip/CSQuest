@@ -1196,16 +1196,16 @@ FPL-Code:トピック:Non-core:2,FPL,FPL-Code,トピック,Non-core,2,制御フ�
 FPL-Code:トピック:Non-core:3,FPL,FPL-Code,トピック,Non-core,3,メモリ管理,検証済み,大域の記号を指す読取り、スタック枠の確保と回復、ヒープライブラリーの呼出しを生成コードから対応付ける。,coverage-fpl-code.md,11,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:4,FPL,FPL-Code,トピック,Non-core,4,手続き呼出しとメソッドのディスパッチ,検証済み,直接呼出しで引数を渡し、別の例で仮想メソッドの表から実際の種類に合う入口を読み、結果を照合する。,coverage-fpl-code.md,12,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:5,FPL,FPL-Code,トピック,Non-core,5,分割コンパイルとリンク,検証済み,別々の部品の定義名と呼出し名を対応付け、リンク後に三つの入力の出力を調べる。,coverage-fpl-code.md,13,原典照合結果は監査記録参照
-FPL-Code:トピック:Non-core:6,FPL,FPL-Code,トピック,Non-core,6,命令選択,部分,1185で２種類の架空命令セットから、同じ一次式を最少枚数で構成。実 ISA・一般の命令選択は未評価。,coverage-fpl-code.md,14,原典照合結果は監査記録参照
-FPL-Code:トピック:Non-core:7,FPL,FPL-Code,トピック,Non-core,7,命令スケジューリング,部分,158でパイプラインと依存を比較、1185で読取り２件と独立命令の発行順を操作。実 ISA や一般のスケジューラは未評価。,coverage-fpl-code.md,15,原典照合結果は監査記録参照
-FPL-Code:トピック:Non-core:8,FPL,FPL-Code,トピック,Non-core,8,レジスタ割当て,部分,833で直線と分岐・戻り道の生存値・重なる組を選び、２小箱への配置と退避を比較。実機の制約、命令生成や一般の割当ては未評価。,coverage-fpl-code.md,16,原典照合結果は監査記録参照
+FPL-Code:トピック:Non-core:6,FPL,FPL-Code,トピック,Non-core,6,命令選択,検証済み,二つの命令セットで同じ式になる組を選び、実Clangのx86-64・RISC-Vの出力を比較する。,coverage-fpl-code.md,14,原典照合結果は監査記録参照
+FPL-Code:トピック:Non-core:7,FPL,FPL-Code,トピック,Non-core,7,命令スケジューリング,検証済み,読み出しの準備時刻と無関係な命令の時刻を調べ、依存を満たす4刻の発行順を選ぶ。,coverage-fpl-code.md,15,原典照合結果は監査記録参照
+FPL-Code:トピック:Non-core:8,FPL,FPL-Code,トピック,Non-core,8,レジスタ割当て,検証済み,同時に必要な値を照合し、二つのレジスターで退避を最少にする。Clangによる退避・復元も観察する。,coverage-fpl-code.md,16,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:9,FPL,FPL-Code,トピック,Non-core,9,プログラム解析による最適化,検証済み,書込みがないと分かるときだけ読取りを省き、未知の効果の版と中間表現を比べる。,coverage-fpl-code.md,17,原典照合結果は監査記録参照
 FPL-Code:トピック:Non-core:10,FPL,FPL-Code,トピック,Non-core,10,生成 AI によるプログラム生成,部分,1185で生成された提案を想定した固定候補を試験・比較。実際の生成 AI の利用や一般的な開発は未評価。,coverage-fpl-code.md,18,原典照合結果は監査記録参照
 FPL-Code:学習成果:Non-core:1,FPL,FPL-Code,学習成果,Non-core,1,自動翻訳の必須段階を特定,ゲーム内の代替評価を検証済み,前処理、字句・構文・型、中間表現、対象のコード、アセンブルとリンクの固定例で、順序と受け渡す情報を選ぶ。,coverage-fpl-code.md,24,原典照合結果は監査記録参照
 FPL-Code:学習成果:Non-core:2,FPL,FPL-Code,学習成果,Non-core,2,呼出しに必要な低水準コードを説明,ゲーム内の代替評価を検証済み,呼出し側が引数を置く場所と結果を受ける場所、間接呼出しの入口を選ぶ。,coverage-fpl-code.md,25,原典照合結果は監査記録参照
 FPL-Code:学習成果:Non-core:3,FPL,FPL-Code,学習成果,Non-core,3,分割コンパイルに共通の呼出し規約が必要な理由,ゲーム内の代替評価を検証済み,二つの部品が引数の場所を一致させる場合と、逆に解釈して結果74となる失敗の模型を比べる。,coverage-fpl-code.md,26,原典照合結果は監査記録参照
 FPL-Code:学習成果:Non-core:4,FPL,FPL-Code,学習成果,Non-core,4,未知の呼出し効果による最適化の制約,ゲーム内の代替評価を検証済み,書換えが可能な場合の反例で差6を確かめ、呼出しを残したまま差0とできる条件を選ぶ。,coverage-fpl-code.md,27,原典照合結果は監査記録参照
-FPL-Code:学習成果:Non-core:5,FPL,FPL-Code,学習成果,Non-core,5,単純な翻訳からの最適化機会と各手法,部分,207・208で固定の不要書込み、833で割当てと退避の固定例。1185で固定式の命令選択。一般の割当てと自由な議論は未評価。,coverage-fpl-code.md,28,原典照合結果は監査記録参照
+FPL-Code:学習成果:Non-core:5,FPL,FPL-Code,学習成果,Non-core,5,単純な翻訳からの最適化機会と各手法,ゲーム内の代替評価を検証済み,写し、命令列、依存がない間、同時に必要な値から最適化を選び、隣り合うマスクをまとめる変換を照合する。,coverage-fpl-code.md,28,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:1,FPL,FPL-Constructs,トピック,Non-core,1,カプセル化,検証済み,名前付きのモジュール公開と、閉じ込めた状態を操作からのみ使える仕組みを確認する。,coverage-fpl-constructs.md,9,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,2,遅延評価と無限列,検証済み,有限列の生成数を比べ、無限列では必要時に作って先頭３個を取り出す。,coverage-fpl-constructs.md,10,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,検証済み,値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照

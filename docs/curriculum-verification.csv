@@ -1356,3 +1356,7 @@ FPL-Code:topic:non-core:3,workshop-agreed-call-slots,docs/workshop-agreed-call-s
 FPL-Code:topic:non-core:4,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
 FPL-Code:outcome:non-core:2,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
 FPL-Code:outcome:non-core:3,workshop-agreed-call-slots,docs/workshop-agreed-call-slots-audit.md,tests/workshop-agreed-call-slots.test.js,docs/workshop-agreed-call-slots-audit.md
+FPL-Code:topic:non-core:6,workshop-less-machine-work,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,docs/workshop-less-machine-work-audit.md
+FPL-Code:topic:non-core:7,workshop-less-machine-work,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,docs/workshop-less-machine-work-audit.md
+FPL-Code:topic:non-core:8,workshop-less-machine-work,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,docs/workshop-less-machine-work-audit.md
+FPL-Code:outcome:non-core:5,workshop-less-machine-work,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,docs/workshop-less-machine-work-audit.md

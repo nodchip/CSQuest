@@ -104,6 +104,7 @@ import {workshopIndependentIterationsTrials} from './workshop-independent-iterat
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
+import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5147,6 +5148,16 @@ export const newEntrances={
    {...scenario('別々に作った部品で、名前は合うのに引数の場所が逆です。何が変わりますか？',workshopAgreedCallSlotsTrials.agreement.choices,[workshopAgreedCallSlotsTrials.agreement.answer],'第1引数だけ10倍する道具で比べましょう。'),operationTrial:'fpl-workshop-agreed-call-slots-agreement'},
    {...scenario('同じ呼出しの式で二つの種類の道具を動かすとき、入口はどう決まりますか？',workshopAgreedCallSlotsTrials.dispatch.choices,[workshopAgreedCallSlotsTrials.dispatch.answer],'この実装では、実物が持つ仮想メソッド表を読みます。'),operationTrial:'fpl-workshop-agreed-call-slots-dispatch'},
    {...scenario('全体の印、呼出しの一時値、必要な時に取る箱を、機械はどう扱いますか？',workshopAgreedCallSlotsTrials.memory.choices,[workshopAgreedCallSlotsTrials.memory.answer],'どの命令でその場所に触れるかと、いつ片付けるかを比べます。'),operationTrial:'fpl-workshop-agreed-call-slots-memory'},
+  ]},
+ 'workshop-less-machine-work':{region:'workshop',title:'機械が同じ答えを出すように作業を整理する',goal:'使える札、値を読む順序、二つの小箱を見ながら、余分な作業を減らそう。',person:'lira',
+  endingAlt:'職人たちが細長い机に作業札を並べ、あふれた札を少し離れた棚に置く。',
+  intro:'同じ答えを出す道具でも、どの札を使うか、いつ動かすか、値をどこに置くかで作業が変わります。調整しても答えが変わらないかを見届けてください。',
+  lesson:'命令選択では、同じ計算を対象の機械で使える命令へ変換します。命令を並べ替えるときは、必要な値が届く時刻を守ります。レジスター割当てでは、同時に使う値を別々の場所に置き、足りなければメモリーへ退避します。',
+  scenarios:[
+   {...scenario('2倍して1を足すために、二つの機関でそれぞれどの札を選びますか？',workshopLessMachineWorkTrials.choosing.choices,[workshopLessMachineWorkTrials.choosing.answer],'基本の機関には一度に両方行う札がありません。'),operationTrial:'fpl-workshop-less-machine-work-choosing'},
+   {...scenario('二つの読取りが終わるのを待ちながら、四つの札を何刻で発行できますか？',workshopLessMachineWorkTrials.scheduling.choices,[workshopLessMachineWorkTrials.scheduling.answer],'一刻に一枚です。読む札の結果は、その札を出した2刻後から使えます。'),operationTrial:'fpl-workshop-less-machine-work-scheduling'},
+   {...scenario('A・B・Cのどの二つも同時に必要で、CとDも同時に使います。小箱が二つの時、どの配置がよいですか？',workshopLessMachineWorkTrials.assignment.choices,[workshopLessMachineWorkTrials.assignment.answer],'重なる値を同じ小箱に入れず、棚に置く値を最少にします。'),operationTrial:'fpl-workshop-less-machine-work-assignment'},
+   {...scenario('この道具を単純に翻訳したあと、意味を保って変えられることは何ですか？',workshopLessMachineWorkTrials.optimization.choices,[workshopLessMachineWorkTrials.optimization.answer],'写し、札、順番、小箱について何を変えられるかを振り返ります。'),operationTrial:'fpl-workshop-less-machine-work-optimization'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

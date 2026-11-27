@@ -104,6 +104,7 @@ import {workshopIndependentIterationsTrials} from './workshop-independent-iterat
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
+import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5161,6 +5162,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-less-machine-work-choosing':{button:'workshop-less-machine-work-trial',label:'機械が使える命令を選ぶ',success:'二つの機関で同じ計算に必要な札を選べました。',run:workshopLessMachineWorkTrials.choosing.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-less-machine-work-scheduling':{button:'workshop-less-machine-work-trial',label:'値が使える時刻を調べて発行順を決める',success:'結果を待つ刻を、別の札の発行に使えました。',run:workshopLessMachineWorkTrials.scheduling.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-less-machine-work-assignment':{button:'workshop-less-machine-work-trial',label:'重なる値に小箱と退避先を割り当てる',success:'二つの小箱に収まらない値だけを棚に置けました。',run:workshopLessMachineWorkTrials.assignment.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-less-machine-work-optimization':{button:'workshop-less-machine-work-trial',label:'変換の根拠と例を選ぶ',success:'元の結果に必要な性質を保つ変換を選べました。',run:workshopLessMachineWorkTrials.optimization.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-agreed-call-slots-abi':{button:'workshop-agreed-call-slots-trial',label:'機械の呼出し規約に従って値を渡す',success:'引数と戻り値を対応する場所に置けました。',run:workshopAgreedCallSlotsTrials.abi.run,draw:drawNoticeLogicTable},
  'fpl-workshop-agreed-call-slots-agreement':{button:'workshop-agreed-call-slots-trial',label:'規約が一致する場合と食い違う場合を比べる',success:'呼出しの名前と、値を受け渡す場所を分けて調べられました。',run:workshopAgreedCallSlotsTrials.agreement.run,draw:drawNoticeLogicTable},
  'fpl-workshop-agreed-call-slots-dispatch':{button:'workshop-agreed-call-slots-trial',label:'実物の種類から呼出し先を選ぶ',success:'同じ式でも実物の種類に応じて入口が変わることを確認できました。',run:workshopAgreedCallSlotsTrials.dispatch.run,draw:drawNoticeLogicTable},
