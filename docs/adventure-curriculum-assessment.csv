@@ -1527,3 +1527,6 @@ SEP-Security:学習成果:CS Core:3,guide-incident-evidence,検証済み,持ち�
 SEP-Security:トピック:KA Core:7,guide-access-law,検証済み,権限超過の解釈、異なる地域の法、法案の利点と過度に広い適用の課題、正当な作業との境界を比較,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合
 SEP-Security:学習成果:CS Core:2,guide-access-law,検証済み,権限とは何か、意図や認識、被害と証拠、法域の違い、提案の限界を見つける,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合
 SEP-Security:学習成果:CS Core:4,guide-access-law,検証済み,閲覧の権限、目的外利用、守秘と本人への影響、起訴方針と事前の許可を区別する,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:6,guide-workplace-safeguards,検証済み,人が守れる方針、守秘、役割、研修、報告、委託先と引き継ぎを確認,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合
+SEP-Security:トピック:KA Core:8,guide-workplace-safeguards,検証済み,小さく試す、手順の説明と相談、例外や回復、遵守と記録の期間の確認を選択,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合
+SEP-Security:学習成果:KA Core:7,guide-workplace-safeguards,検証済み,本人確認、漏えい対応、必要なログと保管期間、目的、権限と運用を組み合わせる,docs/guide-workplace-safeguards-audit.md,tests/guide-workplace-safeguards.test.js,実装時の教材照合

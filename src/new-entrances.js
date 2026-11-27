@@ -100,6 +100,7 @@ import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
+import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3529,6 +3530,19 @@ export const newEntrances={
    {...scenario('係から、公開できる試作品だけ確認してほしいと頼まれました。作業の許可と起訴方針をどう考えますか？',guideAccessLawTrials.policy.choices,[guideAccessLawTrials.policy.answer],'頼まれた範囲、法と組織の扱い、報告先を別に確かめます。'),operationTrial:'sep-guide-access-law-policy'},
    {...scenario('米国で2015年に、パスワードに加えて他の認証手段も対象にする案が議論されました。町では提案の利点や課題をどう比べますか？',guideAccessLawTrials.proposals.choices,[guideAccessLawTrials.proposals.answer],'新しい方法に備えることと、権限がある作業まで広く含まない条件を調べます。'),operationTrial:'sep-guide-access-law-proposals'},
    {...scenario('町の会議で台帳の扱いを見直します。どんな内容を住民に伝えますか？',guideAccessLawTrials.decision.choices,[guideAccessLawTrials.decision.answer],'すでに決まっていること、次の案、判断に必要な事実を分けます。'),operationTrial:'sep-guide-access-law-decision'},
+  ]},
+ 'guide-workplace-safeguards':{region:'guide',title:'職員と記録を守る決まりを整える',goal:'職場で使える本人確認の方針と、必要な記録だけを調べる方針を組み立てよう。',person:'marta',
+  endingAlt:'花の町の作業場で、マルタと職員が使う記録を決め、封をした帳簿を鍵の付いた棚にしまっている',
+  intro:'案内所、工房、別の町の窓口で、同じ注文の記録を扱います。マルタと合言葉を守る方法を比べ、職員の仕事を必要以上に記録せず、困るときに相談できる決まりを用意しましょう。',
+  lesson:'町の職場で、合言葉の回復や相談の窓口と、限られた記録で状況を調べる方法が決まりました。働く人と一緒に試し、今の手順と必要な記録を続けて見直します。',
+  scenarios:[
+   {...scenario('町では、案内所と工房、委託する相手が一緒に仕事をします。安全と秘密を守るために、何を決めますか？',guideWorkplaceSafeguardsTrials.roles.choices,[guideWorkplaceSafeguardsTrials.roles.answer],'技術だけでなく、責任、守秘、研修、相談する相手を考えます。'),operationTrial:'sep-guide-workplace-safeguards-roles'},
+   {...scenario('合言葉だけで本人を確かめる窓口では、職員が使い続けられるよう、どんな決まりにしますか？',guideWorkplaceSafeguardsTrials.password.choices,[guideWorkplaceSafeguardsTrials.password.answer],'長さ、すでに漏れた合言葉、管理の助けを比べます。'),operationTrial:'sep-guide-workplace-safeguards-password'},
+   {...scenario('ある職員の合言葉が外に漏れたと確認しました。いつ、どのように対応しますか？',guideWorkplaceSafeguardsTrials.compromise.choices,[guideWorkplaceSafeguardsTrials.compromise.answer],'今後の利用を止めること、本人の回復、既に起きた影響を分けます。'),operationTrial:'sep-guide-workplace-safeguards-compromise'},
+   {...scenario('不審なログインを調べるため、職員の作業の一部を記録する案があります。どこまで記録し、何を知らせますか？',guideWorkplaceSafeguardsTrials.monitoring.choices,[guideWorkplaceSafeguardsTrials.monitoring.answer],'集める必要があるか、誰が見て、いつ消すかを考えます。'),operationTrial:'sep-guide-workplace-safeguards-monitoring'},
+   {...scenario('過去7日間の記録から、同じアカウントの10分間以内の失敗3回を探します。必要な項目と保存する期間を選んで試しましょう。',guideWorkplaceSafeguardsTrials.logs.choices,guideWorkplaceSafeguardsTrials.logs.answer,'伝言の内容ではなく、アカウントごとの時刻と成否を調べます。この試験の保管期間は一つ選びます。'),operationTrial:'sep-guide-workplace-safeguards-logs'},
+   {...scenario('働く人が新しい方針に慣れ、いつでも疑問を伝えられるように、どう導入しますか？',guideWorkplaceSafeguardsTrials.rollout.choices,[guideWorkplaceSafeguardsTrials.rollout.answer],'変更の説明、練習、例外や回復の経路を用意します。'),operationTrial:'sep-guide-workplace-safeguards-rollout'},
+   {...scenario('方針を使い始めました。誰と何を見直し、記録の目的が変わる場合はどうしますか？',guideWorkplaceSafeguardsTrials.review.choices,[guideWorkplaceSafeguardsTrials.review.answer],'紙の方針と運用を比べ、守られたことと困ることを確認します。'),operationTrial:'sep-guide-workplace-safeguards-review'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
