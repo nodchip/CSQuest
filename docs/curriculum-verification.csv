@@ -916,3 +916,5 @@ SEP-IP:outcome:ka-core:16,guide-reading-controls,docs/guide-reading-controls-aud
 SEP-IP:outcome:ka-core:17,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
 SEP-Economies:topic:ka-core:2,guide-market-services,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,docs/guide-market-services-audit.md
 SEP-Economies:outcome:ka-core:2,guide-market-services,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,docs/guide-market-services-audit.md
+SEP-Economies:topic:ka-core:1,guide-message-market,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,docs/guide-message-market-audit.md
+SEP-Economies:outcome:ka-core:1,guide-message-market,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,docs/guide-message-market-audit.md

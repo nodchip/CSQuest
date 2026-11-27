@@ -1489,3 +1489,5 @@ SEP-IP:学習成果:KA Core:16,guide-reading-controls,検証済み,四つの保�
 SEP-IP:学習成果:KA Core:17,guide-reading-controls,検証済み,米国1201条が扱うアクセスの保護、作品の利用に関わる著作権の制限、特定の例外や適用条件、正規の別手段を区別する。,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,実装時の教材照合
 SEP-Economies:トピック:KA Core:2,guide-market-services,検証済み,提供と費用、利用許諾、有料機能、計画的陳腐化の説明を比較,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,実装時の教材照合
 SEP-Economies:学習成果:KA Core:2,guide-market-services,検証済み,三・八か月の料金表と機能・利用の条件を比較し、報告案を選択,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,実装時の教材照合
+SEP-Economies:トピック:KA Core:1,guide-message-market,検証済み,連絡網の組数、接続、移行費用、自由市場と規制、知識や広告への誘因を比較,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,実装時の教材照合
+SEP-Economies:学習成果:KA Core:1,guide-message-market,検証済み,住民、店舗、提供者への影響を比較し報告案を選ぶ,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,実装時の教材照合

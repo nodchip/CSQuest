@@ -85,6 +85,7 @@ import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
+import {guideMessageMarketTrials} from './guide-message-market.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3342,6 +3343,18 @@ export const newEntrances={
    {...scenario('広告で支える案内と、共同で作る案内の費用をどう比べますか？',guideMarketServicesTrials.incentives.choices,[guideMarketServicesTrials.incentives.answer],'誰が何に対価を払うかを比べます。'),operationTrial:'sep-guide-market-services-incentives'},
    {...scenario('案内の道具がすぐに使えなくなったと聞きました。何を調べますか？',guideMarketServicesTrials.lifetime.choices,[guideMarketServicesTrials.lifetime.answer],'使える年数と、道具を提供した側の理由を切り分けます。'),operationTrial:'sep-guide-market-services-lifetime'},
    {...scenario('市場にどんな案内を出すと、旅人や工房が選びやすくなりますか？',guideMarketServicesTrials.decide.choices,[guideMarketServicesTrials.decide.answer],'仕事・期間ごとに料金などを比べ、申し込んだ後に変わる条件も知らせます。'),operationTrial:'sep-guide-market-services-decide'},
+  ]},
+ 'guide-message-market':{region:'guide',title:'町の伝令網をどう支えるか考える',goal:'伝令網で話せる相手を数え、その網を選べる条件を調べよう。',person:'marta',
+  endingAlt:'花の町の橋で赤と青の伝令が出会い、案内役マルタと店の人が配達経路を確かめている',
+  intro:'赤と青の伝令網が、治める人の異なる町に知らせを運んでいます。誰が誰に届けられるかをマルタと調べ、町の人や店にとって、商いの方法と決まりを変えると何が変わるかを比べましょう。',
+  lesson:'別々の網を選ぶ人も相手に届けられるよう、町が共通の配達方法を試します。住民の費用、店が参加できる条件、案内の確かさを見ながら続けることにしました。',
+  scenarios:[
+   {...scenario('赤に三人、青に一人いる場合と、二人ずつで網をつないだ場合、連絡できる組はどう変わりますか？',guideMessageMarketTrials.reach.choices,[guideMessageMarketTrials.reach.answer],'青に残るダンがどこへ届けられるかも数えます。'),operationTrial:'sep-guide-message-market-reach'},
+   {...scenario('大きな網に移らなくても、今の仲間と連絡を続ける方法はありますか？',guideMessageMarketTrials.network.choices,[guideMessageMarketTrials.network.answer],'網が異なる人の間に、同じ配送の約束を使えないか考えます。'),operationTrial:'sep-guide-message-market-network'},
+   {...scenario('自由に商いをする方法と、町が配達の条件を定める方法をどう比べますか？',guideMessageMarketTrials.market.choices,[guideMessageMarketTrials.market.answer],'町の端に届ける仕事と、新しい網が町に加わる条件の両方を見ます。'),operationTrial:'sep-guide-message-market-market'},
+   {...scenario('一つの網に利用者が集まり、料金を変えると聞きました。店は何を調べますか？',guideMessageMarketTrials.concentration.choices,[guideMessageMarketTrials.concentration.answer],'今の記録や相手を保ったまま、別の網へ切り替えられるかを調べます。'),operationTrial:'sep-guide-message-market-concentration'},
+   {...scenario('共同で作る地図と、広告を出す掲示では、何を増やすとそれぞれの役に立ちますか？',guideMessageMarketTrials.knowledge.choices,[guideMessageMarketTrials.knowledge.answer],'長く使える知識と、長く見てもらうことを分けて考えます。'),operationTrial:'sep-guide-message-market-knowledge'},
+   {...scenario('町の人や店が次の配達方法を決めるために、何を報告しますか？',guideMessageMarketTrials.council.choices,[guideMessageMarketTrials.council.answer],'誰が選べる方法を保てて、費用や責任は誰にかかるかをまとめます。'),operationTrial:'sep-guide-message-market-council'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

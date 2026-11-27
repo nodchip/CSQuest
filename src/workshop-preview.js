@@ -85,6 +85,7 @@ import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
+import {guideMessageMarketTrials} from './guide-message-market.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4999,6 +5000,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-message-market-reach':{button:'guide-message-market-trial',label:'送り届けられる相手を数える',success:'町全体とダンが連絡できる相手を、それぞれ確かめました。',run:guideMessageMarketTrials.reach.run,draw:drawNoticeLogicTable},
+ 'sep-guide-message-market-network':{button:'guide-message-market-trial',label:'共通の配達方法を調べる',success:'使う網を選んでも連絡を続けられる方法が見つかりました。',run:guideMessageMarketTrials.network.run,draw:drawNoticeLogicTable},
+ 'sep-guide-message-market-market':{button:'guide-message-market-trial',label:'町の配達条件を比べる',success:'配達の条件と、町の端まで届ける費用を並べられました。',run:guideMessageMarketTrials.market.run,draw:drawNoticeLogicTable},
+ 'sep-guide-message-market-concentration':{button:'guide-message-market-trial',label:'利用先を変える条件を調べる',success:'使う網を変える時にかかる手間や費用を調べました。',run:guideMessageMarketTrials.concentration.run},
+ 'sep-guide-message-market-knowledge':{button:'guide-message-market-trial',label:'案内と広告の利益を比べる',success:'地図の手入れと広告が、違う理由で続けられることを確かめました。',run:guideMessageMarketTrials.knowledge.run,draw:drawNoticeLogicTable},
+ 'sep-guide-message-market-council':{button:'guide-message-market-trial',label:'町へ配達の提案を出す',success:'町の人が配達の条件を確認しながら、複数の網を使えるようになりました。',run:guideMessageMarketTrials.council.run,draw:drawNoticeLogicTable},
+
  'sep-guide-market-services-compare':{button:'guide-market-services-trial',label:'期間ごとの料金を確かめる',success:'案内を使う期間によって、料金が最も低い方法が変わりました。',run:guideMarketServicesTrials.compare.run,draw:drawNoticeLogicTable},
  'sep-guide-market-services-access':{button:'guide-market-services-trial',label:'使える範囲を確かめる',success:'二人が使う機能の違いが整理できました。',run:guideMarketServicesTrials.access.run,draw:drawNoticeLogicTable},
  'sep-guide-market-services-rights':{button:'guide-market-services-trial',label:'料金と権利の違いを確かめる',success:'料金表と許諾に分けて書く説明ができました。',run:guideMarketServicesTrials.rights.run,draw:drawNoticeLogicTable},
