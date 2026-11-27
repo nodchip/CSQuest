@@ -19,8 +19,10 @@ const groups=[
  {id:'compatible-tools',title:'名前・形と振る舞いを比べる',quests:['workshop-matching-tools','workshop-types-in-use']},
  {id:'type-reasoning',title:'組み合わせた式の型を調べる',quests:['workshop-type-rules','workshop-analysis-limits']},
  {id:'valid-transformations',title:'式が一手ずつ進むことを確かめる',quests:['workshop-safe-transform','workshop-type-equations']},
+ {id:'propositions-and-types',title:'証明と型を一緒に組む',quests:['workshop-proofs-as-tools']},
 ];
 const prerequisites={
+ 'workshop-proofs-as-tools':['workshop-safe-transform','workshop-type-equations'],
  'workshop-type-equations':['workshop-safe-transform'],
  'workshop-safe-transform':['workshop-type-rules','workshop-analysis-limits'],
  'workshop-analysis-limits':['workshop-type-rules'],

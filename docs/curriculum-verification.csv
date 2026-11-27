@@ -1102,3 +1102,4 @@ FPL-Types:outcome:non-core:15,workshop-safe-transform,docs/workshop-safe-transfo
 FPL-Types:outcome:non-core:16,workshop-safe-transform,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,docs/workshop-safe-transform-audit.md
 FPL-Types:topic:non-core:13,workshop-type-equations,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,docs/workshop-type-equations-audit.md
 FPL-Types:outcome:non-core:17,workshop-type-equations,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,docs/workshop-type-equations-audit.md
+FPL-Types:topic:non-core:15,workshop-proofs-as-tools,docs/workshop-proofs-as-tools-audit.md,tests/workshop-proofs-as-tools.test.js,docs/workshop-proofs-as-tools-audit.md

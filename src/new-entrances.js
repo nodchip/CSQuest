@@ -9,6 +9,7 @@ import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
+import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4113,6 +4114,17 @@ export const newEntrances={
    {...scenario('α→α と 灯り→β が同じ型です。関数の型をどう分け、αとβを何に決めますか？',workshopTypeEquationsTrials.solve.choices,[workshopTypeEquationsTrials.solve.answer],'入口どうし、出口どうしをそれぞれ整理します。先に求めた置換を残りにも使います。'),operationTrial:'fpl-workshop-type-equations-solve'},
    {...scenario('αが数と灯りの両方である条件と、αが自分を中身に持つ袋である条件を調べます。有限の型を選ぶこの規則では何が起きますか？',workshopTypeEquationsTrials.errors.choices,[workshopTypeEquationsTrials.errors.answer],'基本型の食い違いと、自分を繰り返し含む場合を分けます。'),operationTrial:'fpl-workshop-type-equations-errors'},
    {...sequence('この小さな式の推論器が行う三つの仕事を、最初から順に並べましょう。',workshopTypeEquationsTrials.order.choices,workshopTypeEquationsTrials.order.answer,'式と等式を調べた後、結果の型に置換を適用します。'),operationTrial:'fpl-workshop-type-equations-order'},
+  ]},
+ 'workshop-proofs-as-tools':{region:'workshop',title:'証明と道具を同じ手順で組み立てる',goal:'前提から結論を作り、組や印付きの箱で命題と型の対応を確かめよう。',person:'lira',
+  endingAlt:'工房でリラがつなぐ道具を旅人に手渡し、灯りの組と印付きの箱を見比べる。',
+  intro:'鏡に証明の札を映すと、工房で使える道具の形が見えます。二つの品を組にする札、片方を示す印、材料から別の品を作る札を使い、鏡と手元の両方で同じ組み立てを確かめましょう。',
+  lesson:'命題を型として読む構成的な対応では、含意は関数、連言は積、選言はタグ付きの和に対応します。証明があることは、対応する型の値を作れることです。前提から値を作る、組の両方を使う、二つの場合を扱う手順が、証明の規則にも対応します。',
+  scenarios:[
+   {...scenario('AならBを示す札が、道具の形に映りました。何を受け取り何を作る道具ですか？',workshopProofsAsToolsTrials.implication.choices,[workshopProofsAsToolsTrials.implication.answer],'証明の前提を道具へ渡す値として考えます。'),operationTrial:'fpl-workshop-proofs-as-tools-implication'},
+   {...scenario('A→Bの道具とAの品が一つの組に入っています。Bを手に入れるにはどうしますか？',workshopProofsAsToolsTrials.apply.choices,[workshopProofsAsToolsTrials.apply.answer],'組から取り出した道具を、もう片方の値に使います。'),operationTrial:'fpl-workshop-proofs-as-tools-apply'},
+   {...scenario('AとBの組から、順が逆のBとAの組を作る証明を完成させてください。',workshopProofsAsToolsTrials.pair.choices,[workshopProofsAsToolsTrials.pair.answer],'積の二つの値を、取り出した後で別の順につなぎます。'),operationTrial:'fpl-workshop-proofs-as-tools-pair'},
+   {...scenario('AまたはBの箱から、BまたはAの箱に入れ替えます。元の印を見てどちらの場合も考えましょう。',workshopProofsAsToolsTrials.either.choices,[workshopProofsAsToolsTrials.either.answer],'箱から出る値の種類を変えず、左右の印を付け替えます。'),operationTrial:'fpl-workshop-proofs-as-tools-either'},
+   {...scenario('Aと、BまたはCの箱を持っています。AとBの組、またはAとCの組を作るにはどの手順を選びますか？',workshopProofsAsToolsTrials.compose.choices,[workshopProofsAsToolsTrials.compose.answer],'BでもCでも、すでにあるAと組にできます。'),operationTrial:'fpl-workshop-proofs-as-tools-compose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

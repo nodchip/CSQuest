@@ -1676,3 +1676,4 @@ FPL-Types:学習成果:Non-core:15,workshop-safe-transform,検証済み,型が�
 FPL-Types:学習成果:Non-core:16,workshop-safe-transform,検証済み,値、加算の中身と値、分岐の条件と枝を場合分けし、導出の帰納法と多段へつなぐ札を選ぶ。証明の自由記述の代替。,docs/workshop-safe-transform-audit.md,tests/workshop-safe-transform.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:13,workshop-type-equations,検証済み,関数へ値を渡すときの等式を立て、分解・置換・衝突・出現検査を通して結果型を選ぶ。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:17,workshop-type-equations,検証済み,型の制約を作る、分解と置換、誤り検査、置換を結果型に当てる各処理を札で組み立てる。コードの自由記述の代替。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:15,workshop-proofs-as-tools,検証済み,含意に対する関数の構成と適用、連言の積、選言の和を五つの構成で比較し、選言の片側だけでは完成しないことを判定する。,docs/workshop-proofs-as-tools-audit.md,tests/workshop-proofs-as-tools.test.js,実装時の教材照合

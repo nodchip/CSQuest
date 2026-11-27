@@ -1558,7 +1558,7 @@ FPL-Types:トピック:Non-core:11c,FPL,FPL-Types,トピック,Non-core,11c,サ�
 FPL-Types:トピック:Non-core:12,FPL,FPL-Types,トピック,Non-core,12,保存と進行による型安全性,検証済み,数、灯り、加算、分岐の閉じた式で、二つの性質とそれぞれが破れる場合を比較する。,coverage-fpl-types.md,41,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:13,FPL,FPL-Types,トピック,Non-core,13,型推論,検証済み,関数へ値を渡すときの等式を立て、分解・置換・衝突・出現検査を通して結果型を選ぶ。,coverage-fpl-types.md,42,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:14,FPL,FPL-Types,トピック,Non-core,14,静的オーバーロード,検証済み,宣言型の異なる同じ値、intとlong、変換あり、最良候補のない曖昧な呼出しを判定する。,coverage-fpl-types.md,43,原典照合結果は監査記録参照
-FPL-Types:トピック:Non-core:15,FPL,FPL-Types,トピック,Non-core,15,型としての命題,部分,768で含意と関数、連言と積、選言とタグ付き和の対応を示し、５つの証明と道具を組み立てる。一般の論理体系や任意の型は未評価。,coverage-fpl-types.md,44,原典照合結果は監査記録参照
+FPL-Types:トピック:Non-core:15,FPL,FPL-Types,トピック,Non-core,15,型としての命題,検証済み,含意に対する関数の構成と適用、連言の積、選言の和を五つの構成で比較し、選言の片側だけでは完成しないことを判定する。,coverage-fpl-types.md,44,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:16,FPL,FPL-Types,トピック,Non-core,16,依存型,部分,769で入力の数に依存する長さの列、数と列の依存対、連結と範囲内の位置を操作。全称・存在との対応の一般的な証明や実言語は未評価。,coverage-fpl-types.md,45,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:1,FPL,FPL-Types,学習成果,CS Core,1,基本型と複合型の値を説明,ゲーム内の代替評価を検証済み,基本型と、記録・和・配列などの値を分類し、その型の約束を選ぶ。自由な説明の代替。,coverage-fpl-types.md,51,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:2,FPL,FPL-Types,学習成果,CS Core,2,特定の静的型付き言語で禁止される操作を説明,ゲーム内の代替評価を検証済み,Rust の型が合わない加算と異種型を Vec<u8> に入れる場合を、型のエラーと対応づける。自由な説明の代替。,coverage-fpl-types.md,52,原典照合結果は監査記録参照
