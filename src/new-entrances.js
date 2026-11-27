@@ -1,3 +1,4 @@
+import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {functionSealTrials} from './workshop-function-seals.js';
@@ -5189,6 +5190,16 @@ export const newEntrances={
    {...scenario("値1から始め、同じ続きに値4と7を渡すと何を記録しますか？",workshopRestartedRoutesTrials.continuation.choices,[workshopRestartedRoutesTrials.continuation.answer],"受け取った値へ10を足して記録に加えます。"),operationTrial:"fpl-workshop-restarted-routes-continuation"},
    {...scenario("使って残り0になる場合と、在庫がなくて使えない場合の違いは何ですか？",workshopRestartedRoutesTrials.option.choices,[workshopRestartedRoutesTrials.option.answer],"値としての0と、値なしを分けます。"),operationTrial:"fpl-workshop-restarted-routes-option"},
    {...scenario("三つの仕組みは、処理の流れをどう変えますか？",workshopRestartedRoutesTrials.compare.choices,[workshopRestartedRoutesTrials.compare.answer],"いつ次へ進むかと、記録が残るかを比べます。"),operationTrial:"fpl-workshop-restarted-routes-compare"},
+  ]},
+ 'workshop-two-character-tools':{region:'workshop',title:"品と台の組合せで道具を選ぶ",goal:"機能を共用する仕組みと、呼ぶ操作を決める仕組みを使い分けよう。",person:'lira',
+  endingAlt:"二組の職人が品と台を持ち込み、係が使う道具を選ぶ。",
+  intro:"共通の点検機能を受け継ぎながら、品と台に合う固定具も選びたいそうです。",
+  lesson:"多重継承やミックスインで機能を組み合わせ、トレイトで型が使える操作を表します。多重メソッドでは、渡した複数の引数の種類から処理を選べます。",
+  scenarios:[
+   {...scenario("点検を共有し、灯りの道具だけに鈴を加えるにはどうしますか？",workshopTwoCharacterToolsTrials.inheritance.choices,[workshopTwoCharacterToolsTrials.inheritance.answer],"親の順序と一部に加える機能を分けます。"),operationTrial:"fpl-workshop-two-character-tools-inheritance"},
+   {...scenario("状態表示の名前が二つのトレイトで同じ場合、どう区別しますか？",workshopTwoCharacterToolsTrials.traits.choices,[workshopTwoCharacterToolsTrials.traits.answer],"どちらの約束の操作が必要かを考えます。"),operationTrial:"fpl-workshop-two-character-tools-traits"},
+   {...scenario("灯りを氷の台へ、地図を木の台へ置くときに何を使いますか？",workshopTwoCharacterToolsTrials.pairs.choices,[workshopTwoCharacterToolsTrials.pairs.answer],"品と台の両方を見ます。"),operationTrial:"fpl-workshop-two-character-tools-pairs"},
+   {...scenario("三つの仕組みは、処理を選ぶために何を調べますか？",workshopTwoCharacterToolsTrials.comparison.choices,[workshopTwoCharacterToolsTrials.comparison.answer],"親の順序、型の約束、引数の種類を分けます。"),operationTrial:"fpl-workshop-two-character-tools-comparison"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

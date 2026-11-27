@@ -1,3 +1,4 @@
+import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
@@ -5165,6 +5166,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-two-character-tools-inheritance":{button:'workshop-two-character-tools-trial',label:"多重継承とミックスインを使い分ける",success:"共有と追加の用途を分けられました。",run:workshopTwoCharacterToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-two-character-tools-traits":{button:'workshop-two-character-tools-trial',label:"トレイトを指定して操作を選ぶ",success:"選んだトレイトから操作を呼べました。",run:workshopTwoCharacterToolsTrials.traits.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-two-character-tools-pairs":{button:'workshop-two-character-tools-trial',label:"二つの引数から道具を決める",success:"組合せに合う道具を選べました。",run:workshopTwoCharacterToolsTrials.pairs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-two-character-tools-comparison":{button:'workshop-two-character-tools-trial',label:"呼出しを決める情報を比べる",success:"仕組みごとに必要な情報が分かりました。",run:workshopTwoCharacterToolsTrials.comparison.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restarted-routes-exception":{button:'workshop-restarted-routes-trial',label:"例外と片付けを調べる",success:"通常・異常の片付けを確認できました。",run:workshopRestartedRoutesTrials.exception.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restarted-routes-continuation":{button:'workshop-restarted-routes-trial',label:"同じ継続を別の値で再開する",success:"保存した残りの処理を再び使えました。",run:workshopRestartedRoutesTrials.continuation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restarted-routes-option":{button:'workshop-restarted-routes-trial',label:"値がある場合だけ次へ渡す",success:"どこで次の処理を呼ぶか確認できました。",run:workshopRestartedRoutesTrials.option.run,draw:drawNoticeLogicTable},

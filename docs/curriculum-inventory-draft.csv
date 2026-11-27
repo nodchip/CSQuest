@@ -1211,7 +1211,7 @@ FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,
 FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,検証済み,値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,検証済み,束縛、条件失敗、評価結果を同じ印や式で区別する。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,検証済み,片付け、継続の再開、Optionで値を次へ渡す条件を比べる。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,部分,778の C3 順序、780のミックスイン。トレイト、多重メソッドと一般の実装は未評価。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,検証済み,PythonとRustの共用の仕組み、Clojureで二つの引数から処理を選ぶ仕組みを比べる。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,部分,779は公開操作情報から操作札を生成する模型。マクロやモデル駆動開発は要照合。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:8,FPL,FPL-Constructs,トピック,Non-core,8,正規表現による文字列処理,部分,154で固定のパターンの一致。一般の文字列処理は未評価。,coverage-fpl-constructs.md,16,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:9,FPL,FPL-Constructs,トピック,Non-core,9,動的なコード評価,部分,1246で文字の表示と実行時の評価、２つの入力、許可された指示の限定を比較。実言語や任意の文字列の構文解析は未評価。,coverage-fpl-constructs.md,17,原典照合結果は監査記録参照

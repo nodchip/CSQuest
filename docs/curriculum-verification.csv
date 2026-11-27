@@ -1364,3 +1364,4 @@ FPL-Code:topic:non-core:10,workshop-reviewed-suggestions,docs/workshop-reviewed-
 FPL-Constructs:topic:non-core:4,workshop-three-rule-actions,docs/workshop-three-rule-actions-audit.md,tests/workshop-three-rule-actions.test.js,docs/workshop-three-rule-actions-audit.md
 FPL-Constructs:topic:non-core:5,workshop-restarted-routes,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,docs/workshop-restarted-routes-audit.md
 FPL-Constructs:outcome:non-core:3,workshop-restarted-routes,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,docs/workshop-restarted-routes-audit.md
+FPL-Constructs:topic:non-core:6,workshop-two-character-tools,docs/workshop-two-character-tools-audit.md,tests/workshop-two-character-tools.test.js,docs/workshop-two-character-tools-audit.md
