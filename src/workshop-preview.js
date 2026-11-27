@@ -77,6 +77,7 @@ import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
+import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5134,6 +5135,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-guarded-tray-monitor':{button:'workshop-guarded-tray-trial',label:'モニタで鍵を放して条件を待つ',success:'同じ鍵を守りながら、条件を待てました。',run:workshopGuardedTrayTrials.monitor.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guarded-tray-guard':{button:'workshop-guarded-tray-trial',label:'ガードを再確認してから取り出す',success:'通知と条件の成立を分けられました。',run:workshopGuardedTrayTrials.guard.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guarded-tray-lock':{button:'workshop-guarded-tray-trial',label:'通知から鍵の再取得までを追う',success:'先に持っていた側が放してから確かめられました。',run:workshopGuardedTrayTrials.lock.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-guarded-tray-life':{button:'workshop-guarded-tray-trial',label:'スレッドの開始・待機・終了を確認する',success:'条件を待つ場合と終了を待つ場合を使い分けられました。',run:workshopGuardedTrayTrials.life.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-confirmed-parcels-actor':{button:'workshop-confirmed-parcels-trial',label:'アクターの受信箱と状態を分ける',success:'受付が一通ずつ読み、自分の在庫を管理できました。',run:workshopConfirmedParcelsTrials.actor.run,draw:drawNoticeLogicTable},
  'fpl-workshop-confirmed-parcels-channel':{button:'workshop-confirmed-parcels-trial',label:'容量1のチャネルで待つ条件を確かめる',success:'一通受け取った後で、次の送信が進みました。',run:workshopConfirmedParcelsTrials.channel.run,draw:drawNoticeLogicTable},
  'fpl-workshop-confirmed-parcels-retry':{button:'workshop-confirmed-parcels-trial',label:'返信を失った依頼の再送を調べる',success:'同じ番号で在庫を減らさずに、返信を受け取れました。',run:workshopConfirmedParcelsTrials.retry.run,draw:drawNoticeLogicTable},

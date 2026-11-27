@@ -77,6 +77,7 @@ import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
+import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4854,6 +4855,16 @@ export const newEntrances={
    {...scenario('チャネルには一通だけ入ります。番号41をまだ取り出していないとき、次の送信はどうなりますか？',workshopConfirmedParcelsTrials.channel.choices,[workshopConfirmedParcelsTrials.channel.answer],'新しい知らせを入れる場所が空く時点を考えます。'),operationTrial:'fpl-workshop-confirmed-parcels-channel'},
    {...scenario('在庫は2です。番号41で1個を予約し、返事だけが失われました。同じ41と新しい42が順に届きます。在庫と返信をどう扱いますか？',workshopConfirmedParcelsTrials.retry.choices,[workshopConfirmedParcelsTrials.retry.answer],'依頼の番号が同じなら実行の記録を使い、別の仕事なら新しく更新します。'),operationTrial:'fpl-workshop-confirmed-parcels-retry'},
    {...scenario('41の返信はまだ来ず、42の返信だけ届きました。どの依頼を確認できたと扱いますか？',workshopConfirmedParcelsTrials.correlation.choices,[workshopConfirmedParcelsTrials.correlation.answer],'行われたかどうか分からない話と、返信で確認した話を分けます。'),operationTrial:'fpl-workshop-confirmed-parcels-correlation'},
+  ]},
+ 'workshop-guarded-tray':{region:'workshop',title:'部品が届くまで道具箱の鍵を放す',goal:'知らせを受けたら鍵を取り直し、部品を確かめよう。',person:'lira',
+  endingAlt:'旅人が箱のそばで待ち、リラが部品を置いてから鍵を渡す。',
+  intro:'二人で同じ道具箱を使います。箱が空なら、待つ間に鍵を放してください。知らせだけが先に来ても、部品があると確かめるまでは取り出しません。最後に、担当が確実に仕事を終えたことを確認します。',
+  lesson:'モニタでは共有する状態を鍵で保護し、条件を待つ間に鍵を放します。通知されても、鍵を取り直してガードを再確認します。部品の条件を待つ wait と、スレッドが終了するまで待つ join は目的が異なります。',
+  scenarios:[
+   {...scenario('取る側は同じ鍵で箱を見ます。箱に部品がない場合、待つ前後で鍵をどう扱いますか？',workshopGuardedTrayTrials.monitor.choices,[workshopGuardedTrayTrials.monitor.answer],'鍵を放すと、入れる側が箱に入れます。'),operationTrial:'fpl-workshop-guarded-tray-monitor'},
+   {...scenario('通知が来ても箱に部品がない場合があります。通知を受け取ったら何を確かめますか？',workshopGuardedTrayTrials.guard.choices,[workshopGuardedTrayTrials.guard.answer],'取り出す条件を、いつ鍵を持って調べるか考えます。'),operationTrial:'fpl-workshop-guarded-tray-guard'},
+   {...scenario('入れる側は鍵を持って部品を置き、まだ箱の中の仕事を続けながら notify を呼びました。取る側はいつ条件を確かめますか？',workshopGuardedTrayTrials.lock.choices,[workshopGuardedTrayTrials.lock.answer],'通知で鍵を放したかどうかを見ます。'),operationTrial:'fpl-workshop-guarded-tray-lock'},
+   {...scenario('担当を Thread で作り、条件を待たせ、仕事を終えたことを確認します。start、wait、join をどう使いますか？',workshopGuardedTrayTrials.life.choices,[workshopGuardedTrayTrials.life.answer],'何を待つ処理かをそれぞれ考えます。'),operationTrial:'fpl-workshop-guarded-tray-life'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

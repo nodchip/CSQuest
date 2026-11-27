@@ -1378,15 +1378,15 @@ FPL-Parallel:トピック:CS Core:3bi,FPL,FPL-Parallel,トピック,CS Core,3bi,
 FPL-Parallel:トピック:CS Core:3bii,FPL,FPL-Parallel,トピック,CS Core,3bii,一貫性に関わる性質：合意,検証済み,三つの受理者の多数派で一つの値を確定し、後の提案は重なりで得た最大の受理番号の値を引き継ぐ。,coverage-fpl-parallel.md,20,原典照合結果は監査記録参照・番号を要確認
 FPL-Parallel:トピック:CS Core:4a,FPL,FPL-Parallel,トピック,CS Core,4a,async/await,検証済み,await の段階で非同期関数の続きが止まり、現在の処理後に再開する順を実行して確かめる。,coverage-fpl-parallel.md,21,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:4b,FPL,FPL-Parallel,トピック,CS Core,4b,promise,検証済み,JavaScript の未確定・成功・失敗と、値・例外を扱う再開を区別する。,coverage-fpl-parallel.md,22,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core:4c,FPL,FPL-Parallel,トピック,CS Core,4c,スレッドの実行制御,部分,15・90 の固定された並行操作。実言語の実行制御は未評価。,coverage-fpl-parallel.md,23,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core:4c,FPL,FPL-Parallel,トピック,CS Core,4c,スレッドの実行制御,検証済み,Python の start、条件で待つ wait、終了を待つ join を区別する。,coverage-fpl-parallel.md,23,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5a,FPL,FPL-Parallel,トピック,CS Core,5a,mutex,検証済み,同じ一つの排他の鍵を取り、読取りと書込みが終わるまで他方を待たせる。,coverage-fpl-parallel.md,24,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5b,FPL,FPL-Parallel,トピック,CS Core,5b,メッセージ通信,検証済み,依頼番号、個数、同じ番号の返信を使用し、観察できた返事で依頼を確認する。,coverage-fpl-parallel.md,25,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5c,FPL,FPL-Parallel,トピック,CS Core,5c,共有メモリ,検証済み,同じ SharedArrayBuffer のセルに別々のスレッドが読書きし、共有値への作用を確かめる。,coverage-fpl-parallel.md,26,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5d,FPL,FPL-Parallel,トピック,CS Core,5d,cobegin/coend,部分,944で２枝の開始・合流と共有箱の更新順を操作。実言語の構文・メモリモデルや並列実行の実装は未評価。,coverage-fpl-parallel.md,27,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core:5e,FPL,FPL-Parallel,トピック,CS Core,5e,モニタ,部分,832で１つの鍵と条件待ち、通知後の鍵の再取得と条件の再確認を操作。実言語による実装や一般の進行保証は未評価。,coverage-fpl-parallel.md,28,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core:5e,FPL,FPL-Parallel,トピック,CS Core,5e,モニタ,検証済み,共有状態を守る鍵と条件待ちを組み、通知のあとに鍵を取り直す順を確かめる。,coverage-fpl-parallel.md,28,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5f,FPL,FPL-Parallel,トピック,CS Core,5f,チャネル,検証済み,容量1の送受信で、満杯で送信を止めて後から再開する。,coverage-fpl-parallel.md,29,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:5g,FPL,FPL-Parallel,トピック,CS Core,5g,スレッド,検証済み,二つの実 Worker が同じ記録へ独立に操作することをトレースと実行で確かめる。,coverage-fpl-parallel.md,30,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core:5h,FPL,FPL-Parallel,トピック,CS Core,5h,ガード,部分,832で箱が空の間は待ち、通知後に再確認する固定例。一般のガード構文や実言語は未評価。,coverage-fpl-parallel.md,31,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core:5h,FPL,FPL-Parallel,トピック,CS Core,5h,ガード,検証済み,箱に部品がある場合だけ取り出すよう、通知だけで条件を成立とせず再検査する。,coverage-fpl-parallel.md,31,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:6,FPL,FPL-Parallel,トピック,KA Core,6,future,検証済み,Python の Future の実行中、result() の待ち、正常値または例外の取得を比べる。,coverage-fpl-parallel.md,32,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:7,FPL,FPL-Parallel,トピック,KA Core,7,forall、ループ展開、map/reduce 等の言語によるデータ並列,部分,130 の分割と集約。実言語やループ展開は未評価。,coverage-fpl-parallel.md,33,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:8,FPL,FPL-Parallel,トピック,KA Core,8,メモリ整合性モデルと言語意味論・正しいコード生成,部分,508 は反映遅延と逐次一貫性の固定模型。実言語のモデル・コード生成は未評価。,coverage-fpl-parallel.md,34,原典照合結果は監査記録参照
@@ -1398,7 +1398,7 @@ FPL-Parallel:トピック:KA Core:13,FPL,FPL-Parallel,トピック,KA Core,13,�
 FPL-Parallel:学習成果:CS Core:1,FPL,FPL-Parallel,学習成果,CS Core,1,データ競合時の逐次一貫性と言語上の対策を説明,部分,15・508 の更新喪失と反映遅延。実言語モデルや自由な説明は未評価。,coverage-fpl-parallel.md,45,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:2,FPL,FPL-Parallel,学習成果,CS Core,2,複数モデルで正しい並行プログラムを実装,部分,15・16・129・130・157 の操作を代替とする。実言語での実装能力は直接評価しない。,coverage-fpl-parallel.md,46,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:3,FPL,FPL-Parallel,学習成果,CS Core,3,メッセージ交換モデルで通信プロトコルを分析,ゲーム内の代替評価を検証済み,返信の損失から同じ番号による再送と一度だけの状態更新を追い、新しい番号の依頼と区別する。,coverage-fpl-parallel.md,47,原典照合結果は監査記録参照
-FPL-Parallel:学習成果:CS Core:4,FPL,FPL-Parallel,学習成果,CS Core,4,モニタ等の同期構文を使う,部分,16・90 で排他と待合せ、832で鍵と条件待ちを操作。実言語の同期構文を実装する能力は直接評価しない。,coverage-fpl-parallel.md,48,原典照合結果は監査記録参照
+FPL-Parallel:学習成果:CS Core:4,FPL,FPL-Parallel,学習成果,CS Core,4,モニタ等の同期構文を使う,ゲーム内の代替評価を検証済み,同じ鍵で条件と操作を囲み、箱が空なら条件待ち、通知で再検査とする固定構成を試す。,coverage-fpl-parallel.md,48,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:5,FPL,FPL-Parallel,学習成果,CS Core,5,変数の読書きでデータ依存をモデル化,ゲーム内の代替評価を検証済み,作業が読む・書く変数の表を見て、必要な値を作る作業を指定する。,coverage-fpl-parallel.md,49,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:6,FPL,FPL-Parallel,学習成果,CS Core,6,選択・繰返しで制御依存をモデル化,ゲーム内の代替評価を検証済み,検査が成功した場合だけ次を実行し、最後の結果に応じて納品の処理を変える。,coverage-fpl-parallel.md,50,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:KA Core:7,FPL,FPL-Parallel,学習成果,KA Core,7,REST API によるアプリケーション統合と自動化を説明,部分,62 の再送の一例。統合全般と自由な説明は未評価。,coverage-fpl-parallel.md,51,原典照合結果は監査記録参照

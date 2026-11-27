@@ -1288,3 +1288,7 @@ FPL-Parallel:topic:cs-core:2.a,workshop-confirmed-parcels,docs/workshop-confirme
 FPL-Parallel:topic:cs-core:5.b,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
 FPL-Parallel:topic:cs-core:5.f,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
 FPL-Parallel:outcome:cs-core:3,workshop-confirmed-parcels,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,docs/workshop-confirmed-parcels-audit.md
+FPL-Parallel:topic:cs-core:4.c,workshop-guarded-tray,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,docs/workshop-guarded-tray-audit.md
+FPL-Parallel:topic:cs-core:5.e,workshop-guarded-tray,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,docs/workshop-guarded-tray-audit.md
+FPL-Parallel:topic:cs-core:5.h,workshop-guarded-tray,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,docs/workshop-guarded-tray-audit.md
+FPL-Parallel:outcome:cs-core:4,workshop-guarded-tray,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,docs/workshop-guarded-tray-audit.md

@@ -1862,3 +1862,7 @@ FPL-Parallel:トピック:CS Core・例:2a,workshop-confirmed-parcels,検証済�
 FPL-Parallel:トピック:CS Core:5b,workshop-confirmed-parcels,検証済み,依頼番号、個数、同じ番号の返信を使用し、観察できた返事で依頼を確認する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:5f,workshop-confirmed-parcels,検証済み,容量1の送受信で、満杯で送信を止めて後から再開する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
 FPL-Parallel:学習成果:CS Core:3,workshop-confirmed-parcels,検証済み,返信の損失から同じ番号による再送と一度だけの状態更新を追い、新しい番号の依頼と区別する。,docs/workshop-confirmed-parcels-audit.md,tests/workshop-confirmed-parcels.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:4c,workshop-guarded-tray,検証済み,Python の start、条件で待つ wait、終了を待つ join を区別する。,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5e,workshop-guarded-tray,検証済み,共有状態を守る鍵と条件待ちを組み、通知のあとに鍵を取り直す順を確かめる。,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5h,workshop-guarded-tray,検証済み,箱に部品がある場合だけ取り出すよう、通知だけで条件を成立とせず再検査する。,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,実装時の教材照合
+FPL-Parallel:学習成果:CS Core:4,workshop-guarded-tray,検証済み,同じ鍵で条件と操作を囲み、箱が空なら条件待ち、通知で再検査とする固定構成を試す。,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,実装時の教材照合
