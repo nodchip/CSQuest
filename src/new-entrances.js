@@ -95,6 +95,7 @@ import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
+import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3466,6 +3467,17 @@ export const newEntrances={
    {...scenario('クラレンス・エリスとサイモン・ギブズの研究を、札の例からどう説明しますか？',guideComputingContributorsTrials.collaboration.choices,[guideComputingContributorsTrials.collaboration.answer],'この例で試した二つの挿入と、他の編集の場合を分けます。'),operationTrial:'sep-guide-computing-contributors-collaboration'},
    {...scenario('ラディア・パールマンの研究を示す中継塔の模型です。すべての塔に届き、輪がない設定はありますか？',guideComputingContributorsTrials.bridge.choices,[guideComputingContributorsTrials.bridge.answer],'A、B、C の塔をつなぎ、いずれの塔にも道があるか見ます。'),operationTrial:'sep-guide-computing-contributors-bridge'},
    {...scenario('三つの仕事を初めて見る人のため、どのように展示の説明をまとめますか？',guideComputingContributorsTrials.exhibit.choices,[guideComputingContributorsTrials.exhibit.answer],'何の問題を解き、誰と働き、後の仕事に何ができるようになったかを比べます。'),operationTrial:'sep-guide-computing-contributors-exhibit'},
+  ]},
+ 'guide-festival-cultures':{region:'guide',title:'土地が変わっても使える祭りの案内を作る',goal:'違う地域の旅人と、案内を読んで参加する方法を見直そう。',person:'marta',
+  endingAlt:'花の町の掲示場で、マルタと旅人が二つの時計と別々の案内を見比べている',
+  intro:'離れた土地からも祭りへ参加したいと知らせが届きました。マルタと日時の表示を試し、使う言葉や道具、写真や名前を公開したい範囲、意見を伝える方法を旅人と確かめましょう。',
+  lesson:'旅人が自分の言葉と時間帯で祭りの案内を読めるようになりました。名前や写真をどう扱うかも選べます。各地の利用者が、今後の案内をどう直すか一緒に考えます。',
+  scenarios:[
+   {...scenario('決めた瞬間を東京とロサンゼルスの時間帯で表示すると、日付も変わります。案内に何を伝えますか？',guideFestivalCulturesTrials.timing.choices,[guideFestivalCulturesTrials.timing.answer],'日時の元になる同じ瞬間と、見る場所の時間帯を区別します。'),operationTrial:'sep-guide-festival-cultures-timing'},
+   {...scenario('日付が数字だけで「04/05」と書かれた案内を、違う地域に配ります。どうすると間違いを防げますか？',guideFestivalCulturesTrials.format.choices,[guideFestivalCulturesTrials.format.answer],'日付の順番と、時間帯の設定を分けます。'),operationTrial:'sep-guide-festival-cultures-format'},
+   {...scenario('祭りを記録するため、旅人の名前と写真を案内に載せる話が出ました。どんなことを誰と決めますか？',guideFestivalCulturesTrials.context.choices,[guideFestivalCulturesTrials.context.answer],'主催する側だけで決めず、載る人が選べる条件を考えます。'),operationTrial:'sep-guide-festival-cultures-context'},
+   {...scenario('町で作った色や絵に、違う意味を感じた旅人がいます。案内を直すところまで誰と進めますか？',guideFestivalCulturesTrials.voices.choices,[guideFestivalCulturesTrials.voices.answer],'暮らす土地や使う道具が異なる人が、考えや提案を伝えられるようにします。'),operationTrial:'sep-guide-festival-cultures-voices'},
+   {...scenario('現地の人と決めた案内を、次の祭りにも使います。どんな使い方と参加の機会を確かめますか？',guideFestivalCulturesTrials.decision.choices,[guideFestivalCulturesTrials.decision.answer],'案内を読めること、意見を伝えること、その意見が決定に届くことを比べます。'),operationTrial:'sep-guide-festival-cultures-decision'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

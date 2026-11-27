@@ -3297,7 +3297,7 @@ SEP-DEIA:トピック:CS Core:5,SEP,SEP-DEIA,トピック,CS Core,5,アクセシ
 SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が DEIA に与える影響,検証済み,専門家が設計、業務、評価や選考、指導と意思決定を通じて参加の条件を変える場合を選択,coverage-sep-deia.md,14,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:7,SEP,SEP-DEIA,トピック,KA Core,7,多様な専門家と実践,検証済み,計算部門の運営と電子計算、同時編集、通信網の三例で、課題や共同の仕事を比較,coverage-sep-deia.md,15,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,検証済み,ラングレーの資料、地域ごとの通信・言葉・設備・使う権限の差を比べる,coverage-sep-deia.md,16,原典照合結果は監査記録参照
-SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,未照合,対応例を要照合。,coverage-sep-deia.md,17,原典照合結果は監査記録参照
+SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,検証済み,時間帯・日付・言葉・記号・写真や名前・発言の慣習を区別し、異なる地域や個人が案内を利用し、設計の判断に参加できる条件を比較,coverage-sep-deia.md,17,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平等・多様性・包摂・アクセシビリティの定義と区別,ゲーム内の代替評価を検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,coverage-sep-deia.md,23,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:2,SEP,SEP-DEIA,学習成果,CS Core,2,職場・チームの包摂的な言葉や行動を特定,ゲーム内の代替評価を検証済み,通信手引きと会話の表現、本人との確認、守秘を考えた相談先を選択,coverage-sep-deia.md,24,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:3,SEP,SEP-DEIA,学習成果,CS Core,3,教室・実習室・Web ページのアクセシビリティ評価,ゲーム内の代替評価を検証済み,各環境で障壁を検査する案を選び、受付のキーボード操作・操作名・状態通知を変更して結果を比較,coverage-sep-deia.md,25,原典照合結果は監査記録参照

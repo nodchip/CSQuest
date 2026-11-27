@@ -95,6 +95,7 @@ import {guideSharedTerminologyTrials} from './guide-shared-terminology.js';
 import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
+import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5009,6 +5010,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-festival-cultures-timing':{button:'guide-festival-cultures-trial',label:'同じ瞬間を別の時間帯で確かめる',success:'同じ祭りでも、地域によって日付と時刻の表示が異なると分かりました。',run:guideFestivalCulturesTrials.timing.run,draw:drawNoticeLogicTable},
+ 'sep-guide-festival-cultures-format':{button:'guide-festival-cultures-trial',label:'日付の表し方を比べる',success:'表示方法の違いで、意味が分からなくなる場合を確認しました。',run:guideFestivalCulturesTrials.format.run,draw:drawNoticeLogicTable},
+ 'sep-guide-festival-cultures-context':{button:'guide-festival-cultures-trial',label:'公開と参加の希望を聞く',success:'名前や写真を出すことと、集いに参加することを分けられました。',run:guideFestivalCulturesTrials.context.run,draw:drawNoticeLogicTable},
+ 'sep-guide-festival-cultures-voices':{button:'guide-festival-cultures-trial',label:'見え方の違いを調べて案内を直す',success:'経験の違う人と調べ、改善する内容を一緒に考えられました。',run:guideFestivalCulturesTrials.voices.run,draw:drawNoticeLogicTable},
+ 'sep-guide-festival-cultures-decision':{button:'guide-festival-cultures-trial',label:'次の祭りでも使える案内を決める',success:'違う地域や道具から案内を使い、変更の相談にも参加できる方法ができました。',run:guideFestivalCulturesTrials.decision.run,draw:drawNoticeLogicTable},
+
  'sep-guide-computing-contributors-transition':{button:'guide-computing-contributors-trial',label:'電子計算に移る時の仕事を調べる',success:'新しい道具を動かす知識と、それを学び合う人の仕事を見つけました。',run:guideComputingContributorsTrials.transition.run,draw:drawNoticeLogicTable},
  'sep-guide-computing-contributors-edit':{button:'guide-computing-contributors-trial',label:'同時に考えた編集の結果を試す',success:'二人が意図した位置を確かめながら、両方の札を残せました。',run:guideComputingContributorsTrials.edit.run,draw:drawNoticeLogicTable},
  'sep-guide-computing-contributors-collaboration':{button:'guide-computing-contributors-trial',label:'同時編集の仕事と模型を比べる',success:'複数の人の編集を合わせる問題と、模型で確かめられた範囲が分かりました。',run:guideComputingContributorsTrials.collaboration.run,draw:drawNoticeLogicTable},

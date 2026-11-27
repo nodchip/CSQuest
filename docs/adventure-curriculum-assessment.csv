@@ -1516,3 +1516,4 @@ SEP-DEIA:学習成果:KA Core:9,guide-structural-routes,検証済み,仕事に�
 SEP-DEIA:学習成果:KA Core:10,guide-structural-routes,検証済み,予算内で学び舎の施策を組み合わせ、未知の港では回線・言葉・窓口・運用の改善策を選択,docs/guide-structural-routes-audit.md,tests/guide-structural-routes.test.js,実装時の教材照合
 SEP-DEIA:トピック:KA Core:7,guide-computing-contributors,検証済み,計算部門の運営と電子計算、同時編集、通信網の三例で、課題や共同の仕事を比較,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,実装時の教材照合
 SEP-DEIA:学習成果:KA Core:8,guide-computing-contributors,検証済み,職務、論文や組織の資料、実際に解いた課題、後に使う人への影響を読み、展示の説明を選択,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,実装時の教材照合
+SEP-DEIA:トピック:KA Core:9,guide-festival-cultures,検証済み,時間帯・日付・言葉・記号・写真や名前・発言の慣習を区別し、異なる地域や個人が案内を利用し、設計の判断に参加できる条件を比較,docs/guide-festival-cultures-audit.md,tests/guide-festival-cultures.test.js,実装時の教材照合
