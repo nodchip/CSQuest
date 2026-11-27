@@ -1,3 +1,4 @@
+import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {memoryWorkloadTrials} from './forge-memory-workloads.js';
@@ -1108,6 +1109,18 @@ export const newEntrances={
    {...scenario('同じ物理枠で誤りが繰り返され、最新の版２が読めなくなりました。別の装置に検査済みの版２、古い控えに検査済みの版１があります。版２の油の本数を使えるようにするには？',forgeRecoveryTrials.integrity.choices,[forgeRecoveryTrials.integrity.answer],'同じ枠の再利用を止め、内容を確認できて版も合う記録を使います。'),operationTrial:'ar-recovery-integrity'},
    {...scenario('別の箱には、４種類の印を並べた記録を詰めます。Ａが５回、ＢとＣが各２回、Ｄが１回。短い符号で保存し、元の並びに戻せる表を選ぶには？',forgeRecoveryTrials.compress.choices,[forgeRecoveryTrials.compress.answer],'よく出る印に短い符号を使います。左からどこまで読めば一つの印か分かる表にしましょう。'),operationTrial:'ar-recovery-compress'},
    {...scenario('この記録の本体は、固定長なら20ビット、短い符号なら18ビットです。短い符号を読む表の保存に８ビットかかると仮定します。１件だけのときと、表を共用する５件のときをどう比べますか？',forgeRecoveryTrials.format.choices,[forgeRecoveryTrials.format.answer],'本体の合計に、表を保存する８ビットを１回足します。固定長の合計と比べてみましょう。'),operationTrial:'ar-recovery-format'},
+  ]},
+ 'forge-memory-processing':{region:'forge',title:'記録を運ばず、記憶の中で比べる',goal:'記憶の中で二つの模様を重ね、読み方でかかる時間を比べる',person:'akari',
+  endingAlt:'アカリと見習いが作業台で、青と琥珀の石を三つの行に置いた記憶の道具を調べる',
+  intro:'炉を組み立てる台に、二つの模様を比べる道具が届いたよ。作業用の行で記憶の中の石を比べられるんだ。記録を運ぶ量は減るかな。ふだんと同じ読み方でも、記憶を待つ時間が変わるとどうなるか測ってみよう。',
+  lesson:'専用の回路を持つ記憶では、離れた計算器まで記録を運ばずに処理できる場合があります。三つの行で多数決を取る仕組みでは、三行目の定数を選んで AND と OR を作れます。記憶の遅延が全体に与える影響は、読み方やミスの回数、処理の重なりでも変わります。',
+  scenarios:[
+   {...sequence('二つの模様は、元の A が1010、B が1100です。両方に１がある列を探します。A、B の順に作業行へ写し、三行目の定数を選んでから、列ごとの多数決と結果の保存まで進めましょう。',memoryProcessingPlans.and.choices,memoryProcessingPlans.and.answer,'３個のうち２個が１なら、結果は１です。両方の模様が１のときだけ１になるよう、三行目を決めます。'),operationTrial:'ar-processing-and'},
+   {...sequence('次は A・B のどちらかに１がある列を探します。元の模様を残し、A、B の順に作業行へ写します。どの定数を使い、どの順に処理しますか？',memoryProcessingPlans.or.choices,memoryProcessingPlans.or.answer,'どちらか一つが１なら、多数決で１になるように、三行目も１にします。'),operationTrial:'ar-processing-or'},
+   {...scenario('元の２行と結果の１行がすべて同じ記憶にあります。離れた計算器で処理する場合と、記憶の中で処理して結果もそこに残す場合で、記憶と計算器を行き来する行の中身を数えると？',memoryProcessingTrials.traffic.choices,[memoryProcessingTrials.traffic.answer],'計算器で処理すると、入力２行と結果１行を外の道で運びます。記憶の中の指示と、外へ運ぶ記録の中身を区別します。'),operationTrial:'ar-processing-traffic'},
+   {...scenario('同じ仕事で記録を８回読み、３回は手元の棚にありません。毎回の確認は１ ns。ミスで追加20 ns の場合と、追加50 ns の場合では、全体で何 ns かかりますか？一度に１件ずつ実行します。',memoryProcessingTrials.penalty.choices,[memoryProcessingTrials.penalty.answer],'確認は８回、追加の待ち時間が掛かるのは３回です。'),operationTrial:'ar-processing-penalty'},
+   {...scenario('実際のブラウザーでも読み方を比べます。次に読む番地は、今の番地に入っています。近い順をたどる場合と、ばらばらの順をたどる場合に、所要時間以外でそろえる条件は？',memoryProcessingTrials.sample.choices,[memoryProcessingTrials.sample.answer],'同じ番地の数と同じ計算で比べます。一方だけ最初に測る影響も考えます。'),operationTrial:'ar-processing-sample'},
+   {...scenario('実際に測った結果を受け取りました。この時間から、どこまで言えるでしょうか？',memoryProcessingTrials.limits.choices,[memoryProcessingTrials.limits.answer],'ブラウザーで測ったのは、記憶だけを切り離した値ではありません。実行環境と時計の細かさも関わります。'),operationTrial:'ar-processing-limits'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

@@ -1,3 +1,4 @@
+import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {drawMemoryComparison,memoryTechnologyMarkup,memoryWorkloadTrials} from './forge-memory-workloads.js';
@@ -5006,6 +5007,12 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'ar-processing-and':{button:'forge-memory-processing-trial',label:'作業行の多数決で共通する模様を調べる',success:'両方に１がある列を残せました',run:memoryProcessingPlans.and.run},
+ 'ar-processing-or':{button:'forge-memory-processing-trial',label:'作業行の多数決でどちらかの模様を調べる',success:'どちらかに１がある列を残せました',run:memoryProcessingPlans.or.run},
+ 'ar-processing-traffic':{button:'forge-memory-processing-trial',label:'記憶と計算器の間を通る行を数える',success:'処理する場所で運ぶ内容が変わることを確かめました',run:memoryProcessingTrials.traffic.run},
+ 'ar-processing-penalty':{button:'forge-memory-processing-trial',label:'同じ読取りで待ち時間を変える',success:'１回の追加時間が全体にどう効くか確かめました',run:memoryProcessingTrials.penalty.run},
+ 'ar-processing-sample':{button:'forge-memory-processing-trial',label:'このブラウザーで二つの読み方を測る',success:'同じ件数を読み、二つの所要時間を記録しました',run:memoryProcessingTrials.sample.run},
+ 'ar-processing-limits':{button:'forge-memory-processing-trial',label:'時計が記録した時間の範囲を確かめる',success:'時間に含まれる処理と測定の限界を確かめました',run:memoryProcessingTrials.limits.run},
  'ar-recovery-encode':{button:'forge-memory-recovery-trial',label:'４つのデータに確認用の札を加える',success:'各組と全体の１を偶数個にできました',run:forgeRecoveryTrials.encode.run},
  'ar-recovery-correct':{button:'forge-memory-recovery-trial',label:'選んだ位置を直して検査する',success:'１ビットを直して不一致がなくなりました',run:forgeRecoveryTrials.correct.run},
  'ar-recovery-reject':{button:'forge-memory-recovery-trial',label:'各組と全体の確認結果を照合する',success:'２ビットの誤りを見つけて利用を止めました',run:forgeRecoveryTrials.reject.run},

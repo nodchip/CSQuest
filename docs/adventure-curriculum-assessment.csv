@@ -1101,3 +1101,5 @@ AR-Memory:トピック:CS Core:8,forge-memory-recovery,検証済み,巡回で一
 AR-Memory:トピック:CS Core:9a,forge-memory-recovery,検証済み,ハミング符号の三つの確認ビットと全体の偶奇を使い、一重誤りの修正と二重誤りの検出を区別する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:9b,forge-memory-recovery,検証済み,可逆なハフマン符号で10文字を18ビットにし、元へ戻す。符号表を含め、少数と多数の記録で必要容量を比べる。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:9c,forge-memory-recovery,検証済み,訂正不能な枠の利用を止め、別の装置にある検査済みの必要な版から復旧する。内容を確認できる旧版と区別する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
+AR-Memory:トピック:KA Core:10,forge-memory-processing,検証済み,専用の記憶の３作業行で列ごとの多数決を行い、定数で AND・OR を選ぶ。入出力が装置外を通る量と前提を比較する。,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:2,forge-memory-processing,検証済み,代替評価。定めたミス遅延の違いで全体の時間を求め、ブラウザーで同じ個数の二つの読み方を実測する。実機の遅延を分離する能力は評価外。,docs/forge-memory-processing-audit.md,tests/forge-memory-processing.test.js,実装時の教材照合
