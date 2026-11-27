@@ -449,27 +449,31 @@
       }
     },
     "FPL-Semantics:トピック:Non-core:8": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-semantics-attributes.md",
-      "row_sha256": "f5c770a5741a9a0e4b285d7f33cb3b8667882dbbb1073a4d5296bbfd340b6f50",
+      "row_sha256": "6fef6ba76a8dc2544a0a4a45a448c501e068dfea2a050b3e74f8944acc138a5a",
       "files": {
         "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
-        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d"
+        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
+        "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
+        "tests/workshop-attribute-trees.test.js": "6ec28b9c483e0d8cb262c841a62da25c1fdd1b964b183cae684bb837b332f8ec"
       }
     },
     "FPL-Semantics:学習成果:Non-core:3": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-semantics-attributes.md",
-      "row_sha256": "0ea383bff9cb9830e546852629c20fe0d85af8fdc5cc4459b8ea348aa8fce4d1",
+      "row_sha256": "bf24f83e340e2b1e2dbb646e7eee9b0091ca27f27a8406af46a63d31e3020ca7",
       "files": {
         "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
-        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d"
+        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
+        "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
+        "tests/workshop-attribute-trees.test.js": "6ec28b9c483e0d8cb262c841a62da25c1fdd1b964b183cae684bb837b332f8ec"
       }
     },
     "FPL-Code:トピック:Non-core:6": {

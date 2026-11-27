@@ -27,6 +27,7 @@ import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js'
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
+import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5084,6 +5085,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-attribute-trees-attributes':{button:'workshop-attribute-trees-trial',label:'継承する属性と合成する属性を分ける',success:'環境を下へ渡し、型を子から親へ戻す規則を分けられました。',run:workshopAttributeTreesTrials.attributes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-attribute-trees-cases':{button:'workshop-attribute-trees-trial',label:'同じ式を三つの環境で調べる',success:'型の不一致と、名前に宣言がない場合を区別できました。',run:workshopAttributeTreesTrials.cases.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-attribute-trees-order':{button:'workshop-attribute-trees-trial',label:'属性の依存をたどる手順を組む',success:'環境が葉に届き、葉から得た型を使って親の型を求められました。',run:workshopAttributeTreesTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-attribute-trees-context':{button:'workshop-attribute-trees-trial',label:'構文と宣言を合わせて調べる',success:'木の形に周りの宣言の情報を加えると、診断を区別できました。',run:workshopAttributeTreesTrials.context.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-lantern-meanings-trees':{button:'workshop-lantern-meanings-trial',label:'選択の抽象構文木を組む',success:'具体構文の記号をたどり、実行に必要な条件と二つの枝を組めました。',run:workshopLanternMeaningsTrials.trees.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-steps':{button:'workshop-lantern-meanings-trial',label:'操作の順を一手ずつ追う',success:'油の量に合わせて選んだ枝と、書き換えや知らせの順を追えました。',run:workshopLanternMeaningsTrials.steps.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-mapping':{button:'workshop-lantern-meanings-trial',label:'初めの値と結果を対応づける',success:'入力から結果を返す関数と、手順を実行した結果が一致しました。',run:workshopLanternMeaningsTrials.mapping.run,draw:drawNoticeLogicTable},

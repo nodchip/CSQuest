@@ -27,6 +27,7 @@ import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js'
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
+import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4314,6 +4315,16 @@ export const newEntrances={
    {...scenario('途中の操作を一つずつ記録せず、始めに入れた油から巻物全体が表す結果を求めます。どう表せますか？',workshopLanternMeaningsTrials.mapping.choices,[workshopLanternMeaningsTrials.mapping.answer],'入力が同じとき最終的な数と知らせが一つ決まるかを考えます。'),operationTrial:'fpl-workshop-lantern-meanings-mapping'},
    {...scenario('油を0以上に保つ約束と、油が足りる場合に残る量の約束を示したいです。どんな初めの条件で何を保証できますか？',workshopLanternMeaningsTrials.conditions.choices,[workshopLanternMeaningsTrials.conditions.answer],'各枝で油が減るか、変わらないかを別々に考えます。'),operationTrial:'fpl-workshop-lantern-meanings-conditions'},
    {...scenario('油が3なら、二枚の巻物はどちらも油1で終わります。片方は点灯、確認の順に知らせ、もう片方は確認、点灯と知らせます。受け手にはどう見えますか？',workshopLanternMeaningsTrials.observation.choices,[workshopLanternMeaningsTrials.observation.answer],'受け手が見るものに、知らせの順が含まれるかを考えます。'),operationTrial:'fpl-workshop-lantern-meanings-observation'},
+  ]},
+ 'workshop-attribute-trees':{region:'workshop',title:'木の枝に名前の情報を渡して型を調べる',goal:'宣言を枝へ渡す規則と、型を根に戻す規則を選ぼう。',person:'lira',
+  endingAlt:'工房でリラが木の上の札から枝にひもを通し、旅人が葉で見つけた型の玉を上の枝へ返している。',
+  intro:'リラの読み取り機は、式の木を作れるようになりました。同じ枝の形でも、宣言した型が違うと、式に使える数が変わります。木のどこから名前と型の情報を渡し、どこから結果を受け取るかを定めてください。',
+  lesson:'属性文法では、文法の各部分に付く情報と、その情報が何から決まるかを規則で表します。この例の環境は親や宣言から継承し、式の型は葉や子から合成します。同じ形の式でも、外側の宣言が違えば、結果の型や診断が変わります。',
+  scenarios:[
+   {...scenario('プログラムには宣言と式があり、式の枝には名前と数があります。宣言の情報と、式の型をどちらの向きに渡しますか？',workshopAttributeTreesTrials.attributes.choices,[workshopAttributeTreesTrials.attributes.answer],'名前を調べるときは、先に外の宣言が要ります。式全体の型は子の型が分かってから決まります。'),operationTrial:'fpl-workshop-attribute-trees-attributes'},
+   {...scenario('x+2 の木に、x: Int、x: Bool、xの宣言なしを順に渡します。どんな型か診断が戻りますか？',workshopAttributeTreesTrials.cases.choices,[workshopAttributeTreesTrials.cases.answer],'足し算は二つとも Int の場合にだけ使えるとします。宣言がない場合は、x自体の型がまだ分かりません。'),operationTrial:'fpl-workshop-attribute-trees-cases'},
+   {...sequence('属性に必要な値を計算します。宣言、名前と数の型、足し算全体の型はどの順で使いますか？',workshopAttributeTreesTrials.order.choices,workshopAttributeTreesTrials.order.answer,'各規則が先に必要とする属性に注目します。'),operationTrial:'fpl-workshop-attribute-trees-order'},
+   {...scenario('別の巻物の式も「名前 + 数」の形です。この形だけで同じ意味の診断を出してよいですか？',workshopAttributeTreesTrials.context.choices,[workshopAttributeTreesTrials.context.answer],'同じ形でも、名前の宣言が違う場合を比べます。'),operationTrial:'fpl-workshop-attribute-trees-context'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

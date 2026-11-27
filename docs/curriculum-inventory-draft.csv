@@ -1461,10 +1461,10 @@ FPL-Semantics:トピック:Non-core:4c,FPL,FPL-Semantics,トピック,Non-core,4
 FPL-Semantics:トピック:Non-core:5,FPL,FPL-Semantics,トピック,Non-core,5,左辺値と右辺値,検証済み,加算の値、同じ場所を使う二つの名前、書き換えられない場所への代入を区別する。,coverage-fpl-semantics.md,16,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:6,FPL,FPL-Semantics,トピック,Non-core,6,呼出しの意味,検証済み,仮引数と呼び出し元の値の対応、順序、正常終了後の書き戻し、例外の経路を調べる。,coverage-fpl-semantics.md,17,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:7,FPL,FPL-Semantics,トピック,Non-core,7,値・参照・値結果・名前・必要呼び等,検証済み,参照の値渡し、別名の値結果の順序、名前呼びと必要呼びの違いを固定の評価回数と値で比べる。,coverage-fpl-semantics.md,18,原典照合結果は監査記録参照
-FPL-Semantics:トピック:Non-core:8,FPL,FPL-Semantics,トピック,Non-core,8,属性文法等による宣言的な仕様,部分,315で型の合成属性と名前の環境の継承属性を操作。一般の属性文法は未評価。,coverage-fpl-semantics.md,19,原典照合結果は監査記録参照
+FPL-Semantics:トピック:Non-core:8,FPL,FPL-Semantics,トピック,Non-core,8,属性文法等による宣言的な仕様,検証済み,宣言と式の生成規則に属性方程式を対応づけ、環境の継承と型の合成で限られた文脈依存の確認を行う。,coverage-fpl-semantics.md,19,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:1,FPL,FPL-Semantics,学習成果,Non-core,1,小さな言語の抽象構文木を描く,ゲーム内の代替評価を検証済み,条件と真偽の枝を順に組み、具体構文の記号と抽象構文木に残る構造を照合する。,coverage-fpl-semantics.md,25,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:2,FPL,FPL-Semantics,学習成果,Non-core,2,型検査や識別子の宣言位置への束縛解決などの文脈依存の静的解析を実装,ゲーム内の代替評価を検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,coverage-fpl-semantics.md,26,原典照合結果は監査記録参照
-FPL-Semantics:学習成果:Non-core:3,FPL,FPL-Semantics,学習成果,Non-core,3,属性文法を使って意味解析を記述,部分,315で提示された規則に従い２式の属性を選択。自由な仕様記述は評価しない。,coverage-fpl-semantics.md,27,原典照合結果は監査記録参照
+FPL-Semantics:学習成果:Non-core:3,FPL,FPL-Semantics,学習成果,Non-core,3,属性文法を使って意味解析を記述,ゲーム内の代替評価を検証済み,型と環境を計算する規則と依存順を選び、三つの宣言と入れ子の式の結果を比較する。,coverage-fpl-semantics.md,27,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:1,FPL,FPL-SEP,トピック,Non-core,1,英語中心の言語の影響,部分,350で架空の利用者への翻訳を比較。言語構文や教育・開発環境の影響は未評価。,coverage-fpl-sep.md,9,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:2,FPL,FPL-SEP,トピック,Non-core,2,障害のある人の包摂と支援技術,部分,350で読み上げ用の操作名を比較。実際の支援技術や多様な利用者による評価は未実施。,coverage-fpl-sep.md,10,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:3a,FPL,FPL-SEP,トピック,Non-core,3a,構文とアクセシビリティ,部分,350で操作名を比較。構文自体の系統的な評価は未実施。,coverage-fpl-sep.md,11,原典照合結果は監査記録参照
