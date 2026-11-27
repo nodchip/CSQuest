@@ -1966,3 +1966,5 @@ FPL-Formalism:学習成果:Non-core:1,workshop-rules-and-storage,検証済み,�
 FPL-Formalism:トピック:Non-core:2,workshop-four-views-of-rules,検証済み,同じ仕掛けをステップ、関数の合成、約束と事前条件、型の判断で比べる。,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,実装時の教材照合
 FPL-Formalism:学習成果:Non-core:3,workshop-four-views-of-rules,検証済み,途中の値、合成関数、最後の約束を満たす初めの値をそれぞれ求め、問いに合う見方を選ぶ。,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:3,workshop-preserved-receipts,検証済み,残りと運んだ数の不変条件を選び、初期化、一回の保存、終了条件からの事後条件、停止を照合する。,docs/workshop-preserved-receipts-audit.md,tests/workshop-preserved-receipts.test.js,実装時の教材照合
+FPL-Formalism:トピック:Non-core:4a,workshop-possible-path-conditions,検証済み,入力範囲に対して分岐の条件と結果を記号で保ち、実際の入力で通る経路と結果を再現する。,docs/workshop-possible-path-conditions-audit.md,tests/workshop-possible-path-conditions.test.js,実装時の教材照合
+FPL-Formalism:トピック:Non-core:4b,workshop-possible-path-conditions,検証済み,経路条件と結果を同時に解き、SATの入力例とUNSATを区別して照合する。,docs/workshop-possible-path-conditions-audit.md,tests/workshop-possible-path-conditions.test.js,実装時の教材照合

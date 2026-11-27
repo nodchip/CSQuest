@@ -1,3 +1,4 @@
+import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
@@ -5360,6 +5361,16 @@ export const newEntrances={
    {...scenario("一個運ぶと、二つの数はどう変わりますか？",workshopPreservedReceiptsTrials.preserving.choices,[workshopPreservedReceiptsTrials.preserving.answer],"合計が作業の前後で変わるか確かめます。"),operationTrial:"fpl-workshop-preserved-receipts-preserving"},
    {...scenario("繰り返しの条件が偽になると、どんな結果が得られますか？",workshopPreservedReceiptsTrials.executions.choices,[workshopPreservedReceiptsTrials.executions.answer],"残りが0という条件を、途中の約束と合わせます。"),operationTrial:"fpl-workshop-preserved-receipts-executions"},
    {...scenario("すべての初めの数に通用する理由と、終わる理由を選びましょう。",workshopPreservedReceiptsTrials.proof.choices,[workshopPreservedReceiptsTrials.proof.answer],"最初、一回の更新、終了時、毎回減る量を考えます。"),operationTrial:"fpl-workshop-preserved-receipts-proof"},
+  ]},
+ 'workshop-possible-path-conditions':{region:'workshop',title:"通った道の条件から、手本の入力を探す",goal:"入力を決めずに道をたどり、条件を同時に満たす入力を見つけよう。",person:'lira',
+  endingAlt:"地図から二手に分かれた道の一方に札がそろい、もう一方は門で止まっている。",
+  intro:"0から8までの数を受け取る道具が、3を境に別の仕事をします。それぞれの道でどんな式が使われるかを追い、ほしい結果が出る入力を探します。",
+  lesson:"記号実行は、入力を一つに決めず、通る経路の条件と結果の式を記録します。制約検査器は、入力の範囲、経路、結果の条件を同時に満たす値があるか調べます。見つけた値を実際に動かす試験にも使えます。",
+  scenarios:[
+   {...scenario("3以上と3未満の経路を、入力を決めずに記録します。どの条件と式が残りますか？",workshopPossiblePathConditionsTrials.symbolic.choices,[workshopPossiblePathConditionsTrials.symbolic.answer],"二つの道で行う計算を別に書きます。"),operationTrial:"fpl-workshop-possible-path-conditions-symbolic"},
+   {...scenario("三つの結果について、経路の条件も満たす入力を探します。どれが成立しますか？",workshopPossiblePathConditionsTrials.solve.choices,[workshopPossiblePathConditionsTrials.solve.answer],"入力の範囲、経路と出力の条件を合わせます。"),operationTrial:"fpl-workshop-possible-path-conditions-solve"},
+   {...scenario("見つけた入力2と、境目の3を実際に動かします。何が起きますか？",workshopPossiblePathConditionsTrials.replay.choices,[workshopPossiblePathConditionsTrials.replay.answer],"入口の条件を比べ、選んだ経路の式を使います。"),operationTrial:"fpl-workshop-possible-path-conditions-replay"},
+   {...scenario("成立、不成立、判定できない場合の結果はどう使いますか？",workshopPossiblePathConditionsTrials.review.choices,[workshopPossiblePathConditionsTrials.review.answer],"調べた条件や範囲と、確かめられたことを分けます。"),operationTrial:"fpl-workshop-possible-path-conditions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

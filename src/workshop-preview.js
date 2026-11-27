@@ -1,3 +1,4 @@
+import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
@@ -5181,6 +5182,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-possible-path-conditions-symbolic":{button:'workshop-possible-path-conditions-trial',label:"経路ごとの条件と式を選ぶ",success:"値を決めずに分岐を記録できました。",run:workshopPossiblePathConditionsTrials.symbolic.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-possible-path-conditions-solve":{button:'workshop-possible-path-conditions-trial',label:"同時に成り立つ条件を検査する",success:"条件を満たす入力と、ない場合を区別できました。",run:workshopPossiblePathConditionsTrials.solve.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-possible-path-conditions-replay":{button:'workshop-possible-path-conditions-trial',label:"制約を満たす入力を実行する",success:"見つけた入力を試して結果を照合できました。",run:workshopPossiblePathConditionsTrials.replay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-possible-path-conditions-review":{button:'workshop-possible-path-conditions-trial',label:"検査結果から次の確認を選ぶ",success:"解の有無を判断できる範囲が分かりました。",run:workshopPossiblePathConditionsTrials.review.run,draw:drawNoticeLogicTable},
  "fpl-workshop-preserved-receipts-conditions":{button:'workshop-preserved-receipts-trial',label:"繰り返しの不変条件を選ぶ",success:"途中も保たれる約束を確認できました。",run:workshopPreservedReceiptsTrials.conditions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-preserved-receipts-preserving":{button:'workshop-preserved-receipts-trial',label:"一回の作業で約束を保つか調べる",success:"同じ約束が次の周回でも成り立つと分かりました。",run:workshopPreservedReceiptsTrials.preserving.run,draw:drawNoticeLogicTable},
  "fpl-workshop-preserved-receipts-executions":{button:'workshop-preserved-receipts-trial',label:"終了条件から最後の結果を求める",success:"作業後の記録を求められました。",run:workshopPreservedReceiptsTrials.executions.run,draw:drawNoticeLogicTable},
