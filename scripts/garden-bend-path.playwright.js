@@ -21,7 +21,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#garden-open-quests').click();
-    const group=p.getByRole('button',{name:/花の道の曲がり方を調べる/});
+    const group=p.getByRole('button',{name:/花の道と光の向きを調べる/});
     for(let i=0;i<20;i++){
      if(await group.count()){await group.click();return;}
      await p.getByRole('button',{name:'次の種類 →'}).click();

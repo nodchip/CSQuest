@@ -2267,12 +2267,12 @@ MSF-Linear:学習成果:KA Core:6d,MSF,MSF-Linear,学習成果,KA Core,6d,基本
 MSF-Linear:学習成果:KA Core:6e,MSF,MSF-Linear,学習成果,KA Core,6e,ベルンシュタイン多項式とベジェ曲線,ゲーム内の代替評価を検証済み,ベルンシュタインの重みと二段階の補間で同じ曲線上の点を求め、制御点の移動による形の変化を確かめる。,coverage-msf-linear.md,54,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:7a,MSF,MSF-Linear,学習成果,KA Core,7a,行列の固有値・固有ベクトル,ゲーム内の代替評価を検証済み,伸縮と射影で各非零入力の方向を確認して倍率を求め、90度回転には非零の実固有ベクトルがないことを選ぶ。,coverage-msf-linear.md,55,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:7b,MSF,MSF-Linear,学習成果,KA Core,7b,固有値・固有ベクトルの幾何的定義,ゲーム内の代替評価を検証済み,変換後が元の非零ベクトルの何倍かを判定する。非零の北の矢印を零へ射影すると固有値は０になる。,coverage-msf-linear.md,56,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7c,MSF,MSF-Linear,学習成果,KA Core,7c,特性多項式を使う計算,部分,依頼1203で４つの２×２行列の根と固有方向を比較。任意次元や複素固有ベクトルは未評価。,coverage-msf-linear.md,57,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7d,MSF,MSF-Linear,学習成果,KA Core,7d,固有空間を用いた対角化,部分,305で固定２次元行列の対角化を操作。一般の固有空間は未評価。,coverage-msf-linear.md,58,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7e,MSF,MSF-Linear,学習成果,KA Core,7e,行列の対角化,部分,305で固定例を操作。一般の行列は未評価。,coverage-msf-linear.md,59,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7f,MSF,MSF-Linear,学習成果,KA Core,7f,固有値・固有ベクトルの意義,部分,298・305で変換方向と対角化を比較。一般の説明は未評価。,coverage-msf-linear.md,60,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7g,MSF,MSF-Linear,学習成果,KA Core,7g,特性多項式を求める,部分,依頼1203で４つの２×２行列の特性多項式の係数を選択。任意次元や自由な計算は未評価。,coverage-msf-linear.md,61,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:7h,MSF,MSF-Linear,学習成果,KA Core,7h,固有ベクトルによる基底で線形変換を表す,部分,305で固定例の基底と対角化を操作。一般の変換は未評価。,coverage-msf-linear.md,62,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7c,MSF,MSF-Linear,学習成果,KA Core,7c,特性多項式を使う計算,ゲーム内の代替評価を検証済み,特性多項式の根を選び、行列 A−λI の零空間から同じ倍率で伸びる方向を特定する。,coverage-msf-linear.md,57,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7d,MSF,MSF-Linear,学習成果,KA Core,7d,固有空間を用いた対角化,ゲーム内の代替評価を検証済み,同じ特性多項式を持つ二枚の鏡の固有空間を比べ、独立な二方向を選べる場合を判断する。,coverage-msf-linear.md,58,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7e,MSF,MSF-Linear,学習成果,KA Core,7e,行列の対角化,ゲーム内の代替評価を検証済み,独立な固有ベクトルを列に並べ、等式 AP=PD を試して行列を対角化する。,coverage-msf-linear.md,59,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7f,MSF,MSF-Linear,学習成果,KA Core,7f,固有値・固有ベクトルの意義,ゲーム内の代替評価を検証済み,固有方向ごとに倍率を累乗し、通常座標で三回変換した結果と比較する。,coverage-msf-linear.md,60,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7g,MSF,MSF-Linear,学習成果,KA Core,7g,特性多項式を求める,ゲーム内の代替評価を検証済み,二次元変換の行列から λI−A の行列式を展開し、係数を選ぶ。,coverage-msf-linear.md,61,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:7h,MSF,MSF-Linear,学習成果,KA Core,7h,固有ベクトルによる基底で線形変換を表す,ゲーム内の代替評価を検証済み,二つの固有ベクトルの順序を変え、基底順に合わせた対角行列を選ぶ。,coverage-msf-linear.md,62,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8a,MSF,MSF-Linear,学習成果,KA Core,8a,PCA の幾何的性質,ゲーム内の代替評価を検証済み,列ごとの平均で中心化し、三点が並ぶ第一方向に直交射影する。,coverage-msf-linear.md,63,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8b,MSF,MSF-Linear,学習成果,KA Core,8b,PCA と次元削減,ゲーム内の代替評価を検証済み,平面上の三つの記録を直線上の数一つで表し、共有する平均で元の二成分を復元する。,coverage-msf-linear.md,64,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8c,MSF,MSF-Linear,学習成果,KA Core,8c,PCA と最小二乗,ゲーム内の代替評価を検証済み,中心化後の第一軸、45度、第二軸で、全点の距離の二乗和０、９、18を比較する。,coverage-msf-linear.md,65,原典照合結果は監査記録参照

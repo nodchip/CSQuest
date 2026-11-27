@@ -1205,3 +1205,9 @@ MSF-Linear:学習成果:KA Core:6b,garden-bend-path,検証済み,標準基底の
 MSF-Linear:学習成果:KA Core:6c,garden-bend-path,検証済み,標準基底と移動ルジャンドル多項式の組を積の積分で比較する。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:6d,garden-bend-path,検証済み,同じ多項式の標準基底と二次ベルンシュタイン基底の係数を選ぶ。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:6e,garden-bend-path,検証済み,ベルンシュタインの重みと二段階の補間で同じ曲線上の点を求め、制御点の移動による形の変化を確かめる。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7c,garden-mirror-directions,検証済み,特性多項式の根を選び、行列 A−λI の零空間から同じ倍率で伸びる方向を特定する。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7d,garden-mirror-directions,検証済み,同じ特性多項式を持つ二枚の鏡の固有空間を比べ、独立な二方向を選べる場合を判断する。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7e,garden-mirror-directions,検証済み,独立な固有ベクトルを列に並べ、等式 AP=PD を試して行列を対角化する。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7f,garden-mirror-directions,検証済み,固有方向ごとに倍率を累乗し、通常座標で三回変換した結果と比較する。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7g,garden-mirror-directions,検証済み,二次元変換の行列から λI−A の行列式を展開し、係数を選ぶ。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:7h,garden-mirror-directions,検証済み,二つの固有ベクトルの順序を変え、基底順に合わせた対角行列を選ぶ。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合

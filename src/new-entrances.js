@@ -16,6 +16,7 @@ import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
 import {bendTrials} from './garden-bend-path.js';
+import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2331,6 +2332,18 @@ export const newEntrances={
    {...scenario('出発点 (0,0)、曲がり方を決める点 (2,4)、到着点 (4,0) を使います。ベジェ曲線で、描くための値 t=1/4 の点を求めるには、三点にどんな重みを付けますか？',bendTrials.weights.choices,[bendTrials.weights.answer],'(1−t)²、2t(1−t)、t² の順に計算します。'),operationTrial:'msf-bend-weights'},
    {...scenario('今度は重みの式を使わず、同じ t=1/4 の点を探します。三つの点から出発し、もとの点の間に新しい点を作る方法なら、どんな手順になりますか？',bendTrials.interpolate.choices,[bendTrials.interpolate.answer],'隣り合う二点ずつで 1/4 の位置を取り、新しく作った二点の間でも同じように取ります。'),operationTrial:'msf-bend-interpolate'},
    {...scenario('道の始点と終点の高さを０のままにして、t=1/2 の点の高さを２にしたいそうです。真ん中の制御点 (2, 高さ) はどの高さに置きますか？',bendTrials.shape.choices,[bendTrials.shape.answer],'t=1/2 で真ん中の制御点の重みは２分の１です。'),operationTrial:'msf-bend-shape'},
+  ]},
+ 'garden-mirror-directions':{region:'garden',title:'鏡を通る光の向きを調べる',goal:'固有方向を見つけ、鏡を何回も通した結果を予測する',person:'nagi',
+  endingAlt:'ナギと仲間が庭のあずまやに鏡を据え、緑と琥珀の光を別々の飾りに当てる',
+  intro:'庭のあずまやでは、鏡を何枚も通して光の印を出すんだ。鏡を通っても同じ直線に沿う向きを見つけて、最後の光が届く位置を先に調べよう。',
+  lesson:'特性多項式の根が固有値です。各固有値で (A−λI)v=0 を解くと固有空間が分かります。独立な固有ベクトルで基底を作れると、各成分を別々に伸ばす対角行列で変換を表せます。同じ変換を繰り返すときは、その倍率を累乗します。',
+  scenarios:[
+   {...scenario('鏡 A の上の行は (2,1)、下の行は (0,3) です。λI−A の行列式から特性多項式を選びましょう。',eigenMirrorTrials.polynomial.choices,[eigenMirrorTrials.polynomial.answer],'二つの対角成分を掛け、もう一方の対角にある成分の積を引きます。'),operationTrial:'msf-mirror-polynomial'},
+   {...scenario('二次式が零になる二つの倍率を調べます。倍率 λ ごとに (A−λI)v=0 を満たす矢印 v=(x,y) はどの向きですか？',eigenMirrorTrials.kernel.choices,[eigenMirrorTrials.kernel.answer],'根は２と３です。一つずつ λ に代入し、x と y が満たす条件を確かめます。'),operationTrial:'msf-mirror-kernel'},
+   {...scenario('固有ベクトルを列にした基底 P と、固有値を対角に並べた D を選びます。平面全体を表せて AP=PD になる組はどれですか？',eigenMirrorTrials.diagonal.choices,[eigenMirrorTrials.diagonal.answer],'P の二つの列が独立で、各列の倍率が D の同じ位置にある組を選びます。'),operationTrial:'msf-mirror-diagonal'},
+   {...scenario('矢印 (2,1) を同じ鏡に３回通します。この矢印は固有方向 (1,0) と (1,1) を一つずつ足したものです。３回分をまとめて計算する方法はどれですか？',eigenMirrorTrials.repeat.choices,[eigenMirrorTrials.repeat.answer],'一回ごとの倍率を３回掛け合わせてから、もとの座標に戻します。'),operationTrial:'msf-mirror-repeat'},
+   {...scenario('別の鏡 B の行は (2,1)、(0,2) で、鏡 C の行は (2,0)、(0,2) です。どちらの特性多項式も (λ−2)² です。二本の固有方向を基底にできるのはどの鏡ですか？',eigenMirrorTrials.comparison.choices,[eigenMirrorTrials.comparison.answer],'B−2I と C−2I で考えます。零になる入力の自由な成分を比べます。'),operationTrial:'msf-mirror-comparison'},
+   {...scenario('最初の鏡 A に戻ります。固有ベクトルを (1,1)、(1,0) の順に入れ替えます。この基底では鏡をどんな対角行列で表せますか？',eigenMirrorTrials.reversed.choices,[eigenMirrorTrials.reversed.answer],'新しい一番目の向きは倍率３、二番目の向きは倍率２です。'),operationTrial:'msf-mirror-reversed'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -16,6 +16,7 @@ import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
 import {bendTrials,drawGardenBend} from './garden-bend-path.js';
+import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4967,6 +4968,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-mirror-polynomial':{button:'garden-mirror-directions-trial',label:'選んだ式を展開する',success:'特性多項式を求められました',run:eigenMirrorTrials.polynomial.run},
+ 'msf-mirror-kernel':{button:'garden-mirror-directions-trial',label:'選んだ矢印を鏡に通す',success:'固有値と固有空間を見つけられました',run:eigenMirrorTrials.kernel.run},
+ 'msf-mirror-diagonal':{button:'garden-mirror-directions-trial',label:'二つの行列の積を比べる',success:'独立な固有ベクトルで対角化できました',run:eigenMirrorTrials.diagonal.run},
+ 'msf-mirror-repeat':{button:'garden-mirror-directions-trial',label:'同じ鏡に３回通す',success:'固有方向の倍率の累乗で光の位置を予測できました',run:eigenMirrorTrials.repeat.run},
+ 'msf-mirror-comparison':{button:'garden-mirror-directions-trial',label:'二枚の鏡の固有空間を比べる',success:'固有空間の次元から対角化できる鏡を見分けられました',run:eigenMirrorTrials.comparison.run},
+ 'msf-mirror-reversed':{button:'garden-mirror-directions-trial',label:'選んだ順に方向を並べる',success:'基底の順に合わせて対角行列を選べました',run:eigenMirrorTrials.reversed.run},
  'msf-bend-combine':{button:'garden-bend-path-trial',label:'同じ次数の係数を合わせる',success:'多項式の線形結合を作れました',run:bendTrials.combine.run},
  'msf-bend-basis':{button:'garden-bend-path-trial',label:'三つの札の式を開く',success:'別の基底で同じ多項式を作れました',run:bendTrials.basis.run},
  'msf-bend-inner':{button:'garden-bend-path-trial',label:'積を０から１まで積分する',success:'異なる二本の内積が零の組を選べました',run:bendTrials.inner.run},
