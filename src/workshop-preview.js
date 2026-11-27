@@ -148,6 +148,7 @@ import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
+import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5033,6 +5034,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-data-acquisition-limits':{button:'valley-data-acquisition-trial',label:'三種類の資料を受け取る条件を比べる',success:'資料の使い方、管理の担当、確認する期限を整理できました。',run:valleyDataAcquisitionTrials.limits.run,draw:drawNoticeLogicTable},
+ 'dm-valley-data-acquisition-privacy':{button:'valley-data-acquisition-trial',label:'照合に使う情報と見る人を選ぶ',success:'必要な情報を使い、別の対応表や閲覧の範囲も守れました。',run:valleyDataAcquisitionTrials.privacy.run,draw:drawNoticeLogicTable},
+ 'dm-valley-data-acquisition-matches':{button:'valley-data-acquisition-trial',label:'四組の照合結果を確認する',success:'確認済みの組と、根拠を集める組を分けられました。',run:valleyDataAcquisitionTrials.matches.run,draw:drawNoticeLogicTable},
+ 'dm-valley-data-acquisition-changes':{button:'valley-data-acquisition-trial',label:'照合の試験と訂正の方法を比べる',success:'二種類の誤りを試し、変更の根拠と相談先を選べました。',run:valleyDataAcquisitionTrials.changes.run,draw:drawNoticeLogicTable},
+
  'dm-valley-analysis-methods-choose':{button:'valley-analysis-methods-trial',label:'四つの仕事と方法を照合する',success:'どんな答えを得たいかで使う方法を選べました。',run:valleyAnalysisMethodsTrials.choose.run},
  'dm-valley-analysis-methods-classify':{button:'valley-analysis-methods-trial',label:'二つの水晶を分類する',success:'距離で選んだ札から、二つの種類を予測できました。',run:valleyAnalysisMethodsTrials.classify.run,draw:drawNoticeLogicTable},
  'dm-valley-analysis-methods-cluster':{button:'valley-analysis-methods-trial',label:'二つの中心を更新する',success:'値を割り当てて中心を更新できました。',run:valleyAnalysisMethodsTrials.cluster.run,draw:drawNoticeLogicTable},

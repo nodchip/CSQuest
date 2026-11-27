@@ -1010,3 +1010,7 @@ DM-Analytics:outcome:ka-core:2,valley-harvest-exploration,docs/valley-harvest-ex
 DM-Analytics:topic:ka-core:3,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
 DM-Analytics:outcome:ka-core:3,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
 DM-Analytics:outcome:ka-core:4,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
+DM-Analytics:topic:ka-core:4,valley-data-acquisition,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,docs/valley-data-acquisition-audit.md
+DM-Analytics:topic:ka-core:5,valley-data-acquisition,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,docs/valley-data-acquisition-audit.md
+DM-Analytics:topic:ka-core:8,valley-data-acquisition,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,docs/valley-data-acquisition-audit.md
+DM-Analytics:outcome:ka-core:5,valley-data-acquisition,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,docs/valley-data-acquisition-audit.md

@@ -148,6 +148,7 @@ import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
+import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3742,6 +3743,16 @@ export const newEntrances={
    {...scenario('種類の札がない四つの値を、中心1と9の近い方に分けます。最初の割り当てと更新はどうなりますか？',valleyAnalysisMethodsTrials.cluster.choices,[valleyAnalysisMethodsTrials.cluster.answer],'各組の新しい中心は、その組の値の平均です。'),operationTrial:'dm-valley-analysis-methods-cluster'},
    {...scenario('時間から量を予測する直線が二つあります。記録への当てはまりと時間4の予測はどうなりますか？',valleyAnalysisMethodsTrials.regress.choices,[valleyAnalysisMethodsTrials.regress.answer],'候補で予測と記録の差の二乗を足し、学習した時間も確認します。'),operationTrial:'dm-valley-analysis-methods-regress'},
    {...scenario('薬草を買う人が袋も買うことを、六つの注文でどう確かめますか？',valleyAnalysisMethodsTrials.association.choices,[valleyAnalysisMethodsTrials.association.answer],'両方が入った件数を、全注文と薬草の注文のそれぞれで割ります。'),operationTrial:'dm-valley-analysis-methods-association'},
+  ]},
+ 'valley-data-acquisition':{region:'valley',title:'二つの受付の記録を確かめて合わせる',goal:'資料を受け取る条件を確認し、二枚の札が同じ人のものか慎重に判断しよう。',person:'yuno',
+  endingAlt:'谷の受付で、ユノと旅人がよく似た二枚の札を別々に確かめている。',
+  intro:'二つの山道の受付が一つになり、似た名前の人の札が混じりました。まず資料を受け取る約束を調べてから、どれが同じ人で、どれをまだ合わせないか決めてください。',
+  lesson:'データを取得するときは、目的、出所、権限、使う条件と保管の責任を確かめます。名寄せでは、確認できる番号や他の根拠を照合し、不確かな記録は保留します。別人を一人にする誤りと同じ人を分ける誤りを調べ、訂正の根拠を残します。',
+  scenarios:[
+   {...scenario('受取記録や公開された写しを、一つの台帳に取り込む前に何を調べますか？',valleyDataAcquisitionTrials.limits.choices,[valleyDataAcquisitionTrials.limits.answer],'どの資料を何に使い、許されるか、元の記録が正しいかを見ます。'),operationTrial:'dm-valley-data-acquisition-limits'},
+   {...scenario('二つの窓口の札を照らし合わせる人に、どこまで情報を見せますか？',valleyDataAcquisitionTrials.privacy.choices,[valleyDataAcquisitionTrials.privacy.answer],'使う項目、誰に見せるか、照合する番号を守る方法を考えます。'),operationTrial:'dm-valley-data-acquisition-privacy'},
+   {...scenario('四組の札があります。同じ人か別の人かを決められる組と、保留する組を見分けてください。',valleyDataAcquisitionTrials.matches.choices,[valleyDataAcquisitionTrials.matches.answer],'同じ名前と同じ番号だけで判断せず、その番号が確認済みかを調べます。'),operationTrial:'dm-valley-data-acquisition-matches'},
+   {...scenario('記録の誤りを直して今後の分析で使いたいとき、何を残し、何を試しますか？',valleyDataAcquisitionTrials.changes.choices,[valleyDataAcquisitionTrials.changes.answer],'誤って二人をまとめた場合と、一人を二人にしてしまった場合を考えます。'),operationTrial:'dm-valley-data-acquisition-changes'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

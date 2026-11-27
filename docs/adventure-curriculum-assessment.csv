@@ -1583,3 +1583,7 @@ DM-Analytics:学習成果:KA Core:2,valley-harvest-exploration,検証済み,初�
 DM-Analytics:トピック:KA Core:3,valley-analysis-methods,検証済み,種類・似た集まり・連続値・共起を区別し、最近傍・k-means の一反復・二候補の回帰・支持度と確信度を試す。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:3,valley-analysis-methods,検証済み,四つの用件と必要なデータを比較し、種類、量、群、共起の場面で得たい結果を選ぶ。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:4,valley-analysis-methods,検証済み,固定入力で二つの分類と中心更新を判定し、予測候補の誤差と確信度・支持度の分母を検査する。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:4,valley-data-acquisition,検証済み,取得の目的、資料の出所と利用条件、管理、精度、保管と訂正を受入判断に結び付ける。,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:5,valley-data-acquisition,検証済み,番号と対応する資料を保護し、必要な照合欄と権限、集計公開の条件を選ぶ。,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:8,valley-data-acquisition,検証済み,番号確定済み・不同・不明・転記中の四組で統合・分離・保留を判断し、二種の誤りを区別する。,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,実装時の教材照合
+DM-Analytics:学習成果:KA Core:5,valley-data-acquisition,検証済み,適用される条件を調べ、資料の必要性、利用や変更の根拠、責任、本人の不利益や訂正を選ぶ。,docs/valley-data-acquisition-audit.md,tests/valley-data-acquisition.test.js,実装時の教材照合
