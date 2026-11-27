@@ -4,6 +4,7 @@ import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
+import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5061,6 +5062,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-types-in-use-permit':{button:'workshop-types-in-use-trial',label:'使ってよい値の種類を定める',success:'型の規則を付けたときに使える品を確かめました。',run:workshopTypesInUseTrials.permit.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-types-in-use-describe':{button:'workshop-types-in-use-trial',label:'もとの振る舞いを型で説明する',success:'道具の使い方を制限する場合と、動作を説明する場合を区別できました。',run:workshopTypesInUseTrials.describe.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-types-in-use-lower':{button:'workshop-types-in-use-trial',label:'実行用に変える二つの方法を比べる',success:'型を記録する二つの方法の違いを確かめました。',run:workshopTypesInUseTrials.lower.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-types-in-use-trade':{button:'workshop-types-in-use-trial',label:'違う仕立て方で型の判定を確かめる',success:'元の型の制約と実行用の手順の作り方を区別できました。',run:workshopTypesInUseTrials.trade.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-matching-tools-shapes':{button:'workshop-matching-tools-trial',label:'巻物の名前と形を照合する',success:'名前が違っても、同じ形の巻物を見つけられました。',run:workshopMatchingToolsTrials.shapes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-matching-tools-use':{button:'workshop-matching-tools-trial',label:'二つの規則が使える巻物を試す',success:'同じ欄を持つ地図点の扱いが、規則によって違うことを確かめました。',run:workshopMatchingToolsTrials.use.run,draw:drawNoticeLogicTable},
  'fpl-workshop-matching-tools-inheritance':{button:'workshop-matching-tools-trial',label:'継承と共通の型を使い分ける',success:'基底型、インターフェース、構造の役割を区別できました。',run:workshopMatchingToolsTrials.inheritance.run,draw:drawNoticeLogicTable},

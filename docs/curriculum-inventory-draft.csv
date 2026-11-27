@@ -1537,8 +1537,8 @@ FPL-Types:トピック:CS Core:6c,FPL,FPL-Types,トピック,CS Core,6c,アド�
 FPL-Types:トピック:CS Core:6d,FPL,FPL-Types,トピック,CS Core,6d,ジェネリック引数と型付け,検証済み,引数の列の要素と結果の参照の T をそろえ、比較条件を付ける場面を選ぶ。,coverage-fpl-types.md,20,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6e,FPL,FPL-Types,トピック,CS Core,6e,コレクション等の汎用ライブラリ利用,検証済み,Rust の Vec<u8> と Vec<bool>、追加、空の結果、共通関数への渡し方を選ぶ。,coverage-fpl-types.md,21,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6f,FPL,FPL-Types,トピック,CS Core,6f,アドホック多相とサブタイプ多相との比較,検証済み,6c の再掲で、同じ依頼の静的オーバーロードと実行時の仮想メソッドの比較を参照。対象総数では一件とする。,coverage-fpl-types.md,22,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:6g,FPL,FPL-Types,トピック,CS Core,6g,規範的・記述的な多相性,部分,1105で許す型を定める門と元の振る舞いを記述する門を比較。３型の固定例であり、原典の用語の解釈や実言語の一般的な型解析は未確定・未評価。,coverage-fpl-types.md,23,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:6h,FPL,FPL-Types,トピック,CS Core,6h,多相型の実装モデル,部分,946で型消去と型ごとの単相化の概念模型を比較。実コンパイラーの生成物や言語一般は未評価。,coverage-fpl-types.md,24,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:6g,FPL,FPL-Types,トピック,CS Core,6g,規範的・記述的な多相性,検証済み,型で利用条件を課す場合と、入力の型と出力の型の関係を記述する場合を三種類の値で比べる。原典に定義の補足がないため型に対する二つの古典的な立場を用いる。,coverage-fpl-types.md,23,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:6h,FPL,FPL-Types,トピック,CS Core,6h,多相型の実装モデル,検証済み,Java の型消去と Rust の単相化を、型の違う二種類の部品の検査・変換で比較する。,coverage-fpl-types.md,24,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6i,FPL,FPL-Types,トピック,CS Core,6i,サブタイプ,検証済み,派生 MoonLamp を基底 Lamp で使い、宣言と実際の値を区別する。,coverage-fpl-types.md,25,原典照合結果は監査記録参照
 FPL-Types:トピック:KA Core:7,FPL,FPL-Types,トピック,KA Core,7,構造・名前による型同値,検証済み,完全に同じ欄、名前の同一、必要な欄による読取りの互換性を四つの記録で比較する。,coverage-fpl-types.md,26,原典照合結果は監査記録参照
 FPL-Types:トピック:KA Core:8,FPL,FPL-Types,トピック,KA Core,8,静的・動的型付けの相補的な利点,部分,510で検査時点と両分岐を比較。一般の利点と制約は未評価。,coverage-fpl-types.md,27,原典照合結果は監査記録参照・親子重複候補

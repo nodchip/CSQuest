@@ -4,6 +4,7 @@ import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
+import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4056,6 +4057,16 @@ export const newEntrances={
    {...scenario('別の二人が違うクラスの道具を作ります。既存のクラスを継承せず、二つの道具を共通の型で使えるでしょうか？',workshopMatchingToolsTrials.inheritance.choices,[workshopMatchingToolsTrials.inheritance.answer],'同じ型として使えることと、同じ実装を引き継ぐことを区別します。'),operationTrial:'fpl-workshop-matching-tools-inheritance'},
    {...scenario('元の袋は0個でも1個でも受け、預けた荷を後で返します。1個専用、穴のある袋、2個も預かる広い袋からどれを選びますか？',workshopMatchingToolsTrials.replace.choices,[workshopMatchingToolsTrials.replace.answer],'元の袋で許された使い方を試し、受け入れた後に何が取り出せるかも見ます。'),operationTrial:'fpl-workshop-matching-tools-replace'},
    {...scenario('道具の型が合いました。使い続けても置き換えられるか、どの段階まで調べますか？',workshopMatchingToolsTrials.observe.choices,[workshopMatchingToolsTrials.observe.answer],'使う人が頼る条件と、置き換えた道具の動作を順に見ます。'),operationTrial:'fpl-workshop-matching-tools-observe'},
+  ]},
+ 'workshop-types-in-use':{region:'workshop',title:'型の約束を決め、実行用の道具にする',goal:'許す品を決める方法と動作を説明する方法を比べ、作った道具が実行用に変わる過程を調べよう。',person:'lira',
+  endingAlt:'工房でリラと旅人が、共通の型紙から作った同じ仕組みの道具と、別々の大きさに仕立てた道具を比べる。',
+  intro:'工房には、入れた品をそのまま返す道具があります。リラは、弟子が使う品を最初に決めるか、道具がすでにできることを記録するか考えています。設計を実行する形に変えるとき、型の情報をどんな形で使うかも比べましょう。',
+  lesson:'型には、プログラムの使い方を定める規範的な見方と、既存の動作を表す記述的な見方があります。多相型を実行用にする方法も複数あります。Java の型消去では型引数を取り除いて処理する部分があり、Rust の単相化では使用する具体的な型に合わせて手順を作れます。どちらでもソースの型を調べる段階を区別します。',
+  scenarios:[
+   {...scenario('もとの道具は数・言葉・灯りを受け、同じ種類の品を返します。数と言葉だけを許す型の規則を入口に付けるとどうなりますか？',workshopTypesInUseTrials.permit.choices,[workshopTypesInUseTrials.permit.answer],'もとの道具ができることと、今使ってよい範囲を見ます。'),operationTrial:'fpl-workshop-types-in-use-permit'},
+   {...scenario('元の道具に制限を付けず、数・言葉・灯りで試しました。型で何を説明できますか？',workshopTypesInUseTrials.describe.choices,[workshopTypesInUseTrials.describe.answer],'入れた品に対応する、返ってきた品の種類を見ます。'),operationTrial:'fpl-workshop-types-in-use-describe'},
+   {...scenario('共通の袋の設計を実行用にします。型の情報を減らす方法と、使う型ごとに別の手順を作る方法はどれですか？',workshopTypesInUseTrials.lower.choices,[workshopTypesInUseTrials.lower.answer],'ソースで型を調べた後の形に注目します。'),operationTrial:'fpl-workshop-types-in-use-lower'},
+   {...scenario('印用の袋に薬瓶を入れようとしました。型消去と単相化で、型の確認と作られる手順はどう違いますか？',workshopTypesInUseTrials.trade.choices,[workshopTypesInUseTrials.trade.answer],'どちらもソースの型を確かめます。実行用のコードを作る段階で比べましょう。'),operationTrial:'fpl-workshop-types-in-use-trade'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

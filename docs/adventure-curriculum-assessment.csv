@@ -1660,3 +1660,5 @@ FPL-Types:トピック:CS Core:6f,workshop-lamp-dispatch,検証済み,6c の再�
 FPL-Types:トピック:KA Core:7,workshop-matching-tools,検証済み,完全に同じ欄、名前の同一、必要な欄による読取りの互換性を四つの記録で比較する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:11b,workshop-matching-tools,検証済み,元が許した0個・1個を受け、預けた品を取り出せるかを比較し、前提を狭める場合と結果の約束を破る場合を区別する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:11c,workshop-matching-tools,検証済み,C# の明示的な派生・インターフェースと、構造の規則を比較し、受入れと実装の継承を区別する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:6g,workshop-types-in-use,検証済み,型で利用条件を課す場合と、入力の型と出力の型の関係を記述する場合を三種類の値で比べる。原典に定義の補足がないため型に対する二つの古典的な立場を用いる。,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:6h,workshop-types-in-use,検証済み,Java の型消去と Rust の単相化を、型の違う二種類の部品の検査・変換で比較する。,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,実装時の教材照合
