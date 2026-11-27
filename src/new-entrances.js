@@ -89,6 +89,7 @@ import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
+import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3394,6 +3395,17 @@ export const newEntrances={
    {...scenario('集いにいろいろな背景の人が来ます。全員に同じ発言時間を取り、通訳を用意することをどう説明しますか？',guideIdentityRegistrationTrials.principles.choices,[guideIdentityRegistrationTrials.principles.answer],'人の違い、同じ条件を渡すこと、参加を妨げる条件を取り除くことを分けます。'),operationTrial:'sep-guide-identity-registration-principles'},
    {...scenario('掲示を読み上げで使うことと、会合で出した意見が決定に含まれることは、どう違いますか？',guideIdentityRegistrationTrials.access.choices,[guideIdentityRegistrationTrials.access.answer],'道具や会場を使うことと、活動や決定に参加することを比べます。'),operationTrial:'sep-guide-identity-registration-access'},
    {...scenario('次の集いでも新しい受付を使います。係は何を試してから広げますか？',guideIdentityRegistrationTrials.release.choices,[guideIdentityRegistrationTrials.release.answer],'旅人の希望と、表示・参加・後から選び直す場合を比べます。'),operationTrial:'sep-guide-identity-registration-release'},
+  ]},
+ 'guide-access-workshop':{region:'guide',title:'教室と実習室、受付を使えるようにする',goal:'学ぶ人と教室・実習室・Web の受付を調べ、見つけた障壁を減らそう。',person:'marta',
+  endingAlt:'花の町の開いた実習室で、旅人が道具までたどり着き、作業台と読みやすい資料を一緒に使っている',
+  intro:'マルタの町では、教室で説明を聞き、実習で道具を使う講習を開きます。教室の資料、実習の道具、Web の受付の順に、途中で進めなくなる場所を調べましょう。',
+  lesson:'学ぶ人が教室の説明を受け取り、作業台の道具まで進み、受け付けた結果を確かめられるようになりました。係は、変更した後も実際に使う人と確かめる時間を取ります。',
+  scenarios:[
+   {...scenario('教室の席では資料が見えにくいという声がありました。授業の最初から質問するところまで、何を確かめますか？',guideAccessWorkshopTrials.classroom.choices,[guideAccessWorkshopTrials.classroom.answer],'入口と席、資料、説明、質問の手段を分けます。'),operationTrial:'sep-guide-access-workshop-classroom'},
+   {...scenario('実習室には高い作業台があり、機械が止まると音が鳴ります。使えるかどうかをどのように確かめますか？',guideAccessWorkshopTrials.laboratory.choices,[guideAccessWorkshopTrials.laboratory.answer],'入口から道具を使い、操作の結果を見て、やり直すところまで調べます。'),operationTrial:'sep-guide-access-workshop-laboratory'},
+   {...scenario('Web の受付の試作品には、キーボード操作、操作の名前、結果の知らせ方に障壁があります。どの変更を試しますか？',guideAccessWorkshopTrials.prototype.choices,guideAccessWorkshopTrials.prototype.answer,'操作する前、操作する時、結果を知る時を区別して変えます。'),operationTrial:'sep-guide-access-workshop-prototype'},
+   {...scenario('教室、実習室、Web の受付を試した後に、係は何を報告しますか？',guideAccessWorkshopTrials.evidence.choices,[guideAccessWorkshopTrials.evidence.answer],'分かった障壁と、試していない環境・操作を分けます。'),operationTrial:'sep-guide-access-workshop-evidence'},
+   {...scenario('この講習を次の町でも使うときは、どの段階で改めて確かめますか？',guideAccessWorkshopTrials.process.choices,[guideAccessWorkshopTrials.process.answer],'設計を決める前と、作った後の両方を考えます。'),operationTrial:'sep-guide-access-workshop-process'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

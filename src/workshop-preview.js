@@ -89,6 +89,7 @@ import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
+import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5003,6 +5004,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-access-workshop-classroom':{button:'guide-access-workshop-trial',label:'教室で学ぶ流れを調べる',success:'開く資料や聞ける説明、質問する手段を確かめられました。',run:guideAccessWorkshopTrials.classroom.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-workshop-laboratory':{button:'guide-access-workshop-trial',label:'実習室で道具を使う流れを調べる',success:'移動、操作、結果を伝える手段を調べられました。',run:guideAccessWorkshopTrials.laboratory.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-workshop-prototype':{button:'guide-access-workshop-trial',label:'試作品の三条件を検査する',success:'操作できるボタン、分かる名前、状態の知らせ方を確かめられました。',run:guideAccessWorkshopTrials.prototype.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-workshop-evidence':{button:'guide-access-workshop-trial',label:'調べた範囲と残った障壁を比べる',success:'使う人、環境、作業のどこまで見たかを記録できました。',run:guideAccessWorkshopTrials.evidence.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-workshop-process':{button:'guide-access-workshop-trial',label:'変更した後の調べ方を決める',success:'企画から運用まで、障壁を見つけた時の対応を決められました。',run:guideAccessWorkshopTrials.process.run,draw:drawNoticeLogicTable},
+
  'sep-guide-identity-registration-assumptions':{button:'guide-identity-registration-trial',label:'受付が想定した使い方を調べる',success:'受付の欄や公開の決まりに含まれる前提を見つけました。',run:guideIdentityRegistrationTrials.assumptions.run,draw:drawNoticeLogicTable},
  'sep-guide-identity-registration-setup':{button:'guide-identity-registration-trial',label:'三人の希望で受付を試す',success:'三人が希望する表記と公開の範囲で参加できました。',run:guideIdentityRegistrationTrials.setup.run,draw:drawNoticeLogicTable},
  'sep-guide-identity-registration-reciprocal':{button:'guide-identity-registration-trial',label:'仕組みと生き方の関係を考える',success:'受付と集いの決まりを、人の参加や希望に合わせて直せると分かりました。',run:guideIdentityRegistrationTrials.reciprocal.run,draw:drawNoticeLogicTable},

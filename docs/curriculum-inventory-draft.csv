@@ -3293,14 +3293,14 @@ SEP-DEIA:トピック:CS Core:1,SEP,SEP-DEIA,トピック,CS Core,1,アイデン
 SEP-DEIA:トピック:CS Core:2,SEP,SEP-DEIA,トピック,CS Core,2,多様な開発チームの利点と不足の影響,部分,1193で３人の経験と参加条件を変え、設計上の気づきの不足を比較。実際のチームの結果や一般化は未評価。,coverage-sep-deia.md,10,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:3,SEP,SEP-DEIA,トピック,CS Core,3,包摂的な言葉と問題のある用語,部分,1017で OSPF の用語更新と、架空入力の互換性を比較。一般の用語・文化や実践は未評価。,coverage-sep-deia.md,11,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:4,SEP,SEP-DEIA,トピック,CS Core,4,包摂的な行動とその意義,部分,依頼359で声を聞き試作品を見直す固定例。実際のチーム行動は未対応,coverage-sep-deia.md,12,原典照合結果は監査記録参照
-SEP-DEIA:トピック:CS Core:5,SEP,SEP-DEIA,トピック,CS Core,5,アクセシビリティを考慮した技術の設計・開発,部分,依頼22・350・358・359で文字、読み上げ、複数経路等の固定例。実装と実利用者の検証は未対応,coverage-sep-deia.md,13,原典照合結果は監査記録参照
+SEP-DEIA:トピック:CS Core:5,SEP,SEP-DEIA,トピック,CS Core,5,アクセシビリティを考慮した技術の設計・開発,検証済み,計画、設計、開発・変更、運用の各段階で障壁を調べ、試作品の変更を検査,coverage-sep-deia.md,13,原典照合結果は監査記録参照
 SEP-DEIA:トピック:CS Core:6,SEP,SEP-DEIA,トピック,CS Core,6,専門家が DEIA に与える影響,部分,依頼366で支援と参加機会の固定例。制度や職業環境への一般的影響は未対応,coverage-sep-deia.md,14,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:7,SEP,SEP-DEIA,トピック,KA Core,7,多様な専門家と実践,部分,依頼498で３人の業績と資料上の状況を照合。専門家や実践の網羅は未対応,coverage-sep-deia.md,15,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:8,SEP,SEP-DEIA,トピック,KA Core,8,歴史的な周縁化・構造的な社会機構・技術や世界の基盤に関わる課題,部分,依頼498で人種分離と同性間の行為を処罰した制度の史料を紹介。制度全体や現在への影響は未対応,coverage-sep-deia.md,16,原典照合結果は監査記録参照
 SEP-DEIA:トピック:KA Core:9,SEP,SEP-DEIA,トピック,KA Core,9,異文化間の違いと DEIA の必要性,未照合,対応例を要照合。,coverage-sep-deia.md,17,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:1,SEP,SEP-DEIA,学習成果,CS Core,1,公平・平等・多様性・包摂・アクセシビリティの定義と区別,ゲーム内の代替評価を検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,coverage-sep-deia.md,23,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:2,SEP,SEP-DEIA,学習成果,CS Core,2,職場・チームの包摂的な言葉や行動を特定,部分,依頼359で架空の声を聞く固定例。職場の実践や用語の分析は未対応,coverage-sep-deia.md,24,原典照合結果は監査記録参照
-SEP-DEIA:学習成果:CS Core:3,SEP,SEP-DEIA,学習成果,CS Core,3,教室・実習室・Web ページのアクセシビリティ評価,部分,1016で小さな Web 試作品の鍵盤操作・操作名・状態通知を確認し修正。教室や実サイト全体、利用者・支援技術による評価は未実施。,coverage-sep-deia.md,25,原典照合結果は監査記録参照
+SEP-DEIA:学習成果:CS Core:3,SEP,SEP-DEIA,学習成果,CS Core,3,教室・実習室・Web ページのアクセシビリティ評価,ゲーム内の代替評価を検証済み,各環境で障壁を検査する案を選び、受付のキーボード操作・操作名・状態通知を変更して結果を比較,coverage-sep-deia.md,25,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:4,SEP,SEP-DEIA,学習成果,CS Core,4,異なるアイデンティティを持つチーム員への敬意と協働,部分,依頼359は固定された選択。実際の協働は未評価,coverage-sep-deia.md,26,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:5,SEP,SEP-DEIA,学習成果,CS Core,5,所属機関の専攻者の構成と格差の要因を比較,部分,1317で架空の２地域の対象者・申込み・参加を比べ、原因を断定せず追加調査を考える。実際の所属機関の構成・要因分析は未評価。,coverage-sep-deia.md,27,原典照合結果は監査記録参照
 SEP-DEIA:学習成果:CS Core:6,SEP,SEP-DEIA,学習成果,CS Core,6,設計に埋め込まれた開発者の前提と価値,ゲーム内の代替評価を検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,coverage-sep-deia.md,28,原典照合結果は監査記録参照

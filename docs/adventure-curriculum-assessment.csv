@@ -1500,3 +1500,5 @@ SEP-Economies:学習成果:KA Core:5,guide-attention-consent,検証済み,広告
 SEP-DEIA:トピック:CS Core:1,guide-identity-registration,検証済み,受付と名札の決まりが参加・自己表現に影響し、本人の希望や慣習によって技術を変えられることを確認,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:1,guide-identity-registration,検証済み,集いの例を比べ、同じ発言時間、通訳、意見の扱い、経験の違い、障壁を減らす設計を区別,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:6,guide-identity-registration,検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
+SEP-DEIA:トピック:CS Core:5,guide-access-workshop,検証済み,計画、設計、開発・変更、運用の各段階で障壁を調べ、試作品の変更を検査,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:3,guide-access-workshop,検証済み,各環境で障壁を検査する案を選び、受付のキーボード操作・操作名・状態通知を変更して結果を比較,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,実装時の教材照合
