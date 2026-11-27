@@ -68,6 +68,7 @@ import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
+import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3021,6 +3022,19 @@ export const newEntrances={
    {...scenario('部品は他の地域から届き、捨てた道具も町の外へ運ぶことがあります。温室効果ガスの集計とは別に、どんな資料を確かめますか？',guideLanternLifecycleTrials.broader.choices,[guideLanternLifecycleTrials.broader.answer],'資源を取る人、作る人、使う人、廃棄を引き受ける人を考えます。'),operationTrial:'sep-guide-lantern-lifecycle-broader'},
    {...scenario('別の工房でも結果を確かめられるよう記録を残します。ICT の環境影響を調べる指針を使うとき、どんなことを書き残しますか？',guideLanternLifecycleTrials.guidelines.choices,[guideLanternLifecycleTrials.guidelines.answer],'同じ条件で確認できる期間と範囲、値を見積もるときの前提を示します。'),operationTrial:'sep-guide-lantern-lifecycle-guidelines'},
    {...scenario('実際の地域によって条件が違いそうです。手元の灯りについてどんな作業や調査を続けますか？',guideLanternLifecycleTrials.practice.choices,[guideLanternLifecycleTrials.practice.answer],'案内を続けることも確かめ、負担が増えたり減ったりする条件を残します。'),operationTrial:'sep-guide-lantern-lifecycle-practice'},
+  ]},
+ 'guide-system-footprint':{region:'guide',title:'遠い工房まで案内の負担を調べる',goal:'検索・通信・待機と、離れた場所の暮らしへの影響を調べる',person:'marta',
+  endingAlt:'道の知らせをまとめて届ける係が案内台へ着き、マルタたちは離れた塔と案内台が動く様子を見守る',
+  intro:'案内所には、道の記録を受け取るたびに遠い工房を探す仕組みがあります。調べる時間や通信を減らす工夫を試し、町の外にもどんな変化が出るか確かめます。',
+  lesson:'同じ働きを比べ、検索、保存、通信、待機で消費する電力量を分けて見ます。便利になると回数が増える場合があるので、全体も確認します。AI の学習や推論、テレワーク、配送などでは、どの地域で何が変わるかと、見積もりの前提を示します。',
+  scenarios:[
+   {...scenario('同じ千件の道案内を二つの方法で試します。毎回全部探す方法と、必要な行の場所を索引で調べる方法では、どんな違いを見るとよいですか？',guideSystemFootprintTrials.algorithms.choices,[guideSystemFootprintTrials.algorithms.answer],'方法を変えると、検索、保存、通信のどれが増減するか見ます。'),operationTrial:'sep-guide-system-footprint-algorithms'},
+   {...scenario('道の知らせが変わったら届ける必要がありますが、全てをすぐ送る必要はありません。緊急の知らせと通常の更新に合わせて何を変えますか？',guideSystemFootprintTrials.waiting.choices,[guideSystemFootprintTrials.waiting.answer],'送る回数と休止から戻る時間、安全のための知らせを比べます。'),operationTrial:'sep-guide-system-footprint-waiting'},
+   {...scenario('利用しやすくなり、千件だった案内が三千件に増えると想定します。この問いでは全ての負担が件数に比例する模型にします。今までの一日の記録と比べて何が分かりますか？',guideSystemFootprintTrials.scale.choices,[guideSystemFootprintTrials.scale.answer],'一件あたりの違いと、一日全体の違いを分けます。'),operationTrial:'sep-guide-system-footprint-scale'},
+   {...scenario('案内所の仕事を家から行う案と、出向いて買っていた品を届けてもらう案が出ました。町の移動が少なくなる前後に何を調べますか？',guideSystemFootprintTrials.modern.choices,[guideSystemFootprintTrials.modern.answer],'減る移動と、家庭の設備、配達の条件の変化を見ます。'),operationTrial:'sep-guide-system-footprint-modern'},
+   {...scenario('離れた場所で同じ記録を確かめる方法について、暗号資産などの例を読みます。使う電気を比べるとき、何を調べますか？',guideSystemFootprintTrials.protocols.choices,[guideSystemFootprintTrials.protocols.answer],'どのように記録の合意を得ているかを比べます。'),operationTrial:'sep-guide-system-footprint-protocols'},
+   {...scenario('生成 AI のように、遠くで学習し、求められるたびに計算して返す仕組みがあります。今までの道案内と比べるとき、どこにある負担を分けますか？',guideSystemFootprintTrials.aiCenter.choices,[guideSystemFootprintTrials.aiCenter.answer],'学習したときと使うとき、設備のある場所の条件を区別します。'),operationTrial:'sep-guide-system-footprint-aiCenter'},
+   {...scenario('町の仕事を別の地域に頼み、遠くの人も見られる集まりの掲示を使います。使う場所が増えたときに、どんな影響が起きたかを確かめるには何をしますか？',guideSystemFootprintTrials.shifted.choices,[guideSystemFootprintTrials.shifted.answer],'町の外へ移った負担と、便利さで変わる使い方も調べます。'),operationTrial:'sep-guide-system-footprint-shifted'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

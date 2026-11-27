@@ -1417,3 +1417,6 @@ SEP-Sustainability:トピック:CS Core:3,guide-lantern-lifecycle,検証済み,I
 SEP-Sustainability:学習成果:CS Core:1,guide-lantern-lifecycle,検証済み,同じ案内を続ける修理・交換や設定と、電力、回収、利用時の結果に基づく見直しを選ぶ。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
 SEP-Sustainability:学習成果:CS Core:2,guide-lantern-lifecycle,検証済み,製造・使用・廃棄の温室効果ガス換算量を比較し、電力の条件により順序が変わることを確かめる。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
 SEP-Sustainability:学習成果:CS Core:3,guide-lantern-lifecycle,検証済み,案内の裏で動く遠隔設備、材料を得る地域での水や資源、働く条件、修理と廃棄の行き先を区別する。電子廃棄物の世界推計は関連する村の依頼でも扱う。,docs/guide-lantern-lifecycle-audit.md,tests/guide-lantern-lifecycle.test.js,実装時の教材照合
+SEP-Sustainability:トピック:KA Core:4,guide-system-footprint,検証済み,生成 AI やデータセンター、掲示や交流、仕事の遠隔化と外部委託で、消費の総量、負担が生じる場所、置き換わる仕事や移動を比較する。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:CS Core:4,guide-system-footprint,検証済み,在宅勤務、電子商取引、暗号資産の合意方式、AI の学習と推論、データセンター運用の条件ごとの影響を選ぶ。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:KA Core:5,guide-system-footprint,検証済み,索引、探索、必要な結果だけを転送する通信、更新をまとめる方式、OS の休止と復帰が消費電力量に与える影響を比較する。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合

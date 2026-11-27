@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-system-footprint':['guide-lantern-lifecycle'],
  'guide-ewaste-policy':['guide-technology-values'],
  'garden-compress-patterns':['garden-projected-light'],
  'garden-nullspace-lights':['garden-subspace-paths'],

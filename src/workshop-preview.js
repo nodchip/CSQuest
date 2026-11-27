@@ -68,6 +68,7 @@ import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
+import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4975,6 +4976,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-system-footprint-algorithms':{button:'guide-system-footprint-trial',label:'同じ千件について方式の内訳を比べる',success:'負担が減る部分と増える部分を合わせて考えられました',run:guideSystemFootprintTrials.algorithms.run,draw:drawNoticeLogicTable},
+ 'sep-guide-system-footprint-waiting':{button:'guide-system-footprint-trial',label:'通常の更新と緊急の知らせの送り方を考える',success:'電力量と知らせの速さを一緒に確かめられました',run:guideSystemFootprintTrials.waiting.run,draw:drawNoticeLogicTable},
+ 'sep-guide-system-footprint-scale':{button:'guide-system-footprint-trial',label:'件数が変わったときの合計を比べる',success:'利用の回数と仮定を考えて合計を確認できました',run:guideSystemFootprintTrials.scale.run,draw:drawNoticeLogicTable},
+ 'sep-guide-system-footprint-modern':{button:'guide-system-footprint-trial',label:'在宅勤務と配送で変わる活動を比べる',success:'減る活動と増える活動を区別できました',run:guideSystemFootprintTrials.modern.run,draw:drawNoticeLogicTable},
+ 'sep-guide-system-footprint-protocols':{button:'guide-system-footprint-trial',label:'台帳を確認する仕組みと電力量を調べる',success:'合意の仕組みや使う設備が違うことを確かめられました',run:guideSystemFootprintTrials.protocols.run},
+ 'sep-guide-system-footprint-aiCenter':{button:'guide-system-footprint-trial',label:'学習、利用、データセンターの条件を比べる',success:'利用する側から見えない設備の負担も調べられました',run:guideSystemFootprintTrials.aiCenter.run},
+ 'sep-guide-system-footprint-shifted':{button:'guide-system-footprint-trial',label:'地域ごとの変化と利用の仮定を調べる',success:'町の中と外の環境や仕事の変化を考えられました',run:guideSystemFootprintTrials.shifted.run,draw:drawNoticeLogicTable},
+
  'sep-guide-lantern-lifecycle-sameService':{button:'guide-lantern-lifecycle-trial',label:'比べる働きと範囲を決める',success:'同じ案内を同じ期間続ける条件をそろえられました',run:guideLanternLifecycleTrials.sameService.run,draw:drawNoticeLogicTable},
  'sep-guide-lantern-lifecycle-totals':{button:'guide-lantern-lifecycle-trial',label:'電力を換算し三つの段階を比べる',success:'段階ごとの値をそろえて全体を比べられました',run:guideLanternLifecycleTrials.totals.run,draw:drawNoticeLogicTable},
  'sep-guide-lantern-lifecycle-sensitivity':{button:'guide-lantern-lifecycle-trial',label:'電源の違いで結果が変わるか試す',success:'条件を変えて、どちらを選ぶか確かめられました',run:guideLanternLifecycleTrials.sensitivity.run,draw:drawNoticeLogicTable},
