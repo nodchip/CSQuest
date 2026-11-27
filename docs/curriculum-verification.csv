@@ -356,3 +356,9 @@ DM-Core:topic:cs-core:7,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/
 DM-Core:outcome:cs-core:8,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
 DM-NoSQL:topic:non-core:7,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
 DM-Distributed:topic:non-core:2.b,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
+DM-Relational:topic:ka-core:4,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Relational:outcome:ka-core:5,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Processing:topic:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Processing:topic:ka-core:3.a,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Internals:topic:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Internals:outcome:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md

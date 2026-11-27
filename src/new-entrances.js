@@ -1,3 +1,4 @@
+import {bufferMoveCards,bufferPolicyCards,heapPageCards,pagePartsCards,pageRoomCards,storageChoiceCards} from './valley-ledger-pages.js';
 import {batchFitCards,combineCards,incrementalCards,mapStageCards,parallelScaleCards,secondPassCards} from './valley-map-reduce.js';
 import {dataKindCards,documentCrudCards,documentFitCards,documentStoreCards,keyedCards,nestedSchemaCards} from './valley-document-model.js';
 import {badgeModelCards,conceptualPartsCards,diagramCards,modelPartsCards,questModelCards,villageModelCards} from './valley-er-model.js';
@@ -846,6 +847,18 @@ export const newEntrances={
    {...scenario('昨日の集計まで終わりました。遅れて届いた P8 は新しい札で、P2 は昨日も数えた札です。昨日の集計を使い、追加分だけを正しく足すにはどうしますか？',incrementalCards,[2],'処理済みの札の番号を調べ、すでに数えた分をもう一度足さないようにします。'),operationTrial:'dm-map-increment'},
    {...scenario('同じ数の札を多くの係で処理する場合と、札を増やして係も同じ比率で増やす場合を比べます。スピードアップとスケールアップを正しく説明している札はどれですか？',parallelScaleCards,[0],'仕事量を固定する場合と、仕事量も増やす場合を区別します。'),operationTrial:'dm-map-scale'},
    {...scenario('窓口では１枚の控えを番号ですぐ探せるようにしたいそうです。別の担当は、毎晩すべての配達を薬草ごとに集計します。二つの仕事に合う方法を選びましょう。',batchFitCards,[0],'１まいの検索と全件集計では、読む記録の範囲が異なります。'),operationTrial:'dm-map-fit'},
+  ]},
+ 'valley-ledger-pages':{region:'valley',title:'配達札のページを詰めて読み直す',goal:'長さの異なる札をページに置き、読み方とメモリに残すページを選ぶ',person:'yuno',
+  endingAlt:'ユノが長さの違う配達札を詰めた木の棚を旅人と一緒に整える',
+  intro:'配達札の長さが違うと、空きがあっても一枚の札を入れられないことがあるの。札がどこにあるか忘れずに詰め直して、作業中の台帳は手元に残せるようにしよう。',
+  lesson:'ページは、空きの境界、行の位置を示すスロット、行の本体を持てます。ヒープでは空いたページを使います。バッファにページを残すと再読み込みを減らせます。どの索引を使うかは、探す条件と読むページ数で決まります。',
+  scenarios:[
+   {...scenario('１頁64バイトの台帳を作ります。行の本体は長さが異なり、頁の中で移動する場合もあります。ヘッダー、スロット、行本体の説明で正しいものを３つ選びます。',pagePartsCards,[0,1,3],'行本体を動かしても場所を見失わないよう、番号で引ける一覧を持ちます。'),operationTrial:'dm-page-parts'},
+   {...scenario('同じページから札 P2 を取り出すと、空きの合計は22バイト、続いて空いている領域は13バイトです。同じページに18バイトの P4 を入れ、P3 の参照先も保つにはどうしますか？',pageRoomCards,[1],'空きの合計だけでなく、18バイト続けて置けるかを考えます。'),operationTrial:'dm-page-compact'},
+   {...scenario('別の台帳は番号順でないヒープです。１頁は８番・２番、２頁は６番と空き、３頁は３番・７番です。５番を追加し、８番を取り下げ、９番を追加します。最後に全件を読んで３番を見つける手順を選びましょう。',heapPageCards,[1],'まず空きを探します。番号からページの場所は分かりません。'),operationTrial:'dm-page-heap'},
+   {...sequence('メモリの枠は二つです。１頁目は使用中、２頁目は変更済みですが今は使われていません。３頁目を読み込むため、必要な操作を三つだけ選んで順に並べましょう。',bufferMoveCards,[2,3,0],'使用中の枠は外せません。変更があるページは書き戻してから枠を空けます。'),operationTrial:'dm-page-buffer'},
+   {...scenario('三つの枠を A・B・C が使っています。前に使った順は古い方から A、B、C。A は二組で使っていて、一組だけが使用を終えました。B には変更があります。枠が満杯のとき、交換可能な中から最も長く使っていない頁を選んで D を読み込みます。どうしますか？',bufferPolicyCards,[1],'A にはまだ使用者がいます。残りのうち古い頁を外す前に、その変更を保存します。'),operationTrial:'dm-page-policy'},
+   {...scenario('番号順にせず空いた頁に追加する、同じ番号を指定して探す、番号の範囲を順に調べる、という三つの仕事に合う保存方法と索引を選びましょう。',storageChoiceCards,[0],'ハッシュは同じ値の検索、順序がある索引は区間をたどる検索に使えます。'),operationTrial:'dm-page-design'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

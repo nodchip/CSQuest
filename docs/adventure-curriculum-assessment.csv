@@ -939,3 +939,9 @@ DM-Core:トピック:CS Core:7,valley-map-reduce,検証済み,番号の１件取
 DM-Core:学習成果:CS Core:8,valley-map-reduce,検証済み,代替評価。入力を分け、独立に Map してキーで振り分け、並列の Reduce で部分結果を合わせる順を選ぶ。局所集計と作業量を確かめる。,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,実装時の教材照合
 DM-NoSQL:トピック:Non-core:7,valley-map-reduce,検証済み,１回の MapReduce、村と薬草から村へ集計し直す二段階の流れ、処理済み札を除く追加更新の結果を操作する。,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,実装時の教材照合
 DM-Distributed:トピック:Non-core:2b,valley-map-reduce,検証済み,７枚を１係と２係で処理し、14枚を４係で処理する場合を比較する。キーが偏ると効果が小さくなる様子を試す。,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,実装時の教材照合
+DM-Relational:トピック:KA Core:4,valley-ledger-pages,検証済み,可変長の行を置くページ、空きに入れるヒープ、ハッシュ索引と順序索引の読取りを比較する。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Relational:学習成果:KA Core:5,valley-ledger-pages,検証済み,代替評価。順不同の追加、一致、範囲のそれぞれでヒープ、ハッシュ、順序索引を選び、読むページを比べる。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:1,valley-ledger-pages,検証済み,ヘッダー、スロット、本体を選び、削除後の空き22バイトを集めて18バイトの行を入れる。行のスロットへの参照を保つ。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:3a,valley-ledger-pages,検証済み,3ページの順不同の記録で追加、削除後の空きの再利用、索引なしの全頁走査を操作する。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Internals:トピック:KA Core:1,valley-ledger-pages,検証済み,メモリ上の枠、ページ番号、使用者数、変更済みの印と書戻し、交換可能なページの LRU を操作する。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Internals:学習成果:KA Core:1,valley-ledger-pages,検証済み,代替評価。使用中と変更済みを区別し、書き戻しから読込みまでの順と交換候補を選ぶ。自由な説明は評価外。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合

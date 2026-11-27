@@ -988,7 +988,7 @@ DM-Distributed:トピック:Non-core:1e,DM,DM-Distributed,トピック,Non-core,
 DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,部分,1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,検証済み,`valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
-DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,部分,89で固定された頁の退去拒否と変更頁の書戻し・入替えを操作。一般の置換方式や実 DBMS は未評価。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
+DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,検証済み,`valley-ledger-pages` で使用者数、汚れた頁の書戻し、交換可能な頁の LRU、同じ頁の再利用を扱う。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2a,DM,DM-Internals,トピック,KA Core,2a,分離水準,検証済み,`valley-transaction-rules` で標準と PostgreSQL の水準、未確定読取り、反復不能読取り、ファントム、直列化異常を固定例で比較する。,coverage-dm-internals.md,10,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2b,DM,DM-Internals,トピック,KA Core,2b,ACID,検証済み,`valley-transaction-rules` と依頼1225で各性質の例を対策あり・なしで比較する。,coverage-dm-internals.md,11,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2c,DM,DM-Internals,トピック,KA Core,2c,直列化可能性,検証済み,`valley-lock-orders` で競合の矢印と対応する直列順を調べ、ビュー等価の例を比べる。,coverage-dm-internals.md,12,原典照合結果は監査記録参照
@@ -1002,7 +1002,7 @@ DM-Internals:トピック:Non-core:5a,DM,DM-Internals,トピック,Non-core,5a,�
 DM-Internals:トピック:Non-core:5b,DM,DM-Internals,トピック,Non-core,5b,タイムスタンプによる制御,部分,1034で１項目の基本的な読取り・書込みの時刻順序判定を操作。複数項目、確定・復旧、実 DBMS は未評価。,coverage-dm-internals.md,20,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:6a,DM,DM-Internals,トピック,Non-core,6a,先行ログ,部分,136で完全なログと単一取引の前後値による復旧を操作。実 DBMS や並行取引は未評価。,coverage-dm-internals.md,21,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:6b,DM,DM-Internals,トピック,Non-core,6b,ARIES,部分,1167で２取引・２頁の分析、REDO、UNDO、補償ログと復旧中の再障害を操作。一般のチェックポイント・並行更新や実 DBMS は未評価。,coverage-dm-internals.md,22,原典照合結果は監査記録参照
-DM-Internals:学習成果:KA Core:1,DM,DM-Internals,学習成果,KA Core,1,DBMS のバッファプール管理を説明,部分,89で役割、固定・書戻し・入替えの固定例を操作。一般の管理と自由な説明は未評価。,coverage-dm-internals.md,28,原典照合結果は監査記録参照
+DM-Internals:学習成果:KA Core:1,DM,DM-Internals,学習成果,KA Core,1,DBMS のバッファプール管理を説明,ゲーム内の代替評価を検証済み,`valley-ledger-pages` で変更を失わずに枠を空ける順と、使用中の頁を避けた交換を選ぶ。自由な説明は評価外。,coverage-dm-internals.md,28,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:2,DM,DM-Internals,学習成果,KA Core,2,トランザクションの４性質を説明,ゲーム内の代替評価を検証済み,違反時の動作と対策を対応づける。原理の自由な説明と実 DB の実装は評価外。,coverage-dm-internals.md,29,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:3,DM,DM-Internals,学習成果,KA Core,3,直列化可能性の原理を概説,ゲーム内の代替評価を検証済み,`valley-lock-orders` で競合の向き、循環、直列順、ビュー等価を固定例から判定する。原理の自由な概説は評価外。,coverage-dm-internals.md,30,原典照合結果は監査記録参照
 DM-Modeling:トピック:CS Core:1,DM,DM-Modeling,トピック,CS Core,1,データモデリング,検証済み,`valley-er-model` で登録所の要件から実体、関係、受付時刻、参加件数を選び、登録の制約まで試す。,coverage-dm-modeling.md,9,原典照合結果は監査記録参照
@@ -1032,11 +1032,11 @@ DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce �
 DM-NoSQL:トピック:Non-core:8,DM,DM-NoSQL,トピック,Non-core,8,クラウド保存等の事例と NoSQL が不適な場合,部分,189で架空の箱を比較し、S3 の鍵と DynamoDB の複数項目取引を参照。実サービスの操作や実際の要件に基づく製品選択は未評価。,coverage-dm-nosql.md,16,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,ゲーム内の代替評価を検証済み,`valley-document-model` で限定された明細を村ごとに一緒に読む用途と、表をまたぐ照会を比較して方式を選ぶ。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:2,DM,DM-NoSQL,学習成果,KA Core,2,キー・バリューと文書モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-document-model` でキーの一意性と取得、文書の項目と入れ子を使う問合せの違いを確認する。,coverage-dm-nosql.md,23,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:1,DM,DM-Processing,トピック,KA Core,1,ページ構造,部分,依頼662で葉と案内頁の容量・分割。実際の頁のヘッダーや配置は未評価。,coverage-dm-processing.md,9,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:1,DM,DM-Processing,トピック,KA Core,1,ページ構造,検証済み,`valley-ledger-pages` で可変長の行をスロットで参照し、削除と詰め直しの後に残る空きを調べる。,coverage-dm-processing.md,9,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:2a,DM,DM-Processing,トピック,KA Core,2a,B+ 木索引,部分,依頼662で一意な６鍵の挿入、探索、範囲走査。削除・重複・実頁の実装は未評価。,coverage-dm-processing.md,10,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:2b,DM,DM-Processing,トピック,KA Core,2b,静的・動的ハッシュ索引,部分,依頼663で拡張可能ハッシュの固定例。静的ハッシュ、削除や一般の衝突は未評価。,coverage-dm-processing.md,11,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:2c,DM,DM-Processing,トピック,KA Core,2c,SQL による索引作成,部分,依頼89で名前・表・列順を札で選び、３種類の作成指示を組み立てる。実際の実行と任意の SQL 記述は未評価。,coverage-dm-processing.md,12,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:3a,DM,DM-Processing,トピック,KA Core,3a,ヒープファイル,部分,依頼1201で空き頁への挿入・削除・全走査を操作。可変長レコード、実ファイルや同時実行は未評価。,coverage-dm-processing.md,13,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:3a,DM,DM-Processing,トピック,KA Core,3a,ヒープファイル,検証済み,`valley-ledger-pages` で空きがあるページに追加し、削除後の再利用、順不同の全頁走査を試す。,coverage-dm-processing.md,13,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:3b,DM,DM-Processing,トピック,KA Core,3b,ハッシュファイル,部分,依頼663で桶と案内表を操作。ファイル構造全般や実ディスクの利用は未評価。,coverage-dm-processing.md,14,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4a,DM,DM-Processing,トピック,KA Core,4a,外部整列,部分,依頼665で８頁を３・４頁の机で整列・併合し、４条件で回数を見積もる。一般の最適化や実装は未評価。,coverage-dm-processing.md,15,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4b,DM,DM-Processing,トピック,KA Core,4b,選択のアルゴリズム,部分,依頼89で固定索引の候補と２条件の処理を比較。一般の演算や I/O 費用は未評価。,coverage-dm-processing.md,16,原典照合結果は監査記録参照
@@ -1079,7 +1079,7 @@ DM-Querying:学習成果:KA Core:5,DM,DM-Querying,学習成果,KA Core,5,組を�
 DM-Relational:トピック:CS Core:1,DM,DM-Relational,トピック,CS Core,1,実体・参照整合性、候補キーとスーパーキー,検証済み,`valley-ledger-keys` で候補キーとスーパーキーを判別し、参照先がない行を拒む理由と主キーの役割を確かめる。,coverage-dm-relational.md,9,原典照合結果は監査記録参照
 DM-Relational:トピック:CS Core:2,DM,DM-Relational,トピック,CS Core,2,関係データベースの設計,検証済み,`valley-er-model` で実体と関係の要件から表を設計する。表の分解は別の依頼 `valley-ledger-normalization` で扱う。,coverage-dm-relational.md,10,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:3,DM,DM-Relational,トピック,KA Core,3,概念スキーマから関係スキーマへの対応,検証済み,`valley-er-model` で１対１・１対多・多対多の表と制約を選び、登録で照合する。,coverage-dm-relational.md,11,原典照合結果は監査記録参照
-DM-Relational:トピック:KA Core:4,DM,DM-Relational,トピック,KA Core,4,物理設計：ファイルと保存構造,部分,依頼469で固定されたページ配置と索引走査を比較。一般の物理設計・更新は未評価。,coverage-dm-relational.md,12,原典照合結果は監査記録参照
+DM-Relational:トピック:KA Core:4,DM,DM-Relational,トピック,KA Core,4,物理設計：ファイルと保存構造,検証済み,`valley-ledger-pages` で可変長のページとヒープ、ハッシュと順序索引の読取りを比較する。,coverage-dm-relational.md,12,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:5,DM,DM-Relational,トピック,KA Core,5,関数従属性の基礎,検証済み,`valley-ledger-keys` で同じ村番号と異なる村名の反例を選び、規則の連鎖とキーを求める。,coverage-dm-relational.md,13,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:6a,DM,DM-Relational,トピック,KA Core,6a,分解、無損失結合と依存性保存,検証済み,`valley-ledger-normalization` で３つの分解の結合、共通列の閉包、従属性の保存を比べる。,coverage-dm-relational.md,14,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:6b,DM,DM-Relational,トピック,KA Core,6b,正規形と BCNF,検証済み,`valley-ledger-normalization` で１欄１値と部分従属、第２・第３正規形、BCNF への分解を比較する。,coverage-dm-relational.md,15,原典照合結果は監査記録参照
@@ -1093,7 +1093,7 @@ DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関
 DM-Relational:学習成果:CS Core:2,DM,DM-Relational,学習成果,CS Core,2,外部キーとスーパーキーの違いを論じる,ゲーム内の代替評価を検証済み,村を参照する列と、配達台帳で行を一意にする列の組を比較する。自由な説明は評価外。,coverage-dm-relational.md,28,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:3,DM,DM-Relational,学習成果,CS Core,3,整合性制約の種類を列挙,ゲーム内の代替評価を検証済み,`valley-schema-cards` で主キー・一意性・参照・必須・値域を選び、どの行に効くかを比較する。自由な列挙は評価外。,coverage-dm-relational.md,29,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:4,DM,DM-Relational,学習成果,KA Core,4,１対１・１対多・多対多を含む概念スキーマから関係スキーマを作る,ゲーム内の代替評価を検証済み,`valley-er-model` で３種類の対応を条件どおりに移し、成立する組と成立しない組を比べる。自由な設計は評価外。,coverage-dm-relational.md,30,原典照合結果は監査記録参照
-DM-Relational:学習成果:KA Core:5,DM,DM-Relational,学習成果,KA Core,5,関係と索引に適切なファイル構造を対応づける,部分,依頼469で固定された配置・範囲について走査を選択。一般のファイル構造の設計は未評価。,coverage-dm-relational.md,31,原典照合結果は監査記録参照
+DM-Relational:学習成果:KA Core:5,DM,DM-Relational,学習成果,KA Core,5,関係と索引に適切なファイル構造を対応づける,ゲーム内の代替評価を検証済み,`valley-ledger-pages` で追加、一致、範囲で使う保存方法を選び、広い範囲では索引が余計な読取りを生む例を試す。,coverage-dm-relational.md,31,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:6,DM,DM-Relational,学習成果,KA Core,6,関数従属性理論によるキー概念の一般化を説明,ゲーム内の代替評価を検証済み,`valley-ledger-keys` で全列を決める場合と一部しか決めない場合を区別し、候補キーを特定する。自由な説明は評価外。,coverage-dm-relational.md,32,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:7,DM,DM-Relational,学習成果,KA Core,7,分解の無損失性・依存性保存を論証,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で両条件に合う分解を選び、別々の根拠を操作で確認する。自由な論証は評価外。,coverage-dm-relational.md,33,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:8,DM,DM-Relational,学習成果,KA Core,8,分解後の正規形を判定,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で 1NF〜BCNF の違いと無損失の BCNF 分解を試す。,coverage-dm-relational.md,34,原典照合結果は監査記録参照

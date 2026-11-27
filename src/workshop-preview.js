@@ -1,3 +1,4 @@
+import {runBufferMove,runBufferPolicy,runHeapPage,runPageParts,runPageRoom,runStorageChoice} from './valley-ledger-pages.js';
 import {runMapCombine,runMapFit,runMapIncrement,runMapScale,runMapSecondPass,runMapStages} from './valley-map-reduce.js';
 import {runDataKinds,runDocumentCrud,runDocumentFit,runDocumentStore,runKeyedStorage,runNestedSchema} from './valley-document-model.js';
 import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelationalModel} from './valley-er-model.js';
@@ -4878,6 +4879,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-page-parts':{button:'valley-ledger-pages-trial',label:'行の位置を確かめる',success:'頁の三つの部分が分かりました',run:runPageParts},
+ 'dm-page-compact':{button:'valley-ledger-pages-trial',label:'空きを調べて札を置く',success:'札の参照先を保ったまま空きを使えました',run:runPageRoom},
+ 'dm-page-heap':{button:'valley-ledger-pages-trial',label:'札を増やして全頁を調べる',success:'空きを再利用して札を見つけました',run:runHeapPage},
+ 'dm-page-buffer':{button:'valley-ledger-pages-trial',label:'メモリの枠を入れ替える',success:'変更を失わず次の頁を読み込めました',run:runBufferMove},
+ 'dm-page-policy':{button:'valley-ledger-pages-trial',label:'外せる頁を調べて読み込む',success:'外せる中で最も古い頁を交換できました',run:runBufferPolicy},
+ 'dm-page-design':{button:'valley-ledger-pages-trial',label:'保存先と索引で読む頁を比べる',success:'追加・一致・範囲の仕事に合う方法を選べました',run:runStorageChoice},
  'dm-map-stages':{button:'valley-map-reduce-trial',label:'選んだ順で集計する',success:'分担した集計を薬草ごとにまとめられました',run:runMapStages},
  'dm-map-combine':{button:'valley-map-reduce-trial',label:'１件あたりの束数を出す',success:'件数の違いを含めて平均を出せました',run:runMapCombine},
  'dm-map-second':{button:'valley-map-reduce-trial',label:'１回目の集計を次に渡す',success:'薬草別と村全体の束数をそれぞれ出せました',run:runMapSecondPass},
