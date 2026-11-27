@@ -1369,7 +1369,7 @@ FPL-Parallel:トピック:CS Core:1b,FPL,FPL-Parallel,トピック,CS Core,1b,�
 FPL-Parallel:トピック:CS Core:1c,FPL,FPL-Parallel,トピック,CS Core,1c,故障モデル,検証済み,停止、返事の損失、通信の遅延で、時刻2までの観察が一致する場合を比較する。,coverage-fpl-parallel.md,11,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:1d,FPL,FPL-Parallel,トピック,CS Core,1d,停止,検証済み,分散作業で手元と転送中の仕事がなくなる終点を選び、循環待ちや協調中止後の片付けと区別する。,coverage-fpl-parallel.md,12,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2a,FPL,FPL-Parallel,トピック,CS Core・例,2a,アクターモデル,検証済み,受信箱を持つ受付が一件ずつメッセージを処理し、在庫と返信の記録を所有する。,coverage-fpl-parallel.md,13,原典照合結果は監査記録参照
-FPL-Parallel:トピック:CS Core・例:2b,FPL,FPL-Parallel,トピック,CS Core・例,2b,手続き型・リアクティブモデル,部分,92 のイベント処理。モデル全般や実言語は未評価。,coverage-fpl-parallel.md,14,原典照合結果は監査記録参照
+FPL-Parallel:トピック:CS Core・例:2b,FPL,FPL-Parallel,トピック,CS Core・例,2b,手続き型・リアクティブモデル,検証済み,用意した列を処理する方式と、イベントで登録関数を動かす方式を同じ入力で比較する。,coverage-fpl-parallel.md,14,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2c,FPL,FPL-Parallel,トピック,CS Core・例,2c,同期・非同期のプログラミングモデル,検証済み,同期の結果待ちと非同期の独立作業、結果依存の再開を比較する。,coverage-fpl-parallel.md,15,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core・例:2d,FPL,FPL-Parallel,トピック,CS Core・例,2d,データ並列,検証済み,同じ二乗を互いに重ならない二つの範囲に適用し、部分結果を使う。,coverage-fpl-parallel.md,16,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:3ai,FPL,FPL-Parallel,トピック,CS Core,3ai,順序に関わる性質：可換性,検証済み,二つの加算と代入・倍増の順を交換し、観測する最終結果が同じか確認する。,coverage-fpl-parallel.md,17,原典照合結果は監査記録参照・番号を要確認
@@ -1394,9 +1394,9 @@ FPL-Parallel:トピック:KA Core:9,FPL,FPL-Parallel,トピック,KA Core,9,REST
 FPL-Parallel:トピック:KA Core:10,FPL,FPL-Parallel,トピック,KA Core,10,クラウド、HPC、量子、ユビキタス計算,検証済み,需要による資源の増減、連携費用、量子の干渉、切断時も使う現場処理の各固定例を試す。,coverage-fpl-parallel.md,36,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:11,FPL,FPL-Parallel,トピック,KA Core,11,メッセージ通信のオーバーヘッド,検証済み,八件の送信を8・2・1往復で実行し、固定費用と中身の費用を分けて時間を比べる。,coverage-fpl-parallel.md,37,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:12,FPL,FPL-Parallel,トピック,KA Core,12,並行性を効率よく使う粒度,検証済み,準備費用と重さの違いがある二人の作業で、四通りの粒度の終了時刻を比較する。,coverage-fpl-parallel.md,38,原典照合結果は監査記録参照
-FPL-Parallel:トピック:KA Core:13,FPL,FPL-Parallel,トピック,KA Core,13,他のパラダイムとの並行性,未照合,対応教材を要照合。,coverage-fpl-parallel.md,39,原典照合結果は監査記録参照
+FPL-Parallel:トピック:KA Core:13,FPL,FPL-Parallel,トピック,KA Core,13,他のパラダイムとの並行性,検証済み,純粋な状態更新をイベント駆動とアクターのメッセージ処理に組み、共有状態を確定する条件を検査する。,coverage-fpl-parallel.md,39,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:1,FPL,FPL-Parallel,学習成果,CS Core,1,データ競合時の逐次一貫性と言語上の対策を説明,ゲーム内の代替評価を検証済み,二つのスレッドの順を保つ全体順を列挙し、普通の競合と、原子操作・release/acquire で同期する対策を選ぶ。,coverage-fpl-parallel.md,45,原典照合結果は監査記録参照
-FPL-Parallel:学習成果:CS Core:2,FPL,FPL-Parallel,学習成果,CS Core,2,複数モデルで正しい並行プログラムを実装,部分,15・16・129・130・157 の操作を代替とする。実言語での実装能力は直接評価しない。,coverage-fpl-parallel.md,46,原典照合結果は監査記録参照
+FPL-Parallel:学習成果:CS Core:2,FPL,FPL-Parallel,学習成果,CS Core,2,複数モデルで正しい並行プログラムを実装,ゲーム内の代替評価を検証済み,共有メモリの排他と単一アクターによるメッセージ処理を固定の操作で構成し、過剰予約と再送を同じ入力で確かめる。,coverage-fpl-parallel.md,46,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:3,FPL,FPL-Parallel,学習成果,CS Core,3,メッセージ交換モデルで通信プロトコルを分析,ゲーム内の代替評価を検証済み,返信の損失から同じ番号による再送と一度だけの状態更新を追い、新しい番号の依頼と区別する。,coverage-fpl-parallel.md,47,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:4,FPL,FPL-Parallel,学習成果,CS Core,4,モニタ等の同期構文を使う,ゲーム内の代替評価を検証済み,同じ鍵で条件と操作を囲み、箱が空なら条件待ち、通知で再検査とする固定構成を試す。,coverage-fpl-parallel.md,48,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:5,FPL,FPL-Parallel,学習成果,CS Core,5,変数の読書きでデータ依存をモデル化,ゲーム内の代替評価を検証済み,作業が読む・書く変数の表を見て、必要な値を作る作業を指定する。,coverage-fpl-parallel.md,49,原典照合結果は監査記録参照

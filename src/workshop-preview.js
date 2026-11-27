@@ -83,6 +83,7 @@ import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
+import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5140,6 +5141,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-reservation-models-modes':{button:'workshop-reservation-models-trial',label:'手続き・反応・受信箱の制御を比べる',success:'三つの方式で、それぞれの処理の始まり方と同じ結果を確かめました。',run:workshopReservationModelsTrials.modes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reservation-models-functional':{button:'workshop-reservation-models-trial',label:'同じ状態の計算を複数の方式へ組み込む',success:'同じ仕事を二度変えず、別の処理から状態の更新を使えました。',run:workshopReservationModelsTrials.functional.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reservation-models-independence':{button:'workshop-reservation-models-trial',label:'独立した計算と共有する在庫を区別する',success:'前の同じ値から二件を受理しないための仕組みを確認できました。',run:workshopReservationModelsTrials.independence.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reservation-models-compare':{button:'workshop-reservation-models-trial',label:'二つの並行プログラムの構成を選ぶ',success:'どちらでも在庫と再送の条件を守る構成を選べました。',run:workshopReservationModelsTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-compute-places-use':{button:'workshop-compute-places-trial',label:'四つの計算の方式を仕事に対応づける',success:'何を調べれば選べるか、仕事ごとに整理できました。',run:workshopComputePlacesTrials.use.run,draw:drawNoticeLogicTable},
  'fpl-workshop-compute-places-elastic':{button:'workshop-compute-places-trial',label:'需要に合わせて受付の資源を増減する',success:'増やす時と、戻してよい時を選べました。',run:workshopComputePlacesTrials.elastic.run,draw:drawNoticeLogicTable},
  'fpl-workshop-compute-places-costs':{button:'workshop-compute-places-trial',label:'並行計算の利点と連携の費用を比べる',success:'二人に任せるだけで速くなるとは限らないことを確かめました。',run:workshopComputePlacesTrials.costs.run,draw:drawNoticeLogicTable},

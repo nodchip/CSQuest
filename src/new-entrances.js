@@ -83,6 +83,7 @@ import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
 import {workshopComputePlacesTrials} from './workshop-compute-places.js';
+import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4921,6 +4922,16 @@ export const newEntrances={
    {...scenario('準備4と作業8です。二人で作業を半分にし、最後に合流します。合流が2と5の場合に終了時刻はどう変わりますか？',workshopComputePlacesTrials.costs.choices,[workshopComputePlacesTrials.costs.answer],'分けられない時間と通信・合流の費用も残ります。'),operationTrial:'fpl-workshop-compute-places-costs'},
    {...scenario('量子ビットは0から始めます。Hだけ、Hの後にH、Hの後にZとHの三つでは、0と1をそれぞれどんな確率で観測しますか？',workshopComputePlacesTrials.quantum.choices,[workshopComputePlacesTrials.quantum.answer],'Hで半々になったあと、Zは一方の位相を反転します。最後のHで干渉が起きます。'),operationTrial:'fpl-workshop-compute-places-quantum'},
    {...scenario('遠い受付と通信できない間も、道の灯りを動かします。明るさの判断と、点灯回数の共有はそれぞれどこで行いますか？',workshopComputePlacesTrials.local.choices,[workshopComputePlacesTrials.local.answer],'すぐ決める処理と、通信が戻ってから送れる情報を分けます。'),operationTrial:'fpl-workshop-compute-places-local'},
+  ]},
+ 'workshop-reservation-models':{region:'workshop',title:'作り方を変えても予約を一度だけ確定する',goal:'届く順に処理し、在庫と済んだ依頼の約束を守ろう。',person:'lira',
+  endingAlt:'旅人とリラが橋の受付で作業の分担を変え、同じ二つの荷物を一台の荷車へ届ける。',
+  intro:'受付に四通の予約の知らせが来ます。同じ番号の知らせは再送です。一覧を順に読む場合、知らせを受けて動く場合、受信箱を使う場合で、同じ予約の規則を使ってください。二人が同じ在庫を見た場合に起こる違いも調べます。',
+  lesson:'手続き型では用意した指示を順に行い、反応型では知らせが来たときの処理を登録します。前の記録を保って次の記録を計算する関数は、どちらにも組み込めます。同じ在庫を扱う場合は、確認と更新を同じ鍵で保護するか、一つの受付がメッセージを順に処理する仕組みで守ります。',
+  scenarios:[
+   {...scenario('用意した列で予約を処理する場合、通知が来て処理する場合、受付の受信箱を使う場合で、仕事を始める条件はどう違いますか？',workshopReservationModelsTrials.modes.choices,[workshopReservationModelsTrials.modes.answer],'処理を始める仕組みと、予約の規則を分けます。'),operationTrial:'fpl-workshop-reservation-models-modes'},
+   {...scenario('受け取った予約と今の在庫から、次の在庫と返信を作ります。どの形なら一覧でも通知でも同じ検査を使えますか？',workshopReservationModelsTrials.functional.choices,[workshopReservationModelsTrials.functional.answer],'渡した記録を壊さず、次の記録を返す形を考えます。'),operationTrial:'fpl-workshop-reservation-models-functional'},
+   {...scenario('残り1を二人が同時に読み、異なる番号の依頼へ別々に返事します。記録を直接変えない方法なら安全ですか？',workshopReservationModelsTrials.independence.choices,[workshopReservationModelsTrials.independence.answer],'誰が作った次の記録と返信を確定するか考えます。'),operationTrial:'fpl-workshop-reservation-models-independence'},
+   {...scenario('チェックするのは在庫と済んだ番号です。共有メモリを使う案と、メッセージを使う案をそれぞれどう作りますか？',workshopReservationModelsTrials.compare.choices,[workshopReservationModelsTrials.compare.answer],'確認し始めてから、どこまでを一つの更新として扱うか考えます。'),operationTrial:'fpl-workshop-reservation-models-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

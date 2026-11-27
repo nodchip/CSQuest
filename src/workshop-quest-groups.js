@@ -29,9 +29,10 @@ const groups=[
  {id:'logic-rules',title:'決まりから答えを探す',quests:['workshop-spirits-and-properties','workshop-two-step-clauses','workshop-copper-route','workshop-stamped-routes','workshop-reused-records','workshop-rules-as-input','workshop-lantern-facts','workshop-parcel-lists']},
  {id:'script-tools',title:'巻物を読む仕事を自動にする',quests:['workshop-pipe-status','workshop-courier-environment','workshop-archive-streams','workshop-patterned-notices','workshop-checked-scripts']},
  {id:'event-signals',title:'知らせが来たときに動く',quests:['workshop-brief-signals','workshop-two-news-sources','workshop-cistern-views','workshop-signal-subscriptions']},
- {id:'parallel-work',title:'複数の作業を同時に進める',quests:['workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-confirmed-parcels','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places']},
+ {id:'parallel-work',title:'複数の作業を同時に進める',quests:['workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-confirmed-parcels','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places','workshop-reservation-models']},
 ];
 const prerequisites={
+ 'workshop-reservation-models':['workshop-compute-places'],
  'workshop-compute-places':['workshop-packet-load'],
  'workshop-packet-load':['workshop-archive-api'],
  'workshop-archive-api':['workshop-joined-batches'],

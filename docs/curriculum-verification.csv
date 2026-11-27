@@ -1303,3 +1303,6 @@ FPL-Parallel:topic:ka-core:11,workshop-packet-load,docs/workshop-packet-load-aud
 FPL-Parallel:topic:ka-core:12,workshop-packet-load,docs/workshop-packet-load-audit.md,tests/workshop-packet-load.test.js,docs/workshop-packet-load-audit.md
 FPL-Parallel:topic:ka-core:10,workshop-compute-places,docs/workshop-compute-places-audit.md,tests/workshop-compute-places.test.js,docs/workshop-compute-places-audit.md
 FPL-Parallel:outcome:ka-core:8,workshop-compute-places,docs/workshop-compute-places-audit.md,tests/workshop-compute-places.test.js,docs/workshop-compute-places-audit.md
+FPL-Parallel:topic:cs-core:2.b,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
+FPL-Parallel:topic:ka-core:13,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
+FPL-Parallel:outcome:cs-core:2,workshop-reservation-models,docs/workshop-reservation-models-audit.md,tests/workshop-reservation-models.test.js,docs/workshop-reservation-models-audit.md
