@@ -1297,3 +1297,5 @@ FPL-Parallel:outcome:cs-core:1,workshop-ordered-memory,docs/workshop-ordered-mem
 FPL-Parallel:topic:cs-core:2.d,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md
 FPL-Parallel:topic:cs-core:5.d,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md
 FPL-Parallel:topic:ka-core:7,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md
+FPL-Parallel:topic:ka-core:9,workshop-archive-api,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,docs/workshop-archive-api-audit.md
+FPL-Parallel:outcome:ka-core:7,workshop-archive-api,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,docs/workshop-archive-api-audit.md

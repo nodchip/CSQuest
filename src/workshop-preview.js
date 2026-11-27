@@ -80,6 +80,7 @@ import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
+import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5137,6 +5138,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-archive-api-resource':{button:'workshop-archive-api-trial',label:'GET と PUT で二つの資源をつなぐ',success:'読む先と書き込む先をそれぞれ指定できました。',run:workshopArchiveApiTrials.resource.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-api-retry':{button:'workshop-archive-api-trial',label:'同じ更新の再送を検証する',success:'再送しても、同じ資源に一件だけ残りました。',run:workshopArchiveApiTrials.retry.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-api-verification':{button:'workshop-archive-api-trial',label:'状態と記録を二つの番号で照合する',success:'保存済みの L1 と未保存の L2 を区別できました。',run:workshopArchiveApiTrials.verification.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-api-automate':{button:'workshop-archive-api-trial',label:'二つの仕組みをつなぐ操作を組む',success:'必要な情報を受け渡して、書いた結果まで確かめられました。',run:workshopArchiveApiTrials.automate.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-joined-batches-fork':{button:'workshop-joined-batches-trial',label:'二つの仕事を始め、終わるまで合流で待つ',success:'二つの部分がそろった時点を見つけられました。',run:workshopJoinedBatchesTrials.fork.run,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-batches-parallel':{button:'workshop-joined-batches-trial',label:'同じ操作を別々の範囲に適用する',success:'重なりのない範囲から二つの部分結果を得られました。',run:workshopJoinedBatchesTrials.parallel.run,draw:drawNoticeLogicTable},
  'fpl-workshop-joined-batches-unroll':{button:'workshop-joined-batches-trial',label:'繰返しを展開し、余りも計算する',success:'最後の余りを処理して、元の合計を保てました。',run:workshopJoinedBatchesTrials.unroll.run,draw:drawNoticeLogicTable},

@@ -1871,3 +1871,5 @@ FPL-Parallel:学習成果:CS Core:1,workshop-ordered-memory,検証済み,二つ�
 FPL-Parallel:トピック:CS Core・例:2d,workshop-joined-batches,検証済み,同じ二乗を互いに重ならない二つの範囲に適用し、部分結果を使う。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:5d,workshop-joined-batches,検証済み,二つの枝を作り両方を待ってから先へ進む。開始と合流を実際の Rust のスレッドで照合する。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
 FPL-Parallel:トピック:KA Core:7,workshop-joined-batches,検証済み,独立なデータへの変換と集約、二要素ずつの展開、余りと順の違いを固定の入力で検証する。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
+FPL-Parallel:トピック:KA Core:9,workshop-archive-api,検証済み,資源パスと HTTP メソッド、状態、JSON の表現を使い、読み書きと再送を検証する。,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,実装時の教材照合
+FPL-Parallel:学習成果:KA Core:7,workshop-archive-api,検証済み,倉庫から取得、必要な記録だけ選択、台帳に置く、応答と実データを照合する統合手順を選ぶ。,docs/workshop-archive-api-audit.md,tests/workshop-archive-api.test.js,実装時の教材照合

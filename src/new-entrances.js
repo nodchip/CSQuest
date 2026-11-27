@@ -80,6 +80,7 @@ import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
+import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4887,6 +4888,16 @@ export const newEntrances={
    {...scenario('八つの値を二乗し、部分の合計を求めます。どの範囲を使い、変換をどう適用しますか？',workshopJoinedBatchesTrials.parallel.choices,[workshopJoinedBatchesTrials.parallel.answer],'要素ごとの操作が独立に行えるか考えます。'),operationTrial:'fpl-workshop-joined-batches-parallel'},
    {...scenario('一回で二要素ずつ計算する繰返しを作ります。八つ、七つ、空のときに、最後はどう扱いますか？',workshopJoinedBatchesTrials.unroll.choices,[workshopJoinedBatchesTrials.unroll.answer],'二つそろわない最後の要素を見落とさないようにします。'),operationTrial:'fpl-workshop-joined-batches-unroll'},
    {...scenario('二人の部分結果は30と174でした。それを足したり引いたりします。先に使う結果を入れ替えても同じですか？',workshopJoinedBatchesTrials.operator.choices,[workshopJoinedBatchesTrials.operator.answer],'部分をどう合成するかで結果が変わるか確かめます。'),operationTrial:'fpl-workshop-joined-batches-operator'},
+  ]},
+ 'workshop-archive-api':{region:'workshop',title:'倉庫の荷物を別の帳面に写して確かめる',goal:'必要な番号の荷物だけを読み出し、台帳へ記録しよう。',person:'lira',
+  endingAlt:'倉庫の窓口で旅人が番号札を受け取り、内側でリラが同じ印の荷物を確かめる。',
+  intro:'倉庫の一覧と、記録を保つ台帳は別の仕組みです。倉庫から必要な荷物を読み、同じ番号で台帳に記録してください。応答を一度受け取れなかったときに、同じ要求をもう一度送っても、記録が増えないことも確かめます。',
+  lesson:'REST API の例では、名前で資源を選び、HTTP の GET で読み、PUT で指定した資源へ同じ内容を置けます。同じ PUT の意図する効果は、一回だけ送った場合と同じです。新規と再送で応答の状態が変わることはあります。出力の状態と内容を検査し、次のシステムへ必要な記録を渡します。',
+  scenarios:[
+   {...scenario('倉庫の一覧から番号 L1 を探し、別の台帳にその番号で記録します。どの資源へどの操作を行いますか？',workshopArchiveApiTrials.resource.choices,[workshopArchiveApiTrials.resource.answer],'一覧を見ることと、番号が分かった記録を置くことを分けます。'),operationTrial:'fpl-workshop-archive-api-resource'},
+   {...scenario('同じ L1 へ同じ内容を PUT し直します。初回は201、もう一度は200です。台帳はどうなりますか？',workshopArchiveApiTrials.retry.choices,[workshopArchiveApiTrials.retry.answer],'二つの応答の状態と、残る記録の数を別々に見ます。'),operationTrial:'fpl-workshop-archive-api-retry'},
+   {...scenario('表示を読み直して L1 と L2 を比べます。まだ台帳に置いたのは L1 だけです。何を確認できますか？',workshopArchiveApiTrials.verification.choices,[workshopArchiveApiTrials.verification.answer],'読む資源が実際に存在するか、返る状態と内容を確かめます。'),operationTrial:'fpl-workshop-archive-api-verification'},
+   {...scenario('次も同じ確認を自動で行います。倉庫から読んだ値を台帳へ反映する前後で何を検査しますか？',workshopArchiveApiTrials.automate.choices,[workshopArchiveApiTrials.automate.answer],'読み取りの状態、番号、保存した内容を確認します。'),operationTrial:'fpl-workshop-archive-api-automate'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
