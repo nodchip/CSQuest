@@ -20,6 +20,7 @@ import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
+import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4235,6 +4236,16 @@ export const newEntrances={
    {...scenario('内側には x を場所Bに結びつける新しい札があります。外側では x と y の両方が場所Aを指します。内側で読む x と y の値は何ですか？',workshopNameBoxesTrials.lookup.choices,[workshopNameBoxesTrials.lookup.answer],'内側に無い名前を外側で探します。場所が決まってから現在値を読みます。'),operationTrial:'fpl-workshop-name-boxes-lookup'},
    {...scenario('内側で x、x + 1、limit を書き換えたいと言われました。どの式が場所を表し、どの場所に書けますか？',workshopNameBoxesTrials.assignment.choices,[workshopNameBoxesTrials.assignment.answer],'値だけが得られる式と、場所があっても書き換えが許されない式を分けます。'),operationTrial:'fpl-workshop-name-boxes-assignment'},
    {...scenario('内側で順に y = x + 1、x = y + 1 を行います。場所AとBは、それぞれいくつになりますか？',workshopNameBoxesTrials.alias.choices,[workshopNameBoxesTrials.alias.answer],'各行で右側を読んでから左側が指す箱に書きます。内側のxと外側のxは場所が異なります。'),operationTrial:'fpl-workshop-name-boxes-alias'},
+  ]},
+ 'workshop-binding-paths':{region:'workshop',title:'名前が通じる部屋と値が残る時間を調べる',goal:'宣言の場所、呼び出し元、値の寿命を分けて、巻物の名前を解決しよう。',person:'lira',
+  endingAlt:'職人と小さな精霊がいくつも重なる部屋を通り、作業台の灯りと出入口に残る灯りを見比べている。',
+  intro:'工房で同じ名の灯りがいくつも見つかりました。リラは、巻物を別の場所で呼んだときにどの灯りを使うか、作業を二度頼んだあとも点灯の記録が残るかを知りたがっています。名前の札が通じる範囲と、値が残る時間を比べましょう。',
+  lesson:'スコープは、名前がどの範囲で使えるかを決めます。静的スコープは宣言が書かれた場所を使い、動的スコープは実行中の呼び出しの順を使います。Cの関数内の静的変数は、名前がブロックの外から見えなくても値が残ります。静的な名前解決では、各行で使った名前を、その言語の規則に従って宣言へ結びつけます。',
+  scenarios:[
+   {...scenario('lantern は定義の周りに10、呼び出した関数に1、いちばん外に100があります。静的スコープと動的スコープで、呼ばれた関数は何を読みますか？',workshopBindingPathsTrials.visibility.choices,[workshopBindingPathsTrials.visibility.answer],'外側を探す順を、定義の位置と呼び出した順に分けます。'),operationTrial:'fpl-workshop-binding-paths-visibility'},
+   {...scenario('Cの関数内で int temporary = 0 と static int pin = 0 を宣言して、それぞれ1増やします。二度呼ぶと、名の見える場所と値はどうなりますか？',workshopBindingPathsTrials.storage.choices,[workshopBindingPathsTrials.storage.answer],'ブロック外から名前を読めるかと、次の呼び出しで値が残るかは別々に確かめます。'),operationTrial:'fpl-workshop-binding-paths-storage'},
+   {...scenario('Pythonの似た形の三つの関数が、同じ名の灯りを1増やします。局所、nonlocal、global を使うと、それぞれどこの値が変わりますか？',workshopBindingPathsTrials.update.choices,[workshopBindingPathsTrials.update.answer],'自分の部屋、定義を囲む部屋、モジュールの机を分けます。'),operationTrial:'fpl-workshop-binding-paths-update'},
+   {...sequence('この巻物の規則では、宣言が現れてから名前を使えます。ブロックの内外で、各行の名前を宣言に結びつける手順を組んでください。',workshopBindingPathsTrials.analysis.choices,workshopBindingPathsTrials.analysis.answer,'ブロックに入るときの環境、順に読む宣言、名前を探した結果の順を考えます。'),operationTrial:'fpl-workshop-binding-paths-analysis'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,0 +1,116 @@
+const outer={lantern:10},caller={lantern:1},centre={lantern:100};
+const resolve=(environments,name)=>environments.find(scope=>Object.hasOwn(scope,name))?.[name];
+const visibility={
+ caption:'呼び出された関数が探す環境を比べる',
+ columns:['方式','内側の関数が探す範囲','lantern の値'],
+ rows:[
+  ['定義した場所で探す（静的スコープ）','外側の定義を探す',String(resolve([outer,centre],'lantern'))],
+  ['呼び出した場所で探す（動的スコープ）','呼び出した関数を先に探す',String(resolve([caller,outer,centre],'lantern'))],
+ ],
+};
+function runCounters(){
+ const rows=[];
+ let pin=0;
+ for(let call=1;call<=2;call++){
+  let temporary=0;
+  rows.push([String(call),String(++temporary),String(++pin),'同じ関数の中だけで名前を使える']);
+ }
+ return rows;
+}
+const storage={
+ caption:'Cの関数を二度呼び、寿命とスコープを分ける',
+ columns:['呼んだ回数','int temporary の値','static int pin の値','名前が見える範囲'],
+ rows:runCounters(),
+};
+const uses=[
+ ['declare','lantern','行1'],
+ ['read','oil','行2'],
+ ['block',[
+  ['read','lantern','行3'],
+  ['declare','lantern','行4'],
+  ['read','lantern','行5'],
+ ]],
+ ['declare','oil','行6'],
+ ['read','lantern','行7'],
+ ['read','oil','行8'],
+];
+
+function bindUses(entries,parent=[],rows=[]){
+ const local=new Map(),scopes=[local,...parent];
+ for(const [action,name,line] of entries){
+  if(action==='block'){
+   bindUses(name,scopes,rows);
+   continue;
+  }
+  if(action==='declare'){local.set(name,line);continue;}
+  const scope=scopes.find(bindings=>bindings.has(name));
+  rows.push([line+' の '+name,scope?.get(name)??'この地点には宣言がない']);
+ }
+ return rows;
+}
+const analysis={
+ caption:'小さな言語で使用位置から宣言位置を探す',
+ columns:['名前を使う場所','その地点で参照する宣言'],
+ rows:bindUses(uses),
+};
+function update(scope){
+ const global={lantern:100},enclosing={lantern:10},local={lantern:3};
+ ({global,enclosing,local}[scope]).lantern++;
+ return [scope,String(local.lantern),String(enclosing.lantern),String(global.lantern)];
+}
+const choices={
+ caption:'局所・非局所・大域のどこで名前を書き換えるか',
+ columns:['設定','自分の局所値','外側の関数の値','モジュール全体の値'],
+ rows:['local','enclosing','global'].map(update).map(([key,...counts])=>[
+  {local:'局所（自分で宣言）',enclosing:'非局所（Pythonの nonlocal）',global:'大域（Pythonの global）'}[key],...counts,
+ ]),
+};
+function single(choices,answer,feedback,plot){
+ return {choices,answer,run(selected){
+  if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
+  return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
+ }};
+}
+export const workshopBindingPathsTrials={
+ visibility:single([
+  '静的スコープでは定義を囲む範囲で10を見つけます。動的スコープで呼び出し元を順に探すと、呼び出した関数の1が見つかります。',
+  '定義した場所でも呼び出した場所でも、いつも一番外側の100を使います。',
+  '静的スコープでは呼び出した関数の値、動的スコープでは定義の周りの値を使います。',
+ ],0,[
+  'どちらも内側から外へ探しますが、「外側」をどのように決めるかが違います。',
+  '名前は、定められた順で最初に見える宣言から使います。',
+  '静的スコープは巻物に書かれた定義の位置を使い、動的スコープは実行中の呼び出しのつながりを使います。',
+ ],visibility),
+ storage:single([
+  'static と書くと工房の外のどの関数からも読めるようになります。',
+  'どちらも関数内だけで名前が見えます。temporary は呼ぶたび0から始まり、pin は前の呼び出しの値を保持します。',
+  '最初の呼び出しで名前が見えたので、temporary の値も次に引き継ぎます。',
+ ],1,[
+  'ここでは同じブロック内でだけ pin という名前を使えます。どれくらい値が残るかとは別です。',
+  'Cのブロック内では、static が示す値の寿命と、名前が見える範囲を区別します。',
+  '普通の局所変数はその呼び出しで作られ、ここでは毎回0に初期化されます。',
+ ],storage),
+ update:single([
+  '局所、非局所、大域のどれも、同じ名前を工房全体で書き換えます。',
+  'nonlocal は自分の局所値、global は直前に呼び出した関数の値を変えます。',
+  '局所は自分の値、nonlocal は定義を囲む関数の値、global はモジュールの値を変えます。',
+ ],2,[
+  '同じ綴りでも別々に定義した値です。どの宣言を指すかで更新先が変わります。',
+  'Pythonの nonlocal は囲む関数にある既存の束縛、global はモジュールの束縛です。',
+  '内側の計算から外側の値が変わることがあります。どの宣言が更新されたかを確かめます。',
+ ],choices),
+ analysis:{
+  choices:[
+   '探しても宣言が無い名前を診断し、見つけた名前は最も近い宣言に結びつける',
+   '巻物の最後まで見て同じ名前をまとめ、後から書かれた宣言を全ての行に適用する',
+   '行を順に進み、宣言を見つけるたび、そのブロックの環境へ登録する',
+   '新しいブロックに入ったら環境を積み、出たら外して元の名前を見えるようにする',
+   '名前が無いときは実行時に0を割り当て、解析では知らせない',
+  ],
+  answer:[3,2,0],
+  run(selected){
+   const ok=selected.length===3&&selected[0]===3&&selected[1]===2&&selected[2]===0;
+   return {ok,lines:[ok?'ブロックごとの環境に宣言を登録し、各行の名前が見つかる範囲まで調べました。':'先にブロックを区切り、行の順に宣言を登録して名前を探します。'],plot:analysis};
+  },
+ },
+};

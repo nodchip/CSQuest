@@ -1141,3 +1141,7 @@ FPL-Semantics:topic:non-core:4.a,workshop-program-tools,docs/workshop-program-to
 FPL-Abstraction:topic:non-core:10,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md
 FPL-Abstraction:topic:non-core:11,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md
 FPL-Semantics:topic:non-core:5,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md
+FPL-Abstraction:topic:ka-core:7,workshop-binding-paths,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,docs/workshop-binding-paths-audit.md
+FPL-Semantics:topic:non-core:3,workshop-binding-paths,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,docs/workshop-binding-paths-audit.md
+FPL-Semantics:topic:non-core:4.b,workshop-binding-paths,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,docs/workshop-binding-paths-audit.md
+FPL-Semantics:outcome:non-core:2,workshop-binding-paths,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,docs/workshop-binding-paths-audit.md

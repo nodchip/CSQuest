@@ -1715,3 +1715,7 @@ FPL-Semantics:トピック:Non-core:4a,workshop-program-tools,検証済み,名�
 FPL-Abstraction:トピック:Non-core:10,workshop-name-boxes,検証済み,場所に書く左辺、値を求める右辺、変更できない場所の違いを代入で確かめる。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合
 FPL-Abstraction:トピック:Non-core:11,workshop-name-boxes,検証済み,名前から環境を内側、外側とたどり、求めた場所の値をストアで読んで更新する。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:5,workshop-name-boxes,検証済み,加算の値、同じ場所を使う二つの名前、書き換えられない場所への代入を区別する。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:7,workshop-binding-paths,検証済み,Cの静的寿命とブロックの可視性を分け、Pythonの局所、非局所、大域に更新が届く例を比較する。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:3,workshop-binding-paths,検証済み,入れ子ブロックの宣言を使って参照位置から実際の宣言行を決める。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:4b,workshop-binding-paths,検証済み,定義前の参照を診断する固定の解析手順を選び、後から宣言した名前との違いを確かめる。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
+FPL-Semantics:学習成果:Non-core:2,workshop-binding-paths,検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合

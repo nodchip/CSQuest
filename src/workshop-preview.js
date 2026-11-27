@@ -20,6 +20,7 @@ import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
+import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5077,6 +5078,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-binding-paths-visibility':{button:'workshop-binding-paths-trial',label:'二つのスコープで探す順を比べる',success:'どの範囲を先に探すかで、同じつづりから読む値が変わりました。',run:workshopBindingPathsTrials.visibility.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-binding-paths-storage':{button:'workshop-binding-paths-trial',label:'局所の名前と静的な寿命を比べる',success:'関数内だけで使える名前でも、値が残る場合があると分かりました。',run:workshopBindingPathsTrials.storage.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-binding-paths-update':{button:'workshop-binding-paths-trial',label:'どの宣言が更新されるか調べる',success:'同じ名前の増加でも、三つの場所を区別できました。',run:workshopBindingPathsTrials.update.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-binding-paths-analysis':{button:'workshop-binding-paths-trial',label:'名前を解決する処理を組む',success:'行ごとに有効な宣言を探し、まだ宣言のない名前に診断を出しました。',run:workshopBindingPathsTrials.analysis.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-name-boxes-lookup':{button:'workshop-name-boxes-trial',label:'名前を場所につないで数を読む',success:'環境とストアを順にたどり、名前が指す場所と今の値を確かめました。',run:workshopNameBoxesTrials.lookup.run,draw:drawNoticeLogicTable},
  'fpl-workshop-name-boxes-assignment':{button:'workshop-name-boxes-trial',label:'式から場所と値を分ける',success:'値が求まることと、その場所へ代入できることを区別しました。',run:workshopNameBoxesTrials.assignment.run,draw:drawNoticeLogicTable},
  'fpl-workshop-name-boxes-alias':{button:'workshop-name-boxes-trial',label:'代入が届く箱を追う',success:'同じ場所を読む名前と、内側で別の場所を使う名前を見分けられました。',run:workshopNameBoxesTrials.alias.run,draw:drawNoticeLogicTable},
