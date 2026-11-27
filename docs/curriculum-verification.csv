@@ -776,3 +776,6 @@ SEP-Ethical-Analysis:topic:ka-core:9,guide-ethical-lenses,docs/guide-ethical-len
 SEP-Ethical-Analysis:outcome:cs-core:6,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
 SEP-Ethical-Analysis:outcome:ka-core:9,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
 SEP-Ethical-Analysis:outcome:ka-core:10,guide-ethical-lenses,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,docs/guide-ethical-lenses-audit.md
+SEP-Ethical-Analysis:topic:ka-core:5,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md
+SEP-Ethical-Analysis:topic:ka-core:6,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md
+SEP-Ethical-Analysis:outcome:ka-core:8,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md

@@ -51,6 +51,7 @@ import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {guideCommunityTrials} from './guide-community-notices.js';
 import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
+import {guideReviewTrials} from './guide-notice-review.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2792,6 +2793,18 @@ export const newEntrances={
    {...sequence('さらに、個々の事情と支え合う関係に注目するケア、行為する人の誠実さに注目する徳、受け入れられる決まりに注目する契約論の順に、問いに沿う取り組みを置きましょう。',guideEthicalLensTrials.otherLenses.choices,guideEthicalLensTrials.otherLenses.answer,'誰の事情を見るか、どんな態度で行動するか、どう決まりを作るかを分けます。'),operationTrial:'sep-guide-lenses-otherLenses'},
    {...scenario('人数を比較しただけでは、公開による負担や届かない人の事情は分かりません。会議で、結果・権利・公正・ケアの見方をどう使いますか？',guideEthicalLensTrials.limits.choices,[guideEthicalLensTrials.limits.answer],'一つの見方で分かることと、ほかに確かめたいことを考えます。'),operationTrial:'sep-guide-lenses-limits'},
    {...scenario('今は一つの案を選んで試し、次の雨の前に見直します。拒んだ人の記録を出さず、試行でまだ届かなかった人を確かめる計画と、その理由を選んでください。',guideEthicalLensTrials.justify.choices,[guideEthicalLensTrials.justify.answer],'守る約束を明示し、どの人にどう届け、何を次に調べるかを合わせます。'),alternateAnswers:guideEthicalLensTrials.justify.alternateAnswers,operationTrial:'sep-guide-lenses-justify'},
+  ]},
+ 'guide-notice-review':{region:'guide',title:'案内を広げる前の点検を引き継ぐ',goal:'公開・届き方・訂正の根拠を確かめ、次に確認する人と期限を決める',person:'marta',
+  endingAlt:'夜明けの町で、マルタと運び手が窓口外の絵の案内を試し、当番が訂正の札を受け取る',
+  intro:'この案内をほかの地区にも置いてほしいという声が届きました。試したことと、まだ確かめていないことを引き継いでから広げたいです。次の当番が同じ根拠を使えるよう、点検の帳面を一緒に整えましょう。',
+  lesson:'チェックリストは見落としたくない項目を確認し、ルーブリックは観点別に根拠と段階を定めます。合計では違いが見えない場合があります。人への影響の検討を繰り返し先送りすると、倫理的負債として影響が残り、直す手段も取りにくくなります。担当と期限、続ける条件を記録します。',
+  scenarios:[
+   {...scenario('新しい案内を試す前に、見直しのための確認をそろえます。誰のどんな情報を出すか、窓口が閉まると誰に届くか、誤りをどう直すか。案内所の確認欄に入れる札をすべて選んでください。',guideReviewTrials.checklist.choices,guideReviewTrials.checklist.answer,'公開の範囲、実際に届いたか、連絡して直せるかを確かめます。'),operationTrial:'sep-guide-review-checklist'},
+   {...scenario('試行前に、本人が拒んだ記録は出さないと決めています。一つの画面は拒否された名前を含み、地区ごとの写しは資料の許可が不明。通路だけの絵と音は個人名も他の人の資料も使いません。三案をどう扱いますか？',guideReviewTrials.gates.choices,[guideReviewTrials.gates.answer],'拒否、不明、通路の事実だけの案を分けて考えます。'),operationTrial:'sep-guide-review-gates'},
+   {...scenario('通路の絵と音は窓口外に出しましたが、夜に使えるかまだ試していません。誤りの受付から掲示の訂正までは試しました。届き方は「外で使えて夜に確認」で 2、「外に置いたが未確認」で 1。訂正は「反映まで確認」で 2、「受付だけ」で 1。今の段階は？',guideReviewTrials.scoring.choices,[guideReviewTrials.scoring.answer],'届き方と訂正について、それぞれ何を確かめたかに戻ります。'),operationTrial:'sep-guide-review-scoring'},
+   {...scenario('明かりを増やし、夜の運び手と案内を試せました。掲示の仕組みを入れ替えたため、今は訂正の受付先はありますが、新しい掲示に反映できるかは未確認です。評価表のどの段階を変えますか？',guideReviewTrials.reevaluate.choices,[guideReviewTrials.reevaluate.answer],'以前の確認がそのまま使えるか、観点ごとに考えます。'),operationTrial:'sep-guide-review-reevaluate'},
+   {...scenario('別の地区では、夜に窓口外で使えるかを確認しないまま、昼だけの記録を根拠に新しい画面を増やし、元の掲示を外す案が出ました。来年の案内にどんな影響が残りますか？',guideReviewTrials.debt.choices,[guideReviewTrials.debt.answer],'今の確認が次の地区まで延期されると、誰がどの手段を失いますか？'),operationTrial:'sep-guide-review-debt'},
+   {...scenario('新しい案内を試しながら、まだ届いていない人への影響と訂正の動きを確認したいそうです。次の雨まで、どの手順なら一時の試行がそのまま広がるのを防げますか？',guideReviewTrials.next.choices,[guideReviewTrials.next.answer],'何を残し、期限までに誰が何を確かめ、どんな時に広げるのをやめるか決めます。'),operationTrial:'sep-guide-review-next'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

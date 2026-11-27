@@ -1349,3 +1349,6 @@ SEP-Ethical-Analysis:トピック:KA Core:9,guide-ethical-lenses,検証済み,�
 SEP-Ethical-Analysis:学習成果:CS Core:6,guide-ethical-lenses,検証済み,断った情報を守る共通の約束、届き方、残る負担から、二つの理由の揃った試行の一つを選ぶ。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:KA Core:9,guide-ethical-lenses,検証済み,合計で見える結果と未知の影響、義務や権利の衝突、公正の尺度、ケアで届く範囲を比較。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:KA Core:10,guide-ethical-lenses,検証済み,三案について結果と地区別割合を計算し、約束、本人の選択、関係や合意の条件からも評価する。,docs/guide-ethical-lenses-audit.md,tests/guide-ethical-lenses.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:KA Core:5,guide-notice-review,検証済み,案内の公開・利用・訂正の確認欄を揃え、根拠がない項目を照合し、担当と点検時期を選ぶ。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:KA Core:6,guide-notice-review,検証済み,案内の届き方と訂正を根拠つきで各 0〜2 段階に評価し、新しい事実で更新する。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:KA Core:8,guide-notice-review,検証済み,昼の記録で新方式を増やす意思決定が夜の不利を続ける理由と、見直しの期限・担当・停止条件を選ぶ。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
