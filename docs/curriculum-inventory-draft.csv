@@ -1312,7 +1312,7 @@ FPL-Logic:トピック:KA Core:7,FPL,FPL-Logic,トピック,KA Core,7,カット�
 FPL-Logic:トピック:KA Core:8,FPL,FPL-Logic,トピック,KA Core,8,閉世界・開世界の仮定,検証済み,印の導出失敗、閉鎖の証拠、不明で区別し、閉世界と開世界で推論結果を比べる。,coverage-fpl-logic.md,16,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:9,FPL,FPL-Logic,トピック,Non-core,9,反復処理での変数コピーの記憶負荷,未照合,対応する教材を未確認。,coverage-fpl-logic.md,17,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:10,FPL,FPL-Logic,トピック,Non-core,10,部分計算の保存と探索木の枝刈り,部分,150で固定例のカット、777で再帰の部分結果を記録して再利用。一般の探索は未評価。,coverage-fpl-logic.md,18,原典照合結果は監査記録参照
-FPL-Logic:トピック:Non-core:11,FPL,FPL-Logic,トピック,Non-core,11,等式論理・ナローイング・待機・意味的単一化と関数型の統合,部分,776で０と後続の２規則について待機・単一化を伴う枝分け・結果の等式条件を操作。一般の等式理論・意味的単一化は未評価。,coverage-fpl-logic.md,19,原典照合結果は監査記録参照
+FPL-Logic:トピック:Non-core:11,FPL,FPL-Logic,トピック,Non-core,11,等式論理・ナローイング・待機・意味的単一化と関数型の統合,検証済み,固定の関数の等式に従って項を値に直し、未知の引数を規則に合わせて探索する。別の束縛まで待つ場合と評価後の値を合わせる場合を区別する。,coverage-fpl-logic.md,19,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:12,FPL,FPL-Logic,トピック,Non-core,12,高階・制約・帰納論理プログラミング,部分,1237で有限領域の伝播と後戻り、1239で背景の道と手本から固定候補を比較。高階論理プログラミング、一般の帰納と実言語は未評価。,coverage-fpl-logic.md,20,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:13,FPL,FPL-Logic,トピック,Non-core,13,オブジェクト指向等との統合,未照合,対応する教材を未確認。,coverage-fpl-logic.md,21,原典照合結果は監査記録参照
 FPL-Logic:トピック:Non-core:14,FPL,FPL-Logic,トピック,Non-core,14,差分リスト・利用者定義構造・集合取得等,部分,1238で開いた末尾の接続と共有を比較。利用者定義構造、集合取得、実言語や一般の実装は未評価。,coverage-fpl-logic.md,22,原典照合結果は監査記録参照

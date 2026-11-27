@@ -1238,3 +1238,4 @@ FPL-Logic:outcome:ka-core:5,workshop-copper-route,docs/workshop-copper-route-aud
 FPL-Logic:topic:ka-core:7,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
 FPL-Logic:topic:ka-core:8,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
 FPL-Logic:outcome:ka-core:2,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
+FPL-Logic:topic:non-core:11,workshop-waiting-equations,docs/workshop-waiting-equations-logic-audit.md,tests/workshop-waiting-equations.test.js,docs/workshop-waiting-equations-logic-audit.md

@@ -1812,3 +1812,4 @@ FPL-Logic:学習成果:KA Core:5,workshop-copper-route,検証済み,同じ経路
 FPL-Logic:トピック:KA Core:7,workshop-stamped-routes,検証済み,同じ問いの複数解と、カットの位置で候補を失う場合を検証する。,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,実装時の教材照合
 FPL-Logic:トピック:KA Core:8,workshop-stamped-routes,検証済み,印の導出失敗、閉鎖の証拠、不明で区別し、閉世界と開世界で推論結果を比べる。,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,実装時の教材照合
 FPL-Logic:学習成果:KA Core:2,workshop-stamped-routes,検証済み,二つの関係とカットを含む固定節を選び、適切な位置と早すぎる位置の挙動を試す。,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,実装時の教材照合
+FPL-Logic:トピック:Non-core:11,workshop-waiting-equations,検証済み,固定の関数の等式に従って項を値に直し、未知の引数を規則に合わせて探索する。別の束縛まで待つ場合と評価後の値を合わせる場合を区別する。,docs/workshop-waiting-equations-logic-audit.md,tests/workshop-waiting-equations.test.js,実装時の教材照合
