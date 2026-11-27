@@ -19,6 +19,7 @@ import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
+import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5076,6 +5077,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-name-boxes-lookup':{button:'workshop-name-boxes-trial',label:'名前を場所につないで数を読む',success:'環境とストアを順にたどり、名前が指す場所と今の値を確かめました。',run:workshopNameBoxesTrials.lookup.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-name-boxes-assignment':{button:'workshop-name-boxes-trial',label:'式から場所と値を分ける',success:'値が求まることと、その場所へ代入できることを区別しました。',run:workshopNameBoxesTrials.assignment.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-name-boxes-alias':{button:'workshop-name-boxes-trial',label:'代入が届く箱を追う',success:'同じ場所を読む名前と、内側で別の場所を使う名前を見分けられました。',run:workshopNameBoxesTrials.alias.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-program-tools-tools':{button:'workshop-program-tools-trial',label:'巻物を四台の道具に渡す',success:'同じ巻物から、道具の目的に合う四つの出力を得られました。',run:workshopProgramToolsTrials.tools.run,draw:drawNoticeLogicTable},
  'fpl-workshop-program-tools-formats':{button:'workshop-program-tools-trial',label:'目的に合う表し方を選ぶ',success:'道具の目的に合わせて巻物を表し、伝送先で復元できました。',run:workshopProgramToolsTrials.formats.run,draw:drawNoticeLogicTable},
  'fpl-workshop-program-tools-types':{button:'workshop-program-tools-trial',label:'名前の宣言と子の型を確かめる',success:'演算の子の型と、宣言にない名前を区別できました。',run:workshopProgramToolsTrials.types.run,draw:drawNoticeLogicTable},

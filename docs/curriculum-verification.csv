@@ -1138,3 +1138,6 @@ FPL-Abstraction:outcome:ka-core:7,workshop-program-tools,docs/workshop-program-t
 FPL-Translation:topic:cs-core:2,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
 FPL-Semantics:topic:non-core:2,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
 FPL-Semantics:topic:non-core:4.a,workshop-program-tools,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,docs/workshop-program-tools-audit.md
+FPL-Abstraction:topic:non-core:10,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md
+FPL-Abstraction:topic:non-core:11,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md
+FPL-Semantics:topic:non-core:5,workshop-name-boxes,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,docs/workshop-name-boxes-audit.md

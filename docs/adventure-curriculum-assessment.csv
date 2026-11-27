@@ -1712,3 +1712,6 @@ FPL-Abstraction:学習成果:KA Core:7,workshop-program-tools,検証済み,後�
 FPL-Translation:トピック:CS Core:2,workshop-program-tools,検証済み,ASTをバイトコードに変換し、最適化前後を同じスタックVMで実行する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:2,workshop-program-tools,検証済み,定数、名前、二項演算のASTを、子から走査して定数のみの部分を置換する。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:4a,workshop-program-tools,検証済み,名前の宣言と子の型を照合し、未定義名とInt・Bool混在の診断を比べる。,docs/workshop-program-tools-audit.md,tests/workshop-program-tools.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:10,workshop-name-boxes,検証済み,場所に書く左辺、値を求める右辺、変更できない場所の違いを代入で確かめる。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:11,workshop-name-boxes,検証済み,名前から環境を内側、外側とたどり、求めた場所の値をストアで読んで更新する。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:5,workshop-name-boxes,検証済み,加算の値、同じ場所を使う二つの名前、書き換えられない場所への代入を区別する。,docs/workshop-name-boxes-audit.md,tests/workshop-name-boxes.test.js,実装時の教材照合

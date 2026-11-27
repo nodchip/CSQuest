@@ -19,6 +19,7 @@ import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
 import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
+import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4225,6 +4226,15 @@ export const newEntrances={
    {...scenario('計算の一部を変える、機械で動かす、別の工房に構造を渡す。どの形で巻物を使いますか？',workshopProgramToolsTrials.formats.choices,[workshopProgramToolsTrials.formats.answer],'もとの文字、演算のまとまり、機械が読む命令、相手が元に戻すデータを比べます。'),operationTrial:'fpl-workshop-program-tools-formats'},
    {...scenario('n: Int という宣言がある巻物に、n*(2+3)、n*true、m*5 が残っています。型検査器はどんな順で調べますか？',workshopProgramToolsTrials.types.choices,[workshopProgramToolsTrials.types.answer],'演算の子と、名前に対応した宣言を確かめます。'),operationTrial:'fpl-workshop-program-tools-types'},
    {...sequence('n*(2+3) を短くする道具の手順を組みます。どの順に木をたどり、何を変えて、元の動きと比べますか？',workshopProgramToolsTrials.fold.choices,workshopProgramToolsTrials.fold.answer,'引数が未定でも計算できる部分だけを、木の内側から探します。'),operationTrial:'fpl-workshop-program-tools-fold'},
+  ]},
+ 'workshop-name-boxes':{region:'workshop',title:'札の名前が指す箱を確かめる',goal:'同じ名前が別の箱を指すことや、違う名前が同じ箱を指すことを確かめよう。',person:'lira',
+  endingAlt:'木机でリラと旅人が、二枚の札からひもをたどり、同じ引き出しにつながることを確かめる。',
+  intro:'工房の箱には、外側で使う名前の札と、内側の作業台だけで使う名前の札があります。リラから、どの箱に書き込めばよいか聞かれました。名前の札をたどり、書く場所と、計算に使う値を一つずつ確かめてください。',
+  lesson:'環境は名前とその結びつきを管理し、ストアは場所ごとの現在値を管理します。代入の右側からは値を求め、左側で見つけた場所を書き換えます。場所を表せても、変更できない場合があります。違う名前が同じ場所を指すと、一方での変更がもう一方からも見えます。',
+  scenarios:[
+   {...scenario('内側には x を場所Bに結びつける新しい札があります。外側では x と y の両方が場所Aを指します。内側で読む x と y の値は何ですか？',workshopNameBoxesTrials.lookup.choices,[workshopNameBoxesTrials.lookup.answer],'内側に無い名前を外側で探します。場所が決まってから現在値を読みます。'),operationTrial:'fpl-workshop-name-boxes-lookup'},
+   {...scenario('内側で x、x + 1、limit を書き換えたいと言われました。どの式が場所を表し、どの場所に書けますか？',workshopNameBoxesTrials.assignment.choices,[workshopNameBoxesTrials.assignment.answer],'値だけが得られる式と、場所があっても書き換えが許されない式を分けます。'),operationTrial:'fpl-workshop-name-boxes-assignment'},
+   {...scenario('内側で順に y = x + 1、x = y + 1 を行います。場所AとBは、それぞれいくつになりますか？',workshopNameBoxesTrials.alias.choices,[workshopNameBoxesTrials.alias.answer],'各行で右側を読んでから左側が指す箱に書きます。内側のxと外側のxは場所が異なります。'),operationTrial:'fpl-workshop-name-boxes-alias'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
