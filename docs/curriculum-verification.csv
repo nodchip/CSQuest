@@ -1401,3 +1401,5 @@ FPL-Formalism:outcome:non-core:4,workshop-induction-through-trees,docs/workshop-
 FPL-Formalism:outcome:non-core:5,workshop-types-along-a-step,docs/workshop-types-along-a-step-audit.md,tests/workshop-types-along-a-step.test.js,docs/workshop-types-along-a-step-audit.md
 FPL-Formalism:topic:non-core:7.a,workshop-proofs-and-sized-rows,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,docs/workshop-proofs-and-sized-rows-audit.md
 FPL-Formalism:topic:non-core:7.b,workshop-proofs-and-sized-rows,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,docs/workshop-proofs-and-sized-rows-audit.md
+FPL-Formalism:topic:non-core:7.c,workshop-same-choice-after-mapping,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,docs/workshop-same-choice-after-mapping-audit.md
+FPL-Formalism:outcome:non-core:6,workshop-same-choice-after-mapping,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,docs/workshop-same-choice-after-mapping-audit.md

@@ -1975,3 +1975,5 @@ FPL-Formalism:学習成果:Non-core:4,workshop-induction-through-trees,検証済
 FPL-Formalism:学習成果:Non-core:5,workshop-types-along-a-step,検証済み,小言語の型判断や一段の実行規則を場合分けし、帰納仮定で進行と保存をつなぐ。,docs/workshop-types-along-a-step-audit.md,tests/workshop-types-along-a-step.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:7a,workshop-proofs-and-sized-rows,検証済み,含意・連言・選言と型の作り方を対応付け、両方の証拠の順を変える。,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:7b,workshop-proofs-and-sized-rows,検証済み,入力の数によって結果の列の型が変わり、数と対応する列を依存対にまとめる。,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,実装時の教材照合
+FPL-Formalism:トピック:Non-core:7c,workshop-same-choice-after-mapping,検証済み,型に依らない前提、値の写し方と結果の一致、型を調べる場合の反例を対応づける。,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,実装時の教材照合
+FPL-Formalism:学習成果:Non-core:6,workshop-same-choice-after-mapping,検証済み,手本の選択を任意の値へ写して結論を導き、型を調べられるRustの例が前提を破ることを確かめる。,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,実装時の教材照合

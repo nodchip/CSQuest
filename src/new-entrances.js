@@ -1,3 +1,4 @@
+import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
@@ -5414,6 +5415,16 @@ export const newEntrances={
    {...scenario("AかつBの証拠からBかつAを示します。どう作りますか？",workshopProofsAndSizedRowsTrials.proof.choices,[workshopProofsAndSizedRowsTrials.proof.answer],"二つの証拠を取り出して、順を変えます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-proof"},
    {...scenario("受け取った数と同じ長さの列を作ります。2と3で結果の型はどう違いますか？",workshopProofsAndSizedRowsTrials.lengths.choices,[workshopProofsAndSizedRowsTrials.lengths.answer],"結果の型に、受け取った数が使われます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-lengths"},
    {...scenario("長さが後から分かる箱を運ぶには、何を一緒に入れますか？",workshopProofsAndSizedRowsTrials.packageRows.choices,[workshopProofsAndSizedRowsTrials.packageRows.answer],"数と、その数に合う列を見ます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-packageRows"},
+  ]},
+ 'workshop-same-choice-after-mapping':{region:'workshop',title:"品の姿が変わっても、同じ側を選ぶか確かめる",goal:"選ぶ前と後で品を変換し、道具の型から何を説明できるか考えよう。",person:'lira',
+  endingAlt:"職人が二つの石を選び、同じ石を別の色へ写して選んだ結果を比べる。",
+  intro:"二つの品を受け取って一つを返す道具があります。品の姿を変えて試すと、選ぶ側が変わる道具もあります。いつなら型から、どちらを返すかを説明できるでしょうか。",
+  lesson:"パラメトリシティは、ある型について具体的な特徴を使えない関数が、型を変えても一様に働くという考え方です。値を写す前と後の結果が一致することを使い、手本で分かった選択を別の値に移せます。型を調べる操作が使える言語では前提を確かめます。",
+  scenarios:[
+   {...scenario("型から処理の結果を考えるため、どんな前提を使いますか？",workshopSameChoiceAfterMappingTrials.assumptions.choices,[workshopSameChoiceAfterMappingTrials.assumptions.answer],"型固有の情報、外の状態、返す値について決めます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-assumptions"},
+   {...scenario("値を先に変換する場合と、選んだ後に変換する場合で、結果はどうなりますか？",workshopSameChoiceAfterMappingTrials.mappings.choices,[workshopSameChoiceAfterMappingTrials.mappings.answer],"二つの道具で、どちらを選ぶかを別々に追います。"),operationTrial:"fpl-workshop-same-choice-after-mapping-mappings"},
+   {...scenario("手本で左を選ぶと分かりました。対応する任意の二つの値では何が言えますか？",workshopSameChoiceAfterMappingTrials.theorem.choices,[workshopSameChoiceAfterMappingTrials.theorem.answer],"手本の左・右を、その組の左・右へ写します。"),operationTrial:"fpl-workshop-same-choice-after-mapping-theorem"},
+   {...scenario("Rustのように型のサイズを調べられる場合、何を確認しますか？",workshopSameChoiceAfterMappingTrials.limits.choices,[workshopSameChoiceAfterMappingTrials.limits.answer],"型引数の形と、関数内で実際に使える情報を分けます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

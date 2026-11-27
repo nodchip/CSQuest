@@ -36,9 +36,10 @@ const groups=[
  {id:'machine-code',title:'道具を機械の命令に訳す',quests:['workshop-two-machine-codes','workshop-agreed-call-slots','workshop-less-machine-work','workshop-reviewed-suggestions']},
  {id:'advanced-constructs',title:"道具を組み立てる表現を選ぶ",quests:['workshop-three-rule-actions','workshop-restarted-routes','workshop-two-character-tools','workshop-modelled-machines','workshop-writing-as-pattern-or-rule','workshop-checked-stock-rules','workshop-task-languages','workshop-parallel-workrooms']},
  {id:'language-choices',title:"仕事に合う言語の仕組みを比べる",quests:['workshop-changing-language-needs','workshop-consistent-defaults','workshop-defined-rounds','workshop-expression-rules','workshop-delayed-decisions','workshop-modular-workbenches','workshop-system-library-links']},
- {id:'formal-rules',title:"道具の意味を規則からたどる",quests:['workshop-rules-and-storage','workshop-four-views-of-rules','workshop-preserved-receipts','workshop-possible-path-conditions','workshop-functions-with-free-names','workshop-induction-through-trees','workshop-types-along-a-step','workshop-proofs-and-sized-rows']},
+ {id:'formal-rules',title:"道具の意味を規則からたどる",quests:['workshop-rules-and-storage','workshop-four-views-of-rules','workshop-preserved-receipts','workshop-possible-path-conditions','workshop-functions-with-free-names','workshop-induction-through-trees','workshop-types-along-a-step','workshop-proofs-and-sized-rows','workshop-same-choice-after-mapping']},
 ];
 const prerequisites={
+ 'workshop-same-choice-after-mapping':["workshop-proofs-and-sized-rows"],
  'workshop-proofs-and-sized-rows':["workshop-types-along-a-step"],
  'workshop-types-along-a-step':["workshop-induction-through-trees"],
  'workshop-induction-through-trees':["workshop-functions-with-free-names"],
