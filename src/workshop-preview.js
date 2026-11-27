@@ -52,6 +52,7 @@ import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
+import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5109,6 +5110,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-labeled-lamps-access':{button:'workshop-labeled-lamps-trial',label:'宣言型から呼べる操作を調べる',success:'宣言型から使えるメンバーと、実行時の道具を区別できました。',run:workshopLabeledLampsTrials.access.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-labeled-lamps-calls':{button:'workshop-labeled-lamps-trial',label:'実行時に選ぶ処理と静的に選ぶ処理を比べる',success:'Display と Stamp で、処理を選ぶ条件が違うことを確かめました。',run:workshopLabeledLampsTrials.calls.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'インスタンスと型のフィールドを確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-shared-promises-abstract':{button:'workshop-shared-promises-trial',label:'抽象基底クラスの必須操作を確かめる',success:'必須の操作がそろったクラスを選べました。',run:workshopSharedPromisesTrials.abstract.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-promises-mixin':{button:'workshop-shared-promises-trial',label:'ミックスインで共通の操作を加える',success:'灯りの共通の約束を保ちながら、必要な道具だけに鈴を加えられました。',run:workshopSharedPromisesTrials.mixin.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-promises-trait':{button:'workshop-shared-promises-trial',label:'必須のメソッドと既定のメソッドを見分ける',success:'未実装で失敗する場合と既定の処理を使える場合を確かめました。',run:workshopSharedPromisesTrials.trait.run,draw:drawNoticeLogicTable},

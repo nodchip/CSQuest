@@ -1223,3 +1223,4 @@ FPL-OOP:topic:cs-core:2.b,workshop-inherited-tools,docs/workshop-inherited-tools
 FPL-OOP:topic:cs-core:4,workshop-inherited-tools,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,docs/workshop-inherited-tools-audit.md
 FPL-OOP:outcome:cs-core:3,workshop-inherited-tools,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,docs/workshop-inherited-tools-audit.md
 FPL-OOP:topic:cs-core:7.c,workshop-shared-promises,docs/workshop-shared-promises-audit.md,tests/workshop-shared-promises.test.js,docs/workshop-shared-promises-audit.md
+FPL-OOP:topic:cs-core:8,workshop-labeled-lamps,docs/workshop-labeled-lamps-audit.md,tests/workshop-labeled-lamps.test.js,docs/workshop-labeled-lamps-audit.md

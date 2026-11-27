@@ -1797,3 +1797,4 @@ FPL-OOP:トピック:CS Core:2b,workshop-inherited-tools,検証済み,要件に�
 FPL-OOP:トピック:CS Core:4,workshop-inherited-tools,検証済み,親を一つまたは複数持つ子の定義と、メソッドの探索・上書き・協調呼出しを試す。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:3,workshop-inherited-tools,検証済み,三つの継承関係を選び、共通の点検と両親の処理が期待どおりに呼ばれることを検査する。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
 FPL-OOP:トピック:CS Core:7c,workshop-shared-promises,検証済み,必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。,docs/workshop-shared-promises-audit.md,tests/workshop-shared-promises.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:8,workshop-labeled-lamps,検証済み,メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。,docs/workshop-labeled-lamps-audit.md,tests/workshop-labeled-lamps.test.js,実装時の教材照合

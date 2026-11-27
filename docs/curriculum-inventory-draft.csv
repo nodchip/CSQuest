@@ -1346,7 +1346,7 @@ FPL-OOP:トピック:CS Core:6,FPL,FPL-OOP,トピック,CS Core,6,例外処理,�
 FPL-OOP:トピック:CS Core:7a,FPL,FPL-OOP,トピック,CS Core,7a,非公開・情報隠蔽・可視性,検証済み,JavaScript の非公開フィールドを使う設計を選び、在庫を公開した場合の書き換えと比較する。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,16,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:7b,FPL,FPL-OOP,トピック,CS Core,7b,操作の署名だけを公開するインターフェース,ゲーム内の代替評価を検証済み,利用者に操作名、引数、結果を示し、内部の記録方法を隠す。型付き言語での宣言・適合性検査は未評価。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,17,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:7c,FPL,FPL-OOP,トピック,CS Core,7c,抽象基底クラス、トレイト、ミックスイン,検証済み,必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。,coverage-fpl-oop.md,18,原典照合結果は監査記録参照
-FPL-OOP:トピック:CS Core:8,FPL,FPL-OOP,トピック,CS Core,8,動的・静的な性質,部分,581で宣言型と実際の種類、582でクラスと個体の変数を比較。一般の性質は未評価。,coverage-fpl-oop.md,19,原典照合結果は監査記録参照
+FPL-OOP:トピック:CS Core:8,FPL,FPL-OOP,トピック,CS Core,8,動的・静的な性質,検証済み,メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。,coverage-fpl-oop.md,19,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:9,FPL,FPL-OOP,トピック,CS Core,9,合成と継承,部分,580で４組合せ、交換、追加の費用を比較。高階関数による合成や一般の設計は未評価。,coverage-fpl-oop.md,20,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10a,FPL,FPL-OOP,トピック,CS Core,10a,サブタイプ多相と暗黙のアップキャスト,検証済み,MoonLampを基底型Lampの変数に暗黙に入れて呼び、派生の実装と逆向きの代入の診断を照合。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,21,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10b,FPL,FPL-OOP,トピック,CS Core,10b,振る舞いによる置換,検証済み,受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,22,原典照合結果は監査記録参照

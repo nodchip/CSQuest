@@ -16,7 +16,7 @@
 | 7a | CS Core | 非公開・情報隠蔽・可視性 | 検証済み | JavaScript の非公開フィールドを使う設計を選び、在庫を公開した場合の書き換えと比較する。[検証記録](workshop-two-dispensers-audit.md) |
 | 7b | CS Core | 操作の署名だけを公開するインターフェース | ゲーム内の代替評価を検証済み | 利用者に操作名、引数、結果を示し、内部の記録方法を隠す。型付き言語での宣言・適合性検査は未評価。[検証記録](workshop-two-dispensers-audit.md) |
 | 7c | CS Core | 抽象基底クラス、トレイト、ミックスイン | 検証済み | 必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。 |
-| 8 | CS Core | 動的・静的な性質 | 部分 | 581で宣言型と実際の種類、582でクラスと個体の変数を比較。一般の性質は未評価。 |
+| 8 | CS Core | 動的・静的な性質 | 検証済み | メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。 |
 | 9 | CS Core | 合成と継承 | 部分 | 580で４組合せ、交換、追加の費用を比較。高階関数による合成や一般の設計は未評価。 |
 | 10a | CS Core | サブタイプ多相と暗黙のアップキャスト | 検証済み | MoonLampを基底型Lampの変数に暗黙に入れて呼び、派生の実装と逆向きの代入の診断を照合。 [検証記録](workshop-oop-mapping-audit.md) |
 | 10b | CS Core | 振る舞いによる置換 | 検証済み | 受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。 [検証記録](workshop-oop-mapping-audit.md) |
@@ -57,3 +57,5 @@
 依頼 `workshop-inherited-tools` の操作、検証、評価の範囲は[祭りの道具に点検の決まりを受け継がせる](workshop-inherited-tools-audit.md)を参照。
 
 依頼 `workshop-shared-promises` の操作、検証、評価の範囲は[点灯の約束と付け足せる鈴を選ぶ](workshop-shared-promises-audit.md)を参照。
+
+依頼 `workshop-labeled-lamps` の操作、検証、評価の範囲は[灯りに貼った札と実際の道具を見分ける](workshop-labeled-lamps-audit.md)を参照。

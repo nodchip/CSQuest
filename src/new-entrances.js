@@ -52,6 +52,7 @@ import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
+import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4586,6 +4587,15 @@ export const newEntrances={
    {...scenario('小型の Lamp にだけ鈴を付けたいです。Python のミックスイン Chime をどう使いますか？',workshopSharedPromisesTrials.mixin.choices,[workshopSharedPromisesTrials.mixin.answer],'点灯の約束を変えずに鈴の操作を追加します。'),operationTrial:'fpl-workshop-shared-promises-mixin'},
    {...scenario('Rust の Light トレイトには処理のない light と、light を呼ぶ既定の status があります。それぞれの型で何を書きますか？',workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
    {...scenario('Rust で Lamp は Light と Record を実装し、両方が status を持ちます。二つを使い分けるにはどう呼びますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
+  ]},
+ 'workshop-labeled-lamps':{region:'workshop',title:'灯りに貼った札と実際の道具を見分ける',goal:'呼べる操作、実際に動く操作、値を持つ場所を確かめよう。',person:'lira',
+  endingAlt:'旅人が手にした灯りを一段明るくし、リラが隣の灯りと工房共通の計器を見比べる。',
+  intro:'二つの灯りを、どちらも Tool と書いた札で扱います。札から呼べる操作と、内側の Lamp が実際に動かす操作を確かめてください。灯りごとの明るさと、工房で共通に数える道具の数も見比べましょう。',
+  lesson:'C# では式のコンパイル時の型に基づいて使えるメンバーを調べます。仮想メソッドの上書きは実行時の型から選びます。同じ名前を隠すメソッドの場合は、式の型によって使う定義が変わります。インスタンスフィールドは道具ごと、静的フィールドは型で共有します。',
+  scenarios:[
+   {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'変数を宣言した型と、実際に作った型を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
+   {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'仮想メソッドの上書きと同じ名前を隠すメソッドを比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
+   {...scenario('最初の灯りは2、二番目は4です。最初だけ明るさを一つ上げ、型が持つ道具数も読みます。どの値になりますか？',workshopLabeledLampsTrials.storage.choices,[workshopLabeledLampsTrials.storage.answer],'作った台数と、明るさを置く場所は別です。'),operationTrial:'fpl-workshop-labeled-lamps-storage'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
