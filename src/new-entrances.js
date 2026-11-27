@@ -1,3 +1,4 @@
+import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
@@ -2021,6 +2022,20 @@ export const newEntrances={
    {...scenario('光を０以上１未満は00、１以上２未満は01、２以上３未満は10、３以上４未満は11に分けます。４以上は11を返しますが範囲外の印を付けます。0.2、0.8、4.2を測ると？',samplingTrials.quantization.choices,[samplingTrials.quantization.answer],'0.2と0.8は同じ区間です。4.2では最大の印を返し、範囲外だったことも残します。'),operationTrial:'git-sample-quantization'},
    {...scenario('書庫では、連続的な信号として残した古い映像と、すでに整数へ丸めて残した記録の両方を複製します。複製する段階でどんな違いがありますか？',samplingTrials.copies.choices,[samplingTrials.copies.answer],'測った値を表す番号は、誤りなくコピーすれば同じになります。連続信号を写すときは誤差が加わることがあります。'),operationTrial:'git-sample-copies'},
    {...scenario('書庫のデジタル記録を、今ある値のまま残します。容量の小さな控えでは値が丸められ、一部が読めない控えもあります。どの記録を、どの方法で保ちますか？',samplingTrials.archive.choices,[samplingTrials.archive.answer],'すでに記録された値を変えずに複製します。一部が欠けたら、読み取れる別の控えで確かめます。'),operationTrial:'git-sample-archive'},
+  ]},
+ 'garden-color-perception':{region:'garden',title:'光とインクで花の色を作る',goal:'光とインク、色の表し方、明暗の収め方を比べる',person:'nagi',
+  endingAlt:'ナギたちが三色の灯で花を映し、四つのインクで刷った葉の見本を確かめる',
+  intro:'庭の花を、光る窓と紙の行き先札の両方で見せたいな。足す光と使うインクを比べよう。暗い小道と明るい花壇を一緒に写す方法も試してみたいんだ。',
+  lesson:'目は三種類の錐体の反応の組合せで色を区別します。RGB は光を足す方式、CMYK は紙が返す光をインクで変える方式です。HSV で色を調整するときは V と輝度を区別します。明暗の幅が広い場面を示すときは、表示できる範囲へ光の強さを調整します。',
+  scenarios:[
+   {...scenario('展示では、光を受け取る側の仕組みを説明します。目の錐体にはＬ・Ｍ・Ｓの三種類があります。どんな光の受け取り方をしますか？',colorPerceptionTrials.cone.choices,[colorPerceptionTrials.cone.answer],'三種類は、とらえやすい波長が違います。感じる波長の範囲には重なりがあります。'),operationTrial:'git-color-cone'},
+   {...scenario('二つの光の組を作りました。灯ＡとＢを重ねる場合と灯ＣとＤを重ねる場合は、使う灯が異なります。模型で測ったＬ・Ｍ・Ｓの反応はどちらも11・11・８です。見え方をどう考えますか？',colorPerceptionTrials.match.choices,[colorPerceptionTrials.match.answer],'光が違っても、模型の三つの反応がすべて同じなら色を区別できません。'),operationTrial:'git-color-match'},
+   {...scenario('光る窓に、赤・緑・青を別々に光らせる小窓があります。花の印を黄に見せるには、どんな光を重ねますか？',colorPerceptionTrials.additive.choices,[colorPerceptionTrials.additive.answer],'赤と緑の光を重ね、青を加えません。'),operationTrial:'git-color-additive'},
+   {...scenario('紙の札は白い光を受けます。シアンのインクは赤、マゼンタは緑、黄は青を吸収する模型です。緑を残すには？',colorPerceptionTrials.subtractive.choices,[colorPerceptionTrials.subtractive.answer],'赤と青を吸収する二つのインクを使います。返ってきた緑の光が目に届きます。'),operationTrial:'git-color-subtractive'},
+   {...scenario('札には黒い小さな文字もあります。三色の印刷では黒が濁ったり、版の位置がずれたりします。CMYK ではどうしますか？',colorPerceptionTrials.black.choices,[colorPerceptionTrials.black.answer],'黒いインクを使うと、三つの版を重ねて黒を作る必要がありません。'),operationTrial:'git-color-black'},
+   {...scenario('赤の印の色相 H と最大の成分 V を保ち、赤から灰色に少し近づけます。HSV のどの値を変えますか？',colorPerceptionTrials.hsv.choices,[colorPerceptionTrials.hsv.answer],'彩度 S を小さくすると、元の色相を保ちながら、色の成分同士が近づきます。'),operationTrial:'git-color-hsv'},
+   {...scenario('赤は RGB が255・０・０、青は０・０・255です。どちらも HSV の V は１です。同じ窓で表示したときの相対輝度はどうなりますか？',colorPerceptionTrials.luminance.choices,[colorPerceptionTrials.luminance.answer],'光の明るさへの各成分の寄与は異なります。V は最大の RGB 成分から決まります。'),operationTrial:'git-color-luminance'},
+   {...scenario('小道と花壇を一枚で見せます。元の光の強さには0.05から16まで幅があり、窓で表示できるのは０から１です。明るい側で花びらが同じ白になるのを防ぎつつ、全体を展示するには？',colorPerceptionTrials.tones.choices,[colorPerceptionTrials.tones.answer],'上限でまとめて切ると、元の明るさが違う花びらも同じ白になります。明るい側をなだらかに圧縮します。'),operationTrial:'git-color-tones'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

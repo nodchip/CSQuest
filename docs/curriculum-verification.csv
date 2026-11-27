@@ -473,3 +473,7 @@ GIT-Fundamentals:outcome:cs-core:8,garden-sampling-studio,docs/garden-sampling-s
 GIT-Fundamentals:outcome:cs-core:10,garden-sampling-studio,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,docs/garden-sampling-studio-audit.md
 GIT-Rendering:topic:ka-core:4.a,garden-sampling-studio,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,docs/garden-sampling-studio-audit.md
 GIT-Rendering:topic:ka-core:4.g,garden-sampling-studio,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,docs/garden-sampling-studio-audit.md
+GIT-Fundamentals:topic:cs-core:3.a,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
+GIT-Fundamentals:topic:cs-core:3.e,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
+GIT-Fundamentals:topic:cs-core:6,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md
+GIT-Fundamentals:outcome:cs-core:6,garden-color-perception,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,docs/garden-color-perception-audit.md

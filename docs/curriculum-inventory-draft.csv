@@ -1619,11 +1619,11 @@ GIT-Fundamentals:トピック:CS Core:2d-i,GIT,GIT-Fundamentals,トピック,CS 
 GIT-Fundamentals:トピック:CS Core:2d-ii,GIT,GIT-Fundamentals,トピック,CS Core,2d-ii,縦横比,検証済み,4:3の絵を16:9の枠に合わせ、余白、中心での切取り、形の変化を比較する。,coverage-git-fundamentals.md,18,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2d-iii,GIT,GIT-Fundamentals,トピック,CS Core,2d-iii,フレームレート,検証済み,２・４ fps のコマ列を４時点で比べる。映像のコマ数と窓の更新頻度を区別する。,coverage-git-fundamentals.md,19,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3,GIT,GIT-Fundamentals,トピック,CS Core,3,人間の視覚系,部分,色・投影・時間・知覚とアクセシビリティの固定例は子項目を参照。視覚系全般は未評価。,coverage-git-fundamentals.md,20,原典照合結果は監査記録参照・親子重複候補
-GIT-Fundamentals:トピック:CS Core:3a,GIT,GIT-Fundamentals,トピック,CS Core,3a,三刺激と色の受容,部分,515で理想的な RGB の組合せ。実際の視細胞・知覚は未評価。,coverage-git-fundamentals.md,21,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:3a,GIT,GIT-Fundamentals,トピック,CS Core,3a,三刺激と色の受容,検証済み,三種類の反応範囲の重なりと、別の光でも三つの反応が一致する条件等色の模型を確認する。,coverage-git-fundamentals.md,21,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3b,GIT,GIT-Fundamentals,トピック,CS Core,3b,眼の投影,部分,64で平行・透視投影を比較。眼の構造や生理は未評価。,coverage-git-fundamentals.md,22,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3c,GIT,GIT-Fundamentals,トピック,CS Core,3c,時間方向の視覚・動きぼけ,部分,735で時間標本の平均による動きぼけ、892で架空のちらつき観察、947でフレーム表示を比較。視覚の持続の生理や実際の知覚は未評価。,coverage-git-fundamentals.md,23,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3d,GIT,GIT-Fundamentals,トピック,CS Core,3d,コントラスト・視覚効果・ディザ・エイリアシング,部分,83で画素標本と境界、891で架空の背景と信号の検出、954で４点の規則的ディザを操作。実際の知覚・マッハバンド・一般のディザは未評価。,coverage-git-fundamentals.md,24,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:3e,GIT,GIT-Fundamentals,トピック,CS Core,3e,非線形応答・ダイナミックレンジ・トーンマッピング,部分,952で５つの明るさの上限切捨てと非線形圧縮、露光を比較。実画像、視覚の非線形応答や実画面は未評価。,coverage-git-fundamentals.md,25,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:3e,GIT,GIT-Fundamentals,トピック,CS Core,3e,非線形応答・ダイナミックレンジ・トーンマッピング,検証済み,320倍の明暗を表示に収める際の飽和と圧縮を比較し、目の暗順応、表示の調整、sRGBの符号化を区別する。,coverage-git-fundamentals.md,25,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3f,GIT,GIT-Fundamentals,トピック,CS Core,3f,両眼視・立体視,部分,216で左右の投影位置と距離・視差を比較。実際の両眼視、画像の融合と個人差は未評価。,coverage-git-fundamentals.md,26,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3g,GIT,GIT-Fundamentals,トピック,CS Core,3g,色覚・点滅・片眼視などへのアクセシビリティ,部分,22で色以外の情報を選択。点滅や片眼視、実利用者による評価は未対応。,coverage-git-fundamentals.md,27,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:4,GIT,GIT-Fundamentals,トピック,CS Core,4,標準画像形式,部分,ラスタとベクタの固定例は子項目を参照。実形式の一般的な比較は未評価。,coverage-git-fundamentals.md,28,原典照合結果は監査記録参照・親子重複候補
@@ -1635,7 +1635,7 @@ GIT-Fundamentals:トピック:CS Core:5,GIT,GIT-Fundamentals,トピック,CS Cor
 GIT-Fundamentals:トピック:CS Core:5a,GIT,GIT-Fundamentals,トピック,CS Core,5a,ラスタ化,検証済み,辺に対して画素の中心を調べ、三頂点から色を付ける画素を選ぶ。,coverage-git-fundamentals.md,34,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:5b,GIT,GIT-Fundamentals,トピック,CS Core,5b,解像度,検証済み,形に対して５ × ５と10 × 10に標本を取り、粗い画像を拡大する場合と区別する。,coverage-git-fundamentals.md,35,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:5c,GIT,GIT-Fundamentals,トピック,CS Core,5c,標本化・量子化,検証済み,明暗を３種類の速さで測り、値を４段階へ量子化して上限を超える場合も確認する。,coverage-git-fundamentals.md,36,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:6,GIT,GIT-Fundamentals,トピック,CS Core,6,加法・減法・HSV 色モデル,部分,515で二値 RGB と理想的 CMY、726で HSV の色相・彩度・明度を比較。黒インクと実際の色知覚は未評価。,coverage-git-fundamentals.md,37,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:6,GIT,GIT-Fundamentals,トピック,CS Core,6,加法・減法・HSV 色モデル,検証済み,RGB の光、CMYK の印刷、HSV の変更を操作し、彩度と V、相対輝度の違いを比べる。,coverage-git-fundamentals.md,37,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:7,GIT,GIT-Fundamentals,トピック,CS Core,7,画像の保存と再計算のトレードオフ,検証済み,容量が少ない場合と表示時間が短い場合で、用意したコマを読む方式と絵の材料から描く方式を選ぶ。,coverage-git-fundamentals.md,38,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:8,GIT,GIT-Fundamentals,トピック,CS Core,8,座標系・絶対位置と相対位置,部分,26・64で座標と投影の固定例。一般の座標系の構築は未評価。,coverage-git-fundamentals.md,39,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Core,9,静止画列としてのアニメーション,検証済み,月の位置が異なる４枚を順に見せ、正順・逆順・同じコマの動きの違いを確かめる。,coverage-git-fundamentals.md,40,原典照合結果は監査記録参照
@@ -1646,7 +1646,7 @@ GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Cor
 GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。640 × 480画素と８ビットの RGB ３成分から１枚の容量を選ぶ。自由な計算は評価外。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:4,GIT,GIT-Fundamentals,学習成果,CS Core,4,知覚の限界とデジタル表現の選択を図で示す,部分,83で境界標本を比較。人間の知覚限界の図示・一般化は未評価。,coverage-git-fundamentals.md,51,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:5,GIT,GIT-Fundamentals,学習成果,CS Core,5,JPG・PNG・MP3・MP4・GIF の用途を説明,ゲーム内の代替評価を検証済み,代替評価。写真、半透明、短い動く印、歌、音声付き映像に合う形式を選ぶ。製品の全互換性や自由な説明は評価外。,coverage-git-fundamentals.md,52,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:6,GIT,GIT-Fundamentals,学習成果,CS Core,6,色モデルと表示装置での利用を説明,部分,515で RGB と CMY、953で LCD の３色の小窓を操作。実機と一般的な説明は未評価。,coverage-git-fundamentals.md,53,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:6,GIT,GIT-Fundamentals,学習成果,CS Core,6,色モデルと表示装置での利用を説明,ゲーム内の代替評価を検証済み,代替評価。表示装置の RGB とインクを区別し、彩度と輝度を比べて目的に合う操作を選ぶ。自由な説明と実機の測定は評価外。,coverage-git-fundamentals.md,53,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:7,GIT,GIT-Fundamentals,学習成果,CS Core,7,解像度・秒数・フレームレートから動画の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。４秒・24 fps の96枚を画素数と成分数に掛け、無圧縮の容量を選ぶ。圧縮と音声は評価外。,coverage-git-fundamentals.md,54,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:8,GIT,GIT-Fundamentals,学習成果,CS Core,8,デジタル動画とアナログ動画を比較,ゲーム内の代替評価を検証済み,代替評価。連続信号の複製、デジタルでの正確な複製、再符号化、欠損を比べる。実機と自由な比較は評価外。,coverage-git-fundamentals.md,55,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:9,GIT,GIT-Fundamentals,学習成果,CS Core,9,静止画列から連続的な動きを生む過程を説明,ゲーム内の代替評価を検証済み,代替評価。月の４枚を表示順に対応させ、時刻とコマ番号を確認する。自由な説明と知覚の測定は評価外。,coverage-git-fundamentals.md,56,原典照合結果は監査記録参照

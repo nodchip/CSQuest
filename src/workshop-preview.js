@@ -1,3 +1,4 @@
+import {colorPerceptionTrials} from './garden-color-perception.js';
 import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
@@ -4979,6 +4980,14 @@ const operationTrials={
  'git-sample-quantization':{button:'garden-sampling-studio-trial',label:'光の値を印にする',success:'分けた区間と範囲外の印を確かめられました',run:samplingTrials.quantization.run},
  'git-sample-copies':{button:'garden-sampling-studio-trial',label:'二つの映像を複製する',success:'最初の記録と複製で変わる値を区別できました',run:samplingTrials.copies.run},
  'git-sample-archive':{button:'garden-sampling-studio-trial',label:'丸めと読めない部分を確認する',success:'元の記録を保つ写し方を選べました',run:samplingTrials.archive.run},
+ 'git-color-cone':{button:'garden-color-perception-trial',label:'二つの灯への反応を比べる',success:'三種類の錐体の反応を確かめられました',run:colorPerceptionTrials.cone.run},
+ 'git-color-match':{button:'garden-color-perception-trial',label:'二つの光の組を比べる',success:'違う光から同じ色に見える場合を確かめました',run:colorPerceptionTrials.match.run},
+ 'git-color-additive':{button:'garden-color-perception-trial',label:'小窓の光を重ねる',success:'光を重ねて黄の印を作れました',run:colorPerceptionTrials.additive.run,draw:drawOutputSwatch},
+ 'git-color-subtractive':{button:'garden-color-perception-trial',label:'インクを重ねて返る光を調べる',success:'白い光から緑が返る組合せを選べました',run:colorPerceptionTrials.subtractive.run,draw:drawOutputSwatch},
+ 'git-color-black':{button:'garden-color-perception-trial',label:'黒インクの役割を確かめる',success:'CMYK の黒インクの役割を確かめられました',run:colorPerceptionTrials.black.run},
+ 'git-color-hsv':{button:'garden-color-perception-trial',label:'色相や彩度を動かす',success:'色相と V を保って彩度を下げられました',run:colorPerceptionTrials.hsv.run,draw:drawOutputSwatch},
+ 'git-color-luminance':{button:'garden-color-perception-trial',label:'赤と青の相対輝度を比べる',success:'V と相対輝度の違いを確かめられました',run:colorPerceptionTrials.luminance.run,draw:drawOutputSwatch},
+ 'git-color-tones':{button:'garden-color-perception-trial',label:'暗い側から明るい側まで窓に映す',success:'表示範囲の中に明るさの違いを残せました',run:colorPerceptionTrials.tones.run,draw:drawOutputSwatch},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

@@ -1057,3 +1057,7 @@ GIT-Fundamentals:学習成果:CS Core:8,garden-sampling-studio,検証済み,代�
 GIT-Fundamentals:学習成果:CS Core:10,garden-sampling-studio,検証済み,代替評価。毎秒４回で二つの異なる波形が同じ記録になる例を操作し、より細かい時刻で測り直す。自由な説明は評価外。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
 GIT-Rendering:トピック:KA Core:4a,garden-sampling-studio,検証済み,辺の向きと中心の位置で判定する。共有辺が二重に塗られる場合と、上側・左側の規則で１回ずつ塗る場合を試す。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
 GIT-Rendering:トピック:KA Core:4g,garden-sampling-studio,検証済み,中心だけで塗る場合と４点で被覆率を出す場合を比較する。時刻の標本で異なる波形が同じ記録となる例も扱う。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3a,garden-color-perception,検証済み,三種類の反応範囲の重なりと、別の光でも三つの反応が一致する条件等色の模型を確認する。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:3e,garden-color-perception,検証済み,320倍の明暗を表示に収める際の飽和と圧縮を比較し、目の暗順応、表示の調整、sRGBの符号化を区別する。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:6,garden-color-perception,検証済み,RGB の光、CMYK の印刷、HSV の変更を操作し、彩度と V、相対輝度の違いを比べる。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:6,garden-color-perception,検証済み,代替評価。表示装置の RGB とインクを区別し、彩度と輝度を比べて目的に合う操作を選ぶ。自由な説明と実機の測定は評価外。,docs/garden-color-perception-audit.md,tests/garden-color-perception.test.js,実装時の教材照合
