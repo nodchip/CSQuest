@@ -1789,3 +1789,5 @@ FPL-OOP:トピック:KA Core:11,workshop-gathered-lanterns,検証済み,集合�
 FPL-OOP:学習成果:CS Core:10,workshop-gathered-lanterns,検証済み,JavaScriptの配列とfunction*、Pythonのyield・filter・mapとreduceを使う二方式を照合する。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
 FPL-OOP:学習成果:KA Core:11,workshop-gathered-lanterns,検証済み,同じIDの準備済みを一件残し、集合、対応表、反復子を組んで東西の合計を求める。,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,実装時の教材照合
 FPL-Functional:学習成果:Non-core:13,workshop-shared-mailbox,検証済み,同じ容量付きバッファに逐次と並行の送受信を行い、満杯と空の待ち、再開、受信順を選ぶ。,docs/workshop-shared-mailbox-audit.md,tests/workshop-shared-mailbox.test.js,実装時の教材照合
+FPL-Functional:トピック:KA Core:5,workshop-mold-and-mirror,検証済み,Rustでひな型から二つの関数を作り、実物の操作情報を取得して呼ぶ場合の引数を用意する。,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,実装時の教材照合
+FPL-OOP:トピック:KA Core:12,workshop-mold-and-mirror,検証済み,操作情報を実物から取得し、署名の違う相手に合わせて入力の札を生成し直す。,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,実装時の教材照合

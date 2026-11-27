@@ -48,6 +48,7 @@ import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
+import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4541,6 +4542,16 @@ export const newEntrances={
    {...scenario('容量2の箱にA、Bが入っています。Cを書こうとした時、受け手がAを読む前後でCはどうなりますか？',workshopSharedMailboxTrials.wait.choices,[workshopSharedMailboxTrials.wait.answer],'書き込める空きがあるかと、読める札があるかを別に確かめます。'),operationTrial:'fpl-workshop-shared-mailbox-wait'},
    {...scenario('一人で送って読む場合、三件を全部送ってから読む場合、二つの仕事を別に動かす場合に、どれが最後まで進めますか？',workshopSharedMailboxTrials.schedules.choices,[workshopSharedMailboxTrials.schedules.answer],'待たずに次の操作へ進めるかを、一つずつ追ってください。'),operationTrial:'fpl-workshop-shared-mailbox-schedules'},
    {...scenario('送り手と受け手で箱を使います。満杯や空のときに、何度も見に行かずに続けるしくみはどれですか？',workshopSharedMailboxTrials.patterns.choices,[workshopSharedMailboxTrials.patterns.answer],'待っている仕事と、今進める仕事を分けます。'),operationTrial:'fpl-workshop-shared-mailbox-patterns'},
+  ]},
+ 'workshop-mold-and-mirror':{region:'workshop',title:'ひな型から道具を作り、使う札を調べる',goal:'処理を作ることと、出来上がった道具から情報を得ることを分けよう。',person:'lira',
+  endingAlt:'旅人とリラが木のひな型から生まれた二つの部品を見比べ、装置に合う札を揃える。',
+  intro:'工房では、同じ形で掛ける数だけが違う道具を作ります。出来上がった道具を使うには、引数をいくつ渡すかを調べなければいけません。ひな型と、実物に添える札を両方用意してください。',
+  lesson:'メタプログラミングは、プログラムを調べたり、処理を生成したりする仕事に使います。Rustのマクロは、指定した名前と数から関数の形を作れます。リフレクションは、実行中の値や処理の宣言について情報を得るしくみです。相手が変わったら、得た情報に合わせて使う操作も変えられます。',
+  scenarios:[
+   {...scenario('ひな型に double と2、five と5を渡します。この二つはいつ何になり、そのあと3を渡すと何を返しますか？',workshopMoldAndMirrorTrials.generated.choices,[workshopMoldAndMirrorTrials.generated.answer],'関数を作るときの値と、出来上がった関数を使うときの値を分けます。'),operationTrial:'fpl-workshop-mold-and-mirror-generated'},
+   {...scenario('同じ double という名でも、LampとBrightで必要な引数の数が違います。どの情報を、どの実物から調べますか？',workshopMoldAndMirrorTrials.info.choices,[workshopMoldAndMirrorTrials.info.answer],'実物から、処理を実行する前に分かることを探します。'),operationTrial:'fpl-workshop-mold-and-mirror-info'},
+   {...scenario('Lamp用の札を残したままBrightへ交換しました。前の札では数が足りません。何を取り直しますか？',workshopMoldAndMirrorTrials.revising.choices,[workshopMoldAndMirrorTrials.revising.answer],'今の相手が受け取る形を調べ、使える札をそろえます。'),operationTrial:'fpl-workshop-mold-and-mirror-revising'},
+   {...scenario('ひな型から関数を作るしくみと、実物が持つ操作の情報を調べるしくみは、どう使い分けますか？',workshopMoldAndMirrorTrials.phases.choices,[workshopMoldAndMirrorTrials.phases.answer],'作ったり変えたりする対象が何かを確かめます。'),operationTrial:'fpl-workshop-mold-and-mirror-phases'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

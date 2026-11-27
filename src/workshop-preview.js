@@ -48,6 +48,7 @@ import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
+import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5105,6 +5106,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-mold-and-mirror-generated':{button:'workshop-mold-and-mirror-trial',label:'ひな型から二つの関数を作る',success:'同じ形から違う計算を作り、それぞれの結果を確かめました。',run:workshopMoldAndMirrorTrials.generated.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-info':{button:'workshop-mold-and-mirror-trial',label:'使う道具から操作の情報を得る',success:'まだ実行していなくても、引数がいくつ要るか確かめられました。',run:workshopMoldAndMirrorTrials.info.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-revising':{button:'workshop-mold-and-mirror-trial',label:'変わった相手に合わせて札を作る',success:'古い札のまま動かさず、今の引数をそろえて使えました。',run:workshopMoldAndMirrorTrials.revising.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-phases':{button:'workshop-mold-and-mirror-trial',label:'処理の生成と実物の調査を区別する',success:'処理の作成と、種類や引数の調査を区別し、使い分けられました。',run:workshopMoldAndMirrorTrials.phases.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-shared-mailbox-wait':{button:'workshop-shared-mailbox-trial',label:'容量がいっぱいの箱から一件読む',success:'Aが出るまでCを待たせ、空いた場所にCを入れられました。',run:workshopSharedMailboxTrials.wait.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-mailbox-schedules':{button:'workshop-shared-mailbox-trial',label:'一つの順と、二つの仕事の動きを比べる',success:'一人なら順を変え、二つの仕事なら受け手を進めて三件を届けられました。',run:workshopSharedMailboxTrials.schedules.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-mailbox-patterns':{button:'workshop-shared-mailbox-trial',label:'満杯と空を待つ方法を選ぶ',success:'札の順を保ち、受け渡せる仕事だけ先に進められました。',run:workshopSharedMailboxTrials.patterns.run,draw:drawNoticeLogicTable},

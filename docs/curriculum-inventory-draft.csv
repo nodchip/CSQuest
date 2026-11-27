@@ -1279,7 +1279,7 @@ FPL-Functional:トピック:CS Core:3,FPL,FPL-Functional,トピック,CS Core,3,
 FPL-Functional:トピック:CS Core:3a,FPL,FPL-Functional,トピック,CS Core,3a,部分への関数適用から複合データを処理,検証済み,札、空箱、子を持つ箱に分け、子に同じ数え方を適用して親の答えを求める。,coverage-fpl-functional.md,18,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:3b,FPL,FPL-Functional,トピック,CS Core,3b,永続データ構造,検証済み,新しい先頭を加え、途中の更新ではそれ以前の札を作り直して変わらない末尾を共有し、前の版を読む。,coverage-fpl-functional.md,19,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:4,FPL,FPL-Functional,トピック,CS Core,4,関数を受取り・返し・保持する高階関数,検証済み,二つの関数を渡し、返された関数を保管して複数の入力で実行する。,coverage-fpl-functional.md,20,原典照合結果は監査記録参照
-FPL-Functional:トピック:KA Core:5,FPL,FPL-Functional,トピック,KA Core,5,メタプログラミングとリフレクション,部分,779で式の形を調べ別の式を作り、根だけと再帰的な木の変換を比較。実言語のマクロ・束縛や一般的な反射機構は未評価。,coverage-fpl-functional.md,21,原典照合結果は監査記録参照
+FPL-Functional:トピック:KA Core:5,FPL,FPL-Functional,トピック,KA Core,5,メタプログラミングとリフレクション,検証済み,Rustでひな型から二つの関数を作り、実物の操作情報を取得して呼ぶ場合の引数を用意する。,coverage-fpl-functional.md,21,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6,FPL,FPL-Functional,トピック,KA Core,6,クロージャ,部分,52・591・594で束縛とコールバック。一般の実行機構は未評価。,coverage-fpl-functional.md,22,原典照合結果は監査記録参照・親子重複候補
 FPL-Functional:トピック:KA Core:6a,FPL,FPL-Functional,トピック,KA Core,6a,実行時の環境捕捉とクロージャの意味,検証済み,同じ生成処理から異なる倍率を覚える封印を作り、呼び出したときの結果を比較する。,coverage-fpl-functional.md,23,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6b,FPL,FPL-Functional,トピック,KA Core,6b,コールバック・反復子・関数引数の再利用,検証済み,同じ配列処理に別の関数を渡し、ボタンから個別の札を覚えたコールバックを呼び出す。,coverage-fpl-functional.md,24,原典照合結果は監査記録参照
@@ -1352,7 +1352,7 @@ FPL-OOP:トピック:CS Core:10a,FPL,FPL-OOP,トピック,CS Core,10a,サブタ�
 FPL-OOP:トピック:CS Core:10b,FPL,FPL-OOP,トピック,CS Core,10b,振る舞いによる置換,検証済み,受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,22,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10c,FPL,FPL-OOP,トピック,CS Core,10c,サブタイプと継承の関係,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,23,原典照合結果は監査記録参照
 FPL-OOP:トピック:KA Core:11,FPL,FPL-OOP,トピック,KA Core,11,コレクションと反復子,検証済み,集合、キーと値の表、順を保つ配列と反復子を準備・除外・集計に使い分ける。,coverage-fpl-oop.md,24,原典照合結果は監査記録参照
-FPL-OOP:トピック:KA Core:12,FPL,FPL-OOP,トピック,KA Core,12,メタプログラミングとリフレクション,部分,779で実行中の種類の操作情報から札を生成し、対象の交代と古い札を検査。実言語での実装・一般の反射機構は未評価。,coverage-fpl-oop.md,25,原典照合結果は監査記録参照
+FPL-OOP:トピック:KA Core:12,FPL,FPL-OOP,トピック,KA Core,12,メタプログラミングとリフレクション,検証済み,操作情報を実物から取得し、署名の違う相手に合わせて入力の札を生成し直す。,coverage-fpl-oop.md,25,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:1,FPL,FPL-OOP,学習成果,CS Core,1,命令型とオブジェクト指向の違い,ゲーム内の代替評価を検証済み,手続きが受け取る外側の帳面と、受け手自身の状態を変えるメソッドを区別する。,coverage-fpl-oop.md,31,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:2,FPL,FPL-OOP,学習成果,CS Core,2,要件を満たすクラスの設計・実装・試験,ゲーム内の代替評価を検証済み,初期化と操作の規則を組み、独立した在庫、境界値、失敗例を試して修正する。自由なコード記述は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,32,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:3,FPL,FPL-OOP,学習成果,CS Core,3,再利用できるクラス階層を作る,部分,580・778で既定の階層を操作。独自の階層作成とコードの再利用は未評価。,coverage-fpl-oop.md,33,原典照合結果は監査記録参照

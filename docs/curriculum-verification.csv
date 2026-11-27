@@ -1215,3 +1215,5 @@ FPL-OOP:topic:ka-core:11,workshop-gathered-lanterns,docs/workshop-gathered-lante
 FPL-OOP:outcome:cs-core:10,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
 FPL-OOP:outcome:ka-core:11,workshop-gathered-lanterns,docs/workshop-gathered-lanterns-audit.md,tests/workshop-gathered-lanterns.test.js,docs/workshop-gathered-lanterns-audit.md
 FPL-Functional:outcome:non-core:13,workshop-shared-mailbox,docs/workshop-shared-mailbox-audit.md,tests/workshop-shared-mailbox.test.js,docs/workshop-shared-mailbox-audit.md
+FPL-Functional:topic:ka-core:5,workshop-mold-and-mirror,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,docs/workshop-mold-and-mirror-audit.md
+FPL-OOP:topic:ka-core:12,workshop-mold-and-mirror,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,docs/workshop-mold-and-mirror-audit.md
