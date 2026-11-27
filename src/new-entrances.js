@@ -102,6 +102,7 @@ import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
+import {guideCrossBorderSafeguardsTrials} from './guide-cross-border-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3556,6 +3557,17 @@ export const newEntrances={
    {...scenario('まだ分からないことがある中で、住民や他の窓口に何を知らせますか？',guideReleaseSafeguardsTrials.publish.choices,[guideReleaseSafeguardsTrials.publish.answer],'今使える方法、分かった影響、必要なことを区別します。'),operationTrial:'sep-guide-release-safeguards-publish'},
    {...scenario('古い案内の道具を使う仕事が終わります。どんな条件を確かめてから終えますか？',guideReleaseSafeguardsTrials.retire.choices,[guideReleaseSafeguardsTrials.retire.answer],'いつ終わるか、記録を使い続ける必要、前の権限や相談先を見ます。'),operationTrial:'sep-guide-release-safeguards-retire'},
    {...scenario('次の更新を考えるために、前の記録から何を調べ、誰と見直しますか？',guideReleaseSafeguardsTrials.evaluate.choices,[guideReleaseSafeguardsTrials.evaluate.answer],'件数のほかに、困った人が相談し、どれだけで案内を使えたかも考えます。'),operationTrial:'sep-guide-release-safeguards-evaluate'},
+  ]},
+ 'guide-cross-border-safeguards':{region:'guide',title:'離れた地域とも記録を守って対応する',goal:'どこの法がどの処理に関わるか調べ、別の地域と安全に協力する方法を決めよう。',person:'marta',
+  endingAlt:'花の町の橋のたもとで、マルタと二つの地域の係が閉じた帳簿から必要な書類だけを確かめている',
+  intro:'離れた案内所と予約を共有していた町に、記録を確かめてほしいと知らせが来ました。マルタと、情報を扱う組織と人、行い、場所を分けて、使う規則や連絡先を調べましょう。',
+  lesson:'二つの地域の窓口は、どの記録をどこで扱うかを整理し、正規の機関を通して協力する手順を確かめました。旅人には、安心して状況と相談先を確かめられる案内を届けます。',
+  scenarios:[
+   {...scenario('EU の個人データに関する GDPR は、どの組織や活動の処理に適用される可能性がありますか？',guideCrossBorderSafeguardsTrials.territory.choices,[guideCrossBorderSafeguardsTrials.territory.answer],'拠点の活動、案内を提供する相手、行動を見られる人がどこにいるかを分けます。'),operationTrial:'sep-guide-cross-border-safeguards-territory'},
+   {...scenario('EU 外の組織の予約や案内の例で、GDPR 第3条2項の条件をどう調べますか？',guideCrossBorderSafeguardsTrials.examples.choices,[guideCrossBorderSafeguardsTrials.examples.answer],'サイトを開けることと、そこにいる人を対象にすることを分けます。'),operationTrial:'sep-guide-cross-border-safeguards-examples'},
+   {...scenario('EU の拠点の仕事で集めた情報を、別の国の独立した委託先に提供する計画があります。何を別々に調べますか？',guideCrossBorderSafeguardsTrials.transfers.choices,[guideCrossBorderSafeguardsTrials.transfers.answer],'法が処理に適用されることと、記録を誰にどう渡せるかは別に調べます。'),operationTrial:'sep-guide-cross-border-safeguards-transfers'},
+   {...scenario('別の地域の公の係から、記録を保つように要請を受けました。どの法や協力の経路を調べますか？',guideCrossBorderSafeguardsTrials.cooperation.choices,[guideCrossBorderSafeguardsTrials.cooperation.answer],'記録を保つことと、集めて実際に渡すことを区別します。'),operationTrial:'sep-guide-cross-border-safeguards-cooperation'},
+   {...scenario('住民へ知らせを届けながら、別の地域の窓口と対応する計画をどうまとめますか？',guideCrossBorderSafeguardsTrials.action.choices,[guideCrossBorderSafeguardsTrials.action.answer],'連絡する先、守る記録、影響を受けた人、必要な法の確認を分けます。'),operationTrial:'sep-guide-cross-border-safeguards-action'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

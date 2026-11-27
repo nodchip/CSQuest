@@ -960,3 +960,5 @@ SEP-Security:outcome:ka-core:7,guide-workplace-safeguards,docs/guide-workplace-s
 SEP-Security:topic:ka-core:9,guide-release-safeguards,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,docs/guide-release-safeguards-audit.md
 SEP-Security:outcome:cs-core:5,guide-release-safeguards,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,docs/guide-release-safeguards-audit.md
 SEP-Security:outcome:ka-core:6,guide-release-safeguards,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,docs/guide-release-safeguards-audit.md
+SEP-Security:topic:ka-core:10,guide-cross-border-safeguards,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,docs/guide-cross-border-safeguards-audit.md
+SEP-Security:outcome:ka-core:8,guide-cross-border-safeguards,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,docs/guide-cross-border-safeguards-audit.md

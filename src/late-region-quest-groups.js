@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-cross-border-safeguards':['guide-release-safeguards'],
  'guide-workplace-safeguards':['guide-access-law'],
  'guide-incident-evidence':['guide-service-continuity'],
  'guide-trusted-reports':['guide-festival-cultures'],

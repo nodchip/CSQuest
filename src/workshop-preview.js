@@ -102,6 +102,7 @@ import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
 import {guideAccessLawTrials} from './guide-access-law.js';
 import {guideWorkplaceSafeguardsTrials} from './guide-workplace-safeguards.js';
 import {guideReleaseSafeguardsTrials} from './guide-release-safeguards.js';
+import {guideCrossBorderSafeguardsTrials} from './guide-cross-border-safeguards.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5016,6 +5017,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-cross-border-safeguards-territory':{button:'guide-cross-border-safeguards-trial',label:'地域と活動の関係を調べる',success:'拠点の活動に伴う場合と、対象となる人や行動の場所で調べる場合を区別できました。',run:guideCrossBorderSafeguardsTrials.territory.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-safeguards-examples':{button:'guide-cross-border-safeguards-trial',label:'案内を提供・観察する条件を比べる',success:'サービスを届ける場所と、行動を調べる場所を区別できました。',run:guideCrossBorderSafeguardsTrials.examples.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-safeguards-transfers':{button:'guide-cross-border-safeguards-trial',label:'処理と移転の条件を比べる',success:'組織の役割と所在を確かめ、記録の保護を別に調べられました。',run:guideCrossBorderSafeguardsTrials.transfers.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-safeguards-cooperation':{button:'guide-cross-border-safeguards-trial',label:'協力する窓口と権限を調べる',success:'記録の範囲と、正式な協力の経路を見分けられました。',run:guideCrossBorderSafeguardsTrials.cooperation.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-safeguards-action':{button:'guide-cross-border-safeguards-trial',label:'地域をまたぐ対応をまとめる',success:'影響を受けた人への案内と、必要な記録を守って協力する手順が決まりました。',run:guideCrossBorderSafeguardsTrials.action.run,draw:drawNoticeLogicTable},
+
  'sep-guide-release-safeguards-lifecycle':{button:'guide-release-safeguards-trial',label:'道具を守る仕事を順に確かめる',success:'計画の時から使い終わる時まで、守る仕事を考えられました。',run:guideReleaseSafeguardsTrials.lifecycle.run},
  'sep-guide-release-safeguards-tradeoff':{button:'guide-release-safeguards-trial',label:'更新の危険と続ける仕事を比べる',success:'安全と案内を受け取る手段を確かめながら更新する方法が決まりました。',run:guideReleaseSafeguardsTrials.tradeoff.run,draw:drawNoticeLogicTable},
  'sep-guide-release-safeguards-prevention':{button:'guide-release-safeguards-trial',label:'困る前と後の備えを比べる',success:'違う責任を持つ人が、連絡と対策を組み合わせられました。',run:guideReleaseSafeguardsTrials.prevention.run,draw:drawNoticeLogicTable},

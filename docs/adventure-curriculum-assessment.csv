@@ -1533,3 +1533,5 @@ SEP-Security:学習成果:KA Core:7,guide-workplace-safeguards,検証済み,本�
 SEP-Security:トピック:KA Core:9,guide-release-safeguards,検証済み,作る前から運用と廃止まで、安全、検査、部品と変更の記録、報告・回復、利用者への連絡の役割を条件ごとに比べる,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
 SEP-Security:学習成果:CS Core:5,guide-release-safeguards,検証済み,早い修正、変更の確認、サービスの継続、個人情報、支援終了の条件を比較,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
 SEP-Security:学習成果:KA Core:6,guide-release-safeguards,検証済み,個人の確認と報告、組織の安全な設定や更新、行政の連携や支援を比較し、評価の記録を選ぶ,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
+SEP-Security:トピック:KA Core:10,guide-cross-border-safeguards,検証済み,GDPR 第3条と第5章、国外の記録についての国内法とブダペスト条約による協力の役割を区別,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,実装時の教材照合
+SEP-Security:学習成果:KA Core:8,guide-cross-border-safeguards,検証済み,拠点、対象にする活動や人の場所、別の組織への提供、保全、通知、協力する窓口を比べる,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,実装時の教材照合
