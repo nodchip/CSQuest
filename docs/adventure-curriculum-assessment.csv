@@ -60,7 +60,7 @@ GIT-Fundamentals:学習成果:CS Core:10,garden-image-resample,部分対応,小�
 PDC-Coordination:トピック:CS Core:1a,harbor-count,部分対応,二人の操作順で更新が消える場合と残る場合を比べる。一般の依存や保証は未対応。,集いと四地域の後に港から到達。endgame-cooperation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
 PDC-Coordination:トピック:CS Core:2a,harbor-join,部分対応,二つの結果が完成する前の送付を拒み両方を待つ。失敗や一般の終了制御は未対応。,集いと四地域の後に港から到達。endgame-cooperation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
 PDC-Coordination:トピック:CS Core:3b,harbor-lock,部分対応,二人が同じ鍵を読み書き全体で使う固定例。粒度や実装は未対応。,港の基礎２依頼の後。endgame-cooperation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
-PDC-Coordination:学習成果:CS Core:1,harbor-lock,部分対応,固定模型で鍵を使い更新を残す。実プログラムの競合修正は未対応。,港の基礎２依頼の後。endgame-cooperation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
+PDC-Coordination:学習成果:CS Core:1,harbor-lock,検証済み,同じ鍵で読みと書戻しの全体を守り、二人がどちらから始めても更新を失わない順序を選ぶ。実コードの修復は評価外。,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,実装時の教材照合
 PDC-Coordination:学習成果:CS Core:2,harbor-join,検証済み,固定した三つの仕事の完了を個別に確認してから送る条件を選ぶ。どの順でも早すぎる送付を防げることを試す。失敗・取り消しと実コードは評価しない。,結末後の準備済みセーブから港の分類へ。３画面幅で誤答・解放・保存再開・達成を確認。scripts/endgame-cooperation.playwright.js、scripts/endgame-rendezvous.playwright.js,CS2023 印字222–223頁、OpenMP の合流とバリア、tests/endgame-cooperation.test.js、tests/endgame-rendezvous.test.js,docs/endgame-cooperation-audit.md
 SE-Validation:トピック:CS Core:1a,tailor-validation,部分対応,指定された整数の例で仕様と道具の動きを比べる。一般の検証は未対応。,集いと四地域の後に仕立て屋から到達。endgame-validation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-validation.test.js,docs/endgame-validation-audit.md
 SE-Validation:トピック:CS Core:1b,tailor-validation,部分対応,架空の旅人の希望と道具を比べる。実利用者調査や一般の妥当性確認は未対応。,集いと四地域の後に仕立て屋から到達。endgame-validation.playwright.js（対象操作は、集いと４地域の達成状態を用意した検証用記録から確認）,tests/endgame-validation.test.js,docs/endgame-validation-audit.md
@@ -1148,3 +1148,11 @@ HCI-Evaluation:トピック:KA Core:2b,guide-study-plan,検証済み,均等に�
 HCI-Evaluation:トピック:KA Core:3d,guide-study-plan,検証済み,目的、人数と達成基準、両側の検定と５％の基準を開封前に保存し、開封後も確認する。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
 HCI-Evaluation:学習成果:Non-core:7,guide-study-plan,検証済み,一人一案の二群で無作為化検定を選び、両側74／924を５％と比較する。任意の実データからの検定選択は評価外。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
 HCI-Evaluation:学習成果:Non-core:8,guide-study-plan,検証済み,先に両側の統計計画を預け、後から片側で分析した結果は探索として分ける。外部への登録や自由な計画作成は評価外。,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:1a,harbor-dependencies,検証済み,点検後の灯りと荷物の準備を独立に選び、両方を待つ積込みと出航連絡を区別する。,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:1b,harbor-dependencies,検証済み,有向グラフの前提を読み、Kahn 法で可能な順番を選ぶ。循環を足すと当事者と後続の停止を分ける。,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:1c,harbor-dependencies,検証済み,結果を共有しない二作業は順序を入れ替えられ、合流の前提は残る。港の小計も二つの順で試す。,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:3d,harbor-parallel-pipeline,検証済み,変換がそろうまでは集計を開始せず、両方の小計ができてから最終合計を求める。,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,実装時の教材照合
+PDC-Programs:トピック:CS Core:4a,harbor-count,検証済み,二人の読み・加算・書戻しの順を変え、同じ二つの更新の結果が１または２になることを試す。,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,実装時の教材照合
+PDC-Coordination:トピック:CS Core:1a,harbor-lock,検証済み,鍵を手にしてから共有札を読む順を試す。別の課題ではすべての完了がそろってから終了する。,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,実装時の教材照合
+PDC-Algorithms:トピック:CS Core:1a,harbor-parallel-pipeline,検証済み,０や同じ値の別札も別々に変換し、二つの部分和をどちらからでも計算して合流する。実装は評価外。,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,実装時の教材照合
+PDC-Algorithms:学習成果:CS Core:2,valley-parallel-queries,検証済み,頁を重複なく分け、担当ごとの合計と件数から平均を求める作業を組み立てる。自由なコードは評価外。,docs/pdc-parallel-foundations-audit.md,tests/valley-parallel-queries.test.js,実装時の教材照合

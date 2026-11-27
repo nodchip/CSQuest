@@ -564,3 +564,12 @@ HCI-Evaluation:topic:ka-core:2.b,guide-study-plan,docs/guide-study-plan-audit.md
 HCI-Evaluation:topic:ka-core:3.d,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
 HCI-Evaluation:outcome:non-core:7,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
 HCI-Evaluation:outcome:non-core:8,guide-study-plan,docs/guide-study-plan-audit.md,tests/guide-study-plan.test.js,docs/guide-study-plan-audit.md
+PDC-Programs:topic:cs-core:1.a,harbor-dependencies,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Programs:topic:cs-core:1.b,harbor-dependencies,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Programs:topic:cs-core:1.c,harbor-dependencies,docs/pdc-parallel-foundations-audit.md,tests/harbor-dependencies.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Programs:topic:cs-core:3.d,harbor-parallel-pipeline,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Programs:topic:cs-core:4.a,harbor-count,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Coordination:topic:cs-core:1.a,harbor-lock,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Coordination:outcome:cs-core:1,harbor-lock,docs/pdc-parallel-foundations-audit.md,tests/endgame-cooperation.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Algorithms:topic:cs-core:1.a,harbor-parallel-pipeline,docs/pdc-parallel-foundations-audit.md,tests/endgame-parallel-map.test.js,docs/pdc-parallel-foundations-audit.md
+PDC-Algorithms:outcome:cs-core:2,valley-parallel-queries,docs/pdc-parallel-foundations-audit.md,tests/valley-parallel-queries.test.js,docs/pdc-parallel-foundations-audit.md
