@@ -1796,3 +1796,4 @@ FPL-Functional:学習成果:Non-core:12,workshop-waiting-equations,検証済み,
 FPL-OOP:トピック:CS Core:2b,workshop-inherited-tools,検証済み,要件に合わせて根と専用の子を選び、再利用する点検と機能の組合せを階層に置く。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
 FPL-OOP:トピック:CS Core:4,workshop-inherited-tools,検証済み,親を一つまたは複数持つ子の定義と、メソッドの探索・上書き・協調呼出しを試す。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
 FPL-OOP:学習成果:CS Core:3,workshop-inherited-tools,検証済み,三つの継承関係を選び、共通の点検と両親の処理が期待どおりに呼ばれることを検査する。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:7c,workshop-shared-promises,検証済み,必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。,docs/workshop-shared-promises-audit.md,tests/workshop-shared-promises.test.js,実装時の教材照合

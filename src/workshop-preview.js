@@ -51,6 +51,7 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
+import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5108,6 +5109,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-shared-promises-abstract':{button:'workshop-shared-promises-trial',label:'抽象基底クラスの必須操作を確かめる',success:'必須の操作がそろったクラスを選べました。',run:workshopSharedPromisesTrials.abstract.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-promises-mixin':{button:'workshop-shared-promises-trial',label:'ミックスインで共通の操作を加える',success:'灯りの共通の約束を保ちながら、必要な道具だけに鈴を加えられました。',run:workshopSharedPromisesTrials.mixin.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-promises-trait':{button:'workshop-shared-promises-trial',label:'必須のメソッドと既定のメソッドを見分ける',success:'未実装で失敗する場合と既定の処理を使える場合を確かめました。',run:workshopSharedPromisesTrials.trait.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-promises-names':{button:'workshop-shared-promises-trial',label:'トレイトを指定して同名の操作を呼ぶ',success:'同じ名前でも、トレイトを指定して二つの処理を呼べました。',run:workshopSharedPromisesTrials.names.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-inherited-tools-tree':{button:'workshop-inherited-tools-trial',label:'再利用するクラス階層を作る',success:'一つの共通の点検を、三つの種類で再利用できました。',run:workshopInheritedToolsTrials.tree.run,draw:drawNoticeLogicTable},
  'fpl-workshop-inherited-tools-override':{button:'workshop-inherited-tools-trial',label:'上書きしたメソッドを確かめる',success:'最初に見つかる処理と、後から呼ぶ点検を区別できました。',run:workshopInheritedToolsTrials.override.run,draw:drawNoticeLogicTable},
  'fpl-workshop-inherited-tools-order':{button:'workshop-inherited-tools-trial',label:'複数の親のメソッド解決順を追う',success:'二つの親の処理が順に呼ばれ、共通の点検は一度でした。',run:workshopInheritedToolsTrials.order.run,draw:drawNoticeLogicTable},

@@ -25,9 +25,10 @@ const groups=[
  {id:'machine-workshop',title:'巻物を機械の命令に直す',quests:['workshop-machine-runes','workshop-execution-plans','workshop-cross-targets','workshop-runtime-holders','workshop-compiler-checks','workshop-collection-tradeoffs']},
  {id:'runtime-craft',title:'機械の中の記憶を管理する',quests:['workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods','workshop-starting-tools','workshop-recompiling-tools','workshop-exchanged-tiles','workshop-guest-machines']},
  {id:'functional-machines',title:'計算の枝を共有する',quests:['workshop-shared-reductions','workshop-four-trays','workshop-three-styles','workshop-gathered-lanterns','workshop-shared-mailbox','workshop-mold-and-mirror','workshop-waiting-equations']},
- {id:'object-design',title:'道具の決まりを組み合わせる',quests:['workshop-inherited-tools']},
+ {id:'object-design',title:'道具の決まりを組み合わせる',quests:['workshop-inherited-tools','workshop-shared-promises']},
 ];
 const prerequisites={
+ 'workshop-shared-promises':['workshop-inherited-tools'],
  'workshop-inherited-tools':['workshop-three-styles','workshop-named-methods'],
  'workshop-waiting-equations':['workshop-mold-and-mirror'],
  'workshop-mold-and-mirror':['workshop-shared-mailbox'],

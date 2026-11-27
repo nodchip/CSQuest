@@ -51,6 +51,7 @@ import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
+import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4575,6 +4576,16 @@ export const newEntrances={
    {...scenario('LightはToolと同じ名前のメソッドを上書きしました。Lightを呼ぶとどの処理が最初に見つかりますか？',workshopInheritedToolsTrials.override.choices,[workshopInheritedToolsTrials.override.answer],'Lightの操作の後でsuper()を使った場合も考えましょう。'),operationTrial:'fpl-workshop-inherited-tools-override'},
    {...scenario('FestivalはLight、Recordの順で二つの親を指定します。それぞれの処理はsuper()で先へ渡します。どの順で実行しますか？',workshopInheritedToolsTrials.order.choices,[workshopInheritedToolsTrials.order.answer],'LightとRecordの両方がToolより先です。'),operationTrial:'fpl-workshop-inherited-tools-order'},
    {...scenario('逆順で作ったMirrorもあります。FestivalとMirrorを親とするConflictは作れますか？',workshopInheritedToolsTrials.clash.choices,[workshopInheritedToolsTrials.clash.answer],'LightとRecordが互いに相手より前に来るよう求めています。'),operationTrial:'fpl-workshop-inherited-tools-clash'},
+  ]},
+ 'workshop-shared-promises':{region:'workshop',title:'点灯の約束と付け足せる鈴を選ぶ',goal:'全ての照明が守る決まりと、一部だけに付ける機能を分けよう。',person:'lira',
+  endingAlt:'旅人とリラが、鈴を付けた小さな銅の灯りと高い木の灯りを並べ、両方が点灯するのを確かめる。',
+  intro:'小型の灯りと塔の灯りを作ります。どちらも灯りの強さを知らせます。小型の道具にだけ鈴も付けてください。Python と Rust で、必ず作る操作と、必要なときに組み合わせる操作を試しましょう。',
+  lesson:'抽象基底クラスの抽象メソッドは、具体的なクラスで実装してから使います。ミックスインは鈴のような処理を必要なクラスに加えられます。Rust のトレイトは型が実装すべき操作を定め、一部に既定の処理も置けます。二つのトレイトの操作名が同じときは、呼ぶ側からどちらを使うか指定できます。',
+  scenarios:[
+   {...scenario('Python の Light は light() を必須にします。Lamp と Tower は実装済みで、Unfinished は鈴だけを持ちます。どのクラスから道具を作れますか？',workshopSharedPromisesTrials.abstract.choices,[workshopSharedPromisesTrials.abstract.answer],'抽象メソッドを具体化したか確かめます。'),operationTrial:'fpl-workshop-shared-promises-abstract'},
+   {...scenario('小型の Lamp にだけ鈴を付けたいです。Python のミックスイン Chime をどう使いますか？',workshopSharedPromisesTrials.mixin.choices,[workshopSharedPromisesTrials.mixin.answer],'点灯の約束を変えずに鈴の操作を追加します。'),operationTrial:'fpl-workshop-shared-promises-mixin'},
+   {...scenario('Rust の Light トレイトには処理のない light と、light を呼ぶ既定の status があります。それぞれの型で何を書きますか？',workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
+   {...scenario('Rust で Lamp は Light と Record を実装し、両方が status を持ちます。二つを使い分けるにはどう呼びますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
