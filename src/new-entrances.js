@@ -34,6 +34,7 @@ import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
+import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4390,6 +4391,16 @@ export const newEntrances={
    {...scenario('lamp 4、lamp 9、lamp ?、lamp 4 5 が届きます。灯りを0から8に保ち、わからない指示を受け付けない条件を選びましょう。',workshopCompilerChecksTrials.validate.choices,[workshopCompilerChecksTrials.validate.answer],'数が一つ、指示を最後まで読み、書き込む前に範囲を確かめます。'),operationTrial:'fpl-workshop-compiler-checks-validate'},
    {...scenario('翻訳機を置き換えました。元の約束と同じことをするか、どの入力と状態で確かめますか？',workshopCompilerChecksTrials.preserve.choices,[workshopCompilerChecksTrials.preserve.answer],'普段の入力、許す範囲の端、拒否するときの状態を比べます。'),operationTrial:'fpl-workshop-compiler-checks-preserve'},
    {...scenario('借りた翻訳の道具を使い、別の部屋でも同じ仕事を作ります。出どころ、作る権限、同じ結果に対して、何を確かめますか？',workshopCompilerChecksTrials.build.choices,[workshopCompilerChecksTrials.build.answer],'同じ結果が出たことだけから、誰がどの道具を届けたかは分かりません。'),operationTrial:'fpl-workshop-compiler-checks-build'},
+  ]},
+ 'workshop-collection-tradeoffs':{region:'workshop',title:'使わなくなった箱をいつ片付けるか決める',goal:'根から届く箱を残し、片付けの止まり方と、すぐ返す必要がある道具を比べよう。',person:'lira',
+  endingAlt:'棚の灯りからひもをたどる旅人と、棚から届かない箱の輪をそっと片付ける小さな精霊。',
+  intro:'工房の床に古い箱が増えています。必要な箱を残し、互いを指すだけで誰からも届かない箱を片付けてください。作業をどれだけ止められるか、他の人にすぐ返したい道具はどうするかも決めましょう。',
+  lesson:'メモリ回収は、根から強い参照をたどって届かない記憶を片付けられます。参照を数えるだけでは、それぞれが互いを指す輪が残ります。回収の間の停止や追加の仕事、根から届く不要な箱も考えます。決まった時点で外の道具を返したいときは、使い終わりに閉じる処理を行います。',
+  scenarios:[
+   {...scenario('根AはBを指します。CとDは互いを指し、EもBを指します。根からたどって残す箱はどれですか？',workshopCollectionTradeoffsTrials.trace.choices,[workshopCollectionTradeoffsTrials.trace.answer],'どの箱が参照を持つかだけでなく、根から矢印の向きに進めるかを見ます。'),operationTrial:'fpl-workshop-collection-tradeoffs-trace'},
+   {...scenario('二つの箱が互いを指し、外からの入口を外しました。数を調べる方法と、根からの道を調べる方法では何が変わりますか？',workshopCollectionTradeoffsTrials.strategies.choices,[workshopCollectionTradeoffsTrials.strategies.answer],'入口から届かなくても、輪の中の矢印が残ります。'),operationTrial:'fpl-workshop-collection-tradeoffs-strategies'},
+   {...scenario('棚を一度に片付けるか、作業を区切りながら少しずつ進めるかを選びます。同じ棚でも、工房が一度に止まる時間は同じですか？',workshopCollectionTradeoffsTrials.costs.choices,[workshopCollectionTradeoffsTrials.costs.answer],'片付けの総量と、一度に仕事を止める量を分けます。'),operationTrial:'fpl-workshop-collection-tradeoffs-costs'},
+   {...scenario('Bは根から届きますが、工房では今後使わないそうです。別の職人は作業台を今すぐ使いたいです。それぞれ何をしますか？',workshopCollectionTradeoffsTrials.limits.choices,[workshopCollectionTradeoffsTrials.limits.answer],'箱が今の参照から届くかと、道具を返す時点が決まっているかを考えます。'),operationTrial:'fpl-workshop-collection-tradeoffs-limits'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

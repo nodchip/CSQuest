@@ -27,7 +27,7 @@
 | 4 | CS Core | 文・算術式の構文木を例示 | ゲーム内の代替評価を検証済み | 算術式の具体構文木の抜粋と抽象構文木を見て、引き算のまとまりを確かめる。 |
 | 5 | CS Core | 構文図から BNF・拡張 BNF への変換 | ゲーム内の代替評価を検証済み | 矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。 |
 | 6 | CS Core | 曖昧な構文解析と優先順位による解消 | ゲーム内の代替評価を検証済み | 引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。 |
-| 7 | KA Core | 到達可能性を含む GC の利点と限界 | 部分 | 201・202・774で到達可能性と参照カウントの循環を操作。一般の費用・停止時間や自由な説明は未評価。 |
+| 7 | KA Core | 到達可能性を含む GC の利点と限界 | ゲーム内の代替評価を検証済み | 根からの到達と参照数の違い、循環、回収の停止や追加作業、届く不要な箱を例で選ぶ。 |
 
 依頼787は [GCC のホスト・対象](https://gcc.gnu.org/install/configure.html) と [Oracle のバイトコードの説明](https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html)を参考に、Ａ上でＡまたはＢ向け機械語、仮想機械１向け中間コードを作る固定模型。機械語は対象が一致すると直接動き、中間コードは対応する仮想機械が必要とする。互換性はあらかじめ定めた仮定で、一般の VM の版や実機の互換性を主張しない。`tests/cross-target.test.js` は全12組合せと生成前・誤答・保存復元を検査する。実際のコンパイラや成果物の実行は含まない。
 
@@ -60,3 +60,5 @@
 依頼 `workshop-runtime-holders` の操作、検証、評価の範囲は[機械が呼ぶ手順と覚えている値を調べる](workshop-runtime-holders-audit.md)を参照。
 
 依頼 `workshop-compiler-checks` の操作、検証、評価の範囲は[灯りを翻訳する道具の約束を守る](workshop-compiler-checks-audit.md)を参照。
+
+依頼 `workshop-collection-tradeoffs` の操作、検証、評価の範囲は[使わなくなった箱をいつ片付けるか決める](workshop-collection-tradeoffs-audit.md)を参照。

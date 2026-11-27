@@ -1433,7 +1433,7 @@ FPL-Run-Time:トピック:Non-core:11a,FPL,FPL-Run-Time,トピック,Non-core,11
 FPL-Run-Time:トピック:Non-core:11b,FPL,FPL-Run-Time,トピック,Non-core,11b,配列等の複合データ配置,部分,173で行優先・列優先の固定例。言語間交換は未評価。,coverage-fpl-run-time.md,21,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:12,FPL,FPL-Run-Time,トピック,Non-core,12,クラスロード・スレッド・セキュリティ検査等の VM 機能,部分,787で仮想機械向け中間コードと対応する実行環境の固定模型。実 VM の各機能は未評価。,coverage-fpl-run-time.md,22,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:13,FPL,FPL-Run-Time,トピック,Non-core,13,サンドボックス,部分,依頼1207で固定 iframe のオリジン設定と親文書へのアクセスを実際に比較。実行環境全般や完全な隔離は未評価。,coverage-fpl-run-time.md,23,原典照合結果は監査記録参照
-FPL-Run-Time:学習成果:Non-core:1,FPL,FPL-Run-Time,学習成果,Non-core,1,自動メモリ管理の利点と限界,部分,201・202で到達不能な循環の回収方式を比較。一般的な議論は未評価。,coverage-fpl-run-time.md,29,原典照合結果は監査記録参照
+FPL-Run-Time:学習成果:Non-core:1,FPL,FPL-Run-Time,学習成果,Non-core,1,自動メモリ管理の利点と限界,ゲーム内の代替評価を検証済み,手動で全ての使用終了時点を決めずに回収する利点と、停止や記憶、自動では回収時点を選べない制約を比べる。,coverage-fpl-run-time.md,29,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:2,FPL,FPL-Run-Time,学習成果,Non-core,2,オブジェクトと活性化記録のメタデータの用途,部分,560で戻り先、785で呼出し枠の固定例。実オブジェクトの型情報や自由な説明は未評価。,coverage-fpl-run-time.md,30,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:3,FPL,FPL-Run-Time,学習成果,Non-core,3,静的・スタック・ヒープ割当ての比較,部分,785で命令・大域・枠・ヒープを一体で操作。一般の割当て方針は未評価。,coverage-fpl-run-time.md,31,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:4,FPL,FPL-Run-Time,学習成果,Non-core,4,復帰時に解放できないデータと回収の必要性,部分,785で枠の復帰後もヒープの宝石が残る。自動回収が必要な理由の一般的な議論は未評価。,coverage-fpl-run-time.md,32,原典照合結果は監査記録参照
@@ -1522,7 +1522,7 @@ FPL-Translation:学習成果:CS Core:3,FPL,FPL-Translation,学習成果,CS Core,
 FPL-Translation:学習成果:CS Core:4,FPL,FPL-Translation,学習成果,CS Core,4,文・算術式の構文木を例示,ゲーム内の代替評価を検証済み,算術式の具体構文木の抜粋と抽象構文木を見て、引き算のまとまりを確かめる。,coverage-fpl-translation.md,27,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:5,FPL,FPL-Translation,学習成果,CS Core,5,構文図から BNF・拡張 BNF への変換,ゲーム内の代替評価を検証済み,矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。,coverage-fpl-translation.md,28,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:6,FPL,FPL-Translation,学習成果,CS Core,6,曖昧な構文解析と優先順位による解消,ゲーム内の代替評価を検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,coverage-fpl-translation.md,29,原典照合結果は監査記録参照
-FPL-Translation:学習成果:KA Core:7,FPL,FPL-Translation,学習成果,KA Core,7,到達可能性を含む GC の利点と限界,部分,201・202・774で到達可能性と参照カウントの循環を操作。一般の費用・停止時間や自由な説明は未評価。,coverage-fpl-translation.md,30,原典照合結果は監査記録参照
+FPL-Translation:学習成果:KA Core:7,FPL,FPL-Translation,学習成果,KA Core,7,到達可能性を含む GC の利点と限界,ゲーム内の代替評価を検証済み,根からの到達と参照数の違い、循環、回収の停止や追加作業、届く不要な箱を例で選ぶ。,coverage-fpl-translation.md,30,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:1,FPL,FPL-Types,トピック,CS Core,1,値と操作の集合としての型,部分,24で２型の操作を接続。一般の値集合と操作は未評価。,coverage-fpl-types.md,9,原典照合結果は監査記録参照・親子重複候補
 FPL-Types:トピック:CS Core:1a,FPL,FPL-Types,トピック,CS Core,1a,基本型,検証済み,整数、浮動小数点、真偽、文字の値と許される操作を判断する。,coverage-fpl-types.md,10,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:1b,FPL,FPL-Types,トピック,CS Core,1b,他の型から作る複合型,検証済み,記録、タグ付きの和、配列、可変長の列、関数、参照を基本型から作る例を比較する。,coverage-fpl-types.md,11,原典照合結果は監査記録参照

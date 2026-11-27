@@ -34,6 +34,7 @@ import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
+import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5091,6 +5092,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-collection-tradeoffs-trace':{button:'workshop-collection-tradeoffs-trial',label:'根から届く箱に印を付ける',success:'まだ参照されている箱と、根から届かない箱を区別できました。',run:workshopCollectionTradeoffsTrials.trace.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-collection-tradeoffs-strategies':{button:'workshop-collection-tradeoffs-trial',label:'参照の数と根からの到達を比べる',success:'数が正でも、根から届かない輪を見分けられました。',run:workshopCollectionTradeoffsTrials.strategies.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-collection-tradeoffs-costs':{button:'workshop-collection-tradeoffs-trial',label:'回収の作業と停止を比べる',success:'全部の作業量と、一度に止める量を別々に確かめられました。',run:workshopCollectionTradeoffsTrials.costs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-collection-tradeoffs-limits':{button:'workshop-collection-tradeoffs-trial',label:'必要な片付けの時点を決める',success:'参照の扱いと、作業終了を明示する仕事を使い分けられました。',run:workshopCollectionTradeoffsTrials.limits.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-compiler-checks-validate':{button:'workshop-compiler-checks-trial',label:'指示を読み、書く前に確かめる',success:'不正な指示のときは受け付けず、元の数を残せました。',run:workshopCompilerChecksTrials.validate.run,draw:drawNoticeLogicTable},
  'fpl-workshop-compiler-checks-preserve':{button:'workshop-compiler-checks-trial',label:'仕様と翻訳した命令を照合する',success:'境界での受理と、失敗時に古い値を残す動作を両方確認できました。',run:workshopCompilerChecksTrials.preserve.run,draw:drawNoticeLogicTable},
  'fpl-workshop-compiler-checks-build':{button:'workshop-compiler-checks-trial',label:'道具と成果物を別々に確かめる',success:'出どころと作る場所をしぼり、成果物の一致と仕様を照合できました。',run:workshopCompilerChecksTrials.build.run,draw:drawNoticeLogicTable},
