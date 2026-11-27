@@ -151,11 +151,11 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .quest-trial-results {
   overflow-wrap: anywhere;
 }
-.persistent-list-example,
+.quest-trial-figure,
 .garden-output-example {
   margin: 1rem 0 0;
 }
-.persistent-list-example figcaption,
+.quest-trial-figure figcaption,
 .garden-output-example figcaption {
   margin-block-end: .4rem;
 }

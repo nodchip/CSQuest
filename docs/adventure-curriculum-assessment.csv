@@ -1127,3 +1127,7 @@ FPL-Functional:トピック:CS Core:2b,workshop-pure-lists,検証済み,不変�
 FPL-Functional:トピック:CS Core:3b,workshop-pure-lists,検証済み,新しい先頭を加え、途中の更新ではそれ以前の札を作り直して変わらない末尾を共有し、前の版を読む。,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,実装時の教材照合
 FPL-Functional:学習成果:CS Core:1,workshop-pure-lists,検証済み,代替評価。参照先ではなく中の値に基づいて数え、元の束を残して選別と合計を組む。任意の実装は評価外。,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,実装時の教材照合
 FPL-Functional:学習成果:KA Core:8,workshop-pure-lists,検証済み,代替評価。同じ入力を２回使い、毎回０から数える場合と前の合計を持ち越す場合の結果を比べる。,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,実装時の教材照合
+FPL-Functional:トピック:CS Core:4,workshop-function-seals,検証済み,二つの関数を渡し、返された関数を保管して複数の入力で実行する。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
+FPL-Functional:学習成果:CS Core:2,workshop-function-seals,検証済み,合成の順番を選び、返された関数を別々の入力で試す。任意の関数定義は評価外。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
+FPL-Functional:トピック:KA Core:6b,workshop-function-seals,検証済み,同じ配列処理に別の関数を渡し、ボタンから個別の札を覚えたコールバックを呼び出す。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合
+FPL-Functional:学習成果:KA Core:7,workshop-function-seals,検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,実装時の教材照合

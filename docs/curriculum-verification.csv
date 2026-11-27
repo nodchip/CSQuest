@@ -543,3 +543,7 @@ FPL-Functional:topic:cs-core:2.b,workshop-pure-lists,docs/workshop-pure-lists-au
 FPL-Functional:topic:cs-core:3.b,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
 FPL-Functional:outcome:cs-core:1,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
 FPL-Functional:outcome:ka-core:8,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
+FPL-Functional:topic:cs-core:4,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
+FPL-Functional:outcome:cs-core:2,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
+FPL-Functional:topic:ka-core:6.b,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md
+FPL-Functional:outcome:ka-core:7,workshop-function-seals,docs/workshop-function-seals-audit.md,tests/workshop-function-seals.test.js,docs/workshop-function-seals-audit.md

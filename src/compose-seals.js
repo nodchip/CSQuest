@@ -2,7 +2,10 @@ export const composeSealsLevel={id:'workshop-compose-seals',number:'592',kind:'c
 export const sealSpells={double:{name:'２倍',apply:x=>2*x},increment:{name:'１を足す',apply:x=>x+1},square:{name:'２乗',apply:x=>x*x}};
 export const composeTrials={forward:{name:'２倍してから１を足す',first:'double',second:'increment'},reverse:{name:'１を足してから２倍',first:'increment',second:'double'}};
 export const sealInputs=[1,3];
-export function composeSeal(first,second){if(!Object.hasOwn(sealSpells,first)||!Object.hasOwn(sealSpells,second))throw new RangeError('魔法が不正です。');const f=sealSpells[first].apply,g=sealSpells[second].apply;return x=>g(f(x));}
+export function composeOperations(first,second){
+ return input=>second(first(input));
+}
+export function composeSeal(first,second){if(!Object.hasOwn(sealSpells,first)||!Object.hasOwn(sealSpells,second))throw new RangeError('魔法が不正です。');const f=sealSpells[first].apply,g=sealSpells[second].apply;return composeOperations(f,g);}
 export function sealValue(seal,input){if(!Array.isArray(seal)||seal.length!==2||!sealInputs.includes(input))throw new RangeError('入力が不正です。');return composeSeal(seal[0],seal[1])(input);}
 const trial=()=>({first:'double',second:'double',seal:null,predictions:{1:null,3:null},tested:{1:false,3:false}});
 export function createComposeSeals(){return {selected:'forward',trials:{forward:trial(),reverse:trial()},answer:null,checked:false};}

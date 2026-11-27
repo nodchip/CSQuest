@@ -107,7 +107,7 @@ export const workshopPureListTrials={
 export function drawWorkshopVersions(report,plot){
  if(!plot)return;
  const figure=document.createElement('figure');
- figure.className='persistent-list-example';
+ figure.className='quest-trial-figure';
  const caption=document.createElement('figcaption');
  caption.textContent=plot.caption;
  const records=document.createElement('ul');

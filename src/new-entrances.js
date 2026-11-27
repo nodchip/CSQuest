@@ -1,3 +1,4 @@
+import {functionSealTrials} from './workshop-function-seals.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -1135,6 +1136,16 @@ export const newEntrances={
    {...scenario('二つの仕事は同じ番号を使います。別々の記録を守り、必要な場合だけ同じ内容を共有し、不足した記憶も補いたいです。仮想メモリを管理する仕組みが担う役割をすべて選びましょう。',managementCards,managementAnswer,'番地の対応、権限、アクセスに必要な頁、物理枠の割当てと入替えを確かめます。'),operationTrial:'sf-virtual-management'},
    {...scenario('古い道具は土台１のカーネルを、新しい道具は土台２のカーネルを必要とします。ホストでそのまま使える土台は２です。両方を動かすための構成を選びます。',forgeVirtualTrials.machines.choices,[forgeVirtualTrials.machines.answer],'カーネルを共有する構成と、別のカーネルをゲストとして起動できる構成を区別します。'),operationTrial:'sf-virtual-machines'},
    {...scenario('炉は１刻に４個まで処理できます。Ａは毎回４個の仕事を頼み、Ｂは休むか３個を頼みます。Ｂを優先して４個を共用する場合と、各自が２個までの枠を持つ場合を試します。Ｂが忙しくてもＡが２個を終えられる割当ては？',forgeVirtualTrials.budgets.choices,[forgeVirtualTrials.budgets.answer],'Ｂから頼まれた数を先に引く場合と、Ｂへの割当てを２個までにする場合で、Ａが使える枠を比べます。'),operationTrial:'sf-virtual-budgets'},
+  ]},
+ 'workshop-function-seals':{region:'workshop',title:'二つの魔法を封印にまとめる',goal:'作業を受け取って新しい封印を作り、札や窓口から使えるようにする',person:'lira',
+  endingAlt:'リラが二つの封印をつないだ道具を見せ、ノノが月・星・太陽の案内札を照らす',
+  intro:'一枚ずつ同じ手順で札を直すのは手間がかかるね。二つの魔法を渡すと、その順に働く封印を作れるそうよ。押したときだけ案内を出す札や、工房の窓口にも使えるか試してくれる？',
+  lesson:'関数を受け取ったり返したりする関数を高階関数と呼びます。作った関数は保存でき、列の各要素へ適用したり、出来事が起きたときに呼んだりできます。関数が作られた場所の値を覚えていれば、外から使える操作を公開し、その値は内側に保てます。',
+  scenarios:[
+   {...scenario('「１を足す」と「２倍する」の二つの魔法があります。元の数１を４、３を８にする封印を作り、後からどちらの数にも使えるようにしましょう。どう組み合わせますか？',functionSealTrials.compose.choices,[functionSealTrials.compose.answer],'１を足した後で２倍すると、足した１も２倍になります。二つの作業を覚えた封印として返します。'),operationTrial:'fpl-seals-compose'},
+   {...scenario('列１・３・２のそれぞれに、同じ封印をかけます。どの値にも元の数から「１を足して２倍」を行いたいです。別の封印ができたときも同じ道具を使えるようにするには？',functionSealTrials.reuse.choices,[functionSealTrials.reuse.answer],'元の値一つずつを入力にして、外から受け取った封印を毎回呼びます。'),operationTrial:'fpl-seals-reuse'},
+   {...scenario('月・星・太陽の札には、それぞれの名の案内を出します。案内が必要になるのは、旅人が札をあとで押したときです。どの方法で案内の仕事を登録しますか？',functionSealTrials.register.choices,[functionSealTrials.register.answer],'押した時点で呼べる関数を登録します。関数ごとに、その札の名前を覚えておきます。'),operationTrial:'fpl-seals-register'},
+   {...scenario('水辺の窓口は３以上、庭の窓口は５以上の束の合計を出します。利用者は合計を受け取り、工房が決めた基準を変える必要はありません。どんな操作を外へ出しますか？',functionSealTrials.boundary.choices,[functionSealTrials.boundary.answer],'窓口ごとの基準は作った関数に覚えさせ、合計を返す操作を公開します。'),operationTrial:'fpl-seals-boundary'},
   ]},
  'workshop-pure-lists':{region:'workshop',title:'花の札を作り直し、前の版を残す',goal:'同じ札を使う人の記録を変えずに、新しい版と集計を作る',person:'lira',
   endingAlt:'リラが花の札の二つの並びを見比べ、ノノが新しく加えた札のそばで光る',

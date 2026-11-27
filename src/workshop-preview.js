@@ -1,3 +1,4 @@
+import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5009,6 +5010,10 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'fpl-seals-compose':{button:'workshop-function-seals-trial',label:'できた封印を二つの数で試す',success:'二つの魔法を順に使う封印を作れました',run:functionSealTrials.compose.run},
+ 'fpl-seals-reuse':{button:'workshop-function-seals-trial',label:'同じ封印で数の列を変える',success:'同じ処理を各要素に適用できました',run:functionSealTrials.reuse.run},
+ 'fpl-seals-register':{button:'workshop-function-seals-trial',label:'札に登録した仕事を確かめる',success:'それぞれの札を押したとき、対応する案内を出せました',run:functionSealTrials.register.run,draw:drawSealCallbacks},
+ 'fpl-seals-boundary':{button:'workshop-function-seals-trial',label:'水辺と庭の窓口を試す',success:'窓口の違う基準を保ち、合計だけを受け取れました',run:functionSealTrials.boundary.run},
  'fpl-pure-front':{button:'workshop-pure-lists-trial',label:'選んだ札のつなぎ方を試す',success:'一枚を加えて、二つの版を読めるようにできました',run:workshopPureListTrials.front.run,draw:drawWorkshopVersions},
  'fpl-pure-change':{button:'workshop-pure-lists-trial',label:'途中を直した結果を比べる',success:'変わらない札を共有して前の版を残せました',run:workshopPureListTrials.change.run,draw:drawWorkshopVersions},
  'fpl-pure-equality':{button:'workshop-pure-lists-trial',label:'どの入口が同じ値を持つか数える',success:'保管場所にかかわらず、同じ並びの入口を数えられました',run:workshopPureListTrials.equality.run},
