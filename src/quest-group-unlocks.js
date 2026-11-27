@@ -49,7 +49,7 @@ const chains={
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
   ['tree','treeorders','bst-delete','avlbranches','quickstones'],
   ['complexity','lowerbound','hash','shelfresize','bloomjourney','scrollretrieval','bayesscrolls'],
-  ['history-calculation','history-networks','history-mobile']
+  ['history-calculation','history-networks','history-mobile','history-perspectives']
  ],
  windmill:[['village','reliability','energy-window'],['scatter'],['patterns','prefix']],
  valley:[

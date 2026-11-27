@@ -880,3 +880,9 @@ SEP-History:topic:ka-core:6,archive-network-history,docs/archive-network-history
 SEP-History:outcome:ka-core:6,archive-network-history,docs/archive-network-history-audit.md,tests/archive-network-history.test.js,docs/archive-network-history-audit.md
 SEP-History:topic:ka-core:7,archive-mobile-cloud,docs/archive-mobile-cloud-audit.md,tests/archive-mobile-cloud.test.js,docs/archive-mobile-cloud-audit.md
 SEP-History:topic:ka-core:8,archive-ai-history,docs/archive-ai-history-audit.md,tests/archive-ai-history.test.js,docs/archive-ai-history-audit.md
+SEP-History:topic:cs-core:1,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md
+SEP-History:topic:cs-core:2,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md
+SEP-History:outcome:cs-core:1,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md
+SEP-History:outcome:cs-core:2,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md
+SEP-History:outcome:ka-core:3,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md
+SEP-History:outcome:ka-core:5,archive-history-perspectives,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,docs/archive-history-perspectives-audit.md

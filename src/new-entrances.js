@@ -81,6 +81,7 @@ import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {archiveAiHistoryTrials} from './archive-ai-history.js';
+import {archiveHistoryPerspectivesTrials} from './archive-history-perspectives.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3196,6 +3197,19 @@ export const newEntrances={
    {...scenario('いろいろな町の画像を、種類で分ける仕事です。画像の例を使って学ぶ場合、新しい画像で何を調べますか？',archiveAiHistoryTrials.learns.choices,[archiveAiHistoryTrials.learns.answer],'学んだ画像と、新しく試す画像を区別します。'),operationTrial:'archive-ai-history-learns'},
    {...scenario('文章を作る道具を展示します。Transformer という研究で試したことと、案内の文章を作るときに調べることをどう分けますか？',archiveAiHistoryTrials.generates.choices,[archiveAiHistoryTrials.generates.answer],'読みやすい文か、元の資料に合うか、目的に役立つかを分けます。'),operationTrial:'archive-ai-history-generates'},
    {...scenario('道具でできる仕事が広がると、書庫の仕事はどう変わりますか？人の手が要るところと合わせて考えてください。',archiveAiHistoryTrials.humanWork.choices,[archiveAiHistoryTrials.humanWork.answer],'省ける作業と、人が新しく確認する作業を別に見ます。'),operationTrial:'archive-ai-history-humanWork'},
+  ]},
+ 'archive-history-perspectives':{region:'archive',title:'いくつもの場所から計算の歴史をたどる',goal:'部品や仕組み、人々の仕事から今の技術を振り返り、これからを考える',person:'aoi',
+  endingAlt:'来館者とアオイが古い歯車から遠くの記録を使う道具までを並べ、違う地域での使い方を話し合う',
+  intro:'展示がそろいました。違う場所で計算機や通信を使った人は、同じものを見ても別のことを話します。どんな変化があって、今の暮らしにどうつながったか、来館者と一緒に考えましょう。',
+  lesson:'計算の道具は、部品やプログラム、制度や人の仕事とともに形を変えました。地域や目的によって広がったものも違います。過去の資料を比べると、今の技術で何を選び、これからどんな条件を確かめるかを考えられます。',
+  scenarios:[
+   {...scenario('フランスの Minitel、日本の iモード、ケニアの携帯送金を比べます。何がその場所で使われる理由になったか、どう展示しますか？',archiveHistoryPerspectivesTrials.practices.choices,[archiveHistoryPerspectivesTrials.practices.answer],'端末と通信のほか、仕事や暮らし、制度を見ます。'),operationTrial:'archive-history-perspectives-practices'},
+   {...sequence('三つの棚に、切り替える部品が変わったこと、組織で同じプログラムを使う工夫、文書を別の計算機から開く標準を置きます。この順に合う札を選んでください。',archiveHistoryPerspectivesTrials.milestones.choices,archiveHistoryPerspectivesTrials.milestones.answer,'TRADIC、System/360、Web の資料で、何が変わったかを区別します。'),operationTrial:'archive-history-perspectives-milestones'},
+   {...scenario('初めて画面で選ぶ仕組みを研究した話や、市販や普及についての記録が残っています。スマートフォン、Web の事業、Y2K も含めて、何を区別すると分かりやすくなりますか？',archiveHistoryPerspectivesTrials.ranges.choices,[archiveHistoryPerspectivesTrials.ranges.answer],'考案された時と、使えるようになった条件を分けます。'),operationTrial:'archive-history-perspectives-ranges'},
+   {...scenario('プログラムを共有する仕事が増えると、望まない動作が増えた記録もあります。初期のコンピューターウイルスの歴史で、どこに注目しますか？',archiveHistoryPerspectivesTrials.security.choices,[archiveHistoryPerspectivesTrials.security.answer],'観測されたことと、それがどの意味で初期と言えるかを比べます。'),operationTrial:'archive-history-perspectives-security'},
+   {...scenario('部品の数の伸びについての見通しを、設計の目標にした人と、費用や使う仕事も別に見た人がいます。なぜ違う見方をしたかを考えます。',archiveHistoryPerspectivesTrials.change.choices,[archiveHistoryPerspectivesTrials.change.answer],'観測した量と、その結果を何に使うかを分けます。'),operationTrial:'archive-history-perspectives-change'},
+   {...scenario('AI を使うと事務の一部が変わるという人と、新しい仕事で人を支えるという人がいます。昔の書庫や事務の変化と比べ、どう調べますか？',archiveHistoryPerspectivesTrials.work.choices,[archiveHistoryPerspectivesTrials.work.answer],'減る作業や増える仕事、結果を確かめる人を考えます。'),operationTrial:'archive-history-perspectives-work'},
+   {...scenario('今の書庫では机の端末でも遠い設備でも計算します。部品やプログラム、仕事の歴史から、これから使う技術についてどう考えますか？',archiveHistoryPerspectivesTrials.trends.choices,[archiveHistoryPerspectivesTrials.trends.answer],'どこで何が役立ち、どんな人が使えるかを含めて考えます。'),operationTrial:'archive-history-perspectives-trends'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

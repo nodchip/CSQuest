@@ -25,6 +25,7 @@ const groups = [
  {id:'history-calculation',title:'計算の道具と作った人を調べる',quests:['archive-calculation-instruments','archive-early-computers']},
  {id:'history-networks',title:'一人の机から書庫をつなぐ',quests:['archive-personal-computers','archive-network-history']},
  {id:'history-mobile',title:'持ち歩く道具と新しい計算を調べる',quests:['archive-mobile-cloud','archive-ai-history']},
+ {id:'history-perspectives',title:'歴史からこれからの使い方を考える',quests:['archive-history-perspectives']},
 ];
 const prerequisites={
  'archive-ai-history':['archive-mobile-cloud'],

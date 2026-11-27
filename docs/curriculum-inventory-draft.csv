@@ -3338,19 +3338,19 @@ SEP-Ethical-Analysis:学習成果:KA Core:7,SEP,SEP-Ethical-Analysis,学習成�
 SEP-Ethical-Analysis:学習成果:KA Core:8,SEP,SEP-Ethical-Analysis,学習成果,KA Core,8,技術的決定における倫理的課題の先送りを分析,ゲーム内の代替評価を検証済み,昼の記録で新方式を増やす意思決定が夜の不利を続ける理由と、見直しの期限・担当・停止条件を選ぶ。,coverage-sep-ethical-analysis.md,30,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:KA Core:9,SEP,SEP-Ethical-Analysis,学習成果,KA Core,9,倫理枠組みの長所と短所を議論,ゲーム内の代替評価を検証済み,合計で見える結果と未知の影響、義務や権利の衝突、公正の尺度、ケアで届く範囲を比較。,coverage-sep-ethical-analysis.md,31,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:学習成果:KA Core:10,SEP,SEP-Ethical-Analysis,学習成果,KA Core,10,複数の倫理的枠組みでジレンマを分析,ゲーム内の代替評価を検証済み,三案について結果と地区別割合を計算し、約束、本人の選択、関係や合意の条件からも評価する。,coverage-sep-ethical-analysis.md,32,原典照合結果は監査記録参照
-SEP-History:トピック:CS Core:1,SEP,SEP-History,トピック,CS Core,1,ハードウェア・ソフトウェア・人や組織の歴史,部分,依頼363で解析機関の注記、ENIAC を準備した女性たち、CERN での Web 提案を時系列で扱う。歴史全体は未対応,coverage-sep-history.md,9,原典照合結果は監査記録参照
-SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在・異なる社会的文脈・将来における歴史の役割,部分,依頼363で人々の仕事と組織の目的に触れる。複数の社会的文脈と現在・将来への影響の比較は未対応,coverage-sep-history.md,10,原典照合結果は監査記録参照
+SEP-History:トピック:CS Core:1,SEP,SEP-History,トピック,CS Core,1,ハードウェア・ソフトウェア・人や組織の歴史,検証済み,歯車・リレー・トランジスター、OS と互換性、Web と標準、アプリと遠い設備、研究・統計・企業・利用者の仕事をつなぐ。,coverage-sep-history.md,9,原典照合結果は監査記録参照
+SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在・異なる社会的文脈・将来における歴史の役割,検証済み,フランス・日本・ケニアの事例から用いられた社会的条件を比較し、今の接続やこれからの仕事と予測を考える。,coverage-sep-history.md,10,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,coverage-sep-history.md,11,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:4,SEP,SEP-History,トピック,KA Core,4,初期の現代計算機,検証済み,ボンブの先行研究・設計と運用、ENIAC の回路と計算準備、UNIVAC I の調査集計、TRADIC、IBMのSystem/360とOS/360を比べる。,coverage-sep-history.md,12,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,検証済み,マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。,coverage-sep-history.md,13,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,検証済み,ARPANET などのネットワークと TCP/IP、CERN の Web、初期のブラウザーと標準、検索・商取引、分散処理を区別する。,coverage-sep-history.md,14,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:7,SEP,SEP-History,トピック,KA Core,7,モバイル・クラウドの時代,検証済み,携帯ネット、スマートフォン、モバイル送金、クラウドの特徴と SaaS・PaaS・IaaS、遠隔保存、交流や記録の保護を比較する。,coverage-sep-history.md,15,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:8,SEP,SEP-History,トピック,KA Core,8,AI の時代,検証済み,研究計画、規則に基づく判断、同時利用による推奨、画像分類、生成モデルと出典の検証、作業の分担を資料で区別する。,coverage-sep-history.md,16,原典照合結果は監査記録参照
-SEP-History:学習成果:CS Core:1,SEP,SEP-History,学習成果,CS Core,1,歴史と現在・将来を複数の文化的視点から理解,部分,依頼363は三つの出来事と人々の役割のみ。複数文化・現在と将来への関係は未対応,coverage-sep-history.md,22,原典照合結果は監査記録参照
-SEP-History:学習成果:CS Core:2,SEP,SEP-History,学習成果,CS Core,2,現在の見方が歴史から形作られることや異なる視点を議論,部分,依頼1305で ENIAC の設計とプログラミングに焦点を当てた資料を比べ、物語に含める貢献を選ぶ固定例。複数文化や自由な議論は未評価,coverage-sep-history.md,23,原典照合結果は監査記録参照
-SEP-History:学習成果:KA Core:3,SEP,SEP-History,学習成果,KA Core,3,歴史上の形成的・重大な傾向を特定,部分,依頼363で三時点を並べる固定例。傾向の一般的な分析は未対応,coverage-sep-history.md,24,原典照合結果は監査記録参照
+SEP-History:学習成果:CS Core:1,SEP,SEP-History,学習成果,CS Core,1,歴史と現在・将来を複数の文化的視点から理解,ゲーム内の代替評価を検証済み,Minitel、iモード、M-PESA の用途と地域ごとの条件を選び、今と将来の仕事や技術を決める時に調べることを比較する。,coverage-sep-history.md,22,原典照合結果は監査記録参照
+SEP-History:学習成果:CS Core:2,SEP,SEP-History,学習成果,CS Core,2,現在の見方が歴史から形作られることや異なる視点を議論,ゲーム内の代替評価を検証済み,ムーアの法則を研究開発の目標にする見方と適用条件を見直す見方、AI で減る作業と人を支える仕事の条件を比較する。,coverage-sep-history.md,23,原典照合結果は監査記録参照
+SEP-History:学習成果:KA Core:3,SEP,SEP-History,学習成果,KA Core,3,歴史上の形成的・重大な傾向を特定,ゲーム内の代替評価を検証済み,切り替え素子、小型化、機種間の互換性と通信の標準、処理を端末や遠隔設備に分ける傾向を資料に対応づける。,coverage-sep-history.md,24,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:4,SEP,SEP-History,学習成果,KA Core,4,先駆者・組織の貢献を特定,ゲーム内の代替評価を検証済み,ポーランドの研究者、ブレッチリー・パーク、ENIAC のプログラマー、米国国勢調査局、ベル研究所と IBM を資料と貢献に対応づける。,coverage-sep-history.md,25,原典照合結果は監査記録参照
-SEP-History:学習成果:KA Core:5,SEP,SEP-History,学習成果,KA Core,5,重要な出来事の歴史的文脈を議論,部分,依頼363で研究者間の情報共有という Web の目的に触れる。広い文脈の議論は未対応,coverage-sep-history.md,26,原典照合結果は監査記録参照
+SEP-History:学習成果:KA Core:5,SEP,SEP-History,学習成果,KA Core,5,重要な出来事の歴史的文脈を議論,ゲーム内の代替評価を検証済み,TRADIC、OS/360、GUI、プログラミング方法、初期のウイルス、インターネットと Web、事業、Y2K、携帯端末の資料から出来事の目的と普及の条件を選ぶ。,coverage-sep-history.md,26,原典照合結果は監査記録参照
 SEP-History:学習成果:KA Core:6,SEP,SEP-History,学習成果,KA Core,6,大きな発展の前後の日常生活の比較,ゲーム内の代替評価を検証済み,個人の机と共用機での仕事の違いに続けて、ネットを使う前後の資料、連絡、注文と、接続・公開・記録の条件を比較する。,coverage-sep-history.md,27,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:1,SEP,SEP-IP,トピック,CS Core,1,知的財産権,部分,956で著作権・特許・商標・営業秘密の保護対象と重なりを米国制度の固定例で比較。権利の全体や一般の事案は未評価。,coverage-sep-ip.md,9,原典照合結果は監査記録参照
 SEP-IP:トピック:CS Core:2,SEP,SEP-IP,トピック,CS Core,2,無形のデジタル知的財産,部分,956でデジタル文章の複製と物理媒体を区別。デジタル固有の性質や一般の例は未評価。,coverage-sep-ip.md,10,原典照合結果は監査記録参照

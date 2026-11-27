@@ -81,6 +81,7 @@ import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {archiveNetworkHistoryTrials} from './archive-network-history.js';
 import {archiveMobileCloudTrials} from './archive-mobile-cloud.js';
 import {archiveAiHistoryTrials} from './archive-ai-history.js';
+import {archiveHistoryPerspectivesTrials} from './archive-history-perspectives.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4988,6 +4989,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-history-perspectives-practices':{button:'archive-history-perspectives-trial',label:'違う場所の技術と暮らしを比べる',success:'同じような道具でも違う仕事に役立ったと分かりました',run:archiveHistoryPerspectivesTrials.practices.run,draw:drawNoticeLogicTable},
+ 'archive-history-perspectives-milestones':{button:'archive-history-perspectives-trial',label:'部品、互換性、共有する標準を対応させる',success:'技術の変化を三つの観点で整理できました',run:archiveHistoryPerspectivesTrials.milestones.run,draw:drawNoticeLogicTable},
+ 'archive-history-perspectives-ranges':{button:'archive-history-perspectives-trial',label:'試作、製品、普及と運用の記録を比べる',success:'資料が示す時期と変化を分けて説明できました',run:archiveHistoryPerspectivesTrials.ranges.run,draw:drawNoticeLogicTable},
+ 'archive-history-perspectives-security':{button:'archive-history-perspectives-trial',label:'初期の問題を記録した理由と、組織の対応を調べる',success:'資料の範囲と、必要になった仕事を確かめられました',run:archiveHistoryPerspectivesTrials.security.run},
+ 'archive-history-perspectives-change':{button:'archive-history-perspectives-trial',label:'部品が増えるという予測の使い方を比べる',success:'予測を使う目的や条件が異なると分かりました',run:archiveHistoryPerspectivesTrials.change.run,draw:drawNoticeLogicTable},
+ 'archive-history-perspectives-work':{button:'archive-history-perspectives-trial',label:'人と道具の分担が変わる条件を比べる',success:'条件によって変わる仕事や立場を区別できました',run:archiveHistoryPerspectivesTrials.work.run,draw:drawNoticeLogicTable},
+ 'archive-history-perspectives-trends':{button:'archive-history-perspectives-trial',label:'歴史の変化をこれから確かめることにつなげる',success:'部品、規則、人々の違う経験から将来を考えられました',run:archiveHistoryPerspectivesTrials.trends.run,draw:drawNoticeLogicTable},
+
  'archive-ai-history-tracks':{button:'archive-ai-history-trial',label:'目的と研究のやり方の違いを比べる',success:'一つの方法だけが使われ続けたわけではないと分かりました',run:archiveAiHistoryTrials.tracks.run,draw:drawNoticeLogicTable},
  'archive-ai-history-rules':{button:'archive-ai-history-trial',label:'規則を使った判断の範囲を確かめる',success:'何を規則で確かめるかを説明できました',run:archiveAiHistoryTrials.rules.run,draw:drawNoticeLogicTable},
  'archive-ai-history-recommend':{button:'archive-ai-history-trial',label:'同じ人がよく借りた巻物を比べる',success:'一緒に借りた数と全体の人気を区別できました',run:archiveAiHistoryTrials.recommend.run,draw:drawNoticeLogicTable},

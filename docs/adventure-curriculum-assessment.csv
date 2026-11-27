@@ -1453,3 +1453,9 @@ SEP-History:トピック:KA Core:6,archive-network-history,検証済み,ARPANET 
 SEP-History:学習成果:KA Core:6,archive-network-history,検証済み,個人の机と共用機での仕事の違いに続けて、ネットを使う前後の資料、連絡、注文と、接続・公開・記録の条件を比較する。,docs/archive-network-history-audit.md,tests/archive-network-history.test.js,実装時の教材照合
 SEP-History:トピック:KA Core:7,archive-mobile-cloud,検証済み,携帯ネット、スマートフォン、モバイル送金、クラウドの特徴と SaaS・PaaS・IaaS、遠隔保存、交流や記録の保護を比較する。,docs/archive-mobile-cloud-audit.md,tests/archive-mobile-cloud.test.js,実装時の教材照合
 SEP-History:トピック:KA Core:8,archive-ai-history,検証済み,研究計画、規則に基づく判断、同時利用による推奨、画像分類、生成モデルと出典の検証、作業の分担を資料で区別する。,docs/archive-ai-history-audit.md,tests/archive-ai-history.test.js,実装時の教材照合
+SEP-History:トピック:CS Core:1,archive-history-perspectives,検証済み,歯車・リレー・トランジスター、OS と互換性、Web と標準、アプリと遠い設備、研究・統計・企業・利用者の仕事をつなぐ。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-History:トピック:CS Core:2,archive-history-perspectives,検証済み,フランス・日本・ケニアの事例から用いられた社会的条件を比較し、今の接続やこれからの仕事と予測を考える。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-History:学習成果:CS Core:1,archive-history-perspectives,検証済み,Minitel、iモード、M-PESA の用途と地域ごとの条件を選び、今と将来の仕事や技術を決める時に調べることを比較する。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-History:学習成果:CS Core:2,archive-history-perspectives,検証済み,ムーアの法則を研究開発の目標にする見方と適用条件を見直す見方、AI で減る作業と人を支える仕事の条件を比較する。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-History:学習成果:KA Core:3,archive-history-perspectives,検証済み,切り替え素子、小型化、機種間の互換性と通信の標準、処理を端末や遠隔設備に分ける傾向を資料に対応づける。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
+SEP-History:学習成果:KA Core:5,archive-history-perspectives,検証済み,TRADIC、OS/360、GUI、プログラミング方法、初期のウイルス、インターネットと Web、事業、Y2K、携帯端末の資料から出来事の目的と普及の条件を選ぶ。,docs/archive-history-perspectives-audit.md,tests/archive-history-perspectives.test.js,実装時の教材照合
