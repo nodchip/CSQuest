@@ -55,6 +55,7 @@ import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
+import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5112,6 +5113,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-two-step-clauses-rule':{button:'workshop-two-step-clauses-trial',label:'事実・規則・目標を区別する',success:'二つの事実を探す副目標を取り出せました。',run:workshopTwoStepClausesTrials.rule.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-step-clauses-proof':{button:'workshop-two-step-clauses-trial',label:'中継点を合わせて道を導く',success:'橋と森を経由する二つの道を確認できました。',run:workshopTwoStepClausesTrials.proof.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-step-clauses-alternative':{button:'workshop-two-step-clauses-trial',label:'同じ結論へ至る規則を二つ使う',success:'塔では近道の一つの規則で門へ行けました。',run:workshopTwoStepClausesTrials.alternative.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-step-clauses-truth':{button:'workshop-two-step-clauses-trial',label:'含意と確定 Horn 節の真偽を比べる',success:'規則と節が同じ行で偽になることを確認できました。',run:workshopTwoStepClausesTrials.truth.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-spirits-and-properties-individual':{button:'workshop-spirits-and-properties-trial',label:'全称と存在の問いを比べる',success:'全員に当てはまる条件と、一人で確かめられる条件を分けられました。',run:workshopSpiritsAndPropertiesTrials.individual.run,draw:drawNoticeLogicTable},
  'fpl-workshop-spirits-and-properties-higher':{button:'workshop-spirits-and-properties-trial',label:'個体と性質を量化する問いを比べる',success:'性質自体を選ぶ問いを、四つの範囲から確かめられました。',run:workshopSpiritsAndPropertiesTrials.higher.run,draw:drawNoticeLogicTable},
  'fpl-workshop-spirits-and-properties-connect':{button:'workshop-spirits-and-properties-trial',label:'論理結合子で作った条件を調べる',success:'同じ性質を組み合わせ、別の条件で使えました。',run:workshopSpiritsAndPropertiesTrials.connect.run,draw:drawNoticeLogicTable},

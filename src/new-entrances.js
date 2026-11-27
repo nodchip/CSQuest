@@ -55,6 +55,7 @@ import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
+import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4618,6 +4619,16 @@ export const newEntrances={
    {...scenario('アオには当てはまり、ビオには当てはまらない性質があるか調べます。何を変えて試しますか？',workshopSpiritsAndPropertiesTrials.higher.choices,[workshopSpiritsAndPropertiesTrials.higher.answer],'個体を選ぶ問いと、当てはまる範囲を変える問いを分けます。'),operationTrial:'fpl-workshop-spirits-and-properties-higher'},
    {...scenario('二人とも許可証を持ち、アオだけに青い灯りがあります。AND、OR、NOT で作った条件に当てはまる精霊を選びます。',workshopSpiritsAndPropertiesTrials.connect.choices,[workshopSpiritsAndPropertiesTrials.connect.answer],'OR は二つの条件を満たす場合も含みます。'),operationTrial:'fpl-workshop-spirits-and-properties-connect'},
    {...scenario('アオとビオにそれぞれ一人ずつ、別々の案内係がいます。精霊ごとに係を選ぶ問いと、一人の係に絞る問いの結果は同じですか？',workshopSpiritsAndPropertiesTrials.scope.choices,[workshopSpiritsAndPropertiesTrials.scope.answer],'どの段階で係を一人に決めるか確かめます。'),operationTrial:'fpl-workshop-spirits-and-properties-scope'},
+  ]},
+ 'workshop-two-step-clauses':{region:'workshop',title:'二歩で通れる道を事実から確かめる',goal:'道の記録を合わせて、途中の場所を通れる規則を作ろう。',person:'lira',
+  endingAlt:'水車から橋を渡って門へ向かう道に旅人が二つの灯りを置き、リラが草に覆われた別の近道を確かめる。',
+  intro:'水車から門と広場へ、塔から門へ行けるか調べます。二歩の道では、中継点までの道と、そこから先の道が必要です。道の規則を一階述語論理と Horn 節の二つの表し方で確かめます。',
+  lesson:'確定 Horn 節は一つの肯定の結論と、全て必要な前提を表せます。規則の頭部を目標にすると、本体にある前提が副目標になります。各変数は同じ節の中で同じものを表します。別々の本体を持つ二つの規則で、結論へ至る別々の方法を表せます。',
+  scenarios:[
+   {...scenario('一歩の edge は事実です。二歩で結ぶ two の節と、そこから生まれる副目標をどう置きますか？',workshopTwoStepClausesTrials.rule.choices,[workshopTwoStepClausesTrials.rule.answer],'一つの結論と、中継点を共通にする二つの前提を探します。'),operationTrial:'fpl-workshop-two-step-clauses-rule'},
+   {...scenario('水車を出て二歩で行ける先を調べましょう。選んだ二つの事実で中継点を一つにできますか？',workshopTwoStepClausesTrials.proof.choices,[workshopTwoStepClausesTrials.proof.answer],'一歩目の終点と二歩目の始点が同じです。'),operationTrial:'fpl-workshop-two-step-clauses-proof'},
+   {...scenario('二歩の道に加え、塔から門へ直接通れる近道があります。二歩か近道のどちらかで open を導くにはどうしますか？',workshopTwoStepClausesTrials.alternative.choices,[workshopTwoStepClausesTrials.alternative.answer],'二つの副目標を両方調べる場合と、別の規則を試す場合を分けます。'),operationTrial:'fpl-workshop-two-step-clauses-alternative'},
+   {...scenario('A と B は二つの edge、C は two です。両方の前提なら結論が必要という含意と、否定した前提か結論の節は、どのときに偽になりますか？',workshopTwoStepClausesTrials.truth.choices,[workshopTwoStepClausesTrials.truth.answer],'A、B、C が真か偽の八通りを比べます。'),operationTrial:'fpl-workshop-two-step-clauses-truth'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

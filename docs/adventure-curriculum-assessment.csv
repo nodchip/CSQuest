@@ -1803,3 +1803,5 @@ FPL-OOP:学習成果:CS Core:7,workshop-swappable-tools,検証済み,今回の�
 FPL-Logic:トピック:KA Core:1,workshop-spirits-and-properties,検証済み,固定の青色の条件について全称と存在を比べ、係の例で量化の順も確認する。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
 FPL-Logic:トピック:KA Core:2,workshop-spirits-and-properties,検証済み,精霊の個体と、二人への真偽を表す四つの単項述語のどちらを選ぶかを比べる。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
 FPL-Logic:トピック:KA Core:3,workshop-spirits-and-properties,検証済み,青色・許可証の条件を AND・OR・NOT で組み、二人への真偽を求める。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:4,workshop-two-step-clauses,検証済み,一歩の事実、二歩の規則の頭部・本体、共通の中継点を持つ副目標を見分ける。,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,実装時の教材照合
+FPL-Logic:学習成果:KA Core:3,workshop-two-step-clauses,検証済み,全称規則の任意の具体化における八真偽を節と照合し、固定の二つの導出を選んで追う。,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,実装時の教材照合

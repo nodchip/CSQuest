@@ -1229,3 +1229,5 @@ FPL-OOP:outcome:cs-core:7,workshop-swappable-tools,docs/workshop-swappable-tools
 FPL-Logic:topic:ka-core:1,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
 FPL-Logic:topic:ka-core:2,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
 FPL-Logic:topic:ka-core:3,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
+FPL-Logic:topic:ka-core:4,workshop-two-step-clauses,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,docs/workshop-two-step-clauses-audit.md
+FPL-Logic:outcome:ka-core:3,workshop-two-step-clauses,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,docs/workshop-two-step-clauses-audit.md
