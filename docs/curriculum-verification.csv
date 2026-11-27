@@ -1062,3 +1062,12 @@ FPL-Types:topic:cs-core:4,workshop-typed-lanterns,docs/workshop-typed-lanterns-a
 FPL-Types:outcome:cs-core:1,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
 FPL-Types:outcome:cs-core:3,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
 FPL-Types:outcome:ka-core:7,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:topic:cs-core:5,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:topic:ka-core:8.a,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:topic:ka-core:8.b,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:topic:ka-core:8.e,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:outcome:cs-core:2,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:outcome:cs-core:4,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:outcome:cs-core:5,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:outcome:cs-core:6,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:outcome:ka-core:12,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md

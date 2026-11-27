@@ -7,3 +7,7 @@
 `python scripts/check_type_language_examples.py` で rustc 1.99.1 と Python 3.13.15 の４結果を再確認。`tests/language-type-check.test.js` の２テストで４条件の全予想、達成、途中復元を検査し、公開版390px幅でも４条件と振り返りの達成を確認した。画面は固定結果を再現し、コンパイラを起動しない。
 
 検査はこの１種類の不適合と２条件に限る。実際のプログラムの作成、任意の型規則、外部の静的解析、自由な説明や、すべての言語の性質を評価しない。成果５の一般的な説明も未評価である。
+
+## 2026-11-28 の再評価
+
+工房の依頼 `workshop-typing-time` で対象の台帳行を再評価した。操作と判定、評価の範囲は[今回の検証記録](workshop-typing-time-audit.md)を参照。

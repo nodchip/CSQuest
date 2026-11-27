@@ -1,5 +1,6 @@
 import {functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
+import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4009,6 +4010,17 @@ export const newEntrances={
    {...scenario('束数と点灯を記録し、別の欄では値がないことも表したいそうです。さらに二つの数を決まった順で持たせます。何を組み合わせますか？',workshopTypedLanternsTrials.built.choices,[workshopTypedLanternsTrials.built.answer],'両方を保つ組、いずれかの状態を表す型、長さも決まった配列を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-built'},
    {...scenario('束数 count の変数、灯りを決める関数、点灯の記録をつなげます。値を受け渡す場所ごとに型を選びましょう。',workshopTypedLanternsTrials.call.choices,[workshopTypedLanternsTrials.call.answer],'引数は束数です。戻り値は点灯するかどうかです。参照の札にも注目します。'),operationTrial:'fpl-workshop-typed-lanterns-call'},
    {...scenario('束数の例とは別に、正負のある数で試します。3で点灯し、−2で消灯したいとき、道具の型を合わせれば十分ですか？',workshopTypedLanternsTrials.legal.choices,[workshopTypedLanternsTrials.legal.answer],'型が合う場合でも、出てきた灯りをひっくり返すと結果が変わります。'),operationTrial:'fpl-workshop-typed-lanterns-legal'},
+  ]},
+ 'workshop-typing-time':{region:'workshop',title:'分かれ道の誤りを見つけて直す',goal:'使う前に調べる言語と使うときに調べる言語を比べ、誤りの場所を直そう。',person:'lira',
+  endingAlt:'工房でリラと旅人が、別々に分かれた木の道具の通り道を点検する。',
+  intro:'灯りの仕掛けに、数と文字を足す分かれ道が残っていました。ふだんはその道を使いません。二つの言語で検査する時点を比べ、点灯に必要な数が得られるように直してください。',
+  lesson:'Rust の例は静的に型を調べるので、通らない分岐の型が合わなくても止まります。Python では使う値の種類に合わない操作を試した時点で TypeError が出ます。静的な検査で値の約束を守りやすくしても、動いた結果が目的に合うかは試します。いろいろな値を試すときは、どの値をどう使うかも決めます。',
+  scenarios:[
+   {...scenario('分岐が真のときだけ数6に文字列「2」を足します。偽でその加算を通らない例を、Rust と Python で比べましょう。',workshopTypingTimeTrials.timing.choices,[workshopTypingTimeTrials.timing.answer],'実行しない式でもコンパイル時に型を調べるか、式を使ったときに調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-timing'},
+   {...scenario('型の不一致は、数6に文字列「2」を足す式で起きています。求めたいのは整数8です。どの式に直しますか？',workshopTypingTimeTrials.repair.choices,[workshopTypingTimeTrials.repair.answer],'何を渡した操作で失敗したかを確認します。文字をつなぐ方法では答えの型が変わります。'),operationTrial:'fpl-workshop-typing-time-repair'},
+   {...scenario('数だけの束数の記録と、試作で数と文字の両方をためる列を使い分けます。二つの言語で選べる方法は何ですか？',workshopTypingTimeTrials.mix.choices,[workshopTypingTimeTrials.mix.answer],'許す要素の型を決める利点と、値が異なるときに使う操作を考えます。'),operationTrial:'fpl-workshop-typing-time-mix'},
+   {...scenario('adjust という調整の名前をまだ定義していません。定義がないまま呼ぶ経路と、呼ばない経路はどうなりますか？',workshopTypingTimeTrials.holes.choices,[workshopTypingTimeTrials.holes.answer],'構文は書けています。名前の定義が見つかるか、いつ調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-holes'},
+   {...scenario('道具の後で仕様を変えます。静的な検査の利点と、実行で調べる必要があることを選びましょう。',workshopTypingTimeTrials.evidence.choices,[workshopTypingTimeTrials.evidence.answer],'型の約束を守れることと、仕様どおりの答えになることを分けます。'),operationTrial:'fpl-workshop-typing-time-evidence'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

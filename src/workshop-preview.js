@@ -1,5 +1,6 @@
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
+import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5057,6 +5058,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-typing-time-timing':{button:'workshop-typing-time-trial',label:'二つの言語と二つの経路を比べる',success:'検査する時点と、実行中に通る経路を区別できました。',run:workshopTypingTimeTrials.timing.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typing-time-repair':{button:'workshop-typing-time-trial',label:'式の札を入れ替えて試す',success:'誤りが出た式を直し、整数8を得られました。',run:workshopTypingTimeTrials.repair.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typing-time-mix':{button:'workshop-typing-time-trial',label:'二つの列の約束を比べる',success:'値の異なる列を作る場合に、共通の型や使う時の判定を選べました。',run:workshopTypingTimeTrials.mix.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typing-time-holes':{button:'workshop-typing-time-trial',label:'未完成の分かれ道を比べる',success:'定義がない場合にどの経路で止まるかを見分けられました。',run:workshopTypingTimeTrials.holes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typing-time-evidence':{button:'workshop-typing-time-trial',label:'検査に向くことを選ぶ',success:'型の検査、仕様を調べる試験、実行中の例外の役割を区別できました。',run:workshopTypingTimeTrials.evidence.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-typed-lanterns-scalar':{button:'workshop-typed-lanterns-trial',label:'基本型の値と操作を比べる',success:'それぞれの型に入る値と使える操作を確認できました。',run:workshopTypedLanternsTrials.scalar.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typed-lanterns-built':{button:'workshop-typed-lanterns-trial',label:'組み合わせた型に入る値を見る',success:'いくつかの基本型を使い、目的に合う型を選べました。',run:workshopTypedLanternsTrials.built.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typed-lanterns-call':{button:'workshop-typed-lanterns-trial',label:'引数・結果・記録の欄をつなぐ',success:'束数の引数から点灯の結果まで、合う型を渡せました。',run:workshopTypedLanternsTrials.call.run,draw:drawNoticeLogicTable},

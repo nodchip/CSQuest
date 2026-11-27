@@ -14,9 +14,10 @@ const groups=[
  {id:'scopelight',title:'同じ名前の光を調べる',quests:['workshop-scopelight-lexical','workshop-scopelight-dynamic','workshop-scopelight-compare']},
  {id:'refactor',title:'仕分け機を整理して受け継ぐ',quests:['workshop-refactor-structure','workshop-refactor-interface','workshop-refactor-migration']},
  {id:'flower',title:'花びらの仕分け機を作る',quests:['workshop-flower-lab']},
- {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns']},
+ {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns','workshop-typing-time']},
 ];
 const prerequisites={
+ 'workshop-typing-time':['workshop-typed-lanterns'],
  'workshop-typed-lanterns':['workshop-debug-repair'],
  'workshop-pure-lists':['workshop-recursion-choice'],
  'workshop-function-seals':['workshop-pure-lists'],

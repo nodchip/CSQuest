@@ -1635,3 +1635,12 @@ FPL-Types:トピック:CS Core:4,workshop-typed-lanterns,検証済み,点灯を�
 FPL-Types:学習成果:CS Core:1,workshop-typed-lanterns,検証済み,基本型と、記録・和・配列などの値を分類し、その型の約束を選ぶ。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
 FPL-Types:学習成果:CS Core:3,workshop-typed-lanterns,検証済み,合わない入口と、型は合うが動作が逆になる箇所を区別する。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
 FPL-Types:学習成果:KA Core:7,workshop-typed-lanterns,検証済み,型に入る値と、引数・結果・欄に許される操作を接続する。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:5,workshop-typing-time,検証済み,同じ加算の不一致について、Rust の事前検査と Python の動的なエラーを比較する。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8a,workshop-typing-time,検証済み,通る経路での型エラーと、通らない経路での静的な不受理を比較する。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8b,workshop-typing-time,検証済み,同じ型の列、型の札を付ける列、異種を持つ Python の列を作る場合の違いを比べる。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8e,workshop-typing-time,検証済み,未定義名を参照する分岐と通らない分岐、その言語で名前を調べる時点を比較する。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:2,workshop-typing-time,検証済み,Rust の型が合わない加算と異種型を Vec<u8> に入れる場合を、型のエラーと対応づける。自由な説明の代替。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:4,workshop-typing-time,検証済み,Rust と Python の型と未定義名、経路が通るかによって検査を分類する。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:5,workshop-typing-time,検証済み,Rust で型検査に通らない未到達の加算を読み、Python で同じ形の未到達分岐なら問題の式を評価しない結果を選ぶ。Rust の該当プログラムは未実行。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:6,workshop-typing-time,検証済み,型が合わない加算に数の式の札を選び、目的の型と値を確かめる。コード自由記述の代替。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:学習成果:KA Core:12,workshop-typing-time,検証済み,早期の誤り検出、列の保守と型の保証、実行時例外や仕様に対する限界を判断する。自由な説明の代替。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合

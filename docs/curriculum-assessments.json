@@ -773,25 +773,29 @@
       }
     },
     "FPL-Types:学習成果:CS Core:4": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-types-language.md",
-      "row_sha256": "f50f925a44ee045617225689e8d324c783bd06182147099f10ff432d9cbb349f",
+      "row_sha256": "56caa256c1d21cc5607a4c3d52867e976aa2930591b1dea17b230dd4b916ec5e",
       "files": {
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2"
+        "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
+        "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
+        "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
       }
     },
     "FPL-Types:学習成果:CS Core:5": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-types-language.md",
-      "row_sha256": "57d550829a608713de6f03408cbff959386cf2174c2789b3c1c6bf767e3ad7d0",
+      "row_sha256": "f9dd496397ebd91175487ce756a4e897f8fba63e0142ff6d228deb836a94f115",
       "files": {
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2"
+        "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
+        "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
+        "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
       }
     },
     "HCI-Accessibility:学習成果:KA Core:6": {
