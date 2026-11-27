@@ -2281,17 +2281,17 @@ MSF-Linear:学習成果:KA Core:8e,MSF,MSF-Linear,学習成果,KA Core,8e,高次
 MSF-Linear:学習成果:KA Core:8f,MSF,MSF-Linear,学習成果,KA Core,8f,PageRank と固有ベクトルの関係,ゲーム内の代替評価を検証済み,三塔の二つの分布を反復し、有限回の結果を、変換で変わらない固有値１の固有ベクトルと区別する。自由な導出は評価外。,coverage-msf-linear.md,68,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8g,MSF,MSF-Linear,学習成果,KA Core,8g,SVD と PCA の幾何的な違い,ゲーム内の代替評価を検証済み,元の行列では一定の第二方向が大きく、中心化した PCA では変動する第一方向を選ぶ。,coverage-msf-linear.md,69,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8h,MSF,MSF-Linear,学習成果,KA Core,8h,SVD を具体例に適用,ゲーム内の代替評価を検証済み,３行２列の光の変換を入出力の単位方向と特異値で表し、第一の成分だけで復元する。,coverage-msf-linear.md,70,原典照合結果は監査記録参照
-MSF-Probability:トピック:CS Core / KA Core:1,MSF,MSF-Probability,トピック,CS Core / KA Core,1,標本空間・事象・確率・条件付き確率・ベイズ則,部分,20・81・651の有限例と、1063で変えられる６個の配分・事象を扱う。一般の標本空間や定理の導出は未評価。,coverage-msf-probability.md,9,原典照合結果は監査記録参照
+MSF-Probability:トピック:CS Core / KA Core:1,MSF,MSF-Probability,トピック,CS Core / KA Core,1,標本空間・事象・確率・条件付き確率・ベイズ則,検証済み,二段階の標本空間と事象を作り、四つの結果の確率を計算する。観測した条件へ絞り、事前確率を変えてベイズの定理で更新する。,coverage-msf-probability.md,9,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:2,MSF,MSF-Probability,トピック,CS Core / KA Core,2,離散確率変数・分布,部分,41・651・653で有限変数と代表分布を比較。一般の分布は未評価。,coverage-msf-probability.md,10,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:3,MSF,MSF-Probability,トピック,CS Core / KA Core,3,連続確率変数・分布,部分,428・654で一様・正規・指数の固定例。一般的な積分や分布は未評価。,coverage-msf-probability.md,11,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:4,MSF,MSF-Probability,トピック,CS Core / KA Core,4,期待値・分散・大数の法則・中心極限定理,部分,41・84・652で固定例と標本数による変化を比較。一般の条件と証明は未評価。,coverage-msf-probability.md,12,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:5,MSF,MSF-Probability,トピック,CS Core / KA Core,5,条件付き分布と条件付き期待値,部分,81・429・651で有限分布や条件付き平均を扱う。連続変数の一般的な計算は未評価。,coverage-msf-probability.md,13,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:6,MSF,MSF-Probability,トピック,CS Core / KA Core,6,計算への応用、確率と統計の違い,部分,264で印の衝突、693で無作為配置の平均、717で確率による予測と固定観測の尤度比較。体系的な比較や一般の応用は未評価。,coverage-msf-probability.md,14,原典照合結果は監査記録参照
-MSF-Probability:学習成果:CS Core:1a,MSF,MSF-Probability,学習成果,CS Core,1a,過程を標本空間・結果の確率・事象に対応づける,部分,651で公平な２枚の札の４結果を扱う。一般の過程は未評価。,coverage-msf-probability.md,20,原典照合結果は監査記録参照
+MSF-Probability:学習成果:CS Core:1a,MSF,MSF-Probability,学習成果,CS Core,1a,過程を標本空間・結果の確率・事象に対応づける,ゲーム内の代替評価を検証済み,一日の雨と雲の印を重ならない四つの結果に写し、印の事象に含まれる結果を選ぶ。枝の確率を掛け、結果に確率を割り当てる。,coverage-msf-probability.md,20,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:1b,MSF,MSF-Probability,学習成果,CS Core,1b,単純な事象の確率を計算,ゲーム内の代替評価を検証済み,二つの箱で、同じ確率を持つ雨の札を過不足なく集め、全体の枚数と比べて 3/6 と 4/6 を得る。,coverage-msf-probability.md,21,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:1c,MSF,MSF-Probability,学習成果,CS Core,1c,二事象の独立性を判定,部分,430で８札の３配置を比較。確率０の条件や一般の場合は未評価。,coverage-msf-probability.md,22,原典照合結果は監査記録参照
-MSF-Probability:学習成果:CS Core:1d,MSF,MSF-Probability,学習成果,CS Core,1d,条件付き確率とベイズ則の適用・説明,部分,20で固定度数表の逆向きの割合を求め、990で秘匿転送模型の依頼値と事前割合を変えて観測後の割合を比較する。一般計算と自由な説明は未評価。,coverage-msf-probability.md,23,原典照合結果は監査記録参照
-MSF-Probability:学習成果:CS Core:2a,MSF,MSF-Probability,学習成果,CS Core,2a,確率変数・指示変数の定義,部分,651で結果への数の対応と指示変数を選ぶ。一般の定義と自由記述は未評価。,coverage-msf-probability.md,24,原典照合結果は監査記録参照
+MSF-Probability:学習成果:CS Core:1d,MSF,MSF-Probability,学習成果,CS Core,1d,条件付き確率とベイズ則の適用・説明,ゲーム内の代替評価を検証済み,二つの事前確率から観測後の確率を求め、逆向きの条件、同時確率、分母が零の条件を比較する。,coverage-msf-probability.md,23,原典照合結果は監査記録参照
+MSF-Probability:学習成果:CS Core:2a,MSF,MSF-Probability,学習成果,CS Core,2a,確率変数・指示変数の定義,ゲーム内の代替評価を検証済み,四つの結果への数の割り当てを試し、雲の印の事象にだけ１を与える指示変数を選ぶ。,coverage-msf-probability.md,24,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:2b,MSF,MSF-Probability,学習成果,CS Core,2b,二つの確率変数の独立性を判定,部分,651で独立・依存・共分散０でも依存する例を比較。一般の分布は未評価。,coverage-msf-probability.md,25,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:2c,MSF,MSF-Probability,学習成果,CS Core,2c,代表的な離散分布を識別,部分,653でベルヌーイ・二項・幾何・ポアソンの固定条件を比較。他の条件と一般の識別は未評価。,coverage-msf-probability.md,26,原典照合結果は監査記録参照
 MSF-Probability:学習成果:CS Core:3a,MSF,MSF-Probability,学習成果,CS Core,3a,代表的な連続分布を識別,部分,654で一様・正規・指数の固定条件を比較。一般の識別は未評価。,coverage-msf-probability.md,27,原典照合結果は監査記録参照

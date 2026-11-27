@@ -28,7 +28,7 @@ async page=>{
    const quest=p.getByRole('button',{name:/似た観測が隣り合う地図を作る/});
    const open=async()=>{
     await click('#observatory-open-quests');
-    const group=p.getByRole('button',{name:/観測の地図を育てる/});
+    const group=p.getByRole('button',{name:/観測の地図と雲の印を調べる/});
     while(!await group.count()){
      const next=p.getByRole('button',{name:'次の種類 →'});
      if(!await next.count())throw Error('observatory quest group missing');

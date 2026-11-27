@@ -18,6 +18,7 @@ import {outputTrials} from './garden-output-works.js';
 import {bendTrials} from './garden-bend-path.js';
 import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
+import {weatherTrials} from './observatory-cloud-model.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2357,6 +2358,18 @@ export const newEntrances={
    {...scenario('青い袋１つに種の小袋２つと球根１個、赤い袋１つに種の小袋１つと球根３個が入ります。全部で種の小袋が10、球根が15個です。青を x 袋、赤を y 袋として、二つの式を選びましょう。',supplyTrials.crops.choices,[supplyTrials.crops.answer],'式の左辺は、同じ品物について青い袋の分と赤い袋の分を足します。右辺はその品物の合計です。'),operationTrial:'msf-supply-crops'},
    {...scenario('別の係の報告には、色を合わせると袋が７つ、球根は15個とあります。青を x 袋、赤を y 袋として、この報告に合う二つの式を選びましょう。',supplyTrials.count.choices,[supplyTrials.count.answer],'袋だけを数える式では、中身の個数にかかわらず袋を一つずつ数えます。'),operationTrial:'msf-supply-count'},
    {...scenario('種の小袋は１つに種が２粒ずつ入ります。元の報告は 2x+y=10。別の係が粒を数え、20粒と報告した場合と21粒と報告した場合を比べます。どの説明が正しいですか？',supplyTrials.reconcile.choices,[supplyTrials.reconcile.answer],'報告の単位をそろえ、元の式の両辺を２倍した式と比べます。球根の報告にも合う組を確かめます。'),operationTrial:'msf-supply-reconcile'},
+  ]},
+ 'observatory-cloud-model':{region:'observatory',title:'雲の印から雨の見込みを求める',goal:'雨と雲の印の確率を組み合わせ、印を見たあとの雨の見込みを求める',person:'sena',
+  endingAlt:'セナと仲間が山の観測所で雲の印を刺しゅうした旗を掛ける',
+  intro:'雲の印が出たら、雨に備える目安を知らせたいんだ。同じ印でも、山の雨が増えたときに見込みが変わるかどうか、二つの模型で確かめよう。',
+  lesson:'標本空間は起こりうる結果を集めたものです。条件に合う結果だけに絞ると、確率を測る全体も変わります。ベイズの定理は、観測前の割合と、各場合に観測が起こる確率を組み合わせて、観測後の割合を求めます。',
+  scenarios:[
+   {...scenario('一日ごとに雨の有無を記録し、その日に「雲の印」も出たか確かめます。この模型の起こりうる結果と、「雲の印あり」という事象を、どうまとめますか？',weatherTrials.sample.choices,[weatherTrials.sample.answer],'雨と印の有無を組にすると、結果が重ならず、一日の記録を表せます。'),operationTrial:'msf-cloud-sample'},
+   {...scenario('初めの模型では、雨が降る確率は 1/5 です。雲の印が出る確率は、雨の日が 3/4、雨でない日が 1/4 です。雨かどうかをまだ知らない日に、印が出る確率は？',weatherTrials.masses.choices,[weatherTrials.masses.answer],'雨で印が出る場合と、雨なしで印が出る場合を分けて、二つの確率を足します。'),operationTrial:'msf-cloud-masses'},
+   {...scenario('雲の印が出ました。初めの模型で、印の出た日だけに絞ると、そのうち雨の日の割合はどれですか？',weatherTrials.update.choices,[weatherTrials.update.answer],'印の出る全体を分母にし、その中の雨と印の両方を満たす部分を分子にします。'),operationTrial:'msf-cloud-update'},
+   {...scenario('雨が増える季節を考えます。雨の確率は 3/5 で、雲の印の出方は前と同じです。雨なら 3/4、雨でないなら 1/4 で印が出ます。印が出たあとの雨の見込みは？',weatherTrials.newPrior.choices,[weatherTrials.newPrior.answer],'雨と雨なしの割合を変え、どちらの道筋で印が出るかを計算し直します。'),operationTrial:'msf-cloud-new-prior'},
+   {...scenario('雲の印の出る日を数えるため、一日の結果に数を付け、日ごとの値を足します。「雲の印あり」の回数を得るには、どの割り当てを使いますか？',weatherTrials.indicator.choices,[weatherTrials.indicator.answer],'雨かどうかに関係なく、雲の印が出た結果だけを１とします。'),operationTrial:'msf-cloud-indicator'},
+   {...scenario('模型には、雨でも雨なしでも出る確率が０の「金の印」があります。もし金の印を見た場合、この模型で、雨になる条件付き確率はいくつですか？',weatherTrials.impossible.choices,[weatherTrials.impossible.answer],'割合を作るには、条件にした結果が起こる確率を分母にします。分母が０の比は定まりません。'),operationTrial:'msf-cloud-impossible'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

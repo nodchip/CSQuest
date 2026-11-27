@@ -638,3 +638,7 @@ MSF-Linear:outcome:ka-core:7.h,garden-mirror-directions,docs/garden-mirror-direc
 MSF-Linear:outcome:cs-core:1.b,garden-delivery-ledger,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,docs/garden-delivery-ledger-audit.md
 MSF-Linear:outcome:ka-core:3.e,garden-delivery-ledger,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,docs/garden-delivery-ledger-audit.md
 MSF-Probability:outcome:cs-core:1.b,observatory-probability-weather,docs/msf-probability-cards-audit.md,tests/endgame-probability.test.js,docs/msf-probability-cards-audit.md
+MSF-Probability:topic:cs-core:1,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
+MSF-Probability:outcome:cs-core:1.a,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
+MSF-Probability:outcome:cs-core:1.d,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
+MSF-Probability:outcome:cs-core:2.a,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md

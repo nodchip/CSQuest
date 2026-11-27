@@ -1213,3 +1213,7 @@ MSF-Linear:学習成果:KA Core:7g,garden-mirror-directions,検証済み,二次�
 MSF-Linear:学習成果:KA Core:7h,garden-mirror-directions,検証済み,二つの固有ベクトルの順序を変え、基底順に合わせた対角行列を選ぶ。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
 MSF-Linear:学習成果:CS Core:1b,garden-delivery-ledger,検証済み,実数ベクトルの和と実数倍について、交換・結合、単位元と逆元、二つの分配、実数倍の結合・単位元、閉性を三次元の例と一般の成分操作で確認する。,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:3e,garden-delivery-ledger,検証済み,種・球根・袋の報告から同じ単位の項を集めて二つの式を選び、解を荷物の数に戻して一致と矛盾を確かめる。,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,実装時の教材照合
+MSF-Probability:トピック:CS Core / KA Core:1,observatory-cloud-model,検証済み,二段階の標本空間と事象を作り、四つの結果の確率を計算する。観測した条件へ絞り、事前確率を変えてベイズの定理で更新する。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:1a,observatory-cloud-model,検証済み,一日の雨と雲の印を重ならない四つの結果に写し、印の事象に含まれる結果を選ぶ。枝の確率を掛け、結果に確率を割り当てる。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:1d,observatory-cloud-model,検証済み,二つの事前確率から観測後の確率を求め、逆向きの条件、同時確率、分母が零の条件を比較する。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:2a,observatory-cloud-model,検証済み,四つの結果への数の割り当てを試し、雲の印の事象にだけ１を与える指示変数を選ぶ。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合

@@ -18,6 +18,7 @@ import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works
 import {bendTrials,drawGardenBend} from './garden-bend-path.js';
 import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
+import {weatherTrials,drawWeatherWeights} from './observatory-cloud-model.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4969,6 +4970,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-cloud-sample':{button:'observatory-cloud-model-trial',label:'一日の結果を並べる',success:'起こりうる結果と雲の印の事象を分けられました',run:weatherTrials.sample.run},
+ 'msf-cloud-masses':{button:'observatory-cloud-model-trial',label:'二つの道筋の確率を合わせる',success:'印の確率を求められました',run:weatherTrials.masses.run,draw:drawWeatherWeights},
+ 'msf-cloud-update':{button:'observatory-cloud-model-trial',label:'印の出た中で雨の割合を求める',success:'印を観測したあとの確率を求められました',run:weatherTrials.update.run,draw:drawWeatherWeights},
+ 'msf-cloud-new-prior':{button:'observatory-cloud-model-trial',label:'雨が増えた季節で計算し直す',success:'観測前の割合を変えて比べられました',run:weatherTrials.newPrior.run,draw:drawWeatherWeights},
+ 'msf-cloud-indicator':{button:'observatory-cloud-model-trial',label:'四つの結果に数を付ける',success:'雲の印を数える指示変数を作れました',run:weatherTrials.indicator.run},
+ 'msf-cloud-impossible':{button:'observatory-cloud-model-trial',label:'金の印の確率を確かめる',success:'確率が零の条件で比が定まらないことを確かめられました',run:weatherTrials.impossible.run,draw:drawWeatherWeights},
  'msf-supply-add':{button:'garden-delivery-ledger-trial',label:'成分ごとに矢印を足す',success:'足し算の順と括弧を変えた結果を比べられました',run:supplyTrials.add.run},
  'msf-supply-scalar':{button:'garden-delivery-ledger-trial',label:'選んだ方法で倍率を掛ける',success:'実数倍を分配する決まりを確かめられました',run:supplyTrials.scalar.run},
  'msf-supply-limits':{button:'garden-delivery-ledger-trial',label:'０倍と１倍を比べる',success:'成分ごとに成り立つ性質を見分けられました',run:supplyTrials.limits.run},
