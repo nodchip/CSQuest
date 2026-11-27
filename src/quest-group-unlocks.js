@@ -60,7 +60,8 @@ const chains={
   ['analysis-tools'],
   ['machine-code'],
   ['advanced-constructs'],
-  ['language-choices']
+  ['language-choices'],
+  ['formal-rules']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

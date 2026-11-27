@@ -1,3 +1,4 @@
+import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
@@ -5327,6 +5328,16 @@ export const newEntrances={
    {...scenario("別の言語の関数を呼ぶには、どんな情報を合わせますか？",workshopSystemLibraryLinksTrials.call.choices,[workshopSystemLibraryLinksTrials.call.answer],"名前と値の受渡しを別々に考えます。"),operationTrial:"fpl-workshop-system-library-links-call"},
    {...scenario("文字を渡すと、strlenは何を数えますか？",workshopSystemLibraryLinksTrials.representation.choices,[workshopSystemLibraryLinksTrials.representation.answer],"バイトと文字は同じとは限らず、最初のゼロが区切りです。"),operationTrial:"fpl-workshop-system-library-links-representation"},
    {...scenario("別のOSでも外部の機能を利用したい場合、何を調べますか？",workshopSystemLibraryLinksTrials.portability.choices,[workshopSystemLibraryLinksTrials.portability.answer],"読み込む場所と値の意味、失敗する場合を分けます。"),operationTrial:"fpl-workshop-system-library-links-portability"},
+  ]},
+ 'workshop-rules-and-storage':{region:'workshop',title:"札の形と、箱の値が変わる規則を調べる",goal:"名前と箱のつながりから、札がどの値を読み書きするか追おう。",person:'lira',
+  endingAlt:"見習いが二つの名前から同じ箱に伸びた線をたどり、次の操作の灯りをつける。",
+  intro:"工房で、箱の値を一つ増やす札を作ります。札の形だけを確かめる場面と、名前を手がかりに箱を動かす場面を区別し、引き続き繰り返しの規則も調べます。",
+  lesson:"構文は札をどう書くか、意味は実行したとき何が起きるかを決めます。操作的意味論では、名前を場所へ結ぶ環境、そこに値を記録する記憶、次に実行する命令の変化を規則で表します。",
+  scenarios:[
+   {...scenario("三枚の札のうち、代入を表す決められた書き方に合うのはどれですか？",workshopRulesAndStorageTrials.syntax.choices,[workshopRulesAndStorageTrials.syntax.answer],"まず、書込み先、代入の印、右に書く式の形を見ます。"),operationTrial:"fpl-workshop-rules-and-storage-syntax"},
+   {...sequence("lampの値を1増やす手順を順番に選び、箱の変化を調べます。",workshopRulesAndStorageTrials.allocation.choices,workshopRulesAndStorageTrials.allocation.answer,"読み取った値から新しい値を作り、その後で書きます。"),operationTrial:"fpl-workshop-rules-and-storage-allocation"},
+   {...scenario("内側の環境でlampは箱Bを指し、sharedは変わらず箱Aを指します。何を読みますか？",workshopRulesAndStorageTrials.environments.choices,[workshopRulesAndStorageTrials.environments.answer],"名前の結び付きと、箱に入った値を区別します。"),operationTrial:"fpl-workshop-rules-and-storage-environments"},
+   {...scenario("値が正のときだけ1を引く繰り返しでは、2から始めるとどの順に進みますか？",workshopRulesAndStorageTrials.loops.choices,[workshopRulesAndStorageTrials.loops.answer],"値を減らした後も条件を確かめます。"),operationTrial:"fpl-workshop-rules-and-storage-loops"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
