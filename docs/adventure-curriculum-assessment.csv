@@ -1868,3 +1868,6 @@ FPL-Parallel:トピック:CS Core:5h,workshop-guarded-tray,検証済み,箱に�
 FPL-Parallel:学習成果:CS Core:4,workshop-guarded-tray,検証済み,同じ鍵で条件と操作を囲み、箱が空なら条件待ち、通知で再検査とする固定構成を試す。,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,実装時の教材照合
 FPL-Parallel:トピック:KA Core:8,workshop-ordered-memory,検証済み,逐次一貫と release/acquire の条件を確認し、Clang が対象ごとに保つ順序を異なる命令で検査する。,docs/workshop-ordered-memory-audit.md,tests/workshop-ordered-memory.test.js,実装時の教材照合
 FPL-Parallel:学習成果:CS Core:1,workshop-ordered-memory,検証済み,二つのスレッドの順を保つ全体順を列挙し、普通の競合と、原子操作・release/acquire で同期する対策を選ぶ。,docs/workshop-ordered-memory-audit.md,tests/workshop-ordered-memory.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core・例:2d,workshop-joined-batches,検証済み,同じ二乗を互いに重ならない二つの範囲に適用し、部分結果を使う。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5d,workshop-joined-batches,検証済み,二つの枝を作り両方を待ってから先へ進む。開始と合流を実際の Rust のスレッドで照合する。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合
+FPL-Parallel:トピック:KA Core:7,workshop-joined-batches,検証済み,独立なデータへの変換と集約、二要素ずつの展開、余りと順の違いを固定の入力で検証する。,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,実装時の教材照合

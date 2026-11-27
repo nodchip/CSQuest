@@ -1294,3 +1294,6 @@ FPL-Parallel:topic:cs-core:5.h,workshop-guarded-tray,docs/workshop-guarded-tray-
 FPL-Parallel:outcome:cs-core:4,workshop-guarded-tray,docs/workshop-guarded-tray-audit.md,tests/workshop-guarded-tray.test.js,docs/workshop-guarded-tray-audit.md
 FPL-Parallel:topic:ka-core:8,workshop-ordered-memory,docs/workshop-ordered-memory-audit.md,tests/workshop-ordered-memory.test.js,docs/workshop-ordered-memory-audit.md
 FPL-Parallel:outcome:cs-core:1,workshop-ordered-memory,docs/workshop-ordered-memory-audit.md,tests/workshop-ordered-memory.test.js,docs/workshop-ordered-memory-audit.md
+FPL-Parallel:topic:cs-core:2.d,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md
+FPL-Parallel:topic:cs-core:5.d,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md
+FPL-Parallel:topic:ka-core:7,workshop-joined-batches,docs/workshop-joined-batches-audit.md,tests/workshop-joined-batches.test.js,docs/workshop-joined-batches-audit.md

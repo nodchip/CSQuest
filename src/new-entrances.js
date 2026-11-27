@@ -79,6 +79,7 @@ import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
+import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4876,6 +4877,16 @@ export const newEntrances={
    {...scenario('C の通常の共有変数に同期なく競合する場合、逐次一貫の原子操作を使う場合、relaxed の原子操作を使う場合で何が違いますか？',workshopOrderedMemoryTrials.conflicts.choices,[workshopOrderedMemoryTrials.conflicts.answer],'原子的にアクセスできることと、全体の順を保証することを分けます。'),operationTrial:'fpl-workshop-ordered-memory-conflicts'},
    {...scenario('準備完了を読んだあと、その前に書いた値も読めるようにします。値と準備完了をどの順と方法で書き、どう読みますか？',workshopOrderedMemoryTrials.publish.choices,[workshopOrderedMemoryTrials.publish.answer],'値を書いたあとに合図を送り、その書込みを受け取ります。'),operationTrial:'fpl-workshop-ordered-memory-publish'},
    {...scenario('同じソースを Clang で AArch64 と x86-64 向けに出力したものを比べます。どの命令が使われ、順の保証はどう扱われますか？',workshopOrderedMemoryTrials.targets.choices,[workshopOrderedMemoryTrials.targets.answer],'対象にある命令ごとの規則を使います。'),operationTrial:'fpl-workshop-ordered-memory-targets'},
+  ]},
+ 'workshop-joined-batches':{region:'workshop',title:'二つの作業場で灯りの強さを計算する',goal:'範囲を分けて計算し、両方がそろってから合計しよう。',person:'lira',
+  endingAlt:'旅人とリラが別々の作業場で灯りをそろえ、奥の一つの台に両方の結果を運ぶ。',
+  intro:'八つの灯りの値をそれぞれ二乗し、その合計が必要です。範囲を分け、別の係に頼んでください。両方の結果を受け取る時点と、一度に二つの値を処理する繰返しも確かめましょう。',
+  lesson:'データ並列では、同じ変換を別々の要素や区間に適用します。cobegin と coend のような開始・合流の構文では、全ての枝の完了を待って結果を使います。繰返しを展開して一回に複数を扱うときは、最後に余る要素も処理します。部分を合成する順を変えるには、演算の性質を確かめます。',
+  scenarios:[
+   {...scenario('二つの係で別々に計算し、両方の合計を使います。一方だけ先に終えた場合、全体の計算はいつ始めますか？',workshopJoinedBatchesTrials.fork.choices,[workshopJoinedBatchesTrials.fork.answer],'開始を分けることと、結果を使う時点を分けます。'),operationTrial:'fpl-workshop-joined-batches-fork'},
+   {...scenario('八つの値を二乗し、部分の合計を求めます。どの範囲を使い、変換をどう適用しますか？',workshopJoinedBatchesTrials.parallel.choices,[workshopJoinedBatchesTrials.parallel.answer],'要素ごとの操作が独立に行えるか考えます。'),operationTrial:'fpl-workshop-joined-batches-parallel'},
+   {...scenario('一回で二要素ずつ計算する繰返しを作ります。八つ、七つ、空のときに、最後はどう扱いますか？',workshopJoinedBatchesTrials.unroll.choices,[workshopJoinedBatchesTrials.unroll.answer],'二つそろわない最後の要素を見落とさないようにします。'),operationTrial:'fpl-workshop-joined-batches-unroll'},
+   {...scenario('二人の部分結果は30と174でした。それを足したり引いたりします。先に使う結果を入れ替えても同じですか？',workshopJoinedBatchesTrials.operator.choices,[workshopJoinedBatchesTrials.operator.answer],'部分をどう合成するかで結果が変わるか確かめます。'),operationTrial:'fpl-workshop-joined-batches-operator'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

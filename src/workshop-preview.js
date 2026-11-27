@@ -79,6 +79,7 @@ import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
 import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
+import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5136,6 +5137,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-joined-batches-fork':{button:'workshop-joined-batches-trial',label:'二つの仕事を始め、終わるまで合流で待つ',success:'二つの部分がそろった時点を見つけられました。',run:workshopJoinedBatchesTrials.fork.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-joined-batches-parallel':{button:'workshop-joined-batches-trial',label:'同じ操作を別々の範囲に適用する',success:'重なりのない範囲から二つの部分結果を得られました。',run:workshopJoinedBatchesTrials.parallel.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-joined-batches-unroll':{button:'workshop-joined-batches-trial',label:'繰返しを展開し、余りも計算する',success:'最後の余りを処理して、元の合計を保てました。',run:workshopJoinedBatchesTrials.unroll.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-joined-batches-operator':{button:'workshop-joined-batches-trial',label:'部分結果を結ぶ演算を比較する',success:'足し算と引き算で順の条件が違うことを確かめられました。',run:workshopJoinedBatchesTrials.operator.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-ordered-memory-sequential':{button:'workshop-ordered-memory-trial',label:'各スレッドの順を保つ全体順を並べる',success:'六通りの順で、少なくとも一人が1を読むことを確かめました。',run:workshopOrderedMemoryTrials.sequential.run,draw:drawNoticeLogicTable},
  'fpl-workshop-ordered-memory-conflicts':{button:'workshop-ordered-memory-trial',label:'通常の競合と原子操作の保証を区別する',success:'原子性、逐次一貫性、通常の競合を別々に扱えました。',run:workshopOrderedMemoryTrials.conflicts.run,draw:drawNoticeLogicTable},
  'fpl-workshop-ordered-memory-publish':{button:'workshop-ordered-memory-trial',label:'release と acquire で値を受け渡す',success:'合図の順を使って先に書いた値を受け取れました。',run:workshopOrderedMemoryTrials.publish.run,draw:drawNoticeLogicTable},
