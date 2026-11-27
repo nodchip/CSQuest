@@ -97,6 +97,17 @@ class CoverageInventoryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_assessments(root, [r for r in rows if r['候補ID'] != row['候補ID']], assessments, audits)
 
+    def test_scope_counts_repeated_fpl_type_wording_once(self):
+        manifest = Path(__file__).resolve().parents[1] / 'docs' / 'curriculum-scope.csv'
+        with manifest.open(encoding='utf-8', newline='') as source:
+            rows = {row['source_id']: row for row in csv.DictReader(source)}
+        canonical = rows['FPL-Types:topic:cs-core:6.c']
+        repeated = rows['FPL-Types:topic:cs-core:6.f']
+        self.assertEqual(canonical['role'], 'target')
+        self.assertEqual(repeated['role'], 'duplicate')
+        self.assertEqual(repeated['equivalent_to'], canonical['source_id'])
+        self.assertNotEqual(repeated['source_sha256'], canonical['source_sha256'])
+
     def test_checked_in_draft_matches_current_ledger(self):
         root = Path(__file__).resolve().parents[1]
         with (root / 'docs/curriculum-inventory-draft.csv').open(encoding='utf-8-sig', newline='') as source:

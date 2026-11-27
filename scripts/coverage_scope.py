@@ -40,6 +40,7 @@ COMBINED_CHILDREN = {
 SUPPLEMENTED_BODIES = {('GIT-Simulation', '1'), ('GIT-Immersion', '5'), ('GIT-Immersion', '6')}
 UNNUMBERED_EXAMPLE = 'OS-SEP:トピック:KA Core・例:例示-プライバシー'
 DUPLICATES = {
+    'FPL-Types:topic:cs-core:6.f': 'FPL-Types:topic:cs-core:6.c',
     'FPL-Pragmatics:topic:non-core:6': 'FPL-Pragmatics:topic:non-core:3.b',
     'GIT-Animation:topic:ka-core:2.d': 'GIT-Animation:topic:ka-core:2.b',
     'PDC-Evaluation:outcome:ka-core:11': 'PDC-Evaluation:outcome:ka-core:10',
@@ -139,6 +140,7 @@ def make_manifest(source, inventory, areas):
     }
     rows = []
     linked = set()
+    source_text = {}
     standalone = {'topic': set(), 'outcome': set()}
     exceptions = defaultdict(set)
     for unit, entry, path, status, candidates in audit_rows(source, inventory):
@@ -146,6 +148,7 @@ def make_manifest(source, inventory, areas):
         kind, tier = entry['kind'], entry['tier']
         identifier = source_id(unit, kind, tier, path)
         namespace = (unit, number)
+        source_text[identifier] = entry['text']
         if identifier not in parents:
             role = 'target'
         elif namespace in (TOPIC_BODIES if kind == 'topic' else OUTCOME_BODIES):
@@ -186,7 +189,12 @@ def make_manifest(source, inventory, areas):
     for duplicate, canonical in DUPLICATES.items():
         first = by_id[canonical]
         second = by_id[duplicate]
-        if first['role'] != 'target' or first['source_sha256'] != second['source_sha256']:
+        # Keep each source hash exact. Allow the two spellings of ad hoc in the repeat.
+        first_text = source_text[canonical].replace('ad-hoc', 'ad hoc')
+        second_text = source_text[duplicate].replace('ad-hoc', 'ad hoc')
+        fields = ('unit', 'kind', 'tier')
+        if (first['role'] != 'target' or first_text != second_text
+                or any(first[field] != second[field] for field in fields)):
             raise ValueError(f'{duplicate}: source no longer matches {canonical}')
     # This example is described in the prose between the lists on printed p. 215.
     # Preserve the ledger link without adding an independent numbered target.
