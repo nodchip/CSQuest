@@ -1260,3 +1260,4 @@ MSF-Statistics:トピック:KA Core:4,observatory-pattern-summary,検証済み,�
 MSF-Statistics:学習成果:KA Core:4f,observatory-pattern-summary,検証済み,共分散を二つの標準偏差の積で割り、正の相関の強さを散布図と比べる。片方の単位を変えたときの相関も確認する。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
 MSF-Statistics:学習成果:KA Core:5a,observatory-pattern-summary,検証済み,直交射影の二乗和から、残差の最小化が射影に残る分散の最大化になる過程を選ぶ。共分散行列の固有方向から第一主成分を決める。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
 MSF-Statistics:学習成果:KA Core:5c,observatory-pattern-summary,検証済み,相関のある四点では一方向が分散の８割を保ち、等方的な四点ではどの方向も半分しか保たない。分散の集中具合から次元を減らせる条件を判断する。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:3,observatory-sample-plans,検証済み,区域別の無作為抽出と重み、標本の偏りと十分性、二つの事前分布と信頼区間の解釈を比較。固定模型の代替評価。,docs/observatory-sample-plans-audit.md,tests/observatory-sample-plans.test.js,実装時の教材照合

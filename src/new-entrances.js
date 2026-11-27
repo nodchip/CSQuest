@@ -28,6 +28,7 @@ import {summaryTrials} from './observatory-wind-records.js';
 import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials} from './observatory-curve-fit.js';
 import {patternSummaryTrials} from './observatory-pattern-summary.js';
+import {samplePlanTrials} from './observatory-sample-plans.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2489,6 +2490,17 @@ export const newEntrances={
    {...scenario('別の日の記録は、中心を引くと (−2,−2)、(−2,2)、(2,−2)、(2,2) でした。二つの分散が同じで共分散が零です。このデータを一本に写すとき、どの向きならよく再現できますか？',patternSummaryTrials.isotropic.choices,[patternSummaryTrials.isotropic.answer],'縦、横、斜めに広がりを比べます。共分散行列の二つの固有値が同じだとどうなるか考えます。'),operationTrial:'msf-pattern-isotropic'},
    {...scenario('今度は風の記録を日付順に並べます。２、２、２、８、２、２、２でした。４日目を中心に、３日と５日の幅で別々に移動平均を取ります。真ん中の値はどう変わりますか？',patternSummaryTrials.smoothing.choices,[patternSummaryTrials.smoothing.answer],'８を含む３日分、５日分をそれぞれ足して、日数で割ります。'),operationTrial:'msf-pattern-smoothing'},
    {...scenario('観測所は毎日、その日の終わりに風の知らせを出します。今日の知らせに、見たばかりの風をならした値を入れるとき、どの計算なら今日中にできますか？',patternSummaryTrials.live.choices,[patternSummaryTrials.live.answer],'知らせを書く時点までに観測できる範囲だけを使います。'),operationTrial:'msf-pattern-live'},
+  ]},
+ 'observatory-sample-plans':{region:'observatory',title:'尾根と谷から記録を選ぶ',goal:'雨の日の割合をどの記録から推定し、結果をどう説明するか決める',person:'sena',
+  endingAlt:'セナと仲間が観測所の階段で尾根と谷の二人の届け手から観測記録を受け取る',
+  intro:'山の雨の記録が、尾根と谷から届くよ。片方の記録だけで山全体を説明できるかな。どの日を選ぶかと、調べた結果をどう伝えるかを決めよう。',
+  lesson:'標本を選ぶときは、知りたい全体を覆い、地域ごとの割合や観測の重複を確かめます。頻度主義の区間は、標本を取り直したときの手順の性質を表します。ベイズ推定では、事前分布と観測の尤度を合わせ、未知の値の事後分布を求めます。',
+  scenarios:[
+   {...scenario('尾根の12日分、谷の４日分を合わせた16日を知りたいそうです。今は８日分の詳しい記録を選べます。尾根と谷で雨の日の割合が違うかもしれないとき、どの選び方を採用しますか？',samplePlanTrials.design.choices,[samplePlanTrials.design.answer],'どちらの区域の日も選べるようにします。標本と元の区域で日数の比が同じか確かめます。'),operationTrial:'msf-sample-design'},
+   {...scenario('尾根から選んだ４日のうち１日、谷の４日のうち３日が雨でした。全16日のうち尾根が12日、谷が４日です。区域ごとの値を使い、全体の雨の日の割合をどう推定しますか？',samplePlanTrials.weights.choices,[samplePlanTrials.weights.answer],'それぞれの区域で雨の割合を出し、その区域が全体でどれだけの日数を占めるかを掛けます。'),operationTrial:'msf-sample-weights'},
+   {...scenario('次の観測では、尾根の記録がまだ少なく、谷の同じ日を何人も報告していることが分かりました。山全体の推定に必要な精度に近づけるには、何を確かめて記録を増やしますか？',samplePlanTrials.adequacy.choices,[samplePlanTrials.adequacy.answer],'同じ日の写しを足す方法と、まだ調べていない別の日を無作為に選ぶ方法では、何が違うか考えます。'),operationTrial:'msf-sample-adequacy'},
+   {...scenario('別の季節の模型では、一日ごとに独立に、同じ未知の確率 p で雨が降ると仮定します。p に対して Beta(2,2) という事前分布を置き、雨６日、雨なし２日を観測しました。観測後の分布は？',samplePlanTrials.posterior.choices,[samplePlanTrials.posterior.answer],'雨の回数を最初の形の値に、雨なしの回数を二番目の形の値に加えます。'),operationTrial:'msf-sample-posterior'},
+   {...scenario('未知の雨の確率について、頻度主義の95％信頼区間と、ベイズで観測した後の確率を考えます。どんな問いに答える手順ですか？',samplePlanTrials.interpretation.choices,[samplePlanTrials.interpretation.answer],'前の信頼区間では何を繰り返したか、ベイズの模型では何に確率を付けたかを比べます。'),operationTrial:'msf-sample-interpretation'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -28,6 +28,7 @@ import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-w
 import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
+import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4979,6 +4980,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-sample-design':{button:'observatory-sample-plans-trial',label:'二つの区域から日を選ぶ',success:'尾根と谷の両方から記録を集められました',run:samplePlanTrials.design.run},
+ 'msf-sample-weights':{button:'observatory-sample-plans-trial',label:'区域の大きさに合わせて集計する',success:'母集団での区域の割合を使って推定できました',run:samplePlanTrials.weights.run,draw:drawSamplingCounts},
+ 'msf-sample-adequacy':{button:'observatory-sample-plans-trial',label:'重複と取りこぼしを調べる',success:'件数と標本の選び方を確かめられました',run:samplePlanTrials.adequacy.run},
+ 'msf-sample-posterior':{button:'observatory-sample-plans-trial',label:'事前分布に観測を加える',success:'観測後の雨の確率の分布を求められました',run:samplePlanTrials.posterior.run},
+ 'msf-sample-interpretation':{button:'observatory-sample-plans-trial',label:'二つの推論の問いを比べる',success:'被覆率と事後確率の意味を比べられました',run:samplePlanTrials.interpretation.run},
  'msf-pattern-correlation':{button:'observatory-pattern-summary-trial',label:'共分散を標準偏差で割る',success:'二つの測定値の相関を求められました',run:patternSummaryTrials.correlation.run,draw:drawObservationPattern},
  'msf-pattern-objective':{button:'observatory-pattern-summary-trial',label:'軸に写る成分と残差を比べる',success:'主成分分析で小さくする誤差を確かめられました',run:patternSummaryTrials.objective.run},
  'msf-pattern-directions':{button:'observatory-pattern-summary-trial',label:'選んだ軸に点を写す',success:'最も多くの分散を残す軸を確かめられました',run:patternSummaryTrials.directions.run,draw:drawObservationPattern},

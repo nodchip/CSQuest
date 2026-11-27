@@ -2318,7 +2318,7 @@ MSF-Statistics:学習成果:CS Core:2a,MSF,MSF-Statistics,学習成果,CS Core,2
 MSF-Statistics:学習成果:CS Core:2b,MSF,MSF-Statistics,学習成果,CS Core,2b,最尤推定値の計算,ゲーム内の代替評価を検証済み,８回中６回点灯した順序に対して尤度を作り、傾きが零になる 3/4 と端を比べる。８回全て消灯した場合には端の０を選ぶ。,coverage-msf-statistics.md,25,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2c,MSF,MSF-Statistics,学習成果,CS Core,2c,最大事後推定と正則化最小二乗,ゲーム内の代替評価を検証済み,正規事前分布の負の対数密度から係数の二乗の罰を導き、最尤の係数１と最大事後の係数 1/2 を比較する。,coverage-msf-statistics.md,26,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2d,MSF,MSF-Statistics,学習成果,CS Core,2d,不確実性の尺度として信頼区間を計算,ゲーム内の代替評価を検証済み,母標準偏差が既知の z 区間と、未知で自由度８の t 区間の幅と両端を求め、繰り返し標本を取ったときの被覆率を確認する。,coverage-msf-statistics.md,27,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:3,MSF,MSF-Statistics,学習成果,KA Core,3,標本抽出・偏り・十分性・ベイズと頻度主義の解釈,部分,112で集団の構成、497で事前・事後分布を比較。一般の抽出・十分性と体系的な解釈は未評価。,coverage-msf-statistics.md,28,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:3,MSF,MSF-Statistics,学習成果,KA Core,3,標本抽出・偏り・十分性・ベイズと頻度主義の解釈,ゲーム内の代替評価を検証済み,区域別の無作為抽出と重み、標本の偏りと十分性、二つの事前分布と信頼区間の解釈を比較。固定模型の代替評価。,coverage-msf-statistics.md,28,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:4a,MSF,MSF-Statistics,学習成果,KA Core,4a,多変量の最尤推定を最小二乗として定式化,ゲーム内の代替評価を検証済み,二つの説明変数と切片を使い、正規密度の積の対数からベクトルの残差二乗和を最小にする式を選ぶ。,coverage-msf-statistics.md,29,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:4b,MSF,MSF-Statistics,学習成果,KA Core,4b,最尤推定値の幾何学的性質,ゲーム内の代替評価を検証済み,予測は列空間にあり、残差と三つの列との内積は全て零になる。係数の変更が残差二乗和を増やすことを確認する。,coverage-msf-statistics.md,30,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:4c,MSF,MSF-Statistics,学習成果,KA Core,4c,線形回帰の最尤解の導出と計算,ゲーム内の代替評価を検証済み,正規方程式から、三つの列の内積と右辺を比べ、対角の各成分で割って三つの係数を求める。,coverage-msf-statistics.md,31,原典照合結果は監査記録参照
