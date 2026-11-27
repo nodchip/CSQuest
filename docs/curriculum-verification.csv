@@ -1379,3 +1379,4 @@ FPL-Pragmatics:topic:non-core:3,workshop-consistent-defaults,docs/workshop-consi
 FPL-Pragmatics:topic:non-core:3.a,workshop-consistent-defaults,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,docs/workshop-consistent-defaults-audit.md
 FPL-Pragmatics:outcome:non-core:1,workshop-consistent-defaults,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,docs/workshop-consistent-defaults-audit.md
 FPL-Pragmatics:outcome:non-core:2,workshop-consistent-defaults,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,docs/workshop-consistent-defaults-audit.md
+FPL-Pragmatics:topic:non-core:3.b,workshop-defined-rounds,docs/workshop-defined-rounds-audit.md,tests/workshop-defined-rounds.test.js,docs/workshop-defined-rounds-audit.md

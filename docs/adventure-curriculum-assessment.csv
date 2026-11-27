@@ -1953,3 +1953,4 @@ FPL-Pragmatics:トピック:Non-core:3-本体,workshop-consistent-defaults,検�
 FPL-Pragmatics:トピック:Non-core:3a,workshop-consistent-defaults,検証済み,二つの独立した指定の全4組を比べ、不要な制限を除く。,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,実装時の教材照合
 FPL-Pragmatics:学習成果:Non-core:1,workshop-consistent-defaults,検証済み,必要な組を保つ理由と、受付順で確認を既定にする理由を選ぶ。,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,実装時の教材照合
 FPL-Pragmatics:学習成果:Non-core:2,workshop-consistent-defaults,検証済み,同じ入力を両案に試し、使える組3対4、省略時の動き、残る検査を選ぶ。,docs/workshop-consistent-defaults-audit.md,tests/workshop-consistent-defaults.test.js,実装時の教材照合
+FPL-Pragmatics:トピック:Non-core:3b,workshop-defined-rounds,検証済み,条件を前後に置く場合、回数指定の初期化と更新、continueとbreakの制御を比較して手順を選ぶ。,docs/workshop-defined-rounds-audit.md,tests/workshop-defined-rounds.test.js,実装時の教材照合

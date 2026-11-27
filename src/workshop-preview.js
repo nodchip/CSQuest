@@ -1,3 +1,4 @@
+import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
@@ -5173,6 +5174,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-defined-rounds-checking":{button:'workshop-defined-rounds-trial',label:"条件を調べる時点を選ぶ",success:"最初の条件が偽のときの違いを確かめました。",run:workshopDefinedRoundsTrials.checking.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-defined-rounds-control":{button:'workshop-defined-rounds-trial',label:"飛ばす指示と終える指示を選ぶ",success:"その後に調べる札が分かりました。",run:workshopDefinedRoundsTrials.control.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-defined-rounds-definitions":{button:'workshop-defined-rounds-trial',label:"繰り返しを小さな手順に分ける",success:"回数指定の動きを定義できました。",run:workshopDefinedRoundsTrials.definitions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-consistent-defaults-orthogonal":{button:'workshop-consistent-defaults-trial',label:"独立した指定を組み合わせる",success:"四つの組を選べました。",run:workshopConsistentDefaultsTrials.orthogonal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-consistent-defaults-defaultTests":{button:'workshop-consistent-defaults-trial',label:"省略した部分の既定値を選ぶ",success:"指定の影響を確かめられました。",run:workshopConsistentDefaultsTrials.defaultTests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-consistent-defaults-evidence":{button:'workshop-consistent-defaults-trial',label:"設計を同じ条件で試す",success:"条件と結果から案を選べました。",run:workshopConsistentDefaultsTrials.evidence.run,draw:drawNoticeLogicTable},

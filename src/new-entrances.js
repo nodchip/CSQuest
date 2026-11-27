@@ -1,3 +1,4 @@
+import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
@@ -5276,6 +5277,15 @@ export const newEntrances={
    {...scenario("指定がない場合と片方だけの場合、どう動きますか？",workshopConsistentDefaultsTrials.defaultTests.choices,[workshopConsistentDefaultsTrials.defaultTests.answer],"省略したときは元の順で確認する約束です。"),operationTrial:"fpl-workshop-consistent-defaults-defaultTests"},
    {...scenario("二つの案を比べる条件を選びます。",workshopConsistentDefaultsTrials.evidence.choices,[workshopConsistentDefaultsTrials.evidence.answer],"組合せと、意図しない書換えを比べます。"),operationTrial:"fpl-workshop-consistent-defaults-evidence"},
    {...scenario("何が分かり、何を別に調べますか？",workshopConsistentDefaultsTrials.evaluation.choices,[workshopConsistentDefaultsTrials.evaluation.answer],"使える組と、使う人や実行時間を分けます。"),operationTrial:"fpl-workshop-consistent-defaults-evaluation"},
+  ]},
+ 'workshop-defined-rounds':{region:'workshop',title:"見回りを始める条件と、終える条件を決める",goal:"見回る条件の確認と、次の札へ進む指示を選ぼう。",person:'lira',
+  endingAlt:"係が札を見て、見回りを続けるか止めるかを決める。",
+  intro:"札がある場合だけ始める仕事と、最初に一度見回る仕事があります。札を飛ばす場合と全部を止める場合も分けます。",
+  lesson:"繰り返しの定義は、条件を確かめる時点、処理、更新を決めます。今回だけ飛ばす指示と、繰り返しを終える指示では、後の動きが変わります。",
+  scenarios:[
+   {...scenario("必要な回数が0のとき、前と後のどちらで条件を確かめるかで何回になりますか？",workshopDefinedRoundsTrials.checking.choices,[workshopDefinedRoundsTrials.checking.answer],"作業と条件の先後を比べます。"),operationTrial:"fpl-workshop-defined-rounds-checking"},
+   {...scenario("読めない札だけ飛ばし、破損した札で終えると、記録はどうなりますか？",workshopDefinedRoundsTrials.control.choices,[workshopDefinedRoundsTrials.control.answer],"一枚だけ飛ばす場合と以降を全部止める場合を分けます。"),operationTrial:"fpl-workshop-defined-rounds-control"},
+   {...scenario("決めた回数の繰り返しを小さな手順に分けます。どの順にしますか？",workshopDefinedRoundsTrials.definitions.choices,[workshopDefinedRoundsTrials.definitions.answer],"初めの値、条件、作業、回数の更新を並べます。"),operationTrial:"fpl-workshop-defined-rounds-definitions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
