@@ -22,7 +22,7 @@
 | 6b | KA Core | 実行計画の構築 | 検証済み | `valley-query-plans` で２つの内部結合を左深木へ移し、準備済みと開いている状態を各入力で絞り、中間の行を順に渡す。 |
 | 6c | KA Core | 選択率の推定 | 検証済み | `valley-query-plans` で等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。 |
 | 6d | KA Core | 索引のみの計画 | 検証済み | `valley-index-tuning` で索引に検索条件と結果の列をそろえ、可視性の印を見て元の頁の確認が必要か判断する。 |
-| 7 | KA Core | 並列問い合わせ処理 | 部分 | 依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。 |
+| 7 | KA Core | 並列問い合わせ処理 | 検証済み | `valley-parallel-queries` で分担した頁を重複なく走査する。担当ごとの合計と件数を集約し、結合では、同じ鍵で分割して照合する。 |
 | 8a | KA Core | 索引選択 | 検証済み | `valley-index-tuning` で２種類の問い合わせと追加の回数を変え、合計の読取り・書込みが最も少ない索引の組み合わせを選ぶ。 |
 | 8b | KA Core | 索引の性能への影響 | 検証済み | `valley-index-tuning` で索引を増やすと検索の読取りを減らせる一方、追加の書込みが増えることを３種類の負荷で確かめる。 |
 | 8c | KA Core | 非正規化 | 検証済み | `valley-index-tuning` で村名の写しで結合を省く利点、変更時の書込みと整合性を確認する。 |
@@ -39,7 +39,7 @@
 | 6 | KA Core | 選択・結合の選択率を計算 | ゲーム内の代替評価を検証済み | `valley-query-plans` で範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。 |
 | 7 | KA Core | 索引のみの操作向けに索引を変更 | ゲーム内の代替評価を検証済み | `valley-index-tuning` で検索の鍵に加えて品名を索引に載せる案を選ぶ。任意の索引の作成は評価外。 |
 | 8 | KA Core | 複数の問い合わせに適した索引を選ぶ | ゲーム内の代替評価を検証済み | `valley-index-tuning` で２種類の検索と追加が異なる３場面で索引を選ぶ。任意の設計と実測は評価外。 |
-| 9 | KA Core | DBMS による並列処理を説明 | 部分 | 依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。 |
+| 9 | KA Core | DBMS による並列処理を説明 | ゲーム内の代替評価を検証済み | `valley-parallel-queries` で並列走査の分担、部分集計、ハッシュ結合の鍵による転送、偏りの緩和を固定例で判断する。自由な説明は評価外。 |
 
 依頼662〜666・89の固定データ、検証の範囲と出典は [処理の記録](dm-processing.md) に記す。`tests/query-rewrite.test.js`、`tests/external-sort.test.js`、`tests/hash-join.test.js`、`tests/index-plan.test.js` 等は有限の模型を検査し、原典全体や実 DBMS の性能を証明しない。
 
@@ -54,3 +54,5 @@
 依頼 `valley-query-plans` の操作、SQLite 照合、評価の限界は[配達札を早く見つける順番を考える](valley-query-plans-audit.md)を参照。
 
 依頼 `valley-index-tuning` の操作、SQLite 照合、評価の限界は[荷物に合わせて索引を整える](valley-index-tuning-audit.md)を参照。
+
+依頼 `valley-parallel-queries` の操作、SQLite 照合、評価の限界は[台帳の調べものを二人で分ける](valley-parallel-queries-audit.md)を参照。

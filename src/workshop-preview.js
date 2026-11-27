@@ -1,3 +1,4 @@
+import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -4883,6 +4884,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-parallel-scan':{button:'valley-parallel-queries-trial',label:'担当した頁を読む',success:'６頁を１回ずつ読めました',run:runPageAssignment},
+ 'dm-parallel-average':{button:'valley-parallel-queries-trial',label:'二人分の集計を合わせる',success:'すべての荷物の平均を求められました',run:runGatherMean},
+ 'dm-parallel-join':{button:'valley-parallel-queries-trial',label:'札を配り同じ番号を照合する',success:'すべての一致を１回ずつ集めました',run:runShuffleJoin},
+ 'dm-parallel-skew':{button:'valley-parallel-queries-trial',label:'集中した番号を二人で照合する',success:'組を漏らさず二人に分担できました',run:runSkewJoin},
+ 'dm-parallel-arch':{button:'valley-parallel-queries-trial',label:'棚と手元のメモリを比べる',success:'棚だけを共有する構成を選べました',run:runShelfArchitecture},
+ 'dm-parallel-time':{button:'valley-parallel-queries-trial',label:'かかる刻を比べる',success:'二人で早く終えられる場合を選べました',run:runShelfSchedule},
  'dm-tune-covering':{button:'valley-index-tuning-trial',label:'索引で品名を探す',success:'必要な品名まで索引に載せられました',run:runCoveringDesign},
  'dm-tune-visibility':{button:'valley-index-tuning-trial',label:'可視性と台帳を確かめる',success:'必要な頁の可視性を確かめられました',run:runCoveringVisibility},
  'dm-tune-reads':{button:'valley-index-tuning-trial',label:'市の日の読取りと書込みを比べる',success:'検索の多い日に合う索引を選べました',run:choice=>runIndexWorkload(choice,'reads')},

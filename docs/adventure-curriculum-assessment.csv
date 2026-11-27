@@ -972,3 +972,6 @@ DM-Processing:学習成果:KA Core:7,valley-index-tuning,検証済み,代替評�
 DM-Processing:学習成果:KA Core:8,valley-index-tuning,検証済み,代替評価。２種類の検索と追加が異なる３場面で索引を選ぶ。任意の設計と実測は評価外。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
 DM-Relational:トピック:KA Core:6c,valley-index-tuning,検証済み,注文に村名を写して結合を省く方式と、村台帳にまとめて注文と結合する方式の費用を比べる。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
 DM-Relational:学習成果:KA Core:9,valley-index-tuning,検証済み,代替評価。読取りと変更が決められた場面で村名を写す理由を選び、写しの更新を試す。自由な議論は評価外。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:7,valley-parallel-queries,検証済み,分担した頁を重複なく走査する。担当ごとの合計と件数を集約し、結合では、同じ鍵で分割して照合する。,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:9,valley-parallel-queries,検証済み,代替評価。並列走査の分担、部分集計、ハッシュ結合の鍵による転送、偏りの緩和を固定例で判断する。自由な説明は評価外。,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,実装時の教材照合
+DM-Distributed:トピック:Non-core:2a,valley-parallel-queries,検証済み,共有メモリ・共有ディスク・共有なしの資源と通信の違いを調べ、メモリを分けたまま保存先を共有する構成を選ぶ。,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,実装時の教材照合

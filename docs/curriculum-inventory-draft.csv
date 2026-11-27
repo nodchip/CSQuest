@@ -985,7 +985,7 @@ DM-Distributed:トピック:Non-core:1b,DM,DM-Distributed,トピック,Non-core,
 DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,1c,分散トランザクション,部分,293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1d,DM,DM-Distributed,トピック,Non-core,1d,同種・異種の解決策,部分,1123で同じ台帳間の接続と異なる台帳向けの仲介を比較。実製品の変換・互換性は未評価。,coverage-dm-distributed.md,10,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1e,DM,DM-Distributed,トピック,Non-core,1e,クライアント・サーバー型分散 DB,部分,1123で依頼人・受付サーバー・遠隔サーバーの読取りを追う。実ネットワークと一般の構成は未評価。,coverage-dm-distributed.md,11,原典照合結果は監査記録参照
-DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,部分,1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,検証済み,`valley-parallel-queries` で共有メモリ・共有ディスク・共有なしの資源と通信の違いを調べ、メモリを分けたまま保存先を共有する構成を選ぶ。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,検証済み,`valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,検証済み,`valley-ledger-pages` で使用者数、汚れた頁の書戻し、交換可能な頁の LRU、同じ頁の再利用を扱う。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
@@ -1048,7 +1048,7 @@ DM-Processing:トピック:KA Core:6a,DM,DM-Processing,トピック,KA Core,6a,�
 DM-Processing:トピック:KA Core:6b,DM,DM-Processing,トピック,KA Core,6b,実行計画の構築,検証済み,`valley-query-plans` で２つの内部結合を左深木へ移し、準備済みと開いている状態を各入力で絞り、中間の行を順に渡す。,coverage-dm-processing.md,22,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:6c,DM,DM-Processing,トピック,KA Core,6c,選択率の推定,検証済み,`valley-query-plans` で等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。,coverage-dm-processing.md,23,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:6d,DM,DM-Processing,トピック,KA Core,6d,索引のみの計画,検証済み,`valley-index-tuning` で索引に検索条件と結果の列をそろえ、可視性の印を見て元の頁の確認が必要か判断する。,coverage-dm-processing.md,24,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:7,DM,DM-Processing,トピック,KA Core,7,並列問い合わせ処理,部分,依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。,coverage-dm-processing.md,25,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:7,DM,DM-Processing,トピック,KA Core,7,並列問い合わせ処理,検証済み,`valley-parallel-queries` で分担した頁を重複なく走査する。担当ごとの合計と件数を集約し、結合では、同じ鍵で分割して照合する。,coverage-dm-processing.md,25,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:8a,DM,DM-Processing,トピック,KA Core,8a,索引選択,検証済み,`valley-index-tuning` で２種類の問い合わせと追加の回数を変え、合計の読取り・書込みが最も少ない索引の組み合わせを選ぶ。,coverage-dm-processing.md,26,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:8b,DM,DM-Processing,トピック,KA Core,8b,索引の性能への影響,検証済み,`valley-index-tuning` で索引を増やすと検索の読取りを減らせる一方、追加の書込みが増えることを３種類の負荷で確かめる。,coverage-dm-processing.md,27,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:8c,DM,DM-Processing,トピック,KA Core,8c,非正規化,検証済み,`valley-index-tuning` で村名の写しで結合を省く利点、変更時の書込みと整合性を確認する。,coverage-dm-processing.md,28,原典照合結果は監査記録参照
@@ -1060,7 +1060,7 @@ DM-Processing:学習成果:KA Core:5,DM,DM-Processing,学習成果,KA Core,5,関
 DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選択・結合の選択率を計算,ゲーム内の代替評価を検証済み,`valley-query-plans` で範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。,coverage-dm-processing.md,39,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,ゲーム内の代替評価を検証済み,`valley-index-tuning` で検索の鍵に加えて品名を索引に載せる案を選ぶ。任意の索引の作成は評価外。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,ゲーム内の代替評価を検証済み,`valley-index-tuning` で２種類の検索と追加が異なる３場面で索引を選ぶ。任意の設計と実測は評価外。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
-DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,ゲーム内の代替評価を検証済み,`valley-parallel-queries` で並列走査の分担、部分集計、ハッシュ結合の鍵による転送、偏りの緩和を固定例で判断する。自由な説明は評価外。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,検証済み,依頼 `valley-query-cards` で札から文を組み、結果を表示して条件を変えられる。ゲームは固定模型で、画面に出る文を SQLite で照合した。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,検証済み,`valley-program-query` で文と値を区別して渡し、返った行を反復してからカーソルを閉じる。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
 DM-Querying:トピック:KA Core:2,DM,DM-Querying,トピック,KA Core,2,関係代数,検証済み,`valley-query-cards` で選択・射影・直積・結合・別名・和・共通部分・差・除算を SQL と比較する。式の自由構成と同値変形の証明は評価外。,coverage-dm-querying.md,11,原典照合結果は監査記録参照

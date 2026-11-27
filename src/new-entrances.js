@@ -1,3 +1,4 @@
+import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -917,6 +918,18 @@ export const newEntrances={
    {...scenario('入荷の日です。種類と値段での検索も値段だけの検索も１回ずつ、追加が８回です。索引を使う検索は１頁、全件を読む検索は４頁。追加の書込みは台帳１頁に加え、索引１冊につき１頁です。合計が最も少ない構成は？',indexWorkloadCards,[0],'１冊目を置くと検索は３頁減りますが、８回の追加で８頁多く書きます。'),operationTrial:'dm-tune-writes'},
    {...scenario('同じ村への注文が２件あります。村名付きの注文一覧を12回読み、村名を２回変更します。村台帳と結合するなら一覧１回で３行、村名を写してあれば２行読みます。村名の変更では、村台帳と写しの全てを更新します。名前をそろえたまま読む行と書く行の合計を減らすには？',copyingChoiceCards,[1],'写しは読むたびに１行減り、名前を変えるたびに２行余分に書きます。'),operationTrial:'dm-tune-copy'},
    {...scenario('注文に村名を写す方法で、新しい村名を「新森」に変えます。片方の注文だけに古い名前が残らないように、どう更新しますか？',copyingUpdateCards,[2],'村台帳と２件の注文の写しを、一緒に成功するよう一つの取引で更新します。'),operationTrial:'dm-tune-rename'},
+  ]},
+ 'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
+  endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
+  intro:'広場が閉まる前に、重い荷物の一覧を届けたいの。台帳を二人で調べて、見落としや重複がないように結果を持ち寄りましょう。',
+  lesson:'並列問い合わせでは、走査する頁や照合する鍵を分担します。平均は担当ごとの合計と件数から求めます。結合では照らし合わせる行が同じ場所へ届くように分け、偏りや通信も考えて担当を決めます。',
+  scenarios:[
+   {...scenario('台帳は６頁です。２人の書記が同時に読み、重さが８以上の荷物を１件ずつ残します。見落としも重複もない分担は？',scanAssignmentCards,[0],'各頁を１人だけに割り当て、６頁すべてを読みます。'),operationTrial:'dm-parallel-scan'},
+   {...scenario('絞り込むと、書記１には重さ８・10・13の荷物、書記２には重さ９の荷物が残りました。荷物１件ずつの重さを同じように数え、正しい平均を出すには？',gatherMeanCards,[1],'件数が違うので、２人の平均を同じ重さで扱うと結果がずれます。'),operationTrial:'dm-parallel-average'},
+   {...scenario('荷物台帳と受取台帳を同じ配送番号で結合します。各台帳は２人の机に分かれ、同じ配送番号が違う机にあります。一致するすべての組を１回ずつ出すには？',shuffleJoinCards,[0],'両側を同じ規則で振り分けてから、机ごとに照合します。'),operationTrial:'dm-parallel-join'},
+   {...scenario('同じ配送番号１の荷物札が４枚、受取札も４枚あります。番号２は両方１枚です。番号１の16組が一人に集中しました。組を漏らさず、番号１の組を２人に分担するには？',skewJoinCards,[1],'番号１の荷物札は１枚ずつ担当を決めます。同じ番号の受取札を両方が読めれば、どの荷物札も受取札４枚と照合できます。'),operationTrial:'dm-parallel-skew'},
+   {...scenario('２人の書記がそれぞれ別の手元メモリを使います。台帳を置く保存棚は共通で、どちらの書記も同じ棚から直接読みます。この構成はどれですか？',architectureCards,[1],'共有するのは保存先です。手元のメモリはそれぞれが持ちます。'),operationTrial:'dm-parallel-arch'},
+   {...scenario('１頁読むのに１刻かかります。２人で進めると、分担の準備と結果を集める時間が合わせて２刻かかります。１頁の日と６頁の日のうち、どちらを２人で調べると早く終わりますか？',scheduleCards,[1],'６頁を３頁ずつ同時に読むと、読取りは３刻です。それに準備と合流の２刻を足します。'),operationTrial:'dm-parallel-time'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

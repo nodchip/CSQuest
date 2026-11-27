@@ -389,3 +389,6 @@ DM-Processing:outcome:ka-core:7,valley-index-tuning,docs/valley-index-tuning-aud
 DM-Processing:outcome:ka-core:8,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
 DM-Relational:topic:ka-core:6.c,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
 DM-Relational:outcome:ka-core:9,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:topic:ka-core:7,valley-parallel-queries,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,docs/valley-parallel-queries-audit.md
+DM-Processing:outcome:ka-core:9,valley-parallel-queries,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,docs/valley-parallel-queries-audit.md
+DM-Distributed:topic:non-core:2.a,valley-parallel-queries,docs/valley-parallel-queries-audit.md,tests/valley-parallel-queries.test.js,docs/valley-parallel-queries-audit.md
