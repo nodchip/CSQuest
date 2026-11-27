@@ -1428,3 +1428,8 @@ SEP-Sustainability:学習成果:KA Core:7,guide-river-observations,検証済み,
 SEP-Sustainability:学習成果:KA Core:8,guide-river-observations,検証済み,観測の記録と電力量から条件を満たす案を検討し、地域の運搬・食べ物、汚染や家庭の電力の例で観測と行動のつなぎ方を選ぶ。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
 SEP-Context:トピック:KA Core:8,guide-context-directions,検証済み,端末が推定した位置、本人の目的、運航と時刻のような状況を区別し、案内を調整する条件と最新の情報がない場合の動作を選ぶ。,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:9,guide-context-directions,検証済み,位置の誤差・古い情報・未共有、目的外の記録、選び直す手段と利便性・安全の影響を、道案内と照明の例で比較する。,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,実装時の教材照合
+SEP-Context:トピック:CS Core:1,guide-notice-exposure,検証済み,携帯での連絡、集団掲示の表示順、政治意見を調べたフィード実験、言葉や地域による見え方、AI による要約を比較する。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
+SEP-Context:トピック:CS Core:2,guide-notice-exposure,検証済み,古い道の案内、侮辱、誤った支払いの例で危険を区別し、通知、相談、訂正や確認の方法を選ぶ。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
+SEP-Context:学習成果:CS Core:1,guide-notice-exposure,検証済み,携帯の個別伝言、同時の会合、後から読める集団掲示と自動要約の使い方と影響を対応づける。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
+SEP-Context:学習成果:CS Core:4,guide-notice-exposure,検証済み,表示順の実証研究の比較条件、0.11標準偏差の指標、検出されなかった場合の読み方を確認し、町の案内目的を測る別の指標を選ぶ。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合
+SEP-Context:学習成果:CS Core:5,guide-notice-exposure,検証済み,参加する時刻、慣習や言葉の違いが、投稿の並び方、要約に含まれる内容、受け取る人の交流にどう関わるかを判定する。,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,実装時の教材照合

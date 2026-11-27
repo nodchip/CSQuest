@@ -71,6 +71,7 @@ import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
+import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3062,6 +3063,19 @@ export const newEntrances={
    {...scenario('道具は東の岸を示しましたが、旅人が西の岸の地図を選びました。どちらの案内が出ているか旅人が分かるようにするには、どうしますか？',guideContextDirectionsTrials.correction.choices,[guideContextDirectionsTrials.correction.answer],'本人が選んだ岸が、今いる岸か行きたい岸かも考えます。'),operationTrial:'sep-guide-context-directions-correction'},
    {...scenario('案内が分かりやすいという人も、表示を信じて休止した渡し場へ歩いたという人もいます。試し直すとき、どんな場合を確かめますか？',guideContextDirectionsTrials.wider.choices,[guideContextDirectionsTrials.wider.answer],'位置の当たり具合に加え、使えないときの案内、訂正、利用した人の結果を調べます。'),operationTrial:'sep-guide-context-directions-wider'},
    {...scenario('別の工房では、部屋に人がいると予想して灯りを付ける仕掛けを考えています。渡し場で調べた考えをどう使いますか？',guideContextDirectionsTrials.transfer.choices,[guideContextDirectionsTrials.transfer.answer],'使う目的と、機械の推定が違ったときに人ができることを考えます。'),operationTrial:'sep-guide-context-directions-transfer'},
+  ]},
+ 'guide-notice-exposure':{region:'guide',title:'町の掲示でどんな知らせが届くか調べる',goal:'伝える手段と表示順を比べ、町の暮らしに大切な案内が届くか確かめる',person:'marta',
+  endingAlt:'町の広場で案内係たちが二つの掲示を見比べ、旅人が大切な知らせと元の記録を手に取る',
+  intro:'町に来られない人も案内の相談に加われるよう、後から読める掲示ができました。何を上に出すか、話をどうまとめるかで、受け取れる知らせが変わります。いくつかの方法と、現実の研究の記録を比べてみましょう。',
+  lesson:'ネットワークや携帯の道具、AI は、話せる相手や時刻、意見が見える順番を変えます。反応の数を見るだけでは、大切な知らせを見つけたり理解したりできたか分かりません。地域ごとの経験と研究の範囲を確かめ、選べる表示と相談、訂正を用意します。',
+  scenarios:[
+   {...scenario('遠くから来る仲間と集まりの予定を決めます。同時に話せない人もいて、町の決まりはあとから見返したいそうです。どの方法をどう使いますか？',guideNoticeExposureTrials.exchange.choices,[guideNoticeExposureTrials.exchange.answer],'誰に知らせるか、同じ時刻に使えるか、記録が残るかを比べます。'),operationTrial:'sep-guide-notice-exposure-exchange'},
+   {...scenario('何人が返事をしたかで、町の掲示の上に出す案が出ました。遠い地区では違う言葉を使い、決まった時間しか読めない人もいます。何を確かめますか？',guideNoticeExposureTrials.culture.choices,[guideNoticeExposureTrials.culture.answer],'よく読まれた投稿と、見つけてもらえなかった投稿があるか調べます。'),operationTrial:'sep-guide-notice-exposure-culture'},
+   {...scenario('会に来られない人へ、AI で話の要点を示す手段も考えます。少ない意見や地区の言い方が正しく伝わるようにするには何を残しますか？',guideNoticeExposureTrials.summary.choices,[guideNoticeExposureTrials.summary.answer],'要約で落ちたことや、元の記録へ戻れることを考えます。'),operationTrial:'sep-guide-notice-exposure-summary'},
+   {...scenario('実際のサービス X で、普段の表示順から切り替えた人と維持した人を比べた研究を読みます。どの組を比べると、切り替えの結果を確かめられますか？',guideNoticeExposureTrials.experiment.choices,[guideNoticeExposureTrials.experiment.answer],'選ばれた表示の条件と、実験前の表示が同じ人を見ます。'),operationTrial:'sep-guide-notice-exposure-experiment'},
+   {...scenario('研究で利用や政治意見に関わる指標を調べても、この町の道の知らせが届くかは直接測っていません。町で有効かをどう調べますか？',guideNoticeExposureTrials.evaluate.choices,[guideNoticeExposureTrials.evaluate.answer],'同じ目的を測る指標か、町での使い方を反映するかを考えます。'),operationTrial:'sep-guide-notice-exposure-evaluate'},
+   {...scenario('古い道の案内で危ない所へ向かった人、侮辱が目に入って集まりづらい人、支払いの案内を間違えた人がいました。どのように影響と対応を調べますか？',guideNoticeExposureTrials.wellbeing.choices,[guideNoticeExposureTrials.wellbeing.answer],'安全、気持ち、費用に関わる困りごとをそれぞれ確かめます。'),operationTrial:'sep-guide-notice-exposure-wellbeing'},
+   {...scenario('町では掲示を続けます。参加しやすくして、大切な知らせを取りこぼさないためにどんな方法を試しますか？',guideNoticeExposureTrials.decision.choices,[guideNoticeExposureTrials.decision.answer],'誰がどんな情報を見つけるか選べるようにし、結果を見直します。'),operationTrial:'sep-guide-notice-exposure-decision'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

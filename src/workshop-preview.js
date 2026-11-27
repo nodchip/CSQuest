@@ -71,6 +71,7 @@ import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
 import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {guideContextDirectionsTrials} from './guide-context-directions.js';
+import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4978,6 +4979,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-notice-exposure-exchange':{button:'guide-notice-exposure-trial',label:'個別の伝言と集まりの知らせを比べる',success:'一人の連絡と集まりの相談を分けて使えました',run:guideNoticeExposureTrials.exchange.run,draw:drawNoticeLogicTable},
+ 'sep-guide-notice-exposure-culture':{button:'guide-notice-exposure-trial',label:'表示順と、人や地区で違う条件を確かめる',success:'地域の習慣や言葉で届き方が変わることを考えられました',run:guideNoticeExposureTrials.culture.run},
+ 'sep-guide-notice-exposure-summary':{button:'guide-notice-exposure-trial',label:'元の意見と要約を照合できるようにする',success:'要点を追いながら、元の情報を確認できるようにしました',run:guideNoticeExposureTrials.summary.run,draw:drawNoticeLogicTable},
+ 'sep-guide-notice-exposure-experiment':{button:'guide-notice-exposure-trial',label:'実験前の表示が同じ人を比べる',success:'比較の条件と結果が分かる範囲を区別できました',run:guideNoticeExposureTrials.experiment.run,draw:drawNoticeLogicTable},
+ 'sep-guide-notice-exposure-evaluate':{button:'guide-notice-exposure-trial',label:'利用の多さと知らせの分かりやすさを比べる',success:'目的を測る資料や試し方を選べました',run:guideNoticeExposureTrials.evaluate.run,draw:drawNoticeLogicTable},
+ 'sep-guide-notice-exposure-wellbeing':{button:'guide-notice-exposure-trial',label:'案内が暮らしに与える影響を分けて調べる',success:'事情に合う訂正や相談を考えられました',run:guideNoticeExposureTrials.wellbeing.run,draw:drawNoticeLogicTable},
+ 'sep-guide-notice-exposure-decision':{button:'guide-notice-exposure-trial',label:'表示の順番と、困った時にできることを決める',success:'いくつかの方法で知らせを受け取れる計画を選べました',run:guideNoticeExposureTrials.decision.run,draw:drawNoticeLogicTable},
+
  'sep-guide-context-directions-signals':{button:'guide-context-directions-trial',label:'案内に使う情報の種類を確かめる',success:'何を知る手がかりか、どう分かったかを区別できました',run:guideContextDirectionsTrials.signals.run,draw:drawNoticeLogicTable},
  'sep-guide-context-directions-timely':{button:'guide-context-directions-trial',label:'運航の記録の時刻に合わせて案内を変える',success:'記録の時刻や使える範囲で案内を変えられました',run:guideContextDirectionsTrials.timely.run,draw:drawNoticeLogicTable},
  'sep-guide-context-directions-privacy':{button:'guide-context-directions-trial',label:'位置を使う条件と別の案内を選ぶ',success:'旅人が位置を共有せずに案内を選べるようにできました',run:guideContextDirectionsTrials.privacy.run,draw:drawNoticeLogicTable},

@@ -855,3 +855,8 @@ SEP-Sustainability:outcome:ka-core:7,guide-river-observations,docs/guide-river-o
 SEP-Sustainability:outcome:ka-core:8,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
 SEP-Context:topic:ka-core:8,guide-context-directions,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,docs/guide-context-directions-audit.md
 SEP-Context:outcome:ka-core:9,guide-context-directions,docs/guide-context-directions-audit.md,tests/guide-context-directions.test.js,docs/guide-context-directions-audit.md
+SEP-Context:topic:cs-core:1,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
+SEP-Context:topic:cs-core:2,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
+SEP-Context:outcome:cs-core:1,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
+SEP-Context:outcome:cs-core:4,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
+SEP-Context:outcome:cs-core:5,guide-notice-exposure,docs/guide-notice-exposure-audit.md,tests/guide-notice-exposure.test.js,docs/guide-notice-exposure-audit.md
