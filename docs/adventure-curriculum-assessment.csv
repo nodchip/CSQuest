@@ -1268,3 +1268,9 @@ MSF-Calculus:学習成果:KA Core:1b,observatory-light-limits,検証済み,任�
 MSF-Calculus:学習成果:KA Core:1c,observatory-light-limits,検証済み,1/n の誤差の上限と、等比部分和を２倍して差を取る手順で、二つの極限を選ぶ。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:1d,observatory-light-limits,検証済み,収束する等比級数、下限を積み重ねる調和級数、値が往復する数列を比較。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:1e,observatory-light-limits,検証済み,約分で求める比と、二度の適用で求める三角関数の比を比較し、定理の条件を確認。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:2,observatory-pulse-rates,検証済み,差商から導関数を作り、両側の極限、和・積・商・連鎖律と三角・指数・対数、速度と加速度を比較。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:2a,observatory-pulse-rates,検証済み,平均変化率から極限を取り、折り返す点では左右の極限が異なるため導関数が存在しないことを確かめる。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:2b,observatory-pulse-rates,検証済み,位置からどの時刻にも使える傾きの関数を作り、異なる時刻の傾きや定義域を読む。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:2c,observatory-pulse-rates,検証済み,二次関数の差商の展開、非零の h の約分、極限を取る順序を並べ、時刻を変数として計算する。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:2d,observatory-pulse-rates,検証済み,積と和を組み合わせた例と商の例で公式を使い分け、元の式の定義域を確認する。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:2e,observatory-pulse-rates,検証済み,二次、指数、正弦、余弦と自然対数を扱い、連鎖律と二階微分で速度と加速度を求める。,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,実装時の教材照合

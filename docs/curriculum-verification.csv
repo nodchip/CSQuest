@@ -695,3 +695,9 @@ MSF-Calculus:outcome:ka-core:1.b,observatory-light-limits,docs/observatory-light
 MSF-Calculus:outcome:ka-core:1.c,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
 MSF-Calculus:outcome:ka-core:1.d,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
 MSF-Calculus:outcome:ka-core:1.e,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:topic:ka-core:2,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:outcome:ka-core:2.a,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:outcome:ka-core:2.b,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:outcome:ka-core:2.c,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:outcome:ka-core:2.d,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md
+MSF-Calculus:outcome:ka-core:2.e,observatory-pulse-rates,docs/observatory-pulse-rates-audit.md,tests/observatory-pulse-rates.test.js,docs/observatory-pulse-rates-audit.md

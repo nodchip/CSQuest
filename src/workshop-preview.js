@@ -31,6 +31,7 @@ import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
 import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
 import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.js';
+import {pulseRateTrials} from './observatory-pulse-rates.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4982,6 +4983,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-pulse-rate-derive':{button:'observatory-pulse-rates-trial',label:'差商を順番に変形する',success:'どの時刻にも使える導関数を求められました',run:pulseRateTrials.derive.run},
+ 'msf-pulse-rate-graph':{button:'observatory-pulse-rates-trial',label:'二つの時刻の傾きを測る',success:'位置と変化率を別の関数として読めました',run:pulseRateTrials.graph.run},
+ 'msf-pulse-rate-corner':{button:'observatory-pulse-rates-trial',label:'折り返す点の両側を調べる',success:'折り返す点で導関数が存在しない理由を確かめられました',run:pulseRateTrials.corner.run},
+ 'msf-pulse-rate-product':{button:'observatory-pulse-rates-trial',label:'積と和の変化を計算する',success:'和と積の規則で明るさの変化を求められました',run:pulseRateTrials.product.run},
+ 'msf-pulse-rate-quotient':{button:'observatory-pulse-rates-trial',label:'商の変化を計算する',success:'商の規則を使える範囲と変化率を確かめられました',run:pulseRateTrials.quotient.run},
+ 'msf-pulse-rate-motion':{button:'observatory-pulse-rates-trial',label:'速度と加速度を確かめる',success:'組み合わせた式から速度と加速度を求められました',run:pulseRateTrials.motion.run},
  'msf-light-limit-1':{button:'observatory-light-limits-trial',label:'二つの並びの項を比べる',success:'同じ集合から異なる数列ができることを確かめられました',run:lightLimitTrials.order.run,draw:drawLightLimitTable},
  'msf-light-limit-2':{button:'observatory-light-limits-trial',label:'幅ごとに開始番号を確かめる',success:'どの正の幅にも開始番号を決められました',run:lightLimitTrials.sequence.run},
  'msf-light-limit-3':{button:'observatory-light-limits-trial',label:'位置と光のずれを比べる',success:'任意の幅で光の印が４へ近づくことを示せました',run:lightLimitTrials.functionLimit.run},
