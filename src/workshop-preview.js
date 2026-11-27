@@ -53,6 +53,7 @@ import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
+import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5110,6 +5111,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-swappable-tools-base':{button:'workshop-swappable-tools-trial',label:'継承と合成で同じ機能を実行する',success:'四つの組合せで、どちらの方式も同じ点灯と記録を行えました。',run:workshopSwappableToolsTrials.base.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-swappable-tools-order':{button:'workshop-swappable-tools-trial',label:'高階関数を重ねる順番を選ぶ',success:'色の確定後に記録し、油切れは記録しませんでした。',run:workshopSwappableToolsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-swappable-tools-swap':{button:'workshop-swappable-tools-trial',label:'状態を保って部品を交換する',success:'灯りの油と同じ記録を保ち、次の色だけを変えられました。',run:workshopSwappableToolsTrials.swap.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-swappable-tools-tradeoff':{button:'workshop-swappable-tools-trial',label:'設計変更の利点と費用を比較する',success:'色の追加と組合せの費用、接続順を決める必要を比べられました。',run:workshopSwappableToolsTrials.tradeoff.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-labeled-lamps-access':{button:'workshop-labeled-lamps-trial',label:'宣言型から呼べる操作を調べる',success:'宣言型から使えるメンバーと、実行時の道具を区別できました。',run:workshopLabeledLampsTrials.access.run,draw:drawNoticeLogicTable},
  'fpl-workshop-labeled-lamps-calls':{button:'workshop-labeled-lamps-trial',label:'実行時に選ぶ処理と静的に選ぶ処理を比べる',success:'Display と Stamp で、処理を選ぶ条件が違うことを確かめました。',run:workshopLabeledLampsTrials.calls.run,draw:drawNoticeLogicTable},
  'fpl-workshop-labeled-lamps-storage':{button:'workshop-labeled-lamps-trial',label:'インスタンスと型のフィールドを確かめる',success:'二つの明るさと、型で共有する台数を区別できました。',run:workshopLabeledLampsTrials.storage.run,draw:drawNoticeLogicTable},

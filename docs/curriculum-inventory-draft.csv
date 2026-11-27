@@ -1347,7 +1347,7 @@ FPL-OOP:トピック:CS Core:7a,FPL,FPL-OOP,トピック,CS Core,7a,非公開・
 FPL-OOP:トピック:CS Core:7b,FPL,FPL-OOP,トピック,CS Core,7b,操作の署名だけを公開するインターフェース,ゲーム内の代替評価を検証済み,利用者に操作名、引数、結果を示し、内部の記録方法を隠す。型付き言語での宣言・適合性検査は未評価。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,17,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:7c,FPL,FPL-OOP,トピック,CS Core,7c,抽象基底クラス、トレイト、ミックスイン,検証済み,必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。,coverage-fpl-oop.md,18,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:8,FPL,FPL-OOP,トピック,CS Core,8,動的・静的な性質,検証済み,メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。,coverage-fpl-oop.md,19,原典照合結果は監査記録参照
-FPL-OOP:トピック:CS Core:9,FPL,FPL-OOP,トピック,CS Core,9,合成と継承,部分,580で４組合せ、交換、追加の費用を比較。高階関数による合成や一般の設計は未評価。,coverage-fpl-oop.md,20,原典照合結果は監査記録参照
+FPL-OOP:トピック:CS Core:9,FPL,FPL-OOP,トピック,CS Core,9,合成と継承,検証済み,組合せ用の子クラスと、別々の高階関数を重ねる方式で同じ制約と結果を確認する。,coverage-fpl-oop.md,20,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10a,FPL,FPL-OOP,トピック,CS Core,10a,サブタイプ多相と暗黙のアップキャスト,検証済み,MoonLampを基底型Lampの変数に暗黙に入れて呼び、派生の実装と逆向きの代入の診断を照合。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,21,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10b,FPL,FPL-OOP,トピック,CS Core,10b,振る舞いによる置換,検証済み,受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,22,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:10c,FPL,FPL-OOP,トピック,CS Core,10c,サブタイプと継承の関係,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,23,原典照合結果は監査記録参照
@@ -1359,7 +1359,7 @@ FPL-OOP:学習成果:CS Core:3,FPL,FPL-OOP,学習成果,CS Core,3,再利用で�
 FPL-OOP:学習成果:CS Core:4,FPL,FPL-OOP,学習成果,CS Core,4,動的ディスパッチを含む制御の流れを予測・検証,ゲーム内の代替評価を検証済み,基本と派生の実物に同じ名前を呼び、上書きと継承の探索経路、変更される状態、返る値を予想し、実行と照合。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,34,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:5,FPL,FPL-OOP,学習成果,CS Core,5,手続き・関数・オブジェクトの解法を比較,ゲーム内の代替評価を検証済み,同じ入力で三方式を実行し、同じ結果と、それぞれの状態の扱いを比べる。,coverage-fpl-oop.md,35,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:6,FPL,FPL-OOP,学習成果,CS Core,6,各方式のデータ定義と保護を比較,ゲーム内の代替評価を検証済み,引数として渡す外の記録、前の値を保持する計算、非公開の変数を公開操作が守る方法を選ぶ。,coverage-fpl-oop.md,36,原典照合結果は監査記録参照
-FPL-OOP:学習成果:CS Core:7,FPL,FPL-OOP,学習成果,CS Core,7,継承・合成の利点と費用を比較,部分,580で交換と追加の費用を比較。高階関数を使った合成・一般化は未評価。,coverage-fpl-oop.md,37,原典照合結果は監査記録参照
+FPL-OOP:学習成果:CS Core:7,FPL,FPL-OOP,学習成果,CS Core,7,継承・合成の利点と費用を比較,ゲーム内の代替評価を検証済み,今回の設計で共通の油の規則、独立の色変更、追加するクラス数、処理を接続する順を比較する。,coverage-fpl-oop.md,37,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:8,FPL,FPL-OOP,学習成果,CS Core,8,継承とサブタイプの関係,ゲーム内の代替評価を検証済み,上位型で使うこと、実装を引き継ぐこと、契約を満たすことを事例ごとに区別する。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,38,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:9,FPL,FPL-OOP,学習成果,CS Core,9,インターフェースと非公開メンバーの利用,ゲーム内の代替評価を検証済み,非公開の在庫と公開メソッドを選び、読み取り、操作、値の直接変更の試行を比べる。実言語のインターフェース宣言は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,39,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:10,FPL,FPL-OOP,学習成果,CS Core,10,反復子・高階の集約操作を複数言語で定義・使用,ゲーム内の代替評価を検証済み,JavaScriptの配列とfunction*、Pythonのyield・filter・mapとreduceを使う二方式を照合する。,coverage-fpl-oop.md,40,原典照合結果は監査記録参照

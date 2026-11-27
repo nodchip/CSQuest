@@ -1798,3 +1798,5 @@ FPL-OOP:トピック:CS Core:4,workshop-inherited-tools,検証済み,親を一�
 FPL-OOP:学習成果:CS Core:3,workshop-inherited-tools,検証済み,三つの継承関係を選び、共通の点検と両親の処理が期待どおりに呼ばれることを検査する。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
 FPL-OOP:トピック:CS Core:7c,workshop-shared-promises,検証済み,必須メソッド、追加の任意のメソッド、既定の処理と異なるトレイトの同名操作を検証した例から見分ける。,docs/workshop-shared-promises-audit.md,tests/workshop-shared-promises.test.js,実装時の教材照合
 FPL-OOP:トピック:CS Core:8,workshop-labeled-lamps,検証済み,メンバーの存在、仮想メソッドの上書き、同名を隠すメソッド、クラスとインスタンスの状態を区別する。,docs/workshop-labeled-lamps-audit.md,tests/workshop-labeled-lamps.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:9,workshop-swappable-tools,検証済み,組合せ用の子クラスと、別々の高階関数を重ねる方式で同じ制約と結果を確認する。,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:7,workshop-swappable-tools,検証済み,今回の設計で共通の油の規則、独立の色変更、追加するクラス数、処理を接続する順を比較する。,docs/workshop-swappable-tools-audit.md,tests/workshop-swappable-tools.test.js,実装時の教材照合

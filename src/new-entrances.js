@@ -53,6 +53,7 @@ import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
 import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopSharedPromisesTrials} from './workshop-shared-promises.js';
 import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
+import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4596,6 +4597,16 @@ export const newEntrances={
    {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'変数を宣言した型と、実際に作った型を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
    {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'仮想メソッドの上書きと同じ名前を隠すメソッドを比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
    {...scenario('最初の灯りは2、二番目は4です。最初だけ明るさを一つ上げ、型が持つ道具数も読みます。どの値になりますか？',workshopLabeledLampsTrials.storage.choices,[workshopLabeledLampsTrials.storage.answer],'作った台数と、明るさを置く場所は別です。'),operationTrial:'fpl-workshop-labeled-lamps-storage'},
+  ]},
+ 'workshop-swappable-tools':{region:'workshop',title:'灯りの色だけをあとから取り替える',goal:'灯りの色と記録を組み合わせ、付け替えたあとも油の残りと記録を保とう。',person:'lira',
+  endingAlt:'旅人とリラが祭りの作業台で青色の覆いと記録箱を取り付け、並んだ灯りから必要な部品を選ぶ。',
+  intro:'祭りで使う灯りには、色付きと色なし、記録付きと記録なしがあります。組合せごとにクラスを作る方法と、色と記録の処理を重ねる方法を試します。最後に、油の残りを保ったまま赤に付け替えてください。',
+  lesson:'継承では子が親の点灯の規則を再利用できます。合成では別々の処理を接続できます。点灯の処理を受け取り、色や記録を加えた処理を返すのは高階関数です。どの方式でも油がないときは灯りを作りません。合成するときは、記録する内容や部品のつなぎ方を決めます。',
+  scenarios:[
+   {...scenario('色と記録の組合せが四つあります。それぞれの灯りで同じ油の規則を使うには、継承と合成でどう組み立てますか？',workshopSwappableToolsTrials.base.choices,[workshopSwappableToolsTrials.base.answer],'四つの道具で、最初の油と油切れの条件をそろえます。'),operationTrial:'fpl-workshop-swappable-tools-base'},
+   {...scenario('点灯、色、記録を関数で重ねます。記録には最終的な色を残したいです。どの順に処理しますか？',workshopSwappableToolsTrials.order.choices,[workshopSwappableToolsTrials.order.answer],'前の処理が返す灯りを次に渡します。'),operationTrial:'fpl-workshop-swappable-tools-order'},
+   {...scenario('青い灯りを一回使った後、赤い色を付けてもう二回使います。油の残りとこれまでの記録を保つにはどうしますか？',workshopSwappableToolsTrials.swap.choices,[workshopSwappableToolsTrials.swap.answer],'取り替える色の処理と、そのままにする状態を分けます。'),operationTrial:'fpl-workshop-swappable-tools-swap'},
+   {...scenario('新しく赤色を追加します。この例のクラス案と合成案で、どこに変更が入り、何を決める必要がありますか？',workshopSwappableToolsTrials.tradeoff.choices,[workshopSwappableToolsTrials.tradeoff.answer],'組合せ別のクラスと、部品をつなぐ順番を比較します。'),operationTrial:'fpl-workshop-swappable-tools-tradeoff'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
