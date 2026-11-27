@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {bendTrials,drawGardenBend} from './garden-bend-path.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4966,6 +4967,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-bend-combine':{button:'garden-bend-path-trial',label:'同じ次数の係数を合わせる',success:'多項式の線形結合を作れました',run:bendTrials.combine.run},
+ 'msf-bend-basis':{button:'garden-bend-path-trial',label:'三つの札の式を開く',success:'別の基底で同じ多項式を作れました',run:bendTrials.basis.run},
+ 'msf-bend-inner':{button:'garden-bend-path-trial',label:'積を０から１まで積分する',success:'異なる二本の内積が零の組を選べました',run:bendTrials.inner.run},
+ 'msf-bend-weights':{button:'garden-bend-path-trial',label:'選んだ重みで点を描く',success:'三点の重みから道の点を求められました',run:bendTrials.weights.run,draw:drawGardenBend},
+ 'msf-bend-interpolate':{button:'garden-bend-path-trial',label:'点の間をたどって描く',success:'二段階で同じ点を作れました',run:bendTrials.interpolate.run,draw:drawGardenBend},
+ 'msf-bend-shape':{button:'garden-bend-path-trial',label:'中央の高さを確かめる',success:'道の中央を高さ２に合わせられました',run:bendTrials.shape.run,draw:drawGardenBend},
  'msf-compress-singular':{button:'garden-compress-patterns-trial',label:'二つの列の長さを比べる',success:'二つの特異値を求められました',run:patternTrials.singular.run},
  'msf-compress-directions':{button:'garden-compress-patterns-trial',label:'入力と出力の方向を確かめる',success:'伸び方から出力の単位方向を作れました',run:patternTrials.directions.run},
  'msf-compress-preserve':{button:'garden-compress-patterns-trial',label:'一方向で復元して比べる',success:'一方向で残すときの誤差を小さくできました',run:patternTrials.preserve.run},

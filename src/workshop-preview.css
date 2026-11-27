@@ -151,6 +151,7 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .quest-trial-results {
   overflow-wrap: anywhere;
 }
+.garden-curve-diagram{display:block;max-inline-size:100%;block-size:auto;background:#f8f1e2;border-radius:.4rem}
 .lantern-dependency-graph{font:inherit;font-family:monospace;line-height:1.15;margin-block:.75rem;max-inline-size:100%}
 .quest-study-plan{margin-block:1rem}
 .quest-study-table{inline-size:100%;margin-block:1rem;border-collapse:collapse}

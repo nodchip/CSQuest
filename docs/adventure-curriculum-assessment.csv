@@ -1199,3 +1199,9 @@ MSF-Linear:学習成果:KA Core:8e,garden-compress-patterns,検証済み,12マ�
 MSF-Linear:学習成果:KA Core:8g,garden-compress-patterns,検証済み,元の行列では一定の第二方向が大きく、中心化した PCA では変動する第一方向を選ぶ。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:8h,garden-compress-patterns,検証済み,３行２列の光の変換を入出力の単位方向と特異値で表し、第一の成分だけで復元する。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
 MSF-Linear:トピック:KA Core:8,garden-compress-patterns; tower-pagerankjourney-compare; garden-matrix-compare,検証済み,主成分と特異成分で絵を復元し、PageRank の固定点や、せん断と回転の適用順を操作する。,docs/msf-linear-applications-audit.md,tests/garden-compress-patterns.test.js,現行の冒険で再検証
+MSF-Linear:トピック:KA Core:6,garden-bend-path,検証済み,同じ多項式の二つの基底表示、積の積分による直交性、二次ベジェ曲線の重みと補間を操作する。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:6a,garden-bend-path,検証済み,係数の座標を用いて二次以下の多項式の加法とスカラー倍を組み合わせる。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:6b,garden-bend-path,検証済み,標準基底の係数を選び、指定した点での値を確かめる。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:6c,garden-bend-path,検証済み,標準基底と移動ルジャンドル多項式の組を積の積分で比較する。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:6d,garden-bend-path,検証済み,同じ多項式の標準基底と二次ベルンシュタイン基底の係数を選ぶ。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:6e,garden-bend-path,検証済み,ベルンシュタインの重みと二段階の補間で同じ曲線上の点を求め、制御点の移動による形の変化を確かめる。,docs/garden-bend-path-audit.md,tests/garden-bend-path.test.js,実装時の教材照合

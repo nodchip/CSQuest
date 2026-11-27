@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {bendTrials} from './garden-bend-path.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2318,6 +2319,18 @@ export const newEntrances={
    {...scenario('別の場所で測った二つの特徴は (−3,10)、(0,10)、(3,10) でした。どの記録にも同じ値が入っています。記録どうしで変化する方向を調べるには、どんな処理をしますか？',patternTrials.center.choices,[patternTrials.center.answer],'特徴ごとの平均を引くと、第一方向だけに変化が残ります。'),operationTrial:'msf-compress-center'},
    {...scenario('平均を引いた記録 (−3,0)、(0,0)、(3,0) を、一本の直線に落とします。平均を引いた点と射影点との距離の二乗和が、一番小さくなる直線はどれですか？',patternTrials.residual.choices,[patternTrials.residual.answer],'三つの点がすべて乗る直線なら、射影しても位置が変わりません。'),operationTrial:'msf-compress-residual'},
    {...scenario('12マスの絵を８枚調べると、中心化した三つの模様の分散は36、４、１でした。平均と模様は別に共有できます。各絵の復元誤差の二乗和を１以下に保ち、記録する係数を最も少なくするには？',patternTrials.tiles.choices,[patternTrials.tiles.answer],'一方向では捨てる分散が４と１、二方向なら１だけ。誤差の範囲で少ない係数を選びます。'),operationTrial:'msf-compress-tiles'},
+  ]},
+ 'garden-bend-path':{region:'garden',title:'曲がる花の道を描く',goal:'多項式の札を組み合わせ、三つの目印で花の道を描く',person:'nagi',
+  endingAlt:'ナギと仲間が花壇の間を曲がる道の真ん中に小さな灯りを置く',
+  intro:'花壇のそばへ、ゆるく曲がる小道を作りたいんだ。曲がり方を表す札を組み合わせて、両端と途中の高さを確かめよう。',
+  lesson:'係数を並べれば、多項式でもベクトルのように足し算と実数倍ができます。使う基底や内積によって見方が変わります。ベジェ曲線は、ベルンシュタイン多項式で制御点に重みを付けて足し合わせた道です。',
+  scenarios:[
+   {...scenario('道の設計を二次以下の多項式の札で記録します。f=1+2t+t² と g=1−t+2t² を使い、f に g の２倍を足すには何を組み合わせますか？',bendTrials.combine.choices,[bendTrials.combine.answer],'g の各次数の係数を２倍してから、f の同じ次数の係数に足します。'),operationTrial:'msf-bend-combine'},
+   {...scenario('式 1+2t+3t² は、標準の札 1、t、t² で表せます。同じ式を (1−t)²、2t(1−t)、t² の三枚で残すには、どんな重みを付けますか？',bendTrials.basis.choices,[bendTrials.basis.answer],'式を開いたとき、定数が１、t の係数が２、t² の係数が３になる組を選びます。'),operationTrial:'msf-bend-basis'},
+   {...scenario('二つの曲線の重なりを、t が０から１までの積を積分して調べます。この内積で互いに直交するのはどの組ですか？',bendTrials.inner.choices,[bendTrials.inner.answer],'異なる二本を掛けた積を０から１まで積分し、三つの組がそれぞれ０になる場合を選びます。'),operationTrial:'msf-bend-inner'},
+   {...scenario('出発点 (0,0)、曲がり方を決める点 (2,4)、到着点 (4,0) を使います。ベジェ曲線で、描くための値 t=1/4 の点を求めるには、三点にどんな重みを付けますか？',bendTrials.weights.choices,[bendTrials.weights.answer],'(1−t)²、2t(1−t)、t² の順に計算します。'),operationTrial:'msf-bend-weights'},
+   {...scenario('今度は重みの式を使わず、同じ t=1/4 の点を探します。三つの点から出発し、もとの点の間に新しい点を作る方法なら、どんな手順になりますか？',bendTrials.interpolate.choices,[bendTrials.interpolate.answer],'隣り合う二点ずつで 1/4 の位置を取り、新しく作った二点の間でも同じように取ります。'),operationTrial:'msf-bend-interpolate'},
+   {...scenario('道の始点と終点の高さを０のままにして、t=1/2 の点の高さを２にしたいそうです。真ん中の制御点 (2, 高さ) はどの高さに置きますか？',bendTrials.shape.choices,[bendTrials.shape.answer],'t=1/2 で真ん中の制御点の重みは２分の１です。'),operationTrial:'msf-bend-shape'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
