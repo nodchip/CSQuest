@@ -64,6 +64,7 @@ import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
+import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2966,6 +2967,18 @@ export const newEntrances={
    {...scenario('最初の試行では通常の表示、次の試行では通信が切れたときの表示を確認できました。読み上げで同じことが伝わるかはまだ試していません。できたことと、次に学ぶことをどう区別しますか？',guideMentoringTrials.gap.choices,[guideMentoringTrials.gap.answer],'試した記録で読み取れる範囲を考えます。'),operationTrial:'sep-guide-mentor-gap'},
    {...sequence('新しい表示、利用する人、守るべき制度が変わりました。自分で確かめたい目標を選ぶ、資料や経験を持つ人から学ぶ、試して見直す。この順に札を置きましょう。',guideMentoringTrials.learn.choices,guideMentoringTrials.learn.answer,'足りない条件を選び、何を読んで誰に聞くか、どう確認するかをつなぎます。'),operationTrial:'sep-guide-mentor-learn'},
    {...scenario('次の当番がしばらく後に同じ仕事をする予定です。どの記録と確認の機会を残すと、作る道具や守るべき条件が変わっても学び続けられますか？',guideMentoringTrials.maintain.choices,[guideMentoringTrials.maintain.answer],'いつ、どの版で確かめたかと、次に見直す手がかりを残します。'),operationTrial:'sep-guide-mentor-maintain'},
+  ]},
+ 'guide-credentials-codes':{region:'guide',title:'仕事を任せるための証明と規範を調べる',goal:'仕事の種類に合う資格と経験を確かめ、判断に使う規範を選ぶ',person:'marta',
+  endingAlt:'マルタが仕事の見本と資格の証を職人たちと確かめ、案内の担当を決める',
+  intro:'案内を作る係を新しく頼みます。仕事を頼むとき、講習を終えた証明、法で定める資格、試した仕事の記録が役に立ちます。それぞれ何を示すのか、参考になる規範も一緒に調べましょう。',
+  lesson:'修了証、認定、免許、学位、教育課程の認定は、証明する対象と発行者が違います。専門職の規範は、能力、公衆への配慮、誠実さや仕事の責任を考える手がかりです。証明の範囲を確認し、規範の考え方を実際の仕事と関係する人の影響に照らします。',
+  scenarios:[
+   {...sequence('案内所に五つの記録が届きました。講習の修了、個人の知識や経験を判定した認定、仕事を法的に行える免許、学位、教育課程の基準を確かめた認定。この順に、何が証明されるかを選んでください。',guideCredentialsTrials.kinds.choices,guideCredentialsTrials.kinds.answer,'だれに何が認められ、だれが発行しているかを区別します。'),operationTrial:'sep-guide-credentials-kinds'},
+   {...scenario('町の法律で、橋の設計書に署名できる人には管轄の免許が必要です。別に、案内のソフトウェアの保守では、特定の技能が求められます。それぞれ誰に頼めるかをどう確かめますか？',guideCredentialsTrials.appointment.choices,[guideCredentialsTrials.appointment.answer],'仕事を行える法の条件と、仕事に必要な技能の証拠は分けて確認します。'),operationTrial:'sep-guide-credentials-appointment'},
+   {...scenario('同じ名前の証明でも、古い版の操作を講習で試した人と、今の版で修理して再点検した人がいます。今の案内板の保守を任せるとき、どんな事実を確認しますか？',guideCredentialsTrials.assess.choices,[guideCredentialsTrials.assess.answer],'証明の条件と今回の仕事、今もできることを一緒に見ます。'),operationTrial:'sep-guide-credentials-assess'},
+   {...sequence('三つの専門職団体の資料を読みます。ACM の倫理規範、ACM と IEEE-CS のソフトウェア技術者の規範、AAAI の AI に関わる人の倫理規範の順に、どの仕事の考え方が書かれているか選んでください。',guideCredentialsTrials.rules.choices,guideCredentialsTrials.rules.answer,'計算機の仕事、ソフトウェアを作って運用する仕事、AI の開発・利用を見ることを分けます。'),operationTrial:'sep-guide-credentials-rules'},
+   {...scenario('仲間は倫理規範を読んで、危害を減らす必要があると気づきました。案内が届かない原因や、適用される法律、守るべき約束はまだ調べていません。次にどんな役割を規範に持たせますか？',guideCredentialsTrials.scope.choices,[guideCredentialsTrials.scope.answer],'規範を判断の根拠として使い、まだ確認していない事実も考えます。'),operationTrial:'sep-guide-credentials-scope'},
+   {...scenario('試しに、旅人が必要とする案内を AI で選ぶ仕事が来ました。任せる人と、公開前に何を確かめるかを決めるとき、証明と規範をどう使いますか？',guideCredentialsTrials.practice.choices,[guideCredentialsTrials.practice.answer],'仕事に必要な能力と、使う人への責任を確認します。'),operationTrial:'sep-guide-credentials-practice'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

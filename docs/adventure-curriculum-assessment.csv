@@ -1401,3 +1401,7 @@ SEP-Professional-Ethics:学習成果:KA Core:13,guide-work-conditions,検証済�
 SEP-Professional-Ethics:トピック:CS Core:2,guide-mentored-work,検証済み,経験と責任の範囲、注意して確かめる手順、預かった資金・記録と利益の衝突、練習と確認する役割を選ぶ。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合
 SEP-Professional-Ethics:トピック:CS Core:3,guide-mentored-work,検証済み,二つの試行を自己評価し、技術資料・制度・倫理規範を読み、レビューと再試行、記録の共有を組み立てる。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:CS Core:4,guide-mentored-work,検証済み,知識の不足を根拠から見つけ、専門の資料・研修・レビュー・利用者の声と再評価を結び付ける。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:4,guide-credentials-codes,検証済み,証明ごとの発行者・対象を区別し、ACM、ACM・IEEE-CS、AAAI の規範を役割と仕事に照らす。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:13,guide-credentials-codes,検証済み,修了証、職業上の認定、免許、学位、教育課程の認定を区別する。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:CS Core:5,guide-credentials-codes,検証済み,規範を使って責任を確かめ、追加で調べる事実、法、責任が衝突した場合の判断を選ぶ。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:12,guide-credentials-codes,検証済み,募集に必要な能力と、証明の発行者、評価内容、更新、実際の経験との対応を確かめる。,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,実装時の教材照合

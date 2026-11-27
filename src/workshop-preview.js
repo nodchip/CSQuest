@@ -64,6 +64,7 @@ import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
 import {guideMentoringTrials} from './guide-mentored-work.js';
+import {guideCredentialsTrials} from './guide-credentials-codes.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5122,6 +5123,12 @@ const operationTrials={
  'sep-guide-mentor-mentor':{button:'guide-mentored-work-trial',label:'見習いが練習して確かめる方法を選ぶ',success:'自分で試せる練習と、公開前の確認を両方用意できました',run:guideMentoringTrials.mentor.run},
  'sep-guide-mentor-gap':{button:'guide-mentored-work-trial',label:'二つの試行から得意な点と不足を選ぶ',success:'できた条件と、まだ身に付けたい条件を区別できました',run:guideMentoringTrials.gap.run,draw:drawNoticeLogicTable},
  'sep-guide-mentor-learn':{button:'guide-mentored-work-trial',label:'学び直す順番を組み立てる',success:'資料、制度、使う人の声を使って練習を見直せました',run:guideMentoringTrials.learn.run,draw:drawNoticeLogicTable},
+ 'sep-guide-credentials-kinds':{button:'guide-credentials-codes-trial',label:'五つの証明を内容と発行者で比べる',success:'個人や教育課程の、どんな証明か見分けられました',run:guideCredentialsTrials.kinds.run,draw:drawNoticeLogicTable},
+ 'sep-guide-credentials-appointment':{button:'guide-credentials-codes-trial',label:'任せる仕事と免許や認定を照合する',success:'仕事の要件ごとに、どんな証明が役に立つか判断できました',run:guideCredentialsTrials.appointment.run,draw:drawNoticeLogicTable},
+ 'sep-guide-credentials-assess':{button:'guide-credentials-codes-trial',label:'職業の証明の効力と経験を比べる',success:'仕事の条件に合う証明と実際の経験を選べました',run:guideCredentialsTrials.assess.run},
+ 'sep-guide-credentials-rules':{button:'guide-credentials-codes-trial',label:'三つの規範が扱う仕事を照合する',success:'規範が重なるところと、仕事の違いを確かめられました',run:guideCredentialsTrials.rules.run,draw:drawNoticeLogicTable},
+ 'sep-guide-credentials-scope':{button:'guide-credentials-codes-trial',label:'規範で分かることと、続ける調査を選ぶ',success:'規範から問いを立て、事実と法を調べる必要が分かりました',run:guideCredentialsTrials.scope.run,draw:drawNoticeLogicTable},
+ 'sep-guide-credentials-practice':{button:'guide-credentials-codes-trial',label:'資格と規範を試行の判断に使う',success:'仕事の技能と、利用者への影響の確認を組み合わせました',run:guideCredentialsTrials.practice.run},
  'sep-guide-mentor-maintain':{button:'guide-mentored-work-trial',label:'次の係が確認し続けられる記録を選ぶ',success:'変化があったときに学び直せる記録を残せました',run:guideMentoringTrials.maintain.run},
  'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
  'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},

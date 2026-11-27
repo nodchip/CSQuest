@@ -828,3 +828,7 @@ SEP-Professional-Ethics:outcome:ka-core:13,guide-work-conditions,docs/guide-work
 SEP-Professional-Ethics:topic:cs-core:2,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md
 SEP-Professional-Ethics:topic:cs-core:3,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md
 SEP-Professional-Ethics:outcome:cs-core:4,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md
+SEP-Professional-Ethics:topic:cs-core:4,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
+SEP-Professional-Ethics:topic:ka-core:13,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
+SEP-Professional-Ethics:outcome:cs-core:5,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
+SEP-Professional-Ethics:outcome:ka-core:12,guide-credentials-codes,docs/guide-credentials-codes-audit.md,tests/guide-credentials-codes.test.js,docs/guide-credentials-codes-audit.md
