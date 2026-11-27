@@ -1,3 +1,4 @@
+import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
@@ -5164,6 +5165,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restarted-routes-exception":{button:'workshop-restarted-routes-trial',label:"例外と片付けを調べる",success:"通常・異常の片付けを確認できました。",run:workshopRestartedRoutesTrials.exception.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restarted-routes-continuation":{button:'workshop-restarted-routes-trial',label:"同じ継続を別の値で再開する",success:"保存した残りの処理を再び使えました。",run:workshopRestartedRoutesTrials.continuation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restarted-routes-option":{button:'workshop-restarted-routes-trial',label:"値がある場合だけ次へ渡す",success:"どこで次の処理を呼ぶか確認できました。",run:workshopRestartedRoutesTrials.option.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restarted-routes-compare":{button:'workshop-restarted-routes-trial',label:"制御の変わり方を比べる",success:"仕組みの使い方を整理できました。",run:workshopRestartedRoutesTrials.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-rule-actions-roles":{button:'workshop-three-rule-actions-trial',label:"三つの仕事に合う操作を選ぶ",success:"操作が返すものの違いが分かりました。",run:workshopThreeRuleActionsTrials.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-rule-actions-expression":{button:'workshop-three-rule-actions-trial',label:"式の形と計算結果を比較する",success:"同じ値を表す二つの形を区別できました。",run:workshopThreeRuleActionsTrials.expression.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-rule-actions-check":{button:'workshop-three-rule-actions-trial',label:"条件が崩れたときの動きを選ぶ",success:"条件が崩れた地点を確認できました。",run:workshopThreeRuleActionsTrials.check.run,draw:drawNoticeLogicTable},

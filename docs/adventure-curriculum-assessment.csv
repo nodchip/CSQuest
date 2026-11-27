@@ -1936,3 +1936,5 @@ FPL-Code:トピック:Non-core:8,workshop-less-machine-work,検証済み,同時�
 FPL-Code:学習成果:Non-core:5,workshop-less-machine-work,検証済み,写し、命令列、依存がない間、同時に必要な値から最適化を選び、隣り合うマスクをまとめる変換を照合する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
 FPL-Code:トピック:Non-core:10,workshop-reviewed-suggestions,検証済み,入力の扱いと順序を具体化し、実際に生成した候補を同じ入力で動かして、正しい案と反例、評価の範囲を選ぶ。,docs/workshop-reviewed-suggestions-audit.md,tests/workshop-reviewed-suggestions.test.js,実装時の教材照合
 FPL-Constructs:トピック:Non-core:4,workshop-three-rule-actions,検証済み,束縛、条件失敗、評価結果を同じ印や式で区別する。,docs/workshop-three-rule-actions-audit.md,tests/workshop-three-rule-actions.test.js,実装時の教材照合
+FPL-Constructs:トピック:Non-core:5,workshop-restarted-routes,検証済み,片付け、継続の再開、Optionで値を次へ渡す条件を比べる。,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,実装時の教材照合
+FPL-Constructs:学習成果:Non-core:3,workshop-restarted-routes,検証済み,例外や継続による片付けと記録の変化、Optionによる次の処理の副作用を比べる。,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,実装時の教材照合

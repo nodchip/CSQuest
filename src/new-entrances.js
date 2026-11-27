@@ -1,3 +1,4 @@
+import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
 import {functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
@@ -5178,6 +5179,16 @@ export const newEntrances={
    {...scenario("印から値を読み、条件を確かめ、数を計算するには何を使いますか？",workshopThreeRuleActionsTrials.roles.choices,[workshopThreeRuleActionsTrials.roles.answer],"結び付く値、成否、計算の答えを別々に見ます。"),operationTrial:"fpl-workshop-three-rule-actions-roles"},
    {...scenario("4 + 2と6を照合する場合と、4 + 2を計算する場合を比べます。",workshopThreeRuleActionsTrials.expression.choices,[workshopThreeRuleActionsTrials.expression.answer],"式の形と値を分けます。"),operationTrial:"fpl-workshop-three-rule-actions-expression"},
    {...scenario("個数は4だと表明しました。記録に5があるとどうなりますか？",workshopThreeRuleActionsTrials.check.choices,[workshopThreeRuleActionsTrials.check.answer],"表明は記録を直す操作でしょうか。"),operationTrial:"fpl-workshop-three-rule-actions-check"},
+  ]},
+ 'workshop-restarted-routes':{region:'workshop',title:"途中で止まった仕事の続きを確かめる",goal:"異常、再開、値なしの制御の流れを比べよう。",person:'lira',
+  endingAlt:"見習いが同じ石の門に灯りを通し、工房の人は道具を片付ける。",
+  intro:"破れた札、保存した続き、使い切った在庫を扱います。途中でどの処理へ進むかを見届けてください。",
+  lesson:"例外処理は異常時に別の処理へ移り、片付けもできます。継続は残りの処理を値とともに再開します。Optionのようなモナドは、値がないときに次の処理を呼ばず、処理を連鎖できます。",
+  scenarios:[
+   {...scenario("普通の札と破れた札の処理はどう違いますか？",workshopRestartedRoutesTrials.exception.choices,[workshopRestartedRoutesTrials.exception.answer],"どちらの場合も片付けを行います。"),operationTrial:"fpl-workshop-restarted-routes-exception"},
+   {...scenario("値1から始め、同じ続きに値4と7を渡すと何を記録しますか？",workshopRestartedRoutesTrials.continuation.choices,[workshopRestartedRoutesTrials.continuation.answer],"受け取った値へ10を足して記録に加えます。"),operationTrial:"fpl-workshop-restarted-routes-continuation"},
+   {...scenario("使って残り0になる場合と、在庫がなくて使えない場合の違いは何ですか？",workshopRestartedRoutesTrials.option.choices,[workshopRestartedRoutesTrials.option.answer],"値としての0と、値なしを分けます。"),operationTrial:"fpl-workshop-restarted-routes-option"},
+   {...scenario("三つの仕組みは、処理の流れをどう変えますか？",workshopRestartedRoutesTrials.compare.choices,[workshopRestartedRoutesTrials.compare.answer],"いつ次へ進むかと、記録が残るかを比べます。"),operationTrial:"fpl-workshop-restarted-routes-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

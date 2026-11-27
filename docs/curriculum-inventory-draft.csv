@@ -1210,7 +1210,7 @@ FPL-Constructs:トピック:Non-core:1,FPL,FPL-Constructs,トピック,Non-core,
 FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,2,遅延評価と無限列,検証済み,有限列の生成数を比べ、無限列では必要時に作って先頭３個を取り出す。,coverage-fpl-constructs.md,10,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,検証済み,値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,検証済み,束縛、条件失敗、評価結果を同じ印や式で区別する。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,部分,250・513の例外と後始末、513で継続と Maybe の固定模型。実言語の継続、一般のモナドや法則は未評価。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,検証済み,片付け、継続の再開、Optionで値を次へ渡す条件を比べる。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,部分,778の C3 順序、780のミックスイン。トレイト、多重メソッドと一般の実装は未評価。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,部分,779は公開操作情報から操作札を生成する模型。マクロやモデル駆動開発は要照合。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:8,FPL,FPL-Constructs,トピック,Non-core,8,正規表現による文字列処理,部分,154で固定のパターンの一致。一般の文字列処理は未評価。,coverage-fpl-constructs.md,16,原典照合結果は監査記録参照
@@ -1220,7 +1220,7 @@ FPL-Constructs:トピック:Non-core:11,FPL,FPL-Constructs,トピック,Non-core
 FPL-Constructs:トピック:Non-core:12,FPL,FPL-Constructs,トピック,Non-core,12,大規模並列計算のモデルと言語,部分,285で並列走査の固定例。実言語や大規模環境は未評価。,coverage-fpl-constructs.md,20,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:1,FPL,FPL-Constructs,学習成果,Non-core,1,高度な構成と慣用法を正しく使う,部分,上記の固定例を操作。実際のプログラムを書く能力は直接評価しない。,coverage-fpl-constructs.md,26,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:2,FPL,FPL-Constructs,学習成果,Non-core,2,構造・品質・生産性への効果を論じる,部分,1245で短い指定と途中の点検の可否を比較。実測した品質・生産性や自由な議論は評価しない。,coverage-fpl-constructs.md,27,原典照合結果は監査記録参照
-FPL-Constructs:学習成果:Non-core:3,FPL,FPL-Constructs,学習成果,Non-core,3,他の言語機能との相互作用を論じる,部分,327で評価方式と副作用の固定例を比較。一般の相互作用や自由な議論は未評価。,coverage-fpl-constructs.md,28,原典照合結果は監査記録参照
+FPL-Constructs:学習成果:Non-core:3,FPL,FPL-Constructs,学習成果,Non-core,3,他の言語機能との相互作用を論じる,ゲーム内の代替評価を検証済み,例外や継続による片付けと記録の変化、Optionによる次の処理の副作用を比べる。,coverage-fpl-constructs.md,28,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1a,FPL,FPL-Design,トピック,Non-core,1a,言語設計の単純さ,部分,355 は例外規則の固定比較。言語全体の単純さは未評価。,coverage-fpl-design.md,9,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1b,FPL,FPL-Design,トピック,Non-core,1b,セキュリティ,部分,1013 で３言語の境界・寿命・競合に対する固定例を比較。言語設計全体や一般的な安全性は未評価。,coverage-fpl-design.md,10,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1c,FPL,FPL-Design,トピック,Non-core,1c,翻訳の速さ,部分,1223 で翻訳の一時費用と利用回数の架空の固定例を比較。実コンパイラの翻訳時間や言語全体は未評価。,coverage-fpl-design.md,11,原典照合結果は監査記録参照

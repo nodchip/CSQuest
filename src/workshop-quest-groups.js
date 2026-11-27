@@ -34,9 +34,10 @@ const groups=[
  {id:'low-level-craft',title:'道具の中の置き場所をたどる',quests:['workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays','workshop-branching-machine','workshop-reused-call-frames','workshop-energy-balance']},
  {id:'analysis-tools',title:'道具の動きを実行前に調べる',quests:['workshop-joined-definitions','workshop-bounded-claims','workshop-possible-aliases','workshop-flow-rounds','workshop-possible-branches','workshop-two-inspections','workshop-intervening-calls','workshop-independent-iterations','workshop-lock-evidence']},
  {id:'machine-code',title:'道具を機械の命令に訳す',quests:['workshop-two-machine-codes','workshop-agreed-call-slots','workshop-less-machine-work','workshop-reviewed-suggestions']},
- {id:'advanced-constructs',title:"道具を組み立てる表現を選ぶ",quests:['workshop-three-rule-actions']},
+ {id:'advanced-constructs',title:"道具を組み立てる表現を選ぶ",quests:['workshop-three-rule-actions','workshop-restarted-routes']},
 ];
 const prerequisites={
+ 'workshop-restarted-routes':["workshop-three-rule-actions"],
  'workshop-three-rule-actions':["workshop-copper-route","workshop-compiler-checks"],
  'workshop-reviewed-suggestions':['workshop-less-machine-work'],
  'workshop-less-machine-work':['workshop-agreed-call-slots'],
