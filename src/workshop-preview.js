@@ -43,6 +43,7 @@ import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.j
 import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patterns.js';
 import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recurrences.js';
 import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
+import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4994,6 +4995,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-garden-feast-rules':{button:'garden-feast-counts-trial',label:'条件ごとに和・積・包除を使う',success:'組み合わせと重なりに合う数え方を選べました',run:gardenFeastTrials.rules.run},
+ 'msf-garden-feast-sums':{button:'garden-feast-counts-trial',label:'等差と等比の札を合計する',success:'増え方が異なる二つの数列の和を求められました',run:gardenFeastTrials.sums.run},
+ 'msf-garden-feast-roles':{button:'garden-feast-counts-trial',label:'並ぶ順を数える場合と省く場合を比べる',success:'順列と組合せを選び分けられました',run:gardenFeastTrials.roles.run},
+ 'msf-garden-feast-ring':{button:'garden-feast-counts-trial',label:'円卓で二人の位置を決める',success:'回転で重なる席を除いて数えられました',run:gardenFeastTrials.ring.run},
+ 'msf-garden-feast-hands':{button:'garden-feast-counts-trial',label:'五枚の札を二種類の組に分ける',success:'手札を重複なく数えられました',run:gardenFeastTrials.hands.run},
+ 'msf-garden-feast-pigeonhole':{button:'garden-feast-counts-trial',label:'棚の数と荷物の数で証明する',success:'鳩の巣原理で荷物が集まる棚を示せました',run:gardenFeastTrials.pigeonhole.run},
+ 'msf-garden-feast-residues':{button:'garden-feast-counts-trial',label:'余りの同じ札を探す',success:'余りで分けて必ず差が５の倍数になる組を示せました',run:gardenFeastTrials.residues.run,draw:drawGardenRemainders},
  'msf-tile-proof-direct':{button:'garden-tile-proofs-trial',label:'二つの奇数を足す順序を確かめる',success:'奇数の和が偶数になることを直接証明できました',run:tileProofTrials.direct.run},
  'msf-tile-proof-parity':{button:'garden-tile-proofs-trial',label:'元の主張と対偶を照らし合わせる',success:'逆と対偶を区別して偶奇を証明できました',run:tileProofTrials.parity.run},
  'msf-tile-proof-contradiction':{button:'garden-tile-proofs-trial',label:'対角線の仮定から矛盾を確かめる',success:'対角線の長さを分数で表せないことを示せました',run:tileProofTrials.contradiction.run},

@@ -43,6 +43,7 @@ import {flowerRouteTrials} from './garden-flower-routes.js';
 import {infinitePlantTrials} from './garden-infinite-patterns.js';
 import {trellisRecurrenceTrials} from './garden-trellis-recurrences.js';
 import {tileProofTrials} from './garden-tile-proofs.js';
+import {gardenFeastTrials} from './garden-feast-counts.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2681,6 +2682,19 @@ export const newEntrances={
    {...scenario('１、３、５、…枚の石を順に足して正方形を大きくします。最初の n 個の奇数の和は n² になると、普通の帰納法でどう示しますか？',tileProofTrials.ordinary.choices,[tileProofTrials.ordinary.answer],'石が０枚のときから始め、k 段までの和に次の奇数を足します。'),operationTrial:'msf-tile-proof-ordinary'},
    {...scenario('長さ４と７の部品だけで、18以上の整数の長さを作れると示します。必要な長さが一つ前の結果だけでは得られないとき、どのような帰納法の仮定を使いますか？',tileProofTrials.strong.choices,[tileProofTrials.strong.answer],'今より４短いものを作ってから、長さ４の部品を一つ足します。どこからこれを使えるか調べます。'),operationTrial:'msf-tile-proof-strong'},
    {...scenario('今日の四つの作業について、ナギが証明の手順を一つずつ記録します。どんな仮定を使ったかと、使った証明法の組を選んでください。',tileProofTrials.choose.choices,[tileProofTrials.choose.answer],'定義を使って進む、反対から矛盾を出す、前の結果を使って次を作るという違いを比べます。'),operationTrial:'msf-tile-proof-choose'},
+  ]},
+ 'garden-feast-counts':{region:'garden',title:'庭の集まりの席と札を数える',goal:'飾りと手札を用意し、席や荷物を数える方法を選ぶ',person:'nagi',
+  endingAlt:'ナギたちが円卓を囲み、花の札や飾りを並べて庭の集まりを始める',
+  intro:'庭の集まりに、新しい飾りと札を用意するよ。何通り作れるか、席はどう並べるか、先に数えれば準備がしやすいね。',
+  lesson:'数え上げでは、重ならない場合には和を取り、順に選ぶ場合には積を使います。重複は包除原理で調整します。順列と組合せは順序を区別するかで選びます。鳩の巣原理では、入れる物と入れ物の数から重なりが必ず出る場合を示します。',
+  scenarios:[
+   {...scenario('飾りは３色のリボンから一色を選び、長さを２種類から選びます。これとは別に葉だけの飾りが４種類あります。茶に来る14人と菓子に来る10人には、両方に来る６人を含みます。飾りの種類と来客をどう数えますか？',gardenFeastTrials.rules.choices,[gardenFeastTrials.rules.answer],'色と長さは同時に選びます。両方の組にいる来客は一度だけ数えます。'),operationTrial:'msf-garden-feast-rules'},
+   {...scenario('一つ目の棚は２枚から始めて、次の段ごとに３枚増やし10段作ります。二つ目の棚は１枚から始め、次の段ごとに３倍で５段作ります。それぞれ何枚になりますか？',gardenFeastTrials.sums.choices,[gardenFeastTrials.sums.answer],'一つ目は最初と最後を組にします。二つ目は合計を３倍し、元の合計との差を取ります。'),operationTrial:'msf-garden-feast-sums'},
+   {...scenario('五人から、案内列の前と後ろを一人ずつ別の人に頼みます。別の仕事では、同じ役の二人に花を運んでもらいます。順を区別する場合と区別しない場合で何通りありますか？',gardenFeastTrials.roles.choices,[gardenFeastTrials.roles.answer],'前と後ろを入れ替えると同じ仕事になるか、二つの場合で比べます。'),operationTrial:'msf-garden-feast-roles'},
+   {...scenario('五人で円卓に座り、ノノをナギの隣にします。全員が揃って一席ずつずれた配置は同じとします。右と左は区別します。条件を満たす席順はいくつですか？',gardenFeastTrials.ring.choices,[gardenFeastTrials.ring.answer],'ナギを基準に一席を決め、ノノが座れる場所と残り三人を数えます。'),operationTrial:'msf-garden-feast-ring'},
+   {...scenario('13種類の数字に各４種類の紋章があり、一枚ずつ計52枚の札があります。手札は順を区別しない５枚です。別の数字の三枚組と二枚組からなるフルハウスは、どう数えますか？',gardenFeastTrials.hands.choices,[gardenFeastTrials.hands.answer],'三枚組の数字と二枚組の数字を順に選び、各数字の中で紋章を選びます。'),operationTrial:'msf-garden-feast-hands'},
+   {...sequence('13個の荷物を４つの棚に入れます。少なくとも一つの棚に４個以上が入ると示す札を、根拠から結論の順に並べてください。',gardenFeastTrials.pigeonhole.choices,gardenFeastTrials.pigeonhole.answer,'全部の棚に３個以下しか入らないとした場合の合計を調べます。'),operationTrial:'msf-garden-feast-pigeonhole'},
+   {...scenario('番号の異なる札が６枚あります。どんな番号でも、差が５の倍数になる二枚があることを示すには、何を同じ棚に入れますか？',gardenFeastTrials.residues.choices,[gardenFeastTrials.residues.answer],'番号を５で割った余りは何種類あるかを数えます。'),operationTrial:'msf-garden-feast-residues'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

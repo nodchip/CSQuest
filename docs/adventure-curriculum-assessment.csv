@@ -1314,3 +1314,8 @@ MSF-Discrete:学習成果:CS Core:3b,garden-tile-proofs,検証済み,奇数の�
 MSF-Discrete:学習成果:CS Core:3c,garden-tile-proofs,検証済み,直接証明と背理法は順序札を並べ、二種類の帰納法の仮定と結論を選ぶ。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:3d,garden-tile-proofs,検証済み,定義、矛盾、一段前、四段前という使える手がかりを四つの証明法に対応づける。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:3f,garden-tile-proofs,検証済み,一つ前と四つ前を使う二例と、すべての小さい場合を普通の帰納法の主張にまとめる方法を比べる。,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:4,garden-feast-counts,検証済み,和・積・包除、等差と等比、順列・組合せ、席順と手札、棚と余りの鳩の巣原理を比較。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:4a,garden-feast-counts,検証済み,飾り・来客に和、積、包除を適用し、札の段数を等差と等比の和で計算する。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:4b,garden-feast-counts,検証済み,全ての棚が３個以下という仮定から上限12を導き、13個と矛盾する順序を選ぶ。余りでも適用する。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:4c,garden-feast-counts,検証済み,前後の役を区別した二人の選び方と同じ役の組を数え、一般の k! による重複の除去を読む。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:4d,garden-feast-counts,検証済み,円卓で回転を同一視し隣席の制約を数え、５枚の手札を三枚組と二枚組に分ける。,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,実装時の教材照合

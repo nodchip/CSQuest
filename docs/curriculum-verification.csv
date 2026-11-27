@@ -741,3 +741,8 @@ MSF-Discrete:outcome:cs-core:3.b,garden-tile-proofs,docs/garden-tile-proofs-audi
 MSF-Discrete:outcome:cs-core:3.c,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
 MSF-Discrete:outcome:cs-core:3.d,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
 MSF-Discrete:outcome:cs-core:3.f,garden-tile-proofs,docs/garden-tile-proofs-audit.md,tests/garden-tile-proofs.test.js,docs/garden-tile-proofs-audit.md
+MSF-Discrete:topic:cs-core:4,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
+MSF-Discrete:outcome:cs-core:4.a,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
+MSF-Discrete:outcome:cs-core:4.b,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
+MSF-Discrete:outcome:cs-core:4.c,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
+MSF-Discrete:outcome:cs-core:4.d,garden-feast-counts,docs/garden-feast-counts-audit.md,tests/garden-feast-counts.test.js,docs/garden-feast-counts-audit.md
