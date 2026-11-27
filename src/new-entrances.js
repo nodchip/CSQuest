@@ -11,6 +11,7 @@ import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
+import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4137,6 +4138,17 @@ export const newEntrances={
    {...scenario('二つの列をつなぎます。空と長さ1、長さ2と長さ3をつないだとき、結果の型はどうなりますか？',workshopCountedVectorsTrials.append.choices,[workshopCountedVectorsTrials.append.answer],'両方の石をすべて結果に残します。長さは二つの数から決められます。'),operationTrial:'fpl-workshop-counted-vectors-append'},
    {...scenario('長さ2の列から、先頭を1と数える位置の札を使って取り出します。長さ0の場合も比べます。',workshopCountedVectorsTrials.index.choices,[workshopCountedVectorsTrials.index.answer],'列の長さを越えた位置には石がありません。'),operationTrial:'fpl-workshop-counted-vectors-index'},
    {...scenario('どんな長さでも一致する列を作る道具と、ある長さの列を一つ渡す箱を比べます。二つの約束は何が違いますか？',workshopCountedVectorsTrials.compare.choices,[workshopCountedVectorsTrials.compare.answer],'全てに応えられる方法と、一つの実例を持つ方法を区別します。'),operationTrial:'fpl-workshop-counted-vectors-compare'},
+  ]},
+ 'workshop-token-rules':{region:'workshop',title:'巻物の文字を読める札に分ける',goal:'文字に種類を付けてから文を調べ、誤りが見つかった段階を見分けよう。',person:'lira',
+  endingAlt:'精霊の工房でリラと旅人が、巻物の文字を小さな札に分け、括弧の札を一組ずつそろえる。',
+  intro:'リラの読み取り機に、続いた名前、途中に空白のある名前、見覚えのない印を含む巻物が届きました。どの文字が一枚の札になるかを選び、札を並べて使える文になるか確かめてください。',
+  lesson:'字句解析は、文字の並びから名前・予約語・数・記号などのトークンを作ります。正規表現で形を定め、今の位置から続く最長のまとまりを読みます。構文解析では、トークンの並びが文の決まりに合うかを調べます。BNF は、繰り返しや任意の深さの入れ子を含む構文を表すのに使えます。',
+  scenarios:[
+   {...scenario('一枚目は ifx=12、二枚目は if x=12 です。名前と予約語をどう分ければよいですか？',workshopTokenRulesTrials.pieces.choices,[workshopTokenRulesTrials.pieces.answer],'英字が続く所をまとめて読み、できた全体がifかどうかを確かめます。'),operationTrial:'fpl-workshop-token-rules-pieces'},
+   {...scenario('読み取り機が文字の途中から札にします。英小文字と複数桁の数を、今読んでいる所からどう取り出しますか？',workshopTokenRulesTrials.patterns.choices,[workshopTokenRulesTrials.patterns.answer],'一つの札の長さと、読み始めとなる所に注目します。'),operationTrial:'fpl-workshop-token-rules-patterns'},
+   {...scenario('この巻物で使う文字、空白、名前の札、文について、字母・区切り・構文・意味の違いを選びましょう。',workshopTokenRulesTrials.vocabulary.choices,[workshopTokenRulesTrials.vocabulary.answer],'書ける文字、分ける所、文の並び、文が行う動きを見ます。'),operationTrial:'fpl-workshop-token-rules-vocabulary'},
+   {...scenario('名前・等号一つ・数が並べば文になります。x==12 と x=12@ は、それぞれどの段階で誤りになりますか？',workshopTokenRulesTrials.handoff.choices,[workshopTokenRulesTrials.handoff.answer],'等号は何枚でも読むことができます。文に何枚置けるかは別の規則です。'),operationTrial:'fpl-workshop-token-rules-handoff'},
+   {...scenario('括弧の組をいくつも横に並べる巻物と、組の中に任意の深さで括弧を重ねる巻物を比べます。どう書き分けますか？',workshopTokenRulesTrials.grammar.choices,[workshopTokenRulesTrials.grammar.answer],'括弧の間に、同じ規則を再び使える場所を残すと入れ子ができます。'),operationTrial:'fpl-workshop-token-rules-grammar'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1678,3 +1678,9 @@ FPL-Types:トピック:Non-core:13,workshop-type-equations,検証済み,関数�
 FPL-Types:学習成果:Non-core:17,workshop-type-equations,検証済み,型の制約を作る、分解と置換、誤り検査、置換を結果型に当てる各処理を札で組み立てる。コードの自由記述の代替。,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:15,workshop-proofs-as-tools,検証済み,含意に対する関数の構成と適用、連言の積、選言の和を五つの構成で比較し、選言の片側だけでは完成しないことを判定する。,docs/workshop-proofs-as-tools-audit.md,tests/workshop-proofs-as-tools.test.js,実装時の教材照合
 FPL-Types:トピック:Non-core:16,workshop-counted-vectors,検証済み,Π 型を任意の長さへの関数、Σ 型を一致する長さと列の組で示し、連結・範囲を確認する。全称・存在との対応を選ぶ。,docs/workshop-counted-vectors-audit.md,tests/workshop-counted-vectors.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:1,workshop-token-rules,検証済み,文字の種類で字句を作る正規表現と、括弧の入れ子を定めるBNFを比較する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:3a,workshop-token-rules,検証済み,使う文字、空白・等号の区切り、文の札の並び、構文と文が行う動作を区別する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:1,workshop-token-rules,検証済み,()の繰返しに対応する右線形文法と、内側にSを置く文脈自由文法を括弧列で比較する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:2,workshop-token-rules,検証済み,正規表現の字句規則と、許容するトークン列または括弧の構文規則を別に適用する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:3,workshop-token-rules,検証済み,現在位置を示すアンカーと繰返し、最長の名前、予約語認識、対応できない文字を比べる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:4,workshop-token-rules,検証済み,ifxとif x、等号、数を種類付きの札にし、解析に渡したときの順を確認する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合

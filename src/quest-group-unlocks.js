@@ -44,7 +44,8 @@ const chains={
   ['start','flower'],
   ['instructions','debug','refactor','invariant','recursion','fiblantern','boxcollection'],
   ['scrolltokens','scopelight','closurejourney','lambdajourney','sharingjourney','streamjourney'],
-  ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning','valid-transformations','propositions-and-types']
+  ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning','valid-transformations','propositions-and-types'],
+  ['reading-spell-scrolls']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

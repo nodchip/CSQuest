@@ -1104,3 +1104,9 @@ FPL-Types:topic:non-core:13,workshop-type-equations,docs/workshop-type-equations
 FPL-Types:outcome:non-core:17,workshop-type-equations,docs/workshop-type-equations-audit.md,tests/workshop-type-equations.test.js,docs/workshop-type-equations-audit.md
 FPL-Types:topic:non-core:15,workshop-proofs-as-tools,docs/workshop-proofs-as-tools-audit.md,tests/workshop-proofs-as-tools.test.js,docs/workshop-proofs-as-tools-audit.md
 FPL-Types:topic:non-core:16,workshop-counted-vectors,docs/workshop-counted-vectors-audit.md,tests/workshop-counted-vectors.test.js,docs/workshop-counted-vectors-audit.md
+FPL-Abstraction:topic:ka-core:1,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Abstraction:topic:ka-core:3.a,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Syntax:topic:non-core:1,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Syntax:topic:non-core:2,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Syntax:topic:non-core:3,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Syntax:topic:non-core:4,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md

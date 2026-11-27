@@ -1140,10 +1140,10 @@ DM-Unstructured:トピック:Non-core:2b-iii,DM,DM-Unstructured,トピック,Non
 DM-Unstructured:トピック:Non-core:2c-本体,DM,DM-Unstructured,トピック,Non-core,2c-本体,OLTP・OLAP 用途での問い合わせ処理,検証済み,個別の選択・更新と村別・全村の計算の違いを判断し、現在値と集計の控えを比較する。,coverage-dm-unstructured.md,16,原典照合結果は監査記録参照・番号を要確認
 DM-Unstructured:トピック:Non-core:2c-i,DM,DM-Unstructured,トピック,Non-core,2c-i,挿入・選択・更新・削除のトレードオフ,検証済み,文書の挿入・更新・削除を追い、選択と集計の頻度、控えの更新費用、鮮度を比較する。,coverage-dm-unstructured.md,17,原典照合結果は監査記録参照
 DM-Unstructured:トピック:Non-core:2c-ii,DM,DM-Unstructured,トピック,Non-core,2c-ii,半構造データを扱う製品事例,検証済み,PostgreSQL JSONB の文字列取得、MongoDB の文書内更新、Snowflake の配列の行展開を対応づける。,coverage-dm-unstructured.md,18,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:KA Core:1,FPL,FPL-Abstraction,トピック,KA Core,1,BNF と正規表現,部分,154で正規表現、309・788で固定の文法・拡張記法。一般の記述は未評価。,coverage-fpl-abstraction.md,9,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:KA Core:1,FPL,FPL-Abstraction,トピック,KA Core,1,BNF と正規表現,検証済み,文字の種類で字句を作る正規表現と、括弧の入れ子を定めるBNFを比較する。,coverage-fpl-abstraction.md,9,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:2,FPL,FPL-Abstraction,トピック,KA Core,2,プログラムを入力とする翻訳器等,部分,311・315・789で翻訳、型確認と最適化の固定模型。文書生成器や一般の実装は未評価。,coverage-fpl-abstraction.md,10,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:3,FPL,FPL-Abstraction,トピック,KA Core,3,言語の構成要素,部分,字母などの定義と構文・意味の区別は子項目を参照。一般の定義と区別は未評価。,coverage-fpl-abstraction.md,11,原典照合結果は監査記録参照・親子重複候補
-FPL-Abstraction:トピック:KA Core:3a,FPL,FPL-Abstraction,トピック,KA Core,3a,字母、区切り、文、構文、意味の定義,部分,313でトークン、309で規則と文。用語の一般的な定義は未評価。,coverage-fpl-abstraction.md,12,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:KA Core:3a,FPL,FPL-Abstraction,トピック,KA Core,3a,字母、区切り、文、構文、意味の定義,検証済み,使う文字、空白・等号の区切り、文の札の並び、構文と文が行う動作を区別する。,coverage-fpl-abstraction.md,12,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:3b,FPL,FPL-Abstraction,トピック,KA Core,3b,構文と意味の違い,部分,75で構造と値、315で構文・型の誤りを比較。一般の区別は未評価。,coverage-fpl-abstraction.md,13,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:4,FPL,FPL-Abstraction,トピック,KA Core,4,曖昧でなく意味のある文としてのプログラム,部分,310で曖昧な文法、315で構文と型の誤り。一般の曖昧性・有意味性は未評価。,coverage-fpl-abstraction.md,14,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:5,FPL,FPL-Abstraction,トピック,KA Core,5,基本的な構成要素・手続き・モジュール・例外,部分,01〜04・197〜199・224・513・583で命令、呼出し、境界、例外、反復子の固定例。全構成の一般的な設計は未評価。,coverage-fpl-abstraction.md,15,原典照合結果は監査記録参照
@@ -1473,10 +1473,10 @@ FPL-SEP:トピック:Non-core:3c,FPL,FPL-SEP,トピック,Non-core,3c,ニュー�
 FPL-SEP:トピック:Non-core:4,FPL,FPL-SEP,トピック,Non-core,4,プログラミング用語の語源,未照合,対応教材を要照合。,coverage-fpl-sep.md,14,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:5,FPL,FPL-SEP,トピック,Non-core,5,複数言語を支える UTF,部分,93の UTF-8 の固定例と350の翻訳選択。Unicode 全般や多言語対応の実装は未評価。,coverage-fpl-sep.md,15,原典照合結果は監査記録参照
 FPL-SEP:学習成果:Non-core:1,FPL,FPL-SEP,学習成果,Non-core,1,包摂的で不快感を与えない言語を意識して設計,部分,350で架空の３人に関わる設定と利用者参加を選ぶ。実際の言語設計や影響を受ける人々による評価は未実施。,coverage-fpl-sep.md,21,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:1,FPL,FPL-Syntax,トピック,Non-core,1,正規文法と文脈自由文法,部分,31・314で有限状態と入れ子の固定例。両文法の一般的な比較は未評価。,coverage-fpl-syntax.md,9,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:2,FPL,FPL-Syntax,トピック,Non-core,2,仕様に基づく走査と構文解析,部分,313で字句、314・587で固定の解析。一般の仕様や実装は未評価。,coverage-fpl-syntax.md,10,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:3,FPL,FPL-Syntax,トピック,Non-core,3,正規表現による字句解析,部分,154で正規表現、313で最長一致と予約語を別々に操作。一般の字句生成は未評価。,coverage-fpl-syntax.md,11,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:4,FPL,FPL-Syntax,トピック,Non-core,4,トークンとその利用,部分,313で英字・数字・等号、315で字句から構文への受渡し。一般の種類や実言語は未評価。,coverage-fpl-syntax.md,12,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:1,FPL,FPL-Syntax,トピック,Non-core,1,正規文法と文脈自由文法,検証済み,()の繰返しに対応する右線形文法と、内側にSを置く文脈自由文法を括弧列で比較する。,coverage-fpl-syntax.md,9,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:2,FPL,FPL-Syntax,トピック,Non-core,2,仕様に基づく走査と構文解析,検証済み,正規表現の字句規則と、許容するトークン列または括弧の構文規則を別に適用する。,coverage-fpl-syntax.md,10,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:3,FPL,FPL-Syntax,トピック,Non-core,3,正規表現による字句解析,検証済み,現在位置を示すアンカーと繰返し、最長の名前、予約語認識、対応できない文字を比べる。,coverage-fpl-syntax.md,11,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:4,FPL,FPL-Syntax,トピック,Non-core,4,トークンとその利用,検証済み,ifxとif x、等号、数を種類付きの札にし、解析に渡したときの順を確認する。,coverage-fpl-syntax.md,12,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:5,FPL,FPL-Syntax,トピック,Non-core,5,トップダウン・ボトムアップ解析,部分,314で予測構文解析、587で CYK の表を操作。LR・GLR や一般の比較は未評価。,coverage-fpl-syntax.md,13,原典照合結果は監査記録参照・親子重複候補
 FPL-Syntax:トピック:Non-core:5a,FPL,FPL-Syntax,トピック,Non-core,5a,先読み表と解析への適用,部分,314で固定の一文字先読み表を使用。一般の表作成は未評価。,coverage-fpl-syntax.md,14,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6,FPL,FPL-Syntax,トピック,Non-core,6,言語理論,部分,階層、導出・曖昧性と文法変換は子項目を参照。一般の言語理論は未評価。,coverage-fpl-syntax.md,15,原典照合結果は監査記録参照・親子重複候補
