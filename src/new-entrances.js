@@ -57,6 +57,7 @@ import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
+import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4640,6 +4641,16 @@ export const newEntrances={
    {...scenario('route(mill, gate, Path, W) の途中で、橋まで行く事実が見つかりました。次の route には何を渡しますか？',workshopCopperRouteTrials.bindings.choices,[workshopCopperRouteTrials.bindings.answer],'同じ節の中で、中継点を表す変数を使う場所を探します。'),operationTrial:'fpl-workshop-copper-route-bindings'},
    {...scenario('水車から橋へは2、橋から門へは3、水車から森へは4、森から門へは2です。二つの枝をどう調べますか？',workshopCopperRouteTrials.solve.choices,[workshopCopperRouteTrials.solve.answer],'各経由地で一つの答えを求め、次の事実へ戻ります。'),operationTrial:'fpl-workshop-copper-route-solve'},
    {...scenario('route に合計の重さも渡すとき、4、5、6はそれぞれどの道で成立しますか？',workshopCopperRouteTrials.constrained.choices,[workshopCopperRouteTrials.constrained.answer],'計算した各枝の重さと、指定した重さを合わせます。'),operationTrial:'fpl-workshop-copper-route-constrained'},
+  ]},
+ 'workshop-stamped-routes':{region:'workshop',title:'通れる道を一つ選び、確かめてから探索を終える',goal:'印のある道を探し、どこで探索を打ち切るか決めよう。',person:'lira',
+  endingAlt:'森と門へ続く分かれ道で旅人が灯りを掲げ、リラが印のある道と記録のない丘を見分ける。',
+  intro:'分かれ道に橋、森、門への道があります。印がある道を探すと、初めの橋では失敗します。すべて探す方法、最初の通れる道で止める方法、早く止めすぎる方法を比べてください。',
+  lesson:'論理型プログラムは、枝で失敗したときや次の答えが必要なときにバックトラックして別の候補を試せます。Prolog のカットは、その時点までの選択へ戻るのを抑えます。閉世界の仮定では証明できないことを偽と扱います。開世界の仮定では、足りない情報が真か偽かを決めずに残せます。',
+  scenarios:[
+   {...scenario('橋、森、門の順に候補を見ます。森と門にだけ印があります。全部の道を探すなら何が起きますか？',workshopStampedRoutesTrials.alternatives.choices,[workshopStampedRoutesTrials.alternatives.answer],'失敗した候補から戻れます。答えを一つ見つけても次を探せます。'),operationTrial:'fpl-workshop-stamped-routes-alternatives'},
+   {...scenario('最初に通れる道だけ返す節を選びます。候補の road、印の signed、カットの ! をどの順で置きますか？',workshopStampedRoutesTrials.build.choices,[workshopStampedRoutesTrials.build.answer],'候補が条件を満たす前に打ち切らないようにします。'),operationTrial:'fpl-workshop-stamped-routes-build'},
+   {...scenario('カットなし、印を確認した後のカット、道を選んだ直後のカットを実行します。返す答えはどう変わりますか？',workshopStampedRoutesTrials.cut.choices,[workshopStampedRoutesTrials.cut.answer],'初めの橋には印がなく、カットすると森や門に戻れません。'),operationTrial:'fpl-workshop-stamped-routes-cut'},
+   {...scenario('丘は印も閉鎖も記録がありません。橋には閉鎖の記録があります。証明に失敗した場合と、閉鎖の証拠がある場合をどう区別しますか？',workshopStampedRoutesTrials.worlds.choices,[workshopStampedRoutesTrials.worlds.answer],'記録で導けることと、現地で真と確かめたことを分けます。'),operationTrial:'fpl-workshop-stamped-routes-worlds'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

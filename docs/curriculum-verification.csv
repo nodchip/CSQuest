@@ -1235,3 +1235,6 @@ FPL-Logic:topic:ka-core:5,workshop-copper-route,docs/workshop-copper-route-audit
 FPL-Logic:topic:ka-core:6,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
 FPL-Logic:outcome:ka-core:4,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
 FPL-Logic:outcome:ka-core:5,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
+FPL-Logic:topic:ka-core:7,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
+FPL-Logic:topic:ka-core:8,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
+FPL-Logic:outcome:ka-core:2,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md

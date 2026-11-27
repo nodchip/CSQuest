@@ -57,6 +57,7 @@ import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
+import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5114,6 +5115,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-stamped-routes-alternatives':{button:'workshop-stamped-routes-trial',label:'失敗から戻り、複数の答えを探す',success:'森と門の二つの答えを、同じ問いから確認できました。',run:workshopStampedRoutesTrials.alternatives.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stamped-routes-build':{button:'workshop-stamped-routes-trial',label:'二つの副目標とカットの順を組む',success:'条件が成立してから打ち切る順を選べました。',run:workshopStampedRoutesTrials.build.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stamped-routes-cut':{button:'workshop-stamped-routes-trial',label:'カットの位置ごとの探索と答えを比べる',success:'早く止めすぎて有効な答えを逃す場合を確かめました。',run:workshopStampedRoutesTrials.cut.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-stamped-routes-worlds':{button:'workshop-stamped-routes-trial',label:'閉世界と開世界で情報の不足を扱う',success:'記録の失敗、確認した閉鎖、不明を区別できました。',run:workshopStampedRoutesTrials.worlds.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-copper-route-arithmetic':{button:'workshop-copper-route-trial',label:'単一化・算術評価・事実の追加を比べる',success:'記録だけが増える操作と、変数を束縛する二つの操作を分けられました。',run:workshopCopperRouteTrials.arithmetic.run,draw:drawNoticeLogicTable},
  'fpl-workshop-copper-route-bindings':{button:'workshop-copper-route-trial',label:'単一化で決めた値を副目標に渡す',success:'最初に橋を選び、橋から門へ行く目標へ渡せました。',run:workshopCopperRouteTrials.bindings.run,draw:drawNoticeLogicTable},
  'fpl-workshop-copper-route-solve':{button:'workshop-copper-route-trial',label:'再帰と算術を枝ごとに実行する',success:'橋は5、森は6という別々の答えを得られました。',run:workshopCopperRouteTrials.solve.run,draw:drawNoticeLogicTable},
