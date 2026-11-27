@@ -44,6 +44,7 @@ import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
+import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4499,6 +4500,15 @@ export const newEntrances={
    {...sequence('二つの x が同じ引数を読む木です。引数を一度だけ評価し、二つの枝で使う手順を組みましょう。',workshopSharedReductionsTrials.graph.choices,workshopSharedReductionsTrials.graph.answer,'一つの節を共有し、はじめに値が必要になったときにだけ差し替えます。'),operationTrial:'fpl-workshop-shared-reductions-graph'},
    {...scenario('引数 seed + 3 を後で計算したいです。seed の値が違う部屋もあります。何を保ち、計算したら何を置きますか？',workshopSharedReductionsTrials.cell.choices,[workshopSharedReductionsTrials.cell.answer],'式の形が同じでも、使う名前の値を見つける場所は異なります。'),operationTrial:'fpl-workshop-shared-reductions-cell'},
    {...scenario('同じ形の 2 + 3 を別々の節に作る場合と、一つの節を共有する場合で、計算する回数は同じですか？',workshopSharedReductionsTrials.identity.choices,[workshopSharedReductionsTrials.identity.answer],'式が同じかと、同じ節に置いた値を読めるかを分けます。'),operationTrial:'fpl-workshop-shared-reductions-identity'},
+  ]},
+ 'workshop-four-trays':{region:'workshop',title:'数を覚える関数を四つの皿で動かす',goal:'途中の値、環境、次の命令、戻る記録を分けて、関数を二度呼ぼう。',person:'lira',
+  endingAlt:'木の作業台で旅人とリラが四つの皿を整理し、数を覚えた小箱を次の皿に渡す。',
+  intro:'工房には、先に数を一つ覚え、あとから受け取った数と足す関数があります。機械の四つの皿を使い分け、その関数を作ってから別の作業で呼んでください。覚えた数がいつまで必要かも調べます。',
+  lesson:'SECD機械は、計算の途中の値をS、名前の環境をE、続ける命令をCに置き、呼び出す前の記録をDに保存します。返された関数は、必要な環境を覚えています。その関数が残っている間は、元の呼び出しを終えても環境を使えます。環境に届く参照が無くなれば、回収の候補になります。',
+  scenarios:[
+   {...scenario('四つの皿に S、E、C、D とあります。値、名前、次の命令、呼び出す前の記録はそれぞれどの皿に置きますか？',workshopFourTraysTrials.parts.choices,[workshopFourTraysTrials.parts.answer],'今の計算で使うものと、関数から戻るときに使うものを分けます。'),operationTrial:'fpl-workshop-four-trays-parts'},
+   {...sequence('外側で3を覚えた関数を返し、あとで4を渡します。完了までの呼び方と、途中で保つ環境を順に選んでください。',workshopFourTraysTrials.nested.choices,workshopFourTraysTrials.nested.answer,'外側に x の値を置き、その値を忘れずに、内側に y の値を渡します。'),operationTrial:'fpl-workshop-four-trays-nested'},
+   {...scenario('外側の関数から戻った直後と、最後の7だけが残る時点で、どの環境を残す必要がありますか？',workshopFourTraysTrials.kept.choices,[workshopFourTraysTrials.kept.answer],'残っている関数や、現在と戻り先の記録から、まだ環境へ届くかを調べます。'),operationTrial:'fpl-workshop-four-trays-kept'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

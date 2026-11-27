@@ -1201,3 +1201,5 @@ FPL-OOP:outcome:cs-core:8,workshop-matching-tools;workshop-lamp-dispatch,docs/wo
 FPL-Functional:topic:non-core:7,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md
 FPL-Functional:topic:non-core:8,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md
 FPL-Functional:outcome:non-core:10,workshop-shared-reductions,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,docs/workshop-shared-reductions-audit.md
+FPL-Functional:outcome:ka-core:5,workshop-four-trays,docs/workshop-four-trays-audit.md,tests/workshop-four-trays.test.js,docs/workshop-four-trays-audit.md
+FPL-Functional:outcome:non-core:11,workshop-four-trays,docs/workshop-four-trays-audit.md,tests/workshop-four-trays.test.js,docs/workshop-four-trays-audit.md

@@ -1293,13 +1293,13 @@ FPL-Functional:学習成果:CS Core:1,FPL,FPL-Functional,学習成果,CS Core,1,
 FPL-Functional:学習成果:CS Core:2,FPL,FPL-Functional,学習成果,CS Core,2,関数を受取り返す関数を開発,ゲーム内の代替評価を検証済み,合成の順番を選び、返された関数を別々の入力で試す。任意の関数定義は評価外。,coverage-fpl-functional.md,37,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:3,FPL,FPL-Functional,学習成果,CS Core,3,手続き型・関数型・オブジェクト指向の解法を比較,部分,593で容量管理の３設計。一般の比較・自由記述は未評価。,coverage-fpl-functional.md,38,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:4,FPL,FPL-Functional,学習成果,CS Core,4,各パラダイムのデータ定義・保護方法を比較,部分,593で共有・非公開・不変の固定模型。一般の安全性は未評価。,coverage-fpl-functional.md,39,原典照合結果は監査記録参照
-FPL-Functional:学習成果:KA Core:5,FPL,FPL-Functional,学習成果,KA Core,5,仮想機械でのラムダ式と環境の保存・回収を説明,部分,774で固定の抽象機械の呼出し枠、捕捉された環境と到達可能性に基づく回収を操作。実 VM や自由記述は未評価。,coverage-fpl-functional.md,40,原典照合結果は監査記録参照
+FPL-Functional:学習成果:KA Core:5,FPL,FPL-Functional,学習成果,KA Core,5,仮想機械でのラムダ式と環境の保存・回収を説明,ゲーム内の代替評価を検証済み,SECD のS/E/C/D、返す関数が残す環境、結果が数だけになったときの回収候補を例で選ぶ。,coverage-fpl-functional.md,40,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,クロージャの変数と静的スコープを解釈,ゲーム内の代替評価を検証済み,代替評価。別々に生成した封印がどの倍率の束縛を使うか判断し、各結果を選ぶ。自由な説明は評価外。,coverage-fpl-functional.md,41,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:7,FPL,FPL-Functional,学習成果,KA Core,7,クロージャ・モジュールでカプセル化,ゲーム内の代替評価を検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,coverage-fpl-functional.md,42,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:8,FPL,FPL-Functional,学習成果,KA Core,8,状態を持つ実行と持たない実行を比較,ゲーム内の代替評価を検証済み,代替評価。同じ入力を２回使い、毎回０から数える場合と前の合計を持ち越す場合の結果を比べる。,coverage-fpl-functional.md,43,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:9,FPL,FPL-Functional,学習成果,KA Core,9,複数言語で反復子や集約操作を定義・利用,部分,51・773で用意された列・木の集約。複数の実言語での定義は評価しない。,coverage-fpl-functional.md,44,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:10,FPL,FPL-Functional,学習成果,Non-core,10,共有部分式のラムダ式でグラフ簡約を例示,ゲーム内の代替評価を検証済み,(λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。,coverage-fpl-functional.md,45,原典照合結果は監査記録参照
-FPL-Functional:学習成果:Non-core:11,FPL,FPL-Functional,学習成果,Non-core,11,入れ子のラムダ式を抽象機械で実行,部分,774で数を覚える関数を返して呼ぶ固定の抽象機械を操作。任意の式や SECD・ABC 機械は未評価。,coverage-fpl-functional.md,46,原典照合結果は監査記録参照
+FPL-Functional:学習成果:Non-core:11,FPL,FPL-Functional,学習成果,Non-core,11,入れ子のラムダ式を抽象機械で実行,ゲーム内の代替評価を検証済み,3を捕捉した関数を返し、4で呼び、SECDの制御と環境から7を得る。,coverage-fpl-functional.md,46,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:12,FPL,FPL-Functional,学習成果,Non-core,12,狭義化・待機・意味的単一化を例示,部分,776で２規則に対する待機・枝分けと結果の等式条件を比較。一般の意味的単一化は未評価。,coverage-fpl-functional.md,47,原典照合結果は監査記録参照
 FPL-Functional:学習成果:Non-core:13,FPL,FPL-Functional,学習成果,Non-core,13,並行・逐次のバッファなどを用いた並行構文の例示,部分,178で一つの箱の送り手と受け手を交互に操作。実言語の構文や逐次との比較は未評価。,coverage-fpl-functional.md,48,原典照合結果は監査記録参照
 FPL-Logic:トピック:KA Core:1,FPL,FPL-Logic,トピック,KA Core,1,全称・存在量化,部分,539で全員と存在の順序、682で全称・存在の固定例。一般の論理は未評価。,coverage-fpl-logic.md,9,原典照合結果は監査記録参照

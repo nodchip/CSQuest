@@ -44,6 +44,7 @@ import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
+import {workshopFourTraysTrials} from './workshop-four-trays.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5101,6 +5102,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-four-trays-parts':{button:'workshop-four-trays-trial',label:'四つの皿の役割を選ぶ',success:'値、名前の環境、命令、戻るための記録を分けられました。',run:workshopFourTraysTrials.parts.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-four-trays-nested':{button:'workshop-four-trays-trial',label:'入れ子のラムダ式を機械で動かす',success:'戻るときに前の記録を復元し、捕捉した3と新しく受け取った4を足せました。',run:workshopFourTraysTrials.nested.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-four-trays-kept':{button:'workshop-four-trays-trial',label:'関数が使う環境の寿命を確かめる',success:'呼び出しが終わった時点と、環境を回収できる時点を区別できました。',run:workshopFourTraysTrials.kept.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-shared-reductions-strategy':{button:'workshop-shared-reductions-trial',label:'値・名前・必要呼びの回数を比べる',success:'引数を使う回数と、同じ式を実際に計算した回数を比べられました。',run:workshopSharedReductionsTrials.strategy.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-reductions-graph':{button:'workshop-shared-reductions-trial',label:'グラフの節を共有して簡約する',success:'同じ節を二つの枝から読み、式の計算を一度にできました。',run:workshopSharedReductionsTrials.graph.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-reductions-cell':{button:'workshop-shared-reductions-trial',label:'遅らせた式の環境と値を持つ',success:'式と環境を保ってから値を求め、同じ節から再利用できました。',run:workshopSharedReductionsTrials.cell.run,draw:drawNoticeLogicTable},
