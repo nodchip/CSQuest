@@ -28,6 +28,7 @@ import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
+import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5085,6 +5086,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-nullable-lanterns-flow':{button:'workshop-nullable-lanterns-trial',label:'分岐で空の可能性を絞る',success:'通った条件によって、同じ名前でも空の可能性が変わると分かりました。',run:workshopNullableLanternsTrials.flow.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-nullable-lanterns-contract':{button:'workshop-nullable-lanterns-trial',label:'呼ぶ側へ条件の約束を伝える',success:'真の結果を使う枝に、灯りを読める条件を伝えられました。',run:workshopNullableLanternsTrials.contract.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-nullable-lanterns-verify':{button:'workshop-nullable-lanterns-trial',label:'約束と実装を照合する',success:'注釈が同じでも、実装が約束を守るかを確かめられました。',run:workshopNullableLanternsTrials.verify.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-nullable-lanterns-runtime':{button:'workshop-nullable-lanterns-trial',label:'空の入力を渡して実行する',success:'解析に使う注釈を添え、実装でも空から油を読まないようにできました。',run:workshopNullableLanternsTrials.runtime.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-attribute-trees-attributes':{button:'workshop-attribute-trees-trial',label:'継承する属性と合成する属性を分ける',success:'環境を下へ渡し、型を子から親へ戻す規則を分けられました。',run:workshopAttributeTreesTrials.attributes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-cases':{button:'workshop-attribute-trees-trial',label:'同じ式を三つの環境で調べる',success:'型の不一致と、名前に宣言がない場合を区別できました。',run:workshopAttributeTreesTrials.cases.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-order':{button:'workshop-attribute-trees-trial',label:'属性の依存をたどる手順を組む',success:'環境が葉に届き、葉から得た型を使って親の型を求められました。',run:workshopAttributeTreesTrials.order.run,draw:drawNoticeLogicTable},

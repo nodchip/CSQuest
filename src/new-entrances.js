@@ -28,6 +28,7 @@ import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
+import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4325,6 +4326,16 @@ export const newEntrances={
    {...scenario('x+2 の木に、x: Int、x: Bool、xの宣言なしを順に渡します。どんな型か診断が戻りますか？',workshopAttributeTreesTrials.cases.choices,[workshopAttributeTreesTrials.cases.answer],'足し算は二つとも Int の場合にだけ使えるとします。宣言がない場合は、x自体の型がまだ分かりません。'),operationTrial:'fpl-workshop-attribute-trees-cases'},
    {...sequence('属性に必要な値を計算します。宣言、名前と数の型、足し算全体の型はどの順で使いますか？',workshopAttributeTreesTrials.order.choices,workshopAttributeTreesTrials.order.answer,'各規則が先に必要とする属性に注目します。'),operationTrial:'fpl-workshop-attribute-trees-order'},
    {...scenario('別の巻物の式も「名前 + 数」の形です。この形だけで同じ意味の診断を出してよいですか？',workshopAttributeTreesTrials.context.choices,[workshopAttributeTreesTrials.context.answer],'同じ形でも、名前の宣言が違う場合を比べます。'),operationTrial:'fpl-workshop-attribute-trees-context'},
+  ]},
+ 'workshop-nullable-lanterns':{region:'workshop',title:'空の灯りを読まないよう約束を添える',goal:'空でない場所を調べ、別の関数にもその情報が届くようにしよう。',person:'lira',
+  endingAlt:'工房で旅人とリラが空の台座と油の入った灯りを確かめ、使える灯りだけをともす。',
+  intro:'灯りが置かれていない台から、油の数を読もうとすると作業が止まります。リラは、灯りが置いてあるかを調べる役目を別の関数に任せたいそうです。どんな約束を添え、何を試せば安全に読めるか確かめてください。',
+  lesson:'C#の静的解析は、どの条件を通った場所かを使って、値が null かもしれないかを調べます。関数の注釈で、真が返ったときに空でなくなる条件も知らせられます。注釈で表した約束は、実装が守る必要があります。警告の有無に加え、空の入力を渡したときの動きも確かめます。',
+  scenarios:[
+   {...scenario('Lamp? と宣言した灯りを、確認せずに読む場所と、lamp is not null が真の枝で読む場所があります。警告は同じですか？',workshopNullableLanternsTrials.flow.choices,[workshopNullableLanternsTrials.flow.answer],'宣言の型に加えて、どんな条件を通ってきたかを確かめます。'),operationTrial:'fpl-workshop-nullable-lanterns-flow'},
+   {...scenario('HasOil(lamp) が真なら灯りがあり、油を読めると、呼び出す側にも知らせたいです。どんな注釈を使いますか？',workshopNullableLanternsTrials.contract.choices,[workshopNullableLanternsTrials.contract.answer],'関数から返す真偽のどちらが、引数が空でないことを知らせるか考えます。'),operationTrial:'fpl-workshop-nullable-lanterns-contract'},
+   {...scenario('片方の HasOil は灯りを確認し、もう片方は空でも常に真を返します。同じ注釈を添えたとき、何を確かめる必要がありますか？',workshopNullableLanternsTrials.verify.choices,[workshopNullableLanternsTrials.verify.answer],'書いた約束、静的解析の結果、空を渡したときの動きを比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-verify'},
+   {...scenario('空、空でないが油0、油2の三つを渡します。注釈のほかに、何を残しておきますか？',workshopNullableLanternsTrials.runtime.choices,[workshopNullableLanternsTrials.runtime.answer],'空でも真を返す版と、実際に空かどうかを調べた版を比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-runtime'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
