@@ -1301,3 +1301,10 @@ MSF-Discrete:学習成果:CS Core:1c,garden-flower-routes,検証済み,花の種
 MSF-Discrete:学習成果:CS Core:1d,garden-flower-routes,検証済み,重ならない二種類を和の法則、花壇を区別した直積を積の法則、三花壇の種類数を包除で求める。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
 MSF-Discrete:トピック:CS Core / KA Core:1,garden-infinite-patterns,検証済み,花の札と配達の依頼で集合・関係・関数を扱い、有限の大きさと、正の整数で挙げられるかによる無限集合の大きさを比較する。,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:1e,garden-infinite-patterns,検証済み,最後がある札、偶数と有理数の列挙、無限二色列の対角線論法と三進小数を比較する。,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:2,garden-trellis-recurrences,検証済み,二分木、数列、階段、再帰コードの呼び出し木で、基底と小さい場合から作る手順を比較。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:2a,garden-trellis-recurrences,検証済み,葉と二つの部分木で作る構造から葉・分岐を数え、短い階段の数え上げを使って次の数を求める。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:2b,garden-trellis-recurrences,検証済み,左右の木への仮定から葉と分岐の関係を示し、呼び出し回数の閉形式を順序札で証明。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:2c,garden-trellis-recurrences,検証済み,３倍して２を足す数列を等比数列に置き換え、再帰呼び出しでは段ごとの等比和から回数を求める。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:2d,garden-trellis-recurrences,検証済み,最後の動きが１段か２段かで重複なく区別し、空の１通りを含む基底と漸化式を選ぶ。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:2e,garden-trellis-recurrences,検証済み,与えた二つの再帰呼び出しとその場の１回から T(n) を作り、有限の表から予想した式を帰納法で確かめる。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:3e,garden-trellis-recurrences,検証済み,木の再帰的な定義を、葉の基底と左右それぞれに仮定を使う構造的帰納法に対応づける。,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,実装時の教材照合

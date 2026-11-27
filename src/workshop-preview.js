@@ -41,6 +41,7 @@ import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-s
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
 import {infinitePlantTrials,drawInfinitePlantRows} from './garden-infinite-patterns.js';
+import {trellisRecurrenceTrials,drawTrellisNumbers} from './garden-trellis-recurrences.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4992,6 +4993,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-trellis-structures':{button:'garden-trellis-recurrences-trial',label:'二つの小さな木から大きな木を作る',success:'木の再帰的な作り方に沿って葉と分岐を数えられました',run:trellisRecurrenceTrials.structures.run},
+ 'msf-trellis-structural':{button:'garden-trellis-recurrences-trial',label:'葉の条件を左右の木から確かめる',success:'木の作り方と構造的帰納法の関係を確かめられました',run:trellisRecurrenceTrials.structural.run},
+ 'msf-trellis-stairs':{button:'garden-trellis-recurrences-trial',label:'最後の一歩で登り方を分ける',success:'小さい問題から登り方を数える漸化式を作れました',run:trellisRecurrenceTrials.stairs.run,draw:drawTrellisNumbers},
+ 'msf-trellis-solve':{button:'garden-trellis-recurrences-trial',label:'足す項を移して同じ倍率の式にする',success:'漸化式から直接使える式を求められました',run:trellisRecurrenceTrials.solve.run},
+ 'msf-trellis-code':{button:'garden-trellis-recurrences-trial',label:'点検の命令から呼び出しを数える',success:'コードの二つの呼び出しから漸化式を作れました',run:trellisRecurrenceTrials.code.run,draw:drawTrellisNumbers},
+ 'msf-trellis-proof':{button:'garden-trellis-recurrences-trial',label:'回数の式を帰納法で確かめる',success:'呼び出し回数の式を全ての段について確かめられました',run:trellisRecurrenceTrials.proof.run},
  'msf-infinite-plant-sizes':{button:'garden-infinite-patterns-trial',label:'番号を偶数の札に対応づける',success:'有限の集まりと可算無限の集まりを区別できました',run:infinitePlantTrials.sizes.run},
  'msf-infinite-plant-ratios':{button:'garden-infinite-patterns-trial',label:'分数を有限の段に分けて並べる',success:'全ての有理数に番号が付くことを確かめられました',run:infinitePlantTrials.ratios.run,draw:drawInfinitePlantRows},
  'msf-infinite-plant-strings':{button:'garden-infinite-patterns-trial',label:'長さがある並びを段に分ける',success:'任意の有限長と無限に続く長さを区別できました',run:infinitePlantTrials.strings.run},

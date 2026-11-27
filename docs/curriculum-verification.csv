@@ -728,3 +728,10 @@ MSF-Discrete:outcome:cs-core:1.c,garden-flower-routes,docs/garden-flower-routes-
 MSF-Discrete:outcome:cs-core:1.d,garden-flower-routes,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,docs/garden-flower-routes-audit.md
 MSF-Discrete:topic:cs-core:1,garden-infinite-patterns,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,docs/garden-infinite-patterns-audit.md
 MSF-Discrete:outcome:cs-core:1.e,garden-infinite-patterns,docs/garden-infinite-patterns-audit.md,tests/garden-infinite-patterns.test.js,docs/garden-infinite-patterns-audit.md
+MSF-Discrete:topic:cs-core:2,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:2.a,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:2.b,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:2.c,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:2.d,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:2.e,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md
+MSF-Discrete:outcome:cs-core:3.e,garden-trellis-recurrences,docs/garden-trellis-recurrences-audit.md,tests/garden-trellis-recurrences.test.js,docs/garden-trellis-recurrences-audit.md

@@ -41,6 +41,7 @@ import {windSimulationTrials} from './observatory-wind-simulation.js';
 import {mirrorArmTrials} from './observatory-mirror-arm.js';
 import {flowerRouteTrials} from './garden-flower-routes.js';
 import {infinitePlantTrials} from './garden-infinite-patterns.js';
+import {trellisRecurrenceTrials} from './garden-trellis-recurrences.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2655,6 +2656,18 @@ export const newEntrances={
    {...scenario('終わりなく続く並びを一行ずつ記録しました。１行目からの先頭４色は 0100、1110、1011、0110。各行と一か所ずつ違う一つの並びを作ります。先頭４色はどうしますか？',infinitePlantTrials.diagonal.choices,[infinitePlantTrials.diagonal.answer],'行番号と同じ位置の色を読んで反転させます。'),operationTrial:'msf-infinite-plant-diagonal'},
    {...sequence('今度は行も並びの長さも無限です。全ての並びを１、２、３、…と数えられるという仮定に、反例を示す順に札を選んでください。',infinitePlantTrials.proof.choices,infinitePlantTrials.proof.answer,'全体を挙げたと仮定し、それぞれの行と異なる位置のある一つの並びを作ります。'),operationTrial:'msf-infinite-plant-proof'},
    {...scenario('二色の並びを三進小数にします。白い花の桁は０、紫の花の桁は２です。違う並びが違う数になるのはなぜでしょうか。実数全体の大きさについて何が分かりますか？',infinitePlantTrials.real.choices,[infinitePlantTrials.real.answer],'最初に異なる桁と、それより後の桁を全部変えたときの差を比べます。'),operationTrial:'msf-infinite-plant-real'},
+  ]},
+ 'garden-trellis-recurrences':{region:'garden',title:'小さな枝をつないで花の棚を作る',goal:'小さな棚から大きな棚を作り、葉や点検回数を求める',person:'nagi',
+  endingAlt:'ナギたちが木の枝をつないだ棚に花と金色の飾りを付ける',
+  intro:'小さな棚を二つつなぐと、大きな花の棚になるよ。葉や点検の数も、小さい棚で分かったことから求められるかな。',
+  lesson:'再帰では、一番小さい場合と、小さい結果から大きい結果を作る場合を定めます。帰納法でもその順に確かめれば、全ての段や形について成り立つ理由を説明できます。漸化式を解くと、前の値を順に求めなくても回数を出せます。',
+  scenarios:[
+   {...scenario('花の飾りを木の形につなぎます。左の小さな木に葉が３枚、分岐が２つ。右に葉が２枚、分岐が１つあります。最初に使う形と、二つを新しい分岐でつなぐ規則を選んでください。',trellisRecurrenceTrials.structures.choices,[trellisRecurrenceTrials.structures.answer],'葉だけで終わる場合と、左右の小さい木を合わせる場合に分けます。'),operationTrial:'msf-trellis-structures'},
+   {...scenario('どの分岐も子が二つの木では、葉が分岐より一枚多いか確かめます。左右の形が同じとは限りません。どんな順で考えれば、どの形の木にも通じるでしょうか？',trellisRecurrenceTrials.structural.choices,[trellisRecurrenceTrials.structural.answer],'木の作り方に合わせ、葉の場合と、二つの小さい木を使う場合を調べます。'),operationTrial:'msf-trellis-structural'},
+   {...scenario('丘へ続く階段を１段か２段ずつ登ります。n 段の登り方を、短い階段の登り方から求めます。最後の動きで分けると、どんな漸化式になりますか？',trellisRecurrenceTrials.stairs.choices,[trellisRecurrenceTrials.stairs.answer],'n 段目の一つ手前または二つ手前までの登り方に分けます。'),operationTrial:'msf-trellis-stairs'},
+   {...scenario('木の飾りは最初 A₀=1 個です。次の段では前の段の数を３倍し、２個足します。前の値を毎回求めずに i 段目の数を出すには、式をどのように変えますか？',trellisRecurrenceTrials.solve.choices,[trellisRecurrenceTrials.solve.answer],'両辺に１を足すと、前の段と今の段の間に一定の倍率ができます。'),operationTrial:'msf-trellis-solve'},
+   {...scenario('点検する札の枚数 n は２のべき乗です。命令札の手順が最初の呼び出しを含めて何回呼ばれるか、n を使った漸化式にします。',trellisRecurrenceTrials.code.choices,[trellisRecurrenceTrials.code.answer],'今の呼び出しの点検を１回数え、左右で始まる呼び出しも足します。'),instructions:['inspect(n) を始めたら、この場所の札を一回点検する','もし n = 1 なら、ここで呼び出しを終える','inspect(n/2) を左の棚で呼ぶ','inspect(n/2) を右の棚で呼ぶ'],operationTrial:'msf-trellis-code'},
+   {...sequence('表から、札が n 枚のとき点検回数は 2n−1 と予想しました。n が２のべき乗の全ての場合について、式を確かめる札を順番に選んでください。',trellisRecurrenceTrials.proof.choices,trellisRecurrenceTrials.proof.answer,'一枚の場合から始め、半分で成り立つ式を左右の両方に使います。'),operationTrial:'msf-trellis-proof'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
