@@ -1,3 +1,4 @@
+import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {runForgeCheckedRestart,runForgeRecoveryPair,runForgeReserveDisk,runForgeReserveMemory,runForgeRtos,runForgeSafeOutput,runForgeWatchdogProgress,runForgeWatchdogTimeout} from './forge-realtime-recovery.js';
 import {runForgeAdmission,runForgeDrift,runForgeEnergy,runForgePriorityDelay,runForgeRealtimeEvidence,runForgeRealtimeKind,runForgeRealtimePolicy,runForgeResponseBound} from './forge-realtime-energy.js';
 import {runForgeEnvironment,runForgeMediaCompare,runForgePipeEof,runForgePipeUse,runForgeSharedOrder,runForgeSharedUse,runForgeSignalUse,runForgeTransportPlan} from './forge-process-communication.js';
@@ -4900,6 +4901,14 @@ const operationTrials={
  'os-recover-restart':{button:'forge-realtime-recovery-trial',label:'再開の確認を行う',success:'設定と最新の合図を確かめて再開できました',run:runForgeCheckedRestart},
  'os-recover-rtos':{button:'forge-realtime-recovery-trial',label:'FreeRTOS の切替え方を試す',success:'急ぎの仕事を時刻３までに終えられました',run:runForgeRtos},
  'os-recover-pair':{button:'forge-realtime-recovery-trial',label:'頁の準備と仕事の順番を試す',success:'二つの準備をそろえて期限内に点検できました',run:runForgeRecoveryPair},
+ 'os-cooperative-yield':{button:'forge-cooperative-queues-trial',label:'作業台を譲る時刻を試す',success:'Ｂは時刻３までに仕事を終えました',run:cooperativeTrials.yield.run},
+ 'os-cooperative-suspend':{button:'forge-cooperative-queues-trial',label:'合図を待つ間の動きを試す',success:'Ａが合図を待つ間にＢの仕事を終えました',run:cooperativeTrials.suspend.run},
+ 'os-cooperative-wait':{button:'forge-cooperative-queues-trial',label:'合図と待ちの順を試す',success:'Ｂは道具が空いたことを見逃しませんでした',run:cooperativeTrials.wait.run},
+ 'os-cooperative-wake':{button:'forge-cooperative-queues-trial',label:'起きたあとの動きを試す',success:'ＢとＣは道具を重ねて使わずに済みました',run:cooperativeTrials.wake.run},
+ 'os-cooperative-disk':{button:'forge-cooperative-queues-trial',label:'読取り口の移動を試す',success:'少ない移動で両方を読み終えました',run:cooperativeTrials.disk.run},
+ 'os-cooperative-network':{button:'forge-cooperative-queues-trial',label:'荷物札を送る順を試す',success:'両方の宛先に時刻２までに札が届きました',run:cooperativeTrials.network.run},
+ 'os-cooperative-project':{button:'forge-cooperative-queues-trial',label:'市の準備の分担を試す',success:'前後の順を守り、時刻５までに準備できました',run:cooperativeTrials.project.run},
+ 'os-cooperative-counter':{button:'forge-cooperative-queues-trial',label:'受付で案内する順を試す',success:'丙の期限と乙の待ち時間の条件を守れました',run:cooperativeTrials.counter.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

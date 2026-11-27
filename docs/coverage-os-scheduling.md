@@ -12,7 +12,7 @@
 | 4 | KA Core | タイマー | 検証済み | `forge-scheduler-policies` で一つのハードウェアタイマーに最も早いソフトウェアタイマーを設定し、同時刻の予定をまとめて処理する。 |
 | 5 | KA Core | 公平性と飢餓 | 検証済み | `forge-scheduler-policies` でエイジングで古い修理の飢餓を避ける効果と手紙の滞留を比較し、比例配分で重みごとの時間枠を求める。 |
 | 6 | Non-core | 省エネルギー・リアルタイムのスケジューリング | 検証済み | `forge-realtime-energy` で周期仕事の期限を確かめ、稼働時と待機時の電力を比べて期限内の最小消費となる速度を選ぶ。 |
-| 7 | Non-core | 協調的スケジューリング | 部分 | 依頼623で自発的な譲渡を比較。futex やユーザー空間スケジューラの具体的な仕組みは未評価。 |
+| 7 | Non-core | 協調的スケジューリング | 検証済み | 自発的な譲渡と一仕事だけの中断、futex の比較と待機、起床後の再取得を区別する。 |
 
 ## 例示学習成果
 
@@ -24,7 +24,7 @@
 | 4 | KA Core | 非対称・対称マルチプロセッシングの適否を評価 | ゲーム内の代替評価を検証済み | `forge-smp-scheduling` で準備済みの単一の仕事と受付担当の故障という二場面で、対称・非対称の構成を選ぶ。任意の機器・要件の設計は評価外。 |
 | 5 | KA Core | プロセスとスレッドの適否を評価 | ゲーム内の代替評価を検証済み | `forge-task-contexts` で記録の即時共有にはスレッド、終了の影響を分けて記録を渡すにはプロセスとメッセージを選ぶ。任意の用途での設計は評価外。 |
 | 6 | KA Core | プリエンプション・期限付き方式が有益な状況 | ゲーム内の代替評価を検証済み | `forge-scheduler-policies` で初回応答を早める交代と、途中で届いた仕事の期限を守る交代を選ぶ。自由な列挙は評価外。 |
-| 7 | Non-core | 他の OS 機構や計算機以外への順序付けの応用 | 部分 | 依頼625でディスク要求の先着順と距離優先を比較。ネットワーク、計画、計算機外への一般化は未評価。 |
+| 7 | Non-core | 他の OS 機構や計算機以外への順序付けの応用 | ゲーム内の代替評価を検証済み | 代替評価。円盤の移動、宛先別の到着、作業の前後関係と分担、窓口での期限と待ち時間から方式を選ぶ。自由な説明は評価外。 |
 
 各依頼の時刻、固定仮定と出典は [スケジューリングの記録](os-scheduling.md) を参照。`tests/timer-scheduling.test.js`、`tests/cache-affinity.test.js`、`tests/scheduler-roles.test.js`、`tests/multiprocessor-roles.test.js`、`tests/process-thread-choice.test.js`、`tests/scheduler-goals.test.js` 等は模型を検査する。個別の例は全負荷での保証ではない。
 
@@ -37,3 +37,5 @@
 依頼 `forge-task-contexts` の操作、検証、評価の限界は[中断した仕事を続きから動かす](forge-task-contexts-audit.md)を参照。
 
 依頼 `forge-realtime-energy` の操作、検証、評価の範囲は[刻限を守って灯り炉を動かす](forge-realtime-energy-audit.md)を参照。
+
+依頼 `forge-cooperative-queues` の操作、検証、評価の範囲は[道具と作業台をゆずり合う](forge-cooperative-queues-audit.md)を参照。

@@ -1011,3 +1011,5 @@ OS-Real-time:トピック:Non-core:5,forge-realtime-recovery,検証済み,実際
 OS-Real-time:トピック:Non-core:6,forge-realtime-recovery,検証済み,確認できない途中は表示を確認中にし、設定と新しい合図を確かめてから復帰する。期限に必要な頁と CPU を準備する。,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,実装時の教材照合
 OS-Real-time:学習成果:KA Core:3,forge-realtime-recovery,検証済み,代替評価。見落としと誤検知、資源の不足、以前の状態を使うリスクに合う対策を選ぶ。任意のリスク分析は評価外。,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,実装時の教材照合
 OS-Real-time:学習成果:Non-core:4,forge-realtime-recovery,検証済み,代替評価。FreeRTOS のプリエンプション設定と自発的に譲る方式を比べ、高優先の仕事の完了時刻を判断する。実機の設定と自由な説明は評価外。,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,実装時の教材照合
+OS-Scheduling:トピック:Non-core:7,forge-cooperative-queues,検証済み,自発的な譲渡と一仕事だけの中断、futex の比較と待機、起床後の再取得を区別する。,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,実装時の教材照合
+OS-Scheduling:学習成果:Non-core:7,forge-cooperative-queues,検証済み,代替評価。円盤の移動、宛先別の到着、作業の前後関係と分担、窓口での期限と待ち時間から方式を選ぶ。自由な説明は評価外。,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,実装時の教材照合

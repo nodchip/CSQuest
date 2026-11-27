@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
 test('鍛冶街と駅の依頼は重複せず未開放も全達成の判定に含める',()=>{
- for(const [region,count] of [['forge',65],['station',30]]){
+ for(const [region,count] of [['forge',66],['station',30]]){
   const groups=forgeStationQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   const local=groups.filter(g=>g.local).flatMap(g=>g.quests);
@@ -90,4 +90,10 @@ test('灯り炉の復旧は、期限と消費の依頼を達成した後に開�
   .find(group=>group.id==='cpu').available.includes('forge-realtime-recovery');
  assert.equal(available(['forge-scheduler-policies']),false);
  assert.equal(available(['forge-realtime-energy']),true);
+});
+test('道具と作業台の相談は、炉の順番を学んだセーブで開く',()=>{
+ const available=done=>forgeStationQuestGroups('forge',done,true)
+  .find(group=>group.id==='cpu').available.includes('forge-cooperative-queues');
+ assert.equal(available([]),false);
+ assert.equal(available(['forge-scheduler-policies']),true);
 });

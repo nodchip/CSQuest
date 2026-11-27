@@ -428,3 +428,5 @@ OS-Real-time:topic:non-core:5,forge-realtime-recovery,docs/forge-realtime-recove
 OS-Real-time:topic:non-core:6,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
 OS-Real-time:outcome:ka-core:3,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
 OS-Real-time:outcome:non-core:4,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
+OS-Scheduling:topic:non-core:7,forge-cooperative-queues,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,docs/forge-cooperative-queues-audit.md
+OS-Scheduling:outcome:non-core:7,forge-cooperative-queues,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,docs/forge-cooperative-queues-audit.md

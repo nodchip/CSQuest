@@ -1,3 +1,4 @@
+import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {checkedRestartCards,diskReservationCards,recoveryPairCards,reserveMemoryCards,rtosPreemptCards,safeOutputCards,watchdogProgressCards,watchdogTimeoutCards} from './forge-realtime-recovery.js';
 import {forgeSpeedCards,realtimeAdmissionCards,realtimeDriftCards,realtimeEvidenceCards,realtimeKindCards,realtimeLockCards,realtimePolicyCards,realtimeResponseCards} from './forge-realtime-energy.js';
 import {inheritedConfigCards,mediaCompareCards,pipeEofCards,pipeUseCards,processPlanCards,sharedOrderCards,sharedUseCards,signalUseCards} from './forge-process-communication.js';
@@ -1039,6 +1040,20 @@ export const newEntrances={
    {...scenario('炉は再起動しました。記録した設定が使えることと、新しい合図が届くことを確かめてから「準備できた」と知らせたいそうです。いつ表示を戻しますか？',checkedRestartCards,[2],'起動、設定の確認、新しい合図の確認は別の出来事です。二つの確認がそろうまで待ちます。'),operationTrial:'os-recover-restart'},
    {...scenario('FreeRTOS の模型です。時刻２に優先度の高い仕事が実行可能になり、１刻で終わります。低い優先度の仕事はまだ終わらず、自分から譲りません。急ぐ仕事を時刻３までに終える設定は？',rtosPreemptCards,[0],'優先度の高い仕事が実行可能になったとき、進行中の仕事から途中で切り替えます。'),operationTrial:'os-recover-rtos'},
    {...scenario('時刻２に届く点検を時刻４までに終える必要があります。処理は１刻で、必要な頁が外れていると取寄せに３刻かかります。低い優先度の仕事は途中で自分から譲りません。頁の準備と切替えをどう組み合わせますか？',recoveryPairCards,[0],'点検をすぐに始めるには、CPU の順番と、頁が手元にあることの両方が必要です。'),operationTrial:'os-recover-pair'},
+  ]},
+ 'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
+  endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',
+  intro:'市の準備が重なって、広場の作業台と道具に順番待ちができたよ。ひとりが手を止めたらほかの人も待つしかないのか、いっしょに試してみよう。荷物や受付の順番にも応用できるはずだ。',
+  lesson:'協調スケジューリングでは、自分から順番を譲ることで別の仕事を進められます。待ちを始めるときは条件をまとめて確認し、通知を受けたら条件をもう一度確かめます。順番の決め方は、装置の移動、到着の期限、仕事の依存関係や待ち時間に合わせて選びます。',
+  scenarios:[
+   {...scenario('作業台は１台。Ａは６刻の仕事を時刻０に始め、時刻２でいったん区切れます。Ｂは時刻２に来て１刻で終わります。Ｂを時刻３までに終えるには？',cooperativeTrials.yield.choices,[cooperativeTrials.yield.answer],'Ａは時刻２で作業台を空けます。Ｂが時刻３で終わったら、Ａは残りを続けられます。'),operationTrial:'os-cooperative-yield'},
+   {...scenario('Ａは時刻０から装置の合図を待ち、時刻４に合図が来ると１刻だけ作業します。Ｂは時刻１に来て２刻で終わります。作業台は１台で、装置は合図だけを受け取る方法も使えます。Ｂを時刻３までに終えるには？',cooperativeTrials.suspend.choices,[cooperativeTrials.suspend.answer],'Ａが待つ間も、Ｂは作業台を使えます。装置から合図が届いたらＡを実行できる仕事に戻します。'),operationTrial:'os-cooperative-suspend'},
+   {...scenario('共有の道具の札は、０なら空き、１なら使用中です。Ｂが１を読んだあと、待ちに入る前にＡが札を０にして通知しました。Linux でＢがもう空いている錠を取りに行ける待ち方は？',cooperativeTrials.wait.choices,[cooperativeTrials.wait.answer],'古い１だけを頼りに眠ると、すでに出た通知を逃します。値を比べることと待ちに入ることをひとまとめにします。'),operationTrial:'os-cooperative-wait'},
+   {...scenario('今度はＢがすでに待っています。Ａが札を０にしてＢを起こしますが、Ｂより先にＣが錠を取ることもあります。どちらの場合も道具を同時に使わないために、Ｂはどうしますか？',cooperativeTrials.wake.choices,[cooperativeTrials.wake.answer],'起こす操作が錠を渡すわけではありません。空きを確かめ、ほかの人と重ならない錠の取り方をもう一度試します。'),operationTrial:'os-cooperative-wake'},
+   {...scenario('円盤の読取り口はいま10番にあります。時刻０までに70番、12番の順で依頼が来ました。次の依頼はなく、どちらも読みます。読取り口の移動を小さくするには？',cooperativeTrials.disk.choices,[cooperativeTrials.disk.answer],'二つの読取り先を両方回った移動距離を比べます。12番を先に読むと遠くまで行って戻る必要がありません。'),operationTrial:'os-cooperative-disk'},
+   {...scenario('時刻０に宛先Ａの札４枚、次に宛先Ｂの札１枚が並んでいます。どの札も１刻で送れます。全部を送り、どちらの宛先にも時刻２までに１枚以上届けるには？',cooperativeTrials.network.choices,[cooperativeTrials.network.answer],'宛先ごとに順番を持つと、ＡのあとにＢを１枚送れます。Ｂが空いたらＡを続けます。'),operationTrial:'os-cooperative-network'},
+   {...scenario('市を開く準備を２人で進めます。Ａは３刻、Ｂは２刻で、ＢはＡの完了を待ちます。Ｃは単独で進められ、２刻かかります。すべてを時刻５までに終えるには？',cooperativeTrials.project.choices,[cooperativeTrials.project.answer],'ＡとＢをこの順に進めます。別の人がＣを同時に進めれば、ＡとＢにかかる計５刻で済みます。'),operationTrial:'os-cooperative-project'},
+   {...scenario('受付には一般の甲が時刻０、乙が時刻１に来て、各２刻かかります。期限のある丙・丁・戊は時刻１・３・４に来て、各１刻です。１人ずつ担当し、途中では交代しません。丙を時刻３までに終え、乙を時刻４までに案内するには？',cooperativeTrials.counter.choices,[cooperativeTrials.counter.answer],'丙を時刻２に案内し、丁のあと、３刻待った乙を時刻４に案内します。期限と待ち時間の両方を順番に反映させます。'),operationTrial:'os-cooperative-counter'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
