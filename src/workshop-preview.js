@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
@@ -4964,6 +4965,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-project-orthogonalize':{button:'garden-projected-light-trial',label:'重なりを引いて内積を見る',success:'同じ平面に直交する方向を作れました',run:projectionTrials.orthogonalize.run},
+ 'msf-project-dependent':{button:'garden-projected-light-trial',label:'二本目が同じ方向の場合を試す',success:'重なっている矢印は基底に加えないと分かりました',run:projectionTrials.dependent.run},
+ 'msf-project-point':{button:'garden-projected-light-trial',label:'二方向の成分から点を作る',success:'直交する二方向から射影の点を作れました',run:projectionTrials.project.run},
+ 'msf-project-residual':{button:'garden-projected-light-trial',label:'残差と平面の関係を確かめる',success:'目標との差が平面に直交しています',run:projectionTrials.residual.run},
+ 'msf-project-normal':{button:'garden-projected-light-trial',label:'残差の内積を計算する',success:'もとの二方向で同じ射影の点を作れました',run:projectionTrials.normal.run},
+ 'msf-project-least-squares':{button:'garden-projected-light-trial',label:'差の二乗和を比べる',success:'誤差を最も小さくできました',run:projectionTrials.leastSquares.run},
  'msf-null-homogeneous':{button:'garden-nullspace-lights-trial',label:'二つの門の式を作る',success:'表から同次の連立方程式を作れました',run:gateLightTrials.homogeneous.run},
  'msf-null-sample':{button:'garden-nullspace-lights-trial',label:'選んだ灯りで信号を出す',success:'二つの信号が零になる組を選べました',run:gateLightTrials.sample.run},
  'msf-null-line':{button:'garden-nullspace-lights-trial',label:'表した解を式に当てはめる',success:'一つの値を使ってすべての解を表せました',run:gateLightTrials.line.run},

@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {harborScalingTrials} from './harbor-scaling-tides.js';
@@ -2292,6 +2293,18 @@ export const newEntrances={
    {...scenario('最初の表に戻ります。各行は三成分の矢印と見なせます。二つの出力を０にする入力と、行の矢印が作る空間にはどんな関係がありますか？',gateLightTrials.perpendicular.choices,gateLightTrials.perpendicular.answer,'出力は各行との内積です。零空間の入力はどちらの行とも、それらの線形結合とも直交します。'),operationTrial:'msf-null-perpendicular'},
    {...scenario('二番目の門が一番目の２倍を受け取る表で、今度は一番目に 1、二番目に 2 の信号を届けたいそうです。条件の式と、すべての入力の組の表し方はどれですか？',gateLightTrials.shifted.choices,gateLightTrials.shifted.answer,'目的の出力を作る一組に、どの門にも信号を出さない組を足せます。'),operationTrial:'msf-null-shifted'},
    {...scenario('再び二つを静めます。(1,−1,0) と (0,0,1) の基底のうち、前者を二本の和 (1,−1,1) に取り替えます。基底と、作れる空間の次元はどうなりますか？',gateLightTrials.dimension.choices,gateLightTrials.dimension.answer,'新しい二本からも元の二本を作ることができます。基底に含まれる矢印の数は同じです。'),operationTrial:'msf-null-dimension'},
+  ]},
+ 'garden-projected-light':{region:'garden',title:'二本の光で目標の色に近づける',goal:'作れる光の範囲で、目標との色の差が最も小さくなる組を選ぶ',person:'nagi',
+  endingAlt:'ナギと仲間が温室で二つの光を重ね、すりガラスに花の形を映す',
+  intro:'庭の花を照らす色を、二つの灯りで作りたいんだ。調整できるのは二方向だけだから、目標の色そのものに届かないこともある。赤・緑・青の調整量を比べて、目標に一番近い組を探そう。',
+  lesson:'直交射影では、作れる空間にある点を選び、目標との差が空間に直交するようにします。二つの方向から重なりを引くと直交する基底を作れます。射影から別の点に動くと、その移動の二乗の分だけ誤差が増えます。',
+  scenarios:[
+   {...scenario('二つの灯りは u=(1,1,0) と v=(1,0,1) だけ赤・緑・青の値を変えられます。もとの二本が作る平面を保ったまま、直交する二方向を作るには、v から u の何倍を引きますか？',projectionTrials.orthogonalize.choices,[projectionTrials.orthogonalize.answer],'v のうち u と重なる分は、内積を u の長さの二乗で割って求めます。'),operationTrial:'msf-project-orthogonalize'},
+   {...scenario('別の日には二本目が (2,2,0) でした。u=(1,1,0) と重なる分を引くと、残りはどうなりますか。その残りを基底に加えますか？',projectionTrials.dependent.choices,[projectionTrials.dependent.answer],'二本目は u の２倍なので、新しい方向は増えません。'),operationTrial:'msf-project-dependent'},
+   {...scenario('もとの二本に戻り、u=(1,1,0) と q=(1,−1,2) の直交する方向を使います。目標 b=(4,1,0) に最も近い点 p を作るため、両方向に何倍ずつ進みますか？',projectionTrials.project.choices,[projectionTrials.project.answer],'それぞれの方向について、目標との内積を、その方向の長さの二乗で割ります。'),operationTrial:'msf-project-point'},
+   {...scenario('目標 b と、二方向を使って作った点 p の差を残差と呼びます。p を平面への直交射影と呼ぶには、どの条件を満たす必要がありますか？',projectionTrials.residual.choices,[projectionTrials.residual.answer],'p 自体は平面にあり、そこから目標に向かう残差が平面と直交します。'),operationTrial:'msf-project-residual'},
+   {...scenario('u と v の直交しない二方向で直接計算します。p=su+tv とおき、残差と u、v の内積をそれぞれ０にする組を選びましょう。',projectionTrials.normal.choices,[projectionTrials.normal.answer],'互いの方向が重なるので、二つの係数を一緒に求めます。'),operationTrial:'msf-project-normal'},
+   {...scenario('作れる光の候補を試します。赤・緑・青の目標との差をそれぞれ二乗して足した値が最小なのはどの候補ですか？',projectionTrials.leastSquares.choices,[projectionTrials.leastSquares.answer],'射影の点から同じ平面の別の点に動くと、残差に直交するずれが増えます。'),operationTrial:'msf-project-least-squares'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

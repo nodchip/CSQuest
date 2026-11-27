@@ -609,3 +609,8 @@ MSF-Linear:outcome:ka-core:3.a,garden-nullspace-lights,docs/garden-nullspace-lig
 MSF-Linear:outcome:ka-core:4.g,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
 MSF-Linear:outcome:ka-core:4.j,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
 MSF-Linear:outcome:ka-core:5.c,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
+MSF-Linear:topic:ka-core:5,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
+MSF-Linear:outcome:ka-core:5.a,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
+MSF-Linear:outcome:ka-core:5.b,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
+MSF-Linear:outcome:ka-core:5.d,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
+MSF-Linear:outcome:ka-core:5.e,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md

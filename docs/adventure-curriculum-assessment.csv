@@ -1186,3 +1186,8 @@ MSF-Linear:学習成果:KA Core:3a,garden-nullspace-lights,検証済み,"門の�
 MSF-Linear:学習成果:KA Core:4g,garden-nullspace-lights,検証済み,独立な行が二本と一本の行列で、零空間の基底を一本と独立な二本から選ぶ。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:4j,garden-nullspace-lights,検証済み,別の二本の基底に変えても元の基底を作れるので、同じ空間の次元は基底の数２と判断する。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:5c,garden-nullspace-lights,検証済み,零空間の入力は全行と、それらから作れるすべてのベクトルに直交すると判断する。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
+MSF-Linear:トピック:KA Core:5,garden-projected-light,検証済み,二方向を直交化し、直交基底と元の基底を使って射影と残差の二乗和を求める。直交補空間は零空間の依頼を参照。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:5a,garden-projected-light,検証済み,二本目から一本目への射影を引いて直交化し、結果が零なら基底に加えない。自由な説明は評価外。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:5b,garden-projected-light,検証済み,点が平面にあり、目標からの残差が平面内のすべての矢印に直交する条件を選ぶ。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:5d,garden-projected-light,検証済み,直交基底の二つの係数を選ぶ。もとの直交しない二方向から正規方程式で求め、同じ点を確認する。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:5e,garden-projected-light,検証済み,直交する残差の二乗和３に、射影点から別の平面上の候補へ移る距離の二乗が足されることを比べる。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
