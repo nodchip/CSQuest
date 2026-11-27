@@ -1502,3 +1502,7 @@ SEP-DEIA:学習成果:CS Core:1,guide-identity-registration,検証済み,集い�
 SEP-DEIA:学習成果:CS Core:6,guide-identity-registration,検証済み,姓と名、文字、公開を強いる前提を見つけて変更し、三人の希望への影響を試す,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,実装時の教材照合
 SEP-DEIA:トピック:CS Core:5,guide-access-workshop,検証済み,計画、設計、開発・変更、運用の各段階で障壁を調べ、試作品の変更を検査,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,実装時の教材照合
 SEP-DEIA:学習成果:CS Core:3,guide-access-workshop,検証済み,各環境で障壁を検査する案を選び、受付のキーボード操作・操作名・状態通知を変更して結果を比較,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,実装時の教材照合
+SEP-DEIA:トピック:CS Core:2,guide-team-review,検証済み,別々の経験に基づく発見、伝えられる条件、見つけなかった問題と後から直す費用を比較,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
+SEP-DEIA:トピック:CS Core:4,guide-team-review,検証済み,希望を聞き、情報と発言の機会を整え、参加・貢献・提案を決定に反映する機会を分けて確認,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:4,guide-team-review,検証済み,本人の希望を尋ね、敬意を持って発言機会・共同検証・貢献の記録を整える案を選択,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合
+SEP-DEIA:学習成果:CS Core:7,guide-team-review,検証済み,三つの相談方法で届く指摘の数と補修の時間を調べ、限界を含む比較を選択,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,実装時の教材照合

@@ -90,6 +90,7 @@ import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
+import {guideTeamReviewTrials} from './guide-team-review.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5004,6 +5005,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-team-review-perspectives':{button:'guide-team-review-trial',label:'仲間の経験と試せることを確かめる',success:'異なる経験から、受付の違う条件を確かめられると分かりました。',run:guideTeamReviewTrials.perspectives.run,draw:drawNoticeLogicTable},
+ 'sep-guide-team-review-compare':{button:'guide-team-review-trial',label:'意見が届いた条件を比べる',success:'参加できる方法を用意すると、伝わる発見が増えました。',run:guideTeamReviewTrials.compare.run,draw:drawNoticeLogicTable},
+ 'sep-guide-team-review-cost':{button:'guide-team-review-trial',label:'相談とやり直しの時間を比べる',success:'公開してから直す時間も含めて、試した三つの方法を比べられました。',run:guideTeamReviewTrials.cost.run,draw:drawNoticeLogicTable},
+ 'sep-guide-team-review-response':{button:'guide-team-review-trial',label:'互いを尊重して相談を続ける',success:'別の方法で届く意見と、その人の発見を受け止められるようにしました。',run:guideTeamReviewTrials.response.run},
+ 'sep-guide-team-review-decide':{button:'guide-team-review-trial',label:'意見がどう設計に入ったかを記録する',success:'別の条件で次に試せるように、調べたことを仲間に渡せました。',run:guideTeamReviewTrials.decide.run},
+
  'sep-guide-access-workshop-classroom':{button:'guide-access-workshop-trial',label:'教室で学ぶ流れを調べる',success:'開く資料や聞ける説明、質問する手段を確かめられました。',run:guideAccessWorkshopTrials.classroom.run,draw:drawNoticeLogicTable},
  'sep-guide-access-workshop-laboratory':{button:'guide-access-workshop-trial',label:'実習室で道具を使う流れを調べる',success:'移動、操作、結果を伝える手段を調べられました。',run:guideAccessWorkshopTrials.laboratory.run,draw:drawNoticeLogicTable},
  'sep-guide-access-workshop-prototype':{button:'guide-access-workshop-trial',label:'試作品の三条件を検査する',success:'操作できるボタン、分かる名前、状態の知らせ方を確かめられました。',run:guideAccessWorkshopTrials.prototype.run,draw:drawNoticeLogicTable},

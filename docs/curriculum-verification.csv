@@ -929,3 +929,7 @@ SEP-DEIA:outcome:cs-core:1,guide-identity-registration,docs/guide-identity-regis
 SEP-DEIA:outcome:cs-core:6,guide-identity-registration,docs/guide-identity-registration-audit.md,tests/guide-identity-registration.test.js,docs/guide-identity-registration-audit.md
 SEP-DEIA:topic:cs-core:5,guide-access-workshop,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,docs/guide-access-workshop-audit.md
 SEP-DEIA:outcome:cs-core:3,guide-access-workshop,docs/guide-access-workshop-audit.md,tests/guide-access-workshop.test.js,docs/guide-access-workshop-audit.md
+SEP-DEIA:topic:cs-core:2,guide-team-review,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,docs/guide-team-review-audit.md
+SEP-DEIA:topic:cs-core:4,guide-team-review,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,docs/guide-team-review-audit.md
+SEP-DEIA:outcome:cs-core:4,guide-team-review,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,docs/guide-team-review-audit.md
+SEP-DEIA:outcome:cs-core:7,guide-team-review,docs/guide-team-review-audit.md,tests/guide-team-review.test.js,docs/guide-team-review-audit.md

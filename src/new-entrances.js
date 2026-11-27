@@ -90,6 +90,7 @@ import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {guideIdentityRegistrationTrials} from './guide-identity-registration.js';
 import {guideAccessWorkshopTrials} from './guide-access-workshop.js';
+import {guideTeamReviewTrials} from './guide-team-review.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3406,6 +3407,17 @@ export const newEntrances={
    {...scenario('Web の受付の試作品には、キーボード操作、操作の名前、結果の知らせ方に障壁があります。どの変更を試しますか？',guideAccessWorkshopTrials.prototype.choices,guideAccessWorkshopTrials.prototype.answer,'操作する前、操作する時、結果を知る時を区別して変えます。'),operationTrial:'sep-guide-access-workshop-prototype'},
    {...scenario('教室、実習室、Web の受付を試した後に、係は何を報告しますか？',guideAccessWorkshopTrials.evidence.choices,[guideAccessWorkshopTrials.evidence.answer],'分かった障壁と、試していない環境・操作を分けます。'),operationTrial:'sep-guide-access-workshop-evidence'},
    {...scenario('この講習を次の町でも使うときは、どの段階で改めて確かめますか？',guideAccessWorkshopTrials.process.choices,[guideAccessWorkshopTrials.process.answer],'設計を決める前と、作った後の両方を考えます。'),operationTrial:'sep-guide-access-workshop-process'},
+  ]},
+ 'guide-team-review':{region:'guide',title:'仲間の経験を受付づくりに生かす',goal:'三人が発見したことを伝え合い、全員が意見を出せる相談にしよう。',person:'marta',
+  endingAlt:'花の町の作業机で、ノノたちが受付の試作品と三人の気づきを記した札を見比べている',
+  intro:'マルタの町では、ノノ、リラ、カイが受付の試作品を確かめています。三人は別の使い方を経験してきました。相談の条件でどの指摘が届くか、発見しなかった問題を直す時間まで含めて比べましょう。',
+  lesson:'仲間がそれぞれ試した結果を持ち寄り、見つけた三つの障壁を公開前に見直せました。会合の前後でも意見を受け取り、結果にどう反映したか共有します。',
+  scenarios:[
+   {...scenario('三人がこれまでどんな条件で受付を使ったことがあるか、どのように担当を考えますか？',guideTeamReviewTrials.perspectives.choices,[guideTeamReviewTrials.perspectives.answer],'本人が伝えた経験と、今回試したい条件を対応させます。'),operationTrial:'sep-guide-team-review-perspectives'},
+   {...scenario('三人を招いても、記録はキーボードで操作できず、会合と違う時間には意見を残せません。三つの相談方法で何が見つかりますか？',guideTeamReviewTrials.compare.choices,[guideTeamReviewTrials.compare.answer],'全員に知らせが届くことと、意見を伝えられることを分けます。'),operationTrial:'sep-guide-team-review-compare'},
+   {...scenario('準備した会合の時間と、公開した後に足りない所を直す時間を合わせると、三つの方法をどう比べられますか？',guideTeamReviewTrials.cost.choices,[guideTeamReviewTrials.cost.answer],'相談と後からの直しに使った時間を両方読みます。'),operationTrial:'sep-guide-team-review-cost'},
+   {...scenario('会合で話を途中で止められた仲間がいます。違う参加方法を使いたい仲間もいます。どのように相談しますか？',guideTeamReviewTrials.response.choices,[guideTeamReviewTrials.response.answer],'個人的な事情は無理に尋ねず、希望する参加方法で意見を届けられるようにします。'),operationTrial:'sep-guide-team-review-response'},
+   {...scenario('次の試作品を作る人へ、今回の相談で分かったことをどう伝えますか？',guideTeamReviewTrials.decide.choices,[guideTeamReviewTrials.decide.answer],'誰の指摘をどう確かめて、決定に入れたかも考えます。'),operationTrial:'sep-guide-team-review-decide'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
