@@ -86,6 +86,7 @@ import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
+import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5143,6 +5144,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-marked-tools-marks':{button:'workshop-marked-tools-trial',label:'注釈と注釈を使う処理を分ける',success:'目印を読む入口に通ったときだけ、記録が出ることを確かめました。',run:workshopMarkedToolsTrials.marks.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-marked-tools-alternatives':{button:'workshop-marked-tools-trial',label:'共通の関数とIDEで明示する方法を選ぶ',success:'記録をまとめながら、適用箇所を明示できました。',run:workshopMarkedToolsTrials.alternatives.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-marked-tools-changes':{button:'workshop-marked-tools-trial',label:'記録を追加する対象と入口を確認する',success:'各方式で記録が付く操作と付かない操作を確認できました。',run:workshopMarkedToolsTrials.changes.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-woven-records-select':{button:'workshop-woven-records-trial',label:'名前と型でポイントカットを組む',success:'条件を全て満たすメソッドを選べました。',run:workshopWovenRecordsTrials.select.run,draw:drawNoticeLogicTable},
  'fpl-workshop-woven-records-points':{button:'workshop-woven-records-trial',label:'call と execution の節目を区別する',success:'別々の節目の記録を確認できました。',run:workshopWovenRecordsTrials.points.run,draw:drawNoticeLogicTable},
  'fpl-workshop-woven-records-phases':{button:'workshop-woven-records-trial',label:'組み込む時点と設定変更を区別する',success:'三つの時点の扱いを整理できました。',run:workshopWovenRecordsTrials.phases.run,draw:drawNoticeLogicTable},

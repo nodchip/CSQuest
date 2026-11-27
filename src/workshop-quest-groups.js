@@ -30,9 +30,10 @@ const groups=[
  {id:'script-tools',title:'巻物を読む仕事を自動にする',quests:['workshop-pipe-status','workshop-courier-environment','workshop-archive-streams','workshop-patterned-notices','workshop-checked-scripts']},
  {id:'event-signals',title:'知らせが来たときに動く',quests:['workshop-brief-signals','workshop-two-news-sources','workshop-cistern-views','workshop-signal-subscriptions']},
  {id:'parallel-work',title:'複数の作業を同時に進める',quests:['workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-confirmed-parcels','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places','workshop-reservation-models']},
- {id:'aspect-tools',title:'共通の処理を一か所で扱う',quests:['workshop-advice-paths','workshop-woven-records']},
+ {id:'aspect-tools',title:'共通の処理を一か所で扱う',quests:['workshop-advice-paths','workshop-woven-records','workshop-marked-tools']},
 ];
 const prerequisites={
+ 'workshop-marked-tools':['workshop-woven-records'],
  'workshop-woven-records':['workshop-advice-paths'],
  'workshop-advice-paths':['workshop-shared-promises','workshop-module-boundaries'],
  'workshop-reservation-models':['workshop-compute-places'],

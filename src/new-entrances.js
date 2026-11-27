@@ -86,6 +86,7 @@ import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopReservationModelsTrials} from './workshop-reservation-models.js';
 import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
+import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4953,6 +4954,15 @@ export const newEntrances={
    {...scenario('呼出し側の call とメソッドの execution の両方に記録を付けます。本体と合わせてどの順になりますか？',workshopWovenRecordsTrials.points.choices,[workshopWovenRecordsTrials.points.answer],'呼ぶ場所と、呼ばれてから入る場所を区別します。'),operationTrial:'fpl-workshop-woven-records-points'},
    {...scenario('コンパイル時、JVM が読むとき、実行中に設定だけを変えるときで、組み込む時点はどう違いますか？',workshopWovenRecordsTrials.phases.choices,[workshopWovenRecordsTrials.phases.answer],'コードの組込みと、そのコードを使うかの設定を分けます。'),operationTrial:'fpl-workshop-woven-records-phases'},
    {...scenario('AspectJ でコンパイル時と読込み時の二通りを実行します。実行ログと元のクラスファイルはどうなりますか？',workshopWovenRecordsTrials.logs.choices,[workshopWovenRecordsTrials.logs.answer],'実行したものと、保存されているファイルを別々に調べます。'),operationTrial:'fpl-workshop-woven-records-logs'},
+  ]},
+ 'workshop-marked-tools':{region:'workshop',title:'記録する道具に目印を付け、確認する係を置く',goal:'目印を読む方法と、共通の処理を明示して呼ぶ方法を比べよう。',person:'lira',
+  endingAlt:'旅人とリラが札の角の小さな印を確かめ、印の付いた二つの道具だけを記録する。',
+  intro:'書く道具と修理する道具にだけ記録を付けます。目印を付けた道具をそのまま使うときと、目印を調べる係を通すときの違いを比べてください。工房では、別に共通の記録処理を作って呼び出すこともできます。',
+  lesson:'注釈は、操作の意味などを追加する目印です。Java の実行時注釈は、読み取る処理がなければ本体の動きを変えません。共通の関数を明示的に呼んだり、IDE で重複を関数へ移したりする方法もあります。どの操作に共通の処理が付くかを確かめます。',
+  scenarios:[
+   {...scenario('書く操作と修理に @Trace を付けました。直接呼ぶ場合と、目印を調べる係を通す場合で、どこに記録が出ますか？',workshopMarkedToolsTrials.marks.choices,[workshopMarkedToolsTrials.marks.answer],'目印を付けたことと、実際に目印を読んだことを区別します。'),operationTrial:'fpl-workshop-marked-tools-marks'},
+   {...scenario('目印を使う代わりに、既存の記録を一つの共通処理にまとめます。手作業やIDEで、どう呼び出しますか？',workshopMarkedToolsTrials.alternatives.choices,[workshopMarkedToolsTrials.alternatives.answer],'どの処理を共通にし、どこから呼ぶかを決めます。'),operationTrial:'fpl-workshop-marked-tools-alternatives'},
+   {...scenario('修理に記録を足します。読む処理には足しません。関数の呼出しと注釈では、何を見て正しいか確かめますか？',workshopMarkedToolsTrials.changes.choices,[workshopMarkedToolsTrials.changes.answer],'実際の呼出し箇所と、注釈を読んでから動く入口を確かめます。'),operationTrial:'fpl-workshop-marked-tools-changes'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

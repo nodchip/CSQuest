@@ -12,7 +12,7 @@
 | 4-本体 | Non-core | ポイントカット | 検証済み | 名前、型、定義場所、call・execution によって適用する実行上の節目を指定する。 |
 | 4a | Non-core | ポイントカット指定子 | 検証済み | execution と call、within、メソッド名のパターンを組み合わせ、一つのメソッドで実行を確かめる。 |
 | 5 | Non-core | 静的・動的ウィービング | 検証済み | 静的なコンパイル時と動的なクラス読込み時を実際に比較し、すでに入った処理の設定変更と実行中の書換えも区別する。 |
-| 6 | Non-core | 注釈や IDE などの代替手段 | 部分 | 1248で手作業と注釈を読む生成ツールの固定模型を比較。実言語の注釈処理や IDE は未評価。 |
+| 6 | Non-core | 注釈や IDE などの代替手段 | 検証済み | 注釈を読み取って共通処理を呼ぶ場合と、明示した関数または IDE による置換を比較する。 |
 
 323・324は記録が必ず成功し、固定の操作と順序を使う。[AspectJ Programming Guide](https://eclipse.dev/aspectj/doc/latest/progguide/progguide.html)を参考とするが、実際の構文や権限管理の安全性を評価しない。
 
@@ -23,3 +23,5 @@
 依頼 `workshop-advice-paths` の操作、検証、評価の範囲は[道具を使うときの記録を一か所にまとめる](workshop-advice-paths-audit.md)を参照。
 
 依頼 `workshop-woven-records` の操作、検証、評価の範囲は[記録を付ける仕事を型と名前でしぼる](workshop-woven-records-audit.md)を参照。
+
+依頼 `workshop-marked-tools` の操作、検証、評価の範囲は[記録する道具に目印を付け、確認する係を置く](workshop-marked-tools-audit.md)を参照。
