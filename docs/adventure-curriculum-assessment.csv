@@ -1644,3 +1644,8 @@ FPL-Types:学習成果:CS Core:4,workshop-typing-time,検証済み,Rust と Pyth
 FPL-Types:学習成果:CS Core:5,workshop-typing-time,検証済み,Rust で型検査に通らない未到達の加算を読み、Python で同じ形の未到達分岐なら問題の式を評価しない結果を選ぶ。Rust の該当プログラムは未実行。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
 FPL-Types:学習成果:CS Core:6,workshop-typing-time,検証済み,型が合わない加算に数の式の札を選び、目的の型と値を確かめる。コード自由記述の代替。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
 FPL-Types:学習成果:KA Core:12,workshop-typing-time,検証済み,早期の誤り検出、列の保守と型の保証、実行時例外や仕様に対する限界を判断する。自由な説明の代替。,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:6b,workshop-shared-pouch,検証済み,数専用の設計と、同じ設計で数・真偽を別々に扱う袋や関数を比較する。,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:6d,workshop-shared-pouch,検証済み,引数の列の要素と結果の参照の T をそろえ、比較条件を付ける場面を選ぶ。,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:6e,workshop-shared-pouch,検証済み,Rust の Vec<u8> と Vec<bool>、追加、空の結果、共通関数への渡し方を選ぶ。,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8d,workshop-shared-pouch,検証済み,型の指定で異種を誤って追加できない仕組みと、同じ関数や列の設計を再利用できる仕組みを比較する。,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,実装時の教材照合
+FPL-Types:学習成果:KA Core:10,workshop-shared-pouch,検証済み,型変数を使う関数の形と、型を具体化した列を選んで試す。コード自由記述の代替。,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,実装時の教材照合

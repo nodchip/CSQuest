@@ -1071,3 +1071,8 @@ FPL-Types:outcome:cs-core:4,workshop-typing-time,docs/workshop-typing-time-audit
 FPL-Types:outcome:cs-core:5,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
 FPL-Types:outcome:cs-core:6,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
 FPL-Types:outcome:ka-core:12,workshop-typing-time,docs/workshop-typing-time-audit.md,tests/workshop-typing-time.test.js,docs/workshop-typing-time-audit.md
+FPL-Types:topic:cs-core:6.b,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
+FPL-Types:topic:cs-core:6.d,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
+FPL-Types:topic:cs-core:6.e,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
+FPL-Types:topic:ka-core:8.d,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
+FPL-Types:outcome:ka-core:10,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
