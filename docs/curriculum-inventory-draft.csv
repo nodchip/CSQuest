@@ -1632,9 +1632,9 @@ GIT-Fundamentals:トピック:CS Core:4a-i,GIT,GIT-Fundamentals,トピック,CS 
 GIT-Fundamentals:トピック:CS Core:4a-ii,GIT,GIT-Fundamentals,トピック,CS Core,4a-ii,非可逆ラスタ形式,検証済み,写真の非可逆 JPG を容量の条件で選び、復号した画像を比較する。GIF の減色と番号列の可逆圧縮を区別する。,coverage-git-fundamentals.md,31,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:4b,GIT,GIT-Fundamentals,トピック,CS Core,4b,ベクタ形式,検証済み,画素の拡大と、三角形の位置を記述し大きさに合わせて再描画する方式の出力を比較する。,coverage-git-fundamentals.md,32,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:5,GIT,GIT-Fundamentals,トピック,CS Core,5,アナログデータのデジタル化,部分,ラスタ化・解像度・標本化と量子化の固定例は子項目を参照。一般の信号処理は未評価。,coverage-git-fundamentals.md,33,原典照合結果は監査記録参照・親子重複候補
-GIT-Fundamentals:トピック:CS Core:5a,GIT,GIT-Fundamentals,トピック,CS Core,5a,ラスタ化,部分,83・514で図形の画素標本を操作。一般のラスタ化は未評価。,coverage-git-fundamentals.md,34,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:5b,GIT,GIT-Fundamentals,トピック,CS Core,5b,解像度,部分,514で３解像度を比較。一般の画像は未評価。,coverage-git-fundamentals.md,35,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:5c,GIT,GIT-Fundamentals,トピック,CS Core,5c,標本化・量子化,部分,83・221・222で固定の標本・量子化を比較し、951で２つの時間波形と３記録速度の標本を比較。連続信号の一般的分析は未評価。,coverage-git-fundamentals.md,36,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:5a,GIT,GIT-Fundamentals,トピック,CS Core,5a,ラスタ化,検証済み,辺に対して画素の中心を調べ、三頂点から色を付ける画素を選ぶ。,coverage-git-fundamentals.md,34,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:5b,GIT,GIT-Fundamentals,トピック,CS Core,5b,解像度,検証済み,形に対して５ × ５と10 × 10に標本を取り、粗い画像を拡大する場合と区別する。,coverage-git-fundamentals.md,35,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:5c,GIT,GIT-Fundamentals,トピック,CS Core,5c,標本化・量子化,検証済み,明暗を３種類の速さで測り、値を４段階へ量子化して上限を超える場合も確認する。,coverage-git-fundamentals.md,36,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:6,GIT,GIT-Fundamentals,トピック,CS Core,6,加法・減法・HSV 色モデル,部分,515で二値 RGB と理想的 CMY、726で HSV の色相・彩度・明度を比較。黒インクと実際の色知覚は未評価。,coverage-git-fundamentals.md,37,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:7,GIT,GIT-Fundamentals,トピック,CS Core,7,画像の保存と再計算のトレードオフ,検証済み,容量が少ない場合と表示時間が短い場合で、用意したコマを読む方式と絵の材料から描く方式を選ぶ。,coverage-git-fundamentals.md,38,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:8,GIT,GIT-Fundamentals,トピック,CS Core,8,座標系・絶対位置と相対位置,部分,26・64で座標と投影の固定例。一般の座標系の構築は未評価。,coverage-git-fundamentals.md,39,原典照合結果は監査記録参照
@@ -1642,15 +1642,15 @@ GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Cor
 GIT-Fundamentals:トピック:KA Core:10,GIT,GIT-Fundamentals,トピック,KA Core,10,対話的グラフィックスの実装,未照合,実際のライブラリを使う実装は未確認。,coverage-git-fundamentals.md,41,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:KA Core:11,GIT,GIT-Fundamentals,トピック,KA Core,11,ディスプレイのプロトコル・ポート,未照合,実機の表示接続に関する教材は未確認。,coverage-git-fundamentals.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:1,GIT,GIT-Fundamentals,学習成果,CS Core,1,デジタル表現の一般的な用途を特定,部分,83・514で画像を操作。音声等を含む用途全般は未評価。,coverage-git-fundamentals.md,48,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Core,2,アナログ信号を離散標本で表す方法を説明,部分,83で画素標本を比較し、951で連続的に変化する２波形を等間隔で記録。一般の信号と自由な説明は未評価。,coverage-git-fundamentals.md,49,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Core,2,アナログ信号を離散標本で表す方法を説明,ゲーム内の代替評価を検証済み,代替評価。画素の位置と時刻で標本を取り、有限の記録へ写す方法を選ぶ。自由な説明は評価外。,coverage-git-fundamentals.md,49,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。640 × 480画素と８ビットの RGB ３成分から１枚の容量を選ぶ。自由な計算は評価外。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:4,GIT,GIT-Fundamentals,学習成果,CS Core,4,知覚の限界とデジタル表現の選択を図で示す,部分,83で境界標本を比較。人間の知覚限界の図示・一般化は未評価。,coverage-git-fundamentals.md,51,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:5,GIT,GIT-Fundamentals,学習成果,CS Core,5,JPG・PNG・MP3・MP4・GIF の用途を説明,ゲーム内の代替評価を検証済み,代替評価。写真、半透明、短い動く印、歌、音声付き映像に合う形式を選ぶ。製品の全互換性や自由な説明は評価外。,coverage-git-fundamentals.md,52,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:6,GIT,GIT-Fundamentals,学習成果,CS Core,6,色モデルと表示装置での利用を説明,部分,515で RGB と CMY、953で LCD の３色の小窓を操作。実機と一般的な説明は未評価。,coverage-git-fundamentals.md,53,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:7,GIT,GIT-Fundamentals,学習成果,CS Core,7,解像度・秒数・フレームレートから動画の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。４秒・24 fps の96枚を画素数と成分数に掛け、無圧縮の容量を選ぶ。圧縮と音声は評価外。,coverage-git-fundamentals.md,54,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:8,GIT,GIT-Fundamentals,学習成果,CS Core,8,デジタル動画とアナログ動画を比較,部分,950で記録時の丸め、誤りのないデジタルコピー、再符号化、アナログ複製の誤差とデータの欠損を比較。固定の４値の模型で、実信号・動画や自由な説明は未評価。,coverage-git-fundamentals.md,55,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:8,GIT,GIT-Fundamentals,学習成果,CS Core,8,デジタル動画とアナログ動画を比較,ゲーム内の代替評価を検証済み,代替評価。連続信号の複製、デジタルでの正確な複製、再符号化、欠損を比べる。実機と自由な比較は評価外。,coverage-git-fundamentals.md,55,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:9,GIT,GIT-Fundamentals,学習成果,CS Core,9,静止画列から連続的な動きを生む過程を説明,ゲーム内の代替評価を検証済み,代替評価。月の４枚を表示順に対応させ、時刻とコマ番号を確認する。自由な説明と知覚の測定は評価外。,coverage-git-fundamentals.md,56,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:10,GIT,GIT-Fundamentals,学習成果,CS Core,10,デジタル標本化による誤表現を説明,部分,83で境界標本を、951で異なる時間波形が同じ標本列となる例を比較。一般的な誤表現と自由な説明は未評価。,coverage-git-fundamentals.md,57,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:10,GIT,GIT-Fundamentals,学習成果,CS Core,10,デジタル標本化による誤表現を説明,ゲーム内の代替評価を検証済み,代替評価。毎秒４回で二つの異なる波形が同じ記録になる例を操作し、より細かい時刻で測り直す。自由な説明は評価外。,coverage-git-fundamentals.md,57,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:11,GIT,GIT-Fundamentals,学習成果,CS Core,11,解像度・色符号化から記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。RGB・RGBA と、４ビットを行境界にそろえる画像の容量を選ぶ。任意の表現や自由な計算は評価外。,coverage-git-fundamentals.md,58,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:12,GIT,GIT-Fundamentals,学習成果,CS Core,12,リフレッシュレートとラスタ化から時間を計算,ゲーム内の代替評価を検証済み,代替評価。表示しない時間を含む走査からクロックと１回の時間を求め、上限を満たす方式を選ぶ。実機の測定と自由な計算は評価外。,coverage-git-fundamentals.md,59,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:KA Core:13,GIT,GIT-Fundamentals,学習成果,KA Core,13,色覚特性に対応する UI と代替案の設計,部分,22で色以外の情報を選ぶ。一般の設計・実利用者の評価は未評価。,coverage-git-fundamentals.md,60,原典照合結果は監査記録参照
@@ -1809,13 +1809,13 @@ GIT-Rendering:トピック:KA Core:3a,GIT,GIT-Rendering,トピック,KA Core,3a,
 GIT-Rendering:トピック:KA Core:3b,GIT,GIT-Rendering,トピック,KA Core,3b,レンダリング方程式,部分,1258で２方向領域の反射と放出を近似し、半球の積分に結び付ける。一般の積分・間接光は未評価。,coverage-git-rendering.md,19,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:3c,GIT,GIT-Rendering,トピック,KA Core,3c,自然界での放出・散乱等,部分,186・507で拡散光と遮蔽の固定模型。一般の散乱・放射輸送は未評価。,coverage-git-rendering.md,20,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4,GIT,GIT-Rendering,トピック,KA Core,4,レンダリング,部分,83・641・871等の固定例。一般の描画手法や API の実装は未評価。,coverage-git-rendering.md,21,原典照合結果は監査記録参照・親子重複候補
-GIT-Rendering:トピック:KA Core:4a,GIT,GIT-Rendering,トピック,KA Core,4a,三角形のラスタ化,部分,83で中心・４標本の固定例。一般の三角形と実装は未評価。,coverage-git-rendering.md,22,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:4a,GIT,GIT-Rendering,トピック,KA Core,4a,三角形のラスタ化,検証済み,辺の向きと中心の位置で判定する。共有辺が二重に塗られる場合と、上側・左側の規則で１回ずつ塗る場合を試す。,coverage-git-rendering.md,22,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4b,GIT,GIT-Rendering,トピック,KA Core,4b,シェーダーを用いる API による描画,部分,639で描画工程の模型、871で WebGL の頂点・索引・シェーダーを使う固定立方体を描画。自由な API やシェーダーの作成は未評価。,coverage-git-rendering.md,23,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4c,GIT,GIT-Rendering,トピック,KA Core,4c,可視性・遮蔽と解決方法,部分,506・641で深度比較と視線交差、869で描画順序と深さ判定を比較。一般の３次元・透過は未評価。,coverage-git-rendering.md,24,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4d,GIT,GIT-Rendering,トピック,KA Core,4d,テクスチャの縮小・拡大,部分,638で最近傍・線形標本化と４×４画像の縮小・３種類のレベル間補間を比較。一般の画像・GPU や詳細度選択は未評価。,coverage-git-rendering.md,25,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4e,GIT,GIT-Rendering,トピック,KA Core,4e,描画への空間データ構造の適用,部分,720で２箱の境界を使う視線、800で２次元の区画と画面の候補を絞る。一般の階層構築・３次元・実測は未評価。,coverage-git-rendering.md,26,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4f,GIT,GIT-Rendering,トピック,KA Core,4f,レイトレーシング,部分,641で２線分と視線の交差を計算。一般の３次元、反射・屈折は未評価。,coverage-git-rendering.md,27,原典照合結果は監査記録参照
-GIT-Rendering:トピック:KA Core:4g,GIT,GIT-Rendering,トピック,KA Core,4g,標本化・アンチエイリアス,部分,83で中心と４標本の違いを比較。一般のフィルターや品質は未評価。,coverage-git-rendering.md,28,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:4g,GIT,GIT-Rendering,トピック,KA Core,4g,標本化・アンチエイリアス,検証済み,中心だけで塗る場合と４点で被覆率を出す場合を比較する。時刻の標本で異なる波形が同じ記録となる例も扱う。,coverage-git-rendering.md,28,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:1,GIT,GIT-Rendering,学習成果,KA Core,1,光輸送の問題を説明・図示,部分,507で点光源と遮蔽。反射・散乱を含む一般の光輸送は未評価。,coverage-git-rendering.md,34,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:2,GIT,GIT-Rendering,学習成果,KA Core,2,基本的な描画パイプラインを説明,部分,639で変換から深度比較までを操作。実 API と一般の工程は未評価。,coverage-git-rendering.md,35,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:3,GIT,GIT-Rendering,学習成果,KA Core,3,前方・後方レンダリングを比較,部分,506・641で物体側と視線側の固定例。一般の手法と自由な説明は未評価。,coverage-git-rendering.md,36,原典照合結果は監査記録参照

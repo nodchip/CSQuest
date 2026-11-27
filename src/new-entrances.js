@@ -1,3 +1,4 @@
+import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
@@ -2005,6 +2006,21 @@ export const newEntrances={
    {...scenario('小さな三角の印を大きな旗にも描きます。傾いた辺の位置を保ち、細かな画素で作り直せる記録を残すには？',mediaTrials.vector.choices,[mediaTrials.vector.answer],'三角の位置と線を残すと、大きくした先の画素の位置から描けます。'),operationTrial:'git-media-vector'},
    {...scenario('128 × 128画素の RGB の絵を12枚映します。１画素は３バイトです。記憶量は96,000バイト、１枚の時間は10ミリ秒まで。２方式を試し、どちらを使いますか？',mediaTrials.capacity.choices,[mediaTrials.capacity.answer],'今回は絵の材料とコマごとの位置だけを保存して描き直せば、容量にも時間にも収まります。'),operationTrial:'git-media-capacity'},
    {...scenario('別の窓では同じ12枚を映します。容量は1,000,000バイトまで増えましたが、１枚の時間は４ミリ秒までです。どちらを使いますか？',mediaTrials.time.choices,[mediaTrials.time.answer],'全部の絵を先に描いておくと、表示の際に形から描く時間を省けます。'),operationTrial:'git-media-time'},
+  ]},
+ 'garden-sampling-studio':{region:'garden',title:'花の形と灯りを記録する',goal:'形や光をどこでどう測り、値を残すか決める',person:'nagi',
+  endingAlt:'ナギと書庫の係が光の記録と古い巻物を見比べ、そばの窓に花の印が映る',
+  intro:'祭りが終わっても、花壇の印や灯りの変化を見られるようにしたいんだ。絵を小さな画素にし、光の強さをいくつかの値に分けておこう。書庫へ渡す控えも作りたいな。',
+  lesson:'ラスタ化では図形の位置を離散的な画素に割り当てます。画素内で複数の点を調べると、境界の見え方を調整できます。時間の標本化は測る時刻を選び、量子化は値を段階に分けます。十分細かく記録できた情報を、複製や再符号化でどう保つかも確かめます。',
+  scenarios:[
+   {...scenario('三つの頂点を持つ花の印を、５ × ５の画素に映します。１マスにつき中心だけを読み、印の形に対応するマスを塗るには？',samplingTrials.triangle.choices,[samplingTrials.triangle.answer],'三角を囲む箱には外側の点もあります。三辺のそれぞれについて中心が内側にあるか確かめます。'),operationTrial:'git-sample-triangle'},
+   {...scenario('正方形を斜めに分けた２枚の三角を描きます。右上と左下の画素の中心が共有する辺に重なっています。重複や塗り残しを避けるには？',samplingTrials.shared.choices,[samplingTrials.shared.answer],'２枚の三角で同じ規則を使い、共有の辺はどちらか片方だけが担当します。'),operationTrial:'git-sample-shared'},
+   {...scenario('三角の端にある１マスは、中心だけ読むと外ですが、同じ間隔で置いた４点のうち１点が内側です。ふちで元の色と背景を混ぜるには？',samplingTrials.edge.choices,[samplingTrials.edge.answer],'調べた４点で占める割合を使います。このマスは元の色を４分の１、背景を４分の３にします。'),operationTrial:'git-sample-edge'},
+   {...scenario('同じ大きさの絵を出すとき、三角の境目をもっと細かい位置で確かめたいそうです。目の粗い５ × ５の見本もあります。どこで調べ直しますか？',samplingTrials.resolution.choices,[samplingTrials.resolution.answer],'同じ形を使い、標本を取る位置をもっと細かくしてから画素を作ります。'),operationTrial:'git-sample-resolution'},
+   {...scenario('なめらかに明暗が変わる二つの灯を毎秒４回測ると、どちらも5・10・5・0でした。この４点の記録から、灯の変化について何が分かりますか？',samplingTrials.hidden.choices,[samplingTrials.hidden.answer],'測った場所では同じ値でした。測らなかった間の変化までは、一致したと決められません。'),operationTrial:'git-sample-hidden'},
+   {...scenario('灯は１秒に１回、または５回、なめらかに明暗を繰り返します。含まれる最も速い変化は５ Hz です。その２倍より多い回数で測り、二つの灯を記録するには？',samplingTrials.alias.choices,[samplingTrials.alias.answer],'５ Hz の２倍は毎秒10回です。毎秒12回ならそれより多く測れます。'),operationTrial:'git-sample-alias'},
+   {...scenario('光を０以上１未満は00、１以上２未満は01、２以上３未満は10、３以上４未満は11に分けます。４以上は11を返しますが範囲外の印を付けます。0.2、0.8、4.2を測ると？',samplingTrials.quantization.choices,[samplingTrials.quantization.answer],'0.2と0.8は同じ区間です。4.2では最大の印を返し、範囲外だったことも残します。'),operationTrial:'git-sample-quantization'},
+   {...scenario('書庫では、連続的な信号として残した古い映像と、すでに整数へ丸めて残した記録の両方を複製します。複製する段階でどんな違いがありますか？',samplingTrials.copies.choices,[samplingTrials.copies.answer],'測った値を表す番号は、誤りなくコピーすれば同じになります。連続信号を写すときは誤差が加わることがあります。'),operationTrial:'git-sample-copies'},
+   {...scenario('書庫のデジタル記録を、今ある値のまま残します。容量の小さな控えでは値が丸められ、一部が読めない控えもあります。どの記録を、どの方法で保ちますか？',samplingTrials.archive.choices,[samplingTrials.archive.answer],'すでに記録された値を変えずに複製します。一部が欠けたら、読み取れる別の控えで確かめます。'),operationTrial:'git-sample-archive'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

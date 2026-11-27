@@ -1049,3 +1049,11 @@ GIT-Fundamentals:トピック:CS Core:4a-ii,garden-media-choices,検証済み,�
 GIT-Fundamentals:トピック:CS Core:4b,garden-media-choices,検証済み,画素の拡大と、三角形の位置を記述し大きさに合わせて再描画する方式の出力を比較する。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
 GIT-Fundamentals:トピック:CS Core:7,garden-media-choices,検証済み,容量が少ない場合と表示時間が短い場合で、用意したコマを読む方式と絵の材料から描く方式を選ぶ。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:5,garden-media-choices,検証済み,代替評価。写真、半透明、短い動く印、歌、音声付き映像に合う形式を選ぶ。製品の全互換性や自由な説明は評価外。,docs/garden-media-choices-audit.md,tests/garden-media-choices.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:5a,garden-sampling-studio,検証済み,辺に対して画素の中心を調べ、三頂点から色を付ける画素を選ぶ。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:5b,garden-sampling-studio,検証済み,形に対して５ × ５と10 × 10に標本を取り、粗い画像を拡大する場合と区別する。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:CS Core:5c,garden-sampling-studio,検証済み,明暗を３種類の速さで測り、値を４段階へ量子化して上限を超える場合も確認する。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:2,garden-sampling-studio,検証済み,代替評価。画素の位置と時刻で標本を取り、有限の記録へ写す方法を選ぶ。自由な説明は評価外。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:8,garden-sampling-studio,検証済み,代替評価。連続信号の複製、デジタルでの正確な複製、再符号化、欠損を比べる。実機と自由な比較は評価外。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:CS Core:10,garden-sampling-studio,検証済み,代替評価。毎秒４回で二つの異なる波形が同じ記録になる例を操作し、より細かい時刻で測り直す。自由な説明は評価外。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Rendering:トピック:KA Core:4a,garden-sampling-studio,検証済み,辺の向きと中心の位置で判定する。共有辺が二重に塗られる場合と、上側・左側の規則で１回ずつ塗る場合を試す。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合
+GIT-Rendering:トピック:KA Core:4g,garden-sampling-studio,検証済み,中心だけで塗る場合と４点で被覆率を出す場合を比較する。時刻の標本で異なる波形が同じ記録となる例も扱う。,docs/garden-sampling-studio-audit.md,tests/garden-sampling-studio.test.js,実装時の教材照合

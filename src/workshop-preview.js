@@ -1,3 +1,4 @@
+import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
@@ -4969,6 +4970,15 @@ const operationTrials={
  'git-media-vector':{button:'garden-media-choices-trial',label:'三角の印を拡大する',success:'大きさに合わせて三角の印を描けました',run:mediaTrials.vector.run,draw:drawOutputSwatch},
  'git-media-capacity':{button:'garden-media-choices-trial',label:'容量と１枚の時間を比べる',success:'容量が少ない窓で12枚を映せました',run:mediaTrials.capacity.run},
  'git-media-time':{button:'garden-media-choices-trial',label:'４ミリ秒の条件を試す',success:'12枚を１枚４ミリ秒以内で映せました',run:mediaTrials.time.run},
+ 'git-sample-triangle':{button:'garden-sampling-studio-trial',label:'５ × ５のマスに描く',success:'三辺の内側を調べて花の印を描けました',run:samplingTrials.triangle.run,draw:drawOutputSwatch},
+ 'git-sample-shared':{button:'garden-sampling-studio-trial',label:'共有の辺を描く回数を試す',success:'すべてのマスを１回ずつ塗れました',run:samplingTrials.shared.run,draw:drawOutputSwatch},
+ 'git-sample-edge':{button:'garden-sampling-studio-trial',label:'境目の４点を調べる',success:'三角のふちに元の色を４分の１だけ混ぜられました',run:samplingTrials.edge.run,draw:drawOutputSwatch},
+ 'git-sample-resolution':{button:'garden-sampling-studio-trial',label:'細かい画素で描き直す',success:'同じ形を細かい位置で確かめられました',run:samplingTrials.resolution.run,draw:drawOutputSwatch},
+ 'git-sample-hidden':{button:'garden-sampling-studio-trial',label:'同じ記録になった二つの灯を比べる',success:'記録に表れない違いがあることを確かめました',run:samplingTrials.hidden.run},
+ 'git-sample-alias':{button:'garden-sampling-studio-trial',label:'２種類の灯を記録する',success:'最も速い変化の２倍を上回って測れました',run:samplingTrials.alias.run},
+ 'git-sample-quantization':{button:'garden-sampling-studio-trial',label:'光の値を印にする',success:'分けた区間と範囲外の印を確かめられました',run:samplingTrials.quantization.run},
+ 'git-sample-copies':{button:'garden-sampling-studio-trial',label:'二つの映像を複製する',success:'最初の記録と複製で変わる値を区別できました',run:samplingTrials.copies.run},
+ 'git-sample-archive':{button:'garden-sampling-studio-trial',label:'丸めと読めない部分を確認する',success:'元の記録を保つ写し方を選べました',run:samplingTrials.archive.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},
