@@ -49,6 +49,7 @@ import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials,gardenTreeOrderPrompt} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
+import {guideCommunityTrials} from './guide-community-notices.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2764,6 +2765,19 @@ export const newEntrances={
    {...scenario('案内を変えた二日目に平均待ち時間が 12 分から 6 分になりました。同じ日に、受付窓口も一つから二つになりました。マルタは掲示だけの効果について、どう報告しますか？',guideArgumentTrials.cause.choices,[guideArgumentTrials.cause.answer],'何が一緒に変わったかを帳面で確かめます。'),operationTrial:'sep-guide-arguments-cause'},
    {...scenario('以前、担当だけがその日に見る帳面でも、橋と通過時刻の組で知り合いの行動が分かりました。今度は入口と通過時刻を全旅人に数日間公開する案です。以前の例をどう使うとよいですか？',guideArgumentTrials.analogy.choices,[guideArgumentTrials.analogy.answer],'行動が分かる仕組みと、見られる人や期間の違いを考えます。'),operationTrial:'sep-guide-arguments-analogy'},
    {...sequence('昼と夜で違う希望があり、聞き取れなかった人もいます。閉橋の知らせを届けるために次の試行を提案します。記録から言えること、判断の基準、試行案を順に置きましょう。',guideArgumentTrials.revise.choices,guideArgumentTrials.revise.answer,'観察できたことと大切にしたいことを示し、その両方に沿う次の行動を置きます。'),operationTrial:'sep-guide-arguments-revise'},
+  ]},
+ 'guide-community-notices':{region:'guide',title:'地区の人と案内の出し方を相談する',goal:'今必要な通行の知らせと、地域で受け継いできた資料の扱いを決める',person:'marta',
+  endingAlt:'マルタが広場の案内所で地図の描き手や旅人と相談し、通れる道を示す紙を渡す',
+  intro:'案内板に載せられそうな絵地図と、道を覚える歌があります。それぞれの地区の人が、どんな時に誰へ渡してきたものか話してくれました。今必要な通行の知らせを用意しながら、資料をどこまで使えるか一緒に考えましょう。',
+  lesson:'案内に関わる人の経験や役割によって、使いやすさや公開の影響の見え方が変わります。関係者を分けて話を聞き、作る側が何を記録に入れたかを問い直します。条例の条件、地域の慣習、危害を避けるよう配慮する倫理は、それぞれの理由から判断します。',
+  scenarios:[
+   {...scenario('丘では案内役と会って道歌を習い、川辺では絵地図を写して広場で配ってきました。録音の公開や地図の掲示について地区内でも意見は分かれています。共通の案内を作る前に何を確かめますか？',guideCommunityTrials.customs.choices,[guideCommunityTrials.customs.answer],'使ってきた手段と、今回何をどこまで共有したいかを分けて聞きます。'),operationTrial:'sep-guide-community-customs'},
+   {...sequence('会で聞く順番は、丘の歌の教え手、川辺の地図の描き手、夜の運び手、案内所の当番です。何を確かめたいか、四人の順に札を置いてください。',guideCommunityTrials.stakeholders.choices,guideCommunityTrials.stakeholders.answer,'普段何をしている人かを手がかりに、それぞれの心配や希望に戻ります。'),operationTrial:'sep-guide-community-stakeholders'},
+   {...scenario('当番は「案内が届いた」を、窓口で質問して資料を受け取った人数で数えていました。夜の運び手は、窓口が閉まっていたため調査にも出ていません。調べ方と判断に、どんな変更を加えますか？',guideCommunityTrials.standpoint.choices,[guideCommunityTrials.standpoint.answer],'集計に出なかった人から出発すると、案内が届くという言葉の意味も変わります。'),operationTrial:'sep-guide-community-standpoint'},
+   {...scenario('この町の条例は、地図を町の案内板に写すには描き手の許可が必要だと定めています。描き手は許可しましたが、地図に印がある家の人は広く掲示されるとは聞いていません。ここで何を分けて判断しますか？',guideCommunityTrials.permission.choices,[guideCommunityTrials.permission.answer],'条例が求めていることと、公開で影響を受ける人への配慮を考えます。'),operationTrial:'sep-guide-community-permission'},
+   {...scenario('別の地図は店先で写して配る慣習がありました。描き手は案内板への掲載を許可していません。夜に橋を渡れない旅人を案内するとき、どの対応を取れますか？',guideCommunityTrials.expectations.choices,[guideCommunityTrials.expectations.answer],'許可が必要な地図と、通路の事実だけを知らせる案を分けます。'),operationTrial:'sep-guide-community-expectations'},
+   {...scenario('丘で道歌を習う場では、録音してその場で聞き返すことに合意しました。案内所は後日、別の場所で旅人にも聞かせたいと考えています。次に何をしますか？',guideCommunityTrials.reuse.choices,[guideCommunityTrials.reuse.answer],'新しい利用者、用途、見直し方を、資料を預けた人に伝えます。'),operationTrial:'sep-guide-community-reuse'},
+   {...scenario('地図や録音の再利用については相談を続けます。旅人に通れる道を今から伝えられます。誰かの地図や録音は使わず、夜にも試して改善できる案を一つ選びましょう。',guideCommunityTrials.nextPlan.choices,[guideCommunityTrials.nextPlan.answer],'今必要な事実を、了承がまだない資料に頼らずに届けます。'),alternateAnswers:guideCommunityTrials.nextPlan.alternateAnswers,operationTrial:'sep-guide-community-nextPlan'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

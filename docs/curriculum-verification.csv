@@ -764,3 +764,10 @@ SEP-Ethical-Analysis:topic:cs-core:1,guide-notice-arguments,docs/guide-notice-ar
 SEP-Ethical-Analysis:outcome:cs-core:2,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
 SEP-Ethical-Analysis:outcome:cs-core:3,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
 SEP-Ethical-Analysis:outcome:cs-core:4,guide-notice-arguments,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,docs/guide-notice-arguments-audit.md
+SEP-Ethical-Analysis:topic:cs-core:3,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:topic:cs-core:4,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:topic:ka-core:7,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:topic:ka-core:8,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:1,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:outcome:cs-core:5,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md
+SEP-Ethical-Analysis:outcome:ka-core:7,guide-community-notices,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,docs/guide-community-notices-audit.md

@@ -1337,3 +1337,10 @@ SEP-Ethical-Analysis:トピック:CS Core:1,guide-notice-arguments,検証済み,
 SEP-Ethical-Analysis:学習成果:CS Core:2,guide-notice-arguments,検証済み,行動を推測できる二つの記録について、関連する共通点と公開範囲・期間の違いを根拠として選ぶ。,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:CS Core:3,guide-notice-arguments,検証済み,限られた選択肢や記録の解釈、取り違えた発言、観察された因果の主張を修正する。,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:CS Core:4,guide-notice-arguments,検証済み,案内の提案から観察されたことと価値判断を分け、何を結論としたかを札で組み立てる。,docs/guide-notice-arguments-audit.md,tests/guide-notice-arguments.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:CS Core:3,guide-community-notices,検証済み,対面で習う道歌と広場で配る地図について、伝え方、意味、資料の公開や再利用の希望を調べる。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:CS Core:4,guide-community-notices,検証済み,掲示の許可、店での慣習、公開で影響を受ける人への配慮を区別して案を選ぶ。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:KA Core:7,guide-community-notices,検証済み,地区の資料を作る人、内容を使う人、表示を直す人、会におらず影響を受ける人を分ける。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:トピック:KA Core:8,guide-community-notices,検証済み,窓口中心の集計から抜けた人と現地を見て、作る側の前提と案内が届いたかの判断を見直す。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:CS Core:1,guide-community-notices,検証済み,対面で教える道歌と広場で配る地図の慣習を読み、受け取り方や公開の相談をどう変えるか選ぶ。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:CS Core:5,guide-community-notices,検証済み,条例を満たす版の影響を再評価し、慣習だけで許可を置き換えず、通行の情報を別に届ける案を選ぶ。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合
+SEP-Ethical-Analysis:学習成果:KA Core:7,guide-community-notices,検証済み,対面で教える人、店で配る人、夜に着く人、訂正を受ける人の経験と関心を対応づける。,docs/guide-community-notices-audit.md,tests/guide-community-notices.test.js,実装時の教材照合

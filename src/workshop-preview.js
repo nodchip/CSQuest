@@ -49,6 +49,7 @@ import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials} from './garden-path-graphs.js';
 import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {guideArgumentTrials} from './guide-notice-arguments.js';
+import {guideCommunityTrials} from './guide-community-notices.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5025,6 +5026,13 @@ const operationTrials={
  'sep-guide-arguments-paraphrase':{button:'guide-notice-arguments-trial',label:'旅人の希望を元の発言と照合する',success:'旅人の立場を保ったまま言い換えられました',run:guideArgumentTrials.paraphrase.run},
  'sep-guide-arguments-cause':{button:'guide-notice-arguments-trial',label:'変わった条件と待ち時間を比べる',success:'観察された差と原因の主張を区別できました',run:guideArgumentTrials.cause.run,draw:drawNoticeLogicTable},
  'sep-guide-arguments-analogy':{button:'guide-notice-arguments-trial',label:'二つの記録の共通点と違いを確かめる',success:'以前の例を使って新しい場面を調べられました',run:guideArgumentTrials.analogy.run},
+ 'sep-guide-community-customs':{button:'guide-community-notices-trial',label:'地区ごとの使い方と意見を見比べる',success:'使ってきた手段と今回の希望を分けられました',run:guideCommunityTrials.customs.run,draw:drawNoticeLogicTable},
+ 'sep-guide-community-stakeholders':{button:'guide-community-notices-trial',label:'四人の経験と要望を照合する',success:'立場の違いが案内にどう関わるか確かめられました',run:guideCommunityTrials.stakeholders.run,draw:drawNoticeLogicTable},
+ 'sep-guide-community-standpoint':{button:'guide-community-notices-trial',label:'誰の経験が記録から抜けたか調べる',success:'案内を作る側の前提を見直せました',run:guideCommunityTrials.standpoint.run},
+ 'sep-guide-community-permission':{button:'guide-community-notices-trial',label:'条例、慣習、倫理の違いを確かめる',success:'掲示に必要な許可と公開後の影響を区別できました',run:guideCommunityTrials.permission.run,draw:drawNoticeLogicTable},
+ 'sep-guide-community-expectations':{button:'guide-community-notices-trial',label:'今できる案内と地図の再利用を分ける',success:'許可と案内の目的を両方扱えました',run:guideCommunityTrials.expectations.run,draw:drawNoticeLogicTable},
+ 'sep-guide-community-reuse':{button:'guide-community-notices-trial',label:'もとの合意で許された使い方を確かめる',success:'別の用途について改めて相談する点が分かりました',run:guideCommunityTrials.reuse.run},
+ 'sep-guide-community-nextPlan':{button:'guide-community-notices-trial',label:'影響を確かめながら試せる案を選ぶ',success:'どの資料を使うかと、使えるかの確認方法が決まりました',run:guideCommunityTrials.nextPlan.run},
  'sep-guide-arguments-revise':{button:'guide-notice-arguments-trial',label:'根拠を保って提案を組み直す',success:'事実と配慮を使って試行を提案できました',run:guideArgumentTrials.revise.run},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
  'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
