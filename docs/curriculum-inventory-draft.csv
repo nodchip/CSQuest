@@ -2556,13 +2556,13 @@ OS-Purpose:学習成果:CS Core:4,OS,OS-Purpose,学習成果,CS Core,4,OS の進
 OS-Real-time:トピック:KA Core:1,OS,OS-Real-time,トピック,KA Core,1,プロセス・仕事のスケジューリング,検証済み,`forge-realtime-energy` で周期で優先する固定方式と、到着した仕事の期限で優先する方式の並びと実行結果を比較する。,coverage-os-real-time.md,9,原典照合結果は監査記録参照
 OS-Real-time:トピック:KA Core:2,OS,OS-Real-time,トピック,KA Core,2,期限とリアルタイムの問題,検証済み,`forge-realtime-energy` で各周期の期限、予定を基準にした起動、周期を超える実行、負荷が処理能力を上回る場合を区別する。,coverage-os-real-time.md,10,原典照合結果は監査記録参照
 OS-Real-time:トピック:KA Core:3,OS,OS-Real-time,トピック,KA Core,3,低遅延、ソフト・ハードリアルタイム,検証済み,`forge-realtime-energy` で毎回の期限、遅れによる品質の低下、平均を短くしたい仕事を区別し、平均と超過件数を比較する。,coverage-os-real-time.md,11,原典照合結果は監査記録参照
-OS-Real-time:トピック:Non-core:4,OS,OS-Real-time,トピック,Non-core,4,リアルタイム環境でのメモリ・ディスク管理要件,部分,758で事前取寄せと頁の固定、記憶の圧迫後の期限を比較。実際のメモリ・ディスク管理や一般の期限保証は未評価。,coverage-os-real-time.md,12,原典照合結果は監査記録参照
-OS-Real-time:トピック:Non-core:5,OS,OS-Real-time,トピック,Non-core,5,故障、リスクと復旧,部分,395で検知不能時の停止判断、752で装置復旧、759で監視期間と再起動開始の時間を比較。実際の復旧と期限保証は未評価。,coverage-os-real-time.md,13,原典照合結果は監査記録参照
-OS-Real-time:トピック:Non-core:6,OS,OS-Real-time,トピック,Non-core,6,安全性を含む特有の配慮,部分,395で検知から停止までの距離と遮蔽時の判断を操作。実機の危険分析や安全保証は未評価。,coverage-os-real-time.md,14,原典照合結果は監査記録参照
+OS-Real-time:トピック:Non-core:4,OS,OS-Real-time,トピック,Non-core,4,リアルタイム環境でのメモリ・ディスク管理要件,検証済み,`forge-realtime-recovery` で必要な頁の事前読込みと固定、実行中の書込みが終わるまでディスクを使えない場合を比較し、期限に必要な準備を選ぶ。,coverage-os-real-time.md,12,原典照合結果は監査記録参照
+OS-Real-time:トピック:Non-core:5,OS,OS-Real-time,トピック,Non-core,5,故障、リスクと復旧,検証済み,`forge-realtime-recovery` で実際の進捗を監視し、遅い正常な仕事と停止を区別する。再起動の開始と安全な表示の復帰も別に扱う。,coverage-os-real-time.md,13,原典照合結果は監査記録参照
+OS-Real-time:トピック:Non-core:6,OS,OS-Real-time,トピック,Non-core,6,安全性を含む特有の配慮,検証済み,`forge-realtime-recovery` で確認できない途中は表示を確認中にし、設定と新しい合図を確かめてから復帰する。期限に必要な頁と CPU を準備する。,coverage-os-real-time.md,14,原典照合結果は監査記録参照
 OS-Real-time:学習成果:KA Core:1,OS,OS-Real-time,学習成果,KA Core,1,リアルタイムシステムの特徴を説明,ゲーム内の代替評価を検証済み,`forge-realtime-energy` で仕事の時刻が要件に含まれる例でハードとソフトを選び、平均の短さや有限の観察と区別する。自由な説明は評価外。,coverage-os-real-time.md,20,原典照合結果は監査記録参照
 OS-Real-time:学習成果:KA Core:2,OS,OS-Real-time,学習成果,KA Core,2,遅延の原因と性質を説明,ゲーム内の代替評価を検証済み,`forge-realtime-energy` で作業時間、優先度の高い仕事による中断、鍵の待ち時間と、遅延を減らす方式を比較する。実測と自由な説明は評価外。,coverage-os-real-time.md,21,原典照合結果は監査記録参照
-OS-Real-time:学習成果:KA Core:3,OS,OS-Real-time,学習成果,KA Core,3,リスクを含む特有の配慮と対策を説明,部分,395で遮蔽時に止まるかを選び、759で監視の早さと誤検知を比較。一般のリスク分析や自由記述は未評価。,coverage-os-real-time.md,22,原典照合結果は監査記録参照
-OS-Real-time:学習成果:Non-core:4,OS,OS-Real-time,学習成果,Non-core,4,特定のリアルタイム OS の機能・仕組みを説明,部分,761で FreeRTOS の切替え設定と協調方式の譲渡を固定例で比較。実 OS の設定・実行と自由記述は未評価。,coverage-os-real-time.md,23,原典照合結果は監査記録参照
+OS-Real-time:学習成果:KA Core:3,OS,OS-Real-time,学習成果,KA Core,3,リスクを含む特有の配慮と対策を説明,ゲーム内の代替評価を検証済み,`forge-realtime-recovery` で見落としと誤検知、資源の不足、以前の状態を使うリスクに合う対策を選ぶ。任意のリスク分析は評価外。,coverage-os-real-time.md,22,原典照合結果は監査記録参照
+OS-Real-time:学習成果:Non-core:4,OS,OS-Real-time,学習成果,Non-core,4,特定のリアルタイム OS の機能・仕組みを説明,ゲーム内の代替評価を検証済み,`forge-realtime-recovery` でFreeRTOS のプリエンプション設定と自発的に譲る方式を比べ、高優先の仕事の完了時刻を判断する。実機の設定と自由な説明は評価外。,coverage-os-real-time.md,23,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:1,OS,OS-Scheduling,トピック,KA Core,1,プリエンプティブ・非プリエンプティブな方式,検証済み,`forge-scheduler-policies` で先着順と時間切れでの交代、最短の仕事を選んで続ける方法と途中で残り時間に応じて交代する方法を比較する。,coverage-os-scheduling.md,9,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:2,OS,OS-Scheduling,トピック,KA Core,2,スケジューラと方針,検証済み,`forge-scheduler-policies` で先着順、最短ジョブ、固定優先度、ラウンドロビン、多段フィードバックを時刻と作業に対応づける。,coverage-os-scheduling.md,10,原典照合結果は監査記録参照
 OS-Scheduling:トピック:KA Core:3,OS,OS-Scheduling,トピック,KA Core,3,対称型マルチプロセッサのスケジューリングとキャッシュ一貫性,検証済み,`forge-smp-scheduling` で負荷分散とキャッシュ親和性を比較し、写しの無効化と更新値の引渡しを操作する。,coverage-os-scheduling.md,11,原典照合結果は監査記録参照

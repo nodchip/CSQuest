@@ -423,3 +423,8 @@ OS-Real-time:topic:ka-core:3,forge-realtime-energy,docs/forge-realtime-energy-au
 OS-Real-time:outcome:ka-core:1,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
 OS-Real-time:outcome:ka-core:2,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
 OS-Scheduling:topic:non-core:6,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Real-time:topic:non-core:4,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
+OS-Real-time:topic:non-core:5,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
+OS-Real-time:topic:non-core:6,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
+OS-Real-time:outcome:ka-core:3,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md
+OS-Real-time:outcome:non-core:4,forge-realtime-recovery,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,docs/forge-realtime-recovery-audit.md

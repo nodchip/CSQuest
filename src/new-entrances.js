@@ -1,3 +1,4 @@
+import {checkedRestartCards,diskReservationCards,recoveryPairCards,reserveMemoryCards,rtosPreemptCards,safeOutputCards,watchdogProgressCards,watchdogTimeoutCards} from './forge-realtime-recovery.js';
 import {forgeSpeedCards,realtimeAdmissionCards,realtimeDriftCards,realtimeEvidenceCards,realtimeKindCards,realtimeLockCards,realtimePolicyCards,realtimeResponseCards} from './forge-realtime-energy.js';
 import {inheritedConfigCards,mediaCompareCards,pipeEofCards,pipeUseCards,processPlanCards,sharedOrderCards,sharedUseCards,signalUseCards} from './forge-process-communication.js';
 import {compileFoldCards,executableLoadCards,lazyBindingCards,linkSymbolCards,pipelineCards,relativeCallCards,sharedCodeCards,sharedModuleCards} from './forge-link-and-load.js';
@@ -1024,6 +1025,20 @@ export const newEntrances={
    {...scenario('６単位の仕事を時刻３までに終えます。速さ１・２・３の稼働中の電力はそれぞれ３・10・29で、完了した後の待機は電力１です。期限を守り、時刻６までの消費エネルギーが最も少なくなる速さは？',forgeSpeedCards,[1],'各候補の完了時刻を求めます。期限に間に合う候補について、作業中と待機中の消費を足します。'),operationTrial:'os-rt-energy-tight'},
    {...scenario('今度の炉は稼働中の基本電力が大きく、速さ１・２・３で電力９・16・35です。待機は電力１です。６単位の仕事を時刻６までに終え、時刻６までの総消費を抑えるには？',forgeSpeedCards,[1],'速さ１で休まず動く場合と、速さ２で早く終わって待機する場合を比べます。'),operationTrial:'os-rt-energy-high'},
    {...scenario('初めの炉に戻ります。速さ１・２・３で電力３・10・29、待機は電力１です。６単位の仕事を時刻６までに終えるとき、総消費を最も抑えられる速さは？',forgeSpeedCards,[0],'６刻の期限なら、稼働中の電力が小さい速さ１でも間に合います。'),operationTrial:'os-rt-energy-low'},
+  ]},
+ 'forge-realtime-recovery':{region:'forge',title:'合図が途切れた灯り炉を立て直す',goal:'期限に備えて頁を用意し、止まったあとも確かめてから合図を出す',person:'akari',
+  endingAlt:'アカリが確認用の灯りと見張りの鐘を点検し、旅人が見守る',
+  intro:'合図が途切れると、灯を待つ人には炉がどうなったか分からない。間に合うように準備して、もし止まっても、今の状態を伝えられるようにしよう。',
+  lesson:'期限のある処理では、ディスクの順番や頁の準備も応答時間に影響します。監視タイマーは作業の進み具合を確かめ、途絶えたら復旧を始めます。再開は、正常に動かせる根拠を確かめてから知らせます。',
+  scenarios:[
+   {...scenario('必要な頁の読込みに３刻、その頁を使う仕事に１刻かかります。合図から３刻以内に終える必要があります。空き枠が足りなくなることもあります。先に何をしますか？',reserveMemoryCards,[1],'前もって読んだ頁も、場所が足りないと外されます。必要な頁をあらかじめ読み、固定しておきます。'),operationTrial:'os-recover-memory'},
+   {...scenario('時刻１に始めたい点検には、１刻で読める入力が要ります。点検自体は１刻で、期限は時刻３です。装置には３刻かかる急がない書込みもあります。いったん始めた書込みは途中で止められません。時刻０から何を先にしますか？',diskReservationCards,[1],'点検に必要なものは先に読めます。急がない書込みを先に始めると、時刻３まで入力を読めません。'),operationTrial:'os-recover-disk'},
+   {...scenario('進捗の確認は、正常でも４刻空くことがあります。本当に止まった場合は５刻までに再起動を始めることにします。この例では、見張りの時計をどれにしますか？',watchdogTimeoutCards,[1],'正常な仕事が４刻かかるなら、３刻では途中で再起動してしまいます。５刻なら止まったときの条件にも間に合います。'),operationTrial:'os-recover-timeout'},
+   {...scenario('仕事を進める係が止まりましたが、別に動く見張りの係は元気です。止まったことに気付くため、何があったときだけ時計を戻しますか？',watchdogProgressCards,[1],'見張りが動いているだけでは、見ている仕事が進んだかは分かりません。仕事の進捗を確かめます。'),operationTrial:'os-recover-progress'},
+   {...scenario('使える道具のそばには「準備できた」という灯がともります。確認の合図が途絶え、道具が使えるか分かりません。待っている人に何を知らせますか？',safeOutputCards,[1],'状態が確かめられない間は、使えることを示す灯を「確認中」に切り替えます。'),operationTrial:'os-recover-output'},
+   {...scenario('炉は再起動しました。記録した設定が使えることと、新しい合図が届くことを確かめてから「準備できた」と知らせたいそうです。いつ表示を戻しますか？',checkedRestartCards,[2],'起動、設定の確認、新しい合図の確認は別の出来事です。二つの確認がそろうまで待ちます。'),operationTrial:'os-recover-restart'},
+   {...scenario('FreeRTOS の模型です。時刻２に優先度の高い仕事が実行可能になり、１刻で終わります。低い優先度の仕事はまだ終わらず、自分から譲りません。急ぐ仕事を時刻３までに終える設定は？',rtosPreemptCards,[0],'優先度の高い仕事が実行可能になったとき、進行中の仕事から途中で切り替えます。'),operationTrial:'os-recover-rtos'},
+   {...scenario('時刻２に届く点検を時刻４までに終える必要があります。処理は１刻で、必要な頁が外れていると取寄せに３刻かかります。低い優先度の仕事は途中で自分から譲りません。頁の準備と切替えをどう組み合わせますか？',recoveryPairCards,[0],'点検をすぐに始めるには、CPU の順番と、頁が手元にあることの両方が必要です。'),operationTrial:'os-recover-pair'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',

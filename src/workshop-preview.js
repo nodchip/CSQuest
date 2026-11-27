@@ -1,3 +1,4 @@
+import {runForgeCheckedRestart,runForgeRecoveryPair,runForgeReserveDisk,runForgeReserveMemory,runForgeRtos,runForgeSafeOutput,runForgeWatchdogProgress,runForgeWatchdogTimeout} from './forge-realtime-recovery.js';
 import {runForgeAdmission,runForgeDrift,runForgeEnergy,runForgePriorityDelay,runForgeRealtimeEvidence,runForgeRealtimeKind,runForgeRealtimePolicy,runForgeResponseBound} from './forge-realtime-energy.js';
 import {runForgeEnvironment,runForgeMediaCompare,runForgePipeEof,runForgePipeUse,runForgeSharedOrder,runForgeSharedUse,runForgeSignalUse,runForgeTransportPlan} from './forge-process-communication.js';
 import {runForgeExecutableLoad,runForgeLazyBinding,runForgeOptimization,runForgePipeline,runForgeRelativeCall,runForgeSharedCode,runForgeSharedModule,runForgeSymbol} from './forge-link-and-load.js';
@@ -4891,6 +4892,14 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-recover-memory':{button:'forge-realtime-recovery-trial',label:'頁が残るか試す',success:'合図に必要な頁を手元に確保できました',run:runForgeReserveMemory},
+ 'os-recover-disk':{button:'forge-realtime-recovery-trial',label:'読込みと書込みの順を試す',success:'期限のある入力を先に用意できました',run:runForgeReserveDisk},
+ 'os-recover-timeout':{button:'forge-realtime-recovery-trial',label:'止まった場合と遅い場合を比べる',success:'正常な仕事を待ち、止まった仕事を見つけられました',run:runForgeWatchdogTimeout},
+ 'os-recover-progress':{button:'forge-realtime-recovery-trial',label:'何を見張るか試す',success:'本当の進捗が途絶えたことを見つけました',run:runForgeWatchdogProgress},
+ 'os-recover-output':{button:'forge-realtime-recovery-trial',label:'合図が途絶えたときの表示を試す',success:'待つ人に確認中と伝えられました',run:runForgeSafeOutput},
+ 'os-recover-restart':{button:'forge-realtime-recovery-trial',label:'再開の確認を行う',success:'設定と最新の合図を確かめて再開できました',run:runForgeCheckedRestart},
+ 'os-recover-rtos':{button:'forge-realtime-recovery-trial',label:'FreeRTOS の切替え方を試す',success:'急ぎの仕事を時刻３までに終えられました',run:runForgeRtos},
+ 'os-recover-pair':{button:'forge-realtime-recovery-trial',label:'頁の準備と仕事の順番を試す',success:'二つの準備をそろえて期限内に点検できました',run:runForgeRecoveryPair},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},
