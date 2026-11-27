@@ -55,6 +55,7 @@ import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
+import {guideTravelDataTrials} from './guide-travel-data.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2846,6 +2847,18 @@ export const newEntrances={
    {...scenario('版 2 を起動して明るさを 3 に設定しました。値は 1〜5 で、範囲の外は受け付けず前の値を保つという仕様です。仕様と照合する失敗時の例を選び、試した結果を読みます。',guideManualTrials.invalid.choices,[guideManualTrials.invalid.answer],'今の値、入力した値、仕様によって残る値を区別します。'),operationTrial:'sep-guide-manual-invalid'},
    {...scenario('表と図には、版による範囲の違いと、設定の前に起動が必要なことを示したいです。図が見えないときにも読めるよう、何を使い分けますか？',guideManualTrials.visuals.choices,[guideManualTrials.visuals.answer],'値の比較に使うものと、操作の順に使うものを分けます。'),operationTrial:'sep-guide-manual-visuals'},
    {...scenario('新しい巻物を出す前に、きちんと確かめた内容と、どの版の記録で確認したかを残します。次の修理係が更新するために、何を渡しますか？',guideManualTrials.trace.choices,[guideManualTrials.trace.answer],'誰が読んでも版と確かめた操作を探せるようにします。'),operationTrial:'sep-guide-manual-trace'},
+  ]},
+ 'guide-travel-data':{region:'guide',title:'旅の記録がどうつながるか調べる',goal:'混雑や料金の記録をたどり、目的に必要な情報と保存先を選ぶ',person:'marta',
+  endingAlt:'川の門でマルタと職人が大きな帳面を閉じ、旅人が通るたびに回数だけ数える',
+  intro:'川の橋では、混む時刻を知るために通った人を数えたいそうです。門の札、料金の帳面、旅人の道具には、何が記録されるのでしょう。誰がどこまで知ることになるかも見ておきましょう。',
+  lesson:'札の番号、時刻、支払い、端末などを集めて結び付けると、氏名がなくても行動の推測に使えます。記録が示すことと予測を分け、必要な情報、預ける場所、見られる人、保存と削除、別の目的での使い方を決めます。',
+  scenarios:[
+   {...scenario('川の橋が混む時間を知りたいそうです。料金の支払いを確認する帳面は別にあります。混雑を調べるため、まずどんなことを記録しますか？',guideTravelDataTrials.purpose.choices,[guideTravelDataTrials.purpose.answer],'知りたいのはどこで何回通ったかです。支払いの照合とは目的が違います。'),operationTrial:'sep-guide-travel-purpose'},
+   {...sequence('街道の設備は、札を読む門、料金の受付、顔を登録と比べる機械、携帯道具の順でした。何を読み取り、記録に残すかを設備の順に選んでください。',guideTravelDataTrials.sources.choices,guideTravelDataTrials.sources.answer,'何を読み取っているか、記録だけから何が言えるかをそれぞれ確かめます。'),operationTrial:'sep-guide-travel-sources'},
+   {...scenario('記録には人の名前を書いていません。同じ番号 R7 の札は、06:10 に川の門、07:30 に渡し場で読まれました。この表からどんなことが分かりますか？',guideTravelDataTrials.link.choices,[guideTravelDataTrials.link.answer],'通った札のことと、札を持っていた人のことを分けます。'),operationTrial:'sep-guide-travel-link'},
+   {...scenario('町は、門の記録と料金の帳面を、いくつかの町で利用できるクラウドに預けるそうです。混雑を分析する係と、料金を確認する係は別です。先に何を確かめますか？',guideTravelDataTrials.shared.choices,[guideTravelDataTrials.shared.answer],'誰が何のために使うか、余分な利用、複製や削除を段階ごとに確かめます。'),operationTrial:'sep-guide-travel-shared'},
+   {...scenario('別の係が、集めた通過記録で次に使う門を予測する AI を学習させ、予測に合わせて人を案内したいと提案しました。データの再利用と予測の扱いは、どう決めますか？',guideTravelDataTrials.model.choices,[guideTravelDataTrials.model.answer],'集めた理由、推測される内容、外れたときに困る人を考えます。'),operationTrial:'sep-guide-travel-model'},
+   {...scenario('来月も橋ごとの混み方を知りたいです。料金を払った記録には、間違いを直すために必要な項目があります。二つを用意しながら、使う記録をどこまで減らせますか？',guideTravelDataTrials.reduce.choices,[guideTravelDataTrials.reduce.answer],'必要な識別子と、そもそも記録しなくてよい識別子を分けます。'),operationTrial:'sep-guide-travel-reduce'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

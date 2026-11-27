@@ -55,6 +55,7 @@ import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
+import {guideTravelDataTrials} from './guide-travel-data.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5065,6 +5066,12 @@ const operationTrials={
  'sep-guide-manual-compare':{button:'guide-technical-manual-trial',label:'版と操作名、値を照らし合わせる',success:'版に合った参照を作れました',run:guideManualTrials.compare.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-invalid':{button:'guide-technical-manual-trial',label:'題材の灯具で例を実行する',success:'範囲外でどうなるかを試験と照合できました',run:guideManualTrials.invalid.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-visuals':{button:'guide-technical-manual-trial',label:'表と図で伝える内容を選ぶ',success:'比較と操作の順を別の形で読み取れるようにできました',run:guideManualTrials.visuals.run,draw:drawNoticeLogicTable},
+ 'sep-guide-travel-purpose':{button:'guide-travel-data-trial',label:'集める項目を目的と比べる',success:'通過の回数を調べるための記録を絞れました',run:guideTravelDataTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'sep-guide-travel-sources':{button:'guide-travel-data-trial',label:'四つの仕組みと記録の内容を照合する',success:'記録が生まれる場所と、つながる人や道具を区別できました',run:guideTravelDataTrials.sources.run,draw:drawNoticeLogicTable},
+ 'sep-guide-travel-link':{button:'guide-travel-data-trial',label:'名前がない記録がどこまでつながるか調べる',success:'札の移動はつながり、本人の特定は別だと確かめました',run:guideTravelDataTrials.link.run,draw:drawNoticeLogicTable},
+ 'sep-guide-travel-shared':{button:'guide-travel-data-trial',label:'クラウドで記録を預ける条件を見直す',success:'置き場所、利用の範囲、残る複製を区別できました',run:guideTravelDataTrials.shared.run},
+ 'sep-guide-travel-model':{button:'guide-travel-data-trial',label:'予測で分かることと使い方を確認する',success:'観測と予測、別の目的の影響を区別できました',run:guideTravelDataTrials.model.run},
+ 'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},
  'sep-guide-team-handoff':{button:'guide-relay-team-trial',label:'話し合いから引き継ぎに必要な点を選ぶ',success:'参加できなかった人が判断と次の作業を確認できます',run:guideRelayTeamTrials.handoff.run},
  'sep-guide-briefing-verify':{button:'guide-bridge-briefing-trial',label:'案内を受け取った人の理解と変更を確かめる',success:'送信とは別に受け取りと理解を確認できました',run:guideBriefingTrials.verify.run},
