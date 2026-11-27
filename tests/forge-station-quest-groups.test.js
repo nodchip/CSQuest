@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {forgeStationQuestGroups} from '../src/forge-station-quest-groups.js';
 test('鍛冶街と駅の依頼は重複せず未開放も全達成の判定に含める',()=>{
- for(const [region,count] of [['forge',63],['station',30]]){
+ for(const [region,count] of [['forge',64],['station',30]]){
   const groups=forgeStationQuestGroups(region,[],false),all=groups.flatMap(g=>g.quests);
   assert.equal(all.length,count);assert.equal(new Set(all).size,count);
   const local=groups.filter(g=>g.local).flatMap(g=>g.quests);
@@ -78,4 +78,10 @@ test('別々の作業場への伝達は、仕事を中断・再開する依頼�
   .find(group=>group.id==='cpu').available.includes('forge-process-communication');
  assert.equal(available(['forge-scheduler-policies']),false);
  assert.equal(available(['forge-task-contexts']),true);
+});
+test('周期と消費の相談は、一つの炉の順番を学んだセーブで開く',()=>{
+ const available=done=>forgeStationQuestGroups('forge',done,true)
+  .find(group=>group.id==='cpu').available.includes('forge-realtime-energy');
+ assert.equal(available([]),false);
+ assert.equal(available(['forge-scheduler-policies']),true);
 });

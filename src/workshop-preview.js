@@ -1,3 +1,4 @@
+import {runForgeAdmission,runForgeDrift,runForgeEnergy,runForgePriorityDelay,runForgeRealtimeEvidence,runForgeRealtimeKind,runForgeRealtimePolicy,runForgeResponseBound} from './forge-realtime-energy.js';
 import {runForgeEnvironment,runForgeMediaCompare,runForgePipeEof,runForgePipeUse,runForgeSharedOrder,runForgeSharedUse,runForgeSignalUse,runForgeTransportPlan} from './forge-process-communication.js';
 import {runForgeExecutableLoad,runForgeLazyBinding,runForgeOptimization,runForgePipeline,runForgeRelativeCall,runForgeSharedCode,runForgeSharedModule,runForgeSymbol} from './forge-link-and-load.js';
 import {runForgeBuddyMerge,runForgeBuddySplit,runForgeFit,runForgeFrames,runForgeImage,runForgeLifetime} from './forge-memory-layout.js';
@@ -4890,6 +4891,16 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
+ 'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
+ 'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},
+ 'os-rt-admit':{button:'forge-realtime-energy-trial',label:'炉に必要な時間を数える',success:'引き受ける量を見直せました',run:runForgeAdmission},
+ 'os-rt-drift':{button:'forge-realtime-energy-trial',label:'合図を始める時刻を比べる',success:'基準の時刻に合わせて合図できました',run:runForgeDrift},
+ 'os-rt-bound':{button:'forge-realtime-energy-trial',label:'急ぎの仕事に使う時間を加える',success:'割込みを含む応答時間を見積もれました',run:runForgeResponseBound},
+ 'os-rt-lock':{button:'forge-realtime-energy-trial',label:'鍵を持つ仕事の順番を比べる',success:'鍵を待つ仕事の遅れを減らせました',run:runForgePriorityDelay},
+ 'os-rt-energy-tight':{button:'forge-realtime-energy-trial',label:'３刻の期限と消費を比べる',success:'期限を守りながら消費を抑えられました',run:choice=>runForgeEnergy(choice,'low',3)},
+ 'os-rt-energy-high':{button:'forge-realtime-energy-trial',label:'基本電力が大きい炉で試す',success:'早く待機に移る方法を選べました',run:choice=>runForgeEnergy(choice,'high',6)},
+ 'os-rt-energy-low':{button:'forge-realtime-energy-trial',label:'基本電力が小さい炉で試す',success:'時間の余裕を使って消費を抑えられました',run:choice=>runForgeEnergy(choice,'low',6)},
  'os-ipc-pipe':{button:'forge-process-communication-trial',label:'筒で印を送って読む',success:'届いた印を順番どおり受け取りました',run:runForgePipeUse},
  'os-ipc-eof':{button:'forge-process-communication-trial',label:'筒の空と読み終わりを比べる',success:'書き口が閉じたことを確かめて読み終えました',run:runForgePipeEof},
  'os-ipc-shared':{button:'forge-process-communication-trial',label:'共有する欄から記録を読む',success:'一つの場所から同じ記録を読めました',run:runForgeSharedUse},

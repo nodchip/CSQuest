@@ -1000,3 +1000,9 @@ OS-Process:トピック:KA Core:3,forge-link-and-load,検証済み,オブジェ�
 OS-Process:トピック:KA Core:5,forge-process-communication,検証済み,同じ端末のパイプと共有メモリ、標準シグナル、起動時の環境変数を使い分け、終端と書込み完了を確かめる。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
 OS-Process:学習成果:KA Core:5,forge-process-communication,検証済み,代替評価。子への初期設定と計算結果の受取りに合う環境変数とパイプを選び、結果と EOF を確かめる。自由なコードの記述は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
 PDC-Communication:学習成果:CS Core:1,forge-process-communication,検証済み,代替評価。１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+OS-Real-time:トピック:KA Core:1,forge-realtime-energy,検証済み,周期で優先する固定方式と、到着した仕事の期限で優先する方式の並びと実行結果を比較する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
+OS-Real-time:トピック:KA Core:2,forge-realtime-energy,検証済み,各周期の期限、予定を基準にした起動、周期を超える実行、負荷が処理能力を上回る場合を区別する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
+OS-Real-time:トピック:KA Core:3,forge-realtime-energy,検証済み,毎回の期限、遅れによる品質の低下、平均を短くしたい仕事を区別し、平均と超過件数を比較する。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
+OS-Real-time:学習成果:KA Core:1,forge-realtime-energy,検証済み,代替評価。仕事の時刻が要件に含まれる例でハードとソフトを選び、平均の短さや有限の観察と区別する。自由な説明は評価外。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
+OS-Real-time:学習成果:KA Core:2,forge-realtime-energy,検証済み,代替評価。作業時間、優先度の高い仕事による中断、鍵の待ち時間と、遅延を減らす方式を比較する。実測と自由な説明は評価外。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合
+OS-Scheduling:トピック:Non-core:6,forge-realtime-energy,検証済み,周期仕事の期限を確かめ、稼働時と待機時の電力を比べて期限内の最小消費となる速度を選ぶ。,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,実装時の教材照合

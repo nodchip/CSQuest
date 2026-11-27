@@ -417,3 +417,9 @@ OS-Process:topic:ka-core:3,forge-link-and-load,docs/forge-link-and-load-audit.md
 OS-Process:topic:ka-core:5,forge-process-communication,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,docs/forge-process-communication-audit.md
 OS-Process:outcome:ka-core:5,forge-process-communication,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,docs/forge-process-communication-audit.md
 PDC-Communication:outcome:cs-core:1,forge-process-communication,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,docs/forge-process-communication-audit.md
+OS-Real-time:topic:ka-core:1,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Real-time:topic:ka-core:2,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Real-time:topic:ka-core:3,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Real-time:outcome:ka-core:1,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Real-time:outcome:ka-core:2,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md
+OS-Scheduling:topic:non-core:6,forge-realtime-energy,docs/forge-realtime-energy-audit.md,tests/forge-realtime-energy.test.js,docs/forge-realtime-energy-audit.md

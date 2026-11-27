@@ -1,3 +1,4 @@
+import {forgeSpeedCards,realtimeAdmissionCards,realtimeDriftCards,realtimeEvidenceCards,realtimeKindCards,realtimeLockCards,realtimePolicyCards,realtimeResponseCards} from './forge-realtime-energy.js';
 import {inheritedConfigCards,mediaCompareCards,pipeEofCards,pipeUseCards,processPlanCards,sharedOrderCards,sharedUseCards,signalUseCards} from './forge-process-communication.js';
 import {compileFoldCards,executableLoadCards,lazyBindingCards,linkSymbolCards,pipelineCards,relativeCallCards,sharedCodeCards,sharedModuleCards} from './forge-link-and-load.js';
 import {buddyMergeCards,buddySplitCards,fitCards,frameAllocationCards,imageSectionCards,lifetimeCards,zeroSectionCards} from './forge-memory-layout.js';
@@ -1007,6 +1008,22 @@ export const newEntrances={
    {...scenario('親の設定を青にし、子に渡してから１番目の子を起動します。その後、親の設定を赤にして２番目の子を起動しました。それぞれが持つ設定は？',inheritedConfigCards,[0],'子は起動時の設定を受け取ります。親が後から変えても、先に起動した子の設定は残ります。'),operationTrial:'os-ipc-environment'},
    {...scenario('A は伝言 X に１を送り、共有変数 X を１にし、離れた台帳の本館でもキー X を１にしました。B は各方法で受け取るか読み直します。分館への台帳の更新は少し遅れます。どの違いがありますか？',mediaCompareCards,[0],'伝言は受け取ると箱からなくなります。変数と分館の台帳は値を置いておけますが、台帳の写しは更新が届くまで前の値です。'),operationTrial:'os-ipc-media'},
    {...scenario('子の道具は起動時に青か赤の設定を受け取り、計算してから数を一つ返します。親の道具は青を指定し、結果を最後まで読みたいそうです。どのようにつなぎますか？',processPlanCards,[1],'起動で渡す設定と、起動後に返ってくる計算結果には、それぞれ別の渡し方を使います。'),operationTrial:'os-ipc-program'},
+  ]},
+ 'forge-realtime-energy':{region:'forge',title:'刻限を守って灯り炉を動かす',goal:'期限を守れる順番を選び、炉が使う力を抑える',person:'akari',
+  endingAlt:'二つの灯台がともり、アカリが作業を終えた炉の火を弱める',
+  intro:'夜には、決めた時刻までに二つの灯台へ合図を返すんだ。時計と仕事の量を確かめて、炉を無理なく使えるようにしよう。',
+  lesson:'リアルタイムの仕事は、いつまでに答えるかも要件です。期限の早い仕事を選び、割込みや鍵の待ち時間を考えて引き受ける量を決めます。炉の速さは、期限と待機中を含む消費の両方から選べます。',
+  scenarios:[
+   {...scenario('警告灯は毎回３刻以内にともる必要があります。映像は遅れると途切れますが、たまの遅れは許されます。台帳の検索は、毎回の期限を設けず、平均を短くしたい仕事です。どの分類が合いますか？',realtimeKindCards,[0],'遅れを１回も許せない仕事と、遅れると品質が落ちる仕事を区別し、平均で速さを見たい仕事とも分けます。'),operationTrial:'os-rt-kind'},
+   {...scenario('伝令の時間を４回ずつ測りました。一方は１・１・１・５刻、もう一方は３・３・３・３刻です。期限は毎回３刻です。この記録から言えることは？',realtimeEvidenceCards,[2],'４回すべての平均を比べ、３刻を超えた回も別に数えます。'),operationTrial:'os-rt-records'},
+   {...scenario('A は４刻ごとに到着して２刻の作業、B は６刻ごとに到着して３刻の作業が必要です。どちらも次の到着が前の依頼の期限です。炉は１つで、切替え時間は数えません。最初の12刻ですべての期限を守れる順番は？',realtimePolicyCards,[1],'時刻４で新しい A が届きます。先に届いた B の期限６と、新しい A の期限８を比べます。'),operationTrial:'os-rt-policy'},
+   {...scenario('A は４刻ごとに２刻必要です。今度の B は６刻ごとに４刻必要です。両方とも時刻０から始まり、毎回、次の到着までに終える必要があります。一つの炉に引き受けられますか？',realtimeAdmissionCards,[1],'12刻までに、A は３件、B は２件を終える必要があります。使える刻より仕事が多ければ、順番だけでは間に合いません。'),operationTrial:'os-rt-admit'},
+   {...scenario('灯台の合図を時刻０、３、６に始めます。合図の作業は順に１・２・１刻かかります。炉を使う時間にばらつきがあっても、予定の位置を基準にする方法は？',realtimeDriftCards,[2],'作業の終了から３刻を測ると、作業した時間が毎回ずれに加わります。最初の時刻から３刻ずつ数えます。'),operationTrial:'os-rt-drift'},
+   {...scenario('時刻０から、急ぎの仕事が４刻ごとに届き２刻ずつ炉を使います。通常の仕事も時刻０に届き、期限は６です。急ぎの仕事をいつも先にする場合、通常の仕事に２刻必要なときと３刻必要なときの応答時間は？',realtimeResponseCards,[0],'通常の作業中に先に行う急ぎの仕事を数えます。見積もりが時刻４を超える場合は、時刻４に来る分も加えます。'),operationTrial:'os-rt-bound'},
+   {...scenario('急ぎの仕事が、低い優先度の仕事が持つ鍵を待っています。鍵を使わない中くらいの仕事が先に動くたび、鍵を持つ仕事が止まります。急ぎの仕事の待ち時間を短くするには？',realtimeLockCards,[1],'鍵を持つ仕事が先に進めれば、鍵が早く空き、急ぎの仕事も進めます。'),operationTrial:'os-rt-lock'},
+   {...scenario('６単位の仕事を時刻３までに終えます。速さ１・２・３の稼働中の電力はそれぞれ３・10・29で、完了した後の待機は電力１です。期限を守り、時刻６までの消費エネルギーが最も少なくなる速さは？',forgeSpeedCards,[1],'各候補の完了時刻を求めます。期限に間に合う候補について、作業中と待機中の消費を足します。'),operationTrial:'os-rt-energy-tight'},
+   {...scenario('今度の炉は稼働中の基本電力が大きく、速さ１・２・３で電力９・16・35です。待機は電力１です。６単位の仕事を時刻６までに終え、時刻６までの総消費を抑えるには？',forgeSpeedCards,[1],'速さ１で休まず動く場合と、速さ２で早く終わって待機する場合を比べます。'),operationTrial:'os-rt-energy-high'},
+   {...scenario('初めの炉に戻ります。速さ１・２・３で電力３・10・29、待機は電力１です。６単位の仕事を時刻６までに終えるとき、総消費を最も抑えられる速さは？',forgeSpeedCards,[0],'６刻の期限なら、稼働中の電力が小さい速さ１でも間に合います。'),operationTrial:'os-rt-energy-low'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
