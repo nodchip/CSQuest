@@ -38,6 +38,7 @@ import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
+import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5095,6 +5096,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-named-methods-hash':{button:'workshop-named-methods-trial',label:'名前の衝突をたどる',success:'同じ入口から、名前に合う動作や、空で終わる場合を確かめられました。',run:workshopNamedMethodsTrials.hash.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-named-methods-traversal':{button:'workshop-named-methods-trial',label:'受け手の表と継承先を調べる',success:'実物の型が使う動作と、基本から引き継いだ動作を分けられました。',run:workshopNamedMethodsTrials.traversal.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-named-methods-identity':{button:'workshop-named-methods-trial',label:'状態が変わる実物を追う',success:'別の札から同じ値が変わり、別に作った灯りには届かなかったと分かりました。',run:workshopNamedMethodsTrials.identity.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-named-methods-comparison':{button:'workshop-named-methods-trial',label:'名前を探す方法と固定の欄を比べる',success:'同じ受け手の動作を選ぶ二つの方式を区別できました。',run:workshopNamedMethodsTrials.comparison.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-machine-shelves-layout':{button:'workshop-machine-shelves-trial',label:'欄と余白を配置する',success:'各欄の位置と、箱一つに必要な幅を確かめられました。',run:workshopMachineShelvesTrials.layout.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-shelves-stride':{button:'workshop-machine-shelves-trial',label:'配列の要素の位置を求める',success:'一つの箱の幅を使い、どの位置に次の箱があるか分かりました。',run:workshopMachineShelvesTrials.stride.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-shelves-storage':{button:'workshop-machine-shelves-trial',label:'三つの置き場と寿命を比べる',success:'呼び出しをまたぐ値と、その枠だけの値を区別できました。',run:workshopMachineShelvesTrials.storage.run,draw:drawNoticeLogicTable},

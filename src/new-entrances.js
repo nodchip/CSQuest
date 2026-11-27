@@ -38,6 +38,7 @@ import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs
 import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
+import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4434,6 +4435,16 @@ export const newEntrances={
    {...scenario('幅12バイトの箱を三つ並べます。幅8バイトに変えた場合と、0番、1番、2番の位置を比べましょう。',workshopMachineShelvesTrials.stride.choices,[workshopMachineShelvesTrials.stride.answer],'先頭から箱一つ分の幅ずつ進みます。'),operationTrial:'fpl-workshop-machine-shelves-stride'},
    {...scenario('同じ仕事を二度呼びます。静的な値、枠の局所変数、別に確保して外へ返した箱のうち、戻ったあとも何を使えますか？',workshopMachineShelvesTrials.storage.choices,[workshopMachineShelvesTrials.storage.answer],'次の呼び出しに残す値と、今の枠だけで使う値を分けます。'),operationTrial:'fpl-workshop-machine-shelves-storage'},
    {...scenario('灯りの箱と呼び出しの枠を扱います。クラスへの参照、配列長、戻り先、フレームポインタは何に使いますか？',workshopMachineShelvesTrials.metadata.choices,[workshopMachineShelvesTrials.metadata.answer],'値を使うための目印と、呼び出しを進める目印を分けます。'),operationTrial:'fpl-workshop-machine-shelves-metadata'},
+  ]},
+ 'workshop-named-methods':{region:'workshop',title:'道具の名前で呼ぶ手順を探す',goal:'同じ欄に来た名前を照合し、使う動作と変わる灯りを選ぼう。',person:'lira',
+  endingAlt:'リラと旅人が、似た印の付いた道具を棚から順に取り出し、二種類の灯りに合う手順を確かめる。',
+  intro:'工房の道具は、合図の名前を受け取ると、自分の使える手順を探します。似た場所に書いてある名前や、前の型にだけ書いてある名前がありました。どの札を調べ、どの灯りを変えるかを追ってください。',
+  lesson:'ハッシュ表は、名前から調べ始める場所を決めます。同じ場所に来る名前があれば、欄の中の名前と確かめます。使う型に手順がなければ、継承した型を探す方法があります。動作を呼ぶと、その受け手の状態が変わります。名前を増やしても、同じ受け手を指しているかは別に確かめます。',
+  scenarios:[
+   {...scenario('light と heal のハッシュ値が同じです。名前が見つかるまで、どんな順で欄を調べますか？',workshopNamedMethodsTrials.hash.choices,[workshopNamedMethodsTrials.hash.answer],'入口の番号が同じでも、欄に書いてある名前を確かめます。'),operationTrial:'fpl-workshop-named-methods-hash'},
+   {...scenario('明るい灯りには独自の light があり、基本の灯りから heal や wave を借りています。呼ばれた名前ごとにどの表を見ますか？',workshopNamedMethodsTrials.traversal.choices,[workshopNamedMethodsTrials.traversal.answer],'実際の受け手から探し、無かった場合に見る表を確かめます。'),operationTrial:'fpl-workshop-named-methods-traversal'},
+   {...scenario('同じ明るい灯りを別の名前で呼び、もう一つ基本の灯りを作りました。別名から light を呼ぶと、どの灯りの数が変わりますか？',workshopNamedMethodsTrials.identity.choices,[workshopNamedMethodsTrials.identity.answer],'名前が同じかどうかより、同じ実物を指すかを見ます。'),operationTrial:'fpl-workshop-named-methods-identity'},
+   {...scenario('名前を使うハッシュ表と、決まった欄を使うメソッド表は、どこが違いますか？',workshopNamedMethodsTrials.comparison.choices,[workshopNamedMethodsTrials.comparison.answer],'入口を決めるときに、名前を使う場合と欄の番号が決まっている場合を比べます。'),operationTrial:'fpl-workshop-named-methods-comparison'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

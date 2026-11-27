@@ -1180,3 +1180,5 @@ FPL-Run-Time:topic:non-core:3,workshop-machine-shelves,docs/workshop-machine-she
 FPL-Run-Time:topic:non-core:4,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
 FPL-Run-Time:outcome:non-core:2,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
 FPL-Run-Time:outcome:non-core:3,workshop-machine-shelves,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,docs/workshop-machine-shelves-audit.md
+FPL-Run-Time:topic:non-core:2,workshop-named-methods,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,docs/workshop-named-methods-audit.md
+FPL-Run-Time:topic:non-core:6,workshop-named-methods,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,docs/workshop-named-methods-audit.md

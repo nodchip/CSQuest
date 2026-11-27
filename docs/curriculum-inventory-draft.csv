@@ -1419,11 +1419,11 @@ FPL-Pragmatics:学習成果:Non-core:3,FPL,FPL-Pragmatics,学習成果,Non-core,
 FPL-Pragmatics:学習成果:Non-core:4,FPL,FPL-Pragmatics,学習成果,Non-core,4,遅延評価の利用例を示す,部分,325で無限列から有限個を得る模型。利用例全般は未評価。,coverage-fpl-pragmatics.md,27,原典照合結果は監査記録参照
 FPL-Pragmatics:学習成果:Non-core:5,FPL,FPL-Pragmatics,学習成果,Non-core,5,外部呼出しとライブラリの必要性・実装上の影響を論じる,部分,518で道具の呼出し・成功と失敗、1184で受渡しの約束の一致を比較。システムライブラリの必要性全般や自由な議論は評価しない。,coverage-fpl-pragmatics.md,28,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:1,FPL,FPL-Run-Time,トピック,Non-core,1,呼出し枠・スタック・ヒープ・復帰位置・引数,検証済み,入れ子のCの関数で枠、フレームポインタ、引数と戻り先を追い、呼出し後も使う環境を別の場所へ残す。,coverage-fpl-run-time.md,9,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:2,FPL,FPL-Run-Time,トピック,Non-core,2,ハッシュ表によるメソッド探索,部分,依頼1206で名前の衝突・一致・空きによる終了を４マスで操作。実処理系・継承・削除は未評価。,coverage-fpl-run-time.md,10,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:2,FPL,FPL-Run-Time,トピック,Non-core,2,ハッシュ表によるメソッド探索,検証済み,入口が衝突する名前を順に照合し、空での終了や親の表から動作を借りる例を追う。,coverage-fpl-run-time.md,10,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:3,FPL,FPL-Run-Time,トピック,Non-core,3,オブジェクトと活性化記録の配置,検証済み,アラインメントと余白を含むCのオブジェクトと配列、前の依頼のフレームポインタを使う活性化記録を比べる。,coverage-fpl-run-time.md,11,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:4,FPL,FPL-Run-Time,トピック,Non-core,4,ヒープへのオブジェクト確保,検証済み,関数内で確保したヒープのデータを外に返し、呼出し後に読み終えて解放する例を追う。,coverage-fpl-run-time.md,12,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:5,FPL,FPL-Run-Time,トピック,Non-core,5,仮想的実体・仮想メソッド表,検証済み,同じメソッド番号が実物の型で異なる処理を表す実装を、二つのC++仮想表と間接呼び出しで照合する。,coverage-fpl-run-time.md,13,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:6,FPL,FPL-Run-Time,トピック,Non-core,6,オブジェクト指向プログラムの実行時動作,部分,581で型別呼出し、785で枠とヒープの固定例。実行時実装は未評価。,coverage-fpl-run-time.md,14,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:6,FPL,FPL-Run-Time,トピック,Non-core,6,オブジェクト指向プログラムの実行時動作,検証済み,生成した実物、継承と上書きの探索、メソッドの呼び出し、同じ実物の別名を通じた状態の変化を比較する。,coverage-fpl-run-time.md,14,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:7,FPL,FPL-Run-Time,トピック,Non-core,7,引数と非局所変数・静的リンクのメモリ確保の比較,検証済み,仮引数を持つ枠と、静的リンクから読む外側の値を、呼び出し元の制御リンクと比べる。,coverage-fpl-run-time.md,15,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:8,FPL,FPL-Run-Time,トピック,Non-core,8,手動・回収・参照計数・リージョン,検証済み,手動の確保と解放、マーク・スイープ、移動と参照更新を伴うコピー、参照計数の循環、リージョンによる一括解放を試す。,coverage-fpl-run-time.md,16,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:9,FPL,FPL-Run-Time,トピック,Non-core,9,JIT・動的再コンパイル,部分,312で固定回数後の翻訳と費用を比較。動的再コンパイルと実測は未評価。,coverage-fpl-run-time.md,17,原典照合結果は監査記録参照

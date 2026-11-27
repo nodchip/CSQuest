@@ -1754,3 +1754,5 @@ FPL-Run-Time:トピック:Non-core:3,workshop-machine-shelves,検証済み,ア�
 FPL-Run-Time:トピック:Non-core:4,workshop-machine-shelves,検証済み,関数内で確保したヒープのデータを外に返し、呼出し後に読み終えて解放する例を追う。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:2,workshop-machine-shelves,検証済み,クラスの選択、配列長、戻り先とフレームポインタそれぞれの役割を例で選ぶ。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:3,workshop-machine-shelves,検証済み,呼出しの前後で静的・局所・ヒープのデータが作られ、残る期間を比べる。,docs/workshop-machine-shelves-audit.md,tests/workshop-machine-shelves.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:2,workshop-named-methods,検証済み,入口が衝突する名前を順に照合し、空での終了や親の表から動作を借りる例を追う。,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:6,workshop-named-methods,検証済み,生成した実物、継承と上書きの探索、メソッドの呼び出し、同じ実物の別名を通じた状態の変化を比較する。,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,実装時の教材照合
