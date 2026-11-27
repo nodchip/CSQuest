@@ -1,3 +1,4 @@
+import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,hierarchyAnswer,hierarchySteps} from './forge-memory-latencies.js';
@@ -1094,6 +1095,19 @@ export const newEntrances={
    {...scenario('手元の棚にまとまりが２つ入ります。棚は空で、まずまとまり０を読みます。見つからないときだけ、次の番号を追加で先に運ぶ規則なら、どのまとまりを用意しますか？',forgePrefetchTrials.next.choices,[forgePrefetchTrials.next.answer],'最初に要求された０を運びます。０の次に当たる番号が先読みの候補です。'),operationTrial:'ar-maintenance-next'},
    {...scenario('０・１・０・１・０・１の順で読む仕事と、０・２・０・２・０・２の順で読む仕事があります。棚に入るのは２つ。満杯なら最も長く使っていないものを出し、ミスすると次の番号も先に運ぶと、どんな違いが出ますか？',forgePrefetchTrials.patterns.choices,[forgePrefetchTrials.patterns.answer],'先に届くのは直後の番号だけです。使わないものが棚を占めたときに、あとで必要な記録を残せるかも考えます。'),operationTrial:'ar-maintenance-patterns'},
    {...scenario('最初の試験では、先読みをすると要求のミスが１回減りました。実際の道具でも待ちが短くなるか、どんな記録を調べますか？',forgePrefetchTrials.interpret.choices,[forgePrefetchTrials.interpret.answer],'要求と先読みの両方が同じ通り道を使います。必要な時点までに運び終わるかも確認します。'),operationTrial:'ar-maintenance-interpret'},
+  ]},
+ 'forge-memory-recovery':{region:'forge',title:'壊れた記録を見分け、正しい控えを戻す',goal:'確認用のビットで誤りを検出し、点検と控えから記録を守る',person:'akari',
+  endingAlt:'アカリが８つの記憶石が並ぶ箱を点検し、隣の台に封をした控えの箱を置く',
+  intro:'灯の油の記録が、いつの間にか違う値になっていたよ。少し変わっただけなら直せる印を足そう。直せない場合に正しい控えを選ぶ方法と、棚に収める方法も確かめたいな。',
+  lesson:'誤り訂正符号は確認用のビットを追加し、変わった位置の特定や訂正できない誤りの検出を助けます。訂正できるうちの点検、問題のある枠の隔離、検査済みで必要な版の控えも記録を守ります。可逆圧縮は同じ内容を短い符号で表します。保存に使う全体の大きさには、読み戻すための表も含まれます。',
+  scenarios:[
+   {...scenario('４個のデータ１・０・１・１を、位置３・５・６・７に置きます。確認する組は、位置１・３・５・７、位置２・３・６・７、位置４・５・６・７です。各組の１が偶数個になるよう、確認用の位置１・２・４には何を置きますか？',forgeRecoveryTrials.encode.choices,[forgeRecoveryTrials.encode.answer],'確認用の位置を除いて１の個数を数えます。奇数なら確認用を１、偶数なら０にします。'),operationTrial:'ar-recovery-encode'},
+   {...scenario('８つのビットのうち変わったのは最大２つです。位置２と４の確認の組に不一致が出ています。８番目を含めた全体の１は奇数個でした。どこを直しますか？',forgeRecoveryTrials.correct.choices,[forgeRecoveryTrials.correct.answer],'この条件で不一致があり、全体が奇数になった場合は１ビットの誤りです。不一致が出た位置を足し合わせます。'),operationTrial:'ar-recovery-correct'},
+   {...scenario('別の記録でも、位置２と４の組に不一致が出ています。今回は８番目を含めた全体の１が偶数個です。変わった位置は最大２つです。どう扱いますか？',forgeRecoveryTrials.reject.choices,[forgeRecoveryTrials.reject.answer],'不一致が出ていて全体は偶数のままです。位置の合計だけから１つを反転させず、検出した誤りを知らせます。'),operationTrial:'ar-recovery-reject'},
+   {...scenario('利用者が読む前に、同じ記録で１ビットの誤りが二度、間隔を置いて発生しました。２つが重なる前にできることは？',forgeRecoveryTrials.patrol.choices,[forgeRecoveryTrials.patrol.answer],'２つの誤りが重なる前に、訂正できる状態で検出して書き戻します。'),operationTrial:'ar-recovery-patrol'},
+   {...scenario('同じ物理枠で誤りが繰り返され、最新の版２が読めなくなりました。別の装置に検査済みの版２、古い控えに検査済みの版１があります。版２の油の本数を使えるようにするには？',forgeRecoveryTrials.integrity.choices,[forgeRecoveryTrials.integrity.answer],'同じ枠の再利用を止め、内容を確認できて版も合う記録を使います。'),operationTrial:'ar-recovery-integrity'},
+   {...scenario('別の箱には、４種類の印を並べた記録を詰めます。Ａが５回、ＢとＣが各２回、Ｄが１回。短い符号で保存し、元の並びに戻せる表を選ぶには？',forgeRecoveryTrials.compress.choices,[forgeRecoveryTrials.compress.answer],'よく出る印に短い符号を使います。左からどこまで読めば一つの印か分かる表にしましょう。'),operationTrial:'ar-recovery-compress'},
+   {...scenario('この記録の本体は、固定長なら20ビット、短い符号なら18ビットです。短い符号を読む表の保存に８ビットかかると仮定します。１件だけのときと、表を共用する５件のときをどう比べますか？',forgeRecoveryTrials.format.choices,[forgeRecoveryTrials.format.answer],'本体の合計に、表を保存する８ビットを１回足します。固定長の合計と比べてみましょう。'),operationTrial:'ar-recovery-format'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

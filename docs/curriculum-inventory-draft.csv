@@ -830,11 +830,11 @@ AR-Memory:トピック:CS Core:5c,AR,AR-Memory,トピック,CS Core,5c,置換・
 AR-Memory:トピック:CS Core:5d,AR,AR-Memory,トピック,CS Core,5d,先読み,検証済み,ミスの次の番号を先に運び、連続と飛ばしの二つの列で要求ミス、転送数、追い出し、到着時点の意味を比べる。,coverage-ar-memory.md,17,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:6,AR,AR-Memory,トピック,CS Core,6,複数プロセッサのキャッシュ一貫性,検証済み,`forge-smp-scheduling` でMSI の模型で更新後の持ち主からの読取り、他方の写しの無効化、更新データの書き戻しを行う。,coverage-ar-memory.md,18,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:7,AR,AR-Memory,トピック,CS Core,7,仮想記憶のハードウェア支援,検証済み,同じ仮想頁を別々の物理枠へ変換し、切替え時の TLB の消去とアドレス空間の印による照合、頁表への参照を比較する。,coverage-ar-memory.md,19,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:8,AR,AR-Memory,トピック,CS Core,8,故障処理と信頼性,部分,1009で一時的な１・２ビット誤りと巡回点検、訂正不能時の利用停止を比較。故障処理の全体像や実機は未評価。,coverage-ar-memory.md,20,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:8,AR,AR-Memory,トピック,CS Core,8,故障処理と信頼性,検証済み,巡回で一重誤りを直す場合と、訂正不能時の停止、再発する物理枠の隔離、独立した控えからの復旧を比較する。,coverage-ar-memory.md,20,原典照合結果は監査記録参照
 AR-Memory:トピック:CS Core:9,AR,AR-Memory,トピック,CS Core,9,信頼性,部分,106・107・110・1009で誤り訂正、圧縮、点検を扱う。一般の障害・信頼性は未評価。,coverage-ar-memory.md,21,原典照合結果は監査記録参照・親子重複候補
-AR-Memory:トピック:CS Core:9a,AR,AR-Memory,トピック,CS Core,9a,誤り符号,部分,106・107 で符号の１ビット訂正と２ビット検出。一般の故障や符号は未評価。,coverage-ar-memory.md,22,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:9b,AR,AR-Memory,トピック,CS Core,9b,圧縮,部分,110 で固定頻度のハフマン符号。付帯情報と一般のファイル形式は未評価。,coverage-ar-memory.md,23,原典照合結果は監査記録参照
-AR-Memory:トピック:CS Core:9c,AR,AR-Memory,トピック,CS Core,9c,データ整合性,部分,1009で訂正と書戻し、訂正不能時の通知・利用停止を一時的な誤りの固定例で扱う。一般の整合性や実装は未評価。,coverage-ar-memory.md,24,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:9a,AR,AR-Memory,トピック,CS Core,9a,誤り符号,検証済み,ハミング符号の三つの確認ビットと全体の偶奇を使い、一重誤りの修正と二重誤りの検出を区別する。,coverage-ar-memory.md,22,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:9b,AR,AR-Memory,トピック,CS Core,9b,圧縮,検証済み,可逆なハフマン符号で10文字を18ビットにし、元へ戻す。符号表を含め、少数と多数の記録で必要容量を比べる。,coverage-ar-memory.md,23,原典照合結果は監査記録参照
+AR-Memory:トピック:CS Core:9c,AR,AR-Memory,トピック,CS Core,9c,データ整合性,検証済み,訂正不能な枠の利用を止め、別の装置にある検査済みの必要な版から復旧する。内容を確認できる旧版と区別する。,coverage-ar-memory.md,24,原典照合結果は監査記録参照
 AR-Memory:トピック:KA Core:10,AR,AR-Memory,トピック,KA Core,10,メモリ内処理,部分,1023で３行の多数決による AND・OR と専用作業行、外部へ運ぶ行データを比較。実装・一般の PIM や実測は未評価。,coverage-ar-memory.md,25,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:1,AR,AR-Memory,学習成果,CS Core,1,図から記憶技術と相対的な費用・性能を特定,ゲーム内の代替評価を検証済み,記憶階層の図を読み、SRAM、DRAM、SSD の用途と相対的な速さ、枠の費用を区別する。,coverage-ar-memory.md,31,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:2,AR,AR-Memory,学習成果,CS Core,2,メモリ遅延の実行時間への影響を計測,部分,103 は模型の固定値を集計。実機測定は未評価。,coverage-ar-memory.md,32,原典照合結果は監査記録参照

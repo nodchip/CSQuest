@@ -513,3 +513,7 @@ AR-Memory:topic:cs-core:2,forge-memory-maintenance,docs/forge-memory-maintenance
 AR-Memory:topic:cs-core:5.d,forge-memory-maintenance,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,docs/forge-memory-maintenance-audit.md
 AR-Memory:topic:cs-core:3,forge-flashshelves-combined;forge-memory-latencies;forge-memory-workloads,docs/forge-memory-storage-translation-audit.md,tests/endgame-flash-shelves.test.js,docs/forge-memory-storage-translation-audit.md
 AR-Memory:topic:cs-core:7,station-tlbjourney-unsafe;station-tlbjourney-flush;station-tlbjourney-tagged,docs/forge-memory-storage-translation-audit.md,tests/endgame-tlb-journey.test.js,docs/forge-memory-storage-translation-audit.md
+AR-Memory:topic:cs-core:8,forge-memory-recovery,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,docs/forge-memory-recovery-audit.md
+AR-Memory:topic:cs-core:9.a,forge-memory-recovery,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,docs/forge-memory-recovery-audit.md
+AR-Memory:topic:cs-core:9.b,forge-memory-recovery,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,docs/forge-memory-recovery-audit.md
+AR-Memory:topic:cs-core:9.c,forge-memory-recovery,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,docs/forge-memory-recovery-audit.md

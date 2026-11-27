@@ -1097,3 +1097,7 @@ AR-Memory:トピック:CS Core:2,forge-memory-maintenance,検証済み,バンク
 AR-Memory:トピック:CS Core:5d,forge-memory-maintenance,検証済み,ミスの次の番号を先に運び、連続と飛ばしの二つの列で要求ミス、転送数、追い出し、到着時点の意味を比べる。,docs/forge-memory-maintenance-audit.md,tests/forge-memory-maintenance.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:3,forge-flashshelves-combined;forge-memory-latencies;forge-memory-workloads,検証済み,回転ディスクの待ち時間、主記憶と SSD の保持の違い、フラッシュの別位置への書込みと有効頁の退避・消去を確かめる。,docs/forge-memory-storage-translation-audit.md,tests/endgame-flash-shelves.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:7,station-tlbjourney-unsafe;station-tlbjourney-flush;station-tlbjourney-tagged,検証済み,同じ仮想頁を別々の物理枠へ変換し、切替え時の TLB の消去とアドレス空間の印による照合、頁表への参照を比較する。,docs/forge-memory-storage-translation-audit.md,tests/endgame-tlb-journey.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:8,forge-memory-recovery,検証済み,巡回で一重誤りを直す場合と、訂正不能時の停止、再発する物理枠の隔離、独立した控えからの復旧を比較する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:9a,forge-memory-recovery,検証済み,ハミング符号の三つの確認ビットと全体の偶奇を使い、一重誤りの修正と二重誤りの検出を区別する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:9b,forge-memory-recovery,検証済み,可逆なハフマン符号で10文字を18ビットにし、元へ戻す。符号表を含め、少数と多数の記録で必要容量を比べる。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:9c,forge-memory-recovery,検証済み,訂正不能な枠の利用を止め、別の装置にある検査済みの必要な版から復旧する。内容を確認できる旧版と区別する。,docs/forge-memory-recovery-audit.md,tests/forge-memory-recovery.test.js,実装時の教材照合

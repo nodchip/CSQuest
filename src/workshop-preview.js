@@ -1,3 +1,4 @@
+import {forgeRecoveryTrials} from './forge-memory-recovery.js';
 import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {drawMemoryComparison,memoryTechnologyMarkup,memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,orderForgeHierarchy} from './forge-memory-latencies.js';
@@ -5005,6 +5006,13 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'ar-recovery-encode':{button:'forge-memory-recovery-trial',label:'４つのデータに確認用の札を加える',success:'各組と全体の１を偶数個にできました',run:forgeRecoveryTrials.encode.run},
+ 'ar-recovery-correct':{button:'forge-memory-recovery-trial',label:'選んだ位置を直して検査する',success:'１ビットを直して不一致がなくなりました',run:forgeRecoveryTrials.correct.run},
+ 'ar-recovery-reject':{button:'forge-memory-recovery-trial',label:'各組と全体の確認結果を照合する',success:'２ビットの誤りを見つけて利用を止めました',run:forgeRecoveryTrials.reject.run},
+ 'ar-recovery-patrol':{button:'forge-memory-recovery-trial',label:'途中で点検した場合と比べる',success:'訂正と書戻しで次の誤りが重なる前に直せました',run:forgeRecoveryTrials.patrol.run},
+ 'ar-recovery-integrity':{button:'forge-memory-recovery-trial',label:'選んだ控えから油の記録を戻す',success:'問題のある枠を離れ、必要な版を取り戻しました',run:forgeRecoveryTrials.integrity.run},
+ 'ar-recovery-compress':{button:'forge-memory-recovery-trial',label:'符号の長さと復号を確かめる',success:'短い符号で保存して元の印に戻せました',run:forgeRecoveryTrials.compress.run},
+ 'ar-recovery-format':{button:'forge-memory-recovery-trial',label:'表を含む合計を比べる',success:'１件と５件で必要な大きさを比べられました',run:forgeRecoveryTrials.format.run},
  'ar-maintenance-twice':{button:'forge-memory-maintenance-trial',label:'行を開いて二つの列を読む',success:'一つの行を開いたまま二つの列を読めました',run:forgeDramTrials.twice.run},
  'ar-maintenance-change':{button:'forge-memory-maintenance-trial',label:'書込みと別の行の読取りを試す',success:'必要な行に切り替えながら読み書きできました',run:forgeDramTrials.change.run},
  'ar-maintenance-keep':{button:'forge-memory-maintenance-trial',label:'記録を保ってから読んでみる',success:'リフレッシュ後に元の値を読めました',run:forgeDramTrials.keep.run},
