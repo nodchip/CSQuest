@@ -922,3 +922,5 @@ SEP-Economies:topic:ka-core:3,guide-workforce-access,docs/guide-workforce-access
 SEP-Economies:topic:ka-core:4,guide-workforce-access,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,docs/guide-workforce-access-audit.md
 SEP-Economies:outcome:ka-core:3,guide-workforce-access,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,docs/guide-workforce-access-audit.md
 SEP-Economies:outcome:ka-core:4,guide-workforce-access,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,docs/guide-workforce-access-audit.md
+SEP-Economies:topic:ka-core:5,guide-attention-consent,docs/guide-attention-consent-audit.md,tests/guide-attention-consent.test.js,docs/guide-attention-consent-audit.md
+SEP-Economies:outcome:ka-core:5,guide-attention-consent,docs/guide-attention-consent-audit.md,tests/guide-attention-consent.test.js,docs/guide-attention-consent-audit.md

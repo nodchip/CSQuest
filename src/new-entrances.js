@@ -87,6 +87,7 @@ import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
+import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3368,6 +3369,18 @@ export const newEntrances={
    {...scenario('生成 AI の影響を受けうる仕事があるという推計を、町ではどう受け止めますか？',guideWorkforceAccessTrials.exposure.choices,[guideWorkforceAccessTrials.exposure.answer],'できそうな仕事と、実際に起きたことは分けて調べます。'),operationTrial:'sep-guide-workforce-access-exposure'},
    {...scenario('新しい道具を作る人と案内を使う人は、それぞれ何ができるとよいですか？',guideWorkforceAccessTrials.roles.choices,[guideWorkforceAccessTrials.roles.answer],'間違いに気づいてから、直すまでの流れも確かめます。'),operationTrial:'sep-guide-workforce-access-roles'},
    {...scenario('町でこの道具を試す時は、どんな条件にしますか？',guideWorkforceAccessTrials.plan.choices,[guideWorkforceAccessTrials.plan.answer],'同じ期間の案内を比べ、使いにくい人と職人への影響も調べます。'),operationTrial:'sep-guide-workforce-access-plan'},
+  ]},
+ 'guide-attention-consent':{region:'guide',title:'町の掲示で何を記録するか選べるようにする',goal:'町の知らせと広告を分け、記録の使い道を確かめた上で選べる掲示にしよう。',person:'marta',
+  endingAlt:'花の町の掲示場で旅人が橋の知らせを読み、別の札に示された店の案内を係の人と見ている',
+  intro:'橋が閉じた時にすぐ読めるよう、マルタが町の掲示を見直しています。希望する人にだけ知らせを届ける仕組みと、広告のために記録する仕組みを分けられるか確かめましょう。',
+  lesson:'橋の知らせは誰でも読めるようになり、配信を申し込む人も、広告に記録を使うかは別に選べます。係の人は、住民が使い道を確かめ、後から変えられるかを引き続き調べます。',
+  scenarios:[
+   {...scenario('町の掲示に広告を載せるとき、住民と掲示の係はそれぞれ何を大切にしますか？',guideAttentionConsentTrials.attention.choices,[guideAttentionConsentTrials.attention.answer],'必要な知らせを見つける時間と、掲示を見続ける長さを比べます。'),operationTrial:'sep-guide-attention-consent-attention'},
+   {...scenario('橋の情報を出したり、希望者に届けたりするために、どの記録を使いますか？',guideAttentionConsentTrials.purpose.choices,[guideAttentionConsentTrials.purpose.answer],'読みに来る人と、知らせを送ってほしい人の違いを見ます。'),operationTrial:'sep-guide-attention-consent-purpose'},
+   {...scenario('広告のために記録を使う場合、条件をどう伝えますか？',guideAttentionConsentTrials.terms.choices,[guideAttentionConsentTrials.terms.answer],'気付ける場所で何を伝え、どんな選択をできるか見ます。'),operationTrial:'sep-guide-attention-consent-terms'},
+   {...scenario('住民がどう選んだかを試しました。掲示二つの結果から、何が分かりますか？',guideAttentionConsentTrials.measure.choices,[guideAttentionConsentTrials.measure.answer],'選んだ人数と、使い方を説明できた人数を分けます。'),operationTrial:'sep-guide-attention-consent-measure'},
+   {...scenario('広告に記録を使ってもよいとした人から、後でやめたいと申し出がありました。どう対応しますか？',guideAttentionConsentTrials.withdraw.choices,[guideAttentionConsentTrials.withdraw.answer],'他に申し込んだサービスと、以前に預かった記録を分けます。'),operationTrial:'sep-guide-attention-consent-withdraw'},
+   {...scenario('掲示を町で続けて使うなら、どんな点を調べますか？',guideAttentionConsentTrials.review.choices,[guideAttentionConsentTrials.review.answer],'収入とともに、住民が情報を使えるか、自分で選べるかを確かめます。'),operationTrial:'sep-guide-attention-consent-review'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

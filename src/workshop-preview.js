@@ -87,6 +87,7 @@ import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
 import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
+import {guideAttentionConsentTrials} from './guide-attention-consent.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5001,6 +5002,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-attention-consent-attention':{button:'guide-attention-consent-trial',label:'掲示と広告の役割を調べる',success:'急ぐ知らせと、広告を分けて並べる理由を確認しました。',run:guideAttentionConsentTrials.attention.run},
+ 'sep-guide-attention-consent-purpose':{button:'guide-attention-consent-trial',label:'目的ごとに使う記録を確かめる',success:'目的ごとに、どんな記録が要るかを決められました。',run:guideAttentionConsentTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'sep-guide-attention-consent-terms':{button:'guide-attention-consent-trial',label:'分かりやすい条件を選ぶ',success:'住民が理由を知ってから選べる説明になりました。',run:guideAttentionConsentTrials.terms.run,draw:drawNoticeLogicTable},
+ 'sep-guide-attention-consent-measure':{button:'guide-attention-consent-trial',label:'試した結果を読み比べる',success:'希望や理解を確かめるためには、許可の件数以外の記録も必要だと分かりました。',run:guideAttentionConsentTrials.measure.run,draw:drawNoticeLogicTable},
+ 'sep-guide-attention-consent-withdraw':{button:'guide-attention-consent-trial',label:'後から選び直せる条件を決める',success:'必要な知らせを保ち、広告用の記録は別に見直せるようになりました。',run:guideAttentionConsentTrials.withdraw.run,draw:drawNoticeLogicTable},
+ 'sep-guide-attention-consent-review':{button:'guide-attention-consent-trial',label:'町の掲示を見直す案を決める',success:'知らせを使うことと、広告用の記録を許可することを分けて確認できました。',run:guideAttentionConsentTrials.review.run,draw:drawNoticeLogicTable},
+
  'sep-guide-workforce-access-capacity':{button:'guide-workforce-access-trial',label:'今日確かめられる件数を数える',success:'今日確かめる件数と、次の日に残る件数を調べられました。',run:guideWorkforceAccessTrials.capacity.run,draw:drawNoticeLogicTable},
  'sep-guide-workforce-access-skills':{button:'guide-workforce-access-trial',label:'技能と品質を見直す',success:'職人を育てる時間や、確認をどう分担するかを見直せました。',run:guideWorkforceAccessTrials.skills.run,draw:drawNoticeLogicTable},
  'sep-guide-workforce-access-access':{button:'guide-workforce-access-trial',label:'設備を使える条件を調べる',success:'設備を使える条件によって、仕事や案内への参加のしやすさが異なると分かりました。',run:guideWorkforceAccessTrials.access.run,draw:drawNoticeLogicTable},

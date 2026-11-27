@@ -3313,12 +3313,12 @@ SEP-Economies:トピック:KA Core:1,SEP,SEP-Economies,トピック,KA Core,1,�
 SEP-Economies:トピック:KA Core:2,SEP,SEP-Economies,トピック,KA Core,2,価格と提供方式：サブスクリプション、フリーミアム、ライセンス等,検証済み,提供と費用、利用許諾、有料機能、計画的陳腐化の説明を比較,coverage-sep-economies.md,10,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:3,SEP,SEP-Economies,トピック,KA Core,3,計算資源へのアクセス差、熟練労働の需給と品質,検証済み,計算資源の利用条件、技能のある職人の数と確認の量、品質の測り方を比較,coverage-sep-economies.md,11,原典照合結果は監査記録参照
 SEP-Economies:トピック:KA Core:4,SEP,SEP-Economies,トピック,KA Core,4,自動化・AI と雇用、開発者、利用者への影響,検証済み,工程ごとの補助と代替、作る側・使う側・労働に残る役割を比較,coverage-sep-economies.md,12,原典照合結果は監査記録参照
-SEP-Economies:トピック:KA Core:5,SEP,SEP-Economies,トピック,KA Core,5,注意やデータに依存する経済の倫理、同意・収集・利用規約,部分,依頼194・352で架空の収集範囲を比較。注意の経済や利用規約の分析は未対応,coverage-sep-economies.md,13,原典照合結果は監査記録参照
+SEP-Economies:トピック:KA Core:5,SEP,SEP-Economies,トピック,KA Core,5,注意やデータに依存する経済の倫理、同意・収集・利用規約,検証済み,公共のお知らせ、広告用データの目的、最小化、理解しやすい約束と拒否・変更手段を比較,coverage-sep-economies.md,13,原典照合結果は監査記録参照
 SEP-Economies:学習成果:KA Core:1,SEP,SEP-Economies,学習成果,KA Core,1,経済モデルの社会的影響をまとめる,ゲーム内の代替評価を検証済み,住民、店舗、提供者への影響を比較し報告案を選ぶ,coverage-sep-economies.md,19,原典照合結果は監査記録参照
 SEP-Economies:学習成果:KA Core:2,SEP,SEP-Economies,学習成果,KA Core,2,サブスクリプション等の提供戦略の違いと共通点,ゲーム内の代替評価を検証済み,三・八か月の料金表と機能・利用の条件を比較し、報告案を選択,coverage-sep-economies.md,20,原典照合結果は監査記録参照
 SEP-Economies:学習成果:KA Core:3,SEP,SEP-Economies,学習成果,KA Core,3,デジタル格差の事例を議論,ゲーム内の代替評価を検証済み,ITU の2025年推計と工房の設備の差を比較し、調査の観点を選択,coverage-sep-economies.md,21,原典照合結果は監査記録参照
 SEP-Economies:学習成果:KA Core:4,SEP,SEP-Economies,学習成果,KA Core,4,自動化・AI の社会への影響,ゲーム内の代替評価を検証済み,ILO の推計が示す範囲を選び、地域の雇用と案内の条件を比べる,coverage-sep-economies.md,22,原典照合結果は監査記録参照
-SEP-Economies:学習成果:KA Core:5,SEP,SEP-Economies,学習成果,KA Core,5,注意とデータに依存する経済の倫理的影響,未照合,対応例を要照合。,coverage-sep-economies.md,23,原典照合結果は監査記録参照
+SEP-Economies:学習成果:KA Core:5,SEP,SEP-Economies,学習成果,KA Core,5,注意とデータに依存する経済の倫理的影響,ゲーム内の代替評価を検証済み,広告収入との関係と、配信・許可・理解・利用の四指標を区別し、検証の案を選ぶ,coverage-sep-economies.md,23,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:1,SEP,SEP-Ethical-Analysis,トピック,CS Core,1,議論における誤謬や誤った表現を避ける,検証済み,案内を巡る偽の二分法、早まった一般化、わら人形論法、因果の断定を、記録と発言に戻って見直す。,coverage-sep-ethical-analysis.md,9,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:2,SEP,SEP-Ethical-Analysis,トピック,CS Core,2,倫理理論と意思決定,検証済み,結果、義務・権利、公正、ケア、徳、合意の問いを使い、案を比べて根拠と再確認を選ぶ。,coverage-sep-ethical-analysis.md,10,原典照合結果は監査記録参照
 SEP-Ethical-Analysis:トピック:CS Core:3,SEP,SEP-Ethical-Analysis,トピック,CS Core,3,文化が技術の理解・設計・利用に果たす役割,検証済み,対面で習う道歌と広場で配る地図について、伝え方、意味、資料の公開や再利用の希望を調べる。,coverage-sep-ethical-analysis.md,11,原典照合結果は監査記録参照
