@@ -1540,7 +1540,7 @@ FPL-Types:トピック:CS Core:6f,FPL,FPL-Types,トピック,CS Core,6f,アド�
 FPL-Types:トピック:CS Core:6g,FPL,FPL-Types,トピック,CS Core,6g,規範的・記述的な多相性,部分,1105で許す型を定める門と元の振る舞いを記述する門を比較。３型の固定例であり、原典の用語の解釈や実言語の一般的な型解析は未確定・未評価。,coverage-fpl-types.md,23,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6h,FPL,FPL-Types,トピック,CS Core,6h,多相型の実装モデル,部分,946で型消去と型ごとの単相化の概念模型を比較。実コンパイラーの生成物や言語一般は未評価。,coverage-fpl-types.md,24,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6i,FPL,FPL-Types,トピック,CS Core,6i,サブタイプ,検証済み,派生 MoonLamp を基底 Lamp で使い、宣言と実際の値を区別する。,coverage-fpl-types.md,25,原典照合結果は監査記録参照
-FPL-Types:トピック:KA Core:7,FPL,FPL-Types,トピック,KA Core,7,構造・名前による型同値,部分,511で４記録を比較。一般の型同値は未評価。,coverage-fpl-types.md,26,原典照合結果は監査記録参照
+FPL-Types:トピック:KA Core:7,FPL,FPL-Types,トピック,KA Core,7,構造・名前による型同値,検証済み,完全に同じ欄、名前の同一、必要な欄による読取りの互換性を四つの記録で比較する。,coverage-fpl-types.md,26,原典照合結果は監査記録参照
 FPL-Types:トピック:KA Core:8,FPL,FPL-Types,トピック,KA Core,8,静的・動的型付けの相補的な利点,部分,510で検査時点と両分岐を比較。一般の利点と制約は未評価。,coverage-fpl-types.md,27,原典照合結果は監査記録参照・親子重複候補
 FPL-Types:トピック:KA Core:8a,FPL,FPL-Types,トピック,KA Core,8a,早期・後期の誤り検出、回避,検証済み,通る経路での型エラーと、通らない経路での静的な不受理を比較する。,coverage-fpl-types.md,28,原典照合結果は監査記録参照
 FPL-Types:トピック:KA Core:8b,FPL,FPL-Types,トピック,KA Core,8b,開発・保守の不変条件と柔軟な試作,検証済み,同じ型の列、型の札を付ける列、異種を持つ Python の列を作る場合の違いを比べる。,coverage-fpl-types.md,29,原典照合結果は監査記録参照
@@ -1553,8 +1553,8 @@ FPL-Types:トピック:Non-core:9,FPL,FPL-Types,トピック,Non-core,9,積・�
 FPL-Types:トピック:Non-core:10,FPL,FPL-Types,トピック,Non-core,10,型検査,部分,24で固定された操作の接続。一般の型検査器は未評価。,coverage-fpl-types.md,36,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:11,FPL,FPL-Types,トピック,Non-core,11,サブタイプ,部分,511で読取専用記録の受入れ。一般のサブタイプは未評価。,coverage-fpl-types.md,37,原典照合結果は監査記録参照・親子重複候補
 FPL-Types:トピック:Non-core:11a,FPL,FPL-Types,トピック,Non-core,11a,サブタイプ多相と暗黙のアップキャスト,検証済み,C# の暗黙の参照変換と仮想メソッドを試し、安全に反対向きへ代入できないことも確認する。,coverage-fpl-types.md,38,原典照合結果は監査記録参照
-FPL-Types:トピック:Non-core:11b,FPL,FPL-Types,トピック,Non-core,11b,振る舞いの置換,部分,1240で空の袋への１回の操作について、元の入力条件・結果の約束を４種類の袋で比較。複数操作の履歴、例外、不変条件や一般の証明は未評価。,coverage-fpl-types.md,39,原典照合結果は監査記録参照
-FPL-Types:トピック:Non-core:11c,FPL,FPL-Types,トピック,Non-core,11c,サブタイプと継承の関係,部分,511で派生宣言と構造に基づく受入れを比較。実言語の継承と一般の関係は未評価。,coverage-fpl-types.md,40,原典照合結果は監査記録参照
+FPL-Types:トピック:Non-core:11b,FPL,FPL-Types,トピック,Non-core,11b,振る舞いの置換,検証済み,元が許した0個・1個を受け、預けた品を取り出せるかを比較し、前提を狭める場合と結果の約束を破る場合を区別する。,coverage-fpl-types.md,39,原典照合結果は監査記録参照
+FPL-Types:トピック:Non-core:11c,FPL,FPL-Types,トピック,Non-core,11c,サブタイプと継承の関係,検証済み,C# の明示的な派生・インターフェースと、構造の規則を比較し、受入れと実装の継承を区別する。,coverage-fpl-types.md,40,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:12,FPL,FPL-Types,トピック,Non-core,12,保存と進行による型安全性,部分,766で固定例と故障を比較し、767で小さな言語の進行・保存の証明の道筋を選ぶ。ほかの言語は未評価。,coverage-fpl-types.md,41,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:13,FPL,FPL-Types,トピック,Non-core,13,型推論,部分,764・765で単一化と単一の適用。一般の制約生成と推論は未評価。,coverage-fpl-types.md,42,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:14,FPL,FPL-Types,トピック,Non-core,14,静的オーバーロード,検証済み,宣言型の異なる同じ値、intとlong、変換あり、最良候補のない曖昧な呼出しを判定する。,coverage-fpl-types.md,43,原典照合結果は監査記録参照

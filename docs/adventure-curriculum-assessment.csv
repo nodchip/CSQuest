@@ -1657,3 +1657,6 @@ FPL-Types:トピック:Non-core:14,workshop-lamp-dispatch,検証済み,宣言型
 FPL-Types:学習成果:KA Core:11,workshop-lamp-dispatch,検証済み,同じ題材の受入れ、共通化、異なる実装の呼出しを選ぶ。自由な議論の代替。,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:18,workshop-lamp-dispatch,検証済み,呼出しの静的な候補選択が結果を変える例と、仮想メソッドの実装を後で選ぶ例を比較する。自由な説明の代替。,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,実装時の教材照合
 FPL-Types:トピック:CS Core:6f,workshop-lamp-dispatch,検証済み,6c の再掲で、同じ依頼の静的オーバーロードと実行時の仮想メソッドの比較を参照。対象総数では一件とする。,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,原典の再掲
+FPL-Types:トピック:KA Core:7,workshop-matching-tools,検証済み,完全に同じ欄、名前の同一、必要な欄による読取りの互換性を四つの記録で比較する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:11b,workshop-matching-tools,検証済み,元が許した0個・1個を受け、預けた品を取り出せるかを比較し、前提を狭める場合と結果の約束を破る場合を区別する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:11c,workshop-matching-tools,検証済み,C# の明示的な派生・インターフェースと、構造の規則を比較し、受入れと実装の継承を区別する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合

@@ -16,8 +16,10 @@ const groups=[
  {id:'flower',title:'花びらの仕分け機を作る',quests:['workshop-flower-lab']},
  {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns','workshop-typing-time']},
  {id:'reusable-pouches',title:'同じ設計で違う品を扱う',quests:['workshop-shared-pouch','workshop-lamp-dispatch']},
+ {id:'compatible-tools',title:'名前・形と振る舞いを比べる',quests:['workshop-matching-tools']},
 ];
 const prerequisites={
+ 'workshop-matching-tools':['workshop-shared-pouch','workshop-lamp-dispatch'],
  'workshop-lamp-dispatch':['workshop-shared-pouch'],
  'workshop-shared-pouch':['workshop-typed-lanterns','workshop-typing-time'],
  'workshop-typing-time':['workshop-typed-lanterns'],

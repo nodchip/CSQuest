@@ -3,6 +3,7 @@ import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
+import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4044,6 +4045,17 @@ export const newEntrances={
    {...scenario('Lamp の Signal は仮想メソッドで、MoonLamp が上書きします。Lampの型の lamp.Signal() は何を返しますか？',workshopLampDispatchTrials.virtual.choices,[workshopLampDispatchTrials.virtual.answer],'呼べる操作を決める段階と、実際に動く実装を決める段階を考えます。'),operationTrial:'fpl-workshop-lamp-dispatch-virtual'},
    {...scenario('型がintの2を、Quantity(int)とQuantity(long)、longだけのOnlyWide、交差する二候補のPickに渡します。何が選ばれますか？',workshopLampDispatchTrials.numbers.choices,[workshopLampDispatchTrials.numbers.answer],'変換なし、幅を広げる変換、引数によって候補の優劣が異なる場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-numbers'},
    {...scenario('数でも文字でも同じ手順を使うこと、上位型で扱うこと、名前の同じ候補を選ぶこと、数の型を変えることを分類しましょう。',workshopLampDispatchTrials.compare.choices,[workshopLampDispatchTrials.compare.answer],'同じ定義の再利用と、複数の定義から一つを選ぶ場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-compare'},
+  ]},
+ 'workshop-matching-tools':{region:'workshop',title:'同じ道具として使えるか確かめる',goal:'型の名前・必要な欄・実際に守る約束を比べて、道具を取り替えよう。',person:'lira',
+  endingAlt:'工房で二つの巻物の形を比べ、旅人が別の袋から預けた品を取り出す。',
+  intro:'風の精霊が、地図点という新しい巻物と、今まで使っていた袋に似た道具を届けました。巻物を読み取る機械に使えるか、荷を新しい袋に預けてもよいか、それぞれの約束を調べましょう。',
+  lesson:'型を同じとみなす基準に、構造と名前があります。形が完全に同じことと、読むのに必要な欄がそろうことは区別します。継承は基底型として扱う仕組みの一つで、別のクラスが共通のインターフェースを実装する方法もあります。置き換える道具が、今まで許された入力や結果の約束を守るかは、実際の振る舞いからも調べます。',
+  scenarios:[
+   {...scenario('位置は数のx・y、地図点も数のx・yを持ちます。斥候位置には点灯の欄もあります。名前と項目の形を比べましょう。',workshopMatchingToolsTrials.shapes.choices,[workshopMatchingToolsTrials.shapes.answer],'欄がそろうこと、過不足なく同じこと、型名が同じことを分けます。'),operationTrial:'fpl-workshop-matching-tools-shapes'},
+   {...scenario('読み取り機は数のxとyを求めます。文字位置はxが文字、斥候位置は位置からの派生です。構造と宣言の二つの規則で何を使えますか？',workshopMatchingToolsTrials.use.choices,[workshopMatchingToolsTrials.use.answer],'必要な欄の型と、位置として宣言された関係を別に確認します。'),operationTrial:'fpl-workshop-matching-tools-use'},
+   {...scenario('別の二人が違うクラスの道具を作ります。既存のクラスを継承せず、二つの道具を共通の型で使えるでしょうか？',workshopMatchingToolsTrials.inheritance.choices,[workshopMatchingToolsTrials.inheritance.answer],'同じ型として使えることと、同じ実装を引き継ぐことを区別します。'),operationTrial:'fpl-workshop-matching-tools-inheritance'},
+   {...scenario('元の袋は0個でも1個でも受け、預けた荷を後で返します。1個専用、穴のある袋、2個も預かる広い袋からどれを選びますか？',workshopMatchingToolsTrials.replace.choices,[workshopMatchingToolsTrials.replace.answer],'元の袋で許された使い方を試し、受け入れた後に何が取り出せるかも見ます。'),operationTrial:'fpl-workshop-matching-tools-replace'},
+   {...scenario('道具の型が合いました。使い続けても置き換えられるか、どの段階まで調べますか？',workshopMatchingToolsTrials.observe.choices,[workshopMatchingToolsTrials.observe.answer],'使う人が頼る条件と、置き換えた道具の動作を順に見ます。'),operationTrial:'fpl-workshop-matching-tools-observe'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

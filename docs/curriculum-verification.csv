@@ -1083,3 +1083,6 @@ FPL-Types:topic:non-core:11.a,workshop-lamp-dispatch,docs/workshop-lamp-dispatch
 FPL-Types:topic:non-core:14,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
 FPL-Types:outcome:ka-core:11,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
 FPL-Types:outcome:non-core:18,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:topic:ka-core:7,workshop-matching-tools,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-matching-tools-audit.md
+FPL-Types:topic:non-core:11.b,workshop-matching-tools,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-matching-tools-audit.md
+FPL-Types:topic:non-core:11.c,workshop-matching-tools,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-matching-tools-audit.md

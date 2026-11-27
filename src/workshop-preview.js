@@ -3,6 +3,7 @@ import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
+import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5060,6 +5061,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-matching-tools-shapes':{button:'workshop-matching-tools-trial',label:'巻物の名前と形を照合する',success:'名前が違っても、同じ形の巻物を見つけられました。',run:workshopMatchingToolsTrials.shapes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-matching-tools-use':{button:'workshop-matching-tools-trial',label:'二つの規則が使える巻物を試す',success:'同じ欄を持つ地図点の扱いが、規則によって違うことを確かめました。',run:workshopMatchingToolsTrials.use.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-matching-tools-inheritance':{button:'workshop-matching-tools-trial',label:'継承と共通の型を使い分ける',success:'基底型、インターフェース、構造の役割を区別できました。',run:workshopMatchingToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-matching-tools-replace':{button:'workshop-matching-tools-trial',label:'別の袋で同じ約束を試す',success:'元の入力を受け、預けた荷が戻る袋を選べました。',run:workshopMatchingToolsTrials.replace.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-matching-tools-observe':{button:'workshop-matching-tools-trial',label:'預けた後の結果まで確かめる',success:'署名を合わせることと、実際に振る舞いを守ることを区別できました。',run:workshopMatchingToolsTrials.observe.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-lamp-dispatch-upcast':{button:'workshop-lamp-dispatch-trial',label:'上位型として同じ灯りを受け取る',success:'上位型で扱っても、同じ月の灯りが残りました。',run:workshopLampDispatchTrials.upcast.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'引数の型で呼出し先を選ぶ',success:'引数の宣言によって違う手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lamp-dispatch-virtual':{button:'workshop-lamp-dispatch-trial',label:'仮想メソッドで灯りの合図を確かめる',success:'ここでは実際の型に合わせて月の合図が返りました。',run:workshopLampDispatchTrials.virtual.run,draw:drawNoticeLogicTable},
