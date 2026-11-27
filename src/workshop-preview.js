@@ -32,6 +32,7 @@ import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
+import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5089,6 +5090,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-runtime-holders-dispatch':{button:'workshop-runtime-holders-trial',label:'実物のメソッド表で手順を選ぶ',success:'同じ欄の参照から、二種類の実物に合う処理を選べました。',run:workshopRuntimeHoldersTrials.dispatch.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-runtime-holders-closures':{button:'workshop-runtime-holders-trial',label:'関数と覚えている環境を一緒に渡す',success:'続けて呼んだときも、別々に捕捉した値を使えました。',run:workshopRuntimeHoldersTrials.closures.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-runtime-holders-capture':{button:'workshop-runtime-holders-trial',label:'捕捉した環境を共有するか比べる',success:'共有した環境には更新が届き、写した数には届きませんでした。',run:workshopRuntimeHoldersTrials.capture.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-runtime-holders-compare':{button:'workshop-runtime-holders-trial',label:'二つの実行時の表現を比べる',success:'処理の参照と、使う状態の組み合わせを区別できました。',run:workshopRuntimeHoldersTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-cross-targets-target':{button:'workshop-cross-targets-trial',label:'成果物の使い先を指定する',success:'Windowsの机で、使い先に合う形式と命令を選べました。',run:workshopCrossTargetsTrials.target.run,draw:drawNoticeLogicTable},
  'fpl-workshop-cross-targets-stages':{button:'workshop-cross-targets-trial',label:'機械向け翻訳とソース間翻訳を分ける',success:'機械用の部品と、別の言語で読める巻物を分けて作れました。',run:workshopCrossTargetsTrials.stages.run,draw:drawNoticeLogicTable},
  'fpl-workshop-cross-targets-sources':{button:'workshop-cross-targets-trial',label:'Cの巻物をPythonの巻物へ直す',success:'二つの関数の名前と掛ける数を保ち、同じ約束を添えられました。',run:workshopCrossTargetsTrials.sources.run,draw:drawNoticeLogicTable},

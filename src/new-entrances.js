@@ -32,6 +32,7 @@ import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
+import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4369,6 +4370,16 @@ export const newEntrances={
    {...scenario('Linux用のオブジェクトを頼む工房と、Pythonのソースを頼む職人がいます。二つの翻訳は、それぞれ何を返しますか？',workshopCrossTargetsTrials.stages.choices,[workshopCrossTargetsTrials.stages.answer],'出来上がったものを読んで処理する次の道具に注目します。'),operationTrial:'fpl-workshop-cross-targets-stages'},
    {...scenario('Cの glow は5倍、pump は2倍を返す関数です。関数名、引数、式を受け取って、Pythonで同じ仕事をするには何を残しますか？',workshopCrossTargetsTrials.sources.choices,[workshopCrossTargetsTrials.sources.answer],'入力の名前、掛ける数、結果を収める範囲を、二枚とも確かめます。'),operationTrial:'fpl-workshop-cross-targets-sources'},
    {...scenario('32ビットの符号なしの最大値を5倍します。PythonでCと同じ値にするには何を足しますか？',workshopCrossTargetsTrials.overflow.choices,[workshopCrossTargetsTrials.overflow.answer],'大きい整数をそのまま返す場合と、下位32ビットだけを返す場合を試します。'),operationTrial:'fpl-workshop-cross-targets-overflow'},
+  ]},
+ 'workshop-runtime-holders':{region:'workshop',title:'機械が呼ぶ手順と覚えている値を調べる',goal:'実物が選ぶ処理と、返された関数が覚えている値を比べよう。',person:'lira',
+  endingAlt:'旅人とリラが、道具ごとに手順が変わる木製の装置と、覚えた数を小さな袋に入れて運ぶ装置を比べる。',
+  intro:'同じ名前の操作を頼んでも、灯りの道具によって返る数が違います。また、人に貸した計算の巻物は、作ったときに入れた数を覚えています。機械がどの手順を呼び、どの値を使ったか調べましょう。',
+  lesson:'メソッド表を使う実装では、受け手が実際にどの型の物かに応じて、使う処理への参照を選びます。クロージャは、呼べるコードと定義した環境で捕捉した情報を組にします。ほかへ渡したり返したりしたあとも、持っている環境を使って実行できます。',
+  scenarios:[
+   {...scenario('amount() を基本の灯りと明るい灯りへ頼みます。同じ操作の名前から、機械はどうやって違う手順を見つけますか？',workshopRuntimeHoldersTrials.dispatch.choices,[workshopRuntimeHoldersTrials.dispatch.answer],'道具が使う表を選び、その表の同じ欄を比べます。'),operationTrial:'fpl-workshop-runtime-holders-dispatch'},
+   {...scenario('10を覚える計算の巻物AとBを別々に作り、両方を外へ渡します。それぞれ何を覚え、どの手順を使っていますか？',workshopRuntimeHoldersTrials.closures.choices,[workshopRuntimeHoldersTrials.closures.answer],'使う処理が同じでも、作ったときの値の置き場はどうなるか考えます。'),operationTrial:'fpl-workshop-runtime-holders-closures'},
+   {...scenario('Aが13を覚えた時点で、Aの環境を共有する読み取りと、数を写した巻物を作ります。Aを14にしたあと、どの値が見えますか？',workshopRuntimeHoldersTrials.capture.choices,[workshopRuntimeHoldersTrials.capture.answer],'同じ箱を使う場合と、前の値を別の箱へ写した場合を分けます。'),operationTrial:'fpl-workshop-runtime-holders-capture'},
+   {...scenario('メソッド表を使う方法と、クロージャを使う方法を比べます。呼び出すには何を取り出しますか？',workshopRuntimeHoldersTrials.compare.choices,[workshopRuntimeHoldersTrials.compare.answer],'方法ごとに、選ぶ処理と渡す状態を確かめます。'),operationTrial:'fpl-workshop-runtime-holders-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1422,7 +1422,7 @@ FPL-Run-Time:トピック:Non-core:1,FPL,FPL-Run-Time,トピック,Non-core,1,�
 FPL-Run-Time:トピック:Non-core:2,FPL,FPL-Run-Time,トピック,Non-core,2,ハッシュ表によるメソッド探索,部分,依頼1206で名前の衝突・一致・空きによる終了を４マスで操作。実処理系・継承・削除は未評価。,coverage-fpl-run-time.md,10,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:3,FPL,FPL-Run-Time,トピック,Non-core,3,オブジェクトと活性化記録の配置,部分,785で固定の枠と宝石の配置。実際のオブジェクトの配置は未評価。,coverage-fpl-run-time.md,11,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:4,FPL,FPL-Run-Time,トピック,Non-core,4,ヒープへのオブジェクト確保,部分,785で宝石をヒープに確保。一般のアロケータは未評価。,coverage-fpl-run-time.md,12,原典照合結果は監査記録参照
-FPL-Run-Time:トピック:Non-core:5,FPL,FPL-Run-Time,トピック,Non-core,5,仮想的実体・仮想メソッド表,部分,依頼1204で２種類の実体の表・番号を選び、上書きと継承を比較。実 ABI・多重継承は未評価。,coverage-fpl-run-time.md,13,原典照合結果は監査記録参照
+FPL-Run-Time:トピック:Non-core:5,FPL,FPL-Run-Time,トピック,Non-core,5,仮想的実体・仮想メソッド表,検証済み,同じメソッド番号が実物の型で異なる処理を表す実装を、二つのC++仮想表と間接呼び出しで照合する。,coverage-fpl-run-time.md,13,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:6,FPL,FPL-Run-Time,トピック,Non-core,6,オブジェクト指向プログラムの実行時動作,部分,581で型別呼出し、785で枠とヒープの固定例。実行時実装は未評価。,coverage-fpl-run-time.md,14,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:7,FPL,FPL-Run-Time,トピック,Non-core,7,引数と非局所変数・静的リンクのメモリ確保の比較,部分,依頼1211で内側の引数と外側の変数、静的リンクと呼出し元の鎖を比較。実配置・再帰・自由な説明は未評価。,coverage-fpl-run-time.md,15,原典照合結果は監査記録参照
 FPL-Run-Time:トピック:Non-core:8,FPL,FPL-Run-Time,トピック,Non-core,8,手動・回収・参照計数・リージョン,部分,201・202で到達可能性と参照計数の循環、785・786で手動解放と再利用。コピー方式や実際の処理系は未評価。,coverage-fpl-run-time.md,16,原典照合結果は監査記録参照
@@ -1514,7 +1514,7 @@ FPL-Translation:トピック:CS Core:5,FPL,FPL-Translation,トピック,CS Core,
 FPL-Translation:トピック:CS Core:6,FPL,FPL-Translation,トピック,CS Core,6,簡単な文や式の構文木,検証済み,括弧付きの式について、具体構文木の規則と抽象構文木の形を比べる。,coverage-fpl-translation.md,14,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:7,FPL,FPL-Translation,トピック,CS Core,7,ネイティブコード・仮想機械上の実行,検証済み,同じCの関数をWindowsのCPU命令とWebAssemblyに翻訳し、異なる処理から同じ32ビット結果を求める。,coverage-fpl-translation.md,15,原典照合結果は監査記録参照
 FPL-Translation:トピック:CS Core:8,FPL,FPL-Translation,トピック,CS Core,8,字句・構文・型・生成・最適化・リンク・読込み・実行の段階,検証済み,`forge-link-and-load` で式の字句・構文・型の検査、命令生成と最適化、リンク、読込み、実行の順番と結果を確かめる。,coverage-fpl-translation.md,16,原典照合結果は監査記録参照
-FPL-Translation:トピック:KA Core:9,FPL,FPL-Translation,トピック,KA Core,9,メソッド表やクロージャの実行時表現,部分,774で捕捉環境と呼出し枠、1204で仮想メソッド表を操作。実 ABI や実処理系一般は未評価。,coverage-fpl-translation.md,17,原典照合結果は監査記録参照
+FPL-Translation:トピック:KA Core:9,FPL,FPL-Translation,トピック,KA Core,9,メソッド表やクロージャの実行時表現,検証済み,実物が使うメソッド表の欄、クロージャの処理の参照と環境、返した関数を引数で呼ぶ場合、状態の共有とコピーを比較する。,coverage-fpl-translation.md,17,原典照合結果は監査記録参照
 FPL-Translation:トピック:KA Core:10,FPL,FPL-Translation,トピック,KA Core,10,安全なコンパイラ開発,部分,789で折り返し算術を持つ条件の最適化と意味の保存を検査。一般の安全なコンパイラ設計・実装や攻撃者モデルは未評価。,coverage-fpl-translation.md,18,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:1,FPL,FPL-Translation,学習成果,CS Core,1,コンパイル・JIT・解釈の違いと利点・限界,ゲーム内の代替評価を検証済み,同じ仮の費用の設定で三方式の短・長の負担を照合し、実行時の前提が外れたときの動作を選ぶ。,coverage-fpl-translation.md,24,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:2,FPL,FPL-Translation,学習成果,CS Core,2,構文解析と意味・評価の区別,ゲーム内の代替評価を検証済み,文法不成立、型不一致、ゼロ除算をそれぞれの段階で区別する。,coverage-fpl-translation.md,25,原典照合結果は監査記録参照
