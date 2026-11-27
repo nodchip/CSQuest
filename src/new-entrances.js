@@ -68,6 +68,7 @@ import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
+import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4756,6 +4757,15 @@ export const newEntrances={
    {...scenario('0と2で見回ります。灯りが1で点いて2の見回り前に消える場合と、2でも点いている場合を比べます。前から登録した通知は何を受け取りますか？',workshopBriefSignalsTrials.compare.choices,[workshopBriefSignalsTrials.compare.answer],'見回りで読んだ状態と、変化の時刻を比べます。'),operationTrial:'fpl-workshop-brief-signals-compare'},
    {...scenario('画面、携帯地図、ロボット、サーバーは、それぞれ何が起きたときに処理を始めますか？',workshopBriefSignalsTrials.use.choices,[workshopBriefSignalsTrials.use.answer],'操作する人や装置、外部の要求を探します。'),operationTrial:'fpl-workshop-brief-signals-use'},
    {...scenario('決まった時刻の値だけが欲しい場合、短い合図を知りたい場合、過去の合図を後で見たい場合があります。どの仕組みが向いていますか？',workshopBriefSignalsTrials.choose.choices,[workshopBriefSignalsTrials.choose.answer],'見る時刻、通知を受ける条件、過去の情報を保つことを分けます。'),operationTrial:'fpl-workshop-brief-signals-choose'},
+  ]},
+ 'workshop-two-news-sources':{region:'workshop',title:'外の鐘と予約の知らせを一つの係へ届ける',goal:'発生源の違いを保ち、同じ形の知らせへそろえよう。',person:'lira',
+  endingAlt:'小さな石造りの中継所で旅人が手鐘の合図を渡し、リラが予約分の札を同じ届け先へ運ぶ。',
+  intro:'外の鐘と、あとで動くように予約した仕事から知らせが来ます。二つは違う形です。同じ係が受け取れる形にそろえて、どちらから届いたかと、どの板をいくつ変えるかを別々に伝えてください。',
+  lesson:'アダプタは異なる信号を共通のイベントに変換します。イベントに発生源や対象の板、値といった引数を持たせ、ディスパッチで登録されたリスナーへ届けます。外から届く信号に加えて、プログラムもイベントを作れます。中継器のイベントで、イベントの配送先と元の信号源は別です。',
+  scenarios:[
+   {...scenario('外の鐘と予約する処理は違う形式で知らせます。二つを同じリスナーへ届けるため、どの役を置きますか？',workshopTwoNewsSourcesTrials.roles.choices,[workshopTwoNewsSourcesTrials.roles.answer],'共通の形式への変換、通知の配布、更新を分けます。'),operationTrial:'fpl-workshop-two-news-sources-roles'},
+   {...scenario('どちらも青い板を変えます。もとの発生源と、届け先、増やす数をイベントの何に入れますか？',workshopTwoNewsSourcesTrials.payload.choices,[workshopTwoNewsSourcesTrials.payload.answer],'中継器が event.target になり、元の信号源とは別です。'),operationTrial:'fpl-workshop-two-news-sources-payload'},
+   {...scenario('予約した通知が、赤い鐘の前か後に届きます。同じ仕組みを使って処理したら、順と最後の値はどうなりますか？',workshopTwoNewsSourcesTrials.source.choices,[workshopTwoNewsSourcesTrials.source.answer],'予約の通知も中継器へ渡ります。赤と青の値は別です。'),operationTrial:'fpl-workshop-two-news-sources-source'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

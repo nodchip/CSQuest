@@ -1833,3 +1833,6 @@ FPL-Scripting:学習成果:CS Core:1,workshop-checked-scripts,検証済み,入�
 FPL-Event-Driven:トピック:CS Core:1,workshop-brief-signals,検証済み,決まった時刻に現在値を読む処理と、発生を受けて動く処理で短い信号を比較する。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合
 FPL-Event-Driven:トピック:CS Core:4,workshop-brief-signals,検証済み,画面と携帯地図の操作、ロボットのセンサー、サーバーの要求の発生源と反応を結ぶ。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合
 FPL-Event-Driven:学習成果:CS Core:2,workshop-brief-signals,検証済み,時刻の測定、短い変化、過去の記録の要件に応じて見回り・通知・記録を選ぶ。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:CS Core:2,workshop-two-news-sources,検証済み,外と予約の信号をそろえ、イベントの作成、送信、受取りと更新を実行する。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:KA Core:5b,workshop-two-news-sources,検証済み,形式の異なる二つの発生源から、元の発生源、板、加える数を detail に渡す。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:KA Core:5c,workshop-two-news-sources,検証済み,外の鐘と予約処理から作る通知を二つの順で配り、値の更新と順序を確認する。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合

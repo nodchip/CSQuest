@@ -68,6 +68,7 @@ import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
+import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5125,6 +5126,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'イベントの引数を使って、対象と増分を間違えず更新できました。',run:workshopTwoNewsSourcesTrials.payload.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外からのイベントとプログラムからのイベントを比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,draw:drawNoticeLogicTable},
  'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの場面で、異なる発生源と処理を見分けられました。',run:workshopBriefSignalsTrials.use.run,draw:drawNoticeLogicTable},
  'fpl-workshop-brief-signals-choose':{button:'workshop-brief-signals-trial',label:'外からの出来事に合う方式を選ぶ',success:'必要な情報に合わせて見回り・通知・記録を選べました。',run:workshopBriefSignalsTrials.choose.run,draw:drawNoticeLogicTable},
