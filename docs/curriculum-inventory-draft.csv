@@ -1483,7 +1483,7 @@ FPL-Syntax:トピック:Non-core:6,FPL,FPL-Syntax,トピック,Non-core,6,言語
 FPL-Syntax:トピック:Non-core:6a,FPL,FPL-Syntax,トピック,Non-core,6a,チョムスキー階層,部分,644で４言語と４クラスの包含を比較。一般の証明や機械・文法の構成は未評価。,coverage-fpl-syntax.md,16,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6b,FPL,FPL-Syntax,トピック,Non-core,6b,左端・右端導出と曖昧性,検証済み,同じ解析木に至る左端導出と右端導出を別の解析木と比べる。,coverage-fpl-syntax.md,17,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:6c,FPL,FPL-Syntax,トピック,Non-core,6c,文法変換,検証済み,直接左再帰の除去、入力が進まない例、変換前後の導出の一致、左結合を保つASTを確かめる。,coverage-fpl-syntax.md,18,原典照合結果は監査記録参照
-FPL-Syntax:トピック:Non-core:7,FPL,FPL-Syntax,トピック,Non-core,7,解析器のエラー回復,部分,792で区切りまで札を捨てて再開し、次の文を失う場合を比較。一般の回復・入れ子・実解析器は未評価。,coverage-fpl-syntax.md,19,原典照合結果は監査記録参照
+FPL-Syntax:トピック:Non-core:7,FPL,FPL-Syntax,トピック,Non-core,7,解析器のエラー回復,検証済み,既存の区切りで再開する解析に加え、すぐ止まる方法と局所的な区切り挿入を比較し、保持した文と診断を検査する。,coverage-fpl-syntax.md,19,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:8,FPL,FPL-Syntax,トピック,Non-core,8,宣言的仕様からの字句・構文解析器の生成,検証済み,宣言した規則の最長一致字句解析器と、文法を変更すると再生成される先読み表の結果を比べる。,coverage-fpl-syntax.md,20,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:1,FPL,FPL-Syntax,学習成果,Non-core,1,形式文法で言語の構文を指定,ゲーム内の代替評価を検証済み,複数の文法候補から、括弧、左結合、乗算の優先を満たす式のBNFを選ぶ。,coverage-fpl-syntax.md,26,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:2,FPL,FPL-Syntax,学習成果,Non-core,2,先読み表の役割を例示,ゲーム内の代替評価を検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,coverage-fpl-syntax.md,27,原典照合結果は監査記録参照

@@ -17,6 +17,7 @@ import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
+import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4204,6 +4205,15 @@ export const newEntrances={
    {...scenario('E → E - num | num を、数を先に読む規則に変えます。元の規則と同じ列を作れる組はどれですか？',workshopGrammarRepairTrials.language.choices,[workshopGrammarRepairTrials.language.answer],'最初に数字が一つあります。引く記号と次の数字は、組にして繰り返します。'),operationTrial:'fpl-workshop-grammar-repair-language'},
    {...scenario('規則を組み直すと、先読み表の衝突が消えました。最初の数を読んだあと、何を見て操作を選びますか？',workshopGrammarRepairTrials.parse.choices,[workshopGrammarRepairTrials.parse.answer],'先を読んで減算記号が見える場合と、巻物の末尾の場合を分けます。'),operationTrial:'fpl-workshop-grammar-repair-parse'},
    {...scenario('8-3-2 を両方の文法で読めても、別の順で枝を組むと値が変わります。どうすれば元の引く順を保てますか？',workshopGrammarRepairTrials.meaning.choices,[workshopGrammarRepairTrials.meaning.answer],'最初の8から、3、2を順に引く木になるか確かめます。'),operationTrial:'fpl-workshop-grammar-repair-meaning'},
+  ]},
+ 'workshop-broken-scrolls':{region:'workshop',title:'欠けた指示から読める文を救う',goal:'途中で止める方法、区切りで読み直す方法、区切りだけ仮に補う方法を比べよう。',person:'lira',
+  endingAlt:'リラと旅人が木の机の上で、傷んでいた巻物から使える指示の札をよけて並べる。',
+  intro:'火、水、風、土の灯りの指示が一つの巻物に書かれています。一部が破れて、水の数が読めなかったり、次の文との区切りが消えたりしています。元の指示を勝手に変えず、読める指示をなるべく多く届けてください。',
+  lesson:'構文解析器のエラー回復では、誤りを知らせたあと、区切りまで捨てて読む場所をそろえられます。区切り自体が欠けていると、次の正常な文も失うことがあります。取ってよい手がかりを限って札を仮に補う方法もあります。仮に補った箇所や、復元できなかった文は診断に残します。',
+  scenarios:[
+   {...scenario('読み取り機は、誤りのあと次の ; まで読み飛ばします。水の数が消えた場合と、水の ; が消えた場合に、風の指示はどうなりますか？',workshopBrokenScrollsTrials.panic.choices,[workshopBrokenScrollsTrials.panic.answer],'最初に見つかる ; がどの文の末尾かを比べます。'),operationTrial:'fpl-workshop-broken-scrolls-panic'},
+   {...scenario('水=2 のあとすぐ 風=3; が来ました。水の数がない別の巻物もあります。何を補うと元の意図を壊しにくいですか？',workshopBrokenScrollsTrials.repair.choices,[workshopBrokenScrollsTrials.repair.answer],'区切り記号と、実際の灯りの数を分けて考えます。次の文を見分けられる場合だけ仮に直します。'),operationTrial:'fpl-workshop-broken-scrolls-repair'},
+   {...scenario('確定した指示と一緒に、何を知らせてから届けますか？',workshopBrokenScrollsTrials.verify.choices,[workshopBrokenScrollsTrials.verify.answer],'元の巻物に戻ったとき、どの札が抜け、何を補ったかが分かるようにします。'),operationTrial:'fpl-workshop-broken-scrolls-verify'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

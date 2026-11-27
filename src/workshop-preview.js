@@ -17,6 +17,7 @@ import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopParserPlatesTrials} from './workshop-parser-plates.js';
 import {workshopGrammarRepairTrials} from './workshop-grammar-repair.js';
+import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5074,6 +5075,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-broken-scrolls-panic':{button:'workshop-broken-scrolls-trial',label:'区切りまで読み飛ばす',success:'区切りの欠落で、次の正常な文まで失うことを確かめました。',run:workshopBrokenScrollsTrials.panic.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-broken-scrolls-repair':{button:'workshop-broken-scrolls-trial',label:'次の指示の手がかりを使う',success:'新しい文の印があるときだけ、区切りを仮に補えました。',run:workshopBrokenScrollsTrials.repair.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-broken-scrolls-verify':{button:'workshop-broken-scrolls-trial',label:'復旧した札と診断を渡す',success:'正常な指示、仮に補った箇所、確定できない指示を区別できました。',run:workshopBrokenScrollsTrials.verify.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-grammar-repair-language':{button:'workshop-grammar-repair-trial',label:'受け取る巻物の形を保つ',success:'変換の前後で、同じ個数の引き算を表せると確かめました。',run:workshopGrammarRepairTrials.language.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-repair-parse':{button:'workshop-grammar-repair-trial',label:'入力を先に読む解析機にする',success:'札を読まずに規則を広げ続ける状態を解消しました。',run:workshopGrammarRepairTrials.parse.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-repair-meaning':{button:'workshop-grammar-repair-trial',label:'元の数を出すよう木を組む',success:'式の並びと、式を計算する順の両方を保てました。',run:workshopGrammarRepairTrials.meaning.run,draw:drawNoticeLogicTable},
