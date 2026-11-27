@@ -64,6 +64,7 @@ import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
+import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5121,6 +5122,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-archive-streams-read':{button:'workshop-archive-streams-trial',label:'既存ファイルを入力に選ぶ',success:'もとの行を保ったまま読めました。',run:workshopArchiveStreamsTrials.read.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-streams-write':{button:'workshop-archive-streams-trial',label:'追記と上書きの内容を確かめる',success:'同じファイルの使い方で、残る行が違うことを確かめられました。',run:workshopArchiveStreamsTrials.write.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-archive-streams-failure':{button:'workshop-archive-streams-trial',label:'開く段階の失敗と診断を確認する',success:'入力の不足と上書きの拒否の両方を見つけられました。',run:workshopArchiveStreamsTrials.failure.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-courier-environment-inheritance':{button:'workshop-courier-environment-trial',label:'子へ渡す環境変数を選ぶ',success:'公開した COLOR だけが子へ渡りました。',run:workshopCourierEnvironmentTrials.inheritance.run,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-override':{button:'workshop-courier-environment-trial',label:'起動ごとに値を変え、親への影響を確かめる',success:'起動ごとに値を分け、親の設定を保てました。',run:workshopCourierEnvironmentTrials.override.run,draw:drawNoticeLogicTable},
  'fpl-workshop-courier-environment-empty':{button:'workshop-courier-environment-trial',label:'空と未設定で代わりの値を選ぶ',success:'空と未設定の違いが処理に反映されました。',run:workshopCourierEnvironmentTrials.empty.run,draw:drawNoticeLogicTable},

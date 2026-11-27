@@ -64,6 +64,7 @@ import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
+import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4715,6 +4716,15 @@ export const newEntrances={
    {...scenario('COLOR は export、LOCAL は親のシェルだけに設定しました。新しく起動した子に何が渡りますか？',workshopCourierEnvironmentTrials.inheritance.choices,[workshopCourierEnvironmentTrials.inheritance.answer],'親で値を持つことと、子に渡すことを分けます。'),operationTrial:'fpl-workshop-courier-environment-inheritance'},
    {...scenario('一回の起動にだけ COLOR=blue を指定します。別の子が自分の中で green にした場合、親とそれぞれの子は何を見ますか？',workshopCourierEnvironmentTrials.override.choices,[workshopCourierEnvironmentTrials.override.answer],'起動時に渡す環境と、そのあと子の中で変えた値を分けます。'),operationTrial:'fpl-workshop-courier-environment-override'},
    {...scenario('COLOR に空の値を渡す場合と、環境から取り除いた場合を比べます。未設定の場合だけ代替を使うと、どんな違いがありますか？',workshopCourierEnvironmentTrials.empty.choices,[workshopCourierEnvironmentTrials.empty.answer],'空文字が入っていることと、名前が存在しないことは別です。'),operationTrial:'fpl-workshop-courier-environment-empty'},
+  ]},
+ 'workshop-archive-streams':{region:'workshop',title:'もとの帳面を残して一行を書き足す',goal:'同じ名前の帳面を、読む、足す、置き換える場合で使い分けよう。',person:'lira',
+  endingAlt:'リラがもとの帳面と新しい冊子を分け、旅人が元の行の下に新しい一行を書き足す。',
+  intro:'記録を読み、古い行を残して新しい行を足してください。別の帳面では置き換えを試します。目的の帳面がないときと、上書きが止められたときに、どの情報が残るか確かめてください。',
+  lesson:'シェルのリダイレクトで、名前を付けたファイルを入力や出力にできます。Bash では < が読込み、>> が末尾へ追加する出力、> が内容を置き換える出力です。出力を開けない場合は診断を別のファイルで読めます。noclobber を使うと、この例の既存ファイルへの上書きを止められます。',
+  scenarios:[
+   {...scenario('帳面の行を読むだけで、内容は変えたくありません。ファイルを入力と出力のどちらへ開きますか？',workshopArchiveStreamsTrials.read.choices,[workshopArchiveStreamsTrials.read.answer],'既存の内容を道具が読む向きにします。'),operationTrial:'fpl-workshop-archive-streams-read'},
+   {...scenario('元の行は lamp です。末尾に oil を追記する場合と、reed で上書きする場合で、何が残りますか？',workshopArchiveStreamsTrials.write.choices,[workshopArchiveStreamsTrials.write.answer],'今ある行を残す操作と、開いた際に内容を置き換える操作を比べます。'),operationTrial:'fpl-workshop-archive-streams-write'},
+   {...scenario('存在しない入力を読む場合と、noclobber で既存ファイルへの上書きを試す場合を比べます。それぞれどうなりますか？',workshopArchiveStreamsTrials.failure.choices,[workshopArchiveStreamsTrials.failure.answer],'書き込みが始まる前に、ファイルを開けるかどうか決まります。'),operationTrial:'fpl-workshop-archive-streams-failure'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1824,3 +1824,4 @@ FPL-Scripting:トピック:CS Core:2,workshop-pipe-status,検証済み,三段の
 FPL-Scripting:トピック:CS Core:3,workshop-pipe-status,検証済み,外部の sort・wc と OS のストリームをシェルから組み、終了状態を読む。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:8,workshop-pipe-status,検証済み,同じ bash を二度起動し、別のプロセス ID とそれぞれの実行・終了状態を区別する。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:4,workshop-courier-environment,検証済み,親の export と子の起動時の受取り、コマンド単位の変更、空と未設定を比較する。,docs/workshop-courier-environment-audit.md,tests/workshop-courier-environment.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:5,workshop-archive-streams,検証済み,名前でファイルを開き、入力、追記、切詰めて置換し、開く段階の失敗や診断を比較する。,docs/workshop-archive-streams-audit.md,tests/workshop-archive-streams.test.js,実装時の教材照合
