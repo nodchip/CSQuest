@@ -1218,7 +1218,7 @@ FPL-Constructs:トピック:Non-core:9,FPL,FPL-Constructs,トピック,Non-core,
 FPL-Constructs:トピック:Non-core:10,FPL,FPL-Constructs,トピック,Non-core,10,表明・不変条件・事前事後条件の検査,検証済み,要求の範囲、指定した減少、非負を別々に確かめ、違反した更新を記録しない。,coverage-fpl-constructs.md,18,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:11,FPL,FPL-Constructs,トピック,Non-core,11,領域固有言語,検証済み,問合せ、分析、機器の入出力、同期処理の初期値と前の値、回路の記述を使い分ける。,coverage-fpl-constructs.md,19,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:12,FPL,FPL-Constructs,トピック,Non-core,12,大規模並列計算のモデルと言語,検証済み,共有メモリーとメッセージ方式を区別し、同じ集約の段階数と性能を比較する条件を選ぶ。,coverage-fpl-constructs.md,20,原典照合結果は監査記録参照
-FPL-Constructs:学習成果:Non-core:1,FPL,FPL-Constructs,学習成果,Non-core,1,高度な構成と慣用法を正しく使う,部分,上記の固定例を操作。実際のプログラムを書く能力は直接評価しない。,coverage-fpl-constructs.md,26,原典照合結果は監査記録参照
+FPL-Constructs:学習成果:Non-core:1,FPL,FPL-Constructs,学習成果,Non-core,1,高度な構成と慣用法を正しく使う,ゲーム内の代替評価を検証済み,制御、抽象化、構文と規則、記録の条件、領域向けの操作、並列集約で、目的に合う仕組みと結果を選ぶ。,coverage-fpl-constructs.md,26,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:2,FPL,FPL-Constructs,学習成果,Non-core,2,構造・品質・生産性への効果を論じる,ゲーム内の代替評価を検証済み,規則と動作生成の分離、共通の試験、生成器の誤りの影響と作業量を比較する。,coverage-fpl-constructs.md,27,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:3,FPL,FPL-Constructs,学習成果,Non-core,3,他の言語機能との相互作用を論じる,ゲーム内の代替評価を検証済み,例外や継続による片付けと記録の変化、Optionによる次の処理の副作用を比べる。,coverage-fpl-constructs.md,28,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1a,FPL,FPL-Design,トピック,Non-core,1a,言語設計の単純さ,部分,355 は例外規則の固定比較。言語全体の単純さは未評価。,coverage-fpl-design.md,9,原典照合結果は監査記録参照
