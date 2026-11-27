@@ -1604,3 +1604,4 @@ DM-Modeling:トピック:Non-core:8c,valley-materialized-counts,検証済み,保
 DM-Modeling:トピック:Non-core:8d,valley-spatial-shelves,検証済み,点・線・多角形、座標系と距離の単位、500m以内の候補と実距離、境界を含む判定と含まない判定を比較する。,docs/valley-spatial-shelves-audit.md,tests/valley-spatial-shelves.test.js,実装時の教材照合
 DM-Relational:トピック:Non-core:8a,valley-further-normal-forms,検証済み,独立する草・届け先の全組と、許された二組だけを比較し、左辺がスーパーキーかで第4正規形を判定する。,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,実装時の教材照合
 DM-Relational:トピック:Non-core:8b,valley-further-normal-forms,検証済み,四行の二者関係を二組・三組残す場合と、七行の一意性が三者関係を保証しない反例を比べる。,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,実装時の教材照合
+DM-Relational:トピック:Non-core:8c,valley-equivalent-ledgers,検証済み,同じ射影になる異なる元の台帳、倉庫での無損失結合、復元されない倉庫、元の関数従属性を破る結果を試す。,docs/valley-equivalent-ledgers-audit.md,tests/valley-equivalent-ledgers.test.js,実装時の教材照合

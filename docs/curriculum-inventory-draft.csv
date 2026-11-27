@@ -1088,7 +1088,7 @@ DM-Relational:トピック:Non-core:7a,DM,DM-Relational,トピック,Non-core,7a
 DM-Relational:トピック:Non-core:7b,DM,DM-Relational,トピック,Non-core,7b,正準被覆,検証済み,`valley-ledger-keys` で同値な閉包、不要な列、同じ左辺を確認して被覆を選ぶ。,coverage-dm-relational.md,18,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8a,DM,DM-Relational,トピック,Non-core,8a,多値従属性と 4NF,検証済み,独立する草・届け先の全組と、許された二組だけを比較し、左辺がスーパーキーかで第4正規形を判定する。,coverage-dm-relational.md,19,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8b,DM,DM-Relational,トピック,Non-core,8b,結合従属性と PJNF・5NF,検証済み,四行の二者関係を二組・三組残す場合と、七行の一意性が三者関係を保証しない反例を比べる。,coverage-dm-relational.md,20,原典照合結果は監査記録参照
-DM-Relational:トピック:Non-core:8c,DM,DM-Relational,トピック,Non-core,8c,表現理論,未照合,対応する体験と一般の理論は未確認。,coverage-dm-relational.md,21,原典照合結果は監査記録参照
+DM-Relational:トピック:Non-core:8c,DM,DM-Relational,トピック,Non-core,8c,表現理論,検証済み,同じ射影になる異なる元の台帳、倉庫での無損失結合、復元されない倉庫、元の関数従属性を破る結果を試す。,coverage-dm-relational.md,21,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:1,DM,DM-Relational,学習成果,CS Core,1,関係モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-er-model` で組の集合、行の順序、属性の値域、表に設定する制約の役割を選ぶ。,coverage-dm-relational.md,27,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:2,DM,DM-Relational,学習成果,CS Core,2,外部キーとスーパーキーの違いを論じる,ゲーム内の代替評価を検証済み,村を参照する列と、配達台帳で行を一意にする列の組を比較する。自由な説明は評価外。,coverage-dm-relational.md,28,原典照合結果は監査記録参照
 DM-Relational:学習成果:CS Core:3,DM,DM-Relational,学習成果,CS Core,3,整合性制約の種類を列挙,ゲーム内の代替評価を検証済み,`valley-schema-cards` で主キー・一意性・参照・必須・値域を選び、どの行に効くかを比較する。自由な列挙は評価外。,coverage-dm-relational.md,29,原典照合結果は監査記録参照

@@ -18,7 +18,7 @@
 | 7b | Non-core | 正準被覆 | 検証済み | `valley-ledger-keys` で同値な閉包、不要な列、同じ左辺を確認して被覆を選ぶ。 |
 | 8a | Non-core | 多値従属性と 4NF | 検証済み | 独立する草・届け先の全組と、許された二組だけを比較し、左辺がスーパーキーかで第4正規形を判定する。 |
 | 8b | Non-core | 結合従属性と PJNF・5NF | 検証済み | 四行の二者関係を二組・三組残す場合と、七行の一意性が三者関係を保証しない反例を比べる。 |
-| 8c | Non-core | 表現理論 | 未照合 | 対応する体験と一般の理論は未確認。 |
+| 8c | Non-core | 表現理論 | 検証済み | 同じ射影になる異なる元の台帳、倉庫での無損失結合、復元されない倉庫、元の関数従属性を破る結果を試す。 |
 
 ## 例示学習成果
 
@@ -49,3 +49,5 @@
 依頼 `valley-index-tuning` の操作、SQLite 照合、評価の限界は[荷物に合わせて索引を整える](valley-index-tuning-audit.md)を参照。
 
 依頼 `valley-further-normal-forms` の操作、検証、評価の範囲は[分けた台帳で余分な約束が生まれないか調べる](valley-further-normal-forms-audit.md)を参照。
+
+依頼 `valley-equivalent-ledgers` の操作、検証、評価の範囲は[二つの形の台帳で同じ情報を残す](valley-equivalent-ledgers-audit.md)を参照。

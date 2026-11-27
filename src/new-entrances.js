@@ -159,6 +159,7 @@ import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
+import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3863,6 +3864,16 @@ export const newEntrances={
    {...scenario('一人の薬師について草と届け先のすべての組を記録しています。第4正規形の考え方で何を調べますか？',valleyFurtherNormalFormsTrials.fourth.choices,[valleyFurtherNormalFormsTrials.fourth.answer],'薬師が分かると表の一行まで決まるか考えます。'),operationTrial:'dm-valley-further-normal-forms-fourth'},
    {...scenario('薬師、商人、村について、三つの二者関係がそろえば取引が成立します。分解する方法をどう比べますか？',valleyFurtherNormalFormsTrials.fifth.choices,[valleyFurtherNormalFormsTrials.fifth.answer],'三つの二者の条件をすべて確かめた場合と、一つを外した場合を見ます。'),operationTrial:'dm-valley-further-normal-forms-fifth'},
    {...scenario('当初の表では三つの関係で取引を復元できました。三列の組が重複しないだけでも同じですか？',valleyFurtherNormalFormsTrials.evidence.choices,[valleyFurtherNormalFormsTrials.evidence.answer],'一つだけ成立しない三者の組がある場合を試します。'),operationTrial:'dm-valley-further-normal-forms-evidence'},
+  ]},
+ 'valley-equivalent-ledgers':{region:'valley',title:'二つの形の台帳で同じ情報を残す',goal:'分けてから戻す場合と、戻してから分ける場合の両方を調べよう。',person:'yuno',
+  endingAlt:'谷の書庫で、ユノと旅人が二つの棚から札を集めて組み直し、一枚が対応しないことに気づく。',
+  intro:'人が使う倉庫と倉庫の判を別の帳面にする案が出ました。どちらの形でも必要なことが伝わるように、分けたり結んだりして確かめましょう。二つに分けたことで分からなくなることも探してください。',
+  lesson:'データベースの表現を変えるときは、許される元の台帳を写して元へ戻せることと、許される分割後の条件が元の規則に対応することを調べます。情報の戻り方と、両方の表現で使える制約を確認すると、形を変えても意味と情報が保たれる条件が分かります。',
+  scenarios:[
+   {...scenario('注文はアオの東、ビオの東と西です。東の判は青、西は赤です。人・倉庫・判の表には何が戻りますか？',valleyEquivalentLedgersTrials.restore.choices,[valleyEquivalentLedgersTrials.restore.answer],'同じ倉庫の印を対応する注文の行に付けます。'),operationTrial:'dm-valley-equivalent-ledgers-restore'},
+   {...scenario('草と場所の表だけを分けて保管しました。元が四組の台帳と二組だけの台帳だったら、違いは残りますか？',valleyEquivalentLedgersTrials.collisions.choices,[valleyEquivalentLedgersTrials.collisions.answer],'元にある組の違いが、分けた先のどこに残るか見ます。'),operationTrial:'dm-valley-equivalent-ledgers-collisions'},
+   {...scenario('分けた表に注文がない倉庫や、一つの倉庫に二種類の判を記録した場合、結び直してどんな問題が起きますか？',valleyEquivalentLedgersTrials.valid.choices,[valleyEquivalentLedgersTrials.valid.answer],'元の「一倉庫一色」と、もう一度分けたときに失う行の両方を見ます。'),operationTrial:'dm-valley-equivalent-ledgers-valid'},
+   {...scenario('二つの形で同じ情報を表すには、どんなことを確かめますか？',valleyEquivalentLedgersTrials.meaning.choices,[valleyEquivalentLedgersTrials.meaning.answer],'現在の一件で元に戻るだけでなく、許された状態を両方の形で考えます。'),operationTrial:'dm-valley-equivalent-ledgers-meaning'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

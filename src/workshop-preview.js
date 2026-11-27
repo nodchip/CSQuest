@@ -159,6 +159,7 @@ import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
+import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5044,6 +5045,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-equivalent-ledgers-restore':{button:'valley-equivalent-ledgers-trial',label:'二つの台帳を結び直す',success:'一つの倉庫を使う二人の行に同じ判の色を戻せました。',run:valleyEquivalentLedgersTrials.restore.run,draw:drawNoticeLogicTable},
+ 'dm-valley-equivalent-ledgers-collisions':{button:'valley-equivalent-ledgers-trial',label:'二つの元の関係を写す',success:'異なる台帳が同じ形になり得ることを確かめました。',run:valleyEquivalentLedgersTrials.collisions.run,draw:drawNoticeLogicTable},
+ 'dm-valley-equivalent-ledgers-valid':{button:'valley-equivalent-ledgers-trial',label:'三つの表を結び、もう一度分ける',success:'戻らない場面と、元の約束に合わない場面を見分けられました。',run:valleyEquivalentLedgersTrials.valid.run,draw:drawNoticeLogicTable},
+ 'dm-valley-equivalent-ledgers-meaning':{button:'valley-equivalent-ledgers-trial',label:'保存できる情報の条件を選ぶ',success:'両方の記録から元の意味をたどれる条件を選べました。',run:valleyEquivalentLedgersTrials.meaning.run,draw:drawNoticeLogicTable},
+
  'dm-valley-further-normal-forms-independent':{button:'valley-further-normal-forms-trial',label:'二つの元の約束を比べる',success:'組が独立する場合と、余分な組が出る場合を区別できました。',run:valleyFurtherNormalFormsTrials.independent.run,draw:drawNoticeLogicTable},
  'dm-valley-further-normal-forms-fourth':{button:'valley-further-normal-forms-trial',label:'二種類の関係に分ける理由を選ぶ',success:'薬師が一行を決めない場合の多値従属性を確かめました。',run:valleyFurtherNormalFormsTrials.fourth.run,draw:drawNoticeLogicTable},
  'dm-valley-further-normal-forms-fifth':{button:'valley-further-normal-forms-trial',label:'関係の組合せを四通り試す',success:'三つの関係を残す場合だけ元の行に戻る例を確かめました。',run:valleyFurtherNormalFormsTrials.fifth.run,draw:drawNoticeLogicTable},
