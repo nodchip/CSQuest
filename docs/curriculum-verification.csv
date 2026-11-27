@@ -664,3 +664,8 @@ MSF-Statistics:outcome:cs-core:1.d,observatory-variance-deviation; observatory-v
 MSF-Statistics:topic:cs-core:1,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md
 MSF-Statistics:outcome:cs-core:1.a,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md
 MSF-Statistics:outcome:cs-core:1.b,observatory-wind-records,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,docs/observatory-wind-records-audit.md
+MSF-Statistics:outcome:ka-core:5.b,garden-compress-patterns,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,docs/msf-statistics-pca-model-audit.md
+MSF-Statistics:outcome:ka-core:6.a,garden-compress-patterns,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,docs/msf-statistics-pca-model-audit.md
+MSF-Statistics:outcome:ka-core:6.b,garden-compress-patterns,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,docs/msf-statistics-pca-model-audit.md
+MSF-Statistics:outcome:ka-core:6.d,observatory-learning-curves,docs/msf-statistics-pca-model-audit.md,tests/observatory-learning-curves.test.js,docs/msf-statistics-pca-model-audit.md
+MSF-Statistics:outcome:ka-core:6.e,observatory-model-search,docs/msf-statistics-pca-model-audit.md,tests/observatory-model-search.test.js,docs/msf-statistics-pca-model-audit.md

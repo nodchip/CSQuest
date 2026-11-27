@@ -1237,3 +1237,8 @@ MSF-Probability:学習成果:CS Core:6b,observatory-forecast-tools,検証済み,
 MSF-Statistics:トピック:CS Core:1,observatory-wind-records,検証済み,知りたい28日と測った８日を区別し、度数表、ヒストグラムと代表値を求める。既存の観測所の依頼で平均との差の二乗から分散を計算する。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
 MSF-Statistics:学習成果:CS Core:1a,observatory-wind-records,検証済み,８件の観測を三つの区間に分類し、境目が重複しない度数表を作る。選んだ日数と実際の度数を比較する。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
 MSF-Statistics:学習成果:CS Core:1b,observatory-wind-records,検証済み,幅が同じ棒を度数で描き、幅が異なる棒を密度で描く。高さと面積を区別して最も多くの観測を含む区間を読む。,docs/observatory-wind-records-audit.md,tests/observatory-wind-records.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:5b,garden-compress-patterns,検証済み,中心化した点を複数の直線に直交射影し、元の点からの距離の二乗和を比べて最もよく表す線を選ぶ。,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,現行の冒険で再検証
+MSF-Statistics:学習成果:KA Core:6a,garden-compress-patterns,検証済み,２特徴を一つの成分で表し、12マスの絵８枚を平均と共通の模様を使って少数の係数から復元する。,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,現行の冒険で再検証
+MSF-Statistics:学習成果:KA Core:6b,garden-compress-patterns,検証済み,残す係数を１、２、３個と変えたときの復元誤差を比べ、許された誤差以下にする最小の係数数を選ぶ。,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,現行の冒険で再検証
+MSF-Statistics:学習成果:KA Core:6d,observatory-learning-curves,検証済み,訓練誤差が零の１近傍と、新しい測定で誤差が小さい直線を比べ、学習曲線から訓練と検証の差を見る。,docs/msf-statistics-pca-model-audit.md,tests/observatory-learning-curves.test.js,現行の冒険で再検証
+MSF-Statistics:学習成果:KA Core:6e,observatory-model-search,検証済み,公開のアヤメ記録を４分割し、毎回一組を検証に回す。候補を比較して設定を選び、取り置いた記録で一度評価する。,docs/msf-statistics-pca-model-audit.md,tests/observatory-model-search.test.js,現行の冒険で再検証
