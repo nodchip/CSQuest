@@ -1,3 +1,4 @@
+import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
@@ -5222,6 +5223,15 @@ export const newEntrances={
    {...scenario("番号を種類より先に並べるにはどうしますか？",workshopWritingAsPatternOrRuleTrials.replacing.choices,[workshopWritingAsPatternOrRuleTrials.replacing.answer],"抜き出した二つの部分を使います。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-replacing"},
    {...scenario("同じ文字を表示する場合と、在庫を使って評価する場合で何が変わりますか？",workshopWritingAsPatternOrRuleTrials.interpreting.choices,[workshopWritingAsPatternOrRuleTrials.interpreting.answer],"在庫4と9を比べます。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-interpreting"},
    {...scenario("札の文字の検査と、一つの計算を行う仕事はどう使い分けますか？",workshopWritingAsPatternOrRuleTrials.difference.choices,[workshopWritingAsPatternOrRuleTrials.difference.answer],"受け取った文字を整えることと計算を分けます。"),operationTrial:"fpl-workshop-writing-as-pattern-or-rule-difference"},
+  ]},
+ 'workshop-checked-stock-rules':{region:'workshop',title:"在庫を更新する前と後の約束を守る",goal:"要求、計算結果、記録に残す数の条件を確かめよう。",person:'lira',
+  endingAlt:"倉庫の係が瓶を受け皿へ移し、もう一人が帳簿を確認する。",
+  intro:"瓶を指定した数だけ使う道具が届きました。要求と計算結果を確かめ、記録に反映できる結果を選んでください。",
+  lesson:"事前条件は処理に入るとき、事後条件は終わった結果の約束です。不変条件は有効な状態で保つ性質です。言語の表明や契約は約束が破られた地点を調べる手掛かりになります。",
+  scenarios:[
+   {...scenario("入口、出口、記録で保つ数にどんな条件を使いますか？",workshopCheckedStockRulesTrials.rules.choices,[workshopCheckedStockRulesTrials.rules.answer],"要求の範囲、減る数、非負を区別します。"),operationTrial:"fpl-workshop-checked-stock-rules-rules"},
+   {...scenario("四つの要求と計算結果を試します。どれが記録に残りますか？",workshopCheckedStockRulesTrials.results.choices,[workshopCheckedStockRulesTrials.results.answer],"要求の違反と結果の違反を分けます。"),operationTrial:"fpl-workshop-checked-stock-rules-results"},
+   {...scenario("言語の機能を、どの場所で使いますか？",workshopCheckedStockRulesTrials.checks.choices,[workshopCheckedStockRulesTrials.checks.answer],"記録に触れるほかの操作も考えます。"),operationTrial:"fpl-workshop-checked-stock-rules-checks"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

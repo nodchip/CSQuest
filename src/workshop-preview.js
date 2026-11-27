@@ -1,3 +1,4 @@
+import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
 import {workshopWritingAsPatternOrRuleTrials} from "./workshop-writing-as-pattern-or-rule.js";
 import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
@@ -5168,6 +5169,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-checked-stock-rules-rules":{button:'workshop-checked-stock-rules-trial',label:"条件を検査する時点を選ぶ",success:"入口と出口の条件を区別できました。",run:workshopCheckedStockRulesTrials.rules.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-checked-stock-rules-results":{button:'workshop-checked-stock-rules-trial',label:"条件に合う更新を記録する",success:"正しい結果だけ反映できました。",run:workshopCheckedStockRulesTrials.results.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-checked-stock-rules-checks":{button:'workshop-checked-stock-rules-trial',label:"条件の指定場所を選ぶ",success:"どこで何を検査するか分かりました。",run:workshopCheckedStockRulesTrials.checks.run,draw:drawNoticeLogicTable},
  "fpl-workshop-writing-as-pattern-or-rule-extracting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"一致する札と抜き出す部分を選ぶ",success:"形に合う札を見分けられました。",run:workshopWritingAsPatternOrRuleTrials.extracting.run,draw:drawNoticeLogicTable},
  "fpl-workshop-writing-as-pattern-or-rule-replacing":{button:'workshop-writing-as-pattern-or-rule-trial',label:"取り出した部分を並べ替える",success:"札を決めた順序にできました。",run:workshopWritingAsPatternOrRuleTrials.replacing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-writing-as-pattern-or-rule-interpreting":{button:'workshop-writing-as-pattern-or-rule-trial',label:"文字の表示と動的な評価を比べる",success:"現在の在庫が計算に入ると確かめました。",run:workshopWritingAsPatternOrRuleTrials.interpreting.run,draw:drawNoticeLogicTable},

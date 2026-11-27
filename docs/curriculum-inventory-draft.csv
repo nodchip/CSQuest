@@ -1215,7 +1215,7 @@ FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,
 FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,検証済み,条件構文の展開、状態表からの処理生成、模型と実行結果の照合を区別する。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:8,FPL,FPL-Constructs,トピック,Non-core,8,正規表現による文字列処理,検証済み,札の全体一致、部分の抜き出し、置換を適合例と失敗例で比較する。,coverage-fpl-constructs.md,16,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:9,FPL,FPL-Constructs,トピック,Non-core,9,動的なコード評価,検証済み,同じ文字の表示と実行時の評価を比較。あらかじめ決めた計算との関係を選ぶ。,coverage-fpl-constructs.md,17,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:10,FPL,FPL-Constructs,トピック,Non-core,10,表明・不変条件・事前事後条件の検査,部分,69・223で固定の不変条件と契約。実言語の検査機能は未評価。,coverage-fpl-constructs.md,18,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:10,FPL,FPL-Constructs,トピック,Non-core,10,表明・不変条件・事前事後条件の検査,検証済み,要求の範囲、指定した減少、非負を別々に確かめ、違反した更新を記録しない。,coverage-fpl-constructs.md,18,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:11,FPL,FPL-Constructs,トピック,Non-core,11,領域固有言語,部分,1245で薬草・行き先を指定する配達用命令と細かい４操作を比べる。実言語の設計・構文解析と任意の配達は未評価。,coverage-fpl-constructs.md,19,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:12,FPL,FPL-Constructs,トピック,Non-core,12,大規模並列計算のモデルと言語,部分,285で並列走査の固定例。実言語や大規模環境は未評価。,coverage-fpl-constructs.md,20,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:1,FPL,FPL-Constructs,学習成果,Non-core,1,高度な構成と慣用法を正しく使う,部分,上記の固定例を操作。実際のプログラムを書く能力は直接評価しない。,coverage-fpl-constructs.md,26,原典照合結果は監査記録参照
