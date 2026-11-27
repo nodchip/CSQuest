@@ -56,7 +56,8 @@ const chains={
   ['delivery','lists','relations','query-join','leftjoin','sqlnull','group-ledger'],
   ['transactions','rowbalance','journal','ledgersplit','shardjourney'],
   ['replicajourney','distributedjourney','quorumjourney','twophasejourney'],
-  ['record-lifecycle','connected-ledgers','remote-queries','private-counter','restore-audit','record-responsibility','harvest-reports','analysis-methods','analysis-pilot']
+  ['record-lifecycle','connected-ledgers','remote-queries','private-counter','restore-audit','record-responsibility','harvest-reports','analysis-methods','analysis-pilot'],
+  ['storage-patterns']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],

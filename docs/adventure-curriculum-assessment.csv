@@ -1590,3 +1590,4 @@ DM-Analytics:学習成果:KA Core:5,valley-data-acquisition,検証済み,適用�
 DM-Analytics:トピック:KA Core:2,valley-analysis-pilot,検証済み,目的・理解・準備・模型・評価・導入の六段階を並べ、利用者と受入れを試し、求めた結果に戻る条件を選ぶ。,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,実装時の教材照合
 DM-Analytics:トピック:KA Core:6,valley-analysis-pilot,検証済み,二地域で収集率75%と37.5%を比べ、評価の不足発見率87.5%と50%、結果が使われる場面と追加確認を選ぶ。,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:6,valley-analysis-pilot,検証済み,どこから記録が集まらないか、地域別の見落としと件数、使う人への影響と補う方法を区別する。,docs/valley-analysis-pilot-audit.md,tests/valley-analysis-pilot.test.js,実装時の教材照合
+DM-NoSQL:トピック:Non-core:3,valley-archive-storage,検証済み,キー・バリュー、オブジェクトの鍵と接頭辞、元資料・加工した表と目録を持つデータレイクの仕事を区別する。,docs/valley-archive-storage-audit.md,tests/valley-archive-storage.test.js,実装時の教材照合

@@ -150,6 +150,7 @@ import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
 import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {valleyDataAcquisitionTrials} from './valley-data-acquisition.js';
 import {valleyAnalysisPilotTrials} from './valley-analysis-pilot.js';
+import {valleyArchiveStorageTrials} from './valley-archive-storage.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3764,6 +3765,16 @@ export const newEntrances={
    {...scenario('大きな市と離れた村に記録を求めました。どこが集まりにくく、何を見直しますか？',valleyAnalysisPilotTrials.coverage.choices,[valleyAnalysisPilotTrials.coverage.answer],'届いた数を、もともと頼んだ数と比べます。'),operationTrial:'dm-valley-analysis-pilot-coverage'},
    {...scenario('学習に使わなかった資料で、不足を見つけられた割合を調べます。何を伝えますか？',valleyAnalysisPilotTrials.evaluate.choices,[valleyAnalysisPilotTrials.evaluate.answer],'場所ごとに実際に不足した件数と、当てられた件数を分けて比べます。'),operationTrial:'dm-valley-analysis-pilot-evaluate'},
    {...scenario('この結果で、すぐ谷全体に予測を使ってもらいますか？',valleyAnalysisPilotTrials.acceptance.choices,[valleyAnalysisPilotTrials.acceptance.answer],'実際に受取をする人、別の方法で困りごとを伝えること、見直す担当を考えます。'),operationTrial:'dm-valley-analysis-pilot-acceptance'},
+  ]},
+ 'valley-archive-storage':{region:'valley',title:'地図と台帳を入れる倉庫を整える',goal:'番号で探す控えと、地図や資料を保つ場所を分けよう。',person:'yuno',
+  endingAlt:'谷の倉庫でユノと旅人が、手元の札、封をした原本、整理済みの束を別々の棚に置く。',
+  intro:'谷に新しい倉庫ができ、受取の控えに加えて何年分もの地図と報告も預けることになりました。どんな鍵で探し、どの資料が元の版で何が整理した版かを区別できるようにしましょう。',
+  lesson:'キー・バリューでは一つの鍵から値を取得し、オブジェクト保存では鍵で地図などのファイルを指定します。データレイクは多様な元資料と加工した資料を保ち、目録、区切り、権限を使って、どこをどう分析するか確かめます。',
+  scenarios:[
+   {...scenario('受取の控え、地図、数年分の集計に使う資料を預けます。どこに置き、どうやって探しますか？',valleyArchiveStorageTrials.choose.choices,[valleyArchiveStorageTrials.choose.answer],'すぐに読む一件、ファイル、条件に合う資料を集める仕事を区別します。'),operationTrial:'dm-valley-archive-storage-choose'},
+   {...scenario('北の地図を探すため、二つの接頭辞を比べてください。',valleyArchiveStorageTrials.prefix.choices,valleyArchiveStorageTrials.prefix.answer,'同じ「north」から始まる鍵も、そのあとに続く文字が違います。'),operationTrial:'dm-valley-archive-storage-prefix'},
+   {...scenario('地図のファイル名の末尾が同じです。倉庫は何を使ってどちらか指定しますか？',valleyArchiveStorageTrials.keys.choices,[valleyArchiveStorageTrials.keys.answer],'鍵を先頭から最後まで見ます。'),operationTrial:'dm-valley-archive-storage-keys'},
+   {...scenario('元の版も整理した表も保って分析したいそうです。別々の資料をどう説明しておきますか？',valleyArchiveStorageTrials.lake.choices,[valleyArchiveStorageTrials.lake.answer],'元の資料と加工した資料を探せるように、どの版で何をして使えるかを記録します。'),operationTrial:'dm-valley-archive-storage-lake'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
