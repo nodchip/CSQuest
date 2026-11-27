@@ -1211,3 +1211,5 @@ MSF-Linear:学習成果:KA Core:7e,garden-mirror-directions,検証済み,独立�
 MSF-Linear:学習成果:KA Core:7f,garden-mirror-directions,検証済み,固有方向ごとに倍率を累乗し、通常座標で三回変換した結果と比較する。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:7g,garden-mirror-directions,検証済み,二次元変換の行列から λI−A の行列式を展開し、係数を選ぶ。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:7h,garden-mirror-directions,検証済み,二つの固有ベクトルの順序を変え、基底順に合わせた対角行列を選ぶ。,docs/garden-mirror-directions-audit.md,tests/garden-mirror-directions.test.js,実装時の教材照合
+MSF-Linear:学習成果:CS Core:1b,garden-delivery-ledger,検証済み,実数ベクトルの和と実数倍について、交換・結合、単位元と逆元、二つの分配、実数倍の結合・単位元、閉性を三次元の例と一般の成分操作で確認する。,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:3e,garden-delivery-ledger,検証済み,種・球根・袋の報告から同じ単位の項を集めて二つの式を選び、解を荷物の数に戻して一致と矛盾を確かめる。,docs/garden-delivery-ledger-audit.md,tests/garden-delivery-ledger.test.js,実装時の教材照合

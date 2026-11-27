@@ -2233,7 +2233,7 @@ MSF-Linear:トピック:KA Core:6,MSF,MSF-Linear,トピック,KA Core,6,多項�
 MSF-Linear:トピック:KA Core:7,MSF,MSF-Linear,トピック,KA Core,7,固有ベクトルと固有値,検証済み,伸縮、射影、回転で変換前後の矢印と倍率を比べ、実固有ベクトルの向きと固有値を求める。,coverage-msf-linear.md,15,原典照合結果は監査記録参照
 MSF-Linear:トピック:KA Core:8,MSF,MSF-Linear,トピック,KA Core,8,PCA・SVD・PageRank・グラフィックス,検証済み,主成分と特異成分で絵を復元し、PageRank の固定点や、せん断と回転の適用順を操作する。,coverage-msf-linear.md,16,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1a,MSF,MSF-Linear,学習成果,CS Core,1a,ベクトルの代数・幾何表現と加算・スカラー倍・内積,ゲーム内の代替評価を検証済み,二つの移動を足し、矢印を正・負・零で拡大する。別の依頼で成分の積の和から内積を選ぶ。自由な説明は評価外。,coverage-msf-linear.md,22,原典照合結果は監査記録参照
-MSF-Linear:学習成果:CS Core:1b,MSF,MSF-Linear,学習成果,CS Core,1b,ベクトルの性質を列挙,部分,50で内積の符号、1069で加算とスカラー倍の分配を操作。一般の性質の列挙と証明は未評価。,coverage-msf-linear.md,23,原典照合結果は監査記録参照
+MSF-Linear:学習成果:CS Core:1b,MSF,MSF-Linear,学習成果,CS Core,1b,ベクトルの性質を列挙,ゲーム内の代替評価を検証済み,実数ベクトルの和と実数倍について、交換・結合、単位元と逆元、二つの分配、実数倍の結合・単位元、閉性を三次元の例と一般の成分操作で確認する。,coverage-msf-linear.md,23,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1c,MSF,MSF-Linear,学習成果,CS Core,1c,ベクトル間の角度を計算,ゲーム内の代替評価を検証済み,３・４次元の６組の内積、長さと角度を順に選ぶ。零ベクトルとの角度は定まらない。任意の計算は評価外。,coverage-msf-linear.md,24,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2a,MSF,MSF-Linear,学習成果,KA Core,2a,行列の加算・スカラー倍・積・転置,ゲーム内の代替評価を検証済み,異なる行列で加算、負の倍率、転置と両順の積を作り、演算が定義されない形も判断する。,coverage-msf-linear.md,25,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2b,MSF,MSF-Linear,学習成果,KA Core,2b,行列と同次連立方程式の関係,ゲーム内の代替評価を検証済み,"二つの出力が０になる条件を行列の各行で表し、実数 t で (t,−t,t) となる理由を選ぶ。",coverage-msf-linear.md,26,原典照合結果は監査記録参照
@@ -2243,7 +2243,7 @@ MSF-Linear:学習成果:KA Core:3a,MSF,MSF-Linear,学習成果,KA Core,3a,線形
 MSF-Linear:学習成果:KA Core:3b,MSF,MSF-Linear,学習成果,KA Core,3b,行列の行操作,ゲーム内の代替評価を検証済み,右辺を含む行の交換、非零数での除算、他の行の倍の引き算を順に行う。,coverage-msf-linear.md,30,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3c,MSF,MSF-Linear,学習成果,KA Core,3c,拡大係数行列と連立方程式の関係,ゲーム内の代替評価を検証済み,各行を係数と右辺をもつ式として扱い、操作後の行から解の条件や矛盾を選ぶ。,coverage-msf-linear.md,31,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3d,MSF,MSF-Linear,学習成果,KA Core,3d,行列の言葉で線形系を解く,ゲーム内の代替評価を検証済み,ピボットと自由変数を読み、唯一解・パラメーター付きの解・解なしを選ぶ。,coverage-msf-linear.md,32,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:3e,MSF,MSF-Linear,学習成果,KA Core,3e,文章題を線形方程式へ翻訳,部分,依頼1202で２種類の袋と２種類の物資から係数を選び、袋数を元の報告と照合。任意の文章や自由な定式化は未評価。,coverage-msf-linear.md,33,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:3e,MSF,MSF-Linear,学習成果,KA Core,3e,文章題を線形方程式へ翻訳,ゲーム内の代替評価を検証済み,種・球根・袋の報告から同じ単位の項を集めて二つの式を選び、解を荷物の数に戻して一致と矛盾を確かめる。,coverage-msf-linear.md,33,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3f,MSF,MSF-Linear,学習成果,KA Core,3f,ガウス消去,ゲーム内の代替評価を検証済み,ピボット候補が０の場合に行を交換し、ガウス・ジョルダン法の札で上と下の係数を消す。,coverage-msf-linear.md,34,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4a,MSF,MSF-Linear,学習成果,KA Core,4a,部分空間の定義,ゲーム内の代替評価を検証済み,同じ演算を引き継ぐ部分集合で、零、加算と任意の実数倍に閉じている条件を選ぶ。,coverage-msf-linear.md,35,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4b,MSF,MSF-Linear,学習成果,KA Core,4b,部分空間の例,ゲーム内の代替評価を検証済み,原点を通る直線、零だけの集合、平面全体を選び、それぞれで閉性が保たれることを確かめる。,coverage-msf-linear.md,36,原典照合結果は監査記録参照

@@ -17,6 +17,7 @@ import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
 import {bendTrials,drawGardenBend} from './garden-bend-path.js';
 import {eigenMirrorTrials} from './garden-mirror-directions.js';
+import {supplyTrials} from './garden-delivery-ledger.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4968,6 +4969,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-supply-add':{button:'garden-delivery-ledger-trial',label:'成分ごとに矢印を足す',success:'足し算の順と括弧を変えた結果を比べられました',run:supplyTrials.add.run},
+ 'msf-supply-scalar':{button:'garden-delivery-ledger-trial',label:'選んだ方法で倍率を掛ける',success:'実数倍を分配する決まりを確かめられました',run:supplyTrials.scalar.run},
+ 'msf-supply-limits':{button:'garden-delivery-ledger-trial',label:'０倍と１倍を比べる',success:'成分ごとに成り立つ性質を見分けられました',run:supplyTrials.limits.run},
+ 'msf-supply-crops':{button:'garden-delivery-ledger-trial',label:'二つの品物を数える',success:'品物ごとの報告を二つの式にできました',run:supplyTrials.crops.run},
+ 'msf-supply-count':{button:'garden-delivery-ledger-trial',label:'袋と球根を別々に数える',success:'数える単位に合わせて式を選べました',run:supplyTrials.count.run},
+ 'msf-supply-reconcile':{button:'garden-delivery-ledger-trial',label:'同じ単位で報告を比べる',success:'一致する報告と食い違う報告を見分けられました',run:supplyTrials.reconcile.run},
  'msf-mirror-polynomial':{button:'garden-mirror-directions-trial',label:'選んだ式を展開する',success:'特性多項式を求められました',run:eigenMirrorTrials.polynomial.run},
  'msf-mirror-kernel':{button:'garden-mirror-directions-trial',label:'選んだ矢印を鏡に通す',success:'固有値と固有空間を見つけられました',run:eigenMirrorTrials.kernel.run},
  'msf-mirror-diagonal':{button:'garden-mirror-directions-trial',label:'二つの行列の積を比べる',success:'独立な固有ベクトルで対角化できました',run:eigenMirrorTrials.diagonal.run},
