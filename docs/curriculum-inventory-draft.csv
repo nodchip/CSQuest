@@ -2308,7 +2308,7 @@ MSF-Statistics:トピック:CS Core:1,MSF,MSF-Statistics,トピック,CS Core,1,
 MSF-Statistics:トピック:CS Core:2,MSF,MSF-Statistics,トピック,CS Core,2,一変量の点推定と信頼区間,検証済み,点灯率の最尤推定と、母標準偏差が既知または未知の正規標本での平均の信頼区間を求める。,coverage-msf-statistics.md,10,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:3,MSF,MSF-Statistics,トピック,KA Core,3,多変量の推定・相関・回帰,部分,115で１説明変数の直線、708で２特徴の分類回帰を操作。一般の多変量推定や相関分析は未評価。,coverage-msf-statistics.md,11,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:4,MSF,MSF-Statistics,トピック,KA Core,4,次元削減・平滑化,部分,300で２次元の射影、718で中心付き移動平均を比較。一般の平滑化や次元削減は未評価。,coverage-msf-statistics.md,12,原典照合結果は監査記録参照
-MSF-Statistics:トピック:KA Core:5,MSF,MSF-Statistics,トピック,KA Core,5,統計モデル・アルゴリズム,部分,18・115・551で固定例の適合や交差検証を比較。一般的なモデル設計と検証は未評価。,coverage-msf-statistics.md,13,原典照合結果は監査記録参照
+MSF-Statistics:トピック:KA Core:5,MSF,MSF-Statistics,トピック,KA Core,5,統計モデル・アルゴリズム,検証済み,正規誤差と事前分布を持つ回帰モデルと二つの推定を作る。既存依頼での PCA、過学習、交差検証と合わせて、手法の仮定と検証を比べる。,coverage-msf-statistics.md,13,原典照合結果は監査記録参照
 MSF-Statistics:トピック:KA Core:6,MSF,MSF-Statistics,トピック,KA Core,6,仮説検定,部分,436で二値観測の厳密検定、1142で実研究の区間と p 値を読み、1143で固定条件の多重検定を比較。一般の検定設計や検出力の定量評価は未評価。原典に独立の例示成果はない。,coverage-msf-statistics.md,14,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:1a,MSF,MSF-Statistics,学習成果,CS Core,1a,度数表を作成し解釈,ゲーム内の代替評価を検証済み,８件の観測を三つの区間に分類し、境目が重複しない度数表を作る。選んだ日数と実際の度数を比較する。,coverage-msf-statistics.md,20,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:1b,MSF,MSF-Statistics,学習成果,CS Core,1b,ヒストグラムなどの描画と解釈,ゲーム内の代替評価を検証済み,幅が同じ棒を度数で描き、幅が異なる棒を密度で描く。高さと面積を区別して最も多くの観測を含む区間を読む。,coverage-msf-statistics.md,21,原典照合結果は監査記録参照
@@ -2316,22 +2316,22 @@ MSF-Statistics:学習成果:CS Core:1c,MSF,MSF-Statistics,学習成果,CS Core,1
 MSF-Statistics:学習成果:CS Core:1d,MSF,MSF-Statistics,学習成果,CS Core,1d,分散・四分位範囲の理解と計算,ゲーム内の代替評価を検証済み,偏差を二乗して分散を求める。中央の広がりを調べる依頼で二つの四分位点の差を計算し、最大値の変更によって範囲だけが変わる例を比べる。,coverage-msf-statistics.md,23,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2a,MSF,MSF-Statistics,学習成果,CS Core,2a,線形ガウス模型の最尤推定と最小二乗,ゲーム内の代替評価を検証済み,独立で同じ分散を持つ正規誤差の対数尤度から残差二乗和が得られる式を選び、二つの直線の残差と尤度を比較する。,coverage-msf-statistics.md,24,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2b,MSF,MSF-Statistics,学習成果,CS Core,2b,最尤推定値の計算,ゲーム内の代替評価を検証済み,８回中６回点灯した順序に対して尤度を作り、傾きが零になる 3/4 と端を比べる。８回全て消灯した場合には端の０を選ぶ。,coverage-msf-statistics.md,25,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:CS Core:2c,MSF,MSF-Statistics,学習成果,CS Core,2c,最大事後推定と正則化最小二乗,部分,435で１係数と正規事前分布の固定例。一般の導出・多変量模型は未評価。,coverage-msf-statistics.md,26,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:CS Core:2c,MSF,MSF-Statistics,学習成果,CS Core,2c,最大事後推定と正則化最小二乗,ゲーム内の代替評価を検証済み,正規事前分布の負の対数密度から係数の二乗の罰を導き、最尤の係数１と最大事後の係数 1/2 を比較する。,coverage-msf-statistics.md,26,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:CS Core:2d,MSF,MSF-Statistics,学習成果,CS Core,2d,不確実性の尺度として信頼区間を計算,ゲーム内の代替評価を検証済み,母標準偏差が既知の z 区間と、未知で自由度８の t 区間の幅と両端を求め、繰り返し標本を取ったときの被覆率を確認する。,coverage-msf-statistics.md,27,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:3,MSF,MSF-Statistics,学習成果,KA Core,3,標本抽出・偏り・十分性・ベイズと頻度主義の解釈,部分,112で集団の構成、497で事前・事後分布を比較。一般の抽出・十分性と体系的な解釈は未評価。,coverage-msf-statistics.md,28,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:4a,MSF,MSF-Statistics,学習成果,KA Core,4a,多変量の最尤推定を最小二乗として定式化,部分,432で正規誤差の１変数の例。一般の多変量定式化は未評価。,coverage-msf-statistics.md,29,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:4b,MSF,MSF-Statistics,学習成果,KA Core,4b,最尤推定値の幾何学的性質,部分,299で射影と残差の直交性を操作。一般の最尤推定との関係は未評価。,coverage-msf-statistics.md,30,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:4c,MSF,MSF-Statistics,学習成果,KA Core,4c,線形回帰の最尤解の導出と計算,部分,115・432で固定直線候補を比較。一般の導出・計算は未評価。,coverage-msf-statistics.md,31,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:4d,MSF,MSF-Statistics,学習成果,KA Core,4d,線形回帰の最大事後推定の導出と計算,部分,435で１係数の固定例。一般の回帰と導出は未評価。,coverage-msf-statistics.md,32,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:4e,MSF,MSF-Statistics,学習成果,KA Core,4e,多項式回帰の最尤・最大事後推定を実装,部分,1071で切片と二乗項の係数を誤差・罰から計算し、２手本・複数の罰を操作する代替体験。一般の多項式や実コードの作成は評価しない。,coverage-msf-statistics.md,33,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:4a,MSF,MSF-Statistics,学習成果,KA Core,4a,多変量の最尤推定を最小二乗として定式化,ゲーム内の代替評価を検証済み,二つの説明変数と切片を使い、正規密度の積の対数からベクトルの残差二乗和を最小にする式を選ぶ。,coverage-msf-statistics.md,29,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:4b,MSF,MSF-Statistics,学習成果,KA Core,4b,最尤推定値の幾何学的性質,ゲーム内の代替評価を検証済み,予測は列空間にあり、残差と三つの列との内積は全て零になる。係数の変更が残差二乗和を増やすことを確認する。,coverage-msf-statistics.md,30,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:4c,MSF,MSF-Statistics,学習成果,KA Core,4c,線形回帰の最尤解の導出と計算,ゲーム内の代替評価を検証済み,正規方程式から、三つの列の内積と右辺を比べ、対角の各成分で割って三つの係数を求める。,coverage-msf-statistics.md,31,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:4d,MSF,MSF-Statistics,学習成果,KA Core,4d,線形回帰の最大事後推定の導出と計算,ゲーム内の代替評価を検証済み,事前密度の対数から罰の項を取り出し、二乗和と罰の傾きを零にする方程式から三係数を計算する。,coverage-msf-statistics.md,32,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:4e,MSF,MSF-Statistics,学習成果,KA Core,4e,多項式回帰の最尤・最大事後推定を実装,ゲーム内の代替評価を検証済み,二乗特徴を作る、罰なしと罰ありで係数を求める、新しい測定を予測する札を順に組み立て、両手順を実行して出力を確認する。,coverage-msf-statistics.md,33,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:4f,MSF,MSF-Statistics,学習成果,KA Core,4f,二次元などの相関を定式化し理解,部分,651で共分散０でも独立でない例。一般の相関係数の導出と解釈は未評価。,coverage-msf-statistics.md,34,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:5a,MSF,MSF-Statistics,学習成果,KA Core,5a,PCA を最小二乗問題として定式化・導出,部分,300で射影と誤差を比較。一般の導出は未評価。,coverage-msf-statistics.md,35,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:5b,MSF,MSF-Statistics,学習成果,KA Core,5b,PCA の幾何学的解釈,ゲーム内の代替評価を検証済み,中心化した点を複数の直線に直交射影し、元の点からの距離の二乗和を比べて最もよく表す線を選ぶ。,coverage-msf-statistics.md,36,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:5c,MSF,MSF-Statistics,学習成果,KA Core,5c,PCA が有効な条件と相関,部分,300で固定データと４方向を比較。一般的な適用条件は未評価。,coverage-msf-statistics.md,37,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:5d,MSF,MSF-Statistics,学習成果,KA Core,5d,線形回帰の最尤解の幾何学的解釈,部分,299で射影・残差の直交性を操作。一般の回帰への導出は未評価。,coverage-msf-statistics.md,38,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:5d,MSF,MSF-Statistics,学習成果,KA Core,5d,線形回帰の最尤解の幾何学的解釈,ゲーム内の代替評価を検証済み,三本の列が張る空間への直交射影が、分散の等しい正規誤差の最尤予測ベクトルになると判断する。,coverage-msf-statistics.md,38,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6a,MSF,MSF-Statistics,学習成果,KA Core,6a,PCA による次元削減,ゲーム内の代替評価を検証済み,２特徴を一つの成分で表し、12マスの絵８枚を平均と共通の模様を使って少数の係数から復元する。,coverage-msf-statistics.md,39,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6b,MSF,MSF-Statistics,学習成果,KA Core,6b,圧縮と再構成のトレードオフ,ゲーム内の代替評価を検証済み,残す係数を１、２、３個と変えたときの復元誤差を比べ、許された誤差以下にする最小の係数数を選ぶ。,coverage-msf-statistics.md,40,原典照合結果は監査記録参照
-MSF-Statistics:学習成果:KA Core:6c,MSF,MSF-Statistics,学習成果,KA Core,6c,線形回帰を曲線への当てはめに適用,部分,115で直線候補、1071で二乗特徴と切片の２係数を推定。一般の曲線・多項式や自由な実装は未評価。,coverage-msf-statistics.md,41,原典照合結果は監査記録参照
+MSF-Statistics:学習成果:KA Core:6c,MSF,MSF-Statistics,学習成果,KA Core,6c,線形回帰を曲線への当てはめに適用,ゲーム内の代替評価を検証済み,時間の二乗から平均との差を取った列を説明変数にして二次曲線を当てはめ、訓練の範囲外の一例を予測する。,coverage-msf-statistics.md,41,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6d,MSF,MSF-Statistics,学習成果,KA Core,6d,過学習の説明,ゲーム内の代替評価を検証済み,訓練誤差が零の１近傍と、新しい測定で誤差が小さい直線を比べ、学習曲線から訓練と検証の差を見る。,coverage-msf-statistics.md,42,原典照合結果は監査記録参照
 MSF-Statistics:学習成果:KA Core:6e,MSF,MSF-Statistics,学習成果,KA Core,6e,過学習・モデル選択で交差検証を適用,ゲーム内の代替評価を検証済み,公開のアヤメ記録を４分割し、毎回一組を検証に回す。候補を比較して設定を選び、取り置いた記録で一度評価する。,coverage-msf-statistics.md,43,原典照合結果は監査記録参照
 NC-Applications:トピック:CS Core:1,NC,NC-Applications,トピック,CS Core,1,DNS・URI などの名前と住所,検証済み,中継塔で DNS の名前解決と IP アドレスの更新、HTTPS の URL と相対参照を扱う。[確認記録](endgame-uri-audit.md),coverage-nc-applications.md,9,原典照合結果は監査記録参照

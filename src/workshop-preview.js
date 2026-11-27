@@ -26,6 +26,7 @@ import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-wind-records.js';
 import {inferenceTrials} from './observatory-brightness-inference.js';
+import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4977,6 +4978,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-curve-likelihood':{button:'observatory-curve-fit-trial',label:'正規誤差の尤度を比べる',success:'二変数の回帰を最小二乗で表せました',run:calibrationTrials.likelihood.run},
+ 'msf-curve-coefficients':{button:'observatory-curve-fit-trial',label:'三つの列の積を計算する',success:'正規方程式から最尤の係数を求められました',run:calibrationTrials.coefficients.run},
+ 'msf-curve-projection':{button:'observatory-curve-fit-trial',label:'列と残差の内積を調べる',success:'回帰の予測を直交射影として確かめられました',run:calibrationTrials.projection.run},
+ 'msf-curve-prior':{button:'observatory-curve-fit-trial',label:'尤度と事前密度の対数を比べる',success:'正規事前分布と係数の二乗の罰をつなげられました',run:calibrationTrials.prior.run},
+ 'msf-curve-map':{button:'observatory-curve-fit-trial',label:'罰を加えて係数を求める',success:'最大事後推定で曲がり方を抑えられました',run:calibrationTrials.map.run,draw:drawCalibrationFit},
+ 'msf-curve-polynomial':{button:'observatory-curve-fit-trial',label:'新しい時刻の特徴を作る',success:'多項式を係数に対する線形回帰として扱えました',run:calibrationTrials.polynomial.run},
+ 'msf-curve-order':{button:'observatory-curve-fit-trial',label:'並べた手順で曲線を当てはめる',success:'二つの推定で新しい測定の予測を比べられました',run:calibrationTrials.order.run,draw:drawCalibrationFit},
  'msf-inference-likelihood':{button:'observatory-brightness-inference-trial',label:'点灯と消灯の尤度を比べる',success:'点灯する確率の最尤推定値を求められました',run:inferenceTrials.likelihood.run},
  'msf-inference-boundary':{button:'observatory-brightness-inference-trial',label:'範囲の端で尤度を確かめる',success:'端が最尤推定値になる例を確かめられました',run:inferenceTrials.boundary.run},
  'msf-inference-gaussian':{button:'observatory-brightness-inference-trial',label:'二つの直線の残差を比べる',success:'正規誤差の尤度を最小二乗の計算につなげられました',run:inferenceTrials.gaussian.run},

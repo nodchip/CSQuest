@@ -673,3 +673,12 @@ MSF-Statistics:topic:cs-core:2,observatory-brightness-inference,docs/observatory
 MSF-Statistics:outcome:cs-core:2.a,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
 MSF-Statistics:outcome:cs-core:2.b,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
 MSF-Statistics:outcome:cs-core:2.d,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
+MSF-Statistics:topic:ka-core:5,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:cs-core:2.c,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:4.a,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:4.b,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:4.c,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:4.d,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:4.e,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:5.d,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md
+MSF-Statistics:outcome:ka-core:6.c,observatory-curve-fit,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,docs/observatory-curve-fit-audit.md

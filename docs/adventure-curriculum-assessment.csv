@@ -1246,3 +1246,12 @@ MSF-Statistics:トピック:CS Core:2,observatory-brightness-inference,検証済
 MSF-Statistics:学習成果:CS Core:2a,observatory-brightness-inference,検証済み,独立で同じ分散を持つ正規誤差の対数尤度から残差二乗和が得られる式を選び、二つの直線の残差と尤度を比較する。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
 MSF-Statistics:学習成果:CS Core:2b,observatory-brightness-inference,検証済み,８回中６回点灯した順序に対して尤度を作り、傾きが零になる 3/4 と端を比べる。８回全て消灯した場合には端の０を選ぶ。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
 MSF-Statistics:学習成果:CS Core:2d,observatory-brightness-inference,検証済み,母標準偏差が既知の z 区間と、未知で自由度８の t 区間の幅と両端を求め、繰り返し標本を取ったときの被覆率を確認する。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
+MSF-Statistics:トピック:KA Core:5,observatory-curve-fit,検証済み,正規誤差と事前分布を持つ回帰モデルと二つの推定を作る。既存依頼での PCA、過学習、交差検証と合わせて、手法の仮定と検証を比べる。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:2c,observatory-curve-fit,検証済み,正規事前分布の負の対数密度から係数の二乗の罰を導き、最尤の係数１と最大事後の係数 1/2 を比較する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4a,observatory-curve-fit,検証済み,二つの説明変数と切片を使い、正規密度の積の対数からベクトルの残差二乗和を最小にする式を選ぶ。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4b,observatory-curve-fit,検証済み,予測は列空間にあり、残差と三つの列との内積は全て零になる。係数の変更が残差二乗和を増やすことを確認する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4c,observatory-curve-fit,検証済み,正規方程式から、三つの列の内積と右辺を比べ、対角の各成分で割って三つの係数を求める。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4d,observatory-curve-fit,検証済み,事前密度の対数から罰の項を取り出し、二乗和と罰の傾きを零にする方程式から三係数を計算する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4e,observatory-curve-fit,検証済み,二乗特徴を作る、罰なしと罰ありで係数を求める、新しい測定を予測する札を順に組み立て、両手順を実行して出力を確認する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:5d,observatory-curve-fit,検証済み,三本の列が張る空間への直交射影が、分散の等しい正規誤差の最尤予測ベクトルになると判断する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:6c,observatory-curve-fit,検証済み,時間の二乗から平均との差を取った列を説明変数にして二次曲線を当てはめ、訓練の範囲外の一例を予測する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
