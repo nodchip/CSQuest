@@ -1,3 +1,4 @@
+import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
 import {growHashCards,indexSqlCards,leafStepsCards,staticBucketCards,treeDeleteCards,treeSplitCards} from './valley-ledger-indexes.js';
 import {bufferMoveCards,bufferPolicyCards,heapPageCards,pagePartsCards,pageRoomCards,storageChoiceCards} from './valley-ledger-pages.js';
@@ -889,6 +890,19 @@ export const newEntrances={
    {...scenario('同じ番号１について、左に A と B、右に甲と乙があります。結合の結果は何組になりますか？',joinCountCards,[1],'A も B も、甲と乙の両方に結び付きます。'),operationTrial:'dm-op-match'},
    {...scenario('整列していない二つの台帳があります。番号が等しい組を探し、片方の表は手元で桶に分けて置けます。毎回すべての右の行を調べずに済む方法を選びましょう。',joinOperatorCards,[2],'番号から桶を選べれば、照らし合わせる候補を絞れます。'),operationTrial:'dm-op-hash'},
    {...scenario('左12頁、右28頁、メモリは５枠です。左を３頁ずつ読むブロック入れ子、全頁を振り分けてから各桶が収まる２段階ハッシュ、整列済みの両側を一度ずつ読むマージを比べます。結果の書出しを除く読み書きの見積りはどれですか？',ioOperatorCards,[1],'ブロック入れ子は右を３頁の組ごとに読み直します。２段階ハッシュは振り分けで読み書きし、合わせるときに読みます。'),operationTrial:'dm-op-io'},
+  ]},
+ 'valley-query-plans':{region:'valley',title:'配達札を早く見つける順番を考える',goal:'読む頁と結果の行数を見積もり、札を絞って一行ずつ照らし合わせる',person:'yuno',
+  endingAlt:'ユノが木の作業台越しに旅人へ、照合の済んだ配達札を一枚手渡す',
+  intro:'開いている地区へ送る荷物を探したいの。できるだけ早く一枚目を渡せるように、どの札をどんな順で読むか、一緒に考えてくれる？',
+  lesson:'選択率は全体のうち条件に合う割合です。索引や表の統計から仕事の量を見積もり、同じ答えを返す実行計画を比べられます。選択を結合より前に行うと、次へ運ぶ行を減らせることがあります。外部結合では条件の位置によって、対応する行がない側を残せるかが変わります。',
+  scenarios:[
+   {...scenario('16枚の配達札が８頁にあります。日数の索引と荷物の種類の索引は、どちらも１頁です。18日以上は最後の頁の本１枚だけです。漏れなく探し、読む頁を最も少なくする方法は？',accessPathCards,[1],'日数の索引で18日以上の位置を探すと、読む台帳の頁が１頁に絞れます。'),operationTrial:'dm-plan-access-narrow'},
+   {...scenario('今度は２日以上の札を探します。どの札も２日以上です。台帳は８頁あり、索引は別に１頁を読みます。読む頁が最も少ない方法は？',accessPathCards,[0],'どの方法でも全部返すには８頁の台帳を読みます。全件を読むなら、先に索引を開く費用を省けます。'),operationTrial:'dm-plan-access-wide'},
+   {...scenario('台帳は全16行。日数ごとの集計では、０〜４日に３行、５〜９日に５行、10〜14日に５行、15〜19日に３行ありました。各区間の中で行が均等に散らばっていると仮定します。17日以上と見積もる行数と選択率は？',rangeEstimateCards,[0],'最後の区間の５つの日数のうち、17・18・19日の３つが条件に合います。'),operationTrial:'dm-plan-range'},
+   {...scenario('全16行のうち、12日以上の札は８行、薬の札は８行です。２つの条件が独立していると仮定すると、両方に当てはまる札は何行と見積もりますか？',conjunctionEstimateCards,[1],'半分が各条件に当てはまります。割合を掛けて全16行の４分の１を取ります。'),operationTrial:'dm-plan-conjunction'},
+   {...scenario('６行の集荷表と６行の受取表を、同じ村番号で結合します。どちらも村番号は３種類。各番号が均等に現れ、同じ３種類が両方の表にあると仮定すると、全36組のうち何組が残ると見積もりますか？',joinEstimateCards,[1],'均等と仮定すると、右の各行が左と同じ番号になる割合は３分の１です。'),operationTrial:'dm-plan-join-count'},
+   {...scenario('準備済みで、開いている地区へ向かう荷物の番号を集めます。元の計画は村と地区を先に結合し、その結果を配達札と結合してから絞ります。答えを保って、最初の結合から１行ずつ次の結合へ渡すには？',planRewriteCards,[0],'札と地区の条件はそれぞれ先に確かめられます。村番号は最初の結合まで残し、その結果が出るたびに次の結合の左側に渡せます。'),operationTrial:'dm-plan-pipeline'},
+   {...scenario('今度は、準備済みの依頼がない人も名前の一覧に残します。左に人の台帳、右に依頼の台帳を置いて左外部結合するとき、右の「準備済み」という条件はどこに置きますか？',outerRewriteCards,[0],'先に右の台帳を絞ってから左外部結合すれば、準備済みの依頼がない人も依頼欄を空けて残ります。'),operationTrial:'dm-plan-outer'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

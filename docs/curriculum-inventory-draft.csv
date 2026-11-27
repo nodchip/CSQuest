@@ -1039,14 +1039,14 @@ DM-Processing:トピック:KA Core:2c,DM,DM-Processing,トピック,KA Core,2c,S
 DM-Processing:トピック:KA Core:3a,DM,DM-Processing,トピック,KA Core,3a,ヒープファイル,検証済み,`valley-ledger-pages` で空きがあるページに追加し、削除後の再利用、順不同の全頁走査を試す。,coverage-dm-processing.md,13,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:3b,DM,DM-Processing,トピック,KA Core,3b,ハッシュファイル,検証済み,`valley-ledger-indexes` で桶と追加頁に置いた行の本体を取得し、索引で本体のページとスロットを参照する方法と区別する。,coverage-dm-processing.md,14,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4a,DM,DM-Processing,トピック,KA Core,4a,外部整列,検証済み,`valley-query-operators` で初めの列、併合用の入力と出力の枠、併合回数と読書きを試す。,coverage-dm-processing.md,15,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:4b,DM,DM-Processing,トピック,KA Core,4b,選択のアルゴリズム,部分,依頼89で固定索引の候補と２条件の処理を比較。一般の演算や I/O 費用は未評価。,coverage-dm-processing.md,16,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:4b,DM,DM-Processing,トピック,KA Core,4b,選択のアルゴリズム,検証済み,`valley-query-plans` で全件走査と整列した索引による範囲走査で同じ札を抽出する。無関係な索引に頼ると札が漏れる。,coverage-dm-processing.md,16,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4c,DM,DM-Processing,トピック,KA Core,4c,重複除去あり・なしの射影,検証済み,`valley-query-operators` で列の取出し、整列またはハッシュでの重複除去と読み書きを比較する。,coverage-dm-processing.md,17,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4d,DM,DM-Processing,トピック,KA Core,4d,結合：ネステッドループ・ソートマージ・ハッシュ,検証済み,`valley-query-operators` で３方式を操作し、両方に同じ鍵が重複したときの全組を比較する。,coverage-dm-processing.md,18,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:4e,DM,DM-Processing,トピック,KA Core,4e,アルゴリズムの効率分析,検証済み,`valley-query-operators` でメモリの枠数・整列の有無から、整列・射影・結合で読む頁と書く頁を比較する。,coverage-dm-processing.md,19,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:5,DM,DM-Processing,トピック,KA Core,5,問い合わせ変換,部分,依頼664で内部結合の条件移動と左外部結合の違いを比較。一般の等価変換は未評価。,coverage-dm-processing.md,20,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:6a,DM,DM-Processing,トピック,KA Core,6a,アクセス経路,部分,依頼89で４経路の候補数を比較。索引走査の全費用と一般の選択は未評価。,coverage-dm-processing.md,21,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:6b,DM,DM-Processing,トピック,KA Core,6b,実行計画の構築,部分,依頼89の２条件と664の固定計画を実行。任意の計画構築・実最適化器は未評価。,coverage-dm-processing.md,22,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:6c,DM,DM-Processing,トピック,KA Core,6c,選択率の推定,部分,依頼89で既知データの候補数を比較。未知の分布からの推定・誤差は未評価。,coverage-dm-processing.md,23,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:5,DM,DM-Processing,トピック,KA Core,5,問い合わせ変換,検証済み,`valley-query-plans` で内部結合で選択を先に移し、結合キーを保持する。外部結合では条件の位置により残る行が変わる。,coverage-dm-processing.md,20,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6a,DM,DM-Processing,トピック,KA Core,6a,アクセス経路,検証済み,`valley-query-plans` で狭い範囲と広い範囲で、索引と台帳を読む頁数を比較し、正しいアクセス経路を選ぶ。,coverage-dm-processing.md,21,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6b,DM,DM-Processing,トピック,KA Core,6b,実行計画の構築,検証済み,`valley-query-plans` で２つの内部結合を左深木へ移し、準備済みと開いている状態を各入力で絞り、中間の行を順に渡す。,coverage-dm-processing.md,22,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6c,DM,DM-Processing,トピック,KA Core,6c,選択率の推定,検証済み,`valley-query-plans` で等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。,coverage-dm-processing.md,23,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:6d,DM,DM-Processing,トピック,KA Core,6d,索引のみの計画,部分,依頼89で索引への名前追加と頁の可視性の４条件を比較。実際の走査・トランザクションや最適化器は未評価。,coverage-dm-processing.md,24,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:7,DM,DM-Processing,トピック,KA Core,7,並列問い合わせ処理,部分,依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。,coverage-dm-processing.md,25,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:8a,DM,DM-Processing,トピック,KA Core,8a,索引選択,部分,依頼89で固定２条件の候補数を比較。複数の問い合わせ全体と更新費用は未評価。,coverage-dm-processing.md,26,原典照合結果は監査記録参照
@@ -1056,8 +1056,8 @@ DM-Processing:学習成果:KA Core:1,DM,DM-Processing,学習成果,KA Core,1,B+ 
 DM-Processing:学習成果:KA Core:2,DM,DM-Processing,学習成果,KA Core,2,SQL で索引を作る,ゲーム内の代替評価を検証済み,`valley-ledger-indexes` で条件別に村・束数の列順を持つ CREATE INDEX を選ぶ。任意の SQL の作成は評価外。,coverage-dm-processing.md,35,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:3,DM,DM-Processing,学習成果,KA Core,3,外部整列・重複除去・各結合アルゴリズムの手順を示す,ゲーム内の代替評価を検証済み,`valley-query-operators` で外部整列、重複除去、３種類の結合の手順を固定例で選ぶ。自由な説明は評価外。,coverage-dm-processing.md,36,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:4,DM,DM-Processing,学習成果,KA Core,4,各アルゴリズムの I/O 数を導く,ゲーム内の代替評価を検証済み,`valley-query-operators` で整列、射影、ブロック入れ子と２段階ハッシュ、整列済みマージの読み書き数を条件から見積もる。自由な導出は評価外。,coverage-dm-processing.md,37,原典照合結果は監査記録参照
-DM-Processing:学習成果:KA Core:5,DM,DM-Processing,学習成果,KA Core,5,関係代数を左深・パイプライン向けに変換,部分,依頼664で条件の位置を比較。左深木・パイプラインへの一般の変換は未評価。,coverage-dm-processing.md,38,原典照合結果は監査記録参照
-DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選択・結合の選択率を計算,部分,依頼89で既知の８行に対する候補数を調べる。結合の推定や一般の選択率計算は未評価。,coverage-dm-processing.md,39,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:5,DM,DM-Processing,学習成果,KA Core,5,関係代数を左深・パイプライン向けに変換,ゲーム内の代替評価を検証済み,`valley-query-plans` で等価な左深の計画を選び中間の行を一行ずつ渡す。任意の関係代数の記述と変換は評価外。,coverage-dm-processing.md,38,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選択・結合の選択率を計算,ゲーム内の代替評価を検証済み,`valley-query-plans` で範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。,coverage-dm-processing.md,39,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,部分,依頼89で検索列に名前を添え、可視性が確認済みなら元の台帳頁を読まずに返せる固定例を比較。実際の索引作成や一般の設計は未評価。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照

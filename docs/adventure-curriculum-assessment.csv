@@ -957,3 +957,10 @@ DM-Processing:トピック:KA Core:4d,valley-query-operators,検証済み,ネス
 DM-Processing:トピック:KA Core:4e,valley-query-operators,検証済み,結合の比較と入出力を区別し、外部整列、射影、ブロック入れ子、２段階ハッシュ、整列済みマージの費用を見積もる。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:3,valley-query-operators,検証済み,代替評価。整列と併合の順、重複の除去、３種類の結合の手順と、ブロック入れ子の再読を選び、結果を確かめる。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:4,valley-query-operators,検証済み,代替評価。外部整列、投影の重複除去、各結合の読み書き数を与えられた枠数・頁数・仮定で選ぶ。自由な数式と導出は評価外。,docs/valley-query-operators-audit.md,tests/valley-query-operators.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:4b,valley-query-plans,検証済み,全件走査と整列した索引による範囲走査で同じ札を抽出する。無関係な索引に頼ると札が漏れる。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:5,valley-query-plans,検証済み,内部結合で選択を先に移し、結合キーを保持する。外部結合では条件の位置により残る行が変わる。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:6a,valley-query-plans,検証済み,狭い範囲と広い範囲で、索引と台帳を読む頁数を比較し、正しいアクセス経路を選ぶ。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:6b,valley-query-plans,検証済み,２つの内部結合を左深木へ移し、準備済みと開いている状態を各入力で絞り、中間の行を順に渡す。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:6c,valley-query-plans,検証済み,等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:5,valley-query-plans,検証済み,代替評価。等価な左深の計画を選び中間の行を一行ずつ渡す。任意の関係代数の記述と変換は評価外。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:6,valley-query-plans,検証済み,代替評価。範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合

@@ -1,3 +1,4 @@
+import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
 import {runGrowHash,runLeafSteps,runLedgerSqlIndex,runStaticBucket,runTreeDeletion,runTreeSplit} from './valley-ledger-indexes.js';
 import {runBufferMove,runBufferPolicy,runHeapPage,runPageParts,runPageRoom,runStorageChoice} from './valley-ledger-pages.js';
@@ -4881,6 +4882,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-plan-access-narrow':{button:'valley-query-plans-trial',label:'必要な頁を読む',success:'少ない頁で条件に合う荷物を見つけました',run:choice=>runShipmentAccess(choice,18,1)},
+ 'dm-plan-access-wide':{button:'valley-query-plans-trial',label:'台帳全体で試す',success:'索引の１頁を余分に読まずに済みました',run:choice=>runShipmentAccess(choice,2,0)},
+ 'dm-plan-range':{button:'valley-query-plans-trial',label:'見積もりと現物を比べる',success:'区間の中で条件に合う割合を求められました',run:runRangeEstimate},
+ 'dm-plan-conjunction':{button:'valley-query-plans-trial',label:'２つの条件を合わせる',success:'独立と仮定した見積もりを求められました',run:runConjunctionEstimate},
+ 'dm-plan-join-count':{button:'valley-query-plans-trial',label:'同じ番号の組を数える',success:'見積もった組数と実際の組数を比べられました',run:runShipmentJoinEstimate},
+ 'dm-plan-pipeline':{button:'valley-query-plans-trial',label:'札を照合する',success:'札を絞って最初の結果から次へ渡せました',run:runShipmentRewrite},
+ 'dm-plan-outer':{button:'valley-query-plans-trial',label:'一覧に残る人を確かめる',success:'準備済みの依頼がない人も名前を残せました',run:runOuterShipmentRewrite},
  'dm-op-sort':{button:'valley-query-operators-trial',label:'小さな列を整列して合わせる',success:'出力の枠を残して整列できました',run:runExternalOperator},
  'dm-op-sort-cost':{button:'valley-query-operators-trial',label:'初めの列と読み書きを数える',success:'整列に必要な読み書きを求められました',run:runSortCost},
  'dm-op-project':{button:'valley-query-operators-trial',label:'村番号を取り出して並べる',success:'村番号を重複なく並べられました',run:runProjectionOperator},
