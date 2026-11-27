@@ -22,9 +22,10 @@ const groups=[
  {id:'propositions-and-types',title:'証明と型を一緒に組む',quests:['workshop-proofs-as-tools','workshop-counted-vectors']},
  {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes','workshop-parser-directions','workshop-parser-plates','workshop-grammar-repair','workshop-broken-scrolls']},
  {id:'programs-as-data',title:'巻物を別の道具に渡す',quests:['workshop-program-tools','workshop-name-boxes','workshop-binding-paths','workshop-shared-lanterns','workshop-stored-steps','workshop-lantern-procedures','workshop-module-boundaries','workshop-passing-lanterns','workshop-lantern-meanings','workshop-attribute-trees','workshop-nullable-lanterns']},
- {id:'machine-workshop',title:'巻物を機械の命令に直す',quests:['workshop-machine-runes']},
+ {id:'machine-workshop',title:'巻物を機械の命令に直す',quests:['workshop-machine-runes','workshop-execution-plans']},
 ];
 const prerequisites={
+ 'workshop-execution-plans':['workshop-machine-runes'],
  'workshop-machine-runes':['workshop-program-tools','workshop-lantern-meanings'],
  'workshop-nullable-lanterns':['workshop-attribute-trees'],
  'workshop-attribute-trees':['workshop-lantern-meanings'],

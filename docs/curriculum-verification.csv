@@ -1163,3 +1163,6 @@ FPL-Semantics:outcome:non-core:3,workshop-attribute-trees,docs/workshop-attribut
 FPL-Semantics:topic:non-core:4.c,workshop-nullable-lanterns,docs/workshop-nullable-lanterns-audit.md,tests/workshop-nullable-lanterns.test.js,docs/workshop-nullable-lanterns-audit.md
 FPL-Abstraction:topic:non-core:15,workshop-machine-runes,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,docs/workshop-machine-runes-audit.md
 FPL-Translation:topic:cs-core:7,workshop-machine-runes,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,docs/workshop-machine-runes-audit.md
+FPL-Translation:topic:cs-core:1,workshop-execution-plans,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,docs/workshop-execution-plans-audit.md
+FPL-Translation:topic:cs-core:3,workshop-execution-plans,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,docs/workshop-execution-plans-audit.md
+FPL-Translation:outcome:cs-core:1,workshop-execution-plans,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,docs/workshop-execution-plans-audit.md

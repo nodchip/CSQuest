@@ -30,6 +30,7 @@ import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
+import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5087,6 +5088,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-execution-plans-models':{button:'workshop-execution-plans-trial',label:'いつ翻訳するかで方式を分ける',success:'翻訳する時点と、実際に命令を動かす方法を区別しました。',run:workshopExecutionPlansTrials.models.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-execution-plans-costs':{button:'workshop-execution-plans-trial',label:'少ない回数と多い回数の費用を比べる',success:'準備を含む費用と、使うときだけの費用を分けて比べられました。',run:workshopExecutionPlansTrials.costs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-execution-plans-needs':{button:'workshop-execution-plans-trial',label:'使い方に合わせて方式を選ぶ',success:'方式ごとの利点と、同じ条件では得られない場合を見分けました。',run:workshopExecutionPlansTrials.needs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-execution-plans-jit':{button:'workshop-execution-plans-trial',label:'実行時に使った前提と戻り方を確かめる',success:'最適化の前提が変わっても、決まった計算の値を保てました。',run:workshopExecutionPlansTrials.jit.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-machine-runes-code':{button:'workshop-machine-runes-trial',label:'命令の名前と二進の表現を比べる',success:'二台に対応する命令とバイトを区別できました。',run:workshopMachineRunesTrials.code.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-runes-stack':{button:'workshop-machine-runes-trial',label:'仮想機械のスタックを追う',success:'二つの値から積を求め、結果の15が残りました。',run:workshopMachineRunesTrials.stack.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-runes-native':{button:'workshop-machine-runes-trial',label:'CPUのレジスタを追う',success:'この呼出規約で、入力の3から結果の15をレジスタに置けました。',run:workshopMachineRunesTrials.native.run,draw:drawNoticeLogicTable},

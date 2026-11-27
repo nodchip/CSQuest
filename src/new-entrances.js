@@ -30,6 +30,7 @@ import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
+import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4347,6 +4348,16 @@ export const newEntrances={
    {...scenario('WebAssemblyで n が3のとき、local.get 0、i32.const 5、i32.mul の順に何がスタックに残りますか？',workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},
    {...scenario('Windows x86-64の lea eax, [rcx+4*rcx] と ret を通ります。3から求めた結果が、どこに残りますか？',workshopMachineRunesTrials.native.choices,[workshopMachineRunesTrials.native.answer],'入力に使うレジスタと、結果を返すレジスタに注目します。'),operationTrial:'fpl-workshop-machine-runes-native'},
    {...scenario('0、3、7と、32ビットの最大の数で試しました。同じ値になる二台は、同じバイトをそのまま実行できますか？',workshopMachineRunesTrials.execution.choices,[workshopMachineRunesTrials.execution.answer],'同じ関数の動作と、どの実行環境が命令を読めるかを分けます。'),operationTrial:'fpl-workshop-machine-runes-execution'},
+  ]},
+ 'workshop-execution-plans':{region:'workshop',title:'巻物をいつ機械の命令に直すか選ぶ',goal:'一度だけ使う場合と繰り返して使う場合を比べ、実行中の翻訳が戻る条件も調べよう。',person:'lira',
+  endingAlt:'旅人が、先に写した命令の板、読むたび使う巻物、何度も使う所だけ写した板を木の机で比べている。',
+  intro:'灯りの巻物を、祭りに来た人が一度だけ使う場合と、工房で繰り返し使う場合があります。巻物をいつ翻訳すれば作り手と使う人に合うか、同じ費用の決まりにそろえて比べてください。',
+  lesson:'事前コンパイルは実行前に対象向けの命令を作ります。インタプリタは実行しながら木や命令を読みます。JITは実行中の情報を使い、よく使う処理をその場で翻訳できます。翻訳の準備、繰り返しの回数、必要な記憶、前提が変わる場合を比べて方式を選びます。',
+  scenarios:[
+   {...scenario('事前コンパイル、インタプリタ、JITでは、どこで翻訳し、どの形を実行しますか？',workshopExecutionPlansTrials.models.choices,[workshopExecutionPlansTrials.models.answer],'配る前、読み進めるとき、何度か実行したあとを分けます。'),operationTrial:'fpl-workshop-execution-plans-models'},
+   {...scenario('解釈なら1回5、事前翻訳に10と読み込み2が要り実行は1回1、JITは最初の3回を解釈して4回目から翻訳費用4と実行1を使います。1回だけの費用はどうなりますか？',workshopExecutionPlansTrials.costs.choices,[workshopExecutionPlansTrials.costs.answer],'事前翻訳を使う人が行う場合と、済んだものを受け取る場合も分けます。'),operationTrial:'fpl-workshop-execution-plans-costs'},
+   {...scenario('工房で何度も回す計算と、一度だけ読み、すぐ終える計算があります。どんな条件を比べる必要がありますか？',workshopExecutionPlansTrials.needs.choices,[workshopExecutionPlansTrials.needs.answer],'初めに費用を払う時点、実行環境、使う記憶に注目します。'),operationTrial:'fpl-workshop-execution-plans-needs'},
+   {...scenario('同じ形の箱を何度も渡してから、装飾欄が増えた箱を渡しました。最適化された処理は、どのように結果を保ちますか？',workshopExecutionPlansTrials.jit.choices,[workshopExecutionPlansTrials.jit.answer],'いつ速い処理を使ってよいか、その条件から外れた場合を考えます。'),operationTrial:'fpl-workshop-execution-plans-jit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1737,3 +1737,6 @@ FPL-Semantics:学習成果:Non-core:3,workshop-attribute-trees,検証済み,型�
 FPL-Semantics:トピック:Non-core:4c,workshop-nullable-lanterns,検証済み,Nullable参照と分岐の状態、NotNullWhenの条件付き注釈、警告が出ない不整合の実行時挙動を比較する。,docs/workshop-nullable-lanterns-audit.md,tests/workshop-nullable-lanterns.test.js,実装時の教材照合
 FPL-Abstraction:トピック:Non-core:15,workshop-machine-runes,検証済み,WebAssemblyとx86-64の命令の名前・16進と2進のバイト・スタックまたはレジスタ上の実行を照合する。,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,実装時の教材照合
 FPL-Translation:トピック:CS Core:7,workshop-machine-runes,検証済み,同じCの関数をWindowsのCPU命令とWebAssemblyに翻訳し、異なる処理から同じ32ビット結果を求める。,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:1,workshop-execution-plans,検証済み,先に翻訳する実行、読み解く実行、稼働中に翻訳する実行の時点・出力・動作を比較する。,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:3,workshop-execution-plans,検証済み,初回の負担・繰り返し・対象への配布、翻訳コードの記憶と前提の違いを比較する。,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:1,workshop-execution-plans,検証済み,同じ仮の費用の設定で三方式の短・長の負担を照合し、実行時の前提が外れたときの動作を選ぶ。,docs/workshop-execution-plans-audit.md,tests/workshop-execution-plans.test.js,実装時の教材照合
