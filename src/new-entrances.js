@@ -1,3 +1,4 @@
+import {batchFitCards,combineCards,incrementalCards,mapStageCards,parallelScaleCards,secondPassCards} from './valley-map-reduce.js';
 import {dataKindCards,documentCrudCards,documentFitCards,documentStoreCards,keyedCards,nestedSchemaCards} from './valley-document-model.js';
 import {badgeModelCards,conceptualPartsCards,diagramCards,modelPartsCards,questModelCards,villageModelCards} from './valley-er-model.js';
 import {parcelAnomalyCards,parcelAtomicCards,parcelLayoutCards,parcelNormalCards,shelfLayoutCards} from './valley-ledger-normalization.js';
@@ -833,6 +834,18 @@ export const newEntrances={
    {...scenario('村名と配達一覧は必須で、配達が０件でも構いません。配達ごとに薬草名と０以上の整数の束数を入れます。備考はなくてもよく、あれば文字で書きます。定める規則を４つ選びましょう。',nestedSchemaCards,[0,1,2,3],'外側の項目、配達１件ずつの項目、束数の型と範囲、任意の備考の型を分けて考えます。'),operationTrial:'dm-doc-schema'},
    {...scenario('一つの窓口では少数の明細を村ごとに一緒に読みます。別の窓口では、全村の薬草を種類別に集計し、村の表に存在するかも確かめます。アプリの処理に合った考え方はどれですか？',documentFitCards,[1],'いつも一緒に読むまとまりと、ほかの表を使う条件の違いを考えましょう。'),operationTrial:'dm-doc-fit'},
    {...sequence('控え番号 P4 の新しい控えを０束で作って読み、２束に変更してから削除します。最後に同じ番号をもう一度読み、残っていないことを確かめましょう。',documentCrudCards,[2,0,3,1,4],'控えを作れば読取りと変更ができ、削除した後は同じ番号で探しても見つからなくなります。'),operationTrial:'dm-doc-crud'},
+  ]},
+ 'valley-map-reduce':{region:'valley',title:'いくつもの配達台帳を分担して集計する',goal:'分割と集約の順を決め、あとから届いた札を重複なく足す',person:'yuno',
+  endingAlt:'谷の係が机ごとに薬草の配達札を分け、ユノと旅人が結果を一冊の台帳にまとめる',
+  intro:'村の配達札が増えて、集計を一人で終えるには時間がかかるの。別々の机に分けて、同じ薬草の結果をあとで集めよう。すでに集計した札も伝令が持ってくるから、数え直しにも気を付けてね。',
+  lesson:'MapReduce では入力を分けてキーと値に変換し、同じキーの値を集めて処理します。手元の合計と件数を先にまとめたり、次の集計へ渡したりできます。新しい記録を足すときは、同じ札を二度取り込まないようにします。',
+  scenarios:[
+   {...sequence('７枚の配達札を複数の係が分担し、同じ薬草の束数と件数を一つの集計係に集めます。分けてから集約するまでの札を置きましょう。',mapStageCards,[1,3,0,2],'先に入力を分け、各係で薬草名と束数の組を作ります。同じ薬草を集めてから合計します。'),operationTrial:'dm-map-stages'},
+   {...scenario('薄荷は片方の束に３件・８束、もう片方に１件・12束ありました。手元でまとめてから、１件あたりの束数を正しく求められる方法はどれですか？',combineCards,[1],'各係の平均には異なる件数が含まれます。全体の束数を全体の件数で割りましょう。'),operationTrial:'dm-map-combine'},
+   {...scenario('今度は、村ごとに薬草別の小計と、すべての薬草を合わせた束数を両方残します。集計を二段階にする方法を選びましょう。',secondPassCards,[1],'先に薬草だけでまとめると、どの村の配達だったかが失われます。'),operationTrial:'dm-map-second'},
+   {...scenario('昨日の集計まで終わりました。遅れて届いた P8 は新しい札で、P2 は昨日も数えた札です。昨日の集計を使い、追加分だけを正しく足すにはどうしますか？',incrementalCards,[2],'処理済みの札の番号を調べ、すでに数えた分をもう一度足さないようにします。'),operationTrial:'dm-map-increment'},
+   {...scenario('同じ数の札を多くの係で処理する場合と、札を増やして係も同じ比率で増やす場合を比べます。スピードアップとスケールアップを正しく説明している札はどれですか？',parallelScaleCards,[0],'仕事量を固定する場合と、仕事量も増やす場合を区別します。'),operationTrial:'dm-map-scale'},
+   {...scenario('窓口では１枚の控えを番号ですぐ探せるようにしたいそうです。別の担当は、毎晩すべての配達を薬草ごとに集計します。二つの仕事に合う方法を選びましょう。',batchFitCards,[0],'１まいの検索と全件集計では、読む記録の範囲が異なります。'),operationTrial:'dm-map-fit'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

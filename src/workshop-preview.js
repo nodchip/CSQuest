@@ -1,3 +1,4 @@
+import {runMapCombine,runMapFit,runMapIncrement,runMapScale,runMapSecondPass,runMapStages} from './valley-map-reduce.js';
 import {runDataKinds,runDocumentCrud,runDocumentFit,runDocumentStore,runKeyedStorage,runNestedSchema} from './valley-document-model.js';
 import {drawErDiagram,runConceptualParts,runDiagramChoice,runModelParts,runRelationalModel} from './valley-er-model.js';
 import {runParcelAnomalies,runParcelAtomic,runParcelLayout,runParcelNormal,runShelfLayout,runShelfNormal,runSingleKeyNormal} from './valley-ledger-normalization.js';
@@ -4877,6 +4878,12 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-map-stages':{button:'valley-map-reduce-trial',label:'選んだ順で集計する',success:'分担した集計を薬草ごとにまとめられました',run:runMapStages},
+ 'dm-map-combine':{button:'valley-map-reduce-trial',label:'１件あたりの束数を出す',success:'件数の違いを含めて平均を出せました',run:runMapCombine},
+ 'dm-map-second':{button:'valley-map-reduce-trial',label:'１回目の集計を次に渡す',success:'薬草別と村全体の束数をそれぞれ出せました',run:runMapSecondPass},
+ 'dm-map-increment':{button:'valley-map-reduce-trial',label:'遅れて届いた札を反映する',success:'同じ札を二度数えずに追加できました',run:runMapIncrement},
+ 'dm-map-scale':{button:'valley-map-reduce-trial',label:'係の数と集計時間を比べる',success:'時間と処理できる量の違いが分かりました',run:runMapScale},
+ 'dm-map-fit':{button:'valley-map-reduce-trial',label:'１枚の検索と全件集計を試す',success:'検索と集計に合う方法をそれぞれ選べました',run:runMapFit},
  'dm-doc-kinds':{button:'valley-document-model-trial',label:'３種類の記録を比べる',success:'表・入れ子・報告文の違いが分かりました',run:runDataKinds},
  'dm-doc-store':{button:'valley-document-model-trial',label:'東の村の文書を読む',success:'東の村の配達を一つの文書で読めました',run:runDocumentStore},
  'dm-doc-key':{button:'valley-document-model-trial',label:'控え番号 P2 で取得する',success:'番号に対応する控えを取得できました',run:runKeyedStorage},

@@ -963,7 +963,7 @@ DM-Core:トピック:CS Core:3,DM,DM-Core,トピック,CS Core,3,問い合わせ
 DM-Core:トピック:CS Core:4,DM,DM-Core,トピック,CS Core,4,アーキテクチャ、データ独立性と抽象化,検証済み,公開ビューと内部表を区別し、表の分割と索引の変更の前後で同じ問い合わせを実行する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,14,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:5,DM,DM-Core,トピック,CS Core,5,取引管理,検証済み,`valley-transaction-rules` で ACID、確定と取消し、並行する読取り、直列化に失敗した取引の再試行を扱う。,coverage-dm-core.md,15,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:6,DM,DM-Core,トピック,CS Core,6,正規化,検証済み,`valley-ledger-normalization` で重複の異常、１欄１値、候補キーと従属性、無損失の分解と正規形を比較する。,coverage-dm-core.md,16,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:7,DM,DM-Core,トピック,CS Core,7,大量データの管理、NoSQL・MapReduce 等,部分,依頼130で分担と小計、189〜191で鍵・文書や複製・分割の固定例。実際の大規模基盤と MapReduce は未評価。,coverage-dm-core.md,17,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:7,DM,DM-Core,トピック,CS Core,7,大量データの管理、NoSQL・MapReduce 等,検証済み,`valley-map-reduce` で番号の１件取得と全体の分割・並列集計を比べる。先行の文書教材で保存のまとまりも試す。,coverage-dm-core.md,17,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみによるアプリケーションの支援,検証済み,`valley-document-model` で控え番号をキーに、作成、読取り、更新、削除と、存在しない番号を探す操作を試す。,coverage-dm-core.md,18,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,部分,依頼190・193・293・294で複製、集合の重なり、取引と結合の固定模型。実際の分散 DB・クラウドは未評価。,coverage-dm-core.md,19,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,検証済み,`valley-document-model` で固定表、JSON の入れ子、自由な文章の形と、束数を読む方法を比べる。,coverage-dm-core.md,20,原典照合結果は監査記録参照
@@ -976,7 +976,7 @@ DM-Core:学習成果:CS Core:4,DM,DM-Core,学習成果,CS Core,4,データ独立
 DM-Core:学習成果:CS Core:5,DM,DM-Core,学習成果,CS Core,5,選択・射影・結合を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で４つの句を順に置き、村名と10束以上の配達数量を取り出す。構文の自由記述は評価外。,coverage-dm-core.md,32,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:6,DM,DM-Core,学習成果,CS Core,6,正しい取引管理の４性質を列挙,ゲーム内の代替評価を検証済み,依頼 `valley-transaction-rules` と1225で四つの性質を違反例と対策に対応づける。自由な列挙は評価外。,coverage-dm-core.md,33,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:7,DM,DM-Core,学習成果,CS Core,7,繰返しデータを排除する利点を説明,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で更新・挿入・削除の異常を識別し、分解後と比べる。自由な説明は評価外。,coverage-dm-core.md,34,原典照合結果は監査記録参照
-DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の並列処理を概説,部分,依頼130で４箱を２人に分け小計を集約。実基盤や一般の処理は未評価。,coverage-dm-core.md,35,原典照合結果は監査記録参照
+DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の並列処理を概説,ゲーム内の代替評価を検証済み,`valley-map-reduce` で分割、Map、Shuffle、Reduce と手元での部分集計を操作する。自由な概説は評価外。,coverage-dm-core.md,35,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:9,DM,DM-Core,学習成果,CS Core,9,構造化と半構造・非構造データの違いを評価,ゲーム内の代替評価を検証済み,`valley-document-model` で三つの形式の違いと、同じように集計できるかを判定する。自由な説明は評価外。,coverage-dm-core.md,36,原典照合結果は監査記録参照
 DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理、確認・報告、保管・検索、廃棄,部分,122で配達数を記録・集計・報告・保管・読出し・削除。1224で２事例の再集計と保管継続も操作。実データの消去、法的義務や一般の事例は未評価。,coverage-dm-data.md,9,原典照合結果は監査記録参照
 DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,完了,原典が列挙する５段階の識別を122と1224で扱う。1224は２事例・14場面で段階と行動を選び、誤答から再挑戦・途中再開できる。自由記述や実務上の判断能力は直接評価しない。,coverage-dm-data.md,15,原典照合結果は監査記録参照
@@ -986,7 +986,7 @@ DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,
 DM-Distributed:トピック:Non-core:1d,DM,DM-Distributed,トピック,Non-core,1d,同種・異種の解決策,部分,1123で同じ台帳間の接続と異なる台帳向けの仲介を比較。実製品の変換・互換性は未評価。,coverage-dm-distributed.md,10,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1e,DM,DM-Distributed,トピック,Non-core,1e,クライアント・サーバー型分散 DB,部分,1123で依頼人・受付サーバー・遠隔サーバーの読取りを追う。実ネットワークと一般の構成は未評価。,coverage-dm-distributed.md,11,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,部分,1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
-DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,部分,130で固定の分担・集約、285で累積和を操作。実 DB の評価と規模拡大の一般分析は未評価。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,検証済み,`valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,部分,89で固定された頁の退去拒否と変更頁の書戻し・入替えを操作。一般の置換方式や実 DBMS は未評価。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2a,DM,DM-Internals,トピック,KA Core,2a,分離水準,検証済み,`valley-transaction-rules` で標準と PostgreSQL の水準、未確定読取り、反復不能読取り、ファントム、直列化異常を固定例で比較する。,coverage-dm-internals.md,10,原典照合結果は監査記録参照
@@ -1028,7 +1028,7 @@ DM-NoSQL:トピック:Non-core:3,DM,DM-NoSQL,トピック,Non-core,3,保存方�
 DM-NoSQL:トピック:Non-core:4,DM,DM-NoSQL,トピック,Non-core,4,分割と複製,部分,190で２複製への配送、191で２棚の分割を操作。実際の方式や運用は未評価。,coverage-dm-nosql.md,12,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:5,DM,DM-NoSQL,トピック,Non-core,5,グラフ DB,部分,192で有向ラベル付き関係を２段階たどる。問合せ言語と実 DB は未評価。,coverage-dm-nosql.md,13,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:6,DM,DM-NoSQL,トピック,Non-core,6,更新・読取り、クォーラムと CAP,部分,190で分断中の古い応答・待機、193で書込みと読取りの重なりを比較。一般の証明・同時更新は未評価。,coverage-dm-nosql.md,14,原典照合結果は監査記録参照
-DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce と段階的処理,部分,130で分担した小計を集約。実基盤と増分処理は未評価。,coverage-dm-nosql.md,15,原典照合結果は監査記録参照
+DM-NoSQL:トピック:Non-core:7,DM,DM-NoSQL,トピック,Non-core,7,MapReduce と段階的処理,検証済み,`valley-map-reduce` でMapReduce の振り分けを操作し、二段階の集計と再送を除いた追加更新を試す。,coverage-dm-nosql.md,15,原典照合結果は監査記録参照
 DM-NoSQL:トピック:Non-core:8,DM,DM-NoSQL,トピック,Non-core,8,クラウド保存等の事例と NoSQL が不適な場合,部分,189で架空の箱を比較し、S3 の鍵と DynamoDB の複数項目取引を参照。実サービスの操作や実際の要件に基づく製品選択は未評価。,coverage-dm-nosql.md,16,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:1,DM,DM-NoSQL,学習成果,KA Core,1,関係 DB より NoSQL を使う用途を設計,ゲーム内の代替評価を検証済み,`valley-document-model` で限定された明細を村ごとに一緒に読む用途と、表をまたぐ照会を比較して方式を選ぶ。,coverage-dm-nosql.md,22,原典照合結果は監査記録参照
 DM-NoSQL:学習成果:KA Core:2,DM,DM-NoSQL,学習成果,KA Core,2,キー・バリューと文書モデルの特徴を説明,ゲーム内の代替評価を検証済み,`valley-document-model` でキーの一意性と取得、文書の項目と入れ子を使う問合せの違いを確認する。,coverage-dm-nosql.md,23,原典照合結果は監査記録参照

@@ -10,7 +10,7 @@
 | 1d | Non-core | 同種・異種の解決策 | 部分 | 1123で同じ台帳間の接続と異なる台帳向けの仲介を比較。実製品の変換・互換性は未評価。 |
 | 1e | Non-core | クライアント・サーバー型分散 DB | 部分 | 1123で依頼人・受付サーバー・遠隔サーバーの読取りを追う。実ネットワークと一般の構成は未評価。 |
 | 2a | Non-core | 共有メモリ・共有ディスク・共有なし | 部分 | 1122で２書記のメモリ・保存棚の共有と通信を比較。実構成・性能や障害時の挙動は未評価。 |
-| 2b | Non-core | 速度向上・規模拡大と MapReduce | 部分 | 130で固定の分担・集約、285で累積和を操作。実 DB の評価と規模拡大の一般分析は未評価。 |
+| 2b | Non-core | 速度向上・規模拡大と MapReduce | 検証済み | `valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。 |
 | 2c | Non-core | 複製と弱い整合性 | 部分 | 190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。 |
 
 依頼293・294の前提と参考は [DM-Distributed](dm-distributed.md)、190・191・193は [DM-NoSQL](dm-nosql.md) を参照。`tests/two-phase-commit.test.js`、`tests/distributed-join.test.js`、`tests/replica-lag.test.js`、`tests/shard-routing.test.js`、`tests/quorum.test.js` は各固定模型を検査する。
@@ -20,3 +20,5 @@
 依頼1123は [Oracle の分散データベース](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/admin/distributed-database-concepts.html) と[異種接続](https://docs.oracle.com/en/database/oracle/oracle-database/19/heter/address-synchronous-information-integration.html)を参考に、依頼人・受付・遠隔先を経由する２台帳の読取りを扱う。異種の仲介と遠隔停止を固定例で比較し、遠隔から値を得られなければ受付は合計を返さない。模型上の真値は学習者に示すが、受付には問い合わせ前の遠隔値がない。実製品の変換、同時更新、一貫性や実ネットワークは評価しない。`tests/federated-db.test.js` は成功・接続不一致・停止・途中復元を検査する。
 
 遠征1124は1123の異種接続と294の疎な注文の分散結合を再利用し、接続、全行転送と番号による絞込み、結果の報告をつなぐ。２方式はともに３行を返し、番号１個とデータ１行を等しい費用とする仮定では転送数は６と４。`tests/distributed-data-journey.test.js` は誤った接続・選択からの修正、途中復元と結果を検査する。固定例であり、一般の通信量・実行時間、実 DB の接続や性能を示さない。データ管理の「二つの村の分散台帳」は、基礎から分割・複製・接続・結合と遠征をたどる任意の道であり、単位の全範囲を網羅するものではない。
+
+依頼 `valley-map-reduce` の操作、SQLite 照合、評価の限界は[いくつもの配達台帳を分担して集計する](valley-map-reduce-audit.md)を参照。

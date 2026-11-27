@@ -352,3 +352,7 @@ DM-NoSQL:topic:ka-core:2,valley-document-model,docs/valley-document-model-audit.
 DM-NoSQL:outcome:ka-core:1,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
 DM-NoSQL:outcome:ka-core:2,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
 DM-Unstructured:topic:non-core:2,valley-document-model,docs/valley-document-model-audit.md,tests/valley-document-model.test.js,docs/valley-document-model-audit.md
+DM-Core:topic:cs-core:7,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
+DM-Core:outcome:cs-core:8,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
+DM-NoSQL:topic:non-core:7,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
+DM-Distributed:topic:non-core:2.b,valley-map-reduce,docs/valley-map-reduce-audit.md,tests/valley-map-reduce.test.js,docs/valley-map-reduce-audit.md
