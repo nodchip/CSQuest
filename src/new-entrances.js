@@ -77,6 +77,7 @@ import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
+import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3144,6 +3145,18 @@ export const newEntrances={
    {...scenario('真空管を使った装置と、トランジスターの回路を試した TRADIC の資料を比べます。計算する部品の変化から何を調べますか？',archiveEarlyComputersTrials.switch.choices,[archiveEarlyComputersTrials.switch.answer],'素子で何を切り替え、回路の大きさや使う電力がどう違うかを考えます。'),operationTrial:'archive-early-computers-switch'},
    {...scenario('大きさと性能が違う機種に、同じ命令を使う製品群を作った IBM の資料があります。利用する組織の仕事はどう変わりますか？',archiveEarlyComputersTrials.compatible.choices,[archiveEarlyComputersTrials.compatible.answer],'製品の性能や価格の違いと、共通の命令を使うことを区別します。'),operationTrial:'archive-early-computers-compatible'},
    {...scenario('数を処理する機械が広がった歴史を、部品の展示だけでなく、作る人や使う人が分かるようにします。どんな並べ方がよいですか？',archiveEarlyComputersTrials.exhibit.choices,[archiveEarlyComputersTrials.exhibit.answer],'どんな課題があり、誰が何を工夫したかを資料で確かめます。'),operationTrial:'archive-early-computers-exhibit'},
+  ]},
+ 'archive-personal-computers':{region:'archive',title:'一人の机で計算する道具を展示する',goal:'端末、ソフトウェアと暮らしの使い方がどう広がったか調べる',person:'aoi',
+  endingAlt:'アオイと来館者が木の机に置いた計算機と窓の表示を見ながら、手で書いた帳面と比べる',
+  intro:'一つの部屋に置く装置から、机に置いて使う道具へ、計算機の展示が移ります。小さくなった部品のほかに、操作や仕事のしかたを変えたものを探しましょう。',
+  lesson:'小さい処理装置、周辺機器、OS とアプリで、個人が結果を見ながら仕事を進められるようになりました。操作やプログラムの考え方も変化しました。部品の数が増える傾向と、使う人の仕事が同じ速さで変わるかは、別に確かめます。',
+  scenarios:[
+   {...scenario('一人の机に計算機を置けるようになった時、処理する部品だけで仕事はできるでしょうか。机で使う環境について何を展示しますか？',archivePersonalComputersTrials.ecosystem.choices,[archivePersonalComputersTrials.ecosystem.answer],'計算、入力、出力、記録をする装置とソフトウェアを考えます。'),operationTrial:'archive-personal-computers-ecosystem'},
+   {...scenario('共用の部屋に帳面を持ち込んでいた人が、机で同じ帳面を使えるようになりました。どんな仕事が変わり、新しく調べることが出ましたか？',archivePersonalComputersTrials.daily.choices,[archivePersonalComputersTrials.daily.answer],'数字を直す速さのほか、控えや費用、道具がある場所を比べます。'),operationTrial:'archive-personal-computers-daily'},
+   {...scenario('画面の窓を選んで文書を操作する道具が展示に加わります。研究と、市販された道具の記録をどのように並べますか？',archivePersonalComputersTrials.graphical.choices,[archivePersonalComputersTrials.graphical.answer],'試作したものと、職場や家庭で使えるようにしたものを比べます。'),operationTrial:'archive-personal-computers-graphical'},
+   {...scenario('画面で押したものに応じて、違う仕事が始まります。対象を組み合わせる考え方と、手順を順に書く考え方を、展示でどう比べますか？',archivePersonalComputersTrials.paradigm.choices,[archivePersonalComputersTrials.paradigm.answer],'何を一つの単位にし、操作で何が起きると考えたかを調べます。'),operationTrial:'archive-personal-computers-paradigm'},
+   {...scenario('小さな部品の数は増えていくと予測されたそうです。すべての仕事の速さも同じ割合で良くなると説明できますか？',archivePersonalComputersTrials.growth.choices,[archivePersonalComputersTrials.growth.answer],'予測した量と、仕事をする速さや電力が変わる理由を分けます。'),operationTrial:'archive-personal-computers-growth'},
+   {...scenario('古い道具には、1999年を99と書く記録が残っています。100年の区切りで何を調べれば、日付が関係する仕事を続けられますか？',archivePersonalComputersTrials.dates.choices,[archivePersonalComputersTrials.dates.answer],'保存している値、年の比べ方、別の装置へ渡した記録を見ます。'),operationTrial:'archive-personal-computers-dates'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

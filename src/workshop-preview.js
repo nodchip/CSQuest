@@ -77,6 +77,7 @@ import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
+import {archivePersonalComputersTrials} from './archive-personal-computers.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4984,6 +4985,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-personal-computers-ecosystem':{button:'archive-personal-computers-trial',label:'机で仕事に使うための組み合わせを考える',success:'部品とソフトウェアが仕事の広がりに関わると分かりました',run:archivePersonalComputersTrials.ecosystem.run,draw:drawNoticeLogicTable},
+ 'archive-personal-computers-daily':{button:'archive-personal-computers-trial',label:'帳面を使う場所と仕事の前後を比べる',success:'手元でできる仕事と、記録を守る仕事の変化を調べられました',run:archivePersonalComputersTrials.daily.run,draw:drawNoticeLogicTable},
+ 'archive-personal-computers-graphical':{button:'archive-personal-computers-trial',label:'画面で選ぶ操作の研究と製品を比べる',success:'操作の研究と、利用できる形になったことを分けて紹介できました',run:archivePersonalComputersTrials.graphical.run},
+ 'archive-personal-computers-paradigm':{button:'archive-personal-computers-trial',label:'手順を作る考え方と画面の操作を結び付ける',success:'一つの作り方だけではなかったことを説明できました',run:archivePersonalComputersTrials.paradigm.run},
+ 'archive-personal-computers-growth':{button:'archive-personal-computers-trial',label:'集積回路についての予測と仕事の速さを比べる',success:'何を予測したかと、別に調べる条件を見分けられました',run:archivePersonalComputersTrials.growth.run,draw:drawNoticeLogicTable},
+ 'archive-personal-computers-dates':{button:'archive-personal-computers-trial',label:'2000年をまたぐ記録の意味と試し方を調べる',success:'画面の表示と実際に働く仕組みを両方確かめられました',run:archivePersonalComputersTrials.dates.run},
+
  'archive-early-computers-codebreakers':{button:'archive-early-computers-trial',label:'違う場所で行った研究と仕事を照合する',success:'先に調べた人と装置を使った人の役割を記録できました',run:archiveEarlyComputersTrials.codebreakers.run,draw:drawNoticeLogicTable},
  'archive-early-computers-eniac':{button:'archive-early-computers-trial',label:'部品と、計算を準備する人の仕事を考える',success:'装置を使えるようにする手順の貢献にも気づけました',run:archiveEarlyComputersTrials.eniac.run,draw:drawNoticeLogicTable},
  'archive-early-computers-census':{button:'archive-early-computers-trial',label:'統計の仕事と新しい装置を照合する',success:'装置を使った組織の目的と技術を結び付けられました',run:archiveEarlyComputersTrials.census.run,draw:drawNoticeLogicTable},

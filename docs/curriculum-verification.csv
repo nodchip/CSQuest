@@ -875,3 +875,4 @@ SEP-Context:outcome:ka-core:11,guide-network-access,docs/guide-network-access-au
 SEP-History:topic:ka-core:3,archive-calculation-instruments,docs/archive-calculation-instruments-audit.md,tests/archive-calculation-instruments.test.js,docs/archive-calculation-instruments-audit.md
 SEP-History:topic:ka-core:4,archive-early-computers,docs/archive-early-computers-audit.md,tests/archive-early-computers.test.js,docs/archive-early-computers-audit.md
 SEP-History:outcome:ka-core:4,archive-early-computers,docs/archive-early-computers-audit.md,tests/archive-early-computers.test.js,docs/archive-early-computers-audit.md
+SEP-History:topic:ka-core:5,archive-personal-computers,docs/archive-personal-computers-audit.md,tests/archive-personal-computers.test.js,docs/archive-personal-computers-audit.md

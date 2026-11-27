@@ -3342,7 +3342,7 @@ SEP-History:トピック:CS Core:1,SEP,SEP-History,トピック,CS Core,1,ハー
 SEP-History:トピック:CS Core:2,SEP,SEP-History,トピック,CS Core,2,現在・異なる社会的文脈・将来における歴史の役割,部分,依頼363で人々の仕事と組織の目的に触れる。複数の社会的文脈と現在・将来への影響の比較は未対応,coverage-sep-history.md,10,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:3,SEP,SEP-History,トピック,KA Core,3,デジタル以前,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,coverage-sep-history.md,11,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:4,SEP,SEP-History,トピック,KA Core,4,初期の現代計算機,検証済み,ボンブの先行研究・設計と運用、ENIAC の回路と計算準備、UNIVAC I の調査集計、TRADIC、IBMのSystem/360とOS/360を比べる。,coverage-sep-history.md,12,原典照合結果は監査記録参照
-SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,未照合,対応例を要照合。,coverage-sep-history.md,13,原典照合結果は監査記録参照
+SEP-History:トピック:KA Core:5,SEP,SEP-History,トピック,KA Core,5,PC の時代,検証済み,マイクロプロセッサー、周辺機器、OS とアプリ、公開仕様、GUI の研究と製品、ムーアの法則と実行性能の違いを調べる。,coverage-sep-history.md,13,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:6,SEP,SEP-History,トピック,KA Core,6,インターネットの時代,部分,依頼363で1989年の Web 提案を紹介。ネットワーク、標準、ブラウザーなどの発展は未対応,coverage-sep-history.md,14,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:7,SEP,SEP-History,トピック,KA Core,7,モバイル・クラウドの時代,未照合,対応例を要照合。,coverage-sep-history.md,15,原典照合結果は監査記録参照
 SEP-History:トピック:KA Core:8,SEP,SEP-History,トピック,KA Core,8,AI の時代,部分,依頼363で1955・1980・2012・2017年の４つの文献を扱う。多様な研究系統や社会的文脈を含む時代全体は未対応,coverage-sep-history.md,16,原典照合結果は監査記録参照
