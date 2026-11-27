@@ -81,6 +81,7 @@ import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
+import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4995,6 +4996,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-training-sources-provenance':{button:'guide-training-sources-trial',label:'届いた資料の出所と使える条件を調べる',success:'資料から何に使えるかを確かめられました',run:guideTrainingSourcesTrials.provenance.run,draw:drawNoticeLogicTable},
+ 'sep-guide-training-sources-permission':{button:'guide-training-sources-trial',label:'学習資料ごとの用途を照合する',success:'許される用途と保留する資料を区別できました',run:guideTrainingSourcesTrials.permission.run,draw:drawNoticeLogicTable},
+ 'sep-guide-training-sources-stages':{button:'guide-training-sources-trial',label:'資料を集める段階と図を配る段階で調べる',success:'許諾や確認が必要な行為を段階ごとに分けられました',run:guideTrainingSourcesTrials.stages.run,draw:drawNoticeLogicTable},
+ 'sep-guide-training-sources-checks':{button:'guide-training-sources-trial',label:'できた図を元の作品と照合する',success:'許諾の範囲や似た表現を確認できました',run:guideTrainingSourcesTrials.checks.run,draw:drawNoticeLogicTable},
+ 'sep-guide-training-sources-law':{button:'guide-training-sources-trial',label:'法域と提供者に求められることを区別する',success:'使う資料と事業者への要件を混ぜずに調べられました',run:guideTrainingSourcesTrials.law.run,draw:drawNoticeLogicTable},
+ 'sep-guide-training-sources-defend':{button:'guide-training-sources-trial',label:'計画の根拠と残る確認を伝える',success:'どんな資料をどの条件で使うか説明できました',run:guideTrainingSourcesTrials.defend.run,draw:drawNoticeLogicTable},
+
  'sep-guide-source-review-attribution':{button:'guide-source-review-trial',label:'引用、言い換え、著者、出典を比べる',success:'文の一致以外にも調べることがあると分かりました',run:guideSourceReviewTrials.attribution.run,draw:drawNoticeLogicTable},
  'sep-guide-source-review-thresholds':{button:'guide-source-review-trial',label:'しきい値と二つの誤りを比べる',success:'印を間違えた場合と、見逃した場合を分けられました',run:guideSourceReviewTrials.thresholds.run,draw:drawNoticeLogicTable},
  'sep-guide-source-review-methods':{button:'guide-source-review-trial',label:'違う検出方法で何が分かるかを調べる',success:'道具ごとに探せることと分からないことを比べられました',run:guideSourceReviewTrials.methods.run,draw:drawNoticeLogicTable},

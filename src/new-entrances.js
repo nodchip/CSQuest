@@ -81,6 +81,7 @@ import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
+import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3290,6 +3291,18 @@ export const newEntrances={
    {...scenario('印が付いた報告の人と、共同で作った別の人が説明したいそうです。どのように確認し、結果を伝えますか？',guideSourceReviewTrials.dueProcess.choices,[guideSourceReviewTrials.dueProcess.answer],'機械の印、資料を確認した結果、本人が伝えたいことを区別します。'),operationTrial:'sep-guide-source-review-dueProcess'},
    {...scenario('報告にまだ公開していない資料や書いた人の名前が含まれます。外の仕組みで照合する場合、何を決めて伝えますか？',guideSourceReviewTrials.records.choices,[guideSourceReviewTrials.records.answer],'目的、誰がどこまで保管するか、他の用途で使うかを考えます。'),operationTrial:'sep-guide-source-review-records'},
    {...scenario('修正する報告と、表示が適切だった報告を区別しました。公開前に何を確かめ、相談はどう受けますか？',guideSourceReviewTrials.assure.choices,[guideSourceReviewTrials.assure.answer],'実際の出典と貢献、利用許諾、結果を調べ直す手段を考えます。'),operationTrial:'sep-guide-source-review-assure'},
+  ]},
+ 'guide-training-sources':{region:'guide',title:'案内図を作る仕組みが学ぶ資料を選ぶ',goal:'学習や公開で使う資料の条件と、できた図について確かめることを決める',person:'marta',
+  endingAlt:'マルタと絵を描く人たちが学習用に届けた絵を分け、できた案内図を元になる絵と比べる',
+  intro:'案内図を作る道具には、いろいろな絵や記録を使って学んでもらいます。だれの何を使えるか、できた案内図はどう調べるかを、作者たちと一緒に考えます。',
+  lesson:'資料を集めて保存すること、学習に使うこと、できた案内を配ることは、別々に条件を確かめます。どこから得たか、許された用途、似た表現をどう確認するかを残します。作者の声や利用者の役に立つ方法も考えます。',
+  scenarios:[
+   {...scenario('学習に使えそうな絵や旅の記録が揃いました。誰でも読めるものもあります。どんな記録や条件を調べますか？',guideTrainingSourcesTrials.provenance.choices,[guideTrainingSourcesTrials.provenance.answer],'出所や作者と、保存・学習や公開の許可を分けます。'),operationTrial:'sep-guide-training-sources-provenance'},
+   {...scenario('研究にだけ使える写真、配布する案内にも使える絵、条件が分からない資料を比べます。公開する案内を作るための次の対応を選んでください。',guideTrainingSourcesTrials.permission.choices,[guideTrainingSourcesTrials.permission.answer],'今回の仕事と、資料を使う許可の範囲を考えます。'),operationTrial:'sep-guide-training-sources-permission'},
+   {...scenario('町の案内は、資料を使うときと、できた図を使うときで関わる人が変わります。どの段階でどんなことを調べますか？',guideTrainingSourcesTrials.stages.choices,[guideTrainingSourcesTrials.stages.answer],'集めて残したコピー、学習と、できた図を配ることを考えます。'),operationTrial:'sep-guide-training-sources-stages'},
+   {...scenario('作った案内図の一部が、提供してもらった絵と似ています。配布の前にどんな方法で確かめ、作者はどこで相談できますか？',guideTrainingSourcesTrials.checks.choices,[guideTrainingSourcesTrials.checks.answer],'似た場所、許された内容、確かめる人と次の判断を考えます。'),operationTrial:'sep-guide-training-sources-checks'},
+   {...scenario('現実の制度も参考にします。米国の著作権とフェアユースを調べる資料、EU で対象となる提供者が守る要件は何を分けて読みますか？',guideTrainingSourcesTrials.law.choices,[guideTrainingSourcesTrials.law.answer],'制度が適用される場所と仕事、公開する資料を分けます。'),operationTrial:'sep-guide-training-sources-law'},
+   {...scenario('作者や町の人に、案内図の計画を説明します。使うものと、まだ確かめること、代わりにできることを含めるとどうなりますか？',guideTrainingSourcesTrials.defend.choices,[guideTrainingSourcesTrials.defend.answer],'記録して見せる目的と条件、分からない範囲、相談や修正を考えます。'),operationTrial:'sep-guide-training-sources-defend'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

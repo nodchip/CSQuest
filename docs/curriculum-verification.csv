@@ -907,3 +907,5 @@ SEP-IP:outcome:cs-core:6,guide-reading-permissions,docs/guide-reading-permission
 SEP-IP:outcome:ka-core:13,guide-reading-permissions,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,docs/guide-reading-permissions-audit.md
 SEP-IP:outcome:cs-core:7,guide-source-review,docs/guide-source-review-audit.md,tests/guide-source-review.test.js,docs/guide-source-review-audit.md
 SEP-IP:outcome:cs-core:8,guide-source-review,docs/guide-source-review-audit.md,tests/guide-source-review.test.js,docs/guide-source-review-audit.md
+SEP-IP:topic:ka-core:12,guide-training-sources,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,docs/guide-training-sources-audit.md
+SEP-IP:outcome:cs-core:4,guide-training-sources,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,docs/guide-training-sources-audit.md

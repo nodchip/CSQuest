@@ -1480,3 +1480,5 @@ SEP-IP:学習成果:CS Core:6,guide-reading-permissions,検証済み,批評に�
 SEP-IP:学習成果:KA Core:13,guide-reading-permissions,検証済み,米国での批評の抜粋、所有する適法な一冊の譲渡、デジタル転送で作られる複製を区別する。,docs/guide-reading-permissions-audit.md,tests/guide-reading-permissions.test.js,実装時の教材照合
 SEP-IP:学習成果:CS Core:7,guide-source-review,検証済み,単語の一致と意味の推定を区別し、既存模型の四例で誤警告・見逃しを比較して、必要な記録、人による検証と異議を選ぶ。,docs/guide-source-review-audit.md,tests/guide-source-review.test.js,実装時の教材照合
 SEP-IP:学習成果:CS Core:8,guide-source-review,検証済み,そのままの引用、考えの言い換え、著者表示と共著の扱い、実際の出典と違う場合の確認を対応づける。,docs/guide-source-review-audit.md,tests/guide-source-review.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:12,guide-training-sources,検証済み,資料の来歴、利用の許諾、学習と生成の段階、出力と元の表現、著作権への対応、作者の相談を点検する。,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:4,guide-training-sources,検証済み,許諾と用途を照合し、出典や作者、出力の影響、保留と代替手段を含む利用案を選ぶ。,docs/guide-training-sources-audit.md,tests/guide-training-sources.test.js,実装時の教材照合
