@@ -92,6 +92,7 @@ import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
+import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5149,6 +5150,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-energy-balance-power':{button:'workshop-energy-balance-trial',label:'時間と電力から消費を比べる',success:'速いことと、電気を少なく使うことを区別できました。',run:workshopEnergyBalanceTrials.power.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-energy-balance-carbon':{button:'workshop-energy-balance-trial',label:'電力量と運転時の排出を比べる',success:'エネルギーが小さい場合と、排出が小さい場合を分けられました。',run:workshopEnergyBalanceTrials.carbon.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-energy-balance-work':{button:'workshop-energy-balance-trial',label:'同じ結果を保つ効率の比較をする',success:'結果を保ったまま、処理の種類と回数を比べられました。',run:workshopEnergyBalanceTrials.work.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-energy-balance-choose':{button:'workshop-energy-balance-trial',label:'必要な仕事と測定範囲を決める',success:'違う種類の情報を一緒に扱わず、比較する条件を選べました。',run:workshopEnergyBalanceTrials.choose.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-reused-call-frames-compare':{button:'workshop-reused-call-frames-trial',label:'三つの処理で結果と枠を比べる',success:'同じ和を作り、通常の再帰では枠が増えることを確かめられました。',run:workshopReusedCallFramesTrials.compare.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-call-frames-tail':{button:'workshop-reused-call-frames-trial',label:'call と末尾のジャンプを区別する',success:'この翻訳例で、枠を戻して次の処理へ移れました。',run:workshopReusedCallFramesTrials.tail.run,draw:drawNoticeLogicTable},
  'fpl-workshop-reused-call-frames-arguments':{button:'workshop-reused-call-frames-trial',label:'値の渡し方と参照先の変更を確かめる',success:'同じ戻り値でも、元の値に変更が残る場合が分かりました。',run:workshopReusedCallFramesTrials.arguments.run,draw:drawNoticeLogicTable},

@@ -1502,7 +1502,7 @@ FPL-Systems:トピック:CS Core:6a,FPL,FPL-Systems,トピック,CS Core,6a,基�
 FPL-Systems:トピック:CS Core:6b,FPL,FPL-Systems,トピック,CS Core,6b,復帰時の局所データの自動解放,検証済み,復帰するごとに局所データを持つ枠を外し、別に確保したヒープの領域の寿命と区別する。,coverage-fpl-systems.md,19,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6c,FPL,FPL-Systems,トピック,CS Core,6c,ヒープの手動確保・解放・再利用,部分,388で箱の確保と解放、203で解放後の別名、786で同じ棚の再利用と古いキーを比較。一般のアロケータや実ポインタは未評価。,coverage-fpl-systems.md,20,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:6d,FPL,FPL-Systems,トピック,CS Core,6d,到達可能性に基づく自動回収,部分,201・774で根から到達する箱、202で参照カウントの循環。実際の GC 戦略全般は未評価。,coverage-fpl-systems.md,21,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:7,FPL,FPL-Systems,トピック,CS Core,7,グリーンコンピューティング,部分,91・161でエネルギーの固定模型、1223で実行時間と平均電力を仮定して比較。実処理系の測定や環境負荷全体は未評価。,coverage-fpl-systems.md,22,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:7,FPL,FPL-Systems,トピック,CS Core,7,グリーンコンピューティング,検証済み,電力・時間・エネルギー・運転時の排出を固定条件で比較し、同じ出力を保つ効率の判断と測定範囲を選ぶ。,coverage-fpl-systems.md,22,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:1,FPL,FPL-Systems,学習成果,CS Core,1,データ・制御の基本構成の実行を説明,ゲーム内の代替評価を検証済み,条件の読取り、二通りの合計更新、反復の n の書換えを命令から追う。,coverage-fpl-systems.md,28,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:2,FPL,FPL-Systems,学習成果,CS Core,2,大域・コード・ヒープ・スタックと再帰・メモリ管理,ゲーム内の代替評価を検証済み,四つの領域を選び、三つの再帰枠を戻し、大域の参照から同じヒープを扱う場面を代替評価する。,coverage-fpl-systems.md,29,原典照合結果は監査記録参照
 FPL-Systems:学習成果:CS Core:3,FPL,FPL-Systems,学習成果,CS Core,3,リークとダングリング参照の原因・対策,部分,171・201・202・203で参照喪失、回収、循環と解放後の別名、786で世代付きキーを操作。一般の対策や自由な説明は未評価。,coverage-fpl-systems.md,30,原典照合結果は監査記録参照

@@ -92,6 +92,7 @@ import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopMachineTraysTrials} from './workshop-machine-trays.js';
 import {workshopBranchingMachineTrials} from './workshop-branching-machine.js';
 import {workshopReusedCallFramesTrials} from './workshop-reused-call-frames.js';
+import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5018,6 +5019,16 @@ export const newEntrances={
    {...scenario('Clang が普通の再帰と末尾呼出しを翻訳しました。命令と最初の枠の扱いは、どう違いますか？',workshopReusedCallFramesTrials.tail.choices,[workshopReusedCallFramesTrials.tail.answer],'次の結果を使ってから足す場合と、そのまま返す場合を分けます。'),operationTrial:'fpl-workshop-reused-call-frames-tail'},
    {...scenario('呼んだ側の値は5です。整数を渡して2足す処理と、位置を渡してそこへ2足す処理で、返る値と元の値はどうなりますか？',workshopReusedCallFramesTrials.arguments.choices,[workshopReusedCallFramesTrials.arguments.answer],'整数の写しを変える場合と、同じ場所の記録を変える場合を比べます。'),operationTrial:'fpl-workshop-reused-call-frames-arguments'},
    {...scenario('呼ぶとき、処理の中、戻るときにはそれぞれ何が必要ですか？',workshopReusedCallFramesTrials.call.choices,[workshopReusedCallFramesTrials.call.answer],'引数、続ける位置、結果をどこで使うかを追います。'),operationTrial:'fpl-workshop-reused-call-frames-call'},
+  ]},
+ 'workshop-energy-balance':{region:'workshop',title:'同じ仕事に使う電気と時間を比べる',goal:'同じ答えを作りながら、電気や作業を減らせる方法を探そう。',person:'lira',
+  endingAlt:'旅人とリラが同じ道具を作り終え、必要な灯りを残した作業台から朝の丘を眺める。',
+  intro:'三つの道具で、同じ結果を作る仕事を比べます。早く終わる道具でも、使う電力が異なります。仕事の進め方を変えた場合と、電気が作られた条件が違う場合も確かめましょう。',
+  lesson:'エネルギーは、ここでは平均電力と時間を掛けて比べます。同じ仕事でも消費した電力量と、電力が作られる時の排出原単位で運転時の排出が変わります。処理を減らした方法では同じ成果を先に確かめ、計算回数と、測定した電力量を別の指標として扱います。',
+  scenarios:[
+   {...scenario('Aは50Wで12秒、Bは80Wで6秒、Cは120Wで6秒です。どれが一番小さいエネルギーで同じ仕事を終えますか？',workshopEnergyBalanceTrials.power.choices,[workshopEnergyBalanceTrials.power.answer],'電力と、仕事をしている時間の両方を使います。'),operationTrial:'fpl-workshop-energy-balance-power'},
+   {...scenario('Aの電力は1kWhあたり100g、Bは300gと仮定します。どちらが運転時の排出が小さいですか？',workshopEnergyBalanceTrials.carbon.choices,[workshopEnergyBalanceTrials.carbon.answer],'使う電力量と、電力の排出原単位を組にします。'),operationTrial:'fpl-workshop-energy-balance-carbon'},
+   {...scenario('同じ50件を、毎回一から探す場合と、索引を作ってから探す場合で比べます。何を同じにし、何の回数を数えますか？',workshopEnergyBalanceTrials.work.choices,[workshopEnergyBalanceTrials.work.answer],'必要な結果、索引を作る仕事、検索の仕事を分けます。'),operationTrial:'fpl-workshop-energy-balance-work'},
+   {...scenario('この二つの処理を現場で比べ、環境への負荷も調べます。測るものをどう選びますか？',workshopEnergyBalanceTrials.choose.choices,[workshopEnergyBalanceTrials.choose.answer],'時間や電力と、機器を作る負荷などの範囲を分けます。'),operationTrial:'fpl-workshop-energy-balance-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1327,3 +1327,4 @@ FPL-Systems:topic:cs-core:5.b,workshop-branching-machine,docs/workshop-branching
 FPL-Systems:outcome:cs-core:1,workshop-branching-machine,docs/workshop-branching-machine-audit.md,tests/workshop-branching-machine.test.js,docs/workshop-branching-machine-audit.md
 FPL-Systems:topic:cs-core:5.c,workshop-reused-call-frames,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,docs/workshop-reused-call-frames-audit.md
 FPL-Systems:topic:cs-core:5.d,workshop-reused-call-frames,docs/workshop-reused-call-frames-audit.md,tests/workshop-reused-call-frames.test.js,docs/workshop-reused-call-frames-audit.md
+FPL-Systems:topic:cs-core:7,workshop-energy-balance,docs/workshop-energy-balance-audit.md,tests/workshop-energy-balance.test.js,docs/workshop-energy-balance-audit.md
