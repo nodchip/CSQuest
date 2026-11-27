@@ -31,6 +31,7 @@ import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
+import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5088,6 +5089,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-cross-targets-target':{button:'workshop-cross-targets-trial',label:'成果物の使い先を指定する',success:'Windowsの机で、使い先に合う形式と命令を選べました。',run:workshopCrossTargetsTrials.target.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cross-targets-stages':{button:'workshop-cross-targets-trial',label:'機械向け翻訳とソース間翻訳を分ける',success:'機械用の部品と、別の言語で読める巻物を分けて作れました。',run:workshopCrossTargetsTrials.stages.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cross-targets-sources':{button:'workshop-cross-targets-trial',label:'Cの巻物をPythonの巻物へ直す',success:'二つの関数の名前と掛ける数を保ち、同じ約束を添えられました。',run:workshopCrossTargetsTrials.sources.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cross-targets-overflow':{button:'workshop-cross-targets-trial',label:'上限を超える入力で結果を照合する',success:'変換先の数の約束を調整し、上限でも同じ値を出せました。',run:workshopCrossTargetsTrials.overflow.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-execution-plans-models':{button:'workshop-execution-plans-trial',label:'いつ翻訳するかで方式を分ける',success:'翻訳する時点と、実際に命令を動かす方法を区別しました。',run:workshopExecutionPlansTrials.models.run,draw:drawNoticeLogicTable},
  'fpl-workshop-execution-plans-costs':{button:'workshop-execution-plans-trial',label:'少ない回数と多い回数の費用を比べる',success:'準備を含む費用と、使うときだけの費用を分けて比べられました。',run:workshopExecutionPlansTrials.costs.run,draw:drawNoticeLogicTable},
  'fpl-workshop-execution-plans-needs':{button:'workshop-execution-plans-trial',label:'使い方に合わせて方式を選ぶ',success:'方式ごとの利点と、同じ条件では得られない場合を見分けました。',run:workshopExecutionPlansTrials.needs.run,draw:drawNoticeLogicTable},

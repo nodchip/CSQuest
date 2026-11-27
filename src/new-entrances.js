@@ -31,6 +31,7 @@ import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
 import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopExecutionPlansTrials} from './workshop-execution-plans.js';
+import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4358,6 +4359,16 @@ export const newEntrances={
    {...scenario('解釈なら1回5、事前翻訳に10と読み込み2が要り実行は1回1、JITは最初の3回を解釈して4回目から翻訳費用4と実行1を使います。1回だけの費用はどうなりますか？',workshopExecutionPlansTrials.costs.choices,[workshopExecutionPlansTrials.costs.answer],'事前翻訳を使う人が行う場合と、済んだものを受け取る場合も分けます。'),operationTrial:'fpl-workshop-execution-plans-costs'},
    {...scenario('工房で何度も回す計算と、一度だけ読み、すぐ終える計算があります。どんな条件を比べる必要がありますか？',workshopExecutionPlansTrials.needs.choices,[workshopExecutionPlansTrials.needs.answer],'初めに費用を払う時点、実行環境、使う記憶に注目します。'),operationTrial:'fpl-workshop-execution-plans-needs'},
    {...scenario('同じ形の箱を何度も渡してから、装飾欄が増えた箱を渡しました。最適化された処理は、どのように結果を保ちますか？',workshopExecutionPlansTrials.jit.choices,[workshopExecutionPlansTrials.jit.answer],'いつ速い処理を使ってよいか、その条件から外れた場合を考えます。'),operationTrial:'fpl-workshop-execution-plans-jit'},
+  ]},
+ 'workshop-cross-targets':{region:'workshop',title:'別の工房にも届く形に巻物を直す',goal:'作る機械と使う機械を分け、別の言語に直しても計算の約束を守ろう。',person:'lira',
+  endingAlt:'異なる工房に届ける二つの木箱と、翻訳した巻物を手に取る旅人とリラ。',
+  intro:'隣の工房から、別の機械で灯りをともしたいと頼まれました。もう一人は、命令の箱ではなく、別の言語で読める巻物を必要としています。何を渡すかを選び、同じ灯りの数になるか確かめましょう。',
+  lesson:'クロスコンパイルは、コンパイラを動かす環境と、成果物を使う環境を別々に指定します。ソース間翻訳は、高水準の言語から別の高水準の言語のソースへ変換します。変換先で数の扱いが異なっても、必要な処理を足して元の約束を保てます。',
+  scenarios:[
+   {...scenario('作業台はWindowsのx86-64です。LinuxのAArch64を使う工房へ渡す部品を作るには、何をコンパイラに指定しますか？',workshopCrossTargetsTrials.target.choices,[workshopCrossTargetsTrials.target.answer],'コンパイラが動く環境と、出来上がる部品を使う環境を分けます。'),operationTrial:'fpl-workshop-cross-targets-target'},
+   {...scenario('Linux用のオブジェクトを頼む工房と、Pythonのソースを頼む職人がいます。二つの翻訳は、それぞれ何を返しますか？',workshopCrossTargetsTrials.stages.choices,[workshopCrossTargetsTrials.stages.answer],'出来上がったものを読んで処理する次の道具に注目します。'),operationTrial:'fpl-workshop-cross-targets-stages'},
+   {...scenario('Cの glow は5倍、pump は2倍を返す関数です。関数名、引数、式を受け取って、Pythonで同じ仕事をするには何を残しますか？',workshopCrossTargetsTrials.sources.choices,[workshopCrossTargetsTrials.sources.answer],'入力の名前、掛ける数、結果を収める範囲を、二枚とも確かめます。'),operationTrial:'fpl-workshop-cross-targets-sources'},
+   {...scenario('32ビットの符号なしの最大値を5倍します。PythonでCと同じ値にするには何を足しますか？',workshopCrossTargetsTrials.overflow.choices,[workshopCrossTargetsTrials.overflow.answer],'大きい整数をそのまま返す場合と、下位32ビットだけを返す場合を試します。'),operationTrial:'fpl-workshop-cross-targets-overflow'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
