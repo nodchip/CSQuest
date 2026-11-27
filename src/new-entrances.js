@@ -22,6 +22,7 @@ import {weatherTrials} from './observatory-cloud-model.js';
 import {countTrials} from './observatory-lamp-counts.js';
 import {clockTrials} from './observatory-clock-waits.js';
 import {bellTrials} from './observatory-bell-conditions.js';
+import {averageTrials} from './observatory-lamp-averages.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2411,6 +2412,17 @@ export const newEntrances={
    {...scenario('三角形の内側の同時密度は２、外側は０です。０と１の間で、早い時刻 x だけ、遅い時刻 y だけを調べたときの周辺密度はそれぞれどうなりますか？',bellTrials.marginals.choices,[bellTrials.marginals.answer],'x を決めると y の範囲は x から１。y を決めると x の範囲は０から y です。'),operationTrial:'msf-bells-marginals'},
    {...scenario('遅い鐘が 3/4 刻に鳴ったとします。早い鐘の条件付き密度と、早い鐘が 1/4 刻までに鳴った確率を求めましょう。',bellTrials.given.choices,[bellTrials.given.answer],'y=3/4 で切ったところの同時密度を、その時刻の周辺密度で割って調整します。'),operationTrial:'msf-bells-given'},
    {...scenario('遅い鐘が 3/4 刻に鳴ると分かっている場合、早い鐘の時刻の条件付き期待値はいくつですか？',bellTrials.mean.choices,[bellTrials.mean.answer],'この場合、早い鐘の時刻は０から 3/4 までの一様分布です。その中心が平均になります。'),operationTrial:'msf-bells-mean'},
+  ]},
+ 'observatory-lamp-averages':{region:'observatory',title:'灯りを何度も試して平均を比べる',goal:'点灯試験の回数を変え、平均のばらつきと確率の近似を比べる',person:'sena',
+  endingAlt:'セナと仲間が観測所の計数器から落ちる札を集め、試験を終える',
+  intro:'灯りの点灯試験を何度も繰り返せる道具を作ったよ。試験の回数を増やすと、どのくらい確かめやすくなるのか、記録を比べよう。',
+  lesson:'大数の弱法則では、独立で同じ分布の試行の平均が期待値の近くに集まります。中心極限定理では、標本平均から期待値を引き、標本平均の標準偏差で割った値の分布が標準正規分布に近づきます。有限の試行で正規分布を使って得る確率は近似です。',
+  scenarios:[
+   {...scenario('一回ごとに確率 1/2 で点灯する灯りを、独立に４、16、64回試します。点灯した割合を試行の平均とします。この平均が 0.375 以上 0.625 以下となる確率は、回数を増やすとどうなりますか？',averageTrials.near.choices,[averageTrials.near.answer],'平均が一定の範囲に入る確率と、平均がぴったり一つの値になる確率を比べます。'),operationTrial:'msf-averages-near'},
+   {...scenario('ある係は、点灯するかを一回だけ調べ、その結果を64行に写しました。一行ずつ見れば０と１の確率は半分ずつです。64個の平均が 0.375 以上 0.625 以下に入る確率はいくつですか？',averageTrials.shared.choices,[averageTrials.shared.answer],'記録はすべて同じ値です。一回の結果が０の場合と、１の場合に平均を求めます。'),operationTrial:'msf-averages-shared'},
+   {...scenario('独立に試す方法に戻ります。一回分の分散は 1/4。独立な n 回の平均の分散と標準偏差はどれですか？ 16回と64回を比べましょう。',averageTrials.shrink.choices,[averageTrials.shrink.answer],'独立な和の分散は n/4。和を n で割ると、分散は n² で割られます。'),operationTrial:'msf-averages-shrink'},
+   {...scenario('試験回数によってばらつきが違うので、結果を同じ尺度にそろえます。平均の分布を標準正規分布と比較するとき、どのように尺度をそろえますか？',averageTrials.standard.choices,[averageTrials.standard.answer],'平均の分布を中心０に移し、その標準偏差が１になるようにします。'),operationTrial:'msf-averages-standard'},
+   {...scenario('64回の平均が 0.375 から 0.625 の範囲を外れる確率を、正規分布で見積もります。端の値を範囲に含めます。整数の点灯回数を連続の曲線で考えるとき、どこを区切りにしますか？',averageTrials.approximation.choices,[averageTrials.approximation.answer],'範囲内の一番少ない回数と一番多い回数を求めます。それぞれの整数の前後半分を含めます。'),operationTrial:'msf-averages-approximation'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

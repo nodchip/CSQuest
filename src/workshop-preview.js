@@ -22,6 +22,7 @@ import {weatherTrials,drawWeatherWeights} from './observatory-cloud-model.js';
 import {countTrials,drawCountDistribution} from './observatory-lamp-counts.js';
 import {clockTrials,drawLampCdf} from './observatory-clock-waits.js';
 import {bellTrials} from './observatory-bell-conditions.js';
+import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4973,6 +4974,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-averages-near':{button:'observatory-lamp-averages-trial',label:'同じ幅に入る割合を比べる',success:'回数が増えると平均が近づく確率を確かめられました',run:averageTrials.near.run,draw:drawAverageSummary},
+ 'msf-averages-shared':{button:'observatory-lamp-averages-trial',label:'一回の結果を写す場合を試す',success:'独立な試行との違いを確認できました',run:averageTrials.shared.run},
+ 'msf-averages-shrink':{button:'observatory-lamp-averages-trial',label:'16回と64回のばらつきを比べる',success:'標準偏差が縮む割合を求められました',run:averageTrials.shrink.run},
+ 'msf-averages-standard':{button:'observatory-lamp-averages-trial',label:'同じ尺度にそろえて比べる',success:'標準化した平均の確率を比べられました',run:averageTrials.standard.run,draw:drawAverageSummary},
+ 'msf-averages-approximation':{button:'observatory-lamp-averages-trial',label:'二項分布と正規近似を比べる',success:'近似と正確な確率との差を確かめられました',run:averageTrials.approximation.run},
  'msf-bells-kinds':{button:'observatory-bell-conditions-trial',label:'同時・周辺・条件付きを比べる',success:'三つの分布で異なる全体を見分けられました',run:bellTrials.kinds.run,draw:drawWeatherWeights},
  'msf-bells-discrete':{button:'observatory-bell-conditions-trial',label:'印を列ごとに集める',success:'離散の表から周辺と条件付きの確率を求められました',run:bellTrials.discrete.run,draw:drawWeatherWeights},
  'msf-bells-stock':{button:'observatory-bell-conditions-trial',label:'雨と雨なしの袋数を合わせる',success:'印ごとの平均を求められました',run:bellTrials.stock.run},

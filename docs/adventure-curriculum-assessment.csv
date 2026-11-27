@@ -1229,3 +1229,5 @@ MSF-Probability:トピック:CS Core / KA Core:5,observatory-bell-conditions,検
 MSF-Probability:学習成果:CS Core:5a,observatory-bell-conditions,検証済み,雨と雲の印の同時確率、印の周辺確率、印から雨を求める条件付き確率を表の異なる集計として区別する。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:5b,observatory-bell-conditions,検証済み,離散表の列の合計と三角形の連続密度を積分した値を使い、元の同時分布から周辺分布と条件付き分布を求める。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:5c,observatory-bell-conditions,検証済み,雨と印で荷物の条件付き平均を求め、鐘の遅い時刻を固定した条件付きの密度から早い時刻の平均を積分して求める。,docs/observatory-bell-conditions-audit.md,tests/observatory-bell-conditions.test.js,実装時の教材照合
+MSF-Probability:トピック:CS Core / KA Core:4,observatory-lamp-averages,検証済み,時計の依頼で期待値と分散を計算したあと、点灯試験の平均が一定の範囲に入る確率、標準化した平均の分布、正規近似を比べる。,docs/observatory-lamp-averages-audit.md,tests/observatory-lamp-averages.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:4c,observatory-lamp-averages,検証済み,独立な試行と同じ結果の複製を比べ、平均の集中と標準化後の正規近似を区別する。正確な二項確率と連続補正つきの近似を比べて利用範囲を判断する。,docs/observatory-lamp-averages-audit.md,tests/observatory-lamp-averages.test.js,実装時の教材照合
