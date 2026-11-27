@@ -72,6 +72,7 @@ import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
 import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
+import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4799,6 +4800,16 @@ export const newEntrances={
    {...scenario('同じ共有値に、読み取りと更新を含む一回の原子的な加算を一人一回行います。どうなりますか？',workshopSharedCounterTrials.atomic.choices,[workshopSharedCounterTrials.atomic.answer],'各操作は別の加算に途中を見せません。'),operationTrial:'fpl-workshop-shared-counter-atomic'},
    {...scenario('読み取ってから書く処理が二段階あります。共通の鍵を使うとき、いつ取り、いつ放しますか？',workshopSharedCounterTrials.mutex.choices,[workshopSharedCounterTrials.mutex.answer],'読み取った値から新しい値を書くまでを守ります。'),operationTrial:'fpl-workshop-shared-counter-mutex'},
    {...scenario('二つのスレッド、共有値、一回の加算、鍵を使う場合を比べます。何が同じで、どうすると二件を保てますか？',workshopSharedCounterTrials.compare.choices,[workshopSharedCounterTrials.compare.answer],'共有する領域と、処理をまとめる仕組みは別です。'),operationTrial:'fpl-workshop-shared-counter-compare'},
+  ]},
+ 'workshop-ordered-crafts':{region:'workshop',title:'先に終える仕事と並行できる仕事を見分ける',goal:'道具を作る順と、検査を終えて届ける条件を決めよう。',person:'lira',
+  endingAlt:'工房の一つの台でリラが冷えた輪を点検し、旅人は別の台で留め具を組む。',
+  intro:'輪を加熱してから冷まします。別の台では留め具を作れます。作業が読む記録と書く記録を確かめ、順番を自由にできる部分を選んでください。検査が合格した製品だけを届けます。',
+  lesson:'依存関係は、ある作業が書いた結果を次が読む場合などに生まれます。使う記録が分かれ、前提もなければ独立に進められます。操作を入れ替えてもこの例の最後の結果が変わらないことを可換性と呼びます。検査の分岐と繰返しは、次の作業を行うかどうかを決めます。',
+  scenarios:[
+   {...scenario('加熱結果を記録してから冷却します。留め具は別の材料を読みます。冷却と留め具のどちらを最初に始められますか？',workshopOrderedCraftsTrials.access.choices,[workshopOrderedCraftsTrials.access.answer],'仕事が始まる時点で、必要な記録があるか確かめます。'),operationTrial:'fpl-workshop-ordered-crafts-access'},
+   {...scenario('加熱、冷却、留め具が読む・書く記録を見ます。どの仕事からどの仕事にデータが伝わりますか？',workshopOrderedCraftsTrials.dependency.choices,[workshopOrderedCraftsTrials.dependency.answer],'一方が書く記録を、もう一方が読むか確かめます。'),operationTrial:'fpl-workshop-ordered-crafts-dependency'},
+   {...scenario('2を足す・3を足す操作と、4に置く・2倍にする操作を入れ替えます。別の記録の仕事も含めて、何が可換で何が独立ですか？',workshopOrderedCraftsTrials.effects.choices,[workshopOrderedCraftsTrials.effects.answer],'最後の結果がそろうことと、同じ記録を使わないことを分けます。'),operationTrial:'fpl-workshop-ordered-crafts-effects'},
+   {...scenario('検査を一つずつ行い、失敗があれば止めます。二つの検査の結果が違うと、何が実行されますか？',workshopOrderedCraftsTrials.control.choices,[workshopOrderedCraftsTrials.control.answer],'次を試す条件と、最後に届ける条件を分けます。'),operationTrial:'fpl-workshop-ordered-crafts-control'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

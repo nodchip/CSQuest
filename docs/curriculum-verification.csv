@@ -1272,3 +1272,8 @@ FPL-Parallel:topic:cs-core:3.b.i,workshop-shared-counter,docs/workshop-shared-co
 FPL-Parallel:topic:cs-core:5.a,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
 FPL-Parallel:topic:cs-core:5.c,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
 FPL-Parallel:topic:cs-core:5.g,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
+FPL-Parallel:topic:cs-core:1.b,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md
+FPL-Parallel:topic:cs-core:3.a.i,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md
+FPL-Parallel:topic:cs-core:3.a.ii,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md
+FPL-Parallel:outcome:cs-core:5,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md
+FPL-Parallel:outcome:cs-core:6,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md

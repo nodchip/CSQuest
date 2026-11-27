@@ -1846,3 +1846,8 @@ FPL-Parallel:トピック:CS Core:3bi,workshop-shared-counter,検証済み,一�
 FPL-Parallel:トピック:CS Core:5a,workshop-shared-counter,検証済み,同じ一つの排他の鍵を取り、読取りと書込みが終わるまで他方を待たせる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:5c,workshop-shared-counter,検証済み,同じ SharedArrayBuffer のセルに別々のスレッドが読書きし、共有値への作用を確かめる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:5g,workshop-shared-counter,検証済み,二つの実 Worker が同じ記録へ独立に操作することをトレースと実行で確かめる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:1b,workshop-ordered-crafts,検証済み,加熱が書く値を冷却の前提とし、順を逆にしたときと独立した仕事を比べる。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:3ai,workshop-ordered-crafts,検証済み,二つの加算と代入・倍増の順を交換し、観測する最終結果が同じか確認する。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:3aii,workshop-ordered-crafts,検証済み,加熱と留め具の記録を分け、双方の順で同じ結果を得る。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
+FPL-Parallel:学習成果:CS Core:5,workshop-ordered-crafts,検証済み,作業が読む・書く変数の表を見て、必要な値を作る作業を指定する。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
+FPL-Parallel:学習成果:CS Core:6,workshop-ordered-crafts,検証済み,検査が成功した場合だけ次を実行し、最後の結果に応じて納品の処理を変える。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
