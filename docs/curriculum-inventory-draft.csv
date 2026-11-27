@@ -3254,14 +3254,14 @@ SEC-SEP:学習成果:CS Core:3,SEC,SEC-SEP,学習成果,CS Core,3,プライバ�
 SEC-SEP:学習成果:KA Core:4,SEC,SEC-SEP,学習成果,KA Core,4,法令に適合しないシステムの法的影響を評価,未照合,対応教材を要照合。,coverage-sec-sep.md,25,原典照合結果は監査記録参照
 SEC-SEP:学習成果:KA Core:5,SEC,SEC-SEP,学習成果,KA Core,5,利用者のプライバシーへの害を避けるシステムを構築,部分,194・352の固定の選択。実システムの構築は評価しない。,coverage-sec-sep.md,26,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:1,SEP,SEP-Communication,トピック,CS Core,1,口頭、文章、電子的なチーム・集団内の連絡,検証済み,口頭での連絡、残る掲示、離れた係が後から読める電子的な文字連絡を使い分ける。,coverage-sep-communication.md,9,原典照合結果は監査記録参照
-SEP-Communication:トピック:CS Core:2,SEP,SEP-Communication,トピック,CS Core,2,ソース、文書、チュートリアル、参照・API 文書等,部分,1130で目的に合う資料と版を選ぶ。実際の文書作成や自由な資料調査は未評価。,coverage-sep-communication.md,10,原典照合結果は監査記録参照
+SEP-Communication:トピック:CS Core:2,SEP,SEP-Communication,トピック,CS Core,2,ソース、文書、チュートリアル、参照・API 文書等,検証済み,五つの読者の目的に合わせてチュートリアル、手順、API 参照、解説、ソースを選び、灯具の版と動作の例を照合する。,coverage-sep-communication.md,10,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:3,SEP,SEP-Communication,トピック,CS Core,3,顧客、管理者、一般の人など異なる相手への伝達,検証済み,橋を通る人、町の責任者、修理係に必要な内容を区別し、同じ事実を異なる詳しさで伝える。,coverage-sep-communication.md,11,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:4,SEP,SEP-Communication,トピック,CS Core,4,ツールを含むチーム協働と対立解決,検証済み,対面と共有記録を組み合わせ、急いで案内する理由と確認を待つ理由から、暫定案と見直しを決める。,coverage-sep-communication.md,12,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:5,SEP,SEP-Communication,トピック,CS Core,5,対象者に向けたアクセシビリティと包摂,検証済み,通行条件を図だけに頼らず言葉で示し、資料の事前配布と文字による質問・発表記録を用意する。,coverage-sep-communication.md,13,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:6,SEP,SEP-Communication,トピック,CS Core,6,自然言語の違いを含む文化的配慮,検証済み,日付、町の時刻、使う言葉や図の意味を本人と照合する。出身地を手がかりに決めつけない。,coverage-sep-communication.md,14,原典照合結果は監査記録参照
 SEP-Communication:トピック:KA Core:7,SEP,SEP-Communication,トピック,KA Core,7,伝達手段や選択に関わる要因のトレードオフ,検証済み,即時性、残る期間、離れた場所で使えるか、公開範囲を比べて対面と非同期の手段を組み合わせる。,coverage-sep-communication.md,15,原典照合結果は監査記録参照
 SEP-Communication:トピック:KA Core:8,SEP,SEP-Communication,トピック,KA Core,8,倫理やアクセシビリティ等の懸念を伝え、問題を解く・提案する,検証済み,非公開の担当に必要な事実と影響を伝え、音だけで案内が届かない事例では改善と再確認を組み立てる。,coverage-sep-communication.md,16,原典照合結果は監査記録参照
-SEP-Communication:学習成果:CS Core:1,SEP,SEP-Communication,学習成果,CS Core,1,簡潔・正確な技術文書と形式、図表、参照の重要性,部分,依頼295で事実・範囲と未確認事項の札を選ぶ固定例。実際の文書構成は未対応,coverage-sep-communication.md,22,原典照合結果は監査記録参照
+SEP-Communication:学習成果:CS Core:1,SEP,SEP-Communication,学習成果,CS Core,1,簡潔・正確な技術文書と形式、図表、参照の重要性,ゲーム内の代替評価を検証済み,版と目的、前提と引数、範囲外を含む例、出典を並べ、範囲の比較に使う表と操作の順の図を選ぶ。,coverage-sep-communication.md,22,原典照合結果は監査記録参照
 SEP-Communication:学習成果:CS Core:2,SEP,SEP-Communication,学習成果,CS Core,2,技術文書の正確性、簡潔さ、明確さと対象者への配慮を分析,ゲーム内の代替評価を検証済み,点検の原記録を参照し、場所、交通手段、時刻を明示して未確認の再開や不要な個人情報を省く案を選ぶ。,coverage-sep-communication.md,23,原典照合結果は監査記録参照
 SEP-Communication:学習成果:CS Core:3,SEP,SEP-Communication,学習成果,CS Core,3,対象者に配慮したアクセシブルな正式発表,ゲーム内の代替評価を検証済み,目的、結果、次の行動と質問の順に発表を組み、図と文字・口頭で同じ結論を示す方法を選ぶ。,coverage-sep-communication.md,24,原典照合結果は監査記録参照
 SEP-Communication:学習成果:CS Core:4,SEP,SEP-Communication,学習成果,CS Core,4,多様な意見と参加を尊重する交流の計画,ゲーム内の代替評価を検証済み,異なる時刻と手段の参加者が事前資料や非同期の記録を使い、決める前に意見を出せる計画を選ぶ。,coverage-sep-communication.md,25,原典照合結果は監査記録参照

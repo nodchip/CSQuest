@@ -54,6 +54,7 @@ import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
+import {guideManualTrials} from './guide-technical-manual.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5059,6 +5060,12 @@ const operationTrials={
  'sep-guide-team-selfAssess':{button:'guide-relay-team-trial',label:'試行の結果から役と補い方を選ぶ',success:'得意なことと困る条件を確かめ、助けを頼めました',run:guideRelayTeamTrials.selfAssess.run},
  'sep-guide-team-sensitive':{button:'guide-relay-team-trial',label:'必要な人に懸念を伝える内容を選ぶ',success:'個人情報を広げず、対応に必要な懸念を届けられました',run:guideRelayTeamTrials.sensitive.run},
  'sep-guide-team-recommendation':{button:'guide-relay-team-trial',label:'使えなかった場面から改善を提案する',success:'事実と提案を伝え、本人と見直す段取りを作れました',run:guideRelayTeamTrials.recommendation.run},
+ 'sep-guide-manual-readers':{button:'guide-technical-manual-trial',label:'五人の目的に合う資料を調べる',success:'同じ道具でも、読む目的に合う資料を渡せました',run:guideManualTrials.readers.run},
+ 'sep-guide-manual-sections':{button:'guide-technical-manual-trial',label:'短い参照巻物を組み立てる',success:'同じ書式で操作と根拠を探せるようにできました',run:guideManualTrials.sections.run,draw:drawNoticeLogicTable},
+ 'sep-guide-manual-compare':{button:'guide-technical-manual-trial',label:'版と操作名、値を照らし合わせる',success:'版に合った参照を作れました',run:guideManualTrials.compare.run,draw:drawNoticeLogicTable},
+ 'sep-guide-manual-invalid':{button:'guide-technical-manual-trial',label:'題材の灯具で例を実行する',success:'範囲外でどうなるかを試験と照合できました',run:guideManualTrials.invalid.run,draw:drawNoticeLogicTable},
+ 'sep-guide-manual-visuals':{button:'guide-technical-manual-trial',label:'表と図で伝える内容を選ぶ',success:'比較と操作の順を別の形で読み取れるようにできました',run:guideManualTrials.visuals.run,draw:drawNoticeLogicTable},
+ 'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},
  'sep-guide-team-handoff':{button:'guide-relay-team-trial',label:'話し合いから引き継ぎに必要な点を選ぶ',success:'参加できなかった人が判断と次の作業を確認できます',run:guideRelayTeamTrials.handoff.run},
  'sep-guide-briefing-verify':{button:'guide-bridge-briefing-trial',label:'案内を受け取った人の理解と変更を確かめる',success:'送信とは別に受け取りと理解を確認できました',run:guideBriefingTrials.verify.run},
  'sep-guide-review-next':{button:'guide-notice-review-trial',label:'残す案内と次の点検を決める',success:'案内を試す条件と見直しの担当を決められました',run:guideReviewTrials.next.run},

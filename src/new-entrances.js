@@ -54,6 +54,7 @@ import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
 import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
+import {guideManualTrials} from './guide-technical-manual.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2833,6 +2834,18 @@ export const newEntrances={
    {...scenario('点検中、公開しない約束の旅人の行き先が画面に現れました。町の手順には、公開への懸念を非公開で受け取る当番がいます。何をどこへ伝えますか？',guideRelayTeamTrials.sensitive.choices,[guideRelayTeamTrials.sensitive.answer],'確かめた事実、起こり得る影響、急ぐ理由、止める案をまとめます。'),operationTrial:'sep-guide-team-sensitive'},
    {...sequence('音だけで知らせる昇降口では気づかなかったという相談を受けました。困りごとを確認し、改善を提案し、試して引き継ぐ順で札を選んでください。',guideRelayTeamTrials.recommendation.choices,guideRelayTeamTrials.recommendation.answer,'何が起きたか、何を変えるか、変えたあと使えるかを順に確かめます。'),operationTrial:'sep-guide-team-recommendation'},
    {...scenario('決定を夜の当番へ引き継ぎます。話し合いのまとめに何があれば、読んだ人が今すぐすることと、まだ調べることを区別できますか？',guideRelayTeamTrials.handoff.choices,[guideRelayTeamTrials.handoff.answer],'決定と理由、保留と担当、次に確かめる時期を残します。'),operationTrial:'sep-guide-team-handoff'},
+  ]},
+ 'guide-technical-manual':{region:'guide',title:'灯具の版に合う手引きをまとめる',goal:'使う人に合う資料を選び、試したことと出典を参照巻物にまとめる',person:'marta',
+  endingAlt:'マルタが書庫で版の違う二つの灯具を点検する職人と見習いへ、絵のある手引きを渡す',
+  intro:'案内板を照らす灯具には、古い版と新しい版がありました。どの巻物を開けばよいか聞かれたので、使う目的と版で分けます。新しい版の手引きも、動かして確かめた内容に揃えましょう。',
+  lesson:'チュートリアル、作業手順、参照、解説、ソースや変更履歴は、読む目的が違います。技術文書には対象の版と前提を明記し、同じ書式の表や説明付きの図を使います。実際に確かめた例と根拠が分かると、正しさを再確認できます。',
+  scenarios:[
+   {...sequence('五人から相談です。初めて試す、動かなくなった灯具を直す、版 2 の引数を調べる、道具が光を保つ理由を調べる、版 2 の実装の変更を調べる。この順に資料を一つずつ渡してください。',guideManualTrials.readers.choices,guideManualTrials.readers.answer,'学ぶ、作業する、調べる、理解する、実装を追う目的を分けます。'),operationTrial:'sep-guide-manual-readers'},
+   {...sequence('版 2 の参照の書式を決めました。見出しと版、前提と操作の表、短い例、出典の順です。対応する紙を選んで巻物を組み立ててください。',guideManualTrials.sections.choices,guideManualTrials.sections.answer,'最初に対象の版を判断できれば、使う条件と例が探しやすくなります。'),operationTrial:'sep-guide-manual-sections'},
+   {...scenario('版 1 は「火を入れる」「光量を設定」で範囲は 1〜3。版 2 は「灯を起こす」「明るさを設定」で 1〜5 を使います。版 2 の参照の冒頭に置く文を選びます。',guideManualTrials.compare.choices,[guideManualTrials.compare.answer],'使う版の名前と値の範囲、起動してから使うことを明記します。'),operationTrial:'sep-guide-manual-compare'},
+   {...scenario('版 2 を起動して明るさを 3 に設定しました。値は 1〜5 で、範囲の外は受け付けず前の値を保つという仕様です。仕様と照合する失敗時の例を選び、試した結果を読みます。',guideManualTrials.invalid.choices,[guideManualTrials.invalid.answer],'今の値、入力した値、仕様によって残る値を区別します。'),operationTrial:'sep-guide-manual-invalid'},
+   {...scenario('表と図には、版による範囲の違いと、設定の前に起動が必要なことを示したいです。図が見えないときにも読めるよう、何を使い分けますか？',guideManualTrials.visuals.choices,[guideManualTrials.visuals.answer],'値の比較に使うものと、操作の順に使うものを分けます。'),operationTrial:'sep-guide-manual-visuals'},
+   {...scenario('新しい巻物を出す前に、きちんと確かめた内容と、どの版の記録で確認したかを残します。次の修理係が更新するために、何を渡しますか？',guideManualTrials.trace.choices,[guideManualTrials.trace.answer],'誰が読んでも版と確かめた操作を探せるようにします。'),operationTrial:'sep-guide-manual-trace'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

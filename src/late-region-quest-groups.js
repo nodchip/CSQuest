@@ -77,6 +77,7 @@ const prerequisites={
  'guide-notice-arguments':['guide-study-plan'],
  'guide-ethical-lenses':['guide-community-notices'],
  'guide-bridge-briefing':['guide-notice-review'],
+ 'guide-technical-manual':['guide-relay-team'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],
  'garden-spanjourney-outside':['garden-spanjourney-basis','garden-spanjourney-repeat'],
