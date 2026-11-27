@@ -77,6 +77,7 @@ import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
+import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4991,6 +4992,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-license-choices-purpose':{button:'guide-license-choices-trial',label:'目的に合う許諾を読み分ける',success:'使う目的と許諾で示したい条件を比べられました',run:guideLicenseChoicesTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-apache':{button:'guide-license-choices-trial',label:'Apache の表示と特許条項の範囲を読む',success:'ライセンスと表示、許諾の範囲を確かめられました',run:guideLicenseChoicesTrials.apache.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-files':{button:'guide-license-choices-trial',label:'MPL の条件で対象のファイルを確かめる',success:'配る部品と公開しておくソースの範囲を調べられました',run:guideLicenseChoicesTrials.files.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-copyleft':{button:'guide-license-choices-trial',label:'GPL の対象とソースの配り方を選ぶ',success:'実際に渡す版に対応する条件を確かめられました',run:guideLicenseChoicesTrials.copyleft.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-versions':{button:'guide-license-choices-trial',label:'許可された版と組み合わせの範囲を調べる',success:'追加の部品を配る条件や許諾を確認できました',run:guideLicenseChoicesTrials.versions.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-pictures':{button:'guide-license-choices-trial',label:'絵の再利用と必要な表示を選ぶ',success:'プログラムとは別に、絵の条件も確認できました',run:guideLicenseChoicesTrials.pictures.run,draw:drawNoticeLogicTable},
+ 'sep-guide-license-choices-release':{button:'guide-license-choices-trial',label:'一緒に配る部品ごとの条件と根拠を揃える',success:'受け取った人も条件を確認できる案を選べました',run:guideLicenseChoicesTrials.release.run,draw:drawNoticeLogicTable},
+
  'sep-guide-invention-policy-philosophy':{button:'guide-invention-policy-trial',label:'作る人と学ぶ人の立場を照合する',success:'権利の目的をいくつかの見方から比べられました',run:guideInventionPolicyTrials.philosophy.run,draw:drawNoticeLogicTable},
  'sep-guide-invention-policy-constitutional':{button:'guide-invention-policy-trial',label:'憲法と個別の法律が定めることを選ぶ',success:'制度の目的と、権利の具体的な条件を区別できました',run:guideInventionPolicyTrials.constitutional.run,draw:drawNoticeLogicTable},
  'sep-guide-invention-policy-local':{button:'guide-invention-policy-trial',label:'知的財産を守る制度を地域ごとに比べる',success:'同じ目的に見えても調べる制度が違うと分かりました',run:guideInventionPolicyTrials.local.run,draw:drawNoticeLogicTable},

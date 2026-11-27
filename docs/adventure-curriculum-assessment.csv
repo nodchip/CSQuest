@@ -1469,3 +1469,6 @@ SEP-IP:トピック:KA Core:6,guide-invention-policy,検証済み,労力や人�
 SEP-IP:学習成果:KA Core:9,guide-invention-policy,検証済み,米国の進歩を促す制度を場面に当てはめ、作者が認められることと、知識にアクセスすることなどの根拠を比べる。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
 SEP-IP:学習成果:KA Core:10,guide-invention-policy,検証済み,発明の公開と費用、請求範囲と競争・後の改良、米国の Alice 判決が扱った対象適格性と他の要件を区別する。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
 SEP-IP:学習成果:KA Core:12,guide-invention-policy,検証済み,米国憲法で議会が一定期間の保護を設ける目的と、著作権法や特許制度が具体的な対象、条件や制限を定めることを区別する。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
+SEP-IP:トピック:CS Core:4,guide-license-choices,検証済み,MIT、Apache 2.0、MPL 2.0、GPL と版、CC BY・BY-NC の著作物の利用範囲、表示、特許と対応するソースを比べる。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:3,guide-license-choices,検証済み,幅広い再利用、特許の明示、配布の際にも改変やソースを利用できることなどの要望を照合し、目的を満たす許諾と配り方を選ぶ。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合
+SEP-IP:学習成果:CS Core:5,guide-license-choices,検証済み,プログラムの条件と絵の条件、版、ファイルの範囲、特許条項、変更や作者の表示と対応する版のソースを比較する。,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,実装時の教材照合

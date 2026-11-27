@@ -71,7 +71,7 @@ const chains={
  mist:[['local','security','injection','signature','availability'],['automata','nfagate','gatetests']],
  tailor:[['local-0'],['local-2','testing']],
  guide:[
-  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14','local-16','local-18','local-20','local-22','local-24','local-26','local-28','local-30','local-32','local-34','local-36','local-38','local-40'],
+  ['local-0','local-4','local-6','local-8','local-10','local-12','local-14','local-16','local-18','local-20','local-22','local-24','local-26','local-28','local-30','local-32','local-34','local-36','local-38','local-40','local-42'],
   ['local-2','usability','textcontrast','dialogroute'],
   ['requirements','study-review','ethics','privacy']
  ],

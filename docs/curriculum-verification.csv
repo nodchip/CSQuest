@@ -896,3 +896,6 @@ SEP-IP:topic:ka-core:6,guide-invention-policy,docs/guide-invention-policy-audit.
 SEP-IP:outcome:ka-core:9,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
 SEP-IP:outcome:ka-core:10,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
 SEP-IP:outcome:ka-core:12,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
+SEP-IP:topic:cs-core:4,guide-license-choices,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,docs/guide-license-choices-audit.md
+SEP-IP:outcome:cs-core:3,guide-license-choices,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,docs/guide-license-choices-audit.md
+SEP-IP:outcome:cs-core:5,guide-license-choices,docs/guide-license-choices-audit.md,tests/guide-license-choices.test.js,docs/guide-license-choices-audit.md

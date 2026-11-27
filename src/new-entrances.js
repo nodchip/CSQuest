@@ -77,6 +77,7 @@ import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
 import {guideInventionPolicyTrials} from './guide-invention-policy.js';
+import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3236,6 +3237,19 @@ export const newEntrances={
    {...scenario('工房で案内の仕組みを作り、発明として守りたいそうです。出願の検討では、何を発明とし、どんな証拠や説明を調べますか？',guideInventionPolicyTrials.patent.choices,[guideInventionPolicyTrials.patent.answer],'作った費用や名前と、前から知られていた技術や公開する説明を区別します。'),operationTrial:'sep-guide-invention-policy-patent'},
    {...scenario('米国最高裁の Alice 判決で、抽象的な考えを一般的な計算機で行うという請求が問題になりました。この事例から何を読み取れますか？',guideInventionPolicyTrials.example.choices,[guideInventionPolicyTrials.example.answer],'どのような請求のどんな要件について判断したかを確認します。'),operationTrial:'sep-guide-invention-policy-example'},
    {...scenario('公開を求めることで学べることが増えます。一方、請求の範囲が広いと、他の工房があとから工夫するのが難しくなるかもしれません。何を比べますか？',guideInventionPolicyTrials.tensions.choices,[guideInventionPolicyTrials.tensions.answer],'かけた費用、公開、認める範囲、利用する条件を考えます。'),operationTrial:'sep-guide-invention-policy-tensions'},
+  ]},
+ 'guide-license-choices':{region:'guide',title:'案内の道具と絵を配る条件を決める',goal:'どんな利用を許したいかを考え、部品や絵ごとに条件を確かめる',person:'marta',
+  endingAlt:'マルタと職人が配る案内の巻物、指示する部品と絵の利用条件を揃え、受け取る人に渡す',
+  intro:'ほかの工房でも案内を作れるように、プログラムや絵を配ります。工房ごとにできるようにしたいことや、別の作者が決めた条件が違います。どう使ってもらうかを考え、用意するものを選びましょう。',
+  lesson:'許諾は、誰が何をしたいかと、配るものの範囲に合わせて選びます。MIT、Apache、MPL、GPL は表示、対象とソースの扱いが違います。絵などの条件は別に読み、作者・版・変更と配り方を確かめます。',
+  scenarios:[
+   {...scenario('工房は、別の人が手を加え、いろいろな条件で案内を配れるようにしたいそうです。元の表示を残してもらい、特許に関する許可も考えます。何を調べますか？',guideLicenseChoicesTrials.purpose.choices,[guideLicenseChoicesTrials.purpose.answer],'利用を広く許すことと、明示したい条件を考えます。'),operationTrial:'sep-guide-license-choices-purpose'},
+   {...scenario('Apache License 2.0 の部品があります。説明や働きを直して一緒に配るとき、どう条件を確認しますか？',guideLicenseChoicesTrials.apache.choices,[guideLicenseChoicesTrials.apache.answer],'許諾、変更や表示の記録、発明の許諾がどこに関わるかを確かめます。'),operationTrial:'sep-guide-license-choices-apache'},
+   {...scenario('MPL 2.0 の対象となった告知のファイルを変えて、新しい案内の部品にしました。部品を配る前に、何を渡すか決めます。',guideLicenseChoicesTrials.files.choices,[guideLicenseChoicesTrials.files.answer],'変更された対象ファイルと、まわりの別のファイルの条件を分けます。'),operationTrial:'sep-guide-license-choices-files'},
+   {...scenario('今度は、案内を他の人が配り直す時にも、ソースを調べて変えられるようにしたいそうです。GPL を使う案では何を用意しますか？',guideLicenseChoicesTrials.copyleft.choices,[guideLicenseChoicesTrials.copyleft.answer],'何を配り、どの版のソースを入手できるようにするか考えます。'),operationTrial:'sep-guide-license-choices-copyleft'},
+   {...scenario('ある部品では GPL-2.0 のみ、別のものでは GPL のある版以降も選べます。本体と一緒に配る前に何を確かめますか？',guideLicenseChoicesTrials.versions.choices,[guideLicenseChoicesTrials.versions.answer],'同じ名前でも、どの版を使えるかと他の部品の要件に違いがあります。'),operationTrial:'sep-guide-license-choices-versions'},
+   {...scenario('販売する地図に、別の人が描いた風車の絵を使います。CC BY と CC BY-NC が付いた二つの絵のうち、どんな条件なら使えるかを調べましょう。',guideLicenseChoicesTrials.pictures.choices,[guideLicenseChoicesTrials.pictures.answer],'販売で使える範囲と、作者や変更した点を表示する条件を見ます。'),operationTrial:'sep-guide-license-choices-pictures'},
+   {...scenario('工房の案内ができました。配る前に、受け取った人も使う条件を確認できるように、何を揃えますか？',guideLicenseChoicesTrials.release.choices,[guideLicenseChoicesTrials.release.answer],'版、出所、使える範囲、配布の時に必要な資料を考えます。'),operationTrial:'sep-guide-license-choices-release'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
