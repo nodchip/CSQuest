@@ -76,6 +76,7 @@ import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
+import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4983,6 +4984,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'archive-early-computers-codebreakers':{button:'archive-early-computers-trial',label:'違う場所で行った研究と仕事を照合する',success:'先に調べた人と装置を使った人の役割を記録できました',run:archiveEarlyComputersTrials.codebreakers.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-eniac':{button:'archive-early-computers-trial',label:'部品と、計算を準備する人の仕事を考える',success:'装置を使えるようにする手順の貢献にも気づけました',run:archiveEarlyComputersTrials.eniac.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-census':{button:'archive-early-computers-trial',label:'統計の仕事と新しい装置を照合する',success:'装置を使った組織の目的と技術を結び付けられました',run:archiveEarlyComputersTrials.census.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-switch':{button:'archive-early-computers-trial',label:'真空管とトランジスターを比べる',success:'部品の変更で調べられることを選べました',run:archiveEarlyComputersTrials.switch.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-compatible':{button:'archive-early-computers-trial',label:'System/360 が機種間で共通にしたものを調べる',success:'性能に合わせた機種と、共通のソフトウェアを選ぶ関係が分かりました',run:archiveEarlyComputersTrials.compatible.run,draw:drawNoticeLogicTable},
+ 'archive-early-computers-exhibit':{button:'archive-early-computers-trial',label:'組織が解きたかった課題と工夫をまとめる',success:'いくつかの立場から初期の計算機を説明できました',run:archiveEarlyComputersTrials.exhibit.run,draw:drawNoticeLogicTable},
+
  'archive-calculation-instruments-alignment':{button:'archive-calculation-instruments-trial',label:'配置の証拠と目的を区別する',success:'観察したものと、そこから調べたいことを分けられました',run:archiveCalculationInstrumentsTrials.alignment.run,draw:drawNoticeLogicTable},
  'archive-calculation-instruments-gears':{button:'archive-calculation-instruments-trial',label:'歯車の周期と資料から分かることを調べる',success:'発見された物と、復元して調べたことを区別できました',run:archiveCalculationInstrumentsTrials.gears.run,draw:drawNoticeLogicTable},
  'archive-calculation-instruments-clock':{button:'archive-calculation-instruments-trial',label:'時計と天体を示す道具を比べる',success:'歯車が表すものを道具ごとに確かめられました',run:archiveCalculationInstrumentsTrials.clock.run,draw:drawNoticeLogicTable},

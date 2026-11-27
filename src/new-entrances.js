@@ -76,6 +76,7 @@ import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
+import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3131,6 +3132,18 @@ export const newEntrances={
    {...scenario('解析機関の設計と、ラブレスが付けた注記を読みます。どんなことをする構想で、何が実際に動いたと説明できますか？',archiveCalculationInstrumentsTrials.engine.choices,[archiveCalculationInstrumentsTrials.engine.answer],'設計図、書いた手順、当時動いたことの証拠を比べます。'),operationTrial:'archive-calculation-instruments-engine'},
    {...scenario('ゲーデル、チャーチ、チューリングが調べたことを並べます。記号の規則や抽象的な機械の資料は、実際に作った機械とどう違いますか？',archiveCalculationInstrumentsTrials.theory.choices,[archiveCalculationInstrumentsTrials.theory.answer],'何を証明できるかを調べることと、計算の手順を表すモデルを比べます。'),operationTrial:'archive-calculation-instruments-theory'},
    {...scenario('ツーゼが作った装置の記録に、電気で部品を動かして接点を切り替えたとあります。歯車だけの道具や真空管を使う機械と比べ、何を示しますか？',archiveCalculationInstrumentsTrials.relays.choices,[archiveCalculationInstrumentsTrials.relays.answer],'電気を使うことと、実際にどう切り替えるかを区別します。'),operationTrial:'archive-calculation-instruments-relays'},
+  ]},
+ 'archive-early-computers':{region:'archive',title:'初期の計算機を支えた仕事を調べる',goal:'回路、計算の手順、組織と使う人の仕事を資料から照合する',person:'aoi',
+  endingAlt:'書庫のアオイたちが真空管とトランジスター、集計に使った道具をともに展示する',
+  intro:'書庫に、大きな装置を作った人、計算の指示を用意した人、国の記録を集計した人の資料が届きました。同じ頃にいろいろな装置が働いた理由を比べてみましょう。',
+  lesson:'初期の計算機の発展には、部品の研究、計算の準備をする人、大学や企業、政府の目的が関係しました。真空管からトランジスターへの変化と、装置をまたいでプログラムを使う考え方も、それぞれの課題に答える工夫でした。',
+  scenarios:[
+   {...scenario('ブレッチリー・パークのボンブを使う仕事と、その前にポーランドで行った研究の資料を並べます。展示で誰のどんな仕事を伝えますか？',archiveEarlyComputersTrials.codebreakers.choices,[archiveEarlyComputersTrials.codebreakers.answer],'その前の研究、装置を作る仕事、動かして結果を確認する仕事を分けます。'),operationTrial:'archive-early-computers-codebreakers'},
+   {...scenario('ENIAC の回路の設計のほか、計算の準備と確認をした人の記録が残っています。どんな仕事を一緒に紹介しますか？',archiveEarlyComputersTrials.eniac.choices,[archiveEarlyComputersTrials.eniac.answer],'機械の作りと、計算の手順を動かす仕事を考えます。'),operationTrial:'archive-early-computers-eniac'},
+   {...scenario('UNIVAC I は人口や経済の調査の集計に使われました。磁気テープで資料を取り込むと、調査の何が変わったかを調べますか？',archiveEarlyComputersTrials.census.choices,[archiveEarlyComputersTrials.census.answer],'もとにする情報、計算すること、結果を確認することを分けます。'),operationTrial:'archive-early-computers-census'},
+   {...scenario('真空管を使った装置と、トランジスターの回路を試した TRADIC の資料を比べます。計算する部品の変化から何を調べますか？',archiveEarlyComputersTrials.switch.choices,[archiveEarlyComputersTrials.switch.answer],'素子で何を切り替え、回路の大きさや使う電力がどう違うかを考えます。'),operationTrial:'archive-early-computers-switch'},
+   {...scenario('大きさと性能が違う機種に、同じ命令を使う製品群を作った IBM の資料があります。利用する組織の仕事はどう変わりますか？',archiveEarlyComputersTrials.compatible.choices,[archiveEarlyComputersTrials.compatible.answer],'製品の性能や価格の違いと、共通の命令を使うことを区別します。'),operationTrial:'archive-early-computers-compatible'},
+   {...scenario('数を処理する機械が広がった歴史を、部品の展示だけでなく、作る人や使う人が分かるようにします。どんな並べ方がよいですか？',archiveEarlyComputersTrials.exhibit.choices,[archiveEarlyComputersTrials.exhibit.answer],'どんな課題があり、誰が何を工夫したかを資料で確かめます。'),operationTrial:'archive-early-computers-exhibit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

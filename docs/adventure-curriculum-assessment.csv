@@ -1446,3 +1446,5 @@ SEP-Context:トピック:KA Core:6,guide-network-access,検証済み,実際の�
 SEP-Context:学習成果:KA Core:10,guide-network-access,検証済み,接続の異なる町と村、所得区分の推計を比較し、学び、仕事、行政手続、文化の発信と参加に使える条件を選ぶ。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:11,guide-network-access,検証済み,情報を得る、意見を表明する、学ぶ、社会に参加する機会と接続を関係づけ、具体的な義務は適用される制度に沿って確認する。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
 SEP-History:トピック:KA Core:3,archive-calculation-instruments,検証済み,至点の配置、歯車による天体表示と時計、手計算の表、互除法、解析機関、計算可能性や証明の理論、電磁リレーの例を資料と作り方で比較する。,docs/archive-calculation-instruments-audit.md,tests/archive-calculation-instruments.test.js,実装時の教材照合
+SEP-History:トピック:KA Core:4,archive-early-computers,検証済み,ボンブの先行研究・設計と運用、ENIAC の回路と計算準備、UNIVAC I の調査集計、TRADIC、IBMのSystem/360とOS/360を比べる。,docs/archive-early-computers-audit.md,tests/archive-early-computers.test.js,実装時の教材照合
+SEP-History:学習成果:KA Core:4,archive-early-computers,検証済み,ポーランドの研究者、ブレッチリー・パーク、ENIAC のプログラマー、米国国勢調査局、ベル研究所と IBM を資料と貢献に対応づける。,docs/archive-early-computers-audit.md,tests/archive-early-computers.test.js,実装時の教材照合
