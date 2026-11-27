@@ -24,9 +24,10 @@ const groups=[
  {id:'programs-as-data',title:'巻物を別の道具に渡す',quests:['workshop-program-tools','workshop-name-boxes','workshop-binding-paths','workshop-shared-lanterns','workshop-stored-steps','workshop-lantern-procedures','workshop-module-boundaries','workshop-passing-lanterns','workshop-lantern-meanings','workshop-attribute-trees','workshop-nullable-lanterns']},
  {id:'machine-workshop',title:'巻物を機械の命令に直す',quests:['workshop-machine-runes','workshop-execution-plans','workshop-cross-targets','workshop-runtime-holders','workshop-compiler-checks','workshop-collection-tradeoffs']},
  {id:'runtime-craft',title:'機械の中の記憶を管理する',quests:['workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods','workshop-starting-tools','workshop-recompiling-tools','workshop-exchanged-tiles','workshop-guest-machines']},
- {id:'functional-machines',title:'計算の枝を共有する',quests:['workshop-shared-reductions','workshop-four-trays']},
+ {id:'functional-machines',title:'計算の枝を共有する',quests:['workshop-shared-reductions','workshop-four-trays','workshop-three-styles']},
 ];
 const prerequisites={
+ 'workshop-three-styles':['workshop-four-trays'],
  'workshop-four-trays':['workshop-shared-reductions'],
  'workshop-shared-reductions':['workshop-passing-lanterns','workshop-lantern-meanings'],
  'workshop-guest-machines':['workshop-exchanged-tiles'],

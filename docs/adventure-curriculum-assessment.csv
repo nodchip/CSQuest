@@ -1777,3 +1777,10 @@ FPL-Functional:トピック:Non-core:8,workshop-shared-reductions,検証済み,�
 FPL-Functional:学習成果:Non-core:10,workshop-shared-reductions,検証済み,(λx. x + x) (2 + 3) の節を共有し、最初の評価で値へ更新して二度目を省く手順を組む。,docs/workshop-shared-reductions-audit.md,tests/workshop-shared-reductions.test.js,実装時の教材照合
 FPL-Functional:学習成果:KA Core:5,workshop-four-trays,検証済み,SECD のS/E/C/D、返す関数が残す環境、結果が数だけになったときの回収候補を例で選ぶ。,docs/workshop-four-trays-audit.md,tests/workshop-four-trays.test.js,実装時の教材照合
 FPL-Functional:学習成果:Non-core:11,workshop-four-trays,検証済み,3を捕捉した関数を返し、4で呼び、SECDの制御と環境から7を得る。,docs/workshop-four-trays-audit.md,tests/workshop-four-trays.test.js,実装時の教材照合
+FPL-Functional:トピック:Non-core:10,workshop-three-styles,検証済み,状態を変える箱のメソッドに、容量を決める純関数を渡して二つの規則を交換する。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-Functional:学習成果:CS Core:3,workshop-three-styles,検証済み,同じ容量の課題を三方式で実行し、結果と更新の経路を比較する。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-Functional:学習成果:CS Core:4,workshop-three-styles,検証済み,外部の帳面、新しい状態値、クラスの非公開の値の三例で、誰がどこを変更するかを比較する。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:1,workshop-three-styles,検証済み,オブジェクトのメソッドの内側で、条件と代入の命令型の処理を使う。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:1,workshop-three-styles,検証済み,手続きが受け取る外側の帳面と、受け手自身の状態を変えるメソッドを区別する。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:5,workshop-three-styles,検証済み,同じ入力で三方式を実行し、同じ結果と、それぞれの状態の扱いを比べる。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:6,workshop-three-styles,検証済み,引数として渡す外の記録、前の値を保持する計算、非公開の変数を公開操作が守る方法を選ぶ。,docs/workshop-three-styles-audit.md,tests/workshop-three-styles.test.js,実装時の教材照合

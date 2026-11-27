@@ -1288,11 +1288,11 @@ FPL-Functional:トピック:KA Core:6d,FPL,FPL-Functional,トピック,KA Core,6
 FPL-Functional:トピック:Non-core:7,FPL,FPL-Functional,トピック,Non-core,7,グラフ簡約機械と必要時評価,検証済み,共有の節を初回だけ評価して更新し、次の参照は値を読むグラフを追う。,coverage-fpl-functional.md,27,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:8,FPL,FPL-Functional,トピック,Non-core,8,遅延評価の実装,検証済み,遅延時は式と自由な名前の環境を持ち、必要時に値を作って節を評価済みにする。,coverage-fpl-functional.md,28,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:9,FPL,FPL-Functional,トピック,Non-core,9,等式論理・狭義化・待機・意味的単一化による論理型との統合,部分,776で未知入力の待機、規則との単一化による枝分け、結果の等式条件を操作。一般の等式理論は未評価。,coverage-fpl-functional.md,29,原典照合結果は監査記録参照
-FPL-Functional:トピック:Non-core:10,FPL,FPL-Functional,トピック,Non-core,10,手続き型・オブジェクト指向などとの統合,部分,593で同一課題に対する３設計を比較。言語内の統合・実装は未評価。,coverage-fpl-functional.md,30,原典照合結果は監査記録参照
+FPL-Functional:トピック:Non-core:10,FPL,FPL-Functional,トピック,Non-core,10,手続き型・オブジェクト指向などとの統合,検証済み,状態を変える箱のメソッドに、容量を決める純関数を渡して二つの規則を交換する。,coverage-fpl-functional.md,30,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:1,FPL,FPL-Functional,学習成果,CS Core,1,変更可能な状態への代入や参照同一性を考慮しないアルゴリズムを開発,ゲーム内の代替評価を検証済み,代替評価。参照先ではなく中の値に基づいて数え、元の束を残して選別と合計を組む。任意の実装は評価外。,coverage-fpl-functional.md,36,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:2,FPL,FPL-Functional,学習成果,CS Core,2,関数を受取り返す関数を開発,ゲーム内の代替評価を検証済み,合成の順番を選び、返された関数を別々の入力で試す。任意の関数定義は評価外。,coverage-fpl-functional.md,37,原典照合結果は監査記録参照
-FPL-Functional:学習成果:CS Core:3,FPL,FPL-Functional,学習成果,CS Core,3,手続き型・関数型・オブジェクト指向の解法を比較,部分,593で容量管理の３設計。一般の比較・自由記述は未評価。,coverage-fpl-functional.md,38,原典照合結果は監査記録参照
-FPL-Functional:学習成果:CS Core:4,FPL,FPL-Functional,学習成果,CS Core,4,各パラダイムのデータ定義・保護方法を比較,部分,593で共有・非公開・不変の固定模型。一般の安全性は未評価。,coverage-fpl-functional.md,39,原典照合結果は監査記録参照
+FPL-Functional:学習成果:CS Core:3,FPL,FPL-Functional,学習成果,CS Core,3,手続き型・関数型・オブジェクト指向の解法を比較,ゲーム内の代替評価を検証済み,同じ容量の課題を三方式で実行し、結果と更新の経路を比較する。,coverage-fpl-functional.md,38,原典照合結果は監査記録参照
+FPL-Functional:学習成果:CS Core:4,FPL,FPL-Functional,学習成果,CS Core,4,各パラダイムのデータ定義・保護方法を比較,ゲーム内の代替評価を検証済み,外部の帳面、新しい状態値、クラスの非公開の値の三例で、誰がどこを変更するかを比較する。,coverage-fpl-functional.md,39,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:5,FPL,FPL-Functional,学習成果,KA Core,5,仮想機械でのラムダ式と環境の保存・回収を説明,ゲーム内の代替評価を検証済み,SECD のS/E/C/D、返す関数が残す環境、結果が数だけになったときの回収候補を例で選ぶ。,coverage-fpl-functional.md,40,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,クロージャの変数と静的スコープを解釈,ゲーム内の代替評価を検証済み,代替評価。別々に生成した封印がどの倍率の束縛を使うか判断し、各結果を選ぶ。自由な説明は評価外。,coverage-fpl-functional.md,41,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:7,FPL,FPL-Functional,学習成果,KA Core,7,クロージャ・モジュールでカプセル化,ゲーム内の代替評価を検証済み,個別の札を保持するクロージャと集計だけを公開する設計を選び、設定を変更する操作を公開した場合と比較する。任意のモジュール実装は評価外。,coverage-fpl-functional.md,42,原典照合結果は監査記録参照
@@ -1336,7 +1336,7 @@ FPL-Methodologies:学習成果:Non-core:2,FPL,FPL-Methodologies,学習成果,Non
 FPL-Methodologies:学習成果:Non-core:3,FPL,FPL-Methodologies,学習成果,Non-core,3,言語の検証器・仕様支援で性質を形式検証,部分,243 の有限範囲の契約比較。実言語の検証器の利用は未評価。,coverage-fpl-methodologies.md,25,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:4,FPL,FPL-Methodologies,学習成果,Non-core,4,記号的検証ツールを開発工程に統合,部分,282・349 の固定例。実ツール統合は未評価。,coverage-fpl-methodologies.md,26,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:5,FPL,FPL-Methodologies,学習成果,Non-core,5,形式手法の適用時期・方法を論じる,部分,固定模型の限界を各依頼で示す。一般の適用判断と自由な議論は未評価。,coverage-fpl-methodologies.md,27,原典照合結果は監査記録参照
-FPL-OOP:トピック:CS Core:1,FPL,FPL-OOP,トピック,CS Core,1,命令型とオブジェクト指向,部分,593で状態変更を伴う共有箱と物体を比較。包含関係や一般的な分類は未評価。,coverage-fpl-oop.md,9,原典照合結果は監査記録参照
+FPL-OOP:トピック:CS Core:1,FPL,FPL-OOP,トピック,CS Core,1,命令型とオブジェクト指向,検証済み,オブジェクトのメソッドの内側で、条件と代入の命令型の処理を使う。,coverage-fpl-oop.md,9,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:2a,FPL,FPL-OOP,トピック,CS Core,2a,状態と振る舞いを持つ物体への分解,検証済み,棚ごとに在庫と操作を持つ給油器を作り、一方の操作が他方に影響しないことを試す。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,10,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:2b,FPL,FPL-OOP,トピック,CS Core,2b,モデル化するクラス階層,部分,580で共通の親と組合せ別の子、778で親が二つの固定階層。任意の階層設計は未評価。,coverage-fpl-oop.md,11,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:3,FPL,FPL-OOP,トピック,CS Core,3,フィールド、メソッド、コンストラクタ,検証済み,初期値を評価するコンストラクタ、在庫を持つフィールド、残数と取り出しのメソッドを選んで試す。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,12,原典照合結果は監査記録参照
@@ -1353,12 +1353,12 @@ FPL-OOP:トピック:CS Core:10b,FPL,FPL-OOP,トピック,CS Core,10b,振る舞�
 FPL-OOP:トピック:CS Core:10c,FPL,FPL-OOP,トピック,CS Core,10c,サブタイプと継承の関係,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,23,原典照合結果は監査記録参照
 FPL-OOP:トピック:KA Core:11,FPL,FPL-OOP,トピック,KA Core,11,コレクションと反復子,部分,583で２つの反復子と削除を操作。幅広いコレクションや実言語は未評価。,coverage-fpl-oop.md,24,原典照合結果は監査記録参照
 FPL-OOP:トピック:KA Core:12,FPL,FPL-OOP,トピック,KA Core,12,メタプログラミングとリフレクション,部分,779で実行中の種類の操作情報から札を生成し、対象の交代と古い札を検査。実言語での実装・一般の反射機構は未評価。,coverage-fpl-oop.md,25,原典照合結果は監査記録参照
-FPL-OOP:学習成果:CS Core:1,FPL,FPL-OOP,学習成果,CS Core,1,命令型とオブジェクト指向の違い,部分,593で同じ薬草箱を比較。一般の違いの列挙・説明は未評価。,coverage-fpl-oop.md,31,原典照合結果は監査記録参照
+FPL-OOP:学習成果:CS Core:1,FPL,FPL-OOP,学習成果,CS Core,1,命令型とオブジェクト指向の違い,ゲーム内の代替評価を検証済み,手続きが受け取る外側の帳面と、受け手自身の状態を変えるメソッドを区別する。,coverage-fpl-oop.md,31,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:2,FPL,FPL-OOP,学習成果,CS Core,2,要件を満たすクラスの設計・実装・試験,ゲーム内の代替評価を検証済み,初期化と操作の規則を組み、独立した在庫、境界値、失敗例を試して修正する。自由なコード記述は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,32,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:3,FPL,FPL-OOP,学習成果,CS Core,3,再利用できるクラス階層を作る,部分,580・778で既定の階層を操作。独自の階層作成とコードの再利用は未評価。,coverage-fpl-oop.md,33,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:4,FPL,FPL-OOP,学習成果,CS Core,4,動的ディスパッチを含む制御の流れを予測・検証,ゲーム内の代替評価を検証済み,基本と派生の実物に同じ名前を呼び、上書きと継承の探索経路、変更される状態、返る値を予想し、実行と照合。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,34,原典照合結果は監査記録参照
-FPL-OOP:学習成果:CS Core:5,FPL,FPL-OOP,学習成果,CS Core,5,手続き・関数・オブジェクトの解法を比較,部分,593で容量制限の同一課題を３設計で比較。一般の解法や実言語での開発は未評価。,coverage-fpl-oop.md,35,原典照合結果は監査記録参照
-FPL-OOP:学習成果:CS Core:6,FPL,FPL-OOP,学習成果,CS Core,6,各方式のデータ定義と保護を比較,部分,593で直接変更、非公開、変更しない値を比較。一般の言語や安全性は未評価。,coverage-fpl-oop.md,36,原典照合結果は監査記録参照
+FPL-OOP:学習成果:CS Core:5,FPL,FPL-OOP,学習成果,CS Core,5,手続き・関数・オブジェクトの解法を比較,ゲーム内の代替評価を検証済み,同じ入力で三方式を実行し、同じ結果と、それぞれの状態の扱いを比べる。,coverage-fpl-oop.md,35,原典照合結果は監査記録参照
+FPL-OOP:学習成果:CS Core:6,FPL,FPL-OOP,学習成果,CS Core,6,各方式のデータ定義と保護を比較,ゲーム内の代替評価を検証済み,引数として渡す外の記録、前の値を保持する計算、非公開の変数を公開操作が守る方法を選ぶ。,coverage-fpl-oop.md,36,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:7,FPL,FPL-OOP,学習成果,CS Core,7,継承・合成の利点と費用を比較,部分,580で交換と追加の費用を比較。高階関数を使った合成・一般化は未評価。,coverage-fpl-oop.md,37,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:8,FPL,FPL-OOP,学習成果,CS Core,8,継承とサブタイプの関係,ゲーム内の代替評価を検証済み,上位型で使うこと、実装を引き継ぐこと、契約を満たすことを事例ごとに区別する。 [検証記録](workshop-oop-mapping-audit.md),coverage-fpl-oop.md,38,原典照合結果は監査記録参照
 FPL-OOP:学習成果:CS Core:9,FPL,FPL-OOP,学習成果,CS Core,9,インターフェースと非公開メンバーの利用,ゲーム内の代替評価を検証済み,非公開の在庫と公開メソッドを選び、読み取り、操作、値の直接変更の試行を比べる。実言語のインターフェース宣言は直接評価しない。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,39,原典照合結果は監査記録参照

@@ -45,6 +45,7 @@ import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
+import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4509,6 +4510,16 @@ export const newEntrances={
    {...scenario('四つの皿に S、E、C、D とあります。値、名前、次の命令、呼び出す前の記録はそれぞれどの皿に置きますか？',workshopFourTraysTrials.parts.choices,[workshopFourTraysTrials.parts.answer],'今の計算で使うものと、関数から戻るときに使うものを分けます。'),operationTrial:'fpl-workshop-four-trays-parts'},
    {...sequence('外側で3を覚えた関数を返し、あとで4を渡します。完了までの呼び方と、途中で保つ環境を順に選んでください。',workshopFourTraysTrials.nested.choices,workshopFourTraysTrials.nested.answer,'外側に x の値を置き、その値を忘れずに、内側に y の値を渡します。'),operationTrial:'fpl-workshop-four-trays-nested'},
    {...scenario('外側の関数から戻った直後と、最後の7だけが残る時点で、どの環境を残す必要がありますか？',workshopFourTraysTrials.kept.choices,[workshopFourTraysTrials.kept.answer],'残っている関数や、現在と戻り先の記録から、まだ環境へ届くかを調べます。'),operationTrial:'fpl-workshop-four-trays-kept'},
+  ]},
+ 'workshop-three-styles':{region:'workshop',title:'同じ灯りの箱を三つの作り方で扱う',goal:'どこに値を置くか、誰が変えられるかを比べ、使う規則を組み合わせよう。',person:'lira',
+  endingAlt:'工房の長い机で三人の職人が、帳面、新しい盆、ふたをした箱を使い、同じ数の灯りをそろえている。',
+  intro:'使える灯りは五つまでです。灯りを足す作業に、帳面を渡す方法、新しい数を受け取る方法、箱に頼む方法があります。同じ指示を渡して数を追い、予備の分を残す日にも対応できるか調べましょう。',
+  lesson:'手続きを呼ぶ方法では、渡した帳面を変えられます。関数型の方法では元の値を保ち、新しい値を返します。オブジェクト指向の方法では、箱に値と操作をまとめ、操作の中に書き換える命令も置けます。同じプログラムで、値を決める関数と、状態を持つ箱を組み合わせられます。',
+  scenarios:[
+   {...scenario('箱は1個から始まり、容量は5です。2個、4個、1個と頼みます。三つの作り方で何個になり、どこで状態が変わりますか？',workshopThreeStylesTrials.study.choices,[workshopThreeStylesTrials.study.answer],'受け取れなければ状態を保ち、その状態から次の指示を考えます。'),operationTrial:'fpl-workshop-three-styles-study'},
+   {...scenario('先に数えた値を残す場合と、使う側に箱の数を直接変えさせない場合があります。三つの作り方はどう対応しますか？',workshopThreeStylesTrials.safety.choices,[workshopThreeStylesTrials.safety.answer],'前の値を変えない方法と、値を変える窓口を限る方法を分けます。'),operationTrial:'fpl-workshop-three-styles-safety'},
+   {...scenario('箱の操作 add で、値を確かめてから数を増やします。オブジェクトの操作の中に、順に行う書き換えの命令を置けますか？',workshopThreeStylesTrials.imperative.choices,[workshopThreeStylesTrials.imperative.answer],'箱の内側で行う仕事と、使う側が呼ぶ操作を分けます。'),operationTrial:'fpl-workshop-three-styles-imperative'},
+   {...scenario('ある日は5まで使い、別の日は2個を予備に残します。箱の変更のしくみを保ちながら、どの規則を交換すればよいですか？',workshopThreeStylesTrials.integration.choices,[workshopThreeStylesTrials.integration.answer],'容量の判断をする計算と、判断したあとに箱を更新する所を分けます。'),operationTrial:'fpl-workshop-three-styles-integration'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

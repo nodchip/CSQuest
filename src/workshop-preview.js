@@ -45,6 +45,7 @@ import {workshopExchangedTilesTrials} from './workshop-exchanged-tiles.js';
 import {workshopGuestMachinesTrials} from './workshop-guest-machines.js';
 import {workshopSharedReductionsTrials} from './workshop-shared-reductions.js';
 import {workshopFourTraysTrials} from './workshop-four-trays.js';
+import {workshopThreeStylesTrials} from './workshop-three-styles.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5102,6 +5103,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-three-styles-study':{button:'workshop-three-styles-trial',label:'三つの設計へ同じ指示を渡す',success:'同じ結果を出しながら、道具ごとに状態を扱う方法が違うことを確かめました。',run:workshopThreeStylesTrials.study.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-three-styles-safety':{button:'workshop-three-styles-trial',label:'値を定義し変更を守る方法を比べる',success:'各設計の、記録を渡す範囲と変更を守る仕組みを選べました。',run:workshopThreeStylesTrials.safety.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-three-styles-imperative':{button:'workshop-three-styles-trial',label:'箱の中の命令型の処理を確かめる',success:'公開の操作から箱の内側の命令を呼び、変更する場所を確かめました。',run:workshopThreeStylesTrials.imperative.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-three-styles-integration':{button:'workshop-three-styles-trial',label:'箱に使い分ける関数を渡す',success:'箱の持つ状態と、交換する関数を組み合わせられました。',run:workshopThreeStylesTrials.integration.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-four-trays-parts':{button:'workshop-four-trays-trial',label:'四つの皿の役割を選ぶ',success:'値、名前の環境、命令、戻るための記録を分けられました。',run:workshopFourTraysTrials.parts.run,draw:drawNoticeLogicTable},
  'fpl-workshop-four-trays-nested':{button:'workshop-four-trays-trial',label:'入れ子のラムダ式を機械で動かす',success:'戻るときに前の記録を復元し、捕捉した3と新しく受け取った4を足せました。',run:workshopFourTraysTrials.nested.run,draw:drawNoticeLogicTable},
  'fpl-workshop-four-trays-kept':{button:'workshop-four-trays-trial',label:'関数が使う環境の寿命を確かめる',success:'呼び出しが終わった時点と、環境を回収できる時点を区別できました。',run:workshopFourTraysTrials.kept.run,draw:drawNoticeLogicTable},
