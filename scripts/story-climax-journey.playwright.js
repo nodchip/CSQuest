@@ -115,6 +115,7 @@ async page=>{
    await actions('data-debug-action',sequence);
    await click('#debug-finish');await click('#debug-back');
   }
+  stage='workshop-state-types';await newQuest('workshop-typed-lanterns');
   stage='relay-application-protocols';
   await travel('sky');
   await choose('sky','tower-name-lab','#name-lab');
@@ -280,6 +281,7 @@ async page=>{
   entries.push('valley-parcel-indexes');
   entries.push('valley-mapped-parcels');
   entries.push('valley-ledger-workloads');
+  entries.push('workshop-typed-lanterns');
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
   return {ok:saved.storyClimaxComplete&&saved.storyReflectionSeen&&saved.storyGatheringSeen&&!missingStories.length&&saved.completed.includes('garden-shelter')&&regions.every(r=>r.quests.every(q=>saved.completed.includes(q.id)))&&!errors.length&&!missing.length,stage,reverse,completed:saved.completed.length,missing,missingStories,errors};
  }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),body:(await p.locator('body').innerText()).slice(0,1500),errors};}

@@ -1524,11 +1524,11 @@ FPL-Translation:学習成果:CS Core:5,FPL,FPL-Translation,学習成果,CS Core,
 FPL-Translation:学習成果:CS Core:6,FPL,FPL-Translation,学習成果,CS Core,6,曖昧な構文解析と優先順位による解消,部分,75・310で算術式、788で C の入れ子条件文と else の結び付きを比較。一般の曖昧性や自由な説明は未評価。,coverage-fpl-translation.md,29,原典照合結果は監査記録参照
 FPL-Translation:学習成果:KA Core:7,FPL,FPL-Translation,学習成果,KA Core,7,到達可能性を含む GC の利点と限界,部分,201・202・774で到達可能性と参照カウントの循環を操作。一般の費用・停止時間や自由な説明は未評価。,coverage-fpl-translation.md,30,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:1,FPL,FPL-Types,トピック,CS Core,1,値と操作の集合としての型,部分,24で２型の操作を接続。一般の値集合と操作は未評価。,coverage-fpl-types.md,9,原典照合結果は監査記録参照・親子重複候補
-FPL-Types:トピック:CS Core:1a,FPL,FPL-Types,トピック,CS Core,1a,基本型,部分,24で数と灯り。その他の基本型は未評価。,coverage-fpl-types.md,10,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:1b,FPL,FPL-Types,トピック,CS Core,1b,他の型から作る複合型,部分,509・595–597で袋、積・和・関数・列の固定例。一般の構成や参照は未評価。,coverage-fpl-types.md,11,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:2,FPL,FPL-Types,トピック,CS Core,2,変数、引数、結果、フィールドと型の対応,部分,24で操作の入出力。変数・フィールドは未評価。,coverage-fpl-types.md,12,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:3,FPL,FPL-Types,トピック,CS Core,3,型安全性と正しさ,部分,24・772で型が合っても期待と異なる例、766・767で進行と保存。一般の言語や仕様は未評価。,coverage-fpl-types.md,13,原典照合結果は監査記録参照
-FPL-Types:トピック:CS Core:4,FPL,FPL-Types,トピック,CS Core,4,意図した型に反する値の使用と誤り,部分,24・772で不適合な接続を検出。言語全般は未評価。,coverage-fpl-types.md,14,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:1a,FPL,FPL-Types,トピック,CS Core,1a,基本型,検証済み,整数、浮動小数点、真偽、文字の値と許される操作を判断する。,coverage-fpl-types.md,10,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:1b,FPL,FPL-Types,トピック,CS Core,1b,他の型から作る複合型,検証済み,記録、タグ付きの和、配列、可変長の列、関数、参照を基本型から作る例を比較する。,coverage-fpl-types.md,11,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:2,FPL,FPL-Types,トピック,CS Core,2,変数、引数、結果、フィールドと型の対応,検証済み,束数、関数の引数と結果、記録の二欄の型を追う。,coverage-fpl-types.md,12,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:3,FPL,FPL-Types,トピック,CS Core,3,型安全性と正しさ,検証済み,型が合っていても点灯結果が仕様に反する例と、型が合わず接続できない例を比較する。,coverage-fpl-types.md,13,原典照合結果は監査記録参照
+FPL-Types:トピック:CS Core:4,FPL,FPL-Types,トピック,CS Core,4,意図した型に反する値の使用と誤り,検証済み,点灯を表す値の引数へ数を渡すと型が合わないことを固定例で判断する。,coverage-fpl-types.md,14,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:5,FPL,FPL-Types,トピック,CS Core,5,静的・動的型付けの目的と限界,部分,510で検査時点と不適合の分岐を比較。実言語全般は未評価。,coverage-fpl-types.md,15,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:6,FPL,FPL-Types,トピック,CS Core,6,ジェネリック型とパラメータ多相,部分,509で２種類の型を指定する袋。一般の多相型は未評価。,coverage-fpl-types.md,16,原典照合結果は監査記録参照・親子重複候補
 FPL-Types:トピック:CS Core:6a,FPL,FPL-Types,トピック,CS Core,6a,多相性の定義・利点と種類,部分,509・511・581で各固定例。定義・型変換を含む比較は未評価。,coverage-fpl-types.md,17,原典照合結果は監査記録参照
@@ -1560,13 +1560,13 @@ FPL-Types:トピック:Non-core:13,FPL,FPL-Types,トピック,Non-core,13,型推
 FPL-Types:トピック:Non-core:14,FPL,FPL-Types,トピック,Non-core,14,静的オーバーロード,部分,581で２候補の選択。一般の候補選択と型変換は未評価。,coverage-fpl-types.md,43,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:15,FPL,FPL-Types,トピック,Non-core,15,型としての命題,部分,768で含意と関数、連言と積、選言とタグ付き和の対応を示し、５つの証明と道具を組み立てる。一般の論理体系や任意の型は未評価。,coverage-fpl-types.md,44,原典照合結果は監査記録参照
 FPL-Types:トピック:Non-core:16,FPL,FPL-Types,トピック,Non-core,16,依存型,部分,769で入力の数に依存する長さの列、数と列の依存対、連結と範囲内の位置を操作。全称・存在との対応の一般的な証明や実言語は未評価。,coverage-fpl-types.md,45,原典照合結果は監査記録参照
-FPL-Types:学習成果:CS Core:1,FPL,FPL-Types,学習成果,CS Core,1,基本型と複合型の値を説明,部分,24・595で固定型の値。一般の型と自由な説明は未評価。,coverage-fpl-types.md,51,原典照合結果は監査記録参照
+FPL-Types:学習成果:CS Core:1,FPL,FPL-Types,学習成果,CS Core,1,基本型と複合型の値を説明,ゲーム内の代替評価を検証済み,基本型と、記録・和・配列などの値を分類し、その型の約束を選ぶ。自由な説明の代替。,coverage-fpl-types.md,51,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:2,FPL,FPL-Types,学習成果,CS Core,2,特定の静的型付き言語で禁止される操作を説明,部分,24で不適合な接続。実言語と自由な説明は未評価。,coverage-fpl-types.md,52,原典照合結果は監査記録参照
-FPL-Types:学習成果:CS Core:3,FPL,FPL-Types,学習成果,CS Core,3,型が検出する誤りの例を説明,部分,24で入力型の不一致。自由な説明は未評価。,coverage-fpl-types.md,53,原典照合結果は監査記録参照
+FPL-Types:学習成果:CS Core:3,FPL,FPL-Types,学習成果,CS Core,3,型が検出する誤りの例を説明,ゲーム内の代替評価を検証済み,合わない入口と、型は合うが動作が逆になる箇所を区別する。自由な説明の代替。,coverage-fpl-types.md,53,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:4,FPL,FPL-Types,学習成果,CS Core,4,複数言語で静的・動的に検査される性質を区別,部分,1041で Rust と Python の分岐中の加算の検査時点を比較。言語全般や自由な説明は未評価。,coverage-fpl-types.md,54,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:5,FPL,FPL-Types,学習成果,CS Core,5,特定言語で検査に通らないが実行しても誤りのない例を説明,部分,510で架空の型検査、1041で Rust の不受理と Python の実行経路を比較。Rust の不受理プログラムを実行したわけではなく、自由な説明は未評価。,coverage-fpl-types.md,55,原典照合結果は監査記録参照
 FPL-Types:学習成果:CS Core:6,FPL,FPL-Types,学習成果,CS Core,6,型とエラーを用いてプログラムを作成・修正,部分,24・772で固定の道具を修正。実言語での作成は評価しない。,coverage-fpl-types.md,56,原典照合結果は監査記録参照
-FPL-Types:学習成果:KA Core:7,FPL,FPL-Types,学習成果,KA Core,7,型規則と許される操作の関係を説明,部分,24で入出力の型に基づく接続。自由な説明は未評価。,coverage-fpl-types.md,57,原典照合結果は監査記録参照
+FPL-Types:学習成果:KA Core:7,FPL,FPL-Types,学習成果,KA Core,7,型規則と許される操作の関係を説明,ゲーム内の代替評価を検証済み,型に入る値と、引数・結果・欄に許される操作を接続する。自由な説明の代替。,coverage-fpl-types.md,57,原典照合結果は監査記録参照
 FPL-Types:学習成果:KA Core:8,FPL,FPL-Types,学習成果,KA Core,8,複合型に適用される型規則を列挙,部分,595で積の構成と左右の取り出しの３規則を選択。自由な列挙や他の複合型は未評価。,coverage-fpl-types.md,58,原典照合結果は監査記録参照
 FPL-Types:学習成果:KA Core:9,FPL,FPL-Types,学習成果,KA Core,9,決定不能性と保守的近似を説明,部分,1241で４例の検査と実行を比較し、停止問題への帰着を選択。自由な説明や一般の証明構築は評価しない。,coverage-fpl-types.md,59,原典照合結果は監査記録参照
 FPL-Types:学習成果:KA Core:10,FPL,FPL-Types,学習成果,KA Core,10,ジェネリック型を使う部品を定義・利用,部分,509で用意された袋を利用。実言語での定義・利用は評価しない。,coverage-fpl-types.md,60,原典照合結果は監査記録参照

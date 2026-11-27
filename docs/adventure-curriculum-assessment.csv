@@ -1627,3 +1627,11 @@ DM-Unstructured:トピック:Non-core:2b-iii,valley-mapped-parcels,検証済み,
 DM-Unstructured:トピック:Non-core:2c-本体,valley-ledger-workloads,検証済み,個別の選択・更新と村別・全村の計算の違いを判断し、現在値と集計の控えを比較する。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2c-i,valley-ledger-workloads,検証済み,文書の挿入・更新・削除を追い、選択と集計の頻度、控えの更新費用、鮮度を比較する。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合
 DM-Unstructured:トピック:Non-core:2c-ii,valley-ledger-workloads,検証済み,PostgreSQL JSONB の文字列取得、MongoDB の文書内更新、Snowflake の配列の行展開を対応づける。,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:1a,workshop-typed-lanterns,検証済み,整数、浮動小数点、真偽、文字の値と許される操作を判断する。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:1b,workshop-typed-lanterns,検証済み,記録、タグ付きの和、配列、可変長の列、関数、参照を基本型から作る例を比較する。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:2,workshop-typed-lanterns,検証済み,束数、関数の引数と結果、記録の二欄の型を追う。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:3,workshop-typed-lanterns,検証済み,型が合っていても点灯結果が仕様に反する例と、型が合わず接続できない例を比較する。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:トピック:CS Core:4,workshop-typed-lanterns,検証済み,点灯を表す値の引数へ数を渡すと型が合わないことを固定例で判断する。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:1,workshop-typed-lanterns,検証済み,基本型と、記録・和・配列などの値を分類し、その型の約束を選ぶ。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:学習成果:CS Core:3,workshop-typed-lanterns,検証済み,合わない入口と、型は合うが動作が逆になる箇所を区別する。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合
+FPL-Types:学習成果:KA Core:7,workshop-typed-lanterns,検証済み,型に入る値と、引数・結果・欄に許される操作を接続する。自由な説明の代替。,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,実装時の教材照合

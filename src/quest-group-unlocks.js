@@ -43,7 +43,8 @@ const chains={
  workshop:[
   ['start','flower'],
   ['instructions','debug','refactor','invariant','recursion','fiblantern','boxcollection'],
-  ['scrolltokens','scopelight','closurejourney','lambdajourney','sharingjourney','streamjourney']
+  ['scrolltokens','scopelight','closurejourney','lambdajourney','sharingjourney','streamjourney'],
+  ['typed-lanterns']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

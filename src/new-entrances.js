@@ -1,4 +1,5 @@
 import {functionSealTrials} from './workshop-function-seals.js';
+import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -3998,6 +3999,16 @@ export const newEntrances={
    {...scenario('その場で集計すると12束、最後に作った控えは10束です。控えを使う理由と、確かめることを選びましょう。',valleyLedgerWorkloadsTrials.summary.choices,[valleyLedgerWorkloadsTrials.summary.answer],'すぐ読み出せることと、その数がどの時点のものかを分けます。'),operationTrial:'dm-valley-ledger-workloads-summary'},
    {...scenario('一つの値を読む、文書の束数を更新する、分析のため配列を行に広げる。それぞれどの製品の機能で試せますか？',valleyLedgerWorkloadsTrials.products.choices,[valleyLedgerWorkloadsTrials.products.answer],'例の命令と、値を返すのか保存内容を変えるのかを確認します。'),operationTrial:'dm-valley-ledger-workloads-products'},
    {...scenario('窓口では記録の書換えも多く、報告は繰り返し読まれます。何を調べて、索引や集計の控えを持つか決めますか？',valleyLedgerWorkloadsTrials.decision.choices,[valleyLedgerWorkloadsTrials.decision.answer],'読む回数、書く回数、控えを最新に保つ手間を考えます。'),operationTrial:'dm-valley-ledger-workloads-decision'},
+  ]},
+ 'workshop-typed-lanterns':{region:'workshop',title:'灯りの道具が受け取る値をそろえる',goal:'数字と灯りの値を区別し、何を入れて何が返るか確かめよう。',person:'lira',
+  endingAlt:'精霊の工房で旅人とリラが、数字を刻んだ石と灯りの標本を別々の箱に置き、装置を試す。',
+  intro:'リラが、束数から灯りを決める道具を作っています。数字と点灯の記録を間違ってつながないように、道具の入口と出口、値を保管する欄を確かめましょう。',
+  lesson:'型は、持てる値と、その値にできる操作の約束です。数や真偽のような基本型から、記録、和、配列、列、関数、参照の型を作れます。変数、引数、結果、記録の欄にはそれぞれ型があります。型を合わせると誤った接続を防げます。希望の動作になったかは、実行する例や別の検査で確かめます。',
+  scenarios:[
+   {...scenario('Rustで、0〜255の束数、点灯か消灯か、温度3.5、一文字の灯を表します。どの型に入れますか？',workshopTypedLanternsTrials.scalar.choices,[workshopTypedLanternsTrials.scalar.answer],'整数・小数を扱う型、真偽、文字を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-scalar'},
+   {...scenario('束数と点灯を記録し、別の欄では値がないことも表したいそうです。さらに二つの数を決まった順で持たせます。何を組み合わせますか？',workshopTypedLanternsTrials.built.choices,[workshopTypedLanternsTrials.built.answer],'両方を保つ組、いずれかの状態を表す型、長さも決まった配列を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-built'},
+   {...scenario('束数 count の変数、灯りを決める関数、点灯の記録をつなげます。値を受け渡す場所ごとに型を選びましょう。',workshopTypedLanternsTrials.call.choices,[workshopTypedLanternsTrials.call.answer],'引数は束数です。戻り値は点灯するかどうかです。参照の札にも注目します。'),operationTrial:'fpl-workshop-typed-lanterns-call'},
+   {...scenario('束数の例とは別に、正負のある数で試します。3で点灯し、−2で消灯したいとき、道具の型を合わせれば十分ですか？',workshopTypedLanternsTrials.legal.choices,[workshopTypedLanternsTrials.legal.answer],'型が合う場合でも、出てきた灯りをひっくり返すと結果が変わります。'),operationTrial:'fpl-workshop-typed-lanterns-legal'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,4 +1,5 @@
 import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js';
+import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5056,6 +5057,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-typed-lanterns-scalar':{button:'workshop-typed-lanterns-trial',label:'基本型の値と操作を比べる',success:'それぞれの型に入る値と使える操作を確認できました。',run:workshopTypedLanternsTrials.scalar.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typed-lanterns-built':{button:'workshop-typed-lanterns-trial',label:'組み合わせた型に入る値を見る',success:'いくつかの基本型を使い、目的に合う型を選べました。',run:workshopTypedLanternsTrials.built.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typed-lanterns-call':{button:'workshop-typed-lanterns-trial',label:'引数・結果・記録の欄をつなぐ',success:'束数の引数から点灯の結果まで、合う型を渡せました。',run:workshopTypedLanternsTrials.call.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-typed-lanterns-legal':{button:'workshop-typed-lanterns-trial',label:'型が合う接続で結果を比べる',success:'型で見つかる接続の誤りと、結果を確かめて見つけた誤りを区別できました。',run:workshopTypedLanternsTrials.legal.run,draw:drawNoticeLogicTable},
+
  'dm-valley-ledger-workloads-needs':{button:'valley-ledger-workloads-trial',label:'窓口と集計の処理を比べる',success:'それぞれの目的に合う処理を選べました。',run:valleyLedgerWorkloadsTrials.needs.run,draw:drawNoticeLogicTable},
  'dm-valley-ledger-workloads-changes':{button:'valley-ledger-workloads-trial',label:'更新・追加・削除の効果を追う',success:'現在の全村の束数を12と計算できました。',run:valleyLedgerWorkloadsTrials.changes.run,draw:drawNoticeLogicTable},
  'dm-valley-ledger-workloads-summary':{button:'valley-ledger-workloads-trial',label:'控えを作り直す場合と比べる',success:'集計を速く読むことと、控えの鮮度を区別できました。',run:valleyLedgerWorkloadsTrials.summary.run,draw:drawNoticeLogicTable},
@@ -6471,8 +6477,22 @@ function newQuest(){
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
  const trialResults=trialButton+'-results';
  let trialsPassed=false;
- app.innerHTML=`<h1>${q.title}</h1>${dialogue(q.person,q.intro)}<section class="panel"><h2>目標：${q.goal}</h2><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(instruction=>`<li>${instruction}</li>`).join('')}</ol>`:''}<p>${scenario.prompt}</p>${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((label,i)=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}">${selected.includes(i)?scenario.mode==='sequence'?`${selected.indexOf(i)+1}番：`:'✓ ':''}${label}</button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p>${scenario.hint}</p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div></section>${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p><dialog id="success-dialog" class="story-success" aria-labelledby="new-success"><h2 id="new-success">依頼達成<span class="success-detail">${q.title}</span></h2>${questLearning(q.lesson)}${dialogue(q.person,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div></dialog>`:''}`;
- app.querySelectorAll('[data-new-choice]').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.newChoice);state.newSelections[id]=selected.includes(i)?selected.filter(n=>n!==i):[...selected,i];persist();newQuest();app.querySelector(`[data-new-choice="${i}"]`)?.focus({preventScroll:true});});
+ app.innerHTML=`<h1>${q.title}</h1>${dialogue(q.person,q.intro)}<section class="panel"><h2>目標：${q.goal}</h2><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${scenario.choices.map((_,i)=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div></section>${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p><dialog id="success-dialog" class="story-success" aria-labelledby="new-success"><h2 id="new-success">依頼達成<span class="success-detail">${q.title}</span></h2>${questLearning(q.lesson)}${dialogue(q.person,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div></dialog>`:''}`;
+ if(!done){
+  app.querySelector('#new-prompt').textContent=scenario.prompt;
+  app.querySelector('#new-hint').textContent=scenario.hint;
+  app.querySelectorAll('#new-instructions li').forEach((item,i)=>{item.textContent=scenario.instructions[i];});
+  app.querySelectorAll('[data-new-choice]').forEach((button,i)=>{
+   const position=selected.indexOf(i);
+   const prefix=position<0?'':scenario.mode==='sequence'?`${position+1}番：`:'✓ ';
+   button.textContent=prefix+scenario.choices[i];
+   button.onclick=()=>{
+    state.newSelections[id]=position>=0?selected.filter(n=>n!==i):[...selected,i];
+    persist();newQuest();
+    app.querySelector(`[data-new-choice="${i}"]`)?.focus({preventScroll:true});
+   };
+  });
+ }
  app.querySelector('#new-check')?.addEventListener('click',()=>{if(!checkNewEntrance(id,draft.length,selected)){app.querySelector('#new-status').textContent=`もう一度考えてみよう。${scenario.hint}`;app.querySelector('#new-status').focus({preventScroll:true});return;}if(trialName&&!trialsPassed){const status=app.querySelector('#new-status');status.textContent=`「${trialName}」で、すべての試験に成功するか確かめましょう。`;status.focus({preventScroll:true});return;}state.newDrafts[id]=[...draft,[...selected]];state.newSelections[id]=[];if(state.newDrafts[id].length===q.scenarios.length)state.completed=completeQuest(state.completed,id);persist();newQuest();if(state.newDrafts[id].length===q.scenarios.length)app.querySelector('#success-dialog').showModal();else app.querySelector('#new-step').focus();});
  if(canTryRules)app.querySelector('#datagram-trial').onclick=()=>{
   const choosingSender=draft.length===1;
@@ -6497,9 +6517,25 @@ function newQuest(){
   trialsPassed=ok;
   const report=app.querySelector('#'+trialResults);
   report.classList.add('quest-trial-results');
-  report.innerHTML=`<h4 tabindex="-1">${ok?operationTrial.success:'操作の選び方と結果を確認しましょう'}</h4>${lines.length?`<ol>${lines.map(line=>`<li>${line}</li>`).join('')}</ol>`:'<p>操作を選んでから試しましょう。</p>'}`;
+  const heading=document.createElement('h4');
+  heading.tabIndex=-1;
+  heading.textContent=ok?operationTrial.success:'操作の選び方と結果を確認しましょう';
+  report.replaceChildren(heading);
+  if(lines.length){
+   const list=document.createElement('ol');
+   for(const line of lines){
+    const item=document.createElement('li');
+    item.textContent=line;
+    list.append(item);
+   }
+   report.append(list);
+  }else{
+   const hint=document.createElement('p');
+   hint.textContent='操作を選んでから試しましょう。';
+   report.append(hint);
+  }
   operationTrial.draw?.(report,plot);
-  report.querySelector('h4').focus();
+  heading.focus();
  };
  app.querySelector('#new-undo').onclick=()=>{state.newDrafts[id]=draft.slice(0,-1);state.newSelections[id]=[];persist();newQuest();app.querySelector('#new-step').focus();};
  app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);

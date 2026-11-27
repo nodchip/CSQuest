@@ -1054,3 +1054,11 @@ DM-Unstructured:topic:non-core:2.b.iii,valley-mapped-parcels,docs/valley-mapped-
 DM-Unstructured:topic:non-core:2.c,valley-ledger-workloads,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,docs/valley-ledger-workloads-audit.md
 DM-Unstructured:topic:non-core:2.c.i,valley-ledger-workloads,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,docs/valley-ledger-workloads-audit.md
 DM-Unstructured:topic:non-core:2.c.ii,valley-ledger-workloads,docs/valley-ledger-workloads-audit.md,tests/valley-ledger-workloads.test.js,docs/valley-ledger-workloads-audit.md
+FPL-Types:topic:cs-core:1.a,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:topic:cs-core:1.b,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:topic:cs-core:2,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:topic:cs-core:3,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:topic:cs-core:4,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:outcome:cs-core:1,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:outcome:cs-core:3,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md
+FPL-Types:outcome:ka-core:7,workshop-typed-lanterns,docs/workshop-typed-lanterns-audit.md,tests/workshop-typed-lanterns.test.js,docs/workshop-typed-lanterns-audit.md

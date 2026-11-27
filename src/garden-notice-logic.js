@@ -81,7 +81,24 @@ export const noticeLogicTrials={
 
 export function drawNoticeLogicTable(report,data){
  if(!data)return;
- const headers=data.columns.map(label=>'<th scope="col">'+label+'</th>').join('');
- const rows=data.rows.map(([label,...values])=>'<tr><th scope="row">'+label+'</th>'+values.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('');
- report.insertAdjacentHTML('beforeend','<table class="quest-study-table"><caption>'+data.caption+'</caption><thead><tr>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table>');
+ const table=document.createElement('table');
+ table.className='quest-study-table';
+ table.createCaption().textContent=data.caption;
+ const columns=table.createTHead().insertRow();
+ for(const label of data.columns){
+  const header=document.createElement('th');
+  header.scope='col';
+  header.textContent=label;
+  columns.append(header);
+ }
+ const body=table.createTBody();
+ for(const [label,...values] of data.rows){
+  const row=body.insertRow();
+  const header=document.createElement('th');
+  header.scope='row';
+  header.textContent=label;
+  row.append(header);
+  for(const value of values)row.insertCell().textContent=value;
+ }
+ report.append(table);
 }
