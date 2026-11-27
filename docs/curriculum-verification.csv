@@ -974,3 +974,9 @@ DM-Distributed:topic:non-core:1.d,valley-remote-queries,docs/valley-remote-queri
 DM-Distributed:topic:non-core:1.e,valley-remote-queries,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,docs/valley-remote-queries-audit.md
 DM-Distributed:topic:non-core:1.c,valley-agreed-ledgers,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,docs/valley-agreed-ledgers-audit.md
 DM-Distributed:topic:non-core:2.c,valley-agreed-ledgers,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,docs/valley-agreed-ledgers-audit.md
+DM-Security:topic:cs-core:1,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:topic:cs-core:2,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:topic:cs-core:3,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:topic:cs-core:4,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:outcome:cs-core:1,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:outcome:cs-core:2,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md

@@ -139,6 +139,7 @@ import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
+import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5023,6 +5024,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-private-counter-purpose':{button:'valley-private-counter-trial',label:'三つの場面で守ることを比べる',success:'アクセスの許可と本人への影響を分けて考えられました。',run:valleyPrivateCounterTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'dm-valley-private-counter-identify':{button:'valley-private-counter-trial',label:'四つの記録を調べる',success:'直接分かる項目と、照合すると分かり得る項目を区別できました。',run:valleyPrivateCounterTrials.identify.run,draw:drawNoticeLogicTable},
+ 'dm-valley-private-counter-controls':{button:'valley-private-counter-trial',label:'選んだ窓口の設定を試す',success:'番号の値と問い合わせの形を分け、必要な読取りだけができるようにしました。',run:valleyPrivateCounterTrials.controls.run,draw:drawNoticeLogicTable},
+ 'dm-valley-private-counter-ethics':{button:'valley-private-counter-trial',label:'目的と本人への影響を確認する',success:'新しい利用に必要な確認と、訂正できる窓口を選べました。',run:valleyPrivateCounterTrials.ethics.run,draw:drawNoticeLogicTable},
+
  'dm-valley-agreed-ledgers-wait':{button:'valley-agreed-ledgers-trial',label:'停止してから通知が届くまでを試す',success:'二人が準備した時点と、確定したと知る時点を区別できました。',run:valleyAgreedLedgersTrials.wait.run,draw:drawNoticeLogicTable},
  'dm-valley-agreed-ledgers-reject':{button:'valley-agreed-ledgers-trial',label:'拒否があった時の決定を確認する',success:'二つの村に同じ取消を届けられました。',run:valleyAgreedLedgersTrials.reject.run,draw:drawNoticeLogicTable},
  'dm-valley-agreed-ledgers-arrive':{button:'valley-agreed-ledgers-trial',label:'本館・分館で読む値を時系列に試す',success:'分館が古い4から新しい3に変わる時点を確かめました。',run:valleyAgreedLedgersTrials.arrive.run,draw:drawNoticeLogicTable},

@@ -1547,3 +1547,9 @@ DM-Distributed:トピック:Non-core:1d,valley-remote-queries,検証済み,同�
 DM-Distributed:トピック:Non-core:1e,valley-remote-queries,検証済み,旅人・西・東のやり取りの順を組み立て、西がサーバーと遠隔へのクライアントを兼ねる場合を追う。,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,実装時の教材照合
 DM-Distributed:トピック:Non-core:1c,valley-agreed-ledgers,検証済み,調整役が準備後に停止した取引と、拒否があった取引を操作し、準備・待ち・決定・通知を区別する。,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,実装時の教材照合
 DM-Distributed:トピック:Non-core:2c,valley-agreed-ledgers,検証済み,配送前に古い値、配送後に新しい値を確認し、読み書きの集合の重なりと最終的な収束の条件を比べる。,docs/valley-agreed-ledgers-audit.md,tests/valley-agreed-ledgers.test.js,実装時の教材照合
+DM-Security:トピック:CS Core:1,valley-private-counter,検証済み,閲覧が制限された台帳でも、不要な収集や別用途の扱いが個人に影響することを示す。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:トピック:CS Core:2,valley-private-counter,検証済み,値のパラメーター指定、構造の許可リスト、形式の検査、権限の最小化を分けて設定する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:トピック:CS Core:3,valley-private-counter,検証済み,氏名・連絡先と、他の項目との組み合わせや対応表で個人を特定できる場合を判別する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:トピック:CS Core:4,valley-private-counter,検証済み,収集の目的、追加利用の本人への影響、訂正の可能性、公開範囲と説明を判断する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:学習成果:CS Core:1,valley-private-counter,検証済み,担当しか見られない場合の不要な収集と、無権限の閲覧の対策を選び、両方に関わる場合を判別する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:学習成果:CS Core:2,valley-private-counter,検証済み,データを使う目的と項目の必要性を調べ、照会の構造・値・形式・権限の各設定が満たす条件を試す。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合

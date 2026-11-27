@@ -139,6 +139,7 @@ import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
+import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3640,6 +3641,16 @@ export const newEntrances={
    {...sequence('本館だけが新しい値を受け取ったあと分館から読みます。通り道が直り、分館でも新しい値が読めるまでの順を作ってください。',valleyAgreedLedgersTrials.arrive.choices,valleyAgreedLedgersTrials.arrive.answer,'初めは両方とも4。通り道が止まったままでは分館に新しい値が届きません。'),operationTrial:'dm-valley-agreed-ledgers-arrive'},
    {...scenario('同じ記録を持つ三つの場所で、一度だけ更新します。新しい値が読めるのはどんなときですか？',valleyAgreedLedgersTrials.overlap.choices,[valleyAgreedLedgersTrials.overlap.answer],'書いた場所と読んだ場所に、同じ写しが含まれるかを数えます。'),operationTrial:'dm-valley-agreed-ledgers-overlap'},
    {...scenario('写しを使う薬師へ、どのように値の新しさを説明しますか？',valleyAgreedLedgersTrials.limits.choices,[valleyAgreedLedgersTrials.limits.answer],'値がいずれそろうことと、途中の読取りがどうなるかを区別します。'),operationTrial:'dm-valley-agreed-ledgers-limits'},
+  ]},
+ 'valley-private-counter':{region:'valley',title:'配達窓口の台帳を必要な人にだけ開く',goal:'受取に必要な項目を選び、値の渡し方と窓口の権限を整えよう。',person:'yuno',
+  endingAlt:'ユノが窓口で必要な受取札だけを渡し、奥の名簿は閉じた戸棚に保管している。',
+  intro:'荷を受け取る人を早く案内するよう頼まれました。名簿すべてを窓口で使う案もありますが、ユノは引き渡すためにどんな情報が本当に必要か知りたがっています。',
+  lesson:'データの安全性では、許可されない読取りや変更を防ぎ、必要なときに使えるようにします。プライバシーでは、許可された扱いであっても、何を集めどう使うと本人に影響するかを考えます。SQL インジェクション対策では、問い合わせの形を先に決め、入力値をパラメーターで別に渡します。使える項目と権限も必要な範囲に限ります。',
+  scenarios:[
+   {...scenario('担当者だけが見られる台帳を作りました。安全性とプライバシーのため、何を確認しますか？',valleyPrivateCounterTrials.purpose.choices,[valleyPrivateCounterTrials.purpose.answer],'見たり変えたりできる人と、担当者が情報を使う目的の両方を考えます。'),operationTrial:'dm-valley-private-counter-purpose'},
+   {...scenario('荷の受取に使う記録の中で、どんな項目が本人に結びつく場合がありますか？',valleyPrivateCounterTrials.identify.choices,[valleyPrivateCounterTrials.identify.answer],'氏名のように一つで分かる項目と、組み合わせで分かる項目を調べます。'),operationTrial:'dm-valley-private-counter-identify'},
+   {...scenario('窓口で受取番号と並べ方を指定します。値、並べ方、形式、権限を守る仕組みを組み合わせてください。',valleyPrivateCounterTrials.controls.choices,valleyPrivateCounterTrials.controls.answer,'入力値は決めた条件の値として受け取り、並べる規則と見せる項目は窓口の側で定めます。'),operationTrial:'dm-valley-private-counter-controls'},
+   {...scenario('商人が受取人の連絡先を別のお知らせに使いたいそうです。ユノは何を確認しますか？',valleyPrivateCounterTrials.ethics.choices,[valleyPrivateCounterTrials.ethics.answer],'荷を受け取る人が何のために預けた情報かを思い出します。'),operationTrial:'dm-valley-private-counter-ethics'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
