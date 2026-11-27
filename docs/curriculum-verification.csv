@@ -503,3 +503,8 @@ SF-Performance:outcome:cs-core:1,forge-memory-latencies,docs/forge-memory-latenc
 SF-Performance:outcome:cs-core:3,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
 SF-Performance:topic:ka-core:5,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
 AR-Memory:topic:cs-core:1,forge-memory-latencies,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,docs/forge-memory-latencies-audit.md
+AR-Memory:topic:cs-core:4,forge-memory-workloads,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,docs/forge-memory-workloads-audit.md
+AR-Memory:topic:cs-core:5.a,forge-memory-workloads,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,docs/forge-memory-workloads-audit.md
+AR-Memory:topic:cs-core:5.b,forge-memory-workloads,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,docs/forge-memory-workloads-audit.md
+AR-Memory:outcome:cs-core:1,forge-memory-workloads,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,docs/forge-memory-workloads-audit.md
+AR-Memory:outcome:cs-core:4,forge-memory-workloads,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,docs/forge-memory-workloads-audit.md

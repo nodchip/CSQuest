@@ -1087,3 +1087,8 @@ SF-Performance:学習成果:CS Core:1,forge-memory-latencies,検証済み,代替
 SF-Performance:学習成果:CS Core:3,forge-memory-latencies,検証済み,代替評価。３構成と２段階のキャッシュで、確認時間と条件付きミス率から平均を選ぶ。自由な計算・説明は評価外。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
 SF-Performance:トピック:KA Core:5,forge-memory-latencies,検証済み,確認時間とミス時だけ加わる費用から平均を求め、２段目に進む場合は条件付きミス率で計算する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
 AR-Memory:トピック:CS Core:1,forge-memory-latencies,検証済み,内側から主記憶までの階層を並べ、４頁のキャッシュで１頁単位と２頁単位、連続読取りと飛ばし読みの命中率と時間を比較する。,docs/forge-memory-latencies-audit.md,tests/forge-memory-latencies.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:4,forge-memory-workloads,検証済み,１要求の４刻、同じバンクが再発行できる間隔、全８件の処理量を区別し、４バンクでの連続要求、競合、依存を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:5a,forge-memory-workloads,検証済み,16ビット番地、４バイト単位、４組の直接対応でタグ・組・組内の位置を求め、固定の命令・データの列で命中を確認する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:5b,forge-memory-workloads,検証済み,保持容量を16バイトにそろえ、４バイト・８バイトの転送でミス回数と転送時間を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:1,forge-memory-workloads,検証済み,記憶階層の図を読み、SRAM、DRAM、SSD の用途と相対的な速さ、枠の費用を区別する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:学習成果:CS Core:4,forge-memory-workloads,検証済み,代替評価。合計２枠で命令とデータを共通・別々に保ち、命令４対データ４と命令７対データ１の平均を求める。自由な計算と実機は評価外。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合

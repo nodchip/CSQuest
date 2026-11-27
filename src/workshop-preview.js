@@ -1,3 +1,4 @@
+import {drawMemoryComparison,memoryTechnologyMarkup,memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,orderForgeHierarchy} from './forge-memory-latencies.js';
 import {assembleGardenPanel,drawGardenPanel,gardenDisplayTrials,simulateGardenRedraw} from './garden-display-controls.js';
 import {drawExhibitWeather,exhibitSourceTrials} from './garden-exhibit-sources.js';
@@ -4895,6 +4896,7 @@ function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(butto
  const id=button.dataset.newQuest;state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
 });}
 function newActivity(id,scenario,selected,index){
+ if(scenario?.operationTrial==='ar-memory-technology')return memoryTechnologyMarkup();
  if(id!=='garden-mosaic')return '';
  const colors=index===0?['青','黄']:['赤','白'];
  const positions=['左','真ん中','右'];
@@ -5002,6 +5004,12 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'ar-memory-technology':{button:'forge-memory-workloads-trial',label:'三つの置き場所の役割を確かめる',success:'速い棚、主記憶、電源を切っても残る記録を選べました',run:memoryWorkloadTrials.technology.run},
+ 'ar-memory-address':{button:'forge-memory-workloads-trial',label:'選んだ番地の分け方を調べる',success:'タグ、組、中の位置を見つけました',run:memoryWorkloadTrials.address.run},
+ 'ar-memory-block':{button:'forge-memory-workloads-trial',label:'１回に運ぶ量を変えて比べる',success:'ミスと転送時間を合わせて比べられました',run:memoryWorkloadTrials.block.run},
+ 'ar-memory-mixed':{button:'forge-memory-workloads-trial',label:'命令とデータの読取りを試す',success:'交互に読むときの待ち時間を求められました',run:memoryWorkloadTrials.mixed.run,draw:drawMemoryComparison},
+ 'ar-memory-instruction':{button:'forge-memory-workloads-trial',label:'命令の多い読取りを試す',success:'参照回数の違う平均を求められました',run:memoryWorkloadTrials.instruction.run,draw:drawMemoryComparison},
+ 'ar-memory-banks':{button:'forge-memory-workloads-trial',label:'１つと４つの塔で８件を運ぶ',success:'１件の待ち時間と全体の処理量を区別できました',run:memoryWorkloadTrials.banks.run,draw:drawMemoryComparison},
  'sf-latency-signal':{button:'forge-memory-latencies-trial',label:'信号が進む時間を周期で調べる',success:'距離の影響を二つの時計で確かめられました',run:forgeLatencyTrials.signal.run},
  'sf-latency-routes':{button:'forge-memory-latencies-trial',label:'手元と塔の読取りを比べる',success:'伝搬、送出、待ち、読取りを分けられました',run:forgeLatencyTrials.routes.run},
  'sf-latency-link':{button:'forge-memory-latencies-trial',label:'送る速さを２倍にする',success:'送出時間の変化と伝搬を区別できました',run:forgeLatencyTrials.link.run},

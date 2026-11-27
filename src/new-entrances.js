@@ -1,3 +1,4 @@
+import {memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,hierarchyAnswer,hierarchySteps} from './forge-memory-latencies.js';
 import {gardenDisplayTrials,panelAnswer,panelPieces,updateAnswer,updateSteps} from './garden-display-controls.js';
 import {exhibitSourceTrials} from './garden-exhibit-sources.js';
@@ -1068,6 +1069,18 @@ export const newEntrances={
    {...scenario('手元の棚に４頁まで置けます。書庫から１頁ずつ運ぶ案と、隣の２頁を組にして運ぶ案があります。頁０・１・２・３を２回読む場合と、頁０・２・４・６を２回読む場合では？',forgeLatencyTrials.locality.choices,[forgeLatencyTrials.locality.answer],'４頁分の棚には、１頁ずつなら４組、２頁ずつなら２組が入ります。運んだ隣の頁を次に使うかを確かめます。'),operationTrial:'sf-latency-locality'},
    {...scenario('速さの異なる３つの棚から選びます。記録があるか毎回確認し、見つからない場合は、その棚の確認時間に24 ns を追加します。平均で一番短くなる棚は？',forgeLatencyTrials.mean.choices,[forgeLatencyTrials.mean.answer],'確認時間に、ミスの割合を24 ns に掛けた時間を足します。'),operationTrial:'sf-latency-mean'},
    {...scenario('L1 を１ ns で確認し、20%の要求が L2 へ進みます。L2 の確認は５ ns で、L2 まで来た要求のうち30%だけが主記憶に進み、さらに50 ns が掛かります。１回当たりの平均は？',forgeLatencyTrials.twolevels.choices,[forgeLatencyTrials.twolevels.answer],'L2 以降に掛かる平均を先に求めます。その時間を足すのは、全体の20%です。'),operationTrial:'sf-latency-twolevels'},
+  ]},
+ 'forge-memory-workloads':{region:'forge',title:'命令とデータに合う記憶棚を選ぶ',goal:'番地と読取りの順を調べ、命令とデータを置く場所を決める',person:'akari',
+  endingAlt:'アカリが青い記憶石を四つの区画の一つに入れ、見習いが命令とデータの石を別々の棚に分ける',
+  intro:'計算道具は、命令も材料の記録も手元に置くと速く動くよ。でも同じ棚で取り合うこともある。番地を見て、どう分ければ待たずに読めるか試してみよう。',
+  lesson:'番地からキャッシュの組、中の位置、タグを求めます。命令とデータを同じ棚にするか別々にするか、まとめて運ぶ量をどれくらいにするかで、ミスと待ち時間が変わります。複数の記憶バンクに分かれる仕事は、１件の所要時間が同じでも、重ねて進めると多く運べます。',
+  scenarios:[
+   {...scenario('下の図は計算器の記憶の構成例です。少ない量をすぐ読める棚、作業中の記録を多く置く場所、電源を切っても控えを保つ場所に、どの技術を使いますか？',memoryWorkloadTrials.technology.choices,[memoryWorkloadTrials.technology.answer],'速い棚、大きな主記憶、電源を切っても残る記録装置の順に、図の役割を確認します。'),operationTrial:'ar-memory-technology'},
+   {...scenario('16ビットの番地を使います。１組に４バイトのまとまりを１個置けて、全体で４組あります。番地54のデータを探すには、タグ、入る組、まとまりの中の位置をどう求めますか？',memoryWorkloadTrials.address.choices,[memoryWorkloadTrials.address.answer],'54を４で割った余りが中の位置。割って得たまとまりの番号を、４組に分けた余りが組です。'),operationTrial:'ar-memory-address'},
+   {...scenario('容量16バイトの棚で、番地０・４・８・12を２回読みます。４バイト単位と８バイト単位のどちらが短いでしょうか？毎回の確認は１ ns。ミスなら準備に８ ns、運ぶ１バイトにつきさらに１ ns かかります。',memoryWorkloadTrials.block.choices,[memoryWorkloadTrials.block.answer],'１回の転送が長くなっても、隣の番地がすでに届いていればミスは減ります。二つの時間を足して比べます。'),operationTrial:'ar-memory-block'},
+   {...scenario('４バイト単位の棚を２枠用意します。共通の棚では、まとまり番号を２で割った余りの枠に置きます。別々の棚では命令とデータに１枠ずつです。命令０、データ８を交互に４回ずつ読むと、確認１ ns とミス時の追加20 ns から平均は？',memoryWorkloadTrials.mixed.choices,[memoryWorkloadTrials.mixed.answer],'番地０と８は共通の棚では同じ枠を使います。１回当たりの平均は、全部の時間を８で割ります。'),operationTrial:'ar-memory-mixed'},
+   {...scenario('次は同じ二つの棚で、命令０と命令４を３組読んでから、データ８、命令４を読みます。命令が７回、データが１回です。この列の平均は？',memoryWorkloadTrials.instruction.choices,[memoryWorkloadTrials.instruction.answer],'共通の棚なら命令０と４は別枠に入ります。別々の棚なら命令用は１枠なので、交互に読むと追い出されます。'),operationTrial:'ar-memory-instruction'},
+   {...scenario('１つの塔は、発行から届くまで４刻で、同じ塔が次の仕事を受けるまで４刻です。１刻に出せるのは１件。４つの塔があると、住所を４で割った余りが違う要求は別々の塔で進みます。連続した８件の要求をどう比べますか？',memoryWorkloadTrials.banks.choices,[memoryWorkloadTrials.banks.answer],'一つの要求が届くまでの時間と、複数を重ねて運べる量を分けて考えます。'),operationTrial:'ar-memory-banks'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',
