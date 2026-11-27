@@ -60,7 +60,7 @@ const chains={
   ['storage-patterns','graph-supplies'],
   ['model-views','ledgers-in-time','spatial-shelves'],
   ['normal-forms-review','recovery-foundations','concurrent-orders'],
-  ['query-languages']
+  ['query-languages','shared-procedures']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],

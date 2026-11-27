@@ -33,8 +33,10 @@ const groups=[
  {id:'recovery-foundations',title:'台帳を復旧する',quests:['valley-before-page','valley-recovery-twice']},
  {id:'concurrent-orders',title:'同時の注文を受ける',quests:['valley-transaction-stamps']},
  {id:'query-languages',title:'台帳の問いを組み立てる',quests:['valley-example-ledger','valley-paths-and-links']},
+ {id:'shared-procedures',title:'台帳に共通の手続きを置く',quests:['valley-procedure-calls']},
 ];
 const prerequisites={
+ 'valley-procedure-calls':['valley-paths-and-links'],
  'valley-paths-and-links':['valley-example-ledger'],
  'valley-example-ledger':['valley-transaction-stamps'],
  'valley-transaction-stamps':['valley-recovery-twice'],

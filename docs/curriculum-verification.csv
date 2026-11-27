@@ -1041,3 +1041,4 @@ DM-Internals:topic:non-core:5.b,valley-transaction-stamps,docs/valley-transactio
 DM-Querying:topic:non-core:4,valley-example-ledger,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,docs/valley-example-ledger-audit.md
 DM-Querying:topic:non-core:5,valley-example-ledger,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,docs/valley-example-ledger-audit.md
 DM-Querying:topic:non-core:7,valley-paths-and-links,docs/valley-paths-and-links-audit.md,tests/valley-paths-and-links.test.js,docs/valley-paths-and-links-audit.md
+DM-Querying:topic:non-core:8,valley-procedure-calls,docs/valley-procedure-calls-audit.md,tests/valley-procedure-calls.test.js,docs/valley-procedure-calls-audit.md

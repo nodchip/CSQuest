@@ -165,6 +165,7 @@ import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
+import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5050,6 +5051,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-procedure-calls-call':{button:'valley-procedure-calls-trial',label:'手続きの札を試す',success:'台帳に置いた手続きに数量を渡せました。',run:valleyProcedureCallsTrials.call.run,draw:drawNoticeLogicTable},
+ 'dm-valley-procedure-calls-allowed':{button:'valley-procedure-calls-trial',label:'数を変えて呼び出す',success:'在庫が足りる場合と足りない場合を確認できました。',run:valleyProcedureCallsTrials.allowed.run,draw:drawNoticeLogicTable},
+ 'dm-valley-procedure-calls-denied':{button:'valley-procedure-calls-trial',label:'呼出しの許可を確かめる',success:'呼出しが拒まれれば在庫確認や更新に入らないと分かりました。',run:valleyProcedureCallsTrials.denied.run,draw:drawNoticeLogicTable},
+ 'dm-valley-procedure-calls-shared':{button:'valley-procedure-calls-trial',label:'共通の手続きの使い方を選ぶ',success:'手続きの共有と、取引を安全に組むための設計を区別できました。',run:valleyProcedureCallsTrials.shared.run,draw:drawNoticeLogicTable},
+
  'dm-valley-paths-and-links-branch':{button:'valley-paths-and-links-trial',label:'東の村から荷の名前を探す',success:'東の村の枝だけをたどって名前を探せました。',run:valleyPathsAndLinksTrials.branch.run,draw:drawNoticeLogicTable},
  'dm-valley-paths-and-links-predicate':{button:'valley-paths-and-links-trial',label:'束数の条件で名前の札を探す',success:'二つの別々の節から、同じ月草という名前が得られました。',run:valleyPathsAndLinksTrials.predicate.run,draw:drawNoticeLogicTable},
  'dm-valley-paths-and-links-shared':{button:'valley-paths-and-links-trial',label:'同じ札で三つ組を結ぶ',success:'草の識別子が共通なら、二つの関係を結び、産地を求められました。',run:valleyPathsAndLinksTrials.shared.run,draw:drawNoticeLogicTable},

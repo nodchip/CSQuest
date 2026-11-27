@@ -1070,7 +1070,7 @@ DM-Querying:トピック:Non-core:4,DM,DM-Querying,トピック,Non-core,4,関�
 DM-Querying:トピック:Non-core:5,DM,DM-Querying,トピック,Non-core,5,QBE と第４世代環境,検証済み,絞り込みの条件と出力する欄を選び、同じ条件の別出力と同じ出力の別条件を比べ、QBE と帳票の関係を説明する。,coverage-dm-querying.md,15,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:6,DM,DM-Querying,トピック,Non-core,6,一般言語からの非手続き問い合わせの呼出し,検証済み,`valley-program-query` で Python のライブラリと C の埋め込み SQL を、同じ台帳と条件で比べる。,coverage-dm-querying.md,16,原典照合結果は監査記録参照
 DM-Querying:トピック:Non-core:7,DM,DM-Querying,トピック,Non-core,7,XPath・SPARQL などの問い合わせ言語,検証済み,XPath の子の経路、属性の述語、同じ名前の別節と、SPARQL 基本グラフパターンの共有変数、識別子、該当なしを比べる。,coverage-dm-querying.md,17,原典照合結果は監査記録参照
-DM-Querying:トピック:Non-core:8,DM,DM-Querying,トピック,Non-core,8,ストアドプロシージャ,部分,依頼1293で保存された手続きに２種類の数量を渡し、呼出し権限と在庫条件を比較。実 DB の定義・権限設定や同時実行は未評価。,coverage-dm-querying.md,18,原典照合結果は監査記録参照
+DM-Querying:トピック:Non-core:8,DM,DM-Querying,トピック,Non-core,8,ストアドプロシージャ,検証済み,既存の手続きへ渡す引数と呼出しの権限、呼出し後の在庫判定、処理共有の利点を比較する。,coverage-dm-querying.md,18,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:1,DM,DM-Querying,学習成果,CS Core,1,選択・射影・結合・和・共通・差・除算を含む SQL を作る,ゲーム内の代替評価を検証済み,`valley-query-cards` で選択・射影・結合の句を並べ、和・共通・差・除算で適する句を選ぶ。SQL の自由記述は評価外。,coverage-dm-querying.md,24,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:2,DM,DM-Querying,学習成果,CS Core,2,入れ子の問い合わせの相関を判別,ゲーム内の代替評価を検証済み,`valley-program-query` で、内側の SELECT が外側の別名を参照するかを文から判断する。結果が等しく相関の有無が異なる固定例を含む。,coverage-dm-querying.md,25,原典照合結果は監査記録参照
 DM-Querying:学習成果:CS Core:3,DM,DM-Querying,学習成果,CS Core,3,プログラムで取得結果を反復,ゲーム内の代替評価を検証済み,`valley-program-query` で終端まで１行ずつ処理する方法を選び、０・１・２行で集計を試す。反復処理の自由記述は評価外。,coverage-dm-querying.md,26,原典照合結果は監査記録参照

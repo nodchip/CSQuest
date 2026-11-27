@@ -1614,3 +1614,4 @@ DM-Internals:トピック:Non-core:5b,valley-transaction-stamps,検証済み,最
 DM-Querying:トピック:Non-core:4,valley-example-ledger,検証済み,存在、全称、空の配達、結果の変数を名簿で限定する否定を比較する。,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,実装時の教材照合
 DM-Querying:トピック:Non-core:5,valley-example-ledger,検証済み,絞り込みの条件と出力する欄を選び、同じ条件の別出力と同じ出力の別条件を比べ、QBE と帳票の関係を説明する。,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,実装時の教材照合
 DM-Querying:トピック:Non-core:7,valley-paths-and-links,検証済み,XPath の子の経路、属性の述語、同じ名前の別節と、SPARQL 基本グラフパターンの共有変数、識別子、該当なしを比べる。,docs/valley-paths-and-links-audit.md,tests/valley-paths-and-links.test.js,実装時の教材照合
+DM-Querying:トピック:Non-core:8,valley-procedure-calls,検証済み,既存の手続きへ渡す引数と呼出しの権限、呼出し後の在庫判定、処理共有の利点を比較する。,docs/valley-procedure-calls-audit.md,tests/valley-procedure-calls.test.js,実装時の教材照合

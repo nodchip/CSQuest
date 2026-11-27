@@ -165,6 +165,7 @@ import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
+import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3929,6 +3930,16 @@ export const newEntrances={
    {...scenario('東の月草が2束、星草が1束、西の月草が4束です。荷の count が2以上という札は何を返しますか？',valleyPathsAndLinksTrials.predicate.choices,[valleyPathsAndLinksTrials.predicate.answer],'束数の条件を満たす荷に、同じ名前が二つあっても別の札です。'),operationTrial:'dm-valley-paths-and-links-predicate'},
    {...scenario('ミナが採集した草の産地を探します。採集した人・草の関係と、草・産地の関係で、何を共有しますか？',valleyPathsAndLinksTrials.shared.choices,[valleyPathsAndLinksTrials.shared.answer],'図鑑の草には固有の識別子があります。二つの関係の間にどの札があるか見ます。'),operationTrial:'dm-valley-paths-and-links-shared'},
    {...scenario('谷の図鑑と隣の図鑑の月草で識別子が違い、結んでも行が返りません。この検索結果は何を示しますか？',valleyPathsAndLinksTrials.absent.choices,[valleyPathsAndLinksTrials.absent.answer],'その問いに合う記録が見つかったかを答えます。草について記されていない事実もあり得ます。'),operationTrial:'dm-valley-paths-and-links-absent'},
+  ]},
+ 'valley-procedure-calls':{region:'valley',title:'二つの窓口で同じ取り置き手続きを使う',goal:'受付から数量を渡し、呼べる人と在庫の二つを調べよう。',person:'yuno',
+  endingAlt:'谷の倉番が台帳側の手続きを確かめ、二束の薬草を窓口に置く。',
+  intro:'谷の倉庫に、薬草を取り置ける窓口が増えました。台帳側に手続きを一つ置き、どの窓口も数量を渡して使えるようにしましょう。在庫が足りない依頼や、手続きを呼ぶ許可のない依頼も試してください。',
+  lesson:'ストアドプロシージャは、データベース側に置く手続きです。PostgreSQL では CALL に手続きの名前と引数を渡し、呼び出すには EXECUTE 権限が必要です。手続きを共有すると、各窓口が同じ判断を使えます。同時の取引の正しさは、手続きの中身と取引の設計にもよります。',
+  scenarios:[
+   {...scenario('台帳には reserve_herbs という取り置き用の手続きがあります。PostgreSQL で、数として2を渡して使う札を選びましょう。',valleyProcedureCallsTrials.call.choices,[valleyProcedureCallsTrials.call.answer],'新しく作る命令と、作ってあるものを呼ぶ命令を分けます。'),operationTrial:'dm-valley-procedure-calls-call'},
+   {...scenario('呼出しを許された薬師が、5束ある台帳に2束と7束を別々に頼みます。それぞれ何束残りますか？',valleyProcedureCallsTrials.allowed.choices,[valleyProcedureCallsTrials.allowed.answer],'各試行は在庫5束から。必要な数がすべてそろったときだけ取り置きします。'),operationTrial:'dm-valley-procedure-calls-allowed'},
+   {...scenario('呼出しを許されていない旅人が同じ2束と7束を頼みました。どちらの場合もどうなりますか？',valleyProcedureCallsTrials.denied.choices,[valleyProcedureCallsTrials.denied.answer],'手続きが開始する条件と、開始した後の在庫確認を分けます。'),operationTrial:'dm-valley-procedure-calls-denied'},
+   {...scenario('窓口が増えたとき、同じ手続きを台帳に置く利点と、別に確かめることは何ですか？',valleyProcedureCallsTrials.shared.choices,[valleyProcedureCallsTrials.shared.answer],'各窓口が同じ決まりで取り置きできることと、注文が競合したとき在庫が守られることを分けます。'),operationTrial:'dm-valley-procedure-calls-shared'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
