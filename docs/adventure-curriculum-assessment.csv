@@ -1830,3 +1830,6 @@ FPL-Scripting:トピック:CS Core:7,workshop-patterned-notices,検証済み,行
 FPL-Scripting:学習成果:CS Core:2,workshop-patterned-notices,検証済み,選別・部分の取得と、一覧の並べ替え・キーでの集計を固定操作で構成して結果を比べる。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:1,workshop-checked-scripts,検証済み,入力が見つからない例外と壊れた行の例外を種類別に扱い、原因と終了状態を区別する。,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,実装時の教材照合
 FPL-Scripting:学習成果:CS Core:1,workshop-checked-scripts,検証済み,入力検査と結果の切替を共通にし、合計と一覧を作り、成功・例外・空の入力で検証する。,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:CS Core:1,workshop-brief-signals,検証済み,決まった時刻に現在値を読む処理と、発生を受けて動く処理で短い信号を比較する。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:CS Core:4,workshop-brief-signals,検証済み,画面と携帯地図の操作、ロボットのセンサー、サーバーの要求の発生源と反応を結ぶ。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合
+FPL-Event-Driven:学習成果:CS Core:2,workshop-brief-signals,検証済み,時刻の測定、短い変化、過去の記録の要件に応じて見回り・通知・記録を選ぶ。,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,実装時の教材照合

@@ -67,6 +67,7 @@ import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.j
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
+import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4746,6 +4747,15 @@ export const newEntrances={
    {...scenario('帳面には橋2、森1、橋4があります。場所別の合計と重複なしの一覧を一つの手順から作るには、どの処理を共通にしますか？',workshopCheckedScriptsTrials.modes.choices,[workshopCheckedScriptsTrials.modes.answer],'同じ入力を調べ、合計と場所は別々に出します。'),operationTrial:'fpl-workshop-checked-scripts-modes'},
    {...scenario('ファイルが見つからない、数が不正、ファイルは空、の三種類を試します。どんな理由と終了状態を返しますか？',workshopCheckedScriptsTrials.failures.choices,[workshopCheckedScriptsTrials.failures.answer],'開けない場合と、内容を読むと行がない場合を分けます。'),operationTrial:'fpl-workshop-checked-scripts-failures'},
    {...scenario('すでに前の確定結果があります。失敗しても残るように、読み取り、検査、下書き、切替をどう行いますか？',workshopCheckedScriptsTrials.publish.choices,[workshopCheckedScriptsTrials.publish.answer],'結果を更新するのは、入力と出力の確認ができた後です。'),operationTrial:'fpl-workshop-checked-scripts-publish'},
+  ]},
+ 'workshop-brief-signals':{region:'workshop',title:'見回りの間に消えた合図を受け取る',goal:'短い合図が来たときに知らせてくれる係を置こう。',person:'lira',
+  endingAlt:'旅人とリラが川の見張り役とともに、船が去ったあとに一瞬だけ光った浮標を確かめる。',
+  intro:'渡し場には、短く点いて消える合図があります。二回見回る手順と、合図が変わったときに係が呼ばれる手順でどんな違いがあるか試してください。画面や道具、受付では外から何が届くかも考えます。',
+  lesson:'手続きの中で決まった時刻に状態を読むと、間に起きて消えた変化を見落とす場合があります。イベント駆動では変化を知らせる側と、知らせを受けて動く側を登録でつなげます。必要な変化だけ通知する仕組みや、過ぎた知らせを保つ記録など、目的に合う方法を選びます。',
+  scenarios:[
+   {...scenario('0と2で見回ります。灯りが1で点いて2の見回り前に消える場合と、2でも点いている場合を比べます。前から登録した通知は何を受け取りますか？',workshopBriefSignalsTrials.compare.choices,[workshopBriefSignalsTrials.compare.answer],'見回りで読んだ状態と、変化の時刻を比べます。'),operationTrial:'fpl-workshop-brief-signals-compare'},
+   {...scenario('画面、携帯地図、ロボット、サーバーは、それぞれ何が起きたときに処理を始めますか？',workshopBriefSignalsTrials.use.choices,[workshopBriefSignalsTrials.use.answer],'操作する人や装置、外部の要求を探します。'),operationTrial:'fpl-workshop-brief-signals-use'},
+   {...scenario('決まった時刻の値だけが欲しい場合、短い合図を知りたい場合、過去の合図を後で見たい場合があります。どの仕組みが向いていますか？',workshopBriefSignalsTrials.choose.choices,[workshopBriefSignalsTrials.choose.answer],'見る時刻、通知を受ける条件、過去の情報を保つことを分けます。'),operationTrial:'fpl-workshop-brief-signals-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -52,7 +52,8 @@ const chains={
   ['functional-machines'],
   ['object-design'],
   ['logic-rules'],
-  ['script-tools']
+  ['script-tools'],
+  ['event-signals']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

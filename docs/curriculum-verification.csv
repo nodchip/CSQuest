@@ -1256,3 +1256,6 @@ FPL-Scripting:topic:cs-core:7,workshop-patterned-notices,docs/workshop-patterned
 FPL-Scripting:outcome:cs-core:2,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
 FPL-Scripting:topic:cs-core:1,workshop-checked-scripts,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,docs/workshop-checked-scripts-audit.md
 FPL-Scripting:outcome:cs-core:1,workshop-checked-scripts,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,docs/workshop-checked-scripts-audit.md
+FPL-Event-Driven:topic:cs-core:1,workshop-brief-signals,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,docs/workshop-brief-signals-audit.md
+FPL-Event-Driven:topic:cs-core:4,workshop-brief-signals,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,docs/workshop-brief-signals-audit.md
+FPL-Event-Driven:outcome:cs-core:2,workshop-brief-signals,docs/workshop-brief-signals-audit.md,tests/workshop-brief-signals.test.js,docs/workshop-brief-signals-audit.md

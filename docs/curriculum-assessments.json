@@ -646,14 +646,16 @@
       }
     },
     "FPL-Event-Driven:トピック:CS Core:4": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-event-worlds.md",
-      "row_sha256": "1dde8b6c25220ad6cba4126f3deb99db4f240f118ffb1b39de0403581db16a18",
+      "row_sha256": "d23d807825ff6e7531d3a9f1b109d128d16ae1dd7dbda8904b123242e191e1e1",
       "files": {
         "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c"
+        "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
+        "src/workshop-brief-signals.js": "60cb02fe4da90c90b0ed431c8f8e89eca946a9350de96e0378828bc03ad2126f",
+        "tests/workshop-brief-signals.test.js": "70bbcc3af2196b0e59c34984c43810a37d31e96e02e65991dc5ac861323194b0"
       }
     },
     "FPL-Scripting:トピック:CS Core:4": {

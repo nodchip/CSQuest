@@ -67,6 +67,7 @@ import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.j
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
+import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5124,6 +5125,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-brief-signals-compare':{button:'workshop-brief-signals-trial',label:'決まった時刻の見回りと通知を比べる',success:'一瞬だけの点灯を、通知があれば確かめられました。',run:workshopBriefSignalsTrials.compare.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-brief-signals-use':{button:'workshop-brief-signals-trial',label:'知らせを発するものと反応を結ぶ',success:'四つの場面で、異なる発生源と処理を見分けられました。',run:workshopBriefSignalsTrials.use.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-brief-signals-choose':{button:'workshop-brief-signals-trial',label:'外からの出来事に合う方式を選ぶ',success:'必要な情報に合わせて見回り・通知・記録を選べました。',run:workshopBriefSignalsTrials.choose.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-checked-scripts-modes':{button:'workshop-checked-scripts-trial',label:'二つの仕事に共通するスクリプトを選ぶ',success:'読み取りと形式の検査を使い回せました。',run:workshopCheckedScriptsTrials.modes.run,draw:drawNoticeLogicTable},
  'fpl-workshop-checked-scripts-failures':{button:'workshop-checked-scripts-trial',label:'例外を種類で分け、空の成功と比べる',success:'二種類の失敗と、空で成功する場合を区別できました。',run:workshopCheckedScriptsTrials.failures.run,draw:drawNoticeLogicTable},
  'fpl-workshop-checked-scripts-publish':{button:'workshop-checked-scripts-trial',label:'検査を終えた結果にだけ切り替える',success:'途中の失敗では古い結果が残る手順を組めました。',run:workshopCheckedScriptsTrials.publish.run,draw:drawNoticeLogicTable},

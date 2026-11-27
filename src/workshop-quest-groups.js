@@ -28,8 +28,10 @@ const groups=[
  {id:'object-design',title:'道具の決まりを組み合わせる',quests:['workshop-inherited-tools','workshop-shared-promises','workshop-labeled-lamps','workshop-swappable-tools']},
  {id:'logic-rules',title:'決まりから答えを探す',quests:['workshop-spirits-and-properties','workshop-two-step-clauses','workshop-copper-route','workshop-stamped-routes','workshop-reused-records','workshop-rules-as-input','workshop-lantern-facts','workshop-parcel-lists']},
  {id:'script-tools',title:'巻物を読む仕事を自動にする',quests:['workshop-pipe-status','workshop-courier-environment','workshop-archive-streams','workshop-patterned-notices','workshop-checked-scripts']},
+ {id:'event-signals',title:'知らせが来たときに動く',quests:['workshop-brief-signals']},
 ];
 const prerequisites={
+ 'workshop-brief-signals':['workshop-shared-mailbox','workshop-starting-tools'],
  'workshop-checked-scripts':['workshop-patterned-notices'],
  'workshop-patterned-notices':['workshop-archive-streams'],
  'workshop-archive-streams':['workshop-courier-environment'],
