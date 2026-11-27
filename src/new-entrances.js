@@ -5,6 +5,7 @@ import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
+import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4067,6 +4068,17 @@ export const newEntrances={
    {...scenario('元の道具に制限を付けず、数・言葉・灯りで試しました。型で何を説明できますか？',workshopTypesInUseTrials.describe.choices,[workshopTypesInUseTrials.describe.answer],'入れた品に対応する、返ってきた品の種類を見ます。'),operationTrial:'fpl-workshop-types-in-use-describe'},
    {...scenario('共通の袋の設計を実行用にします。型の情報を減らす方法と、使う型ごとに別の手順を作る方法はどれですか？',workshopTypesInUseTrials.lower.choices,[workshopTypesInUseTrials.lower.answer],'ソースで型を調べた後の形に注目します。'),operationTrial:'fpl-workshop-types-in-use-lower'},
    {...scenario('印用の袋に薬瓶を入れようとしました。型消去と単相化で、型の確認と作られる手順はどう違いますか？',workshopTypesInUseTrials.trade.choices,[workshopTypesInUseTrials.trade.answer],'どちらもソースの型を確かめます。実行用のコードを作る段階で比べましょう。'),operationTrial:'fpl-workshop-types-in-use-trade'},
+  ]},
+ 'workshop-type-rules':{region:'workshop',title:'小さな規則で式の型を組み立てる',goal:'組や場合分け、関数をつなぎ、内側の式から型を確かめよう。',person:'lira',
+  endingAlt:'精霊の工房で旅人が異なる形の木片と灯りを組み、リラが対応する型の札を並べている。',
+  intro:'工房の自動仕分け機は、数を増やし、灯りで道を選ぶことができます。別々の品を組にしたり、どちらか一つを預けたりする仕掛けもあります。式を内側から調べて、それぞれが返せる値を確認しましょう。',
+  lesson:'型規則は、式の各部分に必要な型と、組み立てた式の型を対応づけます。積は両方の値を持ち、和はどちら側かの印と一つの値を持ちます。関数は引数と結果の型で表せます。全称型は使う型を選んだ後に型変数の出現箇所を同じ型にそろえます。再帰型は自分自身を構成の一部に使えます。',
+  scenarios:[
+   {...scenario('点灯なら「数に1を足す」、消灯なら「数をそのまま返す」式です。両方の道と条件から、どう型を判断しますか？',workshopTypeRulesTrials.nested.choices,[workshopTypeRulesTrials.nested.answer],'内側の操作の入力を確かめ、分岐の両方で返る型を見ます。'),operationTrial:'fpl-workshop-type-rules-nested'},
+   {...scenario('数2と点灯を組にします。二つの型をどう組み、先頭と二番目から何が得られますか？',workshopTypeRulesTrials.product.choices,[workshopTypeRulesTrials.product.answer],'積は二つの値を順に持ちます。取り出す方向を先に決めます。'),operationTrial:'fpl-workshop-type-rules-product'},
+   {...scenario('袋には数か点灯のどちらか一つが入ります。どちらにも数を返す処理をするには何を指定しますか？',workshopTypeRulesTrials.sum.choices,[workshopTypeRulesTrials.sum.answer],'左か右かの印を残し、二つの処理で返す型をそろえます。'),operationTrial:'fpl-workshop-type-rules-sum'},
+   {...scenario('数から真偽を返す仕掛けと、どの型でも同じ型を返す仕掛けがあります。引数と結果の型をどう決めますか？',workshopTypeRulesTrials.functions.choices,[workshopTypeRulesTrials.functions.answer],'矢印の左と右を分け、型変数を置き換える所では同じ型を使います。'),operationTrial:'fpl-workshop-type-rules-functions'},
+   {...scenario('数の列を、空の札と、数を残りの列につなぐ札で作ります。残りの部分にどんな値を入れられますか？',workshopTypeRulesTrials.recursive.choices,[workshopTypeRulesTrials.recursive.answer],'一つずつつないで、残りの部分も同じ列として読めるようにします。'),operationTrial:'fpl-workshop-type-rules-recursive'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

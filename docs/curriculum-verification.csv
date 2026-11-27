@@ -1088,3 +1088,9 @@ FPL-Types:topic:non-core:11.b,workshop-matching-tools,docs/workshop-matching-too
 FPL-Types:topic:non-core:11.c,workshop-matching-tools,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-matching-tools-audit.md
 FPL-Types:topic:cs-core:6.g,workshop-types-in-use,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,docs/workshop-types-in-use-audit.md
 FPL-Types:topic:cs-core:6.h,workshop-types-in-use,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,docs/workshop-types-in-use-audit.md
+FPL-Types:topic:ka-core:8.c,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md
+FPL-Types:topic:non-core:9,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md
+FPL-Types:topic:non-core:10,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md
+FPL-Types:outcome:ka-core:8,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md
+FPL-Types:outcome:non-core:13,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md
+FPL-Types:outcome:non-core:14,workshop-type-rules,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,docs/workshop-type-rules-audit.md

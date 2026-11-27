@@ -1662,3 +1662,9 @@ FPL-Types:トピック:Non-core:11b,workshop-matching-tools,検証済み,元が�
 FPL-Types:トピック:Non-core:11c,workshop-matching-tools,検証済み,C# の明示的な派生・インターフェースと、構造の規則を比較し、受入れと実装の継承を区別する。,docs/workshop-matching-tools-audit.md,tests/workshop-matching-tools.test.js,実装時の教材照合
 FPL-Types:トピック:CS Core:6g,workshop-types-in-use,検証済み,型で利用条件を課す場合と、入力の型と出力の型の関係を記述する場合を三種類の値で比べる。原典に定義の補足がないため型に対する二つの古典的な立場を用いる。,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,実装時の教材照合
 FPL-Types:トピック:CS Core:6h,workshop-types-in-use,検証済み,Java の型消去と Rust の単相化を、型の違う二種類の部品の検査・変換で比較する。,docs/workshop-types-in-use-audit.md,tests/workshop-types-in-use.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8c,workshop-type-rules,検証済み,関数への適用、積の構成と左右射影、和の注入と両枝の結果型を選ぶ。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:9,workshop-type-rules,検証済み,五種の構成子に入る値と型を、組、選択、関数、全称の具体化、空と残りの列で調べる。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:トピック:Non-core:10,workshop-type-rules,検証済み,数・灯り・加算・分岐の型規則を適用し、構成した式に型が付かない場合を見分ける。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:学習成果:KA Core:8,workshop-type-rules,検証済み,積の構成と二つの射影、和の二つの注入と場合分けを選ぶ。自由な列挙の代替。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:学習成果:Non-core:13,workshop-type-rules,検証済み,数、真偽、加算、分岐について各部分の前提と結果を既存の規則から選び、合成した式を判定する。自由な定義の代替。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:学習成果:Non-core:14,workshop-type-rules,検証済み,積の両側、和のタグ、関数と全称型の対応、再帰する列の先頭と残りの型を区別する。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合

@@ -5,6 +5,7 @@ import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
 import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
+import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5062,6 +5063,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-type-rules-nested':{button:'workshop-type-rules-trial',label:'部分ごとの規則で式を調べる',success:'数の操作と、型が合わない分岐を区別できました。',run:workshopTypeRulesTrials.nested.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-rules-product':{button:'workshop-type-rules-trial',label:'組の値を作って二つの欄を読む',success:'積を作る規則と、左右から値を取る規則を使えました。',run:workshopTypeRulesTrials.product.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-rules-sum':{button:'workshop-type-rules-trial',label:'二つの場合の結果の型を照合する',success:'和に入れる規則と、どちらの値も処理する規則を選べました。',run:workshopTypeRulesTrials.sum.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-rules-functions':{button:'workshop-type-rules-trial',label:'関数の引数と結果を確かめる',success:'関数で受け取る型と、具体的な型に決めた後の結果を確かめました。',run:workshopTypeRulesTrials.functions.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-type-rules-recursive':{button:'workshop-type-rules-trial',label:'空とつなぐ札で列を作る',success:'再帰する部分の型をそろえて、有限の列を作れました。',run:workshopTypeRulesTrials.recursive.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-types-in-use-permit':{button:'workshop-types-in-use-trial',label:'使ってよい値の種類を定める',success:'型の規則を付けたときに使える品を確かめました。',run:workshopTypesInUseTrials.permit.run,draw:drawNoticeLogicTable},
  'fpl-workshop-types-in-use-describe':{button:'workshop-types-in-use-trial',label:'もとの振る舞いを型で説明する',success:'道具の使い方を制限する場合と、動作を説明する場合を区別できました。',run:workshopTypesInUseTrials.describe.run,draw:drawNoticeLogicTable},
  'fpl-workshop-types-in-use-lower':{button:'workshop-types-in-use-trial',label:'実行用に変える二つの方法を比べる',success:'型を記録する二つの方法の違いを確かめました。',run:workshopTypesInUseTrials.lower.run,draw:drawNoticeLogicTable},
