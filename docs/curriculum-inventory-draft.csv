@@ -965,7 +965,7 @@ DM-Core:トピック:CS Core:5,DM,DM-Core,トピック,CS Core,5,取引管理,�
 DM-Core:トピック:CS Core:6,DM,DM-Core,トピック,CS Core,6,正規化,検証済み,`valley-ledger-normalization` で重複の異常、１欄１値、候補キーと従属性、無損失の分解と正規形を比較する。,coverage-dm-core.md,16,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:7,DM,DM-Core,トピック,CS Core,7,大量データの管理、NoSQL・MapReduce 等,検証済み,`valley-map-reduce` で番号の１件取得と全体の分割・並列集計を比べる。先行の文書教材で保存のまとまりも試す。,coverage-dm-core.md,17,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:8,DM,DM-Core,トピック,CS Core,8,CRUD のみによるアプリケーションの支援,検証済み,`valley-document-model` で控え番号をキーに、作成、読取り、更新、削除と、存在しない番号を探す操作を試す。,coverage-dm-core.md,18,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,部分,依頼190・193・293・294で複製、集合の重なり、取引と結合の固定模型。実際の分散 DB・クラウドは未評価。,coverage-dm-core.md,19,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データベースとクラウド,検証済み,同種・異種接続で二村の合計を試し、分散配置、クラウドの運用分担、待機系と別の保存からの復元を区別する。,coverage-dm-core.md,19,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,検証済み,`valley-document-model` で固定表、JSON の入れ子、自由な文章の形と、束数を読む方法を比べる。,coverage-dm-core.md,20,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,検証済み,依頼 `valley-query-cards` で、読み取り手順を指定せず、ほしい列と条件を SQL の札で指定する。,coverage-dm-core.md,21,原典照合結果は監査記録参照
 DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,部分,依頼1226で発生時刻と処理時刻による時間窓を比較。一般のストリーム処理システム、保持・障害や構造化データを支える仕組みは未評価。,coverage-dm-core.md,22,原典照合結果は監査記録参照

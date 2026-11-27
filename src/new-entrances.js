@@ -135,6 +135,7 @@ import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,pu
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
+import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3593,6 +3594,17 @@ export const newEntrances={
    {...scenario('倉庫Aに10束、倉庫Bに2束あります。AからBへ3束移す途中で止まったとき、二つの更新をまとめると何が変わりますか？',valleyLedgerBenefitsTrials.atomic.choices,[valleyLedgerBenefitsTrials.atomic.answer],'移す前と後の合計、片側の変更だけが残る場合を比べます。'),operationTrial:'dm-valley-ledger-benefits-atomic'},
    {...scenario('同じ台帳の数0を二人がそれぞれ1増やします。二人とも最初に0を読み、その数から更新すると、どんな問題がありますか？',valleyLedgerBenefitsTrials.concurrent.choices,[valleyLedgerBenefitsTrials.concurrent.answer],'どの時点の値を読み、何を書き込むかを順に追います。'),operationTrial:'dm-valley-ledger-benefits-concurrent'},
    {...scenario('一人で整理する控えと、複数の窓口で使う記録のどちらに、どんな道具を使いますか？',valleyLedgerBenefitsTrials.choose.choices,[valleyLedgerBenefitsTrials.choose.answer],'誰が使い、どの作業を守り、誰が維持するかを切り分けます。'),operationTrial:'dm-valley-ledger-benefits-choose'},
+  ]},
+ 'valley-cloud-ledgers':{region:'valley',title:'村の台帳をつなぎ、止まったときに備える',goal:'二つの村の記録を読む方法と、止まった台帳の仕事を引き継ぐ方法を確かめよう。',person:'yuno',
+  endingAlt:'東西の村から届いた配達の控えを受け取り、谷の受付を開けるユノと旅人。',
+  intro:'東と西の村で荷の記録を分けて持っています。大雨のあと、東の台帳に頼むことも、遠い保管所を使うことも見直すことになりました。どの記録をどこで持ち、仕事をどう続けるかを一緒に試しましょう。',
+  lesson:'分散データベースでは、複数のデータベースをつないで別の場所のデータを扱います。クラウドで台帳を運用するときは、基盤を誰が保ち、利用する側は何を設定するかを確かめます。障害から仕事を再開するための複製と、過去の状態へ戻すための保存には別の役割があります。',
+  scenarios:[
+   {...scenario('東と西の村をつなぐ場合と、遠い保管所を使う場合は、何を比べますか？',valleyCloudLedgersTrials.compare.choices,[valleyCloudLedgersTrials.compare.answer],'保存先の数と、誰が維持するかをそれぞれ見ます。'),operationTrial:'dm-valley-cloud-ledgers-compare'},
+   {...scenario('東の台帳が止まった場合と、種類の違う台帳を仲介でつなぐ場合の二つを試してください。',valleyCloudLedgersTrials.read.choices,valleyCloudLedgersTrials.read.answer,'比べたい条件を二つ選び、全体の束数を返せる場合を調べます。'),operationTrial:'dm-valley-cloud-ledgers-read'},
+   {...scenario('遠い保管所の一つの区画が止まるとき、台帳の仕事をどう続けますか？',valleyCloudLedgersTrials.standby.choices,[valleyCloudLedgersTrials.standby.answer],'同時に止まり得る場所と、再接続する条件を調べます。'),operationTrial:'dm-valley-cloud-ledgers-standby'},
+   {...scenario('昨日の正しい配達記録を誤って削除しました。同期が済んだあとに、どの方法で戻せますか？',valleyCloudLedgersTrials.restore.choices,[valleyCloudLedgersTrials.restore.answer],'今の台帳の写しと、削除前の記録を使う方法を比べます。'),operationTrial:'dm-valley-cloud-ledgers-restore'},
+   {...scenario('村の受付と保管所で、何を分担しておくとよいですか？',valleyCloudLedgersTrials.choose.choices,[valleyCloudLedgersTrials.choose.answer],'どこで読み、止まったら誰が何をするかを決めます。'),operationTrial:'dm-valley-cloud-ledgers-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

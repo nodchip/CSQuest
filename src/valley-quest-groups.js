@@ -16,8 +16,10 @@ const groups=[
  {id:'ledgersplit',title:'村の台帳を分けて結ぶ',quests:['valley-ledgersplit-update','valley-ledgersplit-village','valley-ledgersplit-name']},
  {id:'journal',title:'途切れた台帳を立て直す',quests:['valley-journal-undo','valley-journal-redo','valley-journal-decide']},
  {id:'record-lifecycle',title:'配達の記録を作り、使い終える',quests:['valley-record-lifecycle','valley-ledger-benefits']},
+ {id:'connected-ledgers',title:'二つの村の台帳をつなぐ',quests:['valley-cloud-ledgers']},
 ];
 const prerequisites={
+ 'valley-cloud-ledgers':['valley-ledger-benefits'],
  'valley-ledger-benefits':['valley-record-lifecycle'],
  'valley-record-lifecycle':['valley-database-pipeline'],
  'valley-database-pipeline':['data-filter','data-join'],

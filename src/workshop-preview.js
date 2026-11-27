@@ -135,6 +135,7 @@ import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForge
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
+import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5019,6 +5020,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-cloud-ledgers-compare':{button:'valley-cloud-ledgers-trial',label:'四つの構成を比べる',success:'台帳を分けるか、基盤をどこから借りるかを区別できました。',run:valleyCloudLedgersTrials.compare.run,draw:drawNoticeLogicTable},
+ 'dm-valley-cloud-ledgers-read':{button:'valley-cloud-ledgers-trial',label:'二つの経路で読取りを試す',success:'二村の値がそろわない場合を見分けられました。',run:valleyCloudLedgersTrials.read.run,draw:drawNoticeLogicTable},
+ 'dm-valley-cloud-ledgers-standby':{button:'valley-cloud-ledgers-trial',label:'待機系と切り替えを確かめる',success:'待機系を使って仕事を戻す条件が分かりました。',run:valleyCloudLedgersTrials.standby.run,draw:drawNoticeLogicTable},
+ 'dm-valley-cloud-ledgers-restore':{button:'valley-cloud-ledgers-trial',label:'取り戻せる状態を調べる',success:'切り替えと過去の記録からの復元を区別できました。',run:valleyCloudLedgersTrials.restore.run,draw:drawNoticeLogicTable},
+ 'dm-valley-cloud-ledgers-choose':{button:'valley-cloud-ledgers-trial',label:'台帳を運用する条件を決める',success:'東と西の村で、読む方法と障害に備える分担が決まりました。',run:valleyCloudLedgersTrials.choose.run,draw:drawNoticeLogicTable},
+
  'dm-valley-ledger-benefits-purpose':{button:'valley-ledger-benefits-trial',label:'台帳を共有する目的を調べる',success:'条件を決めて探し、複数の窓口で安全に共有する理由が分かりました。',run:valleyLedgerBenefitsTrials.purpose.run,draw:drawNoticeLogicTable},
  'dm-valley-ledger-benefits-protections':{button:'valley-ledger-benefits-trial',label:'四つの条件を試す',success:'四つの仕事に必要な別々の仕組みがそろいました。',run:valleyLedgerBenefitsTrials.protections.run,draw:drawNoticeLogicTable},
  'dm-valley-ledger-benefits-atomic':{button:'valley-ledger-benefits-trial',label:'取引の途中で止まったときの結果を比べる',success:'両方の更新が確定するか、両方とも取り消すことができました。',run:valleyLedgerBenefitsTrials.atomic.run},
