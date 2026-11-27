@@ -1,3 +1,4 @@
+import {growHashCards,indexSqlCards,leafStepsCards,staticBucketCards,treeDeleteCards,treeSplitCards} from './valley-ledger-indexes.js';
 import {bufferMoveCards,bufferPolicyCards,heapPageCards,pagePartsCards,pageRoomCards,storageChoiceCards} from './valley-ledger-pages.js';
 import {batchFitCards,combineCards,incrementalCards,mapStageCards,parallelScaleCards,secondPassCards} from './valley-map-reduce.js';
 import {dataKindCards,documentCrudCards,documentFitCards,documentStoreCards,keyedCards,nestedSchemaCards} from './valley-document-model.js';
@@ -859,6 +860,19 @@ export const newEntrances={
    {...sequence('メモリの枠は二つです。１頁目は使用中、２頁目は変更済みですが今は使われていません。３頁目を読み込むため、必要な操作を三つだけ選んで順に並べましょう。',bufferMoveCards,[2,3,0],'使用中の枠は外せません。変更があるページは書き戻してから枠を空けます。'),operationTrial:'dm-page-buffer'},
    {...scenario('三つの枠を A・B・C が使っています。前に使った順は古い方から A、B、C。A は二組で使っていて、一組だけが使用を終えました。B には変更があります。枠が満杯のとき、交換可能な中から最も長く使っていない頁を選んで D を読み込みます。どうしますか？',bufferPolicyCards,[1],'A にはまだ使用者がいます。残りのうち古い頁を外す前に、その変更を保存します。'),operationTrial:'dm-page-policy'},
    {...scenario('番号順にせず空いた頁に追加する、同じ番号を指定して探す、番号の範囲を順に調べる、という三つの仕事に合う保存方法と索引を選びましょう。',storageChoiceCards,[0],'ハッシュは同じ値の検索、順序がある索引は区間をたどる検索に使えます。'),operationTrial:'dm-page-design'},
+  ]},
+ 'valley-ledger-indexes':{region:'valley',title:'配達札を探しやすい索引を作る',goal:'木とハッシュで札への道を作り、検索に合う列の順を選ぶ',person:'yuno',
+  endingAlt:'ユノがページを分けた索引を開き、旅人が配達札を対応する桶へ戻す',
+  intro:'ページが増えて、番号を一つ探すのと、番号が続く札を集めるのに別の工夫がいりそう。木の案内と、番号から桶を選ぶ方法を作って比べよう。',
+  lesson:'B+ 木は境目で葉へ進み、葉のリンクで範囲をたどれます。ハッシュはキーから桶を決めます。複数列の索引を作るときは、一致で絞る列と、範囲をたどる列の順を考えます。',
+  scenarios:[
+   {...scenario('葉が２鍵まで入る B+ 木です。根と葉が一つのとき、10と20が入った葉に30を加えます。どのように新しい根の案内と葉を作りますか？',treeSplitCards,[0],'案内だけを残すと、鍵から行本体を探せません。葉を分けて、その境目を案内に写します。'),operationTrial:'dm-index-tree-split'},
+   {...scenario('10から60までの10刻みの鍵がすべて入った B+ 木で、20から50までの鍵をすべて集めます。どの葉を読みますか？',leafStepsCards,[1],'20 がある葉へ進んでから、隣へ続くリンクを使います。'),operationTrial:'dm-index-tree-range'},
+   {...scenario('この小さな模型の木には葉が２つあり、葉に最低１鍵が必要です。左の葉から最後の鍵10を消します。右の葉が［20・30］の場合と［20］の場合の両方に合う手順を選びましょう。',treeDeleteCards,[1],'右の葉に最低数を残せるかを確認してから、移すか結合するか決めます。'),operationTrial:'dm-index-tree-delete'},
+   {...scenario('番号を２で割った余りで、行本体を固定の二つの桶に入れます。１頁に２行までで、０番・４番が入ったところへ８番も届きました。すべてを保存したまま、同じ余りで探せる方法はどれですか？',staticBucketCards,[1],'違う番号でも余りは同じになるので、同じ桶からたどれる追加頁に入れられます。'),operationTrial:'dm-index-static'},
+   {...scenario('今度は、満杯の桶に合わせて案内表を増やせる索引です。案内表とその桶がどちらも末尾１桁で分かれています。満杯の桶をどう分けますか？',growHashCards,[1],'満杯になった桶だけに着目します。その桶を区別するため、必要な末尾の桁を増やしましょう。'),operationTrial:'dm-index-dynamic'},
+   {...scenario('SQL で配達表 delivery の索引を作ります。東の村 village = E に絞り、10束以上の quantity をたどるときは、どの文で索引を作りますか？',indexSqlCards,[1],'村が一致する区間へ先に進んでから、束数をたどれる列の順を選びます。'),operationTrial:'dm-index-sql-local'},
+   {...scenario('今度は村を問わず、10束以上の配達を探します。どの索引なら、束数の範囲へ先に進めますか？',indexSqlCards,[0],'最初に使いたい条件が束数の場合は、束数を先頭に置きます。'),operationTrial:'dm-index-sql-wide'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',

@@ -362,3 +362,9 @@ DM-Processing:topic:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit
 DM-Processing:topic:ka-core:3.a,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
 DM-Internals:topic:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
 DM-Internals:outcome:ka-core:1,valley-ledger-pages,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,docs/valley-ledger-pages-audit.md
+DM-Processing:topic:ka-core:2.a,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:topic:ka-core:2.b,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:topic:ka-core:2.c,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:topic:ka-core:3.b,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:outcome:ka-core:1,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md
+DM-Processing:outcome:ka-core:2,valley-ledger-indexes,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,docs/valley-ledger-indexes-audit.md

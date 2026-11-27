@@ -1,3 +1,4 @@
+import {runGrowHash,runLeafSteps,runLedgerSqlIndex,runStaticBucket,runTreeDeletion,runTreeSplit} from './valley-ledger-indexes.js';
 import {runBufferMove,runBufferPolicy,runHeapPage,runPageParts,runPageRoom,runStorageChoice} from './valley-ledger-pages.js';
 import {runMapCombine,runMapFit,runMapIncrement,runMapScale,runMapSecondPass,runMapStages} from './valley-map-reduce.js';
 import {runDataKinds,runDocumentCrud,runDocumentFit,runDocumentStore,runKeyedStorage,runNestedSchema} from './valley-document-model.js';
@@ -4879,6 +4880,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-index-tree-split':{button:'valley-ledger-indexes-trial',label:'葉を分けて案内を確かめる',success:'葉を分けて根から案内できました',run:runTreeSplit},
+ 'dm-index-tree-range':{button:'valley-ledger-indexes-trial',label:'葉をたどって鍵を探す',success:'必要な範囲の鍵がそろいました',run:runLeafSteps},
+ 'dm-index-tree-delete':{button:'valley-ledger-indexes-trial',label:'削除したあとの葉を調べる',success:'残った鍵への案内を保てました',run:runTreeDeletion},
+ 'dm-index-static':{button:'valley-ledger-indexes-trial',label:'８番の行を取り出す',success:'桶の追加頁から行を取れました',run:runStaticBucket},
+ 'dm-index-dynamic':{button:'valley-ledger-indexes-trial',label:'桶と案内を広げて検索する',success:'必要な桶だけを分けられました',run:runGrowHash},
+ 'dm-index-sql-local':{button:'valley-ledger-indexes-trial',label:'東の村の札を探す',success:'村と束数の両方で候補を絞れました',run:choice=>runLedgerSqlIndex(choice,false)},
+ 'dm-index-sql-wide':{button:'valley-ledger-indexes-trial',label:'すべての村の札を探す',success:'束数で候補を絞れました',run:choice=>runLedgerSqlIndex(choice,true)},
  'dm-page-parts':{button:'valley-ledger-pages-trial',label:'行の位置を確かめる',success:'頁の三つの部分が分かりました',run:runPageParts},
  'dm-page-compact':{button:'valley-ledger-pages-trial',label:'空きを調べて札を置く',success:'札の参照先を保ったまま空きを使えました',run:runPageRoom},
  'dm-page-heap':{button:'valley-ledger-pages-trial',label:'札を増やして全頁を調べる',success:'空きを再利用して札を見つけました',run:runHeapPage},

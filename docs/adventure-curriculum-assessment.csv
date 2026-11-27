@@ -945,3 +945,9 @@ DM-Processing:トピック:KA Core:1,valley-ledger-pages,検証済み,ヘッダ�
 DM-Processing:トピック:KA Core:3a,valley-ledger-pages,検証済み,3ページの順不同の記録で追加、削除後の空きの再利用、索引なしの全頁走査を操作する。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
 DM-Internals:トピック:KA Core:1,valley-ledger-pages,検証済み,メモリ上の枠、ページ番号、使用者数、変更済みの印と書戻し、交換可能なページの LRU を操作する。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
 DM-Internals:学習成果:KA Core:1,valley-ledger-pages,検証済み,代替評価。使用中と変更済みを区別し、書き戻しから読込みまでの順と交換候補を選ぶ。自由な説明は評価外。,docs/valley-ledger-pages-audit.md,tests/valley-ledger-pages.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:2a,valley-ledger-indexes,検証済み,B+ 木の葉と案内、分割で境目を渡す操作、葉のリンクで行う範囲検索、削除で隣から借りる場合と結合する場合を試す。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:2b,valley-ledger-indexes,検証済み,固定桶の追加頁による衝突処理と、拡張可能な案内の倍増・再分配を操作する。一致と範囲で読む桶を比べる。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:2c,valley-ledger-indexes,検証済み,SQL の CREATE INDEX で名前と表、列順を選ぶ。３通りの生成文を SQLite で照合した。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:3b,valley-ledger-indexes,検証済み,ハッシュファイルの固定の桶に行本体を置き、満杯の桶に追加した頁から行を取得する。索引で参照する場合と区別する。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:1,valley-ledger-indexes,検証済み,代替評価。B+ 木の境目と葉、ハッシュの桶と案内を選んで検索し、適する条件を比べる。一般の自由な説明は評価外。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:2,valley-ledger-indexes,検証済み,代替評価。用意された文から、村の一致と束数の範囲、村を問わない範囲に合う列順を選ぶ。SQL の自由記述は評価外。,docs/valley-ledger-indexes-audit.md,tests/valley-ledger-indexes.test.js,実装時の教材照合
