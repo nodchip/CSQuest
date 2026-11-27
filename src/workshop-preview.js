@@ -61,6 +61,7 @@ import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
+import {guideDissentTrials} from './guide-safety-dissent.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5104,6 +5105,12 @@ const operationTrials={
  'sep-guide-release-quality-release':{button:'guide-release-quality-trial',label:'日程と安全を比べ、守れる公開の条件を決める',success:'必要な案内を維持しながら、修正や確認を続けられます',run:guideReleaseQualityTrials.release.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-law':{button:'guide-release-quality-trial',label:'責任の根拠と必要な確認を対応させる',success:'保証、過失、欠陥に基づく責任の違いを確かめられました',run:guideReleaseQualityTrials.law.run,draw:drawNoticeLogicTable},
  'sep-guide-release-quality-secureReport':{button:'guide-release-quality-trial',label:'見つけた問題を修正する担当へ届ける',success:'修正と利用者の案内のために必要な事実を渡せました',run:guideReleaseQualityTrials.secureReport.run},
+ 'sep-guide-dissent-observed':{button:'guide-safety-dissent-trial',label:'試行とまとめにある事実を確かめる',success:'根拠と、これから調べることを区別できました',run:guideDissentTrials.observed.run,draw:drawNoticeLogicTable},
+ 'sep-guide-dissent-paths':{button:'guide-safety-dissent-trial',label:'条件に合う相談先を照合する',success:'相談する人と影響を受ける人を考えて経路を選べました',run:guideDissentTrials.paths.run,draw:drawNoticeLogicTable},
+ 'sep-guide-dissent-urgent':{button:'guide-safety-dissent-trial',label:'危険を減らす連絡と、経緯を調べる連絡を分ける',success:'今できる案内の切り替えと調査につなげられました',run:guideDissentTrials.urgent.run},
+ 'sep-guide-dissent-protections':{button:'guide-safety-dissent-trial',label:'内部、外部、公表の条件を比べる',success:'どの窓口が使え、どんな保護があるかを確かめられました',run:guideDissentTrials.protections.run,draw:drawNoticeLogicTable},
+ 'sep-guide-dissent-safeguard':{button:'guide-safety-dissent-trial',label:'相談の記録と不利益を防ぐ方法を選ぶ',success:'相談した人を守りながら確認を進められました',run:guideDissentTrials.safeguard.run},
+ 'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},
  'sep-guide-research-privacy-beyond':{button:'guide-research-privacy-trial',label:'法の条件と調査の倫理をそれぞれ確認する',success:'人の権利を守るため調査で調べるべきことを整理できました',run:guideResearchPrivacyTrials.beyond.run,draw:drawNoticeLogicTable},

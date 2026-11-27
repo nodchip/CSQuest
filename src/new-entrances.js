@@ -61,6 +61,7 @@ import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
+import {guideDissentTrials} from './guide-safety-dissent.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2927,6 +2928,18 @@ export const newEntrances={
    {...sequence('製品に不具合があったとき、何が責任の根拠になるかは制度によります。ここでは、約束した性能、注意を怠ったこと、欠陥に基づく責任の順に、何を確かめるか選んでください。',guideReleaseQualityTrials.law.choices,guideReleaseQualityTrials.law.answer,'約束、注意、製品の欠陥のどれを調べるかを区別します。'),operationTrial:'sep-guide-release-quality-law'},
    {...scenario('修正前の灯りについて、誤った表示に変わる問題の連絡を受けました。担当の報告先は決まっています。危険を増やさず、修正と利用者の案内を進めるにはどうしますか？',guideReleaseQualityTrials.secureReport.choices,[guideReleaseQualityTrials.secureReport.answer],'確認した事実、影響、連絡する範囲、次に必要な対応を考えます。'),operationTrial:'sep-guide-release-quality-secureReport'},
    {...scenario('町では修正後も、天候や混み方が前の試行と違う日に使う予定です。次の当番に、何を見て、どう判断を見直すか伝えましょう。',guideReleaseQualityTrials.follow.choices,[guideReleaseQualityTrials.follow.answer],'当番が、どの条件で何が起こり、誰に影響したかを見つけられるようにします。'),operationTrial:'sep-guide-release-quality-follow'},
+  ]},
+ 'guide-safety-dissent':{region:'guide',title:'安全への懸念を調べる人に届ける',goal:'危険を減らす連絡と、記録の扱いを調べる相談の経路を選ぶ',person:'marta',
+  endingAlt:'祭りの案内所で若い作り手が独立した点検係に封をした報告を渡し、そばでマルタが話を聞く',
+  intro:'新しい灯りを試した人が、気になることを話しに来ました。出した記録にあのときの条件が入っていないそうです。当番に何を知らせるかと、経緯を誰に調べてもらうかを考えましょう。',
+  lesson:'専門職は試行の事実と推測を分け、人に影響する危険や違反の疑いを必要な相手に伝えます。仕事の異議を話すことと、内部・外部の通報制度を使うことには、それぞれ役割があります。報告する人への不利益を防ぎ、秘密を守れる範囲や保護の条件を確かめます。',
+  scenarios:[
+   {...scenario('混雑を知らせる灯りの試行で、混んでいるのに「空き」が出ました。配る予定の試験のまとめには、そのときの条件が入っていません。理由はまだ分かりません。何を伝えますか？',guideDissentTrials.observed.choices,[guideDissentTrials.observed.answer],'見たこと、記録にあること、推測を分けます。'),operationTrial:'sep-guide-dissent-observed'},
+   {...sequence('町には三つの窓口があります。①作業の責任者が問題に対応できる。②責任者が問題に関係し、仕事を失う心配がある。③外部の機関が扱える疑いか調べたい。この順に、相談できる経路を選びましょう。',guideDissentTrials.paths.choices,guideDissentTrials.paths.answer,'今の条件で誰が調べられるかと、相談する人を守る範囲を確認します。'),operationTrial:'sep-guide-dissent-paths'},
+   {...scenario('灯りを試す場所で誤表示が出続けています。次の当番は、記録の省略について詳しく知りませんが、灯りを止めて既存の掲示に戻せます。何を急ぎ、何を調べてもらいますか？',guideDissentTrials.urgent.choices,[guideDissentTrials.urgent.answer],'今起きる影響を減らす仕事と、記録を見直す仕事を分けます。'),operationTrial:'sep-guide-dissent-urgent'},
+   {...scenario('内部告発に関する制度の例として、EU の指令を読みます。仕事で気づいた違反の疑いについて、保護や相談経路を考えるときはどの条件を調べますか？',guideDissentTrials.protections.choices,[guideDissentTrials.protections.answer],'対象となる根拠と経路、組織や地域によって違う相談先を確かめます。'),operationTrial:'sep-guide-dissent-protections'},
+   {...scenario('独立した点検係に相談が届きました。報告した人、表示を直す人、他の係がいます。報告した人への不利益を防ぎながら、記録を公平に調べるにはどうしますか？',guideDissentTrials.safeguard.choices,[guideDissentTrials.safeguard.answer],'報告内容を読む必要のある人、経過を伝える相手、相談先を考えます。'),operationTrial:'sep-guide-dissent-safeguard'},
+   {...scenario('一つ目は公開日についての意見の違いです。二つ目には、危険な試験結果をまとめから外した疑いがあります。二つにどう対応しますか？',guideDissentTrials.distinguish.choices,[guideDissentTrials.distinguish.answer],'話し合いで条件を決められることと、別の経路で確認が必要なことを分けます。'),operationTrial:'sep-guide-dissent-distinguish'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

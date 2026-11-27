@@ -1390,3 +1390,7 @@ SEP-Professional-Ethics:トピック:KA Core:15,guide-release-quality,検証済�
 SEP-Professional-Ethics:学習成果:CS Core:3,guide-release-quality,検証済み,誤る条件を報告し、専門職規範、適用される法、運用手順の異なる責任を対応づける。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:8,guide-release-quality,検証済み,試行の限界や誤表示を隠して公開すると、旅人や当番が危険を引き受けることを説明し、確認と修正を選ぶ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:14,guide-release-quality,検証済み,祭りの期限を前に、公開延期または制約つきの試行を、既存案内、安全の確認、費用や日程の共有とともに選ぶ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:7,guide-safety-dissent,検証済み,誤った表示と抜けた試験結果に気づき、観察と推測を分けて、止める担当と調べる担当へ伝える。,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:10,guide-safety-dissent,検証済み,日程を巡る異議と危険や違反の疑いを区別し、内部・外部の相談と公表の条件、報告する人の保護を照合する。,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:CS Core:2,guide-safety-dissent,検証済み,表示の停止と経緯の確認、内部の利害と報復の心配、事実の区別と守秘を組み合わせて対応を選ぶ。,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:9,guide-safety-dissent,検証済み,架空の報告先と EU の制度資料で対象・条件を確かめ、適用される相談先、保護、公開の違いを選ぶ。,docs/guide-safety-dissent-audit.md,tests/guide-safety-dissent.test.js,実装時の教材照合
