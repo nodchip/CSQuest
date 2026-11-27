@@ -1,3 +1,4 @@
+import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
@@ -5286,6 +5287,16 @@ export const newEntrances={
    {...scenario("必要な回数が0のとき、前と後のどちらで条件を確かめるかで何回になりますか？",workshopDefinedRoundsTrials.checking.choices,[workshopDefinedRoundsTrials.checking.answer],"作業と条件の先後を比べます。"),operationTrial:"fpl-workshop-defined-rounds-checking"},
    {...scenario("読めない札だけ飛ばし、破損した札で終えると、記録はどうなりますか？",workshopDefinedRoundsTrials.control.choices,[workshopDefinedRoundsTrials.control.answer],"一枚だけ飛ばす場合と以降を全部止める場合を分けます。"),operationTrial:"fpl-workshop-defined-rounds-control"},
    {...scenario("決めた回数の繰り返しを小さな手順に分けます。どの順にしますか？",workshopDefinedRoundsTrials.definitions.choices,[workshopDefinedRoundsTrials.definitions.answer],"初めの値、条件、作業、回数の更新を並べます。"),operationTrial:"fpl-workshop-defined-rounds-definitions"},
+  ]},
+ 'workshop-expression-rules':{region:'workshop',title:"計算のまとまりと、値を作る順番を調べる",goal:"括弧と記録を使い、答えや順番が変わる理由を調べよう。",person:'lira',
+  endingAlt:"見習いが計算の玉をまとめ、係が鐘の鳴った順を記録する。",
+  intro:"どの数をまとめるかで答えが変わる式を調べます。値に触れた順も記録します。",
+  lesson:"優先順位は種類の異なる演算のまとまりを、結合性は同じ優先順位の演算を並べたときの向きを決めます。値を得る順序は言語の評価規則に従い、途中で状態が変わると結果にも影響します。",
+  scenarios:[
+   {...scenario("2、3、4で足し算と掛け算をする式に二通りの括弧を付けるとどうなりますか？",workshopExpressionRulesTrials.precedence.choices,[workshopExpressionRulesTrials.precedence.answer],"掛け算と足し算を先にまとめた場合を比べます。"),operationTrial:"fpl-workshop-expression-rules-precedence"},
+   {...scenario("引き算が二回続く場合、どちらからまとめるとどう変わりますか？",workshopExpressionRulesTrials.associativity.choices,[workshopExpressionRulesTrials.associativity.answer],"括弧に入る数を見ます。"),operationTrial:"fpl-workshop-expression-rules-associativity"},
+   {...scenario("値を返すときに記録する関数は、JavaScriptで何から呼ばれますか？",workshopExpressionRulesTrials.evaluation.choices,[workshopExpressionRulesTrials.evaluation.answer],"演算のまとまりと、値を取る順番を分けます。"),operationTrial:"fpl-workshop-expression-rules-evaluation"},
+   {...scenario("規則の違いで観測が変わる例を選びます。",workshopExpressionRulesTrials.cases.choices,[workshopExpressionRulesTrials.cases.answer],"答え、呼出し順、途中の更新も比べます。"),operationTrial:"fpl-workshop-expression-rules-cases"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

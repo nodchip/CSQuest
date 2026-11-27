@@ -1,3 +1,4 @@
+import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
 import {workshopConsistentDefaultsTrials} from "./workshop-consistent-defaults.js";
 import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
@@ -5174,6 +5175,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-expression-rules-precedence":{button:'workshop-expression-rules-trial',label:"優先した演算と結果を照合する",success:"まとまりと値が変わることを確認できました。",run:workshopExpressionRulesTrials.precedence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-expression-rules-associativity":{button:'workshop-expression-rules-trial',label:"同じ演算のまとまりを変えて試す",success:"向きと結果の関係が分かりました。",run:workshopExpressionRulesTrials.associativity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-expression-rules-evaluation":{button:'workshop-expression-rules-trial',label:"呼出しの順と計算の順を比べる",success:"途中の記録を確認できました。",run:workshopExpressionRulesTrials.evaluation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-expression-rules-cases":{button:'workshop-expression-rules-trial',label:"違いが現れる式を選ぶ",success:"規則に合う比較ができました。",run:workshopExpressionRulesTrials.cases.run,draw:drawNoticeLogicTable},
  "fpl-workshop-defined-rounds-checking":{button:'workshop-defined-rounds-trial',label:"条件を調べる時点を選ぶ",success:"最初の条件が偽のときの違いを確かめました。",run:workshopDefinedRoundsTrials.checking.run,draw:drawNoticeLogicTable},
  "fpl-workshop-defined-rounds-control":{button:'workshop-defined-rounds-trial',label:"飛ばす指示と終える指示を選ぶ",success:"その後に調べる札が分かりました。",run:workshopDefinedRoundsTrials.control.run,draw:drawNoticeLogicTable},
  "fpl-workshop-defined-rounds-definitions":{button:'workshop-defined-rounds-trial',label:"繰り返しを小さな手順に分ける",success:"回数指定の動きを定義できました。",run:workshopDefinedRoundsTrials.definitions.run,draw:drawNoticeLogicTable},
