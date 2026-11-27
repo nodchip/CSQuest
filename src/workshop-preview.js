@@ -52,6 +52,7 @@ import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {guideCommunityTrials} from './guide-community-notices.js';
 import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
+import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5045,6 +5046,13 @@ const operationTrials={
  'sep-guide-review-scoring':{button:'guide-notice-review-trial',label:'二つの観点に段階を付ける',success:'段階の条件を根拠に評点を付けられました',run:guideReviewTrials.scoring.run,draw:drawNoticeLogicTable},
  'sep-guide-review-reevaluate':{button:'guide-notice-review-trial',label:'新しい根拠で前の評点を見直す',success:'合計が同じでも、何を確認するかが変わると分かりました',run:guideReviewTrials.reevaluate.run,draw:drawNoticeLogicTable},
  'sep-guide-review-debt':{button:'guide-notice-review-trial',label:'影響を後回しにしたときの変化を調べる',success:'今の見落としが続いたり増えたりする理由を確かめられました',run:guideReviewTrials.debt.run},
+ 'sep-guide-briefing-audience':{button:'guide-bridge-briefing-trial',label:'三人に必要な情報を照合する',success:'相手に合わせながら、確認済みの事実をそろえられました',run:guideBriefingTrials.audience.run,draw:drawNoticeLogicTable},
+ 'sep-guide-briefing-channels':{button:'guide-bridge-briefing-trial',label:'選んだ手段で誰が案内を受け取れるか試す',success:'三人が使える手段をすべて組み合わせられました',run:guideBriefingTrials.channels.run,draw:drawNoticeLogicTable},
+ 'sep-guide-briefing-dates':{button:'guide-bridge-briefing-trial',label:'日付、時刻、言葉の読み方を照合する',success:'本人と確認し、同じ予定を伝えられました',run:guideBriefingTrials.dates.run},
+ 'sep-guide-briefing-documents':{button:'guide-bridge-briefing-trial',label:'手短な報告を元の記録と照合する',success:'必要な情報を正確に、あいまいさを減らして伝えられました',run:guideBriefingTrials.documents.run,draw:drawNoticeLogicTable},
+ 'sep-guide-briefing-prepare':{button:'guide-bridge-briefing-trial',label:'発表の流れを組み立てる',success:'最初の目的、根拠、行動の順に並べられました',run:guideBriefingTrials.prepare.run},
+ 'sep-guide-briefing-present':{button:'guide-bridge-briefing-trial',label:'話す内容と資料、質問の受け方を選ぶ',success:'図と声のどちらからも要点をたどれる発表にできました',run:guideBriefingTrials.present.run},
+ 'sep-guide-briefing-verify':{button:'guide-bridge-briefing-trial',label:'案内を受け取った人の理解と変更を確かめる',success:'送信とは別に受け取りと理解を確認できました',run:guideBriefingTrials.verify.run},
  'sep-guide-review-next':{button:'guide-notice-review-trial',label:'残す案内と次の点検を決める',success:'案内を試す条件と見直しの担当を決められました',run:guideReviewTrials.next.run},
  'sep-guide-lenses-justify':{button:'guide-ethical-lenses-trial',label:'案と理由、次の確認を一緒に選ぶ',success:'試行の理由と見直す点を示せました',run:guideEthicalLensTrials.justify.run},
  'sep-guide-community-nextPlan':{button:'guide-community-notices-trial',label:'影響を確かめながら試せる案を選ぶ',success:'どの資料を使うかと、使えるかの確認方法が決まりました',run:guideCommunityTrials.nextPlan.run},

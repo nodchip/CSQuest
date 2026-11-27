@@ -779,3 +779,11 @@ SEP-Ethical-Analysis:outcome:ka-core:10,guide-ethical-lenses,docs/guide-ethical-
 SEP-Ethical-Analysis:topic:ka-core:5,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md
 SEP-Ethical-Analysis:topic:ka-core:6,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md
 SEP-Ethical-Analysis:outcome:ka-core:8,guide-notice-review,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,docs/guide-notice-review-audit.md
+SEP-Communication:topic:cs-core:1,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:topic:cs-core:3,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:topic:cs-core:5,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:topic:cs-core:6,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:topic:ka-core:7,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:outcome:cs-core:2,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:outcome:cs-core:3,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md
+SEP-Communication:outcome:cs-core:5,guide-bridge-briefing,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,docs/guide-bridge-briefing-audit.md

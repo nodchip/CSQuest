@@ -1352,3 +1352,11 @@ SEP-Ethical-Analysis:学習成果:KA Core:10,guide-ethical-lenses,検証済み,�
 SEP-Ethical-Analysis:トピック:KA Core:5,guide-notice-review,検証済み,案内の公開・利用・訂正の確認欄を揃え、根拠がない項目を照合し、担当と点検時期を選ぶ。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
 SEP-Ethical-Analysis:トピック:KA Core:6,guide-notice-review,検証済み,案内の届き方と訂正を根拠つきで各 0〜2 段階に評価し、新しい事実で更新する。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
 SEP-Ethical-Analysis:学習成果:KA Core:8,guide-notice-review,検証済み,昼の記録で新方式を増やす意思決定が夜の不利を続ける理由と、見直しの期限・担当・停止条件を選ぶ。,docs/guide-notice-review-audit.md,tests/guide-notice-review.test.js,実装時の教材照合
+SEP-Communication:トピック:CS Core:1,guide-bridge-briefing,検証済み,口頭での連絡、残る掲示、離れた係が後から読める電子的な文字連絡を使い分ける。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:トピック:CS Core:3,guide-bridge-briefing,検証済み,橋を通る人、町の責任者、修理係に必要な内容を区別し、同じ事実を異なる詳しさで伝える。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:トピック:CS Core:5,guide-bridge-briefing,検証済み,通行条件を図だけに頼らず言葉で示し、資料の事前配布と文字による質問・発表記録を用意する。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:トピック:CS Core:6,guide-bridge-briefing,検証済み,日付、町の時刻、使う言葉や図の意味を本人と照合する。出身地を手がかりに決めつけない。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:トピック:KA Core:7,guide-bridge-briefing,検証済み,即時性、残る期間、離れた場所で使えるか、公開範囲を比べて対面と非同期の手段を組み合わせる。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:2,guide-bridge-briefing,検証済み,点検の原記録を参照し、場所、交通手段、時刻を明示して未確認の再開や不要な個人情報を省く案を選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:3,guide-bridge-briefing,検証済み,目的、結果、次の行動と質問の順に発表を組み、図と文字・口頭で同じ結論を示す方法を選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合
+SEP-Communication:学習成果:CS Core:5,guide-bridge-briefing,検証済み,聴衆、使える手段、伝達の時期と記録、理解や変更の確認が、案内の目的にどう関わるか選ぶ。,docs/guide-bridge-briefing-audit.md,tests/guide-bridge-briefing.test.js,実装時の教材照合

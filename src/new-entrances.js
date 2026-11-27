@@ -52,6 +52,7 @@ import {guideArgumentTrials} from './guide-notice-arguments.js';
 import {guideCommunityTrials} from './guide-community-notices.js';
 import {guideEthicalLensTrials} from './guide-ethical-lenses.js';
 import {guideReviewTrials} from './guide-notice-review.js';
+import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2805,6 +2806,19 @@ export const newEntrances={
    {...scenario('明かりを増やし、夜の運び手と案内を試せました。掲示の仕組みを入れ替えたため、今は訂正の受付先はありますが、新しい掲示に反映できるかは未確認です。評価表のどの段階を変えますか？',guideReviewTrials.reevaluate.choices,[guideReviewTrials.reevaluate.answer],'以前の確認がそのまま使えるか、観点ごとに考えます。'),operationTrial:'sep-guide-review-reevaluate'},
    {...scenario('別の地区では、夜に窓口外で使えるかを確認しないまま、昼だけの記録を根拠に新しい画面を増やし、元の掲示を外す案が出ました。来年の案内にどんな影響が残りますか？',guideReviewTrials.debt.choices,[guideReviewTrials.debt.answer],'今の確認が次の地区まで延期されると、誰がどの手段を失いますか？'),operationTrial:'sep-guide-review-debt'},
    {...scenario('新しい案内を試しながら、まだ届いていない人への影響と訂正の動きを確認したいそうです。次の雨まで、どの手順なら一時の試行がそのまま広がるのを防げますか？',guideReviewTrials.next.choices,[guideReviewTrials.next.answer],'何を残し、期限までに誰が何を確かめ、どんな時に広げるのをやめるか決めます。'),operationTrial:'sep-guide-review-next'},
+  ]},
+ 'guide-bridge-briefing':{region:'guide',title:'橋の案内を相手に合わせて伝える',goal:'点検の記録をもとに旅人と係へ案内し、広場で説明する',person:'marta',
+  endingAlt:'マルタが明るい広場で、橋と迂回路を描いた案内板を示して旅人に伝える',
+  intro:'通れる橋と、まだ荷車を通せない橋が分かりました。聞きたいことは旅人、点検する人、町の当番で違います。正しい案内を作って、広場では話しても読んでも分かるように伝えましょう。',
+  lesson:'伝え方を選ぶときは、相手、必要な行動、届く時間、後から参照できることを考えます。資料は正確で短く、確認できた事実と次の予定、出典を示します。発表では図、ことば、文字の説明をそろえ、質問を受け、受け取った人がどう理解したかを確かめます。',
+  scenarios:[
+   {...sequence('水車橋は今朝 07:10 から徒歩で通れます。荷車の再点検は 18:00 です。これから橋へ行く旅人、町の当番の責任者、荷車の点検をする修理係の順に、伝える内容を選んでください。',guideBriefingTrials.audience.choices,guideBriefingTrials.audience.answer,'今の行動、資源の判断、再現できる点検の順に必要な情報を考えます。'),operationTrial:'sep-guide-briefing-audience'},
+   {...scenario('広場の放送を今聞く旅人、広場では音声より掲示を読む旅人、町の外で翌朝に確認する運び手がいます。文字の連絡札は電子的に送って後から読めます。三人全員に、担当内の会議記録を公開せずに伝える手段をすべて選びます。',guideBriefingTrials.channels.choices,guideBriefingTrials.channels.answer,'その場で聞く、あとから読む、離れた場所で読むという条件を一つずつ試します。'),operationTrial:'sep-guide-briefing-channels'},
+   {...scenario('荷車の次の点検は 4月5日 午後6時、橋のある町の時刻です。旅人の一人は、月日が数字だけだと順番が分からないことがあると教えてくれました。何を確かめ、どう届けますか？',guideBriefingTrials.dates.choices,[guideBriefingTrials.dates.answer],'数字だけで意味が変わりそうな場所と、使いたい言葉を確認します。'),operationTrial:'sep-guide-briefing-dates'},
+   {...scenario('町の東には水車橋と木立橋があります。水車橋は 4月5日 07:10 に徒歩の通行を再開。荷車の再点検は 18:00、通行はまだできません。木立橋の再開は未定です。窓口の報告を一つ選びましょう。',guideBriefingTrials.documents.choices,[guideBriefingTrials.documents.answer],'場所、時刻、通れる条件、根拠と次の予定が分かるようにします。'),operationTrial:'sep-guide-briefing-documents'},
+   {...sequence('広場で橋の状況を伝える短い発表をします。聞く人・読む人が途中からでも大事な点を追えるよう、話し始めから最後までの準備を順に選びましょう。',guideBriefingTrials.prepare.choices,guideBriefingTrials.prepare.answer,'目的を共有し、根拠を示し、次にできることと質問を伝えます。'),operationTrial:'sep-guide-briefing-prepare'},
+   {...scenario('発表を始めます。図を読み取れない人、音声を聞き取りにくい人もいます。水車橋の話をするとき、何を実際に示して言いますか？',guideBriefingTrials.present.choices,[guideBriefingTrials.present.answer],'指した位置や色だけに頼らず、同じ内容を別の方法でも示します。'),operationTrial:'sep-guide-briefing-present'},
+   {...scenario('案内は送れましたが、木立橋へ行こうとした人もいました。町の係に引き継ぎ、直す所を調べるためにどんな確認をしますか？',guideBriefingTrials.verify.choices,[guideBriefingTrials.verify.answer],'案内の記録と、受け取った人がどう理解したかを両方見ます。'),operationTrial:'sep-guide-briefing-verify'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
