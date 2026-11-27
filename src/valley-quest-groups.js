@@ -31,8 +31,10 @@ const groups=[
  {id:'spatial-shelves',title:'地図の座標と境を調べる',quests:['valley-spatial-shelves']},
  {id:'normal-forms-review',title:'分けた台帳から元の記録を戻す',quests:['valley-further-normal-forms','valley-equivalent-ledgers']},
  {id:'recovery-foundations',title:'台帳を復旧する',quests:['valley-before-page','valley-recovery-twice']},
+ {id:'concurrent-orders',title:'同時の注文を受ける',quests:['valley-transaction-stamps']},
 ];
 const prerequisites={
+ 'valley-transaction-stamps':['valley-recovery-twice'],
  'valley-recovery-twice':['valley-before-page'],
  'valley-before-page':['valley-equivalent-ledgers'],
  'valley-equivalent-ledgers':['valley-further-normal-forms'],

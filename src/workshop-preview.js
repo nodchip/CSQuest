@@ -162,6 +162,7 @@ import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
+import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5047,6 +5048,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-transaction-stamps-verify':{button:'valley-transaction-stamps-trial',label:'版を確認した場合と比べる',success:'読む、検証する、書く処理を区別できました。',run:valleyTransactionStampsTrials.verify.run,draw:drawNoticeLogicTable},
+ 'dm-valley-transaction-stamps-retry':{button:'valley-transaction-stamps-trial',label:'二つの在庫で読み直す',success:'競合と在庫不足を区別し、読み直した値でやり直せました。',run:valleyTransactionStampsTrials.retry.run,draw:drawNoticeLogicTable},
+ 'dm-valley-transaction-stamps-stamp':{button:'valley-transaction-stamps-trial',label:'読取りと書込みの時刻札を試す',success:'三つの順序違反と、許可できる順序を確かめました。',run:valleyTransactionStampsTrials.stamp.run,draw:drawNoticeLogicTable},
+ 'dm-valley-transaction-stamps-compare':{button:'valley-transaction-stamps-trial',label:'二つの方式と復旧を比べる',success:'順序を守る判定と、記録を回復する仕組みの役割を整理できました。',run:valleyTransactionStampsTrials.compare.run},
+
  'dm-valley-recovery-twice-start':{button:'valley-recovery-twice-trial',label:'復旧の出発点を調べる',success:'チェックポイントと、続いて保存されたログを調べられました。',run:valleyRecoveryTwiceTrials.start.run,draw:drawNoticeLogicTable},
  'dm-valley-recovery-twice-order':{button:'valley-recovery-twice-trial',label:'並べた順で復旧を試す',success:'分析、REDO、UNDO の順で確認できました。',run:valleyRecoveryTwiceTrials.order.run,draw:drawNoticeLogicTable},
  'dm-valley-recovery-twice-redo':{button:'valley-recovery-twice-trial',label:'同じ頁の二重の反映を避ける',success:'頁ごとに既に反映した変更を区別できました。',run:valleyRecoveryTwiceTrials.redo.run,draw:drawNoticeLogicTable},

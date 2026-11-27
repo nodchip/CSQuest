@@ -162,6 +162,7 @@ import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
+import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3896,6 +3897,16 @@ export const newEntrances={
    {...sequence('三枚の札を、最初に行うものから順に並べましょう。',valleyRecoveryTwiceTrials.order.choices,valleyRecoveryTwiceTrials.order.answer,'台帳の値を直す前に、どの取引と頁が関係しているかを調べます。'),operationTrial:'dm-valley-recovery-twice-order'},
    {...scenario('Aの頁にLSN10は反映済み、BにはLSN20・30が残っていません。REDOでどうしますか？',valleyRecoveryTwiceTrials.redo.choices,[valleyRecoveryTwiceTrials.redo.answer],'この方式ではまず障害までの履歴を再現します。取り消しはそのあとです。'),operationTrial:'dm-valley-recovery-twice-redo'},
    {...scenario('最初の取り消しを記したCLR50を残してまた止まりました。どう再開しますか？',valleyRecoveryTwiceTrials.repeat.choices,[valleyRecoveryTwiceTrials.repeat.answer],'Bを25に戻した頁は消えました。ログには、次にLSN20を戻すとあります。'),operationTrial:'dm-valley-recovery-twice-repeat'},
+  ]},
+ 'valley-transaction-stamps':{region:'valley',title:'二人の注文を台帳で調停する',goal:'同じ在庫を読んだ二人について、版の確認と時刻札での順序付けを比べよう。',person:'yuno',
+  endingAlt:'谷の書庫でユノと旅人が注文の札を並べ、同じ台帳の版と照らし合わせている。',
+  intro:'二人から薬草の取り置きがほぼ同時に届きました。倉番が最後の一束を二人に渡す約束をしないように、どの時点で何を確かめるか考えましょう。',
+  lesson:'楽観的並行性制御では、読み取った値で処理を進め、書き込む前に競合を検証します。基本時刻順序法では、取引の時刻札とデータの読取り・書込みの履歴を比べ、予定した順に反する操作を中止します。どちらも競合時にはやり直しが起こり得ます。',
+  scenarios:[
+   {...scenario('二人とも在庫2、同じ版を読みました。先にAが一束買いました。Bの古い値を使わないためにはどうしますか？',valleyTransactionStampsTrials.verify.choices,[valleyTransactionStampsTrials.verify.answer],'読む時点と、書く直前の版を区別します。'),operationTrial:'dm-valley-transaction-stamps-verify'},
+   {...scenario('版を確認してBをいったん止めました。在庫が最初に2束と1束の場合に、読み直したBはどうしますか？',valleyTransactionStampsTrials.retry.choices,[valleyTransactionStampsTrials.retry.answer],'確定済みのAが一束取り置きしています。最新の台帳から考えます。'),operationTrial:'dm-valley-transaction-stamps-retry'},
+   {...scenario('時刻札10の操作が、時刻札20の操作のあとに同じ欄に届きました。基本時刻順序法でどの場合を止めますか？',valleyTransactionStampsTrials.stamp.choices,[valleyTransactionStampsTrials.stamp.answer],'読取りの札と書込みの札の両方に注目して、先に見えた値を変えてしまわないか考えます。'),operationTrial:'dm-valley-transaction-stamps-stamp'},
+   {...scenario('版の確認と時刻札の判定を使うと、何が分かりますか？',valleyTransactionStampsTrials.compare.choices,[valleyTransactionStampsTrials.compare.answer],'順序の判定と、障害後に値が戻るかを区別します。'),operationTrial:'dm-valley-transaction-stamps-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
