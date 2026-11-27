@@ -82,6 +82,7 @@ import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
+import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5139,6 +5140,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-compute-places-use':{button:'workshop-compute-places-trial',label:'四つの計算の方式を仕事に対応づける',success:'何を調べれば選べるか、仕事ごとに整理できました。',run:workshopComputePlacesTrials.use.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-compute-places-elastic':{button:'workshop-compute-places-trial',label:'需要に合わせて受付の資源を増減する',success:'増やす時と、戻してよい時を選べました。',run:workshopComputePlacesTrials.elastic.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-compute-places-costs':{button:'workshop-compute-places-trial',label:'並行計算の利点と連携の費用を比べる',success:'二人に任せるだけで速くなるとは限らないことを確かめました。',run:workshopComputePlacesTrials.costs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-compute-places-quantum':{button:'workshop-compute-places-trial',label:'位相と量子回路の観測を比べる',success:'回路の操作に応じて、理想的な測定の確率が変わりました。',run:workshopComputePlacesTrials.quantum.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-compute-places-local':{button:'workshop-compute-places-trial',label:'身近な装置と離れたサービスの仕事を分ける',success:'近くの灯りを動かしながら、必要な集計を後から送れました。',run:workshopComputePlacesTrials.local.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-packet-load-messages':{button:'workshop-packet-load-trial',label:'伝達の固定費用と件数を分ける',success:'同じ内容を送り、固定費用の回数を比べられました。',run:workshopPacketLoadTrials.messages.run,draw:drawNoticeLogicTable},
  'fpl-workshop-packet-load-first':{button:'workshop-packet-load-trial',label:'最初と全体が終わる時間を比べる',success:'早く一件を得る場合と、早く全件を完了する場合を比べられました。',run:workshopPacketLoadTrials.first.run,draw:drawNoticeLogicTable},
  'fpl-workshop-packet-load-parallel':{button:'workshop-packet-load-trial',label:'作業のまとまりと偏りを見比べる',success:'二人で仕事を分けたときに、一番早く終わる組を選べました。',run:workshopPacketLoadTrials.parallel.run,draw:drawNoticeLogicTable},

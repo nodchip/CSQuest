@@ -1391,7 +1391,7 @@ FPL-Parallel:トピック:KA Core:6,FPL,FPL-Parallel,トピック,KA Core,6,futu
 FPL-Parallel:トピック:KA Core:7,FPL,FPL-Parallel,トピック,KA Core,7,forall、ループ展開、map/reduce 等の言語によるデータ並列,検証済み,独立なデータへの変換と集約、二要素ずつの展開、余りと順の違いを固定の入力で検証する。,coverage-fpl-parallel.md,33,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:8,FPL,FPL-Parallel,トピック,KA Core,8,メモリ整合性モデルと言語意味論・正しいコード生成,検証済み,逐次一貫と release/acquire の条件を確認し、Clang が対象ごとに保つ順序を異なる命令で検査する。,coverage-fpl-parallel.md,34,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:9,FPL,FPL-Parallel,トピック,KA Core,9,REST API,検証済み,資源パスと HTTP メソッド、状態、JSON の表現を使い、読み書きと再送を検証する。,coverage-fpl-parallel.md,35,原典照合結果は監査記録参照
-FPL-Parallel:トピック:KA Core:10,FPL,FPL-Parallel,トピック,KA Core,10,クラウド、HPC、量子、ユビキタス計算,未照合,各技術と並行・分散の関連を扱う教材を要照合。,coverage-fpl-parallel.md,36,原典照合結果は監査記録参照
+FPL-Parallel:トピック:KA Core:10,FPL,FPL-Parallel,トピック,KA Core,10,クラウド、HPC、量子、ユビキタス計算,検証済み,需要による資源の増減、連携費用、量子の干渉、切断時も使う現場処理の各固定例を試す。,coverage-fpl-parallel.md,36,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:11,FPL,FPL-Parallel,トピック,KA Core,11,メッセージ通信のオーバーヘッド,検証済み,八件の送信を8・2・1往復で実行し、固定費用と中身の費用を分けて時間を比べる。,coverage-fpl-parallel.md,37,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:12,FPL,FPL-Parallel,トピック,KA Core,12,並行性を効率よく使う粒度,検証済み,準備費用と重さの違いがある二人の作業で、四通りの粒度の終了時刻を比較する。,coverage-fpl-parallel.md,38,原典照合結果は監査記録参照
 FPL-Parallel:トピック:KA Core:13,FPL,FPL-Parallel,トピック,KA Core,13,他のパラダイムとの並行性,未照合,対応教材を要照合。,coverage-fpl-parallel.md,39,原典照合結果は監査記録参照
@@ -1402,7 +1402,7 @@ FPL-Parallel:学習成果:CS Core:4,FPL,FPL-Parallel,学習成果,CS Core,4,モ�
 FPL-Parallel:学習成果:CS Core:5,FPL,FPL-Parallel,学習成果,CS Core,5,変数の読書きでデータ依存をモデル化,ゲーム内の代替評価を検証済み,作業が読む・書く変数の表を見て、必要な値を作る作業を指定する。,coverage-fpl-parallel.md,49,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:CS Core:6,FPL,FPL-Parallel,学習成果,CS Core,6,選択・繰返しで制御依存をモデル化,ゲーム内の代替評価を検証済み,検査が成功した場合だけ次を実行し、最後の結果に応じて納品の処理を変える。,coverage-fpl-parallel.md,50,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:KA Core:7,FPL,FPL-Parallel,学習成果,KA Core,7,REST API によるアプリケーション統合と自動化を説明,ゲーム内の代替評価を検証済み,倉庫から取得、必要な記録だけ選択、台帳に置く、応答と実データを照合する統合手順を選ぶ。,coverage-fpl-parallel.md,51,原典照合結果は監査記録参照
-FPL-Parallel:学習成果:KA Core:8,FPL,FPL-Parallel,学習成果,KA Core,8,並列・分散計算の利点、制約、課題を説明,部分,個別の固定例はある。一般の比較と自由な説明は未評価。,coverage-fpl-parallel.md,52,原典照合結果は監査記録参照
+FPL-Parallel:学習成果:KA Core:8,FPL,FPL-Parallel,学習成果,KA Core,8,並列・分散計算の利点、制約、課題を説明,ゲーム内の代替評価を検証済み,分割した計算の時間が連携の費用で増減する場合と、通信が切れた現場で処理や集計を分ける設計を選ぶ。,coverage-fpl-parallel.md,52,原典照合結果は監査記録参照
 FPL-Pragmatics:トピック:Non-core:1,FPL,FPL-Pragmatics,トピック,Non-core,1,技術と要求が言語の発展に与える影響,未照合,対応教材を要照合。,coverage-fpl-pragmatics.md,9,原典照合結果は監査記録参照
 FPL-Pragmatics:トピック:Non-core:2,FPL,FPL-Pragmatics,トピック,Non-core,2,問題領域と言語パラダイム,未照合,領域と選択の関係を扱う教材を要照合。,coverage-fpl-pragmatics.md,10,原典照合結果は監査記録参照
 FPL-Pragmatics:トピック:Non-core:3-本体,FPL,FPL-Pragmatics,トピック,Non-core,3-本体,良い言語設計の評価基準,部分,355で組合せと例外を比較。評価基準の全体像は未評価。,coverage-fpl-pragmatics.md,11,原典照合結果は監査記録参照・番号を要確認

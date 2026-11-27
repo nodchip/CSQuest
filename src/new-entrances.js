@@ -82,6 +82,7 @@ import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopJoinedBatchesTrials} from './workshop-joined-batches.js';
 import {workshopArchiveApiTrials} from './workshop-archive-api.js';
 import {workshopPacketLoadTrials} from './workshop-packet-load.js';
+import {workshopComputePlacesTrials} from './workshop-compute-places.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4909,6 +4910,17 @@ export const newEntrances={
    {...scenario('別々に走る便を一つずつ出します。最初の一件が届く時刻と、八件が終わる時刻を比べると、どう違いますか？',workshopPacketLoadTrials.first.choices,[workshopPacketLoadTrials.first.answer],'早く最初を使う目的と、全て届ける目的を分けます。'),operationTrial:'fpl-workshop-packet-load-first'},
    {...scenario('重さ6、6、1、1、1、1、1、1の仕事を空いた係へ順に渡します。準備は一組2です。一、二、四、八件ずつのどれが早く終わりますか？',workshopPacketLoadTrials.parallel.choices,[workshopPacketLoadTrials.parallel.answer],'大きい組の偏りと、小さい組の準備を両方数えます。'),operationTrial:'fpl-workshop-packet-load-parallel'},
    {...scenario('すぐ一件を使いたい場合と、八件を全部終えたい場合では、何を比べて分け方を選びますか？',workshopPacketLoadTrials.tradeoff.choices,[workshopPacketLoadTrials.tradeoff.answer],'固定費用・待つ時刻・余る係がいる時間に注目します。'),operationTrial:'fpl-workshop-packet-load-tradeoff'},
+  ]},
+ 'workshop-compute-places':{region:'workshop',title:'仕事に合わせて、計算する場所と方法を選ぶ',goal:'混む受付、連携が必要な計算、身近な灯りの制御に合う方法を探そう。',person:'lira',
+  endingAlt:'谷に散る灯りを前に、旅人とリラが作業をする場所と小さな光の道具を見比べる。',
+  intro:'受付には混む時刻があり、計算の工房では複数の係が連携します。道の小さな灯りは、通信が切れても自分で点いてほしいです。仕事に合う方法を比べ、量子回路で観測の確率を変える例も試してください。',
+  lesson:'クラウドでは需要に応じて資源を増減できます。高性能計算では多くの計算を分けて進め、通信や待合せの費用も考えます。ユビキタス計算では生活の近くに機能を置いて、必要な処理を続けられます。量子計算では量子の状態と位相が測定の確率に影響します。',
+  scenarios:[
+   {...scenario('混む受付、工房同士の大きな計算、量子回路、周囲の光でつく灯りでは、何を考えて計算の方式を選びますか？',workshopComputePlacesTrials.use.choices,[workshopComputePlacesTrials.use.answer],'必要な資源、連携、使う状態、置く場所を分けます。'),operationTrial:'fpl-workshop-compute-places-use'},
+   {...scenario('一人の受付は3件ずつ処理します。時刻ごとに4、7、2件が届きます。この模型では、必要な人数をすぐに変えられます。どうしますか？',workshopComputePlacesTrials.elastic.choices,[workshopComputePlacesTrials.elastic.answer],'仕事の数が、選んだ人数の処理能力を超えないようにします。'),operationTrial:'fpl-workshop-compute-places-elastic'},
+   {...scenario('準備4と作業8です。二人で作業を半分にし、最後に合流します。合流が2と5の場合に終了時刻はどう変わりますか？',workshopComputePlacesTrials.costs.choices,[workshopComputePlacesTrials.costs.answer],'分けられない時間と通信・合流の費用も残ります。'),operationTrial:'fpl-workshop-compute-places-costs'},
+   {...scenario('量子ビットは0から始めます。Hだけ、Hの後にH、Hの後にZとHの三つでは、0と1をそれぞれどんな確率で観測しますか？',workshopComputePlacesTrials.quantum.choices,[workshopComputePlacesTrials.quantum.answer],'Hで半々になったあと、Zは一方の位相を反転します。最後のHで干渉が起きます。'),operationTrial:'fpl-workshop-compute-places-quantum'},
+   {...scenario('遠い受付と通信できない間も、道の灯りを動かします。明るさの判断と、点灯回数の共有はそれぞれどこで行いますか？',workshopComputePlacesTrials.local.choices,[workshopComputePlacesTrials.local.answer],'すぐ決める処理と、通信が戻ってから送れる情報を分けます。'),operationTrial:'fpl-workshop-compute-places-local'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
