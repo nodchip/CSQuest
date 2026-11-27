@@ -1371,3 +1371,5 @@ SEP-Communication:トピック:CS Core:2,guide-technical-manual,検証済み,五
 SEP-Communication:学習成果:CS Core:1,guide-technical-manual,検証済み,版と目的、前提と引数、範囲外を含む例、出典を並べ、範囲の比較に使う表と操作の順の図を選ぶ。,docs/guide-technical-manual-audit.md,tests/guide-technical-manual.test.js,実装時の教材照合
 SEP-Privacy:トピック:CS Core:1,guide-travel-data,検証済み,門と料金の記録、顔の照合・携帯端末、クラウドと AI における収集と再利用の影響を操作し、不要な項目を減らす。,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,実装時の教材照合
 SEP-Privacy:学習成果:CS Core:2,guide-travel-data,検証済み,札、支払い、顔の照合、端末の記録を対応させ、同じ番号の連結で分かることと、本人や途中の移動に関する限界を選ぶ。,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,実装時の教材照合
+SEP-Privacy:トピック:CS Core:3,guide-private-reports,検証済み,本文を開く場所、メタデータ、端末の扱いを暗号化の方式ごとに比較し、局所差分プライバシーの確率比と精度を調べる。,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,実装時の教材照合
+SEP-Privacy:学習成果:CS Core:4,guide-private-reports,検証済み,本文と配送記録を区別し、二値ランダム化応答の 1 回・2 回の確率比、全体の推定と誤差を確かめる。,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,実装時の教材照合

@@ -798,3 +798,5 @@ SEP-Communication:topic:cs-core:2,guide-technical-manual,docs/guide-technical-ma
 SEP-Communication:outcome:cs-core:1,guide-technical-manual,docs/guide-technical-manual-audit.md,tests/guide-technical-manual.test.js,docs/guide-technical-manual-audit.md
 SEP-Privacy:topic:cs-core:1,guide-travel-data,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,docs/guide-travel-data-audit.md
 SEP-Privacy:outcome:cs-core:2,guide-travel-data,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,docs/guide-travel-data-audit.md
+SEP-Privacy:topic:cs-core:3,guide-private-reports,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,docs/guide-private-reports-audit.md
+SEP-Privacy:outcome:cs-core:4,guide-private-reports,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,docs/guide-private-reports-audit.md

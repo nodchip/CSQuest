@@ -56,6 +56,7 @@ import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
+import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5071,6 +5072,12 @@ const operationTrials={
  'sep-guide-travel-link':{button:'guide-travel-data-trial',label:'名前がない記録がどこまでつながるか調べる',success:'札の移動はつながり、本人の特定は別だと確かめました',run:guideTravelDataTrials.link.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-shared':{button:'guide-travel-data-trial',label:'クラウドで記録を預ける条件を見直す',success:'置き場所、利用の範囲、残る複製を区別できました',run:guideTravelDataTrials.shared.run},
  'sep-guide-travel-model':{button:'guide-travel-data-trial',label:'予測で分かることと使い方を確認する',success:'観測と予測、別の目的の影響を区別できました',run:guideTravelDataTrials.model.run},
+ 'sep-guide-private-endpoints':{button:'guide-private-reports-trial',label:'本文を開く場所を二つの方法で比べる',success:'中継で本文を開く方法と、端末だけで開く方法を区別できました',run:guidePrivateReportTrials.endpoints.run,draw:drawNoticeLogicTable},
+ 'sep-guide-private-limits':{button:'guide-private-reports-trial',label:'暗号化したあとに残る情報を調べる',success:'本文以外の記録や受け手の扱いも確認できました',run:guidePrivateReportTrials.limits.run},
+ 'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'暗号化と集計のプライバシーを使い分けられました',run:guidePrivateReportTrials.goals.run},
+ 'sep-guide-private-response':{button:'guide-private-reports-trial',label:'四枚の札で出る回答を数える',success:'一回の出力が答えによって変わる大きさを確かめられました',run:guidePrivateReportTrials.response.run,draw:drawNoticeLogicTable},
+ 'sep-guide-private-estimates':{button:'guide-private-reports-trial',label:'報告の割合から全体を推定する',success:'全体の傾向を推定し、観測の誤差が残ると分かりました',run:guidePrivateReportTrials.estimates.run},
+ 'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},
  'sep-guide-team-handoff':{button:'guide-relay-team-trial',label:'話し合いから引き継ぎに必要な点を選ぶ',success:'参加できなかった人が判断と次の作業を確認できます',run:guideRelayTeamTrials.handoff.run},

@@ -56,6 +56,7 @@ import {guideBriefingTrials} from './guide-bridge-briefing.js';
 import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
+import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2859,6 +2860,18 @@ export const newEntrances={
    {...scenario('町は、門の記録と料金の帳面を、いくつかの町で利用できるクラウドに預けるそうです。混雑を分析する係と、料金を確認する係は別です。先に何を確かめますか？',guideTravelDataTrials.shared.choices,[guideTravelDataTrials.shared.answer],'誰が何のために使うか、余分な利用、複製や削除を段階ごとに確かめます。'),operationTrial:'sep-guide-travel-shared'},
    {...scenario('別の係が、集めた通過記録で次に使う門を予測する AI を学習させ、予測に合わせて人を案内したいと提案しました。データの再利用と予測の扱いは、どう決めますか？',guideTravelDataTrials.model.choices,[guideTravelDataTrials.model.answer],'集めた理由、推測される内容、外れたときに困る人を考えます。'),operationTrial:'sep-guide-travel-model'},
    {...scenario('来月も橋ごとの混み方を知りたいです。料金を払った記録には、間違いを直すために必要な項目があります。二つを用意しながら、使う記録をどこまで減らせますか？',guideTravelDataTrials.reduce.choices,[guideTravelDataTrials.reduce.answer],'必要な識別子と、そもそも記録しなくてよい識別子を分けます。'),operationTrial:'sep-guide-travel-reduce'},
+  ]},
+ 'guide-private-reports':{region:'guide',title:'伝言を隠して、希望の傾向を知らせる',goal:'伝言を守る暗号と、一人の答えが分かりにくい集計を確かめる',person:'marta',
+  endingAlt:'中継所で旅人が封じた便りをマルタへ渡し、係が別の盆で希望の集計を取る',
+  intro:'個別の伝言を届けながら、通路への希望は皆に知らせたいという相談です。どちらも人のことがむやみに分からないようにしたいけれど、考える仕組みが違います。どこで何が見えるか、順に確かめましょう。',
+  lesson:'エンドツーエンド暗号化は、途中で本文を開かず端末どうしで内容を守ります。宛先や時刻、開いた端末での扱いも考えます。差分プライバシーでは、一人の情報が変わるときの出力確率の変化を抑えます。集計の誤差と、繰り返し公開で増える影響を確かめます。',
+  scenarios:[
+   {...scenario('旅人が案内係に、ほかの人に見せたくない伝言を送ります。中継は宛先へ渡す仕事だけをし、本文を開けないようにしたいです。どの方法を選びますか？',guidePrivateReportTrials.endpoints.choices,[guidePrivateReportTrials.endpoints.answer],'本文を開くための鍵はどこにあるか、順に見てみます。'),operationTrial:'sep-guide-private-endpoints'},
+   {...scenario('端末どうしで本文を暗号化して送れました。中継の帳面、旅人の端末、受け取ったあとの控えについて、ほかに何を確かめますか？',guidePrivateReportTrials.limits.choices,[guidePrivateReportTrials.limits.answer],'本文の鍵とは別に、配送の記録と受け取り後の扱いがあります。'),operationTrial:'sep-guide-private-limits'},
+   {...scenario('手紙の秘密を守るほかに、通路への希望を集計して広く伝えたいそうです。集計の出力で一人の答えを推測しにくくするには、何が違うでしょうか？',guidePrivateReportTrials.goals.choices,[guidePrivateReportTrials.goals.answer],'どこで本文が見えるかと、一人の参加で公開の出力がどれだけ変わるかを分けます。'),operationTrial:'sep-guide-private-goals'},
+   {...scenario('通路の希望を「はい」「いいえ」で答えます。各旅人は四枚から等しい確率で一枚引きます。三枚は元と同じ答え、一枚は反対を出す札です。「はい」を送る確率は、実際の答えでどう変わりますか？',guidePrivateReportTrials.response.choices,[guidePrivateReportTrials.response.answer],'実際がはいの場合といいえの場合に、同じ出力となる札を数えます。'),operationTrial:'sep-guide-private-response'},
+   {...scenario('札を引いた結果、集めた報告の 65％が「はい」です。実際の答えがはいなら 3/4、いいえなら 1/4 で「はい」が届きます。元の全体の割合を知るには、何を推定できますか？',guidePrivateReportTrials.estimates.choices,[guidePrivateReportTrials.estimates.answer],'届いた割合は、元がはいの人たちと、元がいいえの人たちの両方からできます。'),operationTrial:'sep-guide-private-estimates'},
+   {...scenario('同じ人の元の答えで、札を独立に二回引いて結果を別々に出します。二回とも「はい」が出る確率は、元が「はい」と「いいえ」のときでどれほど違いますか？',guidePrivateReportTrials.repeats.choices,[guidePrivateReportTrials.repeats.answer],'二回の条件が独立なので、同じ元の答えで二つの確率を掛けます。'),operationTrial:'sep-guide-private-repeats'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
