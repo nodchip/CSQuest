@@ -811,3 +811,9 @@ SEP-Privacy:outcome:ka-core:7,guide-research-privacy,docs/guide-research-privacy
 SEP-Privacy:topic:ka-core:9,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md
 SEP-Privacy:topic:ka-core:10,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md
 SEP-Privacy:outcome:ka-core:8,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md
+SEP-Professional-Ethics:topic:cs-core:5,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md
+SEP-Professional-Ethics:topic:ka-core:9,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md
+SEP-Professional-Ethics:topic:ka-core:15,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md
+SEP-Professional-Ethics:outcome:cs-core:3,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md
+SEP-Professional-Ethics:outcome:ka-core:8,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md
+SEP-Professional-Ethics:outcome:ka-core:14,guide-release-quality,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,docs/guide-release-quality-audit.md

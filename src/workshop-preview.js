@@ -60,6 +60,7 @@ import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
+import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5097,6 +5098,13 @@ const operationTrials={
  'sep-guide-moderation-procedure':{button:'guide-public-notices-trial',label:'受付から異議を確かめるまでを組む',success:'制限の判断と見直しの経路を作れました',run:guideModerationTrials.procedure.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-responsibility':{button:'guide-public-notices-trial',label:'投稿する人と保存する側の条件を比べる',success:'サービス側の責任と手続きが生じる条件を確かめました',run:guideModerationTrials.responsibility.run},
  'sep-guide-moderation-appeal':{button:'guide-public-notices-trial',label:'新しい説明で掲示の扱いを見直す',success:'判断を直し、同じ見落としが起きる箇所を見つけられました',run:guideModerationTrials.appeal.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-quality-need':{button:'guide-release-quality-trial',label:'新しい道具が必要かを確かめる',success:'技術でできることと、旅人が必要とすることを区別できました',run:guideReleaseQualityTrials.need.run},
+ 'sep-guide-release-quality-evidence':{button:'guide-release-quality-trial',label:'誤る条件と試験結果の範囲を調べる',success:'試したこととまだ保証できない条件が分かりました',run:guideReleaseQualityTrials.evidence.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-quality-duties':{button:'guide-release-quality-trial',label:'三つの根拠と仕事の責任を対応させる',success:'公衆への配慮、法の要件、組織の手順を区別できました',run:guideReleaseQualityTrials.duties.run},
+ 'sep-guide-release-quality-release':{button:'guide-release-quality-trial',label:'日程と安全を比べ、守れる公開の条件を決める',success:'必要な案内を維持しながら、修正や確認を続けられます',run:guideReleaseQualityTrials.release.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-quality-law':{button:'guide-release-quality-trial',label:'責任の根拠と必要な確認を対応させる',success:'保証、過失、欠陥に基づく責任の違いを確かめられました',run:guideReleaseQualityTrials.law.run,draw:drawNoticeLogicTable},
+ 'sep-guide-release-quality-secureReport':{button:'guide-release-quality-trial',label:'見つけた問題を修正する担当へ届ける',success:'修正と利用者の案内のために必要な事実を渡せました',run:guideReleaseQualityTrials.secureReport.run},
+ 'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},
  'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},
  'sep-guide-research-privacy-beyond':{button:'guide-research-privacy-trial',label:'法の条件と調査の倫理をそれぞれ確認する',success:'人の権利を守るため調査で調べるべきことを整理できました',run:guideResearchPrivacyTrials.beyond.run,draw:drawNoticeLogicTable},
  'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},

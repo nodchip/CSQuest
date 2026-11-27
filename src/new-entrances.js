@@ -60,6 +60,7 @@ import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
 import {guideModerationTrials} from './guide-public-notices.js';
+import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2913,6 +2914,19 @@ export const newEntrances={
    {...scenario('EU のデジタルサービス法（DSA）を参考例として読みます。利用者が書いた内容を保存するサービスには、どのような条件や手続きが関わりますか？',guideModerationTrials.responsibility.choices,[guideModerationTrials.responsibility.answer],'違法な内容を知った場合の対応と、サービスによって適用される手続きを区別します。'),operationTrial:'sep-guide-moderation-responsibility'},
    {...scenario('川辺の人が「戸をしめる」はここでは会の締めを知らせる言い方だと説明しました。案内所が最初に問題と考えた内容が違った場合、どう対応しますか？',guideModerationTrials.appeal.choices,[guideModerationTrials.appeal.answer],'判断を見直して、どこを直したかを本人に伝えます。'),operationTrial:'sep-guide-moderation-appeal'},
    {...scenario('一月たち、札を外した数と相談の数が分かりました。意見を出す機会と、人の記録を守ることが両方できているか、どう調べ直しますか？',guideModerationTrials.observe.choices,[guideModerationTrials.observe.answer],'数が変わる理由や、相談できなかった人の条件も考えます。'),operationTrial:'sep-guide-moderation-observe'},
+  ]},
+ 'guide-release-quality':{region:'guide',title:'祭りの案内を出す条件を決める',goal:'混雑を知らせる灯りを検査し、祭り当日にも安全な案内を続ける',person:'marta',
+  endingAlt:'祭りの道で当番が確認済みの掲示を示し、マルタと職人は新しい灯りの点検を続ける',
+  intro:'祭りの道には、混雑を知らせる新しい灯りを置く予定です。ところが、通信が途切れたときに違う表示が出ました。今ある案内をつかいながら、何を直し、何を確かめれば使えるか一緒に考えましょう。',
+  lesson:'正しい表示、長く頼れること、人が危険な判断を避けられることは、それぞれ条件を確かめます。専門職の規範、法律、組織の手順は責任を考える根拠です。日程や費用と使う条件を伝え、公開前の試験と公開後の影響の確認を続けます。',
+  scenarios:[
+   {...scenario('祭りの混雑を知らせる灯りを作れそうです。旅人の顔を記録して各自の移動を追う案もあります。今ある掲示と当番を含め、作り始める前に何を確かめますか？',guideReleaseQualityTrials.need.choices,[guideReleaseQualityTrials.need.answer],'目的を果たすために必要な情報は何か、違う方法でできるかを比べます。'),operationTrial:'sep-guide-release-quality-need'},
+   {...scenario('新しい灯りは、通信が続く間は42回とも正しく動きました。通信が途切れた20回のうち1回、混んでいるのに空いていると表示しました。試した記録から何を報告しますか？',guideReleaseQualityTrials.evidence.choices,[guideReleaseQualityTrials.evidence.answer],'試した条件の違いと、人がどう行動するかを考えます。'),operationTrial:'sep-guide-release-quality-evidence'},
+   {...sequence('案内に誤りがあるとき、確認や報告が必要とされる根拠を説明します。専門職の規範、適用される法律、町の運用手順の順に、それぞれに合う札を選んでください。',guideReleaseQualityTrials.duties.choices,guideReleaseQualityTrials.duties.answer,'人への影響を考える仕事上の責任、法律の要件、誰がどの作業を行うかを考えます。'),operationTrial:'sep-guide-release-quality-duties'},
+   {...scenario('祭りまでに全条件は確認できません。今ある掲示と当番では案内を続けられます。旅人が誤った灯りだけで通行を決めず、費用と日程も関係者に相談できる案を一つ選びましょう。',guideReleaseQualityTrials.release.choices,[guideReleaseQualityTrials.release.answer],'既存の案内を残し、何を確かめるまで広く使わないか決めます。'),alternateAnswers:guideReleaseQualityTrials.release.alternateAnswers,operationTrial:'sep-guide-release-quality-release'},
+   {...sequence('製品に不具合があったとき、何が責任の根拠になるかは制度によります。ここでは、約束した性能、注意を怠ったこと、欠陥に基づく責任の順に、何を確かめるか選んでください。',guideReleaseQualityTrials.law.choices,guideReleaseQualityTrials.law.answer,'約束、注意、製品の欠陥のどれを調べるかを区別します。'),operationTrial:'sep-guide-release-quality-law'},
+   {...scenario('修正前の灯りについて、誤った表示に変わる問題の連絡を受けました。担当の報告先は決まっています。危険を増やさず、修正と利用者の案内を進めるにはどうしますか？',guideReleaseQualityTrials.secureReport.choices,[guideReleaseQualityTrials.secureReport.answer],'確認した事実、影響、連絡する範囲、次に必要な対応を考えます。'),operationTrial:'sep-guide-release-quality-secureReport'},
+   {...scenario('町では修正後も、天候や混み方が前の試行と違う日に使う予定です。次の当番に、何を見て、どう判断を見直すか伝えましょう。',guideReleaseQualityTrials.follow.choices,[guideReleaseQualityTrials.follow.answer],'当番が、どの条件で何が起こり、誰に影響したかを見つけられるようにします。'),operationTrial:'sep-guide-release-quality-follow'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

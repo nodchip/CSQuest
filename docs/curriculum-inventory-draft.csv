@@ -3403,31 +3403,31 @@ SEP-Professional-Ethics:トピック:CS Core:1,SEP,SEP-Professional-Ethics,ト�
 SEP-Professional-Ethics:トピック:CS Core:2,SEP,SEP-Professional-Ethics,トピック,CS Core,2,専門職の性質、注意、規律、信認、指導,部分,依頼367で作り手を明らかにし別の担当者の確認を受ける固定例。信認や指導は未対応,coverage-sep-professional-ethics.md,10,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:3,SEP,SEP-Professional-Ethics,トピック,CS Core,3,技術・法・倫理の継続的学習と自己評価,部分,1197で２つの架空例について不足の認識・学習・改善・再確認を選ぶ。実際の自己評価、法的判断や学習は未評価。,coverage-sep-professional-ethics.md,11,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:4,SEP,SEP-Professional-Ethics,トピック,CS Core,4,資格・倫理綱領・行動規範,部分,依頼360・367で ACM の倫理綱領の考え方を参照。各規範や資格の比較は未対応,coverage-sep-professional-ethics.md,12,原典照合結果は監査記録参照
-SEP-Professional-Ethics:トピック:CS Core:5,SEP,SEP-Professional-Ethics,トピック,CS Core,5,説明責任、責任、法的責任、安全性、脆弱性の開示,部分,依頼360で警報の不具合を報告、367で有限検査の限界を伝える固定例。法的責任や開示の一般的判断は未対応,coverage-sep-professional-ethics.md,13,原典照合結果は監査記録参照
+SEP-Professional-Ethics:トピック:CS Core:5,SEP,SEP-Professional-Ethics,トピック,CS Core,5,説明責任、責任、法的責任、安全性、脆弱性の開示,検証済み,製品を作る必要、試験条件、公開判断、保証と過失・欠陥、問題の報告と修正・利用者への案内を区別する。,coverage-sep-professional-ethics.md,13,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:6,SEP,SEP-Professional-Ethics,トピック,CS Core,6,技術の作成と利用に関する諸理論,部分,1313で道具としての見方、技術と社会の仕組み、障害当事者の参加に注目する問いを比較。各理論全体、脱植民地モデルと一般の分析は未評価。,coverage-sep-professional-ethics.md,14,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:7,SEP,SEP-Professional-Ethics,トピック,CS Core,7,法律や倫理綱領に反する可能性のある設計・行動の認識と報告,部分,依頼360で架空の欠陥の確認と報告。違反の認定や一般の報告方法は未対応,coverage-sep-professional-ethics.md,15,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:8,SEP,SEP-Professional-Ethics,トピック,KA Core,8,公共政策における専門家・専門団体の役割,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,16,原典照合結果は監査記録参照
-SEP-Professional-Ethics:トピック:KA Core:9,SEP,SEP-Professional-Ethics,トピック,KA Core,9,結果を意識し続けること,部分,依頼367で３例の検査の限界に触れる固定例。長期的な影響は未対応,coverage-sep-professional-ethics.md,17,原典照合結果は監査記録参照
+SEP-Professional-Ethics:トピック:KA Core:9,SEP,SEP-Professional-Ethics,トピック,KA Core,9,結果を意識し続けること,検証済み,公開後の異なる天候・通信・混雑を考え、案内に従った人への影響を調べ、停止の条件を引き継ぐ。,coverage-sep-professional-ethics.md,17,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:10,SEP,SEP-Professional-Ethics,トピック,KA Core,10,倫理的な異議と内部告発,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,18,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:11,SEP,SEP-Professional-Ethics,トピック,KA Core,11,地域文化と倫理的ジレンマ,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,19,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:12,SEP,SEP-Professional-Ethics,トピック,KA Core,12,ハラスメントと差別への対応,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,20,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:13,SEP,SEP-Professional-Ethics,トピック,KA Core,13,専門資格の形態,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,21,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:KA Core:14,SEP,SEP-Professional-Ethics,トピック,KA Core,14,人間工学と健康な計算環境,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,22,原典照合結果は監査記録参照
-SEP-Professional-Ethics:トピック:KA Core:15,SEP,SEP-Professional-Ethics,トピック,KA Core,15,市場投入の速さ・費用と専門職の品質基準,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,23,原典照合結果は監査記録参照
+SEP-Professional-Ethics:トピック:KA Core:15,SEP,SEP-Professional-Ethics,トピック,KA Core,15,市場投入の速さ・費用と専門職の品質基準,検証済み,祭りの日程と費用、危険の残る機能、既存案内や限定試行を比較し、公開の範囲と条件を選ぶ。,coverage-sep-professional-ethics.md,23,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:1,SEP,SEP-Professional-Ethics,学習成果,CS Core,1,設計・開発・配備に生じる倫理問題を特定,ゲーム内の代替評価を検証済み,ひな形の選定、休日表示の開発、配布先での利用者への影響を各段階で判断する。自由な分析は直接評価しない。[検証記録](guide-release-duty-audit.md),coverage-sep-professional-ethics.md,29,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:2,SEP,SEP-Professional-Ethics,学習成果,CS Core,2,特定の状況での対応を議論,部分,依頼360・367の選択式の対応。自由な議論は未評価,coverage-sep-professional-ethics.md,30,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:CS Core:3,SEP,SEP-Professional-Ethics,学習成果,CS Core,3,正しさ・信頼性・安全性を確保する倫理的責任とその根拠,部分,依頼360・367で綱領を参照し有限検査と報告を扱う。法令や規範全体からの説明は未対応,coverage-sep-professional-ethics.md,31,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:CS Core:3,SEP,SEP-Professional-Ethics,学習成果,CS Core,3,正しさ・信頼性・安全性を確保する倫理的責任とその根拠,ゲーム内の代替評価を検証済み,誤る条件を報告し、専門職規範、適用される法、運用手順の異なる責任を対応づける。,coverage-sep-professional-ethics.md,31,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:4,SEP,SEP-Professional-Ethics,学習成果,CS Core,4,倫理に関する継続的学習の仕組み,部分,1197で資料・本人の意見・仲間の確認・再評価を固定例でたどる。実際の学習計画や継続は未評価。,coverage-sep-professional-ethics.md,32,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:5,SEP,SEP-Professional-Ethics,学習成果,CS Core,5,専門職の規範の長所・短所,部分,1302で規範を判断の手がかりとしつつ事実確認を要する２例。一般の規範の比較や自由な説明は未評価。,coverage-sep-professional-ethics.md,33,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:CS Core:6,SEP,SEP-Professional-Ethics,学習成果,CS Core,6,世界的な問題と専門家・政府の役割の分析,部分,1314で電子廃棄物の世界推計を参照し、架空の６台について技術者・行政・地域の役割を比較。実際の政策・組織と自由な分析は未評価。,coverage-sep-professional-ethics.md,34,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:7,SEP,SEP-Professional-Ethics,学習成果,KA Core,7,公共政策への貢献,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,35,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:KA Core:8,SEP,SEP-Professional-Ethics,学習成果,KA Core,8,不適切な専門職行動の結果,部分,依頼367で検査結果を過大に断言する選択を比較。現実の影響は未評価,coverage-sep-professional-ethics.md,36,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:KA Core:8,SEP,SEP-Professional-Ethics,学習成果,KA Core,8,不適切な専門職行動の結果,ゲーム内の代替評価を検証済み,試行の限界や誤表示を隠して公開すると、旅人や当番が危険を引き受けることを説明し、確認と修正を選ぶ。,coverage-sep-professional-ethics.md,36,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:9,SEP,SEP-Professional-Ethics,学習成果,KA Core,9,内部告発の知識,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,37,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:10,SEP,SEP-Professional-Ethics,学習成果,KA Core,10,文化と倫理的ジレンマ,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,38,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:11,SEP,SEP-Professional-Ethics,学習成果,KA Core,11,ハラスメント・差別と支援先,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,39,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:12,SEP,SEP-Professional-Ethics,学習成果,KA Core,12,専門資格の評価,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,40,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:13,SEP,SEP-Professional-Ethics,学習成果,KA Core,13,人間工学と健康,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,41,原典照合結果は監査記録参照
-SEP-Professional-Ethics:学習成果:KA Core:14,SEP,SEP-Professional-Ethics,学習成果,KA Core,14,市場投入の速さと品質基準の問題,未照合,対応例を要照合。,coverage-sep-professional-ethics.md,42,原典照合結果は監査記録参照
+SEP-Professional-Ethics:学習成果:KA Core:14,SEP,SEP-Professional-Ethics,学習成果,KA Core,14,市場投入の速さと品質基準の問題,ゲーム内の代替評価を検証済み,祭りの期限を前に、公開延期または制約つきの試行を、既存案内、安全の確認、費用や日程の共有とともに選ぶ。,coverage-sep-professional-ethics.md,42,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:1,SEP,SEP-Security,トピック,CS Core,1,コンピュータ犯罪、法的救済、被害者・社会への影響,部分,986で WannaCry による医療サービスへの影響を公的報告から読む。法的救済や一般の社会的影響は未評価。,coverage-sep-security.md,9,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:2,SEP,SEP-Security,トピック,CS Core,2,ソーシャルエンジニアリング、詐欺、なりすましと回復,部分,依頼365で合言葉を求める偽の伝令と正規の連絡を別経路で確認。実際の被害回復は未対応,coverage-sep-security.md,10,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:3,SEP,SEP-Security,トピック,CS Core,3,サイバーテロ、犯罪目的の侵入、ハクティビズム,部分,1195で金銭要求・政治的主張・住民への脅しを架空の報告で比較。法的認定、実事件や各概念の全範囲は未評価。,coverage-sep-security.md,11,原典照合結果は監査記録参照

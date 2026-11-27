@@ -1384,3 +1384,9 @@ SEP-Privacy:学習成果:KA Core:7,guide-research-privacy,検証済み,EU の個
 SEP-Privacy:トピック:KA Core:9,guide-public-notices,検証済み,批判を伝える自由、他の人の権利、制限の根拠と目的・必要な範囲を、三つの掲示例で考える。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合
 SEP-Privacy:トピック:KA Core:10,guide-public-notices,検証済み,利用者の投稿に対する指摘、文脈と条件の審査、理由と異議を順に組み、EU DSA のサービス側の責任の条件を区別する。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合
 SEP-Privacy:学習成果:KA Core:8,guide-public-notices,検証済み,賛否から独立した対応、苦情を残せる必要な制限、理由、異議、判断の再検討を選ぶ。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:5,guide-release-quality,検証済み,製品を作る必要、試験条件、公開判断、保証と過失・欠陥、問題の報告と修正・利用者への案内を区別する。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:9,guide-release-quality,検証済み,公開後の異なる天候・通信・混雑を考え、案内に従った人への影響を調べ、停止の条件を引き継ぐ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:KA Core:15,guide-release-quality,検証済み,祭りの日程と費用、危険の残る機能、既存案内や限定試行を比較し、公開の範囲と条件を選ぶ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:CS Core:3,guide-release-quality,検証済み,誤る条件を報告し、専門職規範、適用される法、運用手順の異なる責任を対応づける。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:8,guide-release-quality,検証済み,試行の限界や誤表示を隠して公開すると、旅人や当番が危険を引き受けることを説明し、確認と修正を選ぶ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:KA Core:14,guide-release-quality,検証済み,祭りの期限を前に、公開延期または制約つきの試行を、既存案内、安全の確認、費用や日程の共有とともに選ぶ。,docs/guide-release-quality-audit.md,tests/guide-release-quality.test.js,実装時の教材照合
