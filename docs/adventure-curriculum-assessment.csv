@@ -1965,3 +1965,4 @@ FPL-Formalism:トピック:Non-core:1,workshop-rules-and-storage,検証済み,�
 FPL-Formalism:学習成果:Non-core:1,workshop-rules-and-storage,検証済み,代入の規則を順に組み、名前の束縛・読み書き・条件から次の状態を選んで試す。,docs/workshop-rules-and-storage-audit.md,tests/workshop-rules-and-storage.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:2,workshop-four-views-of-rules,検証済み,同じ仕掛けをステップ、関数の合成、約束と事前条件、型の判断で比べる。,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,実装時の教材照合
 FPL-Formalism:学習成果:Non-core:3,workshop-four-views-of-rules,検証済み,途中の値、合成関数、最後の約束を満たす初めの値をそれぞれ求め、問いに合う見方を選ぶ。,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,実装時の教材照合
+FPL-Formalism:トピック:Non-core:3,workshop-preserved-receipts,検証済み,残りと運んだ数の不変条件を選び、初期化、一回の保存、終了条件からの事後条件、停止を照合する。,docs/workshop-preserved-receipts-audit.md,tests/workshop-preserved-receipts.test.js,実装時の教材照合

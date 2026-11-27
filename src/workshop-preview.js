@@ -1,3 +1,4 @@
+import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
@@ -5180,6 +5181,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-preserved-receipts-conditions":{button:'workshop-preserved-receipts-trial',label:"繰り返しの不変条件を選ぶ",success:"途中も保たれる約束を確認できました。",run:workshopPreservedReceiptsTrials.conditions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-preserved-receipts-preserving":{button:'workshop-preserved-receipts-trial',label:"一回の作業で約束を保つか調べる",success:"同じ約束が次の周回でも成り立つと分かりました。",run:workshopPreservedReceiptsTrials.preserving.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-preserved-receipts-executions":{button:'workshop-preserved-receipts-trial',label:"終了条件から最後の結果を求める",success:"作業後の記録を求められました。",run:workshopPreservedReceiptsTrials.executions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-preserved-receipts-proof":{button:'workshop-preserved-receipts-trial',label:"繰り返しの証明を組み立てる",success:"約束を保つ理由と、停止する理由を分けられました。",run:workshopPreservedReceiptsTrials.proof.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-views-of-rules-operational":{button:'workshop-four-views-of-rules-trial',label:"途中の状態を順番に調べる",success:"二つの操作を別々に追えました。",run:workshopFourViewsOfRulesTrials.operational.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-views-of-rules-denotational":{button:'workshop-four-views-of-rules-trial',label:"初めと最後の関数を組み合わせる",success:"二つの処理の合成を確認しました。",run:workshopFourViewsOfRulesTrials.denotational.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-views-of-rules-axiomatic":{button:'workshop-four-views-of-rules-trial',label:"約束を満たす初めの値を求める",success:"最後が0になる条件を確認しました。",run:workshopFourViewsOfRulesTrials.axiomatic.run,draw:drawNoticeLogicTable},

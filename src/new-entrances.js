@@ -1,3 +1,4 @@
+import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
@@ -5349,6 +5350,16 @@ export const newEntrances={
    {...scenario("二つの操作を一つの関数で表すと、どうなりますか？",workshopFourViewsOfRulesTrials.denotational.choices,[workshopFourViewsOfRulesTrials.denotational.answer],"初めの値から最後の値に対応づけます。"),operationTrial:"fpl-workshop-four-views-of-rules-denotational"},
    {...scenario("最後が0になるという約束は、どの初期値で成立しますか？",workshopFourViewsOfRulesTrials.axiomatic.choices,[workshopFourViewsOfRulesTrials.axiomatic.answer],"全ての初期値からの結果を照らし合わせます。"),operationTrial:"fpl-workshop-four-views-of-rules-axiomatic"},
    {...scenario("数字の印と知らせを区別します。2倍する操作の型で何が分かりますか？",workshopFourViewsOfRulesTrials.typing.choices,[workshopFourViewsOfRulesTrials.typing.answer],"どの種類の値を受け付けるかを考えます。"),operationTrial:"fpl-workshop-four-views-of-rules-typing"},
+  ]},
+ 'workshop-preserved-receipts':{region:'workshop',title:"運んでいる間も、全部の記録を保つ",goal:"繰り返す前、途中、終わる時の約束をつなごう。",person:'lira',
+  endingAlt:"係が全体の数の記録を保ちながら、見習いが一個ずつ瓶を移す。",
+  intro:"倉庫で瓶を一つずつ運び、残りと運んだ数を記録します。初めと終わりを調べるだけでなく、途中で保つ約束から、いつでも正しく終わる理由を組み立てます。",
+  lesson:"公理的意味論では、事前・事後条件と反復不変条件から、処理が約束を保つことを説明します。最初に不変条件が成立し、続ける一回で保たれ、終了条件と合わせて最後の結果が分かります。停止のためには、下限があり毎回減る量も確認できます。",
+  scenarios:[
+   {...scenario("作業中も常に保つ条件はどれですか？",workshopPreservedReceiptsTrials.conditions.choices,[workshopPreservedReceiptsTrials.conditions.answer],"残りと運んだ数を一緒に見ます。"),operationTrial:"fpl-workshop-preserved-receipts-conditions"},
+   {...scenario("一個運ぶと、二つの数はどう変わりますか？",workshopPreservedReceiptsTrials.preserving.choices,[workshopPreservedReceiptsTrials.preserving.answer],"合計が作業の前後で変わるか確かめます。"),operationTrial:"fpl-workshop-preserved-receipts-preserving"},
+   {...scenario("繰り返しの条件が偽になると、どんな結果が得られますか？",workshopPreservedReceiptsTrials.executions.choices,[workshopPreservedReceiptsTrials.executions.answer],"残りが0という条件を、途中の約束と合わせます。"),operationTrial:"fpl-workshop-preserved-receipts-executions"},
+   {...scenario("すべての初めの数に通用する理由と、終わる理由を選びましょう。",workshopPreservedReceiptsTrials.proof.choices,[workshopPreservedReceiptsTrials.proof.answer],"最初、一回の更新、終了時、毎回減る量を考えます。"),operationTrial:"fpl-workshop-preserved-receipts-proof"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

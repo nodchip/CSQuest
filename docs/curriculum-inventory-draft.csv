@@ -1250,7 +1250,7 @@ FPL-Event-Driven:学習成果:KA Core:3,FPL,FPL-Event-Driven,学習成果,KA Cor
 FPL-Event-Driven:学習成果:KA Core:4,FPL,FPL-Event-Driven,学習成果,KA Core,4,対話システムを MVC で説明,ゲーム内の代替評価を検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,coverage-fpl-event-driven.md,26,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:1,FPL,FPL-Formalism,トピック,Non-core,1,構文と意味の違い,検証済み,文法に合う札を見つけ、同じ札が環境と記憶を受けて実行されることを比べる。,coverage-fpl-formalism.md,9,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:2,FPL,FPL-Formalism,トピック,Non-core,2,公理的・操作的・表示的・型による意味,検証済み,同じ仕掛けをステップ、関数の合成、約束と事前条件、型の判断で比べる。,coverage-fpl-formalism.md,10,原典照合結果は監査記録参照
-FPL-Formalism:トピック:Non-core:3,FPL,FPL-Formalism,トピック,Non-core,3,事前・事後条件と反復不変条件による公理的意味,部分,69で不変条件、771で２操作の最弱事前条件を有限状態から構成。分岐・反復の一般的な推論規則は未評価。,coverage-fpl-formalism.md,11,原典照合結果は監査記録参照
+FPL-Formalism:トピック:Non-core:3,FPL,FPL-Formalism,トピック,Non-core,3,事前・事後条件と反復不変条件による公理的意味,検証済み,残りと運んだ数の不変条件を選び、初期化、一回の保存、終了条件からの事後条件、停止を照合する。,coverage-fpl-formalism.md,11,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:4,FPL,FPL-Formalism,トピック,Non-core,4,環境と記憶を用いた代入・式・分岐・反復の操作的意味,部分,281で具体値の代入と分岐。環境と記憶の区別や一般の反復は未評価。,coverage-fpl-formalism.md,12,原典照合結果は監査記録参照・親子重複候補
 FPL-Formalism:トピック:Non-core:4a,FPL,FPL-Formalism,トピック,Non-core,4a,記号実行,部分,282で未知の数に対する２経路の条件と結果を選択。一般の式や経路は未評価。,coverage-fpl-formalism.md,13,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:4b,FPL,FPL-Formalism,トピック,Non-core,4b,制約検査器,未照合,282は固定の条件を比較するもので、一般的な制約ソルバーではない。,coverage-fpl-formalism.md,14,原典照合結果は監査記録参照

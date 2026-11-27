@@ -1391,3 +1391,4 @@ FPL-Formalism:topic:non-core:1,workshop-rules-and-storage,docs/workshop-rules-an
 FPL-Formalism:outcome:non-core:1,workshop-rules-and-storage,docs/workshop-rules-and-storage-audit.md,tests/workshop-rules-and-storage.test.js,docs/workshop-rules-and-storage-audit.md
 FPL-Formalism:topic:non-core:2,workshop-four-views-of-rules,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,docs/workshop-four-views-of-rules-audit.md
 FPL-Formalism:outcome:non-core:3,workshop-four-views-of-rules,docs/workshop-four-views-of-rules-audit.md,tests/workshop-four-views-of-rules.test.js,docs/workshop-four-views-of-rules-audit.md
+FPL-Formalism:topic:non-core:3,workshop-preserved-receipts,docs/workshop-preserved-receipts-audit.md,tests/workshop-preserved-receipts.test.js,docs/workshop-preserved-receipts-audit.md
