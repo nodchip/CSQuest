@@ -1,3 +1,4 @@
+import {inheritedConfigCards,mediaCompareCards,pipeEofCards,pipeUseCards,processPlanCards,sharedOrderCards,sharedUseCards,signalUseCards} from './forge-process-communication.js';
 import {compileFoldCards,executableLoadCards,lazyBindingCards,linkSymbolCards,pipelineCards,relativeCallCards,sharedCodeCards,sharedModuleCards} from './forge-link-and-load.js';
 import {buddyMergeCards,buddySplitCards,fitCards,frameAllocationCards,imageSectionCards,lifetimeCards,zeroSectionCards} from './forge-memory-layout.js';
 import {contextRestoreCards,protectedPageCards,schedulerRoleCards,sliceTaskCards,threadPurposeCards,waitingTaskCards,wakeTaskCards} from './forge-task-contexts.js';
@@ -992,6 +993,20 @@ export const newEntrances={
    {...scenario('「灯を増やす」は、本体に取り込んでいない共有巻物にあります。古い共有巻物には、この名前の定義がありません。装置を起動する前に何をそろえますか？',sharedModuleCards,[1],'巻物が見つかるだけでなく、そこから必要な名前の定義を見つけられる必要があります。'),operationTrial:'os-link-shared'},
    {...scenario('共有巻物に含まれる関数を呼んだときにだけ使う部品があります。起動時にすべての名前を結ぶ方式と、関数の名前を遅らせて結ぶ方式の違いは？',lazyBindingCards,[2],'この方式でも共有巻物は読み込みます。関数の名前を結ぶ時点だけを、最初に呼び出すところまで遅らせられます。'),operationTrial:'os-link-lazy'},
    {...scenario('二つの仕事が同じ共有巻物の命令を使います。使用回数は仕事ごとに別々に数えます。命令の写しを一つだけ置き、回数が混ざらないようにするには？',sharedCodeCards,[1],'読み込んだ同じ命令は共有できます。書き換える回数の記録は、それぞれで持ちます。'),operationTrial:'os-link-private'},
+  ]},
+ 'forge-process-communication':{region:'forge',title:'別々の作業場へ結果を届ける',goal:'合図、設定、計算結果に合う渡し方を選ぶ',person:'akari',
+  endingAlt:'旅人が真鍮の筒から届いた巻物を取り出し、アカリが見守る',
+  intro:'次の道具は、離れた作業場で別々に動かすんだ。どう始めるか、記録はどこから読むか、仕事が終わったかを、それぞれ伝えられるようにしよう。',
+  lesson:'プロセス間通信には、パイプや共有メモリ、シグナルなどがあります。パイプはバイトを順に渡し、共有メモリは同じ場所の値を調べます。何をいつ伝えるかに合わせて、読む条件と通知の仕方を決めます。',
+  scenarios:[
+   {...scenario('親の道具は、子の道具が処理した印を、出てきた順に１回ずつ読みます。同じ端末で子の出力をそのまま親へ流すには？',pipeUseCards,[1],'子の出力口と親の読取り口を、片方向に流れるパイプでつなぎます。'),operationTrial:'os-ipc-pipe'},
+   {...scenario('筒の印を全部読み、いったん空になりました。もう１人の担当に書き口が残っています。いつ読み終わり（EOF）と判断しますか？',pipeEofCards,[1],'書き口が残っていれば、あとで印が届く場合があります。全員が閉じたあとも、残った印を読んでから終わります。'),operationTrial:'os-ipc-eof'},
+   {...scenario('二つの道具が同じ端末で大きな記録を何度も読みます。一方だけが記録を作り、もう一方は作り終えた記録を使います。記録全体を毎回コピーせずに読むには？',sharedUseCards,[0],'同じ領域を両方で使います。書込みが終わったと分かるまで待ってから読みます。'),operationTrial:'os-ipc-shared'},
+   {...scenario('共有欄を０・０から７・９に変えます。古い値と新しい値が混ざらず、読む人に新しい２件を渡すには？',sharedOrderCards,[1],'先頭と後ろの両方を書いたあとに合図を送れば、読取りは書込みの完了を待てます。'),operationTrial:'os-ipc-order'},
+   {...scenario('POSIX の標準シグナルで「確認して」と知らせます。受け取れない間に、同じ通知が２回届きました。結果の件数を正しく知るには、通知をどう使いますか？',signalUseCards,[1],'同じ標準シグナルは複数送っても一つにまとまる場合があります。通知を機に、結果の記録を調べます。'),operationTrial:'os-ipc-signal'},
+   {...scenario('親の設定を青にし、子に渡してから１番目の子を起動します。その後、親の設定を赤にして２番目の子を起動しました。それぞれが持つ設定は？',inheritedConfigCards,[0],'子は起動時の設定を受け取ります。親が後から変えても、先に起動した子の設定は残ります。'),operationTrial:'os-ipc-environment'},
+   {...scenario('A は伝言 X に１を送り、共有変数 X を１にし、離れた台帳の本館でもキー X を１にしました。B は各方法で受け取るか読み直します。分館への台帳の更新は少し遅れます。どの違いがありますか？',mediaCompareCards,[0],'伝言は受け取ると箱からなくなります。変数と分館の台帳は値を置いておけますが、台帳の写しは更新が届くまで前の値です。'),operationTrial:'os-ipc-media'},
+   {...scenario('子の道具は起動時に青か赤の設定を受け取り、計算してから数を一つ返します。親の道具は青を指定し、結果を最後まで読みたいそうです。どのようにつなぎますか？',processPlanCards,[1],'起動で渡す設定と、起動後に返ってくる計算結果には、それぞれ別の渡し方を使います。'),operationTrial:'os-ipc-program'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',

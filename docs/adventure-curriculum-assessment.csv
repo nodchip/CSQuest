@@ -997,3 +997,6 @@ OS-Process:学習成果:KA Core:4,forge-memory-layout,検証済み,代替評価�
 OS-Memory:トピック:KA Core:5,forge-memory-layout,検証済み,空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,docs/forge-memory-layout-audit.md,tests/forge-memory-layout.test.js,実装時の教材照合
 FPL-Translation:トピック:CS Core:8,forge-link-and-load,検証済み,式の字句・構文・型の検査、命令生成と最適化、リンク、読込み、実行の順番と結果を確かめる。,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,実装時の教材照合
 OS-Process:トピック:KA Core:3,forge-link-and-load,検証済み,オブジェクトの定義と相対呼出しを結び、領域と開始位置を用意する。共有ライブラリの欠落と名前の欠落、起動時と呼出し時の結び付けを区別する。,docs/forge-link-and-load-audit.md,tests/forge-link-and-load.test.js,実装時の教材照合
+OS-Process:トピック:KA Core:5,forge-process-communication,検証済み,同じ端末のパイプと共有メモリ、標準シグナル、起動時の環境変数を使い分け、終端と書込み完了を確かめる。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+OS-Process:学習成果:KA Core:5,forge-process-communication,検証済み,代替評価。子への初期設定と計算結果の受取りに合う環境変数とパイプを選び、結果と EOF を確かめる。自由なコードの記述は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合
+PDC-Communication:学習成果:CS Core:1,forge-process-communication,検証済み,代替評価。１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,docs/forge-process-communication-audit.md,tests/forge-process-communication.test.js,実装時の教材照合

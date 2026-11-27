@@ -2517,12 +2517,12 @@ OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセ
 OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,検証済み,`forge-memory-layout` でコード、値を持つ静的データ、ゼロで始まる静的データと、呼出しのスタック、動的なヒープを用途と寿命で使い分ける。,coverage-os-process.md,10,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:3,OS,OS-Process,トピック,KA Core,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,検証済み,`forge-link-and-load` でオブジェクトの定義と相対呼出しを結び、領域と開始位置を用意する。共有ライブラリの欠落と名前の欠落、起動時と呼出し時の結び付けを区別する。,coverage-os-process.md,11,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:4,OS,OS-Process,トピック,KA Core,4,ディスパッチとコンテキスト切替え,検証済み,`forge-task-contexts` で割込み後に命令位置とレジスタを保存し、別の仕事を選んで、以前の位置から処理を再開する。,coverage-os-process.md,12,原典照合結果は監査記録参照
-OS-Process:トピック:KA Core:5,OS,OS-Process,トピック,KA Core,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,部分,依頼385で共有枠、389でパイプ、386で終了通知、153で子の起動時に渡す環境情報を比較。一般の IPC・実 API は未評価。,coverage-os-process.md,13,原典照合結果は監査記録参照
+OS-Process:トピック:KA Core:5,OS,OS-Process,トピック,KA Core,5,共有メモリ、メッセージ、シグナル、環境変数などのプロセス間通信,検証済み,`forge-process-communication` で同じ端末のパイプと共有メモリ、標準シグナル、起動時の環境変数を使い分け、終端と書込み完了を確かめる。,coverage-os-process.md,13,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:1,OS,OS-Process,学習成果,KA Core,1,並行性を用いるプロセス・スレッドと制御の仮想化,ゲーム内の代替評価を検証済み,`forge-task-contexts` で一つの炉を交代で使い、作業が各自の命令位置から進む様子とスレッドの共有を確かめる。自由な説明は評価外。,coverage-os-process.md,19,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:2,OS,OS-Process,学習成果,KA Core,2,並行性と仮想化を支える割込み・ディスパッチ・切替えの理由,ゲーム内の代替評価を検証済み,`forge-task-contexts` でタイマーと装置の通知を受けて待ち列を変え、選んだ仕事の状態を保存・復元する。任意の処理機構の設計は評価外。,coverage-os-process.md,20,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:3,OS,OS-Process,学習成果,KA Core,3,タスクの状態と多数のタスクを管理するデータ構造,ゲーム内の代替評価を検証済み,`forge-task-contexts` で実行可能、実行中、装置待ち、完了を区別し、実行待ちの列と装置待ちの列を使う。任意のデータ構造の設計は評価外。,coverage-os-process.md,21,原典照合結果は監査記録参照
 OS-Process:学習成果:KA Core:4,OS,OS-Process,学習成果,KA Core,4,タスクのメモリ割当てと長所・短所,ゲーム内の代替評価を検証済み,`forge-memory-layout` で空き一覧、頁、バディ方式について、連続性、内外の断片化、解放を比べて用途に合う割当てを選ぶ。自由な設計は評価外。,coverage-os-process.md,22,原典照合結果は監査記録参照
-OS-Process:学習成果:KA Core:5,OS,OS-Process,学習成果,KA Core,5,目的に応じた IPC を選びプログラムに適用,部分,依頼389でパイプの操作と３用途の手段・注意点を選択。実プログラムや一般の設計・API は対象外。,coverage-os-process.md,23,原典照合結果は監査記録参照
+OS-Process:学習成果:KA Core:5,OS,OS-Process,学習成果,KA Core,5,目的に応じた IPC を選びプログラムに適用,ゲーム内の代替評価を検証済み,`forge-process-communication` で子への初期設定と計算結果の受取りに合う環境変数とパイプを選び、結果と EOF を確かめる。自由なコードの記述は評価外。,coverage-os-process.md,23,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:1,OS,OS-Protection,トピック,CS Core,1,OS セキュリティ機構の概要,部分,54で保護された装置、180で媒体・起動・受付を比較。機構全体は未評価。,coverage-os-protection.md,9,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:2,OS,OS-Protection,トピック,CS Core,2,攻撃と敵対的な振る舞い、スケジューリング等,部分,177で継続到着による飢餓、180で固定された３経路を比較。スケジューリングへの意図的妨害や一般の攻撃は未評価。,coverage-os-protection.md,10,原典照合結果は監査記録参照
 OS-Protection:トピック:CS Core:3,OS,OS-Protection,トピック,CS Core,3,実 OS の主な脆弱性を検討,部分,491で Dirty COW の概要と架空の競合模型。ほかの脆弱性や実際の手順は未評価。,coverage-os-protection.md,11,原典照合結果は監査記録参照
@@ -2650,7 +2650,7 @@ PDC-Communication:トピック:KA Core:5n,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA Core,5o,分断・部分障害・投票・合意プロトコル,部分,依頼293で分散取引の調整役停止と待機を操作。1006で Raft の記録の確定、1007でログの新しさと既投票による選挙を固定例で扱う。Paxos、Raft の時間経過・ログ修復や一般の合意は未評価。,coverage-pdc-communication.md,33,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5p,PDC,PDC-Communication,トピック,KA Core,5p,一貫性・可用性・分断への耐性の兼ね合い,部分,依頼190で更新完了後の分断された分館の読み取りを、古い値で応答する方式と待つ方式で比較。形式的な一般証明や実サービスの保証は未評価。,coverage-pdc-communication.md,34,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5q,PDC,PDC-Communication,トピック,KA Core,5q,ビザンチン障害、信頼、proof of work 等,部分,607で固定難易度の作業証明と有効な枝を比較。実際の分散合意・ビザンチン障害は未評価。,coverage-pdc-communication.md,35,原典照合結果は監査記録参照
-PDC-Communication:学習成果:CS Core:1,PDC,PDC-Communication,学習成果,CS Core,1,伝言、共有変数、分散共有 map の類似点と違い,部分,依頼129で同じ２回の発表後に３模型を比較。鍵付き記録は分散実装ではなく、可視性の遅れや一般の比較は未評価。,coverage-pdc-communication.md,43,原典照合結果は監査記録参照
+PDC-Communication:学習成果:CS Core:1,PDC,PDC-Communication,学習成果,CS Core,1,伝言、共有変数、分散共有 map の類似点と違い,ゲーム内の代替評価を検証済み,`forge-process-communication` で１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,coverage-pdc-communication.md,43,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:2,PDC,PDC-Communication,学習成果,KA Core,2,データを作業者に分け結果を集約するプログラム,部分,依頼130で固定の分担と小計。実プログラムは未評価。,coverage-pdc-communication.md,44,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:3,PDC,PDC-Communication,学習成果,KA Core,3,複数拠点から取得し集約する並列プログラム,部分,依頼130の分担・集約は関連例。複数拠点への要求や実プログラムは未評価。,coverage-pdc-communication.md,45,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:4,PDC,PDC-Communication,学習成果,KA Core,4,バッファあり・なしの生産者消費者の性能比較,部分,依頼129で待機と順序を比較。性能測定と実プログラムは未評価。,coverage-pdc-communication.md,46,原典照合結果は監査記録参照
