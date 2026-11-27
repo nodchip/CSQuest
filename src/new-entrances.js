@@ -1,3 +1,4 @@
+import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
 import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
@@ -1947,6 +1948,20 @@ export const newEntrances={
    {...scenario('模擬センサーの値が10以上になったら灯がともる約束です。試作品は10より大きいときだけ点灯します。10でも正しく動くようにしてから、据え付けたいそうです。どの試し方にしますか？',workbenchTrials.boundary.choices,[workbenchTrials.boundary.answer],'10を含めるように直し、９・10・12で確認します。取り付けた先でも実際に測ります。'),operationTrial:'spd-workbench-boundary'},
    {...sequence('集計のスクリプトを作ります。元の巻物を残し、赤い印の行だけを数えて、その件数を記録します。必要な操作を選び、順に並べましょう。',scriptSteps,scriptOrder,'巻物を開き、赤い行を選んでから数えます。最後に件数を記録します。'),operationTrial:'spd-workbench-pipeline'},
    {...scenario('集計を通常の巻物、空の巻物、読めない巻物に順に使います。件数が０だった場合と、調べられなかった場合を見分けられる記録にするには？',workbenchTrials.batch.choices,[workbenchTrials.batch.answer],'空の巻物には行がないので０件です。読めない巻物は件数が分からないので、失敗を記録します。'),operationTrial:'spd-workbench-batch'},
+  ]},
+ 'guide-web-counter':{region:'guide',title:'薬草の受付と旅のしおりをつなぐ',goal:'申込みを画面・受付・台帳につなぎ、旅人ごとの記録を開く',person:'marta',
+  endingAlt:'旅人が青いしおりを持って薬草を受け取り、後ろで受付係と台帳係が作業する',
+  intro:'薬草を取り置きできる窓口を開くわ。申込みを受ける人と、在庫を預かる人で作業を分けましょう。旅人がまた来たとき、前に頼んだ分も確認できるようにしたいの。',
+  lesson:'Web の３層モデルでは、表示、処理、データに役割を分けます。HTTP の複数の要求を旅人ごとの記録につなぐには、Cookie で渡す目印などが使えます。端末に置く設定、受付に置く記録、通信中にまだ確かめられない結果を区別します。',
+  scenarios:[
+   {...scenario('薬草の在庫を、違う画面から申し込めるようにします。在庫があるときだけ受け付け、二つの画面で同じ記録を使わせたいそうです。三つの係の分け方は？',counterTrials.tiers.choices,[counterTrials.tiers.answer],'表示は入力を受け、処理は決まりを確かめ、データの係は共有する記録を預かります。'),operationTrial:'spd-counter-tiers'},
+   {...sequence('在庫２個のときに、旅人が薬草を１個申し込みます。受付が許可してから台帳に書き、結果が画面に届くように、作業を順に並べましょう。',counterSteps,counterOrder,'受付が台帳を読み、規則を確かめたあとに書きます。受付から結果を返して、画面が旅人に示します。'),operationTrial:'spd-counter-order'},
+   {...scenario('今度も台帳には２個あります。別の旅人が３個を申し込むと、全部は渡せません。数の変更と結果の表示はどうしますか？',counterTrials.shortage.choices,[counterTrials.shortage.answer],'受付は在庫不足を返し、渡せなかった薬草は台帳から引きません。'),operationTrial:'spd-counter-shortage'},
+   {...scenario('案内に出す文字を大きくしてほしいと言われました。申込みの規則と在庫の記録はそのまま使います。どの係で変更しますか？',counterTrials.deployment.choices,[counterTrials.deployment.answer],'文字の見せ方は表示の役割です。処理とデータの役割が別なら、それぞれの仕組みを使い続けられます。'),operationTrial:'spd-counter-deployment'},
+   {...scenario('旅人Ａは１件申し込んで窓口を離れ、旅人Ｂはまだ申し込んでいません。Ａが戻ったら、Ｂの記録と混ぜずにＡの控えを出します。何を手がかりにしますか？',counterTrials.identify.choices,[counterTrials.identify.answer],'受付が前に渡した番号に対応する記録を探します。'),operationTrial:'spd-counter-identify'},
+   {...scenario('Ａのしおりを端末で消した場合と、しおりを残したまま受付で記録の期限が切れた場合を比べます。改めて窓口を開くとどうなりますか？',counterTrials.expiry.choices,[counterTrials.expiry.answer],'端末の目印と受付の記録は別々です。現在使える目印と記録がそろえば、前の結果を取り出せます。'),operationTrial:'spd-counter-expiry'},
+   {...scenario('文字サイズはこの端末だけで使います。予約した薬草の控えは、本人が別の端末で窓口を開いても読みたいそうです。どこに何を残しますか？',counterTrials.place.choices,[counterTrials.place.answer],'端末の好みはブラウザーで、別端末でも読む予約は受付で、本人に対応づけて保存します。'),operationTrial:'spd-counter-place'},
+   {...scenario('山道では薬草の窓口につながりません。地図は手元にあり、区間の時間を計算する道具もあります。窓口用の画面と、手元の道具で何ができますか？',counterTrials.offline.choices,[counterTrials.offline.answer],'手元の値だけで合計は出せます。予約が受理されたかは、窓口の返事で確かめます。'),operationTrial:'spd-counter-offline'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

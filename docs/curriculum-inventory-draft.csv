@@ -3582,8 +3582,8 @@ SPD-Common:トピック:CS Core:4,SPD,SPD-Common,トピック,CS Core,4,プラ�
 SPD-Common:トピック:CS Core:5,SPD,SPD-Common,トピック,CS Core,5,固有言語の学習・習熟方法,検証済み,仕様を読み、動作例を試す。一点を変更して予想と境目を試し、対象端末で違いを確かめる順を組む。,coverage-spd-common.md,20,原典照合結果は監査記録参照
 SPD-Common:学習成果:CS Core:1,SPD,SPD-Common,学習成果,CS Core,1,モバイルプログラミングの制約を列挙,ゲーム内の代替評価を検証済み,代替評価。保存・メモリ・圏外と停止・電池・位置情報への許可の制約に合わせて複数の方法を選ぶ。自由な列挙は評価外。,coverage-spd-common.md,26,原典照合結果は監査記録参照
 SPD-Common:学習成果:CS Core:2,SPD,SPD-Common,学習成果,CS Core,2,スクリプト言語の特徴を列挙,ゲーム内の代替評価を検証済み,代替評価。集計とホストから呼ぶ処理を区別し、既存処理の連結と反復、入力の失敗処理を試す。自由な列挙は評価外。,coverage-spd-common.md,27,原典照合結果は監査記録参照
-SPD-Common:学習成果:CS Core:3,SPD,SPD-Common,学習成果,CS Core,3,Web の３層モデルを説明,部分,803 で画面・処理・データの役割と固定の申込みを操作。一般の構成や自由な説明は未評価。,coverage-spd-common.md,28,原典照合結果は監査記録参照
-SPD-Common:学習成果:CS Core:4,SPD,SPD-Common,学習成果,CS Core,4,Web の状態維持を説明,部分,354 の端末内の送信待ち、804 の Cookie とサーバー側の記録による状態維持の模型。実装や他の方法は未評価。,coverage-spd-common.md,29,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:3,SPD,SPD-Common,学習成果,CS Core,3,Web の３層モデルを説明,ゲーム内の代替評価を検証済み,代替評価。表示・処理・データの担当を選び、受理と不足の場合の処理・更新を試す。自由な説明は評価外。,coverage-spd-common.md,28,原典照合結果は監査記録参照
+SPD-Common:学習成果:CS Core:4,SPD,SPD-Common,学習成果,CS Core,4,Web の状態維持を説明,ゲーム内の代替評価を検証済み,代替評価。Cookie と記録、端末での消去と受付の失効、端末の好みと端末をまたぐ予約を比較する。実運用と自由な説明は評価外。,coverage-spd-common.md,29,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1-本体,SPD,SPD-Embedded,トピック,KA Core,1-本体,組込みシステム固有の特徴の導入,部分,1325で小さな温度監視装置の容量と期限を他のプラットフォームの例と比較。特徴の全体像や実機は未評価。,coverage-spd-embedded.md,9,原典照合結果は監査記録参照・番号を要確認
 SPD-Embedded:トピック:KA Core:1a,SPD,SPD-Embedded,トピック,KA Core,1a,リアルタイム、ソフトリアルタイム、非リアルタイム,部分,依頼133で２仕事の期限を扱い、期限超過を許せるかの違いに触れる。用途別の体系的な比較は未対応,coverage-spd-embedded.md,10,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1b,SPD,SPD-Embedded,トピック,KA Core,1b,メモリや期限などの資源制約,部分,依頼133で期限、387で空き領域の割当を別々に操作。組込み機器全体の資源設計は未対応,coverage-spd-embedded.md,11,原典照合結果は監査記録参照
@@ -3813,7 +3813,7 @@ SPD-Web:トピック:Non-core:10a,SPD,SPD-Web,トピック,Non-core,10a,関係�
 SPD-Web:トピック:Non-core:10b,SPD,SPD-Web,トピック,Non-core,10b,NoSQL,部分,189で鍵と文書の固定例。Web アプリへの実接続は未評価。,coverage-spd-web.md,27,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:1,SPD,SPD-Web,学習成果,KA Core,1,マイクロサービスの Web アプリ設計・実装,部分,1291で分割した作業場と共通の入口の障害を比較。設計・実装の能力や実 Web アプリは直接評価しない。,coverage-spd-web.md,33,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティング・サービス・拡張の制約,部分,1292で負荷への反応遅れ・処理漏れ・費用の固定例を比較。実際のホスティングや体系的な比較は未評価。,coverage-spd-web.md,34,原典照合結果は監査記録参照
-SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,未照合,比較を要照合。,coverage-spd-web.md,35,原典照合結果は監査記録参照
+SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,ゲーム内の代替評価を検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,coverage-spd-web.md,35,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:4,SPD,SPD-Web,学習成果,KA Core,4,SaaS と従来製品の比較,部分,1290で記録の場所・通信断・更新担当を固定例で比較。実際の製品、費用や自由な説明は未評価。,coverage-spd-web.md,36,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:5,SPD,SPD-Web,学習成果,KA Core,5,Web 標準が開発に与える影響,部分,806で３つの利用条件と改善策の固定例。Web 標準全般の議論は未評価。,coverage-spd-web.md,37,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:6,SPD,SPD-Web,学習成果,KA Core,6,Web アプリを標準に照らし評価,未照合,実アプリへの評価・適合は未確認。,coverage-spd-web.md,38,原典照合結果は監査記録参照

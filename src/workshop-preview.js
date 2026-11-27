@@ -1,3 +1,4 @@
+import {counterTrials,runCounterOrder} from './guide-web-counter.js';
 import {runPlatformScript,runPlatformStudy,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
@@ -4935,6 +4936,14 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'spd-counter-tiers':{button:'guide-web-counter-trial',label:'三つの係で受け付ける',success:'入力と規則、在庫を別の役割として扱えました',run:counterTrials.tiers.run},
+ 'spd-counter-order':{button:'guide-web-counter-trial',label:'１個の申込みを試す',success:'受理を伝え、在庫を１個に更新できました',run:runCounterOrder},
+ 'spd-counter-shortage':{button:'guide-web-counter-trial',label:'３個の申込みを試す',success:'在庫不足を伝え、在庫を保てました',run:counterTrials.shortage.run},
+ 'spd-counter-deployment':{button:'guide-web-counter-trial',label:'表示の変更先を確かめる',success:'申込みの処理を保ったまま文字を変えられました',run:counterTrials.deployment.run},
+ 'spd-counter-identify':{button:'guide-web-counter-trial',label:'二人の受付の控えを開く',success:'二人がそれぞれ自分の控えを開けました',run:counterTrials.identify.run},
+ 'spd-counter-expiry':{button:'guide-web-counter-trial',label:'消去と期限切れで開き直す',success:'どこに何が残るかを区別できました',run:counterTrials.expiry.run},
+ 'spd-counter-place':{button:'guide-web-counter-trial',label:'端末を替えた場合を試す',success:'端末ごとの好みと本人の予約を分けられました',run:counterTrials.place.run},
+ 'spd-counter-offline':{button:'guide-web-counter-trial',label:'つながる日と圏外の日を試す',success:'手元で出せる結果と窓口で決まる結果を分けられました',run:counterTrials.offline.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

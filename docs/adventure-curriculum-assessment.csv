@@ -1029,3 +1029,6 @@ SPD-Common:トピック:CS Core:5,guide-platform-workbench,検証済み,仕様�
 SPD-Common:学習成果:CS Core:2,guide-platform-workbench,検証済み,代替評価。集計とホストから呼ぶ処理を区別し、既存処理の連結と反復、入力の失敗処理を試す。自由な列挙は評価外。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:9,guide-platform-workbench,検証済み,入力を読み、整えて結果を記録する処理を連結し、３種類の入力に対する処理と失敗を区別する。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
 FPL-Scripting:学習成果:CS Core:1,guide-platform-workbench,部分対応,巻物の集計を札で組み立てて実行する。複数のシステム作業と実環境への配備は評価外。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+SPD-Common:学習成果:CS Core:3,guide-web-counter,検証済み,代替評価。表示・処理・データの担当を選び、受理と不足の場合の処理・更新を試す。自由な説明は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
+SPD-Common:学習成果:CS Core:4,guide-web-counter,検証済み,代替評価。Cookie と記録、端末での消去と受付の失効、端末の好みと端末をまたぐ予約を比較する。実運用と自由な説明は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
+SPD-Web:学習成果:KA Core:3,guide-web-counter,検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,docs/guide-web-counter-audit.md,tests/guide-web-counter.test.js,実装時の教材照合
