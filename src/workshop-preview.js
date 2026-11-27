@@ -141,6 +141,7 @@ import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
+import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5025,6 +5026,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-restore-audit-plan':{button:'valley-restore-audit-trial',label:'選んだ監査の設定を試す',success:'調べるための記録と守り方、業務を組み合わせられました。',run:valleyRestoreAuditTrials.plan.run,draw:drawNoticeLogicTable},
+ 'dm-valley-restore-audit-read':{button:'valley-restore-audit-trial',label:'四件の控えを照合する',success:'調査に使える手掛かりとまだ分からない点を区別できました。',run:valleyRestoreAuditTrials.read.run,draw:drawNoticeLogicTable},
+ 'dm-valley-restore-audit-preserve':{button:'valley-restore-audit-trial',label:'三つの控えの条件を試す',success:'すでに届いた控えと、届かなかった記録の違いが分かりました。',run:valleyRestoreAuditTrials.preserve.run,draw:drawNoticeLogicTable},
+ 'dm-valley-restore-audit-integrity':{button:'valley-restore-audit-trial',label:'記録を正しく保つ道具を選ぶ',success:'危険の場所に合わせて対策を選びました。',run:valleyRestoreAuditTrials.integrity.run,draw:drawNoticeLogicTable},
+ 'dm-valley-restore-audit-recovery':{button:'valley-restore-audit-trial',label:'回復と次の備えを選ぶ',success:'事故の担当者と、復元できる独立した控えの条件を選べました。',run:valleyRestoreAuditTrials.recovery.run,draw:drawNoticeLogicTable},
+
  'dm-valley-record-protection-stages':{button:'valley-record-protection-trial',label:'三つの段階の保護を試す',success:'保存、通信、処理に合う保護を組み合わせられました。',run:valleyRecordProtectionTrials.stages.run,draw:drawNoticeLogicTable},
  'dm-valley-record-protection-gap':{button:'valley-record-protection-trial',label:'暗号が守る場所と残る仕事を比べる',success:'データを使う権限や出力への配慮も選べました。',run:valleyRecordProtectionTrials.gap.run,draw:drawNoticeLogicTable},
  'dm-valley-record-protection-rules':{button:'valley-record-protection-trial',label:'二つの法令の確認点を調べる',success:'保護、復旧、委託の責任を調べる場所が分かりました。',run:valleyRecordProtectionTrials.rules.run,draw:drawNoticeLogicTable},

@@ -78,16 +78,18 @@
       }
     },
     "DM-Security:トピック:Non-core:9": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-dm-security-integrity.md",
-      "row_sha256": "b16eaea818ae7420f474d18fa962ffaf26aa4573b8422971d1da2aca72af6e02",
+      "row_sha256": "31d4537ed3b1a73a8f2d74859712843b5f315176b5c11957358a8eeb4dcb1832",
       "files": {
         "src/validation-boundary.js": "9b9512c326c97dc41492eb127b0f6d1ccd11e8d586bd0f7a5d38edcd1d144c69",
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/validation-boundary.test.js": "162da09a99682d0bdb936fc111eff69a1613ef40b5130950eef16e63342d72cb",
-        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890"
+        "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
+        "src/valley-restore-audit.js": "ffd2fb73808c0551cc2ed133f0d3d1af9f553449428eda48bee4f8c088520662",
+        "tests/valley-restore-audit.test.js": "21e482c22ba1dd718cedde4f28ae51e262f4dae8781cb946598bdf7805868175"
       }
     },
     "DM-Unstructured:トピック:Non-core:2-本体": {

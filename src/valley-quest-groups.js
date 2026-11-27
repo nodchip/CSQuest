@@ -19,8 +19,10 @@ const groups=[
  {id:'connected-ledgers',title:'二つの村の台帳をつなぐ',quests:['valley-cloud-ledgers','valley-stream-ledger']},
  {id:'remote-queries',title:'遠くの台帳に注文を届ける',quests:['valley-remote-queries','valley-agreed-ledgers']},
  {id:'private-counter',title:'荷を渡す窓口の記録を守る',quests:['valley-private-counter','valley-record-protection']},
+ {id:'restore-audit',title:'台帳の変化を調べて立て直す',quests:['valley-restore-audit']},
 ];
 const prerequisites={
+ 'valley-restore-audit':['valley-record-protection'],
  'valley-record-protection':['valley-private-counter'],
  'valley-private-counter':['valley-agreed-ledgers'],
  'valley-agreed-ledgers':['valley-remote-queries'],

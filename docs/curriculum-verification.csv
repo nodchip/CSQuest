@@ -983,3 +983,7 @@ DM-Security:outcome:cs-core:2,valley-private-counter,docs/valley-private-counter
 DM-Security:topic:ka-core:5,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md
 DM-Security:topic:ka-core:8,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md
 DM-Security:outcome:cs-core:3,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md
+DM-Security:topic:ka-core:6,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
+DM-Security:topic:non-core:9,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
+DM-Security:topic:non-core:10,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
+DM-Security:outcome:ka-core:4,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md

@@ -141,6 +141,7 @@ import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
+import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3662,6 +3663,17 @@ export const newEntrances={
    {...scenario('通信も台帳の媒体も暗号化しました。記録を使うときに何を調べますか？',valleyRecordProtectionTrials.gap.choices,[valleyRecordProtectionTrials.gap.answer],'受け取った先が値を開いて仕事を行う場面を考えます。'),operationTrial:'dm-valley-record-protection-gap'},
    {...scenario('ある窓口にはEUの規則、別の窓口には日本の法律が適用されるとします。どの点を確認しますか？',valleyRecordProtectionTrials.rules.choices,[valleyRecordProtectionTrials.rules.answer],'同じ種類の情報でも、事業者の役割や委託の条件を調べます。'),operationTrial:'dm-valley-record-protection-rules'},
    {...scenario('保管所と窓口で使う記録の計画をまとめます。どの期間の、何を決めますか？',valleyRecordProtectionTrials.review.choices,[valleyRecordProtectionTrials.review.answer],'最初に必要な情報を選ぶところから、役目が終わって廃棄するまで考えます。'),operationTrial:'dm-valley-record-protection-review'},
+  ]},
+ 'valley-restore-audit':{region:'valley',title:'台帳の変化を調べ、使える記録を取り戻す',goal:'調べる記録を選び、証拠を守って、安全な控えから谷の台帳を戻そう。',person:'yuno',
+  endingAlt:'ユノと旅人が独立した保管所から戻った控えを、広げた台帳と照合している。',
+  intro:'谷の台帳で大きな変更が見つかり、控えの一部も開けなくなりました。どうやって調べるか、どんな記録を使って台帳を戻すかをユノと試します。',
+  lesson:'監査では、記録を残したアカウント、時刻、操作と結果を手掛かりに、他の資料と照合します。信頼できる記録を別の権限で保護し、情報を必要以上に集めないようにします。入力の誤りや更新の競合を防ぎ、破損や悪意ある変更から復元できるように、独立した控えを定期的に試します。',
+  scenarios:[
+   {...scenario('帳面の不自然な変化をあとで調べたいとき、監査をどう設定しますか？',valleyRestoreAuditTrials.plan.choices,valleyRestoreAuditTrials.plan.answer,'見る必要のある操作と項目、控えを守る人、確認をする人を選びます。'),operationTrial:'dm-valley-restore-audit-plan'},
+   {...scenario('監査の控えに、拒否された閲覧と、許可された50件の取得があります。何が分かりますか？',valleyRestoreAuditTrials.read.choices,[valleyRestoreAuditTrials.read.answer],'許可の記録と、行った人の事情を分けて考えます。'),operationTrial:'dm-valley-restore-audit-read'},
+   {...scenario('元の記録が消えました。控えの保管条件の違いをどう調べますか？',valleyRestoreAuditTrials.preserve.choices,[valleyRestoreAuditTrials.preserve.answer],'誰が保管し、記録のどこまで届いたかを確認します。'),operationTrial:'dm-valley-restore-audit-preserve'},
+   {...scenario('変化した記録を調べます。入力の誤り、同時の更新、無権限の変更を防ぐ方法はどれですか？',valleyRestoreAuditTrials.integrity.choices,[valleyRestoreAuditTrials.integrity.answer],'三つの問題で、値と操作に必要な制約を別々に考えます。'),operationTrial:'dm-valley-restore-audit-integrity'},
+   {...scenario('記録を開けなくされ、支払いを求められました。谷はどんな備えと復旧を選びますか？',valleyRestoreAuditTrials.recovery.choices,[valleyRestoreAuditTrials.recovery.answer],'普段の台帳と同じ操作で書き換えられない控えを保ち、準備を試します。'),operationTrial:'dm-valley-restore-audit-recovery'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

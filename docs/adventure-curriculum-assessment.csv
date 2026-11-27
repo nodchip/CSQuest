@@ -1556,3 +1556,7 @@ DM-Security:学習成果:CS Core:2,valley-private-counter,検証済み,データ
 DM-Security:トピック:KA Core:5,valley-record-protection,検証済み,保存済みの媒体、通信路、処理中の権限に異なる保護を当てはめ、暗号化が守る範囲を選び直す。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
 DM-Security:トピック:KA Core:8,valley-record-protection,検証済み,法令の適用を仮定し、EU と日本の二例で安全管理、復旧、委託の責任を選ぶ。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
 DM-Security:学習成果:CS Core:3,valley-record-protection,検証済み,利用目的、扱う権限、保管と廃止を選択でつなぎ、法令と委託、事故対応の根拠を選ぶ。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
+DM-Security:トピック:KA Core:6,valley-restore-audit,検証済み,監査の運用を選び、許可・拒否と件数、独立した記録と保全、記録の欠落から分かることを調べる。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
+DM-Security:トピック:Non-core:9,valley-restore-audit,検証済み,誤入力、同時更新と書込み権限を区別し、制約・取引・照合・独立した控えを使い分ける。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
+DM-Security:トピック:Non-core:10,valley-restore-audit,検証済み,別権限・独立のコピー、定期的な復旧テストと、事故時の隔離・復元の役割を選ぶ。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
+DM-Security:学習成果:KA Core:4,valley-restore-audit,検証済み,拒否・大量取得・更新・権限変更に必要な記録、別権限、途切れの通知、保存と確認の組み合わせを試す。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
