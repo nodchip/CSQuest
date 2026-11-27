@@ -78,6 +78,7 @@ import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
+import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5135,6 +5136,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-ordered-memory-sequential':{button:'workshop-ordered-memory-trial',label:'各スレッドの順を保つ全体順を並べる',success:'六通りの順で、少なくとも一人が1を読むことを確かめました。',run:workshopOrderedMemoryTrials.sequential.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-ordered-memory-conflicts':{button:'workshop-ordered-memory-trial',label:'通常の競合と原子操作の保証を区別する',success:'原子性、逐次一貫性、通常の競合を別々に扱えました。',run:workshopOrderedMemoryTrials.conflicts.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-ordered-memory-publish':{button:'workshop-ordered-memory-trial',label:'release と acquire で値を受け渡す',success:'合図の順を使って先に書いた値を受け取れました。',run:workshopOrderedMemoryTrials.publish.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-ordered-memory-targets':{button:'workshop-ordered-memory-trial',label:'対象別の読み書き命令を比べる',success:'条件を保つための命令が、対象によって異なることを確認しました。',run:workshopOrderedMemoryTrials.targets.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-guarded-tray-monitor':{button:'workshop-guarded-tray-trial',label:'モニタで鍵を放して条件を待つ',success:'同じ鍵を守りながら、条件を待てました。',run:workshopGuardedTrayTrials.monitor.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guarded-tray-guard':{button:'workshop-guarded-tray-trial',label:'ガードを再確認してから取り出す',success:'通知と条件の成立を分けられました。',run:workshopGuardedTrayTrials.guard.run,draw:drawNoticeLogicTable},
  'fpl-workshop-guarded-tray-lock':{button:'workshop-guarded-tray-trial',label:'通知から鍵の再取得までを追う',success:'先に持っていた側が放してから確かめられました。',run:workshopGuardedTrayTrials.lock.run,draw:drawNoticeLogicTable},

@@ -78,6 +78,7 @@ import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
 import {workshopConfirmedParcelsTrials} from './workshop-confirmed-parcels.js';
 import {workshopGuardedTrayTrials} from './workshop-guarded-tray.js';
+import {workshopOrderedMemoryTrials} from './workshop-ordered-memory.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4865,6 +4866,16 @@ export const newEntrances={
    {...scenario('通知が来ても箱に部品がない場合があります。通知を受け取ったら何を確かめますか？',workshopGuardedTrayTrials.guard.choices,[workshopGuardedTrayTrials.guard.answer],'取り出す条件を、いつ鍵を持って調べるか考えます。'),operationTrial:'fpl-workshop-guarded-tray-guard'},
    {...scenario('入れる側は鍵を持って部品を置き、まだ箱の中の仕事を続けながら notify を呼びました。取る側はいつ条件を確かめますか？',workshopGuardedTrayTrials.lock.choices,[workshopGuardedTrayTrials.lock.answer],'通知で鍵を放したかどうかを見ます。'),operationTrial:'fpl-workshop-guarded-tray-lock'},
    {...scenario('担当を Thread で作り、条件を待たせ、仕事を終えたことを確認します。start、wait、join をどう使いますか？',workshopGuardedTrayTrials.life.choices,[workshopGuardedTrayTrials.life.answer],'何を待つ処理かをそれぞれ考えます。'),operationTrial:'fpl-workshop-guarded-tray-life'},
+  ]},
+ 'workshop-ordered-memory':{region:'workshop',title:'準備の札が届いてから中身を受け取る',goal:'二人の読み書きの順を並べ、合図でデータを渡そう。',person:'lira',
+  endingAlt:'旅人とリラが二つの作業台の間で銅の合図を確かめ、中身がそろった荷物を受け取る。',
+  intro:'二人が同時に記録を取り、片方のしるしを読んでから中身を受け取ります。全員が同じ順で記録を見られる場合と、準備完了の合図で情報を渡す場合を試してください。道具が異なると、命令の書き方も変わります。',
+  lesson:'逐次一貫では、各スレッドの順を保つ一つの全体順で、操作の結果を説明できます。通常の共有アクセスで同期を欠く場合は、言語の保証を確認します。release で準備完了を書き、その書込みを acquire で読めば、それより前の値を書いた結果を受け取れます。コンパイラは対象の命令で、必要な順を保ちます。',
+  scenarios:[
+   {...scenario('x と y は0です。Aはxを書いてからyを読み、Bはyを書いてからxを読みます。書く値は両方1です。各自の順を保つと、二人とも0を読めますか？',workshopOrderedMemoryTrials.sequential.choices,[workshopOrderedMemoryTrials.sequential.answer],'どちらも0なら、相手の書込みより前に読んだことになります。'),operationTrial:'fpl-workshop-ordered-memory-sequential'},
+   {...scenario('C の通常の共有変数に同期なく競合する場合、逐次一貫の原子操作を使う場合、relaxed の原子操作を使う場合で何が違いますか？',workshopOrderedMemoryTrials.conflicts.choices,[workshopOrderedMemoryTrials.conflicts.answer],'原子的にアクセスできることと、全体の順を保証することを分けます。'),operationTrial:'fpl-workshop-ordered-memory-conflicts'},
+   {...scenario('準備完了を読んだあと、その前に書いた値も読めるようにします。値と準備完了をどの順と方法で書き、どう読みますか？',workshopOrderedMemoryTrials.publish.choices,[workshopOrderedMemoryTrials.publish.answer],'値を書いたあとに合図を送り、その書込みを受け取ります。'),operationTrial:'fpl-workshop-ordered-memory-publish'},
+   {...scenario('同じソースを Clang で AArch64 と x86-64 向けに出力したものを比べます。どの命令が使われ、順の保証はどう扱われますか？',workshopOrderedMemoryTrials.targets.choices,[workshopOrderedMemoryTrials.targets.answer],'対象にある命令ごとの規則を使います。'),operationTrial:'fpl-workshop-ordered-memory-targets'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
