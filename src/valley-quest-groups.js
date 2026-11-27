@@ -17,9 +17,10 @@ const groups=[
  {id:'journal',title:'途切れた台帳を立て直す',quests:['valley-journal-undo','valley-journal-redo','valley-journal-decide']},
  {id:'record-lifecycle',title:'配達の記録を作り、使い終える',quests:['valley-record-lifecycle','valley-ledger-benefits']},
  {id:'connected-ledgers',title:'二つの村の台帳をつなぐ',quests:['valley-cloud-ledgers','valley-stream-ledger']},
- {id:'remote-queries',title:'遠くの台帳に注文を届ける',quests:['valley-remote-queries']},
+ {id:'remote-queries',title:'遠くの台帳に注文を届ける',quests:['valley-remote-queries','valley-agreed-ledgers']},
 ];
 const prerequisites={
+ 'valley-agreed-ledgers':['valley-remote-queries'],
  'valley-remote-queries':['valley-stream-ledger'],
  'valley-stream-ledger':['valley-cloud-ledgers'],
  'valley-cloud-ledgers':['valley-ledger-benefits'],

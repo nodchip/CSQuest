@@ -138,6 +138,7 @@ import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
+import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5022,6 +5023,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-agreed-ledgers-wait':{button:'valley-agreed-ledgers-trial',label:'停止してから通知が届くまでを試す',success:'二人が準備した時点と、確定したと知る時点を区別できました。',run:valleyAgreedLedgersTrials.wait.run,draw:drawNoticeLogicTable},
+ 'dm-valley-agreed-ledgers-reject':{button:'valley-agreed-ledgers-trial',label:'拒否があった時の決定を確認する',success:'二つの村に同じ取消を届けられました。',run:valleyAgreedLedgersTrials.reject.run,draw:drawNoticeLogicTable},
+ 'dm-valley-agreed-ledgers-arrive':{button:'valley-agreed-ledgers-trial',label:'本館・分館で読む値を時系列に試す',success:'分館が古い4から新しい3に変わる時点を確かめました。',run:valleyAgreedLedgersTrials.arrive.run,draw:drawNoticeLogicTable},
+ 'dm-valley-agreed-ledgers-overlap':{button:'valley-agreed-ledgers-trial',label:'三つの読み書きの結果を比べる',success:'完了した更新に出会える読み方を選べました。',run:valleyAgreedLedgersTrials.overlap.run,draw:drawNoticeLogicTable},
+ 'dm-valley-agreed-ledgers-limits':{button:'valley-agreed-ledgers-trial',label:'条件つきで値の新しさを伝える',success:'写しがそろう条件と、保証を使える範囲を伝えられました。',run:valleyAgreedLedgersTrials.limits.run},
+
  'dm-valley-remote-queries-place':{button:'valley-remote-queries-trial',label:'二つの置き方で必要な棚を確かめる',success:'探す鍵と、その鍵を置いた場所を照合できました。',run:valleyRemoteQueriesTrials.place.run,draw:drawNoticeLogicTable},
  'dm-valley-remote-queries-connect':{button:'valley-remote-queries-trial',label:'三つの接続条件を試す',success:'仲介があっても停止した記録は読めないことを確かめました。',run:valleyRemoteQueriesTrials.connect.run,draw:drawNoticeLogicTable},
  'dm-valley-remote-queries-order':{button:'valley-remote-queries-trial',label:'依頼が往復する順序を試す',success:'受付が二つの役割を持つことを確かめました。',run:valleyRemoteQueriesTrials.order.run},

@@ -6,12 +6,12 @@
 |---| --- |---|---|---|
 | 1a | Non-core | 分散 DBMS のデータ保存 | 検証済み | 四つの鍵の配置と、範囲・同値で必要な棚を比べる。別の記録の分割と同じ記録の複製を区別する。 |
 | 1b | Non-core | 分散問い合わせ処理 | 検証済み | 二村の注文で全行転送と絞込みを実行し、結果が変わらず、転送量の優劣が疎・密で逆になると判定する。 |
-| 1c | Non-core | 分散トランザクション | 部分 | 293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。 |
+| 1c | Non-core | 分散トランザクション | 検証済み | 調整役が準備後に停止した取引と、拒否があった取引を操作し、準備・待ち・決定・通知を区別する。 |
 | 1d | Non-core | 同種・異種の解決策 | 検証済み | 同種の直接接続と異種での接続失敗・仲介での読取りを使い分け、遠隔停止と区別する。 |
 | 1e | Non-core | クライアント・サーバー型分散 DB | 検証済み | 旅人・西・東のやり取りの順を組み立て、西がサーバーと遠隔へのクライアントを兼ねる場合を追う。 |
 | 2a | Non-core | 共有メモリ・共有ディスク・共有なし | 検証済み | `valley-parallel-queries` で共有メモリ・共有ディスク・共有なしの資源と通信の違いを調べ、メモリを分けたまま保存先を共有する構成を選ぶ。 |
 | 2b | Non-core | 速度向上・規模拡大と MapReduce | 検証済み | `valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。 |
-| 2c | Non-core | 複製と弱い整合性 | 部分 | 190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。 |
+| 2c | Non-core | 複製と弱い整合性 | 検証済み | 配送前に古い値、配送後に新しい値を確認し、読み書きの集合の重なりと最終的な収束の条件を比べる。 |
 
 依頼293・294の前提と参考は [DM-Distributed](dm-distributed.md)、190・191・193は [DM-NoSQL](dm-nosql.md) を参照。`tests/two-phase-commit.test.js`、`tests/distributed-join.test.js`、`tests/replica-lag.test.js`、`tests/shard-routing.test.js`、`tests/quorum.test.js` は各固定模型を検査する。
 
@@ -26,3 +26,5 @@
 依頼 `valley-parallel-queries` の操作、SQLite 照合、評価の限界は[台帳の調べものを二人で分ける](valley-parallel-queries-audit.md)を参照。
 
 依頼 `valley-remote-queries` の操作、検証、評価の範囲は[離れた台帳を結んで注文を調べる](valley-remote-queries-audit.md)を参照。
+
+依頼 `valley-agreed-ledgers` の操作、検証、評価の範囲は[二つの村で取引の決定をそろえる](valley-agreed-ledgers-audit.md)を参照。

@@ -982,12 +982,12 @@ DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理
 DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,ゲーム内の代替評価を検証済み,五つの段階を最初の流れの順に選び、保管・検索から再集計に戻る場合と廃棄の条件を確認,coverage-dm-data.md,15,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1a,DM,DM-Distributed,トピック,Non-core,1a,分散 DBMS のデータ保存,検証済み,四つの鍵の配置と、範囲・同値で必要な棚を比べる。別の記録の分割と同じ記録の複製を区別する。,coverage-dm-distributed.md,7,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1b,DM,DM-Distributed,トピック,Non-core,1b,分散問い合わせ処理,検証済み,二村の注文で全行転送と絞込みを実行し、結果が変わらず、転送量の優劣が疎・密で逆になると判定する。,coverage-dm-distributed.md,8,原典照合結果は監査記録参照
-DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,1c,分散トランザクション,部分,293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,1c,分散トランザクション,検証済み,調整役が準備後に停止した取引と、拒否があった取引を操作し、準備・待ち・決定・通知を区別する。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1d,DM,DM-Distributed,トピック,Non-core,1d,同種・異種の解決策,検証済み,同種の直接接続と異種での接続失敗・仲介での読取りを使い分け、遠隔停止と区別する。,coverage-dm-distributed.md,10,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1e,DM,DM-Distributed,トピック,Non-core,1e,クライアント・サーバー型分散 DB,検証済み,旅人・西・東のやり取りの順を組み立て、西がサーバーと遠隔へのクライアントを兼ねる場合を追う。,coverage-dm-distributed.md,11,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2a,DM,DM-Distributed,トピック,Non-core,2a,共有メモリ・共有ディスク・共有なし,検証済み,`valley-parallel-queries` で共有メモリ・共有ディスク・共有なしの資源と通信の違いを調べ、メモリを分けたまま保存先を共有する構成を選ぶ。,coverage-dm-distributed.md,12,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:2b,DM,DM-Distributed,トピック,Non-core,2b,速度向上・規模拡大と MapReduce,検証済み,`valley-map-reduce` で同じ量を早く集計する場合と、量と係を増やして同じ時間で処理する場合を比べる。キーの偏りも確認する。,coverage-dm-distributed.md,13,原典照合結果は監査記録参照
-DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,部分,190・193で配送の遅れ・読み書きの重なりを比較。他の整合性モデルと実装の保証は未評価。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
+DM-Distributed:トピック:Non-core:2c,DM,DM-Distributed,トピック,Non-core,2c,複製と弱い整合性,検証済み,配送前に古い値、配送後に新しい値を確認し、読み書きの集合の重なりと最終的な収束の条件を比べる。,coverage-dm-distributed.md,14,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:1,DM,DM-Internals,トピック,KA Core,1,DB のバッファ管理,検証済み,`valley-ledger-pages` で使用者数、汚れた頁の書戻し、交換可能な頁の LRU、同じ頁の再利用を扱う。,coverage-dm-internals.md,9,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2a,DM,DM-Internals,トピック,KA Core,2a,分離水準,検証済み,`valley-transaction-rules` で標準と PostgreSQL の水準、未確定読取り、反復不能読取り、ファントム、直列化異常を固定例で比較する。,coverage-dm-internals.md,10,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:2b,DM,DM-Internals,トピック,KA Core,2b,ACID,検証済み,`valley-transaction-rules` と依頼1225で各性質の例を対策あり・なしで比較する。,coverage-dm-internals.md,11,原典照合結果は監査記録参照

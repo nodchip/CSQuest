@@ -138,6 +138,7 @@ import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
+import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3628,6 +3629,17 @@ export const newEntrances={
    {...scenario('方式の異なる東の台帳を調べます。仲介の有無を比べ、東が停止した場合も試してください。',valleyRemoteQueriesTrials.connect.choices,valleyRemoteQueriesTrials.connect.answer,'遠隔が動いているかと、接続方法が合うかを分けます。'),operationTrial:'dm-valley-remote-queries-connect'},
    {...sequence('旅人が西の受付に合計を頼みます。先に東へ尋ね、あとで西の台帳を読んで合わせる場合、どの順番ですか？',valleyRemoteQueriesTrials.order.choices,valleyRemoteQueriesTrials.order.answer,'それぞれの操作で、依頼する側と、返す側をたどります。'),operationTrial:'dm-valley-remote-queries-order'},
    {...scenario('薬草をすべて送る方法と、注文番号で絞って送る方法を比べます。一部の受注と全種類の受注では、少ない転送で済む方法はどれですか？',valleyRemoteQueriesTrials.cost.choices,[valleyRemoteQueriesTrials.cost.answer],'この例では、番号一個と薬草一行を同じ費用として数えます。'),operationTrial:'dm-valley-remote-queries-cost'},
+  ]},
+ 'valley-agreed-ledgers':{region:'valley',title:'二つの村で取引の決定をそろえる',goal:'調整役が止まった取引を立て直し、写しの古さも確かめよう。',person:'yuno',
+  endingAlt:'西と東の机に同じ決定を封じた札が届き、ユノが伝令を見送っている。',
+  intro:'二つの村で薬草を交換する途中、調整役の灯りが消えました。取引を確定してよいか扉の向こうの係にも確かめ、別の写しにどんな値が届くか調べましょう。',
+  lesson:'分散取引では、準備した係に同じ確定や取消を届けます。二相コミットでは決定を知らずに待つことがあります。複製では、更新が届くまで古い値も返り得ます。一回の更新で読み書きする写しが重なる場合に新しい値を選べる条件を確かめました。',
+  scenarios:[
+   {...scenario('西も東も準備したあと、調整役が決定を残す前に止まりました。二人はどうしますか？',valleyAgreedLedgersTrials.wait.choices,[valleyAgreedLedgersTrials.wait.answer],'準備の返事と確定の決定を分けて、復旧したあとまで確かめます。'),operationTrial:'dm-valley-agreed-ledgers-wait'},
+   {...scenario('西が準備し、東が拒否しました。調整役の決定をどう知らせますか？',valleyAgreedLedgersTrials.reject.choices,[valleyAgreedLedgersTrials.reject.answer],'一方だけに変更を残すと何が起こるか考えます。'),operationTrial:'dm-valley-agreed-ledgers-reject'},
+   {...sequence('本館だけが新しい値を受け取ったあと分館から読みます。通り道が直り、分館でも新しい値が読めるまでの順を作ってください。',valleyAgreedLedgersTrials.arrive.choices,valleyAgreedLedgersTrials.arrive.answer,'初めは両方とも4。通り道が止まったままでは分館に新しい値が届きません。'),operationTrial:'dm-valley-agreed-ledgers-arrive'},
+   {...scenario('同じ記録を持つ三つの場所で、一度だけ更新します。新しい値が読めるのはどんなときですか？',valleyAgreedLedgersTrials.overlap.choices,[valleyAgreedLedgersTrials.overlap.answer],'書いた場所と読んだ場所に、同じ写しが含まれるかを数えます。'),operationTrial:'dm-valley-agreed-ledgers-overlap'},
+   {...scenario('写しを使う薬師へ、どのように値の新しさを説明しますか？',valleyAgreedLedgersTrials.limits.choices,[valleyAgreedLedgersTrials.limits.answer],'値がいずれそろうことと、途中の読取りがどうなるかを区別します。'),operationTrial:'dm-valley-agreed-ledgers-limits'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
