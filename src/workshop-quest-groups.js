@@ -15,9 +15,10 @@ const groups=[
  {id:'refactor',title:'仕分け機を整理して受け継ぐ',quests:['workshop-refactor-structure','workshop-refactor-interface','workshop-refactor-migration']},
  {id:'flower',title:'花びらの仕分け機を作る',quests:['workshop-flower-lab']},
  {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns','workshop-typing-time']},
- {id:'reusable-pouches',title:'同じ設計で違う品を扱う',quests:['workshop-shared-pouch']},
+ {id:'reusable-pouches',title:'同じ設計で違う品を扱う',quests:['workshop-shared-pouch','workshop-lamp-dispatch']},
 ];
 const prerequisites={
+ 'workshop-lamp-dispatch':['workshop-shared-pouch'],
  'workshop-shared-pouch':['workshop-typed-lanterns','workshop-typing-time'],
  'workshop-typing-time':['workshop-typed-lanterns'],
  'workshop-typed-lanterns':['workshop-debug-repair'],

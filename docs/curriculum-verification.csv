@@ -1076,3 +1076,10 @@ FPL-Types:topic:cs-core:6.d,workshop-shared-pouch,docs/workshop-shared-pouch-aud
 FPL-Types:topic:cs-core:6.e,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
 FPL-Types:topic:ka-core:8.d,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
 FPL-Types:outcome:ka-core:10,workshop-shared-pouch,docs/workshop-shared-pouch-audit.md,tests/workshop-shared-pouch.test.js,docs/workshop-shared-pouch-audit.md
+FPL-Types:topic:cs-core:6.a,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:topic:cs-core:6.c,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:topic:cs-core:6.i,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:topic:non-core:11.a,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:topic:non-core:14,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:outcome:ka-core:11,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md
+FPL-Types:outcome:non-core:18,workshop-lamp-dispatch,docs/workshop-lamp-dispatch-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-lamp-dispatch-audit.md

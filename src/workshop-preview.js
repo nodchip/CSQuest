@@ -2,6 +2,7 @@ import {drawSealCallbacks,functionSealTrials} from './workshop-function-seals.js
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
+import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5059,6 +5060,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-lamp-dispatch-upcast':{button:'workshop-lamp-dispatch-trial',label:'上位型として同じ灯りを受け取る',success:'上位型で扱っても、同じ月の灯りが残りました。',run:workshopLampDispatchTrials.upcast.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-overload':{button:'workshop-lamp-dispatch-trial',label:'引数の型で呼出し先を選ぶ',success:'引数の宣言によって違う手順が選ばれました。',run:workshopLampDispatchTrials.overload.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-virtual':{button:'workshop-lamp-dispatch-trial',label:'仮想メソッドで灯りの合図を確かめる',success:'ここでは実際の型に合わせて月の合図が返りました。',run:workshopLampDispatchTrials.virtual.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-numbers':{button:'workshop-lamp-dispatch-trial',label:'数の引数で候補を照合する',success:'暗黙の変換と、呼び出せる候補が曖昧な場合を見分けました。',run:workshopLampDispatchTrials.numbers.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lamp-dispatch-compare':{button:'workshop-lamp-dispatch-trial',label:'四つの方法で値の扱いを比べる',success:'型によって使う手順が決まる四つの方式を区別できました。',run:workshopLampDispatchTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-shared-pouch-design':{button:'workshop-shared-pouch-trial',label:'三つの袋で品を試す',success:'一つの袋の設計を二種類の品に使えました。',run:workshopSharedPouchTrials.design.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-pouch-contract':{button:'workshop-shared-pouch-trial',label:'列の先頭と結果の型を照合する',success:'列に渡す型から、結果の型を決められました。',run:workshopSharedPouchTrials.contract.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-pouch-collection':{button:'workshop-shared-pouch-trial',label:'型を指定した列に値を入れる',success:'異なる型の列を同じ設計で作り、別々の値を取り出せました。',run:workshopSharedPouchTrials.collection.run,draw:drawNoticeLogicTable},

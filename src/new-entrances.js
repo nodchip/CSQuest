@@ -2,6 +2,7 @@ import {functionSealTrials} from './workshop-function-seals.js';
 import {workshopTypedLanternsTrials} from './workshop-typed-lanterns.js';
 import {workshopTypingTimeTrials} from './workshop-typing-time.js';
 import {workshopSharedPouchTrials} from './workshop-shared-pouch.js';
+import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4032,6 +4033,17 @@ export const newEntrances={
    {...scenario('列の先頭の品を参照できる関数を一つ作ります。列は空の場合もあります。型をどう示しますか？',workshopSharedPouchTrials.contract.choices,[workshopSharedPouchTrials.contract.answer],'同じTを使えば、先頭の参照の型は渡した列の要素とそろいます。'),operationTrial:'fpl-workshop-shared-pouch-contract'},
    {...scenario('Rust の Vec で、数2・3の列と、点灯・消灯の列を作ります。同じライブラリのどの使い方が合いますか？',workshopSharedPouchTrials.collection.choices,[workshopSharedPouchTrials.collection.answer],'設計は同じで、どの要素を追加できるかはそれぞれの型で決まります。'),operationTrial:'fpl-workshop-shared-pouch-collection'},
    {...scenario('先頭を取り出す道具と、二品の大小を小なりで比べる道具を作ります。それぞれ T にどんな条件が必要ですか？',workshopSharedPouchTrials.bound.choices,[workshopSharedPouchTrials.bound.answer],'先頭を取る処理は、要素に大小があるかを使うでしょうか。'),operationTrial:'fpl-workshop-shared-pouch-bound'},
+  ]},
+ 'workshop-lamp-dispatch':{region:'workshop',title:'灯りの札から動く手順を選ぶ',goal:'同じ品に別の型の札を付け、どの時点で何の手順が決まるか調べよう。',person:'lira',
+  endingAlt:'工房のリラと旅人が、月の模様を持つランタンを基準の留め具に取り付け、灯りの合図を試す。',
+  intro:'月のランタンを、工房の共通の灯りとして受け取ります。ふつうの灯りと月の灯りでは案内の方法が違うそうです。どの手順を使うかは、値に付いた型と実際の品のどちらで決まるでしょうか。',
+  lesson:'多相性には、型変数で手順を共通にする方法、上位型の約束で下位型を扱う方法、同名の複数の候補を選ぶオーバーロード、型変換を使う方法があります。C# ではここで扱う呼出しの候補を静的な型から選び、仮想メソッドの実装は実際の受け手の型から選びます。',
+  scenarios:[
+   {...scenario('C#で MoonLamp は Lamp を継承します。MoonLamp moon を Lamp lamp に代入すると、lampの型と実際の品はどうなりますか？',workshopLampDispatchTrials.upcast.choices,[workshopLampDispatchTrials.upcast.answer],'どの操作が使えるかを決める宣言と、参照先の品を区別します。'),operationTrial:'fpl-workshop-lamp-dispatch-upcast'},
+   {...scenario('Inspect(Lamp) と Inspect(MoonLamp) が両方あります。同じ品を指す moon と lamp を渡した場合を比べましょう。',workshopLampDispatchTrials.overload.choices,[workshopLampDispatchTrials.overload.answer],'どちらも実際は月の灯りでも、二つの変数の静的な型は違います。'),operationTrial:'fpl-workshop-lamp-dispatch-overload'},
+   {...scenario('Lamp の Signal は仮想メソッドで、MoonLamp が上書きします。Lampの型の lamp.Signal() は何を返しますか？',workshopLampDispatchTrials.virtual.choices,[workshopLampDispatchTrials.virtual.answer],'呼べる操作を決める段階と、実際に動く実装を決める段階を考えます。'),operationTrial:'fpl-workshop-lamp-dispatch-virtual'},
+   {...scenario('型がintの2を、Quantity(int)とQuantity(long)、longだけのOnlyWide、交差する二候補のPickに渡します。何が選ばれますか？',workshopLampDispatchTrials.numbers.choices,[workshopLampDispatchTrials.numbers.answer],'変換なし、幅を広げる変換、引数によって候補の優劣が異なる場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-numbers'},
+   {...scenario('数でも文字でも同じ手順を使うこと、上位型で扱うこと、名前の同じ候補を選ぶこと、数の型を変えることを分類しましょう。',workshopLampDispatchTrials.compare.choices,[workshopLampDispatchTrials.compare.answer],'同じ定義の再利用と、複数の定義から一つを選ぶ場合を分けます。'),operationTrial:'fpl-workshop-lamp-dispatch-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
