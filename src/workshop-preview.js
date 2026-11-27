@@ -1,3 +1,4 @@
+import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
@@ -5184,6 +5185,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-types-along-a-step-typing":{button:'workshop-types-along-a-step-trial',label:"部分から式全体の型を確かめる",success:"型の判断の規則が分かりました。",run:workshopTypesAlongAStepTrials.typing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-types-along-a-step-trace":{button:'workshop-types-along-a-step-trial',label:"一段ずつ進み、各段階の型を比べる",success:"型を保ったまま値が得られました。",run:workshopTypesAlongAStepTrials.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-types-along-a-step-progress":{button:'workshop-types-along-a-step-trial',label:"型が合う式の進行を示す",success:"どの形でも値になるか次へ進むと分かりました。",run:workshopTypesAlongAStepTrials.progress.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-types-along-a-step-preservation":{button:'workshop-types-along-a-step-trial',label:"各実行規則で型を保つ理由を選ぶ",success:"進行と保存をそれぞれ説明できました。",run:workshopTypesAlongAStepTrials.preservation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-induction-through-trees-base":{button:'workshop-induction-through-trees-trial',label:"一つの葉で証明を始める",success:"一番小さな形で性質を示せました。",run:workshopInductionThroughTreesTrials.base.run,draw:drawNoticeLogicTable},
  "fpl-workshop-induction-through-trees-combine":{button:'workshop-induction-through-trees-trial',label:"小さい式の性質を組み合わせる",success:"二つから全体へ性質をつなげました。",run:workshopInductionThroughTreesTrials.combine.run,draw:drawNoticeLogicTable},
  "fpl-workshop-induction-through-trees-examples":{button:'workshop-induction-through-trees-trial',label:"組み立てた性質を実行例で確かめる",success:"固定の実行も性質と一致しました。",run:workshopInductionThroughTreesTrials.examples.run,draw:drawNoticeLogicTable},

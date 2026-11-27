@@ -1,3 +1,4 @@
+import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
@@ -5392,6 +5393,16 @@ export const newEntrances={
    {...scenario("二つの小さな式を足す場合、何を仮定して全体の性質を導きますか？",workshopInductionThroughTreesTrials.combine.choices,[workshopInductionThroughTreesTrials.combine.answer],"左右は全体より小さい式です。"),operationTrial:"fpl-workshop-induction-through-trees-combine"},
    {...scenario("葉の数が3、もとの値が6の式で、各葉を1増やすとどうなりますか？",workshopInductionThroughTreesTrials.examples.choices,[workshopInductionThroughTreesTrials.examples.answer],"葉の数は変えず、書かれた値だけを変えます。"),operationTrial:"fpl-workshop-induction-through-trees-examples"},
    {...scenario("この証明の範囲として、どの式を含められますか？",workshopInductionThroughTreesTrials.scope.choices,[workshopInductionThroughTreesTrials.scope.answer],"式の作り方と、示した規則を見ます。"),operationTrial:"fpl-workshop-induction-through-trees-scope"},
+  ]},
+ 'workshop-types-along-a-step':{region:'workshop',title:"式が進んでも、値の種類を保つことを確かめる",goal:"型の規則から、式が一段進める理由と、同じ型を保つ理由を調べよう。",person:'lira',
+  endingAlt:"見習いが形の合う札をつなぎ、動くたびに同じ型の枠に収まるか確かめる。",
+  intro:"数や真偽の値で書いた巻物を、一段ずつ進めます。途中で手順が行き止まりにならないか、同じ種類の結果が残るかを、式の形と規則から確かめます。",
+  lesson:"型安全性の進行は、正しく型付けした閉じた式が値であるか次へ進めることです。保存は、一段進んだ式にも元と同じ型を付けられることです。部分式や選んだ分岐の型を使い、各規則の場合を調べます。",
+  scenarios:[
+   {...scenario("足し算と条件分岐の型は、どんな部分の型から決まりますか？",workshopTypesAlongAStepTrials.typing.choices,[workshopTypesAlongAStepTrials.typing.answer],"演算に使える値と、分岐後の式の型を区別します。"),operationTrial:"fpl-workshop-types-along-a-step-typing"},
+   {...scenario("真なら2 + 3を選ぶ式を一段ずつ進めると、値と型はどう変わりますか？",workshopTypesAlongAStepTrials.trace.choices,[workshopTypesAlongAStepTrials.trace.answer],"条件の値を見て、選んだ側の式を進めます。"),operationTrial:"fpl-workshop-types-along-a-step-trace"},
+   {...scenario("正しく型が付いた式は、いつ結果になり、いつ一段進めますか？",workshopTypesAlongAStepTrials.progress.choices,[workshopTypesAlongAStepTrials.progress.answer],"値、足し算、条件分岐の場合を分けます。"),operationTrial:"fpl-workshop-types-along-a-step-progress"},
+   {...scenario("一段進んだ式に元と同じ型を付けるには、何を確認しますか？",workshopTypesAlongAStepTrials.preservation.choices,[workshopTypesAlongAStepTrials.preservation.answer],"部分式と、各実行規則が返す結果の型を考えます。"),operationTrial:"fpl-workshop-types-along-a-step-preservation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

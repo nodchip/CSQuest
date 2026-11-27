@@ -1972,3 +1972,4 @@ FPL-Formalism:トピック:Non-core:5a,workshop-functions-with-free-names,検証
 FPL-Formalism:学習成果:Non-core:2,workshop-functions-with-free-names,検証済み,関数を二度使う項を選び、固定された構文木を段階ごとに簡約して正規形を得る。,docs/workshop-functions-with-free-names-audit.md,tests/workshop-functions-with-free-names.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:6,workshop-induction-through-trees,検証済み,式の作り方から葉と足し算の場合を分け、任意の式について値が変わる量を導く。,docs/workshop-induction-through-trees-audit.md,tests/workshop-induction-through-trees.test.js,実装時の教材照合
 FPL-Formalism:学習成果:Non-core:4,workshop-induction-through-trees,検証済み,葉の性質、左右の帰納仮定、全体を作る規則を選び、すべての有限の式への結論を組み立てる。,docs/workshop-induction-through-trees-audit.md,tests/workshop-induction-through-trees.test.js,実装時の教材照合
+FPL-Formalism:学習成果:Non-core:5,workshop-types-along-a-step,検証済み,小言語の型判断や一段の実行規則を場合分けし、帰納仮定で進行と保存をつなぐ。,docs/workshop-types-along-a-step-audit.md,tests/workshop-types-along-a-step.test.js,実装時の教材照合

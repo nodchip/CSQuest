@@ -1398,3 +1398,4 @@ FPL-Formalism:topic:non-core:5.a,workshop-functions-with-free-names,docs/worksho
 FPL-Formalism:outcome:non-core:2,workshop-functions-with-free-names,docs/workshop-functions-with-free-names-audit.md,tests/workshop-functions-with-free-names.test.js,docs/workshop-functions-with-free-names-audit.md
 FPL-Formalism:topic:non-core:6,workshop-induction-through-trees,docs/workshop-induction-through-trees-audit.md,tests/workshop-induction-through-trees.test.js,docs/workshop-induction-through-trees-audit.md
 FPL-Formalism:outcome:non-core:4,workshop-induction-through-trees,docs/workshop-induction-through-trees-audit.md,tests/workshop-induction-through-trees.test.js,docs/workshop-induction-through-trees-audit.md
+FPL-Formalism:outcome:non-core:5,workshop-types-along-a-step,docs/workshop-types-along-a-step-audit.md,tests/workshop-types-along-a-step.test.js,docs/workshop-types-along-a-step-audit.md

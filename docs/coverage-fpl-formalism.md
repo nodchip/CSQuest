@@ -28,7 +28,7 @@
 | 2 | Non-core | ラムダ計算のプログラムと正規形への評価 | ゲーム内の代替評価を検証済み | 関数を二度使う項を選び、固定された構文木を段階ごとに簡約して正規形を得る。 |
 | 3 | Non-core | 操作的・表示的・公理的意味論を比較 | ゲーム内の代替評価を検証済み | 途中の値、合成関数、最後の約束を満たす初めの値をそれぞれ求め、問いに合う見方を選ぶ。 |
 | 4 | Non-core | 言語内の全プログラムの性質を帰納法で証明 | ゲーム内の代替評価を検証済み | 葉の性質、左右の帰納仮定、全体を作る規則を選び、すべての有限の式への結論を組み立てる。 |
-| 5 | Non-core | 適切に型付けされた全プログラムの性質を帰納法で証明 | 部分 | 767で閉じた小言語の進行・保存の各場合を選択。独力での証明や一般の言語は評価しない。 |
+| 5 | Non-core | 適切に型付けされた全プログラムの性質を帰納法で証明 | ゲーム内の代替評価を検証済み | 小言語の型判断や一段の実行規則を場合分けし、帰納仮定で進行と保存をつなぐ。 |
 | 6 | Non-core | 型とパラメトリシティからコードの振る舞いを確立 | 部分 | 770で仮定の下、型に依らず２入力の固定の一方を返すことを推論。一般の型・関係や実際のコードは未評価。 |
 
 `tests/operational-semantics.test.js`、`tests/symbolic-path.test.js`、`tests/lambda-reduction.test.js`、`tests/structural-induction.test.js`、`tests/type-safety-proof.test.js`、`tests/curry-howard.test.js`、`tests/dependent-vectors.test.js`、`tests/parametricity.test.js`、`tests/semantics-comparison.test.js` は各固定模型・操作を検査し、原典全体の完成や学習効果を証明しない。各教材の前提は [詳細](fpl-formalism.md) を参照。
@@ -44,3 +44,5 @@
 操作、検証、評価の範囲は[名前の結び付きを守り、式を最後まで簡約する](workshop-functions-with-free-names-audit.md)を参照。
 
 操作、検証、評価の範囲は[葉から組み上げて、すべての式の性質を調べる](workshop-induction-through-trees-audit.md)を参照。
+
+操作、検証、評価の範囲は[式が進んでも、値の種類を保つことを確かめる](workshop-types-along-a-step-audit.md)を参照。

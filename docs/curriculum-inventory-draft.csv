@@ -1265,7 +1265,7 @@ FPL-Formalism:学習成果:Non-core:1,FPL,FPL-Formalism,学習成果,Non-core,1,
 FPL-Formalism:学習成果:Non-core:2,FPL,FPL-Formalism,学習成果,Non-core,2,ラムダ計算のプログラムと正規形への評価,ゲーム内の代替評価を検証済み,関数を二度使う項を選び、固定された構文木を段階ごとに簡約して正規形を得る。,coverage-fpl-formalism.md,28,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:3,FPL,FPL-Formalism,学習成果,Non-core,3,操作的・表示的・公理的意味論を比較,ゲーム内の代替評価を検証済み,途中の値、合成関数、最後の約束を満たす初めの値をそれぞれ求め、問いに合う見方を選ぶ。,coverage-fpl-formalism.md,29,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:4,FPL,FPL-Formalism,学習成果,Non-core,4,言語内の全プログラムの性質を帰納法で証明,ゲーム内の代替評価を検証済み,葉の性質、左右の帰納仮定、全体を作る規則を選び、すべての有限の式への結論を組み立てる。,coverage-fpl-formalism.md,30,原典照合結果は監査記録参照
-FPL-Formalism:学習成果:Non-core:5,FPL,FPL-Formalism,学習成果,Non-core,5,適切に型付けされた全プログラムの性質を帰納法で証明,部分,767で閉じた小言語の進行・保存の各場合を選択。独力での証明や一般の言語は評価しない。,coverage-fpl-formalism.md,31,原典照合結果は監査記録参照
+FPL-Formalism:学習成果:Non-core:5,FPL,FPL-Formalism,学習成果,Non-core,5,適切に型付けされた全プログラムの性質を帰納法で証明,ゲーム内の代替評価を検証済み,小言語の型判断や一段の実行規則を場合分けし、帰納仮定で進行と保存をつなぐ。,coverage-fpl-formalism.md,31,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:6,FPL,FPL-Formalism,学習成果,Non-core,6,型とパラメトリシティからコードの振る舞いを確立,部分,770で仮定の下、型に依らず２入力の固定の一方を返すことを推論。一般の型・関係や実際のコードは未評価。,coverage-fpl-formalism.md,32,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:1,FPL,FPL-Functional,トピック,CS Core,1,ラムダ式と評価,部分,52・283でクロージャと簡約の固定例。一般の式・評価は未評価。,coverage-fpl-functional.md,9,原典照合結果は監査記録参照・親子重複候補
 FPL-Functional:トピック:CS Core:1a,FPL,FPL-Functional,トピック,CS Core,1a,変数束縛とスコープ,検証済み,ラムダ式の内側の束縛と引数の自由な変数を見分け、捕捉を避けて置き換える。,coverage-fpl-functional.md,10,原典照合結果は監査記録参照
