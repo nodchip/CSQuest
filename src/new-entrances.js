@@ -88,6 +88,7 @@ import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
+import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4974,6 +4975,16 @@ export const newEntrances={
    {...scenario('二行三列です。一つの数は2バイトで、最初の行と列を0と数えます。行1、列2に行くには何バイト進みますか？',workshopTileAddressesTrials.grid.choices,[workshopTileAddressesTrials.grid.answer],'前の行は3要素あり、そのあと目的の列へ進みます。'),operationTrial:'fpl-workshop-tile-addresses-grid'},
    {...scenario('一件のレコードは8バイトで、power の相対位置は2です。配列の二件目の power はどこですか？',workshopTileAddressesTrials.record.choices,[workshopTileAddressesTrials.record.answer],'一件全体の長さには整列のための空きも入ります。'),operationTrial:'fpl-workshop-tile-addresses-record'},
    {...scenario('一つの変数、要素が並んだベクトル、next を持つレコード、値を持つオブジェクトから、どう値を見つけますか？',workshopTileAddressesTrials.structures.choices,[workshopTileAddressesTrials.structures.answer],'並ぶ順に計算する場合と、参照やメソッドを使う場合を分けます。'),operationTrial:'fpl-workshop-tile-addresses-structures'},
+  ]},
+ 'workshop-travelling-code':{region:'workshop',title:'同じ処理を別の作業場で動かす',goal:'道具を移しても、元の場所の記録と混ざらないことを確かめよう。',person:'lira',
+  endingAlt:'旅人が隣の作業場へ道具を運び、リラが別の棚を指す銀の札を確かめる。',
+  intro:'道具に付いたバイト列を、長さを決めて読む場合と、終わりの印まで読む場合で比べます。二つの作業場で同じ処理を始めて、片方で書いた数がどこから読めるかも試してください。',
+  lesson:'スタックの配列とヒープのコピーは別の場所にあり、別名は同じ場所を指せます。添字のある列を読むとき、長さを使う表現と終端を探す表現があります。同じコードを移しても、その実行場所の相対番地はそれぞれのメモリに対して使います。外部の名前を持つコードは、リンクで必要なデータにつなげます。',
+  scenarios:[
+   {...scenario('作業中の配列をヒープへコピーします。ヒープの配列を指す別名から最初の値をAからBに変えると、どこが変わりますか？',workshopTravellingCodeTrials.storage.choices,[workshopTravellingCodeTrials.storage.answer],'値のコピーと、同じ場所を指す別名を区別します。'),operationTrial:'fpl-workshop-travelling-code-storage'},
+   {...scenario('バイト列は A、0、é の2バイト、0 です。最初の0で止める場合と、先頭4バイトを読む場合はどうなりますか？',workshopTravellingCodeTrials.text.choices,[workshopTravellingCodeTrials.text.answer],'途中の0は、長さを使う場合にも終わりとは限りません。'),operationTrial:'fpl-workshop-travelling-code-text'},
+   {...scenario('同じ WebAssembly のコードを A と B に読み込みました。どちらも初期値7です。Aの値を12にすると、同じ相対番地をBで読んだ値はどうなりますか？',workshopTravellingCodeTrials.machine.choices,[workshopTravellingCodeTrials.machine.answer],'同じ番号が、別のメモリを指す場合を考えます。'),operationTrial:'fpl-workshop-travelling-code-machine'},
+   {...scenario('別に翻訳したコードが catalog_count を使います。コードやデータを置く場所を決めるとき、何をつなぎ、結果をどう検証しますか？',workshopTravellingCodeTrials.linkage.choices,[workshopTravellingCodeTrials.linkage.answer],'翻訳した時点で、外部の名前がどの記録を指すか分かるかを確かめます。'),operationTrial:'fpl-workshop-travelling-code-linkage'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

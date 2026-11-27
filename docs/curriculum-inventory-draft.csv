@@ -1489,7 +1489,7 @@ FPL-Syntax:学習成果:Non-core:1,FPL,FPL-Syntax,学習成果,Non-core,1,形式
 FPL-Syntax:学習成果:Non-core:2,FPL,FPL-Syntax,学習成果,Non-core,2,先読み表の役割を例示,ゲーム内の代替評価を検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,coverage-fpl-syntax.md,27,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:3,FPL,FPL-Syntax,学習成果,Non-core,3,宣言的ツールで解析器を生成,ゲーム内の代替評価を検証済み,固定の正規表現規則と文法を選び、生成された二つの解析器をつないで巻物を検証する。,coverage-fpl-syntax.md,28,原典照合結果は監査記録参照
 FPL-Syntax:学習成果:Non-core:4,FPL,FPL-Syntax,学習成果,Non-core,4,曖昧性・結合・優先順位,ゲーム内の代替評価を検証済み,引き算の2種の木と足し算・掛け算の2通りのまとまりを比べ、期待する文法を選ぶ。,coverage-fpl-syntax.md,29,原典照合結果は監査記録参照
-FPL-Systems:トピック:CS Core:1,FPL,FPL-Systems,トピック,CS Core,1,翻訳・実行・コード移動等のスタック、ヒープ、別名、添字付き列、文字列,部分,93で長さと終端を使う文字列の固定例、171でリスト、173で配列配置、203・782で別名、388・560・774でスタックやヒープ。コード移動や一般の実行時表現は未評価。,coverage-fpl-systems.md,9,原典照合結果は監査記録参照
+FPL-Systems:トピック:CS Core:1,FPL,FPL-Systems,トピック,CS Core,1,翻訳・実行・コード移動等のスタック、ヒープ、別名、添字付き列、文字列,検証済み,バイト列のコピーと参照、文字列の長さと終端、リンクと別メモリでの Wasm コードを一つの流れで検証する。,coverage-fpl-systems.md,9,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:2,FPL,FPL-Systems,トピック,CS Core,2,メモリ位置への直接・間接・添字アクセス,検証済み,同じ 棚の位置を直接、番地を持つ参照、添字付きの式から求め、値22に一致することを検査する。,coverage-fpl-systems.md,10,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:3,FPL,FPL-Systems,トピック,CS Core,3,変数、配列、ベクトル、レコード、参照構造やオブジェクトの実行時表現,検証済み,並んだバイト、可変長の要素列、フィールド、小さなリンクと個体から値を読む。,coverage-fpl-systems.md,11,原典照合結果は監査記録参照
 FPL-Systems:トピック:CS Core:4,FPL,FPL-Systems,トピック,CS Core,4,命令・スタック・ヒープを持つ低水準抽象機械,部分,73で命令実行、560で呼出しスタック、774で環境と回収を別々に操作。一体の低水準機械と翻訳は未評価。,coverage-fpl-systems.md,12,原典照合結果は監査記録参照

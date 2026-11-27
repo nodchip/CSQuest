@@ -88,6 +88,7 @@ import {workshopAdvicePathsTrials} from './workshop-advice-paths.js';
 import {workshopWovenRecordsTrials} from './workshop-woven-records.js';
 import {workshopMarkedToolsTrials} from './workshop-marked-tools.js';
 import {workshopTileAddressesTrials} from './workshop-tile-addresses.js';
+import {workshopTravellingCodeTrials} from './workshop-travelling-code.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5145,6 +5146,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-travelling-code-storage':{button:'workshop-travelling-code-trial',label:'スタック・ヒープへのコピーと別名を比べる',success:'二つの場所を分け、同じヒープだけに変更できました。',run:workshopTravellingCodeTrials.storage.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-travelling-code-text':{button:'workshop-travelling-code-trial',label:'長さと終端で読む範囲を分ける',success:'同じバイトから、読み方ごとに中身を取り出せました。',run:workshopTravellingCodeTrials.text.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-travelling-code-machine':{button:'workshop-travelling-code-trial',label:'同じコードを別のメモリで動かす',success:'同じコードから始めても、別々の値を持てることを確認しました。',run:workshopTravellingCodeTrials.machine.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-travelling-code-linkage':{button:'workshop-travelling-code-trial',label:'コードと外部データの参照を結ぶ',success:'参照を解決し、置く位置が違っても同じ計算結果を得られました。',run:workshopTravellingCodeTrials.linkage.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-tile-addresses-address':{button:'workshop-tile-addresses-trial',label:'直接・間接・添字の読取りを比べる',success:'違う読取りで同じ数22を得られました。',run:workshopTileAddressesTrials.address.run,draw:drawNoticeLogicTable},
  'fpl-workshop-tile-addresses-grid':{button:'workshop-tile-addresses-trial',label:'多次元配列の相対位置を見つける',success:'行ごとに進む長さと列の長さを分けられました。',run:workshopTileAddressesTrials.grid.run,draw:drawNoticeLogicTable},
  'fpl-workshop-tile-addresses-record':{button:'workshop-tile-addresses-trial',label:'レコードを並べたときの位置を求める',success:'二件目の始まりと、項目内の位置を組み合わせられました。',run:workshopTileAddressesTrials.record.run,draw:drawNoticeLogicTable},

@@ -1892,3 +1892,4 @@ FPL-Aspect:トピック:Non-core:6,workshop-marked-tools,検証済み,注釈を�
 FPL-Systems:トピック:CS Core:2,workshop-tile-addresses,検証済み,同じ 棚の位置を直接、番地を持つ参照、添字付きの式から求め、値22に一致することを検査する。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:3,workshop-tile-addresses,検証済み,並んだバイト、可変長の要素列、フィールド、小さなリンクと個体から値を読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
 FPL-Systems:トピック:CS Core:6a,workshop-tile-addresses,検証済み,2バイトの値の二次元配列と整列込みの8バイトの記録を作り、添字と項目内位置で読む。,docs/workshop-tile-addresses-audit.md,tests/workshop-tile-addresses.test.js,実装時の教材照合
+FPL-Systems:トピック:CS Core:1,workshop-travelling-code,検証済み,バイト列のコピーと参照、文字列の長さと終端、リンクと別メモリでの Wasm コードを一つの流れで検証する。,docs/workshop-travelling-code-audit.md,tests/workshop-travelling-code.test.js,実装時の教材照合
