@@ -134,6 +134,7 @@ import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwne
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
+import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5018,6 +5019,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-ledger-benefits-purpose':{button:'valley-ledger-benefits-trial',label:'台帳を共有する目的を調べる',success:'条件を決めて探し、複数の窓口で安全に共有する理由が分かりました。',run:valleyLedgerBenefitsTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-benefits-protections':{button:'valley-ledger-benefits-trial',label:'四つの条件を試す',success:'四つの仕事に必要な別々の仕組みがそろいました。',run:valleyLedgerBenefitsTrials.protections.run,draw:drawNoticeLogicTable},
+ 'dm-valley-ledger-benefits-atomic':{button:'valley-ledger-benefits-trial',label:'取引の途中で止まったときの結果を比べる',success:'両方の更新が確定するか、両方とも取り消すことができました。',run:valleyLedgerBenefitsTrials.atomic.run},
+ 'dm-valley-ledger-benefits-concurrent':{button:'valley-ledger-benefits-trial',label:'二人の更新の順番を調べる',success:'二人の更新結果を残すため、同時の読み書きを調整する理由が分かりました。',run:valleyLedgerBenefitsTrials.concurrent.run},
+ 'dm-valley-ledger-benefits-choose':{button:'valley-ledger-benefits-trial',label:'必要な仕組みと運用を選ぶ',success:'使う条件に合う記録の仕組みを選べました。',run:valleyLedgerBenefitsTrials.choose.run,draw:drawNoticeLogicTable},
+
  'dm-valley-record-lifecycle-stages':{button:'valley-record-lifecycle-trial',label:'五つの段階を確認する',success:'記録を作ってから、使い終えるところまでの仕事を区別できました。',run:valleyRecordLifecycleTrials.stages.run,draw:drawNoticeLogicTable},
  'dm-valley-record-lifecycle-creation':{button:'valley-record-lifecycle-trial',label:'配達の記録を作る条件を確かめる',success:'別の控えが届いても、どの配達のことかを確かめられるようになりました。',run:valleyRecordLifecycleTrials.creation.run,draw:drawNoticeLogicTable},
  'dm-valley-record-lifecycle-process':{button:'valley-record-lifecycle-trial',label:'重複を確認して数える',success:'二つの配達を、控えの枚数と区別して集計できました。',run:valleyRecordLifecycleTrials.process.run,draw:drawNoticeLogicTable},

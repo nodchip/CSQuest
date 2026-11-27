@@ -1537,3 +1537,5 @@ SEP-Security:トピック:KA Core:10,guide-cross-border-safeguards,検証済み,
 SEP-Security:学習成果:KA Core:8,guide-cross-border-safeguards,検証済み,拠点、対象にする活動や人の場所、別の組織への提供、保全、通知、協力する窓口を比べる,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,実装時の教材照合
 DM-Data:トピック:CS Core:1,valley-record-lifecycle,検証済み,配達の作成、重複を分ける処理、報告の照合、後からの検索と再集計、廃棄の条件を比較,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,実装時の教材照合
 DM-Data:学習成果:CS Core:1,valley-record-lifecycle,検証済み,五つの段階を最初の流れの順に選び、保管・検索から再集計に戻る場合と廃棄の条件を確認,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,実装時の教材照合
+DM-Core:トピック:CS Core:1,valley-ledger-benefits,検証済み,記録の検索・共有・条件の管理、整合性、権限、取引と同時更新、維持と費用を比較,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,実装時の教材照合
+DM-Core:学習成果:CS Core:1,valley-ledger-benefits,検証済み,四つの試験で役に立つデータベースの仕組みを選択し、一意性、閲覧権限、原子性、並行実行の結果を確かめる,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,実装時の教材照合

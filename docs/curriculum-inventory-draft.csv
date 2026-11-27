@@ -957,7 +957,7 @@ DM-Analytics:学習成果:KA Core:3,DM,DM-Analytics,学習成果,KA Core,3,基�
 DM-Analytics:学習成果:KA Core:4,DM,DM-Analytics,学習成果,KA Core,4,複数の機械学習・データマイニング手法を適用,部分,17・115・380の固定例と、549・550の Iris の分類例。一般のデータや実装は未評価。,coverage-dm-analytics.md,25,原典照合結果は監査記録参照
 DM-Analytics:学習成果:KA Core:5,DM,DM-Analytics,学習成果,KA Core,5,取得・利用・変更の法的・倫理的考慮を説明,部分,27・127で架空の収集・照合の影響を扱う。法域に応じた判断と自由な説明は未評価。,coverage-dm-analytics.md,26,原典照合結果は監査記録参照
 DM-Analytics:学習成果:KA Core:6,DM,DM-Analytics,学習成果,KA Core,6,収集・利用における公平性と偏りを説明,部分,118で２集団の指標を比較。収集過程を含む実データの分析は未評価。,coverage-dm-analytics.md,27,原典照合結果は監査記録参照
-DM-Core:トピック:CS Core:1,DM,DM-Core,トピック,CS Core,1,データベースシステムの目的と利点,部分,依頼123で一意性、権限、原子性、同時更新を固定条件で比較。実際の設定・運用と一般の保証は未評価。,coverage-dm-core.md,11,原典照合結果は監査記録参照
+DM-Core:トピック:CS Core:1,DM,DM-Core,トピック,CS Core,1,データベースシステムの目的と利点,検証済み,記録の検索・共有・条件の管理、整合性、権限、取引と同時更新、維持と費用を比較,coverage-dm-core.md,11,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:2,DM,DM-Core,トピック,CS Core,2,データベースシステムの構成要素,検証済み,解析・書き換え・計画・実行、バッファ、保存、取引管理の役割を操作して区別する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,12,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:3,DM,DM-Core,トピック,CS Core,3,問い合わせ・取引・バッファ・アクセス方法の設計,検証済み,三つの読み方、バッファの再利用と追い出し、取引の確定と取り消しを同じ台帳で比較する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,13,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:4,DM,DM-Core,トピック,CS Core,4,アーキテクチャ、データ独立性と抽象化,検証済み,公開ビューと内部表を区別し、表の分割と索引の変更の前後で同じ問い合わせを実行する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,14,原典照合結果は監査記録参照
@@ -969,7 +969,7 @@ DM-Core:トピック:CS Core:9,DM,DM-Core,トピック,CS Core,9,分散データ
 DM-Core:トピック:CS Core:10,DM,DM-Core,トピック,CS Core,10,構造化・半構造化・非構造化データ,検証済み,`valley-document-model` で固定表、JSON の入れ子、自由な文章の形と、束数を読む方法を比べる。,coverage-dm-core.md,20,原典照合結果は監査記録参照
 DM-Core:トピック:CS Core:11,DM,DM-Core,トピック,CS Core,11,宣言的問い合わせ言語の利用,検証済み,依頼 `valley-query-cards` で、読み取り手順を指定せず、ほしい列と条件を SQL の札で指定する。,coverage-dm-core.md,21,原典照合結果は監査記録参照
 DM-Core:トピック:KA Core:12,DM,DM-Core,トピック,KA Core,12,構造化データやストリームを支えるシステム,部分,依頼1226で発生時刻と処理時刻による時間窓を比較。一般のストリーム処理システム、保持・障害や構造化データを支える仕組みは未評価。,coverage-dm-core.md,22,原典照合結果は監査記録参照
-DM-Core:学習成果:CS Core:1,DM,DM-Core,学習成果,CS Core,1,DB システムの利点を４つ以上挙げる,部分,依頼123で４つの仕組みと結果を比較。自由な列挙と一般の運用上の利点は未評価。,coverage-dm-core.md,28,原典照合結果は監査記録参照
+DM-Core:学習成果:CS Core:1,DM,DM-Core,学習成果,CS Core,1,DB システムの利点を４つ以上挙げる,ゲーム内の代替評価を検証済み,四つの試験で役に立つデータベースの仕組みを選択し、一意性、閲覧権限、原子性、並行実行の結果を確かめる,coverage-dm-core.md,28,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:2,DM,DM-Core,学習成果,CS Core,2,関係 DB システムの構成要素を列挙,ゲーム内の代替評価を検証済み,構成要素と役割の組を選ぶ。自由な列挙と製品ごとの違いは評価外。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,29,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:3,DM,DM-Core,学習成果,CS Core,3,構成要素による問い合わせ処理を追う,ゲーム内の代替評価を検証済み,処理の札を並べ、無効な列の停止と、書き換え・計画・実行・返却の試行を確認する。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,30,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:4,DM,DM-Core,学習成果,CS Core,4,データ独立性の価値を論じる,ゲーム内の代替評価を検証済み,物理の読み方と論理表を個別に変え、既存の問い合わせが使える条件を選ぶ。自由な説明は評価外。[検証記録](valley-database-pipeline-audit.md),coverage-dm-core.md,31,原典照合結果は監査記録参照

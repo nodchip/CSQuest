@@ -134,6 +134,7 @@ import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,
 import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
 import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
+import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3581,6 +3582,17 @@ export const newEntrances={
    {...scenario('報告の下書きには7束と書かれています。報告する前にどう確認し、後から相談できるようにしますか？',valleyRecordLifecycleTrials.report.choices,[valleyRecordLifecycleTrials.report.answer],'元の記録、集計、報告を照らし合わせます。'),operationTrial:'dm-valley-record-lifecycle-report'},
    {...scenario('後で、北の村にもう1束を届けたという V3 の控えが届きました。保管済みの報告を使って、どう調べ直しますか？',valleyRecordLifecycleTrials.late.choices,[valleyRecordLifecycleTrials.late.answer],'元の報告を読み出し、更新して変わったことを分かるようにします。'),operationTrial:'dm-valley-record-lifecycle-late'},
    {...scenario('別の仕事で、確認が終わり保存する理由のない重複した控えがあります。必要な記録と余分な控えをどう扱いますか？',valleyRecordLifecycleTrials.disposition.choices,[valleyRecordLifecycleTrials.disposition.answer],'使う理由と決まり、写しと記録がある場所を区別します。'),operationTrial:'dm-valley-record-lifecycle-disposition'},
+  ]},
+ 'valley-ledger-benefits':{region:'valley',title:'二つの窓口で使う台帳の条件を整える',goal:'記録の番号、閲覧権限、移す取引、二人の更新の四つの条件を守ろう。',person:'yuno',
+  endingAlt:'谷の記録所でユノと二人の係が共通の台帳と薬草の荷を見比べている',
+  intro:'二つの窓口で同じ注文や在庫の記録を使います。ユノと、番号が重なった場合、秘密の記録、途中で止まる受け渡しと、二人で同じ数を増やせるかを確かめましょう。',
+  lesson:'二つの窓口は、番号の重複や許可されない閲覧を防ぎ、荷物を移すときは二つの変更を一緒に確定できるようになりました。二人が数量を増やしても、双方の更新を記録できます。',
+  scenarios:[
+   {...scenario('窓口が二つに増え、何人かが同じ注文を検索し、数量を更新します。データベースを使うとどの仕事を支えられますか？',valleyLedgerBenefitsTrials.purpose.choices,[valleyLedgerBenefitsTrials.purpose.answer],'同じ記録を、利用する人や目的に合わせて使えるか考えます。'),operationTrial:'dm-valley-ledger-benefits-purpose'},
+   {...scenario('村番号、非公開の記録、二つの倉庫の数量、二人の更新について、四つの条件を守りたいと頼まれました。どの仕組みを試しますか？',valleyLedgerBenefitsTrials.protections.choices,valleyLedgerBenefitsTrials.protections.answer,'四つの試験にそれぞれ働く仕組みを選びます。'),operationTrial:'dm-valley-ledger-benefits-protections'},
+   {...scenario('倉庫Aに10束、倉庫Bに2束あります。AからBへ3束移す途中で止まったとき、二つの更新をまとめると何が変わりますか？',valleyLedgerBenefitsTrials.atomic.choices,[valleyLedgerBenefitsTrials.atomic.answer],'移す前と後の合計、片側の変更だけが残る場合を比べます。'),operationTrial:'dm-valley-ledger-benefits-atomic'},
+   {...scenario('同じ台帳の数0を二人がそれぞれ1増やします。二人とも最初に0を読み、その数から更新すると、どんな問題がありますか？',valleyLedgerBenefitsTrials.concurrent.choices,[valleyLedgerBenefitsTrials.concurrent.answer],'どの時点の値を読み、何を書き込むかを順に追います。'),operationTrial:'dm-valley-ledger-benefits-concurrent'},
+   {...scenario('一人で整理する控えと、複数の窓口で使う記録のどちらに、どんな道具を使いますか？',valleyLedgerBenefitsTrials.choose.choices,[valleyLedgerBenefitsTrials.choose.answer],'誰が使い、どの作業を守り、誰が維持するかを切り分けます。'),operationTrial:'dm-valley-ledger-benefits-choose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

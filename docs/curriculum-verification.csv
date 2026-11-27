@@ -964,3 +964,5 @@ SEP-Security:topic:ka-core:10,guide-cross-border-safeguards,docs/guide-cross-bor
 SEP-Security:outcome:ka-core:8,guide-cross-border-safeguards,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,docs/guide-cross-border-safeguards-audit.md
 DM-Data:topic:cs-core:1,valley-record-lifecycle,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,docs/valley-record-lifecycle-audit.md
 DM-Data:outcome:cs-core:1,valley-record-lifecycle,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,docs/valley-record-lifecycle-audit.md
+DM-Core:topic:cs-core:1,valley-ledger-benefits,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,docs/valley-ledger-benefits-audit.md
+DM-Core:outcome:cs-core:1,valley-ledger-benefits,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,docs/valley-ledger-benefits-audit.md
