@@ -2236,10 +2236,10 @@ MSF-Linear:学習成果:CS Core:1a,MSF,MSF-Linear,学習成果,CS Core,1a,ベク
 MSF-Linear:学習成果:CS Core:1b,MSF,MSF-Linear,学習成果,CS Core,1b,ベクトルの性質を列挙,部分,50で内積の符号、1069で加算とスカラー倍の分配を操作。一般の性質の列挙と証明は未評価。,coverage-msf-linear.md,23,原典照合結果は監査記録参照
 MSF-Linear:学習成果:CS Core:1c,MSF,MSF-Linear,学習成果,CS Core,1c,ベクトル間の角度を計算,ゲーム内の代替評価を検証済み,３・４次元の６組の内積、長さと角度を順に選ぶ。零ベクトルとの角度は定まらない。任意の計算は評価外。,coverage-msf-linear.md,24,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2a,MSF,MSF-Linear,学習成果,KA Core,2a,行列の加算・スカラー倍・積・転置,ゲーム内の代替評価を検証済み,異なる行列で加算、負の倍率、転置と両順の積を作り、演算が定義されない形も判断する。,coverage-msf-linear.md,25,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:2b,MSF,MSF-Linear,学習成果,KA Core,2b,行列と同次連立方程式の関係,部分,1068で２つの２×３行列と３成分の入力の積を操作し、両出力が０となる組を比較。任意の同次系や独力の計算は未評価。,coverage-msf-linear.md,26,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:2b,MSF,MSF-Linear,学習成果,KA Core,2b,行列と同次連立方程式の関係,ゲーム内の代替評価を検証済み,"二つの出力が０になる条件を行列の各行で表し、実数 t で (t,−t,t) となる理由を選ぶ。",coverage-msf-linear.md,26,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2c,MSF,MSF-Linear,学習成果,KA Core,2c,２行列の積の可否,完了,庭園で左右の内側の次元を選び、縦長・横長・同寸法・ベクトルの組で積の可否と出力の形を判定する。原典の判定条件を確認した。積の計算や証明は別項目。,coverage-msf-linear.md,27,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:2d,MSF,MSF-Linear,学習成果,KA Core,2d,行列変換と幾何図の関係,ゲーム内の代替評価を検証済み,回転とせん断の行列を順に適用し、図上で異なる二本の矢印になる理由を追う。,coverage-msf-linear.md,28,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:3a,MSF,MSF-Linear,学習成果,KA Core,3a,線形系の定式化・解釈,部分,296で３つの固定された連立方程式を操作。一般の定式化は未評価。,coverage-msf-linear.md,29,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:3a,MSF,MSF-Linear,学習成果,KA Core,3a,線形系の定式化・解釈,ゲーム内の代替評価を検証済み,"門の条件を同次系と右辺が (1,2) の系に分け、零空間を平行移動すると後者のすべての解になることを確かめる。",coverage-msf-linear.md,29,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3b,MSF,MSF-Linear,学習成果,KA Core,3b,行列の行操作,ゲーム内の代替評価を検証済み,右辺を含む行の交換、非零数での除算、他の行の倍の引き算を順に行う。,coverage-msf-linear.md,30,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3c,MSF,MSF-Linear,学習成果,KA Core,3c,拡大係数行列と連立方程式の関係,ゲーム内の代替評価を検証済み,各行を係数と右辺をもつ式として扱い、操作後の行から解の条件や矛盾を選ぶ。,coverage-msf-linear.md,31,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3d,MSF,MSF-Linear,学習成果,KA Core,3d,行列の言葉で線形系を解く,ゲーム内の代替評価を検証済み,ピボットと自由変数を読み、唯一解・パラメーター付きの解・解なしを選ぶ。,coverage-msf-linear.md,32,原典照合結果は監査記録参照
@@ -2251,13 +2251,13 @@ MSF-Linear:学習成果:KA Core:4c,MSF,MSF-Linear,学習成果,KA Core,4c,部分
 MSF-Linear:学習成果:KA Core:4d,MSF,MSF-Linear,学習成果,KA Core,4d,部分集合が部分空間か判定,ゲーム内の代替評価を検証済み,零の欠落、負のスカラーで外れる例、和の反例を区別し、直線の閉性は任意の実数で確かめる。,coverage-msf-linear.md,38,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4e,MSF,MSF-Linear,学習成果,KA Core,4e,抽象ベクトル空間の基底の存在,ゲーム内の代替評価を検証済み,有限の生成集合から従属な札を外す。全多項式の無限の基底と、極大な独立集合が張る理由を選ぶ。自由な証明は評価外。,coverage-msf-linear.md,39,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4f,MSF,MSF-Linear,学習成果,KA Core,4f,基底に対する座標,ゲーム内の代替評価を検証済み,同じ矢印を別の二つの基底で作り、各基底の係数が異なることを確かめる。,coverage-msf-linear.md,40,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4g,MSF,MSF-Linear,学習成果,KA Core,4g,有限次元空間の基底と次元,部分,297で平面の独立な２本を操作。一般の計算は未評価。,coverage-msf-linear.md,41,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4g,MSF,MSF-Linear,学習成果,KA Core,4g,有限次元空間の基底と次元,ゲーム内の代替評価を検証済み,独立な行が二本と一本の行列で、零空間の基底を一本と独立な二本から選ぶ。,coverage-msf-linear.md,41,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4h,MSF,MSF-Linear,学習成果,KA Core,4h,生成集合,ゲーム内の代替評価を検証済み,任意の実数係数で成分が相等しくなる二本と、平面の任意の成分を作れる二本の例を比較する。,coverage-msf-linear.md,42,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4i,MSF,MSF-Linear,学習成果,KA Core,4i,線形独立,ゲーム内の代替評価を検証済み,比例した矢印では同じ値を作る係数が複数あり、差を取ると零になる。一方、標準基底では零を作る係数が両方零と確認する。,coverage-msf-linear.md,43,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4j,MSF,MSF-Linear,学習成果,KA Core,4j,次元の定義,部分,1068で２つの零空間について独立な基底の数１・２を比較。一般の定義と基底の個数の不変性の証明は未評価。,coverage-msf-linear.md,44,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4j,MSF,MSF-Linear,学習成果,KA Core,4j,次元の定義,ゲーム内の代替評価を検証済み,別の二本の基底に変えても元の基底を作れるので、同じ空間の次元は基底の数２と判断する。,coverage-msf-linear.md,44,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:5a,MSF,MSF-Linear,学習成果,KA Core,5a,グラム・シュミットの説明,部分,303で２本の直交化を操作。一般次元と自由な説明は未評価。,coverage-msf-linear.md,45,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:5b,MSF,MSF-Linear,学習成果,KA Core,5b,直交射影の定義,部分,299で直線への射影を操作。一般の定義は未評価。,coverage-msf-linear.md,46,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:5c,MSF,MSF-Linear,学習成果,KA Core,5c,直交補空間の定義,部分,1068で零空間の各解と行列の各行の内積が０になり、零空間が行空間の直交補空間となる例を比較。一般の空間の定義・証明は未評価。,coverage-msf-linear.md,47,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:5c,MSF,MSF-Linear,学習成果,KA Core,5c,直交補空間の定義,ゲーム内の代替評価を検証済み,零空間の入力は全行と、それらから作れるすべてのベクトルに直交すると判断する。,coverage-msf-linear.md,47,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:5d,MSF,MSF-Linear,学習成果,KA Core,5d,基底から部分空間への直交射影を計算,部分,299で２次元の直線への射影。一般の部分空間は未評価。,coverage-msf-linear.md,48,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:5e,MSF,MSF-Linear,学習成果,KA Core,5e,直交射影と最小二乗近似の関係,部分,299で残差の直交と距離の最小性を比較。一般の証明は未評価。,coverage-msf-linear.md,49,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:6a,MSF,MSF-Linear,学習成果,KA Core,6a,多項式を一般化されたベクトルとして扱う,部分,1165で２次以下の多項式の係数の変換と足し算を比較。一般の空間・証明は未評価。,coverage-msf-linear.md,50,原典照合結果は監査記録参照

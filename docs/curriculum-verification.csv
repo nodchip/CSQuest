@@ -604,3 +604,8 @@ MSF-Linear:outcome:ka-core:4.b,garden-subspace-paths,docs/garden-subspace-paths-
 MSF-Linear:outcome:ka-core:4.c,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
 MSF-Linear:outcome:ka-core:4.d,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
 MSF-Linear:outcome:ka-core:4.e,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
+MSF-Linear:outcome:ka-core:2.b,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
+MSF-Linear:outcome:ka-core:3.a,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
+MSF-Linear:outcome:ka-core:4.g,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
+MSF-Linear:outcome:ka-core:4.j,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md
+MSF-Linear:outcome:ka-core:5.c,garden-nullspace-lights,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,docs/garden-nullspace-lights-audit.md

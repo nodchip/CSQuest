@@ -1181,3 +1181,8 @@ MSF-Linear:学習成果:KA Core:4b,garden-subspace-paths,検証済み,原点を�
 MSF-Linear:学習成果:KA Core:4c,garden-subspace-paths,検証済み,部分空間で −1 倍と加算を組み合わせて差もその中に残ることを判断する。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:4d,garden-subspace-paths,検証済み,零の欠落、負のスカラーで外れる例、和の反例を区別し、直線の閉性は任意の実数で確かめる。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:4e,garden-subspace-paths,検証済み,有限の生成集合から従属な札を外す。全多項式の無限の基底と、極大な独立集合が張る理由を選ぶ。自由な証明は評価外。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:2b,garden-nullspace-lights,検証済み,"二つの出力が０になる条件を行列の各行で表し、実数 t で (t,−t,t) となる理由を選ぶ。",docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:3a,garden-nullspace-lights,検証済み,"門の条件を同次系と右辺が (1,2) の系に分け、零空間を平行移動すると後者のすべての解になることを確かめる。",docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4g,garden-nullspace-lights,検証済み,独立な行が二本と一本の行列で、零空間の基底を一本と独立な二本から選ぶ。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4j,garden-nullspace-lights,検証済み,別の二本の基底に変えても元の基底を作れるので、同じ空間の次元は基底の数２と判断する。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:5c,garden-nullspace-lights,検証済み,零空間の入力は全行と、それらから作れるすべてのベクトルに直交すると判断する。,docs/garden-nullspace-lights-audit.md,tests/garden-nullspace-lights.test.js,実装時の教材照合

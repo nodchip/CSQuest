@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {gateLightTrials} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {harborScalingTrials} from './harbor-scaling-tides.js';
 import {harborWorkTrials} from './harbor-work-span.js';
@@ -2278,6 +2279,19 @@ export const newEntrances={
    {...scenario('灯りの強さを実係数の二次以下の多項式で表します。1、x、x²、0、1+x の札で全部の式を作れます。最初の三枚を残して、ほかの札から作れるものを外すと？',subspaceTrials.finite.choices,subspaceTrials.finite.answer,'0 と 1+x は残る札の組合せで作れます。'),operationTrial:'msf-subspace-finite'},
    {...scenario('二次までという制限を外し、どの次数の実係数多項式も同じように作りたいそうです。独立な札を組み合わせて、どの式も作るにはどうしますか？',subspaceTrials.infinite.choices,subspaceTrials.infinite.answer,'すべての非負整数の次数の札を用意し、一つの式には必要な有限個を使います。'),operationTrial:'msf-subspace-infinite'},
    {...scenario('あるベクトル空間に、独立な矢印や式の組があり、別のものを一つでも加えると独立でなくなるとします。その組からすべてのベクトルを作れると考えてよいのはなぜですか？',subspaceTrials.maximal.choices,subspaceTrials.maximal.answer,'もし作れないベクトルがあれば、それを加えたときにも独立のままです。'),operationTrial:'msf-subspace-maximal'},
+  ]},
+ 'garden-nullspace-lights':{region:'garden',title:'三つの灯りで二つの門を静める',goal:'二つの門が受け取る信号を計算し、信号が零になる組を探す',person:'nagi',
+  endingAlt:'ナギと仲間が琥珀、青、紫の三灯を並べ、奥の二つの庭園の門を眺める',
+  intro:'三つの灯りから二つの門に信号を送れるんだ。それぞれの灯りは明るさを増やす信号も、減らす信号も出せる。二つの門が同時に静かになる組を、全部見つけよう。',
+  lesson:'行列の各行は、入力のどの成分をどれだけ足し合わせるかを表します。すべての出力を零にする入力は零空間を作ります。行の条件に重複があると自由な入力が増え、次元は基底に含まれる矢印の数で数えます。',
+  scenarios:[
+   {...scenario('三つの灯りの値を x、y、z とします。下の表は、それぞれの門がどの灯りの信号をどれだけ受け取るかを表します。二つの門を静めるには、どんな式を調べますか？',gateLightTrials.homogeneous.choices,gateLightTrials.homogeneous.answer,'各行が一つの門です。三つの入力をまとめて掛け、二つの出力をどちらも０にします。'),operationTrial:'msf-null-homogeneous'},
+   {...scenario('三つの位置には、増やす信号を正、減らす信号を負として入れます。次の候補から、二つの門への信号がどちらも０になる組をすべて選びましょう。',gateLightTrials.sample.choices,gateLightTrials.sample.answer,'門１は最初の二成分の和、門２は後ろ二成分の和です。'),operationTrial:'msf-null-sample'},
+   {...scenario('表から、二つの門を静める条件は x+y=0 と y+z=0 です。候補に出た値に限らず、実数の入力で二つの門が静かになる組をすべて表すには？',gateLightTrials.line.choices,gateLightTrials.line.answer,'一番目を t とすると、二番目は −t、三番目は t です。'),operationTrial:'msf-null-line'},
+   {...scenario('二番目の門への伝わり方が変わり、今は一番目の門に届く信号の２倍を受け取ります。二つとも０になる組を、独立な何本の矢印から作れますか？',gateLightTrials.plane.choices,gateLightTrials.plane.answer,'横の二灯は大きさをそろえて打ち消し、三灯目は独立に選べます。'),operationTrial:'msf-null-plane'},
+   {...scenario('最初の表に戻ります。各行は三成分の矢印と見なせます。二つの出力を０にする入力と、行の矢印が作る空間にはどんな関係がありますか？',gateLightTrials.perpendicular.choices,gateLightTrials.perpendicular.answer,'出力は各行との内積です。零空間の入力はどちらの行とも、それらの線形結合とも直交します。'),operationTrial:'msf-null-perpendicular'},
+   {...scenario('二番目の門が一番目の２倍を受け取る表で、今度は一番目に 1、二番目に 2 の信号を届けたいそうです。条件の式と、すべての入力の組の表し方はどれですか？',gateLightTrials.shifted.choices,gateLightTrials.shifted.answer,'目的の出力を作る一組に、どの門にも信号を出さない組を足せます。'),operationTrial:'msf-null-shifted'},
+   {...scenario('再び二つを静めます。(1,−1,0) と (0,0,1) の基底のうち、前者を二本の和 (1,−1,1) に取り替えます。基底と、作れる空間の次元はどうなりますか？',gateLightTrials.dimension.choices,gateLightTrials.dimension.answer,'新しい二本からも元の二本を作ることができます。基底に含まれる矢印の数は同じです。'),operationTrial:'msf-null-dimension'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

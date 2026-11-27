@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
 import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
 import {drawLanternSchedule,harborWorkTrials} from './harbor-work-span.js';
@@ -4908,6 +4909,7 @@ function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(butto
  const id=button.dataset.newQuest;state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
 });}
 function newActivity(id,scenario,selected,index){
+ if(id==='garden-nullspace-lights')return gateMatrixMarkup(scenario.operationTrial);
  if(scenario?.operationTrial==='hci-plan-count')return signPlanTallyMarkup();
  if(id==='guide-study-findings')return findingNotesMarkup(scenario.operationTrial);
  if(scenario?.operationTrial==='ar-memory-technology')return memoryTechnologyMarkup();
@@ -4962,6 +4964,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-null-homogeneous':{button:'garden-nullspace-lights-trial',label:'二つの門の式を作る',success:'表から同次の連立方程式を作れました',run:gateLightTrials.homogeneous.run},
+ 'msf-null-sample':{button:'garden-nullspace-lights-trial',label:'選んだ灯りで信号を出す',success:'二つの信号が零になる組を選べました',run:gateLightTrials.sample.run},
+ 'msf-null-line':{button:'garden-nullspace-lights-trial',label:'表した解を式に当てはめる',success:'一つの値を使ってすべての解を表せました',run:gateLightTrials.line.run},
+ 'msf-null-plane':{button:'garden-nullspace-lights-trial',label:'選んだ矢印から解を作る',success:'独立な二本の矢印で全体を作れました',run:gateLightTrials.plane.run},
+ 'msf-null-perpendicular':{button:'garden-nullspace-lights-trial',label:'行との内積を確かめる',success:'零空間と行が張る空間の関係を確かめました',run:gateLightTrials.perpendicular.run},
+ 'msf-null-shifted':{button:'garden-nullspace-lights-trial',label:'指定の信号を送る',success:'一つの入力をずらして解を表せました',run:gateLightTrials.shifted.run},
+ 'msf-null-dimension':{button:'garden-nullspace-lights-trial',label:'両方の基底を比べる',success:'基底を替えても次元は同じと分かりました',run:gateLightTrials.dimension.run},
  'msf-subspace-definition':{button:'garden-subspace-paths-trial',label:'必要な条件を確かめる',success:'部分空間を見分ける条件を選べました',run:subspaceTrials.definition.run},
  'msf-subspace-sets':{button:'garden-subspace-paths-trial',label:'六つの集まりを比べる',success:'条件を満たす集まりを見分けられました',run:subspaceTrials.sets.run},
  'msf-subspace-witness':{button:'garden-subspace-paths-trial',label:'矢印を実際に足す',success:'和が十字の道から外れる組を見つけました',run:subspaceTrials.witness.run},

@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'garden-nullspace-lights':['garden-subspace-paths'],
  'guide-study-findings':['guide-sign-study'],
  'garden-svdjourney-compare':['garden-svdjourney-turn','garden-svdjourney-flat'],
  'observatory-pcajourney-compare':['observatory-pcajourney-diagonal','observatory-pcajourney-horizontal'],
