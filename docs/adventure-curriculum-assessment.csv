@@ -1019,3 +1019,6 @@ SPD-Common:トピック:CS Core:1b-ii,guide-platform-budgets,検証済み,地図
 SPD-Common:トピック:CS Core:1b-iii,guide-platform-budgets,検証済み,保存用の地図と表示用の地図のサイズを区別し、64単位以内の開き方を選ぶ。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
 SPD-Common:トピック:CS Core:1b-iv,guide-platform-budgets,検証済み,圏外・再接続・応答消失を試し、端末での永続化と再送で３件を重複なく届ける。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
 SPD-Common:学習成果:CS Core:1,guide-platform-budgets,検証済み,代替評価。保存・メモリ・圏外と停止・電池・位置情報への許可の制約に合わせて複数の方法を選ぶ。自由な列挙は評価外。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1a,guide-platform-io,検証済み,光センサーの実習値をもとに灯の境目を置く。操作器の軸とボタンを区別し、入力の小さなゆれと振動による確認を試す。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1c,guide-platform-io,検証済み,有効な係の権限を確認し、配信停止中は時点付きで地図を残す。指示や測定が途切れた車を現地で止める。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1d,guide-platform-io,検証済み,表示灯とモーターへの出力を区別し、保存の成否と振動の有無に応じた触覚・文字の合図を比べる。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合

@@ -3569,13 +3569,13 @@ SF-SEP:学習成果:KA Core:1,SF,SF-SEP,学習成果,KA Core,1,知的財産権�
 SF-SEP:学習成果:KA Core:2,SF,SF-SEP,学習成果,KA Core,2,代表的ライセンスを列挙し違いを比較,部分,依頼269で MIT と GPL-3.0 の固定された条件を比較。自由な列挙、一般の解釈や組合せは未評価。,coverage-sf-sep.md,18,原典照合結果は監査記録参照
 SF-SEP:学習成果:KA Core:3,SF,SF-SEP,学習成果,KA Core,3,代表的なコンピュータ犯罪を列挙,未照合,犯罪の類型を列挙する教材と検証を確認できていない。,coverage-sf-sep.md,19,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1-本体,SPD,SPD-Common,トピック,CS Core,1-本体,Web・モバイル・ゲーム・ロボット・組込み・対話型の各開発プラットフォームの概要,検証済み,Web・モバイル、ゲーム・対話型、組込み・ロボットを３組で比べ、６つの用途に合う基盤を選ぶ。,coverage-spd-common.md,9,原典照合結果は監査記録参照・番号を要確認
-SPD-Common:トピック:CS Core:1a,SPD,SPD-Common,トピック,CS Core,1a,入力・センサー・操作・触覚機器,部分,219〜222 で光センサーの固定模型、351 で画面上の入力。実機や触覚機器は未評価。,coverage-spd-common.md,10,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1a,SPD,SPD-Common,トピック,CS Core,1a,入力・センサー・操作・触覚機器,検証済み,光センサーの実習値をもとに灯の境目を置く。操作器の軸とボタンを区別し、入力の小さなゆれと振動による確認を試す。,coverage-spd-common.md,10,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1b-i,SPD,SPD-Common,トピック,CS Core,1b-i,計算資源の制約,検証済み,５回の画面更新で毎回の上限を確かめ、近くの動作を維持する手を選ぶ。,coverage-spd-common.md,11,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1b-ii,SPD,SPD-Common,トピック,CS Core,1b-ii,保存資源の制約,検証済み,地図３枚と記録に必要な保存容量を比べ、48単位以内の方法を選ぶ。,coverage-spd-common.md,12,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1b-iii,SPD,SPD-Common,トピック,CS Core,1b-iii,メモリの制約,検証済み,保存用の地図と表示用の地図のサイズを区別し、64単位以内の開き方を選ぶ。,coverage-spd-common.md,13,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1b-iv,SPD,SPD-Common,トピック,CS Core,1b-iv,通信の制約,検証済み,圏外・再接続・応答消失を試し、端末での永続化と再送で３件を重複なく届ける。,coverage-spd-common.md,14,原典照合結果は監査記録参照
-SPD-Common:トピック:CS Core:1c,SPD,SPD-Common,トピック,CS Core,1c,安全性・可用性・耐障害性などの要件,部分,353 は復旧と訓練の固定例。全プラットフォームの要件は未評価。,coverage-spd-common.md,15,原典照合結果は監査記録参照
-SPD-Common:トピック:CS Core:1d,SPD,SPD-Common,トピック,CS Core,1d,出力・駆動・触覚機器,部分,219 はセンサーから角度指示を出す固定模型。実機と触覚機器は未評価。,coverage-spd-common.md,16,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1c,SPD,SPD-Common,トピック,CS Core,1c,安全性・可用性・耐障害性などの要件,検証済み,有効な係の権限を確認し、配信停止中は時点付きで地図を残す。指示や測定が途切れた車を現地で止める。,coverage-spd-common.md,15,原典照合結果は監査記録参照
+SPD-Common:トピック:CS Core:1d,SPD,SPD-Common,トピック,CS Core,1d,出力・駆動・触覚機器,検証済み,表示灯とモーターへの出力を区別し、保存の成否と振動の有無に応じた触覚・文字の合図を比べる。,coverage-spd-common.md,16,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:2,SPD,SPD-Common,トピック,CS Core,2,固有 API と従来のアプリ構築,部分,354 の通信断と再送の固定模型。実 API によるプログラミングとの比較は未評価。,coverage-spd-common.md,17,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:3,SPD,SPD-Common,トピック,CS Core,3,プラットフォーム向け言語の概要,部分,1289で Web の HTML・CSS・JavaScript の固定例を比較。他のプラットフォームの言語や実際の記述は未評価。,coverage-spd-common.md,18,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:4,SPD,SPD-Common,トピック,CS Core,4,プラットフォームの制約・要件下でのプログラミング,部分,356 で固定の通信・待ち時間制約を比較。実際のプログラムと安全性は未評価。,coverage-spd-common.md,19,原典照合結果は監査記録参照

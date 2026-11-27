@@ -1,3 +1,4 @@
+import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {runForgeCheckedRestart,runForgeRecoveryPair,runForgeReserveDisk,runForgeReserveMemory,runForgeRtos,runForgeSafeOutput,runForgeWatchdogProgress,runForgeWatchdogTimeout} from './forge-realtime-recovery.js';
@@ -4918,6 +4919,13 @@ const operationTrials={
  'spd-platform-memory':{button:'guide-platform-budgets-trial',label:'切替えに使うメモリを調べる',success:'メモリに収まるように地図を表示できました',run:platformTrials.memory.run},
  'spd-platform-connection':{button:'guide-platform-budgets-trial',label:'山道を歩き、札を送る',success:'３枚の札が重複せずに届きました',run:platformTrials.connection.run},
  'spd-platform-mobile':{button:'guide-platform-budgets-trial',label:'曲がり角の位置を調べる',success:'電池の範囲で位置を調べ、地図からも選べました',run:platformTrials.mobile.run},
+ 'spd-io-sensor':{button:'guide-platform-io-trial',label:'日陰と日なたで灯を試す',success:'日陰で灯がともり、日なたでは消えました',run:platformIOTrials.sensor.run},
+ 'spd-io-control':{button:'guide-platform-io-trial',label:'操作器のゆれと方向を試す',success:'ゆれには反応せず、倒した方向に切り替わりました',run:platformIOTrials.control.run},
+ 'spd-io-actuator':{button:'guide-platform-io-trial',label:'障害物の手前で止まるか試す',success:'車は障害物の手前で止まりました',run:platformIOTrials.actuator.run},
+ 'spd-io-haptic':{button:'guide-platform-io-trial',label:'保存の成否と合図を試す',success:'振動の有無にかかわらず保存結果が伝わりました',run:platformIOTrials.haptic.run},
+ 'spd-io-access':{button:'guide-platform-io-trial',label:'３人から道案内の変更を頼む',success:'変更できるのは有効な権限を持つ係だけでした',run:platformIOTrials.access.run},
+ 'spd-io-uptime':{button:'guide-platform-io-trial',label:'最新情報が途切れた場合を試す',success:'地図を見られ、いつの情報かも分かりました',run:platformIOTrials.uptime.run},
+ 'spd-io-tolerance':{button:'guide-platform-io-trial',label:'通信断と測定不能を試す',success:'どちらの不調でも車が現地で止まりました',run:platformIOTrials.tolerance.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

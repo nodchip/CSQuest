@@ -1,3 +1,4 @@
+import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {checkedRestartCards,diskReservationCards,recoveryPairCards,reserveMemoryCards,rtosPreemptCards,safeOutputCards,watchdogProgressCards,watchdogTimeoutCards} from './forge-realtime-recovery.js';
@@ -1918,6 +1919,19 @@ export const newEntrances={
    {...scenario('画面で使える作業メモリは64単位です。案内の道具自体が24単位、表示用に広げた地図は１枚18単位を使います。見たい地図を１枚ずつ表示するには、どれを開いておきますか？',platformTrials.memory.choices,[platformTrials.memory.answer],'表示に必要な１枚だけを広げます。保存した別の地図は、必要になったら切り替えられます。'),operationTrial:'spd-platform-memory'},
    {...scenario('山道で甲・乙・丙の３枚を記録します。圏外の途中で端末が作業を止めます。再接続して送信に成功しても受領の返事が途中で消えることがあります。すべてを案内所で１回ずつ受け取るには？',platformTrials.connection.choices,[platformTrials.connection.answer],'端末の保存領域に残し、同じ番号の受領を確認するまで再送します。案内所では番号で重複をまとめます。'),operationTrial:'spd-platform-connection'},
    {...scenario('曲がり角２か所で位置を調べます。１回で電池を２単位使い、位置を調べるのに使える分は計６単位です。位置情報の利用を許可しない人も、地図で場所を選べるようにするには？',platformTrials.mobile.choices,[platformTrials.mobile.answer],'位置を読むのは必要な場面に絞り、位置の利用を許可していない人には地図上で選べる方法を残します。'),operationTrial:'spd-platform-mobile'},
+  ]},
+ 'guide-platform-io':{region:'guide',title:'案内道具の反応を確かめる',goal:'入力と合図を対応させ、不調や権限の違いに備える',person:'marta',
+  endingAlt:'荷運び車が障害物の手前で止まり、マルタと旅人が案内道具の表示を確かめる',
+  intro:'道案内の道具を、明るさや操作に合わせて動かせるか試しましょう。通信や測定が止まったときの知らせも用意しておきたいわ。',
+  lesson:'入力機器は操作や周囲の状態を読み取り、出力機器は表示や振動、機械の動きを返します。セキュリティは許された操作を守り、可用性は必要な機能を使えるようにします。障害が起きたら、残せる機能と止める動作を決めておきます。',
+  scenarios:[
+   {...scenario('光センサーの試験です。日陰の測定値は30・28・33、日なたは71・74・70でした。日陰の３回すべてで灯をともし、日なたでは毎回消すには、どの境目を使いますか？',platformIOTrials.sensor.choices,[platformIOTrials.sensor.answer],'二つの試験の値の間に境目を置きます。'),operationTrial:'spd-io-sensor'},
+   {...scenario('左右に倒す操作器で地図を選びます。中心に手を置いているときの小さなゆれは無視し、右に倒したら次の地図、左なら前の地図を出します。どの読み方が合いますか？',platformIOTrials.control.choices,[platformIOTrials.control.answer],'中立の近くは反応させず、しっかり倒したときの方向を読みます。'),operationTrial:'spd-io-control'},
+   {...scenario('荷運び車のセンサーは前の障害物までの距離を測ります。距離が１以下なら車を止め、そばの係へ表示灯で知らせます。何に指示を出しますか？',platformIOTrials.actuator.choices,[platformIOTrials.actuator.answer],'車輪を回す出力と、係のための表示をそれぞれ更新します。'),operationTrial:'spd-io-actuator'},
+   {...scenario('地図を保存できたことを、手で感じる合図でも知らせたいそうです。保存に失敗することや、振動を切っている人も考えます。どの合図にしますか？',platformIOTrials.haptic.choices,[platformIOTrials.haptic.answer],'保存が済んでから振動を返します。文字でも結果を確かめられます。'),operationTrial:'spd-io-haptic'},
+   {...scenario('案内に載せる入口を係が切り替えます。地図はだれでも読めますが、変更は現在ログインしている係に限ります。変更を受け付ける仕組みは？',platformIOTrials.access.choices,[platformIOTrials.access.answer],'案内を変更する側で、ログインが有効かと変更の権限があるかを確かめます。'),operationTrial:'spd-io-access'},
+   {...scenario('最新の地図を届ける窓口が一時停止しています。案内所には時刻０に確認した地図が残っています。道順の閲覧を続けつつ、最新の通行状況を誤って知らせないには？',platformIOTrials.uptime.choices,[platformIOTrials.uptime.answer],'以前の地図だと分かるように表示します。現在の通行状況は未確認と伝えます。'),operationTrial:'spd-io-uptime'},
+   {...scenario('荷運び車は、新しい指示が２刻ない場合か、距離を測れなくなった場合には進まないようにします。通信断やセンサーの不調にも備えるには？',platformIOTrials.tolerance.choices,[platformIOTrials.tolerance.answer],'通信が切れると、案内所からの停止の指示も届きません。車の側で指示の古さと測定を確かめます。'),operationTrial:'spd-io-tolerance'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

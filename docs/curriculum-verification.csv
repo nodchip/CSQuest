@@ -436,3 +436,6 @@ SPD-Common:topic:cs-core:1.b.ii,guide-platform-budgets,docs/guide-platform-budge
 SPD-Common:topic:cs-core:1.b.iii,guide-platform-budgets,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,docs/guide-platform-budgets-audit.md
 SPD-Common:topic:cs-core:1.b.iv,guide-platform-budgets,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,docs/guide-platform-budgets-audit.md
 SPD-Common:outcome:cs-core:1,guide-platform-budgets,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,docs/guide-platform-budgets-audit.md
+SPD-Common:topic:cs-core:1.a,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
+SPD-Common:topic:cs-core:1.c,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
+SPD-Common:topic:cs-core:1.d,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
