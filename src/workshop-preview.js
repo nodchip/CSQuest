@@ -96,6 +96,7 @@ import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
+import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5153,6 +5154,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-flow-rounds-reach':{button:'workshop-flow-rounds-trial',label:'前向きに届く定義を集める',success:'二つの定義が条件へ届くことを確かめられました。',run:workshopFlowRoundsTrials.reach.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-flow-rounds-life':{button:'workshop-flow-rounds-trial',label:'後向きに使う値を調べる',success:'最後で必要な値をさかのぼり、初期化の前でxが要らないと分かりました。',run:workshopFlowRoundsTrials.life.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-flow-rounds-rounds':{button:'workshop-flow-rounds-trial',label:'変化がなくなるまで繰り返す',success:'戻る道で届く定義が増えた後、更新が安定することを確かめられました。',run:workshopFlowRoundsTrials.rounds.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-flow-rounds-direction':{button:'workshop-flow-rounds-trial',label:'前向きと後向きの解析を比べる',success:'何を調べるかでたどる向きが違うと分かりました。',run:workshopFlowRoundsTrials.direction.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-possible-aliases-summary':{button:'workshop-possible-aliases-trial',label:'指し先と種類の候補集合を作る',success:'二つの記録の種類と、指し得る箱をまとめられました。',run:workshopPossibleAliasesTrials.summary.run,draw:drawNoticeLogicTable},
  'fpl-workshop-possible-aliases-program':{button:'workshop-possible-aliases-trial',label:'近似の集合と決まった順の実行を比べる',success:'候補の集合と、実行中に得た指し先を区別できました。',run:workshopPossibleAliasesTrials.program.run,draw:drawNoticeLogicTable},
  'fpl-workshop-possible-aliases-pairs':{button:'workshop-possible-aliases-trial',label:'候補の重なりから別名を探す',success:'同じ場所を指す可能性のある組を見つけられました。',run:workshopPossibleAliasesTrials.pairs.run,draw:drawNoticeLogicTable},

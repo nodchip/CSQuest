@@ -96,6 +96,7 @@ import {workshopEnergyBalanceTrials} from './workshop-energy-balance.js';
 import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js';
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
+import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5062,6 +5063,16 @@ export const newEntrances={
    {...scenario('今度は決まった順に処理します。qへ番地を写した後にpをBへ変えると、qはどこを指しますか？',workshopPossibleAliasesTrials.program.choices,[workshopPossibleAliasesTrials.program.answer],'どの時点で番地を写したか追います。'),operationTrial:'fpl-workshop-possible-aliases-program'},
    {...scenario('pは条件でAまたはBを指し、AとBは異なる箱です。どの二つなら、同じ場所を読み書きする可能性がありますか？',workshopPossibleAliasesTrials.pairs.choices,[workshopPossibleAliasesTrials.pairs.answer],'参照先の候補集合を比べます。'),operationTrial:'fpl-workshop-possible-aliases-pairs'},
    {...scenario('Aから3を読んだ後、pを使って9を書きます。pがAの場合とBの場合で、続けてAを読む値はどうなりますか？',workshopPossibleAliasesTrials.reads.choices,[workshopPossibleAliasesTrials.reads.answer],'書いた場所が以前読んだ場所と同じかを見ます。'),operationTrial:'fpl-workshop-possible-aliases-reads'},
+  ]},
+ 'workshop-flow-rounds':{region:'workshop',title:'書いた値が届く先と、あとで必要な値を調べる',goal:'同じ繰返しの道を、前にも後ろにもたどろう。',person:'lira',
+  endingAlt:'旅人とリラが輪になった作業台を進み、後で使う小さな真鍮の部品を手渡す。',
+  intro:'初めにxを作り、繰返しで作り直します。終了の仕事ではxを使います。どこから値が届くかと、どの値を使う前に残す必要があるかを別々に調べてください。',
+  lesson:'データフロー解析では、ブロックの間で情報を伝えます。到達定義は前に書いた値を次へ伝える前向きの解析です。生存変数は後ろで使う値を前に知らせる後向きの解析です。繰返しの戻り道がある場合は、調べ直しても情報が変わらなくなるまで続けます。',
+  scenarios:[
+   {...scenario('初期化がxを書き、繰返しでもxを書きます。最初に条件を見る場合と、繰返しから戻る場合に、どの定義が届きますか？',workshopFlowRoundsTrials.reach.choices,[workshopFlowRoundsTrials.reach.answer],'初めに入る道と、反復の後で戻る道の両方を見ます。'),operationTrial:'fpl-workshop-flow-rounds-reach'},
+   {...scenario('終了でxを使います。条件ではnを読みます。どの値を前の位置で保つ必要があり、初期化の前のxは必要ですか？',workshopFlowRoundsTrials.life.choices,[workshopFlowRoundsTrials.life.answer],'その値が次に読まれるか、読まれる前に上書きされるかを考えます。'),operationTrial:'fpl-workshop-flow-rounds-life'},
+   {...scenario('最初の一巡のあとに、繰返しで作られた定義が戻ってきます。どの時点で解析を終えますか？',workshopFlowRoundsTrials.rounds.choices,[workshopFlowRoundsTrials.rounds.answer],'情報が追加されたら、次の場所でも変わる可能性があります。'),operationTrial:'fpl-workshop-flow-rounds-rounds'},
+   {...scenario('到達定義と生存変数では、知りたいことと情報を集める向きがどう違いますか？',workshopFlowRoundsTrials.direction.choices,[workshopFlowRoundsTrials.direction.answer],'先に書いた場所と、後で使う場所を分けます。'),operationTrial:'fpl-workshop-flow-rounds-direction'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
