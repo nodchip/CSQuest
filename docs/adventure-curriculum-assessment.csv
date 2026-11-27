@@ -1332,3 +1332,4 @@ MSF-Discrete:学習成果:CS Core:7a,garden-path-graphs,検証済み,有向・�
 MSF-Discrete:学習成果:CS Core:7b,garden-path-graphs,検証済み,同じ有向グラフで幅・深さ優先の訪問順を構成し、二分木の先行・中間・後行順を照合。716 で走査順も構成。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:7c,garden-path-graphs,検証済み,片方向で時間を持つ通信、フォルダー階層、相互承認の関係に、頂点と辺の意味を割り当てる。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:7d,garden-path-graphs,検証済み,キューとスタックでの探索、根付き木の構造的帰納、二歩で到達する歩き方の数え上げを操作。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:8,garden-growth-orders,検証済み,正確な作業回数、上下界と開始点、O・Ω・Θ・o、棚の回数の逆転、最良・最悪の測り方を選んで検証。,docs/garden-growth-orders-audit.md,tests/garden-growth-orders.test.js,実装時の教材照合

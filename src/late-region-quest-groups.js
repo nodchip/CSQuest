@@ -69,6 +69,7 @@ const prerequisites={
  'observatory-wind-records':['observatory-forecast-tools'],
  'observatory-curve-fit':['observatory-brightness-inference'],
  'garden-loan-logic':['garden-notice-logic'],
+ 'garden-growth-orders':['garden-path-graphs'],
  'observatory-lens-balance':['observatory-beam-gradient'],
  'observatory-stream-integrals':['observatory-pulse-rates'],
  'observatory-sample-plans':['observatory-pattern-summary'],

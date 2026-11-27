@@ -47,6 +47,7 @@ import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
 import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
 import {gardenLoanTrials} from './garden-loan-logic.js';
 import {gardenGraphTrials} from './garden-path-graphs.js';
+import {gardenGrowthTrials} from './garden-growth-orders.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5011,6 +5012,12 @@ const operationTrials={
  'msf-garden-graph-trees':{button:'garden-path-graphs-trial',label:'三つの木の走査を見分ける',success:'根と左右の枝を記録する順を確かめられました',run:gardenGraphTrials.trees.run,draw:drawNoticeLogicTable},
  'msf-garden-graph-models':{button:'garden-path-graphs-trial',label:'三つの現実の関係からモデルを選ぶ',success:'三つの場面で必要な関係を残せました',run:gardenGraphTrials.models.run},
  'msf-garden-graph-proof':{button:'garden-path-graphs-trial',label:'部分木から辺の数の証明を組み立てる',success:'部分木の性質から木全体の辺を数えられました',run:gardenGraphTrials.proof.run,draw:drawNoticeLogicTable},
+ 'msf-garden-growth-exact':{button:'garden-growth-orders-trial',label:'札の枚数から回数を計算する',success:'数えた三種類の作業を足せました',run:gardenGrowthTrials.exact.run,draw:drawNoticeLogicTable},
+ 'msf-garden-growth-bounds':{button:'garden-growth-orders-trial',label:'上界と下界の係数を試す',success:'選んだ係数で回数を挟めました',run:gardenGrowthTrials.bounds.run,draw:drawNoticeLogicTable},
+ 'msf-garden-growth-quantifiers':{button:'garden-growth-orders-trial',label:'上界に使う条件を確かめる',success:'係数と開始点を固定して上界を示せました',run:gardenGrowthTrials.quantifiers.run},
+ 'msf-garden-growth-tight':{button:'garden-growth-orders-trial',label:'上界と増え方の違いを調べる',success:'上界の広さと Θ の意味を区別できました',run:gardenGrowthTrials.tight.run},
+ 'msf-garden-growth-crossover':{button:'garden-growth-orders-trial',label:'二種類の棚で回数が逆転する所を調べる',success:'枚数が増えたあとの回数の違いを説明できました',run:gardenGrowthTrials.crossover.run,draw:drawNoticeLogicTable},
+ 'msf-garden-growth-cases':{button:'garden-growth-orders-trial',label:'同じ方法で対象の位置を変えて比べる',success:'回数を比べる条件を区別できました',run:gardenGrowthTrials.cases.run,draw:drawNoticeLogicTable},
  'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
  'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
  'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},

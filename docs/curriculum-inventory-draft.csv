@@ -2190,7 +2190,7 @@ MSF-Discrete:トピック:CS Core / KA Core:4,MSF,MSF-Discrete,トピック,CS C
 MSF-Discrete:トピック:CS Core / KA Core:5,MSF,MSF-Discrete,トピック,CS Core / KA Core,5,合同算術,検証済み,正負の代表、加減乗算、累乗、逆元と解の有無を庭園の灯りの輪で試す。[教材監査](endgame-modulo-wheel-audit.md)。,coverage-msf-discrete.md,13,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:6,MSF,MSF-Discrete,トピック,CS Core / KA Core,6,論理、真理値表、推論、標準形、述語論理,検証済み,配達の条件と袋の二件で、結合子・含意・標準形、対象の量化、命題と述語の推論、反例を比較。,coverage-msf-discrete.md,14,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:7,MSF,MSF-Discrete,トピック,CS Core / KA Core,7,グラフの基本定義,検証済み,庭の片道で有向辺、道、閉路、孤立点を調べ、木・重み・多重辺の意味を説明。,coverage-msf-discrete.md,15,原典照合結果は監査記録参照
-MSF-Discrete:トピック:CS Core / KA Core:8,MSF,MSF-Discrete,トピック,CS Core / KA Core,8,オーダー記法,部分,334・335で増大と上界の固定例。一般の漸近的な証明は未評価。,coverage-msf-discrete.md,16,原典照合結果は監査記録参照
+MSF-Discrete:トピック:CS Core / KA Core:8,MSF,MSF-Discrete,トピック,CS Core / KA Core,8,オーダー記法,検証済み,正確な作業回数、上下界と開始点、O・Ω・Θ・o、棚の回数の逆転、最良・最悪の測り方を選んで検証。,coverage-msf-discrete.md,16,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1a,MSF,MSF-Discrete,学習成果,CS Core,1a,集合・関係・関数の用語を例で説明,ゲーム内の代替評価を検証済み,元と部分集合、関係と関数、定義域・終域・値域を札と配達の規則で選ぶ。,coverage-msf-discrete.md,22,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1b,MSF,MSF-Discrete,学習成果,CS Core,1b,集合・関数・関係の操作,ゲーム内の代替評価を検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,coverage-msf-discrete.md,23,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1c,MSF,MSF-Discrete,学習成果,CS Core,1c,具体例をモデルに対応づけ解釈,ゲーム内の代替評価を検証済み,花の種類を集合、村と許される色を関係、色別の時刻と村別の色を合成可能な関数として扱う。,coverage-msf-discrete.md,24,原典照合結果は監査記録参照
