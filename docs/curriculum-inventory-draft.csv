@@ -2245,11 +2245,11 @@ MSF-Linear:学習成果:KA Core:3c,MSF,MSF-Linear,学習成果,KA Core,3c,拡大
 MSF-Linear:学習成果:KA Core:3d,MSF,MSF-Linear,学習成果,KA Core,3d,行列の言葉で線形系を解く,ゲーム内の代替評価を検証済み,ピボットと自由変数を読み、唯一解・パラメーター付きの解・解なしを選ぶ。,coverage-msf-linear.md,32,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3e,MSF,MSF-Linear,学習成果,KA Core,3e,文章題を線形方程式へ翻訳,部分,依頼1202で２種類の袋と２種類の物資から係数を選び、袋数を元の報告と照合。任意の文章や自由な定式化は未評価。,coverage-msf-linear.md,33,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:3f,MSF,MSF-Linear,学習成果,KA Core,3f,ガウス消去,ゲーム内の代替評価を検証済み,ピボット候補が０の場合に行を交換し、ガウス・ジョルダン法の札で上と下の係数を消す。,coverage-msf-linear.md,34,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4a,MSF,MSF-Linear,学習成果,KA Core,4a,部分空間の定義,部分,1067で実平面の４集合について原点と加算・実数倍での閉性を比較。任意のベクトル空間や自由な説明は未評価。,coverage-msf-linear.md,35,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4b,MSF,MSF-Linear,学習成果,KA Core,4b,部分空間の例,部分,297で２本の従属ベクトルが作る直線を扱う。一般の例は未評価。,coverage-msf-linear.md,36,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4c,MSF,MSF-Linear,学習成果,KA Core,4c,部分空間・ベクトル空間の基本性質,部分,1067で原点・加算・実数倍の閉性を比較。その他の性質や一般の証明は未評価。,coverage-msf-linear.md,37,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4d,MSF,MSF-Linear,学習成果,KA Core,4d,部分集合が部分空間か判定,部分,1067で実平面の４集合の判定と反例を操作し、直線について任意の実数を用いた理由を確認。任意の集合や独力での証明は未評価。,coverage-msf-linear.md,38,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:4e,MSF,MSF-Linear,学習成果,KA Core,4e,抽象ベクトル空間の基底の存在,未照合,対応する依頼は未確認。,coverage-msf-linear.md,39,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4a,MSF,MSF-Linear,学習成果,KA Core,4a,部分空間の定義,ゲーム内の代替評価を検証済み,同じ演算を引き継ぐ部分集合で、零、加算と任意の実数倍に閉じている条件を選ぶ。,coverage-msf-linear.md,35,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4b,MSF,MSF-Linear,学習成果,KA Core,4b,部分空間の例,ゲーム内の代替評価を検証済み,原点を通る直線、零だけの集合、平面全体を選び、それぞれで閉性が保たれることを確かめる。,coverage-msf-linear.md,36,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4c,MSF,MSF-Linear,学習成果,KA Core,4c,部分空間・ベクトル空間の基本性質,ゲーム内の代替評価を検証済み,部分空間で −1 倍と加算を組み合わせて差もその中に残ることを判断する。,coverage-msf-linear.md,37,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4d,MSF,MSF-Linear,学習成果,KA Core,4d,部分集合が部分空間か判定,ゲーム内の代替評価を検証済み,零の欠落、負のスカラーで外れる例、和の反例を区別し、直線の閉性は任意の実数で確かめる。,coverage-msf-linear.md,38,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:4e,MSF,MSF-Linear,学習成果,KA Core,4e,抽象ベクトル空間の基底の存在,ゲーム内の代替評価を検証済み,有限の生成集合から従属な札を外す。全多項式の無限の基底と、極大な独立集合が張る理由を選ぶ。自由な証明は評価外。,coverage-msf-linear.md,39,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4f,MSF,MSF-Linear,学習成果,KA Core,4f,基底に対する座標,ゲーム内の代替評価を検証済み,同じ矢印を別の二つの基底で作り、各基底の係数が異なることを確かめる。,coverage-msf-linear.md,40,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4g,MSF,MSF-Linear,学習成果,KA Core,4g,有限次元空間の基底と次元,部分,297で平面の独立な２本を操作。一般の計算は未評価。,coverage-msf-linear.md,41,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:4h,MSF,MSF-Linear,学習成果,KA Core,4h,生成集合,ゲーム内の代替評価を検証済み,任意の実数係数で成分が相等しくなる二本と、平面の任意の成分を作れる二本の例を比較する。,coverage-msf-linear.md,42,原典照合結果は監査記録参照

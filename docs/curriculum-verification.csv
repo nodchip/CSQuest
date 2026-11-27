@@ -599,3 +599,8 @@ MSF-Linear:outcome:ka-core:4.h,garden-spanjourney-outside,docs/msf-linear-operat
 MSF-Linear:outcome:ka-core:4.i,garden-spanjourney-repeat,docs/msf-linear-operations-audit.md,tests/endgame-span-journey.test.js,docs/msf-linear-operations-audit.md
 MSF-Linear:outcome:ka-core:7.a,garden-eigenjourney-stretch,docs/msf-linear-operations-audit.md,tests/endgame-eigen-journey.test.js,docs/msf-linear-operations-audit.md
 MSF-Linear:outcome:ka-core:7.b,garden-eigenjourney-flatten,docs/msf-linear-operations-audit.md,tests/endgame-eigen-journey.test.js,docs/msf-linear-operations-audit.md
+MSF-Linear:outcome:ka-core:4.a,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
+MSF-Linear:outcome:ka-core:4.b,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
+MSF-Linear:outcome:ka-core:4.c,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
+MSF-Linear:outcome:ka-core:4.d,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md
+MSF-Linear:outcome:ka-core:4.e,garden-subspace-paths,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,docs/garden-subspace-paths-audit.md

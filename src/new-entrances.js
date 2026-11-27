@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {subspaceTrials} from './garden-subspace-paths.js';
 import {harborScalingTrials} from './harbor-scaling-tides.js';
 import {harborWorkTrials} from './harbor-work-span.js';
 import {signPlanTrials} from './guide-study-plan.js';
@@ -2264,6 +2265,19 @@ export const newEntrances={
    {...scenario('新しい端末はどれも USB-C の端子を持ちます。片方は充電とデータだけ、もう片方は DisplayPort Alt Mode にも対応します。DisplayPort 入力の表示器をつなぐには？',gardenDisplayTrials.usb.choices,[gardenDisplayTrials.usb.answer],'差し口の形が同じでも、映像を運ぶ機能があるかは仕様で確かめます。'),operationTrial:'git-display-usb'},
    {...scenario('表示器と端末は、下の３条件で映像を扱えます。１画素は24ビット。ここでつなぐ機器では、映像の画素データだけに毎秒15ギガビットを使えます。収まる中で解像度が高い条件は？',gardenDisplayTrials.rate.choices,[gardenDisplayTrials.rate.answer],'１秒に送る画素数は、横 × 縦 × 更新回数です。さらに１画素のビット数を掛けます。'),operationTrial:'git-display-rate'},
    {...scenario('別の表示器には、扱える解像度と更新の速さを伝える記録（EDID）があります。途中に入れた機器で容量も変わりました。つないで表示できる条件をどう決めますか？',gardenDisplayTrials.edid.choices,[gardenDisplayTrials.edid.answer],'表示器の記録で候補を知り、送信側の出力と途中の機器が運べる量も確かめます。'),operationTrial:'git-display-edid'},
+  ]},
+ 'garden-subspace-paths':{region:'garden',title:'組み合わせても道から外れない光を探す',goal:'光の矢印や多項式の集合が、どんな操作をしても保たれるか確かめる',person:'nagi',
+  endingAlt:'ナギと仲間が星のしるしを通る斜めの道に二つの灯りを置く',
+  intro:'庭の小道に灯りを並べたいんだ。灯りの場所を矢印で表して、二本を足したり、長さを変えたりしても同じ道に残る場所を探そう。',
+  lesson:'部分空間は、もとの空間と同じ加算や実数倍を行ってもその中に留まります。基底は、互いに独立で、組み合わせると全体を作れる一組です。同じ考え方を平面の矢印にも多項式にも使えます。',
+  scenarios:[
+   {...scenario('庭の中央を原点にし、そこからの場所を矢印で表します。平面の矢印の一部を集め、もとの加算と実数倍がその中でできるようにするには、どの条件を確かめますか？',subspaceTrials.definition.choices,subspaceTrials.definition.answer,'零を含み、足した結果と、正負を含むどの実数倍の結果もその中に残ります。'),operationTrial:'msf-subspace-definition'},
+   {...scenario('六つの集まりのうち、原点・加算・実数倍の条件をすべて満たすものを選びましょう。たまたまうまくいく矢印だけで判断せず、矢印の集まり全体について考えます。',subspaceTrials.sets.choices,subspaceTrials.sets.answer,'原点を通る斜めの直線、零ベクトルだけ、平面全体はどれも条件を満たします。'),operationTrial:'msf-subspace-sets'},
+   {...scenario('十字の道には、横か縦の少なくとも一方が０の矢印があります。加えるときの条件を満たさないことが分かる組を一つ選び、実際に足しましょう。',subspaceTrials.witness.choices,subspaceTrials.witness.answer,'二つの矢印の両方が十字にあり、足した矢印だけが十字の外になる組を選びます。'),operationTrial:'msf-subspace-witness'},
+   {...scenario('同じ部分空間にある二つの矢印について、片方からもう一方を引いた矢印も必ずその中にあると言えますか？',subspaceTrials.difference.choices,subspaceTrials.difference.answer,'片方を −1 倍してから、もとの矢印と足すことができます。'),operationTrial:'msf-subspace-difference'},
+   {...scenario('灯りの強さを実係数の二次以下の多項式で表します。1、x、x²、0、1+x の札で全部の式を作れます。最初の三枚を残して、ほかの札から作れるものを外すと？',subspaceTrials.finite.choices,subspaceTrials.finite.answer,'0 と 1+x は残る札の組合せで作れます。'),operationTrial:'msf-subspace-finite'},
+   {...scenario('二次までという制限を外し、どの次数の実係数多項式も同じように作りたいそうです。独立な札を組み合わせて、どの式も作るにはどうしますか？',subspaceTrials.infinite.choices,subspaceTrials.infinite.answer,'すべての非負整数の次数の札を用意し、一つの式には必要な有限個を使います。'),operationTrial:'msf-subspace-infinite'},
+   {...scenario('あるベクトル空間に、独立な矢印や式の組があり、別のものを一つでも加えると独立でなくなるとします。その組からすべてのベクトルを作れると考えてよいのはなぜですか？',subspaceTrials.maximal.choices,subspaceTrials.maximal.answer,'もし作れないベクトルがあれば、それを加えたときにも独立のままです。'),operationTrial:'msf-subspace-maximal'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

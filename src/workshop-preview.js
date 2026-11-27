@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {subspaceTrials} from './garden-subspace-paths.js';
 import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
 import {drawLanternSchedule,harborWorkTrials} from './harbor-work-span.js';
 import {drawSignAssignments,signPlanTallyMarkup,signPlanTrials} from './guide-study-plan.js';
@@ -4961,6 +4962,13 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-subspace-definition':{button:'garden-subspace-paths-trial',label:'必要な条件を確かめる',success:'部分空間を見分ける条件を選べました',run:subspaceTrials.definition.run},
+ 'msf-subspace-sets':{button:'garden-subspace-paths-trial',label:'六つの集まりを比べる',success:'条件を満たす集まりを見分けられました',run:subspaceTrials.sets.run},
+ 'msf-subspace-witness':{button:'garden-subspace-paths-trial',label:'矢印を実際に足す',success:'和が十字の道から外れる組を見つけました',run:subspaceTrials.witness.run},
+ 'msf-subspace-difference':{button:'garden-subspace-paths-trial',label:'引き算を組み立てる',success:'実数倍と加算で差を作れました',run:subspaceTrials.difference.run},
+ 'msf-subspace-finite':{button:'garden-subspace-paths-trial',label:'残した札で式を作る',success:'重複した札を外して基底を作れました',run:subspaceTrials.finite.run},
+ 'msf-subspace-infinite':{button:'garden-subspace-paths-trial',label:'どの次数まで作れるか確かめる',success:'各多項式を必要な有限個の札で作れました',run:subspaceTrials.infinite.run},
+ 'msf-subspace-maximal':{button:'garden-subspace-paths-trial',label:'足せる札が残っていないか考える',success:'独立で拡張できない組が全体を作ると分かりました',run:subspaceTrials.maximal.run},
  'pdc-tides-fixed':{button:'harbor-scaling-tides-trial',label:'６個のまま分担する',success:'荷物を固定して時間を比べられました',run:harborScalingTrials.fixed.run,draw:drawHarborScaling},
  'pdc-tides-limit':{button:'harbor-scaling-tides-trial',label:'人数を増やしたときの限界を調べる',success:'準備と一個の作業時間が残ると分かりました',run:harborScalingTrials.limit.run},
  'pdc-tides-scaled':{button:'harbor-scaling-tides-trial',label:'人数に合わせて荷物を増やす',success:'一人あたりの荷物を固定して比べられました',run:harborScalingTrials.scaled.run,draw:drawHarborScaling},

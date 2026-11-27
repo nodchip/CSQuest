@@ -1176,3 +1176,8 @@ MSF-Linear:学習成果:KA Core:4h,garden-spanjourney-outside,検証済み,任�
 MSF-Linear:学習成果:KA Core:4i,garden-spanjourney-repeat,検証済み,比例した矢印では同じ値を作る係数が複数あり、差を取ると零になる。一方、標準基底では零を作る係数が両方零と確認する。,docs/msf-linear-operations-audit.md,tests/endgame-span-journey.test.js,現行の冒険で再検証
 MSF-Linear:学習成果:KA Core:7a,garden-eigenjourney-stretch,検証済み,伸縮と射影で各非零入力の方向を確認して倍率を求め、90度回転には非零の実固有ベクトルがないことを選ぶ。,docs/msf-linear-operations-audit.md,tests/endgame-eigen-journey.test.js,現行の冒険で再検証
 MSF-Linear:学習成果:KA Core:7b,garden-eigenjourney-flatten,検証済み,変換後が元の非零ベクトルの何倍かを判定する。非零の北の矢印を零へ射影すると固有値は０になる。,docs/msf-linear-operations-audit.md,tests/endgame-eigen-journey.test.js,現行の冒険で再検証
+MSF-Linear:学習成果:KA Core:4a,garden-subspace-paths,検証済み,同じ演算を引き継ぐ部分集合で、零、加算と任意の実数倍に閉じている条件を選ぶ。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4b,garden-subspace-paths,検証済み,原点を通る直線、零だけの集合、平面全体を選び、それぞれで閉性が保たれることを確かめる。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4c,garden-subspace-paths,検証済み,部分空間で −1 倍と加算を組み合わせて差もその中に残ることを判断する。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4d,garden-subspace-paths,検証済み,零の欠落、負のスカラーで外れる例、和の反例を区別し、直線の閉性は任意の実数で確かめる。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:4e,garden-subspace-paths,検証済み,有限の生成集合から従属な札を外す。全多項式の無限の基底と、極大な独立集合が張る理由を選ぶ。自由な証明は評価外。,docs/garden-subspace-paths-audit.md,tests/garden-subspace-paths.test.js,実装時の教材照合
