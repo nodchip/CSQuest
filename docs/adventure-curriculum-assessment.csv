@@ -1719,3 +1719,5 @@ FPL-Abstraction:トピック:KA Core:7,workshop-binding-paths,検証済み,Cの�
 FPL-Semantics:トピック:Non-core:3,workshop-binding-paths,検証済み,入れ子ブロックの宣言を使って参照位置から実際の宣言行を決める。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:4b,workshop-binding-paths,検証済み,定義前の参照を診断する固定の解析手順を選び、後から宣言した名前との違いを確かめる。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
 FPL-Semantics:学習成果:Non-core:2,workshop-binding-paths,検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,docs/workshop-binding-paths-audit.md,tests/workshop-binding-paths.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:9,workshop-shared-lanterns,検証済み,大域の保存値、別々のクロージャが持つ非局所の値、別名で共有する場所への変更を追跡する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:3,workshop-shared-lanterns,検証済み,連続呼び出しの隠れた依存を、明示の入力と戻り値を呼ぶ側がつなぐ設計で修正する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合

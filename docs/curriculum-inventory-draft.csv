@@ -1150,7 +1150,7 @@ FPL-Abstraction:トピック:KA Core:5,FPL,FPL-Abstraction,トピック,KA Core,
 FPL-Abstraction:トピック:KA Core:6,FPL,FPL-Abstraction,トピック,KA Core,6,可変・不変、コピーと再利用、部分計算と再計算,部分,590で版の共有、593で不変値と変更、777で結果の再利用。一般の費用・設計は未評価。,coverage-fpl-abstraction.md,16,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:7,FPL,FPL-Abstraction,トピック,KA Core,7,静的・局所・非局所・大域の変数と課題,検証済み,Cの静的寿命とブロックの可視性を分け、Pythonの局所、非局所、大域に更新が届く例を比較する。,coverage-fpl-abstraction.md,17,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:KA Core:8,FPL,FPL-Abstraction,トピック,KA Core,8,静的・動的スコープ、可視性と副作用,検証済み,定義の位置と呼び出し元の違い、ブロックの可視性と外側の変数への効果を操作する。[検証記録](endgame-scope-light-audit.md),coverage-fpl-abstraction.md,18,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:KA Core:9,FPL,FPL-Abstraction,トピック,KA Core,9,非局所・大域・別名による副作用,部分,307で大域変更、791で同じ箱を指す別名の更新。一般の作用と修正は未評価。,coverage-fpl-abstraction.md,19,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:KA Core:9,FPL,FPL-Abstraction,トピック,KA Core,9,非局所・大域・別名による副作用,検証済み,大域の保存値、別々のクロージャが持つ非局所の値、別名で共有する場所への変更を追跡する。,coverage-fpl-abstraction.md,19,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:10,FPL,FPL-Abstraction,トピック,Non-core,10,左辺値・右辺値と可変・不変の対応,検証済み,場所に書く左辺、値を求める右辺、変更できない場所の違いを代入で確かめる。,coverage-fpl-abstraction.md,20,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:11,FPL,FPL-Abstraction,トピック,Non-core,11,環境とストア,検証済み,名前から環境を内側、外側とたどり、求めた場所の値をストアで読んで更新する。,coverage-fpl-abstraction.md,21,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:12,FPL,FPL-Abstraction,トピック,Non-core,12,データと制御の抽象化,部分,199で関数、224でモジュール境界。一般の抽象化設計は未評価。,coverage-fpl-abstraction.md,22,原典照合結果は監査記録参照
@@ -1161,7 +1161,7 @@ FPL-Abstraction:トピック:Non-core:16,FPL,FPL-Abstraction,トピック,Non-co
 FPL-Abstraction:トピック:Non-core:17,FPL,FPL-Abstraction,トピック,Non-core,17,意味論の種類、抽象・具体構文木,部分,771で操作的・表示的・公理的な見方、75で式の木。振る舞い意味論と具体構文木との一般の比較は未評価。,coverage-fpl-abstraction.md,27,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:1,FPL,FPL-Abstraction,学習成果,KA Core,1,変数のスコープと可視性を例示,ゲーム内の代替評価を検証済み,提示されたコードで参照先を選び、ブロック外の参照の誤りを確かめる。[検証記録](endgame-scope-light-audit.md),coverage-fpl-abstraction.md,33,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:2,FPL,FPL-Abstraction,学習成果,KA Core,2,複数の引数渡しを例示,部分,306で値・参照・値結果と同じ箱の扱い。一般の方式や実言語は未評価。,coverage-fpl-abstraction.md,34,原典照合結果は監査記録参照
-FPL-Abstraction:学習成果:KA Core:3,FPL,FPL-Abstraction,学習成果,KA Core,3,大域・非局所変数の副作用と修正,部分,307で共有箱と明示入力を比較。一般の修正・自由記述は未評価。,coverage-fpl-abstraction.md,35,原典照合結果は監査記録参照
+FPL-Abstraction:学習成果:KA Core:3,FPL,FPL-Abstraction,学習成果,KA Core,3,大域・非局所変数の副作用と修正,ゲーム内の代替評価を検証済み,連続呼び出しの隠れた依存を、明示の入力と戻り値を呼ぶ側がつなぐ設計で修正する。,coverage-fpl-abstraction.md,35,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:4,FPL,FPL-Abstraction,学習成果,KA Core,4,プログラムを処理するプログラムの入力,ゲーム内の代替評価を検証済み,入力として使う式や引数の宣言と、道具ごとの出力を対応づける。,coverage-fpl-abstraction.md,36,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:5,FPL,FPL-Abstraction,学習成果,KA Core,5,小言語の文法と抽象構文木,ゲーム内の代替評価を検証済み,小さな式言語のBNFを選び、括弧付きの式の抽象構文木に必要な枝を選ぶ。,coverage-fpl-abstraction.md,37,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:6,FPL,FPL-Abstraction,学習成果,KA Core,6,ソース文字列以外の表現の利点,ゲーム内の代替評価を検証済み,文字列より子をたどりやすい木と、目的のVMにそのまま渡せる命令、構造を復元できる伝送表現を選ぶ。,coverage-fpl-abstraction.md,38,原典照合結果は監査記録参照

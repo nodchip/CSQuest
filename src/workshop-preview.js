@@ -21,6 +21,7 @@ import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
+import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5078,6 +5079,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-shared-lanterns-global':{button:'workshop-shared-lanterns-trial',label:'大域の帳面を更新した結果を追う',success:'後の呼び出しが、先に書き換えた値を読むと分かりました。',run:workshopSharedLanternsTrials.global.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-lanterns-nonlocal':{button:'workshop-shared-lanterns-trial',label:'外側の変数を持つ数取りを比べる',success:'二つの数取りが、それぞれ別の外側の値を持つと分かりました。',run:workshopSharedLanternsTrials.nonlocal.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-lanterns-alias':{button:'workshop-shared-lanterns-trial',label:'札の別名と箱の複製を比べる',success:'共有している場合だけ、片方からの更新がもう片方に見えました。',run:workshopSharedLanternsTrials.alias.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-lanterns-repair':{button:'workshop-shared-lanterns-trial',label:'値を渡して受け取る計算に直す',success:'別々の計算も、値を順に引き継ぐ計算も、呼ぶ側で選べるようになりました。',run:workshopSharedLanternsTrials.repair.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-binding-paths-visibility':{button:'workshop-binding-paths-trial',label:'二つのスコープで探す順を比べる',success:'どの範囲を先に探すかで、同じつづりから読む値が変わりました。',run:workshopBindingPathsTrials.visibility.run,draw:drawNoticeLogicTable},
  'fpl-workshop-binding-paths-storage':{button:'workshop-binding-paths-trial',label:'局所の名前と静的な寿命を比べる',success:'関数内だけで使える名前でも、値が残る場合があると分かりました。',run:workshopBindingPathsTrials.storage.run,draw:drawNoticeLogicTable},
  'fpl-workshop-binding-paths-update':{button:'workshop-binding-paths-trial',label:'どの宣言が更新されるか調べる',success:'同じ名前の増加でも、三つの場所を区別できました。',run:workshopBindingPathsTrials.update.run,draw:drawNoticeLogicTable},

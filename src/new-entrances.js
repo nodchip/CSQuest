@@ -21,6 +21,7 @@ import {workshopBrokenScrollsTrials} from './workshop-broken-scrolls.js';
 import {workshopProgramToolsTrials} from './workshop-program-tools.js';
 import {workshopNameBoxesTrials} from './workshop-name-boxes.js';
 import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
+import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4246,6 +4247,16 @@ export const newEntrances={
    {...scenario('Cの関数内で int temporary = 0 と static int pin = 0 を宣言して、それぞれ1増やします。二度呼ぶと、名の見える場所と値はどうなりますか？',workshopBindingPathsTrials.storage.choices,[workshopBindingPathsTrials.storage.answer],'ブロック外から名前を読めるかと、次の呼び出しで値が残るかは別々に確かめます。'),operationTrial:'fpl-workshop-binding-paths-storage'},
    {...scenario('Pythonの似た形の三つの関数が、同じ名の灯りを1増やします。局所、nonlocal、global を使うと、それぞれどこの値が変わりますか？',workshopBindingPathsTrials.update.choices,[workshopBindingPathsTrials.update.answer],'自分の部屋、定義を囲む部屋、モジュールの机を分けます。'),operationTrial:'fpl-workshop-binding-paths-update'},
    {...sequence('この巻物の規則では、宣言が現れてから名前を使えます。ブロックの内外で、各行の名前を宣言に結びつける手順を組んでください。',workshopBindingPathsTrials.analysis.choices,workshopBindingPathsTrials.analysis.answer,'ブロックに入るときの環境、順に読む宣言、名前を探した結果の順を考えます。'),operationTrial:'fpl-workshop-binding-paths-analysis'},
+  ]},
+ 'workshop-shared-lanterns':{region:'workshop',title:'灯りの数が知らない間に変わる理由を探す',goal:'大域・非局所・別名による更新を追い、呼ぶ側から見える計算に直そう。',person:'lira',
+  endingAlt:'旅人が木の机で小さな光の玉を載せた盆を精霊と受け渡し、背後の共有の引き出しは閉まっている。',
+  intro:'工房の灯りを数える巻物は、続けて使うと、前に数えた灯りまで参照します。別々の仕事で同じ値を使えるように、どの帳面が更新されたかを見つけて、値の渡し方を直してください。',
+  lesson:'関数の副作用には、結果を返すほかに別の場所の値を変えることが含まれます。大域の変数、外側の関数で作った非局所の変数、別名で共有する箱を更新すると、ほかの処理から見える値が変わることがあります。値を引数で受け取って変更後の値を返すと、呼ぶ側が状態を引き継ぐ順を選べます。',
+  scenarios:[
+   {...scenario('共有帳面の初期値は10です。2を足して次に3を足すと、二つの呼び出しは何を返し、共有帳面はどうなりますか？',workshopSharedLanternsTrials.global.choices,[workshopSharedLanternsTrials.global.answer],'一度目の後で、帳面に書かれた値を読み直します。'),operationTrial:'fpl-workshop-shared-lanterns-global'},
+   {...scenario('同じしくみで、工房A用とB用の小さな数取りを別々に作りました。AとBを交互に呼んだとき、どの数が変わりますか？',workshopSharedLanternsTrials.nonlocal.choices,[workshopSharedLanternsTrials.nonlocal.answer],'外側の関数を一度呼ぶごとに、その数取り用の変数が作られます。'),operationTrial:'fpl-workshop-shared-lanterns-nonlocal'},
+   {...scenario('一つの箱を二枚の札で呼びます。箱を複製して札をつけた場合と比べると、更新した数はどこから見えますか？',workshopSharedLanternsTrials.alias.choices,[workshopSharedLanternsTrials.alias.answer],'札を増やすことと、札の付いた箱そのものを複製することを分けます。'),operationTrial:'fpl-workshop-shared-lanterns-alias'},
+   {...scenario('別々の仕事に同じ10を渡し、順につなぐときだけ前の数を渡したいです。数える巻物をどう直しますか？',workshopSharedLanternsTrials.repair.choices,[workshopSharedLanternsTrials.repair.answer],'巻物が裏で帳面を読む代わりに、何を読んで何を返すかを選びます。'),operationTrial:'fpl-workshop-shared-lanterns-repair'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
