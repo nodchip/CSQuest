@@ -172,6 +172,22 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
   border-radius: 50%;
   background: #a85536;
 }
+.garden-moon-frame {
+  position: relative;
+  width: min(100%, 14rem);
+  block-size: 3rem;
+  border: 2px solid #765c41;
+  background: #252946;
+}
+.garden-moon-frame span {
+  position: absolute;
+  top: 50%;
+  width: 1rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f9dc86;
+}
 
 .quest-er {
   display: grid;

@@ -1,3 +1,4 @@
+import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
 import {counterOrder,counterSteps,counterTrials} from './guide-web-counter.js';
 import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
@@ -1975,6 +1976,20 @@ export const newEntrances={
    {...scenario('花の印を、計算機から出した光で感光フィルムに写します。記録されたネガは元の絵と明暗が逆になります。元と同じ明暗の紙を残すには？',outputTrials.film.choices,[outputTrials.film.answer],'ネガができたら、そこから印画紙に焼き付けて明暗を反転させます。'),operationTrial:'git-output-film'},
    {...scenario('900 × 600 画素の写真を、画素数を変えずに幅３インチまたは幅６インチで印刷します。プリンターは600 dpi です。横１インチに入る画像の画素数はどうなりますか？',outputTrials.density.choices,[outputTrials.density.answer],'横900画素を３インチに割り当てるか、６インチに広げるかで１インチの画素数が変わります。'),operationTrial:'git-output-density'},
    {...scenario('丸い花の印がある1280 × 960画素の絵を、1920 × 1080画素の窓に映します。絵は一部分も切らず、花の丸さも保ちます。どの置き方にしますか？',outputTrials.fit.choices,[outputTrials.fit.answer],'元の縦横比に合わせて絵を大きくし、窓の左右を余白にします。'),operationTrial:'git-output-fit'},
+  ]},
+ 'garden-frame-works':{region:'garden',title:'月の絵をコマで動かす',goal:'コマの順、保存に必要な量、窓の更新を確かめる',person:'nagi',
+  endingAlt:'ナギが絵を切り替える道具を操作し、庭園の来場者が映し出された月を見る',
+  intro:'祭りの夜、月の絵が庭の壁を横切るように見せたいんだ。１枚ずつの絵をどう並べ、どれだけの場所にしまうか考えよう。窓が絵を送る速さも調べたいな。',
+  lesson:'時間に沿って少しずつ変えた静止画を切り替えると、動きを表せます。圧縮前の記憶量は、画素数、画素の保存方法、コマ数で決まります。元映像のコマ数と表示装置の更新頻度を区別し、走査では表示しない期間も含めて信号の速さを見積もります。',
+  scenarios:[
+   {...scenario('西側から東側、画面では左から右へ月を動かします。４枚の絵があり、月は１枚ずつ少し違う場所に描かれています。時間順にどう映しますか？',frameTrials.order.choices,[frameTrials.order.answer],'左側から右側へ、近い位置を順につなぎます。'),operationTrial:'git-frame-order'},
+   {...scenario('月の絵を１秒に２枚または４枚の間隔で切り替えます。0・250・500・750ミリ秒で画面を見ます。窓は60 Hzで更新できます。元のコマが切り替わるのはどちらですか？',frameTrials.rate.choices,[frameTrials.rate.answer],'１秒に４枚なら、250ミリ秒ごとに新しい絵を見せられます。窓の更新とコマの切替えには別の間隔があります。'),operationTrial:'git-frame-rate'},
+   {...scenario('月の絵は横640画素、縦480画素。１画素に赤・緑・青があり、それぞれ８ビットです。圧縮も余白もないときに１枚を置く容量は？',frameTrials.rgb.choices,[frameTrials.rgb.answer],'８ビットは１バイトです。画素数に、１画素に必要なバイト数を掛けます。'),operationTrial:'git-frame-rgb'},
+   {...scenario('同じサイズの絵を、各画素に８ビットの透明度も付けて保存します。赤・緑・青は先ほどと同じです。必要な容量は？',frameTrials.alpha.choices,[frameTrials.alpha.answer],'透明度が１バイト増え、１画素あたり４バイトになります。'),operationTrial:'git-frame-alpha'},
+   {...scenario('小さな見本は横13画素、縦４画素です。１画素は４ビットで、行を個別にバイトで保存し、各行を４バイトの倍数にそろえます。行の余白を含めると何バイトですか？',frameTrials.aligned.choices,[frameTrials.aligned.answer],'１行52ビットを、余白を含む８バイトにそろえます。４行分を数えます。'),operationTrial:'git-frame-aligned'},
+   {...scenario('同じ640 × 480画素の RGB の絵を１秒に24枚、４秒間表示します。１枚921,600バイトで、圧縮や音声はありません。全部を置くには何バイトですか？',frameTrials.video.choices,[frameTrials.video.answer],'４秒で96枚です。１枚に必要なバイト数を96倍します。'),operationTrial:'git-frame-video'},
+   {...scenario('窓の１回の更新で見える範囲は640 × 480画素です。表示しない時間も数えると800 × 525の位置を通ります。60 Hz で映す際に必要な画素クロックをどう求めますか？',frameTrials.scan.choices,[frameTrials.scan.answer],'１回で通るすべての位置を数え、１秒に60回の分を求めます。'),operationTrial:'git-frame-scan'},
+   {...scenario('高さ720画素の別の窓には、表示しない時間を含めて１回1650 × 750の位置が必要です。60 Hz か120 Hz を選べます。信号の上限は90 MHz です。どの速さにしますか？',frameTrials.budget.choices,[frameTrials.budget.answer],'60 Hzなら1650 × 750 × 60で上限内です。120 Hzではその２倍の速さが必要です。'),operationTrial:'git-frame-budget'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

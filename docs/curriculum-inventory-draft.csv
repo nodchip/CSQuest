@@ -1617,7 +1617,7 @@ GIT-Fundamentals:トピック:CS Core:2c,GIT,GIT-Fundamentals,トピック,CS Co
 GIT-Fundamentals:トピック:CS Core:2d,GIT,GIT-Fundamentals,トピック,CS Core,2d,グラフィックス出力の基本概念,部分,解像度・縦横比・フレームレートの固定例は子項目を参照。一般的な出力は未評価。,coverage-git-fundamentals.md,16,原典照合結果は監査記録参照・親子重複候補
 GIT-Fundamentals:トピック:CS Core:2d-i,GIT,GIT-Fundamentals,トピック,CS Core,2d-i,解像度,検証済み,同じ画素数の画像を２サイズで印刷し、300・150 ppi と印刷機の600 dpiを区別する。,coverage-git-fundamentals.md,17,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:2d-ii,GIT,GIT-Fundamentals,トピック,CS Core,2d-ii,縦横比,検証済み,4:3の絵を16:9の枠に合わせ、余白、中心での切取り、形の変化を比較する。,coverage-git-fundamentals.md,18,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:2d-iii,GIT,GIT-Fundamentals,トピック,CS Core,2d-iii,フレームレート,部分,947で２・４ fps のコマと実際のプレビューを比較。端末のリフレッシュや再生精度は未評価。,coverage-git-fundamentals.md,19,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:2d-iii,GIT,GIT-Fundamentals,トピック,CS Core,2d-iii,フレームレート,検証済み,２・４ fps のコマ列を４時点で比べる。映像のコマ数と窓の更新頻度を区別する。,coverage-git-fundamentals.md,19,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3,GIT,GIT-Fundamentals,トピック,CS Core,3,人間の視覚系,部分,色・投影・時間・知覚とアクセシビリティの固定例は子項目を参照。視覚系全般は未評価。,coverage-git-fundamentals.md,20,原典照合結果は監査記録参照・親子重複候補
 GIT-Fundamentals:トピック:CS Core:3a,GIT,GIT-Fundamentals,トピック,CS Core,3a,三刺激と色の受容,部分,515で理想的な RGB の組合せ。実際の視細胞・知覚は未評価。,coverage-git-fundamentals.md,21,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:3b,GIT,GIT-Fundamentals,トピック,CS Core,3b,眼の投影,部分,64で平行・透視投影を比較。眼の構造や生理は未評価。,coverage-git-fundamentals.md,22,原典照合結果は監査記録参照
@@ -1638,21 +1638,21 @@ GIT-Fundamentals:トピック:CS Core:5c,GIT,GIT-Fundamentals,トピック,CS Co
 GIT-Fundamentals:トピック:CS Core:6,GIT,GIT-Fundamentals,トピック,CS Core,6,加法・減法・HSV 色モデル,部分,515で二値 RGB と理想的 CMY、726で HSV の色相・彩度・明度を比較。黒インクと実際の色知覚は未評価。,coverage-git-fundamentals.md,37,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:7,GIT,GIT-Fundamentals,トピック,CS Core,7,画像の保存と再計算のトレードオフ,部分,514で画素拡大と図形からの再標本化を比較。記憶量・再計算時間の一般的評価は未評価。,coverage-git-fundamentals.md,38,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:8,GIT,GIT-Fundamentals,トピック,CS Core,8,座標系・絶対位置と相対位置,部分,26・64で座標と投影の固定例。一般の座標系の構築は未評価。,coverage-git-fundamentals.md,39,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Core,9,静止画列としてのアニメーション,部分,719で１秒30枚の画像の記憶量を比較。実際の表示・知覚は未評価。,coverage-git-fundamentals.md,40,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Core,9,静止画列としてのアニメーション,検証済み,月の位置が異なる４枚を順に見せ、正順・逆順・同じコマの動きの違いを確かめる。,coverage-git-fundamentals.md,40,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:KA Core:10,GIT,GIT-Fundamentals,トピック,KA Core,10,対話的グラフィックスの実装,未照合,実際のライブラリを使う実装は未確認。,coverage-git-fundamentals.md,41,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:KA Core:11,GIT,GIT-Fundamentals,トピック,KA Core,11,ディスプレイのプロトコル・ポート,未照合,実機の表示接続に関する教材は未確認。,coverage-git-fundamentals.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:1,GIT,GIT-Fundamentals,学習成果,CS Core,1,デジタル表現の一般的な用途を特定,部分,83・514で画像を操作。音声等を含む用途全般は未評価。,coverage-git-fundamentals.md,48,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Core,2,アナログ信号を離散標本で表す方法を説明,部分,83で画素標本を比較し、951で連続的に変化する２波形を等間隔で記録。一般の信号と自由な説明は未評価。,coverage-git-fundamentals.md,49,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,部分,719で RGB・RGBA と２解像度の固定例。一般の色深度・圧縮形式は未評価。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。640 × 480画素と８ビットの RGB ３成分から１枚の容量を選ぶ。自由な計算は評価外。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:4,GIT,GIT-Fundamentals,学習成果,CS Core,4,知覚の限界とデジタル表現の選択を図で示す,部分,83で境界標本を比較。人間の知覚限界の図示・一般化は未評価。,coverage-git-fundamentals.md,51,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:5,GIT,GIT-Fundamentals,学習成果,CS Core,5,JPG・PNG・MP3・MP4・GIF の用途を説明,部分,949で５種類の用意された品を透明度・画質・音声・受信側・容量で選択。一般の形式や自由な説明は未評価。,coverage-git-fundamentals.md,52,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:6,GIT,GIT-Fundamentals,学習成果,CS Core,6,色モデルと表示装置での利用を説明,部分,515で RGB と CMY、953で LCD の３色の小窓を操作。実機と一般的な説明は未評価。,coverage-git-fundamentals.md,53,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:7,GIT,GIT-Fundamentals,学習成果,CS Core,7,解像度・秒数・フレームレートから動画の記憶量を計算,部分,719で１秒30枚の無圧縮 RGB を計算。一般の動画形式・圧縮や音声は未評価。,coverage-git-fundamentals.md,54,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:7,GIT,GIT-Fundamentals,学習成果,CS Core,7,解像度・秒数・フレームレートから動画の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。４秒・24 fps の96枚を画素数と成分数に掛け、無圧縮の容量を選ぶ。圧縮と音声は評価外。,coverage-git-fundamentals.md,54,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:8,GIT,GIT-Fundamentals,学習成果,CS Core,8,デジタル動画とアナログ動画を比較,部分,950で記録時の丸め、誤りのないデジタルコピー、再符号化、アナログ複製の誤差とデータの欠損を比較。固定の４値の模型で、実信号・動画や自由な説明は未評価。,coverage-git-fundamentals.md,55,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:9,GIT,GIT-Fundamentals,学習成果,CS Core,9,静止画列から連続的な動きを生む過程を説明,部分,947で２・４ fps の固定コマを時刻ごとに選び、１秒間の表示を観察。知覚の個人差や自由な説明は未評価。,coverage-git-fundamentals.md,56,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:9,GIT,GIT-Fundamentals,学習成果,CS Core,9,静止画列から連続的な動きを生む過程を説明,ゲーム内の代替評価を検証済み,代替評価。月の４枚を表示順に対応させ、時刻とコマ番号を確認する。自由な説明と知覚の測定は評価外。,coverage-git-fundamentals.md,56,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:10,GIT,GIT-Fundamentals,学習成果,CS Core,10,デジタル標本化による誤表現を説明,部分,83で境界標本を、951で異なる時間波形が同じ標本列となる例を比較。一般的な誤表現と自由な説明は未評価。,coverage-git-fundamentals.md,57,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:11,GIT,GIT-Fundamentals,学習成果,CS Core,11,解像度・色符号化から記憶量を計算,部分,719で８ビット成分の RGB・RGBA を比較。一般の符号化は未評価。,coverage-git-fundamentals.md,58,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:CS Core:12,GIT,GIT-Fundamentals,学習成果,CS Core,12,リフレッシュレートとラスタ化から時間を計算,部分,948で空白を含む走査位置、１フレームの時間と画素クロックを４条件で比較。実機のタイミング・一般の方式は未評価。,coverage-git-fundamentals.md,59,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:11,GIT,GIT-Fundamentals,学習成果,CS Core,11,解像度・色符号化から記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。RGB・RGBA と、４ビットを行境界にそろえる画像の容量を選ぶ。任意の表現や自由な計算は評価外。,coverage-git-fundamentals.md,58,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:CS Core:12,GIT,GIT-Fundamentals,学習成果,CS Core,12,リフレッシュレートとラスタ化から時間を計算,ゲーム内の代替評価を検証済み,代替評価。表示しない時間を含む走査からクロックと１回の時間を求め、上限を満たす方式を選ぶ。実機の測定と自由な計算は評価外。,coverage-git-fundamentals.md,59,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:KA Core:13,GIT,GIT-Fundamentals,学習成果,KA Core,13,色覚特性に対応する UI と代替案の設計,部分,22で色以外の情報を選ぶ。一般の設計・実利用者の評価は未評価。,coverage-git-fundamentals.md,60,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:KA Core:14,GIT,GIT-Fundamentals,学習成果,KA Core,14,グラフィックスライブラリによる GUI の構築,未照合,実ライブラリによる構築は未確認。コードを書く能力は直接評価しない。,coverage-git-fundamentals.md,61,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1,GIT,GIT-Image,トピック,KA Core,1,形態学的操作,部分,139・140・144・232などの固定例を参照。一般の画像・構造要素や実際の輪郭推定は未評価。,coverage-git-image.md,9,原典照合結果は監査記録参照・親子重複候補

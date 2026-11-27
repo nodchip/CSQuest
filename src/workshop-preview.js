@@ -1,3 +1,4 @@
+import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
 import {counterTrials,runCounterOrder} from './guide-web-counter.js';
 import {runPlatformScript,runPlatformStudy,workbenchTrials} from './guide-platform-workbench.js';
@@ -4951,6 +4952,14 @@ const operationTrials={
  'git-output-film':{button:'garden-output-works-trial',label:'フィルムと印画紙に写す',success:'元の絵と同じ明暗に戻せました',run:outputTrials.film.run,draw:drawOutputSwatch},
  'git-output-density':{button:'garden-output-works-trial',label:'画素と印刷の点を数える',success:'２種類の幅で画素の密度を求められました',run:outputTrials.density.run},
  'git-output-fit':{button:'garden-output-works-trial',label:'花の印を窓に映す',success:'絵の全体と花の丸さを保てました',run:outputTrials.fit.run,draw:drawOutputFit},
+ 'git-frame-order':{button:'garden-frame-works-trial',label:'月のコマを確かめる',success:'月が左から右へ進むコマを選べました',run:frameTrials.order.run,draw:drawMoonFrames},
+ 'git-frame-rate':{button:'garden-frame-works-trial',label:'四つの時刻で絵を比べる',success:'絵の切替えと窓の更新を区別できました',run:frameTrials.rate.run,draw:drawMoonFrames},
+ 'git-frame-rgb':{button:'garden-frame-works-trial',label:'１枚分の容量を調べる',success:'色の３成分を含めて容量を求められました',run:frameTrials.rgb.run},
+ 'git-frame-alpha':{button:'garden-frame-works-trial',label:'透明度がある絵と比べる',success:'透明度を追加した容量を求められました',run:frameTrials.alpha.run},
+ 'git-frame-aligned':{button:'garden-frame-works-trial',label:'行の余白も数える',success:'行ごとの余白を含めて容量を求められました',run:frameTrials.aligned.run},
+ 'git-frame-video':{button:'garden-frame-works-trial',label:'４秒分の容量を調べる',success:'96枚すべてを置く容量を求められました',run:frameTrials.video.run},
+ 'git-frame-scan':{button:'garden-frame-works-trial',label:'１回の走査と送る速さを調べる',success:'表示しない時間も含めて速さを求められました',run:frameTrials.scan.run},
+ 'git-frame-budget':{button:'garden-frame-works-trial',label:'２種類の更新を比べる',success:'信号の上限に収まる更新を選べました',run:frameTrials.budget.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},
