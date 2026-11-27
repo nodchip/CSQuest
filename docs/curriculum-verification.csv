@@ -1239,3 +1239,6 @@ FPL-Logic:topic:ka-core:7,workshop-stamped-routes,docs/workshop-stamped-routes-a
 FPL-Logic:topic:ka-core:8,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
 FPL-Logic:outcome:ka-core:2,workshop-stamped-routes,docs/workshop-stamped-routes-audit.md,tests/workshop-stamped-routes.test.js,docs/workshop-stamped-routes-audit.md
 FPL-Logic:topic:non-core:11,workshop-waiting-equations,docs/workshop-waiting-equations-logic-audit.md,tests/workshop-waiting-equations.test.js,docs/workshop-waiting-equations-logic-audit.md
+FPL-Logic:topic:non-core:9,workshop-reused-records,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,docs/workshop-reused-records-audit.md
+FPL-Logic:topic:non-core:10,workshop-reused-records,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,docs/workshop-reused-records-audit.md
+FPL-Logic:outcome:non-core:6,workshop-reused-records,docs/workshop-reused-records-audit.md,tests/workshop-reused-records.test.js,docs/workshop-reused-records-audit.md

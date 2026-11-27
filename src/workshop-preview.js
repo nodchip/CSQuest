@@ -58,6 +58,7 @@ import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-propert
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
 import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopStampedRoutesTrials} from './workshop-stamped-routes.js';
+import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5115,6 +5116,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-reused-records-copy':{button:'workshop-reused-records-trial',label:'反復で変数をコピーする負担を数える',success:'四組の保持に八つ、一組の再利用に二つ分の場所と比べられました。',run:workshopReusedRecordsTrials.copy.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-records-reuse':{button:'workshop-reused-records-trial',label:'計算結果の表を使って二度目を試す',success:'計算回数を減らす代わりに結果を持つことを確かめました。',run:workshopReusedRecordsTrials.reuse.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-records-pruned':{button:'workshop-reused-records-trial',label:'同じ答えを保つ条件で枝を絞る',success:'三計画を保ったまま、調べる枝を減らせました。',run:workshopReusedRecordsTrials.pruned.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reused-records-compare':{button:'workshop-reused-records-trial',label:'表による再利用と枝刈りを区別する',success:'計算を減らす二つの方法と、それぞれの前提を整理できました。',run:workshopReusedRecordsTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-stamped-routes-alternatives':{button:'workshop-stamped-routes-trial',label:'失敗から戻り、複数の答えを探す',success:'森と門の二つの答えを、同じ問いから確認できました。',run:workshopStampedRoutesTrials.alternatives.run,draw:drawNoticeLogicTable},
  'fpl-workshop-stamped-routes-build':{button:'workshop-stamped-routes-trial',label:'二つの副目標とカットの順を組む',success:'条件が成立してから打ち切る順を選べました。',run:workshopStampedRoutesTrials.build.run,draw:drawNoticeLogicTable},
  'fpl-workshop-stamped-routes-cut':{button:'workshop-stamped-routes-trial',label:'カットの位置ごとの探索と答えを比べる',success:'早く止めすぎて有効な答えを逃す場合を確かめました。',run:workshopStampedRoutesTrials.cut.run,draw:drawNoticeLogicTable},
