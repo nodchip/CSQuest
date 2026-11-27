@@ -55,7 +55,8 @@ const chains={
  valley:[
   ['delivery','lists','relations','query-join','leftjoin','sqlnull','group-ledger'],
   ['transactions','rowbalance','journal','ledgersplit','shardjourney'],
-  ['replicajourney','distributedjourney','quorumjourney','twophasejourney']
+  ['replicajourney','distributedjourney','quorumjourney','twophasejourney'],
+  ['record-lifecycle']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],

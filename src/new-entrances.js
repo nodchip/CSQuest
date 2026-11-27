@@ -133,6 +133,7 @@ import {contextRestoreCards,protectedPageCards,schedulerRoleCards,sliceTaskCards
 import {affinityPlaceCards,dispatchRoleCards,evictionCards,invalidateWriteCards,ownerReadCards,stealWorkCards} from './forge-smp-scheduling.js';
 import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
+import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3568,6 +3569,18 @@ export const newEntrances={
    {...scenario('EU の拠点の仕事で集めた情報を、別の国の独立した委託先に提供する計画があります。何を別々に調べますか？',guideCrossBorderSafeguardsTrials.transfers.choices,[guideCrossBorderSafeguardsTrials.transfers.answer],'法が処理に適用されることと、記録を誰にどう渡せるかは別に調べます。'),operationTrial:'sep-guide-cross-border-safeguards-transfers'},
    {...scenario('別の地域の公の係から、記録を保つように要請を受けました。どの法や協力の経路を調べますか？',guideCrossBorderSafeguardsTrials.cooperation.choices,[guideCrossBorderSafeguardsTrials.cooperation.answer],'記録を保つことと、集めて実際に渡すことを区別します。'),operationTrial:'sep-guide-cross-border-safeguards-cooperation'},
    {...scenario('住民へ知らせを届けながら、別の地域の窓口と対応する計画をどうまとめますか？',guideCrossBorderSafeguardsTrials.action.choices,[guideCrossBorderSafeguardsTrials.action.answer],'連絡する先、守る記録、影響を受けた人、必要な法の確認を分けます。'),operationTrial:'sep-guide-cross-border-safeguards-action'},
+  ]},
+ 'valley-record-lifecycle':{region:'valley',title:'配達の記録を作って届け、あとで見直す',goal:'配達の集計を作り直し、保管・検索から廃棄までの条件を調べよう。',person:'yuno',
+  endingAlt:'谷の記録所でユノと旅人が薬草の配達を照合し、集計を直して控えをしまっている',
+  intro:'谷の記録所に、配達の控えと、遅れて届いた知らせがあります。ユノと、どれが同じ配達かを確かめ、記録の作成から集計、報告、保管と廃棄までを順に試しましょう。',
+  lesson:'重複を除いた最初の報告は5束でした。遅れて届いた配達も確かめて6束に訂正し、変わった理由が分かるように保管しました。使い終わった別の控えは、写しの扱いも確かめて整理します。',
+  scenarios:[
+   {...sequence('最初の配達の記録から始めます。この例でデータを扱う五つの段階を、行う順に選びましょう。',valleyRecordLifecycleTrials.stages.choices,valleyRecordLifecycleTrials.stages.answer,'作ってから読み取って処理し、報告を確かめ、必要な間の保管と最後の扱いを決めます。'),operationTrial:'dm-valley-record-lifecycle-stages'},
+   {...scenario('村に薬草が届きました。配達を後から確かめるために、どのような記録を作りますか？',valleyRecordLifecycleTrials.creation.choices,[valleyRecordLifecycleTrials.creation.answer],'目的を考えて、番号、届け先、数量など必要な内容を選びます。'),operationTrial:'dm-valley-record-lifecycle-creation'},
+   {...scenario('北の村へ2束の V1、南の村へ3束の V2、同じ V1 の控えがもう一枚届きました。何束届いたと集計しますか？',valleyRecordLifecycleTrials.process.choices,[valleyRecordLifecycleTrials.process.answer],'一枚ずつ数える前に、何件の配達があったか確かめます。'),operationTrial:'dm-valley-record-lifecycle-process'},
+   {...scenario('報告の下書きには7束と書かれています。報告する前にどう確認し、後から相談できるようにしますか？',valleyRecordLifecycleTrials.report.choices,[valleyRecordLifecycleTrials.report.answer],'元の記録、集計、報告を照らし合わせます。'),operationTrial:'dm-valley-record-lifecycle-report'},
+   {...scenario('後で、北の村にもう1束を届けたという V3 の控えが届きました。保管済みの報告を使って、どう調べ直しますか？',valleyRecordLifecycleTrials.late.choices,[valleyRecordLifecycleTrials.late.answer],'元の報告を読み出し、更新して変わったことを分かるようにします。'),operationTrial:'dm-valley-record-lifecycle-late'},
+   {...scenario('別の仕事で、確認が終わり保存する理由のない重複した控えがあります。必要な記録と余分な控えをどう扱いますか？',valleyRecordLifecycleTrials.disposition.choices,[valleyRecordLifecycleTrials.disposition.answer],'使う理由と決まり、写しと記録がある場所を区別します。'),operationTrial:'dm-valley-record-lifecycle-disposition'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

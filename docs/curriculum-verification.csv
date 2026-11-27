@@ -962,3 +962,5 @@ SEP-Security:outcome:cs-core:5,guide-release-safeguards,docs/guide-release-safeg
 SEP-Security:outcome:ka-core:6,guide-release-safeguards,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,docs/guide-release-safeguards-audit.md
 SEP-Security:topic:ka-core:10,guide-cross-border-safeguards,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,docs/guide-cross-border-safeguards-audit.md
 SEP-Security:outcome:ka-core:8,guide-cross-border-safeguards,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,docs/guide-cross-border-safeguards-audit.md
+DM-Data:topic:cs-core:1,valley-record-lifecycle,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,docs/valley-record-lifecycle-audit.md
+DM-Data:outcome:cs-core:1,valley-record-lifecycle,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,docs/valley-record-lifecycle-audit.md

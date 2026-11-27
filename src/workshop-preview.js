@@ -133,6 +133,7 @@ import {runForgeContextRestore,runForgeProtectedPages,runForgeSchedulerRoles,run
 import {runDispatchRoles,runEviction,runForgeAffinity,runInvalidateWrite,runOwnerRead,runStealWork} from './forge-smp-scheduling.js';
 import {runFeedbackQueue,runForgePurpose,runForgeResponse,runForgeShare,runForgeStarvation,runForgeTimer,runLateDeadline,runShortWork} from './forge-scheduler-policies.js';
 import {runGatherMean,runPageAssignment,runShelfArchitecture,runShelfSchedule,runShuffleJoin,runSkewJoin} from './valley-parallel-queries.js';
+import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5017,6 +5018,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-record-lifecycle-stages':{button:'valley-record-lifecycle-trial',label:'五つの段階を確認する',success:'記録を作ってから、使い終えるところまでの仕事を区別できました。',run:valleyRecordLifecycleTrials.stages.run,draw:drawNoticeLogicTable},
+ 'dm-valley-record-lifecycle-creation':{button:'valley-record-lifecycle-trial',label:'配達の記録を作る条件を確かめる',success:'別の控えが届いても、どの配達のことかを確かめられるようになりました。',run:valleyRecordLifecycleTrials.creation.run,draw:drawNoticeLogicTable},
+ 'dm-valley-record-lifecycle-process':{button:'valley-record-lifecycle-trial',label:'重複を確認して数える',success:'二つの配達を、控えの枚数と区別して集計できました。',run:valleyRecordLifecycleTrials.process.run,draw:drawNoticeLogicTable},
+ 'dm-valley-record-lifecycle-report':{button:'valley-record-lifecycle-trial',label:'報告と根拠を照合する',success:'正しい束数を知らせ、後で根拠を確かめられるようになりました。',run:valleyRecordLifecycleTrials.report.run,draw:drawNoticeLogicTable},
+ 'dm-valley-record-lifecycle-late':{button:'valley-record-lifecycle-trial',label:'台帳を検索して報告を訂正する',success:'追加の1束を含む新しい報告を出せました。',run:valleyRecordLifecycleTrials.late.run,draw:drawNoticeLogicTable},
+ 'dm-valley-record-lifecycle-disposition':{button:'valley-record-lifecycle-trial',label:'保管する記録と廃棄する記録を分ける',success:'必要な記録は残し、使い終わった控えの処理を確認できました。',run:valleyRecordLifecycleTrials.disposition.run,draw:drawNoticeLogicTable},
+
  'sep-guide-cross-border-safeguards-territory':{button:'guide-cross-border-safeguards-trial',label:'地域と活動の関係を調べる',success:'拠点の活動に伴う場合と、対象となる人や行動の場所で調べる場合を区別できました。',run:guideCrossBorderSafeguardsTrials.territory.run,draw:drawNoticeLogicTable},
  'sep-guide-cross-border-safeguards-examples':{button:'guide-cross-border-safeguards-trial',label:'案内を提供・観察する条件を比べる',success:'サービスを届ける場所と、行動を調べる場所を区別できました。',run:guideCrossBorderSafeguardsTrials.examples.run,draw:drawNoticeLogicTable},
  'sep-guide-cross-border-safeguards-transfers':{button:'guide-cross-border-safeguards-trial',label:'処理と移転の条件を比べる',success:'組織の役割と所在を確かめ、記録の保護を別に調べられました。',run:guideCrossBorderSafeguardsTrials.transfers.run,draw:drawNoticeLogicTable},

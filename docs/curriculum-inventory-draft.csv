@@ -978,8 +978,8 @@ DM-Core:学習成果:CS Core:6,DM,DM-Core,学習成果,CS Core,6,正しい取引
 DM-Core:学習成果:CS Core:7,DM,DM-Core,学習成果,CS Core,7,繰返しデータを排除する利点を説明,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で更新・挿入・削除の異常を識別し、分解後と比べる。自由な説明は評価外。,coverage-dm-core.md,34,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:8,DM,DM-Core,学習成果,CS Core,8,MapReduce の並列処理を概説,ゲーム内の代替評価を検証済み,`valley-map-reduce` で分割、Map、Shuffle、Reduce と手元での部分集計を操作する。自由な概説は評価外。,coverage-dm-core.md,35,原典照合結果は監査記録参照
 DM-Core:学習成果:CS Core:9,DM,DM-Core,学習成果,CS Core,9,構造化と半構造・非構造データの違いを評価,ゲーム内の代替評価を検証済み,`valley-document-model` で三つの形式の違いと、同じように集計できるかを判定する。自由な説明は評価外。,coverage-dm-core.md,36,原典照合結果は監査記録参照
-DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理、確認・報告、保管・検索、廃棄,部分,122で配達数を記録・集計・報告・保管・読出し・削除。1224で２事例の再集計と保管継続も操作。実データの消去、法的義務や一般の事例は未評価。,coverage-dm-data.md,9,原典照合結果は監査記録参照
-DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,完了,原典が列挙する５段階の識別を122と1224で扱う。1224は２事例・14場面で段階と行動を選び、誤答から再挑戦・途中再開できる。自由記述や実務上の判断能力は直接評価しない。,coverage-dm-data.md,15,原典照合結果は監査記録参照
+DM-Data:トピック:CS Core:1,DM,DM-Data,トピック,CS Core,1,作成、処理、確認・報告、保管・検索、廃棄,検証済み,配達の作成、重複を分ける処理、報告の照合、後からの検索と再集計、廃棄の条件を比較,coverage-dm-data.md,9,原典照合結果は監査記録参照
+DM-Data:学習成果:CS Core:1,DM,DM-Data,学習成果,CS Core,1,５段階を識別,ゲーム内の代替評価を検証済み,五つの段階を最初の流れの順に選び、保管・検索から再集計に戻る場合と廃棄の条件を確認,coverage-dm-data.md,15,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1a,DM,DM-Distributed,トピック,Non-core,1a,分散 DBMS のデータ保存,部分,190・191で２複製の配送と２棚への分割を操作。実際の保存・障害時の振る舞いは未評価。,coverage-dm-distributed.md,7,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1b,DM,DM-Distributed,トピック,Non-core,1b,分散問い合わせ処理,部分,294で全行転送と半結合による絞込みを比較。一般の最適化や実装は未評価。,coverage-dm-distributed.md,8,原典照合結果は監査記録参照
 DM-Distributed:トピック:Non-core:1c,DM,DM-Distributed,トピック,Non-core,1c,分散トランザクション,部分,293で二相コミットの準備・決定・通知と停止を操作。一般の故障・実システムは未評価。,coverage-dm-distributed.md,9,原典照合結果は監査記録参照
@@ -3440,7 +3440,7 @@ SEP-Security:トピック:KA Core:9,SEP,SEP-Security,トピック,KA Core,9,ラ�
 SEP-Security:トピック:KA Core:10,SEP,SEP-Security,トピック,KA Core,10,国際法・地域法と交差,検証済み,GDPR 第3条と第5章、国外の記録についての国内法とブダペスト条約による協力の役割を区別,coverage-sep-security.md,18,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:1,SEP,SEP-Security,学習成果,CS Core,1,社会的影響のあるコンピュータ犯罪や社会工学の実例,ゲーム内の代替評価を検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,coverage-sep-security.md,24,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:2,SEP,SEP-Security,学習成果,CS Core,2,コンピュータ犯罪に適用される法律の課題,ゲーム内の代替評価を検証済み,権限とは何か、意図や認識、被害と証拠、法域の違い、提案の限界を見つける,coverage-sep-security.md,25,原典照合結果は監査記録参照
-SEP-Security:学習成果:CS Core:3,SEP,SEP-Security,学習成果,CS Core,3,各種攻撃の動機と影響,ゲーム内の代替評価を検証済み,持ち出し、金銭要求、抗議や脅しと、利用の停止、金銭やプライバシーへの影響を比較して報告案を選ぶ,coverage-sep-security.md,26,原典照合結果は監査記録参照
+SEP-Security:学習成果:CS Core:3,SEP,SEP-Security,学習成果,CS Core,3,各種攻撃の動機と影響,ゲーム内の代替評価を検証済み,持ち出し、金銭要求、抗議や脅しと、利用の停止、金銭やプライバシーへの影響を比較して報告案を選ぶ。依頼362の停止は原因不明。,coverage-sep-security.md,26,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:4,SEP,SEP-Security,学習成果,CS Core,4,アクセスの悪用や侵害の倫理・法律,ゲーム内の代替評価を検証済み,閲覧の権限、目的外利用、守秘と本人への影響、起訴方針と事前の許可を区別する,coverage-sep-security.md,27,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:5,SEP,SEP-Security,学習成果,CS Core,5,安全における専門職の役割・トレードオフ,ゲーム内の代替評価を検証済み,早い修正、変更の確認、サービスの継続、個人情報、支援終了の条件を比較,coverage-sep-security.md,28,原典照合結果は監査記録参照
 SEP-Security:学習成果:KA Core:6,SEP,SEP-Security,学習成果,KA Core,6,個人・組織・政府による防止や軽減策の調査,ゲーム内の代替評価を検証済み,個人の確認と報告、組織の安全な設定や更新、行政の連携や支援を比較し、評価の記録を選ぶ,coverage-sep-security.md,29,原典照合結果は監査記録参照

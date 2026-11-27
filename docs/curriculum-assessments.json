@@ -2,23 +2,27 @@
   "version": 1,
   "items": {
     "DM-Data:トピック:CS Core:1": {
-      "date": "2026-11-04",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-dm-data-core.md",
-      "row_sha256": "b080189ed152e2f1538a61d9598f356ee86604fa38ac50716a11f49e72381bad",
+      "row_sha256": "790493df63ac08ab27c073876444a63da8285f7a62d7a0f4fb5a4c74f027069f",
       "files": {
         "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
-        "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6"
+        "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
+        "src/valley-record-lifecycle.js": "86cb5b86317776723ae5e8edcb988c1ee82f217255d02b096eb6bc78418124a1",
+        "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
       }
     },
     "DM-Data:学習成果:CS Core:1": {
-      "date": "2026-11-04",
-      "status": "完了",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-dm-data-core.md",
-      "row_sha256": "e7e60f07aa736de6243d95cd4095428de1f22d11411d8f39b997a66a8572f6fd",
+      "row_sha256": "2bed9d8b4ad478c26c0cc69b378819af659d8c9ec6b7876659ae8a7fa9bd6848",
       "files": {
         "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
-        "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6"
+        "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
+        "src/valley-record-lifecycle.js": "86cb5b86317776723ae5e8edcb988c1ee82f217255d02b096eb6bc78418124a1",
+        "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
       }
     },
     "DM-Core:トピック:CS Core:5": {

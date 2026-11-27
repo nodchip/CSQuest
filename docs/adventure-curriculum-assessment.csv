@@ -1535,3 +1535,5 @@ SEP-Security:学習成果:CS Core:5,guide-release-safeguards,検証済み,早い
 SEP-Security:学習成果:KA Core:6,guide-release-safeguards,検証済み,個人の確認と報告、組織の安全な設定や更新、行政の連携や支援を比較し、評価の記録を選ぶ,docs/guide-release-safeguards-audit.md,tests/guide-release-safeguards.test.js,実装時の教材照合
 SEP-Security:トピック:KA Core:10,guide-cross-border-safeguards,検証済み,GDPR 第3条と第5章、国外の記録についての国内法とブダペスト条約による協力の役割を区別,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,実装時の教材照合
 SEP-Security:学習成果:KA Core:8,guide-cross-border-safeguards,検証済み,拠点、対象にする活動や人の場所、別の組織への提供、保全、通知、協力する窓口を比べる,docs/guide-cross-border-safeguards-audit.md,tests/guide-cross-border-safeguards.test.js,実装時の教材照合
+DM-Data:トピック:CS Core:1,valley-record-lifecycle,検証済み,配達の作成、重複を分ける処理、報告の照合、後からの検索と再集計、廃棄の条件を比較,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,実装時の教材照合
+DM-Data:学習成果:CS Core:1,valley-record-lifecycle,検証済み,五つの段階を最初の流れの順に選び、保管・検索から再集計に戻る場合と廃棄の条件を確認,docs/valley-record-lifecycle-audit.md,tests/valley-record-lifecycle.test.js,実装時の教材照合
