@@ -74,6 +74,7 @@ import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions
 import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
+import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5131,6 +5132,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-two-tower-accord-votes':{button:'workshop-two-tower-accord-trial',label:'過半数で値を確定する',success:'二つの塔で一つの値を確定できました。',run:workshopTwoTowerAccordTrials.votes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-tower-accord-promote':{button:'workshop-two-tower-accord-trial',label:'返事から前に受理した値を採用する',success:'過半数が重なるBから、前の値を引き継げました。',run:workshopTwoTowerAccordTrials.promote.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-tower-accord-retries':{button:'workshop-two-tower-accord-trial',label:'古い提案と少数の返事を検査する',success:'古い提案を拒否し、十分な返事がある場合だけ先へ進めました。',run:workshopTwoTowerAccordTrials.retries.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-tower-accord-highest':{button:'workshop-two-tower-accord-trial',label:'返事の中で最大の番号を見つける',success:'過去の受理を調べ、新しい提案の値を決められました。',run:workshopTwoTowerAccordTrials.highest.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-quiet-relays-fault':{button:'workshop-quiet-relays-trial',label:'停止・損失・遅れを観察から比べる',success:'同じ観察で複数の原因があり得ると分かりました。',run:workshopQuietRelaysTrials.fault.run,draw:drawNoticeLogicTable},
  'fpl-workshop-quiet-relays-completion':{button:'workshop-quiet-relays-trial',label:'休んでいる係と移動中の仕事を確かめる',success:'全員の作業と移動中の知らせがなくなる時点を見つけました。',run:workshopQuietRelaysTrials.completion.run,draw:drawNoticeLogicTable},
  'fpl-workshop-quiet-relays-waiting':{button:'workshop-quiet-relays-trial',label:'先へ進めない場合と終了を分ける',success:'待ちが循環する場合には仕事が残ると確かめられました。',run:workshopQuietRelaysTrials.waiting.run,draw:drawNoticeLogicTable},

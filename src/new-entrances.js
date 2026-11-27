@@ -74,6 +74,7 @@ import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions
 import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
+import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4821,6 +4822,16 @@ export const newEntrances={
    {...scenario('全員が現在休んでいます。前の作業から次の仕事を頼む知らせがまだ移動中なら、終了してよいですか？',workshopQuietRelaysTrials.completion.choices,[workshopQuietRelaysTrials.completion.answer],'移動中の知らせが届くと仕事が始まる場合があります。'),operationTrial:'fpl-workshop-quiet-relays-completion'},
    {...scenario('互いの鍵を待って動かなくなった二人と、全部の作業を終えた二人をどう見分けますか？',workshopQuietRelaysTrials.waiting.choices,[workshopQuietRelaysTrials.waiting.answer],'進めない場合には、終えていない作業が残ります。'),operationTrial:'fpl-workshop-quiet-relays-waiting'},
    {...scenario('作業を中止する知らせを送りました。どの時点で担当の終了を確認できますか？',workshopQuietRelaysTrials.cancel.choices,[workshopQuietRelaysTrials.cancel.answer],'中止を送り、担当が受け取り、片付けて返す順を追います。'),operationTrial:'fpl-workshop-quiet-relays-cancel'},
+  ]},
+ 'workshop-two-tower-accord':{region:'workshop',title:'三つの塔で同じ知らせを一つ決める',goal:'一つの塔と連絡できなくても、前に決めた知らせを守ろう。',person:'lira',
+  endingAlt:'谷の三つの塔のうち二つに同じ色がともり、旅人とリラが重なる印の知らせを確かめる。',
+  intro:'三つの塔から返事を集め、同じ色の知らせを一つ決めます。初めに返事をした塔が一つ応答しなくなっても、すでに決めた色と矛盾させないでください。前の提案を、次の番号でどのように引き継ぐか試します。',
+  lesson:'多数派で一つの値を合意する方式では、三つのうち二つで一つの組を作れます。Paxos の一例では、より大きい番号を約束してもらい、返事にある受理済みの提案を調べます。見つかったうち最大の番号の値を使うと、前に成立した合意を守れます。',
+  scenarios:[
+   {...scenario('三つの塔で同じ色を決めます。一つが受け入れた場合と、二つが同じ番号で受け入れた場合は、いつ合意を確定できますか？',workshopTwoTowerAccordTrials.votes.choices,[workshopTwoTowerAccordTrials.votes.answer],'同じ提案を受け入れた塔の数を比べます。'),operationTrial:'fpl-workshop-two-tower-accord-votes'},
+   {...scenario('番号1でAとBが琥珀を受理しました。番号2ではBとCから返事が来て、Bが琥珀を受理済みです。番号2では何を出しますか？',workshopTwoTowerAccordTrials.promote.choices,[workshopTwoTowerAccordTrials.promote.answer],'大きい番号を使う前に、返事にある以前の受理を見ます。'),operationTrial:'fpl-workshop-two-tower-accord-promote'},
+   {...scenario('番号2を約束したBとCに、古い番号1が再び届きます。番号2で返事が一つしかない場合も考えましょう。',workshopTwoTowerAccordTrials.retries.choices,[workshopTwoTowerAccordTrials.retries.answer],'古い番号へ戻らない規則と、進めるための返事の数を分けます。'),operationTrial:'fpl-workshop-two-tower-accord-retries'},
+   {...scenario('まとめた返事に、番号1の琥珀と番号3の赤がありました。新しい青を出したいときも含め、どう値を選びますか？',workshopTwoTowerAccordTrials.highest.choices,[workshopTwoTowerAccordTrials.highest.answer],'受理した番号と、受理がない場合を区別します。'),operationTrial:'fpl-workshop-two-tower-accord-highest'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

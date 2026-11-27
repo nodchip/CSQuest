@@ -1375,7 +1375,7 @@ FPL-Parallel:トピック:CS Core・例:2d,FPL,FPL-Parallel,トピック,CS Core
 FPL-Parallel:トピック:CS Core:3ai,FPL,FPL-Parallel,トピック,CS Core,3ai,順序に関わる性質：可換性,検証済み,二つの加算と代入・倍増の順を交換し、観測する最終結果が同じか確認する。,coverage-fpl-parallel.md,17,原典照合結果は監査記録参照・番号を要確認
 FPL-Parallel:トピック:CS Core:3aii,FPL,FPL-Parallel,トピック,CS Core,3aii,順序に関わる性質：独立性,検証済み,加熱と留め具の記録を分け、双方の順で同じ結果を得る。,coverage-fpl-parallel.md,18,原典照合結果は監査記録参照・番号を要確認
 FPL-Parallel:トピック:CS Core:3bi,FPL,FPL-Parallel,トピック,CS Core,3bi,一貫性に関わる性質：原子性,検証済み,一つの read-modify-write と別々の read・write の違いを二件の加算で比べる。,coverage-fpl-parallel.md,19,原典照合結果は監査記録参照・番号を要確認
-FPL-Parallel:トピック:CS Core:3bii,FPL,FPL-Parallel,トピック,CS Core,3bii,一貫性に関わる性質：合意,部分,983で合意方式の代表選挙に関わる多数派の重なりと一人一票を比較。値の合意、ログ確定や障害下の進行は未評価。,coverage-fpl-parallel.md,20,原典照合結果は監査記録参照・番号を要確認
+FPL-Parallel:トピック:CS Core:3bii,FPL,FPL-Parallel,トピック,CS Core,3bii,一貫性に関わる性質：合意,検証済み,三つの受理者の多数派で一つの値を確定し、後の提案は重なりで得た最大の受理番号の値を引き継ぐ。,coverage-fpl-parallel.md,20,原典照合結果は監査記録参照・番号を要確認
 FPL-Parallel:トピック:CS Core:4a,FPL,FPL-Parallel,トピック,CS Core,4a,async/await,部分,157 の結果待ちと別作業。実言語の詳細な順序・例外は未評価。,coverage-fpl-parallel.md,21,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:4b,FPL,FPL-Parallel,トピック,CS Core,4b,promise,部分,157 の未確定・成功・失敗。実言語のジョブ順は未評価。,coverage-fpl-parallel.md,22,原典照合結果は監査記録参照
 FPL-Parallel:トピック:CS Core:4c,FPL,FPL-Parallel,トピック,CS Core,4c,スレッドの実行制御,部分,15・90 の固定された並行操作。実言語の実行制御は未評価。,coverage-fpl-parallel.md,23,原典照合結果は監査記録参照

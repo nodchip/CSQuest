@@ -1853,3 +1853,4 @@ FPL-Parallel:学習成果:CS Core:5,workshop-ordered-crafts,検証済み,作業�
 FPL-Parallel:学習成果:CS Core:6,workshop-ordered-crafts,検証済み,検査が成功した場合だけ次を実行し、最後の結果に応じて納品の処理を変える。,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:1c,workshop-quiet-relays,検証済み,停止、返事の損失、通信の遅延で、時刻2までの観察が一致する場合を比較する。,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,実装時の教材照合
 FPL-Parallel:トピック:CS Core:1d,workshop-quiet-relays,検証済み,分散作業で手元と転送中の仕事がなくなる終点を選び、循環待ちや協調中止後の片付けと区別する。,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:3bii,workshop-two-tower-accord,検証済み,三つの受理者の多数派で一つの値を確定し、後の提案は重なりで得た最大の受理番号の値を引き継ぐ。,docs/workshop-two-tower-accord-audit.md,tests/workshop-two-tower-accord.test.js,実装時の教材照合

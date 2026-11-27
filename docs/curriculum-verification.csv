@@ -1279,3 +1279,4 @@ FPL-Parallel:outcome:cs-core:5,workshop-ordered-crafts,docs/workshop-ordered-cra
 FPL-Parallel:outcome:cs-core:6,workshop-ordered-crafts,docs/workshop-ordered-crafts-audit.md,tests/workshop-ordered-crafts.test.js,docs/workshop-ordered-crafts-audit.md
 FPL-Parallel:topic:cs-core:1.c,workshop-quiet-relays,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,docs/workshop-quiet-relays-audit.md
 FPL-Parallel:topic:cs-core:1.d,workshop-quiet-relays,docs/workshop-quiet-relays-audit.md,tests/workshop-quiet-relays.test.js,docs/workshop-quiet-relays-audit.md
+FPL-Parallel:topic:cs-core:3.b.ii,workshop-two-tower-accord,docs/workshop-two-tower-accord-audit.md,tests/workshop-two-tower-accord.test.js,docs/workshop-two-tower-accord-audit.md
