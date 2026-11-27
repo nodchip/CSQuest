@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-cross-border-rights':['guide-training-sources'],
  'guide-source-review':['guide-reading-permissions'],
  'guide-open-repair':['guide-license-choices'],
  'guide-invention-policy':['guide-rights-exhibit'],

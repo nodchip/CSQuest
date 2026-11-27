@@ -82,6 +82,7 @@ import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
+import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3303,6 +3304,18 @@ export const newEntrances={
    {...scenario('作った案内図の一部が、提供してもらった絵と似ています。配布の前にどんな方法で確かめ、作者はどこで相談できますか？',guideTrainingSourcesTrials.checks.choices,[guideTrainingSourcesTrials.checks.answer],'似た場所、許された内容、確かめる人と次の判断を考えます。'),operationTrial:'sep-guide-training-sources-checks'},
    {...scenario('現実の制度も参考にします。米国の著作権とフェアユースを調べる資料、EU で対象となる提供者が守る要件は何を分けて読みますか？',guideTrainingSourcesTrials.law.choices,[guideTrainingSourcesTrials.law.answer],'制度が適用される場所と仕事、公開する資料を分けます。'),operationTrial:'sep-guide-training-sources-law'},
    {...scenario('作者や町の人に、案内図の計画を説明します。使うものと、まだ確かめること、代わりにできることを含めるとどうなりますか？',guideTrainingSourcesTrials.defend.choices,[guideTrainingSourcesTrials.defend.answer],'記録して見せる目的と条件、分からない範囲、相談や修正を考えます。'),operationTrial:'sep-guide-training-sources-defend'},
+  ]},
+ 'guide-cross-border-rights':{region:'guide',title:'向こうの町でも案内を使えるか調べる',goal:'国や地域ごとの許諾・権利と、無断配布を調べる資料を比べる',person:'marta',
+  endingAlt:'マルタが河岸で別々の地区の案内と封をした許可の巻物を並べ、運ぶ人たちから使い方を聞く',
+  intro:'川を渡った先にも、案内を届ける話が出ました。町ごとに配る条件が違ったり、誰が作ったか分からない写しが出回ったりします。地域をまたぐ権利と、分かっている証拠を調べましょう。',
+  lesson:'作品を扱う場合は、著作権が関わる地域、行為と許諾、条約と国内の手続を区別します。無断配布の疑いを調べる訪問などの記録は、実際に複製した数や売上とは違います。公式に使える方法や相談と異議の手段も確かめます。',
+  scenarios:[
+   {...scenario('向こうの町にも案内を送る場合、最初の町の工房が認めた使い方をそのまま使えるでしょうか。何を確かめますか？',guideCrossBorderRightsTrials.licensing.choices,[guideCrossBorderRightsTrials.licensing.answer],'どこの誰が、何を配ったり使ったりするかを考えます。'),operationTrial:'sep-guide-cross-border-rights-licensing'},
+   {...sequence('ベルヌ条約、TRIPS 協定、WIPO 著作権条約、各国の法律の順に、読むことを選んでください。',guideCrossBorderRightsTrials.roles.choices,guideCrossBorderRightsTrials.roles.answer,'国民待遇、貿易での基準、デジタルの保護、現地の手続を分けます。'),operationTrial:'sep-guide-cross-border-rights-roles'},
+   {...scenario('ネット上で作品が無断で配られたと申出がありました。例として米国の通知などの制度を読みます。誰がどの条件を確認しますか？',guideCrossBorderRightsTrials.local.choices,[guideCrossBorderRightsTrials.local.answer],'作品に関する判断と、仲介する側にどんな手続があるかを分けます。'),operationTrial:'sep-guide-cross-border-rights-local'},
+   {...scenario('安く配るもの、作者が無料で配るもの、許可されずに写したものが、いくつかの場所で見つかりました。何を区別しますか？',guideCrossBorderRightsTrials.piracy.choices,[guideCrossBorderRightsTrials.piracy.answer],'値段だけでなく、どこで誰がどんな条件で配ったかを確認します。'),operationTrial:'sep-guide-cross-border-rights-piracy'},
+   {...scenario('調べた資料には、疑わしい場所を見た回数や、鑑定に出された件数があります。EUIPO の報告も参考にすると、何を比べられますか？',guideCrossBorderRightsTrials.evidence.choices,[guideCrossBorderRightsTrials.evidence.answer],'数字が何を記録し、どの地域や時期を扱うかを見ます。'),operationTrial:'sep-guide-cross-border-rights-evidence'},
+   {...scenario('外国から来た案内でも、許諾を確認して配り直せるものが見つかりました。どんな根拠や相談の窓口を用意しますか？',guideCrossBorderRightsTrials.response.choices,[guideCrossBorderRightsTrials.response.answer],'合法な利用を続け、確認できない場合は正規の方法や相談先を考えます。'),operationTrial:'sep-guide-cross-border-rights-response'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

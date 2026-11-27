@@ -82,6 +82,7 @@ import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
 import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
+import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4996,6 +4997,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-cross-border-rights-licensing':{button:'guide-cross-border-rights-trial',label:'利用する地域と許諾を確かめる',success:'根拠と国や地域による扱いを確認できました',run:guideCrossBorderRightsTrials.licensing.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-rights-roles':{button:'guide-cross-border-rights-trial',label:'条約と適用される制度を比べる',success:'どの仕組みで何を調べるか分かりました',run:guideCrossBorderRightsTrials.roles.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-rights-local':{button:'guide-cross-border-rights-trial',label:'権利、サービスの責任と異議の条件を確認する',success:'異なる立場の手続を区別できました',run:guideCrossBorderRightsTrials.local.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-rights-piracy':{button:'guide-cross-border-rights-trial',label:'無断の配布と認められた配布を比べる',success:'価格と利用の許諾を分けて説明できました',run:guideCrossBorderRightsTrials.piracy.run},
+ 'sep-guide-cross-border-rights-evidence':{button:'guide-cross-border-rights-trial',label:'実態を調べる資料を同じ範囲で比べる',success:'数字で分かることと、推測できないことを区別できました',run:guideCrossBorderRightsTrials.evidence.run,draw:drawNoticeLogicTable},
+ 'sep-guide-cross-border-rights-response':{button:'guide-cross-border-rights-trial',label:'法に関わる条件と、正規の入手方法を伝える',success:'使う条件と見直す方法を選べました',run:guideCrossBorderRightsTrials.response.run,draw:drawNoticeLogicTable},
+
  'sep-guide-training-sources-provenance':{button:'guide-training-sources-trial',label:'届いた資料の出所と使える条件を調べる',success:'資料から何に使えるかを確かめられました',run:guideTrainingSourcesTrials.provenance.run,draw:drawNoticeLogicTable},
  'sep-guide-training-sources-permission':{button:'guide-training-sources-trial',label:'学習資料ごとの用途を照合する',success:'許される用途と保留する資料を区別できました',run:guideTrainingSourcesTrials.permission.run,draw:drawNoticeLogicTable},
  'sep-guide-training-sources-stages':{button:'guide-training-sources-trial',label:'資料を集める段階と図を配る段階で調べる',success:'許諾や確認が必要な行為を段階ごとに分けられました',run:guideTrainingSourcesTrials.stages.run,draw:drawNoticeLogicTable},
