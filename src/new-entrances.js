@@ -7,6 +7,7 @@ import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
+import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4090,6 +4091,17 @@ export const newEntrances={
    {...scenario('条件を調べるもう一枚の鏡で、数の道しか通らないと確かめられました。灯りの道の候補はどう扱いますか？',workshopAnalysisLimitsTrials.flow.choices,[workshopAnalysisLimitsTrials.flow.answer],'必ず通らないと分かる場合と、まだ条件が分からない場合を比べます。'),operationTrial:'fpl-workshop-analysis-limits-flow'},
    {...sequence('任意の巻物の型の誤りを正確に判定する道具があれば、一般の停止も判定できることを示します。三つの手順を並べましょう。',workshopAnalysisLimitsTrials.order.choices,workshopAnalysisLimitsTrials.order.answer,'機械をまねて、それが停止した場合だけ、型が合わない操作を行うことにします。'),operationTrial:'fpl-workshop-analysis-limits-order'},
    {...scenario('停止問題の結果から、型検査や一部の経路を調べることについて何が言えますか？',workshopAnalysisLimitsTrials.limits.choices,[workshopAnalysisLimitsTrials.limits.answer],'限られた規則に従うかと、任意の計算の実際の経路を正確に当てることを区別します。'),operationTrial:'fpl-workshop-analysis-limits-limits'},
+  ]},
+ 'workshop-safe-transform':{region:'workshop',title:'変身しても型が保たれる理由を組む',goal:'型の付いた式が値になるか先へ進めることを、式の形ごとに確かめよう。',person:'lira',
+  endingAlt:'工房でリラと旅人が、途中の状態を示す灯りを一列に置き、最後の灯りが正しく作られたことを確かめる。',
+  intro:'変身の道具を修理したら、型の合うはずの品でも止まる機械と、進んで型の変わる機械ができてしまいました。ふつうの機械を一手ずつ試し、どういう決まりがあればどんな大きさの式でも型が保たれるか、考えを組み立てましょう。',
+  lesson:'進行は、型の付いた閉じた式が値であるか、一手進めるという性質です。保存は、一手進めても同じ型が付くという性質です。式の型付けの導出に沿って両方を示すと、計算の途中でも型が付き、値でないのに動けなくなる事態を防げます。これだけで必ず停止するとは言えません。',
+  scenarios:[
+   {...scenario('点灯なら0、消灯なら1の式に1を足します。ふつうの機械は、どの順に動いてどんな型を保ちますか？',workshopSafeTransformTrials.step.choices,[workshopSafeTransformTrials.step.answer],'条件が値なら、一方の枝を選んだ後に1を足せます。'),operationTrial:'fpl-workshop-safe-transform-step'},
+   {...scenario('型が付いても加算が動かない故障と、加算が点灯に変わる故障があります。どちらが進行と保存のどちらに反しますか？',workshopSafeTransformTrials.faults.choices,[workshopSafeTransformTrials.faults.answer],'値ではないのに一手がない場合と、一手の前後で型が変わる場合を区別します。'),operationTrial:'fpl-workshop-safe-transform-faults'},
+   {...scenario('型のある式について進行を示します。数と灯り、1を足す式、分岐について、どんな場合に値か一手が得られますか？',workshopSafeTransformTrials.progress.choices,[workshopSafeTransformTrials.progress.answer],'型の付いた小さな部分式はすでに分かっているとして、値か一手かで場合分けします。'),operationTrial:'fpl-workshop-safe-transform-progress'},
+   {...scenario('数を足す式の中身が進む場合と、分岐が一つの枝に進む場合で、型の保存を何から示しますか？',workshopSafeTransformTrials.preservation.choices,[workshopSafeTransformTrials.preservation.answer],'中身の元の型と、分岐を作るときに二つの枝に求めた型に注目します。'),operationTrial:'fpl-workshop-safe-transform-preservation'},
+   {...sequence('進行と保存を使い、何手か進んだ先でも動けなくならない理由を組み立てます。三枚の札を順に並べてください。',workshopSafeTransformTrials.repeat.choices,workshopSafeTransformTrials.repeat.answer,'初めの型、各手で守る型、到達した式に適用する規則を考えます。'),operationTrial:'fpl-workshop-safe-transform-repeat'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

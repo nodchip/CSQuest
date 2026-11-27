@@ -44,7 +44,7 @@ const chains={
   ['start','flower'],
   ['instructions','debug','refactor','invariant','recursion','fiblantern','boxcollection'],
   ['scrolltokens','scopelight','closurejourney','lambdajourney','sharingjourney','streamjourney'],
-  ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning']
+  ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning','valid-transformations']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

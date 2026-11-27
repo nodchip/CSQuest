@@ -7,6 +7,7 @@ import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopTypeRulesTrials} from './workshop-type-rules.js';
 import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
+import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5064,6 +5065,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-safe-transform-step':{button:'workshop-safe-transform-trial',label:'ふつうの機械を二手進める',success:'数型を保ちながら、分岐の選択と数値の計算をできました。',run:workshopSafeTransformTrials.step.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-safe-transform-faults':{button:'workshop-safe-transform-trial',label:'二つの故障を比べる',success:'進行に反する場合と保存に反する場合を分けられました。',run:workshopSafeTransformTrials.faults.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-safe-transform-progress':{button:'workshop-safe-transform-trial',label:'式の形ごとに一手を選ぶ',success:'型が付く式について、値か次の一手になる理由を示せました。',run:workshopSafeTransformTrials.progress.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-safe-transform-preservation':{button:'workshop-safe-transform-trial',label:'一手の前後で型を照合する',success:'部分式で保つ型を使って、式の型が変わらないと分かりました。',run:workshopSafeTransformTrials.preservation.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-safe-transform-repeat':{button:'workshop-safe-transform-trial',label:'進行と保存をつなぐ',success:'最初の式から途中の式まで型を保ち、次に進めるかを示せました。',run:workshopSafeTransformTrials.repeat.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-analysis-limits-trace':{button:'workshop-analysis-limits-trial',label:'鏡と実行の結果を照合する',success:'拒否、正常に終わる、誤り、回り続けるの違いを確かめました。',run:workshopAnalysisLimitsTrials.trace.run,draw:drawNoticeLogicTable},
  'fpl-workshop-analysis-limits-flow':{button:'workshop-analysis-limits-trial',label:'どちらの道を候補に残すか見る',success:'条件の根拠がある場合だけ候補を減らせました。',run:workshopAnalysisLimitsTrials.flow.run,draw:drawNoticeLogicTable},
  'fpl-workshop-analysis-limits-order':{button:'workshop-analysis-limits-trial',label:'止まる機械と誤りをつなぐ',success:'指定した誤りに到達するかの判定が、停止の判定にもなることを確認できました。',run:workshopAnalysisLimitsTrials.order.run,draw:drawNoticeLogicTable},
