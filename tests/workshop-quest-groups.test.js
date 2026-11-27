@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import {strict as assert} from 'node:assert';
 import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 test('工房の初回依頼を実行済み状態から数え、未開放を達成扱いにしない',()=>{
- const groups=workshopQuestGroups(['forest','branch','loop','workshop-steps','workshop-expressions','workshop-flower-trace','workshop-functions','workshop-two-dispensers','workshop-order-contract','workshop-gate-tests','workshop-build-counter','workshop-recursion-choice'],false,true),all=groups.flatMap(g=>g.quests);
- assert.equal(all.length,53);assert.equal(new Set(all).size,53);assert.equal(groups[0].complete,true);assert.equal(groups.every(g=>g.complete),false);
+ const groups=workshopQuestGroups(['forest','branch','loop','workshop-steps','workshop-expressions','workshop-flower-trace','workshop-functions','workshop-two-dispensers','workshop-order-contract','workshop-gate-tests','workshop-build-counter','workshop-recursion-choice','workshop-pure-lists'],false,true),all=groups.flatMap(g=>g.quests);
+ assert.equal(all.length,54);assert.equal(new Set(all).size,54);assert.equal(groups[0].complete,true);assert.equal(groups.every(g=>g.complete),false);
  assert.ok(workshopQuestGroups(all.filter(x=>x!=='workshop-opening'),true,true).every(g=>g.complete));
  assert.equal(workshopQuestGroups(all.filter(x=>x!=='workshop-opening'),true,false)[0].complete,false);
 });

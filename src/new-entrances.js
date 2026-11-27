@@ -1,3 +1,4 @@
+import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
@@ -1134,6 +1135,17 @@ export const newEntrances={
    {...scenario('二つの仕事は同じ番号を使います。別々の記録を守り、必要な場合だけ同じ内容を共有し、不足した記憶も補いたいです。仮想メモリを管理する仕組みが担う役割をすべて選びましょう。',managementCards,managementAnswer,'番地の対応、権限、アクセスに必要な頁、物理枠の割当てと入替えを確かめます。'),operationTrial:'sf-virtual-management'},
    {...scenario('古い道具は土台１のカーネルを、新しい道具は土台２のカーネルを必要とします。ホストでそのまま使える土台は２です。両方を動かすための構成を選びます。',forgeVirtualTrials.machines.choices,[forgeVirtualTrials.machines.answer],'カーネルを共有する構成と、別のカーネルをゲストとして起動できる構成を区別します。'),operationTrial:'sf-virtual-machines'},
    {...scenario('炉は１刻に４個まで処理できます。Ａは毎回４個の仕事を頼み、Ｂは休むか３個を頼みます。Ｂを優先して４個を共用する場合と、各自が２個までの枠を持つ場合を試します。Ｂが忙しくてもＡが２個を終えられる割当ては？',forgeVirtualTrials.budgets.choices,[forgeVirtualTrials.budgets.answer],'Ｂから頼まれた数を先に引く場合と、Ｂへの割当てを２個までにする場合で、Ａが使える枠を比べます。'),operationTrial:'sf-virtual-budgets'},
+  ]},
+ 'workshop-pure-lists':{region:'workshop',title:'花の札を作り直し、前の版を残す',goal:'同じ札を使う人の記録を変えずに、新しい版と集計を作る',person:'lira',
+  endingAlt:'リラが花の札の二つの並びを見比べ、ノノが新しく加えた札のそばで光る',
+  intro:'花の札を庭園と水辺の人に届けるよ。もう読んでいる人もいるから、今の束を残したまま、新しい札を足したいな。同じ札を使う案と、すべて写す案を比べてくれる？',
+  lesson:'一度作った札の値と次の行き先を変えない約束なら、新しい版で同じ部分を共有できます。数えるときは、目的に合わせて札自体と中の値を区別します。以前の呼出しの状態を残さない計算なら、同じ入力で同じ値に置き換えて考えられます。',
+  scenarios:[
+   {...scenario('花の数を示す札Ａ・Ｂ・Ｃが順につながっています。もとの版はＡから読みます。先頭に数０の札Ｘを加えた版も用意し、両方の版を残します。どのつなぎ方なら新しい札が一番少なくて済みますか？',workshopPureListTrials.front.choices,[workshopPureListTrials.front.answer],'Ａ・Ｂ・Ｃを変えずに、ＸからＡへ進めるようにします。もとの版へ入る場所も残します。'),operationTrial:'fpl-pure-front'},
+   {...scenario('もとの版Ａ・Ｂ・Ｃのうち、Ｂの数２を９へ直した版も作ります。前の版はそのまま読めて、変わらない札は使い回したいです。どの札を新しく作りますか？',workshopPureListTrials.change.choices,[workshopPureListTrials.change.answer],'新しいＢの代わりを指すには、前にあるＡも新しく作ります。次のＣはそのまま使えます。'),operationTrial:'fpl-pure-change'},
+   {...scenario('入口が４つあります。二つから同じＡを読めます。別のＢはＡと同じ「１、２」を持ち、Ｃは「１、３」です。保管場所に関係なく、「１、２」を読む入口の数を求めたいです。どの方法を使いますか？',workshopPureListTrials.equality.choices,[workshopPureListTrials.equality.answer],'同じ札へ行く入口、別の札へ行く入口のどちらでも、中の値が１と２の順になっていれば数えます。'),operationTrial:'fpl-pure-equality'},
+   {...scenario('花が３本以上ある束だけを合計します。札には３・１・５・３と記録されています。他の人はもとの札も読むので、束の記録を残す必要があります。どう求めますか？',workshopPureListTrials.plain.choices,[workshopPureListTrials.plain.answer],'値を変えずに条件に合うものを取り出し、０から足します。'),operationTrial:'fpl-pure-plain'},
+   {...scenario('同じ１・２・３を二度数えます。片方の仕掛けは毎回０から数えます。もう片方は、初めだけ０で、前の合計を次回に持ち越します。各回で返る値は？',workshopPureListTrials.repeat.choices,[workshopPureListTrials.repeat.answer],'二つの仕掛けで、２回目の合計をどの値から始めるか確かめます。'),operationTrial:'fpl-pure-repeat'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

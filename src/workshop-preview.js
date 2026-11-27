@@ -1,3 +1,4 @@
+import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
 import {forgeRecoveryTrials} from './forge-memory-recovery.js';
@@ -5008,6 +5009,11 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'fpl-pure-front':{button:'workshop-pure-lists-trial',label:'選んだ札のつなぎ方を試す',success:'一枚を加えて、二つの版を読めるようにできました',run:workshopPureListTrials.front.run,draw:drawWorkshopVersions},
+ 'fpl-pure-change':{button:'workshop-pure-lists-trial',label:'途中を直した結果を比べる',success:'変わらない札を共有して前の版を残せました',run:workshopPureListTrials.change.run,draw:drawWorkshopVersions},
+ 'fpl-pure-equality':{button:'workshop-pure-lists-trial',label:'どの入口が同じ値を持つか数える',success:'保管場所にかかわらず、同じ並びの入口を数えられました',run:workshopPureListTrials.equality.run},
+ 'fpl-pure-plain':{button:'workshop-pure-lists-trial',label:'選んだ束の数を足す',success:'もとの札を残し、条件に合う合計を求められました',run:workshopPureListTrials.plain.run},
+ 'fpl-pure-repeat':{button:'workshop-pure-lists-trial',label:'同じ札を二度数えて比べる',success:'合計を持ち越す場合と、その場で数える場合を比べられました',run:workshopPureListTrials.repeat.run},
  'sf-virtual-address':{button:'forge-virtual-workbenches-trial',label:'二つの炉の番地を順に変換する',success:'同じ仮想番地を別々の物理枠へ置けました',run:forgeVirtualTrials.address.run},
  'sf-virtual-protect':{button:'forge-virtual-workbenches-trial',label:'主記憶と権限を確かめる',success:'書けない頁と、用意すれば読める頁を区別できました',run:forgeVirtualTrials.protect.run},
  'sf-virtual-fault':{button:'forge-virtual-workbenches-trial',label:'止まった読取りを再開する',success:'頁を確保し、止まった命令を続けられました',run:forgeFaultSequence},

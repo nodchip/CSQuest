@@ -539,3 +539,7 @@ FPL-Functional:outcome:ka-core:6,workshop-closurejourney-first;workshop-closurej
 FPL-Abstraction:topic:non-core:16,workshop-lambdajourney-simple;workshop-lambdajourney-capture;workshop-lambdajourney-compare,docs/functional-models-audit.md,tests/endgame-lambda-journey.test.js,docs/functional-models-audit.md
 FPL-Constructs:topic:non-core:2,workshop-streamjourney-eager;workshop-streamjourney-lazy;workshop-streamjourney-infinite,docs/functional-models-audit.md,tests/endgame-stream-journey.test.js,docs/functional-models-audit.md
 FPL-Constructs:topic:non-core:3,workshop-sharingjourney-value;workshop-sharingjourney-name;workshop-sharingjourney-need;workshop-streamjourney-eager;workshop-streamjourney-lazy;workshop-streamjourney-infinite,docs/functional-models-audit.md,tests/endgame-stream-journey.test.js,docs/functional-models-audit.md
+FPL-Functional:topic:cs-core:2.b,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
+FPL-Functional:topic:cs-core:3.b,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
+FPL-Functional:outcome:cs-core:1,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
+FPL-Functional:outcome:ka-core:8,workshop-pure-lists,docs/workshop-pure-lists-audit.md,tests/workshop-pure-lists.test.js,docs/workshop-pure-lists-audit.md
