@@ -140,6 +140,7 @@ import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
 import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {valleyAgreedLedgersTrials} from './valley-agreed-ledgers.js';
 import {valleyPrivateCounterTrials} from './valley-private-counter.js';
+import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3651,6 +3652,16 @@ export const newEntrances={
    {...scenario('荷の受取に使う記録の中で、どんな項目が本人に結びつく場合がありますか？',valleyPrivateCounterTrials.identify.choices,[valleyPrivateCounterTrials.identify.answer],'氏名のように一つで分かる項目と、組み合わせで分かる項目を調べます。'),operationTrial:'dm-valley-private-counter-identify'},
    {...scenario('窓口で受取番号と並べ方を指定します。値、並べ方、形式、権限を守る仕組みを組み合わせてください。',valleyPrivateCounterTrials.controls.choices,valleyPrivateCounterTrials.controls.answer,'入力値は決めた条件の値として受け取り、並べる規則と見せる項目は窓口の側で定めます。'),operationTrial:'dm-valley-private-counter-controls'},
    {...scenario('商人が受取人の連絡先を別のお知らせに使いたいそうです。ユノは何を確認しますか？',valleyPrivateCounterTrials.ethics.choices,[valleyPrivateCounterTrials.ethics.answer],'荷を受け取る人が何のために預けた情報かを思い出します。'),operationTrial:'dm-valley-private-counter-ethics'},
+  ]},
+ 'valley-record-protection':{region:'valley',title:'記録を預けて使う間の守り方を決める',goal:'保存、通信、処理のどこで何を守るかを調べて、記録を預ける条件を決めよう。',person:'yuno',
+  endingAlt:'谷の保管所でユノが伝令の印を照合し、封をした必要な記録を手渡している。',
+  intro:'遠い保管所から、予約を預かるという手紙が届きました。荷を渡す窓口で書いた記録をどこまで送り、どの仕事で開き、役目が終わったらどうするかをユノと決めます。',
+  lesson:'保管中の暗号化、正しい相手との通信、処理中の権限や値の扱いは、それぞれ別の危険に備えます。誰がどんな用途で扱うかを決め、当てはまる法令と委託の条件、保管期間、復旧や事故への対応まで確かめます。',
+  scenarios:[
+   {...scenario('記録が保存され、送られ、処理されます。三つの段階それぞれに合う保護を選んでください。',valleyRecordProtectionTrials.stages.choices,valleyRecordProtectionTrials.stages.answer,'持ち運ぶ媒体、通信の途中、使う人や処理の権限を別々に守ります。'),operationTrial:'dm-valley-record-protection-stages'},
+   {...scenario('通信も台帳の媒体も暗号化しました。記録を使うときに何を調べますか？',valleyRecordProtectionTrials.gap.choices,[valleyRecordProtectionTrials.gap.answer],'受け取った先が値を開いて仕事を行う場面を考えます。'),operationTrial:'dm-valley-record-protection-gap'},
+   {...scenario('ある窓口にはEUの規則、別の窓口には日本の法律が適用されるとします。どの点を確認しますか？',valleyRecordProtectionTrials.rules.choices,[valleyRecordProtectionTrials.rules.answer],'同じ種類の情報でも、事業者の役割や委託の条件を調べます。'),operationTrial:'dm-valley-record-protection-rules'},
+   {...scenario('保管所と窓口で使う記録の計画をまとめます。どの期間の、何を決めますか？',valleyRecordProtectionTrials.review.choices,[valleyRecordProtectionTrials.review.answer],'最初に必要な情報を選ぶところから、役目が終わって廃棄するまで考えます。'),operationTrial:'dm-valley-record-protection-review'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -980,3 +980,6 @@ DM-Security:topic:cs-core:3,valley-private-counter,docs/valley-private-counter-a
 DM-Security:topic:cs-core:4,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
 DM-Security:outcome:cs-core:1,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
 DM-Security:outcome:cs-core:2,valley-private-counter,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,docs/valley-private-counter-audit.md
+DM-Security:topic:ka-core:5,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md
+DM-Security:topic:ka-core:8,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md
+DM-Security:outcome:cs-core:3,valley-record-protection,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,docs/valley-record-protection-audit.md

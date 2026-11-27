@@ -18,9 +18,10 @@ const groups=[
  {id:'record-lifecycle',title:'配達の記録を作り、使い終える',quests:['valley-record-lifecycle','valley-ledger-benefits']},
  {id:'connected-ledgers',title:'二つの村の台帳をつなぐ',quests:['valley-cloud-ledgers','valley-stream-ledger']},
  {id:'remote-queries',title:'遠くの台帳に注文を届ける',quests:['valley-remote-queries','valley-agreed-ledgers']},
- {id:'private-counter',title:'荷を渡す窓口の記録を守る',quests:['valley-private-counter']},
+ {id:'private-counter',title:'荷を渡す窓口の記録を守る',quests:['valley-private-counter','valley-record-protection']},
 ];
 const prerequisites={
+ 'valley-record-protection':['valley-private-counter'],
  'valley-private-counter':['valley-agreed-ledgers'],
  'valley-agreed-ledgers':['valley-remote-queries'],
  'valley-remote-queries':['valley-stream-ledger'],

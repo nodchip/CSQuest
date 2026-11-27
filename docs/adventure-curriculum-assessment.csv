@@ -1553,3 +1553,6 @@ DM-Security:トピック:CS Core:3,valley-private-counter,検証済み,氏名・
 DM-Security:トピック:CS Core:4,valley-private-counter,検証済み,収集の目的、追加利用の本人への影響、訂正の可能性、公開範囲と説明を判断する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
 DM-Security:学習成果:CS Core:1,valley-private-counter,検証済み,担当しか見られない場合の不要な収集と、無権限の閲覧の対策を選び、両方に関わる場合を判別する。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
 DM-Security:学習成果:CS Core:2,valley-private-counter,検証済み,データを使う目的と項目の必要性を調べ、照会の構造・値・形式・権限の各設定が満たす条件を試す。,docs/valley-private-counter-audit.md,tests/valley-private-counter.test.js,実装時の教材照合
+DM-Security:トピック:KA Core:5,valley-record-protection,検証済み,保存済みの媒体、通信路、処理中の権限に異なる保護を当てはめ、暗号化が守る範囲を選び直す。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
+DM-Security:トピック:KA Core:8,valley-record-protection,検証済み,法令の適用を仮定し、EU と日本の二例で安全管理、復旧、委託の責任を選ぶ。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
+DM-Security:学習成果:CS Core:3,valley-record-protection,検証済み,利用目的、扱う権限、保管と廃止を選択でつなぎ、法令と委託、事故対応の根拠を選ぶ。,docs/valley-record-protection-audit.md,tests/valley-record-protection.test.js,実装時の教材照合
