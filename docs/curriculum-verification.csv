@@ -1339,3 +1339,4 @@ FPL-Analysis:outcome:non-core:3,workshop-bounded-claims,docs/workshop-bounded-cl
 FPL-Analysis:topic:non-core:6,workshop-possible-aliases,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,docs/workshop-possible-aliases-audit.md
 FPL-Analysis:outcome:non-core:4,workshop-possible-aliases,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,docs/workshop-possible-aliases-audit.md
 FPL-Analysis:topic:non-core:7,workshop-flow-rounds,docs/workshop-flow-rounds-audit.md,tests/workshop-flow-rounds.test.js,docs/workshop-flow-rounds-audit.md
+FPL-Analysis:topic:non-core:8,workshop-possible-branches,docs/workshop-possible-branches-audit.md,tests/workshop-possible-branches.test.js,docs/workshop-possible-branches-audit.md

@@ -97,6 +97,7 @@ import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js'
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
+import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5073,6 +5074,16 @@ export const newEntrances={
    {...scenario('終了でxを使います。条件ではnを読みます。どの値を前の位置で保つ必要があり、初期化の前のxは必要ですか？',workshopFlowRoundsTrials.life.choices,[workshopFlowRoundsTrials.life.answer],'その値が次に読まれるか、読まれる前に上書きされるかを考えます。'),operationTrial:'fpl-workshop-flow-rounds-life'},
    {...scenario('最初の一巡のあとに、繰返しで作られた定義が戻ってきます。どの時点で解析を終えますか？',workshopFlowRoundsTrials.rounds.choices,[workshopFlowRoundsTrials.rounds.answer],'情報が追加されたら、次の場所でも変わる可能性があります。'),operationTrial:'fpl-workshop-flow-rounds-rounds'},
    {...scenario('到達定義と生存変数では、知りたいことと情報を集める向きがどう違いますか？',workshopFlowRoundsTrials.direction.choices,[workshopFlowRoundsTrials.direction.answer],'先に書いた場所と、後で使う場所を分けます。'),operationTrial:'fpl-workshop-flow-rounds-direction'},
+  ]},
+ 'workshop-possible-branches':{region:'workshop',title:'通れる道だけを調べて、規則を破る入力を探す',goal:'同じ許可の値を経路に残し、どこで条件を外れたか確かめよう。',person:'lira',
+  endingAlt:'石の通路の分かれ目で旅人が閉じた戸を確かめ、リラと一緒にくぐれる道を選ぶ。',
+  intro:'許可があると、計算に使う数を1にできます。要請が来たときに計算する道を作り、0では計算しない決まりを確かめてください。許可を再確認しない道を作った場合は、決まりを破る入力を探します。',
+  lesson:'経路を区別する解析では、その道を通るための条件を一緒に持ちます。矛盾した条件は同じ実行で成立しません。有限の模型で全ての条件を調べると、決まりを破る入力があるかどうか確かめられます。見つかった反例では、入力と処理を通った順を示します。',
+  scenarios:[
+   {...scenario('一つ目の条件で「許可なし」となり、二つ目で同じ許可に「あり」が必要です。この組合せは一回の実行で起きますか？',workshopPossibleBranchesTrials.constraints.choices,[workshopPossibleBranchesTrials.constraints.answer],'途中で許可の値は変わらないとします。'),operationTrial:'fpl-workshop-possible-branches-constraints'},
+   {...scenario('計算へ進むには許可と要請が両方必要です。四組の入力のうち、nが0で計算する例はありますか？',workshopPossibleBranchesTrials.verified.choices,[workshopPossibleBranchesTrials.verified.answer],'計算する条件と、値が決まる条件を同じ経路で調べます。'),operationTrial:'fpl-workshop-possible-branches-verified'},
+   {...scenario('最後に要請だけを確かめ、許可は見ません。どの入力でnが0のまま計算に進みますか？',workshopPossibleBranchesTrials.broken.choices,[workshopPossibleBranchesTrials.broken.answer],'値を設定しない場合でも要請が届くか考えます。'),operationTrial:'fpl-workshop-possible-branches-broken'},
+   {...scenario('規則を破る例を他の係にも伝えます。最初の入力と、その後どの道を通ったことを記録しますか？',workshopPossibleBranchesTrials.counter.choices,[workshopPossibleBranchesTrials.counter.answer],'nが0のまま残る理由と、計算に進んだ理由を示します。'),operationTrial:'fpl-workshop-possible-branches-counter'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

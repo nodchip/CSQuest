@@ -1913,3 +1913,4 @@ FPL-Analysis:学習成果:Non-core:3,workshop-bounded-claims,検証済み,有限
 FPL-Analysis:トピック:Non-core:6,workshop-possible-aliases,検証済み,位置ごとに分けず代入の制約を伝播し、候補となる型と指し先をまとめ、重なりを確かめる。,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,実装時の教材照合
 FPL-Analysis:学習成果:Non-core:4,workshop-possible-aliases,検証済み,具体的な書込みと候補の重なりを比べ、後の読取りを省略できない例とできる場合を選ぶ。,docs/workshop-possible-aliases-audit.md,tests/workshop-possible-aliases.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:7,workshop-flow-rounds,検証済み,xの到達定義とx・nの生存を同じループで求め、伝播する向き、上書き、反復の固定点を比較する。,docs/workshop-flow-rounds-audit.md,tests/workshop-flow-rounds.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:8,workshop-possible-branches,検証済み,有限の二つの真偽入力から経路を調べ、条件を全て満たす反例を一つ取り出し、必要な条件を戻した版の全経路を検査する。,docs/workshop-possible-branches-audit.md,tests/workshop-possible-branches.test.js,実装時の教材照合

@@ -1170,7 +1170,7 @@ FPL-Analysis:トピック:Non-core:4,FPL,FPL-Analysis,トピック,Non-core,4,�
 FPL-Analysis:トピック:Non-core:5,FPL,FPL-Analysis,トピック,Non-core,5,決定不能性と解析への帰結,検証済み,任意の P の後へ印を置き、印への到達の正確な判定は停止判定を与える構成を選ぶ。,coverage-fpl-analysis.md,10,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:6,FPL,FPL-Analysis,トピック,Non-core,6,フロー非依存の型・ポインタ・別名解析,検証済み,位置ごとに分けず代入の制約を伝播し、候補となる型と指し先をまとめ、重なりを確かめる。,coverage-fpl-analysis.md,11,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:7,FPL,FPL-Analysis,トピック,Non-core,7,前向き・後向きのデータフロー解析,検証済み,xの到達定義とx・nの生存を同じループで求め、伝播する向き、上書き、反復の固定点を比較する。,coverage-fpl-analysis.md,12,原典照合結果は監査記録参照
-FPL-Analysis:トピック:Non-core:8,FPL,FPL-Analysis,トピック,Non-core,8,経路依存のモデル検査・検証,部分,282で固定の条件分岐を記号実行。一般の経路解析は未評価。,coverage-fpl-analysis.md,13,原典照合結果は監査記録参照
+FPL-Analysis:トピック:Non-core:8,FPL,FPL-Analysis,トピック,Non-core,8,経路依存のモデル検査・検証,検証済み,有限の二つの真偽入力から経路を調べ、条件を全て満たす反例を一つ取り出し、必要な条件を戻した版の全経路を検査する。,coverage-fpl-analysis.md,13,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:9,FPL,FPL-Analysis,トピック,Non-core,9,解析器のツールと枠組み,未照合,対応教材を要照合。,coverage-fpl-analysis.md,14,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:10,FPL,FPL-Analysis,トピック,Non-core,10,最適化と並行性のデータ依存における静的解析,部分,207・208で不要な書込みと別の効果を比較、1242で固定の２反復の依存と実行順を比較。一般の依存解析と実コンパイラーは未評価。,coverage-fpl-analysis.md,15,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:11,FPL,FPL-Analysis,トピック,Non-core,11,部分検証と不具合発見,部分,657で固定の静的規則と実行試験の検出・見逃しを比較。実ツールや一般の検証は未評価。,coverage-fpl-analysis.md,16,原典照合結果は監査記録参照

@@ -97,6 +97,7 @@ import {workshopJoinedDefinitionsTrials} from './workshop-joined-definitions.js'
 import {workshopBoundedClaimsTrials} from './workshop-bounded-claims.js';
 import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
+import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5154,6 +5155,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-possible-branches-constraints':{button:'workshop-possible-branches-trial',label:'同時に満たせない経路を除く',success:'通れる道の条件だけを保てました。',run:workshopPossibleBranchesTrials.constraints.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-branches-verified':{button:'workshop-possible-branches-trial',label:'有限の全入力で条件を検査する',success:'許可を確認する版で、0のまま計算しないことを確かめました。',run:workshopPossibleBranchesTrials.verified.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-branches-broken':{button:'workshop-possible-branches-trial',label:'条件の変化から違反の入力を見つける',success:'要請があり、許可がない入力で条件を破りました。',run:workshopPossibleBranchesTrials.broken.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-possible-branches-counter':{button:'workshop-possible-branches-trial',label:'実行できる反例の経路を組む',success:'反例を入力から規則違反まで順に追えました。',run:workshopPossibleBranchesTrials.counter.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-flow-rounds-reach':{button:'workshop-flow-rounds-trial',label:'前向きに届く定義を集める',success:'二つの定義が条件へ届くことを確かめられました。',run:workshopFlowRoundsTrials.reach.run,draw:drawNoticeLogicTable},
  'fpl-workshop-flow-rounds-life':{button:'workshop-flow-rounds-trial',label:'後向きに使う値を調べる',success:'最後で必要な値をさかのぼり、初期化の前でxが要らないと分かりました。',run:workshopFlowRoundsTrials.life.run,draw:drawNoticeLogicTable},
  'fpl-workshop-flow-rounds-rounds':{button:'workshop-flow-rounds-trial',label:'変化がなくなるまで繰り返す',success:'戻る道で届く定義が増えた後、更新が安定することを確かめられました。',run:workshopFlowRoundsTrials.rounds.run,draw:drawNoticeLogicTable},
