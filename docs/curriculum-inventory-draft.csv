@@ -1445,12 +1445,12 @@ FPL-Scripting:トピック:CS Core:2,FPL,FPL-Scripting,トピック,CS Core,2,�
 FPL-Scripting:トピック:CS Core:3,FPL,FPL-Scripting,トピック,CS Core,3,システムコマンドと OS との接点,検証済み,外部の sort・wc と OS のストリームをシェルから組み、終了状態を読む。,coverage-fpl-scripting.md,11,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:4,FPL,FPL-Scripting,トピック,CS Core,4,環境変数,検証済み,親の export と子の起動時の受取り、コマンド単位の変更、空と未設定を比較する。,coverage-fpl-scripting.md,12,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:5,FPL,FPL-Scripting,トピック,CS Core,5,ファイルの抽象と演算,検証済み,名前でファイルを開き、入力、追記、切詰めて置換し、開く段階の失敗や診断を比較する。,coverage-fpl-scripting.md,13,原典照合結果は監査記録参照
-FPL-Scripting:トピック:CS Core:6,FPL,FPL-Scripting,トピック,CS Core,6,配列・リストなどのデータ構造,部分,151で配列の位置を順にたどり、赤い札を重複を保って抽出。シェルの構文や一般のデータ構造の操作は未評価。,coverage-fpl-scripting.md,14,原典照合結果は監査記録参照
-FPL-Scripting:トピック:CS Core:7,FPL,FPL-Scripting,トピック,CS Core,7,正規表現,部分,154で開始・終了、文字条件と繰返しの固定例。方言や一般のパターンは未評価。,coverage-fpl-scripting.md,15,原典照合結果は監査記録参照
+FPL-Scripting:トピック:CS Core:6,FPL,FPL-Scripting,トピック,CS Core,6,配列・リストなどのデータ構造,検証済み,添字のある列に重複を保持し、色をキーにした連想配列の件数を作る。,coverage-fpl-scripting.md,14,原典照合結果は監査記録参照
+FPL-Scripting:トピック:CS Core:7,FPL,FPL-Scripting,トピック,CS Core,7,正規表現,検証済み,行全体の形、選択、文字範囲、繰り返し、部分の取り出しを三種類の誤入力で確認。,coverage-fpl-scripting.md,15,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:8,FPL,FPL-Scripting,トピック,CS Core,8,プログラムとプロセス,検証済み,同じ bash を二度起動し、別のプロセス ID とそれぞれの実行・終了状態を区別する。,coverage-fpl-scripting.md,16,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:9,FPL,FPL-Scripting,トピック,CS Core,9,ワークフロー,検証済み,入力を読み、整えて結果を記録する処理を連結し、３種類の入力に対する処理と失敗を区別する。,coverage-fpl-scripting.md,17,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:1,FPL,FPL-Scripting,学習成果,CS Core,1,システムの仕事を自動化するスクリプトを作成・実行,部分,依頼151と現行冒険の `guide-platform-workbench` で巻物の集計を組み立て、３種類の入力に適用する。複数のシステム作業、実環境への配備、自由記述は評価外。,coverage-fpl-scripting.md,23,原典照合結果は監査記録参照
-FPL-Scripting:学習成果:CS Core:2,FPL,FPL-Scripting,学習成果,CS Core,2,スクリプトを用いて様々なテキスト処理を解く,部分,151で固定の選択・整列・件数、154で文字パターンを操作。実言語による多様な処理は評価しない。,coverage-fpl-scripting.md,24,原典照合結果は監査記録参照
+FPL-Scripting:学習成果:CS Core:2,FPL,FPL-Scripting,学習成果,CS Core,2,スクリプトを用いて様々なテキスト処理を解く,ゲーム内の代替評価を検証済み,選別・部分の取得と、一覧の並べ替え・キーでの集計を固定操作で構成して結果を比べる。,coverage-fpl-scripting.md,24,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:1,FPL,FPL-Semantics,トピック,Non-core,1,抽象構文木と具体構文,検証済み,if の括弧・区切りなどから、意味を評価するASTの根・条件・二つの枝を組む。,coverage-fpl-semantics.md,9,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:2,FPL,FPL-Semantics,トピック,Non-core,2,高水準の表現の定義・走査・変更,検証済み,定数、名前、二項演算のASTを、子から走査して定数のみの部分を置換する。,coverage-fpl-semantics.md,10,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:3,FPL,FPL-Semantics,トピック,Non-core,3,スコープと束縛の解決,検証済み,入れ子ブロックの宣言を使って参照位置から実際の宣言行を決める。,coverage-fpl-semantics.md,11,原典照合結果は監査記録参照

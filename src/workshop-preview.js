@@ -65,6 +65,7 @@ import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
+import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5122,6 +5123,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-patterned-notices-match':{button:'workshop-patterned-notices-trial',label:'正規表現で行を検査し、番号と色を取り出す',success:'見つかった行から番号と色を抜き出せました。',run:workshopPatternedNoticesTrials.match.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-patterned-notices-order':{button:'workshop-patterned-notices-trial',label:'配列に札を保って番号順に並べる',success:'番号で並べたあとも、全部の札が残りました。',run:workshopPatternedNoticesTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-patterned-notices-totals':{button:'workshop-patterned-notices-trial',label:'連想配列で色ごとの枚数を数える',success:'色と枚数を対応づけ、同じ札を枚数分数えられました。',run:workshopPatternedNoticesTrials.totals.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-patterned-notices-summary':{button:'workshop-patterned-notices-trial',label:'三つのテキスト処理を使い分ける',success:'同じ記録から三つの目的に合う出力を作れました。',run:workshopPatternedNoticesTrials.summary.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-archive-streams-read':{button:'workshop-archive-streams-trial',label:'既存ファイルを入力に選ぶ',success:'もとの行を保ったまま読めました。',run:workshopArchiveStreamsTrials.read.run,draw:drawNoticeLogicTable},
  'fpl-workshop-archive-streams-write':{button:'workshop-archive-streams-trial',label:'追記と上書きの内容を確かめる',success:'同じファイルの使い方で、残る行が違うことを確かめられました。',run:workshopArchiveStreamsTrials.write.run,draw:drawNoticeLogicTable},
  'fpl-workshop-archive-streams-failure':{button:'workshop-archive-streams-trial',label:'開く段階の失敗と診断を確認する',success:'入力の不足と上書きの拒否の両方を見つけられました。',run:workshopArchiveStreamsTrials.failure.run,draw:drawNoticeLogicTable},

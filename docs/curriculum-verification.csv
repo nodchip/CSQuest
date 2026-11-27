@@ -1251,3 +1251,6 @@ FPL-Scripting:topic:cs-core:3.a,workshop-pipe-status,docs/workshop-pipe-status-a
 FPL-Scripting:topic:cs-core:8,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
 FPL-Scripting:topic:cs-core:4,workshop-courier-environment,docs/workshop-courier-environment-audit.md,tests/workshop-courier-environment.test.js,docs/workshop-courier-environment-audit.md
 FPL-Scripting:topic:cs-core:5,workshop-archive-streams,docs/workshop-archive-streams-audit.md,tests/workshop-archive-streams.test.js,docs/workshop-archive-streams-audit.md
+FPL-Scripting:topic:cs-core:6,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
+FPL-Scripting:topic:cs-core:7,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
+FPL-Scripting:outcome:cs-core:2,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md

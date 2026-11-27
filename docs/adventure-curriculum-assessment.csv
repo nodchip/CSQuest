@@ -1825,3 +1825,6 @@ FPL-Scripting:トピック:CS Core:3,workshop-pipe-status,検証済み,外部の
 FPL-Scripting:トピック:CS Core:8,workshop-pipe-status,検証済み,同じ bash を二度起動し、別のプロセス ID とそれぞれの実行・終了状態を区別する。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:4,workshop-courier-environment,検証済み,親の export と子の起動時の受取り、コマンド単位の変更、空と未設定を比較する。,docs/workshop-courier-environment-audit.md,tests/workshop-courier-environment.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:5,workshop-archive-streams,検証済み,名前でファイルを開き、入力、追記、切詰めて置換し、開く段階の失敗や診断を比較する。,docs/workshop-archive-streams-audit.md,tests/workshop-archive-streams.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:6,workshop-patterned-notices,検証済み,添字のある列に重複を保持し、色をキーにした連想配列の件数を作る。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:7,workshop-patterned-notices,検証済み,行全体の形、選択、文字範囲、繰り返し、部分の取り出しを三種類の誤入力で確認。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
+FPL-Scripting:学習成果:CS Core:2,workshop-patterned-notices,検証済み,選別・部分の取得と、一覧の並べ替え・キーでの集計を固定操作で構成して結果を比べる。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合

@@ -65,6 +65,7 @@ import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
 import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
+import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4725,6 +4726,16 @@ export const newEntrances={
    {...scenario('帳面の行を読むだけで、内容は変えたくありません。ファイルを入力と出力のどちらへ開きますか？',workshopArchiveStreamsTrials.read.choices,[workshopArchiveStreamsTrials.read.answer],'既存の内容を道具が読む向きにします。'),operationTrial:'fpl-workshop-archive-streams-read'},
    {...scenario('元の行は lamp です。末尾に oil を追記する場合と、reed で上書きする場合で、何が残りますか？',workshopArchiveStreamsTrials.write.choices,[workshopArchiveStreamsTrials.write.answer],'今ある行を残す操作と、開いた際に内容を置き換える操作を比べます。'),operationTrial:'fpl-workshop-archive-streams-write'},
    {...scenario('存在しない入力を読む場合と、noclobber で既存ファイルへの上書きを試す場合を比べます。それぞれどうなりますか？',workshopArchiveStreamsTrials.failure.choices,[workshopArchiveStreamsTrials.failure.answer],'書き込みが始まる前に、ファイルを開けるかどうか決まります。'),operationTrial:'fpl-workshop-archive-streams-failure'},
+  ]},
+ 'workshop-patterned-notices':{region:'workshop',title:'荷札の書き方をそろえ、色ごとに数える',goal:'札番号と色を取り出し、一覧と集計を作ろう。',person:'lira',
+  endingAlt:'木の机で旅人とリラが荷札を仕分け、色をそろえた札の束と書式の違う札を別に置く。',
+  intro:'荷札は lamp- に続けて、大文字一つと数字二つ、区切りの後に青か琥珀色を書きます。この形の札だけを選び、札番号順の一覧と色ごとの集計を作ってください。同じ札が二枚ある場合も、それぞれ数えます。',
+  lesson:'正規表現は、行の先頭・末尾や文字の種類、繰り返し、選べる文字列を指定できます。括弧で囲んだ部分の値を、後から取り出せます。配列には順序と同じ値を保って入れられ、連想配列は色などの名前を使って件数を対応づけられます。',
+  scenarios:[
+   {...scenario('lamp-、大文字一つと数字二つ、青か琥珀色を書く決まりです。どの条件で行全体を確かめますか？',workshopPatternedNoticesTrials.match.choices,[workshopPatternedNoticesTrials.match.answer],'余分な文字、違う桁数、許されない色も除けるか確かめます。'),operationTrial:'fpl-workshop-patterned-notices-match'},
+   {...scenario('A02 の札が二枚あります。札を順に見せ、番号で並べ替えます。どの記録が残りますか？',workshopPatternedNoticesTrials.order.choices,[workshopPatternedNoticesTrials.order.answer],'同じ番号と、同じ一枚かどうかは区別します。'),operationTrial:'fpl-workshop-patterned-notices-order'},
+   {...scenario('札の色をキーとして、blue と amber があった回数を調べます。どのように集計しますか？',workshopPatternedNoticesTrials.totals.choices,[workshopPatternedNoticesTrials.totals.answer],'同じ札番号があるときは、二枚とも数えます。'),operationTrial:'fpl-workshop-patterned-notices-totals'},
+   {...scenario('札の書式の検査、番号順の一覧、色の集計を頼まれました。それぞれにどんな処理を当てますか？',workshopPatternedNoticesTrials.summary.choices,[workshopPatternedNoticesTrials.summary.answer],'選別、順番、数を変える操作を分けて考えます。'),operationTrial:'fpl-workshop-patterned-notices-summary'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
