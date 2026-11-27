@@ -97,6 +97,7 @@ import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
+import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3491,6 +3492,17 @@ export const newEntrances={
    {...scenario('自分で送っていない注文が見つかりました。本人がまた安心して窓口を使うために何をしますか？',guideTrustedReportsTrials.recovery.choices,[guideTrustedReportsTrials.recovery.answer],'やめてもらう処理、保存したい記録、本人が取り戻すものを分けます。'),operationTrial:'sep-guide-trusted-reports-recovery'},
    {...scenario('他の人も、本人が出していない知らせを見ています。係は何を伝えますか？',guideTrustedReportsTrials.inform.choices,[guideTrustedReportsTrials.inform.answer],'正しい案内を確認できる手段と、被害があったときの連絡先を考えます。'),operationTrial:'sep-guide-trusted-reports-inform'},
    {...scenario('次に同じような相談があったとき、町では何を見直しておきますか？',guideTrustedReportsTrials.review.choices,[guideTrustedReportsTrials.review.answer],'住民が確認する方法のほか、窓口の人が扱える範囲や、回復の準備も考えます。'),operationTrial:'sep-guide-trusted-reports-review'},
+  ]},
+ 'guide-service-continuity':{region:'guide',title:'診療所の案内を続け、安全に戻す',goal:'被害の記録を読み、診療所が安全を確かめながら案内を続ける方法を決めよう。',person:'marta',
+  endingAlt:'花の町の診療所で、係が紙の予約と届けられた控えを照合しながら来訪者を迎えている',
+  intro:'町の診療所で共有する予約台帳が使えなくなりました。病気やけがの人を待たせず案内するために、マルタと確認した事実と推測を分け、別の受付や回復の方法を考えましょう。',
+  lesson:'診療所は、正しさを確認した控えと近くの窓口で急ぐ予約を扱えました。係は被害の範囲を調べ、守っていた記録を確認してから、元の台帳を段階的に戻すことにしました。',
+  scenarios:[
+   {...scenario('悪意のあるプログラムを調べた係から、見つかった動きの記録が届きました。どのような観点で分類しますか？',guideServiceContinuityTrials.families.choices,[guideServiceContinuityTrials.families.answer],'何に付くか、どう増えるか、何を要求したり隠したりするかを分けます。'),operationTrial:'sep-guide-service-continuity-families'},
+   {...scenario('2017年に英国の医療サービスが受けた影響を調べた報告を読みます。二つの予約取消しの件数はどう違いますか？',guideServiceContinuityTrials.evidence.choices,[guideServiceContinuityTrials.evidence.answer],'報告に記録された件数と、調査が推定した全体を分けます。'),operationTrial:'sep-guide-service-continuity-evidence'},
+   {...scenario('道具や案内が止まると、別の場所や仕事にも影響します。何を調べて重要な仕事を守りますか？',guideServiceContinuityTrials.dependency.choices,[guideServiceContinuityTrials.dependency.answer],'使えない道具を数えることと、道具を共有していた人や別の窓口を調べることを分けます。'),operationTrial:'sep-guide-service-continuity-dependency'},
+   {...scenario('診療所は急ぎの予約5件を案内します。紙の控えで4件を確認でき、別の窓口に1件の空きがあります。どう対応しますか？',guideServiceContinuityTrials.continuity.choices,[guideServiceContinuityTrials.continuity.answer],'急ぐ仕事を安全な手段で続け、後から案内し直す仕事も記録します。'),operationTrial:'sep-guide-service-continuity-continuity'},
+   {...scenario('共有の台帳をもう一度使うために、係は何を確かめ、どんな順で戻しますか？',guideServiceContinuityTrials.recovery.choices,[guideServiceContinuityTrials.recovery.answer],'控えの記録を使えるかと、回復した道具をつないでよいかを分けます。'),operationTrial:'sep-guide-service-continuity-recovery'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1519,3 +1519,5 @@ SEP-DEIA:学習成果:KA Core:8,guide-computing-contributors,検証済み,職務
 SEP-DEIA:トピック:KA Core:9,guide-festival-cultures,検証済み,時間帯・日付・言葉・記号・写真や名前・発言の慣習を区別し、異なる地域や個人が案内を利用し、設計の判断に参加できる条件を比較,docs/guide-festival-cultures-audit.md,tests/guide-festival-cultures.test.js,実装時の教材照合
 SEP-Security:トピック:CS Core:2,guide-trusted-reports,検証済み,確認済みの窓口、不審な連絡と実被害、注文や本人の利用回復、記録と訂正を比べる,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,実装時の教材照合
 SEP-Security:学習成果:CS Core:1,guide-trusted-reports,検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:4,guide-service-continuity,検証済み,ウイルス、ワーム、トロイの木馬、ランサムウェアを観察された動きと影響で区別し、分類の重なりと防御的な対応を確認,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:5,guide-service-continuity,検証済み,医療への実際の影響と、電気・燃料供給への影響の例、記録の共有、止まったときの代替窓口、バックアップ確認と段階的な回復を比較,docs/guide-service-continuity-audit.md,tests/guide-service-continuity.test.js,実装時の教材照合

@@ -97,6 +97,7 @@ import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
+import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5011,6 +5012,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-service-continuity-families':{button:'guide-service-continuity-trial',label:'見つかった動きと分類を比べる',success:'動きと被害を分け、異なる特徴が重なる場合もあると分かりました。',run:guideServiceContinuityTrials.families.run,draw:drawNoticeLogicTable},
+ 'sep-guide-service-continuity-evidence':{button:'guide-service-continuity-trial',label:'取り消しの記録と推計を比べる',success:'報告で確認したことと、推計や不明だったことを区別できました。',run:guideServiceContinuityTrials.evidence.run,draw:drawNoticeLogicTable},
+ 'sep-guide-service-continuity-dependency':{button:'guide-service-continuity-trial',label:'共有する設備と仕事の関係を調べる',success:'台帳が止まったときに、別の地域や窓口で必要な仕事を見つけました。',run:guideServiceContinuityTrials.dependency.run,draw:drawNoticeLogicTable},
+ 'sep-guide-service-continuity-continuity':{button:'guide-service-continuity-trial',label:'診療の案内を続ける方法を決める',success:'別の窓口と確認しながら、急ぐ予約とそれ以外の連絡を扱えました。',run:guideServiceContinuityTrials.continuity.run,draw:drawNoticeLogicTable},
+ 'sep-guide-service-continuity-recovery':{button:'guide-service-continuity-trial',label:'共有の台帳を戻す条件を決める',success:'使う人への知らせと、記録を確認して段階的に戻す手順を決められました。',run:guideServiceContinuityTrials.recovery.run,draw:drawNoticeLogicTable},
+
  'sep-guide-trusted-reports-verify':{button:'guide-trusted-reports-trial',label:'いつもの窓口で依頼を確かめる',success:'依頼の送り主を別の経路で確かめ、知らせを係に届けられました。',run:guideTrustedReportsTrials.verify.run,draw:drawNoticeLogicTable},
  'sep-guide-trusted-reports-distinguish':{button:'guide-trusted-reports-trial',label:'知らせの内容と被害の記録を比べる',success:'確かめた記録を、届いた内容や実際の被害に分けられました。',run:guideTrustedReportsTrials.distinguish.run,draw:drawNoticeLogicTable},
  'sep-guide-trusted-reports-history':{button:'guide-trusted-reports-trial',label:'実際の事件の影響を調べる',success:'アカウントの利用を失うことと、受け手が誤って行動することを区別できました。',run:guideTrustedReportsTrials.history.run,draw:drawNoticeLogicTable},

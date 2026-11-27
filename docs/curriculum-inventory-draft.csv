@@ -3431,8 +3431,8 @@ SEP-Professional-Ethics:学習成果:KA Core:14,SEP,SEP-Professional-Ethics,学�
 SEP-Security:トピック:CS Core:1,SEP,SEP-Security,トピック,CS Core,1,コンピュータ犯罪、法的救済、被害者・社会への影響,部分,986で WannaCry による医療サービスへの影響を公的報告から読む。法的救済や一般の社会的影響は未評価。,coverage-sep-security.md,9,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:2,SEP,SEP-Security,トピック,CS Core,2,ソーシャルエンジニアリング、詐欺、なりすましと回復,検証済み,確認済みの窓口、不審な連絡と実被害、注文や本人の利用回復、記録と訂正を比べる,coverage-sep-security.md,10,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:3,SEP,SEP-Security,トピック,CS Core,3,サイバーテロ、犯罪目的の侵入、ハクティビズム,部分,1195で金銭要求・政治的主張・住民への脅しを架空の報告で比較。法的認定、実事件や各概念の全範囲は未評価。,coverage-sep-security.md,11,原典照合結果は監査記録参照
-SEP-Security:トピック:CS Core:4,SEP,SEP-Security,トピック,CS Core,4,マルウェア、ウイルス、ワーム,部分,985で感染した札の実行、自力で広がる模型、偽装された道具を比較。実例の調査、実機の検知や回復は未評価。,coverage-sep-security.md,12,原典照合結果は監査記録参照
-SEP-Security:トピック:CS Core:5,SEP,SEP-Security,トピック,CS Core,5,重要インフラへの攻撃,部分,986で英国の医療サービスへの影響と報告の限界を確認。他の重要インフラや実際の対応は未評価。,coverage-sep-security.md,13,原典照合結果は監査記録参照
+SEP-Security:トピック:CS Core:4,SEP,SEP-Security,トピック,CS Core,4,マルウェア、ウイルス、ワーム,検証済み,ウイルス、ワーム、トロイの木馬、ランサムウェアを観察された動きと影響で区別し、分類の重なりと防御的な対応を確認,coverage-sep-security.md,12,原典照合結果は監査記録参照
+SEP-Security:トピック:CS Core:5,SEP,SEP-Security,トピック,CS Core,5,重要インフラへの攻撃,検証済み,医療への実際の影響と、電気・燃料供給への影響の例、記録の共有、止まったときの代替窓口、バックアップ確認と段階的な回復を比較,coverage-sep-security.md,13,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:6,SEP,SEP-Security,トピック,CS Core,6,人・方針・秘密保持などの非技術的基礎,部分,依頼365で一度きりの合言葉を伝えず、既知の窓口に確認する固定例。組織方針や秘密保持の体系は未対応,coverage-sep-security.md,14,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:7,SEP,SEP-Security,トピック,KA Core,7,犯罪に関する現行・提案法の利点と課題,未照合,対応例を要照合。,coverage-sep-security.md,15,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:8,SEP,SEP-Security,トピック,KA Core,8,方針と変更・遵守の課題,部分,987で合言葉の漏えい時の変更と職員への説明・情報の範囲を扱う。組織での方針導入や遵守の実践は未評価。,coverage-sep-security.md,16,原典照合結果は監査記録参照
