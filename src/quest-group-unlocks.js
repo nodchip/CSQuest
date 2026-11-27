@@ -57,7 +57,8 @@ const chains={
   ['parallel-work'],
   ['aspect-tools'],
   ['low-level-craft'],
-  ['analysis-tools']
+  ['analysis-tools'],
+  ['machine-code']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

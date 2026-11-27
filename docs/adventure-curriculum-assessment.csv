@@ -1922,3 +1922,7 @@ FPL-Code:学習成果:Non-core:4,workshop-intervening-calls,検証済み,書換�
 FPL-Analysis:トピック:Non-core:10,workshop-independent-iterations,検証済み,読書きの位置を比較し、依存に違反する逆順で結果が変わることを確かめる。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:12a,workshop-independent-iterations,検証済み,独立した処理をまとめる例と、依存によりベクトル化を見送った例の診断を読み、安全な判断を選ぶ。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:12b,workshop-lock-evidence,検証済み,読書きと鍵の共通集合で競合候補を検出し、正しい合図順序による候補の除外と、Clangの鍵不足の診断を判断する。,docs/workshop-lock-evidence-audit.md,tests/workshop-lock-evidence.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:1,workshop-two-machine-codes,検証済み,x86-64とAArch64の実際の命令名、条件分岐、加算、返却を固定の処理について比較する。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:2,workshop-two-machine-codes,検証済み,xが正かを条件分岐でたどり、元のC、LLVM IR、二つのアセンブリの経路と出力を照合する。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:5,workshop-two-machine-codes,検証済み,別々の部品の定義名と呼出し名を対応付け、リンク後に三つの入力の出力を調べる。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合
+FPL-Code:学習成果:Non-core:1,workshop-two-machine-codes,検証済み,前処理、字句・構文・型、中間表現、対象のコード、アセンブルとリンクの固定例で、順序と受け渡す情報を選ぶ。,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,実装時の教材照合

@@ -102,6 +102,7 @@ import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
+import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5126,6 +5127,15 @@ export const newEntrances={
    {...scenario('同じ記録を調べます。どちらかが書き、共通の鍵がない組をすべて選びましょう。',workshopLockEvidenceTrials.traces.choices,workshopLockEvidenceTrials.traces.answer,'二人が読むだけの組と、同じ鍵を使う組もあります。'),operationTrial:'fpl-workshop-lock-evidence-traces'},
    {...scenario('鍵がない二つの組のうち、合図を使う方にはどんな順序の保証がありますか？',workshopLockEvidenceTrials.handoff.choices,[workshopLockEvidenceTrials.handoff.answer],'書き終わってから合図を送り、合図を受けてから読みます。'),operationTrial:'fpl-workshop-lock-evidence-handoff'},
    {...scenario('鍵が必要と宣言して実行前にも検査すると、何が分かりますか？',workshopLockEvidenceTrials.tool.choices,[workshopLockEvidenceTrials.tool.answer],'調べた鍵の規則、実際に使った同期、検査できる範囲を分けます。'),operationTrial:'fpl-workshop-lock-evidence-tool'},
+  ]},
+ 'workshop-two-machine-codes':{region:'workshop',title:'同じ道具を二つの機械に届ける',goal:'一枚の作業札が、二つの機械で使う命令へ変わるまでをたどろう。',person:'lira',
+  endingAlt:'リラと旅人が、一枚の作業札をもとに二種類の機械の歯車を動かす。',
+  intro:'正の数にだけ3を足す道具を、違う機械でも使いたいそうです。もとの札をたどって機械ごとの命令を読み、別に作った部品から呼び出せるようにしましょう。',
+  lesson:'コンパイラーは文の構造や型を調べ、中間表現を経て対象の命令セットへ変換します。同じ条件を表す場合も、命令の名前や並べ方は変わります。別々に翻訳した部品は、リンクの段階で呼出し名と定義を結びつけます。',
+  scenarios:[
+   {...scenario('作業札を読み、実行できる形になるまで、段階をどうつなぎますか？',workshopTwoMachineCodesTrials.stages.choices,[workshopTwoMachineCodesTrials.stages.answer],'どの段階で作った結果が、次の段階に必要かを調べます。'),operationTrial:'fpl-workshop-two-machine-codes-stages'},
+   {...scenario('二つの機械では、分岐に使う命令も分岐の向きも違います。どの結果になりますか？',workshopTwoMachineCodesTrials.paths.choices,[workshopTwoMachineCodesTrials.paths.answer],'xが正の場合と、0以下の場合を別々に追います。'),operationTrial:'fpl-workshop-two-machine-codes-paths'},
+   {...scenario('道具の部品と試験の部品をつないで使います。何を確かめますか？',workshopTwoMachineCodesTrials.linked.choices,[workshopTwoMachineCodesTrials.linked.answer],'呼出し先の名前、条件の境目、正の入力を確かめます。'),operationTrial:'fpl-workshop-two-machine-codes-linked'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

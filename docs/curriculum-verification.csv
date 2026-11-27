@@ -1348,3 +1348,7 @@ FPL-Code:outcome:non-core:4,workshop-intervening-calls,docs/workshop-intervening
 FPL-Analysis:topic:non-core:10,workshop-independent-iterations,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,docs/workshop-independent-iterations-audit.md
 FPL-Analysis:topic:non-core:12.a,workshop-independent-iterations,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,docs/workshop-independent-iterations-audit.md
 FPL-Analysis:topic:non-core:12.b,workshop-lock-evidence,docs/workshop-lock-evidence-audit.md,tests/workshop-lock-evidence.test.js,docs/workshop-lock-evidence-audit.md
+FPL-Code:topic:non-core:1,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
+FPL-Code:topic:non-core:2,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
+FPL-Code:topic:non-core:5,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md
+FPL-Code:outcome:non-core:1,workshop-two-machine-codes,docs/workshop-two-machine-codes-audit.md,tests/workshop-two-machine-codes.test.js,docs/workshop-two-machine-codes-audit.md

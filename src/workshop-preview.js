@@ -102,6 +102,7 @@ import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
+import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5159,6 +5160,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-two-machine-codes-stages':{button:'workshop-two-machine-codes-trial',label:'翻訳の段階を選ぶ',success:'各段階で必要な情報と、その出力をたどれました。',run:workshopTwoMachineCodesTrials.stages.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-machine-codes-paths':{button:'workshop-two-machine-codes-trial',label:'命令の条件と結果を照合する',success:'異なる命令で同じ条件と処理を表すことを読み取れました。',run:workshopTwoMachineCodesTrials.paths.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-two-machine-codes-linked':{button:'workshop-two-machine-codes-trial',label:'部品をつないだ結果を確認する',success:'呼出し名と定義を結び、三つの入力で確認できました。',run:workshopTwoMachineCodesTrials.linked.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-lock-evidence-traces':{button:'workshop-lock-evidence-trial',label:'鍵の記録から競合の候補を探す',success:'鍵の検査が警告を出す二つを見つけました。',run:workshopLockEvidenceTrials.traces.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lock-evidence-handoff':{button:'workshop-lock-evidence-trial',label:'合図が作る順序を確かめる',success:'実行記録から、書込みが読取りより先だと確認できました。',run:workshopLockEvidenceTrials.handoff.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lock-evidence-tool':{button:'workshop-lock-evidence-trial',label:'検査の警告から確かめる範囲を選ぶ',success:'警告が出た根拠と、この検査で分かる範囲を確かめられました。',run:workshopLockEvidenceTrials.tool.run,draw:drawNoticeLogicTable},
