@@ -1580,3 +1580,6 @@ DM-Analytics:トピック:KA Core:1,valley-harvest-exploration,検証済み,資�
 DM-Analytics:トピック:KA Core:7,valley-harvest-exploration,検証済み,分布の件数図と変数の組の散布図を使い分け、図と表で一件の値の違い・欠損・条件を調べる。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:1,valley-harvest-exploration,検証済み,平均・中央値・度数・散布図でそれぞれ何が分かり、どんな条件で再確認するか選ぶ。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
 DM-Analytics:学習成果:KA Core:2,valley-harvest-exploration,検証済み,初見の八件で欠損を見つけ、代表値・区間度数・二つの列を組にした図から分布の読み取りを判断する。,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,実装時の教材照合
+DM-Analytics:トピック:KA Core:3,valley-analysis-methods,検証済み,種類・似た集まり・連続値・共起を区別し、最近傍・k-means の一反復・二候補の回帰・支持度と確信度を試す。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合
+DM-Analytics:学習成果:KA Core:3,valley-analysis-methods,検証済み,四つの用件と必要なデータを比較し、種類、量、群、共起の場面で得たい結果を選ぶ。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合
+DM-Analytics:学習成果:KA Core:4,valley-analysis-methods,検証済み,固定入力で二つの分類と中心更新を判定し、予測候補の誤差と確信度・支持度の分母を検査する。,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,実装時の教材照合

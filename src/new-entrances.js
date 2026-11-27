@@ -147,6 +147,7 @@ import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
+import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3730,6 +3731,17 @@ export const newEntrances={
    {...scenario('束の数に差があります。平均、中央値、値の幅をどう読み取りますか？',valleyHarvestExplorationTrials.center.choices,[valleyHarvestExplorationTrials.center.answer],'未記録の値を除き、並べた中央と、全部を足して件数で割ったものを比べます。'),operationTrial:'dm-valley-harvest-exploration-center'},
    {...scenario('取得した束数の広がりは、区間ごとの件数からどう読めますか？',valleyHarvestExplorationTrials.distribution.choices,[valleyHarvestExplorationTrials.distribution.answer],'束数の範囲ごとに件数を数えます。欠けた値は0束にはしません。'),operationTrial:'dm-valley-harvest-exploration-distribution'},
    {...scenario('作業時間と束数の関係を見る場合はどの図を使い、どんな条件を確かめますか？',valleyHarvestExplorationTrials.compare.choices,[valleyHarvestExplorationTrials.compare.answer],'一つの値の広がりと、同じ報告から得た二つの値の組を分けます。'),operationTrial:'dm-valley-harvest-exploration-compare'},
+  ]},
+ 'valley-analysis-methods':{region:'valley',title:'四つの仕事に合う分析を選ぶ',goal:'種類、量、似た組、よく一緒になる品を別々の方法で調べよう。',person:'yuno',
+  endingAlt:'谷の市場で、ユノと旅人が形や数の違う束と買い物の荷を見比べる。',
+  intro:'谷の薬師たちは、品物を見分け、できる量を予測し、似た束をまとめ、一緒に売れる品を知りたいようです。それぞれの用件で必要な情報を見て、四つの方法を試してください。',
+  lesson:'分類では既知の種類を手掛かりに種類を予測し、回帰では連続した量を予測します。クラスタリングでは正解の札がない値から似た組を探し、関連規則は一緒に現れる品の割合を調べます。記録の外への予測や、組合せから原因を言うときは別の検証が必要です。',
+  scenarios:[
+   {...scenario('薬師が四つの違う答えをほしいと言っています。どの場面で何を使いますか？',valleyAnalysisMethodsTrials.choose.choices,[valleyAnalysisMethodsTrials.choose.answer],'種類、数量、似た組、よく一緒に起こることを区別します。'),operationTrial:'dm-valley-analysis-methods-choose'},
+   {...scenario('新しい水晶 X と Y の種類を、近い既知の水晶からどう予測しますか？',valleyAnalysisMethodsTrials.classify.choices,[valleyAnalysisMethodsTrials.classify.answer],'二つの特徴の差の大きさを足し、一番近い札の種類を使います。'),operationTrial:'dm-valley-analysis-methods-classify'},
+   {...scenario('種類の札がない四つの値を、中心1と9の近い方に分けます。最初の割り当てと更新はどうなりますか？',valleyAnalysisMethodsTrials.cluster.choices,[valleyAnalysisMethodsTrials.cluster.answer],'各組の新しい中心は、その組の値の平均です。'),operationTrial:'dm-valley-analysis-methods-cluster'},
+   {...scenario('時間から量を予測する直線が二つあります。記録への当てはまりと時間4の予測はどうなりますか？',valleyAnalysisMethodsTrials.regress.choices,[valleyAnalysisMethodsTrials.regress.answer],'候補で予測と記録の差の二乗を足し、学習した時間も確認します。'),operationTrial:'dm-valley-analysis-methods-regress'},
+   {...scenario('薬草を買う人が袋も買うことを、六つの注文でどう確かめますか？',valleyAnalysisMethodsTrials.association.choices,[valleyAnalysisMethodsTrials.association.answer],'両方が入った件数を、全注文と薬草の注文のそれぞれで割ります。'),operationTrial:'dm-valley-analysis-methods-association'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

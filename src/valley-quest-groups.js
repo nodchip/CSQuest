@@ -22,8 +22,10 @@ const groups=[
  {id:'restore-audit',title:'台帳の変化を調べて立て直す',quests:['valley-restore-audit','valley-safe-summary']},
  {id:'record-responsibility',title:'村の記録を預かる約束を決める',quests:['valley-custody-agreement','valley-collection-effects']},
  {id:'harvest-reports',title:'何から作った報告かを残す',quests:['valley-harvest-reports','valley-harvest-exploration']},
+ {id:'analysis-methods',title:'分析の方法と確かめ方を選ぶ',quests:['valley-analysis-methods']},
 ];
 const prerequisites={
+ 'valley-analysis-methods':['valley-harvest-exploration'],
  'valley-harvest-exploration':['valley-harvest-reports'],
  'valley-harvest-reports':['valley-collection-effects'],
  'valley-collection-effects':['valley-custody-agreement'],

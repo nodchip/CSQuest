@@ -147,6 +147,7 @@ import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {valleyCollectionEffectsTrials} from './valley-collection-effects.js';
 import {valleyHarvestReportsTrials} from './valley-harvest-reports.js';
 import {valleyHarvestExplorationTrials} from './valley-harvest-exploration.js';
+import {valleyAnalysisMethodsTrials} from './valley-analysis-methods.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5032,6 +5033,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-analysis-methods-choose':{button:'valley-analysis-methods-trial',label:'四つの仕事と方法を照合する',success:'どんな答えを得たいかで使う方法を選べました。',run:valleyAnalysisMethodsTrials.choose.run},
+ 'dm-valley-analysis-methods-classify':{button:'valley-analysis-methods-trial',label:'二つの水晶を分類する',success:'距離で選んだ札から、二つの種類を予測できました。',run:valleyAnalysisMethodsTrials.classify.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-methods-cluster':{button:'valley-analysis-methods-trial',label:'二つの中心を更新する',success:'値を割り当てて中心を更新できました。',run:valleyAnalysisMethodsTrials.cluster.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-methods-regress':{button:'valley-analysis-methods-trial',label:'二つの直線と予測を比べる',success:'誤差で候補を比べ、観測していない時間の予測を確認しました。',run:valleyAnalysisMethodsTrials.regress.run,draw:drawNoticeLogicTable},
+ 'dm-valley-analysis-methods-association':{button:'valley-analysis-methods-trial',label:'支持度と確信度を計算する',success:'二つの割合と、それぞれの分母を区別できました。',run:valleyAnalysisMethodsTrials.association.run,draw:drawNoticeLogicTable},
+
  'dm-valley-harvest-exploration-inspect':{button:'valley-harvest-exploration-trial',label:'八件の記録を確認する',success:'何が記録され、何が不明かを確かめました。',run:valleyHarvestExplorationTrials.inspect.run,draw:drawHarvestExploration},
  'dm-valley-harvest-exploration-center':{button:'valley-harvest-exploration-trial',label:'代表値と値の幅を表示する',success:'二つの代表値と、平均に影響する値を確認できました。',run:valleyHarvestExplorationTrials.center.run,draw:drawHarvestExploration},
  'dm-valley-harvest-exploration-distribution':{button:'valley-harvest-exploration-trial',label:'度数の図と表で分布を見る',success:'束数が多い区間に何件あったか確かめられました。',run:valleyHarvestExplorationTrials.distribution.run,draw:drawHarvestExploration},

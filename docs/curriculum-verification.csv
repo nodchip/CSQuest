@@ -1007,3 +1007,6 @@ DM-Analytics:topic:ka-core:1,valley-harvest-exploration,docs/valley-harvest-expl
 DM-Analytics:topic:ka-core:7,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
 DM-Analytics:outcome:ka-core:1,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
 DM-Analytics:outcome:ka-core:2,valley-harvest-exploration,docs/valley-harvest-exploration-audit.md,tests/valley-harvest-exploration.test.js,docs/valley-harvest-exploration-audit.md
+DM-Analytics:topic:ka-core:3,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
+DM-Analytics:outcome:ka-core:3,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
+DM-Analytics:outcome:ka-core:4,valley-analysis-methods,docs/valley-analysis-methods-audit.md,tests/valley-analysis-methods.test.js,docs/valley-analysis-methods-audit.md
