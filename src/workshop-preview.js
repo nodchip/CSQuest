@@ -29,6 +29,7 @@ import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
+import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4980,6 +4981,11 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-lamp-test-plan':{button:'observatory-lamp-test-trial',label:'試す回数と判定の基準を決める',success:'観測を始める前に判定の基準を決められました',run:lampTestTrials.plan.run},
+ 'msf-lamp-test-tails':{button:'observatory-lamp-test-trial',label:'両側の結果を数える',success:'両側の p 値を確かめられました',run:lampTestTrials.tails.run},
+ 'msf-lamp-test-check':{button:'observatory-lamp-test-trial',label:'５％の基準で二つの例を比べる',success:'棄却した結果と棄却しない結果の意味を区別できました',run:lampTestTrials.check.run},
+ 'msf-lamp-test-power':{button:'observatory-lamp-test-trial',label:'誤検出と検出力を計算する',success:'観測回数で違いの見つけやすさが変わることを確かめられました',run:lampTestTrials.power.run,draw:drawLampTestComparison},
+ 'msf-lamp-test-many':{button:'observatory-lamp-test-trial',label:'五つの検定へ基準を配る',success:'検定を重ねたときの誤検出を抑えられました',run:lampTestTrials.many.run},
  'msf-sample-design':{button:'observatory-sample-plans-trial',label:'二つの区域から日を選ぶ',success:'尾根と谷の両方から記録を集められました',run:samplePlanTrials.design.run},
  'msf-sample-weights':{button:'observatory-sample-plans-trial',label:'区域の大きさに合わせて集計する',success:'母集団での区域の割合を使って推定できました',run:samplePlanTrials.weights.run,draw:drawSamplingCounts},
  'msf-sample-adequacy':{button:'observatory-sample-plans-trial',label:'重複と取りこぼしを調べる',success:'件数と標本の選び方を確かめられました',run:samplePlanTrials.adequacy.run},

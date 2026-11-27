@@ -29,6 +29,7 @@ import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials} from './observatory-curve-fit.js';
 import {patternSummaryTrials} from './observatory-pattern-summary.js';
 import {samplePlanTrials} from './observatory-sample-plans.js';
+import {lampTestTrials} from './observatory-lamp-test.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2501,6 +2502,17 @@ export const newEntrances={
    {...scenario('次の観測では、尾根の記録がまだ少なく、谷の同じ日を何人も報告していることが分かりました。山全体の推定に必要な精度に近づけるには、何を確かめて記録を増やしますか？',samplePlanTrials.adequacy.choices,[samplePlanTrials.adequacy.answer],'同じ日の写しを足す方法と、まだ調べていない別の日を無作為に選ぶ方法では、何が違うか考えます。'),operationTrial:'msf-sample-adequacy'},
    {...scenario('別の季節の模型では、一日ごとに独立に、同じ未知の確率 p で雨が降ると仮定します。p に対して Beta(2,2) という事前分布を置き、雨６日、雨なし２日を観測しました。観測後の分布は？',samplePlanTrials.posterior.choices,[samplePlanTrials.posterior.answer],'雨の回数を最初の形の値に、雨なしの回数を二番目の形の値に加えます。'),operationTrial:'msf-sample-posterior'},
    {...scenario('未知の雨の確率について、頻度主義の95％信頼区間と、ベイズで観測した後の確率を考えます。どんな問いに答える手順ですか？',samplePlanTrials.interpretation.choices,[samplePlanTrials.interpretation.answer],'前の信頼区間では何を繰り返したか、ベイズの模型では何に確率を付けたかを比べます。'),operationTrial:'msf-sample-interpretation'},
+  ]},
+ 'observatory-lamp-test':{region:'observatory',title:'灯りがともる割合の違いを確かめる',goal:'観測の前に検定を計画し、装置の違いをどれだけ確かめられるか比べる',person:'sena',
+  endingAlt:'セナと灯りの守り手が観測所の階段を照らす試験済みの水晶灯を見上げる',
+  intro:'水晶灯の調子が変わったかもしれないんだ。何回試したら違いに気づけるかな。先にルールを決めてから、記録を調べてみよう。',
+  lesson:'仮説検定では、観測の前に問いと基準を決めます。p 値は帰無仮説を置いたときの観測値と同程度以上に極端な結果の確率です。検出力は、具体的な違いがあるときにそれを検出する確率です。複数の検定を行う場合は全体で誤検出が起きる確率も考えます。',
+  scenarios:[
+   {...scenario('新しい灯りの装置で、同じ条件のもと、点灯しやすくなる違いも、しにくくなる違いも調べたいそうです。結果を見る前に、どんな検定計画を決めますか？',lampTestTrials.plan.choices,[lampTestTrials.plan.answer],'点灯する割合が高くなる場合と低くなる場合を、どちらも最初から調べます。'),operationTrial:'msf-lamp-test-plan'},
+   {...scenario('10回のうち８回点灯しました。点灯の確率が半分なら、期待する点灯回数は５回です。観測した回数と同じか、それ以上に５回から離れる結果を使うと、どう判定しますか？',lampTestTrials.tails.choices,[lampTestTrials.tails.answer],'８回は５回から３回離れています。反対側にも３回以上離れる点があります。'),operationTrial:'msf-lamp-test-tails'},
+   {...scenario('別の例で10回中９回点灯しました。８回の例と、結論の伝え方はどう変わりますか？',lampTestTrials.check.choices,[lampTestTrials.check.answer],'半分と仮定して計算した確率を、先に決めた５％と比べます。'),operationTrial:'msf-lamp-test-check'},
+   {...scenario('点灯確率が実際には 3/4 のとき、違いを検出する確率を調べます。10回と20回の計画で、どちらも両側５％を基準にすると、どう比べられますか？',lampTestTrials.power.choices,[lampTestTrials.power.answer],'回数ごとに、半分の模型で棄却する範囲を決め、その範囲の確率を 3/4 の模型で求めます。'),operationTrial:'msf-lamp-test-power'},
+   {...scenario('今度は五つの装置を検定します。少なくとも一つを誤って棄却する確率を５％以下に抑えたいとき、どの計画を選びますか？',lampTestTrials.many.choices,[lampTestTrials.many.answer],'一件ごとの誤検出の上限を足し、全体で５％になる組み合わせを探します。'),operationTrial:'msf-lamp-test-many'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

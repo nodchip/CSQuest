@@ -688,3 +688,4 @@ MSF-Statistics:outcome:ka-core:4.f,observatory-pattern-summary,docs/observatory-
 MSF-Statistics:outcome:ka-core:5.a,observatory-pattern-summary,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,docs/observatory-pattern-summary-audit.md
 MSF-Statistics:outcome:ka-core:5.c,observatory-pattern-summary,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,docs/observatory-pattern-summary-audit.md
 MSF-Statistics:outcome:ka-core:3,observatory-sample-plans,docs/observatory-sample-plans-audit.md,tests/observatory-sample-plans.test.js,docs/observatory-sample-plans-audit.md
+MSF-Statistics:topic:ka-core:6,observatory-lamp-test,docs/observatory-lamp-test-audit.md,tests/observatory-lamp-test.test.js,docs/observatory-lamp-test-audit.md
