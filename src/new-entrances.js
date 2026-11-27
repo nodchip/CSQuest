@@ -1,3 +1,4 @@
+import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
@@ -5403,6 +5404,16 @@ export const newEntrances={
    {...scenario("真なら2 + 3を選ぶ式を一段ずつ進めると、値と型はどう変わりますか？",workshopTypesAlongAStepTrials.trace.choices,[workshopTypesAlongAStepTrials.trace.answer],"条件の値を見て、選んだ側の式を進めます。"),operationTrial:"fpl-workshop-types-along-a-step-trace"},
    {...scenario("正しく型が付いた式は、いつ結果になり、いつ一段進めますか？",workshopTypesAlongAStepTrials.progress.choices,[workshopTypesAlongAStepTrials.progress.answer],"値、足し算、条件分岐の場合を分けます。"),operationTrial:"fpl-workshop-types-along-a-step-progress"},
    {...scenario("一段進んだ式に元と同じ型を付けるには、何を確認しますか？",workshopTypesAlongAStepTrials.preservation.choices,[workshopTypesAlongAStepTrials.preservation.answer],"部分式と、各実行規則が返す結果の型を考えます。"),operationTrial:"fpl-workshop-types-along-a-step-preservation"},
+  ]},
+ 'workshop-proofs-and-sized-rows':{region:'workshop',title:"証拠の形と、長さを添えた箱を組み立てる",goal:"命題に対応する型を選び、長さに合った材料を運ぼう。",person:'lira',
+  endingAlt:"職人が証拠の印の組と長さの合う二つの箱をつくる。",
+  intro:"工房で二つの証拠の組を入れ替え、あとから長さが分かる灯りの列を運びます。条件を満たす証拠や、数と列を組にする型を選びましょう。",
+  lesson:"命題と型の対応では、含意は関数、連言は両方を持つ組、選言はどちらかを持つ型で表します。依存型では、受け取った数に合わせて結果の型が変わります。数と、その数に合う長さの列を一緒に持つ依存対も作れます。",
+  scenarios:[
+   {...scenario("含意、連言、選言を示す証拠は、どんな型の値に対応しますか？",workshopProofsAndSizedRowsTrials.correspondence.choices,[workshopProofsAndSizedRowsTrials.correspondence.answer],"受け取って変える、両方を持つ、どちらかを持つを区別します。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-correspondence"},
+   {...scenario("AかつBの証拠からBかつAを示します。どう作りますか？",workshopProofsAndSizedRowsTrials.proof.choices,[workshopProofsAndSizedRowsTrials.proof.answer],"二つの証拠を取り出して、順を変えます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-proof"},
+   {...scenario("受け取った数と同じ長さの列を作ります。2と3で結果の型はどう違いますか？",workshopProofsAndSizedRowsTrials.lengths.choices,[workshopProofsAndSizedRowsTrials.lengths.answer],"結果の型に、受け取った数が使われます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-lengths"},
+   {...scenario("長さが後から分かる箱を運ぶには、何を一緒に入れますか？",workshopProofsAndSizedRowsTrials.packageRows.choices,[workshopProofsAndSizedRowsTrials.packageRows.answer],"数と、その数に合う列を見ます。"),operationTrial:"fpl-workshop-proofs-and-sized-rows-packageRows"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

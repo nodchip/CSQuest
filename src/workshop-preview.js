@@ -1,3 +1,4 @@
+import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
 import {workshopInductionThroughTreesTrials} from "./workshop-induction-through-trees.js";
 import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
@@ -5185,6 +5186,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-proofs-and-sized-rows-correspondence":{button:'workshop-proofs-and-sized-rows-trial',label:"命題に対応する型を選ぶ",success:"命題に合う値の形が分かりました。",run:workshopProofsAndSizedRowsTrials.correspondence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-proofs-and-sized-rows-proof":{button:'workshop-proofs-and-sized-rows-trial',label:"証拠の組を取り出して作り直す",success:"二つの証拠を使って新しい組にできました。",run:workshopProofsAndSizedRowsTrials.proof.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-proofs-and-sized-rows-lengths":{button:'workshop-proofs-and-sized-rows-trial',label:"列の型と受け取った数を照合する",success:"数に依存する型を選べました。",run:workshopProofsAndSizedRowsTrials.lengths.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-proofs-and-sized-rows-packageRows":{button:'workshop-proofs-and-sized-rows-trial',label:"数と列を対応する組にする",success:"開いたときに、数と列を一緒に受け取れるようになりました。",run:workshopProofsAndSizedRowsTrials.packageRows.run,draw:drawNoticeLogicTable},
  "fpl-workshop-types-along-a-step-typing":{button:'workshop-types-along-a-step-trial',label:"部分から式全体の型を確かめる",success:"型の判断の規則が分かりました。",run:workshopTypesAlongAStepTrials.typing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-types-along-a-step-trace":{button:'workshop-types-along-a-step-trial',label:"一段ずつ進み、各段階の型を比べる",success:"型を保ったまま値が得られました。",run:workshopTypesAlongAStepTrials.trace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-types-along-a-step-progress":{button:'workshop-types-along-a-step-trial',label:"型が合う式の進行を示す",success:"どの形でも値になるか次へ進むと分かりました。",run:workshopTypesAlongAStepTrials.progress.run,draw:drawNoticeLogicTable},
