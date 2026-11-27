@@ -10,6 +10,7 @@ import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopSafeTransformTrials} from './workshop-safe-transform.js';
 import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
+import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5067,6 +5068,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-counted-vectors-pi':{button:'workshop-counted-vectors-trial',label:'数によって結果の型を変える',success:'渡した値に応じて、違う長さの列を作れました。',run:workshopCountedVectorsTrials.pi.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-counted-vectors-sigma':{button:'workshop-counted-vectors-trial',label:'添える数と列の長さを合わせる',success:'二つの石の列に、その長さを表す数を添えられました。',run:workshopCountedVectorsTrials.sigma.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-counted-vectors-append':{button:'workshop-counted-vectors-trial',label:'長さを保ちながら列をつなぐ',success:'二つの箱の中身を、足した長さの列につなげられました。',run:workshopCountedVectorsTrials.append.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-counted-vectors-index':{button:'workshop-counted-vectors-trial',label:'長さに合う位置から取り出す',success:'長さで許される位置を選び、範囲外を避けられました。',run:workshopCountedVectorsTrials.index.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-counted-vectors-compare':{button:'workshop-counted-vectors-trial',label:'全ての長さと一つの長さを比べる',success:'依存関数と依存対の違いを、二つの使い方で確かめました。',run:workshopCountedVectorsTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-proofs-as-tools-implication':{button:'workshop-proofs-as-tools-trial',label:'含意を表す関数を選ぶ',success:'前提を受け取って結論まで作る道具を選べました。',run:workshopProofsAsToolsTrials.implication.run,draw:drawNoticeLogicTable},
  'fpl-workshop-proofs-as-tools-apply':{button:'workshop-proofs-as-tools-trial',label:'関数を適用して結論を得る',success:'含意とその前提から、結論を作れました。',run:workshopProofsAsToolsTrials.apply.run,draw:drawNoticeLogicTable},
  'fpl-workshop-proofs-as-tools-pair':{button:'workshop-proofs-as-tools-trial',label:'連言を表す二つの値を組む',success:'両方の値があることを保ち、別の順に組めました。',run:workshopProofsAsToolsTrials.pair.run,draw:drawNoticeLogicTable},
