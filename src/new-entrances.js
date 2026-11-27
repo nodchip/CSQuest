@@ -137,6 +137,7 @@ import {valleyRecordLifecycleTrials} from './valley-record-lifecycle.js';
 import {valleyLedgerBenefitsTrials} from './valley-ledger-benefits.js';
 import {valleyCloudLedgersTrials} from './valley-cloud-ledgers.js';
 import {valleyStreamLedgerTrials} from './valley-stream-ledger.js';
+import {valleyRemoteQueriesTrials} from './valley-remote-queries.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3617,6 +3618,16 @@ export const newEntrances={
    {...scenario('二つの設定で、遅れて届いた銀の報告をどこに入れるか比べてください。',valleyStreamLedgerTrials.late.choices,valleyStreamLedgerTrials.late.answer,'ここでは、見た発生時刻の最大から選んだ差を引き、進み具合を一度も戻さず記録します。窓の終わりに達したら閉じます。'),operationTrial:'dm-valley-stream-ledger-late'},
    {...scenario('四件のうち二件を処理したところで止まりました。どこから再開しますか？',valleyStreamLedgerTrials.restart.choices,[valleyStreamLedgerTrials.restart.answer],'集計の途中の値と、次に読む報告の両方を考えます。'),operationTrial:'dm-valley-stream-ledger-restart'},
    {...scenario('止まる直前に集計を受け取った村へ、結果を二度加えないようにするには何を確認しますか？',valleyStreamLedgerTrials.output.choices,[valleyStreamLedgerTrials.output.answer],'処理を再開して同じ結果を渡すとき、渡す先がどう記録するかを見ます。'),operationTrial:'dm-valley-stream-ledger-output'},
+  ]},
+ 'valley-remote-queries':{region:'valley',title:'離れた台帳を結んで注文を調べる',goal:'台帳の置き場所と伝令の経路を決め、どの方法で注文を照合するか試そう。',person:'yuno',
+  endingAlt:'二つの村から届いた小さな荷札を、ユノと旅人が書庫の注文票と照らし合わせている。',
+  intro:'東の村に薬草の台帳、西の村に注文の台帳があります。どの棚に頼むか、どうすれば二つの村の記録を合わせられるかを、伝令と確かめましょう。',
+  lesson:'分散した台帳を読むときは、記録をどの規則で割り振ったかを知り、台帳間の方式の違いをつなぎます。受付が遠隔に頼むときは受付自身もクライアントです。結合をする前に番号で絞る方法は、絞り込める量と番号・行の転送費用で利点が変わります。',
+  scenarios:[
+   {...scenario('鍵を二つの村に分けました。K3だけを探す場合と、K1・K2を探す場合で、どの場所を調べますか？',valleyRemoteQueriesTrials.place.choices,[valleyRemoteQueriesTrials.place.answer],'奇数は西、偶数は東へ置く方式と、K1・K2は西、K3・K4は東へ置く方式を比べます。'),operationTrial:'dm-valley-remote-queries-place'},
+   {...scenario('方式の異なる東の台帳を調べます。仲介の有無を比べ、東が停止した場合も試してください。',valleyRemoteQueriesTrials.connect.choices,valleyRemoteQueriesTrials.connect.answer,'遠隔が動いているかと、接続方法が合うかを分けます。'),operationTrial:'dm-valley-remote-queries-connect'},
+   {...sequence('旅人が西の受付に合計を頼みます。先に東へ尋ね、あとで西の台帳を読んで合わせる場合、どの順番ですか？',valleyRemoteQueriesTrials.order.choices,valleyRemoteQueriesTrials.order.answer,'それぞれの操作で、依頼する側と、返す側をたどります。'),operationTrial:'dm-valley-remote-queries-order'},
+   {...scenario('薬草をすべて送る方法と、注文番号で絞って送る方法を比べます。一部の受注と全種類の受注では、少ない転送で済む方法はどれですか？',valleyRemoteQueriesTrials.cost.choices,[valleyRemoteQueriesTrials.cost.answer],'この例では、番号一個と薬草一行を同じ費用として数えます。'),operationTrial:'dm-valley-remote-queries-cost'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

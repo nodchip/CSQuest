@@ -1541,3 +1541,7 @@ DM-Core:トピック:CS Core:1,valley-ledger-benefits,検証済み,記録の検�
 DM-Core:学習成果:CS Core:1,valley-ledger-benefits,検証済み,四つの試験で役に立つデータベースの仕組みを選択し、一意性、閲覧権限、原子性、並行実行の結果を確かめる,docs/valley-ledger-benefits-audit.md,tests/valley-ledger-benefits.test.js,実装時の教材照合
 DM-Core:トピック:CS Core:9,valley-cloud-ledgers,検証済み,同種・異種接続で二村の合計を試し、分散配置、クラウドの運用分担、待機系と別の保存からの復元を区別する。,docs/valley-cloud-ledgers-audit.md,tests/valley-cloud-ledgers.test.js,実装時の教材照合
 DM-Core:トピック:KA Core:12,valley-stream-ledger,検証済み,表の型・一意性、発生と処理の時刻窓、進捗時刻での遅延処理、入力位置と状態を戻す再開や出力の重複を試す。,docs/valley-stream-ledger-audit.md,tests/valley-stream-ledger.test.js,実装時の教材照合
+DM-Distributed:トピック:Non-core:1a,valley-remote-queries,検証済み,四つの鍵の配置と、範囲・同値で必要な棚を比べる。別の記録の分割と同じ記録の複製を区別する。,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,実装時の教材照合
+DM-Distributed:トピック:Non-core:1b,valley-remote-queries,検証済み,二村の注文で全行転送と絞込みを実行し、結果が変わらず、転送量の優劣が疎・密で逆になると判定する。,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,実装時の教材照合
+DM-Distributed:トピック:Non-core:1d,valley-remote-queries,検証済み,同種の直接接続と異種での接続失敗・仲介での読取りを使い分け、遠隔停止と区別する。,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,実装時の教材照合
+DM-Distributed:トピック:Non-core:1e,valley-remote-queries,検証済み,旅人・西・東のやり取りの順を組み立て、西がサーバーと遠隔へのクライアントを兼ねる場合を追う。,docs/valley-remote-queries-audit.md,tests/valley-remote-queries.test.js,実装時の教材照合

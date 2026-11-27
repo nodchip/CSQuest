@@ -56,7 +56,7 @@ const chains={
   ['delivery','lists','relations','query-join','leftjoin','sqlnull','group-ledger'],
   ['transactions','rowbalance','journal','ledgersplit','shardjourney'],
   ['replicajourney','distributedjourney','quorumjourney','twophasejourney'],
-  ['record-lifecycle','connected-ledgers']
+  ['record-lifecycle','connected-ledgers','remote-queries']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],
