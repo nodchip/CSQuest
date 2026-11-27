@@ -32,8 +32,10 @@ const groups=[
  {id:'normal-forms-review',title:'分けた台帳から元の記録を戻す',quests:['valley-further-normal-forms','valley-equivalent-ledgers']},
  {id:'recovery-foundations',title:'台帳を復旧する',quests:['valley-before-page','valley-recovery-twice']},
  {id:'concurrent-orders',title:'同時の注文を受ける',quests:['valley-transaction-stamps']},
+ {id:'query-languages',title:'台帳の問いを組み立てる',quests:['valley-example-ledger']},
 ];
 const prerequisites={
+ 'valley-example-ledger':['valley-transaction-stamps'],
  'valley-transaction-stamps':['valley-recovery-twice'],
  'valley-recovery-twice':['valley-before-page'],
  'valley-before-page':['valley-equivalent-ledgers'],

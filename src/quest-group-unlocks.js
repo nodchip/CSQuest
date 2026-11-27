@@ -59,7 +59,8 @@ const chains={
   ['record-lifecycle','connected-ledgers','remote-queries','private-counter','restore-audit','record-responsibility','harvest-reports','analysis-methods','analysis-pilot'],
   ['storage-patterns','graph-supplies'],
   ['model-views','ledgers-in-time','spatial-shelves'],
-  ['normal-forms-review','recovery-foundations','concurrent-orders']
+  ['normal-forms-review','recovery-foundations','concurrent-orders'],
+  ['query-languages']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],

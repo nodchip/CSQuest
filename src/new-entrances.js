@@ -163,6 +163,7 @@ import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
+import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3907,6 +3908,16 @@ export const newEntrances={
    {...scenario('版を確認してBをいったん止めました。在庫が最初に2束と1束の場合に、読み直したBはどうしますか？',valleyTransactionStampsTrials.retry.choices,[valleyTransactionStampsTrials.retry.answer],'確定済みのAが一束取り置きしています。最新の台帳から考えます。'),operationTrial:'dm-valley-transaction-stamps-retry'},
    {...scenario('時刻札10の操作が、時刻札20の操作のあとに同じ欄に届きました。基本時刻順序法でどの場合を止めますか？',valleyTransactionStampsTrials.stamp.choices,[valleyTransactionStampsTrials.stamp.answer],'読取りの札と書込みの札の両方に注目して、先に見えた値を変えてしまわないか考えます。'),operationTrial:'dm-valley-transaction-stamps-stamp'},
    {...scenario('版の確認と時刻札の判定を使うと、何が分かりますか？',valleyTransactionStampsTrials.compare.choices,[valleyTransactionStampsTrials.compare.answer],'順序の判定と、障害後に値が戻るかを区別します。'),operationTrial:'dm-valley-transaction-stamps-compare'},
+  ]},
+ 'valley-example-ledger':{region:'valley',title:'配達の条件を札で組み立てる',goal:'一件あればよい問いと、すべての配達を調べる問いを分け、返す欄を選ぼう。',person:'yuno',
+  endingAlt:'谷の配達係が条件を記した台帳に村の印を置き、荷を別々の籠に分けている。',
+  intro:'東と西の村から薬草が届きました。丘の村は配達がありません。配達係が求める名簿を作るため、どの村を候補にし、どの条件と項目で取り出すか決めましょう。',
+  lesson:'関係論理では、台帳のどの行や値が条件を満たすかを書き表します。一件でも成り立つ存在条件と、反例が一件もない全称条件を区別します。QBE では、表に見立てた枠に条件と返す列を指定できます。第四世代のデータベース環境には、こうした問い合わせの結果を帳票にする道具もあります。',
+  scenarios:[
+   {...scenario('東に3束・1束、西に4束・2束、丘に配達がありません。2束以上の配達が少なくとも一件ある村を選びましょう。',valleyExampleLedgerTrials.exists.choices,[valleyExampleLedgerTrials.exists.answer],'一件見つかった村では、条件に合わない別の配達があっても構いません。'),operationTrial:'dm-valley-example-ledger-exists'},
+   {...scenario('同じ名簿ですべての配達が2束以上の村はどこですか？ 配達が一件以上ある村にも絞ってみます。',valleyExampleLedgerTrials.all.choices,[valleyExampleLedgerTrials.all.answer],'2束未満の配達があれば反例です。配達がない場合は、反例もありません。'),operationTrial:'dm-valley-example-ledger-all'},
+   {...scenario('配達が記録されていない村を返します。答えになる村はどこから選びますか？',valleyExampleLedgerTrials.bounds.choices,[valleyExampleLedgerTrials.bounds.answer],'答えを探す範囲を決めておきます。'),operationTrial:'dm-valley-example-ledger-bounds'},
+   {...scenario('東の村で2束以上届けた人の名前を出します。表に置く条件の札と返す札の組を選びましょう。',valleyExampleLedgerTrials.template.choices,[valleyExampleLedgerTrials.template.answer],'村名は絞り込みに使い、欲しい人の名前は返す欄に指定します。'),operationTrial:'dm-valley-example-ledger-template'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

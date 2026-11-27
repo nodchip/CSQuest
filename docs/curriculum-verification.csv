@@ -1038,3 +1038,5 @@ DM-Internals:topic:non-core:6.a,valley-before-page,docs/valley-before-page-audit
 DM-Internals:topic:non-core:6.b,valley-recovery-twice,docs/valley-recovery-twice-audit.md,tests/valley-recovery-twice.test.js,docs/valley-recovery-twice-audit.md
 DM-Internals:topic:non-core:5.a,valley-transaction-stamps,docs/valley-transaction-stamps-audit.md,tests/valley-transaction-stamps.test.js,docs/valley-transaction-stamps-audit.md
 DM-Internals:topic:non-core:5.b,valley-transaction-stamps,docs/valley-transaction-stamps-audit.md,tests/valley-transaction-stamps.test.js,docs/valley-transaction-stamps-audit.md
+DM-Querying:topic:non-core:4,valley-example-ledger,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,docs/valley-example-ledger-audit.md
+DM-Querying:topic:non-core:5,valley-example-ledger,docs/valley-example-ledger-audit.md,tests/valley-example-ledger.test.js,docs/valley-example-ledger-audit.md

@@ -163,6 +163,7 @@ import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
 import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
+import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5048,6 +5049,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-example-ledger-exists':{button:'valley-example-ledger-trial',label:'一件でも条件に合う村を調べる',success:'東と西に条件に合う配達がありました。',run:valleyExampleLedgerTrials.exists.run,draw:drawNoticeLogicTable},
+ 'dm-valley-example-ledger-all':{button:'valley-example-ledger-trial',label:'反例と配達のない村を調べる',success:'一件でもの条件と、反例がない条件を区別できました。',run:valleyExampleLedgerTrials.all.run,draw:drawNoticeLogicTable},
+ 'dm-valley-example-ledger-bounds':{button:'valley-example-ledger-trial',label:'答えを探す名簿を決める',success:'名簿にある村から、配達がない村を選べました。',run:valleyExampleLedgerTrials.bounds.run,draw:drawNoticeLogicTable},
+ 'dm-valley-example-ledger-template':{button:'valley-example-ledger-trial',label:'台帳の条件と返す列を試す',success:'条件に合う人の名前を取り出せました。',run:valleyExampleLedgerTrials.template.run,draw:drawNoticeLogicTable},
+
  'dm-valley-transaction-stamps-verify':{button:'valley-transaction-stamps-trial',label:'版を確認した場合と比べる',success:'読む、検証する、書く処理を区別できました。',run:valleyTransactionStampsTrials.verify.run,draw:drawNoticeLogicTable},
  'dm-valley-transaction-stamps-retry':{button:'valley-transaction-stamps-trial',label:'二つの在庫で読み直す',success:'競合と在庫不足を区別し、読み直した値でやり直せました。',run:valleyTransactionStampsTrials.retry.run,draw:drawNoticeLogicTable},
  'dm-valley-transaction-stamps-stamp':{button:'valley-transaction-stamps-trial',label:'読取りと書込みの時刻札を試す',success:'三つの順序違反と、許可できる順序を確かめました。',run:valleyTransactionStampsTrials.stamp.run,draw:drawNoticeLogicTable},
