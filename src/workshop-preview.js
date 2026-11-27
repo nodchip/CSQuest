@@ -1,3 +1,4 @@
+import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
@@ -5166,6 +5167,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-modelled-machines-expansion":{button:'workshop-modelled-machines-trial',label:"マクロの展開を選ぶ",success:"条件と操作に展開できました。",run:workshopModelledMachinesTrials.expansion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-modelled-machines-generator":{button:'workshop-modelled-machines-trial',label:"模型から動く道具を組み立てる",success:"共用する部分と規則を分けられました。",run:workshopModelledMachinesTrials.generator.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-modelled-machines-test":{button:'workshop-modelled-machines-trial',label:"模型と実行を照合する",success:"動く条件を試せました。",run:workshopModelledMachinesTrials.test.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-modelled-machines-tradeoffs":{button:'workshop-modelled-machines-trial',label:"共用の利点と必要な検査を選ぶ",success:"利点と残る確認が分かりました。",run:workshopModelledMachinesTrials.tradeoffs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-two-character-tools-inheritance":{button:'workshop-two-character-tools-trial',label:"多重継承とミックスインを使い分ける",success:"共有と追加の用途を分けられました。",run:workshopTwoCharacterToolsTrials.inheritance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-two-character-tools-traits":{button:'workshop-two-character-tools-trial',label:"トレイトを指定して操作を選ぶ",success:"選んだトレイトから操作を呼べました。",run:workshopTwoCharacterToolsTrials.traits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-two-character-tools-pairs":{button:'workshop-two-character-tools-trial',label:"二つの引数から道具を決める",success:"組合せに合う道具を選べました。",run:workshopTwoCharacterToolsTrials.pairs.run,draw:drawNoticeLogicTable},

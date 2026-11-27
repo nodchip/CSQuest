@@ -1365,3 +1365,5 @@ FPL-Constructs:topic:non-core:4,workshop-three-rule-actions,docs/workshop-three-
 FPL-Constructs:topic:non-core:5,workshop-restarted-routes,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,docs/workshop-restarted-routes-audit.md
 FPL-Constructs:outcome:non-core:3,workshop-restarted-routes,docs/workshop-restarted-routes-audit.md,tests/workshop-restarted-routes.test.js,docs/workshop-restarted-routes-audit.md
 FPL-Constructs:topic:non-core:6,workshop-two-character-tools,docs/workshop-two-character-tools-audit.md,tests/workshop-two-character-tools.test.js,docs/workshop-two-character-tools-audit.md
+FPL-Constructs:topic:non-core:7,workshop-modelled-machines,docs/workshop-modelled-machines-audit.md,tests/workshop-modelled-machines.test.js,docs/workshop-modelled-machines-audit.md
+FPL-Constructs:outcome:non-core:2,workshop-modelled-machines,docs/workshop-modelled-machines-audit.md,tests/workshop-modelled-machines.test.js,docs/workshop-modelled-machines-audit.md

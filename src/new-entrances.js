@@ -1,3 +1,4 @@
+import {workshopModelledMachinesTrials} from "./workshop-modelled-machines.js";
 import {workshopTwoCharacterToolsTrials} from "./workshop-two-character-tools.js";
 import {workshopRestartedRoutesTrials} from "./workshop-restarted-routes.js";
 import {workshopThreeRuleActionsTrials} from "./workshop-three-rule-actions.js";
@@ -5200,6 +5201,16 @@ export const newEntrances={
    {...scenario("状態表示の名前が二つのトレイトで同じ場合、どう区別しますか？",workshopTwoCharacterToolsTrials.traits.choices,[workshopTwoCharacterToolsTrials.traits.answer],"どちらの約束の操作が必要かを考えます。"),operationTrial:"fpl-workshop-two-character-tools-traits"},
    {...scenario("灯りを氷の台へ、地図を木の台へ置くときに何を使いますか？",workshopTwoCharacterToolsTrials.pairs.choices,[workshopTwoCharacterToolsTrials.pairs.answer],"品と台の両方を見ます。"),operationTrial:"fpl-workshop-two-character-tools-pairs"},
    {...scenario("三つの仕組みは、処理を選ぶために何を調べますか？",workshopTwoCharacterToolsTrials.comparison.choices,[workshopTwoCharacterToolsTrials.comparison.answer],"親の順序、型の約束、引数の種類を分けます。"),operationTrial:"fpl-workshop-two-character-tools-comparison"},
+  ]},
+ 'workshop-modelled-machines':{region:'workshop',title:"扉と橋の決まりから道具を組み立てる",goal:"短い指示を展開し、模型から作る道具を試そう。",person:'lira',
+  endingAlt:"職人が木の設計図を見ながら扉と橋の模型を確かめる。",
+  intro:"条件が合うときだけ動く指示を展開し、模型から組み立てた扉と橋を試しに動かします。",
+  lesson:"マクロは書いた表現を別の構文へ展開します。生成プログラミングは規則から処理を組み立て、モデルに基づく開発では目指す状態とできた仕組みを照合します。",
+  scenarios:[
+   {...scenario("使えるときだけ開けて点灯する指示は何に展開しますか？",workshopModelledMachinesTrials.expansion.choices,[workshopModelledMachinesTrials.expansion.answer],"条件が偽の場合も考えます。"),operationTrial:"fpl-workshop-modelled-machines-expansion"},
+   {...scenario("扉と橋を共通の作り方からどう組み立てますか？",workshopModelledMachinesTrials.generator.choices,[workshopModelledMachinesTrials.generator.answer],"動く規則は別々の模型から読みます。"),operationTrial:"fpl-workshop-modelled-machines-generator"},
+   {...scenario("正しい手順と、不足する手順を試すと何が起こりますか？",workshopModelledMachinesTrials.test.choices,[workshopModelledMachinesTrials.test.answer],"その道具の模型にある操作だけを使います。"),operationTrial:"fpl-workshop-modelled-machines-test"},
+   {...scenario("作り方を共用すると何が変わり、何を試しますか？",workshopModelledMachinesTrials.tradeoffs.choices,[workshopModelledMachinesTrials.tradeoffs.answer],"構造、品質、作業量を分けます。"),operationTrial:"fpl-workshop-modelled-machines-tradeoffs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

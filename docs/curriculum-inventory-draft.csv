@@ -1212,14 +1212,14 @@ FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,
 FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,検証済み,束縛、条件失敗、評価結果を同じ印や式で区別する。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,検証済み,片付け、継続の再開、Optionで値を次へ渡す条件を比べる。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,検証済み,PythonとRustの共用の仕組み、Clojureで二つの引数から処理を選ぶ仕組みを比べる。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,部分,779は公開操作情報から操作札を生成する模型。マクロやモデル駆動開発は要照合。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:7,FPL,FPL-Constructs,トピック,Non-core,7,マクロ・生成・モデルに基づく開発,検証済み,条件構文の展開、状態表からの処理生成、模型と実行結果の照合を区別する。,coverage-fpl-constructs.md,15,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:8,FPL,FPL-Constructs,トピック,Non-core,8,正規表現による文字列処理,部分,154で固定のパターンの一致。一般の文字列処理は未評価。,coverage-fpl-constructs.md,16,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:9,FPL,FPL-Constructs,トピック,Non-core,9,動的なコード評価,部分,1246で文字の表示と実行時の評価、２つの入力、許可された指示の限定を比較。実言語や任意の文字列の構文解析は未評価。,coverage-fpl-constructs.md,17,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:10,FPL,FPL-Constructs,トピック,Non-core,10,表明・不変条件・事前事後条件の検査,部分,69・223で固定の不変条件と契約。実言語の検査機能は未評価。,coverage-fpl-constructs.md,18,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:11,FPL,FPL-Constructs,トピック,Non-core,11,領域固有言語,部分,1245で薬草・行き先を指定する配達用命令と細かい４操作を比べる。実言語の設計・構文解析と任意の配達は未評価。,coverage-fpl-constructs.md,19,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:12,FPL,FPL-Constructs,トピック,Non-core,12,大規模並列計算のモデルと言語,部分,285で並列走査の固定例。実言語や大規模環境は未評価。,coverage-fpl-constructs.md,20,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:1,FPL,FPL-Constructs,学習成果,Non-core,1,高度な構成と慣用法を正しく使う,部分,上記の固定例を操作。実際のプログラムを書く能力は直接評価しない。,coverage-fpl-constructs.md,26,原典照合結果は監査記録参照
-FPL-Constructs:学習成果:Non-core:2,FPL,FPL-Constructs,学習成果,Non-core,2,構造・品質・生産性への効果を論じる,部分,1245で短い指定と途中の点検の可否を比較。実測した品質・生産性や自由な議論は評価しない。,coverage-fpl-constructs.md,27,原典照合結果は監査記録参照
+FPL-Constructs:学習成果:Non-core:2,FPL,FPL-Constructs,学習成果,Non-core,2,構造・品質・生産性への効果を論じる,ゲーム内の代替評価を検証済み,規則と動作生成の分離、共通の試験、生成器の誤りの影響と作業量を比較する。,coverage-fpl-constructs.md,27,原典照合結果は監査記録参照
 FPL-Constructs:学習成果:Non-core:3,FPL,FPL-Constructs,学習成果,Non-core,3,他の言語機能との相互作用を論じる,ゲーム内の代替評価を検証済み,例外や継続による片付けと記録の変化、Optionによる次の処理の副作用を比べる。,coverage-fpl-constructs.md,28,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1a,FPL,FPL-Design,トピック,Non-core,1a,言語設計の単純さ,部分,355 は例外規則の固定比較。言語全体の単純さは未評価。,coverage-fpl-design.md,9,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1b,FPL,FPL-Design,トピック,Non-core,1b,セキュリティ,部分,1013 で３言語の境界・寿命・競合に対する固定例を比較。言語設計全体や一般的な安全性は未評価。,coverage-fpl-design.md,10,原典照合結果は監査記録参照
