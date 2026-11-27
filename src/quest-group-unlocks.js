@@ -47,7 +47,8 @@ const chains={
   ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning','valid-transformations','propositions-and-types'],
   ['reading-spell-scrolls'],
   ['programs-as-data'],
-  ['machine-workshop']
+  ['machine-workshop'],
+  ['runtime-craft']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

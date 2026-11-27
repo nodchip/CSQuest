@@ -1746,3 +1746,4 @@ FPL-Run-Time:トピック:Non-core:5,workshop-runtime-holders,検証済み,同�
 FPL-Translation:トピック:KA Core:10,workshop-compiler-checks,検証済み,構文と範囲の確認、拒否と状態保持を含む意味の保存、提供元の検証とビルド分離・成果物の照合を比べる。,docs/workshop-compiler-checks-audit.md,tests/workshop-compiler-checks.test.js,実装時の教材照合
 FPL-Translation:学習成果:KA Core:7,workshop-collection-tradeoffs,検証済み,根からの到達と参照数の違い、循環、回収の停止や追加作業、届く不要な箱を例で選ぶ。,docs/workshop-collection-tradeoffs-audit.md,tests/workshop-collection-tradeoffs.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:1,workshop-collection-tradeoffs,検証済み,手動で全ての使用終了時点を決めずに回収する利点と、停止や記憶、自動では回収時点を選べない制約を比べる。,docs/workshop-collection-tradeoffs-audit.md,tests/workshop-collection-tradeoffs.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:8,workshop-memory-rooms,検証済み,手動の確保と解放、マーク・スイープ、移動と参照更新を伴うコピー、参照計数の循環、リージョンによる一括解放を試す。,docs/workshop-memory-rooms-audit.md,tests/workshop-memory-rooms.test.js,実装時の教材照合

@@ -35,6 +35,7 @@ import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
+import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5092,6 +5093,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-memory-rooms-manual':{button:'workshop-memory-rooms-trial',label:'連続した空きと手動で返す条件を調べる',success:'合計と連続する空きを区別し、返せる条件を確かめられました。',run:workshopMemoryRoomsTrials.manual.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-memory-rooms-copying':{button:'workshop-memory-rooms-trial',label:'印を付ける回収とコピーする回収を比べる',success:'届かない箱を置かず、残る箱を詰める方法を選べました。',run:workshopMemoryRoomsTrials.copying.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-memory-rooms-forwarding':{button:'workshop-memory-rooms-trial',label:'動かした箱への参照を直す',success:'箱の新しい位置へ参照がつながるようにできました。',run:workshopMemoryRoomsTrials.forwarding.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-memory-rooms-areas':{button:'workshop-memory-rooms-trial',label:'同じ時点で使い終わる領域を返す',success:'同じ寿命の箱をまとめ、別の寿命や輪を分けられました。',run:workshopMemoryRoomsTrials.areas.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-collection-tradeoffs-trace':{button:'workshop-collection-tradeoffs-trial',label:'根から届く箱に印を付ける',success:'まだ参照されている箱と、根から届かない箱を区別できました。',run:workshopCollectionTradeoffsTrials.trace.run,draw:drawNoticeLogicTable},
  'fpl-workshop-collection-tradeoffs-strategies':{button:'workshop-collection-tradeoffs-trial',label:'参照の数と根からの到達を比べる',success:'数が正でも、根から届かない輪を見分けられました。',run:workshopCollectionTradeoffsTrials.strategies.run,draw:drawNoticeLogicTable},
  'fpl-workshop-collection-tradeoffs-costs':{button:'workshop-collection-tradeoffs-trial',label:'回収の作業と停止を比べる',success:'全部の作業量と、一度に止める量を別々に確かめられました。',run:workshopCollectionTradeoffsTrials.costs.run,draw:drawNoticeLogicTable},

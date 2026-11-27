@@ -35,6 +35,7 @@ import {workshopCrossTargetsTrials} from './workshop-cross-targets.js';
 import {workshopRuntimeHoldersTrials} from './workshop-runtime-holders.js';
 import {workshopCompilerChecksTrials} from './workshop-compiler-checks.js';
 import {workshopCollectionTradeoffsTrials} from './workshop-collection-tradeoffs.js';
+import {workshopMemoryRoomsTrials} from './workshop-memory-rooms.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4401,6 +4402,16 @@ export const newEntrances={
    {...scenario('二つの箱が互いを指し、外からの入口を外しました。数を調べる方法と、根からの道を調べる方法では何が変わりますか？',workshopCollectionTradeoffsTrials.strategies.choices,[workshopCollectionTradeoffsTrials.strategies.answer],'入口から届かなくても、輪の中の矢印が残ります。'),operationTrial:'fpl-workshop-collection-tradeoffs-strategies'},
    {...scenario('棚を一度に片付けるか、作業を区切りながら少しずつ進めるかを選びます。同じ棚でも、工房が一度に止まる時間は同じですか？',workshopCollectionTradeoffsTrials.costs.choices,[workshopCollectionTradeoffsTrials.costs.answer],'片付けの総量と、一度に仕事を止める量を分けます。'),operationTrial:'fpl-workshop-collection-tradeoffs-costs'},
    {...scenario('Bは根から届きますが、工房では今後使わないそうです。別の職人は作業台を今すぐ使いたいです。それぞれ何をしますか？',workshopCollectionTradeoffsTrials.limits.choices,[workshopCollectionTradeoffsTrials.limits.answer],'箱が今の参照から届くかと、道具を返す時点が決まっているかを考えます。'),operationTrial:'fpl-workshop-collection-tradeoffs-limits'},
+  ]},
+ 'workshop-memory-rooms':{region:'workshop',title:'記憶の棚を置き直し、まとめて返す',goal:'続いた空き、動かした箱が指す先、同時に使い終わる箱を確かめよう。',person:'lira',
+  endingAlt:'工房で旅人とリラが散らばった灯りの箱を詰め直し、使い終わった皿を同じ籠へ入れる。',
+  intro:'工房の棚を貸し出しています。長く使う箱も、今日だけ使う箱も増え、続いた空きが取れない場所もあります。箱を動かしていい場合と、棚をまとめて返せる場合を選んでください。',
+  lesson:'手動で確保して解放する場合は、使い終わった時点を決めます。マーク・スイープでは根から届かない箱の場所を空けます。コピー方式では、届く箱を移して参照も直します。参照計数だけでは輪が残ります。同じ時期に使い終わるものは、リージョンに置いてまとめて解放できます。',
+  scenarios:[
+   {...scenario('続いた空きは長さ2と長さ3で、合計5です。長さ4の箱を置けますか？使い終わった所を返すときは何を確かめますか？',workshopMemoryRoomsTrials.manual.choices,[workshopMemoryRoomsTrials.manual.answer],'箱を分けずに置くためには、空きも途中で切れていない必要があります。'),operationTrial:'fpl-workshop-memory-rooms-manual'},
+   {...scenario('根から届くのはAとBだけです。元の場所で回収する方法と、届く箱を別の領域に写す方法では何が違いますか？',workshopMemoryRoomsTrials.copying.choices,[workshopMemoryRoomsTrials.copying.answer],'残った箱の位置と、間にあった空きがどうなるかを比べます。'),operationTrial:'fpl-workshop-memory-rooms-copying'},
+   {...scenario('AはBの古い位置5を覚えていました。Bを新しい位置2へ移したあと、参照はどう変えればよいですか？',workshopMemoryRoomsTrials.forwarding.choices,[workshopMemoryRoomsTrials.forwarding.answer],'根からの参照と、箱が持っていた参照の両方を確認します。'),operationTrial:'fpl-workshop-memory-rooms-forwarding'},
+   {...scenario('今日の作業だけ使う箱は一緒に返せます。次の日も使う箱や、互いに参照する輪がある場合はどうしますか？',workshopMemoryRoomsTrials.areas.choices,[workshopMemoryRoomsTrials.areas.answer],'まとめて返す条件と、参照を数えて返す条件を分けます。'),operationTrial:'fpl-workshop-memory-rooms-areas'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
