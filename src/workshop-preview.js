@@ -99,6 +99,7 @@ import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
+import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5156,6 +5157,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-intervening-calls-changed':{button:'workshop-intervening-calls-trial',label:'途中の書込みと読取りの結果を比較する',success:'読み直すと6になり、前の値だけでは誤る場合を見つけました。',run:workshopInterveningCallsTrials.changed.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-intervening-calls-knowledge':{button:'workshop-intervening-calls-trial',label:'呼出しの効果から読みを省く条件を選ぶ',success:'書込みの可能性を取り除ける場合を選べました。',run:workshopInterveningCallsTrials.knowledge.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-intervening-calls-ir':{button:'workshop-intervening-calls-trial',label:'解析後の中間表現の命令を比べる',success:'読取りを省いた場合にも、呼出しは残ることを確かめられました。',run:workshopInterveningCallsTrials.ir.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-intervening-calls-checks':{button:'workshop-intervening-calls-trial',label:'結果を保てる範囲で変換を検証する',success:'実際の出力に影響する値を保つ条件を確かめられました。',run:workshopInterveningCallsTrials.checks.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-two-inspections-setup':{button:'workshop-two-inspections-trial',label:'解析器と入力の段階を選ぶ',success:'目的に合う入力と解析を組にできました。',run:workshopTwoInspectionsTrials.setup.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-inspections-sample':{button:'workshop-two-inspections-trial',label:'実行試験で確認できた範囲を確かめる',success:'正常な二入力の結果と、未試験の経路を区別できました。',run:workshopTwoInspectionsTrials.sample.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-inspections-warnings':{button:'workshop-two-inspections-trial',label:'原因の経路を直し、解析と試験を繰り返す',success:'0を除く条件を入れ、正常な二つの結果を保てました。',run:workshopTwoInspectionsTrials.warnings.run,draw:drawNoticeLogicTable},

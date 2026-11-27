@@ -99,6 +99,7 @@ import {workshopPossibleAliasesTrials} from './workshop-possible-aliases.js';
 import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
+import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5095,6 +5096,16 @@ export const newEntrances={
    {...scenario('n=2とn=−1で正常に終わり、期待値が得られました。まだ試していないn=0について何が言えますか？',workshopTwoInspectionsTrials.sample.choices,[workshopTwoInspectionsTrials.sample.answer],'実際に処理を通った入力を確かめます。'),operationTrial:'fpl-workshop-two-inspections-sample'},
    {...scenario('警告は、n=0で計算が実行されることを示しています。条件をどう直し、何を確認し直しますか？',workshopTwoInspectionsTrials.warnings.choices,[workshopTwoInspectionsTrials.warnings.answer],'警告の原因の道を閉じ、正常だった入力も再び試します。'),operationTrial:'fpl-workshop-two-inspections-warnings'},
    {...scenario('修正後はこの警告が出ず、二つの試験も通りました。どこまでを確認済みと記録しますか？',workshopTwoInspectionsTrials.evidence.choices,[workshopTwoInspectionsTrials.evidence.answer],'調べた性質と、試した入力を分けます。'),operationTrial:'fpl-workshop-two-inspections-evidence'},
+  ]},
+ 'workshop-intervening-calls':{region:'workshop',title:'読み直さなくても同じ値か確かめる',goal:'途中で呼んだ仕事が値を書き換える可能性を調べよう。',person:'lira',
+  endingAlt:'旅人とリラが同じ銅の記録を点検し、別の作業が書き変えた場合を見比べる。',
+  intro:'一度読んだ記録を、別の仕事を呼んだあとでもう一度読みます。間に同じ場所へ書く場合と、読むだけの場合を比べてください。前の値を使ってもよい条件が分かったら、最適化の結果も確かめます。',
+  lesson:'静的解析で呼出しが書き換える場所を調べると、読み直す必要があるか判断できます。途中で値が変わるなら、前の値との差も変わります。最適化では、値が変わらない根拠を確認し、必要な呼出しは残した上で読み直しを省けます。',
+  scenarios:[
+   {...scenario('最初に3を読みます。途中の仕事が同じ場所へ9を書く場合と、読むだけの場合で、二度の値の差はどうなりますか？',workshopInterveningCallsTrials.changed.choices,[workshopInterveningCallsTrials.changed.answer],'呼出しが触る場所と、後で読む場所を確かめます。'),operationTrial:'fpl-workshop-intervening-calls-changed'},
+   {...scenario('呼出しの効果が不明、読むだけと分かる、別の場所だけへ書くと分かる場合に、二回目の読みをそれぞれ省けますか？',workshopInterveningCallsTrials.knowledge.choices,[workshopInterveningCallsTrials.knowledge.answer],'読み取る場所の変更が起きる可能性を比べます。'),operationTrial:'fpl-workshop-intervening-calls-knowledge'},
+   {...scenario('LLVMに二つの版を渡しました。何をするか不明な版と、memory(read)の版で、命令はどう変わりましたか？',workshopInterveningCallsTrials.ir.choices,[workshopInterveningCallsTrials.ir.answer],'呼出しの位置と、二度の読取りをそれぞれ確かめます。'),operationTrial:'fpl-workshop-intervening-calls-ir'},
+   {...scenario('分析を使って読み直しを省きます。何を比べれば、必要な結果を維持できると判断できますか？',workshopInterveningCallsTrials.checks.choices,[workshopInterveningCallsTrials.checks.answer],'書込みがある場合の反例と、置換に使う保証を確認します。'),operationTrial:'fpl-workshop-intervening-calls-checks'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

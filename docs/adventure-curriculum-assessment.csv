@@ -1916,3 +1916,6 @@ FPL-Analysis:トピック:Non-core:7,workshop-flow-rounds,検証済み,xの到�
 FPL-Analysis:トピック:Non-core:8,workshop-possible-branches,検証済み,有限の二つの真偽入力から経路を調べ、条件を全て満たす反例を一つ取り出し、必要な条件を戻した版の全経路を検査する。,docs/workshop-possible-branches-audit.md,tests/workshop-possible-branches.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:9,workshop-two-inspections,検証済み,ソースのClang解析とLLVM optの別名評価・中間表現の解析を、入力、検査、出力に分ける。,docs/workshop-two-inspections-audit.md,tests/workshop-two-inspections.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:11,workshop-two-inspections,検証済み,未試験の0で割る可能性を見つけ、条件を修正して診断と正常例を再確認し、調べた範囲を選ぶ。,docs/workshop-two-inspections-audit.md,tests/workshop-two-inspections.test.js,実装時の教材照合
+FPL-Analysis:学習成果:Non-core:5,workshop-intervening-calls,検証済み,書込みの可能性の解析結果で再読取りを省ける版を選び、理由と反例で出力を比較する。,docs/workshop-intervening-calls-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:9,workshop-intervening-calls,検証済み,書込みがないと分かるときだけ読取りを省き、未知の効果の版と中間表現を比べる。,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
+FPL-Code:学習成果:Non-core:4,workshop-intervening-calls,検証済み,書換えが可能な場合の反例で差6を確かめ、呼出しを残したまま差0とできる条件を選ぶ。,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
