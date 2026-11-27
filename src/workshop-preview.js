@@ -24,6 +24,7 @@ import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
+import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5081,6 +5082,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-module-boundaries-api':{button:'workshop-module-boundaries-trial',label:'公開する操作と内側の値を選ぶ',success:'別の巻物から使える操作を残し、初めの数は中にしまえました。',run:workshopModuleBoundariesTrials.api.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-module-boundaries-representation':{button:'workshop-module-boundaries-trial',label:'保管方法を変えて同じ操作を試す',success:'台帳の形を交換しても、使う側の操作と結果が保たれました。',run:workshopModuleBoundariesTrials.representation.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-module-boundaries-control':{button:'workshop-module-boundaries-trial',label:'同じ片付けのしくみを別の仕事にも使う',success:'毎回変わる作業と、開け閉めの共通手順を分けられました。',run:workshopModuleBoundariesTrials.control.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-module-boundaries-recover':{button:'workshop-module-boundaries-trial',label:'例外を区別して台を片付ける',success:'原因に合う結果を返し、どの場合も作業台を閉じられました。',run:workshopModuleBoundariesTrials.recover.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-lantern-procedures-names':{button:'workshop-lantern-procedures-trial',label:'入れ子の宣言と代入を追う',success:'内側の変数と外側の変数を分け、値を更新できました。',run:workshopLanternProceduresTrials.names.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-procedures-commands':{button:'workshop-lantern-procedures-trial',label:'値を求める式と命令を選ぶ',success:'条件で決まる値と、帳面を更新する命令を区別できました。',run:workshopLanternProceduresTrials.commands.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-procedures-repeat':{button:'workshop-lantern-procedures-trial',label:'回数と条件のどちらで止めるか選ぶ',success:'回数が決まるときと、状態で止まるときを区別できました。',run:workshopLanternProceduresTrials.repeat.run,draw:drawNoticeLogicTable},

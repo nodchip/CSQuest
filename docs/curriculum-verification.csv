@@ -1148,3 +1148,6 @@ FPL-Semantics:outcome:non-core:2,workshop-binding-paths,docs/workshop-binding-pa
 FPL-Abstraction:topic:ka-core:9,workshop-shared-lanterns,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,docs/workshop-shared-lanterns-audit.md
 FPL-Abstraction:outcome:ka-core:3,workshop-shared-lanterns,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,docs/workshop-shared-lanterns-audit.md
 FPL-Abstraction:topic:ka-core:6,workshop-stored-steps,docs/workshop-stored-steps-audit.md,tests/workshop-stored-steps.test.js,docs/workshop-stored-steps-audit.md
+FPL-Abstraction:topic:ka-core:5,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md
+FPL-Abstraction:topic:non-core:12,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md
+FPL-Constructs:topic:non-core:1,workshop-module-boundaries,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-module-boundaries-audit.md

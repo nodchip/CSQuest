@@ -1722,3 +1722,6 @@ FPL-Semantics:学習成果:Non-core:2,workshop-binding-paths,検証済み,ブロ
 FPL-Abstraction:トピック:KA Core:9,workshop-shared-lanterns,検証済み,大域の保存値、別々のクロージャが持つ非局所の値、別名で共有する場所への変更を追跡する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合
 FPL-Abstraction:学習成果:KA Core:3,workshop-shared-lanterns,検証済み,連続呼び出しの隠れた依存を、明示の入力と戻り値を呼ぶ側がつなぐ設計で修正する。,docs/workshop-shared-lanterns-audit.md,tests/workshop-shared-lanterns.test.js,実装時の教材照合
 FPL-Abstraction:トピック:KA Core:6,workshop-stored-steps,検証済み,同じ場所での更新、浅いコピー、変更枝のコピーと共有、再計算と部分和の保存量・加算回数・無効化を比較する。,docs/workshop-stored-steps-audit.md,tests/workshop-stored-steps.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:5,workshop-module-boundaries,検証済み,前の依頼の宣言・式・命令・選択・反復子・関数に加え、モジュールの公開と例外への対応を確かめる。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:12,workshop-module-boundaries,検証済み,一覧か表かを隠す共通操作と、引数で受け取る仕事に前後処理を提供する制御を使い分ける。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合
+FPL-Constructs:トピック:Non-core:1,workshop-module-boundaries,検証済み,名前付きのモジュール公開と、閉じ込めた状態を操作からのみ使える仕組みを確認する。,docs/workshop-module-boundaries-audit.md,tests/workshop-module-boundaries.test.js,実装時の教材照合

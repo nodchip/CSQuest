@@ -6,7 +6,7 @@
 
 | 番号 | 区分 | 内容 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
-| 1 | Non-core | カプセル化 | 部分 | 579で直接変更と公開操作の範囲検査を比較。一般の言語機構は未評価。 |
+| 1 | Non-core | カプセル化 | 検証済み | 名前付きのモジュール公開と、閉じ込めた状態を操作からのみ使える仕組みを確認する。 |
 | 2 | Non-core | 遅延評価と無限列 | 検証済み | 有限列の生成数を比べ、無限列では必要時に作って先頭３個を取り出す。 |
 | 3 | Non-core | 遅延と先行の比較 | 検証済み | 値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。 |
 | 4 | Non-core | 単一化・表明・式評価 | 部分 | 146の単一化、281の式評価。３者の比較は未評価。 |
@@ -38,3 +38,5 @@
 依頼513の Maybe の模型は [Typeclassopedia の Maybe と Monad](https://www.haskell.org/wikiupload/e/e9/Typeclassopedia.pdf) を手がかりに、値ありの場合は残数から１を引く処理を続け、値なしの場合は次の処理を呼ばない例を扱う。値ありの０と値なしを区別する。さらに [Haskell の Either](https://downloads.haskell.org/ghc/8.8.1/docs/html/libraries/base-4.13.0.0/Data-Either.html) を手がかりに、在庫不足と傷みの失敗理由を保持する例と比較する。実在庫の変更、例外の送出、一般のモナド則や実言語の実装は扱わない。`tests/maybe-lab.test.js` は３残数、４条件、失敗の伝播と理由、旧記録の復元を検査する。
 
 既存依頼の原典との照合と再検証は[関数の名前、引数、評価の順](functional-models-audit.md)を参照。
+
+依頼 `workshop-module-boundaries` の操作、検証、評価の範囲は[工房の道具を貸せるようにする](workshop-module-boundaries-audit.md)を参照。

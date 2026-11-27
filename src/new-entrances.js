@@ -24,6 +24,7 @@ import {workshopBindingPathsTrials} from './workshop-binding-paths.js';
 import {workshopSharedLanternsTrials} from './workshop-shared-lanterns.js';
 import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
+import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4279,6 +4280,16 @@ export const newEntrances={
    {...scenario('灯りごとに、点灯できるかで必要数を求め、帳面に確認した印を一行加えます。関数と手続きは何をしますか？',workshopLanternProceduresTrials.commands.choices,[workshopLanternProceduresTrials.commands.answer],'使う数を返す処理と、変化を起こすために呼ぶ処理を分けます。'),operationTrial:'fpl-workshop-lantern-procedures-commands'},
    {...scenario('札が5枚ある作業と、準備ができるまで続ける作業があります。どちらも回数を先に決められますか？',workshopLanternProceduresTrials.repeat.choices,[workshopLanternProceduresTrials.repeat.answer],'0回で終わる場合や、途中で条件が変わる場合も試します。'),operationTrial:'fpl-workshop-lantern-procedures-repeat'},
    {...sequence('反復子から2、0、3の順で札が届きます。値が0の札も扱って、列の終わりで止まる手順を組んでください。',workshopLanternProceduresTrials.iterator.choices,workshopLanternProceduresTrials.iterator.answer,'値を読むたびに、反復子の done にも注目します。'),operationTrial:'fpl-workshop-lantern-procedures-iterator'},
+  ]},
+ 'workshop-module-boundaries':{region:'workshop',title:'工房の道具を貸せるようにする',goal:'公開する道具を選び、中の箱を入れ替えても使え、途中で止まっても片付くようにしよう。',person:'lira',
+  endingAlt:'工房の境に立つ二人の職人が道具を受け渡し、小さな精霊が修理を終えた箱を閉じる。',
+  intro:'隣の工房も、予備の灯りを取り出す道具を使いたいそうです。中の保管方法を変えても同じ手順で使え、修理を途中で中断しても作業台が片付くように、道具と使い方を整えてください。',
+  lesson:'モジュールは、外から使える名前を選んで公開します。データの内部を隠し、同じ働きの操作を公開すれば、保管方法が変わっても使い方を保てます。変える作業を関数で渡し、前後の手順をまとめると、同じ流れを別の作業に使えます。例外で中断しても必要な片付けは finally で行えます。',
+  scenarios:[
+   {...scenario('予備の置き場を作る機能は、別の工房に貸します。最初の品数の変数も、どこからでも読めるようにしますか？',workshopModuleBoundariesTrials.api.choices,[workshopModuleBoundariesTrials.api.answer],'使う工房に必要な操作と、その道具だけが使う記録を分けます。'),operationTrial:'fpl-workshop-module-boundaries-api'},
+   {...scenario('品数の一覧を、名前で引く表に取り替えます。貸した道具の使い方を保つには、何をそろえますか？',workshopModuleBoundariesTrials.representation.choices,[workshopModuleBoundariesTrials.representation.answer],'外から渡した札と、操作が返す結果に注目します。'),operationTrial:'fpl-workshop-module-boundaries-representation'},
+   {...scenario('違う修理作業の日も、台を開き、作業して、閉じたいです。どこをまとめれば、どの作業でも同じ片付けをできますか？',workshopModuleBoundariesTrials.control.choices,[workshopModuleBoundariesTrials.control.answer],'いつも行う前後の処理と、日により変わる修理を分けます。'),operationTrial:'fpl-workshop-module-boundaries-control'},
+   {...scenario('予備がない場合と、材質の札が読めない場合があります。どこで何を知らせ、作業台はどの状態で返しますか？',workshopModuleBoundariesTrials.recover.choices,[workshopModuleBoundariesTrials.recover.answer],'原因が分かる場合だけ処理し、どの結果でも片付ける手順を考えます。'),operationTrial:'fpl-workshop-module-boundaries-recover'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
