@@ -1267,3 +1267,8 @@ FPL-Event-Driven:topic:ka-core:6,workshop-cistern-views,docs/workshop-cistern-vi
 FPL-Event-Driven:topic:ka-core:7,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
 FPL-Event-Driven:outcome:ka-core:4,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
 FPL-Event-Driven:outcome:ka-core:3,workshop-signal-subscriptions,docs/workshop-signal-subscriptions-audit.md,tests/workshop-signal-subscriptions.test.js,docs/workshop-signal-subscriptions-audit.md
+FPL-Parallel:topic:cs-core:1.a,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
+FPL-Parallel:topic:cs-core:3.b.i,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
+FPL-Parallel:topic:cs-core:5.a,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
+FPL-Parallel:topic:cs-core:5.c,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md
+FPL-Parallel:topic:cs-core:5.g,workshop-shared-counter,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,docs/workshop-shared-counter-audit.md

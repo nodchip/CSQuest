@@ -1841,3 +1841,8 @@ FPL-Event-Driven:トピック:KA Core:6,workshop-cistern-views,検証済み,入�
 FPL-Event-Driven:トピック:KA Core:7,workshop-cistern-views,検証済み,イベントの順序を比べ、満水のときだけ閉じることと閉鎖後の放水拒否を確かめる。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
 FPL-Event-Driven:学習成果:KA Core:4,workshop-cistern-views,検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
 FPL-Event-Driven:学習成果:KA Core:3,workshop-signal-subscriptions,検証済み,発生源と購読、選別・集計、解除の決まりを選び、RxJS の演算子を使う固定例で二つの板と三つの購読を試す。,docs/workshop-signal-subscriptions-audit.md,tests/workshop-signal-subscriptions.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:1a,workshop-shared-counter,検証済み,両方が0を読んだ後、1を書いて一件を失う順序を調べる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:3bi,workshop-shared-counter,検証済み,一つの read-modify-write と別々の read・write の違いを二件の加算で比べる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5a,workshop-shared-counter,検証済み,同じ一つの排他の鍵を取り、読取りと書込みが終わるまで他方を待たせる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5c,workshop-shared-counter,検証済み,同じ SharedArrayBuffer のセルに別々のスレッドが読書きし、共有値への作用を確かめる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合
+FPL-Parallel:トピック:CS Core:5g,workshop-shared-counter,検証済み,二つの実 Worker が同じ記録へ独立に操作することをトレースと実行で確かめる。,docs/workshop-shared-counter-audit.md,tests/workshop-shared-counter.test.js,実装時の教材照合

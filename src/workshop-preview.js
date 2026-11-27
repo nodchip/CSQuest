@@ -71,6 +71,7 @@ import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
+import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5128,6 +5129,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-shared-counter-race':{button:'workshop-shared-counter-trial',label:'読取りと書込みが重なった結果を調べる',success:'二件を足したつもりでも一件の記録になる理由を確かめました。',run:workshopSharedCounterTrials.race.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-counter-atomic':{button:'workshop-shared-counter-trial',label:'一回の原子的な加算を試す',success:'二つの加算を失わずに記録できました。',run:workshopSharedCounterTrials.atomic.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-counter-mutex':{button:'workshop-shared-counter-trial',label:'同じ mutex で二段階を保護する',success:'鍵を持っている係が続けて更新できました。',run:workshopSharedCounterTrials.mutex.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-counter-compare':{button:'workshop-shared-counter-trial',label:'共有メモリと操作の原子性を分ける',success:'同じ共有値で、途中の操作の重なり方を制御できました。',run:workshopSharedCounterTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-wiring':{button:'workshop-signal-subscriptions-trial',label:'変換・選別・集計をつなぐ',success:'必要な引数を取り出してから、指定の値だけを合計できました。',run:workshopSignalSubscriptionsTrials.wiring.run,draw:drawNoticeLogicTable},
  'fpl-workshop-signal-subscriptions-values':{button:'workshop-signal-subscriptions-trial',label:'通知の列から合計へ届く値を追う',success:'北の合計に2と3が届くことを確かめました。',run:workshopSignalSubscriptionsTrials.values.run,draw:drawNoticeLogicTable},

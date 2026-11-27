@@ -71,6 +71,7 @@ import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
+import {workshopSharedCounterTrials} from './workshop-shared-counter.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4788,6 +4789,16 @@ export const newEntrances={
    {...scenario('RxJS の fromEvent、map、filter、scan で、イベントから合計までつなぎます。どの順ですか？',workshopSignalSubscriptionsTrials.wiring.choices,[workshopSignalSubscriptionsTrials.wiring.answer],'まずイベントを受け、合計に入る値だけを残します。'),operationTrial:'fpl-workshop-signal-subscriptions-wiring'},
    {...scenario('北2、北−1、南3、北1、北4が届きます。最後の北4の前に最初の北の購読を解除します。その購読に何が届きますか？',workshopSignalSubscriptionsTrials.values.choices,[workshopSignalSubscriptionsTrials.values.answer],'板が北で数が正の場合だけ、解除までは合計に足します。'),operationTrial:'fpl-workshop-signal-subscriptions-values'},
    {...scenario('南の購読は最初から最後まで、二つ目の北の購読は南3の直前に始めます。三つの購読で合計を比べましょう。',workshopSignalSubscriptionsTrials.lifecycle.choices,[workshopSignalSubscriptionsTrials.lifecycle.answer],'受取りを始める時点と、止める時点が購読ごとに異なります。'),operationTrial:'fpl-workshop-signal-subscriptions-lifecycle'},
+  ]},
+ 'workshop-shared-counter':{region:'workshop',title:'二人で共有する数を一件ずつ増やす',goal:'同じ数を二人で変更しても、足した件数が失われないようにしよう。',person:'lira',
+  endingAlt:'旅人とリラが一つの真鍮の計器を順に動かし、机の二つの灯りを数える。',
+  intro:'二人の係がランプを一つずつ仕上げ、同じ数を増やします。同時に古い数を読むと、二件の仕事が一件と記録される場合があります。一回で増やす操作と、同じ鍵で読み書きをまとめる操作を試してください。',
+  lesson:'スレッドは共有メモリの値を参照できます。読み取ってから書くまでに別の処理が同じ値を扱うと、更新を失う競合状態が起きます。原子性のある加算なら途中に別の更新が入りません。複数の操作をまとめる場合は、同じ mutex を取っている間に全部を行う方法があります。',
+  scenarios:[
+   {...scenario('二人のスレッドが共有の0を読み、どちらも読んだ数に1を足して書きます。最後の共有値はいくつですか？',workshopSharedCounterTrials.race.choices,[workshopSharedCounterTrials.race.answer],'二人の手元で読んだ値と、今の共有値を区別します。'),operationTrial:'fpl-workshop-shared-counter-race'},
+   {...scenario('同じ共有値に、読み取りと更新を含む一回の原子的な加算を一人一回行います。どうなりますか？',workshopSharedCounterTrials.atomic.choices,[workshopSharedCounterTrials.atomic.answer],'各操作は別の加算に途中を見せません。'),operationTrial:'fpl-workshop-shared-counter-atomic'},
+   {...scenario('読み取ってから書く処理が二段階あります。共通の鍵を使うとき、いつ取り、いつ放しますか？',workshopSharedCounterTrials.mutex.choices,[workshopSharedCounterTrials.mutex.answer],'読み取った値から新しい値を書くまでを守ります。'),operationTrial:'fpl-workshop-shared-counter-mutex'},
+   {...scenario('二つのスレッド、共有値、一回の加算、鍵を使う場合を比べます。何が同じで、どうすると二件を保てますか？',workshopSharedCounterTrials.compare.choices,[workshopSharedCounterTrials.compare.answer],'共有する領域と、処理をまとめる仕組みは別です。'),operationTrial:'fpl-workshop-shared-counter-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

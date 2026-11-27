@@ -53,7 +53,8 @@ const chains={
   ['object-design'],
   ['logic-rules'],
   ['script-tools'],
-  ['event-signals']
+  ['event-signals'],
+  ['parallel-work']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
