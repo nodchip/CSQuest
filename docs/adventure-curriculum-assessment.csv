@@ -1295,3 +1295,7 @@ MSF-Calculus:学習成果:KA Core:7a,observatory-wind-simulation,検証済み,�
 MSF-Calculus:学習成果:KA Core:7b,observatory-wind-simulation,検証済み,冷却の初期値問題で更新倍率の符号と大きさを使い、刻み幅ごとの安定性や近似値を比べる。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:7c,observatory-wind-simulation,検証済み,回転の連立方程式を二座標同時に更新し、近似の半径を厳密な円の半径と比較する。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
 MSF-Calculus:トピック:KA Core:9,observatory-mirror-arm,検証済み,二関節の順・逆運動学と特異姿勢、直線回帰の勾配降下、確率変数の変換と密度を試す。,docs/observatory-mirror-arm-audit.md,tests/observatory-mirror-arm.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:1a,garden-flower-routes,検証済み,元と部分集合、関係と関数、定義域・終域・値域を札と配達の規則で選ぶ。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:1b,garden-flower-routes,検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:1c,garden-flower-routes,検証済み,花の種類を集合、村と許される色を関係、色別の時刻と村別の色を合成可能な関数として扱う。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:1d,garden-flower-routes,検証済み,重ならない二種類を和の法則、花壇を区別した直積を積の法則、三花壇の種類数を包除で求める。,docs/garden-flower-routes-audit.md,tests/garden-flower-routes.test.js,実装時の教材照合

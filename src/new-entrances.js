@@ -39,6 +39,7 @@ import {beamGradientTrials} from './observatory-beam-gradient.js';
 import {lensBalanceTrials} from './observatory-lens-balance.js';
 import {windSimulationTrials} from './observatory-wind-simulation.js';
 import {mirrorArmTrials} from './observatory-mirror-arm.js';
+import {flowerRouteTrials} from './garden-flower-routes.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2629,6 +2630,18 @@ export const newEntrances={
    {...scenario('二本の腕が右向きに伸び切った角度 (0,0) にあります。角度を少し動かしたとき、鏡の先端にどんな速度を作れますか？',mirrorArmTrials.motion.choices,[mirrorArmTrials.motion.answer],'位置の式を二つの角度で微分し、その行列の横の速度に対応する行を見ます。'),operationTrial:'msf-mirror-arm-motion'},
    {...scenario('鏡の調整のため、明るさを予測する式 a+bx を測定記録に合わせます。観測とのずれを小さくするとき、a と b をどう更新しますか？',mirrorArmTrials.learning.choices,[mirrorArmTrials.learning.answer],'観測を固定し、係数を変えたときの平均二乗誤差の変わり方を求めます。'),operationTrial:'msf-mirror-arm-learning'},
    {...scenario('光の位置 X が０から１に一様に出ます。装置は位置を二乗した値 Y=X² を表示します。表示が 1/4 以下になる確率と、Y の確率密度を求めるには？',mirrorArmTrials.probability.choices,[mirrorArmTrials.probability.answer],'Y が y 以下という条件を、元の一様な X の範囲に戻します。'),operationTrial:'msf-mirror-arm-probability'},
+  ]},
+ 'garden-flower-routes':{region:'garden',title:'花の札から届け先と時刻を決める',goal:'花壇にある札を数え、村ごとの配達を決める',person:'nagi',
+  endingAlt:'ナギと仲間が庭園の三つの花壇から花を集め、棚の配達用の花かごに仕分ける',
+  intro:'花壇ごとに、何の花が育っているか札にしてあるよ。同じ花を二度数えないようにして、村が受け取れる花を選ぼう。色ごとの配達の時刻も決めておきたいな。',
+  lesson:'集合は札の種類をまとめ、関係は花の色と村のような組を記録します。関数は定義域の各元に値を一つ対応づけ、別の関数と合成できます。重なりを包除原理で整理し、選び方に合わせて和や積の法則を使います。',
+  scenarios:[
+   {...scenario('一つ目の花壇Ⅰには、札 A、B、C があります。札 C と、札を二枚集めた組 {A,C} は、それぞれ花壇Ⅰの集合とどんな関係にありますか？',flowerRouteTrials.members.choices,[flowerRouteTrials.members.answer],'一枚の札が入ることと、集まり全部が入ることを比べます。'),operationTrial:'msf-flower-route-members'},
+   {...scenario('庭全体には A、B、C、D、E、F の札があります。花壇Ⅰには A、B、C、Ⅱには B、C、D があります。両方にある札、Ⅰだけにある札、庭全体でⅡにない札を探します。',flowerRouteTrials.operations.choices,[flowerRouteTrials.operations.answer],'「両方」「Ⅰだけ」「Ⅱにない」をそれぞれ別に確かめます。'),operationTrial:'msf-flower-route-operations'},
+   {...scenario('新しく花壇Ⅲにも C、D、E を置きました。Ⅰ、Ⅱ、Ⅲのどこかに札がある花を一種類ずつ届けます。三つの花壇の札はどのように数えますか？',flowerRouteTrials.counts.choices,[flowerRouteTrials.counts.answer],'C は三つともにあるので、足した回数と引いた回数を数えます。'),operationTrial:'msf-flower-route-counts'},
+   {...scenario('今度はⅠかⅡの片方だけにある札の数と、ⅠとⅡから一枚ずつ取る組の数が知りたいそうです。組は一番目をⅠ、二番目をⅡと区別します。どの計算ですか？',flowerRouteTrials.tagged.choices,[flowerRouteTrials.tagged.answer],'「一方だけ」の二組は重なりません。「一枚ずつ」なら選び方を組み合わせます。'),operationTrial:'msf-flower-route-tagged'},
+   {...scenario('花の種類を札で記録したあと、届けられる花の色を村ごとに調べました。北には赤と青を届けられます。東には白、南には届けられる色がまだありません。この情報をどう記録しますか？',flowerRouteTrials.relation.choices,[flowerRouteTrials.relation.answer],'一つの村から何本の結びつきが出るかを調べ、関数の条件と比べます。'),operationTrial:'msf-flower-route-relation'},
+   {...scenario('次は各村に一色ずつ届ける別の計画です。荷札の色が一つに決まり、北と東は赤、南は青です。赤なら朝、青なら昼、白なら夕に届けます。二つの規則をつなげると、どんな時刻になりますか？',flowerRouteTrials.compose.choices,[flowerRouteTrials.compose.answer],'村から色を求め、その色を次の規則に渡します。赤から元の村が一つに決まるかも考えます。'),operationTrial:'msf-flower-route-compose'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

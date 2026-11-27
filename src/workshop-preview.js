@@ -39,6 +39,7 @@ import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js'
 import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
 import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
 import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
+import {flowerRouteTrials,drawFlowerRouteRecords} from './garden-flower-routes.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4990,6 +4991,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-flower-route-members':{button:'garden-flower-routes-trial',label:'札と札の集まりを見比べる',success:'集合の元と部分集合を区別できました',run:flowerRouteTrials.members.run},
+ 'msf-flower-route-operations':{button:'garden-flower-routes-trial',label:'三つの条件で札を仕分ける',success:'共通部分・差集合・補集合を求められました',run:flowerRouteTrials.operations.run,draw:drawFlowerRouteRecords},
+ 'msf-flower-route-counts':{button:'garden-flower-routes-trial',label:'重なった札を数え直す',success:'包除原理で花の種類数を求められました',run:flowerRouteTrials.counts.run},
+ 'msf-flower-route-tagged':{button:'garden-flower-routes-trial',label:'二つの注文の数え方を比べる',success:'和と積の法則を注文に合わせて使えました',run:flowerRouteTrials.tagged.run},
+ 'msf-flower-route-relation':{button:'garden-flower-routes-trial',label:'村と色の組を確かめる',success:'関係を順序のある組の集合として扱えました',run:flowerRouteTrials.relation.run,draw:drawFlowerRouteRecords},
+ 'msf-flower-route-compose':{button:'garden-flower-routes-trial',label:'色を使って配達の時刻を決める',success:'二つの関数を順番に使って時刻を求められました',run:flowerRouteTrials.compose.run,draw:drawFlowerRouteRecords},
  'msf-mirror-arm-forward':{button:'observatory-mirror-arm-trial',label:'角度から鏡の位置を求める',success:'二つの腕の角度から先端の位置を求められました',run:mirrorArmTrials.forward.run},
  'msf-mirror-arm-inverse':{button:'observatory-mirror-arm-trial',label:'同じ目印へ二通りに腕を曲げる',success:'同じ位置に届く二つの向きを見つけられました',run:mirrorArmTrials.inverse.run,draw:drawMirrorArm},
  'msf-mirror-arm-reach':{button:'observatory-mirror-arm-trial',label:'腕が届く範囲を調べる',success:'二本の腕で届く範囲を求められました',run:mirrorArmTrials.reach.run},

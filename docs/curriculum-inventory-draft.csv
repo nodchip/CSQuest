@@ -2191,10 +2191,10 @@ MSF-Discrete:トピック:CS Core / KA Core:5,MSF,MSF-Discrete,トピック,CS C
 MSF-Discrete:トピック:CS Core / KA Core:6,MSF,MSF-Discrete,トピック,CS Core / KA Core,6,論理、真理値表、推論、標準形、述語論理,部分,06・72・126・406・499で条件、推論、量化と標準形の例。一般の式と証明は未評価。,coverage-msf-discrete.md,14,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:7,MSF,MSF-Discrete,トピック,CS Core / KA Core,7,グラフの基本定義,部分,08・21・32・172で探索、全域木、表現を操作。一般の定義と構成は未評価。,coverage-msf-discrete.md,15,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:8,MSF,MSF-Discrete,トピック,CS Core / KA Core,8,オーダー記法,部分,334・335で増大と上界の固定例。一般の漸近的な証明は未評価。,coverage-msf-discrete.md,16,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:1a,MSF,MSF-Discrete,学習成果,CS Core,1a,集合・関係・関数の用語を例で説明,部分,46・401で固定例。自由な説明は未評価。,coverage-msf-discrete.md,22,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:1b,MSF,MSF-Discrete,学習成果,CS Core,1b,集合・関数・関係の操作,部分,46・401で演算と対応を操作。一般の操作は未評価。,coverage-msf-discrete.md,23,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:1c,MSF,MSF-Discrete,学習成果,CS Core,1c,具体例をモデルに対応づけ解釈,部分,46で仲間と印を集合に対応。多様な現実のモデル化は未評価。,coverage-msf-discrete.md,24,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:1d,MSF,MSF-Discrete,学習成果,CS Core,1d,有限集合の大きさ、和・積・包除,部分,46で２集合の包除。一般の積の法則と計算は未評価。,coverage-msf-discrete.md,25,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:1a,MSF,MSF-Discrete,学習成果,CS Core,1a,集合・関係・関数の用語を例で説明,ゲーム内の代替評価を検証済み,元と部分集合、関係と関数、定義域・終域・値域を札と配達の規則で選ぶ。,coverage-msf-discrete.md,22,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:1b,MSF,MSF-Discrete,学習成果,CS Core,1b,集合・関数・関係の操作,ゲーム内の代替評価を検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,coverage-msf-discrete.md,23,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:1c,MSF,MSF-Discrete,学習成果,CS Core,1c,具体例をモデルに対応づけ解釈,ゲーム内の代替評価を検証済み,花の種類を集合、村と許される色を関係、色別の時刻と村別の色を合成可能な関数として扱う。,coverage-msf-discrete.md,24,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:1d,MSF,MSF-Discrete,学習成果,CS Core,1d,有限集合の大きさ、和・積・包除,ゲーム内の代替評価を検証済み,重ならない二種類を和の法則、花壇を区別した直積を積の法則、三花壇の種類数を包除で求める。,coverage-msf-discrete.md,25,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1e,MSF,MSF-Discrete,学習成果,CS Core,1e,有限・可算・非可算の区別,部分,403で偶数との対応と対角線の例。一般の集合と自由な説明は未評価。,coverage-msf-discrete.md,26,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:2a,MSF,MSF-Discrete,学習成果,CS Core,2a,再帰定義の適用,部分,408で階段の道順。構文木など他の構造は未評価。,coverage-msf-discrete.md,27,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:2b,MSF,MSF-Discrete,学習成果,CS Core,2b,再帰定義に関する帰納的証明,部分,95・407で帰納段階を選ぶ例。一般の構造や自由な証明は未評価。,coverage-msf-discrete.md,28,原典照合結果は監査記録参照
