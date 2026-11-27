@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {drawHarborScaling,harborScalingTrials} from './harbor-scaling-tides.js';
 import {drawLanternSchedule,harborWorkTrials} from './harbor-work-span.js';
 import {drawSignAssignments,signPlanTallyMarkup,signPlanTrials} from './guide-study-plan.js';
 import {findingNotesMarkup,findingTrials} from './guide-study-findings.js';
@@ -4960,6 +4961,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'pdc-tides-fixed':{button:'harbor-scaling-tides-trial',label:'６個のまま分担する',success:'荷物を固定して時間を比べられました',run:harborScalingTrials.fixed.run,draw:drawHarborScaling},
+ 'pdc-tides-limit':{button:'harbor-scaling-tides-trial',label:'人数を増やしたときの限界を調べる',success:'準備と一個の作業時間が残ると分かりました',run:harborScalingTrials.limit.run},
+ 'pdc-tides-scaled':{button:'harbor-scaling-tides-trial',label:'人数に合わせて荷物を増やす',success:'一人あたりの荷物を固定して比べられました',run:harborScalingTrials.scaled.run,draw:drawHarborScaling},
+ 'pdc-tides-efficiency':{button:'harbor-scaling-tides-trial',label:'比べる時間を確かめる',success:'二つの効率の基準を選べました',run:harborScalingTrials.efficiency.run},
+ 'pdc-tides-improve':{button:'harbor-scaling-tides-trial',label:'準備の分け方を試す',success:'二つの確認を保ち、準備を短くできました',run:harborScalingTrials.improve.run,draw:drawHarborScaling},
+ 'pdc-tides-estimate':{button:'harbor-scaling-tides-trial',label:'６万件の時間を見積もる',success:'所要時間の桁を見積もれました',run:harborScalingTrials.estimate.run,draw:drawHarborScaling},
  'pdc-work-graph':{button:'harbor-work-span-trial',label:'つないだ矢印で試す',success:'答えを渡す順序を図にできました',run:harborWorkTrials.graph.run,draw:drawLanternSchedule},
  'pdc-work-timeline':{button:'harbor-work-span-trial',label:'二人で計算する',success:'同時に進められるところを分けられました',run:harborWorkTrials.timeline.run,draw:drawLanternSchedule},
  'pdc-work-bounds':{button:'harbor-work-span-trial',label:'一人の時間と最長経路を比べる',success:'仕事量とスパンを見分けられました',run:harborWorkTrials.bounds.run,draw:drawLanternSchedule},

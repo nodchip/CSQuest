@@ -578,3 +578,6 @@ PDC-Programs:outcome:cs-core:1,harbor-work-span,docs/harbor-work-span-audit.md,t
 PDC-Coordination:topic:cs-core:1.b,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
 PDC-Evaluation:topic:ka-core:6.f,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
 PDC-Evaluation:outcome:ka-core:8,harbor-work-span,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,docs/harbor-work-span-audit.md
+PDC-Evaluation:topic:cs-core:5,harbor-scaling-tides,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,docs/harbor-scaling-tides-audit.md
+PDC-Evaluation:outcome:cs-core:6,harbor-scaling-tides,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,docs/harbor-scaling-tides-audit.md
+SF-Evaluation:outcome:cs-core:5,harbor-scaling-tides,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,docs/harbor-scaling-tides-audit.md

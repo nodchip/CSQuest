@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {harborScalingTrials} from './harbor-scaling-tides.js';
 import {harborWorkTrials} from './harbor-work-span.js';
 import {signPlanTrials} from './guide-study-plan.js';
 import {findingTrials} from './guide-study-findings.js';
@@ -2103,6 +2104,18 @@ export const newEntrances={
    {...scenario('他の旅人の記録も届きました。「押す前に何が開くか知りたい」というテーマは、どんな利用者に当てはまりますか？　ほかに共通した困りごとはありますか？',findingTrials.revise.choices,findingTrials.revise.answer,'すでに札を覚えた人の経験と、地図で橋を選ぶときに起きたことも反映します。'),operationTrial:'hci-findings-revise'},
    {...scenario('案内板と地図を別の係が作っています。どちらの係も改善点とその理由が分かるように、どんな報告にしますか？',findingTrials.report.choices,findingTrials.report.answer,'試した人と状況、観察の根拠、修正案を一緒に伝えます。'),operationTrial:'hci-findings-report'},
    {...scenario('次の試作で確認したい利用者の代表像を、記録から作ります。案内の札を設計する人に渡す案はどれですか？',findingTrials.persona.choices,findingTrials.persona.answer,'記録から分かる目標、状況、困った場面を組み合わせます。'),operationTrial:'hci-findings-persona'},
+  ]},
+ 'harbor-scaling-tides':{region:'harbor',title:'舟が増えても荷物を数える',goal:'働き手と荷物の数を変え、どこまで作業を速くできるか見積もる',person:'ren',
+  endingAlt:'レンの見守る桟橋で二組の仲間が荷物を手分けして数え、沖から舟が近づく',
+  intro:'荷物を運ぶ舟が増えてきた。今と同じ数を早く数える場合と、手伝う人を増やして来た荷物を全部数える場合を考えてほしいんだ。',
+  lesson:'強スケーリングは合計の仕事量を固定し、弱スケーリングは一人あたりの仕事量を固定して比べます。同じ仕事の速度向上は、分担できずに残る部分で頭打ちになります。独立した準備を並べられるようにすると、その限界も変わります。',
+  scenarios:[
+   {...scenario('荷物は６個。各人は一刻に一個を数えられます。共通の準備は一人が２刻かけて行い、数える人は全員、準備が終わるまで待ちます。６個のまま二人に増やすと？',harborScalingTrials.fixed.choices,[harborScalingTrials.fixed.answer],'人数で分けられるのは、荷物を数える作業です。共通の準備は２刻残ります。'),operationTrial:'pdc-tides-fixed'},
+   {...scenario('同じ６個を一人で数えると８刻でした。準備２刻は残したまま、数える仕事を理想的にいくらでも細かく分けられるとします。何倍まで速くできるでしょう。荷物を分けられない実際の模型の限界も考えます。',harborScalingTrials.limit.choices,[harborScalingTrials.limit.answer],'理想では２刻に近づき、８刻に対して４倍が上限です。荷物が一個ずつなら、数える１刻も残ります。'),operationTrial:'pdc-tides-limit'},
+   {...scenario('今度は、手伝う人が増えた分だけ荷物も増えるとします。一人あたり６個を数え続ける場合に、どんな条件で所要時間を比べますか？',harborScalingTrials.scaled.choices,[harborScalingTrials.scaled.answer],'一人あたりの数を固定し、全体の数を人数に合わせて増やします。'),operationTrial:'pdc-tides-scaled'},
+   {...scenario('６個を一人で数えると８刻、12個を二人で数えても８刻です。12個を一人で数えるには14刻です。二人の弱スケーリング効率と、12個に対する速度向上・並列効率は？',harborScalingTrials.efficiency.choices,[harborScalingTrials.efficiency.answer],'一人あたりの量が同じ時間どうしと、合計の量が同じ時間どうしをそれぞれ比べます。'),operationTrial:'pdc-tides-efficiency'},
+   {...scenario('共通の準備には別々の二つの確認があり、どちらも１刻かかります。両方とも終わらせる条件を保ちながら、人数を増やしたときの限界を改善できますか？',harborScalingTrials.improve.choices,[harborScalingTrials.improve.answer],'確認する内容に依存がなければ、二人で担当し、そろってから荷物を数えられます。'),operationTrial:'pdc-tides-improve'},
+   {...scenario('大きな港から、６万件の帳簿も数えられるか相談が来ました。準備を２刻とし、６人と600人がそれぞれ一刻に一件数えると仮定すると、所要時間はおおよそどの桁になりますか？',harborScalingTrials.estimate.choices,[harborScalingTrials.estimate.answer],'６万を人数で割り、準備２刻を足します。桁が二つ違うことを確かめます。'),operationTrial:'pdc-tides-estimate'},
   ]},
  'harbor-work-span':{region:'harbor',title:'港の灯りの計算を二人で分ける',goal:'必要な順番を図にし、二人で作業する時間を短くする',person:'ren',
   endingAlt:'レンと灯り係がそれぞれ用意したランプを持ち寄り、港の灯台に灯りをともす',

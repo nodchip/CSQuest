@@ -1,5 +1,5 @@
 const groups=[
- {id:'local',title:'知らせと荷物を運ぶ',local:true,quests:['harbor-message','harbor-parallel','harbor-structure-choice','harbor-manifest-tools','harbor-dependencies','harbor-board-tools','harbor-work-span']},
+ {id:'local',title:'知らせと荷物を運ぶ',local:true,quests:['harbor-message','harbor-parallel','harbor-structure-choice','harbor-manifest-tools','harbor-dependencies','harbor-board-tools','harbor-work-span','harbor-scaling-tides']},
  {id:'counting',title:'旅支度や役割を選ぶ',quests:['harbor-counting-gear','harbor-counting-roles','harbor-counting-pigeon']},
  {id:'deadlock',title:'道具を借りる順番を考える',quests:['harbor-deadlock-cycle','harbor-deadlock-order','harbor-deadlock-fairness']},
  {id:'performance',title:'荷物を数える時間を調べる',quests:['harbor-performance-serial','harbor-performance-parallel','harbor-performance-overhead']},
@@ -11,6 +11,7 @@ const groups=[
 ];
 const prerequisites={
  'harbor-work-span':['harbor-dependencies'],
+ 'harbor-scaling-tides':['harbor-work-span'],
  'harbor-counting-pigeon':['harbor-counting-gear','harbor-counting-roles'],
  'harbor-deadlock-fairness':['harbor-deadlock-cycle','harbor-deadlock-order'],
  'harbor-performance-overhead':['harbor-performance-serial','harbor-performance-parallel'],

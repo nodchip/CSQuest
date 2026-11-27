@@ -1161,3 +1161,6 @@ PDC-Programs:学習成果:CS Core:1,harbor-work-span,検証済み,数値式の�
 PDC-Coordination:トピック:CS Core:1b,harbor-work-span,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
 PDC-Evaluation:トピック:KA Core:6f,harbor-work-span,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
 PDC-Evaluation:学習成果:KA Core:8,harbor-work-span,検証済み,先にＡを終える必要がないＢを同時に開始し、正しい計算結果を保って８刻を７刻に短縮する。実機の診断や実装は評価外。,docs/harbor-work-span-audit.md,tests/harbor-work-span.test.js,実装時の教材照合
+PDC-Evaluation:トピック:CS Core:5,harbor-scaling-tides,検証済み,固定６個を数える場合のアムダールの上限４倍と、荷物が不可分で３刻が下限となる実際の模型を比較する。,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,実装時の教材照合
+PDC-Evaluation:学習成果:CS Core:6,harbor-scaling-tides,検証済み,固定６個と一人６個の時間・効率を区別し、共通準備を独立にすると所要時間の限界が変わることを確かめる。,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,実装時の教材照合
+SF-Evaluation:学習成果:CS Core:5,harbor-scaling-tides,検証済み,６万件を６人と600人で分け、２刻の準備を含む一万刻と百刻の桁を選ぶ。任意の実務での見積りは評価外。,docs/harbor-scaling-tides-audit.md,tests/harbor-scaling-tides.test.js,実装時の教材照合
