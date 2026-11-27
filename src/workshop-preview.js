@@ -1,3 +1,4 @@
+import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {runForgeCheckedRestart,runForgeRecoveryPair,runForgeReserveDisk,runForgeReserveMemory,runForgeRtos,runForgeSafeOutput,runForgeWatchdogProgress,runForgeWatchdogTimeout} from './forge-realtime-recovery.js';
 import {runForgeAdmission,runForgeDrift,runForgeEnergy,runForgePriorityDelay,runForgeRealtimeEvidence,runForgeRealtimeKind,runForgeRealtimePolicy,runForgeResponseBound} from './forge-realtime-energy.js';
@@ -4909,6 +4910,14 @@ const operationTrials={
  'os-cooperative-network':{button:'forge-cooperative-queues-trial',label:'荷物札を送る順を試す',success:'両方の宛先に時刻２までに札が届きました',run:cooperativeTrials.network.run},
  'os-cooperative-project':{button:'forge-cooperative-queues-trial',label:'市の準備の分担を試す',success:'前後の順を守り、時刻５までに準備できました',run:cooperativeTrials.project.run},
  'os-cooperative-counter':{button:'forge-cooperative-queues-trial',label:'受付で案内する順を試す',success:'丙の期限と乙の待ち時間の条件を守れました',run:cooperativeTrials.counter.run},
+ 'spd-platform-browse':{button:'guide-platform-budgets-trial',label:'町と山で使ってみる',success:'町でも山でも案内を使えました',run:platformTrials.browse.run},
+ 'spd-platform-play':{button:'guide-platform-budgets-trial',label:'遊びと地図を操作する',success:'船を動かし、すぐに地図を切り替えられました',run:platformTrials.play.run},
+ 'spd-platform-devices':{button:'guide-platform-budgets-trial',label:'鈴と車を試す',success:'通信が切れても鈴が鳴り、車は手前で止まりました',run:platformTrials.devices.run},
+ 'spd-platform-frames':{button:'guide-platform-budgets-trial',label:'５回の処理時間を比べる',success:'５回とも16ミリ秒以内に処理できました',run:platformTrials.frames.run},
+ 'spd-platform-storage':{button:'guide-platform-budgets-trial',label:'出発前に地図を保存する',success:'３枚の地図と旅の記録を保存できました',run:platformTrials.storage.run},
+ 'spd-platform-memory':{button:'guide-platform-budgets-trial',label:'切替えに使うメモリを調べる',success:'メモリに収まるように地図を表示できました',run:platformTrials.memory.run},
+ 'spd-platform-connection':{button:'guide-platform-budgets-trial',label:'山道を歩き、札を送る',success:'３枚の札が重複せずに届きました',run:platformTrials.connection.run},
+ 'spd-platform-mobile':{button:'guide-platform-budgets-trial',label:'曲がり角の位置を調べる',success:'電池の範囲で位置を調べ、地図からも選べました',run:platformTrials.mobile.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},

@@ -1,3 +1,4 @@
+import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
 import {checkedRestartCards,diskReservationCards,recoveryPairCards,reserveMemoryCards,rtosPreemptCards,safeOutputCards,watchdogProgressCards,watchdogTimeoutCards} from './forge-realtime-recovery.js';
 import {forgeSpeedCards,realtimeAdmissionCards,realtimeDriftCards,realtimeEvidenceCards,realtimeKindCards,realtimeLockCards,realtimePolicyCards,realtimeResponseCards} from './forge-realtime-energy.js';
@@ -1904,6 +1905,20 @@ export const newEntrances={
    scenario('避難場所の一覧は広く配れます。一方、支援が必要な人の氏名は一部の係だけが使います。通信を計画するとき取る対策をすべて選んでください。',
     ['公開できる一覧と個人の記録を分ける','個人の氏名を一般向けの地図にも加える','個人の記録は必要な係にだけ渡し、通信相手を確認して保護する','細い回線の村でも必要な情報を受け取れるか確認する'],
     [0,2,3],'多くの人に情報を届けることと、個人の記録を必要な相手だけに届けることの両方が大切です。回線の条件が違う地域も確認します。')]},
+ 'guide-platform-budgets':{region:'guide',title:'旅に合う案内道具を選ぶ',goal:'案内に使う道具を選び、処理・保存・通信の条件を確かめる',person:'marta',
+  endingAlt:'マルタが旅人の持ち歩く案内箱を見守り、客が壁の地図のダイヤルを操作する',
+  intro:'市の案内を用意したいの。遠くの人には開所時刻を伝え、山へ向かう人には圏外でも地図と控えを使ってもらいたいわ。広場の遊びや運び車の道具も、一つずつ用途に合うものを選びましょう。',
+  lesson:'プラットフォームを選ぶときは、どこで何に使うか、計算に使える時間、保存領域と作業メモリ、通信の途切れを確かめます。モバイルでは電池や位置情報の許可、アプリが止められても残す情報も考えます。用途と条件が違えば、同じ案内でも作り方は変わります。',
+  scenarios:[
+   {...scenario('開所案内は、見知らぬ町の人が手持ちのブラウザーで読めるようにします。山道の係は、案内所が用意する携帯端末で圏外でも地図を見て、道の状況を記録します。どの組合せで作りますか？',platformTrials.browse.choices,[platformTrials.browse.answer],'公開案内は URL で配れます。山の係は地図と記録を端末に持たせます。'),operationTrial:'spd-platform-browse'},
+   {...scenario('広場の遊びでは、参加者が動かす船がほかの船や障害物に当たります。案内所の壁では、旅人がダイヤルを回すたびに、対応する地図をすぐ見たいそうです。二つの道具にどんな動きを用意しますか？',platformTrials.play.choices,[platformTrials.play.answer],'遊びは世界の動きを更新します。案内はダイヤルに応じて地図を切り替えます。'),operationTrial:'spd-platform-play'},
+   {...scenario('呼び鈴はボタンを押すと鳴り、市の通信が止まっても使います。広場の荷運び車は場所を調べて分かれ道を選び、前に物があれば止まる必要があります。どの基盤を用意しますか？',platformTrials.devices.choices,[platformTrials.devices.answer],'鈴の役目は小さな制御器で完結します。荷運び車は、測定と走行を結んで状況に応じて動かします。'),operationTrial:'spd-platform-devices'},
+   {...scenario('船の遊びは、画面を切り替える前の処理に１回16ミリ秒まで使えます。操作と近くの動きが必要で、遠くの飾りには簡単な計算を使っても遊べます。５回の場面を全部、時間内に処理するには？',platformTrials.frames.choices,[platformTrials.frames.answer],'遊びに必要な処理を保ち、飾りの計算量を減らすと、１回ずつの時間を抑えられます。'),operationTrial:'spd-platform-frames'},
+   {...scenario('３枚の地図をすべて圏外でも読めるようにします。電源を切っても残る保存領域は48単位で、道の記録に８単位必要です。地図の保存方法は？',platformTrials.storage.choices,[platformTrials.storage.answer],'12単位の地図３枚と８単位の記録を、合わせて44単位で保存できます。'),operationTrial:'spd-platform-storage'},
+   {...scenario('画面で使える作業メモリは64単位です。案内の道具自体が24単位、表示用に広げた地図は１枚18単位を使います。見たい地図を１枚ずつ表示するには、どれを開いておきますか？',platformTrials.memory.choices,[platformTrials.memory.answer],'表示に必要な１枚だけを広げます。保存した別の地図は、必要になったら切り替えられます。'),operationTrial:'spd-platform-memory'},
+   {...scenario('山道で甲・乙・丙の３枚を記録します。圏外の途中で端末が作業を止めます。再接続して送信に成功しても受領の返事が途中で消えることがあります。すべてを案内所で１回ずつ受け取るには？',platformTrials.connection.choices,[platformTrials.connection.answer],'端末の保存領域に残し、同じ番号の受領を確認するまで再送します。案内所では番号で重複をまとめます。'),operationTrial:'spd-platform-connection'},
+   {...scenario('曲がり角２か所で位置を調べます。１回で電池を２単位使い、位置を調べるのに使える分は計６単位です。位置情報の利用を許可しない人も、地図で場所を選べるようにするには？',platformTrials.mobile.choices,[platformTrials.mobile.answer],'位置を読むのは必要な場面に絞り、位置の利用を許可していない人には地図上で選べる方法を残します。'),operationTrial:'spd-platform-mobile'},
+  ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
 export function checkNewEntrance(id,index,selection){

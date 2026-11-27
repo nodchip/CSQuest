@@ -70,7 +70,7 @@ const chains={
  mist:[['local','security','injection','signature','availability'],['automata','nfagate','gatetests']],
  tailor:[['local-0'],['local-2','testing']],
  guide:[
-  ['local-0','local-4'],
+  ['local-0','local-4','local-6'],
   ['local-2','usability','textcontrast','dialogroute'],
   ['requirements','study-review','ethics','privacy']
  ],

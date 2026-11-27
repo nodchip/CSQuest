@@ -1013,3 +1013,9 @@ OS-Real-time:学習成果:KA Core:3,forge-realtime-recovery,検証済み,代替�
 OS-Real-time:学習成果:Non-core:4,forge-realtime-recovery,検証済み,代替評価。FreeRTOS のプリエンプション設定と自発的に譲る方式を比べ、高優先の仕事の完了時刻を判断する。実機の設定と自由な説明は評価外。,docs/forge-realtime-recovery-audit.md,tests/forge-realtime-recovery.test.js,実装時の教材照合
 OS-Scheduling:トピック:Non-core:7,forge-cooperative-queues,検証済み,自発的な譲渡と一仕事だけの中断、futex の比較と待機、起床後の再取得を区別する。,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,実装時の教材照合
 OS-Scheduling:学習成果:Non-core:7,forge-cooperative-queues,検証済み,代替評価。円盤の移動、宛先別の到着、作業の前後関係と分担、窓口での期限と待ち時間から方式を選ぶ。自由な説明は評価外。,docs/forge-cooperative-queues-audit.md,tests/forge-cooperative-queues.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1-本体,guide-platform-budgets,検証済み,Web・モバイル、ゲーム・対話型、組込み・ロボットを３組で比べ、６つの用途に合う基盤を選ぶ。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1b-i,guide-platform-budgets,検証済み,５回の画面更新で毎回の上限を確かめ、近くの動作を維持する手を選ぶ。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1b-ii,guide-platform-budgets,検証済み,地図３枚と記録に必要な保存容量を比べ、48単位以内の方法を選ぶ。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1b-iii,guide-platform-budgets,検証済み,保存用の地図と表示用の地図のサイズを区別し、64単位以内の開き方を選ぶ。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:1b-iv,guide-platform-budgets,検証済み,圏外・再接続・応答消失を試し、端末での永続化と再送で３件を重複なく届ける。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
+SPD-Common:学習成果:CS Core:1,guide-platform-budgets,検証済み,代替評価。保存・メモリ・圏外と停止・電池・位置情報への許可の制約に合わせて複数の方法を選ぶ。自由な列挙は評価外。,docs/guide-platform-budgets-audit.md,tests/guide-platform-budgets.test.js,実装時の教材照合
