@@ -17,9 +17,10 @@ const groups=[
  {id:'typed-lanterns',title:'灯りの道具を型でつなぐ',quests:['workshop-typed-lanterns','workshop-typing-time']},
  {id:'reusable-pouches',title:'同じ設計で違う品を扱う',quests:['workshop-shared-pouch','workshop-lamp-dispatch']},
  {id:'compatible-tools',title:'名前・形と振る舞いを比べる',quests:['workshop-matching-tools','workshop-types-in-use']},
- {id:'type-reasoning',title:'組み合わせた式の型を調べる',quests:['workshop-type-rules']},
+ {id:'type-reasoning',title:'組み合わせた式の型を調べる',quests:['workshop-type-rules','workshop-analysis-limits']},
 ];
 const prerequisites={
+ 'workshop-analysis-limits':['workshop-type-rules'],
  'workshop-type-rules':['workshop-matching-tools','workshop-types-in-use'],
  'workshop-types-in-use':['workshop-matching-tools'],
  'workshop-matching-tools':['workshop-shared-pouch','workshop-lamp-dispatch'],

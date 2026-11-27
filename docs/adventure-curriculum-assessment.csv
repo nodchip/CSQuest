@@ -1668,3 +1668,6 @@ FPL-Types:トピック:Non-core:10,workshop-type-rules,検証済み,数・灯り
 FPL-Types:学習成果:KA Core:8,workshop-type-rules,検証済み,積の構成と二つの射影、和の二つの注入と場合分けを選ぶ。自由な列挙の代替。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:13,workshop-type-rules,検証済み,数、真偽、加算、分岐について各部分の前提と結果を既存の規則から選び、合成した式を判定する。自由な定義の代替。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
 FPL-Types:学習成果:Non-core:14,workshop-type-rules,検証済み,積の両側、和のタグ、関数と全称型の対応、再帰する列の先頭と残りの型を区別する。,docs/workshop-type-rules-audit.md,tests/workshop-type-rules.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8f,workshop-analysis-limits,検証済み,型を構成で調べる規則と、定数条件から可能な経路を絞る解析を比較する。,docs/workshop-analysis-limits-audit.md,tests/workshop-analysis-limits.test.js,実装時の教材照合
+FPL-Types:トピック:KA Core:8g,workshop-analysis-limits,検証済み,指定した誤りへの到達の一般的な判定と、小さな構文から型規則の検査をする問題を区別する。,docs/workshop-analysis-limits-audit.md,tests/workshop-analysis-limits.test.js,実装時の教材照合
+FPL-Types:学習成果:KA Core:9,workshop-analysis-limits,検証済み,停止から誤り到達への帰着を順に組み、受理して安全な規則でも正常に動く巻物を拒み得ることを説明する選択肢を選ぶ。自由な説明の代替。,docs/workshop-analysis-limits-audit.md,tests/workshop-analysis-limits.test.js,実装時の教材照合

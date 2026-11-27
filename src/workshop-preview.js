@@ -6,6 +6,7 @@ import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopTypeRulesTrials} from './workshop-type-rules.js';
+import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5063,6 +5064,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-analysis-limits-trace':{button:'workshop-analysis-limits-trial',label:'鏡と実行の結果を照合する',success:'拒否、正常に終わる、誤り、回り続けるの違いを確かめました。',run:workshopAnalysisLimitsTrials.trace.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-analysis-limits-flow':{button:'workshop-analysis-limits-trial',label:'どちらの道を候補に残すか見る',success:'条件の根拠がある場合だけ候補を減らせました。',run:workshopAnalysisLimitsTrials.flow.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-analysis-limits-order':{button:'workshop-analysis-limits-trial',label:'止まる機械と誤りをつなぐ',success:'指定した誤りに到達するかの判定が、停止の判定にもなることを確認できました。',run:workshopAnalysisLimitsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-analysis-limits-limits':{button:'workshop-analysis-limits-trial',label:'検査できる範囲を選ぶ',success:'型の規則と、実行時の振る舞いを確かめる限界を区別できました。',run:workshopAnalysisLimitsTrials.limits.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-type-rules-nested':{button:'workshop-type-rules-trial',label:'部分ごとの規則で式を調べる',success:'数の操作と、型が合わない分岐を区別できました。',run:workshopTypeRulesTrials.nested.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-rules-product':{button:'workshop-type-rules-trial',label:'組の値を作って二つの欄を読む',success:'積を作る規則と、左右から値を取る規則を使えました。',run:workshopTypeRulesTrials.product.run,draw:drawNoticeLogicTable},
  'fpl-workshop-type-rules-sum':{button:'workshop-type-rules-trial',label:'二つの場合の結果の型を照合する',success:'和に入れる規則と、どちらの値も処理する規則を選べました。',run:workshopTypeRulesTrials.sum.run,draw:drawNoticeLogicTable},

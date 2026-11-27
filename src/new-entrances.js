@@ -6,6 +6,7 @@ import {workshopLampDispatchTrials} from './workshop-lamp-dispatch.js';
 import {workshopMatchingToolsTrials} from './workshop-matching-tools.js';
 import {workshopTypesInUseTrials} from './workshop-types-in-use.js';
 import {workshopTypeRulesTrials} from './workshop-type-rules.js';
+import {workshopAnalysisLimitsTrials} from './workshop-analysis-limits.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4079,6 +4080,16 @@ export const newEntrances={
    {...scenario('袋には数か点灯のどちらか一つが入ります。どちらにも数を返す処理をするには何を指定しますか？',workshopTypeRulesTrials.sum.choices,[workshopTypeRulesTrials.sum.answer],'左か右かの印を残し、二つの処理で返す型をそろえます。'),operationTrial:'fpl-workshop-type-rules-sum'},
    {...scenario('数から真偽を返す仕掛けと、どの型でも同じ型を返す仕掛けがあります。引数と結果の型をどう決めますか？',workshopTypeRulesTrials.functions.choices,[workshopTypeRulesTrials.functions.answer],'矢印の左と右を分け、型変数を置き換える所では同じ型を使います。'),operationTrial:'fpl-workshop-type-rules-functions'},
    {...scenario('数の列を、空の札と、数を残りの列につなぐ札で作ります。残りの部分にどんな値を入れられますか？',workshopTypeRulesTrials.recursive.choices,[workshopTypeRulesTrials.recursive.answer],'一つずつつないで、残りの部分も同じ列として読めるようにします。'),operationTrial:'fpl-workshop-type-rules-recursive'},
+  ]},
+ 'workshop-analysis-limits':{region:'workshop',title:'通らない道まで鏡で調べる',goal:'鏡が拒む巻物を動かして比べ、どんな巻物でも実行結果を言い当てられるか考えよう。',person:'lira',
+  endingAlt:'精霊の工房でリラと旅人が、鏡に映る巻物と、途中で分かれる模型の道を見比べる。',
+  intro:'工房の検査の鏡が、使わない道に違う種類の道具が書いてある巻物まで止めました。鏡が何を調べているかを確かめ、実行の結果をどこまで前もって知れるか考えましょう。',
+  lesson:'静的解析では実行する前に、値の型や通り得る道を調べます。到達する候補を広めに残し、誤りの可能性を見落とさない保守的な調べ方があります。任意の計算である誤りへ到達するかを常に正確に判断できれば、停止問題も解けてしまいます。これは特定の型規則を判定できることと両立します。',
+  scenarios:[
+   {...scenario('四枚の巻物には、数の道、通らない灯りの道、通る灯りの道、回り続けた先の灯りの道があります。書かれた操作を全部検査する鏡と、実行はどう違いますか？',workshopAnalysisLimitsTrials.trace.choices,[workshopAnalysisLimitsTrials.trace.answer],'書かれているだけの操作と、実行する経路上にある操作を分けます。'),operationTrial:'fpl-workshop-analysis-limits-trace'},
+   {...scenario('条件を調べるもう一枚の鏡で、数の道しか通らないと確かめられました。灯りの道の候補はどう扱いますか？',workshopAnalysisLimitsTrials.flow.choices,[workshopAnalysisLimitsTrials.flow.answer],'必ず通らないと分かる場合と、まだ条件が分からない場合を比べます。'),operationTrial:'fpl-workshop-analysis-limits-flow'},
+   {...sequence('任意の巻物の型の誤りを正確に判定する道具があれば、一般の停止も判定できることを示します。三つの手順を並べましょう。',workshopAnalysisLimitsTrials.order.choices,workshopAnalysisLimitsTrials.order.answer,'機械をまねて、それが停止した場合だけ、型が合わない操作を行うことにします。'),operationTrial:'fpl-workshop-analysis-limits-order'},
+   {...scenario('停止問題の結果から、型検査や一部の経路を調べることについて何が言えますか？',workshopAnalysisLimitsTrials.limits.choices,[workshopAnalysisLimitsTrials.limits.answer],'限られた規則に従うかと、任意の計算の実際の経路を正確に当てることを区別します。'),operationTrial:'fpl-workshop-analysis-limits-limits'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
