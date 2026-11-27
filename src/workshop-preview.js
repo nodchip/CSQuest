@@ -99,6 +99,7 @@ import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
+import {guideAccessLawTrials} from './guide-access-law.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5013,6 +5014,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-access-law-judge':{button:'guide-access-law-trial',label:'判決の範囲を確かめる',success:'どの情報を得る権限があるかに関わる判決だと分かりました。',run:guideAccessLawTrials.judge.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-law-purpose':{button:'guide-access-law-trial',label:'台帳を見た目的と責任を調べる',success:'閲覧できることと、守秘や仕事上の責任を分けて考えられました。',run:guideAccessLawTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-law-different':{button:'guide-access-law-trial',label:'英国の法と米国の判決を比べる',success:'似ている用語でも、適用する条件はそれぞれの文書で確かめると分かりました。',run:guideAccessLawTrials.different.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-law-policy':{button:'guide-access-law-trial',label:'調べる範囲と報告先を決める',success:'事前に合意した範囲と、記録を渡す条件を分けられました。',run:guideAccessLawTrials.policy.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-law-proposals':{button:'guide-access-law-trial',label:'三つの町の案を比べる',success:'今の技術に対応する利点と、影響や判断を調べる条件を分けました。',run:guideAccessLawTrials.proposals.run,draw:drawNoticeLogicTable},
+ 'sep-guide-access-law-decision':{button:'guide-access-law-trial',label:'今の決まりと次の案をまとめる',success:'町で守りたいものと、判断に必要な条件を整理できました。',run:guideAccessLawTrials.decision.run,draw:drawNoticeLogicTable},
+
  'sep-guide-incident-evidence-theft':{button:'guide-incident-evidence-trial',label:'持ち出された記録の影響を調べる',success:'誰にどんな被害が届いたかと、まだ分からないことを区別できました。',run:guideIncidentEvidenceTrials.theft.run,draw:drawNoticeLogicTable},
  'sep-guide-incident-evidence-money':{button:'guide-incident-evidence-trial',label:'止まった窓口の報告を確かめる',success:'要求する文と、窓口や住民への実際の影響を別々に記録しました。',run:guideIncidentEvidenceTrials.money.run,draw:drawNoticeLogicTable},
  'sep-guide-incident-evidence-protest':{button:'guide-incident-evidence-trial',label:'声明と起きたことを比べる',success:'主張、行為、影響を分けて調べることができました。',run:guideIncidentEvidenceTrials.protest.run,draw:drawNoticeLogicTable},

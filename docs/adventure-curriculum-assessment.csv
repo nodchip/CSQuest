@@ -1524,3 +1524,6 @@ SEP-Security:トピック:CS Core:5,guide-service-continuity,検証済み,医療
 SEP-Security:トピック:CS Core:1,guide-incident-evidence,検証済み,被害者や公共サービスへの影響、支援と回復、刑事手続きと条件つきの補償・差し止めを区別,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合
 SEP-Security:トピック:CS Core:3,guide-incident-evidence,検証済み,記録の持ち出し、金銭の要求、社会的・政治的な主張と住民への脅しを事実、動機、法の定義に分ける,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合
 SEP-Security:学習成果:CS Core:3,guide-incident-evidence,検証済み,持ち出し、金銭要求、抗議や脅しと、利用の停止、金銭やプライバシーへの影響を比較して報告案を選ぶ,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,実装時の教材照合
+SEP-Security:トピック:KA Core:7,guide-access-law,検証済み,権限超過の解釈、異なる地域の法、法案の利点と過度に広い適用の課題、正当な作業との境界を比較,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合
+SEP-Security:学習成果:CS Core:2,guide-access-law,検証済み,権限とは何か、意図や認識、被害と証拠、法域の違い、提案の限界を見つける,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合
+SEP-Security:学習成果:CS Core:4,guide-access-law,検証済み,閲覧の権限、目的外利用、守秘と本人への影響、起訴方針と事前の許可を区別する,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,実装時の教材照合

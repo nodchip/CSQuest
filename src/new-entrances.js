@@ -99,6 +99,7 @@ import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
 import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {guideServiceContinuityTrials} from './guide-service-continuity.js';
 import {guideIncidentEvidenceTrials} from './guide-incident-evidence.js';
+import {guideAccessLawTrials} from './guide-access-law.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3516,6 +3517,18 @@ export const newEntrances={
    {...scenario('住民を脅す文と仕事の停止が報告されました。どのような範囲を確認しますか？',guideIncidentEvidenceTrials.intimidation.choices,[guideIncidentEvidenceTrials.intimidation.answer],'安全を守る対応、文や停止の事実、法律の定義を分けます。'),operationTrial:'sep-guide-incident-evidence-intimidation'},
    {...scenario('事件の影響を受けた人と、今の支援や法律に関わる対応を話します。何を分けて説明しますか？',guideIncidentEvidenceTrials.redress.choices,[guideIncidentEvidenceTrials.redress.answer],'相談や利用の回復、刑事の手続き、補償を求める条件を区別します。'),operationTrial:'sep-guide-incident-evidence-redress'},
    {...scenario('記録を町の係や住民に伝えるとき、何をどこに届けますか？',guideIncidentEvidenceTrials.report.choices,[guideIncidentEvidenceTrials.report.answer],'確かめた事実、支援や公式の案内、相談にだけ必要な記録の扱いを考えます。'),operationTrial:'sep-guide-incident-evidence-report'},
+  ]},
+ 'guide-access-law':{region:'guide',title:'台帳を見る許可と使う目的を区別する',goal:'台帳の利用をめぐる事例と法律案を比べ、守るべき情報と条件を整理しよう。',person:'marta',
+  endingAlt:'花の町の会議机で、案内役マルタと職人、町の係が規則の文書を見比べ、台帳は棚にしまわれている',
+  intro:'町では、担当以外の情報を得ることや、担当の情報を仕事以外に使うことによる被害が報告されています。マルタと二つの地域の法や判決を参考に、許可の範囲と目的、新しい決まりが及ぼす影響を分けましょう。',
+  lesson:'町の係は、どの情報を得る許可があり、何のために使ったかを分けて記録しました。今ある法と次の案を区別して、被害を防ぐ条件と判断に必要な証拠を住民と相談できます。',
+  scenarios:[
+   {...scenario('米国の Van Buren 判決が、台帳を見る権限について調べたのはどのような場合ですか？',guideAccessLawTrials.judge.choices,[guideAccessLawTrials.judge.answer],'許されている情報と、認められていない目的で取得することを分けます。'),operationTrial:'sep-guide-access-law-judge'},
+   {...scenario('担当の台帳を、自分の仕事とは関係なく見たという記録があります。どのような問題を考えますか？',guideAccessLawTrials.purpose.choices,[guideAccessLawTrials.purpose.answer],'見られること、見た目的、本人や組織への影響をそれぞれ考えます。'),operationTrial:'sep-guide-access-law-purpose'},
+   {...scenario('別の地域の例として英国の法を調べます。米国の判決を読む場合と、何を区別しますか？',guideAccessLawTrials.different.choices,[guideAccessLawTrials.different.answer],'誰が法律を決め、何を知って行ったことが要件かを読みます。'),operationTrial:'sep-guide-access-law-different'},
+   {...scenario('係から、公開できる試作品だけ確認してほしいと頼まれました。作業の許可と起訴方針をどう考えますか？',guideAccessLawTrials.policy.choices,[guideAccessLawTrials.policy.answer],'頼まれた範囲、法と組織の扱い、報告先を別に確かめます。'),operationTrial:'sep-guide-access-law-policy'},
+   {...scenario('米国で2015年に、パスワードに加えて他の認証手段も対象にする案が議論されました。町では提案の利点や課題をどう比べますか？',guideAccessLawTrials.proposals.choices,[guideAccessLawTrials.proposals.answer],'新しい方法に備えることと、権限がある作業まで広く含まない条件を調べます。'),operationTrial:'sep-guide-access-law-proposals'},
+   {...scenario('町の会議で台帳の扱いを見直します。どんな内容を住民に伝えますか？',guideAccessLawTrials.decision.choices,[guideAccessLawTrials.decision.answer],'すでに決まっていること、次の案、判断に必要な事実を分けます。'),operationTrial:'sep-guide-access-law-decision'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

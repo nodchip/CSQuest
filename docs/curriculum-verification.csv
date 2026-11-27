@@ -951,3 +951,6 @@ SEP-Security:topic:cs-core:5,guide-service-continuity,docs/guide-service-continu
 SEP-Security:topic:cs-core:1,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md
 SEP-Security:topic:cs-core:3,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md
 SEP-Security:outcome:cs-core:3,guide-incident-evidence,docs/guide-incident-evidence-audit.md,tests/guide-incident-evidence.test.js,docs/guide-incident-evidence-audit.md
+SEP-Security:topic:ka-core:7,guide-access-law,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,docs/guide-access-law-audit.md
+SEP-Security:outcome:cs-core:2,guide-access-law,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,docs/guide-access-law-audit.md
+SEP-Security:outcome:cs-core:4,guide-access-law,docs/guide-access-law-audit.md,tests/guide-access-law.test.js,docs/guide-access-law-audit.md

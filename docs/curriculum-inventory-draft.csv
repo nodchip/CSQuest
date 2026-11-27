@@ -3434,14 +3434,14 @@ SEP-Security:トピック:CS Core:3,SEP,SEP-Security,トピック,CS Core,3,サ�
 SEP-Security:トピック:CS Core:4,SEP,SEP-Security,トピック,CS Core,4,マルウェア、ウイルス、ワーム,検証済み,ウイルス、ワーム、トロイの木馬、ランサムウェアを観察された動きと影響で区別し、分類の重なりと防御的な対応を確認,coverage-sep-security.md,12,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:5,SEP,SEP-Security,トピック,CS Core,5,重要インフラへの攻撃,検証済み,医療への実際の影響と、電気・燃料供給への影響の例、記録の共有、止まったときの代替窓口、バックアップ確認と段階的な回復を比較,coverage-sep-security.md,13,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:6,SEP,SEP-Security,トピック,CS Core,6,人・方針・秘密保持などの非技術的基礎,部分,依頼365で一度きりの合言葉を伝えず、既知の窓口に確認する固定例。組織方針や秘密保持の体系は未対応,coverage-sep-security.md,14,原典照合結果は監査記録参照
-SEP-Security:トピック:KA Core:7,SEP,SEP-Security,トピック,KA Core,7,犯罪に関する現行・提案法の利点と課題,未照合,対応例を要照合。,coverage-sep-security.md,15,原典照合結果は監査記録参照
+SEP-Security:トピック:KA Core:7,SEP,SEP-Security,トピック,KA Core,7,犯罪に関する現行・提案法の利点と課題,検証済み,権限超過の解釈、異なる地域の法、法案の利点と過度に広い適用の課題、正当な作業との境界を比較,coverage-sep-security.md,15,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:8,SEP,SEP-Security,トピック,KA Core,8,方針と変更・遵守の課題,部分,987で合言葉の漏えい時の変更と職員への説明・情報の範囲を扱う。組織での方針導入や遵守の実践は未評価。,coverage-sep-security.md,16,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:9,SEP,SEP-Security,トピック,KA Core,9,ライフサイクル全体の安全への責任,部分,依頼360で不具合を報告・検査する固定例。ライフサイクル全体は未対応,coverage-sep-security.md,17,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:10,SEP,SEP-Security,トピック,KA Core,10,国際法・地域法と交差,未照合,対応例を要照合。,coverage-sep-security.md,18,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:1,SEP,SEP-Security,学習成果,CS Core,1,社会的影響のあるコンピュータ犯罪や社会工学の実例,ゲーム内の代替評価を検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,coverage-sep-security.md,24,原典照合結果は監査記録参照
-SEP-Security:学習成果:CS Core:2,SEP,SEP-Security,学習成果,CS Core,2,コンピュータ犯罪に適用される法律の課題,部分,1315で米国 CFAA の一文言について Van Buren 判決と架空の権限・利用目的を比較。複数法域・法の全要件・実事件の判断は未評価。,coverage-sep-security.md,25,原典照合結果は監査記録参照
+SEP-Security:学習成果:CS Core:2,SEP,SEP-Security,学習成果,CS Core,2,コンピュータ犯罪に適用される法律の課題,ゲーム内の代替評価を検証済み,権限とは何か、意図や認識、被害と証拠、法域の違い、提案の限界を見つける,coverage-sep-security.md,25,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:3,SEP,SEP-Security,学習成果,CS Core,3,各種攻撃の動機と影響,ゲーム内の代替評価を検証済み,持ち出し、金銭要求、抗議や脅しと、利用の停止、金銭やプライバシーへの影響を比較して報告案を選ぶ,coverage-sep-security.md,26,原典照合結果は監査記録参照
-SEP-Security:学習成果:CS Core:4,SEP,SEP-Security,学習成果,CS Core,4,アクセスの悪用や侵害の倫理・法律,部分,1315で架空の閲覧権限・私的利用・未知の事実を区別し、一つの米国判決の範囲を確認。1316で役割と場所の認可が利用目的を判別しない模型を操作。一般の倫理判断や適法性は未評価。,coverage-sep-security.md,27,原典照合結果は監査記録参照
+SEP-Security:学習成果:CS Core:4,SEP,SEP-Security,学習成果,CS Core,4,アクセスの悪用や侵害の倫理・法律,ゲーム内の代替評価を検証済み,閲覧の権限、目的外利用、守秘と本人への影響、起訴方針と事前の許可を区別する,coverage-sep-security.md,27,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:5,SEP,SEP-Security,学習成果,CS Core,5,安全における専門職の役割・トレードオフ,部分,依頼360で報告と検査を扱う固定例。一般の議論は未対応,coverage-sep-security.md,28,原典照合結果は監査記録参照
 SEP-Security:学習成果:KA Core:6,SEP,SEP-Security,学習成果,KA Core,6,個人・組織・政府による防止や軽減策の調査,部分,依頼365で既知の窓口に別経路で確認。組織・政府の対策や体系的な調査は未対応,coverage-sep-security.md,29,原典照合結果は監査記録参照
 SEP-Security:学習成果:KA Core:7,SEP,SEP-Security,学習成果,KA Core,7,パスワード・従業員監視を含む組織方針の設計,部分,987で合言葉と監視の方針を選び、988で固定した目的に必要なログ項目と保存期間を構成する。自由な方針設計、法域ごとの適法性、実組織での実施は未評価。,coverage-sep-security.md,30,原典照合結果は監査記録参照
