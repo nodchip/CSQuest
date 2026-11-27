@@ -1092,3 +1092,4 @@ AR-Memory:トピック:CS Core:5a,forge-memory-workloads,検証済み,16ビッ�
 AR-Memory:トピック:CS Core:5b,forge-memory-workloads,検証済み,保持容量を16バイトにそろえ、４バイト・８バイトの転送でミス回数と転送時間を比べる。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
 AR-Memory:学習成果:CS Core:1,forge-memory-workloads,検証済み,記憶階層の図を読み、SRAM、DRAM、SSD の用途と相対的な速さ、枠の費用を区別する。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
 AR-Memory:学習成果:CS Core:4,forge-memory-workloads,検証済み,代替評価。合計２枠で命令とデータを共通・別々に保ち、命令４対データ４と命令７対データ１の平均を求める。自由な計算と実機は評価外。,docs/forge-memory-workloads-audit.md,tests/forge-memory-workloads.test.js,実装時の教材照合
+AR-Memory:トピック:CS Core:5c,forge-cache-temporal;forge-cacheways-two;forge-writepolicy-compare,検証済み,満杯の棚で LRU の入替えを操作し、ライトスルー・ライトバックで下位への書込みが行われる時点と回数を比べる。,docs/forge-cache-replacement-write-audit.md,tests/endgame-write-policy.test.js,実装時の教材照合
