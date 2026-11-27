@@ -100,6 +100,7 @@ import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
+import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5106,6 +5107,15 @@ export const newEntrances={
    {...scenario('呼出しの効果が不明、読むだけと分かる、別の場所だけへ書くと分かる場合に、二回目の読みをそれぞれ省けますか？',workshopInterveningCallsTrials.knowledge.choices,[workshopInterveningCallsTrials.knowledge.answer],'読み取る場所の変更が起きる可能性を比べます。'),operationTrial:'fpl-workshop-intervening-calls-knowledge'},
    {...scenario('LLVMに二つの版を渡しました。何をするか不明な版と、memory(read)の版で、命令はどう変わりましたか？',workshopInterveningCallsTrials.ir.choices,[workshopInterveningCallsTrials.ir.answer],'呼出しの位置と、二度の読取りをそれぞれ確かめます。'),operationTrial:'fpl-workshop-intervening-calls-ir'},
    {...scenario('分析を使って読み直しを省きます。何を比べれば、必要な結果を維持できると判断できますか？',workshopInterveningCallsTrials.checks.choices,[workshopInterveningCallsTrials.checks.answer],'書込みがある場合の反例と、置換に使う保証を確認します。'),operationTrial:'fpl-workshop-intervening-calls-checks'},
+  ]},
+ 'workshop-independent-iterations':{region:'workshop',title:'作業を分けても結果は同じか確かめる',goal:'反復を別々に行える作業台を見つけ、順番が必要な作業を見分けよう。',person:'lira',
+  endingAlt:'二人の職人が別々の札を加工し、隣の台では完成した札を次の作業へ渡す。',
+  intro:'同じ形の作業を何度も繰り返す札が二枚届きました。一枚はそれぞれ別の入力を読み、もう一枚は一つ前の記録を読みます。作業の順番を変えても答えが同じになるのは、どちらでしょうか。',
+  lesson:'反復をまたぐ依存があると、後の反復が前の反復の結果を必要とします。読取りと書込みの位置から依存を調べ、順序を変えても結果を保てる範囲を判断します。配列の一部をまとめて計算するベクトル化にも、この判断を使います。',
+  scenarios:[
+   {...scenario('どちらの作業台で、次の反復が前の反復の書込みを読みますか？',workshopIndependentIterationsTrials.dependencies.choices,[workshopIndependentIterationsTrials.dependencies.answer],'表の作業欄の番号を比べます。'),operationTrial:'fpl-workshop-independent-iterations-dependencies'},
+   {...scenario('初めの値をそろえて逆順にも試すと、どちらの結果が同じですか？',workshopIndependentIterationsTrials.reorder.choices,[workshopIndependentIterationsTrials.reorder.answer],'後の反復が読む時点で、前の結果が入っているかを調べます。'),operationTrial:'fpl-workshop-independent-iterations-reorder'},
+   {...scenario('コンパイラーが反復をまとめるとき、どの判断が元の結果を保ちますか？',workshopIndependentIterationsTrials.compile.choices,[workshopIndependentIterationsTrials.compile.answer],'反復をまたぐ依存を調べた記録と、先ほどの結果を使います。'),operationTrial:'fpl-workshop-independent-iterations-compile'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

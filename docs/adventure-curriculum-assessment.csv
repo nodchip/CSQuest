@@ -1919,3 +1919,5 @@ FPL-Analysis:トピック:Non-core:11,workshop-two-inspections,検証済み,未�
 FPL-Analysis:学習成果:Non-core:5,workshop-intervening-calls,検証済み,書込みの可能性の解析結果で再読取りを省ける版を選び、理由と反例で出力を比較する。,docs/workshop-intervening-calls-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
 FPL-Code:トピック:Non-core:9,workshop-intervening-calls,検証済み,書込みがないと分かるときだけ読取りを省き、未知の効果の版と中間表現を比べる。,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
 FPL-Code:学習成果:Non-core:4,workshop-intervening-calls,検証済み,書換えが可能な場合の反例で差6を確かめ、呼出しを残したまま差0とできる条件を選ぶ。,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:10,workshop-independent-iterations,検証済み,読書きの位置を比較し、依存に違反する逆順で結果が変わることを確かめる。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:12a,workshop-independent-iterations,検証済み,独立した処理をまとめる例と、依存によりベクトル化を見送った例の診断を読み、安全な判断を選ぶ。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合

@@ -100,6 +100,7 @@ import {workshopFlowRoundsTrials} from './workshop-flow-rounds.js';
 import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
+import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5157,6 +5158,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-independent-iterations-dependencies':{button:'workshop-independent-iterations-trial',label:'反復の読取りと書込みを調べる',success:'前の反復の書込みを読む箇所を特定できました。',run:workshopIndependentIterationsTrials.dependencies.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-independent-iterations-reorder':{button:'workshop-independent-iterations-trial',label:'順番を変えた結果を比べる',success:'順番を変えてもよい範囲を選べました。',run:workshopIndependentIterationsTrials.reorder.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-independent-iterations-compile':{button:'workshop-independent-iterations-trial',label:'解析記録から安全な変換を選ぶ',success:'最適化の記録と、反復の依存を結びつけられました。',run:workshopIndependentIterationsTrials.compile.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-intervening-calls-changed':{button:'workshop-intervening-calls-trial',label:'途中の書込みと読取りの結果を比較する',success:'読み直すと6になり、前の値だけでは誤る場合を見つけました。',run:workshopInterveningCallsTrials.changed.run,draw:drawNoticeLogicTable},
  'fpl-workshop-intervening-calls-knowledge':{button:'workshop-intervening-calls-trial',label:'呼出しの効果から読みを省く条件を選ぶ',success:'書込みの可能性を取り除ける場合を選べました。',run:workshopInterveningCallsTrials.knowledge.run,draw:drawNoticeLogicTable},
  'fpl-workshop-intervening-calls-ir':{button:'workshop-intervening-calls-trial',label:'解析後の中間表現の命令を比べる',success:'読取りを省いた場合にも、呼出しは残ることを確かめられました。',run:workshopInterveningCallsTrials.ir.run,draw:drawNoticeLogicTable},

@@ -1345,3 +1345,5 @@ FPL-Analysis:topic:non-core:11,workshop-two-inspections,docs/workshop-two-inspec
 FPL-Analysis:outcome:non-core:5,workshop-intervening-calls,docs/workshop-intervening-calls-audit.md,tests/workshop-intervening-calls.test.js,docs/workshop-intervening-calls-audit.md
 FPL-Code:topic:non-core:9,workshop-intervening-calls,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,docs/workshop-intervening-calls-code-audit.md
 FPL-Code:outcome:non-core:4,workshop-intervening-calls,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,docs/workshop-intervening-calls-code-audit.md
+FPL-Analysis:topic:non-core:10,workshop-independent-iterations,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,docs/workshop-independent-iterations-audit.md
+FPL-Analysis:topic:non-core:12.a,workshop-independent-iterations,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,docs/workshop-independent-iterations-audit.md

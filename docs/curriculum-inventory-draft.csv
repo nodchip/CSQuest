@@ -1172,10 +1172,10 @@ FPL-Analysis:トピック:Non-core:6,FPL,FPL-Analysis,トピック,Non-core,6,�
 FPL-Analysis:トピック:Non-core:7,FPL,FPL-Analysis,トピック,Non-core,7,前向き・後向きのデータフロー解析,検証済み,xの到達定義とx・nの生存を同じループで求め、伝播する向き、上書き、反復の固定点を比較する。,coverage-fpl-analysis.md,12,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:8,FPL,FPL-Analysis,トピック,Non-core,8,経路依存のモデル検査・検証,検証済み,有限の二つの真偽入力から経路を調べ、条件を全て満たす反例を一つ取り出し、必要な条件を戻した版の全経路を検査する。,coverage-fpl-analysis.md,13,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:9,FPL,FPL-Analysis,トピック,Non-core,9,解析器のツールと枠組み,検証済み,ソースのClang解析とLLVM optの別名評価・中間表現の解析を、入力、検査、出力に分ける。,coverage-fpl-analysis.md,14,原典照合結果は監査記録参照
-FPL-Analysis:トピック:Non-core:10,FPL,FPL-Analysis,トピック,Non-core,10,最適化と並行性のデータ依存における静的解析,部分,207・208で不要な書込みと別の効果を比較、1242で固定の２反復の依存と実行順を比較。一般の依存解析と実コンパイラーは未評価。,coverage-fpl-analysis.md,15,原典照合結果は監査記録参照
+FPL-Analysis:トピック:Non-core:10,FPL,FPL-Analysis,トピック,Non-core,10,最適化と並行性のデータ依存における静的解析,検証済み,読書きの位置を比較し、依存に違反する逆順で結果が変わることを確かめる。,coverage-fpl-analysis.md,15,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:11,FPL,FPL-Analysis,トピック,Non-core,11,部分検証と不具合発見,検証済み,未試験の0で割る可能性を見つけ、条件を修正して診断と正常例を再確認し、調べた範囲を選ぶ。,coverage-fpl-analysis.md,16,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:12,FPL,FPL-Analysis,トピック,Non-core,12,並列化,部分,自動並列化と並行性不具合の解析は子項目を参照。一般の解析は未評価。,coverage-fpl-analysis.md,17,原典照合結果は監査記録参照・親子重複候補
-FPL-Analysis:トピック:Non-core:12a,FPL,FPL-Analysis,トピック,Non-core,12a,自動並列化の解析,部分,1242で２反復の読み書きと実行順を比べ、自由な並べ替えが結果を保つか判断。一般の解析や実コンパイラーは未評価。,coverage-fpl-analysis.md,18,原典照合結果は監査記録参照
+FPL-Analysis:トピック:Non-core:12a,FPL,FPL-Analysis,トピック,Non-core,12a,自動並列化の解析,検証済み,独立した処理をまとめる例と、依存によりベクトル化を見送った例の診断を読み、安全な判断を選ぶ。,coverage-fpl-analysis.md,18,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:12b,FPL,FPL-Analysis,トピック,Non-core,12b,並行性不具合の検出,部分,1243で２操作の鍵の共通集合による候補検出と合図による誤警告を比較。一般の検出器、全経路、実言語のメモリモデルは未評価。,coverage-fpl-analysis.md,19,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:1,FPL,FPL-Analysis,学習成果,Non-core,1,データフローグラフと制御フローグラフの違いを説明,ゲーム内の代替評価を検証済み,手順の矢印と定義から使う場所への矢印の両方を、同じプログラムから選ぶ。,coverage-fpl-analysis.md,25,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:2,FPL,FPL-Analysis,学習成果,Non-core,2,健全な非自明解析に近似が必要な理由,ゲーム内の代替評価を検証済み,完全な到達判定の限界と、負を除きながら真の値を含む非自明な区間を比べる。,coverage-fpl-analysis.md,26,原典照合結果は監査記録参照
