@@ -1,3 +1,4 @@
+import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
@@ -5338,6 +5339,16 @@ export const newEntrances={
    {...sequence("lampの値を1増やす手順を順番に選び、箱の変化を調べます。",workshopRulesAndStorageTrials.allocation.choices,workshopRulesAndStorageTrials.allocation.answer,"読み取った値から新しい値を作り、その後で書きます。"),operationTrial:"fpl-workshop-rules-and-storage-allocation"},
    {...scenario("内側の環境でlampは箱Bを指し、sharedは変わらず箱Aを指します。何を読みますか？",workshopRulesAndStorageTrials.environments.choices,[workshopRulesAndStorageTrials.environments.answer],"名前の結び付きと、箱に入った値を区別します。"),operationTrial:"fpl-workshop-rules-and-storage-environments"},
    {...scenario("値が正のときだけ1を引く繰り返しでは、2から始めるとどの順に進みますか？",workshopRulesAndStorageTrials.loops.choices,[workshopRulesAndStorageTrials.loops.answer],"値を減らした後も条件を確かめます。"),operationTrial:"fpl-workshop-rules-and-storage-loops"},
+  ]},
+ 'workshop-four-views-of-rules':{region:'workshop',title:"同じ仕掛けを四つの見方で調べる",goal:"仕掛けの途中、最後の値、約束、使える値の種類を調べよう。",person:'lira',
+  endingAlt:"工房に四つの道具が並び、それぞれ同じ仕掛けの違う特徴を調べる。",
+  intro:"小さな輪は、0から3までの印を巡ります。1つ進めてから2倍する仕掛けを、途中の値、最初と最後の値、守る約束、使う値の型から調べてください。",
+  lesson:"操作的意味論は途中の状態の変化、表示的意味論はこの例では入出力の関数、公理的意味論は成立すべき事前・事後条件で意味を表します。型による見方では、値と操作の組が成立するかを規則で調べます。",
+  scenarios:[
+   {...scenario("1から始めて、1つ進めてから2倍します。各段階の値はどうなりますか？",workshopFourViewsOfRulesTrials.operational.choices,[workshopFourViewsOfRulesTrials.operational.answer],"4に達したら0へ戻る輪の規則を使います。"),operationTrial:"fpl-workshop-four-views-of-rules-operational"},
+   {...scenario("二つの操作を一つの関数で表すと、どうなりますか？",workshopFourViewsOfRulesTrials.denotational.choices,[workshopFourViewsOfRulesTrials.denotational.answer],"初めの値から最後の値に対応づけます。"),operationTrial:"fpl-workshop-four-views-of-rules-denotational"},
+   {...scenario("最後が0になるという約束は、どの初期値で成立しますか？",workshopFourViewsOfRulesTrials.axiomatic.choices,[workshopFourViewsOfRulesTrials.axiomatic.answer],"全ての初期値からの結果を照らし合わせます。"),operationTrial:"fpl-workshop-four-views-of-rules-axiomatic"},
+   {...scenario("数字の印と知らせを区別します。2倍する操作の型で何が分かりますか？",workshopFourViewsOfRulesTrials.typing.choices,[workshopFourViewsOfRulesTrials.typing.answer],"どの種類の値を受け付けるかを考えます。"),operationTrial:"fpl-workshop-four-views-of-rules-typing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

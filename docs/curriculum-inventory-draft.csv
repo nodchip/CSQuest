@@ -1249,7 +1249,7 @@ FPL-Event-Driven:学習成果:CS Core:2,FPL,FPL-Event-Driven,学習成果,CS Cor
 FPL-Event-Driven:学習成果:KA Core:3,FPL,FPL-Event-Driven,学習成果,KA Core,3,反応型フレームワークを定義・利用,ゲーム内の代替評価を検証済み,発生源と購読、選別・集計、解除の決まりを選び、RxJS の演算子を使う固定例で二つの板と三つの購読を試す。,coverage-fpl-event-driven.md,25,原典照合結果は監査記録参照
 FPL-Event-Driven:学習成果:KA Core:4,FPL,FPL-Event-Driven,学習成果,KA Core,4,対話システムを MVC で説明,ゲーム内の代替評価を検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,coverage-fpl-event-driven.md,26,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:1,FPL,FPL-Formalism,トピック,Non-core,1,構文と意味の違い,検証済み,文法に合う札を見つけ、同じ札が環境と記憶を受けて実行されることを比べる。,coverage-fpl-formalism.md,9,原典照合結果は監査記録参照
-FPL-Formalism:トピック:Non-core:2,FPL,FPL-Formalism,トピック,Non-core,2,公理的・操作的・表示的・型による意味,部分,771で有限状態の操作・状態関数・事前事後条件を比較し、767で型安全性を扱う。各意味論の体系的比較は未評価。,coverage-fpl-formalism.md,10,原典照合結果は監査記録参照
+FPL-Formalism:トピック:Non-core:2,FPL,FPL-Formalism,トピック,Non-core,2,公理的・操作的・表示的・型による意味,検証済み,同じ仕掛けをステップ、関数の合成、約束と事前条件、型の判断で比べる。,coverage-fpl-formalism.md,10,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:3,FPL,FPL-Formalism,トピック,Non-core,3,事前・事後条件と反復不変条件による公理的意味,部分,69で不変条件、771で２操作の最弱事前条件を有限状態から構成。分岐・反復の一般的な推論規則は未評価。,coverage-fpl-formalism.md,11,原典照合結果は監査記録参照
 FPL-Formalism:トピック:Non-core:4,FPL,FPL-Formalism,トピック,Non-core,4,環境と記憶を用いた代入・式・分岐・反復の操作的意味,部分,281で具体値の代入と分岐。環境と記憶の区別や一般の反復は未評価。,coverage-fpl-formalism.md,12,原典照合結果は監査記録参照・親子重複候補
 FPL-Formalism:トピック:Non-core:4a,FPL,FPL-Formalism,トピック,Non-core,4a,記号実行,部分,282で未知の数に対する２経路の条件と結果を選択。一般の式や経路は未評価。,coverage-fpl-formalism.md,13,原典照合結果は監査記録参照
@@ -1263,7 +1263,7 @@ FPL-Formalism:トピック:Non-core:7b,FPL,FPL-Formalism,トピック,Non-core,7
 FPL-Formalism:トピック:Non-core:7c,FPL,FPL-Formalism,トピック,Non-core,7c,パラメトリシティ,部分,770で写し方を用いた有限の例・反例と、２入力から１つを返す道具の推論。一般の論理関係や実言語は未評価。,coverage-fpl-formalism.md,21,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:1,FPL,FPL-Formalism,学習成果,Non-core,1,小言語の形式意味論を構築,ゲーム内の代替評価を検証済み,代入の規則を順に組み、名前の束縛・読み書き・条件から次の状態を選んで試す。,coverage-fpl-formalism.md,27,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:2,FPL,FPL-Formalism,学習成果,Non-core,2,ラムダ計算のプログラムと正規形への評価,部分,283で２式の変換を選択。自由な構築や一般の評価は評価しない。,coverage-fpl-formalism.md,28,原典照合結果は監査記録参照
-FPL-Formalism:学習成果:Non-core:3,FPL,FPL-Formalism,学習成果,Non-core,3,操作的・表示的・公理的意味論を比較,部分,771で同じ有限状態の仕掛けを状態遷移・合成関数・事前事後条件として比較。一般の意味論と自由な議論は未評価。,coverage-fpl-formalism.md,29,原典照合結果は監査記録参照
+FPL-Formalism:学習成果:Non-core:3,FPL,FPL-Formalism,学習成果,Non-core,3,操作的・表示的・公理的意味論を比較,ゲーム内の代替評価を検証済み,途中の値、合成関数、最後の約束を満たす初めの値をそれぞれ求め、問いに合う見方を選ぶ。,coverage-fpl-formalism.md,29,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:4,FPL,FPL-Formalism,学習成果,Non-core,4,言語内の全プログラムの性質を帰納法で証明,部分,284で式の非負性の証明を選択。自由な証明や他の言語は未評価。,coverage-fpl-formalism.md,30,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:5,FPL,FPL-Formalism,学習成果,Non-core,5,適切に型付けされた全プログラムの性質を帰納法で証明,部分,767で閉じた小言語の進行・保存の各場合を選択。独力での証明や一般の言語は評価しない。,coverage-fpl-formalism.md,31,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:6,FPL,FPL-Formalism,学習成果,Non-core,6,型とパラメトリシティからコードの振る舞いを確立,部分,770で仮定の下、型に依らず２入力の固定の一方を返すことを推論。一般の型・関係や実際のコードは未評価。,coverage-fpl-formalism.md,32,原典照合結果は監査記録参照

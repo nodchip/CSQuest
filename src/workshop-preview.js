@@ -1,3 +1,4 @@
+import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
 import {workshopRulesAndStorageTrials} from "./workshop-rules-and-storage.js";
 import {workshopSystemLibraryLinksTrials} from "./workshop-system-library-links.js";
 import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
@@ -5179,6 +5180,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-four-views-of-rules-operational":{button:'workshop-four-views-of-rules-trial',label:"途中の状態を順番に調べる",success:"二つの操作を別々に追えました。",run:workshopFourViewsOfRulesTrials.operational.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-views-of-rules-denotational":{button:'workshop-four-views-of-rules-trial',label:"初めと最後の関数を組み合わせる",success:"二つの処理の合成を確認しました。",run:workshopFourViewsOfRulesTrials.denotational.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-views-of-rules-axiomatic":{button:'workshop-four-views-of-rules-trial',label:"約束を満たす初めの値を求める",success:"最後が0になる条件を確認しました。",run:workshopFourViewsOfRulesTrials.axiomatic.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-views-of-rules-typing":{button:'workshop-four-views-of-rules-trial',label:"値と使える操作の型を調べる",success:"型だけで確かめられることを判断できました。",run:workshopFourViewsOfRulesTrials.typing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rules-and-storage-syntax":{button:'workshop-rules-and-storage-trial',label:"代入の構文に合う札を選ぶ",success:"札の形を確認できました。",run:workshopRulesAndStorageTrials.syntax.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rules-and-storage-allocation":{button:'workshop-rules-and-storage-trial',label:"代入の規則を組み立てて実行する",success:"順番を選び、箱の値が変わるまで追えました。",run:workshopRulesAndStorageTrials.allocation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rules-and-storage-environments":{button:'workshop-rules-and-storage-trial',label:"環境と記憶を別々に調べる",success:"名前の結び付きから読む値を求められました。",run:workshopRulesAndStorageTrials.environments.run,draw:drawNoticeLogicTable},
