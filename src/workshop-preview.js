@@ -14,6 +14,7 @@ import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
+import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5071,6 +5072,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-parser-directions-table':{button:'workshop-parser-directions-trial',label:'LLの先読み表を引く',success:'各規則の最初の札と、空にできる記号の後ろの札を使い分けました。',run:workshopParserDirectionsTrials.table.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-directions-top':{button:'workshop-parser-directions-trial',label:'空の部分を先読みで選ぶ',success:'内側の S を空にしたあと、閉じ括弧を読み進められました。',run:workshopParserDirectionsTrials.top.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-directions-bottom':{button:'workshop-parser-directions-trial',label:'状態を見て移動と還元を選ぶ',success:'読んだ部品から、右辺を左辺へまとめて根を作れました。',run:workshopParserDirectionsTrials.bottom.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-directions-compare':{button:'workshop-parser-directions-trial',label:'二つの解析の受理結果を比べる',success:'文法を同じにして、二台の進み方と受理条件の違いを見分けました。',run:workshopParserDirectionsTrials.compare.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-grammar-routes-if':{button:'workshop-grammar-routes-trial',label:'条件文の分岐を規則に直す',success:'else と、それに続くブロックを一組にできました。',run:workshopGrammarRoutesTrials.if.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-routes-declaration':{button:'workshop-grammar-routes-trial',label:'宣言の必須と省略を分ける',success:'初期値の組だけを省略し、末尾の記号は両方に残せました。',run:workshopGrammarRoutesTrials.declaration.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-routes-loop':{button:'workshop-grammar-routes-trial',label:'反復文の構文を記述する',success:'書き方の道順と、実行時に何度も行う処理を区別できました。',run:workshopGrammarRoutesTrials.loop.run,draw:drawNoticeLogicTable},

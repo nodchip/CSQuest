@@ -1697,3 +1697,5 @@ FPL-Translation:学習成果:CS Core:4,workshop-grammar-trees,検証済み,算�
 FPL-Translation:学習成果:CS Core:6,workshop-grammar-trees,検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:3,workshop-grammar-routes,検証済み,C11のifとelse、int・longの宣言、whileの小部分について、構文を表すBNFと拡張BNFの規則を選ぶ。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:5,workshop-grammar-routes,検証済み,矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:5a,workshop-parser-directions,検証済み,FIRSTとFOLLOWから作るLL表で空規則を選び、親項目のトップダウンLLとボトムアップSLRを同じ規則で比較する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合
+FPL-Syntax:学習成果:Non-core:2,workshop-parser-directions,検証済み,山の先頭Sと次の (、a、)、末尾から表を引き、空の規則は入力を消費しないことを例示する。,docs/workshop-parser-directions-audit.md,tests/workshop-parser-directions.test.js,実装時の教材照合

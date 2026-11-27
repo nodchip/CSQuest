@@ -115,7 +115,7 @@ async page=>{
    await actions('data-debug-action',sequence);
    await click('#debug-finish');await click('#debug-back');
   }
-  stage='workshop-state-types';await newQuest('workshop-typed-lanterns');await newQuest('workshop-typing-time');await newQuest('workshop-shared-pouch');await newQuest('workshop-lamp-dispatch');await newQuest('workshop-matching-tools');await newQuest('workshop-types-in-use');await newQuest('workshop-type-rules');await newQuest('workshop-analysis-limits');await newQuest('workshop-safe-transform');await newQuest('workshop-type-equations');await newQuest('workshop-proofs-as-tools');await newQuest('workshop-counted-vectors');await newQuest('workshop-token-rules');await newQuest('workshop-grammar-trees');await newQuest('workshop-grammar-routes');
+  stage='workshop-state-types';await newQuest('workshop-typed-lanterns');await newQuest('workshop-typing-time');await newQuest('workshop-shared-pouch');await newQuest('workshop-lamp-dispatch');await newQuest('workshop-matching-tools');await newQuest('workshop-types-in-use');await newQuest('workshop-type-rules');await newQuest('workshop-analysis-limits');await newQuest('workshop-safe-transform');await newQuest('workshop-type-equations');await newQuest('workshop-proofs-as-tools');await newQuest('workshop-counted-vectors');await newQuest('workshop-token-rules');await newQuest('workshop-grammar-trees');await newQuest('workshop-grammar-routes');await newQuest('workshop-parser-directions');
   stage='relay-application-protocols';
   await travel('sky');
   await choose('sky','tower-name-lab','#name-lab');
@@ -296,6 +296,7 @@ async page=>{
   entries.push('workshop-token-rules');
   entries.push('workshop-grammar-trees');
   entries.push('workshop-grammar-routes');
+  entries.push('workshop-parser-directions');
   const missing=entries.filter(id=>!saved.completed.includes(id));const expectedStories=['workshop','river','city','harbor','archive','windmill','mountain','valley','sky','mist','forge','station'];const missingStories=expectedStories.filter(id=>!(skipKaede&&id==='workshop')&&!saved.storyHeard?.includes(id));
   return {ok:saved.storyClimaxComplete&&saved.storyReflectionSeen&&saved.storyGatheringSeen&&!missingStories.length&&saved.completed.includes('garden-shelter')&&regions.every(r=>r.quests.every(q=>saved.completed.includes(q.id)))&&!errors.length&&!missing.length,stage,reverse,completed:saved.completed.length,missing,missingStories,errors};
  }catch(e){return {ok:false,stage,error:String(e),heading:await p.locator('h1').allTextContents(),body:(await p.locator('body').innerText()).slice(0,1500),errors};}

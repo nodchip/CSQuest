@@ -20,9 +20,10 @@ const groups=[
  {id:'type-reasoning',title:'組み合わせた式の型を調べる',quests:['workshop-type-rules','workshop-analysis-limits']},
  {id:'valid-transformations',title:'式が一手ずつ進むことを確かめる',quests:['workshop-safe-transform','workshop-type-equations']},
  {id:'propositions-and-types',title:'証明と型を一緒に組む',quests:['workshop-proofs-as-tools','workshop-counted-vectors']},
- {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes']},
+ {id:'reading-spell-scrolls',title:'呪文の文字と文を読む',quests:['workshop-token-rules','workshop-grammar-trees','workshop-grammar-routes','workshop-parser-directions']},
 ];
 const prerequisites={
+ 'workshop-parser-directions':['workshop-grammar-routes'],
  'workshop-grammar-routes':['workshop-grammar-trees'],
  'workshop-grammar-trees':['workshop-token-rules'],
  'workshop-token-rules':['workshop-debug-repair'],

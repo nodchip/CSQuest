@@ -14,6 +14,7 @@ import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
+import {workshopParserDirectionsTrials} from './workshop-parser-directions.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4172,6 +4173,16 @@ export const newEntrances={
    {...scenario('int x; と long x = 3; を同じ構文図に通します。型と名前のあと、どの札を省略できますか？',workshopGrammarRoutesTrials.declaration.choices,[workshopGrammarRoutesTrials.declaration.answer],'初期値を省いた道も、ひとつの記号に合流します。'),operationTrial:'fpl-workshop-grammar-routes-declaration'},
    {...scenario('while の矢印は、条件とブロックを一度ずつ通ります。繰り返し処理の規則には何を書きますか？',workshopGrammarRoutesTrials.loop.choices,[workshopGrammarRoutesTrials.loop.answer],'一回の道順と、書いた文を実行したときに起きることを分けます。'),operationTrial:'fpl-workshop-grammar-routes-loop'},
    {...scenario('巻物が三枚届きます。if (x) {} else、int x、while (x) {} のうち、読み取り機が受け取るものを見分けましょう。',workshopGrammarRoutesTrials.check.choices,[workshopGrammarRoutesTrials.check.answer],'分かれ道へ入ったら途中で終われるか、最後まで矢印をたどって確かめます。'),operationTrial:'fpl-workshop-grammar-routes-check'},
+  ]},
+ 'workshop-parser-directions':{region:'workshop',title:'二台の読み取り機で同じ巻物を読む',goal:'次の札を一つ読み、根から広げる方法と、読んだ部品から根を作る方法を比べよう。',person:'lira',
+  endingAlt:'工房の机でリラと旅人が、同じ括弧の巻物を二台の木製の解析機に通し、札の山を比べる。',
+  intro:'リラが同じ文法を二台の読み取り機に渡しました。使う規則は S → ( S )、S → a、S → 空です。次に見える札と札の山を手がかりに、二台がどの順で木を組み立てるかを確かめましょう。',
+  lesson:'トップダウンのLLは、まだ読んでいない部分の規則を先に選びます。山の先頭にある記号と次の札から、先読み表を引きます。ボトムアップのLRは、読んだ札を山に移し、規則の右辺がそろったときに左辺へ還元します。状態と次の札が、還元できる時点を決めます。',
+  scenarios:[
+   {...scenario('読み取り機の山の先頭が S です。次の札が (、a、)、巻物の末尾のとき、それぞれどう展開しますか？',workshopParserDirectionsTrials.table.choices,[workshopParserDirectionsTrials.table.answer],'次に読める最初の札を確かめます。S を空にできるかは、その直後に何が来られるかで決まります。'),operationTrial:'fpl-workshop-parser-directions-table'},
+   {...scenario('トップダウンで、() の ( を照合できました。内側の S が山の先頭で、次に見える札は ) です。何をしますか？',workshopParserDirectionsTrials.top.choices,[workshopParserDirectionsTrials.top.answer],'S の右辺を選ぶ展開と、札を一つ消費する照合を分けます。'),operationTrial:'fpl-workshop-parser-directions-top'},
+   {...scenario('ボトムアップの読み取り機に (a) を通します。札を積む操作と、積んだ札を一つにまとめる操作の順はどうなりますか？',workshopParserDirectionsTrials.bottom.choices,[workshopParserDirectionsTrials.bottom.answer],'規則の右辺が山にそろってから、現在の状態を使ってまとめます。'),operationTrial:'fpl-workshop-parser-directions-bottom'},
+   {...scenario('二台に空の巻物、a、((a))、閉じ括弧が欠けた (a を通します。組み立てる向きと受理結果を比べましょう。',workshopParserDirectionsTrials.compare.choices,[workshopParserDirectionsTrials.compare.answer],'同じ文法を使うので、順が違っても正しい形の巻物はどちらでも読めます。'),operationTrial:'fpl-workshop-parser-directions-compare'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
