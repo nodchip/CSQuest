@@ -57,6 +57,7 @@ import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
+import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2872,6 +2873,18 @@ export const newEntrances={
    {...scenario('通路の希望を「はい」「いいえ」で答えます。各旅人は四枚から等しい確率で一枚引きます。三枚は元と同じ答え、一枚は反対を出す札です。「はい」を送る確率は、実際の答えでどう変わりますか？',guidePrivateReportTrials.response.choices,[guidePrivateReportTrials.response.answer],'実際がはいの場合といいえの場合に、同じ出力となる札を数えます。'),operationTrial:'sep-guide-private-response'},
    {...scenario('札を引いた結果、集めた報告の 65％が「はい」です。実際の答えがはいなら 3/4、いいえなら 1/4 で「はい」が届きます。元の全体の割合を知るには、何を推定できますか？',guidePrivateReportTrials.estimates.choices,[guidePrivateReportTrials.estimates.answer],'届いた割合は、元がはいの人たちと、元がいいえの人たちの両方からできます。'),operationTrial:'sep-guide-private-estimates'},
    {...scenario('同じ人の元の答えで、札を独立に二回引いて結果を別々に出します。二回とも「はい」が出る確率は、元が「はい」と「いいえ」のときでどれほど違いますか？',guidePrivateReportTrials.repeats.choices,[guidePrivateReportTrials.repeats.answer],'二回の条件が独立なので、同じ元の答えで二つの確率を掛けます。'),operationTrial:'sep-guide-private-repeats'},
+  ]},
+ 'guide-privacy-context':{region:'guide',title:'集まりに来る人の記録をどう扱うか決める',goal:'地域の慣習と人の自由を確かめ、記録の目的と伝える範囲を決める',person:'marta',
+  endingAlt:'広場でマルタが参加する人を迎え、手当ての相談は花で区切られた机で受け付ける',
+  intro:'広場の集まりを準備しています。人が集まっても安心して通れるようにしたいけれど、入口で名前を聞くと入りにくいと言う人もいます。何を知らせ、何を記録し、人が選べるようにするかを考えましょう。',
+  lesson:'プライバシーには、私生活を守ること、自分で決められること、その場の目的に合う情報の流れを守ることなどの考え方があります。地域の慣習と本人の希望を聞き、個人データの保護、平和な集まりといった権利が記録の設計にどう関わるかを考えます。',
+  scenarios:[
+   {...sequence('旅人には、自分の静かな話をむやみに見られないこと、自分で相談先を決められること、伝えた情報がその場に合う目的に限って届くことが大切です。この順に、それぞれに合う願いを選んでください。',guidePrivacyContextTrials.meanings.choices,guidePrivacyContextTrials.meanings.answer,'誰に見られないか、何を自分で選べるか、何のために渡すかを分けます。'),operationTrial:'sep-guide-context-meanings'},
+   {...scenario('滞在先を聞く人が三人います。頼んだ荷物を運ぶ係、広場の掲示を作る係、急いで手当てに向かう係です。同じ住所を聞く場合でも、何を比べますか？',guidePrivacyContextTrials.contexts.choices,[guidePrivacyContextTrials.contexts.answer],'相手の役割、情報の種類、渡した目的や条件を確かめます。'),operationTrial:'sep-guide-context-contexts'},
+   {...scenario('川の地区は希望した家の印を見て世話を頼む慣習があります。丘の地区では担当の係にだけ届けます。川の地区にも広い掲示を望まない人がいます。町の案内所はどう相談しますか？',guidePrivacyContextTrials.cultures.choices,[guidePrivacyContextTrials.cultures.answer],'地区で使ってきた手段と、一人ひとりの今回の希望を確かめます。'),operationTrial:'sep-guide-context-cultures'},
+   {...scenario('原典に出てくる法制度の例を見ます。EU 基本権憲章の 7 条は私生活などの尊重、8 条は個人データの保護を記しています。記録の扱いを決めるとき、何を読み分けますか？',guidePrivacyContextTrials.charter.choices,[guidePrivacyContextTrials.charter.answer],'誰が情報を何に使い、本人に何ができるかと、適用される制度を考えます。'),operationTrial:'sep-guide-context-charter'},
+   {...scenario('町の平和な集まりに、広場の定員を守るため入口で記録する案が出ました。国際人権文書を手がかりに、どんな記録で参加する人の自由と安全を一緒に考えますか？',guidePrivacyContextTrials.assembly.choices,[guidePrivacyContextTrials.assembly.answer],'回数を数えること、個々の氏名を集めること、長く公開することの影響を比べます。'),operationTrial:'sep-guide-context-assembly'},
+   {...scenario('集まりにはどの人も入りやすくします。困ったときには手当ての係に連絡を頼めます。この二つに合う受付と、受け取った情報の扱いを選んでください。',guidePrivacyContextTrials.support.choices,[guidePrivacyContextTrials.support.answer],'必要な人に届く支援と、全員に求める条件を区別します。'),operationTrial:'sep-guide-context-support'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

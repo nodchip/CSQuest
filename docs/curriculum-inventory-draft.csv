@@ -3384,8 +3384,8 @@ SEP-IP:学習成果:KA Core:17,SEP,SEP-IP,学習成果,KA Core,17,回避禁止�
 SEP-Privacy:トピック:CS Core:1,SEP,SEP-Privacy,トピック,CS Core,1,広範なデータ収集の影響,検証済み,門と料金の記録、顔の照合・携帯端末、クラウドと AI における収集と再利用の影響を操作し、不要な項目を減らす。,coverage-sep-privacy.md,9,原典照合結果は監査記録参照
 SEP-Privacy:トピック:CS Core:2,SEP,SEP-Privacy,トピック,CS Core,2,匿名性・仮名性・身元,検証済み,番号・対応表・追加情報によって識別できる条件を比較し、匿名性と仮名性を区別する。 [検証記録](endgame-privacy-audit.md),coverage-sep-privacy.md,10,原典照合結果は監査記録参照
 SEP-Privacy:トピック:CS Core:3,SEP,SEP-Privacy,トピック,CS Core,3,技術による保護,検証済み,本文を開く場所、メタデータ、端末の扱いを暗号化の方式ごとに比較し、局所差分プライバシーの確率比と精度を調べる。,coverage-sep-privacy.md,11,原典照合結果は監査記録参照
-SEP-Privacy:トピック:CS Core:4,SEP,SEP-Privacy,トピック,CS Core,4,市民的自由・権利・文化差,部分,1307で架空の村の語り手と保存会の希望を比較。1308で集会の参加記録と萎縮の可能性を扱う。実際の文化差や権利の全範囲は未評価。,coverage-sep-privacy.md,12,原典照合結果は監査記録参照
-SEP-Privacy:トピック:KA Core:5,SEP,SEP-Privacy,トピック,KA Core,5,プライバシーの哲学的・法的概念,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,13,原典照合結果は監査記録参照
+SEP-Privacy:トピック:CS Core:4,SEP,SEP-Privacy,トピック,CS Core,4,市民的自由・権利・文化差,検証済み,二地区の情報共有の慣習、本人の希望、プライバシーと平和的な集まりへの参加を比較する。,coverage-sep-privacy.md,12,原典照合結果は監査記録参照
+SEP-Privacy:トピック:KA Core:5,SEP,SEP-Privacy,トピック,KA Core,5,プライバシーの哲学的・法的概念,検証済み,私的生活への干渉、自律、文脈で変わる情報の流れを比べ、EU 基本権憲章と自由権規約での保護の例を照合する。,coverage-sep-privacy.md,13,原典照合結果は監査記録参照
 SEP-Privacy:トピック:KA Core:6,SEP,SEP-Privacy,トピック,KA Core,6,地域の法的基盤,未照合,法域ごとの教材と検証は未確認。,coverage-sep-privacy.md,14,原典照合結果は監査記録参照
 SEP-Privacy:トピック:KA Core:7,SEP,SEP-Privacy,トピック,KA Core,7,実務分野の法制,未照合,法域や業務の条件に応じた教材は未確認。,coverage-sep-privacy.md,15,原典照合結果は監査記録参照
 SEP-Privacy:トピック:KA Core:8,SEP,SEP-Privacy,トピック,KA Core,8,人を対象とする研究と法を超える原則,未照合,関連体験を原典の範囲と照合していない。,coverage-sep-privacy.md,16,原典照合結果は監査記録参照
@@ -3395,8 +3395,8 @@ SEP-Privacy:学習成果:CS Core:1,SEP,SEP-Privacy,学習成果,CS Core,1,取引
 SEP-Privacy:学習成果:CS Core:2,SEP,SEP-Privacy,学習成果,CS Core,2,広範な監視における収集の役割を説明,ゲーム内の代替評価を検証済み,札、支払い、顔の照合、端末の記録を対応させ、同じ番号の連結で分かることと、本人や途中の移動に関する限界を選ぶ。,coverage-sep-privacy.md,25,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:CS Core:3,SEP,SEP-Privacy,学習成果,CS Core,3,匿名性と仮名性の概念・目的を区別,ゲーム内の代替評価を検証済み,番号で同じ人の記録を結び付ける仮名と、他の情報でも識別可能かを確かめる匿名性を区別する。 [検証記録](endgame-privacy-audit.md),coverage-sep-privacy.md,26,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:CS Core:4,SEP,SEP-Privacy,学習成果,CS Core,4,差分プライバシーや E2E 暗号化の影響を説明,ゲーム内の代替評価を検証済み,本文と配送記録を区別し、二値ランダム化応答の 1 回・2 回の確率比、全体の推定と誤差を確かめる。,coverage-sep-privacy.md,27,原典照合結果は監査記録参照
-SEP-Privacy:学習成果:CS Core:5,SEP,SEP-Privacy,学習成果,CS Core,5,文化によるプライバシー等の違いを特定,部分,1307で二つの架空の村と村内の希望を比較。実在する文化の比較や個々の文化を代表する結論は未評価。,coverage-sep-privacy.md,28,原典照合結果は監査記録参照
-SEP-Privacy:学習成果:KA Core:6,SEP,SEP-Privacy,学習成果,KA Core,6,法的保護の哲学的基礎を議論,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,29,原典照合結果は監査記録参照
+SEP-Privacy:学習成果:CS Core:5,SEP,SEP-Privacy,学習成果,CS Core,5,文化によるプライバシー等の違いを特定,ゲーム内の代替評価を検証済み,家の印を掲示する習慣と担当だけに伝える習慣を読み、地区内の希望や参加への影響も扱う。,coverage-sep-privacy.md,28,原典照合結果は監査記録参照
+SEP-Privacy:学習成果:KA Core:6,SEP,SEP-Privacy,学習成果,KA Core,6,法的保護の哲学的基礎を議論,ゲーム内の代替評価を検証済み,私生活への干渉を避ける考え方と情報の扱いの自己決定・訂正の理由を、EU 基本権憲章 7・8 条の対象に照らして選ぶ。,coverage-sep-privacy.md,29,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:KA Core:7,SEP,SEP-Privacy,学習成果,KA Core,7,法令や法を超える原則を批評,未照合,法域を指定した比較と自由な批評は未確認。,coverage-sep-privacy.md,30,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:KA Core:8,SEP,SEP-Privacy,学習成果,KA Core,8,適切な表現の自由を可能にする戦略,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,31,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:1,SEP,SEP-Professional-Ethics,トピック,CS Core,1,共同体の価値観と法律,部分,1209で架空の町の規則・慣習・旅人への影響を比較。実際の共同体や法の判断は未評価。,coverage-sep-professional-ethics.md,9,原典照合結果は監査記録参照

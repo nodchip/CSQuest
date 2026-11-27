@@ -800,3 +800,7 @@ SEP-Privacy:topic:cs-core:1,guide-travel-data,docs/guide-travel-data-audit.md,te
 SEP-Privacy:outcome:cs-core:2,guide-travel-data,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,docs/guide-travel-data-audit.md
 SEP-Privacy:topic:cs-core:3,guide-private-reports,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,docs/guide-private-reports-audit.md
 SEP-Privacy:outcome:cs-core:4,guide-private-reports,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,docs/guide-private-reports-audit.md
+SEP-Privacy:topic:cs-core:4,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
+SEP-Privacy:topic:ka-core:5,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
+SEP-Privacy:outcome:cs-core:5,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md
+SEP-Privacy:outcome:ka-core:6,guide-privacy-context,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,docs/guide-privacy-context-audit.md

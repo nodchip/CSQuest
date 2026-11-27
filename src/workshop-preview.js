@@ -57,6 +57,7 @@ import {guideRelayTeamTrials} from './guide-relay-team.js';
 import {guideManualTrials} from './guide-technical-manual.js';
 import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
+import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5077,6 +5078,12 @@ const operationTrials={
  'sep-guide-private-goals':{button:'guide-private-reports-trial',label:'伝言と公開する集計で守る対象を比べる',success:'暗号化と集計のプライバシーを使い分けられました',run:guidePrivateReportTrials.goals.run},
  'sep-guide-private-response':{button:'guide-private-reports-trial',label:'四枚の札で出る回答を数える',success:'一回の出力が答えによって変わる大きさを確かめられました',run:guidePrivateReportTrials.response.run,draw:drawNoticeLogicTable},
  'sep-guide-private-estimates':{button:'guide-private-reports-trial',label:'報告の割合から全体を推定する',success:'全体の傾向を推定し、観測の誤差が残ると分かりました',run:guidePrivateReportTrials.estimates.run},
+ 'sep-guide-context-meanings':{button:'guide-privacy-context-trial',label:'三つのプライバシーの考え方を確かめる',success:'それぞれの考え方が守るものを説明できました',run:guidePrivacyContextTrials.meanings.run},
+ 'sep-guide-context-contexts':{button:'guide-privacy-context-trial',label:'同じ情報が異なる場へ流れるときを比べる',success:'項目が同じでも渡す相手と条件を区別できました',run:guidePrivacyContextTrials.contexts.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-cultures':{button:'guide-privacy-context-trial',label:'地区の経験と個々の希望を照合する',success:'慣習と本人の希望がどう違うかを確かめられました',run:guidePrivacyContextTrials.cultures.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-charter':{button:'guide-privacy-context-trial',label:'私生活の尊重と個人データの保護を比べる',success:'二つの権利と制度を確かめる範囲を区別できました',run:guidePrivacyContextTrials.charter.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-assembly':{button:'guide-privacy-context-trial',label:'広場の人数と参加する人の自由を考える',success:'安全の目的と、記録が参加に与える影響を比べられました',run:guidePrivacyContextTrials.assembly.run,draw:drawNoticeLogicTable},
+ 'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},
  'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},
  'sep-guide-travel-reduce':{button:'guide-travel-data-trial',label:'必要な目的を残したまま収集を減らす',success:'混雑を数えながら不要な通過記録の連結を減らせました',run:guideTravelDataTrials.reduce.run,draw:drawNoticeLogicTable},
  'sep-guide-manual-trace':{button:'guide-technical-manual-trial',label:'資料と試行の記録を結び付ける',success:'実際の操作と資料をあとから照合できます',run:guideManualTrials.trace.run},

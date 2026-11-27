@@ -1373,3 +1373,7 @@ SEP-Privacy:トピック:CS Core:1,guide-travel-data,検証済み,門と料金�
 SEP-Privacy:学習成果:CS Core:2,guide-travel-data,検証済み,札、支払い、顔の照合、端末の記録を対応させ、同じ番号の連結で分かることと、本人や途中の移動に関する限界を選ぶ。,docs/guide-travel-data-audit.md,tests/guide-travel-data.test.js,実装時の教材照合
 SEP-Privacy:トピック:CS Core:3,guide-private-reports,検証済み,本文を開く場所、メタデータ、端末の扱いを暗号化の方式ごとに比較し、局所差分プライバシーの確率比と精度を調べる。,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,実装時の教材照合
 SEP-Privacy:学習成果:CS Core:4,guide-private-reports,検証済み,本文と配送記録を区別し、二値ランダム化応答の 1 回・2 回の確率比、全体の推定と誤差を確かめる。,docs/guide-private-reports-audit.md,tests/guide-private-reports.test.js,実装時の教材照合
+SEP-Privacy:トピック:CS Core:4,guide-privacy-context,検証済み,二地区の情報共有の慣習、本人の希望、プライバシーと平和的な集まりへの参加を比較する。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:5,guide-privacy-context,検証済み,私的生活への干渉、自律、文脈で変わる情報の流れを比べ、EU 基本権憲章と自由権規約での保護の例を照合する。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
+SEP-Privacy:学習成果:CS Core:5,guide-privacy-context,検証済み,家の印を掲示する習慣と担当だけに伝える習慣を読み、地区内の希望や参加への影響も扱う。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
+SEP-Privacy:学習成果:KA Core:6,guide-privacy-context,検証済み,私生活への干渉を避ける考え方と情報の扱いの自己決定・訂正の理由を、EU 基本権憲章 7・8 条の対象に照らして選ぶ。,docs/guide-privacy-context-audit.md,tests/guide-privacy-context.test.js,実装時の教材照合
