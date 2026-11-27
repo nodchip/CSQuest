@@ -1491,3 +1491,7 @@ SEP-Economies:トピック:KA Core:2,guide-market-services,検証済み,提供�
 SEP-Economies:学習成果:KA Core:2,guide-market-services,検証済み,三・八か月の料金表と機能・利用の条件を比較し、報告案を選択,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,実装時の教材照合
 SEP-Economies:トピック:KA Core:1,guide-message-market,検証済み,連絡網の組数、接続、移行費用、自由市場と規制、知識や広告への誘因を比較,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,実装時の教材照合
 SEP-Economies:学習成果:KA Core:1,guide-message-market,検証済み,住民、店舗、提供者への影響を比較し報告案を選ぶ,docs/guide-message-market-audit.md,tests/guide-message-market.test.js,実装時の教材照合
+SEP-Economies:トピック:KA Core:3,guide-workforce-access,検証済み,計算資源の利用条件、技能のある職人の数と確認の量、品質の測り方を比較,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,実装時の教材照合
+SEP-Economies:トピック:KA Core:4,guide-workforce-access,検証済み,工程ごとの補助と代替、作る側・使う側・労働に残る役割を比較,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,実装時の教材照合
+SEP-Economies:学習成果:KA Core:3,guide-workforce-access,検証済み,ITU の2025年推計と工房の設備の差を比較し、調査の観点を選択,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,実装時の教材照合
+SEP-Economies:学習成果:KA Core:4,guide-workforce-access,検証済み,ILO の推計が示す範囲を選び、地域の雇用と案内の条件を比べる,docs/guide-workforce-access-audit.md,tests/guide-workforce-access.test.js,実装時の教材照合

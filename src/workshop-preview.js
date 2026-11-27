@@ -86,6 +86,7 @@ import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
 import {guideMarketServicesTrials} from './guide-market-services.js';
 import {guideMessageMarketTrials} from './guide-message-market.js';
+import {guideWorkforceAccessTrials} from './guide-workforce-access.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5000,6 +5001,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-workforce-access-capacity':{button:'guide-workforce-access-trial',label:'今日確かめられる件数を数える',success:'今日確かめる件数と、次の日に残る件数を調べられました。',run:guideWorkforceAccessTrials.capacity.run,draw:drawNoticeLogicTable},
+ 'sep-guide-workforce-access-skills':{button:'guide-workforce-access-trial',label:'技能と品質を見直す',success:'職人を育てる時間や、確認をどう分担するかを見直せました。',run:guideWorkforceAccessTrials.skills.run,draw:drawNoticeLogicTable},
+ 'sep-guide-workforce-access-access':{button:'guide-workforce-access-trial',label:'設備を使える条件を調べる',success:'設備を使える条件によって、仕事や案内への参加のしやすさが異なると分かりました。',run:guideWorkforceAccessTrials.access.run,draw:drawNoticeLogicTable},
+ 'sep-guide-workforce-access-exposure':{button:'guide-workforce-access-trial',label:'自動化と雇用への影響を比べる',success:'人が担当する仕事や学ぶ技能が変わる可能性を、仕事ごとに調べられました。',run:guideWorkforceAccessTrials.exposure.run,draw:drawNoticeLogicTable},
+ 'sep-guide-workforce-access-roles':{button:'guide-workforce-access-trial',label:'作る人と使う人の仕事を調べる',success:'訂正につながる連絡方法を残し、誰が案内を確認するか決められました。',run:guideWorkforceAccessTrials.roles.run,draw:drawNoticeLogicTable},
+ 'sep-guide-workforce-access-plan':{button:'guide-workforce-access-trial',label:'町の試し方を決める',success:'確認と学び直しに時間を取り、住民が複数の経路を使える形で試せるようになりました。',run:guideWorkforceAccessTrials.plan.run,draw:drawNoticeLogicTable},
+
  'sep-guide-message-market-reach':{button:'guide-message-market-trial',label:'送り届けられる相手を数える',success:'町全体とダンが連絡できる相手を、それぞれ確かめました。',run:guideMessageMarketTrials.reach.run,draw:drawNoticeLogicTable},
  'sep-guide-message-market-network':{button:'guide-message-market-trial',label:'共通の配達方法を調べる',success:'使う網を選んでも連絡を続けられる方法が見つかりました。',run:guideMessageMarketTrials.network.run,draw:drawNoticeLogicTable},
  'sep-guide-message-market-market':{button:'guide-message-market-trial',label:'町の配達条件を比べる',success:'配達の条件と、町の端まで届ける費用を並べられました。',run:guideMessageMarketTrials.market.run,draw:drawNoticeLogicTable},
