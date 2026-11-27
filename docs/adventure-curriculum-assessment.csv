@@ -1836,3 +1836,7 @@ FPL-Event-Driven:学習成果:CS Core:2,workshop-brief-signals,検証済み,時�
 FPL-Event-Driven:トピック:CS Core:2,workshop-two-news-sources,検証済み,外と予約の信号をそろえ、イベントの作成、送信、受取りと更新を実行する。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合
 FPL-Event-Driven:トピック:KA Core:5b,workshop-two-news-sources,検証済み,形式の異なる二つの発生源から、元の発生源、板、加える数を detail に渡す。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合
 FPL-Event-Driven:トピック:KA Core:5c,workshop-two-news-sources,検証済み,外の鐘と予約処理から作る通知を二つの順で配り、値の更新と順序を確認する。,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:CS Core:3,workshop-cistern-views,検証済み,操作から指示への決定と、前の水位で異なる状態遷移を比較する。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:KA Core:6,workshop-cistern-views,検証済み,入力を解釈する係、状態を管理する一つの模型、状態を表示する二つのビューで役割を分ける。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
+FPL-Event-Driven:トピック:KA Core:7,workshop-cistern-views,検証済み,イベントの順序を比べ、満水のときだけ閉じることと閉鎖後の放水拒否を確かめる。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合
+FPL-Event-Driven:学習成果:KA Core:4,workshop-cistern-views,検証済み,固定の対話系を三つの役に対応させ、二つのビューを同じ状態から得る理由を実行結果から見分ける。,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,実装時の教材照合

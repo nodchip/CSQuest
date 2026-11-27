@@ -1262,3 +1262,7 @@ FPL-Event-Driven:outcome:cs-core:2,workshop-brief-signals,docs/workshop-brief-si
 FPL-Event-Driven:topic:cs-core:2,workshop-two-news-sources,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,docs/workshop-two-news-sources-audit.md
 FPL-Event-Driven:topic:ka-core:5.b,workshop-two-news-sources,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,docs/workshop-two-news-sources-audit.md
 FPL-Event-Driven:topic:ka-core:5.c,workshop-two-news-sources,docs/workshop-two-news-sources-audit.md,tests/workshop-two-news-sources.test.js,docs/workshop-two-news-sources-audit.md
+FPL-Event-Driven:topic:cs-core:3,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
+FPL-Event-Driven:topic:ka-core:6,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
+FPL-Event-Driven:topic:ka-core:7,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md
+FPL-Event-Driven:outcome:ka-core:4,workshop-cistern-views,docs/workshop-cistern-views-audit.md,tests/workshop-cistern-views.test.js,docs/workshop-cistern-views-audit.md

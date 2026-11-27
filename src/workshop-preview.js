@@ -69,6 +69,7 @@ import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
+import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5126,6 +5127,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-cistern-views-roles':{button:'workshop-cistern-views-trial',label:'モデル・ビュー・コントローラーを割り当てる',success:'状態を一つにし、二つの用途で表示できました。',run:workshopCisternViewsTrials.roles.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cistern-views-stateless':{button:'workshop-cistern-views-trial',label:'無状態の変換と状態の扱いを比べる',success:'水位を持たずにできる部分と、水位を読まないとできない部分を分けられました。',run:workshopCisternViewsTrials.stateless.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cistern-views-order':{button:'workshop-cistern-views-trial',label:'イベントの順番で状態遷移を試す',success:'閉じるときの水位により、最後の状態が変わりました。',run:workshopCisternViewsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-cistern-views-views':{button:'workshop-cistern-views-trial',label:'モデルの同じ状態から二つの表示を更新する',success:'同じ状態を読んだ二つの表示を一致させられました。',run:workshopCisternViewsTrials.views.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-two-news-sources-roles':{button:'workshop-two-news-sources-trial',label:'発生源・アダプタ・リスナーの役をつなぐ',success:'異なる信号を同じ形式へ変え、登録した先へ届けられました。',run:workshopTwoNewsSourcesTrials.roles.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-payload':{button:'workshop-two-news-sources-trial',label:'発生源と対象、必要な数を渡す',success:'イベントの引数を使って、対象と増分を間違えず更新できました。',run:workshopTwoNewsSourcesTrials.payload.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-news-sources-source':{button:'workshop-two-news-sources-trial',label:'外からのイベントとプログラムからのイベントを比べる',success:'二つの順序で値が変わる過程を確認できました。',run:workshopTwoNewsSourcesTrials.source.run,draw:drawNoticeLogicTable},

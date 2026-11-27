@@ -69,6 +69,7 @@ import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
 import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
+import {workshopCisternViewsTrials} from './workshop-cistern-views.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4766,6 +4767,16 @@ export const newEntrances={
    {...scenario('外の鐘と予約する処理は違う形式で知らせます。二つを同じリスナーへ届けるため、どの役を置きますか？',workshopTwoNewsSourcesTrials.roles.choices,[workshopTwoNewsSourcesTrials.roles.answer],'共通の形式への変換、通知の配布、更新を分けます。'),operationTrial:'fpl-workshop-two-news-sources-roles'},
    {...scenario('どちらも青い板を変えます。もとの発生源と、届け先、増やす数をイベントの何に入れますか？',workshopTwoNewsSourcesTrials.payload.choices,[workshopTwoNewsSourcesTrials.payload.answer],'中継器が event.target になり、元の信号源とは別です。'),operationTrial:'fpl-workshop-two-news-sources-payload'},
    {...scenario('予約した通知が、赤い鐘の前か後に届きます。同じ仕組みを使って処理したら、順と最後の値はどうなりますか？',workshopTwoNewsSourcesTrials.source.choices,[workshopTwoNewsSourcesTrials.source.answer],'予約の通知も中継器へ渡ります。赤と青の値は別です。'),operationTrial:'fpl-workshop-two-news-sources-source'},
+  ]},
+ 'workshop-cistern-views':{region:'workshop',title:'一つの水槽の状態を二枚の板に伝える',goal:'取っ手、槽の中の記録、外から見る表示の役を決めよう。',person:'lira',
+  endingAlt:'旅人が取っ手を動かし、リラが水槽を点検する。二つの窓からは同じ槽の水位が見える。',
+  intro:'水槽に水を入れ、満水のときだけ閉じます。取っ手を操作したら、窓の水位と外の見張り板にそれぞれ知らせてください。順番を変えたときや、閉じたあとに取っ手を動かしたときも試します。',
+  lesson:'MVC では、コントローラーが入力をモデルへの指示に変え、モデルが状態と変化の規則を持ちます。ビューはモデルの同じ状態をそれぞれの目的に合わせて表示します。入力の変換だけなら状態を持たずに行えますが、水位を変える結果は操作の前の状態に依存します。',
+  scenarios:[
+   {...scenario('取っ手を動かして、水位を窓と外の板に表示します。入力の解釈、状態の更新、表示は誰が行いますか？',workshopCisternViewsTrials.roles.choices,[workshopCisternViewsTrials.roles.answer],'三つの役が見ている情報を分けます。'),operationTrial:'fpl-workshop-cistern-views-roles'},
+   {...scenario('注ぐ取っ手の信号は毎回同じです。今の水位が0、1、2のとき、信号の変換と水位の更新のどちらが前の状態を知る必要がありますか？',workshopCisternViewsTrials.stateless.choices,[workshopCisternViewsTrials.stateless.answer],'同じ信号を命令に直す段階と、現在の量に足す段階を比べます。'),operationTrial:'fpl-workshop-cistern-views-stateless'},
+   {...scenario('満水のときだけ閉じます。注ぐ・閉じる・注ぐと、注ぐ・注ぐ・閉じるでは、最後はどうなりますか？',workshopCisternViewsTrials.order.choices,[workshopCisternViewsTrials.order.answer],'初めて閉じようとする時点の水位を比べます。'),operationTrial:'fpl-workshop-cistern-views-order'},
+   {...scenario('閉じたあとに放水の操作をします。モデルと二つの表示をどう扱いますか？',workshopCisternViewsTrials.views.choices,[workshopCisternViewsTrials.views.answer],'閉じた状態では水位を保ちます。'),operationTrial:'fpl-workshop-cistern-views-views'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
