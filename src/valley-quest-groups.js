@@ -28,8 +28,10 @@ const groups=[
  {id:'graph-supplies',title:'見本と集めた人の関係を調べる',quests:['valley-graph-supplies']},
  {id:'model-views',title:'記録の形と参照を決める',quests:['valley-spreadsheet-supplies','valley-object-requests']},
  {id:'ledgers-in-time',title:'時刻と集計の変化を追う',quests:['valley-timed-prices','valley-materialized-counts']},
+ {id:'spatial-shelves',title:'地図の座標と境を調べる',quests:['valley-spatial-shelves']},
 ];
 const prerequisites={
+ 'valley-spatial-shelves':['valley-materialized-counts'],
  'valley-materialized-counts':['valley-timed-prices'],
  'valley-timed-prices':['valley-object-requests'],
  'valley-object-requests':['valley-spreadsheet-supplies'],

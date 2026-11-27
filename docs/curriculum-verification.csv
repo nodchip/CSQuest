@@ -1028,3 +1028,4 @@ DM-Modeling:topic:non-core:6.a,valley-object-requests,docs/valley-object-request
 DM-Modeling:topic:non-core:7,valley-timed-prices,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,docs/valley-timed-prices-audit.md
 DM-Modeling:topic:non-core:8.a,valley-timed-prices,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,docs/valley-timed-prices-audit.md
 DM-Modeling:topic:non-core:8.c,valley-materialized-counts,docs/valley-materialized-counts-audit.md,tests/valley-materialized-counts.test.js,docs/valley-materialized-counts-audit.md
+DM-Modeling:topic:non-core:8.d,valley-spatial-shelves,docs/valley-spatial-shelves-audit.md,tests/valley-spatial-shelves.test.js,docs/valley-spatial-shelves-audit.md

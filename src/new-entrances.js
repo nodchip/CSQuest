@@ -157,6 +157,7 @@ import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js'
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
+import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3841,6 +3842,16 @@ export const newEntrances={
    {...scenario('行の順をそろえて、西の札と到着済みの札に印を付けました。両方の条件に合う札をどう選びますか？',valleyMaterializedCountsTrials.bitmap.choices,[valleyMaterializedCountsTrials.bitmap.answer],'同じ場所の二つの印を重ね、両方が1の列を調べます。'),operationTrial:'dm-valley-materialized-counts-bitmap'},
    {...scenario('異なる札の件数を概算する準備をします。頭の二つの印で箱を選んで、残りの印をどう記録しますか？',valleyMaterializedCountsTrials.sketch.choices,[valleyMaterializedCountsTrials.sketch.answer],'残りの先頭から数えた最初の1の位置を、その箱にすでにある値と比べます。'),operationTrial:'dm-valley-materialized-counts-sketch'},
    {...scenario('件数のおおよその値と、正確な記録の一覧が必要です。いつ保存した要約や概算が使えますか？',valleyMaterializedCountsTrials.choose.choices,[valleyMaterializedCountsTrials.choose.answer],'それぞれの用途で、計算の新しさ、正確さ、読む範囲、使う量を比べます。'),operationTrial:'dm-valley-materialized-counts-choose'},
+  ]},
+ 'valley-spatial-shelves':{region:'valley',title:'集荷所に近い棚を地図で見つける',goal:'座標と距離の単位を確かめ、集荷所からの距離と区画の境を調べよう。',person:'yuno',
+  endingAlt:'谷の見晴らし台で、ユノと旅人が地形を広げ、集荷所と周りの棚の位置を確かめる。',
+  intro:'集荷所から500メートル以内の棚を探すよう頼まれました。あとで、決めた区画の境にある棚を含めるかも調べます。地図の位置をどんな単位で扱い、どの条件で数えるか決めましょう。',
+  lesson:'地理空間データでは、点・線・多角形で場所や道、敷地を扱います。座標の基準と距離の単位をそろえ、空間索引で候補を減らしたときも、本当の距離や境界の条件で絞ります。位置の関係に合わせた問い合わせを選びます。',
+  scenarios:[
+   {...scenario('棚の位置、道、倉庫の敷地を台帳で扱います。何の形で表し、どんな単位で距離を測りますか？',valleySpatialShelvesTrials.format.choices,[valleySpatialShelvesTrials.format.answer],'点、線、面を使い分け、角度とメートルを区別します。'),operationTrial:'dm-valley-spatial-shelves-format'},
+   {...scenario('集荷所を基準に、東と北の座標で棚の位置を調べます。500メートル以内の候補をどう絞りますか？',valleySpatialShelvesTrials.nearby.choices,[valleySpatialShelvesTrials.nearby.answer],'東と北の値が両方500以内でも、斜めの長さが500を超える場合があります。'),operationTrial:'dm-valley-spatial-shelves-nearby'},
+   {...scenario('東と北が0から100の区画があります。境の棚も使いたいとき、内部だけの判定とどこが変わりますか？',valleySpatialShelvesTrials.boundary.choices,[valleySpatialShelvesTrials.boundary.answer],'境目の点を含める条件と、区画の内側の点を含める条件を比べます。'),operationTrial:'dm-valley-spatial-shelves-boundary'},
+   {...scenario('棚が何千もある地図で、空間索引を使います。候補を見つけたあとに必要な確認は何ですか？',valleySpatialShelvesTrials.index.choices,[valleySpatialShelvesTrials.index.answer],'距離や境の正確な条件を、候補に一つずつ当てはめます。'),operationTrial:'dm-valley-spatial-shelves-index'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

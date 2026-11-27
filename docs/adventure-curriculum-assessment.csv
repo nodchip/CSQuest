@@ -1601,3 +1601,4 @@ DM-Modeling:トピック:Non-core:6a,valley-object-requests,検証済み,型の�
 DM-Modeling:トピック:Non-core:7,valley-timed-prices,検証済み,ウィンドウ関数で同時刻を含む行に累計を付け、MERGE を用いて既存の行の更新・新しい行の追加を分ける例を試す。,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8a,valley-timed-prices,検証済み,同時刻で結合する場合と発生時刻以前の最新単価で結ぶ場合、時刻の区間集計と遅れた注文を比較する。,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,実装時の教材照合
 DM-Modeling:トピック:Non-core:8c,valley-materialized-counts,検証済み,保存した集計を更新前後で比べ、ビットマップの照合と HyperLogLog のレジスタ更新や標準誤差の目安を試す。,docs/valley-materialized-counts-audit.md,tests/valley-materialized-counts.test.js,実装時の教材照合
+DM-Modeling:トピック:Non-core:8d,valley-spatial-shelves,検証済み,点・線・多角形、座標系と距離の単位、500m以内の候補と実距離、境界を含む判定と含まない判定を比較する。,docs/valley-spatial-shelves-audit.md,tests/valley-spatial-shelves.test.js,実装時の教材照合

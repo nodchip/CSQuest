@@ -157,6 +157,7 @@ import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js'
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
 import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
+import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5042,6 +5043,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-spatial-shelves-format':{button:'valley-spatial-shelves-trial',label:'座標と距離の単位を比べる',success:'地図の形の種類と、距離の基準を確認できました。',run:valleySpatialShelvesTrials.format.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spatial-shelves-nearby':{button:'valley-spatial-shelves-trial',label:'四つの棚の候補と距離を比べる',success:'候補の四角から本当の距離を調べ、以内の二つを選べました。',run:valleySpatialShelvesTrials.nearby.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spatial-shelves-boundary':{button:'valley-spatial-shelves-trial',label:'区画に含む点を二通りで調べる',success:'境の扱いを選び、外の棚を区別できました。',run:valleySpatialShelvesTrials.boundary.run,draw:drawNoticeLogicTable},
+ 'dm-valley-spatial-shelves-index':{button:'valley-spatial-shelves-trial',label:'候補と正しい結果の関係を確認する',success:'範囲の候補と正確な判定が別の役割だと分かりました。',run:valleySpatialShelvesTrials.index.run,draw:drawNoticeLogicTable},
+
  'dm-valley-materialized-counts-saved':{button:'valley-materialized-counts-trial',label:'三つの読取りで集計の値を比べる',success:'更新するまで前の合計を読む場合を区別できました。',run:valleyMaterializedCountsTrials.saved.run,draw:drawNoticeLogicTable},
  'dm-valley-materialized-counts-bitmap':{button:'valley-materialized-counts-trial',label:'二つの条件の印を重ねる',success:'同じ札に二つの印が付いた場合を選べました。',run:valleyMaterializedCountsTrials.bitmap.run,draw:drawNoticeLogicTable},
  'dm-valley-materialized-counts-sketch':{button:'valley-materialized-counts-trial',label:'箱ごとの印がどう変わるか試す',success:'同じ札を再び見ても最大が増えないことを確認しました。',run:valleyMaterializedCountsTrials.sketch.run,draw:drawNoticeLogicTable},
