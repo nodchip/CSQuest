@@ -1,3 +1,4 @@
+import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
@@ -5307,6 +5308,15 @@ export const newEntrances={
    {...scenario("値を先に作る場合と、手続きだけを渡す場合はどう変わりますか？",workshopDelayedDecisionsTrials.timing.choices,[workshopDelayedDecisionsTrials.timing.answer],"選ぶ関数へ渡す前に行うことと、選んだ後を比較します。"),operationTrial:"fpl-workshop-delayed-decisions-timing"},
    {...scenario("選ばない側の手続きで異常が起きます。点灯する側だけ動かすにはどうしますか？",workshopDelayedDecisionsTrials.unused.choices,[workshopDelayedDecisionsTrials.unused.answer],"手続きの選択と実行を分けます。"),operationTrial:"fpl-workshop-delayed-decisions-unused"},
    {...scenario("終わりを決めていない列から最初の3個を受け取ります。いつ止めればよいですか？",workshopDelayedDecisionsTrials.streams.choices,[workshopDelayedDecisionsTrials.streams.answer],"足りない分だけ次の値を求めます。"),operationTrial:"fpl-workshop-delayed-decisions-streams"},
+  ]},
+ 'workshop-modular-workbenches':{region:'workshop',title:"共通で使う道具の境界を決める",goal:"配達と台帳に必要な料金の計算を分けて、入れ替えても結果を保とう。",person:'lira',
+  endingAlt:"三つの作業台で職人が一つの測り方を共用し、道具を取り替える。",
+  intro:"配達と台帳に、同じ料金の計算があります。料金の規則を別々に持つと、片方だけ直って答えが違うことがあります。担当を分け、どこを交換してもよいか調べます。",
+  lesson:"モジュール化では、責任を分けて、他の部分が使う操作とその約束を明示します。内側だけを置き換える場合も、呼ぶ側の期待する結果を保つ必要があります。依存が一周すると各部品を単独で調べにくくなります。",
+  scenarios:[
+   {...scenario("配達、台帳、料金をどんな担当に分けますか？",workshopModularWorkbenchesTrials.designs.choices,[workshopModularWorkbenchesTrials.designs.answer],"両方が使う規則と、担当ごとの記録を区別します。"),operationTrial:"fpl-workshop-modular-workbenches-designs"},
+   {...scenario("共通料金の処理を置き換えます。どの結果を確かめますか？",workshopModularWorkbenchesTrials.examples.choices,[workshopModularWorkbenchesTrials.examples.answer],"使い方だけでなく、各料金と合計を比べます。"),operationTrial:"fpl-workshop-modular-workbenches-examples"},
+   {...scenario("共通料金が台帳の内側に依存しないようにするにはどうしますか？",workshopModularWorkbenchesTrials.boundary.choices,[workshopModularWorkbenchesTrials.boundary.answer],"利用側で持っている値だけを渡せるか考えます。"),operationTrial:"fpl-workshop-modular-workbenches-boundary"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

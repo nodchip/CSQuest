@@ -1,3 +1,4 @@
+import {workshopModularWorkbenchesTrials} from "./workshop-modular-workbenches.js";
 import {workshopDelayedDecisionsTrials} from "./workshop-delayed-decisions.js";
 import {workshopExpressionRulesTrials} from "./workshop-expression-rules.js";
 import {workshopDefinedRoundsTrials} from "./workshop-defined-rounds.js";
@@ -5176,6 +5177,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-modular-workbenches-designs":{button:'workshop-modular-workbenches-trial',label:"担当と公開する操作を選ぶ",success:"共通する処理をまとめられました。",run:workshopModularWorkbenchesTrials.designs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-modular-workbenches-examples":{button:'workshop-modular-workbenches-trial',label:"二つの担当で同じ結果になるか確かめる",success:"使い方と結果を保つ置換が分かりました。",run:workshopModularWorkbenchesTrials.examples.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-modular-workbenches-boundary":{button:'workshop-modular-workbenches-trial',label:"依存の向きと渡す値を選ぶ",success:"共通の部品を単独で調べられる形にできました。",run:workshopModularWorkbenchesTrials.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-delayed-decisions-timing":{button:'workshop-delayed-decisions-trial',label:"値を求める時点を比べる",success:"どの側の操作を呼ぶか確認できました。",run:workshopDelayedDecisionsTrials.timing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-delayed-decisions-unused":{button:'workshop-delayed-decisions-trial',label:"必要な側だけ実行する",success:"使わない処理を呼ばずに点灯できました。",run:workshopDelayedDecisionsTrials.unused.run,draw:drawNoticeLogicTable},
  "fpl-workshop-delayed-decisions-streams":{button:'workshop-delayed-decisions-trial',label:"必要な個数だけ値を作る",success:"全体を待たずに必要な値を取り出せました。",run:workshopDelayedDecisionsTrials.streams.run,draw:drawNoticeLogicTable},

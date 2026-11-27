@@ -1384,3 +1384,4 @@ FPL-Pragmatics:topic:non-core:4,workshop-expression-rules,docs/workshop-expressi
 FPL-Pragmatics:outcome:non-core:3,workshop-expression-rules,docs/workshop-expression-rules-audit.md,tests/workshop-expression-rules.test.js,docs/workshop-expression-rules-audit.md
 FPL-Pragmatics:topic:non-core:5,workshop-delayed-decisions,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,docs/workshop-delayed-decisions-audit.md
 FPL-Pragmatics:outcome:non-core:4,workshop-delayed-decisions,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,docs/workshop-delayed-decisions-audit.md
+FPL-Pragmatics:topic:non-core:3.c,workshop-modular-workbenches,docs/workshop-modular-workbenches-audit.md,tests/workshop-modular-workbenches.test.js,docs/workshop-modular-workbenches-audit.md

@@ -1958,3 +1958,4 @@ FPL-Pragmatics:トピック:Non-core:4,workshop-expression-rules,検証済み,�
 FPL-Pragmatics:学習成果:Non-core:3,workshop-expression-rules,検証済み,括弧と値を得る手続きを選び、数や記録が変わる固定例を組み立てて実行する。,docs/workshop-expression-rules-audit.md,tests/workshop-expression-rules.test.js,実装時の教材照合
 FPL-Pragmatics:トピック:Non-core:5,workshop-delayed-decisions,検証済み,引数を先に求める場合と後に求める場合の処理順、使わない側の異常、無限列から取る場合を比較する。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
 FPL-Pragmatics:学習成果:Non-core:4,workshop-delayed-decisions,検証済み,手続きを使って利用者が定義した条件選択と、必要な分だけ作る列を使い分ける。,docs/workshop-delayed-decisions-audit.md,tests/workshop-delayed-decisions.test.js,実装時の教材照合
+FPL-Pragmatics:トピック:Non-core:3c,workshop-modular-workbenches,検証済み,担当と公開操作を設定し、利用側を変えずに置換できる条件と、共有部分の依存の向きを選ぶ。,docs/workshop-modular-workbenches-audit.md,tests/workshop-modular-workbenches.test.js,実装時の教材照合
