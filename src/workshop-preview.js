@@ -27,6 +27,7 @@ import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-wind-records.js';
 import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
+import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4978,6 +4979,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-pattern-correlation':{button:'observatory-pattern-summary-trial',label:'共分散を標準偏差で割る',success:'二つの測定値の相関を求められました',run:patternSummaryTrials.correlation.run,draw:drawObservationPattern},
+ 'msf-pattern-objective':{button:'observatory-pattern-summary-trial',label:'軸に写る成分と残差を比べる',success:'主成分分析で小さくする誤差を確かめられました',run:patternSummaryTrials.objective.run},
+ 'msf-pattern-directions':{button:'observatory-pattern-summary-trial',label:'選んだ軸に点を写す',success:'最も多くの分散を残す軸を確かめられました',run:patternSummaryTrials.directions.run,draw:drawObservationPattern},
+ 'msf-pattern-isotropic':{button:'observatory-pattern-summary-trial',label:'別の散布図の広がりを比べる',success:'一本に減らすと失う記録の量を確かめられました',run:patternSummaryTrials.isotropic.run,draw:drawObservationPattern},
+ 'msf-pattern-smoothing':{button:'observatory-pattern-summary-trial',label:'前後を含めて平均を取る',success:'窓の長さで短い風の変化の見え方が変わることを確かめられました',run:patternSummaryTrials.smoothing.run,draw:drawObservationPattern},
+ 'msf-pattern-live':{button:'observatory-pattern-summary-trial',label:'今日までの三日分を取る',success:'分かっている日だけで移動平均を作れました',run:patternSummaryTrials.live.run},
  'msf-curve-likelihood':{button:'observatory-curve-fit-trial',label:'正規誤差の尤度を比べる',success:'二変数の回帰を最小二乗で表せました',run:calibrationTrials.likelihood.run},
  'msf-curve-coefficients':{button:'observatory-curve-fit-trial',label:'三つの列の積を計算する',success:'正規方程式から最尤の係数を求められました',run:calibrationTrials.coefficients.run},
  'msf-curve-projection':{button:'observatory-curve-fit-trial',label:'列と残差の内積を調べる',success:'回帰の予測を直交射影として確かめられました',run:calibrationTrials.projection.run},

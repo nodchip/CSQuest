@@ -1255,3 +1255,8 @@ MSF-Statistics:学習成果:KA Core:4d,observatory-curve-fit,検証済み,事前
 MSF-Statistics:学習成果:KA Core:4e,observatory-curve-fit,検証済み,二乗特徴を作る、罰なしと罰ありで係数を求める、新しい測定を予測する札を順に組み立て、両手順を実行して出力を確認する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
 MSF-Statistics:学習成果:KA Core:5d,observatory-curve-fit,検証済み,三本の列が張る空間への直交射影が、分散の等しい正規誤差の最尤予測ベクトルになると判断する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
 MSF-Statistics:学習成果:KA Core:6c,observatory-curve-fit,検証済み,時間の二乗から平均との差を取った列を説明変数にして二次曲線を当てはめ、訓練の範囲外の一例を予測する。,docs/observatory-curve-fit-audit.md,tests/observatory-curve-fit.test.js,実装時の教材照合
+MSF-Statistics:トピック:KA Core:3,observatory-pattern-summary,検証済み,風と明るさの共分散と相関を求める。回帰の依頼で二つの説明変数から最尤と最大事後の係数を求める。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
+MSF-Statistics:トピック:KA Core:4,observatory-pattern-summary,検証済み,相関のあるデータと各方向の分散が等しいデータの圧縮を比べる。中心付きと過去だけの移動平均で、急変の見え方を確かめる。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:4f,observatory-pattern-summary,検証済み,共分散を二つの標準偏差の積で割り、正の相関の強さを散布図と比べる。片方の単位を変えたときの相関も確認する。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:5a,observatory-pattern-summary,検証済み,直交射影の二乗和から、残差の最小化が射影に残る分散の最大化になる過程を選ぶ。共分散行列の固有方向から第一主成分を決める。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
+MSF-Statistics:学習成果:KA Core:5c,observatory-pattern-summary,検証済み,相関のある四点では一方向が分散の８割を保ち、等方的な四点ではどの方向も半分しか保たない。分散の集中具合から次元を減らせる条件を判断する。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合

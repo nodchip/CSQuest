@@ -27,6 +27,7 @@ import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials} from './observatory-wind-records.js';
 import {inferenceTrials} from './observatory-brightness-inference.js';
 import {calibrationTrials} from './observatory-curve-fit.js';
+import {patternSummaryTrials} from './observatory-pattern-summary.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2476,6 +2477,18 @@ export const newEntrances={
    {...scenario('c に対する罰を 14c² とします。罰を掛ける前の c の方程式は 14c = 14。罰の項を加えた目的の傾きが零になるとき、方程式と c の値はどうなりますか？',calibrationTrials.map.choices,[calibrationTrials.map.answer],'c² の罰を加えると、その傾きによって c の対角成分が増えます。'),operationTrial:'msf-curve-map'},
    {...scenario('表の z は、時間 x の二乗から２を引いて作った列でした。これで時間 x に対する曲線を表すとき、係数の当てはめと、まだ見ていない x=3 の予測はどうしますか？',calibrationTrials.polynomial.choices,[calibrationTrials.polynomial.answer],'係数を掛ける前に、時間から二乗の列を作ります。取り置いた時刻にも同じ式を使います。'),operationTrial:'msf-curve-polynomial'},
    {...sequence('最尤推定と最大事後推定を同じ測定値に当てはめます。必要な札を選び、新しい時刻を予測するまでの順に並べましょう。',calibrationTrials.order.choices,calibrationTrials.order.answer,'特徴を作る、係数を求める、取り置いた時刻を予測する、という順に考えます。'),operationTrial:'msf-curve-order'},
+  ]},
+ 'observatory-pattern-summary':{region:'observatory',title:'風と光の記録から変化を残す',goal:'風と明るさの関係を調べ、記録をまとめても残したい変化を選ぶ',person:'sena',
+  endingAlt:'セナと仲間が観測所の窓辺で風と光の記録を並べ、金色のひもで傾向を表す',
+  intro:'風の強さと、そのときの水晶の明るさを測ったよ。二つを一つの目盛りにまとめられるかな。急に風が強くなった日の記録がどう見えるかも確かめたいんだ。',
+  lesson:'相関は、二つの量の直線的な関係の強さと向きを表します。主成分分析は、データの分散をよく保つ方向へ写し、少ない値で元の記録を表す方法です。移動平均は近くの観測をまとめるので、短い変化が小さく見えることがあります。',
+  scenarios:[
+   {...scenario('風と明るさの平均をそれぞれ引きました。二つの値の組は (−3,−1)、(−1,−3)、(1,3)、(3,1) です。偏差の積の平均は３、分散はどちらも５。相関と、その意味を選びましょう。',patternSummaryTrials.correlation.choices,[patternSummaryTrials.correlation.answer],'共分散を、各量の標準偏差を掛けた値で割ります。'),operationTrial:'msf-pattern-correlation'},
+   {...scenario('中心化した点を一本の軸へ直角に写し、元の記録を再現したいです。主成分分析で、どの量が小さくなるように軸を選びますか？',patternSummaryTrials.objective.choices,[patternSummaryTrials.objective.answer],'元の点と写した点の差が残差です。中心から写した点までと、残差の二つは直交します。'),operationTrial:'msf-pattern-objective'},
+   {...scenario('同じ四点を右上がり、横、右下がりの軸に写します。共分散行列の対角は５と５、左下と右上は３と３。元の座標を再現する平均二乗誤差が一番小さい軸はどれですか？',patternSummaryTrials.directions.choices,[patternSummaryTrials.directions.answer],'各方向に残る分散を、元の分散二つを合わせた値から引きます。'),operationTrial:'msf-pattern-directions'},
+   {...scenario('別の日の記録は、中心を引くと (−2,−2)、(−2,2)、(2,−2)、(2,2) でした。二つの分散が同じで共分散が零です。このデータを一本に写すとき、どの向きならよく再現できますか？',patternSummaryTrials.isotropic.choices,[patternSummaryTrials.isotropic.answer],'縦、横、斜めに広がりを比べます。共分散行列の二つの固有値が同じだとどうなるか考えます。'),operationTrial:'msf-pattern-isotropic'},
+   {...scenario('今度は風の記録を日付順に並べます。２、２、２、８、２、２、２でした。４日目を中心に、３日と５日の幅で別々に移動平均を取ります。真ん中の値はどう変わりますか？',patternSummaryTrials.smoothing.choices,[patternSummaryTrials.smoothing.answer],'８を含む３日分、５日分をそれぞれ足して、日数で割ります。'),operationTrial:'msf-pattern-smoothing'},
+   {...scenario('観測所は毎日、その日の終わりに風の知らせを出します。今日の知らせに、見たばかりの風をならした値を入れるとき、どの計算なら今日中にできますか？',patternSummaryTrials.live.choices,[patternSummaryTrials.live.answer],'知らせを書く時点までに観測できる範囲だけを使います。'),operationTrial:'msf-pattern-live'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
