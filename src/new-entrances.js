@@ -4359,7 +4359,7 @@ export const newEntrances={
   lesson:'事前コンパイルは実行前に対象向けの命令を作ります。インタプリタは実行しながら木や命令を読みます。JITは実行中の情報を使い、よく使う処理をその場で翻訳できます。翻訳の準備、繰り返しの回数、必要な記憶、前提が変わる場合を比べて方式を選びます。',
   scenarios:[
    {...scenario('事前コンパイル、インタプリタ、JITでは、どこで翻訳し、どの形を実行しますか？',workshopExecutionPlansTrials.models.choices,[workshopExecutionPlansTrials.models.answer],'配る前、読み進めるとき、何度か実行したあとを分けます。'),operationTrial:'fpl-workshop-execution-plans-models'},
-   {...scenario('解釈なら1回5、事前翻訳に10と読み込み2が要り実行は1回1、JITは最初の3回を解釈して4回目から翻訳費用4と実行1を使います。1回だけの費用はどうなりますか？',workshopExecutionPlansTrials.costs.choices,[workshopExecutionPlansTrials.costs.answer],'事前翻訳を使う人が行う場合と、済んだものを受け取る場合も分けます。'),operationTrial:'fpl-workshop-execution-plans-costs'},
+   {...scenario('解釈なら1回5、事前翻訳に10と読み込み2が要り実行は1回1、JITは最初の3回を解釈し、4回目に一度だけ翻訳費用4を払います。4回目からは1回につき実行費用1です。1回だけの費用はどうなりますか？',workshopExecutionPlansTrials.costs.choices,[workshopExecutionPlansTrials.costs.answer],'事前翻訳を使う人が行う場合と、済んだものを受け取る場合も分けます。'),operationTrial:'fpl-workshop-execution-plans-costs'},
    {...scenario('工房で何度も回す計算と、一度だけ読み、すぐ終える計算があります。どんな条件を比べる必要がありますか？',workshopExecutionPlansTrials.needs.choices,[workshopExecutionPlansTrials.needs.answer],'初めに費用を払う時点、実行環境、使う記憶に注目します。'),operationTrial:'fpl-workshop-execution-plans-needs'},
    {...scenario('同じ形の箱を何度も渡してから、装飾欄が増えた箱を渡しました。最適化された処理は、どのように結果を保ちますか？',workshopExecutionPlansTrials.jit.choices,[workshopExecutionPlansTrials.jit.answer],'いつ速い処理を使ってよいか、その条件から外れた場合を考えます。'),operationTrial:'fpl-workshop-execution-plans-jit'},
   ]},
