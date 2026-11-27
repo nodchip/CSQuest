@@ -868,3 +868,7 @@ SEP-Context:topic:cs-core:3,guide-civic-review,docs/guide-civic-review-audit.md,
 SEP-Context:outcome:cs-core:3,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
 SEP-Context:outcome:ka-core:6,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
 SEP-Context:outcome:ka-core:7,guide-civic-review,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,docs/guide-civic-review-audit.md
+SEP-Context:topic:ka-core:5,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
+SEP-Context:topic:ka-core:6,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
+SEP-Context:outcome:ka-core:10,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md
+SEP-Context:outcome:ka-core:11,guide-network-access,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,docs/guide-network-access-audit.md

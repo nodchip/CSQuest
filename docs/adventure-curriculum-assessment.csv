@@ -1441,3 +1441,7 @@ SEP-Context:トピック:CS Core:3,guide-civic-review,検証済み,支援の本�
 SEP-Context:学習成果:CS Core:3,guide-civic-review,検証済み,支援を受ける目的や生活・接続・窓口、誤って本人を通さない影響、地域の制度と監督が設計にどう関係するかを選ぶ。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:6,guide-civic-review,検証済み,行政から住民への公開、住民から行政への意見や申請、住民同士の相談と、それぞれの公開範囲を対応づける。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
 SEP-Context:学習成果:KA Core:7,guide-civic-review,検証済み,支援と投票それぞれで、アクセス・秘密・独立した確認・訂正と、停止時の手段を比較する。,docs/guide-civic-review-audit.md,tests/guide-civic-review.test.js,実装時の教材照合
+SEP-Context:トピック:KA Core:5,guide-network-access,検証済み,回線の供給、掲示とデータの管理、AI のモデルと計算基盤を区別し、広がる時の集中、切り替えと記録の移し方を調べる。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
+SEP-Context:トピック:KA Core:6,guide-network-access,検証済み,実際の都市・農村、所得区分の利用推計を読み、料金、機器、技能、言葉や安全など格差が重なる条件と代替手段を調べる。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
+SEP-Context:学習成果:KA Core:10,guide-network-access,検証済み,接続の異なる町と村、所得区分の推計を比較し、学び、仕事、行政手続、文化の発信と参加に使える条件を選ぶ。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合
+SEP-Context:学習成果:KA Core:11,guide-network-access,検証済み,情報を得る、意見を表明する、学ぶ、社会に参加する機会と接続を関係づけ、具体的な義務は適用される制度に沿って確認する。,docs/guide-network-access-audit.md,tests/guide-network-access.test.js,実装時の教材照合

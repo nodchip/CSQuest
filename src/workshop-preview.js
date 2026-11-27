@@ -74,6 +74,7 @@ import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
+import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4981,6 +4982,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-network-access-use':{button:'guide-network-access-trial',label:'利用の推計と地域の違いを読む',success:'集計で分かることと住民ごとの事情を区別できました',run:guideNetworkAccessTrials.use.run,draw:drawNoticeLogicTable},
+ 'sep-guide-network-access-barriers':{button:'guide-network-access-trial',label:'回線だけでは分からない使いにくさを調べる',success:'人や地域によって条件が重なることを確かめられました',run:guideNetworkAccessTrials.barriers.run},
+ 'sep-guide-network-access-opportunities':{button:'guide-network-access-trial',label:'接続が暮らしの機会に関わることを調べる',success:'地域をまたいでどんな機会が変わるかを比べられました',run:guideNetworkAccessTrials.opportunities.run,draw:drawNoticeLogicTable},
+ 'sep-guide-network-access-control':{button:'guide-network-access-trial',label:'接続、記録、計算を管理する仕事を比べる',success:'サービスが広がるときにどこへ管理が集まるかを考えられました',run:guideNetworkAccessTrials.control.run,draw:drawNoticeLogicTable},
+ 'sep-guide-network-access-resilience':{button:'guide-network-access-trial',label:'サービスを移す条件と、止まった時の手段を調べる',success:'記録を保ち、別の手段で知らせを続ける条件を選べました',run:guideNetworkAccessTrials.resilience.run,draw:drawNoticeLogicTable},
+ 'sep-guide-network-access-rights':{button:'guide-network-access-trial',label:'接続が情報と参加の権利に関わる理由を考える',success:'つながることが権利を行使する機会に関わると確かめられました',run:guideNetworkAccessTrials.rights.run},
+ 'sep-guide-network-access-commitment':{button:'guide-network-access-trial',label:'つながりにくい人にも選べる手段を用意する',success:'知らせを受け取り、返事を届ける方法を確保できました',run:guideNetworkAccessTrials.commitment.run,draw:drawNoticeLogicTable},
+
  'sep-guide-civic-review-communication':{button:'guide-civic-review-trial',label:'誰が何を伝えるかを確かめる',success:'公の知らせ、相談、本人の手続を分けて選べました',run:guideCivicReviewTrials.communication.run,draw:drawNoticeLogicTable},
  'sep-guide-civic-review-service':{button:'guide-civic-review-trial',label:'現地で申込みにかかる手順と条件を調べる',success:'住民の事情と、支援を受ける目的に合う条件を見つけられました',run:guideCivicReviewTrials.service.run,draw:drawNoticeLogicTable},
  'sep-guide-civic-review-biometric':{button:'guide-civic-review-trial',label:'二種類の誤りを割合で比べる',success:'本人と別人について、間違え方と割合を区別できました',run:guideCivicReviewTrials.biometric.run,draw:drawNoticeLogicTable},

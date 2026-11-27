@@ -74,6 +74,7 @@ import {guideContextDirectionsTrials} from './guide-context-directions.js';
 import {guideNoticeExposureTrials} from './guide-notice-exposure.js';
 import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
+import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3102,6 +3103,19 @@ export const newEntrances={
    {...scenario('顔の照合や AI の提案を、支援を受けられる人の判断にも使う案が出ています。機械が誤った場合でも、誰が何を確認し、本人は何ができますか？',guideCivicReviewTrials.review.choices,[guideCivicReviewTrials.review.answer],'本人を確認する仕事と、支援の条件を確認する仕事を考えます。'),operationTrial:'sep-guide-civic-review-review'},
    {...scenario('町の投票で選択を画面に表示して、機械で数えることを考えています。誰に投票したかを秘密にして、記録と集計を確かめるには何を調べますか？',guideCivicReviewTrials.ballots.choices,[guideCivicReviewTrials.ballots.answer],'本人が投票の記録を確かめられることと、後で独立して点検できることを考えます。'),operationTrial:'sep-guide-civic-review-ballots'},
    {...scenario('道具がある場合と止まった場合を含め、支援の申込みと投票に使う仕組みを比べます。町はどんな結果と対応を確認しておくとよいでしょうか？',guideCivicReviewTrials.compare.choices,[guideCivicReviewTrials.compare.answer],'誰が使えるか、誤りや通信の問題が起きた時、誰が調べられるかを考えます。'),operationTrial:'sep-guide-civic-review-compare'},
+  ]},
+ 'guide-network-access':{region:'guide',title:'遠い地区にも町の知らせを届ける',goal:'住む場所で違う接続の条件と、知らせや意見を届けられる方法を確かめる',person:'marta',
+  endingAlt:'山あいの集落で住民が新しい連絡台と紙の地図を使い、マルタが窓口で説明を聞く',
+  intro:'町では道の知らせを遠くまで伝えられるようになりました。でも山の村では回線や端末が足りず、しばらくしか使えないことがあります。町が使う記録や遠くの計算を、誰がどんな条件で用意しているかも確かめます。',
+  lesson:'デジタル格差は、場所だけでなく、費用、道具、技能、言葉や安心して使える条件にも関わります。回線、情報、計算や AI の基盤を誰が扱うかを見ます。つながることで学んだり、情報や意見を受け渡したりできるように、接続と別の手段の両方を整えます。',
+  scenarios:[
+   {...scenario('ITU の2025年の推計で、都市部と農村部のインターネット利用の割合を比べます。世界の数字で何が分かり、地域ごとには何を調べ直しますか？',guideNetworkAccessTrials.use.choices,[guideNetworkAccessTrials.use.answer],'何人が利用したかという集計です。すべての地域が同じとは限りません。'),operationTrial:'sep-guide-network-access-use'},
+   {...scenario('山の村では回線はあっても料金が高く、家の端末を自由に使える人ばかりではないと聞きました。何を確かめますか？',guideNetworkAccessTrials.barriers.choices,[guideNetworkAccessTrials.barriers.answer],'回線のほか、料金、道具、言葉、安心して使える条件を考えます。'),operationTrial:'sep-guide-network-access-barriers'},
+   {...scenario('離れた町と山の村で、家から使える道具や、学びや公の手続の機会が違います。どんな影響を比べますか？',guideNetworkAccessTrials.opportunities.choices,[guideNetworkAccessTrials.opportunities.answer],'使う数に加え、用事を済ませたり、意見を伝えたりできる機会を見ます。'),operationTrial:'sep-guide-network-access-opportunities'},
+   {...scenario('新しい仕組みは多くの人に使われ、回線の提供者、掲示を管理する会社、遠くの計算を貸す工房が関わっています。何を誰が決めているか、どう調べますか？',guideNetworkAccessTrials.control.choices,[guideNetworkAccessTrials.control.answer],'接続と、何が見えるか、誰が計算できるかはそれぞれ違います。'),operationTrial:'sep-guide-network-access-control'},
+   {...scenario('町の掲示を別の会社に移す場合、資料を持ち出せるか分かりません。小さな村では他の回線が選べるとは限りません。何を先に試しますか？',guideNetworkAccessTrials.resilience.choices,[guideNetworkAccessTrials.resilience.answer],'費用や会社の選択、記録の移し方と、回線が止まった時の案内を考えます。'),operationTrial:'sep-guide-network-access-resilience'},
+   {...scenario('インターネットで町の情報や学校の資料を読み、住民が意見を伝えます。接続できることが、人の権利に関わると説明するなら、どんな理由になりますか？',guideNetworkAccessTrials.rights.choices,[guideNetworkAccessTrials.rights.answer],'権利を実際に使うために必要なものと、地域で適用される制度を考えます。'),operationTrial:'sep-guide-network-access-rights'},
+   {...scenario('今度は、声が届きにくい地区にも知らせや意見を伝える機会を広げます。便利さを保ちつつ、今の案を利用できない人にはどんな手段を残しますか？',guideNetworkAccessTrials.commitment.choices,[guideNetworkAccessTrials.commitment.answer],'接続する条件と、その手段がなくてもできることを考えます。'),operationTrial:'sep-guide-network-access-commitment'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
