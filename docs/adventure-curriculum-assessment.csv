@@ -1517,3 +1517,5 @@ SEP-DEIA:学習成果:KA Core:10,guide-structural-routes,検証済み,予算内�
 SEP-DEIA:トピック:KA Core:7,guide-computing-contributors,検証済み,計算部門の運営と電子計算、同時編集、通信網の三例で、課題や共同の仕事を比較,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,実装時の教材照合
 SEP-DEIA:学習成果:KA Core:8,guide-computing-contributors,検証済み,職務、論文や組織の資料、実際に解いた課題、後に使う人への影響を読み、展示の説明を選択,docs/guide-computing-contributors-audit.md,tests/guide-computing-contributors.test.js,実装時の教材照合
 SEP-DEIA:トピック:KA Core:9,guide-festival-cultures,検証済み,時間帯・日付・言葉・記号・写真や名前・発言の慣習を区別し、異なる地域や個人が案内を利用し、設計の判断に参加できる条件を比較,docs/guide-festival-cultures-audit.md,tests/guide-festival-cultures.test.js,実装時の教材照合
+SEP-Security:トピック:CS Core:2,guide-trusted-reports,検証済み,確認済みの窓口、不審な連絡と実被害、注文や本人の利用回復、記録と訂正を比べる,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,実装時の教材照合
+SEP-Security:学習成果:CS Core:1,guide-trusted-reports,検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,docs/guide-trusted-reports-audit.md,tests/guide-trusted-reports.test.js,実装時の教材照合

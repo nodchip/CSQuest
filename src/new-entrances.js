@@ -96,6 +96,7 @@ import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
+import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3478,6 +3479,18 @@ export const newEntrances={
    {...scenario('祭りを記録するため、旅人の名前と写真を案内に載せる話が出ました。どんなことを誰と決めますか？',guideFestivalCulturesTrials.context.choices,[guideFestivalCulturesTrials.context.answer],'主催する側だけで決めず、載る人が選べる条件を考えます。'),operationTrial:'sep-guide-festival-cultures-context'},
    {...scenario('町で作った色や絵に、違う意味を感じた旅人がいます。案内を直すところまで誰と進めますか？',guideFestivalCulturesTrials.voices.choices,[guideFestivalCulturesTrials.voices.answer],'暮らす土地や使う道具が異なる人が、考えや提案を伝えられるようにします。'),operationTrial:'sep-guide-festival-cultures-voices'},
    {...scenario('現地の人と決めた案内を、次の祭りにも使います。どんな使い方と参加の機会を確かめますか？',guideFestivalCulturesTrials.decision.choices,[guideFestivalCulturesTrials.decision.answer],'案内を読めること、意見を伝えること、その意見が決定に届くことを比べます。'),operationTrial:'sep-guide-festival-cultures-decision'},
+  ]},
+ 'guide-trusted-reports':{region:'guide',title:'町に届いた知らせを別の窓口で確かめる',goal:'疑わしい知らせを確かめ、影響を受けた人がいつもの窓口を使えるようにしよう。',person:'marta',
+  endingAlt:'花の町の窓口で旅人がマルタと係に届けられた知らせを見せ、広場では正しい掲示を人々が読んでいる',
+  intro:'町の人から、出した覚えのない注文や知らせが届いたと相談されました。マルタと記録を調べ、人の名前で届いた依頼をどう確かめるか、影響を受けた人に何を知らせるかを考えましょう。',
+  lesson:'町の窓口で、不審な知らせを普段の連絡先から確かめられるようになりました。影響を受けた人は、記録を確認しながら注文や案内を訂正する手続きを進められます。',
+  scenarios:[
+   {...scenario('本人確認の合言葉を求める知らせが来ました。どこへ、どう確認しますか？',guideTrustedReportsTrials.verify.choices,[guideTrustedReportsTrials.verify.answer],'受け取った知らせとは別に、信頼して使ってきた連絡先を探します。'),operationTrial:'sep-guide-trusted-reports-verify'},
+   {...scenario('三人に届いた知らせと窓口の記録があります。係は何を区別して調べますか？',guideTrustedReportsTrials.distinguish.choices,[guideTrustedReportsTrials.distinguish.answer],'見知らぬ依頼を受けること、誰かの名が使われること、実際に被害が起きることを分けます。'),operationTrial:'sep-guide-trusted-reports-distinguish'},
+   {...scenario('2020年7月の Twitter の事件で、だまされたのはどんな人で、どんな影響が広がりましたか？',guideTrustedReportsTrials.history.choices,[guideTrustedReportsTrials.history.answer],'アカウントの持ち主と、そこから出た知らせを受け取った人に分けて考えます。'),operationTrial:'sep-guide-trusted-reports-history'},
+   {...scenario('自分で送っていない注文が見つかりました。本人がまた安心して窓口を使うために何をしますか？',guideTrustedReportsTrials.recovery.choices,[guideTrustedReportsTrials.recovery.answer],'やめてもらう処理、保存したい記録、本人が取り戻すものを分けます。'),operationTrial:'sep-guide-trusted-reports-recovery'},
+   {...scenario('他の人も、本人が出していない知らせを見ています。係は何を伝えますか？',guideTrustedReportsTrials.inform.choices,[guideTrustedReportsTrials.inform.answer],'正しい案内を確認できる手段と、被害があったときの連絡先を考えます。'),operationTrial:'sep-guide-trusted-reports-inform'},
+   {...scenario('次に同じような相談があったとき、町では何を見直しておきますか？',guideTrustedReportsTrials.review.choices,[guideTrustedReportsTrials.review.answer],'住民が確認する方法のほか、窓口の人が扱える範囲や、回復の準備も考えます。'),operationTrial:'sep-guide-trusted-reports-review'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

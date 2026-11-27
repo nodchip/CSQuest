@@ -96,6 +96,7 @@ import {guideLearningRoutesTrials} from './guide-learning-routes.js';
 import {guideStructuralRoutesTrials} from './guide-structural-routes.js';
 import {guideComputingContributorsTrials} from './guide-computing-contributors.js';
 import {guideFestivalCulturesTrials} from './guide-festival-cultures.js';
+import {guideTrustedReportsTrials} from './guide-trusted-reports.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -5010,6 +5011,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-trusted-reports-verify':{button:'guide-trusted-reports-trial',label:'いつもの窓口で依頼を確かめる',success:'依頼の送り主を別の経路で確かめ、知らせを係に届けられました。',run:guideTrustedReportsTrials.verify.run,draw:drawNoticeLogicTable},
+ 'sep-guide-trusted-reports-distinguish':{button:'guide-trusted-reports-trial',label:'知らせの内容と被害の記録を比べる',success:'確かめた記録を、届いた内容や実際の被害に分けられました。',run:guideTrustedReportsTrials.distinguish.run,draw:drawNoticeLogicTable},
+ 'sep-guide-trusted-reports-history':{button:'guide-trusted-reports-trial',label:'実際の事件の影響を調べる',success:'アカウントの利用を失うことと、受け手が誤って行動することを区別できました。',run:guideTrustedReportsTrials.history.run,draw:drawNoticeLogicTable},
+ 'sep-guide-trusted-reports-recovery':{button:'guide-trusted-reports-trial',label:'注文と本人の利用を回復する',success:'さらに起きる被害を抑え、記録を残して回復を頼める手順を確認しました。',run:guideTrustedReportsTrials.recovery.run,draw:drawNoticeLogicTable},
+ 'sep-guide-trusted-reports-inform':{button:'guide-trusted-reports-trial',label:'正しい知らせを別の経路で届ける',success:'必要な人が本物の知らせと相談先を確かめられるようになりました。',run:guideTrustedReportsTrials.inform.run},
+ 'sep-guide-trusted-reports-review':{button:'guide-trusted-reports-trial',label:'町の確認と回復の手順を見直す',success:'住民が報告しやすく、係が知らせを訂正して回復を進める仕組みができました。',run:guideTrustedReportsTrials.review.run,draw:drawNoticeLogicTable},
+
  'sep-guide-festival-cultures-timing':{button:'guide-festival-cultures-trial',label:'同じ瞬間を別の時間帯で確かめる',success:'同じ祭りでも、地域によって日付と時刻の表示が異なると分かりました。',run:guideFestivalCulturesTrials.timing.run,draw:drawNoticeLogicTable},
  'sep-guide-festival-cultures-format':{button:'guide-festival-cultures-trial',label:'日付の表し方を比べる',success:'表示方法の違いで、意味が分からなくなる場合を確認しました。',run:guideFestivalCulturesTrials.format.run,draw:drawNoticeLogicTable},
  'sep-guide-festival-cultures-context':{button:'guide-festival-cultures-trial',label:'公開と参加の希望を聞く',success:'名前や写真を出すことと、集いに参加することを分けられました。',run:guideFestivalCulturesTrials.context.run,draw:drawNoticeLogicTable},

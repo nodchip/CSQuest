@@ -3429,7 +3429,7 @@ SEP-Professional-Ethics:学習成果:KA Core:12,SEP,SEP-Professional-Ethics,学�
 SEP-Professional-Ethics:学習成果:KA Core:13,SEP,SEP-Professional-Ethics,学習成果,KA Core,13,人間工学と健康,ゲーム内の代替評価を検証済み,首・手首の負担、明かりの反射、長く同じ姿勢をとる影響を、台の調整と作業の分け方に対応づける。,coverage-sep-professional-ethics.md,41,原典照合結果は監査記録参照
 SEP-Professional-Ethics:学習成果:KA Core:14,SEP,SEP-Professional-Ethics,学習成果,KA Core,14,市場投入の速さと品質基準の問題,ゲーム内の代替評価を検証済み,祭りの期限を前に、公開延期または制約つきの試行を、既存案内、安全の確認、費用や日程の共有とともに選ぶ。,coverage-sep-professional-ethics.md,42,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:1,SEP,SEP-Security,トピック,CS Core,1,コンピュータ犯罪、法的救済、被害者・社会への影響,部分,986で WannaCry による医療サービスへの影響を公的報告から読む。法的救済や一般の社会的影響は未評価。,coverage-sep-security.md,9,原典照合結果は監査記録参照
-SEP-Security:トピック:CS Core:2,SEP,SEP-Security,トピック,CS Core,2,ソーシャルエンジニアリング、詐欺、なりすましと回復,部分,依頼365で合言葉を求める偽の伝令と正規の連絡を別経路で確認。実際の被害回復は未対応,coverage-sep-security.md,10,原典照合結果は監査記録参照
+SEP-Security:トピック:CS Core:2,SEP,SEP-Security,トピック,CS Core,2,ソーシャルエンジニアリング、詐欺、なりすましと回復,検証済み,確認済みの窓口、不審な連絡と実被害、注文や本人の利用回復、記録と訂正を比べる,coverage-sep-security.md,10,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:3,SEP,SEP-Security,トピック,CS Core,3,サイバーテロ、犯罪目的の侵入、ハクティビズム,部分,1195で金銭要求・政治的主張・住民への脅しを架空の報告で比較。法的認定、実事件や各概念の全範囲は未評価。,coverage-sep-security.md,11,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:4,SEP,SEP-Security,トピック,CS Core,4,マルウェア、ウイルス、ワーム,部分,985で感染した札の実行、自力で広がる模型、偽装された道具を比較。実例の調査、実機の検知や回復は未評価。,coverage-sep-security.md,12,原典照合結果は監査記録参照
 SEP-Security:トピック:CS Core:5,SEP,SEP-Security,トピック,CS Core,5,重要インフラへの攻撃,部分,986で英国の医療サービスへの影響と報告の限界を確認。他の重要インフラや実際の対応は未評価。,coverage-sep-security.md,13,原典照合結果は監査記録参照
@@ -3438,7 +3438,7 @@ SEP-Security:トピック:KA Core:7,SEP,SEP-Security,トピック,KA Core,7,犯�
 SEP-Security:トピック:KA Core:8,SEP,SEP-Security,トピック,KA Core,8,方針と変更・遵守の課題,部分,987で合言葉の漏えい時の変更と職員への説明・情報の範囲を扱う。組織での方針導入や遵守の実践は未評価。,coverage-sep-security.md,16,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:9,SEP,SEP-Security,トピック,KA Core,9,ライフサイクル全体の安全への責任,部分,依頼360で不具合を報告・検査する固定例。ライフサイクル全体は未対応,coverage-sep-security.md,17,原典照合結果は監査記録参照
 SEP-Security:トピック:KA Core:10,SEP,SEP-Security,トピック,KA Core,10,国際法・地域法と交差,未照合,対応例を要照合。,coverage-sep-security.md,18,原典照合結果は監査記録参照
-SEP-Security:学習成果:CS Core:1,SEP,SEP-Security,学習成果,CS Core,1,社会的影響のあるコンピュータ犯罪や社会工学の実例,部分,986で2017年の WannaCry に関する公的報告を読む。独立した実例調査や自由な説明は未評価。,coverage-sep-security.md,24,原典照合結果は監査記録参照
+SEP-Security:学習成果:CS Core:1,SEP,SEP-Security,学習成果,CS Core,1,社会的影響のあるコンピュータ犯罪や社会工学の実例,ゲーム内の代替評価を検証済み,2020年7月の Twitter の事件で影響を受けたアカウントと、詐欺の知らせを受け取った人を区別し、社会への影響を選ぶ,coverage-sep-security.md,24,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:2,SEP,SEP-Security,学習成果,CS Core,2,コンピュータ犯罪に適用される法律の課題,部分,1315で米国 CFAA の一文言について Van Buren 判決と架空の権限・利用目的を比較。複数法域・法の全要件・実事件の判断は未評価。,coverage-sep-security.md,25,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:3,SEP,SEP-Security,学習成果,CS Core,3,各種攻撃の動機と影響,部分,1195で要求・声明と影響を区別する４例。依頼362の停止は原因不明であり、攻撃の動機や影響の例としては扱えない。実際の動機や一般的分析は未評価。,coverage-sep-security.md,26,原典照合結果は監査記録参照
 SEP-Security:学習成果:CS Core:4,SEP,SEP-Security,学習成果,CS Core,4,アクセスの悪用や侵害の倫理・法律,部分,1315で架空の閲覧権限・私的利用・未知の事実を区別し、一つの米国判決の範囲を確認。1316で役割と場所の認可が利用目的を判別しない模型を操作。一般の倫理判断や適法性は未評価。,coverage-sep-security.md,27,原典照合結果は監査記録参照
