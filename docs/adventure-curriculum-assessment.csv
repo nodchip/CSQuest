@@ -1793,3 +1793,6 @@ FPL-Functional:トピック:KA Core:5,workshop-mold-and-mirror,検証済み,Rust
 FPL-OOP:トピック:KA Core:12,workshop-mold-and-mirror,検証済み,操作情報を実物から取得し、署名の違う相手に合わせて入力の札を生成し直す。,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,実装時の教材照合
 FPL-Functional:トピック:Non-core:9,workshop-waiting-equations,検証済み,関数を等式で計算して、規則に合う変数束縛の探索、待機、計算した値の一致へつなげる。,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,実装時の教材照合
 FPL-Functional:学習成果:Non-core:12,workshop-waiting-equations,検証済み,同じ種と灯りの条件を、規則に合わせた探索、値が決まるまで待つ計算、値まで評価してからの一致で比較する。,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:2b,workshop-inherited-tools,検証済み,要件に合わせて根と専用の子を選び、再利用する点検と機能の組合せを階層に置く。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:4,workshop-inherited-tools,検証済み,親を一つまたは複数持つ子の定義と、メソッドの探索・上書き・協調呼出しを試す。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合
+FPL-OOP:学習成果:CS Core:3,workshop-inherited-tools,検証済み,三つの継承関係を選び、共通の点検と両親の処理が期待どおりに呼ばれることを検査する。,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,実装時の教材照合

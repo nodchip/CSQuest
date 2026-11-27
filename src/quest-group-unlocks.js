@@ -49,7 +49,8 @@ const chains={
   ['programs-as-data'],
   ['machine-workshop'],
   ['runtime-craft'],
-  ['functional-machines']
+  ['functional-machines'],
+  ['object-design']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

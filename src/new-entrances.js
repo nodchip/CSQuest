@@ -50,6 +50,7 @@ import {workshopGatheredLanternsTrials} from './workshop-gathered-lanterns.js';
 import {workshopSharedMailboxTrials} from './workshop-shared-mailbox.js';
 import {workshopMoldAndMirrorTrials} from './workshop-mold-and-mirror.js';
 import {workshopWaitingEquationsTrials} from './workshop-waiting-equations.js';
+import {workshopInheritedToolsTrials} from './workshop-inherited-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4564,6 +4565,16 @@ export const newEntrances={
    {...scenario('別の職人がSを決める予定です。その前に glow(S) の計算を頼まれました。まだ分からない場合と、値が届いた場合をどう扱いますか？',workshopWaitingEquationsTrials.wait.choices,[workshopWaitingEquationsTrials.wait.answer],'いつ答えが決まるかと、条件に合う種が存在するかを分けます。'),operationTrial:'fpl-workshop-waiting-equations-wait'},
    {...scenario('glow(Wet) と2は、見た目の形が異なります。二つに同じ値があるかは、どこまで調べますか？',workshopWaitingEquationsTrials.unification.choices,[workshopWaitingEquationsTrials.unification.answer],'呼び出しの形と、等式で計算した後の値を比べます。'),operationTrial:'fpl-workshop-waiting-equations-unification'},
    {...scenario('0、1、2の数をそれぞれ求めます。どの数なら、条件を満たす種を選べますか？',workshopWaitingEquationsTrials.solutions.choices,[workshopWaitingEquationsTrials.solutions.answer],'両方の規則で作れる値を、一つずつ目的の数と比べます。'),operationTrial:'fpl-workshop-waiting-equations-solutions'},
+  ]},
+ 'workshop-inherited-tools':{region:'workshop',title:'祭りの道具に点検の決まりを受け継がせる',goal:'灯りや記録の道具を組み合わせ、同じ点検が一度だけ行われるしくみを作ろう。',person:'lira',
+  endingAlt:'床に並べた灯りと記録の札が一つの点検台につながり、旅人とリラが祭りの器具を点検する。',
+  intro:'灯りを調整する道具と、記録を付ける道具が必要です。どちらも共通の点検を行い、祭りでは二つの機能を持つ道具も使います。決まりを置く場所を選び、同じ名前の処理をどの順番で呼ぶか確かめましょう。',
+  lesson:'クラス階層では、共通の振る舞いを親に置いて再利用できます。子は同じ名前のメソッドを上書きできます。Python はメソッド解決順を決めて最初の処理を探し、super() はその順の次から処理を探します。親同士が矛盾する順番を要求すると、クラスの定義を拒否します。',
+  scenarios:[
+   {...scenario('Toolは共通の点検、Lightは灯りの調整、Recordは記録を担当します。LightとRecordを別々にも使い、Festivalは両方の機能を使います。必要な継承をすべて選んでください。',workshopInheritedToolsTrials.tree.choices,workshopInheritedToolsTrials.tree.answer,'二つの専用の道具が同じ点検を用い、祭り用の道具はその両方を使います。'),operationTrial:'fpl-workshop-inherited-tools-tree'},
+   {...scenario('LightはToolと同じ名前のメソッドを上書きしました。Lightを呼ぶとどの処理が最初に見つかりますか？',workshopInheritedToolsTrials.override.choices,[workshopInheritedToolsTrials.override.answer],'Lightの操作の後でsuper()を使った場合も考えましょう。'),operationTrial:'fpl-workshop-inherited-tools-override'},
+   {...scenario('FestivalはLight、Recordの順で二つの親を指定します。それぞれの処理はsuper()で先へ渡します。どの順で実行しますか？',workshopInheritedToolsTrials.order.choices,[workshopInheritedToolsTrials.order.answer],'LightとRecordの両方がToolより先です。'),operationTrial:'fpl-workshop-inherited-tools-order'},
+   {...scenario('逆順で作ったMirrorもあります。FestivalとMirrorを親とするConflictは作れますか？',workshopInheritedToolsTrials.clash.choices,[workshopInheritedToolsTrials.clash.answer],'LightとRecordが互いに相手より前に来るよう求めています。'),operationTrial:'fpl-workshop-inherited-tools-clash'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

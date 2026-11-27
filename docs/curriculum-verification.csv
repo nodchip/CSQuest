@@ -1219,3 +1219,6 @@ FPL-Functional:topic:ka-core:5,workshop-mold-and-mirror,docs/workshop-mold-and-m
 FPL-OOP:topic:ka-core:12,workshop-mold-and-mirror,docs/workshop-mold-and-mirror-audit.md,tests/workshop-mold-and-mirror.test.js,docs/workshop-mold-and-mirror-audit.md
 FPL-Functional:topic:non-core:9,workshop-waiting-equations,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,docs/workshop-waiting-equations-audit.md
 FPL-Functional:outcome:non-core:12,workshop-waiting-equations,docs/workshop-waiting-equations-audit.md,tests/workshop-waiting-equations.test.js,docs/workshop-waiting-equations-audit.md
+FPL-OOP:topic:cs-core:2.b,workshop-inherited-tools,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,docs/workshop-inherited-tools-audit.md
+FPL-OOP:topic:cs-core:4,workshop-inherited-tools,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,docs/workshop-inherited-tools-audit.md
+FPL-OOP:outcome:cs-core:3,workshop-inherited-tools,docs/workshop-inherited-tools-audit.md,tests/workshop-inherited-tools.test.js,docs/workshop-inherited-tools-audit.md
