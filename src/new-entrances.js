@@ -1,3 +1,4 @@
+import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,hierarchyAnswer,hierarchySteps} from './forge-memory-latencies.js';
 import {gardenDisplayTrials,panelAnswer,panelPieces,updateAnswer,updateSteps} from './garden-display-controls.js';
@@ -1081,6 +1082,18 @@ export const newEntrances={
    {...scenario('４バイト単位の棚を２枠用意します。共通の棚では、まとまり番号を２で割った余りの枠に置きます。別々の棚では命令とデータに１枠ずつです。命令０、データ８を交互に４回ずつ読むと、確認１ ns とミス時の追加20 ns から平均は？',memoryWorkloadTrials.mixed.choices,[memoryWorkloadTrials.mixed.answer],'番地０と８は共通の棚では同じ枠を使います。１回当たりの平均は、全部の時間を８で割ります。'),operationTrial:'ar-memory-mixed'},
    {...scenario('次は同じ二つの棚で、命令０と命令４を３組読んでから、データ８、命令４を読みます。命令が７回、データが１回です。この列の平均は？',memoryWorkloadTrials.instruction.choices,[memoryWorkloadTrials.instruction.answer],'共通の棚なら命令０と４は別枠に入ります。別々の棚なら命令用は１枠なので、交互に読むと追い出されます。'),operationTrial:'ar-memory-instruction'},
    {...scenario('１つの塔は、発行から届くまで４刻で、同じ塔が次の仕事を受けるまで４刻です。１刻に出せるのは１件。４つの塔があると、住所を４で割った余りが違う要求は別々の塔で進みます。連続した８件の要求をどう比べますか？',memoryWorkloadTrials.banks.choices,[memoryWorkloadTrials.banks.answer],'一つの要求が届くまでの時間と、複数を重ねて運べる量を分けて考えます。'),operationTrial:'ar-memory-banks'},
+  ]},
+ 'forge-memory-maintenance':{region:'forge',title:'記憶の行を開き、次に読む記録を用意する',goal:'記憶にある行を読み書きし、次に使う記録を先に運ぶ場合を考える',person:'akari',
+  endingAlt:'アカリが青い記憶石を並べた行の覆いを閉じ、そばの箱に次に使う石が並んでいる',
+  intro:'道具を速く動かすには、欲しい記録がどの行にあるかを知ることが大事だよ。記憶の行の開き方を確かめよう。次の記録を先に運んでおくと、どうなるかも試したいね。',
+  lesson:'DRAM はバンクに分かれ、開いた行を行バッファに置いて列を読み書きします。別の行を開く前には閉じ、電荷を保つため定期的にリフレッシュします。キャッシュの先読みは、必要な記録が届くまでの待ちを減らせる一方、使わない記録の転送や追い出しを増やすことがあります。',
+  scenarios:[
+   {...sequence('記憶の１つのバンクを使います。どの行も開いていません。行０の列０、列１を順に読み、作業が終わったら行を閉じます。使う札を順に並べましょう。',forgeDramTrials.twice.choices,forgeDramTrials.twice.answer,'列を読む前に行を開きます。同じ行の列を続けて読むときは、開いたままにします。'),operationTrial:'ar-maintenance-twice'},
+   {...sequence('今は行０が開いています。まず行０の列０に42を書き、次に行１の列１を読みます。このバンクでは一度に１つの行を開けます。どの順番で進めますか？',forgeDramTrials.change.choices,forgeDramTrials.change.answer,'開いている行へ書いて、閉じてから次の行を開きます。'),operationTrial:'ar-maintenance-change'},
+   {...sequence('行１が開いています。このバンクは今、記録の電荷を保つリフレッシュが必要です。閉じた状態でリフレッシュを済ませてから、行１の列１を読みます。どの順番で進めますか？',forgeDramTrials.keep.choices,forgeDramTrials.keep.answer,'リフレッシュするバンクの行を閉じ、終わってから必要な行を開き直します。'),operationTrial:'ar-maintenance-keep'},
+   {...scenario('手元の棚にまとまりが２つ入ります。棚は空で、まずまとまり０を読みます。見つからないときだけ、次の番号を追加で先に運ぶ規則なら、どのまとまりを用意しますか？',forgePrefetchTrials.next.choices,[forgePrefetchTrials.next.answer],'最初に要求された０を運びます。０の次に当たる番号が先読みの候補です。'),operationTrial:'ar-maintenance-next'},
+   {...scenario('０・１・０・１・０・１の順で読む仕事と、０・２・０・２・０・２の順で読む仕事があります。棚に入るのは２つ。満杯なら最も長く使っていないものを出し、ミスすると次の番号も先に運ぶと、どんな違いが出ますか？',forgePrefetchTrials.patterns.choices,[forgePrefetchTrials.patterns.answer],'先に届くのは直後の番号だけです。使わないものが棚を占めたときに、あとで必要な記録を残せるかも考えます。'),operationTrial:'ar-maintenance-patterns'},
+   {...scenario('最初の試験では、先読みをすると要求のミスが１回減りました。実際の道具でも待ちが短くなるか、どんな記録を調べますか？',forgePrefetchTrials.interpret.choices,[forgePrefetchTrials.interpret.answer],'要求と先読みの両方が同じ通り道を使います。必要な時点までに運び終わるかも確認します。'),operationTrial:'ar-maintenance-interpret'},
   ]},
  'forge-cooperative-queues':{region:'forge',title:'道具と作業台をゆずり合う',goal:'作業を待つ理由を見分け、順番を工夫して仕事を進める',person:'akari',
   endingAlt:'アカリが旅人に共有の道具を渡し、仲間が鐘を鳴らして次の順番を知らせる',

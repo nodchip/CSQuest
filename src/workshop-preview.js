@@ -1,3 +1,4 @@
+import {forgeDramTrials,forgePrefetchTrials} from './forge-memory-maintenance.js';
 import {drawMemoryComparison,memoryTechnologyMarkup,memoryWorkloadTrials} from './forge-memory-workloads.js';
 import {forgeLatencyTrials,orderForgeHierarchy} from './forge-memory-latencies.js';
 import {assembleGardenPanel,drawGardenPanel,gardenDisplayTrials,simulateGardenRedraw} from './garden-display-controls.js';
@@ -5004,6 +5005,12 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'ar-maintenance-twice':{button:'forge-memory-maintenance-trial',label:'行を開いて二つの列を読む',success:'一つの行を開いたまま二つの列を読めました',run:forgeDramTrials.twice.run},
+ 'ar-maintenance-change':{button:'forge-memory-maintenance-trial',label:'書込みと別の行の読取りを試す',success:'必要な行に切り替えながら読み書きできました',run:forgeDramTrials.change.run},
+ 'ar-maintenance-keep':{button:'forge-memory-maintenance-trial',label:'記録を保ってから読んでみる',success:'リフレッシュ後に元の値を読めました',run:forgeDramTrials.keep.run},
+ 'ar-maintenance-next':{button:'forge-memory-maintenance-trial',label:'選んだまとまりを先に運ぶ',success:'次の要求に備えて手元へ運べました',run:forgePrefetchTrials.next.run},
+ 'ar-maintenance-patterns':{button:'forge-memory-maintenance-trial',label:'先読みを二つの読み方で試す',success:'要求ミスと余分な転送を比べられました',run:forgePrefetchTrials.patterns.run},
+ 'ar-maintenance-interpret':{button:'forge-memory-maintenance-trial',label:'先読みの記録を確かめる',success:'要求のミスと転送、到着の時点を区別できました',run:forgePrefetchTrials.interpret.run},
  'ar-memory-technology':{button:'forge-memory-workloads-trial',label:'三つの置き場所の役割を確かめる',success:'速い棚、主記憶、電源を切っても残る記録を選べました',run:memoryWorkloadTrials.technology.run},
  'ar-memory-address':{button:'forge-memory-workloads-trial',label:'選んだ番地の分け方を調べる',success:'タグ、組、中の位置を見つけました',run:memoryWorkloadTrials.address.run},
  'ar-memory-block':{button:'forge-memory-workloads-trial',label:'１回に運ぶ量を変えて比べる',success:'ミスと転送時間を合わせて比べられました',run:memoryWorkloadTrials.block.run},
