@@ -1191,3 +1191,10 @@ FPL-Run-Time:topic:non-core:11.b,workshop-exchanged-tiles,docs/workshop-exchange
 FPL-Run-Time:topic:non-core:12,workshop-guest-machines,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,docs/workshop-guest-machines-audit.md
 FPL-Run-Time:topic:non-core:13,workshop-guest-machines,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,docs/workshop-guest-machines-audit.md
 FPL-Run-Time:outcome:non-core:6,workshop-guest-machines,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,docs/workshop-guest-machines-audit.md
+FPL-OOP:topic:cs-core:5,workshop-named-methods;workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:topic:cs-core:6,workshop-module-boundaries,docs/workshop-oop-mapping-audit.md,tests/workshop-module-boundaries.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:topic:cs-core:10.a,workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-lamp-dispatch.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:topic:cs-core:10.b,workshop-matching-tools,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:topic:cs-core:10.c,workshop-matching-tools,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:outcome:cs-core:4,workshop-named-methods;workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,docs/workshop-oop-mapping-audit.md
+FPL-OOP:outcome:cs-core:8,workshop-matching-tools;workshop-lamp-dispatch,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,docs/workshop-oop-mapping-audit.md

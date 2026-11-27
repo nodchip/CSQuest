@@ -1765,3 +1765,10 @@ FPL-Run-Time:トピック:Non-core:11b,workshop-exchanged-tiles,検証済み,C�
 FPL-Run-Time:トピック:Non-core:12,workshop-guest-machines,検証済み,クラスのロード・リンク・初期化、型やスタックの検証、各スレッドの枠と共有更新を区別する。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:13,workshop-guest-machines,検証済み,受け取ったWebAssemblyをホストの操作から分け、一つの許可した外部関数だけを渡す。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:6,workshop-guest-machines,検証済み,別の工房から来たコードの内部動作と外部への機能を分け、何も渡さない場合と限定した関数だけを渡す場合を比べる。,docs/workshop-guest-machines-audit.md,tests/workshop-guest-machines.test.js,実装時の教材照合
+FPL-OOP:トピック:CS Core:5,workshop-named-methods;workshop-lamp-dispatch,検証済み,実物の型から上書きと継承を選ぶ。C#では静的なオーバーロードと仮想呼び出しを区別する。,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,既存の操作と原典の照合
+FPL-OOP:トピック:CS Core:6,workshop-module-boundaries,検証済み,成功、扱える例外、上位へ伝播する例外、すべての後始末を追う。個別の例外型に応じて処理する。,docs/workshop-oop-mapping-audit.md,tests/workshop-module-boundaries.test.js,既存の操作と原典の照合
+FPL-OOP:トピック:CS Core:10a,workshop-lamp-dispatch,検証済み,MoonLampを基底型Lampの変数に暗黙に入れて呼び、派生の実装と逆向きの代入の診断を照合。,docs/workshop-oop-mapping-audit.md,tests/workshop-lamp-dispatch.test.js,既存の操作と原典の照合
+FPL-OOP:トピック:CS Core:10b,workshop-matching-tools,検証済み,受け入れる入力と預けたものを戻す約束を比較。事前・事後条件を守るものを置換に用いる。,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,既存の操作と原典の照合
+FPL-OOP:トピック:CS Core:10c,workshop-matching-tools,検証済み,基底のクラス、実装を共有しない共通のインターフェース、型は合っても約束を破る置換を比べる。,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,既存の操作と原典の照合
+FPL-OOP:学習成果:CS Core:4,workshop-named-methods;workshop-lamp-dispatch,検証済み,基本と派生の実物に同じ名前を呼び、上書きと継承の探索経路、変更される状態、返る値を予想し、実行と照合。,docs/workshop-oop-mapping-audit.md,tests/workshop-named-methods.test.js,既存の操作と原典の照合
+FPL-OOP:学習成果:CS Core:8,workshop-matching-tools;workshop-lamp-dispatch,検証済み,上位型で使うこと、実装を引き継ぐこと、契約を満たすことを事例ごとに区別する。,docs/workshop-oop-mapping-audit.md,tests/workshop-matching-tools.test.js,既存の操作と原典の照合
