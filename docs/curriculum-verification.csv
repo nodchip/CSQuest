@@ -1025,3 +1025,5 @@ DM-NoSQL:topic:non-core:8,valley-graph-supplies,docs/valley-graph-supplies-audit
 DM-Modeling:topic:non-core:8.b,valley-graph-supplies,docs/valley-graph-supplies-audit.md,tests/valley-graph-supplies.test.js,docs/valley-graph-supplies-audit.md
 DM-Modeling:topic:non-core:5,valley-spreadsheet-supplies,docs/valley-spreadsheet-supplies-audit.md,tests/valley-spreadsheet-supplies.test.js,docs/valley-spreadsheet-supplies-audit.md
 DM-Modeling:topic:non-core:6.a,valley-object-requests,docs/valley-object-requests-audit.md,tests/valley-object-requests.test.js,docs/valley-object-requests-audit.md
+DM-Modeling:topic:non-core:7,valley-timed-prices,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,docs/valley-timed-prices-audit.md
+DM-Modeling:topic:non-core:8.a,valley-timed-prices,docs/valley-timed-prices-audit.md,tests/valley-timed-prices.test.js,docs/valley-timed-prices-audit.md

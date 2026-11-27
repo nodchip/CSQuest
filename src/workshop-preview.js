@@ -155,6 +155,7 @@ import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
+import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5040,6 +5041,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-timed-prices-atTime':{button:'valley-timed-prices-trial',label:'四件の注文と単価を照合する',success:'同時刻の照合と、その時点で有効な単価を選ぶ照合を区別できました。',run:valleyTimedPricesTrials.atTime.run,draw:drawNoticeLogicTable},
+ 'dm-valley-timed-prices-buckets':{button:'valley-timed-prices-trial',label:'二つの区間の束数と代金を比べる',success:'発生の時刻と単価を使って、遅れた注文を数えられました。',run:valleyTimedPricesTrials.buckets.run,draw:drawNoticeLogicTable},
+ 'dm-valley-timed-prices-window':{button:'valley-timed-prices-trial',label:'注文ごとの累計を表示する',success:'それぞれの行に対応した累計を確かめました。',run:valleyTimedPricesTrials.window.run,draw:drawNoticeLogicTable},
+ 'dm-valley-timed-prices-merge':{button:'valley-timed-prices-trial',label:'この通知で三つの番号を照合する',success:'在庫の更新、追加、変更しない範囲を確認できました。',run:valleyTimedPricesTrials.merge.run,draw:drawNoticeLogicTable},
+
  'dm-valley-object-requests-types':{button:'valley-object-requests-trial',label:'返せる記録と型を比べる',success:'文字や整数の欄と、組織の欄の持ち方を選べました。',run:valleyObjectRequestsTrials.types.run,draw:drawNoticeLogicTable},
  'dm-valley-object-requests-query':{button:'valley-object-requests-trial',label:'三つの問い合わせを比べる',success:'内容のある欄、値が空の欄、選びに含めない欄を分けられました。',run:valleyObjectRequestsTrials.query.run,draw:drawNoticeLogicTable},
  'dm-valley-object-requests-ids':{button:'valley-object-requests-trial',label:'番号の条件による結果を調べる',success:'対象を指定することと、返す欄を選ぶことを区別できました。',run:valleyObjectRequestsTrials.ids.run,draw:drawNoticeLogicTable},

@@ -58,7 +58,7 @@ const chains={
   ['replicajourney','distributedjourney','quorumjourney','twophasejourney'],
   ['record-lifecycle','connected-ledgers','remote-queries','private-counter','restore-audit','record-responsibility','harvest-reports','analysis-methods','analysis-pilot'],
   ['storage-patterns','graph-supplies'],
-  ['model-views']
+  ['model-views','ledgers-in-time']
  ],
  forge:[
   ['lights','numbers','signedlamps','carrysigns','rounding-stones','lampneg','switch'],

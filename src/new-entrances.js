@@ -155,6 +155,7 @@ import {valleyPartitionedStorageTrials} from './valley-partitioned-storage.js';
 import {valleyGraphSuppliesTrials} from './valley-graph-supplies.js';
 import {valleySpreadsheetSuppliesTrials} from './valley-spreadsheet-supplies.js';
 import {valleyObjectRequestsTrials} from './valley-object-requests.js';
+import {valleyTimedPricesTrials} from './valley-timed-prices.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3819,6 +3820,16 @@ export const newEntrances={
    {...scenario('所属先の情報がある場合、ない場合、欄を選ばない場合を比べます。中の欄が必要な要求では、それも選んだ三つの要求を試してください。',valleyObjectRequestsTrials.query.choices,valleyObjectRequestsTrials.query.answer,'所属先が組織なら、その中から必要な欄を選びます。名前だけを要求する場合、所属先の欄は選びません。'),operationTrial:'dm-valley-object-requests-query'},
    {...scenario('どの冒険者を探すかは、どう指定しますか？　番号がない場合、該当する人がいない場合、人が見つかった場合を確かめます。',valleyObjectRequestsTrials.ids.choices,[valleyObjectRequestsTrials.ids.answer],'番号を条件に指定してから、欲しい欄を選びます。'),operationTrial:'dm-valley-object-requests-ids'},
    {...scenario('同じ名前の欄が返りました。所属先の欄がない場合と、値が空の場合をどう読みますか？',valleyObjectRequestsTrials.reflect.choices,[valleyObjectRequestsTrials.reflect.answer],'要求した欄に所属先があったか、誰がその欄を見られるかを考えます。'),operationTrial:'dm-valley-object-requests-reflect'},
+  ]},
+ 'valley-timed-prices':{region:'valley',title:'注文を、その時の単価と結び付ける',goal:'遅れた注文も正しい時間帯に加え、各行の累計と在庫を見直そう。',person:'yuno',
+  endingAlt:'市場で、ユノと旅人が遅れて届いた注文と、注文時に有効な単価の札を照らし合わせる。',
+  intro:'夕方になって朝の注文票が見つかりました。値段は途中で変わっています。売ったときの単価を使い、時間ごとの合計や在庫の更新を確かめましょう。',
+  lesson:'時間でデータを結ぶときは、同時刻で照合するか、そのとき有効だった最新の値を使うかを決めます。集計の区間、時刻が同じ場合の順序も決めます。SQL のウィンドウ関数では元の行を保って累計を添えられます。MERGE で台帳を変えるときは、既存の行に一致したかで操作を選べます。',
+  scenarios:[
+   {...scenario('注文の時刻にそのまま一致する単価がありません。その時に使われた単価はどう選びますか？',valleyTimedPricesTrials.atTime.choices,[valleyTimedPricesTrials.atTime.answer],'注文より後に決まる単価を使わない条件を見ます。'),operationTrial:'dm-valley-timed-prices-atTime'},
+   {...scenario('遅れて届いたDは、発生時刻2の注文です。二つの区間の数量と代金をどう数えますか？',valleyTimedPricesTrials.buckets.choices,[valleyTimedPricesTrials.buckets.answer],'届いた時刻ではなく、売った時刻がどの区間に入るかを見ます。'),operationTrial:'dm-valley-timed-prices-buckets'},
+   {...scenario('元の注文を一行ずつ残し、各行までの束数を添えます。同じ時刻の行もある場合、どう計算しますか？',valleyTimedPricesTrials.window.choices,[valleyTimedPricesTrials.window.answer],'元の行を残して、時刻と注文番号で一行ずつ足します。'),operationTrial:'dm-valley-timed-prices-window'},
+   {...scenario('Aを12束に直し、新しいCを7束にする通知が届きました。通知にないBが3束あるとき、どこをどう変えますか？',valleyTimedPricesTrials.merge.choices,[valleyTimedPricesTrials.merge.answer],'すでにある番号への変更、初めての番号の追加、今回の通知にない行を区別します。'),operationTrial:'dm-valley-timed-prices-merge'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
