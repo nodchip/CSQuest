@@ -1176,7 +1176,7 @@ FPL-Analysis:トピック:Non-core:10,FPL,FPL-Analysis,トピック,Non-core,10,
 FPL-Analysis:トピック:Non-core:11,FPL,FPL-Analysis,トピック,Non-core,11,部分検証と不具合発見,検証済み,未試験の0で割る可能性を見つけ、条件を修正して診断と正常例を再確認し、調べた範囲を選ぶ。,coverage-fpl-analysis.md,16,原典照合結果は監査記録参照
 FPL-Analysis:トピック:Non-core:12,FPL,FPL-Analysis,トピック,Non-core,12,並列化,部分,自動並列化と並行性不具合の解析は子項目を参照。一般の解析は未評価。,coverage-fpl-analysis.md,17,原典照合結果は監査記録参照・親子重複候補
 FPL-Analysis:トピック:Non-core:12a,FPL,FPL-Analysis,トピック,Non-core,12a,自動並列化の解析,検証済み,独立した処理をまとめる例と、依存によりベクトル化を見送った例の診断を読み、安全な判断を選ぶ。,coverage-fpl-analysis.md,18,原典照合結果は監査記録参照
-FPL-Analysis:トピック:Non-core:12b,FPL,FPL-Analysis,トピック,Non-core,12b,並行性不具合の検出,部分,1243で２操作の鍵の共通集合による候補検出と合図による誤警告を比較。一般の検出器、全経路、実言語のメモリモデルは未評価。,coverage-fpl-analysis.md,19,原典照合結果は監査記録参照
+FPL-Analysis:トピック:Non-core:12b,FPL,FPL-Analysis,トピック,Non-core,12b,並行性不具合の検出,検証済み,読書きと鍵の共通集合で競合候補を検出し、正しい合図順序による候補の除外と、Clangの鍵不足の診断を判断する。,coverage-fpl-analysis.md,19,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:1,FPL,FPL-Analysis,学習成果,Non-core,1,データフローグラフと制御フローグラフの違いを説明,ゲーム内の代替評価を検証済み,手順の矢印と定義から使う場所への矢印の両方を、同じプログラムから選ぶ。,coverage-fpl-analysis.md,25,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:2,FPL,FPL-Analysis,学習成果,Non-core,2,健全な非自明解析に近似が必要な理由,ゲーム内の代替評価を検証済み,完全な到達判定の限界と、負を除きながら真の値を含む非自明な区間を比べる。,coverage-fpl-analysis.md,26,原典照合結果は監査記録参照
 FPL-Analysis:学習成果:Non-core:3,FPL,FPL-Analysis,学習成果,Non-core,3,解析の健全性と停止性を論じる,ゲーム内の代替評価を検証済み,有限上限で見逃す例と、拡大して次の更新で同じになる区間、精度を比較する。,coverage-fpl-analysis.md,27,原典照合結果は監査記録参照

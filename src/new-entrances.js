@@ -101,6 +101,7 @@ import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
+import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5116,6 +5117,15 @@ export const newEntrances={
    {...scenario('どちらの作業台で、次の反復が前の反復の書込みを読みますか？',workshopIndependentIterationsTrials.dependencies.choices,[workshopIndependentIterationsTrials.dependencies.answer],'表の作業欄の番号を比べます。'),operationTrial:'fpl-workshop-independent-iterations-dependencies'},
    {...scenario('初めの値をそろえて逆順にも試すと、どちらの結果が同じですか？',workshopIndependentIterationsTrials.reorder.choices,[workshopIndependentIterationsTrials.reorder.answer],'後の反復が読む時点で、前の結果が入っているかを調べます。'),operationTrial:'fpl-workshop-independent-iterations-reorder'},
    {...scenario('コンパイラーが反復をまとめるとき、どの判断が元の結果を保ちますか？',workshopIndependentIterationsTrials.compile.choices,[workshopIndependentIterationsTrials.compile.answer],'反復をまたぐ依存を調べた記録と、先ほどの結果を使います。'),operationTrial:'fpl-workshop-independent-iterations-compile'},
+  ]},
+ 'workshop-lock-evidence':{region:'workshop',title:'二人が記録に触れた順序を調べる',goal:'同じ記録を守る鍵と、書き終わりを伝える合図を使い分けよう。',person:'lira',
+  endingAlt:'二人の職人が記録台で鍵を交わし、隣の台では青い旗で作業の完了を伝える。',
+  intro:'二人が同じ記録を使ったところ、鍵を調べる道具が二つの警告を出しました。一方は、書き終わってから合図を出し、それを受けて読む記録です。何が競合の候補で、何を追加で確かめればよいでしょうか。',
+  lesson:'並行プログラムの検査では、同じ場所への読取りと書込みや、複数の書込みに注目します。鍵の記録は競合を探す手掛かりです。鍵とは別の同期で、書込みが読取りより先に完了すると保証できる場合もあります。',
+  scenarios:[
+   {...scenario('同じ記録を調べます。どちらかが書き、共通の鍵がない組をすべて選びましょう。',workshopLockEvidenceTrials.traces.choices,workshopLockEvidenceTrials.traces.answer,'二人が読むだけの組と、同じ鍵を使う組もあります。'),operationTrial:'fpl-workshop-lock-evidence-traces'},
+   {...scenario('鍵がない二つの組のうち、合図を使う方にはどんな順序の保証がありますか？',workshopLockEvidenceTrials.handoff.choices,[workshopLockEvidenceTrials.handoff.answer],'書き終わってから合図を送り、合図を受けてから読みます。'),operationTrial:'fpl-workshop-lock-evidence-handoff'},
+   {...scenario('鍵が必要と宣言して実行前にも検査すると、何が分かりますか？',workshopLockEvidenceTrials.tool.choices,[workshopLockEvidenceTrials.tool.answer],'調べた鍵の規則、実際に使った同期、検査できる範囲を分けます。'),operationTrial:'fpl-workshop-lock-evidence-tool'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

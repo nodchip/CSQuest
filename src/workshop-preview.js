@@ -101,6 +101,7 @@ import {workshopPossibleBranchesTrials} from './workshop-possible-branches.js';
 import {workshopTwoInspectionsTrials} from './workshop-two-inspections.js';
 import {workshopInterveningCallsTrials} from './workshop-intervening-calls.js';
 import {workshopIndependentIterationsTrials} from './workshop-independent-iterations.js';
+import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5158,6 +5159,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-lock-evidence-traces':{button:'workshop-lock-evidence-trial',label:'鍵の記録から競合の候補を探す',success:'鍵の検査が警告を出す二つを見つけました。',run:workshopLockEvidenceTrials.traces.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lock-evidence-handoff':{button:'workshop-lock-evidence-trial',label:'合図が作る順序を確かめる',success:'実行記録から、書込みが読取りより先だと確認できました。',run:workshopLockEvidenceTrials.handoff.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lock-evidence-tool':{button:'workshop-lock-evidence-trial',label:'検査の警告から確かめる範囲を選ぶ',success:'警告が出た根拠と、この検査で分かる範囲を確かめられました。',run:workshopLockEvidenceTrials.tool.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-independent-iterations-dependencies':{button:'workshop-independent-iterations-trial',label:'反復の読取りと書込みを調べる',success:'前の反復の書込みを読む箇所を特定できました。',run:workshopIndependentIterationsTrials.dependencies.run,draw:drawNoticeLogicTable},
  'fpl-workshop-independent-iterations-reorder':{button:'workshop-independent-iterations-trial',label:'順番を変えた結果を比べる',success:'順番を変えてもよい範囲を選べました。',run:workshopIndependentIterationsTrials.reorder.run,draw:drawNoticeLogicTable},
  'fpl-workshop-independent-iterations-compile':{button:'workshop-independent-iterations-trial',label:'解析記録から安全な変換を選ぶ',success:'最適化の記録と、反復の依存を結びつけられました。',run:workshopIndependentIterationsTrials.compile.run,draw:drawNoticeLogicTable},

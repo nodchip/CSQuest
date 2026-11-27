@@ -1921,3 +1921,4 @@ FPL-Code:トピック:Non-core:9,workshop-intervening-calls,検証済み,書込�
 FPL-Code:学習成果:Non-core:4,workshop-intervening-calls,検証済み,書換えが可能な場合の反例で差6を確かめ、呼出しを残したまま差0とできる条件を選ぶ。,docs/workshop-intervening-calls-code-audit.md,tests/workshop-intervening-calls.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:10,workshop-independent-iterations,検証済み,読書きの位置を比較し、依存に違反する逆順で結果が変わることを確かめる。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合
 FPL-Analysis:トピック:Non-core:12a,workshop-independent-iterations,検証済み,独立した処理をまとめる例と、依存によりベクトル化を見送った例の診断を読み、安全な判断を選ぶ。,docs/workshop-independent-iterations-audit.md,tests/workshop-independent-iterations.test.js,実装時の教材照合
+FPL-Analysis:トピック:Non-core:12b,workshop-lock-evidence,検証済み,読書きと鍵の共通集合で競合候補を検出し、正しい合図順序による候補の除外と、Clangの鍵不足の診断を判断する。,docs/workshop-lock-evidence-audit.md,tests/workshop-lock-evidence.test.js,実装時の教材照合
