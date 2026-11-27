@@ -143,6 +143,7 @@ import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
+import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
@@ -5027,6 +5028,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-custody-agreement-parties':{button:'valley-custody-agreement-trial',label:'台帳に関わる人の希望を整理する',success:'預かる責任と人ごとの目的を整理できました。',run:valleyCustodyAgreementTrials.parties.run,draw:drawNoticeLogicTable},
+ 'dm-valley-custody-agreement-sharing':{button:'valley-custody-agreement-trial',label:'選んだ三つの対応を試す',success:'受取、集計、宣伝に使う情報を分けられました。',run:valleyCustodyAgreementTrials.sharing.run,draw:drawNoticeLogicTable},
+ 'dm-valley-custody-agreement-anonymity':{button:'valley-custody-agreement-trial',label:'三つの種類の公開範囲を比べる',success:'対応表の有無や他の記録で個人と結び付く場合を分けられました。',run:valleyCustodyAgreementTrials.anonymity.run,draw:drawNoticeLogicTable},
+ 'dm-valley-custody-agreement-design':{button:'valley-custody-agreement-trial',label:'受付を作る前の確認を選ぶ',success:'目的を決め、必要な範囲で始める設定を選べました。',run:valleyCustodyAgreementTrials.design.run,draw:drawNoticeLogicTable},
+ 'dm-valley-custody-agreement-benefit':{button:'valley-custody-agreement-trial',label:'村の人に説明する内容を選ぶ',success:'相談や訂正ができ、必要な仕事も進められるように考えました。',run:valleyCustodyAgreementTrials.benefit.run},
+
  'dm-valley-safe-summary-inspect':{button:'valley-safe-summary-trial',label:'八件の記録を見渡す',success:'欠けた値と特に確認が必要な値に気づきました。',run:valleySafeSummaryTrials.inspect.run,draw:drawNoticeLogicTable},
  'dm-valley-safe-summary-explore':{button:'valley-safe-summary-trial',label:'選んだ調べ方を試す',success:'三つの調べ方から、記録の分布と次に調べることが見えました。',run:valleySafeSummaryTrials.explore.run,draw:drawNoticeLogicTable},
  'dm-valley-safe-summary-compare':{button:'valley-safe-summary-trial',label:'二つの村の集計を比べる',success:'平均と中央値の違いを記録の特徴から説明できました。',run:valleySafeSummaryTrials.compare.run,draw:drawNoticeLogicTable},

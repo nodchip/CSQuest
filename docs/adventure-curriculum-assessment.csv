@@ -1562,3 +1562,9 @@ DM-Security:トピック:Non-core:10,valley-restore-audit,検証済み,別権限
 DM-Security:学習成果:KA Core:4,valley-restore-audit,検証済み,拒否・大量取得・更新・権限変更に必要な記録、別権限、途切れの通知、保存と確認の組み合わせを試す。,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,実装時の教材照合
 DM-Security:トピック:KA Core:7,valley-safe-summary,検証済み,重なりのある公開と少数の範囲が推測を許す可能性を確認し、目的に合わせた集計・審査・公開範囲を選ぶ。,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,実装時の教材照合
 DM-Security:学習成果:KA Core:5,valley-safe-summary,検証済み,八件で未記録、平均・中央値、村による分布、極端な値と元の記録を調べて解釈を選ぶ。,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,実装時の教材照合
+DM-SEP:トピック:CS Core:2a,valley-custody-agreement,検証済み,EU の規則が当てはまる例で、使う前から目的、必要な項目、閲覧範囲、保存期間の初期設定を選ぶ。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:トピック:CS Core:3,valley-custody-agreement,検証済み,直接の氏名と照合可能な番号、集計を区別し、追加情報との組合せや公開の条件を確認する。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:トピック:CS Core:4,valley-custody-agreement,検証済み,預かる側の責任と使う権限を区別し、本人・配達係・調査員・商人の期待を比べる。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:トピック:CS Core:5,valley-custody-agreement,検証済み,受取番号と約束した集計の提供、元の用途にない宣伝の保留を操作する。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:学習成果:CS Core:2,valley-custody-agreement,検証済み,本人が知り、訂正し、情報を必要な範囲で扱わせることが、サービス利用と不利益の減少を支える理由を選ぶ。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合
+DM-SEP:学習成果:CS Core:3,valley-custody-agreement,検証済み,固定の台帳で配達係、調査員、商人、本人と管理係の類似と違いを確認し、三つの提供方法を判断する。,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,実装時の教材照合

@@ -143,6 +143,7 @@ import {valleyPrivateCounterTrials} from './valley-private-counter.js';
 import {valleyRecordProtectionTrials} from './valley-record-protection.js';
 import {valleyRestoreAuditTrials} from './valley-restore-audit.js';
 import {valleySafeSummaryTrials} from './valley-safe-summary.js';
+import {valleyCustodyAgreementTrials} from './valley-custody-agreement.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3685,6 +3686,17 @@ export const newEntrances={
    {...scenario('束数を理解するため、いくつかの調べ方を選んで結果を比べてください。',valleySafeSummaryTrials.explore.choices,valleySafeSummaryTrials.explore.answer,'欠けた値、全体と村ごとの値、特に大きな値を調べます。'),operationTrial:'dm-valley-safe-summary-explore'},
    {...scenario('東と西の集計を見ています。どのように違いを読み取りますか？',valleySafeSummaryTrials.compare.choices,[valleySafeSummaryTrials.compare.answer],'平均と中央値だけでなく、有効件数や極端な値も見ましょう。'),operationTrial:'dm-valley-safe-summary-compare'},
    {...scenario('少ない範囲で分けた集計をいくつも出してほしいと言われました。何を調べて掲示しますか？',valleySafeSummaryTrials.release.choices,[valleySafeSummaryTrials.release.answer],'個々の欄を隠しても、過去の掲示と合わせて分かることがあると考えます。'),operationTrial:'dm-valley-safe-summary-release'},
+  ]},
+ 'valley-custody-agreement':{region:'valley',title:'村の台帳を預かり、渡す範囲を決める',goal:'村の台帳に関わる人の希望を聞き、使用目的と調べられる範囲を決めよう。',person:'yuno',
+  endingAlt:'村人の訂正の相談を受けながら、預かる札と集計を分けて置くユノ。',
+  intro:'配達係、収穫を調べる人、次の商いを知らせたい人が、次々に同じ台帳を見に来ます。台帳は村人が荷を受け取るために預けたものです。誰に何を渡せるか、約束と照らして決めてください。',
+  lesson:'データを預かった責任には、用途、扱える人、保存期間、訂正や相談を考えることが含まれます。目的に必要な項目だけを最初から集め、番号に替えた記録も外部の資料と組み合わせたときの影響を調べます。そうすると、本人は必要なサービスを使いながら情報の扱いに関われます。',
+  scenarios:[
+   {...scenario('一つの台帳について、村人といくつかの係が違うことを求めています。預かる係は誰とどんな点を確かめますか？',valleyCustodyAgreementTrials.parties.choices,[valleyCustodyAgreementTrials.parties.answer],'荷を受け取る人、荷を渡す人、数を調べる人、商いの人の目的を見ます。'),operationTrial:'dm-valley-custody-agreement-parties'},
+   {...scenario('配達係、調査員、商人に返事をします。この場面の約束を守る三つの対応を選んでください。',valleyCustodyAgreementTrials.sharing.choices,valleyCustodyAgreementTrials.sharing.answer,'約束した範囲に限り、別の目的の利用は保留して考えます。'),operationTrial:'dm-valley-custody-agreement-sharing'},
+   {...scenario('氏名の欄を番号に替えました。知らない人に見せてもよいか、何を調べますか？',valleyCustodyAgreementTrials.anonymity.choices,[valleyCustodyAgreementTrials.anonymity.answer],'番号を氏名に結びつける表や、少人数の集計を使う場合も考えます。'),operationTrial:'dm-valley-custody-agreement-anonymity'},
+   {...scenario('次の受付を作るとき、いつプライバシーを考え、どんな初期設定を決めますか？',valleyCustodyAgreementTrials.design.choices,[valleyCustodyAgreementTrials.design.answer],'用途と必要な項目から考え、最初の設定でも情報が広がりすぎないようにします。'),operationTrial:'dm-valley-custody-agreement-design'},
+   {...scenario('台帳の使い方を変えると聞いた人に、なぜプライバシーのための仕組みを持つか伝えます。どう説明しますか？',valleyCustodyAgreementTrials.benefit.choices,[valleyCustodyAgreementTrials.benefit.answer],'本人が情報の扱いを確かめられることと、必要なサービスを使うことをつなげます。'),operationTrial:'dm-valley-custody-agreement-benefit'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

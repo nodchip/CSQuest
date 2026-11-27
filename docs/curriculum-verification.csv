@@ -989,3 +989,9 @@ DM-Security:topic:non-core:10,valley-restore-audit,docs/valley-restore-audit-aud
 DM-Security:outcome:ka-core:4,valley-restore-audit,docs/valley-restore-audit-audit.md,tests/valley-restore-audit.test.js,docs/valley-restore-audit-audit.md
 DM-Security:topic:ka-core:7,valley-safe-summary,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,docs/valley-safe-summary-audit.md
 DM-Security:outcome:ka-core:5,valley-safe-summary,docs/valley-safe-summary-audit.md,tests/valley-safe-summary.test.js,docs/valley-safe-summary-audit.md
+DM-SEP:topic:cs-core:2.a,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:topic:cs-core:3,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:topic:cs-core:4,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:topic:cs-core:5,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:outcome:cs-core:2,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md
+DM-SEP:outcome:cs-core:3,valley-custody-agreement,docs/valley-custody-agreement-audit.md,tests/valley-custody-agreement.test.js,docs/valley-custody-agreement-audit.md

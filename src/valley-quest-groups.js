@@ -20,8 +20,10 @@ const groups=[
  {id:'remote-queries',title:'遠くの台帳に注文を届ける',quests:['valley-remote-queries','valley-agreed-ledgers']},
  {id:'private-counter',title:'荷を渡す窓口の記録を守る',quests:['valley-private-counter','valley-record-protection']},
  {id:'restore-audit',title:'台帳の変化を調べて立て直す',quests:['valley-restore-audit','valley-safe-summary']},
+ {id:'record-responsibility',title:'村の記録を預かる約束を決める',quests:['valley-custody-agreement']},
 ];
 const prerequisites={
+ 'valley-custody-agreement':['valley-safe-summary'],
  'valley-safe-summary':['valley-restore-audit'],
  'valley-restore-audit':['valley-record-protection'],
  'valley-record-protection':['valley-private-counter'],
