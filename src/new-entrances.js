@@ -62,6 +62,7 @@ import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
+import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4694,6 +4695,16 @@ export const newEntrances={
    {...scenario('灯り、油、葦を順に読みます。読んだ物をどこに置き、空になったら何を返しますか？',workshopParcelListsTrials.reverse.choices,[workshopParcelListsTrials.reverse.answer],'各回で、一時の列が読んだ物の逆順になるようにします。'),operationTrial:'fpl-workshop-parcel-lists-reverse'},
    {...scenario('逆順の規則を、三つの札、空の列、二つの同じ札がある列に使います。どの結果になりますか？',workshopParcelListsTrials.examples.choices,[workshopParcelListsTrials.examples.answer],'列の長さと各種類の個数は保ちます。'),operationTrial:'fpl-workshop-parcel-lists-examples'},
    {...scenario('parcel(場所, 種類) の記録に、橋の灯りが二件あります。全件、場所別、重複なしの問いをどこで区別しますか？',workshopParcelListsTrials.solutions.choices,[workshopParcelListsTrials.solutions.answer],'同じ種類を残すか、自由な場所で組を分けるかを見ます。'),operationTrial:'fpl-workshop-parcel-lists-solutions'},
+  ]},
+ 'workshop-pipe-status':{region:'workshop',title:'巻物の行を次の道具へ渡して数える',goal:'行を受け渡しながら、途中で起きた失敗も見つけよう。',person:'lira',
+  endingAlt:'工房の三つの受付台で巻物が順に処理され、旅人が別の皿に分けた診断の札をリラに渡す。',
+  intro:'二行の巻物を、読み取り、並べ替え、数える三つの道具へ渡します。診断の札も数に混ざる場合を試しましょう。最後の作業が終わったあと、最初の道具まで正常に動いたかも確かめます。',
+  lesson:'シェルのパイプは、処理の標準出力を次の標準入力へつなぎます。診断を別の標準エラーへ出せば、データだけを数えられます。Bash では既定で末尾の終了状態を返し、pipefail で途中の失敗を拾えます。同じプログラムでも、起動すると別々のプロセスになります。',
+  scenarios:[
+   {...scenario('巻物を読んだ結果を、並べ替えてから行数を数えたいです。どの出力を何につなぎますか？',workshopPipeStatusTrials.pipeline.choices,[workshopPipeStatusTrials.pipeline.answer],'行を出す道具と、行を受け取る道具を順につなぎます。'),operationTrial:'fpl-workshop-pipe-status-pipeline'},
+   {...scenario('読み込みは二行のデータと、一行の診断を出します。標準出力だけをつなぐ場合と、標準エラーもつなぐ場合で何行になりますか？',workshopPipeStatusTrials.streams.choices,[workshopPipeStatusTrials.streams.answer],'データと診断は最初は別の出力先です。'),operationTrial:'fpl-workshop-pipe-status-streams'},
+   {...scenario('最初の道具は行を出した後に7で終了し、後の二つは0で終了しました。通常の Bash と pipefail を設定した Bash の結果はどうなりますか？',workshopPipeStatusTrials.statuses.choices,[workshopPipeStatusTrials.statuses.answer],'表示された行数と、各段階の終了状態は別に見ます。'),operationTrial:'fpl-workshop-pipe-status-statuses'},
+   {...scenario('同じ bash のプログラムを二回別々に起動します。OS は二回の実行をどう見分けますか？',workshopPipeStatusTrials.processes.choices,[workshopPipeStatusTrials.processes.answer],'実行ファイルと、その一回の実行を見分けます。'),operationTrial:'fpl-workshop-pipe-status-processes'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

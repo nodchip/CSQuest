@@ -51,7 +51,8 @@ const chains={
   ['runtime-craft'],
   ['functional-machines'],
   ['object-design'],
-  ['logic-rules']
+  ['logic-rules'],
+  ['script-tools']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

@@ -1820,3 +1820,6 @@ FPL-Logic:トピック:Non-core:12,workshop-rules-as-input,検証済み,述語�
 FPL-Logic:トピック:Non-core:13,workshop-lantern-facts,検証済み,個体の状態管理と論理の関係・規則を事実の受渡しで結び、変化に対する写しの更新を検証する。,docs/workshop-lantern-facts-audit.md,tests/workshop-lantern-facts.test.js,実装時の教材照合
 FPL-Logic:トピック:Non-core:14,workshop-parcel-lists,検証済み,開いた末尾の単一化と利用者定義の複合項、findall・bagof・setof の実行を比較する。,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,実装時の教材照合
 FPL-Logic:学習成果:KA Core:1,workshop-parcel-lists,検証済み,固定の札で逆順の基本と再帰を選び、通常・空・重複の入力を SWI-Prolog の結果と照合する。,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:2,workshop-pipe-status,検証済み,三段の Bash パイプで入出力をつなぎ、標準エラーの統合と全体の終了状態を比べる。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:3,workshop-pipe-status,検証済み,外部の sort・wc と OS のストリームをシェルから組み、終了状態を読む。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:8,workshop-pipe-status,検証済み,同じ bash を二度起動し、別のプロセス ID とそれぞれの実行・終了状態を区別する。,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,実装時の教材照合

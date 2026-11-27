@@ -62,6 +62,7 @@ import {workshopReusedRecordsTrials} from './workshop-reused-records.js';
 import {workshopRulesAsInputTrials} from './workshop-rules-as-input.js';
 import {workshopLanternFactsTrials} from './workshop-lantern-facts.js';
 import {workshopParcelListsTrials} from './workshop-parcel-lists.js';
+import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5119,6 +5120,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-pipe-status-pipeline':{button:'workshop-pipe-status-trial',label:'外部コマンドの入出力をパイプでつなぐ',success:'行の受渡しを、読み込み・並べ替え・件数の順に組めました。',run:workshopPipeStatusTrials.pipeline.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-pipe-status-streams':{button:'workshop-pipe-status-trial',label:'標準出力と診断を別々に扱う',success:'診断を集計に入れるかで、行数の違いを確かめられました。',run:workshopPipeStatusTrials.streams.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-pipe-status-statuses':{button:'workshop-pipe-status-trial',label:'各段階とパイプ全体の終了状態を比べる',success:'末尾が成功しても、前の段階に失敗がある状態を見つけられました。',run:workshopPipeStatusTrials.statuses.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-pipe-status-processes':{button:'workshop-pipe-status-trial',label:'プログラムとプロセスを見分ける',success:'別々のプロセスとして識別し、それぞれの終了を確認できました。',run:workshopPipeStatusTrials.processes.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-parcel-lists-different':{button:'workshop-parcel-lists-trial',label:'差分リストの開いた末尾をつなぐ',success:'最初の要素を並べ直さず、開いた末尾へ後ろの列を渡せました。',run:workshopParcelListsTrials.different.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parcel-lists-reverse':{button:'workshop-parcel-lists-trial',label:'逆順を作る再帰の規則を組む',success:'末尾まで読んで、一時の列に逆順を作れました。',run:workshopParcelListsTrials.reverse.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parcel-lists-examples':{button:'workshop-parcel-lists-trial',label:'通常・空・重複の入力で試す',success:'三種類の入力で逆順の結果を確かめられました。',run:workshopParcelListsTrials.examples.run,draw:drawNoticeLogicTable},

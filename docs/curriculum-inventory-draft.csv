@@ -1441,13 +1441,13 @@ FPL-Run-Time:学習成果:Non-core:5,FPL,FPL-Run-Time,学習成果,Non-core,5,JI
 FPL-Run-Time:学習成果:Non-core:6,FPL,FPL-Run-Time,学習成果,Non-core,6,移動コードのサンドボックス,ゲーム内の代替評価を検証済み,別の工房から来たコードの内部動作と外部への機能を分け、何も渡さない場合と限定した関数だけを渡す場合を比べる。,coverage-fpl-run-time.md,34,原典照合結果は監査記録参照
 FPL-Run-Time:学習成果:Non-core:7,FPL,FPL-Run-Time,学習成果,Non-core,7,現代の言語実行時システムのサービス,ゲーム内の代替評価を検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,coverage-fpl-run-time.md,35,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:1,FPL,FPL-Scripting,トピック,CS Core,1,エラー・例外処理,部分,依頼151で失敗と空入力、152で終了状態を比較。一般の例外処理は未評価。,coverage-fpl-scripting.md,9,原典照合結果は監査記録参照
-FPL-Scripting:トピック:CS Core:2,FPL,FPL-Scripting,トピック,CS Core,2,パイプ,部分,151で固定の処理を連結し、152で出口の変更順と３係の pipefail を比較。実際の並行実行やファイル書込みは未評価。,coverage-fpl-scripting.md,10,原典照合結果は監査記録参照
-FPL-Scripting:トピック:CS Core:3,FPL,FPL-Scripting,トピック,CS Core,3,システムコマンドと OS との接点,部分,151で仮想の読込み・保存と権限による拒否を操作。実際のコマンドやシステム呼出しは未評価。,coverage-fpl-scripting.md,11,原典照合結果は監査記録参照
+FPL-Scripting:トピック:CS Core:2,FPL,FPL-Scripting,トピック,CS Core,2,パイプ,検証済み,三段の Bash パイプで入出力をつなぎ、標準エラーの統合と全体の終了状態を比べる。,coverage-fpl-scripting.md,10,原典照合結果は監査記録参照
+FPL-Scripting:トピック:CS Core:3,FPL,FPL-Scripting,トピック,CS Core,3,システムコマンドと OS との接点,検証済み,外部の sort・wc と OS のストリームをシェルから組み、終了状態を読む。,coverage-fpl-scripting.md,11,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:4,FPL,FPL-Scripting,トピック,CS Core,4,環境変数,部分,153で子の起動時の継承、変更、一回だけの値と、親が受け継いだ値の除去を操作。実シェルの構文や環境全体は未評価。,coverage-fpl-scripting.md,12,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:5,FPL,FPL-Scripting,トピック,CS Core,5,ファイルの抽象と演算,部分,151で読込みと固定の置換書込み・拒否を比較。実ファイルや各種操作は未評価。,coverage-fpl-scripting.md,13,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:6,FPL,FPL-Scripting,トピック,CS Core,6,配列・リストなどのデータ構造,部分,151で配列の位置を順にたどり、赤い札を重複を保って抽出。シェルの構文や一般のデータ構造の操作は未評価。,coverage-fpl-scripting.md,14,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:7,FPL,FPL-Scripting,トピック,CS Core,7,正規表現,部分,154で開始・終了、文字条件と繰返しの固定例。方言や一般のパターンは未評価。,coverage-fpl-scripting.md,15,原典照合結果は監査記録参照
-FPL-Scripting:トピック:CS Core:8,FPL,FPL-Scripting,トピック,CS Core,8,プログラムとプロセス,部分,153で子の起動時の環境を比較。一般のプロセス生成・管理は未評価。,coverage-fpl-scripting.md,16,原典照合結果は監査記録参照
+FPL-Scripting:トピック:CS Core:8,FPL,FPL-Scripting,トピック,CS Core,8,プログラムとプロセス,検証済み,同じ bash を二度起動し、別のプロセス ID とそれぞれの実行・終了状態を区別する。,coverage-fpl-scripting.md,16,原典照合結果は監査記録参照
 FPL-Scripting:トピック:CS Core:9,FPL,FPL-Scripting,トピック,CS Core,9,ワークフロー,検証済み,入力を読み、整えて結果を記録する処理を連結し、３種類の入力に対する処理と失敗を区別する。,coverage-fpl-scripting.md,17,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:1,FPL,FPL-Scripting,学習成果,CS Core,1,システムの仕事を自動化するスクリプトを作成・実行,部分,依頼151と現行冒険の `guide-platform-workbench` で巻物の集計を組み立て、３種類の入力に適用する。複数のシステム作業、実環境への配備、自由記述は評価外。,coverage-fpl-scripting.md,23,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:2,FPL,FPL-Scripting,学習成果,CS Core,2,スクリプトを用いて様々なテキスト処理を解く,部分,151で固定の選択・整列・件数、154で文字パターンを操作。実言語による多様な処理は評価しない。,coverage-fpl-scripting.md,24,原典照合結果は監査記録参照

@@ -1246,3 +1246,6 @@ FPL-Logic:topic:non-core:12,workshop-rules-as-input,docs/workshop-rules-as-input
 FPL-Logic:topic:non-core:13,workshop-lantern-facts,docs/workshop-lantern-facts-audit.md,tests/workshop-lantern-facts.test.js,docs/workshop-lantern-facts-audit.md
 FPL-Logic:topic:non-core:14,workshop-parcel-lists,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,docs/workshop-parcel-lists-audit.md
 FPL-Logic:outcome:ka-core:1,workshop-parcel-lists,docs/workshop-parcel-lists-audit.md,tests/workshop-parcel-lists.test.js,docs/workshop-parcel-lists-audit.md
+FPL-Scripting:topic:cs-core:2,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
+FPL-Scripting:topic:cs-core:3.a,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
+FPL-Scripting:topic:cs-core:8,workshop-pipe-status,docs/workshop-pipe-status-audit.md,tests/workshop-pipe-status.test.js,docs/workshop-pipe-status-audit.md
