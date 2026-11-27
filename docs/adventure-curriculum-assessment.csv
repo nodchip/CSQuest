@@ -1398,3 +1398,6 @@ SEP-Professional-Ethics:トピック:KA Core:12,guide-work-conditions,検証済�
 SEP-Professional-Ethics:トピック:KA Core:14,guide-work-conditions,検証済み,表示と入力台、照明、座面や足の支え、作業と姿勢を変える時間を仕事と体の負担に合わせる。,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:11,guide-work-conditions,検証済み,侮辱・圧力・参加の制限を区別し、本人が使える相談経路と必要な情報の範囲を選ぶ。,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,実装時の教材照合
 SEP-Professional-Ethics:学習成果:KA Core:13,guide-work-conditions,検証済み,首・手首の負担、明かりの反射、長く同じ姿勢をとる影響を、台の調整と作業の分け方に対応づける。,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:2,guide-mentored-work,検証済み,経験と責任の範囲、注意して確かめる手順、預かった資金・記録と利益の衝突、練習と確認する役割を選ぶ。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合
+SEP-Professional-Ethics:トピック:CS Core:3,guide-mentored-work,検証済み,二つの試行を自己評価し、技術資料・制度・倫理規範を読み、レビューと再試行、記録の共有を組み立てる。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合
+SEP-Professional-Ethics:学習成果:CS Core:4,guide-mentored-work,検証済み,知識の不足を根拠から見つけ、専門の資料・研修・レビュー・利用者の声と再評価を結び付ける。,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,実装時の教材照合

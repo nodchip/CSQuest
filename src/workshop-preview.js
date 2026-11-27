@@ -63,6 +63,7 @@ import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
+import {guideMentoringTrials} from './guide-mentored-work.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5116,6 +5117,12 @@ const operationTrials={
  'sep-guide-work-response':{button:'guide-work-conditions-trial',label:'不利益を防ぎ、事実を確かめる対応を選ぶ',success:'事情を必要な範囲で調べ、対応のあとも確認できます',run:guideWorkConditionsTrials.response.run},
  'sep-guide-work-posture':{button:'guide-work-conditions-trial',label:'画面と入力台、身体の支えを合わせる',success:'使う人と作業に合わせて負担を減らせました',run:guideWorkConditionsTrials.posture.run,draw:drawNoticeLogicTable},
  'sep-guide-work-light':{button:'guide-work-conditions-trial',label:'明かりと画面の位置を確かめる',success:'見やすさを保ちながら反射を減らせました',run:guideWorkConditionsTrials.light.run,draw:drawNoticeLogicTable},
+ 'sep-guide-mentor-care':{button:'guide-mentored-work-trial',label:'今の経験で確認できる範囲を伝える',success:'分からない条件から、次の確認を選べました',run:guideMentoringTrials.care.run},
+ 'sep-guide-mentor-trust':{button:'guide-mentored-work-trial',label:'任された仕事と利益の衝突を確かめる',success:'利益の衝突に気づき、判断を見直す仕組みを選べました',run:guideMentoringTrials.trust.run},
+ 'sep-guide-mentor-mentor':{button:'guide-mentored-work-trial',label:'見習いが練習して確かめる方法を選ぶ',success:'自分で試せる練習と、公開前の確認を両方用意できました',run:guideMentoringTrials.mentor.run},
+ 'sep-guide-mentor-gap':{button:'guide-mentored-work-trial',label:'二つの試行から得意な点と不足を選ぶ',success:'できた条件と、まだ身に付けたい条件を区別できました',run:guideMentoringTrials.gap.run,draw:drawNoticeLogicTable},
+ 'sep-guide-mentor-learn':{button:'guide-mentored-work-trial',label:'学び直す順番を組み立てる',success:'資料、制度、使う人の声を使って練習を見直せました',run:guideMentoringTrials.learn.run,draw:drawNoticeLogicTable},
+ 'sep-guide-mentor-maintain':{button:'guide-mentored-work-trial',label:'次の係が確認し続けられる記録を選ぶ',success:'変化があったときに学び直せる記録を残せました',run:guideMentoringTrials.maintain.run},
  'sep-guide-work-rhythm':{button:'guide-work-conditions-trial',label:'仕事の間に姿勢を変える方法を選ぶ',success:'台の調整と姿勢を変える時間を組み合わせられました',run:guideWorkConditionsTrials.rhythm.run},
  'sep-guide-dissent-distinguish':{button:'guide-safety-dissent-trial',label:'倫理的な異議と問題を知らせる手段を比べる',success:'事実や懸念に合う伝え方を選べました',run:guideDissentTrials.distinguish.run},
  'sep-guide-release-quality-follow':{button:'guide-release-quality-trial',label:'公開後の影響と止める条件を考える',success:'利用後の影響を確認し、当番が対応を続けられます',run:guideReleaseQualityTrials.follow.run,draw:drawNoticeLogicTable},

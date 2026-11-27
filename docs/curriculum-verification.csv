@@ -825,3 +825,6 @@ SEP-Professional-Ethics:topic:ka-core:12,guide-work-conditions,docs/guide-work-c
 SEP-Professional-Ethics:topic:ka-core:14,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
 SEP-Professional-Ethics:outcome:ka-core:11,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
 SEP-Professional-Ethics:outcome:ka-core:13,guide-work-conditions,docs/guide-work-conditions-audit.md,tests/guide-work-conditions.test.js,docs/guide-work-conditions-audit.md
+SEP-Professional-Ethics:topic:cs-core:2,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md
+SEP-Professional-Ethics:topic:cs-core:3,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md
+SEP-Professional-Ethics:outcome:cs-core:4,guide-mentored-work,docs/guide-mentored-work-audit.md,tests/guide-mentored-work.test.js,docs/guide-mentored-work-audit.md

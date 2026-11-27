@@ -63,6 +63,7 @@ import {guideModerationTrials} from './guide-public-notices.js';
 import {guideReleaseQualityTrials} from './guide-release-quality.js';
 import {guideDissentTrials} from './guide-safety-dissent.js';
 import {guideWorkConditionsTrials} from './guide-work-conditions.js';
+import {guideMentoringTrials} from './guide-mentored-work.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2953,6 +2954,18 @@ export const newEntrances={
    {...scenario('案内所の作業台で画面が高く、札を選ぶたび離れた台へ手を伸ばします。首や手首が疲れると聞きました。どのように台と姿勢を変えますか？',guideWorkConditionsTrials.posture.choices,[guideWorkConditionsTrials.posture.answer],'よく見る物や使う物に、無理な姿勢を続けずに届く位置を探します。'),operationTrial:'sep-guide-work-posture'},
    {...scenario('昼は窓の光が画面に反射します。紙の帳面を読むときには手元の光が必要です。目や姿勢の負担を減らすには何を試しますか？',guideWorkConditionsTrials.light.choices,[guideWorkConditionsTrials.light.answer],'画面に光が映る場所と、帳面を見る場所を分けます。'),operationTrial:'sep-guide-work-light'},
    {...scenario('台の位置は体に合いましたが、長い当番の間に同じ姿勢を続けることがあります。どんな時間の使い方に変えますか？',guideWorkConditionsTrials.rhythm.choices,[guideWorkConditionsTrials.rhythm.answer],'体を動かす機会や、担当する作業が変わる時間を考えます。'),operationTrial:'sep-guide-work-rhythm'},
+  ]},
+ 'guide-mentored-work':{region:'guide',title:'見習いと案内板を確かめ直す',goal:'任された仕事の範囲を確かめ、見習いと練習し、次に学ぶことを記録する',person:'marta',
+  endingAlt:'マルタが見習いの作業をそばで見守り、仲間が出来た案内と試行の記録を照合する',
+  intro:'案内所では新しい版の板を使うことになりました。見習いが自分で試してみたいそうです。できることを確かめながら、仕事の責任と、これから覚える手順を一緒に考えましょう。',
+  lesson:'専門職は、任された仕事を誠実に進め、経験の範囲を伝え、疑問や利益の衝突を見えるようにします。指導では自分で試す機会と確認する人を用意します。使う道具や制度、関係する人が変わるたびに、資料・試行・レビューを使って学び直します。',
+  scenarios:[
+   {...scenario('新しい版の案内板を点検する仕事が来ました。古い版を使ったことはありますが、通信が途切れた場合の動きはまだ知りません。引き受ける前に何を伝えますか？',guideMentoringTrials.care.choices,[guideMentoringTrials.care.answer],'何ができて、何を誰と確かめるかを分けます。'),operationTrial:'sep-guide-mentor-care'},
+   {...scenario('町から予算と、旅人の手続きに必要な記録を任されました。道具を出せる店には自分の知り合いもいます。判断の理由と、任されたものの扱いをどうしますか？',guideMentoringTrials.trust.choices,[guideMentoringTrials.trust.answer],'仕事の目的、預かった相手への誠実さ、自分の関係が判断に影響する可能性を考えます。'),operationTrial:'sep-guide-mentor-trust'},
+   {...scenario('見習いが、新しい案内板を自分で使って力をつけたいと話しました。誤った案内を出さず、次の係も自分で判断できるように教えるにはどうしますか？',guideMentoringTrials.mentor.choices,[guideMentoringTrials.mentor.answer],'練習で本人ができることと、指導する人が担う確認を組み合わせます。'),operationTrial:'sep-guide-mentor-mentor'},
+   {...scenario('最初の試行では通常の表示、次の試行では通信が切れたときの表示を確認できました。読み上げで同じことが伝わるかはまだ試していません。できたことと、次に学ぶことをどう区別しますか？',guideMentoringTrials.gap.choices,[guideMentoringTrials.gap.answer],'試した記録で読み取れる範囲を考えます。'),operationTrial:'sep-guide-mentor-gap'},
+   {...sequence('新しい表示、利用する人、守るべき制度が変わりました。自分で確かめたい目標を選ぶ、資料や経験を持つ人から学ぶ、試して見直す。この順に札を置きましょう。',guideMentoringTrials.learn.choices,guideMentoringTrials.learn.answer,'足りない条件を選び、何を読んで誰に聞くか、どう確認するかをつなぎます。'),operationTrial:'sep-guide-mentor-learn'},
+   {...scenario('次の当番がしばらく後に同じ仕事をする予定です。どの記録と確認の機会を残すと、作る道具や守るべき条件が変わっても学び続けられますか？',guideMentoringTrials.maintain.choices,[guideMentoringTrials.maintain.answer],'いつ、どの版で確かめたかと、次に見直す手がかりを残します。'),operationTrial:'sep-guide-mentor-maintain'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
