@@ -46,6 +46,7 @@ import {tileProofTrials,drawTileLengths} from './garden-tile-proofs.js';
 import {gardenFeastTrials,drawGardenRemainders} from './garden-feast-counts.js';
 import {noticeLogicTrials,drawNoticeLogicTable} from './garden-notice-logic.js';
 import {gardenLoanTrials} from './garden-loan-logic.js';
+import {gardenGraphTrials} from './garden-path-graphs.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5003,6 +5004,14 @@ const operationTrials={
  'msf-garden-loan-valid':{button:'garden-loan-logic-trial',label:'前提が真なのに結論が偽の行を探す',success:'妥当な推論と反例がある推論を区別できました',run:gardenLoanTrials.valid.run,draw:drawNoticeLogicTable},
  'msf-garden-loan-witnessIntroduction':{button:'garden-loan-logic-trial',label:'青い袋で規則を使い、存在を示す',success:'全称の具体化と存在の導入を使えました',run:gardenLoanTrials.witnessIntroduction.run},
  'msf-garden-loan-witnesses':{button:'garden-loan-logic-trial',label:'二つの存在の証拠を見比べる',success:'違う例から同じ袋の性質を結論できないことを確かめられました',run:gardenLoanTrials.witnesses.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-terms':{button:'garden-path-graphs-trial',label:'頂点と辺、閉路と孤立を調べる',success:'道の地図をグラフの言葉で記録できました',run:gardenGraphTrials.terms.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-breadth':{button:'garden-path-graphs-trial',label:'幅優先で訪問順を調べる',success:'近い地点から順に記録できました',run:gardenGraphTrials.breadth.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-depth':{button:'garden-path-graphs-trial',label:'深さ優先で訪問順を調べる',success:'進めるところまで進み、足あとで戻れました',run:gardenGraphTrials.depth.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-routes':{button:'garden-path-graphs-trial',label:'二つの探索で見つけた道を比べる',success:'探索順と最短の道の関係を確かめられました',run:gardenGraphTrials.routes.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-trees':{button:'garden-path-graphs-trial',label:'三つの木の走査を見分ける',success:'根と左右の枝を記録する順を確かめられました',run:gardenGraphTrials.trees.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-models':{button:'garden-path-graphs-trial',label:'三つの現実の関係からモデルを選ぶ',success:'三つの場面で必要な関係を残せました',run:gardenGraphTrials.models.run},
+ 'msf-garden-graph-proof':{button:'garden-path-graphs-trial',label:'部分木から辺の数の証明を組み立てる',success:'部分木の性質から木全体の辺を数えられました',run:gardenGraphTrials.proof.run,draw:drawNoticeLogicTable},
+ 'msf-garden-graph-counting':{button:'garden-path-graphs-trial',label:'根から二歩進む歩き方を数える',success:'歩き方と頂点を繰り返さない道を区別できました',run:gardenGraphTrials.counting.run,draw:drawNoticeLogicTable},
  'msf-garden-loan-records':{button:'garden-loan-logic-trial',label:'確認した事実とまだない記録を分ける',success:'論証の妥当性と現場での確認を区別できました',run:gardenLoanTrials.records.run},
  'msf-notice-logic-wording':{button:'garden-notice-logic-trial',label:'配達の文を条件の式にする',success:'日本語の条件を論理式で表せました',run:noticeLogicTrials.wording.run},
  'msf-notice-logic-implication':{button:'garden-notice-logic-trial',label:'含意と同値の真偽を比べる',success:'前提と結果で含意が偽になる行を見分けられました',run:noticeLogicTrials.implication.run,draw:drawNoticeLogicTable},

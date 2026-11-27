@@ -2189,7 +2189,7 @@ MSF-Discrete:トピック:CS Core / KA Core:3,MSF,MSF-Discrete,トピック,CS C
 MSF-Discrete:トピック:CS Core / KA Core:4,MSF,MSF-Discrete,トピック,CS Core / KA Core,4,順列・組合せ・数え上げ・鳩の巣原理,検証済み,和・積・包除、等差と等比、順列・組合せ、席順と手札、棚と余りの鳩の巣原理を比較。,coverage-msf-discrete.md,12,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:5,MSF,MSF-Discrete,トピック,CS Core / KA Core,5,合同算術,検証済み,正負の代表、加減乗算、累乗、逆元と解の有無を庭園の灯りの輪で試す。[教材監査](endgame-modulo-wheel-audit.md)。,coverage-msf-discrete.md,13,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:6,MSF,MSF-Discrete,トピック,CS Core / KA Core,6,論理、真理値表、推論、標準形、述語論理,検証済み,配達の条件と袋の二件で、結合子・含意・標準形、対象の量化、命題と述語の推論、反例を比較。,coverage-msf-discrete.md,14,原典照合結果は監査記録参照
-MSF-Discrete:トピック:CS Core / KA Core:7,MSF,MSF-Discrete,トピック,CS Core / KA Core,7,グラフの基本定義,部分,08・21・32・172で探索、全域木、表現を操作。一般の定義と構成は未評価。,coverage-msf-discrete.md,15,原典照合結果は監査記録参照
+MSF-Discrete:トピック:CS Core / KA Core:7,MSF,MSF-Discrete,トピック,CS Core / KA Core,7,グラフの基本定義,検証済み,庭の片道で有向辺、道、閉路、孤立点を調べ、木・重み・多重辺の意味を説明。,coverage-msf-discrete.md,15,原典照合結果は監査記録参照
 MSF-Discrete:トピック:CS Core / KA Core:8,MSF,MSF-Discrete,トピック,CS Core / KA Core,8,オーダー記法,部分,334・335で増大と上界の固定例。一般の漸近的な証明は未評価。,coverage-msf-discrete.md,16,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1a,MSF,MSF-Discrete,学習成果,CS Core,1a,集合・関係・関数の用語を例で説明,ゲーム内の代替評価を検証済み,元と部分集合、関係と関数、定義域・終域・値域を札と配達の規則で選ぶ。,coverage-msf-discrete.md,22,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:1b,MSF,MSF-Discrete,学習成果,CS Core,1b,集合・関数・関係の操作,ゲーム内の代替評価を検証済み,和・共通部分・差集合・補集合、直積、関係の逆向きの組、関数の合成を求める。,coverage-msf-discrete.md,23,原典照合結果は監査記録参照
@@ -2220,10 +2220,10 @@ MSF-Discrete:学習成果:CS Core:6d,MSF,MSF-Discrete,学習成果,CS Core,6d,�
 MSF-Discrete:学習成果:CS Core:6e,MSF,MSF-Discrete,学習成果,CS Core,6e,論理的推論を現実の問題に適用,ゲーム内の代替評価を検証済み,二つの配達規則から受取口の予定を導き、袋を貸す判断では未確認の条件を確かめる。,coverage-msf-discrete.md,48,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6f,MSF,MSF-Discrete,学習成果,CS Core,6f,命題・述語論理の強みと限界,ゲーム内の代替評価を検証済み,名指しの二命題と範囲を指定した全称条件を比べ、村が増えたときの表現と対象範囲の指定を確認する。,coverage-msf-discrete.md,49,原典照合結果は監査記録参照
 MSF-Discrete:学習成果:CS Core:6g,MSF,MSF-Discrete,学習成果,CS Core,6g,論理的証明の妥当性の説明,ゲーム内の代替評価を検証済み,前提が全部真で結論が偽となる真理値と具体例から、妥当性と個別の事実の真偽を区別する。,coverage-msf-discrete.md,50,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:7a,MSF,MSF-Discrete,学習成果,CS Core,7a,グラフ・木の用語と性質,部分,56・57・172で辺、探索木、表現を操作。一般の用語と性質は未評価。,coverage-msf-discrete.md,51,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:7b,MSF,MSF-Discrete,学習成果,CS Core,7b,木・グラフの走査,部分,08・21で幅・深さ優先探索、716で２種類の木の先行・中間・後行走査。一般の木の構築・走査の実装は未評価。,coverage-msf-discrete.md,52,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:7c,MSF,MSF-Discrete,学習成果,CS Core,7c,現実の問題をグラフ・木でモデル化,部分,56・172で依存と関係を操作。多様な実問題のモデル化は未評価。,coverage-msf-discrete.md,53,原典照合結果は監査記録参照
-MSF-Discrete:学習成果:CS Core:7d,MSF,MSF-Discrete,学習成果,CS Core,7d,データ構造・アルゴリズム・証明・数え上げとの関係,部分,57の探索木と08・21の探索。構造帰納や数え上げとの一般的な関係は未評価。,coverage-msf-discrete.md,54,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:7a,MSF,MSF-Discrete,学習成果,CS Core,7a,グラフ・木の用語と性質,ゲーム内の代替評価を検証済み,有向・無向の例を比べ、閉路、孤立点と根付き木の性質を判断。,coverage-msf-discrete.md,51,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:7b,MSF,MSF-Discrete,学習成果,CS Core,7b,木・グラフの走査,ゲーム内の代替評価を検証済み,同じ有向グラフで幅・深さ優先の訪問順を構成し、二分木の先行・中間・後行順を照合。716 で走査順も構成。,coverage-msf-discrete.md,52,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:7c,MSF,MSF-Discrete,学習成果,CS Core,7c,現実の問題をグラフ・木でモデル化,ゲーム内の代替評価を検証済み,片方向で時間を持つ通信、フォルダー階層、相互承認の関係に、頂点と辺の意味を割り当てる。,coverage-msf-discrete.md,53,原典照合結果は監査記録参照
+MSF-Discrete:学習成果:CS Core:7d,MSF,MSF-Discrete,学習成果,CS Core,7d,データ構造・アルゴリズム・証明・数え上げとの関係,ゲーム内の代替評価を検証済み,キューとスタックでの探索、根付き木の構造的帰納、二歩で到達する歩き方の数え上げを操作。,coverage-msf-discrete.md,54,原典照合結果は監査記録参照
 MSF-Linear:トピック:CS Core:1,MSF,MSF-Linear,トピック,CS Core,1,ベクトル・演算・角度、行列・演算と Ax=b,検証済み,庭園で座標・矢印・角度と行列の演算を対応づけ、谷の拡大行列から三つの式と Ax=b を読む。,coverage-msf-linear.md,9,原典照合結果は監査記録参照
 MSF-Linear:トピック:KA Core:2,MSF,MSF-Linear,トピック,KA Core,2,行列方程式・幾何変換,検証済み,行列の行と入力の積で変換後の矢印を作り、回転とせん断を行う順番の違いを確かめる。,coverage-msf-linear.md,10,原典照合結果は監査記録参照
 MSF-Linear:トピック:KA Core:3,MSF,MSF-Linear,トピック,KA Core,3,方程式と行簡約,検証済み,拡大行列でピボットを選び、行基本変形から唯一解・無数の解・矛盾を読み取る。,coverage-msf-linear.md,11,原典照合結果は監査記録参照

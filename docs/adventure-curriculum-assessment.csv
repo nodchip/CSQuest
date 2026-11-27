@@ -1327,3 +1327,8 @@ MSF-Discrete:学習成果:CS Core:6c,garden-loan-logic,検証済み,命題の含
 MSF-Discrete:学習成果:CS Core:6d,garden-loan-logic,検証済み,袋ごとの二条件を述語にし、全てに適用する規則と確認済みの事実を分けて記録する。,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:6e,garden-loan-logic,検証済み,二つの配達規則から受取口の予定を導き、袋を貸す判断では未確認の条件を確かめる。,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,実装時の教材照合
 MSF-Discrete:学習成果:CS Core:6g,garden-loan-logic,検証済み,前提が全部真で結論が偽となる真理値と具体例から、妥当性と個別の事実の真偽を区別する。,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,実装時の教材照合
+MSF-Discrete:トピック:CS Core / KA Core:7,garden-path-graphs,検証済み,庭の片道で有向辺、道、閉路、孤立点を調べ、木・重み・多重辺の意味を説明。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:7a,garden-path-graphs,検証済み,有向・無向の例を比べ、閉路、孤立点と根付き木の性質を判断。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:7b,garden-path-graphs,検証済み,同じ有向グラフで幅・深さ優先の訪問順を構成し、二分木の先行・中間・後行順を照合。716 で走査順も構成。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:7c,garden-path-graphs,検証済み,片方向で時間を持つ通信、フォルダー階層、相互承認の関係に、頂点と辺の意味を割り当てる。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合
+MSF-Discrete:学習成果:CS Core:7d,garden-path-graphs,検証済み,キューとスタックでの探索、根付き木の構造的帰納、二歩で到達する歩き方の数え上げを操作。,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,実装時の教材照合

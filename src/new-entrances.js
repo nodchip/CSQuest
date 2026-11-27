@@ -46,6 +46,7 @@ import {tileProofTrials} from './garden-tile-proofs.js';
 import {gardenFeastTrials} from './garden-feast-counts.js';
 import {noticeLogicTrials} from './garden-notice-logic.js';
 import {gardenLoanTrials} from './garden-loan-logic.js';
+import {gardenGraphTrials,gardenTreeOrderPrompt} from './garden-path-graphs.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2722,6 +2723,20 @@ export const newEntrances={
    {...sequence('全ての袋について、乾いて札が付けば貸し出せます。青い袋は乾いていて札もあります。少なくとも一つ貸し出せると示すため、規則を使う順に札を選んでください。',gardenLoanTrials.witnessIntroduction.choices,gardenLoanTrials.witnessIntroduction.answer,'全体の規則から青い袋の場合を取り出し、青い袋を「ある」の例にします。'),operationTrial:'msf-garden-loan-witnessIntroduction'},
    {...scenario('白い袋は乾いていますが札がありません。緑の袋は濡れていますが札があります。「乾いた袋がある」と「札のある袋がある」の二つから、両方を満たす袋があることは言えますか？',gardenLoanTrials.witnesses.choices,[gardenLoanTrials.witnesses.answer],'二つの条件を、同じ袋が満たしているか調べます。'),operationTrial:'msf-garden-loan-witnesses'},
    {...scenario('最後の袋は札が付いています。乾いたかはまだ確認していません。どの袋にも使える規則から、ナギはこの袋を貸し出せると今すぐ言えるでしょうか？',gardenLoanTrials.records.choices,[gardenLoanTrials.records.answer],'推論の形式を使えることと、今回の前提が確認できたことを分けます。'),operationTrial:'msf-garden-loan-records'},
+  ]},
+ 'garden-path-graphs':{region:'garden',title:'庭の片道と枝道を地図にする',goal:'道のつながりを記録し、探索の順と木の性質を確かめる',person:'nagi',
+  endingAlt:'庭園の分かれ道でナギが仲間と道しるべを立て、旅人が泉や橋へ向かう',
+  intro:'祭りの片付けが済むと、庭の道を初めて歩く人が増えました。ナギは、通れる向きと行き先が分かる地図を作るため、枝分かれした道を見に来ました。',
+  lesson:'地点と関係を頂点と辺にすると、グラフの向き、つながり、閉路を調べられます。幅優先はキュー、深さ優先は足あとのスタックを使います。根付き木では部分木に分けて、走査、証明、数え上げを行えます。',
+  scenarios:[
+   {...scenario('花の庭の片道を記します。直接の行き先は A: B・C、B: D、C: E、D: A・E、E: B、F: なしです。この地図で正しい説明を選んでください。',gardenGraphTrials.terms.choices,[gardenGraphTrials.terms.answer],'直接の矢印と、いくつかの矢印をつないだ道を分けましょう。'),operationTrial:'msf-garden-graph-terms'},
+   {...sequence('A から幅優先で見つけた順に並べます。直接の行き先は A: B・C、B: D、C: E、D: A・E、E: B、F: なしです。同じ地点は一度だけ並べます。',gardenGraphTrials.breadth.choices,gardenGraphTrials.breadth.answer,'新しい行き先を名前順に列の最後へ置き、列の先頭から調べます。'),operationTrial:'msf-garden-graph-breadth'},
+   {...sequence('次は同じ地図を A から深さ優先でたどります。直接の行き先は A: B・C、B: D、C: E、D: A・E、E: B、F: なしです。初めて訪れた順に並べます。',gardenGraphTrials.depth.choices,gardenGraphTrials.depth.answer,'各地点から未訪問の行き先を名前順に選び、進めなければ戻ります。'),operationTrial:'msf-garden-graph-depth'},
+   {...scenario('辺を何本通るかで二つの探索を比べると、幅優先の E への道は A → C → E、深さ優先の道は A → B → D → E でした。どんなときに少ない本数が保証されますか？',gardenGraphTrials.routes.choices,[gardenGraphTrials.routes.answer],'何を最小にしたいかを確認しましょう。'),operationTrial:'msf-garden-graph-routes'},
+   {...sequence('根 A の左は B、右は C。B の左は D、右は E。C の右は F です。得られた三つの順序は '+gardenTreeOrderPrompt+'。順に使った方法を選びましょう。',gardenGraphTrials.trees.choices,gardenGraphTrials.trees.answer,'各列の根 A の位置を、左の枝と右の枝に対して見比べましょう。'),operationTrial:'msf-garden-graph-trees'},
+   {...sequence('一方向に送信でき、所要時間も記録する機器の通信網、リンクを含まないフォルダー階層、互いが承認した友だち関係。この順に、必要な関係を保つモデルを選んでください。',gardenGraphTrials.models.choices,gardenGraphTrials.models.answer,'向き、所要時間、親子関係のうち、何を表す必要がありますか？'),operationTrial:'msf-garden-graph-models'},
+   {...sequence('この二分木のような空でない根付き木について、「辺の数は頂点の数より 1 少ない」と示します。確かめる順に札を選びましょう。',gardenGraphTrials.proof.choices,gardenGraphTrials.proof.answer,'子のない根から始め、部分木に同じ性質を使い、その後で全体を作ります。'),operationTrial:'msf-garden-graph-proof'},
+   {...scenario('二分木の辺を双方向に歩けるようにします。根 A の子は B と C、B の子は D と E、C の子は F です。A から辺をちょうど 2 回通る歩き方をすべて数えると？ 同じ頂点や辺を通ってもかまいません。',gardenGraphTrials.counting.choices,[gardenGraphTrials.counting.answer],'最初の一歩ごとに、次に行ける地点を数えます。'),operationTrial:'msf-garden-graph-counting'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

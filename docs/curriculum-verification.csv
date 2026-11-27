@@ -754,3 +754,8 @@ MSF-Discrete:outcome:cs-core:6.c,garden-loan-logic,docs/garden-loan-logic-audit.
 MSF-Discrete:outcome:cs-core:6.d,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
 MSF-Discrete:outcome:cs-core:6.e,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
 MSF-Discrete:outcome:cs-core:6.g,garden-loan-logic,docs/garden-loan-logic-audit.md,tests/garden-loan-logic.test.js,docs/garden-loan-logic-audit.md
+MSF-Discrete:topic:cs-core:7,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
+MSF-Discrete:outcome:cs-core:7.a,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
+MSF-Discrete:outcome:cs-core:7.b,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
+MSF-Discrete:outcome:cs-core:7.c,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
+MSF-Discrete:outcome:cs-core:7.d,garden-path-graphs,docs/garden-path-graphs-audit.md,tests/garden-path-graphs.test.js,docs/garden-path-graphs-audit.md
