@@ -505,15 +505,17 @@
       }
     },
     "FPL-Code:トピック:Non-core:10": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-code-selection.md",
-      "row_sha256": "b24cbf13e8d0098196205765a7822f0a1fefeb9fa567e516c761ccd1195b26d5",
+      "row_sha256": "3ffc221adadf94351c05ddb08e22531696f5238f95b7f0a4747a9f3997c6a8e9",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
-        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d"
+        "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
+        "src/workshop-reviewed-suggestions.js": "b950db331a17f69d4ce4bf4418e75706a94ee74359200b6e68e14aba8bafebd6",
+        "tests/workshop-reviewed-suggestions.test.js": "db518cbd8cc069689241e08ff6ad84dcafdcd0680eaf561cd9463e14425c517e"
       }
     },
     "SPD-Game:トピック:KA Core:4a": {

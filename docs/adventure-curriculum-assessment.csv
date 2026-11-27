@@ -1934,3 +1934,4 @@ FPL-Code:トピック:Non-core:6,workshop-less-machine-work,検証済み,二つ�
 FPL-Code:トピック:Non-core:7,workshop-less-machine-work,検証済み,読み出しの準備時刻と無関係な命令の時刻を調べ、依存を満たす4刻の発行順を選ぶ。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
 FPL-Code:トピック:Non-core:8,workshop-less-machine-work,検証済み,同時に必要な値を照合し、二つのレジスターで退避を最少にする。Clangによる退避・復元も観察する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
 FPL-Code:学習成果:Non-core:5,workshop-less-machine-work,検証済み,写し、命令列、依存がない間、同時に必要な値から最適化を選び、隣り合うマスクをまとめる変換を照合する。,docs/workshop-less-machine-work-audit.md,tests/workshop-less-machine-work.test.js,実装時の教材照合
+FPL-Code:トピック:Non-core:10,workshop-reviewed-suggestions,検証済み,入力の扱いと順序を具体化し、実際に生成した候補を同じ入力で動かして、正しい案と反例、評価の範囲を選ぶ。,docs/workshop-reviewed-suggestions-audit.md,tests/workshop-reviewed-suggestions.test.js,実装時の教材照合

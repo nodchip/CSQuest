@@ -105,6 +105,7 @@ import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
 import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
+import {workshopReviewedSuggestionsTrials} from './workshop-reviewed-suggestions.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5158,6 +5159,15 @@ export const newEntrances={
    {...scenario('二つの読取りが終わるのを待ちながら、四つの札を何刻で発行できますか？',workshopLessMachineWorkTrials.scheduling.choices,[workshopLessMachineWorkTrials.scheduling.answer],'一刻に一枚です。読む札の結果は、その札を出した2刻後から使えます。'),operationTrial:'fpl-workshop-less-machine-work-scheduling'},
    {...scenario('A・B・Cのどの二つも同時に必要で、CとDも同時に使います。小箱が二つの時、どの配置がよいですか？',workshopLessMachineWorkTrials.assignment.choices,[workshopLessMachineWorkTrials.assignment.answer],'重なる値を同じ小箱に入れず、棚に置く値を最少にします。'),operationTrial:'fpl-workshop-less-machine-work-assignment'},
    {...scenario('この道具を単純に翻訳したあと、意味を保って変えられることは何ですか？',workshopLessMachineWorkTrials.optimization.choices,[workshopLessMachineWorkTrials.optimization.answer],'写し、札、順番、小箱について何を変えられるかを振り返ります。'),operationTrial:'fpl-workshop-less-machine-work-optimization'},
+  ]},
+ 'workshop-reviewed-suggestions':{region:'workshop',title:'生成された道具を使う前に確かめる',goal:'受付に必要な条件を伝え、三つの提案を試して選ぼう。',person:'lira',
+  endingAlt:'工房で見習いが三つの仕掛けに同じ札を入れ、結果の並びを見比べる。',
+  intro:'ギルドの受付で、同じ名前の札をまとめる道具が必要です。生成AIが作った三つの提案には、空白を残すものや名前順に並べるものがあります。受付で必要な条件を選び、実際に試してから使う提案を決めましょう。',
+  lesson:'生成AIに処理を作らせるときは、入力と期待する出力、保つべき順序などを具体的に伝えます。提案を選ぶときは、間違いが現れる入力を用意し、処理の手順と試験の両方を確かめます。扱う範囲は、決めた条件と確かめた例に合わせて記録します。',
+  scenarios:[
+   {...scenario('受付に必要な処理を提案してもらいます。何を伝えますか？',workshopReviewedSuggestionsTrials.request.choices,[workshopReviewedSuggestionsTrials.request.answer],'何を捨てるか、どの順で返すか、元の記録を変更してよいかを考えます。'),operationTrial:'fpl-workshop-reviewed-suggestions-request'},
+   {...scenario('三つの提案を、空白と空欄、重複、順番を変えた例で比べましょう。どれを採用しますか？',workshopReviewedSuggestionsTrials.compare.choices,[workshopReviewedSuggestionsTrials.compare.answer],'試した結果と、候補が行う操作をどちらも確かめます。'),operationTrial:'fpl-workshop-reviewed-suggestions-compare'},
+   {...scenario('提案が選べました。確認した範囲はどう残しますか？',workshopReviewedSuggestionsTrials.review.choices,[workshopReviewedSuggestionsTrials.review.answer],'実際に使った条件と、まだ決めていない入力の扱いを分けます。'),operationTrial:'fpl-workshop-reviewed-suggestions-review'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

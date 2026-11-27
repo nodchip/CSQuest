@@ -105,6 +105,7 @@ import {workshopLockEvidenceTrials} from './workshop-lock-evidence.js';
 import {workshopTwoMachineCodesTrials} from './workshop-two-machine-codes.js';
 import {workshopAgreedCallSlotsTrials} from './workshop-agreed-call-slots.js';
 import {workshopLessMachineWorkTrials} from './workshop-less-machine-work.js';
+import {workshopReviewedSuggestionsTrials} from './workshop-reviewed-suggestions.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5162,6 +5163,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-reviewed-suggestions-request':{button:'workshop-reviewed-suggestions-trial',label:'提案してもらう処理の条件を選ぶ',success:'受付で必要な条件をまとめて伝えられました。',run:workshopReviewedSuggestionsTrials.request.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reviewed-suggestions-compare':{button:'workshop-reviewed-suggestions-trial',label:'提案を実際に試して選ぶ',success:'必要な処理を行い、受付順も保つ提案を選べました。',run:workshopReviewedSuggestionsTrials.compare.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-reviewed-suggestions-review':{button:'workshop-reviewed-suggestions-trial',label:'採用の根拠と追加調査を選ぶ',success:'分かった範囲を、受付の人が分かる形で残せました。',run:workshopReviewedSuggestionsTrials.review.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-less-machine-work-choosing':{button:'workshop-less-machine-work-trial',label:'機械が使える命令を選ぶ',success:'二つの機関で同じ計算に必要な札を選べました。',run:workshopLessMachineWorkTrials.choosing.run,draw:drawNoticeLogicTable},
  'fpl-workshop-less-machine-work-scheduling':{button:'workshop-less-machine-work-trial',label:'値が使える時刻を調べて発行順を決める',success:'結果を待つ刻を、別の札の発行に使えました。',run:workshopLessMachineWorkTrials.scheduling.run,draw:drawNoticeLogicTable},
  'fpl-workshop-less-machine-work-assignment':{button:'workshop-less-machine-work-trial',label:'重なる値に小箱と退避先を割り当てる',success:'二つの小箱に収まらない値だけを棚に置けました。',run:workshopLessMachineWorkTrials.assignment.run,draw:drawNoticeLogicTable},
