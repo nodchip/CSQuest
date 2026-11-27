@@ -1,3 +1,4 @@
+import {gardenDisplayTrials,panelAnswer,panelPieces,updateAnswer,updateSteps} from './garden-display-controls.js';
 import {exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {exhibitAnswer,exhibitCards,visionTrials} from './garden-vision-access.js';
 import {viewingTrials} from './garden-viewing-geometry.js';
@@ -2083,6 +2084,19 @@ export const newEntrances={
    {...scenario('公開画帳から絵を選びます。屋内に限って利用できる絵、出典と作者を示せば屋外にも展示できる絵があります。屋外の展示にどのように使いますか？',exhibitSourceTrials.rights.choices,[exhibitSourceTrials.rights.answer],'庭に飾ってよいかと、作者や出典など何を表示する必要があるかを作品ごとに調べます。'),operationTrial:'git-exhibit-rights'},
    {...scenario('庭の係とそっくりの顔と声で「東の門を閉じた」と話す映像が届きました。送った人が分かりません。庭の知らせに載せる前にどう確かめますか？',exhibitSourceTrials.origin.choices,[exhibitSourceTrials.origin.answer],'普段使っている連絡先に問い合わせ、映像の出典と、門が本当に閉じたかを別々に調べます。'),operationTrial:'git-exhibit-origin'},
    {...scenario('見学は予約制です。予約札でも照合できますが、顔写真での照合も提案されました。候補の装置の試験では、別人を同じ人と判定することも、同じ人を別人と判定することもあります。何を使いますか？',exhibitSourceTrials.privacy.choices,[exhibitSourceTrials.privacy.answer],'この場面で必要なのは予約の確認です。顔写真の保管を省き、札がないときにも係が対応できる方法を考えます。'),operationTrial:'git-exhibit-privacy'},
+  ]},
+ 'garden-display-controls':{region:'garden',title:'操作できる庭の案内板を作る',goal:'手元の操作で動く絵を作り、展示の表示器につなぐ',person:'nagi',
+  endingAlt:'ナギが庭の案内板のボタンを押し、来場者が小道に表示された灯の位置を見る',
+  intro:'小道のどこまで来たか、光る灯で示せる案内板を置きたいな。手元のボタンを押すと灯が移動するように組み立てて、離れた場所にある表示器につないでくれる？',
+  lesson:'操作を受け取る処理が位置の記録を変え、描画ライブラリが新しい位置の絵を描きます。文字の案内にも同じ記録を使います。表示器をつなぐときは、端子の形、運ぶ信号、つないだ機器が共通して使える解像度と更新の速さを確かめます。',
+  scenarios:[
+   {...scenario('小道に置いた灯を「左へ」「右へ」「出発点へ」の操作で動かします。絵で位置を見にくいときも、「左から何番目か」が読める必要があります。試作品を作る部品をすべて選びましょう。',panelPieces,panelAnswer,'位置の記録、操作を受け取る処理、図と文字の両方が必要です。位置が変わるたびに出力を更新します。'),operationTrial:'git-display-build'},
+   {...sequence('「右へ」を押すと、左から２番目の灯を３番目に動かします。前の場所の灯が残らないように、続けて行う処理を並べましょう。',updateSteps,updateAnswer,'何を押したかを受け取ります。新しい位置を決めてから、古い絵を消し、新しい図と文字を出します。'),operationTrial:'git-display-update'},
+   {...scenario('灯を土色の小道に重ねて出します。描画ライブラリでは、後から不透明な色を重ねた場所はその色で覆われます。どの順番で描きますか？',gardenDisplayTrials.paint.choices,[gardenDisplayTrials.paint.answer],'背景と小道を先に描き、灯を最後に重ねます。'),operationTrial:'git-display-paint'},
+   {...scenario('端末の映像出力は HDMI で、古い表示器の入力は VGA です。両方で使える解像度は確認できました。映像を届ける方法は？',gardenDisplayTrials.analog.choices,[gardenDisplayTrials.analog.answer],'HDMI のデジタル信号を受け取り、VGA のアナログ映像を出す向きの変換が必要です。'),operationTrial:'git-display-analog'},
+   {...scenario('新しい端末はどれも USB-C の端子を持ちます。片方は充電とデータだけ、もう片方は DisplayPort Alt Mode にも対応します。DisplayPort 入力の表示器をつなぐには？',gardenDisplayTrials.usb.choices,[gardenDisplayTrials.usb.answer],'差し口の形が同じでも、映像を運ぶ機能があるかは仕様で確かめます。'),operationTrial:'git-display-usb'},
+   {...scenario('表示器と端末は、下の３条件で映像を扱えます。１画素は24ビット。ここでつなぐ機器では、映像の画素データだけに毎秒15ギガビットを使えます。収まる中で解像度が高い条件は？',gardenDisplayTrials.rate.choices,[gardenDisplayTrials.rate.answer],'１秒に送る画素数は、横 × 縦 × 更新回数です。さらに１画素のビット数を掛けます。'),operationTrial:'git-display-rate'},
+   {...scenario('別の表示器には、扱える解像度と更新の速さを伝える記録（EDID）があります。途中に入れた機器で容量も変わりました。つないで表示できる条件をどう決めますか？',gardenDisplayTrials.edid.choices,[gardenDisplayTrials.edid.answer],'表示器の記録で候補を知り、送信側の出力と途中の機器が運べる量も確かめます。'),operationTrial:'git-display-edid'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

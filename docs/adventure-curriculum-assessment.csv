@@ -1077,3 +1077,6 @@ GIT-Fundamentals:学習成果:KA Core:13,garden-vision-access,検証済み,代�
 GIT-Fundamentals:トピック:CS Core:1a,garden-exhibit-sources,検証済み,芝居の加工と創作、操作で変わる遊び、注文・設計・加工、実測に基づく可視化、画像からの計測、VR・AR・MR の用途を区別する。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合
 GIT-Fundamentals:トピック:CS Core:1b,garden-exhibit-sources,検証済み,展示の許可と出典、映像の署名と発言の事実、顔照合の二種類の誤りと必要な情報を区別する。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合
 GIT-Fundamentals:学習成果:CS Core:1,garden-exhibit-sources,検証済み,展示の位置を地図で見せ、開始を短い音や文字で知らせるなど、伝えたい情報と利用時の状況から表現方法を選ぶ。,docs/garden-exhibit-sources-audit.md,tests/garden-exhibit-sources.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:KA Core:10,garden-display-controls,検証済み,状態を持ち、ボタンで変化させ、Canvas 2D で背景と灯を描き直す。入力や描画の順を変えたときの出力も比べる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
+GIT-Fundamentals:トピック:KA Core:11,garden-display-controls,検証済み,HDMI–VGA の信号変換、USB-C の DisplayPort Alt Mode、画素に必要な容量、EDID と接続経路で共通する表示条件を確かめる。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合
+GIT-Fundamentals:学習成果:KA Core:14,garden-display-controls,検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,docs/garden-display-controls-audit.md,tests/garden-display-controls.test.js,実装時の教材照合

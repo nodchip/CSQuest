@@ -1639,8 +1639,8 @@ GIT-Fundamentals:トピック:CS Core:6,GIT,GIT-Fundamentals,トピック,CS Cor
 GIT-Fundamentals:トピック:CS Core:7,GIT,GIT-Fundamentals,トピック,CS Core,7,画像の保存と再計算のトレードオフ,検証済み,容量が少ない場合と表示時間が短い場合で、用意したコマを読む方式と絵の材料から描く方式を選ぶ。,coverage-git-fundamentals.md,38,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:8,GIT,GIT-Fundamentals,トピック,CS Core,8,座標系・絶対位置と相対位置,検証済み,地図上の位置と、カメラの位置と向きに対する座標を区別する。,coverage-git-fundamentals.md,39,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:9,GIT,GIT-Fundamentals,トピック,CS Core,9,静止画列としてのアニメーション,検証済み,月の位置が異なる４枚を順に見せ、正順・逆順・同じコマの動きの違いを確かめる。,coverage-git-fundamentals.md,40,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:KA Core:10,GIT,GIT-Fundamentals,トピック,KA Core,10,対話的グラフィックスの実装,未照合,実際のライブラリを使う実装は未確認。,coverage-git-fundamentals.md,41,原典照合結果は監査記録参照
-GIT-Fundamentals:トピック:KA Core:11,GIT,GIT-Fundamentals,トピック,KA Core,11,ディスプレイのプロトコル・ポート,未照合,実機の表示接続に関する教材は未確認。,coverage-git-fundamentals.md,42,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:KA Core:10,GIT,GIT-Fundamentals,トピック,KA Core,10,対話的グラフィックスの実装,検証済み,状態を持ち、ボタンで変化させ、Canvas 2D で背景と灯を描き直す。入力や描画の順を変えたときの出力も比べる。,coverage-git-fundamentals.md,41,原典照合結果は監査記録参照
+GIT-Fundamentals:トピック:KA Core:11,GIT,GIT-Fundamentals,トピック,KA Core,11,ディスプレイのプロトコル・ポート,検証済み,HDMI–VGA の信号変換、USB-C の DisplayPort Alt Mode、画素に必要な容量、EDID と接続経路で共通する表示条件を確かめる。,coverage-git-fundamentals.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:1,GIT,GIT-Fundamentals,学習成果,CS Core,1,デジタル表現の一般的な用途を特定,ゲーム内の代替評価を検証済み,展示の位置を地図で見せ、開始を短い音や文字で知らせるなど、伝えたい情報と利用時の状況から表現方法を選ぶ。,coverage-git-fundamentals.md,48,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:2,GIT,GIT-Fundamentals,学習成果,CS Core,2,アナログ信号を離散標本で表す方法を説明,ゲーム内の代替評価を検証済み,代替評価。画素の位置と時刻で標本を取り、有限の記録へ写す方法を選ぶ。自由な説明は評価外。,coverage-git-fundamentals.md,49,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:3,GIT,GIT-Fundamentals,学習成果,CS Core,3,解像度からカラー画像の記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。640 × 480画素と８ビットの RGB ３成分から１枚の容量を選ぶ。自由な計算は評価外。,coverage-git-fundamentals.md,50,原典照合結果は監査記録参照
@@ -1654,7 +1654,7 @@ GIT-Fundamentals:学習成果:CS Core:10,GIT,GIT-Fundamentals,学習成果,CS Co
 GIT-Fundamentals:学習成果:CS Core:11,GIT,GIT-Fundamentals,学習成果,CS Core,11,解像度・色符号化から記憶量を計算,ゲーム内の代替評価を検証済み,代替評価。RGB・RGBA と、４ビットを行境界にそろえる画像の容量を選ぶ。任意の表現や自由な計算は評価外。,coverage-git-fundamentals.md,58,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:CS Core:12,GIT,GIT-Fundamentals,学習成果,CS Core,12,リフレッシュレートとラスタ化から時間を計算,ゲーム内の代替評価を検証済み,代替評価。表示しない時間を含む走査からクロックと１回の時間を求め、上限を満たす方式を選ぶ。実機の測定と自由な計算は評価外。,coverage-git-fundamentals.md,59,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:KA Core:13,GIT,GIT-Fundamentals,学習成果,KA Core,13,色覚特性に対応する UI と代替案の設計,ゲーム内の代替評価を検証済み,代替評価。形と文字を選び、色を消した見本で二つの状態を区別できることを確かめる。自由な設計と実利用者による評価は範囲外。,coverage-git-fundamentals.md,60,原典照合結果は監査記録参照
-GIT-Fundamentals:学習成果:KA Core:14,GIT,GIT-Fundamentals,学習成果,KA Core,14,グラフィックスライブラリによる GUI の構築,未照合,実ライブラリによる構築は未確認。コードを書く能力は直接評価しない。,coverage-git-fundamentals.md,61,原典照合結果は監査記録参照
+GIT-Fundamentals:学習成果:KA Core:14,GIT,GIT-Fundamentals,学習成果,KA Core,14,グラフィックスライブラリによる GUI の構築,ゲーム内の代替評価を検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,coverage-git-fundamentals.md,61,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1,GIT,GIT-Image,トピック,KA Core,1,形態学的操作,部分,139・140・144・232などの固定例を参照。一般の画像・構造要素や実際の輪郭推定は未評価。,coverage-git-image.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:1a,GIT,GIT-Image,トピック,KA Core,1a,連結成分,部分,144で４・８近傍を比較。一般の画像は未評価。,coverage-git-image.md,10,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1b,GIT,GIT-Image,トピック,KA Core,1b,膨張,部分,139・140・728で十字近傍の固定例。一般の構造要素は未評価。,coverage-git-image.md,11,原典照合結果は監査記録参照

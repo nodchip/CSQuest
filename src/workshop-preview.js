@@ -1,3 +1,4 @@
+import {assembleGardenPanel,drawGardenPanel,gardenDisplayTrials,simulateGardenRedraw} from './garden-display-controls.js';
 import {drawExhibitWeather,exhibitSourceTrials} from './garden-exhibit-sources.js';
 import {drawGrayPair,drawPathLabels,drawVisionRamp,runVisionExhibit,visionTrials} from './garden-vision-access.js';
 import {drawGardenProjection,viewingTrials} from './garden-viewing-geometry.js';
@@ -5000,6 +5001,13 @@ const operationTrials={
  'git-view-vanish':{button:'garden-viewing-geometry-trial',label:'小道の手前と奥を映す',success:'同じ向きの辺が近づく場所を確かめました',run:viewingTrials.vanish.run,draw:drawGardenProjection},
  'git-view-stereo':{button:'garden-viewing-geometry-trial',label:'左右のカメラで灯を映す',success:'像の横の位置の差から奥行きを比べられました',run:viewingTrials.stereo.run},
  'git-view-single':{button:'garden-viewing-geometry-trial',label:'一枚の絵で手前の鉢を見分ける',success:'一枚から使える奥行きの手がかりを見つけました',run:viewingTrials.single.run},
+ 'git-display-build':{button:'garden-display-controls-trial',label:'選んだ部品で案内板を作る',success:'灯を動かし、位置を文字でも確かめられる案内板ができました',run:assembleGardenPanel,draw:drawGardenPanel},
+ 'git-display-update':{button:'garden-display-controls-trial',label:'操作を受け取って絵を描く',success:'前の絵を消して、灯と文字が新しい位置を示しました',run:simulateGardenRedraw},
+ 'git-display-paint':{button:'garden-display-controls-trial',label:'描く順番を確かめる',success:'小道の上に灯が見える順に描けました',run:gardenDisplayTrials.paint.run},
+ 'git-display-analog':{button:'garden-display-controls-trial',label:'HDMI と VGA の信号を確かめる',success:'出力から入力への変換を選べました',run:gardenDisplayTrials.analog.run},
+ 'git-display-usb':{button:'garden-display-controls-trial',label:'端子と映像方式を確認する',success:'映像を出せる端末と接続を選べました',run:gardenDisplayTrials.usb.run},
+ 'git-display-rate':{button:'garden-display-controls-trial',label:'１秒に運ぶ画素の量を調べる',success:'画素用の容量内で、高い解像度を選べました',run:gardenDisplayTrials.rate.run},
+ 'git-display-edid':{button:'garden-display-controls-trial',label:'つないだ機器の条件を照らし合わせる',success:'共通して使える表示条件を見つけました',run:gardenDisplayTrials.edid.run},
  'git-exhibit-theater':{button:'garden-exhibit-sources-trial',label:'三つの展示の動きを確かめる',success:'記録と創作、操作で変わる遊びを区別できました',run:exhibitSourceTrials.theater.run},
  'git-exhibit-craft':{button:'garden-exhibit-sources-trial',label:'棚を作る道具を確かめる',success:'注文、設計、加工、見本をつなげられました',run:exhibitSourceTrials.craft.run},
  'git-exhibit-weather':{button:'garden-exhibit-sources-trial',label:'観測に基づく展示を試す',success:'共通の目盛りで観測値を比べられました',run:exhibitSourceTrials.weather.run,draw:drawExhibitWeather},
