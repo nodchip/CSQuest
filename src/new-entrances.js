@@ -69,6 +69,7 @@ import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
+import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -3035,6 +3036,19 @@ export const newEntrances={
    {...scenario('離れた場所で同じ記録を確かめる方法について、暗号資産などの例を読みます。使う電気を比べるとき、何を調べますか？',guideSystemFootprintTrials.protocols.choices,[guideSystemFootprintTrials.protocols.answer],'どのように記録の合意を得ているかを比べます。'),operationTrial:'sep-guide-system-footprint-protocols'},
    {...scenario('生成 AI のように、遠くで学習し、求められるたびに計算して返す仕組みがあります。今までの道案内と比べるとき、どこにある負担を分けますか？',guideSystemFootprintTrials.aiCenter.choices,[guideSystemFootprintTrials.aiCenter.answer],'学習したときと使うとき、設備のある場所の条件を区別します。'),operationTrial:'sep-guide-system-footprint-aiCenter'},
    {...scenario('町の仕事を別の地域に頼み、遠くの人も見られる集まりの掲示を使います。使う場所が増えたときに、どんな影響が起きたかを確かめるには何をしますか？',guideSystemFootprintTrials.shifted.choices,[guideSystemFootprintTrials.shifted.answer],'町の外へ移った負担と、便利さで変わる使い方も調べます。'),operationTrial:'sep-guide-system-footprint-shifted'},
+  ]},
+ 'guide-river-observations':{region:'guide',title:'川の観測を市場と渡し場の知らせに使う',goal:'水位の観測と人からの知らせを比べ、地域で使い続ける方法を考える',person:'marta',
+  endingAlt:'川辺の市場で住民と案内係が観測する灯りの置き場所を選び、掲示の地図で渡し場の様子を伝え合う',
+  intro:'川沿いの市場と渡し場は、水位によって使い方が変わります。水位を知らせる装置に加え、普段から川を見ている人もいます。知らせに必要な測り方と、住民が使い方を決める方法を考えます。',
+  lesson:'日常の道具や作業に情報処理が入ると、観測、知らせ、行動がつながります。電力量だけで決めず、観測できなかったこと、使える手段、運用の費用、地域で続ける役割を確かめます。手で観測した記録、実際に使う人の声、見直す基準を揃えます。',
+  scenarios:[
+   {...scenario('水位は渡し場の出航、畑や市場へ荷物を運ぶ時間に関わります。道具の使い方を決める前に、どんな知らせと行動を結びつけますか？',guideRiverObservationsTrials.purpose.choices,[guideRiverObservationsTrials.purpose.answer],'利用する人によって、知りたい時刻やその後の行動が違います。'),operationTrial:'sep-guide-river-observations-purpose'},
+   {...scenario('手で調べた記録で、変化が六回起きた日を振り返ります。ここでは消費電力量28 Whまで、少なくとも五回の変化を記録する条件です。どの案を次に試しますか？',guideRiverObservationsTrials.sample.choices,[guideRiverObservationsTrials.sample.answer],'予定した測定に欠測がある時は、何も起きなかったと考えないようにします。'),operationTrial:'sep-guide-river-observations-sample'},
+   {...scenario('いくつかの地区から、住民が水を測った記録も集まり始めました。機器の観測と合わせて使う前に、何を確かめておきますか？',guideRiverObservationsTrials.validation.choices,[guideRiverObservationsTrials.validation.answer],'いつどのように測り、どこに観測がないかを見ます。'),operationTrial:'sep-guide-river-observations-validation'},
+   {...scenario('装置の知らせを見て、荷物の積み直しを避けられたという人がいます。窓口に行くしかなくなった人もいます。続けた場合の影響をどう調べますか？',guideRiverObservationsTrials.effects.choices,[guideRiverObservationsTrials.effects.answer],'電力量、移動、費用だけでなく、知らせが届く人や地域の案内の方法を調べます。'),operationTrial:'sep-guide-river-observations-effects'},
+   {...sequence('次の地区で小さく試すときの指針を作ります。必要な知らせの決め方、試行で確認すること、動き始めた後の見直しの順に選んでください。',guideRiverObservationsTrials.deployment.choices,guideRiverObservationsTrials.deployment.answer,'観測する理由、観測できない時の扱い、誰が直すかを順に決めます。'),operationTrial:'sep-guide-river-observations-deployment'},
+   {...scenario('来年には観測する係が変わり、費用や工房との契約も見直します。装置が壊れなくても知らせを続けられなくなる場合があります。どう備えますか？',guideRiverObservationsTrials.maintenance.choices,[guideRiverObservationsTrials.maintenance.answer],'知識の引き継ぎ、予算、契約、地域で決める条件を見ます。'),operationTrial:'sep-guide-river-observations-maintenance'},
+   {...scenario('別の地区では家庭の電力を知らせ、川の観測から改善を提案する活動を始めます。市場の調査で使った考え方をどう使いますか？',guideRiverObservationsTrials.transfer.choices,[guideRiverObservationsTrials.transfer.answer],'観測を行動につなげる時には、負担や測れなかった条件も調べます。'),operationTrial:'sep-guide-river-observations-transfer'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -69,6 +69,7 @@ import {guideTechnologyValuesTrials} from './guide-technology-values.js';
 import {guideEwastePolicyTrials} from './guide-ewaste-policy.js';
 import {guideLanternLifecycleTrials} from './guide-lantern-lifecycle.js';
 import {guideSystemFootprintTrials} from './guide-system-footprint.js';
+import {guideRiverObservationsTrials} from './guide-river-observations.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4976,6 +4977,14 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-river-observations-purpose':{button:'guide-river-observations-trial',label:'川の知らせを誰がいつ使うか調べる',success:'観測を暮らしの判断に結び付けられました',run:guideRiverObservationsTrials.purpose.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-sample':{button:'guide-river-observations-trial',label:'測る間隔と消費電力量を比べる',success:'電力量と記録の両方の条件を満たす案を選べました',run:guideRiverObservationsTrials.sample.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-validation':{button:'guide-river-observations-trial',label:'観測の方法と記録が足りない場所を調べる',success:'観測の数と資料の確かさを区別できました',run:guideRiverObservationsTrials.validation.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-effects':{button:'guide-river-observations-trial',label:'設備・生活・費用への影響を調べる',success:'技術を置くことによって誰が助かり、誰が困るかを比べられました',run:guideRiverObservationsTrials.effects.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-deployment':{button:'guide-river-observations-trial',label:'小さく試し広げるための指針を組み立てる',success:'観測の試し方と続けるための見直し方を選べました',run:guideRiverObservationsTrials.deployment.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-maintenance':{button:'guide-river-observations-trial',label:'次の季節も知らせを続ける条件を決める',success:'人と制度が変わることを計画に含められました',run:guideRiverObservationsTrials.maintenance.run,draw:drawNoticeLogicTable},
+ 'sep-guide-river-observations-transfer':{button:'guide-river-observations-trial',label:'観測とフィードバックを別の活動で試す',success:'暮らしの別の場面にも観測と見直しを結び付けられました',run:guideRiverObservationsTrials.transfer.run,draw:drawNoticeLogicTable},
+
  'sep-guide-system-footprint-algorithms':{button:'guide-system-footprint-trial',label:'同じ千件について方式の内訳を比べる',success:'負担が減る部分と増える部分を合わせて考えられました',run:guideSystemFootprintTrials.algorithms.run,draw:drawNoticeLogicTable},
  'sep-guide-system-footprint-waiting':{button:'guide-system-footprint-trial',label:'通常の更新と緊急の知らせの送り方を考える',success:'電力量と知らせの速さを一緒に確かめられました',run:guideSystemFootprintTrials.waiting.run,draw:drawNoticeLogicTable},
  'sep-guide-system-footprint-scale':{button:'guide-system-footprint-trial',label:'件数が変わったときの合計を比べる',success:'利用の回数と仮定を考えて合計を確認できました',run:guideSystemFootprintTrials.scale.run,draw:drawNoticeLogicTable},

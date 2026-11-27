@@ -847,3 +847,9 @@ SEP-Sustainability:outcome:cs-core:3,guide-lantern-lifecycle,docs/guide-lantern-
 SEP-Sustainability:topic:ka-core:4,guide-system-footprint,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,docs/guide-system-footprint-audit.md
 SEP-Sustainability:outcome:cs-core:4,guide-system-footprint,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,docs/guide-system-footprint-audit.md
 SEP-Sustainability:outcome:ka-core:5,guide-system-footprint,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,docs/guide-system-footprint-audit.md
+SEP-Sustainability:topic:cs-core:1,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Sustainability:topic:ka-core:5,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Sustainability:topic:ka-core:6,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Sustainability:outcome:ka-core:6,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Sustainability:outcome:ka-core:7,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md
+SEP-Sustainability:outcome:ka-core:8,guide-river-observations,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,docs/guide-river-observations-audit.md

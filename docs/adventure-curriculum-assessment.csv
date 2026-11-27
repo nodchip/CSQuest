@@ -1420,3 +1420,9 @@ SEP-Sustainability:学習成果:CS Core:3,guide-lantern-lifecycle,検証済み,�
 SEP-Sustainability:トピック:KA Core:4,guide-system-footprint,検証済み,生成 AI やデータセンター、掲示や交流、仕事の遠隔化と外部委託で、消費の総量、負担が生じる場所、置き換わる仕事や移動を比較する。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合
 SEP-Sustainability:学習成果:CS Core:4,guide-system-footprint,検証済み,在宅勤務、電子商取引、暗号資産の合意方式、AI の学習と推論、データセンター運用の条件ごとの影響を選ぶ。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合
 SEP-Sustainability:学習成果:KA Core:5,guide-system-footprint,検証済み,索引、探索、必要な結果だけを転送する通信、更新をまとめる方式、OS の休止と復帰が消費電力量に与える影響を比較する。,docs/guide-system-footprint-audit.md,tests/guide-system-footprint.test.js,実装時の教材照合
+SEP-Sustainability:トピック:CS Core:1,guide-river-observations,検証済み,観測の間隔、使う電力量、物流や農産物、知らせの利用条件を比べ、地区ごとの費用や慣習の変化を調べる。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
+SEP-Sustainability:トピック:KA Core:5,guide-river-observations,検証済み,環境観測を水運・農産物・市民による観測と提案へつなげ、別の例として家庭の電力利用のフィードバックを調べる。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
+SEP-Sustainability:トピック:KA Core:6,guide-river-observations,検証済み,利用する人の学習、保守や研修、予算、外部委託の契約と地区の公開方針が、運用の継続をどう左右するか比べる。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:KA Core:6,guide-river-observations,検証済み,装置が記録した変化と電力量に加え、アクセスしにくさや物流、費用、慣習に対する影響と調べる範囲を選ぶ。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:KA Core:7,guide-river-observations,検証済み,参加しやすい知らせの目的、電力量・観測と欠測の条件、検証・保守・見直しから指針を並べて組み立てる。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
+SEP-Sustainability:学習成果:KA Core:8,guide-river-observations,検証済み,観測の記録と電力量から条件を満たす案を検討し、地域の運搬・食べ物、汚染や家庭の電力の例で観測と行動のつなぎ方を選ぶ。,docs/guide-river-observations-audit.md,tests/guide-river-observations.test.js,実装時の教材照合
