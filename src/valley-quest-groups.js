@@ -35,8 +35,10 @@ const groups=[
  {id:'query-languages',title:'台帳の問いを組み立てる',quests:['valley-example-ledger','valley-paths-and-links']},
  {id:'shared-procedures',title:'台帳に共通の手続きを置く',quests:['valley-procedure-calls']},
  {id:'structured-scrolls',title:'巻物を数や配列で表す',quests:['valley-scroll-meaning','valley-array-and-lists']},
+ {id:'nested-indexes',title:'入れ子の配達札を早く探す',quests:['valley-parcel-indexes']},
 ];
 const prerequisites={
+ 'valley-parcel-indexes':['valley-array-and-lists'],
  'valley-array-and-lists':['valley-scroll-meaning'],
  'valley-scroll-meaning':['valley-procedure-calls'],
  'valley-procedure-calls':['valley-paths-and-links'],

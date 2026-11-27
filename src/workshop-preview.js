@@ -168,6 +168,7 @@ import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {valleyProcedureCallsTrials} from './valley-procedure-calls.js';
 import {valleyScrollMeaningTrials} from './valley-scroll-meaning.js';
 import {valleyArrayAndListsTrials} from './valley-array-and-lists.js';
+import {valleyParcelIndexesTrials} from './valley-parcel-indexes.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5053,6 +5054,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-parcel-indexes-tree':{button:'valley-parcel-indexes-trial',label:'配送番号の範囲を探す',success:'最初の葉から順に必要な範囲の番号を取り出せました。',run:valleyParcelIndexesTrials.tree.run,draw:drawNoticeLogicTable},
+ 'dm-valley-parcel-indexes-skips':{button:'valley-parcel-indexes-trial',label:'最大値で区画を読み飛ばす',success:'読む区画を絞り、DとFが条件に合うことを見つけました。',run:valleyParcelIndexesTrials.skips.run,draw:drawNoticeLogicTable},
+ 'dm-valley-parcel-indexes-upkeep':{button:'valley-parcel-indexes-trial',label:'更新で検索結果が欠けるか試す',success:'束数の要約を更新し、探すべき札が消えないようにできました。',run:valleyParcelIndexesTrials.upkeep.run,draw:drawNoticeLogicTable},
+ 'dm-valley-parcel-indexes-bloom':{button:'valley-parcel-indexes-trial',label:'分類の候補を絞る',success:'候補に残る薬草と、候補から外せる炎を区別できました。',run:valleyParcelIndexesTrials.bloom.run,draw:drawNoticeLogicTable},
+ 'dm-valley-parcel-indexes-inverted':{button:'valley-parcel-indexes-trial',label:'転置索引の二つの分類を組み合わせる',success:'二つの条件を満たす札だけを残し、連続するビットをまとめられました。',run:valleyParcelIndexesTrials.inverted.run,draw:drawNoticeLogicTable},
+
  'dm-valley-array-and-lists-crop':{button:'valley-array-and-lists-trial',label:'配列から矩形を切り出す',success:'値の位置が分かる形で、欠測も含めて取り出せました。',run:valleyArrayAndListsTrials.crop.run,draw:drawNoticeLogicTable},
  'dm-valley-array-and-lists-shape':{button:'valley-array-and-lists-trial',label:'大きい配列で読む範囲を決める',success:'必要な場所の座標と、それを含む区画を区別できました。',run:valleyArrayAndListsTrials.shape.run,draw:drawNoticeLogicTable},
  'dm-valley-array-and-lists-nulls':{button:'valley-array-and-lists-trial',label:'境界と有効性の札を読む',success:'四つのリストを元どおりに分け、空と欠測を区別できました。',run:valleyArrayAndListsTrials.nulls.run,draw:drawNoticeLogicTable},
