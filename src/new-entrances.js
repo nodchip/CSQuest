@@ -59,6 +59,7 @@ import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
+import {guideModerationTrials} from './guide-public-notices.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2899,6 +2900,19 @@ export const newEntrances={
    {...scenario('EU の職場で、仕事の速さを上げるために、顔の特徴から働く人の感情を推測する装置を使う案が出ました。医療や安全を目的としていません。この使い方と制度をどう照合しますか？',guideResearchPrivacyTrials.ai.choices,[guideResearchPrivacyTrials.ai.answer],'職場かどうかと、医療や安全の例外に当たるかを確かめます。'),operationTrial:'sep-guide-research-privacy-ai'},
    {...sequence('案内の分かりやすさを調べるため、旅人に参加を頼みます。ベルモント・レポートの「人格の尊重」「善行」「正義」の順に、この調査で確認することを選んでください。',guideResearchPrivacyTrials.belmont.choices,guideResearchPrivacyTrials.belmont.answer,'説明して選べること、利益と危険、負担を引き受ける人を分けます。'),operationTrial:'sep-guide-research-privacy-belmont'},
    {...scenario('担当者は、調査が明文で禁止されていないなら、そのまま始められると考えています。世界人権宣言の私生活や意見の尊重にも触れながら、どんな確認を提案しますか？',guideResearchPrivacyTrials.beyond.choices,[guideResearchPrivacyTrials.beyond.answer],'法を守る条件と、自分で選べることや負担への配慮をどちらも考えます。'),operationTrial:'sep-guide-research-privacy-beyond'},
+  ]},
+ 'guide-public-notices':{region:'guide',title:'掲示の意見と個人の記録を分けて扱う',goal:'意見を出せるようにし、必要な制限の根拠と見直し方を決める',person:'marta',
+  endingAlt:'マルタが広場の掲示で旅人たちの意見を聞き、当番が決めた理由を本人に渡す',
+  intro:'広場の掲示に、町への提案や困ったことが届きました。意見は聞きたいけれど、人が知られたくない記録が載る場合もあります。困ったときにどう確かめ、なぜそうしたか伝えられるようにしましょう。',
+  lesson:'表現の自由を守るには、意見の賛否で扱わず、他者の権利などに関わる場合は条件と必要な範囲を確かめます。投稿の受付、文脈の確認、理由の通知、異議を受けての再検討を用意します。投稿を保存する側の責任や必要な手続きは、適用される制度によって違います。',
+  scenarios:[
+   {...scenario('町の掲示に「橋の料金を見直してほしい」という意見が出ました。反対されると困るという人もいます。案内所の掲示で、意見を伝えられるようにするにはどうしますか？',guideModerationTrials.opinion.choices,[guideModerationTrials.opinion.answer],'賛成か反対かと、他の人に具体的な害があるかを分けます。'),operationTrial:'sep-guide-moderation-opinion'},
+   {...scenario('別の苦情には、本人が知らせたくない旅の滞在先が詳しく載っていました。苦情の意味を伝えるのに、滞在先は必要ありません。どの範囲に対応しますか？',guideModerationTrials.narrow.choices,[guideModerationTrials.narrow.answer],'苦情を伝えることと、本人が公開を望まない記録を広げることを分けます。'),operationTrial:'sep-guide-moderation-narrow'},
+   {...scenario('印を付ける仕組みが、川辺で使う「戸をしめる」を見つけて、掲示を確認するよう知らせました。この地区では役割や時刻を指すときもあるそうです。どう判断しますか？',guideModerationTrials.context.choices,[guideModerationTrials.context.answer],'誰が何を指して書き、どんな行動を求める言い方かを確かめます。'),operationTrial:'sep-guide-moderation-context'},
+   {...sequence('案内所では、掲示の問題を指摘でき、判断の理由を受け取れて、異議も伝えられます。受け付けたあと事実を確かめ、理由を知らせ、あれば再検討する手順を順に並べます。',guideModerationTrials.procedure.choices,guideModerationTrials.procedure.answer,'申出だけで判断せず、どの事実や規則で決めたかを伝えます。'),operationTrial:'sep-guide-moderation-procedure'},
+   {...scenario('EU のデジタルサービス法（DSA）を参考例として読みます。利用者が書いた内容を保存するサービスには、どのような条件や手続きが関わりますか？',guideModerationTrials.responsibility.choices,[guideModerationTrials.responsibility.answer],'違法な内容を知った場合の対応と、サービスによって適用される手続きを区別します。'),operationTrial:'sep-guide-moderation-responsibility'},
+   {...scenario('川辺の人が「戸をしめる」はここでは会の締めを知らせる言い方だと説明しました。案内所が最初に問題と考えた内容が違った場合、どう対応しますか？',guideModerationTrials.appeal.choices,[guideModerationTrials.appeal.answer],'判断を見直して、どこを直したかを本人に伝えます。'),operationTrial:'sep-guide-moderation-appeal'},
+   {...scenario('一月たち、札を外した数と相談の数が分かりました。意見を出す機会と、人の記録を守ることが両方できているか、どう調べ直しますか？',guideModerationTrials.observe.choices,[guideModerationTrials.observe.answer],'数が変わる理由や、相談できなかった人の条件も考えます。'),operationTrial:'sep-guide-moderation-observe'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

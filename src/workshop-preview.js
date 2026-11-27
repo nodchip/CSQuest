@@ -59,6 +59,7 @@ import {guideTravelDataTrials} from './guide-travel-data.js';
 import {guidePrivateReportTrials} from './guide-private-reports.js';
 import {guidePrivacyContextTrials} from './guide-privacy-context.js';
 import {guideResearchPrivacyTrials} from './guide-research-privacy.js';
+import {guideModerationTrials} from './guide-public-notices.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -5090,6 +5091,13 @@ const operationTrials={
  'sep-guide-research-privacy-health':{button:'guide-research-privacy-trial',label:'診療所と委託、個人用アプリの範囲を比べる',success:'条件がどの組織や委託先に関わるか確かめられました',run:guideResearchPrivacyTrials.health.run,draw:drawNoticeLogicTable},
  'sep-guide-research-privacy-ai':{button:'guide-research-privacy-trial',label:'装置の目的と AI の規則の条件を照合する',success:'禁止が問題になる場面と対象を区別できました',run:guideResearchPrivacyTrials.ai.run,draw:drawNoticeLogicTable},
  'sep-guide-research-privacy-belmont':{button:'guide-research-privacy-trial',label:'人を対象とする研究の三つの原則を比べる',success:'調査の説明、危険を減らすこと、負担の分かれ方を確かめられました',run:guideResearchPrivacyTrials.belmont.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-opinion':{button:'guide-public-notices-trial',label:'意見を伝えられる条件を確かめる',success:'ルールと意見の賛否を分けて考えられました',run:guideModerationTrials.opinion.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-narrow':{button:'guide-public-notices-trial',label:'必要な範囲だけ見直す案を比べる',success:'他の人の記録を広めず、苦情を出せるようにできました',run:guideModerationTrials.narrow.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-context':{button:'guide-public-notices-trial',label:'知らない言い方を前後の話と照合する',success:'機械の印と、内容についての判断を区別できました',run:guideModerationTrials.context.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-procedure':{button:'guide-public-notices-trial',label:'受付から異議を確かめるまでを組む',success:'制限の判断と見直しの経路を作れました',run:guideModerationTrials.procedure.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-responsibility':{button:'guide-public-notices-trial',label:'投稿する人と保存する側の条件を比べる',success:'サービス側の責任と手続きが生じる条件を確かめました',run:guideModerationTrials.responsibility.run},
+ 'sep-guide-moderation-appeal':{button:'guide-public-notices-trial',label:'新しい説明で掲示の扱いを見直す',success:'判断を直し、同じ見落としが起きる箇所を見つけられました',run:guideModerationTrials.appeal.run,draw:drawNoticeLogicTable},
+ 'sep-guide-moderation-observe':{button:'guide-public-notices-trial',label:'判断の記録と、意見を出せたかを確かめる',success:'数と事例から、次に調べる条件を決められました',run:guideModerationTrials.observe.run},
  'sep-guide-research-privacy-beyond':{button:'guide-research-privacy-trial',label:'法の条件と調査の倫理をそれぞれ確認する',success:'人の権利を守るため調査で調べるべきことを整理できました',run:guideResearchPrivacyTrials.beyond.run,draw:drawNoticeLogicTable},
  'sep-guide-context-support':{button:'guide-privacy-context-trial',label:'参加と手当ての連絡を別々に用意する',success:'情報を必要とする役と期間を決め、参加の選択を保てました',run:guidePrivacyContextTrials.support.run},
  'sep-guide-private-repeats':{button:'guide-private-reports-trial',label:'出す回数でどれだけ差が広がるか調べる',success:'同じ人について何度も出すと、確率比の上限が変わると分かりました',run:guidePrivateReportTrials.repeats.run,draw:drawNoticeLogicTable},

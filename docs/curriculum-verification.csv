@@ -808,3 +808,6 @@ SEP-Privacy:topic:ka-core:6,guide-research-privacy,docs/guide-research-privacy-a
 SEP-Privacy:topic:ka-core:7,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
 SEP-Privacy:topic:ka-core:8,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
 SEP-Privacy:outcome:ka-core:7,guide-research-privacy,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,docs/guide-research-privacy-audit.md
+SEP-Privacy:topic:ka-core:9,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md
+SEP-Privacy:topic:ka-core:10,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md
+SEP-Privacy:outcome:ka-core:8,guide-public-notices,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,docs/guide-public-notices-audit.md

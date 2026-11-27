@@ -1381,3 +1381,6 @@ SEP-Privacy:トピック:KA Core:6,guide-research-privacy,検証済み,GDPR が�
 SEP-Privacy:トピック:KA Core:7,guide-research-privacy,検証済み,米国 HIPAA の診療所・委託先と、EU AI Act の職場での感情推測の例を、目的や適用条件・例外で照合する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
 SEP-Privacy:トピック:KA Core:8,guide-research-privacy,検証済み,ベルモント・レポートの三原則、世界人権宣言の私生活・意見の尊重、法の条件と必要な審査を調査例に適用する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
 SEP-Privacy:学習成果:KA Core:7,guide-research-privacy,検証済み,EU の個人データ利用と AI の用途、米国の健康情報の範囲を比較し、法の手続きと別に参加の自由・利益と負担を点検する。,docs/guide-research-privacy-audit.md,tests/guide-research-privacy.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:9,guide-public-notices,検証済み,批判を伝える自由、他の人の権利、制限の根拠と目的・必要な範囲を、三つの掲示例で考える。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合
+SEP-Privacy:トピック:KA Core:10,guide-public-notices,検証済み,利用者の投稿に対する指摘、文脈と条件の審査、理由と異議を順に組み、EU DSA のサービス側の責任の条件を区別する。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合
+SEP-Privacy:学習成果:KA Core:8,guide-public-notices,検証済み,賛否から独立した対応、苦情を残せる必要な制限、理由、異議、判断の再検討を選ぶ。,docs/guide-public-notices-audit.md,tests/guide-public-notices.test.js,実装時の教材照合

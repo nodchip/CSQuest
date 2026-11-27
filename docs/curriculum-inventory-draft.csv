@@ -3389,8 +3389,8 @@ SEP-Privacy:トピック:KA Core:5,SEP,SEP-Privacy,トピック,KA Core,5,プラ
 SEP-Privacy:トピック:KA Core:6,SEP,SEP-Privacy,トピック,KA Core,6,地域の法的基盤,検証済み,GDPR が対象とする場面で、目的、必要な範囲、根拠の確認と本人のアクセス・訂正・消去を区別する。,coverage-sep-privacy.md,14,原典照合結果は監査記録参照
 SEP-Privacy:トピック:KA Core:7,SEP,SEP-Privacy,トピック,KA Core,7,実務分野の法制,検証済み,米国 HIPAA の診療所・委託先と、EU AI Act の職場での感情推測の例を、目的や適用条件・例外で照合する。,coverage-sep-privacy.md,15,原典照合結果は監査記録参照
 SEP-Privacy:トピック:KA Core:8,SEP,SEP-Privacy,トピック,KA Core,8,人を対象とする研究と法を超える原則,検証済み,ベルモント・レポートの三原則、世界人権宣言の私生活・意見の尊重、法の条件と必要な審査を調査例に適用する。,coverage-sep-privacy.md,16,原典照合結果は監査記録参照
-SEP-Privacy:トピック:KA Core:9,SEP,SEP-Privacy,トピック,KA Core,9,表現の自由と制限,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,17,原典照合結果は監査記録参照
-SEP-Privacy:トピック:KA Core:10,SEP,SEP-Privacy,トピック,KA Core,10,投稿・モデレーション・責任,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,18,原典照合結果は監査記録参照
+SEP-Privacy:トピック:KA Core:9,SEP,SEP-Privacy,トピック,KA Core,9,表現の自由と制限,検証済み,批判を伝える自由、他の人の権利、制限の根拠と目的・必要な範囲を、三つの掲示例で考える。,coverage-sep-privacy.md,17,原典照合結果は監査記録参照
+SEP-Privacy:トピック:KA Core:10,SEP,SEP-Privacy,トピック,KA Core,10,投稿・モデレーション・責任,検証済み,利用者の投稿に対する指摘、文脈と条件の審査、理由と異議を順に組み、EU DSA のサービス側の責任の条件を区別する。,coverage-sep-privacy.md,18,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:CS Core:1,SEP,SEP-Privacy,学習成果,CS Core,1,取引・蓄積データの脅威への対策を評価,ゲーム内の代替評価を検証済み,受取帳と集計用の保管庫で、収集項目、閲覧範囲、公表の方法を選ぶ。 [検証記録](endgame-privacy-audit.md),coverage-sep-privacy.md,24,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:CS Core:2,SEP,SEP-Privacy,学習成果,CS Core,2,広範な監視における収集の役割を説明,ゲーム内の代替評価を検証済み,札、支払い、顔の照合、端末の記録を対応させ、同じ番号の連結で分かることと、本人や途中の移動に関する限界を選ぶ。,coverage-sep-privacy.md,25,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:CS Core:3,SEP,SEP-Privacy,学習成果,CS Core,3,匿名性と仮名性の概念・目的を区別,ゲーム内の代替評価を検証済み,番号で同じ人の記録を結び付ける仮名と、他の情報でも識別可能かを確かめる匿名性を区別する。 [検証記録](endgame-privacy-audit.md),coverage-sep-privacy.md,26,原典照合結果は監査記録参照
@@ -3398,7 +3398,7 @@ SEP-Privacy:学習成果:CS Core:4,SEP,SEP-Privacy,学習成果,CS Core,4,差分
 SEP-Privacy:学習成果:CS Core:5,SEP,SEP-Privacy,学習成果,CS Core,5,文化によるプライバシー等の違いを特定,ゲーム内の代替評価を検証済み,家の印を掲示する習慣と担当だけに伝える習慣を読み、地区内の希望や参加への影響も扱う。,coverage-sep-privacy.md,28,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:KA Core:6,SEP,SEP-Privacy,学習成果,KA Core,6,法的保護の哲学的基礎を議論,ゲーム内の代替評価を検証済み,私生活への干渉を避ける考え方と情報の扱いの自己決定・訂正の理由を、EU 基本権憲章 7・8 条の対象に照らして選ぶ。,coverage-sep-privacy.md,29,原典照合結果は監査記録参照
 SEP-Privacy:学習成果:KA Core:7,SEP,SEP-Privacy,学習成果,KA Core,7,法令や法を超える原則を批評,ゲーム内の代替評価を検証済み,EU の個人データ利用と AI の用途、米国の健康情報の範囲を比較し、法の手続きと別に参加の自由・利益と負担を点検する。,coverage-sep-privacy.md,30,原典照合結果は監査記録参照
-SEP-Privacy:学習成果:KA Core:8,SEP,SEP-Privacy,学習成果,KA Core,8,適切な表現の自由を可能にする戦略,未照合,関連体験の対応は未確認。,coverage-sep-privacy.md,31,原典照合結果は監査記録参照
+SEP-Privacy:学習成果:KA Core:8,SEP,SEP-Privacy,学習成果,KA Core,8,適切な表現の自由を可能にする戦略,ゲーム内の代替評価を検証済み,賛否から独立した対応、苦情を残せる必要な制限、理由、異議、判断の再検討を選ぶ。,coverage-sep-privacy.md,31,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:1,SEP,SEP-Professional-Ethics,トピック,CS Core,1,共同体の価値観と法律,部分,1209で架空の町の規則・慣習・旅人への影響を比較。実際の共同体や法の判断は未評価。,coverage-sep-professional-ethics.md,9,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:2,SEP,SEP-Professional-Ethics,トピック,CS Core,2,専門職の性質、注意、規律、信認、指導,部分,依頼367で作り手を明らかにし別の担当者の確認を受ける固定例。信認や指導は未対応,coverage-sep-professional-ethics.md,10,原典照合結果は監査記録参照
 SEP-Professional-Ethics:トピック:CS Core:3,SEP,SEP-Professional-Ethics,トピック,CS Core,3,技術・法・倫理の継続的学習と自己評価,部分,1197で２つの架空例について不足の認識・学習・改善・再確認を選ぶ。実際の自己評価、法的判断や学習は未評価。,coverage-sep-professional-ethics.md,11,原典照合結果は監査記録参照
