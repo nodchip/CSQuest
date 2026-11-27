@@ -26,6 +26,7 @@ import {workshopStoredStepsTrials} from './workshop-stored-steps.js';
 import {workshopLanternProceduresTrials} from './workshop-lantern-procedures.js';
 import {workshopModuleBoundariesTrials} from './workshop-module-boundaries.js';
 import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
+import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5083,6 +5084,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-lantern-meanings-trees':{button:'workshop-lantern-meanings-trial',label:'選択の抽象構文木を組む',success:'具体構文の記号をたどり、実行に必要な条件と二つの枝を組めました。',run:workshopLanternMeaningsTrials.trees.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-meanings-steps':{button:'workshop-lantern-meanings-trial',label:'操作の順を一手ずつ追う',success:'油の量に合わせて選んだ枝と、書き換えや知らせの順を追えました。',run:workshopLanternMeaningsTrials.steps.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-meanings-mapping':{button:'workshop-lantern-meanings-trial',label:'初めの値と結果を対応づける',success:'入力から結果を返す関数と、手順を実行した結果が一致しました。',run:workshopLanternMeaningsTrials.mapping.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-meanings-conditions':{button:'workshop-lantern-meanings-trial',label:'実行前の条件から実行後を確かめる',success:'初めの数に応じて、最後に保証できる条件を選べました。',run:workshopLanternMeaningsTrials.conditions.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-meanings-observation':{button:'workshop-lantern-meanings-trial',label:'受け取る人に見える順を比べる',success:'同じ量の油を残しても異なる順で知らせが届くと分かりました。',run:workshopLanternMeaningsTrials.observation.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-passing-lanterns-pass':{button:'workshop-passing-lanterns-trial',label:'同じ箱を渡す三つの方法を比べる',success:'外の数に差が出た理由を、箱の共有と書き戻す順から特定できました。',run:workshopPassingLanternsTrials.pass.run,draw:drawNoticeLogicTable},
  'fpl-workshop-passing-lanterns-reference':{button:'workshop-passing-lanterns-trial',label:'参照という値を写して試す',success:'元の箱への変更と、局所の参照の入れ替えを区別できました。',run:workshopPassingLanternsTrials.reference.run,draw:drawNoticeLogicTable},
  'fpl-workshop-passing-lanterns-delayed':{button:'workshop-passing-lanterns-trial',label:'式を評価する回数を比べる',success:'式を評価する時点と、最初の値の再利用を見分けられました。',run:workshopPassingLanternsTrials.delayed.run,draw:drawNoticeLogicTable},

@@ -1158,7 +1158,7 @@ FPL-Abstraction:トピック:Non-core:13,FPL,FPL-Abstraction,トピック,Non-co
 FPL-Abstraction:トピック:Non-core:14,FPL,FPL-Abstraction,トピック,Non-core,14,実行・翻訳・伝送のためのコード表現,検証済み,文字列、木、スタック命令、UTF-8のJSON表現に向く処理を区別して、復元した木を実行する。,coverage-fpl-abstraction.md,24,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:15,FPL,FPL-Abstraction,トピック,Non-core,15,仮想機械・アセンブリ・二進の命令表現,部分,73・783で架空の命令、787で VM 向け表現の概念。実機の符号化は未評価。,coverage-fpl-abstraction.md,25,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:16,FPL,FPL-Abstraction,トピック,Non-core,16,ラムダ計算、束縛と名前の変更,検証済み,入れ子の式で自由変数の捕捉を見つけ、α 変換による新鮮な名前への変更から β 置換へ進む。,coverage-fpl-abstraction.md,26,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:Non-core:17,FPL,FPL-Abstraction,トピック,Non-core,17,意味論の種類、抽象・具体構文木,部分,771で操作的・表示的・公理的な見方、75で式の木。振る舞い意味論と具体構文木との一般の比較は未評価。,coverage-fpl-abstraction.md,27,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:Non-core:17,FPL,FPL-Abstraction,トピック,Non-core,17,意味論の種類、抽象・具体構文木,検証済み,具体構文とAST、同じ木の操作的・表示的・公理的・振る舞いの四つの意味を、実行と観測で比較する。,coverage-fpl-abstraction.md,27,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:1,FPL,FPL-Abstraction,学習成果,KA Core,1,変数のスコープと可視性を例示,ゲーム内の代替評価を検証済み,提示されたコードで参照先を選び、ブロック外の参照の誤りを確かめる。[検証記録](endgame-scope-light-audit.md),coverage-fpl-abstraction.md,33,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:2,FPL,FPL-Abstraction,学習成果,KA Core,2,複数の引数渡しを例示,ゲーム内の代替評価を検証済み,擬似言語の値、参照、値結果、名前、必要による渡し方を例の出力で区別する。,coverage-fpl-abstraction.md,34,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:3,FPL,FPL-Abstraction,学習成果,KA Core,3,大域・非局所変数の副作用と修正,ゲーム内の代替評価を検証済み,連続呼び出しの隠れた依存を、明示の入力と戻り値を呼ぶ側がつなぐ設計で修正する。,coverage-fpl-abstraction.md,35,原典照合結果は監査記録参照
@@ -1451,7 +1451,7 @@ FPL-Scripting:トピック:CS Core:8,FPL,FPL-Scripting,トピック,CS Core,8,�
 FPL-Scripting:トピック:CS Core:9,FPL,FPL-Scripting,トピック,CS Core,9,ワークフロー,検証済み,入力を読み、整えて結果を記録する処理を連結し、３種類の入力に対する処理と失敗を区別する。,coverage-fpl-scripting.md,17,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:1,FPL,FPL-Scripting,学習成果,CS Core,1,システムの仕事を自動化するスクリプトを作成・実行,部分,依頼151と現行冒険の `guide-platform-workbench` で巻物の集計を組み立て、３種類の入力に適用する。複数のシステム作業、実環境への配備、自由記述は評価外。,coverage-fpl-scripting.md,23,原典照合結果は監査記録参照
 FPL-Scripting:学習成果:CS Core:2,FPL,FPL-Scripting,学習成果,CS Core,2,スクリプトを用いて様々なテキスト処理を解く,部分,151で固定の選択・整列・件数、154で文字パターンを操作。実言語による多様な処理は評価しない。,coverage-fpl-scripting.md,24,原典照合結果は監査記録参照
-FPL-Semantics:トピック:Non-core:1,FPL,FPL-Semantics,トピック,Non-core,1,抽象構文木と具体構文,部分,75で固定の算術式の木を組む。具体構文との一般的な比較は未評価。,coverage-fpl-semantics.md,9,原典照合結果は監査記録参照
+FPL-Semantics:トピック:Non-core:1,FPL,FPL-Semantics,トピック,Non-core,1,抽象構文木と具体構文,検証済み,if の括弧・区切りなどから、意味を評価するASTの根・条件・二つの枝を組む。,coverage-fpl-semantics.md,9,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:2,FPL,FPL-Semantics,トピック,Non-core,2,高水準の表現の定義・走査・変更,検証済み,定数、名前、二項演算のASTを、子から走査して定数のみの部分を置換する。,coverage-fpl-semantics.md,10,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:3,FPL,FPL-Semantics,トピック,Non-core,3,スコープと束縛の解決,検証済み,入れ子ブロックの宣言を使って参照位置から実際の宣言行を決める。,coverage-fpl-semantics.md,11,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:4,FPL,FPL-Semantics,トピック,Non-core,4,静的意味解析,部分,型検査、使用前の定義、注釈と検査は子項目を参照。一般の静的意味解析は未評価。,coverage-fpl-semantics.md,12,原典照合結果は監査記録参照・親子重複候補
@@ -1462,7 +1462,7 @@ FPL-Semantics:トピック:Non-core:5,FPL,FPL-Semantics,トピック,Non-core,5,
 FPL-Semantics:トピック:Non-core:6,FPL,FPL-Semantics,トピック,Non-core,6,呼出しの意味,検証済み,仮引数と呼び出し元の値の対応、順序、正常終了後の書き戻し、例外の経路を調べる。,coverage-fpl-semantics.md,17,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:7,FPL,FPL-Semantics,トピック,Non-core,7,値・参照・値結果・名前・必要呼び等,検証済み,参照の値渡し、別名の値結果の順序、名前呼びと必要呼びの違いを固定の評価回数と値で比べる。,coverage-fpl-semantics.md,18,原典照合結果は監査記録参照
 FPL-Semantics:トピック:Non-core:8,FPL,FPL-Semantics,トピック,Non-core,8,属性文法等による宣言的な仕様,部分,315で型の合成属性と名前の環境の継承属性を操作。一般の属性文法は未評価。,coverage-fpl-semantics.md,19,原典照合結果は監査記録参照
-FPL-Semantics:学習成果:Non-core:1,FPL,FPL-Semantics,学習成果,Non-core,1,小さな言語の抽象構文木を描く,部分,75で固定された算術式の木を組む。任意の言語の木を描く能力は未評価。,coverage-fpl-semantics.md,25,原典照合結果は監査記録参照
+FPL-Semantics:学習成果:Non-core:1,FPL,FPL-Semantics,学習成果,Non-core,1,小さな言語の抽象構文木を描く,ゲーム内の代替評価を検証済み,条件と真偽の枝を順に組み、具体構文の記号と抽象構文木に残る構造を照合する。,coverage-fpl-semantics.md,25,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:2,FPL,FPL-Semantics,学習成果,Non-core,2,型検査や識別子の宣言位置への束縛解決などの文脈依存の静的解析を実装,ゲーム内の代替評価を検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,coverage-fpl-semantics.md,26,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:3,FPL,FPL-Semantics,学習成果,Non-core,3,属性文法を使って意味解析を記述,部分,315で提示された規則に従い２式の属性を選択。自由な仕様記述は評価しない。,coverage-fpl-semantics.md,27,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:1,FPL,FPL-SEP,トピック,Non-core,1,英語中心の言語の影響,部分,350で架空の利用者への翻訳を比較。言語構文や教育・開発環境の影響は未評価。,coverage-fpl-sep.md,9,原典照合結果は監査記録参照

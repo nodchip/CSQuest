@@ -1729,3 +1729,6 @@ FPL-Abstraction:トピック:Non-core:13,workshop-passing-lanterns,検証済み,
 FPL-Abstraction:学習成果:KA Core:2,workshop-passing-lanterns,検証済み,擬似言語の値、参照、値結果、名前、必要による渡し方を例の出力で区別する。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:6,workshop-passing-lanterns,検証済み,仮引数と呼び出し元の値の対応、順序、正常終了後の書き戻し、例外の経路を調べる。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:7,workshop-passing-lanterns,検証済み,参照の値渡し、別名の値結果の順序、名前呼びと必要呼びの違いを固定の評価回数と値で比べる。,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:17,workshop-lantern-meanings,検証済み,具体構文とAST、同じ木の操作的・表示的・公理的・振る舞いの四つの意味を、実行と観測で比較する。,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,実装時の教材照合
+FPL-Semantics:トピック:Non-core:1,workshop-lantern-meanings,検証済み,if の括弧・区切りなどから、意味を評価するASTの根・条件・二つの枝を組む。,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,実装時の教材照合
+FPL-Semantics:学習成果:Non-core:1,workshop-lantern-meanings,検証済み,条件と真偽の枝を順に組み、具体構文の記号と抽象構文木に残る構造を照合する。,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,実装時の教材照合

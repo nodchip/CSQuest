@@ -1155,3 +1155,6 @@ FPL-Abstraction:topic:non-core:13,workshop-passing-lanterns,docs/workshop-passin
 FPL-Abstraction:outcome:ka-core:2,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
 FPL-Semantics:topic:non-core:6,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
 FPL-Semantics:topic:non-core:7,workshop-passing-lanterns,docs/workshop-passing-lanterns-audit.md,tests/workshop-passing-lanterns.test.js,docs/workshop-passing-lanterns-audit.md
+FPL-Abstraction:topic:non-core:17,workshop-lantern-meanings,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,docs/workshop-lantern-meanings-audit.md
+FPL-Semantics:topic:non-core:1,workshop-lantern-meanings,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,docs/workshop-lantern-meanings-audit.md
+FPL-Semantics:outcome:non-core:1,workshop-lantern-meanings,docs/workshop-lantern-meanings-audit.md,tests/workshop-lantern-meanings.test.js,docs/workshop-lantern-meanings-audit.md
