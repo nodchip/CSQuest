@@ -1464,3 +1464,8 @@ SEP-IP:トピック:CS Core:2,guide-rights-exhibit,検証済み,案内画像、�
 SEP-IP:トピック:KA Core:7,guide-rights-exhibit,検証済み,四種類が守る対象、権利が重なる場合、独立した発見、秘密管理、特許の公開や地域・期間を比べる。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
 SEP-IP:学習成果:CS Core:2,guide-rights-exhibit,検証済み,デジタル地図、プログラム、録音などを記録媒体や利用契約から分け、何が保護対象に関係するか選ぶ。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
 SEP-IP:学習成果:KA Core:11,guide-rights-exhibit,検証済み,複製・配布、発明の実施、出所を示す印、秘密の取得と開示について、調べる権利や条件を対応づける。,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,実装時の教材照合
+SEP-IP:トピック:CS Core:3,guide-invention-policy,検証済み,米国憲法の根拠・権限と著作権法・特許の要件、地域の違いと作者との関係、利用の制限を照合する。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
+SEP-IP:トピック:KA Core:6,guide-invention-policy,検証済み,労力や人格、新しい創作・発明を促すこと、学びと知識の共有を、工房ごとの条件に当てはめる。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:9,guide-invention-policy,検証済み,米国の進歩を促す制度を場面に当てはめ、作者が認められることと、知識にアクセスすることなどの根拠を比べる。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:10,guide-invention-policy,検証済み,発明の公開と費用、請求範囲と競争・後の改良、米国の Alice 判決が扱った対象適格性と他の要件を区別する。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合
+SEP-IP:学習成果:KA Core:12,guide-invention-policy,検証済み,米国憲法で議会が一定期間の保護を設ける目的と、著作権法や特許制度が具体的な対象、条件や制限を定めることを区別する。,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,実装時の教材照合

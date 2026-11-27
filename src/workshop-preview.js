@@ -76,6 +76,7 @@ import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
+import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4990,6 +4991,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-invention-policy-philosophy':{button:'guide-invention-policy-trial',label:'作る人と学ぶ人の立場を照合する',success:'権利の目的をいくつかの見方から比べられました',run:guideInventionPolicyTrials.philosophy.run,draw:drawNoticeLogicTable},
+ 'sep-guide-invention-policy-constitutional':{button:'guide-invention-policy-trial',label:'憲法と個別の法律が定めることを選ぶ',success:'制度の目的と、権利の具体的な条件を区別できました',run:guideInventionPolicyTrials.constitutional.run,draw:drawNoticeLogicTable},
+ 'sep-guide-invention-policy-local':{button:'guide-invention-policy-trial',label:'知的財産を守る制度を地域ごとに比べる',success:'同じ目的に見えても調べる制度が違うと分かりました',run:guideInventionPolicyTrials.local.run,draw:drawNoticeLogicTable},
+ 'sep-guide-invention-policy-patent':{button:'guide-invention-policy-trial',label:'発明を特許として検討するときの資料を読む',success:'対象、発明の内容、先行する技術を分けて考えられました',run:guideInventionPolicyTrials.patent.run,draw:drawNoticeLogicTable},
+ 'sep-guide-invention-policy-example':{button:'guide-invention-policy-trial',label:'判決の対象とその範囲を読む',success:'判決で調べた要件と、別に調べる条件を区別できました',run:guideInventionPolicyTrials.example.run},
+ 'sep-guide-invention-policy-tensions':{button:'guide-invention-policy-trial',label:'発明を保護するときの利点と負担を比べる',success:'開発する人と、次の人が利用する条件を両方考えられました',run:guideInventionPolicyTrials.tensions.run,draw:drawNoticeLogicTable},
+
  'sep-guide-rights-exhibit-digital':{button:'guide-rights-exhibit-trial',label:'形のない作品と記録する道具を区別する',success:'同じ道具に記録されても使う条件が異なると分かりました',run:guideRightsExhibitTrials.digital.run,draw:drawNoticeLogicTable},
  'sep-guide-rights-exhibit-classify':{button:'guide-rights-exhibit-trial',label:'保護の種類と守るものを対応づける',success:'四種類の保護の対象を区別できました',run:guideRightsExhibitTrials.classify.run,draw:drawNoticeLogicTable},
  'sep-guide-rights-exhibit-emblem':{button:'guide-rights-exhibit-trial',label:'同じ印に関わる二つの役割を調べる',success:'絵としての表現と、出所を示す印を区別できました',run:guideRightsExhibitTrials.emblem.run,draw:drawNoticeLogicTable},

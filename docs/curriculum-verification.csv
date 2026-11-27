@@ -891,3 +891,8 @@ SEP-IP:topic:cs-core:2,guide-rights-exhibit,docs/guide-rights-exhibit-audit.md,t
 SEP-IP:topic:ka-core:7,guide-rights-exhibit,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,docs/guide-rights-exhibit-audit.md
 SEP-IP:outcome:cs-core:2,guide-rights-exhibit,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,docs/guide-rights-exhibit-audit.md
 SEP-IP:outcome:ka-core:11,guide-rights-exhibit,docs/guide-rights-exhibit-audit.md,tests/guide-rights-exhibit.test.js,docs/guide-rights-exhibit-audit.md
+SEP-IP:topic:cs-core:3,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
+SEP-IP:topic:ka-core:6,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
+SEP-IP:outcome:ka-core:9,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
+SEP-IP:outcome:ka-core:10,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md
+SEP-IP:outcome:ka-core:12,guide-invention-policy,docs/guide-invention-policy-audit.md,tests/guide-invention-policy.test.js,docs/guide-invention-policy-audit.md

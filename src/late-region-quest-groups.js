@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-invention-policy':['guide-rights-exhibit'],
  'guide-network-access':['guide-civic-review'],
  'guide-accessible-services':['guide-notice-exposure'],
  'guide-context-directions':['guide-river-observations'],

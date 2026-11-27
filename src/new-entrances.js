@@ -76,6 +76,7 @@ import {guideAccessibleServicesTrials} from './guide-accessible-services.js';
 import {guideCivicReviewTrials} from './guide-civic-review.js';
 import {guideNetworkAccessTrials} from './guide-network-access.js';
 import {guideRightsExhibitTrials} from './guide-rights-exhibit.js';
+import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3223,6 +3224,18 @@ export const newEntrances={
    {...scenario('公開された特許の資料を読みました。別の工房は製法を秘密にしています。同じ技術を独自に作った場合や、別の場所で使う場合には何を見ますか？',guideRightsExhibitTrials.publication.choices,[guideRightsExhibitTrials.publication.answer],'発明の公開、認められた範囲と、秘密を保つための条件を区別します。'),operationTrial:'sep-guide-rights-exhibit-publication'},
    {...scenario('展示の記録を持ち帰りたい人や、作る手順を自分の工房で使いたい人もいます。行動によって何を聞いたり調べたりする必要がありますか？',guideRightsExhibitTrials.obligations.choices,[guideRightsExhibitTrials.obligations.answer],'許可を出せる相手と、いつどこでどのように使うかを考えます。'),operationTrial:'sep-guide-rights-exhibit-obligations'},
    {...scenario('展示で見せる資料と、見学した人が持ち帰る資料を用意します。どのように表示すると、見た人も使える範囲が分かりますか？',guideRightsExhibitTrials.exhibit.choices,[guideRightsExhibitTrials.exhibit.answer],'何の資料かと、どんな条件で複製してよいかを確認します。'),operationTrial:'sep-guide-rights-exhibit-exhibit'},
+  ]},
+ 'guide-invention-policy':{region:'guide',title:'発明を守ることと学べることを考える',goal:'発明や創作を促す目的と、次の人が利用する条件を比べる',person:'marta',
+  endingAlt:'工房でマルタと職人たちが発明の道具と公開する図、学びに使う資料を囲んで相談する',
+  intro:'公開した工夫を新しい人が学ぶ一方、道具を作るまでに時間や費用をかけた工房もいます。どんな目的で権利を設け、何を守る条件にするとよいかを、既にある制度の例を読みながら考えます。',
+  lesson:'創作者を認め仕事を支えること、社会で次の発明が生まれること、学べる資料を共有することから、保護の目的を考えます。米国の憲法が示す権限と具体的な法律を分け、特許の範囲や公開と、後の開発に影響する条件を確かめます。',
+  scenarios:[
+   {...scenario('職人は工夫を考えた人を認めてほしいそうです。見習いは、以前の資料から学び新しい仕事に使いたいそうです。保護を考える理由として何を比べますか？',guideInventionPolicyTrials.philosophy.choices,[guideInventionPolicyTrials.philosophy.answer],'作る人や後で学ぶ人がどんな条件なら続けられるかを考えます。'),operationTrial:'sep-guide-invention-policy-philosophy'},
+   {...sequence('米国の例で、制度を作る目的と権限、創作された表現を守る条件、発明を保護する条件の順に、調べることを並べてください。',guideInventionPolicyTrials.constitutional.choices,guideInventionPolicyTrials.constitutional.answer,'議会に制度を作る権限があることと、具体的な法律を区別します。'),operationTrial:'sep-guide-invention-policy-constitutional'},
+   {...scenario('別の地域の工房からも展示に来ます。作者であることを示す扱いや、作品を使える条件を伝えるにはどうしますか？',guideInventionPolicyTrials.local.choices,[guideInventionPolicyTrials.local.answer],'どの地域の制度で、どんな目的や範囲が定められるかを考えます。'),operationTrial:'sep-guide-invention-policy-local'},
+   {...scenario('工房で案内の仕組みを作り、発明として守りたいそうです。出願の検討では、何を発明とし、どんな証拠や説明を調べますか？',guideInventionPolicyTrials.patent.choices,[guideInventionPolicyTrials.patent.answer],'作った費用や名前と、前から知られていた技術や公開する説明を区別します。'),operationTrial:'sep-guide-invention-policy-patent'},
+   {...scenario('米国最高裁の Alice 判決で、抽象的な考えを一般的な計算機で行うという請求が問題になりました。この事例から何を読み取れますか？',guideInventionPolicyTrials.example.choices,[guideInventionPolicyTrials.example.answer],'どのような請求のどんな要件について判断したかを確認します。'),operationTrial:'sep-guide-invention-policy-example'},
+   {...scenario('公開を求めることで学べることが増えます。一方、請求の範囲が広いと、他の工房があとから工夫するのが難しくなるかもしれません。何を比べますか？',guideInventionPolicyTrials.tensions.choices,[guideInventionPolicyTrials.tensions.answer],'かけた費用、公開、認める範囲、利用する条件を考えます。'),operationTrial:'sep-guide-invention-policy-tensions'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
