@@ -1,3 +1,4 @@
+import {fairnessCards,feedbackQueueCards,firstResponseCards,lateDeadlineCards,purposeCards,shareCards,shorterWorkCards,timerOrderCards} from './forge-scheduler-policies.js';
 import {architectureCards,gatherMeanCards,scanAssignmentCards,scheduleCards,shuffleJoinCards,skewJoinCards} from './valley-parallel-queries.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
@@ -918,6 +919,21 @@ export const newEntrances={
    {...scenario('入荷の日です。種類と値段での検索も値段だけの検索も１回ずつ、追加が８回です。索引を使う検索は１頁、全件を読む検索は４頁。追加の書込みは台帳１頁に加え、索引１冊につき１頁です。合計が最も少ない構成は？',indexWorkloadCards,[0],'１冊目を置くと検索は３頁減りますが、８回の追加で８頁多く書きます。'),operationTrial:'dm-tune-writes'},
    {...scenario('同じ村への注文が２件あります。村名付きの注文一覧を12回読み、村名を２回変更します。村台帳と結合するなら一覧１回で３行、村名を写してあれば２行読みます。村名の変更では、村台帳と写しの全てを更新します。名前をそろえたまま読む行と書く行の合計を減らすには？',copyingChoiceCards,[1],'写しは読むたびに１行減り、名前を変えるたびに２行余分に書きます。'),operationTrial:'dm-tune-copy'},
    {...scenario('注文に村名を写す方法で、新しい村名を「新森」に変えます。片方の注文だけに古い名前が残らないように、どう更新しますか？',copyingUpdateCards,[2],'村台帳と２件の注文の写しを、一緒に成功するよう一つの取引で更新します。'),operationTrial:'dm-tune-rename'},
+  ]},
+ 'forge-scheduler-policies':{region:'forge',title:'炉を使う仕事の順番を組み立てる',goal:'炉を交代で使い、応答・期限・仕事の分担に合う順番を選ぶ',person:'akari',
+  endingAlt:'鍛冶の担当者が出来上がった小さな鐘を配達人に手渡す',
+  intro:'炉は一つだけ。時間のかかる道具も、早く返事がほしい修理も持ち込まれるの。何を先に進めるか、一緒に考えてくれる？',
+  lesson:'スケジューラは仕事の順番を決めます。途中で交代すると先に短い仕事を進められますが、中断される仕事は長く待つ場合があります。期限・最初の応答・公平性のうち何を優先するかで、使う方式が変わります。',
+  scenarios:[
+   {...scenario('炉で５刻かかる A を始めた１刻後に、１刻で終わる B、C の順で仕事を受け付けました。炉の担当には所要時間が事前に分かりません。B、C の順に早く応答するには、どの方針が合いますか？',firstResponseCards,[1],'炉を決まった時間ごとに貸し替えると、待っている人は最初の仕事の完了を待たずに済みます。'),operationTrial:'os-policy-response'},
+   {...scenario('A は時刻０に届き８刻、B は時刻１に届き４刻、C は時刻２に届き２刻かかります。切替えの時間は数えません。３件が到着してから完了するまでの時間の合計を、この三つの方針で最も小さくするには？',shorterWorkCards,[1],'まだ炉に残っている A の時間と、新しく届いた短い仕事の時間を比べ、途中でも短いほうに替えられます。'),operationTrial:'os-policy-short'},
+   {...scenario('新しい仕事は優先度の高い列に入れ、そこでは１刻ずつ順に進めます。上の列で１件が２刻使ったら、下の列に移します。短い仕事 B が１刻進めてから２刻だけ装置を待つとき、上の列の使用時間をどう数えますか？',feedbackQueueCards,[0],'炉を使った時間を足していけば、途中で自分から待つ仕事にも同じ上限が適用されます。'),operationTrial:'os-policy-feedback'},
+   {...scenario('毎刻、優先度３の手紙が１通届きます。古い修理は優先度１で、１刻で終わります。手紙が常に届いても、修理をいつか進められるようにするには？',fairnessCards,[1],'待っている修理の優先度を１刻ごとに１上げ、同じ優先度になったら先に着いた修理を選びます。'),operationTrial:'os-policy-aging'},
+   {...scenario('２件がずっと炉を使いたがっています。A と B に、重み１対３の割合で時間を渡す方式にします。いずれも中断でき、全部で８刻あるとき、各仕事に何刻を渡しますか？',shareCards,[1],'８刻のうち、重み１の A は４分の１、重み３の B は４分の３です。'),operationTrial:'os-policy-shares'},
+   {...scenario('鐘を鳴らせる時計は一つです。予定 A は時刻３、B と D は時刻７に知らせます。時計を時刻３に合わせたあと、時刻２に知らせる予定 C が届きました。予定ごとの時刻を守るには？',timerOrderCards,[0],'次に来る時刻２に設定し直します。満了した予定を処理してから、再び次の時刻に合わせます。'),operationTrial:'os-policy-timer'},
+   {...scenario('A と B が同時に届きました。A は３刻かかり時刻３が期限、B は２刻かかり時刻５が期限です。どちらも期限に間に合わせる必要があるとき、どの方針を選びますか？',purposeCards,[0],'A は届いてすぐに３刻を使えないと、時刻３の期限を過ぎます。'),operationTrial:'os-policy-deadline'},
+   {...scenario('同じ二つの仕事で、今度は A の期限がなくなりました。B の旅人に炉での作業を１刻以内に始めたと伝える必要があります。A を最初の１刻で進めた場合、どの方針が合いますか？',purposeCards,[1],'最初の１刻が終わったところで、まだ終わっていない A から B へ交代します。'),operationTrial:'os-policy-interactive'},
+   {...scenario('今度は５刻かかる A が時刻０に届き、期限は時刻６です。１刻かかる B はあとから時刻１に届き、期限は時刻２です。交代の時間は省きます。両方の期限を守るために、炉をどう使いますか？',lateDeadlineCards,[1],'最初の１刻は A を進めます。B が届いたら期限を比べて交代し、B が終わったら A を再開します。'),operationTrial:'os-policy-late-deadline'},
   ]},
  'valley-parallel-queries':{region:'valley',title:'台帳の調べものを二人で分ける',goal:'担当を分けて札を探し、集計と照合の結果を合わせる',person:'yuno',
   endingAlt:'二人の書記が別々に調べた配達札を机の中央に集める',
