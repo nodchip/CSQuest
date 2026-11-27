@@ -160,6 +160,7 @@ import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
+import {valleyBeforePageTrials} from './valley-before-page.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3874,6 +3875,16 @@ export const newEntrances={
    {...scenario('草と場所の表だけを分けて保管しました。元が四組の台帳と二組だけの台帳だったら、違いは残りますか？',valleyEquivalentLedgersTrials.collisions.choices,[valleyEquivalentLedgersTrials.collisions.answer],'元にある組の違いが、分けた先のどこに残るか見ます。'),operationTrial:'dm-valley-equivalent-ledgers-collisions'},
    {...scenario('分けた表に注文がない倉庫や、一つの倉庫に二種類の判を記録した場合、結び直してどんな問題が起きますか？',valleyEquivalentLedgersTrials.valid.choices,[valleyEquivalentLedgersTrials.valid.answer],'元の「一倉庫一色」と、もう一度分けたときに失う行の両方を見ます。'),operationTrial:'dm-valley-equivalent-ledgers-valid'},
    {...scenario('二つの形で同じ情報を表すには、どんなことを確かめますか？',valleyEquivalentLedgersTrials.meaning.choices,[valleyEquivalentLedgersTrials.meaning.answer],'現在の一件で元に戻るだけでなく、許された状態を両方の形で考えます。'),operationTrial:'dm-valley-equivalent-ledgers-meaning'},
+  ]},
+ 'valley-before-page':{region:'valley',title:'頁より先に変更を控える',goal:'台帳の頁を保存する順と、止まったあとに取引を戻す手順を調べよう。',person:'yuno',
+  endingAlt:'谷の書庫で旅人が控えを確かめてから台帳を棚に戻し、ユノが見守る。',
+  intro:'谷の書庫で、二つの口座のうち片方の頁だけを書いたところで作業が止まりました。書庫に残る記録の違いを調べ、預かり先と受け取り先の記録をそろえましょう。',
+  lesson:'先行ログ（WAL）では、変えた頁を保存する前に、それに対応するログを耐久化します。取引の確定を知らせる前には、確定までのログを耐久化します。障害後は残った頁とログから、反映が足りない確定済みの変更を再現する REDO と、未確定の影響を除く UNDO を必要に応じて行います。',
+  scenarios:[
+   {...scenario('未確定でも頁を書き出せて、確定時に頁を書かなくてもよい場合、停止後に何が必要ですか？',valleyBeforePageTrials.policy.choices,[valleyBeforePageTrials.policy.answer],'未確定の値が残る場合と、確定した値がまだ残っていない場合を考えます。'),operationTrial:'dm-valley-before-page-policy'},
+   {...scenario('変更した頁が先に選ばれました。頁を書き出す前と、確定の返事を返す前に何をしますか？',valleyBeforePageTrials.writeAhead.choices,[valleyBeforePageTrials.writeAhead.answer],'書き途中の頁があっても、取引のどこまで進んだかを後からたどれるようにします。'),operationTrial:'dm-valley-before-page-writeAhead'},
+   {...scenario('保存された口座が7と2です。確定の記録がある場合とない場合で、何を復旧しますか？',valleyBeforePageTrials.recover.choices,[valleyBeforePageTrials.recover.answer],'変更前は10と2、変更後は7と5です。片方に残った値だけでは決まりません。'),operationTrial:'dm-valley-before-page-recover'},
+   {...scenario('書庫が止まった場合と、保存したログごと失った場合をどう備えますか？',valleyBeforePageTrials.scope.choices,[valleyBeforePageTrials.scope.answer],'使える記録が違うと、同じ復旧手順を使えないことがあります。'),operationTrial:'dm-valley-before-page-scope'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -996,11 +996,11 @@ DM-Internals:トピック:KA Core:2d,DM,DM-Internals,トピック,KA Core,2d,分
 DM-Internals:トピック:KA Core:3a,DM,DM-Internals,トピック,KA Core,3a,二相ロック,検証済み,`valley-lock-orders` でロックの取得・解放、書込み鍵を取消しまで持つ場合と先に解放する場合を比較する。,coverage-dm-internals.md,14,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:3b,DM,DM-Internals,トピック,KA Core,3b,デッドロック対策,検証済み,`valley-lock-orders` で待ちグラフの循環を検知して取引を取り消す。鍵の順を統一する予防策も試す。,coverage-dm-internals.md,15,原典照合結果は監査記録参照
 DM-Internals:トピック:KA Core:3c,DM,DM-Internals,トピック,KA Core,3c,クォーラムによる整合性,部分,193で３複製に対する２書込み・２読取りの重なりを操作。同時更新・障害や一般の保証は未評価。,coverage-dm-internals.md,16,原典照合結果は監査記録参照
-DM-Internals:トピック:KA Core:4-本体,DM,DM-Internals,トピック,KA Core,4-本体,復旧管理の概要,部分,136で障害後に記録を使った復旧を操作。復旧管理全般や実 DBMS は未評価。,coverage-dm-internals.md,17,原典照合結果は監査記録参照・番号を要確認
-DM-Internals:トピック:KA Core:4a,DM,DM-Internals,トピック,KA Core,4a,復旧とバッファ管理の関係,部分,136で先行ログと一部書出し後の復旧を扱う。一般のバッファ管理と復旧の関係は未評価。,coverage-dm-internals.md,18,原典照合結果は監査記録参照
+DM-Internals:トピック:KA Core:4-本体,DM,DM-Internals,トピック,KA Core,4-本体,復旧管理の概要,検証済み,部分書出しと確定の有無を変え、UNDO、REDO、独立した控えの役割を比較する。,coverage-dm-internals.md,17,原典照合結果は監査記録参照・番号を要確認
+DM-Internals:トピック:KA Core:4a,DM,DM-Internals,トピック,KA Core,4a,復旧とバッファ管理の関係,検証済み,STEAL と FORCE の組を変えて必要になる処理を比較する。,coverage-dm-internals.md,18,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:5a,DM,DM-Internals,トピック,Non-core,5a,楽観的並行性制御,部分,451で版確認と競合時の拒否を比較。一般の DBMS の検証・確定手順は未評価。,coverage-dm-internals.md,19,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:5b,DM,DM-Internals,トピック,Non-core,5b,タイムスタンプによる制御,部分,1034で１項目の基本的な読取り・書込みの時刻順序判定を操作。複数項目、確定・復旧、実 DBMS は未評価。,coverage-dm-internals.md,20,原典照合結果は監査記録参照
-DM-Internals:トピック:Non-core:6a,DM,DM-Internals,トピック,Non-core,6a,先行ログ,部分,136で完全なログと単一取引の前後値による復旧を操作。実 DBMS や並行取引は未評価。,coverage-dm-internals.md,21,原典照合結果は監査記録参照
+DM-Internals:トピック:Non-core:6a,DM,DM-Internals,トピック,Non-core,6a,先行ログ,検証済み,頁のログを先に耐久化する制約と確定ログの耐久化を区別する。,coverage-dm-internals.md,21,原典照合結果は監査記録参照
 DM-Internals:トピック:Non-core:6b,DM,DM-Internals,トピック,Non-core,6b,ARIES,部分,1167で２取引・２頁の分析、REDO、UNDO、補償ログと復旧中の再障害を操作。一般のチェックポイント・並行更新や実 DBMS は未評価。,coverage-dm-internals.md,22,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:1,DM,DM-Internals,学習成果,KA Core,1,DBMS のバッファプール管理を説明,ゲーム内の代替評価を検証済み,`valley-ledger-pages` で変更を失わずに枠を空ける順と、使用中の頁を避けた交換を選ぶ。自由な説明は評価外。,coverage-dm-internals.md,28,原典照合結果は監査記録参照
 DM-Internals:学習成果:KA Core:2,DM,DM-Internals,学習成果,KA Core,2,トランザクションの４性質を説明,ゲーム内の代替評価を検証済み,違反時の動作と対策を対応づける。原理の自由な説明と実 DB の実装は評価外。,coverage-dm-internals.md,29,原典照合結果は監査記録参照

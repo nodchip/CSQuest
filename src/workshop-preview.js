@@ -160,6 +160,7 @@ import {valleyMaterializedCountsTrials} from './valley-materialized-counts.js';
 import {valleySpatialShelvesTrials} from './valley-spatial-shelves.js';
 import {valleyFurtherNormalFormsTrials} from './valley-further-normal-forms.js';
 import {valleyEquivalentLedgersTrials} from './valley-equivalent-ledgers.js';
+import {valleyBeforePageTrials} from './valley-before-page.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5045,6 +5046,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-before-page-policy':{button:'valley-before-page-trial',label:'バッファの四つの方針を比べる',success:'頁がいつ保存されるかで、必要な復旧処理が変わると分かりました。',run:valleyBeforePageTrials.policy.run,draw:drawNoticeLogicTable},
+ 'dm-valley-before-page-writeAhead':{button:'valley-before-page-trial',label:'ログと頁を保存する順を試す',success:'頁の更新や確定の返事に必要なログを先に保存できます。',run:valleyBeforePageTrials.writeAhead.run,draw:drawNoticeLogicTable},
+ 'dm-valley-before-page-recover':{button:'valley-before-page-trial',label:'残った台帳とログから戻す',success:'確認できた確定の記録に従って二つの口座を戻せました。',run:valleyBeforePageTrials.recover.run,draw:drawNoticeLogicTable},
+ 'dm-valley-before-page-scope':{button:'valley-before-page-trial',label:'復旧で使える記録を見分ける',success:'書庫に残る記録で戻せる範囲と、独立した控えが必要な場合を見分けました。',run:valleyBeforePageTrials.scope.run},
+
  'dm-valley-equivalent-ledgers-restore':{button:'valley-equivalent-ledgers-trial',label:'二つの台帳を結び直す',success:'一つの倉庫を使う二人の行に同じ判の色を戻せました。',run:valleyEquivalentLedgersTrials.restore.run,draw:drawNoticeLogicTable},
  'dm-valley-equivalent-ledgers-collisions':{button:'valley-equivalent-ledgers-trial',label:'二つの元の関係を写す',success:'異なる台帳が同じ形になり得ることを確かめました。',run:valleyEquivalentLedgersTrials.collisions.run,draw:drawNoticeLogicTable},
  'dm-valley-equivalent-ledgers-valid':{button:'valley-equivalent-ledgers-trial',label:'三つの表を結び、もう一度分ける',success:'戻らない場面と、元の約束に合わない場面を見分けられました。',run:valleyEquivalentLedgersTrials.valid.run,draw:drawNoticeLogicTable},

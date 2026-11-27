@@ -30,8 +30,10 @@ const groups=[
  {id:'ledgers-in-time',title:'時刻と集計の変化を追う',quests:['valley-timed-prices','valley-materialized-counts']},
  {id:'spatial-shelves',title:'地図の座標と境を調べる',quests:['valley-spatial-shelves']},
  {id:'normal-forms-review',title:'分けた台帳から元の記録を戻す',quests:['valley-further-normal-forms','valley-equivalent-ledgers']},
+ {id:'recovery-foundations',title:'台帳を復旧する',quests:['valley-before-page']},
 ];
 const prerequisites={
+ 'valley-before-page':['valley-equivalent-ledgers'],
  'valley-equivalent-ledgers':['valley-further-normal-forms'],
  'valley-further-normal-forms':['valley-spatial-shelves'],
  'valley-spatial-shelves':['valley-materialized-counts'],

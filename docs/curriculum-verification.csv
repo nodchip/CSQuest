@@ -1032,3 +1032,6 @@ DM-Modeling:topic:non-core:8.d,valley-spatial-shelves,docs/valley-spatial-shelve
 DM-Relational:topic:non-core:8.a,valley-further-normal-forms,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,docs/valley-further-normal-forms-audit.md
 DM-Relational:topic:non-core:8.b,valley-further-normal-forms,docs/valley-further-normal-forms-audit.md,tests/valley-further-normal-forms.test.js,docs/valley-further-normal-forms-audit.md
 DM-Relational:topic:non-core:8.c,valley-equivalent-ledgers,docs/valley-equivalent-ledgers-audit.md,tests/valley-equivalent-ledgers.test.js,docs/valley-equivalent-ledgers-audit.md
+DM-Internals:topic:ka-core:4,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
+DM-Internals:topic:ka-core:4.a,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
+DM-Internals:topic:non-core:6.a,valley-before-page,docs/valley-before-page-audit.md,tests/valley-before-page.test.js,docs/valley-before-page-audit.md
