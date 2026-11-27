@@ -439,3 +439,9 @@ SPD-Common:outcome:cs-core:1,guide-platform-budgets,docs/guide-platform-budgets-
 SPD-Common:topic:cs-core:1.a,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
 SPD-Common:topic:cs-core:1.c,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
 SPD-Common:topic:cs-core:1.d,guide-platform-io,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,docs/guide-platform-io-audit.md
+SPD-Common:topic:cs-core:2,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md
+SPD-Common:topic:cs-core:3,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md
+SPD-Common:topic:cs-core:4,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md
+SPD-Common:topic:cs-core:5,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md
+SPD-Common:outcome:cs-core:2,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md
+FPL-Scripting:topic:cs-core:9,guide-platform-workbench,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,docs/guide-platform-workbench-audit.md

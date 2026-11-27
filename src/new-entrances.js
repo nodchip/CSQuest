@@ -1,3 +1,4 @@
+import {scriptOrder,scriptSteps,studyOrder,studySteps,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
@@ -1932,6 +1933,20 @@ export const newEntrances={
    {...scenario('案内に載せる入口を係が切り替えます。地図はだれでも読めますが、変更は現在ログインしている係に限ります。変更を受け付ける仕組みは？',platformIOTrials.access.choices,[platformIOTrials.access.answer],'案内を変更する側で、ログインが有効かと変更の権限があるかを確かめます。'),operationTrial:'spd-io-access'},
    {...scenario('最新の地図を届ける窓口が一時停止しています。案内所には時刻０に確認した地図が残っています。道順の閲覧を続けつつ、最新の通行状況を誤って知らせないには？',platformIOTrials.uptime.choices,[platformIOTrials.uptime.answer],'以前の地図だと分かるように表示します。現在の通行状況は未確認と伝えます。'),operationTrial:'spd-io-uptime'},
    {...scenario('荷運び車は、新しい指示が２刻ない場合か、距離を測れなくなった場合には進まないようにします。通信断やセンサーの不調にも備えるには？',platformIOTrials.tolerance.choices,[platformIOTrials.tolerance.answer],'通信が切れると、案内所からの停止の指示も届きません。車の側で指示の古さと測定を確かめます。'),operationTrial:'spd-io-tolerance'},
+  ]},
+ 'guide-platform-workbench':{region:'guide',title:'案内の道具を試作する',goal:'開発する環境と試し方を選び、巻物の集計を自動化する',person:'marta',
+  endingAlt:'マルタが案内道具の試作を見守り、仲間が調べた道順を壁の地図に掲示する',
+  intro:'道具を動かす仕組みをいっしょに作りましょう。手元の計算をそのまま使える部分と、端末ごとに作る部分がありそうね。繰り返し数えていた巻物の集計も、まとめて処理できるようにしたいわ。',
+  lesson:'データを受け取って計算する部分は、使う機器から分けると再利用できます。機器に頼る機能は、API の使い方や失敗時の結果を調べ、模擬入力と実機で試します。スクリプトは用意された処理を組み合わせ、同じ手順を複数の入力に適用できます。',
+  scenarios:[
+   {...scenario('案内所の集計道具と携帯端末は、区間の時間から合計を計算します。携帯端末だけは、利用者の許可を得て現在地から出発地点を選びます。どこを共通にしますか？',workbenchTrials.api.choices,[workbenchTrials.api.answer],'入力された区間から合計を出す部分は共通です。位置を得る部分は端末の機能を利用します。'),operationTrial:'spd-workbench-api'},
+   {...scenario('持ち歩く案内は、地区を決めてから窓口にその地区の情報を求めます。位置情報を許可しない人も使います。通信が途切れることと、窓口側が応答できないことがあります。どんな手順にしますか？',workbenchTrials.location.choices,[workbenchTrials.location.answer],'地区を手で選べるようにします。圏外なら接続の回復を、窓口の不調なら窓口の復旧を待つと伝えます。'),operationTrial:'spd-workbench-location'},
+   {...scenario('二つの試作を受け取りました。Android 側は Kotlin で書かれた Android Studio のプロジェクトです。iOS 側は Swift で書かれた Xcode のプロジェクトです。どの開発環境を用意しますか？',workbenchTrials.languages.choices,[workbenchTrials.languages.answer],'支給された言語と開発環境に合わせると、動作の確認に進めます。'),operationTrial:'spd-workbench-languages'},
+   {...scenario('案内所は Python の CSV 読込みを用意しています。広場の遊びは、部屋に入るたびに Lua の処理を呼び出せます。名簿を毎朝集計し、遊びで案内を切り替えるには？',workbenchTrials.scripts.choices,[workbenchTrials.scripts.answer],'ファイル用の処理を呼ぶスクリプトと、遊びの中から呼ばれるスクリプトを使い分けます。'),operationTrial:'spd-workbench-scripts'},
+   {...sequence('初めて使う開発環境で、動作例をもとに案内道具を変えていきます。どの資料と試験を使いますか。必要な作業を選び、順に並べましょう。',studySteps,studyOrder,'資料を読んで、変更前の動作が分かる形で試します。一部を変えてから、模擬入力と対象端末で確かめます。'),operationTrial:'spd-workbench-study'},
+   {...scenario('模擬センサーの値が10以上になったら灯がともる約束です。試作品は10より大きいときだけ点灯します。10でも正しく動くようにしてから、据え付けたいそうです。どの試し方にしますか？',workbenchTrials.boundary.choices,[workbenchTrials.boundary.answer],'10を含めるように直し、９・10・12で確認します。取り付けた先でも実際に測ります。'),operationTrial:'spd-workbench-boundary'},
+   {...sequence('集計のスクリプトを作ります。元の巻物を残し、赤い印の行だけを数えて、その件数を記録します。必要な操作を選び、順に並べましょう。',scriptSteps,scriptOrder,'巻物を開き、赤い行を選んでから数えます。最後に件数を記録します。'),operationTrial:'spd-workbench-pipeline'},
+   {...scenario('集計を通常の巻物、空の巻物、読めない巻物に順に使います。件数が０だった場合と、調べられなかった場合を見分けられる記録にするには？',workbenchTrials.batch.choices,[workbenchTrials.batch.answer],'空の巻物には行がないので０件です。読めない巻物は件数が分からないので、失敗を記録します。'),operationTrial:'spd-workbench-batch'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

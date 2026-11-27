@@ -1022,3 +1022,10 @@ SPD-Common:学習成果:CS Core:1,guide-platform-budgets,検証済み,代替評�
 SPD-Common:トピック:CS Core:1a,guide-platform-io,検証済み,光センサーの実習値をもとに灯の境目を置く。操作器の軸とボタンを区別し、入力の小さなゆれと振動による確認を試す。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合
 SPD-Common:トピック:CS Core:1c,guide-platform-io,検証済み,有効な係の権限を確認し、配信停止中は時点付きで地図を残す。指示や測定が途切れた車を現地で止める。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合
 SPD-Common:トピック:CS Core:1d,guide-platform-io,検証済み,表示灯とモーターへの出力を区別し、保存の成否と振動の有無に応じた触覚・文字の合図を比べる。,docs/guide-platform-io-audit.md,tests/guide-platform-io.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:2,guide-platform-workbench,検証済み,同じ区間の合計を再利用し、位置の API を許可と手動代替に応じて使い分ける。窓口の応答も確かめる。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:3,guide-platform-workbench,検証済み,Kotlin と Swift の指定環境を選び、集計用の Python と遊びの側から呼ばれる Lua を区別する。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:4,guide-platform-workbench,検証済み,開発環境の条件を満たし、位置の許可と代替、模擬の境目と実物での確認を選ぶ。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+SPD-Common:トピック:CS Core:5,guide-platform-workbench,検証済み,仕様を読み、動作例を試す。一点を変更して予想と境目を試し、対象端末で違いを確かめる順を組む。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+SPD-Common:学習成果:CS Core:2,guide-platform-workbench,検証済み,代替評価。集計とホストから呼ぶ処理を区別し、既存処理の連結と反復、入力の失敗処理を試す。自由な列挙は評価外。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:9,guide-platform-workbench,検証済み,入力を読み、整えて結果を記録する処理を連結し、３種類の入力に対する処理と失敗を区別する。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合
+FPL-Scripting:学習成果:CS Core:1,guide-platform-workbench,部分対応,巻物の集計を札で組み立てて実行する。複数のシステム作業と実環境への配備は評価外。,docs/guide-platform-workbench-audit.md,tests/guide-platform-workbench.test.js,実装時の教材照合

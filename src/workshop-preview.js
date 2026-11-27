@@ -1,3 +1,4 @@
+import {runPlatformScript,runPlatformStudy,workbenchTrials} from './guide-platform-workbench.js';
 import {platformIOTrials} from './guide-platform-io.js';
 import {platformTrials} from './guide-platform-budgets.js';
 import {cooperativeTrials} from './forge-cooperative-queues.js';
@@ -4926,6 +4927,14 @@ const operationTrials={
  'spd-io-access':{button:'guide-platform-io-trial',label:'３人から道案内の変更を頼む',success:'変更できるのは有効な権限を持つ係だけでした',run:platformIOTrials.access.run},
  'spd-io-uptime':{button:'guide-platform-io-trial',label:'最新情報が途切れた場合を試す',success:'地図を見られ、いつの情報かも分かりました',run:platformIOTrials.uptime.run},
  'spd-io-tolerance':{button:'guide-platform-io-trial',label:'通信断と測定不能を試す',success:'どちらの不調でも車が現地で止まりました',run:platformIOTrials.tolerance.run},
+ 'spd-workbench-api':{button:'guide-platform-workbench-trial',label:'同じ道順を計算する',success:'計算を共通にし、現在地は分けて扱えました',run:workbenchTrials.api.run},
+ 'spd-workbench-location':{button:'guide-platform-workbench-trial',label:'許可と窓口の状態を変えて試す',success:'許可がなくても地区を選び、通信の結果を分けられました',run:workbenchTrials.location.run},
+ 'spd-workbench-languages':{button:'guide-platform-workbench-trial',label:'二つの開発環境を確かめる',success:'二つの環境で動作確認に進めました',run:workbenchTrials.languages.run},
+ 'spd-workbench-scripts':{button:'guide-platform-workbench-trial',label:'名簿と遊びでスクリプトを使う',success:'それぞれの環境に合う処理を選べました',run:workbenchTrials.scripts.run},
+ 'spd-workbench-study':{button:'guide-platform-workbench-trial',label:'この順で試す',success:'資料と動作例から試作を進められました',run:runPlatformStudy},
+ 'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
+ 'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
+ 'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
  'os-rt-kind':{button:'forge-realtime-energy-trial',label:'仕事ごとの期限を比べる',success:'三つの仕事に必要な約束を分けられました',run:runForgeRealtimeKind},
  'os-rt-records':{button:'forge-realtime-energy-trial',label:'平均と期限超過を数える',success:'平均と期限を別々に確かめられました',run:runForgeRealtimeEvidence},
  'os-rt-policy':{button:'forge-realtime-energy-trial',label:'12刻の仕事の順番を試す',success:'12刻までの期限をすべて守れました',run:runForgeRealtimePolicy},
