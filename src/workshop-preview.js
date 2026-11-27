@@ -80,6 +80,7 @@ import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
+import {guideSourceReviewTrials} from './guide-source-review.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4994,6 +4995,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-source-review-attribution':{button:'guide-source-review-trial',label:'引用、言い換え、著者、出典を比べる',success:'文の一致以外にも調べることがあると分かりました',run:guideSourceReviewTrials.attribution.run,draw:drawNoticeLogicTable},
+ 'sep-guide-source-review-thresholds':{button:'guide-source-review-trial',label:'しきい値と二つの誤りを比べる',success:'印を間違えた場合と、見逃した場合を分けられました',run:guideSourceReviewTrials.thresholds.run,draw:drawNoticeLogicTable},
+ 'sep-guide-source-review-methods':{button:'guide-source-review-trial',label:'違う検出方法で何が分かるかを調べる',success:'道具ごとに探せることと分からないことを比べられました',run:guideSourceReviewTrials.methods.run,draw:drawNoticeLogicTable},
+ 'sep-guide-source-review-dueProcess':{button:'guide-source-review-trial',label:'印が付いた報告の調べ方を選ぶ',success:'証拠を確認し、必要なら調べ直せるようにできました',run:guideSourceReviewTrials.dueProcess.run,draw:drawNoticeLogicTable},
+ 'sep-guide-source-review-records':{button:'guide-source-review-trial',label:'調べる記録の範囲と使い方を決める',success:'作者や記録の扱いを確認しながら調べられました',run:guideSourceReviewTrials.records.run},
+ 'sep-guide-source-review-assure':{button:'guide-source-review-trial',label:'出典と貢献を表示して検査を見直す',success:'使う範囲と、作った人の記録を残せました',run:guideSourceReviewTrials.assure.run,draw:drawNoticeLogicTable},
+
  'sep-guide-reading-permissions-factors':{button:'guide-reading-permissions-trial',label:'四つの観点と利用の事実を対応させる',success:'批評のために必要な資料を四つの観点で調べられました',run:guideReadingPermissionsTrials.factors.run,draw:drawNoticeLogicTable},
  'sep-guide-reading-permissions-critique':{button:'guide-reading-permissions-trial',label:'二つの利用の目的と影響を比べる',success:'どの事実が判断に関わるかを選べました',run:guideReadingPermissionsTrials.critique.run,draw:drawNoticeLogicTable},
  'sep-guide-reading-permissions-oracle':{button:'guide-reading-permissions-trial',label:'判決が仮定したことと判断したことを読む',success:'ある事例での判断を別の利用に広げずに説明できました',run:guideReadingPermissionsTrials.oracle.run,draw:drawNoticeLogicTable},

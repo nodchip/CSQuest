@@ -80,6 +80,7 @@ import {guideInventionPolicyTrials} from './guide-invention-policy.js';
 import {guideLicenseChoicesTrials} from './guide-license-choices.js';
 import {guideOpenRepairTrials} from './guide-open-repair.js';
 import {guideReadingPermissionsTrials} from './guide-reading-permissions.js';
+import {guideSourceReviewTrials} from './guide-source-review.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3277,6 +3278,18 @@ export const newEntrances={
    {...scenario('別の人に音楽ファイルを渡す時、相手の装置には新しいファイルができます。米国の ReDigi の事例では、どんな権利の違いがありましたか？',guideReadingPermissionsTrials.digital.choices,[guideReadingPermissionsTrials.digital.answer],'元の写しを残すことだけでなく、別の場所に何が作られるかを調べます。'),operationTrial:'sep-guide-reading-permissions-digital'},
    {...scenario('EU の UsedSoft で扱われたソフトウェアは、音楽ファイルとは違う制度で調べられました。二つの事例をどう比べますか？',guideReadingPermissionsTrials.contexts.choices,[guideReadingPermissionsTrials.contexts.answer],'著作物の種類、使う権利の条件、どの制度で判断されたかを見ます。'),operationTrial:'sep-guide-reading-permissions-contexts'},
    {...scenario('批評の本を配る前に、作者や読者に、どんな根拠で作品を使ったかを伝えます。何を確認すると説明できますか？',guideReadingPermissionsTrials.justification.choices,[guideReadingPermissionsTrials.justification.answer],'作品を使う条件と、作者や使った範囲を分かるようにすることを考えます。'),operationTrial:'sep-guide-reading-permissions-justification'},
+  ]},
+ 'guide-source-review':{region:'guide',title:'報告の出典と名前を確かめる',goal:'借りた文や考え、仕事の貢献を確かめ、似た文を検出する結果の使い方を決める',person:'marta',
+  endingAlt:'工房の書き手が二つの稿と元の資料を並べ、マルタと共著者が出典と貢献を確かめる',
+  intro:'町の報告には、同じ文があるものと、言い方だけが変わったものがあります。似た部分に印を付ける道具を使い、人がどのように確かめればよいかを調べます。',
+  lesson:'同じ文があっても、引用や共通の題である場合があります。言い換えや著者の表示、出典の選び方には、一致だけでは分からないことがあります。元の資料や本人の説明を人が確認し、訂正と相談の機会を用意します。',
+  scenarios:[
+   {...sequence('例を四つに分けます。文をそのまま写した時、言い換えて考えを使った時、共著者の記録と違う時、実際と違う出典を示した時の順に、確かめることを選びましょう。',guideSourceReviewTrials.attribution.choices,guideSourceReviewTrials.attribution.answer,'何を借りたかと、誰がどんな仕事をしたかを分けます。'),operationTrial:'sep-guide-source-review-attribution'},
+   {...scenario('同じ位置の単語がいくつ一致したかを調べ、二個以上か四個以上で印を付ける模型を試しました。しきい値を上げたときの結果を比べましょう。',guideSourceReviewTrials.thresholds.choices,[guideSourceReviewTrials.thresholds.answer],'印が出た理由を読み、見つからなかった資料も調べます。'),operationTrial:'sep-guide-source-review-thresholds'},
+   {...scenario('今度は文字が同じことと、話の意味が似ていることを比べます。どちらを使う場合も、どんな条件で誤るかを確かめますか？',guideSourceReviewTrials.methods.choices,[guideSourceReviewTrials.methods.answer],'使う資料や言葉、課題文、翻訳がどう結果に関わるか考えます。'),operationTrial:'sep-guide-source-review-methods'},
+   {...scenario('印が付いた報告の人と、共同で作った別の人が説明したいそうです。どのように確認し、結果を伝えますか？',guideSourceReviewTrials.dueProcess.choices,[guideSourceReviewTrials.dueProcess.answer],'機械の印、資料を確認した結果、本人が伝えたいことを区別します。'),operationTrial:'sep-guide-source-review-dueProcess'},
+   {...scenario('報告にまだ公開していない資料や書いた人の名前が含まれます。外の仕組みで照合する場合、何を決めて伝えますか？',guideSourceReviewTrials.records.choices,[guideSourceReviewTrials.records.answer],'目的、誰がどこまで保管するか、他の用途で使うかを考えます。'),operationTrial:'sep-guide-source-review-records'},
+   {...scenario('修正する報告と、表示が適切だった報告を区別しました。公開前に何を確かめ、相談はどう受けますか？',guideSourceReviewTrials.assure.choices,[guideSourceReviewTrials.assure.answer],'実際の出典と貢献、利用許諾、結果を調べ直す手段を考えます。'),operationTrial:'sep-guide-source-review-assure'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
