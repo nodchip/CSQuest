@@ -1157,7 +1157,7 @@ FPL-Abstraction:トピック:Non-core:12,FPL,FPL-Abstraction,トピック,Non-co
 FPL-Abstraction:トピック:Non-core:13,FPL,FPL-Abstraction,トピック,Non-core,13,プログラム単位間の情報交換,部分,306で値・参照、224で境界、790で名前解決。一般の方式と実言語の実装は未評価。,coverage-fpl-abstraction.md,23,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:14,FPL,FPL-Abstraction,トピック,Non-core,14,実行・翻訳・伝送のためのコード表現,部分,75で抽象構文木、787で中間コード、790で固定の呼出し先。一般の表現・伝送は未評価。,coverage-fpl-abstraction.md,24,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:15,FPL,FPL-Abstraction,トピック,Non-core,15,仮想機械・アセンブリ・二進の命令表現,部分,73・783で架空の命令、787で VM 向け表現の概念。実機の符号化は未評価。,coverage-fpl-abstraction.md,25,原典照合結果は監査記録参照
-FPL-Abstraction:トピック:Non-core:16,FPL,FPL-Abstraction,トピック,Non-core,16,ラムダ計算、束縛と名前の変更,部分,283で固定の α・β 変換、591で捕捉環境。一般の変換は未評価。,coverage-fpl-abstraction.md,26,原典照合結果は監査記録参照
+FPL-Abstraction:トピック:Non-core:16,FPL,FPL-Abstraction,トピック,Non-core,16,ラムダ計算、束縛と名前の変更,検証済み,入れ子の式で自由変数の捕捉を見つけ、α 変換による新鮮な名前への変更から β 置換へ進む。,coverage-fpl-abstraction.md,26,原典照合結果は監査記録参照
 FPL-Abstraction:トピック:Non-core:17,FPL,FPL-Abstraction,トピック,Non-core,17,意味論の種類、抽象・具体構文木,部分,771で操作的・表示的・公理的な見方、75で式の木。振る舞い意味論と具体構文木との一般の比較は未評価。,coverage-fpl-abstraction.md,27,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:1,FPL,FPL-Abstraction,学習成果,KA Core,1,変数のスコープと可視性を例示,部分,308・791でスコープや名前の隠蔽。一般の説明は未評価。,coverage-fpl-abstraction.md,33,原典照合結果は監査記録参照
 FPL-Abstraction:学習成果:KA Core:2,FPL,FPL-Abstraction,学習成果,KA Core,2,複数の引数渡しを例示,部分,306で値・参照・値結果と同じ箱の扱い。一般の方式や実言語は未評価。,coverage-fpl-abstraction.md,34,原典照合結果は監査記録参照
@@ -1207,8 +1207,8 @@ FPL-Code:学習成果:Non-core:3,FPL,FPL-Code,学習成果,Non-core,3,分割コ�
 FPL-Code:学習成果:Non-core:4,FPL,FPL-Code,学習成果,Non-core,4,未知の呼出し効果による最適化の制約,部分,1183で未知・Aを書かない・両箱を書かない約束と、読取り省略を比較。実コンパイラや一般の副作用は未評価。,coverage-fpl-code.md,27,原典照合結果は監査記録参照
 FPL-Code:学習成果:Non-core:5,FPL,FPL-Code,学習成果,Non-core,5,単純な翻訳からの最適化機会と各手法,部分,207・208で固定の不要書込み、833で割当てと退避の固定例。1185で固定式の命令選択。一般の割当てと自由な議論は未評価。,coverage-fpl-code.md,28,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:1,FPL,FPL-Constructs,トピック,Non-core,1,カプセル化,部分,579で直接変更と公開操作の範囲検査を比較。一般の言語機構は未評価。,coverage-fpl-constructs.md,9,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,2,遅延評価と無限列,部分,325で無限列の先頭部分と事前生成を比較。実処理系は未評価。,coverage-fpl-constructs.md,10,原典照合結果は監査記録参照
-FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,部分,326・327で評価回数、副作用と発散の固定例。実言語全般は未評価。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:2,FPL,FPL-Constructs,トピック,Non-core,2,遅延評価と無限列,検証済み,有限列の生成数を比べ、無限列では必要時に作って先頭３個を取り出す。,coverage-fpl-constructs.md,10,原典照合結果は監査記録参照
+FPL-Constructs:トピック:Non-core:3,FPL,FPL-Constructs,トピック,Non-core,3,遅延と先行の比較,検証済み,値呼び・名前呼び・必要呼びの回数と時点、有限・無限の列を先に作る場合と必要時に作る場合を比べる。,coverage-fpl-constructs.md,11,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:4,FPL,FPL-Constructs,トピック,Non-core,4,単一化・表明・式評価,部分,146の単一化、281の式評価。３者の比較は未評価。,coverage-fpl-constructs.md,12,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:5,FPL,FPL-Constructs,トピック,Non-core,5,例外・継続・モナド,部分,250・513の例外と後始末、513で継続と Maybe の固定模型。実言語の継続、一般のモナドや法則は未評価。,coverage-fpl-constructs.md,13,原典照合結果は監査記録参照
 FPL-Constructs:トピック:Non-core:6,FPL,FPL-Constructs,トピック,Non-core,6,多重継承・ミックスイン・トレイト・多重メソッド,部分,778の C3 順序、780のミックスイン。トレイト、多重メソッドと一般の実装は未評価。,coverage-fpl-constructs.md,14,原典照合結果は監査記録参照
@@ -1268,23 +1268,23 @@ FPL-Formalism:学習成果:Non-core:4,FPL,FPL-Formalism,学習成果,Non-core,4,
 FPL-Formalism:学習成果:Non-core:5,FPL,FPL-Formalism,学習成果,Non-core,5,適切に型付けされた全プログラムの性質を帰納法で証明,部分,767で閉じた小言語の進行・保存の各場合を選択。独力での証明や一般の言語は評価しない。,coverage-fpl-formalism.md,31,原典照合結果は監査記録参照
 FPL-Formalism:学習成果:Non-core:6,FPL,FPL-Formalism,学習成果,Non-core,6,型とパラメトリシティからコードの振る舞いを確立,部分,770で仮定の下、型に依らず２入力の固定の一方を返すことを推論。一般の型・関係や実際のコードは未評価。,coverage-fpl-formalism.md,32,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:1,FPL,FPL-Functional,トピック,CS Core,1,ラムダ式と評価,部分,52・283でクロージャと簡約の固定例。一般の式・評価は未評価。,coverage-fpl-functional.md,9,原典照合結果は監査記録参照・親子重複候補
-FPL-Functional:トピック:CS Core:1a,FPL,FPL-Functional,トピック,CS Core,1a,変数束縛とスコープ,部分,591で生成元の束縛と別の部屋を比較。一般の言語は未評価。,coverage-fpl-functional.md,10,原典照合結果は監査記録参照
-FPL-Functional:トピック:CS Core:1b,FPL,FPL-Functional,トピック,CS Core,1b,引数渡し,部分,52・592で引数と返る道具。一般の引数渡しは未評価。,coverage-fpl-functional.md,11,原典照合結果は監査記録参照
-FPL-Functional:トピック:CS Core:1c,FPL,FPL-Functional,トピック,CS Core,1c,入れ子のラムダ式と簡約順序,部分,283で２式の α・β 変換、326で評価順序、774で関数を返す関数の実行。一般の入れ子・簡約順は未評価。,coverage-fpl-functional.md,12,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:1a,FPL,FPL-Functional,トピック,CS Core,1a,変数束縛とスコープ,検証済み,ラムダ式の内側の束縛と引数の自由な変数を見分け、捕捉を避けて置き換える。,coverage-fpl-functional.md,10,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:1b,FPL,FPL-Functional,トピック,CS Core,1b,引数渡し,検証済み,値呼び、名前呼び、必要呼びで同じ引数の評価時点と回数を比較する。,coverage-fpl-functional.md,11,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:1c,FPL,FPL-Functional,トピック,CS Core,1c,入れ子のラムダ式と簡約順序,検証済み,入れ子のラムダ式を簡約し、引数を呼出し前・参照時に評価する方式も比較する。,coverage-fpl-functional.md,12,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:2,FPL,FPL-Functional,トピック,CS Core,2,副作用のないプログラミング,部分,51・593で変更しない列・値。一般の副作用と実言語は未評価。,coverage-fpl-functional.md,13,原典照合結果は監査記録参照・親子重複候補
-FPL-Functional:トピック:CS Core:2a,FPL,FPL-Functional,トピック,CS Core,2a,副作用がない呼出しと合成的な推論,部分,51・592で用意された道具の合成。一般の関数と副作用は未評価。,coverage-fpl-functional.md,14,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:2a,FPL,FPL-Functional,トピック,CS Core,2a,副作用がない呼出しと合成的な推論,検証済み,元の列を変えない選別、変換、合計を組み、部分の結果と処理順から全体の値を求める。,coverage-fpl-functional.md,14,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:2b,FPL,FPL-Functional,トピック,CS Core,2b,不変の変数・データのコピーと簡約,部分,590で版の共有と新しい鎖を比較。一般のコピー費用や簡約は未評価。,coverage-fpl-functional.md,15,原典照合結果は監査記録参照
-FPL-Functional:トピック:CS Core:2c,FPL,FPL-Functional,トピック,CS Core,2c,再帰・反復・map/reduce,部分,51で列処理、566で再帰と反復、773で木の集約、784で末尾再帰の枠を比較。一般の比較や実装は未評価。,coverage-fpl-functional.md,16,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:2c,FPL,FPL-Functional,トピック,CS Core,2c,再帰・反復・map/reduce,検証済み,一列の集計の再帰と反復を比べ、別の依頼では選別・変換・集約を順に組む。,coverage-fpl-functional.md,16,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:3,FPL,FPL-Functional,トピック,CS Core,3,データの構成ごとに分ける関数処理,部分,597で空と列、773で空と節を処理。一般の構造化データは未評価。,coverage-fpl-functional.md,17,原典照合結果は監査記録参照・親子重複候補
-FPL-Functional:トピック:CS Core:3a,FPL,FPL-Functional,トピック,CS Core,3a,部分への関数適用から複合データを処理,部分,773で左右の結果と節を組合せ、合計と節の数を計算。任意の木や関数は未評価。,coverage-fpl-functional.md,18,原典照合結果は監査記録参照
+FPL-Functional:トピック:CS Core:3a,FPL,FPL-Functional,トピック,CS Core,3a,部分への関数適用から複合データを処理,検証済み,札、空箱、子を持つ箱に分け、子に同じ数え方を適用して親の答えを求める。,coverage-fpl-functional.md,18,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:3b,FPL,FPL-Functional,トピック,CS Core,3b,永続データ構造,部分,590で一方向の鎖の版と末尾共有。一般の構造・計算量は未評価。,coverage-fpl-functional.md,19,原典照合結果は監査記録参照
 FPL-Functional:トピック:CS Core:4,FPL,FPL-Functional,トピック,CS Core,4,関数を受取り・返し・保持する高階関数,部分,52・592で生成と合成、773で固定の集約方法を選択。自由な関数定義は評価しない。,coverage-fpl-functional.md,20,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:5,FPL,FPL-Functional,トピック,KA Core,5,メタプログラミングとリフレクション,部分,779で式の形を調べ別の式を作り、根だけと再帰的な木の変換を比較。実言語のマクロ・束縛や一般的な反射機構は未評価。,coverage-fpl-functional.md,21,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6,FPL,FPL-Functional,トピック,KA Core,6,クロージャ,部分,52・591・594で束縛とコールバック。一般の実行機構は未評価。,coverage-fpl-functional.md,22,原典照合結果は監査記録参照・親子重複候補
-FPL-Functional:トピック:KA Core:6a,FPL,FPL-Functional,トピック,KA Core,6a,実行時の環境捕捉とクロージャの意味,部分,52・591で生成ごとの束縛、774で環境への参照と寿命を操作。一般の環境表現は未評価。,coverage-fpl-functional.md,23,原典照合結果は監査記録参照
+FPL-Functional:トピック:KA Core:6a,FPL,FPL-Functional,トピック,KA Core,6a,実行時の環境捕捉とクロージャの意味,検証済み,同じ生成処理から異なる倍率を覚える封印を作り、呼び出したときの結果を比較する。,coverage-fpl-functional.md,23,原典照合結果は監査記録参照
 FPL-Functional:トピック:KA Core:6b,FPL,FPL-Functional,トピック,KA Core,6b,コールバック・反復子・関数引数の再利用,部分,594で固定のコールバック、592で関数合成、51で列処理。実言語の定義は評価しない。,coverage-fpl-functional.md,24,原典照合結果は監査記録参照
-FPL-Functional:トピック:KA Core:6c,FPL,FPL-Functional,トピック,KA Core,6c,クロージャによる環境内データの隠蔽,部分,52で倍率を保持。一般のモジュールと実言語は未評価。,coverage-fpl-functional.md,25,原典照合結果は監査記録参照
-FPL-Functional:トピック:KA Core:6d,FPL,FPL-Functional,トピック,KA Core,6d,遅延評価と先行評価,部分,325・326で有限／無限の列、値・名前・必要呼びを比較。一般の評価規則は未評価。,coverage-fpl-functional.md,26,原典照合結果は監査記録参照
+FPL-Functional:トピック:KA Core:6c,FPL,FPL-Functional,トピック,KA Core,6c,クロージャによる環境内データの隠蔽,検証済み,生成時の倍率を各封印の環境に保ち、呼出しは倍率に直接触れずに異なる計算結果を得る。,coverage-fpl-functional.md,25,原典照合結果は監査記録参照
+FPL-Functional:トピック:KA Core:6d,FPL,FPL-Functional,トピック,KA Core,6d,遅延評価と先行評価,検証済み,引数を先に評価する方法と参照が来てから評価する方法を比べ、必要な分だけ列を生成する。,coverage-fpl-functional.md,26,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:7,FPL,FPL-Functional,トピック,Non-core,7,グラフ簡約機械と必要時評価,部分,326で計算の共有、775で共有・別々の節の更新と未使用引数を操作。一般のグラフ簡約機械や実装は未評価。,coverage-fpl-functional.md,27,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:8,FPL,FPL-Functional,トピック,Non-core,8,遅延評価の実装,部分,325・326で遅延と結果の共有を操作。一般のサンク・実言語での実装は評価しない。,coverage-fpl-functional.md,28,原典照合結果は監査記録参照
 FPL-Functional:トピック:Non-core:9,FPL,FPL-Functional,トピック,Non-core,9,等式論理・狭義化・待機・意味的単一化による論理型との統合,部分,776で未知入力の待機、規則との単一化による枝分け、結果の等式条件を操作。一般の等式理論は未評価。,coverage-fpl-functional.md,29,原典照合結果は監査記録参照
@@ -1294,7 +1294,7 @@ FPL-Functional:学習成果:CS Core:2,FPL,FPL-Functional,学習成果,CS Core,2,
 FPL-Functional:学習成果:CS Core:3,FPL,FPL-Functional,学習成果,CS Core,3,手続き型・関数型・オブジェクト指向の解法を比較,部分,593で容量管理の３設計。一般の比較・自由記述は未評価。,coverage-fpl-functional.md,38,原典照合結果は監査記録参照
 FPL-Functional:学習成果:CS Core:4,FPL,FPL-Functional,学習成果,CS Core,4,各パラダイムのデータ定義・保護方法を比較,部分,593で共有・非公開・不変の固定模型。一般の安全性は未評価。,coverage-fpl-functional.md,39,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:5,FPL,FPL-Functional,学習成果,KA Core,5,仮想機械でのラムダ式と環境の保存・回収を説明,部分,774で固定の抽象機械の呼出し枠、捕捉された環境と到達可能性に基づく回収を操作。実 VM や自由記述は未評価。,coverage-fpl-functional.md,40,原典照合結果は監査記録参照
-FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,クロージャの変数と静的スコープを解釈,部分,52・591で生成ごとの束縛と呼出し場所を比較。一般のスコープは未評価。,coverage-fpl-functional.md,41,原典照合結果は監査記録参照
+FPL-Functional:学習成果:KA Core:6,FPL,FPL-Functional,学習成果,KA Core,6,クロージャの変数と静的スコープを解釈,ゲーム内の代替評価を検証済み,代替評価。別々に生成した封印がどの倍率の束縛を使うか判断し、各結果を選ぶ。自由な説明は評価外。,coverage-fpl-functional.md,41,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:7,FPL,FPL-Functional,学習成果,KA Core,7,クロージャ・モジュールでカプセル化,部分,52で固定の倍率を保持。自由な定義・モジュールは未評価。,coverage-fpl-functional.md,42,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:8,FPL,FPL-Functional,学習成果,KA Core,8,状態を持つ実行と持たない実行を比較,部分,51・593で元の値と更新の有無を比較。一般の副作用は未評価。,coverage-fpl-functional.md,43,原典照合結果は監査記録参照
 FPL-Functional:学習成果:KA Core:9,FPL,FPL-Functional,学習成果,KA Core,9,複数言語で反復子や集約操作を定義・利用,部分,51・773で用意された列・木の集約。複数の実言語での定義は評価しない。,coverage-fpl-functional.md,44,原典照合結果は監査記録参照

@@ -757,14 +757,13 @@
       }
     },
     "FPL-Functional:トピック:CS Core:3a": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-27",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-functional-tree.md",
-      "row_sha256": "dbe6ba4b869fac8ac825c2e35f211befb61b3787035d28a55b3f47caf0b44257",
+      "row_sha256": "ab949388b0c1085f0f868bec7c831a35fb8178ad5b78b2b59db6c4fc69140248",
       "files": {
-        "src/tree-fold.js": "05b1a0f600355caf4643613d3da5f12e3be69fcbad6e279e62b2416b05d2920b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/tree-fold.test.js": "37a4918e4c5d9991c3df743c896647688ad04b71c2d8537cbf039c94b9aaf630"
+        "src/endgame-recursion.js": "b5f2b1398cc066b2b90244c3b4adc06facc02095c2b3ff7b5be7373f526e6823",
+        "tests/endgame-recursion.test.js": "7b3c708db535a27aec0e409826ec40c669cf813f2183523d5ff976ef6836b378"
       }
     },
     "FPL-Types:学習成果:CS Core:4": {
