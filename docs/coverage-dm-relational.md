@@ -13,7 +13,7 @@
 | 5 | KA Core | 関数従属性の基礎 | 検証済み | `valley-ledger-keys` で同じ村番号と異なる村名の反例を選び、規則の連鎖とキーを求める。 |
 | 6a | KA Core | 分解、無損失結合と依存性保存 | 検証済み | `valley-ledger-normalization` で３つの分解の結合、共通列の閉包、従属性の保存を比べる。 |
 | 6b | KA Core | 正規形と BCNF | 検証済み | `valley-ledger-normalization` で１欄１値と部分従属、第２・第３正規形、BCNF への分解を比較する。 |
-| 6c | KA Core | 効率のための非正規化 | 部分 | 依頼470で結合と写し・更新漏れを比較。実測や一般の設計判断は未評価。 |
+| 6c | KA Core | 効率のための非正規化 | 検証済み | `valley-index-tuning` で注文に村名を写して結合を省く方式と、村台帳にまとめて注文と結合する方式の費用を比べる。 |
 | 7a | Non-core | 属性集合の閉包 | 検証済み | `valley-ledger-keys` で５列のうち決まった列をたどって固定点を求める。全32通りを自動で照合した。 |
 | 7b | Non-core | 正準被覆 | 検証済み | `valley-ledger-keys` で同値な閉包、不要な列、同じ左辺を確認して被覆を選ぶ。 |
 | 8a | Non-core | 多値従属性と 4NF | 部分 | 依頼467で独立する２種類の札と分解を比較。一般の 4NF 判定は未評価。 |
@@ -32,7 +32,7 @@
 | 6 | KA Core | 関数従属性理論によるキー概念の一般化を説明 | ゲーム内の代替評価を検証済み | `valley-ledger-keys` で全列を決める場合と一部しか決めない場合を区別し、候補キーを特定する。自由な説明は評価外。 |
 | 7 | KA Core | 分解の無損失性・依存性保存を論証 | ゲーム内の代替評価を検証済み | `valley-ledger-normalization` で両条件に合う分解を選び、別々の根拠を操作で確認する。自由な論証は評価外。 |
 | 8 | KA Core | 分解後の正規形を判定 | ゲーム内の代替評価を検証済み | `valley-ledger-normalization` で 1NF〜BCNF の違いと無損失の BCNF 分解を試す。 |
-| 9 | KA Core | 非正規化の理由を論じる | 部分 | 依頼470で一覧の読取りと更新漏れを比較。自由な議論、実測、一般の判断は未評価。 |
+| 9 | KA Core | 非正規化の理由を論じる | ゲーム内の代替評価を検証済み | `valley-index-tuning` で読取りと変更が決められた場面で村名を写す理由を選び、写しの更新を試す。自由な議論は評価外。 |
 
 依頼466の閉包、分解、正規形と、467・468の固定集合は [関係データベースの記録](dm-relational.md) に示す独立した列挙や別実装と照合済み。関連テストには `tests/fd-closure.test.js`、`tests/decomposition.test.js`、`tests/join-dependency.test.js` がある。これらは有限範囲の検証であり一般の正しさや全項目の完成を証明しない。
 
@@ -45,3 +45,5 @@
 依頼 `valley-er-model` の操作、SQLite 照合、評価の限界は[登録所の関係を図にして台帳を作る](valley-er-model-audit.md)を参照。
 
 依頼 `valley-ledger-pages` の操作と評価の限界は[配達札のページを詰めて読み直す](valley-ledger-pages-audit.md)を参照。
+
+依頼 `valley-index-tuning` の操作、SQLite 照合、評価の限界は[荷物に合わせて索引を整える](valley-index-tuning-audit.md)を参照。

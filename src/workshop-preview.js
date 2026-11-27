@@ -1,3 +1,4 @@
+import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
 import {runExternalOperator,runJoinGroup,runJoinOperator,runOperatorCost,runProjectionCost,runProjectionOperator,runSortCost} from './valley-query-operators.js';
 import {runGrowHash,runLeafSteps,runLedgerSqlIndex,runStaticBucket,runTreeDeletion,runTreeSplit} from './valley-ledger-indexes.js';
@@ -4882,6 +4883,13 @@ const operationTrials={
  harbor:{button:'harbor-structure-trial',label:'この順で試す',success:'到着順で重複を除けました',run:runHarborStructureTrial},
  format:{button:'archive-text-trial',label:'この順で試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('format',choices)},
  match:{button:'archive-text-trial',label:'比較を試す',success:'目的の結果になりました',run:choices=>runArchiveTextTrial('match',choices)},
+ 'dm-tune-covering':{button:'valley-index-tuning-trial',label:'索引で品名を探す',success:'必要な品名まで索引に載せられました',run:runCoveringDesign},
+ 'dm-tune-visibility':{button:'valley-index-tuning-trial',label:'可視性と台帳を確かめる',success:'必要な頁の可視性を確かめられました',run:runCoveringVisibility},
+ 'dm-tune-reads':{button:'valley-index-tuning-trial',label:'市の日の読取りと書込みを比べる',success:'検索の多い日に合う索引を選べました',run:choice=>runIndexWorkload(choice,'reads')},
+ 'dm-tune-mixed':{button:'valley-index-tuning-trial',label:'種類と値段で探す日の費用を比べる',success:'よく使う検索用の索引を残せました',run:choice=>runIndexWorkload(choice,'mixed')},
+ 'dm-tune-writes':{button:'valley-index-tuning-trial',label:'入荷の日の読取りと書込みを比べる',success:'入荷日に必要な書込みを減らせました',run:choice=>runIndexWorkload(choice,'writes')},
+ 'dm-tune-copy':{button:'valley-index-tuning-trial',label:'村名を読む行と書く行を比べる',success:'村名の写しを使う費用を比べられました',run:runCopyingChoice},
+ 'dm-tune-rename':{button:'valley-index-tuning-trial',label:'変更した村名を確かめる',success:'村台帳と両方の写しを更新できました',run:runCopyingUpdate},
  'dm-plan-access-narrow':{button:'valley-query-plans-trial',label:'必要な頁を読む',success:'少ない頁で条件に合う荷物を見つけました',run:choice=>runShipmentAccess(choice,18,1)},
  'dm-plan-access-wide':{button:'valley-query-plans-trial',label:'台帳全体で試す',success:'索引の１頁を余分に読まずに済みました',run:choice=>runShipmentAccess(choice,2,0)},
  'dm-plan-range':{button:'valley-query-plans-trial',label:'見積もりと現物を比べる',success:'区間の中で条件に合う割合を求められました',run:runRangeEstimate},

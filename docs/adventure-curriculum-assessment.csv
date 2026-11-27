@@ -964,3 +964,11 @@ DM-Processing:トピック:KA Core:6b,valley-query-plans,検証済み,２つの�
 DM-Processing:トピック:KA Core:6c,valley-query-plans,検証済み,等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:5,valley-query-plans,検証済み,代替評価。等価な左深の計画を選び中間の行を一行ずつ渡す。任意の関係代数の記述と変換は評価外。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
 DM-Processing:学習成果:KA Core:6,valley-query-plans,検証済み,代替評価。範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:6d,valley-index-tuning,検証済み,索引に検索条件と結果の列をそろえ、可視性の印を見て元の頁の確認が必要か判断する。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:8a,valley-index-tuning,検証済み,２種類の問い合わせと追加の回数を変え、合計の読取り・書込みが最も少ない索引の組み合わせを選ぶ。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:8b,valley-index-tuning,検証済み,索引を増やすと検索の読取りを減らせる一方、追加の書込みが増えることを３種類の負荷で確かめる。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:トピック:KA Core:8c,valley-index-tuning,検証済み,村名の写しで結合を省く利点、変更時の書込みと整合性を確認する。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:7,valley-index-tuning,検証済み,代替評価。検索の鍵に加えて品名を索引に載せる案を選ぶ。任意の索引の作成は評価外。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Processing:学習成果:KA Core:8,valley-index-tuning,検証済み,代替評価。２種類の検索と追加が異なる３場面で索引を選ぶ。任意の設計と実測は評価外。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Relational:トピック:KA Core:6c,valley-index-tuning,検証済み,注文に村名を写して結合を省く方式と、村台帳にまとめて注文と結合する方式の費用を比べる。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合
+DM-Relational:学習成果:KA Core:9,valley-index-tuning,検証済み,代替評価。読取りと変更が決められた場面で村名を写す理由を選び、写しの更新を試す。自由な議論は評価外。,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,実装時の教材照合

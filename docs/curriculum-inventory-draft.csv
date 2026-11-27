@@ -1047,19 +1047,19 @@ DM-Processing:トピック:KA Core:5,DM,DM-Processing,トピック,KA Core,5,問
 DM-Processing:トピック:KA Core:6a,DM,DM-Processing,トピック,KA Core,6a,アクセス経路,検証済み,`valley-query-plans` で狭い範囲と広い範囲で、索引と台帳を読む頁数を比較し、正しいアクセス経路を選ぶ。,coverage-dm-processing.md,21,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:6b,DM,DM-Processing,トピック,KA Core,6b,実行計画の構築,検証済み,`valley-query-plans` で２つの内部結合を左深木へ移し、準備済みと開いている状態を各入力で絞り、中間の行を順に渡す。,coverage-dm-processing.md,22,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:6c,DM,DM-Processing,トピック,KA Core,6c,選択率の推定,検証済み,`valley-query-plans` で等幅の区間、独立な条件、均等な結合キーを仮定して推定し、実際の行数・組数と比べる。,coverage-dm-processing.md,23,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:6d,DM,DM-Processing,トピック,KA Core,6d,索引のみの計画,部分,依頼89で索引への名前追加と頁の可視性の４条件を比較。実際の走査・トランザクションや最適化器は未評価。,coverage-dm-processing.md,24,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:6d,DM,DM-Processing,トピック,KA Core,6d,索引のみの計画,検証済み,`valley-index-tuning` で索引に検索条件と結果の列をそろえ、可視性の印を見て元の頁の確認が必要か判断する。,coverage-dm-processing.md,24,原典照合結果は監査記録参照
 DM-Processing:トピック:KA Core:7,DM,DM-Processing,トピック,KA Core,7,並列問い合わせ処理,部分,依頼419で記録の選択、担当ごとの合計・件数と平均の統合を操作。実際の並列走査・結合や通信・性能は未評価。,coverage-dm-processing.md,25,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:8a,DM,DM-Processing,トピック,KA Core,8a,索引選択,部分,依頼89で固定２条件の候補数を比較。複数の問い合わせ全体と更新費用は未評価。,coverage-dm-processing.md,26,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:8b,DM,DM-Processing,トピック,KA Core,8b,索引の性能への影響,部分,依頼89・469で候補や頁の模型を比較。実測・更新費用・環境への影響は未評価。,coverage-dm-processing.md,27,原典照合結果は監査記録参照
-DM-Processing:トピック:KA Core:8c,DM,DM-Processing,トピック,KA Core,8c,非正規化,部分,依頼470で結合と写しの更新漏れを比較。実測や一般のチューニングは未評価。,coverage-dm-processing.md,28,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8a,DM,DM-Processing,トピック,KA Core,8a,索引選択,検証済み,`valley-index-tuning` で２種類の問い合わせと追加の回数を変え、合計の読取り・書込みが最も少ない索引の組み合わせを選ぶ。,coverage-dm-processing.md,26,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8b,DM,DM-Processing,トピック,KA Core,8b,索引の性能への影響,検証済み,`valley-index-tuning` で索引を増やすと検索の読取りを減らせる一方、追加の書込みが増えることを３種類の負荷で確かめる。,coverage-dm-processing.md,27,原典照合結果は監査記録参照
+DM-Processing:トピック:KA Core:8c,DM,DM-Processing,トピック,KA Core,8c,非正規化,検証済み,`valley-index-tuning` で村名の写しで結合を省く利点、変更時の書込みと整合性を確認する。,coverage-dm-processing.md,28,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:1,DM,DM-Processing,学習成果,KA Core,1,B+ 木・ハッシュ索引の目的と構成を説明,ゲーム内の代替評価を検証済み,`valley-ledger-indexes` で範囲と一致で木とハッシュの進み方、内部と葉・桶の役割を判断する。自由な説明は評価外。,coverage-dm-processing.md,34,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:2,DM,DM-Processing,学習成果,KA Core,2,SQL で索引を作る,ゲーム内の代替評価を検証済み,`valley-ledger-indexes` で条件別に村・束数の列順を持つ CREATE INDEX を選ぶ。任意の SQL の作成は評価外。,coverage-dm-processing.md,35,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:3,DM,DM-Processing,学習成果,KA Core,3,外部整列・重複除去・各結合アルゴリズムの手順を示す,ゲーム内の代替評価を検証済み,`valley-query-operators` で外部整列、重複除去、３種類の結合の手順を固定例で選ぶ。自由な説明は評価外。,coverage-dm-processing.md,36,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:4,DM,DM-Processing,学習成果,KA Core,4,各アルゴリズムの I/O 数を導く,ゲーム内の代替評価を検証済み,`valley-query-operators` で整列、射影、ブロック入れ子と２段階ハッシュ、整列済みマージの読み書き数を条件から見積もる。自由な導出は評価外。,coverage-dm-processing.md,37,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:5,DM,DM-Processing,学習成果,KA Core,5,関係代数を左深・パイプライン向けに変換,ゲーム内の代替評価を検証済み,`valley-query-plans` で等価な左深の計画を選び中間の行を一行ずつ渡す。任意の関係代数の記述と変換は評価外。,coverage-dm-processing.md,38,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:6,DM,DM-Processing,学習成果,KA Core,6,選択・結合の選択率を計算,ゲーム内の代替評価を検証済み,`valley-query-plans` で範囲と連言による選択、等値結合の推定値を仮定から選ぶ。自由な数式の導出は評価外。,coverage-dm-processing.md,39,原典照合結果は監査記録参照
-DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,部分,依頼89で検索列に名前を添え、可視性が確認済みなら元の台帳頁を読まずに返せる固定例を比較。実際の索引作成や一般の設計は未評価。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
-DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,部分,依頼89で２条件と候補数を比較。複数問い合わせ全体の更新費用等を含む判断は未評価。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:7,DM,DM-Processing,学習成果,KA Core,7,索引のみの操作向けに索引を変更,ゲーム内の代替評価を検証済み,`valley-index-tuning` で検索の鍵に加えて品名を索引に載せる案を選ぶ。任意の索引の作成は評価外。,coverage-dm-processing.md,40,原典照合結果は監査記録参照
+DM-Processing:学習成果:KA Core:8,DM,DM-Processing,学習成果,KA Core,8,複数の問い合わせに適した索引を選ぶ,ゲーム内の代替評価を検証済み,`valley-index-tuning` で２種類の検索と追加が異なる３場面で索引を選ぶ。任意の設計と実測は評価外。,coverage-dm-processing.md,41,原典照合結果は監査記録参照
 DM-Processing:学習成果:KA Core:9,DM,DM-Processing,学習成果,KA Core,9,DBMS による並列処理を説明,部分,依頼419で２担当の部分集計と最終集計、対象がない場合を比較。実 DBMS・並列走査や結合の一般的な説明は未評価。,coverage-dm-processing.md,42,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1a,DM,DM-Querying,トピック,CS Core,1a,対話的な SQL 問い合わせの実行,検証済み,依頼 `valley-query-cards` で札から文を組み、結果を表示して条件を変えられる。ゲームは固定模型で、画面に出る文を SQLite で照合した。,coverage-dm-querying.md,9,原典照合結果は監査記録参照
 DM-Querying:トピック:CS Core:1b,DM,DM-Querying,トピック,CS Core,1b,プログラムからの SQL 実行,検証済み,`valley-program-query` で文と値を区別して渡し、返った行を反復してからカーソルを閉じる。,coverage-dm-querying.md,10,原典照合結果は監査記録参照
@@ -1083,7 +1083,7 @@ DM-Relational:トピック:KA Core:4,DM,DM-Relational,トピック,KA Core,4,物
 DM-Relational:トピック:KA Core:5,DM,DM-Relational,トピック,KA Core,5,関数従属性の基礎,検証済み,`valley-ledger-keys` で同じ村番号と異なる村名の反例を選び、規則の連鎖とキーを求める。,coverage-dm-relational.md,13,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:6a,DM,DM-Relational,トピック,KA Core,6a,分解、無損失結合と依存性保存,検証済み,`valley-ledger-normalization` で３つの分解の結合、共通列の閉包、従属性の保存を比べる。,coverage-dm-relational.md,14,原典照合結果は監査記録参照
 DM-Relational:トピック:KA Core:6b,DM,DM-Relational,トピック,KA Core,6b,正規形と BCNF,検証済み,`valley-ledger-normalization` で１欄１値と部分従属、第２・第３正規形、BCNF への分解を比較する。,coverage-dm-relational.md,15,原典照合結果は監査記録参照
-DM-Relational:トピック:KA Core:6c,DM,DM-Relational,トピック,KA Core,6c,効率のための非正規化,部分,依頼470で結合と写し・更新漏れを比較。実測や一般の設計判断は未評価。,coverage-dm-relational.md,16,原典照合結果は監査記録参照
+DM-Relational:トピック:KA Core:6c,DM,DM-Relational,トピック,KA Core,6c,効率のための非正規化,検証済み,`valley-index-tuning` で注文に村名を写して結合を省く方式と、村台帳にまとめて注文と結合する方式の費用を比べる。,coverage-dm-relational.md,16,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:7a,DM,DM-Relational,トピック,Non-core,7a,属性集合の閉包,検証済み,`valley-ledger-keys` で５列のうち決まった列をたどって固定点を求める。全32通りを自動で照合した。,coverage-dm-relational.md,17,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:7b,DM,DM-Relational,トピック,Non-core,7b,正準被覆,検証済み,`valley-ledger-keys` で同値な閉包、不要な列、同じ左辺を確認して被覆を選ぶ。,coverage-dm-relational.md,18,原典照合結果は監査記録参照
 DM-Relational:トピック:Non-core:8a,DM,DM-Relational,トピック,Non-core,8a,多値従属性と 4NF,部分,依頼467で独立する２種類の札と分解を比較。一般の 4NF 判定は未評価。,coverage-dm-relational.md,19,原典照合結果は監査記録参照
@@ -1097,7 +1097,7 @@ DM-Relational:学習成果:KA Core:5,DM,DM-Relational,学習成果,KA Core,5,関
 DM-Relational:学習成果:KA Core:6,DM,DM-Relational,学習成果,KA Core,6,関数従属性理論によるキー概念の一般化を説明,ゲーム内の代替評価を検証済み,`valley-ledger-keys` で全列を決める場合と一部しか決めない場合を区別し、候補キーを特定する。自由な説明は評価外。,coverage-dm-relational.md,32,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:7,DM,DM-Relational,学習成果,KA Core,7,分解の無損失性・依存性保存を論証,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で両条件に合う分解を選び、別々の根拠を操作で確認する。自由な論証は評価外。,coverage-dm-relational.md,33,原典照合結果は監査記録参照
 DM-Relational:学習成果:KA Core:8,DM,DM-Relational,学習成果,KA Core,8,分解後の正規形を判定,ゲーム内の代替評価を検証済み,`valley-ledger-normalization` で 1NF〜BCNF の違いと無損失の BCNF 分解を試す。,coverage-dm-relational.md,34,原典照合結果は監査記録参照
-DM-Relational:学習成果:KA Core:9,DM,DM-Relational,学習成果,KA Core,9,非正規化の理由を論じる,部分,依頼470で一覧の読取りと更新漏れを比較。自由な議論、実測、一般の判断は未評価。,coverage-dm-relational.md,35,原典照合結果は監査記録参照
+DM-Relational:学習成果:KA Core:9,DM,DM-Relational,学習成果,KA Core,9,非正規化の理由を論じる,ゲーム内の代替評価を検証済み,`valley-index-tuning` で読取りと変更が決められた場面で村名を写す理由を選び、写しの更新を試す。自由な議論は評価外。,coverage-dm-relational.md,35,原典照合結果は監査記録参照
 DM-Security:トピック:CS Core:1,DM,DM-Security,トピック,CS Core,1,安全性とプライバシーの違い,部分,194で収集・通信・閲覧を独立に操作。一般の文脈での説明は未評価。,coverage-dm-security.md,9,原典照合結果は監査記録参照
 DM-Security:トピック:CS Core:2,DM,DM-Security,トピック,CS Core,2,インジェクション等への防御,部分,82で検索条件、180で権限の固定模型。実 DB と攻撃全般は未評価。,coverage-dm-security.md,10,原典照合結果は監査記録参照
 DM-Security:トピック:CS Core:3,DM,DM-Security,トピック,CS Core,3,個人を識別する情報と保護,部分,27・194で収集範囲や番号を扱う。実データの識別可能性評価は未対応。,coverage-dm-security.md,11,原典照合結果は監査記録参照

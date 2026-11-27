@@ -381,3 +381,11 @@ DM-Processing:topic:ka-core:6.b,valley-query-plans,docs/valley-query-plans-audit
 DM-Processing:topic:ka-core:6.c,valley-query-plans,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,docs/valley-query-plans-audit.md
 DM-Processing:outcome:ka-core:5,valley-query-plans,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,docs/valley-query-plans-audit.md
 DM-Processing:outcome:ka-core:6,valley-query-plans,docs/valley-query-plans-audit.md,tests/valley-query-plans.test.js,docs/valley-query-plans-audit.md
+DM-Processing:topic:ka-core:6.d,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:topic:ka-core:8.a,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:topic:ka-core:8.b,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:topic:ka-core:8.c,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:outcome:ka-core:7,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Processing:outcome:ka-core:8,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Relational:topic:ka-core:6.c,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md
+DM-Relational:outcome:ka-core:9,valley-index-tuning,docs/valley-index-tuning-audit.md,tests/valley-index-tuning.test.js,docs/valley-index-tuning-audit.md

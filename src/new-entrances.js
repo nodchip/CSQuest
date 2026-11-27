@@ -1,3 +1,4 @@
+import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
 import {growHashCards,indexSqlCards,leafStepsCards,staticBucketCards,treeDeleteCards,treeSplitCards} from './valley-ledger-indexes.js';
@@ -903,6 +904,19 @@ export const newEntrances={
    {...scenario('６行の集荷表と６行の受取表を、同じ村番号で結合します。どちらも村番号は３種類。各番号が均等に現れ、同じ３種類が両方の表にあると仮定すると、全36組のうち何組が残ると見積もりますか？',joinEstimateCards,[1],'均等と仮定すると、右の各行が左と同じ番号になる割合は３分の１です。'),operationTrial:'dm-plan-join-count'},
    {...scenario('準備済みで、開いている地区へ向かう荷物の番号を集めます。元の計画は村と地区を先に結合し、その結果を配達札と結合してから絞ります。答えを保って、最初の結合から１行ずつ次の結合へ渡すには？',planRewriteCards,[0],'札と地区の条件はそれぞれ先に確かめられます。村番号は最初の結合まで残し、その結果が出るたびに次の結合の左側に渡せます。'),operationTrial:'dm-plan-pipeline'},
    {...scenario('今度は、準備済みの依頼がない人も名前の一覧に残します。左に人の台帳、右に依頼の台帳を置いて左外部結合するとき、右の「準備済み」という条件はどこに置きますか？',outerRewriteCards,[0],'先に右の台帳を絞ってから左外部結合すれば、準備済みの依頼がない人も依頼欄を空けて残ります。'),operationTrial:'dm-plan-outer'},
+  ]},
+ 'valley-index-tuning':{region:'valley',title:'荷物に合わせて索引を整える',goal:'検索と書込みの回数に合わせて索引や村名の写し方を選ぶ',person:'yuno',
+  endingAlt:'ユノが付箋のある索引を開き、配達札を入れたかごを持つ配達人に見せる',
+  intro:'市の日は荷物を探す人が多く、入荷の日は新しい札をたくさん書きます。仕事が違えば、手元に置いておきたい索引も変わるかしら。',
+  lesson:'問い合わせに必要な列が索引にそろうと、台帳を読まずに答えられる場合があります。索引を増やすと検索の読取りを減らせますが、追加や更新で索引も手入れします。村名の写しで結合を省く場合も、写しをそろえる手間を含めて判断します。',
+  scenarios:[
+   {...scenario('銅貨５枚以上の薬草を探し、品名だけを返します。元の台帳を読まずに済むように、どの索引を用意しますか？',includedColumnCards,[0],'種類と値段が検索に使われ、品名が結果に使われます。３列を同じ索引で参照できるようにします。'),operationTrial:'dm-tune-covering'},
+   {...scenario('索引には種類・値段・品名があります。該当する品は台帳の２頁にあり、うち１頁は更新されたばかりで、PostgreSQL の可視性マップで全行が見えると確認できません。可視性を確かめるため、元の台帳を何頁読みますか？',visibilityPageCards,[1],'該当する２頁のうち、可視性マップで確認できない１頁を読みます。'),operationTrial:'dm-tune-visibility'},
+   {...scenario('種類と値段での検索が６回、値段だけでの検索も６回、追加が２回です。該当する索引を使う検索は１回につき１頁、台帳を全部読む検索は４頁です。この模型では、２種類の検索にはそれぞれ検索条件に合う列順の索引を使います。追加は台帳１頁と索引１冊ごとに１頁を書きます。合計が最も少ない構成は？',indexWorkloadCards,[2],'両方の検索が多いので、それぞれの検索に合う索引で何頁減るか、追加で書く頁と比べます。'),operationTrial:'dm-tune-reads'},
+   {...scenario('今度は種類と値段での検索が６回、値段だけでの検索は１回、追加は４回です。索引を使う検索は１頁、全件を読む検索は４頁。追加の書込みは台帳１頁に加え、索引１冊につき１頁です。合計が最も少ない構成は？',indexWorkloadCards,[1],'２冊目は値段だけの検索を３頁減らしますが、４回の追加で４頁多く書きます。'),operationTrial:'dm-tune-mixed'},
+   {...scenario('入荷の日です。種類と値段での検索も値段だけの検索も１回ずつ、追加が８回です。索引を使う検索は１頁、全件を読む検索は４頁。追加の書込みは台帳１頁に加え、索引１冊につき１頁です。合計が最も少ない構成は？',indexWorkloadCards,[0],'１冊目を置くと検索は３頁減りますが、８回の追加で８頁多く書きます。'),operationTrial:'dm-tune-writes'},
+   {...scenario('同じ村への注文が２件あります。村名付きの注文一覧を12回読み、村名を２回変更します。村台帳と結合するなら一覧１回で３行、村名を写してあれば２行読みます。村名の変更では、村台帳と写しの全てを更新します。名前をそろえたまま読む行と書く行の合計を減らすには？',copyingChoiceCards,[1],'写しは読むたびに１行減り、名前を変えるたびに２行余分に書きます。'),operationTrial:'dm-tune-copy'},
+   {...scenario('注文に村名を写す方法で、新しい村名を「新森」に変えます。片方の注文だけに古い名前が残らないように、どう更新しますか？',copyingUpdateCards,[2],'村台帳と２件の注文の写しを、一緒に成功するよう一つの取引で更新します。'),operationTrial:'dm-tune-rename'},
   ]},
  'valley-records':{region:'valley',title:'届け先の記録を選ぶ',goal:'記録の条件に合う荷物を選ぶ',person:'yuno',
   endingAlt:'ユノが、村の印と準備済みの印が付いた荷物を発送台に載せる',
