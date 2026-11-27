@@ -1,3 +1,4 @@
+import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
@@ -5255,6 +5256,15 @@ export const newEntrances={
    {...scenario("同じ配列を使う場合と、台の間で値を送る場合は何が違いますか？",workshopParallelWorkroomsTrials.infrastructure.choices,[workshopParallelWorkroomsTrials.infrastructure.answer],"どの台が入力を持つかを見ます。"),operationTrial:"fpl-workshop-parallel-workrooms-infrastructure"},
    {...scenario("8台の答えを直列と木の形で集めます。何が変わりますか？",workshopParallelWorkroomsTrials.networks.choices,[workshopParallelWorkroomsTrials.networks.answer],"足す総数と、同時に足せる組を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-networks"},
    {...scenario("台数を増やした効果を測るとき、仕事の量をどう決めますか？",workshopParallelWorkroomsTrials.scaling.choices,[workshopParallelWorkroomsTrials.scaling.answer],"総量を固定する場合と台ごとの量を保つ場合を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-scaling"},
+  ]},
+ 'workshop-changing-language-needs':{region:'workshop',title:"仕事が変わったとき、言葉も見直す",goal:"新しい仕事が何を求めるか調べ、表しやすい方法を選ぼう。",person:'lira',
+  endingAlt:"設計係が台帳や合図の旗、道具棚を使い分ける。",
+  intro:"返事を待つ間にも別の荷物を扱います。台帳の保管の変化や種類が増えた道具でも、必要な操作を表せるか調べます。",
+  lesson:"言語の発展には技術の変化や保守・再利用の要求が関わります。台帳では欲しい行、機器では手順、道具では状態、集計では値の変換を表す考え方が使えます。",
+  scenarios:[
+   {...scenario("仕事の変化に合わせてどんな機能が役立ちますか？",workshopChangingLanguageNeedsTrials.needs.choices,[workshopChangingLanguageNeedsTrials.needs.answer],"待ち時間、保管方法、共用する機能を比べます。"),operationTrial:"fpl-workshop-changing-language-needs-needs"},
+   {...scenario("返事を待つ処理と、別の仕事を進める順を選びます。",workshopChangingLanguageNeedsTrials.waiting.choices,[workshopChangingLanguageNeedsTrials.waiting.answer],"待つ処理だけを中断します。"),operationTrial:"fpl-workshop-changing-language-needs-waiting"},
+   {...scenario("台帳、機器、道具の状態、集計にどういう表現を使いますか？",workshopChangingLanguageNeedsTrials.paradigms.choices,[workshopChangingLanguageNeedsTrials.paradigms.answer],"結果、手順、状態、値の変換を分けます。"),operationTrial:"fpl-workshop-changing-language-needs-paradigms"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

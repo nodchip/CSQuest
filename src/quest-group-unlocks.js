@@ -59,7 +59,8 @@ const chains={
   ['low-level-craft'],
   ['analysis-tools'],
   ['machine-code'],
-  ['advanced-constructs']
+  ['advanced-constructs'],
+  ['language-choices']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

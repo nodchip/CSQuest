@@ -1,3 +1,4 @@
+import {workshopChangingLanguageNeedsTrials} from "./workshop-changing-language-needs.js";
 import {workshopParallelWorkroomsTrials} from "./workshop-parallel-workrooms.js";
 import {workshopTaskLanguagesTrials} from "./workshop-task-languages.js";
 import {workshopCheckedStockRulesTrials} from "./workshop-checked-stock-rules.js";
@@ -5171,6 +5172,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-changing-language-needs-needs":{button:'workshop-changing-language-needs-trial',label:"変わった要求に合う機能を選ぶ",success:"要求と表現を結び付けられました。",run:workshopChangingLanguageNeedsTrials.needs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-changing-language-needs-waiting":{button:'workshop-changing-language-needs-trial',label:"待つ間にできる処理を選ぶ",success:"再開までに進められる仕事が分かりました。",run:workshopChangingLanguageNeedsTrials.waiting.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-changing-language-needs-paradigms":{button:'workshop-changing-language-needs-trial',label:"問題に合う考え方を選ぶ",success:"表したいことに合う考え方を選べました。",run:workshopChangingLanguageNeedsTrials.paradigms.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parallel-workrooms-round":{button:'workshop-parallel-workrooms-trial',label:"部分結果をまとめる",success:"同じ答えを得られました。",run:workshopParallelWorkroomsTrials.round.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parallel-workrooms-infrastructure":{button:'workshop-parallel-workrooms-trial',label:"メモリーの使い方を選ぶ",success:"値の渡し方の違いを理解できました。",run:workshopParallelWorkroomsTrials.infrastructure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parallel-workrooms-networks":{button:'workshop-parallel-workrooms-trial',label:"集約に必要な段階を比べる",success:"待つ段階数の違いが分かりました。",run:workshopParallelWorkroomsTrials.networks.run,draw:drawNoticeLogicTable},

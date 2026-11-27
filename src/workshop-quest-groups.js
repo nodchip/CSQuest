@@ -35,8 +35,10 @@ const groups=[
  {id:'analysis-tools',title:'道具の動きを実行前に調べる',quests:['workshop-joined-definitions','workshop-bounded-claims','workshop-possible-aliases','workshop-flow-rounds','workshop-possible-branches','workshop-two-inspections','workshop-intervening-calls','workshop-independent-iterations','workshop-lock-evidence']},
  {id:'machine-code',title:'道具を機械の命令に訳す',quests:['workshop-two-machine-codes','workshop-agreed-call-slots','workshop-less-machine-work','workshop-reviewed-suggestions']},
  {id:'advanced-constructs',title:"道具を組み立てる表現を選ぶ",quests:['workshop-three-rule-actions','workshop-restarted-routes','workshop-two-character-tools','workshop-modelled-machines','workshop-writing-as-pattern-or-rule','workshop-checked-stock-rules','workshop-task-languages','workshop-parallel-workrooms']},
+ {id:'language-choices',title:"仕事に合う言語の仕組みを比べる",quests:['workshop-changing-language-needs']},
 ];
 const prerequisites={
+ 'workshop-changing-language-needs':["workshop-three-styles","workshop-waiting-results"],
  'workshop-parallel-workrooms':["workshop-task-languages"],
  'workshop-task-languages':["workshop-checked-stock-rules"],
  'workshop-checked-stock-rules':["workshop-writing-as-pattern-or-rule"],

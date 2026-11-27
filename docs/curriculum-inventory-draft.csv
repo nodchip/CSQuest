@@ -1403,8 +1403,8 @@ FPL-Parallel:学習成果:CS Core:5,FPL,FPL-Parallel,学習成果,CS Core,5,変�
 FPL-Parallel:学習成果:CS Core:6,FPL,FPL-Parallel,学習成果,CS Core,6,選択・繰返しで制御依存をモデル化,ゲーム内の代替評価を検証済み,検査が成功した場合だけ次を実行し、最後の結果に応じて納品の処理を変える。,coverage-fpl-parallel.md,50,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:KA Core:7,FPL,FPL-Parallel,学習成果,KA Core,7,REST API によるアプリケーション統合と自動化を説明,ゲーム内の代替評価を検証済み,倉庫から取得、必要な記録だけ選択、台帳に置く、応答と実データを照合する統合手順を選ぶ。,coverage-fpl-parallel.md,51,原典照合結果は監査記録参照
 FPL-Parallel:学習成果:KA Core:8,FPL,FPL-Parallel,学習成果,KA Core,8,並列・分散計算の利点、制約、課題を説明,ゲーム内の代替評価を検証済み,分割した計算の時間が連携の費用で増減する場合と、通信が切れた現場で処理や集計を分ける設計を選ぶ。,coverage-fpl-parallel.md,52,原典照合結果は監査記録参照
-FPL-Pragmatics:トピック:Non-core:1,FPL,FPL-Pragmatics,トピック,Non-core,1,技術と要求が言語の発展に与える影響,未照合,対応教材を要照合。,coverage-fpl-pragmatics.md,9,原典照合結果は監査記録参照
-FPL-Pragmatics:トピック:Non-core:2,FPL,FPL-Pragmatics,トピック,Non-core,2,問題領域と言語パラダイム,未照合,領域と選択の関係を扱う教材を要照合。,coverage-fpl-pragmatics.md,10,原典照合結果は監査記録参照
+FPL-Pragmatics:トピック:Non-core:1,FPL,FPL-Pragmatics,トピック,Non-core,1,技術と要求が言語の発展に与える影響,検証済み,PEP 492の動機と待機中に独立した処理へ移る動作を結び付け、保守の要求も比較する。,coverage-fpl-pragmatics.md,9,原典照合結果は監査記録参照
+FPL-Pragmatics:トピック:Non-core:2,FPL,FPL-Pragmatics,トピック,Non-core,2,問題領域と言語パラダイム,検証済み,宣言的な問合せ、手続き、オブジェクト、関数の変換と集約を表したいものに合わせて使う。,coverage-fpl-pragmatics.md,10,原典照合結果は監査記録参照
 FPL-Pragmatics:トピック:Non-core:3-本体,FPL,FPL-Pragmatics,トピック,Non-core,3-本体,良い言語設計の評価基準,部分,355で組合せと例外を比較。評価基準の全体像は未評価。,coverage-fpl-pragmatics.md,11,原典照合結果は監査記録参照・番号を要確認
 FPL-Pragmatics:トピック:Non-core:3a,FPL,FPL-Pragmatics,トピック,Non-core,3a,設計原則と直交性,部分,355で値と場面の組合せ・例外を比較。一般の言語設計は未評価。,coverage-fpl-pragmatics.md,12,原典照合結果は監査記録参照
 FPL-Pragmatics:トピック:Non-core:3b,FPL,FPL-Pragmatics,トピック,Non-core,3b,制御・反復構成の定義,部分,03・198で固定の反復を操作。構成の定義は未評価。,coverage-fpl-pragmatics.md,13,原典照合結果は監査記録参照
