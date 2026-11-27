@@ -84,6 +84,7 @@ import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
+import {guideMarketServicesTrials} from './guide-market-services.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -4998,6 +4999,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'sep-guide-market-services-compare':{button:'guide-market-services-trial',label:'期間ごとの料金を確かめる',success:'案内を使う期間によって、料金が最も低い方法が変わりました。',run:guideMarketServicesTrials.compare.run,draw:drawNoticeLogicTable},
+ 'sep-guide-market-services-access':{button:'guide-market-services-trial',label:'使える範囲を確かめる',success:'二人が使う機能の違いが整理できました。',run:guideMarketServicesTrials.access.run,draw:drawNoticeLogicTable},
+ 'sep-guide-market-services-rights':{button:'guide-market-services-trial',label:'料金と権利の違いを確かめる',success:'料金表と許諾に分けて書く説明ができました。',run:guideMarketServicesTrials.rights.run,draw:drawNoticeLogicTable},
+ 'sep-guide-market-services-incentives':{button:'guide-market-services-trial',label:'提供を支える仕組みを確かめる',success:'誰が費用を負担し、どんな条件で使えるかを見比べられました。',run:guideMarketServicesTrials.incentives.run,draw:drawNoticeLogicTable},
+ 'sep-guide-market-services-lifetime':{button:'guide-market-services-trial',label:'利用できる期間を調べる',success:'修理や更新の条件が、長く使う場合の説明に加わりました。',run:guideMarketServicesTrials.lifetime.run},
+ 'sep-guide-market-services-decide':{button:'guide-market-services-trial',label:'市場で案内の出し方を決める',success:'選ぶ人がそれぞれの使い方に合わせて比べられる案内ができました。',run:guideMarketServicesTrials.decide.run,draw:drawNoticeLogicTable},
+
  'sep-guide-reading-controls-controls':{button:'guide-reading-controls-trial',label:'四つの働きを対応づける',success:'利用に関わる技術の違いを区別できました',run:guideReadingControlsTrials.controls.run,draw:drawNoticeLogicTable},
  'sep-guide-reading-controls-evaluation':{button:'guide-reading-controls-trial',label:'透かしから分かることと記録を扱う条件を調べる',success:'印だけでは分からないことと個人情報を確認できました',run:guideReadingControlsTrials.evaluation.run,draw:drawNoticeLogicTable},
  'sep-guide-reading-controls-interests':{button:'guide-reading-controls-trial',label:'作者、読者、保管する図書室それぞれの条件を比べる',success:'保護する目的と利用できる条件の両方を確認できました',run:guideReadingControlsTrials.interests.run,draw:drawNoticeLogicTable},

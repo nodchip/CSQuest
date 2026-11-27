@@ -84,6 +84,7 @@ import {guideSourceReviewTrials} from './guide-source-review.js';
 import {guideTrainingSourcesTrials} from './guide-training-sources.js';
 import {guideCrossBorderRightsTrials} from './guide-cross-border-rights.js';
 import {guideReadingControlsTrials} from './guide-reading-controls.js';
+import {guideMarketServicesTrials} from './guide-market-services.js';
 import {archiveCalculationInstrumentsTrials} from './archive-calculation-instruments.js';
 import {archiveEarlyComputersTrials} from './archive-early-computers.js';
 import {archivePersonalComputersTrials} from './archive-personal-computers.js';
@@ -3329,6 +3330,18 @@ export const newEntrances={
    {...scenario('本を開く仕組みのソースを公開していないそうです。秘密を守ることと、長く使えることについてどんな条件を見ますか？',guideReadingControlsTrials.secrecy.choices,[guideReadingControlsTrials.secrecy.answer],'秘密として保護する条件と、仕組みの保守や不具合を分けます。'),operationTrial:'sep-guide-reading-controls-secrecy'},
    {...scenario('米国の1201条を例にします。作品の利用を認めることと、利用を制限する技術に関する法が、どんな関係にあるか読みましょう。',guideReadingControlsTrials.law.choices,[guideReadingControlsTrials.law.answer],'誰がどの行為に関わるかと、どんな場合に例外があるかを確認します。'),operationTrial:'sep-guide-reading-controls-law'},
    {...scenario('町の読者が買った本の文字を読めず、図書室に相談しました。読者、作者と図書室が使える方法を調べるには、次に何をしますか？',guideReadingControlsTrials.response.choices,[guideReadingControlsTrials.response.answer],'別の版や正規の入手の方法、適用される制度を確かめます。'),operationTrial:'sep-guide-reading-controls-response'},
+  ]},
+ 'guide-market-services':{region:'guide',title:'町で案内を使う料金と条件を比べる',goal:'案内を何に使うかを確かめ、料金と使える条件を比べよう。',person:'marta',
+  endingAlt:'花の市場で、旅人や工房の職人が案内の見本と料金を見比べている',
+  intro:'案内を読むだけの旅人もいれば、毎月記録を持ち出したい工房もいます。マルタと同じ仕事をする場合の料金を計算し、許諾、修理や更新、契約を終えた後の条件も比べましょう。',
+  lesson:'案内を選ぶ人が、必要な仕事、合計の料金、利用の権利、いつまで使えるかをその場で比べられるようになりました。',
+  scenarios:[
+   {...scenario('記録を毎月書き出すとき、三か月と八か月でどの案を安く使えますか？',guideMarketServicesTrials.compare.choices,[guideMarketServicesTrials.compare.answer],'初めに払う額と、使う月数で変わる額を分けます。'),operationTrial:'sep-guide-market-services-compare'},
+   {...scenario('案内を見るだけの人と、記録を出す工房は、利用の仕組みをどう比べますか？',guideMarketServicesTrials.access.choices,[guideMarketServicesTrials.access.answer],'必要な機能がいつ使えるかを見ます。'),operationTrial:'sep-guide-market-services-access'},
+   {...scenario('案内を買うとき、料金の仕組みと使う権利をどう調べますか？',guideMarketServicesTrials.rights.choices,[guideMarketServicesTrials.rights.answer],'料金に書かれていることと、利用条件に書かれていることを比べます。'),operationTrial:'sep-guide-market-services-rights'},
+   {...scenario('広告で支える案内と、共同で作る案内の費用をどう比べますか？',guideMarketServicesTrials.incentives.choices,[guideMarketServicesTrials.incentives.answer],'誰が何に対価を払うかを比べます。'),operationTrial:'sep-guide-market-services-incentives'},
+   {...scenario('案内の道具がすぐに使えなくなったと聞きました。何を調べますか？',guideMarketServicesTrials.lifetime.choices,[guideMarketServicesTrials.lifetime.answer],'使える年数と、道具を提供した側の理由を切り分けます。'),operationTrial:'sep-guide-market-services-lifetime'},
+   {...scenario('市場にどんな案内を出すと、旅人や工房が選びやすくなりますか？',guideMarketServicesTrials.decide.choices,[guideMarketServicesTrials.decide.answer],'仕事・期間ごとに料金などを比べ、申し込んだ後に変わる条件も知らせます。'),operationTrial:'sep-guide-market-services-decide'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -914,3 +914,5 @@ SEP-IP:outcome:ka-core:15,guide-cross-border-rights,docs/guide-cross-border-righ
 SEP-IP:topic:ka-core:10,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
 SEP-IP:outcome:ka-core:16,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
 SEP-IP:outcome:ka-core:17,guide-reading-controls,docs/guide-reading-controls-audit.md,tests/guide-reading-controls.test.js,docs/guide-reading-controls-audit.md
+SEP-Economies:topic:ka-core:2,guide-market-services,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,docs/guide-market-services-audit.md
+SEP-Economies:outcome:ka-core:2,guide-market-services,docs/guide-market-services-audit.md,tests/guide-market-services.test.js,docs/guide-market-services-audit.md

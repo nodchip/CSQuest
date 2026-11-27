@@ -61,6 +61,7 @@ const extra={
  ],
 };
 const prerequisites={
+ 'guide-market-services':['guide-reading-controls'],
  'guide-cross-border-rights':['guide-training-sources'],
  'guide-source-review':['guide-reading-permissions'],
  'guide-open-repair':['guide-license-choices'],
