@@ -1254,3 +1254,5 @@ FPL-Scripting:topic:cs-core:5,workshop-archive-streams,docs/workshop-archive-str
 FPL-Scripting:topic:cs-core:6,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
 FPL-Scripting:topic:cs-core:7,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
 FPL-Scripting:outcome:cs-core:2,workshop-patterned-notices,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,docs/workshop-patterned-notices-audit.md
+FPL-Scripting:topic:cs-core:1,workshop-checked-scripts,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,docs/workshop-checked-scripts-audit.md
+FPL-Scripting:outcome:cs-core:1,workshop-checked-scripts,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,docs/workshop-checked-scripts-audit.md

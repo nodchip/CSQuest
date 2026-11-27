@@ -1828,3 +1828,5 @@ FPL-Scripting:トピック:CS Core:5,workshop-archive-streams,検証済み,名�
 FPL-Scripting:トピック:CS Core:6,workshop-patterned-notices,検証済み,添字のある列に重複を保持し、色をキーにした連想配列の件数を作る。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
 FPL-Scripting:トピック:CS Core:7,workshop-patterned-notices,検証済み,行全体の形、選択、文字範囲、繰り返し、部分の取り出しを三種類の誤入力で確認。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
 FPL-Scripting:学習成果:CS Core:2,workshop-patterned-notices,検証済み,選別・部分の取得と、一覧の並べ替え・キーでの集計を固定操作で構成して結果を比べる。,docs/workshop-patterned-notices-audit.md,tests/workshop-patterned-notices.test.js,実装時の教材照合
+FPL-Scripting:トピック:CS Core:1,workshop-checked-scripts,検証済み,入力が見つからない例外と壊れた行の例外を種類別に扱い、原因と終了状態を区別する。,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,実装時の教材照合
+FPL-Scripting:学習成果:CS Core:1,workshop-checked-scripts,検証済み,入力検査と結果の切替を共通にし、合計と一覧を作り、成功・例外・空の入力で検証する。,docs/workshop-checked-scripts-audit.md,tests/workshop-checked-scripts.test.js,実装時の教材照合

@@ -66,6 +66,7 @@ import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
+import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5123,6 +5124,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-checked-scripts-modes':{button:'workshop-checked-scripts-trial',label:'二つの仕事に共通するスクリプトを選ぶ',success:'読み取りと形式の検査を使い回せました。',run:workshopCheckedScriptsTrials.modes.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-checked-scripts-failures':{button:'workshop-checked-scripts-trial',label:'例外を種類で分け、空の成功と比べる',success:'二種類の失敗と、空で成功する場合を区別できました。',run:workshopCheckedScriptsTrials.failures.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-checked-scripts-publish':{button:'workshop-checked-scripts-trial',label:'検査を終えた結果にだけ切り替える',success:'途中の失敗では古い結果が残る手順を組めました。',run:workshopCheckedScriptsTrials.publish.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-patterned-notices-match':{button:'workshop-patterned-notices-trial',label:'正規表現で行を検査し、番号と色を取り出す',success:'見つかった行から番号と色を抜き出せました。',run:workshopPatternedNoticesTrials.match.run,draw:drawNoticeLogicTable},
  'fpl-workshop-patterned-notices-order':{button:'workshop-patterned-notices-trial',label:'配列に札を保って番号順に並べる',success:'番号で並べたあとも、全部の札が残りました。',run:workshopPatternedNoticesTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-patterned-notices-totals':{button:'workshop-patterned-notices-trial',label:'連想配列で色ごとの枚数を数える',success:'色と枚数を対応づけ、同じ札を枚数分数えられました。',run:workshopPatternedNoticesTrials.totals.run,draw:drawNoticeLogicTable},

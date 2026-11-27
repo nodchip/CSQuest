@@ -27,9 +27,10 @@ const groups=[
  {id:'functional-machines',title:'計算の枝を共有する',quests:['workshop-shared-reductions','workshop-four-trays','workshop-three-styles','workshop-gathered-lanterns','workshop-shared-mailbox','workshop-mold-and-mirror','workshop-waiting-equations']},
  {id:'object-design',title:'道具の決まりを組み合わせる',quests:['workshop-inherited-tools','workshop-shared-promises','workshop-labeled-lamps','workshop-swappable-tools']},
  {id:'logic-rules',title:'決まりから答えを探す',quests:['workshop-spirits-and-properties','workshop-two-step-clauses','workshop-copper-route','workshop-stamped-routes','workshop-reused-records','workshop-rules-as-input','workshop-lantern-facts','workshop-parcel-lists']},
- {id:'script-tools',title:'巻物を読む仕事を自動にする',quests:['workshop-pipe-status','workshop-courier-environment','workshop-archive-streams','workshop-patterned-notices']},
+ {id:'script-tools',title:'巻物を読む仕事を自動にする',quests:['workshop-pipe-status','workshop-courier-environment','workshop-archive-streams','workshop-patterned-notices','workshop-checked-scripts']},
 ];
 const prerequisites={
+ 'workshop-checked-scripts':['workshop-patterned-notices'],
  'workshop-patterned-notices':['workshop-archive-streams'],
  'workshop-archive-streams':['workshop-courier-environment'],
  'workshop-courier-environment':['workshop-pipe-status'],

@@ -66,6 +66,7 @@ import {workshopPipeStatusTrials} from './workshop-pipe-status.js';
 import {workshopCourierEnvironmentTrials} from './workshop-courier-environment.js';
 import {workshopArchiveStreamsTrials} from './workshop-archive-streams.js';
 import {workshopPatternedNoticesTrials} from './workshop-patterned-notices.js';
+import {workshopCheckedScriptsTrials} from './workshop-checked-scripts.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4736,6 +4737,15 @@ export const newEntrances={
    {...scenario('A02 の札が二枚あります。札を順に見せ、番号で並べ替えます。どの記録が残りますか？',workshopPatternedNoticesTrials.order.choices,[workshopPatternedNoticesTrials.order.answer],'同じ番号と、同じ一枚かどうかは区別します。'),operationTrial:'fpl-workshop-patterned-notices-order'},
    {...scenario('札の色をキーとして、blue と amber があった回数を調べます。どのように集計しますか？',workshopPatternedNoticesTrials.totals.choices,[workshopPatternedNoticesTrials.totals.answer],'同じ札番号があるときは、二枚とも数えます。'),operationTrial:'fpl-workshop-patterned-notices-totals'},
    {...scenario('札の書式の検査、番号順の一覧、色の集計を頼まれました。それぞれにどんな処理を当てますか？',workshopPatternedNoticesTrials.summary.choices,[workshopPatternedNoticesTrials.summary.answer],'選別、順番、数を変える操作を分けて考えます。'),operationTrial:'fpl-workshop-patterned-notices-summary'},
+  ]},
+ 'workshop-checked-scripts':{region:'workshop',title:'二つの仕事を自動にし、失敗しても帳面を守る',goal:'集計と一覧を作り、最後まで確かめた結果にだけ切り替えよう。',person:'lira',
+  endingAlt:'工房の二つの机に合計の札と届け先の札を整え、旅人が安全な結果をリラと開いて確かめる。',
+  intro:'荷物を場所ごとに合計する仕事と、届け先の一覧を作る仕事があります。入力を共有して別々の結果を作ってください。記録が見つからないときや、不正な一行があるときも試します。',
+  lesson:'スクリプトでは、入力の検査を共通にし、目的に応じて結果を作れます。例外処理で見つからない入力と壊れた行を区別し、呼んだ側へ違う終了状態を返します。空の入力で正しく処理できる場合もあります。新しい結果を最後まで確認してから切り替えると、失敗のときも前の結果が残ります。',
+  scenarios:[
+   {...scenario('帳面には橋2、森1、橋4があります。場所別の合計と重複なしの一覧を一つの手順から作るには、どの処理を共通にしますか？',workshopCheckedScriptsTrials.modes.choices,[workshopCheckedScriptsTrials.modes.answer],'同じ入力を調べ、合計と場所は別々に出します。'),operationTrial:'fpl-workshop-checked-scripts-modes'},
+   {...scenario('ファイルが見つからない、数が不正、ファイルは空、の三種類を試します。どんな理由と終了状態を返しますか？',workshopCheckedScriptsTrials.failures.choices,[workshopCheckedScriptsTrials.failures.answer],'開けない場合と、内容を読むと行がない場合を分けます。'),operationTrial:'fpl-workshop-checked-scripts-failures'},
+   {...scenario('すでに前の確定結果があります。失敗しても残るように、読み取り、検査、下書き、切替をどう行いますか？',workshopCheckedScriptsTrials.publish.choices,[workshopCheckedScriptsTrials.publish.answer],'結果を更新するのは、入力と出力の確認ができた後です。'),operationTrial:'fpl-workshop-checked-scripts-publish'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
