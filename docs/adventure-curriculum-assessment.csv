@@ -1684,3 +1684,14 @@ FPL-Syntax:トピック:Non-core:1,workshop-token-rules,検証済み,()の繰返
 FPL-Syntax:トピック:Non-core:2,workshop-token-rules,検証済み,正規表現の字句規則と、許容するトークン列または括弧の構文規則を別に適用する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:3,workshop-token-rules,検証済み,現在位置を示すアンカーと繰返し、最長の名前、予約語認識、対応できない文字を比べる。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
 FPL-Syntax:トピック:Non-core:4,workshop-token-rules,検証済み,ifxとif x、等号、数を種類付きの札にし、解析に渡したときの順を確認する。,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:3b,workshop-grammar-trees,検証済み,型付きの式で構文解析、型の照合、評価が別々に失敗し得る例を区別する。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Abstraction:トピック:KA Core:4,workshop-grammar-trees,検証済み,二通りの読み方を許す規則を、結合と優先順位を定める文法に置き換えて値を確かめる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Abstraction:学習成果:KA Core:5,workshop-grammar-trees,検証済み,小さな式言語のBNFを選び、括弧付きの式の抽象構文木に必要な枝を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Syntax:トピック:Non-core:6b,workshop-grammar-trees,検証済み,同じ解析木に至る左端導出と右端導出を別の解析木と比べる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Syntax:学習成果:Non-core:1,workshop-grammar-trees,検証済み,複数の文法候補から、括弧、左結合、乗算の優先を満たす式のBNFを選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Syntax:学習成果:Non-core:4,workshop-grammar-trees,検証済み,引き算の2種の木と足し算・掛け算の2通りのまとまりを比べ、期待する文法を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:5,workshop-grammar-trees,検証済み,式をBNFの再帰と拡張BNFの反復で記述する規則を比較し、木を作るときの左累積を確かめる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:6,workshop-grammar-trees,検証済み,括弧付きの式について、具体構文木の規則と抽象構文木の形を比べる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:2,workshop-grammar-trees,検証済み,文法不成立、型不一致、ゼロ除算をそれぞれの段階で区別する。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:4,workshop-grammar-trees,検証済み,算術式の具体構文木の抜粋と抽象構文木を見て、引き算のまとまりを確かめる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:6,workshop-grammar-trees,検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合

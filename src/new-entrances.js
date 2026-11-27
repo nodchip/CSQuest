@@ -12,6 +12,7 @@ import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopTokenRulesTrials} from './workshop-token-rules.js';
+import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4149,6 +4150,17 @@ export const newEntrances={
    {...scenario('この巻物で使う文字、空白、名前の札、文について、字母・区切り・構文・意味の違いを選びましょう。',workshopTokenRulesTrials.vocabulary.choices,[workshopTokenRulesTrials.vocabulary.answer],'書ける文字、分ける所、文の並び、文が行う動きを見ます。'),operationTrial:'fpl-workshop-token-rules-vocabulary'},
    {...scenario('名前・等号一つ・数が並べば文になります。x==12 と x=12@ は、それぞれどの段階で誤りになりますか？',workshopTokenRulesTrials.handoff.choices,[workshopTokenRulesTrials.handoff.answer],'等号は何枚でも読むことができます。文に何枚置けるかは別の規則です。'),operationTrial:'fpl-workshop-token-rules-handoff'},
    {...scenario('括弧の組をいくつも横に並べる巻物と、組の中に任意の深さで括弧を重ねる巻物を比べます。どう書き分けますか？',workshopTokenRulesTrials.grammar.choices,[workshopTokenRulesTrials.grammar.answer],'括弧の間に、同じ規則を再び使える場所を残すと入れ子ができます。'),operationTrial:'fpl-workshop-token-rules-grammar'},
+  ]},
+ 'workshop-grammar-trees':{region:'workshop',title:'呪文の枝を組んで意味を確かめる',goal:'文法が許す読み方と、計算の順番や値を比べよう。',person:'lira',
+  endingAlt:'精霊の工房でリラが巻物から二本の木を示し、旅人が一方の枝の順を確かめている。',
+  intro:'祭りの灯りの数を伝える巻物から、引く順番を示す括弧が落ちていました。同じ印の列からどんな枝が作れるか確かめ、工房で使う読み方を決めてください。',
+  lesson:'構文解析は、札の列を文法で読み、木を作ります。複数の木を許す文法は曖昧です。優先順位と結合規則を定めれば、どの演算を先にまとめるかが決まります。抽象構文木は演算と子の関係を残します。その木を型の規則で確かめ、評価の規則で値を求めます。',
+  scenarios:[
+   {...scenario('8-3-2 の巻物を、左から引く読み方と右の差を先に求める読み方に分けます。同じ灯りの数になりますか？',workshopGrammarTreesTrials.ambiguity.choices,[workshopGrammarTreesTrials.ambiguity.answer],'差を作る一番下の枝を比べます。'),operationTrial:'fpl-workshop-grammar-trees-ambiguity'},
+   {...scenario('一方は左端、もう一方は右端の E から置き換えました。置き換える順番が違うだけで、文法が曖昧だと言えますか？',workshopGrammarTreesTrials.derivations.choices,[workshopGrammarTreesTrials.derivations.answer],'途中の並びと、最後にできた木のどちらを比べるべきか考えます。'),operationTrial:'fpl-workshop-grammar-trees-derivations'},
+   {...scenario('8-3-2 は左から引き、2+3*4 は掛け算を先にします。どの規則を巻物の読み取り機に渡しますか？',workshopGrammarTreesTrials.grammar.choices,[workshopGrammarTreesTrials.grammar.answer],'掛け算のまとまりを、足し引きの規則に渡す前に作ります。'),operationTrial:'fpl-workshop-grammar-trees-grammar'},
+   {...scenario('(8-3)-2 の括弧を表す札を外しても、先に求める差は変わりません。二種類の木は、それぞれ何を残しますか？',workshopGrammarTreesTrials.trees.choices,[workshopGrammarTreesTrials.trees.answer],'どの文法規則を使ったかと、計算順に必要な情報を比べます。'),operationTrial:'fpl-workshop-grammar-trees-trees'},
+   {...scenario('8-、8-true、8/0 が届きました。札の並びを読む段階、型を確かめる段階、計算する段階のどこで止まりますか？',workshopGrammarTreesTrials.semantics.choices,[workshopGrammarTreesTrials.semantics.answer],'木ができるか、子の型が合うか、実行して値が出るかを順に確かめます。'),operationTrial:'fpl-workshop-grammar-trees-semantics'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

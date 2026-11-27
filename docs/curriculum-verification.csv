@@ -1110,3 +1110,14 @@ FPL-Syntax:topic:non-core:1,workshop-token-rules,docs/workshop-token-rules-audit
 FPL-Syntax:topic:non-core:2,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
 FPL-Syntax:topic:non-core:3,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
 FPL-Syntax:topic:non-core:4,workshop-token-rules,docs/workshop-token-rules-audit.md,tests/workshop-token-rules.test.js,docs/workshop-token-rules-audit.md
+FPL-Abstraction:topic:ka-core:3.b,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Abstraction:topic:ka-core:4,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Abstraction:outcome:ka-core:5,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Syntax:topic:non-core:6.b,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Syntax:outcome:non-core:1,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Syntax:outcome:non-core:4,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Translation:topic:cs-core:5,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Translation:topic:cs-core:6,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Translation:outcome:cs-core:2,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Translation:outcome:cs-core:4,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md
+FPL-Translation:outcome:cs-core:6,workshop-grammar-trees,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,docs/workshop-grammar-trees-audit.md

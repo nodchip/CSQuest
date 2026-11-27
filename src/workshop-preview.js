@@ -12,6 +12,7 @@ import {workshopTypeEquationsTrials} from './workshop-type-equations.js';
 import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopTokenRulesTrials} from './workshop-token-rules.js';
+import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5069,6 +5070,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-grammar-trees-ambiguity':{button:'workshop-grammar-trees-trial',label:'二通りの枝で計算する',success:'一つの列から二通りの木ができ、値も変わると分かりました。',run:workshopGrammarTreesTrials.ambiguity.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-grammar-trees-derivations':{button:'workshop-grammar-trees-trial',label:'規則を広げる順番と木を比べる',success:'展開する順と、文のまとまりが異なる枝を区別できました。',run:workshopGrammarTreesTrials.derivations.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-grammar-trees-grammar':{button:'workshop-grammar-trees-trial',label:'優先順位と結合を定める',success:'文法から演算の順と、並べて書ける演算の形を決めました。',run:workshopGrammarTreesTrials.grammar.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-grammar-trees-trees':{button:'workshop-grammar-trees-trial',label:'具体構文木と抽象構文木を比べる',success:'使った規則を残す木と、計算のまとまりを残す木を区別できました。',run:workshopGrammarTreesTrials.trees.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-grammar-trees-semantics':{button:'workshop-grammar-trees-trial',label:'構文、型、評価を分けて調べる',success:'巻物が読めても、別の理由で計算できない場合があると分かりました。',run:workshopGrammarTreesTrials.semantics.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-token-rules-pieces':{button:'workshop-token-rules-trial',label:'文字の列を種類の付いた札にする',success:'空白と最長一致で、名前と予約語を区別できました。',run:workshopTokenRulesTrials.pieces.run,draw:drawNoticeLogicTable},
  'fpl-workshop-token-rules-patterns':{button:'workshop-token-rules-trial',label:'札を作る正規表現を選ぶ',success:'最長の名前、複数桁の数、等号の札を区別して読めました。',run:workshopTokenRulesTrials.patterns.run,draw:drawNoticeLogicTable},
  'fpl-workshop-token-rules-vocabulary':{button:'workshop-token-rules-trial',label:'巻物を読む段階を確かめる',success:'文字から文がする仕事まで、呼び方を区別できました。',run:workshopTokenRulesTrials.vocabulary.run,draw:drawNoticeLogicTable},

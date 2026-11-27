@@ -1,0 +1,169 @@
+const n=value=>({value});
+const operation=(op,left,right)=>({op,left,right});
+
+function evaluate(node){
+ if('value' in node)return node.value;
+ const left=evaluate(node.left),right=evaluate(node.right);
+ switch(node.op){
+  case '-':return left-right;
+  case '*':return left*right;
+  case '+':return left+right;
+  case '/':
+   if(right===0)throw new RangeError('ゼロで割るため評価エラー');
+   return Math.trunc(left/right);
+ }
+}
+
+function shape(node){
+ return 'value' in node?String(node.value):node.op+'('+shape(node.left)+', '+shape(node.right)+')';
+}
+
+// Fixed teaching notation: integers, true, parentheses, and four binary operators.
+function parse(text){
+ const tokens=text.match(/[0-9]+|true|[-+*/()]/g)??[];
+ if(tokens.join('')!==text)throw new SyntaxError('読めない文字');
+ let index=0;
+ function factor(){
+  const token=tokens[index++];
+  if(token==='('){
+   const result=sum();
+   if(tokens[index++]!==')')throw new SyntaxError('閉じ括弧がない');
+   return result;
+  }
+  if(token==='true')return n(true);
+  if(token&&/^[0-9]+$/.test(token))return n(Number(token));
+  throw new SyntaxError('右の項がない');
+ }
+ function product(){
+  let result=factor();
+  while(['*','/'].includes(tokens[index])){
+   const op=tokens[index++];
+   result=operation(op,result,factor());
+  }
+  return result;
+ }
+ function sum(){
+  let result=product();
+  while(['+','-'].includes(tokens[index])){
+   const op=tokens[index++];
+   result=operation(op,result,product());
+  }
+  return result;
+ }
+ const tree=sum();
+ if(index!==tokens.length)throw new SyntaxError('式の後に余る札がある');
+ return tree;
+}
+function typeOf(node){
+ if('value' in node)return typeof node.value==='boolean'?'真偽値':'整数';
+ const left=typeOf(node.left),right=typeOf(node.right);
+ if(left!=='整数'||right!=='整数')throw new TypeError('演算に真偽値を渡せない');
+ return '整数';
+}
+
+const left=parse('8-3-2');
+const right=operation('-',n(8),operation('-',n(3),n(2)));
+const customary=parse('2+3*4');
+const alternative=operation('*',operation('+',n(2),n(3)),n(4));
+const ambiguity={
+ caption:'二通りの木と、その木で計算した結果',
+ columns:['文字の列','木を演算子(左, 右)で表した形','値'],
+ rows:[['8-3-2',left],['8-3-2',right],['2+3*4',customary],['2+3*4',alternative]].map(
+  ([text,tree])=>[text,shape(tree),String(evaluate(tree))]),
+};
+const grammar={
+ caption:'小さな式の文法と、木の組み立て方',
+ columns:['規則','子にできるもの','組み立て'],
+ rows:[
+  ['<式> ::= <式> - <項> | <式> + <項> | <項>','式と項、または項だけ','+ と - が続くと左の式を先にまとめる'],
+  ['<項> ::= <項> * <因子> | <因子>','項と因子、または因子だけ','* のまとまりは式に渡す前に作る'],
+  ['<因子> ::= 数 | ( <式> )','数、または括弧で包んだ式','括弧内の演算の木をそのまま返す'],
+  ['<式> ::= <項> { (+ | -) <項> }','項のあとに演算子と項の組を0回以上','拡張BNF。並びから木を作るとき左から累積する'],
+ ],
+};
+const derivations={
+ caption:'同じ木にたどり着く二通りの導出',
+ columns:['展開の順','途中の規則の並び','葉を左から読んだ列'],
+ rows:[
+  ['左端から','E ⇒ E - E ⇒ E - E - E ⇒ 8 - E - E ⇒ 8 - 3 - E ⇒ 8 - 3 - 2','8 - 3 - 2'],
+  ['右端から','E ⇒ E - E ⇒ E - 2 ⇒ E - E - 2 ⇒ E - 3 - 2 ⇒ 8 - 3 - 2','8 - 3 - 2'],
+  ['上の二つで共通の木',shape(left),'底から計算すると '+evaluate(left)],
+  ['別の木',shape(right),'底から計算すると '+evaluate(right)],
+ ],
+};
+const representations={
+ caption:'括弧付きの式と、二種類の構文木',
+ columns:['何を残すか','(8-3)-2 の中身','役割'],
+ rows:[
+  ['具体構文木（抜粋）','式(式(項(因子「(」、式、因子「)」)), 「-」, 項(因子(2)))','どの文法規則、終端記号で読んだかを残す'],
+  ['抽象構文木 (AST)',shape(left),'評価で必要な演算と数を残す'],
+  ['値',String(evaluate(left)),'抽象構文木に計算の規則を適用して求める'],
+ ],
+};
+const semantics={
+ caption:'同じ巻物を構文・型・評価の段階で調べる',
+ columns:['巻物','構文解析（木の根）','型の確認','評価の結果'],
+ rows:['8-','8-true','8/0','8-3-2'].map(text=>{
+  let tree;
+  try{tree=parse(text);}
+  catch(err){if(!(err instanceof SyntaxError))throw err;return [text,'拒否。'+err.message,'進まない','実行しない'];}
+  const root=({'-':'減算','/':'除算'}[tree.op]??'演算')+'の木';
+  try{typeOf(tree);}
+  catch(err){if(!(err instanceof TypeError))throw err;return [text,root,'拒否。'+err.message,'実行しない'];}
+  try{return [text,root,'受理。両辺は整数',String(evaluate(tree))];}
+  catch(err){if(!(err instanceof RangeError))throw err;return [text,root,'受理。両辺は整数',err.message];}
+ }),
+};
+function single(choices,answer,feedback,plot){
+ return {choices,answer,run(selected){
+  if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
+  return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
+ }};
+}
+export const workshopGrammarTreesTrials={
+ ambiguity:single([
+  '二回引くことは同じなので、どちらの木も同じ数になります。',
+  '左の差を先に求める木は3、右の差を先に求める木は7です。両方を許す文法は曖昧です。',
+  '括弧がないので、木を作ることはできません。',
+ ],1,[
+  '引く順を変えると、先に求める差を左にするか右にするかが変わります。',
+  '別々の木が一つの文字列を読み取れ、値も変わりました。曖昧性は木が複数あることです。',
+  '規則 E ::= E - E | 数 は、括弧を使わずにどちらの木でも使えます。',
+ ],ambiguity),
+ derivations:single([
+  '左端導出と右端導出があるだけで、読み方が二通りだと分かります。',
+  '途中の札が異なるので、最後にできる文字の列も異なります。',
+  '左端か右端かは展開の順です。同じ木にも両方があり、曖昧だと示すには別の木が要ります。',
+ ],2,[
+  '同じ枝を先に左から埋めても、先に右から埋めても木自体は変わりません。',
+  '途中の規則の順は異なりますが、葉を左から読んで比べると同じ列です。',
+  '左端導出・右端導出は、それぞれまだ残っている一番左・右の非終端記号を展開します。',
+ ],derivations),
+ grammar:single([
+  '式が + と -、その子の項が * を受け持ちます。引き算は左から、掛け算は足し算より先にまとめられます。',
+  '全ての演算に同じ規則 E ::= E 演算子 E を使い、木は必ず一つになります。',
+  '引き算を右からまとめ、足し算を掛け算より先にまとめると、普段の式と同じ値になります。',
+ ],0,[
+  '8-3-2 は3になります。2+3*4 は項で 3*4 がまとまって14になります。拡張BNFでは反復を { } で表せます。',
+  '一つの規則で全演算を両側に許すと、どの演算が根になるかが決まりません。',
+  '右から引くと7になり、2+3を先にすると20になります。',
+ ],grammar),
+ trees:single([
+  '抽象構文木にも括弧の札を残し、具体構文木では括弧を消します。',
+  '具体構文木は括弧と文法規則を残します。抽象構文木では左の子が減算なので、括弧なしでもまとまりが分かります。',
+  '抽象構文木には評価したあとの値だけを残します。',
+ ],1,[
+  '具体構文木は規則が読み取った札を残します。抽象構文木では木の形が演算のまとまりを表せます。',
+  '括弧が決めたまとまりは木の形に移り、評価する演算子と数が残ります。',
+  '数が3になる前に、どの二つを先に引くかが木に残っています。',
+ ],representations),
+ semantics:single([
+  '8-、8-true、8/0 の全部が構文解析で拒否されます。',
+  '8-true の木を作れたら、評価も成功します。',
+  '右が空なら構文、型が合わないなら型確認、整数のゼロ除算は評価の段階で止まります。',
+ ],2,[
+  '8-true と 8/0 には左右の子があり、文法は木を作れます。',
+  '木を作れることは、演算の規則に合う値を渡せることを保証しません。',
+  '構文解析は木を作ります。型を確認し、評価の規則を適用して初めて値や実行時エラーが得られます。',
+ ],semantics),
+};
