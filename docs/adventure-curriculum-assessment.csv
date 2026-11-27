@@ -1262,3 +1262,9 @@ MSF-Statistics:学習成果:KA Core:5a,observatory-pattern-summary,検証済み,
 MSF-Statistics:学習成果:KA Core:5c,observatory-pattern-summary,検証済み,相関のある四点では一方向が分散の８割を保ち、等方的な四点ではどの方向も半分しか保たない。分散の集中具合から次元を減らせる条件を判断する。,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,実装時の教材照合
 MSF-Statistics:学習成果:KA Core:3,observatory-sample-plans,検証済み,区域別の無作為抽出と重み、標本の偏りと十分性、二つの事前分布と信頼区間の解釈を比較。固定模型の代替評価。,docs/observatory-sample-plans-audit.md,tests/observatory-sample-plans.test.js,実装時の教材照合
 MSF-Statistics:トピック:KA Core:6,observatory-lamp-test,検証済み,対称な二項検定の計画、両側 p 値、棄却と解釈、第１種・第２種の誤り、回数別の検出力と多重性を比較。原典に独立の例示成果はない。,docs/observatory-lamp-test-audit.md,tests/observatory-lamp-test.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:1,observatory-light-limits,検証済み,二つの数列、数列と関数の極限、部分和の収束と発散、比の極限を操作で比較。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:1a,observatory-light-limits,検証済み,正の整数を順に並べる列と１を間に入れる列で、同じ無限集合と異なる数列を区別。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:1b,observatory-light-limits,検証済み,任意の正の ε に対し、逆数列の開始番号 N と二次関数の近傍 δ を選び、範囲内の全ての値を評価。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:1c,observatory-light-limits,検証済み,1/n の誤差の上限と、等比部分和を２倍して差を取る手順で、二つの極限を選ぶ。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:1d,observatory-light-limits,検証済み,収束する等比級数、下限を積み重ねる調和級数、値が往復する数列を比較。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合
+MSF-Calculus:学習成果:KA Core:1e,observatory-light-limits,検証済み,約分で求める比と、二度の適用で求める三角関数の比を比較し、定理の条件を確認。,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,実装時の教材照合

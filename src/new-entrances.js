@@ -30,6 +30,7 @@ import {calibrationTrials} from './observatory-curve-fit.js';
 import {patternSummaryTrials} from './observatory-pattern-summary.js';
 import {samplePlanTrials} from './observatory-sample-plans.js';
 import {lampTestTrials} from './observatory-lamp-test.js';
+import {lightLimitTrials} from './observatory-light-limits.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2513,6 +2514,18 @@ export const newEntrances={
    {...scenario('別の例で10回中９回点灯しました。８回の例と、結論の伝え方はどう変わりますか？',lampTestTrials.check.choices,[lampTestTrials.check.answer],'半分と仮定して計算した確率を、先に決めた５％と比べます。'),operationTrial:'msf-lamp-test-check'},
    {...scenario('点灯確率が実際には 3/4 のとき、違いを検出する確率を調べます。10回と20回の計画で、どちらも両側５％を基準にすると、どう比べられますか？',lampTestTrials.power.choices,[lampTestTrials.power.answer],'回数ごとに、半分の模型で棄却する範囲を決め、その範囲の確率を 3/4 の模型で求めます。'),operationTrial:'msf-lamp-test-power'},
    {...scenario('今度は五つの装置を検定します。少なくとも一つを誤って棄却する確率を５％以下に抑えたいとき、どの計画を選びますか？',lampTestTrials.many.choices,[lampTestTrials.many.answer],'一件ごとの誤検出の上限を足し、全体で５％になる組み合わせを探します。'),operationTrial:'msf-lamp-test-many'},
+  ]},
+ 'observatory-light-limits':{region:'observatory',title:'鏡を並べて光の行き先を調べる',goal:'光のずれや合計が、どの値に近づくか確かめる',person:'sena',
+  endingAlt:'セナたちが観測所へ続く山道に反射板を並べ、朝日が入口の水晶まで届くのを見守る',
+  intro:'入口まで光を届けるには、反射板の位置をどれくらいそろえればよいかな。鏡のずれと、光を少しずつ足したときにどこまで増えるかを調べよう。',
+  lesson:'極限を示すには、どの正の許容幅にも応じて、以降の全ての項や指定範囲の全ての出力が幅の中に入ることを確かめます。級数の和は、部分和の極限です。比の極限が不定形なら、使える変形や定理の条件を確かめます。',
+  scenarios:[
+   {...scenario('道沿いの灯りに番号を振ります。一組は１、２、３、４、…と振り、もう一組は１、２、１、３、１、４、…と続けます。値を集めた集合と、番号順に見た数列はそれぞれどうなりますか？',lightLimitTrials.order.choices,[lightLimitTrials.order.answer],'番号に対応する値と、同じ値を一度ずつ集めた集合を比べます。'),operationTrial:'msf-light-limit-1'},
+   {...scenario('n 番目の鏡が目印から 1/n だけずれています。任意の正の幅 ε を受け取り、それ以降の全ての鏡のずれが ε 未満になる番号 N を決めるには？',lightLimitTrials.sequence.choices,[lightLimitTrials.sequence.answer],'N は 1/ε より大きい整数にする必要があります。'),operationTrial:'msf-light-limit-2'},
+   {...scenario('反射板の位置を x とすると、模型では光の印が x² に現れます。x が２に近づくと印は４に近づきます。どんな許容幅 ε にも合わせて x の範囲 δ を決めるには？',lightLimitTrials.functionLimit.choices,[lightLimitTrials.functionLimit.answer],'|x²−4| は |x−2| と |x+2| の積です。先に |x−2| を１未満にします。'),operationTrial:'msf-light-limit-3'},
+   {...scenario('模型は初日に 1/2、次の日に 1/4、その次の日に 1/8 と、前の日の半分の光を加えます。n 日までの合計と、日数をどこまでも増やしたときの合計をどう求めますか？',lightLimitTrials.geometric.choices,[lightLimitTrials.geometric.answer],'部分和を２倍した式と元の式を引き比べ、同じ項を消します。'),operationTrial:'msf-light-limit-4'},
+   {...scenario('別の計画では、n 日目に 1/n ずつ加えます。一日に足す光は０に近づきます。全部の合計もある値に近づくか、日をいくつかの区間にまとめて確かめましょう。',lightLimitTrials.harmonic.choices,[lightLimitTrials.harmonic.answer],'５〜８日目の四日分は、一日あたり少なくとも 1/8 あります。'),operationTrial:'msf-light-limit-5'},
+   {...scenario('反射板の二つの模型で、(x²−4)/(x−2) の x→2 の極限と、(1−cos x)/x² の x→0 の極限を求めます。どの方法なら両方の値を確かめられますか？',lightLimitTrials.techniques.choices,[lightLimitTrials.techniques.answer],'約分ができる例と 0/0 が途中でも続く例で、それぞれ適用できる手順を選びます。'),operationTrial:'msf-light-limit-6'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

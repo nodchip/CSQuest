@@ -30,6 +30,7 @@ import {calibrationTrials,drawCalibrationFit} from './observatory-curve-fit.js';
 import {patternSummaryTrials,drawObservationPattern} from './observatory-pattern-summary.js';
 import {samplePlanTrials,drawSamplingCounts} from './observatory-sample-plans.js';
 import {lampTestTrials,drawLampTestComparison} from './observatory-lamp-test.js';
+import {lightLimitTrials,drawLightLimitTable} from './observatory-light-limits.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4981,6 +4982,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-light-limit-1':{button:'observatory-light-limits-trial',label:'二つの並びの項を比べる',success:'同じ集合から異なる数列ができることを確かめられました',run:lightLimitTrials.order.run,draw:drawLightLimitTable},
+ 'msf-light-limit-2':{button:'observatory-light-limits-trial',label:'幅ごとに開始番号を確かめる',success:'どの正の幅にも開始番号を決められました',run:lightLimitTrials.sequence.run},
+ 'msf-light-limit-3':{button:'observatory-light-limits-trial',label:'位置と光のずれを比べる',success:'任意の幅で光の印が４へ近づくことを示せました',run:lightLimitTrials.functionLimit.run},
+ 'msf-light-limit-4':{button:'observatory-light-limits-trial',label:'光の部分和を並べる',success:'有限の部分和と極限の違いを確かめられました',run:lightLimitTrials.geometric.run,draw:drawLightLimitTable},
+ 'msf-light-limit-5':{button:'observatory-light-limits-trial',label:'区間に分けて和の下限を求める',success:'項が０に近づいても級数が発散する例を確かめられました',run:lightLimitTrials.harmonic.run,draw:drawLightLimitTable},
+ 'msf-light-limit-6':{button:'observatory-light-limits-trial',label:'比を変形して極限を比べる',success:'二つの比の不定形を解消できました',run:lightLimitTrials.techniques.run},
  'msf-lamp-test-plan':{button:'observatory-lamp-test-trial',label:'試す回数と判定の基準を決める',success:'観測を始める前に判定の基準を決められました',run:lampTestTrials.plan.run},
  'msf-lamp-test-tails':{button:'observatory-lamp-test-trial',label:'両側の結果を数える',success:'両側の p 値を確かめられました',run:lampTestTrials.tails.run},
  'msf-lamp-test-check':{button:'observatory-lamp-test-trial',label:'５％の基準で二つの例を比べる',success:'棄却した結果と棄却しない結果の意味を区別できました',run:lampTestTrials.check.run},

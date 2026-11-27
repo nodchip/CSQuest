@@ -21,7 +21,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#observatory-open-quests').click();
-    const group=p.getByRole('button',{name:/観測結果を検定する/});
+    const group=p.getByRole('button',{name:/灯りの結果を数で確かめる/});
     for(let i=0;i<20;i++){
      if(await group.count()){await group.click();return;}
      await p.getByRole('button',{name:'次の種類 →'}).click();

@@ -689,3 +689,9 @@ MSF-Statistics:outcome:ka-core:5.a,observatory-pattern-summary,docs/observatory-
 MSF-Statistics:outcome:ka-core:5.c,observatory-pattern-summary,docs/observatory-pattern-summary-audit.md,tests/observatory-pattern-summary.test.js,docs/observatory-pattern-summary-audit.md
 MSF-Statistics:outcome:ka-core:3,observatory-sample-plans,docs/observatory-sample-plans-audit.md,tests/observatory-sample-plans.test.js,docs/observatory-sample-plans-audit.md
 MSF-Statistics:topic:ka-core:6,observatory-lamp-test,docs/observatory-lamp-test-audit.md,tests/observatory-lamp-test.test.js,docs/observatory-lamp-test-audit.md
+MSF-Calculus:topic:ka-core:1,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:outcome:ka-core:1.a,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:outcome:ka-core:1.b,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:outcome:ka-core:1.c,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:outcome:ka-core:1.d,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
+MSF-Calculus:outcome:ka-core:1.e,observatory-light-limits,docs/observatory-light-limits-audit.md,tests/observatory-light-limits.test.js,docs/observatory-light-limits-audit.md
