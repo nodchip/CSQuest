@@ -1,3 +1,4 @@
+import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
@@ -5371,6 +5372,15 @@ export const newEntrances={
    {...scenario("三つの結果について、経路の条件も満たす入力を探します。どれが成立しますか？",workshopPossiblePathConditionsTrials.solve.choices,[workshopPossiblePathConditionsTrials.solve.answer],"入力の範囲、経路と出力の条件を合わせます。"),operationTrial:"fpl-workshop-possible-path-conditions-solve"},
    {...scenario("見つけた入力2と、境目の3を実際に動かします。何が起きますか？",workshopPossiblePathConditionsTrials.replay.choices,[workshopPossiblePathConditionsTrials.replay.answer],"入口の条件を比べ、選んだ経路の式を使います。"),operationTrial:"fpl-workshop-possible-path-conditions-replay"},
    {...scenario("成立、不成立、判定できない場合の結果はどう使いますか？",workshopPossiblePathConditionsTrials.review.choices,[workshopPossiblePathConditionsTrials.review.answer],"調べた条件や範囲と、確かめられたことを分けます。"),operationTrial:"fpl-workshop-possible-path-conditions-review"},
+  ]},
+ 'workshop-functions-with-free-names':{region:'workshop',title:"名前の結び付きを守り、式を最後まで簡約する",goal:"関数を二度使う式を組み、変数の意味を変えずに簡約しよう。",person:'lira',
+  endingAlt:"学び手が木の札の名前を変え、別の札と正しい順で組み合わせる。",
+  intro:"工房の巻物には、関数を二度使う道具があります。引数を渡したときに、同じ名前が別の意味にならないようにして、これ以上簡約できない式まで進みます。",
+  lesson:"ラムダ計算は変数・関数の抽象・適用から式を作ります。束縛名の変更は自由な名前を保ち、関数へ引数を渡すときの捕捉を避けます。適用を簡約し、これ以上縮められない形を正規形と呼びます。",
+  scenarios:[
+   {...scenario("自由なyを渡す前に、内側ですでに使う名前yをどう扱いますか？",workshopFunctionsWithFreeNamesTrials.bindings.choices,[workshopFunctionsWithFreeNamesTrials.bindings.answer],"自由なyを、内側の別の意味に結び付けないようにします。"),operationTrial:"fpl-workshop-functions-with-free-names-bindings"},
+   {...scenario("同じ関数fを、受け取った値xに二度使う式を選びます。",workshopFunctionsWithFreeNamesTrials.construction.choices,[workshopFunctionsWithFreeNamesTrials.construction.answer],"一度目の値を二度目の引数にします。"),operationTrial:"fpl-workshop-functions-with-free-names-construction"},
+   {...scenario("恒等関数を二度使う式にaを渡します。何が正規形に残りますか？",workshopFunctionsWithFreeNamesTrials.evaluation.choices,[workshopFunctionsWithFreeNamesTrials.evaluation.answer],"簡約できる関数の適用がまだ残っているかを見ます。"),operationTrial:"fpl-workshop-functions-with-free-names-evaluation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

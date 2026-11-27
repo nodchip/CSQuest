@@ -1,3 +1,4 @@
+import {workshopFunctionsWithFreeNamesTrials} from "./workshop-functions-with-free-names.js";
 import {workshopPossiblePathConditionsTrials} from "./workshop-possible-path-conditions.js";
 import {workshopPreservedReceiptsTrials} from "./workshop-preserved-receipts.js";
 import {workshopFourViewsOfRulesTrials} from "./workshop-four-views-of-rules.js";
@@ -5182,6 +5183,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-functions-with-free-names-bindings":{button:'workshop-functions-with-free-names-trial',label:"束縛名を変えてから引数を渡す",success:"自由な名前を保って簡約できました。",run:workshopFunctionsWithFreeNamesTrials.bindings.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-functions-with-free-names-construction":{button:'workshop-functions-with-free-names-trial',label:"二度適用する関数の式を組む",success:"受け取るものと適用する順を選べました。",run:workshopFunctionsWithFreeNamesTrials.construction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-functions-with-free-names-evaluation":{button:'workshop-functions-with-free-names-trial',label:"式を正規形まで簡約する",success:"簡約を続けて最後の式を確かめられました。",run:workshopFunctionsWithFreeNamesTrials.evaluation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-possible-path-conditions-symbolic":{button:'workshop-possible-path-conditions-trial',label:"経路ごとの条件と式を選ぶ",success:"値を決めずに分岐を記録できました。",run:workshopPossiblePathConditionsTrials.symbolic.run,draw:drawNoticeLogicTable},
  "fpl-workshop-possible-path-conditions-solve":{button:'workshop-possible-path-conditions-trial',label:"同時に成り立つ条件を検査する",success:"条件を満たす入力と、ない場合を区別できました。",run:workshopPossiblePathConditionsTrials.solve.run,draw:drawNoticeLogicTable},
  "fpl-workshop-possible-path-conditions-replay":{button:'workshop-possible-path-conditions-trial',label:"制約を満たす入力を実行する",success:"見つけた入力を試して結果を照合できました。",run:workshopPossiblePathConditionsTrials.replay.run,draw:drawNoticeLogicTable},

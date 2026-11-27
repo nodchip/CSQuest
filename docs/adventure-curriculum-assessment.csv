@@ -1968,3 +1968,5 @@ FPL-Formalism:学習成果:Non-core:3,workshop-four-views-of-rules,検証済み,
 FPL-Formalism:トピック:Non-core:3,workshop-preserved-receipts,検証済み,残りと運んだ数の不変条件を選び、初期化、一回の保存、終了条件からの事後条件、停止を照合する。,docs/workshop-preserved-receipts-audit.md,tests/workshop-preserved-receipts.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:4a,workshop-possible-path-conditions,検証済み,入力範囲に対して分岐の条件と結果を記号で保ち、実際の入力で通る経路と結果を再現する。,docs/workshop-possible-path-conditions-audit.md,tests/workshop-possible-path-conditions.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:4b,workshop-possible-path-conditions,検証済み,経路条件と結果を同時に解き、SATの入力例とUNSATを区別して照合する。,docs/workshop-possible-path-conditions-audit.md,tests/workshop-possible-path-conditions.test.js,実装時の教材照合
+FPL-Formalism:トピック:Non-core:5a,workshop-functions-with-free-names,検証済み,変数の束縛、捕捉を避ける置換、適用を簡約して正規形を選ぶ。,docs/workshop-functions-with-free-names-audit.md,tests/workshop-functions-with-free-names.test.js,実装時の教材照合
+FPL-Formalism:学習成果:Non-core:2,workshop-functions-with-free-names,検証済み,関数を二度使う項を選び、固定された構文木を段階ごとに簡約して正規形を得る。,docs/workshop-functions-with-free-names-audit.md,tests/workshop-functions-with-free-names.test.js,実装時の教材照合
