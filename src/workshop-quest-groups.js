@@ -26,9 +26,10 @@ const groups=[
  {id:'runtime-craft',title:'機械の中の記憶を管理する',quests:['workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods','workshop-starting-tools','workshop-recompiling-tools','workshop-exchanged-tiles','workshop-guest-machines']},
  {id:'functional-machines',title:'計算の枝を共有する',quests:['workshop-shared-reductions','workshop-four-trays','workshop-three-styles','workshop-gathered-lanterns','workshop-shared-mailbox','workshop-mold-and-mirror','workshop-waiting-equations']},
  {id:'object-design',title:'道具の決まりを組み合わせる',quests:['workshop-inherited-tools','workshop-shared-promises','workshop-labeled-lamps','workshop-swappable-tools']},
- {id:'logic-rules',title:'決まりから答えを探す',quests:['workshop-spirits-and-properties','workshop-two-step-clauses']},
+ {id:'logic-rules',title:'決まりから答えを探す',quests:['workshop-spirits-and-properties','workshop-two-step-clauses','workshop-copper-route']},
 ];
 const prerequisites={
+ 'workshop-copper-route':['workshop-two-step-clauses'],
  'workshop-two-step-clauses':['workshop-spirits-and-properties'],
  'workshop-spirits-and-properties':['workshop-three-styles','workshop-waiting-equations'],
  'workshop-swappable-tools':['workshop-labeled-lamps'],

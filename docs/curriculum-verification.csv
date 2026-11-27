@@ -1231,3 +1231,7 @@ FPL-Logic:topic:ka-core:2,workshop-spirits-and-properties,docs/workshop-spirits-
 FPL-Logic:topic:ka-core:3,workshop-spirits-and-properties,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,docs/workshop-spirits-and-properties-audit.md
 FPL-Logic:topic:ka-core:4,workshop-two-step-clauses,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,docs/workshop-two-step-clauses-audit.md
 FPL-Logic:outcome:ka-core:3,workshop-two-step-clauses,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,docs/workshop-two-step-clauses-audit.md
+FPL-Logic:topic:ka-core:5,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
+FPL-Logic:topic:ka-core:6,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
+FPL-Logic:outcome:ka-core:4,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md
+FPL-Logic:outcome:ka-core:5,workshop-copper-route,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,docs/workshop-copper-route-audit.md

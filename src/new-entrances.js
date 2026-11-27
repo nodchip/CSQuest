@@ -56,6 +56,7 @@ import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
+import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4629,6 +4630,16 @@ export const newEntrances={
    {...scenario('水車を出て二歩で行ける先を調べましょう。選んだ二つの事実で中継点を一つにできますか？',workshopTwoStepClausesTrials.proof.choices,[workshopTwoStepClausesTrials.proof.answer],'一歩目の終点と二歩目の始点が同じです。'),operationTrial:'fpl-workshop-two-step-clauses-proof'},
    {...scenario('二歩の道に加え、塔から門へ直接通れる近道があります。二歩か近道のどちらかで open を導くにはどうしますか？',workshopTwoStepClausesTrials.alternative.choices,[workshopTwoStepClausesTrials.alternative.answer],'二つの副目標を両方調べる場合と、別の規則を試す場合を分けます。'),operationTrial:'fpl-workshop-two-step-clauses-alternative'},
    {...scenario('A と B は二つの edge、C は two です。両方の前提なら結論が必要という含意と、否定した前提か結論の節は、どのときに偽になりますか？',workshopTwoStepClausesTrials.truth.choices,[workshopTwoStepClausesTrials.truth.answer],'A、B、C が真か偽の八通りを比べます。'),operationTrial:'fpl-workshop-two-step-clauses-truth'},
+  ]},
+ 'workshop-copper-route':{region:'workshop',title:'道の重さを数えながら二つの経路をたどる',goal:'決まった値を次の問いに渡し、経路ごとの合計を比べよう。',person:'lira',
+  endingAlt:'旅人が銅の輪を橋と森から運び、リラが工房の机に並んだ重りを数える。',
+  intro:'水車から門までの道を、橋経由と森経由で調べます。道の途中と重さは、事実から順に決まります。一つの経路を計算したら、もう一つに戻って同じ問いを解いてください。',
+  lesson:'Prolog の単一化は、項の形や変数の値を互いに合わせます。is は右辺を算術評価して結果を合わせ、assertz は事実を増やします。再帰では途中の場所を次の目標へ渡し、戻ってきた重さと今の辺を足します。バックトラックで別の事実を選ぶと、同じ問い合わせから次の答えを得られます。',
+  scenarios:[
+   {...scenario('T = 2 + 3、T is 2 + 3、assertz(mark(bridge)) をそれぞれ試します。変数の値と事実の記録に何が起きますか？',workshopCopperRouteTrials.arithmetic.choices,[workshopCopperRouteTrials.arithmetic.answer],'項を合わせる、計算する、記録を増やす操作を区別します。'),operationTrial:'fpl-workshop-copper-route-arithmetic'},
+   {...scenario('route(mill, gate, Path, W) の途中で、橋まで行く事実が見つかりました。次の route には何を渡しますか？',workshopCopperRouteTrials.bindings.choices,[workshopCopperRouteTrials.bindings.answer],'同じ節の中で、中継点を表す変数を使う場所を探します。'),operationTrial:'fpl-workshop-copper-route-bindings'},
+   {...scenario('水車から橋へは2、橋から門へは3、水車から森へは4、森から門へは2です。二つの枝をどう調べますか？',workshopCopperRouteTrials.solve.choices,[workshopCopperRouteTrials.solve.answer],'各経由地で一つの答えを求め、次の事実へ戻ります。'),operationTrial:'fpl-workshop-copper-route-solve'},
+   {...scenario('route に合計の重さも渡すとき、4、5、6はそれぞれどの道で成立しますか？',workshopCopperRouteTrials.constrained.choices,[workshopCopperRouteTrials.constrained.answer],'計算した各枝の重さと、指定した重さを合わせます。'),operationTrial:'fpl-workshop-copper-route-constrained'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

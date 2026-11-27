@@ -1805,3 +1805,7 @@ FPL-Logic:トピック:KA Core:2,workshop-spirits-and-properties,検証済み,�
 FPL-Logic:トピック:KA Core:3,workshop-spirits-and-properties,検証済み,青色・許可証の条件を AND・OR・NOT で組み、二人への真偽を求める。,docs/workshop-spirits-and-properties-audit.md,tests/workshop-spirits-and-properties.test.js,実装時の教材照合
 FPL-Logic:トピック:KA Core:4,workshop-two-step-clauses,検証済み,一歩の事実、二歩の規則の頭部・本体、共通の中継点を持つ副目標を見分ける。,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,実装時の教材照合
 FPL-Logic:学習成果:KA Core:3,workshop-two-step-clauses,検証済み,全称規則の任意の具体化における八真偽を節と照合し、固定の二つの導出を選んで追う。,docs/workshop-two-step-clauses-audit.md,tests/workshop-two-step-clauses.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:5,workshop-copper-route,検証済み,=、is、assertz による項・計算結果・事実集合の違いを確認する。,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,実装時の教材照合
+FPL-Logic:トピック:KA Core:6,workshop-copper-route,検証済み,辺と経路の関係を解く再帰規則に、算術関数で値を計算する操作を組み合わせる。,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,実装時の教材照合
+FPL-Logic:学習成果:KA Core:4,workshop-copper-route,検証済み,頭部と目標の単一化、二つの副目標に共通の途中駅を渡すこと、戻り値の束縛を追う。,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,実装時の教材照合
+FPL-Logic:学習成果:KA Core:5,workshop-copper-route,検証済み,同じ経路探索を二枝で実行し、算術・再帰・バックトラックに加えて合計を指定した問い合わせを検証する。,docs/workshop-copper-route-audit.md,tests/workshop-copper-route.test.js,実装時の教材照合

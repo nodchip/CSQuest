@@ -56,6 +56,7 @@ import {workshopLabeledLampsTrials} from './workshop-labeled-lamps.js';
 import {workshopSwappableToolsTrials} from './workshop-swappable-tools.js';
 import {workshopSpiritsAndPropertiesTrials} from './workshop-spirits-and-properties.js';
 import {workshopTwoStepClausesTrials} from './workshop-two-step-clauses.js';
+import {workshopCopperRouteTrials} from './workshop-copper-route.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5113,6 +5114,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-copper-route-arithmetic':{button:'workshop-copper-route-trial',label:'単一化・算術評価・事実の追加を比べる',success:'記録だけが増える操作と、変数を束縛する二つの操作を分けられました。',run:workshopCopperRouteTrials.arithmetic.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-copper-route-bindings':{button:'workshop-copper-route-trial',label:'単一化で決めた値を副目標に渡す',success:'最初に橋を選び、橋から門へ行く目標へ渡せました。',run:workshopCopperRouteTrials.bindings.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-copper-route-solve':{button:'workshop-copper-route-trial',label:'再帰と算術を枝ごとに実行する',success:'橋は5、森は6という別々の答えを得られました。',run:workshopCopperRouteTrials.solve.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-copper-route-constrained':{button:'workshop-copper-route-trial',label:'値を条件にしてもう一度問い合わせる',success:'値を先に渡したときに残る経路を確かめられました。',run:workshopCopperRouteTrials.constrained.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-two-step-clauses-rule':{button:'workshop-two-step-clauses-trial',label:'事実・規則・目標を区別する',success:'二つの事実を探す副目標を取り出せました。',run:workshopTwoStepClausesTrials.rule.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-step-clauses-proof':{button:'workshop-two-step-clauses-trial',label:'中継点を合わせて道を導く',success:'橋と森を経由する二つの道を確認できました。',run:workshopTwoStepClausesTrials.proof.run,draw:drawNoticeLogicTable},
  'fpl-workshop-two-step-clauses-alternative':{button:'workshop-two-step-clauses-trial',label:'同じ結論へ至る規則を二つ使う',success:'塔では近道の一つの規則で門へ行けました。',run:workshopTwoStepClausesTrials.alternative.run,draw:drawNoticeLogicTable},
