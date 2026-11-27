@@ -1242,3 +1242,7 @@ MSF-Statistics:学習成果:KA Core:6a,garden-compress-patterns,検証済み,２
 MSF-Statistics:学習成果:KA Core:6b,garden-compress-patterns,検証済み,残す係数を１、２、３個と変えたときの復元誤差を比べ、許された誤差以下にする最小の係数数を選ぶ。,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,現行の冒険で再検証
 MSF-Statistics:学習成果:KA Core:6d,observatory-learning-curves,検証済み,訓練誤差が零の１近傍と、新しい測定で誤差が小さい直線を比べ、学習曲線から訓練と検証の差を見る。,docs/msf-statistics-pca-model-audit.md,tests/observatory-learning-curves.test.js,現行の冒険で再検証
 MSF-Statistics:学習成果:KA Core:6e,observatory-model-search,検証済み,公開のアヤメ記録を４分割し、毎回一組を検証に回す。候補を比較して設定を選び、取り置いた記録で一度評価する。,docs/msf-statistics-pca-model-audit.md,tests/observatory-model-search.test.js,現行の冒険で再検証
+MSF-Statistics:トピック:CS Core:2,observatory-brightness-inference,検証済み,点灯率の最尤推定と、母標準偏差が既知または未知の正規標本での平均の信頼区間を求める。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:2a,observatory-brightness-inference,検証済み,独立で同じ分散を持つ正規誤差の対数尤度から残差二乗和が得られる式を選び、二つの直線の残差と尤度を比較する。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:2b,observatory-brightness-inference,検証済み,８回中６回点灯した順序に対して尤度を作り、傾きが零になる 3/4 と端を比べる。８回全て消灯した場合には端の０を選ぶ。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合
+MSF-Statistics:学習成果:CS Core:2d,observatory-brightness-inference,検証済み,母標準偏差が既知の z 区間と、未知で自由度８の t 区間の幅と両端を求め、繰り返し標本を取ったときの被覆率を確認する。,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,実装時の教材照合

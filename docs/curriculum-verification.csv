@@ -669,3 +669,7 @@ MSF-Statistics:outcome:ka-core:6.a,garden-compress-patterns,docs/msf-statistics-
 MSF-Statistics:outcome:ka-core:6.b,garden-compress-patterns,docs/msf-statistics-pca-model-audit.md,tests/garden-compress-patterns.test.js,docs/msf-statistics-pca-model-audit.md
 MSF-Statistics:outcome:ka-core:6.d,observatory-learning-curves,docs/msf-statistics-pca-model-audit.md,tests/observatory-learning-curves.test.js,docs/msf-statistics-pca-model-audit.md
 MSF-Statistics:outcome:ka-core:6.e,observatory-model-search,docs/msf-statistics-pca-model-audit.md,tests/observatory-model-search.test.js,docs/msf-statistics-pca-model-audit.md
+MSF-Statistics:topic:cs-core:2,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
+MSF-Statistics:outcome:cs-core:2.a,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
+MSF-Statistics:outcome:cs-core:2.b,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md
+MSF-Statistics:outcome:cs-core:2.d,observatory-brightness-inference,docs/observatory-brightness-inference-audit.md,tests/observatory-brightness-inference.test.js,docs/observatory-brightness-inference-audit.md

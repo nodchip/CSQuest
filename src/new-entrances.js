@@ -25,6 +25,7 @@ import {bellTrials} from './observatory-bell-conditions.js';
 import {averageTrials} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials} from './observatory-wind-records.js';
+import {inferenceTrials} from './observatory-brightness-inference.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2449,6 +2450,18 @@ export const newEntrances={
    {...scenario('また０から１、１から６、６から８の三区間に戻ります。棒の面積が全８日中の割合になるように描くには、三本の高さをどう決めますか？',summaryTrials.density.choices,[summaryTrials.density.answer],'面積は横の幅と高さを掛けた値です。棒ごとに、記録の割合をその棒の幅で割ります。'),operationTrial:'msf-wind-density'},
    {...scenario('密度の棒を、横幅１、５、２、高さ 0.25、0.125、0.0625 にしました。一番多くの観測が入っているのはどの区間ですか？',summaryTrials.read.choices,[summaryTrials.read.answer],'一番高い棒を探すだけでなく、各棒の高さに幅を掛けます。'),operationTrial:'msf-wind-read'},
    {...scenario('元の８日分 0.25、0.75、1、2.5、3.5、4.5、5.5、7.5 から、平均、中央値、四分位範囲を求めます。記録から求めた三つの値の組はどれですか？',summaryTrials.center.choices,[summaryTrials.center.answer],'平均は合計を８で割ります。中央値は真ん中の二つの平均、四分位範囲は上下半分の中央値の差です。'),operationTrial:'msf-wind-center'},
+  ]},
+ 'observatory-brightness-inference':{region:'observatory',title:'灯りの見込みに幅を付ける',goal:'点灯の記録から確率を求め、平均の明るさを推定する区間を作る',person:'sena',
+  endingAlt:'セナと仲間が観測所で光る水晶を並べ、目盛りの両端で明るさを確かめる',
+  intro:'旅行者に、灯りがともる見込みと、平均するとどのくらい明るいかを伝えたいんだ。少ない記録で分かることを、一緒に確かめよう。',
+  lesson:'最尤推定は、実際に観測した記録の尤度が最も大きくなる値を選びます。平均の信頼区間は、取り直した標本ごとに変わる推定の幅です。手順の被覆率は、同じ条件で区間を繰り返し作ったときに母平均が含まれる割合で考えます。',
+  scenarios:[
+   {...scenario('点灯する確率を p とします。同じ確率で独立に８回試し、６回点灯、２回消灯しました。実際に観測した順番が起きる尤度を作り、その中で最もよく合う p を選びましょう。',inferenceTrials.likelihood.choices,[inferenceTrials.likelihood.answer],'各回の確率を掛けます。対数尤度の傾きが零となる候補と、端の p=0、p=1 を比べます。'),operationTrial:'msf-inference-likelihood'},
+   {...scenario('別の器具では８回すべて消灯しました。観測した順番の尤度を最大にする p はいくつですか？',inferenceTrials.boundary.choices,[inferenceTrials.boundary.answer],'消灯だけが８回続く尤度を作り、p が０の端と１の端でも確かめます。'),operationTrial:'msf-inference-boundary'},
+   {...scenario('照らした時間０、１、２のとき、明るさは 2、2、7 でした。直線Ａの予測は 1、3、5、Ｂは 2、3、4。誤差は独立で平均０、分散１の正規分布と仮定します。尤度が大きい直線をどんな方法で選びますか？',inferenceTrials.gaussian.choices,[inferenceTrials.gaussian.answer],'正規分布の密度を掛け、その対数を取ると、残差の二乗を足した式が出ます。'),operationTrial:'msf-inference-gaussian'},
+   {...scenario('独立な16件の明るさの平均は10です。母集団は正規分布で、過去の校正で母標準偏差２が分かっています。95％信頼区間に使う係数は 1.96。どの区間になりますか？',inferenceTrials.known.choices,[inferenceTrials.known.answer],'母標準偏差を標本数の平方根で割ってから、1.96を掛けて区間の幅を求めます。'),operationTrial:'msf-inference-known'},
+   {...scenario('別の採集では独立な９件を測り、平均10、標本標準偏差３でした。母集団は正規分布で、母標準偏差は未知です。95％信頼区間に使う自由度８の係数は 2.306。どの区間になりますか？',inferenceTrials.unknown.choices,[inferenceTrials.unknown.answer],'標本標準偏差３を標本数の平方根３で割ります。分散を標本から推定しているので t 分布の係数を使います。'),operationTrial:'msf-inference-unknown'},
+   {...scenario('平均のための95％信頼区間を計算しました。観測所の記録に、この95％が表すことをどう書きますか？',inferenceTrials.meaning.choices,[inferenceTrials.meaning.answer],'同じ条件で測り直して標本を変えると、その標本で計算した区間がどうなるか考えます。'),operationTrial:'msf-inference-meaning'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

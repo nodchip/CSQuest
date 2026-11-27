@@ -25,6 +25,7 @@ import {bellTrials} from './observatory-bell-conditions.js';
 import {averageTrials,drawAverageSummary} from './observatory-lamp-averages.js';
 import {forecastToolTrials} from './observatory-forecast-tools.js';
 import {summaryTrials,drawWindFrequency,drawWindHistogram} from './observatory-wind-records.js';
+import {inferenceTrials} from './observatory-brightness-inference.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4976,6 +4977,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-inference-likelihood':{button:'observatory-brightness-inference-trial',label:'点灯と消灯の尤度を比べる',success:'点灯する確率の最尤推定値を求められました',run:inferenceTrials.likelihood.run},
+ 'msf-inference-boundary':{button:'observatory-brightness-inference-trial',label:'範囲の端で尤度を確かめる',success:'端が最尤推定値になる例を確かめられました',run:inferenceTrials.boundary.run},
+ 'msf-inference-gaussian':{button:'observatory-brightness-inference-trial',label:'二つの直線の残差を比べる',success:'正規誤差の尤度を最小二乗の計算につなげられました',run:inferenceTrials.gaussian.run},
+ 'msf-inference-known':{button:'observatory-brightness-inference-trial',label:'母標準偏差から区間を求める',success:'既知の母標準偏差で区間を求められました',run:inferenceTrials.known.run},
+ 'msf-inference-unknown':{button:'observatory-brightness-inference-trial',label:'標本標準偏差から区間を求める',success:'t 分布の係数で区間を求められました',run:inferenceTrials.unknown.run},
+ 'msf-inference-meaning':{button:'observatory-brightness-inference-trial',label:'何度も調べる場合を考える',success:'区間に付く95％の意味を確かめられました',run:inferenceTrials.meaning.run},
  'msf-wind-population':{button:'observatory-wind-records-trial',label:'知りたい日と測った日を比べる',success:'母集団と標本を見分けられました',run:summaryTrials.population.run},
  'msf-wind-boundaries':{button:'observatory-wind-records-trial',label:'区間ごとに記録を数える',success:'区間の境目を含めて度数表を作れました',run:summaryTrials.boundaries.run,draw:drawWindFrequency},
  'msf-wind-equal':{button:'observatory-wind-records-trial',label:'同じ幅の棒を描く',success:'同じ幅のヒストグラムに観測を表せました',run:summaryTrials.equal.run,draw:drawWindHistogram},
