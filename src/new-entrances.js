@@ -164,6 +164,7 @@ import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
+import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {copyingChoiceCards,copyingUpdateCards,includedColumnCards,indexWorkloadCards,visibilityPageCards} from './valley-index-tuning.js';
 import {accessPathCards,conjunctionEstimateCards,joinEstimateCards,outerRewriteCards,planRewriteCards,rangeEstimateCards} from './valley-query-plans.js';
 import {externalOperatorCards,ioOperatorCards,joinCountCards,joinOperatorCards,projectionCostCards,projectionOperatorCards,sortCostCards} from './valley-query-operators.js';
@@ -3918,6 +3919,16 @@ export const newEntrances={
    {...scenario('同じ名簿ですべての配達が2束以上の村はどこですか？ 配達が一件以上ある村にも絞ってみます。',valleyExampleLedgerTrials.all.choices,[valleyExampleLedgerTrials.all.answer],'2束未満の配達があれば反例です。配達がない場合は、反例もありません。'),operationTrial:'dm-valley-example-ledger-all'},
    {...scenario('配達が記録されていない村を返します。答えになる村はどこから選びますか？',valleyExampleLedgerTrials.bounds.choices,[valleyExampleLedgerTrials.bounds.answer],'答えを探す範囲を決めておきます。'),operationTrial:'dm-valley-example-ledger-bounds'},
    {...scenario('東の村で2束以上届けた人の名前を出します。表に置く条件の札と返す札の組を選びましょう。',valleyExampleLedgerTrials.template.choices,[valleyExampleLedgerTrials.template.answer],'村名は絞り込みに使い、欲しい人の名前は返す欄に指定します。'),operationTrial:'dm-valley-example-ledger-template'},
+  ]},
+ 'valley-paths-and-links':{region:'valley',title:'入れ子の札とつながりから探す',goal:'一冊のどの段をたどるか、別の帳面のどの札を結びつけるかを選ぼう。',person:'yuno',
+  endingAlt:'谷の書庫で旅人が、枝に分けた札と、ひもでつながった別々の書庫の札を照らし合わせる。',
+  intro:'配達の帳面では、倉庫の下に村、それぞれの村の下に荷が並んでいます。草の産地を探すときは、採集の帳面と図鑑を使います。どの経路や対応を調べれば答えが見つかるでしょうか。',
+  lesson:'XPath では XML の木をたどり、条件を満たす節を選べます。別々の節の値が等しくても、同じ節にはなりません。SPARQL では RDF の関係を表す三つ組のパターンを指定し、共有の変数が同じ識別子を持つ行を結べます。該当がなければ、その記録からは条件に合う組を見つけられなかったと分かります。',
+  scenarios:[
+   {...scenario('倉庫 depot の下に村 village、村の下に荷 parcel、その下に名前 name があります。東 id=east だけの名前を返す札はどれですか？',valleyPathsAndLinksTrials.branch.choices,[valleyPathsAndLinksTrials.branch.answer],'東には月草と星草、西には月草があります。選ぶ順に枝をたどりましょう。'),operationTrial:'dm-valley-paths-and-links-branch'},
+   {...scenario('東の月草が2束、星草が1束、西の月草が4束です。荷の count が2以上という札は何を返しますか？',valleyPathsAndLinksTrials.predicate.choices,[valleyPathsAndLinksTrials.predicate.answer],'束数の条件を満たす荷に、同じ名前が二つあっても別の札です。'),operationTrial:'dm-valley-paths-and-links-predicate'},
+   {...scenario('ミナが採集した草の産地を探します。採集した人・草の関係と、草・産地の関係で、何を共有しますか？',valleyPathsAndLinksTrials.shared.choices,[valleyPathsAndLinksTrials.shared.answer],'図鑑の草には固有の識別子があります。二つの関係の間にどの札があるか見ます。'),operationTrial:'dm-valley-paths-and-links-shared'},
+   {...scenario('谷の図鑑と隣の図鑑の月草で識別子が違い、結んでも行が返りません。この検索結果は何を示しますか？',valleyPathsAndLinksTrials.absent.choices,[valleyPathsAndLinksTrials.absent.answer],'その問いに合う記録が見つかったかを答えます。草について記されていない事実もあり得ます。'),operationTrial:'dm-valley-paths-and-links-absent'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

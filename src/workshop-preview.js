@@ -164,6 +164,7 @@ import {valleyBeforePageTrials} from './valley-before-page.js';
 import {valleyRecoveryTwiceTrials} from './valley-recovery-twice.js';
 import {valleyTransactionStampsTrials} from './valley-transaction-stamps.js';
 import {valleyExampleLedgerTrials} from './valley-example-ledger.js';
+import {valleyPathsAndLinksTrials} from './valley-paths-and-links.js';
 import {drawHarvestExploration} from './valley-harvest-exploration.js';
 import {runCopyingChoice,runCopyingUpdate,runCoveringDesign,runCoveringVisibility,runIndexWorkload} from './valley-index-tuning.js';
 import {runConjunctionEstimate,runOuterShipmentRewrite,runRangeEstimate,runShipmentAccess,runShipmentJoinEstimate,runShipmentRewrite} from './valley-query-plans.js';
@@ -5049,6 +5050,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'dm-valley-paths-and-links-branch':{button:'valley-paths-and-links-trial',label:'東の村から荷の名前を探す',success:'東の村の枝だけをたどって名前を探せました。',run:valleyPathsAndLinksTrials.branch.run,draw:drawNoticeLogicTable},
+ 'dm-valley-paths-and-links-predicate':{button:'valley-paths-and-links-trial',label:'束数の条件で名前の札を探す',success:'二つの別々の節から、同じ月草という名前が得られました。',run:valleyPathsAndLinksTrials.predicate.run,draw:drawNoticeLogicTable},
+ 'dm-valley-paths-and-links-shared':{button:'valley-paths-and-links-trial',label:'同じ札で三つ組を結ぶ',success:'草の識別子が共通なら、二つの関係を結び、産地を求められました。',run:valleyPathsAndLinksTrials.shared.run,draw:drawNoticeLogicTable},
+ 'dm-valley-paths-and-links-absent':{button:'valley-paths-and-links-trial',label:'別の識別子の結果を読む',success:'検索で見つからないことと、草が生えていないことを区別できました。',run:valleyPathsAndLinksTrials.absent.run,draw:drawNoticeLogicTable},
+
  'dm-valley-example-ledger-exists':{button:'valley-example-ledger-trial',label:'一件でも条件に合う村を調べる',success:'東と西に条件に合う配達がありました。',run:valleyExampleLedgerTrials.exists.run,draw:drawNoticeLogicTable},
  'dm-valley-example-ledger-all':{button:'valley-example-ledger-trial',label:'反例と配達のない村を調べる',success:'一件でもの条件と、反例がない条件を区別できました。',run:valleyExampleLedgerTrials.all.run,draw:drawNoticeLogicTable},
  'dm-valley-example-ledger-bounds':{button:'valley-example-ledger-trial',label:'答えを探す名簿を決める',success:'名簿にある村から、配達がない村を選べました。',run:valleyExampleLedgerTrials.bounds.run,draw:drawNoticeLogicTable},

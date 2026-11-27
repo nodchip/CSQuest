@@ -14,7 +14,7 @@
 | 4 | Non-core | 関係論理 | 検証済み | 存在、全称、空の配達、結果の変数を名簿で限定する否定を比較する。 |
 | 5 | Non-core | QBE と第４世代環境 | 検証済み | 絞り込みの条件と出力する欄を選び、同じ条件の別出力と同じ出力の別条件を比べ、QBE と帳票の関係を説明する。 |
 | 6 | Non-core | 一般言語からの非手続き問い合わせの呼出し | 検証済み | `valley-program-query` で Python のライブラリと C の埋め込み SQL を、同じ台帳と条件で比べる。 |
-| 7 | Non-core | XPath・SPARQL などの問い合わせ言語 | 部分 | 1055で SPARQL の基本グラフパターンを参考に固定三つ組の結合を操作。SPARQL・XPath の記述や実際の実行は未評価。 |
+| 7 | Non-core | XPath・SPARQL などの問い合わせ言語 | 検証済み | XPath の子の経路、属性の述語、同じ名前の別節と、SPARQL 基本グラフパターンの共有変数、識別子、該当なしを比べる。 |
 | 8 | Non-core | ストアドプロシージャ | 部分 | 依頼1293で保存された手続きに２種類の数量を渡し、呼出し権限と在庫条件を比較。実 DB の定義・権限設定や同時実行は未評価。 |
 
 ## 例示学習成果
@@ -42,3 +42,5 @@
 依頼 `valley-program-query` の操作、SQLite 照合、評価の限界は[配達係の道具から台帳を調べる](valley-program-query-audit.md)を参照。
 
 依頼 `valley-example-ledger` の操作、検証、評価の範囲は[配達の条件を札で組み立てる](valley-example-ledger-audit.md)を参照。
+
+依頼 `valley-paths-and-links` の操作、検証、評価の範囲は[入れ子の札とつながりから探す](valley-paths-and-links-audit.md)を参照。
