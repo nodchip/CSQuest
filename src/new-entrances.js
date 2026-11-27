@@ -13,6 +13,7 @@ import {workshopProofsAsToolsTrials} from './workshop-proofs-as-tools.js';
 import {workshopCountedVectorsTrials} from './workshop-counted-vectors.js';
 import {workshopTokenRulesTrials} from './workshop-token-rules.js';
 import {workshopGrammarTreesTrials} from './workshop-grammar-trees.js';
+import {workshopGrammarRoutesTrials} from './workshop-grammar-routes.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4161,6 +4162,16 @@ export const newEntrances={
    {...scenario('8-3-2 は左から引き、2+3*4 は掛け算を先にします。どの規則を巻物の読み取り機に渡しますか？',workshopGrammarTreesTrials.grammar.choices,[workshopGrammarTreesTrials.grammar.answer],'掛け算のまとまりを、足し引きの規則に渡す前に作ります。'),operationTrial:'fpl-workshop-grammar-trees-grammar'},
    {...scenario('(8-3)-2 の括弧を表す札を外しても、先に求める差は変わりません。二種類の木は、それぞれ何を残しますか？',workshopGrammarTreesTrials.trees.choices,[workshopGrammarTreesTrials.trees.answer],'どの文法規則を使ったかと、計算順に必要な情報を比べます。'),operationTrial:'fpl-workshop-grammar-trees-trees'},
    {...scenario('8-、8-true、8/0 が届きました。札の並びを読む段階、型を確かめる段階、計算する段階のどこで止まりますか？',workshopGrammarTreesTrials.semantics.choices,[workshopGrammarTreesTrials.semantics.answer],'木ができるか、子の型が合うか、実行して値が出るかを順に確かめます。'),operationTrial:'fpl-workshop-grammar-trees-semantics'},
+  ]},
+ 'workshop-grammar-routes':{region:'workshop',title:'構文図をたどって文法を作る',goal:'Cの条件文、宣言、反復文を構文図から読み取り、BNFと拡張BNFに直そう。',person:'lira',
+  endingAlt:'精霊の工房でリラと旅人が、巻物の分かれ道を指でたどり、必要な記号の札を集める。',
+  intro:'工房の奥から、巻物の読み方を道順で示した古い構文図が出てきました。リラが読み取り機に登録できるよう、道順を文法に書き換え、届いた巻物を通してみてください。',
+  lesson:'構文図は、使える文字や記号の順を矢印で表します。BNFでは、分かれ道を規則の候補に分けます。拡張BNFでは、この巻物の角括弧のように、省略できる部分をまとめて表せます。while の構文図では書く条件とブロックは一組です。実行時には条件を調べ直して処理を繰り返します。',
+  scenarios:[
+   {...scenario('条件文の道では、最初のブロックのあとに分かれ道があります。省略できる区間をどう区切りますか？',workshopGrammarRoutesTrials.if.choices,[workshopGrammarRoutesTrials.if.answer],'else の札を通る道は、そのあとにブロックを通ってから出口に着きます。'),operationTrial:'fpl-workshop-grammar-routes-if'},
+   {...scenario('int x; と long x = 3; を同じ構文図に通します。型と名前のあと、どの札を省略できますか？',workshopGrammarRoutesTrials.declaration.choices,[workshopGrammarRoutesTrials.declaration.answer],'初期値を省いた道も、ひとつの記号に合流します。'),operationTrial:'fpl-workshop-grammar-routes-declaration'},
+   {...scenario('while の矢印は、条件とブロックを一度ずつ通ります。繰り返し処理の規則には何を書きますか？',workshopGrammarRoutesTrials.loop.choices,[workshopGrammarRoutesTrials.loop.answer],'一回の道順と、書いた文を実行したときに起きることを分けます。'),operationTrial:'fpl-workshop-grammar-routes-loop'},
+   {...scenario('巻物が三枚届きます。if (x) {} else、int x、while (x) {} のうち、読み取り機が受け取るものを見分けましょう。',workshopGrammarRoutesTrials.check.choices,[workshopGrammarRoutesTrials.check.answer],'分かれ道へ入ったら途中で終われるか、最後まで矢印をたどって確かめます。'),operationTrial:'fpl-workshop-grammar-routes-check'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

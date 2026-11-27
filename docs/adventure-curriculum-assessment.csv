@@ -1695,3 +1695,5 @@ FPL-Translation:トピック:CS Core:6,workshop-grammar-trees,検証済み,括�
 FPL-Translation:学習成果:CS Core:2,workshop-grammar-trees,検証済み,文法不成立、型不一致、ゼロ除算をそれぞれの段階で区別する。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:4,workshop-grammar-trees,検証済み,算術式の具体構文木の抜粋と抽象構文木を見て、引き算のまとまりを確かめる。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
 FPL-Translation:学習成果:CS Core:6,workshop-grammar-trees,検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,docs/workshop-grammar-trees-audit.md,tests/workshop-grammar-trees.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:3,workshop-grammar-routes,検証済み,C11のifとelse、int・longの宣言、whileの小部分について、構文を表すBNFと拡張BNFの規則を選ぶ。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合
+FPL-Translation:学習成果:CS Core:5,workshop-grammar-routes,検証済み,矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。,docs/workshop-grammar-routes-audit.md,tests/workshop-grammar-routes.test.js,実装時の教材照合

@@ -1518,9 +1518,9 @@ FPL-Translation:トピック:KA Core:9,FPL,FPL-Translation,トピック,KA Core,
 FPL-Translation:トピック:KA Core:10,FPL,FPL-Translation,トピック,KA Core,10,安全なコンパイラ開発,部分,789で折り返し算術を持つ条件の最適化と意味の保存を検査。一般の安全なコンパイラ設計・実装や攻撃者モデルは未評価。,coverage-fpl-translation.md,18,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:1,FPL,FPL-Translation,学習成果,CS Core,1,コンパイル・JIT・解釈の違いと利点・限界,部分,311・312で固定の翻訳タイミングと費用を比較。実装全般や自由な説明は未評価。,coverage-fpl-translation.md,24,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:2,FPL,FPL-Translation,学習成果,CS Core,2,構文解析と意味・評価の区別,ゲーム内の代替評価を検証済み,文法不成立、型不一致、ゼロ除算をそれぞれの段階で区別する。,coverage-fpl-translation.md,25,原典照合結果は監査記録参照
-FPL-Translation:学習成果:CS Core:3,FPL,FPL-Translation,学習成果,CS Core,3,実在言語の構文を BNF・拡張 BNF で指定,部分,309で既定規則の導出、788で架空の図と C の条件文・繰り返し文の限定規則を選択。C 全体や自由な記述は未評価。,coverage-fpl-translation.md,26,原典照合結果は監査記録参照
+FPL-Translation:学習成果:CS Core:3,FPL,FPL-Translation,学習成果,CS Core,3,実在言語の構文を BNF・拡張 BNF で指定,ゲーム内の代替評価を検証済み,C11のifとelse、int・longの宣言、whileの小部分について、構文を表すBNFと拡張BNFの規則を選ぶ。,coverage-fpl-translation.md,26,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:4,FPL,FPL-Translation,学習成果,CS Core,4,文・算術式の構文木を例示,ゲーム内の代替評価を検証済み,算術式の具体構文木の抜粋と抽象構文木を見て、引き算のまとまりを確かめる。,coverage-fpl-translation.md,27,原典照合結果は監査記録参照
-FPL-Translation:学習成果:CS Core:5,FPL,FPL-Translation,学習成果,CS Core,5,構文図から BNF・拡張 BNF への変換,部分,788で省略と繰り返しを含む１つの図から規則札を選択。一般の図や自由な変換は未評価。,coverage-fpl-translation.md,28,原典照合結果は監査記録参照
+FPL-Translation:学習成果:CS Core:5,FPL,FPL-Translation,学習成果,CS Core,5,構文図から BNF・拡張 BNF への変換,ゲーム内の代替評価を検証済み,矢印と分岐から、省略可能な組と必須の札を保つ規則を選び、実例の受理と拒否で確かめる。,coverage-fpl-translation.md,28,原典照合結果は監査記録参照
 FPL-Translation:学習成果:CS Core:6,FPL,FPL-Translation,学習成果,CS Core,6,曖昧な構文解析と優先順位による解消,ゲーム内の代替評価を検証済み,引き算の結合、足し算と掛け算の優先順位によって、読み方と値が一つになる規則を選ぶ。,coverage-fpl-translation.md,29,原典照合結果は監査記録参照
 FPL-Translation:学習成果:KA Core:7,FPL,FPL-Translation,学習成果,KA Core,7,到達可能性を含む GC の利点と限界,部分,201・202・774で到達可能性と参照カウントの循環を操作。一般の費用・停止時間や自由な説明は未評価。,coverage-fpl-translation.md,30,原典照合結果は監査記録参照
 FPL-Types:トピック:CS Core:1,FPL,FPL-Types,トピック,CS Core,1,値と操作の集合としての型,部分,24で２型の操作を接続。一般の値集合と操作は未評価。,coverage-fpl-types.md,9,原典照合結果は監査記録参照・親子重複候補
