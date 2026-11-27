@@ -2158,7 +2158,7 @@ MSF-Calculus:トピック:KA Core:5,MSF,MSF-Calculus,トピック,KA Core,5,テ�
 MSF-Calculus:トピック:KA Core:6,MSF,MSF-Calculus,トピック,KA Core,6,多変数微積分・偏微分・勾配,検証済み,偏微分、方向微分、曲線に沿う連鎖律、複数出力を持つ関数とそのヤコビ行列を比較する。,coverage-msf-calculus.md,14,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:7,MSF,MSF-Calculus,トピック,KA Core,7,凸性・最適化・制約,検証済み,凸性、局所と大域の最小点、勾配降下の刻み、制約に沿う方向と未定乗数、境界を比較。,coverage-msf-calculus.md,15,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:8,MSF,MSF-Calculus,トピック,KA Core,8,常微分方程式・オイラー法・応用,検証済み,初期値、積分、安定性、連立した更新、擬似乱数による積分とばらつきを比較。,coverage-msf-calculus.md,16,原典照合結果は監査記録参照
-MSF-Calculus:トピック:KA Core:9,MSF,MSF-Calculus,トピック,KA Core,9,機械学習等への応用,部分,116で１データの誤差を最小化。一般の学習や多変数は未評価。,coverage-msf-calculus.md,17,原典照合結果は監査記録参照
+MSF-Calculus:トピック:KA Core:9,MSF,MSF-Calculus,トピック,KA Core,9,機械学習等への応用,検証済み,二関節の順・逆運動学と特異姿勢、直線回帰の勾配降下、確率変数の変換と密度を試す。,coverage-msf-calculus.md,17,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:1a,MSF,MSF-Calculus,学習成果,KA Core,1a,無限集合と数列の違い,ゲーム内の代替評価を検証済み,正の整数を順に並べる列と１を間に入れる列で、同じ無限集合と異なる数列を区別。,coverage-msf-calculus.md,23,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:1b,MSF,MSF-Calculus,学習成果,KA Core,1b,極限の形式的定義,ゲーム内の代替評価を検証済み,任意の正の ε に対し、逆数列の開始番号 N と二次関数の近傍 δ を選び、範囲内の全ての値を評価。,coverage-msf-calculus.md,24,原典照合結果は監査記録参照
 MSF-Calculus:学習成果:KA Core:1c,MSF,MSF-Calculus,学習成果,KA Core,1c,数列・級数の極限を導出,ゲーム内の代替評価を検証済み,1/n の誤差の上限と、等比部分和を２倍して差を取る手順で、二つの極限を選ぶ。,coverage-msf-calculus.md,25,原典照合結果は監査記録参照

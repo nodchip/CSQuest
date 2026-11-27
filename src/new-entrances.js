@@ -38,6 +38,7 @@ import {taylorLampTrials} from './observatory-taylor-lamps.js';
 import {beamGradientTrials} from './observatory-beam-gradient.js';
 import {lensBalanceTrials} from './observatory-lens-balance.js';
 import {windSimulationTrials} from './observatory-wind-simulation.js';
+import {mirrorArmTrials} from './observatory-mirror-arm.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2616,6 +2617,18 @@ export const newEntrances={
    {...scenario('渦の中の灯りは x′=−y、y′=x で動きます。初めは (1,0)。１秒を半秒ずつ二歩で近似すると、更新する順序と結果はどうなりますか？',windSimulationTrials.rotation.choices,[windSimulationTrials.rotation.answer],'同じ一歩の x と y は、どちらも一歩を始める前の位置から求めます。'),operationTrial:'msf-wind-simulation-rotation'},
    {...scenario('風の力 t² を時刻０から１まで積分します。等間隔に測る代わりに、時刻を一様な抽選で選ぶ方法を試します。選んだ点から何を計算しますか？',windSimulationTrials.sampling.choices,[windSimulationTrials.sampling.answer],'選んだ時刻を二乗し、それぞれの重みをどう合わせるか考えます。'),operationTrial:'msf-wind-simulation-sampling'},
    {...scenario('抽選の結果を何度か比べると、測定点を増やしても前より 1/3 から離れる組があります。独立な点を16から64に増やしたとき、予測のばらつきはどうなりますか？',windSimulationTrials.uncertainty.choices,[windSimulationTrials.uncertainty.answer],'独立な値の平均を取ると、分散は測定点の数の逆数に比例します。'),operationTrial:'msf-wind-simulation-uncertainty'},
+  ]},
+ 'observatory-mirror-arm':{region:'observatory',title:'二つの関節で鏡を目印に合わせる',goal:'鏡を目印に合わせ、角度と観測の変化を計算して調整する',person:'sena',
+  endingAlt:'セナたちが観測所の作業台で、二つの関節の先に取り付けた鏡を水晶の目印に合わせる',
+  intro:'二本の腕で鏡を目印まで運ぶよ。同じ場所に、違う向きからも届くかな。鏡の明るさの予測と、測定の値が変わったときの確率も確かめよう。',
+  lesson:'順運動学では関節の角度から位置を求め、逆運動学では決めた位置に届く角度を求めます。微積分は先端の速度を調べるほか、勾配降下で予測を学ぶことや、変換した量の確率分布を求めることにも使えます。',
+  scenarios:[
+   {...scenario('二本の腕はそれぞれ長さ１。土台の角度 a は右向きから、ひじの角度 b は一本目の腕から測ります。角度 (0,π/2) を選ぶと、ひじと鏡はどこに来ますか？',mirrorArmTrials.forward.choices,[mirrorArmTrials.forward.answer],'二本目は a+b の向きに伸びます。横と縦の成分を足して位置を求めます。'),operationTrial:'msf-mirror-arm-forward'},
+   {...scenario('鏡を (1,1) に置きたいそうです。土台とひじの角度を先に選んで、同じ点に届く構えを調べます。どの組み合わせを使えますか？',mirrorArmTrials.inverse.choices,[mirrorArmTrials.inverse.answer],'先端までの距離から、二本の腕が作る角度の余弦を求めます。'),operationTrial:'msf-mirror-arm-inverse'},
+   {...scenario('鏡の目印を動かします。腕は自由に回せて、障害物はありません。二本の腕が届く範囲を、原点からの距離でどう見分けますか？',mirrorArmTrials.reach.choices,[mirrorArmTrials.reach.answer],'伸ばし切ったときと、二本を反対向きに折り重ねたときの距離を比べます。'),operationTrial:'msf-mirror-arm-reach'},
+   {...scenario('二本の腕が右向きに伸び切った角度 (0,0) にあります。角度を少し動かしたとき、鏡の先端にどんな速度を作れますか？',mirrorArmTrials.motion.choices,[mirrorArmTrials.motion.answer],'位置の式を二つの角度で微分し、その行列の横の速度に対応する行を見ます。'),operationTrial:'msf-mirror-arm-motion'},
+   {...scenario('鏡の調整のため、明るさを予測する式 a+bx を測定記録に合わせます。観測とのずれを小さくするとき、a と b をどう更新しますか？',mirrorArmTrials.learning.choices,[mirrorArmTrials.learning.answer],'観測を固定し、係数を変えたときの平均二乗誤差の変わり方を求めます。'),operationTrial:'msf-mirror-arm-learning'},
+   {...scenario('光の位置 X が０から１に一様に出ます。装置は位置を二乗した値 Y=X² を表示します。表示が 1/4 以下になる確率と、Y の確率密度を求めるには？',mirrorArmTrials.probability.choices,[mirrorArmTrials.probability.answer],'Y が y 以下という条件を、元の一様な X の範囲に戻します。'),operationTrial:'msf-mirror-arm-probability'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

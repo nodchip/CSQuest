@@ -38,6 +38,7 @@ import {taylorLampTrials,drawTaylorComparison} from './observatory-taylor-lamps.
 import {beamGradientTrials,drawBeamSlopes} from './observatory-beam-gradient.js';
 import {lensBalanceTrials,drawLensSteps} from './observatory-lens-balance.js';
 import {windSimulationTrials,drawWindSimulationTable} from './observatory-wind-simulation.js';
+import {mirrorArmTrials,drawMirrorArm} from './observatory-mirror-arm.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4989,6 +4990,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-mirror-arm-forward':{button:'observatory-mirror-arm-trial',label:'角度から鏡の位置を求める',success:'二つの腕の角度から先端の位置を求められました',run:mirrorArmTrials.forward.run},
+ 'msf-mirror-arm-inverse':{button:'observatory-mirror-arm-trial',label:'同じ目印へ二通りに腕を曲げる',success:'同じ位置に届く二つの向きを見つけられました',run:mirrorArmTrials.inverse.run,draw:drawMirrorArm},
+ 'msf-mirror-arm-reach':{button:'observatory-mirror-arm-trial',label:'腕が届く範囲を調べる',success:'二本の腕で届く範囲を求められました',run:mirrorArmTrials.reach.run},
+ 'msf-mirror-arm-motion':{button:'observatory-mirror-arm-trial',label:'腕を伸ばした瞬間の先端の速度を調べる',success:'ヤコビ行列からどの向きに動けるかを確かめられました',run:mirrorArmTrials.motion.run},
+ 'msf-mirror-arm-learning':{button:'observatory-mirror-arm-trial',label:'測定記録から二つの係数を調整する',success:'平均二乗誤差を減らす更新を求められました',run:mirrorArmTrials.learning.run},
+ 'msf-mirror-arm-probability':{button:'observatory-mirror-arm-trial',label:'表示が変わった後の確率を求める',success:'累積の確率を変換し微分から密度を求められました',run:mirrorArmTrials.probability.run},
  'msf-wind-simulation-initial':{button:'observatory-wind-simulation-trial',label:'初めの値から一歩進める',success:'変化率と初期値から更新を始められました',run:windSimulationTrials.initial.run},
  'msf-wind-simulation-quadrature':{button:'observatory-wind-simulation-trial',label:'積み上げを分割ごとに求める',success:'積分を前進オイラー法で近似できました',run:windSimulationTrials.quadrature.run,draw:drawWindSimulationTable},
  'msf-wind-simulation-cooling':{button:'observatory-wind-simulation-trial',label:'二つの刻みで冷える灯りを試す',success:'刻みで数値が不安定になる理由を確かめられました',run:windSimulationTrials.cooling.run},

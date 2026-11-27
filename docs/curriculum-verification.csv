@@ -721,3 +721,4 @@ MSF-Calculus:topic:ka-core:8,observatory-wind-simulation,docs/observatory-wind-s
 MSF-Calculus:outcome:ka-core:7.a,observatory-wind-simulation,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,docs/observatory-wind-simulation-audit.md
 MSF-Calculus:outcome:ka-core:7.b,observatory-wind-simulation,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,docs/observatory-wind-simulation-audit.md
 MSF-Calculus:outcome:ka-core:7.c,observatory-wind-simulation,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,docs/observatory-wind-simulation-audit.md
+MSF-Calculus:topic:ka-core:9,observatory-mirror-arm,docs/observatory-mirror-arm-audit.md,tests/observatory-mirror-arm.test.js,docs/observatory-mirror-arm-audit.md

@@ -1294,3 +1294,4 @@ MSF-Calculus:トピック:KA Core:8,observatory-wind-simulation,検証済み,初
 MSF-Calculus:学習成果:KA Core:7a,observatory-wind-simulation,検証済み,時間だけに依存する導関数 t² を左端で積み上げ、分割を変えて厳密値に近づく様子を確認する。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:7b,observatory-wind-simulation,検証済み,冷却の初期値問題で更新倍率の符号と大きさを使い、刻み幅ごとの安定性や近似値を比べる。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
 MSF-Calculus:学習成果:KA Core:7c,observatory-wind-simulation,検証済み,回転の連立方程式を二座標同時に更新し、近似の半径を厳密な円の半径と比較する。,docs/observatory-wind-simulation-audit.md,tests/observatory-wind-simulation.test.js,実装時の教材照合
+MSF-Calculus:トピック:KA Core:9,observatory-mirror-arm,検証済み,二関節の順・逆運動学と特異姿勢、直線回帰の勾配降下、確率変数の変換と密度を試す。,docs/observatory-mirror-arm-audit.md,tests/observatory-mirror-arm.test.js,実装時の教材照合
