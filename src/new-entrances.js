@@ -19,6 +19,7 @@ import {bendTrials} from './garden-bend-path.js';
 import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials} from './observatory-cloud-model.js';
+import {countTrials} from './observatory-lamp-counts.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
@@ -2370,6 +2371,18 @@ export const newEntrances={
    {...scenario('雨が増える季節を考えます。雨の確率は 3/5 で、雲の印の出方は前と同じです。雨なら 3/4、雨でないなら 1/4 で印が出ます。印が出たあとの雨の見込みは？',weatherTrials.newPrior.choices,[weatherTrials.newPrior.answer],'雨と雨なしの割合を変え、どちらの道筋で印が出るかを計算し直します。'),operationTrial:'msf-cloud-new-prior'},
    {...scenario('雲の印の出る日を数えるため、一日の結果に数を付け、日ごとの値を足します。「雲の印あり」の回数を得るには、どの割り当てを使いますか？',weatherTrials.indicator.choices,[weatherTrials.indicator.answer],'雨かどうかに関係なく、雲の印が出た結果だけを１とします。'),operationTrial:'msf-cloud-indicator'},
    {...scenario('模型には、雨でも雨なしでも出る確率が０の「金の印」があります。もし金の印を見た場合、この模型で、雨になる条件付き確率はいくつですか？',weatherTrials.impossible.choices,[weatherTrials.impossible.answer],'割合を作るには、条件にした結果が起こる確率を分母にします。分母が０の比は定まりません。'),operationTrial:'msf-cloud-impossible'},
+  ]},
+ 'observatory-lamp-counts':{region:'observatory',title:'灯りがともる回数を比べる',goal:'灯りの試験で、何を数えるかによって確率分布が変わることを確かめる',person:'sena',
+  endingAlt:'セナと仲間が観測所の机で複数の灯りを試す',
+  intro:'観測用の灯りができたよ。一回ずつ調べる方法と、初めてともるまで待つ方法では、どんな記録が残るかな。札に付けた二つの数が互いに関係するかも調べたいんだ。',
+  lesson:'離散確率分布は、数えられる各値に確率を割り当てます。成功した回数を数えるのか、最初の成功までの回数を数えるのかで分布は変わります。二つの確率変数が独立なら、どの値の組でも同時確率が個別の確率の積に等しくなります。',
+  scenarios:[
+   {...scenario('どの灯りを調べるか、１から４までの番号の札で決めます。四枚から一枚を引き、どの札も同じ確率で出ます。引いた番号の分布はどれですか？',countTrials.uniform.choices,[countTrials.uniform.answer],'各番号が一つずつあるため、どの番号も同じ確率です。'),operationTrial:'msf-count-uniform'},
+   {...scenario('最初の器具は一回試すと 1/4 の確率で点灯します。点灯なら１、消灯なら０と記録します。この数の分布はどれですか？',countTrials.bernoulli.choices,[countTrials.bernoulli.answer],'成功か失敗かを一回だけ調べます。０になる確率は１から点灯の確率を引きます。'),operationTrial:'msf-count-bernoulli'},
+   {...scenario('別の器具は、一回ごとに 1/2 の確率で点灯します。前の点灯とは関係なく４回試すとき、点灯の回数の分布と、ちょうど２回点灯する確率は？',countTrials.binomial.choices,[countTrials.binomial.answer],'独立な４回の結果は16通りです。そのうち点灯する２回の位置を数えます。'),operationTrial:'msf-count-binomial'},
+   {...scenario('点灯する確率は一回ごとに 1/2、各回は独立です。今度は、初めて点灯するまでにかかった回数を、成功した回を含めて数えます。分布と、２回目が初点灯となる確率は？',countTrials.geometric.choices,[countTrials.geometric.answer],'１回目の消灯と２回目の点灯がこの順序で起きます。'),operationTrial:'msf-count-geometric'},
+   {...scenario('表と裏が同じ確率の札を、別々に独立して二枚投げます。一枚目が表なら X=1、二枚目が表なら Y=1、裏ならそれぞれ０です。二つの数は独立だと言えますか？',countTrials.independent.choices,[countTrials.independent.answer],'同時に起こる確率を、X と Y それぞれの確率を掛けたものと比べます。'),operationTrial:'msf-count-independent'},
+   {...scenario('同じ二枚で別の数を作ります。X は両方表なら−１、違う面なら０、両方裏なら１。Y は同じ面なら１、違う面なら０です。共分散が０のとき、独立かどうかは何を見て判断しますか？',countTrials.dependent.choices,[countTrials.dependent.answer],'X=0 の場合の Y を調べ、同時確率とそれぞれの確率の積を比べます。'),operationTrial:'msf-count-dependent'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

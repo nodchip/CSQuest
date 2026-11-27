@@ -19,6 +19,7 @@ import {bendTrials,drawGardenBend} from './garden-bend-path.js';
 import {eigenMirrorTrials} from './garden-mirror-directions.js';
 import {supplyTrials} from './garden-delivery-ledger.js';
 import {weatherTrials,drawWeatherWeights} from './observatory-cloud-model.js';
+import {countTrials,drawCountDistribution} from './observatory-lamp-counts.js';
 import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
@@ -4970,6 +4971,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-count-uniform':{button:'observatory-lamp-counts-trial',label:'番号ごとの確率を比べる',success:'四つの番号が等しい確率になることを確かめられました',run:countTrials.uniform.run,draw:drawCountDistribution},
+ 'msf-count-bernoulli':{button:'observatory-lamp-counts-trial',label:'一回の点灯を調べる',success:'一回の成功と失敗の分布を見分けられました',run:countTrials.bernoulli.run,draw:drawCountDistribution},
+ 'msf-count-binomial':{button:'observatory-lamp-counts-trial',label:'点灯する二つの位置を数える',success:'二項分布で点灯の回数を数えられました',run:countTrials.binomial.run,draw:drawCountDistribution},
+ 'msf-count-geometric':{button:'observatory-lamp-counts-trial',label:'最初に点灯する回を調べる',success:'初点灯までの回数の分布を見分けられました',run:countTrials.geometric.run,draw:drawCountDistribution},
+ 'msf-count-independent':{button:'observatory-lamp-counts-trial',label:'すべての組を比べる',success:'同時確率から独立な組を確かめられました',run:countTrials.independent.run,draw:drawCountDistribution},
+ 'msf-count-dependent':{button:'observatory-lamp-counts-trial',label:'X が零の場合を調べる',success:'共分散が零でも独立ではない組を見つけられました',run:countTrials.dependent.run,draw:drawCountDistribution},
  'msf-cloud-sample':{button:'observatory-cloud-model-trial',label:'一日の結果を並べる',success:'起こりうる結果と雲の印の事象を分けられました',run:weatherTrials.sample.run},
  'msf-cloud-masses':{button:'observatory-cloud-model-trial',label:'二つの道筋の確率を合わせる',success:'印の確率を求められました',run:weatherTrials.masses.run,draw:drawWeatherWeights},
  'msf-cloud-update':{button:'observatory-cloud-model-trial',label:'印の出た中で雨の割合を求める',success:'印を観測したあとの確率を求められました',run:weatherTrials.update.run,draw:drawWeatherWeights},

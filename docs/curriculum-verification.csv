@@ -642,3 +642,6 @@ MSF-Probability:topic:cs-core:1,observatory-cloud-model,docs/observatory-cloud-m
 MSF-Probability:outcome:cs-core:1.a,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
 MSF-Probability:outcome:cs-core:1.d,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
 MSF-Probability:outcome:cs-core:2.a,observatory-cloud-model,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,docs/observatory-cloud-model-audit.md
+MSF-Probability:topic:cs-core:2,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md
+MSF-Probability:outcome:cs-core:2.b,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md
+MSF-Probability:outcome:cs-core:2.c,observatory-lamp-counts,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,docs/observatory-lamp-counts-audit.md

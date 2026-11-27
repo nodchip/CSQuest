@@ -1217,3 +1217,6 @@ MSF-Probability:トピック:CS Core / KA Core:1,observatory-cloud-model,検証�
 MSF-Probability:学習成果:CS Core:1a,observatory-cloud-model,検証済み,一日の雨と雲の印を重ならない四つの結果に写し、印の事象に含まれる結果を選ぶ。枝の確率を掛け、結果に確率を割り当てる。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:1d,observatory-cloud-model,検証済み,二つの事前確率から観測後の確率を求め、逆向きの条件、同時確率、分母が零の条件を比較する。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
 MSF-Probability:学習成果:CS Core:2a,observatory-cloud-model,検証済み,四つの結果への数の割り当てを試し、雲の印の事象にだけ１を与える指示変数を選ぶ。,docs/observatory-cloud-model-audit.md,tests/observatory-cloud-model.test.js,実装時の教材照合
+MSF-Probability:トピック:CS Core / KA Core:2,observatory-lamp-counts,検証済み,離散一様、ベルヌーイ、二項、幾何を、確率を付ける値と試行の手順から区別し、二つの確率変数の同時確率も扱う。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:2b,observatory-lamp-counts,検証済み,すべての値の組で同時確率と周辺確率の積を比べ、共分散が零でも積が一致しない反例と区別する。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
+MSF-Probability:学習成果:CS Core:2c,observatory-lamp-counts,検証済み,番号を選ぶ、一回の成否を測る、決まった回数の成否を数える、初めて成功するまで待つという四つの設定を、各分布と対応づける。,docs/observatory-lamp-counts-audit.md,tests/observatory-lamp-counts.test.js,実装時の教材照合
