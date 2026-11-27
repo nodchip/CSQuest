@@ -1735,3 +1735,5 @@ FPL-Semantics:学習成果:Non-core:1,workshop-lantern-meanings,検証済み,条
 FPL-Semantics:トピック:Non-core:8,workshop-attribute-trees,検証済み,宣言と式の生成規則に属性方程式を対応づけ、環境の継承と型の合成で限られた文脈依存の確認を行う。,docs/workshop-attribute-trees-audit.md,tests/workshop-attribute-trees.test.js,実装時の教材照合
 FPL-Semantics:学習成果:Non-core:3,workshop-attribute-trees,検証済み,型と環境を計算する規則と依存順を選び、三つの宣言と入れ子の式の結果を比較する。,docs/workshop-attribute-trees-audit.md,tests/workshop-attribute-trees.test.js,実装時の教材照合
 FPL-Semantics:トピック:Non-core:4c,workshop-nullable-lanterns,検証済み,Nullable参照と分岐の状態、NotNullWhenの条件付き注釈、警告が出ない不整合の実行時挙動を比較する。,docs/workshop-nullable-lanterns-audit.md,tests/workshop-nullable-lanterns.test.js,実装時の教材照合
+FPL-Abstraction:トピック:Non-core:15,workshop-machine-runes,検証済み,WebAssemblyとx86-64の命令の名前・16進と2進のバイト・スタックまたはレジスタ上の実行を照合する。,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,実装時の教材照合
+FPL-Translation:トピック:CS Core:7,workshop-machine-runes,検証済み,同じCの関数をWindowsのCPU命令とWebAssemblyに翻訳し、異なる処理から同じ32ビット結果を求める。,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,実装時の教材照合

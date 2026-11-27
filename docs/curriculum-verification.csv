@@ -1161,3 +1161,5 @@ FPL-Semantics:outcome:non-core:1,workshop-lantern-meanings,docs/workshop-lantern
 FPL-Semantics:topic:non-core:8,workshop-attribute-trees,docs/workshop-attribute-trees-audit.md,tests/workshop-attribute-trees.test.js,docs/workshop-attribute-trees-audit.md
 FPL-Semantics:outcome:non-core:3,workshop-attribute-trees,docs/workshop-attribute-trees-audit.md,tests/workshop-attribute-trees.test.js,docs/workshop-attribute-trees-audit.md
 FPL-Semantics:topic:non-core:4.c,workshop-nullable-lanterns,docs/workshop-nullable-lanterns-audit.md,tests/workshop-nullable-lanterns.test.js,docs/workshop-nullable-lanterns-audit.md
+FPL-Abstraction:topic:non-core:15,workshop-machine-runes,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,docs/workshop-machine-runes-audit.md
+FPL-Translation:topic:cs-core:7,workshop-machine-runes,docs/workshop-machine-runes-audit.md,tests/workshop-machine-runes.test.js,docs/workshop-machine-runes-audit.md

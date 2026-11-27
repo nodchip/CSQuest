@@ -46,7 +46,8 @@ const chains={
   ['scrolltokens','scopelight','closurejourney','lambdajourney','sharingjourney','streamjourney'],
   ['typed-lanterns','reusable-pouches','compatible-tools','type-reasoning','valid-transformations','propositions-and-types'],
   ['reading-spell-scrolls'],
-  ['programs-as-data']
+  ['programs-as-data'],
+  ['machine-workshop']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

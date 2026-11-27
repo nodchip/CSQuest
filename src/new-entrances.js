@@ -29,6 +29,7 @@ import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
+import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4336,6 +4337,16 @@ export const newEntrances={
    {...scenario('HasOil(lamp) が真なら灯りがあり、油を読めると、呼び出す側にも知らせたいです。どんな注釈を使いますか？',workshopNullableLanternsTrials.contract.choices,[workshopNullableLanternsTrials.contract.answer],'関数から返す真偽のどちらが、引数が空でないことを知らせるか考えます。'),operationTrial:'fpl-workshop-nullable-lanterns-contract'},
    {...scenario('片方の HasOil は灯りを確認し、もう片方は空でも常に真を返します。同じ注釈を添えたとき、何を確かめる必要がありますか？',workshopNullableLanternsTrials.verify.choices,[workshopNullableLanternsTrials.verify.answer],'書いた約束、静的解析の結果、空を渡したときの動きを比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-verify'},
    {...scenario('空、空でないが油0、油2の三つを渡します。注釈のほかに、何を残しておきますか？',workshopNullableLanternsTrials.runtime.choices,[workshopNullableLanternsTrials.runtime.answer],'空でも真を返す版と、実際に空かどうかを調べた版を比べます。'),operationTrial:'fpl-workshop-nullable-lanterns-runtime'},
+  ]},
+ 'workshop-machine-runes':{region:'workshop',title:'同じ灯りを二種類の機械でともす',goal:'命令の読み方、各バイトの形、計算中の値の置き場を比べよう。',person:'lira',
+  endingAlt:'リラと旅人が二台の小さな歯車の機械から同じ数の灯りがともる様子を見比べる。',
+  intro:'同じ数の灯りをともす巻物が、二台の機械では違う印の列になります。片方は仮想の機械に渡す命令、もう片方は工房の機械が読む命令です。各命令を追って、同じ数になるか確かめましょう。',
+  lesson:'アセンブリは機械の命令を人が読める形で表し、機械は決められたバイトを読み取ります。WebAssemblyは仮想機械の命令セットを定めています。Windows x86-64のネイティブ命令はCPUが読み、呼出規約に従ってレジスタで引数や結果を扱います。',
+  scenarios:[
+   {...scenario('元の式は n*5 です。WebAssemblyとWindows x86-64への翻訳後で、命令とそのバイトはどうなりますか？',workshopMachineRunesTrials.code.choices,[workshopMachineRunesTrials.code.answer],'16進数と2進数で表しても、同じバイトなら値は同じです。命令の読み方は機械で異なります。'),operationTrial:'fpl-workshop-machine-runes-code'},
+   {...scenario('WebAssemblyで n が3のとき、local.get 0、i32.const 5、i32.mul の順に何がスタックに残りますか？',workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},
+   {...scenario('Windows x86-64の lea eax, [rcx+4*rcx] と ret を通ります。3から求めた結果が、どこに残りますか？',workshopMachineRunesTrials.native.choices,[workshopMachineRunesTrials.native.answer],'入力に使うレジスタと、結果を返すレジスタに注目します。'),operationTrial:'fpl-workshop-machine-runes-native'},
+   {...scenario('0、3、7と、32ビットの最大の数で試しました。同じ値になる二台は、同じバイトをそのまま実行できますか？',workshopMachineRunesTrials.execution.choices,[workshopMachineRunesTrials.execution.answer],'同じ関数の動作と、どの実行環境が命令を読めるかを分けます。'),operationTrial:'fpl-workshop-machine-runes-execution'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

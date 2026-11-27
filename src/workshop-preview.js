@@ -29,6 +29,7 @@ import {workshopPassingLanternsTrials} from './workshop-passing-lanterns.js';
 import {workshopLanternMeaningsTrials} from './workshop-lantern-meanings.js';
 import {workshopAttributeTreesTrials} from './workshop-attribute-trees.js';
 import {workshopNullableLanternsTrials} from './workshop-nullable-lanterns.js';
+import {workshopMachineRunesTrials} from './workshop-machine-runes.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5086,6 +5087,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-machine-runes-code':{button:'workshop-machine-runes-trial',label:'命令の名前と二進の表現を比べる',success:'二台に対応する命令とバイトを区別できました。',run:workshopMachineRunesTrials.code.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-runes-stack':{button:'workshop-machine-runes-trial',label:'仮想機械のスタックを追う',success:'二つの値から積を求め、結果の15が残りました。',run:workshopMachineRunesTrials.stack.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-runes-native':{button:'workshop-machine-runes-trial',label:'CPUのレジスタを追う',success:'この呼出規約で、入力の3から結果の15をレジスタに置けました。',run:workshopMachineRunesTrials.native.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-runes-execution':{button:'workshop-machine-runes-trial',label:'動く環境と計算結果を比べる',success:'二つの表現で、下位32ビットの計算結果がそろいました。',run:workshopMachineRunesTrials.execution.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-nullable-lanterns-flow':{button:'workshop-nullable-lanterns-trial',label:'分岐で空の可能性を絞る',success:'通った条件によって、同じ名前でも空の可能性が変わると分かりました。',run:workshopNullableLanternsTrials.flow.run,draw:drawNoticeLogicTable},
  'fpl-workshop-nullable-lanterns-contract':{button:'workshop-nullable-lanterns-trial',label:'呼ぶ側へ条件の約束を伝える',success:'真の結果を使う枝に、灯りを読める条件を伝えられました。',run:workshopNullableLanternsTrials.contract.run,draw:drawNoticeLogicTable},
  'fpl-workshop-nullable-lanterns-verify':{button:'workshop-nullable-lanterns-trial',label:'約束と実装を照合する',success:'注釈が同じでも、実装が約束を守るかを確かめられました。',run:workshopNullableLanternsTrials.verify.run,draw:drawNoticeLogicTable},
