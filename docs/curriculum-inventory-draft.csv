@@ -2273,14 +2273,14 @@ MSF-Linear:学習成果:KA Core:7e,MSF,MSF-Linear,学習成果,KA Core,7e,行列
 MSF-Linear:学習成果:KA Core:7f,MSF,MSF-Linear,学習成果,KA Core,7f,固有値・固有ベクトルの意義,部分,298・305で変換方向と対角化を比較。一般の説明は未評価。,coverage-msf-linear.md,60,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:7g,MSF,MSF-Linear,学習成果,KA Core,7g,特性多項式を求める,部分,依頼1203で４つの２×２行列の特性多項式の係数を選択。任意次元や自由な計算は未評価。,coverage-msf-linear.md,61,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:7h,MSF,MSF-Linear,学習成果,KA Core,7h,固有ベクトルによる基底で線形変換を表す,部分,305で固定例の基底と対角化を操作。一般の変換は未評価。,coverage-msf-linear.md,62,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8a,MSF,MSF-Linear,学習成果,KA Core,8a,PCA の幾何的性質,部分,300で４点の射影方向を比較。一般の説明は未評価。,coverage-msf-linear.md,63,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8b,MSF,MSF-Linear,学習成果,KA Core,8b,PCA と次元削減,部分,300で平面の点を１方向に射影。高次元は未評価。,coverage-msf-linear.md,64,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8c,MSF,MSF-Linear,学習成果,KA Core,8c,PCA と最小二乗,部分,300で射影残差の二乗を比較。一般の導出は未評価。,coverage-msf-linear.md,65,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8d,MSF,MSF-Linear,学習成果,KA Core,8d,PCA と固有ベクトル,部分,300で最大固有値に対応する方向を比較。一般の計算は未評価。,coverage-msf-linear.md,66,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8e,MSF,MSF-Linear,学習成果,KA Core,8e,高次元データに PCA を適用,部分,依頼1205で６記録・３属性を中心化し、３方向から２方向を選択。任意の高次元データや独力の計算は未評価。,coverage-msf-linear.md,67,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8a,MSF,MSF-Linear,学習成果,KA Core,8a,PCA の幾何的性質,ゲーム内の代替評価を検証済み,列ごとの平均で中心化し、三点が並ぶ第一方向に直交射影する。,coverage-msf-linear.md,63,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8b,MSF,MSF-Linear,学習成果,KA Core,8b,PCA と次元削減,ゲーム内の代替評価を検証済み,平面上の三つの記録を直線上の数一つで表し、共有する平均で元の二成分を復元する。,coverage-msf-linear.md,64,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8c,MSF,MSF-Linear,学習成果,KA Core,8c,PCA と最小二乗,ゲーム内の代替評価を検証済み,中心化後の第一軸、45度、第二軸で、全点の距離の二乗和０、９、18を比較する。,coverage-msf-linear.md,65,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8d,MSF,MSF-Linear,学習成果,KA Core,8d,PCA と固有ベクトル,ゲーム内の代替評価を検証済み,中心化した共分散の固有値６と０を見て、第一主成分に最大固有値の方向を選ぶ。,coverage-msf-linear.md,66,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8e,MSF,MSF-Linear,学習成果,KA Core,8e,高次元データに PCA を適用,ゲーム内の代替評価を検証済み,12マスの絵を八枚復元し、係数１、２、３個で二乗誤差５、１、０を比べて、誤差１以下の最小構成を選ぶ。,coverage-msf-linear.md,67,原典照合結果は監査記録参照
 MSF-Linear:学習成果:KA Core:8f,MSF,MSF-Linear,学習成果,KA Core,8f,PageRank と固有ベクトルの関係,部分,301で３塔の分布を反復。一般の導出や大規模なグラフは未評価。,coverage-msf-linear.md,68,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8g,MSF,MSF-Linear,学習成果,KA Core,8g,SVD と PCA の幾何的な違い,部分,依頼1205で中心化した６×３行列の特異値と主成分を比較。一般の行列分解や幾何の自由な説明は未評価。,coverage-msf-linear.md,69,原典照合結果は監査記録参照
-MSF-Linear:学習成果:KA Core:8h,MSF,MSF-Linear,学習成果,KA Core,8h,SVD を具体例に適用,部分,302で２種類の２次元変換を操作。推薦などの応用は未評価。,coverage-msf-linear.md,70,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8g,MSF,MSF-Linear,学習成果,KA Core,8g,SVD と PCA の幾何的な違い,ゲーム内の代替評価を検証済み,元の行列では一定の第二方向が大きく、中心化した PCA では変動する第一方向を選ぶ。,coverage-msf-linear.md,69,原典照合結果は監査記録参照
+MSF-Linear:学習成果:KA Core:8h,MSF,MSF-Linear,学習成果,KA Core,8h,SVD を具体例に適用,ゲーム内の代替評価を検証済み,３行２列の光の変換を入出力の単位方向と特異値で表し、第一の成分だけで復元する。,coverage-msf-linear.md,70,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:1,MSF,MSF-Probability,トピック,CS Core / KA Core,1,標本空間・事象・確率・条件付き確率・ベイズ則,部分,20・81・651の有限例と、1063で変えられる６個の配分・事象を扱う。一般の標本空間や定理の導出は未評価。,coverage-msf-probability.md,9,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:2,MSF,MSF-Probability,トピック,CS Core / KA Core,2,離散確率変数・分布,部分,41・651・653で有限変数と代表分布を比較。一般の分布は未評価。,coverage-msf-probability.md,10,原典照合結果は監査記録参照
 MSF-Probability:トピック:CS Core / KA Core:3,MSF,MSF-Probability,トピック,CS Core / KA Core,3,連続確率変数・分布,部分,428・654で一様・正規・指数の固定例。一般的な積分や分布は未評価。,coverage-msf-probability.md,11,原典照合結果は監査記録参照

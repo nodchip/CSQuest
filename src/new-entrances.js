@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {mediaTrials} from './garden-media-choices.js';
 import {frameTrials} from './garden-frame-works.js';
 import {outputTrials} from './garden-output-works.js';
+import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
@@ -2305,6 +2306,18 @@ export const newEntrances={
    {...scenario('目標 b と、二方向を使って作った点 p の差を残差と呼びます。p を平面への直交射影と呼ぶには、どの条件を満たす必要がありますか？',projectionTrials.residual.choices,[projectionTrials.residual.answer],'p 自体は平面にあり、そこから目標に向かう残差が平面と直交します。'),operationTrial:'msf-project-residual'},
    {...scenario('u と v の直交しない二方向で直接計算します。p=su+tv とおき、残差と u、v の内積をそれぞれ０にする組を選びましょう。',projectionTrials.normal.choices,[projectionTrials.normal.answer],'互いの方向が重なるので、二つの係数を一緒に求めます。'),operationTrial:'msf-project-normal'},
    {...scenario('作れる光の候補を試します。赤・緑・青の目標との差をそれぞれ二乗して足した値が最小なのはどの候補ですか？',projectionTrials.leastSquares.choices,[projectionTrials.leastSquares.answer],'射影の点から同じ平面の別の点に動くと、残差に直交するずれが増えます。'),operationTrial:'msf-project-least-squares'},
+  ]},
+ 'garden-compress-patterns':{region:'garden',title:'光の絵を少ない数字で残す',goal:'目立つ光の変化を残し、少ない数で絵を再現する',person:'nagi',
+  endingAlt:'ナギと仲間が庭の棚にガラス片の絵を並べ、模様を見比べる',
+  intro:'色ガラスの絵を記録して、別の庭でも似た模様を作れるようにしたいんだ。すべてのマスの数を毎回運ばず、絵の変化をよく表す向きを選んでみよう。',
+  lesson:'特異値分解は、行列がどの向きの入力をどれだけ伸ばし、どの向きの出力に変えるかを表します。主成分分析では、各列の平均を引いたデータで変化の大きい方向を使います。残す方向が少ないほど記録は小さくでき、細かな変化が失われることがあります。',
+  scenarios:[
+   {...scenario('光の道具は二成分の調整を受け取り、三成分の調整を返します。行列 A の三つの行は (3,1)、(3,−1)、(0,0) です。A の各列を矢印と見たとき、この道具の特異値はどう求めますか？',patternTrials.singular.choices,[patternTrials.singular.answer],'この例では二列が直交します。列の長さがそれぞれの入力方向の伸び方です。'),operationTrial:'msf-compress-singular'},
+   {...scenario('二つの基準の入力 (1,0) と (0,1) を、同じ光の道具に通します。特異値分解で使う二つの出力の単位方向は、どのように得られますか？',patternTrials.directions.choices,[patternTrials.directions.answer],'各入力を行列で変換し、出た矢印を、それぞれ対応する特異値で割ります。'),operationTrial:'msf-compress-directions'},
+   {...scenario('記録には入力と出力の方向、伸び方を一組だけ残せます。光の道具を再現したとき、もとの行列との差の二乗和を小さくするには、どの成分を残しますか？',patternTrials.preserve.choices,[patternTrials.preserve.answer],'小さいほうの成分を取り除くと、捨てた成分の二乗が誤差になります。'),operationTrial:'msf-compress-preserve'},
+   {...scenario('別の場所で測った二つの特徴は (−3,10)、(0,10)、(3,10) でした。どの記録にも同じ値が入っています。記録どうしで変化する方向を調べるには、どんな処理をしますか？',patternTrials.center.choices,[patternTrials.center.answer],'特徴ごとの平均を引くと、第一方向だけに変化が残ります。'),operationTrial:'msf-compress-center'},
+   {...scenario('平均を引いた記録 (−3,0)、(0,0)、(3,0) を、一本の直線に落とします。平均を引いた点と射影点との距離の二乗和が、一番小さくなる直線はどれですか？',patternTrials.residual.choices,[patternTrials.residual.answer],'三つの点がすべて乗る直線なら、射影しても位置が変わりません。'),operationTrial:'msf-compress-residual'},
+   {...scenario('12マスの絵を８枚調べると、中心化した三つの模様の分散は36、４、１でした。平均と模様は別に共有できます。各絵の復元誤差の二乗和を１以下に保ち、記録する係数を最も少なくするには？',patternTrials.tiles.choices,[patternTrials.tiles.answer],'一方向では捨てる分散が４と１、二方向なら１だけ。誤差の範囲で少ない係数を選びます。'),operationTrial:'msf-compress-tiles'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

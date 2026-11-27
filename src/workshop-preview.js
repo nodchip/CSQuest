@@ -15,6 +15,7 @@ import {samplingTrials} from './garden-sampling-studio.js';
 import {drawCodecSample,mediaTrials} from './garden-media-choices.js';
 import {drawMoonFrames,frameTrials} from './garden-frame-works.js';
 import {drawOutputFit,drawOutputSwatch,outputTrials} from './garden-output-works.js';
+import {patternTrials} from './garden-compress-patterns.js';
 import {projectionTrials} from './garden-projected-light.js';
 import {gateLightTrials,gateMatrixMarkup} from './garden-nullspace-lights.js';
 import {subspaceTrials} from './garden-subspace-paths.js';
@@ -4965,6 +4966,12 @@ const operationTrials={
  'spd-workbench-boundary':{button:'guide-platform-workbench-trial',label:'入力と点灯を比べる',success:'境目の値10でも点灯できました',run:workbenchTrials.boundary.run},
  'spd-workbench-pipeline':{button:'guide-platform-workbench-trial',label:'巻物の処理を実行する',success:'赤い印を選んで３件と記録できました',run:runPlatformScript},
  'spd-workbench-batch':{button:'guide-platform-workbench-trial',label:'３本の巻物を処理する',success:'空の巻物と読込みの失敗を区別できました',run:workbenchTrials.batch.run},
+ 'msf-compress-singular':{button:'garden-compress-patterns-trial',label:'二つの列の長さを比べる',success:'二つの特異値を求められました',run:patternTrials.singular.run},
+ 'msf-compress-directions':{button:'garden-compress-patterns-trial',label:'入力と出力の方向を確かめる',success:'伸び方から出力の単位方向を作れました',run:patternTrials.directions.run},
+ 'msf-compress-preserve':{button:'garden-compress-patterns-trial',label:'一方向で復元して比べる',success:'一方向で残すときの誤差を小さくできました',run:patternTrials.preserve.run},
+ 'msf-compress-center':{button:'garden-compress-patterns-trial',label:'平均を引く前後を比べる',success:'平均を引いて変化の方向を見つけられました',run:patternTrials.center.run},
+ 'msf-compress-residual':{button:'garden-compress-patterns-trial',label:'直線に写した誤差を調べる',success:'一つの数で記録できる方向を選べました',run:patternTrials.residual.run},
+ 'msf-compress-tiles':{button:'garden-compress-patterns-trial',label:'係数を使って８枚を復元する',success:'二つの係数で決めた誤差に収められました',run:patternTrials.tiles.run},
  'msf-project-orthogonalize':{button:'garden-projected-light-trial',label:'重なりを引いて内積を見る',success:'同じ平面に直交する方向を作れました',run:projectionTrials.orthogonalize.run},
  'msf-project-dependent':{button:'garden-projected-light-trial',label:'二本目が同じ方向の場合を試す',success:'重なっている矢印は基底に加えないと分かりました',run:projectionTrials.dependent.run},
  'msf-project-point':{button:'garden-projected-light-trial',label:'二方向の成分から点を作る',success:'直交する二方向から射影の点を作れました',run:projectionTrials.project.run},

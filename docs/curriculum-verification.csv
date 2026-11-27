@@ -614,3 +614,10 @@ MSF-Linear:outcome:ka-core:5.a,garden-projected-light,docs/garden-projected-ligh
 MSF-Linear:outcome:ka-core:5.b,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
 MSF-Linear:outcome:ka-core:5.d,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
 MSF-Linear:outcome:ka-core:5.e,garden-projected-light,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,docs/garden-projected-light-audit.md
+MSF-Linear:outcome:ka-core:8.a,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.b,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.c,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.d,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.e,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.g,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md
+MSF-Linear:outcome:ka-core:8.h,garden-compress-patterns,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,docs/garden-compress-patterns-audit.md

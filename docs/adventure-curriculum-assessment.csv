@@ -1191,3 +1191,10 @@ MSF-Linear:学習成果:KA Core:5a,garden-projected-light,検証済み,二本目
 MSF-Linear:学習成果:KA Core:5b,garden-projected-light,検証済み,点が平面にあり、目標からの残差が平面内のすべての矢印に直交する条件を選ぶ。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:5d,garden-projected-light,検証済み,直交基底の二つの係数を選ぶ。もとの直交しない二方向から正規方程式で求め、同じ点を確認する。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
 MSF-Linear:学習成果:KA Core:5e,garden-projected-light,検証済み,直交する残差の二乗和３に、射影点から別の平面上の候補へ移る距離の二乗が足されることを比べる。,docs/garden-projected-light-audit.md,tests/garden-projected-light.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8a,garden-compress-patterns,検証済み,列ごとの平均で中心化し、三点が並ぶ第一方向に直交射影する。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8b,garden-compress-patterns,検証済み,平面上の三つの記録を直線上の数一つで表し、共有する平均で元の二成分を復元する。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8c,garden-compress-patterns,検証済み,中心化後の第一軸、45度、第二軸で、全点の距離の二乗和０、９、18を比較する。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8d,garden-compress-patterns,検証済み,中心化した共分散の固有値６と０を見て、第一主成分に最大固有値の方向を選ぶ。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8e,garden-compress-patterns,検証済み,12マスの絵を八枚復元し、係数１、２、３個で二乗誤差５、１、０を比べて、誤差１以下の最小構成を選ぶ。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8g,garden-compress-patterns,検証済み,元の行列では一定の第二方向が大きく、中心化した PCA では変動する第一方向を選ぶ。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
+MSF-Linear:学習成果:KA Core:8h,garden-compress-patterns,検証済み,３行２列の光の変換を入出力の単位方向と特異値で表し、第一の成分だけで復元する。,docs/garden-compress-patterns-audit.md,tests/garden-compress-patterns.test.js,実装時の教材照合
