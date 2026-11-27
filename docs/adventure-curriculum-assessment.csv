@@ -1758,3 +1758,5 @@ FPL-Run-Time:トピック:Non-core:2,workshop-named-methods,検証済み,入口�
 FPL-Run-Time:トピック:Non-core:6,workshop-named-methods,検証済み,生成した実物、継承と上書きの探索、メソッドの呼び出し、同じ実物の別名を通じた状態の変化を比較する。,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,実装時の教材照合
 FPL-Run-Time:トピック:Non-core:10,workshop-starting-tools,検証済み,OS・ローダーとCランタイムの起動、引数・環境・別々の標準ストリーム・終了の受け渡しを追う。,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,実装時の教材照合
 FPL-Run-Time:学習成果:Non-core:7,workshop-starting-tools,検証済み,起動・終了、名前の読み込み、記憶と回収、例外、スレッドやタスク、JITを役割で区別する。,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,実装時の教材照合
+FPL-Run-Time:トピック:Non-core:9,workshop-recompiling-tools,検証済み,実行時の観測、1回目の翻訳、前提が外れた時の復帰、観測を追加した再コンパイルの順を試す。,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,実装時の教材照合
+FPL-Run-Time:学習成果:Non-core:5,workshop-recompiling-tools,検証済み,安定する場合と入力が変わる場合の準備・実行・頻繁な再コンパイルの費用、状態の復元と追加記憶を比較する。,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,実装時の教材照合

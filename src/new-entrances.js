@@ -40,6 +40,7 @@ import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
+import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {workshopPureListTrials} from './workshop-pure-lists.js';
 import {faultAnswer,faultSteps,forgeVirtualTrials,managementAnswer,managementCards} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -4456,6 +4457,15 @@ export const newEntrances={
    {...scenario('同じ数5を引数で渡し、部屋の設定 quiet を渡す場合と省く場合を比べます。どこから数と設定を受け取りますか？',workshopStartingToolsTrials.input.choices,[workshopStartingToolsTrials.input.answer],'回ごとに渡す数と、起動時に受け継ぐ設定を分けます。'),operationTrial:'fpl-workshop-starting-tools-input'},
    {...scenario('この道具は0から8の数を受け取ります。9を渡したとき、結果はどの流れに出て、終了値は何になりますか？',workshopStartingToolsTrials.result.choices,[workshopStartingToolsTrials.result.answer],'成功したときの値と、問題を伝える知らせを分けます。'),operationTrial:'fpl-workshop-starting-tools-result'},
    {...scenario('道具が動く前、動いている間、終わるときに、言語のランタイムはどんな仕事を受け持ちますか？',workshopStartingToolsTrials.services.choices,[workshopStartingToolsTrials.services.answer],'OSから使うしくみと、言語や実装によって変わる働きを分けます。'),operationTrial:'fpl-workshop-starting-tools-services'},
+  ]},
+ 'workshop-recompiling-tools':{region:'workshop',title:'よく使う処理を作り直す時を決める',goal:'観測して翻訳し、条件が変わった場合に、いつ作り直せばよいか試そう。',person:'lira',
+  endingAlt:'旅人が何度も使う型を木箱に合わせ、形が変わるとリラが元の手順書を取り出す。',
+  intro:'工房で、同じ形の箱が続くときに使える速い手順を作りました。次の荷物には飾りの欄があり、前の手順をそのまま使えません。安全に計算を続け、費用をかけて作り直すとよい時を選びましょう。',
+  lesson:'実行時コンパイルは、よく出る入力に合わせて処理を変えられます。前提が外れたら標準の処理へ戻り、途中の値を使って続けます。新しい傾向が続くと分かれば再コンパイルできます。観測する費用、生成物を保管する場所、何度も前提が外れるときの負担も考えます。',
+  scenarios:[
+   {...sequence('箱Aを何度も使い、速い処理を作れました。そのあと箱Bを受け取りました。最初の観測、前提の違い、次の翻訳を順に並べてください。',workshopRecompilingToolsTrials.order.choices,workshopRecompilingToolsTrials.order.answer,'新しい形でよく使う処理を調べ直すには、安全に続けられる手順が必要です。'),operationTrial:'fpl-workshop-recompiling-tools-order'},
+   {...scenario('Aを20回、AとBを4回ずつ切り替える仕事、毎回切り替える仕事を比べます。どんな場合に合計の負担が減りますか？',workshopRecompilingToolsTrials.costs.choices,[workshopRecompilingToolsTrials.costs.answer],'翻訳の費用も数え、速い処理を何回使えたかを確かめます。'),operationTrial:'fpl-workshop-recompiling-tools-costs'},
+   {...scenario('速い処理を使っている途中で前提が変わりました。いまの仕事を正しく終え、次の仕事に備えるために何を保ちますか？',workshopRecompilingToolsTrials.strategies.choices,[workshopRecompilingToolsTrials.strategies.answer],'途中で使った値と、どの入力が来たかの情報を分けて考えます。'),operationTrial:'fpl-workshop-recompiling-tools-strategies'},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

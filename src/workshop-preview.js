@@ -40,6 +40,7 @@ import {workshopCallFramesTrials} from './workshop-call-frames.js';
 import {workshopMachineShelvesTrials} from './workshop-machine-shelves.js';
 import {workshopNamedMethodsTrials} from './workshop-named-methods.js';
 import {workshopStartingToolsTrials} from './workshop-starting-tools.js';
+import {workshopRecompilingToolsTrials} from './workshop-recompiling-tools.js';
 import {drawWorkshopVersions,workshopPureListTrials} from './workshop-pure-lists.js';
 import {forgeFaultSequence,forgeManagementTrial,forgeVirtualTrials} from './forge-virtual-workbenches.js';
 import {memoryProcessingPlans,memoryProcessingTrials} from './forge-memory-processing.js';
@@ -5097,6 +5098,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ 'fpl-workshop-recompiling-tools-order':{button:'workshop-recompiling-tools-trial',label:'実行中の翻訳を作り直す順を組む',success:'最初の翻訳の前提を外れたあと、観測を見直して再び翻訳できました。',run:workshopRecompilingToolsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-recompiling-tools-costs':{button:'workshop-recompiling-tools-trial',label:'前提の変化と翻訳の費用を数える',success:'同じ形が続く仕事と、翻訳してすぐ戻る仕事の費用を区別できました。',run:workshopRecompilingToolsTrials.costs.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-recompiling-tools-strategies':{button:'workshop-recompiling-tools-trial',label:'戻る時に残す状態を選ぶ',success:'途中までの計算を保ち、作り直すかどうかを別に決められました。',run:workshopRecompilingToolsTrials.strategies.run,draw:drawNoticeLogicTable},
+
  'fpl-workshop-starting-tools-order':{button:'workshop-starting-tools-trial',label:'道具を始める手順を組む',success:'OSとランタイムが順に準備し、指定された仕事を実行できました。',run:workshopStartingToolsTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-starting-tools-input':{button:'workshop-starting-tools-trial',label:'引数と環境を別々に渡す',success:'同じ道具へ数と設定を別に渡し、設定を省いた場合も確認しました。',run:workshopStartingToolsTrials.input.run,draw:drawNoticeLogicTable},
  'fpl-workshop-starting-tools-result':{button:'workshop-starting-tools-trial',label:'標準出力・標準エラー・終了値を確認する',success:'呼んだ側が、結果と診断のほかに終了値も使えると分かりました。',run:workshopStartingToolsTrials.result.run,draw:drawNoticeLogicTable},

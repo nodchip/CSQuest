@@ -1184,3 +1184,5 @@ FPL-Run-Time:topic:non-core:2,workshop-named-methods,docs/workshop-named-methods
 FPL-Run-Time:topic:non-core:6,workshop-named-methods,docs/workshop-named-methods-audit.md,tests/workshop-named-methods.test.js,docs/workshop-named-methods-audit.md
 FPL-Run-Time:topic:non-core:10,workshop-starting-tools,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,docs/workshop-starting-tools-audit.md
 FPL-Run-Time:outcome:non-core:7,workshop-starting-tools,docs/workshop-starting-tools-audit.md,tests/workshop-starting-tools.test.js,docs/workshop-starting-tools-audit.md
+FPL-Run-Time:topic:non-core:9,workshop-recompiling-tools,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,docs/workshop-recompiling-tools-audit.md
+FPL-Run-Time:outcome:non-core:5,workshop-recompiling-tools,docs/workshop-recompiling-tools-audit.md,tests/workshop-recompiling-tools.test.js,docs/workshop-recompiling-tools-audit.md
