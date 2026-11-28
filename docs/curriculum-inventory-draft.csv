@@ -2954,7 +2954,7 @@ SE-Requirements:トピック:KA Core:3b,SE,SE-Requirements,トピック,KA Core,
 SE-Requirements:トピック:KA Core:4,SE,SE-Requirements,トピック,KA Core,4,非機能要件・品質特性,検証済み,性能の負荷・p95と入力方法、機能との個別の合格を確認,coverage-se-requirements.md,17,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:5,SE,SE-Requirements,トピック,KA Core,5,倫理を含むリスクの識別・管理,検証済み,古い情報による安全と、意図しないデータ利用の影響を比較し担当を決める,coverage-se-requirements.md,18,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:6,SE,SE-Requirements,トピック,KA Core,6,要件仕様の伝達・形式化,検証済み,状態、入力、条件と結果の表・試験、意思疎通と未決を区別,coverage-se-requirements.md,19,原典照合結果は監査記録参照
-SE-Requirements:トピック:Non-core:7,SE,SE-Requirements,トピック,Non-core,7,要件収集・確認のための試作,未照合,関連依頼との対応は未確認。,coverage-se-requirements.md,20,原典照合結果は監査記録参照
+SE-Requirements:トピック:Non-core:7,SE,SE-Requirements,トピック,Non-core,7,要件収集・確認のための試作,検証済み,空き・満員の模型を操作し、要件の検証と新しい要求の収集を区別,coverage-se-requirements.md,20,原典照合結果は監査記録参照
 SE-Requirements:トピック:Non-core:8,SE,SE-Requirements,トピック,Non-core,8,要件変更と影響,部分,681で上限変更と既存利用者の移行を操作。一般の影響分析は未評価。,coverage-se-requirements.md,21,原典照合結果は監査記録参照
 SE-Requirements:トピック:Non-core:9a,SE,SE-Requirements,トピック,Non-core,9a,工数を見積もる方法,部分,1072で楽観・最頻・悲観の３値の単純平均を作業時間として使う。ほかの見積り法や実プロジェクトは未評価。,coverage-se-requirements.md,22,原典照合結果は監査記録参照
 SE-Requirements:トピック:Non-core:9b,SE,SE-Requirements,トピック,Non-core,9b,見積りと実時間の比較,部分,1072で架空の実績と見積りの人日・完了日を比較。実測や複数の実案件は未評価。,coverage-se-requirements.md,23,原典照合結果は監査記録参照
@@ -2965,7 +2965,7 @@ SE-Requirements:学習成果:KA Core:3,SE,SE-Requirements,学習成果,KA Core,3
 SE-Requirements:学習成果:KA Core:4,SE,SE-Requirements,学習成果,KA Core,4,単純なシステムの要件を収集,ゲーム内の代替評価を検証済み,船の予約、満員、運用の手段とまだ確かめる条件を選択,coverage-se-requirements.md,33,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:5,SE,SE-Requirements,学習成果,KA Core,5,新要件による変更箇所を特定,部分,681で固定の上限変更と不一致を確認。一般の変更影響は未評価。,coverage-se-requirements.md,34,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:6,SE,SE-Requirements,学習成果,KA Core,6,機能要件と非機能要件を識別,ゲーム内の代替評価を検証済み,予約番号、時間、キーボードの３条件を分類し結果を判定,coverage-se-requirements.md,35,原典照合結果は監査記録参照
-SE-Requirements:学習成果:Non-core:7,SE,SE-Requirements,学習成果,Non-core,7,要件確認の試作品を作る,未照合,関連する代替体験は未確認。実装能力は直接評価しない。,coverage-se-requirements.md,36,原典照合結果は監査記録参照
+SE-Requirements:学習成果:Non-core:7,SE,SE-Requirements,学習成果,Non-core,7,要件確認の試作品を作る,ゲーム内の代替評価を検証済み,部品を置く案を選び、二つの場面を試して次の要件を選択,coverage-se-requirements.md,36,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:8,SE,SE-Requirements,学習成果,Non-core,8,工数を見積り実績と比較,部分,1072で３値の平均と架空の実績を人日・完了日で比較。実案件の計測と自由な見積りは未評価。,coverage-se-requirements.md,37,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:9,SE,SE-Requirements,学習成果,Non-core,9,依存とリスクを考慮した作業順,ゲーム内の代替評価を検証済み,依存する４作業の順と、早く影響を調べる方法を選ぶ,coverage-se-requirements.md,38,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:10,SE,SE-Requirements,学習成果,Non-core,10,単純なシステムの要件仕様を書く,ゲーム内の代替評価を検証済み,固定の用語、条件、状態変化、例外と検査を仕様へ組み立て,coverage-se-requirements.md,39,原典照合結果は監査記録参照

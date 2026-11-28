@@ -1,3 +1,4 @@
+import {prototypeFerrySeatsForRequirements} from "./workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.js";
 import {formalizeReservationTransitions} from "./workshop-assemble-a-reservation-specification-from-checkable-state-transitions.js";
 import {prioritizeEarlyRequirementRiskReduction} from "./workshop-schedule-early-tests-for-the-riskiest-route-requirements.js";
 import {functionalAndQualityFerryRequirements} from "./workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets.js";
@@ -12924,6 +12925,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付の条件、前と後の状態をどう記録しますか？",formalizeReservationTransitions.observe.choices,[formalizeReservationTransitions.observe.answer],"仕様に入れる決まり"),operationTrial:"fpl-workshop-assemble-a-reservation-specification-from-checkable-state-transitions-observe"},
    {...scenario("違う役割の人が同じように試せる仕様には何が必要ですか？",formalizeReservationTransitions.review.choices,[formalizeReservationTransitions.review.answer],"工房へ渡す仕様の部品"),operationTrial:"fpl-workshop-assemble-a-reservation-specification-from-checkable-state-transitions-review"},
+  ]},
+ 'workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement':{region:'workshop',title:"渡し舟の受付の試作を組み立て、満員のときに何が必要か確かめよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"渡し舟が満員のとき、旅人は次の便を探し直します。工房は受付の紙の部品を選び、動きを確かめます。",
+  intro:"渡し舟が満員のとき、旅人は次の便を探し直します。工房は受付の紙の部品を選び、動きを確かめます。",
+  lesson:"試作は、考えた要件が利用者の目的を満たすか調べ、未確認だった必要を集める道具です。必要な部品を組み合わせ、通常と例外を操作し、分かったことから仕様と次の試験を更新します。",
+  scenarios:[
+   {...scenario("空きと満員の両方を確かめる試作に、どの部品を置きますか？",prototypeFerrySeatsForRequirements.observe.choices,[prototypeFerrySeatsForRequirements.observe.answer],"受付に置く候補"),operationTrial:"fpl-workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-observe"},
+   {...scenario("旅人が満員で止まったとき、どんな要件を加えて試しますか？",prototypeFerrySeatsForRequirements.review.choices,[prototypeFerrySeatsForRequirements.review.answer],"使った人から届いた固定の意見"),operationTrial:"fpl-workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
