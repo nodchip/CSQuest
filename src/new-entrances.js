@@ -1,3 +1,4 @@
+import {engineeredContactPrivacy} from "./workshop-trace-a-ferry-contact-record-through-access-correction-and-retention.js";
 import {dependableFerryNotice} from "./workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.js";
 import {authenticatedEncryptionBenchmark} from "./workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench.js";
 import {distributedLedgerTransfers} from "./workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history.js";
@@ -14224,6 +14225,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最新の記録が確認できず、旅人がすでに港まで来ています。何を続けますか？",dependableFerryNotice.observe.choices,[dependableFerryNotice.observe.answer],"異なる故障と必要な仕事"),operationTrial:"fpl-workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-observe"},
    {...scenario("窓口の記録が戻ったとき、何を照合して通常に戻しますか？",dependableFerryNotice.review.choices,[dependableFerryNotice.review.answer],"戻す前の条件"),operationTrial:"fpl-workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-review"},
+  ]},
+ 'workshop-trace-a-ferry-contact-record-through-access-correction-and-retention':{region:'workshop',title:"連絡先を受け取ってから消すまで、港の記録の扱いを設計しよう",goal:"利用者が予期でき、自分の情報を訂正でき、必要でない場所に広がらない仕組みを選びます。",person:'lira',
+  endingAlt:"港は運行のお知らせに連絡先を使います。係が見る場所、間違いを直す場所、復旧の写しに残る期間は別です。",
+  intro:"港は運行のお知らせに連絡先を使います。係が見る場所、間違いを直す場所、復旧の写しに残る期間は別です。",
+  lesson:"プライバシー工学では、利用される範囲を予期できること、情報を管理できること、識別に必要な場所を限ることを設計します。復旧した写しにもその設計が働くか確かめます。",
+  scenarios:[
+   {...scenario("利用者が連絡先の扱いを分かり、間違っていれば直せる設計はどれですか？",engineeredContactPrivacy.observe.choices,[engineeredContactPrivacy.observe.answer],"受け付けた情報の利用"),operationTrial:"fpl-workshop-trace-a-ferry-contact-record-through-access-correction-and-retention-observe"},
+   {...scenario("保管期限の後で、復旧用の写しを使うことになりました。何を確かめますか？",engineeredContactPrivacy.review.choices,[engineeredContactPrivacy.review.answer],"期限、復旧、閲覧"),operationTrial:"fpl-workshop-trace-a-ferry-contact-record-through-access-correction-and-retention-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
