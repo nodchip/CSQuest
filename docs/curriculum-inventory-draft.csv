@@ -869,7 +869,7 @@ AR-Performance-Energy:学習成果:KA Core:3,AR,AR-Performance-Energy,学習成�
 AR-Performance-Energy:学習成果:KA Core:4,AR,AR-Performance-Energy,学習成果,KA Core,4,並列の整数ベクトル加算プログラムを作る,ゲーム内の代替評価を検証済み,各担当の添字と読み・書き、余る担当の範囲確認、GPUの完了後にCPUで結果を比較する並列計画を選択。,coverage-ar-performance-energy.md,29,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:5,AR,AR-Performance-Energy,学習成果,KA Core,5,代替アーキテクチャの設計選択を提案,ゲーム内の代替評価を検証済み,二形状のコンパイル出力と固定費・計算費の比較を読み、三種類の仕事に合う構成と検証計画を選ぶ。,coverage-ar-performance-energy.md,30,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:6,AR,AR-Performance-Energy,学習成果,KA Core,6,電圧・周波数の動的調整の要点を挙げる,ゲーム内の代替評価を検証済み,電圧の二乗、周波数、仕事の依存、大きさの違う切替費用を比べ、調整と観測の条件を選ぶ。,coverage-ar-performance-energy.md,31,原典照合結果は監査記録参照
-AR-Performance-Energy:学習成果:KA Core:7,AR,AR-Performance-Energy,学習成果,KA Core,7,８ビット量子化と32ビットの省エネルギー改善を測る,部分,1084で縮尺・丸め・範囲と架空の費用を比較。実機のエネルギー測定と改善は未評価。,coverage-ar-performance-energy.md,32,原典照合結果は監査記録参照
+AR-Performance-Energy:学習成果:KA Core:7,AR,AR-Performance-Energy,学習成果,KA Core,7,８ビット量子化と32ビットの省エネルギー改善を測る,ゲーム内の代替評価を検証済み,同一の加算と全件の結果照合、二回のGPU実測をもとに、平均電力・経過時間・完了回数で一回のエネルギーを推定し、別入力の量子化誤差を比較する。,coverage-ar-performance-energy.md,32,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1,AR,AR-Quantum,トピック,KA Core,1,量子計算の原理,部分,74・676・1214・1215で干渉・測定・相関の固定例を扱う。一般の原理と実験は未評価。,coverage-ar-quantum.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:1a,AR,AR-Quantum,トピック,KA Core,1a,波動と粒子の二重性,部分,74 の二つの道の干渉と光子の個々の検出・反復した割合を対応づける理想模型。一般の波動・粒子の性質や物理実験は未評価。,coverage-ar-quantum.md,10,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1b,AR,AR-Quantum,トピック,KA Core,1b,二重スリット実験と不確定性,部分,1214 で４区画の検出確率と経路を区別する印、位相反転を比較。1215 で最小不確定性ガウス波束の位置と運動量の幅を比較。二重スリットの連続分布、一般の波束や実験装置は未評価。,coverage-ar-quantum.md,11,原典照合結果は監査記録参照

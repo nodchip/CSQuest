@@ -1,3 +1,4 @@
+import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
 import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
 import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
@@ -7396,6 +7397,16 @@ export const newEntrances={
    {...scenario("電力の上限が13 Wになった時は、どの設定が合いますか？",coresTheForgeCanFeed.cap.choices,[coresTheForgeCanFeed.cap.answer],"基本の4 Wに、通常の核は2.5 Wずつ、低速の核は1.5 Wずつを足します。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-cap"},
    {...scenario("使わない核には、何が起きていると説明しますか？",coresTheForgeCanFeed.idle.choices,[coresTheForgeCanFeed.idle.answer],"設定を変えた行でも、取り付けた核の数は八つです。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-idle"},
    {...scenario("続けて工房で使うとき、どんな結果を確かめますか？",coresTheForgeCanFeed.confirm.choices,[coresTheForgeCanFeed.confirm.answer],"同時に進める仕事がどれだけあるかで変わります。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-confirm"},
+  ]},
+ 'workshop-compare-wide-and-narrow-number-slips':{region:'workshop',title:"小さな記録で同じ答えが出ました",goal:"同じ加算を二つの記録幅で比べ、消費と値の誤差を確かめよう。",person:'lira',
+  endingAlt:"工房の職人が幅の違う二種類の数字札を棚に並べ、同じ出力を返す装置の真鍮の計器を見ている。",
+  intro:"工房では同じ足し算に使う数字を細い札へ写せそうです。二種類の記録で同じ答えが出るか、仕事に使うエネルギーがどれだけ変わるか、計器の記録で比べましょう。",
+  lesson:"量子化は、値を決まった刻みに近づけて記録します。8ビットの入力で転送する量を減らせる一方、丸めと範囲を越えたときの誤差が出ます。エネルギーは同じ仕事を揃え、測定区間全体の電力と時間、完了した回数から見積もります。",
+  scenarios:[
+   {...scenario("二つの記録方式を比べる前に、何を確かめますか？",wideAndNarrowNumberSlips.sameSum.choices,[wideAndNarrowNumberSlips.sameSum.answer],"出力の件数と、二種類の処理で答えが一致するかを見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-sameSum"},
+   {...scenario("GPUの実行時間とボード全体の平均電力を、どう記録しますか？",wideAndNarrowNumberSlips.samples.choices,[wideAndNarrowNumberSlips.samples.answer],"一つの値にまとめる前に、二回分の数値を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-samples"},
+   {...scenario("測定区間全体から一回分を見積もると、どんな結論になりますか？",wideAndNarrowNumberSlips.energy.choices,[wideAndNarrowNumberSlips.energy.answer],"同じ加算一回の推定値を二回分とも比べます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-energy"},
+   {...scenario("小数も扱う注文では、何を追加で確かめますか？",wideAndNarrowNumberSlips.accuracy.choices,[wideAndNarrowNumberSlips.accuracy.answer],"刻みの細かさと、記録で表せる範囲を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-accuracy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

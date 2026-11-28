@@ -1,3 +1,4 @@
+import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
 import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
 import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
@@ -5366,6 +5367,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-wide-and-narrow-number-slips-sameSum":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"同じ仕事で加算結果を照合する",success:"入力の幅だけを変え、同じ出力になったと分かりました。",run:wideAndNarrowNumberSlips.sameSum.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-wide-and-narrow-number-slips-samples":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"時間とボード電力の測定を見る",success:"時間と電力を別々に記録できました。",run:wideAndNarrowNumberSlips.samples.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-wide-and-narrow-number-slips-energy":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"加算一回の推定値を比べる",success:"二回とも同じ傾向が見られることを確認しました。",run:wideAndNarrowNumberSlips.energy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-wide-and-narrow-number-slips-accuracy":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"丸めと範囲の誤差を比べる",success:"同じ答えに必要な精度を、新しい注文でも確認できます。",run:wideAndNarrowNumberSlips.accuracy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-light-only-the-cores-the-forge-can-feed-budget":{button:'workshop-light-only-the-cores-the-forge-can-feed-trial',label:"電力と一刻の処理量を比べる",success:"使える電力の中で、仕事が最も進む設定を選べました。",run:coresTheForgeCanFeed.budget.run,draw:drawNoticeLogicTable},
  "fpl-workshop-light-only-the-cores-the-forge-can-feed-cap":{button:'workshop-light-only-the-cores-the-forge-can-feed-trial',label:"電力の枠を変えて調べる",success:"電力の枠が変わると、合う使い方も変わると分かりました。",run:coresTheForgeCanFeed.cap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-light-only-the-cores-the-forge-can-feed-idle":{button:'workshop-light-only-the-cores-the-forge-can-feed-trial',label:"取り付けた核と稼働中の核を比べる",success:"休む核と、動かせる核の範囲を確かめました。",run:coresTheForgeCanFeed.idle.run,draw:drawNoticeLogicTable},
