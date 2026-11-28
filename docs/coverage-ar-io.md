@@ -7,7 +7,7 @@
 | 番号 | 区分 | 内容 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
 | 1 | CS Core | 入出力の基礎 | 部分 | 454・105で受渡し、ポーリング、割込みの固定例。入出力全般や実装は未評価。 |
-| 1a | CS Core | ハンドシェイクとバッファ | 部分 | 454 は１枠の有効・受取可能、OS の別の依頼は二重バッファの模型。一般の回路や容量は未評価。 |
+| 1a | CS Core | ハンドシェイクとバッファ | 検証済み | validとreadyの4条件、満杯での保持・再開、同じ立上りで排出と格納、有限の1/2枠を比較。 |
 | 1b | CS Core | プログラムによる入出力 | 部分 | 105 の固定時間のポーリング。実装全般は未評価。 |
 | 1c | CS Core | 割込み駆動の入出力 | 部分 | 105 は１装置の通知・処理・復帰。複数装置と実機は未評価。 |
 | 2 | CS Core | ベクタ、優先順位、割込み応答 | 部分 | 105で１通知、984で２通知の待機・優先順位・入口・入れ子と復帰を操作。実際のベクタ配置や応答時間は未評価。 |
@@ -35,3 +35,5 @@
 依頼1021は CPU と記憶の読取り・書込みの６つの札を、番地・内容・操作の合図に分類する。[University of Washington のシステムバスの図](https://courses.cs.washington.edu/courses/cse390b/23wi/lectures/Lecture%209.pdf)と [University of Pittsburgh の信号解説](https://people.cs.pitt.edu/~cho/cs1541/current/handouts/lect-io_2up.pdf)を参照。`tests/bus-signals.test.js` で６札と３選択の18通り、保存と達成条件を検査する。役割別の簡略模型で、実規格、時分割された信号や各バスの接続先・タイミングは評価しない。
 
 依頼1022は同じ I²C バスにある２装置の重複する住所、USB ホストからハブの２枝、PCIe の２ルートポートと各リンク先を比べる固定例。各装置が選べる住所と接続は架空の条件である。[Linux の I²C バスと装置](https://docs.kernel.org/i2c/i2c-sysfs.html)、[USB のツリー](https://docs.kernel.org/driver-api/usb/usb.html)、[PCIe ルートとリンク](https://docs.kernel.org/PCI/controller/pci-controller-drivers.html)を参照。`tests/bus-topology.test.js` で４住所組合せ、各２ポート、保存と達成条件を検査。列挙・アドレス割当、電気的条件、実ドライバー・性能や各規格の全機能は評価しない。
+
+操作、検証、評価の範囲は[合図をそろえて、荷物を一つずつ渡す](workshop-pass-each-parcel-once-through-the-hatch-audit.md)を参照。

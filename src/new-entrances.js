@@ -1,3 +1,4 @@
+import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
 import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
 import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
@@ -7110,6 +7111,16 @@ export const newEntrances={
    {...scenario("コンパイルした部品の中に、命令や定数はどこにありますか？",whereEachWorkpieceLives.object.choices,[whereEachWorkpieceLives.object.answer],"初期値が入っている欄と、ゼロで始まる欄を区別します。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-object"},
    {...scenario("作った関数の外からも伝票を使うとき、どうしますか？",whereEachWorkpieceLives.lifetime.choices,[whereEachWorkpieceLives.lifetime.answer],"あとで使う間、記憶が有効であることを確かめます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-lifetime"},
    {...scenario("今回確認した配置から、どこまで他の計算台について分かりますか？",whereEachWorkpieceLives.confirm.choices,[whereEachWorkpieceLives.confirm.answer],"どの環境でどのファイルを調べ、何を実行したか見ます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-confirm"},
+  ]},
+ 'workshop-pass-each-parcel-once-through-the-hatch':{region:'workshop',title:"合図をそろえて、荷物を一つずつ渡す",goal:"送り手と受け手の合図を合わせ、空きができるまで荷物を順番に保とう。",person:'lira',
+  endingAlt:"工房の受け口で、使いが箱を持って待ち、受け取り役が空いた棚と灯りで受け取れることを示している。",
+  intro:"工房の荷物を渡す口に、ひと箱を置ける棚を付けました。向こうの人が持ち場を離れても、取りこぼしたり、同じ箱を二度受け取ったりしないように、合図を決めましょう。",
+  lesson:"送り手が有効なデータを出し、受け手に準備ができた時に受け渡す方法を、ハンドシェイクといいます。バッファは、すぐに受け取れない時に値を一時的に保ちます。空きがなくなったら、送る側に待ってもらいます。",
+  scenarios:[
+   {...scenario("どんな合図がそろった時に、荷物を受け取りますか？",parcelThroughHatch.handshake.choices,[parcelThroughHatch.handshake.answer],"有効な荷物と、受け手の準備の両方を見ます。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-handshake"},
+   {...scenario("棚にAがある時、Bが来たらどうなりますか？",parcelThroughHatch.buffer.choices,[parcelThroughHatch.buffer.answer],"Aが渡せない間と、Aが渡せる時を比べます。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-buffer"},
+   {...scenario("棚を2枠にすると、どこまで待たずに受け取れますか？",parcelThroughHatch.capacity.choices,[parcelThroughHatch.capacity.answer],"受け手が三刻止まって、毎刻一つずつ届く場合です。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-capacity"},
+   {...scenario("AとBを一度ずつ受け取ったことは、どう確かめますか？",parcelThroughHatch.confirm.choices,[parcelThroughHatch.confirm.answer],"合図が続いても、受け取っていない刻があります。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-confirm"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

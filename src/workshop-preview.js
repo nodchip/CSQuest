@@ -1,3 +1,4 @@
+import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
 import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
 import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
@@ -5340,6 +5341,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pass-each-parcel-once-through-the-hatch-handshake":{button:'workshop-pass-each-parcel-once-through-the-hatch-trial',label:"二つの合図で受け渡す条件を選ぶ",success:"一回分の受け渡しが成立する場所を確認しました。",run:parcelThroughHatch.handshake.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-each-parcel-once-through-the-hatch-buffer":{button:'workshop-pass-each-parcel-once-through-the-hatch-trial',label:"棚が満杯の時と空く時を比べる",success:"二つの荷物を順番どおり受け渡せました。",run:parcelThroughHatch.buffer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-each-parcel-once-through-the-hatch-capacity":{button:'workshop-pass-each-parcel-once-through-the-hatch-trial',label:"棚の空きと止める条件を決める",success:"受け取れない分を送り手に待ってもらえました。",run:parcelThroughHatch.capacity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-each-parcel-once-through-the-hatch-confirm":{button:'workshop-pass-each-parcel-once-through-the-hatch-trial',label:"実際に受け取った数と順を照合する",success:"工房の荷物を取りこぼさずに届けられました。",run:parcelThroughHatch.confirm.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-each-workpiece-lives-areas":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"四つの記憶の使い方を選ぶ",success:"値の使い方に合う置き場所を整理できました。",run:whereEachWorkpieceLives.areas.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-each-workpiece-lives-object":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"ファイルの欄と値の種類を対応させる",success:"命令や初期値を置く欄が分かりました。",run:whereEachWorkpieceLives.object.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-each-workpiece-lives-lifetime":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"寿命に合う置き方と片づけ方を選ぶ",success:"記録を使い終えるまで、安全に置けるようになりました。",run:whereEachWorkpieceLives.lifetime.run,draw:drawNoticeLogicTable},
