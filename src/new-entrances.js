@@ -1,3 +1,4 @@
+import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
 import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
 import {turnGlassMeasureQubit} from "./workshop-turn-the-glass-to-measure-a-qubit.js";
 import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
@@ -7677,6 +7678,15 @@ export const newEntrances={
    {...scenario("四つのベル状態を、どの記録で区別しますか？",pairedMarksTwoTowers.pairs.choices,[pairedMarksTwoTowers.pairs.answer],"同じ基底で両方を測った時、二人の値が同じか見ます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-pairs"},
    {...scenario("四組の測り方で、古典の規則と量子の模型をどう比べますか？",pairedMarksTwoTowers.bell.choices,[pairedMarksTwoTowers.bell.answer],"それぞれの組で、必要な一致または不一致を数えます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-bell"},
    {...scenario("相手の報告が来る前に、測り方を知らせることはできますか？",pairedMarksTwoTowers.alone.choices,[pairedMarksTwoTowers.alone.answer],"二人を合わせた記録と、B側だけの数字を分けます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-alone"},
+  ]},
+ 'workshop-decide-when-to-read-the-light':{region:'workshop',title:"光を読む時と操作する時を分けられました",goal:"振幅の確認、元に戻せる操作、測定で状態を更新する規則を使い分けよう。",person:'lira',
+  endingAlt:"観測の工房で二人が、透明な円盤を置く道具と、測定結果を受け取るふた付きの二つの台を見比べている。",
+  intro:"工房では光を合わせ直す操作と、途中の記録を読む操作を使います。同じように見える二つの手順で、次に出る結果を予測しましょう。",
+  lesson:"量子状態は正規化した振幅で表します。閉じた系のユニタリーな発展は状態同士の内積を保ち、逆の操作があります。理想の測定では振幅から結果の確率を求め、結果が得られた時はそれに対応する状態へ更新します。",
+  scenarios:[
+   {...scenario("そのまま量子状態として使える振幅はどれですか？",whenToReadLight.norm.choices,[whenToReadLight.norm.answer],"振幅の大きさを二乗した値の和を見ます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-norm"},
+   {...scenario("閉じた系の発展に合う操作は何で見分けますか？",whenToReadLight.operation.choices,[whenToReadLight.operation.answer],"出力の確率の合計と、別の入力を区別できるかを見ます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-operation"},
+   {...scenario("途中で0と読んだ場合、次の測定には何を使いますか？",whenToReadLight.observe.choices,[whenToReadLight.observe.answer],"測定に通した後の条件と、合わせ直す操作を分けます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-observe"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
