@@ -627,8 +627,8 @@ AL-Foundational:学習成果:CS Core:5,AL,AL-Foundational,学習成果,CS Core,5
 AL-Foundational:学習成果:CS Core:6,AL,AL-Foundational,学習成果,CS Core,6,効率以外の選択要因を説明,ゲーム内の代替評価を検証済み,開発期限、既存の標準道具と試験、引継ぎ、ほぼ整列・同値の入力を含めて候補を評価する。,coverage-al-foundational.md,70,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:7,AL,AL-Foundational,学習成果,CS Core,7,ヒープの性質と優先度付きキューを説明,ゲーム内の代替評価を検証済み,親子の順を保ち、次の優先値を読み、追加・取り出し後の交換を操作する。自由な説明と実装は評価外。[検証記録](endgame-heap-audit.md),coverage-al-foundational.md,71,原典照合結果は監査記録参照
 AL-Foundational:学習成果:KA Core:8,AL,AL-Foundational,学習成果,KA Core,8,各手法の代表例と動作を説明,部分,56・165〜170の固定例。全手法と自由な説明は未評価。,coverage-al-foundational.md,72,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:学習成果:KA Core:8a,AL,AL-Foundational,学習成果,KA Core,8a,各手法の代表例を説明,部分,56・165〜170の固定例。全手法と自由な説明は未評価。,coverage-al-foundational.md,73,原典照合結果は監査記録参照
-AL-Foundational:学習成果:KA Core:8b,AL,AL-Foundational,学習成果,KA Core,8b,各手法の動作を段階的に説明,部分,56・165〜170の固定例。全手法と自由な説明は未評価。,coverage-al-foundational.md,74,原典照合結果は監査記録参照
+AL-Foundational:学習成果:KA Core:8a,AL,AL-Foundational,学習成果,KA Core,8a,各手法の代表例を説明,ゲーム内の代替評価を検証済み,KA Coreの七項目の個別検証と、整列・道・照合の代表入力の選択を組み合わせる。自由な説明は評価外。,coverage-al-foundational.md,73,原典照合結果は監査記録参照
+AL-Foundational:学習成果:KA Core:8b,AL,AL-Foundational,学習成果,KA Core,8b,各手法の動作を段階的に説明,ゲーム内の代替評価を検証済み,KA Coreの七項目で、途中の範囲・経由・前提・文字列の読みを操作する。自由な説明は評価外。,coverage-al-foundational.md,74,原典照合結果は監査記録参照
 AL-Foundational:学習成果:Non-core:9,AL,AL-Foundational,学習成果,Non-core,9,量子計算と応用への理解,部分,610で因数分解の後処理、820・861で探索の反転と反復、821・822でオラクル問題の固定例。一般的な応用・実機や自由な説明は未評価。,coverage-al-foundational.md,75,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1,AL,AL-Models,トピック,CS Core,1,形式オートマトン,部分,31・80・417・697で異なる機械の固定例を操作。一般の機械と構築は未評価。,coverage-al-models.md,9,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:1a,AL,AL-Models,トピック,CS Core,1a,有限状態機械,検証済み,一文字ごとの遷移、空遷移、開始と受理、空集合を試し、非決定性から決定性への部分集合構成と等価性を確かめる。[検証記録](archive-gate-states-audit.md),coverage-al-models.md,10,原典照合結果は監査記録参照

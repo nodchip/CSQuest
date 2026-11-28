@@ -1,3 +1,4 @@
+import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
@@ -5502,6 +5503,13 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-heap":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"ヒープ整列で最大9を末尾に置く",success:"末尾と残りのヒープを分けられました。",run:reviewCoreAlgorithmExamples.heap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-radix":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"一の位、十の位の順に整える",success:"同じ番号12でもAとDの元の順が保てました。",run:reviewCoreAlgorithmExamples.radix.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-reach":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"A→BとB→Cの地図",success:"経由地を使って到達表を更新できました。",run:reviewCoreAlgorithmExamples.reach.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-topo":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"AとBはCより前、CはDより前",success:"全ての前提がなくなるまでCを待てました。",run:reviewCoreAlgorithmExamples.topo.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-match":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"どこまで文字が一致したかで次の位置を決める",success:"次の位置を選ぶ根拠を区別できました。",run:reviewCoreAlgorithmExamples.match.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-lcs":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"札の途中をとばして共通の長い順を探す",success:"最長の共通する並びの例を選べました。",run:reviewCoreAlgorithmExamples.lcs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-regex":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"aの後にbまたはcが何枚か続き、最後にd",success:"選択、繰り返し、末尾の条件を確かめられました。",run:reviewCoreAlgorithmExamples.regex.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-needs":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"必要な操作から複数の候補を評価する",success:"用途に合う候補を選べました。",run:chooseAlgorithmsWithMaintenance.needs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-maintain":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"開発時間と保守性を含める",success:"運用の条件に合う判断を選べました。",run:chooseAlgorithmsWithMaintenance.maintain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-pattern":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"入力の傾向と例外を評価する",success:"仕事に合う根拠をそろえられました。",run:chooseAlgorithmsWithMaintenance.pattern.run,draw:drawNoticeLogicTable},

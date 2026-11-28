@@ -1,3 +1,4 @@
+import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
@@ -8780,6 +8781,19 @@ export const newEntrances={
    {...scenario("三つの作業に合う記録方法をどう比べますか？",chooseAlgorithmsWithMaintenance.needs.choices,[chooseAlgorithmsWithMaintenance.needs.answer],"値の範囲と、更新の頻度などを見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-needs"},
    {...scenario("明日までに運用を始めます。実装案を比べるとき何を考えますか？",chooseAlgorithmsWithMaintenance.maintain.choices,[chooseAlgorithmsWithMaintenance.maintain.answer],"次に担当する人や、確かめる時間も見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-maintain"},
    {...scenario("ほぼ並んだ入力や同じ番号が多い場合はどうしますか？",chooseAlgorithmsWithMaintenance.pattern.choices,[chooseAlgorithmsWithMaintenance.pattern.answer],"普段の特徴と、広い範囲で必要な性質を見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-pattern"},
+  ]},
+ 'workshop-review-seven-specialized-ways-to-solve-archive-tasks':{region:'workshop',title:"七つの手法から、例と正しい途中の操作を選べました",goal:"整列、到達、順序付け、文字列照合の例を使い、次の操作を選ぼう。",person:'lira',
+  endingAlt:"書庫の入口で、旅の道や文字列を扱う七つの作業を、係が記録の見本と照合している。",
+  intro:"書庫で七つの手順を使った結果を見直します。どんな問題を解いたか、途中で何が変わったか確かめましょう。",
+  lesson:"手順を確かめる時は、代表的な入力と、一つずつ変わる途中の状態を対応させます。整列では固定した範囲、道では経由や前提、文字列では一致を保つ範囲や次に読み進める位置を調べます。それぞれの方法で何が終了で、求める答えが何かを区別します。",
+  scenarios:[
+   {...scenario("9を末尾に固定した後、残る部分はどう直しますか？",reviewCoreAlgorithmExamples.heap.choices,[reviewCoreAlgorithmExamples.heap.answer],"最大ヒープの根にする値と、固定した範囲を分けます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-heap"},
+   {...scenario("各桁を集める時、同じ値の札の順はどうしますか？",reviewCoreAlgorithmExamples.radix.choices,[reviewCoreAlgorithmExamples.radix.answer],"後の桁が同じ時、先に整えた順を保ちます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-radix"},
+   {...scenario("Bを経由できると確認した後、どの到達を追加しますか？",reviewCoreAlgorithmExamples.reach.choices,[reviewCoreAlgorithmExamples.reach.answer],"道を二本続けて進める向きを見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-reach"},
+   {...scenario("Aが終わり、Bがまだの時は次に何を調べますか？",reviewCoreAlgorithmExamples.topo.choices,[reviewCoreAlgorithmExamples.topo.answer],"Cが待っている二つの前提に注目します。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-topo"},
+   {...scenario("文字列が途中で一致しなくなりました。二つの方法はどう使い分けますか？",reviewCoreAlgorithmExamples.match.choices,[reviewCoreAlgorithmExamples.match.answer],"どの情報を使って次の候補を調べるかを見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-match"},
+   {...scenario("二つの並びで、何を共通する順として残せますか？",reviewCoreAlgorithmExamples.lcs.choices,[reviewCoreAlgorithmExamples.lcs.answer],"飛ばした札があっても、残した札の順が同じか確かめます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-lcs"},
+   {...scenario("規則a(b|c)*dで札の全体を調べます。どの結果になりますか？",reviewCoreAlgorithmExamples.regex.choices,[reviewCoreAlgorithmExamples.regex.answer],"繰り返しの0回と、最後の文字を見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-regex"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
