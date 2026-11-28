@@ -1,3 +1,4 @@
+import {exceptionHandlingAndCleanup} from "./workshop-catch-a-reservation-error-and-release-the-desk-in-every-case.js";
 import {secureHandlingOfNoticeData} from "./workshop-separate-user-text-from-its-interpreter-and-protect-managed-records.js";
 import {defensivePickupInputValidation} from "./workshop-validate-a-pickup-count-before-making-a-persistent-change.js";
 import {testDrivenManifestTotal} from "./workshop-add-a-failing-empty-manifest-test-before-fixing-a-total.js";
@@ -13140,6 +13141,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受け取った文字が、表示や検索で意図しない動作を引き起こさないように、何を分けますか？",secureHandlingOfNoticeData.observe.choices,[secureHandlingOfNoticeData.observe.answer],"情報を使う場所"),operationTrial:"fpl-workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-observe"},
    {...scenario("正当な利用と許可のない操作を、安全な確認例でどう区別しますか？",secureHandlingOfNoticeData.review.choices,[secureHandlingOfNoticeData.review.answer],"変更する前に見ること"),operationTrial:"fpl-workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-review"},
+  ]},
+ 'workshop-catch-a-reservation-error-and-release-the-desk-in-every-case':{region:'workshop',title:"受付の処理が途中で止まっても、使った道具を片付けよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は受付中に一つの道具を預かります。成功した場合と、途中で処理できなくなった場合でも、次の人が使えるようにします。",
+  intro:"工房は受付中に一つの道具を預かります。成功した場合と、途中で処理できなくなった場合でも、次の人が使えるようにします。",
+  lesson:"例外処理では、回復できる問題を扱い、予期しない停止と区別します。処理が終わる全ての経路で必要な後片付けを行います。利用者に結果を伝え、失敗から復旧する情報を必要な範囲で残します。",
+  scenarios:[
+   {...scenario("成功と失敗にかかわらず、同じ道具を次の人に渡すには何を選びますか？",exceptionHandlingAndCleanup.observe.choices,[exceptionHandlingAndCleanup.observe.answer],"預かった道具の処理を試した結果"),operationTrial:"fpl-workshop-catch-a-reservation-error-and-release-the-desk-in-every-case-observe"},
+   {...scenario("三つの経路で、通知と後片付けをどう確かめますか？",exceptionHandlingAndCleanup.review.choices,[exceptionHandlingAndCleanup.review.answer],"後片付けを確かめる試験"),operationTrial:"fpl-workshop-catch-a-reservation-error-and-release-the-desk-in-every-case-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
