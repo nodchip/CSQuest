@@ -1,3 +1,4 @@
+import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
@@ -7819,6 +7820,15 @@ export const newEntrances={
    {...scenario("設定を変える途中、どんな差を調べますか？",changeValleySlowly.gap.choices,[changeValleySlowly.gap.answer],"最低の状態と次に低い状態を比べます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-gap"},
    {...scenario("速く変える時と、時間をかける時は何が違いますか？",changeValleySlowly.time.choices,[changeValleySlowly.time.answer],"最後に0を得る割合を見ます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-time"},
    {...scenario("形の違う問題で方式を選ぶ時は、何を確かめますか？",changeValleySlowly.method.choices,[changeValleySlowly.method.answer],"どちらの方式でも問題と結果をどう表すかを見ます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-method"},
+  ]},
+ 'workshop-mend-or-replace-the-guilds-machine':{region:'workshop',title:"三年の仕事に合う修理を選べました",goal:"同じ仕事を続ける計画を、部材、費用、排出を測る範囲から比べよう。",person:'lira',
+  endingAlt:"工房の職人が真鍮の計算台を修理し、係が替えの部材と新しい本体を比べている。",
+  intro:"工房で同じ計算機を三年使うことになりました。修理の場合と買い替えの場合で、掛かる費用と部材、電気を調べましょう。",
+  lesson:"計算機を長く使う選択では、期限内に同じ仕事を終えることを揃え、使う部材、使用中のエネルギー、費用を調べます。排出の見積もりに製造・修理を含めると、電力の排出係数や装置の寿命で選ぶ方法が変わります。",
+  scenarios:[
+   {...scenario("三年で同じ仕事をするには、どの費用を比べますか？",mendOrReplaceMachine.life.choices,[mendOrReplaceMachine.life.answer],"本体や部品と電気を両方数えます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-life"},
+   {...scenario("電力を作るときの排出が少ない地域では、どちらが少なくなりますか？",mendOrReplaceMachine.carbon.choices,[mendOrReplaceMachine.carbon.answer],"部材と使用中の合計を電力係数ごとに見ます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-carbon"},
+   {...scenario("予算と排出の目標をどちらも守るなら、どの方法を選びますか？",mendOrReplaceMachine.plan.choices,[mendOrReplaceMachine.plan.answer],"160枚と140 kgの上限を両方見ます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-plan"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

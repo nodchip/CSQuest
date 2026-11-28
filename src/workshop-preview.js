@@ -1,3 +1,4 @@
+import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
@@ -5406,6 +5407,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-mend-or-replace-the-guilds-machine-life":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"同じ仕事の費用を比較する",success:"修理と交換の三年の費用を照合できました。",run:mendOrReplaceMachine.life.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-mend-or-replace-the-guilds-machine-carbon":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"電気の作り方を変えて比べる",success:"製造と使用を合わせて排出を考えられました。",run:mendOrReplaceMachine.carbon.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-mend-or-replace-the-guilds-machine-plan":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"工房の条件を同時に確かめる",success:"今回の仕事を続けられる方法が決まりました。",run:mendOrReplaceMachine.plan.run,draw:drawNoticeLogicTable},
  "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-gap":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"三つの時点でエネルギー差を比べる",success:"途中の小さい差が分かりました。",run:changeValleySlowly.gap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-time":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"四つの時間の結果を比べる",success:"設定を移す時間を変えて低い答えを調べられました。",run:changeValleySlowly.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-method":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"三つの計算手順を比べる",success:"方式を使う時の条件を分けられました。",run:changeValleySlowly.method.run,draw:drawNoticeLogicTable},
