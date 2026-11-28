@@ -1,3 +1,4 @@
+import {mobileUiAndSecurityLimits} from "./workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions.js";
 import {mobileLanguagesAndToolchains} from "./workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js";
 import {relationalAndDocumentWays} from "./workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service.js";
 import {webRequestsEventsServerless} from "./workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work.js";
@@ -14584,6 +14585,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("台帳の時刻を選ぶ計算と、端末の画面で操作を受ける処理はどのように確かめますか？",mobileLanguagesAndToolchains.observe.choices,[mobileLanguagesAndToolchains.observe.answer],"言語と実行環境"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-observe"},
    {...scenario("エミュレーターで案内が開きました。追加でどの場面を調べたいですか？",mobileLanguagesAndToolchains.review.choices,[mobileLanguagesAndToolchains.review.answer],"試験の根拠"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-review"},
+  ]},
+ 'workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions':{region:'workshop',title:"小さな案内を片手で使い、必要な場合だけ端末の情報を使おう",goal:"画面の条件と許可する情報を決め、断られた場合も使える方法を選びます。",person:'lira',
+  endingAlt:"旅人は歩きながら、小さな端末で時刻を見ます。位置の利用を断ったり、文字を大きくしたりする人も、案内を開けるようにします。",
+  intro:"旅人は歩きながら、小さな端末で時刻を見ます。位置の利用を断ったり、文字を大きくしたりする人も、案内を開けるようにします。",
+  lesson:"モバイルでは狭い画面や文字の大きさ、片手で押せる範囲、画面を離れて戻る状態を確かめます。端末の情報は必要な場面だけ許可を求め、断られた時も代替を用意します。",
+  scenarios:[
+   {...scenario("文字を大きくした狭い画面で、旅人が先に使うものをどう置きますか？",mobileUiAndSecurityLimits.observe.choices,[mobileUiAndSecurityLimits.observe.answer],"画面の条件"),operationTrial:"fpl-workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions-observe"},
+   {...scenario("近くの港だけを探したいとき、どの情報を使いますか？",mobileUiAndSecurityLimits.review.choices,[mobileUiAndSecurityLimits.review.answer],"許可と代替"),operationTrial:"fpl-workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

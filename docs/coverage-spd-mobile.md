@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | 1a | KA Core | モバイルの言語 | 検証済み | Kotlin、Swiftなどの言語で書く処理と、各OSのUI・センサーAPIへの接続を比較 |
 | 1b | KA Core | 開発環境 | 検証済み | SDK、ビルド、エミュレーター・シミュレーターと実機の確認範囲を比較 |
-| 2a | KA Core | UI の制約 | 部分 | 394で対象の大きさと間隔の固定比較。実端末・利用者は未評価。 |
-| 2b | KA Core | セキュリティの制約 | 部分 | 1323で架空の位置権限の拒否・精度・変更と手動代替を試す。実端末・OS・他のセキュリティ制約は未評価。 |
+| 2a | KA Core | UI の制約 | 検証済み | 狭い画面、文字の拡大、触れる範囲、通知や途中の画面を考えて操作を選ぶ |
+| 2b | KA Core | セキュリティの制約 | 検証済み | OSの最小権限と必要な場面での説明、拒否・取消、端末に残す情報と通信の保護を選ぶ |
 | 3a | KA Core | API によるデータへのアクセス | 部分 | 354でオフライン保留・再送、393で位置と地区窓口への要求の固定模型。実 API への接続は未評価。 |
 | 3b | KA Core | モバイル向け API 設計上の注意 | 部分 | 354で同一識別子による再送と重複の固定例。一般の設計は未評価。 |
 | 3c | KA Core | ネットワークと Web インターフェース | 部分 | 354で接続回復・応答喪失、393で圏外と 503 応答を固定模型で比較。実通信・設計は未評価。 |
@@ -68,3 +68,5 @@
 依頼393の地区窓口では、許可された模擬位置または手動地区から地区名を選び、架空の窓口に送り、固定された配達予定を受け取る。許可拒否と圏外、503 のエラー応答も比較する。実際の位置・通信・API・サーバーは使わず、取得精度、認証、保存・共有や多様なエラーは評価しない。元の依頼の達成条件には含めない。参考：[Android の位置許可](https://developer.android.com/develop/sensors-and-location/location/permissions)、[MDN の通信と応答](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)。
 
 操作、検証、評価の範囲は[持ち歩く案内を作る言語と、動きを確かめる道具を選ぼう](workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-audit.md)を参照。
+
+操作、検証、評価の範囲は[小さな案内を片手で使い、必要な場合だけ端末の情報を使おう](workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions-audit.md)を参照。
