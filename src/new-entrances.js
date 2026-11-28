@@ -1,3 +1,4 @@
+import {engineeringProtectionTradeoff} from "./workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.js";
 import {harborThreatModel} from "./workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations.js";
 import {engineeredContactPrivacy} from "./workshop-trace-a-ferry-contact-record-through-access-correction-and-retention.js";
 import {dependableFerryNotice} from "./workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.js";
@@ -14242,6 +14243,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("時刻表と名簿の図には、何を置きますか？",harborThreatModel.observe.choices,[harborThreatModel.observe.answer],"知らせの道筋"),operationTrial:"fpl-workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations-observe"},
    {...scenario("公開用の写しにも名前が残ると確認しました。何を脅威モデルに追加しますか？",harborThreatModel.review.choices,[harborThreatModel.review.answer],"要件、所見、修正"),operationTrial:"fpl-workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations-review"},
+  ]},
+ 'workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk':{region:'workshop',title:"知らせを守る二つの案を、待ち時間と残る損失で比べよう",goal:"費用・時間・残る危険を別々に比べ、条件が変わる場合も考えます。",person:'lira',
+  endingAlt:"港は最初の年に使える費用を９枚、案内が届くまでの時間を80秒以下と決めています。事故が起きた場合の損失と、その起こりやすさの見積りもあります。",
+  intro:"港は最初の年に使える費用を９枚、案内が届くまでの時間を80秒以下と決めています。事故が起きた場合の損失と、その起こりやすさの見積りもあります。",
+  lesson:"安全な設計の比較では、性能、導入や運用の費用、残る危険、必要な時期を別の条件として考えます。期待損失の前提と、見積りだけでは分からない影響を残します。",
+  scenarios:[
+   {...scenario("費用９枚以内、案内80秒以内、年の期待損失６枚以下の案はどれですか？",engineeringProtectionTradeoff.observe.choices,[engineeringProtectionTradeoff.observe.answer],"最初の年の模型"),operationTrial:"fpl-workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk-observe"},
+   {...scenario("Ａの導入には４日、Ｂには１日かかります。大雨まで２日しかない場合、何を決めますか？",engineeringProtectionTradeoff.review.choices,[engineeringProtectionTradeoff.review.answer],"急ぐときに変わる前提"),operationTrial:"fpl-workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

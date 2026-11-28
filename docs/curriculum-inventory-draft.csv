@@ -3169,7 +3169,7 @@ SEC-Crypto:学習成果:KA Core:12,SEC,SEC-Crypto,学習成果,KA Core,12,量子
 SEC-Engineering:トピック:CS Core:1,SEC,SEC-Engineering,トピック,CS Core,1,誤り・事故・攻撃下でも信頼できるシステム,検証済み,誤入力・保管事故・権限のない変更に備える条件、停止と保持、復旧を比較,coverage-sec-engineering.md,9,原典照合結果は監査記録参照
 SEC-Engineering:トピック:CS Core:2,SEC,SEC-Engineering,トピック,CS Core,2,プライバシー機能・制御の設計と導入,検証済み,見通し、管理の仕組み、必要な識別を目的に合わせ、期限と復旧した写しの扱いを選択,coverage-sec-engineering.md,10,原典照合結果は監査記録参照
 SEC-Engineering:トピック:CS Core:3,SEC,SEC-Engineering,トピック,CS Core,3,問題・状況の分析,検証済み,事業の目的、情報、届ける相手、資産の位置を選び、確認するときの情報を区別,coverage-sec-engineering.md,11,原典照合結果は監査記録参照
-SEC-Engineering:トピック:CS Core:4,SEC,SEC-Engineering,トピック,CS Core,4,時間・費用・リスク等のトレードオフ,部分,依頼328で架空の影響点と対策枠を比較。確率・時間・実際の損失や受容判断は未対応,coverage-sec-engineering.md,12,原典照合結果は監査記録参照
+SEC-Engineering:トピック:CS Core:4,SEC,SEC-Engineering,トピック,CS Core,4,時間・費用・リスク等のトレードオフ,検証済み,導入期間・予算・失う価値・許容される残余リスクを比較し、前提と見直しを選ぶ,coverage-sec-engineering.md,12,原典照合結果は監査記録参照
 SEC-Engineering:トピック:KA Core:5,SEC,SEC-Engineering,トピック,KA Core,5,要件・保護・試験・評価を含む安全な設計,部分,依頼328で３経路に対策を選び、329で２主体による修正前後の固定試験を操作。実装や実地試験は未対応,coverage-sec-engineering.md,13,原典照合結果は監査記録参照
 SEC-Engineering:トピック:KA Core:6,SEC,SEC-Engineering,トピック,KA Core,6,要件・対策・脅威・脆弱性の分析,検証済み,名簿の閲覧に関する要件、脅威、既知の設定の弱さと制御を対応づける,coverage-sec-engineering.md,14,原典照合結果は監査記録参照
 SEC-Engineering:トピック:KA Core:7,SEC,SEC-Engineering,トピック,KA Core,7,通信・物理・社会・ソフトウェア・供給網等の攻撃面,部分,依頼328は受付・通信・保管の固定例。他の攻撃面は未対応,coverage-sec-engineering.md,15,原典照合結果は監査記録参照
@@ -3179,7 +3179,7 @@ SEC-Engineering:トピック:KA Core:10,SEC,SEC-Engineering,トピック,KA Core
 SEC-Engineering:トピック:KA Core:11,SEC,SEC-Engineering,トピック,KA Core,11,信頼できる計算環境：信頼の基点、署名、仮想化等,部分,依頼258で構成証明の固定例。他の機構や実際の信頼性は未対応,coverage-sec-engineering.md,19,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:CS Core:1,SEC,SEC-Engineering,学習成果,CS Core,1,システムの脅威モデルを作成,ゲーム内の代替評価を検証済み,固定図へ主体、資産、境界、脅威、制御、残る弱点を一組ずつ置く,coverage-sec-engineering.md,25,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:CS Core:2,SEC,SEC-Engineering,学習成果,CS Core,2,指定された状況を分析し安全な解決策を考える,ゲーム内の代替評価を検証済み,雨と通信断、異常な変更要求、利用者の必要から、継続する案内と停止する更新を選ぶ,coverage-sec-engineering.md,26,原典照合結果は監査記録参照
-SEC-Engineering:学習成果:CS Core:3,SEC,SEC-Engineering,学習成果,CS Core,3,性能・リスク・費用を比較,部分,依頼328で架空の影響点と枠の比較。性能や実測は未対応,coverage-sec-engineering.md,27,原典照合結果は監査記録参照
+SEC-Engineering:学習成果:CS Core:3,SEC,SEC-Engineering,学習成果,CS Core,3,性能・リスク・費用を比較,ゲーム内の代替評価を検証済み,年の確率と損失額から期待損失を計算し、案内の時間と導入費を照合,coverage-sec-engineering.md,27,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:KA Core:4,SEC,SEC-Engineering,学習成果,KA Core,4,要件を満たす対策を設計,部分,依頼328で提示済みの３対策を選択。独自設計は未評価,coverage-sec-engineering.md,28,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:KA Core:5,SEC,SEC-Engineering,学習成果,KA Core,5,対策の有効性を評価,部分,依頼328は効果を仮定して未対策の経路を表示し、329は設定修正前後の固定試験を実施。実際の検証は未対応,coverage-sec-engineering.md,29,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:KA Core:6,SEC,SEC-Engineering,学習成果,KA Core,6,脆弱性を特定し軽減,部分,依頼328・329の露出経路と対策、805の認証時の番号変更と失効を固定模型で試す。実システムは未対応,coverage-sec-engineering.md,30,原典照合結果は監査記録参照

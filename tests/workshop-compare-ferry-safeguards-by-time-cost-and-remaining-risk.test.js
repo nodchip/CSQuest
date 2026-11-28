@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {engineeringProtectionTradeoff} from '../src/workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.js';
+import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
+
+test('各場面の根拠と選択結果を照合する',()=>{
+ const trials=engineeringProtectionTradeoff;
+ assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["20％×100枚＝20枚","５％×100枚＝５枚","10％×80枚＝８枚"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["大雨までＡを完全には導入できない","代替の案内と確認。残る危険と期限を責任者へ示す","導入後に新しい条件で待ち時間、復旧と停止時の記録を確認"]);
+});
+
+test('依頼の開放条件とゲームの全判定を照合する',()=>{
+ const id='workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk';
+ const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-sec-engineering')?.available.includes(id)??false;
+ assert.equal(visible(["workshop-trace-a-ferry-contact-record-through-access-correction-and-retention"]),false);
+ assert.equal(visible(["workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations"]),true);
+ assert.equal(newEntrances[id].scenarios.length,2);
+ Object.values(engineeringProtectionTradeoff).forEach((trial,i)=>{
+  const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];
+  assert.equal(trial.run(answer).ok,true);
+  for(const choice of [answer,[],[0],[1],[2],[3],answer.slice(1),[...answer].reverse(),[answer[0],answer[0]]]){
+   assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
+  }
+ });
+});
