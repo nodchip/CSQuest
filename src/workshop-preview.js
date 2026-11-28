@@ -1,3 +1,4 @@
+import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
 import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
 import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
 import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
@@ -5757,6 +5758,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-align":{button:'workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-trial',label:"この判断を試す",success:"動作の位相を合わせ、同じ地面や向きへ座標を直します。接地する足の動きを確かめ、足が床を滑る場合を見つけます。",run:layerRecordedSteps.align.run,reference:layerRecordedSteps.align.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-overlay":{button:'workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-trial',label:"この判断を試す",success:"20×0.75＋60×0.25＝30。腕だけに+10°を足します。向きが別の軸のときは、同じ軸の角度を足す式ではなく、回転を扱う必要があります。",run:layerRecordedSteps.overlay.run,reference:layerRecordedSteps.overlay.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-blend":{button:'workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-trial',label:"この判断を試す",success:"差分をそれぞれの重みで掛けて足します。0.4×0.5＋0.2×0.25＝0.25です。",run:correctiveShapes.blend.run,reference:correctiveShapes.blend.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-poseCorrect":{button:'workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-trial',label:"この判断を試す",success:"関節の姿勢から補正形状を選びます。角度45°は二つの見本の中間なので、補正量も半分です。",run:correctiveShapes.poseCorrect.run,reference:correctiveShapes.poseCorrect.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-linearSkin":{button:'workshop-keep-a-sleeve-round-while-two-joints-twist-trial',label:"この判断を試す",success:"線形ブレンドでは、骨ごとに変換した点を重み付きで足します。二つの点を直線でつなぐため、回転軸に近づくことがあります。",run:twistedSleeveBlends.linearSkin.run,reference:twistedSleeveBlends.linearSkin.reference,draw:drawNoticeLogicTable},

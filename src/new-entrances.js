@@ -1,3 +1,4 @@
+import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
 import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
 import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
 import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
@@ -11352,6 +11353,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("基準の顔に二つの変化を重ねると、目の下の点はどこに来ますか？",correctiveShapes.blend.choices,[correctiveShapes.blend.answer],"目の下の点について、基準の顔と差分が二つ"),operationTrial:"fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-blend"},
    {...scenario("ひじを45°曲げた姿勢だけに適用される横の補正量はどれですか？",correctiveShapes.poseCorrect.choices,[correctiveShapes.poseCorrect.answer],"ひじの内側にできるへこみを直す"),operationTrial:"fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-poseCorrect"},
+  ]},
+ 'workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish':{region:'workshop',title:"二つの足取りを合わせ、腕の動きだけ原画で足そう",goal:"足が同じ段階にある場面を選んでつなぎ、腕の範囲だけに原画の動きを足します。",person:'lira',
+  endingAlt:"床に足の位置を残しながら、精霊の腕の形を足す舞台係",
+  intro:"精霊のゆっくりした足取りを、少し速い足取りへつなぎます。演出では途中で腕だけを上げたいと頼まれました。",
+  lesson:"動作のクリップを混ぜるときは、特徴の時刻と場所、体の向きを合わせます。同じ足が着く時期を使うと、切り替えた後の足の滑りを減らせます。キーフレームを記録に重ねる方法では、変えたい部位を指定して差分を加えるか、別の値に置き換えます。",
+  scenarios:[
+   {...scenario("二つの記録を混ぜる前に、どの場面と位置を合わせますか？",layerRecordedSteps.align.choices,[layerRecordedSteps.align.answer],"異なる場所で記録した歩きの合成"),operationTrial:"fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-align"},
+   {...scenario("二つの角度の記録を混ぜ、手描きの調整で腕だけ10°足すとどうなりますか？",layerRecordedSteps.overlay.choices,[layerRecordedSteps.overlay.answer],"同じ軸の腕の角度を重ねる時刻"),operationTrial:"fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-overlay"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
