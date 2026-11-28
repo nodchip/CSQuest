@@ -1,3 +1,4 @@
+import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
@@ -7999,6 +8000,15 @@ export const newEntrances={
    {...scenario("書き口は一つ開いていて、いま読み口に何もありません。どう判断しますか？",pipeReadStates.empty.choices,[pipeReadStates.empty.answer],"後から書き込まれる可能性を考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-empty"},
    {...scenario("上限16バイトで、ABCの3バイトが届きました。どう扱いますか？",pipeReadStates.read.choices,[pipeReadStates.read.answer],"上限と、実際の読取りの長さを見ます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-read"},
    {...scenario("最後の書き口が閉じました。すでに届いたABCが残っているときはどうしますか？",pipeReadStates.eof.choices,[pipeReadStates.eof.answer],"残りの情報と、その次の読取りを順に考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof"},
+  ]},
+ 'workshop-put-each-kind-of-tag-near-the-work-that-uses-it':{region:'workshop',title:"使う記録を計算する場所の近くに置けました",goal:"装置間の転送、記録の並べ方、キャッシュの共有範囲を比べよう。",person:'lira',
+  endingAlt:"大きな棚と小さな作業棚を前に、係が重さの札だけを順に並べ、別の計算機へ運んでいる。",
+  intro:"工房はたくさんの荷札から重さを集計します。別の計算機の記憶に何を置くか、どの順で並べるかを決めましょう。",
+  lesson:"同じメモリを共有する場合と、別の装置のメモリに明示的に転送する場合があります。近い値を続けて使うときは、値の配置も負担に関わります。共有キャッシュ行に別々の変数を置くと、異なる値への書込みでも写しの更新が重なる場合があります。必要な転送を減らし、独立した計算と転送を重ねる設計も考えられます。",
+  scenarios:[
+   {...scenario("別の記憶を持つ GPU で同じ入力への処理を続けます。入力をどこに置きますか？",layoutNearWork.memory.choices,[layoutNearWork.memory.answer],"必要な時に、どの装置から読めるか確認します。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory"},
+   {...scenario("得たいのは重さだけです。四件の重さを連続して読みたいなら、どちらの配置にしますか？",layoutNearWork.layout.choices,[layoutNearWork.layout.answer],"重さだけの列を作った場合と比べます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-layout"},
+   {...scenario("二人が別々の値を書きます。どちらの位置なら同じキャッシュ行に書きますか？",layoutNearWork.lines.choices,[layoutNearWork.lines.answer],"値の位置を64バイトごとの範囲に分けます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-lines"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

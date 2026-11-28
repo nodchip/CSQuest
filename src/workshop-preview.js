@@ -1,3 +1,4 @@
+import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
@@ -5424,6 +5425,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory":{button:'workshop-put-each-kind-of-tag-near-the-work-that-uses-it-trial',label:"異なるメモリ間で必要なものを転送する",success:"入力を使う場所に置けました。",run:layoutNearWork.memory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-layout":{button:'workshop-put-each-kind-of-tag-near-the-work-that-uses-it-trial',label:"使う項目が近くなるよう配置する",success:"重さを連続した場所に並べました。",run:layoutNearWork.layout.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-lines":{button:'workshop-put-each-kind-of-tag-near-the-work-that-uses-it-trial',label:"変数とキャッシュ行の共有を区別する",success:"共有の範囲による影響を見つけられました。",run:layoutNearWork.lines.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-chute-until-all-its-writers-have-left-empty":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"いま読めない状態と終わりを区別する",success:"受け渡しが続く状態を見分けられました。",run:pipeReadStates.empty.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-chute-until-all-its-writers-have-left-read":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"短い読み取りの結果を使う",success:"届いた3バイトを処理できました。",run:pipeReadStates.read.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"入力の内容を読み切って終わりを確かめる",success:"残りを読んでから終了できました。",run:pipeReadStates.eof.run,draw:drawNoticeLogicTable},
