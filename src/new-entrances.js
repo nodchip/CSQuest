@@ -1,3 +1,4 @@
+import {webLanguageRoles} from "./workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer.js";
 import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
 import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
 import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
@@ -14458,6 +14459,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("外の保管庫を使うと、港ではどの仕事が引き続き必要ですか？",harborCloudOutsourcing.observe.choices,[harborCloudOutsourcing.observe.answer],"委託で変わる役割"),operationTrial:"fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-observe"},
    {...scenario("港の通信が長く止まり、将来は別の保管庫へ移るかもしれません。何を試しますか？",harborCloudOutsourcing.review.choices,[harborCloudOutsourcing.review.answer],"依存する条件"),operationTrial:"fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-review"},
+  ]},
+ 'workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer':{region:'workshop',title:"港の案内の見出し、見た目、操作、受付の処理を分担しよう",goal:"HTML、CSS、JavaScript、PHPなどを、必要な役割に合わせて選びます。",person:'lira',
+  endingAlt:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
+  intro:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
+  lesson:"Web では、文書の意味、表示、操作、サーバー側の処理を分けて考えます。JavaScriptはブラウザーとサーバーの両方で使われることがあり、PHPのような言語も受付側の処理に使えます。",
+  scenarios:[
+   {...scenario("見出しを作り、広さに合わせて配置を変え、ボタンで表示する便を変えるときに何を使いますか？",webLanguageRoles.observe.choices,[webLanguageRoles.observe.answer],"ブラウザーで使う材料"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe"},
+   {...scenario("旅人が人数を選んで送りました。空席を確定する処理はどこで行いますか？",webLanguageRoles.review.choices,[webLanguageRoles.review.answer],"画面と受付"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

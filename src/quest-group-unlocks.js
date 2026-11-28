@@ -147,7 +147,8 @@ const chains={
   ['curriculum-sec-crypto'],
   ['curriculum-sec-engineering'],
   ['curriculum-sec-forensics'],
-  ['curriculum-sec-governance']
+  ['curriculum-sec-governance'],
+  ['curriculum-spd-web']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

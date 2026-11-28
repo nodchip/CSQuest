@@ -3792,7 +3792,7 @@ SPD-SEP/Web:学習成果:Non-core:2,SPD,SPD-SEP/Web,学習成果,Non-core,2,日�
 SPD-SEP/Web:学習成果:Non-core:3,SPD,SPD-SEP/Web,学習成果,Non-core,3,モバイルの普及と仕事・生活の両立,未照合,対応例を要照合。,coverage-spd-sep-web.md,25,原典照合結果は監査記録参照
 SPD-SEP/Web:学習成果:Non-core:4,SPD,SPD-SEP/Web,学習成果,Non-core,4,モバイルと健康管理・医療サービス,未照合,対応例を要照合。,coverage-spd-sep-web.md,26,原典照合結果は監査記録参照
 SPD-SEP/Web:学習成果:Non-core:5,SPD,SPD-SEP/Web,学習成果,Non-core,5,モバイルアプリと国連の持続可能性目標,未照合,対応例を要照合。,coverage-spd-sep-web.md,27,原典照合結果は監査記録参照
-SPD-Web:トピック:KA Core:1,SPD,SPD-Web,トピック,KA Core,1,Web の言語,部分,1289で HTML の見出し、CSS の装飾、JavaScript の操作への反応を固定例で比較。PHP や実際の言語記述・他の使い方は未評価。,coverage-spd-web.md,9,原典照合結果は監査記録参照
+SPD-Web:トピック:KA Core:1,SPD,SPD-Web,トピック,KA Core,1,Web の言語,検証済み,HTMLの意味と組立て、CSSの配置・状態、ブラウザーのJavaScript、サーバー側のPHP等の層と役割を選択,coverage-spd-web.md,9,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:2-本体,SPD,SPD-Web,トピック,KA Core,2-本体,Web プラットフォーム・フレームワーク,未照合,フレームワークやメタフレームワークの役割を要照合。,coverage-spd-web.md,10,原典照合結果は監査記録参照・番号を要確認
 SPD-Web:トピック:KA Core:2a,SPD,SPD-Web,トピック,KA Core,2a,プラットフォームとクラウド,未照合,実サービス・フレームワークとの対応を要照合。,coverage-spd-web.md,11,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:2b,SPD,SPD-Web,トピック,KA Core,2b,API と Web Components,部分,62で受付と再送、803で画面・受付・台帳の役割を操作。実 API と Web Components は未評価。,coverage-spd-web.md,12,原典照合結果は監査記録参照
