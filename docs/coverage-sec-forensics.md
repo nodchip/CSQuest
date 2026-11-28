@@ -10,7 +10,7 @@
 | 2 | KA Core | 調査を支えるシステム設計 | 検証済み | 必要な項目と時刻、連続番号、アクセス制限、別の保管先を組み、本人情報の範囲を選ぶ |
 | 3 | KA Core | OS・ファイル・アプリ・Web・ネットワーク・モバイル・DB 等の調査 | 検証済み | 各層の出所と時刻、保存範囲、違う記録の識別子を比較し、推測と観測を区別 |
 | 4 | KA Core | 調査への妨害と防止 | 検証済み | 欠落、時刻の食い違い、変更の所見を識別し、独立したログと照合値の保護を選択 |
-| 5 | KA Core | インシデント対応の過程 | 部分 | 362で固定の窓口停止と未確認事項を分類。実際の対応過程は未評価。 |
+| 5 | KA Core | インシデント対応の過程 | 検証済み | 準備から検知・分析、封じ込め、原因対処、検証された復旧、学びの反映を選ぶ |
 | 6 | KA Core | 証拠規則と法域差 | 未照合 | 対応教材を要照合。法域別判断は評価しない。 |
 | 7 | KA Core | 証拠の保護・管理・保管の連鎖・報告・証言 | 部分 | 286の２件の受け渡しと照合。法的要件、全工程や証言は未評価。 |
 
@@ -48,3 +48,5 @@
 操作、検証、評価の範囲は[持ち歩く道具の記録を、許された方法で保全しよう](workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-audit.md)を参照。
 
 操作、検証、評価の範囲は[帳面の抜けを見つけ、別に保っていた記録と照らそう](workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-audit.md)を参照。
+
+操作、検証、評価の範囲は[案内の異常を確認し、影響を広げずに受付を戻そう](workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service-audit.md)を参照。

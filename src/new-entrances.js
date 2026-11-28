@@ -1,3 +1,4 @@
+import {harborIncidentResponse} from "./workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service.js";
 import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js";
 import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
 import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
@@ -14359,6 +14360,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("番号２が抜け、別の記録には同じ頃の観測があります。どこまで分かりますか？",defendEvidenceIntegrity.observe.choices,[defendEvidenceIntegrity.observe.answer],"調査中の所見"),operationTrial:"fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-observe"},
    {...scenario("次から帳面に抜けがあることを見つけやすくするにはどうしますか？",defendEvidenceIntegrity.review.choices,[defendEvidenceIntegrity.review.answer],"記録を守る仕組み"),operationTrial:"fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-review"},
+  ]},
+ 'workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service':{region:'workshop',title:"案内の異常を確認し、影響を広げずに受付を戻そう",goal:"確認、影響の抑制、復旧、次への改善の順を選びます。",person:'lira',
+  endingAlt:"港のいくつかの掲示が急に止まりました。あらかじめ決めた連絡、紙の案内、調べるために保全する記録があります。",
+  intro:"港のいくつかの掲示が急に止まりました。あらかじめ決めた連絡、紙の案内、調べるために保全する記録があります。",
+  lesson:"インシデント対応は、準備した条件で異常を見つけ、分析して影響を抑え、確認した状態へ復旧する過程です。記録した結果を使い、次の対策や対応を見直します。",
+  scenarios:[
+   {...scenario("掲示が止まったと連絡を受けました。初めに何をしますか？",harborIncidentResponse.observe.choices,[harborIncidentResponse.observe.answer],"停止と初動"),operationTrial:"fpl-workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service-observe"},
+   {...scenario("影響を受けた場所を確認して修理できました。いつ通常の運用へ戻しますか？",harborIncidentResponse.review.choices,[harborIncidentResponse.review.answer],"復旧とその後"),operationTrial:"fpl-workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

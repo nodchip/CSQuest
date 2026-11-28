@@ -3188,7 +3188,7 @@ SEC-Forensics:トピック:KA Core:1,SEC,SEC-Forensics,トピック,KA Core,1,�
 SEC-Forensics:トピック:KA Core:2,SEC,SEC-Forensics,トピック,KA Core,2,調査を支えるシステム設計,検証済み,必要な項目と時刻、連続番号、アクセス制限、別の保管先を組み、本人情報の範囲を選ぶ,coverage-sec-forensics.md,10,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:3,SEC,SEC-Forensics,トピック,KA Core,3,OS・ファイル・アプリ・Web・ネットワーク・モバイル・DB 等の調査,検証済み,各層の出所と時刻、保存範囲、違う記録の識別子を比較し、推測と観測を区別,coverage-sec-forensics.md,11,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:4,SEC,SEC-Forensics,トピック,KA Core,4,調査への妨害と防止,検証済み,欠落、時刻の食い違い、変更の所見を識別し、独立したログと照合値の保護を選択,coverage-sec-forensics.md,12,原典照合結果は監査記録参照
-SEC-Forensics:トピック:KA Core:5,SEC,SEC-Forensics,トピック,KA Core,5,インシデント対応の過程,部分,362で固定の窓口停止と未確認事項を分類。実際の対応過程は未評価。,coverage-sec-forensics.md,13,原典照合結果は監査記録参照
+SEC-Forensics:トピック:KA Core:5,SEC,SEC-Forensics,トピック,KA Core,5,インシデント対応の過程,検証済み,準備から検知・分析、封じ込め、原因対処、検証された復旧、学びの反映を選ぶ,coverage-sec-forensics.md,13,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:6,SEC,SEC-Forensics,トピック,KA Core,6,証拠規則と法域差,未照合,対応教材を要照合。法域別判断は評価しない。,coverage-sec-forensics.md,14,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:7,SEC,SEC-Forensics,トピック,KA Core,7,証拠の保護・管理・保管の連鎖・報告・証言,部分,286の２件の受け渡しと照合。法的要件、全工程や証言は未評価。,coverage-sec-forensics.md,15,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:1,SEC,SEC-Forensics,学習成果,KA Core,1,デジタル調査と実施方法の説明,ゲーム内の代替評価を検証済み,範囲、取得、保全、分析、結果を、元の記録を変えずに進める手順へ対応,coverage-sec-forensics.md,21,原典照合結果は監査記録参照
