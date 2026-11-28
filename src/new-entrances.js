@@ -1,3 +1,4 @@
+import {teamModeRiskAndRecoveryPlan} from "./workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams.js";
 import {communicateWithSponsorCustomerAndUsers} from "./workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users.js";
 import {includeDifferentPeopleInTeamReview} from "./workshop-remove-barriers-so-more-guild-members-can-review-a-change.js";
 import {meetingAgendaAndDependentWork} from "./workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule.js";
@@ -12771,6 +12772,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("相手ごとにどんな情報を伝え、どんな判断を聞きますか？",communicateWithSponsorCustomerAndUsers.observe.choices,[communicateWithSponsorCustomerAndUsers.observe.answer],"工房の外の関係者"),operationTrial:"fpl-workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users-observe"},
    {...scenario("管理側の希望と旅人の必要が違うとき、どう調べ誰と決めますか？",communicateWithSponsorCustomerAndUsers.review.choices,[communicateWithSponsorCustomerAndUsers.review.answer],"要望が違ったとき"),operationTrial:"fpl-workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users-review"},
+  ]},
+ 'workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams':{region:'workshop',title:"仲間が別の場所で働くとき、連絡が切れても続けられるようにしよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"工房の作業には、同じ場所、離れた場所、両方の混ざった会議、仮想の広場などがあります。どこが止まると困るかを調べます。",
+  intro:"工房の作業には、同じ場所、離れた場所、両方の混ざった会議、仮想の広場などがあります。どこが止まると困るかを調べます。",
+  lesson:"対面、分散、混合、仮想チームでは、声や資料の伝わり方、発言や参加の条件、引継ぎの失敗が異なります。止まる箇所を調べ、代わりの経路や担当、決定を確かめ直す方法を用意し、復旧後に改善します。",
+  scenarios:[
+   {...scenario("仕事をする場所や時間が違うと、どんな問題が起きますか？",teamModeRiskAndRecoveryPlan.observe.choices,[teamModeRiskAndRecoveryPlan.observe.answer],"働き方の違いと問題"),operationTrial:"fpl-workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams-observe"},
+   {...scenario("仮想の相談で接続が切れたら、どう続けて何を学びますか？",teamModeRiskAndRecoveryPlan.review.choices,[teamModeRiskAndRecoveryPlan.review.answer],"仮想空間で相談中に接続が途切れた"),operationTrial:"fpl-workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
