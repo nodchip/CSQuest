@@ -1,3 +1,4 @@
+import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
@@ -9650,6 +9651,15 @@ export const newEntrances={
    {...scenario("霧の状態と、観測として届く鐘をどんな確率でつなぎますか？",twoDayHiddenWeatherCases.model.choices,[twoDayHiddenWeatherCases.model.answer],"霧があるか直接は見えず、鐘の記録を聞く"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-model"},
    {...scenario("二日目に鐘が鳴らなかったとき、二日目の霧の見込みをどう更新しますか？",twoDayHiddenWeatherCases.filter.choices,[twoDayHiddenWeatherCases.filter.answer],"一日目に鐘あり、二日目に鐘なしと記録した"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-filter"},
    {...scenario("二日目の観測から一日目の見込みを変えるとき、今の推定と何が違いますか？",twoDayHiddenWeatherCases.smoothing.choices,[twoDayHiddenWeatherCases.smoothing.answer],"二日目の観測を使って、一日目の天気も考え直す"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-smoothing"},
+  ]},
+ 'workshop-ask-what-five-guaranteed-crates-are-worth':{region:'workshop',title:"同じ平均の二つの舟を、運ぶ人の選好から比べられました",goal:"起こりうる箱数を効用に直し、確率を掛けた結果と、選ぶ人の希望を照らしましょう。",person:'lira',
+  endingAlt:"船着き場で、係が大きさの異なる舟と運ぶ荷物を並べて相談しています。",
+  intro:"荷物を必ず五箱運ぶ方法と、十箱を運べるか一箱も運べないかの方法があります。平均と、各結果をどのくらい望むかを分けて決めます。",
+  lesson:"効用関数は、あり得る結果をどれだけ望むかを数で表します。各結果の効用に起こる確率を掛けて足すと、平均の数が同じ選択肢でも違いが見えることがあります。",
+  scenarios:[
+   {...scenario("平均の箱数と起こる結果の幅は、二つの舟でどう違いますか？",supplyLotteryUtilityCases.lottery.choices,[supplyLotteryUtilityCases.lottery.answer],"確実に五箱を運ぶ方法と、十箱を狙う方法"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-lottery"},
+   {...scenario("箱数の平方根を効用としたとき、どちらの期待効用が高いですか？",supplyLotteryUtilityCases.utility.choices,[supplyLotteryUtilityCases.utility.answer],"少なくとも数箱を届かせる価値を重く見る"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-utility"},
+   {...scenario("なぜその舟を選んだかを、確率と選好を使ってどう伝えますか？",supplyLotteryUtilityCases.explain.choices,[supplyLotteryUtilityCases.explain.answer],"別の担当に、どの舟を選んだ理由を伝える"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-explain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

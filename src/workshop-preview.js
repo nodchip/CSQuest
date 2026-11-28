@@ -1,3 +1,4 @@
+import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
@@ -5587,6 +5588,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-lottery":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"平均という一つの尺度では同点ですが、各結果をどう望むかで評価を変えられます。",run:supplyLotteryUtilityCases.lottery.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-utility":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"それぞれの結果を効用に直してから、起きる確率を掛けて足します。",run:supplyLotteryUtilityCases.utility.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-explain":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"同じ見込みでも、どの結果をどれだけ望むかで最適な選択が変わることがあります。",run:supplyLotteryUtilityCases.explain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-model":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"隠れた天気の変化と、そこから観測が出る規則を分けます。",run:twoDayHiddenWeatherCases.model.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-filter":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"遷移で予測し、その日の観測で正規化する二つの操作を使います。",run:twoDayHiddenWeatherCases.filter.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-smoothing":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"後の情報を使う平滑化と、今までの情報で調べるフィルタリングを区別します。",run:twoDayHiddenWeatherCases.smoothing.run,draw:drawNoticeLogicTable},
