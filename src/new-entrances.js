@@ -1,3 +1,4 @@
+import {repeatPseudoRandomValidationTests} from "./workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range.js";
 import {estimateRemainingBugCountsFromTwoModels} from "./workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors.js";
 import {automateBoundedTrialsAndFaultLogging} from "./workshop-automate-bounded-input-tests-and-log-failures-for-replay.js";
 import {compareAnalysisAndFaultIsolationTools} from "./workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools.js";
@@ -13437,6 +13438,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("過去の密度と埋込み法から、どの数量を推定しますか？",estimateRemainingBugCountsFromTwoModels.observe.choices,[estimateRemainingBugCountsFromTwoModels.observe.answer],"二つの架空の見積もり"),operationTrial:"fpl-workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors-observe"},
    {...scenario("この見積もりからどこまで判断し、何を別に調べますか？",estimateRemainingBugCountsFromTwoModels.review.choices,[estimateRemainingBugCountsFromTwoModels.review.answer],"試験を続けるか決める根拠"),operationTrial:"fpl-workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors-review"},
+  ]},
+ 'workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range':{region:'workshop',title:"試す数を変えながら、同じ失敗をもう一度調べられるようにしよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は決まった範囲の数を疑似乱数で選びます。どの数を出したか、同じ条件で取り直すには何が必要か調べます。",
+  intro:"工房は決まった範囲の数を疑似乱数で選びます。どの数を出したか、同じ条件で取り直すには何が必要か調べます。",
+  lesson:"疑似乱数を使う試験では、種・生成の方法・入力範囲と回数を記録します。再現するために問題が出た具体的な入力を残し、決めて確認する境界試験と組み合わせます。",
+  scenarios:[
+   {...scenario("同じ列をもう一度得るには、どんな記録が必要ですか？",repeatPseudoRandomValidationTests.observe.choices,[repeatPseudoRandomValidationTests.observe.answer],"Pythonで実際に得た試験用の列"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-observe"},
+   {...scenario("疑似乱数の試験と固定の境界は、どのように使い分けますか？",repeatPseudoRandomValidationTests.review.choices,[repeatPseudoRandomValidationTests.review.answer],"試験に組み合わせるもの"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
