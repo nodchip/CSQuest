@@ -1,3 +1,4 @@
+import {robotSensePlanAct} from "./workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application.js";
 import {robotPlatformChoice} from "./workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move.js";
 import {mobileAsynchronousNoticeCallbacks} from "./workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close.js";
 import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
@@ -14702,6 +14703,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ場所で箱を一つずつ持ち上げる作業と、棚まで札を運ぶ作業にどの機器を使いますか？",robotPlatformChoice.observe.choices,[robotPlatformChoice.observe.answer],"場所と必要な動き"),operationTrial:"fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-observe"},
    {...scenario("小さな車を別の床でも使いたいとき、何を確認しますか？",robotPlatformChoice.review.choices,[robotPlatformChoice.review.answer],"選んだ基盤の条件"),operationTrial:"fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-review"},
+  ]},
+ 'workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application':{region:'workshop',title:"床の印を測り、小さな車にどう知らせるか決めよう",goal:"測る部品、判断、動く部品の入出力を結びつけます。",person:'lira',
+  endingAlt:"小さな運び車の模型は、床の印を測り、動くか止まるかを決めます。決まった印を見つけたら、道具が分かるように灯りを点けます。",
+  intro:"小さな運び車の模型は、床の印を測り、動くか止まるかを決めます。決まった印を見つけたら、道具が分かるように灯りを点けます。",
+  lesson:"ロボットは、センサーで観測し、組込みの計算機で判断し、動く部品に指示します。動いた後も観測を続け、状態が分からない場合の止め方を決めます。",
+  scenarios:[
+   {...scenario("車のどの部品が印を知り、どの部品が灯りを点けますか？",robotSensePlanAct.observe.choices,[robotSensePlanAct.observe.answer],"測る、判断する、動かす"),operationTrial:"fpl-workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-observe"},
+   {...scenario("床が暗く、印があるか分かりません。どう動く設計にしますか？",robotSensePlanAct.review.choices,[robotSensePlanAct.review.answer],"この模型の三条件"),operationTrial:"fpl-workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

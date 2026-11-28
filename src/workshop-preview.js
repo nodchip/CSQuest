@@ -1,3 +1,4 @@
+import {robotSensePlanAct} from "./workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application.js";
 import {robotPlatformChoice} from "./workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move.js";
 import {mobileAsynchronousNoticeCallbacks,drawOutOfOrderNoticeCallbacks} from "./workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close.js";
 import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
@@ -6127,6 +6128,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-observe":{button:'workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-trial',label:"この判断を試す",success:"センサーの観測、計算した指示と実際の動きは別の段階です。",run:robotSensePlanAct.observe.run,reference:robotSensePlanAct.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-review":{button:'workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application-trial',label:"この判断を試す",success:"動かす条件と止める条件を決め、どの入力でも結果を確認します。",run:robotSensePlanAct.review.run,reference:robotSensePlanAct.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-observe":{button:'workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-trial',label:"この判断を試す",success:"作業に必要な位置、動ける範囲、持つ道具と、機器の種類を結びつけます。",run:robotPlatformChoice.observe.run,reference:robotPlatformChoice.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-review":{button:'workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-trial',label:"この判断を試す",success:"機器の種類と、具体的な床や制御の条件を合わせて確かめます。",run:robotPlatformChoice.review.run,reference:robotPlatformChoice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-observe":{button:'workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-trial',label:"この判断を試す",success:"今の選択と同じ依頼の返事だけを画面へ反映します。",run:mobileAsynchronousNoticeCallbacks.observe.run,reference:mobileAsynchronousNoticeCallbacks.observe.reference,draw:drawOutOfOrderNoticeCallbacks},
