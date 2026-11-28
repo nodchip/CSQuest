@@ -1,3 +1,4 @@
+import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
 import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
 import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
 import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
@@ -5652,6 +5653,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-touch":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"固有感覚は自分の関節の状態などを表します。触覚は、外の物に触れたことや押された場所を表します。",run:WorkshopSensoryTransforms.touch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-map":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"触覚から二次元の絵に変えるときは、強さに加えて、どの区画が押されたかも移せます。",run:WorkshopSensoryTransforms.map.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-tone":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"触覚を絵にする方法と、視覚を音にする方法では、何を残したいかを先に決めます。使う人に分かるかは別に確かめます。",run:WorkshopSensoryTransforms.tone.run,draw:drawNoticeLogicTable},
  "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-tasks":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"何が鳴ったか、何と話したか、誰の声かでは欲しい答えが違います。発話のない音にも種類があります。",run:WorkshopAudioTasks.tasks.run,draw:drawNoticeLogicTable},
  "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-signal":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"元の波形は同じでも、目標に合わせて残す特徴と処理の順番を選びます。",run:WorkshopAudioTasks.signal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-missing":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"三つの仕事で使える手掛かりと確からしさは異なります。同じ録音でも分かった項目だけを確定します。",run:WorkshopAudioTasks.missing.run,draw:drawNoticeLogicTable},
