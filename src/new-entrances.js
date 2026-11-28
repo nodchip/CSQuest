@@ -1,3 +1,4 @@
+import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
 import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
 import {combineNoticeChannelsForGroups} from "./workshop-combine-live-and-recorded-notices-with-a-paper-copy.js";
 import {doorNoticeSamplingAndUniversalDesign} from "./workshop-review-a-small-sample-and-design-route-information-for-more-people.js";
@@ -12184,6 +12185,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("中央の連絡が止まったとき、どの連絡路を足すと届きますか？",relayGraphAndSharedUpdates.observe.choices,[relayGraphAndSharedUpdates.observe.answer],"誰と誰が直接連絡できるか"),operationTrial:"fpl-workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-observe"},
    {...scenario("接続が戻ったら、別々の修正をどうまとめますか？",relayGraphAndSharedUpdates.review.choices,[relayGraphAndSharedUpdates.review.answer],"接続が戻ったときの２つの編集"),operationTrial:"fpl-workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-review"},
+  ]},
+ 'workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures':{region:'workshop',title:"集いの相談を受け取り、精霊の身振りや文字で調整しよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"精霊を介して旅人が同じ広場に集まりました。合図と相談が必要な人に届く仕組みを考えます。",
+  intro:"精霊を介して旅人が同じ広場に集まりました。合図と相談が必要な人に届く仕組みを考えます。",
+  lesson:"オンライン共同体の運営では、規則、相談、確認の範囲と見直しの仕方を共有します。仮想世界のアバターは身振りで意思を伝えられます。文字と記録も用意すると、その合図を見られない人や後から参加する人が用件を確認できます。",
+  scenarios:[
+   {...scenario("相談を受けたとき、だれが情報を扱い、どう返事をしますか？",moderateAndSignalInVirtualGathering.observe.choices,[moderateAndSignalInVirtualGathering.observe.answer],"広場を使う人からの相談"),operationTrial:"fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-observe"},
+   {...scenario("仮想広場の合図を、見え方や接続の違う人にどう届けますか？",moderateAndSignalInVirtualGathering.review.choices,[moderateAndSignalInVirtualGathering.review.answer],"共有空間での案内"),operationTrial:"fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

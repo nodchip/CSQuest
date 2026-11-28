@@ -2137,8 +2137,8 @@ HCI-User:トピック:KA Core:5b,HCI,HCI-User,トピック,KA Core,5b,同期的�
 HCI-User:トピック:KA Core:5c,HCI,HCI-User,トピック,KA Core,5c,非同期の集団通信,検証済み,後から閲覧可能な決定記録と更新方法を選ぶ,coverage-hci-user.md,39,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5d,HCI,HCI-User,トピック,KA Core,5d,社会的計算・ソーシャルネットワーク分析,検証済み,４点の連絡網から関節点と経路を選び、モデルの意味を区別,coverage-hci-user.md,40,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5e,HCI,HCI-User,トピック,KA Core,5e,オンライン協働,検証済み,共通版を基準に衝突を整理し、関係者が内容を確かめる案を選ぶ,coverage-hci-user.md,41,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:5f,HCI,HCI-User,トピック,KA Core,5f,社会的調整とオンライン共同体,部分,1209 で架空の掲示板への相談、限定共有、確認と再確認をたどる。実際の運営や対応の妥当性は未評価。,coverage-hci-user.md,42,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:5g,HCI,HCI-User,トピック,KA Core,5g,アバター・キャラクター・仮想世界,部分,1178 で共有仮想空間の精霊の身振りと文字の伝達を固定条件で比較。実際の利用者や仮想世界全般は未評価。,coverage-hci-user.md,43,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:5f,HCI,HCI-User,トピック,KA Core,5f,社会的調整とオンライン共同体,検証済み,共同体の規則と相談対応の手続を選択,coverage-hci-user.md,42,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:5g,HCI,HCI-User,トピック,KA Core,5g,アバター・キャラクター・仮想世界,検証済み,アバターの合図・文字・記録と受け手の条件を比較,coverage-hci-user.md,43,原典照合結果は監査記録参照
 HCI-User:トピック:Non-core:6,HCI,HCI-User,トピック,Non-core,6,複数利用者システム,部分,288で２画面と共有台帳の版・競合を扱う固定例。一般のシステム設計や実利用は未評価。,coverage-hci-user.md,44,原典照合結果は監査記録参照
 HCI-User:学習成果:CS Core:1,HCI,HCI-User,学習成果,CS Core,1,プロジェクトに統合した利用者中心設計,ゲーム内の代替評価を検証済み,利用場面・試作・評価・修正・再確認を工程全体へ入れ、根拠を記録する手順を選ぶ,coverage-hci-user.md,50,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:2,HCI,HCI-User,学習成果,KA Core,2,利用者と設計者のニーズを比較,ゲーム内の代替評価を検証済み,旅人の情報利用、設計・維持担当の更新の負担と誤りを比べ、両方を試せる案を選ぶ,coverage-hci-user.md,51,原典照合結果は監査記録参照
