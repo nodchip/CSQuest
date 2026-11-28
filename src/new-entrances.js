@@ -1,3 +1,4 @@
+import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
 import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
@@ -5833,6 +5834,16 @@ export const newEntrances={
    {...scenario("本を32冊から64冊にすると、三つの仕事はどのくらい増えますか？",workshopHowMuchMoreWorkTrials.doubling.choices,[workshopHowMuchMoreWorkTrials.doubling.answer],"二冊の組は、それぞれをどこから取るか考えます。"),operationTrial:"fpl-workshop-how-much-more-work-doubling"},
    {...scenario("同じ64冊でも、最初の本を探す場合はどうなりますか？",workshopHowMuchMoreWorkTrials.extremes.choices,[workshopHowMuchMoreWorkTrials.extremes.answer],"いつも最大の回数を使うか見ます。"),operationTrial:"fpl-workshop-how-much-more-work-extremes"},
    {...scenario("増え方の記号だけで、自分の装置でかかる時間が分かりますか？",workshopHowMuchMoreWorkTrials.assumptions.choices,[workshopHowMuchMoreWorkTrials.assumptions.answer],"操作を何回するかと、一回にかかる時間を分けます。"),operationTrial:"fpl-workshop-how-much-more-work-assumptions"},
+  ]},
+ 'workshop-track-the-slow-path':{region:'workshop',title:"近くで終わる読取りと、取り寄せる読取りを比べる",goal:"どこで待ちが増え、何が全体に響くかを数えよう。",person:'lira',
+  endingAlt:"工房の係が手近な棚で巻物を見つけ、別の仲間は離れた記録室から必要な巻物を持ち帰る。",
+  intro:"ほとんどの読取りは早いのに、まれに長い待ちが出ると工房から相談が来ました。いつもの近い棚と、遠くへ取りに行く場合を分けます。命令が前の値を待つ場合や、作業に必要な頁を用意する場合も、回数と時間を確かめてください。",
+  lesson:"速い経路は、近くにある記録などで短く終わるよくある経路です。キャッシュミスやページフォールトは余分な段階を通る場合があり、命令が前の結果を待つと周期が増えます。どの経路が何回通り、一回にいくつ周期がかかるかを分けて全体を見ます。",
+  scenarios:[
+   {...scenario("二つの巻物を別の棚に置くと、読取りの時間はどう変わりますか？",workshopTrackTheSlowPathTrials.paths.choices,[workshopTrackTheSlowPathTrials.paths.answer],"一度入れた写しが次の読取りまで残るか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-paths"},
+   {...scenario("前の命令の結果を使うとき、待つか値をすぐ渡すとどう変わりますか？",workshopTrackTheSlowPathTrials.instructions.choices,[workshopTrackTheSlowPathTrials.instructions.answer],"どの方法でも、正しい青の値が出たか確かめます。"),operationTrial:"fpl-workshop-track-the-slow-path-instructions"},
+   {...scenario("キャッシュにないだけの時と、ページが主記憶にない時はどう違いますか？",workshopTrackTheSlowPathTrials.page.choices,[workshopTrackTheSlowPathTrials.page.answer],"値を書いた場所が、今どの層で使えるか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-page"},
+   {...scenario("千件のうち一件しかない遅い経路も、全体に影響しますか？",workshopTrackTheSlowPathTrials.cost.choices,[workshopTrackTheSlowPathTrials.cost.answer],"回数だけでなく、一件の費用を掛けます。"),operationTrial:"fpl-workshop-track-the-slow-path-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

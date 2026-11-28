@@ -1490,3 +1490,5 @@ SF-Evaluation:outcome:cs-core:1,workshop-follow-the-cycles,docs/workshop-follow-
 SF-Evaluation:topic:cs-core:4,workshop-the-work-that-cannot-be-shared,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,docs/workshop-the-work-that-cannot-be-shared-audit.md
 SF-Evaluation:outcome:cs-core:4,workshop-the-work-that-cannot-be-shared,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,docs/workshop-the-work-that-cannot-be-shared-audit.md
 SF-Evaluation:topic:cs-core:5,workshop-how-much-more-work,docs/workshop-how-much-more-work-audit.md,tests/workshop-how-much-more-work.test.js,docs/workshop-how-much-more-work-audit.md
+SF-Evaluation:topic:cs-core:6,workshop-track-the-slow-path,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,docs/workshop-track-the-slow-path-audit.md
+SF-Evaluation:topic:cs-core:7,workshop-track-the-slow-path,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,docs/workshop-track-the-slow-path-audit.md

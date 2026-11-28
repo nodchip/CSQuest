@@ -2064,3 +2064,5 @@ SF-Evaluation:学習成果:CS Core:1,workshop-follow-the-cycles,検証済み,命
 SF-Evaluation:トピック:CS Core:4,workshop-the-work-that-cannot-be-shared,検証済み,速度向上が分担できない部分で決まることを、100拍の固定量で有限人数と極限を比較して確認する。,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,実装時の教材照合
 SF-Evaluation:学習成果:CS Core:4,workshop-the-work-that-cannot-be-shared,検証済み,終わるまでの残り時間、費用、問題の規模の違いを読み、法則を使って比較できる条件を選ぶ。,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,実装時の教材照合
 SF-Evaluation:トピック:CS Core:5,workshop-how-much-more-work,検証済み,最悪回数を全対象で計算し、線形・対数・二乗の上限と、特定の入力・実時間との違いを選ぶ。,docs/workshop-how-much-more-work-audit.md,tests/workshop-how-much-more-work.test.js,実装時の教材照合
+SF-Evaluation:トピック:CS Core:6,workshop-track-the-slow-path,検証済み,同じ四読取りの配置による命中とミスを実行し、速い経路、取寄せ、長い経路の頻度と一回の費用を比べる。,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,実装時の教材照合
+SF-Evaluation:トピック:CS Core:7,workshop-track-the-slow-path,検証済み,命令の値が準備できるまでの停止、キャッシュミス、記憶装置からページを読むフォールトの追加費用を区別する。,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,実装時の教材照合
