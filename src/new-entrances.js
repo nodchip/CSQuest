@@ -1,3 +1,4 @@
+import {pairedEyeProjection} from "./workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights.js";
 import {galleryPanoramaReprojection} from "./workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room.js";
 import {presenceExhibitionFactors} from "./workshop-compare-two-exhibits-and-work-out-what-affects-presence.js";
 import {museumRealityContinuum} from "./workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum.js";
@@ -11510,6 +11511,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("右へ90°向いたときに見る列と、次のコマの扱いを決めます。",galleryPanoramaReprojection.panorama.choices,[galleryPanoramaReprojection.panorama.answer],"360度映像を横幅720画素の帯にするときの約束"),operationTrial:"fpl-workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-panorama"},
    {...scenario("柱の裏を見たいとき、三つの方法でできることはどう違いますか？",galleryPanoramaReprojection.parallax.choices,[galleryPanoramaReprojection.parallax.answer],"同じ展示室を横から見直す"),operationTrial:"fpl-workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-parallax"},
+  ]},
+ 'workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights':{region:'workshop',title:"二つの目の位置から灯りを描き、奥行きを伝えよう",goal:"左右の位置から絵を描き、灯りのずれを求めてから、二つの目にどう届けるかを決めます。",person:'lira',
+  endingAlt:"二つの窓から位置が少しずれた二つの灯りを見比べる工房",
+  intro:"工房で灯りの奥行きが分かる絵を作ります。二つの目に見える位置がどう違うかを調べます。",
+  lesson:"立体視用の画像では、左と右に離した視点から同じ場面を描きます。近い物は遠い物より大きい視差を持ちます。頭部に付ける光学系や専用眼鏡はそれぞれの目に対応する絵を届け、左右の向きと位置をそろえます。交互式の画面では表示の時刻も合わせます。",
+  scenarios:[
+   {...scenario("左右のカメラで手前と奥の灯りはそれぞれ何画素ずれますか？",pairedEyeProjection.capture.choices,[pairedEyeProjection.capture.answer],"正面を平行に向く二つのカメラ。焦点距離240画素、画面の中心x=80"),operationTrial:"fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-capture"},
+   {...scenario("頭部に付ける装置と、画面と眼鏡の組み合わせでは、左右の絵をどう届けますか？",pairedEyeProjection.display.choices,[pairedEyeProjection.display.answer],"２枚の絵を別々の目へ届ける装置"),operationTrial:"fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-display"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
