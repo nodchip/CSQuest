@@ -1,3 +1,4 @@
+import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
 import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
 import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
 import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
@@ -10735,6 +10736,15 @@ export const newEntrances={
    {...scenario("公開された二つの資料の条件はどう違いますか？",WorkshopLearningLicenseTerms.terms.choices,[WorkshopLearningLicenseTerms.terms.answer],"同じように読める二つの公開資料"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-terms"},
    {...scenario("どの段階で何の条件を確かめますか？",WorkshopLearningLicenseTerms.stages.choices,[WorkshopLearningLicenseTerms.stages.answer],"学習の前後で使うものを分ける"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-stages"},
    {...scenario("使う目的が変わったら、どこを読み直しますか？",WorkshopLearningLicenseTerms.change.choices,[WorkshopLearningLicenseTerms.change.answer],"研究の比較から、教材を配る計画に変わった"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-change"},
+  ]},
+ 'workshop-compare-shapley-contributions-with-a-local-model-explanation':{region:'workshop',title:"二つの特徴の寄与と、近くでだけ成り立つ説明を調べた",goal:"二つの記録の寄与を求め、局所の説明がどこまで成り立つか判断してください。",person:'lira',
+  endingAlt:"色の違う記録を入れる順と、予測の近い点を並べて確かめる職人",
+  intro:"評議会は、候補の点数はどの記録で変わるかを説明したいそうです。順を変えた寄与と、近い例だけの簡単な説明を比べます。",
+  lesson:"Shapley 値は特徴を入れる順で変わる増分を平均します。LIME のような方法は一つの予測の近くで単純な説明を作ります。どの条件で説明が成り立ち、模型や利用者の判断を表せるか検証します。",
+  scenarios:[
+   {...scenario("どの順に記録を足しても公平に寄与を分けると、いくつですか？",WorkshopAttributionAndTrust.shapley.choices,[WorkshopAttributionAndTrust.shapley.answer],"二つの記録を順番に増やしていく"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-shapley"},
+   {...scenario("入力２の近くでは、模型をどう説明しますか？",WorkshopAttributionAndTrust.lime.choices,[WorkshopAttributionAndTrust.lime.answer],"一つの予測の周りで、簡単な直線を作る"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-lime"},
+   {...scenario("説明を使って何を確かめますか？",WorkshopAttributionAndTrust.trust.choices,[WorkshopAttributionAndTrust.trust.answer],"説明を信頼できるか調べる"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-trust"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
