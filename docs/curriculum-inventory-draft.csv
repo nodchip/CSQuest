@@ -3754,10 +3754,10 @@ SPD-SEP/Game:学習成果:Non-core:15,SPD,SPD-SEP/Game,学習成果,Non-core,15,
 SPD-SEP/Interactive:トピック:Non-core:1,SPD,SPD-SEP/Interactive,トピック,Non-core,1,報道・制作を支援する AI 利用の倫理,検証済み,根拠のない主張と個人データを見直し、AIの利用表示と編集の判断を選ぶ,coverage-spd-sep-interactive.md,9,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:2,SPD,SPD-SEP/Interactive,トピック,Non-core,2,AI 出力への説明責任,検証済み,入力に使った資料、出力、修正、確認者と公開判断を追えるようにする,coverage-spd-sep-interactive.md,10,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:3,SPD,SPD-SEP/Interactive,トピック,Non-core,3,プロンプト担当者と AI 開発者の行動,検証済み,資料・指示・足りない場合の扱いと、開発・運用での制御・試験・対応を区別,coverage-spd-sep-interactive.md,11,原典照合結果は監査記録参照
-SPD-SEP/Interactive:トピック:Non-core:4,SPD,SPD-SEP/Interactive,トピック,Non-core,4,AI 利用時の社会からの信頼,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,12,原典照合結果は監査記録参照
+SPD-SEP/Interactive:トピック:Non-core:4,SPD,SPD-SEP/Interactive,トピック,Non-core,4,AI 利用時の社会からの信頼,検証済み,過大な約束を避けて能力・限界・確認手段を伝え、問い、訂正と更新を受ける,coverage-spd-sep-interactive.md,12,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:1,SPD,SPD-SEP/Interactive,学習成果,Non-core,1,記録・帰属を含む AI 導入の説明責任の枠組み,ゲーム内の代替評価を検証済み,素材・出典、利用した工程、編集者の責任、修正と問い合わせを一つの運用に結ぶ,coverage-spd-sep-interactive.md,18,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:2,SPD,SPD-SEP/Interactive,学習成果,Non-core,2,プロンプト作成と AI 開発の倫理・専門職基準,ゲーム内の代替評価を検証済み,安全、プライバシー、公平性と正確な説明を担当者の決定と見直しへ対応づける,coverage-spd-sep-interactive.md,19,原典照合結果は監査記録参照
-SPD-SEP/Interactive:学習成果:Non-core:3,SPD,SPD-SEP/Interactive,学習成果,Non-core,3,AI の能力・限界・安全策を伝える計画と資料,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,20,原典照合結果は監査記録参照
+SPD-SEP/Interactive:学習成果:Non-core:3,SPD,SPD-SEP/Interactive,学習成果,Non-core,3,AI の能力・限界・安全策を伝える計画と資料,ゲーム内の代替評価を検証済み,利用者向け説明、例示、相談・異議、更新の担当と理解の試験を選ぶ,coverage-spd-sep-interactive.md,20,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:1,SPD,SPD-SEP/Mobile,トピック,Non-core,1,プライバシーとデータ保護,検証済み,目的と必要な精度、利用中の取得、共有先、保存・削除を決める,coverage-spd-sep-mobile.md,9,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:2,SPD,SPD-SEP/Mobile,トピック,Non-core,2,モバイル設計のアクセシビリティ,検証済み,文字の拡大、操作対象の間隔、読み上げ名・状態、入力の代替を選ぶ,coverage-spd-sep-mobile.md,10,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:3,SPD,SPD-SEP/Mobile,トピック,Non-core,3,セキュリティ,検証済み,通信の保護、アプリとサーバーの権限の境界、鍵の保管と更新を検査,coverage-spd-sep-mobile.md,11,原典照合結果は監査記録参照
