@@ -1,3 +1,4 @@
+import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
 import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
 import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
@@ -5439,6 +5440,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-majority":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"記録を決められる過半数を数える",success:"必要な三か所を確認できました。",run:quorumLogsAndElection.majority.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-overlap":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"二つの過半数の共通点を探す",success:"二つの組が必ず重なると判断できました。",run:quorumLogsAndElection.overlap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-terms":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"新しい決定の前に以前の記録を守る",success:"止まった後の投票の役割を確かめられました。",run:quorumLogsAndElection.terms.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-latest-entries-and-keep-their-causes-linear":{button:'workshop-read-the-latest-entries-and-keep-their-causes-trial',label:"線形化可能な順序を判定する",success:"読取りの順序の条件を確認できました。",run:storeConsistencyOrders.linear.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-latest-entries-and-keep-their-causes-cause":{button:'workshop-read-the-latest-entries-and-keep-their-causes-trial',label:"知らせから返事への因果順序を守る",success:"返事を理解できる順序を設定できました。",run:storeConsistencyOrders.cause.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-latest-entries-and-keep-their-causes-conflicts":{button:'workshop-read-the-latest-entries-and-keep-their-causes-trial',label:"途中の値と最終的な収束を区別する",success:"どこで同じ結果になるか説明できました。",run:storeConsistencyOrders.conflicts.run,draw:drawNoticeLogicTable},

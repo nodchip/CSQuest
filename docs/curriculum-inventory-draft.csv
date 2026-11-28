@@ -2647,7 +2647,7 @@ PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5l,PDC,PDC-Communication,トピック,KA Core,5l,データ配置・転送、局所性、通信量の削減,検証済み,行ごとの並びと項目ごとの並び、GPUに中間結果を保つ実測、転送や計算を重ねる余地を比較。,coverage-pdc-communication.md,30,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA Core,5m,分散共有メモリ、RDMA,検証済み,登録する範囲と許可、完了と通知、共有されたように見える記憶と写しの更新を扱う。,coverage-pdc-communication.md,31,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5n,PDC,PDC-Communication,トピック,KA Core,5n,ストアの原子性、線形化可能性、因果順序、結果整合性等,検証済み,更新と読取りの実時間、因果の依存、複製と版の解決、複数更新の取引を区別する。,coverage-pdc-communication.md,32,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA Core,5o,分断・部分障害・投票・合意プロトコル,部分,依頼293で分散取引の調整役停止と待機を操作。1006で Raft の記録の確定、1007でログの新しさと既投票による選挙を固定例で扱う。Paxos、Raft の時間経過・ログ修復や一般の合意は未評価。,coverage-pdc-communication.md,33,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA Core,5o,分断・部分障害・投票・合意プロトコル,検証済み,過半数の共通部分、部分障害での継続、Raft と Paxos で以前の決定を守る規則を比較する。,coverage-pdc-communication.md,33,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5p,PDC,PDC-Communication,トピック,KA Core,5p,一貫性・可用性・分断への耐性の兼ね合い,部分,依頼190で更新完了後の分断された分館の読み取りを、古い値で応答する方式と待つ方式で比較。形式的な一般証明や実サービスの保証は未評価。,coverage-pdc-communication.md,34,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5q,PDC,PDC-Communication,トピック,KA Core,5q,ビザンチン障害、信頼、proof of work 等,部分,607で固定難易度の作業証明と有効な枝を比較。実際の分散合意・ビザンチン障害は未評価。,coverage-pdc-communication.md,35,原典照合結果は監査記録参照
 PDC-Communication:学習成果:CS Core:1,PDC,PDC-Communication,学習成果,CS Core,1,伝言、共有変数、分散共有 map の類似点と違い,ゲーム内の代替評価を検証済み,`forge-process-communication` で１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,coverage-pdc-communication.md,43,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
 import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
 import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
@@ -8149,6 +8150,15 @@ export const newEntrances={
    {...scenario("更新が終わった青札を別館が読んで1を返しました。実時間の順を保つ説明はできますか？",storeConsistencyOrders.linear.choices,[storeConsistencyOrders.linear.answer],"先に終わった更新がどの値を書いたかを見ます。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-linear"},
    {...scenario("「渡れた」は、橋が開いた知らせを読んでから書きました。何を先に見えるようにしますか？",storeConsistencyOrders.cause.choices,[storeConsistencyOrders.cause.answer],"返信の元になった知らせを探します。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-cause"},
    {...scenario("同じ札の版が二つあります。更新が止まり両方の写しに届いたら、何を言えますか？",storeConsistencyOrders.conflicts.choices,[storeConsistencyOrders.conflicts.answer],"決めた規則で同じにできる時と、その前を分けます。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-conflicts"},
+  ]},
+ 'workshop-agree-on-the-entry-after-one-council-room-goes-quiet':{region:'workshop',title:"記録所の一部が止まっても決めたことを引き継げました",goal:"過半数と以前の記録を確認し、代表が止まった時に守ることを判断しよう。",person:'lira',
+  endingAlt:"五つの記録所から三つの返事が集まり、担当が過半数と残る記録を点検している。",
+  intro:"五つの記録所で、一つの更新を決めます。何か所かと連絡が途切れても、確定した内容と食い違う決定をしないようにしましょう。",
+  lesson:"Raft や Paxos は、複数の場所が障害で止まる場合に、残る場所が決定をそろえるための方式です。過半数同士は重なります。以前の決定を守るには、その交わりに加えて、期や提案番号と以前の記録を扱う規則が必要です。過半数に届かない場所だけでは、新しい決定を続けられません。",
+  scenarios:[
+   {...scenario("五か所のうち代表を含めて何か所が記録すると過半数になりますか？",quorumLogsAndElection.majority.choices,[quorumLogsAndElection.majority.answer],"半分より多い数を求めます。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-majority"},
+   {...scenario("五か所から別々に三か所を二組選びます。何が言えますか？",quorumLogsAndElection.overlap.choices,[quorumLogsAndElection.overlap.answer],"重ならない場合に何か所要るか考えます。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-overlap"},
+   {...scenario("前の代表が止まった後も、以前の決定を保つには何を確かめますか？",quorumLogsAndElection.terms.choices,[quorumLogsAndElection.terms.answer],"投票する期、持っている記録、以前の提案を確認します。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-terms"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
