@@ -1,3 +1,4 @@
+import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
 import {reviewMobileBookingSafety} from "./workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js";
 import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
 import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
@@ -6189,6 +6190,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-observe":{button:'workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-trial',label:"この判断を試す",success:"連絡の速さ、休む時間、札を持たない人に届く手段を別に設計します。",run:reviewPocketSocialEffects.observe.run,reference:reviewPocketSocialEffects.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-review":{button:'workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-trial',label:"この判断を試す",success:"数えたもの、人から聞いたこと、まだ調べていないことを分けます。",run:reviewPocketSocialEffects.review.run,reference:reviewPocketSocialEffects.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-observe":{button:'workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-trial',label:"この判断を試す",success:"携帯の操作を隠すことと、実際の処理で権限を確認することは別です。",run:reviewMobileBookingSafety.observe.run,reference:reviewMobileBookingSafety.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-review":{button:'workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-trial',label:"この判断を試す",success:"権限と入力の境界は成功だけでなく、拒否や再試行も同じように点検します。",run:reviewMobileBookingSafety.review.run,reference:reviewMobileBookingSafety.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-observe":{button:'workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-trial',label:"この判断を試す",success:"触れる範囲、文字、状態の伝え方をそれぞれ確かめます。",run:makeAccessiblePocketRoute.observe.run,reference:makeAccessiblePocketRoute.observe.reference,draw:drawNoticeLogicTable},

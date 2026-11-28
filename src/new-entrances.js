@@ -1,3 +1,4 @@
+import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
 import {reviewMobileBookingSafety} from "./workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js";
 import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
 import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
@@ -15261,6 +15262,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("予約を開く操作で、自分の控えと別の人の控えを分けるために何をしますか？",reviewMobileBookingSafety.observe.choices,[reviewMobileBookingSafety.observe.answer],"公開・本人用の境界"),operationTrial:"fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-observe"},
    {...scenario("新しい版を配る前に、どの試験で故障に気づけますか？",reviewMobileBookingSafety.review.choices,[reviewMobileBookingSafety.review.answer],"受け入れ試験"),operationTrial:"fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-review"},
+  ]},
+ 'workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route':{region:'workshop',title:"急ぎの便だけに気づけて、ほかの知らせは後で読めるようにしよう",goal:"知らせの種類、受け取る時刻と、携帯札がなくても使える手段を決めます。",person:'lira',
+  endingAlt:"携帯札で遠方の家族に知らせを送りやすくなりました。一方で夜の通知が増え、札を持たない人には変更が伝わらないことがあります。",
+  intro:"携帯札で遠方の家族に知らせを送りやすくなりました。一方で夜の通知が増え、札を持たない人には変更が伝わらないことがあります。",
+  lesson:"モバイル技術は情報や連絡を早く届ける一方で、休む時間や端末へのアクセスに影響します。配信記録と利用者の経験を分け、違う条件の人にも確認します。",
+  scenarios:[
+   {...scenario("知らせを受ける便利さを残しつつ、休みたい人と携帯札のない人を助ける案はどれですか？",reviewPocketSocialEffects.observe.choices,[reviewPocketSocialEffects.observe.answer],"旅人からの話"),operationTrial:"fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-observe"},
+   {...scenario("夜の通知は60件から15件に減りました。聞き取りは希望した５人だけです。何が言えますか？",reviewPocketSocialEffects.review.choices,[reviewPocketSocialEffects.review.answer],"数字と利用者の話"),operationTrial:"fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
