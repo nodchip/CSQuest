@@ -1,3 +1,4 @@
+import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
 import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
 import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
@@ -8639,6 +8640,15 @@ export const newEntrances={
    {...scenario("同じIDの注文Aが同じ内容で届きました。次はどうしますか？",serviceRequestAndTransactions.retry.choices,[serviceRequestAndTransactions.retry.answer],"前の依頼がすでに記録されているか確かめます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-retry"},
    {...scenario("在庫は3個です。新しい依頼Bは4個を求めています。何を確かめますか？",serviceRequestAndTransactions.transaction.choices,[serviceRequestAndTransactions.transaction.answer],"在庫の条件といつ確定させるかを見ます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-transaction"},
    {...scenario("通貨の記録や複数人で遊ぶゲームを扱う時は、どんな条件を決めますか？",serviceRequestAndTransactions.services.choices,[serviceRequestAndTransactions.services.answer],"注文と違って、何を共有するか考えます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-services"},
+  ]},
+ 'workshop-average-deliveries-of-small-and-very-large-values':{region:'workshop',title:"小さな値と大きな値を受け取り、平均を確かめられました",goal:"値を作る仕事と平均を求める仕事を分け、値の大きさと実行時間を比べよう。",person:'lira',
+  endingAlt:"届けられた数を別々の台で集計し、大小の荷を同じ基準で運ぶ係が平均の控えを照合している。",
+  intro:"一人が数を作り、もう一人が集計します。大きな値から小さな違いを見落とさず、時間も測って分担が役立つか確かめましょう。",
+  lesson:"生産者が値を作り、消費者は合計と件数を数えて平均を求めます。大きい整数では、多倍長で足して、必要な精度で割る方法を使えます。二つに分けた時は、値の生成・通信・集計を含めて比べます。仕事の量と型によって費用は変わります。",
+  scenarios:[
+   {...scenario("三つの値を作る係と平均を求める係で分けます。答えはいつ、どう出しますか？",producerConsumerExactMean.produce.choices,[producerConsumerExactMean.produce.answer],"合計と実際の件数を確かめます。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-produce"},
+   {...scenario("大きな基準値に2、6、10を加えた三つを扱います。何を保って計算しますか？",producerConsumerExactMean.precision.choices,[producerConsumerExactMean.precision.answer],"小さい差を丸めず、平均を求める手順を考えます。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-precision"},
+   {...scenario("二つの方式を測った結果から、何が言えますか？",producerConsumerExactMean.metric.choices,[producerConsumerExactMean.metric.answer],"小さい値と大きい値を別に比較します。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-metric"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

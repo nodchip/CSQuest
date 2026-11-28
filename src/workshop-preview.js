@@ -1,3 +1,4 @@
+import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
 import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
 import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
@@ -5488,6 +5489,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-average-deliveries-of-small-and-very-large-values-produce":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"生産と消費を分け、平均を求める",success:"すべてを使って平均6を求められました。",run:producerConsumerExactMean.produce.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-average-deliveries-of-small-and-very-large-values-precision":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"大きな値の合計と件数を正確に保つ",success:"基準値からの差を保てました。",run:producerConsumerExactMean.precision.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-average-deliveries-of-small-and-very-large-values-metric":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"型と通信を含めて時間を比較する",success:"測定に含まれる時間と結果を合わせて考えられました。",run:producerConsumerExactMean.metric.run,draw:drawNoticeLogicTable},
  "fpl-workshop-accept-each-warehouse-order-only-once-retry":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"再送と別の注文を区別する",success:"同じ依頼を重複で引かずに扱えました。",run:serviceRequestAndTransactions.retry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-accept-each-warehouse-order-only-once-transaction":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"取引の範囲と在庫の条件を確かめる",success:"足りない注文を適切に扱えました。",run:serviceRequestAndTransactions.transaction.run,draw:drawNoticeLogicTable},
  "fpl-workshop-accept-each-warehouse-order-only-once-services":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"各用途の状態と更新条件を比べる",success:"受付で守る性質を用途ごとに選べました。",run:serviceRequestAndTransactions.services.run,draw:drawNoticeLogicTable},
