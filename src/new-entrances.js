@@ -1,3 +1,4 @@
+import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
 import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
 import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
 import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
@@ -13878,6 +13879,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("運用中の記録が表示されたかもしれないと気づいたら、どうしますか？",authorizedDisclosure.observe.choices,[authorizedDisclosure.observe.answer],"講習の取り決め"),operationTrial:"fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-observe"},
    {...scenario("修正したと連絡を受け、確認を頼まれたときにどうしますか？",authorizedDisclosure.review.choices,[authorizedDisclosure.review.answer],"報告後の追跡"),operationTrial:"fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-review"},
+  ]},
+ 'workshop-design-a-harbor-timetable-service-with-security-built-in':{region:'workshop',title:"掲示所を建てる前に、誰が時刻を変更できるか決めよう",goal:"安全に関する条件を設計に組み込み、引き渡す前に確認する場面を選びます。",person:'lira',
+  endingAlt:"港は新しい時刻表をどこでも読めるようにします。時刻を変えるのは当番だけで、壊れても前に確認した時刻を表示できる設計にしたいと考えています。",
+  intro:"港は新しい時刻表をどこでも読めるようにします。時刻を変えるのは当番だけで、壊れても前に確認した時刻を表示できる設計にしたいと考えています。",
+  lesson:"安全な設計では、公開情報、変更する権限、履歴、障害時の動きを設計時に合わせます。作った後で、権限や接続の前提が変わる場面も確認します。",
+  scenarios:[
+   {...scenario("建設前に決めるのはどの組ですか？",harborSecurityByDesign.observe.choices,[harborSecurityByDesign.observe.answer],"道具の入口と権限"),operationTrial:"fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-observe"},
+   {...scenario("引き渡す前の証拠には何が必要ですか？",harborSecurityByDesign.review.choices,[harborSecurityByDesign.review.answer],"境界を越える場面"),operationTrial:"fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

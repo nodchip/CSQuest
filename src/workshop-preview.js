@@ -1,3 +1,4 @@
+import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
 import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
 import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
 import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
@@ -6036,6 +6037,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-observe":{button:'workshop-design-a-harbor-timetable-service-with-security-built-in-trial',label:"この判断を試す",success:"必要な仕事を残しながら、境界、既定の権限、復旧を先に決めます。",run:harborSecurityByDesign.observe.run,reference:harborSecurityByDesign.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-review":{button:'workshop-design-a-harbor-timetable-service-with-security-built-in-trial',label:"この判断を試す",success:"権限がある時、ない時、障害時の期待を明示して試します。",run:harborSecurityByDesign.review.run,reference:harborSecurityByDesign.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-observe":{button:'workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-trial',label:"この判断を試す",success:"確認の範囲を守り、個人に新たな害が出ないように報告します。",run:authorizedDisclosure.observe.run,reference:authorizedDisclosure.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-review":{button:'workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-trial',label:"この判断を試す",success:"発見・修正・再確認の各時点で範囲と扱いを確認します。",run:authorizedDisclosure.review.run,reference:authorizedDisclosure.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-observe":{button:'workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-trial',label:"この判断を試す",success:"法令にある義務を、判断に必要なデータ・担当・操作へ対応づけます。",run:reportingRuleControls.observe.run,reference:reportingRuleControls.observe.reference,draw:drawNoticeLogicTable},
