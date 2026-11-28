@@ -1,3 +1,4 @@
+import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
 import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
 import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
 import {normalizeHarborForensicTimeline} from "./workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js";
@@ -14341,6 +14342,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("運航の試験のため、どの通信を調べますか？",reviewOwnedLoopbackTraffic.observe.choices,[reviewOwnedLoopbackTraffic.observe.answer],"試験の対象"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-observe"},
    {...scenario("受け取る道具に残った値から、何を確認できますか？",reviewOwnedLoopbackTraffic.review.choices,[reviewOwnedLoopbackTraffic.review.answer],"工房内のTCPで実際に受けた三件"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review"},
+  ]},
+ 'workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original':{region:'workshop',title:"持ち歩く道具の記録を、許された方法で保全しよう",goal:"端末と外の保管庫、端末の状態と同期時刻を分けて取り扱います。",person:'lira',
+  endingAlt:"見回り係の道具には、端末内の記録と、外の保管庫へ同期する記録があります。調べる範囲と、端末を変えずに記録を保つ条件を確認します。",
+  intro:"見回り係の道具には、端末内の記録と、外の保管庫へ同期する記録があります。調べる範囲と、端末を変えずに記録を保つ条件を確認します。",
+  lesson:"モバイルの調査では、端末の状態、暗号で守られる範囲、外の記録との同期と認可を別々に確認します。取得した時点と分かった範囲を記録します。",
+  scenarios:[
+   {...scenario("端末の記録が一部だけ読め、外の保管庫との同期が続く可能性があります。どうしますか？",mobileEvidenceCollectionPlan.observe.choices,[mobileEvidenceCollectionPlan.observe.answer],"扱う状態と権限"),operationTrial:"fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-observe"},
+   {...scenario("同期前と同期後の写しで、件数が違います。調査結果をどう出しますか？",mobileEvidenceCollectionPlan.review.choices,[mobileEvidenceCollectionPlan.review.answer],"二つの写しの範囲"),operationTrial:"fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
