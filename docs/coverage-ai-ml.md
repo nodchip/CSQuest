@@ -101,7 +101,7 @@
 | 21d | Non-core | 生成モデル | 部分 | 1145で二色の生成分布と識別器を比較。一般の生成モデルや実データは未評価。 |
 | 22 | Non-core | 深層学習の各手法 | 部分 | 依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応 |
 | 22a | Non-core | 深い順伝播ネットワーク | 検証済み | 非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md) |
-| 22b | Non-core | ニューラル接線カーネルと訓練の理解 | 部分 | 1263で２重みの有限模型と初期接線を固定した近似を比較。無限幅極限、一般の訓練や証明は未評価。 |
+| 22b | Non-core | ニューラル接線カーネルと訓練の理解 | 検証済み | 勾配内積と固定接線での一歩、有限モデルでのずれを計算 |
 | 22c | Non-core | 畳み込みネットワーク | 検証済み | ３×３の画像と窓の積の和とプーリングの情報損失を判定 |
 | 22d | Non-core | オートエンコーダ | 部分 | 900で２値を１値へ線形圧縮・復元し、誤差勾配による共有軸の更新と停留点を比較。非線形や一般の訓練・汎化は未評価。 |
 | 22e | Non-core | 再帰ネットワーク | 検証済み | 固定の再帰更新から順序で変わる状態を計算 |
@@ -247,3 +247,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[同じ小窓を使い、絵の線と形の特徴を見つけた](workshop-read-a-convolution-filter-and-reuse-it-across-an-image-audit.md)を参照。
 
 操作、検証、評価の範囲は[順に覚える方法と、離れた札を見る方法を比べた](workshop-compare-recurrent-memory-causal-attention-and-generative-output-audit.md)を参照。
+
+操作、検証、評価の範囲は[学習のはじめの反応から、その先を近似した](workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-audit.md)を参照。

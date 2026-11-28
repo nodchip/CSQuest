@@ -208,7 +208,7 @@ AI-ML:トピック:Non-core:21c,AI,AI-ML,トピック,Non-core,21c,事前・事�
 AI-ML:トピック:Non-core:21d,AI,AI-ML,トピック,Non-core,21d,生成モデル,部分,1145で二色の生成分布と識別器を比較。一般の生成モデルや実データは未評価。,coverage-ai-ml.md,101,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22,AI,AI-ML,トピック,Non-core,22,深層学習の各手法,部分,依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応,coverage-ai-ml.md,102,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:22a,AI,AI-ML,トピック,Non-core,22a,深い順伝播ネットワーク,検証済み,非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,103,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:22b,AI,AI-ML,トピック,Non-core,22b,ニューラル接線カーネルと訓練の理解,部分,1263で２重みの有限模型と初期接線を固定した近似を比較。無限幅極限、一般の訓練や証明は未評価。,coverage-ai-ml.md,104,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:22b,AI,AI-ML,トピック,Non-core,22b,ニューラル接線カーネルと訓練の理解,検証済み,勾配内積と固定接線での一歩、有限モデルでのずれを計算,coverage-ai-ml.md,104,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22c,AI,AI-ML,トピック,Non-core,22c,畳み込みネットワーク,検証済み,３×３の画像と窓の積の和とプーリングの情報損失を判定,coverage-ai-ml.md,105,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22d,AI,AI-ML,トピック,Non-core,22d,オートエンコーダ,部分,900で２値を１値へ線形圧縮・復元し、誤差勾配による共有軸の更新と停留点を比較。非線形や一般の訓練・汎化は未評価。,coverage-ai-ml.md,106,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22e,AI,AI-ML,トピック,Non-core,22e,再帰ネットワーク,検証済み,固定の再帰更新から順序で変わる状態を計算,coverage-ai-ml.md,107,原典照合結果は監査記録参照

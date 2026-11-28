@@ -1,3 +1,4 @@
+import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
 import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
 import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
 import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
@@ -10585,6 +10586,15 @@ export const newEntrances={
    {...scenario("語順が違うと、どんな記憶が残りますか？",WorkshopArchitectureCompare.recurrent.choices,[WorkshopArchitectureCompare.recurrent.answer],"前の語の表現を次へ渡す"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-recurrent"},
    {...scenario("どの札の値を、どんな重みで使いますか？",WorkshopArchitectureCompare.attention.choices,[WorkshopArchitectureCompare.attention.answer],"現在の位置から二つの前の札を見る"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-attention"},
    {...scenario("三つの模型はどんな関係にありますか？",WorkshopArchitectureCompare.architecture.choices,[WorkshopArchitectureCompare.architecture.answer],"三つの網の役割を比べる"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-architecture"},
+  ]},
+ 'workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path':{region:'workshop',title:"学習のはじめの反応から、その先を近似した",goal:"反応の内積を求め、同じ見本で初めの学習の違いと適用できる範囲を調べてください。",person:'lira',
+  endingAlt:"最初の傾きで引いた線と、重みが変わった模型の軌跡を比べるランタン職人",
+  intro:"工房には、重みが変わるたびに反応が変わる予測器と、初めの反応だけで追いかける簡単な模型があります。",
+  lesson:"ニューラル接線カーネルは、重みを動かしたときの出力の変化を入力間で比べます。初めの反応がほぼ一定なら学習を説明する近似に使えますが、有限の模型は更新で反応が変わることがあります。",
+  scenarios:[
+   {...scenario("二つの入力の反応で、接線カーネルの値はどうなりますか？",NeuralTangentWorkshop.kernel.choices,[NeuralTangentWorkshop.kernel.answer],"同じ重みを変えたときの反応を比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-kernel"},
+   {...scenario("一度の更新で、それぞれの予測はいくつになりますか？",NeuralTangentWorkshop.step.choices,[NeuralTangentWorkshop.step.answer],"一組の実験例で、最初の更新を見比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-step"},
+   {...scenario("近似をどのような条件で使いますか？",NeuralTangentWorkshop.limit.choices,[NeuralTangentWorkshop.limit.answer],"近似の使い方を決める"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-limit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
