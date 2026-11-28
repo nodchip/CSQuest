@@ -1,3 +1,4 @@
+import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
@@ -6967,6 +6968,16 @@ export const newEntrances={
    {...scenario("配列の二件目で、数が入る番地はどう見つけますか？",recordsAnotherShopCanRead.array.choices,[recordsAnotherShopCanRead.array.answer],"一件分の間隔と、数の欄の位置を使います。"),operationTrial:"fpl-workshop-pack-records-so-another-shop-can-read-them-array"},
    {...scenario("符号位置は、UTF-8とUTF-16でどんな単位になりますか？",recordsAnotherShopCanRead.utf.choices,[recordsAnotherShopCanRead.utf.answer],"1符号位置がいくつのバイトや16ビット単位になるか比べます。"),operationTrial:"fpl-workshop-pack-records-so-another-shop-can-read-them-utf"},
    {...scenario("別の工房が同じ値を読むには、どこまで形式を決めますか？",recordsAnotherShopCanRead.share.choices,[recordsAnotherShopCanRead.share.answer],"誰もが同じ順番で欄を読み、名前が終わる位置を知る必要があります。"),operationTrial:"fpl-workshop-pack-records-so-another-shop-can-read-them-share"},
+  ]},
+ 'workshop-connect-the-hearth-controller':{region:'workshop',title:"温室の炉を動かす部品をつなぐ",goal:"温度の入力から炉の操作までを組み立て、どの記憶を使うかを決めよう。",person:'lira',
+  endingAlt:"温室の窓の近くで、職人が温度を測る部品と出力を操作する機械を作業台につないでいる。",
+  intro:"工房の温室が冷えすぎないように、温度を読んで加熱する装置を取り付けます。命令と温度をどこから読み、どの部品が判断し、電源を入れ直したときに何をするかを決めましょう。",
+  lesson:"フォン・ノイマン型の構成では、CPUが共有の記憶から命令とデータを読みます。組込み機器では、センサーの入力、制御や演算、出力をつなぎます。保持する設定と、電源を入れるたびに計り直す値には、役割に合う記憶を使います。",
+  scenarios:[
+   {...scenario("温室の温度が届いてから、炉が動くまでをどうつなぎますか？",hearthController.connect.choices,[hearthController.connect.answer],"各部品の役割と、受け渡される値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-connect"},
+   {...scenario("命令と数は、いつも別の記憶に置かれますか？",hearthController.memory.choices,[hearthController.memory.answer],"主記憶と、CPUの近くで先に参照するキャッシュを分けて見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-memory"},
+   {...scenario("炉を入れる温度の境界をどう確かめますか？",hearthController.decide.choices,[hearthController.decide.answer],"しきい値より小さい時と、ちょうど同じ時を比べます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-decide"},
+   {...scenario("電源を入れ直すとき、何を読み直しますか？",hearthController.restart.choices,[hearthController.restart.answer],"残った設定と、その時の測定で必要な値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-restart"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

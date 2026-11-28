@@ -1,3 +1,4 @@
+import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
@@ -5327,6 +5328,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-connect-the-hearth-controller-connect":{button:'workshop-connect-the-hearth-controller-trial',label:"入力から出力までの部品を選ぶ",success:"炉を操作するまでの道筋が決まりました。",run:hearthController.connect.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-hearth-controller-memory":{button:'workshop-connect-the-hearth-controller-trial',label:"命令と値をどこから読むか比べる",success:"部品の構成と記憶の使い方を見分けました。",run:hearthController.memory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-hearth-controller-decide":{button:'workshop-connect-the-hearth-controller-trial',label:"設定に合う出力を照合する",success:"境界でも、決めた出力になることを確認しました。",run:hearthController.decide.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-hearth-controller-restart":{button:'workshop-connect-the-hearth-controller-trial',label:"温室の装置を安全に再開する",success:"新しい入力をもとに運転を再開できました。",run:hearthController.restart.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-records-so-another-shop-can-read-them-record":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"レコードの欄の位置と余白を比べる",success:"値を置く場所と余白を区別できました。",run:recordsAnotherShopCanRead.record.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-records-so-another-shop-can-read-them-array":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"二件目の欄の番地を求める",success:"二種類の配置で正しい番地を見つけました。",run:recordsAnotherShopCanRead.array.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-records-so-another-shop-can-read-them-utf":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"UTFの単位とバイトの並びを見分ける",success:"文字を送るときに数えるものが分かりました。",run:recordsAnotherShopCanRead.utf.run,draw:drawNoticeLogicTable},

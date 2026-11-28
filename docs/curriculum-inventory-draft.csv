@@ -742,7 +742,7 @@ AL-Strategies:学習成果:CS Core:4,AL,AL-Strategies,学習成果,CS Core,4,実
 AL-Strategies:学習成果:CS Core:5,AL,AL-Strategies,学習成果,CS Core,5,同一問題の反復と再帰の長短を説明,部分,566で和と呼出しを比較。実測・自由な説明と他の問題は未評価。,coverage-al-strategies.md,41,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:6,AL,AL-Strategies,学習成果,CS Core,6,貪欲法の最適性を評価,部分,76で固定した硬貨の貪欲法と最少枚数を比較。一般の証明は未評価。,coverage-al-strategies.md,42,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:7,AL,AL-Strategies,学習成果,CS Core,7,指数的な問題への複数の対処を説明,部分,42・49・97で探索や枝刈り、1198で全組合せ・動的計画と分枝限定の固定例を比較。一般的な比較と自由な説明は未評価。,coverage-al-strategies.md,43,原典照合結果は監査記録参照
-AR-Assembly:トピック:CS Core:1,AR,AR-Assembly,トピック,CS Core,1,フォン・ノイマン型構成,部分,73で命令と数を同じ記憶に置く固定例。実機の構成は未評価。,coverage-ar-assembly.md,9,原典照合結果は監査記録参照
+AR-Assembly:トピック:CS Core:1,AR,AR-Assembly,トピック,CS Core,1,フォン・ノイマン型構成,検証済み,共有メモリからの命令と数の読み、命令・データ経路を分ける構成、命令・データ別キャッシュで主記憶を共有する構成を比較。,coverage-ar-assembly.md,9,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:2,AR,AR-Assembly,トピック,CS Core,2,命令の取出し・解読・実行,部分,73・643で架空の命令を実行。一般の制御回路や実機は未評価。,coverage-ar-assembly.md,10,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:3,AR,AR-Assembly,トピック,CS Core,3,SIMD・MIMD と分類,部分,162で共有命令と別々の命令を比較。実機の分類と制約は未評価。,coverage-ar-assembly.md,11,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:4,AR,AR-Assembly,トピック,CS Core,4,共有メモリ型マルチプロセッサ・マルチコア,部分,104・505・567で共有と原子的取得の固定模型。実機の構成とメモリ順序は未評価。,coverage-ar-assembly.md,12,原典照合結果は監査記録参照
@@ -756,7 +756,7 @@ AR-Assembly:トピック:KA Core:5f,AR,AR-Assembly,トピック,KA Core,5f,ア�
 AR-Assembly:トピック:KA Core:6,AR,AR-Assembly,トピック,KA Core,6,サブルーチンの呼出しと復帰,部分,560で入れ子の呼出しと戻り先の保存を比較。実 ISA と呼出し規約は未評価。,coverage-ar-assembly.md,20,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:7,AR,AR-Assembly,トピック,KA Core,7,I/O と割込み,部分,105でポーリングと完了通知を比較。機械レベルの詳細は未評価。,coverage-ar-assembly.md,21,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:8,AR,AR-Assembly,トピック,KA Core,8,ヒープ・静的領域・スタック・コード,部分,388で局所領域とヒープの寿命を比較。静的領域・コードと実配置は未評価。,coverage-ar-assembly.md,22,原典照合結果は監査記録参照
-AR-Assembly:学習成果:CS Core:1,AR,AR-Assembly,学習成果,CS Core,1,組込み系の機能単位と記憶を議論,部分,642で温度入力、記憶、制御・演算、出力と再投入を操作。実機と自由な議論は未評価。,coverage-ar-assembly.md,28,原典照合結果は監査記録参照
+AR-Assembly:学習成果:CS Core:1,AR,AR-Assembly,学習成果,CS Core,1,組込み系の機能単位と記憶を議論,ゲーム内の代替評価を検証済み,入力・出力・CPU・RAM・不揮発性の記憶を温室の固定機器に配置し、境界の入力、再起動時の部品の役割を選ぶ。,coverage-ar-assembly.md,28,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:2,AR,AR-Assembly,学習成果,CS Core,2,命令実行とスレッド・同期・SIMD を説明,部分,73で命令実行、162・567で別の固定模型を操作。統合した実機と自由な説明は未評価。,coverage-ar-assembly.md,29,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:3,AR,AR-Assembly,学習成果,CS Core,3,パイプラインの並列性とハザードを評価,部分,158で２命令の依存・待機・転送を比較。一般のハザードは未評価。,coverage-ar-assembly.md,30,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:4,AR,AR-Assembly,学習成果,KA Core,4,命令の機械レベルと記号表現,部分,643で架空の記号札と８ビット命令を対応づける。実アセンブラと一般形式は未評価。,coverage-ar-assembly.md,31,原典照合結果は監査記録参照

@@ -84,7 +84,8 @@ const chains={
   ['keep-the-workshop-running-through-trouble'],
   ['choose-how-to-maintain-the-workshops-tools'],
   ['build-the-circuits-that-run-the-workshop'],
-  ['read-the-codes-inside-the-workshop']
+  ['read-the-codes-inside-the-workshop'],
+  ['see-how-the-workshop-runs-its-instructions']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
