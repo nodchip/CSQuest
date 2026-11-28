@@ -1,3 +1,4 @@
+import {gameProfileTimeAndMemory} from "./workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures.js";
 import {gameMediaRepresentations} from "./workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs.js";
 import {gameRotationRecurrence} from "./workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift.js";
 import {gameCollisionAndSimulationLoop} from "./workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid.js";
@@ -15027,6 +15028,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("256×256のRGBA画像を圧縮せずに画面用に置きます。一画素４バイトなら大きさはいくつですか？",gameMediaRepresentations.observe.choices,[gameMediaRepresentations.observe.answer],"素材と表示の領域"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe"},
    {...scenario("音や振動で知らせる場面を、別の道具でも使えるようにするには何を用意しますか？",gameMediaRepresentations.review.choices,[gameMediaRepresentations.review.answer],"素材ごとの使い方"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review"},
+  ]},
+ 'workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures':{region:'workshop',title:"遊びが重いとき、計算の場所と使うメモリを別々に調べよう",goal:"使う言語・開発環境に合う試験を選び、プロファイルの観測範囲を報告します。",person:'lira',
+  endingAlt:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
+  intro:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
+  lesson:"ゲームの時間とメモリは、目的に合う道具で別々に測ります。サンプリングと呼出しの記録、配列が持つデータとプロセス全体のメモリの違いを考えます。",
+  scenarios:[
+   {...scenario("止まる場所を追う仕事、時間を使う場所を見つける仕事、素材の版を残す仕事にどの道具を使いますか？",gameProfileTimeAndMemory.observe.choices,[gameProfileTimeAndMemory.observe.answer],"使う言語、確認と運用"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-observe"},
+   {...scenario("CPUのサンプルに、実行した関数の名前が個別には出ませんでした。何を報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
