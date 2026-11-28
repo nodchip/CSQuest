@@ -1,3 +1,4 @@
+import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
 import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
 import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
 import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
@@ -6196,6 +6197,16 @@ export const newEntrances={
    {...scenario("装置が仕事を終えるまで、CPUの三刻は何に使われますか？",workshopLetTheBellReturnTheWorkTrials.wait.choices,[workshopLetTheBellReturnTheWorkTrials.wait.answer],"毎刻確認する方法と、終わるまで待てる方法を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-wait"},
    {...scenario("装置の割込みを受けたら、OSはどうしますか？",workshopLetTheBellReturnTheWorkTrials.handler.choices,[workshopLetTheBellReturnTheWorkTrials.handler.answer],"起きたことを確認し、待機と実行できる状態を分けます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-handler"},
    {...scenario("一件ずつの通知に2刻かかる場合、頻繁な通知にはどんな費用がかかりますか？",workshopLetTheBellReturnTheWorkTrials.overhead.choices,[workshopLetTheBellReturnTheWorkTrials.overhead.answer],"20刻のうち、知らせへの対応に使う合計を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-overhead"},
+  ]},
+ 'workshop-return-the-ledger-through-the-gate':{region:'workshop',title:"工房の入口を通して台帳を読み、元の仕事へ戻る",goal:"読み取りを頼む引数と、OSに入って戻る流れを追おう。",person:'lira',
+  endingAlt:"工房の仲間が低い柵の向こうの管理係から台帳を受け取り、それぞれの作業机へ戻る。",
+  intro:"仕分け係が台帳の読み取りを頼むと、短い依頼は同じ係にすぐ結果を返せます。別の日には、台帳を待つ間にほかの係が仕事を進めました。OSへ入ることと、実行する係が交代することを比べます。",
+  lesson:"システムコールでは決められた入口に、機能の番号や引数を渡します。CPUはより特権のある処理に制御を移し、OSは必要な状態を保存し、権限と引数を確認します。モードが変わっても同じ仕事へ戻る場合があります。読み取りをまとめるなど、保護を維持したまま入口を使う回数を減らせます。",
+  scenarios:[
+   {...scenario("台帳を読む道具が、OSへ依頼するときは何を守りますか？",workshopReturnTheLedgerThroughTheGateTrials.modes.choices,[workshopReturnTheLedgerThroughTheGateTrials.modes.answer],"アプリができる操作と、OSだけに任せる操作を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-modes"},
+   {...scenario("xv6の読み取りでは、何を渡して何を受け取りますか？",workshopReturnTheLedgerThroughTheGateTrials.arguments.choices,[workshopReturnTheLedgerThroughTheGateTrials.arguments.answer],"記録の場所、結果を入れる先、読み取る量を見ます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-arguments"},
+   {...scenario("OSに入った後も、同じ作業へ戻ることはありますか？",workshopReturnTheLedgerThroughTheGateTrials.branches.choices,[workshopReturnTheLedgerThroughTheGateTrials.branches.answer],"利用者とカーネルのモードと、実行する作業を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-branches"},
+   {...scenario("何度も台帳を読むとき、装置を守りながら回数を減らせますか？",workshopReturnTheLedgerThroughTheGateTrials.tradeoff.choices,[workshopReturnTheLedgerThroughTheGateTrials.tradeoff.answer],"頼む量と、それを許可する確認を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-tradeoff"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

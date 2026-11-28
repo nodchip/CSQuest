@@ -48,9 +48,10 @@ const groups=[
  {id:'protect-the-workshop-records',title:"工房の記録と受付を守る",quests:['workshop-three-ways-a-service-can-fail','workshop-seal-the-message-and-check-its-source','workshop-different-locks-for-different-doors','workshop-which-guard-notices-what']},
  {id:'plan-and-share-the-workshop',title:"工房の仕組みを設計し、分けて使う",quests:['workshop-design-the-shared-depot','workshop-three-systems-three-jobs','workshop-whose-work-may-we-share','workshop-share-with-the-right-terms','workshop-read-the-incident-before-naming-it']},
  {id:'tools-under-one-operating-system',title:"道具を動かすOSの仕事を調べる",quests:['workshop-an-operating-system-between-tools','workshop-the-same-system-in-different-places','workshop-choose-a-plan-for-each-machine','workshop-keep-an-old-tool-working-in-a-new-shop','workshop-before-the-gate-starts-working','workshop-protect-the-layer-under-the-system','workshop-work-from-the-command-line']},
- {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system','workshop-refer-to-a-shared-resource','workshop-ask-the-system-through-its-interface','workshop-a-clock-that-returns-the-bench','workshop-guard-the-tools-and-their-maps','workshop-let-the-bell-return-the-work']},
+ {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system','workshop-refer-to-a-shared-resource','workshop-ask-the-system-through-its-interface','workshop-a-clock-that-returns-the-bench','workshop-guard-the-tools-and-their-maps','workshop-let-the-bell-return-the-work','workshop-return-the-ledger-through-the-gate']},
 ];
 const prerequisites={
+ 'workshop-return-the-ledger-through-the-gate':["workshop-let-the-bell-return-the-work"],
  'workshop-let-the-bell-return-the-work':["workshop-guard-the-tools-and-their-maps"],
  'workshop-guard-the-tools-and-their-maps':["workshop-a-clock-that-returns-the-bench"],
  'workshop-a-clock-that-returns-the-bench':["workshop-ask-the-system-through-its-interface"],

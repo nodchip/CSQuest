@@ -1,3 +1,4 @@
+import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
 import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
 import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
 import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
@@ -5257,6 +5258,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-return-the-ledger-through-the-gate-modes":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"利用者とカーネルの役割を分ける",success:"OSが共有する装置を管理できました。",run:workshopReturnTheLedgerThroughTheGateTrials.modes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-return-the-ledger-through-the-gate-arguments":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"読み取りの引数と結果を選ぶ",success:"読み取りに使う入口を理解できました。",run:workshopReturnTheLedgerThroughTheGateTrials.arguments.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-return-the-ledger-through-the-gate-branches":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"戻る先が同じ場合と変わる場合を比べる",success:"切り替わったものが何かを追えました。",run:workshopReturnTheLedgerThroughTheGateTrials.branches.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-return-the-ledger-through-the-gate-tradeoff":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"境界を通る回数と保護を比べる",success:"共有資源を守ったまま呼出しを減らしました。",run:workshopReturnTheLedgerThroughTheGateTrials.tradeoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-bell-return-the-work-timer":{button:'workshop-let-the-bell-return-the-work-trial',label:"時間枠と仕事の交代を追う",success:"時計を使った時分割を確認しました。",run:workshopLetTheBellReturnTheWorkTrials.timer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-bell-return-the-work-wait":{button:'workshop-let-the-bell-return-the-work-trial',label:"確認回数と別の仕事が進んだ時間を比べる",success:"装置を待ちながら別の仕事を進めました。",run:workshopLetTheBellReturnTheWorkTrials.wait.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-bell-return-the-work-handler":{button:'workshop-let-the-bell-return-the-work-trial',label:"通知から仕事へ戻る手順を選ぶ",success:"割込みの入口と復帰を追えました。",run:workshopLetTheBellReturnTheWorkTrials.handler.run,draw:drawNoticeLogicTable},
