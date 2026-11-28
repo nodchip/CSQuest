@@ -1,3 +1,4 @@
+import {dependableFerryNotice} from "./workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.js";
 import {authenticatedEncryptionBenchmark} from "./workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench.js";
 import {distributedLedgerTransfers} from "./workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history.js";
 import {quantumAndPostQuantum} from "./workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation.js";
@@ -14215,6 +14216,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("この端末の１KiBの試験で、処理時間と長さをどう比べますか？",authenticatedEncryptionBenchmark.observe.choices,[authenticatedEncryptionBenchmark.observe.answer],"１KiB、100回の暗号化を７回"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-observe"},
    {...scenario("64KiBに変えたとき、どんな結果と未確認の範囲を残しますか？",authenticatedEncryptionBenchmark.review.choices,[authenticatedEncryptionBenchmark.review.answer],"64KiB、同じ反復"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-review"},
+  ]},
+ 'workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures':{region:'workshop',title:"事故や誤りで受付が止まっても、出航の知らせを届けよう",goal:"どの仕事を続け、どの変更を止めて確認するか決めます。",person:'lira',
+  endingAlt:"港には時刻と欠航の最新の知らせがあります。帳面が濡れる、担当が量を誤る、外部から更新を申し込まれる場合に備えます。",
+  intro:"港には時刻と欠航の最新の知らせがあります。帳面が濡れる、担当が量を誤る、外部から更新を申し込まれる場合に備えます。",
+  lesson:"セキュリティ工学では、事故、誤り、権限のない行動があっても守る性質を決めます。何を続け、何を止め、どの証拠を確かめて通常へ戻すかを設計します。",
+  scenarios:[
+   {...scenario("最新の記録が確認できず、旅人がすでに港まで来ています。何を続けますか？",dependableFerryNotice.observe.choices,[dependableFerryNotice.observe.answer],"異なる故障と必要な仕事"),operationTrial:"fpl-workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-observe"},
+   {...scenario("窓口の記録が戻ったとき、何を照合して通常に戻しますか？",dependableFerryNotice.review.choices,[dependableFerryNotice.review.answer],"戻す前の条件"),operationTrial:"fpl-workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
