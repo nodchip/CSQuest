@@ -1,3 +1,4 @@
+import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
 import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
 import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
 import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
@@ -8669,6 +8670,15 @@ export const newEntrances={
    {...scenario("Aの数量を4にし、Bを消します。後でBを探した結果はどうなりますか？",dictionaryOperationsAndRepresentation.operations.choices,[dictionaryOperationsAndRepresentation.operations.answer],"同じ札の値を置き換えることと、札を外すことを分けます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-operations"},
    {...scenario("Cは記録があり、値が未記入です。Dは登録されていません。どう区別しますか？",dictionaryOperationsAndRepresentation.presence.choices,[dictionaryOperationsAndRepresentation.presence.answer],"札の存在と値をそれぞれ確かめます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-presence"},
    {...scenario("札を配列で持つ方法と、置き場所を計算する方法では、何が共通ですか？",dictionaryOperationsAndRepresentation.abstract.choices,[dictionaryOperationsAndRepresentation.abstract.answer],"利用者が使う操作を見ます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract"},
+  ]},
+ 'workshop-read-the-right-value-from-a-row-column-or-string':{region:'workshop',title:"数の表と名前の列を、正しい位置から読めました",goal:"数と文字列の配列を区別し、二次元の表の置き方を選ぼう。",person:'lira',
+  endingAlt:"列と行に並べた荷の札を、別の配置で保管した札と照合する工房の係。",
+  intro:"工房では品名の列と、数を並べた表を使います。表示される文字と、値を並べる場所を間違えずに探しましょう。",
+  lesson:"配列は、数や名前などを順序に沿って置き、位置を指定して使います。文字列でも、記憶で使う符号単位と、表示で一まとまりにする書記素を区別します。複数の添字を使う表を一列に置く場合は、行や列のどちらを先に並べるか決めておきます。",
+  scenarios:[
+   {...scenario("数、名前、文字列の記録を扱います。どれをどの単位で探しますか？",arraysMatricesAndText.types.choices,[arraysMatricesAndText.types.answer],"記録に含む値と、その中の文字の位置を分けます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-types"},
+   {...scenario("画面で見える三つのまとまりを、いくつと数えますか？",arraysMatricesAndText.units.choices,[arraysMatricesAndText.units.answer],"JavaScriptの長さと、表示上の文字を比べます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-units"},
+   {...scenario("同じ二行三列の表を二種類の順に置きます。二行目の一列目はどう探しますか？",arraysMatricesAndText.flat.choices,[arraysMatricesAndText.flat.answer],"置く順を確かめて添字を求めます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-flat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

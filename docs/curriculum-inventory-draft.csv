@@ -571,8 +571,8 @@ AL-Complexity:学習成果:KA Core:20,AL,AL-Complexity,学習成果,KA Core,20,P
 AL-Foundational:トピック:CS Core:1,AL,AL-Foundational,トピック,CS Core,1,抽象データ型と操作,部分,174で辞書の操作を比較。一般の抽象的な仕様と実装は未評価。,coverage-al-foundational.md,9,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:1a,AL,AL-Foundational,トピック,CS Core,1a,抽象データ型・辞書操作,検証済み,登録・更新・削除・検索・存在確認の固定操作と、整列配列／ハッシュ表の内部表現の違いを比べる。,coverage-al-foundational.md,10,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:2,AL,AL-Foundational,トピック,CS Core,2,配列,部分,173で３×３配列の配置、1129で文字表現の固定例を比較。一般の型・実装は未評価。,coverage-al-foundational.md,11,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:CS Core:2a,AL,AL-Foundational,トピック,CS Core,2a,数値・非数値配列、文字列,部分,173で数値の配置、1129・1344で符号単位・符号位置・書記素と正規化を固定例で比較。配列の各型と一般の文字処理は未評価。,coverage-al-foundational.md,12,原典照合結果は監査記録参照
-AL-Foundational:トピック:CS Core:2b,AL,AL-Foundational,トピック,CS Core,2b,一次元・多次元配列,部分,173で３×３の２通りの配置。一般の添字・実装は未評価。,coverage-al-foundational.md,13,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:2a,AL,AL-Foundational,トピック,CS Core,2a,数値・非数値配列、文字列,検証済み,数と名前の配列、Unicodeの符号単位、コードポイント、書記素を比較。,coverage-al-foundational.md,12,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:2b,AL,AL-Foundational,トピック,CS Core,2b,一次元・多次元配列,検証済み,2×3表を行優先と列優先で一次元に置き、同じ位置を違う添字で取得。,coverage-al-foundational.md,13,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:3,AL,AL-Foundational,トピック,CS Core,3,レコード・タプル・オブジェクト,検証済み,港で位置を使うタプルと名前を使うレコードの違いを試し、工房で状態と操作を持つオブジェクトを作る。[検証記録](harbor-manifest-tools-audit.md),coverage-al-foundational.md,14,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:4,AL,AL-Foundational,トピック,CS Core,4,連結リスト,部分,171・911で参照の変更を操作。一般の実装は未評価。,coverage-al-foundational.md,15,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:4a,AL,AL-Foundational,トピック,CS Core,4a,単方向・双方向、直線・循環リスト,部分,171で単方向の挿入・切離し、911で双方向循環リストの参照変更を操作。一般の実装、番兵やメモリ管理は未評価。,coverage-al-foundational.md,16,原典照合結果は監査記録参照

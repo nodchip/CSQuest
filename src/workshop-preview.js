@@ -1,3 +1,4 @@
+import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
 import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
 import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
 import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
@@ -5491,6 +5492,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-right-value-from-a-row-column-or-string-types":{button:'workshop-read-the-right-value-from-a-row-column-or-string-trial',label:"配列の要素と、文字列の単位を区別する",success:"記録する単位を確かめられました。",run:arraysMatricesAndText.types.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-right-value-from-a-row-column-or-string-units":{button:'workshop-read-the-right-value-from-a-row-column-or-string-trial',label:"書記素、コードポイント、符号単位を読み分ける",success:"数える条件を選べました。",run:arraysMatricesAndText.units.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-right-value-from-a-row-column-or-string-flat":{button:'workshop-read-the-right-value-from-a-row-column-or-string-trial',label:"二次元の位置を一列の添字に変える",success:"どちらからも同じ4を読めました。",run:arraysMatricesAndText.flat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-operations":{button:'workshop-find-a-record-without-knowing-which-shelf-holds-it-trial',label:"辞書の登録・削除・検索を行う",success:"札に対応する値を正しく更新できました。",run:dictionaryOperationsAndRepresentation.operations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-presence":{button:'workshop-find-a-record-without-knowing-which-shelf-holds-it-trial',label:"キーの有無と値の状態を区別する",success:"値がない二つの場合を見分けられました。",run:dictionaryOperationsAndRepresentation.presence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract":{button:'workshop-find-a-record-without-knowing-which-shelf-holds-it-trial',label:"操作の約束と保管の方法を区別する",success:"置き方が違っても同じ操作を使えました。",run:dictionaryOperationsAndRepresentation.abstract.run,draw:drawNoticeLogicTable},
