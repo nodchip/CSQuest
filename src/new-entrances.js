@@ -1,3 +1,4 @@
+import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
@@ -5734,6 +5735,16 @@ export const newEntrances={
    {...scenario("受付所の数と一か所あたりの係を増やしたら、4件の終了はどう変わりますか？",workshopFourOrdersAtTheCountersTrials.multiple.choices,[workshopFourOrdersAtTheCountersTrials.multiple.answer],"どの係も別々の注文を担当できます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-multiple"},
    {...scenario("一つのスレッドで二件が未完了と記録されました。何が重なったのでしょうか？",workshopFourOrdersAtTheCountersTrials.observed.choices,[workshopFourOrdersAtTheCountersTrials.observed.answer],"依頼を受けてから返事を返すまでの期間と、計算する瞬間を分けます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-observed"},
    {...scenario("受付、加工、返事に別の担当を置くと、4件はどう流れますか？",workshopFourOrdersAtTheCountersTrials.pipeline.choices,[workshopFourOrdersAtTheCountersTrials.pipeline.answer],"加工中の板と、まだ受付する注文が別なら、仕事を重ねられます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-pipeline"},
+  ]},
+ 'workshop-give-each-job-enough':{region:'workshop',title:"新しい仕事に、工房の資源を割り当てる",goal:"すでに使われている量を数えて、何が足りないか調べよう。",person:'lira',
+  endingAlt:"工房の仲間が、動力、作業台、保存棚、外へ運ぶ資料を仕事ごとに割り当てる。",
+  intro:"工房に新しい台帳の仕事が来ました。動力の枠、途中の値を置く場所、完成品を残す場所、一拍に送れる資料の量には限りがあります。今使っている量を数え、足りないものがあれば仕事の進め方を変えてください。",
+  lesson:"CPU、主記憶、保存領域、通信帯域はそれぞれ有限です。資源を使う仕事やファイルに必要量を割り当て、使用中の量と新しい要求を合わせて上限を確認します。必要な期間が終われば再び使えますが、保存したファイルは計算が終わっても領域を使い続けます。",
+  scenarios:[
+   {...scenario("同じ仕事で使う四つの資源は、何を数えればよいですか？",workshopGiveEachJobEnoughTrials.resources.choices,[workshopGiveEachJobEnoughTrials.resources.answer],"一定の時間に使える量と、値を置き続ける場所の量を分けます。"),operationTrial:"fpl-workshop-give-each-job-enough-resources"},
+   {...scenario("最初の依頼は、このままの量で始められますか？",workshopGiveEachJobEnoughTrials.attempts.choices,[workshopGiveEachJobEnoughTrials.attempts.answer],"もう使っている量を要求に足し、それぞれの上限と比較します。"),operationTrial:"fpl-workshop-give-each-job-enough-attempts"},
+   {...scenario("主記憶や通信帯域が足りないとき、どう仕事を進めますか？",workshopGiveEachJobEnoughTrials.schedules.choices,[workshopGiveEachJobEnoughTrials.schedules.answer],"保存と送信、途中の記録には別々の限りがあります。"),operationTrial:"fpl-workshop-give-each-job-enough-schedules"},
+   {...scenario("台帳の計算が終わった後で、再び使える資源はどれですか？",workshopGiveEachJobEnoughTrials.release.choices,[workshopGiveEachJobEnoughTrials.release.answer],"作業中だけ使う値と、完成後も残す台帳を分けます。"),operationTrial:"fpl-workshop-give-each-job-enough-release"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

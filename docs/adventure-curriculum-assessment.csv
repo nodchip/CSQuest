@@ -2047,3 +2047,5 @@ SF-Foundations:学習成果:CS Core:8,workshop-count-the-same-panels,検証済�
 SF-Foundations:学習成果:CS Core:9,workshop-count-the-same-panels,検証済み,1、24、96件の逐次と並列で結果が同じことを確認し、同じ件数で時間と速度向上を比較する。,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,実装時の教材照合
 SF-Foundations:学習成果:CS Core:10,workshop-count-the-same-panels,検証済み,一人の7拍と三人の3拍を時刻表で照合し、異なる板を同じ拍に扱う箇所を選ぶ。,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,実装時の教材照合
 SF-Foundations:トピック:CS Core:10,workshop-four-orders-at-the-counters,検証済み,一つの受付の一人、複数受付の一人ずつ・複数ずつ、待つ依頼の並行、受付から返事までの段階のパイプラインを比較する。,docs/workshop-four-orders-at-the-counters-audit.md,tests/workshop-four-orders-at-the-counters.test.js,実装時の教材照合
+SF-Resource:トピック:CS Core:1,workshop-give-each-job-enough,検証済み,四資源を、期間ごとに再割当てする量と占有する領域に分け、四要求について容量制約を比べる。,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,実装時の教材照合
+SF-Resource:学習成果:CS Core:1,workshop-give-each-job-enough,検証済み,仕事に必要な資源を関連づけ、空きが不足する場合に待機や作業量の変更を選び、保存ファイルの占有が残ることを説明する。,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,実装時の教材照合

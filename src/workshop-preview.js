@@ -1,3 +1,4 @@
+import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
@@ -5215,6 +5216,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-each-job-enough-resources":{button:'workshop-give-each-job-enough-trial',label:"四つの資源を使い方で分ける",success:"仕事に必要な容量と時間を区別しました。",run:workshopGiveEachJobEnoughTrials.resources.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-job-enough-attempts":{button:'workshop-give-each-job-enough-trial',label:"使用中の量を足して上限を確かめる",success:"開始を妨げる資源が分かりました。",run:workshopGiveEachJobEnoughTrials.attempts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-job-enough-schedules":{button:'workshop-give-each-job-enough-trial',label:"足りない資源に合わせて割当てを変える",success:"仕事に合う進め方を見つけました。",run:workshopGiveEachJobEnoughTrials.schedules.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-job-enough-release":{button:'workshop-give-each-job-enough-trial',label:"使い終わった資源を見分ける",success:"保存データを残しながら次の仕事を受けられます。",run:workshopGiveEachJobEnoughTrials.release.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-orders-at-the-counters-one":{button:'workshop-four-orders-at-the-counters-trial',label:"一つの係へ順番に依頼を割り当てる",success:"一件ずつ進める時刻を記録しました。",run:workshopFourOrdersAtTheCountersTrials.one.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-orders-at-the-counters-multiple":{button:'workshop-four-orders-at-the-counters-trial',label:"別々の受付所と係で同時に進める",success:"係を配置し、四件の時間を比べました。",run:workshopFourOrdersAtTheCountersTrials.multiple.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-orders-at-the-counters-observed":{button:'workshop-four-orders-at-the-counters-trial',label:"二つのサーバーの実際の返事を比べる",success:"待つ依頼の重なりを区別できました。",run:workshopFourOrdersAtTheCountersTrials.observed.run,draw:drawNoticeLogicTable},

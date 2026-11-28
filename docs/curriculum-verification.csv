@@ -1473,3 +1473,5 @@ SF-Foundations:outcome:cs-core:8,workshop-count-the-same-panels,docs/workshop-co
 SF-Foundations:outcome:cs-core:9,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
 SF-Foundations:outcome:cs-core:10,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
 SF-Foundations:topic:cs-core:10,workshop-four-orders-at-the-counters,docs/workshop-four-orders-at-the-counters-audit.md,tests/workshop-four-orders-at-the-counters.test.js,docs/workshop-four-orders-at-the-counters-audit.md
+SF-Resource:topic:cs-core:1,workshop-give-each-job-enough,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,docs/workshop-give-each-job-enough-audit.md
+SF-Resource:outcome:cs-core:1,workshop-give-each-job-enough,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,docs/workshop-give-each-job-enough-audit.md
