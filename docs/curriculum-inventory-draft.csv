@@ -2608,7 +2608,7 @@ PDC-Algorithms:トピック:CS Core:1c,PDC,PDC-Algorithms,トピック,CS Core,1
 PDC-Algorithms:トピック:CS Core:2,PDC,PDC-Algorithms,トピック,CS Core,2,実行主体・通信・用途・目的の領域別比較,検証済み,六方式の実行主体・データと接続・待機条件を比較し、同じデータに計算する用途を選ぶ。,coverage-pdc-algorithms.md,12,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3a,線形代数・数値精度と応用,検証済み,行列積で独立する出力欄、浮動小数点の加算順と精度、並列の検算を比較する。,coverage-pdc-algorithms.md,13,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,検証済み,範囲を並行に整列・統合し、同値の扱い、整列済み版からの検索と公開を比べる。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,部分,445で６地点の無向グラフの幅優先探索を操作。辺単位の並列化、枝刈り、投機、一般のグラフ分析や実装は未評価。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,検証済み,辺を分ける幅優先探索、距離ごとの合流、重複を除く訪問と、異なる辺の重みを区別する。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,部分,447で５×５盤面の２領域と境界共有を比較。微分方程式、乱数、多体問題、遺伝的アルゴリズムの並列実装は未評価。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,部分,448で固定した SAT を２枝に分ける。一般のソルバーや並行論理プログラミングは未評価。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3f,PDC,PDC-Algorithms,トピック,KA Core,3f,グラフィックス・計算幾何,部分,449で４視線の距離と画素の分担を操作。交差計算、変換、一般の描画や実 GPU は未評価。,coverage-pdc-algorithms.md,18,原典照合結果は監査記録参照

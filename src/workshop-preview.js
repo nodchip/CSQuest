@@ -1,3 +1,4 @@
+import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
 import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
@@ -5482,6 +5483,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-frontier":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"同じ探索範囲の辺を分ける",success:"二つの地点の道を並行に調べられました。",run:parallelGraphFrontiers.frontier.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-duplicates":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"次の探索範囲で重複を除く",success:"DとEの二つを記録できました。",run:parallelGraphFrontiers.duplicates.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-prune":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"既出を除き、距離の前提を確認する",success:"使う条件と次の範囲を選べました。",run:parallelGraphFrontiers.prune.run,draw:drawNoticeLogicTable},
  "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-merge":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"二つの順序付きの範囲をまとめる",success:"同じ番号も順序を保てました。",run:parallelMergeAndLookup.merge.run,draw:drawNoticeLogicTable},
  "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-benchmark":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"分担の費用を含む実測を比べる",success:"速くなる場合の条件を整理できました。",run:parallelMergeAndLookup.benchmark.run,draw:drawNoticeLogicTable},
  "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-search":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"並べ終わった範囲を検索に渡す",success:"検索できる状態で渡せました。",run:parallelMergeAndLookup.search.run,draw:drawNoticeLogicTable},

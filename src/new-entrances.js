@@ -1,3 +1,4 @@
+import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
 import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
@@ -8579,6 +8580,15 @@ export const newEntrances={
    {...scenario("同じ番号の札を含む二つの列を、どの順にまとめますか？",parallelMergeAndLookup.merge.choices,[parallelMergeAndLookup.merge.answer],"両方の先頭を比べ、同じ時は元の左を先にします。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-merge"},
    {...scenario("4万件と40万件の時間を比べます。この記録から何が分かりますか？",parallelMergeAndLookup.benchmark.choices,[parallelMergeAndLookup.benchmark.answer],"入力の大きさで時間の傾向が変わるか見ます。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-benchmark"},
    {...scenario("札を検索する係は、どの版を使いますか？",parallelMergeAndLookup.search.choices,[parallelMergeAndLookup.search.answer],"検索に必要な順序と、まだ変えている版を区別します。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-search"},
+  ]},
+ 'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice':{region:'workshop',title:"違う道から見つけた地点を一度ずつ調べられました",goal:"同じ距離の地点を分担し、次に調べる地点の重複を省こう。",person:'lira',
+  endingAlt:"谷の地図の周りで、別々に調べた道と重なって見つかった地点を係が照合している。",
+  intro:"道が分かれる谷で、Aの近くから順に地点を調べます。別の道から同じ地点を見つけた場合も、距離を間違えずに記録しましょう。",
+  lesson:"幅優先探索では、始点から距離が同じ地点の組ごとに調べます。同じ距離の地点から出る辺を分担して調べられます。見つけた地点を合わせ、以前に見つけたものと同じ距離での重複を省きます。辺の長さが同じという条件で、距離を通る辺の数で数えます。",
+  scenarios:[
+   {...scenario("Aの次にBとCの道を調べます。どのように分けますか？",parallelGraphFrontiers.frontier.choices,[parallelGraphFrontiers.frontier.answer],"二つとも同じ距離の地点です。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-frontier"},
+   {...scenario("BからもCからもDを発見しました。次の範囲には何を入れますか？",parallelGraphFrontiers.duplicates.choices,[parallelGraphFrontiers.duplicates.answer],"既出と同じ距離で重なる地点を確かめます。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-duplicates"},
+   {...scenario("同じ調べ方を続ける時、何を次へ進め、どんな地図で距離を数えますか？",parallelGraphFrontiers.prune.choices,[parallelGraphFrontiers.prune.answer],"もう見つけた地点と、辺の長さを確認します。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-prune"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
