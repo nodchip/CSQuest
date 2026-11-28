@@ -1,3 +1,4 @@
+import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
 import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
 import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
 import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
@@ -15243,6 +15244,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("近い港を一度出すために、十分な情報と期間はどれですか？",protectPocketLocation.observe.choices,[protectPocketLocation.observe.answer],"旅人が選べる経路"),operationTrial:"fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-observe"},
    {...scenario("端末では位置を消したのに、送信された記録にも位置が残っていました。誰が何をしますか？",protectPocketLocation.review.choices,[protectPocketLocation.review.answer],"運営前に決める分担"),operationTrial:"fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-review"},
+  ]},
+ 'workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading':{region:'workshop',title:"文字を大きくしても、旅の案内を同じ手順で使えるようにしよう",goal:"押す場所、読み上げる名前と状態を決め、文字の変更後も試します。",person:'lira',
+  endingAlt:"片手で携帯札を使う人、文字を大きくする人、読み上げで操作する人が、それぞれ港を選びます。",
+  intro:"片手で携帯札を使う人、文字を大きくする人、読み上げで操作する人が、それぞれ港を選びます。",
+  lesson:"モバイルのアクセシビリティでは、文字・触れる範囲、読み上げで伝わる名前と状態を設計します。拡大や別の入力でも、用事の開始から訂正までたどれるかを確かめます。",
+  scenarios:[
+   {...scenario("いまは小さな紋章を押すと港を選べます。どの変更なら三人とも必要な操作を見つけやすいですか？",makeAccessiblePocketRoute.observe.choices,[makeAccessiblePocketRoute.observe.answer],"入口を調べる"),operationTrial:"fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-observe"},
+   {...scenario("見た目の試験は通りました。何を実際にやってもらいますか？",makeAccessiblePocketRoute.review.choices,[makeAccessiblePocketRoute.review.answer],"同じ用事を最後まで"),operationTrial:"fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

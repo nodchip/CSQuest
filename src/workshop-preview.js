@@ -1,3 +1,4 @@
+import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
 import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
 import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
 import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
@@ -6187,6 +6188,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-observe":{button:'workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-trial',label:"この判断を試す",success:"触れる範囲、文字、状態の伝え方をそれぞれ確かめます。",run:makeAccessiblePocketRoute.observe.run,reference:makeAccessiblePocketRoute.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-review":{button:'workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-trial',label:"この判断を試す",success:"使えるかは実際の一連の用事と複数の使い方で確かめます。",run:makeAccessiblePocketRoute.review.run,reference:makeAccessiblePocketRoute.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-observe":{button:'workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-trial',label:"この判断を試す",success:"目的に要る位置だけを使い、同じ用事を手動でも済ませられます。",run:protectPocketLocation.observe.run,reference:protectPocketLocation.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-review":{button:'workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-trial',label:"この判断を試す",success:"位置は取得先、送り先、保存先を通ります。責任と期限を記録して実際に確認します。",run:protectPocketLocation.review.run,reference:protectPocketLocation.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-observe":{button:'workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-trial',label:"この判断を試す",success:"周波数の刻みは毎秒の測定回数を点の数で割ります。測る速さと成分の番号を結びつけます。",run:interpretSampledFourierSignal.observe.run,reference:interpretSampledFourierSignal.observe.reference,draw:drawNoticeLogicTable},
