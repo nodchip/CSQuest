@@ -1,3 +1,4 @@
+import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
 import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
 import {noticePersonasAndAffectedPeople} from "./workshop-separate-who-uses-a-notice-from-who-is-affected.js";
 import {taskBasedDesignEvaluation} from "./workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem.js";
@@ -12094,6 +12095,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の相談から、どの利用者物語を作りますか？",turnNeedsIntoStories.observe.choices,[turnNeedsIntoStories.observe.answer],"配達人に聞いた記録"),operationTrial:"fpl-workshop-turn-two-needs-into-user-stories-and-check-them-observe"},
    {...scenario("門番の必要をどう確かめますか？",turnNeedsIntoStories.review.choices,[turnNeedsIntoStories.review.answer],"門番の別の場面"),operationTrial:"fpl-workshop-turn-two-needs-into-user-stories-and-check-them-review"},
+  ]},
+ 'workshop-trace-a-travelers-journey-through-a-route-closure':{region:'workshop',title:"道が閉じたとき、案内のどこで困るかをたどろう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"山小屋までの道が閉じた日、旅人が見た案内を支度から到着までたどります。",
+  intro:"山小屋までの道が閉じた日、旅人が見た案内を支度から到着までたどります。",
+  lesson:"ジャーニーマップでは利用する前から後までの接点を時間順に並べ、どの条件で何が困ったかを見つけます。記録から必要なことを定め、設計案が役立つかを次の試行で確かめます。",
+  scenarios:[
+   {...scenario("案内が必要なのは、移動のどの場面ですか？",routeClosureJourney.observe.choices,[routeClosureJourney.observe.answer],"現地の記録"),operationTrial:"fpl-workshop-trace-a-travelers-journey-through-a-route-closure-observe"},
+   {...scenario("案内を直す人にどの記録を残しますか？",routeClosureJourney.review.choices,[routeClosureJourney.review.answer],"設計の見直しに残す記録"),operationTrial:"fpl-workshop-trace-a-travelers-journey-through-a-route-closure-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

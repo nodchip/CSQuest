@@ -2116,7 +2116,7 @@ HCI-User:トピック:KA Core:2a,HCI,HCI-User,トピック,KA Core,2a,ペルソ�
 HCI-User:トピック:KA Core:2b,HCI,HCI-User,トピック,KA Core,2b,利用者物語と収集方法,検証済み,面接・現場観察から立場、目的、確認条件を選ぶ,coverage-hci-user.md,18,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2c,HCI,HCI-User,トピック,KA Core,2c,共感マップ,検証済み,発言と観察と推測を分類,coverage-hci-user.md,19,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2d,HCI,HCI-User,トピック,KA Core,2d,ニーズの把握と要求収集,検証済み,面接、質問紙、現場での観察や聞き取りを必要な根拠と対応づける,coverage-hci-user.md,20,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:2e,HCI,HCI-User,トピック,KA Core,2e,ジャーニーマップ,部分,961で架空の移動・通信断・紙の確認を順に並べ、改善案を選択。実際の調査・複数経路・自由な作成は未評価。,coverage-hci-user.md,21,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:2e,HCI,HCI-User,トピック,KA Core,2e,ジャーニーマップ,検証済み,接点、条件、困難、改善の位置を時系列に結ぶ,coverage-hci-user.md,21,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2f,HCI,HCI-User,トピック,KA Core,2f,設計の評価,検証済み,試作間で共通の目的を使い、観察から変更、再評価到達までを選ぶ,coverage-hci-user.md,22,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2g,HCI,HCI-User,トピック,KA Core,2g,チームで関係者と関わる,部分,650で架空の技師・伝令・通行者の事情と担当を整理。実際のチームや関係者との対話は未評価。,coverage-hci-user.md,23,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2h,HCI,HCI-User,トピック,KA Core,2h,対面・分散・混合・仮想チームのリスク,部分,650 で会場のアクセス・時差・情報共有・意思表示の架空の４場面を比較。実チームと一般のリスクは未評価。,coverage-hci-user.md,24,原典照合結果は監査記録参照
@@ -2144,7 +2144,7 @@ HCI-User:学習成果:CS Core:1,HCI,HCI-User,学習成果,CS Core,1,プロジェ
 HCI-User:学習成果:KA Core:2,HCI,HCI-User,学習成果,KA Core,2,利用者と設計者のニーズを比較,ゲーム内の代替評価を検証済み,旅人の情報利用、設計・維持担当の更新の負担と誤りを比べ、両方を試せる案を選ぶ,coverage-hci-user.md,51,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:3,HCI,HCI-User,学習成果,KA Core,3,代表的な利用者と他の影響を受ける人を特定,ゲーム内の代替評価を検証済み,配達人、門番、近隣住民それぞれから必要な根拠を選択,coverage-hci-user.md,52,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:4,HCI,HCI-User,学習成果,KA Core,4,共感と評価の役割を説明,ゲーム内の代替評価を検証済み,作業の観察と本人の説明をつなぎ、各根拠から判断できる範囲を選ぶ,coverage-hci-user.md,53,原典照合結果は監査記録参照
-HCI-User:学習成果:KA Core:5,HCI,HCI-User,学習成果,KA Core,5,利用者とニーズの分析・記録,部分,188で架空の声と要求を選択。実際の分析・記録は未評価。,coverage-hci-user.md,54,原典照合結果は監査記録参照
+HCI-User:学習成果:KA Core:5,HCI,HCI-User,学習成果,KA Core,5,利用者とニーズの分析・記録,ゲーム内の代替評価を検証済み,観察と要望を根拠としてつなぎ仮説と分ける,coverage-hci-user.md,54,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:6,HCI,HCI-User,学習成果,KA Core,6,ニーズ分析から利用者物語を作成,ゲーム内の代替評価を検証済み,配達人と門番の記録から異なる利用者物語を組み立てる,coverage-hci-user.md,55,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,部分,22で３条件に合わせて案内板を改善。実際の集団への再設計は未評価。,coverage-hci-user.md,56,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,ゲーム内の代替評価を検証済み,理由、現場、割合を調べる方法を比較し、複数の根拠を使う案を選ぶ,coverage-hci-user.md,57,原典照合結果は監査記録参照
