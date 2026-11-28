@@ -1,3 +1,4 @@
+import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
 import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
 import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
 import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
@@ -10665,6 +10666,15 @@ export const newEntrances={
    {...scenario("仕事に合わせて決定木とロジスティック回帰をどう選びますか？",WorkshopMethodsByDomain.trees.choices,[WorkshopMethodsByDomain.trees.answer],"札を分類する二つの方法"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trees"},
    {...scenario("観測が結びつくかで、どんな確率の模型を考えますか？",WorkshopMethodsByDomain.probability.choices,[WorkshopMethodsByDomain.probability.answer],"言葉や目印を確率から判断する"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-probability"},
    {...scenario("手書きの結果から、深い網を使うかどうかをどう判断しますか？",WorkshopMethodsByDomain.evidence.choices,[WorkshopMethodsByDomain.evidence.answer],"図の特徴を自分で作るか、網に学ばせるか"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-evidence"},
+  ]},
+ 'workshop-choose-evaluation-for-support-allocation-and-cost-forecasting':{region:'workshop',title:"医療支援と費用の見積もりに合う学習の使い方を比べた",goal:"原資料と誤りの意味を比べ、用途ごとに出す答えと評価を選んでください。",person:'lira',
+  endingAlt:"支援の窓口と電力の運転係が、目的の違う予測結果を持ち寄る様子",
+  intro:"評議会は、支援候補を確かめる仕事と、電力の準備に掛かる負担を考える仕事を比べます。",
+  lesson:"同じ予測でも、医療支援で必要な人を見落とさない目的と、電力の必要量から費用を考える目的では、出す答えと評価が異なります。現場で困る誤りに合わせて判断します。",
+  scenarios:[
+   {...scenario("医療支援の候補に適した評価はどれですか？",WorkshopHealthAndEconomics.support.choices,[WorkshopHealthAndEconomics.support.answer],"医療支援が必要か、順に調べる助けを作る"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-support"},
+   {...scenario("電力の準備費用を考えるとき何を調べますか？",WorkshopHealthAndEconomics.power.choices,[WorkshopHealthAndEconomics.power.answer],"一軒の消費量の予測から、準備費用を考える"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-power"},
+   {...scenario("二つの応用で出力と指標をどう変えますか？",WorkshopHealthAndEconomics.metrics.choices,[WorkshopHealthAndEconomics.metrics.answer],"二つの応用の似た点と違い"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-metrics"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
