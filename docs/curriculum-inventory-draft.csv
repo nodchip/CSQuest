@@ -1936,7 +1936,7 @@ HCI-Accessibility:トピック:CS Core:2a,HCI,HCI-Accessibility,トピック,CS 
 HCI-Accessibility:トピック:CS Core:3,HCI,HCI-Accessibility,トピック,CS Core,3,アクセシビリティの技術,部分,機能や支援製品の固定例は子を参照。実機と技術全般は未評価。,coverage-hci-accessibility.md,14,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:3a,HCI,HCI-Accessibility,トピック,CS Core,3a,包括的開発を支える機能・製品,検証済み,読み上げ、拡大、スイッチと検査用製品を区別,coverage-hci-accessibility.md,15,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:4,HCI,HCI-Accessibility,トピック,CS Core,4,包括的設計の枠組み,部分,違いの認識の固定例は子を参照。枠組み全般は未評価。,coverage-hci-accessibility.md,16,原典照合結果は監査記録参照・親子重複候補
-HCI-Accessibility:トピック:CS Core:4a,HCI,HCI-Accessibility,トピック,CS Core,4a,違いの認識,部分,22・575・793 で異なる条件と参加を扱う。枠組み全般は未評価。,coverage-hci-accessibility.md,17,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:CS Core:4a,HCI,HCI-Accessibility,トピック,CS Core,4a,違いの認識,検証済み,騒音、日差し、包帯、使う道具による視覚・音・手の条件を特定,coverage-hci-accessibility.md,17,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:5,HCI,HCI-Accessibility,トピック,CS Core,5,ユニバーサルデザイン,検証済み,公平な用件、情報・力・届く範囲・調整を比較,coverage-hci-accessibility.md,18,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:6,HCI,HCI-Accessibility,トピック,KA Core,6,障害と社会の背景,部分,状況・国際的観点・態度は子を参照。背景全般は未評価。,coverage-hci-accessibility.md,19,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:6a,HCI,HCI-Accessibility,トピック,KA Core,6a,永続・一時・状況的な障害,部分,575 は一時的なけがと状況に触れる。多様な経験の全体は未評価。,coverage-hci-accessibility.md,20,原典照合結果は監査記録参照
@@ -1960,7 +1960,7 @@ HCI-Accessibility:学習成果:CS Core:1,HCI,HCI-Accessibility,学習成果,CS C
 HCI-Accessibility:学習成果:CS Core:2,HCI,HCI-Accessibility,学習成果,CS Core,2,包括的設計の適切な方法を識別,部分,793 で参加と反復を選ぶ。能力に基づく設計等の比較は未評価。,coverage-hci-accessibility.md,43,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:3,HCI,HCI-Accessibility,学習成果,CS Core,3,ソフトウェア指針の理解,部分,575 は操作名とフォーカスの指針に触れる。指針全体は未評価。,coverage-hci-accessibility.md,44,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:4,HCI,HCI-Accessibility,学習成果,CS Core,4,関係法令・規制の認識,ゲーム内の代替評価を検証済み,標準と、日本の改正法・適用範囲の確認を区別,coverage-hci-accessibility.md,45,原典照合結果は監査記録参照
-HCI-Accessibility:学習成果:KA Core:5,HCI,HCI-Accessibility,学習成果,KA Core,5,枠組みを用いた視覚・音声・タッチ UI 設計,部分,117 は字幕の固定例。各 UI の一般的設計は未評価。,coverage-hci-accessibility.md,46,原典照合結果は監査記録参照
+HCI-Accessibility:学習成果:KA Core:5,HCI,HCI-Accessibility,学習成果,KA Core,5,枠組みを用いた視覚・音声・タッチ UI 設計,ゲーム内の代替評価を検証済み,同一の用件を伝える３つの方法の設計と確認を選ぶ,coverage-hci-accessibility.md,46,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:6,HCI,HCI-Accessibility,学習成果,KA Core,6,関係法令・規制の理解,ゲーム内の代替評価を検証済み,過重な負担と対話を含む事業者の架空の調整を選択,coverage-hci-accessibility.md,47,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:7,HCI,HCI-Accessibility,学習成果,KA Core,7,多様な人と適切に交流する技能,ゲーム内の代替評価を検証済み,本人に方法を尋ね、不要な情報の公開を避け、合意した方法を確かめる,coverage-hci-accessibility.md,48,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:8,HCI,HCI-Accessibility,学習成果,KA Core,8,現行標準によるウェブ・アプリ分析,部分,575 の限定模型に手がかり。実サイト・アプリの総合評価は未評価。,coverage-hci-accessibility.md,49,原典照合結果は監査記録参照

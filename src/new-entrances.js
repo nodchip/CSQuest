@@ -1,3 +1,4 @@
+import {visualAudioTouchGateWarning} from "./workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning.js";
 import {assistiveToolsForWayfinding} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
 import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
 import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
@@ -12303,6 +12304,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの壁にどの道具と工夫を組み合わせますか？",assistiveToolsForWayfinding.observe.choices,[assistiveToolsForWayfinding.observe.answer],"利用者が希望する方法"),operationTrial:"fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-observe"},
    {...scenario("開発の検査と利用者が使った結果をどう区別しますか？",assistiveToolsForWayfinding.review.choices,[assistiveToolsForWayfinding.review.answer],"工房が行う検査"),operationTrial:"fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-review"},
+  ]},
+ 'workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning':{region:'workshop',title:"門の知らせを、目と耳、操作の違いに合わせて届けよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"門が閉まることを、音、光、小さな札で知らせています。使う人と場所が変わった場合も用件が分かるかを調べます。",
+  intro:"門が閉まることを、音、光、小さな札で知らせています。使う人と場所が変わった場合も用件が分かるかを調べます。",
+  lesson:"包括的設計は人や環境の違いを見つけ、同じ情報にアクセスできる方法を設計します。視覚表示に意味のある文字と形を添え、音声にも同等の文を用意し、タッチは押す範囲や操作の複雑さを確かめます。",
+  scenarios:[
+   {...scenario("同じ閉鎖の用件が伝わるように、どの案を試しますか？",visualAudioTouchGateWarning.observe.choices,[visualAudioTouchGateWarning.observe.answer],"知らせを試した条件"),operationTrial:"fpl-workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning-observe"},
+   {...scenario("目、耳、操作のそれぞれでどう確かめますか？",visualAudioTouchGateWarning.review.choices,[visualAudioTouchGateWarning.review.answer],"合図や操作を工房で見直す"),operationTrial:"fpl-workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
