@@ -1,3 +1,4 @@
+import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
 import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
@@ -5855,6 +5856,16 @@ export const newEntrances={
    {...scenario("板の処理と集計の長さを分けて測るにはどうしますか？",workshopListenForTheBusyStepTrials.measure.choices,[workshopListenForTheBusyStepTrials.measure.answer],"二つの区間に境目を置きます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-measure"},
    {...scenario("CPUの標本の表から、先に調べる処理はどれですか？",workshopListenForTheBusyStepTrials.profile.choices,[workshopListenForTheBusyStepTrials.profile.answer],"どの関数で実行が見えたかを比べます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-profile"},
    {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"CPUが働く時間と、機械が待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
+  ]},
+ 'workshop-test-one-ledger-setting':{region:'workshop',title:"台帳を探す速さを、設定を一つずつ変えて測る",goal:"同じ台帳を使い、アプリから見た時間と台帳を読む計画を比べよう。",person:'lira',
+  endingAlt:"工房の仲間が検索用の控えのある台帳ともう一つを並べ、同じ注文に答える時間を比べる。",
+  intro:"依頼の品を探すため、アプリは二つの台帳から同じ印の行を組にします。データベースには検索用の索引を自動で作れる設定があります。設定が時間に影響するか、何をそろえ、どこで時計を読むかを決めてください。",
+  lesson:"階層のあるシステムでは、アプリで見える時間と、内部の実行計画は別の記録です。負荷と答えをそろえ、設定を一つ変えて繰り返します。実行計画が複数箇所で変わった場合は、設定の効果を測ったと言えますが、その中の一つだけの効果を知るには別の試験が必要です。",
+  scenarios:[
+   {...scenario("自動索引の設定で速さが変わったと判断するには、何をそろえますか？",workshopTestOneLedgerSettingTrials.tests.choices,[workshopTestOneLedgerSettingTrials.tests.answer],"変更する設定と、同じにする仕事を分けます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-tests"},
+   {...sequence("準備から結果の比較まで、どの順で試しますか？",workshopTestOneLedgerSettingTrials.prepare.choices,workshopTestOneLedgerSettingTrials.prepare.answer,"同じ仕事を始める前に、測る区間と条件を決めます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-prepare"},
+   {...scenario("二つの行数の台帳で、結果と時間をどう読み取りますか？",workshopTestOneLedgerSettingTrials.trace.choices,[workshopTestOneLedgerSettingTrials.trace.answer],"同じ大きさごとに、答えと時間を左右で比べます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-trace"},
+   {...scenario("設定による時間の違いを、どこまで説明できますか？",workshopTestOneLedgerSettingTrials.explain.choices,[workshopTestOneLedgerSettingTrials.explain.answer],"どちらの条件で実行計画の何が変わったかを見ます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-explain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

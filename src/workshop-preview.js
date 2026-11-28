@@ -1,3 +1,4 @@
+import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
 import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
@@ -5226,6 +5227,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-test-one-ledger-setting-tests":{button:'workshop-test-one-ledger-setting-trial',label:"同じ台帳と結果で試す条件を選ぶ",success:"何を変えたか説明できる条件になりました。",run:workshopTestOneLedgerSettingTrials.tests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-one-ledger-setting-prepare":{button:'workshop-test-one-ledger-setting-trial',label:"準備、設定、読取りを並べる",success:"時計で測る区間を決めました。",run:workshopTestOneLedgerSettingTrials.prepare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-one-ledger-setting-trace":{button:'workshop-test-one-ledger-setting-trial',label:"実際のSQLiteの結果と時間を照合する",success:"同じ答えを出した二条件の時間を比較できました。",run:workshopTestOneLedgerSettingTrials.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-one-ledger-setting-explain":{button:'workshop-test-one-ledger-setting-trial',label:"実行計画と結果が使える範囲を選ぶ",success:"測った設定と別の試験で確かめることを区別しました。",run:workshopTestOneLedgerSettingTrials.explain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-purposes":{button:'workshop-listen-for-the-busy-step-trial',label:"経過時間とCPUの測り方を分ける",success:"知りたいことごとに道具を選びました。",run:workshopListenForTheBusyStepTrials.purposes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-measure":{button:'workshop-listen-for-the-busy-step-trial',label:"このブラウザーで二つの区間を測る",success:"記録した時間と結果を比べられました。",run:workshopListenForTheBusyStepTrials.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-listen-for-the-busy-step-profile":{button:'workshop-listen-for-the-busy-step-trial',label:"CPUの標本を数えて調べる場所を選ぶ",success:"CPUの仕事が集中した箇所を見つけました。",run:workshopListenForTheBusyStepTrials.profile.run,draw:drawNoticeLogicTable},

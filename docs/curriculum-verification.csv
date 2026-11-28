@@ -1494,3 +1494,6 @@ SF-Evaluation:topic:cs-core:6,workshop-track-the-slow-path,docs/workshop-track-t
 SF-Evaluation:topic:cs-core:7,workshop-track-the-slow-path,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,docs/workshop-track-the-slow-path-audit.md
 SF-Evaluation:topic:ka-core:7,workshop-listen-for-the-busy-step,docs/workshop-listen-for-the-busy-step-audit.md,tests/workshop-listen-for-the-busy-step.test.js,docs/workshop-listen-for-the-busy-step-audit.md
 SF-Evaluation:outcome:cs-core:6,workshop-listen-for-the-busy-step,docs/workshop-listen-for-the-busy-step-audit.md,tests/workshop-listen-for-the-busy-step.test.js,docs/workshop-listen-for-the-busy-step-audit.md
+SF-Evaluation:topic:ka-core:8,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
+SF-Evaluation:outcome:ka-core:7,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
+SF-Evaluation:outcome:ka-core:8,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
