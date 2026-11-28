@@ -13,8 +13,8 @@
 | 5 | Non-core | スパムや押し付けがましい通知の回避 | 検証済み | 目的別の購読、頻度や静かな時間、解除と当番向けの緊急経路を選ぶ |
 | 6 | Non-core | ネット上のいじめ・嫌がらせへの対応 | 検証済み | 非公開の報告、証拠の限定共有、遮断、責任者判断と再確認を選ぶ |
 | 7 | Non-core | 前向きなオンラインコミュニティ | 検証済み | 明確な行動基準、参加を助ける仕組み、支援と再発指標を設計 |
-| 8 | Non-core | 収益化と広告 | 未照合 | 対応例を要照合。 |
-| 9 | Non-core | ゲーミフィケーションの倫理 | 部分 | 依頼398で休憩時の進捗と通知の固定例を比較。広い設計評価は未対応 |
+| 8 | Non-core | 収益化と広告 | 検証済み | 広告の表示と購入の確認、推薦や基本操作と区別、データ負担を比較 |
+| 9 | Non-core | ゲーミフィケーションの倫理 | 検証済み | 中断・再開、参加しない経路、罰を伴わない報酬と評価指標を選ぶ |
 
 ## 例示学習成果
 
@@ -39,3 +39,5 @@
 操作、検証、評価の範囲は[同じ知らせを繰り返し運ぶ負担を減らし、届き方も確かめよう](workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-audit.md)を参照。
 
 操作、検証、評価の範囲は[嫌がらせの報告を守り、安心して話せる掲示板をつくろう](workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-audit.md)を参照。
+
+操作、検証、評価の範囲は[広告と案内を見分け、遊びをいつでも中断できるようにしよう](workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-audit.md)を参照。

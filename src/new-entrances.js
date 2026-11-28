@@ -1,3 +1,4 @@
+import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
 import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
 import {measureSustainableNoticeDelivery} from "./workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js";
 import {evaluateMobileHealthReminders} from "./workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route.js";
@@ -15333,6 +15334,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("嫌がらせを止め、必要な人だけが報告を読める案はどれですか？",moderateHarborNoticeCommunity.observe.choices,[moderateHarborNoticeCommunity.observe.answer],"最初の対応"),operationTrial:"fpl-workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-observe"},
    {...scenario("報告の数が減りました。初めて来る人も話しやすくなったか、何を確かめますか？",moderateHarborNoticeCommunity.review.choices,[moderateHarborNoticeCommunity.review.answer],"よい参加の手がかり"),operationTrial:"fpl-workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-review"},
+  ]},
+ 'workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional':{region:'workshop',title:"広告と案内を見分け、遊びをいつでも中断できるようにしよう",goal:"収入を得る表示、案内に必要な操作、遊ぶ人が選べる機能の境界を決めます。",person:'lira',
+  endingAlt:"港の案内に店の広告と、港を巡る星集めを加える案が出ました。時刻表を読む人まで、広告や星集めに参加させたくありません。",
+  intro:"港の案内に店の広告と、港を巡る星集めを加える案が出ました。時刻表を読む人まで、広告や星集めに参加させたくありません。",
+  lesson:"ウェブの広告や報酬は、基本の用事との境界を分かるようにします。費用やデータの条件を示し、参加しない、止める、戻る選択を保ちます。",
+  scenarios:[
+   {...scenario("地図を開く近くに店の有料広告が出ます。押す前に何が分かるとよいですか？",evaluateFairWebOffers.observe.choices,[evaluateFairWebOffers.observe.answer],"広告と地図の操作"),operationTrial:"fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-observe"},
+   {...scenario("旅人が星集めを途中でやめたいと言いました。どの案にしますか？",evaluateFairWebOffers.review.choices,[evaluateFairWebOffers.review.answer],"星集めを続ける自由"),operationTrial:"fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
