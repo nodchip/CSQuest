@@ -1,3 +1,4 @@
+import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
 import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
 import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
@@ -15351,6 +15352,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("工房が買った素材なら、配布するゲームへすべて組み込めますか？",checkGameAssetOwnership.observe.choices,[checkGameAssetOwnership.observe.answer],"素材ごとに違う条件"),operationTrial:"fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-observe"},
    {...scenario("配布後に作者から、許可した範囲が違うと連絡がありました。何をしますか？",checkGameAssetOwnership.review.choices,[checkGameAssetOwnership.review.answer],"後から確かめられる記録"),operationTrial:"fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-review"},
+  ]},
+ 'workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries':{region:'workshop',title:"素材と道具の利用条件を比べ、配布する版を決めよう",goal:"使う場所、改変と配布の形、必要な表示やソースの渡し方を確認します。",person:'lira',
+  endingAlt:"工房の作品は有料で配ります。絵を一枚と、改変して組み込む道具の候補を二つ見つけました。配布時に守る条件を比べます。",
+  intro:"工房の作品は有料で配ります。絵を一枚と、改変して組み込む道具の候補を二つ見つけました。配布時に守る条件を比べます。",
+  lesson:"素材と開発道具の利用には、許諾の名前に加え、改変と配布で必要なことを確認します。表示や対応するソースを配れるか調べ、許諾とは別の例外や権利者からの連絡も扱います。",
+  scenarios:[
+   {...scenario("CC BYの旧港の絵と、CC BY-NCの北の絵があります。販売する作品に使うならどちらをどう確かめますか？",compareGameReuseLicenses.observe.choices,[compareGameReuseLicenses.observe.answer],"絵を販売する作品に使う"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-observe"},
+   {...scenario("改変したライブラリーを作品に組み込んで実行形を配布する場合、どこを比べますか？",compareGameReuseLicenses.review.choices,[compareGameReuseLicenses.review.answer],"二つのライセンスの着目点"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

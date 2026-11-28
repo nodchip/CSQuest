@@ -3726,7 +3726,7 @@ SPD-Robot:学習成果:KA Core:4,SPD,SPD-Robot,学習成果,KA Core,4,ロボッ�
 SPD-Robot:学習成果:KA Core:5,SPD,SPD-Robot,学習成果,KA Core,5,ROS の構成要素と接続を設計する,ゲーム内の代替評価を検証済み,観測・経路・制御と地図の要求を構成し、型と時刻、進捗・取消の経路を指定,coverage-spd-robot.md,32,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:6,SPD,SPD-Robot,学習成果,KA Core,6,プラットフォームが課す制約を議論する,ゲーム内の代替評価を検証済み,模型の寸法と余裕、20msの計算、電池が少ない場合を数値と条件で判断,coverage-spd-robot.md,33,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:1a,SPD,SPD-SEP/Game,トピック,Non-core,1a,創作の知的財産権の所有、生成 AI など,検証済み,絵・録音・コードの作成者と契約、生成候補の出所と人の関与を区別,coverage-spd-sep-game.md,9,原典照合結果は監査記録参照
-SPD-SEP/Game:トピック:Non-core:1b,SPD,SPD-SEP/Game,トピック,Non-core,1b,利用許諾、例外、ライセンスと権利の執行,部分,依頼399で販売用の架空素材に CC BY・BY-NC の条件を比較。例外や執行は未対応,coverage-spd-sep-game.md,10,原典照合結果は監査記録参照
+SPD-SEP/Game:トピック:Non-core:1b,SPD,SPD-SEP/Game,トピック,Non-core,1b,利用許諾、例外、ライセンスと権利の執行,検証済み,販売と改変で許諾範囲を比べ、法定の例外と連絡・是正を別に扱う,coverage-spd-sep-game.md,10,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:2a,SPD,SPD-SEP/Game,トピック,Non-core,2a,ゲーム UI の要件、使いやすさと評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,11,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:2b,SPD,SPD-SEP/Game,トピック,Non-core,2b,障害の種類、ゲーム UI のアクセシビリティと評価,部分,依頼117の字幕と操作の代替、806の色以外の形・読み上げ名・キーボード操作の固定模型。障害全般や実利用者との評価は未対応,coverage-spd-sep-game.md,12,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3a,SPD,SPD-SEP/Game,トピック,Non-core,3a,プレイ時の上半身のけがと緩和,未照合,対応例を要照合。,coverage-spd-sep-game.md,13,原典照合結果は監査記録参照
@@ -3746,7 +3746,7 @@ SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LA
 SPD-SEP/Game:学習成果:Non-core:8,SPD,SPD-SEP/Game,学習成果,Non-core,8,啓発ゲームのゲーミフィケーション設計,未照合,対応例を要照合。,coverage-spd-sep-game.md,32,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:9,SPD,SPD-SEP/Game,学習成果,Non-core,9,採用方針や支援と社会的流動性,未照合,対応例を要照合。,coverage-spd-sep-game.md,33,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:10,SPD,SPD-SEP/Game,学習成果,Non-core,10,ゲーム機製造業者の適切性の評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,34,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:11,SPD,SPD-SEP/Game,学習成果,Non-core,11,ゲーム開発ツールのオープンソースライセンス比較,未照合,対応例を要照合。,coverage-spd-sep-game.md,35,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:11,SPD,SPD-SEP/Game,学習成果,Non-core,11,ゲーム開発ツールのオープンソースライセンス比較,ゲーム内の代替評価を検証済み,MITとGPL-3.0で改変したライブラリーを組み込んで配布する場合の主要条件を比較,coverage-spd-sep-game.md,35,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:12,SPD,SPD-SEP/Game,学習成果,Non-core,12,聴覚に障害のある人のアクセスを改善する UI,部分,依頼117で音の内容と位置の字幕を比較。実ゲームの改善や当事者との検証は未対応,coverage-spd-sep-game.md,36,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:13,SPD,SPD-SEP/Game,学習成果,Non-core,13,ゲームの依存性についての議論,未照合,対応例を要照合。,coverage-spd-sep-game.md,37,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:14,SPD,SPD-SEP/Game,学習成果,Non-core,14,女性の表象とプレイヤーの認識,未照合,対応例を要照合。,coverage-spd-sep-game.md,38,原典照合結果は監査記録参照

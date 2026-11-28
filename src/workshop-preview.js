@@ -1,3 +1,4 @@
+import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
 import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
 import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
@@ -6199,6 +6200,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-observe":{button:'workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-trial',label:"この判断を試す",success:"表示の条件、商用利用の許諾、法定の例外は別に確かめます。",run:compareGameReuseLicenses.observe.run,reference:compareGameReuseLicenses.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review":{button:'workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-trial',label:"この判断を試す",success:"ソフトの利用、改変と配布で関わる条件を区別し、組み合わせの条件を判断します。",run:compareGameReuseLicenses.review.run,reference:compareGameReuseLicenses.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-observe":{button:'workshop-check-the-rights-and-provenance-of-original-game-stage-assets-trial',label:"この判断を試す",success:"素材を入手したことと、必要な使い方を許可されたことを分けます。",run:checkGameAssetOwnership.observe.run,reference:checkGameAssetOwnership.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-review":{button:'workshop-check-the-rights-and-provenance-of-original-game-stage-assets-trial',label:"この判断を試す",success:"権利と利用の記録があると、問題の範囲を絞り、制作者と修正できます。",run:checkGameAssetOwnership.review.run,reference:checkGameAssetOwnership.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-observe":{button:'workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-trial',label:"この判断を試す",success:"広告、基本の案内、費用が発生する操作を、利用者が選ぶ前に区別できます。",run:evaluateFairWebOffers.observe.run,reference:evaluateFairWebOffers.observe.reference,draw:drawNoticeLogicTable},
