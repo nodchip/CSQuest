@@ -23,8 +23,8 @@
 | 9b | Non-core | マイクロフロントエンド | 検証済み | 画面側を独立した機能でまとめる場合の共有、状態、ページの意味・操作の統合を判断 |
 | 9c | Non-core | イベント駆動と REST の構成 | 検証済み | 現在の資源を読む応答と、通知を後から処理する構成、重複・到達と順序を比較 |
 | 9d | Non-core | サーバーレスとオンデマンド | 検証済み | 運用を委ねる処理の起動・時間・費用・外部状態と、常時動く処理の前提を比較 |
-| 10a | Non-core | 関係データベース | 部分 | 13で結合の固定例。Web アプリへの実接続は未評価。 |
-| 10b | Non-core | NoSQL | 部分 | 189で鍵と文書の固定例。Web アプリへの実接続は未評価。 |
+| 10a | Non-core | 関係データベース | 検証済み | 表に分かれた便と予約をキーで関係づけ、実SQLiteの結合と整合性の条件を比較 |
+| 10b | Non-core | NoSQL | 検証済み | キーと文書として扱う模型を照合し、問い合わせ・重複・一貫性の条件に合わせて選ぶ |
 
 ## 例示学習成果
 
@@ -72,3 +72,5 @@
 操作、検証、評価の範囲は[時刻と予約を別々に動かし、一方が止まっても時刻を見られるようにしよう](workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-audit.md)を参照。
 
 操作、検証、評価の範囲は[現在の時刻を読む仕事と、後から知らせを配る仕事を分けよう](workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-audit.md)を参照。
+
+操作、検証、評価の範囲は[便と予約を結びつける台帳と、一枚で取り出す知らせを比べよう](workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-audit.md)を参照。

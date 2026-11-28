@@ -1,3 +1,4 @@
+import {relationalAndDocumentWays} from "./workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service.js";
 import {webRequestsEventsServerless} from "./workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work.js";
 import {timetableBookingMicroservices} from "./workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation.js";
 import {webDataResidencyAndDeletion} from "./workshop-trace-data-residency-access-and-deletion-through-web-service-copies.js";
@@ -14566,6 +14567,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("時刻を読む依頼と、欠航後に全員へ知らせる仕事に何を使いますか？",webRequestsEventsServerless.observe.choices,[webRequestsEventsServerless.observe.answer],"今返す情報と後から処理する知らせ"),operationTrial:"fpl-workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-observe"},
    {...scenario("例外の日だけ通知の仕事が多くなるとき、必要な時だけ処理を実行する案をどう比べますか？",webRequestsEventsServerless.review.choices,[webRequestsEventsServerless.review.answer],"必要時の実行と運用条件"),operationTrial:"fpl-workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-review"},
+  ]},
+ 'workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service':{region:'workshop',title:"便と予約を結びつける台帳と、一枚で取り出す知らせを比べよう",goal:"関係を結びつける使い方と、キーで一枚の文書を読む使い方を照合します。",person:'lira',
+  endingAlt:"港は船ごとの予約を台帳で照合します。公開の知らせは、便の番号から、時刻と注意書きを一枚として読み出します。",
+  intro:"港は船ごとの予約を台帳で照合します。公開の知らせは、便の番号から、時刻と注意書きを一枚として読み出します。",
+  lesson:"関係データベースは、表同士の関係や制約を使って読み書きします。キー・文書型の保管は、一まとまりで取り出したい仕事にも使われます。検索・更新・整合性の条件に合わせて選びます。",
+  scenarios:[
+   {...scenario("同じ便に二件の予約があり、便の時刻は一か所で直したい場合はどうしますか？",relationalAndDocumentWays.observe.choices,[relationalAndDocumentWays.observe.answer],"実際に結びつけた予約と便"),operationTrial:"fpl-workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-observe"},
+   {...scenario("公開の知らせを便ごとに一まとまりで読み、書くときの条件を比べます。どんな選び方ですか？",relationalAndDocumentWays.review.choices,[relationalAndDocumentWays.review.answer],"キーと文書の模型"),operationTrial:"fpl-workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

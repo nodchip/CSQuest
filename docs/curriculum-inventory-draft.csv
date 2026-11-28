@@ -3809,8 +3809,8 @@ SPD-Web:トピック:Non-core:9a,SPD,SPD-Web,トピック,Non-core,9a,モノリ�
 SPD-Web:トピック:Non-core:9b,SPD,SPD-Web,トピック,Non-core,9b,マイクロフロントエンド,検証済み,画面側を独立した機能でまとめる場合の共有、状態、ページの意味・操作の統合を判断,coverage-spd-web.md,23,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:9c,SPD,SPD-Web,トピック,Non-core,9c,イベント駆動と REST の構成,検証済み,現在の資源を読む応答と、通知を後から処理する構成、重複・到達と順序を比較,coverage-spd-web.md,24,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:9d,SPD,SPD-Web,トピック,Non-core,9d,サーバーレスとオンデマンド,検証済み,運用を委ねる処理の起動・時間・費用・外部状態と、常時動く処理の前提を比較,coverage-spd-web.md,25,原典照合結果は監査記録参照
-SPD-Web:トピック:Non-core:10a,SPD,SPD-Web,トピック,Non-core,10a,関係データベース,部分,13で結合の固定例。Web アプリへの実接続は未評価。,coverage-spd-web.md,26,原典照合結果は監査記録参照
-SPD-Web:トピック:Non-core:10b,SPD,SPD-Web,トピック,Non-core,10b,NoSQL,部分,189で鍵と文書の固定例。Web アプリへの実接続は未評価。,coverage-spd-web.md,27,原典照合結果は監査記録参照
+SPD-Web:トピック:Non-core:10a,SPD,SPD-Web,トピック,Non-core,10a,関係データベース,検証済み,表に分かれた便と予約をキーで関係づけ、実SQLiteの結合と整合性の条件を比較,coverage-spd-web.md,26,原典照合結果は監査記録参照
+SPD-Web:トピック:Non-core:10b,SPD,SPD-Web,トピック,Non-core,10b,NoSQL,検証済み,キーと文書として扱う模型を照合し、問い合わせ・重複・一貫性の条件に合わせて選ぶ,coverage-spd-web.md,27,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:1,SPD,SPD-Web,学習成果,KA Core,1,マイクロサービスの Web アプリ設計・実装,ゲーム内の代替評価を検証済み,時刻・予約・共通入口を構成し、Nodeの２バックエンドとゲートウェイによる実HTTPの正常・部分停止を照合,coverage-spd-web.md,33,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティング・サービス・拡張の制約,ゲーム内の代替評価を検証済み,保存と受付を置く条件、共有の上限・増設時間・費用を組み合わせた設計を選ぶ,coverage-spd-web.md,34,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,ゲーム内の代替評価を検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,coverage-spd-web.md,35,原典照合結果は監査記録参照
