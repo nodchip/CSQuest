@@ -1,3 +1,4 @@
+import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
@@ -5565,6 +5566,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-grounding":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"障害を減らすと通れる経路が増え、必要な最小費用は大きくなりません。",run:safeHeuristicComparisonCases.grounding.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-orders":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"A*はg+h、貪欲最良優先はhで順序を決めるので、同じ見積もりでも変わります。",run:safeHeuristicComparisonCases.orders.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-guarantee":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"各地点で高く見積もらないことと、各辺の前後で見積もりが整合することを区別します。",run:safeHeuristicComparisonCases.guarantee.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-unmarked-trail-to-examine-next-differentOrders":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"辺の数と、辺ごとに異なる費用は別の目的です。",run:uninformedSearchOrderCases.differentOrders.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-unmarked-trail-to-examine-next-deepen":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"浅い節を調べ直す費用と、幅一層を保持しなくてよい利点を比べます。",run:uninformedSearchOrderCases.deepen.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-unmarked-trail-to-examine-next-dedup":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"定数時間で印と待機列を扱えるとし、頂点と辺の両方を数えます。",run:uninformedSearchOrderCases.dedup.run,draw:drawNoticeLogicTable},

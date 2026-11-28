@@ -1,3 +1,4 @@
+import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
@@ -9429,6 +9430,15 @@ export const newEntrances={
    {...scenario("道の本数を減らすときと費用を減らすときで、どの手順が合いますか？",uninformedSearchOrderCases.differentOrders.choices,[uninformedSearchOrderCases.differentOrders.answer],"門Sから目標Gへの道を、三つの順で調べる"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-differentOrders"},
    {...scenario("制限を広げる反復深化では、時間と必要な場所について何が変わりますか？",uninformedSearchOrderCases.deepen.choices,[uninformedSearchOrderCases.deepen.answer],"木を調べるとき、許す深さを増やす"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-deepen"},
    {...scenario("有限の地図で幅優先を行うとき、頂点の数Vと辺の数Eから計算量をどう見積もりますか？",uninformedSearchOrderCases.dedup.choices,[uninformedSearchOrderCases.dedup.answer],"道が輪になっている地図で、同じ場所を何度も調べない"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-dedup"},
+  ]},
+ 'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path':{region:'workshop',title:"費用の安い道を候補に残せる見積もりができました",goal:"見積もりを作り、候補を取り出す順と、最小費用を外さないための条件を選びましょう。",person:'lira',
+  endingAlt:"山の案内係が、道を示した札と縦横の距離を測った棒を地図に並べています。",
+  intro:"山の先まで行くには、どの地点にいても残りの費用をまだ正確には知りません。確実に必要なぶんを過大に見積もらず、今までの費用と合わせて候補を選びます。",
+  lesson:"A*は、これまでの費用と見積もった残りの費用の和で候補を選びます。障害を外した緩い問題が見積もりになり、過大評価を避けられます。整合しない場合は、より小さな費用を見つけた状態を開き直す必要があります。",
+  scenarios:[
+   {...scenario("四方向に進める盤で、目標までの残り費用を高く見積もらない案はどれですか？",safeHeuristicComparisonCases.grounding.choices,[safeHeuristicComparisonCases.grounding.answer],"盤の縦横に一歩ずつ移動する。斜めは通れず、各一歩の費用は1"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-grounding"},
+   {...scenario("すでに使った費用を足すA*と、見積もり順で進む貪欲最良優先で、何が変わりますか？",safeHeuristicComparisonCases.orders.choices,[safeHeuristicComparisonCases.orders.answer],"見積もりhと、すでに使った費用gを照らす"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-orders"},
+   {...scenario("元の見積もりの許容性と整合性を確かめると、A*はどんな条件で使えますか？",safeHeuristicComparisonCases.guarantee.choices,[safeHeuristicComparisonCases.guarantee.answer],"見積もりと実際の最小の残り費用を比べる"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-guarantee"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
