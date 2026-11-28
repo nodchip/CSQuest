@@ -1,3 +1,4 @@
+import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
 import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
 import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
 import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
@@ -8619,6 +8620,15 @@ export const newEntrances={
    {...scenario("球の中心を0として交差を計算します。何をしますか？",parallelRaySphereGeometry.transform.choices,[parallelRaySphereGeometry.transform.answer],"工房内の位置と、球を基準にした位置を区別します。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-transform"},
    {...scenario("なぜ四本を別々に調べますか？",parallelRaySphereGeometry.hits.choices,[parallelRaySphereGeometry.hits.answer],"中心からの横位置と、球の半径を比べます。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-hits"},
    {...scenario("四本の光を同時に計算します。正しさはどう確かめますか？",parallelRaySphereGeometry.render.choices,[parallelRaySphereGeometry.render.answer],"それぞれが書く場所と、交差の条件を見ます。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-render"},
+  ]},
+ 'workshop-move-waiting-jobs-to-the-first-free-workbench':{region:'workshop',title:"空いている台へ仕事を移し、期限のある札も間に合いました",goal:"固定の割当てと空いた台への引継ぎを比べ、期限と費用を調べよう。",person:'lira',
+  endingAlt:"長い作業を続ける工房の係のそばで、空いた台の係が期限のある仕事札を受け取っている。",
+  intro:"二つの作業台で四つの仕事を進めます。片方に長い作業が残る間、空いた台で何を引き受けるか決めましょう。",
+  lesson:"使う資源を決める方法には、最初に固定する方法と、空いた時に別の係の未着手の仕事を取る方法があります。期限がある仕事には優先順を考えます。仕事や入力を移す費用と、使用中の資源を他の仕事のために返す条件も確かめます。",
+  scenarios:[
+   {...scenario("右の台が早く空きます。どう仕事を引き継ぎますか？",resourcePlacementAndStealing.steal.choices,[resourcePlacementAndStealing.steal.answer],"左で始まっていない仕事を見ます。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-steal"},
+   {...scenario("札Dに刻み2までの期限が付きました。どの順にしますか？",resourcePlacementAndStealing.deadline.choices,[resourcePlacementAndStealing.deadline.answer],"右はBが刻み1に終わり、CとDは1刻みです。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-deadline"},
+   {...scenario("台の空きや数が変わります。何を調べますか？",resourcePlacementAndStealing.capacity.choices,[resourcePlacementAndStealing.capacity.answer],"通信と記憶を使う条件も見ます。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-capacity"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
