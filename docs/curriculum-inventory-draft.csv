@@ -2027,9 +2027,9 @@ HCI-Design:トピック:KA Core:6d,HCI,HCI-Design,トピック,KA Core,6d,触覚
 HCI-Design:トピック:KA Core:6e,HCI,HCI-Design,トピック,KA Core,6e,ハードウェア設計,検証済み,入力部品、制御部と異なる出力のはたらき・試験を分類,coverage-hci-design.md,37,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:6f,HCI,HCI-Design,トピック,KA Core,6f,エラー処理,検証済み,場所と意図の確認、未送信の表示、取り消しと訂正の範囲を比較,coverage-hci-design.md,38,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:7,HCI,HCI-Design,トピック,KA Core,7,視覚 UI 設計,部分,色・配置・ゲシュタルト原則は子を参照。一般の視覚設計は未評価。,coverage-hci-design.md,39,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:トピック:KA Core:7a,HCI,HCI-Design,トピック,KA Core,7a,色,部分,22 は色以外の手がかりを追加。色の設計全般は未評価。,coverage-hci-design.md,40,原典照合結果は監査記録参照
-HCI-Design:トピック:KA Core:7b,HCI,HCI-Design,トピック,KA Core,7b,配置,部分,825 で札と箱の距離を変更し対応を比較。一般のレイアウトや実利用者は未評価。,coverage-hci-design.md,41,原典照合結果は監査記録参照
-HCI-Design:トピック:KA Core:7c,HCI,HCI-Design,トピック,KA Core,7c,ゲシュタルト原則,部分,825 の札と箱の近接によるまとまりの固定例。他の原則や知覚の個人差は未評価。,coverage-hci-design.md,42,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:7a,HCI,HCI-Design,トピック,KA Core,7a,色,検証済み,背景と２色の比を計算し、状態を伝える色以外の表示と区別,coverage-hci-design.md,40,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:7b,HCI,HCI-Design,トピック,KA Core,7b,配置,検証済み,閉鎖・迂回先を見出しと同じ場所と順で示す,coverage-hci-design.md,41,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:7c,HCI,HCI-Design,トピック,KA Core,7c,ゲシュタルト原則,検証済み,近接と共通領域によるまとまり方を比較,coverage-hci-design.md,42,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:8,HCI,HCI-Design,トピック,Non-core,8,没入環境,部分,XR と空間音響は子を参照。実際の没入環境は未評価。,coverage-hci-design.md,43,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:Non-core:8a,HCI,HCI-Design,トピック,Non-core,8a,XR,部分,別の依頼で AR の位置合わせ・遮蔽、824 で AR の入力情報とプライバシーを扱う。没入環境全般と実機は未評価。,coverage-hci-design.md,44,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:8b,HCI,HCI-Design,トピック,Non-core,8b,空間音響,部分,933 で音源と見張りの向きから単純な左右のステレオ出力を比較。距離・反射・前後上下や実際の知覚は未評価。,coverage-hci-design.md,45,原典照合結果は監査記録参照
@@ -2047,7 +2047,7 @@ HCI-Design:学習成果:CS Core:3,HCI,HCI-Design,学習成果,CS Core,3,制約�
 HCI-Design:学習成果:KA Core:4,HCI,HCI-Design,学習成果,KA Core,4,目的に照らしてアーキテクチャ設計を評価,ゲーム内の代替評価を検証済み,表示三回の変更という目標で二構成を比較し、整合の試験を選ぶ,coverage-hci-design.md,62,原典照合結果は監査記録参照
 HCI-Design:学習成果:KA Core:5,HCI,HCI-Design,学習成果,KA Core,5,分散環境の同期と利用体験の課題を特定,ゲーム内の代替評価を検証済み,遅延と競合で別の状態を読む場面を選び、次の確認を決める,coverage-hci-design.md,63,原典照合結果は監査記録参照
 HCI-Design:学習成果:KA Core:6,HCI,HCI-Design,学習成果,KA Core,6,入力方法のプライバシー影響を比較,ゲーム内の代替評価を検証済み,場所と処理による声、ボタンと画面の共有範囲を区別,coverage-hci-design.md,64,原典照合結果は監査記録参照
-HCI-Design:学習成果:KA Core:7,HCI,HCI-Design,学習成果,KA Core,7,視覚設計原則に基づく根拠を説明,部分,825 で近接とプログラム上の関係を選択して比較。一般の設計根拠や自由な説明は未評価。,coverage-hci-design.md,65,原典照合結果は監査記録参照
+HCI-Design:学習成果:KA Core:7,HCI,HCI-Design,学習成果,KA Core,7,視覚設計原則に基づく根拠を説明,ゲーム内の代替評価を検証済み,計算した比、情報のまとまり、視覚以外の構造から改善案を選ぶ,coverage-hci-design.md,65,原典照合結果は監査記録参照
 HCI-Design:学習成果:Non-core:8,HCI,HCI-Design,学習成果,Non-core,8,VR・AR・MR のプライバシー影響を評価,部分,824 は AR の位置合わせで映像の端末内処理・外部保存・停止を固定条件で比較。実機、周囲の人の意向、VR・MR 全般は未評価。,coverage-hci-design.md,66,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:CS Core:1,HCI,HCI-Evaluation,トピック,CS Core,1,利用者と行う評価の方法,部分,評価の目的・対象・倫理承認は子を参照。一般の評価計画と実施は未評価。,coverage-hci-evaluation.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:CS Core:1a,HCI,HCI-Evaluation,トピック,CS Core,1a,形成的・総括的評価,部分,60 で改善のための観察と評価の違いを提示。実利用者や総括的評価は未評価。,coverage-hci-evaluation.md,10,原典照合結果は監査記録参照

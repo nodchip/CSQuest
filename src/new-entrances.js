@@ -1,3 +1,4 @@
+import {routeNoticeColorLayoutGestalt} from "./workshop-check-text-contrast-and-group-related-parts-of-a-route-notice.js";
 import {recoverAnErroneousRouteNotice} from "./workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo.js";
 import {guideControllerTactileHardware} from "./workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js";
 import {routeCounterInputOutputPrivacy} from "./workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter.js";
@@ -12582,6 +12583,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("間違った案内を広めないように、どこで何を確かめ、どう戻せるようにしますか？",recoverAnErroneousRouteNotice.observe.choices,[recoverAnErroneousRouteNotice.observe.answer],"どこから戻れるか"),operationTrial:"fpl-workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo-observe"},
    {...scenario("途中で失敗した時に、どんな情報と次の操作を出しますか？",recoverAnErroneousRouteNotice.review.choices,[recoverAnErroneousRouteNotice.review.answer],"使う人の次の操作"),operationTrial:"fpl-workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo-review"},
+  ]},
+ 'workshop-check-text-contrast-and-group-related-parts-of-a-route-notice':{region:'workshop',title:"文字の読みやすさを測り、関係のある札を近くに置こう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"閉鎖場所と迂回先を示す札を、読みやすく並べ直します。色の比と、どの文が同じ門に属するかを確かめます。",
+  intro:"閉鎖場所と迂回先を示す札を、読みやすく並べ直します。色の比と、どの文が同じ門に属するかを確かめます。",
+  lesson:"視覚設計では、文字と背景のコントラスト、色以外の手がかり、関係する情報の配置を確かめます。近いものや同じ枠のものは一つに見えやすくなります。画面幅や閲覧方法が変わっても、門ごとのまとまりと文の順序が分かるようにします。",
+  scenarios:[
+   {...scenario("二色の文字では、どちらが読みやすさの条件を満たしますか？",routeNoticeColorLayoutGestalt.observe.choices,[routeNoticeColorLayoutGestalt.observe.answer],"同じクリーム色の背景で比べた通常サイズの文字"),operationTrial:"fpl-workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-observe"},
+   {...scenario("どの状態がどの門のものか、配置をどう変えますか？",routeNoticeColorLayoutGestalt.review.choices,[routeNoticeColorLayoutGestalt.review.answer],"場所と状態の対応を見せる"),operationTrial:"fpl-workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
