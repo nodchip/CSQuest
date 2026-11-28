@@ -33,7 +33,7 @@
 | 4f | KA Core | 設計の倫理への影響 | 検証済み | 参加同意と記録の別用途、断った場合の扱いを分ける |
 | 4g | KA Core | 設計の広い影響 | 検証済み | ６観点の根拠、利益と異なる人への負担、残る不確かさを統合 |
 | 5 | Non-core | 量的分析の方法と道具 | 部分 | 統計道具・可視化・検定・効果量は子を参照。実ツールや一般的な分析は未評価。 |
-| 5a | Non-core | 統計パッケージ | 未照合 | 実ツールに相当する教材を要照合。 |
+| 5a | Non-core | 統計パッケージ | 検証済み | SciPy の ttest_rel と信頼区間を６組で算出し、操作中に検定を選んで出力を解釈 |
 | 5b | Non-core | 可視化ツール | 未照合 | 調査分析用ツールの対応を要照合。 |
 | 5c | Non-core | 各種統計検定 | 部分 | 529 は４組の置換検定と対応のある t 検定。その他の検定と一般の選択は未評価。 |
 | 5d | Non-core | データ探索、視覚分析、効果量 | 部分 | 529 は対応する平均差と差の標準偏差で割る標準化平均差。一般の効果量と視覚分析は未評価。 |
@@ -83,3 +83,5 @@
 操作、検証、評価の範囲は[共同の案内端末で、次の人に何が見えるか調べよう](workshop-test-who-can-view-shared-kiosk-information-after-a-visit-audit.md)を参照。
 
 操作、検証、評価の範囲は[誰の負担がどう変わるかを比べて、案内の設計を決めよう](workshop-compare-broad-side-effects-before-choosing-a-route-notice-system-audit.md)を参照。
+
+操作、検証、評価の範囲は[同じ旅人の時間を組にして、統計パッケージの結果を読もう](workshop-verify-paired-route-times-with-a-real-statistics-package-audit.md)を参照。

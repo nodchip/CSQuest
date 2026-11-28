@@ -1,3 +1,4 @@
+import {pairedRouteTimeStatistics} from "./workshop-verify-paired-route-times-with-a-real-statistics-package.js";
 import {evaluateBroaderRouteSystemEffects} from "./workshop-compare-broad-side-effects-before-choosing-a-route-notice-system.js";
 import {evaluateSharedKioskSecurityAndPrivacy} from "./workshop-test-who-can-view-shared-kiosk-information-after-a-visit.js";
 import {evaluateSocialImpactAndConsent} from "./workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to.js";
@@ -12420,6 +12421,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どちらの案で、誰に利益や負担が生じますか？",evaluateBroaderRouteSystemEffects.observe.choices,[evaluateBroaderRouteSystemEffects.observe.answer],"試行した案の架空の記録"),operationTrial:"fpl-workshop-compare-broad-side-effects-before-choosing-a-route-notice-system-observe"},
    {...scenario("試行した後、案を選んで見直せるように何を残しますか？",evaluateBroaderRouteSystemEffects.review.choices,[evaluateBroaderRouteSystemEffects.review.answer],"設計を選ぶために比較すること"),operationTrial:"fpl-workshop-compare-broad-side-effects-before-choosing-a-route-notice-system-review"},
+  ]},
+ 'workshop-verify-paired-route-times-with-a-real-statistics-package':{region:'workshop',title:"同じ旅人の時間を組にして、統計パッケージの結果を読もう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"工房は、一人ずつ二つの案内でかかった秒数を比べます。架空の６組を統計パッケージに入れ、どんな結果が出るか選びます。",
+  intro:"工房は、一人ずつ二つの案内でかかった秒数を比べます。架空の６組を統計パッケージに入れ、どんな結果が出るか選びます。",
+  lesson:"統計パッケージでは、観察の対応と仮定に合う検定を選び、差の向き、平均差、区間とp値を合わせて読みます。対応あり t 検定では、一人ずつの差を使います。小さな例と決められた順序から、変更がどの場面でも効くとは判断できません。",
+  scenarios:[
+   {...scenario("同じ旅人を二度測ったデータを、何を保ったまま分析しますか？",pairedRouteTimeStatistics.observe.choices,[pairedRouteTimeStatistics.observe.answer],"架空の対になった道案内の記録"),operationTrial:"fpl-workshop-verify-paired-route-times-with-a-real-statistics-package-observe"},
+   {...scenario("検定の表から何が分かり、何を別に調べますか？",pairedRouteTimeStatistics.review.choices,[pairedRouteTimeStatistics.review.answer],"SciPy 1.18.1 の両側 ttest_rel の出力"),operationTrial:"fpl-workshop-verify-paired-route-times-with-a-real-statistics-package-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
