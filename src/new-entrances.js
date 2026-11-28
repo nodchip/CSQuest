@@ -1,3 +1,4 @@
+import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
 import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
 import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
 import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
@@ -14040,6 +14041,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("初めの試験にはどの組を使いますか？",finiteInputAssurance.observe.choices,[finiteInputAssurance.observe.answer],"値と規則"),operationTrial:"fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-observe"},
    {...scenario("用意した19件が通りました。結論はどれですか？",finiteInputAssurance.review.choices,[finiteInputAssurance.review.answer],"実際に照合した値"),operationTrial:"fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-review"},
+  ]},
+ 'workshop-compare-a-clang-static-finding-and-three-dynamic-observations':{region:'workshop',title:"実行前の指摘と、動かして確かめた結果を区別しよう",goal:"二つの解析がどこまで分かるかを考え、修正後の結果を選びます。",person:'lira',
+  endingAlt:"工房の伝票の道具には、読み返さない仮の計算結果がありました。計画を調べる道具の結果と、数を入れて実行した結果を比べます。",
+  intro:"工房の伝票の道具には、読み返さない仮の計算結果がありました。計画を調べる道具の結果と、数を入れて実行した結果を比べます。",
+  lesson:"静的解析は実行せずにコードを調べ、動的解析は実行した入力や記録を観測します。道具が使った規則と、確かめた入力をそれぞれ記録します。",
+  scenarios:[
+   {...scenario("Clang は実行せずに初めの代入を指摘しました。何を根拠に直しますか？",clangStaticDynamicComparison.observe.choices,[clangStaticDynamicComparison.observe.answer],"二つの結果"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe"},
+   {...scenario("実行結果が三件とも同じなら、どこまで確認したと言えますか？",clangStaticDynamicComparison.review.choices,[clangStaticDynamicComparison.review.answer],"確認の範囲"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
 import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
 import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
 import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
@@ -6054,6 +6055,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe":{button:'workshop-compare-a-clang-static-finding-and-three-dynamic-observations-trial',label:"この判断を試す",success:"静的な道具は実行せずにコードの性質を調べます。動かして比べると修正の影響を確認できます。",run:clangStaticDynamicComparison.observe.run,reference:clangStaticDynamicComparison.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-review":{button:'workshop-compare-a-clang-static-finding-and-three-dynamic-observations-trial',label:"この判断を試す",success:"使った規則と実行した値を記録します。二つの道具で観測できる範囲は異なります。",run:clangStaticDynamicComparison.review.run,reference:clangStaticDynamicComparison.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-observe":{button:'workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-trial',label:"この判断を試す",success:"境界や違う型の判定が合い、副作用も仕様を守ることを確かめます。",run:finiteInputAssurance.observe.run,reference:finiteInputAssurance.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-review":{button:'workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-trial',label:"この判断を試す",success:"試験は選んだ集合を検証します。妥当性の確認では目的に合うかを別に調べます。",run:finiteInputAssurance.review.run,reference:finiteInputAssurance.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-observe":{button:'workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-trial',label:"この判断を試す",success:"特徴には重なりがあります。広がり方、見せかけ、何をするかを分けて調べます。",run:defensiveMalwareTriage.observe.run,reference:defensiveMalwareTriage.observe.reference,draw:drawNoticeLogicTable},
