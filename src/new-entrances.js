@@ -1,3 +1,4 @@
+import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
@@ -9117,6 +9118,15 @@ export const newEntrances={
    {...scenario("5個目を置くとき、いくつの品を移してから置きますか？",packingCrateAmortizedCases.moves.choices,[packingCrateAmortizedCases.moves.answer],"最初に1個入る箱を用意し、満杯なら容量を倍にする"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-moves"},
    {...scenario("何回も続く仕事の合計から何が分かりますか？",packingCrateAmortizedCases.whole.choices,[packingCrateAmortizedCases.whole.answer],"入れる作業を最初から続けた合計"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-whole"},
    {...scenario("残していた作業札が次の拡張に役立つと、追加について何を言えますか？",packingCrateAmortizedCases.accounting.choices,[packingCrateAmortizedCases.accounting.answer],"追加のたびに3枚の作業札を預ける"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-accounting"},
+  ]},
+ 'workshop-count-transitions-per-path-before-counting-all-paths':{region:'workshop',title:"機械がたどる道筋の時間を比べられました",goal:"遷移数と枝の受理条件から、多項式時間と指数時間の判定を見分けましょう。",person:'lira',
+  endingAlt:"工房の机で、職人が木の模型にある一本道と枝分かれした道を見ています。",
+  intro:"一枚ずつ読む機械と、選べる道筋が枝分かれする機械を用意しました。入力の長さに対して、判定までにたどる遷移を数えます。",
+  lesson:"チューリング機械の時間は遷移を数えます。非決定性の時間上界は入力長に対して全ての枝の長さを抑え、受理は一つでも受理する枝があることです。",
+  scenarios:[
+   {...scenario("長さnの札の並びを読む偶奇の機械は、何回遷移しますか？",machineTimeLanguageCases.parity.choices,[machineTimeLanguageCases.parity.answer],"左から一つずつ見て、印1の偶奇を切り替える"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-parity"},
+   {...scenario("候補を選ぶ枝がある場合、非決定性機械の時間をどう数えますか？",machineTimeLanguageCases.branches.choices,[machineTimeLanguageCases.branches.answer],"四つの候補を表す2ビットを、枝で1ビットずつ選ぶ"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-branches"},
+   {...scenario("多項式時間で止まる非決定性の判定は、決定性の機械でどのように判定できますか？",machineTimeLanguageCases.timeFamilies.choices,[machineTimeLanguageCases.timeFamilies.answer],"長さ n の入力を扱う判定の時間クラス"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
@@ -5535,6 +5536,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-transitions-per-path-before-counting-all-paths-parity":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"n は入力の長さです。入力中の数としての値や状態の数とは区別します。",run:machineTimeLanguageCases.parity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-transitions-per-path-before-counting-all-paths-branches":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"多項式時間の非決定性機械では、すべての枝をその時間内で停止させます。",run:machineTimeLanguageCases.branches.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"各遷移の選択肢は有限で、深さが多項式なら枝の数はその指数で抑えられます。",run:machineTimeLanguageCases.timeFamilies.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-effort-for-the-next-larger-packing-crate-moves":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"4個入った箱が満杯なので移し替えてから置きます。",run:packingCrateAmortizedCases.moves.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-effort-for-the-next-larger-packing-crate-whole":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"容量が倍ずつ増えるため、移し替えの合計は品数の2倍より小さく、置く仕事を含めても定数倍です。",run:packingCrateAmortizedCases.whole.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-effort-for-the-next-larger-packing-crate-accounting":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"貯めた札がまとめて必要な回を支えるので、個別の仕事と全体の上限は違います。",run:packingCrateAmortizedCases.accounting.run,draw:drawNoticeLogicTable},
