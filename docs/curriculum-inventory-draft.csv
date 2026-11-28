@@ -2970,7 +2970,7 @@ SE-Requirements:学習成果:Non-core:8,SE,SE-Requirements,学習成果,Non-core
 SE-Requirements:学習成果:Non-core:9,SE,SE-Requirements,学習成果,Non-core,9,依存とリスクを考慮した作業順,部分,1072で４作業の依存と担当数を踏まえて開始順を選ぶ。不確実性は見積り幅の確認に限り、一般のリスク管理は未評価。,coverage-se-requirements.md,38,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:10,SE,SE-Requirements,学習成果,Non-core,10,単純なシステムの要件仕様を書く,部分,87で固定の候補を分類する代替体験。自由な仕様書作成は評価しない。,coverage-se-requirements.md,39,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:1,SE,SE-Teamwork,トピック,CS Core,1,公式・非公式の意思疎通,検証済み,口頭、短い会話、正式な記録と相手・目的を対応づける,coverage-se-teamwork.md,9,原典照合結果は監査記録参照
-SE-Teamwork:トピック:CS Core:2,SE,SE-Teamwork,トピック,CS Core,2,チーム内の対立と解決,部分,650で異なる条件と案を比べる固定例。実際の対立解消は未評価。,coverage-se-teamwork.md,10,原典照合結果は監査記録参照
+SE-Teamwork:トピック:CS Core:2,SE,SE-Teamwork,トピック,CS Core,2,チーム内の対立と解決,検証済み,違う目的・負担を見つけ、傾聴、共通の基準、試行、判断の手順を選ぶ,coverage-se-teamwork.md,10,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:3a,SE,SE-Teamwork,トピック,CS Core,3a,ペア作業・群作業,部分,1111で２人・３人の固定模型を操作し、操作役の交代と仲間の確認を扱う。実際の協働・コード作成は未評価。,coverage-se-teamwork.md,11,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:3b,SE,SE-Teamwork,トピック,CS Core,3b,コードレビュー,部分,1066で変更の問題箇所と影響を選び、修正前後の試験を比較。実際のコードやチームでのレビューは未評価。,coverage-se-teamwork.md,12,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:3c,SE,SE-Teamwork,トピック,CS Core,3c,版管理による協働,部分,59で３版の固定例。実チーム・実ツールは未評価。,coverage-se-teamwork.md,13,原典照合結果は監査記録参照
@@ -2984,8 +2984,8 @@ SE-Teamwork:トピック:KA Core:7b,SE,SE-Teamwork,トピック,KA Core,7b,顧�
 SE-Teamwork:トピック:KA Core:7c,SE,SE-Teamwork,トピック,KA Core,7c,利用者との連携,部分,650で架空の利用者の事情を聞く固定例。実際の対話は未評価。,coverage-se-teamwork.md,21,原典照合結果は監査記録参照
 SE-Teamwork:トピック:KA Core:8,SE,SE-Teamwork,トピック,KA Core,8,対面・分散・混合チームのリスクと回復,部分,1044で異なる参加時間に議題と結果を共有し、確認できないことを未解決にする。勤務形態の比較や実チームでの対策は未評価。,coverage-se-teamwork.md,22,原典照合結果は監査記録参照
 SE-Teamwork:学習成果:CS Core:1,SE,SE-Teamwork,学習成果,CS Core,1,効果的なチーム内の意思疎通,ゲーム内の代替評価を検証済み,固定の緊急事態で、情報、連絡経路、担当、確認を選ぶ,coverage-se-teamwork.md,28,原典照合結果は監査記録参照
-SE-Teamwork:学習成果:CS Core:2,SE,SE-Teamwork,学習成果,CS Core,2,対立の原因・危険・利益を説明,部分,依頼650で異なる制約から見落としを発見する例。一般の説明は未対応,coverage-se-teamwork.md,29,原典照合結果は監査記録参照
-SE-Teamwork:学習成果:CS Core:3,SE,SE-Teamwork,学習成果,CS Core,3,対立解消と問題解決を進行,部分,依頼650で聞取り・制約・案・担当を選ぶ固定例。実際の進行能力は未評価,coverage-se-teamwork.md,30,原典照合結果は監査記録参照
+SE-Teamwork:学習成果:CS Core:2,SE,SE-Teamwork,学習成果,CS Core,2,対立の原因・危険・利益を説明,ゲーム内の代替評価を検証済み,案への異議と人への批判を区別し、不一致の原因と利点を比較,coverage-se-teamwork.md,29,原典照合結果は監査記録参照
+SE-Teamwork:学習成果:CS Core:3,SE,SE-Teamwork,学習成果,CS Core,3,対立解消と問題解決を進行,ゲーム内の代替評価を検証済み,発言、評価、担当と期限のある解決手順を選ぶ,coverage-se-teamwork.md,30,原典照合結果は監査記録参照
 SE-Teamwork:学習成果:CS Core:4,SE,SE-Teamwork,学習成果,CS Core,4,協働開発を効果的に行う,部分,依頼59は一人で固定例を操作するのみ,coverage-se-teamwork.md,31,原典照合結果は監査記録参照
 SE-Teamwork:学習成果:CS Core:5,SE,SE-Teamwork,学習成果,CS Core,5,必要な役割と責任を提案・分担,部分,依頼650で３つの担当を選択。一般の分担は未対応,coverage-se-teamwork.md,32,原典照合結果は監査記録参照
 SE-Teamwork:学習成果:CS Core:6,SE,SE-Teamwork,学習成果,CS Core,6,会議の議題を作成・遵守,部分,依頼650で固定の４議題を並べる。自由な作成・実会議は未対応,coverage-se-teamwork.md,33,原典照合結果は監査記録参照

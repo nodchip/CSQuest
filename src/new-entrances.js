@@ -1,3 +1,4 @@
+import {facilitateTeamDesignConflictResolution} from "./workshop-resolve-a-route-design-conflict-without-attacking-colleagues.js";
 import {formalAndInformalTeamCommunication} from "./workshop-send-an-urgent-update-and-keep-a-written-team-decision.js";
 import {recentExclusionEvidenceAndChanges} from "./workshop-compare-two-recent-documented-cases-of-exclusion-in-design.js";
 import {immersiveBridgeDataChoices} from "./workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs.js";
@@ -12699,6 +12700,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("急ぎの連絡と後から見る記録を、どう組み合わせますか？",formalAndInformalTeamCommunication.observe.choices,[formalAndInformalTeamCommunication.observe.answer],"急いで対応する知らせ"),operationTrial:"fpl-workshop-send-an-urgent-update-and-keep-a-written-team-decision-observe"},
    {...scenario("決定を読み返す人が行動できるように、何を書きますか？",formalAndInformalTeamCommunication.review.choices,[formalAndInformalTeamCommunication.review.answer],"工房への報告を読みやすくする"),operationTrial:"fpl-workshop-send-an-urgent-update-and-keep-a-written-team-decision-review"},
+  ]},
+ 'workshop-resolve-a-route-design-conflict-without-attacking-colleagues':{region:'workshop',title:"人を責めず、設計の意見が違う理由を調べよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"案内を水晶で配るか紙も置くか、工房で考えが分かれました。困っている人と仕事の条件を共有し、確かめられる問いに変えます。",
+  intro:"案内を水晶で配るか紙も置くか、工房で考えが分かれました。困っている人と仕事の条件を共有し、確かめられる問いに変えます。",
+  lesson:"意見の違いは、情報や制約の差、目的と負担の違いから生まれます。案に対する意見は見落としを発見する機会になります。人を責めずに理由を聞き、共通の条件で試し、誰が判断を見直すかを記録します。",
+  scenarios:[
+   {...scenario("意見が食い違うとき、どんな違いをはっきりさせますか？",facilitateTeamDesignConflictResolution.observe.choices,[facilitateTeamDesignConflictResolution.observe.answer],"工房から出た主張"),operationTrial:"fpl-workshop-resolve-a-route-design-conflict-without-attacking-colleagues-observe"},
+   {...scenario("工房の相談を、決められる小さな試験へどうつなげますか？",facilitateTeamDesignConflictResolution.review.choices,[facilitateTeamDesignConflictResolution.review.answer],"意見が分かれたときに進める手順"),operationTrial:"fpl-workshop-resolve-a-route-design-conflict-without-attacking-colleagues-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
