@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {guideControllerTactileHardware} from '../src/workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js';
+import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
+
+test('各場面の根拠と選択結果を照合する',()=>{
+ const trials=guideControllerTactileHardware;
+ assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["押した方向が別の方向に誤って変わらない","長押しや同時入力の扱いを決める","振動なしでも表示で状態が分かる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["手で短い振動の合図を感じられる場合","ボタンの文字と結果の表示を読む","音を聞き分ける以外の方法が必要"]);
+});
+
+test('依頼の開放条件とゲームの全判定を照合する',()=>{
+ const id='workshop-design-a-controller-and-redundant-feedback-for-a-guide-device';
+ const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='curriculum-hci-design')?.available.includes(id)??false;
+ assert.equal(visible(["workshop-widen-and-narrow-the-design-questions-in-a-double-diamond"]),false);
+ assert.equal(visible(["workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter"]),true);
+ assert.equal(newEntrances[id].scenarios.length,2);
+ Object.values(guideControllerTactileHardware).forEach((trial,i)=>{
+  const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];
+  assert.equal(trial.run(answer).ok,true);
+  for(const choice of [answer,[],[0],[1],[2],[3],answer.slice(1),[...answer].reverse(),[answer[0],answer[0]]]){
+   assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
+  }
+ });
+});

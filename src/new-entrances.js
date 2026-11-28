@@ -1,3 +1,4 @@
+import {guideControllerTactileHardware} from "./workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js";
 import {routeCounterInputOutputPrivacy} from "./workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter.js";
 import {doubleDiamondFestivalDesign} from "./workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js";
 import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
@@ -12564,6 +12565,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("広場で入力するとき、どこに何が伝わるかをどう比べますか？",routeCounterInputOutputPrivacy.observe.choices,[routeCounterInputOutputPrivacy.observe.answer],"窓口で同じ用件を使う案"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-observe"},
    {...scenario("どの入力と出力なら、使う人が自分で確認して直せますか？",routeCounterInputOutputPrivacy.review.choices,[routeCounterInputOutputPrivacy.review.answer],"入力と出力を選ぶ設計"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-review"},
+  ]},
+ 'workshop-design-a-controller-and-redundant-feedback-for-a-guide-device':{region:'workshop',title:"押す、判断する、知らせる部品を分けて、返事を選ぼう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"道を示す装置の手元には左と右のボタンがあります。返事の合図が使えない場合も、正しい道を確かめられるようにします。",
+  intro:"道を示す装置の手元には左と右のボタンがあります。返事の合図が使えない場合も、正しい道を確かめられるようにします。",
+  lesson:"コントローラーは入力を動作へ対応づけます。ハードウェアでは入力、制御と出力を分け、誤りや使える状態を確認します。触覚の合図は役立つ場合があります。機器の違いを考えて、必要な情報を文字などほかの方法でも伝えます。",
+  scenarios:[
+   {...scenario("右を選ぶと右の案内が出るように、部品をどう確かめますか？",guideControllerTactileHardware.observe.choices,[guideControllerTactileHardware.observe.answer],"手元の装置の構成"),operationTrial:"fpl-workshop-design-a-controller-and-redundant-feedback-for-a-guide-device-observe"},
+   {...scenario("振動に対応していない装置では、どのように同じ結果を確認しますか？",guideControllerTactileHardware.review.choices,[guideControllerTactileHardware.review.answer],"返事の方法を決める"),operationTrial:"fpl-workshop-design-a-controller-and-redundant-feedback-for-a-guide-device-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
