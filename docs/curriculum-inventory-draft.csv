@@ -3760,12 +3760,12 @@ SPD-SEP/Interactive:学習成果:Non-core:2,SPD,SPD-SEP/Interactive,学習成果
 SPD-SEP/Interactive:学習成果:Non-core:3,SPD,SPD-SEP/Interactive,学習成果,Non-core,3,AI の能力・限界・安全策を伝える計画と資料,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,20,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:1,SPD,SPD-SEP/Mobile,トピック,Non-core,1,プライバシーとデータ保護,検証済み,目的と必要な精度、利用中の取得、共有先、保存・削除を決める,coverage-spd-sep-mobile.md,9,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:2,SPD,SPD-SEP/Mobile,トピック,Non-core,2,モバイル設計のアクセシビリティ,検証済み,文字の拡大、操作対象の間隔、読み上げ名・状態、入力の代替を選ぶ,coverage-spd-sep-mobile.md,10,原典照合結果は監査記録参照
-SPD-SEP/Mobile:トピック:Non-core:3,SPD,SPD-SEP/Mobile,トピック,Non-core,3,セキュリティ,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,11,原典照合結果は監査記録参照
+SPD-SEP/Mobile:トピック:Non-core:3,SPD,SPD-SEP/Mobile,トピック,Non-core,3,セキュリティ,検証済み,通信の保護、アプリとサーバーの権限の境界、鍵の保管と更新を検査,coverage-spd-sep-mobile.md,11,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:4,SPD,SPD-SEP/Mobile,トピック,Non-core,4,モバイル技術の社会的影響,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,12,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:5,SPD,SPD-SEP/Mobile,トピック,Non-core,5,AI・アルゴリズムの倫理的利用,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,13,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:1,SPD,SPD-SEP/Mobile,学習成果,Non-core,1,モバイルアプリのプライバシー保護に関する責任,ゲーム内の代替評価を検証済み,設計者・運営者の説明、承認、運用点検、削除記録と問い合わせを区別,coverage-spd-sep-mobile.md,19,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:2,SPD,SPD-SEP/Mobile,学習成果,Non-core,2,障害のある人が使えるモバイルアプリの設計,ゲーム内の代替評価を検証済み,異なる操作手段で港選択、確認、訂正を行う評価計画を選ぶ,coverage-spd-sep-mobile.md,20,原典照合結果は監査記録参照
-SPD-SEP/Mobile:学習成果:Non-core:3,SPD,SPD-SEP/Mobile,学習成果,Non-core,3,モバイル開発における安全なコーディング,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,21,原典照合結果は監査記録参照
+SPD-SEP/Mobile:学習成果:Non-core:3,SPD,SPD-SEP/Mobile,学習成果,Non-core,3,モバイル開発における安全なコーディング,ゲーム内の代替評価を検証済み,本人・別の旅人・未認証の試験例と入力・出力・記録の確認を選ぶ,coverage-spd-sep-mobile.md,21,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:4,SPD,SPD-SEP/Mobile,学習成果,Non-core,4,通信・人間関係・精神的健康を含む社会的影響の分析,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,22,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:5,SPD,SPD-SEP/Mobile,学習成果,Non-core,5,AI 利用時の倫理・公平性,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,23,原典照合結果は監査記録参照
 SPD-SEP/Robotics:トピック:Non-core:1,SPD,SPD-SEP/Robotics,トピック,Non-core,1,ロボットのアルゴリズムの公平性・透明性・説明責任,部分,依頼396で条件別の見落としと評価上の限界を比較。実環境での公平性や説明責任は未対応,coverage-spd-sep-robotics.md,9,原典照合結果は監査記録参照

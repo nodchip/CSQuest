@@ -1,3 +1,4 @@
+import {reviewMobileBookingSafety} from "./workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js";
 import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
 import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
 import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
@@ -15252,6 +15253,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("いまは小さな紋章を押すと港を選べます。どの変更なら三人とも必要な操作を見つけやすいですか？",makeAccessiblePocketRoute.observe.choices,[makeAccessiblePocketRoute.observe.answer],"入口を調べる"),operationTrial:"fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-observe"},
    {...scenario("見た目の試験は通りました。何を実際にやってもらいますか？",makeAccessiblePocketRoute.review.choices,[makeAccessiblePocketRoute.review.answer],"同じ用事を最後まで"),operationTrial:"fpl-workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading-review"},
+  ]},
+ 'workshop-protect-a-mobile-ferry-booking-with-server-side-authorization':{region:'workshop',title:"携帯の案内と予約記録を分け、安全に更新しよう",goal:"どこで権限を確かめ、秘密の情報を保存・記録しないか決めます。",person:'lira',
+  endingAlt:"港の時刻表は誰でも読めます。予約の控えには申し込んだ人が見られる内容があり、時刻表と同じ扱いにはできません。",
+  intro:"港の時刻表は誰でも読めます。予約の控えには申し込んだ人が見られる内容があり、時刻表と同じ扱いにはできません。",
+  lesson:"モバイルアプリの安全は、サーバーでの権限検査、通信、保管、更新を通して確かめます。成功する条件と、情報を返さずに終わる条件をどちらも試します。",
+  scenarios:[
+   {...scenario("予約を開く操作で、自分の控えと別の人の控えを分けるために何をしますか？",reviewMobileBookingSafety.observe.choices,[reviewMobileBookingSafety.observe.answer],"公開・本人用の境界"),operationTrial:"fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-observe"},
+   {...scenario("新しい版を配る前に、どの試験で故障に気づけますか？",reviewMobileBookingSafety.review.choices,[reviewMobileBookingSafety.review.answer],"受け入れ試験"),operationTrial:"fpl-workshop-protect-a-mobile-ferry-booking-with-server-side-authorization-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
