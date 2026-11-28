@@ -1,3 +1,4 @@
+import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
@@ -5606,6 +5607,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-helper-that-can-react-and-remember-architectures":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"すぐ反応するか、役割ごとに層を分けるか、記憶と目標を使うかを見比べます。",run:threeCourierAgentArchitecturesCases.architectures.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-helper-that-can-react-and-remember-belief":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"信念を、主体がまだ可能と考える世界すべてで成り立つ性質として表します。",run:threeCourierAgentArchitecturesCases.belief.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-helper-that-can-react-and-remember-control":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"必要な時間と使う情報をそろえて、構造を選びます。",run:threeCourierAgentArchitecturesCases.control.run,draw:drawNoticeLogicTable},
  "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-branches":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"観測の結果に対応する手順を持っておけば、出発時の条件で処理を選べます。",run:conditionalAndContinualPlansCases.branches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-during":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"現にいる場所、観測した変更、まだ残っている目標をそろえて計画します。",run:conditionalAndContinualPlansCases.during.run,draw:drawNoticeLogicTable},
  "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-observe":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"最初に分けた条件だけでは扱えない変更があれば、その時の状況で手順を見直します。",run:conditionalAndContinualPlansCases.observe.run,draw:drawNoticeLogicTable},

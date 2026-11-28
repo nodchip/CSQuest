@@ -1,3 +1,4 @@
+import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
@@ -9843,6 +9844,15 @@ export const newEntrances={
    {...scenario("出発の時に分かる通行の違いに、どんな手順を用意しますか？",conditionalAndContinualPlansCases.branches.choices,[conditionalAndContinualPlansCases.branches.answer],"出発前に、橋を使えるかで二つの手順を用意する"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-branches"},
    {...scenario("峠で新しい閉鎖を聞いたら、どこから残りの手順を考えますか？",conditionalAndContinualPlansCases.during.choices,[conditionalAndContinualPlansCases.during.answer],"峠まで進んだところで、峠から塔へ行く道が閉じた"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-during"},
    {...scenario("さらに報告が食い違った場合、どのように実行を続けますか？",conditionalAndContinualPlansCases.observe.choices,[conditionalAndContinualPlansCases.observe.answer],"書庫まで進んだら、今度は塔への報告が食い違う"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-observe"},
+  ]},
+ 'workshop-choose-a-helper-that-can-react-and-remember':{region:'workshop',title:"今すぐ動く人形と、計画を見直す人形を選び分けられました",goal:"人形の構造を選び、何が観測でき、どの状況をあり得ると考えるかを確かめましょう。",person:'lira',
+  endingAlt:"工房の係が、道具や記憶の札の構造が違う三つの作業人形を見比べています。",
+  intro:"配達人形が門に向かいます。目の前の印で止まるもの、道を考える部分とすぐ止まる部分を持つもの、観測から信念や計画を変えるものを比べます。",
+  lesson:"エージェントの構造によって、観測にすぐ反応する部分や、記憶と目的から計画する部分の持ち方が変わります。信念を、あり得ると考えた世界すべてで成り立つ性質として表す模型もあります。",
+  scenarios:[
+   {...scenario("閉じた門に出会ったとき、三つの人形はどのように同じ情報を使いますか？",threeCourierAgentArchitecturesCases.architectures.choices,[threeCourierAgentArchitecturesCases.architectures.answer],"三つの配達人形が、閉じた門に出会う"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-architectures"},
+   {...scenario("開いた世界と閉じた世界の両方を考えるとき、橋が開いていると信じるのはいつですか？",threeCourierAgentArchitecturesCases.belief.choices,[threeCourierAgentArchitecturesCases.belief.answer],"人形が橋についてあり得ると考える二つの世界"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-belief"},
+   {...scenario("急いで反応することと、先の経路を計画することの両方が必要な場合、どう構成しますか？",threeCourierAgentArchitecturesCases.control.choices,[threeCourierAgentArchitecturesCases.control.answer],"使う仕組みを、仕事に合わせて選ぶ"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-control"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

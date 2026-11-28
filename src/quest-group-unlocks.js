@@ -108,7 +108,8 @@ const chains={
   ['choose-how-to-represent-and-update-knowledge'],
   ['reason-about-uncertainty-over-time-and-between-people'],
   ['make-claims-and-follow-their-evidence'],
-  ['make-a-plan-and-adjust-it-in-use']
+  ['make-a-plan-and-adjust-it-in-use'],
+  ['build-agents-that-can-work-with-others']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

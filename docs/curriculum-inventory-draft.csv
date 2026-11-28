@@ -1,6 +1,6 @@
 ﻿候補ID,分野,知識単位,種別,区分,原典番号,要約,台帳状態,根拠と残る範囲,台帳,行,要確認
-AI-Agents:トピック:Non-core:1,AI,AI-Agents,トピック,Non-core,1,エージェント構造,部分,109で記憶の有無、688で反射・目標・期待費用の固定規則を比較。構造全般は未評価。,coverage-ai-agents.md,9,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:2,AI,AI-Agents,トピック,Non-core,2,エージェント理論・数理形式,部分,1339で２可能世界における信念を操作。一般の様相論理や BDI 理論は未評価。,coverage-ai-agents.md,10,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:1,AI,AI-Agents,トピック,Non-core,1,エージェント構造,検証済み,反応型、層を持つ型、認知型で、観測、記憶、応答速度、計画の担当を選ぶ。,coverage-ai-agents.md,9,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:2,AI,AI-Agents,トピック,Non-core,2,エージェント理論・数理形式,検証済み,可能世界の集合に対して全てで成り立つ性質を信念とし、観測による候補の変更と真偽を区別する。,coverage-ai-agents.md,10,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:3,AI,AI-Agents,トピック,Non-core,3,合理性・ゲーム理論,部分,685・688の期待費用と1078の競売は固定例。一般の合理性とゲーム理論は未評価。,coverage-ai-agents.md,11,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:3a,AI,AI-Agents,トピック,Non-core,3a,意思決定理論に基づく主体,部分,685・688で観測後の期待費用を比較。一般の理論は未評価。,coverage-ai-agents.md,12,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:3b,AI,AI-Agents,トピック,Non-core,3b,MDP,部分,547で有限２段階の報酬と期待値を比較。一般の MDP は未評価。,coverage-ai-agents.md,13,原典照合結果は監査記録参照
@@ -28,7 +28,7 @@ AI-Agents:トピック:Non-core:8c,AI,AI-Agents,トピック,Non-core,8c,人と�
 AI-Agents:トピック:Non-core:8c-i,AI,AI-Agents,トピック,Non-core,8c-i,取引・供給網への応用,部分,1337で在庫係と運び役による補充・翌朝の到着を３日間比較。実取引や一般の供給網は未評価。,coverage-ai-agents.md,35,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c-ii,AI,AI-Agents,トピック,Non-core,8c-ii,人とのやり取りの倫理,部分,689で人が確認する方法を比較。倫理的影響の体系的分析は未評価。,coverage-ai-agents.md,36,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c-iii,AI,AI-Agents,トピック,Non-core,8c-iii,人と関わる AI の法規制,未照合,法域に応じた教材は未確認。,coverage-ai-agents.md,37,原典照合結果は監査記録参照
-AI-Agents:学習成果:未記載:1,AI,AI-Agents,学習成果,未記載,1,標準的な構造の特徴と比較,部分,109・688で記憶と固定方針を比較。一般の構造は未評価。,coverage-ai-agents.md,43,原典照合結果は監査記録参照・区分を要確認
+AI-Agents:学習成果:未記載:1,AI,AI-Agents,学習成果,未記載,1,標準的な構造の特徴と比較,ゲーム内の代替評価を検証済み,固定の配達と安全停止の例で、反応、層の優先、認知型の計画更新を比較する。,coverage-ai-agents.md,43,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:2,AI,AI-Agents,学習成果,未記載,2,応用と倫理的影響を説明,部分,689で人と人形の主導・確認を比較。実応用や自由な倫理分析は未評価。,coverage-ai-agents.md,44,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:3,AI,AI-Agents,学習成果,未記載,3,学習主体の主要な方法を説明,部分,379で Q 学習の固定例。他の方法と自由な説明は未評価。,coverage-ai-agents.md,45,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:4,AI,AI-Agents,学習成果,未記載,4,複数主体間の相互作用を実例で示す,部分,548で２人の移動・待避、849で三羽の局所規則、1078で２体の競売を操作。一般の相互作用は未評価。,coverage-ai-agents.md,46,原典照合結果は監査記録参照・区分を要確認
