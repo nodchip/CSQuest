@@ -1,3 +1,4 @@
+import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
@@ -5405,6 +5406,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-gap":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"三つの時点でエネルギー差を比べる",success:"途中の小さい差が分かりました。",run:changeValleySlowly.gap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-time":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"四つの時間の結果を比べる",success:"設定を移す時間を変えて低い答えを調べられました。",run:changeValleySlowly.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-method":{button:'workshop-change-the-valley-slowly-to-find-the-lowest-place-trial',label:"三つの計算手順を比べる",success:"方式を使う時の条件を分けられました。",run:changeValleySlowly.method.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-the-light-pairs-between-three-towers-pair":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"三つの塔の対をつなぐ",success:"短い対を使い、両端を結べました。",run:joinLightPairs.pair.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-the-light-pairs-between-three-towers-tell":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"中央の結果と両端を照合する",success:"古典の知らせで使う状態を確認できました。",run:joinLightPairs.tell.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-the-light-pairs-between-three-towers-loss":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"成功の確率と待ちを比べる",success:"三つの成功が揃う条件を調べられました。",run:joinLightPairs.loss.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
@@ -7809,6 +7810,15 @@ export const newEntrances={
    {...scenario("中央でどの二つを測ると、両端を対にできますか？",joinLightPairs.pair.choices,[joinLightPairs.pair.answer],"二つの短い対のうち、中央が持つものを見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-pair"},
    {...scenario("中央から届いた記録は、両端でどう使いますか？",joinLightPairs.tell.choices,[joinLightPairs.tell.answer],"中央の結果ごとに両端の状態を見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-tell"},
    {...scenario("短い区間がいつも成功しない場合、どの記録が要りますか？",joinLightPairs.loss.choices,[joinLightPairs.loss.answer],"両方の成功と、中央の結果、待つ時間を見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-loss"},
+  ]},
+ 'workshop-change-the-valley-slowly-to-find-the-lowest-place':{region:'workshop',title:"谷の模型で一番低い答えを見つけました",goal:"設定を変える間の低い状態を調べ、時間をかけて変える計算とゲートを使う計算を比べよう。",person:'lira',
+  endingAlt:"観測の工房で二つのくぼみを持つ模型と、いくつかのガラスのゲートを職人が見比べている。",
+  intro:"工房で、浅い二つの皿の深さを変えられる模型を作りました。いちばん低い答えへ移るため、どういう速さで設定を変えるか試しましょう。",
+  lesson:"断熱量子計算では、初めの基底状態を用意し、目的を表すエネルギーの設定へ移します。変え方と途中のエネルギー差は、低い状態を保てる条件に関わります。量子アニーリングとゲート方式は、問題の表現、装置での費用、得られる結果から比較します。",
+  scenarios:[
+   {...scenario("設定を変える途中、どんな差を調べますか？",changeValleySlowly.gap.choices,[changeValleySlowly.gap.answer],"最低の状態と次に低い状態を比べます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-gap"},
+   {...scenario("速く変える時と、時間をかける時は何が違いますか？",changeValleySlowly.time.choices,[changeValleySlowly.time.answer],"最後に0を得る割合を見ます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-time"},
+   {...scenario("形の違う問題で方式を選ぶ時は、何を確かめますか？",changeValleySlowly.method.choices,[changeValleySlowly.method.answer],"どちらの方式でも問題と結果をどう表すかを見ます。"),operationTrial:"fpl-workshop-change-the-valley-slowly-to-find-the-lowest-place-method"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
