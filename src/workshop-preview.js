@@ -1,3 +1,4 @@
+import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
 import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
 import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
 import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
@@ -5658,6 +5659,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-proxy":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"学習したい答えの代理として費用を使うと、利用できるサービスの差も反映します。支援目的に合う正解で評価します。",run:AssistanceBiasAudit.proxy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-measure":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"評価の分母を必要だった人にそろえ、それぞれの再現率を比べます。全体を良く見せるだけでは違いを発見できません。",run:AssistanceBiasAudit.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-remedy":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"どの目的で順位を付けるかと、どの見逃しを測るかを合わせます。同じ件数だけでは、支援の機会が等しくなったかは決まりません。",run:AssistanceBiasAudit.remedy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-clean":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"同じ単位で比較し、不明と0を分けます。同じ連絡が複数の台帳にあれば照合して重複を除きます。",run:SupportRecordsPreparation.clean.run,draw:drawNoticeLogicTable},
  "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-split":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"前処理も学習の一部です。未来の情報や試験の情報を混ぜず、実際の時点で使える条件を作ります。",run:SupportRecordsPreparation.split.run,draw:drawNoticeLogicTable},
  "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-cover":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"記録のある人に限った割合です。集まり方が違うと母集団を代表しない可能性があります。",run:SupportRecordsPreparation.cover.run,draw:drawNoticeLogicTable},
