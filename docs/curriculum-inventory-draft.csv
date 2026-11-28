@@ -341,7 +341,7 @@ AI-Probability:トピック:Non-core:2d,AI,AI-Probability,トピック,Non-core,
 AI-Probability:トピック:Non-core:3,AI,AI-Probability,トピック,Non-core,3,意思決定理論,部分,依頼98・685で観測後の確率と費用を用いて固定の選択肢を比較。一般の意思決定理論は未評価。,coverage-ai-probability.md,18,原典照合結果は監査記録参照・親子重複候補
 AI-Probability:トピック:Non-core:3a,AI,AI-Probability,トピック,Non-core,3a,選好と効用関数,検証済み,確実な数を好む例を凹な平方根の効用で表し、線形の効用と比較する。,coverage-ai-probability.md,19,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:3b,AI,AI-Probability,トピック,Non-core,3b,期待効用の最大化,検証済み,箱数を効用に直してから確率で平均し、先に箱の平均を取る場合と区別する。,coverage-ai-probability.md,20,原典照合結果は監査記録参照
-AI-Probability:トピック:Non-core:3c,AI,AI-Probability,トピック,Non-core,3c,ゲーム理論,部分,依頼98で２人の同時選択の４利得を比較し、ナッシュ均衡と合計最大を選ぶ。混合戦略・繰返しや一般のゲームは未評価。,coverage-ai-probability.md,21,原典照合結果は監査記録参照
+AI-Probability:トピック:Non-core:3c,AI,AI-Probability,トピック,Non-core,3c,ゲーム理論,検証済み,二人の零和の利得表と最良応答から、固定の手には均衡がなく、双方半々の混合戦略で均衡になる例を選ぶ。,coverage-ai-probability.md,21,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:1,AI,AI-Probability,学習成果,明示なし,1,ベイズネットワークの証拠から仮説の確率を求める,ゲーム内の代替評価を検証済み,鐘で露の確率を更新し、橋が滑る見込みを求める。,coverage-ai-probability.md,29,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:2,AI,AI-Probability,学習成果,明示なし,2,条件付き独立による効率向上を説明する,ゲーム内の代替評価を検証済み,全表の2ⁿ−1個と鎖の2n−1個の差を条件付き独立から説明する。,coverage-ai-probability.md,30,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:3,AI,AI-Probability,学習成果,明示なし,3,不確実性を扱う知識表現の例を挙げる,ゲーム内の代替評価を検証済み,関係確率モデル、無向のポテンシャル、時系列の隠れ状態を、それぞれ使う場面と対応づける。,coverage-ai-probability.md,31,原典照合結果は監査記録参照

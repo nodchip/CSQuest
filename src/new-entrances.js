@@ -1,3 +1,4 @@
+import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
@@ -9660,6 +9661,15 @@ export const newEntrances={
    {...scenario("平均の箱数と起こる結果の幅は、二つの舟でどう違いますか？",supplyLotteryUtilityCases.lottery.choices,[supplyLotteryUtilityCases.lottery.answer],"確実に五箱を運ぶ方法と、十箱を狙う方法"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-lottery"},
    {...scenario("箱数の平方根を効用としたとき、どちらの期待効用が高いですか？",supplyLotteryUtilityCases.utility.choices,[supplyLotteryUtilityCases.utility.answer],"少なくとも数箱を届かせる価値を重く見る"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-utility"},
    {...scenario("なぜその舟を選んだかを、確率と選好を使ってどう伝えますか？",supplyLotteryUtilityCases.explain.choices,[supplyLotteryUtilityCases.explain.answer],"別の担当に、どの舟を選んだ理由を伝える"),operationTrial:"fpl-workshop-ask-what-five-guaranteed-crates-are-worth-explain"},
+  ]},
+ 'workshop-choose-a-mixed-strategy-at-the-two-color-table':{region:'workshop',title:"相手も手を選ぶ祭りの札勝負で、均衡を見つけられました",goal:"相手が出す札に対して自分の期待値を比べ、どちらも片方だけ変える理由のない選択を見つけましょう。",person:'lira',
+  endingAlt:"春の祭りの卓で、二人の遊び手が色の違う木の札を同時に返しています。",
+  intro:"二人が同時に白か黒を出します。一人は色が同じなら勝ち、もう一人は色が違えば勝ちです。相手がいるときの確率と、自分が選ぶ確率を考えます。",
+  lesson:"ゲーム理論では、自分と相手がどう選ぶかの組み合わせごとに結果を考えます。相手の戦略を固定して、誰も一人だけの変更で期待値を改善できない組がナッシュ均衡です。",
+  scenarios:[
+   {...scenario("決めた色を毎回出す場合には、どちらかが別の色へ替える理由はありますか？",twoColorMixedStrategyCases.payoffs.choices,[twoColorMixedStrategyCases.payoffs.answer],"二人が別々に札を選び、同時に表にする"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-payoffs"},
+   {...scenario("二人が白を半分の確率で出したら、一人だけが選び方を変えて得をしますか？",twoColorMixedStrategyCases.mixed.choices,[twoColorMixedStrategyCases.mixed.answer],"自分の札の色を確率で選べる"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-mixed"},
+   {...scenario("天気のような偶然と、別の人が最善を考えて行動する場合をどう区別しますか？",twoColorMixedStrategyCases.interactive.choices,[twoColorMixedStrategyCases.interactive.answer],"潮の確率と、対戦相手の行動の違いを整理する"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
@@ -5588,6 +5589,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-payoffs":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"色が同じときはBが、色が違うときはAが、手を変えると値を改善できます。",run:twoColorMixedStrategyCases.payoffs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-mixed":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"相手の混合で、自分のどの手も同じ期待値になる点を使います。",run:twoColorMixedStrategyCases.mixed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"環境の偶然と、結果を見越す相手の選択を分けると、どんな推論を使うか判断できます。",run:twoColorMixedStrategyCases.interactive.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-lottery":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"平均という一つの尺度では同点ですが、各結果をどう望むかで評価を変えられます。",run:supplyLotteryUtilityCases.lottery.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-utility":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"それぞれの結果を効用に直してから、起きる確率を掛けて足します。",run:supplyLotteryUtilityCases.utility.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-five-guaranteed-crates-are-worth-explain":{button:'workshop-ask-what-five-guaranteed-crates-are-worth-trial',label:"この判断を試す",success:"同じ見込みでも、どの結果をどれだけ望むかで最適な選択が変わることがあります。",run:supplyLotteryUtilityCases.explain.run,draw:drawNoticeLogicTable},
