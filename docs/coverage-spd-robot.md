@@ -18,7 +18,7 @@
 | 7b | KA Core | 逆運動学 | 検証済み | 目標(2,1)に届く二通りの関節角と、到達できない(4,0)を選び、障害や関節制限を考慮 |
 | 7c | KA Core | 動力学 | 検証済み | 同じ正味の力６N・質量２kgと３kgの加速度、位置と速度、摩擦や制約の影響を判断 |
 | 7d | KA Core | ナビゲーションと経路計画 | 検証済み | 格子の幅優先探索を、通れる状態と新しい障害の場合に実際に比較し、経路を選ぶ |
-| 7e | KA Core | 把持と操作 | 部分 | 依頼691で２接触の摩擦上限、荷物の重さと破損限界を比べる。静止時の固定模型で、接触形状・動作中の力や実機は未対応。 |
+| 7e | KA Core | 把持と操作 | 検証済み | 二面ではさむ位置・重心・摩擦、動く間の観測、滑りや物の変形への対応を選ぶ |
 | 8 | KA Core | 安全性と相互作用 | 部分 | 依頼395で静止した人と観測器の遮蔽に関する固定条件を比較。実環境の安全性は評価しない。 |
 
 ## 例示学習成果
@@ -51,3 +51,5 @@
 操作、検証、評価の範囲は[同じ力でも、荷物で車の動きがどう変わるか確かめよう](workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads-audit.md)を参照。
 
 操作、検証、評価の範囲は[小さな車の迷路を調べ、道がなければ止まろう](workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-audit.md)を参照。
+
+操作、検証、評価の範囲は[軽い模型をつかみ、滑った時は台に戻そう](workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {softModelGraspAndManipulation} from "./workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder.js";
 import {arduinoModelMazeRoute} from "./workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked.js";
 import {robotDynamicsLoadComparison} from "./workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads.js";
 import {twoLinkRobotKinematics} from "./workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it.js";
@@ -14774,6 +14775,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("観測と計算と車の動きをどうつなぎますか？",arduinoModelMazeRoute.observe.choices,[arduinoModelMazeRoute.observe.answer],"模型の仕事"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-observe"},
    {...scenario("模型で、通路の(3,3)がふさがった場合、どんな結果でしたか？",arduinoModelMazeRoute.review.choices,[arduinoModelMazeRoute.review.answer],"実際に探索した結果"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-review"},
+  ]},
+ 'workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder':{region:'workshop',title:"軽い模型をつかみ、滑った時は台に戻そう",goal:"形と接触、持つときの安定、つかみ直す条件を選びます。",person:'lira',
+  endingAlt:"工房の腕は、柔らかい模型を二つの面ではさんで持ち上げます。つかむ場所によって傾き、動かした時に滑ることがあります。",
+  intro:"工房の腕は、柔らかい模型を二つの面ではさんで持ち上げます。つかむ場所によって傾き、動かした時に滑ることがあります。",
+  lesson:"把持と操作では、接触する位置、重心、摩擦、つかむ強さと動かす速さを考えます。動く間も状態を観測し、安定を確かめられない場合の戻し方を決めます。",
+  scenarios:[
+   {...scenario("模型を傾けずに持つには、どこを確かめますか？",softModelGraspAndManipulation.observe.choices,[softModelGraspAndManipulation.observe.answer],"軽い模型と接触"),operationTrial:"fpl-workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder-observe"},
+   {...scenario("少し上げたところで滑りを検出しました。この模型では、どうしますか？",softModelGraspAndManipulation.review.choices,[softModelGraspAndManipulation.review.answer],"動く間の観測"),operationTrial:"fpl-workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
