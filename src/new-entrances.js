@@ -1,3 +1,4 @@
+import {harborGovernanceRoles} from "./workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js";
 import {criticalHarborAssets} from "./workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals.js";
 import {chainOfCustodyAndExpertEvidence} from "./workshop-document-evidence-custody-from-collection-through-disposal-and-testimony.js";
 import {forensicEvidenceRules} from "./workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records.js";
@@ -14395,6 +14396,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の復旧にどの資産を含めますか？",criticalHarborAssets.observe.choices,[criticalHarborAssets.observe.answer],"港の仕事と依存先"),operationTrial:"fpl-workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals-observe"},
    {...scenario("灯りの設備と、旅人の名簿では、どんな守りを優先しますか？",criticalHarborAssets.review.choices,[criticalHarborAssets.review.answer],"影響に対応する対策"),operationTrial:"fpl-workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals-review"},
+  ]},
+ 'workshop-distinguish-governance-management-and-controls-at-the-harbor-council':{region:'workshop',title:"評議会、管理する係、作業する道具の役割を分けよう",goal:"誰が目標と残る危険を決め、誰が管理し、どの道具が保護するかを選びます。",person:'lira',
+  endingAlt:"港の評議会は、案内が停止しても必要な知らせが届くように決めます。担当の係は復旧の計画を作り、工房は実際の保護を用意します。",
+  intro:"港の評議会は、案内が停止しても必要な知らせが届くように決めます。担当の係は復旧の計画を作り、工房は実際の保護を用意します。",
+  lesson:"セキュリティのガバナンスは組織の目標、責任、リスクの受入れを決めます。管理する係が実行と結果を追い、具体的な対策が決めた保護を行います。",
+  scenarios:[
+   {...scenario("案内役が一人しかおらず、停止の危険を減らす予算が要ります。評議会の役割はどれですか？",harborGovernanceRoles.observe.choices,[harborGovernanceRoles.observe.answer],"誰がどの判断をするか"),operationTrial:"fpl-workshop-distinguish-governance-management-and-controls-at-the-harbor-council-observe"},
+   {...scenario("再開の試験で目標に足りなかった場合は、どのように扱いますか？",harborGovernanceRoles.review.choices,[harborGovernanceRoles.review.answer],"結果を報告して見直す"),operationTrial:"fpl-workshop-distinguish-governance-management-and-controls-at-the-harbor-council-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
