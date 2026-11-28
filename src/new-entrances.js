@@ -1,3 +1,4 @@
+import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
@@ -7440,6 +7441,16 @@ export const newEntrances={
    {...scenario("別の処理が保存したファイルを読んだ時、何が分かりますか？",recordAfterLamps.restart.choices,[recordAfterLamps.restart.answer],"今回実際に止めたのは、もとの処理です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-restart"},
    {...scenario("途中で作業が止まった時、古い値と新しい値のどちらを選びますか？",recordAfterLamps.commit.choices,[recordAfterLamps.commit.answer],"新しい値を使うには、記録と確定の印の両方が必要です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-commit"},
    {...scenario("次の注文で計算と再開の両方を考えると、どんな記憶を使いますか？",recordAfterLamps.design.choices,[recordAfterLamps.design.answer],"よく使う値と、処理の続きに必要な値の場所を分けます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-design"},
+  ]},
+ 'workshop-trade-an-old-copy-for-the-current-one':{region:'workshop',title:"二つの台で同じ記録を読めました",goal:"記録の写しがいつ使えるかをたどり、別の計算台へ新しい値を渡そう。",person:'lira',
+  endingAlt:"二人の職人が木の記録台で古い写しを脇に置き、現在の記録が刻まれた同じ棚を確認している。",
+  intro:"別の作業台で更新したはずの注文が、こちらでは古いままです。写しを持つ場合と、別の計算機に記録を送る場合で、新しい値が届く条件を調べましょう。",
+  lesson:"キャッシュ一貫性の規則は、同じ記憶位置について、どの写しが有効かを管理します。MESIの一例をたどると、片方が更新した後に古い写しを無効にする流れが分かります。装置間の別コピーや、異なる場所への操作順、同時に合計を変える操作には、それぞれに合う同期が必要です。",
+  scenarios:[
+   {...scenario("台Aが14を書いたあと、台Bはどうやって新しい値を読みますか？",tradeOldCopyForCurrent.copies.choices,[tradeOldCopyForCurrent.copies.answer],"右の台の写しがSのままか、Iに変わるかをたどります。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-copies"},
+   {...scenario("記録が別の装置の記憶にある時は、何を待ってから使いますか？",tradeOldCopyForCurrent.handoff.choices,[tradeOldCopyForCurrent.handoff.answer],"更新した値が何によってコピー先に届くかを見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-handoff"},
+   {...scenario("二人が別の値を書いているのに、どうして持ち主が交代しますか？",tradeOldCopyForCurrent.sharing.choices,[tradeOldCopyForCurrent.sharing.answer],"変数は別でも、同じキャッシュ行に置いていないか見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-sharing"},
+   {...scenario("三つの観測を調べる時、同じ対処でよいですか？",tradeOldCopyForCurrent.diagnose.choices,[tradeOldCopyForCurrent.diagnose.answer],"古い写し、失った更新、増えたやり取りを分けます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-diagnose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
@@ -5370,6 +5371,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-trade-an-old-copy-for-the-current-one-copies":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"四つの操作で写しの状態を見る",success:"更新後の読みで、新しい値を受け取れました。",run:tradeOldCopyForCurrent.copies.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trade-an-old-copy-for-the-current-one-handoff":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"装置間で値を引き継ぐ順を比べる",success:"更新した値を安全な順番で引き継げました。",run:tradeOldCopyForCurrent.handoff.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trade-an-old-copy-for-the-current-one-sharing":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"同じ行に置く場合と分ける場合を試す",success:"独立した二つの書込みの負担を減らせました。",run:tradeOldCopyForCurrent.sharing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trade-an-old-copy-for-the-current-one-diagnose":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"原因に合う調べ方を選ぶ",success:"写しの更新と同時作業に合う方法を選べました。",run:tradeOldCopyForCurrent.diagnose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-record-after-the-lamps-go-out-layer":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"記憶の種類ごとに残る値を調べる",success:"途中の値と、給電なしでも残す値を整理できました。",run:recordAfterLamps.layer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-record-after-the-lamps-go-out-restart":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"新しい処理から記録を読み直す",success:"別の処理でも保存した値を読めました。",run:recordAfterLamps.restart.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-record-after-the-lamps-go-out-commit":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"三つの中断から記録を復元する",success:"中断後に使うべき記録を選べました。",run:recordAfterLamps.commit.run,draw:drawNoticeLogicTable},

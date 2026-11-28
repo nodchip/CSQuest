@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {tradeOldCopyForCurrent} from '../src/workshop-trade-an-old-copy-for-the-current-one.js';
+import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
+
+test('各場面の根拠と選択結果を照合する',()=>{
+ const trials=tradeOldCopyForCurrent;
+ assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
+ assert.deepEqual(trials.copies.run([trials.copies.answer].flat()).plot.rows.map(r=>r[3]),["7","7","Aは14","14"]);
+ assert.deepEqual(trials.handoff.run([trials.handoff.answer].flat()).plot.rows.map(r=>r[2]),["別アドレスの通知と値の順は同期で保証","書き終わってから送り、受信完了を確かめる","対応する同期と使用規則を確かめる"]);
+ assert.deepEqual(trials.sharing.run([trials.sharing.answer].flat()).plot.rows.map(r=>r[2]),["7回","0回","最後の値は両方同じ"]);
+ assert.deepEqual(trials.diagnose.run([trials.diagnose.answer].flat()).plot.rows.map(r=>r[2]),["一貫性の範囲と受渡しの同期","不可分な演算やロック","配置を変え、処理量と余分な通信を比較"]);
+});
+
+test('依頼の開放条件とゲームの全判定を照合する',()=>{
+ const id='workshop-trade-an-old-copy-for-the-current-one';
+ const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='divide-the-workshops-orders-among-different-machines')?.available.includes(id)??false;
+ assert.equal(visible(["workshop-leave-intermediate-work-near-the-bench"]),false);
+ assert.equal(visible(["workshop-keep-the-record-after-the-lamps-go-out"]),true);
+ assert.equal(newEntrances[id].scenarios.length,4);
+ Object.values(tradeOldCopyForCurrent).forEach((trial,i)=>{
+  const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];
+  assert.equal(trial.run(answer).ok,true);
+  for(const choice of [answer,[],[0],[1],[2],[3],answer.slice(1),[...answer].reverse(),[answer[0],answer[0]]]){
+   assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
+  }
+ });
+});
