@@ -3687,7 +3687,7 @@ SPD-Mobile:トピック:KA Core:2b,SPD,SPD-Mobile,トピック,KA Core,2b,セキ
 SPD-Mobile:トピック:KA Core:3a,SPD,SPD-Mobile,トピック,KA Core,3a,API によるデータへのアクセス,検証済み,地域・次ページの手がかり・状態を使って、必要な範囲の時刻だけを受け取る,coverage-spd-mobile.md,13,原典照合結果は監査記録参照
 SPD-Mobile:トピック:KA Core:3b,SPD,SPD-Mobile,トピック,KA Core,3b,モバイル向け API 設計上の注意,検証済み,小さな応答、カーソル・互換性、失敗や書込みの再送を区別,coverage-spd-mobile.md,14,原典照合結果は監査記録参照
 SPD-Mobile:トピック:KA Core:3c,SPD,SPD-Mobile,トピック,KA Core,3c,ネットワークと Web インターフェース,検証済み,HTTPの成功・失敗、タイムアウトとオフライン、保存した時点を読み分ける,coverage-spd-mobile.md,15,原典照合結果は監査記録参照
-SPD-Mobile:トピック:Non-core:4a,SPD,SPD-Mobile,トピック,Non-core,4a,ネイティブとクロスプラットフォーム,部分,1325で別々の実装と処理の共有を条件付きで比較。実開発・網羅的評価は未実施。,coverage-spd-mobile.md,16,原典照合結果は監査記録参照
+SPD-Mobile:トピック:Non-core:4a,SPD,SPD-Mobile,トピック,Non-core,4a,ネイティブとクロスプラットフォーム,検証済み,言語と開発の共有、固有API接続、更新・配布や操作差、試験範囲を比較,coverage-spd-mobile.md,16,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:4b,SPD,SPD-Mobile,トピック,Non-core,4b,モバイルの設計パターン,部分,1328で画面と状態保持の分離、再生成と復元を模型で比較。実設計や他のパターンは未評価。,coverage-spd-mobile.md,17,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:5a,SPD,SPD-Mobile,トピック,Non-core,5a,レスポンシブ UI,部分,1326で固定２列と幅による１・２列の切替を２条件で比較。実端末・利用者の評価は未実施。,coverage-spd-mobile.md,18,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:5b,SPD,SPD-Mobile,トピック,Non-core,5b,端末の多様性と移動,部分,354で圏外と通信回復。多様な実端末は未評価。,coverage-spd-mobile.md,19,原典照合結果は監査記録参照
@@ -3706,7 +3706,7 @@ SPD-Mobile:学習成果:KA Core:1,SPD,SPD-Mobile,学習成果,KA Core,1,モバ�
 SPD-Mobile:学習成果:KA Core:2,SPD,SPD-Mobile,学習成果,KA Core,2,位置と API を使うアプリ,部分,393で位置の許可・手動地区・模擬窓口の応答を組み合わせる。実 API 統合・実アプリ開発は未評価。,coverage-spd-mobile.md,37,原典照合結果は監査記録参照
 SPD-Mobile:学習成果:KA Core:3,SPD,SPD-Mobile,学習成果,KA Core,3,センサーデータの遠隔記録,部分,1324で固定の温度を圏外で記録し、模擬受付へ同一番号で再送。実センサー・通信・サーバーは未評価。,coverage-spd-mobile.md,38,原典照合結果は監査記録参照
 SPD-Mobile:学習成果:KA Core:4,SPD,SPD-Mobile,学習成果,KA Core,4,電話・メッセージアプリ,部分,1327で伝言アプリの一連の状態を模型で操作。電話や実アプリの設計・実装は未評価。,coverage-spd-mobile.md,39,原典照合結果は監査記録参照
-SPD-Mobile:学習成果:KA Core:5,SPD,SPD-Mobile,学習成果,KA Core,5,ネイティブと共通開発の長短,部分,1325でコード共有、端末固有機能、対応状況と試験を固定条件で比較。一般的・実測に基づく評価は未実施。,coverage-spd-mobile.md,40,原典照合結果は監査記録参照
+SPD-Mobile:学習成果:KA Core:5,SPD,SPD-Mobile,学習成果,KA Core,5,ネイティブと共通開発の長短,ゲーム内の代替評価を検証済み,時刻の説明と固有の通知について、共有する部品、プラットフォーム差、確認する費用を比較,coverage-spd-mobile.md,40,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:1,SPD,SPD-Robot,トピック,KA Core,1,ロボットのプラットフォームと機器の種類,部分,依頼691で架空の車輪型・飛行型と観測器を比較。実際の機器全般は未確認。,coverage-spd-robot.md,11,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:2,SPD,SPD-Robot,トピック,KA Core,2,センサー、組込み計算、動作器,部分,依頼28・690・691で観測と移動の固定模型を操作。実機の計算・信号処理は扱わない。,coverage-spd-robot.md,12,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:3,SPD,SPD-Robot,トピック,KA Core,3,ロボット用言語とライブラリ,部分,依頼690で Python と rclpy、C++ と rclcpp の組を選ぶ。実言語・ライブラリの利用や一般のロボット用言語は未評価。,coverage-spd-robot.md,13,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {nativeAndCrossPlatformMobile} from "./workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work.js";
 import {mobileApiNetworkConstraints} from "./workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js";
 import {mobileUiAndSecurityLimits} from "./workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions.js";
 import {mobileLanguagesAndToolchains} from "./workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js";
@@ -14602,6 +14603,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の10件と、その続きが必要なときにどう頼みますか？",mobileApiNetworkConstraints.observe.choices,[mobileApiNetworkConstraints.observe.answer],"必要な時刻と応答"),operationTrial:"fpl-workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-observe"},
    {...scenario("時刻の読取りと、予約の返事が来ない場合をそれぞれどう扱いますか？",mobileApiNetworkConstraints.review.choices,[mobileApiNetworkConstraints.review.answer],"通信が途中で止まった時"),operationTrial:"fpl-workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-review"},
+  ]},
+ 'workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work':{region:'workshop',title:"共通に作る部分と、端末ごとに作る部分を選ぼう",goal:"ネイティブとクロスプラットフォームを、共通にする範囲と実機確認の負担で比較します。",person:'lira',
+  endingAlt:"二種類の端末に、港の時刻と通知を出します。画面の構成は似ていますが、通知と端末の固有の機能は違います。",
+  intro:"二種類の端末に、港の時刻と通知を出します。画面の構成は似ていますが、通知と端末の固有の機能は違います。",
+  lesson:"ネイティブとクロスプラットフォームは、共通にできる範囲、OS固有の機能、配布・保守・試験を比べて選びます。利用上重要な動作は使う端末で確認します。",
+  scenarios:[
+   {...scenario("両方の端末で画面を共有し、片方だけの機能も使いたい場合に何を調べますか？",nativeAndCrossPlatformMobile.observe.choices,[nativeAndCrossPlatformMobile.observe.answer],"二つの作り方"),operationTrial:"fpl-workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-observe"},
+   {...scenario("常に使う通知が一つの端末で遅いと分かりました。どう決めますか？",nativeAndCrossPlatformMobile.review.choices,[nativeAndCrossPlatformMobile.review.answer],"機能と観測"),operationTrial:"fpl-workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
