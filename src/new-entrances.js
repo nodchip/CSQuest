@@ -1,3 +1,4 @@
+import {evaluateResearchRecordsAndSharing} from "./workshop-keep-research-records-and-share-only-an-appropriate-summary.js";
 import {chooseAmongThreeStatisticalTests} from "./workshop-choose-tests-for-paired-independent-and-small-count-research.js";
 import {routeTimeDotPlotAndEffectSizes} from "./workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes.js";
 import {pairedRouteTimeStatistics} from "./workshop-verify-paired-route-times-with-a-real-statistics-package.js";
@@ -12447,6 +12448,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("目的と観測方法から、どの検定の組合せを選びますか？",chooseAmongThreeStatisticalTests.observe.choices,[chooseAmongThreeStatisticalTests.observe.answer],"最初の試行で測ったもの"),operationTrial:"fpl-workshop-choose-tests-for-paired-independent-and-small-count-research-observe"},
    {...scenario("事前に決めた５％と照らすと、固定の出力をどう読みますか？",chooseAmongThreeStatisticalTests.review.choices,[chooseAmongThreeStatisticalTests.review.answer],"SciPy 1.18.1 で両側を比較"),operationTrial:"fpl-workshop-choose-tests-for-paired-independent-and-small-count-research-review"},
+  ]},
+ 'workshop-keep-research-records-and-share-only-an-appropriate-summary':{region:'workshop',title:"調査の原票を保管し、共有できる集計を選ぼう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"工房で旅人が道を探す様子を調べました。使う人が限られる原票と、他の工房に渡す集計を分けます。",
+  intro:"工房で旅人が道を探す様子を調べました。使う人が限られる原票と、他の工房に渡す集計を分けます。",
+  lesson:"調査データは、目的と説明に沿って保存、アクセス、共有、消去を決めます。氏名を除いても、時刻、組合せや対応表から本人に結び付く可能性が残ります。機微性と識別可能性を確かめ、必要な要約を検討します。",
+  scenarios:[
+   {...scenario("実際の氏名に結び付く記録を、誰がいつまで使いますか？",evaluateResearchRecordsAndSharing.observe.choices,[evaluateResearchRecordsAndSharing.observe.answer],"架空の調査の記録と約束"),operationTrial:"fpl-workshop-keep-research-records-and-share-only-an-appropriate-summary-observe"},
+   {...scenario("個別の原票を公開せずに、必要な結果を共有できますか？",evaluateResearchRecordsAndSharing.review.choices,[evaluateResearchRecordsAndSharing.review.answer],"共有候補の点検"),operationTrial:"fpl-workshop-keep-research-records-and-share-only-an-appropriate-summary-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -38,8 +38,8 @@
 | 5c | Non-core | 各種統計検定 | 検証済み | SciPyの両側 ttest_rel・ttest_ind と fisher_exact の３計算を比較 |
 | 5d | Non-core | データ探索、視覚分析、効果量 | 検証済み | 離れた値、平均・中央値・dz を比較し、除外の根拠を記録 |
 | 6 | Non-core | データ管理 | 部分 | 保存・共有・機微性・識別可能性は子を参照。実データの管理は未評価。 |
-| 6a | Non-core | データの保存・共有 | 部分 | 532 は架空の同意範囲と保存期限。実データの管理は未評価。 |
-| 6b | Non-core | 機微性と識別可能性 | 部分 | 532 は元記録と集計候補を比較。再識別や匿名性の保証は未評価。 |
+| 6a | Non-core | データの保存・共有 | 検証済み | 原票・対応表・集計の分離、権限、期限と削除、共有前の確認を選択 |
+| 6b | Non-core | 機微性と識別可能性 | 検証済み | 参加番号、少数セル、引用の架空例で識別可能性と機微性を区別 |
 
 ## 例示学習成果
 
@@ -89,3 +89,5 @@
 操作、検証、評価の範囲は[珍しい時間差を点の図で見つけ、効果の大きさを確かめよう](workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ人の差、別々の人の時間、少人数の割合に合う検定を選ぼう](workshop-choose-tests-for-paired-independent-and-small-count-research-audit.md)を参照。
+
+操作、検証、評価の範囲は[調査の原票を保管し、共有できる集計を選ぼう](workshop-keep-research-records-and-share-only-an-appropriate-summary-audit.md)を参照。

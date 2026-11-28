@@ -2081,8 +2081,8 @@ HCI-Evaluation:トピック:Non-core:5b,HCI,HCI-Evaluation,トピック,Non-core
 HCI-Evaluation:トピック:Non-core:5c,HCI,HCI-Evaluation,トピック,Non-core,5c,各種統計検定,検証済み,SciPyの両側 ttest_rel・ttest_ind と fisher_exact の３計算を比較,coverage-hci-evaluation.md,38,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5d,HCI,HCI-Evaluation,トピック,Non-core,5d,データ探索、視覚分析、効果量,検証済み,離れた値、平均・中央値・dz を比較し、除外の根拠を記録,coverage-hci-evaluation.md,39,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:6,HCI,HCI-Evaluation,トピック,Non-core,6,データ管理,部分,保存・共有・機微性・識別可能性は子を参照。実データの管理は未評価。,coverage-hci-evaluation.md,40,原典照合結果は監査記録参照・親子重複候補
-HCI-Evaluation:トピック:Non-core:6a,HCI,HCI-Evaluation,トピック,Non-core,6a,データの保存・共有,部分,532 は架空の同意範囲と保存期限。実データの管理は未評価。,coverage-hci-evaluation.md,41,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:Non-core:6b,HCI,HCI-Evaluation,トピック,Non-core,6b,機微性と識別可能性,部分,532 は元記録と集計候補を比較。再識別や匿名性の保証は未評価。,coverage-hci-evaluation.md,42,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:Non-core:6a,HCI,HCI-Evaluation,トピック,Non-core,6a,データの保存・共有,検証済み,原票・対応表・集計の分離、権限、期限と削除、共有前の確認を選択,coverage-hci-evaluation.md,41,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:Non-core:6b,HCI,HCI-Evaluation,トピック,Non-core,6b,機微性と識別可能性,検証済み,参加番号、少数セル、引用の架空例で識別可能性と機微性を区別,coverage-hci-evaluation.md,42,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:CS Core:1,HCI,HCI-Evaluation,学習成果,CS Core,1,形成的・総括的評価の違いと役割を論じる,部分,60 の固定例。自由な議論は未評価。,coverage-hci-evaluation.md,48,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:2,HCI,HCI-Evaluation,学習成果,KA Core,2,設計段階に合う形成的・総括的評価方法を選ぶ,部分,60・287 の試作品の例。多様な段階や方法は未評価。,coverage-hci-evaluation.md,49,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:3,HCI,HCI-Evaluation,学習成果,KA Core,3,質的・量的方法を併用する利点を論じる,ゲーム内の代替評価を検証済み,到着割合の差と札の解釈の発言を結びつけ、変更の候補と次の確認を選ぶ。自由な議論は評価外。,coverage-hci-evaluation.md,50,原典照合結果は監査記録参照
