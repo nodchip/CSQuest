@@ -1,3 +1,4 @@
+import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
@@ -6049,6 +6050,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-observe":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"警報の総数は正しい警報と誤報の合計です。中間で警報22件のうち16件が実際の危険で、適合率は約73％です。",run:defensiveAlertThresholds.observe.run,reference:defensiveAlertThresholds.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-review":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"しきい値、実際の頻度と環境、警報後の確認が効き方に影響します。",run:defensiveAlertThresholds.review.run,reference:defensiveAlertThresholds.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"検証の範囲と停止条件を最初に確かめます。実際の利用者への影響を避け、所見を防御に使います。",run:safeAssessmentScope.observe.run,reference:safeAssessmentScope.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-review":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"予想される拒否と許可の両方を確かめます。",run:safeAssessmentScope.review.run,reference:safeAssessmentScope.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"公開文だけでなく観測できる時刻も比較します。違うなら、模型の公開観測は秘密の影響を受けています。",run:ferryNoninterference.observe.run,reference:ferryNoninterference.observe.reference,draw:drawNoticeLogicTable},

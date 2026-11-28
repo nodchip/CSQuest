@@ -1,3 +1,4 @@
+import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
@@ -13995,6 +13996,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("所見には『役を外れた係が更新できる』とあります。確認のためにどの資料を使いますか？",safeAssessmentScope.observe.choices,[safeAssessmentScope.observe.answer],"許された範囲"),operationTrial:"fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe"},
    {...scenario("修正後の証拠としてどの結果を確認しますか？",safeAssessmentScope.review.choices,[safeAssessmentScope.review.answer],"修正した権限の条件"),operationTrial:"fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-review"},
+  ]},
+ 'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records':{region:'workshop',title:"見張りの知らせを比べ、係が見直せる警報のしきい値を決めよう",goal:"見逃しと誤報に加えて、係が確認できる件数から判断します。",person:'lira',
+  endingAlt:"工房は、判定の練習用に危険20件と通常80件の札を用意しました。保護の道具は札ごとに点数を付け、点数が高いと知らせます。",
+  intro:"工房は、判定の練習用に危険20件と通常80件の札を用意しました。保護の道具は札ごとに点数を付け、点数が高いと知らせます。",
+  lesson:"AI による検知では、しきい値を変えると見逃しと誤報が変わります。正しいラベルがある別の記録で評価し、警報を人が確認できる件数も調べます。警報のうち正しいものの割合を適合率と呼びます。",
+  scenarios:[
+   {...scenario("見逃しが４件以下で、確認は25件までです。どの方法を使いますか？",defensiveAlertThresholds.observe.choices,[defensiveAlertThresholds.observe.answer],"危険20件、通常80件を別で点検"),operationTrial:"fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-observe"},
+   {...scenario("別の時期の記録で通常の警報が増えたら、どうしますか？",defensiveAlertThresholds.review.choices,[defensiveAlertThresholds.review.answer],"警報は扱う状況で変わる"),operationTrial:"fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
