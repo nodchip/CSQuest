@@ -2643,7 +2643,7 @@ PDC-Communication:トピック:KA Core:5g,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5h,PDC,PDC-Communication,トピック,KA Core,5h,通信路の形式化と解析,検証済み,活動の位置の組と合う送受信を状態・遷移として比較。送信同士の停止と正常終了を区別する。,coverage-pdc-communication.md,26,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA Core,5i,待ち行列理論による性能予測,検証済み,M/M/1/Kと無限の場合を比較。状態の割合、受入れ率、滞在時間、満員時の拒否を計算する。,coverage-pdc-communication.md,27,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,検証済み,逐次一貫な六通りの並びと非逐次一貫の模型、公開の条件を比較する。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA Core,5k,共有データの解放と参照管理,部分,816で使用中の目印と再確認、1003で生の参照と安全な所有権取得を固定した順序で比較。一般の回収方式や実装は未評価。,coverage-pdc-communication.md,29,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA Core,5k,共有データの解放と参照管理,検証済み,所有する参照・弱い参照・削除後の回収を区別し、参照数と安全な時点を待つ方式を比較する。,coverage-pdc-communication.md,29,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5l,PDC,PDC-Communication,トピック,KA Core,5l,データ配置・転送、局所性、通信量の削減,検証済み,行ごとの並びと項目ごとの並び、GPUに中間結果を保つ実測、転送や計算を重ねる余地を比較。,coverage-pdc-communication.md,30,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA Core,5m,分散共有メモリ、RDMA,部分,1004で通常の RDMA 書込みと伝言、登録範囲・鍵・権限・通知を固定例で比較。1005で分散共有メモリの写しの無効化と完了順序を固定例で比較。一般の整合性モデルと実装は未評価。,coverage-pdc-communication.md,31,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5n,PDC,PDC-Communication,トピック,KA Core,5n,ストアの原子性、線形化可能性、因果順序、結果整合性等,部分,依頼190・193・293で複製の遅れや分散取引の固定例。列挙された整合性の一般比較は未評価。,coverage-pdc-communication.md,32,原典照合結果は監査記録参照

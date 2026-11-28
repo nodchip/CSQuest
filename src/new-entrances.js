@@ -1,3 +1,4 @@
+import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
 import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
 import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
 import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
@@ -8119,6 +8120,15 @@ export const newEntrances={
    {...scenario("甲は赤の鍵を持ち、乙は青の鍵を持ちます。二人とも相手の鍵を待つとどうなりますか？",orderedDrawerLocks.cycle.choices,[orderedDrawerLocks.cycle.answer],"次に動くための鍵を誰が持つか追います。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-cycle"},
    {...scenario("二人とも両方の鍵を使います。どんな順番を決めますか？",orderedDrawerLocks.order.choices,[orderedDrawerLocks.order.answer],"相手の持つ鍵を待つ輪ができない順を探します。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-order"},
    {...scenario("順番をそろえた後に確認することはありますか？",orderedDrawerLocks.limits.choices,[orderedDrawerLocks.limits.answer],"止まらないことと、公平に機会があることを分けます。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-limits"},
+  ]},
+ 'workshop-keep-the-scroll-while-someone-is-still-reading-it':{region:'workshop',title:"使っている記録を保ち、読み終えてから回収できました",goal:"棚から外す時と、読み手が記録を手放す時を区別しよう。",person:'lira',
+  endingAlt:"古い帳面を手にした係が読み続け、他の係はもう読んでいない記録だけを棚から運び出している。",
+  intro:"棚から外した帳面を、別の係がまだ読んでいる場合があります。残る持ち手を確かめてから片づけましょう。",
+  lesson:"共有の記録は、新しい読み手に見せなくなった後も、今の読み手が使い続ける場合があります。参照を数える方式では、所有する参照が残っている間は記録を保ちます。弱い参照は所有権を取得できたか確認してから使います。別の方式では、古い読み手が安全な時点を過ぎるまで回収を待ちます。",
+  scenarios:[
+   {...scenario("読み手が強い参照を取った後、棚は帳面を外しました。記録はどうしますか？",sharedRecordLifetime.taken.choices,[sharedRecordLifetime.taken.answer],"今も所有する相手を見ます。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-taken"},
+   {...scenario("最後の読み手も記録を手放し、弱い参照だけが残りました。どうしますか？",sharedRecordLifetime.late.choices,[sharedRecordLifetime.late.answer],"弱い参照が使えるか、先に所有権の取得を試します。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-late"},
+   {...scenario("参照を数える方法と、安全な時刻を待つ方法をどう比べますか？",sharedRecordLifetime.choice.choices,[sharedRecordLifetime.choice.answer],"回収を許す条件と、そこでかかる負担を見ます。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-choice"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

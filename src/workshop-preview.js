@@ -1,3 +1,4 @@
+import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
 import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
 import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
 import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
@@ -5436,6 +5437,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-taken":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"棚からの取り除きと実際の回収を分ける",success:"使っている記録を保持できました。",run:sharedRecordLifetime.taken.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-late":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"安全に所有できるか確認する",success:"もう記録を読めない場合を見分けられました。",run:sharedRecordLifetime.late.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-choice":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"共有データの回収条件を比べる",success:"読み手を守る方法と費用を整理できました。",run:sharedRecordLifetime.choice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-take-both-drawer-keys-in-the-same-order-cycle":{button:'workshop-take-both-drawer-keys-in-the-same-order-trial',label:"待ち合う相手の輪を見つける",success:"二人が止まった理由を特定できました。",run:orderedDrawerLocks.cycle.run,draw:drawNoticeLogicTable},
  "fpl-workshop-take-both-drawer-keys-in-the-same-order-order":{button:'workshop-take-both-drawer-keys-in-the-same-order-trial',label:"鍵を取る順を全員でそろえる",success:"二人が進める取り方を設定できました。",run:orderedDrawerLocks.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-take-both-drawer-keys-in-the-same-order-limits":{button:'workshop-take-both-drawer-keys-in-the-same-order-trial',label:"鍵の順序の効果と残る条件を判断する",success:"進み方の条件を正しく伝えられました。",run:orderedDrawerLocks.limits.run,draw:drawNoticeLogicTable},
