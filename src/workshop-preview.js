@@ -1,3 +1,4 @@
+import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
 import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
 import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
@@ -5662,6 +5663,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-purpose":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"公開された大規模言語モデルは、長い文を受け取り、用途に応じた文を生成できます。事実の確認には元の資料が必要です。",run:LanguageDraftLimits.purpose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-verify":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"主語が合っていても、曜日の変更、時刻の付け足し、否定の取りこぼしがあります。原本にない情報は未確認と伝えます。",run:LanguageDraftLimits.verify.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-compare":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"言葉と画像で出力の形は違います。用途ごとの失敗を想定し、原本や指定と一つずつ照合できます。",run:LanguageDraftLimits.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-kind":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"生成モデルで下絵の候補を作れます。登録された作品や事実を確かめるには出所が必要です。",run:ImageDraftLimits.kind.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-compose":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"公開されたモデルカードには複雑な配置の苦手さが記載されています。この場面の絵は、その性質を学ぶための例です。",run:ImageDraftLimits.compose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-publish":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"下絵の制作と、正確な案内図では必要な根拠が違います。どの使い道で誰が困るかを考えます。",run:ImageDraftLimits.publish.run,draw:drawNoticeLogicTable},

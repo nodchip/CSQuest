@@ -1,3 +1,4 @@
+import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
 import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
 import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
@@ -10405,6 +10406,15 @@ export const newEntrances={
    {...scenario("下絵の候補と実際の記録を何で調べますか？",ImageDraftLimits.kind.choices,[ImageDraftLimits.kind.answer],"絵の仕組みを用途に合わせる"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-kind"},
    {...scenario("二枚とも、注文のどこを確かめますか？",ImageDraftLimits.compose.choices,[ImageDraftLimits.compose.answer],"注文した下絵と生成した候補"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-compose"},
    {...scenario("二つの用途に何を使いますか？",ImageDraftLimits.publish.choices,[ImageDraftLimits.publish.answer],"下絵を町に見せる使い方"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-publish"},
+  ]},
+ 'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail':{region:'workshop',title:"生成した文章と絵が用途に合うか確かめた",goal:"下書きが役立つ作業と、原本確認が要る作業を見分け、文章と画像の失敗を比較してください。",person:'lira',
+  endingAlt:"台帳と書き換えた案内を並べ、曜日や通行条件を確かめる書記",
+  intro:"書庫が長い通行記録を短くします。言葉を生成する仕掛けが作った文は読みやすいのですが、原本にない時刻を書きました。",
+  lesson:"大規模言語モデルは下書きや要約などを作れますが、原本にない内容を加えたり、否定を落としたりすることがあります。画像の配置のように、使い道にとって大事な条件を原本や依頼と照合します。",
+  scenarios:[
+   {...scenario("どの仕事に生成した文章を使いますか？",LanguageDraftLimits.purpose.choices,[LanguageDraftLimits.purpose.answer],"大きな言語モデルに書庫の文を渡す"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-purpose"},
+   {...scenario("元の条件を保つには、要約をどう直しますか？",LanguageDraftLimits.verify.choices,[LanguageDraftLimits.verify.answer],"要約と台帳を突き合わせる"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-verify"},
+   {...scenario("言葉と絵で、どの失敗をどう確かめますか？",LanguageDraftLimits.compare.choices,[LanguageDraftLimits.compare.answer],"同じ失敗でも用途への影響が違う"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
