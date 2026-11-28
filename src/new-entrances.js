@@ -1,3 +1,4 @@
+import {aiExhibitionResearchCases} from "./workshop-match-three-ai-research-examples-to-their-tasks.js";
 import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
 import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
 import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
@@ -9312,6 +9313,15 @@ export const newEntrances={
    {...scenario("二つの方式で、どの工房が選ばれやすくなりますか？",resourceWeightedConsensusCases.resources.choices,[resourceWeightedConsensusCases.resources.answer],"三つの工房が、次の記録を提案する仕組みを比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-resources"},
    {...scenario("参加する人は、それぞれ何を使い、どんな負担がありますか？",resourceWeightedConsensusCases.work.choices,[resourceWeightedConsensusCases.work.answer],"二つの方式で求められる作業と負担を比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-work"},
    {...scenario("組合が方式を選ぶとしたら、どの条件まで確かめますか？",resourceWeightedConsensusCases.conditions.choices,[resourceWeightedConsensusCases.conditions.answer],"二方式の選び方を組合で話し合う"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-conditions"},
+  ]},
+ 'workshop-match-three-ai-research-examples-to-their-tasks':{region:'workshop',title:"三つの研究の得意な仕事と評価条件が分かりました",goal:"研究ごとの入力、答え、評価の条件を選び、AI、機械学習、深層学習の関係を整理しましょう。",person:'lira',
+  endingAlt:"工房の展示で、職人たちが空の様子を映す球、音を集める道具、図形を描く道具を並べています。",
+  intro:"工房の展示に、天気を予測する研究、音声を文字にする研究、図形の証明を探す研究の記録が届きました。どんな問題に向き、何を調べて役立つと判断したかを確かめます。",
+  lesson:"AIには規則や探索で答えを探す手法があり、データから手順を調整する機械学習も使われます。深層学習は機械学習の一部です。応用が役立つかは、入力と評価の条件を見て判断します。",
+  scenarios:[
+   {...scenario("三つの応用が解く問題と評価をどう区別しますか？",aiExhibitionResearchCases.tasks.choices,[aiExhibitionResearchCases.tasks.answer],"記録された三つの研究例"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-tasks"},
+   {...scenario("規則を探索する方法、データから学ぶ方法、深層学習の関係はどうなっていますか？",aiExhibitionResearchCases.families.choices,[aiExhibitionResearchCases.families.answer],"どのように答えを得るかで手法を整理する"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-families"},
+   {...scenario("研究と違う場所で使う前に、何を確かめますか？",aiExhibitionResearchCases.verification.choices,[aiExhibitionResearchCases.verification.answer],"研究の成績が別の場面でも役立つか調べる"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-verification"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
