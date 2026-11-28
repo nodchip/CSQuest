@@ -1,3 +1,4 @@
+import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
@@ -8329,6 +8330,15 @@ export const newEntrances={
    {...scenario("二人が同じ版を読み、西が先に更新しました。東はどう進みますか？",transactionConcurrencyControl.check.choices,[transactionConcurrencyControl.check.answer],"東が期待した版と現在の版を見ます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-check"},
    {...scenario("西が先に書き込みを予約しました。東はどうしますか？",transactionConcurrencyControl.reserve.choices,[transactionConcurrencyControl.reserve.answer],"確定と、次の書き手が取れる時刻を分けます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-reserve"},
    {...scenario("競合が増えた場合、何を比べて方法を決めますか？",transactionConcurrencyControl.cost.choices,[transactionConcurrencyControl.cost.answer],"やり直す量と、書ける時まで待つ負担を見ます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-cost"},
+  ]},
+ 'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder':{region:'workshop',title:"古くなった鍵の要求から、今の帳面を守れました",goal:"時限の鍵を借り、更新する場所で現在の番号を確認しよう。",person:'lira',
+  endingAlt:"帳面の係が、新しく渡した鍵の札と、有効期限が過ぎた札を受け渡し口で照合している。",
+  intro:"離れた二つの作業台が一つの帳面を直します。鍵を持つ係が長く連絡できない場合でも、古い依頼が新しい書込みを変えないようにしましょう。",
+  lesson:"分散した活動で時限のロックを使うと、貸出の記録に期限を付けられます。期限後でも、前の利用者の要求が遅れて届く場合があります。更新を受け付ける場所も現在の貸出を判定し、古い番号と区別します。確認ができない場合には、安全な更新として確定を約束しません。",
+  scenarios:[
+   {...scenario("西の貸出が終わりました。東が次に借りる時はどの番号を使いますか？",leaseAndGuardedWrite.lease.choices,[leaseAndGuardedWrite.lease.answer],"前の貸出と、新しい貸出を区別します。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-lease"},
+   {...scenario("以前の西の更新と、今の東の更新が届きました。どう扱いますか？",leaseAndGuardedWrite.fence.choices,[leaseAndGuardedWrite.fence.answer],"更新する場所で、それぞれの番号を比較します。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-fence"},
+   {...scenario("貸出の記録を確認できなくなりました。どのように更新を扱いますか？",leaseAndGuardedWrite.service.choices,[leaseAndGuardedWrite.service.answer],"いまの貸出番号を確かめられるか見ます。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-service"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

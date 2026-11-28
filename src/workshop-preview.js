@@ -1,3 +1,4 @@
+import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
@@ -5457,6 +5458,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-lease":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"期限後に新しい貸出を記録する",success:"新しい番号で使える状態にできました。",run:leaseAndGuardedWrite.lease.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-fence":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"古い貸出からの更新を受け付けない",success:"いま有効な更新だけを受け入れられました。",run:leaseAndGuardedWrite.fence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-service":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"確認できない状態での安全を保つ",success:"貸出が確認できるまで、確定を誤って伝えずに済みました。",run:leaseAndGuardedWrite.service.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-check":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"確定に使った版を確かめる",success:"古い版で上書きすることを避けられました。",run:transactionConcurrencyControl.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-reserve":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"予約を取る時と値を読む時を確かめる",success:"書く権利の取得を調整できました。",run:transactionConcurrencyControl.reserve.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-cost":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"競合の下での費用を比べる",success:"目的に応じて取引の方法を選べました。",run:transactionConcurrencyControl.cost.run,draw:drawNoticeLogicTable},
