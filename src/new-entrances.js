@@ -1,3 +1,4 @@
+import {inclusiveGuildTrailMap} from "./workshop-check-who-can-use-the-guilds-new-trail-map.js";
 import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
 import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
 import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
@@ -12211,6 +12212,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("四年分の製作・電力・交換を足すと、どちらが小さいですか？",guideLanternLifecycle.observe.choices,[guideLanternLifecycle.observe.answer],"１か所あたり4年使う架空の見積もり"),operationTrial:"fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-observe"},
    {...scenario("数字だけでは分からない影響をどう確かめますか？",guideLanternLifecycle.review.choices,[guideLanternLifecycle.review.answer],"見積もりから決める前に聞く人"),operationTrial:"fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-review"},
+  ]},
+ 'workshop-check-who-can-use-the-guilds-new-trail-map':{region:'workshop',title:"新しい地図で、誰が道を選びづらいかを調べよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"道案内を水晶に入れると、工房では短い時間で迂回路を見つけられました。旅人が使う場面で同じ目的を果たせるか確かめます。",
+  intro:"道案内を水晶に入れると、工房では短い時間で迂回路を見つけられました。旅人が使う場面で同じ目的を果たせるか確かめます。",
+  lesson:"設計は、どんな人が同じ目的を達成できるかに影響します。見え方、身体の動き、認知、補助する道具、利用場所を、当事者の説明や操作と結びつけて調べます。その必要を満たす手段を用意し、結果を再確認します。",
+  scenarios:[
+   {...scenario("工房以外で地図を使えるようにするには、何を変えますか？",inclusiveGuildTrailMap.observe.choices,[inclusiveGuildTrailMap.observe.answer],"試用した架空の条件"),operationTrial:"fpl-workshop-check-who-can-use-the-guilds-new-trail-map-observe"},
+   {...scenario("設置前にどんな人間要因を調べますか？",inclusiveGuildTrailMap.review.choices,[inclusiveGuildTrailMap.review.answer],"設置前に見る条件"),operationTrial:"fpl-workshop-check-who-can-use-the-guilds-new-trail-map-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1970,13 +1970,13 @@ HCI-Accessibility:学習成果:Non-core:9b,HCI,HCI-Accessibility,学習成果,No
 HCI-Accessibility:学習成果:Non-core:10,HCI,HCI-Accessibility,学習成果,Non-core,10,ニーズ調査の構想,部分,793 は参加の時期と方法を選ぶ。調査計画の作成や実施は評価しない。,coverage-hci-accessibility.md,53,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:1,HCI,HCI-Accountability,トピック,CS Core,1,設計の影響,部分,持続可能性・包摂・安全・プライバシー・不均等な被害は子を参照。実社会の広い影響は未評価。,coverage-hci-accountability.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Accountability:トピック:CS Core:1a,HCI,HCI-Accountability,トピック,CS Core,1a,設計の持続可能性への影響,検証済み,同等の機能・期間で製作・使用・修理を足し、回収の条件を追う,coverage-hci-accountability.md,10,原典照合結果は監査記録参照
-HCI-Accountability:トピック:CS Core:1b,HCI,HCI-Accountability,トピック,CS Core,1b,設計の包摂性への影響,部分,22・359・823 で架空の利用条件と改善。実利用者や一般の包摂性は未評価。,coverage-hci-accountability.md,11,原典照合結果は監査記録参照
+HCI-Accountability:トピック:CS Core:1b,HCI,HCI-Accountability,トピック,CS Core,1b,設計の包摂性への影響,検証済み,反射・操作・通信により除外される条件を特定して案を変更,coverage-hci-accountability.md,11,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:1c,HCI,HCI-Accountability,トピック,CS Core,1c,設計の安全・セキュリティ・プライバシー,部分,289・824 で設定や入力情報の露出を比較。実装の安全性や実際の同意は未評価。,coverage-hci-accountability.md,12,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:1d,HCI,HCI-Accountability,トピック,CS Core,1d,被害と不均等な影響,部分,118 は集団別分類指標の架空例。実際の被害や広範な影響は未評価。,coverage-hci-accountability.md,13,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:2,HCI,HCI-Accountability,トピック,CS Core,2,設計手法と解決策の倫理,部分,AI・関係者・利用者の必要に関する固定例は子を参照。倫理の実践全般は未評価。,coverage-hci-accountability.md,14,原典照合結果は監査記録参照・親子重複候補
 HCI-Accountability:トピック:CS Core:2a,HCI,HCI-Accountability,トピック,CS Core,2a,設計手法・解決策における AI の役割,部分,118 の分類結果と集団別指標。一般の設計倫理や実運用は未評価。,coverage-hci-accountability.md,15,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:2b,HCI,HCI-Accountability,トピック,CS Core,2b,関係者の影響と人間要因を考慮する責任,部分,63・188・289 の架空の声と選択画面。責任の実践全般は未評価。,coverage-hci-accountability.md,16,原典照合結果は監査記録参照
-HCI-Accountability:トピック:CS Core:2c,HCI,HCI-Accountability,トピック,CS Core,2c,利用者の必要を満たす設計の役割,部分,188・823 の固定された声と設計選択。実利用者の調査は未評価。,coverage-hci-accountability.md,17,原典照合結果は監査記録参照
+HCI-Accountability:トピック:CS Core:2c,HCI,HCI-Accountability,トピック,CS Core,2c,利用者の必要を満たす設計の役割,検証済み,目的を確認し、複数の条件で同じ案内を得られるか判定,coverage-hci-accountability.md,17,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:3,HCI,HCI-Accountability,トピック,CS Core,3,設計における要件,部分,責任、法的枠組み、直接の必要を超える分析は子を参照。一般の適用は未評価。,coverage-hci-accountability.md,18,原典照合結果は監査記録参照・親子重複候補
 HCI-Accountability:トピック:CS Core:3a,HCI,HCI-Accountability,トピック,CS Core,3a,設計の所有責任,部分,1300で架空の担当分担と運営組織の継続的な確認を考える。実際の責任分担や実践は未評価。,coverage-hci-accountability.md,19,原典照合結果は監査記録参照
 HCI-Accountability:トピック:CS Core:3b,HCI,HCI-Accountability,トピック,CS Core,3b,法的枠組みと遵守要件,部分,1300で GDPR の説明責任と設計段階の保護の例を学ぶ。適用判断や法令適合は評価しない。,coverage-hci-accountability.md,20,原典照合結果は監査記録参照
@@ -1989,7 +1989,7 @@ HCI-Accountability:トピック:KA Core:5a,HCI,HCI-Accountability,トピック,K
 HCI-Accountability:トピック:KA Core:5b,HCI,HCI-Accountability,トピック,KA Core,5b,説得を設計の目標として用いる,部分,289 で休憩を考えるきっかけを設計し、理由と選択のある案を選ぶ。自由設計や実際の効果は未評価。,coverage-hci-accountability.md,27,原典照合結果は監査記録参照
 HCI-Accountability:トピック:KA Core:5c,HCI,HCI-Accountability,トピック,KA Core,5c,説得的・操作的な画面を区別,部分,289 で設定と結果を比較。一般の意図や実行動は未評価。,coverage-hci-accountability.md,28,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:CS Core:1,HCI,HCI-Accountability,学習成果,CS Core,1,設計の社会・共同体への影響を特定し批判的に検討,部分,63・289・824 の固定例。実社会の広範な分析は未評価。,coverage-hci-accountability.md,34,原典照合結果は監査記録参照
-HCI-Accountability:学習成果:KA Core:2,HCI,HCI-Accountability,学習成果,KA Core,2,設計に関わる人間要因を特定,部分,289 の初期設定と見せ方。一般の人間要因分析は未評価。,coverage-hci-accountability.md,35,原典照合結果は監査記録参照
+HCI-Accountability:学習成果:KA Core:2,HCI,HCI-Accountability,学習成果,KA Core,2,設計に関わる人間要因を特定,ゲーム内の代替評価を検証済み,身体・認知・知覚・補助技術と利用環境を列挙し試用計画を選ぶ,coverage-hci-accountability.md,35,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:3,HCI,HCI-Accountability,学習成果,KA Core,3,直接・間接の関係者を特定し理解,部分,63・188 の固定された声。間接の関係者全般は未評価。,coverage-hci-accountability.md,36,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:4,HCI,HCI-Accountability,学習成果,KA Core,4,利用期間全体と直接・間接の関係者を考慮したシナリオを作る,部分,1200で架空の記録・閲覧・別用途に関する関係者の希望を比較。全期間や自由なシナリオ作成は未評価。,coverage-hci-accountability.md,37,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:5,HCI,HCI-Accountability,学習成果,KA Core,5,関係者と社会に影響する要因を特定し批判的に検討,ゲーム内の代替評価を検証済み,数値の透明性、持続可能性、故障時の信頼、関係者への負担を確認,coverage-hci-accountability.md,38,原典照合結果は監査記録参照
