@@ -1,3 +1,4 @@
+import {lockFreeProgressAndDataRaceDistinction} from "./workshop-reason-about-shared-state-and-progress-in-a-lock-free-design.js";
 import {compareFormalSpecificationLanguageTradeoffs} from "./workshop-compare-natural-language-with-a-precise-reservation-model.js";
 import {formalReservationPreAndPostconditions} from "./workshop-check-preconditions-and-postconditions-for-booking-and-cancellation.js";
 import {measureAndAlertOnFailureWindows} from "./workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.js";
@@ -13689,6 +13690,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("出発の用件と形式言語の記録は、それぞれ何を知らせますか？",compareFormalSpecificationLanguageTradeoffs.observe.choices,[compareFormalSpecificationLanguageTradeoffs.observe.answer],"二つの書き方で違うこと"),operationTrial:"fpl-workshop-compare-natural-language-with-a-precise-reservation-model-observe"},
    {...scenario("形式言語の利点と負担を考え、どの範囲を調べますか？",compareFormalSpecificationLanguageTradeoffs.review.choices,[compareFormalSpecificationLanguageTradeoffs.review.answer],"導入前に比べる利点と費用"),operationTrial:"fpl-workshop-compare-natural-language-with-a-precise-reservation-model-review"},
+  ]},
+ 'workshop-reason-about-shared-state-and-progress-in-a-lock-free-design':{region:'workshop',title:"共有の状態を一度に更新できることと、全員が待たず進めることを分けよう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"二人の係が同じ台帳を更新します。更新の途中で別の人の変更を消さないことと、仕事が進み続けることを別に考えます。",
+  intro:"二人の係が同じ台帳を更新します。更新の途中で別の人の変更を消さないことと、仕事が進み続けることを別に考えます。",
+  lesson:"ロックフリーでは仕組みとして処理が進むことを考え、各処理が一定の手数で終わる保証とは区別します。共有の更新ではデータ競合を防ぐ条件と、状態の正しさ、進行の性質をそれぞれ調べます。",
+  scenarios:[
+   {...scenario("一つの更新の正しさと、二人の仕事が進むことはどう違いますか？",lockFreeProgressAndDataRaceDistinction.observe.choices,[lockFreeProgressAndDataRaceDistinction.observe.answer],"二つの性質"),operationTrial:"fpl-workshop-reason-about-shared-state-and-progress-in-a-lock-free-design-observe"},
+   {...scenario("何をモデルにして、どこまでの性質を確認しますか？",lockFreeProgressAndDataRaceDistinction.review.choices,[lockFreeProgressAndDataRaceDistinction.review.answer],"形式化する前に決める条件"),operationTrial:"fpl-workshop-reason-about-shared-state-and-progress-in-a-lock-free-design-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
