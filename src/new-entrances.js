@@ -1,3 +1,4 @@
+import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
@@ -10195,6 +10196,15 @@ export const newEntrances={
    {...scenario("灯が左や右なら、人形はどう動きますか？",VisualForgeCentering.image.choices,[VisualForgeCentering.image.answer],"画面に見える灯の位置を読む"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-image"},
    {...scenario("一歩進んだ後、新しい画像をどう使いますか？",VisualForgeCentering.fresh.choices,[VisualForgeCentering.fresh.answer],"人形が右に一歩だけ進んだ後"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-fresh"},
    {...scenario("新しい画像に灯が写らなければどうしますか？",VisualForgeCentering.loss.choices,[VisualForgeCentering.loss.answer],"灯が見えないとき"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-loss"},
+  ]},
+ 'workshop-share-which-branch-was-seen-before-two-robots-cross':{region:'workshop',title:"二台の観測を一つの横断計画にまとめた",goal:"観測の時刻をそろえ、衝突を避け、同じ版の計画に合意してから動かしてください。",person:'lira',
+  endingAlt:"反対側から見回った二台の人形が、待避所のある橋で合図を交わす様子",
+  intro:"西と東の運び人形は、橋のそれぞれの側しかよく見えません。同じ地図で道を確認し、狭い場所を安全に通る約束を作ります。",
+  lesson:"複数のロボットで一つの仕事をするには、行動だけでなく、観測した場所や時刻も共有します。共通の計画で同じ場所や道を同時に使わないようにし、計画がそろってから動きます。",
+  scenarios:[
+   {...scenario("二台の観測をどう地図に反映しますか？",SurveyorsJointCrossing.measure.choices,[SurveyorsJointCrossing.measure.answer],"二台が反対側から同じ通路を調べる"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-measure"},
+   {...scenario("三つの同時移動はどれを許せますか？",SurveyorsJointCrossing.conflict.choices,[SurveyorsJointCrossing.conflict.answer],"東口が空いたことを確認した後"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-conflict"},
+   {...scenario("片方だけ新しい予約を知るとき、どう出発しますか？",SurveyorsJointCrossing.sync.choices,[SurveyorsJointCrossing.sync.answer],"一台の報告が遅れて届いた"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-sync"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

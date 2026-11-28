@@ -1,3 +1,4 @@
+import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
@@ -5641,6 +5642,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-measure":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"観測を分担し、場所・時刻も記録すると、同じ場所の古い情報を見分けられます。新しい障害物があるときは横断を始めません。",run:SurveyorsJointCrossing.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-conflict":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"一つの時刻の場所と、前の時刻からどの辺を通るかを共同で予約します。逆向きに同じ辺を使う場合も止めます。",run:SurveyorsJointCrossing.conflict.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-sync":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"観測の分担と行動の調整をつなぎます。受信が遅れたときは、同じ予約が確かめられるまで移動を許可しません。",run:SurveyorsJointCrossing.sync.run,draw:drawNoticeLogicTable},
  "fpl-workshop-center-a-lantern-with-new-images-after-each-move-image":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"画像上で負なら人形も左へ、正なら右へ少し進みます。動いたあとの画像から新しいずれを読みます。",run:VisualForgeCentering.image.run,draw:drawNoticeLogicTable},
  "fpl-workshop-center-a-lantern-with-new-images-after-each-move-fresh":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"画像を受け取るたびに誤差を取り直す閉ループです。ずれが 0 になった観測で止めます。",run:VisualForgeCentering.fresh.run,draw:drawNoticeLogicTable},
  "fpl-workshop-center-a-lantern-with-new-images-after-each-move-loss":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"新しい観測がないときは一旦追従を止めます。この模型では、確認した範囲を短く探して視覚の手掛かりを取り戻せます。",run:VisualForgeCentering.loss.run,draw:drawNoticeLogicTable},
