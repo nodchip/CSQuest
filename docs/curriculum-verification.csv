@@ -1443,3 +1443,6 @@ SF-Overview:topic:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-
 SF-Overview:outcome:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,docs/workshop-parts-of-a-computer-audit.md
 SF-Overview:topic:cs-core:2,workshop-sum-and-carry-gates,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,docs/workshop-sum-and-carry-gates-audit.md
 SF-Overview:outcome:cs-core:2,workshop-sum-and-carry-gates,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,docs/workshop-sum-and-carry-gates-audit.md
+SF-Overview:topic:cs-core:3,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
+SF-Overview:outcome:cs-core:3,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
+SF-Overview:outcome:cs-core:4,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md

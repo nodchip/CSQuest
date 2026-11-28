@@ -1,3 +1,4 @@
+import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
@@ -5602,6 +5603,16 @@ export const newEntrances={
    {...scenario("繰り上がりが1になる行を論理式で表すには、どうつなぎますか？",workshopSumAndCarryGatesTrials.products.choices,[workshopSumAndCarryGatesTrials.products.answer],"一行の中ではすべての条件が必要です。行はどれか一つ当てはまれば十分です。"),operationTrial:"fpl-workshop-sum-and-carry-gates-products"},
    {...scenario("同じ出力のまま、繰り上がりの式を短くするにはどうしますか？",workshopSumAndCarryGatesTrials.simplify.choices,[workshopSumAndCarryGatesTrials.simplify.answer],"一緒に1になった入力の組を見ます。"),operationTrial:"fpl-workshop-sum-and-carry-gates-simplify"},
    {...scenario("XOR、AND、ORをどこにつないで加算器にしますか？",workshopSumAndCarryGatesTrials.build.choices,[workshopSumAndCarryGatesTrials.build.answer],"PはAとBのどちらか片方だけが1のとき立つ途中の信号です。"),operationTrial:"fpl-workshop-sum-and-carry-gates-build"},
+  ]},
+ 'workshop-layers-of-a-tool':{region:'workshop',title:"工房の在庫を読む道具を四つの層に分ける",goal:"画面から台帳のある装置まで、どこで何を引き受けるか確かめよう。",person:'lira',
+  endingAlt:"道具を使う係から在庫台帳の入った機関へ、四段を経て合図が行き来する。",
+  intro:"灯油の在庫を出す画面を作ります。在庫が0のときと、台帳を読めないときで、係に伝えることは違います。台帳をどう読むかと、読んだ結果でどう判断するかを分けてください。",
+  lesson:"抽象化は、使う側が必要とする操作と結果を決めて、実装の細部を隠します。ライブラリを使うアプリは在庫の意味に集中できます。その処理を言語処理系が実行し、OSがファイルなどのサービスを提供し、ハードウェアが実際の計算と読み書きを担います。",
+  scenarios:[
+   {...scenario("台帳を読むライブラリと、在庫を出すアプリの仕事をどう分けますか？",workshopLayersOfAToolTrials.library.choices,[workshopLayersOfAToolTrials.library.answer],"記録がないことと、残数0の表示は別です。"),operationTrial:"fpl-workshop-layers-of-a-tool-library"},
+   {...scenario("アプリ、言語処理系、OS、装置はどう協力しますか？",workshopLayersOfAToolTrials.layers.choices,[workshopLayersOfAToolTrials.layers.answer],"四つの層で担当する仕事を見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-layers"},
+   {...sequence("係が台帳を開いてから、どんな順で依頼が伝わりますか？",workshopLayersOfAToolTrials.path.choices,workshopLayersOfAToolTrials.path.answer,"依頼する側を先に選びます。"),operationTrial:"fpl-workshop-layers-of-a-tool-path"},
+   {...scenario("ライブラリや装置の内部が変わっても、いつ同じアプリを使えますか？",workshopLayersOfAToolTrials.replacements.choices,[workshopLayersOfAToolTrials.replacements.answer],"呼び出しの時と結果を受け取る時に何を約束したか見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-replacements"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

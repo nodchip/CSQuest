@@ -2017,3 +2017,6 @@ SF-Overview:トピック:CS Core:1,workshop-parts-of-a-computer,検証済み,ゲ
 SF-Overview:学習成果:CS Core:1,workshop-parts-of-a-computer,検証済み,部品の役割を説明する札と、リレー、真空管、記憶した命令、集積CPUの変化を結び付ける。,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,実装時の教材照合
 SF-Overview:トピック:CS Core:2,workshop-sum-and-carry-gates,検証済み,真理値表から1を出す行を積和形へ変換し、繰り上がり条件を三つの積へ整理する。誤った式も001で照合する。,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,実装時の教材照合
 SF-Overview:学習成果:CS Core:2,workshop-sum-and-carry-gates,検証済み,既存の加算器モデルで部品の異なる候補を実行し、三入力の8通りを期待値と照合する。,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,実装時の教材照合
+SF-Overview:トピック:CS Core:3,workshop-layers-of-a-tool,検証済み,標準ライブラリのJSON解析を使う在庫読取で、入力・結果の契約、隠蔽する解析の詳細、交換時に維持する意味を区別する。,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:3,workshop-layers-of-a-tool,検証済み,解析器や装置を交換したときに尊重する境界を、空白、値0、記録なし、異常の例で選ぶ。,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:4,workshop-layers-of-a-tool,検証済み,四つの層を役割に対応づけ、アプリから実行環境とOSを経由して装置の読み取りを使う順を組み立てる。,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,実装時の教材照合

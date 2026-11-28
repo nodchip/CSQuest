@@ -1,3 +1,4 @@
+import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
@@ -5203,6 +5204,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-layers-of-a-tool-library":{button:'workshop-layers-of-a-tool-trial',label:"ライブラリへ台帳を渡す",success:"読み取りと表示の境界を決めました。",run:workshopLayersOfAToolTrials.library.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-layers-of-a-tool-layers":{button:'workshop-layers-of-a-tool-trial',label:"四つの層の仕事を合わせる",success:"各層の役割を確かめました。",run:workshopLayersOfAToolTrials.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-layers-of-a-tool-path":{button:'workshop-layers-of-a-tool-trial',label:"台帳を読む依頼を順にたどる",success:"依頼と結果が層の間を通りました。",run:workshopLayersOfAToolTrials.path.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-layers-of-a-tool-replacements":{button:'workshop-layers-of-a-tool-trial',label:"内部を変えても同じ結果になる例を選ぶ",success:"上の層が頼る約束を守れました。",run:workshopLayersOfAToolTrials.replacements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-and-carry-gates-truth":{button:'workshop-sum-and-carry-gates-trial',label:"和と繰り上がりの表を見る",success:"二つの出力を区別しました。",run:workshopSumAndCarryGatesTrials.truth.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-and-carry-gates-products":{button:'workshop-sum-and-carry-gates-trial',label:"真理値表から積和形を選ぶ",success:"繰り上がる行の条件を式にまとめました。",run:workshopSumAndCarryGatesTrials.products.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-and-carry-gates-simplify":{button:'workshop-sum-and-carry-gates-trial',label:"短い式を全入力で比較する",success:"短い式が8通りとも一致しました。",run:workshopSumAndCarryGatesTrials.simplify.run,draw:drawNoticeLogicTable},

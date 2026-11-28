@@ -317,14 +317,16 @@
       }
     },
     "SF-Overview:トピック:CS Core:3": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-sf-overview-library.md",
-      "row_sha256": "53a6ba2bdaa3590a0f5efac22f634d89f624417f023748e812aa239de2588c97",
+      "row_sha256": "8bc450b55d3e1d70652536fba69c1542f1d78f55b932a33cb83ce5c01ff806c5",
       "files": {
         "src/library-framework.js": "a47562772de853ceb6ac245fb7e0707d0c856bfb8812f11657b6555fa6909088",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/library-framework.test.js": "e27c3bc44bde92423b16f96728bdde7af28d523dd45eb2a4b91085592c5b62ea"
+        "tests/library-framework.test.js": "e27c3bc44bde92423b16f96728bdde7af28d523dd45eb2a4b91085592c5b62ea",
+        "src/workshop-layers-of-a-tool.js": "e0eb2d0a8ad1319527364122498a7a613af79089df0548c5caf2929e9201727f",
+        "tests/workshop-layers-of-a-tool.test.js": "52b85df93a90bc47df3b1bda4360da6ff2c44204330daed318503e56a4be4146"
       }
     },
     "SF-Overview:学習成果:CS Core:6": {
