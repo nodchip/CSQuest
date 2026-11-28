@@ -1,3 +1,4 @@
+import {crossPlatformSwipeExpectation} from "./workshop-compare-the-same-swipe-on-two-handheld-platforms.js";
 import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
 import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
 import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
@@ -11656,6 +11657,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("マウスとキー、読み上げで同じ道具を選べるようにするには？",accessibleControlFeedback.sameTask.choices,[accessibleControlFeedback.sameTask.answer],"舞台で、訪れた人が道具を選び決定する"),operationTrial:"fpl-workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-sameTask"},
    {...scenario("入力を直す必要があるとき、何を知らせて作業へ戻しますか？",accessibleControlFeedback.repair.choices,[accessibleControlFeedback.repair.answer],"確認の結果、入力が足りなかったと分かる"),operationTrial:"fpl-workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-repair"},
+  ]},
+ 'workshop-compare-the-same-swipe-on-two-handheld-platforms':{region:'workshop',title:"二つの端末で、同じ身ぶりが同じ結果になるか調べよう",goal:"端末で予約された動きと地図の操作を比べ、違いを確かめる試験を選びます。",person:'lira',
+  endingAlt:"二つの手持ちの地図で、画面の端と中央で札がどう動くか比べる工房",
+  intro:"旅人は二つの手持ち端末で地図を開きます。地図の端で指を動かすと、片方では地図を閉じる操作になりました。",
+  lesson:"タッチ画面の操作には、タップ、横や縦へ動かす、二本の指で広げるなどがあります。画面の端に割り当てられた機能や検出の条件は端末と設定で異なります。場所や動かした距離、戻る・拡大・札を送る結果を比べ、同じ作業に進むボタンも用意します。",
+  scenarios:[
+   {...scenario("画面の端と地図の中で動かした場合をどう作り分けますか？",crossPlatformSwipeExpectation.system.choices,[crossPlatformSwipeExpectation.system.answer],"同じ地図を、別の端末で開く"),operationTrial:"fpl-workshop-compare-the-same-swipe-on-two-handheld-platforms-system"},
+   {...scenario("同じ距離で札をめくれるか、二つの閾値を計算し、何を記録するか決めます。",crossPlatformSwipeExpectation.compare.choices,[crossPlatformSwipeExpectation.compare.answer],"二つの試作で同じ手の動きを試す"),operationTrial:"fpl-workshop-compare-the-same-swipe-on-two-handheld-platforms-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
