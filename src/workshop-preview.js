@@ -1,3 +1,4 @@
+import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
 import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
@@ -5640,6 +5641,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-center-a-lantern-with-new-images-after-each-move-image":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"画像上で負なら人形も左へ、正なら右へ少し進みます。動いたあとの画像から新しいずれを読みます。",run:VisualForgeCentering.image.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-center-a-lantern-with-new-images-after-each-move-fresh":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"画像を受け取るたびに誤差を取り直す閉ループです。ずれが 0 になった観測で止めます。",run:VisualForgeCentering.fresh.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-center-a-lantern-with-new-images-after-each-move-loss":{button:'workshop-center-a-lantern-with-new-images-after-each-move-trial',label:"この判断を試す",success:"新しい観測がないときは一旦追従を止めます。この模型では、確認した範囲を短く探して視覚の手掛かりを取り戻せます。",run:VisualForgeCentering.loss.run,draw:drawNoticeLogicTable},
  "fpl-workshop-adjust-a-joint-for-inertia-and-speed-force":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"この模型では角加速度は回す力を慣性モーメントで割ります。同じ力では、回り方を変えにくい重い荷の値が小さくなります。",run:WorkshopJointDynamics.force.run,draw:drawNoticeLogicTable},
  "fpl-workshop-adjust-a-joint-for-inertia-and-speed-response":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"目標との差は近づく力を作り、速度の項は動きに逆らって減衰させます。目標に着いても動いていれば負の力が出ます。",run:WorkshopJointDynamics.response.run,draw:drawNoticeLogicTable},
  "fpl-workshop-adjust-a-joint-for-inertia-and-speed-check":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"モデルと実測を照らし、上限内で動けるか確かめます。命令だけでは実際の関節の位置を確認できません。",run:WorkshopJointDynamics.check.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
 import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
@@ -10185,6 +10186,15 @@ export const newEntrances={
    {...scenario("回り始める速さの変化はそれぞれどれくらいですか？",WorkshopJointDynamics.force.choices,[WorkshopJointDynamics.force.answer],"同じ回す力を二つの荷に加える"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-force"},
    {...scenario("三つの状態でどの方向にどれだけ力を加えますか？",WorkshopJointDynamics.response.choices,[WorkshopJointDynamics.response.answer],"ねらいに近づく関節を調整する"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-response"},
    {...scenario("重い荷を載せたとき、どう試運転しますか？",WorkshopJointDynamics.check.choices,[WorkshopJointDynamics.check.answer],"新しい荷で試運転する"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-check"},
+  ]},
+ 'workshop-center-a-lantern-with-new-images-after-each-move':{region:'workshop',title:"新しい画像を見ながら人形を灯に合わせた",goal:"灯と画面の中央のずれを使って動き、見えなくなった場合は別の動きに切り替えてください。",person:'lira',
+  endingAlt:"森の灯を五つの目盛りの中央に合わせ、近くで止まる小さな人形",
+  intro:"森で灯の見回りをする小さな人形は、一枚ずつ画像を受け取れます。見えている場所と、人形が動いた後の画像を比べます。",
+  lesson:"視覚に基づく制御では、画像で分かったずれを使って動き、次の画像でまた測ります。見失った場合は観測からずれを決められないので、探索や確認に切り替えます。",
+  scenarios:[
+   {...scenario("灯が左や右なら、人形はどう動きますか？",VisualForgeCentering.image.choices,[VisualForgeCentering.image.answer],"画面に見える灯の位置を読む"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-image"},
+   {...scenario("一歩進んだ後、新しい画像をどう使いますか？",VisualForgeCentering.fresh.choices,[VisualForgeCentering.fresh.answer],"人形が右に一歩だけ進んだ後"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-fresh"},
+   {...scenario("新しい画像に灯が写らなければどうしますか？",VisualForgeCentering.loss.choices,[VisualForgeCentering.loss.answer],"灯が見えないとき"),operationTrial:"fpl-workshop-center-a-lantern-with-new-images-after-each-move-loss"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
