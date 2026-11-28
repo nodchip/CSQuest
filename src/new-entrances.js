@@ -1,3 +1,4 @@
+import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
 import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
 import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
 import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
@@ -8459,6 +8460,15 @@ export const newEntrances={
    {...scenario("門の動きを検査するとき、最初に何を用意しますか？",inspectFormalModelCounterexamples.state.choices,[inspectFormalModelCounterexamples.state.answer],"初めの状態と、そこから進める操作を見ます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-state"},
    {...scenario("三つの模型から異なる反例が返りました。どう読み分けますか？",inspectFormalModelCounterexamples.counterexample.choices,[inspectFormalModelCounterexamples.counterexample.answer],"一つの状態で破る条件と、何度も繰り返して進まない条件を見ます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-counterexample"},
    {...scenario("今回の模型が検査を通りました。どこまで言えますか？",inspectFormalModelCounterexamples.requirements.choices,[inspectFormalModelCounterexamples.requirements.answer],"道具に渡した範囲と、実装で起き得ることを比べます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-requirements"},
+  ]},
+ 'workshop-keep-the-guild-counter-open-for-valid-requests':{region:'workshop',title:"必要な依頼を受け付け、利用者の記録も守れました",goal:"受け取りの条件と仕事の上限を決め、必要な情報だけ知らせよう。",person:'lira',
+  endingAlt:"受付係が混み合った束を別の棚に置き、必要な札を持つ利用者を順に案内している。",
+  intro:"工房に多くの札が届きます。届いた札を調べ、いつもの依頼を進めながら、誰にどんな情報を返してよいか考えましょう。",
+  lesson:"通信を使う仕事では、入力の形と権限を検査し、受け付ける量を決めます。誤った要求を拒む性質と、正しい要求が進める性質を両方調べます。本文を守っても、別の場所で表示する詳しい状態により情報が伝わることがあります。公開する案内と本人用の詳細を分けます。",
+  scenarios:[
+   {...scenario("三種類の依頼が届きました。どの条件を調べて受付を決めますか？",safeAvailableRequestGate.validation.choices,[safeAvailableRequestGate.validation.answer],"内容を読めるかと、その役割が許されるかを見ます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-validation"},
+   {...scenario("Aから6件、BとCから1件ずつ来ます。元ごとの上限は2件です。何を受けますか？",safeAvailableRequestGate.rate.choices,[safeAvailableRequestGate.rate.answer],"Aと、上限まで届いていない人を分けます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-rate"},
+   {...scenario("一般向けの混雑状況を掲示します。どの情報を出し、何を点検しますか？",safeAvailableRequestGate.scope.choices,[safeAvailableRequestGate.scope.answer],"本人に必要な詳しさと公開する範囲が同じか考えます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-scope"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
