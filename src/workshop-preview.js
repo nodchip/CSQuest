@@ -1,3 +1,4 @@
+import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
 import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
 import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
@@ -5394,6 +5395,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-the-control-between-two-light-rails-tensor":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"四つの組に振幅を並べる",success:"二本の独立な状態を一緒に表せました。",run:controlTwoLightRails.tensor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-control-between-two-light-rails-controls":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"制御の向きを変えて表を比べる",success:"振幅が移る二つの組を選べました。",run:controlTwoLightRails.controls.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-control-between-two-light-rails-joint":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"二本へ行う操作を順にたどる",success:"二つのゲートで位置と符号を操作できました。",run:controlTwoLightRails.joint.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-three-gates-to-guide-the-light-single":{button:'workshop-turn-three-gates-to-guide-the-light-trial',label:"X、Z、Hの出力を調べる",success:"三つのゲートの働きを確認できました。",run:turnThreeLightGates.single.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-three-gates-to-guide-the-light-sequence":{button:'workshop-turn-three-gates-to-guide-the-light-trial',label:"順番ごとの最終測定を比べる",success:"符号が最後の測定に現れました。",run:turnThreeLightGates.sequence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-three-gates-to-guide-the-light-complex":{button:'workshop-turn-three-gates-to-guide-the-light-trial',label:"複素数の入力でゲートを試す",success:"三つのゲートの結果と元へ戻る操作を確認しました。",run:turnThreeLightGates.complex.run,draw:drawNoticeLogicTable},

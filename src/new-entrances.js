@@ -1,3 +1,4 @@
+import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
 import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
 import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
@@ -7697,6 +7698,15 @@ export const newEntrances={
    {...scenario("三つのゲートは、それぞれ振幅をどう変えますか？",turnThreeLightGates.single.choices,[turnThreeLightGates.single.answer],"場所が変わるか、符号が変わるか、合わさるかを見ます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-single"},
    {...scenario("Hを二つ使い、真ん中だけ入れ替えると結果はどう変わりますか？",turnThreeLightGates.sequence.choices,[turnThreeLightGates.sequence.answer],"最初のHでできた振幅に、次のゲートを当てます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-sequence"},
    {...scenario("振幅に虚数が入っている時はどうしますか？",turnThreeLightGates.complex.choices,[turnThreeLightGates.complex.answer],"出力の振幅と、測定時の確率を分けます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-complex"},
+  ]},
+ 'workshop-follow-the-control-between-two-light-rails':{region:'workshop',title:"二本の光に共同の計算を行えました",goal:"二量子ビットの振幅を四つに並べ、どの項を制御ゲートが変えるか調べよう。",person:'lira',
+  endingAlt:"二本のガラスの光路を一つの制御の部品でつないだ観測台で、四種類の組を職人が記録している。",
+  intro:"観測の工房に二本の光の道を一緒に使う装置が入りました。四つの組がどこへ移るかを確かめ、二本が関わる計算を作りましょう。",
+  lesson:"独立な二つの量子状態は、振幅を組ごとに掛けるテンソル積で表せます。二量子ビットゲートは四つの振幅に行列で作用します。CNOTは制御が1の項で対象の値を反転し、制御Zは両方が1の項の位相を反転します。",
+  scenarios:[
+   {...scenario("二本の光をそれぞれ用意したら、どんな振幅の表になりますか？",controlTwoLightRails.tensor.choices,[controlTwoLightRails.tensor.answer],"00、01、10、11の順で、どちらの振幅を掛けるか見ます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-tensor"},
+   {...scenario("制御を選び直すと、どの組が変わりますか？",controlTwoLightRails.controls.choices,[controlTwoLightRails.controls.answer],"制御が1になっている組だけを見ます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-controls"},
+   {...scenario("左のH、CNOT、制御Zを順に使うと何が変わりますか？",controlTwoLightRails.joint.choices,[controlTwoLightRails.joint.answer],"振幅の位置と、位置は同じで符号が変わる場合を分けます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-joint"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

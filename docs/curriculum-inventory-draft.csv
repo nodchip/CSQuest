@@ -877,7 +877,7 @@ AR-Quantum:トピック:KA Core:1c,AR,AR-Quantum,トピック,KA Core,1c,量子�
 AR-Quantum:トピック:KA Core:1d,AR,AR-Quantum,トピック,KA Core,1d,二量子ビット、もつれ、ベル状態、通信不能定理,検証済み,四ベル状態、共同分布と周辺分布、局所操作、CHSHの古典的上限と理想相関。,coverage-ar-quantum.md,13,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:2,AR,AR-Quantum,トピック,KA Core,2,重ね合わせ・測定・ユニタリー発展の公準,検証済み,正規化した複素振幅、ユニタリーな発展と内積・可逆性、射影測定の確率と結果で条件付けた状態。,coverage-ar-quantum.md,14,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:3,AR,AR-Quantum,トピック,KA Core,3,一量子ビットゲート X・Z・H,検証済み,三ゲートの行列による作用、複素振幅、Hでの干渉、合成順、二回適用した逆操作。,coverage-ar-quantum.md,15,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:4,AR,AR-Quantum,トピック,KA Core,4,二量子ビットゲート、テンソル積、行列,部分,677 で制御 NOT とゲートを操作。一般の行列と複素状態は未評価。,coverage-ar-quantum.md,16,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:4,AR,AR-Quantum,トピック,KA Core,4,二量子ビットゲート、テンソル積、行列,検証済み,振幅の四成分とテンソル積、CNOTの置換と制御方向、制御Zの対角位相、Hとの合成。,coverage-ar-quantum.md,16,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:5,AR,AR-Quantum,トピック,KA Core,5,複製不能定理と量子テレポーテーション,部分,678 の４入力・４測定と 679 の複製の固定例。一般の証明や実機は未評価。,coverage-ar-quantum.md,17,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6,AR,AR-Quantum,トピック,KA Core,6,量子アルゴリズム,部分,610・820〜822・1221・1222で限定された探索や周期の例を操作。一般の実装と実機は未評価。,coverage-ar-quantum.md,18,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:6a,AR,AR-Quantum,トピック,KA Core,6a,Bernstein–Vazirani と Simon のアルゴリズム,部分,821 で２ビットの Bernstein–Vazirani 問題、822 で Simon の測定結果から３ビットの非ゼロ周期を絞る固定例。Simon の量子回路、ゼロ周期、一般入力、オラクルの実装費用や実機は未評価。,coverage-ar-quantum.md,19,原典照合結果は監査記録参照
