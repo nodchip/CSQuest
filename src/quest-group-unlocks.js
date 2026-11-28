@@ -100,7 +100,8 @@ const chains={
   ['build-parallel-and-distributed-algorithms'],
   ['represent-and-work-with-the-workshops-records'],
   ['choose-a-strategy-that-fits-the-problem'],
-  ['compare-the-cost-of-solving-the-problem']
+  ['compare-the-cost-of-solving-the-problem'],
+  ['match-a-rule-to-a-machine']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

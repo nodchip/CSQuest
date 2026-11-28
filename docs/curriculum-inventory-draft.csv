@@ -671,8 +671,8 @@ AL-Models:トピック:Non-core:14d,AL,AL-Models,トピック,Non-core,14d,単�
 AL-Models:学習成果:CS Core:1,AL,AL-Models,学習成果,CS Core,1,各オートマトンの特徴・動作・受理を説明,部分,31・80・417・644の固定例。全機械と自由な説明は未評価。,coverage-al-models.md,52,原典照合結果は監査記録参照・親子重複候補
 AL-Models:学習成果:CS Core:1a,AL,AL-Models,学習成果,CS Core,1a,各オートマトンの定義・特徴を比較,ゲーム内の代替評価を検証済み,四つの機械で状態、山札、入力長に制限した帯、制限のない帯を比較する。[検証記録](archive-models-audit.md),coverage-al-models.md,53,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:1b,AL,AL-Models,学習成果,CS Core,1b,入力に対する動作と受理を説明,ゲーム内の代替評価を検証済み,有限状態、山札、帯の書き換え、模倣する機械の停止を順に調べ、途中と受理を区別する。[検証記録](archive-models-audit.md),coverage-al-models.md,54,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:1c,AL,AL-Models,学習成果,CS Core,1c,受理・不受理の入力を例示,部分,80・644で固定入力を比較。全機械は未評価。,coverage-al-models.md,55,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:2,AL,AL-Models,学習成果,CS Core,2,問題に適したオートマトンを構築,部分,31で偶奇を記憶する２状態の遷移を組む。一般の構築は未評価。,coverage-al-models.md,56,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:1c,AL,AL-Models,学習成果,CS Core,1c,受理・不受理の入力を例示,ゲーム内の代替評価を検証済み,四種類の機械で正例と負例の処理を比較し、停止して拒否する場合と受理せず繰り返す場合を区別する。,coverage-al-models.md,55,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:2,AL,AL-Models,学習成果,CS Core,2,問題に適したオートマトンを構築,ゲーム内の代替評価を検証済み,四つの要件に状態、山札、帯の規則を選び、代表入力の処理を予想する。,coverage-al-models.md,56,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:3,AL,AL-Models,学習成果,CS Core,3,自然言語の条件から正規表現を作成,ゲーム内の代替評価を検証済み,二つの自然言語の条件を札で組み立て、満たす例と外れる例を照合する。任意の記法や式の自由記述は評価外。[検証記録](archive-regex-work-audit.md),coverage-al-models.md,57,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:4,AL,AL-Models,学習成果,CS Core,4,理論と実言語の正規表現の違い,部分,647で理論の操作と JavaScript 後方参照を比較。全処理系は未評価。,coverage-al-models.md,58,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:5,AL,AL-Models,学習成果,CS Core,5,各形式モデルの特徴と例を説明,部分,644で限定された門と文法を比較。階層全体と自由な説明は未評価。,coverage-al-models.md,59,原典照合結果は監査記録参照・親子重複候補

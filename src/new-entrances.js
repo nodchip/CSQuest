@@ -1,3 +1,4 @@
+import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
 import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
 import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
@@ -9170,6 +9171,16 @@ export const newEntrances={
    {...scenario("短い時間と少ない場所は、一緒にどう説明しますか？",apprenticeComplexityBriefingCases.space.choices,[apprenticeComplexityBriefingCases.space.answer],"使える机の大きさも添える"),operationTrial:"fpl-workshop-teach-the-apprentices-how-to-estimate-work-space"},
    {...scenario("測った時間と理論上の確認回数をどう伝えますか？",apprenticeComplexityBriefingCases.elapsed.choices,[apprenticeComplexityBriefingCases.elapsed.answer],"書庫の同じ検索を繰り返して計った記録"),operationTrial:"fpl-workshop-teach-the-apprentices-how-to-estimate-work-elapsed"},
    {...scenario("候補が多すぎる場合、担当者に何を伝えて確かめますか？",apprenticeComplexityBriefingCases.deadline.choices,[apprenticeComplexityBriefingCases.deadline.answer],"初めて手順を選ぶ仲間へ結びを伝える"),operationTrial:"fpl-workshop-teach-the-apprentices-how-to-estimate-work-deadline"},
+  ]},
+ 'workshop-choose-which-reading-device-has-enough-memory':{region:'workshop',title:"札の規則に合う四つの機械が揃いました",goal:"規則ごとに機械の状態や記憶の使い方を選び、受理する入力と受理しない入力を確かめましょう。",person:'lira',
+  endingAlt:"書庫の職人と見習いが、山札や帯を使う四つの装置を作業台に並べています。",
+  intro:"書庫には最後の符号を読む門、箱を閉じる係、三色の札を照合する器具、札を書き写す機械があります。必要な記憶を持つ道具を選びます。",
+  lesson:"有限状態、山札、入力長に制限した帯、広げられる帯は、それぞれ記憶として使えるものが違います。必要な規則を決め、受理する例と受理しない例を見ます。",
+  scenarios:[
+   {...scenario("どの方法なら、最後の二つが01か判定できますか？",fourMachineCapabilitiesCases.suffix.choices,[fourMachineCapabilitiesCases.suffix.answer],"二色の印で、最後の二つが 01 かを調べる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-suffix"},
+   {...scenario("開いた箱を正しい順で閉じるには、どの規則を使いますか？",fourMachineCapabilitiesCases.stack.choices,[fourMachineCapabilitiesCases.stack.answer],"開いた箱を閉じる札の順を確認する"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-stack"},
+   {...scenario("三色を調べるとき、入力長に収まる帯をどう使いますか？",fourMachineCapabilitiesCases.bounded.choices,[fourMachineCapabilitiesCases.bounded.answer],"三色が順番に並び、色ごとの枚数が等しいか調べる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-bounded"},
+   {...scenario("帯の外に写せるこの機械は、二つの入力をそれぞれどう扱いますか？",fourMachineCapabilitiesCases.unbounded.choices,[fourMachineCapabilitiesCases.unbounded.answer],"入力の外へ印を写せる機械に判定を任せる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-unbounded"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

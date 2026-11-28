@@ -1,3 +1,4 @@
+import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
 import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
 import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
@@ -5540,6 +5541,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-reading-device-has-enough-memory-suffix":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"必要な末尾を三つの状態で追い、最後にAなら受理します。",run:fourMachineCapabilitiesCases.suffix.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-reading-device-has-enough-memory-stack":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"最後に開いた箱から閉じる順を、山札で確かめます。",run:fourMachineCapabilitiesCases.stack.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-reading-device-has-enough-memory-bounded":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"同じ帯の上で確認済みの印に置き換えれば、端を越えずに調べられます。",run:fourMachineCapabilitiesCases.bounded.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-reading-device-has-enough-memory-unbounded":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"受理状態に達するかを見ます。10はこの固定規則で同じ構成を繰り返します。",run:fourMachineCapabilitiesCases.unbounded.run,draw:drawNoticeLogicTable},
  "fpl-workshop-teach-the-apprentices-how-to-estimate-work-size":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"何を増やし、何を一回とし、どの入力を使うかが伝わります。",run:apprenticeComplexityBriefingCases.size.run,draw:drawNoticeLogicTable},
  "fpl-workshop-teach-the-apprentices-how-to-estimate-work-range":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"平均に使った注文の分布も示すと、条件を理解できます。",run:apprenticeComplexityBriefingCases.range.run,draw:drawNoticeLogicTable},
  "fpl-workshop-teach-the-apprentices-how-to-estimate-work-bounds":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"同じ仕事の増え方を、必要に応じてどちらからでも抑えられます。",run:apprenticeComplexityBriefingCases.bounds.run,draw:drawNoticeLogicTable},
