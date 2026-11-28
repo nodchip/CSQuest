@@ -1,3 +1,4 @@
+import {branchingFilmBuffers} from "./workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork.js";
 import {motionToPhotonBudget} from "./workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
 import {pairedEyeProjection} from "./workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights.js";
@@ -11537,6 +11538,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一つずつ測った時間から、頭を動かしてから見えるまでの時間を求めます。",motionToPhotonBudget.budget.choices,[motionToPhotonBudget.budget.answer],"頭が動いた後、表示が光るまでを順に測った例"),operationTrial:"fpl-workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-budget"},
    {...scenario("奥の像を簡単に描いて処理を減らすと、全体の時間と見た目をどう確かめますか？",motionToPhotonBudget.reduce.choices,[motionToPhotonBudget.reduce.answer],"角を曲がった先の遠い像を別の詳しさで描く"),operationTrial:"fpl-workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-reduce"},
+  ]},
+ 'workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork':{region:'workshop',title:"分かれ道の先の映像を、どちらも用意しよう",goal:"場面が変わるまでに冒頭を用意し、間に合わないときも選んだ道を保ちます。",person:'lira',
+  endingAlt:"森の分かれ道を映す展示で、滝と水車の映像を別々に準備している",
+  intro:"映像の中で旅人が分かれ道に来ます。来場者が道を選びますが、場面によって読み込みの時間が違います。",
+  lesson:"分岐映像では、今の場面から次に選べる場面をつなぎます。次の場面の冒頭を先に準備すると、選択から表示までの待ちを短くできます。選んだ道と映像の読み込みを分け、待つ場合も何を選んだかと、案内の内容が分かるようにします。",
+  scenarios:[
+   {...scenario("来場者が選んでから読み始めると、どちらの映像が次の場面に間に合いますか？",branchingFilmBuffers.buffer.choices,[branchingFilmBuffers.buffer.answer],"分かれ道の場面が終わる0.4秒前に、来場者の選択が決まる"),operationTrial:"fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-buffer"},
+   {...scenario("左が用意できていないとき、選択内容と音声の案内をどう扱いますか？",branchingFilmBuffers.transition.choices,[branchingFilmBuffers.transition.answer],"二つの道を分岐させる映像の設計"),operationTrial:"fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-transition"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

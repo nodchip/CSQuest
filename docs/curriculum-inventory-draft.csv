@@ -1698,7 +1698,7 @@ GIT-Immersion:トピック:KA Core:6,GIT,GIT-Immersion,トピック,KA Core,6,�
 GIT-Immersion:トピック:KA Core:6-本体,GIT,GIT-Immersion,トピック,KA Core,6-本体,動作から表示までの遅延と時間制約,検証済み,センサーから発光の19msと、90 Hzの周期11.11msを別々に扱う,coverage-git-immersion.md,20,原典照合結果は監査記録参照・番号を要確認
 GIT-Immersion:トピック:KA Core:6a,GIT,GIT-Immersion,トピック,KA Core,6a,複数の詳細度,検証済み,画面での大きさと見え方に合わせて詳細度を落とし、遅延と切り替えを検査する,coverage-git-immersion.md,21,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:6b,GIT,GIT-Immersion,トピック,KA Core,6b,画像ベース VR,検証済み,固定位置の画像と深度付き複数画像の視点移動の範囲を比較,coverage-git-immersion.md,22,原典照合結果は監査記録参照
-GIT-Immersion:トピック:KA Core:6c,GIT,GIT-Immersion,トピック,KA Core,6c,分岐映像,未照合,分岐映像の設計・再生は未確認。,coverage-git-immersion.md,23,原典照合結果は監査記録参照
+GIT-Immersion:トピック:KA Core:6c,GIT,GIT-Immersion,トピック,KA Core,6c,分岐映像,検証済み,分かれ道の時刻と準備時間を照合し、先読みと選択を保つ待ち方を選ぶ,coverage-git-immersion.md,23,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:7,GIT,GIT-Immersion,トピック,KA Core,7,通信を介する分散 VR と共同作業,部分,1178で２人が共有物を動かし、眼鏡ごとの状態配達と古い表示を比較。1179で３つの模型を組み合わせる。実通信と実機での協働は未評価。,coverage-git-immersion.md,24,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:8,GIT,GIT-Immersion,トピック,KA Core,8,プレゼンスと没入に影響する要因,検証済み,表示と入力の条件、装置の測定と主観、試す順の影響を分けて評価案を選ぶ,coverage-git-immersion.md,25,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:9,GIT,GIT-Immersion,トピック,KA Core,9,３次元の操作,部分,1180で３軸の移動と方向の回転、二つの断面を操作。実機・連続的な操作・完全な姿勢は未評価。,coverage-git-immersion.md,26,原典照合結果は監査記録参照
