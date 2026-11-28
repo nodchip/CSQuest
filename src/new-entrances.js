@@ -1,3 +1,4 @@
+import {domainSpecificLatencyAndEventOrderTests} from "./workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains.js";
 import {trackAReproducibleReservationDefect} from "./workshop-record-a-repeatable-reservation-defect-and-verify-its-fix.js";
 import {coverageVersusFeedbackTime} from "./workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence.js";
 import {compareChecksBeforeAndAfterCommit} from "./workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests.js";
@@ -13392,6 +13393,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("不具合を別の係が確かめるため、何を記録しますか？",trackAReproducibleReservationDefect.observe.choices,[trackAReproducibleReservationDefect.observe.answer],"欠陥の記録に入れるもの"),operationTrial:"fpl-workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-observe"},
    {...scenario("修正した状態と、直ったことが確認された状態をどう区別しますか？",trackAReproducibleReservationDefect.review.choices,[trackAReproducibleReservationDefect.review.answer],"対応した後の記録"),operationTrial:"fpl-workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-review"},
+  ]},
+ 'workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains':{region:'workshop',title:"処理にかかる時間と、知らせが届く順を別の方法で確かめよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は受付の時間と非同期の知らせを調べます。何が問題になるかで揃える条件と記録が変わります。",
+  intro:"工房は受付の時間と非同期の知らせを調べます。何が問題になるかで揃える条件と記録が変わります。",
+  lesson:"性能試験では負荷と計測する範囲を決め、繰り返して応答や処理量を調べます。非同期や並行の試験では、順序、欠けた結果、回復、最終状態を比較し、どの条件で動かしたか記録します。",
+  scenarios:[
+   {...scenario("性能を比べるとき、どの条件をそろえ何を記録しますか？",domainSpecificLatencyAndEventOrderTests.observe.choices,[domainSpecificLatencyAndEventOrderTests.observe.answer],"性能を測る条件"),operationTrial:"fpl-workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains-observe"},
+   {...scenario("別の順序や一部が届かない場合、どんな試験を追加しますか？",domainSpecificLatencyAndEventOrderTests.review.choices,[domainSpecificLatencyAndEventOrderTests.review.answer],"別の順に届く状態"),operationTrial:"fpl-workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

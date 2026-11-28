@@ -3038,8 +3038,8 @@ SE-Validation:トピック:KA Core:8b,SE,SE-Validation,トピック,KA Core,8b,�
 SE-Validation:トピック:KA Core:8c,SE,SE-Validation,トピック,KA Core,8c,コミット前後の試験,検証済み,速い手元検査と、共有版の端末別・統合の試験を区別,coverage-se-validation.md,33,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:8d,SE,SE-Validation,トピック,KA Core,8d,試験範囲と実行時間の兼ね合い,検証済み,2・6・20分の仮定、並行や段階、未実施の範囲を選ぶ,coverage-se-validation.md,34,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:8e,SE,SE-Validation,トピック,KA Core,8e,欠陥追跡と再現性,検証済み,再現用の版・初期状態・期待と実際、優先度と再検証を選択,coverage-se-validation.md,35,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:9a,SE,SE-Validation,トピック,KA Core,9a,性能試験・ベンチマーク,部分,254 の固定記録。実測は未評価,coverage-se-validation.md,36,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:9b,SE,SE-Validation,トピック,KA Core,9b,非同期・並列・並行処理,部分,658 の６順序。実プログラム全体は未評価,coverage-se-validation.md,37,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:9a,SE,SE-Validation,トピック,KA Core,9a,性能試験・ベンチマーク,検証済み,負荷、道具、準備、反復と性能指標に基づく試験を選ぶ,coverage-se-validation.md,36,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:9b,SE,SE-Validation,トピック,KA Core,9b,非同期・並列・並行処理,検証済み,到着順・欠落・確定状態を選ぶ,coverage-se-validation.md,37,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:9c,SE,SE-Validation,トピック,KA Core,9c,安全性が重要な領域,部分,1076で水門の３条件の独立した影響、３欠陥の発見と再試験を扱う。実機・実コード・安全性保証は未評価。,coverage-se-validation.md,38,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:9d,SE,SE-Validation,トピック,KA Core,9d,数値に関する試験,部分,1050で厳密一致、固定の絶対差、絶対・相対許容差を４例で比較。一般の誤差解析・実装の検証は未評価。,coverage-se-validation.md,39,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:10a,SE,SE-Validation,トピック,Non-core,10a,静的解析,部分,657 の一規則。実ツールは未評価,coverage-se-validation.md,40,原典照合結果は監査記録参照
