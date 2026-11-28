@@ -1771,7 +1771,7 @@ GIT-Modeling:学習成果:KA Core:5,GIT,GIT-Modeling,学習成果,KA Core,5,レ�
 GIT-Modeling:学習成果:KA Core:6,GIT,GIT-Modeling,学習成果,KA Core,6,基本立体による CSG モデルを作成,ゲーム内の代替評価を検証済み,基本立体の内外から三つの合成と対応する符号式を選ぶ代替,coverage-git-modeling.md,36,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:7,GIT,GIT-Modeling,学習成果,KA Core,7,方式の時間・空間計算量と画像品質を比較,ゲーム内の代替評価を検証済み,表面、密な体積、手続き表現について保存量、生成・描画費用、質と見え方を比較,coverage-git-modeling.md,37,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:1,GIT,GIT-Physical,トピック,KA Core,1,物理世界との相互作用,部分,219〜222と1298の固定模型。実センサー・回路・アクチュエーターは未評価。,coverage-git-physical.md,9,原典照合結果は監査記録参照・親子重複候補
-GIT-Physical:トピック:KA Core:1a,GIT,GIT-Physical,トピック,KA Core,1a,センサーからの取得,部分,219〜222 で光の読取り、揺れ、量子化と標本化の固定模型。実機・回路は未評価。,coverage-git-physical.md,10,原典照合結果は監査記録参照
+GIT-Physical:トピック:KA Core:1a,GIT,GIT-Physical,トピック,KA Core,1a,センサーからの取得,検証済み,光の強さで変わる抵抗、電圧、基準、標本化、量子化をつなぐ,coverage-git-physical.md,10,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:1b,GIT,GIT-Physical,トピック,KA Core,1b,外部アクチュエーターの駆動,部分,219 で読み取り後の目標角度と移動を操作。実際の電気信号・機器は未評価。,coverage-git-physical.md,11,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:2,GIT,GIT-Physical,トピック,KA Core,2,物理的な製作物との接続,部分,26・143・807の固定模型。CAD/CAMや実際の製作は未評価。,coverage-git-physical.md,12,原典照合結果は監査記録参照・親子重複候補
 GIT-Physical:トピック:KA Core:2a,GIT,GIT-Physical,トピック,KA Core,2a,CAD,部分,26 の２次元変換、143 の形状集合演算の模型。CAD での３次元設計は未評価。,coverage-git-physical.md,13,原典照合結果は監査記録参照
@@ -1786,7 +1786,7 @@ GIT-Physical:トピック:KA Core:3a,GIT,GIT-Physical,トピック,KA Core,3a,�
 GIT-Physical:トピック:KA Core:3b,GIT,GIT-Physical,トピック,KA Core,3b,無線通信,未照合,実際の IoT 通信方式の比較・接続は未確認。,coverage-git-physical.md,22,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:1,GIT,GIT-Physical,学習成果,KA Core,1,スイッチ・ボタンから LED を点灯,部分,1298で押しボタン・制御部・灯りを選び、押す・離すと点灯・消灯を試す固定模型。実回路、電源や抵抗の設計は未評価。,coverage-git-physical.md,28,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:2,GIT,GIT-Physical,学習成果,KA Core,2,センサーに応じてサーボを動かすシステムを作る,部分,219 の固定模型で読取り・目標・動作を操作。実機の構築は未評価。,coverage-git-physical.md,29,原典照合結果は監査記録参照
-GIT-Physical:学習成果:KA Core:3,GIT,GIT-Physical,学習成果,KA Core,3,光センサーに反応する回路とマイコンのコード,部分,219 の３値と角度の模型。回路とコードは作らない。,coverage-git-physical.md,30,原典照合結果は監査記録参照
+GIT-Physical:学習成果:KA Core:3,GIT,GIT-Physical,学習成果,KA Core,3,光センサーに反応する回路とマイコンのコード,ゲーム内の代替評価を検証済み,固定の回路で電圧を計算し、マイコンの読取りと表示への変換を選ぶ,coverage-git-physical.md,30,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:4,GIT,GIT-Physical,学習成果,KA Core,4,可変抵抗を読む回路とプログラム,部分,219でつまみ３位置の電圧・読み取り値・目標角度を比較する固定模型。実回路と実プログラムは未評価。,coverage-git-physical.md,31,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:5,GIT,GIT-Physical,学習成果,KA Core,5,CAD で３次元の形を作成,未照合,実 CAD における３次元形状の作成は未評価。,coverage-git-physical.md,32,原典照合結果は監査記録参照・親子重複候補
 GIT-Physical:学習成果:KA Core:5a,GIT,GIT-Physical,学習成果,KA Core,5a,CAD で３Ｄ形状とアフィン変換を示す,部分,26 は２次元の固定変換。３Ｄ CAD の作成は未評価。,coverage-git-physical.md,33,原典照合結果は監査記録参照

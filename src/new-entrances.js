@@ -1,3 +1,4 @@
+import {lightSensorSignalChain} from "./workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness.js";
 import {reuseTrainedInkRecognition} from "./workshop-follow-the-image-operations-of-a-trained-digit-recognition-model.js";
 import {samplingAndMark} from "./workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives.js";
 import {clothTransformComparison} from "./workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns.js";
@@ -11831,6 +11832,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どこで画像の大きさが変わり、次の段に何個の値を渡しますか？",reuseTrainedInkRecognition.layers.choices,[reuseTrainedInkRecognition.layers.answer],"実データを使った３・５・８の画像の分類器"),operationTrial:"fpl-workshop-follow-the-image-operations-of-a-trained-digit-recognition-model-layers"},
    {...scenario("学習前と学習後で、90枚のうち何枚の数字を読み取れましたか？",reuseTrainedInkRecognition.learn.choices,[reuseTrainedInkRecognition.learn.answer],"三つの数字について各30枚ずつ、計90枚を別に取って評価"),operationTrial:"fpl-workshop-follow-the-image-operations-of-a-trained-digit-recognition-model-learn"},
+  ]},
+ 'workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness':{region:'workshop',title:"部屋の明るさを電圧で読み、灯りの絵に反映しよう",goal:"暗い時と明るい時の電圧を求め、観測した値を灯りの表示へ送る手順を選びます。",person:'lira',
+  endingAlt:"明るさを読む小さな部品から、灯りの見本を調整する工房",
+  intro:"暗い工房では灯りを調整し、明るい部屋では同じ反応にしたくありません。光に反応する部品をつなぎ、電圧を数として読みます。",
+  lesson:"センサーの値は、変化を電圧などの信号にして観測します。マイコンはその値を一定の時間間隔で読み、限られた数に丸めます。読み取る範囲と明るい時や暗い時の基準を確かめ、値を表示の明るさへ対応させます。",
+  scenarios:[
+   {...scenario("二つの部品の間で測る電圧は、暗い時と明るい時でいくつになりますか？",lightSensorSignalChain.voltage.choices,[lightSensorSignalChain.voltage.answer],"光に反応する抵抗と固定抵抗で電圧を分ける"),operationTrial:"fpl-workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-voltage"},
+   {...scenario("読み取った値で灯りの絵を変えるまでに、何を確かめますか？",lightSensorSignalChain.acquire.choices,[lightSensorSignalChain.acquire.answer],"電圧を数値にして灯りを変える"),operationTrial:"fpl-workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-acquire"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
