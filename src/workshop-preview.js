@@ -1,3 +1,4 @@
+import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
 import {howManyBenches} from "./workshop-find-how-many-benches-to-open.js";
 import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
 import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
@@ -5363,6 +5364,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-bench-for-each-kind-of-order-packets":{button:'workshop-choose-a-bench-for-each-kind-of-order-trial',label:"命令の束を比べる",success:"コンパイラがまとめられる加算を確認しました。",run:benchForKindOfOrder.packets.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-bench-for-each-kind-of-order-design":{button:'workshop-choose-a-bench-for-each-kind-of-order-trial',label:"三つの命令の並べ方を見る",success:"命令を一緒に出す条件を説明できました。",run:benchForKindOfOrder.design.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-bench-for-each-kind-of-order-accelerator":{button:'workshop-choose-a-bench-for-each-kind-of-order-trial',label:"準備と転送も含めて比べる",success:"小口と大口を、それぞれ短い時間で仕上げられました。",run:benchForKindOfOrder.accelerator.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-bench-for-each-kind-of-order-proposal":{button:'workshop-choose-a-bench-for-each-kind-of-order-trial',label:"工房の提案を見直す",success:"注文を受ける台を、理由と一緒に提案できました。",run:benchForKindOfOrder.proposal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-how-many-benches-to-open-fixed":{button:'workshop-find-how-many-benches-to-open-trial',label:"注文が終わる時刻を比べる",success:"八人が一番早いと分かりました。",run:howManyBenches.fixed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-how-many-benches-to-open-ceiling":{button:'workshop-find-how-many-benches-to-open-trial',label:"人数と速度の伸びを比べる",success:"人数だけでは越えられない上限を確認しました。",run:howManyBenches.ceiling.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-how-many-benches-to-open-growing":{button:'workshop-find-how-many-benches-to-open-trial',label:"増やした注文の時間を比べる",success:"同じ割り当てで仕上げる時間を記録しました。",run:howManyBenches.growing.run,draw:drawNoticeLogicTable},

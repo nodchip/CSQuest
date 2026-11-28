@@ -1,3 +1,4 @@
+import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
 import {howManyBenches} from "./workshop-find-how-many-benches-to-open.js";
 import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
 import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
@@ -7363,6 +7364,16 @@ export const newEntrances={
    {...scenario("受け渡しがなかったとして、人数だけでは越えられない上限はどれですか？",howManyBenches.ceiling.choices,[howManyBenches.ceiling.answer],"一人の100秒と、必ず残る8秒を比べます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-ceiling"},
    {...scenario("仕事が増えても待ち時間を保てるか、どう比べますか？",howManyBenches.growing.choices,[howManyBenches.growing.answer],"一人が引き受ける仕事を揃えます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-growing"},
    {...scenario("季節の違う注文にも使えるように、次は何を測りますか？",howManyBenches.survey.choices,[howManyBenches.survey.answer],"同じ量の注文と、人数に合わせて増やした注文を分けます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-survey"},
+  ]},
+ 'workshop-choose-a-bench-for-each-kind-of-order':{region:'workshop',title:"注文の種類に合う台が揃いました",goal:"一緒に行える計算と受け渡しの時間を調べ、注文に合う計算機を提案しよう。",person:'lira',
+  endingAlt:"工房の職人が、大きな歯車で小さな部品をまとめて作る台と、手元の汎用作業台を使い分けている。",
+  intro:"新しい計算台を置く話が出ています。一つの注文を素早く受ける台と、大量の注文をまとめて受ける台の使いどころを調べましょう。",
+  lesson:"VLIWでは、同時に出せる命令をコンパイラが束にまとめます。EPICの一例であるItaniumは、命令を束ね、どこまで並行に扱えるかを区切りで明示できます。計算を専用機に任せる時は、セットアップやデータの転送にかかる時間も含めて比べます。",
+  scenarios:[
+   {...scenario("先に必要な結果を守りながら、どの命令を同じ束にできますか？",benchForKindOfOrder.packets.choices,[benchForKindOfOrder.packets.answer],"それぞれがどの加算の結果を読むか見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-packets"},
+   {...scenario("命令のまとめ方は、計算機ごとにどう違いますか？",benchForKindOfOrder.design.choices,[benchForKindOfOrder.design.answer],"コンパイラで決めることと、実行中に決めることを見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-design"},
+   {...scenario("小口と大口で、どう道具を使い分けますか？",benchForKindOfOrder.accelerator.choices,[benchForKindOfOrder.accelerator.answer],"計算時間に、注文を預けるまでの時間を足します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-accelerator"},
+   {...scenario("工房に新しい計算台を提案するとき、何を確かめますか？",benchForKindOfOrder.proposal.choices,[benchForKindOfOrder.proposal.answer],"注文ごとのデータの依存と量を確認します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-proposal"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
