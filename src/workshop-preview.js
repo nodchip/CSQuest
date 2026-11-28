@@ -1,3 +1,4 @@
+import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
@@ -5188,6 +5189,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-allocation-with-proof-specification":{button:'workshop-allocation-with-proof-trial',label:"配分の三つの約束を選ぶ",success:"検査する仕様を選べました。",run:workshopAllocationWithProofTrials.specification.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-allocation-with-proof-proof":{button:'workshop-allocation-with-proof-trial',label:"仕様を示す場合分けを選ぶ",success:"二つの場合の根拠を説明できました。",run:workshopAllocationWithProofTrials.proof.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-allocation-with-proof-results":{button:'workshop-allocation-with-proof-trial',label:"証明した道具を例で試す",success:"結果が仕様に合うことを照合できました。",run:workshopAllocationWithProofTrials.results.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-allocation-with-proof-quantifiers":{button:'workshop-allocation-with-proof-trial',label:"入力と結果をつなぐ型を選ぶ",success:"結果に根拠を添える型を選べました。",run:workshopAllocationWithProofTrials.quantifiers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-allocation-with-proof-failures":{button:'workshop-allocation-with-proof-trial',label:"反例から必要な条件を確かめる",success:"誤った案が満たさない条件を確認できました。",run:workshopAllocationWithProofTrials.failures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-worker-at-a-time-specification":{button:'workshop-one-worker-at-a-time-trial',label:"状態と守る性質の仕様を選ぶ",success:"初期状態と操作、検査する性質を選べました。",run:workshopOneWorkerAtATimeTrials.specification.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-worker-at-a-time-states":{button:'workshop-one-worker-at-a-time-trial',label:"到達できる状態を検査する",success:"二つの案の状態を比べられました。",run:workshopOneWorkerAtATimeTrials.states.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-worker-at-a-time-counterexample":{button:'workshop-one-worker-at-a-time-trial',label:"性質を破る操作の列を選ぶ",success:"違反する場所までの順を再現できました。",run:workshopOneWorkerAtATimeTrials.counterexample.run,draw:drawNoticeLogicTable},

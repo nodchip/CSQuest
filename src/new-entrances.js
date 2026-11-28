@@ -1,3 +1,4 @@
+import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
@@ -5436,6 +5437,17 @@ export const newEntrances={
    {...scenario("空きが必要な案と、空いていなくても入れる案で到達する状態はどう違いますか？",workshopOneWorkerAtATimeTrials.states.choices,[workshopOneWorkerAtATimeTrials.states.answer],"最初から各操作を試して、新しい状態を探します。"),operationTrial:"fpl-workshop-one-worker-at-a-time-states"},
    {...scenario("高々一人という性質を破る経路を再現します。どの順で起きますか？",workshopOneWorkerAtATimeTrials.counterexample.choices,[workshopOneWorkerAtATimeTrials.counterexample.answer],"一人目が出る操作をする前に、二人目が入れるかを見ます。"),operationTrial:"fpl-workshop-one-worker-at-a-time-counterexample"},
    {...scenario("実装では担当者を一人分だけ記録します。仕様との関係をどう確かめますか？",workshopOneWorkerAtATimeTrials.refinement.choices,[workshopOneWorkerAtATimeTrials.refinement.answer],"空きや担当者を対応付け、入る・出る条件を照合します。"),operationTrial:"fpl-workshop-one-worker-at-a-time-refinement"},
+  ]},
+ 'workshop-allocation-with-proof':{region:'workshop',title:"配分の結果に、約束どおりだという根拠を添える",goal:"渡す数と残す数の仕様を作り、どの入力でも約束を守る理由を確認しよう。",person:'lira',
+  endingAlt:"工房の係が、渡す分と残す分を二つの器に分け、証明の札を添える。",
+  intro:"倉庫では希望に合わせて品を渡し、足りない場合は使える分をすべて渡します。道具が返す二つの数を、仕様の全ての条件と比べ、どの入力でも成り立つ理由を調べます。",
+  lesson:"証明支援系は、仕様とその証明を合わせて検査します。依存型では、どの入力についても、具体的な結果と、その結果が条件に合う証拠を一緒に返す型を作れます。仕様を満たすには、場合ごとの証明義務を満たす必要があります。",
+  scenarios:[
+   {...scenario("渡す数と残す数が、どんなときに仕様に合いますか？",workshopAllocationWithProofTrials.specification.choices,[workshopAllocationWithProofTrials.specification.answer],"合計、希望、渡せる分の三つを確かめます。"),operationTrial:"fpl-workshop-allocation-with-proof-specification"},
+   {...scenario("希望と使える数のどちらが大きいかで場合を分けます。何を示しますか？",workshopAllocationWithProofTrials.proof.choices,[workshopAllocationWithProofTrials.proof.answer],"両方の場合で、渡す数と残す数を調べます。"),operationTrial:"fpl-workshop-allocation-with-proof-proof"},
+   {...scenario("四つの例に対し、実際に渡す数と残す数を求めます。",workshopAllocationWithProofTrials.results.choices,[workshopAllocationWithProofTrials.results.answer],"希望と使える数の小さい方を使います。"),operationTrial:"fpl-workshop-allocation-with-proof-results"},
+   {...scenario("どの入力でも正しい結果を返すとき、何を一緒に返しますか？",workshopAllocationWithProofTrials.quantifiers.choices,[workshopAllocationWithProofTrials.quantifiers.answer],"すべての入力と、その入力で作った結果を区別します。"),operationTrial:"fpl-workshop-allocation-with-proof-quantifiers"},
+   {...scenario("使える数を全部渡す案は、どこで仕様を破りますか？",workshopAllocationWithProofTrials.failures.choices,[workshopAllocationWithProofTrials.failures.answer],"合計を保っても、希望を超える場合があります。"),operationTrial:"fpl-workshop-allocation-with-proof-failures"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

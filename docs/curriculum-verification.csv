@@ -1407,3 +1407,8 @@ FPL-Methodologies:topic:unspecified:1,workshop-one-worker-at-a-time,docs/worksho
 FPL-Methodologies:topic:unspecified:6,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
 FPL-Methodologies:topic:unspecified:8,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
 FPL-Methodologies:outcome:non-core:1,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
+FPL-Methodologies:topic:unspecified:2,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
+FPL-Methodologies:topic:unspecified:4,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
+FPL-Methodologies:topic:unspecified:5,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
+FPL-Methodologies:outcome:non-core:2,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
+FPL-Methodologies:outcome:non-core:3,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md

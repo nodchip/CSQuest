@@ -1981,3 +1981,8 @@ FPL-Methodologies:トピック:記載なし:1,workshop-one-worker-at-a-time,検�
 FPL-Methodologies:トピック:記載なし:6,workshop-one-worker-at-a-time,検証済み,抽象状態を、担当なしまたは一人を記録する設計へ写し、各操作の対応を選ぶ。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
 FPL-Methodologies:トピック:記載なし:8,workshop-one-worker-at-a-time,検証済み,モデルの到達状態を探索し、性質が成立する三状態と、違反への道を比べる。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
 FPL-Methodologies:学習成果:Non-core:1,workshop-one-worker-at-a-time,検証済み,二つの担当が共有場所を使う構造をモデルにして、相互排除と不適合案の反例、実装の記録の対応を選ぶ。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:2,workshop-allocation-with-proof,検証済み,小さな仕様からCoqの証明義務を場合分けして示し、実際に証明支援系で検査する。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:4,workshop-allocation-with-proof,検証済み,任意の自然数の入力から、仕様を満たす結果と証拠の依存対を作る。全称と存在を区別する。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:5,workshop-allocation-with-proof,検証済み,自然数の入力と、全体保存・上限・最大割当てを満たすリファインメントを定義し、全場合の証明義務を確かめる。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
+FPL-Methodologies:学習成果:Non-core:2,workshop-allocation-with-proof,検証済み,配分の全条件、場合分け、結果を添えた証明を選び、対応するCoq成果物が型検査を通ることを確かめる。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
+FPL-Methodologies:学習成果:Non-core:3,workshop-allocation-with-proof,検証済み,すべての入力について仕様が成立する証明を確かめ、具体例の実行や仕様のない案との違いを選ぶ。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
