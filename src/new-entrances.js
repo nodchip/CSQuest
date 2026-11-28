@@ -1,3 +1,4 @@
+import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
@@ -7022,6 +7023,16 @@ export const newEntrances={
    {...scenario("読込みの結果を、次の命令はいつ使えますか？",lineMustWait.data.choices,[lineMustWait.data.answer],"読み終わる刻と、次の命令が値を必要とする刻を比べます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-data"},
    {...scenario("二つの段が同じ一つの道具を使いたいとき、どうしますか？",lineMustWait.port.choices,[lineMustWait.port.answer],"同時に使える数を調べます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-port"},
    {...scenario("分岐の予測が外れたときに、どの命令を止めますか？",lineMustWait.branch.choices,[lineMustWait.branch.answer],"決まった番地と、予測した経路にいる命令を見ます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-branch"},
+  ]},
+ 'workshop-find-where-each-instruction-begins':{region:'workshop',title:"短い命令と長い命令の境目を見つける",goal:"二つの長さを読み分け、命令に書く操作先の違いを比べよう。",person:'lira',
+  endingAlt:"工房の仲間が短い命令札と長い命令札を木の台に並べ、それぞれの始まりを確かめている。",
+  intro:"港へ運ぶ命令札を小さくまとめたいと頼まれました。短くできる命令を調べ、同じ計算ができるか、どこから次の札を読むかを決めましょう。",
+  lesson:"命令の長さを統一する方式と、いくつかの長さを使う方式があります。RISC-VではC拡張に対応する場合、短い命令と従来の長さの命令を混ぜられます。情報を小さく納めるために、指定できる値を絞ったり、一部を決まった場所から読む形式もあります。",
+  scenarios:[
+   {...scenario("同じ加算を短く表せると、何が変わりますか？",eachInstructionBegins.length.choices,[eachInstructionBegins.length.answer],"二つの形式の長さと、どのレジスタを指定するか見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-length"},
+   {...scenario("長さが混じる場合、次の命令はどこから始まりますか？",eachInstructionBegins.walk.choices,[eachInstructionBegins.walk.answer],"今回の長さを、その命令の先頭に足します。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-walk"},
+   {...scenario("命令に書いていない値を、どこから取る場合がありますか？",eachInstructionBegins.operands.choices,[eachInstructionBegins.operands.answer],"スタック、累算器、レジスタの書き込み先を比べます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-operands"},
+   {...scenario("短い形式を使うか決めるには何を確かめますか？",eachInstructionBegins.trade.choices,[eachInstructionBegins.trade.answer],"同じ仕事を表す命令の総数とバイト数を見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-trade"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

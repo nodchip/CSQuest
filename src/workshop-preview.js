@@ -1,3 +1,4 @@
+import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
@@ -5332,6 +5333,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-where-each-instruction-begins-length":{button:'workshop-find-where-each-instruction-begins-trial',label:"固定長と圧縮命令の働きを比べる",success:"同じ加算を表す二つの形を見分けました。",run:eachInstructionBegins.length.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-instruction-begins-walk":{button:'workshop-find-where-each-instruction-begins-trial',label:"命令の先頭と長さをたどる",success:"札の途中を先頭として読まずに進めました。",run:eachInstructionBegins.walk.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-instruction-begins-operands":{button:'workshop-find-where-each-instruction-begins-trial',label:"明示する場所の数を比べる",success:"どの場所を命令が指定するか区別できました。",run:eachInstructionBegins.operands.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-instruction-begins-trade":{button:'workshop-find-where-each-instruction-begins-trial',label:"短くできる条件を選ぶ",success:"工房で読む順を添えて、短い札を運べるようになりました。",run:eachInstructionBegins.trade.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-three-reasons-the-line-must-wait-overlap":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"重ねない方式と、重ねる方式を比べる",success:"命令を連続して処理する速さを確かめました。",run:lineMustWait.overlap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-three-reasons-the-line-must-wait-data":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"待ちと結果の転送を決める",success:"結果を使える時刻に合わせて計算できました。",run:lineMustWait.data.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-three-reasons-the-line-must-wait-port":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"道具を使う順を決める",success:"値を待つ場合と、道具を待つ場合を分けました。",run:lineMustWait.port.run,draw:drawNoticeLogicTable},

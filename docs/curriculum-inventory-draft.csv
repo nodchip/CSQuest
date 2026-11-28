@@ -747,7 +747,7 @@ AR-Assembly:トピック:CS Core:2,AR,AR-Assembly,トピック,CS Core,2,命令�
 AR-Assembly:トピック:CS Core:3,AR,AR-Assembly,トピック,CS Core,3,SIMD・MIMD と分類,検証済み,Flynnの命令とデータの流れの分類に照らし、CPU内の4要素SIMD、独立スレッド、GPUのSIMTの違いと限界を選ぶ。,coverage-ar-assembly.md,11,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:4,AR,AR-Assembly,トピック,CS Core,4,共有メモリ型マルチプロセッサ・マルチコア,検証済み,コア別の命令・レジスタ・キャッシュと共有アドレス空間、キャッシュ整合と原子的な更新の違いを比較し、実例を照合。,coverage-ar-assembly.md,12,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5,AR,AR-Assembly,トピック,KA Core,5,命令セットアーキテクチャ,部分,643で架空の８ビット命令を解読・実行。実 ISA の仕様全体は未評価。,coverage-ar-assembly.md,13,原典照合結果は監査記録参照・親子重複候補
-AR-Assembly:トピック:KA Core:5a,AR,AR-Assembly,トピック,KA Core,5a,固定長・可変長命令,部分,1008で架空の１・２バイト形式と固定２バイト形式を操作し、命令境界と２例の容量を比較。実 ISA や一般の性能は未評価。,coverage-ar-assembly.md,14,原典照合結果は監査記録参照
+AR-Assembly:トピック:KA Core:5a,AR,AR-Assembly,トピック,KA Core,5a,固定長・可変長命令,検証済み,実際に組み立てたRISC-V RV32I、C拡張の2/4バイト、混在命令列の先頭・密度・制約を比較。,coverage-ar-assembly.md,14,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5b,AR,AR-Assembly,トピック,KA Core,5b,命令形式,部分,643で操作３ビット・番地５ビットの固定形式を操作。一般の形式比較は未評価。,coverage-ar-assembly.md,15,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5c,AR,AR-Assembly,トピック,KA Core,5c,データ操作・制御・I/O,部分,643で読込み・分岐・加算・書戻し、105で通知の固定例。実 ISA の I/O 命令は未評価。,coverage-ar-assembly.md,16,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5d,AR,AR-Assembly,トピック,KA Core,5d,アドレッシング方式,部分,643で固定の絶対番地、1087で基底と符号付きバイト差・整列を扱う。他の方式や実 ISA の例外は未評価。,coverage-ar-assembly.md,17,原典照合結果は監査記録参照
@@ -761,7 +761,7 @@ AR-Assembly:学習成果:CS Core:2,AR,AR-Assembly,学習成果,CS Core,2,命令�
 AR-Assembly:学習成果:CS Core:3,AR,AR-Assembly,学習成果,CS Core,3,パイプラインの並列性とハザードを評価,ゲーム内の代替評価を検証済み,5段の重なりと20/8刻、読込みと直後の利用、単一ポート競合、分岐での取り消しの時刻を比較し、対策を選ぶ。,coverage-ar-assembly.md,30,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:4,AR,AR-Assembly,学習成果,KA Core,4,命令の機械レベルと記号表現,部分,643で架空の記号札と８ビット命令を対応づける。実アセンブラと一般形式は未評価。,coverage-ar-assembly.md,31,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:5,AR,AR-Assembly,学習成果,KA Core,5,高水準の構造をアセンブリ・機械語に対応づける,部分,643で固定の条件分岐を札に並べ、２入力で実行。実言語と一般の構造は未評価。,coverage-ar-assembly.md,32,原典照合結果は監査記録参照
-AR-Assembly:学習成果:KA Core:6,AR,AR-Assembly,学習成果,KA Core,6,命令形式とアドレス数・長さを比較,部分,1008で固定長と可変長の架空形式を比較。アドレス数の異なる形式と実 ISA は未評価。,coverage-ar-assembly.md,33,原典照合結果は監査記録参照
+AR-Assembly:学習成果:KA Core:6,AR,AR-Assembly,学習成果,KA Core,6,命令形式とアドレス数・長さを比較,ゲーム内の代替評価を検証済み,0/1/2/3個の場所を明示する形式をスタック、累算器、独立した読取り・書込先で比較し、命令長と全体サイズの違いを選ぶ。,coverage-ar-assembly.md,33,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:7,AR,AR-Assembly,学習成果,KA Core,7,サブルーチンの呼出しを図から分析,部分,560で入れ子の番地と戻り先を操作。任意の図や自由な説明は未評価。,coverage-ar-assembly.md,34,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:8,AR,AR-Assembly,学習成果,KA Core,8,割込みと I/O を説明,部分,105で通知を待つ例を操作。一般的な処理と自由な説明は未評価。,coverage-ar-assembly.md,35,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:9,AR,AR-Assembly,学習成果,KA Core,9,文字列・配列を扱うアセンブリプログラムを書く,部分,1086で架空の命令札を並べ、番地を進めて２配列の合計を実行。文字列、実 ISA やプログラム記述能力は直接評価しない。,coverage-ar-assembly.md,36,原典照合結果は監査記録参照
