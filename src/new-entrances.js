@@ -1,3 +1,4 @@
+import {amdahlGustafsonAndScalingModes} from "./workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies.js";
 import {queueOrderThroughputAndLatency} from "./workshop-measure-throughput-and-individual-latency-under-two-queue-orders.js";
 import {repeatPseudoRandomValidationTests} from "./workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range.js";
 import {estimateRemainingBugCountsFromTwoModels} from "./workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors.js";
@@ -13455,6 +13456,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの順では、処理量とBの待ちを含む時間はどう違いますか？",queueOrderThroughputAndLatency.observe.choices,[queueOrderThroughputAndLatency.observe.answer],"到着した４人を処理する固定例"),operationTrial:"fpl-workshop-measure-throughput-and-individual-latency-under-two-queue-orders-observe"},
    {...scenario("長く多くの人が来る場合、何を測って比較しますか？",queueOrderThroughputAndLatency.review.choices,[queueOrderThroughputAndLatency.review.answer],"人がもっと来る場合"),operationTrial:"fpl-workshop-measure-throughput-and-individual-latency-under-two-queue-orders-review"},
+  ]},
+ 'workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies':{region:'workshop',title:"人数を増やすとどこまで速くなるか、仕事の増やし方を分けて考えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房で荷物を選り分けます。人数が増えても同じ荷物を調べる場合と、一人分の量を保って全体を増やす場合を比べます。",
+  intro:"工房で荷物を選り分けます。人数が増えても同じ荷物を調べる場合と、一人分の量を保って全体を増やす場合を比べます。",
+  lesson:"Amdahlの法則は固定の仕事の高速化を考え、Gustafsonの法則は並列の人数に合わせて増やした仕事を基準にします。強スケーリングは全体の量、弱スケーリングは一人分の量を揃え、異なる尺度で時間を調べます。",
+  scenarios:[
+   {...scenario("固定した仕事と仕事を増やした場合では、値をどう比較しますか？",amdahlGustafsonAndScalingModes.observe.choices,[amdahlGustafsonAndScalingModes.observe.answer],"四人で作業するときの二つの式"),operationTrial:"fpl-workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies-observe"},
+   {...scenario("人数を変えて測る場合、強と弱でどの量を揃えますか？",amdahlGustafsonAndScalingModes.review.choices,[amdahlGustafsonAndScalingModes.review.answer],"実測で確かめるとき"),operationTrial:"fpl-workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
