@@ -16,7 +16,7 @@
 | 8 | KA Core | 素数・因数分解・楕円曲線 | 検証済み | 素数で作る積と素体上の点の条件・加法を数値で照合し、困難とされる問題の違いを読む |
 | 9 | KA Core | 共通鍵方式・線形／差分解析・DES・AES | 検証済み | 代入・拡散の役割、AESのラウンドとDESの歴史的な違い、解析で注目する性質を比較 |
 | 10 | KA Core | 公開鍵方式：Diffie–Hellman と RSA | 検証済み | X25519の実行で鍵合意を確認し、RSAの用途・因数分解への依存と公開値を確認する条件を比較 |
-| 11 | KA Core | ハッシュ・署名による完全性と認証 | 部分 | 601で SHA-256・HMAC、602で ECDSA を実計算。公開鍵の本人認証や鍵管理は未評価。 |
+| 11 | KA Core | ハッシュ・署名による完全性と認証 | 検証済み | 期待したハッシュ、本人に結び付く署名、実Ed25519の正常例と別本文での拒否を判定 |
 | 12a | KA Core・例 | チャレンジ・レスポンス認証 | 部分 | 836で小さな Schnorr 風の対話と失敗例。実際の認証や鍵管理は未評価。 |
 | 12b | KA Core・例 | ゼロ知識プロトコル | 部分 | 836で正直な検証者の記録を逆算し、封印後に問いを受ける順序と比較。一般の安全性は未評価。 |
 | 12c | KA Core・例 | コミットメント | 部分 | 835で小さい群の隠蔽性と束縛性の限界を操作。一般の証明や実装は未評価。 |
@@ -83,3 +83,5 @@
 操作、検証、評価の範囲は[共通鍵の方式が、いくつもの操作を重ねる理由を知ろう](workshop-compare-symmetric-round-structure-and-choose-a-current-standard-audit.md)を参照。
 
 操作、検証、評価の範囲は[離れた港と同じ鍵ができても、話し相手を確かめよう](workshop-confirm-key-agreement-and-authenticate-the-other-station-audit.md)を参照。
+
+操作、検証、評価の範囲は[荷の連絡が変わっていないことと、誰の署名かを確かめよう](workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-audit.md)を参照。

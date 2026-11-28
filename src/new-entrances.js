@@ -1,3 +1,4 @@
+import {signedDispatchVerification} from "./workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature.js";
 import {authenticatedKeyAgreement} from "./workshop-confirm-key-agreement-and-authenticate-the-other-station.js";
 import {symmetricRoundsAndStandards} from "./workshop-compare-symmetric-round-structure-and-choose-a-current-standard.js";
 import {ferryKeyManagement} from "./workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification.js";
@@ -14150,6 +14151,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("両方で同じ32バイトを得ました。そこから何を言えますか？",authenticatedKeyAgreement.observe.choices,[authenticatedKeyAgreement.observe.answer],"実際の X25519 の照合"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-observe"},
    {...scenario("RSA と Diffie–Hellman 系の方式を比べると、どの説明が合っていますか？",authenticatedKeyAgreement.review.choices,[authenticatedKeyAgreement.review.answer],"用途と前提"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-review"},
+  ]},
+ 'workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature':{region:'workshop',title:"荷の連絡が変わっていないことと、誰の署名かを確かめよう",goal:"ハッシュ、署名、公開鍵が誰のものかを、実際に照合した結果から見分けます。",person:'lira',
+  endingAlt:"工房は手紙の短い目印と、係しか作れない署名を使います。受取人は、係の公開鍵をすでに正規の登録簿で確認しています。",
+  intro:"工房は手紙の短い目印と、係しか作れない署名を使います。受取人は、係の公開鍵をすでに正規の登録簿で確認しています。",
+  lesson:"ハッシュで内容を照合するには、比較する値を信頼できることが必要です。デジタル署名は、本文と署名者の確認に使える公開鍵を組にして検証します。",
+  scenarios:[
+   {...scenario("手紙を受け取る場所で、内容と書き手をどのように確かめますか？",signedDispatchVerification.observe.choices,[signedDispatchVerification.observe.answer],"二つの証拠"),operationTrial:"fpl-workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-observe"},
+   {...scenario("同じ署名を、別の本文について検証するとどうなりましたか？",signedDispatchVerification.review.choices,[signedDispatchVerification.review.answer],"RFC 8032 の例を実行"),operationTrial:"fpl-workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
