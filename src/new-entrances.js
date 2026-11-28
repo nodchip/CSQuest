@@ -1,3 +1,4 @@
+import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
 import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
 import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
 import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
@@ -9252,6 +9253,15 @@ export const newEntrances={
    {...scenario("二つの入力のうち二番目を一つ増やすには、どの部品を合わせますか？",recursiveMinimizationCases.building.choices,[recursiveMinimizationCases.building.answer],"数を使う四つの小さな規則"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-building"},
    {...scenario("自然数二つの加算を、原始再帰でどう作りますか？",recursiveMinimizationCases.recursion.choices,[recursiveMinimizationCases.recursion.answer],"自然数に対する加算を、後者関数の繰り返しで作る"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-recursion"},
    {...scenario("最小化で番号が返る場合と、値が返らない場合をどう区別しますか？",recursiveMinimizationCases.minimize.choices,[recursiveMinimizationCases.minimize.answer],"最初に判定の値が0になる番号を探す"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-minimize"},
+  ]},
+ 'workshop-dispatch-a-supply-cart-using-times-and-open-roads':{region:'workshop',title:"手当てに必要な荷物を送る道が決まりました",goal:"道の記録と時間を比べる手順を選び、通れる道の中で到着が早い経路を説明しましょう。",person:'lira',
+  endingAlt:"村の門から出る青い荷車を見送りながら、係が手元の地図で曲がり道を確かめています。",
+  intro:"手当て所へ運ぶ荷物が届きました。道ごとの移動時間は分かっていますが、通れなくなった道の知らせも来ます。早く届けられる道を選びます。",
+  lesson:"時間が0以上の道では、隣接リストと優先度付きキューを使うダイクストラ法で所要時間が最短の経路を求められます。道の条件が変わったら、通れる経路をもう一度調べます。",
+  scenarios:[
+   {...scenario("移動時間が最も短い経路はどれですか？",clinicSupplyRoutingCases.route.choices,[clinicSupplyRoutingCases.route.answer],"門から手当て所に物資を運ぶ"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-route"},
+   {...scenario("道の時間に基づいて答えを出すには、何を記録し、どの順で候補を調べますか？",clinicSupplyRoutingCases.records.choices,[clinicSupplyRoutingCases.records.answer],"交差点と、通れる道の記録を作る"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-records"},
+   {...scenario("川橋への道が閉じた後、どの道を勧め、理由をどう伝えますか？",clinicSupplyRoutingCases.report.choices,[clinicSupplyRoutingCases.report.answer],"川橋が通行止めという報告が届く"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-report"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

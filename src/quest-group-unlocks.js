@@ -101,7 +101,8 @@ const chains={
   ['represent-and-work-with-the-workshops-records'],
   ['choose-a-strategy-that-fits-the-problem'],
   ['compare-the-cost-of-solving-the-problem'],
-  ['match-a-rule-to-a-machine']
+  ['match-a-rule-to-a-machine'],
+  ['choose-algorithms-for-the-people-who-use-them']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
