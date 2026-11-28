@@ -1,3 +1,4 @@
+import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
 import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
@@ -9137,6 +9138,15 @@ export const newEntrances={
    {...scenario("最初と最後の行に置く条件を選んでください。",machineFormulaTableauCases.tableau.choices,[machineFormulaTableauCases.tableau.answer],"一つの入力を読む機械の三行を並べる"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-tableau"},
    {...scenario("読み取りの規則に合う次の行はどれですか？",machineFormulaTableauCases.steps.choices,[machineFormulaTableauCases.steps.answer],"状態と札の位置が一致する改変だけを許す"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-steps"},
    {...scenario("この条件をすべて組み合わせると、SATについて何が分かりますか？",machineFormulaTableauCases.formula.choices,[machineFormulaTableauCases.formula.answer],"多項式時間で止まる機械の計算を論理式にする"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-formula"},
+  ]},
+ 'workshop-count-work-cells-without-counting-the-read-only-input':{region:'workshop',title:"入力を読む帯と作業に使う帯を分けられました",goal:"作業マスの上限を数え、決まった道と分岐する道を比べましょう。",person:'lira',
+  endingAlt:"工房で、職人が二本の帯を作業台に置いて読み取り機を確かめています。",
+  intro:"入力の札は読み取り専用です。別の帯に作業用の印を残し、使った場所を道筋ごとに記録します。",
+  lesson:"領域計算量は作業帯で使うマスを数えます。非決定性機械でも全ての道筋を抑える領域の上界を考え、受理する道の有無と区別します。",
+  scenarios:[
+   {...scenario("読取り専用の帯を除くと、それぞれいくつの作業マスを訪れましたか？",workTapeSpaceCases.shared.choices,[workTapeSpaceCases.shared.answer],"入力を読む帯と、書き込む作業帯が別にある"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-shared"},
+   {...scenario("AとBのどちらにも分岐できる機械は、どう受理と領域を判断しますか？",workTapeSpaceCases.branches.choices,[workTapeSpaceCases.branches.answer],"同じ入力でAとBの枝を選べる"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-branches"},
+   {...scenario("同じ入力で一つの構成を記録するには、どの情報が必要ですか？",workTapeSpaceCases.records.choices,[workTapeSpaceCases.records.answer],"作業マスを s 個までに抑えた機械の構成"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-records"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -44,7 +44,7 @@
 | 9a-i | KA Core | チューリング機械の時間計算量・P・NP・NP-C・EXP | 検証済み | 決定性の遷移と非決定性の枝を数え、P・NP・NP完全・EXPの機械による条件を選ぶ。 |
 | 9a-ii | KA Core | Cook–Levin の定理 | 検証済み | 計算表の初期・一意性・遷移・終点の条件を区別し、受理と充足の両向きを追う。 |
 | 9b | KA Core | 領域計算量 | 部分 | 865・866で訪問マスと到達可能性を比較。一般の領域上界と非決定性は未評価。 |
-| 9b-i | KA Core | 非決定性・決定性の領域計算量 | 部分 | 865で決定性１帯機械の訪問マスを数える。非決定性・一般の入力は未評価。 |
+| 9b-i | KA Core | 非決定性・決定性の領域計算量 | 検証済み | 入力帯を除いて訪れた作業マスを数え、決定性と非決定性で領域上限を選ぶ。 |
 | 9b-ii | KA Core | Savitch の定理 | 部分 | 866で５門の到達可能性を中継点に分け、領域再利用と定理の条件を説明。一般の構成・領域上界の証明は未評価。 |
 
 ## 例示学習成果
@@ -103,3 +103,5 @@
 操作、検証、評価の範囲は[機械がたどる道筋の時間を比べられました](workshop-count-transitions-per-path-before-counting-all-paths-audit.md)を参照。
 
 操作、検証、評価の範囲は[受理までの記録を条件の組にできました](workshop-encode-an-accepting-machine-record-as-conditions-audit.md)を参照。
+
+操作、検証、評価の範囲は[入力を読む帯と作業に使う帯を分けられました](workshop-count-work-cells-without-counting-the-read-only-input-audit.md)を参照。

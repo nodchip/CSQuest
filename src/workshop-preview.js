@@ -1,3 +1,4 @@
+import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
 import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
@@ -5537,6 +5538,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-work-cells-without-counting-the-read-only-input-shared":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"作業帯で訪れた異なるマスを数え、読取り専用の入力帯は分けます。",run:workTapeSpaceCases.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-work-cells-without-counting-the-read-only-input-branches":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"非決定性の受理は一つの受理枝で決まります。両枝を一つずつ見る上界は3マスです。",run:workTapeSpaceCases.branches.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-work-cells-without-counting-the-read-only-input-records":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"次の遷移を判断できるように、機械の状態と読んでいる位置、作業帯の内容をそろえます。",run:workTapeSpaceCases.records.run,draw:drawNoticeLogicTable},
  "fpl-workshop-encode-an-accepting-machine-record-as-conditions-tableau":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"受理する計算があるか問うため、最初と最後にそれぞれの条件を置きます。",run:machineFormulaTableauCases.tableau.run,draw:drawNoticeLogicTable},
  "fpl-workshop-encode-an-accepting-machine-record-as-conditions-steps":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"隣り合う行のつながりと、一行の中で必要な情報が一つずつであることを確認します。",run:machineFormulaTableauCases.steps.run,draw:drawNoticeLogicTable},
  "fpl-workshop-encode-an-accepting-machine-record-as-conditions-formula":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"答えを両向きに保つ多項式時間の変換と、SATの検証を組み合わせます。",run:machineFormulaTableauCases.formula.run,draw:drawNoticeLogicTable},
