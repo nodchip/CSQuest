@@ -1,3 +1,4 @@
+import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
@@ -5301,6 +5302,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-harbor-lights-available-compare":{button:'workshop-keep-the-harbor-lights-available-trial',label:"使えた割合と中断しなかった数を照合する",success:"時間と連続して使えた仕事を区別しました。",run:workshopKeepTheHarborLightsAvailableTrials.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-harbor-lights-available-repair":{button:'workshop-keep-the-harbor-lights-available-trial',label:"修理、故障を減らす、切替えを比べる",success:"仕事を止めずに続けるための対策を考えられました。",run:workshopKeepTheHarborLightsAvailableTrials.repair.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-harbor-lights-available-measures":{button:'workshop-keep-the-harbor-lights-available-trial',label:"可用性を観察する二つの数を選ぶ",success:"仕事の条件に合う測り方を選びました。",run:workshopKeepTheHarborLightsAvailableTrials.measures.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-harbor-lights-available-os":{button:'workshop-keep-the-harbor-lights-available-trial',label:"異常の発見と復旧に役立つ機能を選ぶ",success:"灯りの状態を確かめ、受付を続けられました。",run:workshopKeepTheHarborLightsAvailableTrials.os.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-runs-the-virtual-machine-roles":{button:'workshop-choose-who-runs-the-virtual-machine-trial',label:"ハイパーバイザーが受け持つ機能を選ぶ",success:"二つのゲストの状態を分けて持てました。",run:workshopChooseWhoRunsTheVirtualMachineTrials.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-runs-the-virtual-machine-architectures":{button:'workshop-choose-who-runs-the-virtual-machine-trial',label:"仮想化が動く三つの構成を比べる",success:"実機とOSで受け持つ役割を分けられました。",run:workshopChooseWhoRunsTheVirtualMachineTrials.architectures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-runs-the-virtual-machine-qemu":{button:'workshop-choose-who-runs-the-virtual-machine-trial',label:"ソフトウェアの実行とKVMの支援を分ける",success:"使える機械の機能に合う方法を選べました。",run:workshopChooseWhoRunsTheVirtualMachineTrials.qemu.run,draw:drawNoticeLogicTable},

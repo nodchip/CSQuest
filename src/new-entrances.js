@@ -1,3 +1,4 @@
+import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
@@ -6681,6 +6682,16 @@ export const newEntrances={
    {...scenario("仮想機械を構成する層は、いつも同じ場所で動きますか？",workshopChooseWhoRunsTheVirtualMachineTrials.architectures.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.architectures.answer],"実機に近い層、ホストのカーネル、装置の模型を見ます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-architectures"},
    {...scenario("QEMUは、KVMがあるときとないときにどうゲストを動かしますか？",workshopChooseWhoRunsTheVirtualMachineTrials.qemu.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.qemu.answer],"命令を変換する方法と、対応したCPUを使う方法を比べます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-qemu"},
    {...scenario("WindowsのAPIで機能を調べると、どこまで確認できますか？",workshopChooseWhoRunsTheVirtualMachineTrials.host.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.host.answer],"OSが見える機能と、仮想機械を実際に起動することは別です。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-host"},
+  ]},
+ 'workshop-keep-the-harbor-lights-available':{region:'workshop',title:"灯りが消えても、港の仕事を続けられるようにする",goal:"使える時間、中断を防ぐこと、故障しても仕事を続けることを分けよう。",person:'lira',
+  endingAlt:"港を見渡す仲間が一列の灯りと受付の記録を見比べ、船が安全に入れることを確かめている。",
+  intro:"同じ時間だけ灯った二つの灯りがあります。作業の途中でいくつか消えた灯りと、長い間灯ってから消えた灯りでは、仕事が続いた時間が違いました。故障が起きても港の受付を続けられるように調べましょう。",
+  lesson:"可用性は、必要なときに使えることを表します。信頼性を考えるときは、必要な長さを中断せず使えるかを調べます。OSは異常を見つけ、影響する範囲を分け、正常な仕事を続けたり、記録を戻したりします。",
+  scenarios:[
+   {...scenario("同じ割合で使えた灯りでも、四刻続ける仕事に同じように使えますか？",workshopKeepTheHarborLightsAvailableTrials.compare.choices,[workshopKeepTheHarborLightsAvailableTrials.compare.answer],"停止した時刻と、仕事を始める時刻を確認します。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-compare"},
+   {...scenario("灯りを早く修理することと、最初から止まりにくくすることは、何を変えますか？",workshopKeepTheHarborLightsAvailableTrials.repair.choices,[workshopKeepTheHarborLightsAvailableTrials.repair.answer],"止まってから戻る時間と、止まる前の状態を分けます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-repair"},
+   {...scenario("使えなかった時間と、受け付けた依頼の失敗は同じ数え方ですか？",workshopKeepTheHarborLightsAvailableTrials.measures.choices,[workshopKeepTheHarborLightsAvailableTrials.measures.answer],"依頼が多い時刻と、成功した依頼の割合を見ます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-measures"},
+   {...scenario("OSは、一つの仕事が止まっても他の仕事を続けるために何をしますか？",workshopKeepTheHarborLightsAvailableTrials.os.choices,[workshopKeepTheHarborLightsAvailableTrials.os.answer],"異常の確認、使っている状態、復旧で必要な情報を見ます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-os"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

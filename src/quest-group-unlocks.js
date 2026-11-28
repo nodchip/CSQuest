@@ -80,7 +80,8 @@ const chains={
   ['guide-the-workshop-machines'],
   ['organize-the-workshop-files'],
   ['make-the-archive-reliable'],
-  ['share-one-machine-with-many-workrooms']
+  ['share-one-machine-with-many-workrooms'],
+  ['keep-the-workshop-running-through-trouble']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
