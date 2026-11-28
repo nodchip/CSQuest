@@ -1,3 +1,4 @@
+import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
@@ -5328,6 +5329,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-an-instruction-through-the-bench-fetch":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"取り出し、解読、実行の違いを選ぶ",success:"値が変わる段階が分かりました。",run:instructionThroughTheBench.fetch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-an-instruction-through-the-bench-branch":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"分岐の後で読む命令を選ぶ",success:"条件に合う場所に進めました。",run:instructionThroughTheBench.branch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-an-instruction-through-the-bench-trace":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"入力ごとの命令の順と値を比べる",success:"二つの伝票が違う経路を通る理由が分かりました。",run:instructionThroughTheBench.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-an-instruction-through-the-bench-compare":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"命令が行うことと時間の関係を選ぶ",success:"命令の働きを工房の人に伝えられました。",run:instructionThroughTheBench.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-hearth-controller-connect":{button:'workshop-connect-the-hearth-controller-trial',label:"入力から出力までの部品を選ぶ",success:"炉を操作するまでの道筋が決まりました。",run:hearthController.connect.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-hearth-controller-memory":{button:'workshop-connect-the-hearth-controller-trial',label:"命令と値をどこから読むか比べる",success:"部品の構成と記憶の使い方を見分けました。",run:hearthController.memory.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-hearth-controller-decide":{button:'workshop-connect-the-hearth-controller-trial',label:"設定に合う出力を照合する",success:"境界でも、決めた出力になることを確認しました。",run:hearthController.decide.run,draw:drawNoticeLogicTable},

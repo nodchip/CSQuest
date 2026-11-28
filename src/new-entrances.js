@@ -1,3 +1,4 @@
+import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
@@ -6978,6 +6979,16 @@ export const newEntrances={
    {...scenario("命令と数は、いつも別の記憶に置かれますか？",hearthController.memory.choices,[hearthController.memory.answer],"主記憶と、CPUの近くで先に参照するキャッシュを分けて見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-memory"},
    {...scenario("炉を入れる温度の境界をどう確かめますか？",hearthController.decide.choices,[hearthController.decide.answer],"しきい値より小さい時と、ちょうど同じ時を比べます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-decide"},
    {...scenario("電源を入れ直すとき、何を読み直しますか？",hearthController.restart.choices,[hearthController.restart.answer],"残った設定と、その時の測定で必要な値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-restart"},
+  ]},
+ 'workshop-follow-an-instruction-through-the-bench':{region:'workshop',title:"計算台が命令を一つずつ進めるところを見る",goal:"命令の取り出し・解読・実行を順に追い、入力ごとの分かれ道を予測しよう。",person:'lira',
+  endingAlt:"工房の職人が列に並んだ命令の札の位置を指し、隣で弟子が計算台に入った値を確かめている。",
+  intro:"命令の札が合っているのに、二つの伝票が同じ手順で進まないと相談がありました。どの札を取ったか、何の命令だと分かったか、終わったらどの値が変わったかを追いましょう。",
+  lesson:"CPUはPCが示す場所から命令を取り出し、どの操作をするかと対象を解読し、命令を実行します。分岐では、条件によって次に取り出す場所を変えます。実装によっては、複数の命令の段階を重ねて進めます。",
+  scenarios:[
+   {...scenario("いつ番地6の値をレジスタに入れますか？",instructionThroughTheBench.fetch.choices,[instructionThroughTheBench.fetch.answer],"命令を取り出すことと、命令が指す値を読むことを分けます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-fetch"},
+   {...scenario("入力が0の時と3の時、次の命令はどこにありますか？",instructionThroughTheBench.branch.choices,[instructionThroughTheBench.branch.answer],"ゼロなら分かれ道を使う命令です。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-branch"},
+   {...scenario("止まるまでに読む札と、最後に保存した値を確かめますか？",instructionThroughTheBench.trace.choices,[instructionThroughTheBench.trace.answer],"実際に通った番地を順に見ます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-trace"},
+   {...scenario("この計算台の段階は、他の計算台でも同じ時間で動きますか？",instructionThroughTheBench.compare.choices,[instructionThroughTheBench.compare.answer],"働きの説明と、実装ごとの速さを区別します。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
