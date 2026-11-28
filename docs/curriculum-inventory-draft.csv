@@ -2425,7 +2425,7 @@ OS-Advanced-Files:学習成果:Non-core:7,OS,OS-Advanced-Files,学習成果,Non-
 OS-Advanced-Files:学習成果:Non-core:8,OS,OS-Advanced-Files,学習成果,Non-core,8,ファイルシステムの耐障害性を高める仕組み,部分,290の写しと736の記録再適用の模型。独立障害、装置故障や実機の保証は未評価。,coverage-os-advanced-files.md,31,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:1,OS,OS-Concurrency,トピック,CS Core,1,スレッドの抽象と並行性,検証済み,実行中の命令やスタックと、同じプロセス内の共有資源を区別する。,coverage-os-concurrency.md,9,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:2,OS,OS-Concurrency,トピック,CS Core,2,競合、クリティカル領域と割込み,検証済み,同じ値の更新が消える順序を実行で照合し、値の更新全体の排他、割込みと複数コアでの保護を扱う。,coverage-os-concurrency.md,10,原典照合結果は監査記録参照
-OS-Concurrency:トピック:CS Core:3,OS,OS-Concurrency,トピック,CS Core,3,デッドロックと飢餓,部分,30・631で循環待ち、177で飢餓と優先度上昇を比較。一般の保証は未評価。,coverage-os-concurrency.md,11,原典照合結果は監査記録参照
+OS-Concurrency:トピック:CS Core:3,OS,OS-Concurrency,トピック,CS Core,3,デッドロックと飢餓,検証済み,鍵を持ち合う待ちの輪と、仕事は進むが特定の作業だけ待ち続ける状態を比較する。,coverage-os-concurrency.md,11,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:4,OS,OS-Concurrency,トピック,CS Core,4,複数プロセッサ、スピンロックと再入,部分,567で原子的な検査・設定、568で呼出しごとの作業状態を比較。実機のメモリ順序や一般の再入安全性は未評価。,coverage-os-concurrency.md,12,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:5,OS,OS-Concurrency,トピック,CS Core,5,複数プロセスと複数スレッド,検証済み,実際のスレッド内の共有・複製と、別プロセスへのパイプの通信を比較する。,coverage-os-concurrency.md,13,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:6,OS,OS-Concurrency,トピック,KA Core,6,スレッドの生成・状態・構造,部分,628で生成・終了・合流を操作。一般の状態遷移や構造は未評価。,coverage-os-concurrency.md,14,原典照合結果は監査記録参照

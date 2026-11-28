@@ -1,3 +1,4 @@
+import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
 import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
@@ -5262,6 +5263,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-the-next-worker-a-turn-blocked":{button:'workshop-give-the-next-worker-a-turn-trial',label:"互いに待っているものを確認する",success:"二人を止める待ちの輪を見つけました。",run:workshopGiveTheNextWorkerATurnTrials.blocked.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-the-next-worker-a-turn-orders":{button:'workshop-give-the-next-worker-a-turn-trial',label:"三つの鍵の受取り方を比較する",success:"二人がどちらも仕事を終えられました。",run:workshopGiveTheNextWorkerATurnTrials.orders.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-the-next-worker-a-turn-priority":{button:'workshop-give-the-next-worker-a-turn-trial',label:"他の仕事は進んでいるか調べる",success:"修理が待ち続ける問題を確認しました。",run:workshopGiveTheNextWorkerATurnTrials.priority.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-the-next-worker-a-turn-compare":{button:'workshop-give-the-next-worker-a-turn-trial',label:"三つの場面で長く待つ仕事を見つける",success:"同じ仕事が後回しになる仕組みを見つけました。",run:workshopGiveTheNextWorkerATurnTrials.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledger-increments-readwrite":{button:'workshop-keep-both-ledger-increments-trial',label:"作業の順番と最後の在庫を選ぶ",success:"一人分の更新が失われる順番を確認しました。",run:workshopKeepBothLedgerIncrementsTrials.readwrite.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledger-increments-measured":{button:'workshop-keep-both-ledger-increments-trial',label:"別々の操作と原子的な加算を比べる",success:"実験で一つの更新として守る理由を確かめました。",run:workshopKeepBothLedgerIncrementsTrials.measured.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledger-increments-critical":{button:'workshop-keep-both-ledger-increments-trial',label:"排他する範囲を選ぶ",success:"必要な範囲を決めて二人分の更新を守りました。",run:workshopKeepBothLedgerIncrementsTrials.critical.run,draw:drawNoticeLogicTable},

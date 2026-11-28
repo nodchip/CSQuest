@@ -1,3 +1,4 @@
+import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
 import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
@@ -6251,6 +6252,16 @@ export const newEntrances={
    {...scenario("読み取りと書き込みをそれぞれ原子的にすれば、二人分が残りますか？",workshopKeepBothLedgerIncrementsTrials.measured.choices,[workshopKeepBothLedgerIncrementsTrials.measured.answer],"一つずつ行うことと、一連の更新をまとめることを比べます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-measured"},
    {...scenario("どこからどこまで、同じ件数の更新を重ねないようにしますか？",workshopKeepBothLedgerIncrementsTrials.critical.choices,[workshopKeepBothLedgerIncrementsTrials.critical.answer],"計算に使う値をどの時点で読み取るか見ます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-critical"},
    {...scenario("割込み処理が同じ記録を触る場合、止められた作業の鍵はどうなりますか？",workshopKeepBothLedgerIncrementsTrials.interrupt.choices,[workshopKeepBothLedgerIncrementsTrials.interrupt.answer],"他のコアからも同じ記録に触れるか、待つ仕事が再開できるか考えます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-interrupt"},
+  ]},
+ 'workshop-give-the-next-worker-a-turn':{region:'workshop',title:"二人とも止まる仕事と、一人が待ち続ける仕事を見分ける",goal:"鍵を待つ輪と、順番が来なくなる仕事を見つけよう。",person:'lira',
+  endingAlt:"工房で、仲間が順番を守って二つの木の道具と鍵を受け取り、待っていた作業を始めている。",
+  intro:"工房で、二人がそれぞれ一つの鍵を持ったまま、相手の鍵を待っています。別の受付では急ぎの手紙を何通も処理していますが、一つの修理は順番を待ち続けています。どこで、どの仕事が止まったか確かめましょう。",
+  lesson:"デッドロックでは複数の仕事が互いの資源を待って進めなくなります。飢餓では他の仕事が進んでいても、特定の仕事だけがいつまでも選ばれません。鍵を一貫した順に取る方法と、長く待つ仕事の順番を見直す方法は、それぞれ別の問題に対応します。",
+  scenarios:[
+   {...scenario("AとBはどうして先に進めませんか？",workshopGiveTheNextWorkerATurnTrials.blocked.choices,[workshopGiveTheNextWorkerATurnTrials.blocked.answer],"それぞれが持つ鍵と、待つ鍵を見ます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-blocked"},
+   {...scenario("二つの鍵を使う仕事を止めないために、どんな受取り方ができますか？",workshopGiveTheNextWorkerATurnTrials.orders.choices,[workshopGiveTheNextWorkerATurnTrials.orders.answer],"逆順、同じ順、まとめて取るときの待ち方を見ます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-orders"},
+   {...scenario("急ぎの手紙だけを選んでいると、修理はどうなりますか？",workshopGiveTheNextWorkerATurnTrials.priority.choices,[workshopGiveTheNextWorkerATurnTrials.priority.answer],"手紙が何通進み、修理が何回選ばれたか比べます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-priority"},
+   {...scenario("CPU、記憶装置、セマフォで待ち続ける仕事に共通するものは何ですか？",workshopGiveTheNextWorkerATurnTrials.compare.choices,[workshopGiveTheNextWorkerATurnTrials.compare.answer],"仕事を選ぶ条件に、待った時間や順番をどう加えるか考えます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
