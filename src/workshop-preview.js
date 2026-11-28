@@ -1,3 +1,4 @@
+import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
@@ -5542,6 +5543,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-same-calculation-on-different-models-models":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"固定例は同じ結果を示し、模型全体の等価性には一般の変換が必要です。",run:equivalentWorkshopThesisCases.models.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-same-calculation-on-different-models-thesis":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"形式的な定義を持つ模型の等価性と、直観的な手続きの範囲に関する主張を区別できました。",run:equivalentWorkshopThesisCases.thesis.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-same-calculation-on-different-models-limitation":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"同じ計算可能性を持つ模型に替えても、万能判定に変わりません。",run:equivalentWorkshopThesisCases.limitation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"JavaScript の後方参照は、捕まえた文字列と同じ並びを読み取ります。",run:ribbonBackreferenceCases.operators.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"捕まえた列と同じ順序・長さが必要です。",run:ribbonBackreferenceCases.examples.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"記法の機能と、表せる言語の範囲を区別します。w#w は文脈自由の範囲も越えます。",run:ribbonBackreferenceCases.limitations.run,draw:drawNoticeLogicTable},

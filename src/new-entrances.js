@@ -1,3 +1,4 @@
+import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
@@ -9191,6 +9192,15 @@ export const newEntrances={
    {...scenario("左に捕まえた内容を覚えて使うのは、どちらの記法ですか？",ribbonBackreferenceCases.operators.choices,[ribbonBackreferenceCases.operators.answer],"有限状態で読める形と、同じ内容を覚えて照らす形"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators"},
    {...scenario("01#10 は二つの決まりでどのような結果になりますか？",ribbonBackreferenceCases.examples.choices,[ribbonBackreferenceCases.examples.answer],"左右を捕まえて照らす実際の結果"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples"},
    {...scenario("後方参照と理論の正規表現、文脈自由文法の関係について言えることは何ですか？",ribbonBackreferenceCases.limitations.choices,[ribbonBackreferenceCases.limitations.answer],"長さが決まっていない左の内容を覚えて照合する"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations"},
+  ]},
+ 'workshop-compare-the-same-calculation-on-different-models':{region:'workshop',title:"違う道具でできる計算の範囲を考えられました",goal:"同じ答えが出る例と、ある仕事が模型全体でできるかという問いを分けましょう。",person:'lira',
+  endingAlt:"作業台を並べた工房で、職人が種類の違う道具で同じ印を作っています。",
+  intro:"職人は、帯を書き換える機械、動作を置き換える規則、一つずつ値を増やす規則で同じ答えを得ました。ほかの仕事でも互いを模倣できるか話し合います。",
+  lesson:"Church–Turing のテーゼは、方法が機械的に実行できるという考えをチューリング機械で計算できることに結び付けます。等価な形式モデルへの置き換えで、計算できる範囲は変わりません。",
+  scenarios:[
+   {...scenario("三つの模型で五個の印が得られました。この例で分かることは何ですか？",equivalentWorkshopThesisCases.models.choices,[equivalentWorkshopThesisCases.models.answer],"五個の印を求める三つの計算"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-models"},
+   {...scenario("数学的な等価性と Church–Turing のテーゼをどう区別しますか？",equivalentWorkshopThesisCases.thesis.choices,[equivalentWorkshopThesisCases.thesis.answer],"違う模型で計算できる範囲を考える"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-thesis"},
+   {...scenario("全手順の停止を判定する依頼に、別の等価な模型を使うと何が変わりますか？",equivalentWorkshopThesisCases.limitation.choices,[equivalentWorkshopThesisCases.limitation.answer],"どんな手順も停止するか調べる依頼を受けた"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-limitation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
