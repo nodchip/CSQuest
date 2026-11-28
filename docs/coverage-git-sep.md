@@ -12,8 +12,8 @@
 | 2b | KA Core | 没入時に目をそらしにくい問題 | 検証済み | 表示が視界を覆う状況で、停止・退出と低い刺激の案内を選ぶ |
 | 2c | KA Core | 没入時の本人・周囲の危険 | 検証済み | 利用者と周囲の人・物、開始前と途中、両側の停止と代替を扱う |
 | 2d | KA Core | 顔認識の倫理的問題 | 検証済み | 一対一照合と多数からの探索の影響、誤り、目的と同意を比較する |
-| 2e-i | KA Core | 不正確なデータ処理による誤解 | 未照合 | 補間・平滑化等の誤りによる例を要照合。 |
-| 2e-ii | KA Core | 正確なデータから生じる誤解 | 部分 | 111・112で棒の下端と集計範囲の固定例。原典のエイリアシング例は未評価。 |
+| 2e-i | KA Core | 不正確なデータ処理による誤解 | 検証済み | 欠測を補った値と生の値、平滑化した描画と未知の変化を区別する |
+| 2e-ii | KA Core | 正確なデータから生じる誤解 | 検証済み | ３枚の羽根の周期120°で+80°と−40°の標本が一致することを操作して確認する |
 | 2f | KA Core | 健康情報などのプライバシー | 未照合 | 352は室内の例であり、健康情報は未評価。 |
 | 2g-i | KA Core | 偽画像 | 未照合 | 対応例を要照合。 |
 | 2g-ii | KA Core | 肌色・髪型等による誤認識 | 未照合 | 対応例を要照合。 |
@@ -42,3 +42,5 @@
 操作、検証、評価の範囲は[展示を止めて、現実の部屋を確かめられるようにしよう](workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings-audit.md)を参照。
 
 操作、検証、評価の範囲は[書庫の入口で顔を使う必要があるか確かめよう](workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-audit.md)を参照。
+
+操作、検証、評価の範囲は[測っていない値を区別し、羽根が逆に回って見える理由を調べよう](workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {estimateAndAliasingDisclosure} from "./workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward.js";
 import {ethicalFaceRecognitionScope} from "./workshop-decide-whether-face-recognition-is-justified-at-a-museum-door.js";
 import {stopAndLookOutsideExhibit} from "./workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings.js";
 import {privateSpatialDataExport} from "./workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags.js";
@@ -11977,6 +11978,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("会員証の確認と、通行人全体を照合する案では、何が違いますか？",ethicalFaceRecognitionScope.impact.choices,[ethicalFaceRecognitionScope.impact.answer],"同じ書庫で、顔の一致を調べる二つの案"),operationTrial:"fpl-workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-impact"},
    {...scenario("顔を利用する案を採用できる条件は何ですか？",ethicalFaceRecognitionScope.conditions.choices,[ethicalFaceRecognitionScope.conditions.answer],"顔を使って書庫を開きたいという案を見直す"),operationTrial:"fpl-workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-conditions"},
+  ]},
+ 'workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward':{region:'workshop',title:"測っていない値を区別し、羽根が逆に回って見える理由を調べよう",goal:"測った点と描き足した線を区別し、正しく撮っても回る方向を見誤る理由を調べます。",person:'lira',
+  endingAlt:"三つの羽根の静止した標本と、推定の線を別に描いた観測図",
+  intro:"工房の案内には、測れなかった風の値と、同じ形の羽根を撮った画像が載っています。図を見てどこまで判断できるか考えます。",
+  lesson:"可視化では、補完、平滑化、除外などで元の記録から変わった部分を示します。記録そのものが正しくても、標本の取り方で違う現象が同じように見えることがあります。同じ羽根が並ぶ場合には、画像の間で何が起きたかを追加の観察なしに決められません。",
+  scenarios:[
+   {...scenario("７時の風を測れませんでした。図を作るときに何を示しますか？",estimateAndAliasingDisclosure.missing.choices,[estimateAndAliasingDisclosure.missing.answer],"風の記録を図にして展示する"),operationTrial:"fpl-workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-missing"},
+   {...scenario("一枚進めて二つの回転を比べます。どちらの向きに回ったか画像から決められますか？",estimateAndAliasingDisclosure.blades.choices,[estimateAndAliasingDisclosure.blades.answer],"三つの同じ羽根が、画像では120°ごとに同じ形に見える"),operationTrial:"fpl-workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-blades"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
