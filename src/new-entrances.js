@@ -1,3 +1,4 @@
+import {WorkshopVisualizationAccuracy} from "./workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points.js";
 import {WorkshopVisualizationPipeline} from "./workshop-show-a-spatial-measurement-and-a-category-count-in-different-views.js";
 import {WorkshopLearningAccelerators} from "./workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer.js";
 import {WorkshopRecommendationAudit} from "./workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js";
@@ -10856,6 +10857,15 @@ export const newEntrances={
    {...scenario("表示する前にどんな形へ整えますか？",WorkshopVisualizationPipeline.structure.choices,[WorkshopVisualizationPipeline.structure.answer],"観測の記録を、表示に使う形にそろえる"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-structure"},
    {...scenario("図の位置や濃さや長さに何を割り当てますか？",WorkshopVisualizationPipeline.scale.choices,[WorkshopVisualizationPipeline.scale.answer],"手元の値を、図の何に結び付けるか"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-scale"},
    {...scenario("四つの見たいことに対して、画面をどう操作しますか？",WorkshopVisualizationPipeline.view.choices,[WorkshopVisualizationPipeline.view.answer],"画面に何を見せるかを変える"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-view"},
+  ]},
+ 'workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points':{region:'workshop',title:"水位の山を見逃さない図を選んだ",goal:"目的に合う種類の図を選び、範囲の件数を数え、表示量と峰の見え方を比べてください。",person:'lira',
+  endingAlt:"すべての水位の記録と、一点おきの図を比べる水辺の工房",
+  intro:"水辺の観測係が、水位の変化を短い図で伝えます。記録を減らした図では、一度だけの増水が見えにくくなりました。",
+  lesson:"図の種類は、時系列の変化、二つの量の関係、区間の件数、分類別の違いから選びます。点を間引くと軽くできますが、知りたい山を保つためには、全点を調べて部分ごとの極値を残す方法もあります。",
+  scenarios:[
+   {...scenario("四つの問いにはどの図を使いますか？",WorkshopVisualizationAccuracy.which.choices,[WorkshopVisualizationAccuracy.which.answer],"資料の質問に合わせて図を選ぶ"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-which"},
+   {...scenario("二つの範囲の棒の高さは何件ですか？",WorkshopVisualizationAccuracy.buckets.choices,[WorkshopVisualizationAccuracy.buckets.answer],"記録を二つの範囲に数える"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-buckets"},
+   {...scenario("１点ずつおきに表示すると、何が見えなくなりますか？",WorkshopVisualizationAccuracy.sample.choices,[WorkshopVisualizationAccuracy.sample.answer],"８刻の水位を表示する"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-sample"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
