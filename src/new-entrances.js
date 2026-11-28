@@ -1,3 +1,4 @@
+import {saasAndLocalSoftware} from "./workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool.js";
 import {componentAndTimetableApi} from "./workshop-reuse-a-web-component-with-two-timetable-api-responses.js";
 import {webFrameworkHostingChoices} from "./workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services.js";
 import {webLanguageRoles} from "./workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer.js";
@@ -14485,6 +14486,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つのボタンを実際に操作したとき、時刻と受付の情報はどう渡りますか？",componentAndTimetableApi.observe.choices,[componentAndTimetableApi.observe.answer],"部品に渡す情報"),operationTrial:"fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-observe"},
    {...scenario("受付のデータに新しい項目を足すときは、画面のどこを変えますか？",componentAndTimetableApi.review.choices,[componentAndTimetableApi.review.answer],"公開の約束と内部"),operationTrial:"fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-review"},
+  ]},
+ 'workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool':{region:'workshop',title:"離れた窓口でも同じ台帳を使うか、各窓口に道具を置くか考えよう",goal:"サービスとして使う方式と、端末に入れる方式の、運用する人と使える場面を比べます。",person:'lira',
+  endingAlt:"港は二つの町の受付を運用します。一方は毎日同じ台帳で作業し、もう一方は嵐の間にも以前の記録を開く必要があります。",
+  intro:"港は二つの町の受付を運用します。一方は毎日同じ台帳で作業し、もう一方は嵐の間にも以前の記録を開く必要があります。",
+  lesson:"SaaS は提供者が動かすソフトウェアを利用する形です。端末に入れる製品と、共有する記録、通信断、更新や権限の担当、データの持出しを利用条件に合わせて比べます。",
+  scenarios:[
+   {...scenario("二つの町で同じ現在の台帳を見て、本体の更新は提供者に任せたいときはどの案ですか？",saasAndLocalSoftware.observe.choices,[saasAndLocalSoftware.observe.answer],"提供の形と操作"),operationTrial:"fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-observe"},
+   {...scenario("外との通信が止まった間にも、確認済みの記録を開く必要があります。どの案を考えますか？",saasAndLocalSoftware.review.choices,[saasAndLocalSoftware.review.answer],"停止と契約の条件"),operationTrial:"fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
