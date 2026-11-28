@@ -1,3 +1,4 @@
+import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
@@ -9127,6 +9128,15 @@ export const newEntrances={
    {...scenario("長さnの札の並びを読む偶奇の機械は、何回遷移しますか？",machineTimeLanguageCases.parity.choices,[machineTimeLanguageCases.parity.answer],"左から一つずつ見て、印1の偶奇を切り替える"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-parity"},
    {...scenario("候補を選ぶ枝がある場合、非決定性機械の時間をどう数えますか？",machineTimeLanguageCases.branches.choices,[machineTimeLanguageCases.branches.answer],"四つの候補を表す2ビットを、枝で1ビットずつ選ぶ"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-branches"},
    {...scenario("多項式時間で止まる非決定性の判定は、決定性の機械でどのように判定できますか？",machineTimeLanguageCases.timeFamilies.choices,[machineTimeLanguageCases.timeFamilies.answer],"長さ n の入力を扱う判定の時間クラス"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies"},
+  ]},
+ 'workshop-encode-an-accepting-machine-record-as-conditions':{region:'workshop',title:"受理までの記録を条件の組にできました",goal:"最初の行、並ぶ行のつながり、受理の条件をそろえ、SATとの対応を選びましょう。",person:'lira',
+  endingAlt:"記録係が、作業机に三列に並んだ色付きの陶板を確かめています。",
+  intro:"一つの機械の状態と札の位置を、時間ごとに行に書きます。この記録を、真偽の割当てで満たせる条件に写したいと考えています。",
+  lesson:"Cook–Levin の定理では、受理する計算があるかを、多項式個の条件を満たす真偽の割当てがあるかに写します。SATの割当ては多項式時間で検証できます。",
+  scenarios:[
+   {...scenario("最初と最後の行に置く条件を選んでください。",machineFormulaTableauCases.tableau.choices,[machineFormulaTableauCases.tableau.answer],"一つの入力を読む機械の三行を並べる"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-tableau"},
+   {...scenario("読み取りの規則に合う次の行はどれですか？",machineFormulaTableauCases.steps.choices,[machineFormulaTableauCases.steps.answer],"状態と札の位置が一致する改変だけを許す"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-steps"},
+   {...scenario("この条件をすべて組み合わせると、SATについて何が分かりますか？",machineFormulaTableauCases.formula.choices,[machineFormulaTableauCases.formula.answer],"多項式時間で止まる機械の計算を論理式にする"),operationTrial:"fpl-workshop-encode-an-accepting-machine-record-as-conditions-formula"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

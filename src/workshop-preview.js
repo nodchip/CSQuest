@@ -1,3 +1,4 @@
+import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
 import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
@@ -5536,6 +5537,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-encode-an-accepting-machine-record-as-conditions-tableau":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"受理する計算があるか問うため、最初と最後にそれぞれの条件を置きます。",run:machineFormulaTableauCases.tableau.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-encode-an-accepting-machine-record-as-conditions-steps":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"隣り合う行のつながりと、一行の中で必要な情報が一つずつであることを確認します。",run:machineFormulaTableauCases.steps.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-encode-an-accepting-machine-record-as-conditions-formula":{button:'workshop-encode-an-accepting-machine-record-as-conditions-trial',label:"この判断を試す",success:"答えを両向きに保つ多項式時間の変換と、SATの検証を組み合わせます。",run:machineFormulaTableauCases.formula.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-transitions-per-path-before-counting-all-paths-parity":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"n は入力の長さです。入力中の数としての値や状態の数とは区別します。",run:machineTimeLanguageCases.parity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-transitions-per-path-before-counting-all-paths-branches":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"多項式時間の非決定性機械では、すべての枝をその時間内で停止させます。",run:machineTimeLanguageCases.branches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies":{button:'workshop-count-transitions-per-path-before-counting-all-paths-trial',label:"この判断を試す",success:"各遷移の選択肢は有限で、深さが多項式なら枝の数はその指数で抑えられます。",run:machineTimeLanguageCases.timeFamilies.run,draw:drawNoticeLogicTable},
