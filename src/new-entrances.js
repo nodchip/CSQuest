@@ -1,3 +1,4 @@
+import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
 import {auditVirtualExhibitAccess} from "./workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {bridgeExhibitInteraction} from "./workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit.js";
@@ -11584,6 +11585,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三人が四つの作業をできるように、どんな操作や表示を用意しますか？",auditVirtualExhibitAccess.barriers.choices,[auditVirtualExhibitAccess.barriers.answer],"展示室の操作を三人が試した架空の記録"),operationTrial:"fpl-workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task-barriers"},
    {...scenario("変更後の展示が使えるか、どの操作で何を試しますか？",auditVirtualExhibitAccess.audit.choices,[auditVirtualExhibitAccess.audit.answer],"変更後に確かめたいこと"),operationTrial:"fpl-workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task-audit"},
+  ]},
+ 'workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles':{region:'workshop',title:"景色が急に動いたときに止められる展示にしよう",goal:"見える動きと体の感覚を比べ、動ける広さ、表示の遅れ、止める方法を確認します。",person:'lira',
+  endingAlt:"見学者がベンチのそばで装置を外し、床に広い空間がある展示室",
+  intro:"工房の景色が、頭の動きと違う速さで変わりました。周囲が見えない装置もあるため、困ったときに止められる方法を整えます。",
+  lesson:"没入型の展示では、見える動きと体で感じる動きが食い違うと、不快感につながることがあります。表示の遅れ、時間のばらつき、突然の加速や移動方法を調べ、止め方を分かりやすくします。現実の視界が覆われる場合は、足元と周囲を確かめ、境界と退出の方法も用意します。",
+  scenarios:[
+   {...scenario("頭を動かした向きと、目に映る景色が合いません。設計では何を計測し変更しますか？",immersiveComfortAndBoundary.timing.choices,[immersiveComfortAndBoundary.timing.answer],"展示の景色と体の動きに差が出た二つの場面"),operationTrial:"fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-timing"},
+   {...scenario("現実の床や人が見えにくい展示で、始める前と途中に何ができますか？",immersiveComfortAndBoundary.room.choices,[immersiveComfortAndBoundary.room.answer],"視界を覆う装置を使う展示室"),operationTrial:"fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-room"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
