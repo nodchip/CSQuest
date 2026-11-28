@@ -1,3 +1,4 @@
+import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
@@ -6031,6 +6032,16 @@ export const newEntrances={
    {...scenario("書いたプログラムの表現と、そこで使う計算の手順はどう扱いますか？",workshopWhoseWorkMayWeShareTrials.form.choices,[workshopWhoseWorkMayWeShareTrials.form.answer],"表現として書いたものと、そこで説明された方法を分けます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-form"},
    {...scenario("別の工房の素材も入っています。コードの利用条件だけ知れば配れますか？",workshopWhoseWorkMayWeShareTrials.identity.choices,[workshopWhoseWorkMayWeShareTrials.identity.answer],"記録に入っている名称、材料、技術ごとに考えます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-identity"},
    {...scenario("別の土地へ持っていく前に、誰に何を確かめますか？",workshopWhoseWorkMayWeShareTrials.release.choices,[workshopWhoseWorkMayWeShareTrials.release.answer],"見る範囲と、許諾を与えられる人を確かめます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-release"},
+  ]},
+ 'workshop-share-with-the-right-terms':{region:'workshop',title:"仕掛けを渡す箱に、使い方と守る条件を添える",goal:"代表的な四つのライセンスを、実際に配るものに照らし合わせよう。",person:'lira',
+  endingAlt:"工房の仲間が、別の土地に渡す道具の箱と、それぞれの利用条件の札を準備する。",
+  intro:"工房の仕掛けを使った道具を、別の土地の係に渡します。借りた部品ごとに、許可の条件が違います。誰でも見てよいか、変えて配れるか、どの版を渡すのかを確かめてください。",
+  lesson:"ソフトウェアライセンスは、どのように使い、変え、配れるかを定めます。MIT、Apache-2.0、MPL-2.0、GPL-3.0では表示、特許、条件が及ぶファイル、対応するソースの扱いが違います。名前だけで決めず、実際にすることと条文を合わせます。",
+  scenarios:[
+   {...scenario("同じプログラムを配る場合でも、四つの許諾はどう違いますか？",workshopShareWithTheRightTermsTrials.licenses.choices,[workshopShareWithTheRightTermsTrials.licenses.answer],"どの部分に条件が残るか見ます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-licenses"},
+   {...scenario("手元で使う場合と、変更した版を渡す場合には何を分けて考えますか？",workshopShareWithTheRightTermsTrials.use.choices,[workshopShareWithTheRightTermsTrials.use.answer],"使うことと、他の人に写しを渡すことを分けます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-use"},
+   {...scenario("特許の許可と、対象ファイルごとの条件をどう調べますか？",workshopShareWithTheRightTermsTrials.notices.choices,[workshopShareWithTheRightTermsTrials.notices.answer],"ApacheとMPLで、どれが対象か読みます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-notices"},
+   {...scenario("工房が実際に渡す前に、何を照合しますか？",workshopShareWithTheRightTermsTrials.release.choices,[workshopShareWithTheRightTermsTrials.release.answer],"部品名と一緒に、版や配り方も見ることが必要です。"),operationTrial:"fpl-workshop-share-with-the-right-terms-release"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

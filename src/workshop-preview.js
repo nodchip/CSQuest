@@ -1,3 +1,4 @@
+import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
@@ -5242,6 +5243,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-with-the-right-terms-licenses":{button:'workshop-share-with-the-right-terms-trial',label:"四つの許諾で確かめる条件を比べる",success:"配る前に確認する違いを見つけました。",run:workshopShareWithTheRightTermsTrials.licenses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-with-the-right-terms-use":{button:'workshop-share-with-the-right-terms-trial',label:"手元の利用と配布を比べる",success:"実際の使い方に合う条件を選びました。",run:workshopShareWithTheRightTermsTrials.use.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-with-the-right-terms-notices":{button:'workshop-share-with-the-right-terms-trial',label:"特許の範囲とファイルの範囲を確認する",success:"条件が及ぶ範囲を確認できました。",run:workshopShareWithTheRightTermsTrials.notices.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-with-the-right-terms-release":{button:'workshop-share-with-the-right-terms-trial',label:"配布するものと原文を合わせる",success:"受け取る人に必要な情報を用意しました。",run:workshopShareWithTheRightTermsTrials.release.run,draw:drawNoticeLogicTable},
  "fpl-workshop-whose-work-may-we-share-subjects":{button:'workshop-whose-work-may-we-share-trial',label:"四つの対象を関係する権利に合わせる",success:"配るものごとに調べる制度を選びました。",run:workshopWhoseWorkMayWeShareTrials.subjects.run,draw:drawNoticeLogicTable},
  "fpl-workshop-whose-work-may-we-share-form":{button:'workshop-whose-work-may-we-share-trial',label:"表現と計算の手順を見比べる",success:"同じ仕組みに関わる異なる保護を区別できました。",run:workshopWhoseWorkMayWeShareTrials.form.run,draw:drawNoticeLogicTable},
  "fpl-workshop-whose-work-may-we-share-identity":{button:'workshop-whose-work-may-we-share-trial',label:"配るものの中に含まれる条件を探す",success:"一つの許可だけで済まない場合を確認しました。",run:workshopWhoseWorkMayWeShareTrials.identity.run,draw:drawNoticeLogicTable},
