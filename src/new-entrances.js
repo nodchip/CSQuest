@@ -1,3 +1,4 @@
+import {twoLinkRobotKinematics} from "./workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it.js";
 import {robotSimulationAndHardwareConnections} from "./workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model.js";
 import {cartPlatformBudget} from "./workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits.js";
 import {rosCartConnections} from "./workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action.js";
@@ -14747,6 +14748,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("模型は距離をm、実物の測定はcmで示すとします。計画へどう渡しますか？",robotSimulationAndHardwareConnections.observe.choices,[robotSimulationAndHardwareConnections.observe.answer],"接続する場所"),operationTrial:"fpl-workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model-observe"},
    {...scenario("模型で計画に従って進めました。実機を使うときに何が残りますか？",robotSimulationAndHardwareConnections.review.choices,[robotSimulationAndHardwareConnections.review.answer],"試験の違い"),operationTrial:"fpl-workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model-review"},
+  ]},
+ 'workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it':{region:'workshop',title:"二つの棒をつないだ腕で、先端の位置と角度を確かめよう",goal:"角度から先端を求め、同じ場所に届く別の角度や届かない場所も調べます。",person:'lira',
+  endingAlt:"工房の腕には長さ２と１の棒があります。最初の棒の向きが分かり、二番目は最初の棒から曲がる角度で決めます。",
+  intro:"工房の腕には長さ２と１の棒があります。最初の棒の向きが分かり、二番目は最初の棒から曲がる角度で決めます。",
+  lesson:"順運動学は関節の角度から先端の位置を求め、逆運動学は目標の位置から関節の角度を求めます。同じ目標に複数の姿勢がある場合や、届かない場合があります。",
+  scenarios:[
+   {...scenario("最初の棒は右へ水平、二本目はそこから90度上向きです。先端はどこですか？",twoLinkRobotKinematics.observe.choices,[twoLinkRobotKinematics.observe.answer],"角度から先端の位置を求める"),operationTrial:"fpl-workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it-observe"},
+   {...scenario("逆に先端を(2,1)へ持っていくとき、どの結論が合っていますか？",twoLinkRobotKinematics.review.choices,[twoLinkRobotKinematics.review.answer],"位置から角度を求める"),operationTrial:"fpl-workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

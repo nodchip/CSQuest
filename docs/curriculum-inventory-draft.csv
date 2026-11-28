@@ -3713,8 +3713,8 @@ SPD-Robot:トピック:KA Core:3,SPD,SPD-Robot,トピック,KA Core,3,ロボッ�
 SPD-Robot:トピック:KA Core:4,SPD,SPD-Robot,トピック,KA Core,4,ロボットのソフトウェア構成,検証済み,ROSを例にノード、トピック、サービス、アクションとつながりの意味を選ぶ,coverage-spd-robot.md,14,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:5,SPD,SPD-Robot,トピック,KA Core,5,プラットフォームの制約と設計,検証済み,物理的な幅、処理時間、電力と通信、期限に合わない場合の対応を選ぶ,coverage-spd-robot.md,15,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:6,SPD,SPD-Robot,トピック,KA Core,6,物理系や模擬系との接続,検証済み,共通の形式と時刻・座標、実機と模擬用のアダプター、接続の試験を選ぶ,coverage-spd-robot.md,16,原典照合結果は監査記録参照
-SPD-Robot:トピック:KA Core:7a,SPD,SPD-Robot,トピック,KA Core,7a,順運動学,部分,依頼183で２関節の角度から関節・先端位置を計算。90度刻みの平面模型で、一般の姿勢や実機は未対応。,coverage-spd-robot.md,17,原典照合結果は監査記録参照
-SPD-Robot:トピック:KA Core:7b,SPD,SPD-Robot,トピック,KA Core,7b,逆運動学,部分,依頼184で２目標それぞれの２姿勢と、長さによる到達不能を調べる。限られた角度・平面模型で、一般の解法や関節制限は未対応。,coverage-spd-robot.md,18,原典照合結果は監査記録参照
+SPD-Robot:トピック:KA Core:7a,SPD,SPD-Robot,トピック,KA Core,7a,順運動学,検証済み,"長さ２と１、角度０と相対90度の２リンクから先端(2,1)を算出・検証",coverage-spd-robot.md,17,原典照合結果は監査記録参照
+SPD-Robot:トピック:KA Core:7b,SPD,SPD-Robot,トピック,KA Core,7b,逆運動学,検証済み,"目標(2,1)に届く二通りの関節角と、到達できない(4,0)を選び、障害や関節制限を考慮",coverage-spd-robot.md,18,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7c,SPD,SPD-Robot,トピック,KA Core,7c,動力学,部分,依頼395で一定の制動力と質量から減速度・停止距離を比較。１次元の固定模型で、関節トルク、重力、摩擦や実機の動力学は未対応。,coverage-spd-robot.md,19,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7d,SPD,SPD-Robot,トピック,KA Core,7d,ナビゲーションと経路計画,部分,依頼28・71で固定された格子を移動。一般の経路計画や連続空間は未確認。,coverage-spd-robot.md,20,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7e,SPD,SPD-Robot,トピック,KA Core,7e,把持と操作,部分,依頼691で２接触の摩擦上限、荷物の重さと破損限界を比べる。静止時の固定模型で、接触形状・動作中の力や実機は未対応。,coverage-spd-robot.md,21,原典照合結果は監査記録参照
