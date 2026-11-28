@@ -141,7 +141,8 @@ const chains={
   ['curriculum-se-refactoring'],
   ['curriculum-se-reliability'],
   ['curriculum-se-formal'],
-  ['curriculum-sec-foundations']
+  ['curriculum-sec-foundations'],
+  ['curriculum-sec-society']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

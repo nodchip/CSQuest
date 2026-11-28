@@ -1,3 +1,4 @@
+import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
 import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
 import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
@@ -13842,6 +13843,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("暗号を計算する部品を替えたとき、何を調べますか？",hardwareBoundariesAndTrust.observe.choices,[hardwareBoundariesAndTrust.observe.answer],"同じ名前に見える三つの保護"),operationTrial:"fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-observe"},
    {...scenario("供給元が共有資源に関わる修正を出しました。何を確認しますか？",hardwareBoundariesAndTrust.review.choices,[hardwareBoundariesAndTrust.review.answer],"保護境界の確認"),operationTrial:"fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-review"},
+  ]},
+ 'workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation':{region:'workshop',title:"欠航を伝えるために必要な連絡先だけを預かろう",goal:"集める情報と消す時期を目的ごとに選びます。",person:'lira',
+  endingAlt:"欠航した便の旅人に連絡するため、港は予約番号と連絡手段を一つ使います。使う目的と消す日も札に書けます。",
+  intro:"欠航した便の旅人に連絡するため、港は予約番号と連絡手段を一つ使います。使う目的と消す日も札に書けます。",
+  lesson:"目的限定、データ最小化、保存期間と閲覧範囲は、申込みの既定値から考えます。例えば GDPR の第5条・第25条の一部に沿う設計では、目的に必要な範囲だけを既定で扱います。",
+  scenarios:[
+   {...scenario("欠航を伝えるために、初めから何を集めますか？",ferryPrivacyPractice.observe.choices,[ferryPrivacyPractice.observe.answer],"目的と候補"),operationTrial:"fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-observe"},
+   {...scenario("通知が済み、やり取りの期限も過ぎたらどうしますか？",ferryPrivacyPractice.review.choices,[ferryPrivacyPractice.review.answer],"既定値と使い終わり"),operationTrial:"fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
