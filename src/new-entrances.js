@@ -1,3 +1,4 @@
+import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
 import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
@@ -8760,6 +8761,15 @@ export const newEntrances={
    {...scenario("次の札を取り出す三つの仕事を比べます。何が違いますか？",reviewDataStructuresAndOperations.sequence.choices,[reviewDataStructuresAndOperations.sequence.answer],"最後、先着、優先度のどれを使うか見ます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-sequence"},
    {...scenario("札を外す、節を外す、道を加える時に何を確かめますか？",reviewDataStructuresAndOperations.shapes.choices,[reviewDataStructuresAndOperations.shapes.answer],"位置の替わり方と、保つ関係を比べます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-shapes"},
    {...scenario("品名と数量を一緒に扱います。何を使って読んだり更新したりしますか？",reviewDataStructuresAndOperations.records.choices,[reviewDataStructuresAndOperations.records.answer],"項目の名前、順、操作に着目します。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-records"},
+  ]},
+ 'workshop-show-how-the-archive-solves-search-sort-and-route-tasks':{region:'workshop',title:"探す、並べる、道を選ぶ手順を使い分けられました",goal:"探索・整列・グラフの手順が保つ条件と、代表例の結果を確認しよう。",person:'lira',
+  endingAlt:"書庫で一つの札を探す係、整列済みの列を合わせる係、地図の道を確認する係が別々に作業している。",
+  intro:"書庫でどの仕事を解くかに合わせて手順を選びます。入力と途中の状態を見て、必要な結果を求めましょう。",
+  lesson:"アルゴリズムの手順を考える時は、入力が満たす条件、途中で保つ性質、求める結果を確かめます。探索では順序や枝の条件、整列では並べた部分、地図では最短で移動するか全地点を結ぶかが判断の手がかりです。",
+  scenarios:[
+   {...scenario("順不同の列、整列した列、枝のある地図から探します。どう手順を選びますか？",algorithmStepReview.search.choices,[algorithmStepReview.search.answer],"先に分かっている順序や道の条件を見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search"},
+   {...scenario("挿入する方法と、整列した列を合わせる方法はどう進みますか？",algorithmStepReview.sort.choices,[algorithmStepReview.sort.answer],"どの部分がすでに並んでいるか見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort"},
+   {...scenario("AからCへ早く行く方法と、全地点を最小費用で結ぶ方法の結果は何ですか？",algorithmStepReview.graph.choices,[algorithmStepReview.graph.answer],"何のために、どこまでの道を数えるか考えます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

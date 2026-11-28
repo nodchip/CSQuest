@@ -1,3 +1,4 @@
+import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
 import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
@@ -5500,6 +5501,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"探索の前提を調べ、手順を選ぶ",success:"構造に合う探索を決められました。",run:algorithmStepReview.search.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"二通りの代表的な整列の手順を確認する",success:"二つの手順を読み分けられました。",run:algorithmStepReview.sort.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"最短路と最小全域木を使い分ける",success:"同じ地図で違う目的の費用を求められました。",run:algorithmStepReview.graph.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-lookup":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"配列・辞書・集合の操作を合わせる",success:"三つの問いに合う操作を選べました。",run:reviewDataStructuresAndOperations.lookup.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-sequence":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"取り出す順序から構造と結果を選ぶ",success:"別々の順序を使えました。",run:reviewDataStructuresAndOperations.sequence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-shapes":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"構造ごとの状態の変化を照合する",success:"必要な参照と条件を守れました。",run:reviewDataStructuresAndOperations.shapes.run,draw:drawNoticeLogicTable},

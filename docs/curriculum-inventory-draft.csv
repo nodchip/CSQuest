@@ -620,8 +620,8 @@ AL-Foundational:トピック:Non-core:22,AL,AL-Foundational,トピック,Non-cor
 AL-Foundational:学習成果:CS Core:1,AL,AL-Foundational,学習成果,CS Core,1,各データ構造の性質と操作を説明,部分,171・174などの固定例。全構造と自由な説明は未評価。,coverage-al-foundational.md,63,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:学習成果:CS Core:1a,AL,AL-Foundational,学習成果,CS Core,1a,各データ構造の定義・性質・表現・操作を説明,ゲーム内の代替評価を検証済み,各データ構造の既存演習と、位置・キー・順序・関係の総合比較を選ぶ。自由な説明は評価外。,coverage-al-foundational.md,64,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:1b,AL,AL-Foundational,学習成果,CS Core,1b,操作による状態変化を段階的に説明,ゲーム内の代替評価を検証済み,辞書・配列・連結リスト・各種キュー・木・グラフ等で操作前後と保つ条件をたどる。自由な説明は評価外。,coverage-al-foundational.md,65,原典照合結果は監査記録参照
-AL-Foundational:学習成果:CS Core:2,AL,AL-Foundational,学習成果,CS Core,2,各アルゴリズムの動作を段階的に説明,部分,55などの固定例。全アルゴリズムと自由な説明は未評価。,coverage-al-foundational.md,66,原典照合結果は監査記録参照
-AL-Foundational:学習成果:CS Core:3,AL,AL-Foundational,学習成果,CS Core,3,各手法の代表例を適用,部分,55などの固定例。全手法や多様な入力は未評価。,coverage-al-foundational.md,67,原典照合結果は監査記録参照
+AL-Foundational:学習成果:CS Core:2,AL,AL-Foundational,学習成果,CS Core,2,各アルゴリズムの動作を段階的に説明,ゲーム内の代替評価を検証済み,CS Coreの探索・整列・グラフの検証済み個別依頼を利用し、前提・中間処理・結果を総合して選ぶ。自由な説明は評価外。,coverage-al-foundational.md,66,原典照合結果は監査記録参照
+AL-Foundational:学習成果:CS Core:3,AL,AL-Foundational,学習成果,CS Core,3,各手法の代表例を適用,ゲーム内の代替評価を検証済み,入力ごとの探索を選び、二種の整列の途中と、最短路と最小全域木の別の結果を確認する。任意の適用は評価外。,coverage-al-foundational.md,67,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:4,AL,AL-Foundational,学習成果,CS Core,4,複数の解法を作成し要件に照らし選択,部分,527で配列とリスト、912で同じ地図の建設費用と最短距離を比較。自由な設計や多様な要件は未評価。,coverage-al-foundational.md,68,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:5,AL,AL-Foundational,学習成果,CS Core,5,衝突回避と解決を説明,ゲーム内の代替評価を検証済み,キーの偏り、使用率や再ハッシュと、衝突後の置き方・削除の違いを固定例から選ぶ。自由な説明は評価外。,coverage-al-foundational.md,69,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:6,AL,AL-Foundational,学習成果,CS Core,6,効率以外の選択要因を説明,部分,980で追加領域と開発期限を固定費用と合わせて比較。保守性、実際の開発や自由な説明は未評価。,coverage-al-foundational.md,70,原典照合結果は監査記録参照
