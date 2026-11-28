@@ -21,7 +21,7 @@
 | 3 | CS Core | AI の社会的影響の概要 | 部分 | 118・457・620で公平性、データ抽出、説明を扱う。影響全体の体系的説明は未評価。 |
 | 3a | CS Core | 倫理 | 検証済み | 機会、誤りの負担、個人データの目的と異議や訂正を比較 |
 | 3b | CS Core | 公平性 | 検証済み | 支援の機会、集団別の見逃し率、候補件数との関係を比較 |
-| 3c | CS Core | 信頼と説明可能性 | 部分 | 620で Iris の２分類方式の理由を比較。実利用者の信頼は未評価。 |
+| 3c | CS Core | 信頼と説明可能性 | 検証済み | 加点の寄与と訂正後の点を追い、因果や精度を別扱いにする |
 | 3d | CS Core | 学習データの利用とプライバシー | 部分 | 457で GPT-2 の学習データ抽出の研究結果と限界を確認。実モデルの評価や対策の実装は未評価。 |
 | 3e | CS Core | 人の自律性・監督・法規制 | 部分 | 689で人の確認と自動選択を比較。法規制や実機の監督は未評価。 |
 | 3f | CS Core | 持続可能性 | 部分 | 161で仮定した電力と時間を比較。AI の学習・運用全体の影響は未評価。 |
@@ -69,3 +69,5 @@
 操作、検証、評価の範囲は[全体の数に隠れた支援の見逃しを見つけた](workshop-check-the-prediction-target-and-measure-whose-need-was-missed-audit.md)を参照。
 
 操作、検証、評価の範囲は[支援の予測が人に与える影響と見直し方を調べた](workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-audit.md)を参照。
+
+操作、検証、評価の範囲は[候補の点数が変わった理由をたどった](workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-audit.md)を参照。

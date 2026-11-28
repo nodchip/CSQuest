@@ -1,3 +1,4 @@
+import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
 import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
 import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
 import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
@@ -10385,6 +10386,15 @@ export const newEntrances={
    {...scenario("研究の17.7%と46.5%は何を比べていますか？",SupportImpactCouncil.impact.choices,[SupportImpactCouncil.impact.answer],"支援候補の構成がどう変わるか"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-impact"},
    {...scenario("支援の仕組みで誰のどんな影響を確かめますか？",SupportImpactCouncil.ethics.choices,[SupportImpactCouncil.ethics.answer],"窓口で起きる影響"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-ethics"},
    {...scenario("選ばれた理由を何とともに伝えますか？",SupportImpactCouncil.explain.choices,[SupportImpactCouncil.explain.answer],"候補に入った理由を尋ねられた"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-explain"},
+  ]},
+ 'workshop-trace-a-candidate-score-and-know-what-its-explanation-proves':{region:'workshop',title:"候補の点数が変わった理由をたどった",goal:"点数への寄与を分けて読み、説明と実際の必要性を区別してください。",person:'lira',
+  endingAlt:"候補の点数に足したり引いたりする札を、記録と見比べて説明する係",
+  intro:"評議会では、順位を示す前に、窓口の人が説明できるかを確かめます。寄せられた記録の訂正も反映します。",
+  lesson:"説明可能性は、仕組みがどんな記録でどの判断をしたかを調べる助けです。説明を信頼の根拠にするには、誤りを測った試験や、訂正・見直しの手段も必要です。",
+  scenarios:[
+   {...scenario("点数はどの項目から決まりますか？",ReviewableSupportScore.score.choices,[ReviewableSupportScore.score.answer],"窓口の順を決める点数と根拠"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-score"},
+   {...scenario("記録を訂正したら何が分かりますか？",ReviewableSupportScore.counter.choices,[ReviewableSupportScore.counter.answer],"本人が記録の誤りを申し出た"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-counter"},
+   {...scenario("何を確かめてから予測に任せますか？",ReviewableSupportScore.rely.choices,[ReviewableSupportScore.rely.answer],"人が予測の使い道を決める"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-rely"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
