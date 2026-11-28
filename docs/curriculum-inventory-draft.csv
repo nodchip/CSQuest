@@ -1848,7 +1848,7 @@ GIT-SEP:学習成果:KA Core:1,GIT,GIT-SEP,学習成果,KA Core,1,位置タグ�
 GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,未照合,対応例を要照合。,coverage-git-sep.md,29,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,未照合,法域や条件を含む議論を要照合。,coverage-git-sep.md,30,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,検証済み,複数条件の標本と反射光路を区別し、重要度標本の重みを計算,coverage-git-shading.md,9,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,部分,885で固定した光源側の経路を記録し、観察点と半径を変えて平面内の量／面積を比較。実際の光子生成・重み・反射率・放射輝度・画像は未評価。,coverage-git-shading.md,10,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,検証済み,光源からの記録と密度推定を分け、半径と面積から光量を比較,coverage-git-shading.md,10,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1c,GIT,GIT-Shading,トピック,KA Core,1c,双方向パストレーシング,部分,886で目側・光源側の部分経路を接続し遮蔽を比較、同じ道の重複と例示の重みを扱う。実際の確率密度・MIS・散乱・画像は未評価。,coverage-git-shading.md,11,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1d,GIT,GIT-Shading,トピック,KA Core,1d,メトロポリス光輸送,部分,887で４光路の対称な変化、確率による採用・不採用と定常分布を比較。実際の光路生成、非対称提案、画像の正規化や収束は未評価。,coverage-git-shading.md,12,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2a,GIT,GIT-Shading,トピック,KA Core,2a,時間とモーションブラー,部分,735で動く点の１・２・４時刻の標本平均と、８時刻から選ぶ循環運動の別例を比較。連続露光、実画像や一般の時間積分は未評価。,coverage-git-shading.md,13,原典照合結果は監査記録参照

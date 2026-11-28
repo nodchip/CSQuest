@@ -1,3 +1,4 @@
+import {WorkshopPhotonDensity} from "./workshop-record-photon-hits-and-compare-two-gather-radii.js";
 import {WorkshopPathSampleProperties} from "./workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees.js";
 import {WorkshopLaserReconstruction} from "./workshop-build-a-small-surface-from-real-laser-scan-points.js";
 import {WorkshopModelDetailTradeoffs} from "./workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs.js";
@@ -11148,6 +11149,15 @@ export const newEntrances={
    {...scenario("光の見え方を得るために、何を標本にしますか？",WorkshopPathSampleProperties.paths.choices,[WorkshopPathSampleProperties.paths.answer],"入ってくる光を、いくつかの経路で分ける"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-paths"},
    {...scenario("三つの経路の寄与の合計を、どう見積もりますか？",WorkshopPathSampleProperties.average.choices,[WorkshopPathSampleProperties.average.answer],"三つの光路の合計を推定する"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-average"},
    {...scenario("選ばれない光路や、回数を増やした場合はどうなりますか？",WorkshopPathSampleProperties.properties.choices,[WorkshopPathSampleProperties.properties.answer],"標本の偏りと回数を考える"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-properties"},
+  ]},
+ 'workshop-record-photon-hits-and-compare-two-gather-radii':{region:'workshop',title:"光の記録を近くで集め、漏れた明かりを見積もった",goal:"光を記録して探す二段階を選び、観察する円の広さと光の細部を比べてください。",person:'lira',
+  endingAlt:"石の周囲の光の点を大小の円で囲い、細い明かりを調べる工房",
+  intro:"工房で、直接見えない灯が壁を反射してつくる明かりを描きます。先に光が届いた点の記録を作り、近くの分を集めます。",
+  lesson:"フォトンマッピングは光源からたどった点を記録し、描く面の近くの記録を集めて光を見積もります。広く集めると安定しやすくなりますが、細かな分布がぼやける場合があります。",
+  scenarios:[
+   {...scenario("光を先にどこからたどって記録しますか？",WorkshopPhotonDensity.record.choices,[WorkshopPhotonDensity.record.answer],"光が届いた場所を先に記録する"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-record"},
+   {...scenario("半径１と２で見積もる密度はいくつですか？",WorkshopPhotonDensity.density.choices,[WorkshopPhotonDensity.density.answer],"観察点の近くで、光を受けた密度を見積もる"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-density"},
+   {...scenario("細かさとばらつきを調べるには何を変えますか？",WorkshopPhotonDensity.radius.choices,[WorkshopPhotonDensity.radius.answer],"細い明かりの跡を見たい"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-radius"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

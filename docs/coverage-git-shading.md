@@ -7,7 +7,7 @@
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
 | 1a | KA Core | 分布レイトレーシング・パストレーシング | 検証済み | 複数条件の標本と反射光路を区別し、重要度標本の重みを計算 |
-| 1b | KA Core | フォトンマッピング | 部分 | 885で固定した光源側の経路を記録し、観察点と半径を変えて平面内の量／面積を比較。実際の光子生成・重み・反射率・放射輝度・画像は未評価。 |
+| 1b | KA Core | フォトンマッピング | 検証済み | 光源からの記録と密度推定を分け、半径と面積から光量を比較 |
 | 1c | KA Core | 双方向パストレーシング | 部分 | 886で目側・光源側の部分経路を接続し遮蔽を比較、同じ道の重複と例示の重みを扱う。実際の確率密度・MIS・散乱・画像は未評価。 |
 | 1d | KA Core | メトロポリス光輸送 | 部分 | 887で４光路の対称な変化、確率による採用・不採用と定常分布を比較。実際の光路生成、非対称提案、画像の正規化や収束は未評価。 |
 | 2a | KA Core | 時間とモーションブラー | 部分 | 735で動く点の１・２・４時刻の標本平均と、８時刻から選ぶ循環運動の別例を比較。連続露光、実画像や一般の時間積分は未評価。 |
@@ -41,3 +41,5 @@
 関連検査は `tests/shadow-rays.test.js`、`tests/shadow-map.test.js`、`tests/ray-bounds.test.js`、`tests/area-light.test.js`、`tests/light-estimator.test.js`、`tests/path-sampling.test.js`、`tests/microfacet-mirrors.test.js`、`tests/subsurface-walk.test.js`、`tests/thin-lens-focus.test.js`、`tests/photon-map.test.js`、`tests/bidirectional-path.test.js`、`tests/metropolis-light.test.js`、`tests/spectral-metamer.test.js`、`tests/toon-shading.test.js`、`tests/render-pipeline.test.js`、`tests/depth-buffer.test.js`、`tests/hierarchical-depth.test.js`、`tests/motion-exposure.test.js`。各模型の範囲に限る。
 
 操作、検証、評価の範囲は[光の道を標本にして、届く光の量を見積もった](workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-audit.md)を参照。
+
+操作、検証、評価の範囲は[光の記録を近くで集め、漏れた明かりを見積もった](workshop-record-photon-hits-and-compare-two-gather-radii-audit.md)を参照。
