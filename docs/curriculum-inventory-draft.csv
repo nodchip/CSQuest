@@ -653,21 +653,21 @@ AL-Models:トピック:KA Core:8b,AL,AL-Models,トピック,KA Core,8b,文脈自
 AL-Models:トピック:KA Core:9,AL,AL-Models,トピック,KA Core,9,決定可能性,部分,416で停止判定を仮定した矛盾を操作。算術化や一般の問題は未評価。,coverage-al-models.md,29,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:9a,AL,AL-Models,トピック,KA Core,9a,算術化と対角化,検証済み,遷移を自然数に符号化して復元し、自身の番号を使った対角化を操作する。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,30,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:10,AL,AL-Models,トピック,KA Core,10,帰着可能性と帰着,検証済み,元の手順・入力の組を、受理集合が空かどうかを問う記述に変換する。空言語から等価性への変換も行う。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,31,原典照合結果は監査記録参照
-AL-Models:トピック:KA Core:11,AL,AL-Models,トピック,KA Core,11,チューリング機械に基づく時間計算量,部分,865の単一記号の処理と、印を複写する機械で遷移の手数を比べる。一般の機械や時間階層は未評価。,coverage-al-models.md,32,原典照合結果は監査記録参照
-AL-Models:トピック:KA Core:12,AL,AL-Models,トピック,KA Core,12,領域計算量・Savitch の定理,部分,865で決定性１帯機械の訪問マス、866で中継点分割と領域再利用を扱う。非決定性機械の一般的構成や定理の証明は未評価。,coverage-al-models.md,33,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:11,AL,AL-Models,トピック,KA Core,11,チューリング機械に基づく時間計算量,検証済み,決定性の偶奇判定の n+1 回の遷移を数え、非決定性の最長の枝と全枝列挙を区別する。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,32,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:12,AL,AL-Models,トピック,KA Core,12,領域計算量・Savitch の定理,検証済み,入力帯と作業帯を分け、構成から中継で領域を再利用する理由、PSPACE と EXP の包含を選ぶ。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,33,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13,AL,AL-Models,トピック,KA Core,13,計算モデルの等価性,部分,283・646・864で各模型の限定例を扱う。一般の等価性の証明は未評価。,coverage-al-models.md,34,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:13a,AL,AL-Models,トピック,KA Core,13a,チューリング機械と変種,検証済み,多テープの符号化と走査を選び、非決定性の枝の幅優先模倣は次の依頼で比較する。,coverage-al-models.md,35,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13b,AL,AL-Models,トピック,KA Core,13b,ラムダ計算,検証済み,スコープ・自由変数・捕捉を避けるα変換・β簡約を用いて固定式を追う。,coverage-al-models.md,36,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13c,AL,AL-Models,トピック,KA Core,13c,μ 再帰関数,検証済み,零、後者、射影と合成、原始再帰、最小化を固定例として組み、停止しない場合も扱う。,coverage-al-models.md,37,原典照合結果は監査記録参照
 AL-Models:トピック:Non-core:14,AL,AL-Models,トピック,Non-core,14,量子計算,部分,74・676・677で状態とゲートの固定例を操作。一般の計算と実機は未評価。,coverage-al-models.md,38,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:Non-core:14a,AL,AL-Models,トピック,Non-core,14a,量子力学の公準,部分,74・676・677で状態・操作・測定の限定例を比較。一般の公準と証明は未評価。,coverage-al-models.md,39,原典照合結果は監査記録参照・親子重複候補
-AL-Models:トピック:Non-core:14a-i,AL,AL-Models,トピック,Non-core,14a-i,量子状態空間,部分,74・677で固定状態の振幅を操作。一般の複素ヒルベルト空間は未評価。,coverage-al-models.md,40,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14a-ii,AL,AL-Models,トピック,Non-core,14a-ii,状態の発展,部分,74・677で固定ゲートの作用を操作。一般のユニタリー作用は未評価。,coverage-al-models.md,41,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14a-iii,AL,AL-Models,トピック,Non-core,14a-iii,状態の合成,部分,676・677で２量子ビットの固定例を比較。一般のテンソル積は未評価。,coverage-al-models.md,42,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14a-iv,AL,AL-Models,トピック,Non-core,14a-iv,測定,部分,74・676で固定状態の測定確率を比較。一般の測定は未評価。,coverage-al-models.md,43,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14b,AL,AL-Models,トピック,Non-core,14b,量子ビットの列ベクトル,部分,677で固定状態の振幅を表示。一般の複素状態は未評価。,coverage-al-models.md,44,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14c,AL,AL-Models,トピック,Non-core,14c,量子操作の行列表現,部分,677で H・X・Z・CNOT の固定例を操作。任意の行列は未評価。,coverage-al-models.md,45,原典照合結果は監査記録参照
-AL-Models:トピック:Non-core:14d,AL,AL-Models,トピック,Non-core,14d,単純な量子ゲート,部分,676・677で X と２方向の CNOT を操作。一般の状態は未評価。,coverage-al-models.md,46,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14a-i,AL,AL-Models,トピック,Non-core,14a-i,量子状態空間,検証済み,純粋状態を複素振幅の正規化した列で表し、異なる位相や基底での測定と区別する。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,40,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14a-ii,AL,AL-Models,トピック,Non-core,14a-ii,状態の発展,検証済み,複素状態に H、X、Z を作用させ、二回適用した結果と確率和を確かめる。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,41,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14a-iii,AL,AL-Models,トピック,Non-core,14a-iii,状態の合成,検証済み,二つの状態のテンソル積の四成分を求め、積状態とゲートで作るベル状態を比較する。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,42,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14a-iv,AL,AL-Models,トピック,Non-core,14a-iv,測定,検証済み,選んだ基底への複素内積から測定確率と結果に条件付けた状態を選ぶ。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,43,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14b,AL,AL-Models,トピック,Non-core,14b,量子ビットの列ベクトル,検証済み,一量子ビットの複素振幅と二量子ビットの基底順で四成分を対応づける。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,44,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14c,AL,AL-Models,トピック,Non-core,14c,量子操作の行列表現,検証済み,一量子ビットの行列が列ベクトルへ作用する例と、制御行列による成分の交換を確かめる。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,45,原典照合結果は監査記録参照
+AL-Models:トピック:Non-core:14d,AL,AL-Models,トピック,Non-core,14d,単純な量子ゲート,検証済み,Xによる成分交換と、制御の線が異なるCNOTで交換する成分の違いを読む。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,46,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:1,AL,AL-Models,学習成果,CS Core,1,各オートマトンの特徴・動作・受理を説明,部分,31・80・417・644の固定例。全機械と自由な説明は未評価。,coverage-al-models.md,52,原典照合結果は監査記録参照・親子重複候補
 AL-Models:学習成果:CS Core:1a,AL,AL-Models,学習成果,CS Core,1a,各オートマトンの定義・特徴を比較,ゲーム内の代替評価を検証済み,四つの機械で状態、山札、入力長に制限した帯、制限のない帯を比較する。[検証記録](archive-models-audit.md),coverage-al-models.md,53,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:1b,AL,AL-Models,学習成果,CS Core,1b,入力に対する動作と受理を説明,ゲーム内の代替評価を検証済み,有限状態、山札、帯の書き換え、模倣する機械の停止を順に調べ、途中と受理を区別する。[検証記録](archive-models-audit.md),coverage-al-models.md,54,原典照合結果は監査記録参照
@@ -692,12 +692,12 @@ AL-Models:学習成果:KA Core:16,AL,AL-Models,学習成果,KA Core,16,Rice の�
 AL-Models:学習成果:KA Core:17,AL,AL-Models,学習成果,KA Core,17,既知の問題からの帰着による計算不能性の証明例,ゲーム内の代替評価を検証済み,空言語の判定結果を反転すると停止を判定できる理由を、両方の例で説明する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,73,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:18,AL,AL-Models,学習成果,KA Core,18,原始・一般再帰関数と機械による実現,ゲーム内の代替評価を検証済み,整数の加算と最小化の例で各部品を選び、帯上で値と回数または候補を更新する対応を説明する。,coverage-al-models.md,74,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:19,AL,AL-Models,学習成果,KA Core,19,ラムダ計算と α・β 変換,ゲーム内の代替評価を検証済み,固定式の名前変更と代入の順を選び、二引数の選択を簡約する。,coverage-al-models.md,75,原典照合結果は監査記録参照
-AL-Models:学習成果:Non-core:20,AL,AL-Models,学習成果,Non-core,20,量子系の公準を例で説明,部分,74・676・677で固定状態と操作を比較。一般の状態と自由な説明は未評価。,coverage-al-models.md,76,原典照合結果は監査記録参照・親子重複候補
-AL-Models:学習成果:Non-core:20a,AL,AL-Models,学習成果,Non-core,20a,状態空間の公準,部分,74・677の固定された振幅。一般の状態空間は未評価。,coverage-al-models.md,77,原典照合結果は監査記録参照
-AL-Models:学習成果:Non-core:20b,AL,AL-Models,学習成果,Non-core,20b,ユニタリー発展の公準,部分,74・677の固定ゲート。一般の操作は未評価。,coverage-al-models.md,78,原典照合結果は監査記録参照
-AL-Models:学習成果:Non-core:20c,AL,AL-Models,学習成果,Non-core,20c,テンソル積による合成,部分,676・677で２量子ビットの固定例。一般の構成は未評価。,coverage-al-models.md,79,原典照合結果は監査記録参照
-AL-Models:学習成果:Non-core:20d,AL,AL-Models,学習成果,Non-core,20d,測定の確率的出力,部分,74・676で確率を比較。実機・一般の測定は未評価。,coverage-al-models.md,80,原典照合結果は監査記録参照
-AL-Models:学習成果:Non-core:21,AL,AL-Models,学習成果,Non-core,21,XNOT・CNOT の行列と列ベクトルへの作用,部分,676・677で X・CNOT の固定例を操作。任意の複素状態と自由な説明は未評価。,coverage-al-models.md,81,原典照合結果は監査記録参照
+AL-Models:学習成果:Non-core:20,AL,AL-Models,学習成果,Non-core,20,量子系の公準を例で説明,ゲーム内の代替評価を検証済み,状態、発展、合成、測定の公準を、測定する光・三つのゲート・二本の状態の操作でそれぞれ説明する選択を行う。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,76,原典照合結果は監査記録参照・親子重複候補
+AL-Models:学習成果:Non-core:20a,AL,AL-Models,学習成果,Non-core,20a,状態空間の公準,ゲーム内の代替評価を検証済み,列ベクトルの絶対値の二乗和が1になる状態を、固定された複素振幅で確かめる。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,77,原典照合結果は監査記録参照
+AL-Models:学習成果:Non-core:20b,AL,AL-Models,学習成果,Non-core,20b,ユニタリー発展の公準,ゲーム内の代替評価を検証済み,固定のゲートにより振幅が変わってもノルムが保たれる例と、ゲートを二回適用したときの結果を選ぶ。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,78,原典照合結果は監査記録参照
+AL-Models:学習成果:Non-core:20c,AL,AL-Models,学習成果,Non-core,20c,テンソル積による合成,ゲーム内の代替評価を検証済み,二つの列ベクトルの積から基底順の四成分を組にし、共有した状態を区別する。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,79,原典照合結果は監査記録参照
+AL-Models:学習成果:Non-core:20d,AL,AL-Models,学習成果,Non-core,20d,測定の確率的出力,ゲーム内の代替評価を検証済み,基底ごとの分布、条件付きの次の状態、二量子ビットで同時に読んだ分布を区別する。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,80,原典照合結果は監査記録参照
+AL-Models:学習成果:Non-core:21,AL,AL-Models,学習成果,Non-core,21,XNOT・CNOT の行列と列ベクトルへの作用,ゲーム内の代替評価を検証済み,XとCNOTが列ベクトルのどの成分を交換するかを選び、逆向きの制御と比べる。 [検証記録](curriculum-audit-al-models.md),coverage-al-models.md,81,原典照合結果は監査記録参照
 AL-SEP:トピック:CS Core:1,AL,AL-SEP,トピック,CS Core,1,社会・倫理・安全なアルゴリズム,部分,118で架空の２集団への判定を比較。実際の社会的影響や安全性全般は未評価。,coverage-al-sep.md,9,原典照合結果は監査記録参照
 AL-SEP:トピック:CS Core:2,AL,AL-SEP,トピック,CS Core,2,アルゴリズムの公平性,部分,118で集団別の３種類の割合を比較。実社会の公平性は未評価。,coverage-al-sep.md,10,原典照合結果は監査記録参照
 AL-SEP:トピック:CS Core:3,AL,AL-SEP,トピック,CS Core,3,匿名性（差分プライバシー等）,部分,196・332・333で推測を比較。196で１回の二値回答の局所差分プライバシーの確率比を調べる。実際の公開は未評価。,coverage-al-sep.md,11,原典照合結果は監査記録参照
