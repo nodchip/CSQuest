@@ -2879,7 +2879,7 @@ SE-Design:トピック:Non-core:10,SE,SE-Design,トピック,Non-core,10,クラ�
 SE-Design:トピック:Non-core:11,SE,SE-Design,トピック,Non-core,11,設計品質の測定・分析,検証済み,固定の遅延の平均100/120と停止時の4/10対10/10を計算し範囲を記録,coverage-se-design.md,34,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:12a,SE,SE-Design,トピック,Non-core,12a,最小権限,検証済み,関所で伝令と記録係の作業に必要な権限を選び、過剰な権限を与えたときと比較する。[検証記録](gate-ledger-policy-audit.md),coverage-se-design.md,35,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:12b,SE,SE-Design,トピック,Non-core,12b,安全側の初期値,検証済み,規則にない役割・操作、本人確認の失敗では許可しない設計を試す。正当な利用への影響と復旧後の再確認も扱う。[検証記録](gate-ledger-policy-audit.md),coverage-se-design.md,36,原典照合結果は監査記録参照
-SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心理的受容性,部分,916で復旧方法と本人・第三者の結果を比較。実利用者の操作や受容性は未評価。,coverage-se-design.md,37,原典照合結果は監査記録参照
+SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心理的受容性,検証済み,利用者が理解し、普段の作業に合う保護と回復操作の候補を選択,coverage-se-design.md,37,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:13,SE,SE-Design,トピック,Non-core,13,効率・信頼性・使いやすさ等のトレードオフ,検証済み,通常時、停止時、代替の鮮度の意味と利用者の理解を比較,coverage-se-design.md,38,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,ゲーム内の代替評価を検証済み,２資料から６つの関係の根拠と方式を照合する,coverage-se-design.md,44,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パラダイムを選び原則の適用を説明,ゲーム内の代替評価を検証済み,３つの目的から層を選択し、責任と依存を固定ケースに適用,coverage-se-design.md,45,原典照合結果は監査記録参照
@@ -2891,7 +2891,7 @@ SE-Design:学習成果:KA Core:7,SE,SE-Design,学習成果,KA Core,7,既存設�
 SE-Design:学習成果:KA Core:8,SE,SE-Design,学習成果,KA Core,8,提示 API のためのデータ構造を設計,ゲーム内の代替評価を検証済み,番号取得と、門を指定した順序付きの一覧を実際の計画・結果へ対応,coverage-se-design.md,51,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:9,SE,SE-Design,学習成果,KA Core,9,設計が満たす要件を特定,ゲーム内の代替評価を検証済み,固定の表から設計確定・検査済み・不足の要件を選ぶ,coverage-se-design.md,52,原典照合結果は監査記録参照
 SE-Design:学習成果:Non-core:10,SE,SE-Design,学習成果,Non-core,10,自然言語の設計をクラス図に変換,ゲーム内の代替評価を検証済み,関係、属性・操作と多重度の部品を説明から選び対応づけ,coverage-se-design.md,53,原典照合結果は監査記録参照
-SE-Design:学習成果:Non-core:11,SE,SE-Design,学習成果,Non-core,11,最小権限・安全側の初期値に沿う修正,部分,11で役割別許可、1118で初期判断を選ぶ。一般の設計修正や実装は未評価。,coverage-se-design.md,54,原典照合結果は監査記録参照
+SE-Design:学習成果:Non-core:11,SE,SE-Design,学習成果,Non-core,11,最小権限・安全側の初期値に沿う修正,ゲーム内の代替評価を検証済み,過大・未確認の権限を絞り、担当と復旧を保つ設定に修正,coverage-se-design.md,54,原典照合結果は監査記録参照
 SE-Design:学習成果:Non-core:12,SE,SE-Design,学習成果,Non-core,12,異なる品質で２設計を比較,ゲーム内の代替評価を検証済み,２案の３つの品質と使用条件、未検証の影響を選ぶ,coverage-se-design.md,55,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:1,SE,SE-Formal,トピック,Non-core,1,インターフェースの形式仕様,部分,223・243で固定の契約を比較。一般の形式仕様は未評価。,coverage-se-formal.md,11,原典照合結果は監査記録参照・親子重複候補
 SE-Formal:トピック:Non-core:1a,SE,SE-Formal,トピック,Non-core,1a,事前・事後条件,部分,223・243で固定の契約と有限の入力を比較。形式仕様の作成は未評価。,coverage-se-formal.md,12,原典照合結果は監査記録参照

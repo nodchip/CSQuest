@@ -1,3 +1,4 @@
+import {leastPrivilegeAndPsychologicalAcceptability} from "./workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use.js";
 import {measureFerryNoticeDesignQualityTradeoffs} from "./workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs.js";
 import {traceRequirementsToFerryDesignAndTests} from "./workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests.js";
 import {tripApiDataStructuresAndPersistentIndex} from "./workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.js";
@@ -13104,6 +13105,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの案の時間と停止時の結果を、どの品質と結びつけて読みますか？",measureFerryNoticeDesignQualityTradeoffs.observe.choices,[measureFerryNoticeDesignQualityTradeoffs.observe.answer],"固定の五回の待ち時間（ミリ秒）"),operationTrial:"fpl-workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs-observe"},
    {...scenario("設置する案を決める場合、どんな測定と利用の確認を行いますか？",measureFerryNoticeDesignQualityTradeoffs.review.choices,[measureFerryNoticeDesignQualityTradeoffs.review.answer],"設置前に調べる品質"),operationTrial:"fpl-workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs-review"},
+  ]},
+ 'workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use':{region:'workshop',title:"必要な権限だけを渡し、誰でも困った状態から戻れる案を選ぼう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房の予約帳は管理係だけが訂正します。旅人が問い合わせるとき、別の人の予約を知らせず自分の受付を調べられるようにします。",
+  intro:"工房の予約帳は管理係だけが訂正します。旅人が問い合わせるとき、別の人の予約を知らせず自分の受付を調べられるようにします。",
+  lesson:"安全な設計では、使う人に必要な権限だけを与え、決まった許可がない場合は拒否します。自分の仕事と保護の意味が分かり、正当な人が必要な手順で回復できるか調べます。",
+  scenarios:[
+   {...scenario("三つの役割にどこまでアクセスを認めますか？",leastPrivilegeAndPsychologicalAcceptability.observe.choices,[leastPrivilegeAndPsychologicalAcceptability.observe.answer],"役割と操作を比べる"),operationTrial:"fpl-workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use-observe"},
+   {...scenario("安全な状態から使う人が無理なく戻るには、どんな案内や手順を試しますか？",leastPrivilegeAndPsychologicalAcceptability.review.choices,[leastPrivilegeAndPsychologicalAcceptability.review.answer],"本人が困ったときの流れ"),operationTrial:"fpl-workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
