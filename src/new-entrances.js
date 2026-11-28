@@ -1,3 +1,4 @@
+import {testHarborControlEffectiveness} from "./workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions.js";
 import {engineeringProtectionTradeoff} from "./workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.js";
 import {harborThreatModel} from "./workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations.js";
 import {engineeredContactPrivacy} from "./workshop-trace-a-ferry-contact-record-through-access-correction-and-retention.js";
@@ -14251,6 +14252,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("費用９枚以内、案内80秒以内、年の期待損失６枚以下の案はどれですか？",engineeringProtectionTradeoff.observe.choices,[engineeringProtectionTradeoff.observe.answer],"最初の年の模型"),operationTrial:"fpl-workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk-observe"},
    {...scenario("Ａの導入には４日、Ｂには１日かかります。大雨まで２日しかない場合、何を決めますか？",engineeringProtectionTradeoff.review.choices,[engineeringProtectionTradeoff.review.answer],"急ぐときに変わる前提"),operationTrial:"fpl-workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk-review"},
+  ]},
+ 'workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions':{region:'workshop',title:"決めた守りが働くか、許される操作と断る操作で確かめよう",goal:"各要件を対応する保護と、結果を確かめる試験へ結びつけます。",person:'lira',
+  endingAlt:"港の掲示は一般の人が時刻を読み、当番だけが時刻を変更します。名簿は保管庫だけに置き、知らせを替えた時刻は後から確認できるようにします。",
+  intro:"港の掲示は一般の人が時刻を読み、当番だけが時刻を変更します。名簿は保管庫だけに置き、知らせを替えた時刻は後から確認できるようにします。",
+  lesson:"安全な設計では、必要な仕事と保護の条件を機能や制御に結びつけます。許可・拒否・副作用を観測し、試験で確かめた要件と未確認の要件を分けます。",
+  scenarios:[
+   {...scenario("変更の権限と、どの変更が行われたかを調べる要件に対し、何を用意しますか？",testHarborControlEffectiveness.observe.choices,[testHarborControlEffectiveness.observe.answer],"要件に対応する仕組み"),operationTrial:"fpl-workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions-observe"},
+   {...scenario("最初に試した結果を見て、どの結論を出しますか？",testHarborControlEffectiveness.review.choices,[testHarborControlEffectiveness.review.answer],"設計した試験"),operationTrial:"fpl-workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
