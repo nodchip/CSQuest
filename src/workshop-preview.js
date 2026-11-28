@@ -1,3 +1,4 @@
+import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
 import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
 import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
@@ -5634,6 +5635,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-sensor":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"ばらつきの中心が違います。平均は独立なばらつきを減らせても、その条件での偏りは校正や別の観測で確かめます。",run:CourierUncertainSensors.sensor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-slip":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"不確かさは測るときにも動くときにも生じます。命令の結果が不確かなら、車輪の回転と別の情報で位置を確認します。",run:CourierUncertainSensors.slip.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-two":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"反応ありとなしがどちらの状態でも同じ確率なので、事前の 1/2 に戻ります。不確かなままなら別の情報を取りに行きます。",run:CourierUncertainSensors.two.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-planar":{button:'workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-trial',label:"この判断を試す",success:"人形の座標での位置を回し、工房から見た人形の原点を加えます。",run:WorkshopCoordinateFrames.planar.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-space":{button:'workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-trial',label:"この判断を試す",success:"z 軸回りの回転で (x,y) が (-y,x) になり、高さは回転では変わりません。最後に三成分の平行移動を足します。",run:WorkshopCoordinateFrames.space.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-inverse":{button:'workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-trial',label:"この判断を試す",success:"逆の変換では操作を反対の順に取り消します。平行移動を引いてから逆回転します。",run:WorkshopCoordinateFrames.inverse.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
 import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
 import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
@@ -10125,6 +10126,15 @@ export const newEntrances={
    {...scenario("工房の地図で灯はどの位置ですか？",WorkshopCoordinateFrames.planar.choices,[WorkshopCoordinateFrames.planar.answer],"二次元で人形から工房の座標に直す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-planar"},
    {...scenario("高さも加わると工房で何と記録しますか？",WorkshopCoordinateFrames.space.choices,[WorkshopCoordinateFrames.space.answer],"三次元で高さも含めて位置を直す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-space"},
    {...scenario("工房の座標から人形の座標へどう戻しますか？",WorkshopCoordinateFrames.inverse.choices,[WorkshopCoordinateFrames.inverse.answer],"工房から人形の座標に戻す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-inverse"},
+  ]},
+ 'workshop-tell-measurement-noise-from-a-slip-before-moving':{region:'workshop',title:"測り違いと車輪の滑りを見分けた",goal:"測定の偏りと動作の不確かさを区別し、次に確かめる方法を示してください。",person:'lira',
+  endingAlt:"湿った車輪の跡を柱の位置と照らし、測定が食い違う模型を止めて調べる様子",
+  intro:"雨のあと、測った値がずれたり、車輪だけ回って人形が動かなかったりしました。",
+  lesson:"測定のばらつきや偏りと、作動部が命令どおりに動かないことは別々に扱います。観測の条件や独立性を確かめながら、見込みを更新し、必要なら別の観測を取ります。",
+  scenarios:[
+   {...scenario("測定値の二つのずれをどう考えますか？",CourierUncertainSensors.sensor.choices,[CourierUncertainSensors.sensor.answer],"同じ距離に置いた目印を三度測る"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-sensor"},
+   {...scenario("一歩の命令を出した後はどこにいると考えますか？",CourierUncertainSensors.slip.choices,[CourierUncertainSensors.slip.answer],"一歩の命令を出した後の位置の見込み"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-slip"},
+   {...scenario("二回の観測が食い違うとき、棚の見込みはどうなりますか？",CourierUncertainSensors.two.choices,[CourierUncertainSensors.two.answer],"棚があるか、二つの観測で確かめる"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-two"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
