@@ -1,3 +1,4 @@
+import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
 import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
 import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
 import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
@@ -8954,6 +8955,15 @@ export const newEntrances={
    {...scenario("共有する端のない道をどう選びますか？",vertexCoverApproximation.pick.choices,[vertexCoverApproximation.pick.answer],"同じ場所が二度使われない組を探します。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-pick"},
    {...scenario("作った解の4個を、最適解とどう比べますか？",vertexCoverApproximation.bound.choices,[vertexCoverApproximation.bound.answer],"二本の道の両方を、一つの目印では覆えません。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-bound"},
    {...scenario("他の地図で同じ方法を使う前に、何を調べますか？",vertexCoverApproximation.why.choices,[vertexCoverApproximation.why.answer],"どの道にも端が触れるか、下限に使った端が重ならないか見ます。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-why"},
+  ]},
+ 'workshop-reroute-earlier-flow-to-let-more-water-through':{region:'workshop',title:"水の流れを組み替え、全体の量を増やせました",goal:"途中の流れを保ちながら、増やせる経路と停める条件を選ぼう。",person:'lira',
+  endingAlt:"二人の係が小さな水路模型を見て、先に流した枝を戻し、別の流れを通している。",
+  intro:"工房の水路を、決まった容量で流します。先に流した経路が別の道を塞ぐ場合、前の流れをどう変えればよいでしょう。",
+  lesson:"反復改善では、条件を満たす途中の答えから、よりよい答えを作る操作を繰り返します。流量では、残余グラフの逆向きの辺を使って、先に選んだ流れの一部を戻せます。これによって、もとの容量を守りながら全体を増やせます。",
+  scenarios:[
+   {...scenario("最初の流れを通した後、別の経路では一部の水路が使用中です。どうしますか？",iterativeImprovementResiduals.path.choices,[iterativeImprovementResiduals.path.answer],"前の流れを組み替えられる向きも考えます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-path"},
+   {...scenario("S→B→A→Tで、逆向きのB→Aを使いました。何が変わりますか？",iterativeImprovementResiduals.reverse.choices,[iterativeImprovementResiduals.reverse.answer],"前のA→Bの流れを一つ戻せます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-reverse"},
+   {...scenario("条件のある別の問題でも、今より良くする時に何を保ちますか？",iterativeImprovementResiduals.compare.choices,[iterativeImprovementResiduals.compare.answer],"一回の変更で、元の条件が守られるか確かめます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
