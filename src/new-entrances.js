@@ -1,3 +1,4 @@
+import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
 import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
 import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
 import {WorkshopHypothesisError} from "./workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed.js";
@@ -10565,6 +10566,15 @@ export const newEntrances={
    {...scenario("手書き数字の成績はどこまで使えますか？",WorkshopLearningEthics.records.choices,[WorkshopLearningEthics.records.answer],"実際の手書き数字の記録を使う"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-records"},
    {...scenario("三種類の偏りをどんな方法で試しますか？",WorkshopLearningEthics.bias.choices,[WorkshopLearningEthics.bias.answer],"選び方、判断、表示の三つを点検する"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-bias"},
    {...scenario("配送で起きる誤りと影響をどう扱いますか？",WorkshopLearningEthics.impact.choices,[WorkshopLearningEthics.impact.answer],"自動で読んだ数字を仕事に使う"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-impact"},
+  ]},
+ 'workshop-read-a-convolution-filter-and-reuse-it-across-an-image':{region:'workshop',title:"同じ小窓を使い、絵の線と形の特徴を見つけた",goal:"窓の反応を計算し、重みを使い回す理由と、層でまとめる特徴の違いを確かめてください。",person:'lira',
+  endingAlt:"正方形の格子板に小窓を重ねて、濃淡が変わる境界を探す工房の係",
+  intro:"印章の像から、濃淡が急に変わる線を探します。同じ形がずれて現れても、小さな窓を移して見付けたいそうです。",
+  lesson:"畳み込みネットワークは同じ小さな重みの窓から、画像の各位置に特徴を作れます。反応をまとめると位置の細かい差が減り、さらに層を重ねると複数の特徴を組み合わせられます。",
+  scenarios:[
+   {...scenario("この窓ではどんな反応が出ますか？",SharedConvolutionWindows.filter.choices,[SharedConvolutionWindows.filter.answer],"小さな窓で縦に走る境界を調べる"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-filter"},
+   {...scenario("線が同じ形のまま近くへずれるとどう扱いますか？",SharedConvolutionWindows.reuse.choices,[SharedConvolutionWindows.reuse.answer],"同じ輪郭が別の場所に移った"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-reuse"},
+   {...scenario("いくつかの層を重ねると何を調べられますか？",SharedConvolutionWindows.layers.choices,[SharedConvolutionWindows.layers.answer],"最初と後ろの層で調べるもの"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-layers"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -161,7 +161,7 @@ AI-ML:トピック:KA Core:11,AI,AI-ML,トピック,KA Core,11,モデルのア�
 AI-ML:トピック:KA Core:11a,AI,AI-ML,トピック,KA Core,11a,重み付き多数決,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,54,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:12,AI,AI-ML,トピック,KA Core,12,深層学習の構造と表現,部分,依頼375で２隠れ層の固定ネットワークを操作。表現学習や一般の深層学習は未対応,coverage-ai-ml.md,55,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:KA Core:12a,AI,AI-ML,トピック,KA Core,12a,深い順伝播ネットワークの直感,検証済み,二つの入力から２中間層を順に通り、最終出力を計算する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,56,原典照合結果は監査記録参照
-AI-ML:トピック:KA Core:12b,AI,AI-ML,トピック,KA Core,12b,畳み込みネットワークの直感,部分,661で１次元の畳み込みとプーリング。一般の画像模型は未評価。,coverage-ai-ml.md,57,原典照合結果は監査記録参照
+AI-ML:トピック:KA Core:12b,AI,AI-ML,トピック,KA Core,12b,畳み込みネットワークの直感,検証済み,局所特徴、重みの共有、広い特徴への組み合わせを直感で判断,coverage-ai-ml.md,57,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:12c,AI,AI-ML,トピック,KA Core,12c,深層ネットワークで学習された特徴表現の可視化,検証済み,２中間層の活性値を座標とし、訓練前後と段の違いを散布図と数値で確認する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,58,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:12d,AI,AI-ML,トピック,KA Core,12d,生成・再帰・Transformer 等の構造,部分,459で固定 attention、457で固定の語の表。一般の構造と訓練は未評価。,coverage-ai-ml.md,59,原典照合結果は監査記録参照
 AI-ML:トピック:KA Core:13,AI,AI-ML,トピック,KA Core,13,分類・回帰の指標、混同行列、交差検証,部分,依頼118で分類の４区分と３割合、551で実測資料の４分割交差検証と別のテストを操作。一般の指標や回帰の評価は未対応,coverage-ai-ml.md,60,原典照合結果は監査記録参照・親子重複候補
@@ -209,7 +209,7 @@ AI-ML:トピック:Non-core:21d,AI,AI-ML,トピック,Non-core,21d,生成モデ�
 AI-ML:トピック:Non-core:22,AI,AI-ML,トピック,Non-core,22,深層学習の各手法,部分,依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応,coverage-ai-ml.md,102,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:22a,AI,AI-ML,トピック,Non-core,22a,深い順伝播ネットワーク,検証済み,非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,103,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22b,AI,AI-ML,トピック,Non-core,22b,ニューラル接線カーネルと訓練の理解,部分,1263で２重みの有限模型と初期接線を固定した近似を比較。無限幅極限、一般の訓練や証明は未評価。,coverage-ai-ml.md,104,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:22c,AI,AI-ML,トピック,Non-core,22c,畳み込みネットワーク,部分,661で一次元の固定重み。学習や画像全体は未評価。,coverage-ai-ml.md,105,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:22c,AI,AI-ML,トピック,Non-core,22c,畳み込みネットワーク,検証済み,３×３の画像と窓の積の和とプーリングの情報損失を判定,coverage-ai-ml.md,105,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22d,AI,AI-ML,トピック,Non-core,22d,オートエンコーダ,部分,900で２値を１値へ線形圧縮・復元し、誤差勾配による共有軸の更新と停留点を比較。非線形や一般の訓練・汎化は未評価。,coverage-ai-ml.md,106,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22e,AI,AI-ML,トピック,Non-core,22e,再帰ネットワーク,部分,901で３刻の順伝播、902で同じ重みの各刻の寄与を合計して逆伝播・更新。一般の系列、ネットワークや汎化は未評価。,coverage-ai-ml.md,107,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22f,AI,AI-ML,トピック,Non-core,22f,表現と知識転移,検証済み,学習した中間層を固定し、同じ手本と未使用の８件で二つの分類に使い、正解数を比べる。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,108,原典照合結果は監査記録参照
