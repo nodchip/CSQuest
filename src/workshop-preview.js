@@ -1,3 +1,4 @@
+import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
 import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
@@ -5414,6 +5415,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-prepare-the-benches-before-calling-more-workers-prepare":{button:'workshop-prepare-the-benches-before-calling-more-workers-trial',label:"活動が使う資源と通信を用意する",success:"部屋の容量の中で活動を準備できました。",run:prepareWorkshopWorkers.prepare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-prepare-the-benches-before-calling-more-workers-scale":{button:'workshop-prepare-the-benches-before-calling-more-workers-trial',label:"行列の件数から必要な活動数を選ぶ",success:"目標を満たす人数を決められました。",run:prepareWorkshopWorkers.scale.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-prepare-the-benches-before-calling-more-workers-settle":{button:'workshop-prepare-the-benches-before-calling-more-workers-trial',label:"容量と準備時間を含めて調整する",success:"安定した運用のために、次の測定も見ることにしました。",run:prepareWorkshopWorkers.settle.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-count-to-another-workshop-message":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信する情報と形式を選ぶ",success:"受け手が集計を始められました。",run:remoteTally.message.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-count-to-another-workshop-lost":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信の不確かな結果を区別する",success:"処理の状態を問い合わせられました。",run:remoteTally.lost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-count-to-another-workshop-retry":{button:'workshop-send-the-count-to-another-workshop-trial',label:"再送と重複実行を区別する",success:"荷を一度だけ数えて返信できました。",run:remoteTally.retry.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
 import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
@@ -7899,6 +7900,15 @@ export const newEntrances={
    {...scenario("離れた工房に荷の集計を頼みます。何を届けますか？",remoteTally.message.choices,[remoteTally.message.answer],"相手が読める情報を選びます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-message"},
    {...scenario("時間を過ぎても返信がありません。次にどうしますか？",remoteTally.lost.choices,[remoteTally.lost.answer],"依頼が届かなかった場合と、返信が失われた場合を比べます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-lost"},
    {...scenario("同じ依頼Aが二度届き、記録帳に最初の結果が残っています。何回集計しますか？",remoteTally.retry.choices,[remoteTally.retry.answer],"依頼を送った回数と、仕事をした回数を数えます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-retry"},
+  ]},
+ 'workshop-prepare-the-benches-before-calling-more-workers':{region:'workshop',title:"仕事を始める場所と人数を決められました",goal:"活動の資源と宛先を準備し、行列に応じた人数を考えよう。",person:'lira',
+  endingAlt:"計算室の担当が空いている計算席と机を確認し、受付に並ぶ依頼をもう一つの部屋へ振り分けている。",
+  intro:"依頼が増えてきたので、別の計算室にも仕事を分けます。仕事が始められるように計算席と机を確保し、結果を届ける宛先も決めましょう。",
+  lesson:"並行する活動を始めるには、処理・記憶の資源と、調整や受け渡しに必要な通信を用意します。複数の機械をまとめて使う構成では、各活動をどこに配置できるかも考えます。需要に応じて活動数を増減できても、準備時間、装置の容量、更新の頻度に制約があります。",
+  scenarios:[
+   {...scenario("一つの計算室で活動を始めます。どの準備なら資源を満たしますか？",prepareWorkshopWorkers.prepare.choices,[prepareWorkshopWorkers.prepare.answer],"二つの資源の数に加えて、通知先を確認します。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-prepare"},
+   {...scenario("受け付けた仕事が15件に増えました。平均5件以内にしたい時、何人を用意しますか？",prepareWorkshopWorkers.scale.choices,[prepareWorkshopWorkers.scale.answer],"目標と現在の件数から人数を求めます。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-scale"},
+   {...scenario("列が一時的に短くなりました。人数を調整するときに、何を考えますか？",prepareWorkshopWorkers.settle.choices,[prepareWorkshopWorkers.settle.answer],"一度の測定で動くと、短い揺れにも反応します。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-settle"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
