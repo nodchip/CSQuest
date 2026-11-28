@@ -1,3 +1,4 @@
+import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
 import {valleyBoidSteering} from "./workshop-guide-a-flock-with-three-local-steering-rules.js";
 import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
 import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
@@ -5765,6 +5766,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-center":{button:'workshop-move-a-rigid-lantern-and-calculate-its-twist-trial',label:"この判断を試す",success:"運動量の変化は力積です。重心速度の変化は2÷2。重心からの距離が0なら、回転を変える力積は0です。",run:rigidLanternImpulse.center.run,reference:rigidLanternImpulse.center.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-offset":{button:'workshop-move-a-rigid-lantern-and-calculate-its-twist-trial',label:"この判断を試す",success:"角力積は0×0−1×2＝−2。慣性モーメント3で割ります。力積が同じなら、作用点が違っても重心速度の変化は同じです。",run:rigidLanternImpulse.offset.run,reference:rigidLanternImpulse.offset.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-guide-a-flock-with-three-local-steering-rules-neighbors":{button:'workshop-guide-a-flock-with-three-local-steering-rules-trial',label:"この判断を試す",success:"近すぎる甲から離れ、近くの群れの中心に寄り、周りの速度にそろえます。三規則はそれぞれ違う情報を使います。",run:valleyBoidSteering.neighbors.run,reference:valleyBoidSteering.neighbors.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-guide-a-flock-with-three-local-steering-rules-limit":{button:'workshop-guide-a-flock-with-three-local-steering-rules-trial',label:"この判断を試す",success:"合成した大きさは√(4+2.25)＝2.5です。向きを保って2/2.5倍します。各鳥の情報を同じ時刻に読み、次の時刻の速度に反映します。",run:valleyBoidSteering.limit.run,reference:valleyBoidSteering.limit.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-network":{button:'workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-trial',label:"この判断を試す",success:"左の長さ1.5は0.5伸び、左へ2引きます。右の長さ2は1伸び、右へ4引くので合力は+2です。",run:springNetAndConstraints.network.run,reference:springNetAndConstraints.network.reference,draw:drawNoticeLogicTable},

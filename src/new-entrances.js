@@ -1,3 +1,4 @@
+import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
 import {valleyBoidSteering} from "./workshop-guide-a-flock-with-three-local-steering-rules.js";
 import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
 import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
@@ -11426,6 +11427,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一羽の鳥から見える二羽について、三つの規則はどの情報を使いますか？",valleyBoidSteering.neighbors.choices,[valleyBoidSteering.neighbors.answer],"二羽の様子を見て進路を決める鳥。自身は原点、速度は（1,0）"),operationTrial:"fpl-workshop-guide-a-flock-with-three-local-steering-rules-neighbors"},
    {...scenario("三つの変更を合計し、変えられる速さの上限2を守るにはどうしますか？",valleyBoidSteering.limit.choices,[valleyBoidSteering.limit.answer],"三つの進路変更を合成する"),operationTrial:"fpl-workshop-guide-a-flock-with-three-local-steering-rules-limit"},
+  ]},
+ 'workshop-move-a-rigid-lantern-and-calculate-its-twist':{region:'workshop',title:"ランタンのどこを押すと回るか調べよう",goal:"重心の速度と回転の速さを別々に求めます。",person:'lira',
+  endingAlt:"木枠に置いたランタンを重心と上部で押し、回り方を調べる職人",
+  intro:"台に載せたランタンを手で少し押して動かします。同じ押し方でも、押す場所によって回ったり、そのまま進んだりします。",
+  lesson:"剛体では点同士の距離を保ち、重心の移動と回転を別々に扱います。力積を質量で割ると重心速度の変化になります。作用点と力積で決まる角力積を、平面では慣性モーメントで割って角速度の変化を求めます。三次元では軸によって慣性の扱いが変わります。",
+  scenarios:[
+   {...scenario("ランタンの重心を右に押した場合、重心の速度と角速度はどう変わりますか？",rigidLanternImpulse.center.choices,[rigidLanternImpulse.center.answer],"平面で動く剛体ランタン。右がx、上がyで反時計回りを正"),operationTrial:"fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-center"},
+   {...scenario("重心より高い位置を同じ力積で押したら、どちら向きにどれだけ回りますか？",rigidLanternImpulse.offset.choices,[rigidLanternImpulse.offset.answer],"同じ強さで別の所を押す"),operationTrial:"fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-offset"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
