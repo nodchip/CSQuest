@@ -1,3 +1,4 @@
+import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
@@ -5778,6 +5779,16 @@ export const newEntrances={
    {...scenario("二つのハンドルで同じファイルを開き、一方で7を書きました。もう一方は何を読みますか？",workshopWhichCopyShouldWeReadTrials.file.choices,[workshopWhichCopyShouldWeReadTrials.file.answer],"同じ位置を読み直した場合と、手に覚えている数字を分けます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-file"},
    {...scenario("台帳を読み続けている間に、別の係が新しい数を記録しました。いつ更新後の値が見えますか？",workshopWhichCopyShouldWeReadTrials.database.choices,[workshopWhichCopyShouldWeReadTrials.database.answer],"この台帳は、一回の読取りの間は同じ版を見ます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-database"},
    {...scenario("本館の更新が分館に届いていません。どの時点で分館が新しい値を返しますか？",workshopWhichCopyShouldWeReadTrials.replicas.choices,[workshopWhichCopyShouldWeReadTrials.replicas.answer],"書いた時刻と、送った知らせが届く時刻は別です。"),operationTrial:"fpl-workshop-which-copy-should-we-read-replicas"},
+  ]},
+ 'workshop-measures-that-answer-the-question':{region:'workshop',title:"旅人の待ちと、受付がさばける件数を測る",goal:"待つ時間、処理できた量、失敗、使っている枠を別々に見よう。",person:'lira',
+  endingAlt:"工房の係が近くと遠くの合図を観察し、待ち時間と仕事の数を調べる。",
+  intro:"受付の仕組みを変えたら速くなった、と係が考えています。旅人ごとの待ちが短くなったのか、一定時間に扱える件数が増えたのかで、見る記録は違います。時間の長い人と、返事を受け取っても失敗だった人にも注意してください。",
+  lesson:"遅延は一件が終わるまでの時間、スループットは一定時間に終えた件数です。平均が等しくても、最も待った人の時間は違う場合があります。成功分の処理量、失敗率、列や使っている枠も測ると、何が速くなったかを具体的に説明できます。",
+  scenarios:[
+   {...scenario("二つの受付では、一件の平均と四件すべての終了がどう違いますか？",workshopMeasuresThatAnswerTheQuestionTrials.reception.choices,[workshopMeasuresThatAnswerTheQuestionTrials.reception.answer],"個々の待ちの平均と、最後の人が帰る時刻を分けます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-reception"},
+   {...scenario("平均が同じ受付で、待ちの長い人の時間はどう比べますか？",workshopMeasuresThatAnswerTheQuestionTrials.distribution.choices,[workshopMeasuresThatAnswerTheQuestionTrials.distribution.answer],"95%や99%が終わる時刻を順に見ます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-distribution"},
+   {...scenario("同じ10拍で、多くの人が使える結果を返したのはどちらですか？",workshopMeasuresThatAnswerTheQuestionTrials.throughput.choices,[workshopMeasuresThatAnswerTheQuestionTrials.throughput.answer],"返事の中に失敗も入っているので、成功件数を数えます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-throughput"},
+   {...scenario("旅人の待ちや新しい注文の増え方に、どの指標を使いますか？",workshopMeasuresThatAnswerTheQuestionTrials.metrics.choices,[workshopMeasuresThatAnswerTheQuestionTrials.metrics.answer],"知りたいことごとに、どの記録から答えを出せるか選びます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-metrics"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

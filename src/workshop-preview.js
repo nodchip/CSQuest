@@ -1,3 +1,4 @@
+import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
@@ -5219,6 +5220,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measures-that-answer-the-question-reception":{button:'workshop-measures-that-answer-the-question-trial',label:"一件の待ちと全件の終了を比べる",success:"二つの答えが違う場合を確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.reception.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measures-that-answer-the-question-distribution":{button:'workshop-measures-that-answer-the-question-trial',label:"応答時間の分布を比べる",success:"長い待ちを平均とは別に確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.distribution.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measures-that-answer-the-question-throughput":{button:'workshop-measures-that-answer-the-question-trial',label:"成功した件数と失敗率を分ける",success:"一拍あたりの成功と返事の内訳が分かりました。",run:workshopMeasuresThatAnswerTheQuestionTrials.throughput.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measures-that-answer-the-question-metrics":{button:'workshop-measures-that-answer-the-question-trial',label:"工房の問いごとに指標を選ぶ",success:"見る指標を工房の問いに合わせられました。",run:workshopMeasuresThatAnswerTheQuestionTrials.metrics.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-copy-should-we-read-shared":{button:'workshop-which-copy-should-we-read-trial',label:"二つのコアの写しが変わる順を追う",success:"次の読取りで古い値を使わない方法を確認しました。",run:workshopWhichCopyShouldWeReadTrials.shared.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-copy-should-we-read-file":{button:'workshop-which-copy-should-we-read-trial',label:"OSで同じファイルを読み直した記録を見る",success:"読取りを頼むことと手元に持つ値を分けられました。",run:workshopWhichCopyShouldWeReadTrials.file.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-copy-should-we-read-database":{button:'workshop-which-copy-should-we-read-trial',label:"続けた読取りと新しい読取りを比べる",success:"どの版を読んでいるか確かめられました。",run:workshopWhichCopyShouldWeReadTrials.database.run,draw:drawNoticeLogicTable},
