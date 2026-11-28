@@ -1,3 +1,4 @@
+import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
 import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
 import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
@@ -5238,6 +5239,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-which-guard-notices-what-firewall":{button:'workshop-which-guard-notices-what-trial',label:"返事と別の通信を入口で照合する",success:"どういう通信を通すか決めました。",run:workshopWhichGuardNoticesWhatTrials.firewall.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-guard-notices-what-intrusion":{button:'workshop-which-guard-notices-what-trial',label:"警報の境界と二種類の誤りを比べる",success:"警報を調べる件数も考えられました。",run:workshopWhichGuardNoticesWhatTrials.intrusion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-guard-notices-what-files":{button:'workshop-which-guard-notices-what-trial',label:"確認表の更新と隔離の結果を比べる",success:"人が確認する必要のある結果を選びました。",run:workshopWhichGuardNoticesWhatTrials.files.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-guard-notices-what-roles":{button:'workshop-which-guard-notices-what-trial',label:"三つの対策を持ち場に合わせる",success:"必要な場所で守る仕組みを選べました。",run:workshopWhichGuardNoticesWhatTrials.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-different-locks-for-different-doors-access":{button:'workshop-different-locks-for-different-doors-trial',label:"担当に必要な操作だけを許す",success:"公開の案内と内部の台帳を守れました。",run:workshopDifferentLocksForDifferentDoorsTrials.access.run,draw:drawNoticeLogicTable},
  "fpl-workshop-different-locks-for-different-doors-layers":{button:'workshop-different-locks-for-different-doors-trial',label:"媒体、起動、受付の保護をそれぞれ選ぶ",success:"守る境界を三つに分けました。",run:workshopDifferentLocksForDifferentDoorsTrials.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-different-locks-for-different-doors-boundary":{button:'workshop-different-locks-for-different-doors-trial',label:"受付で対象の権限を確かめる",success:"拒否する条件も定めました。",run:workshopDifferentLocksForDifferentDoorsTrials.boundary.run,draw:drawNoticeLogicTable},

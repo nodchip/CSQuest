@@ -3557,11 +3557,11 @@ SF-Security:トピック:CS Core:2,SF,SF-Security,トピック,CS Core,2,安全�
 SF-Security:トピック:CS Core:2a,SF,SF-Security,トピック,CS Core,2a,暗号による対策,検証済み,機密性と認証付き暗号の改変検査、署名による内容と出所の確認、通信相手と鍵を結びつける前提を実験記録で比較する。,coverage-sf-security.md,11,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:2b,SF,SF-Security,トピック,CS Core,2b,セキュリティアーキテクチャ,検証済み,本人確認・対象ごとの権限と最小権限を使い、媒体、起動、受付の異なる境界に保護の仕組みを置く。,coverage-sf-security.md,12,原典照合結果は監査記録参照
 SF-Security:トピック:KA Core:3,SF,SF-Security,トピック,KA Core,3,代表的な対策システム,部分,侵入検知・通信制御・特徴照合の固定例は子項目に記載。対策システム全般と運用は未評価。,coverage-sf-security.md,13,原典照合結果は監査記録参照・親子重複候補
-SF-Security:トピック:KA Core:3a,SF,SF-Security,トピック,KA Core,3a,侵入検知とファイアウォール,部分,依頼279で応答の履歴を用いる通信制御、280でしきい値と誤判定を比較。実際の設定や運用は未評価。,coverage-sf-security.md,14,原典照合結果は監査記録参照
-SF-Security:トピック:KA Core:3b,SF,SF-Security,トピック,KA Core,3b,ウイルス対策システム,部分,依頼280で特徴表の照合・更新と隔離、見逃し・誤警報を固定例で比較。実際の製品、検体分析、隔離からの復旧や運用全般は未評価。,coverage-sf-security.md,15,原典照合結果は監査記録参照
+SF-Security:トピック:KA Core:3a,SF,SF-Security,トピック,KA Core,3a,侵入検知とファイアウォール,検証済み,通信規則の許可と見張りの警報を、履歴・期限・正常な通信と誤警報・見逃しの模型で比較する。,coverage-sf-security.md,14,原典照合結果は監査記録参照
+SF-Security:トピック:KA Core:3b,SF,SF-Security,トピック,KA Core,3b,ウイルス対策システム,検証済み,特徴表の更新前後を比較し、隔離と担当による確認、誤警報、見逃し、動作による検査への広がりを区別する。,coverage-sf-security.md,15,原典照合結果は監査記録参照
 SF-Security:学習成果:CS Core:1,SF,SF-Security,学習成果,CS Core,1,一般的な安全上の問題と例を説明,ゲーム内の代替評価を検証済み,架空の記録から、道具の無断の変更、受付の容量不足、内容を読まれる場合の違いを選び、その影響を説明する。,coverage-sf-security.md,21,原典照合結果は監査記録参照
 SF-Security:学習成果:CS Core:2,SF,SF-Security,学習成果,CS Core,2,対策を説明,ゲーム内の代替評価を検証済み,権限、保存時や通信の暗号、起動時の検証、失敗の監視を、守る対象と目的に合わせて選ぶ。,coverage-sf-security.md,22,原典照合結果は監査記録参照
-SF-Security:学習成果:KA Core:3,SF,SF-Security,学習成果,KA Core,3,代表的な対策システムを説明,部分,依頼279・280は通信制御、侵入検知と特徴照合・隔離の模型。各システムの一般的な説明や実際の運用は未評価。,coverage-sf-security.md,23,原典照合結果は監査記録参照
+SF-Security:学習成果:KA Core:3,SF,SF-Security,学習成果,KA Core,3,代表的な対策システムを説明,ゲーム内の代替評価を検証済み,ファイアウォール、侵入検知、端末のウイルス対策に、利用する情報、判断、運用での役割を割り当てる。,coverage-sf-security.md,23,原典照合結果は監査記録参照
 SF-SEP:トピック:KA Core:1,SF,SF-SEP,トピック,KA Core,1,システムの知的財産権,未照合,ライセンスの固定例はあるが、著作権・特許等の権利そのものの体系的な教材と検証は未確認。,coverage-sf-sep.md,9,原典照合結果は監査記録参照
 SF-SEP:トピック:KA Core:2,SF,SF-SEP,トピック,KA Core,2,代表的なソフトウェアライセンス,部分,依頼269は単一ファイルの改変ソース配布で MIT と GPL-3.0 の３条件を比較。他の条項やライセンスは未評価。,coverage-sf-sep.md,10,原典照合結果は監査記録参照
 SF-SEP:トピック:KA Core:3,SF,SF-SEP,トピック,KA Core,3,コンピュータ犯罪,未照合,依頼365は架空のなりすましと別経路確認を扱うが、犯罪の構成や列挙を直接評価しない。,coverage-sf-sep.md,11,原典照合結果は監査記録参照

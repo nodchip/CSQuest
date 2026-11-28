@@ -1,3 +1,4 @@
+import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
 import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
 import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
@@ -5987,6 +5988,16 @@ export const newEntrances={
    {...scenario("受付の検査だけで、媒体の内容や新しい起動部品も守れますか？",workshopDifferentLocksForDifferentDoorsTrials.layers.choices,[workshopDifferentLocksForDifferentDoorsTrials.layers.answer],"同じ台帳に違う道から触れる場合を考えます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-layers"},
    {...scenario("本人を確認した作業係が、担当外の台帳を求めています。どう答えますか？",workshopDifferentLocksForDifferentDoorsTrials.boundary.choices,[workshopDifferentLocksForDifferentDoorsTrials.boundary.answer],"誰か分かることと、何を許されるかは別です。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-boundary"},
    {...scenario("工房で仕組みを使い続けるには、どの情報を記録して見守りますか？",workshopDifferentLocksForDifferentDoorsTrials.operations.choices,[workshopDifferentLocksForDifferentDoorsTrials.operations.answer],"調べるのに必要な情報と、秘密のままにする情報を分けます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-operations"},
+  ]},
+ 'workshop-which-guard-notices-what':{region:'workshop',title:"通す通信、警報を出す動き、隔離する札を調べる",goal:"同じ見張りでも、判断する情報と次の動きが違うことを試そう。",person:'lira',
+  endingAlt:"工房の入口の係が持ち場ごとの仕組みで記録を確認し、調べる札を別の箱に置く。",
+  intro:"工房では、正しい返事が届くよう通信の入口を決め、記録を見て警報を出す見張りも置きます。受け取った札も端末で調べます。どの仕組みが何を見て判断し、誰が結果を確かめるかを決めてください。",
+  lesson:"ファイアウォールは通信を通すか止めるかを決めます。侵入検知は観察した動きから警報を出し、担当の調査を助けます。ウイルス対策はファイルや動作を調べ、必要なら端末で隔離します。検出の方法には見逃しと誤警報があり、更新や調査に役割があります。",
+  scenarios:[
+   {...scenario("工房の依頼に対する返事だけを受け取るには、入口で何を見ますか？",workshopWhichGuardNoticesWhatTrials.firewall.choices,[workshopWhichGuardNoticesWhatTrials.firewall.answer],"依頼の記録と、その期限を見ます。"),operationTrial:"fpl-workshop-which-guard-notices-what-firewall"},
+   {...scenario("見逃しをなくしたい時、境界をどこに置くと、ほかにどんな負担が出ますか？",workshopWhichGuardNoticesWhatTrials.intrusion.choices,[workshopWhichGuardNoticesWhatTrials.intrusion.answer],"本来の例と警報の有無を突き合わせます。"),operationTrial:"fpl-workshop-which-guard-notices-what-intrusion"},
+   {...scenario("端末の確認表を更新すると、どの札の隔離が変わりますか？",workshopWhichGuardNoticesWhatTrials.files.choices,[workshopWhichGuardNoticesWhatTrials.files.answer],"隔離されたことだけで、害があるかは決めません。"),operationTrial:"fpl-workshop-which-guard-notices-what-files"},
+   {...scenario("通信を通す決まり、見張り、札の検査は、どこで使いますか？",workshopWhichGuardNoticesWhatTrials.roles.choices,[workshopWhichGuardNoticesWhatTrials.roles.answer],"何を受け取り、何を出す仕組みか見ます。"),operationTrial:"fpl-workshop-which-guard-notices-what-roles"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
