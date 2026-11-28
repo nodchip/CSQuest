@@ -427,7 +427,7 @@ AI-Search:トピック:Non-core:10c,AI,AI-Search,トピック,Non-core,10c,組�
 AI-Search:トピック:Non-core:10d,AI,AI-Search,トピック,Non-core,10d,尾根・鞍点・局所最小などの地形,検証済み,縦と横の差が異なる三地点を比較し、尾根・鞍点・谷底を見分ける。,coverage-ai-search.md,42,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:11,AI,AI-Search,トピック,Non-core,11,局所探索,検証済み,近傍だけの反復改善を試し、より悪い地点を許す方法と比較する。,coverage-ai-search.md,43,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:12,AI,AI-Search,トピック,Non-core,12,タブー探索,検証済み,直前の動きに関する有限の禁止と、最良を更新する場合の例外を選ぶ。,coverage-ai-search.md,44,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:13,AI,AI-Search,トピック,Non-core,13,A* の変種,部分,依頼369で IDA* の上限３→４→５→６と道筋の深さ優先探索を操作。SMA*・RBFS、循環や一般の性能は未評価。,coverage-ai-search.md,45,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:13,AI,AI-Search,トピック,Non-core,13,A* の変種,検証済み,IDA*の閾値更新、SMA*で外した葉の評価の伝達、RBFSで別候補の値を使う上限を固定の探索木で比較する。,coverage-ai-search.md,45,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:14,AI,AI-Search,トピック,Non-core,14,２人対戦の追加事項,部分,依頼45で有限の石取りを終局まで探索。各子項目全体は未照合。,coverage-ai-search.md,46,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:14a,AI,AI-Search,トピック,Non-core,14a,地平効果,部分,依頼44で浅い仮評価が打切りの先の不利な応手を見落とす固定例。一般の対戦や対策は未評価。,coverage-ai-search.md,47,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:14b,AI,AI-Search,トピック,Non-core,14b,定跡と終盤の解,部分,依頼45で石０〜８個の勝敗・勝てる手の表を終局から作り、対戦結果と比較。実際の定跡集や大規模な終盤表は未評価。,coverage-ai-search.md,48,原典照合結果は監査記録参照

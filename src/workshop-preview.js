@@ -1,3 +1,4 @@
+import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
 import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
 import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
 import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
@@ -5568,6 +5569,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-search-again-when-the-small-workbench-fills-ida":{button:'workshop-search-again-when-the-small-workbench-fills-trial',label:"この判断を試す",success:"IDA*では深さでなく、すでに使った費用と見積もりの和に上限をつけます。",run:memoryBoundedAStarCases.ida.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-search-again-when-the-small-workbench-fills-sma":{button:'workshop-search-again-when-the-small-workbench-fills-trial',label:"この判断を試す",success:"記憶を使い切ったら、今ある葉を評価し、外した候補の値を後で参照できるようにします。",run:memoryBoundedAStarCases.sma.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-search-again-when-the-small-workbench-fills-rbfs":{button:'workshop-search-again-when-the-small-workbench-fills-trial',label:"この判断を試す",success:"枝をあきらめる境界は、同時に比べられる別の道の値です。",run:memoryBoundedAStarCases.rbfs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-valley":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"Bは隣より良い局所最小です。Dへ行くには一度負担の増えるCを通ります。",run:ridgeLocalSearchCases.valley.run,draw:drawNoticeLogicTable},
  "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-topology":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"方向により変化を調べると、同じ高さの方向や上下が混じる地点を区別できます。",run:ridgeLocalSearchCases.topology.run,draw:drawNoticeLogicTable},
  "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-tabu":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"タブーの期間を決め、必要なら最良値を更新する動きの例外も決めます。",run:ridgeLocalSearchCases.tabu.run,draw:drawNoticeLogicTable},
