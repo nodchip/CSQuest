@@ -1,3 +1,4 @@
+import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
 import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
 import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
@@ -6033,6 +6034,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-observe":{button:'workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-trial',label:"この判断を試す",success:"両方に含まれる６人は、合計で一度だけ数えます。",run:harborOutageImpact.observe.run,reference:harborOutageImpact.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-review":{button:'workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-trial',label:"この判断を試す",success:"数えられた影響と、代替後に残る範囲と、まだ見えない影響を分けます。",run:harborOutageImpact.review.run,reference:harborOutageImpact.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-observe":{button:'workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-trial',label:"この判断を試す",success:"何をするためかを決め、必要な範囲にしぼります。",run:ferryPrivacyPractice.observe.run,reference:ferryPrivacyPractice.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-review":{button:'workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-trial',label:"この判断を試す",success:"通常の設定で必要以上に見えないようにします。使う目的が変わるときは別に確認します。",run:ferryPrivacyPractice.review.run,reference:ferryPrivacyPractice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-observe":{button:'workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-trial',label:"この判断を試す",success:"処理を速めること、越えられる境界、間接に見えるものは別です。",run:hardwareBoundariesAndTrust.observe.run,reference:hardwareBoundariesAndTrust.observe.reference,draw:drawNoticeLogicTable},

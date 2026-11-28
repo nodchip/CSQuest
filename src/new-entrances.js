@@ -1,3 +1,4 @@
+import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
 import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
 import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
@@ -13851,6 +13852,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("欠航を伝えるために、初めから何を集めますか？",ferryPrivacyPractice.observe.choices,[ferryPrivacyPractice.observe.answer],"目的と候補"),operationTrial:"fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-observe"},
    {...scenario("通知が済み、やり取りの期限も過ぎたらどうしますか？",ferryPrivacyPractice.review.choices,[ferryPrivacyPractice.review.answer],"既定値と使い終わり"),operationTrial:"fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-review"},
+  ]},
+ 'workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting':{region:'workshop',title:"港の受付が止まったとき、困った人の数を重複なく数えよう",goal:"重複を除いて人数を数え、代替手段で届く相手を見つけます。",person:'lira',
+  endingAlt:"欠航の確認と代わりの便の予約が、一時できなくなりました。両方を使おうとした人もいます。",
+  intro:"欠航の確認と代わりの便の予約が、一時できなくなりました。両方を使おうとした人もいます。",
+  lesson:"影響を数えるときは、何を一件と数えるかを決め、重複を除きます。代替で用を足せた人と未確認の人、記録に現れにくい影響まで分けます。",
+  scenarios:[
+   {...scenario("どちらかの受付を使えなかった人は何人ですか？",harborOutageImpact.observe.choices,[harborOutageImpact.observe.answer],"窓口別と重複"),operationTrial:"fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-observe"},
+   {...scenario("紙の窓口で14人が用を足せました。何が言えますか？",harborOutageImpact.review.choices,[harborOutageImpact.review.answer],"代替と未把握"),operationTrial:"fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

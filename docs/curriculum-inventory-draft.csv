@@ -3241,14 +3241,14 @@ SEC-Governance:学習成果:KA Core:5,SEC,SEC-Governance,学習成果,KA Core,5,
 SEC-Governance:学習成果:KA Core:6,SEC,SEC-Governance,学習成果,KA Core,6,法的要件に基づく漏えい通知方針の議論・実施,部分,1270で架空の期限と初報・補足を操作。実法令、実際の通知や自由な議論は未評価。,coverage-sec-governance.md,25,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:7,SEC,SEC-Governance,学習成果,KA Core,7,クラウド委託のリスクと利点,部分,1269で２契約の担当、設定・控え・停止を比較。実サービス、契約や一般のリスクは未評価。,coverage-sec-governance.md,26,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:1,SEC,SEC-SEP,トピック,CS Core,1,プライバシーの原則と実践,検証済み,目的限定、最小化、通知・閲覧、保存と廃棄を選択,coverage-sec-sep.md,9,原典照合結果は監査記録参照
-SEC-SEP:トピック:CS Core:2,SEC,SEC-SEP,トピック,CS Core,2,安全性・プライバシーの破綻による社会的影響,部分,362で架空の窓口停止と申請予定を比較。実社会への影響は未評価。,coverage-sec-sep.md,10,原典照合結果は監査記録参照
+SEC-SEP:トピック:CS Core:2,SEC,SEC-SEP,トピック,CS Core,2,安全性・プライバシーの破綻による社会的影響,検証済み,利用不可と間接的な影響、代替手段が届かない割合と未把握を区別,coverage-sec-sep.md,10,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:3,SEC,SEC-SEP,トピック,CS Core,3,セキュリティ・プライバシーの法令・規制,部分,1113で GDPR 適用を仮定したデータ最小化と初期設定、1191で３原則を比較。適用判断、法令全体と他法域は未評価。,coverage-sec-sep.md,11,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:4,SEC,SEC-SEP,トピック,CS Core,4,安全設計・プライバシーと職業倫理、倫理的な調査,部分,360で欠陥の確認と報告を操作。実際の設計や調査は未評価。,coverage-sec-sep.md,12,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:5,SEC,SEC-SEP,トピック,KA Core,5,設計段階からのセキュリティ,部分,328で固定の脅威と対策、1316で固定業務に必要な権限と目的判別の限界を比較。一般の設計は未評価。,coverage-sec-sep.md,13,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:6,SEC,SEC-SEP,トピック,KA Core,6,設計段階からのプライバシー,部分,194・352で収集範囲を比較。一般の実装は未評価。,coverage-sec-sep.md,14,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:7,SEC,SEC-SEP,トピック,KA Core,7,悪意ある AI・機械学習と安全・プライバシー,部分,1196で架空の声と画像について来歴・別経路・文脈を比較。実際の合成検出やプライバシー影響の網羅は未評価。,coverage-sec-sep.md,15,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:8,SEC,SEC-SEP,トピック,KA Core,8,IoT 等の新技術が社会の安全・プライバシーに与える影響,部分,352で室内情報収集の固定例。実社会と技術全般は未評価。,coverage-sec-sep.md,16,原典照合結果は監査記録参照
-SEC-SEP:学習成果:CS Core:1,SEC,SEC-SEP,学習成果,CS Core,1,システムの安全性破綻による影響を計算,部分,362で停止した２窓口の申請予定20件を集計。原因や被害人数は未確定。,coverage-sec-sep.md,22,原典照合結果は監査記録参照
+SEC-SEP:学習成果:CS Core:1,SEC,SEC-SEP,学習成果,CS Core,1,システムの安全性破綻による影響を計算,ゲーム内の代替評価を検証済み,27+18−6=39人、代替14人を引いた25人を別に集計し、未計測を判断,coverage-sec-sep.md,22,原典照合結果は監査記録参照
 SEC-SEP:学習成果:CS Core:2,SEC,SEC-SEP,学習成果,CS Core,2,安全に関する法に適合するシステムを構築,部分,1319で FDA の対象医療機器に関する一部要件を参考に、架空の部品一覧・更新・監視・連絡を操作。1320で版の異なる３灯台を巡り、模型の更新・代替・点検を行う。実システム構築・法令適合や全要件は未評価。,coverage-sec-sep.md,23,原典照合結果は監査記録参照
 SEC-SEP:学習成果:CS Core:3,SEC,SEC-SEP,学習成果,CS Core,3,プライバシー規制を適用して設計,ゲーム内の代替評価を検証済み,GDPR 5条・25条の一部を模した場面で、既定の範囲と必要な情報を選ぶ,coverage-sec-sep.md,24,原典照合結果は監査記録参照
 SEC-SEP:学習成果:KA Core:4,SEC,SEC-SEP,学習成果,KA Core,4,法令に適合しないシステムの法的影響を評価,未照合,対応教材を要照合。,coverage-sec-sep.md,25,原典照合結果は監査記録参照
