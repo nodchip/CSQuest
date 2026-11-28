@@ -1,3 +1,4 @@
+import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
@@ -7879,6 +7880,15 @@ export const newEntrances={
    {...scenario("西の係が新しい窓口に移ります。西の荷の知らせを届けるには何を変えますか？",workerAddresses.role.choices,[workerAddresses.role.answer],"同じ担当と変わる届け先を分けて考えます。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-role"},
    {...scenario("東西二つの処理は、一つの Node.js プロセスで動きます。どう区別しますか？",workerAddresses.worker.choices,[workerAddresses.worker.answer],"同じ値を持つ識別子だけでは区別できません。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-worker"},
    {...scenario("門番とセンサーが到着を知らせます。受け手の処理とどう区別しますか？",workerAddresses.boundary.choices,[workerAddresses.boundary.answer],"発信元と、その入力を受けて動く活動を見ます。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-boundary"},
+  ]},
+ 'workshop-share-four-jobs-between-two-benches':{region:'workshop',title:"二つの台で四つの仕事を進められました",goal:"待ち列を使い、台の数と仕事の終わる時刻を比べよう。",person:'lira',
+  endingAlt:"二つの作業台で係が手を動かし、残る仕事札を手前の受け付け役が並べている。",
+  intro:"四枚の仕事札に必要な時間が書かれています。台が空くたびに、列の先頭から次の仕事を渡しましょう。",
+  lesson:"少数の実行装置でも、仕事を切り替えたり、空いた装置に次の仕事を渡したりして複数の活動を進められます。並行に進む活動の数と、同時に物理的に動く活動の数は区別します。仕事の長さ、割当て、切替え時間が全体の完了時刻に影響します。",
+  scenarios:[
+   {...scenario("二つの台が空いています。最初にどの札を渡しますか？",twoBenchJobs.assign.choices,[twoBenchJobs.assign.answer],"列の先頭から順に割り当てます。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-assign"},
+   {...scenario("空くたびに次の札を渡すと、全体はいつ終わりますか？",twoBenchJobs.finish.choices,[twoBenchJobs.finish.answer],"最後に終わる仕事を探します。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-finish"},
+   {...scenario("一つの装置でも、複数の仕事を進行中にできます。何を区別しますか？",twoBenchJobs.time.choices,[twoBenchJobs.time.answer],"同じ瞬間に装置が処理できる仕事の数を考えます。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-time"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

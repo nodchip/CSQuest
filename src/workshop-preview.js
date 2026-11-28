@@ -1,3 +1,4 @@
+import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
@@ -5412,6 +5413,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-four-jobs-between-two-benches-assign":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"空いた台へ順に割り当てる",success:"二つの台が作業を始めました。",run:twoBenchJobs.assign.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-four-jobs-between-two-benches-finish":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"条件ごとの完了時刻を求める",success:"最後に終わる台を確認できました。",run:twoBenchJobs.finish.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-four-jobs-between-two-benches-time":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"並行動作と物理的な同時実行を区別する",success:"進行中と同時に実行中の違いを説明できました。",run:twoBenchJobs.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-role":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"担当と届け先の対応を設定する",success:"移動した係にも届けられました。",run:workerAddresses.role.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-worker":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"一つのプロセスにある活動を識別する",success:"二つの活動を識別できました。",run:workerAddresses.worker.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-which-worker-and-address-to-use-boundary":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"外部主体とプログラム内の活動を区別する",success:"発信元の種類と受け手を整理できました。",run:workerAddresses.boundary.run,draw:drawNoticeLogicTable},

@@ -2733,7 +2733,7 @@ PDC-Programs:トピック:CS Core:1b,PDC,PDC-Programs,トピック,CS Core,1b,�
 PDC-Programs:トピック:CS Core:1c,PDC,PDC-Programs,トピック,CS Core,1c,独立性・可換性・前提,検証済み,結果を共有しない二作業は順序を入れ替えられ、合流の前提は残る。港の小計も二つの順で試す。,coverage-pdc-programs.md,13,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1d,PDC,PDC-Programs,トピック,CS Core,1d,必要な順序を保証・不要な順序を緩和,検証済み,荷札と点検の前提を分け、片方を待つ開始、両方を待つ出発、中止と成功の分岐を操作する。,coverage-pdc-programs.md,14,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2a,PDC,PDC-Programs,トピック,CS Core,2a,場所・装置・外部主体,検証済み,人、外部装置、プログラム内の活動と場所ごとの仕事を分類する。,coverage-pdc-programs.md,15,原典照合結果は監査記録参照
-PDC-Programs:トピック:CS Core:2b,PDC,PDC-Programs,トピック,CS Core,2b,少数の処理装置による並行動作,部分,53で複数仕事の切替えを操作。一般の仮想化・実装は未評価。,coverage-pdc-programs.md,16,原典照合結果は監査記録参照
+PDC-Programs:トピック:CS Core:2b,PDC,PDC-Programs,トピック,CS Core,2b,少数の処理装置による並行動作,検証済み,固定時間の4活動を台数1、2、4で比較し、装置の切替えと同時実行を区別する。,coverage-pdc-programs.md,16,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2c,PDC,PDC-Programs,トピック,CS Core,2c,場所と主体の識別,検証済み,役割、移転した窓口、同一プロセス内の別スレッドと識別子の範囲を扱う。,coverage-pdc-programs.md,17,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2d,PDC,PDC-Programs,トピック,CS Core,2d,場所をまたぐ通信,部分,129で固定の通信を操作。一般の媒体と実通信は未評価。,coverage-pdc-programs.md,18,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:3a,PDC,PDC-Programs,トピック,CS Core,3a,活動の設定・資源と通信の準備,部分,1116で手動準備と管理役への依頼を比べ、資源不足・再調整・通信路・返却を操作。実環境の設定や管理は未評価。,coverage-pdc-programs.md,19,原典照合結果は監査記録参照
