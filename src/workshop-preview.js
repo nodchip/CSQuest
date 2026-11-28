@@ -1,3 +1,4 @@
+import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
 import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
 import {responsiveMapAcrossPlatforms,drawResponsiveGateLayout} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
 import {lanternRegisterArchitectureComparison} from "./workshop-choose-an-architecture-for-two-views-of-a-lantern-register.js";
@@ -5887,6 +5888,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-observe":{button:'workshop-let-travelers-co-design-a-notice-and-share-decisions-trial',label:"この判断を試す",success:"参加型設計では利用する人が設計過程の判断に関わります。共同設計では関係者が経験や技術を持ち寄って解決案を作ります。",run:coDesignACommunityRouteNotice.observe.run,reference:coDesignACommunityRouteNotice.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-review":{button:'workshop-let-travelers-co-design-a-notice-and-share-decisions-trial',label:"この判断を試す",success:"提案の理由を比べ、参加できなかった条件も調べ、どこを誰と決めたかを残します。",run:coDesignACommunityRouteNotice.review.run,reference:coDesignACommunityRouteNotice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-observe":{button:'workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-trial',label:"この判断を試す",success:"途中で通信が止まると、入力できても受け手には届きません。下書き、保留、公開版と時刻を区別します。",run:asyncRouteNoticeSynchronization.observe.run,reference:asyncRouteNoticeSynchronization.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-review":{button:'workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-trial',label:"この判断を試す",success:"同期には送信、確認、衝突、再確認の状態があり、非同期の操作では結果がいつ出るかを伝えます。",run:asyncRouteNoticeSynchronization.review.run,reference:asyncRouteNoticeSynchronization.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-observe":{button:'workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-trial',label:"この判断を試す",success:"配置の違いと、同じ目的のために必要な情報・操作を分けます。狭い場合は折り返しや順序を確かめます。",run:responsiveMapAcrossPlatforms.observe.run,reference:responsiveMapAcrossPlatforms.observe.reference,draw:drawResponsiveGateLayout},

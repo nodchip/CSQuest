@@ -1,3 +1,4 @@
+import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
 import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
 import {responsiveMapAcrossPlatforms} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
 import {lanternRegisterArchitectureComparison} from "./workshop-choose-an-architecture-for-two-views-of-a-lantern-register.js";
@@ -12537,6 +12538,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("通信が切れている間、下書きと共有した案内をどう表示しますか？",asyncRouteNoticeSynchronization.observe.choices,[asyncRouteNoticeSynchronization.observe.answer],"通信を失った端末にある状態"),operationTrial:"fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-observe"},
    {...scenario("通信が戻り二つの内容が食い違ったら、どう進めますか？",asyncRouteNoticeSynchronization.review.choices,[asyncRouteNoticeSynchronization.review.answer],"再びつながった時の場面"),operationTrial:"fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-review"},
+  ]},
+ 'workshop-let-travelers-co-design-a-notice-and-share-decisions':{region:'workshop',title:"いつも案内を使う人と、問題と改善案を一緒に決めよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"旅人が閉鎖の記録と到着の知らせを見られるようにします。工房の担当と使う人が、それぞれの経験を持ち寄ります。",
+  intro:"旅人が閉鎖の記録と到着の知らせを見られるようにします。工房の担当と使う人が、それぞれの経験を持ち寄ります。",
+  lesson:"参加型設計では、使う人が問題の取り上げ方、案の作成、評価と意思決定に関わります。共同設計では異なる経験を持つ人が一緒に解決案を作ります。参加の方法を増やし、誰の提案がどう反映されたかを共有します。",
+  scenarios:[
+   {...scenario("参加型・共同設計では、旅人にいつ何へ関わってもらいますか？",coDesignACommunityRouteNotice.observe.choices,[coDesignACommunityRouteNotice.observe.answer],"設計のどこに関われるか"),operationTrial:"fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-observe"},
+   {...scenario("異なる案が出たとき、どう理由を比べて決めますか？",coDesignACommunityRouteNotice.review.choices,[coDesignACommunityRouteNotice.review.answer],"違う案が出た時の試行"),operationTrial:"fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

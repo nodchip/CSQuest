@@ -2015,8 +2015,8 @@ HCI-Design:トピック:KA Core:4a,HCI,HCI-Design,トピック,KA Core,4a,ソフ
 HCI-Design:トピック:KA Core:4b,HCI,HCI-Design,トピック,KA Core,4b,複数プラットフォーム向け設計,検証済み,幅の異なる実際のレイアウト、文の順序と同じ用件、機能不足の代替を検証,coverage-hci-design.md,25,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:4c,HCI,HCI-Design,トピック,KA Core,4c,同期に関する設計,検証済み,２地点の版と確認応答、非同期の状態表示と衝突を扱う,coverage-hci-design.md,26,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:5,HCI,HCI-Design,トピック,KA Core,5,設計過程,部分,参加型・共同設計・ダブルダイヤモンドと発散収束は子を参照。実際の共同設計は未評価。,coverage-hci-design.md,27,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:トピック:KA Core:5a,HCI,HCI-Design,トピック,KA Core,5a,参加型設計,部分,359 で架空の声を基に試作を比較。実際の参加型設計は未評価。,coverage-hci-design.md,28,原典照合結果は監査記録参照
-HCI-Design:トピック:KA Core:5b,HCI,HCI-Design,トピック,KA Core,5b,共同設計,部分,359 は固定された声と選択肢。実際の共同設計は未評価。,coverage-hci-design.md,29,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:5a,HCI,HCI-Design,トピック,KA Core,5a,参加型設計,検証済み,当初の課題、評価や選択の判断から当事者が参加する案を選択,coverage-hci-design.md,28,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:5b,HCI,HCI-Design,トピック,KA Core,5b,共同設計,検証済み,複数の使い手が違う理由を持ち寄り、案の作成と比較を行う方法を選ぶ,coverage-hci-design.md,29,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:5c,HCI,HCI-Design,トピック,KA Core,5c,ダブルダイヤモンド,部分,823 で３人の声を聞き、課題を選び、４案を試して選択。架空の反応であり実際の共同設計や一般の過程は未評価。,coverage-hci-design.md,30,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:5d,HCI,HCI-Design,トピック,KA Core,5d,発散と収束,部分,823 で視点と案を広げ、課題と解決案を絞り、見直しを振り返る。自由な発想や実利用者の研究は未評価。,coverage-hci-design.md,31,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:6,HCI,HCI-Design,トピック,KA Core,6,インタラクション技法,部分,入出力・GUI・コントローラ・触覚・ハードウェア・エラー処理は子を参照。一部未照合。,coverage-hci-design.md,32,原典照合結果は監査記録参照・親子重複候補
