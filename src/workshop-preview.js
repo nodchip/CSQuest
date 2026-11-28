@@ -1,3 +1,4 @@
+import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
@@ -5295,6 +5296,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-align-two-maps-before-opening-a-box-address":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"二段階で求めた番地を照合する",success:"同じ仮想番地を別の物理枠へつなげました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.address.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-align-two-maps-before-opening-a-box-rights":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"書込みを決める二つの条件を確認する",success:"二つの管理の範囲を分けました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-align-two-maps-before-opening-a-box-devices":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"仮想の装置と実機の関係を選ぶ",success:"使っている装置の見え方を区別しました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-align-two-maps-before-opening-a-box-hardware":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"ゲストの実行、変換、通知の支援を選ぶ",success:"仮想化を支える仕組みと管理の費用を整理しました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-the-power-it-needs-kernels":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"二種類の道具が動く条件を調べる",success:"道具に必要な環境を用意できました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-the-power-it-needs-capacity":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"仕事を配分した結果を照合する",success:"負荷が増えた時の進み方を比較しました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-the-power-it-needs-limits":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"三つの保護と配分を選ぶ",success:"守る範囲と使える資源を区別しました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.limits.run,draw:drawNoticeLogicTable},

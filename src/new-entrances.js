@@ -1,3 +1,4 @@
+import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
@@ -6615,6 +6616,16 @@ export const newEntrances={
    {...scenario("Bの仕事が増えても、Aが二件を終えるにはどう配分しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.answer],"同じ四枠で、Bが休む場合と仕事が多い場合を比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-capacity"},
    {...scenario("別の工房に見えるものと、使える時間はどう管理しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.limits.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.limits.answer],"名前や記憶、許可、CPU時間を分けます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-limits"},
    {...scenario("工房ごとに、どんな場合に仮想機械やコンテナを選びますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.selection.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.selection.answer],"必要なカーネル、保守するもの、使う資源を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-selection"},
+  ]},
+ 'workshop-align-two-maps-before-opening-a-box':{region:'workshop',title:"二枚の地図を合わせて、工房ごとに別の棚を使う",goal:"番地と装置の対応を二段階で調べ、仮想化を支える機能を選ぼう。",person:'lira',
+  endingAlt:"工房で仲間が二枚の地図を重ね、同じ番号でも別の棚を安全に開いている。",
+  intro:"二つの工房が同じ番号の棚を持ちますが、一つの建物の別の場所に置きたいそうです。工房の中の地図と、建物全体で使う地図を重ね、案内どおりに記録や装置を使えるか調べましょう。",
+  lesson:"仮想化する側は、ゲストの物理番地から実機の物理番地への対応と、ゲストに使わせる仮想の装置を用意します。CPUの支援で普通の命令や二段階の番地変換を進め、必要な操作だけを管理側で扱えます。",
+  scenarios:[
+   {...scenario("二つの工房の仮想番地670は、実機のどこを指しますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.address.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.address.answer],"ゲスト内で414になってから、実機の枠を調べます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-address"},
+   {...scenario("ゲストが書くことを許したページでも、どこで止まる場合がありますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.answer],"二段階の許可をそれぞれ調べます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-rights"},
+   {...scenario("同じ仮想の装置に見える場合、実機では何が仕事を受け持ちますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.answer],"ゲストに見せる操作と、実機が使うものを分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-devices"},
+   {...scenario("CPUや共有のキューが支えると、どの仕事を減らせますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.answer],"そのまま進める操作と、管理が必要な操作を分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-hardware"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
