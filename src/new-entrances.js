@@ -1,3 +1,4 @@
+import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
@@ -6538,6 +6539,16 @@ export const newEntrances={
    {...scenario("どの種類の書庫を使うと、近くの記録、遠い記録、作業中の記録を読めますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.answer],"どこからデータを取り、どう見せるか考えます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-styles"},
    {...scenario("同じように開いたファイル、パイプ、装置は同じものですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.answer],"Windowsで調べた種類と、実行した操作を見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-interfaces"},
    {...scenario("書庫を取り外す前に、どんな状態を確かめますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.answer],"名前を探す入口、既に開いた参照、保存を待つ書込みを見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-vfs"},
+  ]},
+ 'workshop-save-an-older-version-in-a-separate-place':{region:'workshop',title:"新しい記録と、以前の台帳を取り戻せる写しを残す",goal:"記録の置き方を装置に合わせ、版と外の写しを使い分けよう。",person:'lira',
+  endingAlt:"工房の仲間が新旧の台帳の版を照合し、一組の写しを離れた棚へ移している。",
+  intro:"書庫の回転する記録台を、別の装置へ入れ替えます。今までの場所の決め方で仕事が進むでしょうか。古い記録に戻れるようにしながら、装置が壊れた場合の写しも作りましょう。",
+  lesson:"ファイルシステムには、名前の探索、内容の配置、版の保持などを支える構造があります。磁気ディスクで効果が大きい連続配置でも、装置の特性によって費用は異なります。古い版のスナップショットと、障害時に別の保存先から戻すバックアップは、守る範囲を考えて使います。",
+  scenarios:[
+   {...scenario("四ページを続けて読むとき、配置の違いが効いた装置はどれですか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.layout.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.layout.answer],"位置を動かす費用がある場合と、移動の費用を置かない場合を比べます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-layout"},
+   {...scenario("名前を探し、本文を読み、以前の版が必要なとき、どの情報を見ますか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.answer],"名前、実体の位置、版を残す範囲を分けます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-structures"},
+   {...scenario("バックアップした後に台帳を更新すると、二つに何が残りますか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.answer],"保存した時点の値と今の値を実験で比べます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-backup"},
+   {...scenario("装置が壊れた場合も以前の台帳を使うには、どんな写しが必要ですか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.requirements.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.requirements.answer],"同じ装置の版と、別の場所から戻せる写しを分けます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-requirements"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

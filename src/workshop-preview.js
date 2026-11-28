@@ -1,3 +1,4 @@
+import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
@@ -5288,6 +5289,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-save-an-older-version-in-a-separate-place-layout":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"連続と分散の費用を照合する",success:"装置が変わると見直す費用を確認しました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.layout.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-an-older-version-in-a-separate-place-structures":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"検索、配置、版を管理する構造を選ぶ",success:"ファイルシステムの三つの役割を分けました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-an-older-version-in-a-separate-place-backup":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"保存した値と現在の値を読み直す",success:"別に保存した記録と、今の更新を区別できました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-an-older-version-in-a-separate-place-requirements":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"版を残す場所と障害への備えを決める",success:"必要な時点へ戻れる保存方法を選びました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.requirements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-open-different-shelves-through-one-place-partition":{button:'workshop-open-different-shelves-through-one-place-trial',label:"領域の分割から書庫をつなぐまでを分ける",success:"物理装置と、名前を付けて使う仕組みを整理しました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-open-different-shelves-through-one-place-styles":{button:'workshop-open-different-shelves-through-one-place-trial',label:"四種類の接続を使い分ける",success:"仕事に合う接続先を選べました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-open-different-shelves-through-one-place-interfaces":{button:'workshop-open-different-shelves-through-one-place-trial',label:"三つの開いた参照を照合する",success:"共通の窓口と対象の種類を分けました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.run,draw:drawNoticeLogicTable},

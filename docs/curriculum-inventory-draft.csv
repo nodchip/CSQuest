@@ -2406,16 +2406,16 @@ NC-SingleHop:学習成果:KA Core:4,NC,NC-SingleHop,学習成果,KA Core,4,Ether
 NC-SingleHop:学習成果:KA Core:5,NC,NC-SingleHop,学習成果,KA Core,5,スイッチングを説明,検証済み,自由な説明に代えて、学習するアドレスと転送先、タグ処理、転送を止める口を選ぶ。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,24,原典照合結果は監査記録参照
 NC-SingleHop:学習成果:KA Core:6,NC,NC-SingleHop,学習成果,KA Core,6,LAN トポロジーの一種を説明,検証済み,自由な説明に代えて、端末から通る層を並べ、故障と負荷による影響を予測する。[確認記録](endgame-campus-lan-audit.md),coverage-nc-single-hop.md,25,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:1,OS,OS-Advanced-Files,トピック,KA Core,1,分割、マウント、仮想ファイルシステム,検証済み,物理範囲、ファイルシステム、名前空間へのマウントを分け、共通のVFSの処理と個別実装への依頼を比べる。,coverage-os-advanced-files.md,9,原典照合結果は監査記録参照
-OS-Advanced-Files:トピック:KA Core:2,OS,OS-Advanced-Files,トピック,KA Core,2,深い実装技術,部分,77で名前と実体、290でスナップショット、736で管理情報の記録と再適用。一般のファイルシステム実装は未評価。,coverage-os-advanced-files.md,10,原典照合結果は監査記録参照
+OS-Advanced-Files:トピック:KA Core:2,OS,OS-Advanced-Files,トピック,KA Core,2,深い実装技術,検証済み,名前の索引、エクステント、書込み時の複製で過去の版を保持する仕組み、別のファイルへの整合性あるバックアップを比較する。,coverage-os-advanced-files.md,10,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:3,OS,OS-Advanced-Files,トピック,KA Core,3,メモリマップトファイル,部分,292と977で共有・私的な対応領域、ページ境界と同期を固定例で比較。実 API や実装は未評価。,coverage-os-advanced-files.md,11,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:4,OS,OS-Advanced-Files,トピック,KA Core,4,特殊目的ファイルシステム,部分,745でプロセス状態を表す疑似ファイルと一時ファイルを永続的な保存と比較。ほかの特殊用途、実 API や実装は未評価。,coverage-os-advanced-files.md,12,原典照合結果は監査記録参照
-OS-Advanced-Files:トピック:KA Core:5,OS,OS-Advanced-Files,トピック,KA Core,5,名前、検索、アクセス、バックアップ,部分,77・181・290で参照や復元の固定例。実際の名前空間やバックアップ管理は未評価。,coverage-os-advanced-files.md,13,原典照合結果は監査記録参照
+OS-Advanced-Files:トピック:KA Core:5,OS,OS-Advanced-Files,トピック,KA Core,5,名前、検索、アクセス、バックアップ,検証済み,名前の変更と索引、内容へのアクセス、保存時点のファイルと現在の記録、別の装置へ保管する理由をつなげる。,coverage-os-advanced-files.md,13,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:6a,OS,OS-Advanced-Files,トピック,KA Core,6a,ジャーナリング,部分,736で管理情報の確定記録と再適用。実ファイルシステムのログ形式、順序保証や同時更新は未評価。,coverage-os-advanced-files.md,14,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:KA Core:6b,OS,OS-Advanced-Files,トピック,KA Core,6b,ログ構造ファイルシステム,部分,737で追記済みの版と有効記録の移動・区画回収を操作。実際のインデックス・障害復旧・性能は未評価。,coverage-os-advanced-files.md,15,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:Non-core:1,OS,OS-Advanced-Files,トピック,Non-core,1,分散ファイルシステム,部分,739で遠隔の共有ファイルと利用者側の写し、close-to-open の固定例を操作。命名、障害、認証や実運用は未評価。,coverage-os-advanced-files.md,16,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:Non-core:2,OS,OS-Advanced-Files,トピック,Non-core,2,暗号化ファイルシステム,部分,744で名前・本文の保存時の保護、鍵ありのアクセス制御、メタデータと平文の写しを比較。実装、鍵管理、改ざん検出や実データの安全性は未評価。,coverage-os-advanced-files.md,17,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:Non-core:3,OS,OS-Advanced-Files,トピック,Non-core,3,耐障害性,部分,181・290で復元と履歴、736で電源断後の管理情報を比較。装置自体の故障や実機での保証は未評価。,coverage-os-advanced-files.md,18,原典照合結果は監査記録参照
-OS-Advanced-Files:学習成果:KA Core:1,OS,OS-Advanced-Files,学習成果,KA Core,1,ハードウェアの発展による設計・管理上の優先事項の変化,部分,976で円盤の移動費用を含む配置と移動費用０の水晶を比較。実装置の発展・書込み・摩耗や一般の優先事項は未評価。,coverage-os-advanced-files.md,24,原典照合結果は監査記録参照
+OS-Advanced-Files:学習成果:KA Core:1,OS,OS-Advanced-Files,学習成果,KA Core,1,ハードウェアの発展による設計・管理上の優先事項の変化,ゲーム内の代替評価を検証済み,装置の種類による移動費用、読み方と配置、フラッシュで消去と書換えが管理に影響することを説明する選択肢を選ぶ。,coverage-os-advanced-files.md,24,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:2,OS,OS-Advanced-Files,学習成果,KA Core,2,ファイル抽象と装置・インターフェースを対応づける,ゲーム内の代替評価を検証済み,普通のファイル、パイプ、特殊な文字装置が共通の開いた参照と操作を使う場合の意味を実験で比べる。,coverage-os-advanced-files.md,25,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:3,OS,OS-Advanced-Files,学習成果,KA Core,3,マウントの種類を識別・分類,ゲーム内の代替評価を検証済み,ローカル、NFS等の遠隔、バインド、tmpfsを接続元と目的で分類し、使う・外す条件を判断する。,coverage-os-advanced-files.md,26,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:4,OS,OS-Advanced-Files,学習成果,KA Core,4,要件とそれを満たすファイルシステム機能を説明,部分,290で状態保持、736で復旧、745でプロセス情報・一時共有・再起動後の保存の用途を比較。他の要件と自由な説明は未評価。,coverage-os-advanced-files.md,27,原典照合結果は監査記録参照
