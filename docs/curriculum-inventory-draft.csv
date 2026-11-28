@@ -3130,7 +3130,7 @@ SEC-Coding:学習成果:KA Core:15,SEC,SEC-Coding,学習成果,KA Core,15,マル
 SEC-Coding:学習成果:KA Core:16,SEC,SEC-Coding,学習成果,KA Core,16,ランサムウェアの予防策を実装,ゲーム内の代替評価を検証済み,更新・権限の分離と定期の復元点検を組み、確認済みの写しからの復旧を選ぶ,coverage-sec-coding.md,46,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:1,SEC,SEC-Crypto,トピック,CS Core,1,アルゴリズム・応用・数学の観点の違い,検証済み,前提と根拠、処理手順、実用時の本人確認・鍵管理を別々に調べる,coverage-sec-crypto.md,9,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:2,SEC,SEC-Crypto,トピック,CS Core,2,合同算術・整数論・確率・線形代数・有限体・計算量等,検証済み,法５の逆元と線形変換、ユークリッド法の３照合、独立な確率と探索規模の伸びを比較,coverage-sec-crypto.md,10,原典照合結果は監査記録参照
-SEC-Crypto:トピック:CS Core:3,SEC,SEC-Crypto,トピック,CS Core,3,共通鍵と公開鍵の基本,部分,58・259・260の小さい模型、600の AES-GCM。体系的比較と鍵管理は未評価。,coverage-sec-crypto.md,11,原典照合結果は監査記録参照
+SEC-Crypto:トピック:CS Core:3,SEC,SEC-Crypto,トピック,CS Core,3,共通鍵と公開鍵の基本,検証済み,共通秘密、公開と秘密の鍵の対、暗号化・復号・本人の確認を区別,coverage-sec-crypto.md,11,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:4,SEC,SEC-Crypto,トピック,CS Core,4,共通鍵・公開鍵暗号、ハッシュ、メッセージ認証,部分,600・601で AES-GCM、SHA-256、HMAC、602で署名を実計算。一般の安全な運用は未評価。,coverage-sec-crypto.md,12,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:5,SEC,SEC-Crypto,トピック,CS Core,5,シフト・置換・転置等の古典暗号,部分,426で６印のシフトと候補探索、991・992で４列の転置・全24通りの比較と既知の鍵による復号。一般の古典暗号と解析は未評価。,coverage-sec-crypto.md,13,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:6,SEC,SEC-Crypto,トピック,CS Core,6,ケルクホフスの原理と検証されたライブラリ,検証済み,公開された方式、秘密鍵、広く検証されたライブラリと運用の境界を選ぶ,coverage-sec-crypto.md,14,原典照合結果は監査記録参照
@@ -3154,7 +3154,7 @@ SEC-Crypto:トピック:KA Core・例:14a,SEC,SEC-Crypto,トピック,KA Core・
 SEC-Crypto:トピック:KA Core・例:14b,SEC,SEC-Crypto,トピック,KA Core・例,14b,耐量子暗号,部分,839で小さい LWE 公開鍵暗号の生成・復元と改変例。ML-KEM の実装や一般の安全性は未評価。,coverage-sec-crypto.md,32,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:15a,SEC,SEC-Crypto,トピック,KA Core・例,15a,ブロックチェーン,部分,606・607でハッシュ連鎖と固定難易度の枝比較。実際の分散合意は未評価。,coverage-sec-crypto.md,33,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:15b,SEC,SEC-Crypto,トピック,KA Core・例,15b,暗号資産,部分,608で署名と未使用記録の譲渡模型。実際の取引・ネットワーク・合意は未評価。,coverage-sec-crypto.md,34,原典照合結果は監査記録参照
-SEC-Crypto:学習成果:CS Core:1,SEC,SEC-Crypto,学習成果,CS Core,1,安全性とプライバシーを支える暗号の役割を説明,部分,58の鍵再利用、602の署名検証。自由な説明と役割全般は未評価。,coverage-sec-crypto.md,40,原典照合結果は監査記録参照
+SEC-Crypto:学習成果:CS Core:1,SEC,SEC-Crypto,学習成果,CS Core,1,安全性とプライバシーを支える暗号の役割を説明,ゲーム内の代替評価を検証済み,同じ秘密での保護、受取人だけの復号、別の認証、収集自体の制限を選ぶ,coverage-sec-crypto.md,40,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:2,SEC,SEC-Crypto,学習成果,CS Core,2,独自暗号を考案する危険を議論,ゲーム内の代替評価を検証済み,独自方式の根拠不足と実装・運用の誤りの可能性を比較する,coverage-sec-crypto.md,41,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:3,SEC,SEC-Crypto,学習成果,CS Core,3,素数の重要性と暗号での利用,ゲーム内の代替評価を検証済み,RSAの素因子と法の準備、曲線の計算で用いる素体を区別し、玩具サイズの限界を選ぶ,coverage-sec-crypto.md,42,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:4,SEC,SEC-Crypto,学習成果,CS Core,4,古典暗号の実装と暗号解析,部分,426で６通りの候補、991・992で４列の転置、24通りの探索と既知の鍵による復号を操作。実コードの実装や一般の解析は直接評価しない。,coverage-sec-crypto.md,43,原典照合結果は監査記録参照

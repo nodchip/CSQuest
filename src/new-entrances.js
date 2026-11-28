@@ -1,3 +1,4 @@
+import {ferrySecretAndPublicKeys} from "./workshop-choose-which-party-holds-the-key-for-a-private-ferry-message.js";
 import {primeAndCurveBasics} from "./workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js";
 import {cryptographyMathTools} from "./workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing.js";
 import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
@@ -14086,6 +14087,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの素数の積を使う方式では、何を確認できますか？",primeAndCurveBasics.observe.choices,[primeAndCurveBasics.observe.answer],"小さい数の模型"),operationTrial:"fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-observe"},
    {...scenario("法17で、(5,1) が曲線の点だと確かめる計算はどれですか？",primeAndCurveBasics.review.choices,[primeAndCurveBasics.review.answer],"曲線 y² = x³ + 2x + 2 の両辺"),operationTrial:"fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-review"},
+  ]},
+ 'workshop-choose-which-party-holds-the-key-for-a-private-ferry-message':{region:'workshop',title:"船の連絡を守る鍵を、誰が持つか決めよう",goal:"読める人と送った相手の確認に必要な鍵を区別します。",person:'lira',
+  endingAlt:"東と西の窓口は、互いに手紙を送ります。同じ鍵をあらかじめ持つ場合と、相手が確かだと確認した公開鍵を使う場合を比べます。",
+  intro:"東と西の窓口は、互いに手紙を送ります。同じ鍵をあらかじめ持つ場合と、相手が確かだと確認した公開鍵を使う場合を比べます。",
+  lesson:"共通鍵の方式では同じ秘密を共有し、公開鍵の方式では公開してよい鍵と対応する秘密鍵を分けます。機密性、送った相手の確認や情報の最小化は、それぞれに合う手段を使います。",
+  scenarios:[
+   {...scenario("西だけが手紙を読めるようにするとき、公開鍵の案では誰の鍵を使いますか？",ferrySecretAndPublicKeys.observe.choices,[ferrySecretAndPublicKeys.observe.answer],"鍵を持つ人"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-observe"},
+   {...scenario("西が読めれば、東が書いたことや誰がその手紙を持っていたかも分かりますか？",ferrySecretAndPublicKeys.review.choices,[ferrySecretAndPublicKeys.review.answer],"守る性質が違う"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
