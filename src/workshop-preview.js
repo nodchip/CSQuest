@@ -1,3 +1,4 @@
+import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
 import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
 import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
@@ -5477,6 +5478,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"到着に反応して活動を始める",success:"知らせと計算をつなげられました。",run:eventDrivenChannelWork.event.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"返答を送る相手をIDで照合する",success:"別々の依頼へ答えを届けられました。",run:eventDrivenChannelWork.reply.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"実行の制御と通信の形を組み合わせる",success:"通信に応じた処理を決められました。",run:eventDrivenChannelWork.transport.run,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-route":{button:'workshop-judge-the-fastest-open-route-before-advising-travelers-trial',label:"目的に合う経路の評価を選ぶ",success:"目的どおりの道を選べました。",run:evaluateRealRouteObjectives.route.run,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-check":{button:'workshop-judge-the-fastest-open-route-before-advising-travelers-trial',label:"固定の地図で最適な結果を比較する",success:"出発地ごとの結果を確かめられました。",run:evaluateRealRouteObjectives.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-speed":{button:'workshop-judge-the-fastest-open-route-before-advising-travelers-trial',label:"正しさと実際の効率の根拠を分ける",success:"用途に必要な追加の測定を選べました。",run:evaluateRealRouteObjectives.speed.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
 import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
 import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
@@ -8529,6 +8530,15 @@ export const newEntrances={
    {...scenario("通ってよい道から一番早く着くものを選びます。どちらを使いますか？",evaluateRealRouteObjectives.route.choices,[evaluateRealRouteObjectives.route.answer],"一つずつの道を通る時間を足します。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-route"},
    {...scenario("同じ目的地へ、違う方法で経路を調べました。何を照合しますか？",evaluateRealRouteObjectives.check.choices,[evaluateRealRouteObjectives.check.answer],"それぞれの出発地と、同じ条件の答えを使います。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-check"},
    {...scenario("二つの方式の候補を調べた回数が違います。次に何を確かめますか？",evaluateRealRouteObjectives.speed.choices,[evaluateRealRouteObjectives.speed.answer],"回数が何を数えたものかを見ます。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-speed"},
+  ]},
+ 'workshop-start-a-calculation-when-a-message-reaches-the-workshop':{region:'workshop',title:"知らせが届いた時に、別の活動を始められました",goal:"依頼を受け取る処理を用意し、到着時に計算して返事を届けよう。",person:'lira',
+  endingAlt:"届いた伝言を受付係が受け取り、別の台が答えを計算している工房。",
+  intro:"工房に二つの計算が頼まれました。受付の仕事を止めず、知らせが届いた時に別の係に計算を頼みましょう。",
+  lesson:"送り手が明示的に伝言を送る一方で、受け手は到着に反応して処理を始められます。入力を読み、必要なら別の活動を作ります。使うチャネルやソケット、遠隔呼出しによって、データの区切りや送り先、結果を対応づける方法が変わります。",
+  scenarios:[
+   {...scenario("工房が待っている間、計算の依頼が届いたらどうしますか？",eventDrivenChannelWork.event.choices,[eventDrivenChannelWork.event.answer],"どの出来事で計算を始めるか決めます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event"},
+   {...scenario("二つの計算が別々に終わりました。どうやって返しますか？",eventDrivenChannelWork.reply.choices,[eventDrivenChannelWork.reply.answer],"必要なのは、どの依頼に対する答えか分かることです。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply"},
+   {...scenario("チャネル、ソケット、遠隔呼出しをどんな条件で使いますか？",eventDrivenChannelWork.transport.choices,[eventDrivenChannelWork.transport.answer],"送り先、区切り、結果の戻り方を比べます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
