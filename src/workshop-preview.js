@@ -1,3 +1,4 @@
+import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
@@ -5404,6 +5405,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-join-the-light-pairs-between-three-towers-pair":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"三つの塔の対をつなぐ",success:"短い対を使い、両端を結べました。",run:joinLightPairs.pair.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-the-light-pairs-between-three-towers-tell":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"中央の結果と両端を照合する",success:"古典の知らせで使う状態を確認できました。",run:joinLightPairs.tell.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-the-light-pairs-between-three-towers-loss":{button:'workshop-join-the-light-pairs-between-three-towers-trial',label:"成功の確率と待ちを比べる",success:"三つの成功が揃う条件を調べられました。",run:joinLightPairs.loss.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-new-seal-for-each-message-purpose":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"三つの暗号の役割を選ぶ",success:"必要な保護に合う方法が分かりました。",run:newSealEachMessage.purpose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-new-seal-for-each-message-fixture":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"実ライブラリの確認を読む",success:"正しく受け取れる条件が分かりました。",run:newSealEachMessage.fixture.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-new-seal-for-each-message-migration":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"移行の順を選ぶ",success:"長く守る記録の方式を、相手と確認できました。",run:newSealEachMessage.migration.run,draw:drawNoticeLogicTable},

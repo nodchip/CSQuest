@@ -1,3 +1,4 @@
+import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
 import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
@@ -7799,6 +7800,15 @@ export const newEntrances={
    {...scenario("共有する鍵と書き手の確認には、どの方式を使いますか？",newSealEachMessage.purpose.choices,[newSealEachMessage.purpose.answer],"鍵の用意、署名、本文の保護を分けます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-purpose"},
    {...scenario("新しい方式を試した時、値と署名が合った証拠はどれですか？",newSealEachMessage.fixture.choices,[newSealEachMessage.fixture.answer],"合うべき値と、別の鍵や別の文での結果を見ます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-fixture"},
    {...scenario("新しい封印へ移す前に、どの情報を集めますか？",newSealEachMessage.migration.choices,[newSealEachMessage.migration.answer],"守る期間と相手側の対応を見ます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-migration"},
+  ]},
+ 'workshop-join-the-light-pairs-between-three-towers':{region:'workshop',title:"離れた塔を一つの対で結べました",goal:"二つの短い量子の対を中央で結び、古典の報告と記憶の待ちを確かめよう。",person:'lira',
+  endingAlt:"三つの観測塔のうち中央で二つの道具を受け取り、両端の塔で観測記録を確かめている。",
+  intro:"三つの観測塔のうち、光を直接届けやすいのは隣の塔です。中央で二つの対を結び、両端の塔で使えるようにしましょう。",
+  lesson:"量子ネットワークでは短い区間でもつれを用意し、中央のベル測定でもつれを交換できます。両端で使うには、測定の成功や結果を古典の通信で知らせます。対ができる確率と、片方を待っている間に量子状態を保てる時間も大切です。",
+  scenarios:[
+   {...scenario("中央でどの二つを測ると、両端を対にできますか？",joinLightPairs.pair.choices,[joinLightPairs.pair.answer],"二つの短い対のうち、中央が持つものを見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-pair"},
+   {...scenario("中央から届いた記録は、両端でどう使いますか？",joinLightPairs.tell.choices,[joinLightPairs.tell.answer],"中央の結果ごとに両端の状態を見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-tell"},
+   {...scenario("短い区間がいつも成功しない場合、どの記録が要りますか？",joinLightPairs.loss.choices,[joinLightPairs.loss.answer],"両方の成功と、中央の結果、待つ時間を見ます。"),operationTrial:"fpl-workshop-join-the-light-pairs-between-three-towers-loss"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
