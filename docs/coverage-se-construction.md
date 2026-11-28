@@ -15,7 +15,7 @@
 | 3b | KA Core | コメント | 検証済み | 実際の動作に合う説明と、初期化の理由を伝えるコメントを選び、説明と動作のずれを確認する。[検証記録](archive-style-handoff-audit.md) |
 | 3c | KA Core | 命名 | 検証済み | 個数と合計重量の名前を区別し、重量の単位を含めて定義と参照をそろえる。[検証記録](archive-style-handoff-audit.md) |
 | 4a | KA Core | 防御的なコーディング | 検証済み | 事前の境界確認、拒否時の状態保持と回帰試験を選択 |
-| 4b | KA Core | 安全なコーディング | 未照合 | 安全な実コードの構築を要照合。 |
+| 4b | KA Core | 安全なコーディング | 検証済み | 出力の文字扱い、固定の問い合わせと値、正式な処理の権限を選択 |
 | 4c | KA Core | 例外処理 | 部分 | 250で通知と後片付けの固定例。実言語の実装は未評価。 |
 | 5 | KA Core | デバッグ | 検証済み | 入力と期待値から不具合を再現し、停止と一手実行で最初のずれを調べ、修正を再試験する。[検証記録](workshop-build-counter-audit.md) |
 | 6 | KA Core | ログ | 部分 | 247で固定記録を照合。実運用・ログ管理は未評価。 |
@@ -58,3 +58,5 @@
 操作、検証、評価の範囲は[空の荷物表の試験を先に作り、合計を直してから整理しよう](workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-audit.md)を参照。
 
 操作、検証、評価の範囲は[荷物の数を先に確かめ、受け付けられなければ記録を保とう](workshop-validate-a-pickup-count-before-making-a-persistent-change-audit.md)を参照。
+
+操作、検証、評価の範囲は[旅人から受け取った言葉と、道具を操作する命令を分けよう](workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-audit.md)を参照。

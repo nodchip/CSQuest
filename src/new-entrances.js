@@ -1,3 +1,4 @@
+import {secureHandlingOfNoticeData} from "./workshop-separate-user-text-from-its-interpreter-and-protect-managed-records.js";
 import {defensivePickupInputValidation} from "./workshop-validate-a-pickup-count-before-making-a-persistent-change.js";
 import {testDrivenManifestTotal} from "./workshop-add-a-failing-empty-manifest-test-before-fixing-a-total.js";
 import {leastPrivilegeAndPsychologicalAcceptability} from "./workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use.js";
@@ -13131,6 +13132,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どんな入力を受け付け、どの段階で条件を確かめますか？",defensivePickupInputValidation.observe.choices,[defensivePickupInputValidation.observe.answer],"引き渡せる荷物が4個あるとき"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-observe"},
    {...scenario("拒否する場合、利用者と正式な記録には何が起きるべきですか？",defensivePickupInputValidation.review.choices,[defensivePickupInputValidation.review.answer],"拒否したときの返事と試験"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-review"},
+  ]},
+ 'workshop-separate-user-text-from-its-interpreter-and-protect-managed-records':{region:'workshop',title:"旅人から受け取った言葉と、道具を操作する命令を分けよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は旅人から短い案内を受け取ります。掲示する文、記録の検索、誰が案内を変えられるかを別々に扱います。",
+  intro:"工房は旅人から短い案内を受け取ります。掲示する文、記録の検索、誰が案内を変えられるかを別々に扱います。",
+  lesson:"安全な実装では、文字列を命令として扱わず、用途に適したAPIにデータとして渡します。公開と保存の範囲、処理を行う権限を決め、正式な処理で確認します。試験用の架空の情報で期待する動作と拒否を確かめます。",
+  scenarios:[
+   {...scenario("受け取った文字が、表示や検索で意図しない動作を引き起こさないように、何を分けますか？",secureHandlingOfNoticeData.observe.choices,[secureHandlingOfNoticeData.observe.answer],"情報を使う場所"),operationTrial:"fpl-workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-observe"},
+   {...scenario("正当な利用と許可のない操作を、安全な確認例でどう区別しますか？",secureHandlingOfNoticeData.review.choices,[secureHandlingOfNoticeData.review.answer],"変更する前に見ること"),operationTrial:"fpl-workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
