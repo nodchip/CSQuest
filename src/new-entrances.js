@@ -1,3 +1,4 @@
+import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
@@ -6505,6 +6506,16 @@ export const newEntrances={
    {...scenario("つないである二つのファイルのうち、一つだけ削除して使い直せますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.answer],"削除するファイルの先頭からたどった区画を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable"},
    {...scenario("たくさんの台帳から必要なファイルを探すには、名前と識別子をどう使いますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.names.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.names.answer],"どこで名前が同じでもよいか、実体を識別するものは何か考えます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-names"},
    {...scenario("台帳を順番に読む場合と、離れた位置をよく読む場合で、割当てをどう変えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.design.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.design.answer],"読取りと書き足しに必要な費用を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-design"},
+  ]},
+ 'workshop-make-room-for-the-next-ledger':{region:'workshop',title:"次の大きな台帳のために、使える空きを作る",goal:"区画の余りと散らばった空きを分け、空きの記録を選ぼう。",person:'lira',
+  endingAlt:"工房の書庫で、仲間が木箱を動かし、次の台帳を置ける続いた空き棚を確かめている。",
+  intro:"工房では空きの合計を数えましたが、次の大きな台帳を置ける場所がありません。一つの区画の余りと、散らばった空きを調べ、空きを確かめながら場所を用意しましょう。",
+  lesson:"使っている区画の内側の余りを内部断片化、使っていない空きが散らばる状態を外部断片化と呼びます。空きをビット表やリストで管理し、必要な長さの連続区画を探す方法を選びます。記録を移すと、空きをまとめられることがあります。",
+  scenarios:[
+   {...scenario("台帳が使う区画の末尾の余りと、棚に散らばった空きの違いは何ですか？",workshopMakeRoomForTheNextLedgerTrials.fragmentation.choices,[workshopMakeRoomForTheNextLedgerTrials.fragmentation.answer],"余りが区画の中か、区画の外にあるかを見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-fragmentation"},
+   {...scenario("空きが五つあるとき、三つ続く場所が必要なら何を見ますか？",workshopMakeRoomForTheNextLedgerTrials.bitmap.choices,[workshopMakeRoomForTheNextLedgerTrials.bitmap.answer],"空いている区画の番号と、特定の区画を返した後を比べます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-bitmap"},
+   {...scenario("一つの区画を貸したり返したりする場合、空きリストのどこを変えますか？",workshopMakeRoomForTheNextLedgerTrials.list.choices,[workshopMakeRoomForTheNextLedgerTrials.list.answer],"空きの次の項目が、実際の装置で隣かどうか見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-list"},
+   {...scenario("小さい記録と長い記録には、どんな配置や空きの管理を選びますか？",workshopMakeRoomForTheNextLedgerTrials.select.choices,[workshopMakeRoomForTheNextLedgerTrials.select.answer],"使う区画の数や、書き足すことを考えます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-select"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

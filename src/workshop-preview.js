@@ -1,3 +1,4 @@
+import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
@@ -5285,6 +5286,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-room-for-the-next-ledger-fragmentation":{button:'workshop-make-room-for-the-next-ledger-trial',label:"二つの断片化と記録を移す費用を比べる",success:"余り方に合う対処を選べました。",run:workshopMakeRoomForTheNextLedgerTrials.fragmentation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-room-for-the-next-ledger-bitmap":{button:'workshop-make-room-for-the-next-ledger-trial',label:"ビット表で連続する範囲を見つける",success:"合計と続いている数を区別しました。",run:workshopMakeRoomForTheNextLedgerTrials.bitmap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-room-for-the-next-ledger-list":{button:'workshop-make-room-for-the-next-ledger-trial',label:"リストの確保、返却、番号を区別する",success:"先頭から使う場合と連続した場所を探す場合を比べました。",run:workshopMakeRoomForTheNextLedgerTrials.list.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-room-for-the-next-ledger-select":{button:'workshop-make-room-for-the-next-ledger-trial',label:"性能と管理の費用を考えて選ぶ",success:"次に書く台帳に合う管理を選べました。",run:workshopMakeRoomForTheNextLedgerTrials.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-place-the-ledger-pages-allocate":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"連続、連結、索引の割当てを選ぶ",success:"離れた空きも使える配置を見つけました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"割当表のつながりと空きを追う",success:"必要な連結を保ったまま、空いた棚を再利用しました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-place-the-ledger-pages-names":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"名前を探す構造と実体を分ける",success:"名前を付ける場所と、実体を示す情報を区別できました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.names.run,draw:drawNoticeLogicTable},
