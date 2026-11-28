@@ -1,3 +1,4 @@
+import {CouncilReleaseOversight} from "./workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js";
 import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
 import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
 import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
@@ -10505,6 +10506,15 @@ export const newEntrances={
    {...scenario("研究で実際に見つかった差はどれですか？",IntersectionalCouncilAudit.study.choices,[IntersectionalCouncilAudit.study.answer],"写真から男女のラベルを予測した製品の研究"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-study"},
    {...scenario("行き先案内にこの分類を使う必要がありますか？",IntersectionalCouncilAudit.use.choices,[IntersectionalCouncilAudit.use.answer],"そのような分類を会場の案内に使うか考える"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-use"},
    {...scenario("どんな資料から、何が分かりますか？",IntersectionalCouncilAudit.explain.choices,[IntersectionalCouncilAudit.explain.answer],"結果の信頼性を確かめる説明"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-explain"},
+  ]},
+ 'workshop-audit-data-access-and-make-human-supervision-able-to-intervene':{region:'workshop',title:"監督する人の操作と、学習資料の管理を点検した",goal:"学習資料と出力の範囲を確認し、問題に気付いた人が止めて見直せるようにしてください。",person:'lira',
+  endingAlt:"学習資料の鍵と判断を止める手段を机の上で確認する評議会",
+  intro:"試した仕掛けに、誤った順位と不要な個人情報が出ました。担当者がどこで止め、誰と確かめるかを決めます。",
+  lesson:"学習に使った情報は、原本・加工資料・出力に分けて管理します。人の監督を機能させるには、何を見られ、どこで止められ、誰が再開を決めるかを確かめます。",
+  scenarios:[
+   {...scenario("学習前と後の情報はどこを調べますか？",CouncilReleaseOversight.exposure.choices,[CouncilReleaseOversight.exposure.answer],"学習前と学習後で、どこに情報が残るか"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-exposure"},
+   {...scenario("監督を担当する人に何を用意しますか？",CouncilReleaseOversight.intervene.choices,[CouncilReleaseOversight.intervene.answer],"監督する人に必要なこと"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-intervene"},
+   {...scenario("問題に気付いてから、再開までに何をしますか？",CouncilReleaseOversight.report.choices,[CouncilReleaseOversight.report.answer],"問題に気付いた後の運用"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-report"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

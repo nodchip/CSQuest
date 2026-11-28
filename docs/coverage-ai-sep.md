@@ -42,8 +42,8 @@
 | 6a | KA Core | 倫理の分析と議論 | 検証済み | 顔の分類が必要かを代替手段・参加者の選択・影響から判断 |
 | 6b | KA Core | 公平性の分析と議論 | 検証済み | 実研究の交差集団別誤り、最大値と対象範囲、原因の限界を説明 |
 | 6c | KA Core | 信頼・説明可能性の分析と議論 | 検証済み | 集団別評価、個別説明、忠実度と過信、異議の別々の役割を判断 |
-| 6d | KA Core | 学習データとプライバシーの分析 | 部分 | 457で公開 GPT-2 に関する研究の方法・結果・限界を比較。一般の応用や対策の効果は未評価。 |
-| 6e | KA Core | 自律性・監督・法の分析 | 部分 | 689で架空の共同方式を比較。実応用と法規制は未評価。 |
+| 6d | KA Core | 学習データとプライバシーの分析 | 検証済み | 原本、派生資料、モデル出力の情報管理と共有停止を比較 |
+| 6e | KA Core | 自律性・監督・法の分析 | 検証済み | EU AI 規則の監督要件を踏まえ、形式的な配置と実際の変更権限を検討 |
 | 6f | KA Core | 持続可能性の分析 | 部分 | 161で一定電力の模型を比較。AI の実際の環境影響は未評価。 |
 
 ## 例示学習成果
@@ -93,3 +93,5 @@
 操作、検証、評価の範囲は[共通の基盤模型を仕事ごとに使い分けた](workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-audit.md)を参照。
 
 操作、検証、評価の範囲は[人の写真を分類する必要と公平さを考えた](workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-audit.md)を参照。
+
+操作、検証、評価の範囲は[監督する人の操作と、学習資料の管理を点検した](workshop-audit-data-access-and-make-human-supervision-able-to-intervene-audit.md)を参照。

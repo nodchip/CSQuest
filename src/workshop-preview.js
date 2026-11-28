@@ -1,3 +1,4 @@
+import {CouncilReleaseOversight} from "./workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js";
 import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
 import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
 import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
@@ -5672,6 +5673,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-exposure":{button:'workshop-audit-data-access-and-make-human-supervision-able-to-intervene-trial',label:"この判断を試す",success:"情報は元のファイル以外にも残り得ます。使う目的と、誰が見られるかを分けて調べます。",run:CouncilReleaseOversight.exposure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-intervene":{button:'workshop-audit-data-access-and-make-human-supervision-able-to-intervene-trial',label:"この判断を試す",success:"監督には、判断の根拠を知り、実際に介入する権限と操作が要ります。",run:CouncilReleaseOversight.intervene.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-report":{button:'workshop-audit-data-access-and-make-human-supervision-able-to-intervene-trial',label:"この判断を試す",success:"影響を止めて調べ、どの情報や判断に問題があったかを確かめます。",run:CouncilReleaseOversight.report.run,draw:drawNoticeLogicTable},
  "fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-study":{button:'workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-trial',label:"この判断を試す",success:"研究は、組み合わせた区分ごとの誤りを明らかにしました。最大値と製品ごとの値、実測結果と原因の推定を分けます。",run:IntersectionalCouncilAudit.study.run,draw:drawNoticeLogicTable},
  "fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-use":{button:'workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-trial',label:"この判断を試す",success:"公平な精度だけで用途が正当化されるとは限りません。必要性と人の選択、分類の範囲を調べます。",run:IntersectionalCouncilAudit.use.run,draw:drawNoticeLogicTable},
  "fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-explain":{button:'workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-trial',label:"この判断を試す",success:"利用者が理解できるか、説明が実際の予測に沿っているか、集団別の成績も別々に調べます。",run:IntersectionalCouncilAudit.explain.run,draw:drawNoticeLogicTable},
