@@ -1,3 +1,4 @@
+import {dispenserLinkAndReceipt} from "./workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation.js";
 import {workshopIotLinkChoice} from "./workshop-connect-workshop-objects-by-the-link-that-fits-their-location.js";
 import {mazeCadCamPathCheck} from "./workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.js";
 import {selectFabricationMethod} from "./workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming.js";
@@ -11923,6 +11924,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("固定の灯り、持ち歩く測定器、その場で読む札にはどんな方法を選びますか？",workshopIotLinkChoice.connect.choices,[workshopIotLinkChoice.connect.answer],"四種類の部品をつなぐ"),operationTrial:"fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-connect"},
    {...scenario("近くの受け渡し機に届いても館外へ届かない場合、何を記録しますか？",workshopIotLinkChoice.gateway.choices,[workshopIotLinkChoice.gateway.answer],"電池で動く箱と、館内から外へつながる仕組み"),operationTrial:"fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-gateway"},
+  ]},
+ 'workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation':{region:'workshop',title:"札を渡す装置をつなぎ、返事が来なくても二重に渡さないようにしよう",goal:"設置場所と電力に合う接続を選び、通知が届かないときに札の記録を扱います。",person:'lira',
+  endingAlt:"練習用の箱が色の付いた木の札を一枚渡し、受け取りの表示を出す工房",
+  intro:"教室で色の付いた木の札を一枚ずつ配ります。持ち運べる箱で、渡した記録を近くの機器にも送ります。",
+  lesson:"つながる装置を設計するときは、通信の距離、設置、電力、どこへ届くかを調べて方式を選びます。札を物理的に渡す操作と、渡した記録を通信する操作は別です。番号と結果を記録し、通信の失敗で同じ操作を重ねないようにします。実際の結果が不明なら状態を確認します。",
+  scenarios:[
+   {...scenario("線を置けない教室で、３０回の通知の消費と通信の条件を比べます。",dispenserLinkAndReceipt.select.choices,[dispenserLinkAndReceipt.select.answer],"教室で色付きの札を一枚ずつ渡す練習用の装置"),operationTrial:"fpl-workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation-select"},
+   {...scenario("札を一枚渡したあとで応答が来ません。次に何を送ってよいですか？",dispenserLinkAndReceipt.retry.choices,[dispenserLinkAndReceipt.retry.answer],"札を出した記録を送ったあと、応答が途切れた"),operationTrial:"fpl-workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation-retry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

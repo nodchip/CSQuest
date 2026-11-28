@@ -35,7 +35,7 @@
 | 5c | KA Core | 製造方法・費用・時間を計画 | ゲーム内の代替評価を検証済み | 材料の量と単価、準備と作業の時間、寸法を確認する方法を組み立てる |
 | 5d | KA Core | 実製作し計画との差を比較 | ゲーム内の代替評価を検証済み | 架空の試作記録で材料費・時間の差の計算と原因の記録を選ぶ |
 | 6 | KA Core | G・M コードと CAD/CAM による迷路の検査 | ゲーム内の代替評価を検証済み | 固定のG・M指令の目的と順を選び、FreeCAD用の迷路と実際に照合した経路の結果を調べる |
-| 7 | KA Core | IoT 薬剤ディスペンサーの通信選択と製作 | 未照合 | 具体的な接続方式の選択と製作は未確認。 |
+| 7 | KA Core | IoT 薬剤ディスペンサーの通信選択と製作 | ゲーム内の代替評価を検証済み | 薬剤の代わりに木製の札を扱う固定模型で、有線・Wi-Fi・BLE・NFC・設置と消費を比較し、再送と作動を区別する |
 | 8 | KA Core | 製作方式の違いと用途 | ゲーム内の代替評価を検証済み | 同じ工房の三つの製作物で材料の変化と要件を比較し作り方を選ぶ |
 
 219 は暗・中・明の３値に対し、それぞれ０・90・180度を目標とする模型。各依頼の参照資料と前提は[既存の調査](git-physical.md)を参照。
@@ -69,3 +69,5 @@
 操作、検証、評価の範囲は[迷路の溝に沿う経路を、CADとCAMの記録で確かめよう](workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-audit.md)を参照。
 
 操作、検証、評価の範囲は[工房の道具を、置く場所と使う目的に合う方法でつなごう](workshop-connect-workshop-objects-by-the-link-that-fits-their-location-audit.md)を参照。
+
+操作、検証、評価の範囲は[札を渡す装置をつなぎ、返事が来なくても二重に渡さないようにしよう](workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation-audit.md)を参照。

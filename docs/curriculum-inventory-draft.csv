@@ -1794,7 +1794,7 @@ GIT-Physical:学習成果:KA Core:5b,GIT,GIT-Physical,学習成果,KA Core,5b,�
 GIT-Physical:学習成果:KA Core:5c,GIT,GIT-Physical,学習成果,KA Core,5c,製造方法・費用・時間を計画,ゲーム内の代替評価を検証済み,材料の量と単価、準備と作業の時間、寸法を確認する方法を組み立てる,coverage-git-physical.md,35,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:5d,GIT,GIT-Physical,学習成果,KA Core,5d,実製作し計画との差を比較,ゲーム内の代替評価を検証済み,架空の試作記録で材料費・時間の差の計算と原因の記録を選ぶ,coverage-git-physical.md,36,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:6,GIT,GIT-Physical,学習成果,KA Core,6,G・M コードと CAD/CAM による迷路の検査,ゲーム内の代替評価を検証済み,固定のG・M指令の目的と順を選び、FreeCAD用の迷路と実際に照合した経路の結果を調べる,coverage-git-physical.md,37,原典照合結果は監査記録参照
-GIT-Physical:学習成果:KA Core:7,GIT,GIT-Physical,学習成果,KA Core,7,IoT 薬剤ディスペンサーの通信選択と製作,未照合,具体的な接続方式の選択と製作は未確認。,coverage-git-physical.md,38,原典照合結果は監査記録参照
+GIT-Physical:学習成果:KA Core:7,GIT,GIT-Physical,学習成果,KA Core,7,IoT 薬剤ディスペンサーの通信選択と製作,ゲーム内の代替評価を検証済み,薬剤の代わりに木製の札を扱う固定模型で、有線・Wi-Fi・BLE・NFC・設置と消費を比較し、再送と作動を区別する,coverage-git-physical.md,38,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:8,GIT,GIT-Physical,学習成果,KA Core,8,製作方式の違いと用途,ゲーム内の代替評価を検証済み,同じ工房の三つの製作物で材料の変化と要件を比較し作り方を選ぶ,coverage-git-physical.md,39,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:1,GIT,GIT-Rendering,トピック,KA Core,1,物体とシーンのモデリング,部分,26・83・637の固定図形と親子変換。一般の物体表現・シーン構築は未評価。,coverage-git-rendering.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Rendering:トピック:KA Core:1a,GIT,GIT-Rendering,トピック,KA Core,1a,ポリゴン・パラメトリック等の物体表現,検証済み,多角形の頂点と曲線の制御点、曲線の中間と近似を比較,coverage-git-rendering.md,10,原典照合結果は監査記録参照
