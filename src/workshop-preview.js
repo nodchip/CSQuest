@@ -1,3 +1,4 @@
+import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
@@ -5369,6 +5370,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-record-after-the-lamps-go-out-layer":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"記憶の種類ごとに残る値を調べる",success:"途中の値と、給電なしでも残す値を整理できました。",run:recordAfterLamps.layer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-record-after-the-lamps-go-out-restart":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"新しい処理から記録を読み直す",success:"別の処理でも保存した値を読めました。",run:recordAfterLamps.restart.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-record-after-the-lamps-go-out-commit":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"三つの中断から記録を復元する",success:"中断後に使うべき記録を選べました。",run:recordAfterLamps.commit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-record-after-the-lamps-go-out-design":{button:'workshop-keep-the-record-after-the-lamps-go-out-trial',label:"工房の計算と保存の計画を選ぶ",success:"次に開く記録を、安全に残せるようになりました。",run:recordAfterLamps.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-intermediate-work-near-the-bench-addresses":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"三つの記憶構成を調べる",success:"同じ場所を使う場合と、同じ名前で別の場所を使う場合を分けられました。",run:intermediateWorkNearBench.addresses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-intermediate-work-near-the-bench-stay":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"実際のGPUで行った送受信を見る",success:"必要な受け渡しだけを残せました。",run:intermediateWorkNearBench.stay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-intermediate-work-near-the-bench-near":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"記憶の接続先ごとに待ちを比べる",success:"置く場所で待ち時間が変わると確認できました。",run:intermediateWorkNearBench.near.run,draw:drawNoticeLogicTable},

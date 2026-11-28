@@ -1,3 +1,4 @@
+import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
@@ -7429,6 +7430,16 @@ export const newEntrances={
    {...scenario("三回の計算で、同じ結果のまま送受信を減らすにはどうしますか？",intermediateWorkNearBench.stay.choices,[intermediateWorkNearBench.stay.answer],"CPUへ途中の結果を渡す必要があるか考えます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-stay"},
    {...scenario("一つずつ六回読む時、遠くに記憶を置くと何が変わりますか？",intermediateWorkNearBench.near.choices,[intermediateWorkNearBench.near.answer],"近い読込みと遠い読込みの費用を足します。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-near"},
    {...scenario("別の工房の計算機でも、それぞれの接続をどう比べますか？",intermediateWorkNearBench.test.choices,[intermediateWorkNearBench.test.answer],"待つ時間と、一定の時間に送れる量を分けて見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-test"},
+  ]},
+ 'workshop-keep-the-record-after-the-lamps-go-out':{region:'workshop',title:"灯りを消した後も記録が残りました",goal:"途中の計算と再開に必要な値を分け、どの記録をいつ保存するか選ぼう。",person:'lira',
+  endingAlt:"工房の灯りが落ちると計算台の光が消え、職人が棚に残した金属札の記録をもう一人に見せている。",
+  intro:"夜の作業を終えたあと、次の朝に注文の続きから始めたいそうです。途中で計算する場所と、後でも読める記録庫を使い分けましょう。",
+  lesson:"揮発性メモリは給電がなくなると値を保てません。不揮発性の媒体に確定したデータは給電が戻った後も使えます。異種の記憶をまたぐ時は、どこまで書かれたかと保存順を確認し、途中で中断しても再開できる記録を選びます。",
+  scenarios:[
+   {...scenario("電源を止めたあとに必要な値は、どこに置きますか？",recordAfterLamps.layer.choices,[recordAfterLamps.layer.answer],"どこから読めるかに加え、そこで給電なしに残るか見ます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-layer"},
+   {...scenario("別の処理が保存したファイルを読んだ時、何が分かりますか？",recordAfterLamps.restart.choices,[recordAfterLamps.restart.answer],"今回実際に止めたのは、もとの処理です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-restart"},
+   {...scenario("途中で作業が止まった時、古い値と新しい値のどちらを選びますか？",recordAfterLamps.commit.choices,[recordAfterLamps.commit.answer],"新しい値を使うには、記録と確定の印の両方が必要です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-commit"},
+   {...scenario("次の注文で計算と再開の両方を考えると、どんな記憶を使いますか？",recordAfterLamps.design.choices,[recordAfterLamps.design.answer],"よく使う値と、処理の続きに必要な値の場所を分けます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
