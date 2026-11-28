@@ -1,3 +1,4 @@
+import {WorkshopVolumeRendering} from "./workshop-combine-what-you-see-through-the-front-and-back-of-a-volume.js";
 import {WorkshopScalarField} from "./workshop-display-a-scalar-field-and-find-where-it-crosses-one-value.js";
 import {WorkshopGeospatialValues} from "./workshop-choose-a-map-projection-and-a-rate-that-matches-the-question.js";
 import {WorkshopTextFormats} from "./workshop-compare-word-rates-and-select-formats-that-preserve-the-data.js";
@@ -10896,6 +10897,15 @@ export const newEntrances={
    {...scenario("床や部屋の温度にはどんな表現を使いますか？",WorkshopScalarField.field.choices,[WorkshopScalarField.field.answer],"場所によって変わる一つの測定値"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-field"},
    {...scenario("値５は二地点の間のどこですか？",WorkshopScalarField.edge.choices,[WorkshopScalarField.edge.answer],"二つの点の間に、同じ値の境目を置く"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-edge"},
    {...scenario("高さの断面と、値５の面をどう区別しますか？",WorkshopScalarField.surface.choices,[WorkshopScalarField.surface.answer],"部屋の二つの高さの測定を見る"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-surface"},
+  ]},
+ 'workshop-combine-what-you-see-through-the-front-and-back-of-a-volume':{region:'workshop',title:"結晶の手前と奥を透かし、色の混ざり方を読んだ",goal:"値を色と不透明度に変え、視線の手前から色を重ねる割合を計算してください。",person:'lira',
+  endingAlt:"赤と青の透ける層を、手前から順に照らして見え方を比べる工房",
+  intro:"結晶の中に薄い色の層があります。表面だけでなく、中の層が重なって見える図を作ります。",
+  lesson:"直接ボリュームレンダリングでは、空間の値を色と不透明度に変え、視線上の手前から合成します。手前が隠した分だけ奥の色は弱まり、点の間隔で細い層の見え方が変わります。",
+  scenarios:[
+   {...scenario("中の値をどんな色と不透明度で表示しますか？",WorkshopVolumeRendering.transfer.choices,[WorkshopVolumeRendering.transfer.answer],"結晶の中の値を色と見え方に変える"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-transfer"},
+   {...scenario("赤、青、背景はそれぞれどれだけ見えますか？",WorkshopVolumeRendering.composite.choices,[WorkshopVolumeRendering.composite.answer],"手前の赤と奥の青を一緒に見る"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-composite"},
+   {...scenario("細い層を描く点をどう選びますか？",WorkshopVolumeRendering.samples.choices,[WorkshopVolumeRendering.samples.answer],"視線の途中に細い層がある"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-samples"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
