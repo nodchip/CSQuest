@@ -1,3 +1,4 @@
+import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
 import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
@@ -8159,6 +8160,15 @@ export const newEntrances={
    {...scenario("五か所のうち代表を含めて何か所が記録すると過半数になりますか？",quorumLogsAndElection.majority.choices,[quorumLogsAndElection.majority.answer],"半分より多い数を求めます。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-majority"},
    {...scenario("五か所から別々に三か所を二組選びます。何が言えますか？",quorumLogsAndElection.overlap.choices,[quorumLogsAndElection.overlap.answer],"重ならない場合に何か所要るか考えます。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-overlap"},
    {...scenario("前の代表が止まった後も、以前の決定を保つには何を確かめますか？",quorumLogsAndElection.terms.choices,[quorumLogsAndElection.terms.answer],"投票する期、持っている記録、以前の提案を確認します。"),operationTrial:"fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-terms"},
+  ]},
+ 'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut':{region:'workshop',title:"橋が使えない間の記録の答え方を決められました",goal:"連絡できない場所で、どの値と応答を保証できるか判断しよう。",person:'lira',
+  endingAlt:"川で隔てられた二つの書庫で、それぞれの係が手元の写しに記録の時刻を添えている。",
+  intro:"橋が通れず、西の書庫と東の書庫で連絡が取れません。古い写しでも案内できる仕事と、確定した札が必要な仕事を分けましょう。",
+  lesson:"ネットワークの分断中、別の場所では、通信が途切れた後に確定した更新を確認できない場合があります。その条件で、どの場所でもすべての要求を成功させる性質と、実時間の順を保つ値をいつも返す性質の両方を保証することはできません。用途に合わせて、値を確認できるまで待つか、古い写しと示して使うかを考えます。",
+  scenarios:[
+   {...scenario("西の更新は完了し、東には古い7しかありません。東の読取りに何が起きますか？",partitionConsistencyAvailability.partition.choices,[partitionConsistencyAvailability.partition.answer],"読取りが始まる前に更新が完了したところを見ます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-partition"},
+   {...scenario("通行札と観光案内で、通信が途切れた時の応答をどう決めますか？",partitionConsistencyAvailability.choice.choices,[partitionConsistencyAvailability.choice.answer],"確定した値が必要か、古い写しだと示しても使えるか見ます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-choice"},
+   {...scenario("連絡が戻るまでは、利用者に何を知らせますか？",partitionConsistencyAvailability.scope.choices,[partitionConsistencyAvailability.scope.answer],"保証する範囲と、今できることを分けます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-scope"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

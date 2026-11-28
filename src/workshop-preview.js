@@ -1,3 +1,4 @@
+import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
 import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
@@ -5440,6 +5441,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-partition":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"分断時に最新を確かめられない例を判断する",success:"同時に満たせない条件を見つけました。",run:partitionConsistencyAvailability.partition.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-choice":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"用途ごとに一貫性と応答を選ぶ",success:"二つの利用者に合う応答を決められました。",run:partitionConsistencyAvailability.choice.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-scope":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"通信が戻るまでの保証を伝える",success:"応答の制限と記録の版を整理できました。",run:partitionConsistencyAvailability.scope.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-majority":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"記録を決められる過半数を数える",success:"必要な三か所を確認できました。",run:quorumLogsAndElection.majority.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-overlap":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"二つの過半数の共通点を探す",success:"二つの組が必ず重なると判断できました。",run:quorumLogsAndElection.overlap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-the-entry-after-one-council-room-goes-quiet-terms":{button:'workshop-agree-on-the-entry-after-one-council-room-goes-quiet-trial',label:"新しい決定の前に以前の記録を守る",success:"止まった後の投票の役割を確かめられました。",run:quorumLogsAndElection.terms.run,draw:drawNoticeLogicTable},
