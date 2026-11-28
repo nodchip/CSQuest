@@ -1,3 +1,4 @@
+import {embeddedSafetyAnalysis} from "./workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern.js";
 import {manualAndManagedEmbeddedMemory} from "./workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget.js";
 import {embeddedMemoryLocations} from "./workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory.js";
 import {embeddedResourceManagement} from "./workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record.js";
@@ -14918,6 +14919,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("箱が四個の模型で、全部使用中に五件目が来ました。どう扱いますか？",manualAndManagedEmbeddedMemory.observe.choices,[manualAndManagedEmbeddedMemory.observe.answer],"固定の場所を自分で管理する"),operationTrial:"fpl-workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget-observe"},
    {...scenario("使われなくなったものを自動で回収する方法を、厳しい時間の仕事で使う前に何を確認しますか？",manualAndManagedEmbeddedMemory.review.choices,[manualAndManagedEmbeddedMemory.review.answer],"容量と回収の時間"),operationTrial:"fpl-workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget-review"},
+  ]},
+ 'workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern':{region:'workshop',title:"観測や灯りが壊れたとき、模型がどう知らせるかを先に確かめよう",goal:"失敗する場所、影響、気づく方法、守る状態を対応づけます。",person:'lira',
+  endingAlt:"小さな時計の模型は、観測した時刻で灯りを動かします。時刻を間違う、信号が届かない、光が見えないことがあります。",
+  intro:"小さな時計の模型は、観測した時刻で灯りを動かします。時刻を間違う、信号が届かない、光が見えないことがあります。",
+  lesson:"組込みの安全性分析では、何が失敗し、どう影響し、どう気づいて軽減するかを考えます。複数の検査でも依存が同じ場合を調べ、確認できないときの扱いを決めます。",
+  scenarios:[
+   {...scenario("時計の入力が止まり、今の時刻が分からなくなりました。何を記録しますか？",embeddedSafetyAnalysis.observe.choices,[embeddedSafetyAnalysis.observe.answer],"失敗の仕方とその影響"),operationTrial:"fpl-workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern-observe"},
+   {...scenario("二つの検査に同じ時計の値を使っていました。両方の結果が同じなら十分ですか？",embeddedSafetyAnalysis.review.choices,[embeddedSafetyAnalysis.review.answer],"共通の前提と保護"),operationTrial:"fpl-workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

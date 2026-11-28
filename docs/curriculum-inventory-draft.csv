@@ -3610,7 +3610,7 @@ SPD-Embedded:トピック:KA Core:7a,SPD,SPD-Embedded,トピック,KA Core,7a,�
 SPD-Embedded:トピック:KA Core:7b,SPD,SPD-Embedded,トピック,KA Core,7b,共有メモリ,検証済み,共有バッファの準備と所有、読み書きの競合、対応する同期を選択,coverage-spd-embedded.md,32,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7c,SPD,SPD-Embedded,トピック,KA Core,7c,手動のメモリ管理,検証済み,確保と解放の責任、固定プールの容量、使い終わった位置、空きがない状態を判断,coverage-spd-embedded.md,33,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7d,SPD,SPD-Embedded,トピック,KA Core,7d,ガーベジコレクション,検証済み,生きている値を保つ方法、回収時間とメモリ、締切の検証を比較,coverage-spd-embedded.md,34,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:8,SPD,SPD-Embedded,トピック,KA Core,8,安全への配慮と安全性分析,部分,395で検知と停止距離、917で開門命令と観測、918で複数の観測と同時の誤りを比較。実機の危険分析や安全性保証は未対応。,coverage-spd-embedded.md,35,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:8,SPD,SPD-Embedded,トピック,KA Core,8,安全への配慮と安全性分析,検証済み,失敗の仕方・起こり得る影響・発見・軽減を、別の停止や安全な状態と関連づける,coverage-spd-embedded.md,35,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:9,SPD,SPD-Embedded,トピック,KA Core,9,センサーとアクチュエーター,検証済み,明るさの観測とLEDの出力、二つの境目と調整を実際の模型で確認,coverage-spd-embedded.md,36,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:10,SPD,SPD-Embedded,トピック,KA Core,10,分析と検証,部分,依頼133・395は与えられた条件での固定例。組込み装置の一般的な検証は未対応,coverage-spd-embedded.md,37,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:11,SPD,SPD-Embedded,トピック,KA Core,11,アプリケーション設計,部分,依頼219の読み取りと駆動の模型のみ。実機のアプリケーション設計は未対応,coverage-spd-embedded.md,38,原典照合結果は監査記録参照
