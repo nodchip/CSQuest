@@ -2863,8 +2863,8 @@ SE-Design:トピック:CS Core:2a-iii,SE,SE-Design,トピック,CS Core,2a-iii,�
 SE-Design:トピック:CS Core:2a-iv,SE,SE-Design,トピック,CS Core,2a-iv,イベント駆動設計,検証済み,実EventTargetで発行・購読・解除を照合し、配達の保証の範囲を区別,coverage-se-design.md,18,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準アーキテクチャ,検証済み,層、パイプ・フィルター、MVC、クライアント・サーバー、RESTの観点、マイクロサービスを比較,coverage-se-design.md,19,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の境界・依存,検証済み,画面→受付→保存の依存、公開の境目と変更の範囲を確認,coverage-se-design.md,20,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,部分,681で受付試験と利用者の段階移行を接続。実チームや大規模開発は未評価。,coverage-se-design.md,21,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,部分,680で重複と変更時の食い違いを比較。一般のコード品質は未評価。,coverage-se-design.md,22,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,検証済み,局所の動作と、境界・統合・運用・移行を比較,coverage-se-design.md,21,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,検証済み,合格する動作と、重複や変更が波及する兆候を区別,coverage-se-design.md,22,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,部分,223で規則と結果を比較。学びやすさ、API 間の一貫性、一般の API 設計は未評価。,coverage-se-design.md,23,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,部分,227で２操作の失敗時の状態を比較。一般の組合せは未評価。,coverage-se-design.md,24,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,実装方法と分けて操作の影響を記す契約。事前条件・事後条件・不変条件,部分,223で操作の規則と６試験を照合。実 API 契約の文書化は未評価。,coverage-se-design.md,25,原典照合結果は監査記録参照

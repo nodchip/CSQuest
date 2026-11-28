@@ -1,3 +1,4 @@
+import {correctnessAndDesignQualityAtScale} from "./workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js";
 import {recognizeStandardArchitectureStyles} from "./workshop-recognize-six-architecture-styles-from-the-way-components-communicate.js";
 import {independentGateClosureSubscribers} from "./workshop-send-gate-closure-events-to-independent-subscribers.js";
 import {independentStoreObjectDesign} from "./workshop-model-two-lantern-stores-with-independent-state-and-checked-operations.js";
@@ -13014,6 +13015,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの道具は、部品の関係を見るとそれぞれどの設計方式ですか？",recognizeStandardArchitectureStyles.observe.choices,[recognizeStandardArchitectureStyles.observe.answer],"仕事が進む仕組みを読む"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-observe"},
    {...scenario("複数の端末やサービスが関わる場合、どの境目を見て区別しますか？",recognizeStandardArchitectureStyles.review.choices,[recognizeStandardArchitectureStyles.review.answer],"他の場所とつながる設計"),operationTrial:"fpl-workshop-recognize-six-architecture-styles-from-the-way-components-communicate-review"},
+  ]},
+ 'workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system':{region:'workshop',title:"いま動く道具でも、規則を変えにくい理由を調べよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"小さい受付なら一か所で木札の数を計算できます。複数の工房の受付になると、同じ規則が三か所に分かれてしまいました。",
+  intro:"小さい受付なら一か所で木札の数を計算できます。複数の工房の受付になると、同じ規則が三か所に分かれてしまいました。",
+  lesson:"プログラムが正しいかと、変更や再利用がしやすいかは別の品質です。重複や責任の集中に気づいたら、意味と変更の理由を確認します。大きな仕組みでは局所の正しさに加え、部品間の契約、互換性と運用も検証します。",
+  scenarios:[
+   {...scenario("すべての例が正しく動く時でも、どこに変更しにくさが見えますか？",correctnessAndDesignQualityAtScale.observe.choices,[correctnessAndDesignQualityAtScale.observe.answer],"いまの試験と、今後の変更"),operationTrial:"fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-observe"},
+   {...scenario("大きくなった仕組みは、どんな条件を追加で確かめますか？",correctnessAndDesignQualityAtScale.review.choices,[correctnessAndDesignQualityAtScale.review.answer],"一つの道具と大きなシステム"),operationTrial:"fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
