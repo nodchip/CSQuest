@@ -7,7 +7,7 @@
 | 番号 | 区分 | 要約 | 状態 | 対応する体験と残る範囲 |
 |---|---|---|---|---|
 | 1 | CS Core | バグ・故障・障害の区別 | 検証済み | 原因、内部の誤り、外向けのサービスの違いを、欠陥が出ない入力、障害になる入力、代替を返せる入力で比較する。 |
-| 2 | CS Core | 信頼性と可用性 | 部分 | 依頼108で同じ稼働割合の２記録と４刻連続の航海を比較。一般の確率モデルや将来の推定は未対応。 |
+| 2 | CS Core | 信頼性と可用性 | 検証済み | 二つの12刻の記録、四刻の継続、修理時間の変化、独立の仮定による連続確率で違いを比べる。 |
 | 3 | CS Core | 冗長性による信頼性 | 部分 | 再送・符号・複製の固定例は子項目に記載。一般の信頼性設計は未評価。 |
 | 3a | CS Core | 確認と再試行 | 部分 | 依頼10・62で消失後の再送と重複の固定例。一般の障害対処は未評価。 |
 | 3b | CS Core | 冗長符号化 | 部分 | 依頼106・107でハミング符号、全体パリティ、CRC、229で３装置の XOR と複数組の分散パリティによる復元を操作。一般の FEC と RAID の実装は未対応。 |
@@ -27,3 +27,5 @@
 依頼23、106–108、136、229 の模型と限界は [既存の記録](sf-reliability.md)と[先行ログの記録](dm-internals.md)に記載。自動検証はそれぞれ `tests/fault-lab.test.js`、`tests/hamming.test.js`、`tests/secded.test.js`・`tests/crc-lab.test.js`、`tests/availability.test.js`、`tests/wal-recovery.test.js`、`tests/mirror-recovery.test.js`・`tests/raid-lab.test.js` を参照。テスト成功は原典の成果全体の達成を意味しない。
 
 操作、検証、評価の範囲は[門の約束が破れたとき、原因と結果をたどる](workshop-where-the-failure-begins-audit.md)を参照。
+
+操作、検証、評価の範囲は[必要な間、灯台の灯りが消えないか調べる](workshop-which-light-stays-on-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
 import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
@@ -5888,6 +5889,16 @@ export const newEntrances={
    {...scenario("同じ書き間違いや破損があれば、利用する人はいつも通れませんか？",workshopWhereTheFailureBeginsTrials.chain.choices,[workshopWhereTheFailureBeginsTrials.chain.answer],"違う入力と、別の判断に切り替えた場合で試します。"),operationTrial:"fpl-workshop-where-the-failure-begins-chain"},
    {...scenario("板を0人に等分しようとすると、案内はどうなりますか？",workshopWhereTheFailureBeginsTrials.cases.choices,[workshopWhereTheFailureBeginsTrials.cases.answer],"例外が出ても、案内が必要な場合の決まりを考えます。"),operationTrial:"fpl-workshop-where-the-failure-begins-cases"},
    {...scenario("似た失敗が四つ報告されました。どこを先に調べますか？",workshopWhereTheFailureBeginsTrials.kinds.choices,[workshopWhereTheFailureBeginsTrials.kinds.answer],"問題が起きた場所と、外へ結果を返す場所は違う場合があります。"),operationTrial:"fpl-workshop-where-the-failure-begins-kinds"},
+  ]},
+ 'workshop-which-light-stays-on':{region:'workshop',title:"必要な間、灯台の灯りが消えないか調べる",goal:"使える時刻の数と、四刻続けて使えるかを分けて数えよう。",person:'lira',
+  endingAlt:"工房の係が補助の灯りを使いながら、灯台の光と止まっていた時間を調べる。",
+  intro:"旅人は四刻かけて灯台の先へ向かいます。二つの灯台は、十二刻の間で九刻ずつ灯っていました。途中で何度も消えた灯台と、終わりの方にまとめて消えた灯台で、航海できる条件を確かめてください。",
+  lesson:"可用性は、使いたい時に使えることを表します。信頼性では、ある条件と期間で途中の障害なく必要な働きを続けるかを見ます。早く修理すれば使える時間は増えますが、次に止まるまでの条件が同じなら、中断せず使い続ける確率が高くなるとは限りません。",
+  scenarios:[
+   {...scenario("二つの灯台がどちらも九刻灯っていれば、四刻の航海でも同じですか？",workshopWhichLightStaysOnTrials.records.choices,[workshopWhichLightStaysOnTrials.records.answer],"灯った時刻の数と、四つ連続した記録を分けます。"),operationTrial:"fpl-workshop-which-light-stays-on-records"},
+   {...scenario("出発したときに灯っていれば、その後も問題はありませんか？",workshopWhichLightStaysOnTrials.journey.choices,[workshopWhichLightStaysOnTrials.journey.answer],"四刻の並びを、出発の候補ごとに見ます。"),operationTrial:"fpl-workshop-which-light-stays-on-journey"},
+   {...scenario("停止までは同じ90刻で、修理だけを短くすると何が変わりますか？",workshopWhichLightStaysOnTrials.repairs.choices,[workshopWhichLightStaysOnTrials.repairs.answer],"使える時間と止まった時間を合わせて比べます。"),operationTrial:"fpl-workshop-which-light-stays-on-repairs"},
+   {...scenario("一刻の確率から四刻連続の確率を求めるには、何を仮定しますか？",workshopWhichLightStaysOnTrials.probability.choices,[workshopWhichLightStaysOnTrials.probability.answer],"前の刻で停止したかが次の刻に影響する場合もあります。"),operationTrial:"fpl-workshop-which-light-stays-on-probability"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

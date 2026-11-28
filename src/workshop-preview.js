@@ -1,3 +1,4 @@
+import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
 import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
@@ -5229,6 +5230,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-which-light-stays-on-records":{button:'workshop-which-light-stays-on-trial',label:"使えた割合と中断のない航海を数える",success:"同じ割合でも航海の結果が違うことを確認しました。",run:workshopWhichLightStaysOnTrials.records.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-light-stays-on-journey":{button:'workshop-which-light-stays-on-trial',label:"出発してからの四刻をたどる",success:"出発前に使えるかと、途中の灯りを見分けました。",run:workshopWhichLightStaysOnTrials.journey.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-light-stays-on-repairs":{button:'workshop-which-light-stays-on-trial',label:"修理の長さを変えて比べる",success:"早く戻ると、使える時刻が増えました。",run:workshopWhichLightStaysOnTrials.repairs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-light-stays-on-probability":{button:'workshop-which-light-stays-on-trial',label:"連続で使える確率と条件を選ぶ",success:"計算を使える条件を確認できました。",run:workshopWhichLightStaysOnTrials.probability.run,draw:drawNoticeLogicTable},
  "fpl-workshop-where-the-failure-begins-concepts":{button:'workshop-where-the-failure-begins-trial',label:"原因、内部、外から見える動きを区別する",success:"起きた順に三つを見られました。",run:workshopWhereTheFailureBeginsTrials.concepts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-where-the-failure-begins-chain":{button:'workshop-where-the-failure-begins-trial',label:"同じ原因がある場合の結果を比べる",success:"障害につながった条件を見つけました。",run:workshopWhereTheFailureBeginsTrials.chain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-where-the-failure-begins-cases":{button:'workshop-where-the-failure-begins-trial',label:"整数の割り算と例外の後を試す",success:"処理が止まった場合の案内を確認できました。",run:workshopWhereTheFailureBeginsTrials.cases.run,draw:drawNoticeLogicTable},
