@@ -1,3 +1,4 @@
+import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
 import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
 import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
@@ -5655,6 +5656,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-network":{button:'workshop-train-and-check-a-convolutional-network-on-written-digits-trial',label:"この判断を試す",success:"畳み込みで局所の形を取り、プーリングでまとめ、分類層で数字に結びつけます。",run:SmallDigitNetwork.network.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-fit":{button:'workshop-train-and-check-a-convolutional-network-on-written-digits-trial',label:"この判断を試す",success:"学習に使わない資料で、新しい入力への性能を調べます。",run:SmallDigitNetwork.fit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-result":{button:'workshop-train-and-check-a-convolutional-network-on-written-digits-trial',label:"この判断を試す",success:"学んだ後は前より改善しました。同じ試験で、簡単な方式も比較できます。",run:SmallDigitNetwork.result.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-models":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"規則は条件を決め、最近傍は手本のラベルを使い、最近重心はラベルごとの代表と比べます。",run:DigitClassifierEvaluation.models.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-counts":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"対角の合計が88です。５という予測30枚、実際の５も30枚のうち、29枚が両方に入ります。",run:DigitClassifierEvaluation.counts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-compare":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"特徴の効果は分類方式によって変わります。この表は３種類の数字の固定試験の結果です。",run:DigitClassifierEvaluation.compare.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
 import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
 import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
@@ -10335,6 +10336,15 @@ export const newEntrances={
    {...scenario("どんな手本や条件で、それぞれの方法を使いますか？",DigitClassifierEvaluation.models.choices,[DigitClassifierEvaluation.models.answer],"三つの方法で荷札を分類する"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-models"},
    {...scenario("正解の割合と、５の適合率・再現率を求めてください。",DigitClassifierEvaluation.counts.choices,[DigitClassifierEvaluation.counts.answer],"手書き数字の試験90枚に最近傍を使った"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-counts"},
    {...scenario("盤面の値を平均すると何が変わりますか？",DigitClassifierEvaluation.compare.choices,[DigitClassifierEvaluation.compare.answer],"同じ試験のまま特徴を変える"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-compare"},
+  ]},
+ 'workshop-train-and-check-a-convolutional-network-on-written-digits':{region:'workshop',title:"深層学習の読み取りを学ぶ前後と別方式で比べた",goal:"層を順につなぎ、訓練と試験の使い方を決め、試験での正解を比べてください。",person:'lira',
+  endingAlt:"手書きの札を格子に移し、学習に使わない札を別の箱で確かめる工房の見習い",
+  intro:"数字を読む仕掛けに、筆跡の小さな形を見つける部品をつなぎます。学ぶ前と後を、同じ試験用の札で比べます。",
+  lesson:"畳み込みニューラルネットワークは近くの画素の形を特徴にし、層を重ねて数字を分けます。別の試験資料で学習前後や別の方式を比べると、学習の効果を調べられます。",
+  scenarios:[
+   {...scenario("部品をどんな順でつなぎますか？",SmallDigitNetwork.network.choices,[SmallDigitNetwork.network.answer],"画像から三種類の数字を読む"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-network"},
+   {...scenario("どの資料で重みを変え、どれで確かめますか？",SmallDigitNetwork.fit.choices,[SmallDigitNetwork.fit.answer],"資料を二つに分ける"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-fit"},
+   {...scenario("学ぶ前と後、別の方式はどう違いましたか？",SmallDigitNetwork.result.choices,[SmallDigitNetwork.result.answer],"同じ90件で学んだ前後を調べる"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-result"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

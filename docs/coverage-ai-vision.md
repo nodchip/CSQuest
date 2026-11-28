@@ -18,7 +18,7 @@
 | 6 | Non-core | パターン認識の手法 | 部分 | 118・231・661で指標・分類と畳み込みの固定例。一般の手法と実用性能は未評価。 |
 | 6a | Non-core | 分類と品質指標 | 検証済み | 手法を比較し、混同行列から正解・適合率・再現率を判断 |
 | 6b | Non-core | 統計的手法 | 検証済み | ラベル別の経験平均と距離を使う最近重心を比較 |
-| 6c | Non-core | 深層学習 | 部分 | 661で１次元畳み込み・プーリングを操作。実画像の学習・評価は未評価。 |
+| 6c | Non-core | 深層学習 | 検証済み | 畳み込み、プーリング、出力、訓練と試験をつなぐ |
 
 ## 例示学習成果
 
@@ -34,7 +34,7 @@
 | 8 | 分類と定量評価を実装 | ゲーム内の代替評価を検証済み | 最近傍と最近重心の固定手順を選び、混同行列を使う代替 |
 | 9 | 特徴抽出を別方式と比較 | ゲーム内の代替評価を検証済み | 同じ実標本で64特徴と16平均特徴を定量比較 |
 | 10 | ３種類以上の分類手法を説明 | ゲーム内の代替評価を検証済み | 規則・最近傍・最近重心の前提と長短を固定選択で比較 |
-| 11 | 深層学習による視覚問題を実装・評価 | 部分 | 661で１次元の畳み込みとプーリングを操作。実画像の学習・評価と自由な実装は未評価。 |
+| 11 | 深層学習による視覚問題を実装・評価 | ゲーム内の代替評価を検証済み | 実走行の混同行列を使い、固定選択で構成と評価を行う代替 |
 
 前提は [AI の追加単位](ai-additional.md) を参照。`tests/threshold-segmentation.test.js`、`tests/region-growing.test.js`、`tests/shape-features.test.js`、`tests/block-motion.test.js` は各固定模型を検査する。
 
@@ -69,3 +69,5 @@
 操作、検証、評価の範囲は[感覚を分けて調べ、足りないときは確かめ直した](workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ手書き資料で特徴と分類の方法を比べた](workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-audit.md)を参照。
+
+操作、検証、評価の範囲は[深層学習の読み取りを学ぶ前後と別方式で比べた](workshop-train-and-check-a-convolutional-network-on-written-digits-audit.md)を参照。
