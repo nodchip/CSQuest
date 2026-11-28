@@ -103,7 +103,7 @@
 | 22a | Non-core | 深い順伝播ネットワーク | 検証済み | 非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md) |
 | 22b | Non-core | ニューラル接線カーネルと訓練の理解 | 検証済み | 勾配内積と固定接線での一歩、有限モデルでのずれを計算 |
 | 22c | Non-core | 畳み込みネットワーク | 検証済み | ３×３の画像と窓の積の和とプーリングの情報損失を判定 |
-| 22d | Non-core | オートエンコーダ | 部分 | 900で２値を１値へ線形圧縮・復元し、誤差勾配による共有軸の更新と停留点を比較。非線形や一般の訓練・汎化は未評価。 |
+| 22d | Non-core | オートエンコーダ | 検証済み | 符号化・ボトルネック・復号・二乗再構成誤差を計算して用途の限界を判断 |
 | 22e | Non-core | 再帰ネットワーク | 検証済み | 固定の再帰更新から順序で変わる状態を計算 |
 | 22f | Non-core | 表現と知識転移 | 検証済み | 学習した中間層を固定し、同じ手本と未使用の８件で二つの分類に使い、正解数を比べる。[検証記録](observatory-learned-features-audit.md) |
 | 22g | Non-core | 敵対的訓練と GAN | 部分 | 1145で生成・識別の理想模型と最善手を比較。敵対的摂動への訓練、ニューラル GAN と一般の収束は未評価。 |
@@ -249,3 +249,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[順に覚える方法と、離れた札を見る方法を比べた](workshop-compare-recurrent-memory-causal-attention-and-generative-output-audit.md)を参照。
 
 操作、検証、評価の範囲は[学習のはじめの反応から、その先を近似した](workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-audit.md)を参照。
+
+操作、検証、評価の範囲は[像を小さくまとめ、作り直したときに残る形を見た](workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-audit.md)を参照。

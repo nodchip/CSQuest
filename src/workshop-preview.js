@@ -1,3 +1,4 @@
+import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
 import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
 import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
@@ -5681,6 +5682,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-code":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"狭い表現では情報が落ち得ます。この符号の値だけでは左右の違いを区別できません。",run:WorkshopCodeAndReconstruction.code.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-loss":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"最初は差が１ずつで二乗和は２です。復元の誤差から、符号化と復号のパラメーターを学ぶ方法が自己符号化器です。",run:WorkshopCodeAndReconstruction.loss.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-uses":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"平均の再構成誤差が小さくても、目的によって大切な細部を失うことがあります。",run:WorkshopCodeAndReconstruction.uses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-kernel":{button:'workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-trial',label:"この判断を試す",success:"接線カーネルは、各入力での重みに対する変化の向きの内積です。A と B の二つの積は1と−1で打ち消し合います。",run:NeuralTangentWorkshop.kernel.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-step":{button:'workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-trial',label:"この判断を試す",success:"元の模型では二つの新しい重みを掛けます。接線模型では初めの反応だけを使い、0.25×2×(2−1)だけ増やします。",run:NeuralTangentWorkshop.step.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-limit":{button:'workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-trial',label:"この判断を試す",success:"無限に幅を大きくする理論などの条件と、有限の模型の実際の結果は区別します。",run:NeuralTangentWorkshop.limit.run,draw:drawNoticeLogicTable},

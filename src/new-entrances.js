@@ -1,3 +1,4 @@
+import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
 import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
 import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
@@ -10595,6 +10596,15 @@ export const newEntrances={
    {...scenario("二つの入力の反応で、接線カーネルの値はどうなりますか？",NeuralTangentWorkshop.kernel.choices,[NeuralTangentWorkshop.kernel.answer],"同じ重みを変えたときの反応を比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-kernel"},
    {...scenario("一度の更新で、それぞれの予測はいくつになりますか？",NeuralTangentWorkshop.step.choices,[NeuralTangentWorkshop.step.answer],"一組の実験例で、最初の更新を見比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-step"},
    {...scenario("近似をどのような条件で使いますか？",NeuralTangentWorkshop.limit.choices,[NeuralTangentWorkshop.limit.answer],"近似の使い方を決める"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-limit"},
+  ]},
+ 'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct':{region:'workshop',title:"像を小さくまとめ、作り直したときに残る形を見た",goal:"符号化と復号の規則を使い、どの情報が減り、どんな用途に残せるか確かめてください。",person:'lira',
+  endingAlt:"大きな模様を少ない札にまとめ、元の模様に戻した差を調べる工房の見習い",
+  intro:"工房は大きな図の記録を短い札にまとめたいそうです。元の形を作り直して、どの部分が変わったかを調べます。",
+  lesson:"オートエンコーダは入力を別の表現に符号化し、そこから元に近いものを作るように学びます。短い表現では一部の区別を落とすことがあるため、再構成と用途の両方で確かめます。",
+  scenarios:[
+   {...scenario("三つの図は一つの札だけで見分けられますか？",WorkshopCodeAndReconstruction.code.choices,[WorkshopCodeAndReconstruction.code.answer],"二つの値を一つの札に変える"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-code"},
+   {...scenario("元との二乗誤差はいくつですか？",WorkshopCodeAndReconstruction.loss.choices,[WorkshopCodeAndReconstruction.loss.answer],"一つの札から二つの値を作り直す"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-loss"},
+   {...scenario("この短い表現をどんな仕事で試しますか？",WorkshopCodeAndReconstruction.uses.choices,[WorkshopCodeAndReconstruction.uses.answer],"短くしても何を残せたか調べる"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-uses"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
