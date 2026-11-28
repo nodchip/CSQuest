@@ -1,3 +1,4 @@
+import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
 import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
 import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
 import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
@@ -5539,6 +5540,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-size":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"何を増やし、何を一回とし、どの入力を使うかが伝わります。",run:apprenticeComplexityBriefingCases.size.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-range":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"平均に使った注文の分布も示すと、条件を理解できます。",run:apprenticeComplexityBriefingCases.range.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-bounds":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"同じ仕事の増え方を、必要に応じてどちらからでも抑えられます。",run:apprenticeComplexityBriefingCases.bounds.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-space":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"必要な結果によって、覚えておく情報が変わります。",run:apprenticeComplexityBriefingCases.space.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-elapsed":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"理論上の回数と、準備を除いて同条件で測った経過時間を比べます。",run:apprenticeComplexityBriefingCases.elapsed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-teach-the-apprentices-how-to-estimate-work-deadline":{button:'workshop-teach-the-apprentices-how-to-estimate-work-trial',label:"この判断を試す",success:"計算の見通しを、担当者が決める締切と求める結果に結び付けました。",run:apprenticeComplexityBriefingCases.deadline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-middle":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"西から峠までと、峠から東までがそれぞれ2歩です。",run:midpointConfigurationMathCases.middle.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-reuse":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"中継を順に試し、両側を別々に判定するため、残す情報は再帰の各段だけです。",run:midpointConfigurationMathCases.reuse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"停止までにたどれる異なる構成の数が、遷移数の上界になります。",run:midpointConfigurationMathCases.containment.run,draw:drawNoticeLogicTable},
