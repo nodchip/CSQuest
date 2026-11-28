@@ -3606,8 +3606,8 @@ SPD-Embedded:トピック:KA Core:5c,SPD,SPD-Embedded,トピック,KA Core,5c,�
 SPD-Embedded:トピック:KA Core:5d,SPD,SPD-Embedded,トピック,KA Core,5d,遅延,検証済み,読取り2ms・計算3ms・出力1〜4msの合計と期限を比較,coverage-spd-embedded.md,28,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:5e,SPD,SPD-Embedded,トピック,KA Core,5e,実行時間の揺らぎ,検証済み,起動・完了の予定と実測の差・ばらつき、期限と別の制約として扱う,coverage-spd-embedded.md,29,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:6,SPD,SPD-Embedded,トピック,KA Core,6,リアルタイム資源管理,検証済み,固定バッファ・優先・実行時間、排他の待ちと優先度逆転、待ちの上限と監視を比較,coverage-spd-embedded.md,30,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:7a,SPD,SPD-Embedded,トピック,KA Core,7a,変数とメモリ位置の対応,部分,依頼197で値を箱に写す模型のみ。実際のアドレスへの配置は未対応,coverage-spd-embedded.md,31,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:7b,SPD,SPD-Embedded,トピック,KA Core,7b,共有メモリ,部分,依頼179で同一・別プロセスの共有状態を比較。組込み特有の共有と実装は未対応,coverage-spd-embedded.md,32,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:7a,SPD,SPD-Embedded,トピック,KA Core,7a,変数とメモリ位置の対応,検証済み,プログラムの変数・寿命と、レジスター・スタック・静的領域の候補や最適化を比較,coverage-spd-embedded.md,31,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:7b,SPD,SPD-Embedded,トピック,KA Core,7b,共有メモリ,検証済み,共有バッファの準備と所有、読み書きの競合、対応する同期を選択,coverage-spd-embedded.md,32,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7c,SPD,SPD-Embedded,トピック,KA Core,7c,手動のメモリ管理,部分,依頼203で寿命の切れた参照を操作。実際の確保・解放と資源制約下の設計は未対応,coverage-spd-embedded.md,33,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7d,SPD,SPD-Embedded,トピック,KA Core,7d,ガーベジコレクション,部分,依頼201で到達可能性に基づく回収の固定例。リアルタイム性への影響や実装は未対応,coverage-spd-embedded.md,34,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:8,SPD,SPD-Embedded,トピック,KA Core,8,安全への配慮と安全性分析,部分,395で検知と停止距離、917で開門命令と観測、918で複数の観測と同時の誤りを比較。実機の危険分析や安全性保証は未対応。,coverage-spd-embedded.md,35,原典照合結果は監査記録参照
