@@ -1,3 +1,4 @@
+import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
@@ -7286,6 +7287,16 @@ export const newEntrances={
    {...scenario("同じ件数に使ったエネルギーはどちらが少ないですか？",speedWithEnergySpace.energy.choices,[speedWithEnergySpace.energy.answer],"平均電力、時間、完了した件数を見ます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-energy"},
    {...scenario("仕事に速さ、容量、通信の条件があるとき、どちらを選びますか？",speedWithEnergySpace.limits.choices,[speedWithEnergySpace.limits.answer],"決められた条件を一つずつ確かめます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-limits"},
    {...scenario("二台を公平に比べるには、どんな記録を取りますか？",speedWithEnergySpace.measure.choices,[speedWithEnergySpace.measure.answer],"同じ仕事の量と結果、測る機器の範囲を見ます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-measure"},
+  ]},
+ 'workshop-keep-the-right-result-after-a-guess':{region:'workshop',title:"予想で進めても、正しい道の結果を残す",goal:"分岐の予測、仮の計算、値を待つ札、結果を確定する順を選ぼう。",person:'lira',
+  endingAlt:"工房の使いが正しい階段を示し、職人が予想した方に用意した仮の札を片づけている。",
+  intro:"工房では、どちらの道に進むか分かる前に、できる作業を先に進めます。予想が外れた場合に値をどう戻し、まだ必要な結果を待つ仕事をどう見分けるか決めましょう。",
+  lesson:"分岐を予測すると、行き先が決まる前に一部を仮に実行できます。予測が外れたら、仮の結果を取り消し、正しい方を実行します。Tomasulo法は、演算が必要とする結果に札を付けて待ち、独立した仕事を先に始める考え方です。",
+  scenarios:[
+   {...scenario("実際の分岐が変わると、次の予測はどう変わりますか？",rightResultAfterGuess.predict.choices,[rightResultAfterGuess.predict.answer],"強い状態からは、外れが続くと予測方向が変わります。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-predict"},
+   {...scenario("始めた仮の仕事が違う道のものだったら、何をしますか？",rightResultAfterGuess.speculate.choices,[rightResultAfterGuess.speculate.answer],"確定した値と、いったん置いた値を別に見ます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-speculate"},
+   {...scenario("二つの計算が同じ名前の場所を使う時、必要な値をどう受け取りますか？",rightResultAfterGuess.tags.choices,[rightResultAfterGuess.tags.answer],"各仕事が何の札を待つか調べます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-tags"},
+   {...scenario("早くできた値を、どの時点で工房の記録にしますか？",rightResultAfterGuess.commit.choices,[rightResultAfterGuess.commit.answer],"処理が終わる順と、確定する順を分けます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-commit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

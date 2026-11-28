@@ -1,3 +1,4 @@
+import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
@@ -5356,6 +5357,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-right-result-after-a-guess-predict":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"分岐の予測器の状態をたどる",success:"最近の結果で予測が変わることを確認しました。",run:rightResultAfterGuess.predict.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-right-result-after-a-guess-speculate":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"外れた道の結果を取り消して確定する",success:"正しい仕事の結果だけを残せました。",run:rightResultAfterGuess.speculate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-right-result-after-a-guess-tags":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"演算を待つ札と計算できる台を選ぶ",success:"必要な値を識別し、別の仕事を重ねられました。",run:rightResultAfterGuess.tags.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-right-result-after-a-guess-commit":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"結果の依存と確定の担当を選ぶ",success:"工房で順序を変えても、同じ答えを残せるようになりました。",run:rightResultAfterGuess.commit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-speed-with-energy-and-space-speed":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"処理率と応答の時間を比べる",success:"二つの性能の違いを言い表せました。",run:speedWithEnergySpace.speed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-speed-with-energy-and-space-energy":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"一件に使ったエネルギーを比べる",success:"時間と電力を合わせて費用を比べられました。",run:speedWithEnergySpace.energy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-speed-with-energy-and-space-limits":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"複数の条件に合う計算台を選ぶ",success:"工房で使える範囲に合った台を選べました。",run:speedWithEnergySpace.limits.run,draw:drawNoticeLogicTable},

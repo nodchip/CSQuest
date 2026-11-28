@@ -852,7 +852,7 @@ AR-Organization:学習成果:KA Core:3,AR,AR-Organization,学習成果,KA Core,3
 AR-Organization:学習成果:KA Core:4,AR,AR-Organization,学習成果,KA Core,4,データパスと制御を含むプロセッサを設計,ゲーム内の代替評価を検証済み,命令ROM、PC、ALU、作業レジスタ、データ保持、分岐選択、書込み許可を合わせた小構成で、配線と制御、分岐2ケースを固定選択。,coverage-ar-organization.md,23,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:5,AR,AR-Organization,学習成果,KA Core,5,所定のプロセッサ・メモリ系の平均 CPI を計算,ゲーム内の代替評価を検証済み,100命令の種類ごとの基本刻、命令・データのミスと分岐外れの追加、平均CPI、周期による経過時間の逆転を固定選択で確認。,coverage-ar-organization.md,24,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:1,AR,AR-Performance-Energy,トピック,KA Core,1,性能、電力、記憶、通信の費用の評価,検証済み,同一の仕事量で処理率、中央値、p95、平均電力とエネルギー、メモリと通信量を比較し、負荷と評価の範囲を選ぶ。,coverage-ar-performance-energy.md,9,原典照合結果は監査記録参照
-AR-Performance-Energy:トピック:KA Core:2,AR,AR-Performance-Energy,トピック,KA Core,2,分岐予測、投機、順序外実行、Tomasulo 法,部分,159・160は予測と投機結果、1233は順序外開始、1234は結果の札と依存の固定例。Tomasulo 法全体や実機は未評価。,coverage-ar-performance-energy.md,10,原典照合結果は監査記録参照
+AR-Performance-Energy:トピック:KA Core:2,AR,AR-Performance-Energy,トピック,KA Core,2,分岐予測、投機、順序外実行、Tomasulo 法,検証済み,2ビット予測、誤予測の取り消し、予約された演算の札と共通データ経路、順不同の実行と別の確定機構を比較。,coverage-ar-performance-energy.md,10,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:3,AR,AR-Performance-Energy,トピック,KA Core,3,ベクトルプロセッサと GPU の改良,部分,1085で４読み取りと32バイト区画のまとまりを比較。実 GPU の実行・性能や他の改良は未評価。,coverage-ar-performance-energy.md,11,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:4,AR,AR-Performance-Energy,トピック,KA Core,4,マルチスレッドのハードウェア支援,部分,90・814で同期・競合の固定模型。ハードウェア支援全体と実機は未評価。,coverage-ar-performance-energy.md,12,原典照合結果は監査記録参照・親子重複候補
 AR-Performance-Energy:トピック:KA Core:4a,AR,AR-Performance-Energy,トピック,KA Core,4a,マルチスレッド支援：競合,部分,814 は競合と比較交換の抽象模型。実機の支援は未評価。,coverage-ar-performance-energy.md,13,原典照合結果は監査記録参照
@@ -864,7 +864,7 @@ AR-Performance-Energy:トピック:KA Core:6,AR,AR-Performance-Energy,トピッ�
 AR-Performance-Energy:トピック:KA Core:7,AR,AR-Performance-Energy,トピック,KA Core,7,電圧・周波数の動的調整,部分,1039で開始前の動作点、1040で計算と待機の間の切替えを模型で比較。実機制御は未評価。,coverage-ar-performance-energy.md,19,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:8,AR,AR-Performance-Energy,トピック,KA Core,8,ダークシリコン,部分,1082で固定の電力上限、稼働核数と速度の選択を比較。実機の回路・温度・負荷や一般の性能は未評価。,coverage-ar-performance-energy.md,20,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:1,AR,AR-Performance-Energy,学習成果,KA Core,1,性能とエネルギー効率の指標を論じる,ゲーム内の代替評価を検証済み,固定の1000件で処理率、応答分布、平均電力とJ/mJ、容量・通信を区別し、条件に基づいて計算台を選ぶ。,coverage-ar-performance-energy.md,26,原典照合結果は監査記録参照
-AR-Performance-Energy:学習成果:KA Core:2,AR,AR-Performance-Energy,学習成果,KA Core,2,投機実行図を分析し判断を記述する,部分,160 は固定例の仮結果と確定を操作。一般の図と自由記述は未評価。,coverage-ar-performance-energy.md,27,原典照合結果は監査記録参照
+AR-Performance-Energy:学習成果:KA Core:2,AR,AR-Performance-Energy,学習成果,KA Core,2,投機実行図を分析し判断を記述する,ゲーム内の代替評価を検証済み,予測と実際の分岐、仮結果5を破棄、正しい結果2を確定する表から、各時点で何を残すかを固定選択。,coverage-ar-performance-energy.md,27,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:3,AR,AR-Performance-Energy,学習成果,KA Core,3,GPU の性能・電力ベンチマーク図を作る,未照合,実測と図の作成に相当する教材を要照合。,coverage-ar-performance-energy.md,28,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:4,AR,AR-Performance-Energy,学習成果,KA Core,4,並列の整数ベクトル加算プログラムを作る,部分,1083で２組８人へ６要素を割り当て、範囲外を避けて加算を操作。実際の GPU 実行とプログラム記述能力は直接評価しない。,coverage-ar-performance-energy.md,29,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:5,AR,AR-Performance-Energy,学習成果,KA Core,5,代替アーキテクチャの設計選択を提案,部分,163 は固定の費用と仕事量から選ぶ。一般的な設計提案は未評価。,coverage-ar-performance-energy.md,30,原典照合結果は監査記録参照
