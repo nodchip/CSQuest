@@ -1,3 +1,4 @@
+import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
 import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
 import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
 import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
@@ -9540,6 +9541,15 @@ export const newEntrances={
    {...scenario("三つの塔の問題で、変数、値の候補、制約は何ですか？",towerArcConsistencyCases.model.choices,[towerArcConsistencyCases.model.answer],"三つの塔の色を、使える色と隣の条件で表す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-model"},
    {...scenario("Aを赤にして先に進めなくなったら、どこへ戻りますか？",towerArcConsistencyCases.backtrack.choices,[towerArcConsistencyCases.backtrack.answer],"A、B、Cの順に赤から先に試す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-backtrack"},
    {...scenario("隣の色で支えられない候補を先に外すと、候補数と探索回数はどう変わりますか？",towerArcConsistencyCases.arc.choices,[towerArcConsistencyCases.arc.answer],"探索前に、隣で支えられる色を調べる"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-arc"},
+  ]},
+ 'workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs':{region:'workshop',title:"封印の規則と記録から学んだ値を使い分けられました",goal:"誰がどの封印を確認したかを規則で表し、過去の記録から値を調整する表し方と比べましょう。",person:'lira',
+  endingAlt:"書庫の職人が、封印をつけた札と、記録を数にまとめた色の石を分けて置いています。",
+  intro:"封印を確認した番人の規則を明確に書きたいと相談されました。一方、よく使われる場所は過去の記録から推定します。同じ札を扱っていても、必要な表し方は違います。",
+  lesson:"記号や論理を使うと、誰が何を調べたかや、すべてに当てはまる条件を明示できます。数の表現は観測に合わせて調整でき、記録に現れるパターンを比べる手掛かりになります。",
+  scenarios:[
+   {...scenario("どの封印にも確認した番人がいる、という文に合う表現はどれですか？",symbolicAndLearnedRecordsCases.perSeal.choices,[symbolicAndLearnedRecordsCases.perSeal.answer],"どの封印にも、それを確認した番人がいる"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-perSeal"},
+   {...scenario("別々の番人が各封印を確認した場合、元の文と一人がすべて確認する文は成り立ちますか？",symbolicAndLearnedRecordsCases.witness.choices,[symbolicAndLearnedRecordsCases.witness.answer],"二つの封印を別々の番人が確認した記録"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-witness"},
+   {...scenario("観測を基に二つの数を変える表し方は、事実を論理式で示す場合と何が違いますか？",symbolicAndLearnedRecordsCases.learned.choices,[symbolicAndLearnedRecordsCases.learned.answer],"よく一緒に出る二種類の文脈から、札の値を学ぶ"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-learned"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
