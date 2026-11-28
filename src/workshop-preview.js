@@ -1,3 +1,4 @@
+import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
 import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
 import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
@@ -5520,6 +5521,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-which-trails-cross-a-random-two-color-split-split":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"各場所で独立して二色から選ぶ",success:"同じ条件で全ての割当てを扱えました。",run:randomizedCutExpectation.split.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-which-trails-cross-a-random-two-color-split-estimate":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"確率から平均と個別の結果を確かめる",success:"平均と範囲を判断できました。",run:randomizedCutExpectation.estimate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-which-trails-cross-a-random-two-color-split-sample":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"全列挙と標本、最善の結果を分ける",success:"どの値が何を示すか説明できました。",run:randomizedCutExpectation.sample.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reroute-earlier-flow-to-let-more-water-through-path":{button:'workshop-reroute-earlier-flow-to-let-more-water-through-trial',label:"残余の向きで改善の候補を探す",success:"流れを変える道を見つけられました。",run:iterativeImprovementResiduals.path.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reroute-earlier-flow-to-let-more-water-through-reverse":{button:'workshop-reroute-earlier-flow-to-let-more-water-through-trial',label:"逆向きの残余で流れを再配分する",success:"二本の流れで合計2になりました。",run:iterativeImprovementResiduals.reverse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reroute-earlier-flow-to-let-more-water-through-compare":{button:'workshop-reroute-earlier-flow-to-let-more-water-through-trial',label:"改善を繰り返す判断をする",success:"途中も最後も条件に合う進み方を選べました。",run:iterativeImprovementResiduals.compare.run,draw:drawNoticeLogicTable},

@@ -731,7 +731,7 @@ AL-Strategies:トピック:CS Core:3,AL,AL-Strategies,トピック,CS Core,3,反
 AL-Strategies:トピック:KA Core:4,AL,AL-Strategies,トピック,KA Core,4,追加のアルゴリズム手法,部分,415・692・693で近似・反復改善・確率的手法の固定例を操作。一般の設計と保証は未評価。,coverage-al-strategies.md,25,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:KA Core:4a,AL,AL-Strategies,トピック,KA Core,4a,近似アルゴリズム,検証済み,頂点被覆を端の重ならない辺で近似し、覆う条件と最適値の下限から2倍以内を選ぶ。,coverage-al-strategies.md,26,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4b,AL,AL-Strategies,トピック,KA Core,4b,反復改善,検証済み,Ford–Fulkerson型の残余更新、逆辺、全体値の改善、実行可能な答えからの反復を扱う。,coverage-al-strategies.md,27,原典照合結果は監査記録参照
-AL-Strategies:トピック:KA Core:4c,AL,AL-Strategies,トピック,KA Core,4c,無作為化・確率的アルゴリズム,部分,693で４塔の道を自由に変更し、16配置の平均と最善を比較。実乱数・５塔以上のグラフの性能は未評価。,coverage-al-strategies.md,28,原典照合結果は監査記録参照
+AL-Strategies:トピック:KA Core:4c,AL,AL-Strategies,トピック,KA Core,4c,無作為化・確率的アルゴリズム,検証済み,四地点の無作為な二分、各辺が別側に来る確率、期待値、有限の試行と最適値を比較。,coverage-al-strategies.md,28,原典照合結果は監査記録参照
 AL-Strategies:トピック:Non-core:5,AL,AL-Strategies,トピック,Non-core,5,量子計算,部分,820で４候補の干渉、861で４・８・16候補の反復回数と確率を比較。一般の設計・複数解・実機や計算量の証明は未評価。,coverage-al-strategies.md,29,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:1,AL,AL-Strategies,学習成果,CS Core,1,各手法の特徴と具体例を説明,部分,88・336・337・415などで固定例を操作。各手法すべてと自由な説明は未評価。,coverage-al-strategies.md,35,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:学習成果:CS Core:1a,AL,AL-Strategies,学習成果,CS Core,1a,各手法の定義上の特徴を説明,部分,上の複数の固定例を操作。全手法の定義と自由な説明は未評価。,coverage-al-strategies.md,36,原典照合結果は監査記録参照

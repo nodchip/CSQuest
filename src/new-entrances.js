@@ -1,3 +1,4 @@
+import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
 import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
 import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
@@ -8964,6 +8965,15 @@ export const newEntrances={
    {...scenario("最初の流れを通した後、別の経路では一部の水路が使用中です。どうしますか？",iterativeImprovementResiduals.path.choices,[iterativeImprovementResiduals.path.answer],"前の流れを組み替えられる向きも考えます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-path"},
    {...scenario("S→B→A→Tで、逆向きのB→Aを使いました。何が変わりますか？",iterativeImprovementResiduals.reverse.choices,[iterativeImprovementResiduals.reverse.answer],"前のA→Bの流れを一つ戻せます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-reverse"},
    {...scenario("条件のある別の問題でも、今より良くする時に何を保ちますか？",iterativeImprovementResiduals.compare.choices,[iterativeImprovementResiduals.compare.answer],"一回の変更で、元の条件が守られるか確かめます。"),operationTrial:"fpl-workshop-reroute-earlier-flow-to-let-more-water-through-compare"},
+  ]},
+ 'workshop-count-which-trails-cross-a-random-two-color-split':{region:'workshop',title:"無作為に分けた時の平均と、最良の並びを確かめました",goal:"無作為に選ぶ条件、平均、個々の結果を区別しよう。",person:'lira',
+  endingAlt:"二色の札を置いた谷の図で、端の色が違う四本の道を数える係。",
+  intro:"谷の四つの場所を二色で分け、色が変わる道をできるだけ多くしたいです。無作為に選ぶと、何本を期待できるでしょう。",
+  lesson:"無作為化した手順は、選ぶ確率を決め、得られる結果の平均や確率を考えます。この例では一つの道の端の色が異なる確率は半分です。各道の値の平均を足し、全体の平均を求められます。一回の結果や、いちばんよい結果と区別します。",
+  scenarios:[
+   {...scenario("四つの場所を無作為に二色へ振り分けます。どう決めますか？",randomizedCutExpectation.split.choices,[randomizedCutExpectation.split.answer],"一つの選択が別の場所の選択に影響するか見ます。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-split"},
+   {...scenario("16通りを数えました。平均が2本になることを、どう読みますか？",randomizedCutExpectation.estimate.choices,[randomizedCutExpectation.estimate.answer],"一回の結果は、いつも同じとは限りません。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-estimate"},
+   {...scenario("固定の種で試した値と、全通りで得た値は同じですか？",randomizedCutExpectation.sample.choices,[randomizedCutExpectation.sample.answer],"有限回の試行の結果と、全候補から計算した値を比べます。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-sample"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
