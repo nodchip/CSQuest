@@ -1,3 +1,4 @@
+import {chooseTestingLevelsForFerryReservations} from "./workshop-choose-unit-integration-system-acceptance-and-regression-testing.js";
 import {conformancePerformanceAndSecurityTestObjectives} from "./workshop-select-different-tests-for-contracts-speed-and-authorized-access.js";
 import {usabilityAndReliabilityEvidence} from "./workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice.js";
 import {regressionAndDescriptiveTestStyle} from "./workshop-keep-regression-checks-readable-while-the-gate-rules-change.js";
@@ -13275,6 +13276,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("仕様、性能、許可された操作は、どう確かめれば区別できますか？",conformancePerformanceAndSecurityTestObjectives.observe.choices,[conformancePerformanceAndSecurityTestObjectives.observe.answer],"工房へ届いた記録"),operationTrial:"fpl-workshop-select-different-tests-for-contracts-speed-and-authorized-access-observe"},
    {...scenario("使う人や運用の別の目的は、どんな試験で調べますか？",conformancePerformanceAndSecurityTestObjectives.review.choices,[conformancePerformanceAndSecurityTestObjectives.review.answer],"設計の目的を変えた時の追加"),operationTrial:"fpl-workshop-select-different-tests-for-contracts-speed-and-authorized-access-review"},
+  ]},
+ 'workshop-choose-unit-integration-system-acceptance-and-regression-testing':{region:'workshop',title:"一つの部品から利用者の受け取りまで、何を試すか選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房が船の受付を組み立てました。数を計算する部品、正式な記録との受け渡し、旅人の操作を順に確かめます。",
+  intro:"工房が船の受付を組み立てました。数を計算する部品、正式な記録との受け渡し、旅人の操作を順に確かめます。",
+  lesson:"単体、統合、システム試験では調べる範囲が違います。妥当性確認と受入では使う目的を確かめます。変更後の回帰の確認は、必要に応じて異なるレベルの試験で行えます。",
+  scenarios:[
+   {...scenario("一つの部品、境目、全体の流れをどの範囲で試しますか？",chooseTestingLevelsForFerryReservations.observe.choices,[chooseTestingLevelsForFerryReservations.observe.answer],"違う範囲の三つの試験"),operationTrial:"fpl-workshop-choose-unit-integration-system-acceptance-and-regression-testing-observe"},
+   {...scenario("使い手が受け取れるかと、変更後に動きが保たれたかをどう確かめますか？",chooseTestingLevelsForFerryReservations.review.choices,[chooseTestingLevelsForFerryReservations.review.answer],"利用目的と変更後の確認"),operationTrial:"fpl-workshop-choose-unit-integration-system-acceptance-and-regression-testing-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
