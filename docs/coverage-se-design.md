@@ -14,7 +14,7 @@
 | 1d | CS Core | 結合度・凝集度 | 検証済み | ２案の依存と一緒に変わる理由を分類 |
 | 2a-i | CS Core | トップダウン・層構造 | 検証済み | 全体の予約を表示、規則、保存へ分解し隣接層の依存をたどる |
 | 2a-ii | CS Core | データ指向アーキテクチャ | 検証済み | 実際のUint16Arrayでデータ自体を一致させ、２種類の配置と読み方を比較 |
-| 2a-iii | CS Core | オブジェクト指向の分析・設計 | 部分 | 1108で２棚の状態と操作を分け、直接変更・共有状態と比較。一般の分析・設計、実装と並行更新は未評価。 |
+| 2a-iii | CS Core | オブジェクト指向の分析・設計 | 検証済み | 倉庫の対象、個別の在庫、共通の操作と検査、他への影響を比較 |
 | 2a-iv | CS Core | イベント駆動設計 | 部分 | 92でイベントの登録と待ち行列を操作。一般の設計は未評価。 |
 | 2b | CS Core | 標準アーキテクチャ | 部分 | 1010で層・パイプとフィルター・発行購読の３模型を比較。標準方式の体系的比較は未評価。 |
 | 2c | CS Core | 部品の境界・依存 | 検証済み | 画面→受付→保存の依存、公開の境目と変更の範囲を確認 |
@@ -77,3 +77,5 @@
 操作、検証、評価の範囲は[渡し舟の受付を、表から順に小さな仕事へ分けよう](workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-audit.md)を参照。
 
 操作、検証、評価の範囲は[予約札を一人ずつ並べる場合と、書く項目ごとに並べる場合を比べよう](workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-audit.md)を参照。
+
+操作、検証、評価の範囲は[二つの倉庫で別々に残りを持ち、決めた操作だけで変更しよう](workshop-model-two-lantern-stores-with-independent-state-and-checked-operations-audit.md)を参照。

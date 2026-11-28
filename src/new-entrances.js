@@ -1,3 +1,4 @@
+import {independentStoreObjectDesign} from "./workshop-model-two-lantern-stores-with-independent-state-and-checked-operations.js";
 import {compareRowAndColumnStorageLayouts} from "./workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays.js";
 import {topDownLayeredFerryService} from "./workshop-decompose-a-ferry-request-from-the-top-into-tested-layers.js";
 import {reservationCouplingAndCohesionDependencies} from "./workshop-trace-dependencies-and-keep-related-reservation-work-together.js";
@@ -12987,6 +12988,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの読み方で、どの並びがいくつの区画に触れますか？",compareRowAndColumnStorageLayouts.observe.choices,[compareRowAndColumnStorageLayouts.observe.answer],"Uint16Arrayに同じデータを置いた例"),operationTrial:"fpl-workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-observe"},
    {...scenario("実際に使う並べ方を決めるため、何を測りますか？",compareRowAndColumnStorageLayouts.review.choices,[compareRowAndColumnStorageLayouts.review.answer],"並べ方を選ぶ根拠"),operationTrial:"fpl-workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-review"},
+  ]},
+ 'workshop-model-two-lantern-stores-with-independent-state-and-checked-operations':{region:'workshop',title:"二つの倉庫で別々に残りを持ち、決めた操作だけで変更しよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"港の入口と広場には別の木札の倉庫があります。同じ方法で借りられますが、残りはそれぞれ調べる必要があります。",
+  intro:"港の入口と広場には別の木札の倉庫があります。同じ方法で借りられますが、残りはそれぞれ調べる必要があります。",
+  lesson:"オブジェクト指向の分析では、関係する対象と状態・動きを見つけます。設計では、対象が守る状態と公開の操作を決めます。同じ種類の対象でも保持する状態は別にでき、操作の結果でその約束を確認します。",
+  scenarios:[
+   {...scenario("二つの倉庫の状態を、だれがどう持つ設計にしますか？",independentStoreObjectDesign.observe.choices,[independentStoreObjectDesign.observe.answer],"分析して見つけた対象"),operationTrial:"fpl-workshop-model-two-lantern-stores-with-independent-state-and-checked-operations-observe"},
+   {...scenario("港と広場をそれぞれ操作したとき、何を試しますか？",independentStoreObjectDesign.review.choices,[independentStoreObjectDesign.review.answer],"借りた後に確かめる動作"),operationTrial:"fpl-workshop-model-two-lantern-stores-with-independent-state-and-checked-operations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2859,7 +2859,7 @@ SE-Design:トピック:CS Core:1c,SE,SE-Design,トピック,CS Core,1c,情報隠
 SE-Design:トピック:CS Core:1d,SE,SE-Design,トピック,CS Core,1d,結合度・凝集度,検証済み,２案の依存と一緒に変わる理由を分類,coverage-se-design.md,14,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-i,SE,SE-Design,トピック,CS Core,2a-i,トップダウン・層構造,検証済み,全体の予約を表示、規則、保存へ分解し隣接層の依存をたどる,coverage-se-design.md,15,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-ii,SE,SE-Design,トピック,CS Core,2a-ii,データ指向アーキテクチャ,検証済み,実際のUint16Arrayでデータ自体を一致させ、２種類の配置と読み方を比較,coverage-se-design.md,16,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:2a-iii,SE,SE-Design,トピック,CS Core,2a-iii,オブジェクト指向の分析・設計,部分,1108で２棚の状態と操作を分け、直接変更・共有状態と比較。一般の分析・設計、実装と並行更新は未評価。,coverage-se-design.md,17,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:2a-iii,SE,SE-Design,トピック,CS Core,2a-iii,オブジェクト指向の分析・設計,検証済み,倉庫の対象、個別の在庫、共通の操作と検査、他への影響を比較,coverage-se-design.md,17,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-iv,SE,SE-Design,トピック,CS Core,2a-iv,イベント駆動設計,部分,92でイベントの登録と待ち行列を操作。一般の設計は未評価。,coverage-se-design.md,18,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準アーキテクチャ,部分,1010で層・パイプとフィルター・発行購読の３模型を比較。標準方式の体系的比較は未評価。,coverage-se-design.md,19,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の境界・依存,検証済み,画面→受付→保存の依存、公開の境目と変更の範囲を確認,coverage-se-design.md,20,原典照合結果は監査記録参照
