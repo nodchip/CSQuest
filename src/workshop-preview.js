@@ -1,3 +1,4 @@
+import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
 import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
 import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
@@ -5599,6 +5600,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-facts":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"行動を探すには、最初の状態と途中で変えたい事実を分けます。",run:pddlArchiveLampCases.facts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-actions":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"作用しない事実は残り、追加と削除に含まれる事実だけが変わります。",run:pddlArchiveLampCases.actions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-planner":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"同じ行動の記述に異なる初期状態を与えられます。",run:pddlArchiveLampCases.planner.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-knownGraph":{button:'workshop-choose-how-to-plan-the-same-delivery-before-moving-trial',label:"この判断を試す",success:"行動の模型からできる候補を生成すると、計画の問題も探索で解けます。",run:threePlanningApproachesCases.knownGraph.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-operators":{button:'workshop-choose-how-to-plan-the-same-delivery-before-moving-trial',label:"この判断を試す",success:"対象に合わせて一つの操作の型から複数の動きを得られます。",run:threePlanningApproachesCases.operators.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-sat":{button:'workshop-choose-how-to-plan-the-same-delivery-before-moving-trial',label:"この判断を試す",success:"時刻ごとの条件を同時に満たせば、行動と状態の列として計画を読み取れます。",run:threePlanningApproachesCases.sat.run,draw:drawNoticeLogicTable},

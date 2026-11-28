@@ -1,3 +1,4 @@
+import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
 import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
 import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
@@ -9773,6 +9774,15 @@ export const newEntrances={
    {...scenario("決まった地図をたどるときと、行動を計画するときの違いは何ですか？",threePlanningApproachesCases.knownGraph.choices,[threePlanningApproachesCases.knownGraph.answer],"町までの道と、門を開ける作業を考える"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-knownGraph"},
    {...scenario("多くの門で同じ仕事をする場合、どのように行動を表し、使える手を探しますか？",threePlanningApproachesCases.operators.choices,[threePlanningApproachesCases.operators.answer],"似た作業が、別の多くの門にも当てはまる"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-operators"},
    {...scenario("決まった長さで計画できるかを命題の条件にするには、どんな情報を入れますか？",threePlanningApproachesCases.sat.choices,[threePlanningApproachesCases.sat.answer],"三回以内に灯りを届けられるかを調べる"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-sat"},
+  ]},
+ 'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them':{region:'workshop',title:"門の状態に合う計画で、書庫に灯りを運べました",goal:"計画に必要な初期状態、目標、前提と効果を選び、門の状態が違う場合の答えを比べましょう。",person:'lira',
+  endingAlt:"書庫の門を開けた見習いが鍵を持ち、仲間が灯りを中へ運んでいます。",
+  intro:"書庫に灯りを置く依頼です。門が閉まっていれば鍵が必要ですが、もう開いていれば持ち込めます。現在の状態と使える行動を分けて記録します。",
+  lesson:"PDDLでは、使える行動の前提と効果を領域に書き、対象、初期状態、目標を問題に書きます。計画器は前提を満たす行動をつなげ、目標を満たす状態に進みます。",
+  scenarios:[
+   {...scenario("最初の状態、場所の関係、目標をどのように表しますか？",pddlArchiveLampCases.facts.choices,[pddlArchiveLampCases.facts.answer],"書庫まで灯りを運ぶために、今の事実を決める"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-facts"},
+   {...scenario("各行動を選ぶ前と後で、どんな事実を調べて変えますか？",pddlArchiveLampCases.actions.choices,[pddlArchiveLampCases.actions.answer],"鍵を取り、門を開いて灯りを持ち込む"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-actions"},
+   {...scenario("同じ領域の規則で、最初から開いた門をどう扱えますか？",pddlArchiveLampCases.planner.choices,[pddlArchiveLampCases.planner.answer],"PDDLでは領域と問題を二つの記述に分ける"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-planner"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

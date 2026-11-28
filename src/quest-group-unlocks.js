@@ -107,7 +107,8 @@ const chains={
   ['find-a-solution-in-a-space-of-possibilities'],
   ['choose-how-to-represent-and-update-knowledge'],
   ['reason-about-uncertainty-over-time-and-between-people'],
-  ['make-claims-and-follow-their-evidence']
+  ['make-claims-and-follow-their-evidence'],
+  ['make-a-plan-and-adjust-it-in-use']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
