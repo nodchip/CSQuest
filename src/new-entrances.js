@@ -1,3 +1,4 @@
+import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
 import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
 import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
@@ -9823,6 +9824,15 @@ export const newEntrances={
    {...scenario("二台とも橋の中央へ向かうとき、どう順番を決めますか？",twoCartJointPlanCases.vertex.choices,[twoCartJointPlanCases.vertex.answer],"二台の荷車が狭い橋の中央Cに向かう"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-vertex"},
    {...scenario("同じ道で西と中央を同時に入れ替えられますか？",twoCartJointPlanCases.edge.choices,[twoCartJointPlanCases.edge.answer],"西Wと中央Cを結ぶ一本の道で、同時にすれ違う"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-edge"},
    {...scenario("待避場所を使う計画で、二台はどの時刻にどこを使いますか？",twoCartJointPlanCases.joint.choices,[twoCartJointPlanCases.joint.answer],"中央の横に待避場所Sがある"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-joint"},
+  ]},
+ 'workshop-plan-for-two-ferry-days-with-action-dependent-chances':{region:'workshop',title:"残りの日数に応じて、舟の仕事を選べました",goal:"状態と手ごとの点、次に使える見込みを合わせ、残りの日数から方針を選びましょう。",person:'lira',
+  endingAlt:"船着き場で担当が舟の道具を確かめ、次の日に使えるよう整備しています。",
+  intro:"今日たくさん運ぶか、先に舟を整備するかを決めます。整備すると次の日に舟を使いやすくなります。残り一日と二日では、同じ状態から選ぶ手が変わります。",
+  lesson:"マルコフ決定過程では、今の状態と行動から次の確率と報酬を表します。残りの日数が有限なら、最後の日から値を戻し、今の点と次に得る点の期待値を合わせて行動を選べます。",
+  scenarios:[
+   {...scenario("今何ができて、次にどうなるかを、どの状態と手で表しますか？",finiteFerryMdpCases.states.choices,[finiteFerryMdpCases.states.answer],"渡し舟の状態と、選んだ手で得られる点を記録する"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-states"},
+   {...scenario("残り一日なら、状態ごとの最善はどの手ですか？",finiteFerryMdpCases.lastDay.choices,[finiteFerryMdpCases.lastDay.answer],"残りが一日なら、明日以降の点は使わない"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-lastDay"},
+   {...scenario("残り二日で舟が使える場合、二日分を合わせてどの手を選びますか？",finiteFerryMdpCases.twoDays.choices,[finiteFerryMdpCases.twoDays.answer],"残り二日で、舟はいま使える"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-twoDays"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
 import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
 import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
@@ -5604,6 +5605,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-states":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"この模型では、今の状態と手に応じて報酬と次の状態が決まります。",run:finiteFerryMdpCases.states.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-lastDay":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"最終日にはその日の点を比較し、状態ごとに最大の値を使います。",run:finiteFerryMdpCases.lastDay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-twoDays":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"今日の得点と、次の状態で選べる手の価値を合わせると、残りの日数に応じた判断ができます。",run:finiteFerryMdpCases.twoDays.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-vertex":{button:'workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-trial',label:"この判断を試す",success:"時刻ごとの二台の位置を記録します。次に同じ頂点へ入る行動は両立しません。",run:twoCartJointPlanCases.vertex.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-edge":{button:'workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-trial',label:"この判断を試す",success:"位置だけでは、この入れ替わりを見つけられません。前後の位置をつなぐ道も見ます。",run:twoCartJointPlanCases.edge.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-joint":{button:'workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-trial',label:"この判断を試す",success:"二台の位置と移動を同じ時刻で照らすと、一方が中央を離れる間に別の辺を使えます。",run:twoCartJointPlanCases.joint.run,draw:drawNoticeLogicTable},
