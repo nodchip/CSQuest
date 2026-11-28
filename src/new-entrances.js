@@ -1,3 +1,4 @@
+import {lifecycleDefectPreventionAndRemoval} from "./workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback.js";
 import {reliabilityTargetsByServicePurpose} from "./workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information.js";
 import {readObservedReliabilityAndAvailability} from "./workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log.js";
 import {reasonAboutUnknownLegacyCallers} from "./workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface.js";
@@ -13608,6 +13609,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("用途が異なる二つの道具で、何を同じにせず決めますか？",reliabilityTargetsByServicePurpose.observe.choices,[reliabilityTargetsByServicePurpose.observe.answer],"使われる場面を比べる"),operationTrial:"fpl-workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information-observe"},
    {...scenario("信頼性の要件を試せる形にするため、どんな条件を明記しますか？",reliabilityTargetsByServicePurpose.review.choices,[reliabilityTargetsByServicePurpose.review.answer],"要件を検証できる形にする"),operationTrial:"fpl-workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information-review"},
+  ]},
+ 'workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback':{region:'workshop',title:"いつ誤りが入ったかを見て、次に同じことが起きないようにしよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房の受付で、満員なのに行けると表示されました。最初の用件から運用まで、どの段階で考えをそろえ、試すか決めます。",
+  intro:"工房の受付で、満員なのに行けると表示されました。最初の用件から運用まで、どの段階で考えをそろえ、試すか決めます。",
+  lesson:"欠陥を減らすには、要件や設計で意味と条件を確かめ、実装をレビューや試験で調べ、運用で得た条件を修正と回帰試験へ戻します。混入と除去の過程をたどって、次の確認に使います。",
+  scenarios:[
+   {...scenario("誤りが入る段階に合わせ、どんな予防や確認を選びますか？",lifecycleDefectPreventionAndRemoval.observe.choices,[lifecycleDefectPreventionAndRemoval.observe.answer],"三つの段階で見つかったこと"),operationTrial:"fpl-workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback-observe"},
+   {...scenario("直した後にどの試験を残し、どこへ結果を戻しますか？",lifecycleDefectPreventionAndRemoval.review.choices,[lifecycleDefectPreventionAndRemoval.review.answer],"修正後に読む記録"),operationTrial:"fpl-workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
