@@ -1,3 +1,4 @@
+import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
@@ -9097,6 +9098,15 @@ export const newEntrances={
    {...scenario("三つの行に当てはまる記法を上から順に選んでください。",strictRelativeGrowthCases.ratio.choices,[strictRelativeGrowthCases.ratio.answer],"板を運ぶ三つの仕事を基準 n² で割る"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-ratio"},
    {...scenario("厳密に小さい条件と厳密に大きい条件を両方満たせますか？",strictRelativeGrowthCases.strict.choices,[strictRelativeGrowthCases.strict.answer],"基準の何倍で抑えられるかを確かめる"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-strict"},
    {...scenario("比が1と2を行き来する例をどの記法で表しますか？",strictRelativeGrowthCases.bounded.choices,[strictRelativeGrowthCases.bounded.answer],"比が一定の値に落ち着かない作業"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-bounded"},
+  ]},
+ 'workshop-count-work-at-each-level-of-the-packing-tree':{region:'workshop',title:"箱を分ける各段の手間が分かりました",goal:"漸化式から箱を分ける各段の手間を比べ、マスター定理を使える場合の増え方を選びましょう。",person:'lira',
+  endingAlt:"倉庫の棚に沿って、職人たちが分けた作業を終えて箱を並べています。",
+  intro:"箱の数が2の累乗で、一箱の処理は1回です。倉庫で使う手順ごとに、小さい仕事の数と、それ以外の手間を数えます。",
+  lesson:"漸化式は小さい問題の個数と大きさ、それ以外の費用を表します。マスター定理の条件に合う場合は、各段の仕事を比べて成長を見積もれます。",
+  scenarios:[
+   {...scenario("半分の規模の仕事を四つ使う手順の式は、何を数えていますか？",packingRecurrenceCases.recurrences.choices,[packingRecurrenceCases.recurrences.answer],"小さい荷物に分けてから動く三つの作業"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-recurrences"},
+   {...scenario("箱が8つあるとき、半分を四つ使う手順の作業120回はどう求めますか？",packingRecurrenceCases.tree.choices,[packingRecurrenceCases.tree.answer],"n = 1 の仕事を1回として、増え方を比べる"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-tree"},
+   {...scenario("四つの手順を比べ、どの段に仕事が集まるか選んでください。",packingRecurrenceCases.compareExponents.choices,[packingRecurrenceCases.compareExponents.answer],"T(n) = aT(n/b) + f(n) で f(n) と n^(log_b a) を比べる"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-compareExponents"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

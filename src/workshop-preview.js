@@ -1,3 +1,4 @@
+import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
@@ -5533,6 +5534,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-work-at-each-level-of-the-packing-tree-recurrences":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"部分問題の個数と大きさ、分割以外の手間の内訳が合いました。",run:packingRecurrenceCases.recurrences.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-work-at-each-level-of-the-packing-tree-tree":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"四つの再帰を足します。段が下がるごとに問題数は4倍、各問題の規模は半分です。",run:packingRecurrenceCases.tree.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-work-at-each-level-of-the-packing-tree-compareExponents":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"最後の例は f(n) が大きく、a f(n/2) = n/2 で規則性の条件も満たします。",run:packingRecurrenceCases.compareExponents.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-ratio":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"比が0に近づくなら o、比が両側で抑えられるなら Θ、比が無限に大きくなるなら ω です。",run:strictRelativeGrowthCases.ratio.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-strict":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"o と ω の条件を同時に満たす正の関数はありません。同程度の増え方は Θ で扱います。",run:strictRelativeGrowthCases.strict.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-bounded":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"Θ に必要なのは十分大きい範囲で上下から挟めることです。",run:strictRelativeGrowthCases.bounded.run,draw:drawNoticeLogicTable},
