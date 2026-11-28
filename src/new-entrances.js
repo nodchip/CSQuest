@@ -1,3 +1,4 @@
+import {apiActionableErrorsAndReliableRecovery} from "./workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js";
 import {extendReservationApiWithCompatibility} from "./workshop-extend-a-reservation-api-without-changing-older-callers.js";
 import {reservationOperationContractAndInvariants} from "./workshop-write-an-operation-contract-and-check-data-and-time-invariants.js";
 import {composableTwoPartReservations} from "./workshop-compose-two-reservation-operations-with-a-clear-failure-outcome.js";
@@ -13059,6 +13060,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("古い道具も予約を続けるため、どの変更を選びますか？",extendReservationApiWithCompatibility.observe.choices,[extendReservationApiWithCompatibility.observe.answer],"二つの変更方法"),operationTrial:"fpl-workshop-extend-a-reservation-api-without-changing-older-callers-observe"},
    {...scenario("追加の通知と古い入力、保存をどのように確かめますか？",extendReservationApiWithCompatibility.review.choices,[extendReservationApiWithCompatibility.review.answer],"導入前に試す経路"),operationTrial:"fpl-workshop-extend-a-reservation-api-without-changing-older-callers-review"},
+  ]},
+ 'workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it':{region:'workshop',title:"入力の誤りを具体的に知らせ、安全に処理できる場合を区別しよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"受付への要求を処理します。いくつかは利用者が選び直し、いくつかは受付の中だけで決めた動きを続けられます。",
+  intro:"受付への要求を処理します。いくつかは利用者が選び直し、いくつかは受付の中だけで決めた動きを続けられます。",
+  lesson:"エラー報告は明確で予測でき、使う人に次の行動が分かる形にします。契約違反を拒否し、状態が変わったかを説明します。確実に処理できる問題は内側で扱い、結果が不明な場合は確認できる手段を示します。",
+  scenarios:[
+   {...scenario("人数の誤り、満員、同じ受領で、どの結果を返しますか？",apiActionableErrorsAndReliableRecovery.observe.choices,[apiActionableErrorsAndReliableRecovery.observe.answer],"失敗が起きた経路"),operationTrial:"fpl-workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it-observe"},
+   {...scenario("内部で安全に扱えることと、利用者の確認が必要なことをどう分けますか？",apiActionableErrorsAndReliableRecovery.review.choices,[apiActionableErrorsAndReliableRecovery.review.answer],"回復できる条件を確かめる"),operationTrial:"fpl-workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
