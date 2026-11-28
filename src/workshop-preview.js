@@ -1,3 +1,4 @@
+import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
 import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
 import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
@@ -5661,6 +5662,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-kind":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"生成モデルで下絵の候補を作れます。登録された作品や事実を確かめるには出所が必要です。",run:ImageDraftLimits.kind.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-compose":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"公開されたモデルカードには複雑な配置の苦手さが記載されています。この場面の絵は、その性質を学ぶための例です。",run:ImageDraftLimits.compose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-publish":{button:'workshop-use-an-image-generator-for-a-draft-and-check-relationships-trial',label:"この判断を試す",success:"下絵の制作と、正確な案内図では必要な根拠が違います。どの使い道で誰が困るかを考えます。",run:ImageDraftLimits.publish.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-score":{button:'workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-trial',label:"この判断を試す",success:"この規則では各要素の加減が追えます。なぜ４になったかを一つずつ説明できます。",run:ReviewableSupportScore.score.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-counter":{button:'workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-trial',label:"この判断を試す",success:"説明はこの仕組みで何が変わったかを示します。現実に起きた原因を証明するものではありません。",run:ReviewableSupportScore.counter.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-rely":{button:'workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-trial',label:"この判断を試す",success:"信頼を置くには、使う条件と誤りの記録が必要です。説明は訂正や再確認にも役立ちます。",run:ReviewableSupportScore.rely.run,draw:drawNoticeLogicTable},

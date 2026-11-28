@@ -1,3 +1,4 @@
+import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
 import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
 import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
@@ -10395,6 +10396,15 @@ export const newEntrances={
    {...scenario("点数はどの項目から決まりますか？",ReviewableSupportScore.score.choices,[ReviewableSupportScore.score.answer],"窓口の順を決める点数と根拠"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-score"},
    {...scenario("記録を訂正したら何が分かりますか？",ReviewableSupportScore.counter.choices,[ReviewableSupportScore.counter.answer],"本人が記録の誤りを申し出た"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-counter"},
    {...scenario("何を確かめてから予測に任せますか？",ReviewableSupportScore.rely.choices,[ReviewableSupportScore.rely.answer],"人が予測の使い道を決める"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-rely"},
+  ]},
+ 'workshop-use-an-image-generator-for-a-draft-and-check-relationships':{region:'workshop',title:"生成した下絵の位置や数を確かめた",goal:"画像生成の使い道を決め、モデルが間違えやすい条件と影響を確認してください。",person:'lira',
+  endingAlt:"祭りの下絵の候補と実際の道の資料を並べて確認する絵師",
+  intro:"祭りの下絵を作る仕掛けが届きました。見た目の整った絵でも、頼んだ位置や数が合っているかを調べます。",
+  lesson:"画像生成モデルは、文などを手掛かりに新しい絵を作ります。出力の見た目が自然でも、品の数や位置関係が指示どおりとは限りません。求められる正確さに応じて、確認の方法を選びます。",
+  scenarios:[
+   {...scenario("下絵の候補と実際の記録を何で調べますか？",ImageDraftLimits.kind.choices,[ImageDraftLimits.kind.answer],"絵の仕組みを用途に合わせる"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-kind"},
+   {...scenario("二枚とも、注文のどこを確かめますか？",ImageDraftLimits.compose.choices,[ImageDraftLimits.compose.answer],"注文した下絵と生成した候補"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-compose"},
+   {...scenario("二つの用途に何を使いますか？",ImageDraftLimits.publish.choices,[ImageDraftLimits.publish.answer],"下絵を町に見せる使い方"),operationTrial:"fpl-workshop-use-an-image-generator-for-a-draft-and-check-relationships-publish"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
