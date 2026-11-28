@@ -1,3 +1,4 @@
+import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
@@ -5331,6 +5332,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-three-reasons-the-line-must-wait-overlap":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"重ねない方式と、重ねる方式を比べる",success:"命令を連続して処理する速さを確かめました。",run:lineMustWait.overlap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-three-reasons-the-line-must-wait-data":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"待ちと結果の転送を決める",success:"結果を使える時刻に合わせて計算できました。",run:lineMustWait.data.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-three-reasons-the-line-must-wait-port":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"道具を使う順を決める",success:"値を待つ場合と、道具を待つ場合を分けました。",run:lineMustWait.port.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-three-reasons-the-line-must-wait-branch":{button:'workshop-find-three-reasons-the-line-must-wait-trial',label:"誤った経路の処理を取り消す",success:"正しい順番で次の命令へ進めました。",run:lineMustWait.branch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-shared-count-correct-shared":{button:'workshop-keep-the-shared-count-correct-trial',label:"コアごとの状態と共有領域を見分ける",success:"計算台ごとの状態を整理できました。",run:sharedCountCorrect.shared.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-shared-count-correct-order":{button:'workshop-keep-the-shared-count-correct-trial',label:"加算が二回とも残る方法を選ぶ",success:"同時に加算を頼まれても二つとも計上できました。",run:sharedCountCorrect.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-shared-count-correct-measure":{button:'workshop-keep-the-shared-count-correct-trial',label:"二つの作業が終わってから合計を読む",success:"二人が終えた分をまとめられました。",run:sharedCountCorrect.measure.run,draw:drawNoticeLogicTable},

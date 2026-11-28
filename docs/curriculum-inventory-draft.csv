@@ -758,7 +758,7 @@ AR-Assembly:トピック:KA Core:7,AR,AR-Assembly,トピック,KA Core,7,I/O と
 AR-Assembly:トピック:KA Core:8,AR,AR-Assembly,トピック,KA Core,8,ヒープ・静的領域・スタック・コード,部分,388で局所領域とヒープの寿命を比較。静的領域・コードと実配置は未評価。,coverage-ar-assembly.md,22,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:1,AR,AR-Assembly,学習成果,CS Core,1,組込み系の機能単位と記憶を議論,ゲーム内の代替評価を検証済み,入力・出力・CPU・RAM・不揮発性の記憶を温室の固定機器に配置し、境界の入力、再起動時の部品の役割を選ぶ。,coverage-ar-assembly.md,28,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:2,AR,AR-Assembly,学習成果,CS Core,2,命令実行とスレッド・同期・SIMD を説明,ゲーム内の代替評価を検証済み,スレッドごとの命令の流れ、共有加算と完了待ち、スレッド内のSIMDを選び分け、固定例の挙動を説明する選択を検査。,coverage-ar-assembly.md,29,原典照合結果は監査記録参照
-AR-Assembly:学習成果:CS Core:3,AR,AR-Assembly,学習成果,CS Core,3,パイプラインの並列性とハザードを評価,部分,158で２命令の依存・待機・転送を比較。一般のハザードは未評価。,coverage-ar-assembly.md,30,原典照合結果は監査記録参照
+AR-Assembly:学習成果:CS Core:3,AR,AR-Assembly,学習成果,CS Core,3,パイプラインの並列性とハザードを評価,ゲーム内の代替評価を検証済み,5段の重なりと20/8刻、読込みと直後の利用、単一ポート競合、分岐での取り消しの時刻を比較し、対策を選ぶ。,coverage-ar-assembly.md,30,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:4,AR,AR-Assembly,学習成果,KA Core,4,命令の機械レベルと記号表現,部分,643で架空の記号札と８ビット命令を対応づける。実アセンブラと一般形式は未評価。,coverage-ar-assembly.md,31,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:5,AR,AR-Assembly,学習成果,KA Core,5,高水準の構造をアセンブリ・機械語に対応づける,部分,643で固定の条件分岐を札に並べ、２入力で実行。実言語と一般の構造は未評価。,coverage-ar-assembly.md,32,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:6,AR,AR-Assembly,学習成果,KA Core,6,命令形式とアドレス数・長さを比較,部分,1008で固定長と可変長の架空形式を比較。アドレス数の異なる形式と実 ISA は未評価。,coverage-ar-assembly.md,33,原典照合結果は監査記録参照

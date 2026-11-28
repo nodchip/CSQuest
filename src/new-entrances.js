@@ -1,3 +1,4 @@
+import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
@@ -7011,6 +7012,16 @@ export const newEntrances={
    {...scenario("両方が同じ値を読むと、加算が消えるのはなぜですか？",sharedCountCorrect.order.choices,[sharedCountCorrect.order.answer],"読み出しと書き込みの順番を追います。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-order"},
    {...scenario("二つのワーカーの合計は、いつ確認しますか？",sharedCountCorrect.measure.choices,[sharedCountCorrect.measure.answer],"参加した人の数と、加算された回数を一緒に見ます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-measure"},
    {...scenario("命令の実行、同期、SIMDはそれぞれ何をしますか？",sharedCountCorrect.mix.choices,[sharedCountCorrect.mix.answer],"作業の順番、値の共有、同じ演算のまとめ方を比べます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-mix"},
+  ]},
+ 'workshop-find-three-reasons-the-line-must-wait':{region:'workshop',title:"計算台の作業列が止まる三つの理由を探る",goal:"命令の段を時刻表に並べ、いつ待ち、転送し、やり直すかを選ぼう。",person:'lira',
+  endingAlt:"工房の三つの作業台で、職人が作りかけの枠を順に送り、一人が必要な部品を次の台へ渡している。",
+  intro:"仕事を段に分けて続けて進める計算台に、途中で止まる注文があります。値がまだ来ない、道具が空いていない、向かう先が違っていたという三つの例で、時刻表を見直しましょう。",
+  lesson:"パイプラインは、異なる命令の処理段階を重ねて進めます。後の命令が必要とする値や設備がまだ使えないこと、次に読む命令の場所がまだ決まらないことをハザードといいます。どの条件に当たるかで、待機、転送、誤った命令の取り消しを選びます。",
+  scenarios:[
+   {...scenario("待ちがなければ、四つの命令を何刻で終えますか？",lineMustWait.overlap.choices,[lineMustWait.overlap.answer],"最初の命令と、次の命令を受け付ける間隔を分けます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-overlap"},
+   {...scenario("読込みの結果を、次の命令はいつ使えますか？",lineMustWait.data.choices,[lineMustWait.data.answer],"読み終わる刻と、次の命令が値を必要とする刻を比べます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-data"},
+   {...scenario("二つの段が同じ一つの道具を使いたいとき、どうしますか？",lineMustWait.port.choices,[lineMustWait.port.answer],"同時に使える数を調べます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-port"},
+   {...scenario("分岐の予測が外れたときに、どの命令を止めますか？",lineMustWait.branch.choices,[lineMustWait.branch.answer],"決まった番地と、予測した経路にいる命令を見ます。"),operationTrial:"fpl-workshop-find-three-reasons-the-line-must-wait-branch"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
