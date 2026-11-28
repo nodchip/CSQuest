@@ -1,3 +1,4 @@
+import {interactiveAnalysisAndDataPipeline} from "./workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline.js";
 import {interactivePartitionedSql} from "./workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis.js";
 import {notebookExecutionAndState} from "./workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel.js";
 import {frontierPlatformLearningPlay} from "./workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules.js";
@@ -15135,6 +15136,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("札を場所ごとに比べるため、初めに何を問い合わせますか？",interactivePartitionedSql.observe.choices,[interactivePartitionedSql.observe.answer],"20万件の架空の札"),operationTrial:"fpl-workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-observe"},
    {...scenario("小さい仕分けで平均４が２件、別の仕分けで平均９が８件です。全体の平均はどれですか？",interactivePartitionedSql.review.choices,[interactivePartitionedSql.review.answer],"分けて調べた結果を合成する"),operationTrial:"fpl-workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-review"},
+  ]},
+ 'workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline':{region:'workshop',title:"手で調べた集計を、次の日も同じ条件で計算できるようにしよう",goal:"探しながら調べる場合と、決まった仕事を繰り返す手順の違いを選びます。",person:'lira',
+  endingAlt:"工房では、どの港の記録が少ないか手で条件を変えて調べます。毎朝出す表は、作る人が替わっても同じ方法で調べたいと考えています。",
+  intro:"工房では、どの港の記録が少ないか手で条件を変えて調べます。毎朝出す表は、作る人が替わっても同じ方法で調べたいと考えています。",
+  lesson:"対話型の分析は条件を変えながら問いを調べるときに使えます。繰り返しの手順では、入力、条件の版、異常の動きと結果を決め、同じ意味の処理を再現します。",
+  scenarios:[
+   {...scenario("まだ何が違うか分からない場合と、毎朝同じ範囲を配る場合に、どの方法を使いますか？",interactiveAnalysisAndDataPipeline.observe.choices,[interactiveAnalysisAndDataPipeline.observe.answer],"探索と繰り返し"),operationTrial:"fpl-workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline-observe"},
+   {...scenario("次の日に同じ形式のはずの入力に、数が入っていない列がありました。表をどう出しますか？",interactiveAnalysisAndDataPipeline.review.choices,[interactiveAnalysisAndDataPipeline.review.answer],"決めた手順と例外"),operationTrial:"fpl-workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

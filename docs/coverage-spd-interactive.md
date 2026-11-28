@@ -29,7 +29,7 @@
 | 5 | Non-core | LLM を用いるプログラムを作る | 未照合 | 実モデル・プログラムの利用と代替は未確認。 |
 | 6 | Non-core | AI と人が開発したプログラムを比較 | 部分 | 841で架空の人製・AI製の二候補に同じ固定試験を適用し、修正後を再試験。実プログラムの生成や一般的な比較は未評価。 |
 | 7 | Non-core | 画面なしで人と対話するシステムを実装 | 未照合 | 実システムと代替は未確認。 |
-| 8 | Non-core | 対話型分析と構築されたパイプライン等を比較 | 部分 | 357 で頁の状態と実行順を操作。両方式の体系的比較は未評価。 |
+| 8 | Non-core | 対話型分析と構築されたパイプライン等を比較 | ゲーム内の代替評価を検証済み | 探索の条件変更・可視化と、規則・入力・版・結果・例外を残す反復処理を比較 |
 | 9 | Non-core | ノートブックでプログラムを書く | ゲーム内の代替評価を検証済み | Jupyter NotebookClientで２回の新規カーネルを実行し、再計算前の古い値と再計算後の値を照合 |
 | 10 | Non-core | 量子プラットフォームでゲートの結果を示す | 部分 | 74 の固定模型。実サービスでの操作は未評価。 |
 
@@ -46,3 +46,5 @@
 操作、検証、評価の範囲は[計算のページを順に動かし、最初から同じ順番で札を並べよう](workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel-audit.md)を参照。
 
 操作、検証、評価の範囲は[たくさんの札を所ごとに集計し、正しい平均を出そう](workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-audit.md)を参照。
+
+操作、検証、評価の範囲は[手で調べた集計を、次の日も同じ条件で計算できるようにしよう](workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline-audit.md)を参照。
