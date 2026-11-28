@@ -1,3 +1,4 @@
+import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
 import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
 import {noticePersonasAndAffectedPeople} from "./workshop-separate-who-uses-a-notice-from-who-is-affected.js";
@@ -5839,6 +5840,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-include-distant-and-present-members-in-a-gate-decision-observe":{button:'workshop-include-distant-and-present-members-in-a-gate-decision-trial',label:"この判断を試す",success:"混合会議では資料と発言の扱いをそろえ、別の時間でも一次情報にアクセスできる経路を確保します。",run:gateDecisionParticipation.observe.run,reference:gateDecisionParticipation.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-include-distant-and-present-members-in-a-gate-decision-review":{button:'workshop-include-distant-and-present-members-in-a-gate-decision-trial',label:"この判断を試す",success:"参加方法の違いに応じて意見が届けられるかを試し、返事と決定を共有します。",run:gateDecisionParticipation.review.run,reference:gateDecisionParticipation.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-travelers-journey-through-a-route-closure-observe":{button:'workshop-trace-a-travelers-journey-through-a-route-closure-trial',label:"この判断を試す",success:"ジャーニーマップは場面の時系列、接点、困った箇所を一緒に扱います。",run:routeClosureJourney.observe.run,reference:routeClosureJourney.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-travelers-journey-through-a-route-closure-review":{button:'workshop-trace-a-travelers-journey-through-a-route-closure-trial',label:"この判断を試す",success:"観察が分かる記録と、設計案が満たすべき条件、次に確かめることを分けます。",run:routeClosureJourney.review.run,reference:routeClosureJourney.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-two-needs-into-user-stories-and-check-them-observe":{button:'workshop-turn-two-needs-into-user-stories-and-check-them-trial',label:"この判断を試す",success:"誰が、何をできるようになりたいか、なぜかを記録した利用者物語です。",run:turnNeedsIntoStories.observe.run,reference:turnNeedsIntoStories.observe.reference,draw:drawNoticeLogicTable},

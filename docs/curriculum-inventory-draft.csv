@@ -2118,8 +2118,8 @@ HCI-User:トピック:KA Core:2c,HCI,HCI-User,トピック,KA Core,2c,共感マ�
 HCI-User:トピック:KA Core:2d,HCI,HCI-User,トピック,KA Core,2d,ニーズの把握と要求収集,検証済み,面接、質問紙、現場での観察や聞き取りを必要な根拠と対応づける,coverage-hci-user.md,20,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2e,HCI,HCI-User,トピック,KA Core,2e,ジャーニーマップ,検証済み,接点、条件、困難、改善の位置を時系列に結ぶ,coverage-hci-user.md,21,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2f,HCI,HCI-User,トピック,KA Core,2f,設計の評価,検証済み,試作間で共通の目的を使い、観察から変更、再評価到達までを選ぶ,coverage-hci-user.md,22,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:2g,HCI,HCI-User,トピック,KA Core,2g,チームで関係者と関わる,部分,650で架空の技師・伝令・通行者の事情と担当を整理。実際のチームや関係者との対話は未評価。,coverage-hci-user.md,23,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:2h,HCI,HCI-User,トピック,KA Core,2h,対面・分散・混合・仮想チームのリスク,部分,650 で会場のアクセス・時差・情報共有・意思表示の架空の４場面を比較。実チームと一般のリスクは未評価。,coverage-hci-user.md,24,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:2g,HCI,HCI-User,トピック,KA Core,2g,チームで関係者と関わる,検証済み,地図係、遠隔担当、道路利用者の関与と担当を選ぶ,coverage-hci-user.md,23,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:2h,HCI,HCI-User,トピック,KA Core,2h,対面・分散・混合・仮想チームのリスク,検証済み,各方式の到達、時間、通信と意思表示の障壁を比較,coverage-hci-user.md,24,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:3,HCI,HCI-User,トピック,KA Core,3,利用者の身体的・認知的特性,部分,身体・認知と初期値の固定例は子を参照。人間の特性や心理全般は未評価。,coverage-hci-user.md,25,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:KA Core:3a,HCI,HCI-User,トピック,KA Core,3a,身体的能力と設計,部分,22・188で色以外の手がかりや座って使う場面を扱う。人の身体能力全般は未評価。,coverage-hci-user.md,26,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:3b,HCI,HCI-User,トピック,KA Core,3b,注意・知覚・記憶等の認知モデル,部分,966で準備時間を含む簡略 KLM、967で中断後の進捗表示と作業物を手がかりにした再開を比較。注意・知覚・記憶全体や実際の認知能力は未評価。,coverage-hci-user.md,27,原典照合結果は監査記録参照

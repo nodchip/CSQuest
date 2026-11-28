@@ -1,3 +1,4 @@
+import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
 import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
 import {noticePersonasAndAffectedPeople} from "./workshop-separate-who-uses-a-notice-from-who-is-affected.js";
@@ -12103,6 +12104,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("案内が必要なのは、移動のどの場面ですか？",routeClosureJourney.observe.choices,[routeClosureJourney.observe.answer],"現地の記録"),operationTrial:"fpl-workshop-trace-a-travelers-journey-through-a-route-closure-observe"},
    {...scenario("案内を直す人にどの記録を残しますか？",routeClosureJourney.review.choices,[routeClosureJourney.review.answer],"設計の見直しに残す記録"),operationTrial:"fpl-workshop-trace-a-travelers-journey-through-a-route-closure-review"},
+  ]},
+ 'workshop-include-distant-and-present-members-in-a-gate-decision':{region:'workshop',title:"離れた仲間も門の相談に参加できるようにしよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"いくつかの村が門の改修を決めます。現地に集まれない仲間も相談に加われる方法を用意します。",
+  intro:"いくつかの村が門の改修を決めます。現地に集まれない仲間も相談に加われる方法を用意します。",
+  lesson:"協働で関係者と設計するには、情報の受け取りと意思表示、決定に関われる条件を確かめます。対面・分散・混合・仮想空間では障壁が異なります。参加方法を複数用意し、意見を誰が扱うかと決定の理由を共有します。",
+  scenarios:[
+   {...scenario("誰が改修の決定に参加しづらいか、どう確かめますか？",gateDecisionParticipation.observe.choices,[gateDecisionParticipation.observe.answer],"参加できる条件"),operationTrial:"fpl-workshop-include-distant-and-present-members-in-a-gate-decision-observe"},
+   {...scenario("参加方法を変えると、どの条件を試す必要がありますか？",gateDecisionParticipation.review.choices,[gateDecisionParticipation.review.answer],"相談方式と取りこぼし"),operationTrial:"fpl-workshop-include-distant-and-present-members-in-a-gate-decision-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
