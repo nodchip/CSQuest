@@ -1,3 +1,4 @@
+import {deliveryRecordLifetimeOwners} from "./workshop-assign-owners-and-protect-a-delivery-record-through-retirement.js";
 import {auditRouteRankingImpact} from "./workshop-audit-a-route-ranking-model-with-two-groups-of-travelers.js";
 import {privacyAndSafetyInLibraryTokens} from "./workshop-keep-a-library-token-useful-without-publishing-reader-records.js";
 import {inclusiveGuildTrailMap} from "./workshop-check-who-can-use-the-guilds-new-trail-map.js";
@@ -12239,6 +12240,14 @@ export const newEntrances={
    {...scenario("二つの場面で、閉鎖の誤表示はどのくらい違いますか？",auditRouteRankingImpact.observe.choices,[auditRouteRankingImpact.observe.answer],"確認担当が照合した固定の試験"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-observe"},
    {...scenario("水晶を使うなら、誰がどこで影響を調べますか？",auditRouteRankingImpact.review.choices,[auditRouteRankingImpact.review.answer],"運用を決めるための役割"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-review"},
    {...scenario("誤り率のほか、使う人や地域にはどんな影響が残りますか？",auditRouteRankingImpact.retake.choices,[auditRouteRankingImpact.retake.answer],"影響を見直す際の相談"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-retake"},
+  ]},
+ 'workshop-assign-owners-and-protect-a-delivery-record-through-retirement':{region:'workshop',title:"配達の記録を使い始めてから廃止するまで、誰が何を確認するか決めよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"配達組合は受け取りの連絡帳を作ります。使っている間だけでなく、利用を終えるときの責任を決めます。",
+  intro:"配達組合は受け取りの連絡帳を作ります。使っている間だけでなく、利用を終えるときの責任を決めます。",
+  lesson:"設計の責任は引き渡し後も続きます。記録を集める前、使っている間、廃止するときに、直接使う人と間接に影響を受ける人、運用責任を整理します。法令の適用と説明責任は、設計と運用を通して具体的に確認します。",
+  scenarios:[
+   {...scenario("設計、運用、廃止のそれぞれで誰が何を確かめますか？",deliveryRecordLifetimeOwners.observe.choices,[deliveryRecordLifetimeOwners.observe.answer],"受取記録の利用期間"),operationTrial:"fpl-workshop-assign-owners-and-protect-a-delivery-record-through-retirement-observe"},
+   {...scenario("保護に関する要件が適用されるとき、どう確かめ続けますか？",deliveryRecordLifetimeOwners.review.choices,[deliveryRecordLifetimeOwners.review.answer],"適用される法を確認する場合"),operationTrial:"fpl-workshop-assign-owners-and-protect-a-delivery-record-through-retirement-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
