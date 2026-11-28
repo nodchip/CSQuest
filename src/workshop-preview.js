@@ -1,3 +1,4 @@
+import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
 import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
 import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
 import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
@@ -5571,6 +5572,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-plan-after-the-tide-can-change-it-chance":{button:'workshop-choose-a-plan-after-the-tide-can-change-it-trial',label:"この判断を試す",success:"偶然で決まる結果は、各値に確率を掛けて足します。",run:expectimaxTideCases.chance.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-plan-after-the-tide-can-change-it-laterChoice":{button:'workshop-choose-a-plan-after-the-tide-can-change-it-trial',label:"この判断を試す",success:"行動を選べる節と、確率で分かれる節を区別すると、潮に合った方針を作れます。",run:expectimaxTideCases.laterChoice.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-plan-after-the-tide-can-change-it-model":{button:'workshop-choose-a-plan-after-the-tide-can-change-it-trial',label:"この判断を試す",success:"状態と行動によって次の確率と報酬が決まる模型で、残りの手数から順に計算します。",run:expectimaxTideCases.model.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-endgame":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"3個は一つ取っても二つ取っても相手が勝つ状態なので、相手に3個を残す手が有利です。",run:stoneGameTablebaseCases.endgame.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-book":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"定跡にはよく選ぶ手の候補を入れられ、終盤表には調べた状態の確定した値を入れられます。",run:stoneGameTablebaseCases.book.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-solved":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"最善の相手を想定した結果と、どの範囲で最善の手を選べるかを記録します。",run:stoneGameTablebaseCases.solved.run,draw:drawNoticeLogicTable},

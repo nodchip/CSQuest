@@ -1,3 +1,4 @@
+import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
 import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
 import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
 import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
@@ -9490,6 +9491,15 @@ export const newEntrances={
    {...scenario("序盤の候補を記録した表と、終盤を解いた表はどう違いますか？",stoneGameTablebaseCases.book.choices,[stoneGameTablebaseCases.book.answer],"最初にいくつかの手が用意されている場面"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-book"},
    {...scenario("ゲームをどこまで解いたかは、何を確かめると分かりますか？",stoneGameTablebaseCases.solved.choices,[stoneGameTablebaseCases.solved.answer],"勝ち負けをどこまで確かめたかを記録する"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-solved"},
    {...scenario("ミニマックスとビーム探索の処理を組み立てるとき、どんな違いがありますか？",stoneGameTablebaseCases.procedures.choices,[stoneGameTablebaseCases.procedures.answer],"探索の組み立てを二つの依頼で見直す"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-procedures"},
+  ]},
+ 'workshop-choose-a-plan-after-the-tide-can-change-it':{region:'workshop',title:"潮で結果が変わるときの運び方を決められました",goal:"偶然で変わる結果と自分で選べる手を分け、先まで考えて運ぶ方法を選びましょう。",person:'lira',
+  endingAlt:"水車の係が、窓の外の水路を見ながら、異なる結果を示す色の石を器に分けています。",
+  intro:"荷物を運べる数は潮で変わります。今すぐ便を予約するか、潮を見てから船と荷車を選ぶか、持ち帰れる荷物の平均で比べます。",
+  lesson:"期待値を使う探索では、偶然で分かれる節の値を確率で重み付けし、自分で選べる節では最も良い行動を選びます。残りの時間や便に応じて、最後から値を計算できます。",
+  scenarios:[
+   {...scenario("潮が確率で変わるとき、平均で多く運べる手を選んでください。",expectimaxTideCases.chance.choices,[expectimaxTideCases.chance.answer],"潮が変わると、船が運ぶ荷物の数が変わる"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-chance"},
+   {...scenario("潮を観測してから運ぶ方法を変えられるとき、期待値はどう計算しますか？",expectimaxTideCases.laterChoice.choices,[expectimaxTideCases.laterChoice.answer],"潮を知った後でも、どの方法で運ぶか選べる"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-laterChoice"},
+   {...scenario("複数の便を扱うなら、どの情報を状態に入れ、どの順で値を調べますか？",expectimaxTideCases.model.choices,[expectimaxTideCases.model.answer],"一日の中で二回まで運び方を選べる模型"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-model"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

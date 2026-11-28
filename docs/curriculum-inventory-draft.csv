@@ -433,7 +433,7 @@ AI-Search:トピック:Non-core:14a,AI,AI-Search,トピック,Non-core,14a,地�
 AI-Search:トピック:Non-core:14b,AI,AI-Search,トピック,Non-core,14b,定跡と終盤の解,検証済み,定跡の候補と、0から6個までの終盤で確定した勝敗と手を比較する。,coverage-ai-search.md,48,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:14c,AI,AI-Search,トピック,Non-core,14c,ゲームを解くことの意味,検証済み,最善を想定した開始点の値、開始点からの戦略、全合法状態の戦略を区別する。,coverage-ai-search.md,49,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:15,AI,AI-Search,トピック,Non-core,15,ミニマックス・ビーム探索の実装,検証済み,二つの先行依頼の操作を基に、合法手の展開、評価の戻し方、段ごとの幅制限の処理を組み分ける。,coverage-ai-search.md,50,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:16,AI,AI-Search,トピック,Non-core,16,偶然の分岐と期待値による探索,部分,依頼44の２段の固定例で確率と期待値を比較。一般の MDP や複数段の探索は未評価。,coverage-ai-search.md,51,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:16,AI,AI-Search,トピック,Non-core,16,偶然の分岐と期待値による探索,検証済み,チャンス節と最大節を区別し、有限の便数・潮・報酬の状態から、後の選択を含む期待値を求める。,coverage-ai-search.md,51,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17,AI,AI-Search,トピック,Non-core,17,確率的探索,部分,依頼373・374の固定例。一般の設計や他の手法は未評価。,coverage-ai-search.md,52,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:17a,AI,AI-Search,トピック,Non-core,17a,焼きなまし,部分,依頼373で固定した温度・提案・抽選値を比較。一般の温度設計は未評価。,coverage-ai-search.md,53,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17b,AI,AI-Search,トピック,Non-core,17b,遺伝的アルゴリズム,部分,依頼374で４ビットの交叉・変異・保存を操作。一般の設計は未評価。,coverage-ai-search.md,54,原典照合結果は監査記録参照
