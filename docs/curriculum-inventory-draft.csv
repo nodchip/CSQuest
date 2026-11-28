@@ -2,8 +2,8 @@
 AI-Agents:トピック:Non-core:1,AI,AI-Agents,トピック,Non-core,1,エージェント構造,検証済み,反応型、層を持つ型、認知型で、観測、記憶、応答速度、計画の担当を選ぶ。,coverage-ai-agents.md,9,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:2,AI,AI-Agents,トピック,Non-core,2,エージェント理論・数理形式,検証済み,可能世界の集合に対して全てで成り立つ性質を信念とし、観測による候補の変更と真偽を区別する。,coverage-ai-agents.md,10,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:3,AI,AI-Agents,トピック,Non-core,3,合理性・ゲーム理論,部分,685・688の期待費用と1078の競売は固定例。一般の合理性とゲーム理論は未評価。,coverage-ai-agents.md,11,原典照合結果は監査記録参照・親子重複候補
-AI-Agents:トピック:Non-core:3a,AI,AI-Agents,トピック,Non-core,3a,意思決定理論に基づく主体,部分,685・688で観測後の期待費用を比較。一般の理論は未評価。,coverage-ai-agents.md,12,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:3b,AI,AI-Agents,トピック,Non-core,3b,MDP,部分,547で有限２段階の報酬と期待値を比較。一般の MDP は未評価。,coverage-ai-agents.md,13,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:3a,AI,AI-Agents,トピック,Non-core,3a,意思決定理論に基づく主体,検証済み,固定の期待損失と、情報を有料で観測してから行動する場合を比較する。,coverage-ai-agents.md,12,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:3b,AI,AI-Agents,トピック,Non-core,3b,MDP,検証済み,行動に応じて次状態の確率が変わる模型で、当期と継続の価値を条件にした方針を選ぶ。,coverage-ai-agents.md,13,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:3c,AI,AI-Agents,トピック,Non-core,3c,バンディット,部分,895で固定列を操作、896で２腕の独立ベルヌーイ模型について貪欲・固定探索率の期待報酬と期待後悔を比較。一般の分布や方策の性能は未評価。,coverage-ai-agents.md,14,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:4,AI,AI-Agents,トピック,Non-core,4,ソフトウェア主体・個人支援・情報へのアクセス,部分,1330・1338で情報共有と感情表現の固定例。一般の個人支援や情報アクセスは未評価。,coverage-ai-agents.md,15,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:4a,AI,AI-Agents,トピック,Non-core,4a,協調するソフトウェア主体,部分,1330で二体の固定観測を報告し運び役が利用。一般の情報アクセスや自律協調は未評価。,coverage-ai-agents.md,16,原典照合結果は監査記録参照

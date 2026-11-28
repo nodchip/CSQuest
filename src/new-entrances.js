@@ -1,3 +1,4 @@
+import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
@@ -9853,6 +9854,15 @@ export const newEntrances={
    {...scenario("閉じた門に出会ったとき、三つの人形はどのように同じ情報を使いますか？",threeCourierAgentArchitecturesCases.architectures.choices,[threeCourierAgentArchitecturesCases.architectures.answer],"三つの配達人形が、閉じた門に出会う"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-architectures"},
    {...scenario("開いた世界と閉じた世界の両方を考えるとき、橋が開いていると信じるのはいつですか？",threeCourierAgentArchitecturesCases.belief.choices,[threeCourierAgentArchitecturesCases.belief.answer],"人形が橋についてあり得ると考える二つの世界"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-belief"},
    {...scenario("急いで反応することと、先の経路を計画することの両方が必要な場合、どう構成しますか？",threeCourierAgentArchitecturesCases.control.choices,[threeCourierAgentArchitecturesCases.control.answer],"使う仕組みを、仕事に合わせて選ぶ"),operationTrial:"fpl-workshop-choose-a-helper-that-can-react-and-remember-control"},
+  ]},
+ 'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision':{region:'workshop',title:"霧を確かめてから道を選ぶ価値が分かりました",goal:"調べずに進む場合と、確かめてから手を変える場合を比べ、後の行動の価値も考えましょう。",person:'lira',
+  endingAlt:"渡し場の係が、霧で変わる道の記録と調べるための費用を作業机で比べています。",
+  intro:"配達の人形は、霧なら高くつく近道と、負担が決まった遠回りを選びます。出発前に調べられる場合、確認の費用も含めて決めます。",
+  lesson:"意思決定を行う主体は、結果の望ましさと起きる確率を合わせて行動を選びます。先に得る観測や、現在の手で変わる将来の状態が、次の選択の価値を変えます。",
+  scenarios:[
+   {...scenario("今ある確率だけでどちらかに決めるなら、平均の負担はどちらが小さいですか？",valueOfInformationAgentCases.withoutInformation.choices,[valueOfInformationAgentCases.withoutInformation.answer],"霧で時間を取られる近道と、決まった遠回りを比べる"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-withoutInformation"},
+   {...scenario("1点かけて霧を確かめると、どれだけ負担が変わりますか？",valueOfInformationAgentCases.inspect.choices,[valueOfInformationAgentCases.inspect.answer],"1点の費用で、出発前に霧の有無を確実に確認できる"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-inspect"},
+   {...scenario("今日の手が明日の状態を変える場合、方針をどう決めますか？",valueOfInformationAgentCases.future.choices,[valueOfInformationAgentCases.future.answer],"仕事が続き、その日の手が次の選択も変える"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-future"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

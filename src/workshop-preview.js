@@ -1,3 +1,4 @@
+import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
@@ -5607,6 +5608,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-withoutInformation":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"二つの結果をそれぞれの確率で重み付けすると、この条件では遠回りの負担が小さくなります。",run:valueOfInformationAgentCases.withoutInformation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-inspect":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"分かった状態に応じて行動を切り替えられるので、情報に1点払う価値があります。",run:valueOfInformationAgentCases.inspect.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-future":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"状態と行動から次の見込みを使い、いつ何を知っているかで方針を決めます。",run:valueOfInformationAgentCases.future.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-helper-that-can-react-and-remember-architectures":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"すぐ反応するか、役割ごとに層を分けるか、記憶と目標を使うかを見比べます。",run:threeCourierAgentArchitecturesCases.architectures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-helper-that-can-react-and-remember-belief":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"信念を、主体がまだ可能と考える世界すべてで成り立つ性質として表します。",run:threeCourierAgentArchitecturesCases.belief.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-helper-that-can-react-and-remember-control":{button:'workshop-choose-a-helper-that-can-react-and-remember-trial',label:"この判断を試す",success:"必要な時間と使う情報をそろえて、構造を選びます。",run:threeCourierAgentArchitecturesCases.control.run,draw:drawNoticeLogicTable},
