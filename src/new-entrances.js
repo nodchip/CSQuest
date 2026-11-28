@@ -1,3 +1,4 @@
+import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
 import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
 import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
@@ -8974,6 +8975,18 @@ export const newEntrances={
    {...scenario("四つの場所を無作為に二色へ振り分けます。どう決めますか？",randomizedCutExpectation.split.choices,[randomizedCutExpectation.split.answer],"一つの選択が別の場所の選択に影響するか見ます。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-split"},
    {...scenario("16通りを数えました。平均が2本になることを、どう読みますか？",randomizedCutExpectation.estimate.choices,[randomizedCutExpectation.estimate.answer],"一回の結果は、いつも同じとは限りません。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-estimate"},
    {...scenario("固定の種で試した値と、全通りで得た値は同じですか？",randomizedCutExpectation.sample.choices,[randomizedCutExpectation.sample.answer],"有限回の試行の結果と、全候補から計算した値を比べます。"),operationTrial:"fpl-workshop-count-which-trails-cross-a-random-two-color-split-sample"},
+  ]},
+ 'workshop-review-why-each-method-fits-its-problem':{region:'workshop',title:"手順を見て、どの考え方を使ったか説明できました",goal:"小さい問いの使い方、途中の判断、必要な費用で手法を分類しよう。",person:'lira',
+  endingAlt:"書庫の展示で、工房の係が計算手順ごとの途中経過を並べ直し、同じ問いを解く別の方法を見比べている。",
+  intro:"工房で行ったいくつかの仕事を、手順を見ながら整理します。似た道具を使っても、候補や途中の結果を扱う方法はどう違うでしょう。",
+  lesson:"アルゴリズムの考え方は、問題を小さくする数、途中で保存する性質、同じ結果を再利用するかなどから判断できます。一つの問題に複数の方法を使える場合もあります。例の名前に頼らず、手順のどこがその考え方に当てはまり、どの条件で使えるかを確かめます。",
+  scenarios:[
+   {...scenario("一回ごとに残る問いを調べました。どの分類が合いますか？",recognizeAlgorithmParadigms.reduce.choices,[recognizeAlgorithmParadigms.reduce.answer],"残す問いの数と、次に進む大きさを見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-reduce"},
+   {...scenario("別の問題の答えを合わせる方法と、形を変える方法はどう違いますか？",recognizeAlgorithmParadigms.combine.choices,[recognizeAlgorithmParadigms.combine.answer],"二つの問題を解くか、小さな結果を繰り返し使うか見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-combine"},
+   {...scenario("書庫で各時点の最もよい札を選ぶ手順を見ました。何を確かめますか？",recognizeAlgorithmParadigms.improve.choices,[recognizeAlgorithmParadigms.improve.answer],"その選択を後で取り替えるか、解の下限が分かるか見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-improve"},
+   {...scenario("時間がかかる問題にどの対応を使ったか、どう調べますか？",recognizeAlgorithmParadigms.cost.choices,[recognizeAlgorithmParadigms.cost.answer],"何を減らし、どこまでの答えを保証するか見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-cost"},
+   {...scenario("途中の値を更新する場合と、小さい問いを呼ぶ場合で、何を比べますか？",recognizeAlgorithmParadigms.implement.choices,[recognizeAlgorithmParadigms.implement.answer],"求めるものが同じでも、保持する途中の状態を見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-implement"},
+   {...scenario("量子の手順と、通常の探索との比較で何を確認しますか？",recognizeAlgorithmParadigms.quantum.choices,[recognizeAlgorithmParadigms.quantum.answer],"オラクル、測定して得る情報、後の計算の条件を見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-quantum"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

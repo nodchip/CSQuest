@@ -1,3 +1,4 @@
+import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
 import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
 import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
@@ -5521,6 +5522,12 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-why-each-method-fits-its-problem-reduce":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"候補をすべて見るか、小さい問いを一つ残すか",success:"候補の残し方から三つを分類できました。",run:recognizeAlgorithmParadigms.reduce.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-why-each-method-fits-its-problem-combine":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"分ける変換、並び替える変換、答えを保存する方法",success:"手順が保つ情報と、各方法の目的を対応づけられました。",run:recognizeAlgorithmParadigms.combine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-why-each-method-fits-its-problem-improve":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"候補を決める方法と、後で戻れる方法",success:"それぞれが保つ性質から方法を区別できました。",run:recognizeAlgorithmParadigms.improve.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-why-each-method-fits-its-problem-cost":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"使う記憶、探索する候補、乱数で選ぶ違い",success:"方法ごとに費用と何を確かめるか区別できました。",run:recognizeAlgorithmParadigms.cost.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-why-each-method-fits-its-problem-implement":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"同じ積を出す二つの手順",success:"二つの手順を適切な条件で比べられました。",run:recognizeAlgorithmParadigms.implement.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-why-each-method-fits-its-problem-quantum":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"波の重なりを使って問題の手がかりを見つける",success:"比較に必要な条件と、求められるものを区別できました。",run:recognizeAlgorithmParadigms.quantum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-which-trails-cross-a-random-two-color-split-split":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"各場所で独立して二色から選ぶ",success:"同じ条件で全ての割当てを扱えました。",run:randomizedCutExpectation.split.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-which-trails-cross-a-random-two-color-split-estimate":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"確率から平均と個別の結果を確かめる",success:"平均と範囲を判断できました。",run:randomizedCutExpectation.estimate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-which-trails-cross-a-random-two-color-split-sample":{button:'workshop-count-which-trails-cross-a-random-two-color-split-trial',label:"全列挙と標本、最善の結果を分ける",success:"どの値が何を示すか説明できました。",run:randomizedCutExpectation.sample.run,draw:drawNoticeLogicTable},
