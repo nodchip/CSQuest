@@ -1,3 +1,4 @@
+import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
 import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
@@ -13986,6 +13987,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("公開の時刻と船は同じです。秘密だけが変わる場合、誰でも区別できるものはありますか？",ferryNoninterference.observe.choices,[ferryNoninterference.observe.answer],"決まった結果の比較"),operationTrial:"fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe"},
    {...scenario("時刻が多少揺れる新しい構成では、８時00分という観測から何が言えますか？",ferryNoninterference.review.choices,[ferryNoninterference.review.answer],"どちらの事情でも起こり得る観測"),operationTrial:"fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-review"},
+  ]},
+ 'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard':{region:'workshop',title:"確認の範囲を決め、港の修理前後の記録を照合しよう",goal:"与えられた所見を読み、許された範囲で修理を確かめる計画を選びます。",person:'lira',
+  endingAlt:"港には、運用中の受付と、架空の記録だけが入った点検用の模型があります。担当者の条件には、確かめてよい範囲と作業を止める条件が書いてあります。",
+  intro:"港には、運用中の受付と、架空の記録だけが入った点検用の模型があります。担当者の条件には、確かめてよい範囲と作業を止める条件が書いてあります。",
+  lesson:"攻撃を想定した点検を防御に生かすには、許可された範囲と停止・報告の条件を定め、所見から修理を作り、期待する拒否と許可を照合します。",
+  scenarios:[
+   {...scenario("所見には『役を外れた係が更新できる』とあります。確認のためにどの資料を使いますか？",safeAssessmentScope.observe.choices,[safeAssessmentScope.observe.answer],"許された範囲"),operationTrial:"fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe"},
+   {...scenario("修正後の証拠としてどの結果を確認しますか？",safeAssessmentScope.review.choices,[safeAssessmentScope.review.answer],"修正した権限の条件"),operationTrial:"fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

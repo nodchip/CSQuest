@@ -1,3 +1,4 @@
+import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
 import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
@@ -6048,6 +6049,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"検証の範囲と停止条件を最初に確かめます。実際の利用者への影響を避け、所見を防御に使います。",run:safeAssessmentScope.observe.run,reference:safeAssessmentScope.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-review":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"予想される拒否と許可の両方を確かめます。",run:safeAssessmentScope.review.run,reference:safeAssessmentScope.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"公開文だけでなく観測できる時刻も比較します。違うなら、模型の公開観測は秘密の影響を受けています。",run:ferryNoninterference.observe.run,reference:ferryNoninterference.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-review":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"可能な観測が同じでも、何回起きるかの確率までは決まりません。",run:ferryNoninterference.review.run,reference:ferryNoninterference.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-observe":{button:'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-trial',label:"この判断を試す",success:"表示と更新の間に状態は変わります。受理の瞬間に空きの検査と更新を一つの操作で行います。",run:atomicFerrySeat.observe.run,reference:atomicFerrySeat.observe.reference,draw:drawNoticeLogicTable},

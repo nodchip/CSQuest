@@ -3104,7 +3104,7 @@ SEC-Coding:トピック:CS Core:6,SEC,SEC-Coding,トピック,CS Core,6,領域�
 SEC-Coding:トピック:CS Core:7,SEC,SEC-Coding,トピック,CS Core,7,競合状態による安全上の問題,検証済み,確認と更新が別のときの競合を比較し、受理を判定する条件付き更新を選ぶ,coverage-sec-coding.md,15,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:8,SEC,SEC-Coding,トピック,KA Core,8,非干渉と非推論可能性,検証済み,同じ公開条件での観測の一致と、秘密ごとの観測可能な集合を比較。確率分布の保証を別にする,coverage-sec-coding.md,16,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:9,SEC,SEC-Coding,トピック,KA Core,9,情報フロー攻撃の防止,検証済み,本文、時刻、理由を含む公開境界で、秘密による差と意図した公開を区別,coverage-sec-coding.md,17,原典照合結果は監査記録参照
-SEC-Coding:トピック:KA Core:10,SEC,SEC-Coding,トピック,KA Core,10,防御のための攻撃的手法,部分,1154で許可された架空の複製に対し、入力変化による異常発見・再現・修正後の再試験を操作。実際の侵入試験や脆弱性評価は未評価。,coverage-sec-coding.md,18,原典照合結果は監査記録参照
+SEC-Coding:トピック:KA Core:10,SEC,SEC-Coding,トピック,KA Core,10,防御のための攻撃的手法,検証済み,攻撃を想定した確認、許可と環境の範囲、個人情報の保護、修理後の期待と記録を防御側から選ぶ,coverage-sec-coding.md,18,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:11,SEC,SEC-Coding,トピック,KA Core,11,AI によるマルウェア検知,部分,1153で495の最近傍模型を架空の検体分類に用い、誤ラベル・見逃し・適合率を比較。実ファイルと実検知性能は未評価。,coverage-sec-coding.md,19,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:12,SEC,SEC-Coding,トピック,KA Core,12,ランサムウェアの作成・予防・軽減,部分,986で WannaCry の公的報告を読み、1152で更新・遮断・予備記録と復旧条件の模型を比較。作成や実際の予防・被害軽減は未評価。,coverage-sec-coding.md,20,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:13,SEC,SEC-Coding,トピック,KA Core,13,外部コンポーネントの安全な利用,部分,1075で直接・間接依存、架空の注意情報、照合値と互換性試験を比較。実際の部品・来歴確認や安全性保証は未評価。,coverage-sec-coding.md,21,原典照合結果は監査記録参照
