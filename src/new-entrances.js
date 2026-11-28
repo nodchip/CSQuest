@@ -1,3 +1,4 @@
+import {cfgChartSpanCases} from "./workshop-build-a-sentence-one-adjacent-span-at-a-time.js";
 import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
 import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
@@ -9954,6 +9955,15 @@ export const newEntrances={
    {...scenario("三つの支援では、使う人にそれぞれどんな確認や選択を残しますか？",agentEthicsAndDisclosureCases.roles.choices,[agentEthicsAndDisclosureCases.roles.answer],"三つの仕組みが、人の仕事を手伝う"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-roles"},
    {...scenario("勧めた店が特別な条件で選ばれている場合、何を知らせますか？",agentEthicsAndDisclosureCases.ethics.choices,[agentEthicsAndDisclosureCases.ethics.answer],"案内の人形が、特定の店だけをいつも勧める"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-ethics"},
    {...scenario("EU AI Act の資料をこの架空の場面に当てはめると、どういう表示を選びますか？",agentEthicsAndDisclosureCases.law.choices,[agentEthicsAndDisclosureCases.law.answer],"人と直接やり取りするAIの規定を、資料から確かめる"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-law"},
+  ]},
+ 'workshop-build-a-sentence-one-adjacent-span-at-a-time':{region:'workshop',title:"語をつなぐ規則から、文の形を調べられました",goal:"規則に合う語の組を作り、読み方を一通りに決める場合と、複数の候補を比べる場合を選びましょう。",person:'lira',
+  endingAlt:"書庫の係が、三枚の語の札から文になる組を作業台の表に並べています。",
+  intro:"書庫に短い外国語の記録が届きました。一語の札から隣の語との組を作り、文として読めるかを調べます。読み方が複数ある場合に用意するものも考えます。",
+  lesson:"表を使う構文解析は、一語の区間から始め、文法の規則で隣り合う区間をつなぎます。文法が複数の構造を許すとき、確率を付けた文法で候補を比べられます。",
+  scenarios:[
+   {...scenario("品詞や句を表す札は、まずどの区間に置きますか？",cfgChartSpanCases.lexical.choices,[cfgChartSpanCases.lexical.answer],"「travelers read maps」の一語ずつを、品詞の札にする"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-lexical"},
+   {...scenario("どの区間をつなぐと、文全体を表す札Sを置けますか？",cfgChartSpanCases.chart.choices,[cfgChartSpanCases.chart.answer],"隣り合う区間を二つ合わせて、長い札を作る"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-chart"},
+   {...scenario("読み方が複数ある文では、確率をどう使えますか？",cfgChartSpanCases.choice.choices,[cfgChartSpanCases.choice.answer],"一通りの読み方でよい場面と、複数を比べたい場面"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-choice"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

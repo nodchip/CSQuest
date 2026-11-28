@@ -1,3 +1,4 @@
+import {cfgChartSpanCases} from "./workshop-build-a-sentence-one-adjacent-span-at-a-time.js";
 import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
 import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
@@ -5617,6 +5618,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-lexical":{button:'workshop-build-a-sentence-one-adjacent-span-at-a-time-trial',label:"この判断を試す",success:"一語の区間を作ってから、隣り合う区間を結びます。",run:cfgChartSpanCases.lexical.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-chart":{button:'workshop-build-a-sentence-one-adjacent-span-at-a-time-trial',label:"この判断を試す",success:"正しい一続きの区間の札を合わせ、最後に文全体の区間でSを確認します。",run:cfgChartSpanCases.chart.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-choice":{button:'workshop-build-a-sentence-one-adjacent-span-at-a-time-trial',label:"この判断を試す",success:"規則に合うかと、候補をどんな順で有力と見るかを区別します。",run:cfgChartSpanCases.choice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-roles":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"各仕組みの役割と、使う人が何を確かめ変更できるかをつなぎます。",run:agentEthicsAndDisclosureCases.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-ethics":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"相手が誰に何を頼み、どんな理由で動くか理解して選べるようにします。",run:agentEthicsAndDisclosureCases.ethics.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-law":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"対象や提供者の役割と、利用者に明らかな場合の条件を条文から読みます。",run:agentEthicsAndDisclosureCases.law.run,draw:drawNoticeLogicTable},
