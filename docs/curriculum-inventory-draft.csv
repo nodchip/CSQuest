@@ -2669,7 +2669,7 @@ PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Co
 PDC-Coordination:トピック:CS Core:2,PDC,PDC-Coordination,トピック,CS Core,2,制御構造と設計パターン,部分,90・178・629で完了待ち、キュー、条件確認を操作。一般の制御や実装は未評価。,coverage-pdc-coordination.md,14,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:2a,PDC,PDC-Coordination,トピック,CS Core,2a,完了に基づくバリア・join・終了制御,検証済み,三つの終了時刻、途中停止と片づけ、中間のバリアと最終の終了制御を区別する。,coverage-pdc-coordination.md,15,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Core,2b,キュー・生産者消費者,検証済み,空き枠に追加する生産者と、列に札があることを確かめる消費者の固定例。,coverage-pdc-coordination.md,16,原典照合結果は監査記録参照
-PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Core,2c,条件に基づく再試行・待機・通知等,部分,567で再試行、629で通知後の条件再確認を操作。一般のバックオフ等は未評価。,coverage-pdc-coordination.md,17,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Core,2c,条件に基づく再試行・待機・通知等,検証済み,再試行の間隔1・2・4、通知後の確認、許可された手伝い、依頼の期限を識別する。,coverage-pdc-coordination.md,17,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2d,PDC,PDC-Coordination,トピック,CS Core,2d,反応型の継続処理,部分,92で出来事の待機と処理を操作。一般の継続処理は未評価。,coverage-pdc-coordination.md,18,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3,PDC,PDC-Coordination,トピック,CS Core,3,原子性,部分,16・567・631で排他や鍵の取得を操作。実装や一般の進行保証は未評価。,coverage-pdc-coordination.md,19,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:3a,PDC,PDC-Coordination,トピック,CS Core,3a,原子的命令と局所順序,部分,567で原子的な検査・設定を操作。実機命令とメモリ順序は未評価。,coverage-pdc-coordination.md,20,原典照合結果は監査記録参照

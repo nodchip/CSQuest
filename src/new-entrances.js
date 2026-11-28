@@ -1,3 +1,4 @@
+import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
 import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
 import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
 import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
@@ -8219,6 +8220,15 @@ export const newEntrances={
    {...scenario("二つの置き場所がAとBで埋まりました。次のCはいつ置けますか？",buffersPermitsPredicates.slots.choices,[buffersPermitsPredicates.slots.answer],"使える場所の数が増える時を探します。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-slots"},
    {...scenario("読み手が待っていると通知が来ました。最初に何をしますか？",buffersPermitsPredicates.consumer.choices,[buffersPermitsPredicates.consumer.answer],"別の読み手が同じ列を見ている可能性も考えます。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-consumer"},
    {...scenario("空きの数を管理する方法と、札があることを知らせる方法をどう使い分けますか？",buffersPermitsPredicates.control.choices,[buffersPermitsPredicates.control.answer],"資源の数、通知、列に入っている物を分けます。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-control"},
+  ]},
+ 'workshop-check-the-kiln-without-keeping-the-attendant-busy':{region:'workshop',title:"装置が使えるまで、期限を守って待てました",goal:"問い合わせ、通知、再試行と期限を目的に合わせて使おう。",person:'lira',
+  endingAlt:"工房で点検を待つ係が砂時計と小さな鈴を見て、次に状態を確かめる時を決めている。",
+  intro:"かまどの点検が終わるのを待ちます。使えるか何度も尋ねる方法と、知らせが来た時に調べる方法を比べましょう。",
+  lesson:"条件を待つ方法には、繰り返し調べる、通知で起きる、協力できる作業を手伝うなどがあります。再試行の間隔を広げると、同じ相手に続けて問い合わせる負担を減らせます。通知や時間が経ったことだけで条件が満たされたとは決めず、必要なら調べ直します。期限は再試行と別に管理します。",
+  scenarios:[
+   {...scenario("最初は使えない装置にどう問い合わせますか？",retryBackoffNotification.backoff.choices,[retryBackoffNotification.backoff.answer],"前の問い合わせからの間隔を見ます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-backoff"},
+   {...scenario("状態を変える相手から通知を受け取れます。知らせの後で何をしますか？",retryBackoffNotification.notify.choices,[retryBackoffNotification.notify.answer],"知らせを受けた時と操作を始める条件を分けます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-notify"},
+   {...scenario("次の試行が刻み7で、依頼の期限は刻み6です。どうしますか？",retryBackoffNotification.deadline.choices,[retryBackoffNotification.deadline.answer],"どちらが先に来るか見ます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-deadline"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
