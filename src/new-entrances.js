@@ -1,3 +1,4 @@
+import {authenticatedKeyAgreement} from "./workshop-confirm-key-agreement-and-authenticate-the-other-station.js";
 import {symmetricRoundsAndStandards} from "./workshop-compare-symmetric-round-structure-and-choose-a-current-standard.js";
 import {ferryKeyManagement} from "./workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification.js";
 import {cryptographicApplicationGoals} from "./workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js";
@@ -14141,6 +14142,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("印の置換、並べ替え、混合の順を、何のために繰り返しますか？",symmetricRoundsAndStandards.observe.choices,[symmetricRoundsAndStandards.observe.answer],"ラウンドの役割"),operationTrial:"fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-observe"},
    {...scenario("現用の封印を選ぶとき、どの説明が合っていますか？",symmetricRoundsAndStandards.review.choices,[symmetricRoundsAndStandards.review.answer],"解析で見る性質と現行の方式"),operationTrial:"fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-review"},
+  ]},
+ 'workshop-confirm-key-agreement-and-authenticate-the-other-station':{region:'workshop',title:"離れた港と同じ鍵ができても、話し相手を確かめよう",goal:"鍵の合意、相手の認証、公開鍵方式の前提を分けます。",person:'lira',
+  endingAlt:"東と西の係は、互いに公開の札を一枚渡します。双方で同じ秘密の値を得られる方法と、確かに相手の札を受け取ったことを確認する方法があります。",
+  intro:"東と西の係は、互いに公開の札を一枚渡します。双方で同じ秘密の値を得られる方法と、確かに相手の札を受け取ったことを確認する方法があります。",
+  lesson:"鍵の合意で同じ秘密を得ることと、相手を認証することは別です。公開鍵の方式を選ぶときは、用途、計算の前提、鍵導出、相手とのやり取りの確認をまとめて考えます。",
+  scenarios:[
+   {...scenario("両方で同じ32バイトを得ました。そこから何を言えますか？",authenticatedKeyAgreement.observe.choices,[authenticatedKeyAgreement.observe.answer],"実際の X25519 の照合"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-observe"},
+   {...scenario("RSA と Diffie–Hellman 系の方式を比べると、どの説明が合っていますか？",authenticatedKeyAgreement.review.choices,[authenticatedKeyAgreement.review.answer],"用途と前提"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
