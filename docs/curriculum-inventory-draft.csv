@@ -755,7 +755,7 @@ AR-Assembly:トピック:KA Core:5e,AR,AR-Assembly,トピック,KA Core,5e,機�
 AR-Assembly:トピック:KA Core:5f,AR,AR-Assembly,トピック,KA Core,5f,アセンブリプログラミング,検証済み,配列と文字列のループの操作、停止、範囲の確認、戻り値を選択し、固定の命令列を実アセンブル。,coverage-ar-assembly.md,19,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:6,AR,AR-Assembly,トピック,KA Core,6,サブルーチンの呼出しと復帰,検証済み,実RV32Iのjal/jalr、ra、sp、a0、スタックの保存と復元を入れ子の二呼出しで実行して比較。,coverage-ar-assembly.md,20,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:7,AR,AR-Assembly,トピック,KA Core,7,I/O と割込み,検証済み,I/Oの状態を繰り返し読取る方法、割込み受付とSモードの原因・再開・保存を固定例で比較し、OSイベントを別に観察。,coverage-ar-assembly.md,21,原典照合結果は監査記録参照
-AR-Assembly:トピック:KA Core:8,AR,AR-Assembly,トピック,KA Core,8,ヒープ・静的領域・スタック・コード,部分,388で局所領域とヒープの寿命を比較。静的領域・コードと実配置は未評価。,coverage-ar-assembly.md,22,原典照合結果は監査記録参照
+AR-Assembly:トピック:KA Core:8,AR,AR-Assembly,トピック,KA Core,8,ヒープ・静的領域・スタック・コード,検証済み,Windows GNUのCOFFで実際のコード、読み取り専用、初期化済み/ゼロ初期化領域を区別し、局所と動的確保の寿命・解放を選択。,coverage-ar-assembly.md,22,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:1,AR,AR-Assembly,学習成果,CS Core,1,組込み系の機能単位と記憶を議論,ゲーム内の代替評価を検証済み,入力・出力・CPU・RAM・不揮発性の記憶を温室の固定機器に配置し、境界の入力、再起動時の部品の役割を選ぶ。,coverage-ar-assembly.md,28,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:2,AR,AR-Assembly,学習成果,CS Core,2,命令実行とスレッド・同期・SIMD を説明,ゲーム内の代替評価を検証済み,スレッドごとの命令の流れ、共有加算と完了待ち、スレッド内のSIMDを選び分け、固定例の挙動を説明する選択を検査。,coverage-ar-assembly.md,29,原典照合結果は監査記録参照
 AR-Assembly:学習成果:CS Core:3,AR,AR-Assembly,学習成果,CS Core,3,パイプラインの並列性とハザードを評価,ゲーム内の代替評価を検証済み,5段の重なりと20/8刻、読込みと直後の利用、単一ポート競合、分岐での取り消しの時刻を比較し、対策を選ぶ。,coverage-ar-assembly.md,30,原典照合結果は監査記録参照

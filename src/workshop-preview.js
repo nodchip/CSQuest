@@ -1,3 +1,4 @@
+import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
 import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
@@ -5339,6 +5340,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-where-each-workpiece-lives-areas":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"四つの記憶の使い方を選ぶ",success:"値の使い方に合う置き場所を整理できました。",run:whereEachWorkpieceLives.areas.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-where-each-workpiece-lives-object":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"ファイルの欄と値の種類を対応させる",success:"命令や初期値を置く欄が分かりました。",run:whereEachWorkpieceLives.object.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-where-each-workpiece-lives-lifetime":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"寿命に合う置き方と片づけ方を選ぶ",success:"記録を使い終えるまで、安全に置けるようになりました。",run:whereEachWorkpieceLives.lifetime.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-where-each-workpiece-lives-confirm":{button:'workshop-choose-where-each-workpiece-lives-trial',label:"実際に確認した配置と実行結果を照合する",success:"工房で値を置く方法と、動かし終えた結果を共有できました。",run:whereEachWorkpieceLives.confirm.run,draw:drawNoticeLogicTable},
  "fpl-workshop-answer-the-bell-and-resume-the-work-notice":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"ポーリングと割込みの違いを選ぶ",success:"工房に合う連絡方法を考えられました。",run:bellAndResumeWork.notice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-answer-the-bell-and-resume-the-work-resume":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"受付、応答、復帰の手順を選ぶ",success:"装置の確認をして元の命令を再開できました。",run:bellAndResumeWork.resume.run,draw:drawNoticeLogicTable},
  "fpl-workshop-answer-the-bell-and-resume-the-work-observe":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"通知の前後の動きを確かめる",success:"別の計算を先に進め、通知を受け取れました。",run:bellAndResumeWork.observe.run,draw:drawNoticeLogicTable},

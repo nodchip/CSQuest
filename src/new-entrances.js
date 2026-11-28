@@ -1,3 +1,4 @@
+import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
 import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
@@ -7099,6 +7100,16 @@ export const newEntrances={
    {...scenario("割込みに対応してから元の作業を再開するには、何をしますか？",bellAndResumeWork.resume.choices,[bellAndResumeWork.resume.answer],"割込みの理由、再開する場所、途中で使っていた値を見ます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-resume"},
    {...scenario("別の作業を先にし、その後に完了通知を受け取れますか？",bellAndResumeWork.observe.choices,[bellAndResumeWork.observe.answer],"試験で使ったOSのイベントの状態と、戻り値を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-observe"},
    {...scenario("通知を受け取った後に何を調べますか？",bellAndResumeWork.separate.choices,[bellAndResumeWork.separate.answer],"通知を受けたことと、作業の結果を確認したことは別です。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-separate"},
+  ]},
+ 'workshop-choose-where-each-workpiece-lives':{region:'workshop',title:"仕事中だけ使うものと、あとから使うものを分ける",goal:"命令や値の場所を調べ、いつまで使うかに合う記憶を選ぼう。",person:'lira',
+  endingAlt:"工房の仲間が作業台の小皿を返し、長く使う数の引き出しや形を変えられる棚を見直している。",
+  intro:"工房の計算台には、手順を読む場所、一時的に値を置く場所、あとで使う値を置く場所があります。どんな値を置き、いつ取り出して片づけるかを調べましょう。",
+  lesson:"計算機では、命令を置くコード領域、実行中ずっとある静的なデータ、呼出しのためのスタック、必要な分を確保するヒープなどを使います。値がどこに置かれるかと、いつまで使えるかは、言語の規則や実装に従って確かめます。",
+  scenarios:[
+   {...scenario("計算台の値を、どの場所にどのくらい置きますか？",whereEachWorkpieceLives.areas.choices,[whereEachWorkpieceLives.areas.answer],"命令、設定、一時的な値、途中で必要な領域を比べます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-areas"},
+   {...scenario("コンパイルした部品の中に、命令や定数はどこにありますか？",whereEachWorkpieceLives.object.choices,[whereEachWorkpieceLives.object.answer],"初期値が入っている欄と、ゼロで始まる欄を区別します。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-object"},
+   {...scenario("作った関数の外からも伝票を使うとき、どうしますか？",whereEachWorkpieceLives.lifetime.choices,[whereEachWorkpieceLives.lifetime.answer],"あとで使う間、記憶が有効であることを確かめます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-lifetime"},
+   {...scenario("今回確認した配置から、どこまで他の計算台について分かりますか？",whereEachWorkpieceLives.confirm.choices,[whereEachWorkpieceLives.confirm.answer],"どの環境でどのファイルを調べ、何を実行したか見ます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-confirm"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
