@@ -1,3 +1,4 @@
+import {checkReservationRequirementProperties} from "./workshop-check-whether-reservation-requirements-are-consistent-and-testable.js";
 import {userStoryOrUseCaseTradeoff} from "./workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case.js";
 import {functionalFerryPassRequirements} from "./workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement.js";
 import {modernIdeFacilitiesForReservationWork} from "./workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor.js";
@@ -12879,6 +12880,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の相談と詳しい要件を引き継ぐ場合に、どの書き方を使いますか？",userStoryOrUseCaseTradeoff.observe.choices,[userStoryOrUseCaseTradeoff.observe.answer],"二つの書き方"),operationTrial:"fpl-workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case-observe"},
    {...scenario("満員から代わりの便を選ぶとき、何を具体的に記しますか？",userStoryOrUseCaseTradeoff.review.choices,[userStoryOrUseCaseTradeoff.review.answer],"満員後の例外を記す必要がある場面"),operationTrial:"fpl-workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case-review"},
+  ]},
+ 'workshop-check-whether-reservation-requirements-are-consistent-and-testable':{region:'workshop',title:"食い違う約束を直し、必要・許される・禁止される動作を調べよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"木札の置き場所を予約する道具を作ります。工房は似た約束が同時に成り立つか、守れたことを確かめられるかを見ます。",
+  intro:"木札の置き場所を予約する道具を作ります。工房は似た約束が同時に成り立つか、守れたことを確かめられるかを見ます。",
+  lesson:"要件が目的に合い、互いに矛盾せず、必要な場面を含み、実現できるかを確かめます。条件ごとに必要な動作、選べる動作、禁止と明記した動作、まだ決めていない動作を分けます。",
+  scenarios:[
+   {...scenario("矛盾と条件が決まっていない箇所を、どう解消して確かめますか？",checkReservationRequirementProperties.observe.choices,[checkReservationRequirementProperties.observe.answer],"相談から書かれた条件"),operationTrial:"fpl-workshop-check-whether-reservation-requirements-are-consistent-and-testable-observe"},
+   {...scenario("合意した条件で、どの振る舞いが必要、許される、禁止のどれですか？",checkReservationRequirementProperties.review.choices,[checkReservationRequirementProperties.review.answer],"合意した仕様での振る舞い"),operationTrial:"fpl-workshop-check-whether-reservation-requirements-are-consistent-and-testable-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
