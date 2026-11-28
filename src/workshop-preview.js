@@ -1,3 +1,4 @@
+import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
 import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
 import {smokePressureLoop,drawSmokeGrid} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
 import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
@@ -5769,6 +5770,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-ripple":{button:'workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-trial',label:"この判断を試す",success:"中央は0.20−0.10−0.05＝0.05です。左右は中央の値が差分に入り、それぞれ0.25×0.10＝0.025です。",run:shallowPoolRipple.ripple.run,reference:shallowPoolRipple.ripple.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-flux":{button:'workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-trial',label:"この判断を試す",success:"入る量を足し、出る量を引きます。浅水模型では水深と流速を使います。格子を一刻で速く通りすぎないように、計算法に合う刻みを選びます。",run:shallowPoolRipple.flux.run,reference:shallowPoolRipple.flux.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-carry":{button:'workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-trial',label:"この判断を試す",success:"削った0.40が水に移り、そのうち0.15と0.25が別の区画の地面に戻ります。地面と水の両方の量を合わせて確かめます。",run:rainSedimentConservation.carry.run,reference:rainSedimentConservation.carry.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-iterate":{button:'workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-trial',label:"この判断を試す",success:"地面を削ると傾斜が変わり、次の流れや、運べる砂の量も変わります。量の移動を対応させ、閉じた箱と外へ出る境界を区別します。",run:rainSedimentConservation.iterate.run,reference:rainSedimentConservation.iterate.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-inspect":{button:'workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-trial',label:"この判断を試す",success:"流れの出入りの差を調べ、圧力差で速度を直します。煙の濃さはその速度で運ばれます。",run:smokePressureLoop.inspect.run,reference:smokePressureLoop.inspect.reference,draw:drawSmokeGrid},

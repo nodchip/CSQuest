@@ -1,3 +1,4 @@
+import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
 import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
 import {smokePressureLoop} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
 import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
@@ -11464,6 +11465,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一杯の水が三つの区画を通りました。土と砂の量はそれぞれいくつ変わりますか？",rainSedimentConservation.carry.choices,[rainSedimentConservation.carry.answer],"同じ広さの三つの区画を一杯の水が順に通る（質量の単位は共通）"),operationTrial:"fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-carry"},
    {...scenario("もう一回雨を流すとき、今の地面と水の記録から何を決めますか？",rainSedimentConservation.iterate.choices,[rainSedimentConservation.iterate.answer],"地面と水の計算の次の刻み"),operationTrial:"fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-iterate"},
+  ]},
+ 'workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells':{region:'workshop',title:"波紋が隣へ伝わる高さと、水の出入りを計算しよう",goal:"小さい波の高さの差分と、浅い水の区画間の流れ方を比べます。",person:'lira',
+  endingAlt:"浅い木の水槽で小さな波紋が広がるところを観察する工房",
+  intro:"水槽の中央に小さな波紋ができました。次の瞬間の高さと、水が隣の区画へ流れたあとの量を別々に求めます。",
+  lesson:"高さ場を使う小さな波の模型では、隣の高さとの差と、前の時刻からの変化で波紋を進めます。浅水模型は水深と深さ方向に平均した流速を扱い、隣との水の流入・流出で量を更新します。明示的な更新では区画の幅と波の速さに合わせて刻みを小さくします。",
+  scenarios:[
+   {...scenario("更新の規則に沿って、次の時刻の中央と両側の水面を求めてください。",shallowPoolRipple.ripple.choices,[shallowPoolRipple.ripple.answer],"静かな水面からの高さのずれを、左・中央・右の３点で測る"),operationTrial:"fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-ripple"},
+   {...scenario("隣と水をやりとりしたあとの中央の量を求めてください。水深のほかに何を記録しますか？",shallowPoolRipple.flux.choices,[shallowPoolRipple.flux.answer],"浅い水槽の格子で水の量を更新"),operationTrial:"fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-flux"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
