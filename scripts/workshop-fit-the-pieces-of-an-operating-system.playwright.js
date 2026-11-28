@@ -1,0 +1,73 @@
+async page=>{
+ const results=[];
+ for(const width of [213,390,1200]){
+  const context=await page.context().browser().newContext({viewport:{width,height:900}});
+  const p=await context.newPage(),errors=[];
+  p.on('pageerror',error=>errors.push(String(error)));
+  p.setDefaultTimeout(7500);
+  let stage='open';
+  try{
+   await p.goto(new URL('./',page.url()).href);
+   await p.evaluate(async()=>{
+    const world=await import('./src/world-progress.js');
+    const story=await import('./src/story-climax.js');
+    const completed=[...world.storyRegions.flatMap(region=>world.worldRegionQuests[region].slice(0,2)),
+     'garden-sets','garden-logic','observatory-classify','observatory-predict','tailor-design','tailor-testing','guide-needs','guide-signs',
+     'workshop-debug-repair','workshop-program-tools','workshop-grammar-trees','workshop-passing-lanterns','workshop-lantern-meanings','workshop-memory-rooms','workshop-call-frames','workshop-machine-shelves','workshop-named-methods','workshop-starting-tools','workshop-recompiling-tools','workshop-exchanged-tiles','workshop-guest-machines','workshop-shared-reductions','workshop-four-trays','workshop-three-styles','workshop-gathered-lanterns','workshop-shared-mailbox','workshop-shared-counter','workshop-ordered-crafts','workshop-quiet-relays','workshop-two-tower-accord','workshop-waiting-results','workshop-guarded-tray','workshop-ordered-memory','workshop-joined-batches','workshop-archive-api','workshop-packet-load','workshop-compute-places','workshop-tile-addresses','workshop-travelling-code','workshop-machine-trays','workshop-branching-machine','workshop-compiler-checks','workshop-joined-definitions','workshop-bounded-claims','workshop-possible-aliases','workshop-flow-rounds','workshop-possible-branches','workshop-two-inspections','workshop-intervening-calls','workshop-independent-iterations','workshop-lock-evidence','workshop-two-machine-codes','workshop-agreed-call-slots','workshop-less-machine-work','workshop-reviewed-suggestions','workshop-copper-route','workshop-three-rule-actions','workshop-restarted-routes','workshop-two-character-tools','workshop-modelled-machines','workshop-writing-as-pattern-or-rule','workshop-checked-stock-rules','workshop-task-languages','workshop-parallel-workrooms','workshop-changing-language-needs','workshop-consistent-defaults','workshop-defined-rounds',"workshop-work-from-the-command-line","workshop-parts-of-a-computer","workshop-sum-and-carry-gates","workshop-layers-of-a-tool","workshop-requests-across-a-bridge","workshop-trace-the-ledger-failure","workshop-overlapping-workbench-steps","workshop-more-hands-more-panels","workshop-signals-and-marks","workshop-a-clock-to-keep-bits","workshop-gate-through-one-shift","workshop-one-state-from-many-trails","workshop-machines-keeping-their-place","workshop-count-the-same-panels","workshop-four-orders-at-the-counters","workshop-give-each-job-enough","workshop-make-a-clock-for-jobs","workshop-choose-what-the-queue-should-protect","workshop-which-copy-should-we-read","workshop-measures-that-answer-the-question","workshop-benchmarks-from-guild-orders","workshop-follow-the-cycles","workshop-the-work-that-cannot-be-shared","workshop-how-much-more-work","workshop-track-the-slow-path","workshop-listen-for-the-busy-step","workshop-test-one-ledger-setting","workshop-did-we-actually-time-the-work","workshop-where-the-failure-begins","workshop-which-light-stays-on","workshop-send-the-same-request-once-more","workshop-repair-the-altered-mark","workshop-keep-a-spare-ledger","workshop-record-before-moving-the-shelf","workshop-choose-which-check-to-pay-for","workshop-three-ways-a-service-can-fail","workshop-seal-the-message-and-check-its-source","workshop-different-locks-for-different-doors","workshop-which-guard-notices-what","workshop-design-the-shared-depot","workshop-three-systems-three-jobs","workshop-whose-work-may-we-share","workshop-share-with-the-right-terms","workshop-read-the-incident-before-naming-it","workshop-an-operating-system-between-tools","workshop-the-same-system-in-different-places","workshop-choose-a-plan-for-each-machine","workshop-keep-an-old-tool-working-in-a-new-shop","workshop-before-the-gate-starts-working","workshop-protect-the-layer-under-the-system"];
+    localStorage.setItem('csquest-workshop-journey-story-v2',JSON.stringify({
+     place:'choices',program:['forward','forward'],executed:true,completed:[...new Set(completed)],
+     storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
+    }));
+   });
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const open=async()=>{
+    await p.locator('#workshop-open-quests').click();
+    const group=p.getByRole('button',{name:/OSの中を組み、境界を見守る/});
+    for(let i=0;i<40;i++){
+     if(await group.count()){await group.click();return;}
+     const next=p.getByRole('button',{name:'次の種類 →'});
+     if(!await next.count())break;
+     await next.click();
+    }
+    throw Error('lifecycle group missing');
+   };
+   const quest=p.getByRole('button',{name:/工房の基本ソフトを、保守できるように組む/});
+   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const check=()=>p.locator('#new-check').click();
+   const trial=async()=>{
+    await p.locator('#workshop-fit-the-pieces-of-an-operating-system-trial').click();
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
+   };
+   const report=p.locator('#workshop-fit-the-pieces-of-an-operating-system-trial-results');
+   const mustShow=async phrase=>{
+    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
+   };
+   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
+   await resume();await open();
+   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
+   await quest.click();
+   stage="distinguish organization from protection boundaries";
+   await answer([0]);await mustShow("部品として分けることと");await check();
+   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
+   await choice(0).click();
+   await answer([1]);await mustShow("どこで部品を分け");await check();
+   await choice(0).focus();await p.keyboard.press('Space');await resume();
+   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
+   await trial();await mustShow("依頼が進む順をたどって");await check();
+   await answer([2]);await mustShow("故障を抑える仕組みと");await check();
+   await answer([1]);await mustShow("保守のしやすさと");await check();
+   if(!(await p.locator('#success-dialog').innerText()).includes("マイクロカーネル"))throw Error('lesson missing');
+   stage='ending';
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
+   await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
+   const art=p.locator('img[src$="result-workshop-fit-the-pieces-of-an-operating-system.webp"]');
+   await art.evaluate(img=>img.decode());
+   if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
+   await p.locator('#new-back').click();await open();
+   if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
+   results.push({width,ok:errors.length===0,errors});
+  }catch(error){results.push({width,ok:false,stage,error:String(error),errors});}
+  finally{await context.close();}
+ }
+ return {ok:results.every(result=>result.ok),results};
+}

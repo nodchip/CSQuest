@@ -2492,7 +2492,7 @@ OS-Memory:学習成果:KA Core:3,OS,OS-Memory,学習成果,KA Core,3,記憶容�
 OS-Memory:学習成果:KA Core:4,OS,OS-Memory,学習成果,KA Core,4,キャッシュの目的・利用と分離への影響を説明,部分,依頼485で TLB の空間混同と切替時消去・印を比較。一般の分離や VM は未対応,coverage-os-memory.md,25,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:5,OS,OS-Memory,学習成果,KA Core,5,ページ置換と枠割当を考慮した効率的なプログラムを開発,部分,依頼488で同じ表の走査順を選び２枠の頁取寄せを比較する代替体験。実言語のプログラム開発能力は直接評価しない,coverage-os-memory.md,26,原典照合結果は監査記録参照
 OS-Memory:学習成果:Non-core:6,OS,OS-Memory,学習成果,Non-core,6,効率的な仮想化へのハードウェア利用を説明,部分,依頼486で頁保護を使うコピーオンライトの固定例。一般的な説明や自由記述は未対応,coverage-os-memory.md,27,原典照合結果は監査記録参照
-OS-Principles:トピック:CS Core:1,OS,OS-Principles,トピック,CS Core,1,モノリシック、階層型、モジュール、マイクロカーネル等の設計方式,部分,381 の一体型と分離型。階層型、他方式や実 OS は未評価。,coverage-os-principles.md,9,原典照合結果は監査記録参照
+OS-Principles:トピック:CS Core:1,OS,OS-Principles,トピック,CS Core,1,モノリシック、階層型、モジュール、マイクロカーネル等の設計方式,検証済み,五方式の配置、開発単位、実行の信頼境界を整理し、一体と分離の同じ要求の経路を比較する。,coverage-os-principles.md,9,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:2,OS,OS-Principles,トピック,CS Core,2,抽象化、プロセス、資源,部分,プロセス状態と装置保護の固定例。抽象化全般は未評価。,coverage-os-principles.md,10,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:3,OS,OS-Principles,トピック,CS Core,3,システムコールと API の関係,部分,54・384 の OS への依頼とファイル操作。実 API 呼出しは未評価。,coverage-os-principles.md,11,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:4,OS,OS-Principles,トピック,CS Core,4,ハードウェアと OS 機能の関係の発展,部分,672 の協調的実行と保護されたタイマー。歴史と他の支援は未評価。,coverage-os-principles.md,12,原典照合結果は監査記録参照
@@ -2505,7 +2505,7 @@ OS-Principles:トピック:CS Core・例:6b,OS,OS-Principles,トピック,CS Cor
 OS-Principles:トピック:CS Core:7,OS,OS-Principles,トピック,CS Core,7,利用者・カーネル状態とシステムコールによる移行,部分,54 のモード移行、許可確認と復帰。実機の命令と機構は未評価。,coverage-os-principles.md,19,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:8,OS,OS-Principles,トピック,CS Core,8,システムコール呼出し、モード・コンテキスト切替えと復帰,部分,54 のモード変化と復帰。呼出し機構や一般のコンテキスト保存は未評価。,coverage-os-principles.md,20,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:9,OS,OS-Principles,トピック,CS Core,9,切替えと Spectre 緩和環境のキャッシュへの性能費用,部分,381 は模型のモード変更回数。キャッシュ影響や実性能は未評価。,coverage-os-principles.md,21,原典照合結果は監査記録参照
-OS-Principles:学習成果:CS Core:1,OS,OS-Principles,学習成果,CS Core,1,設計方式が OS の堅牢性・保守性に与える影響,部分,381 の担当故障の影響。一般の設計・保守性は未評価。,coverage-os-principles.md,27,原典照合結果は監査記録参照
+OS-Principles:学習成果:CS Core:1,OS,OS-Principles,学習成果,CS Core,1,設計方式が OS の堅牢性・保守性に与える影響,ゲーム内の代替評価を検証済み,故障範囲、再開できる状態、交換可能な部品の窓口、境界の通過と保守に必要な確認を選ぶ。,coverage-os-principles.md,27,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:2,OS,OS-Principles,学習成果,CS Core,2,システムコールを目的別に分類,部分,384 のファイル操作、386 の生成・実行・終了確認。一般の分類は未評価。,coverage-os-principles.md,28,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:3,OS,OS-Principles,学習成果,CS Core,3,システムコールの引数やモード変更を理解,部分,54 のモード変更、384 の番号・読取量・返り値。実機機構は未評価。,coverage-os-principles.md,29,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:4,OS,OS-Principles,学習成果,CS Core,4,アプリケーション層とシステムコールが必要な機能を区別,部分,54 の装置への直接操作と依頼。一般の分類は未評価。,coverage-os-principles.md,30,原典照合結果は監査記録参照

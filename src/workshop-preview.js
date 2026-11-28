@@ -1,3 +1,4 @@
+import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
 import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
 import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
 import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
@@ -5251,6 +5252,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-fit-the-pieces-of-an-operating-system-designs":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"五つの設計で部品の置き方を比べる",success:"部品を分ける考え方を整理しました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.designs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-pieces-of-an-operating-system-trace":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"依頼が保護の境界を通る順を数える",success:"部品の置き方でやりとりが変わることを確認しました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-pieces-of-an-operating-system-repair":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"故障の影響と再開を考える",success:"故障を閉じ込める条件を選べました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.repair.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-pieces-of-an-operating-system-operation":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"更新と再開に必要な確認を選ぶ",success:"保守する人に使える設計を考えられました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.operation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-work-from-the-command-line-pipeline":{button:'workshop-work-from-the-command-line-trial',label:"読む、選ぶ、数える操作を並べる",success:"台帳から必要な行だけを集めました。",run:workshopWorkFromTheCommandLineTrials.pipeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-work-from-the-command-line-interfaces":{button:'workshop-work-from-the-command-line-trial',label:"コマンドの操作とAPIの利用を比べる",success:"違う道具で同じ結果を得られました。",run:workshopWorkFromTheCommandLineTrials.interfaces.run,draw:drawNoticeLogicTable},
  "fpl-workshop-work-from-the-command-line-results":{button:'workshop-work-from-the-command-line-trial',label:"出力と終了コードと環境を照合する",success:"受け渡した三種類の情報が分かりました。",run:workshopWorkFromTheCommandLineTrials.results.run,draw:drawNoticeLogicTable},
