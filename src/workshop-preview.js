@@ -1,3 +1,4 @@
+import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
 import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
@@ -5550,6 +5551,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-random":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"どちらの実際の回答でも、どちらの報告もあり得ます。",run:privateSurveyResponsesCases.random.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-odds":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"全体の推定では無作為化を補正できます。個人の確率を考えるには、報告前の情報も関わります。",run:privateSurveyResponsesCases.odds.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-repeated":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"独立な二回の確率を掛けると比は9になり、プライバシーの費用が重なります。",run:privateSurveyResponsesCases.repeated.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-allocation":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"比較しているのは受け取りの条件を満たす人の割合です。必要度などの別の指標は残ります。",run:equitableAllocationAndAppealCases.allocation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-appeal":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"根拠が本人に分かり、誤りを直せるようにしながら、他の人の原票は守ります。",run:equitableAllocationAndAppealCases.appeal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-impact":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"同じ総数でも誰に届くかや輸送の負担が変わります。複数の結果を追って見直せます。",run:equitableAllocationAndAppealCases.impact.run,draw:drawNoticeLogicTable},

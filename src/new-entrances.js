@@ -1,3 +1,4 @@
+import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
 import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
@@ -9272,6 +9273,15 @@ export const newEntrances={
    {...scenario("対象者に届く割合をそろえる案で、何が変わりますか？",equitableAllocationAndAppealCases.allocation.choices,[equitableAllocationAndAppealCases.allocation.answer],"荷物84個を、受け取りの条件を満たす申請に配る"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-allocation"},
    {...scenario("申請者が判定の理由を知って訂正を申し出られるようにするには、何を用意しますか？",equitableAllocationAndAppealCases.appeal.choices,[equitableAllocationAndAppealCases.appeal.answer],"対象から外れた人が、記録の訂正を申し出た"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-appeal"},
    {...scenario("新しい配り方を続けるか決める前に、どの影響を確認しますか？",equitableAllocationAndAppealCases.impact.choices,[equitableAllocationAndAppealCases.impact.answer],"支援係は受取率と、会場に来る距離や配送料も見る"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-impact"},
+  ]},
+ 'workshop-count-the-votes-without-revealing-an-individual-answer':{region:'workshop',title:"個人の回答と町全体の傾向を分けられました",goal:"一人の報告から分かることと、報告を集めて分かることを比べ、繰り返し集める影響を確かめましょう。",person:'lira',
+  endingAlt:"調査の係が、個人の回答を入れたふた付きの箱を残し、集計用の札を器に集めています。",
+  intro:"町は希望する配達時間の調査を行います。各人が正直に答える確率と答えを逆にする確率を決め、元の答えを送らずに、全体の傾向を調べます。",
+  lesson:"無作為化応答では、実際の答えが違っても同じ報告が届く確率があり、その比を抑えて個人についての推測を制限します。同じ答えの報告を追加すると、プライバシーの費用も重なります。",
+  scenarios:[
+   {...scenario("「はい」という報告が一つ届いたとき、元の答えについて何が言えますか？",privateSurveyResponsesCases.random.choices,[privateSurveyResponsesCases.random.answer],"各人が自分の札を投函する前に結果を無作為に変える"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-random"},
+   {...scenario("個人の回答の推測と、町全体の傾向を推定する仕事をどう区別しますか？",privateSurveyResponsesCases.odds.choices,[privateSurveyResponsesCases.odds.answer],"個人を見た場合と、全体の傾向を推定する場合を分ける"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-odds"},
+   {...scenario("同じ人から独立に二回公開したとき、推測できる範囲はどう変わりますか？",privateSurveyResponsesCases.repeated.choices,[privateSurveyResponsesCases.repeated.answer],"同じ回答について、独立な報告を二回公開する"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-repeated"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
