@@ -1,3 +1,4 @@
+import {robotPlatformChoice} from "./workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move.js";
 import {mobileAsynchronousNoticeCallbacks} from "./workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close.js";
 import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
 import {mobileAugmentedRealityGuidance} from "./workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide.js";
@@ -14693,6 +14694,14 @@ export const newEntrances={
    {...scenario("西の返事が先に来て、その後に東の返事が来ました。何を見せますか？",mobileAsynchronousNoticeCallbacks.observe.choices,[mobileAsynchronousNoticeCallbacks.observe.answer],"順番の違う応答"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-observe"},
    {...scenario("今の依頼が失敗する場合と、画面を閉じた後に結果が来る場合をどう扱いますか？",mobileAsynchronousNoticeCallbacks.review.choices,[mobileAsynchronousNoticeCallbacks.review.answer],"成功、失敗と画面を離れた後"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-review"},
    {...scenario("試験を毎回同じ条件で行うには何を使いますか？",mobileAsynchronousNoticeCallbacks.apply.choices,[mobileAsynchronousNoticeCallbacks.apply.answer],"到着の順を決められる試験"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-apply"},
+  ]},
+ 'workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move':{region:'workshop',title:"じっと働く腕と、道を動ける車を仕事に合わせて選ぼう",goal:"作業場所、必要な動き、使える機器を対応づけます。",person:'lira',
+  endingAlt:"工房には、机の上に取り付ける腕と、平らな床を動く小さな車があります。印を調べるだけの据置きの道具もあります。",
+  intro:"工房には、机の上に取り付ける腕と、平らな床を動く小さな車があります。印を調べるだけの据置きの道具もあります。",
+  lesson:"ロボットの基盤には、据置きの腕や車輪で動く車、観測を主にする機器などがあります。作業に必要な動きと範囲、測定や動く部品、安全に使える条件を確認します。",
+  scenarios:[
+   {...scenario("同じ場所で箱を一つずつ持ち上げる作業と、棚まで札を運ぶ作業にどの機器を使いますか？",robotPlatformChoice.observe.choices,[robotPlatformChoice.observe.answer],"場所と必要な動き"),operationTrial:"fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-observe"},
+   {...scenario("小さな車を別の床でも使いたいとき、何を確認しますか？",robotPlatformChoice.review.choices,[robotPlatformChoice.review.answer],"選んだ基盤の条件"),operationTrial:"fpl-workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

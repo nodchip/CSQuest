@@ -3707,7 +3707,7 @@ SPD-Mobile:学習成果:KA Core:2,SPD,SPD-Mobile,学習成果,KA Core,2,位置�
 SPD-Mobile:学習成果:KA Core:3,SPD,SPD-Mobile,学習成果,KA Core,3,センサーデータの遠隔記録,ゲーム内の代替評価を検証済み,架空の計測を収集・保管し、遠隔の受付へ組として送り、受理と再送重複を区別,coverage-spd-mobile.md,38,原典照合結果は監査記録参照
 SPD-Mobile:学習成果:KA Core:4,SPD,SPD-Mobile,学習成果,KA Core,4,電話・メッセージアプリ,ゲーム内の代替評価を検証済み,明示的な通話確認と、メッセージの識別子・受理・到達・再送の模型を組む,coverage-spd-mobile.md,39,原典照合結果は監査記録参照
 SPD-Mobile:学習成果:KA Core:5,SPD,SPD-Mobile,学習成果,KA Core,5,ネイティブと共通開発の長短,ゲーム内の代替評価を検証済み,時刻の説明と固有の通知について、共有する部品、プラットフォーム差、確認する費用を比較,coverage-spd-mobile.md,40,原典照合結果は監査記録参照
-SPD-Robot:トピック:KA Core:1,SPD,SPD-Robot,トピック,KA Core,1,ロボットのプラットフォームと機器の種類,部分,依頼691で架空の車輪型・飛行型と観測器を比較。実際の機器全般は未確認。,coverage-spd-robot.md,11,原典照合結果は監査記録参照
+SPD-Robot:トピック:KA Core:1,SPD,SPD-Robot,トピック,KA Core,1,ロボットのプラットフォームと機器の種類,検証済み,据置き、関節の腕、車輪付きなどの機器を作業、移動範囲、制御部と結びつける,coverage-spd-robot.md,11,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:2,SPD,SPD-Robot,トピック,KA Core,2,センサー、組込み計算、動作器,部分,依頼28・690・691で観測と移動の固定模型を操作。実機の計算・信号処理は扱わない。,coverage-spd-robot.md,12,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:3,SPD,SPD-Robot,トピック,KA Core,3,ロボット用言語とライブラリ,部分,依頼690で Python と rclpy、C++ と rclcpp の組を選ぶ。実言語・ライブラリの利用や一般のロボット用言語は未評価。,coverage-spd-robot.md,13,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:4,SPD,SPD-Robot,トピック,KA Core,4,ロボットのソフトウェア構成,部分,依頼690で送信・購読の名前と型、目的に応じたトピック・サービス・アクションの選択を扱う。実際の ROS 実装や構成全般は未評価。,coverage-spd-robot.md,14,原典照合結果は監査記録参照

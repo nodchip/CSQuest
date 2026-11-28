@@ -149,7 +149,8 @@ const chains={
   ['curriculum-sec-forensics'],
   ['curriculum-sec-governance'],
   ['curriculum-spd-web'],
-  ['curriculum-spd-mobile']
+  ['curriculum-spd-mobile'],
+  ['curriculum-spd-robot']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
