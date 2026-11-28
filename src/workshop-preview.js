@@ -1,3 +1,4 @@
+import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
@@ -5319,6 +5320,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-different-machines-share-the-work-within":{button:'workshop-let-different-machines-share-the-work-trial',label:"同時に計算できる条件を選ぶ",success:"値を待つ計算と独立した計算を見分けられました。",run:differentMachinesShareWork.within.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-different-machines-share-the-work-compiler":{button:'workshop-let-different-machines-share-the-work-trial',label:"Clangの診断と検査結果を読み解く",success:"実行した条件に合った説明を選べました。",run:differentMachinesShareWork.compiler.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-different-machines-share-the-work-across":{button:'workshop-let-different-machines-share-the-work-trial',label:"二つの台に仕事を割り当てる",success:"必要な値を待ってから結果を受け取れました。",run:differentMachinesShareWork.across.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-different-machines-share-the-work-decision":{button:'workshop-let-different-machines-share-the-work-trial',label:"転送や待ちを含めて判断する",success:"工房の二つの台を、注文に合わせて使い分けられました。",run:differentMachinesShareWork.decision.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-machines-through-the-ages-eras":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"四つの記録の順番を選ぶ",success:"古い記録から順に展示できました。",run:machinesThroughTheAges.eras.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-machines-through-the-ages-chip":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"部品と集積方法の変化を説明する",success:"一つのチップにまとめる工夫を見分けられました。",run:machinesThroughTheAges.chip.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-machines-through-the-ages-systems":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"構成ごとの目的を比べる",success:"装置のまとめ方と目的を区別できました。",run:machinesThroughTheAges.systems.run,draw:drawNoticeLogicTable},

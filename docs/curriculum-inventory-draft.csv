@@ -814,7 +814,7 @@ AR-Logic:トピック:KA Core:5b,AR,AR-Logic,トピック,KA Core,5b,ファン�
 AR-Logic:トピック:KA Core:5c,AR,AR-Logic,トピック,KA Core,5c,エネルギー・電力,検証済み,容量と活動率を固定し、電圧と周波数がCMOSの動的電力へ与える効果を算出。平均電力と動作時間からエネルギーを比較。,coverage-ar-logic.md,20,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:5d,AR,AR-Logic,トピック,KA Core,5d,光速,検証済み,正確な真空中の光速を出典にし、固定の媒体を0.60cと仮定して片道・往復時間と期限を比較。,coverage-ar-logic.md,21,原典照合結果は監査記録参照
 AR-Logic:学習成果:KA Core:1,AR,AR-Logic,学習成果,KA Core,1,真空管から VLSI、大型計算機から大規模構成への発展,ゲーム内の代替評価を検証済み,ENIAC、System/360、Intel 386、倉庫規模の設計を年代と目的で照合し、集積の変化と構成規模・互換性・協調の変化を区別。,coverage-ar-logic.md,27,原典照合結果は監査記録参照
-AR-Logic:学習成果:KA Core:2,AR,AR-Logic,学習成果,KA Core,2,異種構成要素の内外での並列性と依存関係,部分,158で２命令の依存、162で SIMD・MIMD を比較。異種構成全体と自由な説明は未評価。,coverage-ar-logic.md,28,原典照合結果は監査記録参照
+AR-Logic:学習成果:KA Core:2,AR,AR-Logic,学習成果,KA Core,2,異種構成要素の内外での並列性と依存関係,ゲーム内の代替評価を検証済み,CPU内のSIMDと直前出力に依存するループを実コンパイラーで比較し、CPUとGPU間での入力、計算、返却の依存・独立作業・待機を固定選択で評価。,coverage-ar-logic.md,28,原典照合結果は監査記録参照
 AR-Logic:学習成果:KA Core:3,AR,AR-Logic,学習成果,KA Core,3,並列性と電力消費の関係,ゲーム内の代替評価を検証済み,既存の短い準備・長い準備で稼動台数を比較し、速度・電力・総エネルギー、期限と上限を両立できない場合を判断。,coverage-ar-logic.md,29,原典照合結果は監査記録参照
 AR-Logic:学習成果:KA Core:4,AR,AR-Logic,学習成果,KA Core,4,ALU・レジスタ・CPU・メモリの基本要素を設計,ゲーム内の代替評価を検証済み,ALUの加算とAND、レジスタ、PC、棚の書き込み先を選び、固定の命令列で接続結果を照合。,coverage-ar-logic.md,30,原典照合結果は監査記録参照
 AR-Logic:学習成果:KA Core:5,AR,AR-Logic,学習成果,KA Core,5,簡単なコンピューターの構成要素を評価,ゲーム内の代替評価を検証済み,別のHDLに対する時系列SAT検査で、加算直前の状態と繰上がり、保存と分岐の後のPC、作業レジスタ、棚2の値を確認。,coverage-ar-logic.md,31,原典照合結果は監査記録参照

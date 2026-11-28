@@ -1,3 +1,4 @@
+import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
@@ -6879,6 +6880,16 @@ export const newEntrances={
    {...scenario("部品の作り方には、どんな変化がありましたか？",machinesThroughTheAges.chip.choices,[machinesThroughTheAges.chip.answer],"取り付ける部品と、一つのチップにまとめられる回路を比べます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-chip"},
    {...scenario("互換性のある機種と、多数の計算機が協調する構成の違いは何ですか？",machinesThroughTheAges.systems.choices,[machinesThroughTheAges.systems.answer],"機械同士で何を共有するか、どんな仕事をするかを見ます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-systems"},
    {...scenario("この四つの資料から、何を展示の説明に書けますか？",machinesThroughTheAges.evidence.choices,[machinesThroughTheAges.evidence.answer],"資料に示された例と、全体の傾向としては確かめていないことを分けます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-evidence"},
+  ]},
+ 'workshop-let-different-machines-share-the-work':{region:'workshop',title:"違う計算台に仕事を分ける",goal:"同時に進められる計算を見つけ、CPUとGPUの間で結果を渡す時刻を決めよう。",person:'lira',
+  endingAlt:"工房の人々が直列に動く計算台と並んだ石板の計算台を仕分け、受け渡し用の台を用意している。",
+  intro:"工房には、一つずつ指示を出す台と、同じ計算をたくさんの石板に行う台があります。同時に計算できる注文を仕分け、別の台へ移すときに必要な順番を取り決めましょう。",
+  lesson:"SIMDでは一つの命令で複数の値を処理します。直前の結果を使う計算では、その結果を受け取る順番を守る必要があります。CPUとGPUでも独立した仕事は重ねて進められます。受け渡した結果を使うには、計算と転送の完了を待ちます。",
+  scenarios:[
+   {...scenario("どの計算なら、値を四つずつまとめて進められますか？",differentMachinesShareWork.within.choices,[differentMachinesShareWork.within.answer],"一つ前に出した値が必要かを調べます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-within"},
+   {...scenario("出力された命令と試した値から何が分かりますか？",differentMachinesShareWork.compiler.choices,[differentMachinesShareWork.compiler.answer],"命令が何個の値に対応し、出力をどう確かめたか見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-compiler"},
+   {...scenario("CPUとGPUは何を同時に進められますか？",differentMachinesShareWork.across.choices,[differentMachinesShareWork.across.answer],"別の注文を準備する場所と、最初の注文の集計を始める時刻を見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-across"},
+   {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"GPUを使うときは、値の受け渡しも時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
