@@ -1,3 +1,4 @@
+import {WorkshopVisualizationEvaluation} from "./workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers.js";
 import {WorkshopGestaltAccess} from "./workshop-group-a-chart-without-making-color-the-only-way-to-read-it.js";
 import {WorkshopOpticsAndColor} from "./workshop-follow-light-through-the-eye-and-compare-color-luminance.js";
 import {WorkshopHighDimensionalViews} from "./workshop-reduce-many-measurements-and-read-them-with-parallel-axes.js";
@@ -10946,6 +10947,16 @@ export const newEntrances={
    {...scenario("何が一つのまとまりに見えるかをどう考えますか？",WorkshopGestaltAccess.group.choices,[WorkshopGestaltAccess.group.answer],"同じ物を並べても、まとまりが変わる"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-group"},
    {...scenario("色に頼らず通れる道を見分けるにはどうしますか？",WorkshopGestaltAccess.codes.choices,[WorkshopGestaltAccess.codes.answer],"二つの道の状態を掲示する"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-codes"},
    {...scenario("利用する人の読み方をどれで試しますか？",WorkshopGestaltAccess.read.choices,[WorkshopGestaltAccess.read.answer],"別の読み方で図を確認する"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-read"},
+  ]},
+ 'workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers':{region:'workshop',title:"数が正しく伝わる図を作り、読みやすさの試し方を決めた",goal:"図の目的と表示を選び、二枚を同じ課題で比較する手順を決めてください。",person:'lira',
+  endingAlt:"倉の量を示す二枚の図を村人が見比べ、記録係が回答を数える様子",
+  intro:"町は西と東の倉にある量を伝えます。差を強く見せる図と、量をそのまま比べる図で、利用者の答えが変わるか確かめます。",
+  lesson:"可視化は、見る人が答えたい問いに合わせて設計します。軸と長さで同じ値の見え方が変わるため、伝えたい量や変化を確かめ、実際の課題と読み手に合わせて評価します。",
+  scenarios:[
+   {...scenario("三つの相手に、どんな図を使いますか？",WorkshopVisualizationEvaluation.purpose.choices,[WorkshopVisualizationEvaluation.purpose.answer],"同じ記録でも、見たいことが違う"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-purpose"},
+   {...scenario("棒の始まりを45にすると、量の見え方はどう変わりますか？",WorkshopVisualizationEvaluation.axes.choices,[WorkshopVisualizationEvaluation.axes.answer],"同じ二つの量を棒の長さで比べる"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-axes"},
+   {...scenario("二枚の図が役に立つか、どう調べますか？",WorkshopVisualizationEvaluation.evaluate.choices,[WorkshopVisualizationEvaluation.evaluate.answer],"どちらが読みやすいか、同じ仕事で確かめる"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-evaluate"},
+   {...scenario("試験で分かった結果をどこまで伝えますか？",WorkshopVisualizationEvaluation.result.choices,[WorkshopVisualizationEvaluation.result.answer],"試した結果を別の用途に広げる前に考える"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-result"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
