@@ -3601,10 +3601,10 @@ SPD-Embedded:トピック:KA Core:3h,SPD,SPD-Embedded,トピック,KA Core,3h,�
 SPD-Embedded:トピック:KA Core:4,SPD,SPD-Embedded,トピック,KA Core,4,組込みプログラミング,検証済み,起動時の初期化・繰り返す状態遷移・決まった時点での観測・出力を構成,coverage-spd-embedded.md,23,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:5-本体,SPD,SPD-Embedded,トピック,KA Core,5-本体,ハードとソフトのリアルタイムシステムの比較,検証済み,締切違反の許容とサービス価値の差、最悪時間と平均の違いで設計を選ぶ,coverage-spd-embedded.md,24,原典照合結果は監査記録参照・番号を要確認
 SPD-Embedded:トピック:KA Core:5a,SPD,SPD-Embedded,トピック,KA Core,5a,適時性,検証済み,測る時点から結果の完了までを数え、締切内かを判断,coverage-spd-embedded.md,25,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:5b,SPD,SPD-Embedded,トピック,KA Core,5b,時刻の同期とスケジューリング,部分,依頼133で２仕事の順序、420で相対待機と基準時刻に基づく周期・超過時の固定例を操作。時計の同期や一般のスケジューリングは未対応,coverage-spd-embedded.md,26,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:5c,SPD,SPD-Embedded,トピック,KA Core,5c,優先順位,部分,依頼134で固定した優先度逆転と優先度継承を操作。一般の優先度設計は未対応,coverage-spd-embedded.md,27,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:5b,SPD,SPD-Embedded,トピック,KA Core,5b,時刻の同期とスケジューリング,検証済み,共通の時点、周期・締切、独立した時計のずれ、時間順の検査を選ぶ,coverage-spd-embedded.md,26,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:5c,SPD,SPD-Embedded,トピック,KA Core,5c,優先順位,検証済み,短い周期の固定優先で実行の順を確認し、より低い優先が待つ場合を比較,coverage-spd-embedded.md,27,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:5d,SPD,SPD-Embedded,トピック,KA Core,5d,遅延,検証済み,読取り2ms・計算3ms・出力1〜4msの合計と期限を比較,coverage-spd-embedded.md,28,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:5e,SPD,SPD-Embedded,トピック,KA Core,5e,実行時間の揺らぎ,部分,依頼420で仕事時間の違いが開始間隔に与える影響と周期を超過した場合を操作。割込み、実測や一般的な解析は未対応,coverage-spd-embedded.md,29,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:5e,SPD,SPD-Embedded,トピック,KA Core,5e,実行時間の揺らぎ,検証済み,起動・完了の予定と実測の差・ばらつき、期限と別の制約として扱う,coverage-spd-embedded.md,29,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:6,SPD,SPD-Embedded,トピック,KA Core,6,リアルタイム資源管理,部分,依頼133・134の固定されたスケジュールのみ。一般の資源管理は未対応,coverage-spd-embedded.md,30,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7a,SPD,SPD-Embedded,トピック,KA Core,7a,変数とメモリ位置の対応,部分,依頼197で値を箱に写す模型のみ。実際のアドレスへの配置は未対応,coverage-spd-embedded.md,31,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:7b,SPD,SPD-Embedded,トピック,KA Core,7b,共有メモリ,部分,依頼179で同一・別プロセスの共有状態を比較。組込み特有の共有と実装は未対応,coverage-spd-embedded.md,32,原典照合結果は監査記録参照
@@ -3622,7 +3622,7 @@ SPD-Embedded:学習成果:KA Core:5,SPD,SPD-Embedded,学習成果,KA Core,5,組�
 SPD-Embedded:学習成果:KA Core:6,SPD,SPD-Embedded,学習成果,KA Core,6,要件に合うアーキテクチャの評価,ゲーム内の代替評価を検証済み,周期的なフィルターと変わる制御を、遅れ・実行する量・更新・接続の条件で比較,coverage-spd-embedded.md,49,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:7,SPD,SPD-Embedded,学習成果,KA Core,7,ハードウェアとやりとりし制御するソフトウェアの設計・開発,ゲーム内の代替評価を検証済み,有効な信号と無効時の状態、余裕のある境目、変化と確認の模型を組む,coverage-spd-embedded.md,50,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:8,SPD,SPD-Embedded,学習成果,KA Core,8,リアルタイムシステムの設計手法,ゲーム内の代替評価を検証済み,時間の要求、処理の内訳、最悪側の対策と境界の試験を構成,coverage-spd-embedded.md,51,原典照合結果は監査記録参照
-SPD-Embedded:学習成果:KA Core:9,SPD,SPD-Embedded,学習成果,KA Core,9,リアルタイムスケジューリングとスケジュール可能性の評価,部分,依頼133で２仕事の３刻、757で周期４・６の仕事を12刻にわたり比較。一般の到着や実行時間での解析は未評価,coverage-spd-embedded.md,52,原典照合結果は監査記録参照
+SPD-Embedded:学習成果:KA Core:9,SPD,SPD-Embedded,学習成果,KA Core,9,リアルタイムスケジューリングとスケジュール可能性の評価,ゲーム内の代替評価を検証済み,独立な二つの周期作業を20msまたは12ms進め、使用率と期限違反を評価,coverage-spd-embedded.md,52,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:10,SPD,SPD-Embedded,学習成果,KA Core,10,時間制約・性質の形式仕様と検証の評価,部分,依頼439で通知から１刻または２刻以内の応答という仕様を選び、通知が１回または２回の有限記録を判定。記録１件の判定であり、仕様の自由な構築、全実行の検証や実機の保証は未対応,coverage-spd-embedded.md,53,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:1a,SPD,SPD-Game,トピック,KA Core,1a,ゲームプラットフォームの発展,未照合,個別の歴史と発展の教材を確認する必要がある。,coverage-spd-game.md,9,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:1b,SPD,SPD-Game,トピック,KA Core,1b,代表的なゲームプラットフォーム,部分,117で携帯・据置・ブラウザー向けの架空の提供方法を比較。実製品や配信方式全般は未評価。,coverage-spd-game.md,10,原典照合結果は監査記録参照

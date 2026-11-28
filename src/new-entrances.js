@@ -1,3 +1,4 @@
+import {embeddedFixedPrioritySchedule} from "./workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter.js";
 import {endToEndRealTimeBudget} from "./workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget.js";
 import {embeddedAdapterDebugging} from "./workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value.js";
 import {embeddedDutyCycleAndSynchronization} from "./workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings.js";
@@ -14882,6 +14883,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("読取り２、計算３、出力１〜４msとすると、８msの厳しい締切を守れますか？",endToEndRealTimeBudget.observe.choices,[endToEndRealTimeBudget.observe.answer],"一つの合図の反応時間"),operationTrial:"fpl-workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget-observe"},
    {...scenario("遅れた時の影響が違う温度表示は、どんな検査を加えますか？",endToEndRealTimeBudget.review.choices,[endToEndRealTimeBudget.review.answer],"用途ごとの締切"),operationTrial:"fpl-workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget-review"},
+  ]},
+ 'workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter':{region:'workshop',title:"繰り返す二つの仕事を並べ、期限に間に合うか調べよう",goal:"優先順位と開始時点を設定し、負荷を増やしたときと開始の揺れを確認します。",person:'lira',
+  endingAlt:"模型では、Aを４msごと、Bを５msごとに受け付けます。Aは１ms、Bは２msかかり、どちらも次の回が来るまでに終える必要があります。",
+  intro:"模型では、Aを４msごと、Bを５msごとに受け付けます。Aは１ms、Bは２msかかり、どちらも次の回が来るまでに終える必要があります。",
+  lesson:"周期で決まる仕事には、時刻の基準、優先順位、実行時間と締切を決めます。どの順に実行できるかを確かめ、始める時刻や処理時間の揺れも調べます。",
+  scenarios:[
+   {...scenario("同時に出た仕事は周期の短いAを先にし、途中でAが来ればAを先にします。初めの３msは何をしますか？",embeddedFixedPrioritySchedule.observe.choices,[embeddedFixedPrioritySchedule.observe.answer],"固定優先の処理"),operationTrial:"fpl-workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-observe"},
+   {...scenario("Aを周期３・実行２、Bを周期４・実行２にした場合と、Aの開始が回ごとに揺れる場合をどう調べますか？",embeddedFixedPrioritySchedule.review.choices,[embeddedFixedPrioritySchedule.review.answer],"詰まることと開始の揺れ"),operationTrial:"fpl-workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
