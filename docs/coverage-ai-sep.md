@@ -27,7 +27,7 @@
 | 3f | CS Core | 持続可能性 | 検証済み | 電力・時間・電力量を区別し、比較の機能と運用条件をそろえる |
 | 4 | KA Core | 別分野の追加 AI 応用 | 部分 | 1042で画像分類の研究結果を比較。異なる分野の実応用を一貫して定式化・評価する範囲は未確認。 |
 | 4a | KA Core | 異なる分野での問題設定と評価 | 未照合 | 追加の実応用は未確認。 |
-| 4a-i | KA Core | 追加応用の仕様不足への対処 | 未照合 | 異なる分野の実応用での対処は未確認。 |
+| 4a-i | KA Core | 追加応用の仕様不足への対処 | 検証済み | 実在の一世帯消費データを使う予測で、対象と単位・時点・利用目的を定義 |
 | 4b | KA Core | 追加応用のデータ入手・不足・品質 | 未照合 | 異なる分野の実応用は未確認。 |
 | 4b-i | KA Core | 追加応用の前処理 | 未照合 | 異なる分野の実応用は未確認。 |
 | 4b-ii | KA Core | 追加応用のデータの偏り | 未照合 | 異なる分野の実応用は未確認。 |
@@ -79,3 +79,5 @@
 操作、検証、評価の範囲は[使う記録を絞り、学習後の情報の扱いを確かめた](workshop-use-only-the-records-needed-and-protect-the-training-data-audit.md)を参照。
 
 操作、検証、評価の範囲は[人が見直せる運用と、電気を使う量を確かめた](workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-audit.md)を参照。
+
+操作、検証、評価の範囲は[一軒の、次の１時間の電力を予測する仕事を決めた](workshop-define-what-the-next-hours-power-forecast-must-answer-audit.md)を参照。

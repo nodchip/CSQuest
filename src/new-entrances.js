@@ -1,3 +1,4 @@
+import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
 import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
 import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
 import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
@@ -10435,6 +10436,15 @@ export const newEntrances={
    {...scenario("人の判断を支援する形で、誰に何を残しますか？",CouncilOversightAndEnergy.choice.choices,[CouncilOversightAndEnergy.choice.answer],"人に確認を頼む順番が提案された"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-choice"},
    {...scenario("監督を任せる人にどんな操作が必要ですか？",CouncilOversightAndEnergy.oversight.choices,[CouncilOversightAndEnergy.oversight.answer],"EU の AI 規則で高リスク AI の監督を扱う条文を読む"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-oversight"},
    {...scenario("二通りで使った電力量はいくつですか？",CouncilOversightAndEnergy.energy.choices,[CouncilOversightAndEnergy.energy.answer],"下書きの仕掛けが使う電気を比べる"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-energy"},
+  ]},
+ 'workshop-define-what-the-next-hours-power-forecast-must-answer':{region:'workshop',title:"一軒の、次の１時間の電力を予測する仕事を決めた",goal:"対象・時点・単位を決め、実際に使える入力と、間違いを測る方法を選んでください。",person:'lira',
+  endingAlt:"家の電力計を使い、次の１時間の灯りの備えを考える運転係",
+  intro:"町の電気を用意する係は、漠然と賢く電気を使いたいと考えていました。まずは公開された一軒の消費記録から、答えられる問いを決めます。",
+  lesson:"予測の目的は、対象、決める時刻、予測する範囲と単位を明らかにすると試せます。過去だけを使う基準と比べ、平均の誤差と困る向きの誤りを分けて見ます。",
+  scenarios:[
+   {...scenario("最初にどんな予測に絞りますか？",PowerForecastProblem.goal.choices,[PowerForecastProblem.goal.answer],"『電気をうまく使う』を予測の仕事にする"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-goal"},
+   {...scenario("予測時に使ってよい記録はどれですか？",PowerForecastProblem.features.choices,[PowerForecastProblem.features.answer],"時刻までに使える記録を決める"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-features"},
+   {...scenario("予測のずれを何で確かめますか？",PowerForecastProblem.cost.choices,[PowerForecastProblem.cost.answer],"灯を増やす時間を考える"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

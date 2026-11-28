@@ -1,3 +1,4 @@
+import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
 import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
 import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
 import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
@@ -5665,6 +5666,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-goal":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"同じ電気でも、対象と時間、出力の単位が違えば別の問いです。この記録で答えられる範囲を先に決めます。",run:PowerForecastProblem.goal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-features":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"前日や前週の同じ時刻を基準にできます。予測する時間の実測は正解として後から比較します。",run:PowerForecastProblem.features.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-cost":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"誤差の大きさと、間違う方向による影響を分けて確認します。",run:PowerForecastProblem.cost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-choice":{button:'workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-trial',label:"この判断を試す",success:"本人の申し出や新しい確認で、人が案を変えられることが重要です。",run:CouncilOversightAndEnergy.choice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-oversight":{button:'workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-trial',label:"この判断を試す",success:"高リスク AI に関する条文では、監督する人が理解し、必要に応じて介入できることを扱います。",run:CouncilOversightAndEnergy.oversight.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-energy":{button:'workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-trial',label:"この判断を試す",success:"平均の電力と時間を掛けると、この模型の電力量が分かります。負担を比べるときは、出力の条件や利用回数もそろえます。",run:CouncilOversightAndEnergy.energy.run,draw:drawNoticeLogicTable},
