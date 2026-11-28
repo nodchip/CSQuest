@@ -143,7 +143,8 @@ const chains={
   ['curriculum-se-formal'],
   ['curriculum-sec-foundations'],
   ['curriculum-sec-society'],
-  ['curriculum-sec-coding']
+  ['curriculum-sec-coding'],
+  ['curriculum-sec-crypto']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

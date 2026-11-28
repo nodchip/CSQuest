@@ -1,3 +1,4 @@
+import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
 import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
 import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
 import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
@@ -6056,6 +6057,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-observe":{button:'workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-trial',label:"この判断を試す",success:"数学の仮定、具体的な手順、人と道具の運用にはそれぞれ確認が必要です。",run:cryptographyThreeViews.observe.run,reference:cryptographyThreeViews.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-review":{button:'workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-trial',label:"この判断を試す",success:"方式を知られても秘密の鍵を保護して使えることを考えます。標準方式でも、使い方の検証が要ります。",run:cryptographyThreeViews.review.run,reference:cryptographyThreeViews.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-observe":{button:'workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-trial',label:"この判断を試す",success:"コード生成や最適化でも守る意味、出力、メモリと部品の条件があります。",run:safeCompilationReview.observe.run,reference:safeCompilationReview.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-review":{button:'workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-trial',label:"この判断を試す",success:"実行結果、変換ごとの規則、別部品の前提を組み合わせると根拠を増やせます。",run:safeCompilationReview.review.run,reference:safeCompilationReview.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe":{button:'workshop-compare-a-clang-static-finding-and-three-dynamic-observations-trial',label:"この判断を試す",success:"静的な道具は実行せずにコードの性質を調べます。動かして比べると修正の影響を確認できます。",run:clangStaticDynamicComparison.observe.run,reference:clangStaticDynamicComparison.observe.reference,draw:drawNoticeLogicTable},

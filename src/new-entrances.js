@@ -1,3 +1,4 @@
+import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
 import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
 import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
 import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
@@ -14058,6 +14059,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("手順を整理するとき、何が変わらない必要がありますか？",safeCompilationReview.observe.choices,[safeCompilationReview.observe.answer],"実行できる形への変換"),operationTrial:"fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-observe"},
    {...scenario("二つの版の六件が同じでした。他に何を確認したいですか？",safeCompilationReview.review.choices,[safeCompilationReview.review.answer],"この実行結果と追加の根拠"),operationTrial:"fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-review"},
+  ]},
+ 'workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key':{region:'workshop',title:"封印の決まりを調べられるようにし、鍵は別に守ろう",goal:"暗号を三つの観点から考え、あるべき秘密と検証の根拠を選びます。",person:'lira',
+  endingAlt:"工房では、手紙を隠すための封印の決まりを選びます。式の根拠、処理の手順、実際に相手を確認できる仕組みが必要です。",
+  intro:"工房では、手紙を隠すための封印の決まりを選びます。式の根拠、処理の手順、実際に相手を確認できる仕組みが必要です。",
+  lesson:"暗号では数学の仮定、アルゴリズムの手順、使う場面の設計を別々に確かめます。ケルクホフスの原理に従い、方式の秘密に頼らず、適切に管理した鍵と検証された実装を用います。",
+  scenarios:[
+   {...scenario("工房が暗号を採用するとき、三つの観点は何を調べますか？",cryptographyThreeViews.observe.choices,[cryptographyThreeViews.observe.answer],"根拠、手順、使い方"),operationTrial:"fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-observe"},
+   {...scenario("公開された封印の決まりと、工房だけが知る新案があります。何を使いますか？",cryptographyThreeViews.review.choices,[cryptographyThreeViews.review.answer],"秘密にするものと検証"),operationTrial:"fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
