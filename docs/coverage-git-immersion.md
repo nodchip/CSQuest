@@ -22,7 +22,7 @@
 | 6b | KA Core | 画像ベース VR | 部分 | 1177で固定視点パノラマ、889で複数画像と奥行きによる中間視点を扱う。実映像・一般の方法は未評価。 |
 | 6c | KA Core | 分岐映像 | 未照合 | 分岐映像の設計・再生は未確認。 |
 | 7 | KA Core | 通信を介する分散 VR と共同作業 | 部分 | 1178で２人が共有物を動かし、眼鏡ごとの状態配達と古い表示を比較。1179で３つの模型を組み合わせる。実通信と実機での協働は未評価。 |
-| 8 | KA Core | プレゼンスと没入に影響する要因 | 未照合 | 利用者体験と要因の評価は未確認。 |
+| 8 | KA Core | プレゼンスと没入に影響する要因 | 検証済み | 表示と入力の条件、装置の測定と主観、試す順の影響を分けて評価案を選ぶ |
 | 9 | KA Core | ３次元の操作 | 部分 | 1180で３軸の移動と方向の回転、二つの断面を操作。実機・連続的な操作・完全な姿勢は未評価。 |
 | 10 | KA Core | 医療・訓練・可視化等への応用 | 未照合 | 各応用の具体的な要件は未確認。 |
 | 11 | KA Core | 没入型アプリケーションの安全性 | 部分 | 1179で障害物と動物の架空の２場面を扱う。酔いや実環境での安全評価は未確認。 |
@@ -61,3 +61,5 @@
 依頼1180は [Microsoft の３軸の移動と回転](https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/advanced-hololens-emulator-and-mixed-reality-simulator-input)を参考に、依頼640の回転を使って格子内の物体の位置と矢印の方向を操作する。`tests/spatial-cargo-3d.test.js` は各格子・各移動の境界と壁、経路、回転・保存と達成を検査。連続的な衝突、完全な姿勢、実機操作や利用者評価は扱わない。
 
 操作、検証、評価の範囲は[現実に重なる景色と、仮想の景色を見比べよう](workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-audit.md)を参照。
+
+操作、検証、評価の範囲は[展示の中にいると感じる理由を調べよう](workshop-compare-two-exhibits-and-work-out-what-affects-presence-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {presenceExhibitionFactors} from "./workshop-compare-two-exhibits-and-work-out-what-affects-presence.js";
 import {museumRealityContinuum} from "./workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum.js";
 import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
 import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
@@ -11492,6 +11493,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの展示では、現実の部屋や机と計算した絵はどう関係していますか？",museumRealityContinuum.continuum.choices,[museumRealityContinuum.continuum.answer],"展示室で三つの見え方を切り替えます"),operationTrial:"fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-continuum"},
    {...scenario("同じ装置を使った二人の感想が違います。没入とプレゼンスをどう区別しますか？",museumRealityContinuum.experience.choices,[museumRealityContinuum.experience.answer],"同じ装置を二人が使ったときの記録"),operationTrial:"fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-experience"},
+  ]},
+ 'workshop-compare-two-exhibits-and-work-out-what-affects-presence':{region:'workshop',title:"展示の中にいると感じる理由を調べよう",goal:"装置の条件と体験の感想を比べ、どの条件を切り替えると理由を調べられるかを選びます。",person:'lira',
+  endingAlt:"二人の来場者が別の順序で立体の展示を試し、係が違いを記録する",
+  intro:"展示に入ったと感じる人もいれば、外から眺めていると感じる人もいます。工房は表示の条件を変え、違いの理由を調べます。",
+  lesson:"プレゼンスには、視野や解像度、追跡や反応の時間、動かした体と映像の関係、環境の出来事の自然さなどが関係します。条件の効果を調べるときは変える項目を決め、試す順や慣れの影響を減らし、装置の値、行動、主観の報告を集めます。",
+  scenarios:[
+   {...scenario("二つの展示で視野と遅れが違います。本人の感想の差から何が判断できますか？",presenceExhibitionFactors.factors.choices,[presenceExhibitionFactors.factors.answer],"訪れた人が手を伸ばしたときの展示"),operationTrial:"fpl-workshop-compare-two-exhibits-and-work-out-what-affects-presence-factors"},
+   {...scenario("反応の遅れと体験との関係を見たいとき、どう試しますか？",presenceExhibitionFactors.evaluate.choices,[presenceExhibitionFactors.evaluate.answer],"手の反応時間とプレゼンスを比べる試しの展示"),operationTrial:"fpl-workshop-compare-two-exhibits-and-work-out-what-affects-presence-evaluate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
