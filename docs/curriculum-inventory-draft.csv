@@ -717,7 +717,7 @@ AL-Strategies:トピック:CS Core:1a,AL,AL-Strategies,トピック,CS Core,1a,�
 AL-Strategies:トピック:CS Core:1b,AL,AL-Strategies,トピック,CS Core,1b,縮小統治,部分,56・88・96で縮小量が異なる固定例を操作。一般の分析は未評価。,coverage-al-strategies.md,11,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:CS Core:1b-i,AL,AL-Strategies,トピック,CS Core,1b-i,一定数ずつ縮小,検証済み,挿入ソートの未処理を一件ずつ減らし、その段階で掛かる仕事を確認する。,coverage-al-strategies.md,12,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b-ii,AL,AL-Strategies,トピック,CS Core,1b-ii,一定割合で縮小,検証済み,整列済み16札の二分探索で候補を半分程度にし、縮小回数との関係を調べる。,coverage-al-strategies.md,13,原典照合結果は監査記録参照
-AL-Strategies:トピック:CS Core:1b-iii,AL,AL-Strategies,トピック,CS Core,1b-iii,可変量で縮小,部分,96で互除法の固定例を操作。一般の分析は未評価。,coverage-al-strategies.md,14,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1b-iii,AL,AL-Strategies,トピック,CS Core,1b-iii,可変量で縮小,検証済み,余りで問題が可変に小さくなる互除法、共通約数の保存と停止条件を確認する。,coverage-al-strategies.md,14,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1c,AL,AL-Strategies,トピック,CS Core,1c,分割統治,部分,55・342で併合と分割木を操作。一般の手法比較は未評価。,coverage-al-strategies.md,15,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1d,AL,AL-Strategies,トピック,CS Core,1d,貪欲法,部分,09・32・110で経路・全域木・符号の固定例。一般の最適性の証明は未評価。,coverage-al-strategies.md,16,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1e,AL,AL-Strategies,トピック,CS Core,1e,変換統治,部分,165・337・694などで表現や問題の変換を扱う。一般の設計は未評価。,coverage-al-strategies.md,17,原典照合結果は監査記録参照・親子重複候補

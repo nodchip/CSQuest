@@ -1,3 +1,4 @@
+import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
@@ -8864,6 +8865,15 @@ export const newEntrances={
    {...scenario("挿入する方法で次の札を一枚入れます。未処理はどう変わりますか？",decreaseByConstantOrFactor.constant.choices,[decreaseByConstantOrFactor.constant.answer],"一枚ずつ正しい位置へ入れます。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-constant"},
    {...scenario("16枚から13を探します。比較した後、どうしますか？",decreaseByConstantOrFactor.factor.choices,[decreaseByConstantOrFactor.factor.answer],"どちらの範囲に13があるか、並びを使います。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-factor"},
    {...scenario("二つの方式の費用は、どう比べればよいですか？",decreaseByConstantOrFactor.contrast.choices,[decreaseByConstantOrFactor.contrast.answer],"減る量と、それぞれの一回の仕事を見ます。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-contrast"},
+  ]},
+ 'workshop-shorten-the-next-measuring-question-by-using-the-remainder':{region:'workshop',title:"二本の木を、余さずに同じ長さに区切れました",goal:"余った長さで問いを小さくし、同じ答えが残る理由を確かめよう。",person:'lira',
+  endingAlt:"工房の係が二本の木の長さを紐で測り、余った短い区間を次の比較に使っている。",
+  intro:"長さ112と42の木を同じ長さで区切ります。割って余った長さを使い、次に比べる二つの値を決めましょう。",
+  lesson:"ユークリッドの互除法では、二つの数を、短い方と割り算の余りの組に替えます。それぞれが持つ共通の約数は変わりません。減る量は割り算ごとに変わり、余りが0になったときに割った数が最大公約数です。",
+  scenarios:[
+   {...scenario("112と42から、次はどの組を調べますか？",euclidVariableDecrease.remainder.choices,[euclidVariableDecrease.remainder.answer],"112を42で割った余り28を使います。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-remainder"},
+   {...scenario("42と28で、元と同じ共通の長さを調べられるのはなぜですか？",euclidVariableDecrease.preserve.choices,[euclidVariableDecrease.preserve.answer],"112は42二本と余り28です。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-preserve"},
+   {...scenario("最後の余りが0です。答えはいくつですか？",euclidVariableDecrease.stop.choices,[euclidVariableDecrease.stop.answer],"0は止まる条件です。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-stop"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

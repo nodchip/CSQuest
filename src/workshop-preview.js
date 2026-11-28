@@ -1,3 +1,4 @@
+import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
@@ -5510,6 +5511,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-remainder":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"余りの大きさだけ次の問題を小さくする",success:"問いを小さくできました。",run:euclidVariableDecrease.remainder.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-preserve":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"縮小後も保つ約数を確認する",success:"同じ共通の区切りを探せることが分かりました。",run:euclidVariableDecrease.preserve.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-stop":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"終わる条件と答えを区別する",success:"共通の長さ14を得られました。",run:euclidVariableDecrease.stop.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-constant":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"一定数ずつ未処理を減らす",success:"一枚ずつ範囲を広げられました。",run:decreaseByConstantOrFactor.constant.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-factor":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"候補の大きさを一定割合で減らす",success:"残る場所を絞り込めました。",run:decreaseByConstantOrFactor.factor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-contrast":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"減る回数と一回の費用を区別する",success:"問題が小さくなる理由と仕事量が分かりました。",run:decreaseByConstantOrFactor.contrast.run,draw:drawNoticeLogicTable},
