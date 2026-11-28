@@ -3472,7 +3472,7 @@ SF-Evaluation:トピック:CS Core:4,SF,SF-Evaluation,トピック,CS Core,4,ア
 SF-Evaluation:トピック:CS Core:5,SF,SF-Evaluation,トピック,CS Core,5,オーダーの分析,検証済み,最悪回数を全対象で計算し、線形・対数・二乗の上限と、特定の入力・実時間との違いを選ぶ。,coverage-sf-evaluation.md,13,原典照合結果は監査記録参照
 SF-Evaluation:トピック:CS Core:6,SF,SF-Evaluation,トピック,CS Core,6,遅い経路と速い経路の分析,検証済み,同じ四読取りの配置による命中とミスを実行し、速い経路、取寄せ、長い経路の頻度と一回の費用を比べる。,coverage-sf-evaluation.md,14,原典照合結果は監査記録参照
 SF-Evaluation:トピック:CS Core:7,SF,SF-Evaluation,トピック,CS Core,7,ストールやミスの性能への影響,検証済み,命令の値が準備できるまでの停止、キャッシュミス、記憶装置からページを読むフォールトの追加費用を区別する。,coverage-sf-evaluation.md,15,原典照合結果は監査記録参照
-SF-Evaluation:トピック:KA Core:7,SF,SF-Evaluation,トピック,KA Core,7,定量評価を導く分析ツール,部分,依頼1097でブラウザーの時計と表示を使って固定探索の時間を記録・比較。汎用プロファイラーや実サービスの分析は未評価。,coverage-sf-evaluation.md,16,原典照合結果は監査記録参照
+SF-Evaluation:トピック:KA Core:7,SF,SF-Evaluation,トピック,KA Core,7,定量評価を導く分析ツール,検証済み,ブラウザーのUser Timingで区間、Node.jsのCPUプロファイラーの標本、用途に応じた他の計測の使い分けを比較する。,coverage-sf-evaluation.md,16,原典照合結果は監査記録参照
 SF-Evaluation:トピック:KA Core:8,SF,SF-Evaluation,トピック,KA Core,8,階層・負荷・プラットフォームと評価の難しさ,部分,依頼572で２種類の仕事の組成と機械を比較。実際の階層や評価設計は未評価。,coverage-sf-evaluation.md,17,原典照合結果は監査記録参照
 SF-Evaluation:トピック:KA Core:9,SF,SF-Evaluation,トピック,KA Core,9,マイクロベンチマークの落とし穴,部分,依頼572で未使用の計算の省略、測定の固定費と反復回数を固定模型で比較。実際の処理系・他の最適化や測定手法は未評価。,coverage-sf-evaluation.md,18,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:1,SF,SF-Evaluation,学習成果,CS Core,1,システムの構成要素と性能改善を説明,ゲーム内の代替評価を検証済み,命令の処理、パイプラインの待ち、記憶のミス、クロックが総時間に与える経路を選ぶ。,coverage-sf-evaluation.md,24,原典照合結果は監査記録参照
@@ -3480,7 +3480,7 @@ SF-Evaluation:学習成果:CS Core:2,SF,SF-Evaluation,学習成果,CS Core,2,指
 SF-Evaluation:学習成果:CS Core:3,SF,SF-Evaluation,学習成果,CS Core,3,ベンチマークの利用と限界を説明,ゲーム内の代替評価を検証済み,同じ入力と出力の照合、繰り返し、測定区間を選択し、条件の変化にそのまま適用できない結果を判断する。,coverage-sf-evaluation.md,26,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:4,SF,SF-Evaluation,学習成果,CS Core,4,アムダールの法則と限界を説明,ゲーム内の代替評価を検証済み,終わるまでの残り時間、費用、問題の規模の違いを読み、法則を使って比較できる条件を選ぶ。,coverage-sf-evaluation.md,27,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:5,SF,SF-Evaluation,学習成果,CS Core,5,簡単な計算や限界検討による概算,ゲーム内の代替評価を検証済み,６万件を６人と600人で分け、２刻の準備を含む一万刻と百刻の桁を選ぶ。任意の実務での見積りは評価外。,coverage-sf-evaluation.md,28,原典照合結果は監査記録参照
-SF-Evaluation:学習成果:CS Core:6,SF,SF-Evaluation,学習成果,CS Core,6,ツールで性能を測定・分析,部分,1097でブラウザーの時計を使って固定探索を実測し、順序・平均・分解能を比較。実サービスや一般のツール操作は未評価。,coverage-sf-evaluation.md,29,原典照合結果は監査記録参照
+SF-Evaluation:学習成果:CS Core:6,SF,SF-Evaluation,学習成果,CS Core,6,ツールで性能を測定・分析,ゲーム内の代替評価を検証済み,区間を選び、ブラウザーで実際に二つの時間を計測する。別のCPU標本から調査候補を選ぶ代替を行う。,coverage-sf-evaluation.md,29,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:KA Core:7,SF,SF-Evaluation,学習成果,KA Core,7,代表的なシステムの性能実験を設計・実施,未照合,実システムの実験は未確認。,coverage-sf-evaluation.md,30,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:KA Core:8,SF,SF-Evaluation,学習成果,KA Core,8,階層化システムのパラメータと性能の実験を設計,部分,依頼573は固定キャッシュ模型の配置と時間を比較。一般の実験設計や実測は未評価。,coverage-sf-evaluation.md,31,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:1,SF,SF-Foundations,トピック,CS Core,1,デジタル・アナログ、離散・連続,検証済み,水位計、定時観測、二状態のランプ、四段階記録で、指定時刻と値の集合を別軸で分類し、標本化と量子化を実行する。,coverage-sf-foundations.md,9,原典照合結果は監査記録参照

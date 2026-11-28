@@ -1,3 +1,4 @@
+import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
 import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
@@ -5225,6 +5226,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-listen-for-the-busy-step-purposes":{button:'workshop-listen-for-the-busy-step-trial',label:"経過時間とCPUの測り方を分ける",success:"知りたいことごとに道具を選びました。",run:workshopListenForTheBusyStepTrials.purposes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-listen-for-the-busy-step-measure":{button:'workshop-listen-for-the-busy-step-trial',label:"このブラウザーで二つの区間を測る",success:"記録した時間と結果を比べられました。",run:workshopListenForTheBusyStepTrials.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-listen-for-the-busy-step-profile":{button:'workshop-listen-for-the-busy-step-trial',label:"CPUの標本を数えて調べる場所を選ぶ",success:"CPUの仕事が集中した箇所を見つけました。",run:workshopListenForTheBusyStepTrials.profile.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-listen-for-the-busy-step-interpretation":{button:'workshop-listen-for-the-busy-step-trial',label:"時間と標本を合わせて原因を考える",success:"調査する場所と次に測る値を決められました。",run:workshopListenForTheBusyStepTrials.interpretation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-the-slow-path-paths":{button:'workshop-track-the-slow-path-trial',label:"近い棚の命中と取り寄せを数える",success:"速い経路と遅い経路を分けました。",run:workshopTrackTheSlowPathTrials.paths.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-the-slow-path-instructions":{button:'workshop-track-the-slow-path-trial',label:"命令の待ちを一回ずつ数える",success:"待ちに使う周期と正しい結果を照合しました。",run:workshopTrackTheSlowPathTrials.instructions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-the-slow-path-page":{button:'workshop-track-the-slow-path-trial',label:"必要なデータを探す層を選ぶ",success:"OSを使う遅い経路を見つけました。",run:workshopTrackTheSlowPathTrials.page.run,draw:drawNoticeLogicTable},

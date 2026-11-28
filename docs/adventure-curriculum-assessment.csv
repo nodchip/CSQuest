@@ -2066,3 +2066,5 @@ SF-Evaluation:学習成果:CS Core:4,workshop-the-work-that-cannot-be-shared,検
 SF-Evaluation:トピック:CS Core:5,workshop-how-much-more-work,検証済み,最悪回数を全対象で計算し、線形・対数・二乗の上限と、特定の入力・実時間との違いを選ぶ。,docs/workshop-how-much-more-work-audit.md,tests/workshop-how-much-more-work.test.js,実装時の教材照合
 SF-Evaluation:トピック:CS Core:6,workshop-track-the-slow-path,検証済み,同じ四読取りの配置による命中とミスを実行し、速い経路、取寄せ、長い経路の頻度と一回の費用を比べる。,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,実装時の教材照合
 SF-Evaluation:トピック:CS Core:7,workshop-track-the-slow-path,検証済み,命令の値が準備できるまでの停止、キャッシュミス、記憶装置からページを読むフォールトの追加費用を区別する。,docs/workshop-track-the-slow-path-audit.md,tests/workshop-track-the-slow-path.test.js,実装時の教材照合
+SF-Evaluation:トピック:KA Core:7,workshop-listen-for-the-busy-step,検証済み,ブラウザーのUser Timingで区間、Node.jsのCPUプロファイラーの標本、用途に応じた他の計測の使い分けを比較する。,docs/workshop-listen-for-the-busy-step-audit.md,tests/workshop-listen-for-the-busy-step.test.js,実装時の教材照合
+SF-Evaluation:学習成果:CS Core:6,workshop-listen-for-the-busy-step,検証済み,区間を選び、ブラウザーで実際に二つの時間を計測する。別のCPU標本から調査候補を選ぶ代替を行う。,docs/workshop-listen-for-the-busy-step-audit.md,tests/workshop-listen-for-the-busy-step.test.js,実装時の教材照合

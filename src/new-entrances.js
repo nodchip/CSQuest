@@ -1,3 +1,4 @@
+import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
 import {workshopTrackTheSlowPathTrials} from "./workshop-track-the-slow-path.js";
 import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
@@ -5844,6 +5845,16 @@ export const newEntrances={
    {...scenario("前の命令の結果を使うとき、待つか値をすぐ渡すとどう変わりますか？",workshopTrackTheSlowPathTrials.instructions.choices,[workshopTrackTheSlowPathTrials.instructions.answer],"どの方法でも、正しい青の値が出たか確かめます。"),operationTrial:"fpl-workshop-track-the-slow-path-instructions"},
    {...scenario("キャッシュにないだけの時と、ページが主記憶にない時はどう違いますか？",workshopTrackTheSlowPathTrials.page.choices,[workshopTrackTheSlowPathTrials.page.answer],"値を書いた場所が、今どの層で使えるか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-page"},
    {...scenario("千件のうち一件しかない遅い経路も、全体に影響しますか？",workshopTrackTheSlowPathTrials.cost.choices,[workshopTrackTheSlowPathTrials.cost.answer],"回数だけでなく、一件の費用を掛けます。"),operationTrial:"fpl-workshop-track-the-slow-path-cost"},
+  ]},
+ 'workshop-listen-for-the-busy-step':{region:'workshop',title:"二つの道具で、工房の装置が時間を使う場所を調べる",goal:"待ち時間を測る方法と、CPUで動いていた関数を調べる方法を使おう。",person:'lira',
+  endingAlt:"工房の係が、機械のどの部品が長く動いていたか測定の道具で見る。",
+  intro:"装置は板の加工と、加工した板の集計をします。どちらに時間がかかったか、全体にかかる時間だけでは分かりません。装置の二つの区間を測り、CPUでどの関数が動いていたかを記録した結果と照らし合わせてください。",
+  lesson:"時間を測る道具は、処理の始めと終わりから経過時間を知るのに使います。CPUプロファイラーは、一定間隔で実行場所を記録し、時間を占める処理を探します。待ちの時間を含むか、短い仕事を観察できるかは道具によって異なります。",
+  scenarios:[
+   {...scenario("待つ長さと、CPUを多く使った場所をどう調べますか？",workshopListenForTheBusyStepTrials.purposes.choices,[workshopListenForTheBusyStepTrials.purposes.answer],"二つの問いで残したい記録が違います。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-purposes"},
+   {...scenario("板の処理と集計の長さを分けて測るにはどうしますか？",workshopListenForTheBusyStepTrials.measure.choices,[workshopListenForTheBusyStepTrials.measure.answer],"二つの区間に境目を置きます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-measure"},
+   {...scenario("CPUの標本の表から、先に調べる処理はどれですか？",workshopListenForTheBusyStepTrials.profile.choices,[workshopListenForTheBusyStepTrials.profile.answer],"どの関数で実行が見えたかを比べます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-profile"},
+   {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"CPUが働く時間と、機械が待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
