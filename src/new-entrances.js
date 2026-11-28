@@ -1,3 +1,4 @@
+import {WorkshopScalarField} from "./workshop-display-a-scalar-field-and-find-where-it-crosses-one-value.js";
 import {WorkshopGeospatialValues} from "./workshop-choose-a-map-projection-and-a-rate-that-matches-the-question.js";
 import {WorkshopTextFormats} from "./workshop-compare-word-rates-and-select-formats-that-preserve-the-data.js";
 import {WorkshopVisualizationAccuracy} from "./workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points.js";
@@ -10886,6 +10887,15 @@ export const newEntrances={
    {...scenario("同じ30度の二つの区間は、地図でも同じ長さですか？",WorkshopGeospatialValues.projection.choices,[WorkshopGeospatialValues.projection.answer],"同じ緯度差を二種類の地図で見比べる"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-projection"},
    {...scenario("面積と角度を調べる場合、どんな投影が向きますか？",WorkshopGeospatialValues.use.choices,[WorkshopGeospatialValues.use.answer],"広さを比べたい場合と、向きを見たい場合"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-use"},
    {...scenario("地域に色を付けるなら、何を表示しますか？",WorkshopGeospatialValues.rate.choices,[WorkshopGeospatialValues.rate.answer],"地域に色を塗る前に、比較したい値を選ぶ"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-rate"},
+  ]},
+ 'workshop-display-a-scalar-field-and-find-where-it-crosses-one-value':{region:'workshop',title:"測定の間を補い、同じ値になる線と面を調べた",goal:"場所に一つの値を置き、測った点の間を補って線や面が通る位置を求めてください。",person:'lira',
+  endingAlt:"温度の違いを置いた床の図と、同じ温度でつながる高さの断面を調べる職人",
+  intro:"工房の床と部屋で温度を測りました。測った点が離れていても、同じ温度になりそうな線や面を見たいそうです。",
+  lesson:"スカラー場は、２次元や３次元の場所に一つずつ値を持ちます。決まった値の線や面は、観測点の間を補って見つけられます。補った場所には測定とは別の仮定があります。",
+  scenarios:[
+   {...scenario("床や部屋の温度にはどんな表現を使いますか？",WorkshopScalarField.field.choices,[WorkshopScalarField.field.answer],"場所によって変わる一つの測定値"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-field"},
+   {...scenario("値５は二地点の間のどこですか？",WorkshopScalarField.edge.choices,[WorkshopScalarField.edge.answer],"二つの点の間に、同じ値の境目を置く"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-edge"},
+   {...scenario("高さの断面と、値５の面をどう区別しますか？",WorkshopScalarField.surface.choices,[WorkshopScalarField.surface.answer],"部屋の二つの高さの測定を見る"),operationTrial:"fpl-workshop-display-a-scalar-field-and-find-where-it-crosses-one-value-surface"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1901,7 +1901,7 @@ GIT-Visualization:トピック:KA Core:2,GIT,GIT-Visualization,トピック,KA C
 GIT-Visualization:トピック:KA Core:2a,GIT,GIT-Visualization,トピック,KA Core,2a,統計的可視化,検証済み,折れ線、散布図、ヒストグラム、棒の役割を対応し区間を集計,coverage-git-visualization.md,11,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:2b,GIT,GIT-Visualization,トピック,KA Core,2b,テキスト可視化,検証済み,回数と正規化した頻度の表示、前後の文で意味を確認する方法を選ぶ,coverage-git-visualization.md,12,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:2c,GIT,GIT-Visualization,トピック,KA Core,2c,地理空間可視化,検証済み,同じ緯度区間の異なる投影と面積・角度、コロプレス図の分母を判断,coverage-git-visualization.md,13,原典照合結果は監査記録参照
-GIT-Visualization:トピック:KA Core:2d,GIT,GIT-Visualization,トピック,KA Core,2d,２・３次元スカラー場,部分,721で４×４の値を濃淡と数値で表示し、２つのしきい値の範囲を選択。補間・３次元や一般のデータは未評価。,coverage-git-visualization.md,14,原典照合結果は監査記録参照
+GIT-Visualization:トピック:KA Core:2d,GIT,GIT-Visualization,トピック,KA Core,2d,２・３次元スカラー場,検証済み,位置と単一値、格子上の補間、断面・等値線・等値面を判断,coverage-git-visualization.md,14,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:2e,GIT,GIT-Visualization,トピック,KA Core,2e,ベクトル場,部分,1162で３つの２次元場の矢印の長さと粒のオイラー近似を比較。一般のベクトル場や実データの可視化は未評価。,coverage-git-visualization.md,15,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:2f,GIT,GIT-Visualization,トピック,KA Core,2f,直接ボリュームレンダリング,部分,1173で３点を転送関数と向きを変えて前から合成。実３次元データ、補間や照明は未評価。,coverage-git-visualization.md,16,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:3,GIT,GIT-Visualization,トピック,KA Core,3,可視化のパイプライン,部分,データの構造化・視覚的対応・表示変換の固定例は子を参照。一般の流れは未評価。,coverage-git-visualization.md,17,原典照合結果は監査記録参照・親子重複候補
