@@ -48,7 +48,7 @@
 | 5 | KA Core | 並列動作の完了後に次を実行 | ゲーム内の代替評価を検証済み | AとBの並行の点検を待ち、独立した配達の群を開始する。実コードは評価外。 |
 | 6 | KA Core | 複数探索で解を得たら他を止める | 部分 | 502で中止依頼・確認地点・後片付けを操作。実プログラムは未評価。 |
 | 7 | KA Core | 数値例外で他の作業を終了 | 部分 | 502でゼロ除算後の中止を操作。実例外伝播とプログラムは未評価。 |
-| 8 | KA Core | 複数主体の時刻合意と限界 | 部分 | 503で往復測定と非対称性を比較。複数ノードの合意・実装は未評価。 |
+| 8 | KA Core | 複数主体の時刻合意と限界 | ゲーム内の代替評価を検証済み | 四つの時刻と三つの推定を操作し、行き帰りの非対称が同じ観測でも別の実値を生むことを判断する。実装と自由な議論は評価外。 |
 | 9 | KA Core | 要求ごとにスレッド等を作るサービス | ゲーム内の代替評価を検証済み | [工房の依頼の検証](workshop-start-the-right-work-when-a-request-arrives-audit.md)。案内ページへの要求、待ち列、活動の生成、ID付きの処理結果の配分を固定例から選ぶ。実物のサービス作成は評価外。 |
 
 `tests/barrier.test.js`、`tests/spinlock.test.js`、`tests/condition-recheck.test.js`、`tests/search-cancellation.test.js`、`tests/clock-sync.test.js` は固定模型の一部を検査する。前提・出典は既存の調査を参照。未照合は未実装の証拠ではない。
@@ -100,3 +100,5 @@
 操作、検証、評価の範囲は[古くなった鍵の要求から、今の帳面を守れました](workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-audit.md)を参照。
 
 操作、検証、評価の範囲は[必要な結果だけをそろえて、次の仕事に進めました](workshop-start-the-next-job-with-its-own-results-and-order-audit.md)を参照。
+
+操作、検証、評価の範囲は[離れた時計を合わせる見積もりができました](workshop-agree-on-a-clock-reading-and-check-the-delays-audit.md)を参照。

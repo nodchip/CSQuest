@@ -2698,7 +2698,7 @@ PDC-Coordination:学習成果:KA Core:4,PDC,PDC-Coordination,学習成果,KA Cor
 PDC-Coordination:学習成果:KA Core:5,PDC,PDC-Coordination,学習成果,KA Core,5,並列動作の完了後に次を実行,ゲーム内の代替評価を検証済み,AとBの並行の点検を待ち、独立した配達の群を開始する。実コードは評価外。,coverage-pdc-coordination.md,48,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:6,PDC,PDC-Coordination,学習成果,KA Core,6,複数探索で解を得たら他を止める,部分,502で中止依頼・確認地点・後片付けを操作。実プログラムは未評価。,coverage-pdc-coordination.md,49,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:7,PDC,PDC-Coordination,学習成果,KA Core,7,数値例外で他の作業を終了,部分,502でゼロ除算後の中止を操作。実例外伝播とプログラムは未評価。,coverage-pdc-coordination.md,50,原典照合結果は監査記録参照
-PDC-Coordination:学習成果:KA Core:8,PDC,PDC-Coordination,学習成果,KA Core,8,複数主体の時刻合意と限界,部分,503で往復測定と非対称性を比較。複数ノードの合意・実装は未評価。,coverage-pdc-coordination.md,51,原典照合結果は監査記録参照
+PDC-Coordination:学習成果:KA Core:8,PDC,PDC-Coordination,学習成果,KA Core,8,複数主体の時刻合意と限界,ゲーム内の代替評価を検証済み,四つの時刻と三つの推定を操作し、行き帰りの非対称が同じ観測でも別の実値を生むことを判断する。実装と自由な議論は評価外。,coverage-pdc-coordination.md,51,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:9,PDC,PDC-Coordination,学習成果,KA Core,9,要求ごとにスレッド等を作るサービス,ゲーム内の代替評価を検証済み,[工房の依頼の検証](workshop-start-the-right-work-when-a-request-arrives-audit.md)。案内ページへの要求、待ち列、活動の生成、ID付きの処理結果の配分を固定例から選ぶ。実物のサービス作成は評価外。,coverage-pdc-coordination.md,52,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:CS Core:1,PDC,PDC-Evaluation,トピック,CS Core,1,時相論理による安全性・活性の要件,部分,438で排他と飢餓、439で２式と循環記録を比較。一般の式の作成と全実行の検証は未評価。,coverage-pdc-evaluation.md,9,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:CS Core:2,PDC,PDC-Evaluation,トピック,CS Core,2,順序・原子性・終了に関する違反の発見、試験、修正,部分,15・16・30で更新喪失、排他、循環待ち、244で固定された再挑戦の繰返しを操作。チェック後の実行や一般の試験・修正は未評価。,coverage-pdc-evaluation.md,10,原典照合結果は監査記録参照

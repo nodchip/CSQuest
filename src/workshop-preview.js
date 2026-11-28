@@ -1,3 +1,4 @@
+import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
 import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
 import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
@@ -5459,6 +5460,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-offset":{button:'workshop-agree-on-a-clock-reading-and-check-the-delays-trial',label:"往復の記録から時計の差を推定する",success:"往復の時間と時計の差を分けられました。",run:estimateClockAgreement.offset.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-choose":{button:'workshop-agree-on-a-clock-reading-and-check-the-delays-trial',label:"複数の時計の推定を集める",success:"候補と、確認が必要な差を区別できました。",run:estimateClockAgreement.choose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-asymmetry":{button:'workshop-agree-on-a-clock-reading-and-check-the-delays-trial',label:"非対称な通信路での推定の限界を判断する",success:"時計を合わせる推定の範囲を確かめられました。",run:estimateClockAgreement.asymmetry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-next-job-with-its-own-results-and-order-needed":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"必要な結果だけを待つ",success:"無関係の作業を待たずに始められました。",run:alternativesToGlobalBarrier.needed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-next-job-with-its-own-results-and-order-count":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"必要な結果を重複させずに数える",success:"別々の二つの確認を待てました。",run:alternativesToGlobalBarrier.count.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-next-job-with-its-own-results-and-order-clock":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"論理時計と実際の時刻を区別する",success:"順序を扱う番号の意味を確かめられました。",run:alternativesToGlobalBarrier.clock.run,draw:drawNoticeLogicTable},

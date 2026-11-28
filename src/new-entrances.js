@@ -1,3 +1,4 @@
+import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
 import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
 import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
@@ -8349,6 +8350,15 @@ export const newEntrances={
    {...scenario("AとBがそろいました。別の結果Cがまだの場合、配達を始められますか？",alternativesToGlobalBarrier.needed.choices,[alternativesToGlobalBarrier.needed.answer],"配る作業が必要とする結果を見ます。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-needed"},
    {...scenario("Aの札が二回、Bが一回届きました。どこで結果がそろいますか？",alternativesToGlobalBarrier.count.choices,[alternativesToGlobalBarrier.count.answer],"到着した通数と、必要な結果の数を区別します。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-count"},
    {...scenario("伝言の順に番号を付けました。番号だけから何が分かりますか？",alternativesToGlobalBarrier.clock.choices,[alternativesToGlobalBarrier.clock.answer],"番号と、伝言で結ばれる出来事の前後を見ます。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-clock"},
+  ]},
+ 'workshop-agree-on-a-clock-reading-and-check-the-delays':{region:'workshop',title:"離れた時計を合わせる見積もりができました",goal:"往復の時刻から時計の差を推定し、三つの時計と通信の偏りを比べよう。",person:'lira',
+  endingAlt:"三人の時刻係が広場で振り子時計の読みと、別の塔から届いた時刻の札を見比べている。",
+  intro:"遠くの時報が場所によってずれます。各地で読み取った時刻を持ち寄り、どんな差を見積もれるか確かめましょう。",
+  lesson:"往復の四つの時刻から、通信の往復時間と時計の差を推定できます。行きと帰りにかかる時間が同じなら、往復からその差を分けられます。非対称なら同じ観測でも推定がずれます。この固定の三時計では中央値を使い、実際の NTP の情報源選択や長い間の補正とは分けて扱います。",
+  scenarios:[
+   {...scenario("四つの時刻を比べます。行きと帰りに同じ時間がかかると仮定すると、時計の差はどれですか？",estimateClockAgreement.offset.choices,[estimateClockAgreement.offset.answer],"東での待ち時間を通信の往復から除きます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-offset"},
+   {...scenario("差の候補が2、3、15です。暫定の値をどう扱いますか？",estimateClockAgreement.choose.choices,[estimateClockAgreement.choose.answer],"離れた値が含まれる時、真ん中の値を考えます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-choose"},
+   {...scenario("同じ四つの時刻で、実際の差が2の条件と6の条件があります。何を説明しますか？",estimateClockAgreement.asymmetry.choices,[estimateClockAgreement.asymmetry.answer],"行き道と帰り道にどれだけ時間がかかるかを見ます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-asymmetry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
