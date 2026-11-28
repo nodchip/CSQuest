@@ -1,3 +1,4 @@
+import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
 import {WorkshopHypothesisError} from "./workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed.js";
 import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
 import {CouncilInferenceEnergy} from "./workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js";
@@ -10545,6 +10546,15 @@ export const newEntrances={
    {...scenario("二つの規則が同じ手本に合うとき、どう試しますか？",WorkshopHypothesisError.ambiguity.choices,[WorkshopHypothesisError.ambiguity.answer],"手本だけでは分け方が一つに決まらない"),operationTrial:"fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-ambiguity"},
    {...scenario("外れる条件が違うとき、何を調べますか？",WorkshopHypothesisError.bias.choices,[WorkshopHypothesisError.bias.answer],"同じ手本でも予測が外れる理由を分ける"),operationTrial:"fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-bias"},
    {...scenario("あらゆるプログラムの終了をいつも判断できますか？",WorkshopHypothesisError.limits.choices,[WorkshopHypothesisError.limits.answer],"あらゆる手順の終了を当てたいと頼まれた"),operationTrial:"fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-limits"},
+  ]},
+ 'workshop-trace-a-readable-model-and-find-what-it-cannot-see':{region:'workshop',title:"判断に使った規則と、落とした情報を見つけた",goal:"判断の枝をたどり、入力の表現が失った内容と、誤りの影響を確かめてください。",person:'lira',
+  endingAlt:"読みやすい枝の札を並べ、根拠が不明な伝言は係に確かめる工房の人",
+  intro:"工房で知らせを受け取ると、単語や通路の状態から送り先を決めます。説明できる規則があっても、伝言の意味を読み違える場合があります。",
+  lesson:"解釈しやすい模型は、どんな条件で判断したかを追えます。入力にない情報は枝から分からないため、表現で残る情報、決められない例、使ったときの影響を別に確認します。",
+  scenarios:[
+   {...scenario("不明な記録はどの枝で扱いますか？",InterpretableNoticeRules.rules.choices,[InterpretableNoticeRules.rules.answer],"知らせの送り先を決める木"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-rules"},
+   {...scenario("二つの伝言の違いを使うには、何を入力に残しますか？",InterpretableNoticeRules.representation.choices,[InterpretableNoticeRules.representation.answer],"同じ語でも意味が逆の二枚"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-representation"},
+   {...scenario("説明できる規則を運用する前に、何を確認しますか？",InterpretableNoticeRules.use.choices,[InterpretableNoticeRules.use.answer],"自動で送る判断の影響を考える"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-use"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

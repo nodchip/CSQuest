@@ -1,3 +1,4 @@
+import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
 import {WorkshopHypothesisError} from "./workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed.js";
 import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
 import {CouncilInferenceEnergy} from "./workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js";
@@ -5676,6 +5677,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-rules":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"決定木では通った枝を説明できます。不明な値の枝は、確認済みの『いいえ』とは別に扱えます。",run:InterpretableNoticeRules.rules.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-representation":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"解釈しやすい規則でも、与えた特徴が区別しない内容は使えません。何を落としたか説明します。",run:InterpretableNoticeRules.representation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-use":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"仕組みが理解できても、例外や利用時の不利益は別です。どの状況で使ってよいかを決めます。",run:InterpretableNoticeRules.use.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-ambiguity":{button:'workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-trial',label:"この判断を試す",success:"仮説空間は候補にできる規則の集まりです。訓練で同じ結果でも、仮説空間や好む規則で新しい例の答えが変わります。",run:WorkshopHypothesisError.ambiguity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-bias":{button:'workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-trial',label:"この判断を試す",success:"誤りの原因は一つとは限りません。どの候補や記録を変えると誤りが減るかを調べます。",run:WorkshopHypothesisError.bias.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-limits":{button:'workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-trial',label:"この判断を試す",success:"停止問題には、任意のプログラムと入力に常に正しく答える判定手続きがありません。制約した入力や、分からない結果を認める方法なら扱えます。",run:WorkshopHypothesisError.limits.run,draw:drawNoticeLogicTable},

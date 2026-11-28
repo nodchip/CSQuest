@@ -146,7 +146,7 @@ AI-ML:トピック:CS Core:7a,AI,AI-ML,トピック,CS Core,7a,訓練・検証�
 AI-ML:トピック:CS Core:7b,AI,AI-ML,トピック,CS Core,7b,分類の性能指標,検証済み,正解率、誤り率、適合率、再現率を実測テストと単純な基準方式で比べる。[検証記録](observatory-iris-fieldwork-audit.md) [観測札の検証](endgame-confusion-cards-audit.md),coverage-ai-ml.md,39,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:7c,AI,AI-ML,トピック,CS Core,7c,保留データによる性能推定,検証済み,方法を固定してから取り置いた実測20件を開き、結果の範囲を説明する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,40,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:7d,AI,AI-ML,トピック,CS Core,7d,検証集合によるパラメータ調整,検証済み,標準化した最近傍で k=1・3・5・59 を検証用に適用し、件数を固定する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,41,原典照合結果は監査記録参照
-AI-ML:トピック:CS Core:7e,AI,AI-ML,トピック,CS Core,7e,模型の仕組み・欠点・判断の影響,部分,620で限定された説明、709で実測標本の確率の集計を比較。実応用の影響全般は未評価。,coverage-ai-ml.md,42,原典照合結果は監査記録参照
+AI-ML:トピック:CS Core:7e,AI,AI-ML,トピック,CS Core,7e,模型の仕組み・欠点・判断の影響,検証済み,規則の枝と入力の情報損失、誤配送や共有の影響を判定,coverage-ai-ml.md,42,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:8,AI,AI-ML,トピック,CS Core,8,ニューラルネットワークと生成モデルの基礎,部分,375・552で推論と更新、457・459で語の候補と attention の固定模型。生成モデルの訓練や一般の学習は未評価。,coverage-ai-ml.md,43,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:CS Core:8a,AI,AI-ML,トピック,CS Core,8a,ニューラルネットワークと訓練の直感,検証済み,二枚の鏡で順伝播を追い、正解との損失から各段の係数を調整する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,44,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:8b,AI,AI-ML,トピック,CS Core,8b,生成ニューラルネットワークの導入,検証済み,分類と語列の生成を区別し、続きの出力を反復で組む,coverage-ai-ml.md,45,原典照合結果は監査記録参照
@@ -245,7 +245,7 @@ AI-ML:トピック:Non-core:30e,AI,AI-ML,トピック,Non-core,30e,深層強化�
 AI-ML:トピック:Non-core:30f,AI,AI-ML,トピック,Non-core,30f,実演からの学習と逆強化学習,部分,依頼1187で最適行動の実演から有限個の報酬候補を絞る。一般の模倣学習や逆強化学習のアルゴリズムは未評価。,coverage-ai-ml.md,138,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:31,AI,AI-ML,トピック,Non-core,31,説明可能・解釈可能な学習,部分,依頼620で境界と最近傍の理由、および単一特徴を変えた予測を比較。一般の説明手法や実利用は未対応,coverage-ai-ml.md,139,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:31a,AI,AI-ML,トピック,Non-core,31a,LIME・Shapley 値等の特徴の重要度,部分,1081で３特徴・固定得点表の全順序と Shapley 値を比較。LIME、実モデルの欠損・相関処理や一般の説明は未評価。,coverage-ai-ml.md,140,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:31b,AI,AI-ML,トピック,Non-core,31b,解釈可能な模型と表現,部分,620で境界と近傍の理由。一般的な解釈手法は未評価。,coverage-ai-ml.md,141,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:31b,AI,AI-ML,トピック,Non-core,31b,解釈可能な模型と表現,検証済み,読み取れる木の経路と、表現の情報保存・損失を比較,coverage-ai-ml.md,141,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:32,AI,AI-ML,トピック,Non-core,32,推薦システム,部分,依頼619で評価の近い２人による予測と評価不足の例を操作。実データ、他手法と推薦評価は未対応,coverage-ai-ml.md,142,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:33,AI,AI-ML,トピック,Non-core,33,機械学習のハードウェア,部分,1083・1085で並列加算と読取り、875で積和器への入力を操作。実機の学習や性能は未評価。,coverage-ai-ml.md,143,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:33a,AI,AI-ML,トピック,Non-core,33a,GPU・TPU,部分,1083・1085で GPU の並列処理と読取りの固定模型、875で TPU にも関連する行列積の固定模型。実機、他の構成や性能比較は未評価。,coverage-ai-ml.md,144,原典照合結果は監査記録参照
