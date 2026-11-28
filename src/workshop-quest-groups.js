@@ -49,9 +49,10 @@ const groups=[
  {id:'plan-and-share-the-workshop',title:"工房の仕組みを設計し、分けて使う",quests:['workshop-design-the-shared-depot','workshop-three-systems-three-jobs','workshop-whose-work-may-we-share','workshop-share-with-the-right-terms','workshop-read-the-incident-before-naming-it']},
  {id:'tools-under-one-operating-system',title:"道具を動かすOSの仕事を調べる",quests:['workshop-an-operating-system-between-tools','workshop-the-same-system-in-different-places','workshop-choose-a-plan-for-each-machine','workshop-keep-an-old-tool-working-in-a-new-shop','workshop-before-the-gate-starts-working','workshop-protect-the-layer-under-the-system','workshop-work-from-the-command-line']},
  {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system','workshop-refer-to-a-shared-resource','workshop-ask-the-system-through-its-interface','workshop-a-clock-that-returns-the-bench','workshop-guard-the-tools-and-their-maps','workshop-let-the-bell-return-the-work','workshop-return-the-ledger-through-the-gate','workshop-measure-the-cost-of-crossing-the-gate','workshop-check-who-may-change-the-ledger']},
- {id:'work-together-without-losing-count',title:"仕事を重ねて、順序を守る",quests:['workshop-share-the-bench-or-send-a-note','workshop-keep-both-ledger-increments','workshop-give-the-next-worker-a-turn','workshop-keep-two-forges-working-safely','workshop-wait-for-the-apprentice-to-finish']},
+ {id:'work-together-without-losing-count',title:"仕事を重ねて、順序を守る",quests:['workshop-share-the-bench-or-send-a-note','workshop-keep-both-ledger-increments','workshop-give-the-next-worker-a-turn','workshop-keep-two-forges-working-safely','workshop-wait-for-the-apprentice-to-finish','workshop-lend-the-tools-in-a-safe-order']},
 ];
 const prerequisites={
+ 'workshop-lend-the-tools-in-a-safe-order':["workshop-wait-for-the-apprentice-to-finish"],
  'workshop-wait-for-the-apprentice-to-finish':["workshop-keep-two-forges-working-safely"],
  'workshop-keep-two-forges-working-safely':["workshop-give-the-next-worker-a-turn"],
  'workshop-give-the-next-worker-a-turn':["workshop-keep-both-ledger-increments"],

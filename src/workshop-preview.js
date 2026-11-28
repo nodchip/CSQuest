@@ -1,3 +1,4 @@
+import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
 import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
 import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
@@ -5265,6 +5266,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-lend-the-tools-in-a-safe-order-conditions":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"デッドロックが起こる四条件を照合する",success:"四つの条件を追えました。",run:workshopLendTheToolsInASafeOrderTrials.conditions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-lend-the-tools-in-a-safe-order-prevention":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"予防、貸出し前の判断、回復を分ける",success:"仕事が止まる前後の方法を選べました。",run:workshopLendTheToolsInASafeOrderTrials.prevention.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-lend-the-tools-in-a-safe-order-safe":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"工具が戻る順序を照合する",success:"全員が完了できる貸し方を確認しました。",run:workshopLendTheToolsInASafeOrderTrials.safe.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-lend-the-tools-in-a-safe-order-fairness":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"待ちに応じて順番を変える",success:"長く待つ仕事を進める仕組みを選べました。",run:workshopLendTheToolsInASafeOrderTrials.fairness.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-for-the-apprentice-to-finish-life":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"仕事の状態の変化を追う",success:"待機から実行できる状態へ戻す流れを確認しました。",run:workshopWaitForTheApprenticeToFinishTrials.life.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-for-the-apprentice-to-finish-structure":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"再開するための情報と共有するものを選ぶ",success:"スレッドの状態と共有資源を分けました。",run:workshopWaitForTheApprenticeToFinishTrials.structure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-for-the-apprentice-to-finish-actual":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"joinの前後の状態を照合する",success:"実験で、待ち時間を決めた場合の動きを確かめました。",run:workshopWaitForTheApprenticeToFinishTrials.actual.run,draw:drawNoticeLogicTable},

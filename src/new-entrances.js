@@ -1,3 +1,4 @@
+import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
 import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
 import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
@@ -6284,6 +6285,16 @@ export const newEntrances={
    {...scenario("作業がいったん止まっても続けられるように、何を持たせますか？",workshopWaitForTheApprenticeToFinishTrials.structure.choices,[workshopWaitForTheApprenticeToFinishTrials.structure.answer],"作業ごとの記録と、プロセス全体の資源を分けます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-structure"},
    {...scenario("Pythonで終了を短い時間だけ待つと、作業は終わっていますか？",workshopWaitForTheApprenticeToFinishTrials.actual.choices,[workshopWaitForTheApprenticeToFinishTrials.actual.answer],"期限で先に戻った例と、結果が出た後の例を見ます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-actual"},
    {...scenario("いつ結果を待ち、いつ終了時に資源を回収する指定を使いますか？",workshopWaitForTheApprenticeToFinishTrials.join.choices,[workshopWaitForTheApprenticeToFinishTrials.join.answer],"POSIXで結果が要る場合と、終わりを待つ必要がない場合を比べます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-join"},
+  ]},
+ 'workshop-lend-the-tools-in-a-safe-order':{region:'workshop',title:"みんなが仕事を終えられるように、工具を貸す",goal:"デッドロックを防ぎ、長く待つ仕事にも順番を回そう。",person:'lira',
+  endingAlt:"工房の仲間が二つの鍵と工具を台へ戻し、順番を守って受け渡している。",
+  intro:"工房に三本しかない工具を、二人が追加で借りたいと申し出ました。どの順なら、仕事を終えた人が工具を返し、次の人も作業できるでしょうか。止まる前にできることと、待つ仕事に順番を回す方法を考えてください。",
+  lesson:"デッドロックが起こる例には、資源を一人が持つ、持ったまま待つ、持ち主から強制的に取らない、待ちが輪になるという四条件が重なります。資源の取り方を決めて予防したり、貸出しの前に全員が完了できる順番を確認したりします。飢餓を抑えるには、待った時間や先に並んだ順を使います。",
+  scenarios:[
+   {...scenario("二人がお互いの鍵を待って動けないときに、どんな条件が重なりましたか？",workshopLendTheToolsInASafeOrderTrials.conditions.choices,[workshopLendTheToolsInASafeOrderTrials.conditions.answer],"一人で持てるか、持ったまま待つか、誰を待つか見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-conditions"},
+   {...scenario("止まる前にできることと、止まった後に必要なことは何ですか？",workshopLendTheToolsInASafeOrderTrials.prevention.choices,[workshopLendTheToolsInASafeOrderTrials.prevention.answer],"借りる手順、貸出しの判断、途中の仕事を元へ戻せるかを見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-prevention"},
+   {...scenario("Aは最大3本、Bは最大2本の工具を使います。残り一本をどう扱えば二人が終わりますか？",workshopLendTheToolsInASafeOrderTrials.safe.choices,[workshopLendTheToolsInASafeOrderTrials.safe.answer],"先に終えられる人が、工具を返してから次の人を進めます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-safe"},
+   {...scenario("後から来た仕事が続くとき、古い一件にもどう順番を回しますか？",workshopLendTheToolsInASafeOrderTrials.fairness.choices,[workshopLendTheToolsInASafeOrderTrials.fairness.answer],"待った順と時間、持ち主が工具を返す条件を見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-fairness"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
