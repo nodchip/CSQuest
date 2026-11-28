@@ -3718,7 +3718,7 @@ SPD-Robot:トピック:KA Core:7b,SPD,SPD-Robot,トピック,KA Core,7b,逆運�
 SPD-Robot:トピック:KA Core:7c,SPD,SPD-Robot,トピック,KA Core,7c,動力学,検証済み,同じ正味の力６N・質量２kgと３kgの加速度、位置と速度、摩擦や制約の影響を判断,coverage-spd-robot.md,19,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7d,SPD,SPD-Robot,トピック,KA Core,7d,ナビゲーションと経路計画,検証済み,格子の幅優先探索を、通れる状態と新しい障害の場合に実際に比較し、経路を選ぶ,coverage-spd-robot.md,20,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7e,SPD,SPD-Robot,トピック,KA Core,7e,把持と操作,検証済み,二面ではさむ位置・重心・摩擦、動く間の観測、滑りや物の変形への対応を選ぶ,coverage-spd-robot.md,21,原典照合結果は監査記録参照
-SPD-Robot:トピック:KA Core:8,SPD,SPD-Robot,トピック,KA Core,8,安全性と相互作用,部分,依頼395で静止した人と観測器の遮蔽に関する固定条件を比較。実環境の安全性は評価しない。,coverage-spd-robot.md,22,原典照合結果は監査記録参照
+SPD-Robot:トピック:KA Core:8,SPD,SPD-Robot,トピック,KA Core,8,安全性と相互作用,検証済み,人の近くでの停止、独立した介入、分かる知らせ、条件を確認しての再開を判断,coverage-spd-robot.md,22,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:1,SPD,SPD-Robot,学習成果,KA Core,1,所与のロボットでアプリを設計・実装する,ゲーム内の代替評価を検証済み,指定の模型の３部品を構成し、印あり・なし・不明で表示・動作を選ぶ,coverage-spd-robot.md,28,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:2,SPD,SPD-Robot,学習成果,KA Core,2,Arduino ロボットを組み立て迷路走行をプログラムする,ゲーム内の代替評価を検証済み,Arduino想定の計算・観測・停止の役割と、固定迷路の７歩・経路なしの結果を選ぶ,coverage-spd-robot.md,29,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:3,SPD,SPD-Robot,学習成果,KA Core,3,ロボット用の言語・技法と汎用開発を比較する,ゲーム内の代替評価を検証済み,同じ計算でも実機の時間・入出力・現実の動きがある点を、制御と再現可能な模擬に対応づける,coverage-spd-robot.md,30,原典照合結果は監査記録参照

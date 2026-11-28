@@ -1,3 +1,4 @@
+import {robotSafetyAndInteraction} from "./workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path.js";
 import {softModelGraspAndManipulation} from "./workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder.js";
 import {arduinoModelMazeRoute} from "./workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked.js";
 import {robotDynamicsLoadComparison} from "./workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads.js";
@@ -14783,6 +14784,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("模型を傾けずに持つには、どこを確かめますか？",softModelGraspAndManipulation.observe.choices,[softModelGraspAndManipulation.observe.answer],"軽い模型と接触"),operationTrial:"fpl-workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder-observe"},
    {...scenario("少し上げたところで滑りを検出しました。この模型では、どうしますか？",softModelGraspAndManipulation.review.choices,[softModelGraspAndManipulation.review.answer],"動く間の観測"),operationTrial:"fpl-workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder-review"},
+  ]},
+ 'workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path':{region:'workshop',title:"人が近づいたら小さな車を止め、次にどうなるか伝えよう",goal:"停止、知らせ、再開の条件を分け、利用する人に分かる形で伝えます。",person:'lira',
+  endingAlt:"工房の模型の車は、人が通る近くで動きます。車が止まっている時と、係の確認を待っている時が、見て分かるようにします。",
+  intro:"工房の模型の車は、人が通る近くで動きます。車が止まっている時と、係の確認を待っている時が、見て分かるようにします。",
+  lesson:"人とロボットが同じ場所を使う場合は、状態を確認できないときの動き、停止手段、わかる知らせ、再開の条件を決めます。",
+  scenarios:[
+   {...scenario("人が道に入った場合と、観測がなくなった場合にどうしますか？",robotSafetyAndInteraction.observe.choices,[robotSafetyAndInteraction.observe.answer],"人のそばで使う模型"),operationTrial:"fpl-workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path-observe"},
+   {...scenario("停止した理由をどう知らせ、いつ再び進みますか？",robotSafetyAndInteraction.review.choices,[robotSafetyAndInteraction.review.answer],"人への状態の伝え方"),operationTrial:"fpl-workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
