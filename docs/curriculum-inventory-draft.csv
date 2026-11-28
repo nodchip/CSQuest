@@ -883,7 +883,7 @@ AR-Quantum:トピック:KA Core:6,AR,AR-Quantum,トピック,KA Core,6,量子ア
 AR-Quantum:トピック:KA Core:6a,AR,AR-Quantum,トピック,KA Core,6a,Bernstein–Vazirani と Simon のアルゴリズム,検証済み,BVの偶奇・位相・H、SimonのXOR差と直交する測定条件、独立な条件と古典後処理。,coverage-ar-quantum.md,19,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6b,AR,AR-Quantum,トピック,KA Core,6b,Mach–Zehnder 干渉計での Deutsch–Jozsa,検証済み,二経路に位相を付ける一ビット例、三ビットの一定・平衡の判定。,coverage-ar-quantum.md,20,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6c,AR,AR-Quantum,トピック,KA Core,6c,Shor の因数分解,検証済み,余りの周期、逆QFTの分布、分数の分母を使った周期候補の検査。,coverage-ar-quantum.md,21,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:6d,AR,AR-Quantum,トピック,KA Core,6d,Grover の探索,部分,820 で４候補の符号反転と拡散、861で４・８・16候補の反復回数と確率を比較。一般の候補数・正解数、オラクルの構築費用、実機や計算量の証明は未評価。,coverage-ar-quantum.md,22,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:6d,AR,AR-Quantum,トピック,KA Core,6d,Grover の探索,検証済み,位相反転、振幅の拡散、複数解での反復と過剰反復、問い合わせと準備の費用。,coverage-ar-quantum.md,22,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7,AR,AR-Quantum,トピック,KA Core,7,実装上の観点,部分,1216〜1218で量子ビット方式・読取り・制御の模型を比較。実機と一般の方式は未評価。,coverage-ar-quantum.md,23,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:7a,AR,AR-Quantum,トピック,KA Core,7a,量子ビットの物理的実装,部分,1216 で超伝導回路・捕捉イオン・光子の構成例を比較。半導体・中性原子など他方式、実機の構築や性能は未評価。,coverage-ar-quantum.md,24,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7b,AR,AR-Quantum,トピック,KA Core,7b,QPU の古典制御,部分,1218 で補助測定の古典結果に応じて X を選ぶ条件付き制御の固定模型。制御装置、遅延、制御信号や実機は未評価。,coverage-ar-quantum.md,25,原典照合結果は監査記録参照

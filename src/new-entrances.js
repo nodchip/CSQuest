@@ -1,3 +1,4 @@
+import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
@@ -7758,6 +7759,15 @@ export const newEntrances={
    {...scenario("与えられた測定番号をどう読んで周期を検査しますか？",periodTrialForBoxes.samples.choices,[periodTrialForBoxes.samples.answer],"番号を512で割り、近い分数の分母で試します。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-samples"},
    {...scenario("古典の部分で、何と何の最大公約数を求めますか？",periodTrialForBoxes.classical.choices,[periodTrialForBoxes.classical.answer],"周期の半分を指数に使います。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-classical"},
    {...scenario("底を変えた時、周期が奇数ならどうしますか？",periodTrialForBoxes.retry.choices,[periodTrialForBoxes.retry.answer],"周期を整数で半分にできるかを見ます。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-retry"},
+  ]},
+ 'workshop-make-the-marked-shelves-easier-to-find':{region:'workshop',title:"当たりの棚に届きやすくなりました",goal:"当たりに位相の印を付け、増幅の回数で確率が変わることを調べよう。",person:'lira',
+  endingAlt:"職人が同じ形の棚を見比べ、光が集まった小さな札を取り出している。",
+  intro:"観測の工房で当たりの棚の振幅だけに印を付けます。印を測定に使えるよう、振幅をもう一度操作しましょう。",
+  lesson:"Groverの探索では、当たりの位相を反転し、振幅を平均の反対側へ写します。よい反復回数は当たりの割合で変わります。続けすぎると成功の確率が下がることもあります。",
+  scenarios:[
+   {...scenario("符号を変えた後、どうすると当たりの確率が上がりますか？",markedShelvesEasierToFind.phase.choices,[markedShelvesEasierToFind.phase.answer],"符号と大きさを分け、平均を使う段階を見ます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-phase"},
+   {...scenario("当たりが増えた時、何回の操作にしますか？",markedShelvesEasierToFind.repeat.choices,[markedShelvesEasierToFind.repeat.answer],"候補数と当たりの割合を見ます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-repeat"},
+   {...scenario("探索の結果を使う前に何を確かめますか？",markedShelvesEasierToFind.check.choices,[markedShelvesEasierToFind.check.answer],"当たりであることと、何に時間がかかったかを分けます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

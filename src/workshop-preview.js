@@ -1,3 +1,4 @@
+import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
@@ -5400,6 +5401,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-the-marked-shelves-easier-to-find-phase":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"四つの棚の振幅を比べる",success:"当たりの振幅を大きくできました。",run:markedShelvesEasierToFind.phase.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-the-marked-shelves-easier-to-find-repeat":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"反復回数と成功確率を比べる",success:"一番よい回数が変わる条件を見つけられました。",run:markedShelvesEasierToFind.repeat.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-the-marked-shelves-easier-to-find-check":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"結果と費用の点検を選ぶ",success:"探索の確率と費用から比べられました。",run:markedShelvesEasierToFind.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-period-trial-for-the-boxes-assemble":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"選んだ順で模型を組む",success:"測定までの処理を並べられました。",run:periodTrialForBoxes.assemble.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-period-trial-for-the-boxes-samples":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"四つの測定例を模型で照合する",success:"使える分母を見つけられました。",run:periodTrialForBoxes.samples.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-period-trial-for-the-boxes-classical":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"測定後の約数を確かめる",success:"二十一を7と3に分けられました。",run:periodTrialForBoxes.classical.run,draw:drawNoticeLogicTable},
