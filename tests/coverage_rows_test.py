@@ -24,6 +24,23 @@ class CoverageRowsTest(unittest.TestCase):
 '''
         self.assertEqual(count_rows(text, 'fixture'), {'部分': 1, '未照合': 1, '完了': 1})
 
+    def test_audit_evidence_is_not_split_one_character_per_cell(self):
+        docs = Path(__file__).resolve().parents[1] / 'docs'
+        heading = '| 場面 | 操作と判定 | 根拠 |'
+        for audit in docs.glob('*-audit.md'):
+            rows = audit.read_text(encoding='utf-8').splitlines()
+            if heading not in rows:
+                continue
+            for row in rows[rows.index(heading) + 2:]:
+                if not row.startswith('| '):
+                    break
+                columns = row[2:-2].split(' | ')
+                self.assertFalse(
+                    len(columns) > 3 and all(len(cell) == 1 for cell in columns),
+                    f'{audit.name}: evidence was split into individual characters',
+                )
+
+
     def test_invalid_status_or_column_count_fails(self):
         for row in ('| 1 | 不明 |', '| 1 | 部分 | 余分 |'):
             with self.subTest(row=row), self.assertRaises(ValueError):
