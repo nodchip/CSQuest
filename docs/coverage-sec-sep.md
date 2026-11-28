@@ -13,7 +13,7 @@
 | 5 | KA Core | 設計段階からのセキュリティ | 検証済み | 設計時点の境界、既定値、役割と履歴、設計レビュー・検証の条件を決める |
 | 6 | KA Core | 設計段階からのプライバシー | 検証済み | 初期の用途とデータ経路、既定値、保存と消去を判断 |
 | 7 | KA Core | 悪意ある AI・機械学習と安全・プライバシー | 検証済み | 事前に作られた架空の報告から来歴、別経路、個人情報の送信防止を選ぶ |
-| 8 | KA Core | IoT 等の新技術が社会の安全・プライバシーに与える影響 | 部分 | 352で室内情報収集の固定例。実社会と技術全般は未評価。 |
+| 8 | KA Core | IoT 等の新技術が社会の安全・プライバシーに与える影響 | 検証済み | 現地の機能、集める記録、更新終了や撤去、住民への説明を比較 |
 
 ## 例示学習成果
 
@@ -48,3 +48,5 @@
 操作、検証、評価の範囲は[道の利用人数を、旅人ごとの通り道を残さず数えよう](workshop-read-a-useful-path-counter-without-collecting-travel-histories-audit.md)を参照。
 
 操作、検証、評価の範囲は[急な知らせを広める前に、港が出したものか確かめよう](workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-audit.md)を参照。
+
+操作、検証、評価の範囲は[通りの灯りが通信を失っても、近くの人が困らないようにしよう](workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-audit.md)を参照。

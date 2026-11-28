@@ -1,3 +1,4 @@
+import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
 import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
 import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
 import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
@@ -6039,6 +6040,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-observe":{button:'workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-trial',label:"この判断を試す",success:"接続がなくても役割を保ち、必要とする住民への影響を考えます。",run:localLanternAndIotRecords.observe.run,reference:localLanternAndIotRecords.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-review":{button:'workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-trial',label:"この判断を試す",success:"接続された機器は売った後も更新、廃棄、データの扱いが必要です。",run:localLanternAndIotRecords.review.run,reference:localLanternAndIotRecords.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-observe":{button:'workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-trial',label:"この判断を試す",success:"声や絵、検出器の出力だけに頼らず、既知の連絡先から内容を確認します。",run:ferryAlertAuthenticity.observe.run,reference:ferryAlertAuthenticity.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-review":{button:'workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-trial',label:"この判断を試す",success:"判断を保留し、確認の過程で余分に個人情報を広げないようにします。",run:ferryAlertAuthenticity.review.run,reference:ferryAlertAuthenticity.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-observe":{button:'workshop-read-a-useful-path-counter-without-collecting-travel-histories-trial',label:"この判断を試す",success:"必要な情報だけが外に出る経路を初めに決めます。",run:pathCounterPrivacyDesign.observe.run,reference:pathCounterPrivacyDesign.observe.reference,draw:drawNoticeLogicTable},

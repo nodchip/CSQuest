@@ -1,3 +1,4 @@
+import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
 import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
 import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
 import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
@@ -13905,6 +13906,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("案内が本物か確認するには、どの情報を使いますか？",ferryAlertAuthenticity.observe.choices,[ferryAlertAuthenticity.observe.answer],"出所の根拠"),operationTrial:"fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-observe"},
    {...scenario("確認できるまで、どの記録を扱いますか？",ferryAlertAuthenticity.review.choices,[ferryAlertAuthenticity.review.answer],"確認とプライバシー"),operationTrial:"fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-review"},
+  ]},
+ 'workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data':{region:'workshop',title:"通りの灯りが通信を失っても、近くの人が困らないようにしよう",goal:"通信や更新が止まるときの運用と、通行人への影響を考えます。",person:'lira',
+  endingAlt:"港の灯りは通行量を記録する道具とつながっています。古い道具の点検が終わり、外との通信が止まる時もあります。",
+  intro:"港の灯りは通行量を記録する道具とつながっています。古い道具の点検が終わり、外との通信が止まる時もあります。",
+  lesson:"IoT 機器では通信や供給元への依存、物理的な役割、収集するデータ、更新終了と廃棄を考えます。現地で機能を保つ方法と、住民への伝達も設計します。",
+  scenarios:[
+   {...scenario("通信に頼る灯りと現地で動く灯りのどちらを選びますか？",localLanternAndIotRecords.observe.choices,[localLanternAndIotRecords.observe.answer],"通信が止まる日の灯り"),operationTrial:"fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-observe"},
+   {...scenario("供給元の更新が終わるときに、何を確認しますか？",localLanternAndIotRecords.review.choices,[localLanternAndIotRecords.review.answer],"運用の終わり"),operationTrial:"fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
