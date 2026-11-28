@@ -1,3 +1,4 @@
+import {WorkshopAffineRender} from "./workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions.js";
 import {WorkshopShapeModels} from "./workshop-build-two-dimensional-shapes-from-points-and-curve-controls.js";
 import {WorkshopVisualizationEvaluation} from "./workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers.js";
 import {WorkshopGestaltAccess} from "./workshop-group-a-chart-without-making-color-the-only-way-to-read-it.js";
@@ -10967,6 +10968,15 @@ export const newEntrances={
    {...scenario("三角形と曲線には、どんな情報を保存しますか？",WorkshopShapeModels.geometry.choices,[WorkshopShapeModels.geometry.answer],"飾りの輪郭を二通りで描く"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-geometry"},
    {...scenario("三角形を画面に出す命令の順を組んでください。",WorkshopShapeModels.commands.choices,[WorkshopShapeModels.commands.answer],"画面に三角形の印を出す"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-commands"},
    {...scenario("短い直線を増やすと何が変わりますか？",WorkshopShapeModels.detail.choices,[WorkshopShapeModels.detail.answer],"曲がった飾りを少ない直線で近づける"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-detail"},
+  ]},
+ 'workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions':{region:'workshop',title:"回転と移動を、平面と立体に順に使った",goal:"平面と立体の座標を回転して移し、３次元へ広げるときの行列と成分を選んでください。",person:'lira',
+  endingAlt:"平らな飾りと奥行きのある飾りを回し、座標の目盛りで位置を確かめる職人",
+  intro:"工房の原点と、飾りを作った原点が異なります。同じ手順で平面にも立体にも印を置けるようにします。",
+  lesson:"アフィン変換は回転や平行移動などを組み合わせて座標を移します。３次元では回す軸と奥行きがあり、同次座標を使うと位置に加える移動を行列の一部にできます。",
+  scenarios:[
+   {...scenario("回してから移すと、平面の点はどこへ移りますか？",WorkshopAffineRender.plane.choices,[WorkshopAffineRender.plane.answer],"飾りを回してから、工房の座標へ移す"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-plane"},
+   {...scenario("x 軸の周りに回した立体の点はどこですか？",WorkshopAffineRender.space.choices,[WorkshopAffineRender.space.answer],"３次元では回す軸を決める"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-space"},
+   {...scenario("平面の計算を立体と方向にも使うとき、何が変わりますか？",WorkshopAffineRender.extend.choices,[WorkshopAffineRender.extend.answer],"同じ形の計算で位置と方向を扱う"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-extend"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
