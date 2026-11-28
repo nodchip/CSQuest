@@ -3778,7 +3778,7 @@ SPD-SEP/Robotics:学習成果:Non-core:2,SPD,SPD-SEP/Robotics,学習成果,Non-c
 SPD-SEP/Robotics:学習成果:Non-core:3,SPD,SPD-SEP/Robotics,学習成果,Non-core,3,現実のロボットの偏りの分析と対処,未照合,対応例を要照合。,coverage-spd-sep-robotics.md,21,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:4,SPD,SPD-SEP/Robotics,学習成果,Non-core,4,公共空間でのリスク評価と安全対策,部分,依頼395で停止距離と遮蔽時の判断を比較。実機のリスク評価は未対応,coverage-spd-sep-robotics.md,22,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:5,SPD,SPD-SEP/Robotics,学習成果,Non-core,5,医療ロボットへの同意・信頼の影響,未照合,対応例を要照合。,coverage-spd-sep-robotics.md,23,原典照合結果は監査記録参照
-SPD-SEP/Web:トピック:Non-core:1,SPD,SPD-SEP/Web,トピック,Non-core,1,モバイルアプリのプライバシー,部分,依頼393で固定の位置取得範囲を比較。一般の保護は未対応,coverage-spd-sep-web.md,9,原典照合結果は監査記録参照
+SPD-SEP/Web:トピック:Non-core:1,SPD,SPD-SEP/Web,トピック,Non-core,1,モバイルアプリのプライバシー,検証済み,時刻表の公開と、登録した通知の識別情報の目的・期限を分ける,coverage-spd-sep-web.md,9,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:2,SPD,SPD-SEP/Web,トピック,Non-core,2,包摂性とアクセシビリティ,未照合,対応例を要照合。,coverage-spd-sep-web.md,10,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:3,SPD,SPD-SEP/Web,トピック,Non-core,3,モバイルアプリでの AI の倫理的利用,未照合,対応例を要照合。,coverage-spd-sep-web.md,11,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:4,SPD,SPD-SEP/Web,トピック,Non-core,4,持続可能な開発とサーバーホスティング,未照合,対応例を要照合。,coverage-spd-sep-web.md,12,原典照合結果は監査記録参照
@@ -3787,7 +3787,7 @@ SPD-SEP/Web:トピック:Non-core:6,SPD,SPD-SEP/Web,トピック,Non-core,6,ネ�
 SPD-SEP/Web:トピック:Non-core:7,SPD,SPD-SEP/Web,トピック,Non-core,7,前向きなオンラインコミュニティ,未照合,対応例を要照合。,coverage-spd-sep-web.md,15,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:8,SPD,SPD-SEP/Web,トピック,Non-core,8,収益化と広告,未照合,対応例を要照合。,coverage-spd-sep-web.md,16,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:9,SPD,SPD-SEP/Web,トピック,Non-core,9,ゲーミフィケーションの倫理,部分,依頼398で休憩時の進捗と通知の固定例を比較。広い設計評価は未対応,coverage-spd-sep-web.md,17,原典照合結果は監査記録参照
-SPD-SEP/Web:学習成果:Non-core:1,SPD,SPD-SEP/Web,学習成果,Non-core,1,モバイル計算と社会の通信・情報流通,未照合,対応例を要照合。,coverage-spd-sep-web.md,23,原典照合結果は監査記録参照
+SPD-SEP/Web:学習成果:Non-core:1,SPD,SPD-SEP/Web,学習成果,Non-core,1,モバイル計算と社会の通信・情報流通,ゲーム内の代替評価を検証済み,更新時刻と複数の伝達経路を設計し、端末・通信の差による到達を評価,coverage-spd-sep-web.md,23,原典照合結果は監査記録参照
 SPD-SEP/Web:学習成果:Non-core:2,SPD,SPD-SEP/Web,学習成果,Non-core,2,日常の作業を支援するモバイルアプリの設計,未照合,対応例を要照合。,coverage-spd-sep-web.md,24,原典照合結果は監査記録参照
 SPD-SEP/Web:学習成果:Non-core:3,SPD,SPD-SEP/Web,学習成果,Non-core,3,モバイルの普及と仕事・生活の両立,未照合,対応例を要照合。,coverage-spd-sep-web.md,25,原典照合結果は監査記録参照
 SPD-SEP/Web:学習成果:Non-core:4,SPD,SPD-SEP/Web,学習成果,Non-core,4,モバイルと健康管理・医療サービス,未照合,対応例を要照合。,coverage-spd-sep-web.md,26,原典照合結果は監査記録参照

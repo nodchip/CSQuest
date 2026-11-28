@@ -1,3 +1,4 @@
+import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
 import {compareMobileAiFairness} from "./workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route.js";
 import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
 import {reviewMobileBookingSafety} from "./workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js";
@@ -15279,6 +15280,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("平地では100件中５件、坂の地域では20件中６件が通れない勧めでした。どう読みますか？",compareMobileAiFairness.observe.choices,[compareMobileAiFairness.observe.answer],"地域別の勧め"),operationTrial:"fpl-workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-observe"},
    {...scenario("地図が古く、人が通れるか分からない場合には、どう表示しますか？",compareMobileAiFairness.review.choices,[compareMobileAiFairness.review.answer],"勧めを直す経路"),operationTrial:"fpl-workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-review"},
+  ]},
+ 'workshop-keep-public-route-notices-readable-without-personal-tracking':{region:'workshop',title:"旅人の足取りを集めず、運航の変更を広く伝えよう",goal:"公開する原本と、必要に応じて受け取る連絡を分けます。",person:'lira',
+  endingAlt:"公開の時刻表に、読むだけでも位置や登録が必要な案が出ました。携帯札のある人にもない人にも、同じ変更を届けます。",
+  intro:"公開の時刻表に、読むだけでも位置や登録が必要な案が出ました。携帯札のある人にもない人にも、同じ変更を届けます。",
+  lesson:"モバイルの配信で情報を広く届けるには、公開につかう原本、個別通知に要るデータ、端末がないときの経路を分けます。違う経路で届く時刻と内容も確かめます。",
+  scenarios:[
+   {...scenario("急な変更を全員に知らせるため、どのデータがいりますか？",distributePrivateRouteNotices.observe.choices,[distributePrivateRouteNotices.observe.answer],"情報の流れる先"),operationTrial:"fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-observe"},
+   {...scenario("古い掲示板では出航、携帯札では欠航のままです。どの対応で違いが減りますか？",distributePrivateRouteNotices.review.choices,[distributePrivateRouteNotices.review.answer],"伝え方の点検"),operationTrial:"fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
