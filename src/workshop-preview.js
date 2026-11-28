@@ -1,3 +1,4 @@
+import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
 import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
 import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
@@ -5517,6 +5518,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-iterate":{button:'workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-trial',label:"途中の積を反復で更新する",success:"順に掛けて24を得られました。",run:iterationAndRecursionTradeoff.iterate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-recursion":{button:'workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-trial',label:"再帰の終わる条件と戻る処理を選ぶ",success:"小さい答えを使って24を求められました。",run:iterationAndRecursionTradeoff.recursion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-cost":{button:'workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-trial',label:"反復と再帰の長所と負担を比較する",success:"同じ答えと実行方法の違いを説明できました。",run:iterationAndRecursionTradeoff.cost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-invalid":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"条件を満たせない枝から戻る",success:"必要のない候補を除けました。",run:exponentialSearchAndBounds.invalid.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-bound":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"改善しない枝を下限で除く",success:"既存の答えより良くならない理由を確かめられました。",run:exponentialSearchAndBounds.bound.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-priority":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"下限の意味と次に調べる順を選ぶ",success:"見積りの条件を調べられました。",run:exponentialSearchAndBounds.priority.run,draw:drawNoticeLogicTable},

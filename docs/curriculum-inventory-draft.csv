@@ -727,7 +727,7 @@ AL-Strategies:トピック:CS Core:1e-iii,AL,AL-Strategies,トピック,CS Core,
 AL-Strategies:トピック:CS Core:1e-iv,AL,AL-Strategies,トピック,CS Core,1e-iv,動的計画法,検証済み,最長共通部分列で小さい問いの組と依存関係を選び、再計算・メモ化・表の順次更新を比べる。337・338の部分和、913の経路表、1198のナップサックにも同じ考え方が現れる。[検証記録](archive-common-work-audit.md),coverage-al-strategies.md,21,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1f,AL,AL-Strategies,トピック,CS Core,1f,時間と領域のトレードオフ,検証済み,範囲和での前計算、追加領域、問い合わせと一つの更新が影響する範囲を比べる。,coverage-al-strategies.md,22,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:2,AL,AL-Strategies,トピック,CS Core,2,指数的増大への対処,検証済み,条件で戻る探索、分枝限定の下限8+3>10、A*の優先の例を比較する。,coverage-al-strategies.md,23,原典照合結果は監査記録参照
-AL-Strategies:トピック:CS Core:3,AL,AL-Strategies,トピック,CS Core,3,反復と再帰,部分,566で同じ和の２手法と呼出しを比較。一般の実装と性能は未評価。,coverage-al-strategies.md,24,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:3,AL,AL-Strategies,トピック,CS Core,3,反復と再帰,検証済み,固定の積を途中値の更新と縮小した呼出しで比較。停止条件と途中の状態を確認する。,coverage-al-strategies.md,24,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4,AL,AL-Strategies,トピック,KA Core,4,追加のアルゴリズム手法,部分,415・692・693で近似・反復改善・確率的手法の固定例を操作。一般の設計と保証は未評価。,coverage-al-strategies.md,25,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:KA Core:4a,AL,AL-Strategies,トピック,KA Core,4a,近似アルゴリズム,部分,415で４塔の頂点被覆と２倍以内の根拠を扱う。任意の規模と他の手法は未評価。,coverage-al-strategies.md,26,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4b,AL,AL-Strategies,トピック,KA Core,4b,反復改善,部分,692で単位容量の水路に増加路を通し、逆向き残余辺で流れを組み替える。任意の容量・水路網や単体法は未評価。,coverage-al-strategies.md,27,原典照合結果は監査記録参照
@@ -739,7 +739,7 @@ AL-Strategies:学習成果:CS Core:1b,AL,AL-Strategies,学習成果,CS Core,1b,�
 AL-Strategies:学習成果:CS Core:2,AL,AL-Strategies,学習成果,CS Core,2,基礎単位の各アルゴリズムと手法の関係を説明,部分,55・88・110などを操作。全アルゴリズムとの対応と説明は未評価。,coverage-al-strategies.md,38,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:3,AL,AL-Strategies,学習成果,CS Core,3,与えられたアルゴリズムの手法を説明,部分,個々の固定例はある。未知の手法の分類や自由な説明は未評価。,coverage-al-strategies.md,39,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:4,AL,AL-Strategies,学習成果,CS Core,4,実問題に対して手法とトレードオフを評価,ゲーム内の代替評価を検証済み,倉庫の定期的な問い合わせと更新の固定問題で、都度集計と前計算を用途に合わせて比較する。自由な評価は対象外。,coverage-al-strategies.md,40,原典照合結果は監査記録参照
-AL-Strategies:学習成果:CS Core:5,AL,AL-Strategies,学習成果,CS Core,5,同一問題の反復と再帰の長短を説明,部分,566で和と呼出しを比較。実測・自由な説明と他の問題は未評価。,coverage-al-strategies.md,41,原典照合結果は監査記録参照
+AL-Strategies:学習成果:CS Core:5,AL,AL-Strategies,学習成果,CS Core,5,同一問題の反復と再帰の長短を説明,ゲーム内の代替評価を検証済み,同じ階乗の二方式の途中値、基底、残る呼出し、読みやすさを選ぶ。自由な説明は評価外。,coverage-al-strategies.md,41,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:6,AL,AL-Strategies,学習成果,CS Core,6,貪欲法の最適性を評価,ゲーム内の代替評価を検証済み,同一目的で貪欲と最適の枚数を比較し、別問題で置換の条件を選ぶ。一般の証明作成は評価外。,coverage-al-strategies.md,42,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:7,AL,AL-Strategies,学習成果,CS Core,7,指数的な問題への複数の対処を説明,ゲーム内の代替評価を検証済み,全探索と枝を除く方法、下限と優先順の条件を固定の三場面で説明する選択。自由な説明は評価外。,coverage-al-strategies.md,43,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:1,AR,AR-Assembly,トピック,CS Core,1,フォン・ノイマン型構成,検証済み,共有メモリからの命令と数の読み、命令・データ経路を分ける構成、命令・データ別キャッシュで主記憶を共有する構成を比較。,coverage-ar-assembly.md,9,原典照合結果は監査記録参照

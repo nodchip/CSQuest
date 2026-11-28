@@ -1,3 +1,4 @@
+import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
 import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
 import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
@@ -8934,6 +8935,15 @@ export const newEntrances={
    {...scenario("正の重さの荷を足す途中で、すでに重さ6です。上限5ならどうしますか？",exponentialSearchAndBounds.invalid.choices,[exponentialSearchAndBounds.invalid.answer],"今から軽くなる操作があるかを確かめます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-invalid"},
    {...scenario("今の最良の道は時間10です。途中で8、残りは少なくとも3かかる道を続けますか？",exponentialSearchAndBounds.bound.choices,[exponentialSearchAndBounds.bound.answer],"残る時間と足した下限を比べます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-bound"},
    {...scenario("XとYに次の候補があります。ここまでと残りの値でどう考えますか？",exponentialSearchAndBounds.priority.choices,[exponentialSearchAndBounds.priority.answer],"ここまでに使った量と、残りの下限を合わせます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-priority"},
+  ]},
+ 'workshop-find-the-same-product-by-repeating-or-calling-smaller-steps':{region:'workshop',title:"二つのやり方で、同じ積を求められました",goal:"繰り返しと再帰で、途中の値と終わる条件を比べよう。",person:'lira',
+  endingAlt:"工房の係が一つの計算台で値を順に更新し、別の係は小さい問いの札を重ねて待つ様子を確かめている。",
+  intro:"一から四までの数を掛けます。途中の値をその場で更新する場合と、小さい問いの結果を待つ場合を試しましょう。",
+  lesson:"反復では、次に調べる数と途中の結果を繰り返し更新します。再帰では、小さい同じ形の問いを呼び出し、終わる条件に達してから答えを戻します。同じ値を求めても、呼出しの間に必要な記録や手順の読みやすさが違う場合があります。",
+  scenarios:[
+   {...scenario("反復で1から4までを掛けます。途中の値をどう使いますか？",iterationAndRecursionTradeoff.iterate.choices,[iterationAndRecursionTradeoff.iterate.answer],"今の結果に次の数を掛けます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-iterate"},
+   {...scenario("同じ積を、小さい問いを呼んで求めます。どこで止めますか？",iterationAndRecursionTradeoff.recursion.choices,[iterationAndRecursionTradeoff.recursion.answer],"掛ける数が0または1の場合を見ます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-recursion"},
+   {...scenario("両方で24になりました。実際の選択では何を比べますか？",iterationAndRecursionTradeoff.cost.choices,[iterationAndRecursionTradeoff.cost.answer],"途中で保持する状態と、読みやすい形を見ます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
