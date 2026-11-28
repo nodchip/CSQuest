@@ -1,3 +1,4 @@
+import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
 import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
 import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
@@ -5430,6 +5431,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"バイト順を取り決めに合わせる",success:"受け手が長さ256と読めるようにできました。",run:validatedWireFormats.header.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"圧縮した値と展開した内容を照合する",success:"元と同じ印の並びに戻せました。",run:validatedWireFormats.compression.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-validate":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"形式を検査し、通信を保護する",success:"受け入れの条件と保護を区別できました。",run:validatedWireFormats.validate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-only-the-authorized-guide-read-the-record-peer":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"接続相手を確認し、経路上で記録を保護する",success:"信頼できる接続か確かめられました。",run:protectedRecordDelivery.peer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-only-the-authorized-guide-read-the-record-role":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"認証と認可を使い分ける",success:"記録を渡してよい相手を選べました。",run:protectedRecordDelivery.role.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-only-the-authorized-guide-read-the-record-scope":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"用途に対する守りの範囲を判断する",success:"対策を用途に合わせて点検できました。",run:protectedRecordDelivery.scope.run,draw:drawNoticeLogicTable},

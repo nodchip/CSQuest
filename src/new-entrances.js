@@ -1,3 +1,4 @@
+import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
 import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
 import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
@@ -8059,6 +8060,15 @@ export const newEntrances={
    {...scenario("信頼している案内所から記録を読みたい時、通信の初めに何を確かめますか？",protectedRecordDelivery.peer.choices,[protectedRecordDelivery.peer.answer],"内容を守ることと、どこに接続したかを見ます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-peer"},
    {...scenario("通信が確立しました。誰に記録を渡しますか？",protectedRecordDelivery.role.choices,[protectedRecordDelivery.role.answer],"身元を確かめた後に、読んでよい人か見ます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-role"},
    {...scenario("この対策でどこまで守れると説明しますか？",protectedRecordDelivery.scope.choices,[protectedRecordDelivery.scope.answer],"通信、受け手の権限、保管を分けます。"),operationTrial:"fpl-workshop-let-only-the-authorized-guide-read-the-record-scope"},
+  ]},
+ 'workshop-pack-the-record-so-the-receiver-can-check-it':{region:'workshop',title:"受け取った帳面を安全に開く条件を確かめられました",goal:"数を取り決めた形に並べ、圧縮と受け取り時の検査を行おう。",person:'lira',
+  endingAlt:"二人の係が、小さな荷の記録を箱にまとめ、長さと中身の印を受け渡し口で照合している。",
+  intro:"荷の帳面を持ち運ぶ前に、内容を伝言に収めます。送り手と受け手が同じ取り決めで読めるか確かめましょう。",
+  lesson:"データを送る形式には、数のバイト順、読み分けるための種類や長さなどを決めます。受け手は実際に届いた内容と長さを検査し、圧縮していれば展開後の上限を考えます。圧縮は量を減らすため、暗号化は内容を保護するために使います。",
+  scenarios:[
+   {...scenario("長さ256を、上の位が先の二バイトで送ります。正しい並びはどれですか？",validatedWireFormats.header.choices,[validatedWireFormats.header.answer],"256は十六進で100です。二バイトの並びにします。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header"},
+   {...scenario("同じ印256個を圧縮すると、24バイトになりました。何を確認しますか？",validatedWireFormats.compression.choices,[validatedWireFormats.compression.answer],"圧縮前と展開後で、どの値が同じかを見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression"},
+   {...scenario("受け取り側では、どんな条件を調べてから本文を使いますか？",validatedWireFormats.validate.choices,[validatedWireFormats.validate.answer],"長さの数字と実際の内容、展開後の量、通信の守りを別々に見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-validate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
