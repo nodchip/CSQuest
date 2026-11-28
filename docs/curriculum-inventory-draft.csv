@@ -1857,8 +1857,8 @@ GIT-Shading:トピック:KA Core:2c,GIT,GIT-Shading,トピック,KA Core,2c,波�
 GIT-Shading:トピック:KA Core:3,GIT,GIT-Shading,トピック,KA Core,3,シャドウマッピング,検証済み,光源の座標・深さ比較・バイアスと影の欠落を数値で判断,coverage-git-shading.md,16,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:4,GIT,GIT-Shading,トピック,KA Core,4,遮蔽カリング,検証済み,画面上の範囲と奥行きから完全に隠れる対象を省く,coverage-git-shading.md,17,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:5,GIT,GIT-Shading,トピック,KA Core,5,BSDF とマイクロファセット,検証済み,粗さ・遮り・Fresnel 項を分けて反射と透過を理解する,coverage-git-shading.md,18,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:6,GIT,GIT-Shading,トピック,KA Core,6,表面下散乱,部分,883で石の中の散乱・吸収と異なる位置からの出射、打切りを比較。連続媒体・波長・BSSRDF の数値評価や実画像は未評価。,coverage-git-shading.md,19,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:7,GIT,GIT-Shading,トピック,KA Core,7,面光源,部分,732で線状光源の５点と遮蔽、733で５点の可視割合の標本推定を比較。連続的な面積積分・光量・３次元は未評価。,coverage-git-shading.md,20,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:6,GIT,GIT-Shading,トピック,KA Core,6,表面下散乱,検証済み,入射点と出射点を別々に記録し、反射・内部散乱・吸収を見分ける,coverage-git-shading.md,19,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:7,GIT,GIT-Shading,トピック,KA Core,7,面光源,検証済み,面の標本ごとに遮蔽を調べ、半影の相対的な明るさを求める,coverage-git-shading.md,20,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:8,GIT,GIT-Shading,トピック,KA Core,8,階層的深度バッファ,検証済み,子タイルから最大深度を集約し、粗い階層での保守的な判定を選ぶ,coverage-git-shading.md,21,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:9,GIT,GIT-Shading,トピック,KA Core,9,画像ベースレンダリング,部分,889で左右の７画素を混合・奥行きで再投影し、両入力で隠れた点を比較。実写真・深度推定・表面や穴埋めは未評価。,coverage-git-shading.md,22,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:10,GIT,GIT-Shading,トピック,KA Core,10,非写実的描画,部分,186で拡散光を３段階に分ける。輪郭線や一般の様式は未評価。,coverage-git-shading.md,23,原典照合結果は監査記録参照

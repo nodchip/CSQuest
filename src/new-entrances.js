@@ -1,3 +1,4 @@
+import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
 import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
 import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
@@ -11217,6 +11218,14 @@ export const newEntrances={
    {...scenario("Phong モデルの鏡面反射項のうち、角度に依存する係数はいくつですか？",glassRayBranches.phong.choices,[glassRayBranches.phong.answer],"球のつやを調べる簡略な Phong モデル"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-phong"},
    {...scenario("微小面の向きのばらつきが大きくなると、つやはどう変わりますか？",glassRayBranches.surface.choices,[glassRayBranches.surface.answer],"同じ材質の二つの加工"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-surface"},
    {...scenario("空気からガラスに入る光について、光線追跡の続きはどれですか？",glassRayBranches.rays.choices,[glassRayBranches.rays.answer],"空気からガラスに入る、吸収なしの境界"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-rays"},
+  ]},
+ 'workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow':{region:'workshop',title:"ろうの花に広がる光とやわらかい影を描こう",goal:"材質の中で広がる光と、面光源の一部が隠れたときの影をそれぞれ計算します。",person:'lira',
+  endingAlt:"工房で大きな灯りに照らされたろうの花と、縁がぼんやりした影",
+  intro:"工房のろうの花は、表から照らしても花びらの少し離れた場所が明るくなります。大きな灯りに掛け直すと、台に落ちる影の縁も変わります。",
+  lesson:"表面下散乱は、光が材質に入って内部で向きを変え、別の点から出る現象です。内部での移動と吸収を含めると、入口と出口の位置を結び付けられます。面光源の一部だけが遮られる場所には半影ができます。照明は各標本の可視性、角度、距離、強さで変わります。",
+  scenarios:[
+   {...scenario("入口から離れた場所に出る光はどれですか？",waxAreaLight.wax.choices,[waxAreaLight.wax.answer],"ろうの花に入る光の経路"),operationTrial:"fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-wax"},
+   {...scenario("四つの標本のうち三つが見える場所の明るさは、全部見えるときの何割ですか？",waxAreaLight.areaLight.choices,[waxAreaLight.areaLight.answer],"面光源上の四つの同じ重みの標本"),operationTrial:"fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-areaLight"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
