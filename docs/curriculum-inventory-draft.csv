@@ -590,7 +590,7 @@ AL-Foundational:トピック:CS Core:10,AL,AL-Foundational,トピック,CS Core,
 AL-Foundational:トピック:CS Core:11,AL,AL-Foundational,トピック,CS Core,11,探索アルゴリズム,部分,08・21・29・88で固定例を操作。一般の分析は未評価。,coverage-al-foundational.md,28,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:11a,AL,AL-Foundational,トピック,CS Core,11a,線形探索,検証済み,順不同の棚、空の棚、不在、同番号の最初の一致に同じ手順を適用し、不在の比較は冊数に比例することを確かめる。[検証記録](archive-search-policy-audit.md),coverage-al-foundational.md,29,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:11b,AL,AL-Foundational,トピック,CS Core,11b,二分探索,検証済み,整列済みの棚で目的以上の最初の位置を求め、範囲の半減と最悪比較回数を確認する。同番号が続く場合と不在を区別する。[検証記録](archive-search-policy-audit.md),coverage-al-foundational.md,30,原典照合結果は監査記録参照
-AL-Foundational:トピック:CS Core:11c,AL,AL-Foundational,トピック,CS Core,11c,木の深さ・幅優先探索,部分,08・21で固定グラフを探索し、369で深さ２〜６の完全二分木の左端・右端を探す調査数を比較。一般の解析は未評価。,coverage-al-foundational.md,31,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:11c,AL,AL-Foundational,トピック,CS Core,11c,木の深さ・幅優先探索,検証済み,固定木でDFS/BFSの訪問順、層の広さ、道の深さ、全節を調べる場合と枝選択を区別する。,coverage-al-foundational.md,31,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:12,AL,AL-Foundational,トピック,CS Core,12,整列アルゴリズム,部分,05・55・713・894・909で固定例を操作。一般の正しさと分析は未評価。,coverage-al-foundational.md,32,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:12a,AL,AL-Foundational,トピック,CS Core,12a,二次時間の整列,検証済み,挿入ソート・選択ソートの整列済み部分を追い、同値の順序と昇順・逆順での比較回数を試す。反復ごとの比較回数から最悪二次となる根拠を確かめる。[検証記録](archive-sort-work-audit.md),coverage-al-foundational.md,33,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:12b,AL,AL-Foundational,トピック,CS Core,12b,対数線形時間の整列,検証済み,マージソートの段数、クイックソートの基準による偏り、TimSort の順序列検出、短い列の挿入、隣接する列の安定な併合を試す。[検証記録](archive-run-sorting-audit.md),coverage-al-foundational.md,34,原典照合結果は監査記録参照

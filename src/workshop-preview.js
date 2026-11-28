@@ -1,3 +1,4 @@
+import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
 import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
 import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
 import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
@@ -5498,6 +5499,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-a-tree-path-or-check-every-branch-order":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"探す順による訪問数を比べる",success:"Dまでの二つの順を確かめられました。",run:treeSearchDepthAndWidth.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-a-tree-path-or-check-every-branch-worst":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"探索の訪問数と木の高さを区別する",success:"高さだけで決められない費用を説明できました。",run:treeSearchDepthAndWidth.worst.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-a-tree-path-or-check-every-branch-space":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"道の記録と、広い層の待ち列を比べる",success:"順と必要な記録を区別できました。",run:treeSearchDepthAndWidth.space.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-one-entry-for-each-kind-of-flower-unique":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"集合の要素を一度ずつ記録する",success:"違う種類だけを残せました。",run:setOperationsAndRepresentations.unique.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-one-entry-for-each-kind-of-flower-operations":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"共通部分と片方だけの部分を求める",success:"二つの集合から必要な種類を選べました。",run:setOperationsAndRepresentations.operations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-one-entry-for-each-kind-of-flower-layout":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"要素に合う集合の表現を選ぶ",success:"扱う範囲に合う表現を比べられました。",run:setOperationsAndRepresentations.layout.run,draw:drawNoticeLogicTable},
