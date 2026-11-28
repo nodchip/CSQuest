@@ -1,3 +1,4 @@
+import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
 import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
 import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
 import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
@@ -9550,6 +9551,15 @@ export const newEntrances={
    {...scenario("どの封印にも確認した番人がいる、という文に合う表現はどれですか？",symbolicAndLearnedRecordsCases.perSeal.choices,[symbolicAndLearnedRecordsCases.perSeal.answer],"どの封印にも、それを確認した番人がいる"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-perSeal"},
    {...scenario("別々の番人が各封印を確認した場合、元の文と一人がすべて確認する文は成り立ちますか？",symbolicAndLearnedRecordsCases.witness.choices,[symbolicAndLearnedRecordsCases.witness.answer],"二つの封印を別々の番人が確認した記録"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-witness"},
    {...scenario("観測を基に二つの数を変える表し方は、事実を論理式で示す場合と何が違いますか？",symbolicAndLearnedRecordsCases.learned.choices,[symbolicAndLearnedRecordsCases.learned.answer],"よく一緒に出る二種類の文脈から、札の値を学ぶ"),operationTrial:"fpl-workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs-learned"},
+  ]},
+ 'workshop-update-the-iris-estimate-after-measuring-a-petal':{region:'workshop',title:"花弁の観測から、花の種類の見込みを更新できました",goal:"証拠に当てはまる件数を選び、条件を逆にした確率や、新しい集団での事前の割合と区別しましょう。",person:'lira',
+  endingAlt:"温室の作業台で、植物を調べる職人が紫のアヤメの花弁の長さを測っています。",
+  intro:"アヤメを測った二種類の記録があります。花弁が長いという知らせから、どちらの種類かを考えます。観測する前の種類の割合が変わる場合も見ます。",
+  lesson:"ベイズの定理では、仮説の事前確率と仮説のもとで証拠が出る確率を掛け、証拠の確率で割ります。証拠が同じでも事前の割合が変わると、事後の見込みも変わり得ます。",
+  scenarios:[
+   {...scenario("花弁が5 cm以上と分かったとき、virginicaの割合をどの件数から求めますか？",irisBayesWorkedExamples.actual.choices,[irisBayesWorkedExamples.actual.answer],"二種類のアヤメを各50件測った実データ"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-actual"},
+   {...scenario("同時に起こる二つの条件を使い、仮説の事後確率をどう求めますか？",irisBayesWorkedExamples.derive.choices,[irisBayesWorkedExamples.derive.answer],"二つの条件付き確率から、同時に起こる確率を作る"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-derive"},
+   {...scenario("もとの種類の割合を変えると、同じ証拠からの推定はどう変わりますか？",irisBayesWorkedExamples.prior.choices,[irisBayesWorkedExamples.prior.answer],"新しい集団では、仮にvirginicaが全体の20%だとする"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-prior"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
