@@ -1,3 +1,4 @@
+import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
 import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove,drawMeasuredGpuBenchmark} from "./workshop-measure-how-the-many-tiles-move.js";
@@ -5360,6 +5361,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-show-the-flag-after-the-parcel-is-ready-publish":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"値を公開する順と返事を選ぶ",success:"送り手と受け手で、役割を確認できました。",run:flagAfterParcelReady.publish.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-the-flag-after-the-parcel-is-ready-order":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"正しい通知から値を読む条件を選ぶ",success:"すでに公開された値を使える条件が決まりました。",run:flagAfterParcelReady.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"引渡しと生成した命令の結果を確認する",success:"二人で順番を守り、すべての値を受け取れました。",run:flagAfterParcelReady.observe.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-the-flag-after-the-parcel-is-ready-reuse":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"同じ場所を再利用できる条件を選ぶ",success:"工房で一つの棚を使って、伝票を順に渡せました。",run:flagAfterParcelReady.reuse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-collision":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"加算が失われない条件を選ぶ",success:"二人が足した分を残せました。",run:ledgerOneWorkerHolds.collision.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-lock":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"ロックを取る操作の順を選ぶ",success:"同時に借りようとしても一人だけが書けました。",run:ledgerOneWorkerHolds.lock.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-native":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"二種類の加算の実行結果を比べる",success:"全ての加算を残せることを確かめました。",run:ledgerOneWorkerHolds.native.run,draw:drawNoticeLogicTable},

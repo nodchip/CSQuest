@@ -1,3 +1,4 @@
+import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
 import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove} from "./workshop-measure-how-the-many-tiles-move.js";
@@ -7330,6 +7331,16 @@ export const newEntrances={
    {...scenario("帳面は空いていると読んだあと、どう一人だけに貸しますか？",ledgerOneWorkerHolds.lock.choices,[ledgerOneWorkerHolds.lock.answer],"空きの確認と、貸出中への変更を一つの操作にします。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-lock"},
    {...scenario("四人で行った実験から、何が分かりますか？",ledgerOneWorkerHolds.native.choices,[ledgerOneWorkerHolds.native.answer],"最終値、生成した命令、測った範囲を見ます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-native"},
    {...scenario("同じ帳面を使う時間が長くなったら、どんな方法がありますか？",ledgerOneWorkerHolds.scale.choices,[ledgerOneWorkerHolds.scale.answer],"同じ場所へ同時に書く必要がある仕事と、あとでまとめられる仕事を分けます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-scale"},
+  ]},
+ 'workshop-show-the-flag-after-the-parcel-is-ready':{region:'workshop',title:"値を置いてから合図を出し、受け取ったら返事をする",goal:"二人の間で値と通知を順に渡し、同じ場所を繰り返し安全に使おう。",person:'lira',
+  endingAlt:"工房で一人が品物を棚へ置いて旗を上げ、向こうの仲間がその合図で品物を受け取っている。",
+  intro:"二人の職人が、同じ棚で一枚ずつ伝票を受け渡します。先に合図が見えて、まだ書いていない伝票を読まれることや、読み終わる前に次の伝票で上書きされることを防ぎましょう。",
+  lesson:"二点間同期では、送り手が公開した値を、対応する相手が必要な順で受け取ります。送り手のReleaseに対応する通知を受け手がAcquireで読むと、公開した値を読む順序が成立します。同じ場所を再利用する場合は、受け取りが終わったことも伝えます。",
+  scenarios:[
+   {...scenario("値と通知をどの順に渡しますか？",flagAfterParcelReady.publish.choices,[flagAfterParcelReady.publish.answer],"受け手は通知を使って、読む時を決めます。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-publish"},
+   {...scenario("どの通知を読めば、新しい値を使えますか？",flagAfterParcelReady.order.choices,[flagAfterParcelReady.order.answer],"対応する番号と順序の取り決めを両方見ます。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-order"},
+   {...scenario("同じ場所を一万回使っても、指定した値を受け取れましたか？",flagAfterParcelReady.observe.choices,[flagAfterParcelReady.observe.answer],"合った数と、別のCPU用に生成した命令を区別します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe"},
+   {...scenario("次に同じ棚を使ってよいのはいつですか？",flagAfterParcelReady.reuse.choices,[flagAfterParcelReady.reuse.answer],"前の値を読んだかを、受け手が確認します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-reuse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
