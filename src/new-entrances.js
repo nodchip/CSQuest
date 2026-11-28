@@ -1,3 +1,4 @@
+import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
 import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
@@ -8089,6 +8090,15 @@ export const newEntrances={
    {...scenario("Aにだけ読み取り可能の知らせが来ました。どうしますか？",ioReadinessAndCompletion.select.choices,[ioReadinessAndCompletion.select.answer],"どの接続から得た知らせかを確認します。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-select"},
    {...scenario("通知の後、別の読み手が先に取ってAが空になりました。次に何をしますか？",ioReadinessAndCompletion.ready.choices,[ioReadinessAndCompletion.ready.answer],"通知と実際の読取りの結果を見ます。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-ready"},
    {...scenario("Aに非同期の要求を出しました。結果を待つ時はどうしますか？",ioReadinessAndCompletion.completion.choices,[ioReadinessAndCompletion.completion.answer],"結果が必要な仕事と、結果がなくてもできる仕事を分けます。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-completion"},
+  ]},
+ 'workshop-find-where-two-blocking-messengers-stop':{region:'workshop',title:"二人の伝言が止まった理由を突き止められました",goal:"送る側と受ける側の状態を追い、行き止まりと完了を区別しよう。",person:'lira',
+  endingAlt:"木の仕切りを挟んだ二人の使いが、片方は手紙を差し出し、もう片方が受け取るために手を伸ばしている。",
+  intro:"木の仕切りを挟んだ伝言役は、相手と手が合ったときだけ手紙を渡せます。ふたりが同時に送ろうとしたらどうなるでしょう。",
+  lesson:"通信の形式モデルでは、各活動の位置を合わせて一つの状態とし、成立する送受信を遷移として表せます。両方が相手の受信を待つと、未完了のまま動けないことがあります。状態の移動を調べると、正常な完了とデッドロックを区別できます。",
+  scenarios:[
+   {...scenario("両方が先に送ります。送信は相手が受け取るまで進みません。何が起きますか？",blockingChannelStateGraph.stop.choices,[blockingChannelStateGraph.stop.answer],"最初に受け取る人がいるか見ます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-stop"},
+   {...scenario("甲はそのままです。乙の最初の操作をどう変えると通信できますか？",blockingChannelStateGraph.repair.choices,[blockingChannelStateGraph.repair.answer],"送る側と受ける側が対になる時だけ進みます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-repair"},
+   {...scenario("状態の移動が一つもない時、何を確認しますか？",blockingChannelStateGraph.analysis.choices,[blockingChannelStateGraph.analysis.answer],"途中で止まったか、必要な仕事をすべて終えたかを見ます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-analysis"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

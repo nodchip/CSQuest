@@ -1,3 +1,4 @@
+import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
 import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
@@ -5433,6 +5434,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-where-two-blocking-messengers-stop-stop":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"進めない送信条件を見つける",success:"二つの待ちが終わらない理由が分かりました。",run:blockingChannelStateGraph.stop.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-two-blocking-messengers-stop-repair":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"役割をそろえて送受信する",success:"二通を渡せる順序を作れました。",run:blockingChannelStateGraph.repair.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-two-blocking-messengers-stop-analysis":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"未完了の終端と正常な完了を判定する",success:"二つの終端を区別できました。",run:blockingChannelStateGraph.analysis.run,draw:drawNoticeLogicTable},
  "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-select":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"複数の接続から準備できたものを選ぶ",success:"通知の来た受け口から取れました。",run:ioReadinessAndCompletion.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-ready":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"読取りの競合時に再度準備を待つ",success:"まだ接続が続く場合を区別できました。",run:ioReadinessAndCompletion.ready.run,draw:drawNoticeLogicTable},
  "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-completion":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"完了と保留を見分けて独立した仕事を行う",success:"二つの仕事を適切な順で進められました。",run:ioReadinessAndCompletion.completion.run,draw:drawNoticeLogicTable},
