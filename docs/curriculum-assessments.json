@@ -563,17 +563,19 @@
       }
     },
     "SPD-Game:トピック:KA Core:4b": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-game-scene.md",
-      "row_sha256": "ef75b82a9f263f2d99bee9d568873b0624c3bfaf08c3c265b7efd0cf07ea1c11",
+      "row_sha256": "abe17f46cc7ffec78d032b2b2b1482d9702c11f30e4270cfe10f910082e54142",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
-        "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6"
+        "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6",
+        "src/workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js": "1597cf46a272bfbc9a05ec6bd693c4329add4778c0b839637482a5d424babe63",
+        "tests/workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.test.js": "bd2f716cbcefec46d5f70cfb5981dabcc94aabc4e009013c1997d75e34ade356"
       }
     },
     "SPD-Game:トピック:KA Core:5a": {

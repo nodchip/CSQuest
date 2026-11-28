@@ -1,3 +1,4 @@
+import {threeTurnLanternPrototype} from "./workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js";
 import {gameEngineAndToolChoice} from "./workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js";
 import {gameGraphicsApisAndModel} from "./workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it.js";
 import {gameFragmentShaderComparison} from "./workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader.js";
@@ -15063,6 +15064,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("文章と二つの道を選ぶブラウザーの遊びと、立体の模型が当たる遊びでは何を選びますか？",gameEngineAndToolChoice.observe.choices,[gameEngineAndToolChoice.observe.answer],"必要な機能と作る道具"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-observe"},
    {...scenario("道具のコードを読め、素材も入手できました。配る前に何を調べますか？",gameEngineAndToolChoice.review.choices,[gameEngineAndToolChoice.review.answer],"選定を確かめる"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-review"},
+  ]},
+ 'workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser':{region:'workshop',title:"三手以内に二つの灯りを点ける遊びを、実際に試そう",goal:"仕様どおりに勝つ場合と時間切れ、再開を試し、別の表示や機器へ移す条件を考えます。",person:'lira',
+  endingAlt:"工房は小さな遊びを作ります。東と西の灯りがあり、選ぶごとに一手使います。三手以内に両方を点ければ達成です。",
+  intro:"工房は小さな遊びを作ります。東と西の灯りがあり、選ぶごとに一手使います。三手以内に両方を点ければ達成です。",
+  lesson:"ゲームは短い試作で規則と操作を確かめ、結果を観察して変更します。ビルド後は勝ち・負け・再開、対象の画面や入力、移植や翻訳で変わる条件を試します。",
+  scenarios:[
+   {...scenario("この模型で、東を二回、西を一回選んだ人はどうなりますか？",threeTurnLanternPrototype.observe.choices,[threeTurnLanternPrototype.observe.answer],"短い遊びの仕様"),operationTrial:"fpl-workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-observe"},
+   {...scenario("完成したものを、別の人と別の装置にも渡す前にどう確かめますか？",threeTurnLanternPrototype.review.choices,[threeTurnLanternPrototype.review.answer],"試作から使える形へ"),operationTrial:"fpl-workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

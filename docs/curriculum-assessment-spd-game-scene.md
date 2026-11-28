@@ -10,3 +10,5 @@
 両活動は元の依頼の達成条件には含まれず、クリアしたことがこれらの活動を完了した証拠にはならない。上記テストは固定例に限られ、エンジンやゲーム開発一般の正確性を保証しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-audit.md)を参照。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-audit.md)を参照。
