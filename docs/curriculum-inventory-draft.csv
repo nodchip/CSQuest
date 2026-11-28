@@ -1657,8 +1657,8 @@ GIT-Fundamentals:学習成果:KA Core:13,GIT,GIT-Fundamentals,学習成果,KA Co
 GIT-Fundamentals:学習成果:KA Core:14,GIT,GIT-Fundamentals,学習成果,KA Core,14,グラフィックスライブラリによる GUI の構築,ゲーム内の代替評価を検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,coverage-git-fundamentals.md,61,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1,GIT,GIT-Image,トピック,KA Core,1,形態学的操作,部分,139・140・144・232などの固定例を参照。一般の画像・構造要素や実際の輪郭推定は未評価。,coverage-git-image.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:1a,GIT,GIT-Image,トピック,KA Core,1a,連結成分,検証済み,４近傍と８近傍の探索、未訪問画素、角の接触を照合する,coverage-git-image.md,10,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:1b,GIT,GIT-Image,トピック,KA Core,1b,膨張,部分,139・140・728で十字近傍の固定例。一般の構造要素は未評価。,coverage-git-image.md,11,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:1c,GIT,GIT-Image,トピック,KA Core,1c,収縮,部分,139・140・728で十字近傍の固定例。一般の構造要素は未評価。,coverage-git-image.md,12,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:1b,GIT,GIT-Image,トピック,KA Core,1b,膨張,検証済み,構造要素の中に１があると１になることを使い、実画像の処理で膨らむ方向を照合する,coverage-git-image.md,11,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:1c,GIT,GIT-Image,トピック,KA Core,1c,収縮,検証済み,十字と四角の近隣、範囲外0、すべて１を確認して残る点を判断する,coverage-git-image.md,12,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1d,GIT,GIT-Image,トピック,KA Core,1d,面積・周長・重心など,検証済み,画素集合の面積・外周・重心を同じ座標と辺の定義で計算する,coverage-git-image.md,13,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:2,GIT,GIT-Image,トピック,KA Core,2,色ヒストグラム,部分,724で灰色値の画素数と伸張、４画素の RGB 各成分の画素数を操作。一般の画像は未評価。,coverage-git-image.md,14,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:2a,GIT,GIT-Image,トピック,KA Core,2a,色ヒストグラムの表現,部分,724で灰色値と、３値の RGB 各成分の画素数を表示。一般の区間、色成分の同時分布や実画像は未評価。,coverage-git-image.md,15,原典照合結果は監査記録参照
@@ -1679,7 +1679,7 @@ GIT-Image:トピック:KA Core:5c,GIT,GIT-Image,トピック,KA Core,5c,DCT・�
 GIT-Image:トピック:KA Core:5d,GIT,GIT-Image,トピック,KA Core,5d,ナイキストの定理,部分,221で標本化の固定例、724で１行の縞の間引きと平均を比較。一般の標本化定理や２次元画像全体は未評価。,coverage-git-image.md,30,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5e,GIT,GIT-Image,トピック,KA Core,5e,透かし,部分,813で最下位ビットの印、１画素の変更、量子化、別画像への同じ印を比較。一般の方式・耐性・実画像は未評価。,coverage-git-image.md,31,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:6,GIT,GIT-Image,トピック,KA Core,6,深層学習との関連,部分,661で一次元の窓とプーリング、458で復元模型。実画像・２次元 CNN の学習は未評価。,coverage-git-image.md,32,原典照合結果は監査記録参照
-GIT-Image:学習成果:KA Core:1,GIT,GIT-Image,学習成果,KA Core,1,膨張と収縮で二値画像の縁を平滑化するプログラム,部分,139・140で固定画像を操作。一般の縁の平滑化と実際のプログラムは評価しない。,coverage-git-image.md,38,原典照合結果は監査記録参照
+GIT-Image:学習成果:KA Core:1,GIT,GIT-Image,学習成果,KA Core,1,膨張と収縮で二値画像の縁を平滑化するプログラム,ゲーム内の代替評価を検証済み,実装済みの二つの順序を画像へ適用し、汚れ・穴・輪郭の違いに合わせて処理を選択する,coverage-git-image.md,38,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:2,GIT,GIT-Image,学習成果,KA Core,2,画像の色相を操作,部分,726で４画素の HSV の色相回転と彩度・明度を調節。一般の画像、実データと色管理は未評価。,coverage-git-image.md,39,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:3,GIT,GIT-Image,学習成果,KA Core,3,画像への高域フィルタのプログラム,部分,141で１方向３画素、725で二次元の鮮鋭化を操作。一般の画像・実プログラム・周波数領域は未評価。,coverage-git-image.md,40,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:4,GIT,GIT-Image,学習成果,KA Core,4,インペインティングで欠損画像を復元するプログラム,部分,727で欠損範囲の指定と反復補完を操作。一般のアルゴリズム、実画像とプログラムを書く能力は未評価。,coverage-git-image.md,41,原典照合結果は監査記録参照

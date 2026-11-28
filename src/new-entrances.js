@@ -1,3 +1,4 @@
+import {emblemOperationOrder} from "./workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters.js";
 import {clothRegionMetrics} from "./workshop-label-the-patches-of-a-cloth-and-measure-their-shapes.js";
 import {archiveNaturalLanguageDialog} from "./workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result.js";
 import {eyeTrackingAndArGlasses} from "./workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes.js";
@@ -11728,6 +11729,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("上下左右だけの場合と、斜めもつなぐ場合で、模様の数はどう変わりますか？",clothRegionMetrics.components.choices,[clothRegionMetrics.components.answer],"白い糸で縫った点。左上から右へx、下へy、最初の画素は（0,0）"),operationTrial:"fpl-workshop-label-the-patches-of-a-cloth-and-measure-their-shapes-components"},
    {...scenario("四角だけと右下の点まで合わせた模様で、面積、外周、重心を比べてください。",clothRegionMetrics.features.choices,[clothRegionMetrics.features.answer],"方形と右下の点の面積、周長、重心を調べる"),operationTrial:"fpl-workshop-label-the-patches-of-a-cloth-and-measure-their-shapes-features"},
+  ]},
+ 'workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters':{region:'workshop',title:"紋章から点を消す方法と、穴を埋める方法を選ぼう",goal:"二つの処理を順番を変えて適用し、残る点と穴を確かめます。",person:'lira',
+  endingAlt:"孤立点のある紋章と中央に穴のある紋章を、処理後の形と比べる工房",
+  intro:"工房に二枚の紋章が届きました。一枚には余分な点、もう一枚には欠けた中心があります。どちらも形を見ながら直します。",
+  lesson:"膨張は構造要素の範囲に１があれば広げ、収縮はすべてが１の場所だけを残します。収縮から膨張するオープニングは小さな孤立点を消せます。膨張から収縮するクロージングは小さな穴を埋められます。構造要素の形と画像の端の扱いで、残る輪郭は変わります。",
+  scenarios:[
+   {...scenario("二枚に処理を切り替えて試せます。どちらにどの順で使うと目的に合いますか？",emblemOperationOrder.order.choices,[emblemOperationOrder.order.answer],"上下左右と自分を使う十字の構造要素。画像の外は0"),operationTrial:"fpl-workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-order"},
+   {...scenario("見る近隣を十字から四角に広げると、１回の膨張と収縮はどう変わりますか？",emblemOperationOrder.structure.choices,[emblemOperationOrder.structure.answer],"構造要素を大きくすると変わること"),operationTrial:"fpl-workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-structure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
