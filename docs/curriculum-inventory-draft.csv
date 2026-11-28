@@ -58,7 +58,7 @@ AI-Introduction:トピック:CS Core:6,AI,AI-Introduction,トピック,CS Core,6
 AI-Introduction:トピック:KA Core:7,AI,AI-Introduction,トピック,KA Core,7,例で問題の特性を判定,検証済み,新しい市場の例に五つの軸を同時に当てはめる。,coverage-ai-introduction.md,31,原典照合結果は監査記録参照
 AI-Introduction:トピック:KA Core:8,AI,AI-Introduction,トピック,KA Core,8,主体の性質を例で深める,検証済み,分担と学習の選択を合わせ、観測の偏り、人が確認できる試行の範囲を考える。,coverage-ai-introduction.md,32,原典照合結果は監査記録参照
 AI-Introduction:トピック:KA Core:9,AI,AI-Introduction,トピック,KA Core,9,AI 応用と経済・社会・倫理・安全上の影響を深める,検証済み,地域ごとの精度や費用、データの出どころ、変更管理、人が介入できる運用を比較する。,coverage-ai-introduction.md,33,原典照合結果は監査記録参照
-AI-Introduction:トピック:Non-core:10,AI,AI-Introduction,トピック,Non-core,10,哲学的な問題,部分,依頼686で中国語の部屋と異なる立場に触れる。他の哲学的問題や自由な議論は未評価,coverage-ai-introduction.md,34,原典照合結果は監査記録参照
+AI-Introduction:トピック:Non-core:10,AI,AI-Introduction,トピック,Non-core,10,哲学的な問題,検証済み,中国語の部屋、仕組み全体に注目する応答、身体と意味を結び付ける考えを比較し、目的達成・人らしさ・主観的経験を区別する。,coverage-ai-introduction.md,34,原典照合結果は監査記録参照
 AI-Introduction:トピック:Non-core:11,AI,AI-Introduction,トピック,Non-core,11,AI の歴史,部分,依頼363で1955年の研究計画提案、1980年の R1、2012年の画像分類、2017年の Transformer を史料とともに並べる。多くの人物・研究系統・社会的背景や歴史全体は未対応,coverage-ai-introduction.md,35,原典照合結果は監査記録参照
 AI-Introduction:学習成果:未記載:1,AI,AI-Introduction,学習成果,未記載,1,チューリングテストと中国語の部屋を説明,ゲーム内の代替評価を検証済み,対話で外から行う判定と、規則を使う係・仕組み全体の理解を問う思考実験を説明する選択をする。,coverage-ai-introduction.md,41,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:学習成果:未記載:2,AI,AI-Introduction,学習成果,未記載,2,最適・合理的な推論と人間らしい推論を区別,ゲーム内の代替評価を検証済み,所要時間と、架空の選択傾向を再現する問いから目的に合う方針を選ぶ。,coverage-ai-introduction.md,42,原典照合結果は監査記録参照・区分を要確認

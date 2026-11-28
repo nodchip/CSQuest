@@ -1,3 +1,4 @@
+import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
 import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
@@ -5561,6 +5562,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-room":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"誰や何の理解を扱うか、どんな経験を必要とするかで、論点が変わります。",run:letterRoomPhilosophyCases.room.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-evidence":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"観察できる能力の記録は増えます。哲学的な問いに必要な前提と区別して扱います。",run:letterRoomPhilosophyCases.evidence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-goal":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"問いごとに必要な観察や前提を選びます。",run:letterRoomPhilosophyCases.goal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"運用した例でも、何を予測するか、対象地域や届ける相手によって役立つ条件は変わります。",run:forecastSystemImpactCases.growth.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-effects":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"全体の成績に加え、どの地区で役立ち、どこに別の支援がいるか見ます。",run:forecastSystemImpactCases.effects.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-governance":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"誤りや不明な出どころに気づいたとき、確認し直して止められる仕組みが必要です。",run:forecastSystemImpactCases.governance.run,draw:drawNoticeLogicTable},

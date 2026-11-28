@@ -1,3 +1,4 @@
+import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
 import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
@@ -9387,6 +9388,15 @@ export const newEntrances={
    {...scenario("実際に予報を運用した記録から、新しい町で使うために何を考えますか？",forecastSystemImpactCases.growth.choices,[forecastSystemImpactCases.growth.answer],"運用を始めた天気予報の記録から、町で使う場面を考える"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth"},
    {...scenario("同じ仕組みを港と山で使うとき、何を測って影響を比べますか？",forecastSystemImpactCases.effects.choices,[forecastSystemImpactCases.effects.answer],"港と山の両方で予報を使う費用と便益を見積もる"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-effects"},
    {...scenario("予報の入力や結果に疑いが生じたら、誰が何を確かめますか？",forecastSystemImpactCases.governance.choices,[forecastSystemImpactCases.governance.answer],"誤った予報や、出どころが確認できない情報が来る"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-governance"},
+  ]},
+ 'workshop-ask-what-it-means-for-the-letter-room-to-understand':{region:'workshop',title:"返事が合うことから何が言えるか話し合えました",goal:"どの意味で理解すると呼ぶのか、どんな観察がその問いに答えられるのかを選びましょう。",person:'lira',
+  endingAlt:"二人の学者が、書状を通す小窓のある木の箱を挟んで話し合っています。",
+  intro:"読めない印を規則に従って返す係がいます。部屋の外からは返答が通じるように見えます。係の理解と仕組み全体の理解をどう確かめるか相談します。",
+  lesson:"知的な振る舞いを観察すると、どんな仕事に対応できたか分かります。理解や意識があるとみなすには、何を対象にし、どんな証拠を求めるかを考えます。",
+  scenarios:[
+   {...scenario("係に注目する場合と仕組み全体に注目する場合では、論点がどう違いますか？",letterRoomPhilosophyCases.room.choices,[letterRoomPhilosophyCases.room.answer],"印を返す部屋を、どこまで含めて理解を考えるか"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-room"},
+   {...scenario("新しい場所でも道を案内できたとき、何を確かめられましたか？",letterRoomPhilosophyCases.evidence.choices,[letterRoomPhilosophyCases.evidence.answer],"新しい道や別の場面について、案内を頼む"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-evidence"},
+   {...scenario("人らしさ、仕事の達成、意識や理解について、どういう根拠が要りますか？",letterRoomPhilosophyCases.goal.choices,[letterRoomPhilosophyCases.goal.answer],"同じ動く道具でも、何をよい返答と考えるかが違う"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-goal"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
