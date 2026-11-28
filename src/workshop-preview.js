@@ -1,3 +1,4 @@
+import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
 import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
 import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
@@ -5395,6 +5396,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-two-marks-to-restore-the-light-copy":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"複製の前後の内積を比べる",success:"二つの入力で完全複製に必要な条件を調べました。",run:restoreLightTwoMarks.copy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-two-marks-to-restore-the-light-correct":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"届いた記録に合わせて補正する",success:"古典の値で補正を選べました。",run:restoreLightTwoMarks.correct.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-two-marks-to-restore-the-light-deliver":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"二つの塔に残るものを調べる",success:"状態を一つの受け手へ移せました。",run:restoreLightTwoMarks.deliver.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-control-between-two-light-rails-tensor":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"四つの組に振幅を並べる",success:"二本の独立な状態を一緒に表せました。",run:controlTwoLightRails.tensor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-control-between-two-light-rails-controls":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"制御の向きを変えて表を比べる",success:"振幅が移る二つの組を選べました。",run:controlTwoLightRails.controls.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-control-between-two-light-rails-joint":{button:'workshop-follow-the-control-between-two-light-rails-trial',label:"二本へ行う操作を順にたどる",success:"二つのゲートで位置と符号を操作できました。",run:controlTwoLightRails.joint.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
 import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
 import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
@@ -7707,6 +7708,15 @@ export const newEntrances={
    {...scenario("二本の光をそれぞれ用意したら、どんな振幅の表になりますか？",controlTwoLightRails.tensor.choices,[controlTwoLightRails.tensor.answer],"00、01、10、11の順で、どちらの振幅を掛けるか見ます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-tensor"},
    {...scenario("制御を選び直すと、どの組が変わりますか？",controlTwoLightRails.controls.choices,[controlTwoLightRails.controls.answer],"制御が1になっている組だけを見ます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-controls"},
    {...scenario("左のH、CNOT、制御Zを順に使うと何が変わりますか？",controlTwoLightRails.joint.choices,[controlTwoLightRails.joint.answer],"振幅の位置と、位置は同じで符号が変わる場合を分けます。"),operationTrial:"fpl-workshop-follow-the-control-between-two-light-rails-joint"},
+  ]},
+ 'workshop-send-two-marks-to-restore-the-light':{region:'workshop',title:"離れた塔で光の状態を復元できました",goal:"未知の状態を写せるか比べ、もつれと二つの記録で光の状態を移そう。",person:'lira',
+  endingAlt:"二つの観測台の間を、二枚の札を持った使いが橋を渡っている。",
+  intro:"別の塔へ、調べる前の光の状態を渡します。対になった光と、送り状に書ける二つの値を使いましょう。",
+  lesson:"複製不能定理により、任意の未知の量子状態を完全に複製する一つの操作は作れません。量子テレポーテーションは、もつれた対と二つの古典ビットを使います。受け手が古典ビットに合わせて補正すると、最初の量子状態を復元できます。",
+  scenarios:[
+   {...scenario("0と＋を同じ操作で完全に複製できますか？",restoreLightTwoMarks.copy.choices,[restoreLightTwoMarks.copy.answer],"操作の前後で同じになるべき値を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-copy"},
+   {...scenario("二ビットの記録が届いたら、何をしますか？",restoreLightTwoMarks.correct.choices,[restoreLightTwoMarks.correct.answer],"測った値ごとの補正を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-correct"},
+   {...scenario("元の状態はどこに残りますか？",restoreLightTwoMarks.deliver.choices,[restoreLightTwoMarks.deliver.answer],"送り手の測定と、受け手の補正を分けます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-deliver"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
