@@ -1,3 +1,4 @@
+import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
@@ -6042,6 +6043,16 @@ export const newEntrances={
    {...scenario("手元で使う場合と、変更した版を渡す場合には何を分けて考えますか？",workshopShareWithTheRightTermsTrials.use.choices,[workshopShareWithTheRightTermsTrials.use.answer],"使うことと、他の人に写しを渡すことを分けます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-use"},
    {...scenario("特許の許可と、対象ファイルごとの条件をどう調べますか？",workshopShareWithTheRightTermsTrials.notices.choices,[workshopShareWithTheRightTermsTrials.notices.answer],"ApacheとMPLで、どれが対象か読みます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-notices"},
    {...scenario("工房が実際に渡す前に、何を照合しますか？",workshopShareWithTheRightTermsTrials.release.choices,[workshopShareWithTheRightTermsTrials.release.answer],"部品名と一緒に、版や配り方も見ることが必要です。"),operationTrial:"fpl-workshop-share-with-the-right-terms-release"},
+  ]},
+ 'workshop-read-the-incident-before-naming-it':{region:'workshop',title:"工房に届いた被害の知らせを、調べる種類ごとに分ける",goal:"起きたこと、許されていた範囲、影響を見て、何を確かめるか決めよう。",person:'lira',
+  endingAlt:"工房の仲間が受付で、許可された台帳と被害の記録を分けて整理する。",
+  intro:"窓口に、知らない人が入った、受付が止まった、支払いが違うという知らせが届きました。どのような行為が報告されたかを確かめ、必要な情報を正規の窓口へ届けてください。",
+  lesson:"コンピュータ犯罪に関する類型には、不正アクセス、不正な指示を含む記録に関する行為、電子計算機を使う業務への妨害、電子計算機を使った詐欺などがあります。報告を読むときは、何が許可され、何が起き、どんな影響があったかを区別します。個別の判断には地域の法令と確認した事実が必要です。",
+  scenarios:[
+   {...scenario("四つの知らせは、どんな行為を調べる手がかりですか？",workshopReadTheIncidentBeforeNamingItTrials.reports.choices,[workshopReadTheIncidentBeforeNamingItTrials.reports.answer],"許可された利用、道具の動き、仕事、支払いへの影響を見ます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-reports"},
+   {...scenario("受付が止まっただけで、原因や関わった人が決まりますか？",workshopReadTheIncidentBeforeNamingItTrials.confirmation.choices,[workshopReadTheIncidentBeforeNamingItTrials.confirmation.answer],"本当に見たことと予想したことを分けます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-confirmation"},
+   {...scenario("記録を調べる前に、誰に何を確かめますか？",workshopReadTheIncidentBeforeNamingItTrials.consent.choices,[workshopReadTheIncidentBeforeNamingItTrials.consent.answer],"できる操作と、許可された操作の範囲を見ます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-consent"},
+   {...sequence("異常を確認してから窓口に伝えるまではどう進みますか？",workshopReadTheIncidentBeforeNamingItTrials.response.choices,workshopReadTheIncidentBeforeNamingItTrials.response.answer,"事実や秘密を扱う範囲を考えます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-response"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

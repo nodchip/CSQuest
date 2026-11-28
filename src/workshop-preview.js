@@ -1,3 +1,4 @@
+import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
@@ -5243,6 +5244,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-incident-before-naming-it-reports":{button:'workshop-read-the-incident-before-naming-it-trial',label:"報告の特徴と調べる類型を合わせる",success:"四つの類型の違いを整理しました。",run:workshopReadTheIncidentBeforeNamingItTrials.reports.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-incident-before-naming-it-confirmation":{button:'workshop-read-the-incident-before-naming-it-trial',label:"確認できる事実と、追加で見ることを選ぶ",success:"不明なことをそのまま残せました。",run:workshopReadTheIncidentBeforeNamingItTrials.confirmation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-incident-before-naming-it-consent":{button:'workshop-read-the-incident-before-naming-it-trial',label:"調べてよい範囲を先に確かめる",success:"任された対象だけを扱う方法を決めました。",run:workshopReadTheIncidentBeforeNamingItTrials.consent.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-incident-before-naming-it-response":{button:'workshop-read-the-incident-before-naming-it-trial',label:"記録して知らせる手順を並べる",success:"必要な情報を窓口に渡せました。",run:workshopReadTheIncidentBeforeNamingItTrials.response.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-with-the-right-terms-licenses":{button:'workshop-share-with-the-right-terms-trial',label:"四つの許諾で確かめる条件を比べる",success:"配る前に確認する違いを見つけました。",run:workshopShareWithTheRightTermsTrials.licenses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-with-the-right-terms-use":{button:'workshop-share-with-the-right-terms-trial',label:"手元の利用と配布を比べる",success:"実際の使い方に合う条件を選びました。",run:workshopShareWithTheRightTermsTrials.use.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-with-the-right-terms-notices":{button:'workshop-share-with-the-right-terms-trial',label:"特許の範囲とファイルの範囲を確認する",success:"条件が及ぶ範囲を確認できました。",run:workshopShareWithTheRightTermsTrials.notices.run,draw:drawNoticeLogicTable},
