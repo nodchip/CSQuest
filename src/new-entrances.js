@@ -1,3 +1,4 @@
+import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
 import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
 import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
@@ -6405,6 +6406,16 @@ export const newEntrances={
    {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average"},
    {...scenario("CPUを速くするか容量を増やすか、同じ費用で一つだけ選ぶとどうなりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed"},
    {...scenario("同じ表を違う順で読むと、実際の時間は変わりましたか？",workshopFitTheBusyLedgersInFastMemoryTrials.actual.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.actual.answer],"合計を比べて、同じ仕事の時間かを確認します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-actual"},
+  ]},
+ 'workshop-finish-the-table-with-fewer-page-loads':{region:'workshop',title:"同じ台帳を何度も取り直さずに合計する",goal:"枠の配分とページを外す方法を選び、使う順番を工夫しよう。",person:'lira',
+  endingAlt:"工房で、仲間が必要になる紙を手元の小さな棚に置く順序を相談している。",
+  intro:"工房の台は、大きな台帳のすべてのページを一度に置けません。途中で外したページを、すぐまた取りに行くことがありました。どのページを残し、どんな順で読むかを決めましょう。",
+  lesson:"ページを置く物理枠に余裕がないと、OSは置換方式でどのページを外すか決めます。よく使うページが残らず、入替えばかりになる状態をスラッシングと呼びます。作業に割り当てる枠や、繰り返し使うページを近い順序で読むことでも、取寄せを減らせます。",
+  scenarios:[
+   {...scenario("A、B、Cを3回繰り返すと、二枠と三枠で何回ページを取り寄せますか？",workshopFinishTheTableWithFewerPageLoadsTrials.working.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.working.answer],"手元から外したページが次に使われる順番を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-working"},
+   {...scenario("置換方式と枠の数を変えると、同じ順で読んでも結果は変わりますか？",workshopFinishTheTableWithFewerPageLoadsTrials.policies.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.policies.answer],"最初に入れたもの、最近使ったもの、次に使うものの違いを見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-policies"},
+   {...scenario("合計5枠の機械で、三ページずつ使う二件の仕事をどう進めますか？",workshopFinishTheTableWithFewerPageLoadsTrials.allocation.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.allocation.answer],"いつも必要なページが手元にない仕事を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-allocation"},
+   {...scenario("同じ表のすべての値を使うとき、取寄せが少ない順番はどれですか？",workshopFinishTheTableWithFewerPageLoadsTrials.traversal.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.traversal.answer],"一行に使うページと、手元の二枠を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-traversal"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

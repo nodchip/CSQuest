@@ -1,3 +1,4 @@
+import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
 import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
 import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
@@ -5276,6 +5277,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-finish-the-table-with-fewer-page-loads-working":{button:'workshop-finish-the-table-with-fewer-page-loads-trial',label:"同じ仕事に割り当てる枠の数を比べる",success:"必要なページを手元に残せました。",run:workshopFinishTheTableWithFewerPageLoadsTrials.working.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-finish-the-table-with-fewer-page-loads-policies":{button:'workshop-finish-the-table-with-fewer-page-loads-trial',label:"三つの置換方式を照合する",success:"枠が多くても交換が増える場合を確かめました。",run:workshopFinishTheTableWithFewerPageLoadsTrials.policies.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-finish-the-table-with-fewer-page-loads-allocation":{button:'workshop-finish-the-table-with-fewer-page-loads-trial',label:"枠と実行する仕事の数を選ぶ",success:"枠の使い方を見直し、ページの交換を減らせました。",run:workshopFinishTheTableWithFewerPageLoadsTrials.allocation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-finish-the-table-with-fewer-page-loads-traversal":{button:'workshop-finish-the-table-with-fewer-page-loads-trial',label:"合計を保ったまま読む順番を選ぶ",success:"取り寄せるページが少ない順で合計できました。",run:workshopFinishTheTableWithFewerPageLoadsTrials.traversal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"記憶の階層とOSの役割を合わせる",success:"記憶の大きさと速さに合わせた使い方を選べました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"平均の読取り時間を比べる",success:"同じ予算の中で早く読める記憶を選びました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.average.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"プロセッサ速度とメモリ容量の効果を比べる",success:"待ち時間を減らす改善を選べました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.speed.run,draw:drawNoticeLogicTable},
