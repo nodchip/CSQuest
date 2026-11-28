@@ -1,3 +1,4 @@
+import {brainSignalAndIntent} from "./workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal.js";
 import {combineModalEvents} from "./workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together.js";
 import {hapticFeedbackDesign} from "./workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo.js";
 import {bodyGestureCommand} from "./workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers.js";
@@ -11692,6 +11693,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("声の直前に指した二つの場所のうち、どちらが今の候補ですか？",combineModalEvents.join.choices,[combineModalEvents.join.answer],"案内役は、「この道」と言った時刻に近い指示を組み合わせる"),operationTrial:"fpl-workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-join"},
    {...scenario("声と指した場所が違うとき、本人にどう選んでもらいますか？",combineModalEvents.conflict.choices,[combineModalEvents.conflict.answer],"指した場所と声で言った場所が違う"),operationTrial:"fpl-workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-conflict"},
+  ]},
+ 'workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal':{region:'workshop',title:"脳の信号から推定した選択を、本人にも確かめよう",goal:"二つの観測方式を比べ、信号から選択を推定する範囲と確認の方法を決めます。",person:'lira',
+  endingAlt:"二本の信号の記録を比べ、候補の札を本人に示す学習用の工房",
+  intro:"工房は二つの札から、本人が選びたいものを信号から推定する模型を見せています。推定が不確かな場合も選び直せるようにします。",
+  lesson:"脳と計算機のインターフェースでは、観測した神経活動から、決めた課題の操作を推定します。頭皮の脳波や体内の多電極アレイを使う研究例は、観測の位置や混ざる信号、扱う条件が異なります。推定が曖昧なら保留し、別の方法で選べるようにし、記録する目的と範囲を決めます。",
+  scenarios:[
+   {...scenario("外から計る脳波と、組織に近い所で観測する研究では、記録をどう読みますか？",brainSignalAndIntent.signal.choices,[brainSignalAndIntent.signal.answer],"ことばの札を選ぶ研究で、信号を観測した二つの方式"),operationTrial:"fpl-workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal-signal"},
+   {...scenario("二つの札の値がほとんど同じのとき、選択と記録をどう扱いますか？",brainSignalAndIntent.confirm.choices,[brainSignalAndIntent.confirm.answer],"二つの札から一つを選ぶ模擬の記録"),operationTrial:"fpl-workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal-confirm"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

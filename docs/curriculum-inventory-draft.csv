@@ -1736,7 +1736,7 @@ GIT-Interaction:トピック:Non-core:5b,GIT,GIT-Interaction,トピック,Non-co
 GIT-Interaction:トピック:Non-core:5c,GIT,GIT-Interaction,トピック,Non-core,5c,外骨格,検証済み,関節に働く力と振動の合図を区別し、用途と対応づける,coverage-git-interaction.md,28,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:6,GIT,GIT-Interaction,トピック,Non-core,6,複数モダリティのインターフェース,検証済み,ポインターと発話の時刻・対象を結び付け、食い違いに対する確認と別の入力を選ぶ,coverage-git-interaction.md,29,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7,GIT,GIT-Interaction,トピック,Non-core,7,頭部装着型インターフェース,未照合,脳と計算機、視線追跡、AR 眼鏡は子を参照。いずれも未照合。,coverage-git-interaction.md,30,原典照合結果は監査記録参照・親子重複候補
-GIT-Interaction:トピック:Non-core:7a,GIT,GIT-Interaction,トピック,Non-core,7a,脳と計算機のインターフェース,未照合,EEG 等の方法と制約は未確認。,coverage-git-interaction.md,31,原典照合結果は監査記録参照
+GIT-Interaction:トピック:Non-core:7a,GIT,GIT-Interaction,トピック,Non-core,7a,脳と計算機のインターフェース,検証済み,EEGと多電極アレイを使う研究例の観測範囲、雑音、固定課題での推定と確認を区別する,coverage-git-interaction.md,31,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7b,GIT,GIT-Interaction,トピック,Non-core,7b,視線追跡付きヘッドセット,未照合,実機と追跡の対応は未確認。,coverage-git-interaction.md,32,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7c,GIT,GIT-Interaction,トピック,Non-core,7c,AR 眼鏡,未照合,端末の利用・設計は未確認。,coverage-git-interaction.md,33,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:8,GIT,GIT-Interaction,トピック,Non-core,8,自然言語インターフェース,未照合,自然言語による対話の構築・評価は未確認。,coverage-git-interaction.md,34,原典照合結果は監査記録参照
