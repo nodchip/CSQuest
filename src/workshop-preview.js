@@ -1,3 +1,4 @@
+import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
@@ -5271,6 +5272,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-credential-and-check-the-permission-policy":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"方針と機構を区別する",success:"一つの約束を実現する別々の仕組みを選べました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.policy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-credential-and-check-the-permission-access":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"読み取りと書き込みの許可を照合する",success:"同じ利用者の別の操作を判定できました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.access.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-credential-and-check-the-permission-identity":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"認証、認可、アクセス制御を分ける",success:"頼んだ人に合った許可を選べました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.identity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-credential-and-check-the-permission-design":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"交代した後の利用範囲を確かめる",success:"今の仕事に必要な許可を確認しました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-after-a-maintenance-notice-advisories":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"公開された二件の影響を比較する",success:"実際のOSで問題が起きた場所を確認しました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.advisories.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-after-a-maintenance-notice-path":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"問題の経路と守る方法を選ぶ",success:"経路を分けて守り方を選べました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.path.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-after-a-maintenance-notice-restore":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"三つの写しを復元して比べる",success:"台帳の必要な記録まで戻ることを確認しました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.restore.run,draw:drawNoticeLogicTable},

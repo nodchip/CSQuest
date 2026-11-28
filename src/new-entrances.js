@@ -1,3 +1,4 @@
+import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
@@ -6350,6 +6351,16 @@ export const newEntrances={
    {...scenario("どこを通る依頼かによって、何を守りますか？",workshopRestoreAfterAMaintenanceNoticeTrials.path.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.path.answer],"使う機能、持っている権限、修正を提供する側を見ます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-path"},
    {...scenario("いつ取った写しなら、正常な台帳を戻せますか？",workshopRestoreAfterAMaintenanceNoticeTrials.restore.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.restore.answer],"写した時点が更新の前か後か、すでに壊れた後か比べます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-restore"},
    {...scenario("工房を開き直す前に、どんな確認を続けますか？",workshopRestoreAfterAMaintenanceNoticeTrials.response.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.response.answer],"仕組みの修正と、失った台帳や仕事の回復を分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-response"},
+  ]},
+ 'workshop-read-the-credential-and-check-the-permission':{region:'workshop',title:"資格を確かめて、台帳を使ってよいか調べる",goal:"本人を確かめることと、対象ごとの許可を使い分けよう。",person:'lira',
+  endingAlt:"工房の二人が、持ち主の資格を確かめる木札と記録庫の鍵をそれぞれ確認している。",
+  intro:"工房に新しい担当者が来ました。同じ人でも、読んでよい台帳、書き換えてよい台帳が違います。誰かを確認することと、どんな操作を任せるかを分けて考えましょう。",
+  lesson:"認証は、依頼している人や道具が誰かを確かめます。認可は、認証された主体や権限をもとに、対象に対して操作をしてよいかを決めます。アクセス制御リストや通行証などは許可の方針を実現する機構です。役が変わるときは、使わなくなった権限も見直します。",
+  scenarios:[
+   {...scenario("同じ仕事の許可を、対象ごとの名簿と通行証で実現できますか？",workshopReadTheCredentialAndCheckThePermissionTrials.policy.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.policy.answer],"誰が何を使えるかと、その決まりを実現する方法を分けます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-policy"},
+   {...scenario("同じ利用者から読む依頼と書く依頼が来ると、Windowsの判定はどう変わりましたか？",workshopReadTheCredentialAndCheckThePermissionTrials.access.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.access.answer],"対象の保護設定を変えた結果を比べます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-access"},
+   {...scenario("本人だと分かった後に、どんなことを確認しますか？",workshopReadTheCredentialAndCheckThePermissionTrials.identity.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.identity.answer],"誰からの依頼かと、対象や操作の許可を分けます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-identity"},
+   {...scenario("配達係が記録係になったら、どんな許可を整理しますか？",workshopReadTheCredentialAndCheckThePermissionTrials.design.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.design.answer],"新しく使う許可と、使わなくなる許可を見ます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
