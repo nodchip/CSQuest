@@ -1,3 +1,4 @@
+import {WorkshopLearningAccelerators} from "./workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer.js";
 import {WorkshopRecommendationAudit} from "./workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js";
 import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
 import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
@@ -5705,6 +5706,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-roles":{button:'workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-trial',label:"この判断を試す",success:"並行に同じ計算をできるか、行列積をうまく用意できるか、移動や未対応の処理があるかで選びます。",run:WorkshopLearningAccelerators.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-time":{button:'workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-trial',label:"この判断を試す",success:"準備や移動を足すと、１件のGPUは0.9 ms、20件では2.8 msです。仕事の量で全体が変わります。",run:WorkshopLearningAccelerators.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-check":{button:'workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-trial',label:"この判断を試す",success:"装置そのものの速さだけでなく、仕事に必要な準備、移動と結果も測ります。",run:WorkshopLearningAccelerators.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-rank":{button:'workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-trial',label:"この判断を試す",success:"人気と個人に合わせる方法は使う情報が異なります。利用者や作品の履歴が少ないときには、どの方法の根拠も確認します。",run:WorkshopRecommendationAudit.rank.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-test":{button:'workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-trial',label:"この判断を試す",success:"固定した選択条件では人気順が上でした。人ごとの当たりと、人・作品の組ごとの一致件数では分母が違います。",run:WorkshopRecommendationAudit.test.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-scope":{button:'workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-trial',label:"この判断を試す",success:"履歴が足りない場合の成績は、この試験とは別です。同じ候補でも、評価する人や作品の条件を明らかにします。",run:WorkshopRecommendationAudit.scope.run,draw:drawNoticeLogicTable},

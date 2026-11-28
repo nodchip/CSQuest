@@ -1,3 +1,4 @@
+import {WorkshopLearningAccelerators} from "./workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer.js";
 import {WorkshopRecommendationAudit} from "./workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js";
 import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
 import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
@@ -10835,6 +10836,15 @@ export const newEntrances={
    {...scenario("記録がある場合と、初めて来た人にどんな候補を出しますか？",WorkshopRecommendationAudit.rank.choices,[WorkshopRecommendationAudit.rank.answer],"二つの推薦の仕方"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-rank"},
    {...scenario("二つの方式を同じ試験で比べるとどうなりますか？",WorkshopRecommendationAudit.test.choices,[WorkshopRecommendationAudit.test.answer],"公開映画資料で、過去から将来を試す"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-test"},
    {...scenario("試験に入らなかった場合は何を別に調べますか？",WorkshopRecommendationAudit.scope.choices,[WorkshopRecommendationAudit.scope.answer],"履歴がない人や、新しい作品の推薦"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-scope"},
+  ]},
+ 'workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer':{region:'workshop',title:"小さな仕事とまとめた計算で、装置の選び方を変えた",goal:"CPU・GPU・TPUの仕事を分け、計算と準備時間を合わせて選んでください。",person:'lira',
+  endingAlt:"並列に働く歯車台と行列の板を並べ、作業に合う装置を選ぶ工房の職人",
+  intro:"学習の計算を速くするため、工房は汎用の装置と、たくさんの同じ計算を進める装置を比べます。資料を運び入れる時間もかかります。",
+  lesson:"機械学習では、GPUで多くの似た処理を並行に実行し、TPUで行列積に適した回路を使えます。全体の速度は処理の量、データの移動、使える演算などで変わります。",
+  scenarios:[
+   {...scenario("三つの装置にどんな計算を任せますか？",WorkshopLearningAccelerators.roles.choices,[WorkshopLearningAccelerators.roles.answer],"三つの計算装置の仕事を分ける"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-roles"},
+   {...scenario("作業の量が変わると、どの装置が早く終わりますか？",WorkshopLearningAccelerators.time.choices,[WorkshopLearningAccelerators.time.answer],"小さい仕事と、まとめた仕事の仮の計測"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-time"},
+   {...scenario("装置の効果を何をそろえて比較しますか？",WorkshopLearningAccelerators.check.choices,[WorkshopLearningAccelerators.check.answer],"機器を変えて学習の試験を行う"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

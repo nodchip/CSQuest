@@ -141,7 +141,7 @@
 | 31b | Non-core | 解釈可能な模型と表現 | 検証済み | 読み取れる木の経路と、表現の情報保存・損失を比較 |
 | 32 | Non-core | 推薦システム | 検証済み | 人気順と作品間の協調フィルタリング、時系列試験、履歴のない場合を評価する |
 | 33 | Non-core | 機械学習のハードウェア | 部分 | 1083・1085で並列加算と読取り、875で積和器への入力を操作。実機の学習や性能は未評価。 |
-| 33a | Non-core | GPU・TPU | 部分 | 1083・1085で GPU の並列処理と読取りの固定模型、875で TPU にも関連する行列積の固定模型。実機、他の構成や性能比較は未評価。 |
+| 33a | Non-core | GPU・TPU | 検証済み | 並列実行と行列積の専用化を比較し、バッチ・データ移動込みの時間を計算 |
 | 34 | Non-core | 各分野への応用 | 部分 | 705で医療予測研究、936で手書き数字の分類を扱う。各分野の一般的な適用や実運用は未評価。 |
 | 34a | Non-core | 医療・健康 | 検証済み | 実支援選定の予測目的と、見逃し・集団別評価を使う範囲を選ぶ |
 | 34b | Non-core | 経済 | 検証済み | 一世帯の実測値を使う消費予測から数値誤差と調達費用への影響を区別 |
@@ -297,3 +297,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[規則の複雑さから、初めて見る例での誤りを考えた](workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-audit.md)を参照。
 
 操作、検証、評価の範囲は[推薦を同じ試験で比べ、履歴が足りない場合を調べた](workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-audit.md)を参照。
+
+操作、検証、評価の範囲は[小さな仕事とまとめた計算で、装置の選び方を変えた](workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-audit.md)を参照。
