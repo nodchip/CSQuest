@@ -1,3 +1,4 @@
+import {queueOrderThroughputAndLatency} from "./workshop-measure-throughput-and-individual-latency-under-two-queue-orders.js";
 import {repeatPseudoRandomValidationTests} from "./workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range.js";
 import {estimateRemainingBugCountsFromTwoModels} from "./workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors.js";
 import {automateBoundedTrialsAndFaultLogging} from "./workshop-automate-bounded-input-tests-and-log-failures-for-replay.js";
@@ -13446,6 +13447,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ列をもう一度得るには、どんな記録が必要ですか？",repeatPseudoRandomValidationTests.observe.choices,[repeatPseudoRandomValidationTests.observe.answer],"Pythonで実際に得た試験用の列"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-observe"},
    {...scenario("疑似乱数の試験と固定の境界は、どのように使い分けますか？",repeatPseudoRandomValidationTests.review.choices,[repeatPseudoRandomValidationTests.review.answer],"試験に組み合わせるもの"),operationTrial:"fpl-workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range-review"},
+  ]},
+ 'workshop-measure-throughput-and-individual-latency-under-two-queue-orders':{region:'workshop',title:"同じ数を処理しても、待つ時間はどう違うか数えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房の窓口は、一人を処理するのに２秒かかります。先に来た人を優先する場合と、一番新しい人を優先する場合を比べます。",
+  intro:"工房の窓口は、一人を処理するのに２秒かかります。先に来た人を優先する場合と、一番新しい人を優先する場合を比べます。",
+  lesson:"スループットは時間当たりに終わった件数、遅延は一件を受けて終えるまでの時間です。負荷と処理順を変えると、総量が同じでも個人の待ち方が変わります。未完了や長い遅延を見落とさないようにします。",
+  scenarios:[
+   {...scenario("二つの順では、処理量とBの待ちを含む時間はどう違いますか？",queueOrderThroughputAndLatency.observe.choices,[queueOrderThroughputAndLatency.observe.answer],"到着した４人を処理する固定例"),operationTrial:"fpl-workshop-measure-throughput-and-individual-latency-under-two-queue-orders-observe"},
+   {...scenario("長く多くの人が来る場合、何を測って比較しますか？",queueOrderThroughputAndLatency.review.choices,[queueOrderThroughputAndLatency.review.answer],"人がもっと来る場合"),operationTrial:"fpl-workshop-measure-throughput-and-individual-latency-under-two-queue-orders-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
