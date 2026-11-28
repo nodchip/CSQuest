@@ -538,7 +538,7 @@ AL-Complexity:トピック:CS Core:4a,AL,AL-Complexity,トピック,CS Core,4a,P
 AL-Complexity:トピック:CS Core:4b,AL,AL-Complexity,トピック,CS Core,4b,NP完全問題,検証済み,3-SATと独立集合の問題を札と線で表し、固定例で候補を検証する。,coverage-al-complexity.md,36,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:4c,AL,AL-Complexity,トピック,CS Core,4c,帰着,検証済み,既知の3-SATから独立集合へ多項式時間で写し、答えの同値の両向きを選ぶ。,coverage-al-complexity.md,37,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:5,AL,AL-Complexity,トピック,CS Core,5,時間・領域のトレードオフ,検証済み,全表の保存、二行による長さの算出、再計算を伴う復元を比較する。,coverage-al-complexity.md,38,原典照合結果は監査記録参照
-AL-Complexity:トピック:KA Core:6,AL,AL-Complexity,トピック,KA Core,6,little-o・little-Ω・little-Θ,部分,343で２つの関数比を比較。他の記法と一般の証明は未評価。,coverage-al-complexity.md,39,原典照合結果は監査記録参照
+AL-Complexity:トピック:KA Core:6,AL,AL-Complexity,トピック,KA Core,6,little-o・little-Ω・little-Θ,検証済み,厳密な増加率の o・ω と標準の Θ の定義を比で判定する。原典の Little Theta 表記は保持し、標準の Θ と区別して監査注記に残す。,coverage-al-complexity.md,39,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:7,AL,AL-Complexity,トピック,KA Core,7,再帰の形式的分析,部分,342・409で固定の分割と書込みの漸化式を比較。一般の導出・証明は未評価。,coverage-al-complexity.md,40,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:8,AL,AL-Complexity,トピック,KA Core,8,償却解析,部分,339・340で容量拡張と会計法を操作。一般の証明は未評価。,coverage-al-complexity.md,41,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:9,AL,AL-Complexity,トピック,KA Core,9,チューリング機械に基づく計算量,部分,865〜868で固定機械・定理とクラスを扱う。一般の定義と証明は未評価。,coverage-al-complexity.md,42,原典照合結果は監査記録参照・親子重複候補

@@ -1,3 +1,4 @@
+import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
 import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
@@ -9087,6 +9088,15 @@ export const newEntrances={
    {...scenario("札を同時に選べない条件は、どの線で表せますか？",clauseTokenGraphCases.tokens.choices,[clauseTokenGraphCases.tokens.answer],"節ごとに、条件の札を一つ選ぶ模型を作る"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-tokens"},
    {...scenario("各節から一枚選び、どの二枚も線で結ばれなければ何が分かりますか？",clauseTokenGraphCases.set.choices,[clauseTokenGraphCases.set.answer],"線で結ばれた二枚を同時に選べない"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-set"},
    {...scenario("同じ作り方を節の数が増えても使えるとき、独立集合について何を言えますか？",clauseTokenGraphCases.direction.choices,[clauseTokenGraphCases.direction.answer],"3-SAT から独立集合の判定へ帰着する"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-direction"},
+  ]},
+ 'workshop-compare-work-that-outgrows-or-falls-below-a-baseline':{region:'workshop',title:"基準に対する仕事の増え方を比べられました",goal:"比がゼロに近づく場合、大きくなり続ける場合、上下で挟める場合を区別しましょう。",person:'lira',
+  endingAlt:"工房で、見習いと職人が大きさの違う三つの板の積み重なりを見比べています。",
+  intro:"工房では n² を基準に、三つの手順の作業回数を割った比を調べています。規模を増やし続けたときに比がどう変わるかを見ます。",
+  lesson:"o は基準に対する比がゼロに近づくことを、ω は比がどの定数よりも大きくなることを表します。通常の記法で同程度の増え方は、比を正の上下界で挟む Θ で表します。",
+  scenarios:[
+   {...scenario("三つの行に当てはまる記法を上から順に選んでください。",strictRelativeGrowthCases.ratio.choices,[strictRelativeGrowthCases.ratio.answer],"板を運ぶ三つの仕事を基準 n² で割る"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-ratio"},
+   {...scenario("厳密に小さい条件と厳密に大きい条件を両方満たせますか？",strictRelativeGrowthCases.strict.choices,[strictRelativeGrowthCases.strict.answer],"基準の何倍で抑えられるかを確かめる"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-strict"},
+   {...scenario("比が1と2を行き来する例をどの記法で表しますか？",strictRelativeGrowthCases.bounded.choices,[strictRelativeGrowthCases.bounded.answer],"比が一定の値に落ち着かない作業"),operationTrial:"fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-bounded"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

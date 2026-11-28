@@ -1,3 +1,4 @@
+import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
 import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
@@ -5532,6 +5533,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-ratio":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"比が0に近づくなら o、比が両側で抑えられるなら Θ、比が無限に大きくなるなら ω です。",run:strictRelativeGrowthCases.ratio.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-strict":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"o と ω の条件を同時に満たす正の関数はありません。同程度の増え方は Θ で扱います。",run:strictRelativeGrowthCases.strict.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-work-that-outgrows-or-falls-below-a-baseline-bounded":{button:'workshop-compare-work-that-outgrows-or-falls-below-a-baseline-trial',label:"この判断を試す",success:"Θ に必要なのは十分大きい範囲で上下から挟めることです。",run:strictRelativeGrowthCases.bounded.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-tokens":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"線で結ばれていない三枚を選べば、節が重ならず、矛盾する条件も避けられます。",run:clauseTokenGraphCases.tokens.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-set":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"選んだ札の条件を満たす真偽を割り当てれば、節ごとに少なくとも一つ真になります。",run:clauseTokenGraphCases.set.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-direction":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"先に難しさが分かっている問題から写し、両方向の同値と候補検証を確かめます。",run:clauseTokenGraphCases.direction.run,draw:drawNoticeLogicTable},

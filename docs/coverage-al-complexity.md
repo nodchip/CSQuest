@@ -36,7 +36,7 @@
 | 4b | CS Core | NP完全問題 | 検証済み | 3-SATと独立集合の問題を札と線で表し、固定例で候補を検証する。 |
 | 4c | CS Core | 帰着 | 検証済み | 既知の3-SATから独立集合へ多項式時間で写し、答えの同値の両向きを選ぶ。 |
 | 5 | CS Core | 時間・領域のトレードオフ | 検証済み | 全表の保存、二行による長さの算出、再計算を伴う復元を比較する。 |
-| 6 | KA Core | little-o・little-Ω・little-Θ | 部分 | 343で２つの関数比を比較。他の記法と一般の証明は未評価。 |
+| 6 | KA Core | little-o・little-Ω・little-Θ | 検証済み | 厳密な増加率の o・ω と標準の Θ の定義を比で判定する。原典の Little Theta 表記は保持し、標準の Θ と区別して監査注記に残す。 |
 | 7 | KA Core | 再帰の形式的分析 | 部分 | 342・409で固定の分割と書込みの漸化式を比較。一般の導出・証明は未評価。 |
 | 8 | KA Core | 償却解析 | 部分 | 339・340で容量拡張と会計法を操作。一般の証明は未評価。 |
 | 9 | KA Core | チューリング機械に基づく計算量 | 部分 | 865〜868で固定機械・定理とクラスを扱う。一般の定義と証明は未評価。 |
@@ -93,3 +93,5 @@
 操作、検証、評価の範囲は[門を巡る順を探す仕事と確かめる仕事を分けられました](workshop-verify-a-trail-without-searching-for-one-audit.md)を参照。
 
 操作、検証、評価の範囲は[条件札を線の問題に写せました](workshop-turn-clause-tokens-into-a-graph-puzzle-audit.md)を参照。
+
+操作、検証、評価の範囲は[基準に対する仕事の増え方を比べられました](workshop-compare-work-that-outgrows-or-falls-below-a-baseline-audit.md)を参照。
