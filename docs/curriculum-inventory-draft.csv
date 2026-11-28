@@ -744,7 +744,7 @@ AL-Strategies:学習成果:CS Core:6,AL,AL-Strategies,学習成果,CS Core,6,貪
 AL-Strategies:学習成果:CS Core:7,AL,AL-Strategies,学習成果,CS Core,7,指数的な問題への複数の対処を説明,部分,42・49・97で探索や枝刈り、1198で全組合せ・動的計画と分枝限定の固定例を比較。一般的な比較と自由な説明は未評価。,coverage-al-strategies.md,43,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:1,AR,AR-Assembly,トピック,CS Core,1,フォン・ノイマン型構成,検証済み,共有メモリからの命令と数の読み、命令・データ経路を分ける構成、命令・データ別キャッシュで主記憶を共有する構成を比較。,coverage-ar-assembly.md,9,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:2,AR,AR-Assembly,トピック,CS Core,2,命令の取出し・解読・実行,検証済み,既存のPC・IR・演算・分岐・書き戻しの状態を選択で確認し、二つの入力で実際に通る番地を比較する。,coverage-ar-assembly.md,10,原典照合結果は監査記録参照
-AR-Assembly:トピック:CS Core:3,AR,AR-Assembly,トピック,CS Core,3,SIMD・MIMD と分類,部分,162で共有命令と別々の命令を比較。実機の分類と制約は未評価。,coverage-ar-assembly.md,11,原典照合結果は監査記録参照
+AR-Assembly:トピック:CS Core:3,AR,AR-Assembly,トピック,CS Core,3,SIMD・MIMD と分類,検証済み,Flynnの命令とデータの流れの分類に照らし、CPU内の4要素SIMD、独立スレッド、GPUのSIMTの違いと限界を選ぶ。,coverage-ar-assembly.md,11,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:4,AR,AR-Assembly,トピック,CS Core,4,共有メモリ型マルチプロセッサ・マルチコア,部分,104・505・567で共有と原子的取得の固定模型。実機の構成とメモリ順序は未評価。,coverage-ar-assembly.md,12,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5,AR,AR-Assembly,トピック,KA Core,5,命令セットアーキテクチャ,部分,643で架空の８ビット命令を解読・実行。実 ISA の仕様全体は未評価。,coverage-ar-assembly.md,13,原典照合結果は監査記録参照・親子重複候補
 AR-Assembly:トピック:KA Core:5a,AR,AR-Assembly,トピック,KA Core,5a,固定長・可変長命令,部分,1008で架空の１・２バイト形式と固定２バイト形式を操作し、命令境界と２例の容量を比較。実 ISA や一般の性能は未評価。,coverage-ar-assembly.md,14,原典照合結果は監査記録参照

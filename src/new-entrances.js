@@ -1,3 +1,4 @@
+import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
@@ -6989,6 +6990,16 @@ export const newEntrances={
    {...scenario("入力が0の時と3の時、次の命令はどこにありますか？",instructionThroughTheBench.branch.choices,[instructionThroughTheBench.branch.answer],"ゼロなら分かれ道を使う命令です。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-branch"},
    {...scenario("止まるまでに読む札と、最後に保存した値を確かめますか？",instructionThroughTheBench.trace.choices,[instructionThroughTheBench.trace.answer],"実際に通った番地を順に見ます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-trace"},
    {...scenario("この計算台の段階は、他の計算台でも同じ時間で動きますか？",instructionThroughTheBench.compare.choices,[instructionThroughTheBench.compare.answer],"働きの説明と、実装ごとの速さを区別します。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-compare"},
+  ]},
+ 'workshop-sort-the-orders-by-how-they-run':{region:'workshop',title:"同じ作業をまとめる台と、別々に進める台",goal:"命令とデータの流れを見分け、作業ごとに計算台を選ぼう。",person:'lira',
+  endingAlt:"工房の広間で、同じ道具を並べて使う人たちと、別の品物を作る人たちがそれぞれ仕事をしている。",
+  intro:"工房に、同じ加工をいくつも行う注文と、まったく違う二つの注文が届きました。計算台の指示と値の流れを調べて、どのように仕事を分けるか決めましょう。",
+  lesson:"SIMDは、一つの命令で複数のデータを処理する構成です。MIMDでは、複数の処理装置が独立した命令列を使います。どこを見るかで一つの機械を複数の方法に分類できるため、命令とデータの流れを確かめます。",
+  scenarios:[
+   {...scenario("一つの命令で四つを計算する場合と、二人で別の計算をする場合をどう分類しますか？",ordersByHowTheyRun.kind.choices,[ordersByHowTheyRun.kind.answer],"命令と値の並びのどちらがいくつあるか比べます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-kind"},
+   {...scenario("四つずつ同じ操作をするとき、残りの値はどうしますか？",ordersByHowTheyRun.vector.choices,[ordersByHowTheyRun.vector.answer],"端の一つには、まだ計算が必要です。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-vector"},
+   {...scenario("二人の作業者に別々の計算を任せたとき、どんな結果になりますか？",ordersByHowTheyRun.workers.choices,[ordersByHowTheyRun.workers.answer],"各自の手順と、渡した入力を見ます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-workers"},
+   {...scenario("どの注文に、どんな並列性を使いますか？",ordersByHowTheyRun.choose.choices,[ordersByHowTheyRun.choose.answer],"値の依存や、同じ手順を使うかを追加で調べます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

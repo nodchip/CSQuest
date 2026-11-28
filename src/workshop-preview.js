@@ -1,3 +1,4 @@
+import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
 import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
@@ -5329,6 +5330,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-sort-the-orders-by-how-they-run-kind":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"命令とデータの流れを分類する",success:"異なる種類の並列性を見分けられました。",run:ordersByHowTheyRun.kind.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sort-the-orders-by-how-they-run-vector":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"一つの命令で複数の値を処理する",success:"一覧にある値をすべて処理できました。",run:ordersByHowTheyRun.vector.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sort-the-orders-by-how-they-run-workers":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"作業者ごとの独立した手順を比べる",success:"二人が別の結果を作ることを確認できました。",run:ordersByHowTheyRun.workers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sort-the-orders-by-how-they-run-choose":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"並列処理の使い分けを選ぶ",success:"工房の作業に合う計算台を選べました。",run:ordersByHowTheyRun.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-an-instruction-through-the-bench-fetch":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"取り出し、解読、実行の違いを選ぶ",success:"値が変わる段階が分かりました。",run:instructionThroughTheBench.fetch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-an-instruction-through-the-bench-branch":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"分岐の後で読む命令を選ぶ",success:"条件に合う場所に進めました。",run:instructionThroughTheBench.branch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-an-instruction-through-the-bench-trace":{button:'workshop-follow-an-instruction-through-the-bench-trial',label:"入力ごとの命令の順と値を比べる",success:"二つの伝票が違う経路を通る理由が分かりました。",run:instructionThroughTheBench.trace.run,draw:drawNoticeLogicTable},
