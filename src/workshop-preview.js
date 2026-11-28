@@ -1,3 +1,4 @@
+import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
@@ -5218,6 +5219,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-which-copy-should-we-read-shared":{button:'workshop-which-copy-should-we-read-trial',label:"二つのコアの写しが変わる順を追う",success:"次の読取りで古い値を使わない方法を確認しました。",run:workshopWhichCopyShouldWeReadTrials.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-copy-should-we-read-file":{button:'workshop-which-copy-should-we-read-trial',label:"OSで同じファイルを読み直した記録を見る",success:"読取りを頼むことと手元に持つ値を分けられました。",run:workshopWhichCopyShouldWeReadTrials.file.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-copy-should-we-read-database":{button:'workshop-which-copy-should-we-read-trial',label:"続けた読取りと新しい読取りを比べる",success:"どの版を読んでいるか確かめられました。",run:workshopWhichCopyShouldWeReadTrials.database.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-which-copy-should-we-read-replicas":{button:'workshop-which-copy-should-we-read-trial',label:"伝令の復旧と更新の配達を試す",success:"別の場所で新しい値が使える条件を見つけました。",run:workshopWhichCopyShouldWeReadTrials.replicas.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-the-queue-should-protect-completion":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"待ちと各仕事が終わる時刻を比べる",success:"早く順が来ることと終了の速さの違いを見つけました。",run:workshopChooseWhatTheQueueShouldProtectTrials.completion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-the-queue-should-protect-costs":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"切替えの費用を変えて試す",success:"どの費用から利点が変わるかを確かめました。",run:workshopChooseWhatTheQueueShouldProtectTrials.costs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-the-queue-should-protect-pressure":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"優先度を上げた場合の待ちを比べる",success:"修理と急ぎの待ちを同時に比べました。",run:workshopChooseWhatTheQueueShouldProtectTrials.pressure.run,draw:drawNoticeLogicTable},

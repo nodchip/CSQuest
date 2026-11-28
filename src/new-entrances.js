@@ -1,3 +1,4 @@
+import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
@@ -5767,6 +5768,16 @@ export const newEntrances={
    {...scenario("切替えの費用が増えると、中断して急ぎを終える方がいつまで早いですか？",workshopChooseWhatTheQueueShouldProtectTrials.costs.choices,[workshopChooseWhatTheQueueShouldProtectTrials.costs.answer],"先に終えたい仕事だけの時刻と、全体の時刻を分けます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-costs"},
    {...scenario("急ぎの仕事が続くとき、修理を進めると他の仕事にどんな影響が出ますか？",workshopChooseWhatTheQueueShouldProtectTrials.pressure.choices,[workshopChooseWhatTheQueueShouldProtectTrials.pressure.answer],"使える枠は一つです。修理に渡した一拍を数えます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-pressure"},
    {...scenario("どの方式を採るか、工房の目的にどう結びつけますか？",workshopChooseWhatTheQueueShouldProtectTrials.fit.choices,[workshopChooseWhatTheQueueShouldProtectTrials.fit.answer],"目的ごとに何を測ると判断できるか見ます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-fit"},
+  ]},
+ 'workshop-which-copy-should-we-read':{region:'workshop',title:"古い写しと新しい台帳を、どこで読み分けるか調べる",goal:"どの写しを見ているかと、新しい値が見える約束を確かめよう。",person:'lira',
+  endingAlt:"工房の係が二つの写しと本館の台帳を見比べ、古い写しの札を裏返す。",
+  intro:"工房には、すぐ読める控えの札と、本館から運ばれる台帳の写しがあります。どの控えもいつも一斉に変わるわけではありません。一つの計算機の中で読むのか、同じ台帳を読み続けているのか、離れた場所に写しがあるのかを確かめてください。",
+  lesson:"写しを使うと読取りを速くできます。CPUは古い行を使わないよう一貫性を保ちます。同じファイルをOS経由で読み直した結果と、アプリが以前得た値は別です。データベースの読取りは同じ版を保つことがあり、別の場所の複製は更新が届くまで古い値を返す構成もあります。",
+  scenarios:[
+   {...scenario("Aが7を書いた後、Bの手元に残っていた6をどう扱いますか？",workshopWhichCopyShouldWeReadTrials.shared.choices,[workshopWhichCopyShouldWeReadTrials.shared.answer],"無効にされた写しを、次に読むときの動きを考えます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-shared"},
+   {...scenario("二つのハンドルで同じファイルを開き、一方で7を書きました。もう一方は何を読みますか？",workshopWhichCopyShouldWeReadTrials.file.choices,[workshopWhichCopyShouldWeReadTrials.file.answer],"同じ位置を読み直した場合と、手に覚えている数字を分けます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-file"},
+   {...scenario("台帳を読み続けている間に、別の係が新しい数を記録しました。いつ更新後の値が見えますか？",workshopWhichCopyShouldWeReadTrials.database.choices,[workshopWhichCopyShouldWeReadTrials.database.answer],"この台帳は、一回の読取りの間は同じ版を見ます。"),operationTrial:"fpl-workshop-which-copy-should-we-read-database"},
+   {...scenario("本館の更新が分館に届いていません。どの時点で分館が新しい値を返しますか？",workshopWhichCopyShouldWeReadTrials.replicas.choices,[workshopWhichCopyShouldWeReadTrials.replicas.answer],"書いた時刻と、送った知らせが届く時刻は別です。"),operationTrial:"fpl-workshop-which-copy-should-we-read-replicas"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

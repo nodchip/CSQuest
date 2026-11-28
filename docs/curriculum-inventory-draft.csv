@@ -3521,7 +3521,7 @@ SF-Performance:トピック:CS Core:1,SF,SF-Performance,トピック,CS Core,1,�
 SF-Performance:トピック:CS Core:1a,SF,SF-Performance,トピック,CS Core,1a,光速と計算機の時間,検証済み,真空中を３ m 進む時間を計算し、同じ時間が1 GHz・2 GHz の計算器で何周期かを比べる。,coverage-sf-performance.md,10,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:1b,SF,SF-Performance,トピック,CS Core,1b,メモリ・ディスク・ネットワークの遅延,検証済み,主記憶の読取り、ディスクの機械的な待ち、遠隔の伝搬・送出・塔での処理を区別して比較する。,coverage-sf-performance.md,11,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:2,SF,SF-Performance,トピック,CS Core,2,キャッシュと時間的・空間的局所性,検証済み,鍛冶街の記憶棚と読取り時間の依頼で、読み順、まとまり、棚の数から命中と時間の変化を確かめる。,coverage-sf-performance.md,12,原典照合結果は監査記録参照
-SF-Performance:トピック:CS Core:3,SF,SF-Performance,トピック,CS Core,3,複数システムにおけるキャッシュと一貫性,部分,依頼104の共有値と無効化は固定模型。実プロトコルや各システムでの一貫性は未評価。,coverage-sf-performance.md,13,原典照合結果は監査記録参照
+SF-Performance:トピック:CS Core:3,SF,SF-Performance,トピック,CS Core,3,複数システムにおけるキャッシュと一貫性,検証済み,CPUの無効化モデル、同一OSのファイル読取り、SQLiteの固定版、非同期複製で値がいつ切り替わるか照合する。,coverage-sf-performance.md,13,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:4,SF,SF-Performance,トピック,CS Core,4,プロセッサの記憶階層の導入,検証済み,レジスター、L1、L2、主記憶、SSD を並べて使い方を区別し、SRAM・DRAM の配置を費用と待ち時間で選ぶ。,coverage-sf-performance.md,14,原典照合結果は監査記録参照
 SF-Performance:トピック:KA Core:5,SF,SF-Performance,トピック,KA Core,5,平均メモリアクセス時間の式,検証済み,確認時間とミス時だけ加わる費用から平均を求め、２段目に進む場合は条件付きミス率で計算する。,coverage-sf-performance.md,15,原典照合結果は監査記録参照
 SF-Performance:トピック:KA Core:6,SF,SF-Performance,トピック,KA Core,6,仮想化と隔離の理由,検証済み,異なるカーネルを必要とする道具を別のゲストに置き、別々の枠への変換と、処理数の変化を抑える割当てを比べる。,coverage-sf-performance.md,16,原典照合結果は監査記録参照

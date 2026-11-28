@@ -67,7 +67,8 @@ const chains={
   ['inclusive-languages'],
   ['computer-building-blocks'],
   ['clock-state-and-work'],
-  ['shared-workshop-resources']
+  ['shared-workshop-resources'],
+  ['trust-the-workshop-copy']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
