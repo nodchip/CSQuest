@@ -1,3 +1,4 @@
+import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
 import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
@@ -8019,6 +8020,15 @@ export const newEntrances={
    {...scenario("二人が書いてから相手を読みます。逐次一貫な順序で、二人がともに0を読めますか？",memoryOrderingAndPublication.orders.choices,[memoryOrderingAndPublication.orders.answer],"それぞれの0に必要な順番を足します。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-orders"},
    {...scenario("二人の書込みがしばらく保留されました。二人が0を読む理由はどれですか？",memoryOrderingAndPublication.buffer.choices,[memoryOrderingAndPublication.buffer.answer],"実行した操作と、相手に見えるまでを分けます。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-buffer"},
    {...scenario("品物を書いた後の旗1を、読み手が acquire で読みました。いつ品物が見えますか？",memoryOrderingAndPublication.release.choices,[memoryOrderingAndPublication.release.answer],"旗の値だけでなく、書き手と読み手の操作を見ます。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-release"},
+  ]},
+ 'workshop-keep-each-workshops-place-in-a-shared-record':{region:'workshop',title:"工房どうしで帳面の記録を保てました",goal:"記録のキー、担当する棚、過去と新しい版を扱おう。",person:'lira',
+  endingAlt:"二人の書庫係が別々の棚と、日付の違う見取り図の写しを静かに照合している。",
+  intro:"東と西の受付が同じ帳面を使います。誰がどの札を担当し、写しや古い版をどこに置くかを決めましょう。",
+  lesson:"複数の活動で管理するデータストアでは、キーで値を探すほか、誰が変更できるか、どの場所がどのキーを持つかを決めます。キーの範囲で分割すると処理を分けられ、複製では同じデータを複数の場所に置けます。古い版を保つ方式なら、何を参照して変更したかも確かめられます。",
+  scenarios:[
+   {...scenario("二人で共通の帳面を使い、同じ青札を変更します。何を決めますか？",keyValuePartitionVersion.map.choices,[keyValuePartitionVersion.map.answer],"キーごとの値と、どの版を変えるかを見ます。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-map"},
+   {...scenario("棚を分ける方法と写しを置く方法は、どう違いますか？",keyValuePartitionVersion.divide.choices,[keyValuePartitionVersion.divide.answer],"各棚にどの札があるか見ます。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-divide"},
+   {...scenario("版7を元に更新した札が、版8の後で届きました。どうしますか？",keyValuePartitionVersion.version.choices,[keyValuePartitionVersion.version.answer],"過去に公開した内容と、現在の版を区別します。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-version"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

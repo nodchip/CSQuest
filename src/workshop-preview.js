@@ -1,3 +1,4 @@
+import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
 import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
@@ -5426,6 +5427,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-each-workshops-place-in-a-shared-record-map":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"同じキーの更新を調整する",success:"別のキーを保ち、競合する変更を区別できました。",run:keyValuePartitionVersion.map.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-each-workshops-place-in-a-shared-record-divide":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"分割と複製を区別する",success:"二つの棚の受け持ちを選べました。",run:keyValuePartitionVersion.divide.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-each-workshops-place-in-a-shared-record-version":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"古い版を保ち、競合する版を確認する",success:"元の版を見て変更の扱いを決められました。",run:keyValuePartitionVersion.version.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-the-other-bench-can-see-the-writing-orders":{button:'workshop-check-when-the-other-bench-can-see-the-writing-trial',label:"全体の順序が存在できるか判断する",success:"逐次一貫な結果の条件を確かめられました。",run:memoryOrderingAndPublication.orders.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-the-other-bench-can-see-the-writing-buffer":{button:'workshop-check-when-the-other-bench-can-see-the-writing-trial',label:"書込みの可視化が遅れる実行をたどる",success:"同じプログラムの順と異なる可視化を区別できました。",run:memoryOrderingAndPublication.buffer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-the-other-bench-can-see-the-writing-release":{button:'workshop-check-when-the-other-bench-can-see-the-writing-trial',label:"release と acquire による公開を確かめる",success:"必要な同期を持つ場合を選べました。",run:memoryOrderingAndPublication.release.run,draw:drawNoticeLogicTable},

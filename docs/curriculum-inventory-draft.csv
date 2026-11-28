@@ -2631,8 +2631,8 @@ PDC-Communication:トピック:CS Core:2c,PDC,PDC-Communication,トピック,CS 
 PDC-Communication:トピック:CS Core:3a,PDC,PDC-Communication,トピック,CS Core,3a,共有メモリと異種メモリ間の転送,検証済み,CPU側とGPU側の記憶の違い、必要な入力と中間値の転送、共有メモリの依頼と対照。,coverage-pdc-communication.md,14,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3b,PDC,PDC-Communication,トピック,CS Core,3b,階層・共有範囲・局所性・偽共有,検証済み,64バイトの行の例と、書く変数を分けただけでは行が分かれない場合を確認。,coverage-pdc-communication.md,15,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3c,PDC,PDC-Communication,トピック,CS Core,3c,原子性の限界、一貫性、局所順序,検証済み,各場所の原子的操作と全体順、局所順、保留を区別する。,coverage-pdc-communication.md,16,原典照合結果は監査記録参照
-PDC-Communication:トピック:CS Core:4a,PDC,PDC-Communication,トピック,CS Core,4a,協調して維持する map 等のデータ構造,部分,依頼129で鍵ごとの記録を読む固定例。複数主体による協調維持や実装は未評価。,coverage-pdc-communication.md,17,原典照合結果は監査記録参照
-PDC-Communication:トピック:CS Core:4b,PDC,PDC-Communication,トピック,CS Core,4b,所有、共有、分割、複製、不変、版管理,部分,依頼190・191で複製と分割の固定模型。不変・版管理や一般の選択は未評価。,coverage-pdc-communication.md,18,原典照合結果は監査記録参照
+PDC-Communication:トピック:CS Core:4a,PDC,PDC-Communication,トピック,CS Core,4a,協調して維持する map 等のデータ構造,検証済み,キーごとに値を保持し、同じキーを二人で変更する時に版を照合する。,coverage-pdc-communication.md,17,原典照合結果は監査記録参照
+PDC-Communication:トピック:CS Core:4b,PDC,PDC-Communication,トピック,CS Core,4b,所有、共有、分割、複製、不変、版管理,検証済み,変更する役と保持する棚を分け、範囲の分割・複製・過去の不変な版を比較する。,coverage-pdc-communication.md,18,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5a,PDC,PDC-Communication,トピック,KA Core,5a,単送・多送・中継と経路,部分,依頼129で１対１の伝言箱。多送や一般の経路構成は未評価。,coverage-pdc-communication.md,19,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5b,PDC,PDC-Communication,トピック,KA Core,5b,順序、一貫性、冪等性、通信と計算の重なり,部分,依頼129の順序、10・62の再送・再試行の固定例。一般の冪等性や重なりは未評価。,coverage-pdc-communication.md,20,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5c,PDC,PDC-Communication,トピック,KA Core,5c,遅延、帯域、競合、進行と信頼性,部分,依頼129・131で待機、10で再送を操作。実測や一般の性能・進行保証は未評価。,coverage-pdc-communication.md,21,原典照合結果は監査記録参照
