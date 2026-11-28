@@ -1,3 +1,4 @@
+import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
 import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
@@ -10135,6 +10136,15 @@ export const newEntrances={
    {...scenario("測定値の二つのずれをどう考えますか？",CourierUncertainSensors.sensor.choices,[CourierUncertainSensors.sensor.answer],"同じ距離に置いた目印を三度測る"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-sensor"},
    {...scenario("一歩の命令を出した後はどこにいると考えますか？",CourierUncertainSensors.slip.choices,[CourierUncertainSensors.slip.answer],"一歩の命令を出した後の位置の見込み"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-slip"},
    {...scenario("二回の観測が食い違うとき、棚の見込みはどうなりますか？",CourierUncertainSensors.two.choices,[CourierUncertainSensors.two.answer],"棚があるか、二つの観測で確かめる"),operationTrial:"fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-two"},
+  ]},
+ 'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain':{region:'workshop',title:"地図と人形の位置を組にして調べた",goal:"位置と地図の候補を組にし、移動と二回の観測を順に反映してください。",person:'lira',
+  endingAlt:"人形の位置が違う二枚の地図を、色の付いた目印と照らし合わせる見張り役",
+  intro:"古い通路の地図に、青い印が左右どちらにあるか分からない場所があります。巡回人形の現在地も一つに決まりません。",
+  lesson:"自己位置推定では既知の地図から機体の位置を考え、地図作成では既知の位置から外界を記録します。両方が不確かなときは、位置と地図の組を保って、動作と観測で重みを更新します。",
+  scenarios:[
+   {...scenario("三つの状況で何を推定しますか？",WorkshopJointMap.known.choices,[WorkshopJointMap.known.answer],"先に何が分かっているか"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-known"},
+   {...scenario("一回目の観測の後、移動では何を変えますか？",WorkshopJointMap.joint.choices,[WorkshopJointMap.joint.answer],"二つの候補に確率を持たせる"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-joint"},
+   {...scenario("二回目の青を見た後には、どの候補が残りますか？",WorkshopJointMap.update.choices,[WorkshopJointMap.update.answer],"移動後に青い目印をもう一度観測する"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-update"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

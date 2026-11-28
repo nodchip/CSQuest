@@ -1,3 +1,4 @@
+import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
 import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
@@ -5635,6 +5636,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-known":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"位置を知って地図を作る、地図を知って位置を探す、両方を同時に推定する場合を分けます。",run:WorkshopJointMap.known.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-joint":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"通路を渡るのは機体です。位置と地図の対応を保ったまま、同じ候補の中で機体の位置だけ移します。",run:WorkshopJointMap.joint.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-update":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"同じ重みを正規化すると半々です。位置と地図は関連しているので、それぞれの確率を掛けるだけでは候補を復元できません。",run:WorkshopJointMap.update.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-sensor":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"ばらつきの中心が違います。平均は独立なばらつきを減らせても、その条件での偏りは校正や別の観測で確かめます。",run:CourierUncertainSensors.sensor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-slip":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"不確かさは測るときにも動くときにも生じます。命令の結果が不確かなら、車輪の回転と別の情報で位置を確認します。",run:CourierUncertainSensors.slip.run,draw:drawNoticeLogicTable},
  "fpl-workshop-tell-measurement-noise-from-a-slip-before-moving-two":{button:'workshop-tell-measurement-noise-from-a-slip-before-moving-trial',label:"この判断を試す",success:"反応ありとなしがどちらの状態でも同じ確率なので、事前の 1/2 に戻ります。不確かなままなら別の情報を取りに行きます。",run:CourierUncertainSensors.two.run,draw:drawNoticeLogicTable},
