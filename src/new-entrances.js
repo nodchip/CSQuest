@@ -1,3 +1,4 @@
+import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
@@ -6009,6 +6010,16 @@ export const newEntrances={
    {...sequence("依頼を受けてから返事まで、誰がどの順で処理しますか？",workshopDesignTheSharedDepotTrials.design.choices,workshopDesignTheSharedDepotTrials.design.answer,"誰が使えるかを確かめてから、確定した結果を返します。"),operationTrial:"fpl-workshop-design-the-shared-depot-design"},
    {...scenario("選んだ仕組みが動くか、どんな場面で試しますか？",workshopDesignTheSharedDepotTrials.tests.choices,[workshopDesignTheSharedDepotTrials.tests.answer],"ふつうの受取りで表れない場合も考えます。"),operationTrial:"fpl-workshop-design-the-shared-depot-tests"},
    {...scenario("受付を四つに増やすと、一拍にいくつまで確定しますか？",workshopDesignTheSharedDepotTrials.capacity.choices,[workshopDesignTheSharedDepotTrials.capacity.answer],"受付と、全員が使う記録庫の限りを見ます。"),operationTrial:"fpl-workshop-design-the-shared-depot-capacity"},
+  ]},
+ 'workshop-three-systems-three-jobs':{region:'workshop',title:"受付、分けた計算、書庫の入口を作る設計を比べる",goal:"Apache HTTP Server、Spark、Linuxが、どの仕事を引き受けるかを追おう。",person:'lira',
+  endingAlt:"工房の仲間が、受付、分かれた作業台、同じ入口で扱う二つの書庫を見比べる。",
+  intro:"ギルドには旅人からの依頼を受ける受付、別々の場所にある札を集計する係、二種類の記録を同じ入口から扱う書庫があります。三つの仕組みを、現実のWebサーバー、分散処理、OSの設計になぞらえて調べてください。",
+  lesson:"Apache HTTP ServerはHTTPの接続を受け付け、要求を処理して応答を返します。Sparkは変換の計画と、分割されたデータを扱う実行側の仕事を分けます。LinuxのVFSは異なるファイルシステムに共通の窓口を用意します。何の依頼をどこへ渡すかが、設計を比べる手がかりです。",
+  scenarios:[
+   {...scenario("Apache HTTP Serverでは、つながりを待つ仕事と、要求を処理する仕事をどう分けますか？",workshopThreeSystemsThreeJobsTrials.httpd.choices,[workshopThreeSystemsThreeJobsTrials.httpd.answer],"接続を受ける部品と、返す内容を作る係を見ます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-httpd"},
+   {...sequence("Sparkで離れた札を色ごとに数えるとき、どの順に処理しますか？",workshopThreeSystemsThreeJobsTrials.spark.choices,workshopThreeSystemsThreeJobsTrials.spark.answer,"変換を用意することと、結果を求めて実行することを分けます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-spark"},
+   {...scenario("Linuxでは、普通のファイルと状態を示すファイルを同じ道具でどう読みますか？",workshopThreeSystemsThreeJobsTrials.vfs.choices,[workshopThreeSystemsThreeJobsTrials.vfs.answer],"アプリが開く時に渡すものと、読む時に渡すものを分けます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-vfs"},
+   {...scenario("三つの仕組みは、どんな依頼を受けて何を返しますか？",workshopThreeSystemsThreeJobsTrials.systems.choices,[workshopThreeSystemsThreeJobsTrials.systems.answer],"外の入口と、内側で分ける仕事をそれぞれ調べます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-systems"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

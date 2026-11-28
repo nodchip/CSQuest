@@ -1520,3 +1520,5 @@ SF-Security:outcome:ka-core:3,workshop-which-guard-notices-what,docs/workshop-wh
 SF-Design:topic:cs-core:1,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md
 SF-Design:outcome:cs-core:1,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md
 SF-Design:outcome:cs-core:2,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md
+SF-Design:topic:ka-core:2,workshop-three-systems-three-jobs,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,docs/workshop-three-systems-three-jobs-audit.md
+SF-Design:outcome:ka-core:3,workshop-three-systems-three-jobs,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,docs/workshop-three-systems-three-jobs-audit.md

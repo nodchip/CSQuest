@@ -2094,3 +2094,5 @@ SF-Security:学習成果:KA Core:3,workshop-which-guard-notices-what,検証済�
 SF-Design:トピック:CS Core:1,workshop-design-the-shared-depot,検証済み,共有在庫の設計で各品質条件を定義し、五つの機能・異常と負荷の上限を比較する。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
 SF-Design:学習成果:CS Core:1,workshop-design-the-shared-depot,検証済み,二重配達を防ぐ安全性、待ちに応える活性、異常や再起動、負荷増加、権限の意味を事例に合わせて選ぶ。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
 SF-Design:学習成果:CS Core:2,workshop-design-the-shared-depot,検証済み,本人の確認、在庫と台帳をまとめる記録、返事を順序カードで構成し、要件に対応した通常と異常の試験を選ぶ。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
+SF-Design:トピック:KA Core:2,workshop-three-systems-three-jobs,検証済み,ApacheのMPMと要求処理、Sparkの計画と実行、Linux VFSの共通窓口と実装別処理を比較する。,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,実装時の教材照合
+SF-Design:学習成果:KA Core:3,workshop-three-systems-three-jobs,検証済み,Web要求、色別の分散集計、二種のファイル読取りを、各システムの入力・内部の役割・出力に結びつける。,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,実装時の教材照合

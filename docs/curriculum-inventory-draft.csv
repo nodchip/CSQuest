@@ -3461,10 +3461,10 @@ SEP-Sustainability:学習成果:KA Core:6,SEP,SEP-Sustainability,学習成果,KA
 SEP-Sustainability:学習成果:KA Core:7,SEP,SEP-Sustainability,学習成果,KA Core,7,持続可能な設計・導入の指針を作成,ゲーム内の代替評価を検証済み,参加しやすい知らせの目的、電力量・観測と欠測の条件、検証・保守・見直しから指針を並べて組み立てる。,coverage-sep-sustainability.md,26,原典照合結果は監査記録参照
 SEP-Sustainability:学習成果:KA Core:8,SEP,SEP-Sustainability,学習成果,KA Core,8,情報技術の応用を環境面から評価,ゲーム内の代替評価を検証済み,観測の記録と電力量から条件を満たす案を検討し、地域の運搬・食べ物、汚染や家庭の電力の例で観測と行動のつなぎ方を選ぶ。,coverage-sep-sustainability.md,27,原典照合結果は監査記録参照
 SF-Design:トピック:CS Core:1,SF,SF-Design,トピック,CS Core,1,活性、安全性、堅牢性、拡張性、セキュリティなどの設計基準,検証済み,共有在庫の設計で各品質条件を定義し、五つの機能・異常と負荷の上限を比較する。,coverage-sf-design.md,9,原典照合結果は監査記録参照
-SF-Design:トピック:KA Core:2,SF,SF-Design,トピック,KA Core,2,代表的なシステムの設計,部分,1190で Linux VFS の共通窓口、1192で Spark の RDD の遅延評価とキー別再配置を固定例でたどる。Linux・Spark 全体や Apache HTTP Server は未評価。,coverage-sf-design.md,10,原典照合結果は監査記録参照
+SF-Design:トピック:KA Core:2,SF,SF-Design,トピック,KA Core,2,代表的なシステムの設計,検証済み,ApacheのMPMと要求処理、Sparkの計画と実行、Linux VFSの共通窓口と実装別処理を比較する。,coverage-sf-design.md,10,原典照合結果は監査記録参照
 SF-Design:学習成果:CS Core:1,SF,SF-Design,学習成果,CS Core,1,一般的な設計基準を説明,ゲーム内の代替評価を検証済み,二重配達を防ぐ安全性、待ちに応える活性、異常や再起動、負荷増加、権限の意味を事例に合わせて選ぶ。,coverage-sf-design.md,16,原典照合結果は監査記録参照
 SF-Design:学習成果:CS Core:2,SF,SF-Design,学習成果,CS Core,2,機能要件と基準から高水準設計を提示,ゲーム内の代替評価を検証済み,本人の確認、在庫と台帳をまとめる記録、返事を順序カードで構成し、要件に対応した通常と異常の試験を選ぶ。,coverage-sf-design.md,17,原典照合結果は監査記録参照
-SF-Design:学習成果:KA Core:3,SF,SF-Design,学習成果,KA Core,3,代表的なシステムの設計を説明,部分,1190で Linux VFS の共通窓口、1192で Spark の変換・アクション・再配置を固定例で比較。システム全体や自由な説明は未評価。,coverage-sf-design.md,18,原典照合結果は監査記録参照
+SF-Design:学習成果:KA Core:3,SF,SF-Design,学習成果,KA Core,3,代表的なシステムの設計を説明,ゲーム内の代替評価を検証済み,Web要求、色別の分散集計、二種のファイル読取りを、各システムの入力・内部の役割・出力に結びつける。,coverage-sf-design.md,18,原典照合結果は監査記録参照
 SF-Evaluation:トピック:CS Core:1,SF,SF-Evaluation,トピック,CS Core,1,性能指標,検証済み,一件の遅延、分布の百分位、成功スループット、失敗率、使用率と待ち列を区別する。,coverage-sf-evaluation.md,9,原典照合結果は監査記録参照
 SF-Evaluation:トピック:CS Core:2,SF,SF-Evaluation,トピック,CS Core,2,負荷、ベンチマーク、指標の収集・分析,検証済み,二つの負荷構成で装置の順位が変わる場合と、同一入力の実測を5回ずつ取り要約する試験を比べる。,coverage-sf-evaluation.md,10,原典照合結果は監査記録参照
 SF-Evaluation:トピック:CS Core:3,SF,SF-Evaluation,トピック,CS Core,3,CPI 式による設計の比較,検証済み,命令構成から加重した平均CPIを求め、命令数やクロック、記憶のミスを変えて装置の時間を比較する。,coverage-sf-evaluation.md,11,原典照合結果は監査記録参照

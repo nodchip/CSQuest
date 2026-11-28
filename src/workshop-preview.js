@@ -1,3 +1,4 @@
+import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
@@ -5240,6 +5241,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-three-systems-three-jobs-httpd":{button:'workshop-three-systems-three-jobs-trial',label:"Webの接続と応答の役割を追う",success:"HTTPを受け付ける仕事を分けました。",run:workshopThreeSystemsThreeJobsTrials.httpd.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-systems-three-jobs-spark":{button:'workshop-three-systems-three-jobs-trial',label:"分けて数え、色ごとの結果を集める",success:"離れた札から一つの集計結果を得ました。",run:workshopThreeSystemsThreeJobsTrials.spark.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-systems-three-jobs-vfs":{button:'workshop-three-systems-three-jobs-trial',label:"共通の窓口から二種類のファイルを読む",success:"同じ操作の内側で、異なる仕組みを使えました。",run:workshopThreeSystemsThreeJobsTrials.vfs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-systems-three-jobs-systems":{button:'workshop-three-systems-three-jobs-trial',label:"三つのシステムの役割を合わせる",success:"システムが引き受ける仕事を説明できました。",run:workshopThreeSystemsThreeJobsTrials.systems.run,draw:drawNoticeLogicTable},
  "fpl-workshop-design-the-shared-depot-quality":{button:'workshop-design-the-shared-depot-trial',label:"倉庫に必要な設計基準を選ぶ",success:"守りたい条件が具体的になりました。",run:workshopDesignTheSharedDepotTrials.quality.run,draw:drawNoticeLogicTable},
  "fpl-workshop-design-the-shared-depot-design":{button:'workshop-design-the-shared-depot-trial',label:"受付、記録、返事の役割を並べる",success:"設計のつながりを決めました。",run:workshopDesignTheSharedDepotTrials.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-design-the-shared-depot-tests":{button:'workshop-design-the-shared-depot-trial',label:"設計を通常と別の条件で照合する",success:"異なる基準を試す場面を選べました。",run:workshopDesignTheSharedDepotTrials.tests.run,draw:drawNoticeLogicTable},
