@@ -1,3 +1,4 @@
+import {defensibleHarborAuditLog} from "./workshop-design-an-independent-audit-log-with-protected-sequence-and-time.js";
 import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
 import {warningFeedbackEmergence} from "./workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day.js";
 import {modelBridgeSafetyTiming} from "./workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge.js";
@@ -14305,6 +14306,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("調査に使える原本が届きました。どこから始めますか？",harborInvestigationProcess.observe.choices,[harborInvestigationProcess.observe.answer],"調べる前に決める条件"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe"},
    {...scenario("写しのハッシュは一致しましたが、二つの窓口で変わった時刻が違います。何を報告しますか？",harborInvestigationProcess.review.choices,[harborInvestigationProcess.review.answer],"道具から得た観測"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review"},
+  ]},
+ 'workshop-design-an-independent-audit-log-with-protected-sequence-and-time':{region:'workshop',title:"変わった時刻と操作した係を、別の帳面で照合できるようにしよう",goal:"集める項目、時刻と番号、保管と閲覧の権限を選びます。",person:'lira',
+  endingAlt:"港は掲示を更新した人と、何が起きたかを後から調べられるようにします。変更した係が、記録を手元で消せない作りにしたいと考えています。",
+  intro:"港は掲示を更新した人と、何が起きたかを後から調べられるようにします。変更した係が、記録を手元で消せない作りにしたいと考えています。",
+  lesson:"調査できるように設計するときは、必要な時刻、連番、操作の結果を残し、監査の記録を別の権限で保護します。何が記録されなかったかを見つける仕組みも考えます。",
+  scenarios:[
+   {...scenario("掲示を更新した人と、どの掲示が動いたかを調べるため、何を記録しますか？",defensibleHarborAuditLog.observe.choices,[defensibleHarborAuditLog.observe.answer],"記録したい内容"),operationTrial:"fpl-workshop-design-an-independent-audit-log-with-protected-sequence-and-time-observe"},
+   {...scenario("元の窓口を更新する職員の権限は、監査の帳面にも使えますか？",defensibleHarborAuditLog.review.choices,[defensibleHarborAuditLog.review.answer],"別の保管先と照合"),operationTrial:"fpl-workshop-design-an-independent-audit-log-with-protected-sequence-and-time-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

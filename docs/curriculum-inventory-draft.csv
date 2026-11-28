@@ -3185,14 +3185,14 @@ SEC-Engineering:学習成果:KA Core:5,SEC,SEC-Engineering,学習成果,KA Core,
 SEC-Engineering:学習成果:KA Core:6,SEC,SEC-Engineering,学習成果,KA Core,6,脆弱性を特定し軽減,ゲーム内の代替評価を検証済み,固定の所見を権限・信頼境界・供給元の弱い設定へ対応させ、軽減と修正後の検査を選ぶ,coverage-sec-engineering.md,30,原典照合結果は監査記録参照
 SEC-Engineering:学習成果:KA Core:7,SEC,SEC-Engineering,学習成果,KA Core,7,データ科学・AI等の創発的な振る舞いを評価・予測,ゲーム内の代替評価を検証済み,利用の偏りが次の警報へ戻る循環を読み、通過人数と報告数・率をもとに条件付きで予測,coverage-sec-engineering.md,31,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:1,SEC,SEC-Forensics,トピック,KA Core,1,デジタル調査の原則と方法,検証済み,範囲、原本保全、取得、整理、複数の根拠の比較、報告の順を選択,coverage-sec-forensics.md,9,原典照合結果は監査記録参照
-SEC-Forensics:トピック:KA Core:2,SEC,SEC-Forensics,トピック,KA Core,2,調査を支えるシステム設計,部分,195で監査項目を選択。実システムの設計・実装は未評価。,coverage-sec-forensics.md,10,原典照合結果は監査記録参照
+SEC-Forensics:トピック:KA Core:2,SEC,SEC-Forensics,トピック,KA Core,2,調査を支えるシステム設計,検証済み,必要な項目と時刻、連続番号、アクセス制限、別の保管先を組み、本人情報の範囲を選ぶ,coverage-sec-forensics.md,10,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:3,SEC,SEC-Forensics,トピック,KA Core,3,OS・ファイル・アプリ・Web・ネットワーク・モバイル・DB 等の調査,部分,195・834の架空の受付と台帳の監査記録。実データと各環境の調査は未評価。,coverage-sec-forensics.md,11,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:4,SEC,SEC-Forensics,トピック,KA Core,4,調査への妨害と防止,未照合,対応教材を要照合。,coverage-sec-forensics.md,12,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:5,SEC,SEC-Forensics,トピック,KA Core,5,インシデント対応の過程,部分,362で固定の窓口停止と未確認事項を分類。実際の対応過程は未評価。,coverage-sec-forensics.md,13,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:6,SEC,SEC-Forensics,トピック,KA Core,6,証拠規則と法域差,未照合,対応教材を要照合。法域別判断は評価しない。,coverage-sec-forensics.md,14,原典照合結果は監査記録参照
 SEC-Forensics:トピック:KA Core:7,SEC,SEC-Forensics,トピック,KA Core,7,証拠の保護・管理・保管の連鎖・報告・証言,部分,286の２件の受け渡しと照合。法的要件、全工程や証言は未評価。,coverage-sec-forensics.md,15,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:1,SEC,SEC-Forensics,学習成果,KA Core,1,デジタル調査と実施方法の説明,ゲーム内の代替評価を検証済み,範囲、取得、保全、分析、結果を、元の記録を変えずに進める手順へ対応,coverage-sec-forensics.md,21,原典照合結果は監査記録参照
-SEC-Forensics:学習成果:KA Core:2,SEC,SEC-Forensics,学習成果,KA Core,2,調査支援ソフトの設計・実装,未照合,代替教材を要照合。実ソフトの実装は評価しない。,coverage-sec-forensics.md,22,原典照合結果は監査記録参照
+SEC-Forensics:学習成果:KA Core:2,SEC,SEC-Forensics,学習成果,KA Core,2,調査支援ソフトの設計・実装,ゲーム内の代替評価を検証済み,監査記録の項目、更新と保管の分離、照合値、欠けた記録の確認を設計部品として選ぶ,coverage-sec-forensics.md,22,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:3,SEC,SEC-Forensics,学習成果,KA Core,3,押収データの利用に関する法的要件,未照合,対応教材を要照合。,coverage-sec-forensics.md,23,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:4,SEC,SEC-Forensics,学習成果,KA Core,4,取得から廃棄までの保管の連鎖,部分,286の２件の受け渡し。取得・廃棄を含む全工程は未評価。,coverage-sec-forensics.md,24,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:5,SEC,SEC-Forensics,学習成果,KA Core,5,法令に従うドライブからの抽出,未照合,対応教材を要照合。,coverage-sec-forensics.md,25,原典照合結果は監査記録参照
