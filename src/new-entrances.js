@@ -1,3 +1,4 @@
+import {independentGateClosureSubscribers} from "./workshop-send-gate-closure-events-to-independent-subscribers.js";
 import {independentStoreObjectDesign} from "./workshop-model-two-lantern-stores-with-independent-state-and-checked-operations.js";
 import {compareRowAndColumnStorageLayouts} from "./workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays.js";
 import {topDownLayeredFerryService} from "./workshop-decompose-a-ferry-request-from-the-top-into-tested-layers.js";
@@ -12996,6 +12997,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの倉庫の状態を、だれがどう持つ設計にしますか？",independentStoreObjectDesign.observe.choices,[independentStoreObjectDesign.observe.answer],"分析して見つけた対象"),operationTrial:"fpl-workshop-model-two-lantern-stores-with-independent-state-and-checked-operations-observe"},
    {...scenario("港と広場をそれぞれ操作したとき、何を試しますか？",independentStoreObjectDesign.review.choices,[independentStoreObjectDesign.review.answer],"借りた後に確かめる動作"),operationTrial:"fpl-workshop-model-two-lantern-stores-with-independent-state-and-checked-operations-review"},
+  ]},
+ 'workshop-send-gate-closure-events-to-independent-subscribers':{region:'workshop',title:"門の閉鎖を知らせ、掲示と記録が別々に受け取れるようにしよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"閉鎖を決めた係が一つの知らせを出します。受け取る掲示と記録は、それぞれ必要な仕事を進めます。",
+  intro:"閉鎖を決めた係が一つの知らせを出します。受け取る掲示と記録は、それぞれ必要な仕事を進めます。",
+  lesson:"イベント駆動設計では、状態が変わったことなどを通知し、購読した部品が仕事を行います。発行と受け手の役割を分け、受け手の追加や解除、配達、順序や重複の扱いを条件に応じて確かめます。",
+  scenarios:[
+   {...scenario("閉鎖を決める係と、受けて動く場所をどう分けますか？",independentGateClosureSubscribers.observe.choices,[independentGateClosureSubscribers.observe.answer],"閉鎖イベントを受け取る担当"),operationTrial:"fpl-workshop-send-gate-closure-events-to-independent-subscribers-observe"},
+   {...scenario("一人が購読を外すと次の知らせはどうなりましたか？",independentGateClosureSubscribers.review.choices,[independentGateClosureSubscribers.review.answer],"実行して取り出した確認結果"),operationTrial:"fpl-workshop-send-gate-closure-events-to-independent-subscribers-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
