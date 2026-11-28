@@ -1,3 +1,4 @@
+import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
 import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
 import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
 import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
@@ -11389,6 +11390,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("平面と三つの辺の条件を使うと、三角形に触れる点はどれですか？",surfaceEdgeContacts.triangle.choices,[surfaceEdgeContacts.triangle.answer],"三角形の頂点は（0,0,0）、（2,0,0）、（0,2,0）"),operationTrial:"fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-triangle"},
    {...scenario("上からは同じ交差に見えます。二つの候補のうち、基準の辺と実際に交差するのは？",surfaceEdgeContacts.edges.choices,[surfaceEdgeContacts.edges.answer],"棒の中心線を太さのない線分として調べる"),operationTrial:"fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-edges"},
+  ]},
+ 'workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise':{region:'workshop',title:"旗を毎回同じように、なめらかに揺らそう",goal:"時間の近い場所では値も近くなるように、格子に置いた勾配をつないで揺れを作ります。",person:'lira',
+  endingAlt:"舞台の絹の旗が風を含み、ゆっくりした揺れと小さな揺れを重ねている",
+  intro:"工房は風のない屋内で、旗の揺れる様子を作ります。揺れには小さな違いがありながら、同じ場面をもう一度作れる必要があります。",
+  lesson:"手続き型アニメーションは時刻や位置に応じて動きを計算します。勾配ノイズは格子点の勾配と各点までの差の内積を作り、重みを時間や距離に合わせて滑らかに変えます。時間の進む速さと振れ幅の違うノイズを重ねられます。同じ初期値と時刻から同じ動きが得られます。",
+  scenarios:[
+   {...scenario("二つの格子点から、この時刻の揺れの大きさをどう作りますか？",flagGradientNoise.sample.choices,[flagGradientNoise.sample.answer],"１次元の勾配ノイズ。時刻0.25を標本にする"),operationTrial:"fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-sample"},
+   {...scenario("大きくゆっくりした揺れと、細かな揺れを再現するには？",flagGradientNoise.combine.choices,[flagGradientNoise.combine.answer],"旗の動きを二つの速さで作る"),operationTrial:"fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-combine"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

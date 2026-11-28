@@ -1879,7 +1879,7 @@ GIT-Simulation:トピック:KA Core:1a,GIT,GIT-Simulation,トピック,KA Core,1
 GIT-Simulation:トピック:KA Core:1b,GIT,GIT-Simulation,トピック,KA Core,1b,球同士,検証済み,三次元の中心間距離と半径の和から接触を判定,coverage-git-simulation.md,12,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:1c,GIT,GIT-Simulation,トピック,KA Core,1c,三角形と点,検証済み,平面上の条件と三角形の内側条件を分けて固定座標を判定,coverage-git-simulation.md,13,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:1d,GIT,GIT-Simulation,トピック,KA Core,1d,辺同士,検証済み,三次元線分の最短距離を比べ、投影での交差と接触を区別,coverage-git-simulation.md,14,原典照合結果は監査記録参照
-GIT-Simulation:トピック:KA Core:2,GIT,GIT-Simulation,トピック,KA Core,2,ノイズによる手続き型アニメーション,部分,854で固定した基準値の保持・直線・滑らかな補間を時間に沿って再生。乱数生成、勾配ノイズや多次元の動きは未評価。,coverage-git-simulation.md,15,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:2,GIT,GIT-Simulation,トピック,KA Core,2,ノイズによる手続き型アニメーション,検証済み,滑らかな勾配ノイズを計算し、時間尺度と振幅の違う成分を重ねる案を選ぶ,coverage-git-simulation.md,15,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3,GIT,GIT-Simulation,トピック,KA Core,3,粒子系,部分,子項目３a〜３eの固定例を参照。粒子系全般の構築や一般的な精度・安定性は未評価。,coverage-git-simulation.md,16,原典照合結果は監査記録参照・親子重複候補
 GIT-Simulation:トピック:KA Core:3a,GIT,GIT-Simulation,トピック,KA Core,3a,粒子の積分法,部分,209で一定加速度と位置依存のばねについて前進・半陰的オイラー法、中点法、リープフロッグの一形式を操作。一般の安定性は未評価。,coverage-git-simulation.md,17,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3b,GIT,GIT-Simulation,トピック,KA Core,3b,質点・ばねのネットワーク,部分,214で１質点とばね、209でばねの固定例の積分法を比較。複数質点の網は未評価。,coverage-git-simulation.md,18,原典照合結果は監査記録参照

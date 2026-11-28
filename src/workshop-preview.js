@@ -1,3 +1,4 @@
+import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
 import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
 import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
 import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
@@ -5761,6 +5762,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-sample":{button:'workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-trial',label:"この判断を試す",success:"左0.25に、左右の差0.5の15.625%を足すので0.328125。格子点で作った勾配を、離れた位置の変化につなげます。",run:flagGradientNoise.sample.run,reference:flagGradientNoise.sample.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-combine":{button:'workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-trial',label:"この判断を試す",success:"滑らかな時間変化を重ねると、形全体と細部の動きを分けて調整できます。決めた初期値で勾配を作れば再現しやすくなります。",run:flagGradientNoise.combine.run,reference:flagGradientNoise.combine.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-triangle":{button:'workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial',label:"この判断を試す",success:"同じ平面にあるかを先に調べ、その中で三つの辺が囲む領域に入るかを調べます。",run:surfaceEdgeContacts.triangle.run,reference:surfaceEdgeContacts.triangle.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-edges":{button:'workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial',label:"この判断を試す",success:"両線分で互いに最も近い位置を比較します。甲は投影では交差しますが、実際は高さが0.2違います。乙は同じ点を共有します。",run:surfaceEdgeContacts.edges.run,reference:surfaceEdgeContacts.edges.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-distance":{button:'workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial',label:"この判断を試す",success:"球の距離場は、中心との距離から半径を引きます。外は√(1²+2²+2²)−2＝1、内は1−2＝−1です。",run:roundCargoImpact.distance.run,reference:roundCargoImpact.distance.reference,draw:drawNoticeLogicTable},
