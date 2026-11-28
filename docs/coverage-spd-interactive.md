@@ -15,7 +15,7 @@
 | 1d-ii | Non-core | 低遅延が必要なグラフィック設計ツール | 検証済み | 動いている間の簡易表示、保存する形・取り消しと後の精密処理を考える |
 | 2a | Non-core | 生成 AI・大規模言語モデルへのプロンプト | 検証済み | 目的、根拠にできる入力、出力の欄と制約、未定の扱いを指定する |
 | 3a | Non-core | 量子機械での論理演算のプログラム | 検証済み | 量子ビット、重ね合わせ、Hと制御反転、測定と状態を扱う |
-| 3b | Non-core | 量子サービス API | 未照合 | 実 API の利用・代替は未確認。 |
+| 3b | Non-core | 量子サービス API | 検証済み | 回路、バックエンドと観測回数、受付番号、状態、得られた分布を扱う |
 | 3c | Non-core | 信号・フーリエ解析と音声・無線の処理 | 部分 | 175 の２入力に対する４点変換の模型。実信号・音声・無線は未評価。 |
 
 ## 例示学習成果
@@ -64,3 +64,5 @@
 操作、検証、評価の範囲は[画面を見ず、音と操作で出航案内を確かめよう](workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-audit.md)を参照。
 
 操作、検証、評価の範囲は[二つの量子ビットで、測るときの組み合わせを調べよう](workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-audit.md)を参照。
+
+操作、検証、評価の範囲は[量子回路の試験を頼み、番号から結果を受け取ろう](workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
 import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js";
 import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
 import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
@@ -15216,6 +15217,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの目盛りを00から始め、最初にH、その後に最初の目盛りを制御にした反転を使いました。最後に測ると何が出ますか？",compareQuantumMeasurements.observe.choices,[compareQuantumMeasurements.observe.answer],"ゲートを通る順番"),operationTrial:"fpl-workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-observe"},
    {...scenario("０の量子ビットに途中で測らずHを二度続けてかけるとどうなりますか？",compareQuantumMeasurements.review.choices,[compareQuantumMeasurements.review.answer],"測らずに続ける操作"),operationTrial:"fpl-workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-review"},
+  ]},
+ 'workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report':{region:'workshop',title:"量子回路の試験を頼み、番号から結果を受け取ろう",goal:"依頼の番号、状態、観測回数を照合し、途中の応答や失敗を扱います。",person:'lira',
+  endingAlt:"遠くの工房は試験を順に受け付けます。回路を渡すと番号を受け取れますが、測定の結果が届くのはその後です。",
+  intro:"遠くの工房は試験を順に受け付けます。回路を渡すと番号を受け取れますが、測定の結果が届くのはその後です。",
+  lesson:"量子サービスを使うアプリは回路の提出、識別子による状態確認、結果取得を分けます。観測回数や実行先を記録し、失敗や利用できない場合も扱います。",
+  scenarios:[
+   {...scenario("測定回数1000の依頼を出し、番号と『待機中』が返りました。次はどうしますか？",followQuantumJob.observe.choices,[followQuantumJob.observe.answer],"依頼から集計まで"),operationTrial:"fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-observe"},
+   {...scenario("観測1000回の結果が00で493回、11で507回です。理想モデルは最初から半々でした。どう記録しますか？",followQuantumJob.review.choices,[followQuantumJob.review.answer],"提出した条件と得た数"),operationTrial:"fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -3668,7 +3668,7 @@ SPD-Interactive:トピック:Non-core:1d-i,SPD,SPD-Interactive,トピック,Non-
 SPD-Interactive:トピック:Non-core:1d-ii,SPD,SPD-Interactive,トピック,Non-core,1d-ii,低遅延が必要なグラフィック設計ツール,検証済み,動いている間の簡易表示、保存する形・取り消しと後の精密処理を考える,coverage-spd-interactive.md,15,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:2a,SPD,SPD-Interactive,トピック,Non-core,2a,生成 AI・大規模言語モデルへのプロンプト,検証済み,目的、根拠にできる入力、出力の欄と制約、未定の扱いを指定する,coverage-spd-interactive.md,16,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:3a,SPD,SPD-Interactive,トピック,Non-core,3a,量子機械での論理演算のプログラム,検証済み,量子ビット、重ね合わせ、Hと制御反転、測定と状態を扱う,coverage-spd-interactive.md,17,原典照合結果は監査記録参照
-SPD-Interactive:トピック:Non-core:3b,SPD,SPD-Interactive,トピック,Non-core,3b,量子サービス API,未照合,実 API の利用・代替は未確認。,coverage-spd-interactive.md,18,原典照合結果は監査記録参照
+SPD-Interactive:トピック:Non-core:3b,SPD,SPD-Interactive,トピック,Non-core,3b,量子サービス API,検証済み,回路、バックエンドと観測回数、受付番号、状態、得られた分布を扱う,coverage-spd-interactive.md,18,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:3c,SPD,SPD-Interactive,トピック,Non-core,3c,信号・フーリエ解析と音声・無線の処理,部分,175 の２入力に対する４点変換の模型。実信号・音声・無線は未評価。,coverage-spd-interactive.md,19,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:1,SPD,SPD-Interactive,学習成果,Non-core,1,大規模データを対話的に分析,ゲーム内の代替評価を検証済み,実SQLite20万行で、条件と集計を変えて四区分を比較し、二分割の合成を照合,coverage-spd-interactive.md,25,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:2,SPD,SPD-Interactive,学習成果,Non-core,2,演奏の伴奏を作る,ゲーム内の代替評価を検証済み,固定の原曲と120 BPMの４拍を Web Audio で合成し、伴奏のある拍、休み、重ねた出力の最大値を確認,coverage-spd-interactive.md,26,原典照合結果は監査記録参照
