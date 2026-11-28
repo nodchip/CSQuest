@@ -1,3 +1,4 @@
+import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
 import {wovenFrequencyBands,drawClothFrequency} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
 import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
 import {rotateGlazedPigments,drawPigmentHue} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
@@ -5803,6 +5804,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-model":{button:'workshop-restore-a-painted-panel-without-magnifying-its-noise-trial',label:"この判断を試す",success:"ぼけは周囲との混合、加法ノイズは値の加算、量子化は値をまとめる処理です。違う元の値が同じ記録になった場合は元を特定できません。",run:panelWienerDegradation.model.run,reference:panelWienerDegradation.model.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-gain":{button:'workshop-restore-a-painted-panel-without-magnifying-its-noise-trial',label:"この判断を試す",success:"0.5÷(0.25＋0.25)＝1です。この条件の二乗誤差は倍率1で0.5、倍率2で1。観測から情報が失われた周波数は、逆数を使って回復できません。",run:panelWienerDegradation.gain.run,reference:panelWienerDegradation.gain.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-bands":{button:'workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-trial',label:"この判断を試す",success:"符号のある成分を戻すと低域は128を中心に±32、高域は平均0で±24になります。高域の図へ足す128は見えるようにする表示だけの値です。",run:wovenFrequencyBands.bands.run,reference:wovenFrequencyBands.bands.reference,draw:drawClothFrequency},
  "fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-implement":{button:'workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-trial',label:"この判断を試す",success:"正と負の周波数を対として扱うと、逆変換が実数になります。一定画像と、低域と高域を分けられる模様で検査します。",run:wovenFrequencyBands.implement.run,reference:wovenFrequencyBands.implement.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-evaluate":{button:'workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-trial',label:"この判断を試す",success:"どちらの処理が良いかは、残したい特徴で変わります。図のための明るさの調整と、実際に出た数値を分けて確認します。",run:wovenFrequencyBands.evaluate.run,reference:wovenFrequencyBands.evaluate.reference,draw:drawNoticeLogicTable},

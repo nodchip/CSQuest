@@ -1,3 +1,4 @@
+import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
 import {wovenFrequencyBands} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
 import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
 import {rotateGlazedPigments} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
@@ -11775,6 +11776,14 @@ export const newEntrances={
    {...scenario("三つの図を切り替えられます。低い周波数と高い周波数にはどの模様が残りますか？",wovenFrequencyBands.bands.choices,[wovenFrequencyBands.bands.answer],"周波数を調べた16×16の模様。明度の平均は128"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-bands"},
    {...scenario("高い周波数だけを残した絵を作り、出力を検査するには？",wovenFrequencyBands.implement.choices,[wovenFrequencyBands.implement.answer],"実数の絵に両側の波を残して戻す"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-implement"},
    {...scenario("布や写真では、低域と高域のどんな違いを見て処理を選びますか？",wovenFrequencyBands.evaluate.choices,[wovenFrequencyBands.evaluate.answer],"同じ領域を見ながら二種類のフィルタを比べる"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-evaluate"},
+  ]},
+ 'workshop-restore-a-painted-panel-without-magnifying-its-noise':{region:'workshop',title:"ぼけとノイズを分け、絵の細かい部分を復元しよう",goal:"劣化の種類を分け、ぼけの逆数とノイズも考えた倍率を比べます。",person:'lira',
+  endingAlt:"ノイズでかすんだ絵と、弱い模様の成分を調整した復元の絵を比べる工房",
+  intro:"工房に届いた絵は淡くにじみ、細かな粒も混ざっています。ぼけを戻そうとしすぎると、粒まで濃く見えることがあります。",
+  lesson:"画像の復元では、ぼけやノイズ、量子化など観測を変えた仕組みを考えます。Wiener フィルタは、失った強さを戻すこととノイズの増幅を抑えることの間で、平均二乗誤差を減らす倍率を選びます。ぼけで届かなくなった情報を、観測だけから一意に取り戻せるとは限りません。",
+  scenarios:[
+   {...scenario("ぼけ、ノイズ、明るさの丸めで、元の絵に何が起きますか？",panelWienerDegradation.model.choices,[panelWienerDegradation.model.answer],"濁った絵に起きた三つの変化"),operationTrial:"fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-model"},
+   {...scenario("この周波数では、観測の値を何倍するとぼけとノイズの両方を考えた復元になりますか？",panelWienerDegradation.gain.choices,[panelWienerDegradation.gain.answer],"一つの実数の周波数成分を見積もる。信号と雑音は平均0、互いに独立"),operationTrial:"fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-gain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
