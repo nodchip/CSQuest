@@ -1,3 +1,4 @@
+import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
 import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
 import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
 import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
@@ -8109,6 +8110,15 @@ export const newEntrances={
    {...scenario("満員の割合が1/7です。南の受付に一刻みあたり平均2通が来ると、平均何通入れますか？",finiteQueuePrediction.rates.choices,[finiteQueuePrediction.rates.answer],"到着時に満員の割合を使います。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-rates"},
    {...scenario("受け付けた通は、平均どれくらい受付に滞在しますか？",finiteQueuePrediction.time.choices,[finiteQueuePrediction.time.answer],"系内の平均通数を、実際に入った率で割ります。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-time"},
    {...scenario("到着率と処理率がどちらも4になりました。容量の上限で何が変わりますか？",finiteQueuePrediction.balanced.choices,[finiteQueuePrediction.balanced.answer],"満員を越えて待つか、その場で断るかを見ます。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-balanced"},
+  ]},
+ 'workshop-take-both-drawer-keys-in-the-same-order':{region:'workshop',title:"二人とも鍵を取って作業を続けられました",goal:"二つの鍵を待つ輪を見つけ、全員が守る順番を決めよう。",person:'lira',
+  endingAlt:"二人の係が赤と青の鍵を同じ順で取り、木の引き出しを開けている。",
+  intro:"赤と青の引き出しを、甲も乙も使います。仕事の途中でお互いの鍵を待ち続けないように取り方を決めましょう。",
+  lesson:"複数のロックを使うときは、すべての活動が同じ順に取得するという設計で、対応する循環待ちを防げます。持っている鍵と待つ鍵を調べると、進めなくなった理由を確かめられます。順序を決めた後も、誰にいつ鍵が渡るかや、別の資源で動けなくならないかは調べる必要があります。",
+  scenarios:[
+   {...scenario("甲は赤の鍵を持ち、乙は青の鍵を持ちます。二人とも相手の鍵を待つとどうなりますか？",orderedDrawerLocks.cycle.choices,[orderedDrawerLocks.cycle.answer],"次に動くための鍵を誰が持つか追います。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-cycle"},
+   {...scenario("二人とも両方の鍵を使います。どんな順番を決めますか？",orderedDrawerLocks.order.choices,[orderedDrawerLocks.order.answer],"相手の持つ鍵を待つ輪ができない順を探します。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-order"},
+   {...scenario("順番をそろえた後に確認することはありますか？",orderedDrawerLocks.limits.choices,[orderedDrawerLocks.limits.answer],"止まらないことと、公平に機会があることを分けます。"),operationTrial:"fpl-workshop-take-both-drawer-keys-in-the-same-order-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
