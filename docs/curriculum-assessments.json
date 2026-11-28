@@ -314,14 +314,16 @@
       }
     },
     "AL-SEP:トピック:KA Core:8": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-al-sep-context.md",
-      "row_sha256": "439f8b6d4e7804dc2f80e14712969266b693be28d2c71c5c5f32bf5aedfa95d3",
+      "row_sha256": "3dad46cab4164ba3ee358881206c0b9665a00bace863705b10e2f3de20349e54",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/road-replanning.js": "fae6c79893c06560646797cb5d23869ee20694cf0e3e6e545545eb9dea594f07",
-        "tests/road-replanning.test.js": "b4cdccd1e847adc61299d650610d7ba9e342cd6d9b84e60d2965d96dfd97b633"
+        "tests/road-replanning.test.js": "b4cdccd1e847adc61299d650610d7ba9e342cd6d9b84e60d2965d96dfd97b633",
+        "src/workshop-check-when-and-where-the-bridge-report-was-made.js": "11b53f99bfb4da7fed52b73923a10244d423f932a7db247f1164630257b6be28",
+        "tests/workshop-check-when-and-where-the-bridge-report-was-made.test.js": "2efbf7d20dd7fd07e586af5ce15b00491588822ecc84484aa57b09ab41b378b6"
       }
     },
     "SF-Overview:トピック:CS Core:3": {

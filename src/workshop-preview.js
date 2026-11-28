@@ -1,3 +1,4 @@
+import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
 import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
@@ -5552,6 +5553,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-when-and-where-the-bridge-report-was-made-reports":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"通行状況を観測した時刻と、その人がいる場所で、候補の道を更新します。",run:contextForBridgeReportsCases.reports.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-when-and-where-the-bridge-report-was-made-uncertain":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"位置や道の情報の不確かさを扱い、確かな範囲で案内できます。",run:contextForBridgeReportsCases.uncertain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-when-and-where-the-bridge-report-was-made-minimum":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"同じ目的に必要な情報を限り、条件が変われば手順を切り替えます。",run:contextForBridgeReportsCases.minimum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-energy":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"同じ仕事で電力と時間の積を比べると、表を使う手順の電力量は半分です。",run:parcelEnergyTimeCases.energy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-running":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"処理分の差は算出できます。実際の総費用は前後の作業や待機、機材などでも変わります。",run:parcelEnergyTimeCases.running.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-life":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"運転の電力量と、設備や電源を含めた影響を別々に比べます。",run:parcelEnergyTimeCases.life.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
 import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
@@ -9292,6 +9293,15 @@ export const newEntrances={
    {...scenario("千件の仕分けに使う電力量は、どちらが小さくなりますか？",parcelEnergyTimeCases.energy.choices,[parcelEnergyTimeCases.energy.answer],"同じ千件の荷物の仕分けを、二つの手順で行う"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-energy"},
    {...scenario("同じ量を繰り返し処理すると、月の電力費をどう見積もれますか？",parcelEnergyTimeCases.running.choices,[parcelEnergyTimeCases.running.answer],"工房が千件の荷物を一月に3,000回処理する"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-running"},
    {...scenario("新しい仕分け方法の環境への影響を比べるには、ほかに何を調べますか？",parcelEnergyTimeCases.life.choices,[parcelEnergyTimeCases.life.answer],"運用を変える前に記録を広げる"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-life"},
+  ]},
+ 'workshop-check-when-and-where-the-bridge-report-was-made':{region:'workshop',title:"橋の最新の知らせに合わせて案内できました",goal:"場所と新しい報告を使い、分からないことがあるときにも案内できる方法を選びましょう。",person:'lira',
+  endingAlt:"雨上がりの橋の手前で、道の使い手が見回り係の持つ知らせを待っています。",
+  intro:"案内所に、通行状況が変わったという知らせが届きます。観測した時刻と道にいる人の場所を見て、どの案内なら使えるか決めます。",
+  lesson:"状況認識コンピューティングでは、位置や道の状態などの条件で手順を変えます。いつどこで観測したかと不確かさを確かめ、案内に必要な範囲の情報を使います。",
+  scenarios:[
+   {...scenario("川橋についての新しい観測が届いたら、どんな案内に変えますか？",contextForBridgeReportsCases.reports.choices,[contextForBridgeReportsCases.reports.answer],"川橋について届いた二つの報告"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-reports"},
+   {...scenario("報告が食い違い、位置が大まかにしか分からない場合はどうしますか？",contextForBridgeReportsCases.uncertain.choices,[contextForBridgeReportsCases.uncertain.answer],"同じ時刻の報告が食い違い、現在地にも幅がある"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-uncertain"},
+   {...scenario("今の道を案内するために、どこまでの位置情報を使いますか？",contextForBridgeReportsCases.minimum.choices,[contextForBridgeReportsCases.minimum.answer],"案内に必要な情報と、集めておかなくてよい情報"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-minimum"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
