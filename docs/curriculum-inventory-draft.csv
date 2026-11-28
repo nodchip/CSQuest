@@ -3597,7 +3597,7 @@ SPD-Embedded:トピック:KA Core:3d,SPD,SPD-Embedded,トピック,KA Core,3d,�
 SPD-Embedded:トピック:KA Core:3e,SPD,SPD-Embedded,トピック,KA Core,3e,ハードウェア、アクチュエーター、センサーとのやりとり,検証済み,値を得る入出力・範囲と単位、出力と反応の確認、無効な値を分ける,coverage-spd-embedded.md,19,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:3f,SPD,SPD-Embedded,トピック,KA Core,3f,エネルギー効率,検証済み,動作・休止の割合で平均電力を算出し、起きるときの費用と必要な観測を考慮,coverage-spd-embedded.md,20,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:3g,SPD,SPD-Embedded,トピック,KA Core,3g,緩い時間制約のコードと同期,検証済み,多少変化できる記録処理と、値の受渡し・順序・決めた時点、急ぐ系統を分ける,coverage-spd-embedded.md,21,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:3h,SPD,SPD-Embedded,トピック,KA Core,3h,ソフトウェアアダプター,部分,依頼920で２機器の数値を共通の摂氏と報告なしに変換。固定例であり、実ドライバーの実装や機器の詳細は未評価,coverage-spd-embedded.md,22,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:3h,SPD,SPD-Embedded,トピック,KA Core,3h,ソフトウェアアダプター,検証済み,mVからVへ変換し、時刻と値がない状態の表現をそろえる部品を選ぶ,coverage-spd-embedded.md,22,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:4,SPD,SPD-Embedded,トピック,KA Core,4,組込みプログラミング,検証済み,起動時の初期化・繰り返す状態遷移・決まった時点での観測・出力を構成,coverage-spd-embedded.md,23,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:5-本体,SPD,SPD-Embedded,トピック,KA Core,5-本体,ハードとソフトのリアルタイムシステムの比較,部分,760で期限を必ず守る要件、遅れで品質が下がる要件、期限を要求しない例を分類。一般の要件や実機の保証は未評価。,coverage-spd-embedded.md,24,原典照合結果は監査記録参照・番号を要確認
 SPD-Embedded:トピック:KA Core:5a,SPD,SPD-Embedded,トピック,KA Core,5a,適時性,部分,依頼133で期限を超える順序と間に合う順序を比較。一般の保証は未対応,coverage-spd-embedded.md,25,原典照合結果は監査記録参照
@@ -3617,7 +3617,7 @@ SPD-Embedded:トピック:KA Core:11,SPD,SPD-Embedded,トピック,KA Core,11,�
 SPD-Embedded:学習成果:KA Core:1,SPD,SPD-Embedded,学習成果,KA Core,1,指定プラットフォーム向けの小さな組込みシステムの設計・実装,ゲーム内の代替評価を検証済み,UNO向けの起動と状態の部品を選び、実Arduinoビルドで使う容量とホストでの状態を確認,coverage-spd-embedded.md,44,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:2,SPD,SPD-Embedded,学習成果,KA Core,2,組込みシステム固有の特徴の説明,ゲーム内の代替評価を検証済み,汎用の集計と機器に組み込む時計・制御で、目的と資源、入出力、時間の前提を比較,coverage-spd-embedded.md,45,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:3,SPD,SPD-Embedded,学習成果,KA Core,3,センサー・アクチュエーターとの接続,ゲーム内の代替評価を検証済み,観測値の種類と範囲、前の状態を使う判断、出力の結果をつなぎ、固定の４入力を照合,coverage-spd-embedded.md,46,原典照合結果は監査記録参照
-SPD-Embedded:学習成果:KA Core:4,SPD,SPD-Embedded,学習成果,KA Core,4,既存の組込みプラットフォームの問題のデバッグ,部分,依頼922で架空の割込み禁止と温度変換の不具合を記録から切り分け、修復後に３条件を再試験。実機やデバッガーは未評価,coverage-spd-embedded.md,47,原典照合結果は監査記録参照
+SPD-Embedded:学習成果:KA Core:4,SPD,SPD-Embedded,学習成果,KA Core,4,既存の組込みプラットフォームの問題のデバッグ,ゲーム内の代替評価を検証済み,入力、自動変換、判断と出力の記録を照合し、単位を修正して正常・未確認を試す,coverage-spd-embedded.md,47,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:5,SPD,SPD-Embedded,学習成果,KA Core,5,組込みアーキテクチャの種類の識別,ゲーム内の代替評価を検証済み,CPU・GPUを組む設計、専用の処理や一般の制御、他の用途の組込み構成を選ぶ,coverage-spd-embedded.md,48,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:6,SPD,SPD-Embedded,学習成果,KA Core,6,要件に合うアーキテクチャの評価,ゲーム内の代替評価を検証済み,周期的なフィルターと変わる制御を、遅れ・実行する量・更新・接続の条件で比較,coverage-spd-embedded.md,49,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:7,SPD,SPD-Embedded,学習成果,KA Core,7,ハードウェアとやりとりし制御するソフトウェアの設計・開発,ゲーム内の代替評価を検証済み,有効な信号と無効時の状態、余裕のある境目、変化と確認の模型を組む,coverage-spd-embedded.md,50,原典照合結果は監査記録参照

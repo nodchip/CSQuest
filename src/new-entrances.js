@@ -1,3 +1,4 @@
+import {embeddedAdapterDebugging} from "./workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value.js";
 import {embeddedDutyCycleAndSynchronization} from "./workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings.js";
 import {embeddedSensorActuatorLantern} from "./workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band.js";
 import {embeddedInterruptHandling} from "./workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop.js";
@@ -14864,6 +14865,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("40mWで動く時間が５％、95％を1mWで休む場合、平均はいくつですか？",embeddedDutyCycleAndSynchronization.observe.choices,[embeddedDutyCycleAndSynchronization.observe.answer],"時間の割合で電力を比べる"),operationTrial:"fpl-workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings-observe"},
    {...scenario("急がない記録を後で処理する時、何を合わせますか？",embeddedDutyCycleAndSynchronization.review.choices,[embeddedDutyCycleAndSynchronization.review.answer],"緩い時間と同期の決まり"),operationTrial:"fpl-workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings-review"},
+  ]},
+ 'workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value':{region:'workshop',title:"明るさの表示が合わない理由を、測る部品と計算の境目で見つけよう",goal:"出入口の契約と観測を比べ、原因を一つに絞って修理を試します。",person:'lira',
+  endingAlt:"工房の試験で、同じ明るさなのに灯りの判断が変わりました。測る部品はmVで値を出し、判断の部品はVを使うと決まっています。",
+  intro:"工房の試験で、同じ明るさなのに灯りの判断が変わりました。測る部品はmVで値を出し、判断の部品はVを使うと決まっています。",
+  lesson:"アダプターは、装置や部品が異なる値の形式、単位や失敗の表現を合わせます。不具合が出たら元の入力、変換、判断を照合し、変換後を再試験します。",
+  scenarios:[
+   {...scenario("測る部品が2500mVを返し、判断が2500Vとしていると分かりました。どこを直しますか？",embeddedAdapterDebugging.observe.choices,[embeddedAdapterDebugging.observe.answer],"見つかった違い"),operationTrial:"fpl-workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value-observe"},
+   {...scenario("修正した後、値が届かない時も確認するのはなぜですか？",embeddedAdapterDebugging.review.choices,[embeddedAdapterDebugging.review.answer],"もう一度試す値"),operationTrial:"fpl-workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
