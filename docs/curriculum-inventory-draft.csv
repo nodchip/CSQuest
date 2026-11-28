@@ -803,11 +803,11 @@ AR-IO:学習成果:CS Core:3,AR,AR-IO,学習成果,CS Core,3,磁気ディスク�
 AR-Logic:トピック:KA Core:1,AR,AR-Logic,トピック,KA Core,1,組合せ論理・順序論理と FPGA,部分,06・37で組合せ回路、265〜267で記憶とカウンター、923で設定可能な LUT の固定模型を操作。実 FPGA と一般の回路比較は未評価。,coverage-ar-logic.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-Logic:トピック:KA Core:1a,AR,AR-Logic,トピック,KA Core,1a,基本的な組合せ回路,検証済み,加算、選択、復号と二つのFPGA型ルックアップ表について、今の入力から出力を決め、全入力を照合する。,coverage-ar-logic.md,10,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:1b,AR,AR-Logic,トピック,KA Core,1b,順序論理の基本要素,検証済み,Dフリップフロップ、同期リセット、シフトレジスタ、カウンターとして働くPCと書き込み先を明示し、決まった立上りの状態を比較。,coverage-ar-logic.md,11,原典照合結果は監査記録参照
-AR-Logic:トピック:KA Core:2,AR,AR-Logic,トピック,KA Core,2,設計支援ツール,部分,929で論理試験・合成・配置配線・検査の固定された流れを操作。実際の設計ツールは実行しない。,coverage-ar-logic.md,12,原典照合結果は監査記録参照
+AR-Logic:トピック:KA Core:2,AR,AR-Logic,トピック,KA Core,2,設計支援ツール,検証済み,HDLの論理確認、合成、配置配線、静的タイミング報告を区別。同じカウンターでYoWASP Yosysとnextpnr-ice40を実行し、25・380 MHzの合否を確認。,coverage-ar-logic.md,12,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:3,AR,AR-Logic,トピック,KA Core,3,高位合成,部分,925で２乗算と加算の依存関係を、乗算器１台・２台の固定模型で割り当てる。実ツールや一般の合成は未評価。,coverage-ar-logic.md,13,原典照合結果は監査記録参照・親子重複候補
 AR-Logic:トピック:KA Core:3a,AR,AR-Logic,トピック,KA Core,3a,レジスタ転送表記,部分,924で A ← B と B ← A を同じ刻で行う模型と順次の上書きを比較。一般の RTL 表記、実記述やタイミング解析は未評価。,coverage-ar-logic.md,14,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:3b,AR,AR-Logic,トピック,KA Core,3b,ハードウェア記述言語,部分,928で選んだ Verilog 断片と組合せ出力・クロック付き記憶の固定模型を比較。実言語の記述、シミュレーターや合成は直接評価しない。,coverage-ar-logic.md,15,原典照合結果は監査記録参照
-AR-Logic:トピック:KA Core:4,AR,AR-Logic,トピック,KA Core,4,SoC 設計フロー,部分,929で固定回路の論理確認、合成、配置、配線と面積・遅延の検査・やり直しを体験。実際の SoC 全体、物理検証や製造は未評価。,coverage-ar-logic.md,16,原典照合結果は監査記録参照
+AR-Logic:トピック:KA Core:4,AR,AR-Logic,トピック,KA Core,4,SoC 設計フロー,検証済み,CPU、メモリ、入出力コントローラーを一つのチップにまとめる固定例で、統合仕様・クロック境界・検証・実装の順と条件を選択。,coverage-ar-logic.md,16,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:5,AR,AR-Logic,トピック,KA Core,5,物理的制約,部分,161・268・926・927で遅延、負荷、電力、伝搬の固定例を比較。実回路や一般の物理的設計は未評価。,coverage-ar-logic.md,17,原典照合結果は監査記録参照・親子重複候補
 AR-Logic:トピック:KA Core:5a,AR,AR-Logic,トピック,KA Core,5a,ゲート遅延,部分,268で３段の遅延を操作。実回路のばらつきは未評価。,coverage-ar-logic.md,18,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:5b,AR,AR-Logic,トピック,KA Core,5b,ファンイン・ファンアウト,部分,926で入力数と出力の接続先を区別し、固定の負荷上限と中継器による分担を比較。実部品の電流・容量・電圧・遅延は未評価。,coverage-ar-logic.md,19,原典照合結果は監査記録参照

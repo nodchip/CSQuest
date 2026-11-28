@@ -1,3 +1,4 @@
+import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
 import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
 import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
 import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
@@ -5314,6 +5315,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-circuit-after-wiring-flow":{button:'workshop-check-the-circuit-after-wiring-trial',label:"設計支援ツールを使う順番を選ぶ",success:"各工程で何を確かめるか決まりました。",run:circuitAfterWiring.flow.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-circuit-after-wiring-report":{button:'workshop-check-the-circuit-after-wiring-trial',label:"配線後の結果で合否を判断する",success:"配線の経路も含めて期限を見られました。",run:circuitAfterWiring.report.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-circuit-after-wiring-integrate":{button:'workshop-check-the-circuit-after-wiring-trial',label:"チップ内で受け渡す条件を選ぶ",success:"部品間の約束と全体検査をまとめました。",run:circuitAfterWiring.integrate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-circuit-after-wiring-release":{button:'workshop-check-the-circuit-after-wiring-trial',label:"確認できた範囲を報告する",success:"残った検査を工房の仲間に渡しました。",run:circuitAfterWiring.release.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-clocked-calculation-bench-signal":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"順序回路の動作を選ぶ",success:"合図に合わせて前の値を引き継げました。",run:clockedCalculationBench.signal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-clocked-calculation-bench-compute":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"演算を選ぶ回路を決める",success:"演算結果を切り替えられました。",run:clockedCalculationBench.compute.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-clocked-calculation-bench-trace":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"レジスタ・棚・PCの値を確かめる",success:"命令ごとの変更先を見分けられました。",run:clockedCalculationBench.trace.run,draw:drawNoticeLogicTable},
