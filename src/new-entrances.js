@@ -1,3 +1,4 @@
+import {WorkshopImplicitMesh} from "./workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border.js";
 import {WorkshopCubeTessellation} from "./workshop-tessellate-six-faces-and-orient-the-triangles-outwards.js";
 import {WorkshopSegmentGeometry} from "./workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor.js";
 import {WorkshopBoundingHierarchy} from "./workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit.js";
@@ -11067,6 +11068,16 @@ export const newEntrances={
    {...scenario("四角の面をどの三角形で覆いますか？",WorkshopCubeTessellation.faces.choices,[WorkshopCubeTessellation.faces.answer],"一つの面を三角形に分ける"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-faces"},
    {...scenario("六つの面を組むと、角と辺と三角形はいくつですか？",WorkshopCubeTessellation.stitch.choices,[WorkshopCubeTessellation.stitch.answer],"六つの面から一つの立方体を作る"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-stitch"},
    {...scenario("上の面を外へ向けるには何をそろえますか？",WorkshopCubeTessellation.normal.choices,[WorkshopCubeTessellation.normal.answer],"面の外を向く順を確かめる"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-normal"},
+  ]},
+ 'workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border':{region:'workshop',title:"同じ値の境目を三角形で張り、輪郭を残した",goal:"点から面を張る条件と、測定値の境界から三角形を作る手順を選び、平滑化でどう変わるか見てください。",person:'lira',
+  endingAlt:"小さな三角形で曲面を張り、境界の板と内側の凹凸を確かめる職人",
+  intro:"職人は、内部の測定から曲面を作ります。測った値が入れ替わる所を探し、隣とへだたりなく張ってから表面を整えます。",
+  lesson:"メッシュは頂点とそれを結ぶ辺・面からなります。測定値の符号が変わる辺を補って等値面を作れます。隣と同じ境界を使い、なめらかにする場合は残す輪郭も決めます。",
+  scenarios:[
+   {...scenario("与えた点から面を張るには何を確かめますか？",WorkshopImplicitMesh.generate.choices,[WorkshopImplicitMesh.generate.answer],"点だけの資料に三角形を張る"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-generate"},
+   {...scenario("値０の面の三つの頂点はどこですか？",WorkshopImplicitMesh.iso.choices,[WorkshopImplicitMesh.iso.answer],"値が０になる面を、ひとつの四面体に張る"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-iso"},
+   {...scenario("隣のセルと割れ目なくつなぐにはどうしますか？",WorkshopImplicitMesh.stitch.choices,[WorkshopImplicitMesh.stitch.answer],"隣のセルと接する面を同じように処理する"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-stitch"},
+   {...scenario("隣の平均に向けて半分動かすと、高さはどれくらいですか？",WorkshopImplicitMesh.smooth.choices,[WorkshopImplicitMesh.smooth.answer],"三角形を張った後で表面をなめらかにする"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-smooth"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
