@@ -1,3 +1,4 @@
+import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
 import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
 import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
 import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
@@ -9570,6 +9571,15 @@ export const newEntrances={
    {...scenario("表の枚数Xは0、1、2のどれかです。それぞれどの確率になりますか？",probabilityCoinsAndIndependenceCases.outcomeSpace.choices,[probabilityCoinsAndIndependenceCases.outcomeSpace.answer],"二枚の公平な硬貨を、互いに影響せず投げる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-outcomeSpace"},
    {...scenario("少なくとも一枚が表になる確率をどう求めますか？",probabilityCoinsAndIndependenceCases.union.choices,[probabilityCoinsAndIndependenceCases.union.answer],"少なくとも一枚が表になる確率を調べる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-union"},
    {...scenario("表の出来事を二つ比べたとき、どの組が独立ですか？",probabilityCoinsAndIndependenceCases.independence.choices,[probabilityCoinsAndIndependenceCases.independence.answer],"同時に起こる確率を、個別の確率の積と比べる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-independence"},
+  ]},
+ 'workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause':{region:'workshop',title:"鐘と露を合わせ、霧の見込みを調べられました",goal:"霧が鐘と露の両方に関わる模型を作り、二つを合わせて霧の見込みを求めましょう。",person:'lira',
+  endingAlt:"港の案内係が、二本のひもで結んだ鐘と窓辺に付いた露を見比べています。",
+  intro:"霧の日は鐘が鳴りやすく、露が出やすくなります。霧の有無をすぐには見られないとき、届いた二つの観測から見込みを更新します。",
+  lesson:"ベイジアンネットワークは、原因と観測の関係から同時確率を組み立てます。同じ原因の状態を知れば独立な観測でも、その状態が分からないと互いに手掛かりになる場合があります。",
+  scenarios:[
+   {...scenario("霧の状態ごとに鐘と露が独立だと仮定すると、各組の確率はどう作れますか？",fogBayesianGraphCases.factor.choices,[fogBayesianGraphCases.factor.answer],"港の霧Fは鐘Bと露Dの両方に影響する"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-factor"},
+   {...scenario("霧を知らない場合でも、鐘と露を独立に扱えますか？",fogBayesianGraphCases.marginal.choices,[fogBayesianGraphCases.marginal.answer],"霧の状態が分からないときの観測"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-marginal"},
+   {...scenario("鐘と露の両方があった場合、霧がある確率をどう求めますか？",fogBayesianGraphCases.threeTerms.choices,[fogBayesianGraphCases.threeTerms.answer],"鐘と露の両方を観測して、霧の見込みを更新する"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-threeTerms"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

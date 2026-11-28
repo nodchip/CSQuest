@@ -1,3 +1,4 @@
+import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
 import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
 import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
 import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
@@ -5579,6 +5580,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-factor":{button:'workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-trial',label:"この判断を試す",success:"霧という要因を使って、それぞれの観測条件の確率を記録できます。",run:fogBayesianGraphCases.factor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-marginal":{button:'workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-trial',label:"この判断を試す",success:"両方が起きる確率0.14と個別の積0.084が異なります。",run:fogBayesianGraphCases.marginal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-threeTerms":{button:'workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-trial',label:"この判断を試す",success:"観測の両方に合う全ての状態を分母にします。",run:fogBayesianGraphCases.threeTerms.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-shared-coin-outcomes-only-once-outcomeSpace":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"枚数が同じ別の結果は、重ならないので両方の確率を足します。",run:probabilityCoinsAndIndependenceCases.outcomeSpace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-shared-coin-outcomes-only-once-union":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"排反なら確率を足せます。重なる場合は二回数えた分を戻します。",run:probabilityCoinsAndIndependenceCases.union.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-shared-coin-outcomes-only-once-independence":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"独立かは同時確率と個別の確率の積を比較します。",run:probabilityCoinsAndIndependenceCases.independence.run,draw:drawNoticeLogicTable},
