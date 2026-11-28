@@ -1,3 +1,4 @@
+import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
 import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
@@ -5536,6 +5537,16 @@ export const newEntrances={
    {...scenario("必要な結果を変えず、どうやって作業を減らしますか？",workshopEnergyAcrossALanguageToolTrials.efficiency.choices,[workshopEnergyAcrossALanguageToolTrials.efficiency.answer],"使い回せる条件と、不要な処理を調べます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-efficiency"},
    {...scenario("同じ100 Jでも、供給する電力が違うとどうなりますか？",workshopEnergyAcrossALanguageToolTrials.carbon.choices,[workshopEnergyAcrossALanguageToolTrials.carbon.answer],"1 kWh当たりの排出量を比べます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-carbon"},
    {...scenario("二つの測定を比べるとき、どの範囲を記録しますか？",workshopEnergyAcrossALanguageToolTrials.boundary.choices,[workshopEnergyAcrossALanguageToolTrials.boundary.answer],"翻訳、実行、待機、装置の製造のどれが含まれるか考えます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-boundary"},
+  ]},
+ 'workshop-languages-and-reading-tools':{region:'workshop',title:"使う言葉を選び、手順を読める形にする",goal:"説明、プログラムの名前、支援技術へ伝える情報を確かめよう。",person:'lira',
+  endingAlt:"何人かの見習いが異なる言語の手引きと、名前の分かる札を使う。",
+  intro:"工房では、慣れた言葉で手順を読みたい人や、画面の名前を支援技術で読み取りたい人がいます。同じ操作へ進むには何を選べるようにし、操作にどう名前を付けるとよいでしょうか。",
+  lesson:"英語を中心としたプログラミング環境では、構文に加えて説明や共同作業の言葉が学びやすさに関わります。翻訳、使える名前、支援技術に伝える名前や役割をそれぞれ確かめます。アクセシビリティには、キー操作や状態の説明も必要です。",
+  scenarios:[
+   {...scenario("手引き、関数の名前、言語の予約語で、どこを使う人の言葉にできますか？",workshopLanguagesAndReadingToolsTrials.languages.choices,[workshopLanguagesAndReadingToolsTrials.languages.answer],"処理系が受け付ける決まりと、説明を分けます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-languages"},
+   {...scenario("初めて言葉を使う人に、どんな説明と例を渡しますか？",workshopLanguagesAndReadingToolsTrials.audiences.choices,[workshopLanguagesAndReadingToolsTrials.audiences.answer],"使いたい言葉で同じ操作ができるか考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-audiences"},
+   {...scenario("手順を開くボタンの名前を、画面と支援技術にどう伝えますか？",workshopLanguagesAndReadingToolsTrials.names.choices,[workshopLanguagesAndReadingToolsTrials.names.answer],"何を開くのかを、同じ名前で伝えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-names"},
+   {...scenario("誰かがキーと支援技術で使うとき、何を確認しますか？",workshopLanguagesAndReadingToolsTrials.access.choices,[workshopLanguagesAndReadingToolsTrials.access.answer],"名前、選ぶ順、今の状態、誤りへの対処を考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-access"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

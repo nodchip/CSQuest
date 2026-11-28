@@ -1,3 +1,4 @@
+import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
 import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
@@ -5197,6 +5198,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-languages-and-reading-tools-languages":{button:'workshop-languages-and-reading-tools-trial',label:"翻訳と構文の違いを確かめる",success:"言葉を選べる範囲が分かりました。",run:workshopLanguagesAndReadingToolsTrials.languages.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-languages-and-reading-tools-audiences":{button:'workshop-languages-and-reading-tools-trial',label:"複数の言葉で学べる手引きを選ぶ",success:"必要な説明と検査を選べました。",run:workshopLanguagesAndReadingToolsTrials.audiences.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-languages-and-reading-tools-names":{button:'workshop-languages-and-reading-tools-trial',label:"ボタンの役割と名前を選ぶ",success:"操作名を両方で使えるようにできました。",run:workshopLanguagesAndReadingToolsTrials.names.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-languages-and-reading-tools-access":{button:'workshop-languages-and-reading-tools-trial',label:"キー操作と状態の伝え方を選ぶ",success:"操作が分かる条件を選べました。",run:workshopLanguagesAndReadingToolsTrials.access.run,draw:drawNoticeLogicTable},
  "fpl-workshop-energy-across-a-language-tool-totals":{button:'workshop-energy-across-a-language-tool-trial',label:"実行回数と合計エネルギーを比べる",success:"使う回数に合う案を選べました。",run:workshopEnergyAcrossALanguageToolTrials.totals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-energy-across-a-language-tool-efficiency":{button:'workshop-energy-across-a-language-tool-trial',label:"重複する仕事を減らす方法を選ぶ",success:"結果を保って減らせる仕事を見つけました。",run:workshopEnergyAcrossALanguageToolTrials.efficiency.run,draw:drawNoticeLogicTable},
  "fpl-workshop-energy-across-a-language-tool-carbon":{button:'workshop-energy-across-a-language-tool-trial',label:"エネルギーと推定排出量の違いを選ぶ",success:"電力の供給が結果に関わると分かりました。",run:workshopEnergyAcrossALanguageToolTrials.carbon.run,draw:drawNoticeLogicTable},

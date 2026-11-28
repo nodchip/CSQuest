@@ -2005,3 +2005,5 @@ FPL-Design:トピック:Non-core:3,workshop-one-binary-two-hosts,検証済み,Ja
 FPL-Design:トピック:Non-core:4,workshop-one-binary-two-hosts,検証済み,同じWebAssemblyのバイト列をNode.jsとEdgeで実行し、結果と必要な実行環境を比較する。,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,実装時の教材照合
 FPL-Design:学習成果:Non-core:1,workshop-one-binary-two-hosts,検証済み,値の表現、表示、処理系、型の境界で、CとJavaScriptの設計がこの仕事に合うかを判断する。,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:6,workshop-energy-across-a-language-tool,検証済み,翻訳と反復実行を含むエネルギー、部品の再利用、運転中の排出量と測定範囲を判断する。,docs/workshop-energy-across-a-language-tool-audit.md,tests/workshop-energy-across-a-language-tool.test.js,実装時の教材照合
+FPL-SEP:トピック:Non-core:1,workshop-languages-and-reading-tools,検証済み,英語の予約語、識別名、説明と用語が初めての学習と共同作業へ与える影響を比べる。,docs/workshop-languages-and-reading-tools-audit.md,tests/workshop-languages-and-reading-tools.test.js,実装時の教材照合
+FPL-SEP:トピック:Non-core:2,workshop-languages-and-reading-tools,検証済み,見える操作名と支援技術の名前・役割、キーでの操作、色だけに頼らない状態を選ぶ。,docs/workshop-languages-and-reading-tools-audit.md,tests/workshop-languages-and-reading-tools.test.js,実装時の教材照合

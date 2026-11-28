@@ -1465,8 +1465,8 @@ FPL-Semantics:トピック:Non-core:8,FPL,FPL-Semantics,トピック,Non-core,8,
 FPL-Semantics:学習成果:Non-core:1,FPL,FPL-Semantics,学習成果,Non-core,1,小さな言語の抽象構文木を描く,ゲーム内の代替評価を検証済み,条件と真偽の枝を順に組み、具体構文の記号と抽象構文木に残る構造を照合する。,coverage-fpl-semantics.md,25,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:2,FPL,FPL-Semantics,学習成果,Non-core,2,型検査や識別子の宣言位置への束縛解決などの文脈依存の静的解析を実装,ゲーム内の代替評価を検証済み,ブロック環境の作成、宣言の記録、参照の解決を組んで静的解析の診断と参照先を確かめる。,coverage-fpl-semantics.md,26,原典照合結果は監査記録参照
 FPL-Semantics:学習成果:Non-core:3,FPL,FPL-Semantics,学習成果,Non-core,3,属性文法を使って意味解析を記述,ゲーム内の代替評価を検証済み,型と環境を計算する規則と依存順を選び、三つの宣言と入れ子の式の結果を比較する。,coverage-fpl-semantics.md,27,原典照合結果は監査記録参照
-FPL-SEP:トピック:Non-core:1,FPL,FPL-SEP,トピック,Non-core,1,英語中心の言語の影響,部分,350で架空の利用者への翻訳を比較。言語構文や教育・開発環境の影響は未評価。,coverage-fpl-sep.md,9,原典照合結果は監査記録参照
-FPL-SEP:トピック:Non-core:2,FPL,FPL-SEP,トピック,Non-core,2,障害のある人の包摂と支援技術,部分,350で読み上げ用の操作名を比較。実際の支援技術や多様な利用者による評価は未実施。,coverage-fpl-sep.md,10,原典照合結果は監査記録参照
+FPL-SEP:トピック:Non-core:1,FPL,FPL-SEP,トピック,Non-core,1,英語中心の言語の影響,検証済み,英語の予約語、識別名、説明と用語が初めての学習と共同作業へ与える影響を比べる。,coverage-fpl-sep.md,9,原典照合結果は監査記録参照
+FPL-SEP:トピック:Non-core:2,FPL,FPL-SEP,トピック,Non-core,2,障害のある人の包摂と支援技術,検証済み,見える操作名と支援技術の名前・役割、キーでの操作、色だけに頼らない状態を選ぶ。,coverage-fpl-sep.md,10,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:3a,FPL,FPL-SEP,トピック,Non-core,3a,構文とアクセシビリティ,部分,350で操作名を比較。構文自体の系統的な評価は未実施。,coverage-fpl-sep.md,11,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:3b,FPL,FPL-SEP,トピック,Non-core,3b,文化差,部分,350で数字だけの日付と月の明示を比較。通貨や小数などは未評価。,coverage-fpl-sep.md,12,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:3c,FPL,FPL-SEP,トピック,Non-core,3c,ニューロダイバーシティ,部分,350の解説で認知の違いへの配慮に言及。具体的な設計と評価は未実施。,coverage-fpl-sep.md,13,原典照合結果は監査記録参照
