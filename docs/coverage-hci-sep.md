@@ -13,7 +13,7 @@
 | 5 | CS Core | システム設計 | 検証済み | 複数窓口、正式な台帳、変更記録、現地の運用を合わせて設計 |
 | 6 | KA Core | 参加型・包摂的な設計過程 | 検証済み | 課題、試作、評価、意思決定に当事者が関与できる案を選ぶ |
 | 7 | KA Core | 環境、素材、社会、安全、プライバシー、倫理などへの影響評価 | 検証済み | 端末内・共通の処理の６観点と比較期間・条件の影響を選ぶ |
-| 8 | Non-core | VR・AR・MR の事例 | 部分 | 352・824 は架空の室内情報と AR の位置合わせ。実機や実環境は未評価。 |
+| 8 | Non-core | VR・AR・MR の事例 | 検証済み | 橋を説明する架空の３方式のデータ、環境、安全を比較 |
 
 ## 例示学習成果
 
@@ -23,7 +23,7 @@
 | 2 | CS Core | 設計の社会・共同体への潜在的影響を特定し批判的に検討 | ゲーム内の代替評価を検証済み | 予約経路での利益、環境・公開範囲・混雑・負担、記録と見直しを比較 |
 | 2 | KA Core | 最近の非包摂的設計の実例・社会的影響・改善を論じる | 部分 | 1107 で FTC の2023年の申立てに基づき誤警告の影響と見直しを選ぶ。自由な調査・議論は未評価。 |
 | 3 | KA Core | 設計の影響と波及効果を特定 | ゲーム内の代替評価を検証済み | 保守の担当、通信や端末、周囲・他の組合に移る影響を識別 |
-| 4 | Non-core | VR・AR・MR のプライバシー影響を評価 | 部分 | 352・824 は架空の記録範囲と位置合わせを比較。実機、実環境、VR・MR 全般は未評価。 |
+| 4 | Non-core | VR・AR・MR のプライバシー影響を評価 | ゲーム内の代替評価を検証済み | 参加者と同席者の情報、処理・継続、保存・代替を選ぶ |
 
 依頼1107は [FTC の2023年の Rite Aid への申立て](https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without)を基に、誤警告と客への影響、店舗の地域単位で報告された差、利用の必要性や独立確認を考える。申立てと架空の受付の模型を区別し、地域単位の結果を個人の人種や確率に当てはめない。実例の独自調査、自由な批判・改善提案、真偽や法的責任の判断は評価しない。`tests/alert-review.test.js` は保存互換と受付の固定場面を検査する。
 
@@ -34,3 +34,5 @@
 操作、検証、評価の範囲は[道具や伝え方が異なる人と、迂回の案内を一緒に作ろう](workshop-co-design-an-accessible-detour-with-people-using-different-tools-audit.md)を参照。
 
 操作、検証、評価の範囲は[案内の仕組みを変えると、どこに負担が移るかを調べよう](workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information-audit.md)を参照。
+
+操作、検証、評価の範囲は[橋の展示で使う情報を選び、周りの人の映り込みを減らそう](workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {immersiveBridgeDataChoices} from "./workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs.js";
 import {trackRouteInformationDownstreamEffects} from "./workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information.js";
 import {coDesignAccessibleDetourForCommunity} from "./workshop-co-design-an-accessible-detour-with-people-using-different-tools.js";
 import {reservationServiceOwnershipAndImpact} from "./workshop-design-a-reservation-system-with-visible-ownership-and-community-impact.js";
@@ -12672,6 +12673,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二案の利点と費用をどんな範囲と観点で評価しますか？",trackRouteInformationDownstreamEffects.observe.choices,[trackRouteInformationDownstreamEffects.observe.answer],"試作の候補と条件"),operationTrial:"fpl-workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information-observe"},
    {...scenario("設計を広げたとき、誰とどんな波及効果を確認しますか？",trackRouteInformationDownstreamEffects.review.choices,[trackRouteInformationDownstreamEffects.review.answer],"変更が波及する先"),operationTrial:"fpl-workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information-review"},
+  ]},
+ 'workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs':{region:'workshop',title:"橋の展示で使う情報を選び、周りの人の映り込みを減らそう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"旅人に橋の修理を知らせる三つの展示を計画します。展示を体験するための情報と、運営が扱う記録を分けます。",
+  intro:"旅人に橋の修理を知らせる三つの展示を計画します。展示を体験するための情報と、運営が扱う記録を分けます。",
+  lesson:"VR・AR・MRの展示では、使う信号、処理する場所、人や部屋について得られる情報が違います。目的と必要な信号を結び、体験者と周りの人への影響を確かめます。保存・共有、停止と代替を個別に検討します。",
+  scenarios:[
+   {...scenario("三つの展示のために、どんな情報や操作が必要になりますか？",immersiveBridgeDataChoices.observe.choices,[immersiveBridgeDataChoices.observe.answer],"同じ橋を説明する案"),operationTrial:"fpl-workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs-observe"},
+   {...scenario("周りに人がいるときの影響と、展示を止める方法をどう考えますか？",immersiveBridgeDataChoices.review.choices,[immersiveBridgeDataChoices.review.answer],"現地の説明と選択"),operationTrial:"fpl-workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
