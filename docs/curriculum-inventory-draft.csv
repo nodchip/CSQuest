@@ -1729,7 +1729,7 @@ GIT-Interaction:トピック:KA Core:2d,GIT,GIT-Interaction,トピック,KA Core
 GIT-Interaction:トピック:KA Core:3,GIT,GIT-Interaction,トピック,KA Core,3,アクセシビリティ,検証済み,キーとポインター、読み上げ名と選択状態、色に頼らないエラーと再操作の組を判断する,coverage-git-interaction.md,21,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:4,GIT,GIT-Interaction,トピック,Non-core,4,ジェスチャーのインターフェース,部分,タッチ操作の固定例は子を参照。手・身体の操作は未照合。,coverage-git-interaction.md,22,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:Non-core:4a,GIT,GIT-Interaction,トピック,Non-core,4a,タッチ画面のジェスチャー,検証済み,タップ、横方向、端からの戻る動き、拡大と札切り替えの関係を判断する,coverage-git-interaction.md,23,原典照合結果は監査記録参照
-GIT-Interaction:トピック:Non-core:4b,GIT,GIT-Interaction,トピック,Non-core,4b,手・身体のジェスチャー,未照合,身体のジェスチャーと認識を確認できていない。,coverage-git-interaction.md,24,原典照合結果は監査記録参照
+GIT-Interaction:トピック:Non-core:4b,GIT,GIT-Interaction,トピック,Non-core,4b,手・身体のジェスチャー,検証済み,相対位置、確信度、継続時間、解除の条件を判断する,coverage-git-interaction.md,24,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:5,GIT,GIT-Interaction,トピック,Non-core,5,触覚インターフェース,部分,操作器の振動は模型に限る。グローブ・外骨格は未照合。,coverage-git-interaction.md,25,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:Non-core:5a,GIT,GIT-Interaction,トピック,Non-core,5a,触覚機器の外部駆動装置,部分,1298 で振動機能の有無と文字の併用を模型で比較。実際の駆動装置・振動は未評価。,coverage-git-interaction.md,26,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:5b,GIT,GIT-Interaction,トピック,Non-core,5b,触覚グローブ,未照合,グローブによる触覚提示は未確認。,coverage-git-interaction.md,27,原典照合結果は監査記録参照
@@ -1745,7 +1745,7 @@ GIT-Interaction:学習成果:KA Core:2,GIT,GIT-Interaction,学習成果,KA Core,
 GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,3,異なるイベントに応じるアプリを設計・作成する,ゲーム内の代替評価を検証済み,種類・順番・状態に合わせて三種類の処理の条件を組み立てる,coverage-git-interaction.md,42,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:4,GIT,GIT-Interaction,学習成果,Non-core,4,複数プラットフォームのタッチ操作の一貫性を評価,ゲーム内の代替評価を検証済み,同じ距離を二つの閾値で比較し、実端末で端・中央と設定を変える検査を計画する,coverage-git-interaction.md,43,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:5,GIT,GIT-Interaction,学習成果,Non-core,5,触覚フィードバックのアプリを設計・作成,部分,1298 の完成済み模型で振動の条件と文字案内を比較。実際の触覚出力やアプリの設計・作成は評価しない。,coverage-git-interaction.md,44,原典照合結果は監査記録参照
-GIT-Interaction:学習成果:Non-core:6,GIT,GIT-Interaction,学習成果,Non-core,6,ジェスチャーで制御するプログラムを作る,部分,1298で横方向のジェスチャーと代替ボタンを操作。プログラムの作成能力は直接評価しない。,coverage-git-interaction.md,45,原典照合結果は監査記録参照
+GIT-Interaction:学習成果:Non-core:6,GIT,GIT-Interaction,学習成果,Non-core,6,ジェスチャーで制御するプログラムを作る,ゲーム内の代替評価を検証済み,六つの標本を実際の状態更新で読み、一回だけの合図と誤りの評価を組み立てる,coverage-git-interaction.md,45,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:1,GIT,GIT-Modeling,トピック,KA Core,1,二次元図形の交差・近接判定,検証済み,有限線分の交差、不交差、共線区間と、内外の最近点を数値で判断,coverage-git-modeling.md,9,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:2,GIT,GIT-Modeling,トピック,KA Core,2,曲面の表現とモデル,部分,142・145・722・1174の限られた２次元例と空間分割。一般の曲面モデルは未評価。,coverage-git-modeling.md,10,原典照合結果は監査記録参照・親子重複候補
 GIT-Modeling:トピック:KA Core:2a,GIT,GIT-Modeling,トピック,KA Core,2a,曲面の分割,検証済み,四角の三角形分割、立方体の面の共有、法線の向きを判定,coverage-git-modeling.md,11,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {bodyGestureCommand} from "./workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers.js";
 import {crossPlatformSwipeExpectation} from "./workshop-compare-the-same-swipe-on-two-handheld-platforms.js";
 import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
 import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
@@ -11665,6 +11666,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("画面の端と地図の中で動かした場合をどう作り分けますか？",crossPlatformSwipeExpectation.system.choices,[crossPlatformSwipeExpectation.system.answer],"同じ地図を、別の端末で開く"),operationTrial:"fpl-workshop-compare-the-same-swipe-on-two-handheld-platforms-system"},
    {...scenario("同じ距離で札をめくれるか、二つの閾値を計算し、何を記録するか決めます。",crossPlatformSwipeExpectation.compare.choices,[crossPlatformSwipeExpectation.compare.answer],"二つの試作で同じ手の動きを試す"),operationTrial:"fpl-workshop-compare-the-same-swipe-on-two-handheld-platforms-compare"},
+  ]},
+ 'workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers':{region:'workshop',title:"手を上げた合図を、一回だけ受け取れるようにしよう",goal:"位置と時間の記録を順に読み、いつ一回だけ合図を出すか、何を試すかを決めます。",person:'lira',
+  endingAlt:"手の高さを記録する鏡と、手を上げずに使える合図のボタン",
+  intro:"工房の展示は手を上げると説明を開きます。たまたま手が通り過ぎたときや、手を上げたままのときにも何度も開いてしまいました。",
+  lesson:"手・身体のジェスチャーは、関節の位置や相対的な距離、動いた時間を使って認識できます。確信度の低い記録を除き、一定時間続いたら一回だけ反応し、離れたら次を待つなど、状態を設けます。意図した動きの取りこぼしと、誤った合図を別に調べ、ボタンでも同じ操作を用意します。",
+  scenarios:[
+   {...scenario("記録を順に読めます。どの時刻で最初の合図になり、いつ次の合図を受け付けますか？",bodyGestureCommand.recognize.choices,[bodyGestureCommand.recognize.answer],"手が肩より0.2m以上高い記録を400ms以上続けたら合図する"),operationTrial:"fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-recognize"},
+   {...scenario("別の試験では、意図した合図と誤った合図をどう評価しますか？",bodyGestureCommand.measure.choices,[bodyGestureCommand.measure.answer],"別の一組の試験で合図の正しさを確認する"),operationTrial:"fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-measure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
