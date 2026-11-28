@@ -1,3 +1,4 @@
+import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
 import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
 import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
 import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
@@ -5758,6 +5759,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-variation":{button:'workshop-plan-a-motion-recording-that-can-include-each-performer-trial',label:"この判断を試す",success:"移動を表す演技は一通りではありません。資料の不足と演技の良し悪しを区別し、道具を使う動きも含めて記録方法を考えます。",run:accessibleMotionSession.variation.run,reference:accessibleMotionSession.variation.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-access":{button:'workshop-plan-a-motion-recording-that-can-include-each-performer-trial',label:"この判断を試す",success:"同じ設備で参加しやすいとは限りません。必要な変化を本人と相談し、収録への参加と記録の別用途への利用を分けて決めます。",run:accessibleMotionSession.access.run,reference:accessibleMotionSession.access.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-align":{button:'workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-trial',label:"この判断を試す",success:"動作の位相を合わせ、同じ地面や向きへ座標を直します。接地する足の動きを確かめ、足が床を滑る場合を見つけます。",run:layerRecordedSteps.align.run,reference:layerRecordedSteps.align.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-overlay":{button:'workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-trial',label:"この判断を試す",success:"20×0.75＋60×0.25＝30。腕だけに+10°を足します。向きが別の軸のときは、同じ軸の角度を足す式ではなく、回転を扱う必要があります。",run:layerRecordedSteps.overlay.run,reference:layerRecordedSteps.overlay.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-blend":{button:'workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-trial',label:"この判断を試す",success:"差分をそれぞれの重みで掛けて足します。0.4×0.5＋0.2×0.25＝0.25です。",run:correctiveShapes.blend.run,reference:correctiveShapes.blend.reference,draw:drawNoticeLogicTable},

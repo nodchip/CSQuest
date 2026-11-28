@@ -1,3 +1,4 @@
+import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
 import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
 import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
 import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
@@ -11361,6 +11362,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの記録を混ぜる前に、どの場面と位置を合わせますか？",layerRecordedSteps.align.choices,[layerRecordedSteps.align.answer],"異なる場所で記録した歩きの合成"),operationTrial:"fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-align"},
    {...scenario("二つの角度の記録を混ぜ、手描きの調整で腕だけ10°足すとどうなりますか？",layerRecordedSteps.overlay.choices,[layerRecordedSteps.overlay.answer],"同じ軸の腕の角度を重ねる時刻"),operationTrial:"fpl-workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish-overlay"},
+  ]},
+ 'workshop-plan-a-motion-recording-that-can-include-each-performer':{region:'workshop',title:"それぞれの動きを生かせる収録を準備しよう",goal:"一つの見本に頼らず、参加しやすい設備と記録の使い方を選びます。",person:'lira',
+  endingAlt:"広い通路を取った舞台で、出演者それぞれの希望を聞く収録係",
+  intro:"祭りの舞台を飾るため、出演者が自分で選んだ動きを記録します。今ある見本は一種類だけで、服や体につける道具も全員には合いません。",
+  lesson:"モーションキャプチャでは一つの歩行周期を全員の基準にしません。出演者が表したい動きを聞き、使う器具や空間、休憩、別の制作手段を本人と選びます。利用する目的や保存の範囲を伝え、収録と二次利用への同意を分けます。",
+  scenarios:[
+   {...scenario("一種類の歩行見本に合わない動きがありました。撮り方をどう変えますか？",accessibleMotionSession.variation.choices,[accessibleMotionSession.variation.answer],"出演者が同じ場面を表す違う動き"),operationTrial:"fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-variation"},
+   {...scenario("希望を聞いたあと、収録をどう準備しますか？",accessibleMotionSession.access.choices,[accessibleMotionSession.access.answer],"収録に参加するため、事前に分かった希望"),operationTrial:"fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-access"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
