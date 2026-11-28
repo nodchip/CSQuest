@@ -1,3 +1,4 @@
+import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
 import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
 import {harborGovernanceRoles} from "./workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js";
@@ -6096,6 +6097,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe":{button:'workshop-reduce-data-exposure-in-program-logs-and-database-exports-trial',label:"この判断を試す",success:"別の境界に置かれた記録は、それぞれ出さない・限る・検査する場所を決めます。",run:infrastructureDataExposure.observe.run,reference:infrastructureDataExposure.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-review":{button:'workshop-reduce-data-exposure-in-program-logs-and-database-exports-trial',label:"この判断を試す",success:"必要な操作と余分な開示の有無、以前に出た記録を照合します。",run:infrastructureDataExposure.review.run,reference:infrastructureDataExposure.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-observe":{button:'workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-trial',label:"この判断を試す",success:"同じ目標を、組織、課題、対象システムの順で具体化します。",run:harborPolicyLevels.observe.run,reference:harborPolicyLevels.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-review":{button:'workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-trial',label:"この判断を試す",success:"例外にも権限と目的、範囲を決め、いつまでも残らないようにします。",run:harborPolicyLevels.review.run,reference:harborPolicyLevels.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-observe":{button:'workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-trial',label:"この判断を試す",success:"本人の真正性、認可、時刻表の完全性と変更の根拠を合わせて確認します。",run:controlledTimetableOperations.observe.run,reference:controlledTimetableOperations.observe.reference,draw:drawNoticeLogicTable},

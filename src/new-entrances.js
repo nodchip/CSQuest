@@ -1,3 +1,4 @@
+import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
 import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
 import {harborGovernanceRoles} from "./workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js";
@@ -14422,6 +14423,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの決まりを、どの所で定めますか？",harborPolicyLevels.observe.choices,[harborPolicyLevels.observe.answer],"方針の広さ"),operationTrial:"fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-observe"},
    {...scenario("台帳の新しい設定が、組織の共有の原則と合わなかったらどうしますか？",harborPolicyLevels.review.choices,[harborPolicyLevels.review.answer],"例外と見直し"),operationTrial:"fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-review"},
+  ]},
+ 'workshop-reduce-data-exposure-in-program-logs-and-database-exports':{region:'workshop',title:"道具の記録とデータベースの写しで、名簿が広がらないようにしよう",goal:"不要な開示が起きる場所、受け取れる人と影響、修正する順を選びます。",person:'lira',
+  endingAlt:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
+  intro:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
+  lesson:"プログラムやデータベースの漏えいリスクは、出力、権限、保存先、共有した写しをたどって評価します。必要な情報だけ届き、不要な明細が出ないかを確かめます。",
+  scenarios:[
+   {...scenario("作った道具と保管庫で、どの弱点をまず確認しますか？",infrastructureDataExposure.observe.choices,[infrastructureDataExposure.observe.answer],"二つの別の開示"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe"},
+   {...scenario("修正後に何を確認すれば、軽減の根拠になりますか？",infrastructureDataExposure.review.choices,[infrastructureDataExposure.review.answer],"確認する範囲"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
