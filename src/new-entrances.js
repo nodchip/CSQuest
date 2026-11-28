@@ -1,3 +1,4 @@
+import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
@@ -6923,6 +6924,16 @@ export const newEntrances={
    {...scenario("隣り合う目盛りの真ん中にある値をどう記録しますか？",rightScaleForTheGauge.round.choices,[rightScaleForTheGauge.round.answer],"格納する整数の偶数と奇数を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-round"},
    {...scenario("丸めた結果が上限を越えたらどうしますか？",rightScaleForTheGauge.boundary.choices,[rightScaleForTheGauge.boundary.answer],"値を入れる整数の最小と最大を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-boundary"},
    {...scenario("−3から3を、0.02以下の刻みで記録するにはどれを使いますか？",rightScaleForTheGauge.choose.choices,[rightScaleForTheGauge.choose.answer],"必要な範囲と目盛りの間隔を両方確認します。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-choose"},
+  ]},
+ 'workshop-keep-small-and-large-readings':{region:'workshop',title:"小さな値と大きな値を記録する",goal:"浮動小数点の欄を読み、何をどの形式で記録するか選ぼう。",person:'lira',
+  endingAlt:"職人が工房のいくつかの目盛りを調整し、一つの台で微かな光と強い光の測定記録を見比べている。",
+  intro:"工房に、微かな光と明るい照明の両方を同じ台で測る注文が入りました。数えるだけの在庫や代金の伝票と比べ、計測値にはどんな記録方法が合うか考えましょう。",
+  lesson:"binary32の通常の数は、符号・指数・小数部から読みます。指数によって小数部に掛かる倍率が変わるため、隣の値までの間隔は一定ではありません。記録形式を選ぶときは、表せる範囲、必要な細かさ、読み戻した値の誤差を調べます。",
+  scenarios:[
+   {...scenario("小数を三つの欄から読むと、格納した値はどうなりますか？",smallAndLargeReadings.fields.choices,[smallAndLargeReadings.fields.answer],"十進の0.1と、ビット列から読み取った値を比べます。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-fields"},
+   {...scenario("1と16の近くでは、隣り合う値の間隔はどう違いますか？",smallAndLargeReadings.spacing.choices,[smallAndLargeReadings.spacing.answer],"小数部に同じ1を加えた結果を見ます。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-spacing"},
+   {...scenario("指数欄が0か255の場合は、どう読みますか？",smallAndLargeReadings.special.choices,[smallAndLargeReadings.special.answer],"ほかの欄も見て、種類を区別します。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-special"},
+   {...scenario("在庫、代金、広い範囲の計測値にはどの形式が合いますか？",smallAndLargeReadings.choose.choices,[smallAndLargeReadings.choose.answer],"正確さが必要な単位と、許される近似の範囲を見ます。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

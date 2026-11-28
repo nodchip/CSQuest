@@ -1,3 +1,4 @@
+import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
@@ -5323,6 +5324,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-small-and-large-readings-fields":{button:'workshop-keep-small-and-large-readings-trial',label:"浮動小数点の欄と値を照合する",success:"符号、指数、小数部が何を表すか確認しました。",run:smallAndLargeReadings.fields.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-small-and-large-readings-spacing":{button:'workshop-keep-small-and-large-readings-trial',label:"指数で変わる間隔を比べる",success:"値の大きさで目盛りが変わることが分かりました。",run:smallAndLargeReadings.spacing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-small-and-large-readings-special":{button:'workshop-keep-small-and-large-readings-trial',label:"端の指数欄が持つ意味を選ぶ",success:"ゼロや非正規数などを見分けました。",run:smallAndLargeReadings.special.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-small-and-large-readings-choose":{button:'workshop-keep-small-and-large-readings-trial',label:"条件に合う数値形式を選ぶ",success:"三種類の記録を、それぞれに合う形式で残せました。",run:smallAndLargeReadings.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-right-scale-for-the-gauge-scale":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"目盛りの細かさと範囲を比べる",success:"使える目盛りの違いが分かりました。",run:rightScaleForTheGauge.scale.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-right-scale-for-the-gauge-round":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"中間にある値の丸めを選ぶ",success:"決めた規則で測った値を記録できました。",run:rightScaleForTheGauge.round.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-right-scale-for-the-gauge-boundary":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"丸め後の範囲を確認する",success:"記録できない値を見つけられました。",run:rightScaleForTheGauge.boundary.run,draw:drawNoticeLogicTable},
