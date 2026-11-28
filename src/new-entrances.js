@@ -1,3 +1,4 @@
+import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
 import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
 import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
@@ -7341,6 +7342,16 @@ export const newEntrances={
    {...scenario("どの通知を読めば、新しい値を使えますか？",flagAfterParcelReady.order.choices,[flagAfterParcelReady.order.answer],"対応する番号と順序の取り決めを両方見ます。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-order"},
    {...scenario("同じ場所を一万回使っても、指定した値を受け取れましたか？",flagAfterParcelReady.observe.choices,[flagAfterParcelReady.observe.answer],"合った数と、別のCPU用に生成した命令を区別します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe"},
    {...scenario("次に同じ棚を使ってよいのはいつですか？",flagAfterParcelReady.reuse.choices,[flagAfterParcelReady.reuse.answer],"前の値を読んだかを、受け手が確認します。"),operationTrial:"fpl-workshop-show-the-flag-after-the-parcel-is-ready-reuse"},
+  ]},
+ 'workshop-wait-for-everyone-before-opening-the-gate':{region:'workshop',title:"四人が揃ってから、一緒に次の作業へ進む",goal:"作業の区切りで全員が揃ったことを確かめ、二回目の作業と区別しよう。",person:'lira',
+  endingAlt:"工房の四人がそれぞれの仕事を終え、最後の仲間が到着したところで係が門を開けている。",
+  intro:"四人の職人が別々につくった数を、次の段階で全員が読みます。誰か一人が早く終わっても、残りの値が揃うまでは次に進まない約束にしましょう。",
+  lesson:"バリアは、決めた作業者が全員同じ区切りに着くまで先を待つ仕組みです。同じ場所に次の回の値を書くなら、前の回の値を全員が読み終えたことも確かめます。バリアを繰り返して使うときは、到着した数だけでなく何回目かも区別します。",
+  scenarios:[
+   {...scenario("四人はいつ、全員で次の作業へ進めますか？",everyoneBeforeGate.arrive.choices,[everyoneBeforeGate.arrive.answer],"最後に区切りに来る人の時刻を見ます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-arrive"},
+   {...scenario("同じ欄で二回目の値を作るには何を待ちますか？",everyoneBeforeGate.reuse.choices,[everyoneBeforeGate.reuse.answer],"一回目の取得と、二回目の書込みの順を見ます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-reuse"},
+   {...scenario("同時に到着した数と、今回の区切りをどう記録しますか？",everyoneBeforeGate.support.choices,[everyoneBeforeGate.support.answer],"同じ回の人数が揃ったことを確かめます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-support"},
+   {...scenario("二人の通知、ロック、全員の待ち合わせをどう使い分けますか？",everyoneBeforeGate.choose.choices,[everyoneBeforeGate.choose.answer],"共有の値を待つ相手と、同時に変更できるかを見ます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

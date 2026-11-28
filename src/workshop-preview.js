@@ -1,3 +1,4 @@
+import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
 import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
 import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
@@ -5361,6 +5362,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-wait-for-everyone-before-opening-the-gate-arrive":{button:'workshop-wait-for-everyone-before-opening-the-gate-trial',label:"全員の到着を確認してから進む",success:"四人の値が揃った時を見つけられました。",run:everyoneBeforeGate.arrive.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-everyone-before-opening-the-gate-reuse":{button:'workshop-wait-for-everyone-before-opening-the-gate-trial',label:"二つの回を混ぜずに結果を読む",success:"一回目の値を読み終えてから、新しい値を置けました。",run:everyoneBeforeGate.reuse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-everyone-before-opening-the-gate-support":{button:'workshop-wait-for-everyone-before-opening-the-gate-trial',label:"到着数と現在の回を確認する",success:"全員を次へ進める条件を作れました。",run:everyoneBeforeGate.support.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-everyone-before-opening-the-gate-choose":{button:'workshop-wait-for-everyone-before-opening-the-gate-trial',label:"作業の区切りに必要な仕組みを選ぶ",success:"工房で四人の値を正しい順で集計できました。",run:everyoneBeforeGate.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-the-flag-after-the-parcel-is-ready-publish":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"値を公開する順と返事を選ぶ",success:"送り手と受け手で、役割を確認できました。",run:flagAfterParcelReady.publish.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-the-flag-after-the-parcel-is-ready-order":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"正しい通知から値を読む条件を選ぶ",success:"すでに公開された値を使える条件が決まりました。",run:flagAfterParcelReady.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-the-flag-after-the-parcel-is-ready-observe":{button:'workshop-show-the-flag-after-the-parcel-is-ready-trial',label:"引渡しと生成した命令の結果を確認する",success:"二人で順番を守り、すべての値を受け取れました。",run:flagAfterParcelReady.observe.run,draw:drawNoticeLogicTable},
