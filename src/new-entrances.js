@@ -1,3 +1,4 @@
+import {reservationOperationContractAndInvariants} from "./workshop-write-an-operation-contract-and-check-data-and-time-invariants.js";
 import {composableTwoPartReservations} from "./workshop-compose-two-reservation-operations-with-a-clear-failure-outcome.js";
 import {compareApiConsistencyAndGrowth} from "./workshop-compare-an-api-for-consistency-composition-and-extending-it.js";
 import {correctnessAndDesignQualityAtScale} from "./workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js";
@@ -13041,6 +13042,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("船と荷物を一緒に申し込むとき、片方で失敗する場合にどう対処しますか？",composableTwoPartReservations.observe.choices,[composableTwoPartReservations.observe.answer],"二つの操作を順につなげた場合"),operationTrial:"fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-observe"},
    {...scenario("一括の処理と、別々の操作を戻すことはどう違いますか？",composableTwoPartReservations.review.choices,[composableTwoPartReservations.review.answer],"途中で戻すことも失敗するとき"),operationTrial:"fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-review"},
+  ]},
+ 'workshop-write-an-operation-contract-and-check-data-and-time-invariants':{region:'workshop',title:"予約の入力と結果を決め、残席と受付時間の約束を確かめよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房の受付には残席があります。保存方法を変えても、利用者が確かめられる動作と時刻の決まりをそろえます。",
+  intro:"工房の受付には残席があります。保存方法を変えても、利用者が確かめられる動作と時刻の決まりをそろえます。",
+  lesson:"契約は操作の前提と、成功や拒否で状態に起きる効果を伝えます。公開する効果と内部の方法を分け、残席の非負や受付時間の範囲など一貫して守る条件を定めます。入力、境界時刻、失敗の後も確認します。",
+  scenarios:[
+   {...scenario("受付の使い手に示す入力と効果を、どのように記録しますか？",reservationOperationContractAndInvariants.observe.choices,[reservationOperationContractAndInvariants.observe.answer],"案内と受付の間の契約"),operationTrial:"fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-observe"},
+   {...scenario("残席と時刻の不変条件は、どこで何を確かめますか？",reservationOperationContractAndInvariants.review.choices,[reservationOperationContractAndInvariants.review.answer],"データと時間が守る条件"),operationTrial:"fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
