@@ -1,3 +1,4 @@
+import {supportPatientConsentAndTrust} from "./workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control.js";
 import {reviewRobotDataRetention} from "./workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose.js";
 import {planPublicRobotRisk} from "./workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart.js";
 import {evaluateRobotBiasMitigation} from "./workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit.js";
@@ -15478,6 +15479,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("人をよけるための連続した画像を、荷車が止まった後にもすべて残す必要がありますか？",reviewRobotDataRetention.observe.choices,[reviewRobotDataRetention.observe.answer],"観測と保存"),operationTrial:"fpl-workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose-observe"},
    {...scenario("次に、別の会社から画像を研究にも使いたいと言われました。運営側は何を確かめますか？",reviewRobotDataRetention.review.choices,[reviewRobotDataRetention.review.answer],"提供と変更の判断"),operationTrial:"fpl-workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose-review"},
+  ]},
+ 'workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control':{region:'workshop',title:"介助の道具を使うか、自分で決めて途中でも止められるようにしよう",goal:"始める前の説明、本人の選択、止める方法と、係に相談できる手順を組み立てます。",person:'lira',
+  endingAlt:"診療所の係が、動きを助ける機器を紹介します。初めて使う人は、何が動き、どのように止められるか、別の手段も知りたいそうです。",
+  intro:"診療所の係が、動きを助ける機器を紹介します。初めて使う人は、何が動き、どのように止められるか、別の手段も知りたいそうです。",
+  lesson:"医療ロボットを使う前には、働きと限界、代わりの手段、停止方法を分かる形で示します。本人が選べて、途中の意思表示に係が対応できることを確かめます。",
+  scenarios:[
+   {...scenario("機器が初めて動く前に、何を確かめますか？",supportPatientConsentAndTrust.observe.choices,[supportPatientConsentAndTrust.observe.answer],"使うことを決める前"),operationTrial:"fpl-workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control-observe"},
+   {...scenario("途中で『止めたい』と言われました。信頼と安全を保つためにどうしますか？",supportPatientConsentAndTrust.review.choices,[supportPatientConsentAndTrust.review.answer],"撤回を受けた後"),operationTrial:"fpl-workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
