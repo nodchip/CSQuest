@@ -1,3 +1,4 @@
+import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
 import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
 import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
 import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
@@ -14449,6 +14450,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("11月16日10時に漏えいを知りました。規則に沿う手続きはどれですか？",breachNotificationPolicy.observe.choices,[breachNotificationPolicy.observe.answer],"この教材で確認した条件"),operationTrial:"fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-observe"},
    {...scenario("本人に何を知らせ、港では何を保管しますか？",breachNotificationPolicy.review.choices,[breachNotificationPolicy.review.answer],"知らせる情報と根拠"),operationTrial:"fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-review"},
+  ]},
+ 'workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive':{region:'workshop',title:"外の保管庫へ任せる仕事と、港が引き続き確かめる仕事を決めよう",goal:"便利になることと、誰が守るか、通信や契約に依存することを比べます。",person:'lira',
+  endingAlt:"港は遠くの保管庫を使うと、違う地域の窓口からも早く記録を使えます。ただし通信が止まる場合と、別の保管庫へ移す場合も考えておきます。",
+  intro:"港は遠くの保管庫を使うと、違う地域の窓口からも早く記録を使えます。ただし通信が止まる場合と、別の保管庫へ移す場合も考えておきます。",
+  lesson:"クラウドへの委託は保管や規模の変更をしやすくする一方、提供者、通信、契約に依存します。持ち続ける責任を確かめ、停止と撤退の場合も実際に使える形を考えます。",
+  scenarios:[
+   {...scenario("外の保管庫を使うと、港ではどの仕事が引き続き必要ですか？",harborCloudOutsourcing.observe.choices,[harborCloudOutsourcing.observe.answer],"委託で変わる役割"),operationTrial:"fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-observe"},
+   {...scenario("港の通信が長く止まり、将来は別の保管庫へ移るかもしれません。何を試しますか？",harborCloudOutsourcing.review.choices,[harborCloudOutsourcing.review.answer],"依存する条件"),operationTrial:"fpl-workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
