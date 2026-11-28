@@ -1,3 +1,4 @@
+import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
@@ -7308,6 +7309,16 @@ export const newEntrances={
    {...scenario("一回の時間と、繰り返している間の電力をどう記録しますか？",howManyTilesMove.measure.choices,[howManyTilesMove.measure.answer],"値の単位と、測った機器・時間の範囲を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-measure"},
    {...scenario("横を時間、縦を電力にする場合、どこに点を置きますか？",howManyTilesMove.graph.choices,[howManyTilesMove.graph.answer],"同じ実行で観測した値を組にします。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-graph"},
    {...scenario("今回のグラフから、どんなことを工房に報告しますか？",howManyTilesMove.interpret.choices,[howManyTilesMove.interpret.answer],"計測した機器と、結論を使う条件を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-interpret"},
+  ]},
+ 'workshop-add-each-pair-without-touching-extra-slots':{region:'workshop',title:"二列の札を一組ずつ足し、余る場所はそのままにする",goal:"整数の足し算を担当に割り当て、入力と出力の範囲を検査しよう。",person:'lira',
+  endingAlt:"工房の仲間が二つの列から同じ位置の札を取り、空いた端を飛ばして結果を第三の列へ置いている。",
+  intro:"工房で、二列に並んだたくさんの整数を、同じ位置のもの同士で足します。全員に担当を割り当て、最後の組で仕事が余った時に、どの人が止まるかを決めましょう。",
+  lesson:"整数のベクトル加算では、同じ添字にある二つの入力を足して、同じ添字の出力に置きます。要素同士が依存しないので、別々の担当に並行に任せられます。組を切り上げて用意した時は、配列の範囲に入らない担当を先に止めます。",
+  scenarios:[
+   {...scenario("担当番号に応じて、何を読み、どこへ置きますか？",pairsWithoutExtraSlots.definition.choices,[pairsWithoutExtraSlots.definition.answer],"二つの入力でも、出力でも、同じ番号を使います。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-definition"},
+   {...scenario("一組128人で10,003要素を計算する時、最後の組はどうしますか？",pairsWithoutExtraSlots.groups.choices,[pairsWithoutExtraSlots.groups.answer],"全要素を覆い、残りの担当には読み書きさせません。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-groups"},
+   {...scenario("値と書込みの範囲が合うと、どう確かめますか？",pairsWithoutExtraSlots.values.choices,[pairsWithoutExtraSlots.values.answer],"有効な全要素と、変わるはずのない場所を調べます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-values"},
+   {...scenario("GPUに頼んだ答えは、いつ読むことができますか？",pairsWithoutExtraSlots.read.choices,[pairsWithoutExtraSlots.read.answer],"計算を頼んだ時刻と、読めるようになった時刻を分けます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-read"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

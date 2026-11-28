@@ -1,3 +1,4 @@
+import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove,drawMeasuredGpuBenchmark} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
@@ -5358,6 +5359,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-add-each-pair-without-touching-extra-slots-definition":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"各担当が使う値と出力先を選ぶ",success:"入力を重複させずに加算を分けられました。",run:pairsWithoutExtraSlots.definition.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-add-each-pair-without-touching-extra-slots-groups":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"組の数と範囲外の停止を選ぶ",success:"最後の要素を含めて、必要な場所だけ処理できました。",run:pairsWithoutExtraSlots.groups.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-add-each-pair-without-touching-extra-slots-values":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"出力と範囲外の値を検査する",success:"負の整数も含め、すべての結果が合いました。",run:pairsWithoutExtraSlots.values.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-add-each-pair-without-touching-extra-slots-read":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"値を渡して結果を読み出す順を選ぶ",success:"工房の仲間が正しく合計した列を持ち帰れました。",run:pairsWithoutExtraSlots.read.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-how-the-many-tiles-move-access":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"同じ仕事で値の並びを比べる",success:"測定する条件を決めました。",run:howManyTilesMove.access.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-how-the-many-tiles-move-measure":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"時間と電力の測定結果を区別する",success:"同じ機器の二回の測定を記録できました。",run:howManyTilesMove.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-how-the-many-tiles-move-graph":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"実測した時間と電力の組を図に置く",success:"軸と点の対応を確かめました。",run:howManyTilesMove.graph.run,draw:drawMeasuredGpuBenchmark},

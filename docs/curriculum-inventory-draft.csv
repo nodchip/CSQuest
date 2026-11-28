@@ -866,7 +866,7 @@ AR-Performance-Energy:トピック:KA Core:8,AR,AR-Performance-Energy,トピッ�
 AR-Performance-Energy:学習成果:KA Core:1,AR,AR-Performance-Energy,学習成果,KA Core,1,性能とエネルギー効率の指標を論じる,ゲーム内の代替評価を検証済み,固定の1000件で処理率、応答分布、平均電力とJ/mJ、容量・通信を区別し、条件に基づいて計算台を選ぶ。,coverage-ar-performance-energy.md,26,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:2,AR,AR-Performance-Energy,学習成果,KA Core,2,投機実行図を分析し判断を記述する,ゲーム内の代替評価を検証済み,予測と実際の分岐、仮結果5を破棄、正しい結果2を確定する表から、各時点で何を残すかを固定選択。,coverage-ar-performance-energy.md,27,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:3,AR,AR-Performance-Energy,学習成果,KA Core,3,GPU の性能・電力ベンチマーク図を作る,ゲーム内の代替評価を検証済み,RTX 4070のWebGPUとボード電力から6組の観測点を用い、軸と点を選択すると、実データの散布図と数値表で結果を確認。,coverage-ar-performance-energy.md,28,原典照合結果は監査記録参照
-AR-Performance-Energy:学習成果:KA Core:4,AR,AR-Performance-Energy,学習成果,KA Core,4,並列の整数ベクトル加算プログラムを作る,部分,1083で２組８人へ６要素を割り当て、範囲外を避けて加算を操作。実際の GPU 実行とプログラム記述能力は直接評価しない。,coverage-ar-performance-energy.md,29,原典照合結果は監査記録参照
+AR-Performance-Energy:学習成果:KA Core:4,AR,AR-Performance-Energy,学習成果,KA Core,4,並列の整数ベクトル加算プログラムを作る,ゲーム内の代替評価を検証済み,各担当の添字と読み・書き、余る担当の範囲確認、GPUの完了後にCPUで結果を比較する並列計画を選択。,coverage-ar-performance-energy.md,29,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:5,AR,AR-Performance-Energy,学習成果,KA Core,5,代替アーキテクチャの設計選択を提案,部分,163 は固定の費用と仕事量から選ぶ。一般的な設計提案は未評価。,coverage-ar-performance-energy.md,30,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:6,AR,AR-Performance-Energy,学習成果,KA Core,6,電圧・周波数の動的調整の要点を挙げる,部分,1039・1040で電圧・周波数、基礎電力、期限、切替え費用を模型で比較。実機制御や自由な説明は未評価。,coverage-ar-performance-energy.md,31,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:7,AR,AR-Performance-Energy,学習成果,KA Core,7,８ビット量子化と32ビットの省エネルギー改善を測る,部分,1084で縮尺・丸め・範囲と架空の費用を比較。実機のエネルギー測定と改善は未評価。,coverage-ar-performance-energy.md,32,原典照合結果は監査記録参照
