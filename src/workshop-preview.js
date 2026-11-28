@@ -1,3 +1,4 @@
+import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
 import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
 import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
 import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
@@ -5350,6 +5351,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-a-control-card-at-each-step-build":{button:'workshop-read-a-control-card-at-each-step-trial',label:"加算器と一時保存、書込みの順を選ぶ",success:"二刻で加算の結果を出せました。",run:controlCardEachStep.build.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-a-control-card-at-each-step-micro":{button:'workshop-read-a-control-card-at-each-step-trial',label:"制御語の場所を選び、順に信号を出す",success:"計算台が二枚の札を読んで進めるようになりました。",run:controlCardEachStep.micro.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-a-control-card-at-each-step-match":{button:'workshop-read-a-control-card-at-each-step-trial',label:"固定回路と制御語の出力を比べる",success:"二つの台の計算器を同じ信号で動かせました。",run:controlCardEachStep.match.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-a-control-card-at-each-step-change":{button:'workshop-read-a-control-card-at-each-step-trial',label:"制御器を変更した後の検査を選ぶ",success:"工房で使う二つの台の動作を照合できました。",run:controlCardEachStep.change.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-the-signals-for-each-command-decode":{button:'workshop-wire-the-signals-for-each-command-trial',label:"番号ごとに出す制御信号を選ぶ",success:"札が示す処理に合う信号が出ました。",run:signalsForEachCommand.decode.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-the-signals-for-each-command-loadStore":{button:'workshop-wire-the-signals-for-each-command-trial',label:"棚やレジスタの書込み先を決める",success:"演算結果がどこへ進むかを切り替えられました。",run:signalsForEachCommand.loadStore.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-the-signals-for-each-command-branch":{button:'workshop-wire-the-signals-for-each-command-trial',label:"二つの条件を合わせて次のPCを選ぶ",success:"分岐しない命令で余分な変更を止められました。",run:signalsForEachCommand.branch.run,draw:drawNoticeLogicTable},
