@@ -1,3 +1,4 @@
+import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
 import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
 import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
 import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
@@ -8659,6 +8660,15 @@ export const newEntrances={
    {...scenario("二方式のどちらが優れているか比べます。最初にそろえる条件は何ですか？",reviewParallelImplementationsAndEnergy.equivalence.choices,[reviewParallelImplementationsAndEnergy.equivalence.answer],"比較するデータと、返す答えをそろえます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-equivalence"},
    {...scenario("この測定で二つの方式を比べると、何が言えますか？",reviewParallelImplementationsAndEnergy.compare.choices,[reviewParallelImplementationsAndEnergy.compare.answer],"一回の時間と、測定区間から見積もった電力量を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-compare"},
    {...scenario("既存の計算道具を見直します。利用者に結果を伝えるときは何を書きますか？",reviewParallelImplementationsAndEnergy.critique.choices,[reviewParallelImplementationsAndEnergy.critique.answer],"同じ測定で分かる事実と、追加の測定が必要な点を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-critique"},
+  ]},
+ 'workshop-find-a-record-without-knowing-which-shelf-holds-it':{region:'workshop',title:"札の登録、削除、検索を正しく使えました",goal:"札で値を探す操作を確かめ、保管場所の決め方と区別しよう。",person:'lira',
+  endingAlt:"書庫の係が棚の場所を意識せず、札のキーで必要な荷の記録を探している。",
+  intro:"工房では荷物の札で数量を探します。札を入れ替えたり外したりできるよう、どの方法でも同じ約束を決めましょう。",
+  lesson:"辞書という抽象データ型は、キーで値を登録・削除・検索する操作を定めます。キーが登録されているかを、値の内容とは別に確認する設計もあります。配列やハッシュ表のように保管のしかたが違っても、同じ操作の約束を実現できます。",
+  scenarios:[
+   {...scenario("Aの数量を4にし、Bを消します。後でBを探した結果はどうなりますか？",dictionaryOperationsAndRepresentation.operations.choices,[dictionaryOperationsAndRepresentation.operations.answer],"同じ札の値を置き換えることと、札を外すことを分けます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-operations"},
+   {...scenario("Cは記録があり、値が未記入です。Dは登録されていません。どう区別しますか？",dictionaryOperationsAndRepresentation.presence.choices,[dictionaryOperationsAndRepresentation.presence.answer],"札の存在と値をそれぞれ確かめます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-presence"},
+   {...scenario("札を配列で持つ方法と、置き場所を計算する方法では、何が共通ですか？",dictionaryOperationsAndRepresentation.abstract.choices,[dictionaryOperationsAndRepresentation.abstract.answer],"利用者が使う操作を見ます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

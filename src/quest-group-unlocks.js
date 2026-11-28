@@ -97,7 +97,8 @@ const chains={
   ['communicate-between-workshops-and-devices'],
   ['coordinate-the-workshops-parallel-activities'],
   ['test-the-workshops-parallel-designs'],
-  ['build-parallel-and-distributed-algorithms']
+  ['build-parallel-and-distributed-algorithms'],
+  ['represent-and-work-with-the-workshops-records']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
