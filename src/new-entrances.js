@@ -1,3 +1,4 @@
+import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
 import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
 import {batchingThroughputAndCommunication} from "./workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js";
 import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
@@ -8509,6 +8510,15 @@ export const newEntrances={
    {...scenario("八件の計算を同じように行います。準備の回数はどう減らせますか？",workerReuseAndLifecycle.counts.choices,[workerReuseAndLifecycle.counts.answer],"入力を次の仕事として別に渡せるか考えます。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-counts"},
    {...scenario("全体の時間を測りました。何が短くなったと伝えますか？",workerReuseAndLifecycle.measure.choices,[workerReuseAndLifecycle.measure.answer],"測った時間に何が含まれるか確認します。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-measure"},
    {...scenario("同じ作業者を続けて使うには、何を確認しますか？",workerReuseAndLifecycle.reuse.choices,[workerReuseAndLifecycle.reuse.answer],"前の状態と、仕事がなくなった時を考えます。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-reuse"},
+  ]},
+ 'workshop-find-why-the-guild-ledger-stops-answering':{region:'workshop',title:"帳面が答えられない原因と、復旧の条件を見つけました",goal:"応答しない原因を絞り、障害前後に利用者ができることを検査しよう。",person:'lira',
+  endingAlt:"受付の係が各記録所からの返答を帳面で確かめ、一室が止まった場合の引継ぎを点検している。",
+  intro:"工房の帳面に返答がないと連絡が来ました。どの記録所が停止し、どの操作が未確定かを確かめて直しましょう。",
+  lesson:"可用性の問題を調べる時は、どの場所が応答でき、利用者の操作がどこまで終わったかを分けます。停止に備えた構成へ変更した後は、確定していた値を読めるか、新しい値を確定できるか、続けられない時にどう応答するかを、障害の前後で確かめます。",
+  scenarios:[
+   {...scenario("帳面の更新が期限までに終わりません。どの状態を調べますか？",diagnoseStoreAvailability.detect.choices,[diagnoseStoreAvailability.detect.answer],"各記録所の応答と、確定に必要な数を確かめます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-detect"},
+   {...scenario("一か所の停止に備えて構成を変更します。何を試しますか？",diagnoseStoreAvailability.repair.choices,[diagnoseStoreAvailability.repair.answer],"もとの値を読むことと、新しい値を安全に書くことを考えます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-repair"},
+   {...scenario("修正後は何を記録しますか？",diagnoseStoreAvailability.retest.choices,[diagnoseStoreAvailability.retest.answer],"ふだんと故障した時、確定できなかった操作を含めます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-retest"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

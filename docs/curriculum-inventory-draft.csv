@@ -2727,7 +2727,7 @@ PDC-Evaluation:学習成果:KA Core:9,PDC,PDC-Evaluation,学習成果,KA Core,9,
 PDC-Evaluation:学習成果:KA Core:10,PDC,PDC-Evaluation,学習成果,KA Core,10,通信・データ遅延の問題を特定・修正,ゲーム内の代替評価を検証済み,送る処理の回数を減らす固定の方式を選択し、全体・初回遅延などの変化を確認する。自由な実装修正は評価外。,coverage-pdc-evaluation.md,38,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:11,PDC,PDC-Evaluation,学習成果,KA Core,11,通信・データ遅延の問題を特定・修正,検証済み,原典の10と同文のため対象総数は10にまとめた。ゲーム内の代替評価と範囲は同じ。,coverage-pdc-evaluation.md,39,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:KA Core:12,PDC,PDC-Evaluation,学習成果,KA Core,12,資源管理のオーバーヘッドの問題を特定・修正,ゲーム内の代替評価を検証済み,準備と終了の回数・計測範囲を見て再利用を選び、同じ結果と測定を照合する。任意のコード修正は評価外。,coverage-pdc-evaluation.md,40,原典照合結果は監査記録参照
-PDC-Evaluation:学習成果:KA Core:13,PDC,PDC-Evaluation,学習成果,KA Core,13,信頼性・可用性の問題を特定・修正,部分,229で装置故障時の複製への切替えと誤更新時の控えからの復旧を操作。固定模型で実サービスの診断や修正は未評価。,coverage-pdc-evaluation.md,41,原典照合結果は監査記録参照
+PDC-Evaluation:学習成果:KA Core:13,PDC,PDC-Evaluation,学習成果,KA Core,13,信頼性・可用性の問題を特定・修正,ゲーム内の代替評価を検証済み,応答・過半数を見て更新の停止を診断し、三つの記録所への変更と障害試験を選ぶ。自由な診断と実装修正は評価外。,coverage-pdc-evaluation.md,41,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1a,PDC,PDC-Programs,トピック,CS Core,1a,並列可能な作用と不可な作用,検証済み,点検後の灯りと荷物の準備を独立に選び、両方を待つ積込みと出航連絡を区別する。,coverage-pdc-programs.md,11,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1b,PDC,PDC-Programs,トピック,CS Core,1b,順序と有向非巡回グラフ,検証済み,有向グラフの前提を読み、Kahn 法で可能な順番を選ぶ。循環を足すと当事者と後続の停止を分ける。,coverage-pdc-programs.md,12,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1c,PDC,PDC-Programs,トピック,CS Core,1c,独立性・可換性・前提,検証済み,結果を共有しない二作業は順序を入れ替えられ、合流の前提は残る。港の小計も二つの順で試す。,coverage-pdc-programs.md,13,原典照合結果は監査記録参照
