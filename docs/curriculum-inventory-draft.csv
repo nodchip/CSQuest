@@ -1726,7 +1726,7 @@ GIT-Interaction:トピック:KA Core:2a,GIT,GIT-Interaction,トピック,KA Core
 GIT-Interaction:トピック:KA Core:2b,GIT,GIT-Interaction,トピック,KA Core,2b,アイコン,検証済み,絵とラベル、読み上げ名、飾りを役割と操作の意味で区別する,coverage-git-interaction.md,18,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:2c,GIT,GIT-Interaction,トピック,KA Core,2c,メニュー,検証済み,命令用の複合メニューとリンクの一覧を分け、開閉・項目移動・戻り先を選ぶ,coverage-git-interaction.md,19,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:2d,GIT,GIT-Interaction,トピック,KA Core,2d,ポインティングデバイス,検証済み,指とマウスの指定の違い、押せる範囲とポインター以外の経路を評価する,coverage-git-interaction.md,20,原典照合結果は監査記録参照
-GIT-Interaction:トピック:KA Core:3,GIT,GIT-Interaction,トピック,KA Core,3,アクセシビリティ,部分,117 の字幕、806 の形・読み上げ名・キーボードの固定模型。実利用者の評価や適合は未評価。,coverage-git-interaction.md,21,原典照合結果は監査記録参照
+GIT-Interaction:トピック:KA Core:3,GIT,GIT-Interaction,トピック,KA Core,3,アクセシビリティ,検証済み,キーとポインター、読み上げ名と選択状態、色に頼らないエラーと再操作の組を判断する,coverage-git-interaction.md,21,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:4,GIT,GIT-Interaction,トピック,Non-core,4,ジェスチャーのインターフェース,部分,タッチ操作の固定例は子を参照。手・身体の操作は未照合。,coverage-git-interaction.md,22,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:Non-core:4a,GIT,GIT-Interaction,トピック,Non-core,4a,タッチ画面のジェスチャー,部分,1298で横方向の指・ポインター操作とボタンの代替を体験。複数機種や複数指の操作は未評価。,coverage-git-interaction.md,23,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:4b,GIT,GIT-Interaction,トピック,Non-core,4b,手・身体のジェスチャー,未照合,身体のジェスチャーと認識を確認できていない。,coverage-git-interaction.md,24,原典照合結果は監査記録参照

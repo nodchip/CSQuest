@@ -1,3 +1,4 @@
+import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
 import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
 import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
 import {lanternEventDispatch} from "./workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions.js";
@@ -11647,6 +11648,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作業の命令を選ぶ一覧と、地域へ移動する一覧をどう作りますか？",menuChoiceAndPointer.menu.choices,[menuChoiceAndPointer.menu.answer],"道具の選択を開く二つの一覧"),operationTrial:"fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-menu"},
    {...scenario("指、マウス、キーで同じ命令を選べるようにするには、どの案を試しますか？",menuChoiceAndPointer.point.choices,[menuChoiceAndPointer.point.answer],"画面の同じ道具を選ぶ二つの設計"),operationTrial:"fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-point"},
+  ]},
+ 'workshop-make-an-error-and-its-recovery-visible-without-relying-on-color':{region:'workshop',title:"何を選んだかと、どう直すかが分かる表示にしよう",goal:"名前、選択状態、修正の説明を確かめ、同じ作業を別の入力で続けられるようにします。",person:'lira',
+  endingAlt:"選んだ道具と直す項目を、文字と形で確かめられる工房の操作板",
+  intro:"舞台の操作板は、選んだ後や入力が足りない時に色だけが変わります。違う入力方法でも、次に何を行えばよいか分かるようにします。",
+  lesson:"アクセシビリティを点検するときは、入力の選択肢、意味の分かる名前、フォーカス、色以外の手がかり、状態の通知を調べます。入力を直す必要があるときは、どの項目かと修正の方法を示し、別の操作でも同じ結果へ進めることを確かめます。",
+  scenarios:[
+   {...scenario("マウスとキー、読み上げで同じ道具を選べるようにするには？",accessibleControlFeedback.sameTask.choices,[accessibleControlFeedback.sameTask.answer],"舞台で、訪れた人が道具を選び決定する"),operationTrial:"fpl-workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-sameTask"},
+   {...scenario("入力を直す必要があるとき、何を知らせて作業へ戻しますか？",accessibleControlFeedback.repair.choices,[accessibleControlFeedback.repair.answer],"確認の結果、入力が足りなかったと分かる"),operationTrial:"fpl-workshop-make-an-error-and-its-recovery-visible-without-relying-on-color-repair"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
