@@ -1,3 +1,4 @@
+import {planPublicRobotRisk} from "./workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart.js";
 import {evaluateRobotBiasMitigation} from "./workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit.js";
 import {evaluateFairCartDecisions} from "./workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation.js";
 import {designClimateSciencePlay} from "./workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.js";
@@ -15460,6 +15461,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("改良前と後を同じ件数で試しました。すぐ運行を広げてよいでしょうか？",evaluateRobotBiasMitigation.observe.choices,[evaluateRobotBiasMitigation.observe.answer],"改良の条件別集計"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-observe"},
    {...scenario("現物にも使える仕分け方式を、Hundtらが仮想のロボット腕で検査しました。どんな判断ができますか？",evaluateRobotBiasMitigation.review.choices,[evaluateRobotBiasMitigation.review.answer],"公開研究で調べた範囲"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-review"},
+  ]},
+ 'workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart':{region:'workshop',title:"見通せない角で、荷車と歩く人が安全に待てるようにしよう",goal:"危険が起きる条件を探し、停止、安全の間隔と、係に任せる場所を決めます。",person:'lira',
+  endingAlt:"市場の荷車は荷を運ぶ途中で、子どもや買い物の人が通る細い角を曲がります。角の向こうを観測できない場面では、止まる時間と余裕を考えます。",
+  intro:"市場の荷車は荷を運ぶ途中で、子どもや買い物の人が通る細い角を曲がります。角の向こうを観測できない場面では、止まる時間と余裕を考えます。",
+  lesson:"公共空間のロボットは、停止に要る距離と余裕、見通し、混雑や故障を合わせて評価します。安全が確かめられないときの停止と、人が対応する手順を決めます。",
+  scenarios:[
+   {...scenario("模型の試験では、停止に必要な距離が１m、追加の余裕も１mです。角で見えるのは1.5mだけです。どうしますか？",planPublicRobotRisk.observe.choices,[planPublicRobotRisk.observe.answer],"角を曲がる前"),operationTrial:"fpl-workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart-observe"},
+   {...scenario("運行の案内を加えました。開放前と変更が出たときに何を確認しますか？",planPublicRobotRisk.review.choices,[planPublicRobotRisk.review.answer],"人が通る場所での点検"),operationTrial:"fpl-workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

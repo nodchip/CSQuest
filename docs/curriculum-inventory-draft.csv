@@ -3770,13 +3770,13 @@ SPD-SEP/Mobile:学習成果:Non-core:4,SPD,SPD-SEP/Mobile,学習成果,Non-core,
 SPD-SEP/Mobile:学習成果:Non-core:5,SPD,SPD-SEP/Mobile,学習成果,Non-core,5,AI 利用時の倫理・公平性,ゲーム内の代替評価を検証済み,利用条件別の誤りの割合、件数と偏りの調査、訂正・異議申出を扱う,coverage-spd-sep-mobile.md,23,原典照合結果は監査記録参照
 SPD-SEP/Robotics:トピック:Non-core:1,SPD,SPD-SEP/Robotics,トピック,Non-core,1,ロボットのアルゴリズムの公平性・透明性・説明責任,検証済み,条件別失敗、判断に使った情報と説明、変更や問い合わせの担当を区別,coverage-spd-sep-robotics.md,9,原典照合結果は監査記録参照
 SPD-SEP/Robotics:トピック:Non-core:2,SPD,SPD-SEP/Robotics,トピック,Non-core,2,判断における偏りの緩和,検証済み,失敗の多い条件を増やし、止める条件と改良の両方を別のデータで再評価,coverage-spd-sep-robotics.md,10,原典照合結果は監査記録参照
-SPD-SEP/Robotics:トピック:Non-core:3,SPD,SPD-SEP/Robotics,トピック,Non-core,3,公共空間における安全,部分,依頼395で速度・検知・遮蔽の固定模型。実環境の評価は未対応,coverage-spd-sep-robotics.md,11,原典照合結果は監査記録参照
+SPD-SEP/Robotics:トピック:Non-core:3,SPD,SPD-SEP/Robotics,トピック,Non-core,3,公共空間における安全,検証済み,歩行者と経路が重なる所、遮蔽・天候・故障と安全側の停止を調べる,coverage-spd-sep-robotics.md,11,原典照合結果は監査記録参照
 SPD-SEP/Robotics:トピック:Non-core:4,SPD,SPD-SEP/Robotics,トピック,Non-core,4,データ保護法の遵守,未照合,対応例を要照合。,coverage-spd-sep-robotics.md,12,原典照合結果は監査記録参照
 SPD-SEP/Robotics:トピック:Non-core:5,SPD,SPD-SEP/Robotics,トピック,Non-core,5,医療ロボットと患者の同意・信頼,未照合,対応例を要照合。,coverage-spd-sep-robotics.md,13,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:1,SPD,SPD-SEP/Robotics,学習成果,Non-core,1,ロボットの偏りの特定と緩和策,ゲーム内の代替評価を検証済み,見落とし率の差と資料の不足を特定し、未確認の動作を止め、条件を増やして再試験,coverage-spd-sep-robotics.md,19,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:2,SPD,SPD-SEP/Robotics,学習成果,Non-core,2,ロボットの倫理・公平性の評価と改善,ゲーム内の代替評価を検証済み,シャドー試験、条件別の見落とし・不要な停止、残る差と運用を判断,coverage-spd-sep-robotics.md,20,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:3,SPD,SPD-SEP/Robotics,学習成果,Non-core,3,現実のロボットの偏りの分析と対処,ゲーム内の代替評価を検証済み,公刊された実用目的の荷物仕分け方式の偏り監査を読み、観測された差、実験の範囲、保留と独立した評価を選ぶ,coverage-spd-sep-robotics.md,21,原典照合結果は監査記録参照
-SPD-SEP/Robotics:学習成果:Non-core:4,SPD,SPD-SEP/Robotics,学習成果,Non-core,4,公共空間でのリスク評価と安全対策,部分,依頼395で停止距離と遮蔽時の判断を比較。実機のリスク評価は未対応,coverage-spd-sep-robotics.md,22,原典照合結果は監査記録参照
+SPD-SEP/Robotics:学習成果:Non-core:4,SPD,SPD-SEP/Robotics,学習成果,Non-core,4,公共空間でのリスク評価と安全対策,ゲーム内の代替評価を検証済み,決められた停止距離と余裕を比較し、通行制限、表示、係の判断、再評価を選ぶ,coverage-spd-sep-robotics.md,22,原典照合結果は監査記録参照
 SPD-SEP/Robotics:学習成果:Non-core:5,SPD,SPD-SEP/Robotics,学習成果,Non-core,5,医療ロボットへの同意・信頼の影響,未照合,対応例を要照合。,coverage-spd-sep-robotics.md,23,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:1,SPD,SPD-SEP/Web,トピック,Non-core,1,モバイルアプリのプライバシー,検証済み,時刻表の公開と、登録した通知の識別情報の目的・期限を分ける,coverage-spd-sep-web.md,9,原典照合結果は監査記録参照
 SPD-SEP/Web:トピック:Non-core:2,SPD,SPD-SEP/Web,トピック,Non-core,2,包摂性とアクセシビリティ,検証済み,視覚・入力・言語・接続条件で生じる手順上の障壁を検査,coverage-spd-sep-web.md,10,原典照合結果は監査記録参照
