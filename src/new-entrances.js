@@ -1,3 +1,4 @@
+import {criticalHarborAssets} from "./workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals.js";
 import {chainOfCustodyAndExpertEvidence} from "./workshop-document-evidence-custody-from-collection-through-disposal-and-testimony.js";
 import {forensicEvidenceRules} from "./workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records.js";
 import {harborIncidentResponse} from "./workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service.js";
@@ -14386,6 +14387,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("調査工房へ写しを渡し、原本は保管を続けます。何を記録しますか？",chainOfCustodyAndExpertEvidence.observe.choices,[chainOfCustodyAndExpertEvidence.observe.answer],"取得と受渡しの記録"),operationTrial:"fpl-workshop-document-evidence-custody-from-collection-through-disposal-and-testimony-observe"},
    {...scenario("調べた道具の結果は一件の不一致です。説明する場で何を言いますか？",chainOfCustodyAndExpertEvidence.review.choices,[chainOfCustodyAndExpertEvidence.review.answer],"専門家の説明"),operationTrial:"fpl-workshop-document-evidence-custody-from-collection-through-disposal-and-testimony-review"},
+  ]},
+ 'workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals':{region:'workshop',title:"港で守るべき道具と記録を、止まったときの影響から選ぼう",goal:"資産そのものと、それに頼る仕事の影響を比べ、保護と復旧を選びます。",person:'lira',
+  endingAlt:"港では、備品の絵と、通行に必要な灯りや救護の案内を別の係が扱います。灯りを使う設備に、複数の仕事が頼っています。",
+  intro:"港では、備品の絵と、通行に必要な灯りや救護の案内を別の係が扱います。灯りを使う設備に、複数の仕事が頼っています。",
+  lesson:"守る資産を決めるには、その資産に頼る人や仕事と、停止・改変・開示の影響を調べます。依存する基盤や代替手段も含め、必要な性質ごとに保護します。",
+  scenarios:[
+   {...scenario("最初の復旧にどの資産を含めますか？",criticalHarborAssets.observe.choices,[criticalHarborAssets.observe.answer],"港の仕事と依存先"),operationTrial:"fpl-workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals-observe"},
+   {...scenario("灯りの設備と、旅人の名簿では、どんな守りを優先しますか？",criticalHarborAssets.review.choices,[criticalHarborAssets.review.answer],"影響に対応する対策"),operationTrial:"fpl-workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
