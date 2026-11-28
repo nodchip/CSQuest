@@ -1,3 +1,4 @@
+import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
@@ -5608,6 +5609,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-bandit":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"試した回数が少ないと、記録の割合から成功の見込みがまだ分かりにくいことがあります。",run:agentLearningFeedbackCases.bandit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-learning":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"Q学習では、今の報酬と次の状態の価値を使い、見積もりを目標へ少し近づけます。",run:agentLearningFeedbackCases.learning.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-paradigms":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"どんな経験があるかと、学んだ値を何に使うかを確かめます。",run:agentLearningFeedbackCases.paradigms.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-withoutInformation":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"二つの結果をそれぞれの確率で重み付けすると、この条件では遠回りの負担が小さくなります。",run:valueOfInformationAgentCases.withoutInformation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-inspect":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"分かった状態に応じて行動を切り替えられるので、情報に1点払う価値があります。",run:valueOfInformationAgentCases.inspect.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-future":{button:'workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-trial',label:"この判断を試す",success:"状態と行動から次の見込みを使い、いつ何を知っているかで方針を決めます。",run:valueOfInformationAgentCases.future.run,draw:drawNoticeLogicTable},

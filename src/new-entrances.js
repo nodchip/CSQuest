@@ -1,3 +1,4 @@
+import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
 import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
@@ -9863,6 +9864,15 @@ export const newEntrances={
    {...scenario("今ある確率だけでどちらかに決めるなら、平均の負担はどちらが小さいですか？",valueOfInformationAgentCases.withoutInformation.choices,[valueOfInformationAgentCases.withoutInformation.answer],"霧で時間を取られる近道と、決まった遠回りを比べる"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-withoutInformation"},
    {...scenario("1点かけて霧を確かめると、どれだけ負担が変わりますか？",valueOfInformationAgentCases.inspect.choices,[valueOfInformationAgentCases.inspect.answer],"1点の費用で、出発前に霧の有無を確実に確認できる"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-inspect"},
    {...scenario("今日の手が明日の状態を変える場合、方針をどう決めますか？",valueOfInformationAgentCases.future.choices,[valueOfInformationAgentCases.future.answer],"仕事が続き、その日の手が次の選択も変える"),operationTrial:"fpl-workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision-future"},
+  ]},
+ 'workshop-learn-from-the-route-you-chose-before-choosing-again':{region:'workshop',title:"配達の記録から、次に試す道と学ぶ値を選べました",goal:"試さなかった道のことも考え、報酬、次の状態、見本のどれを使う学習か選びましょう。",person:'lira',
+  endingAlt:"市の道に立つ見習いが、色の違う二つの道について、成功の記録を色石で数えています。",
+  intro:"配達人形は道を選び、届いたか調べます。試した道の結果しか分からない場合と、道を選んだ先に別の仕事が続く場合で、学び方を比べます。",
+  lesson:"バンディットでは、今までの成績がよい手を使うか、試行が少ない手を調べるかを選びます。強化学習では、報酬が得られる経過や次の状態を使って、行動の価値を更新します。",
+  scenarios:[
+   {...scenario("二つの道の試行結果から、次に調べる理由があるのはどちらですか？",agentLearningFeedbackCases.bandit.choices,[agentLearningFeedbackCases.bandit.answer],"二つの道を試し、成功した回数を記録する"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-bandit"},
+   {...scenario("今の報酬と次の状態の値を使うと、今回のQはどこまで更新しますか？",agentLearningFeedbackCases.learning.choices,[agentLearningFeedbackCases.learning.answer],"今の点だけでなく、次に選べる手も使って学ぶ"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-learning"},
+   {...scenario("正解の見本や、結果を試して得た報酬を使う方法はどう違いますか？",agentLearningFeedbackCases.paradigms.choices,[agentLearningFeedbackCases.paradigms.answer],"どこから学ぶための手掛かりが来るかを比べる"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-paradigms"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
