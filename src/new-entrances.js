@@ -1,3 +1,4 @@
+import {tokenTrayPrototypePlan} from "./workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time.js";
 import {cadInstancesAndAffinePlacement} from "./workshop-rotate-and-place-an-instance-without-copying-its-cad-shape.js";
 import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
 import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
@@ -11885,6 +11886,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("元のくぼみの中心を回し、そのあと横へ移すとどこになりますか？",cadInstancesAndAffinePlacement.affine.choices,[cadInstancesAndAffinePlacement.affine.answer],"同じ小物入れを別の向きで置く。寸法の単位はmm"),operationTrial:"fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-affine"},
    {...scenario("土台の幅を広げたとき、二つの配置はどこまで変わりますか？",cadInstancesAndAffinePlacement.linked.choices,[cadInstancesAndAffinePlacement.linked.answer],"一つの形を二つの配置から参照するFreeCADの例"),operationTrial:"fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-linked"},
+  ]},
+ 'workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time':{region:'workshop',title:"小物入れを一個試し、材料費と時間の計画を見直そう",goal:"何をどの模型で試すか選び、計画と試作の記録の差を求めます。",person:'lira',
+  endingAlt:"紙の型とくぼみを持つ模型を置き、机に合う大きさを調べる工房",
+  intro:"街で使う同じ小物入れを十個作ります。最初に置き場所と手に取りやすさを試し、材料費や時間を計画します。",
+  lesson:"試作は、まだ確かめていない条件を、小さく早く調べるために行います。大きさ、使い方、強さでは試せる模型が違います。製作の計画と結果で、材料の量、費用、準備と加工の時間、寸法を同じ項目で比べ、違った理由を次に反映します。",
+  scenarios:[
+   {...scenario("十個を作る前に、どんな形で何を試しますか？",tokenTrayPrototypePlan.prototype.choices,[tokenTrayPrototypePlan.prototype.answer],"名札用の小物を入れる台を十個作る前に試作する"),operationTrial:"fpl-workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time-prototype"},
+   {...scenario("最初の材料費と時間は、試作後の例でどれだけ変わりましたか？",tokenTrayPrototypePlan.compare.choices,[tokenTrayPrototypePlan.compare.answer],"工房の試作記録の例。材料は１gあたり５円として比較する"),operationTrial:"fpl-workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
