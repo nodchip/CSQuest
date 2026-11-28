@@ -1,3 +1,4 @@
+import {clothTransformComparison} from "./workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns.js";
 import {imageRedundancyPacking} from "./workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook.js";
 import {repairMosaicBoundary} from "./workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem.js";
 import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
@@ -11803,6 +11804,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ色が続く二つの列で、回数を使う方法はいつ短くなりますか？",imageRedundancyPacking.runs.choices,[imageRedundancyPacking.runs.answer],"並んだ８画素。色はＡ、Ｂ、Ｃ、Ｄの４種類"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-runs"},
    {...scenario("色の回数と符号の長さを掛け合わせると、本体は何ビットですか？",imageRedundancyPacking.huffman.choices,[imageRedundancyPacking.huffman.answer],"色の頻度から短い符号を作る"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-huffman"},
+  ]},
+ 'workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns':{region:'workshop',title:"三つの変換で、布の模様がどの成分に現れるか比べよう",goal:"余弦の大きさ、段階ごとの差、周期的な波を別々に計算します。",person:'lira',
+  endingAlt:"大きな織り目と細かな織り目を別々に見せる布の工房",
+  intro:"工房の布を届けるため、各点の明度をそのまま持つ代わりに、模様の成分へ変換します。",
+  lesson:"DCTは余弦の基底で模様を表し、平らな領域の値を少数の係数にまとめられます。Haarウェーブレットは隣の平均と差を尺度ごとに並べます。離散フーリエ変換は周期的な複素波を使います。変換しただけでは情報は減らず、係数を丸めたり短い符号にまとめたりして圧縮に使います。",
+  scenarios:[
+   {...scenario("上が明るい２×２の絵で、DCTの平均と縦・横の成分を求めます。",clothTransformComparison.cosine.choices,[clothTransformComparison.cosine.answer],"正規直交の２次元DCT。上の行は4・4、下の行は0・0"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-cosine"},
+   {...scenario("二つずつ平均と差を取ると、細かい変化と大きい変化にどんな値が出ますか？",clothTransformComparison.haar.choices,[clothTransformComparison.haar.answer],"四つ並んだ画素4、4、0、0を、対ごとにまとめる"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-haar"},
+   {...scenario("余弦の四点をフーリエ変換すると、どんな成分が残りますか？",clothTransformComparison.fourier.choices,[clothTransformComparison.fourier.answer],"周期を仮定する４点の離散フーリエ変換"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-fourier"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

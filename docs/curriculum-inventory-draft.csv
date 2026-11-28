@@ -1675,7 +1675,7 @@ GIT-Image:トピック:KA Core:4c,GIT,GIT-Image,トピック,KA Core,4c,Wiener �
 GIT-Image:トピック:KA Core:5,GIT,GIT-Image,トピック,KA Core,5,画像の符号化,部分,110・175・221・811〜813の固定例。実画像の符号化、一般の変換や耐性は未評価。,coverage-git-image.md,26,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:5a,GIT,GIT-Image,トピック,KA Core,5a,冗長性,検証済み,色の並びと頻度を分け、連長や頻出値の圧縮に使える性質を判断する,coverage-git-image.md,27,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5b,GIT,GIT-Image,トピック,KA Core,5b,圧縮,検証済み,接頭語の重ならないハフマン符号の長さを数え、固定長とメタデータ込みの費用を比べる,coverage-git-image.md,28,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:5c,GIT,GIT-Image,トピック,KA Core,5c,DCT・ウェーブレット・フーリエ変換,部分,175・808で離散フーリエ変換、811で２×２画像の DCT と４画素列の２段階 Haar 変換。一般の画像や他のウェーブレットは未評価。,coverage-git-image.md,29,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:5c,GIT,GIT-Image,トピック,KA Core,5c,DCT・ウェーブレット・フーリエ変換,検証済み,同じ小さな模様を余弦の直交基底、Haarの尺度、離散フーリエの周期と共役で比較する,coverage-git-image.md,29,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5d,GIT,GIT-Image,トピック,KA Core,5d,ナイキストの定理,部分,221で標本化の固定例、724で１行の縞の間引きと平均を比較。一般の標本化定理や２次元画像全体は未評価。,coverage-git-image.md,30,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5e,GIT,GIT-Image,トピック,KA Core,5e,透かし,部分,813で最下位ビットの印、１画素の変更、量子化、別画像への同じ印を比較。一般の方式・耐性・実画像は未評価。,coverage-git-image.md,31,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:6,GIT,GIT-Image,トピック,KA Core,6,深層学習との関連,部分,661で一次元の窓とプーリング、458で復元模型。実画像・２次元 CNN の学習は未評価。,coverage-git-image.md,32,原典照合結果は監査記録参照
