@@ -1,3 +1,4 @@
+import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
@@ -5690,6 +5691,16 @@ export const newEntrances={
    {...sequence("荷車が着いてから戸を閉じるまで、順にどの操作が必要ですか？",workshopGateThroughOneShiftTrials.journey.choices,workshopGateThroughOneShiftTrials.journey.answer,"通路が安全だと分かってから荷車を通します。"),operationTrial:"fpl-workshop-gate-through-one-shift-journey"},
    {...scenario("「安全を確認する」入力は、どの状態で通行許可に変わりますか？",workshopGateThroughOneShiftTrials.alternative.choices,[workshopGateThroughOneShiftTrials.alternative.answer],"同じ入力で、今いる状態を変えてみます。"),operationTrial:"fpl-workshop-gate-through-one-shift-alternative"},
    {...scenario("障害物があり、次にまた荷車が来ました。いつ緑に変わりますか？",workshopGateThroughOneShiftTrials.repairs.choices,[workshopGateThroughOneShiftTrials.repairs.answer],"最初の到着から、列の出来事を一つずつ規則に当てはめます。"),operationTrial:"fpl-workshop-gate-through-one-shift-repairs"},
+  ]},
+ 'workshop-one-state-from-many-trails':{region:'workshop',title:"分かれる道を、印ごとに行き先が一つの表にする",goal:"二つの印を読み、最後が赤・青のときだけ仕掛けを開こう。",person:'lira',
+  endingAlt:"工房の仲間が、分かれる道を持つ仕掛けと一枚の案内表を使う仕掛けを動かす。",
+  intro:"仕掛けに赤と青の印を順に入れると、最後の二つが赤・青のときだけ扉が開きます。赤で行き先が分かれる仕掛けを、一つの印で次の行き先が一つ決まる表に直してください。途中で終に着く道があっても、すべて読むまで待ちます。",
+  lesson:"有限状態機械には、ある状態と入力から複数の道が出る非決定性有限オートマトン（NFA）と、次の状態が一つに決まる決定性有限オートマトン（DFA）があります。NFAの候補の組をDFAの一状態として扱うと、一文字ずつ同じ可能性をたどれます。最後の組に受理状態が含まれるときに受理します。",
+  scenarios:[
+   {...scenario("始から赤を読んだとき、どの行き先を残しますか？",workshopOneStateFromManyTrailsTrials.branching.choices,[workshopOneStateFromManyTrailsTrials.branching.answer],"後から青が来る場合と、さらに赤が来る場合を考えます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-branching"},
+   {...scenario("今の候補が始と赤のとき、青を読んだ次の組は何ですか？",workshopOneStateFromManyTrailsTrials.deterministic.choices,[workshopOneStateFromManyTrailsTrials.deterministic.answer],"候補ごとに青の行き先を調べ、合わせます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-deterministic"},
+   {...scenario("赤・青・赤の列を読んだとき、どの時点で開くかを決めますか？",workshopOneStateFromManyTrailsTrials.sequences.choices,[workshopOneStateFromManyTrailsTrials.sequences.answer],"最後を読み終えた後に受理の場所があるか見ます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-sequences"},
+   {...scenario("前の仕掛けと同じ判定になるか、どう確かめますか？",workshopOneStateFromManyTrailsTrials.checks.choices,[workshopOneStateFromManyTrailsTrials.checks.answer],"何通り試したかと、次の組を作る決まりを見ます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-checks"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

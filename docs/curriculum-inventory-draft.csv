@@ -3487,7 +3487,7 @@ SF-Foundations:トピック:CS Core:1,SF,SF-Foundations,トピック,CS Core,1,�
 SF-Foundations:トピック:CS Core:2,SF,SF-Foundations,トピック,CS Core,2,論理ゲート、論理式、簡単化,検証済み,許可と操作のゲート式の共通項をくくり、元の式と短い式の出力を全8入力で照合する。,coverage-sf-foundations.md,10,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:3,SF,SF-Foundations,トピック,CS Core,3,クロック、状態、順序,検証済み,立上りで入力を取る波形に相当する表と、同じ合図で古い二値から両方を更新するカウンターを追う。,coverage-sf-foundations.md,11,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:4,SF,SF-Foundations,トピック,CS Core,4,初期・終端を含む状態と遷移,検証済み,一勤務の初期・終端、条件の違う二状態の同じ表示、定義された遷移と他入力での保持を扱う。,coverage-sf-foundations.md,12,原典照合結果は監査記録参照
-SF-Foundations:トピック:CS Core:5,SF,SF-Foundations,トピック,CS Core,5,有限状態機械、NFA と DFA,部分,依頼561で NFA の候補集合から DFA の遷移を構築。一般の構築と他の機械は未評価。,coverage-sf-foundations.md,13,原典照合結果は監査記録参照
+SF-Foundations:トピック:CS Core:5,SF,SF-Foundations,トピック,CS Core,5,有限状態機械、NFA と DFA,検証済み,末尾で印を判定するNFA、候補集合によるDFAの遷移と受理、短い全127列を実行して元の末尾条件と比較する。,coverage-sf-foundations.md,13,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:6,SF,SF-Foundations,トピック,CS Core,6,組合せ・順序論理、レジスタ、メモリ,検証済み,組合せ回路の出力、立上りで取り込むビット、番地で選んで書くレジスターの組を比較する。,coverage-sf-foundations.md,14,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:7,SF,SF-Foundations,トピック,CS Core,7,状態機械としての計算機とネットワークプロトコル,部分,依頼73の命令処理と263の番号付き伝令。一般の計算機・実プロトコルは未評価。,coverage-sf-foundations.md,15,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:8,SF,SF-Foundations,トピック,CS Core,8,逐次処理と並列処理,部分,依頼130・254で固定の仕事を比較。一般の実行は未評価。,coverage-sf-foundations.md,16,原典照合結果は監査記録参照

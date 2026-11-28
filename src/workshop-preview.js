@@ -1,3 +1,4 @@
+import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
@@ -5211,6 +5212,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-one-state-from-many-trails-branching":{button:'workshop-one-state-from-many-trails-trial',label:"赤の後の候補をすべて残す",success:"分かれた道をどちらも残せました。",run:workshopOneStateFromManyTrailsTrials.branching.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-state-from-many-trails-deterministic":{button:'workshop-one-state-from-many-trails-trial',label:"候補の組の次の行き先を決める",success:"一種類の印で次の組を一つに決めました。",run:workshopOneStateFromManyTrailsTrials.deterministic.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-state-from-many-trails-sequences":{button:'workshop-one-state-from-many-trails-trial',label:"印の順を追い、最後の組を調べる",success:"最後まで読んで判定を出しました。",run:workshopOneStateFromManyTrailsTrials.sequences.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-state-from-many-trails-checks":{button:'workshop-one-state-from-many-trails-trial',label:"列の結果と一文字ごとの規則を照合する",success:"表の結果と元の条件が一致しました。",run:workshopOneStateFromManyTrailsTrials.checks.run,draw:drawNoticeLogicTable},
  "fpl-workshop-gate-through-one-shift-configuration":{button:'workshop-gate-through-one-shift-trial',label:"始めと終わりを含めて状態を決める",success:"入口の仕事を状態に分けました。",run:workshopGateThroughOneShiftTrials.configuration.run,draw:drawNoticeLogicTable},
  "fpl-workshop-gate-through-one-shift-journey":{button:'workshop-gate-through-one-shift-trial',label:"通過に必要な遷移を順に並べる",success:"一回の通過に必要な規則を組みました。",run:workshopGateThroughOneShiftTrials.journey.run,draw:drawNoticeLogicTable},
  "fpl-workshop-gate-through-one-shift-alternative":{button:'workshop-gate-through-one-shift-trial',label:"現在の状態ごとの次を比べる",success:"入力と現在の状態の両方を使えました。",run:workshopGateThroughOneShiftTrials.alternative.run,draw:drawNoticeLogicTable},
