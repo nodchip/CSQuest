@@ -1,3 +1,4 @@
+import {batchingThroughputAndCommunication} from "./workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js";
 import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
 import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
 import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
@@ -8489,6 +8490,15 @@ export const newEntrances={
    {...scenario("二人が先に空きだけを確かめました。後で両方が置いた結果から何が分かりますか？",generatedScheduleChecks.trace.choices,[generatedScheduleChecks.trace.answer],"誰が確認したかと実際の件数を見ます。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-trace"},
    {...scenario("二人の操作を入れ替えて試します。どのような方法にしますか？",generatedScheduleChecks.generate.choices,[generatedScheduleChecks.generate.answer],"同じ人の操作の順は守ります。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-generate"},
    {...scenario("失敗した順を見つけました。修正の前後でどう活用しますか？",generatedScheduleChecks.repeat.choices,[generatedScheduleChecks.repeat.answer],"後も同じ試験を実行できるようにします。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-repeat"},
+  ]},
+ 'workshop-send-the-same-jobs-in-smaller-or-larger-bundles':{region:'workshop',title:"仕事の束を比べ、受け渡しを効率よくできました",goal:"送る回数、全体の時間、最初の返答を一つずつ比べよう。",person:'lira',
+  endingAlt:"一枚ずつ運ぶ係と束を運ぶ係から、届いた結果を確認する工房の担当者。",
+  intro:"同じ256件の計算を、1件ずつ送る方法と16件ずつ送る方法で比べます。どの値を見れば、待ちが減ったといえるでしょう。",
+  lesson:"同じ件数を処理した二つの方式は、合計を時間で割って処理量を比べられます。通信の回数を減らすために束にする方法があります。通信量、待ちや最初に結果が届く時刻、大きな束を保持する資源を分けて調べ、変えた条件でまた測ります。",
+  scenarios:[
+   {...scenario("256件を送ります。16件ずつにまとめても変わらない確認は何ですか？",batchingThroughputAndCommunication.batches.choices,[batchingThroughputAndCommunication.batches.answer],"何をいくつ送るかと、何件の答えが戻るか調べます。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-batches"},
+   {...scenario("一回目の測定から、どんな比較ができますか？",batchingThroughputAndCommunication.measure.choices,[batchingThroughputAndCommunication.measure.answer],"同じ件数で、全体と最初の時刻を別々に見ます。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-measure"},
+   {...scenario("日によって仕事が少しずつ来ます。束の大きさはどう決めますか？",batchingThroughputAndCommunication.fix.choices,[batchingThroughputAndCommunication.fix.answer],"送る回数だけでなく、集まるまでの待ちにも注意します。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-fix"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

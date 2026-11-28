@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {batchingThroughputAndCommunication} from '../src/workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js';
+import {newEntrances,checkNewEntrance} from '../src/new-entrances.js';
+import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
+import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js';
+
+test('各場面の根拠と選択結果を照合する',()=>{
+ const trials=batchingThroughputAndCommunication;
+ assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2]);
+ assert.deepEqual(trials.batches.run([trials.batches.answer].flat()).plot.rows.map(r=>r[2]),["256","256","全件が一致"]);
+ assert.deepEqual(trials.measure.run([trials.measure.answer].flat()).plot.rows.map(r=>r[3]),["6.58 ms","2.22 ms"]);
+ assert.deepEqual(trials.fix.run([trials.fix.answer].flat()).plot.rows.map(r=>r[1]),["総処理量、待ち、送付と返答の回数","最初の札を貯める時間、遅い人の応答","束の容量、局所性、他の仕事との競合"]);
+});
+
+test('依頼の開放条件とゲームの全判定を照合する',()=>{
+ const id='workshop-send-the-same-jobs-in-smaller-or-larger-bundles';
+ const visible=done=>unlockedQuestGroups(workshopQuestGroups(done,true,true),questGroupPlans.workshop,done).find(group=>group.id==='test-the-workshops-parallel-designs')?.available.includes(id)??false;
+ assert.equal(visible(["workshop-estimate-workbench-space-before-running-the-jobs"]),false);
+ assert.equal(visible(["workshop-generate-orders-that-might-overfill-the-waiting-shelf"]),true);
+ assert.equal(newEntrances[id].scenarios.length,3);
+ Object.values(batchingThroughputAndCommunication).forEach((trial,i)=>{
+  const answer=Array.isArray(trial.answer)?trial.answer:[trial.answer];
+  assert.equal(trial.run(answer).ok,true);
+  for(const choice of [answer,[],[0],[1],[2],[3],answer.slice(1),[...answer].reverse(),[answer[0],answer[0]]]){
+   assert.equal(trial.run(choice).ok,checkNewEntrance(id,i,choice),'判定の不一致');
+  }
+ });
+});
