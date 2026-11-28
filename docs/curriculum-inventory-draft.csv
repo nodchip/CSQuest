@@ -373,10 +373,10 @@ AI-Robotics:トピック:Non-core:13,AI,AI-Robotics,トピック,Non-core,13,複
 AI-Robotics:トピック:Non-core:14,AI,AI-Robotics,トピック,Non-core,14,人とロボットの相互作用,部分,1273・1276で距離と会話の固定例。実機や実利用者との協働は未評価。,coverage-ai-robotics.md,28,原典照合結果は監査記録参照・親子重複候補
 AI-Robotics:トピック:Non-core:14a,AI,AI-Robotics,トピック,Non-core,14a,人とロボットの共同空間,検証済み,一次元の相対移動と停止後の確認を判断,coverage-ai-robotics.md,29,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:14b,AI,AI-Robotics,トピック,Non-core,14b,人とのチーム・物理的相互作用,検証済み,共搬送で力の変化、本人の停止権限と再開確認を選ぶ,coverage-ai-robotics.md,30,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:14c,AI,AI-Robotics,トピック,Non-core,14c,社会的支援ロボット,部分,1276で３つの架空の会話を操作し、本人の希望に合わせた案内と中止を選ぶ。実機・利用者研究や支援効果は未評価。,coverage-ai-robotics.md,31,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:14d,AI,AI-Robotics,トピック,Non-core,14d,移動・作業・目標の予測,部分,1274で２目的と１回の動きから目的の見込みを更新し、架空の損失で確認と手助けを比較。実際の人の意図、連続軌跡や行動の予測は未評価。,coverage-ai-robotics.md,32,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:14c,AI,AI-Robotics,トピック,Non-core,14c,社会的支援ロボット,検証済み,本人の希望、支援の形と再確認・停止を選ぶ,coverage-ai-robotics.md,31,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:14d,AI,AI-Robotics,トピック,Non-core,14d,移動・作業・目標の予測,検証済み,一歩と事前確率で目標見込みを更新し、意図の確認と分ける,coverage-ai-robotics.md,32,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:14e,AI,AI-Robotics,トピック,Non-core,14e,協働と通信,検証済み,言語・非言語と明示・暗黙を別軸で判定,coverage-ai-robotics.md,33,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:14f,AI,AI-Robotics,トピック,Non-core,14f,信頼,部分,1277で乾いた荷札４件と濡れた３件の固定例について、提案に任せる・確認する方法と誤配送を比較。実利用者の信頼・実機の誤り率は未評価。,coverage-ai-robotics.md,34,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:14f,AI,AI-Robotics,トピック,Non-core,14f,信頼,検証済み,条件別の誤りを読み、支援に委ねる範囲を見直す,coverage-ai-robotics.md,34,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15,AI,AI-Robotics,トピック,Non-core,15,応用と社会・経済・倫理,部分,1275・1278・1279で研究と架空の条件を扱う。社会的影響や法的責任全般は未評価。,coverage-ai-robotics.md,35,原典照合結果は監査記録参照・親子重複候補
 AI-Robotics:トピック:Non-core:15a,AI,AI-Robotics,トピック,Non-core,15a,社会・経済・就労,部分,1275で米国の産業用ロボットと労働市場に関する実研究の地域・全国推定と単位を比較。異なる時代・国・技術や社会的影響全般は未評価。,coverage-ai-robotics.md,36,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15b,AI,AI-Robotics,トピック,Non-core,15b,倫理・プライバシー,部分,1278で家庭内の架空の人形の画像撮影・保存、距離センサー由来の地図、記録を望まない来客に対する停止・消去を操作。実ロボット・他の倫理課題は未評価。,coverage-ai-robotics.md,37,原典照合結果は監査記録参照

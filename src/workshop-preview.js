@@ -1,3 +1,4 @@
+import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
@@ -5643,6 +5644,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-assist":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"社会的に支援するロボットでは、本人が希望する支援の形・ペース・中止を決められるようにします。",run:WorkshopAssistiveTrust.assist.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-infer":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"動きから目標を推定できても、目標や支援への希望が確定するわけではありません。観測前の見込みと観測を合わせて考えます。",run:WorkshopAssistiveTrust.infer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trust":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"信頼の置き方は、どの条件でどんな誤りが起きるかに合わせます。変わった条件では人が確かめ、任せる範囲を更新できます。",run:WorkshopAssistiveTrust.trust.run,draw:drawNoticeLogicTable},
  "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-space":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"止まるまでに人も進むので、双方の移動を数えます。人形が止まったあとにも、人の動きは変わり得ます。",run:HumanRobotWorkshopCarry.space.run,draw:drawNoticeLogicTable},
  "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-signals":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"決めて伝えた合図なら、言葉でも札でも明示できます。こちらが推測して読む動きは、本人が伝えた決定と分けます。",run:HumanRobotWorkshopCarry.signals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-compare":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"人と同じ物を持つと、体の動きや受け取る力にも影響します。時刻の調整に加え、双方が理解した合図と停止を使います。",run:HumanRobotWorkshopCarry.compare.run,draw:drawNoticeLogicTable},

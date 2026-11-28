@@ -1,3 +1,4 @@
+import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
@@ -10215,6 +10216,15 @@ export const newEntrances={
    {...scenario("止まるまでは互いにどれだけ近づきますか？",HumanRobotWorkshopCarry.space.choices,[HumanRobotWorkshopCarry.space.answer],"作業通路で人と人形が互いに近づく"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-space"},
    {...scenario("三つの合図はどう読み分けますか？",HumanRobotWorkshopCarry.signals.choices,[HumanRobotWorkshopCarry.signals.answer],"大きな布を二人で運ぶ合図"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-signals"},
    {...scenario("二台の人形同士の予約と、人と運ぶときの違いは何ですか？",HumanRobotWorkshopCarry.compare.choices,[HumanRobotWorkshopCarry.compare.answer],"二台の人形で運ぶ場合と比べる"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-compare"},
+  ]},
+ 'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer':{region:'workshop',title:"本人に聞き、任せる範囲を調整した",goal:"支援の方法を尋ね、目的の推定と本人の希望を区別し、任せる条件を見直してください。",person:'lira',
+  endingAlt:"絵札を見せる案内人形が、読み手に休憩するか尋ねる静かな場面",
+  intro:"案内人形が、人の希望や動きから仕事を手伝います。少し見ただけで決めつけないよう、聞き方と任せ方を整えます。",
+  lesson:"社会的支援では、本人の希望を聞き、変わったら本人が止められるようにします。動きから推定した目的と本人が伝えた意図を分け、使う条件に合わせて信頼の置き方を変えます。",
+  scenarios:[
+   {...scenario("希望が変わったとき、案内をどうしますか？",WorkshopAssistiveTrust.assist.choices,[WorkshopAssistiveTrust.assist.answer],"案内をいつでも止められる席"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-assist"},
+   {...scenario("同じ一歩から、相手の目的はどこまで分かりますか？",WorkshopAssistiveTrust.infer.choices,[WorkshopAssistiveTrust.infer.answer],"棚に近づく人がどちらへ行くか"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-infer"},
+   {...scenario("札が濡れた日には、人形にどこまで任せますか？",WorkshopAssistiveTrust.trust.choices,[WorkshopAssistiveTrust.trust.answer],"札が変わった日に任せ方を決める"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trust"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
