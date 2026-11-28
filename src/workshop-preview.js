@@ -1,3 +1,4 @@
+import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
 import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
 import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
@@ -5560,6 +5561,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"運用した例でも、何を予測するか、対象地域や届ける相手によって役立つ条件は変わります。",run:forecastSystemImpactCases.growth.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-effects":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"全体の成績に加え、どの地区で役立ち、どこに別の支援がいるか見ます。",run:forecastSystemImpactCases.effects.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-governance":{button:'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-trial',label:"この判断を試す",success:"誤りや不明な出どころに気づいたとき、確認し直して止められる仕組みが必要です。",run:forecastSystemImpactCases.governance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-components":{button:'workshop-leave-enough-room-for-the-little-cart-to-stop-trial',label:"この判断を試す",success:"環境を測る部品、どう動くかの模型、力を加える部品を区別します。",run:embodiedCartFeedbackCases.components.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-motion":{button:'workshop-leave-enough-room-for-the-little-cart-to-stop-trial',label:"この判断を試す",success:"反応の間と減速中の距離を合わせ、物までの距離に収まるか確かめます。",run:embodiedCartFeedbackCases.motion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-loop":{button:'workshop-leave-enough-room-for-the-little-cart-to-stop-trial',label:"この判断を試す",success:"観測、判断、動作、次の観測を繰り返すことが、身体を持つ主体の行動につながります。",run:embodiedCartFeedbackCases.loop.run,draw:drawNoticeLogicTable},

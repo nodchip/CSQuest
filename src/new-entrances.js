@@ -1,3 +1,4 @@
+import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
 import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
 import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
@@ -9377,6 +9378,15 @@ export const newEntrances={
    {...scenario("荷車のセンサー、動力学、動作器はそれぞれ何に当たりますか？",embodiedCartFeedbackCases.components.choices,[embodiedCartFeedbackCases.components.answer],"小さな運搬人形に、近づく物を見つけて止まる仕組みをつける"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-components"},
    {...scenario("前方2 mで物を見つけたら、二つの速さでどう違いますか？",embodiedCartFeedbackCases.motion.choices,[embodiedCartFeedbackCases.motion.answer],"止まる指示から実際に止まるまでの距離を比べる"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-motion"},
    {...scenario("路面や視界が変わったら、何を観測し直しますか？",embodiedCartFeedbackCases.loop.choices,[embodiedCartFeedbackCases.loop.answer],"人形が進んだあと、また前を見て動きを選ぶ"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-loop"},
+  ]},
+ 'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port':{region:'workshop',title:"港と山の両方で予報を使う条件を整理できました",goal:"予報の導入条件、費用と便益、影響の違いと安全な運用を選びましょう。",person:'lira',
+  endingAlt:"港の案内所で、予報を受け取った係と住民がそれぞれの作業机で知らせを確認しています。",
+  intro:"港と山の係が予報を活用したいと考えています。実際に機械学習の予報を導入した記録を読み、町で誰のどんな仕事が変わるか、予報が誤ったとき何をするかを考えます。",
+  lesson:"AIの応用が広がると、計算や確認の費用、知らせを受け取る機会、誤った判断の影響が場所や人によって変わります。情報源の確認と、運用中に対応できる担当を用意します。",
+  scenarios:[
+   {...scenario("実際に予報を運用した記録から、新しい町で使うために何を考えますか？",forecastSystemImpactCases.growth.choices,[forecastSystemImpactCases.growth.answer],"運用を始めた天気予報の記録から、町で使う場面を考える"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth"},
+   {...scenario("同じ仕組みを港と山で使うとき、何を測って影響を比べますか？",forecastSystemImpactCases.effects.choices,[forecastSystemImpactCases.effects.answer],"港と山の両方で予報を使う費用と便益を見積もる"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-effects"},
+   {...scenario("予報の入力や結果に疑いが生じたら、誰が何を確かめますか？",forecastSystemImpactCases.governance.choices,[forecastSystemImpactCases.governance.answer],"誤った予報や、出どころが確認できない情報が来る"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-governance"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
