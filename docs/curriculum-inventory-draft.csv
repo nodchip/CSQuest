@@ -1940,7 +1940,7 @@ HCI-Accessibility:トピック:CS Core:4a,HCI,HCI-Accessibility,トピック,CS 
 HCI-Accessibility:トピック:CS Core:5,HCI,HCI-Accessibility,トピック,CS Core,5,ユニバーサルデザイン,検証済み,公平な用件、情報・力・届く範囲・調整を比較,coverage-hci-accessibility.md,18,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:6,HCI,HCI-Accessibility,トピック,KA Core,6,障害と社会の背景,部分,状況・国際的観点・態度は子を参照。背景全般は未評価。,coverage-hci-accessibility.md,19,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:6a,HCI,HCI-Accessibility,トピック,KA Core,6a,永続・一時・状況的な障害,検証済み,３条件と共通の壁、方法の違いを識別,coverage-hci-accessibility.md,20,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:KA Core:6b,HCI,HCI-Accessibility,トピック,KA Core,6b,障害の国際的観点,未照合,国・文化別の検討が必要。,coverage-hci-accessibility.md,21,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:KA Core:6b,HCI,HCI-Accessibility,トピック,KA Core,6b,障害の国際的観点,検証済み,条約の原則と地域の制度、翻訳、通信や費用を区別,coverage-hci-accessibility.md,21,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:6c,HCI,HCI-Accessibility,トピック,KA Core,6c,障害者への態度,検証済み,本人の選択と過保護・画一的な判断を区別,coverage-hci-accessibility.md,22,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:7,HCI,HCI-Accessibility,トピック,KA Core,7,包括性を支える技法,部分,UX と開発実践の固定例は子を参照。実際の調査・開発は未評価。,coverage-hci-accessibility.md,23,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:7a,HCI,HCI-Accessibility,トピック,KA Core,7a,UX 設計と調査,部分,793 は架空の利用者の障壁を観察し、試作品を修正して再評価。実際の調査は行わない。,coverage-hci-accessibility.md,24,原典照合結果は監査記録参照
@@ -1952,10 +1952,10 @@ HCI-Accessibility:トピック:KA Core:9a,HCI,HCI-Accessibility,トピック,KA 
 HCI-Accessibility:トピック:KA Core:9b,HCI,HCI-Accessibility,トピック,KA Core,9b,広い影響を考えた設計,部分,575 は複数条件への利益を検討。影響全般は未評価。,coverage-hci-accessibility.md,30,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:Non-core:10,HCI,HCI-Accessibility,トピック,Non-core,10,障害に関する背景,部分,思い込みの問い直しと障害学は子を参照。障害学は未照合。,coverage-hci-accessibility.md,31,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:Non-core:10a,HCI,HCI-Accessibility,トピック,Non-core,10a,思い込みの問い直し,検証済み,理由を人に帰さず、環境と運用を調べる案を選ぶ,coverage-hci-accessibility.md,32,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:Non-core:10b,HCI,HCI-Accessibility,トピック,Non-core,10b,障害学,未照合,理論と当事者の観点の照合が必要。,coverage-hci-accessibility.md,33,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:Non-core:10b,HCI,HCI-Accessibility,トピック,Non-core,10b,障害学,検証済み,個人の経験を尊重し、制度と道具が作る障壁を説明,coverage-hci-accessibility.md,33,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:Non-core:11,HCI,HCI-Accessibility,トピック,Non-core,11,包摂の投資対効果,部分,793 で作業時間の仮定と期間を変えた単純な収支を比較。実測、全利益や一般の投資判断は未評価。,coverage-hci-accessibility.md,34,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:Non-core:12,HCI,HCI-Accessibility,トピック,Non-core,12,利用者に配慮した包括的設計,部分,793 で参加方法の希望を聞き、３つの固定場面で調整を選ぶ。実際の協働と枠組み全体は未評価。,coverage-hci-accessibility.md,35,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:Non-core:13,HCI,HCI-Accessibility,トピック,Non-core,13,HCI の批判的アプローチ,未照合,包摂などを含む批判的検討が必要。,coverage-hci-accessibility.md,36,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:Non-core:13,HCI,HCI-Accessibility,トピック,Non-core,13,HCI の批判的アプローチ,検証済み,想定利用者と意思決定・負担の偏りを問い直す,coverage-hci-accessibility.md,36,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:1,HCI,HCI-Accessibility,学習成果,CS Core,1,障壁と対応する支援技術の特定,ゲーム内の代替評価を検証済み,固定の３障壁から対応する支援技術と確認方法を選ぶ,coverage-hci-accessibility.md,42,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:2,HCI,HCI-Accessibility,学習成果,CS Core,2,包括的設計の適切な方法を識別,部分,793 で参加と反復を選ぶ。能力に基づく設計等の比較は未評価。,coverage-hci-accessibility.md,43,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:3,HCI,HCI-Accessibility,学習成果,CS Core,3,ソフトウェア指針の理解,ゲーム内の代替評価を検証済み,キーによる動作、可視焦点、名前や状態の検証を分類,coverage-hci-accessibility.md,44,原典照合結果は監査記録参照

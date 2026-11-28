@@ -1,3 +1,4 @@
+import {rightsAndCriticalDesignPerspectives} from "./workshop-compare-rights-settings-and-participation-across-villages.js";
 import {questionGateAccessibilityAssumptions} from "./workshop-question-assumptions-about-who-needs-an-accessible-gate.js";
 import {inspectAccessibleGateControl} from "./workshop-inspect-a-keyboard-operated-gate-control-against-web-standards.js";
 import {visualAudioTouchGateWarning} from "./workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning.js";
@@ -12330,6 +12331,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ戸でも使いづらい理由が違うとき、どう調べますか？",questionGateAccessibilityAssumptions.observe.choices,[questionGateAccessibilityAssumptions.observe.answer],"戸を開けづらいと話した三人"),operationTrial:"fpl-workshop-question-assumptions-about-who-needs-an-accessible-gate-observe"},
    {...scenario("付き添いを前提にしていた工房の設計を、何から見直しますか？",questionGateAccessibilityAssumptions.review.choices,[questionGateAccessibilityAssumptions.review.answer],"工房が出した理由を検討する"),operationTrial:"fpl-workshop-question-assumptions-about-who-needs-an-accessible-gate-review"},
+  ]},
+ 'workshop-compare-rights-settings-and-participation-across-villages':{region:'workshop',title:"村ごとに違う制度と、案内を使えない理由を調べよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"道の案内を水晶だけで出す計画を、いくつかの村が検討します。制度、環境、誰が決めているかを比べます。",
+  intro:"道の案内を水晶だけで出す計画を、いくつかの村が検討します。制度、環境、誰が決めているかを比べます。",
+  lesson:"障害学では個人の経験に加え、環境や制度が参加を妨げる仕組みを調べます。HCIの批判的な検討では、誰を利用者として想定し、誰が意思決定に参加できているかを問います。国際的な原則と、各地域の制度や当事者の経験は分けて理解します。",
+  scenarios:[
+   {...scenario("共通の権利の観点と、地域ごとの違いをどう考えますか？",rightsAndCriticalDesignPerspectives.observe.choices,[rightsAndCriticalDesignPerspectives.observe.answer],"アクセシビリティを考える観点"),operationTrial:"fpl-workshop-compare-rights-settings-and-participation-across-villages-observe"},
+   {...scenario("技術が使える人の範囲について、どんな前提を問い直しますか？",rightsAndCriticalDesignPerspectives.review.choices,[rightsAndCriticalDesignPerspectives.review.answer],"技術を使える人の範囲を決めるのは誰か"),operationTrial:"fpl-workshop-compare-rights-settings-and-participation-across-villages-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
