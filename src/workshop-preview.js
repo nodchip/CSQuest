@@ -1,3 +1,4 @@
+import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
 import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
 import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
@@ -5462,6 +5463,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-end-the-other-calculations-after-a-number-error-failure":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"失敗の情報を他の活動へ伝える",success:"間違った組の結果として確定することを避けられました。",run:coordinatedNumericalFailure.failure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-end-the-other-calculations-after-a-number-error-cleanup":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"終了まで待って例外を処理する",success:"残る作業が終わった所で例外を扱えました。",run:coordinatedNumericalFailure.cleanup.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-end-the-other-calculations-after-a-number-error-detection":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"例外、遅延、停止を区別する",success:"確認できた範囲から次の処理を決められました。",run:coordinatedNumericalFailure.detection.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-four-lanterns-through-three-workbenches-pipeline":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"進められる工程へ別の組を流す",success:"二つの台を使って同時に進められました。",run:pipelineAndNestedWork.pipeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-four-lanterns-through-three-workbenches-time":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"段階の速さから全体の完了を求める",success:"四組目の終わる時刻を求められました。",run:pipelineAndNestedWork.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-four-lanterns-through-three-workbenches-nested":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"入れ子にした作業と工程の容量を管理する",success:"続く仕事も始められるようにできました。",run:pipelineAndNestedWork.nested.run,draw:drawNoticeLogicTable},

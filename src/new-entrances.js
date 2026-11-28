@@ -1,3 +1,4 @@
+import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
 import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
 import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
@@ -8379,6 +8380,15 @@ export const newEntrances={
    {...scenario("一組目を磨き台に渡しました。空いた切る台では何ができますか？",pipelineAndNestedWork.pipeline.choices,[pipelineAndNestedWork.pipeline.answer],"別の組なら工程が重ならないか見ます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-pipeline"},
    {...scenario("一組ずつ作る場合と比べ、四組が終わるのはいつですか？",pipelineAndNestedWork.time.choices,[pipelineAndNestedWork.time.answer],"一組目にかかる時間と、それからの間隔を調べます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-time"},
    {...scenario("別の係の作業を始める時、枠の使い方はどうしますか？",pipelineAndNestedWork.nested.choices,[pipelineAndNestedWork.nested.answer],"他の作業を待つ係が全枠を持っていないか見ます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-nested"},
+  ]},
+ 'workshop-end-the-other-calculations-after-a-number-error':{region:'workshop',title:"計算の失敗を伝え、残る作業を安全に終えられました",goal:"一つの数値例外を受け、他の活動の終了と片づけまで確かめよう。",person:'lira',
+  endingAlt:"一つの計算台で失敗に気づいた係が知らせ、ほかの二人が道具を棚へ戻している。",
+  intro:"三人で帳面の値を計算します。一人の計算で失敗が起きたら、残る係と、処理が済んだか確かめる人の動きを決めましょう。",
+  lesson:"一つの活動が失敗すると、まとめて動く他の活動を中止し、後片づけを待ってから例外を扱う方式があります。明示的な失敗の通知と、決めた時刻までに返事がないことは区別します。別の場所の状態が分からない場合は、障害と遅延の両方を考えます。",
+  scenarios:[
+   {...scenario("整数を0で割った係から例外が報告されました。三人を一つの組で動かす場合はどうしますか？",coordinatedNumericalFailure.failure.choices,[coordinatedNumericalFailure.failure.answer],"三つすべての結果が必要な計算です。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-failure"},
+   {...scenario("残る二人が中止を受け、道具を片づけています。次はどうしますか？",coordinatedNumericalFailure.cleanup.choices,[coordinatedNumericalFailure.cleanup.answer],"中止が届いた時と片づけが終わる時を分けます。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-cleanup"},
+   {...scenario("別の場所の活動から、期限内に返事がありません。何が分かりますか？",coordinatedNumericalFailure.detection.choices,[coordinatedNumericalFailure.detection.answer],"処理がどこまで進んだか、明示的な報告があるか見ます。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-detection"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
