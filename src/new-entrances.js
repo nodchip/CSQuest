@@ -1,3 +1,4 @@
+import {initializeCollectionServiceAndRepairDefensively} from "./workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges.js";
 import {atomicReservationStateAcrossWorkers} from "./workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update.js";
 import {boundedStorageAndCheckedArithmetic} from "./workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection.js";
 import {dependencyMilestoneAndRiskRetirement} from "./workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check.js";
@@ -13194,6 +13195,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("残席が一つの便で二件の申し込みを処理するには、どう確定しますか？",atomicReservationStateAcrossWorkers.observe.choices,[atomicReservationStateAcrossWorkers.observe.answer],"残席1を扱う設計"),operationTrial:"fpl-workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update-observe"},
    {...scenario("変えた設計を試すとき、どの結果と状態を調べますか？",atomicReservationStateAcrossWorkers.review.choices,[atomicReservationStateAcrossWorkers.review.answer],"変更した設計を試す"),operationTrial:"fpl-workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update-review"},
+  ]},
+ 'workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges':{region:'workshop',title:"必要な設定を読み終え、適切な権限がある状態で使い始めよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"受付の道具を起動します。空の設定で動き始めたり、必要のない権限を持ったりしないよう、最初と再開時を調べます。",
+  intro:"受付の道具を起動します。空の設定で動き始めたり、必要のない権限を持ったりしないよう、最初と再開時を調べます。",
+  lesson:"防御的な修正では、許される長さと値、共有状態、初期化とアクセスの範囲を確認します。必要な条件が揃うまで変更を行わず、用途に必要な権限を明示します。正常、境界、拒否、再開を安全なケースで試します。",
+  scenarios:[
+   {...scenario("受付を始める前に、どんな設定と権限を確かめますか？",initializeCollectionServiceAndRepairDefensively.observe.choices,[initializeCollectionServiceAndRepairDefensively.observe.answer],"起動と初期の状態"),operationTrial:"fpl-workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges-observe"},
+   {...scenario("容量、同時更新、初期状態で、それぞれどの修正を選びますか？",initializeCollectionServiceAndRepairDefensively.review.choices,[initializeCollectionServiceAndRepairDefensively.review.answer],"三つの修正候補を合わせて確認"),operationTrial:"fpl-workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
