@@ -1,3 +1,4 @@
+import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
@@ -5712,6 +5713,16 @@ export const newEntrances={
    {...scenario("停止時の結果だけを伝えるには、同じ計算をどう表せますか？",workshopMachinesKeepingTheirPlaceTrials.alternate.choices,[workshopMachinesKeepingTheirPlaceTrials.alternate.answer],"途中の動きと、入力を結果に結びつける規則を分けます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-alternate"},
    {...sequence("同じつながりを開き、片方ずつ送信を閉じるには、出来事はどの順ですか？",workshopMachinesKeepingTheirPlaceTrials.connection.choices,workshopMachinesKeepingTheirPlaceTrials.connection.answer,"始めた接続が両端で成立してから閉じます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-connection"},
    {...scenario("記録した三つの時点で、先に閉じた側と後から閉じた側はどう違いますか？",workshopMachinesKeepingTheirPlaceTrials.observed.choices,[workshopMachinesKeepingTheirPlaceTrials.observed.answer],"一方が送信を終えた知らせを、相手が受け取った後を見ます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-observed"},
+  ]},
+ 'workshop-count-the-same-panels':{region:'workshop',title:"同じ板の計算を一人と三人で行う",goal:"同じ結果を出す二つの手順を作り、仕事の量を変えて速さを比べよう。",person:'lira',
+  endingAlt:"一つの作業台に板が届き、その横で三人が異なる板を処理する。",
+  intro:"板に記された値を二倍して1を足し、すべての合計を出します。一人で順に進める方法と、別々に計算して寄せ集める方法を組みます。合計が同じになることを確かめ、たくさんの板があるときの時間も調べてください。",
+  lesson:"一つのスレッドの逐次処理では操作を順に進めます。並列処理は互いに依存しない仕事を分担し、結果を取りまとめます。速さを比べるときは同じ入力で結果を確認し、同じ件数の実行時間を割って速度向上を求めます。仕事が少ないと、分けたり集めたりする費用の方が大きい場合があります。",
+  scenarios:[
+   {...scenario("一つのスレッドで板を仕上げると、値と合計をどう更新しますか？",workshopCountTheSamePanelsTrials.sequential.choices,[workshopCountTheSamePanelsTrials.sequential.answer],"先に加工した板から、できた値を合計に足します。"),operationTrial:"fpl-workshop-count-the-same-panels-sequential"},
+   {...sequence("三人で同じ結果を求めるには、どんな順で仕事を分けますか？",workshopCountTheSamePanelsTrials.distribute.choices,workshopCountTheSamePanelsTrials.distribute.answer,"どの板も一度だけ加工し、最後に結果をまとめます。"),operationTrial:"fpl-workshop-count-the-same-panels-distribute"},
+   {...scenario("三人が同じ拍に別の板へ取りかかると、全部で何拍ですか？",workshopCountTheSamePanelsTrials.timeline.choices,[workshopCountTheSamePanelsTrials.timeline.answer],"同じ拍に作業した板と最後のまとめを数えます。"),operationTrial:"fpl-workshop-count-the-same-panels-timeline"},
+   {...scenario("板の数を変えた実測から、どのように速さを比べますか？",workshopCountTheSamePanelsTrials.measured.choices,[workshopCountTheSamePanelsTrials.measured.answer],"同じ仕事の件数で、実行時間の比を見ます。"),operationTrial:"fpl-workshop-count-the-same-panels-measured"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

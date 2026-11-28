@@ -1,3 +1,4 @@
+import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
@@ -5213,6 +5214,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-the-same-panels-sequential":{button:'workshop-count-the-same-panels-trial',label:"順に板を処理して合計する",success:"一人で処理する順番を組みました。",run:workshopCountTheSamePanelsTrials.sequential.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-same-panels-distribute":{button:'workshop-count-the-same-panels-trial',label:"分担する、計算する、集める順に並べる",success:"三人の担当をつなげて同じ合計になりました。",run:workshopCountTheSamePanelsTrials.distribute.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-same-panels-timeline":{button:'workshop-count-the-same-panels-trial',label:"二つの方法で操作を時刻表に置く",success:"同じ時刻にできる仕事を見つけました。",run:workshopCountTheSamePanelsTrials.timeline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-same-panels-measured":{button:'workshop-count-the-same-panels-trial',label:"実測から、分担の効果を読み取る",success:"件数ごとの速さとやりとりの費用を比べました。",run:workshopCountTheSamePanelsTrials.measured.run,draw:drawNoticeLogicTable},
  "fpl-workshop-machines-keeping-their-place-machine":{button:'workshop-machines-keeping-their-place-trial',label:"番地と記憶から、機関の遷移を追う",success:"命令が決める状態の変化を見つけました。",run:workshopMachinesKeepingTheirPlaceTrials.machine.run,draw:drawNoticeLogicTable},
  "fpl-workshop-machines-keeping-their-place-alternate":{button:'workshop-machines-keeping-their-place-trial',label:"命令による表現と結果の式を比べる",success:"同じ計算を異なる目的で表せました。",run:workshopMachinesKeepingTheirPlaceTrials.alternate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-machines-keeping-their-place-connection":{button:'workshop-machines-keeping-their-place-trial',label:"つなぐ、使う、閉じる順に並べる",success:"合図を送る側と受ける側の状態を追えました。",run:workshopMachinesKeepingTheirPlaceTrials.connection.run,draw:drawNoticeLogicTable},

@@ -1467,3 +1467,8 @@ SF-Foundations:topic:cs-core:5,workshop-one-state-from-many-trails,docs/workshop
 SF-Foundations:topic:cs-core:7,workshop-machines-keeping-their-place,docs/workshop-machines-keeping-their-place-audit.md,tests/workshop-machines-keeping-their-place.test.js,docs/workshop-machines-keeping-their-place-audit.md
 SF-Foundations:outcome:cs-core:5,workshop-machines-keeping-their-place,docs/workshop-machines-keeping-their-place-audit.md,tests/workshop-machines-keeping-their-place.test.js,docs/workshop-machines-keeping-their-place-audit.md
 SF-Foundations:outcome:cs-core:6,workshop-machines-keeping-their-place,docs/workshop-machines-keeping-their-place-audit.md,tests/workshop-machines-keeping-their-place.test.js,docs/workshop-machines-keeping-their-place-audit.md
+SF-Foundations:topic:cs-core:8,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
+SF-Foundations:topic:cs-core:9,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
+SF-Foundations:outcome:cs-core:8,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
+SF-Foundations:outcome:cs-core:9,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
+SF-Foundations:outcome:cs-core:10,workshop-count-the-same-panels,docs/workshop-count-the-same-panels-audit.md,tests/workshop-count-the-same-panels.test.js,docs/workshop-count-the-same-panels-audit.md
