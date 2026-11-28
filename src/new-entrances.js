@@ -1,3 +1,4 @@
+import {gameCpuGpuArchitecture} from "./workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path.js";
 import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
@@ -14981,6 +14982,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ競技を、違う通信の速さで見る人へどう渡しますか？",gameEventStreaming.observe.choices,[gameEventStreaming.observe.answer],"映像が観客に届くまで"),operationTrial:"fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-observe"},
    {...scenario("1,000人が各4Mbpsで見ています。配信する拠点から出る合計と、次に確認する点はどれですか？",gameEventStreaming.review.choices,[gameEventStreaming.review.answer],"配信拠点の負荷"),operationTrial:"fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-review"},
+  ]},
+ 'workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path':{region:'workshop',title:"遊びの進み方と、たくさんの絵を描く計算を分担しよう",goal:"CPUとGPUの仕事、並列処理とメモリを使う流れを対応づけます。",person:'lira',
+  endingAlt:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
+  intro:"工房の遊びでは、操作によって道具の状態を判断し、たくさんの点や色を画面へ出します。計算する部品と、記録や表示を渡す道具は別です。",
+  lesson:"GPU は、たくさんのデータに似た処理を並列に行えます。CPUとの分担と、グループの中の分岐、読み書き、表示へ渡す経路を考えて使います。",
+  scenarios:[
+   {...scenario("旅人の操作から遊びの状態を決める仕事と、たくさんの画面の色を求める仕事には何を使いますか？",gameCpuGpuArchitecture.observe.choices,[gameCpuGpuArchitecture.observe.answer],"仕事の並びと処理する場所"),operationTrial:"fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-observe"},
+   {...scenario("色の計算を減らしても速さが変わりません。何を調べますか？",gameCpuGpuArchitecture.review.choices,[gameCpuGpuArchitecture.review.answer],"部品の間を移るデータ"),operationTrial:"fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
