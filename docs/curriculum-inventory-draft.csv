@@ -2917,15 +2917,15 @@ SE-Refactoring:トピック:KA Core:3c,SE,SE-Refactoring,トピック,KA Core,3c
 SE-Refactoring:トピック:KA Core:3d,SE,SE-Refactoring,トピック,KA Core,3d,技術的負債と整理,検証済み,固定の２案で45分と各8分の差を比較し、変更頻度とリスクを判断,coverage-se-refactoring.md,15,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:4a,SE,SE-Refactoring,トピック,KA Core,4a,SemVer,検証済み,安定版の３種類と0.x・事前公開の方針を区別,coverage-se-refactoring.md,16,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:4b,SE,SE-Refactoring,トピック,KA Core,4b,トランクベース開発,検証済み,短く統合し試験を共有、互換を壊す変更の範囲を分ける,coverage-se-refactoring.md,17,原典照合結果は監査記録参照
-SE-Refactoring:トピック:Non-core:5a,SE,SE-Refactoring,トピック,Non-core,5a,新旧 API の併存,部分,237・681で固定の窓口併存。実移行は未評価。,coverage-se-refactoring.md,18,原典照合結果は監査記録参照
-SE-Refactoring:トピック:Non-core:5b,SE,SE-Refactoring,トピック,Non-core,5b,振る舞いの変更を小さくする,部分,237で既定数の段階的移行。一般の計画は未評価。,coverage-se-refactoring.md,19,原典照合結果は監査記録参照
+SE-Refactoring:トピック:Non-core:5a,SE,SE-Refactoring,トピック,Non-core,5a,新旧 API の併存,検証済み,旧の既定2、新の既定1、明示値を各々保つ,coverage-se-refactoring.md,18,原典照合結果は監査記録参照
+SE-Refactoring:トピック:Non-core:5b,SE,SE-Refactoring,トピック,Non-core,5b,振る舞いの変更を小さくする,検証済み,案内、併存、確認と変更の順・戻す条件を選択,coverage-se-refactoring.md,19,原典照合結果は監査記録参照
 SE-Refactoring:トピック:Non-core:5c,SE,SE-Refactoring,トピック,Non-core,5c,見えない利用者の存在,部分,237・681で固定の利用者調査。全利用者の発見は保証しない。,coverage-se-refactoring.md,20,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:1,SE,SE-Refactoring,学習成果,KA Core,1,明示・暗黙の振る舞いとリスクを特定,ゲーム内の代替評価を検証済み,番号と時刻、暗黙の先頭への依存と変更時の影響を選ぶ,coverage-se-refactoring.md,26,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:2,SE,SE-Refactoring,学習成果,KA Core,2,静的解析や設計原則から改善箇所を特定,ゲーム内の代替評価を検証済み,実際の言語サービスの名前変更と診断から候補を見いだす,coverage-se-refactoring.md,27,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:3,SE,SE-Refactoring,学習成果,KA Core,3,支持する利用方法を踏まえた後方互換性の判断,ゲーム内の代替評価を検証済み,番号参照・厳密読み・先頭依存に対し変更影響と支える範囲を判断,coverage-se-refactoring.md,28,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:4,SE,SE-Refactoring,学習成果,KA Core,4,既存利用者への影響を抑えた実装のリファクタリング,ゲーム内の代替評価を検証済み,実Nodeの42固定ケースで前後の受付、料金、残りを照合,coverage-se-refactoring.md,29,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:5,SE,SE-Refactoring,学習成果,KA Core,5,バージョン付け方針に照らした変更の安全性,ゲーム内の代替評価を検証済み,実際の呼び出しと契約に照らし、小さい変更と番号を選ぶ,coverage-se-refactoring.md,30,原典照合結果は監査記録参照
-SE-Refactoring:学習成果:Non-core:6,SE,SE-Refactoring,学習成果,Non-core,6,API の既定動作を安全に変える複数段階の計画,部分,依頼237で既定数変更に伴う窓口併存・利用者の移行・旧窓口の閉鎖を操作。実際の計画や未知の利用者の発見は未評価,coverage-se-refactoring.md,31,原典照合結果は監査記録参照
+SE-Refactoring:学習成果:Non-core:6,SE,SE-Refactoring,学習成果,Non-core,6,API の既定動作を安全に変える複数段階の計画,ゲーム内の代替評価を検証済み,旧・新・保存の３経路と段階、移行の判断を選択,coverage-se-refactoring.md,31,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:1,SE,SE-Reliability,トピック,KA Core,1,故障確率・平均故障間隔と欠陥,部分,108で稼働記録、241で故障確率の固定例。一般の分析は未評価。,coverage-se-reliability.md,9,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:2,SE,SE-Reliability,トピック,KA Core,2,用途別の信頼性要件,部分,239で与えられた成功目標と失敗枠。用途別の決定は未評価。,coverage-se-reliability.md,10,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:3,SE,SE-Reliability,トピック,KA Core,3,欠陥を減らし試験・レビューで除去,部分,23で有限の試験選択。ライフサイクル全体は未評価。,coverage-se-reliability.md,11,原典照合結果は監査記録参照

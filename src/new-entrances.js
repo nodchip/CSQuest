@@ -1,3 +1,4 @@
+import {stagedMigrationOfAReservationDefault} from "./workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist.js";
 import {semverAndTrunkBasedRefactoringPolicy} from "./workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk.js";
 import {technicalDebtChangeCostComparison} from "./workshop-decide-when-repeated-change-costs-justify-a-small-refactor.js";
 import {ideSymbolRenameAndStaticDiagnostics} from "./workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics.js";
@@ -13572,6 +13573,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("安定版を使う窓口の３つの変更を、どの版にしますか？",semverAndTrunkBasedRefactoringPolicy.observe.choices,[semverAndTrunkBasedRefactoringPolicy.observe.answer],"安定版1.4.2からの変更例"),operationTrial:"fpl-workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk-observe"},
    {...scenario("普段の統合とまだ安定していない版をどう扱いますか？",semverAndTrunkBasedRefactoringPolicy.review.choices,[semverAndTrunkBasedRefactoringPolicy.review.answer],"本流とまだ安定していない版"),operationTrial:"fpl-workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk-review"},
+  ]},
+ 'workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist':{region:'workshop',title:"一度に変えず、二つの窓口で予約の既定値を移そう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"古い窓口では人数を書かないと二人分を取ります。新しい窓口では一人分にしたいので、既に使っている道具への影響を減らします。",
+  intro:"古い窓口では人数を書かないと二人分を取ります。新しい窓口では一人分にしたいので、既に使っている道具への影響を減らします。",
+  lesson:"既存APIの振る舞いを変えるときは、新旧の入口を併存させ、使う側が明示した値と既定値を分けます。変更を小さく試し、移行と互換性が確認できた範囲に応じ、古い入口や戻す方法を扱います。",
+  scenarios:[
+   {...scenario("どの順で新しい既定値を利用者へ渡しますか？",stagedMigrationOfAReservationDefault.observe.choices,[stagedMigrationOfAReservationDefault.observe.answer],"予約の既定値を変える手順"),operationTrial:"fpl-workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist-observe"},
+   {...scenario("古い入口を閉じる判断までに、何を試し何を確認しますか？",stagedMigrationOfAReservationDefault.review.choices,[stagedMigrationOfAReservationDefault.review.answer],"切り替えるときに確認すること"),operationTrial:"fpl-workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
