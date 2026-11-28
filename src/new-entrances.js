@@ -1,3 +1,4 @@
+import {iterateAPrototypeForClosedRouteNotices} from "./workshop-repeat-a-route-sign-design-after-observing-its-use.js";
 import {disposableNoticePrototypeScope} from "./workshop-choose-what-to-build-and-discard-after-a-notice-prototype.js";
 import {rapidPaperRoutePrototype} from "./workshop-try-two-paper-notices-before-building-a-routing-tool.js";
 import {evaluateResearchRecordsAndSharing} from "./workshop-keep-research-records-and-share-only-an-appropriate-summary.js";
@@ -12474,6 +12475,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("通信の復旧時の表示には、どの範囲と細かさの模型が必要ですか？",disposableNoticePrototypeScope.observe.choices,[disposableNoticePrototypeScope.observe.answer],"設計で確かめたい問い"),operationTrial:"fpl-workshop-choose-what-to-build-and-discard-after-a-notice-prototype-observe"},
    {...scenario("使い捨ての模型から、どんな形で次の設計や開発に引き継ぎますか？",disposableNoticePrototypeScope.review.choices,[disposableNoticePrototypeScope.review.answer],"模型の役目を終えたとき"),operationTrial:"fpl-workshop-choose-what-to-build-and-discard-after-a-notice-prototype-review"},
+  ]},
+ 'workshop-repeat-a-route-sign-design-after-observing-its-use':{region:'workshop',title:"道を選んでもらい、迷ったところを次の案に反映しよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房の最初の札は名前だけでした。閉鎖を見落とさずに迂回できるか、試作を変えて確かめます。",
+  intro:"工房の最初の札は名前だけでした。閉鎖を見落とさずに迂回できるか、試作を変えて確かめます。",
+  lesson:"反復設計では、使う人と作業を理解し、改善の一部を作って試し、分かったことを次の変更へ戻します。別の条件で残る問題があれば、観察の範囲を記録し、新しい試作を再評価します。",
+  scenarios:[
+   {...scenario("最初の観察から、どの増分を作ってどう確かめますか？",iterateAPrototypeForClosedRouteNotices.observe.choices,[iterateAPrototypeForClosedRouteNotices.observe.answer],"最初の札を試した記録"),operationTrial:"fpl-workshop-repeat-a-route-sign-design-after-observing-its-use-observe"},
+   {...scenario("変更後の結果を、次にどの案へ反映しますか？",iterateAPrototypeForClosedRouteNotices.review.choices,[iterateAPrototypeForClosedRouteNotices.review.answer],"改修後の架空の観察"),operationTrial:"fpl-workshop-repeat-a-route-sign-design-after-observing-its-use-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
