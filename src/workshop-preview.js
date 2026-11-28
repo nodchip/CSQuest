@@ -1,3 +1,4 @@
+import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
 import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
@@ -5546,6 +5547,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-rename-the-tied-mark-before-substituting-capture":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"名前を変えて、外から持ち込んだ自由な y が束縛されるのを防ぎます。",run:captureAvoidingSelectorCases.capture.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rename-the-tied-mark-before-substituting-substitute":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"どの λ が名前を束縛しているかに従って置き換えます。",run:captureAvoidingSelectorCases.substitute.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rename-the-tied-mark-before-substituting-choose":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"関数適用ごとに対応する引数を入れます。b は本体で使われないので Q は残りません。",run:captureAvoidingSelectorCases.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-claim-true-through-each-step-iteration":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"初期の合計、次へ進んだ後にも成り立つ条件、最後に全件を読んだことを合わせます。",run:threeProofInvariantsCases.iteration.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-claim-true-through-each-step-recursive":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"先に取り出した値は残りの各値以下で、残りを再帰で順に並べられます。",run:threeProofInvariantsCases.recursive.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-claim-true-through-each-step-tree":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"各比較で目的を含まない側だけを捨てるため、空になれば不在です。",run:threeProofInvariantsCases.tree.run,draw:drawNoticeLogicTable},

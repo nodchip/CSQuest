@@ -657,7 +657,7 @@ AL-Models:トピック:KA Core:11,AL,AL-Models,トピック,KA Core,11,チュー
 AL-Models:トピック:KA Core:12,AL,AL-Models,トピック,KA Core,12,領域計算量・Savitch の定理,部分,865で決定性１帯機械の訪問マス、866で中継点分割と領域再利用を扱う。非決定性機械の一般的構成や定理の証明は未評価。,coverage-al-models.md,33,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13,AL,AL-Models,トピック,KA Core,13,計算モデルの等価性,部分,283・646・864で各模型の限定例を扱う。一般の等価性の証明は未評価。,coverage-al-models.md,34,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:13a,AL,AL-Models,トピック,KA Core,13a,チューリング機械と変種,検証済み,多テープの符号化と走査を選び、非決定性の枝の幅優先模倣は次の依頼で比較する。,coverage-al-models.md,35,原典照合結果は監査記録参照
-AL-Models:トピック:KA Core:13b,AL,AL-Models,トピック,KA Core,13b,ラムダ計算,部分,283で α 変換と β 簡約を選択。機械との一般の等価性は未評価。,coverage-al-models.md,36,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:13b,AL,AL-Models,トピック,KA Core,13b,ラムダ計算,検証済み,スコープ・自由変数・捕捉を避けるα変換・β簡約を用いて固定式を追う。,coverage-al-models.md,36,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13c,AL,AL-Models,トピック,KA Core,13c,μ 再帰関数,部分,864で最小化と値が返らない場合を３例で操作。一般の関数体系・機械との等価性は未評価。,coverage-al-models.md,37,原典照合結果は監査記録参照
 AL-Models:トピック:Non-core:14,AL,AL-Models,トピック,Non-core,14,量子計算,部分,74・676・677で状態とゲートの固定例を操作。一般の計算と実機は未評価。,coverage-al-models.md,38,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:Non-core:14a,AL,AL-Models,トピック,Non-core,14a,量子力学の公準,部分,74・676・677で状態・操作・測定の限定例を比較。一般の公準と証明は未評価。,coverage-al-models.md,39,原典照合結果は監査記録参照・親子重複候補
@@ -691,7 +691,7 @@ AL-Models:学習成果:KA Core:15,AL,AL-Models,学習成果,KA Core,15,等価な
 AL-Models:学習成果:KA Core:16,AL,AL-Models,学習成果,KA Core,16,Rice の定理と意義,ゲーム内の代替評価を検証済み,受理集合の性質、記述の性質、自明な性質を区別し、空の集合と答えが異なる機械を使って停止から帰着する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,72,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:17,AL,AL-Models,学習成果,KA Core,17,既知の問題からの帰着による計算不能性の証明例,ゲーム内の代替評価を検証済み,空言語の判定結果を反転すると停止を判定できる理由を、両方の例で説明する。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,73,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:18,AL,AL-Models,学習成果,KA Core,18,原始・一般再帰関数と機械による実現,部分,646で後者関数、864で最小化と部分性の固定例。関数体系と機械による一般の実現は未評価。,coverage-al-models.md,74,原典照合結果は監査記録参照
-AL-Models:学習成果:KA Core:19,AL,AL-Models,学習成果,KA Core,19,ラムダ計算と α・β 変換,部分,283で捕捉を避ける名前の変更と簡約を選択。任意の式は未評価。,coverage-al-models.md,75,原典照合結果は監査記録参照
+AL-Models:学習成果:KA Core:19,AL,AL-Models,学習成果,KA Core,19,ラムダ計算と α・β 変換,ゲーム内の代替評価を検証済み,固定式の名前変更と代入の順を選び、二引数の選択を簡約する。,coverage-al-models.md,75,原典照合結果は監査記録参照
 AL-Models:学習成果:Non-core:20,AL,AL-Models,学習成果,Non-core,20,量子系の公準を例で説明,部分,74・676・677で固定状態と操作を比較。一般の状態と自由な説明は未評価。,coverage-al-models.md,76,原典照合結果は監査記録参照・親子重複候補
 AL-Models:学習成果:Non-core:20a,AL,AL-Models,学習成果,Non-core,20a,状態空間の公準,部分,74・677の固定された振幅。一般の状態空間は未評価。,coverage-al-models.md,77,原典照合結果は監査記録参照
 AL-Models:学習成果:Non-core:20b,AL,AL-Models,学習成果,Non-core,20b,ユニタリー発展の公準,部分,74・677の固定ゲート。一般の操作は未評価。,coverage-al-models.md,78,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
 import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
@@ -9232,6 +9233,15 @@ export const newEntrances={
    {...scenario("初期の合計から一つずつ進めるとき、何を保ちますか？",threeProofInvariantsCases.iteration.choices,[threeProofInvariantsCases.iteration.answer],"品を順に調べて長さの合計を出す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-iteration"},
    {...scenario("二つの列を合わせるとき、再帰で短い問題へ進めても順序が保たれるのはどの操作ですか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
    {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"二分探索木で、境界を保って札を探す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
+  ]},
+ 'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
+  endingAlt:"製本工房で職人が、ひもで結ぶ印と外から持ち込む札を分けて作業しています。",
+  intro:"書庫では引数に札を入れて動く規則を記録します。同じ名前で別の札を指すことがあり、引数を入れる場所を慎重に選びます。",
+  lesson:"ラムダ計算では引数を代入する β 簡約で計算を進めます。束縛変数を新しい名前へ変える α 変換を使うと、代入で自由な名前が束縛されるのを防げます。",
+  scenarios:[
+   {...scenario("外から来る y が自由なままになる操作は何ですか？",captureAvoidingSelectorCases.capture.choices,[captureAvoidingSelectorCases.capture.answer],"式 (λx. λy. x) y で、自由な y を保つ"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-capture"},
+   {...scenario("同じ名前の引数を入れる場所はどう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"引数を、結び付いた場所だけに代入する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
+   {...scenario("二つの適用を一つずつ進めたあと、どの札が残りますか？",captureAvoidingSelectorCases.choose.choices,[captureAvoidingSelectorCases.choose.answer],"二つから最初を選ぶ規則を、二回適用する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
