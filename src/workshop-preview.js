@@ -1,3 +1,4 @@
+import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
@@ -5505,6 +5506,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-oracle":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"オラクルの条件と探す情報を照合する",success:"三つで違う役割を確認できました。",run:compareQuantumAlgorithmTasks.oracle.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-period":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"周期の推定と約数の確認を分ける",success:"3と5を検算できました。",run:compareQuantumAlgorithmTasks.period.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-AMPLIFY":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"振幅を増幅する条件を選ぶ",success:"対象の確率が高くなる回数を選べました。",run:compareQuantumAlgorithmTasks.AMPLIFY.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-work":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"有効な履歴の仕事量を比べる",success:"この方式が選ぶ記録を見つけられました。",run:workAndStakeConsensus.work.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-stake":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"預けた重みによる条件を確認する",success:"基準を満たす承認を確かめられました。",run:workAndStakeConsensus.stake.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-compare":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"確定の根拠と使う資源を区別する",success:"方式ごとの条件を説明できました。",run:workAndStakeConsensus.compare.run,draw:drawNoticeLogicTable},

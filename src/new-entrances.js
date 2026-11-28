@@ -1,3 +1,4 @@
+import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
@@ -8814,6 +8815,15 @@ export const newEntrances={
    {...scenario("有効な二つの履歴があります。仕事量で比べる場合にどちらを選びますか？",workAndStakeConsensus.work.choices,[workAndStakeConsensus.work.answer],"記録の段数ではなく、合計の仕事量を見ます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-work"},
    {...scenario("全体の重み12のうち、同じ決定に9が賛成しました。3分の2以上ですか？",workAndStakeConsensus.stake.choices,[workAndStakeConsensus.stake.answer],"どの承認を同じ決定に数えるか調べます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-stake"},
    {...scenario("ふたつの方式に必要な条件や費用をどう比べますか？",workAndStakeConsensus.compare.choices,[workAndStakeConsensus.compare.answer],"方式が決める記録と参加の条件を見ます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-compare"},
+  ]},
+ 'workshop-choose-the-quantum-method-that-matches-the-puzzle':{region:'workshop',title:"量子計算の三つの手法を使い分けられました",goal:"隠れた規則、周期、印の付いた候補を求める条件を比べよう。",person:'lira',
+  endingAlt:"光を分ける装置と周期の鏡と候補の箱を、工房の係が別々の問題に合わせて用意している。",
+  intro:"工房に光の計算を試せる三台の道具があります。どういう問題なら、それぞれどんな情報を見つけられるでしょう。",
+  lesson:"量子計算の手順が使う約束や目的は問題ごとに分かれます。オラクルを使う場合は、答えの仕組みに関する条件を使います。量子フーリエ変換は周期を見つける手がかりになります。振幅増幅では、印のある候補が観測される確率を上げるために、回数を選びます。実際の費用を考えるには、入力やオラクル、測定後の処理も見ます。",
+  scenarios:[
+   {...scenario("三つのオラクル問題から何を調べられますか？",compareQuantumAlgorithmTasks.oracle.choices,[compareQuantumAlgorithmTasks.oracle.answer],"入力に答える仕組みの約束を先に見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-oracle"},
+   {...scenario("15での余りの周期が4です。約数をどう求めますか？",compareQuantumAlgorithmTasks.period.choices,[compareQuantumAlgorithmTasks.period.answer],"測定で得る周期の候補と、追加の計算を見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-period"},
+   {...scenario("印のある候補を見つけます。位相の反転と拡散をどう使いますか？",compareQuantumAlgorithmTasks.AMPLIFY.choices,[compareQuantumAlgorithmTasks.AMPLIFY.answer],"欲しい候補が測定される確率を見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-AMPLIFY"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -612,9 +612,9 @@ AL-Foundational:トピック:Non-core:18,AL,AL-Foundational,トピック,Non-cor
 AL-Foundational:トピック:Non-core:19,AL,AL-Foundational,トピック,Non-core,19,合意アルゴリズム,部分,607で固定難易度の枝を比較。実際の分散合意は未評価。,coverage-al-foundational.md,50,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:Non-core:19a,AL,AL-Foundational,トピック,Non-core,19a,作業証明・ステーク証明,検証済み,有効な履歴の仕事量と預けた重みの承認、決定の条件と資源を固定例で比較する。,coverage-al-foundational.md,51,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:20,AL,AL-Foundational,トピック,Non-core,20,量子計算のアルゴリズム,部分,610・820〜822で限定例を操作。一般の入力、実機と証明は未評価。,coverage-al-foundational.md,52,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:Non-core:20a,AL,AL-Foundational,トピック,Non-core,20a,オラクルを用いる量子アルゴリズム,部分,821で２ビットの Bernstein–Vazirani、822で Simon の測定結果から秘密を絞る固定例。一般の入力、Simon の回路、オラクル構築費用や実機は未評価。,coverage-al-foundational.md,53,原典照合結果は監査記録参照
-AL-Foundational:トピック:Non-core:20b,AL,AL-Foundational,トピック,Non-core,20b,QFT による高速化,部分,610で15の周期探索の理想的な測定結果と古典的後処理。QFT 回路や一般の高速化は未評価。,coverage-al-foundational.md,54,原典照合結果は監査記録参照
-AL-Foundational:トピック:Non-core:20c,AL,AL-Foundational,トピック,Non-core,20c,振幅増幅による高速化,部分,820で４候補の符号反転・拡散、861で４・８・16候補の反復回数と成功確率を比較。一般の候補数・複数解、実機や漸近計算量の証明は未評価。,coverage-al-foundational.md,55,原典照合結果は監査記録参照
+AL-Foundational:トピック:Non-core:20a,AL,AL-Foundational,トピック,Non-core,20a,オラクルを用いる量子アルゴリズム,検証済み,Deutsch–Jozsa、Bernstein–Vazirani、Simonの入力の約束と出力を区別する。,coverage-al-foundational.md,53,原典照合結果は監査記録参照
+AL-Foundational:トピック:Non-core:20b,AL,AL-Foundational,トピック,Non-core,20b,QFT による高速化,検証済み,QFTによる周期の推定とShorの古典後処理を、15と底2の固定例に照合する。,coverage-al-foundational.md,54,原典照合結果は監査記録参照
+AL-Foundational:トピック:Non-core:20c,AL,AL-Foundational,トピック,Non-core,20c,振幅増幅による高速化,検証済み,4候補1解の理想の例、オラクル、試行回数の条件を区別する。,coverage-al-foundational.md,55,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:21,AL,AL-Foundational,トピック,Non-core,21,FFT,部分,175で４点の分割と結合。一般の長さと分析は未評価。,coverage-al-foundational.md,56,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:22,AL,AL-Foundational,トピック,Non-core,22,差分進化,部分,908で固定４個体・２変数について差による変異、交叉、選択を４条件で比較。乱数による集団全体の更新、一般の問題や収束は未評価。,coverage-al-foundational.md,57,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:1,AL,AL-Foundational,学習成果,CS Core,1,各データ構造の性質と操作を説明,部分,171・174などの固定例。全構造と自由な説明は未評価。,coverage-al-foundational.md,63,原典照合結果は監査記録参照・親子重複候補
@@ -629,7 +629,7 @@ AL-Foundational:学習成果:CS Core:7,AL,AL-Foundational,学習成果,CS Core,7
 AL-Foundational:学習成果:KA Core:8,AL,AL-Foundational,学習成果,KA Core,8,各手法の代表例と動作を説明,部分,56・165〜170の固定例。全手法と自由な説明は未評価。,coverage-al-foundational.md,72,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:学習成果:KA Core:8a,AL,AL-Foundational,学習成果,KA Core,8a,各手法の代表例を説明,ゲーム内の代替評価を検証済み,KA Coreの七項目の個別検証と、整列・道・照合の代表入力の選択を組み合わせる。自由な説明は評価外。,coverage-al-foundational.md,73,原典照合結果は監査記録参照
 AL-Foundational:学習成果:KA Core:8b,AL,AL-Foundational,学習成果,KA Core,8b,各手法の動作を段階的に説明,ゲーム内の代替評価を検証済み,KA Coreの七項目で、途中の範囲・経由・前提・文字列の読みを操作する。自由な説明は評価外。,coverage-al-foundational.md,74,原典照合結果は監査記録参照
-AL-Foundational:学習成果:Non-core:9,AL,AL-Foundational,学習成果,Non-core,9,量子計算と応用への理解,部分,610で因数分解の後処理、820・861で探索の反転と反復、821・822でオラクル問題の固定例。一般的な応用・実機や自由な説明は未評価。,coverage-al-foundational.md,75,原典照合結果は監査記録参照
+AL-Foundational:学習成果:Non-core:9,AL,AL-Foundational,学習成果,Non-core,9,量子計算と応用への理解,ゲーム内の代替評価を検証済み,三系統の用途・仮定・観測・追加費用を固定例で選ぶ。自由な説明や実機は評価外。,coverage-al-foundational.md,75,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1,AL,AL-Models,トピック,CS Core,1,形式オートマトン,部分,31・80・417・697で異なる機械の固定例を操作。一般の機械と構築は未評価。,coverage-al-models.md,9,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:CS Core:1a,AL,AL-Models,トピック,CS Core,1a,有限状態機械,検証済み,一文字ごとの遷移、空遷移、開始と受理、空集合を試し、非決定性から決定性への部分集合構成と等価性を確かめる。[検証記録](archive-gate-states-audit.md),coverage-al-models.md,10,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:1b,AL,AL-Models,トピック,CS Core,1b,プッシュダウン機械,検証済み,二種類の括弧で山札の操作と深さ制限を比較する。一般の機械の設計は未評価。[検証記録](archive-nested-work-audit.md),coverage-al-models.md,11,原典照合結果は監査記録参照
