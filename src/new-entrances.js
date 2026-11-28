@@ -1,3 +1,4 @@
+import {notebookExecutionAndState} from "./workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel.js";
 import {frontierPlatformLearningPlay} from "./workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules.js";
 import {portableGameVerification} from "./workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform.js";
 import {gameGenreChoices} from "./workshop-classify-game-genres-by-their-dominant-actions-and-player-goals.js";
@@ -15117,6 +15118,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("水が通る道を、旅人が自分で確かめられる仕掛けはどれですか？",frontierPlatformLearningPlay.observe.choices,[frontierPlatformLearningPlay.observe.answer],"新しい道具と遊びの関係"),operationTrial:"fpl-workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-observe"},
    {...scenario("早い人が点をたくさん取りました。水の流れを学んだかはどう調べますか？",frontierPlatformLearningPlay.review.choices,[frontierPlatformLearningPlay.review.answer],"楽しいこと、学んだこと"),operationTrial:"fpl-workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-review"},
+  ]},
+ 'workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel':{region:'workshop',title:"計算のページを順に動かし、最初から同じ順番で札を並べよう",goal:"実行する順、残る値、再実行で結果がどう変わるかを選びます。",person:'lira',
+  endingAlt:"工房の研究帳には、値を入れる欄、順に並べる欄、結果を読む欄があります。値を一つ増やした後に、以前の結果が残っていました。",
+  intro:"工房の研究帳には、値を入れる欄、順に並べる欄、結果を読む欄があります。値を一つ増やした後に、以前の結果が残っていました。",
+  lesson:"ノートブックでは小さな計算を対話的に実行し、途中の値や結果を調べられます。前の状態に依存しないよう、初めから実行できる順を用意します。",
+  scenarios:[
+   {...scenario("値３・１・２を並べたあと、元の列へ０を足しました。以前の並べた結果には何が起きますか？",notebookExecutionAndState.observe.choices,[notebookExecutionAndState.observe.answer],"ノートブックに残る値"),operationTrial:"fpl-workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel-observe"},
+   {...scenario("別の旅人も同じ結果を得るには何を残しますか？",notebookExecutionAndState.review.choices,[notebookExecutionAndState.review.answer],"道具と再現"),operationTrial:"fpl-workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
