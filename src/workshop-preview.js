@@ -1,3 +1,4 @@
+import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
@@ -5644,6 +5645,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-study":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"地域と全国では比較と推定が違います。就業割合の差のポイントと、賃金の変化率も区別します。",run:WorkshopRobotImpacts.study.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-workers":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"同じ技術でも、誰が利益を受け、誰に負担が出るかは用途や制度で変わります。導入前後の関係者と現地の記録を確かめます。",run:WorkshopRobotImpacts.workers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-privacy":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"カメラを止めても、距離センサーの地図や時刻から周囲の情報を知れる場合があります。集める前に用途と残す範囲を決めます。",run:WorkshopRobotImpacts.privacy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-assist":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"社会的に支援するロボットでは、本人が希望する支援の形・ペース・中止を決められるようにします。",run:WorkshopAssistiveTrust.assist.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-infer":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"動きから目標を推定できても、目標や支援への希望が確定するわけではありません。観測前の見込みと観測を合わせて考えます。",run:WorkshopAssistiveTrust.infer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trust":{button:'workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trial',label:"この判断を試す",success:"信頼の置き方は、どの条件でどんな誤りが起きるかに合わせます。変わった条件では人が確かめ、任せる範囲を更新できます。",run:WorkshopAssistiveTrust.trust.run,draw:drawNoticeLogicTable},

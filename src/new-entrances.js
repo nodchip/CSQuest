@@ -1,3 +1,4 @@
+import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
@@ -10225,6 +10226,15 @@ export const newEntrances={
    {...scenario("希望が変わったとき、案内をどうしますか？",WorkshopAssistiveTrust.assist.choices,[WorkshopAssistiveTrust.assist.answer],"案内をいつでも止められる席"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-assist"},
    {...scenario("同じ一歩から、相手の目的はどこまで分かりますか？",WorkshopAssistiveTrust.infer.choices,[WorkshopAssistiveTrust.infer.answer],"棚に近づく人がどちらへ行くか"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-infer"},
    {...scenario("札が濡れた日には、人形にどこまで任せますか？",WorkshopAssistiveTrust.trust.choices,[WorkshopAssistiveTrust.trust.answer],"札が変わった日に任せ方を決める"),operationTrial:"fpl-workshop-ask-before-helping-and-check-when-old-success-does-not-transfer-trust"},
+  ]},
+ 'workshop-read-robot-employment-research-and-choose-rights-for-workers':{region:'workshop',title:"自動人形を迎える前に働き手と記録への影響を調べた",goal:"研究の数値が何を表すかを確認し、工房で調べる社会・経済・倫理の条件を決めてください。",person:'lira',
+  endingAlt:"工房への自動人形の導入について、働き手が記録と案内を読み、意見を交わす評議会",
+  intro:"町の工房が組み立て用の人形を迎えようとしています。評議会は実際の導入研究を読み、雇用だけでなく仕事の選択や人の記録の扱いも話し合います。",
+  lesson:"実際のロボット導入は、費用や生産性に加え、誰の仕事や選択に影響するかを考えます。研究の対象を確かめ、影響を受ける人の話を聞き、個人に関わる観測の目的と範囲を決めます。",
+  scenarios:[
+   {...scenario("研究の数値をどう説明しますか？",WorkshopRobotImpacts.study.choices,[WorkshopRobotImpacts.study.answer],"米国の工場へのロボット導入を調べた研究"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-study"},
+   {...scenario("仕事の変化について、誰に何を確かめますか？",WorkshopRobotImpacts.workers.choices,[WorkshopRobotImpacts.workers.answer],"同じ用途の機械をこの町に置くとき"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-workers"},
+   {...scenario("人形の観測を、何のために、どれだけ残しますか？",WorkshopRobotImpacts.privacy.choices,[WorkshopRobotImpacts.privacy.answer],"機械の観測を作業の記録に使う"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-privacy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

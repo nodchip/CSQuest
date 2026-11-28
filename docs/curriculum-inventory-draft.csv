@@ -378,8 +378,8 @@ AI-Robotics:トピック:Non-core:14d,AI,AI-Robotics,トピック,Non-core,14d,�
 AI-Robotics:トピック:Non-core:14e,AI,AI-Robotics,トピック,Non-core,14e,協働と通信,検証済み,言語・非言語と明示・暗黙を別軸で判定,coverage-ai-robotics.md,33,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:14f,AI,AI-Robotics,トピック,Non-core,14f,信頼,検証済み,条件別の誤りを読み、支援に委ねる範囲を見直す,coverage-ai-robotics.md,34,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15,AI,AI-Robotics,トピック,Non-core,15,応用と社会・経済・倫理,部分,1275・1278・1279で研究と架空の条件を扱う。社会的影響や法的責任全般は未評価。,coverage-ai-robotics.md,35,原典照合結果は監査記録参照・親子重複候補
-AI-Robotics:トピック:Non-core:15a,AI,AI-Robotics,トピック,Non-core,15a,社会・経済・就労,部分,1275で米国の産業用ロボットと労働市場に関する実研究の地域・全国推定と単位を比較。異なる時代・国・技術や社会的影響全般は未評価。,coverage-ai-robotics.md,36,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:15b,AI,AI-Robotics,トピック,Non-core,15b,倫理・プライバシー,部分,1278で家庭内の架空の人形の画像撮影・保存、距離センサー由来の地図、記録を望まない来客に対する停止・消去を操作。実ロボット・他の倫理課題は未評価。,coverage-ai-robotics.md,37,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:15a,AI,AI-Robotics,トピック,Non-core,15a,社会・経済・就労,検証済み,産業ロボットの地域と全国推定、当事者の仕事・訓練・意見の機会を照合,coverage-ai-robotics.md,36,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:15b,AI,AI-Robotics,トピック,Non-core,15b,倫理・プライバシー,検証済み,実際の家庭内ロボットの研究も参考に、画像と非画像記録、最小化と用途の制御を選ぶ,coverage-ai-robotics.md,37,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15c,AI,AI-Robotics,トピック,Non-core,15c,自律ロボットの責任,部分,1279で米国 NTSB の自動運転試験車事故報告を使い、認識・制御・運転者の監視・組織の安全管理を比較。法的責任と他の事故は未評価。,coverage-ai-robotics.md,38,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15d,AI,AI-Robotics,トピック,Non-core,15d,自律兵器と倫理,部分,1280で ICRC の2021年の自律兵器に関する見解を読み、遠隔操作との違いと禁止・規制の提案を区別。他の立場・法的判断は未評価。,coverage-ai-robotics.md,39,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15e,AI,AI-Robotics,トピック,Non-core,15e,人による監督・制御,部分,689で人が出発を確認する固定例。実際の監督や安全性は未評価。,coverage-ai-robotics.md,40,原典照合結果は監査記録参照
@@ -392,7 +392,7 @@ AI-Robotics:学習成果:未記載:6,AI,AI-Robotics,学習成果,未記載,6,外
 AI-Robotics:学習成果:未記載:7,AI,AI-Robotics,学習成果,未記載,7,３種類以上の移動手法を比較,ゲーム内の代替評価を検証済み,３方式を情報、到達性、歩数、リスクに対して固定条件で比較,coverage-ai-robotics.md,52,原典照合結果は監査記録参照・区分を要確認
 AI-Robotics:学習成果:未記載:8,AI,AI-Robotics,学習成果,未記載,8,複数ロボットの行動・観測の協調,ゲーム内の代替評価を検証済み,観測分担、時刻付き統合、予約の共有で一仕事を行う仕組みを判定,coverage-ai-robotics.md,53,原典照合結果は監査記録参照・区分を要確認
 AI-Robotics:学習成果:未記載:9,AI,AI-Robotics,学習成果,未記載,9,複数ロボットと人との協働を比較,ゲーム内の代替評価を検証済み,ロボット間の予約と人との物理的共搬送における違いを選択で説明,coverage-ai-robotics.md,54,原典照合結果は監査記録参照・区分を要確認
-AI-Robotics:学習成果:未記載:10,AI,AI-Robotics,学習成果,未記載,10,実応用の社会・経済・倫理を分析,部分,1275で米国の産業用ロボットに関する実研究の経済的推定を分析。社会・倫理全般、別の実応用や自由記述の分析は未評価。,coverage-ai-robotics.md,55,原典照合結果は監査記録参照・区分を要確認
+AI-Robotics:学習成果:未記載:10,AI,AI-Robotics,学習成果,未記載,10,実応用の社会・経済・倫理を分析,ゲーム内の代替評価を検証済み,米国産業用ロボットの就労研究と、同用途の導入における分配・発言・観測の条件を結びつけて判断,coverage-ai-robotics.md,55,原典照合結果は監査記録参照・区分を要確認
 AI-Search:トピック:CS Core:1,AI,AI-Search,トピック,CS Core,1,問題の状態空間表現,部分,依頼85・100の位置、鍵などを含む固定状態。一般の状態設計は未評価。,coverage-ai-search.md,11,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:CS Core:1a,AI,AI-Search,トピック,CS Core,1a,状態・目標・操作の指定,検証済み,初期状態、等分の目標、移す量を決める操作を選ぶ。,coverage-ai-search.md,12,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:1b,AI,AI-Search,トピック,CS Core,1b,状態を要素に分けて表現,検証済み,三つの量に分けた組で操作と目標判定ができ、合計だけでは不足すると選ぶ。,coverage-ai-search.md,13,原典照合結果は監査記録参照
