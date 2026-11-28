@@ -21,8 +21,8 @@
 | 8b | Non-core | データのアクセスと必要時の削除 | 検証済み | 必要時のアクセス、変更の整合性、期限後の現用・写し・復元の扱いを選ぶ |
 | 9a | Non-core | モノリスとマイクロサービス | 検証済み | 一体型と独立したサービスの責任・更新・障害の違いを、ローカルのHTTPで観測 |
 | 9b | Non-core | マイクロフロントエンド | 検証済み | 画面側を独立した機能でまとめる場合の共有、状態、ページの意味・操作の統合を判断 |
-| 9c | Non-core | イベント駆動と REST の構成 | 未照合 | 長所・短所の比較を要照合。 |
-| 9d | Non-core | サーバーレスとオンデマンド | 未照合 | 対応例を要照合。 |
+| 9c | Non-core | イベント駆動と REST の構成 | 検証済み | 現在の資源を読む応答と、通知を後から処理する構成、重複・到達と順序を比較 |
+| 9d | Non-core | サーバーレスとオンデマンド | 検証済み | 運用を委ねる処理の起動・時間・費用・外部状態と、常時動く処理の前提を比較 |
 | 10a | Non-core | 関係データベース | 部分 | 13で結合の固定例。Web アプリへの実接続は未評価。 |
 | 10b | Non-core | NoSQL | 部分 | 189で鍵と文書の固定例。Web アプリへの実接続は未評価。 |
 
@@ -70,3 +70,5 @@
 操作、検証、評価の範囲は[予約の記録がどこに残り、誰がどこから見られるかを追おう](workshop-trace-data-residency-access-and-deletion-through-web-service-copies-audit.md)を参照。
 
 操作、検証、評価の範囲は[時刻と予約を別々に動かし、一方が止まっても時刻を見られるようにしよう](workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-audit.md)を参照。
+
+操作、検証、評価の範囲は[現在の時刻を読む仕事と、後から知らせを配る仕事を分けよう](workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work-audit.md)を参照。
