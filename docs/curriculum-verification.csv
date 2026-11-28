@@ -1415,3 +1415,5 @@ FPL-Methodologies:outcome:non-core:3,workshop-allocation-with-proof,docs/worksho
 FPL-Methodologies:topic:unspecified:3,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
 FPL-Methodologies:topic:unspecified:7,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
 FPL-Methodologies:outcome:non-core:4,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
+FPL-Methodologies:topic:unspecified:9,workshop-choose-a-verification-method,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,docs/workshop-choose-a-verification-method-audit.md
+FPL-Methodologies:outcome:non-core:5,workshop-choose-a-verification-method,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,docs/workshop-choose-a-verification-method-audit.md

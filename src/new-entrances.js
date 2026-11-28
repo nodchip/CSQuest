@@ -1,3 +1,4 @@
+import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
@@ -5459,6 +5460,16 @@ export const newEntrances={
    {...scenario("違反となる入力は、どんな制約を同時に満たす必要がありますか？",workshopWitnessInTestsTrials.constraint.choices,[workshopWitnessInTestsTrials.constraint.answer],"入力の範囲、経路の条件、結果の三つを合わせます。"),operationTrial:"fpl-workshop-witness-in-tests-constraint"},
    {...scenario("生成した試験で違反した入力を、どう開発に生かしますか？",workshopWitnessInTestsTrials.replay.choices,[workshopWitnessInTestsTrials.replay.answer],"後から同じ失敗を調べられる記録を残します。"),operationTrial:"fpl-workshop-witness-in-tests-replay"},
    {...scenario("次の変更から、どの試験と検査を繰り返しますか？",workshopWitnessInTestsTrials.integration.choices,[workshopWitnessInTestsTrials.integration.answer],"実際に動かす試験と、条件に対する検査の役割を分けます。"),operationTrial:"fpl-workshop-witness-in-tests-integration"},
+  ]},
+ 'workshop-choose-a-verification-method':{region:'workshop',title:"工房の仕事に合う確かめ方を選ぶ",goal:"守りたい性質と、確かめられる範囲から手法を選ぼう。",person:'lira',
+  endingAlt:"係が三つの依頼を読み、状態の板、証明、実物を調べる灯りを使い分ける。",
+  intro:"作業台の出入り、品の配分、外の道具との接続を調べます。確かめたいことと手法が合うか、予定が変わっても結果を確認できるかを考えましょう。",
+  lesson:"形式手法は、守りたい性質と前提を明確にし、状態の検査や証明を使って根拠を得る方法です。実装との対応、仕様が実際の要件に合うか、環境の違いは別に調べます。変更のときも、その性質を確認できる手順を残します。",
+  scenarios:[
+   {...scenario("作業台、配分、外部の道具に、それぞれどの確認を選びますか？",workshopChooseAVerificationMethodTrials.tasks.choices,[workshopChooseAVerificationMethodTrials.tasks.answer],"状態の経路、すべての自然数の性質、実環境の動作を分けます。"),operationTrial:"fpl-workshop-choose-a-verification-method-tasks"},
+   {...scenario("模型の検査と証明が通りました。得た根拠と、残る確認は何ですか？",workshopChooseAVerificationMethodTrials.evidence.choices,[workshopChooseAVerificationMethodTrials.evidence.answer],"定めた範囲や前提を、実際の要件と比べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-evidence"},
+   {...scenario("どの段階で仕様、模型、実装、変更を確認しますか？",workshopChooseAVerificationMethodTrials.plan.choices,[workshopChooseAVerificationMethodTrials.plan.answer],"早い段階で性質を決め、後の変更でも調べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-plan"},
+   {...scenario("作業時間が限られています。どの性質に、どの手法を使いますか？",workshopChooseAVerificationMethodTrials.effort.choices,[workshopChooseAVerificationMethodTrials.effort.answer],"違反の影響、調べられる範囲、続けて使う手間を比べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-effort"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

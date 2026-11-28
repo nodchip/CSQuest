@@ -1330,12 +1330,12 @@ FPL-Methodologies:トピック:記載なし:5,FPL,FPL-Methodologies,トピック
 FPL-Methodologies:トピック:記載なし:6,FPL,FPL-Methodologies,トピック,記載なし,6,形式モデルと手動の詳細化・実装,検証済み,抽象状態を、担当なしまたは一人を記録する設計へ写し、各操作の対応を選ぶ。,coverage-fpl-methodologies.md,14,原典照合結果は監査記録参照
 FPL-Methodologies:トピック:記載なし:7,FPL,FPL-Methodologies,トピック,記載なし,7,開発における記号テストとファジング,検証済み,条件から探す入力と生成して実行する入力で反例を探し、具体的な再現例を回帰試験に残す。,coverage-fpl-methodologies.md,15,原典照合結果は監査記録参照
 FPL-Methodologies:トピック:記載なし:8,FPL,FPL-Methodologies,トピック,記載なし,8,モデル検査,検証済み,モデルの到達状態を探索し、性質が成立する三状態と、違反への道を比べる。,coverage-fpl-methodologies.md,16,原典照合結果は監査記録参照
-FPL-Methodologies:トピック:記載なし:9,FPL,FPL-Methodologies,トピック,記載なし,9,形式手法が有効な状況と開発の構成,部分,242・243・349 は固定模型や有限検査の限界を示す。適用判断と工程設計は未評価。,coverage-fpl-methodologies.md,17,原典照合結果は監査記録参照
+FPL-Methodologies:トピック:記載なし:9,FPL,FPL-Methodologies,トピック,記載なし,9,形式手法が有効な状況と開発の構成,検証済み,有限状態、全入力の計算、実環境の違いで手法を選び、仕様・検証・実装の照合・変更後の検査をつなぐ。,coverage-fpl-methodologies.md,17,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:1,FPL,FPL-Methodologies,学習成果,Non-core,1,形式モデルを用いてアーキテクチャを開発・妥当性確認,ゲーム内の代替評価を検証済み,二つの担当が共有場所を使う構造をモデルにして、相互排除と不適合案の反例、実装の記録の対応を選ぶ。,coverage-fpl-methodologies.md,23,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:2,FPL,FPL-Methodologies,学習成果,Non-core,2,証明支援言語で完全に仕様化・検証した成果物を開発,ゲーム内の代替評価を検証済み,配分の全条件、場合分け、結果を添えた証明を選び、対応するCoq成果物が型検査を通ることを確かめる。,coverage-fpl-methodologies.md,24,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:3,FPL,FPL-Methodologies,学習成果,Non-core,3,言語の検証器・仕様支援で性質を形式検証,ゲーム内の代替評価を検証済み,すべての入力について仕様が成立する証明を確かめ、具体例の実行や仕様のない案との違いを選ぶ。,coverage-fpl-methodologies.md,25,原典照合結果は監査記録参照
 FPL-Methodologies:学習成果:Non-core:4,FPL,FPL-Methodologies,学習成果,Non-core,4,記号的検証ツールを開発工程に統合,ゲーム内の代替評価を検証済み,反例の再現・修正・回帰試験・継続する入力生成と制約の検査の順を選び、ツールの結果と照合する。,coverage-fpl-methodologies.md,26,原典照合結果は監査記録参照
-FPL-Methodologies:学習成果:Non-core:5,FPL,FPL-Methodologies,学習成果,Non-core,5,形式手法の適用時期・方法を論じる,部分,固定模型の限界を各依頼で示す。一般の適用判断と自由な議論は未評価。,coverage-fpl-methodologies.md,27,原典照合結果は監査記録参照
+FPL-Methodologies:学習成果:Non-core:5,FPL,FPL-Methodologies,学習成果,Non-core,5,形式手法の適用時期・方法を論じる,ゲーム内の代替評価を検証済み,違反の影響、模型の範囲、変化への追随、実環境での確認に照らして手法と順を選ぶ。,coverage-fpl-methodologies.md,27,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:1,FPL,FPL-OOP,トピック,CS Core,1,命令型とオブジェクト指向,検証済み,オブジェクトのメソッドの内側で、条件と代入の命令型の処理を使う。,coverage-fpl-oop.md,9,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:2a,FPL,FPL-OOP,トピック,CS Core,2a,状態と振る舞いを持つ物体への分解,検証済み,棚ごとに在庫と操作を持つ給油器を作り、一方の操作が他方に影響しないことを試す。[検証記録](workshop-two-dispensers-audit.md),coverage-fpl-oop.md,10,原典照合結果は監査記録参照
 FPL-OOP:トピック:CS Core:2b,FPL,FPL-OOP,トピック,CS Core,2b,モデル化するクラス階層,検証済み,要件に合わせて根と専用の子を選び、再利用する点検と機能の組合せを階層に置く。,coverage-fpl-oop.md,11,原典照合結果は監査記録参照

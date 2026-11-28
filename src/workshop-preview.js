@@ -1,3 +1,4 @@
+import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
@@ -5190,6 +5191,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-verification-method-tasks":{button:'workshop-choose-a-verification-method-trial',label:"仕事と確かめたい性質を合わせる",success:"それぞれに合う検査を選べました。",run:workshopChooseAVerificationMethodTrials.tasks.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-verification-method-evidence":{button:'workshop-choose-a-verification-method-trial',label:"得た根拠と残る確認を区別する",success:"結果を使える範囲が分かりました。",run:workshopChooseAVerificationMethodTrials.evidence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-verification-method-plan":{button:'workshop-choose-a-verification-method-trial',label:"検証を開発の進め方に組み込む",success:"変更後の再確認まで選べました。",run:workshopChooseAVerificationMethodTrials.plan.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-verification-method-effort":{button:'workshop-choose-a-verification-method-trial',label:"確かめたい性質と作業量で優先する",success:"検査を先に行う理由と残る対応を選べました。",run:workshopChooseAVerificationMethodTrials.effort.run,draw:drawNoticeLogicTable},
  "fpl-workshop-witness-in-tests-cases":{button:'workshop-witness-in-tests-trial',label:"同じ入力で修正前後を試す",success:"違反が現れる境目の値を見つけられました。",run:workshopWitnessInTestsTrials.cases.run,draw:drawNoticeLogicTable},
  "fpl-workshop-witness-in-tests-constraint":{button:'workshop-witness-in-tests-trial',label:"制約検査器の入力と結果を調べる",success:"違反する値の有無を条件から調べられました。",run:workshopWitnessInTestsTrials.constraint.run,draw:drawNoticeLogicTable},
  "fpl-workshop-witness-in-tests-replay":{button:'workshop-witness-in-tests-trial',label:"見つけた反例を回帰試験へ残す",success:"更新後も同じ例を検査できました。",run:workshopWitnessInTestsTrials.replay.run,draw:drawNoticeLogicTable},

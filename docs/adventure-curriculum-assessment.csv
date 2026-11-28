@@ -1989,3 +1989,5 @@ FPL-Methodologies:学習成果:Non-core:3,workshop-allocation-with-proof,検証�
 FPL-Methodologies:トピック:記載なし:3,workshop-witness-in-tests,検証済み,入力の範囲、経路、検査したい違反を合わせて、Z3の成立と不成立を照合する。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
 FPL-Methodologies:トピック:記載なし:7,workshop-witness-in-tests,検証済み,条件から探す入力と生成して実行する入力で反例を探し、具体的な再現例を回帰試験に残す。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
 FPL-Methodologies:学習成果:Non-core:4,workshop-witness-in-tests,検証済み,反例の再現・修正・回帰試験・継続する入力生成と制約の検査の順を選び、ツールの結果と照合する。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:9,workshop-choose-a-verification-method,検証済み,有限状態、全入力の計算、実環境の違いで手法を選び、仕様・検証・実装の照合・変更後の検査をつなぐ。,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,実装時の教材照合
+FPL-Methodologies:学習成果:Non-core:5,workshop-choose-a-verification-method,検証済み,違反の影響、模型の範囲、変化への追随、実環境での確認に照らして手法と順を選ぶ。,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,実装時の教材照合
