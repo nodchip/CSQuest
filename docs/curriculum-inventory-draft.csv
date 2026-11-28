@@ -534,7 +534,7 @@ AL-Complexity:トピック:CS Core:2b-vii,AL,AL-Complexity,トピック,CS Core,
 AL-Complexity:トピック:CS Core:2b-viii,AL,AL-Complexity,トピック,CS Core,2b-viii,階乗,検証済み,順列に次の一人を入れる位置が n+1 個あることから n! を求める。,coverage-al-complexity.md,32,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:3,AL,AL-Complexity,トピック,CS Core,3,性能の実測,検証済み,棚を準備してから同じ入力を反復し、確認回数・四つの計測値・除外した準備を読み取る。,coverage-al-complexity.md,33,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:4,AL,AL-Complexity,トピック,CS Core,4,計算の実行可能性と困難さ,部分,411・414でクラスと帰着の固定例。一般の証明は未評価。,coverage-al-complexity.md,34,原典照合結果は監査記録参照・親子重複候補
-AL-Complexity:トピック:CS Core:4a,AL,AL-Complexity,トピック,CS Core,4a,P・NP・NP完全,部分,414で３クラスの性質を整理。一般の証明は未評価。,coverage-al-complexity.md,35,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:4a,AL,AL-Complexity,トピック,CS Core,4a,P・NP・NP完全,検証済み,候補検証と問題判定を区別してP、NP、NP完全の定義を照合する。,coverage-al-complexity.md,35,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:4b,AL,AL-Complexity,トピック,CS Core,4b,NP完全問題,部分,411・412で頂点被覆・独立集合・SAT の固定例。一般の説明は未評価。,coverage-al-complexity.md,36,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:4c,AL,AL-Complexity,トピック,CS Core,4c,帰着,部分,411・413で２つの固定変換を操作。一般の構築と証明は未評価。,coverage-al-complexity.md,37,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:5,AL,AL-Complexity,トピック,CS Core,5,時間・領域のトレードオフ,検証済み,全表の保存、二行による長さの算出、再計算を伴う復元を比較する。,coverage-al-complexity.md,38,原典照合結果は監査記録参照
@@ -558,8 +558,8 @@ AL-Complexity:学習成果:CS Core:7,AL,AL-Complexity,学習成果,CS Core,7,規
 AL-Complexity:学習成果:CS Core:8,AL,AL-Complexity,学習成果,CS Core,8,時間と領域のトレードオフを例示,ゲーム内の代替評価を検証済み,納品する情報が異なる三場面で時間と領域のどちらを使うか選ぶ。,coverage-al-complexity.md,61,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:9,AL,AL-Complexity,学習成果,CS Core,9,木の平衡と探索効率,ゲーム内の代替評価を検証済み,15節の片寄った木と平衡な木の最悪比較を根を含む15回と4回で比較する。,coverage-al-complexity.md,62,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:10,AL,AL-Complexity,学習成果,CS Core,10,非技術者に実行可能性と O を説明,ゲーム内の代替評価を検証済み,増え方を道一本で候補が倍と表し、仮の処理速度での所要時間と区別して伝える。,coverage-al-complexity.md,63,原典照合結果は監査記録参照
-AL-Complexity:学習成果:CS Core:11,AL,AL-Complexity,学習成果,CS Core,11,NP完全性の意義,部分,414で P と NP への含意を整理。一般の説明は未評価。,coverage-al-complexity.md,64,原典照合結果は監査記録参照
-AL-Complexity:学習成果:CS Core:12,AL,AL-Complexity,学習成果,CS Core,12,NP困難・NP・NP完全の関係,部分,414で性質を整理。一般の証明は未評価。,coverage-al-complexity.md,65,原典照合結果は監査記録参照
+AL-Complexity:学習成果:CS Core:11,AL,AL-Complexity,学習成果,CS Core,11,NP完全性の意義,ゲーム内の代替評価を検証済み,NP完全問題が多項式時間で判定できる場合にP=NPになる論理を選択する。,coverage-al-complexity.md,64,原典照合結果は監査記録参照
+AL-Complexity:学習成果:CS Core:12,AL,AL-Complexity,学習成果,CS Core,12,NP困難・NP・NP完全の関係,ゲーム内の代替評価を検証済み,NP完全がNPとNP困難の両方を満たすことを固定場面で選ぶ。,coverage-al-complexity.md,65,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:13,AL,AL-Complexity,学習成果,CS Core,13,NP完全問題の例,部分,411・412で固定例を操作。一般の説明は未評価。,coverage-al-complexity.md,66,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:14,AL,AL-Complexity,学習成果,KA Core,14,漸化式による再帰の時間分析,部分,409で固定の書込みを比較。一般の導出は未評価。,coverage-al-complexity.md,67,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:15,AL,AL-Complexity,学習成果,KA Core,15,マスター定理を使う,部分,409・410で固定した２分割と費用を比較。一般の条件は未評価。,coverage-al-complexity.md,68,原典照合結果は監査記録参照

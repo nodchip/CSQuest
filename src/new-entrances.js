@@ -1,3 +1,4 @@
+import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
 import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
 import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
 import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
@@ -9067,6 +9068,15 @@ export const newEntrances={
    {...scenario("1分の締切に間に合うのはどちらの規模ですか？",gateBudgetComparisonCases.shift.choices,[gateBudgetComparisonCases.shift.answer],"門が開くまでに使える時間を確認する"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-shift"},
    {...scenario("30本で別の手順を選ぶには何を確かめますか？",gateBudgetComparisonCases.choice.choices,[gateBudgetComparisonCases.choice.answer],"30本から条件に合う候補を締切までに選びたい"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-choice"},
    {...scenario("担当者に、候補の増え方と見積もりをどう説明しますか？",gateBudgetComparisonCases.tell.choices,[gateBudgetComparisonCases.tell.answer],"実測をしていない見積もりを担当者に伝える"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-tell"},
+  ]},
+ 'workshop-verify-a-trail-without-searching-for-one':{region:'workshop',title:"門を巡る順を探す仕事と確かめる仕事を分けられました",goal:"候補を確かめる方法と、同じ速さで判定できたら何が分かるかを選びましょう。",person:'lira',
+  endingAlt:"案内所で、使者が木の地図に照らして門を通った順を確かめています。",
+  intro:"地図にある道だけで全ての門を一度ずつ訪れられるか、案内所が調べています。候補の順を確かめるときと、地図から判定を始めるときの違いを整理します。",
+  lesson:"Pは多項式時間で判定でき、NPは受理の証拠を多項式時間で検証できます。NP完全な問題が一つでも多項式時間で判定できると、帰着を通してPとNPが等しくなります。",
+  scenarios:[
+   {...scenario("一つの順を受け取ったとき、その候補をどう確かめますか？",courierTrailProofCases.checkTrail.choices,[courierTrailProofCases.checkTrail.answer],"すべての門をちょうど一度通れる順を確かめる"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-checkTrail"},
+   {...scenario("問題がNP完全だというには、どの条件を満たしますか？",courierTrailProofCases.threeSets.choices,[courierTrailProofCases.threeSets.answer],"はい・いいえで答える問題の分類"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-threeSets"},
+   {...scenario("あるNP完全問題が多項式時間で判定できたら、何が従いますか？",courierTrailProofCases.consequence.choices,[courierTrailProofCases.consequence.answer],"あるNP完全問題が多項式時間で判定できたら"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-consequence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
