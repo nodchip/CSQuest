@@ -1,3 +1,4 @@
+import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
@@ -8259,6 +8260,15 @@ export const newEntrances={
    {...scenario("二人が別々の棚の記録を直します。どの鍵を使いますか？",lockGuardGranularity.granularity.choices,[lockGuardGranularity.granularity.answer],"同じ記録を変えるか確かめます。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-granularity"},
    {...scenario("長いAが先に共通の鍵を取りました。鍵を分けると完了時刻はどう変わりますか？",lockGuardGranularity.convoy.choices,[lockGuardGranularity.convoy.answer],"仕事の時間と、鍵を待つ時間を分けます。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-convoy"},
    {...scenario("札を別の棚に移す仕事が追加されました。何を決めますか？",lockGuardGranularity.coupled.choices,[lockGuardGranularity.coupled.answer],"二つの棚に同時に関わる作業です。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-coupled"},
+  ]},
+ 'workshop-return-the-key-before-asking-for-outside-help':{region:'workshop',title:"記録を守りながら、外の係に相談できました",goal:"途中で失敗しても鍵を返し、外の処理の後に記録を確認しよう。",person:'lira',
+  endingAlt:"棚のそばの係が鍵を返した後、写した札を持って別の係へ相談している。",
+  intro:"棚の記録を写し、別の工房の係に意見を聞きます。鍵を取る範囲と、失敗した時にも返す方法を決めましょう。",
+  lesson:"C++ のロックガードでは、鍵を取った範囲から出る時に鍵を返します。これにより正常終了と例外での終わりを同じように扱えます。何をするか分からない処理は、鍵を手放してから呼ぶ方がよい場合があります。鍵を取り直して更新する時は、最初に読み取った条件を確かめ直します。",
+  scenarios:[
+   {...scenario("鍵を持った範囲の途中で失敗しました。次の係も使えるよう、何をしますか？",scopedLocksAndCallbacks.guard.choices,[scopedLocksAndCallbacks.guard.answer],"どこからその範囲を出ても鍵を返す方法を探します。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-guard"},
+   {...scenario("別の係に意見を聞きます。どの範囲で鍵を使いますか？",scopedLocksAndCallbacks.callback.choices,[scopedLocksAndCallbacks.callback.answer],"外の処理が使う鍵を知らない場合を考えます。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-callback"},
+   {...scenario("外の意見を使って同じ帳面に書き戻します。何を確認しますか？",scopedLocksAndCallbacks.review.choices,[scopedLocksAndCallbacks.review.answer],"鍵を返していた間に条件が変わる場合を考えます。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

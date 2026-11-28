@@ -1,3 +1,4 @@
+import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
@@ -5450,6 +5451,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-return-the-key-before-asking-for-outside-help-guard":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"使用範囲に合わせて鍵を返す",success:"途中の失敗でも鍵を戻せました。",run:scopedLocksAndCallbacks.guard.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-return-the-key-before-asking-for-outside-help-callback":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"鍵を持つ範囲と外の処理の範囲を分ける",success:"外の係が必要な鍵も使えました。",run:scopedLocksAndCallbacks.callback.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-return-the-key-before-asking-for-outside-help-review":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"共有の条件を再び保護して確かめる",success:"途中の変更と食い違わずに進められました。",run:scopedLocksAndCallbacks.review.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-independent-shelves-separate-keys-granularity":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"鍵で守る範囲を決める",success:"棚ごとに安全に作業を始められました。",run:lockGuardGranularity.granularity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-independent-shelves-separate-keys-convoy":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"鍵の競合による待ちを比べる",success:"短い作業が先に終われる理由を確認できました。",run:lockGuardGranularity.convoy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-independent-shelves-separate-keys-coupled":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"複数の鍵と一緒に守る更新を決める",success:"鍵を分ける場合にも必要な条件を考えられました。",run:lockGuardGranularity.coupled.run,draw:drawNoticeLogicTable},
