@@ -3697,7 +3697,7 @@ SPD-Mobile:トピック:Non-core:6a,SPD,SPD-Mobile,トピック,Non-core,6a,位�
 SPD-Mobile:トピック:Non-core:6b,SPD,SPD-Mobile,トピック,Non-core,6b,センサーを使う計算,検証済み,加速度・回転、軸と単位、間隔と向き、権限や機器の有無を比較,coverage-spd-mobile.md,23,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:6c,SPD,SPD-Mobile,トピック,Non-core,6c,電話と即時メッセージ,検証済み,OSが表示する通話の選択、宛先、文の保留・受理・到達と未確認を区別,coverage-spd-mobile.md,24,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:6d,SPD,SPD-Mobile,トピック,Non-core,6d,拡張現実,検証済み,カメラと動きから姿勢を推定し、現地に結びつけた位置、照明・追跡低下と代替を比較,coverage-spd-mobile.md,25,原典照合結果は監査記録参照
-SPD-Mobile:トピック:Non-core:7,SPD,SPD-Mobile,トピック,Non-core,7,仕様と試験,部分,354で二つの再送方針を比較。実アプリの試験は未評価。,coverage-spd-mobile.md,26,原典照合結果は監査記録参照
+SPD-Mobile:トピック:Non-core:7,SPD,SPD-Mobile,トピック,Non-core,7,仕様と試験,検証済み,OS版、窓の幅、権限、通信、画面回転・再開と、単体・端末の試験を対応づける,coverage-spd-mobile.md,26,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:8a,SPD,SPD-Mobile,トピック,Non-core,8a,同期処理との違い,部分,1321で画面の処理が待つ場合と操作を受ける場合を比較。実端末・一般の並行処理は未評価。,coverage-spd-mobile.md,27,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:8b,SPD,SPD-Mobile,トピック,Non-core,8b,コールバックによる成功処理,部分,1321で返事の到着と結果を扱う処理を分け、到着順を比較。実コードと一般の API は未評価。,coverage-spd-mobile.md,28,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:8c,SPD,SPD-Mobile,トピック,Non-core,8c,非同期エラー,部分,1321で最新の失敗と古い失敗が遅れて届く場合を比較し、1322で Promise の拒否を試す。一般の非同期エラーは未評価。,coverage-spd-mobile.md,29,原典照合結果は監査記録参照

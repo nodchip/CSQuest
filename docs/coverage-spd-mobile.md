@@ -23,7 +23,7 @@
 | 6b | Non-core | センサーを使う計算 | 検証済み | 加速度・回転、軸と単位、間隔と向き、権限や機器の有無を比較 |
 | 6c | Non-core | 電話と即時メッセージ | 検証済み | OSが表示する通話の選択、宛先、文の保留・受理・到達と未確認を区別 |
 | 6d | Non-core | 拡張現実 | 検証済み | カメラと動きから姿勢を推定し、現地に結びつけた位置、照明・追跡低下と代替を比較 |
-| 7 | Non-core | 仕様と試験 | 部分 | 354で二つの再送方針を比較。実アプリの試験は未評価。 |
+| 7 | Non-core | 仕様と試験 | 検証済み | OS版、窓の幅、権限、通信、画面回転・再開と、単体・端末の試験を対応づける |
 | 8a | Non-core | 同期処理との違い | 部分 | 1321で画面の処理が待つ場合と操作を受ける場合を比較。実端末・一般の並行処理は未評価。 |
 | 8b | Non-core | コールバックによる成功処理 | 部分 | 1321で返事の到着と結果を扱う処理を分け、到着順を比較。実コードと一般の API は未評価。 |
 | 8c | Non-core | 非同期エラー | 部分 | 1321で最新の失敗と古い失敗が遅れて届く場合を比較し、1322で Promise の拒否を試す。一般の非同期エラーは未評価。 |
@@ -88,3 +88,5 @@
 操作、検証、評価の範囲は[電話をかける操作と、文が届いたかを確かめる操作を分けよう](workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-audit.md)を参照。
 
 操作、検証、評価の範囲は[画面に重ねた道しるべがずれたら、ふつうの案内に切り替えよう](workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-audit.md)を参照。
+
+操作、検証、評価の範囲は[画面を回し、閉じて開き直しても、同じ案内が使えるか点検しよう](workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
 import {mobileAugmentedRealityGuidance} from "./workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide.js";
 import {mobileCallAndMessageFlows} from "./workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device.js";
 import {sensorLoggingMobile} from "./workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once.js";
@@ -14674,6 +14675,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("端末を横へ動かしても、同じ現地の場所を指したいときに何を使いますか？",mobileAugmentedRealityGuidance.observe.choices,[mobileAugmentedRealityGuidance.observe.answer],"画面の位置と現地の位置"),operationTrial:"fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-observe"},
    {...scenario("目印が隠れたり、撮影の許可がなかったりしたら、どう知らせますか？",mobileAugmentedRealityGuidance.review.choices,[mobileAugmentedRealityGuidance.review.answer],"追跡と案内の代替"),operationTrial:"fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-review"},
+  ]},
+ 'workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart':{region:'workshop',title:"画面を回し、閉じて開き直しても、同じ案内が使えるか点検しよう",goal:"条件ごとの見える結果と、使う試験を対応づけます。",person:'lira',
+  endingAlt:"港のアプリは時刻を読めます。画面の向き、通信、端末の許可が変わると使える情報が違います。途中の予約が受理されたかも確かめます。",
+  intro:"港のアプリは時刻を読めます。画面の向き、通信、端末の許可が変わると使える情報が違います。途中の予約が受理されたかも確かめます。",
+  lesson:"モバイルの仕様には、画面の変更、端末の許可、通信断、開き直した時の期待を含めます。計算、画面、実際の端末を、確認する内容に応じて使います。",
+  scenarios:[
+   {...scenario("『途中から続けられる』という仕様をどう確かめますか？",mobileSpecificationsAndTests.observe.choices,[mobileSpecificationsAndTests.observe.answer],"使う人が見る状態"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-observe"},
+   {...scenario("試験を繰り返す時に、どの実行環境を使いますか？",mobileSpecificationsAndTests.review.choices,[mobileSpecificationsAndTests.review.answer],"試す条件と道具"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
