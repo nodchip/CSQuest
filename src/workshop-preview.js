@@ -1,3 +1,4 @@
+import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
@@ -5401,6 +5402,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-media":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"媒体と制御を調べる",success:"五つの方法を物理量から区別できました。",run:qubitSignalItLeaves.media.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-read":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"読み出しの違いを比べる",success:"方式ごとの信号を古典の値と結び付けました。",run:qubitSignalItLeaves.read.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-errors":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"既知の状態の記録を照合する",success:"二方向の誤りを記録できました。",run:qubitSignalItLeaves.errors.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-the-marked-shelves-easier-to-find-phase":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"四つの棚の振幅を比べる",success:"当たりの振幅を大きくできました。",run:markedShelvesEasierToFind.phase.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-the-marked-shelves-easier-to-find-repeat":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"反復回数と成功確率を比べる",success:"一番よい回数が変わる条件を見つけられました。",run:markedShelvesEasierToFind.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-the-marked-shelves-easier-to-find-check":{button:'workshop-make-the-marked-shelves-easier-to-find-trial',label:"結果と費用の点検を選ぶ",success:"探索の確率と費用から比べられました。",run:markedShelvesEasierToFind.check.run,draw:drawNoticeLogicTable},

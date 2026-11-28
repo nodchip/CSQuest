@@ -885,10 +885,10 @@ AR-Quantum:トピック:KA Core:6b,AR,AR-Quantum,トピック,KA Core,6b,Mach–
 AR-Quantum:トピック:KA Core:6c,AR,AR-Quantum,トピック,KA Core,6c,Shor の因数分解,検証済み,余りの周期、逆QFTの分布、分数の分母を使った周期候補の検査。,coverage-ar-quantum.md,21,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6d,AR,AR-Quantum,トピック,KA Core,6d,Grover の探索,検証済み,位相反転、振幅の拡散、複数解での反復と過剰反復、問い合わせと準備の費用。,coverage-ar-quantum.md,22,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7,AR,AR-Quantum,トピック,KA Core,7,実装上の観点,部分,1216〜1218で量子ビット方式・読取り・制御の模型を比較。実機と一般の方式は未評価。,coverage-ar-quantum.md,23,原典照合結果は監査記録参照・親子重複候補
-AR-Quantum:トピック:KA Core:7a,AR,AR-Quantum,トピック,KA Core,7a,量子ビットの物理的実装,部分,1216 で超伝導回路・捕捉イオン・光子の構成例を比較。半導体・中性原子など他方式、実機の構築や性能は未評価。,coverage-ar-quantum.md,24,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:7a,AR,AR-Quantum,トピック,KA Core,7a,量子ビットの物理的実装,検証済み,五方式の二状態と操作の代表例。,coverage-ar-quantum.md,24,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7b,AR,AR-Quantum,トピック,KA Core,7b,QPU の古典制御,部分,1218 で補助測定の古典結果に応じて X を選ぶ条件付き制御の固定模型。制御装置、遅延、制御信号や実機は未評価。,coverage-ar-quantum.md,25,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7c,AR,AR-Quantum,トピック,KA Core,7c,誤りの緩和・制御、NISQ とその先,部分,1217 で読取り誤差を較正・補正し、1218 で３量子ビット反復符号の１個の X と限界を比較。一般の誤り訂正・NISQ 全般や実機は未評価。,coverage-ar-quantum.md,26,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:7d,AR,AR-Quantum,トピック,KA Core,7d,測定手法,部分,74・676 は理想的な測定確率。1216 は３方式の読取り例、1217 は１ビットの読取り誤差の固定模型。詳細な測定理論と実機は未評価。,coverage-ar-quantum.md,27,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:7d,AR,AR-Quantum,トピック,KA Core,7d,測定手法,検証済み,検出の信号、古典の値への変換、方向ごとの誤読と検出損失。,coverage-ar-quantum.md,27,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:8,AR,AR-Quantum,トピック,KA Core,8,新しい応用,部分,839・1219・1220で暗号・量子通信・断熱方式の限定例を操作。実用方式の安全性と実機は未評価。,coverage-ar-quantum.md,28,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:8a,AR,AR-Quantum,トピック,KA Core,8a,耐量子暗号,部分,依頼839で LWE の小模型の復元と改変を操作し、関連する ML-KEM と模型の違いを確認。実用方式の実装、安全性や量子攻撃への証明は未評価。,coverage-ar-quantum.md,29,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:8b,AR,AR-Quantum,トピック,KA Core,8b,量子インターネット,部分,1220 で三地点のもつれ交換と測定結果の古典通信を操作。損失・メモリー・接続、一般のネットワークや実機は未評価。,coverage-ar-quantum.md,30,原典照合結果は監査記録参照
@@ -899,7 +899,7 @@ AR-Quantum:学習成果:KA Core:3,AR,AR-Quantum,学習成果,KA Core,3,非古典
 AR-Quantum:学習成果:KA Core:4,AR,AR-Quantum,学習成果,KA Core,4,量子並列性と建設的・破壊的干渉の役割を説明,ゲーム内の代替評価を検証済み,位相問い合わせから振幅の合流と判定までを、出力確率を見ながら選択で説明する。,coverage-ar-quantum.md,40,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:5,AR,AR-Quantum,学習成果,KA Core,5,Shor の QFT の役割をコードから分析,ゲーム内の代替評価を検証済み,既存のperiod-qft.jsのpositions、transformed、pと古典の検査を選択でたどる。,coverage-ar-quantum.md,41,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:6,AR,AR-Quantum,学習成果,KA Core,6,シミュレーターで Shor のプログラムを作り古典部分を示す,ゲーム内の代替評価を検証済み,用意、余りを結び付ける操作、逆QFT、測定、分母と最大公約数の古典検査を有限模型の選択操作で組む。,coverage-ar-quantum.md,42,原典照合結果は監査記録参照
-AR-Quantum:学習成果:KA Core:7,AR,AR-Quantum,学習成果,KA Core,7,各種量子ビットの物理方式の特徴を列挙,部分,1216 で３方式の媒体・準備・操作・読取りの構成例を選ぶ。他方式、一般的な性能比較や自由記述は未評価。,coverage-ar-quantum.md,43,原典照合結果は監査記録参照
+AR-Quantum:学習成果:KA Core:7,AR,AR-Quantum,学習成果,KA Core,7,各種量子ビットの物理方式の特徴を列挙,ゲーム内の代替評価を検証済み,媒体・操作・検出信号の違いと、既知状態での較正を選ぶ。,coverage-ar-quantum.md,43,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:8,AR,AR-Quantum,学習成果,KA Core,8,断熱方式とゲート方式及び適する問題を比較,部分,1219 で２方式の操作と２候補のエネルギー最小化を比較。問題全般の適性、実装、自由な説明は未評価。,coverage-ar-quantum.md,44,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:1,AR,AR-Representation,トピック,CS Core,1,コンピュータアーキテクチャの概要と歴史,検証済み,配線、Manchester Babyの電子的な命令記憶、現代の命令セットとCPUの構成を例に比較。命令セットと実装を区別。,coverage-ar-representation.md,9,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:2,AR,AR-Representation,トピック,CS Core,2,ビット・バイト・ワード,検証済み,1ビット、8ビットのバイト、16/32ビットの値と32/64ビットレジスタ、ABIの整数型・ポインターの幅、同じ4バイトの異なる順序を比較。,coverage-ar-representation.md,10,原典照合結果は監査記録参照

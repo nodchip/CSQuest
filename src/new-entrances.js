@@ -1,3 +1,4 @@
+import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
@@ -7768,6 +7769,15 @@ export const newEntrances={
    {...scenario("符号を変えた後、どうすると当たりの確率が上がりますか？",markedShelvesEasierToFind.phase.choices,[markedShelvesEasierToFind.phase.answer],"符号と大きさを分け、平均を使う段階を見ます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-phase"},
    {...scenario("当たりが増えた時、何回の操作にしますか？",markedShelvesEasierToFind.repeat.choices,[markedShelvesEasierToFind.repeat.answer],"候補数と当たりの割合を見ます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-repeat"},
    {...scenario("探索の結果を使う前に何を確かめますか？",markedShelvesEasierToFind.check.choices,[markedShelvesEasierToFind.check.answer],"当たりであることと、何に時間がかかったかを分けます。"),operationTrial:"fpl-workshop-make-the-marked-shelves-easier-to-find-check"},
+  ]},
+ 'workshop-match-the-qubit-to-the-signal-it-leaves':{region:'workshop',title:"五つの量子ビットを信号で見分けられました",goal:"量子ビットに使う物理量、操作、測定の信号を方式ごとに対応づけよう。",person:'lira',
+  endingAlt:"観測工房の机に光学ガラス、真鍮の輪、冷たい容器など、それぞれ違う装置の模型が並んでいる。",
+  intro:"観測の工房では、別々の道具に二つの状態を用意します。何が量子状態を持ち、どういう信号で読めるか確認しましょう。",
+  lesson:"量子ビットは超伝導回路、捕捉イオン、中性原子、半導体スピン、光子などで実装できます。使う物理量ごとに状態の用意や操作、読み出しの信号が違います。既知の状態を用意して測ると、古典の記録へ移す時の誤りが調べられます。",
+  scenarios:[
+   {...scenario("五つの方式は、何を二つの量子状態として使いますか？",qubitSignalItLeaves.media.choices,[qubitSignalItLeaves.media.answer],"準位、スピン、偏光と操作する道具を見ます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-media"},
+   {...scenario("測定では方式ごとに、何を読み取りますか？",qubitSignalItLeaves.read.choices,[qubitSignalItLeaves.read.answer],"共振器の信号、蛍光、電荷、光子の到着を比べます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-read"},
+   {...scenario("正しい値を用意しても違う記録が出る時、何を数えますか？",qubitSignalItLeaves.errors.choices,[qubitSignalItLeaves.errors.answer],"誤読の向きと光が届かない時を分けます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-errors"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
