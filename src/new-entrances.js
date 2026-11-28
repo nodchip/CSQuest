@@ -1,3 +1,4 @@
+import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
 import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
 import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
@@ -10655,6 +10656,15 @@ export const newEntrances={
    {...scenario("見本から動きを学ぶなら、どう使いますか？",WorkshopDemonstrationRewards.imitate.choices,[WorkshopDemonstrationRewards.imitate.answer],"壺を運ぶ見本が届いた"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-imitate"},
    {...scenario("二つの目的は同じ見本を説明できますか？",WorkshopDemonstrationRewards.infer.choices,[WorkshopDemonstrationRewards.infer.answer],"同じ実演を説明する二つの目的"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-infer"},
    {...scenario("理由を見分けるにはどんな実演を見ますか？",WorkshopDemonstrationRewards.compare.choices,[WorkshopDemonstrationRewards.compare.answer],"条件を変えた別の見本を見せてもらう"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-compare"},
+  ]},
+ 'workshop-match-learning-methods-to-the-kind-of-evidence-and-task':{region:'workshop',title:"五つの学習手法を、使う仕事の違いから比べた",goal:"木、回帰、確率の二つの模型、深層の網を用途に照らし合わせ、単純な方法との試験も読んでください。",person:'lira',
+  endingAlt:"規則の枝、確率の札、絵の格子を別々に並べて作業に割り当てる評議会",
+  intro:"書庫、配達、図の読み取りから、違う学習模型を使いたいと相談されました。説明しやすさ、必要な記録、試した成績を比べます。",
+  lesson:"学習手法は、説明したい条件、観測どうしの関係、データの量、必要な特徴によって向く用途が変わります。単純な方法も含め、使う仕事に近い資料で比較します。",
+  scenarios:[
+   {...scenario("仕事に合わせて決定木とロジスティック回帰をどう選びますか？",WorkshopMethodsByDomain.trees.choices,[WorkshopMethodsByDomain.trees.answer],"札を分類する二つの方法"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trees"},
+   {...scenario("観測が結びつくかで、どんな確率の模型を考えますか？",WorkshopMethodsByDomain.probability.choices,[WorkshopMethodsByDomain.probability.answer],"言葉や目印を確率から判断する"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-probability"},
+   {...scenario("手書きの結果から、深い網を使うかどうかをどう判断しますか？",WorkshopMethodsByDomain.evidence.choices,[WorkshopMethodsByDomain.evidence.answer],"図の特徴を自分で作るか、網に学ばせるか"),operationTrial:"fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-evidence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

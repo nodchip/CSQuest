@@ -1,3 +1,4 @@
+import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
 import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
 import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
@@ -5687,6 +5688,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trees":{button:'workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trial',label:"この判断を試す",success:"木は条件で部屋を分けるように枝分かれします。ロジスティック回帰では、この例では特徴の重みを足した値から確率を出せます。",run:WorkshopMethodsByDomain.trees.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-probability":{button:'workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trial',label:"この判断を試す",success:"ナイーブベイズは条件付き独立の仮定を使います。関係が重要なら、依存を明示できるネットワークを検討します。",run:WorkshopMethodsByDomain.probability.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-learning-methods-to-the-kind-of-evidence-and-task-evidence":{button:'workshop-match-learning-methods-to-the-kind-of-evidence-and-task-trial',label:"この判断を試す",success:"網には複雑な特徴を学べる利点があります。この試験では少ない特徴の最近傍も強く、分野や目的ごとに評価が必要です。",run:WorkshopMethodsByDomain.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-imitate":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"行動模倣は教え手が取った行動を正解とする学習です。状態の違う例にも使えるか試します。",run:WorkshopDemonstrationRewards.imitate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-infer":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"逆強化学習は、どんな報酬や費用なら実演を説明できるかを考えます。ここでは二つの目的が同じ行動を説明します。",run:WorkshopDemonstrationRewards.infer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-compare":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"候補が異なる予測を出す場面を使うと目的の手掛かりが増えます。推定と本人が伝えた目的も分けます。",run:WorkshopDemonstrationRewards.compare.run,draw:drawNoticeLogicTable},
