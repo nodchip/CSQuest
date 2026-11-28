@@ -11,3 +11,5 @@
 これらの追加課題は元の依頼の達成条件に含まれず、依頼達成だけで追加課題の完了や実機での開発能力を示すものではない。モデルの入力と結果は固定され、位置の誤差、サーバーの認証・保存、多様なエラー、情報保護の全体も評価しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-audit.md)を参照。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-audit.md)を参照。

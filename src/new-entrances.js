@@ -1,3 +1,4 @@
+import {mobileLocationAndDataApi} from "./workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js";
 import {mobilePowerAndPerformance} from "./workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline.js";
 import {mobileAdaptiveLayout} from "./workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use.js";
 import {mobileOfflinePatterns} from "./workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice.js";
@@ -14638,6 +14639,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("通信を始めると３mJ、記録１件を送るたび0.1mJとします。１秒10件をまとめるとどうなりますか？",mobilePowerAndPerformance.observe.choices,[mobilePowerAndPerformance.observe.answer],"同じ10件を送る費用"),operationTrial:"fpl-workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-observe"},
    {...scenario("警報の締切は0.25秒です。普段の記録と同じまとめ方を使いますか？",mobilePowerAndPerformance.review.choices,[mobilePowerAndPerformance.review.answer],"用途ごとに測る"),operationTrial:"fpl-workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-review"},
+  ]},
+ 'workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api':{region:'workshop',title:"位置がはっきりしない時は、近くの港を候補から選ぼう",goal:"位置を使う時と使わない時を選び、決まった港の情報だけを読む仕組みを組みます。",person:'lira',
+  endingAlt:"旅人が近くの時刻を探します。位置の許可や、道具が示す位置の確かさが違う場合があります。時刻は選んだ港の番号で探せます。",
+  intro:"旅人が近くの時刻を探します。位置の許可や、道具が示す位置の確かさが違う場合があります。時刻は選んだ港の番号で探せます。",
+  lesson:"位置を使うアプリでは、許可、精度、距離で結果を変えます。手動で選ぶ方法を残し、APIには目的に必要な情報だけを渡して、応答や通信断の状態を伝えます。",
+  scenarios:[
+   {...scenario("位置を許可しないときと、40m先だが推定した精度が270mとされるときは、どの画面を使いますか？",mobileLocationAndDataApi.observe.choices,[mobileLocationAndDataApi.observe.answer],"位置の許可と距離"),operationTrial:"fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-observe"},
+   {...scenario("旅人が港を選びました。時刻の問い合わせに何を渡しますか？",mobileLocationAndDataApi.review.choices,[mobileLocationAndDataApi.review.answer],"案内を読む条件"),operationTrial:"fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

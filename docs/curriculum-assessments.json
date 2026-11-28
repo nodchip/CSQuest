@@ -677,16 +677,18 @@
       }
     },
     "SPD-Mobile:学習成果:KA Core:2": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
-      "row_sha256": "45c326984d02a7da8e8c22b6adc35f3114635bf02ac383a70a0b0d100647bcfe",
+      "row_sha256": "2d41c8ed8e49a476fcf1fe8bdea4f0ed37c04e470ad2aacf121e276f84089321",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
-        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef"
+        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef",
+        "src/workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js": "96b30d7f995781a78c7339758df52fdb70b3b0eec3f87ce2b0abc48680aafe4c",
+        "tests/workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.test.js": "6c5c761229b64d2ff5652c63daf5b0298618ce5b56bf30a579b56cfb9785cf03"
       }
     },
     "FPL-Event-Driven:トピック:CS Core:4": {
