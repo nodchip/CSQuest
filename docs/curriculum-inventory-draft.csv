@@ -2548,7 +2548,7 @@ OS-Purpose:トピック:CS Core・例:6c,OS,OS-Purpose,トピック,CS Core・�
 OS-Purpose:トピック:CS Core・例:6d,OS,OS-Purpose,トピック,CS Core・例,6d,ファームウェア脆弱性を通じた迂回,検証済み,起動前とOSの領域の信頼を別々に確認し、再設置だけで起動前の問題が解消しない模型を比較する。,coverage-os-purpose.md,18,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6e,OS,OS-Purpose,トピック,CS Core・例,6e,仮想機械の不十分な隔離によるホストへの攻撃,検証済み,ゲストとホストのCPU、物理メモリ、装置の境界を分け、認可と装置側のメモリ制限を組み合わせる。,coverage-os-purpose.md,19,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6f,OS,OS-Purpose,トピック,CS Core・例,6f,ハードウェア・ファームウェア脆弱性の緩和と性能への影響,検証済み,OSと機器が担う対策をシステムの境界で考え、切替えの多さが追加の費用にどう影響するか比較する。,coverage-os-purpose.md,20,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core:7,OS,OS-Purpose,トピック,CS Core,7,シェルとシステムプログラミングでの OS 機能の利用,部分,151〜153 は処理の受渡し、終了状態、環境変数。実シェルや API の記述は未評価。,coverage-os-purpose.md,21,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core:7,OS,OS-Purpose,トピック,CS Core,7,シェルとシステムプログラミングでの OS 機能の利用,検証済み,PowerShellのパイプラインとNode.jsのファイルAPIで同じ記録を処理し、子プロセスの環境、出力、終了コードを比較する。,coverage-os-purpose.md,21,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:1,OS,OS-Purpose,学習成果,CS Core,1,現代の OS の目的と機能を理解,ゲーム内の代替評価を検証済み,用途を決めるアプリと、共通の機能・資源・機器を仲介するOSの役割を、二プロセスのファイル実験や四機能で選ぶ。,coverage-os-purpose.md,27,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:2,OS,OS-Purpose,学習成果,CS Core,2,用途ごとの設計上の問題を評価,ゲーム内の代替評価を検証済み,リアルタイム・モバイル・サーバーの固定条件から守る設計条件を選び、期限や電力、成功件数と保護を比較する。,coverage-os-purpose.md,28,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:3,OS,OS-Purpose,学習成果,CS Core,3,利便性、効率、進化可能性に関わる OS の機能を理解,ゲーム内の代替評価を検証済み,共通の操作、通知による待ち時間の利用、新装置への対応のそれぞれを模型で比較する。,coverage-os-purpose.md,29,原典照合結果は監査記録参照

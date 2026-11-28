@@ -1,3 +1,4 @@
+import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
 import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
 import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
@@ -6119,6 +6120,16 @@ export const newEntrances={
    {...scenario("仮想マシンを分けるとき、CPU、記憶、装置をどう扱いますか？",workshopProtectTheLayerUnderTheSystemTrials.guests.choices,[workshopProtectTheLayerUnderTheSystemTrials.guests.answer],"道具自身が使える範囲と、装置が届く範囲も考えます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-guests"},
    {...scenario("装置が記憶を直接使う場合は、窓口だけで十分ですか？",workshopProtectTheLayerUnderTheSystemTrials.devices.choices,[workshopProtectTheLayerUnderTheSystemTrials.devices.answer],"頼む人にある許可と、道具が到達できる場所を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-devices"},
    {...scenario("CPUや起動前の部品への対策が、同じ仕事の時間にどう影響しますか？",workshopProtectTheLayerUnderTheSystemTrials.costs.choices,[workshopProtectTheLayerUnderTheSystemTrials.costs.answer],"保護が必要な境界を、何度通るか比べます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-costs"},
+  ]},
+ 'workshop-work-from-the-command-line':{region:'workshop',title:"作業をつなぐシェルと、OSへ頼む道具を使う",goal:"ファイルの行と子の道具の返事を、どう受け渡すか確かめよう。",person:'lira',
+  endingAlt:"工房の仲間が二つの装置を小さな通路でつなぎ、渡した札と作業が終わった印を別々に見る。",
+  intro:"工房に、一つの道具で読み出した台帳の行を、次の道具に渡す窓口があります。台帳から灯油だけを抜き出し、処理が終わった状態も受け取ってください。同じファイルを、プログラムから開いた結果も比べます。",
+  lesson:"シェルでは、OSが提供するファイルやプロセスの機能をコマンドで利用し、出力を次の処理へ渡せます。システムプログラミングでは、ライブラリのAPIなどを通して同じ機能を呼べます。データの出力、処理の終了コード、起動時に渡す環境の設定は別々に扱います。",
+  scenarios:[
+   {...sequence("台帳から灯油の行を抜き出して数えるには、仕事をどの順につなぎますか？",workshopWorkFromTheCommandLineTrials.pipeline.choices,workshopWorkFromTheCommandLineTrials.pipeline.answer,"まずどこから行が来るか考えます。"),operationTrial:"fpl-workshop-work-from-the-command-line-pipeline"},
+   {...scenario("シェルとプログラムでは、同じファイルをどう読みますか？",workshopWorkFromTheCommandLineTrials.interfaces.choices,[workshopWorkFromTheCommandLineTrials.interfaces.answer],"使う窓口が違っても、同じ記録へ依頼できるか見ます。"),operationTrial:"fpl-workshop-work-from-the-command-line-interfaces"},
+   {...scenario("値を受け取ったこと、処理が終わった状態、起動前に渡した設定は同じ情報ですか？",workshopWorkFromTheCommandLineTrials.results.choices,[workshopWorkFromTheCommandLineTrials.results.answer],"どこから結果を受け取ったかを分けます。"),operationTrial:"fpl-workshop-work-from-the-command-line-results"},
+   {...scenario("次の道具を動かすとき、何を渡し、何を返してもらいますか？",workshopWorkFromTheCommandLineTrials.boundaries.choices,[workshopWorkFromTheCommandLineTrials.boundaries.answer],"処理の前と後で、使う情報が違います。"),operationTrial:"fpl-workshop-work-from-the-command-line-boundaries"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

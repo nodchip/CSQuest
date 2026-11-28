@@ -1,3 +1,4 @@
+import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
 import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
 import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
@@ -5250,6 +5251,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-work-from-the-command-line-pipeline":{button:'workshop-work-from-the-command-line-trial',label:"読む、選ぶ、数える操作を並べる",success:"台帳から必要な行だけを集めました。",run:workshopWorkFromTheCommandLineTrials.pipeline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-work-from-the-command-line-interfaces":{button:'workshop-work-from-the-command-line-trial',label:"コマンドの操作とAPIの利用を比べる",success:"違う道具で同じ結果を得られました。",run:workshopWorkFromTheCommandLineTrials.interfaces.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-work-from-the-command-line-results":{button:'workshop-work-from-the-command-line-trial',label:"出力と終了コードと環境を照合する",success:"受け渡した三種類の情報が分かりました。",run:workshopWorkFromTheCommandLineTrials.results.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-work-from-the-command-line-boundaries":{button:'workshop-work-from-the-command-line-trial',label:"値を渡す窓口と状態を確かめる窓口を選ぶ",success:"別の処理の結果を使って進められました。",run:workshopWorkFromTheCommandLineTrials.boundaries.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-layer-under-the-system-firmware":{button:'workshop-protect-the-layer-under-the-system-trial',label:"再設置する層と検査の結果を比べる",success:"問題の残る層を切り分けられました。",run:workshopProtectTheLayerUnderTheSystemTrials.firmware.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-layer-under-the-system-guests":{button:'workshop-protect-the-layer-under-the-system-trial',label:"仮想マシンの境界を選ぶ",success:"区切った作業場所で守る範囲が分かりました。",run:workshopProtectTheLayerUnderTheSystemTrials.guests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-layer-under-the-system-devices":{button:'workshop-protect-the-layer-under-the-system-trial',label:"窓口と装置の記憶の保護を組み合わせる",success:"両方の制限が必要な場合を確認しました。",run:workshopProtectTheLayerUnderTheSystemTrials.devices.run,draw:drawNoticeLogicTable},
