@@ -1,3 +1,4 @@
+import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
 import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
 import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
 import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
@@ -6317,6 +6318,16 @@ export const newEntrances={
    {...scenario("最後の品を二人が確保できたと報告する順番はどれですか？",workshopReserveTheLastItemOnceTrials.reservation.choices,[workshopReserveTheLastItemOnceTrials.reservation.answer],"二人が在庫を確認する時点と、減らす時点を追います。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-reservation"},
    {...scenario("確認した値が別の作業に変えられたら、どんな操作が使えますか？",workshopReserveTheLastItemOnceTrials.fix.choices,[workshopReserveTheLastItemOnceTrials.fix.answer],"どの時点で現在の値と一致するか調べます。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-fix"},
    {...scenario("修正の前後で、何を試せば確保は一人だけだと分かりますか？",workshopReserveTheLastItemOnceTrials.test.choices,[workshopReserveTheLastItemOnceTrials.test.answer],"二人の重なり方と最後に残った在庫を見ます。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-test"},
+  ]},
+ 'workshop-choose-how-to-guard-shared-drawers':{region:'workshop',title:"共用棚の記録を、一つずつ正しく変える",goal:"鍵をかける範囲と、鍵なしで一度に更新する操作を比べよう。",person:'lira',
+  endingAlt:"工房で、仲間が品物をしまう引き出しごとに、別々の鍵を使って整理している。",
+  intro:"工房では、別々の棚を使う人も一つの鍵を待っていました。棚ごとに鍵を持つ案と、棚の先頭の札だけを一度に更新する案が出ました。どんな仕事なら重ねられ、何を別に確認する必要があるかを考えましょう。",
+  lesson:"全体を一つの鍵で守る方法は理解しやすく、独立した操作も待つ場合があります。棚ごとに鍵を分ければ仕事を重ねやすくなります。ロックを使わない共有リストでは、比較交換などで更新の成立する時点を決め、途中で値が戻るABA問題や、外した項目をいつ再利用できるかを考えます。",
+  scenarios:[
+   {...scenario("別々の棚と同じ棚で、二件の仕事の完了時刻はどう変わりますか？",workshopChooseHowToGuardSharedDrawersTrials.grain.choices,[workshopChooseHowToGuardSharedDrawersTrials.grain.answer],"鍵を分けても、同じ棚は同じ鍵を使います。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-grain"},
+   {...scenario("鍵を棚ごとにすると、どんな仕事を重ねられますか？",workshopChooseHowToGuardSharedDrawersTrials.tradeoff.choices,[workshopChooseHowToGuardSharedDrawersTrials.tradeoff.answer],"一つの仕事が二つの棚を使う場合も考えます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-tradeoff"},
+   {...scenario("リストの先頭がAに戻ったら、前に見たBを次の札にしてよいですか？",workshopChooseHowToGuardSharedDrawersTrials.cas.choices,[workshopChooseHowToGuardSharedDrawersTrials.cas.answer],"先頭と、前に見た次の札が今も同じかを分けて考えます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-cas"},
+   {...scenario("鍵を使わないリストで、それぞれの仕事が正しく進むには何を確かめますか？",workshopChooseHowToGuardSharedDrawersTrials.progress.choices,[workshopChooseHowToGuardSharedDrawersTrials.progress.answer],"いつ更新されるか、誰かが進めるか、外した項目の使い手がいないかを見ます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-progress"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

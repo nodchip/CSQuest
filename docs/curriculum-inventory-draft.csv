@@ -2433,7 +2433,7 @@ OS-Concurrency:トピック:KA Core:7,OS,OS-Concurrency,トピック,KA Core,7,�
 OS-Concurrency:トピック:KA Core:8,OS,OS-Concurrency,トピック,KA Core,8,デッドロックと飢餓の条件・緩和,検証済み,四条件、取得順での予防、割当ての安全な完了順、検出後の回復、受付の公平さが成り立つ条件を比べる。,coverage-os-concurrency.md,16,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:9,OS,OS-Concurrency,トピック,KA Core,9,セマフォ・ミューテックス・条件変数による安全な実装,検証済み,排他、同時に利用できる数、条件の待機と再確認を使い分け、一件のログの受渡しと二枠の貸出しを実行例で評価する。,coverage-os-concurrency.md,17,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:10,OS,OS-Concurrency,トピック,KA Core,10,共有メモリの競合,検証済み,原子的なロードとストアを分けた更新、確認と減算を分けた在庫確保を、共有値を読む時点で分析する。,coverage-os-concurrency.md,18,原典照合結果は監査記録参照
-OS-Concurrency:トピック:Non-core:11,OS,OS-Concurrency,トピック,Non-core,11,OS オブジェクトの原子的アクセス、鍵の粒度、ロックなしの構造,部分,567で原子的な操作、630で鍵の粒度、814で比較交換と再試行、815で ABA と更新番号を固定模型で比較。一般のロックなしリスト、実 OS のオブジェクトや性能は未評価。,coverage-os-concurrency.md,19,原典照合結果は監査記録参照
+OS-Concurrency:トピック:Non-core:11,OS,OS-Concurrency,トピック,Non-core,11,OS オブジェクトの原子的アクセス、鍵の粒度、ロックなしの構造,検証済み,同じ対象・別の対象で大きな鍵と小さな鍵を比較し、ロックなしの共有リストで更新の成立、再試行、ABA問題、項目の寿命を判断する。,coverage-os-concurrency.md,19,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:1,OS,OS-Concurrency,学習成果,CS Core,1,OS の並行処理の利点・欠点,ゲーム内の代替評価を検証済み,待機中の別作業、複数コアでの同時実行と、切替え・共有状態の同期費用を判断する。,coverage-os-concurrency.md,25,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:2,OS,OS-Concurrency,学習成果,CS Core,2,アーキテクチャ上の実行と競合の関係,ゲーム内の代替評価を検証済み,読み取り、加算、書き込みの順序と共有値の関係を追い、割込みやコアの数に応じて失敗する選択を見分ける。,coverage-os-concurrency.md,26,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:3,OS,OS-Concurrency,学習成果,CS Core,3,複数プロセッサの並行処理の問題,ゲーム内の代替評価を検証済み,コアごとの実行と共有値、割込みの範囲、原子的に更新する利点を区別する。,coverage-os-concurrency.md,27,原典照合結果は監査記録参照
