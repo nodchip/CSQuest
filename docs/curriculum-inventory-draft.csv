@@ -475,9 +475,9 @@ AI-SEP:トピック:KA Core:4a-i,AI,AI-SEP,トピック,KA Core,4a-i,追加応�
 AI-SEP:トピック:KA Core:4b,AI,AI-SEP,トピック,KA Core,4b,追加応用のデータ入手・不足・品質,未照合,異なる分野の実応用は未確認。,coverage-ai-sep.md,31,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:4b-i,AI,AI-SEP,トピック,KA Core,4b-i,追加応用の前処理,検証済み,実ファイルから時刻、欠測、１時間の集約の条件を選ぶ,coverage-ai-sep.md,32,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:4b-ii,AI,AI-SEP,トピック,KA Core,4b-ii,追加応用のデータの偏り,検証済み,一軒という対象範囲と時期別の欠測への選択の偏りを確認,coverage-ai-sep.md,33,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:4c,AI,AI-SEP,トピック,KA Core,4c,追加応用のアルゴリズムの偏り,部分,1042で医療予測とは異なる画像分類の実研究における誤分類率を比較。原因や実利用への一般化は未評価。,coverage-ai-sep.md,34,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:4d,AI,AI-SEP,トピック,KA Core,4d,追加応用の評価の偏り,未照合,異なる分野の実応用は未確認。,coverage-ai-sep.md,35,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:4e,AI,AI-SEP,トピック,KA Core,4e,追加応用の社会的影響,未照合,異なる分野の実応用は未確認。,coverage-ai-sep.md,36,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:4c,AI,AI-SEP,トピック,KA Core,4c,追加応用のアルゴリズムの偏り,検証済み,前日・前週を写す規則の高負荷での強い過小傾向を確認,coverage-ai-sep.md,34,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:4d,AI,AI-SEP,トピック,KA Core,4d,追加応用の評価の偏り,検証済み,時系列の選択と試験、全体と負荷別、平均と件数を区別,coverage-ai-sep.md,35,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:4e,AI,AI-SEP,トピック,KA Core,4e,追加応用の社会的影響,検証済み,電力の予測誤差に伴う供給・費用・住民への影響を比較,coverage-ai-sep.md,36,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:5,AI,AI-SEP,トピック,KA Core,5,展開済み深層生成モデルの追加的な理解,部分,457〜459で生成・復元・注意の限定例を操作。実モデルとの接続は未評価。,coverage-ai-sep.md,37,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:5a,AI,AI-SEP,トピック,KA Core,5a,画像生成の仕組みと attention,部分,458の復元と459の attention は別々の固定模型。実モデルの学習・逐次生成・両者の接続は未対応。,coverage-ai-sep.md,38,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:5b,AI,AI-SEP,トピック,KA Core,5b,言語モデルの仕組みと attention,部分,457の語の選択と459の attention は別々の固定模型。実モデル全体との接続は未対応。,coverage-ai-sep.md,39,原典照合結果は監査記録参照

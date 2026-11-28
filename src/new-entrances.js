@@ -1,3 +1,4 @@
+import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
 import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
 import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
 import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
@@ -10455,6 +10456,15 @@ export const newEntrances={
    {...scenario("１時間の値に直すとき、どうそろえますか？",PowerSeriesCleaned.parse.choices,[PowerSeriesCleaned.parse.answer],"１分ごとの記録を１時間ごとにまとめる"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-parse"},
    {...scenario("月ごとの欠測をどう比較しますか？",PowerSeriesCleaned.distribution.choices,[PowerSeriesCleaned.distribution.answer],"欠けている測定の集まり方を確かめる"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-distribution"},
    {...scenario("別の世帯にも当てはめられますか？",PowerSeriesCleaned.population.choices,[PowerSeriesCleaned.population.answer],"記録を別の家に使いたいと言われた"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-population"},
+  ]},
+ 'workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks':{region:'workshop',title:"実際の電力記録で時期と高い消費の予測を比べた",goal:"二つの時期と高い負荷の時間を比べ、使う前に調べたい影響を決めてください。",person:'lira',
+  endingAlt:"電力の台帳に二つの予測を並べ、見逃した時間を示す運転係",
+  intro:"一軒の電力を、前日と前週の記録から予測しました。平均誤差だけでは、消費が大きい時間の見逃しが分かりません。",
+  lesson:"予測が平均で合っていても、特定の時期や高い負荷で見誤ることがあります。時期を分けて評価し、過小と過大による費用や利用者の影響を調べます。",
+  scenarios:[
+   {...scenario("６月と７月でどちらの誤差が小さいですか？",PowerForecastEvaluation.month.choices,[PowerForecastEvaluation.month.answer],"二つの期間に同じ予測を使う"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-month"},
+   {...scenario("高い時間だけ見るとどちら向きの誤りですか？",PowerForecastEvaluation.peaks.choices,[PowerForecastEvaluation.peaks.answer],"７月全体と、実測が高かった時間を比べる"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-peaks"},
+   {...scenario("どんな影響を運用前に確かめますか？",PowerForecastEvaluation.effects.choices,[PowerForecastEvaluation.effects.answer],"供給の備えに使う前に考える"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-effects"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
