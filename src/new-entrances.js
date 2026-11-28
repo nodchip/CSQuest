@@ -1,3 +1,4 @@
+import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
 import {deliveryRecordLifetimeOwners} from "./workshop-assign-owners-and-protect-a-delivery-record-through-retirement.js";
 import {auditRouteRankingImpact} from "./workshop-audit-a-route-ranking-model-with-two-groups-of-travelers.js";
 import {privacyAndSafetyInLibraryTokens} from "./workshop-keep-a-library-token-useful-without-publishing-reader-records.js";
@@ -12248,6 +12249,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("設計、運用、廃止のそれぞれで誰が何を確かめますか？",deliveryRecordLifetimeOwners.observe.choices,[deliveryRecordLifetimeOwners.observe.answer],"受取記録の利用期間"),operationTrial:"fpl-workshop-assign-owners-and-protect-a-delivery-record-through-retirement-observe"},
    {...scenario("保護に関する要件が適用されるとき、どう確かめ続けますか？",deliveryRecordLifetimeOwners.review.choices,[deliveryRecordLifetimeOwners.review.answer],"適用される法を確認する場合"),operationTrial:"fpl-workshop-assign-owners-and-protect-a-delivery-record-through-retirement-review"},
+  ]},
+ 'workshop-look-past-faster-replies-when-designing-night-alerts':{region:'workshop',title:"返事の速さだけで決めず、夜の知らせを見直そう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"いつでも届くベルのおかげで、注文への返事が早くなりました。夜に起きて返事をする必要があるか調べます。",
+  intro:"いつでも届くベルのおかげで、注文への返事が早くなりました。夜に起きて返事をする必要があるか調べます。",
+  lesson:"デジタルウェルビーイングを考える設計では、使う時間、注意、休息、生活への影響も調べます。早く返すという直接の目的を広げ、必要な通知と後で見られる通知、本人が調整できる条件を分けて見直します。",
+  scenarios:[
+   {...scenario("返事を早くする以外に、どんな目的や問題を考えますか？",nightAlertWellbeing.observe.choices,[nightAlertWellbeing.observe.answer],"架空の夜の知らせ"),operationTrial:"fpl-workshop-look-past-faster-replies-when-designing-night-alerts-observe"},
+   {...scenario("通知を変更した後、何を分けて確かめますか？",nightAlertWellbeing.review.choices,[nightAlertWellbeing.review.answer],"変更後に見る結果"),operationTrial:"fpl-workshop-look-past-faster-replies-when-designing-night-alerts-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
