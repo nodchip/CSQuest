@@ -1,3 +1,4 @@
+import {assistiveToolsForWayfinding,drawGateControlExample} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
 import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
 import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
@@ -5860,6 +5861,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-observe":{button:'workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial',label:"この判断を試す",success:"支援技術ごとにできることが異なり、ソフトウェアから名前、役割、状態を正しく得られる必要があります。",run:assistiveToolsForWayfinding.observe.run,reference:assistiveToolsForWayfinding.observe.reference,draw:drawGateControlExample},
+ "fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-review":{button:'workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-trial',label:"この判断を試す",success:"開発の検査と、支援技術の実際の操作は相補的です。ツリーで名前があることから説明の分かりやすさまでは分かりません。",run:assistiveToolsForWayfinding.review.run,reference:assistiveToolsForWayfinding.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-one-route-notice-that-works-in-several-conditions-observe":{button:'workshop-design-one-route-notice-that-works-in-several-conditions-trial',label:"この判断を試す",success:"同じ用件に複数の方法で到達できる作りは、支援が必要な人に加えて環境や荷物のために困る人にも役立ちます。",run:universalRouteNotice.observe.run,reference:universalRouteNotice.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-one-route-notice-that-works-in-several-conditions-review":{button:'workshop-design-one-route-notice-that-works-in-several-conditions-trial',label:"この判断を試す",success:"ユニバーサルデザインでは情報、操作の力、利用空間などを初めから考え、いろいろな人と評価します。",run:universalRouteNotice.review.run,reference:universalRouteNotice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-observe":{button:'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-trial',label:"この判断を試す",success:"本人と対話して、取り除ける障壁と実際の運営で可能な方法を確かめます。",run:reasonableAccommodationAtFestival.observe.run,reference:reasonableAccommodationAtFestival.observe.reference,draw:drawNoticeLogicTable},

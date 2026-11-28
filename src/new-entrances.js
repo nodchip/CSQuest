@@ -1,3 +1,4 @@
+import {assistiveToolsForWayfinding} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
 import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
 import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
@@ -12294,6 +12295,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("風や暗さなどが違っても案内が届く組合せはどれですか？",universalRouteNotice.observe.choices,[universalRouteNotice.observe.answer],"同じ閉鎖情報を使う場面"),operationTrial:"fpl-workshop-design-one-route-notice-that-works-in-several-conditions-observe"},
    {...scenario("同じ案内をいろいろな人が使えるか、どんな条件で試しますか？",universalRouteNotice.review.choices,[universalRouteNotice.review.answer],"設計後に確かめること"),operationTrial:"fpl-workshop-design-one-route-notice-that-works-in-several-conditions-review"},
+  ]},
+ 'workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls':{region:'workshop',title:"案内のどこで困るかを調べ、支援する道具を選ぼう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"案内板を水晶に写すと、読む、見る、押すときの壁が見つかりました。壁と、それを減らす道具を組み合わせます。",
+  intro:"案内板を水晶に写すと、読む、見る、押すときの壁が見つかりました。壁と、それを減らす道具を組み合わせます。",
+  lesson:"支援技術は利用者とソフトウェアのやりとりを支えます。案内の論理的な順、操作の名前・役割・状態、キーボードで動くことを用意します。開発用の検査と、本人が自身の道具で使うときの評価を組み合わせます。",
+  scenarios:[
+   {...scenario("三つの壁にどの道具と工夫を組み合わせますか？",assistiveToolsForWayfinding.observe.choices,[assistiveToolsForWayfinding.observe.answer],"利用者が希望する方法"),operationTrial:"fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-observe"},
+   {...scenario("開発の検査と利用者が使った結果をどう区別しますか？",assistiveToolsForWayfinding.review.choices,[assistiveToolsForWayfinding.review.answer],"工房が行う検査"),operationTrial:"fpl-workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
