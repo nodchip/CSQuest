@@ -1,3 +1,4 @@
+import {weightedCykTelescopeCases} from "./workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence.js";
 import {cfgChartSpanCases} from "./workshop-build-a-sentence-one-adjacent-span-at-a-time.js";
 import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
 import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
@@ -9964,6 +9965,15 @@ export const newEntrances={
    {...scenario("品詞や句を表す札は、まずどの区間に置きますか？",cfgChartSpanCases.lexical.choices,[cfgChartSpanCases.lexical.answer],"「travelers read maps」の一語ずつを、品詞の札にする"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-lexical"},
    {...scenario("どの区間をつなぐと、文全体を表す札Sを置けますか？",cfgChartSpanCases.chart.choices,[cfgChartSpanCases.chart.answer],"隣り合う区間を二つ合わせて、長い札を作る"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-chart"},
    {...scenario("読み方が複数ある文では、確率をどう使えますか？",cfgChartSpanCases.choice.choices,[cfgChartSpanCases.choice.answer],"一通りの読み方でよい場面と、複数を比べたい場面"),operationTrial:"fpl-workshop-build-a-sentence-one-adjacent-span-at-a-time-choice"},
+  ]},
+ 'workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence':{region:'workshop',title:"遠眼鏡を使ったのは誰か、二つの読み方を比べられました",goal:"区間の分け方と規則の確率を比べ、有力な一つの構造と語列全体の確率をそれぞれ求めましょう。",person:'lira',
+  endingAlt:"二人の読み手が、遠眼鏡と旅人を表す札の置く場所を机の上で変えています。",
+  intro:"番人が旅人を見た記録に、遠眼鏡の語があります。番人が使ったのか、旅人が持っていたのか、同じ語に二通りの構造が考えられます。",
+  lesson:"確率付き文法では、一つの解析を作る規則の確率を掛けます。最良の解析には大きい値を残し、文が出る確率には同じ語列を作る解析の値を足します。",
+  scenarios:[
+   {...scenario("遠眼鏡は文のどの部分に付けられますか？",weightedCykTelescopeCases.attachments.choices,[weightedCykTelescopeCases.attachments.answer],"「番人 見た 旅人 遠眼鏡」の最後をどこにつけるか"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-attachments"},
+   {...scenario("確率の積が大きい構造を一つ選ぶと、どちらの読み方ですか？",weightedCykTelescopeCases.viterbi.choices,[weightedCykTelescopeCases.viterbi.answer],"各構造で、使った規則が出る確率を掛ける"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-viterbi"},
+   {...scenario("最良の構造を知る場合と、語列の確率を求める場合で、表に残す値はどう違いますか？",weightedCykTelescopeCases.inside.choices,[weightedCykTelescopeCases.inside.answer],"構造を一つ選ぶ場合と、文全体の重みを求める場合"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-inside"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
