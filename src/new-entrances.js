@@ -1,3 +1,4 @@
+import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
 import {noticePersonasAndAffectedPeople} from "./workshop-separate-who-uses-a-notice-from-who-is-affected.js";
 import {taskBasedDesignEvaluation} from "./workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem.js";
 import {surveyQuestionAndNonresponse} from "./workshop-write-a-neutral-survey-and-interpret-who-did-not-answer.js";
@@ -12085,6 +12086,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("案内を作る前に、誰を調査に含めますか？",noticePersonasAndAffectedPeople.observe.choices,[noticePersonasAndAffectedPeople.observe.answer],"夕方の門に関する記録"),operationTrial:"fpl-workshop-separate-who-uses-a-notice-from-who-is-affected-observe"},
    {...scenario("観察と、まだ確かめていない推測をどう分けますか？",noticePersonasAndAffectedPeople.review.choices,[noticePersonasAndAffectedPeople.review.answer],"配達人の発言と観察"),operationTrial:"fpl-workshop-separate-who-uses-a-notice-from-who-is-affected-review"},
+  ]},
+ 'workshop-turn-two-needs-into-user-stories-and-check-them':{region:'workshop',title:"旅人の困りごとから利用者物語を組み立てよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"雨の夜も門を使う人と、変更を知らせる人から要望が届きました。",
+  intro:"雨の夜も門を使う人と、変更を知らせる人から要望が届きました。",
+  lesson:"利用者物語には立場、必要なこと、目的を記録します。面接と現場観察で根拠を集め、別の役割も含め、設計後に見て確認できる条件に結びつけます。",
+  scenarios:[
+   {...scenario("最初の相談から、どの利用者物語を作りますか？",turnNeedsIntoStories.observe.choices,[turnNeedsIntoStories.observe.answer],"配達人に聞いた記録"),operationTrial:"fpl-workshop-turn-two-needs-into-user-stories-and-check-them-observe"},
+   {...scenario("門番の必要をどう確かめますか？",turnNeedsIntoStories.review.choices,[turnNeedsIntoStories.review.answer],"門番の別の場面"),operationTrial:"fpl-workshop-turn-two-needs-into-user-stories-and-check-them-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
