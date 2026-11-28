@@ -87,7 +87,8 @@ const chains={
   ['read-the-codes-inside-the-workshop'],
   ['see-how-the-workshop-runs-its-instructions'],
   ['connect-the-workshops-devices-without-losing-work'],
-  ['choose-the-path-that-runs-the-workshops-machine']
+  ['choose-the-path-that-runs-the-workshops-machine'],
+  ['choose-the-workshops-machines-under-real-limits']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

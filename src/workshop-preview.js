@@ -1,3 +1,4 @@
+import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
@@ -5355,6 +5356,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-speed-with-energy-and-space-speed":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"処理率と応答の時間を比べる",success:"二つの性能の違いを言い表せました。",run:speedWithEnergySpace.speed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-speed-with-energy-and-space-energy":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"一件に使ったエネルギーを比べる",success:"時間と電力を合わせて費用を比べられました。",run:speedWithEnergySpace.energy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-speed-with-energy-and-space-limits":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"複数の条件に合う計算台を選ぶ",success:"工房で使える範囲に合った台を選べました。",run:speedWithEnergySpace.limits.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-speed-with-energy-and-space-measure":{button:'workshop-compare-speed-with-energy-and-space-trial',label:"次の比較を再現できる測り方を選ぶ",success:"工房への報告に、測り方も添えられました。",run:speedWithEnergySpace.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-clocks-that-each-order-needs-base":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"命令の種類で基本の刻数を数える",success:"種類の割合を含めて合計を求められました。",run:clocksEachOrderNeeds.base.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-clocks-that-each-order-needs-wait":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"原因ごとの追加の刻を足す",success:"どこで余分な時間がかかったか分かりました。",run:clocksEachOrderNeeds.wait.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-clocks-that-each-order-needs-average":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"二つの計算台のCPIを調べる",success:"同じ仕事のCPIを揃った条件で比べられました。",run:clocksEachOrderNeeds.average.run,draw:drawNoticeLogicTable},

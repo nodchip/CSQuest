@@ -1,3 +1,4 @@
+import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
@@ -7275,6 +7276,16 @@ export const newEntrances={
    {...scenario("途中で発生した待ちに何刻かかりましたか？",clocksEachOrderNeeds.wait.choices,[clocksEachOrderNeeds.wait.answer],"キャッシュにない回数と、一回ごとの追加の刻数を見ます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-wait"},
    {...scenario("完了した命令一つ当たりの刻数はどれですか？",clocksEachOrderNeeds.average.choices,[clocksEachOrderNeeds.average.answer],"全体の刻数を、命令の種類数でなく完了した数で割ります。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-average"},
    {...scenario("早く終わるのはどちらの台ですか？",clocksEachOrderNeeds.time.choices,[clocksEachOrderNeeds.time.answer],"CPIと一刻の長さの両方を調べます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-time"},
+  ]},
+ 'workshop-compare-speed-with-energy-and-space':{region:'workshop',title:"速さだけで決めず、仕事に使った力と場所を比べる",goal:"同じ仕事で処理率、遅い応答、電力、記憶と通信の量を比べよう。",person:'lira',
+  endingAlt:"工房の弟子たちが、二台の計算台の前で、時間を量る道具、記憶を置く棚、荷物が通る道を見比べている。",
+  intro:"工房に計算台を入れる計画で、伝票を一秒に何件さばけるかだけが報告されました。待たされる時間や、台帳を置く場所、仕事に使うエネルギーも比べて、依頼に合う台を選びましょう。",
+  lesson:"性能には一秒当たりに完了する量や、個々の応答時間があります。電力はエネルギーを使う速さです。平均電力と時間からエネルギーを求め、同じ量の仕事で比較します。記憶に使う容量や通信するデータの量も、決める条件に合わせて確かめます。",
+  scenarios:[
+   {...scenario("一秒当たりに多く処理するのはどちらで、遅い応答が短いのはどちらですか？",speedWithEnergySpace.speed.choices,[speedWithEnergySpace.speed.answer],"全体の件数と、一件ずつの応答を分けます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-speed"},
+   {...scenario("同じ件数に使ったエネルギーはどちらが少ないですか？",speedWithEnergySpace.energy.choices,[speedWithEnergySpace.energy.answer],"平均電力、時間、完了した件数を見ます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-energy"},
+   {...scenario("仕事に速さ、容量、通信の条件があるとき、どちらを選びますか？",speedWithEnergySpace.limits.choices,[speedWithEnergySpace.limits.answer],"決められた条件を一つずつ確かめます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-limits"},
+   {...scenario("二台を公平に比べるには、どんな記録を取りますか？",speedWithEnergySpace.measure.choices,[speedWithEnergySpace.measure.answer],"同じ仕事の量と結果、測る機器の範囲を見ます。"),operationTrial:"fpl-workshop-compare-speed-with-energy-and-space-measure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
