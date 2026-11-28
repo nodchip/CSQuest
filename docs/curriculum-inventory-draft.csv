@@ -1915,10 +1915,10 @@ GIT-Visualization:トピック:KA Core:5b,GIT,GIT-Visualization,トピック,KA 
 GIT-Visualization:トピック:KA Core:6,GIT,GIT-Visualization,トピック,KA Core,6,視覚的抽象化の知覚・認知の基礎,部分,光学系・色・群化は子を参照。認知と知覚全般は未評価。,coverage-git-visualization.md,25,原典照合結果は監査記録参照・親子重複候補
 GIT-Visualization:トピック:KA Core:6a,GIT,GIT-Visualization,トピック,KA Core,6a,人間の光学系,検証済み,角膜・水晶体から網膜への集光と、光量・受光細胞で見え方が変わることを判断,coverage-git-visualization.md,26,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:6b,GIT,GIT-Visualization,トピック,KA Core,6b,色理論,検証済み,光の色の成分と線形sRGBの相対輝度を分け、背景との違いを確認,coverage-git-visualization.md,27,原典照合結果は監査記録参照
-GIT-Visualization:トピック:KA Core:6c,GIT,GIT-Visualization,トピック,KA Core,6c,ゲシュタルト理論,部分,111で近さと形の類似による群化の手がかりを比較。その他の原則や実利用者の知覚は未評価。,coverage-git-visualization.md,28,原典照合結果は監査記録参照
+GIT-Visualization:トピック:KA Core:6c,GIT,GIT-Visualization,トピック,KA Core,6c,ゲシュタルト理論,検証済み,近接・類似・共通領域の手掛かりと競合を比較,coverage-git-visualization.md,28,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:7,GIT,GIT-Visualization,トピック,KA Core,7,可視化の設計と評価,部分,目的・アクセシビリティ・符号化・誤解の固定例は子を参照。一般の設計と実利用者による評価は未評価。,coverage-git-visualization.md,29,原典照合結果は監査記録参照・親子重複候補
 GIT-Visualization:トピック:KA Core:7a,GIT,GIT-Visualization,トピック,KA Core,7a,可視化の目的,部分,111で差を示す尺度を比較。分析・伝達・美的目的を含む一般的な設計は未評価。,coverage-git-visualization.md,30,原典照合結果は監査記録参照
-GIT-Visualization:トピック:KA Core:7b,GIT,GIT-Visualization,トピック,KA Core,7b,アクセシビリティ,部分,22で色以外の手がかりを選択。多様な利用者による図の評価は未対応。,coverage-git-visualization.md,31,原典照合結果は監査記録参照
+GIT-Visualization:トピック:KA Core:7b,GIT,GIT-Visualization,トピック,KA Core,7b,アクセシビリティ,検証済み,色以外の符号、図の説明と表、読み上げ・キーボード・拡大を判定,coverage-git-visualization.md,31,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:7c,GIT,GIT-Visualization,トピック,KA Core,7c,視覚的符号化の適切さ,部分,111で棒と点、軸範囲の固定例を比較。データ・課題全般への適用は未評価。,coverage-git-visualization.md,32,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:7d,GIT,GIT-Visualization,トピック,KA Core,7d,誤解を招く可視化,部分,111で棒の下端、112で集計範囲を比較。すべての誤解や因果関係の判断は扱わない。,coverage-git-visualization.md,33,原典照合結果は監査記録参照
 GIT-Visualization:学習成果:KA Core:1,GIT,GIT-Visualization,学習成果,KA Core,1,データ可視化と情報可視化を比較,ゲーム内の代替評価を検証済み,位置の関係を保持する図と名前別集計図を、同じ目的では使えない理由とともに選択,coverage-git-visualization.md,39,原典照合結果は監査記録参照

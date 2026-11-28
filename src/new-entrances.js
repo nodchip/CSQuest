@@ -1,3 +1,4 @@
+import {WorkshopGestaltAccess} from "./workshop-group-a-chart-without-making-color-the-only-way-to-read-it.js";
 import {WorkshopOpticsAndColor} from "./workshop-follow-light-through-the-eye-and-compare-color-luminance.js";
 import {WorkshopHighDimensionalViews} from "./workshop-reduce-many-measurements-and-read-them-with-parallel-axes.js";
 import {WorkshopVectorFieldViews} from "./workshop-read-vector-fields-and-identify-visualization-applications.js";
@@ -10936,6 +10937,15 @@ export const newEntrances={
    {...scenario("光が眼に入った後、何がどの順に起きますか？",WorkshopOpticsAndColor.eye.choices,[WorkshopOpticsAndColor.eye.answer],"眼に入った光が信号になるまで"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-eye"},
    {...scenario("夕暮れでも読める図はどう確かめますか？",WorkshopOpticsAndColor.light.choices,[WorkshopOpticsAndColor.light.answer],"明るい場所と、暗い場所で図を読む"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-light"},
    {...scenario("赤と青の明るさをどう比べますか？",WorkshopOpticsAndColor.color.choices,[WorkshopOpticsAndColor.color.answer],"赤色と青色を、画面の明るさと比べる"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-color"},
+  ]},
+ 'workshop-group-a-chart-without-making-color-the-only-way-to-read-it':{region:'workshop',title:"まとまりが分かり、色を読めなくても使える図にした",goal:"図のまとまり方と、色以外の読み方や操作を確かめてください。",person:'lira',
+  endingAlt:"形と文字を併用した道案内を、色の違いや大きさを変えて見る村人",
+  intro:"町の道案内には、形の近さと色の違いが混ざっています。どの道の状態か、誰にでも同じように伝えたいそうです。",
+  lesson:"人は近い形、似た形、同じ枠の中をまとまりとして見ます。色だけで区別せず、文字や形、図の説明と値の表を使い、読み方や操作が違っても情報を得られるようにします。",
+  scenarios:[
+   {...scenario("何が一つのまとまりに見えるかをどう考えますか？",WorkshopGestaltAccess.group.choices,[WorkshopGestaltAccess.group.answer],"同じ物を並べても、まとまりが変わる"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-group"},
+   {...scenario("色に頼らず通れる道を見分けるにはどうしますか？",WorkshopGestaltAccess.codes.choices,[WorkshopGestaltAccess.codes.answer],"二つの道の状態を掲示する"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-codes"},
+   {...scenario("利用する人の読み方をどれで試しますか？",WorkshopGestaltAccess.read.choices,[WorkshopGestaltAccess.read.answer],"別の読み方で図を確認する"),operationTrial:"fpl-workshop-group-a-chart-without-making-color-the-only-way-to-read-it-read"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
