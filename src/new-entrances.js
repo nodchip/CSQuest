@@ -1,3 +1,4 @@
+import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
 import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
 import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
@@ -10085,6 +10086,15 @@ export const newEntrances={
    {...scenario("「閉じる」が出たら次に何を見ますか？",NoticeLanguageSampler.condition.choices,[NoticeLanguageSampler.condition.answer],"今までの言葉に続く候補"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-condition"},
    {...scenario("低い温度での抽選と最大値を取る方法はどう違いますか？",NoticeLanguageSampler.choose.choices,[NoticeLanguageSampler.choose.answer],"候補の選び方を比べる"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-choose"},
    {...scenario("東と西の結果をどう掲示しますか？",NoticeLanguageSampler.verify.choices,[NoticeLanguageSampler.verify.answer],"門の状態を台帳で確かめる"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-verify"},
+  ]},
+ 'workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks':{region:'workshop',title:"役目に合う観測器と動く部品を選んだ",goal:"地面と室内で動く二台を比べ、工房で三種類の測り方を選んでください。",person:'lira',
+  endingAlt:"車輪の探査人形と手すりにつかまる浮遊人形を並べた工房の模型",
+  intro:"工房に、岩の上を走る探査機と、施設の中を浮いて動く探査機の資料が届きました。人形作りに使えるよう、どんな観測と部品を組み合わせるか比べます。",
+  lesson:"ロボットはセンサーで周囲や機体を測り、ソフトウェアで状態や経路を見積もり、車輪や腕などの作動部を動かします。地面と施設内では目的や観測の限界が違うため、必要な部品と処理も変わります。",
+  scenarios:[
+   {...scenario("岩をよけるには、観測をどう使って動きますか？",RoverWorkshopSystems.rovers.choices,[RoverWorkshopSystems.rovers.answer],"地面の岩をよける探査機"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-rovers"},
+   {...scenario("浮く機体はどう位置を知り、どう移動や停止をしますか？",RoverWorkshopSystems.floating.choices,[RoverWorkshopSystems.floating.answer],"宇宙施設の中で手すりに止まる"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-floating"},
+   {...scenario("工房の三つの目的にどんな観測を使いますか？",RoverWorkshopSystems.signals.choices,[RoverWorkshopSystems.signals.answer],"工房で観測を使い分ける"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-signals"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

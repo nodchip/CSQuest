@@ -1,3 +1,4 @@
+import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
 import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
 import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
@@ -5630,6 +5631,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-rovers":{button:'workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-trial',label:"この判断を試す",success:"センサーで地形を推定し、経路を決めて車輪を動かします。NASA は、走行中に自分で画像を処理できる点を説明しています。",run:RoverWorkshopSystems.rovers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-floating":{button:'workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-trial',label:"この判断を試す",success:"Astrobee の編成では移動・停止に異なる作動部があります。位置推定ではカメラなどの観測をソフトウェアで処理します。",run:RoverWorkshopSystems.floating.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-signals":{button:'workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-trial',label:"この判断を試す",success:"必要な量に合わせてセンサーと処理を選びます。観測できない場合を、別の手掛かりや停止で扱います。",run:RoverWorkshopSystems.signals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-condition":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"選んだ語を次の入力に足し、その続きの条件付き確率を使います。",run:NoticeLanguageSampler.condition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-choose":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"この分布を二乗して正規化すると最大候補が出やすくなります。下位の確率は残ります。",run:NoticeLanguageSampler.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-verify":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"下書きと出来事の証拠は別です。東は記録に従い、西は未確認だと伝えます。",run:NoticeLanguageSampler.verify.run,draw:drawNoticeLogicTable},
