@@ -17,7 +17,7 @@
 | 8a | Non-core | 文脈ごとの障害許容 | 検証済み | 応答を続ける用途と、結果を照合する用途で方法を選ぶ |
 | 9 | Non-core | レビュー・試験・モデル検査 | 検証済み | レビュー、実行の試験、TLCの容量２・３状態で得る根拠を分類 |
 | 10 | Non-core | 依存する故障領域と独立性 | 検証済み | ２経路に共通する記録と電源、独立と同時故障を判定 |
-| 11 | Non-core | 測定・監視・警報 | 未照合 | 実測に基づく分析を要照合。 |
+| 11 | Non-core | 測定・監視・警報 | 検証済み | 最小試行100、閾値超過の連続二窓、原因と回復・未観測を区別 |
 
 ## 例示学習成果
 
@@ -48,3 +48,5 @@
 操作、検証、評価の範囲は[設計の点検、実際の試験、状態の検査を一緒に使おう](workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-audit.md)を参照。
 
 操作、検証、評価の範囲は[二つの道があっても、同時に止まる場所を見つけよう](workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent-audit.md)を参照。
+
+操作、検証、評価の範囲は[失敗を数え、少数の記録と繰り返す異常を区別して知らせよう](workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-audit.md)を参照。

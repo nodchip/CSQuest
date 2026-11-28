@@ -1,3 +1,4 @@
+import {measureAndAlertOnFailureWindows} from "./workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.js";
 import {findSharedFailureDomains} from "./workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent.js";
 import {combineEvidenceForReservationReliability} from "./workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability.js";
 import {chooseRedundancyForDifferentRequirements} from "./workshop-design-fault-tolerance-for-two-different-route-services.js";
@@ -13662,6 +13663,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの表示を同時に止める可能性がある場所はどこですか？",findSharedFailureDomains.observe.choices,[findSharedFailureDomains.observe.answer],"二つの経路と共通のもの"),operationTrial:"fpl-workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent-observe"},
    {...scenario("独立に近づける変更のあと、何を試してどこまで言えますか？",findSharedFailureDomains.review.choices,[findSharedFailureDomains.review.answer],"独立に近づける変更と検査"),operationTrial:"fpl-workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent-review"},
+  ]},
+ 'workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match':{region:'workshop',title:"失敗を数え、少数の記録と繰り返す異常を区別して知らせよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房は案内を届けた結果を等しい時間で区切って調べます。試行数が足りる時に、続けて失敗が多いことを知らせます。",
+  intro:"工房は案内を届けた結果を等しい時間で区切って調べます。試行数が足りる時に、続けて失敗が多いことを知らせます。",
+  lesson:"監視では測る量、時間の窓、必要な試行数と異常が続く条件を決めます。警報は調査や連絡のきっかけで、原因や回復は別の記録と照合します。記録がないことも状態として扱います。",
+  scenarios:[
+   {...scenario("どの窓で条件を満たし、いつ警報を出しますか？",measureAndAlertOnFailureWindows.observe.choices,[measureAndAlertOnFailureWindows.observe.answer],"架空の測定窓と警報の方針"),operationTrial:"fpl-workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-observe"},
+   {...scenario("警報が出たら、どの資料と担当で原因と回復を調べますか？",measureAndAlertOnFailureWindows.review.choices,[measureAndAlertOnFailureWindows.review.answer],"警報が出た後に確認すること"),operationTrial:"fpl-workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
