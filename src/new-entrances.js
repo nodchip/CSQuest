@@ -1,3 +1,4 @@
+import {monotonicTimingForBenchmarks} from "./workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.js";
 import {pairedBenchmarkConfidenceInterval} from "./workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark.js";
 import {identifyThreePerformanceBottlenecks} from "./workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components.js";
 import {benchmarkScanAndIndexedLookup} from "./workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.js";
@@ -13491,6 +13492,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("平均、ばらつき、区間はそれぞれ何を表しますか？",pairedBenchmarkConfidenceInterval.observe.choices,[pairedBenchmarkConfidenceInterval.observe.answer],"実際の８組の時間差（一覧 − 索引）"),operationTrial:"fpl-workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark-observe"},
    {...scenario("同じ測定を使う時に、どんな前提や未確認を記録しますか？",pairedBenchmarkConfidenceInterval.review.choices,[pairedBenchmarkConfidenceInterval.review.answer],"計測で残る不確かさ"),operationTrial:"fpl-workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark-review"},
+  ]},
+ 'workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations':{region:'workshop',title:"時刻の表示と経過時間を分け、短すぎる操作の時間を測ろう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は小さな札を一枚ずつ調べます。一枚の時間が時計の細かさに近い場合、計り方を変えます。",
+  intro:"工房は小さな札を一枚ずつ調べます。一枚の時間が時計の細かさに近い場合、計り方を変えます。",
+  lesson:"経過時間を測るには用途に合う単調な時計を使い、分解能に対して短い作業はまとめて測る方法があります。予備実行、測る範囲、回数、順序と外からの負荷を記録します。",
+  scenarios:[
+   {...scenario("短い操作をどんな時計と手順で測りますか？",monotonicTimingForBenchmarks.observe.choices,[monotonicTimingForBenchmarks.observe.answer],"測る範囲と時刻を選ぶ"),operationTrial:"fpl-workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-observe"},
+   {...scenario("測った値から、何を解釈し何を別に記録しますか？",monotonicTimingForBenchmarks.review.choices,[monotonicTimingForBenchmarks.review.answer],"測った結果を比べる"),operationTrial:"fpl-workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -3061,7 +3061,7 @@ SE-Validation:トピック:Non-core:12e-iii,SE,SE-Validation,トピック,Non-co
 SE-Validation:トピック:Non-core:12f-i,SE,SE-Validation,トピック,Non-core,12f-i,不確実性の推定,検証済み,実測した８対の差・標準偏差・環境と順序の影響を分類,coverage-se-validation.md,56,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12f-ii,SE,SE-Validation,トピック,Non-core,12f-ii,信頼区間,検証済み,実SciPyで95％ t 区間を照合し、平均差の推定と仮定を判断,coverage-se-validation.md,57,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12g,SE,SE-Validation,トピック,Non-core,12g,分析と図示,検証済み,実ブラウザーの８回×２方式、同じ軸、表と中央値を照合,coverage-se-validation.md,58,原典照合結果は監査記録参照
-SE-Validation:トピック:Non-core:12h,SE,SE-Validation,トピック,Non-core,12h,時間測定の手法,部分,1097でブラウザーの経過時間を実測し、練習・順序・分解能を比較。実サービスの計測や一般の計時手法は未評価。,coverage-se-validation.md,59,原典照合結果は監査記録参照
+SE-Validation:トピック:Non-core:12h,SE,SE-Validation,トピック,Non-core,12h,時間測定の手法,検証済み,実performance.nowを前提に、単調性、束ねた測定、順と準備を扱う,coverage-se-validation.md,59,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:13,SE,SE-Validation,トピック,Non-core,13,非同期・並行・並列システムの試験,部分,658 の６順序。一般の試験は未評価,coverage-se-validation.md,60,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:14,SE,SE-Validation,トピック,Non-core,14,コード以外の成果物の検証,部分,1098で手順書と薬棚模型を照合し、順序・名称・在庫切れの説明を修正。実文書、教育資料や一般の検証は未評価。,coverage-se-validation.md,61,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:1,SE,SE-Validation,学習成果,CS Core,1,試験の重要性を説明,ゲーム内の代替評価を検証済み,既存機能に影響する変更と、新しい動作の回帰防止を選ぶ,coverage-se-validation.md,81,原典照合結果は監査記録参照
@@ -3090,7 +3090,7 @@ SE-Validation:学習成果:Non-core:23,SE,SE-Validation,学習成果,Non-core,23
 SE-Validation:学習成果:Non-core:24,SE,SE-Validation,学習成果,Non-core,24,高速化とスケーリングを説明・計算,ゲーム内の代替評価を検証済み,2.5、3.4、0.80の意味と基準の仕事を選ぶ,coverage-se-validation.md,104,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:25,SE,SE-Validation,学習成果,Non-core,25,性能上のボトルネックを説明,ゲーム内の代替評価を検証済み,３つの測定と改善後の結果・重なりの範囲を選ぶ,coverage-se-validation.md,105,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:26,SE,SE-Validation,学習成果,Non-core,26,ベンチマークの統計的手法と実践を説明,ゲーム内の代替評価を検証済み,対応した記録、平均・標本標準偏差・区間と再測定を選ぶ,coverage-se-validation.md,106,原典照合結果は監査記録参照
-SE-Validation:学習成果:Non-core:27,SE,SE-Validation,学習成果,Non-core,27,ベンチマークの時間測定と課題を説明,部分,1097で実際の経過時間の計測、順序と分解能の限界を扱う。一般の手法と自由な説明は未評価。,coverage-se-validation.md,107,原典照合結果は監査記録参照
+SE-Validation:学習成果:Non-core:27,SE,SE-Validation,学習成果,Non-core,27,ベンチマークの時間測定と課題を説明,ゲーム内の代替評価を検証済み,経過時計、分解能、実行範囲、外からの影響と測り方を比較,coverage-se-validation.md,107,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:28,SE,SE-Validation,学習成果,Non-core,28,指標選択、ベンチマーク実行、分析・可視化,ゲーム内の代替評価を検証済み,固定の２方式を起動し、性能指標、実行、中央値、時刻図を選択・検証,coverage-se-validation.md,108,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:29,SE,SE-Validation,学習成果,Non-core,29,非同期・並列・並行ソフトウェアの試験技法と課題を説明,部分,依頼658で固定順序の再現と複数順序の比較を操作。一般の説明は未評価,coverage-se-validation.md,109,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:30,SE,SE-Validation,学習成果,Non-core,30,非同期・並列・並行コードの試験計画を作成,部分,依頼658で既定の６順序を選んで検証。自由な計画作成や実コードは未対応,coverage-se-validation.md,110,原典照合結果は監査記録参照
