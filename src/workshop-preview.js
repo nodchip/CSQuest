@@ -1,3 +1,4 @@
+import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
 import {defaultReasoningAndArgumentsCases} from "./workshop-revise-the-bridge-judgment-when-a-new-notice-arrives.js";
 import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
 import {guardedArchiveOntologyCases} from "./workshop-give-the-guilds-records-meanings-that-can-be-combined.js";
@@ -5594,6 +5595,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-action":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"次の行動を選ぶときは、その直前の状況で前提を確かめます。",run:situationEventAndIntervalsCases.action.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-event":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"この模型では、出来事の効果が次の時点から、次に終わるまで残ります。",run:situationEventAndIntervalsCases.event.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-axes":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"一緒に使えないかは、同じ場所に同時にいるかで判断します。",run:situationEventAndIntervalsCases.axes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-change":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"使う時刻が変わると、同じ範囲の道でも同時に使うかどうかが変わります。",run:situationEventAndIntervalsCases.change.run,draw:drawNoticeLogicTable},
  "fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-defaultRule":{button:'workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-trial',label:"この判断を試す",success:"普段の状態を仮定して決めるときも、どの条件なら結論を取り下げるかを持てます。",run:defaultReasoningAndArgumentsCases.defaultRule.run,draw:drawNoticeLogicTable},
  "fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-monotonic":{button:'workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-trial',label:"この判断を試す",success:"追加の事実で推論が失われるか、使う規則の違いを確認します。",run:defaultReasoningAndArgumentsCases.monotonic.run,draw:drawNoticeLogicTable},
  "fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-arguments":{button:'workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-trial',label:"この判断を試す",success:"ここではCがBへの反論を返してAを守る関係です。実際に各報告が正しいかは別に調べます。",run:defaultReasoningAndArgumentsCases.arguments.run,draw:drawNoticeLogicTable},
