@@ -1,3 +1,4 @@
+import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
 import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
 import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
@@ -5612,6 +5613,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-teams":{button:'workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-trial',label:"この判断を試す",success:"目的を共有するだけでなく、誰が何を見て、どの合図で一緒に進むか決めます。",run:cooperativeAndCompetitiveTeamsCases.teams.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-reservedPath":{button:'workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-trial',label:"この判断を試す",success:"道を共有する計画では、他の主体の行動が自分の選択の条件になります。",run:cooperativeAndCompetitiveTeamsCases.reservedPath.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-compete":{button:'workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-trial',label:"この判断を試す",success:"主体同士の関係に合わせて、目標、規則、相手の手の影響を確かめます。",run:cooperativeAndCompetitiveTeamsCases.compete.run,draw:drawNoticeLogicTable},
  "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-memory":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"作業記憶にある今の状態が、提案する操作の条件になります。",run:soarGateOperatorCases.memory.run,draw:drawNoticeLogicTable},
  "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-operators":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"操作の前提と効果を選び、変化の観測に合わせて次の規則を使います。",run:soarGateOperatorCases.operators.run,draw:drawNoticeLogicTable},
  "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-impasse":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"Soarでは操作を選べないときにインパスが生じ、原因を扱う補助の状態を作れます。",run:soarGateOperatorCases.impasse.run,draw:drawNoticeLogicTable},

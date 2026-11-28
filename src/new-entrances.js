@@ -1,3 +1,4 @@
+import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
 import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
 import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
@@ -9904,6 +9905,15 @@ export const newEntrances={
    {...scenario("閉じた門と鍵があるとき、どの順に操作を選びますか？",soarGateOperatorCases.operators.choices,[soarGateOperatorCases.operators.answer],"作業記憶に合う規則で、操作を提案して選ぶ"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-operators"},
    {...scenario("操作を選ぶ知識が足りない場合、Soarではどう扱えるでしょうか？",soarGateOperatorCases.impasse.choices,[soarGateOperatorCases.impasse.answer],"複数の操作が提案されたときの違いを調べる"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-impasse"},
    {...scenario("できた人形を三つの条件で比べるには、どの結果を確認しますか？",soarGateOperatorCases.evaluate.choices,[soarGateOperatorCases.evaluate.answer],"同じ係で、門の状況を変えて評価する"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-evaluate"},
+  ]},
+ 'workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim':{region:'workshop',title:"荷を運ぶ分担と、舟の利用札を競う規則を使い分けられました",goal:"共通の仕事に必要な分担と合図を選び、一つしかない資源を競う規則を確かめましょう。",person:'lira',
+  endingAlt:"広場で三人が荷物を運ぶ順を確かめ、別の机で二人が舟を使う札の条件を比べています。",
+  intro:"二人で持つ荷と、別の荷車が通る道を調整します。一方、残り一つの舟の利用札を二組にどう割り当てるかも考えます。",
+  lesson:"複数の主体が協力するときは、共通の目標に合わせて役と共有する情報を決めます。限られた資源を競うときは、相手の行動、割り当てる条件、支払う条件を合わせて考えます。",
+  scenarios:[
+   {...scenario("大きな荷を運ぶには、三つの役でどう調整しますか？",cooperativeAndCompetitiveTeamsCases.teams.choices,[cooperativeAndCompetitiveTeamsCases.teams.answer],"二人で重い荷を運び、別の案内役が道を確認する"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-teams"},
+   {...scenario("狭い道を他の荷車と使うとき、どの情報を共有しますか？",cooperativeAndCompetitiveTeamsCases.reservedPath.choices,[cooperativeAndCompetitiveTeamsCases.reservedPath.answer],"狭い区画では、別の荷の担当も通る"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-reservedPath"},
+   {...scenario("舟の利用札を競う二つの規則で、誰が使い、いくら支払いますか？",cooperativeAndCompetitiveTeamsCases.compete.choices,[cooperativeAndCompetitiveTeamsCases.compete.answer],"人形二体が、残る一つの渡し舟の利用札を求める"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-compete"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

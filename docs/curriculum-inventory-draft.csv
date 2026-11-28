@@ -16,9 +16,9 @@ AI-Agents:トピック:Non-core:6b,AI,AI-Agents,トピック,Non-core,6b,知覚�
 AI-Agents:トピック:Non-core:6c,AI,AI-Agents,トピック,Non-core,6c,知識の表現・取得・改善,検証済み,表現の項目を揃え、到着順と観測順の違い、同時刻の矛盾の扱いから知識の更新を決める。,coverage-ai-agents.md,23,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:6d,AI,AI-Agents,トピック,Non-core,6d,認知システムの応用・評価,検証済み,門の三条件で提案すべき操作、不要な操作と達成を比較して評価する。,coverage-ai-agents.md,24,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7,AI,AI-Agents,トピック,Non-core,7,マルチエージェントシステム,部分,548・849・1078で移動・群れ・競売の固定例。一般の相互作用は未評価。,coverage-ai-agents.md,25,原典照合結果は監査記録参照・親子重複候補
-AI-Agents:トピック:Non-core:7a,AI,AI-Agents,トピック,Non-core,7a,協調する複数主体,部分,548で２人の同時移動と衝突を操作。一般の協調は未評価。,coverage-ai-agents.md,26,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:7b,AI,AI-Agents,トピック,Non-core,7b,主体のチーム,部分,548で２人の位置交換を操作。一般の役割分担は未評価。,coverage-ai-agents.md,27,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:7c,AI,AI-Agents,トピック,Non-core,7c,競争する主体,部分,1078で２体の封印入札と２種類の支払規則を比較。複数品・投票など一般の競争は未評価。,coverage-ai-agents.md,28,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:7a,AI,AI-Agents,トピック,Non-core,7a,協調する複数主体,検証済み,共通目標と道の時間予約で、自分と他の主体が行う動きの衝突を避ける。,coverage-ai-agents.md,26,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:7b,AI,AI-Agents,トピック,Non-core,7b,主体のチーム,検証済み,案内と二人の運び役の役割、行動前提、合図と共通目標を選ぶ。,coverage-ai-agents.md,27,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:7c,AI,AI-Agents,トピック,Non-core,7c,競争する主体,検証済み,二人の封印入札で最高者に配分し、第一価格と第二価格の支払いを比べる。,coverage-ai-agents.md,28,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7d,AI,AI-Agents,トピック,Non-core,7d,群れ・生物に着想を得た模型,部分,849で各個体の局所規則による１刻みの同時更新を比較。三羽・一次元の固定例で、長期挙動や一般の群知能は未評価。,coverage-ai-agents.md,29,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7e,AI,AI-Agents,トピック,Non-core,7e,複数主体の学習,部分,1332で独立評価を更新、1333で固定方策による４回の協調と探索を比較。一般の方策や収束は未評価。,coverage-ai-agents.md,30,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8,AI,AI-Agents,トピック,Non-core,8,人と主体の相互作用,部分,689・1336で確認と通信の固定例。実利用者との相互作用は未評価。,coverage-ai-agents.md,31,原典照合結果は監査記録参照・親子重複候補
@@ -31,7 +31,7 @@ AI-Agents:トピック:Non-core:8c-iii,AI,AI-Agents,トピック,Non-core,8c-iii
 AI-Agents:学習成果:未記載:1,AI,AI-Agents,学習成果,未記載,1,標準的な構造の特徴と比較,ゲーム内の代替評価を検証済み,固定の配達と安全停止の例で、反応、層の優先、認知型の計画更新を比較する。,coverage-ai-agents.md,43,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:2,AI,AI-Agents,学習成果,未記載,2,応用と倫理的影響を説明,部分,689で人と人形の主導・確認を比較。実応用や自由な倫理分析は未評価。,coverage-ai-agents.md,44,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:3,AI,AI-Agents,学習成果,未記載,3,学習主体の主要な方法を説明,ゲーム内の代替評価を検証済み,教師あり、教師なし、強化学習、状態遷移を持たないバンディットで使える手掛かりを比較する。,coverage-ai-agents.md,45,原典照合結果は監査記録参照・区分を要確認
-AI-Agents:学習成果:未記載:4,AI,AI-Agents,学習成果,未記載,4,複数主体間の相互作用を実例で示す,部分,548で２人の移動・待避、849で三羽の局所規則、1078で２体の競売を操作。一般の相互作用は未評価。,coverage-ai-agents.md,46,原典照合結果は監査記録参照・区分を要確認
+AI-Agents:学習成果:未記載:4,AI,AI-Agents,学習成果,未記載,4,複数主体間の相互作用を実例で示す,ゲーム内の代替評価を検証済み,共同運搬、経路の競合、異なる入札規則で、他の主体の行動が結果にどう影響するかを示す。,coverage-ai-agents.md,46,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:5,AI,AI-Agents,学習成果,未記載,5,確立した認知構造で主体を構築,ゲーム内の代替評価を検証済み,Soarを基に、固定の作業記憶、条件付き操作、選択と適用を組み、門を通る仕事への適合を確かめる。,coverage-ai-agents.md,47,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:トピック:CS Core:1,AI,AI-Introduction,トピック,CS Core,1,AI の問題と近年の成功した応用例,検証済み,気象予測・音声認識・幾何の証明を具体的な入力と出力で比較し、実論文の評価の範囲を確かめる。,coverage-ai-introduction.md,9,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:2,AI,AI-Introduction,トピック,CS Core,2,エージェントの定義と例,検証済み,観測と行動を持つ反応型と計画型を、環境に働きかけない記録と比較する。,coverage-ai-introduction.md,10,原典照合結果は監査記録参照
