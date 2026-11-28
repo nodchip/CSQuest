@@ -2868,7 +2868,7 @@ SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさ�
 SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,検証済み,学んだ順と意味を移せ、順序や単位の取り違えが起きにくい案を選択。同じ窓口内部の規則と他の窓口との共通の約束を区別,coverage-se-design.md,23,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,検証済み,２操作をつないだ部分成功、同じ依頼、原子的な確定と補償の範囲を比較,coverage-se-design.md,24,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,実装方法と分けて操作の影響を記す契約。事前条件・事後条件・不変条件,検証済み,公開の効果、処理に必要な条件と内部の保存を分ける。事前・成功と拒否の事後・不変条件を整理し検査を選ぶ,coverage-se-design.md,25,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5d,SE,SE-Design,トピック,KA Core,5d,API の拡張性,部分,234で新旧窓口と利用者の互換性、237で既定値が異なる新窓口への移行を比較。一般の拡張設計・実 API は未評価。,coverage-se-design.md,26,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5d,SE,SE-Design,トピック,KA Core,5d,API の拡張性,検証済み,任意の追加、既定値、古い呼び出しと応答、保存の互換性を検査,coverage-se-design.md,26,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5e,SE,SE-Design,トピック,KA Core,5e,明確で予測でき、次の行動が分かるエラー報告。契約違反の通知と、通知せず確実に扱える問題の処理,部分,223で拒否と状態保持を選択。一般のエラー表現や通知せず処理する条件は未評価。,coverage-se-design.md,27,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:6,SE,SE-Design,トピック,KA Core,6,データと時間の不変条件,検証済み,残席の非負と二重計上防止、9時以上17時未満の受付を確認,coverage-se-design.md,28,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:7,SE,SE-Design,トピック,KA Core,7,構造・振る舞いのモデル,部分,226で部品間の伝言と順序を配置。一般のモデル作成は未評価。,coverage-se-design.md,29,原典照合結果は監査記録参照
@@ -2887,7 +2887,7 @@ SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を�
 SE-Design:学習成果:CS Core:4,SE,SE-Design,学習成果,CS Core,4,部品間の依存を特定,ゲーム内の代替評価を検証済み,内部形式の変更と操作の約束の変更を区別して影響を特定,coverage-se-design.md,47,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:5,SE,SE-Design,学習成果,KA Core,5,API と不変条件・契約・エラーを設計記録,ゲーム内の代替評価を検証済み,固定の契約部品から要求と効果・不変条件・エラーを記録,coverage-se-design.md,48,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:6,SE,SE-Design,学習成果,KA Core,6,API の一貫性・組合せ・拡張性を評価,ゲーム内の代替評価を検証済み,２案で３性質を識別し、新旧の使い手と操作の受け渡しを照合,coverage-se-design.md,49,原典照合結果は監査記録参照
-SE-Design:学習成果:KA Core:7,SE,SE-Design,学習成果,KA Core,7,既存設計へ新機能を追加,部分,234・237で既存の窓口に別の窓口を加えて利用者の移行を操作。新機能の自由な設計・実装は未評価。,coverage-se-design.md,50,原典照合結果は監査記録参照
+SE-Design:学習成果:KA Core:7,SE,SE-Design,学習成果,KA Core,7,既存設計へ新機能を追加,ゲーム内の代替評価を検証済み,既存の予約へ通知を追加し、旧・新・保存の経路を選ぶ,coverage-se-design.md,50,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:8,SE,SE-Design,学習成果,KA Core,8,提示 API のためのデータ構造を設計,部分,228で二つの記録方式を比較。一般の設計・実装は未評価。,coverage-se-design.md,51,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:9,SE,SE-Design,学習成果,KA Core,9,設計が満たす要件を特定,部分,223で固定要件・試験と規則を比較。一般の追跡は未評価。,coverage-se-design.md,52,原典照合結果は監査記録参照
 SE-Design:学習成果:Non-core:10,SE,SE-Design,学習成果,Non-core,10,自然言語の設計をクラス図に変換,未照合,関連依頼との対応は未確認。,coverage-se-design.md,53,原典照合結果は監査記録参照

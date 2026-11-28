@@ -1,3 +1,4 @@
+import {extendReservationApiWithCompatibility} from "./workshop-extend-a-reservation-api-without-changing-older-callers.js";
 import {reservationOperationContractAndInvariants} from "./workshop-write-an-operation-contract-and-check-data-and-time-invariants.js";
 import {composableTwoPartReservations} from "./workshop-compose-two-reservation-operations-with-a-clear-failure-outcome.js";
 import {compareApiConsistencyAndGrowth} from "./workshop-compare-an-api-for-consistency-composition-and-extending-it.js";
@@ -13050,6 +13051,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付の使い手に示す入力と効果を、どのように記録しますか？",reservationOperationContractAndInvariants.observe.choices,[reservationOperationContractAndInvariants.observe.answer],"案内と受付の間の契約"),operationTrial:"fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-observe"},
    {...scenario("残席と時刻の不変条件は、どこで何を確かめますか？",reservationOperationContractAndInvariants.review.choices,[reservationOperationContractAndInvariants.review.answer],"データと時間が守る条件"),operationTrial:"fpl-workshop-write-an-operation-contract-and-check-data-and-time-invariants-review"},
+  ]},
+ 'workshop-extend-a-reservation-api-without-changing-older-callers':{region:'workshop',title:"新しい通知の希望を加え、古い予約の道具でも使えるようにしよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房の予約に、希望者だけが閉鎖の通知を受け取れる機能を加えます。以前の窓口は、まだ別の村で使われています。",
+  intro:"工房の予約に、希望者だけが閉鎖の通知を受け取れる機能を加えます。以前の窓口は、まだ別の村で使われています。",
+  lesson:"APIの拡張では、現在の呼び出し方と結果、既定での動作、保存されたデータを調べます。任意の機能を加える場合も、使わない人の結果が意図せず変わらないかを確かめます。互換性を変える場合は移行を計画します。",
+  scenarios:[
+   {...scenario("古い道具も予約を続けるため、どの変更を選びますか？",extendReservationApiWithCompatibility.observe.choices,[extendReservationApiWithCompatibility.observe.answer],"二つの変更方法"),operationTrial:"fpl-workshop-extend-a-reservation-api-without-changing-older-callers-observe"},
+   {...scenario("追加の通知と古い入力、保存をどのように確かめますか？",extendReservationApiWithCompatibility.review.choices,[extendReservationApiWithCompatibility.review.answer],"導入前に試す経路"),operationTrial:"fpl-workshop-extend-a-reservation-api-without-changing-older-callers-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
