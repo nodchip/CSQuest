@@ -1,3 +1,4 @@
+import {assignAiProfessionalDuties} from "./workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper.js";
 import {auditAiAssistedReporting} from "./workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js";
 import {supportPatientConsentAndTrust} from "./workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control.js";
 import {reviewRobotDataRetention} from "./workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose.js";
@@ -15496,6 +15497,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("下書きには『東の便は09:50』とあります。元の知らせは『調整中』です。どう扱いますか？",auditAiAssistedReporting.observe.choices,[auditAiAssistedReporting.observe.answer],"下書きと資料"),operationTrial:"fpl-workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability-observe"},
    {...scenario("ほかの係もこの補助を使うには、どんな約束が必要ですか？",auditAiAssistedReporting.review.choices,[auditAiAssistedReporting.review.answer],"作業と記録の分担"),operationTrial:"fpl-workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability-review"},
+  ]},
+ 'workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper':{region:'workshop',title:"補助役へ頼む人と、補助役を作る人の責任を考えよう",goal:"依頼を作る側と開発する側で、重なる責任と、それぞれが対応できる問題を選びます。",person:'lira',
+  endingAlt:"下書きを作る係はどの資料を渡すかを決めます。道具を作る人は、使われる情報と結果、不確かな時の扱いを確かめます。誰が何を見られるかも決めます。",
+  intro:"下書きを作る係はどの資料を渡すかを決めます。道具を作る人は、使われる情報と結果、不確かな時の扱いを確かめます。誰が何を見られるかも決めます。",
+  lesson:"依頼を作る人は、使ってよい資料、目的、確かめ方を決めます。開発する人は、情報の流れ、条件別の試験、制限を整えます。両方で問題を記録し、安全な使い方を確認します。",
+  scenarios:[
+   {...scenario("旅人の相談記録をそのまま入力しようとしています。依頼を作る側と開発する側は何をしますか？",assignAiProfessionalDuties.observe.choices,[assignAiProfessionalDuties.observe.answer],"異なる作業と共通の責任"),operationTrial:"fpl-workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper-observe"},
+   {...scenario("少ない資料しかない地区について、補助役が断定調で何度も誤りました。誰がどう対応しますか？",assignAiProfessionalDuties.review.choices,[assignAiProfessionalDuties.review.answer],"問題が出た時"),operationTrial:"fpl-workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
