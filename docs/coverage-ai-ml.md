@@ -117,8 +117,8 @@
 | 24b | Non-core | ガウス混合モデル | 検証済み | 分散・混合比の異なる二つの正規分布を重ね、取り置いた観測で所属確率と固定の組を比較する。[検証記録](observatory-soft-clusters-audit.md) |
 | 24c | Non-core | 期待値最大化法 | 検証済み | E と M で所属の見込み、平均、分散、混合比を反復計算し、対数尤度・初期値の違いを比べる。[検証記録](observatory-soft-clusters-audit.md) |
 | 24d | Non-core | 自己組織化写像 | 検証済み | 実測の測定値で２次元格子を学習し、地図上の距離による更新、学習率と更新範囲の縮小、未使用の花での二つの誤差を比べる。[検証記録](observatory-som-grid-audit.md) |
-| 25 | Non-core | グラフ解析 | 部分 | 依頼301で３頂点の PageRank、501で６頂点のラベル伝播を操作。一般のグラフ解析は未評価 |
-| 26 | Non-core | 半教師あり学習 | 部分 | 依頼501で２手本を固定し、ラベルのない４頂点を隣の平均で更新。実データや一般の手法は未対応 |
+| 25 | Non-core | グラフ解析 | 検証済み | PageRank のテレポートを含む一回の重みの移動を計算 |
+| 26 | Non-core | 半教師あり学習 | 検証済み | 既知ラベルを重み付きの関係から広げ、孤立した点と試験の扱いを判定 |
 | 27 | Non-core | グラフィカルモデル | 検証済み | 有向の条件付き確率の積と無向の隣接因子、分離を比較 |
 | 28 | Non-core | アンサンブル | 部分 | 依頼496で多数決、942で復元抽出と特徴候補、943で逐次的なブースティングの固定例。一般的な設計は未対応 |
 | 28a | Non-core | 重み付き多数決 | 検証済み | 同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md) |
@@ -289,3 +289,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[二つの印から係の見込みを更新し、模型の得点を読んだ](workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-audit.md)を参照。
 
 操作、検証、評価の範囲は[観測を結ぶ見えない条件を図から推定した](workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-audit.md)を参照。
+
+操作、検証、評価の範囲は[図のつながりで案内の順位と棚の分類を考えた](workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-audit.md)を参照。

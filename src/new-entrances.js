@@ -1,3 +1,4 @@
+import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
 import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
 import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
 import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
@@ -10795,6 +10796,15 @@ export const newEntrances={
    {...scenario("雨と二つの観測をどんな向きでつなぎますか？",WorkshopGraphicalInference.directed.choices,[WorkshopGraphicalInference.directed.answer],"雨が二つの観測へ影響する"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-directed"},
    {...scenario("両方を観測した後の雨の見込みはどれですか？",WorkshopGraphicalInference.inference.choices,[WorkshopGraphicalInference.inference.answer],"濡れた地面と曇った窓の両方を見た"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-inference"},
    {...scenario("因果の向きなしで隣同士を結ぶと、何が分かりますか？",WorkshopGraphicalInference.undirected.choices,[WorkshopGraphicalInference.undirected.answer],"隣の掲示と絵の色が似る関係を表す"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-undirected"},
+  ]},
+ 'workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points':{region:'workshop',title:"図のつながりで案内の順位と棚の分類を考えた",goal:"矢印を使う順位と、一部に付いた印を広げる分類を計算し、違いを調べてください。",person:'lira',
+  endingAlt:"五つの棚の間に糸を張り、印と重みが伝わる先を調べる工房の係",
+  intro:"町の案内の参照先を調べます。別の作業では、印を付けていない棚に、似ている棚の印を手掛かりとして使います。",
+  lesson:"グラフ解析では、矢印によって重みを移し、どの位置がよく参照されるか調べられます。半教師あり学習は、少数の正解と、ラベルなしの記録どうしの関係を使って分類を広げます。",
+  scenarios:[
+   {...scenario("矢印の先に重みを一回移すと、三か所がどう変わりますか？",WorkshopRankAndLabels.rank.choices,[WorkshopRankAndLabels.rank.answer],"三か所の案内のつながりを調べる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-rank"},
+   {...scenario("二色の印を隣に広げると、どの見込みになりますか？",WorkshopRankAndLabels.spread.choices,[WorkshopRankAndLabels.spread.answer],"印のある棚から、印のない棚へ広げる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-spread"},
+   {...scenario("順位と分類をどう確かめますか？",WorkshopRankAndLabels.check.choices,[WorkshopRankAndLabels.check.answer],"つながりの意味を考える"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
