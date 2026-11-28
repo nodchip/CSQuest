@@ -1,3 +1,4 @@
+import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
 import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
@@ -5636,6 +5637,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-compare":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"三方式は必要な情報と優先するものが違います。箱で止まる反応、歩数、危険を含む費用を分けて使えます。",run:WorkshopNavigationChoices.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-risk":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"確率に応じた追加費用は 8×1/2＝4、近道は合計 5 です。短さと平均の費用が逆転します。",run:WorkshopNavigationChoices.risk.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-change":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"危険のない短い経路と、状況が分からない経路では使える情報が違います。観測を取り直すと計画を更新できます。",run:WorkshopNavigationChoices.change.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-known":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"位置を知って地図を作る、地図を知って位置を探す、両方を同時に推定する場合を分けます。",run:WorkshopJointMap.known.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-joint":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"通路を渡るのは機体です。位置と地図の対応を保ったまま、同じ候補の中で機体の位置だけ移します。",run:WorkshopJointMap.joint.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-update":{button:'workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-trial',label:"この判断を試す",success:"同じ重みを正規化すると半々です。位置と地図は関連しているので、それぞれの確率を掛けるだけでは候補を復元できません。",run:WorkshopJointMap.update.run,draw:drawNoticeLogicTable},

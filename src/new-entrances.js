@@ -1,3 +1,4 @@
+import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
 import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
 import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
@@ -10145,6 +10146,15 @@ export const newEntrances={
    {...scenario("三つの状況で何を推定しますか？",WorkshopJointMap.known.choices,[WorkshopJointMap.known.answer],"先に何が分かっているか"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-known"},
    {...scenario("一回目の観測の後、移動では何を変えますか？",WorkshopJointMap.joint.choices,[WorkshopJointMap.joint.answer],"二つの候補に確率を持たせる"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-joint"},
    {...scenario("二回目の青を見た後には、どの候補が残りますか？",WorkshopJointMap.update.choices,[WorkshopJointMap.update.answer],"移動後に青い目印をもう一度観測する"),operationTrial:"fpl-workshop-update-a-map-and-position-together-when-landmarks-are-uncertain-update"},
+  ]},
+ 'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost':{region:'workshop',title:"状況に合う道案内を選んだ",goal:"三つの案内を同じ道に使い、観測や滑りやすさが変わったときの計画を選んでください。",person:'lira',
+  endingAlt:"森の分かれ道で、近道と遠回りの地図を見比べる小さな運び人形",
+  intro:"森の運び人形には、目の前に応じる規則、地図の近道を探す規則、滑るときの費用も比べる規則があります。",
+  lesson:"移動制御では、今見えるものに応じる反応、地図で最短を探す計画、危険を含む平均の費用を使い分けます。新しい観測を得たら、停止や経路を選び直す判断に使えます。",
+  scenarios:[
+   {...scenario("三つの案内の特徴をどう使いますか？",WorkshopNavigationChoices.compare.choices,[WorkshopNavigationChoices.compare.answer],"同じ道に三つの案内を使う"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-compare"},
+   {...scenario("平均の費用を小さくするにはどちらの道を取りますか？",WorkshopNavigationChoices.risk.choices,[WorkshopNavigationChoices.risk.answer],"近道と遠回りを確かめる"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-risk"},
+   {...scenario("乾いた日と霧の日には、何を変えますか？",WorkshopNavigationChoices.change.choices,[WorkshopNavigationChoices.change.answer],"二つの状況が変更された"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-change"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
