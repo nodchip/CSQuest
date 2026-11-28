@@ -1,3 +1,4 @@
+import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
@@ -5220,6 +5221,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-benchmarks-from-guild-orders-totals":{button:'workshop-benchmarks-from-guild-orders-trial',label:"二つの日の注文の構成で時間を比べる",success:"試験が代表する負荷を選べました。",run:workshopBenchmarksFromGuildOrdersTrials.totals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-benchmarks-from-guild-orders-planning":{button:'workshop-benchmarks-from-guild-orders-trial',label:"公平に比べる測定の条件を選ぶ",success:"測る前の条件を決めました。",run:workshopBenchmarksFromGuildOrdersTrials.planning.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-benchmarks-from-guild-orders-interpretation":{button:'workshop-benchmarks-from-guild-orders-trial',label:"調べた範囲と未確認の条件を選ぶ",success:"測定結果を適用できる場面が分かりました。",run:workshopBenchmarksFromGuildOrdersTrials.interpretation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-reception":{button:'workshop-measures-that-answer-the-question-trial',label:"一件の待ちと全件の終了を比べる",success:"二つの答えが違う場合を確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.reception.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-distribution":{button:'workshop-measures-that-answer-the-question-trial',label:"応答時間の分布を比べる",success:"長い待ちを平均とは別に確かめました。",run:workshopMeasuresThatAnswerTheQuestionTrials.distribution.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measures-that-answer-the-question-throughput":{button:'workshop-measures-that-answer-the-question-trial',label:"成功した件数と失敗率を分ける",success:"一拍あたりの成功と返事の内訳が分かりました。",run:workshopMeasuresThatAnswerTheQuestionTrials.throughput.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
 import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
@@ -5789,6 +5790,16 @@ export const newEntrances={
    {...scenario("平均が同じ受付で、待ちの長い人の時間はどう比べますか？",workshopMeasuresThatAnswerTheQuestionTrials.distribution.choices,[workshopMeasuresThatAnswerTheQuestionTrials.distribution.answer],"95%や99%が終わる時刻を順に見ます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-distribution"},
    {...scenario("同じ10拍で、多くの人が使える結果を返したのはどちらですか？",workshopMeasuresThatAnswerTheQuestionTrials.throughput.choices,[workshopMeasuresThatAnswerTheQuestionTrials.throughput.answer],"返事の中に失敗も入っているので、成功件数を数えます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-throughput"},
    {...scenario("旅人の待ちや新しい注文の増え方に、どの指標を使いますか？",workshopMeasuresThatAnswerTheQuestionTrials.metrics.choices,[workshopMeasuresThatAnswerTheQuestionTrials.metrics.answer],"知りたいことごとに、どの記録から答えを出せるか選びます。"),operationTrial:"fpl-workshop-measures-that-answer-the-question-metrics"},
+  ]},
+ 'workshop-benchmarks-from-guild-orders':{region:'workshop',title:"工房の実際の注文に近い仕事を選んで測る",goal:"よく届く仕事が変わる場合も考えて、同じ条件の測り方を選ぼう。",person:'lira',
+  endingAlt:"工房の仲間が小さな注文と大きな注文を用い、二台の装置にかかる時間を比べる。",
+  intro:"工房には短い注文が続く日と、大きな注文が何件も来る日があります。二つの装置を試しますが、片方に都合のよい仕事ばかりでは判断できません。代表になる条件を選び、ここでは同じ棚を二通りの方法で探す時間も実際に測ってください。",
+  lesson:"ベンチマークは条件をそろえて性能を比べる試験です。実際の負荷を代表する仕事を選び、同じ入力と確認した出力で、順番を変えながら複数回測ってばらつきも見ます。測定から言える範囲は、入力の種類や件数、使った環境と計測区間に依存します。",
+  scenarios:[
+   {...scenario("短い注文中心の日と、大きな注文中心の日で、選ぶ装置は同じですか？",workshopBenchmarksFromGuildOrdersTrials.totals.choices,[workshopBenchmarksFromGuildOrdersTrials.totals.answer],"それぞれの仕事一件にかかる時間と、何件入るかを考えます。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-totals"},
+   {...scenario("結果を比べる前に、二つの装置の試験で何をそろえますか？",workshopBenchmarksFromGuildOrdersTrials.planning.choices,[workshopBenchmarksFromGuildOrdersTrials.planning.answer],"違ってよいのは今回比べる方法です。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-planning"},
+   {...scenario("同じ棚で、二つの探し方を実際に測るには？",workshopBenchmarksFromGuildOrdersTrials.measure.choices,[workshopBenchmarksFromGuildOrdersTrials.measure.answer],"入力と結果を確認し、どちらを先に実行するかも考えます。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-measure"},
+   {...scenario("ここで測った時間から、工房のどんな仕事まで判断できますか？",workshopBenchmarksFromGuildOrdersTrials.interpretation.choices,[workshopBenchmarksFromGuildOrdersTrials.interpretation.answer],"時計で測った区間と、そこで使った入力を確認します。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-interpretation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
