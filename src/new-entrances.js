@@ -1,3 +1,4 @@
+import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
 import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
 import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
@@ -8689,6 +8690,15 @@ export const newEntrances={
    {...scenario("札をつなぐ形を比べます。何を見てたどりますか？",linkedRecordRepresentations.variants.choices,[linkedRecordRepresentations.variants.answer],"前の札へ進めるか、端があるかを比べます。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-variants"},
    {...scenario("AとCの間からBを抜きます。何を変えますか？",linkedRecordRepresentations.remove.choices,[linkedRecordRepresentations.remove.answer],"Bを指していた参照を見ます。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-remove"},
    {...scenario("目印のついた最後の札を外します。目印の次と前はどこにしますか？",linkedRecordRepresentations.empty.choices,[linkedRecordRepresentations.empty.answer],"空の場合も、たどれる位置を残します。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-empty"},
+  ]},
+ 'workshop-keep-finding-keys-after-two-records-choose-the-same-slot':{region:'workshop',title:"同じ場所に当たる札も、削除の後に探せました",goal:"衝突した時の置き方と、削除・拡張の後の探し方を比べよう。",person:'lira',
+  endingAlt:"同じ色の棚を選んだ札を、係が隣の空きと新しい棚を使って整理している。",
+  intro:"五つの棚に札を置きます。同じ場所が選ばれた場合も、どの札も消さずに見つけられる仕組みにしましょう。",
+  lesson:"ハッシュ表では、違うキーが同じ場所を求める衝突が起こります。連鎖で同じ組に保持したり、別の空きを順に探したりします。割当ての偏りや使用率を抑える工夫で、よい条件では素早く探せます。偏りが大きければ多数の位置を調べ、拡張の時にはキーを新しい容量で置き直します。",
+  scenarios:[
+   {...scenario("異なる札1、6、11が、すべて同じ位置を求めました。どう置きますか？",hashCollisionsAndTombstones.collide.choices,[hashCollisionsAndTombstones.collide.answer],"全部を使えるようにします。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-collide"},
+   {...scenario("位置2の札を外しました。位置3にある11をどう探しますか？",hashCollisionsAndTombstones.deletion.choices,[hashCollisionsAndTombstones.deletion.answer],"初めから空いた場所と、後で削除した場所は違います。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-deletion"},
+   {...scenario("棚の数を5から7に増やします。札をどう置き直しますか？",hashCollisionsAndTombstones.resize.choices,[hashCollisionsAndTombstones.resize.answer],"次の割り算で余りを求め直します。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-resize"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

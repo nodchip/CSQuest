@@ -1,3 +1,4 @@
+import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
 import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
 import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
@@ -5493,6 +5494,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-collide":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"衝突したキーを別々に保つ",success:"三枚とも失わずに記録できました。",run:hashCollisionsAndTombstones.collide.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-deletion":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"削除後も探索の道を保つ",success:"目印を越えて11に着けました。",run:hashCollisionsAndTombstones.deletion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-resize":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"容量を変えてから再ハッシュする",success:"新しい置き場所で札を探せました。",run:hashCollisionsAndTombstones.resize.run,draw:drawNoticeLogicTable},
  "fpl-workshop-unhook-a-card-without-breaking-its-neighbors-variants":{button:'workshop-unhook-a-card-without-breaking-its-neighbors-trial',label:"方向と停止条件を選ぶ",success:"三種類の札のつながりを区別できました。",run:linkedRecordRepresentations.variants.run,draw:drawNoticeLogicTable},
  "fpl-workshop-unhook-a-card-without-breaking-its-neighbors-remove":{button:'workshop-unhook-a-card-without-breaking-its-neighbors-trial',label:"外した後の前と次を合わせる",success:"両方の方向から正しくたどれました。",run:linkedRecordRepresentations.remove.run,draw:drawNoticeLogicTable},
  "fpl-workshop-unhook-a-card-without-breaking-its-neighbors-empty":{button:'workshop-unhook-a-card-without-breaking-its-neighbors-trial',label:"最後の札を外した後の目印を更新する",success:"循環の空状態を作れました。",run:linkedRecordRepresentations.empty.run,draw:drawNoticeLogicTable},

@@ -580,7 +580,7 @@ AL-Foundational:トピック:CS Core:5,AL,AL-Foundational,トピック,CS Core,5
 AL-Foundational:トピック:CS Core:6,AL,AL-Foundational,トピック,CS Core,6,キュー・両端キュー,部分,79・559で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,18,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:6a,AL,AL-Foundational,トピック,CS Core,6a,ヒープによる優先度付きキュー,部分,79・559・164で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,19,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:7,AL,AL-Foundational,トピック,CS Core,7,ハッシュ表,部分,19・345〜347・1342・1343で衝突と拡張を操作。一般の実装と費用は未評価。,coverage-al-foundational.md,20,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:CS Core:7a,AL,AL-Foundational,トピック,CS Core,7a,ハッシュ表、衝突処理と計算量,部分,19・345〜347で連鎖と線形探索、1342・1343で拡張時の再ハッシュを固定例と選択した３鍵で比較。一般の計算量は未評価。,coverage-al-foundational.md,21,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:7a,AL,AL-Foundational,トピック,CS Core,7a,ハッシュ表、衝突処理と計算量,検証済み,連鎖・線形探索での衝突、削除印、容量変更と費用、偏りや高い使用率を比較する。,coverage-al-foundational.md,21,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:8,AL,AL-Foundational,トピック,CS Core,8,グラフの性質,部分,56で有向辺と閉路を操作。一般の性質は未評価。,coverage-al-foundational.md,22,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:8a,AL,AL-Foundational,トピック,CS Core,8a,グラフの隣接表・隣接行列,部分,56で有向辺と閉路、172で２表現。全性質・一般の費用は未評価。,coverage-al-foundational.md,23,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:9,AL,AL-Foundational,トピック,CS Core,9,木,部分,57・164・348・915で木の限定例を操作。一般の構造と証明は未評価。,coverage-al-foundational.md,24,原典照合結果は監査記録参照・親子重複候補
@@ -623,7 +623,7 @@ AL-Foundational:学習成果:CS Core:1b,AL,AL-Foundational,学習成果,CS Core,
 AL-Foundational:学習成果:CS Core:2,AL,AL-Foundational,学習成果,CS Core,2,各アルゴリズムの動作を段階的に説明,部分,55などの固定例。全アルゴリズムと自由な説明は未評価。,coverage-al-foundational.md,66,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:3,AL,AL-Foundational,学習成果,CS Core,3,各手法の代表例を適用,部分,55などの固定例。全手法や多様な入力は未評価。,coverage-al-foundational.md,67,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:4,AL,AL-Foundational,学習成果,CS Core,4,複数の解法を作成し要件に照らし選択,部分,527で配列とリスト、912で同じ地図の建設費用と最短距離を比較。自由な設計や多様な要件は未評価。,coverage-al-foundational.md,68,原典照合結果は監査記録参照
-AL-Foundational:学習成果:CS Core:5,AL,AL-Foundational,学習成果,CS Core,5,衝突回避と解決を説明,部分,19・345で衝突処理。一般の回避と自由な説明は未評価。,coverage-al-foundational.md,69,原典照合結果は監査記録参照
+AL-Foundational:学習成果:CS Core:5,AL,AL-Foundational,学習成果,CS Core,5,衝突回避と解決を説明,ゲーム内の代替評価を検証済み,キーの偏り、使用率や再ハッシュと、衝突後の置き方・削除の違いを固定例から選ぶ。自由な説明は評価外。,coverage-al-foundational.md,69,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:6,AL,AL-Foundational,学習成果,CS Core,6,効率以外の選択要因を説明,部分,980で追加領域と開発期限を固定費用と合わせて比較。保守性、実際の開発や自由な説明は未評価。,coverage-al-foundational.md,70,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:7,AL,AL-Foundational,学習成果,CS Core,7,ヒープの性質と優先度付きキューを説明,部分,164で親子交換。一般の実装と自由な説明は未評価。,coverage-al-foundational.md,71,原典照合結果は監査記録参照
 AL-Foundational:学習成果:KA Core:8,AL,AL-Foundational,学習成果,KA Core,8,各手法の代表例と動作を説明,部分,56・165〜170の固定例。全手法と自由な説明は未評価。,coverage-al-foundational.md,72,原典照合結果は監査記録参照・親子重複候補
