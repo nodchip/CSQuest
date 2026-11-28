@@ -1,3 +1,4 @@
+import {embeddedSensorActuatorLantern} from "./workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band.js";
 import {embeddedInterruptHandling} from "./workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop.js";
 import {microcontrollerLanternApplication} from "./workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output.js";
 import {embeddedFpgaAndCrossPlatform} from "./workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js";
@@ -14846,6 +14847,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("短い合図が続くとき、呼ばれた処理で何をしますか？",embeddedInterruptHandling.observe.choices,[embeddedInterruptHandling.observe.answer],"急ぐ処理と後の仕事"),operationTrial:"fpl-workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-observe"},
    {...scenario("機器からの合図と、命令に合う例外では、何を区別しますか？",embeddedInterruptHandling.review.choices,[embeddedInterruptHandling.review.answer],"割込みを扱うきっかけ"),operationTrial:"fpl-workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-review"},
+  ]},
+ 'workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band':{region:'workshop',title:"明るさの値を読み、境目で灯りが何度も切り替わらないようにしよう",goal:"入力から信号を受け、値と前の状態で灯りを判断し、出力の結果を確かめます。",person:'lira',
+  endingAlt:"模型の灯りは、周りの明るさを０から1023の数で扱います。暗いときに点け、十分明るいときに消します。二つの境目の間では、前の状態を保ちます。",
+  intro:"模型の灯りは、周りの明るさを０から1023の数で扱います。暗いときに点け、十分明るいときに消します。二つの境目の間では、前の状態を保ちます。",
+  lesson:"センサーを使うには値の種類、範囲と時点を決め、出力する動きと実際の反応を確かめます。点灯と消灯の境目を分けると、境目の近くの小さな揺れで切り替わりにくくなります。",
+  scenarios:[
+   {...scenario("初めは灯りが消えています。値が300、400、460の順に来た場合はどうなりますか？",embeddedSensorActuatorLantern.observe.choices,[embeddedSensorActuatorLantern.observe.answer],"この灯りの二つの境目"),operationTrial:"fpl-workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band-observe"},
+   {...scenario("範囲外の値が届きました。どんな表示にしますか？",embeddedSensorActuatorLantern.review.choices,[embeddedSensorActuatorLantern.review.answer],"値と実際の出力"),operationTrial:"fpl-workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
