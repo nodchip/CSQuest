@@ -3029,7 +3029,7 @@ SE-Validation:トピック:KA Core:6b-i,SE,SE-Validation,トピック,KA Core,6b
 SE-Validation:トピック:KA Core:6b-ii,SE,SE-Validation,トピック,KA Core,6b-ii,コードカバレッジ,検証済み,実 Node で行100％、分岐50％から100％になった条件を比較,coverage-se-validation.md,24,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6b-iii,SE,SE-Validation,トピック,KA Core,6b-iii,実行環境のカバレッジ,検証済み,実Edge複数幅と未試験ブラウザー・OS・支援を区別,coverage-se-validation.md,25,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6c,SE,SE-Validation,トピック,KA Core,6c,テストデータと入力,検証済み,空き、境界、拒否、旧記録の架空データと期待を選ぶ,coverage-se-validation.md,26,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:7a,SE,SE-Validation,トピック,KA Core,7a,テスト駆動開発,部分,245 の固定例,coverage-se-validation.md,27,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:7a,SE,SE-Validation,トピック,KA Core,7a,テスト駆動開発,検証済み,実Node の失敗→合格→再整理後の合格を根拠とする,coverage-se-validation.md,27,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7b,SE,SE-Validation,トピック,KA Core,7b,オブジェクト指向・モック・依存性注入,部分,246 の代役。一般の OO と依存性注入は未評価,coverage-se-validation.md,28,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7c,SE,SE-Validation,トピック,KA Core,7c,ブラックボックスとホワイトボックス,部分,依頼1047で仕様の境界と単一判定の分岐を比較し、欠陥の修理と再試験を行う固定模型。一般的な手法や実際のコードの検査は未網羅。,coverage-se-validation.md,29,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7d,SE,SE-Validation,トピック,KA Core,7d,試験ツール・カバレッジ・静的解析・ファジング,部分,251・657 の固定例、978で経路情報を使う種の選択。実ツールは未評価,coverage-se-validation.md,30,原典照合結果は監査記録参照
@@ -3071,7 +3071,7 @@ SE-Validation:学習成果:CS Core:4,SE,SE-Validation,学習成果,CS Core,4,回
 SE-Validation:学習成果:KA Core:5,SE,SE-Validation,学習成果,KA Core,5,試験計画とケース生成の技法を説明,ゲーム内の代替評価を検証済み,状態の変化、境界と期待を一緒に選ぶ,coverage-se-validation.md,85,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:6,SE,SE-Validation,学習成果,KA Core,6,中規模コードの試験計画と入力を作成,ゲーム内の代替評価を検証済み,連携する３部品の固定マトリクスと試験データを組み立てる,coverage-se-validation.md,86,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:7,SE,SE-Validation,学習成果,KA Core,7,中規模コードの試験計画を実行,ゲーム内の代替評価を検証済み,固定の入力を実行し、コード内の範囲と操作環境の範囲・結果を照合,coverage-se-validation.md,87,原典照合結果は監査記録参照
-SE-Validation:学習成果:KA Core:8,SE,SE-Validation,学習成果,KA Core,8,TDD と自動試験の役割を説明,部分,245で失敗・修正・再試験・整理を操作。実際の自動試験の作成や自由な説明は未評価。,coverage-se-validation.md,88,原典照合結果は監査記録参照
+SE-Validation:学習成果:KA Core:8,SE,SE-Validation,学習成果,KA Core,8,TDD と自動試験の役割を説明,ゲーム内の代替評価を検証済み,失敗、最小の修正、整理と同じ自動試験の役割を選ぶ,coverage-se-validation.md,88,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:9,SE,SE-Validation,学習成果,KA Core,9,オブジェクト指向の試験の課題を議論,部分,1261で継承した操作から種類ごとに異なる問い合わせを試し、容量の境界を再試験。一般のクラス階層や自由な議論は未評価。,coverage-se-validation.md,89,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:10,SE,SE-Validation,学習成果,KA Core,10,モックと依存性注入を説明,部分,246で伝令の代役を切り替えて成功・失敗と呼出しを観察。一般的な分類・設計や自由な説明は未評価。,coverage-se-validation.md,90,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:11,SE,SE-Validation,学習成果,KA Core,11,チームでコードレビューを行う,部分,1066で仲間への指摘と修正・再試験の固定模型を操作。実際のチームの議論・レビュー能力は直接評価しない。,coverage-se-validation.md,91,原典照合結果は監査記録参照

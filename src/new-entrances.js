@@ -1,3 +1,4 @@
+import {tddAndAutomatedRepeatTests} from "./workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes.js";
 import {runMatrixAndInterpretCodeAndEnvironmentCoverage} from "./workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage.js";
 import {reservationTestMatrixAndDataGeneration} from "./workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data.js";
 import {generateTestsFromReservationModel} from "./workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries.js";
@@ -13311,6 +13312,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("行の割合が同じでも、追加の試験で何が分かりましたか？",runMatrixAndInterpretCodeAndEnvironmentCoverage.observe.choices,[runMatrixAndInterpretCodeAndEnvironmentCoverage.observe.answer],"Node.jsが実際に表示した試験の範囲"),operationTrial:"fpl-workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage-observe"},
    {...scenario("計画した実行と環境の未試験を、どう記録しますか？",runMatrixAndInterpretCodeAndEnvironmentCoverage.review.choices,[runMatrixAndInterpretCodeAndEnvironmentCoverage.review.answer],"別の実行環境を試す"),operationTrial:"fpl-workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage-review"},
+  ]},
+ 'workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes':{region:'workshop',title:"同じ自動試験で、修正の前後と整理した後を確かめよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"空の荷物表を読み込んだときに合計が出ませんでした。二つの試験を残して、直し方を変えても動きを確かめます。",
+  intro:"空の荷物表を読み込んだときに合計が出ませんでした。二つの試験を残して、直し方を変えても動きを確かめます。",
+  lesson:"TDDでは必要な結果を試験にし、期待した失敗、必要な実装、動きを保つ整理を繰り返します。自動試験で同じ条件と結果を確かめ、既存の条件と新しい動作を記録します。",
+  scenarios:[
+   {...scenario("自動試験をいつ動かし、何を確認してから次に進みますか？",tddAndAutomatedRepeatTests.observe.choices,[tddAndAutomatedRepeatTests.observe.answer],"二件の自動試験を繰り返す"),operationTrial:"fpl-workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes-observe"},
+   {...scenario("今後変更するときは、既存の試験をどう扱いますか？",tddAndAutomatedRepeatTests.review.choices,[tddAndAutomatedRepeatTests.review.answer],"後日変えることになった場合"),operationTrial:"fpl-workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
