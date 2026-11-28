@@ -1,3 +1,4 @@
+import {interactivePartitionedSql} from "./workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis.js";
 import {notebookExecutionAndState} from "./workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel.js";
 import {frontierPlatformLearningPlay} from "./workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules.js";
 import {portableGameVerification} from "./workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform.js";
@@ -15126,6 +15127,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("値３・１・２を並べたあと、元の列へ０を足しました。以前の並べた結果には何が起きますか？",notebookExecutionAndState.observe.choices,[notebookExecutionAndState.observe.answer],"ノートブックに残る値"),operationTrial:"fpl-workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel-observe"},
    {...scenario("別の旅人も同じ結果を得るには何を残しますか？",notebookExecutionAndState.review.choices,[notebookExecutionAndState.review.answer],"道具と再現"),operationTrial:"fpl-workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel-review"},
+  ]},
+ 'workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis':{region:'workshop',title:"たくさんの札を所ごとに集計し、正しい平均を出そう",goal:"SQLや分散処理で札を絞り、分けて数えた結果を安全に合わせます。",person:'lira',
+  endingAlt:"工房には、四つの場所について20万件の架空の札があります。最初から一件ずつ見る代わりに、どの場所でいくつか、必要な範囲を先に調べます。",
+  intro:"工房には、四つの場所について20万件の架空の札があります。最初から一件ずつ見る代わりに、どの場所でいくつか、必要な範囲を先に調べます。",
+  lesson:"大きなデータを分析するときは、必要な範囲を絞り、整理した結果を対話的に調べます。分けて処理した結果は、件数や合計など後で正しく統合できる値を渡します。",
+  scenarios:[
+   {...scenario("札を場所ごとに比べるため、初めに何を問い合わせますか？",interactivePartitionedSql.observe.choices,[interactivePartitionedSql.observe.answer],"20万件の架空の札"),operationTrial:"fpl-workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-observe"},
+   {...scenario("小さい仕分けで平均４が２件、別の仕分けで平均９が８件です。全体の平均はどれですか？",interactivePartitionedSql.review.choices,[interactivePartitionedSql.review.answer],"分けて調べた結果を合成する"),operationTrial:"fpl-workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
