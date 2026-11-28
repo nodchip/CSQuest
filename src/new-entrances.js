@@ -1,3 +1,4 @@
+import {valleyBoidSteering} from "./workshop-guide-a-flock-with-three-local-steering-rules.js";
 import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
 import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
 import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
@@ -11417,6 +11418,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("中央の点を左と右から引く力は、それぞれどちら向きにどれだけ働きますか？",springNetAndConstraints.network.choices,[springNetAndConstraints.network.answer],"ひもを張る三つの質点の位置"),operationTrial:"fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-network"},
    {...scenario("位置を直接直して間隔1にします。同じ重さの点をどこへ移しますか？",springNetAndConstraints.constraint.choices,[springNetAndConstraints.constraint.answer],"別の布の模型。位置を直接修正する"),operationTrial:"fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-constraint"},
+  ]},
+ 'workshop-guide-a-flock-with-three-local-steering-rules':{region:'workshop',title:"谷の鳥がぶつからず、群れの向きを変えられるようにしよう",goal:"近づきすぎない、向きを合わせる、群れから離れない三つの変更を組み合わせます。",person:'lira',
+  endingAlt:"谷の木をよけながら、まとまって向きを変える小鳥の群れ",
+  intro:"舞台に映す鳥の群れが、向きを変えると一か所に集まりすぎました。鳥が見ている近くの仲間から、次の向きを決め直します。",
+  lesson:"群れの模型では、近くの個体の位置や速度を使い、分離、整列、集合などの規則を各個体に適用します。進路変更を合成し、加速できる大きさを超える場合は縮めます。地形を避ける規則や見える範囲を加えると、群れの動きも変わります。",
+  scenarios:[
+   {...scenario("一羽の鳥から見える二羽について、三つの規則はどの情報を使いますか？",valleyBoidSteering.neighbors.choices,[valleyBoidSteering.neighbors.answer],"二羽の様子を見て進路を決める鳥。自身は原点、速度は（1,0）"),operationTrial:"fpl-workshop-guide-a-flock-with-three-local-steering-rules-neighbors"},
+   {...scenario("三つの変更を合計し、変えられる速さの上限2を守るにはどうしますか？",valleyBoidSteering.limit.choices,[valleyBoidSteering.limit.answer],"三つの進路変更を合成する"),operationTrial:"fpl-workshop-guide-a-flock-with-three-local-steering-rules-limit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

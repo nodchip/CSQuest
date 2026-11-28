@@ -1884,7 +1884,7 @@ GIT-Simulation:トピック:KA Core:3,GIT,GIT-Simulation,トピック,KA Core,3,
 GIT-Simulation:トピック:KA Core:3a,GIT,GIT-Simulation,トピック,KA Core,3a,粒子の積分法,検証済み,前進と半陰的オイラー・中点・リープフロッグの更新順、時刻、刻みを比較,coverage-git-simulation.md,17,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3b,GIT,GIT-Simulation,トピック,KA Core,3b,質点・ばねのネットワーク,検証済み,三質点の両ばねの伸びと向きから中央に働く合力を求める,coverage-git-simulation.md,18,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3c,GIT,GIT-Simulation,トピック,KA Core,3c,位置ベースの力学,検証済み,逆質量で距離の位置修正を配り、修正後の速度を求める手順を確認する,coverage-git-simulation.md,19,原典照合結果は監査記録参照
-GIT-Simulation:トピック:KA Core:3d,GIT,GIT-Simulation,トピック,KA Core,3d,群れ等の規則,部分,849で速度合わせ・集合・分離の８組合せを３羽・一次元・１刻みで比較。視野、障害物や長期の群れは未評価。,coverage-git-simulation.md,20,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:3d,GIT,GIT-Simulation,トピック,KA Core,3d,群れ等の規則,検証済み,二次元の分離・整列・集合を別の近傍情報で求め、重みと上限で進路を決める,coverage-git-simulation.md,20,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3e,GIT,GIT-Simulation,トピック,KA Core,3e,剛体,部分,853で両端に質量を持つ棒への垂直な衝撃と重心移動・回転を比較。変形、衝突相手や３次元は未評価。,coverage-git-simulation.md,21,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:4,GIT,GIT-Simulation,トピック,KA Core,4,格子に基づく流体,部分,213・850・856で移流と圧力投影の固定例。一般の格子流体や実装は未評価。,coverage-git-simulation.md,22,原典照合結果は監査記録参照・親子重複候補
 GIT-Simulation:トピック:KA Core:4a,GIT,GIT-Simulation,トピック,KA Core,4a,半ラグランジュ移流,部分,213で一次元の逆追跡と線形補間。一般の流体は未評価。,coverage-git-simulation.md,23,原典照合結果は監査記録参照
