@@ -15,8 +15,8 @@
 | 3c | KA Core | ネットワークと Web インターフェース | 検証済み | HTTPの成功・失敗、タイムアウトとオフライン、保存した時点を読み分ける |
 | 4a | Non-core | ネイティブとクロスプラットフォーム | 検証済み | 言語と開発の共有、固有API接続、更新・配布や操作差、試験範囲を比較 |
 | 4b | Non-core | モバイルの設計パターン | 検証済み | 表示と状態、データの窓口、端末に保つ記録、未確定操作の復帰を分ける |
-| 5a | Non-core | レスポンシブ UI | 部分 | 1326で固定２列と幅による１・２列の切替を２条件で比較。実端末・利用者の評価は未実施。 |
-| 5b | Non-core | 端末の多様性と移動 | 部分 | 354で圏外と通信回復。多様な実端末は未評価。 |
+| 5a | Non-core | レスポンシブ UI | 検証済み | 幅と文字の拡大で一列・複数列を切り替え、読める順と操作を維持 |
+| 5b | Non-core | 端末の多様性と移動 | 検証済み | 端末名によらず利用可能な領域、入力方法・画面形状、通信と復帰を確認 |
 | 5c | Non-core | モバイルと Web の利用体験の違い | 検証済み | アプリとWebの通知・共有・オフライン・復帰の違いを、採用した構成と権限で比較 |
 | 5d | Non-core | 電力と性能のトレードオフ | 部分 | 356で架空の資源と遅れを比較。実端末の電力・性能は未評価。 |
 | 6a | Non-core | 位置情報を使うアプリ | 部分 | 393で位置の精度・時間・手動代替を選ぶ模型。実位置やアプリは未評価。 |
@@ -76,3 +76,5 @@
 操作、検証、評価の範囲は[共通に作る部分と、端末ごとに作る部分を選ぼう](workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-audit.md)を参照。
 
 操作、検証、評価の範囲は[端末を閉じて開き直しても、確認した時刻と途中の操作を区別しよう](workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-audit.md)を参照。
+
+操作、検証、評価の範囲は[狭い画面でも広い画面でも、時刻と次の操作を見つけられるようにしよう](workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-audit.md)を参照。

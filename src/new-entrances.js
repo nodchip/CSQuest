@@ -1,3 +1,4 @@
+import {mobileAdaptiveLayout} from "./workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use.js";
 import {mobileOfflinePatterns} from "./workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice.js";
 import {nativeAndCrossPlatformMobile} from "./workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work.js";
 import {mobileApiNetworkConstraints} from "./workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js";
@@ -14620,6 +14621,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("画面を作る仕事と、時刻を調べて保つ仕事をどこに置きますか？",mobileOfflinePatterns.observe.choices,[mobileOfflinePatterns.observe.answer],"責任を分ける"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-observe"},
    {...scenario("端末のアプリとブラウザーの案内を両方用意する時、何を同じと考えてよいですか？",mobileOfflinePatterns.review.choices,[mobileOfflinePatterns.review.answer],"配布方法と実際の体験"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-review"},
+  ]},
+ 'workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use':{region:'workshop',title:"狭い画面でも広い画面でも、時刻と次の操作を見つけられるようにしよう",goal:"同じ案内の内容と操作を、使える窓の広さと端末の条件に合わせます。",person:'lira',
+  endingAlt:"旅人は歩くときは小さな端末、窓口では横に置いた端末で案内を読みます。画面の向き、文字の大きさ、入力の方法が変わります。",
+  intro:"旅人は歩くときは小さな端末、窓口では横に置いた端末で案内を読みます。画面の向き、文字の大きさ、入力の方法が変わります。",
+  lesson:"モバイルの表示は、使える領域、文字の大きさ、入力の方法に合わせて配置を変えます。端末が移動し、回線や画面の形が変わっても、必要な情報と操作を保てるか確認します。",
+  scenarios:[
+   {...scenario("幅320で文字を大きくした場合と、幅720で一覧に余裕がある場合に何を選びますか？",mobileAdaptiveLayout.observe.choices,[mobileAdaptiveLayout.observe.answer],"画面の使える幅"),operationTrial:"fpl-workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-observe"},
+   {...scenario("歩いている間に通信が止まり、次は物理のキーボードを使います。何を試しますか？",mobileAdaptiveLayout.review.choices,[mobileAdaptiveLayout.review.answer],"利用の途中で変わること"),operationTrial:"fpl-workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
