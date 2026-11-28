@@ -1,3 +1,4 @@
+import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
 import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
@@ -5877,6 +5878,16 @@ export const newEntrances={
    {...scenario("測るたびに固定で2拍かかります。10回まとめたら一回あたりの表示はどう変わりますか？",workshopDidWeActuallyTimeTheWorkTrials.clock.choices,[workshopDidWeActuallyTimeTheWorkTrials.clock.answer],"一回の測定の費用を、実際に行った回数で分けます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-clock"},
    {...scenario("その場で一度試す場合と、何度も実行する場合は何をそろえますか？",workshopDidWeActuallyTimeTheWorkTrials.warm.choices,[workshopDidWeActuallyTimeTheWorkTrials.warm.answer],"最初の読み込みや、既に記憶にある材料にも注意します。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-warm"},
    {...scenario("この短い試験から、どの範囲の結果を使えますか？",workshopDidWeActuallyTimeTheWorkTrials.checking.choices,[workshopDidWeActuallyTimeTheWorkTrials.checking.answer],"やりたい仕事が動いたかと、時間に含めた区間を見ます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-checking"},
+  ]},
+ 'workshop-where-the-failure-begins':{region:'workshop',title:"門の約束が破れたとき、原因と結果をたどる",goal:"原因、内部で起きた誤り、利用する人に起きる障害を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が作業台で、間違った設定、割れた部品、案内の灯りを順に確かめる。",
+  intro:"門の仕掛けに正しい札を入れても、通れないことがありました。条件の書き方と、途中で読む記憶とでは調べる場所が違います。装置が処理を止めたときに案内を返せるかも、門の約束に沿って確かめてください。",
+  lesson:"バグや部品の故障などの原因が働くと、処理の内側で誤った状態になることがあります。外から見たサービスが約束と違うときに障害が起きます。異常を検出して扱えば、内部で例外や誤りが起きても、利用する人に約束した案内を返せる場合があります。",
+  scenarios:[
+   {...scenario("門が開かなかった場合、原因と内部で起きたことと結果をどう分けますか？",workshopWhereTheFailureBeginsTrials.concepts.choices,[workshopWhereTheFailureBeginsTrials.concepts.answer],"門の中の値と、札を持つ人が経験したことを分けます。"),operationTrial:"fpl-workshop-where-the-failure-begins-concepts"},
+   {...scenario("同じ書き間違いや破損があれば、利用する人はいつも通れませんか？",workshopWhereTheFailureBeginsTrials.chain.choices,[workshopWhereTheFailureBeginsTrials.chain.answer],"違う入力と、別の判断に切り替えた場合で試します。"),operationTrial:"fpl-workshop-where-the-failure-begins-chain"},
+   {...scenario("板を0人に等分しようとすると、案内はどうなりますか？",workshopWhereTheFailureBeginsTrials.cases.choices,[workshopWhereTheFailureBeginsTrials.cases.answer],"例外が出ても、案内が必要な場合の決まりを考えます。"),operationTrial:"fpl-workshop-where-the-failure-begins-cases"},
+   {...scenario("似た失敗が四つ報告されました。どこを先に調べますか？",workshopWhereTheFailureBeginsTrials.kinds.choices,[workshopWhereTheFailureBeginsTrials.kinds.answer],"問題が起きた場所と、外へ結果を返す場所は違う場合があります。"),operationTrial:"fpl-workshop-where-the-failure-begins-kinds"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

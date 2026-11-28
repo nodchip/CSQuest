@@ -1,3 +1,4 @@
+import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
 import {workshopTestOneLedgerSettingTrials} from "./workshop-test-one-ledger-setting.js";
 import {workshopListenForTheBusyStepTrials} from "./workshop-listen-for-the-busy-step.js";
@@ -5228,6 +5229,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-where-the-failure-begins-concepts":{button:'workshop-where-the-failure-begins-trial',label:"原因、内部、外から見える動きを区別する",success:"起きた順に三つを見られました。",run:workshopWhereTheFailureBeginsTrials.concepts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-where-the-failure-begins-chain":{button:'workshop-where-the-failure-begins-trial',label:"同じ原因がある場合の結果を比べる",success:"障害につながった条件を見つけました。",run:workshopWhereTheFailureBeginsTrials.chain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-where-the-failure-begins-cases":{button:'workshop-where-the-failure-begins-trial',label:"整数の割り算と例外の後を試す",success:"処理が止まった場合の案内を確認できました。",run:workshopWhereTheFailureBeginsTrials.cases.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-where-the-failure-begins-kinds":{button:'workshop-where-the-failure-begins-trial',label:"原因の候補に合う調べ方を選ぶ",success:"問題に合う場所から調査できます。",run:workshopWhereTheFailureBeginsTrials.kinds.run,draw:drawNoticeLogicTable},
  "fpl-workshop-did-we-actually-time-the-work-optimized":{button:'workshop-did-we-actually-time-the-work-trial',label:"最適化の前後で計算が残るか見る",success:"動かしたい仕事を確かめました。",run:workshopDidWeActuallyTimeTheWorkTrials.optimized.run,draw:drawNoticeLogicTable},
  "fpl-workshop-did-we-actually-time-the-work-clock":{button:'workshop-did-we-actually-time-the-work-trial',label:"時計の手間と仕事の時間を分ける",success:"小さな計測の固定費を扱えました。",run:workshopDidWeActuallyTimeTheWorkTrials.clock.run,draw:drawNoticeLogicTable},
  "fpl-workshop-did-we-actually-time-the-work-warm":{button:'workshop-did-we-actually-time-the-work-trial',label:"測る前に準備と順をそろえる",success:"どの状態で繰り返すか決めました。",run:workshopDidWeActuallyTimeTheWorkTrials.warm.run,draw:drawNoticeLogicTable},
