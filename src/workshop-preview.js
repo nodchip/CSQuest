@@ -1,3 +1,4 @@
+import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
 import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
 import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
@@ -5669,6 +5670,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-flow":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"文章の続きは、前のトークンから次の候補を計算する過程を繰り返して作ります。",run:LongContextLanguageModel.flow.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-window":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"同じ因果マスクでも、近い範囲と全体の範囲では、直接見る場所が違います。実際のモデルも近い層と広い層を組み合わせることがあります。",run:LongContextLanguageModel.window.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-test":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"広い場所を参照できることと、必要な内容をいつも正しく使えることは別です。出力は元の文で確かめます。",run:LongContextLanguageModel.test.run,draw:drawNoticeLogicTable},
  "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-latent":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"潜在拡散モデルでは、小さな表現の上で繰り返し生成し、最後に表示できる絵へ変えます。",run:LatentImageCrossAttention.latent.run,draw:drawNoticeLogicTable},
  "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-cross":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"絵の位置が query、文の語が key と value になります。得点を指数にして割合を作り、値を合わせます。",run:LatentImageCrossAttention.cross.run,draw:drawNoticeLogicTable},
  "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-check":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"語の参照は条件付けの一部です。配置が合ったかは完成した絵で確認します。",run:LatentImageCrossAttention.check.run,draw:drawNoticeLogicTable},

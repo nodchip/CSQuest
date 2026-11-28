@@ -480,7 +480,7 @@ AI-SEP:トピック:KA Core:4d,AI,AI-SEP,トピック,KA Core,4d,追加応用の
 AI-SEP:トピック:KA Core:4e,AI,AI-SEP,トピック,KA Core,4e,追加応用の社会的影響,検証済み,電力の予測誤差に伴う供給・費用・住民への影響を比較,coverage-ai-sep.md,36,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:5,AI,AI-SEP,トピック,KA Core,5,展開済み深層生成モデルの追加的な理解,部分,457〜459で生成・復元・注意の限定例を操作。実モデルとの接続は未評価。,coverage-ai-sep.md,37,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:5a,AI,AI-SEP,トピック,KA Core,5a,画像生成の仕組みと attention,検証済み,潜在拡散の流れと、絵から文を見るクロスアテンションの数値を判定,coverage-ai-sep.md,38,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:5b,AI,AI-SEP,トピック,KA Core,5b,言語モデルの仕組みと attention,部分,457の語の選択と459の attention は別々の固定模型。実モデル全体との接続は未対応。,coverage-ai-sep.md,39,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:5b,AI,AI-SEP,トピック,KA Core,5b,言語モデルの仕組みと attention,検証済み,自己回帰の一連の処理と局所・全体の因果 attention、長い文章の評価を判定,coverage-ai-sep.md,39,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:5c,AI,AI-SEP,トピック,KA Core,5c,基盤モデルの利用と大量データ学習の利点・問題,未照合,対応する教材は未確認。,coverage-ai-sep.md,40,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:6,AI,AI-SEP,トピック,KA Core,6,AI の社会的影響の分析・議論,部分,118・457・620の限定例を比較。実応用の影響全般と自由な議論は未評価。,coverage-ai-sep.md,41,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:6a,AI,AI-SEP,トピック,KA Core,6a,倫理の分析と議論,部分,118で架空の判断を比較。実応用の倫理分析は未評価。,coverage-ai-sep.md,42,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
 import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
 import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
@@ -10475,6 +10476,15 @@ export const newEntrances={
    {...scenario("文から絵になるまでの流れはどれですか？",LatentImageCrossAttention.latent.choices,[LatentImageCrossAttention.latent.answer],"文章を手掛かりに絵を作る"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-latent"},
    {...scenario("二つの語の値をどんな割合で使いますか？",LatentImageCrossAttention.cross.choices,[LatentImageCrossAttention.cross.answer],"絵の位置から、二つの語を参照する"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-cross"},
    {...scenario("語を参照した結果から、何を確かめますか？",LatentImageCrossAttention.check.choices,[LatentImageCrossAttention.check.answer],"違う位置に同じ文を渡した"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-check"},
+  ]},
+ 'workshop-follow-local-and-global-attention-while-generating-a-long-notice':{region:'workshop',title:"離れた言葉を見ながら次の語を作る仕組みを調べた",goal:"トークンが次の語に変わる流れと、参照する範囲による違いを調べてください。",person:'lira',
+  endingAlt:"長い折りたたみ紙の近くと遠くを見比べて、次の言葉を選ぶ書記",
+  intro:"巻紙の初めに書いた名前を、最後の文にも使いたいそうです。言葉を作る仕掛けが、近い場所と全体をどう見ているか調べます。",
+  lesson:"大規模言語モデルの Transformer は前のトークンの表現を参照し、次のトークンの得点を作ります。局所だけを見る層と広く見る層を使い分けられますが、出力の根拠は別に確認します。",
+  scenarios:[
+   {...scenario("文章を一語ずつ作る手順はどれですか？",LongContextLanguageModel.flow.choices,[LongContextLanguageModel.flow.answer],"長い知らせから次の語を作る"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-flow"},
+   {...scenario("遠い位置２を直接見られるのはどちらですか？",LongContextLanguageModel.window.choices,[LongContextLanguageModel.window.answer],"最後の語の表現が参照できる場所"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-window"},
+   {...scenario("長い文章でも言葉を取り違えないか、どう試しますか？",LongContextLanguageModel.test.choices,[LongContextLanguageModel.test.answer],"人物名を間違えないか調べる"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
