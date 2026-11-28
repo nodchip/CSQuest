@@ -46,7 +46,7 @@
 | 9 | Non-core | ３D 印刷と製作 | 検証済み | 実際に検証したCADの寸法と層の数、積層・切削・組立の制約を選択 |
 | 10 | Non-core | 非同期インタラクション | 検証済み | 下書き、送信保留、確認済みと結果が届く時点を区別 |
 | 11 | Non-core | 創造性を支援する道具 | 検証済み | 升目で試す、案を保つ、元に戻す、比較を行う |
-| 12 | Non-core | 音声 UI | 部分 | 427 は架空の音声入出力を候補として比較。音声 UI の設計全般は未評価。 |
+| 12 | Non-core | 音声 UI | 検証済み | 固定された認識候補から確認、訂正、取消、別の入力を選択 |
 
 ## 例示学習成果
 
@@ -118,3 +118,5 @@
 操作、検証、評価の範囲は[卓上の模型を作るとき、積む、削る、組み立てる方法を比べよう](workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-audit.md)を参照。
 
 操作、検証、評価の範囲は[二つの模様を試し、前の案を残したまま変更を取り消そう](workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-audit.md)を参照。
+
+操作、検証、評価の範囲は[声の頼みごとが二通りに聞こえたとき、行き先を確かめよう](workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback-audit.md)を参照。

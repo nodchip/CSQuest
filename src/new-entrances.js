@@ -1,3 +1,4 @@
+import {routeVoiceInterfaceClarification} from "./workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback.js";
 import {creativeTileDraftsAndUndo} from "./workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring.js";
 import {fabricationAnd3dPrintingPlan} from "./workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part.js";
 import {stereoPanningAndSpatialCues} from "./workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues.js";
@@ -12627,6 +12628,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("元の形を保ちながら模様を試すには、どの操作を組み合わせますか？",creativeTileDraftsAndUndo.observe.choices,[creativeTileDraftsAndUndo.observe.answer],"模様を変えるときに便利な操作"),operationTrial:"fpl-workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-observe"},
    {...scenario("この道具で比較できることと、別に聞くことは何ですか？",creativeTileDraftsAndUndo.review.choices,[creativeTileDraftsAndUndo.review.answer],"道具を試した結果"),operationTrial:"fpl-workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-review"},
+  ]},
+ 'workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback':{region:'workshop',title:"声の頼みごとが二通りに聞こえたとき、行き先を確かめよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"案内の精霊が、旅人が言った『東門』を別の名前としても受け取りました。勝手に道を決める前に、旅人に選び直してもらいます。",
+  intro:"案内の精霊が、旅人が言った『東門』を別の名前としても受け取りました。勝手に道を決める前に、旅人に選び直してもらいます。",
+  lesson:"音声UIでは発話を受けて意味を推定し、確認と応答をします。候補が曖昧な場合は内容を示し、尋ね直し、中断や文字による操作も使えるようにします。声の利用や記録の条件を伝えます。",
+  scenarios:[
+   {...scenario("行き先の候補が二つある場合、どのように本人に確認しますか？",routeVoiceInterfaceClarification.observe.choices,[routeVoiceInterfaceClarification.observe.answer],"聞いたときの固定された候補"),operationTrial:"fpl-workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback-observe"},
+   {...scenario("認識が違ったり声が使えなかったりする場合、どう戻りますか？",routeVoiceInterfaceClarification.review.choices,[routeVoiceInterfaceClarification.review.answer],"変な案内から戻る場合"),operationTrial:"fpl-workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

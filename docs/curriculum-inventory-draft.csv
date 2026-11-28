@@ -2036,7 +2036,7 @@ HCI-Design:トピック:Non-core:8b,HCI,HCI-Design,トピック,Non-core,8b,空�
 HCI-Design:トピック:Non-core:9,HCI,HCI-Design,トピック,Non-core,9,３D 印刷と製作,検証済み,実際に検証したCADの寸法と層の数、積層・切削・組立の制約を選択,coverage-hci-design.md,46,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:10,HCI,HCI-Design,トピック,Non-core,10,非同期インタラクション,検証済み,下書き、送信保留、確認済みと結果が届く時点を区別,coverage-hci-design.md,47,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:11,HCI,HCI-Design,トピック,Non-core,11,創造性を支援する道具,検証済み,升目で試す、案を保つ、元に戻す、比較を行う,coverage-hci-design.md,48,原典照合結果は監査記録参照
-HCI-Design:トピック:Non-core:12,HCI,HCI-Design,トピック,Non-core,12,音声 UI,部分,427 は架空の音声入出力を候補として比較。音声 UI の設計全般は未評価。,coverage-hci-design.md,49,原典照合結果は監査記録参照
+HCI-Design:トピック:Non-core:12,HCI,HCI-Design,トピック,Non-core,12,音声 UI,検証済み,固定された認識候補から確認、訂正、取消、別の入力を選択,coverage-hci-design.md,49,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:1,HCI,HCI-Design,学習成果,CS Core,1,指定された対話方法に合わせてシステム設計を提案,ゲーム内の代替評価を検証済み,一押しとキーボードの指定条件から設計候補と確認を選ぶ,coverage-hci-design.md,55,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2,HCI,HCI-Design,学習成果,CS Core,2,利用者理解・開発・評価・反映を含む反復過程,ゲーム内の代替評価を検証済み,声と目的から増分を作り試し、別の条件での次の反復を選ぶ,coverage-hci-design.md,56,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:学習成果:CS Core:2a,HCI,HCI-Design,学習成果,CS Core,2a,反復過程：利用者を理解,ゲーム内の代替評価を検証済み,旅人の目的、手荷物と入口での行動から必要を選ぶ,coverage-hci-design.md,57,原典照合結果は監査記録参照
