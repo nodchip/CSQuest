@@ -28,7 +28,7 @@
 | 4 | KA Core | 要件を満たす対策を設計 | ゲーム内の代替評価を検証済み | 公開と更新の分離、認可、監査、保管と復旧を要件へ対応づける |
 | 5 | KA Core | 対策の有効性を評価 | ゲーム内の代替評価を検証済み | 許可された変更と拒否、台帳の変化、監査記録を比較し、保証の範囲を判断 |
 | 6 | KA Core | 脆弱性を特定し軽減 | ゲーム内の代替評価を検証済み | 固定の所見を権限・信頼境界・供給元の弱い設定へ対応させ、軽減と修正後の検査を選ぶ |
-| 7 | KA Core | データ科学・AI等の創発的な振る舞いを評価・予測 | 未照合 | 関連する依頼との対応は未確認。 |
+| 7 | KA Core | データ科学・AI等の創発的な振る舞いを評価・予測 | ゲーム内の代替評価を検証済み | 利用の偏りが次の警報へ戻る循環を読み、通過人数と報告数・率をもとに条件付きで予測 |
 
 `tests/threat-planning.test.js`、`tests/threat-assumptions.test.js`、`tests/control-validation.test.js` と関連する試験は固定模型の一部を検査する。各経路の影響点は架空であり実際のリスク推定ではない。出典・前提・限界は[既存の調査](sec-engineering.md)を参照。未照合は未実装の証拠ではない。
 
@@ -53,3 +53,5 @@
 操作、検証、評価の範囲は[作り方の証拠と、道具が起きるときの守りを調べよう](workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain-audit.md)を参照。
 
 操作、検証、評価の範囲は[橋の模型で、条件がそろったときだけ動かし、止まるまでの時間も確かめよう](workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-audit.md)を参照。
+
+操作、検証、評価の範囲は[警報を出した結果、次の日の記録がどう変わるか予想しよう](workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-audit.md)を参照。

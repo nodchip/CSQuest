@@ -1,3 +1,4 @@
+import {warningFeedbackEmergence} from "./workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day.js";
 import {modelBridgeSafetyTiming} from "./workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge.js";
 import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
 import {harborSecurityDomains} from "./workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries.js";
@@ -14287,6 +14288,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("確認済みの命令が届き、二つの測定は通り道が空いていると示します。他に何を見ますか？",modelBridgeSafetyTiming.observe.choices,[modelBridgeSafetyTiming.observe.answer],"模型を動かす条件"),operationTrial:"fpl-workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-observe"},
    {...scenario("200ミリ秒以内に停止する模型で、計測をどう評価しますか？",modelBridgeSafetyTiming.review.choices,[modelBridgeSafetyTiming.review.answer],"計測した反応時間の内訳"),operationTrial:"fpl-workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-review"},
+  ]},
+ 'workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day':{region:'workshop',title:"警報を出した結果、次の日の記録がどう変わるか予想しよう",goal:"利用者の行動と収集データが互いに変わる場合に、件数と割合を比べます。",person:'lira',
+  endingAlt:"港が一つの道に注意を出すと、人は別の道を選ぶことがあります。すると次に集まる報告数は、道の状態が同じでも変わります。",
+  intro:"港が一つの道に注意を出すと、人は別の道を選ぶことがあります。すると次に集まる報告数は、道の状態が同じでも変わります。",
+  lesson:"モデルが出した案内は、人の行動と次に集まるデータを変えます。この循環を予測するには、人数、件数、割合、案内に依存しない観測を区別します。",
+  scenarios:[
+   {...scenario("前日は両方の道で100人中20件の日でした。次の日、道Bは50人で割合が同じだと仮定します。何件を予想しますか？",warningFeedbackEmergence.observe.choices,[warningFeedbackEmergence.observe.answer],"方針の変更と観測数"),operationTrial:"fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-observe"},
+   {...scenario("件数の少ない道は安全とみなして案内を変え続けると、何を見落としますか？",warningFeedbackEmergence.review.choices,[warningFeedbackEmergence.review.answer],"次の判断に戻る情報"),operationTrial:"fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
