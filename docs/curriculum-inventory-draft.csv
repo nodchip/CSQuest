@@ -2641,7 +2641,7 @@ PDC-Communication:トピック:KA Core:5e,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5f,PDC,PDC-Communication,トピック,KA Core,5f,接続、バッファ、飽和時の待機・破棄、流量,検証済み,一人の送り手と受付を結んだ固定場面で、棚容量0または2と、満員時の残し方・流量を比較する。,coverage-pdc-communication.md,24,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5g,PDC,PDC-Communication,トピック,KA Core,5g,多重化、完了・スケジューラ、非同期 API,検証済み,二つの接続について選択・振り分け、通知後に空の場合と非同期の保留・完了を比較する。,coverage-pdc-communication.md,25,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5h,PDC,PDC-Communication,トピック,KA Core,5h,通信路の形式化と解析,検証済み,活動の位置の組と合う送受信を状態・遷移として比較。送信同士の停止と正常終了を区別する。,coverage-pdc-communication.md,26,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA Core,5i,待ち行列理論による性能予測,部分,993で M/M/1 の定常平均、994で有限観測の未完了時間、995で疑似乱数による４つの有限観測を比較。有限バッファ、実測や一般の分布は未評価。,coverage-pdc-communication.md,27,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA Core,5i,待ち行列理論による性能予測,検証済み,M/M/1/Kと無限の場合を比較。状態の割合、受入れ率、滞在時間、満員時の拒否を計算する。,coverage-pdc-communication.md,27,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,検証済み,逐次一貫な六通りの並びと非逐次一貫の模型、公開の条件を比較する。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA Core,5k,共有データの解放と参照管理,部分,816で使用中の目印と再確認、1003で生の参照と安全な所有権取得を固定した順序で比較。一般の回収方式や実装は未評価。,coverage-pdc-communication.md,29,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5l,PDC,PDC-Communication,トピック,KA Core,5l,データ配置・転送、局所性、通信量の削減,検証済み,行ごとの並びと項目ごとの並び、GPUに中間結果を保つ実測、転送や計算を重ねる余地を比較。,coverage-pdc-communication.md,30,原典照合結果は監査記録参照

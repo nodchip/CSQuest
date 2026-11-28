@@ -1,3 +1,4 @@
+import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
 import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
 import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
@@ -8099,6 +8100,15 @@ export const newEntrances={
    {...scenario("両方が先に送ります。送信は相手が受け取るまで進みません。何が起きますか？",blockingChannelStateGraph.stop.choices,[blockingChannelStateGraph.stop.answer],"最初に受け取る人がいるか見ます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-stop"},
    {...scenario("甲はそのままです。乙の最初の操作をどう変えると通信できますか？",blockingChannelStateGraph.repair.choices,[blockingChannelStateGraph.repair.answer],"送る側と受ける側が対になる時だけ進みます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-repair"},
    {...scenario("状態の移動が一つもない時、何を確認しますか？",blockingChannelStateGraph.analysis.choices,[blockingChannelStateGraph.analysis.answer],"途中で止まったか、必要な仕事をすべて終えたかを見ます。"),operationTrial:"fpl-workshop-find-where-two-blocking-messengers-stop-analysis"},
+  ]},
+ 'workshop-estimate-how-many-letters-a-small-counter-can-keep':{region:'workshop',title:"小さな受付の混雑と受入れを予測できました",goal:"受付の容量に上限を置き、入れる割合と平均の滞在を比べよう。",person:'lira',
+  endingAlt:"小さな待合のそばで受付係が伝言の枚数を数え、混雑を示す木の駒と帳面を照合している。",
+  intro:"工房の受付には、処理中の分を入れて二通まで置けます。長い間にどれくらいの伝言を受け付け、どれくらい滞在するか見積もりましょう。",
+  lesson:"待ち行列の定常模型では、到着と処理の仮定から、系内に何件あるかの割合を推定します。ポアソン到着と指数分布の処理時間を仮定した有限容量の例では、満員で断られる到着を区別します。Little の法則で系内の平均数から平均滞在を求めるときは、同じ範囲の実際の受入れ率を使います。",
+  scenarios:[
+   {...scenario("満員の割合が1/7です。南の受付に一刻みあたり平均2通が来ると、平均何通入れますか？",finiteQueuePrediction.rates.choices,[finiteQueuePrediction.rates.answer],"到着時に満員の割合を使います。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-rates"},
+   {...scenario("受け付けた通は、平均どれくらい受付に滞在しますか？",finiteQueuePrediction.time.choices,[finiteQueuePrediction.time.answer],"系内の平均通数を、実際に入った率で割ります。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-time"},
+   {...scenario("到着率と処理率がどちらも4になりました。容量の上限で何が変わりますか？",finiteQueuePrediction.balanced.choices,[finiteQueuePrediction.balanced.answer],"満員を越えて待つか、その場で断るかを見ます。"),operationTrial:"fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-balanced"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

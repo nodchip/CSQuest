@@ -1,3 +1,4 @@
+import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
 import {blockingChannelStateGraph} from "./workshop-find-where-two-blocking-messengers-stop.js";
 import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
@@ -5434,6 +5435,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-rates":{button:'workshop-estimate-how-many-letters-a-small-counter-can-keep-trial',label:"満員がある場合の受入れ率を求める",success:"平均12/7通を受け付けると見積もれました。",run:finiteQueuePrediction.rates.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-time":{button:'workshop-estimate-how-many-letters-a-small-counter-can-keep-trial',label:"受入れた通の平均滞在を求める",success:"数と率を同じ範囲にそろえて求められました。",run:finiteQueuePrediction.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-estimate-how-many-letters-a-small-counter-can-keep-balanced":{button:'workshop-estimate-how-many-letters-a-small-counter-can-keep-trial',label:"容量の違いと定常性を確かめる",success:"受け入れの制限を含めて比較できました。",run:finiteQueuePrediction.balanced.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-two-blocking-messengers-stop-stop":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"進めない送信条件を見つける",success:"二つの待ちが終わらない理由が分かりました。",run:blockingChannelStateGraph.stop.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-two-blocking-messengers-stop-repair":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"役割をそろえて送受信する",success:"二通を渡せる順序を作れました。",run:blockingChannelStateGraph.repair.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-two-blocking-messengers-stop-analysis":{button:'workshop-find-where-two-blocking-messengers-stop-trial',label:"未完了の終端と正常な完了を判定する",success:"二つの終端を区別できました。",run:blockingChannelStateGraph.analysis.run,draw:drawNoticeLogicTable},
