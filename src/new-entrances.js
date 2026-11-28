@@ -1,3 +1,4 @@
+import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
 import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
 import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
@@ -7582,6 +7583,16 @@ export const newEntrances={
    {...scenario("専用命令から値を受け取る時、何を確かめますか？",sourceOfEachMark.ready.choices,[sourceOfEachMark.ready.answer],"値が今すぐ用意できるかと、出力の由来は別です。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-ready"},
    {...scenario("簡単な点検で見つかる異常はどれですか？",sourceOfEachMark.health.choices,[sourceOfEachMark.health.answer],"同じ値が続く長さを4個まで、1の数を2～6個まで認めます。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-health"},
    {...scenario("工房で異常が続いたら、どのように進めますか？",sourceOfEachMark.policy.choices,[sourceOfEachMark.policy.answer],"異常を見つけた結果で、守る仕事を進めてよいか考えます。"),operationTrial:"fpl-workshop-check-the-source-of-each-unpredictable-mark-policy"},
+  ]},
+ 'workshop-measure-the-whole-record-before-moving-it':{region:'workshop',title:"札の範囲に収まる記録だけを移せました",goal:"記録の最初から最後までが許された範囲にあるか調べ、必要な操作だけを認めよう。",person:'lira',
+  endingAlt:"工房で職人が目盛のある真鍮の枠に一束の札を当て、枠に収まった記録だけを運ぶ台へ置いている。",
+  intro:"工房で小さな札束を並べ替えます。隣の札の場所まで届かないよう、どの位置からどれだけの記録を読み、どの操作を認めるか確かめましょう。",
+  lesson:"実行時の範囲検査は、読み書きする全体が許可された範囲に入るかを調べます。CHERIのようなISAでは、範囲や権限、有効性を持つ値を命令で扱えます。細かく権限を渡せる一方、対応するプログラムと、許された範囲内の正しさや対象の寿命を別に確認します。",
+  scenarios:[
+   {...scenario("どの札束を、指定した範囲から移してよいですか？",wholeRecordBeforeMoving.fit.choices,[wholeRecordBeforeMoving.fit.answer],"最初だけでなく、最後の位置と、読み書きの許可を見ます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-fit"},
+   {...scenario("ページに収まっても、札の範囲から出る時はどうしますか？",wholeRecordBeforeMoving.guard.choices,[wholeRecordBeforeMoving.guard.answer],"使える最後の位置と、移す個数を見ます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-guard"},
+   {...scenario("別の担当に、どんな札を渡しますか？",wholeRecordBeforeMoving.tag.choices,[wholeRecordBeforeMoving.tag.answer],"札が有効か、必要な範囲と操作かを確かめます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-tag"},
+   {...scenario("範囲付きの命令を使っても、どんな点を確認し続けますか？",wholeRecordBeforeMoving.limits.choices,[wholeRecordBeforeMoving.limits.answer],"許可された範囲と、実際に使うべき値の違いを見ます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

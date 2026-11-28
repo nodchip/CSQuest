@@ -923,9 +923,9 @@ AR-Security:トピック:KA Core:1c,AR,AR-Security,トピック,KA Core,1c,仮�
 AR-Security:トピック:KA Core:2,AR,AR-Security,トピック,KA Core,2,信頼の起点と PUF,検証済み,保護された検証の起点と検証の連鎖、物理的な個体差、登録・再測定、揺れ、誤受入れ・誤拒否。,coverage-ar-security.md,13,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:3,AR,AR-Security,トピック,KA Core,3,ハードウェア乱数生成器,検証済み,物理情報、取り込んだ値の調整、決定的生成器、CPUの出力機能、成功の確認、健全性の検査と限界。,coverage-ar-security.md,14,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:4,AR,AR-Security,トピック,KA Core,4,メモリ保護の拡張,部分,255・494で範囲検査と投機の限定模型。実 ISA と一般の保護は未評価。,coverage-ar-security.md,15,原典照合結果は監査記録参照・親子重複候補
-AR-Security:トピック:KA Core:4a,AR,AR-Security,トピック,KA Core,4a,実行時のポインタ範囲検査,部分,255 は範囲付きの鍵で固定アクセスを比較。実機の例外とバッファ操作は未評価。,coverage-ar-security.md,16,原典照合結果は監査記録参照
+AR-Security:トピック:KA Core:4a,AR,AR-Security,トピック,KA Core,4a,実行時のポインタ範囲検査,検証済み,始点・残り・長さ、アクセス全体の境界と権限を検査し、領域外要求を実行前に拒否する。,coverage-ar-security.md,16,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:4b,AR,AR-Security,トピック,KA Core,4b,マイクロアーキテクチャ水準の保護,部分,494 は投機取消し後のキャッシュの模型。実機や一般の保護は未評価。,coverage-ar-security.md,17,原典照合結果は監査記録参照
-AR-Security:トピック:KA Core:4c,AR,AR-Security,トピック,KA Core,4c,ISA 水準の保護,部分,255 は範囲と許可の模型。タグ、導出、命令と実装は未評価。,coverage-ar-security.md,18,原典照合結果は監査記録参照
+AR-Security:トピック:KA Core:4c,AR,AR-Security,トピック,KA Core,4c,ISA 水準の保護,検証済み,CHERIを例に、タグ、範囲、権限を持つ能力、権限を狭める導出、互換性・資源・寿命の課題。,coverage-ar-security.md,18,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:5,AR,AR-Security,トピック,KA Core,5,信頼された実行環境,部分,258・1090・1091で証明や境界の限定模型。実 TEE の隔離は未評価。,coverage-ar-security.md,19,原典照合結果は監査記録参照・親子重複候補
 AR-Security:トピック:KA Core:5a,AR,AR-Security,トピック,KA Core,5a,TEE の信頼基盤の保護,部分,258 は証明検証器と署名への信頼を仮定。信頼基盤の構成・保護は未評価。,coverage-ar-security.md,20,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:5b,AR,AR-Security,トピック,KA Core,5b,TEE による仮想マシンの保護,部分,258 は構成証明と鍵の受渡しの模型。実際の隔離と実機は未評価。,coverage-ar-security.md,21,原典照合結果は監査記録参照
@@ -935,7 +935,7 @@ AR-Security:トピック:KA Core:6,AR,AR-Security,トピック,KA Core,6,プラ�
 AR-Security:学習成果:KA Core:1,AR,AR-Security,学習成果,KA Core,1,安全なハードウェアの原則とリスク分析・資産保護を論じる,ゲーム内の代替評価を検証済み,工房の四資産に対して守る操作と条件を確認し、リスクの比較、対策の比較、再確認の備えを選ぶ。,coverage-ar-security.md,30,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:2,AR,AR-Security,学習成果,KA Core,2,PUF による装置固有識別を要約,ゲーム内の代替評価を検証済み,同じ装置と別の装置の測定を比べ、照合の境界と二種類の誤り、再測定の条件を選択して説明を組み立てる。,coverage-ar-security.md,31,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:3,AR,AR-Security,学習成果,KA Core,3,専用ハードウェアのある乱数生成器とないものを区別,ゲーム内の代替評価を検証済み,専用命令で受け取る種向け出力と決定的生成器の出力、専用回路を直接使わないOSの乱数の利用を分類し、異常を扱う。,coverage-ar-security.md,32,原典照合結果は監査記録参照
-AR-Security:学習成果:KA Core:4,AR,AR-Security,学習成果,KA Core,4,ISA 水準のメモリ保護の利点・欠点を列挙,部分,255 は範囲外検出とその限界。一般の比較と自由な列挙は未評価。,coverage-ar-security.md,33,原典照合結果は監査記録参照
+AR-Security:学習成果:KA Core:4,AR,AR-Security,学習成果,KA Core,4,ISA 水準のメモリ保護の利点・欠点を列挙,ゲーム内の代替評価を検証済み,ページと細かい範囲、タグと導出、過剰権限を避ける利点と、互換や記憶の費用、範囲内や寿命の別確認を選ぶ。,coverage-ar-security.md,33,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:5,AR,AR-Security,学習成果,KA Core,5,仮想マシン向け TEE の設計課題を説明,部分,258 は構成証明の固定例。実装全体と自由な説明は未評価。,coverage-ar-security.md,34,原典照合結果は監査記録参照
 AR-SEP:トピック:Non-core:1,AR,AR-SEP,トピック,Non-core,1,実装上の判断が及ぼす環境影響,部分,91・844・858・860で個別の架空比較や推計を扱う。一般の実装判断の環境影響は未評価。,coverage-ar-sep.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-SEP:トピック:Non-core:1a,AR,AR-SEP,トピック,Non-core,1a,持続可能性目標・資源・経済性,部分,91で修理と製造・使用の架空負荷を比較。費用や経済的実現可能性は未評価。,coverage-ar-sep.md,10,原典照合結果は監査記録参照

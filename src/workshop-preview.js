@@ -1,3 +1,4 @@
+import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
 import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
 import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
@@ -5383,6 +5384,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measure-the-whole-record-before-moving-it-fit":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"札束全体と許された範囲を照合する",success:"許された範囲と操作を確かめました。",run:wholeRecordBeforeMoving.fit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-whole-record-before-moving-it-guard":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"ページと札の二つの範囲を比べる",success:"余分な場所を読む前に、止める条件を選べました。",run:wholeRecordBeforeMoving.guard.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-whole-record-before-moving-it-tag":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"有効な札と絞った権限を比べる",success:"必要な範囲だけを別の担当へ渡せました。",run:wholeRecordBeforeMoving.tag.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-whole-record-before-moving-it-limits":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"仕組みの利点と制約を選ぶ",success:"範囲の検査と仕事の正しさを両方確かめられました。",run:wholeRecordBeforeMoving.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-source-of-each-unpredictable-mark-source":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"乱数を用意する三つの役割を比べる",success:"揺らぎと規則を使う仕事を分けられました。",run:sourceOfEachMark.source.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-source-of-each-unpredictable-mark-ready":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"実際の命令が返した結果を読む",success:"受け取れる値だけを数えられました。",run:sourceOfEachMark.ready.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-source-of-each-unpredictable-mark-health":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"四つの観測に簡単な点検を行う",success:"数の偏りや繰り返しを考えられました。",run:sourceOfEachMark.health.run,draw:drawNoticeLogicTable},
