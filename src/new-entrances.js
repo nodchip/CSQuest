@@ -1,3 +1,4 @@
+import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
 import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
 import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
 import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
@@ -10095,6 +10096,15 @@ export const newEntrances={
    {...scenario("岩をよけるには、観測をどう使って動きますか？",RoverWorkshopSystems.rovers.choices,[RoverWorkshopSystems.rovers.answer],"地面の岩をよける探査機"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-rovers"},
    {...scenario("浮く機体はどう位置を知り、どう移動や停止をしますか？",RoverWorkshopSystems.floating.choices,[RoverWorkshopSystems.floating.answer],"宇宙施設の中で手すりに止まる"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-floating"},
    {...scenario("工房の三つの目的にどんな観測を使いますか？",RoverWorkshopSystems.signals.choices,[RoverWorkshopSystems.signals.answer],"工房で観測を使い分ける"),operationTrial:"fpl-workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks-signals"},
+  ]},
+ 'workshop-wire-sensors-motors-and-rules-into-a-courier':{region:'workshop',title:"観測から動くまでの規則を組んだ",goal:"観測と車輪を規則でつなぎ、すぐに反応する動きと地図から考える動きを組み合わせてください。",person:'lira',
+  endingAlt:"目の前の箱で停止した模型と、迂回路を描く工房の人々",
+  intro:"工房で、小さな運び人形に道を見せ、止まり方と迂回の選び方を教えます。",
+  lesson:"反射型の制御は近くの変化にすぐ応じ、熟慮型は地図と目的から先の手順を考えます。二つをつなぐと、危険に応じて停止し、新しい経路を選び直してから再開できます。",
+  scenarios:[
+   {...scenario("三つの部品をどうつなぎますか？",CourierControllerModes.integration.choices,[CourierControllerModes.integration.answer],"からくりを通路で動かす三つの部品"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-integration"},
+   {...scenario("左が明るいと、模型はどう動きますか？",CourierControllerModes.react.choices,[CourierControllerModes.react.answer],"光へ向かう二輪の模型"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-react"},
+   {...scenario("新しい箱が見つかったら、どう止まり、どう再開しますか？",CourierControllerModes.combine.choices,[CourierControllerModes.combine.answer],"出発後に置かれた箱を見つける"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-combine"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
