@@ -729,7 +729,7 @@ AL-Strategies:トピック:CS Core:1f,AL,AL-Strategies,トピック,CS Core,1f,�
 AL-Strategies:トピック:CS Core:2,AL,AL-Strategies,トピック,CS Core,2,指数的増大への対処,検証済み,条件で戻る探索、分枝限定の下限8+3>10、A*の優先の例を比較する。,coverage-al-strategies.md,23,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:3,AL,AL-Strategies,トピック,CS Core,3,反復と再帰,検証済み,固定の積を途中値の更新と縮小した呼出しで比較。停止条件と途中の状態を確認する。,coverage-al-strategies.md,24,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4,AL,AL-Strategies,トピック,KA Core,4,追加のアルゴリズム手法,部分,415・692・693で近似・反復改善・確率的手法の固定例を操作。一般の設計と保証は未評価。,coverage-al-strategies.md,25,原典照合結果は監査記録参照・親子重複候補
-AL-Strategies:トピック:KA Core:4a,AL,AL-Strategies,トピック,KA Core,4a,近似アルゴリズム,部分,415で４塔の頂点被覆と２倍以内の根拠を扱う。任意の規模と他の手法は未評価。,coverage-al-strategies.md,26,原典照合結果は監査記録参照
+AL-Strategies:トピック:KA Core:4a,AL,AL-Strategies,トピック,KA Core,4a,近似アルゴリズム,検証済み,頂点被覆を端の重ならない辺で近似し、覆う条件と最適値の下限から2倍以内を選ぶ。,coverage-al-strategies.md,26,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4b,AL,AL-Strategies,トピック,KA Core,4b,反復改善,部分,692で単位容量の水路に増加路を通し、逆向き残余辺で流れを組み替える。任意の容量・水路網や単体法は未評価。,coverage-al-strategies.md,27,原典照合結果は監査記録参照
 AL-Strategies:トピック:KA Core:4c,AL,AL-Strategies,トピック,KA Core,4c,無作為化・確率的アルゴリズム,部分,693で４塔の道を自由に変更し、16配置の平均と最善を比較。実乱数・５塔以上のグラフの性能は未評価。,coverage-al-strategies.md,28,原典照合結果は監査記録参照
 AL-Strategies:トピック:Non-core:5,AL,AL-Strategies,トピック,Non-core,5,量子計算,部分,820で４候補の干渉、861で４・８・16候補の反復回数と確率を比較。一般の設計・複数解・実機や計算量の証明は未評価。,coverage-al-strategies.md,29,原典照合結果は監査記録参照

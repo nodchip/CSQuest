@@ -1,3 +1,4 @@
+import {vertexCoverApproximation} from "./workshop-cover-every-trail-using-disjoint-pairs-as-a-bound.js";
 import {iterationAndRecursionTradeoff} from "./workshop-find-the-same-product-by-repeating-or-calling-smaller-steps.js";
 import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
 import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
@@ -8944,6 +8945,15 @@ export const newEntrances={
    {...scenario("反復で1から4までを掛けます。途中の値をどう使いますか？",iterationAndRecursionTradeoff.iterate.choices,[iterationAndRecursionTradeoff.iterate.answer],"今の結果に次の数を掛けます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-iterate"},
    {...scenario("同じ積を、小さい問いを呼んで求めます。どこで止めますか？",iterationAndRecursionTradeoff.recursion.choices,[iterationAndRecursionTradeoff.recursion.answer],"掛ける数が0または1の場合を見ます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-recursion"},
    {...scenario("両方で24になりました。実際の選択では何を比べますか？",iterationAndRecursionTradeoff.cost.choices,[iterationAndRecursionTradeoff.cost.answer],"途中で保持する状態と、読みやすい形を見ます。"),operationTrial:"fpl-workshop-find-the-same-product-by-repeating-or-calling-smaller-steps-cost"},
+  ]},
+ 'workshop-cover-every-trail-using-disjoint-pairs-as-a-bound':{region:'workshop',title:"全ての道を覆い、最少個数からの離れ方を確かめました",goal:"端が重ならない道を使い、必要な目印の数の下限を考えよう。",person:'lira',
+  endingAlt:"谷の道の端に目印を置いた係が、残る道にも目印が届くか地図を見ている。",
+  intro:"谷のどの道にも、端のどちらかに目印を置きます。全部を試す代わりに、何個までに収められるか確かめる方法を使いましょう。",
+  lesson:"近似アルゴリズムでは、正しい解を得て、最適な値からどこまで離れるかを調べます。端が重ならない道を追加できなくなるまで選ぶと、その両端ですべての道を覆えます。最適な選び方にも、選んだ各道を別々に覆うため、少なくとも道の本数分の目印が必要です。",
+  scenarios:[
+   {...scenario("共有する端のない道をどう選びますか？",vertexCoverApproximation.pick.choices,[vertexCoverApproximation.pick.answer],"同じ場所が二度使われない組を探します。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-pick"},
+   {...scenario("作った解の4個を、最適解とどう比べますか？",vertexCoverApproximation.bound.choices,[vertexCoverApproximation.bound.answer],"二本の道の両方を、一つの目印では覆えません。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-bound"},
+   {...scenario("他の地図で同じ方法を使う前に、何を調べますか？",vertexCoverApproximation.why.choices,[vertexCoverApproximation.why.answer],"どの道にも端が触れるか、下限に使った端が重ならないか見ます。"),operationTrial:"fpl-workshop-cover-every-trail-using-disjoint-pairs-as-a-bound-why"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
