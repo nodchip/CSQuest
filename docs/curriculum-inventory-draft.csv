@@ -902,7 +902,7 @@ AR-Quantum:学習成果:KA Core:6,AR,AR-Quantum,学習成果,KA Core,6,シミュ
 AR-Quantum:学習成果:KA Core:7,AR,AR-Quantum,学習成果,KA Core,7,各種量子ビットの物理方式の特徴を列挙,部分,1216 で３方式の媒体・準備・操作・読取りの構成例を選ぶ。他方式、一般的な性能比較や自由記述は未評価。,coverage-ar-quantum.md,43,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:8,AR,AR-Quantum,学習成果,KA Core,8,断熱方式とゲート方式及び適する問題を比較,部分,1219 で２方式の操作と２候補のエネルギー最小化を比較。問題全般の適性、実装、自由な説明は未評価。,coverage-ar-quantum.md,44,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:1,AR,AR-Representation,トピック,CS Core,1,コンピュータアーキテクチャの概要と歴史,検証済み,配線、Manchester Babyの電子的な命令記憶、現代の命令セットとCPUの構成を例に比較。命令セットと実装を区別。,coverage-ar-representation.md,9,原典照合結果は監査記録参照
-AR-Representation:トピック:CS Core:2,AR,AR-Representation,トピック,CS Core,2,ビット・バイト・ワード,部分,36の４ビット、460の２バイトと16ビットのワードを操作。実機の多様なワード長は未評価。,coverage-ar-representation.md,10,原典照合結果は監査記録参照
+AR-Representation:トピック:CS Core:2,AR,AR-Representation,トピック,CS Core,2,ビット・バイト・ワード,検証済み,1ビット、8ビットのバイト、16/32ビットの値と32/64ビットレジスタ、ABIの整数型・ポインターの幅、同じ4バイトの異なる順序を比較。,coverage-ar-representation.md,10,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:3,AR,AR-Representation,トピック,CS Core,3,符号なし・符号付き・２の補数,部分,36・461で４ビットの各表現を比較。一般のビット幅や演算は未評価。,coverage-ar-representation.md,11,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:4,AR,AR-Representation,トピック,CS Core,4,数値表現と基数,部分,36で二進整数、68・712で浮動小数点、710で固定小数点。その他の基数や一般の形式は未評価。,coverage-ar-representation.md,12,原典照合結果は監査記録参照・親子重複候補
 AR-Representation:トピック:CS Core:4a,AR,AR-Representation,トピック,CS Core,4a,固定小数点,部分,710で８ビット・小数４ビットの２の補数、711で乗算の途中幅・丸めと範囲を操作。一般の幅、除算、実機の処理は未評価。,coverage-ar-representation.md,13,原典照合結果は監査記録参照

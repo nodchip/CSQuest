@@ -1,3 +1,4 @@
+import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
@@ -5321,6 +5322,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-the-bits-to-the-word-width-sizes":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"ビットとバイトを数える",success:"置く値に合う箱を用意できました。",run:bitsToWordWidth.sizes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-bits-to-the-word-width-bytes":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"二つのバイト順を比べる",success:"並びを変えずに二つの数に読めることを確認しました。",run:bitsToWordWidth.bytes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-bits-to-the-word-width-words":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"レジスタとCの型の幅を見分ける",success:"計算台ごとの設定を確かめられました。",run:bitsToWordWidth.words.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-bits-to-the-word-width-exchange":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"値を渡す形式を決める",success:"工房の二台で同じ数を使えるようになりました。",run:bitsToWordWidth.exchange.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-tiles-as-number-or-command-machines":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"プログラム内蔵方式の特徴を選ぶ",success:"指示の置き場所の違いが分かりました。",run:sameTilesAsNumberOrCommand.machines.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-tiles-as-number-or-command-read":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"バイト列の二つの読み方を選ぶ",success:"同じ石板から二種類の意味を読み取れました。",run:sameTilesAsNumberOrCommand.read.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-tiles-as-number-or-command-execute":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"命令とレジスタの値を順に追う",success:"正しい値を棚に保存できました。",run:sameTilesAsNumberOrCommand.execute.run,draw:drawNoticeLogicTable},

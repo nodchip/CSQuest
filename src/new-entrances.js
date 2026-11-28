@@ -1,3 +1,4 @@
+import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
@@ -6901,6 +6902,16 @@ export const newEntrances={
    {...scenario("同じ4バイトを命令と数として読んだ結果を説明できますか？",sameTilesAsNumberOrCommand.read.choices,[sameTilesAsNumberOrCommand.read.answer],"命令として読む行と、符号なし整数として読む行を比べます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-read"},
    {...scenario("三つの命令を実行すると、棚にどの値が保存されますか？",sameTilesAsNumberOrCommand.execute.choices,[sameTilesAsNumberOrCommand.execute.answer],"x5に置いた値をx6の計算で使います。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-execute"},
    {...scenario("命令を読む場所と数を読む場所を変えるときに、何を確かめますか？",sameTilesAsNumberOrCommand.boundary.choices,[sameTilesAsNumberOrCommand.boundary.answer],"値の並びだけでなく、許可や使う規則も見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-boundary"},
+  ]},
+ 'workshop-match-the-bits-to-the-word-width':{region:'workshop',title:"計算台ごとに、値を置く幅を調べる",goal:"ビット、バイト、レジスタの幅を区別し、同じ数になるように値を受け渡そう。",person:'lira',
+  endingAlt:"工房の弟子が小さな札を同じ幅の枠に並べ、別の幅の計算台にも置けるか確かめている。",
+  intro:"工房の二台の計算台は、値を置く棚の大きさが違います。小さな札の組み方と、数を取り出す順番をそろえて、どちらの台でも同じ数が読めるようにしましょう。",
+  lesson:"ビットが表す値は0と1です。この例の1バイトには8ビットが入ります。ワードには機械や命令セットごとの意味があります。数を別の台に渡す場合は、機械の呼び方に頼らず、何バイトでどの順番かを指定します。",
+  scenarios:[
+   {...scenario("32ビットの値を置くには、8ビットの箱がいくつ必要ですか？",bitsToWordWidth.sizes.choices,[bitsToWordWidth.sizes.answer],"一つの箱に入るビット数を調べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-sizes"},
+   {...scenario("同じ四つの札が違う整数になるのはなぜですか？",bitsToWordWidth.bytes.choices,[bitsToWordWidth.bytes.answer],"低い番地の札が、数のどの場所に入るかを見ます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-bytes"},
+   {...scenario("64ビットの機械で、数の型の幅をどう調べますか？",bitsToWordWidth.words.choices,[bitsToWordWidth.words.answer],"同じ整数レジスタ幅の二つの設定で、Cのlongの幅を比べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-words"},
+   {...scenario("違う計算台で同じ値を読むため、どんな取り決めが必要ですか？",bitsToWordWidth.exchange.choices,[bitsToWordWidth.exchange.answer],"送り側と受け取り側が同じ規則を使います。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-exchange"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
