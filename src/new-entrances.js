@@ -1,3 +1,4 @@
+import {personalPreferencesPrivacy} from "./workshop-offer-a-quiet-mode-without-demanding-private-health-records.js";
 import {estimateAndAliasingDisclosure} from "./workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward.js";
 import {ethicalFaceRecognitionScope} from "./workshop-decide-whether-face-recognition-is-justified-at-a-museum-door.js";
 import {stopAndLookOutsideExhibit} from "./workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings.js";
@@ -11986,6 +11987,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("７時の風を測れませんでした。図を作るときに何を示しますか？",estimateAndAliasingDisclosure.missing.choices,[estimateAndAliasingDisclosure.missing.answer],"風の記録を図にして展示する"),operationTrial:"fpl-workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-missing"},
    {...scenario("一枚進めて二つの回転を比べます。どちらの向きに回ったか画像から決められますか？",estimateAndAliasingDisclosure.blades.choices,[estimateAndAliasingDisclosure.blades.answer],"三つの同じ羽根が、画像では120°ごとに同じ形に見える"),operationTrial:"fpl-workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-blades"},
+  ]},
+ 'workshop-offer-a-quiet-mode-without-demanding-private-health-records':{region:'workshop',title:"音や表示の設定を選べるようにし、健康の記録を守ろう",goal:"設定に要る値と健康の詳細を区別し、記録の保存と公開の範囲を決めます。",person:'lira',
+  endingAlt:"展示の設定の札と、私的な情報を分けて保管する工房の受付",
+  intro:"工房は使いやすい展示を作るため、音や動きの希望を聞きたいそうです。調整に要らない健康情報も集める案が出たので、見直します。",
+  lesson:"健康や生活の情報を扱うときは、何のために使うかを決め、必要な値だけを受け取ります。展示が変える設定と、健康の理由を別々に扱います。名前を外しても少人数や時刻から誰かが分かる場合があるため、公開範囲と保管期間、誰が使うかを調べます。",
+  scenarios:[
+   {...scenario("音や動きの調整に、どの情報を聞きますか？",personalPreferencesPrivacy.minimize.choices,[personalPreferencesPrivacy.minimize.answer],"展示の設定を考える。人によって音と明るさの希望がある"),operationTrial:"fpl-workshop-offer-a-quiet-mode-without-demanding-private-health-records-minimize"},
+   {...scenario("利用状況を公開する場合、個人が分からないか何を確かめますか？",personalPreferencesPrivacy.release.choices,[personalPreferencesPrivacy.release.answer],"工房が展示の利用結果を知らせたい"),operationTrial:"fpl-workshop-offer-a-quiet-mode-without-demanding-private-health-records-release"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
