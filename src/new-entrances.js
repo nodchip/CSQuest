@@ -1,3 +1,4 @@
+import {formalAndInformalTeamCommunication} from "./workshop-send-an-urgent-update-and-keep-a-written-team-decision.js";
 import {recentExclusionEvidenceAndChanges} from "./workshop-compare-two-recent-documented-cases-of-exclusion-in-design.js";
 import {immersiveBridgeDataChoices} from "./workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs.js";
 import {trackRouteInformationDownstreamEffects} from "./workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information.js";
@@ -12690,6 +12691,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの事例で、利用者のどの作業や扱いに影響があったと資料は述べていますか？",recentExclusionEvidenceAndChanges.observe.choices,[recentExclusionEvidenceAndChanges.observe.answer],"公的に公開された二つの記録"),operationTrial:"fpl-workshop-compare-two-recent-documented-cases-of-exclusion-in-design-observe"},
    {...scenario("問題に合わせ、どの設計・運用の変更と確認を選びますか？",recentExclusionEvidenceAndChanges.review.choices,[recentExclusionEvidenceAndChanges.review.answer],"工房が検討する改修と運用"),operationTrial:"fpl-workshop-compare-two-recent-documented-cases-of-exclusion-in-design-review"},
+  ]},
+ 'workshop-send-an-urgent-update-and-keep-a-written-team-decision':{region:'workshop',title:"急ぎの知らせを届け、理由と担当を後から読める形にしよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"閉鎖した門を案内から外す必要があります。近くにいる人にはすぐ伝わりますが、別の工房の人は夕方に連絡を読みます。",
+  intro:"閉鎖した門を案内から外す必要があります。近くにいる人にはすぐ伝わりますが、別の工房の人は夕方に連絡を読みます。",
+  lesson:"チームの意思疎通では、急ぎの口頭連絡や会話と、正式な記録や報告を使い分けます。決定、理由、担当、期限と未解決の点を明示し、相手が理解して次に行動できるかを確認します。",
+  scenarios:[
+   {...scenario("急ぎの連絡と後から見る記録を、どう組み合わせますか？",formalAndInformalTeamCommunication.observe.choices,[formalAndInformalTeamCommunication.observe.answer],"急いで対応する知らせ"),operationTrial:"fpl-workshop-send-an-urgent-update-and-keep-a-written-team-decision-observe"},
+   {...scenario("決定を読み返す人が行動できるように、何を書きますか？",formalAndInformalTeamCommunication.review.choices,[formalAndInformalTeamCommunication.review.answer],"工房への報告を読みやすくする"),operationTrial:"fpl-workshop-send-an-urgent-update-and-keep-a-written-team-decision-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
