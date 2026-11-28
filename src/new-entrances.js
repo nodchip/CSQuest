@@ -1,3 +1,4 @@
+import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
 import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
 import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
 import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
@@ -9367,6 +9368,15 @@ export const newEntrances={
    {...scenario("通行の判断で、人と人形が誰から提案を始めるかを比べてください。",courierInitiativeAndLearningCases.authority.choices,[courierInitiativeAndLearningCases.authority.answer],"新しい道が使えるか、人形と係で決める"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-authority"},
    {...scenario("配達の記録で、どの手順が学習を行っていますか？",courierInitiativeAndLearningCases.learn.choices,[courierInitiativeAndLearningCases.learn.answer],"届いた荷物を褒められたとき1点、届かなかったら0点"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-learn"},
    {...scenario("橋が閉じて結果が変わり得るとき、配達の成績をどう見直しますか？",courierInitiativeAndLearningCases.feedback.choices,[courierInitiativeAndLearningCases.feedback.answer],"新しい道具を渡した後の失敗を調べる"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-feedback"},
+  ]},
+ 'workshop-leave-enough-room-for-the-little-cart-to-stop':{region:'workshop',title:"荷車の目と車輪が、動きにどう関わるか分かりました",goal:"何を測り、どの部品で動き、止まるまでにどれだけ進むかを確かめましょう。",person:'lira',
+  endingAlt:"雨が上がった石の道で、小さな荷車と職人が止まるまでの距離を確かめています。",
+  intro:"前の物までの距離を測れる荷車を試しています。止まるよう指示しても少し進むので、今の速さと路面に合わせて動きを変えます。",
+  lesson:"身体を持つ主体は、センサーで環境を測り、動作器を使って働きかけます。指示した動きと実際の動きは、速さや地面の条件で変わるため、次の観測から調整します。",
+  scenarios:[
+   {...scenario("荷車のセンサー、動力学、動作器はそれぞれ何に当たりますか？",embodiedCartFeedbackCases.components.choices,[embodiedCartFeedbackCases.components.answer],"小さな運搬人形に、近づく物を見つけて止まる仕組みをつける"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-components"},
+   {...scenario("前方2 mで物を見つけたら、二つの速さでどう違いますか？",embodiedCartFeedbackCases.motion.choices,[embodiedCartFeedbackCases.motion.answer],"止まる指示から実際に止まるまでの距離を比べる"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-motion"},
+   {...scenario("路面や視界が変わったら、何を観測し直しますか？",embodiedCartFeedbackCases.loop.choices,[embodiedCartFeedbackCases.loop.answer],"人形が進んだあと、また前を見て動きを選ぶ"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-loop"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
