@@ -1,3 +1,4 @@
+import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
 import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
 import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
@@ -5585,6 +5586,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-relation":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"人と峠を関係で結ぶと、共通の条件を持つ人が分かります。",run:relationalMountainWeatherCases.relation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-numbers":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"天気を共有する場合は、その値に条件づけてから二人の確率を掛けます。",run:relationalMountainWeatherCases.numbers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-design":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"どの対象が値を共有し、何が変わるかを決めると、必要な確率を記録できます。",run:relationalMountainWeatherCases.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-weights":{button:'workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-trial',label:"この判断を試す",success:"無向の辺の重みを用い、全組から正規化して確率を作ります。",run:undirectedGibbsLanternCases.weights.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-conditional":{button:'workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-trial',label:"この判断を試す",success:"順に更新する例では、新しくなった側を条件にして次の灯りを引きます。",run:undirectedGibbsLanternCases.conditional.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-estimate":{button:'workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-trial',label:"この判断を試す",success:"特定の証拠に条件を置くには値を固定します。長い記録から値を見積もる場合も、試行の依存を考えます。",run:undirectedGibbsLanternCases.estimate.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
 import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
 import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
@@ -9630,6 +9631,15 @@ export const newEntrances={
    {...scenario("四つの組の重みから、確率をどう求めますか？",undirectedGibbsLanternCases.weights.choices,[undirectedGibbsLanternCases.weights.answer],"二つの灯りが同じ色のとき、重みを大きくする"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-weights"},
    {...scenario("左と右を順に引き直したとき、どの値を次の条件にしますか？",undirectedGibbsLanternCases.conditional.choices,[undirectedGibbsLanternCases.conditional.answer],"片方の色を固定し、もう片方を引き直す"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-conditional"},
    {...scenario("観測の証拠を反映して、くじで近似するにはどう扱いますか？",undirectedGibbsLanternCases.estimate.choices,[undirectedGibbsLanternCases.estimate.answer],"観測した灯りがある場合と、分布を推定する場合"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-estimate"},
+  ]},
+ 'workshop-share-one-mountain-weather-record-between-the-travelers':{region:'workshop',title:"同じ峠を通る人が、どの状況を共有するか表せました",goal:"人と峠の関係を表し、同じ確率の規則から遅れの見込みがどう変わるかを選びましょう。",person:'lira',
+  endingAlt:"山間の案内係が、二組が通る山道と空に出た雲を地図と照らしています。",
+  intro:"案内人が別々の村から峠を通ります。同じ峠を使う二人は同じ天気を経験しますが、別の峠なら違うこともあります。",
+  lesson:"関係を使う確率モデルは、人がどこを訪れるかなど、対象同士のつながりで確率の規則を当てはめます。共通する対象があると、その状態が複数の結果に関わります。",
+  scenarios:[
+   {...scenario("同じ峠を使う案内人たちについて、どの状態を共有しますか？",relationalMountainWeatherCases.relation.choices,[relationalMountainWeatherCases.relation.answer],"二人の案内人が、同じ峠を通るか別の峠を通る"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-relation"},
+   {...scenario("二人が同じ峠を使う場合と別の峠を使う場合で、どんなことが変わりますか？",relationalMountainWeatherCases.numbers.choices,[relationalMountainWeatherCases.numbers.answer],"雨の割合は3/10。遅れる割合は雨なら8/10、晴れなら1/10"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-numbers"},
+   {...scenario("人と峠、二つの灯り、日ごとの潮で、どんな確率の表現を選びますか？",relationalMountainWeatherCases.design.choices,[relationalMountainWeatherCases.design.answer],"新しい案内人、灯りの記録、数日の潮を表す"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
