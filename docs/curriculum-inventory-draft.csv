@@ -186,7 +186,7 @@ AI-ML:トピック:Non-core:18b,AI,AI-ML,トピック,Non-core,18b,最近傍分�
 AI-ML:トピック:Non-core:18c,AI,AI-ML,トピック,Non-core,18c,単純なニューラルネットワークの学習,検証済み,４手本、２隠れ層の損失と勾配を計算し、全段で１回更新した後の損失と訓練曲線を読む。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,79,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18d,AI,AI-ML,トピック,Non-core,18d,線形回帰,検証済み,傾きと切片を最小二乗で求め、大きな値を含む場合の予測、勾配による調整、取り置いた例を比較する。[検証記録](observatory-lamp-regression-audit.md),coverage-ai-ml.md,80,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18e,AI,AI-ML,トピック,Non-core,18e,ロジスティック回帰,検証済み,点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。[検証記録](observatory-probability-ranking-audit.md),coverage-ai-ml.md,81,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:18f,AI,AI-ML,トピック,Non-core,18f,サポートベクターマシンとカーネル,部分,903で１次元の最大マージンと積特徴、904で固定切片のヒンジ損失・正則化・係数を比較。一般の最適化や汎化は未評価。,coverage-ai-ml.md,82,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:18f,AI,AI-ML,トピック,Non-core,18f,サポートベクターマシンとカーネル,検証済み,最大マージン、二次特徴の内積カーネル、ソフトマージンの費用を判定,coverage-ai-ml.md,82,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:18g,AI,AI-ML,トピック,Non-core,18g,ガウス過程,部分,1159で RBF カーネル・正規の観測誤差を仮定した１次元回帰の平均と分散を比較。一般のカーネル、最適化、実データや実装は未評価。,coverage-ai-ml.md,83,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:19,AI,AI-ML,トピック,Non-core,19,過学習、次元、正則化,部分,70で過学習、906で標本数と次元、907で L1・L2 正則化を比較。一般の分布、回帰や汎化は未評価。,coverage-ai-ml.md,84,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:19a,AI,AI-ML,トピック,Non-core,19a,次元の呪い,部分,906で独立一様な２・５・10特徴の領域内に標本が入る確率を比較。一般の分布・距離や予測精度は未評価。,coverage-ai-ml.md,85,原典照合結果は監査記録参照

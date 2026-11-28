@@ -79,7 +79,7 @@
 | 18c | Non-core | 単純なニューラルネットワークの学習 | 検証済み | ４手本、２隠れ層の損失と勾配を計算し、全段で１回更新した後の損失と訓練曲線を読む。[検証記録](observatory-learned-features-audit.md) |
 | 18d | Non-core | 線形回帰 | 検証済み | 傾きと切片を最小二乗で求め、大きな値を含む場合の予測、勾配による調整、取り置いた例を比較する。[検証記録](observatory-lamp-regression-audit.md) |
 | 18e | Non-core | ロジスティック回帰 | 検証済み | 点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。[検証記録](observatory-probability-ranking-audit.md) |
-| 18f | Non-core | サポートベクターマシンとカーネル | 部分 | 903で１次元の最大マージンと積特徴、904で固定切片のヒンジ損失・正則化・係数を比較。一般の最適化や汎化は未評価。 |
+| 18f | Non-core | サポートベクターマシンとカーネル | 検証済み | 最大マージン、二次特徴の内積カーネル、ソフトマージンの費用を判定 |
 | 18g | Non-core | ガウス過程 | 部分 | 1159で RBF カーネル・正規の観測誤差を仮定した１次元回帰の平均と分散を比較。一般のカーネル、最適化、実データや実装は未評価。 |
 | 19 | Non-core | 過学習、次元、正則化 | 部分 | 70で過学習、906で標本数と次元、907で L1・L2 正則化を比較。一般の分布、回帰や汎化は未評価。 |
 | 19a | Non-core | 次元の呪い | 部分 | 906で独立一様な２・５・10特徴の領域内に標本が入る確率を比較。一般の分布・距離や予測精度は未評価。 |
@@ -281,3 +281,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[二つの特徴の寄与と、近くでだけ成り立つ説明を調べた](workshop-compare-shapley-contributions-with-a-local-model-explanation-audit.md)を参照。
 
 操作、検証、評価の範囲は[観測した記録に最も合う確率の値を選んだ](workshop-choose-parameters-that-make-the-observed-records-most-likely-audit.md)を参照。
+
+操作、検証、評価の範囲は[境目を広く取り、特徴を変えて札を分けた](workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-audit.md)を参照。

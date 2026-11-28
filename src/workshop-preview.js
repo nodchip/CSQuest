@@ -1,3 +1,4 @@
+import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
 import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
 import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
@@ -5697,6 +5698,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-margin":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"サポートベクターマシンは境目と近い例の間隔を広くします。境目を決めるのに効くこれらの例をサポートベクターと呼びます。",run:WorkshopMarginsAndKernels.margin.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-kernel":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"特徴を二乗にすると、内側は１、外側は４以上です。この例ではカーネルが新しい特徴どうしの積 x²z² を計算します。",run:WorkshopMarginsAndKernels.kernel.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-penalty":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"ソフトマージンは間隔と違反の費用を両方扱います。訓練での分け方と、未知の札での性能を分けます。",run:WorkshopMarginsAndKernels.penalty.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-likelihood":{button:'workshop-choose-parameters-that-make-the-observed-records-most-likely-trial',label:"この判断を試す",success:"独立なベルヌーイ試行を仮定すると、観測した並びは p を６回、1−p を４回掛けた値です。最尤値は6/10です。",run:WorkshopMaximumLikelihood.likelihood.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-gaussian":{button:'workshop-choose-parameters-that-make-the-observed-records-most-likely-trial',label:"この判断を試す",success:"この正規分布の最尤当てはめでは、平均は標本の平均、分散は平均からの二乗の差を標本数で割った値です。",run:WorkshopMaximumLikelihood.gaussian.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-uncertain":{button:'workshop-choose-parameters-that-make-the-observed-records-most-likely-trial',label:"この判断を試す",success:"パラメーターの一点の推定と、その不確かさは別です。同じ条件かどうかも確認します。",run:WorkshopMaximumLikelihood.uncertain.run,draw:drawNoticeLogicTable},

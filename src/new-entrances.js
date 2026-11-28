@@ -1,3 +1,4 @@
+import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
 import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
 import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
@@ -10755,6 +10756,15 @@ export const newEntrances={
    {...scenario("三つの成功確率の候補のうち、観測に最も合うものはどれですか？",WorkshopMaximumLikelihood.likelihood.choices,[WorkshopMaximumLikelihood.likelihood.answer],"10回のうち６回成功した記録"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-likelihood"},
    {...scenario("三つの測定値で平均と分散はいくつですか？",WorkshopMaximumLikelihood.gaussian.choices,[WorkshopMaximumLikelihood.gaussian.answer],"三つの測定値から正規分布を当てはめる"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-gaussian"},
    {...scenario("同じ割合で試行数が変わると何を変えて考えますか？",WorkshopMaximumLikelihood.uncertain.choices,[WorkshopMaximumLikelihood.uncertain.answer],"同じ割合でも記録の量が違う"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-uncertain"},
+  ]},
+ 'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel':{region:'workshop',title:"境目を広く取り、特徴を変えて札を分けた",goal:"境目までの間隔を比べ、特徴を変える方法と、少しの違反を許す方法を選んでください。",person:'lira',
+  endingAlt:"間隔を決める二つの印を立て、正負の値を二乗で並べ直す工房の見習い",
+  intro:"工房の札を分けようとしました。左右から遠いものが同じ種類のため、一つの境目では扱えない並びもあります。",
+  lesson:"サポートベクターマシンは境目に近い例との間隔を広くします。カーネルを使うと新しい特徴の内積を計算でき、元の並びで一つの境目に分けられない場合も扱えます。",
+  scenarios:[
+   {...scenario("どの境目なら近い札から広く離れますか？",WorkshopMarginsAndKernels.margin.choices,[WorkshopMarginsAndKernels.margin.answer],"札を分ける境目を選ぶ"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-margin"},
+   {...scenario("二乗の特徴に変えると、どう分けられますか？",WorkshopMarginsAndKernels.kernel.choices,[WorkshopMarginsAndKernels.kernel.answer],"単純な直線では分けられない並び"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-kernel"},
+   {...scenario("違反への費用をどう決めますか？",WorkshopMarginsAndKernels.penalty.choices,[WorkshopMarginsAndKernels.penalty.answer],"一枚だけ異なる印が付いた"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-penalty"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
