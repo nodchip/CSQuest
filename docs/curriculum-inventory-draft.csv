@@ -3013,7 +3013,7 @@ SE-Tools:学習成果:KA Core:6,SE,SE-Tools,学習成果,KA Core,6,プロジェ�
 SE-Tools:学習成果:KA Core:7,SE,SE-Tools,学習成果,KA Core,7,中規模製品の開発にツールを使う,ゲーム内の代替評価を検証済み,固定の共有プロジェクトで調査、変更候補、試験、版の確認をたどる,coverage-se-tools.md,31,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:1a,SE,SE-Validation,トピック,CS Core,1a,仕様に照らす検証,検証済み,改修前後の表示と閉鎖・迂回の仕様を照合,coverage-se-validation.md,9,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:1b,SE,SE-Validation,トピック,CS Core,1b,目的に照らす妥当性確認,検証済み,初めての旅人が用件を達成できたか、条件と結果を判断,coverage-se-validation.md,10,原典照合結果は監査記録参照
-SE-Validation:トピック:CS Core:2,SE,SE-Validation,トピック,CS Core,2,変更後の機能維持と試験,部分,23・245・251 の固定例,coverage-se-validation.md,11,原典照合結果は監査記録参照
+SE-Validation:トピック:CS Core:2,SE,SE-Validation,トピック,CS Core,2,変更後の機能維持と試験,検証済み,追加動作、通常・拒否・旧保存の回帰を分類,coverage-se-validation.md,11,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:3a,SE,SE-Validation,トピック,CS Core,3a,使用性の試験,部分,979で５人の架空の操作結果を目標と比較。実際の利用者調査や一般の使用性は未評価。,coverage-se-validation.md,12,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:3b,SE,SE-Validation,トピック,CS Core,3b,信頼性の試験,部分,979で４回の架空の読戻し結果を比較。長期運用や一般の信頼性は未評価。,coverage-se-validation.md,13,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:3c,SE,SE-Validation,トピック,CS Core,3c,仕様適合の試験,部分,23 の固定例,coverage-se-validation.md,14,原典照合結果は監査記録参照
@@ -3023,7 +3023,7 @@ SE-Validation:トピック:CS Core:4a,SE,SE-Validation,トピック,CS Core,4a,�
 SE-Validation:トピック:CS Core:4b,SE,SE-Validation,トピック,CS Core,4b,統合試験,部分,253 の固定例,coverage-se-validation.md,18,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:4c,SE,SE-Validation,トピック,CS Core,4c,妥当性確認,部分,252・253 の固定例,coverage-se-validation.md,19,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:4d,SE,SE-Validation,トピック,CS Core,4d,システム試験,部分,253 の固定例,coverage-se-validation.md,20,原典照合結果は監査記録参照
-SE-Validation:トピック:CS Core:5,SE,SE-Validation,トピック,CS Core,5,試験と製品コードのスタイル,部分,660 の役割比較。コードの重複と可読性は未評価,coverage-se-validation.md,21,原典照合結果は監査記録参照
+SE-Validation:トピック:CS Core:5,SE,SE-Validation,トピック,CS Core,5,試験と製品コードのスタイル,検証済み,DAMPとDRYを意図、見える期待、変更する知識で比較,coverage-se-validation.md,21,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6a,SE,SE-Validation,トピック,KA Core,6a,仕様等から試験を生成,部分,23 の固定候補。一般の形式モデルは未評価,coverage-se-validation.md,22,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6b-i,SE,SE-Validation,トピック,KA Core,6b-i,テストマトリクス,部分,801 の４環境×２操作。実計画は未評価,coverage-se-validation.md,23,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6b-ii,SE,SE-Validation,トピック,KA Core,6b-ii,コードカバレッジ,部分,251 の固定判定。一般の網羅は未評価,coverage-se-validation.md,24,原典照合結果は監査記録参照
@@ -3064,7 +3064,7 @@ SE-Validation:トピック:Non-core:12g,SE,SE-Validation,トピック,Non-core,1
 SE-Validation:トピック:Non-core:12h,SE,SE-Validation,トピック,Non-core,12h,時間測定の手法,部分,1097でブラウザーの経過時間を実測し、練習・順序・分解能を比較。実サービスの計測や一般の計時手法は未評価。,coverage-se-validation.md,59,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:13,SE,SE-Validation,トピック,Non-core,13,非同期・並行・並列システムの試験,部分,658 の６順序。一般の試験は未評価,coverage-se-validation.md,60,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:14,SE,SE-Validation,トピック,Non-core,14,コード以外の成果物の検証,部分,1098で手順書と薬棚模型を照合し、順序・名称・在庫切れの説明を修正。実文書、教育資料や一般の検証は未評価。,coverage-se-validation.md,61,原典照合結果は監査記録参照
-SE-Validation:学習成果:CS Core:1,SE,SE-Validation,学習成果,CS Core,1,試験の重要性を説明,部分,依頼23で不具合の発見を体験。自由な説明や回帰試験は未対応,coverage-se-validation.md,81,原典照合結果は監査記録参照
+SE-Validation:学習成果:CS Core:1,SE,SE-Validation,学習成果,CS Core,1,試験の重要性を説明,ゲーム内の代替評価を検証済み,既存機能に影響する変更と、新しい動作の回帰防止を選ぶ,coverage-se-validation.md,81,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:2,SE,SE-Validation,学習成果,CS Core,2,検証と妥当性確認を区別,ゲーム内の代替評価を検証済み,同じ版で仕様の合格と利用目的の未達が共存する理由を選ぶ,coverage-se-validation.md,82,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:3,SE,SE-Validation,学習成果,CS Core,3,試験の異なる目的を説明,部分,979で５目的の基準・観測・改善を比較。一般的な説明や自由記述は未評価。,coverage-se-validation.md,83,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:4,SE,SE-Validation,学習成果,CS Core,4,回帰、単体、統合、システム、受入の各試験を比較,部分,依頼253で単体・統合・システム・受入の固定例、依頼245で整理後の再試験。一般の比較は未評価,coverage-se-validation.md,84,原典照合結果は監査記録参照

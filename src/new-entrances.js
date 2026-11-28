@@ -1,3 +1,4 @@
+import {regressionAndDescriptiveTestStyle} from "./workshop-keep-regression-checks-readable-while-the-gate-rules-change.js";
 import {verifyAndValidateTheGateNeed} from "./workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need.js";
 import {operationsFeedbackAndResilientRouteService} from "./workshop-use-operational-feedback-to-keep-a-route-information-service-resilient.js";
 import {releaseManagementForConstructedSoftware} from "./workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan.js";
@@ -13248,6 +13249,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの記録では、それぞれ何が確認できましたか？",verifyAndValidateTheGateNeed.observe.choices,[verifyAndValidateTheGateNeed.observe.answer],"二つの確認"),operationTrial:"fpl-workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need-observe"},
    {...scenario("改修したときにどんな二つの試験を行いますか？",verifyAndValidateTheGateNeed.review.choices,[verifyAndValidateTheGateNeed.review.answer],"改修の確かめ方"),operationTrial:"fpl-workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need-review"},
+  ]},
+ 'workshop-keep-regression-checks-readable-while-the-gate-rules-change':{region:'workshop',title:"古い約束を守りながら変更し、読める試験を残そう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は満員のあとに次の便を案内します。新しい表示だけでなく、前から使っていた予約も確かめます。",
+  intro:"工房は満員のあとに次の便を案内します。新しい表示だけでなく、前から使っていた予約も確かめます。",
+  lesson:"試験は、追加した動作と変更後に保つ動作を明らかにします。製品コードでは知識の重複を避け、試験では入力、条件と結果が読み取れるよう、必要な範囲で具体的な例を書きます。",
+  scenarios:[
+   {...scenario("変更後に何を試せば、以前にできたことも確かめられますか？",regressionAndDescriptiveTestStyle.observe.choices,[regressionAndDescriptiveTestStyle.observe.answer],"変更で確かめる経路"),operationTrial:"fpl-workshop-keep-regression-checks-readable-while-the-gate-rules-change-observe"},
+   {...scenario("同じ条件を何回か書く試験と、まとめる試験をどう選びますか？",regressionAndDescriptiveTestStyle.review.choices,[regressionAndDescriptiveTestStyle.review.answer],"試験の書き方を比べる"),operationTrial:"fpl-workshop-keep-regression-checks-readable-while-the-gate-rules-change-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
