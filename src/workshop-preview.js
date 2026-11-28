@@ -1,3 +1,4 @@
+import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
 import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
@@ -5245,6 +5246,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-the-same-system-in-different-places-specialized":{button:'workshop-the-same-system-in-different-places-trial',label:"用途別に使う機能を選ぶ",success:"同じ仕事と用途ごとの仕事を見分けました。",run:workshopTheSameSystemInDifferentPlacesTrials.specialized.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-same-system-in-different-places-startup":{button:'workshop-the-same-system-in-different-places-trial',label:"起動係と中心部、使える版を確認する",success:"起動前の扱いが分かりました。",run:workshopTheSameSystemInDifferentPlacesTrials.startup.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-same-system-in-different-places-efficiency":{button:'workshop-the-same-system-in-different-places-trial',label:"毎回の確認と完了の合図を比べる",success:"待つ間の仕事の違いを確かめました。",run:workshopTheSameSystemInDifferentPlacesTrials.efficiency.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-same-system-in-different-places-devices":{button:'workshop-the-same-system-in-different-places-trial',label:"共通の頼み方に新しい装置をつなぐ",success:"道具の使い方を保って設備を替えられました。",run:workshopTheSameSystemInDifferentPlacesTrials.devices.run,draw:drawNoticeLogicTable},
  "fpl-workshop-an-operating-system-between-tools-shared":{button:'workshop-an-operating-system-between-tools-trial',label:"アプリとOSの仕事を分ける",success:"どちらに任せる仕事か確認しました。",run:workshopAnOperatingSystemBetweenToolsTrials.shared.run,draw:drawNoticeLogicTable},
  "fpl-workshop-an-operating-system-between-tools-functions":{button:'workshop-an-operating-system-between-tools-trial',label:"OSの共通機能を使う場面に合わせる",success:"道具を支える仕事をつなげられました。",run:workshopAnOperatingSystemBetweenToolsTrials.functions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-an-operating-system-between-tools-processes":{button:'workshop-an-operating-system-between-tools-trial',label:"二つのプロセスと保存記録を照合する",success:"保存されるものを区別できました。",run:workshopAnOperatingSystemBetweenToolsTrials.processes.run,draw:drawNoticeLogicTable},

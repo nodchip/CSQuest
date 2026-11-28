@@ -1,3 +1,4 @@
+import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
 import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
@@ -6064,6 +6065,16 @@ export const newEntrances={
    {...scenario("人の操作から記録を保存するまで、OSにはどんな仕事がありますか？",workshopAnOperatingSystemBetweenToolsTrials.functions.choices,[workshopAnOperatingSystemBetweenToolsTrials.functions.answer],"人、装置、使う資源、後で読む記録を考えます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-functions"},
    {...scenario("灯油を記録した道具を閉じたあと、別の道具で何を読み取れますか？",workshopAnOperatingSystemBetweenToolsTrials.processes.choices,[workshopAnOperatingSystemBetweenToolsTrials.processes.answer],"動いていた処理と、保存したファイルを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-processes"},
    {...scenario("アプリが最初から最後まで担当する仕事と、OSへ頼む仕事の境界はどこですか？",workshopAnOperatingSystemBetweenToolsTrials.boundaries.choices,[workshopAnOperatingSystemBetweenToolsTrials.boundaries.answer],"表示する意味と、共有する機器の割り当てを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-boundaries"},
+  ]},
+ 'workshop-the-same-system-in-different-places':{region:'workshop',title:"庭の制御、記録の受付、音の装置で必要な機能を選ぶ",goal:"役立つ機能の違いと、共通の窓口を保つ理由を確かめよう。",person:'lira',
+  endingAlt:"工房の仲間が、庭の制御、受付と演奏のための別々の道具を同じ仕組みの上に組む。",
+  intro:"同じ工房が、庭を動かす小さな装置、記録を渡す受付、音を出す道具を作ります。起動の前は使う部品を確かめます。動き始めた後は、用途ごとに必要な機能と、どの装置にも使える頼み方を分けてください。",
+  lesson:"OSと周りの仕組みには、組込み制御、ファイルやWebのサービス、音声や映像、起動の機能があります。共通の窓口を使うと道具を扱いやすく、完了の通知は待つ間に他の仕事を進める助けになります。同じ窓口を保つと、新しい装置へ対応を広げられます。",
+  scenarios:[
+   {...scenario("庭の制御、ファイルやWebの受付、再生する道具に何が要りますか？",workshopTheSameSystemInDifferentPlacesTrials.specialized.choices,[workshopTheSameSystemInDifferentPlacesTrials.specialized.answer],"仕事の時間と、装置や通信に求めることを分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-specialized"},
+   {...scenario("工房の装置が起動する前に、どの部品をどんな順で確かめますか？",workshopTheSameSystemInDifferentPlacesTrials.startup.choices,[workshopTheSameSystemInDifferentPlacesTrials.startup.answer],"先に使う仕組みは、信頼できない部品に頼らないようにします。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-startup"},
+   {...scenario("三刻かかる装置を待つ間に、ほかの仕事を進めるには？",workshopTheSameSystemInDifferentPlacesTrials.efficiency.choices,[workshopTheSameSystemInDifferentPlacesTrials.efficiency.answer],"いつ終わったかを知らせる仕組みと、進む作業を見ます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-efficiency"},
+   {...scenario("新しい装置Bに替えても、古い道具が同じ方法で点灯を頼むには？",workshopTheSameSystemInDifferentPlacesTrials.devices.choices,[workshopTheSameSystemInDifferentPlacesTrials.devices.answer],"使う人との約束と、装置に合わせる仕事を分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-devices"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
