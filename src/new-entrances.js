@@ -1,3 +1,4 @@
+import {WorkshopSignedConstructive} from "./workshop-classify-points-by-signed-distance-and-combine-solid-shapes.js";
 import {WorkshopSparseVolumes} from "./workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy.js";
 import {WorkshopParametricAndImplicit} from "./workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation.js";
 import {WorkshopImplicitMesh} from "./workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border.js";
@@ -11098,6 +11099,15 @@ export const newEntrances={
    {...scenario("点群とボクセルと体積は、何が違いますか？",WorkshopSparseVolumes.what.choices,[WorkshopSparseVolumes.what.answer],"同じ立体資料を別の形で残す"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-what"},
    {...scenario("八つの箱のうち、どこを詳しく調べますか？",WorkshopSparseVolumes.split.choices,[WorkshopSparseVolumes.split.answer],"４×４×４の格子を２×２×２ずつに分ける"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-split"},
    {...scenario("全ての格子を持つ方法と何が変わりますか？",WorkshopSparseVolumes.sparse.choices,[WorkshopSparseVolumes.sparse.answer],"全部の格子を持つ場合と比べる"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-sparse"},
+  ]},
+ 'workshop-classify-points-by-signed-distance-and-combine-solid-shapes':{region:'workshop',title:"立方体と球から、重なる形やくり抜いた形を作った",goal:"球の境界からの距離を求め、二つの立体の和・共通・差になる場所を選んでください。",person:'lira',
+  endingAlt:"木の立方体と丸い形を重ね、内外を確かめながらくり抜きを考える職人",
+  intro:"工房で、一つの立方体と球を使って飾りを作ります。両方に入る場所や、くり抜いたときに残る場所を調べます。",
+  lesson:"符号付き距離場は、表面からの距離と内外を表します。CSG は立方体や球などを和・共通・差で組み合わせ、条件を満たす所を残して形を作ります。",
+  scenarios:[
+   {...scenario("球の内側・表面・外側で距離の符号はどうなりますか？",WorkshopSignedConstructive.distance.choices,[WorkshopSignedConstructive.distance.answer],"球の表面からの距離を符号で表す"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-distance"},
+   {...scenario("二つの立体で三つの組み合わせを作ると、どの点が残りますか？",WorkshopSignedConstructive.sets.choices,[WorkshopSignedConstructive.sets.answer],"立方体と球を組み合わせる"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-sets"},
+   {...scenario("値の符号で組み合わせるとき、何を確かめますか？",WorkshopSignedConstructive.combine.choices,[WorkshopSignedConstructive.combine.answer],"二つの場の符号で新しい形を作る"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-combine"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
