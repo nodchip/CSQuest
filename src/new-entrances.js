@@ -1,3 +1,4 @@
+import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
 import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
 import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
@@ -13824,6 +13825,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作った工房とは別の係に、何を確認してもらいますか？",fogModelAssurance.observe.choices,[fogModelAssurance.observe.answer],"由来と検査"),operationTrial:"fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-observe"},
    {...scenario("見逃しの少ない場所でも、別の影響は何を記録しますか？",fogModelAssurance.review.choices,[fogModelAssurance.review.answer],"運用の境界と影響"),operationTrial:"fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-review"},
+  ]},
+ 'workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages':{region:'workshop',title:"作るときの記録と、使うときに届く報告の出所を点検しよう",goal:"データを作る時点と運用時点の弱点を切り分け、確認を足します。",person:'lira',
+  endingAlt:"船の案内を補助する道具には、標準の言い回しが多く入っています。別の地区の表現の取りこぼしと、港の係を名乗る偽の知らせが報告されました。",
+  intro:"船の案内を補助する道具には、標準の言い回しが多く入っています。別の地区の表現の取りこぼしと、港の係を名乗る偽の知らせが報告されました。",
+  lesson:"AI の構築では、資料と標本の偏り、判定の差、利用許諾を確認します。運用ではもっともらしい偽の報告が安全性を下げる場合を見越し、独立した経路で確かめます。",
+  scenarios:[
+   {...scenario("資料と判定の偏りを調べるとき、どれを区別しますか？",reviewAiDataAndImpersonation.observe.choices,[reviewAiDataAndImpersonation.observe.answer],"作る段階の点検"),operationTrial:"fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-observe"},
+   {...scenario("すでに届いた偽の知らせから何を学び、何を確認しますか？",reviewAiDataAndImpersonation.review.choices,[reviewAiDataAndImpersonation.review.answer],"運用中に気づいた兆候"),operationTrial:"fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

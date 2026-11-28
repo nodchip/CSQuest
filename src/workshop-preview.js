@@ -1,3 +1,4 @@
+import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
 import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
 import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
@@ -6030,6 +6031,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-observe":{button:'workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-trial',label:"この判断を試す",success:"知識源、標本の偏り、判定の偏り、利用権は別に確かめます。",run:reviewAiDataAndImpersonation.observe.run,reference:reviewAiDataAndImpersonation.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-review":{button:'workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-trial',label:"この判断を試す",success:"生成された報告のもっともらしさで真偽を決めず、別の信頼できる情報源を使います。",run:reviewAiDataAndImpersonation.review.run,reference:reviewAiDataAndImpersonation.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-observe":{button:'workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-trial',label:"この判断を試す",success:"版の照合は検査した対象の確認です。用途、代表性、評価はそれぞれ根拠が必要です。",run:fogModelAssurance.observe.run,reference:fogModelAssurance.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-review":{button:'workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-trial',label:"この判断を試す",success:"利用範囲と監督、直接の誤り以外の影響も点検します。",run:fogModelAssurance.review.run,reference:fogModelAssurance.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-observe":{button:'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-trial',label:"この判断を試す",success:"本人確認ができる別経路と、周囲への情報の開示を減らす方法を組み合わせます。",run:privatePassRecovery.observe.run,reference:privatePassRecovery.observe.reference,draw:drawNoticeLogicTable},
