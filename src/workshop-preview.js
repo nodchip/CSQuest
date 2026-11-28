@@ -1,3 +1,4 @@
+import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
 import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
 import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
@@ -5841,6 +5842,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-for-resumption-and-review-a-default-choice-observe":{button:'workshop-design-for-resumption-and-review-a-default-choice-trial',label:"この判断を試す",success:"注意が一時別の場所に向くと、色の変化だけを見落とす場合があります。再開の手がかりで記憶だけに頼る場面を減らせます。",run:cognitiveCuesAndDefaults.observe.run,reference:cognitiveCuesAndDefaults.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-for-resumption-and-review-a-default-choice-review":{button:'workshop-design-for-resumption-and-review-a-default-choice-trial',label:"この判断を試す",success:"この固定例では初期値と選択の関係を調べられますが、動機や別の環境への一般化には追加の証拠が要ります。",run:cognitiveCuesAndDefaults.review.run,reference:cognitiveCuesAndDefaults.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-reach-and-target-size-at-a-trail-control-observe":{button:'workshop-compare-reach-and-target-size-at-a-trail-control-trial',label:"この判断を試す",success:"甲は log₂ 6≒2.58、乙は log₂ 3≒1.58、丙は log₂ 5≒2.32です。距離が短く的が広いと模型の指標は下がります。",run:trailTargetReach.observe.run,reference:trailTargetReach.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-reach-and-target-size-at-a-trail-control-review":{button:'workshop-compare-reach-and-target-size-at-a-trail-control-trial',label:"この判断を試す",success:"Fitts の法則は指し動作の範囲のモデルです。設置高さや操作に必要な力、使う姿勢は別に評価します。",run:trailTargetReach.review.run,reference:trailTargetReach.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-include-distant-and-present-members-in-a-gate-decision-observe":{button:'workshop-include-distant-and-present-members-in-a-gate-decision-trial',label:"この判断を試す",success:"混合会議では資料と発言の扱いをそろえ、別の時間でも一次情報にアクセスできる経路を確保します。",run:gateDecisionParticipation.observe.run,reference:gateDecisionParticipation.observe.reference,draw:drawNoticeLogicTable},

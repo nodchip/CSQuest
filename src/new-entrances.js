@@ -1,3 +1,4 @@
+import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
 import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
 import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
@@ -12121,6 +12122,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("距離と的の幅を比べると、どの札が指しやすいと模型は予測しますか？",trailTargetReach.observe.choices,[trailTargetReach.observe.answer],"移動時間の模型に入力する値"),operationTrial:"fpl-workshop-compare-reach-and-target-size-at-a-trail-control-observe"},
    {...scenario("模型に含まれない身体的な条件をどう確かめますか？",trailTargetReach.review.choices,[trailTargetReach.review.answer],"案内の設置条件"),operationTrial:"fpl-workshop-compare-reach-and-target-size-at-a-trail-control-review"},
+  ]},
+ 'workshop-design-for-resumption-and-review-a-default-choice':{region:'workshop',title:"作業を再開しやすくして、最初の選択が与える影響を比べよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"荷札の記録を別件で中断しました。再開を助ける表示と、選択を変えやすい案内を検討します。",
+  intro:"荷札の記録を別件で中断しました。再開を助ける表示と、選択を変えやすい案内を検討します。",
+  lesson:"注意には限りがあり、中断中の変更は見落とす場合があります。現在の状態と次の手順を示すと記憶に頼る場面を減らせます。初期値は選択に影響し得ますが、選択の動機や別の集団での効果は別に確かめます。",
+  scenarios:[
+   {...scenario("中断した仕事を再開するには、何を画面に残しますか？",cognitiveCuesAndDefaults.observe.choices,[cognitiveCuesAndDefaults.observe.answer],"中断して戻った場面"),operationTrial:"fpl-workshop-design-for-resumption-and-review-a-default-choice-observe"},
+   {...scenario("初期値を変えたこの比較から、何を判断できますか？",cognitiveCuesAndDefaults.review.choices,[cognitiveCuesAndDefaults.review.answer],"無作為に分けた架空の比較"),operationTrial:"fpl-workshop-design-for-resumption-and-review-a-default-choice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
