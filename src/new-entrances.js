@@ -1,3 +1,4 @@
+import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
@@ -5899,6 +5900,16 @@ export const newEntrances={
    {...scenario("出発したときに灯っていれば、その後も問題はありませんか？",workshopWhichLightStaysOnTrials.journey.choices,[workshopWhichLightStaysOnTrials.journey.answer],"四刻の並びを、出発の候補ごとに見ます。"),operationTrial:"fpl-workshop-which-light-stays-on-journey"},
    {...scenario("停止までは同じ90刻で、修理だけを短くすると何が変わりますか？",workshopWhichLightStaysOnTrials.repairs.choices,[workshopWhichLightStaysOnTrials.repairs.answer],"使える時間と止まった時間を合わせて比べます。"),operationTrial:"fpl-workshop-which-light-stays-on-repairs"},
    {...scenario("一刻の確率から四刻連続の確率を求めるには、何を仮定しますか？",workshopWhichLightStaysOnTrials.probability.choices,[workshopWhichLightStaysOnTrials.probability.answer],"前の刻で停止したかが次の刻に影響する場合もあります。"),operationTrial:"fpl-workshop-which-light-stays-on-probability"},
+  ]},
+ 'workshop-send-the-same-request-once-more':{region:'workshop',title:"返事が来ない荷物の依頼を、安全に送り直す",goal:"手紙が消えた場合と、返事だけが消えた場合を試そう。",person:'lira',
+  endingAlt:"荷物が一つだけ届いたことを、同じ番号の受取札を見た工房の仲間が確かめる。",
+  intro:"同じ荷物を頼む手紙に返事が来ません。手紙が届かなかったのか、届けたあとで返事が消えたのかはまだ分かりません。一度だけ荷物が届き、送り手が配達を確かめられる方法を選んでください。",
+  lesson:"確認して再試行する仕組みでは、確認を待つ時間を決めます。時間切れは、受け手が処理しなかったという証明にはなりません。同じ番号を使い、処理した番号と結果を受け手が覚えていれば、重複を避けられます。検出したあと、影響を抑え、必要な状態まで戻るかを別々に確かめます。",
+  scenarios:[
+   {...scenario("返事が来ないとき、送り手にはどこまで分かりますか？",workshopSendTheSameRequestOnceMoreTrials.uncertainty.choices,[workshopSendTheSameRequestOnceMoreTrials.uncertainty.answer],"同じ返事なしでも、受け手が手紙を読んだかどうかは違う場合があります。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-uncertainty"},
+   {...scenario("送り直すとき、荷物が二回届かないようにするには？",workshopSendTheSameRequestOnceMoreTrials.recovered.choices,[workshopSendTheSameRequestOnceMoreTrials.recovered.answer],"前の番号と照合してから、確認を返します。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-recovered"},
+   {...scenario("点灯、数を増やす、番号で重複を防ぐの三つは、再試行で何が違いますか？",workshopSendTheSameRequestOnceMoreTrials.effects.choices,[workshopSendTheSameRequestOnceMoreTrials.effects.answer],"一回だけ行った結果と、同じ依頼が二回来た結果を比べます。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-effects"},
+   {...scenario("異常が見つかってから、利用者が安心して次に進めるまでに何をしますか？",workshopSendTheSameRequestOnceMoreTrials.steps.choices,[workshopSendTheSameRequestOnceMoreTrials.steps.answer],"異常を知ること、問題を抑えること、元に戻すことの順です。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-steps"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

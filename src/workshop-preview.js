@@ -1,3 +1,4 @@
+import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
 import {workshopDidWeActuallyTimeTheWorkTrials} from "./workshop-did-we-actually-time-the-work.js";
@@ -5230,6 +5231,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-the-same-request-once-more-uncertainty":{button:'workshop-send-the-same-request-once-more-trial',label:"消えた手紙と消えた返事を比べる",success:"返事だけで分からないことを区別しました。",run:workshopSendTheSameRequestOnceMoreTrials.uncertainty.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-the-same-request-once-more-recovered":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ番号で送って受け側の記録を見る",success:"届いた回数と実際に渡した回数を分けました。",run:workshopSendTheSameRequestOnceMoreTrials.recovered.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-the-same-request-once-more-effects":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ依頼を送り直して結果を比べる",success:"繰り返しても結果を保つ方法を選びました。",run:workshopSendTheSameRequestOnceMoreTrials.effects.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-the-same-request-once-more-steps":{button:'workshop-send-the-same-request-once-more-trial',label:"検出、処理、復旧に必要な判断を選ぶ",success:"再試行後の結果と調べる時点を決めました。",run:workshopSendTheSameRequestOnceMoreTrials.steps.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-light-stays-on-records":{button:'workshop-which-light-stays-on-trial',label:"使えた割合と中断のない航海を数える",success:"同じ割合でも航海の結果が違うことを確認しました。",run:workshopWhichLightStaysOnTrials.records.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-light-stays-on-journey":{button:'workshop-which-light-stays-on-trial',label:"出発してからの四刻をたどる",success:"出発前に使えるかと、途中の灯りを見分けました。",run:workshopWhichLightStaysOnTrials.journey.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-light-stays-on-repairs":{button:'workshop-which-light-stays-on-trial',label:"修理の長さを変えて比べる",success:"早く戻ると、使える時刻が増えました。",run:workshopWhichLightStaysOnTrials.repairs.run,draw:drawNoticeLogicTable},
