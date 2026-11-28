@@ -1,3 +1,4 @@
+import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
 import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
 import {WorkshopHypothesisError} from "./workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed.js";
 import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
@@ -10555,6 +10556,15 @@ export const newEntrances={
    {...scenario("不明な記録はどの枝で扱いますか？",InterpretableNoticeRules.rules.choices,[InterpretableNoticeRules.rules.answer],"知らせの送り先を決める木"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-rules"},
    {...scenario("二つの伝言の違いを使うには、何を入力に残しますか？",InterpretableNoticeRules.representation.choices,[InterpretableNoticeRules.representation.answer],"同じ語でも意味が逆の二枚"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-representation"},
    {...scenario("説明できる規則を運用する前に、何を確認しますか？",InterpretableNoticeRules.use.choices,[InterpretableNoticeRules.use.answer],"自動で送る判断の影響を考える"),operationTrial:"fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-use"},
+  ]},
+ 'workshop-check-real-handwriting-data-for-bias-at-each-decision-stage':{region:'workshop',title:"実際の資料で、誤りが生まれた段階と影響を調べた",goal:"実際の資料の範囲を確認し、偏りが入り得る段階と、その影響への対応を選んでください。",person:'lira',
+  endingAlt:"手書きの札をどの段階で間違えたか、収集、判定、報告の記録から調べる係",
+  intro:"工房で読み取った荷札が、別の行き先に送られました。公開の手書き資料での評価と、運用で起きた影響を分けて考えます。",
+  lesson:"機械学習の倫理では、実際に誰の記録を使い、誰が結果の影響を受けるかを調べます。データ、判断の方法、評価の表示に入る偏りを分け、結果を訂正できる手順も考えます。",
+  scenarios:[
+   {...scenario("手書き数字の成績はどこまで使えますか？",WorkshopLearningEthics.records.choices,[WorkshopLearningEthics.records.answer],"実際の手書き数字の記録を使う"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-records"},
+   {...scenario("三種類の偏りをどんな方法で試しますか？",WorkshopLearningEthics.bias.choices,[WorkshopLearningEthics.bias.answer],"選び方、判断、表示の三つを点検する"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-bias"},
+   {...scenario("配送で起きる誤りと影響をどう扱いますか？",WorkshopLearningEthics.impact.choices,[WorkshopLearningEthics.impact.answer],"自動で読んだ数字を仕事に使う"),operationTrial:"fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-impact"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

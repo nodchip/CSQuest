@@ -1,3 +1,4 @@
+import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
 import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
 import {WorkshopHypothesisError} from "./workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed.js";
 import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
@@ -5677,6 +5678,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-records":{button:'workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-trial',label:"この判断を試す",success:"実データでも収集の範囲があります。ここでは限られた数字と資料に対する成績を報告します。",run:WorkshopLearningEthics.records.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-bias":{button:'workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-trial',label:"この判断を試す",success:"偏りはデータ、算法、評価のどこでも起き得ます。何を変えたときに各誤りが変わるか調べます。",run:WorkshopLearningEthics.bias.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-impact":{button:'workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-trial',label:"この判断を試す",success:"成績だけでなく利用する場面の負担を見て、本人や係が訂正できるようにします。",run:WorkshopLearningEthics.impact.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-rules":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"決定木では通った枝を説明できます。不明な値の枝は、確認済みの『いいえ』とは別に扱えます。",run:InterpretableNoticeRules.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-representation":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"解釈しやすい規則でも、与えた特徴が区別しない内容は使えません。何を落としたか説明します。",run:InterpretableNoticeRules.representation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-readable-model-and-find-what-it-cannot-see-use":{button:'workshop-trace-a-readable-model-and-find-what-it-cannot-see-trial',label:"この判断を試す",success:"仕組みが理解できても、例外や利用時の不利益は別です。どの状況で使ってよいかを決めます。",run:InterpretableNoticeRules.use.run,draw:drawNoticeLogicTable},

@@ -44,8 +44,8 @@
 | 8a | CS Core | ニューラルネットワークと訓練の直感 | 検証済み | 二枚の鏡で順伝播を追い、正解との損失から各段の係数を調整する。[検証記録](observatory-learned-features-audit.md) |
 | 8b | CS Core | 生成ニューラルネットワークの導入 | 検証済み | 分類と語列の生成を区別し、続きの出力を反復で組む |
 | 9 | CS Core | 機械学習の倫理、偏りと意図しない影響 | 部分 | 依頼118で２集団・２方式の固定された分類結果を比較。実データの偏りと一般の影響は未対応 |
-| 9a | CS Core | 実データ・実事例の倫理 | 部分 | 705で医療予測に関する実研究の代理指標と集計を比較。実際の運用評価や他の事例は未評価。 |
-| 9b | CS Core | データ・アルゴリズム・評価の偏りと意図しない影響 | 部分 | 118で集団別の固定結果、553で漏洩を比較。実事例全般は未評価。 |
+| 9a | CS Core | 実データ・実事例の倫理 | 検証済み | UCI の実データの収集範囲を読み、利用における誤りの負担と訂正を判断 |
+| 9b | CS Core | データ・アルゴリズム・評価の偏りと意図しない影響 | 検証済み | 収集、モデルの処理、評価表示と運用での誤りを個別に比較 |
 | 10 | KA Core | 最適化、目的関数、勾配降下、正則化 | 部分 | 依頼115で有限候補の二乗誤差、116で勾配降下、435で正規事前分布と二乗の正則化を比較。一般の学習と正則化は未対応 |
 | 10a | KA Core | 目的関数 | 検証済み | 残差の打ち消しを避ける二乗誤差と絶対誤差を比べ、目的が変わると良い予測も変わることを確かめる。[検証記録](observatory-lamp-regression-audit.md) |
 | 10b | KA Core | 勾配降下 | 検証済み | 二つの係数を負の勾配の方向へ更新し、三つの学習率による損失の変化を比べる。[検証記録](observatory-lamp-regression-audit.md) |
@@ -241,3 +241,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[手本に合う規則と、予測が難しい理由を見分けた](workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed-audit.md)を参照。
 
 操作、検証、評価の範囲は[判断に使った規則と、落とした情報を見つけた](workshop-trace-a-readable-model-and-find-what-it-cannot-see-audit.md)を参照。
+
+操作、検証、評価の範囲は[実際の資料で、誤りが生まれた段階と影響を調べた](workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-audit.md)を参照。
