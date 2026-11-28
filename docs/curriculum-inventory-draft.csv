@@ -3195,9 +3195,9 @@ SEC-Forensics:学習成果:KA Core:1,SEC,SEC-Forensics,学習成果,KA Core,1,�
 SEC-Forensics:学習成果:KA Core:2,SEC,SEC-Forensics,学習成果,KA Core,2,調査支援ソフトの設計・実装,ゲーム内の代替評価を検証済み,監査記録の項目、更新と保管の分離、照合値、欠けた記録の確認を設計部品として選ぶ,coverage-sec-forensics.md,22,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:3,SEC,SEC-Forensics,学習成果,KA Core,3,押収データの利用に関する法的要件,未照合,対応教材を要照合。,coverage-sec-forensics.md,23,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:4,SEC,SEC-Forensics,学習成果,KA Core,4,取得から廃棄までの保管の連鎖,部分,286の２件の受け渡し。取得・廃棄を含む全工程は未評価。,coverage-sec-forensics.md,24,原典照合結果は監査記録参照
-SEC-Forensics:学習成果:KA Core:5,SEC,SEC-Forensics,学習成果,KA Core,5,法令に従うドライブからの抽出,未照合,対応教材を要照合。,coverage-sec-forensics.md,25,原典照合結果は監査記録参照
+SEC-Forensics:学習成果:KA Core:5,SEC,SEC-Forensics,学習成果,KA Core,5,法令に従うドライブからの抽出,ゲーム内の代替評価を検証済み,FAT12の架空イメージを読取り専用で開き、許可したフォルダーのみ検索して原本・写しの照合を比較,coverage-sec-forensics.md,25,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:6,SEC,SEC-Forensics,学習成果,KA Core,6,専門家証言の責任,未照合,対応教材を要照合。,coverage-sec-forensics.md,26,原典照合結果は監査記録参照
-SEC-Forensics:学習成果:KA Core:7,SEC,SEC-Forensics,学習成果,KA Core,7,イメージから検索語でデータを回復,未照合,対応教材を要照合。,coverage-sec-forensics.md,27,原典照合結果は監査記録参照
+SEC-Forensics:学習成果:KA Core:7,SEC,SEC-Forensics,学習成果,KA Core,7,イメージから検索語でデータを回復,ゲーム内の代替評価を検証済み,二つの許可ファイルに対し、検索語FERRYの一致とファイル・行・記録時刻を照合,coverage-sec-forensics.md,27,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:8,SEC,SEC-Forensics,学習成果,KA Core,8,アプリ・Web 等の履歴から再構成,ゲーム内の代替評価を検証済み,実SQLiteに三つの時差付き記録を入れ、共通の時点で並べ、最初に観測した操作を選ぶ,coverage-sec-forensics.md,28,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:9,SEC,SEC-Forensics,学習成果,KA Core,9,ネットワーク通信の取得・分析,未照合,対応教材を要照合。,coverage-sec-forensics.md,29,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:10,SEC,SEC-Forensics,学習成果,KA Core,10,モバイル調査の課題への対処,未照合,対応教材を要照合。,coverage-sec-forensics.md,30,原典照合結果は監査記録参照

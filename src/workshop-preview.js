@@ -1,3 +1,4 @@
+import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
 import {normalizeHarborForensicTimeline} from "./workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js";
 import {defensibleHarborAuditLog} from "./workshop-design-an-independent-audit-log-with-protected-sequence-and-time.js";
 import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
@@ -6085,6 +6086,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-observe":{button:'workshop-recover-a-permitted-note-from-a-verified-training-disk-image-trial',label:"この判断を試す",success:"取得と検索の範囲を先に決め、写しを読取り専用で調べます。",run:readOnlyDiskEvidence.observe.run,reference:readOnlyDiskEvidence.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-review":{button:'workshop-recover-a-permitted-note-from-a-verified-training-disk-image-trial',label:"この判断を試す",success:"元の場所と範囲、原本・写しの照合を残すと、この結果を再確認できます。",run:readOnlyDiskEvidence.review.run,reference:readOnlyDiskEvidence.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-observe":{button:'workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial',label:"この判断を試す",success:"出所によって見える時刻、操作、識別子が違います。ほかの記録で照合します。",run:normalizeHarborForensicTimeline.observe.run,reference:normalizeHarborForensicTimeline.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-review":{button:'workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-trial',label:"この判断を試す",success:"同じ時刻の基準と、時計の誤差が分かる資料を使います。三つの観測が原因を証明するわけではありません。",run:normalizeHarborForensicTimeline.review.run,reference:normalizeHarborForensicTimeline.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-an-independent-audit-log-with-protected-sequence-and-time-observe":{button:'workshop-design-an-independent-audit-log-with-protected-sequence-and-time-trial',label:"この判断を試す",success:"調査に必要な内容と最小化を両立します。共通の時刻情報と番号にも役割があります。",run:defensibleHarborAuditLog.observe.run,reference:defensibleHarborAuditLog.observe.reference,draw:drawNoticeLogicTable},

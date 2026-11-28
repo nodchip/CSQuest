@@ -1,3 +1,4 @@
+import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
 import {normalizeHarborForensicTimeline} from "./workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js";
 import {defensibleHarborAuditLog} from "./workshop-design-an-independent-audit-log-with-protected-sequence-and-time.js";
 import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
@@ -14323,6 +14324,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どのような資料を組み合わせると、誰がどの情報を見たかの手がかりになりますか？",normalizeHarborForensicTimeline.observe.choices,[normalizeHarborForensicTimeline.observe.answer],"資料が記録する範囲"),operationTrial:"fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-observe"},
    {...scenario("三つをUTCへ揃えたとき、先に現れた記録はどれですか？",normalizeHarborForensicTimeline.review.choices,[normalizeHarborForensicTimeline.review.answer],"SQLite で並べた観測"),operationTrial:"fpl-workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-review"},
+  ]},
+ 'workshop-recover-a-permitted-note-from-a-verified-training-disk-image':{region:'workshop',title:"調べてよい帳面だけを、原本と同じ写しから探そう",goal:"写しを照合し、許可された範囲だけを読取り専用で検索します。",person:'lira',
+  endingAlt:"調査係には、港の訓練用の記録を入れたディスクイメージがあります。調べてよいのは、指定された場所にある『FERRY』を含む案内です。",
+  intro:"調査係には、港の訓練用の記録を入れたディスクイメージがあります。調べてよいのは、指定された場所にある『FERRY』を含む案内です。",
+  lesson:"ディスクイメージでは、許可した範囲に限り、照合できる写しから情報を取り出します。検索語、元の場所、抽出した内容と、原本を変えていない根拠を残します。",
+  scenarios:[
+   {...scenario("受け取った資料を、どの範囲まで扱いますか？",readOnlyDiskEvidence.observe.choices,[readOnlyDiskEvidence.observe.answer],"指定された検索の範囲"),operationTrial:"fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-observe"},
+   {...scenario("検索語『FERRY』について、何を記録して返しますか？",readOnlyDiskEvidence.review.choices,[readOnlyDiskEvidence.review.answer],"FAT12 のイメージでの検索結果"),operationTrial:"fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
