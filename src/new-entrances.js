@@ -1,3 +1,4 @@
+import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
 import {lightSensorSignalChain} from "./workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness.js";
 import {reuseTrainedInkRecognition} from "./workshop-follow-the-image-operations-of-a-trained-digit-recognition-model.js";
 import {samplingAndMark} from "./workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives.js";
@@ -11840,6 +11841,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの部品の間で測る電圧は、暗い時と明るい時でいくつになりますか？",lightSensorSignalChain.voltage.choices,[lightSensorSignalChain.voltage.answer],"光に反応する抵抗と固定抵抗で電圧を分ける"),operationTrial:"fpl-workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-voltage"},
    {...scenario("読み取った値で灯りの絵を変えるまでに、何を確かめますか？",lightSensorSignalChain.acquire.choices,[lightSensorSignalChain.acquire.answer],"電圧を数値にして灯りを変える"),operationTrial:"fpl-workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-acquire"},
+  ]},
+ 'workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting':{region:'workshop',title:"つまみを回した位置を、灯りの強さに対応させよう",goal:"つまみの電圧を数に変え、実際に動かせる範囲を灯りの範囲へ合わせます。",person:'lira',
+  endingAlt:"三つのつまみの位置で読み取った電圧と、変化する灯りを比べる工房",
+  intro:"灯りを調整するつまみが、真ん中と端でどんな数を返すか調べます。道具につないだ場合はつまみの動ける範囲が狭くなります。",
+  lesson:"可変抵抗を分圧に使うと、つまみの位置によって途中の電圧が変わります。マイコンはその電圧を限られたビット数の値で読みます。道具の動かせる両端を調べ、表示や動作の範囲へ対応させ、範囲外や読み取りの揺れも扱います。",
+  scenarios:[
+   {...scenario("つまみを４分の１、中央、４分の３にすると、読み取り値は何ですか？",dialAdcCalibration.adc.choices,[dialAdcCalibration.adc.answer],"つまみを3.3 Vと0 Vの間につなぐ。読み取りを説明する固定模型"),operationTrial:"fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-adc"},
+   {...scenario("道具につなぐと回る範囲が狭くなります。どう値を調整しますか？",dialAdcCalibration.calibrate.choices,[dialAdcCalibration.calibrate.answer],"道具につないだつまみは端まで回らない"),operationTrial:"fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-calibrate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
