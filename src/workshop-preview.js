@@ -1,3 +1,4 @@
+import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
 import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
 import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
@@ -5267,6 +5268,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-reserve-the-last-item-once-count":{button:'workshop-reserve-the-last-item-once-trial',label:"コードのどの操作で読み書きするか選ぶ",success:"共有する値が途中で変わる場所を見つけました。",run:workshopReserveTheLastItemOnceTrials.count.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reserve-the-last-item-once-reservation":{button:'workshop-reserve-the-last-item-once-trial',label:"確認と変更の間で起こる競合を選ぶ",success:"一つの品を二人が確保する順番を確認しました。",run:workshopReserveTheLastItemOnceTrials.reservation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reserve-the-last-item-once-fix":{button:'workshop-reserve-the-last-item-once-trial',label:"排他または比較交換で守る範囲を選ぶ",success:"成功が一人だけになる更新方法を選べました。",run:workshopReserveTheLastItemOnceTrials.fix.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reserve-the-last-item-once-test":{button:'workshop-reserve-the-last-item-once-trial',label:"二人の成否と在庫を確かめる",success:"競合する順番を含めて結果を確認しました。",run:workshopReserveTheLastItemOnceTrials.test.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-workbench-slots-tools":{button:'workshop-share-the-workbench-slots-trial',label:"三つの用途に同期の方法を選ぶ",success:"守るものを手がかりに道具を選べました。",run:workshopShareTheWorkbenchSlotsTrials.tools.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-workbench-slots-slots":{button:'workshop-share-the-workbench-slots-trial',label:"セマフォで作業の枠を貸し出す",success:"枠の貸出しと返却を確かめました。",run:workshopShareTheWorkbenchSlotsTrials.slots.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-workbench-slots-predicate":{button:'workshop-share-the-workbench-slots-trial',label:"待機と条件の再確認を追う",success:"記録が届くまで、ほかの作業が進みました。",run:workshopShareTheWorkbenchSlotsTrials.predicate.run,draw:drawNoticeLogicTable},

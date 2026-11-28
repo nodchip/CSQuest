@@ -1,3 +1,4 @@
+import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
 import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
 import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
@@ -6306,6 +6307,16 @@ export const newEntrances={
    {...scenario("二つの枠を二人が使うと、三人目はいつ借りられますか？",workshopShareTheWorkbenchSlotsTrials.slots.choices,[workshopShareTheWorkbenchSlotsTrials.slots.answer],"誰かが返す前後の残りを見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-slots"},
    {...scenario("棚を使う鍵を持っている人が、記録を待っているときはどうしますか？",workshopShareTheWorkbenchSlotsTrials.predicate.choices,[workshopShareTheWorkbenchSlotsTrials.predicate.answer],"知らせの後に実際の棚の状態を見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-predicate"},
    {...scenario("鍵と条件変数を使い、作業枠をどう貸し出しますか？",workshopShareTheWorkbenchSlotsTrials.build.choices,[workshopShareTheWorkbenchSlotsTrials.build.answer],"残数を誰が、いつ変えられるかを考えます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-build"},
+  ]},
+ 'workshop-reserve-the-last-item-once':{region:'workshop',title:"棚にある最後の一つを、二人に渡さない",goal:"小さなコードの順番を追い、二人が同じ品を確保する競合を直そう。",person:'lira',
+  endingAlt:"工房で二人が注文の控えを照らし合わせ、最後の品は一人の分だけを台帳に記録している。",
+  intro:"工房の棚に品物が一つだけあります。二人が「在庫はある」と確認してから、両方が確保できたと報告しました。在庫を確認し、記録を変えるコードを読んで、成功できる人を一人にしましょう。",
+  lesson:"共有メモリの値を読む操作と、条件が合えば書く操作の間に、別の作業が入る場合があります。共有の状態を検査して変える範囲を一つの鍵で守るか、比較交換で検査した値が変わっていない場合だけ更新します。成否の合計と残った値で確認します。",
+  scenarios:[
+   {...scenario("二人が同じコードで値を1ずつ増やすとき、どこに割り込めますか？",workshopReserveTheLastItemOnceTrials.count.choices,[workshopReserveTheLastItemOnceTrials.count.answer],"読み取りと書き込みを一つずつ行う場合と、加算をまとめる場合を比べます。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-count"},
+   {...scenario("最後の品を二人が確保できたと報告する順番はどれですか？",workshopReserveTheLastItemOnceTrials.reservation.choices,[workshopReserveTheLastItemOnceTrials.reservation.answer],"二人が在庫を確認する時点と、減らす時点を追います。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-reservation"},
+   {...scenario("確認した値が別の作業に変えられたら、どんな操作が使えますか？",workshopReserveTheLastItemOnceTrials.fix.choices,[workshopReserveTheLastItemOnceTrials.fix.answer],"どの時点で現在の値と一致するか調べます。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-fix"},
+   {...scenario("修正の前後で、何を試せば確保は一人だけだと分かりますか？",workshopReserveTheLastItemOnceTrials.test.choices,[workshopReserveTheLastItemOnceTrials.test.answer],"二人の重なり方と最後に残った在庫を見ます。"),operationTrial:"fpl-workshop-reserve-the-last-item-once-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

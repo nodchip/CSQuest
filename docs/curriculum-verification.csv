@@ -1577,3 +1577,5 @@ OS-Concurrency:topic:ka-core:8,workshop-lend-the-tools-in-a-safe-order,docs/work
 OS-Concurrency:topic:ka-core:9,workshop-share-the-workbench-slots,docs/workshop-share-the-workbench-slots-audit.md,tests/workshop-share-the-workbench-slots.test.js,docs/workshop-share-the-workbench-slots-audit.md
 OS-Concurrency:outcome:ka-core:4,workshop-share-the-workbench-slots,docs/workshop-share-the-workbench-slots-audit.md,tests/workshop-share-the-workbench-slots.test.js,docs/workshop-share-the-workbench-slots-audit.md
 OS-Concurrency:outcome:ka-core:5,workshop-share-the-workbench-slots,docs/workshop-share-the-workbench-slots-audit.md,tests/workshop-share-the-workbench-slots.test.js,docs/workshop-share-the-workbench-slots-audit.md
+OS-Concurrency:topic:ka-core:10,workshop-reserve-the-last-item-once,docs/workshop-reserve-the-last-item-once-audit.md,tests/workshop-reserve-the-last-item-once.test.js,docs/workshop-reserve-the-last-item-once-audit.md
+OS-Concurrency:outcome:ka-core:6,workshop-reserve-the-last-item-once,docs/workshop-reserve-the-last-item-once-audit.md,tests/workshop-reserve-the-last-item-once.test.js,docs/workshop-reserve-the-last-item-once-audit.md
