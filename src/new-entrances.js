@@ -1,3 +1,4 @@
+import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
 import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
@@ -8924,6 +8925,15 @@ export const newEntrances={
    {...scenario("二～四日目の荷の数を、累積和から求めます。どう計算しますか？",prefixTimeSpaceTradeoff.sums.choices,[prefixTimeSpaceTradeoff.sums.answer],"四日目までに含まれる要らない日を除きます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-sums"},
    {...scenario("同じ範囲をたくさん尋ねられるとき、何を考えますか？",prefixTimeSpaceTradeoff.before.choices,[prefixTimeSpaceTradeoff.before.answer],"先に作った記録を何度使うかを見ます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-before"},
    {...scenario("三日目の数が変わりました。どの記録を直す必要がありますか？",prefixTimeSpaceTradeoff.update.choices,[prefixTimeSpaceTradeoff.update.answer],"三日目の値を含む累積和を見ます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-update"},
+  ]},
+ 'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer':{region:'workshop',title:"答えを見逃さず、よくならない候補を早く除けました",goal:"全候補を調べる費用を見て、戻る条件や下限を使おう。",person:'lira',
+  endingAlt:"地図の上で複数の道を調べる係が、残る時間の下限とすでに見つけた道を比べている。",
+  intro:"荷の組と旅の順には多くの候補があります。途中の条件から、調べ続けなくてもよい候補が分かるか考えましょう。",
+  lesson:"候補が入力の数に対して指数的に増えるときは、探索中の情報を使います。条件を満たせなくなった枝は戻れます。今の答えよりよくなる余地がないことを下限で示せるなら、その先を除けます。A*のように下限の見積りで順を決める時は、見積りの条件も確かめます。",
+  scenarios:[
+   {...scenario("正の重さの荷を足す途中で、すでに重さ6です。上限5ならどうしますか？",exponentialSearchAndBounds.invalid.choices,[exponentialSearchAndBounds.invalid.answer],"今から軽くなる操作があるかを確かめます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-invalid"},
+   {...scenario("今の最良の道は時間10です。途中で8、残りは少なくとも3かかる道を続けますか？",exponentialSearchAndBounds.bound.choices,[exponentialSearchAndBounds.bound.answer],"残る時間と足した下限を比べます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-bound"},
+   {...scenario("XとYに次の候補があります。ここまでと残りの値でどう考えますか？",exponentialSearchAndBounds.priority.choices,[exponentialSearchAndBounds.priority.answer],"ここまでに使った量と、残りの下限を合わせます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-priority"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {exponentialSearchAndBounds} from "./workshop-stop-exploring-a-branch-that-cannot-improve-the-answer.js";
 import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
@@ -5516,6 +5517,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-invalid":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"条件を満たせない枝から戻る",success:"必要のない候補を除けました。",run:exponentialSearchAndBounds.invalid.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-bound":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"改善しない枝を下限で除く",success:"既存の答えより良くならない理由を確かめられました。",run:exponentialSearchAndBounds.bound.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-priority":{button:'workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-trial',label:"下限の意味と次に調べる順を選ぶ",success:"見積りの条件を調べられました。",run:exponentialSearchAndBounds.priority.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-sums":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"二つの累積和から範囲の和を求める",success:"二～四日目の荷が7個だと確かめられました。",run:prefixTimeSpaceTradeoff.sums.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-before":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"使う領域と質問の速さを比べる",success:"質問が多い時に用意する価値を考えられました。",run:prefixTimeSpaceTradeoff.before.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-update":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"問い合わせと更新の費用を評価する",success:"運用に必要な費用を照合できました。",run:prefixTimeSpaceTradeoff.update.run,draw:drawNoticeLogicTable},
