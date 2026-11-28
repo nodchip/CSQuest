@@ -1,3 +1,4 @@
+import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove,drawMeasuredGpuBenchmark} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
@@ -5359,6 +5360,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-collision":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"加算が失われない条件を選ぶ",success:"二人が足した分を残せました。",run:ledgerOneWorkerHolds.collision.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-lock":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"ロックを取る操作の順を選ぶ",success:"同時に借りようとしても一人だけが書けました。",run:ledgerOneWorkerHolds.lock.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-native":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"二種類の加算の実行結果を比べる",success:"全ての加算を残せることを確かめました。",run:ledgerOneWorkerHolds.native.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-scale":{button:'workshop-keep-the-ledger-while-just-one-worker-holds-it-trial',label:"必要な更新と待つ方法を選ぶ",success:"工房の四人が、作業に合う方法で数を集計できました。",run:ledgerOneWorkerHolds.scale.run,draw:drawNoticeLogicTable},
  "fpl-workshop-add-each-pair-without-touching-extra-slots-definition":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"各担当が使う値と出力先を選ぶ",success:"入力を重複させずに加算を分けられました。",run:pairsWithoutExtraSlots.definition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-add-each-pair-without-touching-extra-slots-groups":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"組の数と範囲外の停止を選ぶ",success:"最後の要素を含めて、必要な場所だけ処理できました。",run:pairsWithoutExtraSlots.groups.run,draw:drawNoticeLogicTable},
  "fpl-workshop-add-each-pair-without-touching-extra-slots-values":{button:'workshop-add-each-pair-without-touching-extra-slots-trial',label:"出力と範囲外の値を検査する",success:"負の整数も含め、すべての結果が合いました。",run:pairsWithoutExtraSlots.values.run,draw:drawNoticeLogicTable},

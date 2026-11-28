@@ -1,3 +1,4 @@
+import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
 import {pairsWithoutExtraSlots} from "./workshop-add-each-pair-without-touching-extra-slots.js";
 import {howManyTilesMove} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
@@ -7319,6 +7320,16 @@ export const newEntrances={
    {...scenario("一組128人で10,003要素を計算する時、最後の組はどうしますか？",pairsWithoutExtraSlots.groups.choices,[pairsWithoutExtraSlots.groups.answer],"全要素を覆い、残りの担当には読み書きさせません。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-groups"},
    {...scenario("値と書込みの範囲が合うと、どう確かめますか？",pairsWithoutExtraSlots.values.choices,[pairsWithoutExtraSlots.values.answer],"有効な全要素と、変わるはずのない場所を調べます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-values"},
    {...scenario("GPUに頼んだ答えは、いつ読むことができますか？",pairsWithoutExtraSlots.read.choices,[pairsWithoutExtraSlots.read.answer],"計算を頼んだ時刻と、読めるようになった時刻を分けます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-read"},
+  ]},
+ 'workshop-keep-the-ledger-while-just-one-worker-holds-it':{region:'workshop',title:"帳面を一人ずつ使い、加算が消えないようにする",goal:"更新が重なった場合を追い、一人だけが帳面を変更できるようにしよう。",person:'lira',
+  endingAlt:"工房で二人の職人が共通の台帳を囲み、一人だけが使える留め具を確認している。",
+  intro:"工房の四人が一冊の帳面を使い、届けた品物を数えています。二人が同じ数を同時に読んでも、加算が消えないように、帳面を借りる仕組みを作りましょう。",
+  lesson:"同じ場所を複数の作業が更新すると、処理の順によって値が失われることがあります。ハードウェアが支える不可分な操作を使って、現在の値を調べながら一人だけがロックを取れるようにできます。長く待つ場面では、取り合いを減らす方法も考えます。",
+  scenarios:[
+   {...scenario("二人が同じ4を読んで1を足すと、最後に何が残りますか？",ledgerOneWorkerHolds.collision.choices,[ledgerOneWorkerHolds.collision.answer],"読む・足す・書くを別に行う場合と、まとめて行う場合を比べます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-collision"},
+   {...scenario("帳面は空いていると読んだあと、どう一人だけに貸しますか？",ledgerOneWorkerHolds.lock.choices,[ledgerOneWorkerHolds.lock.answer],"空きの確認と、貸出中への変更を一つの操作にします。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-lock"},
+   {...scenario("四人で行った実験から、何が分かりますか？",ledgerOneWorkerHolds.native.choices,[ledgerOneWorkerHolds.native.answer],"最終値、生成した命令、測った範囲を見ます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-native"},
+   {...scenario("同じ帳面を使う時間が長くなったら、どんな方法がありますか？",ledgerOneWorkerHolds.scale.choices,[ledgerOneWorkerHolds.scale.answer],"同じ場所へ同時に書く必要がある仕事と、あとでまとめられる仕事を分けます。"),operationTrial:"fpl-workshop-keep-the-ledger-while-just-one-worker-holds-it-scale"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
