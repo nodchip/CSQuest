@@ -1,3 +1,4 @@
+import {interactiveDataStorytelling} from "./workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js";
 import {interactiveSurveyPlot} from "./workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.js";
 import {interactiveAnalysisAndDataPipeline} from "./workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline.js";
 import {interactivePartitionedSql} from "./workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis.js";
@@ -15153,6 +15154,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("遅れた便の数が最も多い港と、割合が最も高い港は同じですか？",interactiveSurveyPlot.observe.choices,[interactiveSurveyPlot.observe.answer],"港ごとの運航と遅れ"),operationTrial:"fpl-workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset-observe"},
    {...scenario("二つの図を切り替えるとき、見る人へ何を表示しますか？",interactiveSurveyPlot.review.choices,[interactiveSurveyPlot.review.answer],"同じデータと違う見方"),operationTrial:"fpl-workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset-review"},
+  ]},
+ 'workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty':{region:'workshop',title:"港の変化を、調べた数字と確かめられる根拠で説明しよう",goal:"読む相手の問いに合わせ、元データ、条件、結果、限界を順につなぎます。",person:'lira',
+  endingAlt:"港の記録係は、ある月に遅れの数が下がった理由を伝えたいと考えています。船の数も減り、数を取れなかった日があります。",
+  intro:"港の記録係は、ある月に遅れの数が下がった理由を伝えたいと考えています。船の数も減り、数を取れなかった日があります。",
+  lesson:"データに基づく物語は、何を知りたいか、出所と扱った範囲、どう計算したかをつなぎます。図表で条件を比べられるようにし、欠けた記録や結論の限界も伝えます。",
+  scenarios:[
+   {...scenario("『遅れは減った』と伝える前に、どの数字を比べますか？",interactiveDataStorytelling.observe.choices,[interactiveDataStorytelling.observe.answer],"二つの月の記録"),operationTrial:"fpl-workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-observe"},
+   {...scenario("別の旅人も説明を確かめられるように、どんな順でノートに置きますか？",interactiveDataStorytelling.review.choices,[interactiveDataStorytelling.review.answer],"読者が確かめられる流れ"),operationTrial:"fpl-workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

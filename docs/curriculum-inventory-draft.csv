@@ -3663,7 +3663,7 @@ SPD-Interactive:トピック:Non-core:1a,SPD,SPD-Interactive,トピック,Non-co
 SPD-Interactive:トピック:Non-core:1b-本体,SPD,SPD-Interactive,トピック,Non-core,1b-本体,クラウド SQL・データ分析基盤,検証済み,SQLを使う管理サービスと、読んだ量・権限・費用、当地の実SQLite問い合わせの違いを判断,coverage-spd-interactive.md,10,原典照合結果は監査記録参照・番号を要確認
 SPD-Interactive:トピック:Non-core:1b-i,SPD,SPD-Interactive,トピック,Non-core,1b-i,Spark 等の分散処理,検証済み,分割して数と合計を算出し、結果の移動と統合、平均の重みを判断,coverage-spd-interactive.md,11,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1b-ii,SPD,SPD-Interactive,トピック,Non-core,1b-ii,データ可視化,検証済み,件数と割合、軸・単位、元の値と視覚表示の対応を選ぶ,coverage-spd-interactive.md,12,原典照合結果は監査記録参照
-SPD-Interactive:トピック:Non-core:1c,SPD,SPD-Interactive,トピック,Non-core,1c,データに基づく対話型プレゼンテーション,部分,357 で場所の切替と図の更新。プレゼン作成は未評価。,coverage-spd-interactive.md,13,原典照合結果は監査記録参照
+SPD-Interactive:トピック:Non-core:1c,SPD,SPD-Interactive,トピック,Non-core,1c,データに基づく対話型プレゼンテーション,検証済み,図表の切替と説明、選んだ条件と元の数字、結論と限界をつなぐ,coverage-spd-interactive.md,13,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1d-i,SPD,SPD-Interactive,トピック,Non-core,1d-i,低遅延が必要な描画ツール,部分,843で筆の６入力と表示を刻ごとに比較。実際の入力・端末・表示遅延は未測定。,coverage-spd-interactive.md,14,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1d-ii,SPD,SPD-Interactive,トピック,Non-core,1d-ii,低遅延が必要なグラフィック設計ツール,未照合,設計ツールの操作と遅延は未確認。,coverage-spd-interactive.md,15,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:2a,SPD,SPD-Interactive,トピック,Non-core,2a,生成 AI・大規模言語モデルへのプロンプト,未照合,実モデルを用いたプロンプトの作成・評価は未確認。,coverage-spd-interactive.md,16,原典照合結果は監査記録参照
@@ -3672,7 +3672,7 @@ SPD-Interactive:トピック:Non-core:3b,SPD,SPD-Interactive,トピック,Non-co
 SPD-Interactive:トピック:Non-core:3c,SPD,SPD-Interactive,トピック,Non-core,3c,信号・フーリエ解析と音声・無線の処理,部分,175 の２入力に対する４点変換の模型。実信号・音声・無線は未評価。,coverage-spd-interactive.md,19,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:1,SPD,SPD-Interactive,学習成果,Non-core,1,大規模データを対話的に分析,ゲーム内の代替評価を検証済み,実SQLite20万行で、条件と集計を変えて四区分を比較し、二分割の合成を照合,coverage-spd-interactive.md,25,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:2,SPD,SPD-Interactive,学習成果,Non-core,2,演奏の伴奏を作る,部分,842で３種類の合成音を４拍・８位置に並べて２小節の伴奏を再生。ライブコーディングや実演奏との同期は未評価。,coverage-spd-interactive.md,26,原典照合結果は監査記録参照
-SPD-Interactive:学習成果:Non-core:3,SPD,SPD-Interactive,学習成果,Non-core,3,報道目的の物語を構成するノートを作る,部分,840で架空の集計・未報告・原因不明を整理して記事の下書きを構成。実取材や自由な執筆は未評価。,coverage-spd-interactive.md,27,原典照合結果は監査記録参照
+SPD-Interactive:学習成果:Non-core:3,SPD,SPD-Interactive,学習成果,Non-core,3,報道目的の物語を構成するノートを作る,ゲーム内の代替評価を検証済み,ニュースの要点、比較できる条件、計算のセル、欠落と出所を読者がたどれる順に組む,coverage-spd-interactive.md,27,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:4,SPD,SPD-Interactive,学習成果,Non-core,4,データを用いて探索的な図を作る対話型コードを実装,ゲーム内の代替評価を検証済み,実ブラウザーで件数と割合を切り替え、最大の港の変化と表とグラフの一致を照合,coverage-spd-interactive.md,28,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:5,SPD,SPD-Interactive,学習成果,Non-core,5,LLM を用いるプログラムを作る,未照合,実モデル・プログラムの利用と代替は未確認。,coverage-spd-interactive.md,29,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:6,SPD,SPD-Interactive,学習成果,Non-core,6,AI と人が開発したプログラムを比較,部分,841で架空の人製・AI製の二候補に同じ固定試験を適用し、修正後を再試験。実プログラムの生成や一般的な比較は未評価。,coverage-spd-interactive.md,30,原典照合結果は監査記録参照
