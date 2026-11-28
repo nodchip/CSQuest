@@ -1,3 +1,4 @@
+import {identifyThreePerformanceBottlenecks} from "./workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components.js";
 import {benchmarkScanAndIndexedLookup} from "./workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.js";
 import {amdahlGustafsonAndScalingModes} from "./workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies.js";
 import {queueOrderThroughputAndLatency} from "./workshop-measure-throughput-and-individual-latency-under-two-queue-orders.js";
@@ -13473,6 +13474,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("何を同じ条件にし、どんな指標を計測しますか？",benchmarkScanAndIndexedLookup.observe.choices,[benchmarkScanAndIndexedLookup.observe.answer],"何を同じ条件にするか"),operationTrial:"fpl-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-observe"},
    {...scenario("測定結果を別の人も比べられるように、どう図と数字にしますか？",benchmarkScanAndIndexedLookup.review.choices,[benchmarkScanAndIndexedLookup.review.answer],"Node.jsの一度の計測（各８回）"),operationTrial:"fpl-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-review"},
+  ]},
+ 'workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components':{region:'workshop',title:"計算、データを運ぶ時間、返事を待つ時間のどれが大きいか調べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
+  intro:"三つの工房が、全部で100ミリ秒かかる仕事を調べます。内訳が違えば、どこを速くすると効くかも違います。",
+  lesson:"性能の制約には計算、メモリー帯域と個別の遅延があります。内訳と負荷を測り、改善した箇所と他への影響を確認します。実際は処理が重なる場合もあり、時間を足す模型と区別します。",
+  scenarios:[
+   {...scenario("三工房でどこを半分にすると効果が大きく、何ミリ秒になりますか？",identifyThreePerformanceBottlenecks.observe.choices,[identifyThreePerformanceBottlenecks.observe.answer],"順に進む３部分の時間（ミリ秒）"),operationTrial:"fpl-workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components-observe"},
+   {...scenario("帯域と応答の待ち、計算の時間をどう区別しますか？",identifyThreePerformanceBottlenecks.review.choices,[identifyThreePerformanceBottlenecks.review.answer],"測定して区別する手がかり"),operationTrial:"fpl-workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

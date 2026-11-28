@@ -3055,9 +3055,9 @@ SE-Validation:トピック:Non-core:12c-i,SE,SE-Validation,トピック,Non-core
 SE-Validation:トピック:Non-core:12c-ii,SE,SE-Validation,トピック,Non-core,12c-ii,Gustafson の法則,検証済み,増やした仕事と測った逐次割合0.2、4人で3.4を比較,coverage-se-validation.md,50,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12c-iii,SE,SE-Validation,トピック,Non-core,12c-iii,強・弱スケーリング,検証済み,固定総量・固定単位量における時間と効率を比較,coverage-se-validation.md,51,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12d,SE,SE-Validation,トピック,Non-core,12d,性能指標の特定・測定,検証済み,8192札×2048照合の両方式で正しさと経過時間を実測,coverage-se-validation.md,52,原典照合結果は監査記録参照
-SE-Validation:トピック:Non-core:12e-i,SE,SE-Validation,トピック,Non-core,12e-i,計算によるボトルネック,部分,1053で計算時間が支配的な逐次模型の改善を比較。実機の計測・分析は未評価。,coverage-se-validation.md,53,原典照合結果は監査記録参照
-SE-Validation:トピック:Non-core:12e-ii,SE,SE-Validation,トピック,Non-core,12e-ii,メモリ帯域によるボトルネック,部分,1053で一定データ量の転送時間と帯域の改善を比較。階層や重なりのある実機は未評価。,coverage-se-validation.md,54,原典照合結果は監査記録参照
-SE-Validation:トピック:Non-core:12e-iii,SE,SE-Validation,トピック,Non-core,12e-iii,遅延によるボトルネック,部分,1053で１回の固定待ちと転送時間を区別。複数要求・隠蔽・実機は未評価。,coverage-se-validation.md,55,原典照合結果は監査記録参照
+SE-Validation:トピック:Non-core:12e-i,SE,SE-Validation,トピック,Non-core,12e-i,計算によるボトルネック,検証済み,計算80msの構成で改善の影響を計算,coverage-se-validation.md,53,原典照合結果は監査記録参照
+SE-Validation:トピック:Non-core:12e-ii,SE,SE-Validation,トピック,Non-core,12e-ii,メモリ帯域によるボトルネック,検証済み,一定の量と、時間あたりに運べる量の関係を判断,coverage-se-validation.md,54,原典照合結果は監査記録参照
+SE-Validation:トピック:Non-core:12e-iii,SE,SE-Validation,トピック,Non-core,12e-iii,遅延によるボトルネック,検証済み,小量でもある応答の待ちと転送の時間を区別,coverage-se-validation.md,55,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12f-i,SE,SE-Validation,トピック,Non-core,12f-i,不確実性の推定,部分,1054で２種の固定された対の差のばらつきと区間を比較。実測や一般の推定は未評価。,coverage-se-validation.md,56,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12f-ii,SE,SE-Validation,トピック,Non-core,12f-ii,信頼区間,部分,1054で対の差の平均について t 区間を計算し前提を確認。実際の測定条件と区間の妥当性は未評価。,coverage-se-validation.md,57,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12g,SE,SE-Validation,トピック,Non-core,12g,分析と図示,検証済み,実ブラウザーの８回×２方式、同じ軸、表と中央値を照合,coverage-se-validation.md,58,原典照合結果は監査記録参照
@@ -3088,7 +3088,7 @@ SE-Validation:学習成果:Non-core:21,SE,SE-Validation,学習成果,Non-core,21
 SE-Validation:学習成果:Non-core:22,SE,SE-Validation,学習成果,Non-core,22,欠陥密度・欠陥埋め込みで欠陥数を推定,ゲーム内の代替評価を検証済み,20個の全体、埋込みで残り12個。ただし推定と区別,coverage-se-validation.md,102,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:23,SE,SE-Validation,学習成果,Non-core,23,スループットと遅延を説明,ゲーム内の代替評価を検証済み,同一の件数と時間、個別遅延の違いを計算・選択,coverage-se-validation.md,103,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:24,SE,SE-Validation,学習成果,Non-core,24,高速化とスケーリングを説明・計算,ゲーム内の代替評価を検証済み,2.5、3.4、0.80の意味と基準の仕事を選ぶ,coverage-se-validation.md,104,原典照合結果は監査記録参照
-SE-Validation:学習成果:Non-core:25,SE,SE-Validation,学習成果,Non-core,25,性能上のボトルネックを説明,部分,715で逐次準備、1053で計算・転送・固定待ちの改善を比較。実測や自由な説明は未評価。,coverage-se-validation.md,105,原典照合結果は監査記録参照
+SE-Validation:学習成果:Non-core:25,SE,SE-Validation,学習成果,Non-core,25,性能上のボトルネックを説明,ゲーム内の代替評価を検証済み,３つの測定と改善後の結果・重なりの範囲を選ぶ,coverage-se-validation.md,105,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:26,SE,SE-Validation,学習成果,Non-core,26,ベンチマークの統計的手法と実践を説明,部分,1054で固定の対の差の t 区間と測定条件を比較。実際のベンチマークや一般の手法・自由な説明は未評価。,coverage-se-validation.md,106,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:27,SE,SE-Validation,学習成果,Non-core,27,ベンチマークの時間測定と課題を説明,部分,1097で実際の経過時間の計測、順序と分解能の限界を扱う。一般の手法と自由な説明は未評価。,coverage-se-validation.md,107,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:28,SE,SE-Validation,学習成果,Non-core,28,指標選択、ベンチマーク実行、分析・可視化,ゲーム内の代替評価を検証済み,固定の２方式を起動し、性能指標、実行、中央値、時刻図を選択・検証,coverage-se-validation.md,108,原典照合結果は監査記録参照
