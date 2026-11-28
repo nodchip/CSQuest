@@ -2683,7 +2683,7 @@ PDC-Coordination:トピック:KA Core:4a,PDC,PDC-Coordination,トピック,KA Co
 PDC-Coordination:トピック:KA Core:4b,PDC,PDC-Coordination,トピック,KA Core,4b,競合・粒度・スケーリングの性能,検証済み,長い仕事を待つ短い仕事、完了時刻5対4と、多数の活動で生じる競合と制約を比較する。,coverage-pdc-coordination.md,28,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4c,PDC,PDC-Coordination,トピック,KA Core,4c,非ブロッキング構造・アルゴリズム,検証済み,整数CASを使う構成と、参照の原子的な切替えがロックフリーかを別に考える。,coverage-pdc-coordination.md,29,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4d,PDC,PDC-Coordination,トピック,KA Core,4d,所有権と資源制御,検証済み,一つの資源の所有移転、借用、処理失敗時の返却を固定場面で扱う。,coverage-pdc-coordination.md,30,原典照合結果は監査記録参照
-PDC-Coordination:トピック:KA Core:4e,PDC,PDC-Coordination,トピック,KA Core,4e,ロックの変種・再入・スピンと待機,部分,567・568でスピンと再入の固定例。一般のロックや実装は未評価。,coverage-pdc-coordination.md,31,原典照合結果は監査記録参照
+PDC-Coordination:トピック:KA Core:4e,PDC,PDC-Coordination,トピック,KA Core,4e,ロックの変種・再入・スピンと待機,検証済み,読書きロック、シーケンスロックとRCU、再入、番号札、スピン・休止を使う状況を比較する。,coverage-pdc-coordination.md,31,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4f,PDC,PDC-Coordination,トピック,KA Core,4f,楽観的・保守的な取引制御,部分,39で競合順序、818で版の不一致と読み直しの固定例を操作。悲観的制御との一般比較や実装は未評価。,coverage-pdc-coordination.md,32,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4g,PDC,PDC-Coordination,トピック,KA Core,4g,分散ロックと信頼性,部分,817で期限切れの古い要求と保存先での番号検査を、２つの到着順で比較。実サービス、障害・認証や一般の保証は未評価。,coverage-pdc-coordination.md,33,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4h,PDC,PDC-Coordination,トピック,KA Core,4h,時計・カウンター・future 等によるバリアの代替,部分,503で時計推定、130で小計の集約を操作。一般のバリア代替・実装は未評価。,coverage-pdc-coordination.md,34,原典照合結果は監査記録参照

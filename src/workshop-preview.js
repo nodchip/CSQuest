@@ -1,3 +1,4 @@
+import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
@@ -5455,6 +5456,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-readers":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"読書きロックの使い方を選ぶ",success:"読み手と書き手の通し方を決められました。",run:readWriteLocksAndAlternatives.readers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-variant":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"ロックや公開の方式を読み分ける",success:"方式ごとの動きを整理できました。",run:readWriteLocksAndAlternatives.variant.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-wait":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"順番と待つ方法を比較する",success:"工房に合う待つ条件を選べました。",run:readWriteLocksAndAlternatives.wait.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-transfer":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"所有と返却の担当を引き継ぐ",success:"所有者が変わることを確認しました。",run:resourceOwnershipTransfer.transfer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-failure":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"失敗時にも資源を返す",success:"次の係が使える状態に戻せました。",run:resourceOwnershipTransfer.failure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-borrow":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"借用の期間と所有を区別する",success:"資源の使い方と寿命を明確にできました。",run:resourceOwnershipTransfer.borrow.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
@@ -8309,6 +8310,15 @@ export const newEntrances={
    {...scenario("一つの台から次の係へ計測器を渡します。誰が使い、誰が返しますか？",resourceOwnershipTransfer.transfer.choices,[resourceOwnershipTransfer.transfer.answer],"二人のどちらが今の所有者か見ます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-transfer"},
    {...scenario("借りた係の仕事が途中で失敗しました。計測器はどうしますか？",resourceOwnershipTransfer.failure.choices,[resourceOwnershipTransfer.failure.answer],"正常な仕事の後と同じように、片づけを考えます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-failure"},
    {...scenario("所有の引継ぎと、一時的に借りることはどう違いますか？",resourceOwnershipTransfer.borrow.choices,[resourceOwnershipTransfer.borrow.answer],"使える期間と、誰が返すかを分けます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-borrow"},
+  ]},
+ 'workshop-choose-who-may-read-and-who-must-wait-to-write':{region:'workshop',title:"帳面の読み手と書き手を無理なく受け入れられました",goal:"読む仕事、書く仕事、待つ時の方法を比べよう。",person:'lira',
+  endingAlt:"読む係たちが帳面を見ており、書く係が席の空く順番を確かめている。",
+  intro:"書庫には読みたい人と、帳面に書き込む人が来ます。同時にどこまで使えるか、待ち方も含めて選びましょう。",
+  lesson:"読書きロックは複数の読取りと一人の書込みを区別します。版番号で読み直しを決める方法や、読む人の旧版を保つ方法、同じ活動の再入を許す鍵もあります。取得の順を決めることと、待つ間に調べ続けるか休むかを別に考えます。",
+  scenarios:[
+   {...scenario("帳面を読む二人と書きたい一人が来ました。誰を同時に通せますか？",readWriteLocksAndAlternatives.readers.choices,[readWriteLocksAndAlternatives.readers.answer],"変更しない読取りと書込みを分けます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-readers"},
+   {...scenario("新版を使う方法と、読み直す方法と、同じ鍵を二度取る方法をどう区別しますか？",readWriteLocksAndAlternatives.variant.choices,[readWriteLocksAndAlternatives.variant.answer],"どの人が、どの版をいつ使うか見ます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-variant"},
+   {...scenario("番号札、何度も調べる待ち、一時休止はどう組み合わせますか？",readWriteLocksAndAlternatives.wait.choices,[readWriteLocksAndAlternatives.wait.answer],"次に進む人と、待ちの負担を分けます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-wait"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
