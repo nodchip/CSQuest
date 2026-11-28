@@ -1,3 +1,4 @@
+import {verifiedCryptographicBlocks} from "./workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash.js";
 import {ferrySecretAndPublicKeys} from "./workshop-choose-which-party-holds-the-key-for-a-private-ferry-message.js";
 import {primeAndCurveBasics} from "./workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js";
 import {cryptographyMathTools} from "./workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing.js";
@@ -14095,6 +14096,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("西だけが手紙を読めるようにするとき、公開鍵の案では誰の鍵を使いますか？",ferrySecretAndPublicKeys.observe.choices,[ferrySecretAndPublicKeys.observe.answer],"鍵を持つ人"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-observe"},
    {...scenario("西が読めれば、東が書いたことや誰がその手紙を持っていたかも分かりますか？",ferrySecretAndPublicKeys.review.choices,[ferrySecretAndPublicKeys.review.answer],"守る性質が違う"),operationTrial:"fpl-workshop-choose-which-party-holds-the-key-for-a-private-ferry-message-review"},
+  ]},
+ 'workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash':{region:'workshop',title:"封じた手紙が変わっていないか、受け取る前に確かめよう",goal:"暗号化、ハッシュ、認証を使い分け、照合に失敗したときの動きを選びます。",person:'lira',
+  endingAlt:"港は小さな封印例で、内容を隠す方式と、変わっていないかを確かめる方法を比べます。工房では実際の標準暗号と認証の結果を照合しました。",
+  intro:"港は小さな封印例で、内容を隠す方式と、変わっていないかを確かめる方法を比べます。工房では実際の標準暗号と認証の結果を照合しました。",
+  lesson:"暗号の部品は、内容を隠す、変更を見つける、送り手の鍵を確かめるなど役割が違います。認証付き暗号を正しく使い、正しい記録が再び届く場合は別に扱います。",
+  scenarios:[
+   {...scenario("隠した手紙の内容と変更の両方に備えるには、何を選びますか？",verifiedCryptographicBlocks.observe.choices,[verifiedCryptographicBlocks.observe.answer],"暗号の部品"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-observe"},
+   {...scenario("認証に成功した同じ手紙が次の日も届きました。どうしますか？",verifiedCryptographicBlocks.review.choices,[verifiedCryptographicBlocks.review.answer],"検証の記録と再送"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
