@@ -1,3 +1,4 @@
+import {automateSmallProjectVerification} from "./workshop-automate-checks-for-a-small-project-and-report-which-stage-failed.js";
 import {reviewAChangeWithReproductionEvidence} from "./workshop-review-a-route-change-together-using-an-observable-regression.js";
 import {validationToolChoicesCoverageAndData} from "./workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation.js";
 import {opaqueAndTransparentReservationTests} from "./workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check.js";
@@ -13356,6 +13357,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの変更と条件を、仲間にどう伝えますか？",reviewAChangeWithReproductionEvidence.observe.choices,[reviewAChangeWithReproductionEvidence.observe.answer],"レビュー中に見た変更"),operationTrial:"fpl-workshop-review-a-route-change-together-using-an-observable-regression-observe"},
    {...scenario("修正前後の違いと保つべき動作は、何を再試験しますか？",reviewAChangeWithReproductionEvidence.review.choices,[reviewAChangeWithReproductionEvidence.review.answer],"修正の確認"),operationTrial:"fpl-workshop-review-a-route-change-together-using-an-observable-regression-review"},
+  ]},
+ 'workshop-automate-checks-for-a-small-project-and-report-which-stage-failed':{region:'workshop',title:"組み立てと試験を繰り返せる順に並べ、どこで止まったか分かるようにしよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は変更するたび、構文を調べ、成果を作り、記録を読み戻せるか確認します。誰が実行しても同じ順で結果を読めるようにします。",
+  intro:"工房は変更するたび、構文を調べ、成果を作り、記録を読み戻せるか確認します。誰が実行しても同じ順で結果を読めるようにします。",
+  lesson:"試験を自動化するときは、使った版と入力、順番、合否、失敗した箇所を決めます。成果が作れることと実際の試験を分けて確認し、使う人が同じ条件で再実行できる記録を残します。",
+  scenarios:[
+   {...scenario("自動で組み立てと実行試験を行うには、どの順で何を使いますか？",automateSmallProjectVerification.observe.choices,[automateSmallProjectVerification.observe.answer],"工房が実行する三段階"),operationTrial:"fpl-workshop-automate-checks-for-a-small-project-and-report-which-stage-failed-observe"},
+   {...scenario("途中で失敗した実行を、どのような結果として渡しますか？",automateSmallProjectVerification.review.choices,[automateSmallProjectVerification.review.answer],"実行結果の読み方"),operationTrial:"fpl-workshop-automate-checks-for-a-small-project-and-report-which-stage-failed-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
