@@ -1,3 +1,4 @@
+import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
@@ -5217,6 +5218,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-what-the-queue-should-protect-completion":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"待ちと各仕事が終わる時刻を比べる",success:"早く順が来ることと終了の速さの違いを見つけました。",run:workshopChooseWhatTheQueueShouldProtectTrials.completion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-the-queue-should-protect-costs":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"切替えの費用を変えて試す",success:"どの費用から利点が変わるかを確かめました。",run:workshopChooseWhatTheQueueShouldProtectTrials.costs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-the-queue-should-protect-pressure":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"優先度を上げた場合の待ちを比べる",success:"修理と急ぎの待ちを同時に比べました。",run:workshopChooseWhatTheQueueShouldProtectTrials.pressure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-the-queue-should-protect-fit":{button:'workshop-choose-what-the-queue-should-protect-trial',label:"目的に合う指標を選ぶ",success:"工房に条件付きの選び方を伝えられました。",run:workshopChooseWhatTheQueueShouldProtectTrials.fit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-clock-for-jobs-queue":{button:'workshop-make-a-clock-for-jobs-trial',label:"先着順でA、B、Cを進める",success:"短い仕事が待つ理由を確認しました。",run:workshopMakeAClockForJobsTrials.queue.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-clock-for-jobs-build":{button:'workshop-make-a-clock-for-jobs-trial',label:"先頭を取る、進める、戻す規則を並べる",success:"交代する規則を組んで終了時刻を比べました。",run:workshopMakeAClockForJobsTrials.build.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-clock-for-jobs-urgency":{button:'workshop-make-a-clock-for-jobs-trial',label:"修理の優先度を変えて選ぶ",success:"古い仕事も進められる規則を試しました。",run:workshopMakeAClockForJobsTrials.urgency.run,draw:drawNoticeLogicTable},

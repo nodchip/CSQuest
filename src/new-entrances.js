@@ -1,3 +1,4 @@
+import {workshopChooseWhatTheQueueShouldProtectTrials} from "./workshop-choose-what-the-queue-should-protect.js";
 import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
@@ -5756,6 +5757,16 @@ export const newEntrances={
    {...sequence("一拍ずつ順を渡すには、待ち行列をどう動かしますか？",workshopMakeAClockForJobsTrials.build.choices,workshopMakeAClockForJobsTrials.build.answer,"終わっていない仕事だけ列に戻します。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-build"},
    {...scenario("急ぎの知らせがずっと来る場合、待っている修理にも順を渡すには？",workshopMakeAClockForJobsTrials.urgency.choices,[workshopMakeAClockForJobsTrials.urgency.answer],"同じ優先度のままの場合と、待った時間で変える場合を見ます。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-urgency"},
    {...scenario("長い仕事の途中で急ぎの知らせが来ました。中断するとどう変わりますか？",workshopMakeAClockForJobsTrials.interruption.choices,[workshopMakeAClockForJobsTrials.interruption.answer],"急ぎと全体が終わる時刻は別々に比べます。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-interruption"},
+  ]},
+ 'workshop-choose-what-the-queue-should-protect':{region:'workshop',title:"急ぎの仕事と、待ち続ける仕事の順を考える",goal:"工房が優先することと切替えの費用に合わせ、順を決める方式を比べよう。",person:'lira',
+  endingAlt:"急ぎの注文を渡した職人たちが、中断していた大きな仕事を再開する。",
+  intro:"工房の係から、次は急ぎをすぐ終わらせたいが、古い仕事も待たせ続けたくないと相談を受けました。順を譲るときにかかる時間と、それぞれの仕事が終わる時刻を測って、何を守りたいかに合う方式を選んでください。",
+  lesson:"スケジューリング方式には、最初に順が来る時刻、終わる時刻、切替えの費用、待ち続ける仕事への影響に違いがあります。先着順は簡単ですが長い仕事の後ろが待ちます。短い時間での交代や優先度の変更は順を渡せますが、切替えや後回しになる仕事の影響を比べる必要があります。",
+  scenarios:[
+   {...scenario("先着順と一拍ずつ順を回す方式では、待ち時間とAの終了はどう変わりますか？",workshopChooseWhatTheQueueShouldProtectTrials.completion.choices,[workshopChooseWhatTheQueueShouldProtectTrials.completion.answer],"最初の待ちと、長い仕事の終了を別々に読みます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-completion"},
+   {...scenario("切替えの費用が増えると、中断して急ぎを終える方がいつまで早いですか？",workshopChooseWhatTheQueueShouldProtectTrials.costs.choices,[workshopChooseWhatTheQueueShouldProtectTrials.costs.answer],"先に終えたい仕事だけの時刻と、全体の時刻を分けます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-costs"},
+   {...scenario("急ぎの仕事が続くとき、修理を進めると他の仕事にどんな影響が出ますか？",workshopChooseWhatTheQueueShouldProtectTrials.pressure.choices,[workshopChooseWhatTheQueueShouldProtectTrials.pressure.answer],"使える枠は一つです。修理に渡した一拍を数えます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-pressure"},
+   {...scenario("どの方式を採るか、工房の目的にどう結びつけますか？",workshopChooseWhatTheQueueShouldProtectTrials.fit.choices,[workshopChooseWhatTheQueueShouldProtectTrials.fit.answer],"目的ごとに何を測ると判断できるか見ます。"),operationTrial:"fpl-workshop-choose-what-the-queue-should-protect-fit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
