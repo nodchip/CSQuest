@@ -12,7 +12,7 @@
 | 2b | KA Core | API と Web Components | 検証済み | 二つのネイティブWeb Componentで同じテンプレート・名前付きslot・結果を使い分け、APIとして返された固定の正常・利用不可を選択 |
 | 3 | KA Core | SaaS | 検証済み | SaaSで提供者が稼働・本体更新を担う構成と、利用側が扱う権限・データ・通信を選択 |
 | 4 | KA Core | DOM・アクセシビリティ等の Web 標準 | 検証済み | DOMと読み上げの構造、見出し・ボタンや展開の意味、名前とキーボードを選ぶ |
-| 5 | KA Core | セキュリティとプライバシー | 部分 | 805でセッション固定・番号交換・失効の模型。実装やプライバシー全般は未評価。 |
+| 5 | KA Core | セキュリティとプライバシー | 検証済み | HTTPS、本人と対象ごとの認可、公開キャッシュと私的な検索、必要量と保存期間を選ぶ |
 | 6 | Non-core | Web アプリの要件分析 | 未照合 | Web 固有の要件分析との対応を要照合。 |
 | 7a | Non-core | クラウドホスティング | 未照合 | 実サービスの運用を含め要照合。 |
 | 7b | Non-core | 拡張性と自動スケーリング | 部分 | 1292で固定人数と自動調整、受付係と共通の門の上限を比較。待ち行列や実サービスは未評価。 |
@@ -60,3 +60,5 @@
 操作、検証、評価の範囲は[形が似た見出しやボタンを、読み上げとキーボードでも使えるようにしよう](workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-audit.md)を参照。
 
 操作、検証、評価の範囲は[港の案内の文字、操作の名前、キーボードでの動きを点検しよう](workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-audit.md)を参照。
+
+操作、検証、評価の範囲は[公開する時刻と、本人だけが使う予約の内容を分けよう](workshop-keep-public-schedules-separate-from-private-web-booking-records-audit.md)を参照。

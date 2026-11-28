@@ -1,3 +1,4 @@
+import {secureHarborWebPrivacy} from "./workshop-keep-public-schedules-separate-from-private-web-booking-records.js";
 import {webStandardsNoticeReview} from "./workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js";
 import {webStandardsAndDocumentMeaning} from "./workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js";
 import {saasAndLocalSoftware} from "./workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool.js";
@@ -14512,6 +14513,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("普通の文字を白い背景に置く見本のうち、WCAG 2.2 AAの文字の対比4.5:1を満たすのはどれですか？",webStandardsNoticeReview.observe.choices,[webStandardsNoticeReview.observe.answer],"文字の対比の点検"),operationTrial:"fpl-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-observe"},
    {...scenario("見本のボタンと、変わった案内を操作できました。どのように報告しますか？",webStandardsNoticeReview.review.choices,[webStandardsNoticeReview.review.answer],"見本を操作して確かめる範囲"),operationTrial:"fpl-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-review"},
+  ]},
+ 'workshop-keep-public-schedules-separate-from-private-web-booking-records':{region:'workshop',title:"公開する時刻と、本人だけが使う予約の内容を分けよう",goal:"通信、認可、ブラウザーと保管庫の情報を分けて確認します。",person:'lira',
+  endingAlt:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
+  intro:"港の案内所は、誰でも時刻を読めて、本人は自分の予約だけを変更できます。予備の案内を置くことと、名簿を残す範囲も決めます。",
+  lesson:"Web の案内を作るときは、通信、受付での認可、ブラウザーへ渡す内容と保管を分けます。公開用の情報と本人用の応答を分け、収集と保管は目的に合わせます。",
+  scenarios:[
+   {...scenario("本人が予約を開いたとき、どこで読める範囲を決めますか？",secureHarborWebPrivacy.observe.choices,[secureHarborWebPrivacy.observe.answer],"公開と予約の経路"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-observe"},
+   {...scenario("受付の状態を保ちたい場合、旅人の情報をどこまで扱いますか？",secureHarborWebPrivacy.review.choices,[secureHarborWebPrivacy.review.answer],"使う情報と保管"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

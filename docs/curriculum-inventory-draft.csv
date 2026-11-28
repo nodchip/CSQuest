@@ -3798,7 +3798,7 @@ SPD-Web:トピック:KA Core:2a,SPD,SPD-Web,トピック,KA Core,2a,プラット
 SPD-Web:トピック:KA Core:2b,SPD,SPD-Web,トピック,KA Core,2b,API と Web Components,検証済み,二つのネイティブWeb Componentで同じテンプレート・名前付きslot・結果を使い分け、APIとして返された固定の正常・利用不可を選択,coverage-spd-web.md,12,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:3,SPD,SPD-Web,トピック,KA Core,3,SaaS,検証済み,SaaSで提供者が稼働・本体更新を担う構成と、利用側が扱う権限・データ・通信を選択,coverage-spd-web.md,13,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:4,SPD,SPD-Web,トピック,KA Core,4,DOM・アクセシビリティ等の Web 標準,検証済み,DOMと読み上げの構造、見出し・ボタンや展開の意味、名前とキーボードを選ぶ,coverage-spd-web.md,14,原典照合結果は監査記録参照
-SPD-Web:トピック:KA Core:5,SPD,SPD-Web,トピック,KA Core,5,セキュリティとプライバシー,部分,805でセッション固定・番号交換・失効の模型。実装やプライバシー全般は未評価。,coverage-spd-web.md,15,原典照合結果は監査記録参照
+SPD-Web:トピック:KA Core:5,SPD,SPD-Web,トピック,KA Core,5,セキュリティとプライバシー,検証済み,HTTPS、本人と対象ごとの認可、公開キャッシュと私的な検索、必要量と保存期間を選ぶ,coverage-spd-web.md,15,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:6,SPD,SPD-Web,トピック,Non-core,6,Web アプリの要件分析,未照合,Web 固有の要件分析との対応を要照合。,coverage-spd-web.md,16,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:7a,SPD,SPD-Web,トピック,Non-core,7a,クラウドホスティング,未照合,実サービスの運用を含め要照合。,coverage-spd-web.md,17,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:7b,SPD,SPD-Web,トピック,Non-core,7b,拡張性と自動スケーリング,部分,1292で固定人数と自動調整、受付係と共通の門の上限を比較。待ち行列や実サービスは未評価。,coverage-spd-web.md,18,原典照合結果は監査記録参照
