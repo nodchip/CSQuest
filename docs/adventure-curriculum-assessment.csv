@@ -2061,3 +2061,5 @@ SF-Evaluation:トピック:CS Core:2,workshop-benchmarks-from-guild-orders,検�
 SF-Evaluation:学習成果:CS Core:3,workshop-benchmarks-from-guild-orders,検証済み,同じ入力と出力の照合、繰り返し、測定区間を選択し、条件の変化にそのまま適用できない結果を判断する。,docs/workshop-benchmarks-from-guild-orders-audit.md,tests/workshop-benchmarks-from-guild-orders.test.js,実装時の教材照合
 SF-Evaluation:トピック:CS Core:3,workshop-follow-the-cycles,検証済み,命令構成から加重した平均CPIを求め、命令数やクロック、記憶のミスを変えて装置の時間を比較する。,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,実装時の教材照合
 SF-Evaluation:学習成果:CS Core:1,workshop-follow-the-cycles,検証済み,命令の処理、パイプラインの待ち、記憶のミス、クロックが総時間に与える経路を選ぶ。,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,実装時の教材照合
+SF-Evaluation:トピック:CS Core:4,workshop-the-work-that-cannot-be-shared,検証済み,速度向上が分担できない部分で決まることを、100拍の固定量で有限人数と極限を比較して確認する。,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,実装時の教材照合
+SF-Evaluation:学習成果:CS Core:4,workshop-the-work-that-cannot-be-shared,検証済み,終わるまでの残り時間、費用、問題の規模の違いを読み、法則を使って比較できる条件を選ぶ。,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,実装時の教材照合

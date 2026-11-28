@@ -1,3 +1,4 @@
+import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
@@ -5811,6 +5812,16 @@ export const newEntrances={
    {...scenario("命令を減らす方法では、平均CPIが高くなりました。全体は遅くなりますか？",workshopFollowTheCyclesTrials.count.choices,[workshopFollowTheCyclesTrials.count.answer],"命令数に平均周期をかけ、1秒あたりの周期数で割ります。"),operationTrial:"fpl-workshop-follow-the-cycles-count"},
    {...scenario("命令を読む待ちと、データを読む待ちを含めると何周期ですか？",workshopFollowTheCyclesTrials.memory.choices,[workshopFollowTheCyclesTrials.memory.answer],"基本周期に一回ずつの待ちを足します。"),operationTrial:"fpl-workshop-follow-the-cycles-memory"},
    {...scenario("装置の構成を変えた効果は、それぞれどの数で確認しますか？",workshopFollowTheCyclesTrials.changes.choices,[workshopFollowTheCyclesTrials.changes.answer],"変えたところから、全体の時間をどう確かめるか考えます。"),operationTrial:"fpl-workshop-follow-the-cycles-changes"},
+  ]},
+ 'workshop-the-work-that-cannot-be-shared':{region:'workshop',title:"分担しても残る作業が、速さをどこまで決めるか調べる",goal:"同じ注文で、人数を増やしても短くならない時間を数えよう。",person:'lira',
+  endingAlt:"複数の職人が加工を分け、工房の係が一つの共通検査台で注文全体を確認する。",
+  intro:"注文の板を一人で仕上げると100拍かかります。うち20拍の共通の準備は、一人が全部を行う決まりです。残りは分けられます。人数を増やしたとき何拍になるかと、共通の準備を別の方法で早くした場合を比べてください。",
+  lesson:"アムダールの法則では、固定した仕事のうち速くできない部分が、全体がどれだけ速くなるかを制限します。元の時間の割合をf、残りの速さをp倍とすると、全体の速度向上は1÷（f＋（1−f）÷p）です。仕事量が変わる場合や連絡にかかる費用は、別に確かめます。",
+  scenarios:[
+   {...scenario("四人に分けると、この注文すべてに何拍必要ですか？",workshopTheWorkThatCannotBeSharedTrials.bound.choices,[workshopTheWorkThatCannotBeSharedTrials.bound.answer],"四人で分けられるのは80拍の仕事です。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-bound"},
+   {...scenario("20拍や5拍をどうしても残すと、理想でもどこまで速くなりますか？",workshopTheWorkThatCannotBeSharedTrials.serial.choices,[workshopTheWorkThatCannotBeSharedTrials.serial.answer],"分ける作業がどこまでも短くなったときに残る時間を見ます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-serial"},
+   {...scenario("連絡に8拍かかるなら、共通作業を減らすとどうなりますか？",workshopTheWorkThatCannotBeSharedTrials.practical.choices,[workshopTheWorkThatCannotBeSharedTrials.practical.answer],"分担後の時間に連絡も足し、共通作業だけを変えます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-practical"},
+   {...scenario("この見積りは、どのような場合まで使えますか？",workshopTheWorkThatCannotBeSharedTrials.limits.choices,[workshopTheWorkThatCannotBeSharedTrials.limits.answer],"注文と連絡の条件を変えたとき、計算に含まれるか見ます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

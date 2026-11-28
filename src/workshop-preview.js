@@ -1,3 +1,4 @@
+import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
@@ -5222,6 +5223,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-the-work-that-cannot-be-shared-bound":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"残る仕事と分けた仕事の時間を足す",success:"四人にして得られる速さを計算しました。",run:workshopTheWorkThatCannotBeSharedTrials.bound.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-work-that-cannot-be-shared-serial":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"減らない時間から速さの上限を求める",success:"短くできない時間が決める上限が分かりました。",run:workshopTheWorkThatCannotBeSharedTrials.serial.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-work-that-cannot-be-shared-practical":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"分担の費用と共通作業の改善を比べる",success:"改善で短くなる時間を確かめました。",run:workshopTheWorkThatCannotBeSharedTrials.practical.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-the-work-that-cannot-be-shared-limits":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"見積りが使える条件を選ぶ",success:"法則と実際の測り方を結びつけられました。",run:workshopTheWorkThatCannotBeSharedTrials.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-cycles-types":{button:'workshop-follow-the-cycles-trial',label:"命令の内訳を変えて時間を比べる",success:"同じ命令数でもかかる時間が違うことを確かめました。",run:workshopFollowTheCyclesTrials.types.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-cycles-count":{button:'workshop-follow-the-cycles-trial',label:"命令数と平均周期から時間を求める",success:"増えた値と減った値を合わせて比べられました。",run:workshopFollowTheCyclesTrials.count.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-cycles-memory":{button:'workshop-follow-the-cycles-trial',label:"二種類の記憶への待ちを数える",success:"待ちを減らすとCPIが変わると分かりました。",run:workshopFollowTheCyclesTrials.memory.run,draw:drawNoticeLogicTable},

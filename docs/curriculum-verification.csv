@@ -1487,3 +1487,5 @@ SF-Evaluation:topic:cs-core:2,workshop-benchmarks-from-guild-orders,docs/worksho
 SF-Evaluation:outcome:cs-core:3,workshop-benchmarks-from-guild-orders,docs/workshop-benchmarks-from-guild-orders-audit.md,tests/workshop-benchmarks-from-guild-orders.test.js,docs/workshop-benchmarks-from-guild-orders-audit.md
 SF-Evaluation:topic:cs-core:3,workshop-follow-the-cycles,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,docs/workshop-follow-the-cycles-audit.md
 SF-Evaluation:outcome:cs-core:1,workshop-follow-the-cycles,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,docs/workshop-follow-the-cycles-audit.md
+SF-Evaluation:topic:cs-core:4,workshop-the-work-that-cannot-be-shared,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,docs/workshop-the-work-that-cannot-be-shared-audit.md
+SF-Evaluation:outcome:cs-core:4,workshop-the-work-that-cannot-be-shared,docs/workshop-the-work-that-cannot-be-shared-audit.md,tests/workshop-the-work-that-cannot-be-shared.test.js,docs/workshop-the-work-that-cannot-be-shared-audit.md
