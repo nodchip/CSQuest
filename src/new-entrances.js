@@ -1,3 +1,4 @@
+import {evaluateEnergyAndMaterialUse} from "./workshop-measure-energy-and-materials-across-two-repair-lifetimes.js";
 import {inspectThreeUsabilityHeuristics} from "./workshop-inspect-a-notice-prototype-with-three-usability-heuristics.js";
 import {checkResearchReviewBeforeRecruiting} from "./workshop-check-the-rules-before-recruiting-travelers-for-a-study.js";
 import {estimateInclusiveDesignReturn} from "./workshop-calculate-the-cost-and-benefits-of-more-accessible-directions.js";
@@ -12384,6 +12385,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("試用時の三つの出来事は、それぞれどの原則に関係しますか？",inspectThreeUsabilityHeuristics.observe.choices,[inspectThreeUsabilityHeuristics.observe.answer],"評価者が見つけた箇所"),operationTrial:"fpl-workshop-inspect-a-notice-prototype-with-three-usability-heuristics-observe"},
    {...scenario("評価者の点検から、どうやって次の試行に進みますか？",inspectThreeUsabilityHeuristics.review.choices,[inspectThreeUsabilityHeuristics.review.answer],"別の担当も評価する場合"),operationTrial:"fpl-workshop-inspect-a-notice-prototype-with-three-usability-heuristics-review"},
+  ]},
+ 'workshop-measure-energy-and-materials-across-two-repair-lifetimes':{region:'workshop',title:"二つの灯りを、電気と材料を分けて八年分比べよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"工房は案内灯を八年使う想定で、製作、日々の電気、部品の交換を比較します。学校の模型として仮の係数を使います。",
+  intro:"工房は案内灯を八年使う想定で、製作、日々の電気、部品の交換を比較します。学校の模型として仮の係数を使います。",
+  lesson:"設計の環境と資源への影響は、同等の機能を同じ期間提供する条件で比較します。製作・運用・交換・運搬や廃棄を区切り、排出と材料の使用をそれぞれ記録して、前提を変えたときの結果も考えます。",
+  scenarios:[
+   {...scenario("八年間の排出と材料を別々に足すと、二つの案はどうなりますか？",evaluateEnergyAndMaterialUse.observe.choices,[evaluateEnergyAndMaterialUse.observe.answer],"同じ明るさで8年使う架空の比べ方"),operationTrial:"fpl-workshop-measure-energy-and-materials-across-two-repair-lifetimes-observe"},
+   {...scenario("比較の前提が変わったとき、どう報告し直しますか？",evaluateEnergyAndMaterialUse.review.choices,[evaluateEnergyAndMaterialUse.review.answer],"前提を変える場合"),operationTrial:"fpl-workshop-measure-energy-and-materials-across-two-repair-lifetimes-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
