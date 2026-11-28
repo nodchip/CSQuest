@@ -1,3 +1,4 @@
+import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
@@ -8709,6 +8710,15 @@ export const newEntrances={
    {...scenario("A→Bは時間0の道です。B→Aはありません。どう区別しますか？",adjacencyRepresentations.direction.choices,[adjacencyRepresentations.direction.answer],"方向と、道の存在を分けて考えます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-direction"},
    {...scenario("同じ地図を一覧と表で持ちます。Aからの道はどう表せますか？",adjacencyRepresentations.persist.choices,[adjacencyRepresentations.persist.answer],"実際の道だけを並べるか、全ての欄に記すか考えます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-persist"},
    {...scenario("道が少ない地図と多い地図を使います。どの方法にするかどう決めますか？",adjacencyRepresentations.cost.choices,[adjacencyRepresentations.cost.answer],"調べる操作と置く情報の数を見ます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-cost"},
+  ]},
+ 'workshop-choose-the-branch-and-replace-a-tree-root':{region:'workshop',title:"札の並びを保ちながら、木から取り出せました",goal:"大小の条件から枝を選び、枝が二つある節を削除しよう。",person:'lira',
+  endingAlt:"木枠の棚で、中央の札を外した係が右側から最も小さい札を探している。",
+  intro:"棚の札は木の枝のように分かれています。ある数を探して取り出し、残りの札が同じ決まりで見つかるようにしましょう。",
+  lesson:"二分木は一つの節の子が二つまでの木です。二分探索木では、値の大小で探索する向きを選べます。二つの子がある節を削除する一方式では、右の部分木の最小の値を移します。多数の枝を持つ探索木では、一つの節の複数の値で枝の範囲を区切る例があります。",
+  scenarios:[
+   {...scenario("30から始め、35を探します。どちらの枝を進みますか？",searchTreeBranchesAndDeletion.binary.choices,[searchTreeBranchesAndDeletion.binary.answer],"それぞれの節の値と比べます。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-binary"},
+   {...scenario("根30を外します。残る値の順を保つには、どの値を移しますか？",searchTreeBranchesAndDeletion.delete.choices,[searchTreeBranchesAndDeletion.delete.answer],"右側の最も小さい値を探します。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-delete"},
+   {...scenario("20と40を持つ節の先で、33はどの枝にありますか？",searchTreeBranchesAndDeletion.multi.choices,[searchTreeBranchesAndDeletion.multi.answer],"二つの値を区切りにします。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-multi"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
@@ -5495,6 +5496,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-branch-and-replace-a-tree-root-binary":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"大小から探索する枝を選ぶ",success:"35へ向かう道を選べました。",run:searchTreeBranchesAndDeletion.binary.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-branch-and-replace-a-tree-root-delete":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"二つの枝を持つ節を削除する",success:"残りの探索順を保てました。",run:searchTreeBranchesAndDeletion.delete.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-branch-and-replace-a-tree-root-multi":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"多くの枝から値の範囲を選ぶ",success:"真ん中の枝を選べました。",run:searchTreeBranchesAndDeletion.multi.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-direction":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"重み0の片道と存在しない道を分ける",success:"方向と道の有無を正しく記録できました。",run:adjacencyRepresentations.direction.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-persist":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"隣接リストと隣接行列を作り分ける",success:"二つの形で同じ道を持てました。",run:adjacencyRepresentations.persist.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-cost":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"記憶の量と探索操作を比べる",success:"目的に合う表現を選べました。",run:adjacencyRepresentations.cost.run,draw:drawNoticeLogicTable},
