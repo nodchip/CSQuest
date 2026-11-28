@@ -1,3 +1,4 @@
+import {primeAndCurveBasics} from "./workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js";
 import {cryptographyMathTools} from "./workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing.js";
 import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
 import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
@@ -6058,6 +6059,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-observe":{button:'workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-trial',label:"この判断を試す",success:"RSAでは二つの大きな素数から合成数の法を作ります。この例は積と因数の違いを理解するためです。",run:primeAndCurveBasics.observe.run,reference:primeAndCurveBasics.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-review":{button:'workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-trial',label:"この判断を試す",success:"曲線の条件は法17で照合し、点の加法には曲線の規則を使います。",run:primeAndCurveBasics.review.run,reference:primeAndCurveBasics.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-observe":{button:'workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-trial',label:"この判断を試す",success:"逆元は掛けて法の中の１になる値です。法が素数なら０以外に逆元があります。",run:cryptographyMathTools.observe.run,reference:cryptographyMathTools.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-review":{button:'workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-trial',label:"この判断を試す",success:"各行と元の組を掛けて足します。法５で行列式４は０ではありません。",run:cryptographyMathTools.review.run,reference:cryptographyMathTools.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-apply":{button:'workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-trial',label:"この判断を試す",success:"独立な二つの条件の確率は掛けます。ユークリッド法では余りが０になる直前の除数が最大公約数です。",run:cryptographyMathTools.apply.run,reference:cryptographyMathTools.apply.reference,draw:drawNoticeLogicTable},

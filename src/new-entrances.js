@@ -1,3 +1,4 @@
+import {primeAndCurveBasics} from "./workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js";
 import {cryptographyMathTools} from "./workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing.js";
 import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
 import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
@@ -14077,6 +14078,14 @@ export const newEntrances={
    {...scenario("法５で３倍した結果を元に戻すには、何を掛けますか？",cryptographyMathTools.observe.choices,[cryptographyMathTools.observe.answer],"法５の積の余り"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-observe"},
    {...scenario("法５で、(3,1) を『一つ目は二つを足す、二つ目はもとの一つ目』で混ぜるとどうなりますか？",cryptographyMathTools.review.choices,[cryptographyMathTools.review.answer],"小さい有限体の行列"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-review"},
    {...scenario("二つの独立な公平さいの目がともに１になる確率と、最大公約数を求める手順はどれですか？",cryptographyMathTools.apply.choices,[cryptographyMathTools.apply.answer],"確率の積と余りの手順"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-apply"},
+  ]},
+ 'workshop-compare-small-primes-and-curve-points-used-in-public-key-systems':{region:'workshop',title:"素数で作る数と、曲線の点を足してできる数を比べよう",goal:"小さな数で、積を作ること、素数の性質と曲線の点の動きを照合します。",person:'lira',
+  endingAlt:"工房には、５と11の札を使う計算と、17種類の目盛り上で曲線の点を扱う計算があります。どちらも計算の根拠を確かめます。",
+  intro:"工房には、５と11の札を使う計算と、17種類の目盛り上で曲線の点を扱う計算があります。どちらも計算の根拠を確かめます。",
+  lesson:"公開鍵暗号には、素数を用いて合成数を作る方式や、素体上の曲線で点の加法を使う方式があります。手順の確認に使う小さな数と、実用方式の安全性を支える規模・前提は区別します。",
+  scenarios:[
+   {...scenario("二つの素数の積を使う方式では、何を確認できますか？",primeAndCurveBasics.observe.choices,[primeAndCurveBasics.observe.answer],"小さい数の模型"),operationTrial:"fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-observe"},
+   {...scenario("法17で、(5,1) が曲線の点だと確かめる計算はどれですか？",primeAndCurveBasics.review.choices,[primeAndCurveBasics.review.answer],"曲線 y² = x³ + 2x + 2 の両辺"),operationTrial:"fpl-workshop-compare-small-primes-and-curve-points-used-in-public-key-systems-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
