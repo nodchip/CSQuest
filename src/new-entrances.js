@@ -1,3 +1,4 @@
+import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
 import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
 import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
@@ -14431,6 +14432,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作った道具と保管庫で、どの弱点をまず確認しますか？",infrastructureDataExposure.observe.choices,[infrastructureDataExposure.observe.answer],"二つの別の開示"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe"},
    {...scenario("修正後に何を確認すれば、軽減の根拠になりますか？",infrastructureDataExposure.review.choices,[infrastructureDataExposure.review.answer],"確認する範囲"),operationTrial:"fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-review"},
+  ]},
+ 'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits':{region:'workshop',title:"港の写しを別の場所で開き、いつまでの記録が戻るか確かめよう",goal:"保管・復元・消す期限を決め、二つの目標と実際に戻る記録を照合します。",person:'lira',
+  endingAlt:"港は写しを別の保管庫に置きます。停止が起きても、失う記録は最大６時間分、受付は45分以内に戻すと決めました。",
+  intro:"港は写しを別の保管庫に置きます。停止が起きても、失う記録は最大６時間分、受付は45分以内に戻すと決めました。",
+  lesson:"バックアップは必要な時点の記録を別に保管し、復元の時間と戻る範囲を実際に確かめます。収集、保存の期限、権限、預け先と事故時の通知も含めて管理します。",
+  scenarios:[
+   {...scenario("13時に止まり、８時の写しから33分で戻しました。二つの目標を満たしますか？",restoreBackupPolicy.observe.choices,[restoreBackupPolicy.observe.answer],"港の復旧訓練"),operationTrial:"fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-observe"},
+   {...scenario("データベースの写しを実際に開くと、元と件数が違いました。何を記録しますか？",restoreBackupPolicy.review.choices,[restoreBackupPolicy.review.answer],"写しの照合と保管"),operationTrial:"fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
 import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
 import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
@@ -6097,6 +6098,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-observe":{button:'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-trial',label:"この判断を試す",success:"記録をどの時点まで戻せるかと、どれだけ早く受付を再開できるかを分けます。",run:restoreBackupPolicy.observe.run,reference:restoreBackupPolicy.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-review":{button:'workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-trial',label:"この判断を試す",success:"写した時点と元の台帳の現在を比べます。保管が目的を外れて広がらない仕組みも要ります。",run:restoreBackupPolicy.review.run,reference:restoreBackupPolicy.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-observe":{button:'workshop-reduce-data-exposure-in-program-logs-and-database-exports-trial',label:"この判断を試す",success:"別の境界に置かれた記録は、それぞれ出さない・限る・検査する場所を決めます。",run:infrastructureDataExposure.observe.run,reference:infrastructureDataExposure.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-reduce-data-exposure-in-program-logs-and-database-exports-review":{button:'workshop-reduce-data-exposure-in-program-logs-and-database-exports-trial',label:"この判断を試す",success:"必要な操作と余分な開示の有無、以前に出た記録を照合します。",run:infrastructureDataExposure.review.run,reference:infrastructureDataExposure.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-observe":{button:'workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-trial',label:"この判断を試す",success:"同じ目標を、組織、課題、対象システムの順で具体化します。",run:harborPolicyLevels.observe.run,reference:harborPolicyLevels.observe.reference,draw:drawNoticeLogicTable},

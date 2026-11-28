@@ -3232,12 +3232,12 @@ SEC-Governance:トピック:KA Core:2,SEC,SEC-Governance,トピック,KA Core,2,
 SEC-Governance:トピック:KA Core:3,SEC,SEC-Governance,トピック,KA Core,3,機密性・完全性・可用性・説明責任・真正性・信頼性の管理,検証済み,６性質を対象と観測に対応づけ、正常・拒否・停止の根拠を選ぶ,coverage-sec-governance.md,11,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:4,SEC,SEC-Governance,トピック,KA Core,4,組織・課題・システム別の方針,検証済み,全体の原則、モバイル持出しなど共通課題、個別システムの権限・期限と例外の管理を比較,coverage-sec-governance.md,12,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:5,SEC,SEC-Governance,トピック,KA Core,5,基盤のリスクの特定・軽減,検証済み,資産と基盤の構成を調べ、ログ・権限・書き出しと保管の弱い場所を軽減,coverage-sec-governance.md,13,原典照合結果は監査記録参照
-SEC-Governance:トピック:KA Core:6,SEC,SEC-Governance,トピック,KA Core,6,データ収集・バックアップ・保存期間・クラウド・通知,部分,181・353のバックアップと復旧、1269の架空クラウド委託、1270の架空の通知方針。保存期間や実法令は未評価。,coverage-sec-governance.md,14,原典照合結果は監査記録参照
+SEC-Governance:トピック:KA Core:6,SEC,SEC-Governance,トピック,KA Core,6,データ収集・バックアップ・保存期間・クラウド・通知,検証済み,収集、写しと保存期間、クラウドの扱い、事故通知を一つの資産の経路に置く,coverage-sec-governance.md,14,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:1,SEC,SEC-Governance,学習成果,KA Core,1,重要資産とその保護を説明,ゲーム内の代替評価を検証済み,必要なサービスの優先順位と、影響に対する個別の保護を選択,coverage-sec-governance.md,20,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:2,SEC,SEC-Governance,学習成果,KA Core,2,ガバナンス・管理・対策を例で区別,ゲーム内の代替評価を検証済み,評議会の方針、係の運用管理、技術的な保護の三種類を場面と対応づける,coverage-sec-governance.md,21,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:3,SEC,SEC-Governance,学習成果,KA Core,3,脅威を軽減する技術対策の説明・実装,ゲーム内の代替評価を検証済み,現在の役による更新、監査記録、失敗時の古い案内の部品を選択して、許可と拒否の結果を照合,coverage-sec-governance.md,22,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:4,SEC,SEC-Governance,学習成果,KA Core,4,プログラム・DB の漏えいリスクの特定・評価,ゲーム内の代替評価を検証済み,出力の個人情報とDBの広い閲覧、集計からの推論を別々に評価して対策を選ぶ,coverage-sec-governance.md,23,原典照合結果は監査記録参照
-SEC-Governance:学習成果:KA Core:5,SEC,SEC-Governance,学習成果,KA Core,5,方針に沿うバックアップ戦略の設計・実装,部分,353で固定の配置・訓練と目標を比較。実際の設計・実装は未評価。,coverage-sec-governance.md,24,原典照合結果は監査記録参照
+SEC-Governance:学習成果:KA Core:5,SEC,SEC-Governance,学習成果,KA Core,5,方針に沿うバックアップ戦略の設計・実装,ゲーム内の代替評価を検証済み,保護した写し、復元試験、RPOとRTOの数値、SQLiteを別ファイルへ復元した３行・２行の差を選ぶ,coverage-sec-governance.md,24,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:6,SEC,SEC-Governance,学習成果,KA Core,6,法的要件に基づく漏えい通知方針の議論・実施,部分,1270で架空の期限と初報・補足を操作。実法令、実際の通知や自由な議論は未評価。,coverage-sec-governance.md,25,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:7,SEC,SEC-Governance,学習成果,KA Core,7,クラウド委託のリスクと利点,部分,1269で２契約の担当、設定・控え・停止を比較。実サービス、契約や一般のリスクは未評価。,coverage-sec-governance.md,26,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:1,SEC,SEC-SEP,トピック,CS Core,1,プライバシーの原則と実践,検証済み,目的限定、最小化、通知・閲覧、保存と廃棄を選択,coverage-sec-sep.md,9,原典照合結果は監査記録参照
