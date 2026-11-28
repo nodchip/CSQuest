@@ -1,3 +1,4 @@
+import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
 import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
 import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
@@ -5629,6 +5630,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-condition":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"選んだ語を次の入力に足し、その続きの条件付き確率を使います。",run:NoticeLanguageSampler.condition.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-choose":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"この分布を二乗して正規化すると最大候補が出やすくなります。下位の確率は残ります。",run:NoticeLanguageSampler.choose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-verify":{button:'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-trial',label:"この判断を試す",success:"下書きと出来事の証拠は別です。東は記録に従い、西は未確認だと伝えます。",run:NoticeLanguageSampler.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-compare":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"同じ種類の数に表せば、違う入力も方向で比べられます。A は文と同じ方向です。",run:ArchiveModalAlignment.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-training":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"対照学習では絵と文の表し方を調整し、対応する組が他の組より近くなるようにします。",run:ArchiveModalAlignment.training.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-missing":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"順位は候補集合の中での近さです。絵を確かめて候補も増やしましょう。",run:ArchiveModalAlignment.missing.run,draw:drawNoticeLogicTable},

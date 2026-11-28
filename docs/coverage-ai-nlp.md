@@ -31,7 +31,7 @@
 | 12a | Non-core | RNN | 検証済み | 状態の再帰更新、入力順、遠い時点への勾配を比較 |
 | 12b | Non-core | Transformer | 検証済み | 因果マスク、softmax attention、位置、複数 head と残差を判定 |
 | 12c | Non-core | 複数モダリティの埋込み | 検証済み | 共通空間、対照学習、コサイン検索と候補集合の限界を判断 |
-| 12d | Non-core | 生成言語モデル | 部分 | 457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。 |
+| 12d | Non-core | 生成言語モデル | 検証済み | 次語の条件、貪欲選択と温度による確率抽選、根拠照合を判断 |
 
 ## 例示学習成果
 
@@ -83,3 +83,5 @@
 操作、検証、評価の範囲は[必要な前の言葉を選んで重ねた](workshop-use-the-right-earlier-words-with-masked-attention-audit.md)を参照。
 
 操作、検証、評価の範囲は[絵と文章の似た特徴を組み合わせた](workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-audit.md)を参照。
+
+操作、検証、評価の範囲は[書かれた知らせを台帳で確かめた](workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-audit.md)を参照。

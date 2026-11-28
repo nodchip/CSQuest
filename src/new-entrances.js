@@ -1,3 +1,4 @@
+import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
 import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
 import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
@@ -10075,6 +10076,15 @@ export const newEntrances={
    {...scenario("「灯のある橋」に近い絵はどちらですか？",ArchiveModalAlignment.compare.choices,[ArchiveModalAlignment.compare.answer],"文章と絵を同じ表に置く"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-compare"},
    {...scenario("二枚の絵と二つの文から何を学びますか？",ArchiveModalAlignment.training.choices,[ArchiveModalAlignment.training.answer],"絵と元の説明で学ぶ"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-training"},
    {...scenario("舟が描かれた候補がないとき、どう答えますか？",ArchiveModalAlignment.missing.choices,[ArchiveModalAlignment.missing.answer],"目録にない物を求められた"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-missing"},
+  ]},
+ 'workshop-choose-how-to-generate-a-notice-and-check-what-it-claims':{region:'workshop',title:"書かれた知らせを台帳で確かめた",goal:"語の選び方を比べ、掲示の内容を実際の記録に合わせてください。",person:'lira',
+  endingAlt:"からくりが出した知らせと実際の通行台帳を見比べる書庫の書記",
+  intro:"書庫のからくりが通行案内の下書きを出します。書記は続き方を試し、書かれた事実を台帳で確かめようとしています。",
+  lesson:"生成言語モデルはそれまでの語を条件に続きを作ります。最大の候補を取るか抽選するかで出力は変わります。自然な文も通行などの事実を述べるときは根拠を確かめます。",
+  scenarios:[
+   {...scenario("「閉じる」が出たら次に何を見ますか？",NoticeLanguageSampler.condition.choices,[NoticeLanguageSampler.condition.answer],"今までの言葉に続く候補"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-condition"},
+   {...scenario("低い温度での抽選と最大値を取る方法はどう違いますか？",NoticeLanguageSampler.choose.choices,[NoticeLanguageSampler.choose.answer],"候補の選び方を比べる"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-choose"},
+   {...scenario("東と西の結果をどう掲示しますか？",NoticeLanguageSampler.verify.choices,[NoticeLanguageSampler.verify.answer],"門の状態を台帳で確かめる"),operationTrial:"fpl-workshop-choose-how-to-generate-a-notice-and-check-what-it-claims-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

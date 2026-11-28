@@ -304,7 +304,7 @@ AI-NLP:トピック:Non-core:12,AI,AI-NLP,トピック,Non-core,12,自然言語�
 AI-NLP:トピック:Non-core:12a,AI,AI-NLP,トピック,Non-core,12a,RNN,検証済み,状態の再帰更新、入力順、遠い時点への勾配を比較,coverage-ai-nlp.md,31,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12b,AI,AI-NLP,トピック,Non-core,12b,Transformer,検証済み,因果マスク、softmax attention、位置、複数 head と残差を判定,coverage-ai-nlp.md,32,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12c,AI,AI-NLP,トピック,Non-core,12c,複数モダリティの埋込み,検証済み,共通空間、対照学習、コサイン検索と候補集合の限界を判断,coverage-ai-nlp.md,33,原典照合結果は監査記録参照
-AI-NLP:トピック:Non-core:12d,AI,AI-NLP,トピック,Non-core,12d,生成言語モデル,部分,457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。,coverage-ai-nlp.md,34,原典照合結果は監査記録参照
+AI-NLP:トピック:Non-core:12d,AI,AI-NLP,トピック,Non-core,12d,生成言語モデル,検証済み,次語の条件、貪欲選択と温度による確率抽選、根拠照合を判断,coverage-ai-nlp.md,34,原典照合結果は監査記録参照
 AI-NLP:学習成果:未記載:1,AI,AI-NLP,学習成果,未記載,1,決定的・確率的文法の比較,ゲーム内の代替評価を検証済み,構文の許否と候補に確率を付ける仕事を、固定の命令と曖昧な文で比較する。,coverage-ai-nlp.md,40,原典照合結果は監査記録参照・区分を要確認
 AI-NLP:学習成果:未記載:2,AI,AI-NLP,学習成果,未記載,2,古典・確率的構文解析を適用等,ゲーム内の代替評価を検証済み,直前の重みなしのCYKと、この重み付きの表で二つの構造を追い、最良と総確率を求める。,coverage-ai-nlp.md,41,原典照合結果は監査記録参照・区分を要確認
 AI-NLP:学習成果:未記載:3,AI,AI-NLP,学習成果,未記載,3,意味表現の難しさを特定,ゲーム内の代替評価を検証済み,複数の構造や範囲、時間関係と断定できない情報を短い文の例から特定する。,coverage-ai-nlp.md,42,原典照合結果は監査記録参照・区分を要確認
