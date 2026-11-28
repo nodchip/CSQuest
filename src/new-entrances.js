@@ -1,3 +1,4 @@
+import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
@@ -6571,6 +6572,16 @@ export const newEntrances={
    {...scenario("追記した記録を戻すには、復旧のしおりをいつ動かしますか？",workshopRecoverTheLastCommittedLedgerTrials.log.choices,[workshopRecoverTheLastCommittedLedgerTrials.log.answer],"新しいしおりが、すでに保存したものを指すようにします。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-log"},
    {...scenario("二つの方式は、どうログを使いますか？",workshopRecoverTheLastCommittedLedgerTrials.compare.choices,[workshopRecoverTheLastCommittedLedgerTrials.compare.answer],"更新の控えを書く場合と、本文そのものを追記する場合を分けます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-compare"},
    {...scenario("途中で止まる場合と、保存する装置が壊れる場合は、どこまで戻せますか？",workshopRecoverTheLastCommittedLedgerTrials.claims.choices,[workshopRecoverTheLastCommittedLedgerTrials.claims.answer],"管理情報、本文、装置全体を分けて考えます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-claims"},
+  ]},
+ 'workshop-read-the-new-ledger-from-across-the-valley':{region:'workshop',title:"谷の向こうの工房から、新しい台帳を読む",goal:"手元の控えと共有先の新しい版を照合しよう。",person:'lira',
+  endingAlt:"谷を渡る橋の両側の工房で、仲間が届いた新しい台帳と手元の写しを比べている。",
+  intro:"二つの工房が、谷の向こうにある一つの書庫を使います。遠くの書庫を開く時間を減らすため控えを持っていますが、向こうで注文を変えたときに古い控えを読み続けることがあります。いつ新しい版を使えるかを確かめましょう。",
+  lesson:"分散ファイルシステムでは、離れた機械から同じ記録を使えます。通信が途切れたり、手元の控えが古くなったりすることがあります。NFSやSMBには控えを使える条件を決める仕組みがあり、更新が見える時点や、複数の人の変更を扱う条件を確認します。",
+  scenarios:[
+   {...scenario("離れた工房で台帳を共用するには、何を決めますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.answer],"通信、手元の控え、別々の人が同時に直した場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-need"},
+   {...scenario("書き手が台帳を閉じてから、読み手が古い版を読むことはありますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.answer],"今持っている参照を使う場合と、開き直す場合を比べます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-open"},
+   {...scenario("NFSとSMBでは、いつ手元の控えを使えますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.answer],"サーバーが控えを許す場合と、他の仕事がその条件を変える場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols"},
+   {...scenario("通信が切れた後に同じ記録を使うには、何を確かめますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.answer],"どんな権限で、どの版へ、どんな変更を行えたか考えます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-partition"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

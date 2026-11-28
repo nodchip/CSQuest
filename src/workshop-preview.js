@@ -1,3 +1,4 @@
+import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
@@ -5291,6 +5292,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-new-ledger-from-across-the-valley-need":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"共用する目的と確認することを選ぶ",success:"遠くの工房でも記録を扱う条件を考えられました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-new-ledger-from-across-the-valley-open":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"開いている記録の版を照合する",success:"どんな時点で新しい版を読めるか分かりました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"二つの方式で許されるキャッシュを比べる",success:"更新の見え方に関係する仕組みを区別しました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-new-ledger-from-across-the-valley-partition":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"再接続後の版と操作の結果を選ぶ",success:"古い記録のまま進めず、現在の状態を確認しました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-the-last-committed-ledger-journal":{button:'workshop-recover-the-last-committed-ledger-trial',label:"更新記録がある場合とない場合の復旧を比べる",success:"確定した更新だけから、台帳と空きを揃えられました。",run:workshopRecoverTheLastCommittedLedgerTrials.journal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-the-last-committed-ledger-log":{button:'workshop-recover-the-last-committed-ledger-trial',label:"本文、対応、しおりの順で確かめる",success:"最後に戻せる版を見つけました。",run:workshopRecoverTheLastCommittedLedgerTrials.log.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-the-last-committed-ledger-compare":{button:'workshop-recover-the-last-committed-ledger-trial',label:"ジャーナリングとログ構造を比べる",success:"ログの役割と、戻す場所を区別できました。",run:workshopRecoverTheLastCommittedLedgerTrials.compare.run,draw:drawNoticeLogicTable},
