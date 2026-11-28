@@ -1,3 +1,4 @@
+import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
@@ -5317,6 +5318,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-the-load-without-wasting-power-load":{button:'workshop-share-the-load-without-wasting-power-trial',label:"ファンインと負荷を見分ける",success:"出力の負荷を分けられました。",run:loadWithoutWastingPower.load.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-load-without-wasting-power-power":{button:'workshop-share-the-load-without-wasting-power-trial',label:"動的電力が変わる理由を選ぶ",success:"電圧と周波数が与える影響を調べました。",run:loadWithoutWastingPower.power.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-load-without-wasting-power-compare":{button:'workshop-share-the-load-without-wasting-power-trial',label:"速さとエネルギーの違いを比べる",success:"並行に動かす台数と、その間の電力を比べられました。",run:loadWithoutWastingPower.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-load-without-wasting-power-decision":{button:'workshop-share-the-load-without-wasting-power-trial',label:"注文に合わせて見直す点を選ぶ",success:"工房の仲間に条件を説明できました。",run:loadWithoutWastingPower.decision.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-until-the-signal-can-arrive-clock":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"各段の所要時間を比べる",success:"使えるクロックの間隔が分かりました。",run:signalCanArrive.clock.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-until-the-signal-can-arrive-distance":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"往復でかかる時間を比べる",success:"往復距離に合った時間を見積もれました。",run:signalCanArrive.distance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wait-until-the-signal-can-arrive-hazard":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"依存する二つの命令の扱いを選ぶ",success:"古い値を読まない計画を選べました。",run:signalCanArrive.hazard.run,draw:drawNoticeLogicTable},

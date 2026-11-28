@@ -1,3 +1,4 @@
+import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
@@ -6857,6 +6858,16 @@ export const newEntrances={
    {...scenario("0.9 m先との往復を8 ns以内にするには、何を見直しますか？",signalCanArrive.distance.choices,[signalCanArrive.distance.answer],"この例の配線では、真空中の光速の60%で進むと仮定します。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-distance"},
    {...scenario("続く命令へ、前の結果をどう届けますか？",signalCanArrive.hazard.choices,[signalCanArrive.hazard.answer],"刻数だけでなく、青に置いた値も比べます。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-hazard"},
    {...scenario("二段に分けると、一件の所要時間と次の受付時刻はどう変わりますか？",signalCanArrive.tradeoff.choices,[signalCanArrive.tradeoff.answer],"同じ仕事が全段を通るまでと、次の仕事が始まるまでを分けます。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-tradeoff"},
+  ]},
+ 'workshop-share-the-load-without-wasting-power':{region:'workshop',title:"受け持つ灯りを分け、使った電力を調べる",goal:"一つの門の負荷を調べ、複数の計算台を使うときの時間とエネルギーを比べよう。",person:'lira',
+  endingAlt:"工房の仲間が複数の灯りを二つの中継器につなぎ、隣に置いた電力計を読み取っている。",
+  intro:"工房の門から遠くの灯りをまとめてつけると、負荷が大きくなります。中継器を選んだら、今度は計算台を複数使うと仕事全体の電力や時間がどう変わるか見ましょう。",
+  lesson:"ファンインは回路への入力数、ファンアウトは出力で駆動する接続先に関係します。出力の負荷が大きいと信号の切り替えに時間がかかります。動的電力は、切り替えの頻度、負荷の容量、電圧などで変わります。仕事全体のエネルギーを求めるには、電力と時間の両方を調べます。",
+  scenarios:[
+   {...scenario("同じ門で四つの灯りを動かすには、どうつなぎますか？",loadWithoutWastingPower.load.choices,[loadWithoutWastingPower.load.answer],"どの出力に何 pFの負荷がかかるかを比べます。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-load"},
+   {...scenario("動的電力は、電圧や周波数を変えるとどう変わりますか？",loadWithoutWastingPower.power.choices,[loadWithoutWastingPower.power.answer],"この例では、負荷20 pFと切り替え率0.25は同じです。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-power"},
+   {...scenario("早く終わる計画は、エネルギーも最も少ないですか？",loadWithoutWastingPower.compare.choices,[loadWithoutWastingPower.compare.answer],"台数ごとに所要時間、電力、エネルギーを見ます。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-compare"},
+   {...scenario("期限とエネルギー上限の両方を満たすには、何を変えますか？",loadWithoutWastingPower.decision.choices,[loadWithoutWastingPower.decision.answer],"長い準備の仕事に期限10 s、上限50 Jが指定されています。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-decision"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
