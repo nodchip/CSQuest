@@ -1,3 +1,4 @@
+import {gameFragmentShaderComparison} from "./workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader.js";
 import {gameProfileTimeAndMemory} from "./workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures.js";
 import {gameMediaRepresentations} from "./workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs.js";
 import {gameRotationRecurrence} from "./workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift.js";
@@ -15036,6 +15037,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("止まる場所を追う仕事、時間を使う場所を見つける仕事、素材の版を残す仕事にどの道具を使いますか？",gameProfileTimeAndMemory.observe.choices,[gameProfileTimeAndMemory.observe.answer],"使う言語、確認と運用"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-observe"},
    {...scenario("CPUのサンプルに、実行した関数の名前が個別には出ませんでした。何を報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
+  ]},
+ 'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader':{region:'workshop',title:"同じ面を、なだらかな色と二段の色で描き比べよう",goal:"頂点を変えずに、画素ごとの色を決める処理を選んで試します。",person:'lira',
+  endingAlt:"工房の看板の形はそのままに、色がなだらかに変わる見た目を、暗い色と明るい色の二段に変えます。",
+  intro:"工房の看板の形はそのままに、色がなだらかに変わる見た目を、暗い色と明るい色の二段に変えます。",
+  lesson:"シェーダーを書き換えると、同じ形のまま画面に出す色を変えられます。頂点や他の設定を揃えて、変えたい効果が出たかを実際の値や表示から確かめます。",
+  scenarios:[
+   {...scenario("形を変えずに色だけを二段にする場合、何を変えますか？",gameFragmentShaderComparison.observe.choices,[gameFragmentShaderComparison.observe.answer],"どの段階で色と形を決めるか"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-observe"},
+   {...scenario("どちらの描画で、暗部と明部を二段の色にしましたか？",gameFragmentShaderComparison.review.choices,[gameFragmentShaderComparison.review.answer],"左右二か所の緑の成分"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
