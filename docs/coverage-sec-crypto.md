@@ -7,7 +7,7 @@
 | 番号 | 区分 | 内容 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
 | 1 | CS Core | アルゴリズム・応用・数学の観点の違い | 検証済み | 前提と根拠、処理手順、実用時の本人確認・鍵管理を別々に調べる |
-| 2 | CS Core | 合同算術・整数論・確率・線形代数・有限体・計算量等 | 部分 | 405・599で合同と因数、611・613で小さい有限体の固定例。数学的基礎の全範囲は未評価。 |
+| 2 | CS Core | 合同算術・整数論・確率・線形代数・有限体・計算量等 | 検証済み | 法５の逆元と線形変換、ユークリッド法の３照合、独立な確率と探索規模の伸びを比較 |
 | 3 | CS Core | 共通鍵と公開鍵の基本 | 部分 | 58・259・260の小さい模型、600の AES-GCM。体系的比較と鍵管理は未評価。 |
 | 4 | CS Core | 共通鍵・公開鍵暗号、ハッシュ、メッセージ認証 | 部分 | 600・601で AES-GCM、SHA-256、HMAC、602で署名を実計算。一般の安全な運用は未評価。 |
 | 5 | CS Core | シフト・置換・転置等の古典暗号 | 部分 | 426で６印のシフトと候補探索、991・992で４列の転置・全24通りの比較と既知の鍵による復号。一般の古典暗号と解析は未評価。 |
@@ -65,3 +65,5 @@
 依頼1271は [NIST の GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final)と [Web Crypto の暗号化](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt)を参照し、公開された固定鍵・印と１バイトの実験で AES-CTR と AES-GCM の改ざん・再送への反応を比較する。`tests/crypto-mode-compare.test.js` は Node の Web Crypto で実際の復号・拒否・再送を検査する。CTR に別の認証を組み合わせる方式、鍵と印の安全な管理、本人確認、再送防止、一般の安全性は評価しない。
 
 操作、検証、評価の範囲は[封印の決まりを調べられるようにし、鍵は別に守ろう](workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-audit.md)を参照。
+
+操作、検証、評価の範囲は[封印の計算で、余りと行列と確率を使い分けよう](workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-audit.md)を参照。

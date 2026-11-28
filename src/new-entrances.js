@@ -1,3 +1,4 @@
+import {cryptographyMathTools} from "./workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing.js";
 import {cryptographyThreeViews} from "./workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key.js";
 import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
 import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
@@ -14067,6 +14068,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("工房が暗号を採用するとき、三つの観点は何を調べますか？",cryptographyThreeViews.observe.choices,[cryptographyThreeViews.observe.answer],"根拠、手順、使い方"),operationTrial:"fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-observe"},
    {...scenario("公開された封印の決まりと、工房だけが知る新案があります。何を使いますか？",cryptographyThreeViews.review.choices,[cryptographyThreeViews.review.answer],"秘密にするものと検証"),operationTrial:"fpl-workshop-choose-a-published-cryptographic-design-and-manage-the-secret-key-review"},
+  ]},
+ 'workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing':{region:'workshop',title:"封印の計算で、余りと行列と確率を使い分けよう",goal:"小さな数で、余り、逆元、有限体、確率、計算量を照合します。",person:'lira',
+  endingAlt:"環の目盛り、振り方が互いに影響しない二つのさい、二つの数を混ぜる表があります。工房は計算が戻せる条件と、どんな作業が増えるかを考えます。",
+  intro:"環の目盛り、振り方が互いに影響しない二つのさい、二つの数を混ぜる表があります。工房は計算が戻せる条件と、どんな作業が増えるかを考えます。",
+  lesson:"暗号に使う計算では、余りで数を扱い、有限体では０以外の値で割ることができます。行列、独立な確率、入力が大きくなったときの計算量は、それぞれ別の判断に使います。",
+  scenarios:[
+   {...scenario("法５で３倍した結果を元に戻すには、何を掛けますか？",cryptographyMathTools.observe.choices,[cryptographyMathTools.observe.answer],"法５の積の余り"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-observe"},
+   {...scenario("法５で、(3,1) を『一つ目は二つを足す、二つ目はもとの一つ目』で混ぜるとどうなりますか？",cryptographyMathTools.review.choices,[cryptographyMathTools.review.answer],"小さい有限体の行列"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-review"},
+   {...scenario("二つの独立な公平さいの目がともに１になる確率と、最大公約数を求める手順はどれですか？",cryptographyMathTools.apply.choices,[cryptographyMathTools.apply.answer],"確率の積と余りの手順"),operationTrial:"fpl-workshop-use-modular-arithmetic-and-compare-independent-events-and-matrix-mixing-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

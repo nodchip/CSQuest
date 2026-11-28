@@ -3129,7 +3129,7 @@ SEC-Coding:学習成果:KA Core:14,SEC,SEC-Coding,学習成果,KA Core,14,静的
 SEC-Coding:学習成果:KA Core:15,SEC,SEC-Coding,学習成果,KA Core,15,マルウェアを評価・除去,ゲーム内の代替評価を検証済み,記録を確認して隔離し、正常と確認した状態へ復元する選択を行う,coverage-sec-coding.md,45,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:16,SEC,SEC-Coding,学習成果,KA Core,16,ランサムウェアの予防策を実装,ゲーム内の代替評価を検証済み,更新・権限の分離と定期の復元点検を組み、確認済みの写しからの復旧を選ぶ,coverage-sec-coding.md,46,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:1,SEC,SEC-Crypto,トピック,CS Core,1,アルゴリズム・応用・数学の観点の違い,検証済み,前提と根拠、処理手順、実用時の本人確認・鍵管理を別々に調べる,coverage-sec-crypto.md,9,原典照合結果は監査記録参照
-SEC-Crypto:トピック:CS Core:2,SEC,SEC-Crypto,トピック,CS Core,2,合同算術・整数論・確率・線形代数・有限体・計算量等,部分,405・599で合同と因数、611・613で小さい有限体の固定例。数学的基礎の全範囲は未評価。,coverage-sec-crypto.md,10,原典照合結果は監査記録参照
+SEC-Crypto:トピック:CS Core:2,SEC,SEC-Crypto,トピック,CS Core,2,合同算術・整数論・確率・線形代数・有限体・計算量等,検証済み,法５の逆元と線形変換、ユークリッド法の３照合、独立な確率と探索規模の伸びを比較,coverage-sec-crypto.md,10,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:3,SEC,SEC-Crypto,トピック,CS Core,3,共通鍵と公開鍵の基本,部分,58・259・260の小さい模型、600の AES-GCM。体系的比較と鍵管理は未評価。,coverage-sec-crypto.md,11,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:4,SEC,SEC-Crypto,トピック,CS Core,4,共通鍵・公開鍵暗号、ハッシュ、メッセージ認証,部分,600・601で AES-GCM、SHA-256、HMAC、602で署名を実計算。一般の安全な運用は未評価。,coverage-sec-crypto.md,12,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:5,SEC,SEC-Crypto,トピック,CS Core,5,シフト・置換・転置等の古典暗号,部分,426で６印のシフトと候補探索、991・992で４列の転置・全24通りの比較と既知の鍵による復号。一般の古典暗号と解析は未評価。,coverage-sec-crypto.md,13,原典照合結果は監査記録参照
