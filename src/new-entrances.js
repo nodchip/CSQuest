@@ -1,3 +1,4 @@
+import {integratedHumanCenteredRouteProject} from "./workshop-integrate-traveler-feedback-and-testing-into-a-route-project.js";
 import {routeVoiceInterfaceClarification} from "./workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback.js";
 import {creativeTileDraftsAndUndo} from "./workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring.js";
 import {fabricationAnd3dPrintingPlan} from "./workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part.js";
@@ -12636,6 +12637,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("行き先の候補が二つある場合、どのように本人に確認しますか？",routeVoiceInterfaceClarification.observe.choices,[routeVoiceInterfaceClarification.observe.answer],"聞いたときの固定された候補"),operationTrial:"fpl-workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback-observe"},
    {...scenario("認識が違ったり声が使えなかったりする場合、どう戻りますか？",routeVoiceInterfaceClarification.review.choices,[routeVoiceInterfaceClarification.review.answer],"変な案内から戻る場合"),operationTrial:"fpl-workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback-review"},
+  ]},
+ 'workshop-integrate-traveler-feedback-and-testing-into-a-route-project':{region:'workshop',title:"道案内を計画し、使う人の試験から見直そう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"道が急に閉じたときの案内を作ります。工房は利用場面の調査、試作品の評価、次の変更を同じ計画に入れます。",
+  intro:"道が急に閉じたときの案内を作ります。工房は利用場面の調査、試作品の評価、次の変更を同じ計画に入れます。",
+  lesson:"利用者中心の設計は、使う人と場面を理解し、試作を作り、使った結果から繰り返し直します。複数の条件で同じ成果を得られる設計にし、情報の到達と運用後にも使えることを確かめます。",
+  scenarios:[
+   {...scenario("設計を進める間に、使う人とどの作業を行いますか？",integratedHumanCenteredRouteProject.observe.choices,[integratedHumanCenteredRouteProject.observe.answer],"計画に入れる作業"),operationTrial:"fpl-workshop-integrate-traveler-feedback-and-testing-into-a-route-project-observe"},
+   {...scenario("明るさと更新で困った記録を、次の案と試験にどう入れますか？",integratedHumanCenteredRouteProject.review.choices,[integratedHumanCenteredRouteProject.review.answer],"試作品で見つかったこと"),operationTrial:"fpl-workshop-integrate-traveler-feedback-and-testing-into-a-route-project-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
