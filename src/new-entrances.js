@@ -1,3 +1,4 @@
+import {compareAnalysisAndFaultIsolationTools} from "./workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools.js";
 import {limitsOfSafetyAndNumericValidation} from "./workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results.js";
 import {domainSpecificLatencyAndEventOrderTests} from "./workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains.js";
 import {trackAReproducibleReservationDefect} from "./workshop-record-a-repeatable-reservation-defect-and-verify-its-fix.js";
@@ -13410,6 +13411,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("模型で安全に関する条件を試した後、どの確認が必要かどう判断しますか？",limitsOfSafetyAndNumericValidation.observe.choices,[limitsOfSafetyAndNumericValidation.observe.answer],"模型の制御の試験"),operationTrial:"fpl-workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results-observe"},
    {...scenario("小数の計算と不明な値を、どんな基準で検査しますか？",limitsOfSafetyAndNumericValidation.review.choices,[limitsOfSafetyAndNumericValidation.review.answer],"数値を比較する三つの例"),operationTrial:"fpl-workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results-review"},
+  ]},
+ 'workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools':{region:'workshop',title:"動かさず分かること、通った道、失敗を限られた場所で調べる方法を比べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房に短い予約の道具が届きました。コードを調べる道具と実際に動かす道具を組み合わせます。",
+  intro:"工房に短い予約の道具が届きました。コードを調べる道具と実際に動かす道具を組み合わせます。",
+  lesson:"静的解析は実行しないで性質を調べ、コードカバレッジは通った範囲を数えます。動的解析は実行中の条件と結果を見ます。試験の失敗が広がらない仕組みを用意し、各方法で分かることを分けます。",
+  scenarios:[
+   {...scenario("三つの道具でどんな種類の根拠を得ますか？",compareAnalysisAndFaultIsolationTools.observe.choices,[compareAnalysisAndFaultIsolationTools.observe.answer],"三つの検査の記録"),operationTrial:"fpl-workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools-observe"},
+   {...scenario("実行時の失敗を検出しても、何を別に確かめますか？",compareAnalysisAndFaultIsolationTools.review.choices,[compareAnalysisAndFaultIsolationTools.review.answer],"失敗の影響を閉じ込める"),operationTrial:"fpl-workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
