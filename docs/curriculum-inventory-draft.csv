@@ -2025,7 +2025,7 @@ HCI-Design:トピック:KA Core:6b,HCI,HCI-Design,トピック,KA Core,6b,GUI,�
 HCI-Design:トピック:KA Core:6c,HCI,HCI-Design,トピック,KA Core,6c,コントローラ,検証済み,左右と動作の対応、入力から結果の確認を選択,coverage-hci-design.md,35,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:6d,HCI,HCI-Design,トピック,KA Core,6d,触覚,検証済み,振動の合図と、振動不能・使いづらさに対応する別の出力を区別,coverage-hci-design.md,36,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:6e,HCI,HCI-Design,トピック,KA Core,6e,ハードウェア設計,検証済み,入力部品、制御部と異なる出力のはたらき・試験を分類,coverage-hci-design.md,37,原典照合結果は監査記録参照
-HCI-Design:トピック:KA Core:6f,HCI,HCI-Design,トピック,KA Core,6f,エラー処理,部分,287 は取消しと状態表示の固定例。一般のエラー設計は未評価。,coverage-hci-design.md,38,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:6f,HCI,HCI-Design,トピック,KA Core,6f,エラー処理,検証済み,場所と意図の確認、未送信の表示、取り消しと訂正の範囲を比較,coverage-hci-design.md,38,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:7,HCI,HCI-Design,トピック,KA Core,7,視覚 UI 設計,部分,色・配置・ゲシュタルト原則は子を参照。一般の視覚設計は未評価。,coverage-hci-design.md,39,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:KA Core:7a,HCI,HCI-Design,トピック,KA Core,7a,色,部分,22 は色以外の手がかりを追加。色の設計全般は未評価。,coverage-hci-design.md,40,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:7b,HCI,HCI-Design,トピック,KA Core,7b,配置,部分,825 で札と箱の距離を変更し対応を比較。一般のレイアウトや実利用者は未評価。,coverage-hci-design.md,41,原典照合結果は監査記録参照

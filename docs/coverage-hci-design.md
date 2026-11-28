@@ -35,7 +35,7 @@
 | 6c | KA Core | コントローラ | 検証済み | 左右と動作の対応、入力から結果の確認を選択 |
 | 6d | KA Core | 触覚 | 検証済み | 振動の合図と、振動不能・使いづらさに対応する別の出力を区別 |
 | 6e | KA Core | ハードウェア設計 | 検証済み | 入力部品、制御部と異なる出力のはたらき・試験を分類 |
-| 6f | KA Core | エラー処理 | 部分 | 287 は取消しと状態表示の固定例。一般のエラー設計は未評価。 |
+| 6f | KA Core | エラー処理 | 検証済み | 場所と意図の確認、未送信の表示、取り消しと訂正の範囲を比較 |
 | 7 | KA Core | 視覚 UI 設計 | 部分 | 色・配置・ゲシュタルト原則は子を参照。一般の視覚設計は未評価。 |
 | 7a | KA Core | 色 | 部分 | 22 は色以外の手がかりを追加。色の設計全般は未評価。 |
 | 7b | KA Core | 配置 | 部分 | 825 で札と箱の距離を変更し対応を比較。一般のレイアウトや実利用者は未評価。 |
@@ -106,3 +106,5 @@
 操作、検証、評価の範囲は[声、ボタン、画面で道を選ぶとき、周りに何が伝わるかを比べよう](workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-audit.md)を参照。
 
 操作、検証、評価の範囲は[押す、判断する、知らせる部品を分けて、返事を選ぼう](workshop-design-a-controller-and-redundant-feedback-for-a-guide-device-audit.md)を参照。
+
+操作、検証、評価の範囲は[間違った門の案内を直し、何を取り消したか分かるようにしよう](workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo-audit.md)を参照。

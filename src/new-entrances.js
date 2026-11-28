@@ -1,3 +1,4 @@
+import {recoverAnErroneousRouteNotice} from "./workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo.js";
 import {guideControllerTactileHardware} from "./workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js";
 import {routeCounterInputOutputPrivacy} from "./workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter.js";
 import {doubleDiamondFestivalDesign} from "./workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js";
@@ -12573,6 +12574,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("右を選ぶと右の案内が出るように、部品をどう確かめますか？",guideControllerTactileHardware.observe.choices,[guideControllerTactileHardware.observe.answer],"手元の装置の構成"),operationTrial:"fpl-workshop-design-a-controller-and-redundant-feedback-for-a-guide-device-observe"},
    {...scenario("振動に対応していない装置では、どのように同じ結果を確認しますか？",guideControllerTactileHardware.review.choices,[guideControllerTactileHardware.review.answer],"返事の方法を決める"),operationTrial:"fpl-workshop-design-a-controller-and-redundant-feedback-for-a-guide-device-review"},
+  ]},
+ 'workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo':{region:'workshop',title:"間違った門の案内を直し、何を取り消したか分かるようにしよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"門番が東門の知らせを直そうとして、西門の札を選びました。取り消しや確認が必要な操作を調べます。",
+  intro:"門番が東門の知らせを直そうとして、西門の札を選びました。取り消しや確認が必要な操作を調べます。",
+  lesson:"エラー処理は、誤操作の予防、発生した事実の説明、元に戻す方法や安全な再試行を扱います。公開済みの内容は取り消しだけでは届いた相手の知識を戻せません。必要な訂正の到達も確認します。",
+  scenarios:[
+   {...scenario("間違った案内を広めないように、どこで何を確かめ、どう戻せるようにしますか？",recoverAnErroneousRouteNotice.observe.choices,[recoverAnErroneousRouteNotice.observe.answer],"どこから戻れるか"),operationTrial:"fpl-workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo-observe"},
+   {...scenario("途中で失敗した時に、どんな情報と次の操作を出しますか？",recoverAnErroneousRouteNotice.review.choices,[recoverAnErroneousRouteNotice.review.answer],"使う人の次の操作"),operationTrial:"fpl-workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
