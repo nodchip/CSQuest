@@ -1,3 +1,4 @@
+import {interactiveSurveyPlot} from "./workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.js";
 import {interactiveAnalysisAndDataPipeline} from "./workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline.js";
 import {interactivePartitionedSql} from "./workshop-combine-large-query-partitions-by-count-and-sum-in-a-repeatable-interactive-analysis.js";
 import {notebookExecutionAndState} from "./workshop-sort-a-notebook-cell-and-reproduce-its-result-after-restarting-the-kernel.js";
@@ -15144,6 +15145,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("まだ何が違うか分からない場合と、毎朝同じ範囲を配る場合に、どの方法を使いますか？",interactiveAnalysisAndDataPipeline.observe.choices,[interactiveAnalysisAndDataPipeline.observe.answer],"探索と繰り返し"),operationTrial:"fpl-workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline-observe"},
    {...scenario("次の日に同じ形式のはずの入力に、数が入っていない列がありました。表をどう出しますか？",interactiveAnalysisAndDataPipeline.review.choices,[interactiveAnalysisAndDataPipeline.review.answer],"決めた手順と例外"),operationTrial:"fpl-workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline-review"},
+  ]},
+ 'workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset':{region:'workshop',title:"遅れた回数と割合を切り替え、どの港が多いか確かめよう",goal:"同じ記録から二種類の値を出して並べ、質問に合う表示を選びます。",person:'lira',
+  endingAlt:"工房には東・西・南で運航した便と、遅れた便の記録があります。遅れた件数だけ見ると一つの答えですが、便の数を考えると変わります。",
+  intro:"工房には東・西・南で運航した便と、遅れた便の記録があります。遅れた件数だけ見ると一つの答えですが、便の数を考えると変わります。",
+  lesson:"対話的な図では、同じデータを別の数え方で見られます。件数と割合で答えが変わる場合は、単位、範囲と、比率を求める元の数を示します。",
+  scenarios:[
+   {...scenario("遅れた便の数が最も多い港と、割合が最も高い港は同じですか？",interactiveSurveyPlot.observe.choices,[interactiveSurveyPlot.observe.answer],"港ごとの運航と遅れ"),operationTrial:"fpl-workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset-observe"},
+   {...scenario("二つの図を切り替えるとき、見る人へ何を表示しますか？",interactiveSurveyPlot.review.choices,[interactiveSurveyPlot.review.answer],"同じデータと違う見方"),operationTrial:"fpl-workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
