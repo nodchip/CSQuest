@@ -1,3 +1,4 @@
+import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
@@ -6769,6 +6770,16 @@ export const newEntrances={
    {...scenario("工房で使うカーネルに関係する修正は、どんな情報で確認しますか？",workshopCheckThePublicRepairNoticeTrials.evidence.choices,[workshopCheckThePublicRepairNoticeTrials.evidence.answer],"配布元の知らせと、実際に動く版を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-evidence"},
    {...scenario("まだ知られていない問題かもしれないときは、誰に伝えますか？",workshopCheckThePublicRepairNoticeTrials.response.choices,[workshopCheckThePublicRepairNoticeTrials.response.answer],"公開されている情報と、担当する窓口を調べます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-response"},
    {...scenario("公開されていることの長所と、続けるために要る仕事は何ですか？",workshopCheckThePublicRepairNoticeTrials.balance.choices,[workshopCheckThePublicRepairNoticeTrials.balance.answer],"調べる人、確認、使う人への配布を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-balance"},
+  ]},
+ 'workshop-maintain-the-host-and-each-guest':{region:'workshop',title:"工房の土台も、中で動く仕事場も別々に保守する",goal:"Linuxの公開の歴史をたどり、ホストとゲストの更新を確認しよう。",person:'lira',
+  endingAlt:"工房で仲間が大きな作業場の土台と、その中の小さな仕事場を別々に点検している。",
+  intro:"別の工房でも、ここで使う土台の設計を調べられるようになりました。公開された設計を使うと何が広がり、土台と中の仕事場はどう保守するのでしょうか。",
+  lesson:"Linuxでは初期のソースが公開され、配布の条件を見直した歴史があります。カーネルを利用する配布元は、構成や更新をそれぞれ管理します。LinuxをホストOSとして使う場合と、ゲストOSとして動かす場合には、異なる更新と確認が必要です。",
+  scenarios:[
+   {...scenario("GNU計画の告知、Linuxの初期の公開、配布条件の見直しは、どの順に起きましたか？",workshopMaintainTheHostAndEachGuestTrials.timeline.choices,[workshopMaintainTheHostAndEachGuestTrials.timeline.answer],"公開された資料が、それぞれ何を述べているかを見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-timeline"},
+   {...scenario("公開したカーネルを複数の配布元が使うと、何ができますか？",workshopMaintainTheHostAndEachGuestTrials.distribution.choices,[workshopMaintainTheHostAndEachGuestTrials.distribution.answer],"変更を検査できることと、使用する版を管理することを分けます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-distribution"},
+   {...scenario("Linuxをホストに使うとき、どんな仕事を受け持ちますか？",workshopMaintainTheHostAndEachGuestTrials.host.choices,[workshopMaintainTheHostAndEachGuestTrials.host.answer],"実機の資源と、ゲストが動く条件を確認します。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-host"},
+   {...scenario("Linuxのゲストを更新すると、どこで変化を確かめますか？",workshopMaintainTheHostAndEachGuestTrials.guest.choices,[workshopMaintainTheHostAndEachGuestTrials.guest.answer],"ゲストの版、実際の仕事、ホストの版を別々に見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-guest"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

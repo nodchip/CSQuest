@@ -1,3 +1,4 @@
+import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
@@ -5309,6 +5310,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-maintain-the-host-and-each-guest-timeline":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"LinuxとGNUに関する資料を照らし合わせる",success:"公開と配布条件の変化を追えました。",run:workshopMaintainTheHostAndEachGuestTrials.timeline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-maintain-the-host-and-each-guest-distribution":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"公開による開発と配布の役割を選ぶ",success:"公開した設計を活かす仕事を分けられました。",run:workshopMaintainTheHostAndEachGuestTrials.distribution.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-maintain-the-host-and-each-guest-host":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"ホストが受け持つ資源を確認する",success:"実機の管理と個別の作業を分けられました。",run:workshopMaintainTheHostAndEachGuestTrials.host.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-maintain-the-host-and-each-guest-guest":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"どの環境に必要な修正かを選ぶ",success:"工房ごとの更新を間違えずに確認できました。",run:workshopMaintainTheHostAndEachGuestTrials.guest.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-public-repair-notice-visible":{button:'workshop-check-the-public-repair-notice-trial',label:"調べる機会と修正の手順を分ける",success:"公開された情報で確かめられることを整理しました。",run:workshopCheckThePublicRepairNoticeTrials.visible.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-public-repair-notice-evidence":{button:'workshop-check-the-public-repair-notice-trial',label:"報告、修正、動いている版を照合する",success:"必要な更新が工房へ届いたかを確かめました。",run:workshopCheckThePublicRepairNoticeTrials.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-public-repair-notice-response":{button:'workshop-check-the-public-repair-notice-trial',label:"情報を知らせる相手と内容を選ぶ",success:"保守の担当が確認できる形にしました。",run:workshopCheckThePublicRepairNoticeTrials.response.run,draw:drawNoticeLogicTable},

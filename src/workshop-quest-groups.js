@@ -57,9 +57,10 @@ const groups=[
  {id:'make-the-archive-reliable',title:"書庫の仕組みを組み合わせる",quests:['workshop-open-different-shelves-through-one-place','workshop-save-an-older-version-in-a-separate-place','workshop-use-the-right-view-of-a-file','workshop-recover-the-last-committed-ledger','workshop-read-the-new-ledger-from-across-the-valley','workshop-keep-the-spare-ledger-encrypted','workshop-restore-the-archive-from-a-checked-copy']},
  {id:'share-one-machine-with-many-workrooms',title:"一つの機械を、別々の工房で使う",quests:['workshop-give-each-workroom-the-power-it-needs','workshop-align-two-maps-before-opening-a-box','workshop-make-a-workroom-inside-a-workroom','workshop-run-the-same-plan-with-different-tools','workshop-measure-what-the-virtual-workroom-adds','workshop-keep-the-host-and-each-guest-protected','workshop-choose-who-runs-the-virtual-machine']},
  {id:'keep-the-workshop-running-through-trouble',title:"道具が止まっても仕事を続ける",quests:['workshop-keep-the-harbor-lights-available','workshop-rebuild-one-missing-shelf','workshop-send-the-same-order-without-doubling-it','workshop-check-the-memory-before-the-next-error','workshop-check-the-catalog-before-reopening','workshop-restore-the-record-and-resume-safely','workshop-restart-only-the-stalled-work']},
- {id:'choose-how-to-maintain-the-workshops-tools',title:"工房の道具を長く使うために",quests:['workshop-check-the-public-repair-notice']},
+ {id:'choose-how-to-maintain-the-workshops-tools',title:"工房の道具を長く使うために",quests:['workshop-check-the-public-repair-notice','workshop-maintain-the-host-and-each-guest']},
 ];
 const prerequisites={
+ 'workshop-maintain-the-host-and-each-guest':["workshop-check-the-public-repair-notice"],
  'workshop-check-the-public-repair-notice':["workshop-restart-only-the-stalled-work"],
  'workshop-restart-only-the-stalled-work':["workshop-restore-the-record-and-resume-safely"],
  'workshop-restore-the-record-and-resume-safely':["workshop-check-the-catalog-before-reopening"],
