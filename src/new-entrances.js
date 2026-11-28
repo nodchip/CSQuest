@@ -1,3 +1,4 @@
+import {inspectThreeUsabilityHeuristics} from "./workshop-inspect-a-notice-prototype-with-three-usability-heuristics.js";
 import {checkResearchReviewBeforeRecruiting} from "./workshop-check-the-rules-before-recruiting-travelers-for-a-study.js";
 import {estimateInclusiveDesignReturn} from "./workshop-calculate-the-cost-and-benefits-of-more-accessible-directions.js";
 import {historicalDesignBiasEvidence} from "./workshop-trace-historical-exclusion-to-choices-in-data-and-media-design.js";
@@ -12375,6 +12376,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("この工房では、募集前に誰に何を確認しますか？",checkResearchReviewBeforeRecruiting.observe.choices,[checkResearchReviewBeforeRecruiting.observe.answer],"記録を始める前の手続"),operationTrial:"fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-observe"},
    {...scenario("録音を追加すると、何を再確認しますか？",checkResearchReviewBeforeRecruiting.review.choices,[checkResearchReviewBeforeRecruiting.review.answer],"承認後の予定変更"),operationTrial:"fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-review"},
+  ]},
+ 'workshop-inspect-a-notice-prototype-with-three-usability-heuristics':{region:'workshop',title:"三つの使いやすさの原則で、試作の問題を見つけよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"門の掲示の試作を少人数で点検します。どの画面で何が起きたかを原則に結びつけ、直して試す点を記録します。",
+  intro:"門の掲示の試作を少人数で点検します。どの画面で何が起きたかを原則に結びつけ、直して試す点を記録します。",
+  lesson:"ヒューリスティック評価では、専門家などが使いやすさの原則を手がかりに試作品を点検して、状況と問題を記録します。状態が見えるか、誤りを防いだり回復したりできるか、利用者の言葉で説明しているかを確かめ、利用者による評価で補います。",
+  scenarios:[
+   {...scenario("試用時の三つの出来事は、それぞれどの原則に関係しますか？",inspectThreeUsabilityHeuristics.observe.choices,[inspectThreeUsabilityHeuristics.observe.answer],"評価者が見つけた箇所"),operationTrial:"fpl-workshop-inspect-a-notice-prototype-with-three-usability-heuristics-observe"},
+   {...scenario("評価者の点検から、どうやって次の試行に進みますか？",inspectThreeUsabilityHeuristics.review.choices,[inspectThreeUsabilityHeuristics.review.answer],"別の担当も評価する場合"),operationTrial:"fpl-workshop-inspect-a-notice-prototype-with-three-usability-heuristics-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

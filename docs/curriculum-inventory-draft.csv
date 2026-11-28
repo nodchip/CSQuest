@@ -2059,7 +2059,7 @@ HCI-Evaluation:トピック:KA Core:2b,HCI,HCI-Evaluation,トピック,KA Core,2
 HCI-Evaluation:トピック:KA Core:2c,HCI,HCI-Evaluation,トピック,KA Core,2c,混合的方法,検証済み,発話と観察を時間の測定とは別の架空の回で記録し、到着の割合と発言を合わせて解釈する。,coverage-hci-evaluation.md,16,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2d,HCI,HCI-Evaluation,トピック,KA Core,2d,報告書やペルソナ等の提示要件,検証済み,対象と方法、所見と根拠、範囲と次の変更を報告に含め、観察した目的や状況から利用者の代表像を選ぶ。,coverage-hci-evaluation.md,17,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2e,HCI,HCI-Evaluation,トピック,KA Core,2e,利用者中心の試験,検証済み,実際に操作できる二つの試作に対し、選ぶ札を教えず、届け物と行き先を伝える課題を選ぶ。,coverage-hci-evaluation.md,18,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:2f,HCI,HCI-Evaluation,トピック,KA Core,2f,ヒューリスティック評価,部分,534 は３原則で架空の試作品を点検。実評価者や全原則は未評価。,coverage-hci-evaluation.md,19,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:2f,HCI,HCI-Evaluation,トピック,KA Core,2f,ヒューリスティック評価,検証済み,見つけた問題と原則、問題の重みづけ、利用者試験との違いを判定,coverage-hci-evaluation.md,19,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2g,HCI,HCI-Evaluation,トピック,KA Core,2g,標本や一般化等の課題,検証済み,各４人の小標本の結論を限定し、案内への慣れや操作方法が異なる参加者の観察を次に選ぶ。,coverage-hci-evaluation.md,20,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:3,HCI,HCI-Evaluation,トピック,KA Core,3,研究の計画,部分,目的・仮説・承認・事前登録・参加者割当は子を参照。一般の研究計画と実施は未評価。,coverage-hci-evaluation.md,21,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:KA Core:3a,HCI,HCI-Evaluation,トピック,KA Core,3a,調査目的の設定,検証済み,案内を初めて利用する人が目的地を見つけられるかを、時間内かつ助けなしの到着で確かめる。,coverage-hci-evaluation.md,22,原典照合結果は監査記録参照
