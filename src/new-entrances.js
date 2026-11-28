@@ -1,3 +1,4 @@
+import {functionalFerryPassRequirements} from "./workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement.js";
 import {modernIdeFacilitiesForReservationWork} from "./workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor.js";
 import {integrateRequirementsDiagramsAndTools} from "./workshop-link-a-requirement-a-design-diagram-and-a-test-result.js";
 import {componentSemverAndLockfile} from "./workshop-check-a-version-range-and-a-lockfile-before-updating-a-component.js";
@@ -12861,6 +12862,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("処理を止めて見た三つの値から、次の動作をどう読みますか？",modernIdeFacilitiesForReservationWork.observe.choices,[modernIdeFacilitiesForReservationWork.observe.answer],"デバッガーで止めた例"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-observe"},
    {...scenario("道具の提案や名前の変更を受けたら、何を検索してどの結果を試しますか？",modernIdeFacilitiesForReservationWork.review.choices,[modernIdeFacilitiesForReservationWork.review.answer],"チームの道具の中で使う機能"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-review"},
+  ]},
+ 'workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement':{region:'workshop',title:"渡し舟の受付で、誰が何をできるようにするか決めよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"船に乗りたい旅人は、空きがある便を選びたいそうです。組合は旅人の目的から、道具が行うことを具体的にします。",
+  intro:"船に乗りたい旅人は、空きがある便を選びたいそうです。組合は旅人の目的から、道具が行うことを具体的にします。",
+  lesson:"機能要件は、道具がどの条件でどんな動作をするかを示します。利用者の立場と目的を出発点に、作業の正しい結果と例外を決め、設計・実装・試験と対応づけます。",
+  scenarios:[
+   {...scenario("旅人の話を、通常と満員で確認できる用件にどう整理しますか？",functionalFerryPassRequirements.observe.choices,[functionalFerryPassRequirements.observe.answer],"機能を伝える記録"),operationTrial:"fpl-workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement-observe"},
+   {...scenario("実装した動作と、満たす約束をどう照合しますか？",functionalFerryPassRequirements.review.choices,[functionalFerryPassRequirements.review.answer],"設計と実装への引継ぎ"),operationTrial:"fpl-workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

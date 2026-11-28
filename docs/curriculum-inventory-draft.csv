@@ -2945,8 +2945,8 @@ SE-Reliability:学習成果:Non-core:4,SE,SE-Reliability,学習成果,Non-core,4
 SE-Reliability:学習成果:Non-core:5,SE,SE-Reliability,学習成果,Non-core,5,指定の信頼性を達成する構成,部分,238で固定の障害条件に対応する構成を選択。数値要件の保証は未評価。,coverage-se-reliability.md,30,原典照合結果は監査記録参照
 SE-Reliability:学習成果:Non-core:6,SE,SE-Reliability,学習成果,Non-core,6,冗長化による障害許容,部分,238・240で二系統と多数決の固定例。一般の設計は未評価。,coverage-se-reliability.md,31,原典照合結果は監査記録参照
 SE-Reliability:学習成果:Non-core:7,SE,SE-Reliability,学習成果,Non-core,7,単一障害点の特定,部分,238で共通配電盤と別経路を比較。実システムは未評価。,coverage-se-reliability.md,32,原典照合結果は監査記録参照
-SE-Requirements:トピック:KA Core:1a,SE,SE-Requirements,トピック,KA Core,1a,機能要件を文書化・構造化,部分,87で固定発言を機能として分類し、２つの事情から利用者物語の下書きを組み立てる。自由な文書化は未評価。,coverage-se-requirements.md,11,原典照合結果は監査記録参照
-SE-Requirements:トピック:KA Core:1b,SE,SE-Requirements,トピック,KA Core,1b,記述方法による設計・実装への支援,部分,87で固定要件から必要・禁止・未規定の振る舞いを分類。一般の設計への適用は未評価。,coverage-se-requirements.md,12,原典照合結果は監査記録参照
+SE-Requirements:トピック:KA Core:1a,SE,SE-Requirements,トピック,KA Core,1a,機能要件を文書化・構造化,検証済み,立場と目的、条件、正常・例外、期待結果を選ぶ,coverage-se-requirements.md,11,原典照合結果は監査記録参照
+SE-Requirements:トピック:KA Core:1b,SE,SE-Requirements,トピック,KA Core,1b,記述方法による設計・実装への支援,検証済み,要件F-1/F-2の実装の担当・受入試験を結ぶ,coverage-se-requirements.md,12,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:1c,SE,SE-Requirements,トピック,KA Core,1c,特定の記述方法の長所・短所,未照合,関連依頼との対応は未確認。,coverage-se-requirements.md,13,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:2,SE,SE-Requirements,トピック,KA Core,2,整合性・妥当性・完全性・実現可能性,部分,87で曖昧な速度と閲覧範囲の食い違いを扱う。一般の検証は未評価。,coverage-se-requirements.md,14,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:3a,SE,SE-Requirements,トピック,KA Core,3a,利用者・管理者等の要件源,部分,87で４人の架空の発言を読む。実際の関係者調査は未評価。,coverage-se-requirements.md,15,原典照合結果は監査記録参照
