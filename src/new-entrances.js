@@ -1,3 +1,4 @@
+import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
 import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
 import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
@@ -10155,6 +10156,15 @@ export const newEntrances={
    {...scenario("三つの案内の特徴をどう使いますか？",WorkshopNavigationChoices.compare.choices,[WorkshopNavigationChoices.compare.answer],"同じ道に三つの案内を使う"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-compare"},
    {...scenario("平均の費用を小さくするにはどちらの道を取りますか？",WorkshopNavigationChoices.risk.choices,[WorkshopNavigationChoices.risk.answer],"近道と遠回りを確かめる"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-risk"},
    {...scenario("乾いた日と霧の日には、何を変えますか？",WorkshopNavigationChoices.change.choices,[WorkshopNavigationChoices.change.answer],"二つの状況が変更された"),operationTrial:"fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-change"},
+  ]},
+ 'workshop-place-a-two-joint-arm-and-hold-a-fragile-jar':{region:'workshop',title:"腕の曲げ方と壺を支える力を決めた",goal:"腕にとれる姿勢と、壺を壊さず支える指の力を選んでください。",person:'lira',
+  endingAlt:"二つに曲がる木の腕が柔らかい指で壺を支え、職人がもう一つの姿勢を見比べる様子",
+  intro:"棚の脇から小さな壺を取ります。手先が壺に届いても、腕が棚にぶつかったり、指の力が弱すぎて壺が滑ったりします。",
+  lesson:"順運動学は関節の角度から手先を求め、逆運動学は目標から角度の候補を探します。把持では、候補の姿勢で周りに当たらないかと、品が滑らず壊れない力かを確かめます。",
+  scenarios:[
+   {...scenario("どの角度から同じ手先の位置になりますか？",WorkshopArmAndGrip.forward.choices,[WorkshopArmAndGrip.forward.answer],"長さ１ずつの腕を二つ曲げる"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-forward"},
+   {...scenario("棚を避けて壺を取るにはどの姿勢を選びますか？",WorkshopArmAndGrip.inverse.choices,[WorkshopArmAndGrip.inverse.answer],"手先の位置から曲げ方を選ぶ"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-inverse"},
+   {...scenario("壺を滑らせず壊さない力はどれですか？",WorkshopArmAndGrip.grip.choices,[WorkshopArmAndGrip.grip.answer],"左右の指で垂直な壺を支える"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-grip"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

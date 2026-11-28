@@ -1,3 +1,4 @@
+import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
 import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
 import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
 import {CourierUncertainSensors} from "./workshop-tell-measurement-noise-from-a-slip-before-moving.js";
@@ -5637,6 +5638,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-forward":{button:'workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-trial',label:"この判断を試す",success:"順運動学では肩から順に各腕の向きを足し、手先の位置を求めます。この表では同じ位置に二つの姿勢が届きます。",run:WorkshopArmAndGrip.forward.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-inverse":{button:'workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-trial',label:"この判断を試す",success:"手先から角度を探す逆運動学のあと、別に衝突を確かめます。届かない場合は機体を移すなど条件を変えます。",run:WorkshopArmAndGrip.inverse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-grip":{button:'workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-trial',label:"この判断を試す",success:"摩擦係数は両方 1/2 なので、二つの摩擦の上限を足すと押す力と同じです。ここでは滑らない条件と壊さない条件を両方満たします。",run:WorkshopArmAndGrip.grip.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-compare":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"三方式は必要な情報と優先するものが違います。箱で止まる反応、歩数、危険を含む費用を分けて使えます。",run:WorkshopNavigationChoices.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-risk":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"確率に応じた追加費用は 8×1/2＝4、近道は合計 5 です。短さと平均の費用が逆転します。",run:WorkshopNavigationChoices.risk.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-change":{button:'workshop-choose-between-reflex-shortest-route-and-expected-travel-cost-trial',label:"この判断を試す",success:"危険のない短い経路と、状況が分からない経路では使える情報が違います。観測を取り直すと計画を更新できます。",run:WorkshopNavigationChoices.change.run,draw:drawNoticeLogicTable},
