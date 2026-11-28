@@ -1,3 +1,4 @@
+import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
 import {combineNoticeChannelsForGroups} from "./workshop-combine-live-and-recorded-notices-with-a-paper-copy.js";
 import {doorNoticeSamplingAndUniversalDesign} from "./workshop-review-a-small-sample-and-design-route-information-for-more-people.js";
 import {interpretRouteSymbolsAcrossCultures} from "./workshop-check-what-a-route-symbol-means-to-each-traveler.js";
@@ -12175,6 +12176,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三人に必要な知らせを届けるには、どの手段を組み合わせますか？",combineNoticeChannelsForGroups.observe.choices,[combineNoticeChannelsForGroups.observe.answer],"知らせを使う三人"),operationTrial:"fpl-workshop-combine-live-and-recorded-notices-with-a-paper-copy-observe"},
    {...scenario("閉鎖の状況が変わったら、古い案内をどう扱いますか？",combineNoticeChannelsForGroups.review.choices,[combineNoticeChannelsForGroups.review.answer],"閉鎖の状況が変わった後"),operationTrial:"fpl-workshop-combine-live-and-recorded-notices-with-a-paper-copy-review"},
+  ]},
+ 'workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages':{region:'workshop',title:"連絡が途切れる場所を見つけ、二つの村の更新をまとめよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"峠の案内は、いくつかの工房を経由して共有しています。連絡路が途切れたときの情報と更新を調べます。",
+  intro:"峠の案内は、いくつかの工房を経由して共有しています。連絡路が途切れたときの情報と更新を調べます。",
+  lesson:"連絡をグラフで表すと、接続が途切れる箇所と残る経路を調べられます。つながりと人の関係の意味を分けます。共同編集では共通の版と差分を共有し、内容が衝突する場合は誰が確かめるかを決めます。",
+  scenarios:[
+   {...scenario("中央の連絡が止まったとき、どの連絡路を足すと届きますか？",relayGraphAndSharedUpdates.observe.choices,[relayGraphAndSharedUpdates.observe.answer],"誰と誰が直接連絡できるか"),operationTrial:"fpl-workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-observe"},
+   {...scenario("接続が戻ったら、別々の修正をどうまとめますか？",relayGraphAndSharedUpdates.review.choices,[relayGraphAndSharedUpdates.review.answer],"接続が戻ったときの２つの編集"),operationTrial:"fpl-workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
