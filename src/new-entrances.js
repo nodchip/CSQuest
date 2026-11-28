@@ -1,3 +1,4 @@
+import {embeddedResourceManagement} from "./workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record.js";
 import {embeddedFixedPrioritySchedule} from "./workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter.js";
 import {endToEndRealTimeBudget} from "./workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget.js";
 import {embeddedAdapterDebugging} from "./workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value.js";
@@ -14891,6 +14892,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同時に出た仕事は周期の短いAを先にし、途中でAが来ればAを先にします。初めの３msは何をしますか？",embeddedFixedPrioritySchedule.observe.choices,[embeddedFixedPrioritySchedule.observe.answer],"固定優先の処理"),operationTrial:"fpl-workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-observe"},
    {...scenario("Aを周期３・実行２、Bを周期４・実行２にした場合と、Aの開始が回ごとに揺れる場合をどう調べますか？",embeddedFixedPrioritySchedule.review.choices,[embeddedFixedPrioritySchedule.review.answer],"詰まることと開始の揺れ"),operationTrial:"fpl-workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter-review"},
+  ]},
+ 'workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record':{region:'workshop',title:"締切のある仕事の時間と記録の置き場所を、先に確保しよう",goal:"時間とメモリを割り当て、共有する時の待ちを考えます。",person:'lira',
+  endingAlt:"模型の急ぐ合図と、後で集計する仕事が、同じ短い記録を扱います。集計で先に場所を使っている時も、合図が長く待たない設計が必要です。",
+  intro:"模型の急ぐ合図と、後で集計する仕事が、同じ短い記録を扱います。集計で先に場所を使っている時も、合図が長く待たない設計が必要です。",
+  lesson:"リアルタイム資源管理では、計算時間とメモリを決め、共有のために待つ時間や資源が足りない場合を確認します。優先順位だけで共有の待ちがなくなるわけではありません。",
+  scenarios:[
+   {...scenario("急ぐ仕事が動く前に、何を用意しますか？",embeddedResourceManagement.observe.choices,[embeddedResourceManagement.observe.answer],"決めた資源の範囲"),operationTrial:"fpl-workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record-observe"},
+   {...scenario("急ぐ仕事が、低い優先の仕事が持つ記録を待っています。ほかの仕事が低い優先の仕事を止めているとき、何を調べますか？",embeddedResourceManagement.review.choices,[embeddedResourceManagement.review.answer],"優先順位と実際の待ち"),operationTrial:"fpl-workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
