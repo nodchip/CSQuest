@@ -467,8 +467,8 @@ AI-SEP:トピック:CS Core:3a,AI,AI-SEP,トピック,CS Core,3a,倫理,検証�
 AI-SEP:トピック:CS Core:3b,AI,AI-SEP,トピック,CS Core,3b,公平性,検証済み,支援の機会、集団別の見逃し率、候補件数との関係を比較,coverage-ai-sep.md,23,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:3c,AI,AI-SEP,トピック,CS Core,3c,信頼と説明可能性,検証済み,加点の寄与と訂正後の点を追い、因果や精度を別扱いにする,coverage-ai-sep.md,24,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:3d,AI,AI-SEP,トピック,CS Core,3d,学習データの利用とプライバシー,検証済み,データの最小化、学習済み出力の情報漏れの可能性、削除範囲を判定,coverage-ai-sep.md,25,原典照合結果は監査記録参照
-AI-SEP:トピック:CS Core:3e,AI,AI-SEP,トピック,CS Core,3e,人の自律性・監督・法規制,部分,689で人の確認と自動選択を比較。法規制や実機の監督は未評価。,coverage-ai-sep.md,26,原典照合結果は監査記録参照
-AI-SEP:トピック:CS Core:3f,AI,AI-SEP,トピック,CS Core,3f,持続可能性,部分,161で仮定した電力と時間を比較。AI の学習・運用全体の影響は未評価。,coverage-ai-sep.md,27,原典照合結果は監査記録参照
+AI-SEP:トピック:CS Core:3e,AI,AI-SEP,トピック,CS Core,3e,人の自律性・監督・法規制,検証済み,人の申し出と判断を残し、高リスク AI の監督を扱う EU 規則の内容を識別,coverage-ai-sep.md,26,原典照合結果は監査記録参照
+AI-SEP:トピック:CS Core:3f,AI,AI-SEP,トピック,CS Core,3f,持続可能性,検証済み,電力・時間・電力量を区別し、比較の機能と運用条件をそろえる,coverage-ai-sep.md,27,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:4,AI,AI-SEP,トピック,KA Core,4,別分野の追加 AI 応用,部分,1042で画像分類の研究結果を比較。異なる分野の実応用を一貫して定式化・評価する範囲は未確認。,coverage-ai-sep.md,28,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:4a,AI,AI-SEP,トピック,KA Core,4a,異なる分野での問題設定と評価,未照合,追加の実応用は未確認。,coverage-ai-sep.md,29,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:KA Core:4a-i,AI,AI-SEP,トピック,KA Core,4a-i,追加応用の仕様不足への対処,未照合,異なる分野の実応用での対処は未確認。,coverage-ai-sep.md,30,原典照合結果は監査記録参照

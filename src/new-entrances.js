@@ -1,3 +1,4 @@
+import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
 import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
 import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
 import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
@@ -10425,6 +10426,15 @@ export const newEntrances={
    {...scenario("件数の予測に必要な記録はどこまでですか？",CouncilTrainingDataPrivacy.purpose.choices,[CouncilTrainingDataPrivacy.purpose.answer],"相談の記録を学習に使うか考える"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-purpose"},
    {...scenario("モデルを共有する前に何を確かめますか？",CouncilTrainingDataPrivacy.release.choices,[CouncilTrainingDataPrivacy.release.answer],"モデルを外に渡す前に確かめる"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-release"},
    {...scenario("元の資料を削除した後、別に何を確認しますか？",CouncilTrainingDataPrivacy.timing.choices,[CouncilTrainingDataPrivacy.timing.answer],"記録を外したいという連絡を受けた"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-timing"},
+  ]},
+ 'workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy':{region:'workshop',title:"人が見直せる運用と、電気を使う量を確かめた",goal:"人が判断を見直す手段を残し、モデルを動かした時間から電力量を比べてください。",person:'lira',
+  endingAlt:"候補の決め方を話し合い、停止の札と電力の記録を確かめる工房の評議会",
+  intro:"評議会は、人を支援する仕掛けをどう監督するかと、運用にどれだけ電気を使うかを調べます。",
+  lesson:"AI を見守る人が役割を果たすには、出力の意味と限界を知り、必要なときに判断を変えたり停止したりできることが大切です。環境への影響は、電力と時間の両方や、繰り返し使う量を含めて考えます。",
+  scenarios:[
+   {...scenario("人の判断を支援する形で、誰に何を残しますか？",CouncilOversightAndEnergy.choice.choices,[CouncilOversightAndEnergy.choice.answer],"人に確認を頼む順番が提案された"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-choice"},
+   {...scenario("監督を任せる人にどんな操作が必要ですか？",CouncilOversightAndEnergy.oversight.choices,[CouncilOversightAndEnergy.oversight.answer],"EU の AI 規則で高リスク AI の監督を扱う条文を読む"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-oversight"},
+   {...scenario("二通りで使った電力量はいくつですか？",CouncilOversightAndEnergy.energy.choices,[CouncilOversightAndEnergy.energy.answer],"下書きの仕掛けが使う電気を比べる"),operationTrial:"fpl-workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy-energy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
