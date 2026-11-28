@@ -1,3 +1,4 @@
+import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
@@ -7451,6 +7452,16 @@ export const newEntrances={
    {...scenario("記録が別の装置の記憶にある時は、何を待ってから使いますか？",tradeOldCopyForCurrent.handoff.choices,[tradeOldCopyForCurrent.handoff.answer],"更新した値が何によってコピー先に届くかを見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-handoff"},
    {...scenario("二人が別の値を書いているのに、どうして持ち主が交代しますか？",tradeOldCopyForCurrent.sharing.choices,[tradeOldCopyForCurrent.sharing.answer],"変数は別でも、同じキャッシュ行に置いていないか見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-sharing"},
    {...scenario("三つの観測を調べる時、同じ対処でよいですか？",tradeOldCopyForCurrent.diagnose.choices,[tradeOldCopyForCurrent.diagnose.answer],"古い写し、失った更新、増えたやり取りを分けます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-diagnose"},
+  ]},
+ 'workshop-send-each-number-through-the-multiply-grid':{region:'workshop',title:"計算台の格子から積が届きました",goal:"格子に数を流して行列の積を作り、どの注文を専用の計算台に預けるか選ぼう。",person:'lira',
+  endingAlt:"職人が二行二列の真鍮の計算台に数の札を送り、隣の汎用の木の作業台と使い分けている。",
+  intro:"四つ並んだ計算台は、近くの台へ数字を送れます。工房でよく使う表の計算を送ってみて、どの注文を専用の台に預けるか決めましょう。",
+  lesson:"機械学習向けの計算器には、行列の積和に特化したものがあります。シストリック配列では、隣へ送りながら値を再利用します。汎用CPUとの使い分けでは、計算時間と合わせて、入力を移す時間、準備の再利用、仕事の大きさと精度を確かめます。",
+  scenarios:[
+   {...scenario("格子の右下は、どんな順番で答えを作りますか？",numberThroughMultiplyGrid.multiply.choices,[numberThroughMultiplyGrid.multiply.answer],"右下は左の表の下の行と、右の表の右の列を組にします。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-multiply"},
+   {...scenario("機械学習向けの道具で、同じ値を何度も外から読む量を減らすにはどうしますか？",numberThroughMultiplyGrid.reuse.choices,[numberThroughMultiplyGrid.reuse.answer],"一つの値がいくつの出力に使われるか見ます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-reuse"},
+   {...scenario("CPUとGPUで、どの結果を確かめればよいですか？",numberThroughMultiplyGrid.compare.choices,[numberThroughMultiplyGrid.compare.answer],"小さい表と、処理するかたまりに端ができる表の記録を読みます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-compare"},
+   {...scenario("どちらの注文を専用の台に預けますか？",numberThroughMultiplyGrid.choice.choices,[numberThroughMultiplyGrid.choice.answer],"計算以外に、準備と転送がかかります。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-choice"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

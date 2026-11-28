@@ -1,3 +1,4 @@
+import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
 import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
@@ -5371,6 +5372,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-each-number-through-the-multiply-grid-multiply":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"格子に値を送り、積を足す",success:"四つの積和器の答えを追えました。",run:numberThroughMultiplyGrid.multiply.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-each-number-through-the-multiply-grid-reuse":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"隣へ値をつなぐ道を選ぶ",success:"隣の台へ値を送り、同じ値を使えました。",run:numberThroughMultiplyGrid.reuse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-each-number-through-the-multiply-grid-compare":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"実際に計算した二つの出力を読む",success:"二つの大きさで全出力を確かめました。",run:numberThroughMultiplyGrid.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-each-number-through-the-multiply-grid-choice":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"注文ごとの合計時間を比べる",success:"注文の大きさに合う計算台を選べました。",run:numberThroughMultiplyGrid.choice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trade-an-old-copy-for-the-current-one-copies":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"四つの操作で写しの状態を見る",success:"更新後の読みで、新しい値を受け取れました。",run:tradeOldCopyForCurrent.copies.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trade-an-old-copy-for-the-current-one-handoff":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"装置間で値を引き継ぐ順を比べる",success:"更新した値を安全な順番で引き継げました。",run:tradeOldCopyForCurrent.handoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trade-an-old-copy-for-the-current-one-sharing":{button:'workshop-trade-an-old-copy-for-the-current-one-trial',label:"同じ行に置く場合と分ける場合を試す",success:"独立した二つの書込みの負担を減らせました。",run:tradeOldCopyForCurrent.sharing.run,draw:drawNoticeLogicTable},
