@@ -1,3 +1,4 @@
+import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
 import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
 import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
@@ -5639,6 +5640,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-adjust-a-joint-for-inertia-and-speed-force":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"この模型では角加速度は回す力を慣性モーメントで割ります。同じ力では、回り方を変えにくい重い荷の値が小さくなります。",run:WorkshopJointDynamics.force.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-adjust-a-joint-for-inertia-and-speed-response":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"目標との差は近づく力を作り、速度の項は動きに逆らって減衰させます。目標に着いても動いていれば負の力が出ます。",run:WorkshopJointDynamics.response.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-adjust-a-joint-for-inertia-and-speed-check":{button:'workshop-adjust-a-joint-for-inertia-and-speed-trial',label:"この判断を試す",success:"モデルと実測を照らし、上限内で動けるか確かめます。命令だけでは実際の関節の位置を確認できません。",run:WorkshopJointDynamics.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-carts-route-and-smooth-its-timing-path":{button:'workshop-keep-a-carts-route-and-smooth-its-timing-trial',label:"この判断を試す",success:"経路は通る場所の並びです。既に棚に重なる線は、そのまま時間だけを変えても衝突を避けられません。",run:CartTrajectoryTiming.path.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-carts-route-and-smooth-its-timing-timing":{button:'workshop-keep-a-carts-route-and-smooth-its-timing-trial',label:"この判断を試す",success:"速さ 1 以下と加速度 2 以下の両方を満たす最短の候補は２秒です。選んだ線に、どの時刻にどこを通るかを付けると軌道になります。",run:CartTrajectoryTiming.timing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-carts-route-and-smooth-its-timing-failure":{button:'workshop-keep-a-carts-route-and-smooth-its-timing-trial',label:"この判断を試す",success:"上限が変われば、実行できる軌道を新たに選びます。３秒の最大加速度は 6÷9＝2/3 です。",run:CartTrajectoryTiming.failure.run,draw:drawNoticeLogicTable},

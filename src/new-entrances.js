@@ -1,3 +1,4 @@
+import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
 import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
 import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
 import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
@@ -10175,6 +10176,15 @@ export const newEntrances={
    {...scenario("どの線を通りますか？",CartTrajectoryTiming.path.choices,[CartTrajectoryTiming.path.answer],"ぶつからない通り道を選びます。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-path"},
    {...scenario("出発と到着で止まり、途中の上限も守る最短候補は何秒ですか？",CartTrajectoryTiming.timing.choices,[CartTrajectoryTiming.timing.answer],"最大の速さは 1 以下、加速度の大きさは 2 以下です。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-timing"},
    {...scenario("加速度の上限だけが下がったら、どう変えますか？",CartTrajectoryTiming.failure.choices,[CartTrajectoryTiming.failure.answer],"通常と重い品の上限を比べてください。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-failure"},
+  ]},
+ 'workshop-adjust-a-joint-for-inertia-and-speed':{region:'workshop',title:"関節の重さと速さに合わせて力を調整した",goal:"慣性の差と速度を使う制御を比べ、力が足りないときの見直し方を決めてください。",person:'lira',
+  endingAlt:"重さの違う荷台を比べて、回転する関節の力を測る工房の見習い",
+  intro:"荷の重さが変わった日に、腕の関節が遅く動き、止まりたい位置も通りすぎました。",
+  lesson:"関節の動力学は、駆動力に対して姿勢や速さがどう変わるかを扱います。角度の誤差と速さを使う制御は、目標へ向かう力と動きを弱める力を作れます。",
+  scenarios:[
+   {...scenario("回り始める速さの変化はそれぞれどれくらいですか？",WorkshopJointDynamics.force.choices,[WorkshopJointDynamics.force.answer],"同じ回す力を二つの荷に加える"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-force"},
+   {...scenario("三つの状態でどの方向にどれだけ力を加えますか？",WorkshopJointDynamics.response.choices,[WorkshopJointDynamics.response.answer],"ねらいに近づく関節を調整する"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-response"},
+   {...scenario("重い荷を載せたとき、どう試運転しますか？",WorkshopJointDynamics.check.choices,[WorkshopJointDynamics.check.answer],"新しい荷で試運転する"),operationTrial:"fpl-workshop-adjust-a-joint-for-inertia-and-speed-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

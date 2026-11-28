@@ -367,7 +367,7 @@ AI-Robotics:トピック:Non-core:7,AI,AI-Robotics,トピック,Non-core,7,移�
 AI-Robotics:トピック:Non-core:8,AI,AI-Robotics,トピック,Non-core,8,順・逆運動学,検証済み,二関節の順運動学を計算し、同じ位置の複数解と到達不能を判定,coverage-ai-robotics.md,22,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:9,AI,AI-Robotics,トピック,Non-core,9,経路計画・軌道最適化,検証済み,衝突しない経路を絞り、時間を変えて速度・加速度を制約とする最短候補を選ぶ,coverage-ai-robotics.md,23,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:10,AI,AI-Robotics,トピック,Non-core,10,操作と把持,検証済み,二接触の摩擦の合計と押力の上限を両方確認する,coverage-ai-robotics.md,24,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:11,AI,AI-Robotics,トピック,Non-core,11,関節制御・動力学,部分,395で一定制動力と質量による停止距離を比較。関節制御と一般の動力学は未評価。,coverage-ai-robotics.md,25,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:11,AI,AI-Robotics,トピック,Non-core,11,関節制御・動力学,検証済み,一軸の慣性と角加速度、位置・速度フィードバック、トルク飽和を判定,coverage-ai-robotics.md,25,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:12,AI,AI-Robotics,トピック,Non-core,12,視覚に基づく制御,部分,1146で５マスの画像上の灯りを観察し、移動と再観察で中央に合わせる。実画像の処理、連続制御と実機は未評価。,coverage-ai-robotics.md,26,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:13,AI,AI-Robotics,トピック,Non-core,13,複数ロボットの協調,部分,548で２主体の格子移動と待避を操作。実ロボットの観測・協調は未評価。,coverage-ai-robotics.md,27,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:14,AI,AI-Robotics,トピック,Non-core,14,人とロボットの相互作用,部分,1273・1276で距離と会話の固定例。実機や実利用者との協働は未評価。,coverage-ai-robotics.md,28,原典照合結果は監査記録参照・親子重複候補
