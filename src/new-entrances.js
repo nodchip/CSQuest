@@ -1,3 +1,4 @@
+import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
 import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
@@ -9047,6 +9048,15 @@ export const newEntrances={
    {...scenario("最初の表の三つは、上から順にどんな増え方ですか？",paradeGrowthFamilyCases.threeHeavier.choices,[paradeGrowthFamilyCases.threeHeavier.answer],"祭りの三つの作業で候補を数える"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-threeHeavier"},
    {...scenario("二つの整列について、表の仕事から何が分かりますか？",paradeGrowthFamilyCases.smallerFamilies.choices,[paradeGrowthFamilyCases.smallerFamilies.answer],"書庫で出た他の増え方を対応づける"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-smallerFamilies"},
    {...scenario("行列の参加者が一人増えると、すべての行列順を挙げる作業はどう変わりますか？",paradeGrowthFamilyCases.bigger.choices,[paradeGrowthFamilyCases.bigger.answer],"人数や道をさらに増やしたときの見通し"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-bigger"},
+  ]},
+ 'workshop-shorten-a-lookup-through-the-orchard':{region:'workshop',title:"果樹園の札を短い枝で探せるようになりました",goal:"札を探す経路の長さを比べ、基礎の手順で何が回数を決めるか選びましょう。",person:'lira',
+  endingAlt:"果樹園の職人たちが、高さの異なる二本の木の枝を見比べています。",
+  intro:"果樹園で札の値を比べながら、左か右に移る索引を作りました。片側に続く木と左右の深さをそろえた木を、ほかの探し方と比べます。",
+  lesson:"二分探索木では各節で片方の枝を選び、訪問する札の数は木の高さに従います。複数の枝を歩く探索では訪問する頂点と辺も数えます。",
+  scenarios:[
+   {...scenario("左右の深さをそろえると、どうして探索を短くできるのですか？",orchardLookupCostsCases.branches.choices,[orchardLookupCostsCases.branches.answer],"15個の札を探索木に並べる"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-branches"},
+   {...scenario("四つのデータの持ち方では、どの条件が仕事を決めますか？",orchardLookupCostsCases.queues.choices,[orchardLookupCostsCases.queues.answer],"基礎の依頼で、数えた操作を取り出す"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-queues"},
+   {...scenario("一つの札を探す仕事と、複数の候補や道を調べる仕事をどう数えますか？",orchardLookupCostsCases.trails.choices,[orchardLookupCostsCases.trails.answer],"すべての交差点に到達する探索と、一つの札を探す操作"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-trails"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

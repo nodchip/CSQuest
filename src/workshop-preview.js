@@ -1,3 +1,4 @@
+import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
 import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
@@ -5528,6 +5529,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-shorten-a-lookup-through-the-orchard-branches":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"値の大小で片方の枝だけを使い、平衡なら長い片寄りができません。",run:orchardLookupCostsCases.branches.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-shorten-a-lookup-through-the-orchard-queues":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"参照の前提と、最悪でどこまでたどるかを考えられました。",run:orchardLookupCostsCases.queues.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-shorten-a-lookup-through-the-orchard-trails":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"目的と、調べる可能性のある部分を基に回数を数えます。",run:orchardLookupCostsCases.trails.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-powers-subsets-and-parade-orders-threeHeavier":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"n³、2ⁿ、n! は、それぞれ候補を数える仕組みが異なります。",run:paradeGrowthFamilyCases.threeHeavier.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-powers-subsets-and-parade-orders-smallerFamilies":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"マージソートは各段の全体の仕事を数え、選択ソートは比較回数の合計を数えます。",run:paradeGrowthFamilyCases.smallerFamilies.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-powers-subsets-and-parade-orders-bigger":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"一人追加すると各行列順に挿入できる位置が n+1 個あります。",run:paradeGrowthFamilyCases.bigger.run,draw:drawNoticeLogicTable},
