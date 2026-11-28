@@ -1,3 +1,4 @@
+import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
 import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
 import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
@@ -10275,6 +10276,15 @@ export const newEntrances={
    {...scenario("四つの線から、どう一つの輪郭を作りますか？",ContourCharmObjects.contour.choices,[ContourCharmObjects.contour.answer],"小さな線をつないで輪郭を作る"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-contour"},
    {...scenario("外寸が同じ二種類をどう区別しますか？",ContourCharmObjects.label.choices,[ContourCharmObjects.label.answer],"外寸が同じ二種類の品を見分ける"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-label"},
    {...scenario("形の手掛かりが失われたときはどうしますか？",ContourCharmObjects.limit.choices,[ContourCharmObjects.limit.answer],"細い部分が見えない画像を読む"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-limit"},
+  ]},
+ 'workshop-track-a-cart-in-two-frames-and-remove-background-motion':{region:'workshop',title:"二枚の像で荷台の動きを追った",goal:"模様を探し、背景と比べ、見えていないときは確かめられたことを分けてください。",person:'lira',
+  endingAlt:"柵の横を動く荷台の三場面を並べ、同じ模様を指差す工房の観察役",
+  intro:"橋の向こうを荷台が通る様子を二枚の像に記録しました。撮る道具の方も少し動き、最後は荷台が柵に隠れました。",
+  lesson:"画像の動きは、前後の像の同じ模様を探すと見積もれます。撮る道具の動きと物体の動きは分け、隠れた物は観測できていないことを記録します。",
+  scenarios:[
+   {...scenario("前の模様は次の画像のどこに移りましたか？",CartFramesAndOcclusion.match.choices,[CartFramesAndOcclusion.match.answer],"次の画像で同じ小さな模様を探す"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-match"},
+   {...scenario("動かない柵を基準にすると荷台はいくつずれましたか？",CartFramesAndOcclusion.background.choices,[CartFramesAndOcclusion.background.answer],"カメラを動かしたとき、背景もずれた"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-background"},
+   {...scenario("荷台が隠れたとき、どう記録しますか？",CartFramesAndOcclusion.hidden.choices,[CartFramesAndOcclusion.hidden.answer],"荷台が柵の後ろに入る"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-hidden"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

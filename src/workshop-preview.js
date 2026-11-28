@@ -1,3 +1,4 @@
+import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
 import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
 import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
@@ -5649,6 +5650,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-match":{button:'workshop-track-a-cart-in-two-frames-and-remove-background-motion-trial',label:"この判断を試す",success:"模様の小区画を動かして比べ、差の合計が小さくなる移動を調べます。",run:CartFramesAndOcclusion.match.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-background":{button:'workshop-track-a-cart-in-two-frames-and-remove-background-motion-trial',label:"この判断を試す",success:"二枚の画像に共通の平行移動を背景から推定し、荷台の見かけの動きから引きます。",run:CartFramesAndOcclusion.background.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-hidden":{button:'workshop-track-a-cart-in-two-frames-and-remove-background-motion-trial',label:"この判断を試す",success:"似た候補がなければ、移動を確かめられていません。予測する場合は予測として残します。",run:CartFramesAndOcclusion.hidden.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-contour":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"線分の端が同じ点なら続けてたどれます。四つが閉じれば、線の集まりを一つの輪郭として扱えます。",run:ContourCharmObjects.contour.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-label":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"領域の画素数と内側の輪郭を特徴にすると同じ外寸でも分類できます。",run:ContourCharmObjects.label.run,draw:drawNoticeLogicTable},
  "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-limit":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"特徴が失われたときは、規則に合う候補だけで確定せず、別の観測と合わせて判断します。",run:ContourCharmObjects.limit.run,draw:drawNoticeLogicTable},
