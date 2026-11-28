@@ -1,3 +1,4 @@
+import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
 import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
 import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
 import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
@@ -9580,6 +9581,15 @@ export const newEntrances={
    {...scenario("霧の状態ごとに鐘と露が独立だと仮定すると、各組の確率はどう作れますか？",fogBayesianGraphCases.factor.choices,[fogBayesianGraphCases.factor.answer],"港の霧Fは鐘Bと露Dの両方に影響する"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-factor"},
    {...scenario("霧を知らない場合でも、鐘と露を独立に扱えますか？",fogBayesianGraphCases.marginal.choices,[fogBayesianGraphCases.marginal.answer],"霧の状態が分からないときの観測"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-marginal"},
    {...scenario("鐘と露の両方があった場合、霧がある確率をどう求めますか？",fogBayesianGraphCases.threeTerms.choices,[fogBayesianGraphCases.threeTerms.answer],"鐘と露の両方を観測して、霧の見込みを更新する"),operationTrial:"fpl-workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause-threeTerms"},
+  ]},
+ 'workshop-follow-three-weather-states-through-two-ferry-days':{region:'workshop',title:"天気の移り変わりから、二日後の見込みを求められました",goal:"三つの天気の遷移から二日後の見込みを求め、分布が変わらないことの意味を選びましょう。",person:'lira',
+  endingAlt:"渡し場の係が、明るい水面と霧、遠くに見える雨雲を岸から確認しています。",
+  intro:"港の渡し場では、今日の天気だけを基に明日の天気の確率を決める模型を使っています。二日後の見込みと、使っても分布が変わらない条件を調べます。",
+  lesson:"マルコフ連鎖は、現在の状態が分かると、次の状態への確率がそれまでの経路に依存しない模型です。定常分布に遷移を適用すると、個別には移り変わっても、分布は変わりません。",
+  scenarios:[
+   {...scenario("晴れの日から、雨に至る経路はありますか？",threeWeatherMarkovCases.steps.choices,[threeWeatherMarkovCases.steps.answer],"港には晴れ、霧、雨の三つの状態がある"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-steps"},
+   {...scenario("晴れから始めて、二日後に雨になる確率はどう求めますか？",threeWeatherMarkovCases.multiply.choices,[threeWeatherMarkovCases.multiply.answer],"晴れから始めた場合の、二日後の見込み"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-multiply"},
+   {...scenario("一回の遷移を適用しても分布が同じとき、何が言えますか？",threeWeatherMarkovCases.stationary.choices,[threeWeatherMarkovCases.stationary.answer],"多くの日の平均が変わらない分布かを確かめる"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-stationary"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
