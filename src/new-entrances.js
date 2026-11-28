@@ -1,3 +1,4 @@
+import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
 import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
 import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
 import {ferryManifestThreatReview} from "./workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js";
@@ -13752,6 +13753,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付係の権限と、判定できないときの動きをどう決めますか？",independentArchiveDefenses.observe.choices,[independentArchiveDefenses.observe.answer],"役割と検査"),operationTrial:"fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-observe"},
    {...scenario("入口の検査が壊れた場合、何を別に備えますか？",independentArchiveDefenses.review.choices,[independentArchiveDefenses.review.answer],"違う役割の制御"),operationTrial:"fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-review"},
+  ]},
+ 'workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit':{region:'workshop',title:"港の受付を、待ち時間と記録の残り方で比べよう",goal:"決められた待ち時間と保存の上限から、使える設計を選びます。",person:'lira',
+  endingAlt:"夕方の港では、旅人を長く待たせずに乗船の確認をする必要があります。名簿を何日残すかによって、困ったときに調べられる範囲も変わります。",
+  intro:"夕方の港では、旅人を長く待たせずに乗船の確認をする必要があります。名簿を何日残すかによって、困ったときに調べられる範囲も変わります。",
+  lesson:"安全性、プライバシー、性能は別の尺度で測ります。どれが必須の上限かを先に決め、負荷を変えた時のもとの測定との違いも確認します。",
+  scenarios:[
+   {...scenario("待ち時間60秒以内、名簿の保存２日以内を両方満たすのはどれですか？",counterTradeoff.observe.choices,[counterTradeoff.observe.answer],"試行の95パーセンタイルと保存日数"),operationTrial:"fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-observe"},
+   {...scenario("人が増えて95パーセンタイルが68秒なら、どう見直しますか？",counterTradeoff.review.choices,[counterTradeoff.review.answer],"変更と確かめる値"),operationTrial:"fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

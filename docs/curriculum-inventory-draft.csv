@@ -3208,7 +3208,7 @@ SEC-Foundations:トピック:CS Core:2,SEC,SEC-Foundations,トピック,CS Core,
 SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,3,脆弱性・脅威・攻撃面・攻撃経路,検証済み,接点、設定の弱さ、影響、守る条件を区別,coverage-sec-foundations.md,11,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,検証済み,観測済みの単一・分散由来の負荷と共有回線を比較し、飽和点ごとの対応を選ぶ,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,検証済み,最小権限、安全な既定値、設計公開、多層防御、接続場所に依存しない認可を選ぶ,coverage-sec-foundations.md,13,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,部分,328で対策枠と架空の影響点、916で復旧の可用性と第三者の受付を比較。実際の性能・プライバシー・費用を含む評価は未対応。,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,検証済み,制約を満たす案を選び、復旧・待ち時間・収集の影響を比較する,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:7,SEC,SEC-Foundations,トピック,CS Core,7,AI が防御・攻撃に与える影響,部分,495で学習札の細工と入力変更、496で多数決の固定例を操作。実際の攻防や AI を使った攻撃能力の一般評価は未対応。,coverage-sec-foundations.md,15,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:8,SEC,SEC-Foundations,トピック,KA Core,8,裁量・強制・役割・属性に基づくアクセス制御,部分,490で２方式による読取り方針の表現を比較。全モデルと実装は未評価。,coverage-sec-foundations.md,16,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:9,SEC,SEC-Foundations,トピック,KA Core,9,セキュリティ制御,検証済み,予防・検出・復旧の制御をそれぞれ失敗状態に対応させる,coverage-sec-foundations.md,17,原典照合結果は監査記録参照
