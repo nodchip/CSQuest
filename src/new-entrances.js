@@ -1,3 +1,4 @@
+import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
 import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
@@ -10645,6 +10646,15 @@ export const newEntrances={
    {...scenario("青を選ぶ確率を上げると、平均報酬はいくつになりますか？",WorkshopPolicyGradient.expect.choices,[WorkshopPolicyGradient.expect.answer],"方策が二つの扉を選ぶ確率を持つ"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-expect"},
    {...scenario("平均報酬を高くするには、どんな方向へ方策を動かしますか？",WorkshopPolicyGradient.gradient.choices,[WorkshopPolicyGradient.gradient.answer],"どの方向へ方策を調整するか"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-gradient"},
    {...scenario("状態が多くなると、網で何を近似できますか？",WorkshopPolicyGradient.deep.choices,[WorkshopPolicyGradient.deep.answer],"画面が何種類もある仕事に取り組む"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-deep"},
+  ]},
+ 'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations':{region:'workshop',title:"実演をまね、同じ動きに二つの理由があると確かめた",goal:"実演の通りに動く方法と、実演を説明する目的から考える方法を使い分けてください。",person:'lira',
+  endingAlt:"壺を持つ師匠の歩き方を見て、濡れた床と日差しの違いを比べる見習い",
+  intro:"師匠は濡れた近道を通らず、大切な壺を日陰の回り道で運びました。見習いは動き方を学び、その理由も知りたいそうです。",
+  lesson:"実演からの行動模倣では、状態に対して取った行動を学びます。逆強化学習では行動を説明する報酬や費用を推定します。一つの動きが複数の目的で説明できる場合は、別の条件で確かめます。",
+  scenarios:[
+   {...scenario("見本から動きを学ぶなら、どう使いますか？",WorkshopDemonstrationRewards.imitate.choices,[WorkshopDemonstrationRewards.imitate.answer],"壺を運ぶ見本が届いた"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-imitate"},
+   {...scenario("二つの目的は同じ見本を説明できますか？",WorkshopDemonstrationRewards.infer.choices,[WorkshopDemonstrationRewards.infer.answer],"同じ実演を説明する二つの目的"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-infer"},
+   {...scenario("理由を見分けるにはどんな実演を見ますか？",WorkshopDemonstrationRewards.compare.choices,[WorkshopDemonstrationRewards.compare.answer],"条件を変えた別の見本を見せてもらう"),operationTrial:"fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

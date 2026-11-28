@@ -1,3 +1,4 @@
+import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
 import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
@@ -5686,6 +5687,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-imitate":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"行動模倣は教え手が取った行動を正解とする学習です。状態の違う例にも使えるか試します。",run:WorkshopDemonstrationRewards.imitate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-infer":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"逆強化学習は、どんな報酬や費用なら実演を説明できるかを考えます。ここでは二つの目的が同じ行動を説明します。",run:WorkshopDemonstrationRewards.infer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-compare":{button:'workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-trial',label:"この判断を試す",success:"候補が異なる予測を出す場面を使うと目的の手掛かりが増えます。推定と本人が伝えた目的も分けます。",run:WorkshopDemonstrationRewards.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-expect":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"方策の確率で重みを付けると4p＋1×(1−p)です。この例ではpが大きいほど平均が増えます。",run:WorkshopPolicyGradient.expect.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-gradient":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"方策勾配は、方策のパラメーターが変わると期待報酬がどちらへ動くかを使います。",run:WorkshopPolicyGradient.gradient.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-deep":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"深層強化学習ではニューラルネットワークで価値や方策を近似できます。別の盤面で学習した行動を評価します。",run:WorkshopPolicyGradient.deep.run,draw:drawNoticeLogicTable},

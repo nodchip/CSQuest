@@ -242,7 +242,7 @@ AI-ML:トピック:Non-core:30b,AI,AI-ML,トピック,Non-core,30b,マルコフ�
 AI-ML:トピック:Non-core:30c,AI,AI-ML,トピック,Non-core,30c,価値反復と方策反復,検証済み,固定したMDPで２回の価値反復と、固定方策の評価・改善を計算,coverage-ai-ml.md,135,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:30d,AI,AI-ML,トピック,Non-core,30d,方策勾配法,検証済み,二行動の確率と期待報酬から方策の上り方向と経験による推定を判断,coverage-ai-ml.md,136,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:30e,AI,AI-ML,トピック,Non-core,30e,深層強化学習,検証済み,多次元状態に対する価値・方策の近似を区別し、別条件の評価を選ぶ,coverage-ai-ml.md,137,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:30f,AI,AI-ML,トピック,Non-core,30f,実演からの学習と逆強化学習,部分,依頼1187で最適行動の実演から有限個の報酬候補を絞る。一般の模倣学習や逆強化学習のアルゴリズムは未評価。,coverage-ai-ml.md,138,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:30f,AI,AI-ML,トピック,Non-core,30f,実演からの学習と逆強化学習,検証済み,状態と行動の模倣、目的の逆推定、複数の費用で同じ実演を説明する曖昧さを判定,coverage-ai-ml.md,138,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:31,AI,AI-ML,トピック,Non-core,31,説明可能・解釈可能な学習,部分,依頼620で境界と最近傍の理由、および単一特徴を変えた予測を比較。一般の説明手法や実利用は未対応,coverage-ai-ml.md,139,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:31a,AI,AI-ML,トピック,Non-core,31a,LIME・Shapley 値等の特徴の重要度,部分,1081で３特徴・固定得点表の全順序と Shapley 値を比較。LIME、実モデルの欠損・相関処理や一般の説明は未評価。,coverage-ai-ml.md,140,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:31b,AI,AI-ML,トピック,Non-core,31b,解釈可能な模型と表現,検証済み,読み取れる木の経路と、表現の情報保存・損失を比較,coverage-ai-ml.md,141,原典照合結果は監査記録参照

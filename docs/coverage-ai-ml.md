@@ -135,7 +135,7 @@
 | 30c | Non-core | 価値反復と方策反復 | 検証済み | 固定したMDPで２回の価値反復と、固定方策の評価・改善を計算 |
 | 30d | Non-core | 方策勾配法 | 検証済み | 二行動の確率と期待報酬から方策の上り方向と経験による推定を判断 |
 | 30e | Non-core | 深層強化学習 | 検証済み | 多次元状態に対する価値・方策の近似を区別し、別条件の評価を選ぶ |
-| 30f | Non-core | 実演からの学習と逆強化学習 | 部分 | 依頼1187で最適行動の実演から有限個の報酬候補を絞る。一般の模倣学習や逆強化学習のアルゴリズムは未評価。 |
+| 30f | Non-core | 実演からの学習と逆強化学習 | 検証済み | 状態と行動の模倣、目的の逆推定、複数の費用で同じ実演を説明する曖昧さを判定 |
 | 31 | Non-core | 説明可能・解釈可能な学習 | 部分 | 依頼620で境界と最近傍の理由、および単一特徴を変えた予測を比較。一般の説明手法や実利用は未対応 |
 | 31a | Non-core | LIME・Shapley 値等の特徴の重要度 | 部分 | 1081で３特徴・固定得点表の全順序と Shapley 値を比較。LIME、実モデルの欠損・相関処理や一般の説明は未評価。 |
 | 31b | Non-core | 解釈可能な模型と表現 | 検証済み | 読み取れる木の経路と、表現の情報保存・損失を比較 |
@@ -259,3 +259,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[先の報酬から価値と運び方を選び直した](workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-audit.md)を参照。
 
 操作、検証、評価の範囲は[報酬が増える方向へ、選ぶ確率を調整した](workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-audit.md)を参照。
+
+操作、検証、評価の範囲は[実演をまね、同じ動きに二つの理由があると確かめた](workshop-copy-a-demonstration-and-test-two-possible-reward-explanations-audit.md)を参照。
