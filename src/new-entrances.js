@@ -1,3 +1,4 @@
+import {evaluateRobotBiasMitigation} from "./workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit.js";
 import {evaluateFairCartDecisions} from "./workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation.js";
 import {designClimateSciencePlay} from "./workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.js";
 import {assessGameCareerAccess} from "./workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress.js";
@@ -15451,6 +15452,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("明るい場所では100回の横断で２回、日陰では20回で５回見落としました。何が分かりますか？",evaluateFairCartDecisions.observe.choices,[evaluateFairCartDecisions.observe.answer],"見落としの記録"),operationTrial:"fpl-workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation-observe"},
    {...scenario("係と住民には、結果と次にすることをどう伝えますか？",evaluateFairCartDecisions.review.choices,[evaluateFairCartDecisions.review.answer],"説明と変更の担当"),operationTrial:"fpl-workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation-review"},
+  ]},
+ 'workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit':{region:'workshop',title:"荷車を改良した後の記録と、公開されたロボットの調査を読もう",goal:"改良前後の分母、残る危険と、別の研究の結果をどこまで使えるかを比べます。",person:'lira',
+  endingAlt:"市場はセンサーを替え、別の日にも明るさで見落としが変わるかを試しました。学院から、別の目的で作られたロボットの判断を調べた研究も届きました。",
+  intro:"市場はセンサーを替え、別の日にも明るさで見落としが変わるかを試しました。学院から、別の目的で作られたロボットの判断を調べた研究も届きました。",
+  lesson:"判断の偏りを減らすには、差が出る条件を調べ、対策の効果と新たな失敗を別の検査で確かめます。公開研究でも、どの方式と環境を調べたかを読み、使う環境で追加の検証をします。",
+  scenarios:[
+   {...scenario("改良前と後を同じ件数で試しました。すぐ運行を広げてよいでしょうか？",evaluateRobotBiasMitigation.observe.choices,[evaluateRobotBiasMitigation.observe.answer],"改良の条件別集計"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-observe"},
+   {...scenario("現物にも使える仕分け方式を、Hundtらが仮想のロボット腕で検査しました。どんな判断ができますか？",evaluateRobotBiasMitigation.review.choices,[evaluateRobotBiasMitigation.review.answer],"公開研究で調べた範囲"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
