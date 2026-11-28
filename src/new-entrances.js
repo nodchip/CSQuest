@@ -1,3 +1,4 @@
+import {ferryKeyManagement} from "./workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification.js";
 import {cryptographicApplicationGoals} from "./workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js";
 import {historicalPuzzleCiphers} from "./workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js";
 import {verifiedCryptographicBlocks} from "./workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash.js";
@@ -14123,6 +14124,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("窓口への通信と、受取人だけに読める手紙の違いは何ですか？",cryptographicApplicationGoals.observe.choices,[cryptographicApplicationGoals.observe.answer],"どこまで保護するか"),operationTrial:"fpl-workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-observe"},
    {...scenario("電子の取引の記録と、投票を守る条件の違いは何ですか？",cryptographicApplicationGoals.review.choices,[cryptographicApplicationGoals.review.answer],"認証、秘密、記録"),operationTrial:"fpl-workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-review"},
+  ]},
+ 'workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification':{region:'workshop',title:"なくした鍵の使用を止め、これから届く手紙を守ろう",goal:"生成・保管・配布・更新・廃棄の役割と、なくした場合の影響を考えます。",person:'lira',
+  endingAlt:"港の工房は、今使う鍵と、古い文書を確認するために必要な情報を分けています。一つの鍵をなくした連絡を受け、使い方を切り替えます。",
+  intro:"港の工房は、今使う鍵と、古い文書を確認するために必要な情報を分けています。一つの鍵をなくした連絡を受け、使い方を切り替えます。",
+  lesson:"鍵は生成、配布、保管、利用、期限、廃棄まで管理します。失った場合は切替と取消を行い、過去の記録は署名した時点と鍵の状態を根拠に扱います。",
+  scenarios:[
+   {...scenario("配る前の新しい鍵を、どのような扱いにしますか？",ferryKeyManagement.observe.choices,[ferryKeyManagement.observe.answer],"使う前に決めること"),operationTrial:"fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-observe"},
+   {...scenario("署名に使う秘密鍵をなくしました。何をしますか？",ferryKeyManagement.review.choices,[ferryKeyManagement.review.answer],"なくした後と過去の記録"),operationTrial:"fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

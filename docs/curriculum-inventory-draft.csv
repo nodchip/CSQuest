@@ -3158,7 +3158,7 @@ SEC-Crypto:学習成果:CS Core:1,SEC,SEC-Crypto,学習成果,CS Core,1,安全�
 SEC-Crypto:学習成果:CS Core:2,SEC,SEC-Crypto,学習成果,CS Core,2,独自暗号を考案する危険を議論,ゲーム内の代替評価を検証済み,独自方式の根拠不足と実装・運用の誤りの可能性を比較する,coverage-sec-crypto.md,41,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:3,SEC,SEC-Crypto,学習成果,CS Core,3,素数の重要性と暗号での利用,ゲーム内の代替評価を検証済み,RSAの素因子と法の準備、曲線の計算で用いる素体を区別し、玩具サイズの限界を選ぶ,coverage-sec-crypto.md,42,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:4,SEC,SEC-Crypto,学習成果,CS Core,4,古典暗号の実装と暗号解析,ゲーム内の代替評価を検証済み,小さいシフトと位置の入替えを選び、繰り返しや長さから候補を照らし合わせる,coverage-sec-crypto.md,43,原典照合結果は監査記録参照
-SEC-Crypto:学習成果:KA Core:5,SEC,SEC-Crypto,学習成果,KA Core,5,鍵の安全な管理を説明,部分,609で鍵の生成・配布・漏えい後の切替えと廃棄の模型。実運用は未評価。,coverage-sec-crypto.md,44,原典照合結果は監査記録参照
+SEC-Crypto:学習成果:KA Core:5,SEC,SEC-Crypto,学習成果,KA Core,5,鍵の安全な管理を説明,ゲーム内の代替評価を検証済み,生成・安全な保管と配布・有効期限・漏えい時の取消と切替、公開検証情報と復号用の旧鍵を比較,coverage-sec-crypto.md,44,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:6,SEC,SEC-Crypto,学習成果,KA Core,6,暗号方式の時間・領域性能を比較,部分,612で限られた入力と端末の Web Crypto 実測・出力長。一般の性能やメモリ使用量は未評価。,coverage-sec-crypto.md,45,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:7,SEC,SEC-Crypto,学習成果,KA Core,7,現代の共通鍵暗号と暗号解析を議論,部分,600・613〜615で AES-GCM と部品の固定例。全体の解析や自由な議論は未評価。,coverage-sec-crypto.md,46,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:8,SEC,SEC-Crypto,学習成果,KA Core,8,現代の公開鍵暗号と暗号解析を議論,部分,259・260の教科書的 RSA と603の ECDH 実験。現代方式全般の解析は未評価。,coverage-sec-crypto.md,47,原典照合結果は監査記録参照
