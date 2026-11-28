@@ -2857,7 +2857,7 @@ SE-Design:トピック:CS Core:1a,SE,SE-Design,トピック,CS Core,1a,抽象の
 SE-Design:トピック:CS Core:1b,SE,SE-Design,トピック,CS Core,1b,関心の分離,検証済み,表示、受付の規則、保存を別の責任へ割当,coverage-se-design.md,12,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1c,SE,SE-Design,トピック,CS Core,1c,情報隠蔽,検証済み,直接編集を公開操作へ置き換え、内部書式を隠す,coverage-se-design.md,13,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1d,SE,SE-Design,トピック,CS Core,1d,結合度・凝集度,検証済み,２案の依存と一緒に変わる理由を分類,coverage-se-design.md,14,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:2a-i,SE,SE-Design,トピック,CS Core,2a-i,トップダウン・層構造,部分,1010で受付・審査・薬棚の層を通る／飛ばす固定例を比較。トップダウン設計全般と実システムは未評価。,coverage-se-design.md,15,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:2a-i,SE,SE-Design,トピック,CS Core,2a-i,トップダウン・層構造,検証済み,全体の予約を表示、規則、保存へ分解し隣接層の依存をたどる,coverage-se-design.md,15,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-ii,SE,SE-Design,トピック,CS Core,2a-ii,データ指向アーキテクチャ,部分,1117でデータ構造と処理を共に考える配置の一例を比較。原典の語の範囲は未定義で、システム全体のアーキテクチャや実性能は未評価。,coverage-se-design.md,16,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-iii,SE,SE-Design,トピック,CS Core,2a-iii,オブジェクト指向の分析・設計,部分,1108で２棚の状態と操作を分け、直接変更・共有状態と比較。一般の分析・設計、実装と並行更新は未評価。,coverage-se-design.md,17,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-iv,SE,SE-Design,トピック,CS Core,2a-iv,イベント駆動設計,部分,92でイベントの登録と待ち行列を操作。一般の設計は未評価。,coverage-se-design.md,18,原典照合結果は監査記録参照
@@ -2882,7 +2882,7 @@ SE-Design:トピック:Non-core:12b,SE,SE-Design,トピック,Non-core,12b,安�
 SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心理的受容性,部分,916で復旧方法と本人・第三者の結果を比較。実利用者の操作や受容性は未評価。,coverage-se-design.md,37,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:13,SE,SE-Design,トピック,Non-core,13,効率・信頼性・使いやすさ等のトレードオフ,部分,680で重複・変更時の不一致と振る舞いを比較。一般の効率・安全性評価は未評価。,coverage-se-design.md,38,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,部分,1010で各模型を操作して３方式に対応づける。一般の設計図・自由な説明は未評価。,coverage-se-design.md,44,原典照合結果は監査記録参照
-SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パラダイムを選び原則の適用を説明,部分,1108で棚ごとの状態と操作による設計を選び、直接変更との違いを振り返る。複数パラダイムの一般的比較や自由な説明は未評価。,coverage-se-design.md,45,原典照合結果は監査記録参照
+SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パラダイムを選び原則の適用を説明,ゲーム内の代替評価を検証済み,３つの目的から層を選択し、責任と依存を固定ケースに適用,coverage-se-design.md,45,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を関心分離・情報隠蔽に沿うよう修正,ゲーム内の代替評価を検証済み,倉庫を直接扱う悪い設計から、規則と境界を保つ設計を選ぶ,coverage-se-design.md,46,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:4,SE,SE-Design,学習成果,CS Core,4,部品間の依存を特定,ゲーム内の代替評価を検証済み,内部形式の変更と操作の約束の変更を区別して影響を特定,coverage-se-design.md,47,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:5,SE,SE-Design,学習成果,KA Core,5,API と不変条件・契約・エラーを設計記録,部分,223で規則と固定試験を比較。実際の設計・文書化は未評価。,coverage-se-design.md,48,原典照合結果は監査記録参照

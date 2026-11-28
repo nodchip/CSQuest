@@ -1,3 +1,4 @@
+import {topDownLayeredFerryService} from "./workshop-decompose-a-ferry-request-from-the-top-into-tested-layers.js";
 import {reservationCouplingAndCohesionDependencies} from "./workshop-trace-dependencies-and-keep-related-reservation-work-together.js";
 import {separateReservationConcernsAndAbstraction} from "./workshop-separate-a-public-reservation-operation-from-its-storage-details.js";
 import {compareFerryWorkEstimatesWithActual} from "./workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js";
@@ -12969,6 +12970,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("倉庫の内部形式を変えたとき、変更はどの部品まで及びますか？",reservationCouplingAndCohesionDependencies.observe.choices,[reservationCouplingAndCohesionDependencies.observe.answer],"部品の依存を比べる"),operationTrial:"fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-observe"},
    {...scenario("関連した仕事をどこへ集めて、他の役割とどう分けますか？",reservationCouplingAndCohesionDependencies.review.choices,[reservationCouplingAndCohesionDependencies.review.answer],"一つの部品に置く仕事"),operationTrial:"fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-review"},
+  ]},
+ 'workshop-decompose-a-ferry-request-from-the-top-into-tested-layers':{region:'workshop',title:"渡し舟の受付を、表から順に小さな仕事へ分けよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"旅人から送られた申し込みを、表示、受付の規則、倉庫の三つで処理します。この工房では、層を飛び越さない方針を決めました。",
+  intro:"旅人から送られた申し込みを、表示、受付の規則、倉庫の三つで処理します。この工房では、層を飛び越さない方針を決めました。",
+  lesson:"トップダウンでは全体の用件を決めて小さな仕事に分けます。層構造は役割と依存の方向を整理する方法です。用途によって、データの配置やイベントを軸にした設計も検討し、必要な条件を試します。",
+  scenarios:[
+   {...scenario("受付の仕事をどの層に割り当て、どの順で通しますか？",topDownLayeredFerryService.observe.choices,[topDownLayeredFerryService.observe.answer],"全体の仕事から分けた層"),operationTrial:"fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-observe"},
+   {...scenario("設計方法をこの問題と別の問題でどう選びますか？",topDownLayeredFerryService.review.choices,[topDownLayeredFerryService.review.answer],"この問題に設計方法を選ぶ"),operationTrial:"fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
