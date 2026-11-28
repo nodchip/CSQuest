@@ -1,3 +1,4 @@
+import {cryptographicApplicationGoals} from "./workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js";
 import {historicalPuzzleCiphers} from "./workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js";
 import {verifiedCryptographicBlocks} from "./workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash.js";
 import {ferrySecretAndPublicKeys} from "./workshop-choose-which-party-holds-the-key-for-a-private-ferry-message.js";
@@ -14114,6 +14115,14 @@ export const newEntrances={
    {...scenario("A→B→C→D→A と、一つ先へずらす決まりで『ABDA』を変えるとどうなりますか？",historicalPuzzleCiphers.observe.choices,[historicalPuzzleCiphers.observe.answer],"文字を置換する"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-observe"},
    {...scenario("『ABDA』の２番と３番を入れ替えると、何が変わりますか？",historicalPuzzleCiphers.review.choices,[historicalPuzzleCiphers.review.answer],"位置を入れ替える"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-review"},
    {...scenario("新しい遊びの用紙は『BCAB』です。一つ先のシフト、位置の入替え、言葉ごとの符号の違いを見分ける手がかりはどれですか？",historicalPuzzleCiphers.apply.choices,[historicalPuzzleCiphers.apply.answer],"小さい規則の照合"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-apply"},
+  ]},
+ 'workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots':{region:'workshop',title:"手紙、取引、投票で、封印がどんな役に立つか考えよう",goal:"何を守るかに合う暗号の道具と、暗号だけでは満たせない条件を選びます。",person:'lira',
+  endingAlt:"港は手紙のやりとりと、新しい道具の登録、集いの投票を準備しています。それぞれ何を隠し、何を確かめるかが違います。",
+  intro:"港は手紙のやりとりと、新しい道具の登録、集いの投票を準備しています。それぞれ何を隠し、何を確かめるかが違います。",
+  lesson:"暗号の応用では、通信の区間、保存された手紙、登録する相手、取引や投票の要件を分けます。一つの封印が生活に必要なすべての条件を満たせるかは、仕組み全体を確かめます。",
+  scenarios:[
+   {...scenario("窓口への通信と、受取人だけに読める手紙の違いは何ですか？",cryptographicApplicationGoals.observe.choices,[cryptographicApplicationGoals.observe.answer],"どこまで保護するか"),operationTrial:"fpl-workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-observe"},
+   {...scenario("電子の取引の記録と、投票を守る条件の違いは何ですか？",cryptographicApplicationGoals.review.choices,[cryptographicApplicationGoals.review.answer],"認証、秘密、記録"),operationTrial:"fpl-workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
