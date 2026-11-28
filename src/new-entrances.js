@@ -1,3 +1,4 @@
+import {failureBudgetAndFaultPrevention} from "./workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors.js";
 import {lifecycleDefectPreventionAndRemoval} from "./workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback.js";
 import {reliabilityTargetsByServicePurpose} from "./workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information.js";
 import {readObservedReliabilityAndAvailability} from "./workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log.js";
@@ -13617,6 +13618,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("誤りが入る段階に合わせ、どんな予防や確認を選びますか？",lifecycleDefectPreventionAndRemoval.observe.choices,[lifecycleDefectPreventionAndRemoval.observe.answer],"三つの段階で見つかったこと"),operationTrial:"fpl-workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback-observe"},
    {...scenario("直した後にどの試験を残し、どこへ結果を戻しますか？",lifecycleDefectPreventionAndRemoval.review.choices,[lifecycleDefectPreventionAndRemoval.review.answer],"修正後に読む記録"),operationTrial:"fpl-workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback-review"},
+  ]},
+ 'workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors':{region:'workshop',title:"失敗を何件まで数えるかと、起きてはいけない誤りを分けよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"道案内の一部では短い停止が許されます。閉鎖を間違って開通と伝える誤りは、同じようには扱えません。",
+  intro:"道案内の一部では短い停止が許されます。閉鎖を間違って開通と伝える誤りは、同じようには扱えません。",
+  lesson:"失敗枠は決めた期間と種類で、許せる失敗の量を示します。重大な誤りは別に予防し、故障しても状態や代替を分かるようにします。有限の試験だけで誤りが将来も無いとは判断できません。",
+  scenarios:[
+   {...scenario("成功目標から決まる失敗枠と、開通を誤って知らせる条件はどう違いますか？",failureBudgetAndFaultPrevention.observe.choices,[failureBudgetAndFaultPrevention.observe.answer],"固定の１万件と成功の目標"),operationTrial:"fpl-workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors-observe"},
+   {...scenario("故障時の振る舞いと誤りの予防を、どう一緒に確かめますか？",failureBudgetAndFaultPrevention.review.choices,[failureBudgetAndFaultPrevention.review.answer],"故障が起きたときの仕組み"),operationTrial:"fpl-workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
