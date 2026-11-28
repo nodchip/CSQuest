@@ -1,3 +1,4 @@
+import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
 import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
 import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
 import {defaultReasoningAndArgumentsCases} from "./workshop-revise-the-bridge-judgment-when-a-new-notice-arrives.js";
@@ -9743,6 +9744,15 @@ export const newEntrances={
    {...scenario("aから届く行き先を変数Yに入れると、どの答えが得られますか？",prologAndAnswerSetCases.unify.choices,[prologAndAnswerSetCases.unify.answer],"道の事実と再帰する規則から、どこへ行けるか調べる"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-unify"},
    {...scenario("制約を加える前に、東西の規則のどの答え集合が得られますか？",prologAndAnswerSetCases.stable.choices,[prologAndAnswerSetCases.stable.answer],"東か西を、片方ずつ選べるという規則を使う"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-stable"},
    {...scenario("閉じた東を選べないという制約を加えると、どの候補が残りますか？",prologAndAnswerSetCases.constraint.choices,[prologAndAnswerSetCases.constraint.answer],"東が通行止めになり、規則に制約を足す"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-constraint"},
+  ]},
+ 'workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model':{region:'workshop',title:"水車の灯りを調べる三つの方法を使い分けられました",goal:"三つの方法で何を根拠にするかを比べ、今回の原因を絞る情報を選びましょう。",person:'lira',
+  endingAlt:"水車小屋で、職人が動力と灯りの模型を調べ、見習いが以前の修理の記録を広げています。",
+  intro:"水車は回りますが、そばの灯りはつきません。専門家の規則、似た修理の事例、部品が働く模型を合わせて、調べる箇所を選びます。",
+  lesson:"規則ベースは観測に合う規則を使います。事例ベースは過去の似た例を取り出して調整し、モデルベースは部品の働きと実際の観測から候補を考えます。",
+  scenarios:[
+   {...scenario("専門家が書いた規則では、観測からどのように調べる場所を決めますか？",millThreeDiagnosisMethodsCases.rules.choices,[millThreeDiagnosisMethodsCases.rules.answer],"水車は回るが、同じ工房の灯りがつかない"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-rules"},
+   {...scenario("似た事例から、今回に使える修理をどう選びますか？",millThreeDiagnosisMethodsCases.cases.choices,[millThreeDiagnosisMethodsCases.cases.answer],"同じ症状の修理記録を探す"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-cases"},
+   {...scenario("部品の動きの模型に今回の観測を当てはめると、どの候補が残りますか？",millThreeDiagnosisMethodsCases.model.choices,[millThreeDiagnosisMethodsCases.model.answer],"仕組みの模型で、矛盾しない原因を絞る"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-model"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
