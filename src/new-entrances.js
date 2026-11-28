@@ -1,3 +1,4 @@
+import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
@@ -7462,6 +7463,16 @@ export const newEntrances={
    {...scenario("機械学習向けの道具で、同じ値を何度も外から読む量を減らすにはどうしますか？",numberThroughMultiplyGrid.reuse.choices,[numberThroughMultiplyGrid.reuse.answer],"一つの値がいくつの出力に使われるか見ます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-reuse"},
    {...scenario("CPUとGPUで、どの結果を確かめればよいですか？",numberThroughMultiplyGrid.compare.choices,[numberThroughMultiplyGrid.compare.answer],"小さい表と、処理するかたまりに端ができる表の記録を読みます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-compare"},
    {...scenario("どちらの注文を専用の台に預けますか？",numberThroughMultiplyGrid.choice.choices,[numberThroughMultiplyGrid.choice.answer],"計算以外に、準備と転送がかかります。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-choice"},
+  ]},
+ 'workshop-collect-the-reports-at-the-relay':{region:'workshop',title:"村に合計を記した一通が届きました",goal:"中継で四つの報告を集計し、同じ合計を少ない荷で届けよう。",person:'lira',
+  endingAlt:"川を渡る石橋の中継所で、四地点から届いた小さな報告籠を係が確認し、合計の一通だけを遠くの塔へ送り出している。",
+  intro:"川辺の村に四つの地点から在庫の報告が届きます。村がほしいのは合計です。途中の中継台で足しても同じ答えになり、行き交う荷が減るかを確かめましょう。",
+  lesson:"ネットワーク内計算では、通信を転送する途中の装置で集計などを行います。同じ集計を一通で送れると、先の区間の通信量を減らせます。どの回に誰から届いたか、欠けた報告、合計の範囲を扱うために、中継装置にも状態と処理が必要です。",
+  scenarios:[
+   {...scenario("村に合計23を届けるとき、どこで先の荷を減らせますか？",reportsAtTheRelay.relay.choices,[reportsAtTheRelay.relay.answer],"中継までと中継から先を分けて数えます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-relay"},
+   {...scenario("古い報告や再送が混ざったら、何を足しますか？",reportsAtTheRelay.round.choices,[reportsAtTheRelay.round.answer],"今の回の四地点から一件ずつを数えます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-round"},
+   {...scenario("中継に残す状態と、合計の記録の幅はどう選びますか？",reportsAtTheRelay.bounds.choices,[reportsAtTheRelay.bounds.answer],"4地点がすべて最大値を送った場合と、未到着の印を見ます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-bounds"},
+   {...scenario("中継に集計を置く案で、どの効果を確かめますか？",reportsAtTheRelay.observe.choices,[reportsAtTheRelay.observe.answer],"荷が減る区間と、四通が集まるまでの時間を見ます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-observe"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

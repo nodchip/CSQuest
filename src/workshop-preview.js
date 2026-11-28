@@ -1,3 +1,4 @@
+import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
 import {recordAfterLamps} from "./workshop-keep-the-record-after-the-lamps-go-out.js";
@@ -5372,6 +5373,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-collect-the-reports-at-the-relay-relay":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"中継した場合の件数と答えを見る",success:"同じ合計を一通で届けられました。",run:reportsAtTheRelay.relay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-the-reports-at-the-relay-round":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"届いた順に合計を確かめる",success:"同じ地点の二通目を数えずに集計できました。",run:reportsAtTheRelay.round.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-the-reports-at-the-relay-bounds":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"中継の記録と欠けた報告を調べる",success:"保てる合計と届いた記録を選べました。",run:reportsAtTheRelay.bounds.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-the-reports-at-the-relay-observe":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"工房で次に測るものを選ぶ",success:"村に必要な情報を残しながら、通信量を減らせました。",run:reportsAtTheRelay.observe.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-each-number-through-the-multiply-grid-multiply":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"格子に値を送り、積を足す",success:"四つの積和器の答えを追えました。",run:numberThroughMultiplyGrid.multiply.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-each-number-through-the-multiply-grid-reuse":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"隣へ値をつなぐ道を選ぶ",success:"隣の台へ値を送り、同じ値を使えました。",run:numberThroughMultiplyGrid.reuse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-each-number-through-the-multiply-grid-compare":{button:'workshop-send-each-number-through-the-multiply-grid-trial',label:"実際に計算した二つの出力を読む",success:"二つの大きさで全出力を確かめました。",run:numberThroughMultiplyGrid.compare.run,draw:drawNoticeLogicTable},
