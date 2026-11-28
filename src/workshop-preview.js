@@ -1,3 +1,4 @@
+import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
 import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
 import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
 import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
@@ -5382,6 +5383,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-source-of-each-unpredictable-mark-source":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"乱数を用意する三つの役割を比べる",success:"揺らぎと規則を使う仕事を分けられました。",run:sourceOfEachMark.source.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-source-of-each-unpredictable-mark-ready":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"実際の命令が返した結果を読む",success:"受け取れる値だけを数えられました。",run:sourceOfEachMark.ready.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-source-of-each-unpredictable-mark-health":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"四つの観測に簡単な点検を行う",success:"数の偏りや繰り返しを考えられました。",run:sourceOfEachMark.health.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-source-of-each-unpredictable-mark-policy":{button:'workshop-check-the-source-of-each-unpredictable-mark-trial',label:"異常を見つけた時の方針を選ぶ",success:"安心して使える仕組みを調べ直せるようになりました。",run:sourceOfEachMark.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recognize-each-seal-without-confusing-their-marks-start":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"信頼に使う役割を確認する",success:"信頼の起点と、個体の特徴の役割を区別できました。",run:recognizeEachSeal.start.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recognize-each-seal-without-confusing-their-marks-identify":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"登録と似た印を照合する",success:"同じ印を測るときにも揺れがあると分かりました。",run:recognizeEachSeal.identify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recognize-each-seal-without-confusing-their-marks-threshold":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"照合の境界を比べる",success:"今回の優先条件に合う照合の境界を選べました。",run:recognizeEachSeal.threshold.run,draw:drawNoticeLogicTable},
