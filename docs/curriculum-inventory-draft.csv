@@ -1910,8 +1910,8 @@ GIT-Visualization:トピック:KA Core:3b,GIT,GIT-Visualization,トピック,KA 
 GIT-Visualization:トピック:KA Core:3c,GIT,GIT-Visualization,トピック,KA Core,3c,表示変換・フィルター・選択,検証済み,移動、拡大、絞り込み、選択の役割を区別,coverage-git-visualization.md,20,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:4,GIT,GIT-Visualization,トピック,KA Core,4,一般的なデータ形式,検証済み,CSV・JSON・GeoJSON・GeoTIFF・netCDF・HDF5を用途へ割り当てる,coverage-git-visualization.md,21,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:5,GIT,GIT-Visualization,トピック,KA Core,5,高次元データの扱い,部分,統計処理と知覚的表現の固定例は子を参照。一般の高次元データは未評価。,coverage-git-visualization.md,22,原典照合結果は監査記録参照・親子重複候補
-GIT-Visualization:トピック:KA Core:5a,GIT,GIT-Visualization,トピック,KA Core,5a,高次元データの統計的処理,部分,300で２次元の射影、380で１次元のクラスタリングを操作。一般の高次元データ処理は未評価。,coverage-git-visualization.md,23,原典照合結果は監査記録参照
-GIT-Visualization:トピック:KA Core:5b,GIT,GIT-Visualization,トピック,KA Core,5b,高次元データの知覚的表現,部分,1164で４属性の平行座標、軸順と３条件の絞り込みを操作。小分割図、実データや一般の知覚・可視化は未評価。,coverage-git-visualization.md,24,原典照合結果は監査記録参照
+GIT-Visualization:トピック:KA Core:5a,GIT,GIT-Visualization,トピック,KA Core,5a,高次元データの統計的処理,検証済み,四軸の主成分の分散の保持と落ちる特徴を評価,coverage-git-visualization.md,23,原典照合結果は監査記録参照
+GIT-Visualization:トピック:KA Core:5b,GIT,GIT-Visualization,トピック,KA Core,5b,高次元データの知覚的表現,検証済み,平行座標の線・軸と、共通尺度の小分割図を使い分ける,coverage-git-visualization.md,24,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:6,GIT,GIT-Visualization,トピック,KA Core,6,視覚的抽象化の知覚・認知の基礎,部分,光学系・色・群化は子を参照。認知と知覚全般は未評価。,coverage-git-visualization.md,25,原典照合結果は監査記録参照・親子重複候補
 GIT-Visualization:トピック:KA Core:6a,GIT,GIT-Visualization,トピック,KA Core,6a,人間の光学系,部分,64で固定点の透視投影を比較。眼の構造や視覚生理は未評価。,coverage-git-visualization.md,26,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:6b,GIT,GIT-Visualization,トピック,KA Core,6b,色理論,部分,515で理想的な RGB・CMY を操作。知覚的な色の尺度や一般の理論は未評価。,coverage-git-visualization.md,27,原典照合結果は監査記録参照

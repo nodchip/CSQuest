@@ -1,3 +1,4 @@
+import {WorkshopHighDimensionalViews} from "./workshop-reduce-many-measurements-and-read-them-with-parallel-axes.js";
 import {WorkshopVectorFieldViews} from "./workshop-read-vector-fields-and-identify-visualization-applications.js";
 import {WorkshopVolumeRendering} from "./workshop-combine-what-you-see-through-the-front-and-back-of-a-volume.js";
 import {WorkshopScalarField} from "./workshop-display-a-scalar-field-and-find-where-it-crosses-one-value.js";
@@ -10916,6 +10917,15 @@ export const newEntrances={
    {...scenario("観測点ごとの風をどう表しますか？",WorkshopVectorFieldViews.arrows.choices,[WorkshopVectorFieldViews.arrows.answer],"風の測定を矢印で示す"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-arrows"},
    {...scenario("向きから二刻後の粒をどこに描きますか？",WorkshopVectorFieldViews.stream.choices,[WorkshopVectorFieldViews.stream.answer],"向きに沿って、粒の通り道を近似する"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-stream"},
    {...scenario("五種類の資料と欲しい答えに、どんな図を使いますか？",WorkshopVectorFieldViews.uses.choices,[WorkshopVectorFieldViews.uses.answer],"研究と暮らしの図を選ぶ"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-uses"},
+  ]},
+ 'workshop-reduce-many-measurements-and-read-them-with-parallel-axes':{region:'workshop',title:"たくさんの特徴をまとめ、残す違いを選んだ",goal:"統計でまとめると何が残るかと、平行座標や小さい図の読み方を確かめてください。",person:'lira',
+  endingAlt:"工房の測定を複数の小さな図と四つの軸に分け、重なりを見直す係",
+  intro:"工房の観測を四種類の値で記録しました。全部を一つの図で見ると、警告に必要な小さな違いが隠れました。",
+  lesson:"高次元のデータは、変化が大きい方向にまとめたり、いくつかの軸や小さな図に分けたりできます。目的によって必要な差が失われないか、尺度や表示する範囲を確認します。",
+  scenarios:[
+   {...scenario("二方向にまとめるとどのくらいの分散が残りますか？",WorkshopHighDimensionalViews.features.choices,[WorkshopHighDimensionalViews.features.answer],"四つの特徴をどこまで残すか"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-features"},
+   {...scenario("四つの軸の線からどんな違いが分かりますか？",WorkshopHighDimensionalViews.parallel.choices,[WorkshopHighDimensionalViews.parallel.answer],"四つの値を一列ずつの軸に置く"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-parallel"},
+   {...scenario("時間帯の違いをどんな表示で見比べますか？",WorkshopHighDimensionalViews.small.choices,[WorkshopHighDimensionalViews.small.answer],"線が重なって見にくい図を分ける"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-small"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

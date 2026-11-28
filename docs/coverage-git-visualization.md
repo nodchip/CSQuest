@@ -20,8 +20,8 @@
 | 3c | KA Core | 表示変換・フィルター・選択 | 検証済み | 移動、拡大、絞り込み、選択の役割を区別 |
 | 4 | KA Core | 一般的なデータ形式 | 検証済み | CSV・JSON・GeoJSON・GeoTIFF・netCDF・HDF5を用途へ割り当てる |
 | 5 | KA Core | 高次元データの扱い | 部分 | 統計処理と知覚的表現の固定例は子を参照。一般の高次元データは未評価。 |
-| 5a | KA Core | 高次元データの統計的処理 | 部分 | 300で２次元の射影、380で１次元のクラスタリングを操作。一般の高次元データ処理は未評価。 |
-| 5b | KA Core | 高次元データの知覚的表現 | 部分 | 1164で４属性の平行座標、軸順と３条件の絞り込みを操作。小分割図、実データや一般の知覚・可視化は未評価。 |
+| 5a | KA Core | 高次元データの統計的処理 | 検証済み | 四軸の主成分の分散の保持と落ちる特徴を評価 |
+| 5b | KA Core | 高次元データの知覚的表現 | 検証済み | 平行座標の線・軸と、共通尺度の小分割図を使い分ける |
 | 6 | KA Core | 視覚的抽象化の知覚・認知の基礎 | 部分 | 光学系・色・群化は子を参照。認知と知覚全般は未評価。 |
 | 6a | KA Core | 人間の光学系 | 部分 | 64で固定点の透視投影を比較。眼の構造や視覚生理は未評価。 |
 | 6b | KA Core | 色理論 | 部分 | 515で理想的な RGB・CMY を操作。知覚的な色の尺度や一般の理論は未評価。 |
@@ -81,3 +81,5 @@
 操作、検証、評価の範囲は[結晶の手前と奥を透かし、色の混ざり方を読んだ](workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-audit.md)を参照。
 
 操作、検証、評価の範囲は[風の向きをつないで流れを調べた](workshop-read-vector-fields-and-identify-visualization-applications-audit.md)を参照。
+
+操作、検証、評価の範囲は[たくさんの特徴をまとめ、残す違いを選んだ](workshop-reduce-many-measurements-and-read-them-with-parallel-axes-audit.md)を参照。
