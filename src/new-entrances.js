@@ -1,3 +1,4 @@
+import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
 import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
 import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
 import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
@@ -9763,6 +9764,15 @@ export const newEntrances={
    {...scenario("三つの説明を持つ確率と可能性の模型では、値の意味はどう違いますか？",uncertaintyMeasuresAndMembershipCases.compare.choices,[uncertaintyMeasuresAndMembershipCases.compare.answer],"山からの連絡がまだ少ない。三つの説明を比べる"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-compare"},
    {...scenario("説明を組み合わせた値や、Aの必然性をどう求めますか？",uncertaintyMeasuresAndMembershipCases.combine.choices,[uncertaintyMeasuresAndMembershipCases.combine.answer],"BまたはCが起きた場合を比べる"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-combine"},
    {...scenario("濃い霧の度合い0.4と、霧が出る確率0.4は何を表しますか？",uncertaintyMeasuresAndMembershipCases.membership.choices,[uncertaintyMeasuresAndMembershipCases.membership.answer],"濃い霧という言葉の境界を表したい"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-membership"},
+  ]},
+ 'workshop-choose-how-to-plan-the-same-delivery-before-moving':{region:'workshop',title:"同じ配達を、地図と行動の条件から計画できました",goal:"どんな情報から次の状態を作り、どの方法で目標までの手順を求めるか選びましょう。",person:'lira',
+  endingAlt:"工房の係と見習いが、道を示す地図と、門を開くための道具を机に並べています。",
+  intro:"書庫に灯りを届けます。道の移動に加え、鍵を取ると通れる場所も変わります。道をたどる方法、行動の前提と効果を使う方法、時刻ごとの条件を解く方法を比べます。",
+  lesson:"計画は、目標に向けて行動の前提と効果を組み合わせます。行動から作る状態を探索する方法や、長さを決めて時刻ごとの条件を満たす組を調べる方法があります。",
+  scenarios:[
+   {...scenario("決まった地図をたどるときと、行動を計画するときの違いは何ですか？",threePlanningApproachesCases.knownGraph.choices,[threePlanningApproachesCases.knownGraph.answer],"町までの道と、門を開ける作業を考える"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-knownGraph"},
+   {...scenario("多くの門で同じ仕事をする場合、どのように行動を表し、使える手を探しますか？",threePlanningApproachesCases.operators.choices,[threePlanningApproachesCases.operators.answer],"似た作業が、別の多くの門にも当てはまる"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-operators"},
+   {...scenario("決まった長さで計画できるかを命題の条件にするには、どんな情報を入れますか？",threePlanningApproachesCases.sat.choices,[threePlanningApproachesCases.sat.answer],"三回以内に灯りを届けられるかを調べる"),operationTrial:"fpl-workshop-choose-how-to-plan-the-same-delivery-before-moving-sat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
