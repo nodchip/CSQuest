@@ -1,3 +1,4 @@
+import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
@@ -6670,6 +6671,16 @@ export const newEntrances={
    {...scenario("工房の仕事を続けるため、何への操作だけを許しますか？",workshopKeepTheHostAndEachGuestProtectedTrials.capability.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.capability.answer],"読む記録、必要な通信、装置が使う記憶を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-capability"},
    {...scenario("新しい環境の設定が、予定した範囲で機能しているかどう確かめますか？",workshopKeepTheHostAndEachGuestProtectedTrials.assessment.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.assessment.answer],"通常の作業と、他の工房や管理の入口を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-assessment"},
    {...scenario("仮想機械、コンテナ、装置の守りにある違いは何ですか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
+  ]},
+ 'workshop-choose-who-runs-the-virtual-machine':{region:'workshop',title:"二つの工房を動かす機械を、誰が管理するか決める",goal:"実機と仮想機械の間を管理する仕組みと、CPUやOSの支援を選ぼう。",person:'lira',
+  endingAlt:"大きな機械を囲む職人たちが、二つの作業場にそれぞれの道具と必要な力を届けている。",
+  intro:"工房に届いた機械で、二つの仕事場を別々に動かすことになりました。実機を管理する役、別の命令を読み替える役、各作業場に装置を見せる役を決め、使える機能を調べましょう。",
+  lesson:"ハイパーバイザーは各ゲストの状態と資源を管理します。実機の上に仮想化する層を置く場合や、ホストのOSを使う場合があります。QEMUはソフトウェアで命令を変換でき、LinuxのKVMと組み合わせてCPUの支援を利用することもできます。",
+  scenarios:[
+   {...scenario("二つのゲストが同じ実機を使うと、誰がそれぞれの状態と資源を管理しますか？",workshopChooseWhoRunsTheVirtualMachineTrials.roles.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.roles.answer],"CPU、メモリ、装置をそれぞれのゲストにどう見せるか考えます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-roles"},
+   {...scenario("仮想機械を構成する層は、いつも同じ場所で動きますか？",workshopChooseWhoRunsTheVirtualMachineTrials.architectures.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.architectures.answer],"実機に近い層、ホストのカーネル、装置の模型を見ます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-architectures"},
+   {...scenario("QEMUは、KVMがあるときとないときにどうゲストを動かしますか？",workshopChooseWhoRunsTheVirtualMachineTrials.qemu.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.qemu.answer],"命令を変換する方法と、対応したCPUを使う方法を比べます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-qemu"},
+   {...scenario("WindowsのAPIで機能を調べると、どこまで確認できますか？",workshopChooseWhoRunsTheVirtualMachineTrials.host.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.host.answer],"OSが見える機能と、仮想機械を実際に起動することは別です。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-host"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
