@@ -1,3 +1,4 @@
+import {atomicReservationStateAcrossWorkers} from "./workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update.js";
 import {boundedStorageAndCheckedArithmetic} from "./workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection.js";
 import {dependencyMilestoneAndRiskRetirement} from "./workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check.js";
 import {testDoublesAndIntegrationOrders} from "./workshop-substitute-workshop-components-and-compare-three-integration-orders.js";
@@ -13185,6 +13186,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("箱の入れる場所と、数字で表せる上限をどう確かめますか？",boundedStorageAndCheckedArithmetic.observe.choices,[boundedStorageAndCheckedArithmetic.observe.answer],"固定の収納場所と数の条件"),operationTrial:"fpl-workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection-observe"},
    {...scenario("修正したことを、どの入力と保存状態を見て確かめますか？",boundedStorageAndCheckedArithmetic.review.choices,[boundedStorageAndCheckedArithmetic.review.answer],"安全な実装を確認する試験"),operationTrial:"fpl-workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection-review"},
+  ]},
+ 'workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update':{region:'workshop',title:"二人の受付が同じ残席を扱っても、確定するのは一人にしよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"残席は一席です。別の窓口から同じ便へ申し込みが来ました。頼んだ人に状態を正しく知らせ、残席を確定する方法を選びます。",
+  intro:"残席は一席です。別の窓口から同じ便へ申し込みが来ました。頼んだ人に状態を正しく知らせ、残席を確定する方法を選びます。",
+  lesson:"共有状態を複数の処理が変える場合、確認から更新までを保護して途中の食い違いを防ぎます。二人に返した結果と正式な記録が一致することを調べ、通信が分からない場合や同じ申込みにも対応します。",
+  scenarios:[
+   {...scenario("残席が一つの便で二件の申し込みを処理するには、どう確定しますか？",atomicReservationStateAcrossWorkers.observe.choices,[atomicReservationStateAcrossWorkers.observe.answer],"残席1を扱う設計"),operationTrial:"fpl-workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update-observe"},
+   {...scenario("変えた設計を試すとき、どの結果と状態を調べますか？",atomicReservationStateAcrossWorkers.review.choices,[atomicReservationStateAcrossWorkers.review.answer],"変更した設計を試す"),operationTrial:"fpl-workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
