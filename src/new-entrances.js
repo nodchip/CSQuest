@@ -1,3 +1,4 @@
+import {embeddedDutyCycleAndSynchronization} from "./workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings.js";
 import {embeddedSensorActuatorLantern} from "./workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band.js";
 import {embeddedInterruptHandling} from "./workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop.js";
 import {microcontrollerLanternApplication} from "./workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output.js";
@@ -14855,6 +14856,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("初めは灯りが消えています。値が300、400、460の順に来た場合はどうなりますか？",embeddedSensorActuatorLantern.observe.choices,[embeddedSensorActuatorLantern.observe.answer],"この灯りの二つの境目"),operationTrial:"fpl-workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band-observe"},
    {...scenario("範囲外の値が届きました。どんな表示にしますか？",embeddedSensorActuatorLantern.review.choices,[embeddedSensorActuatorLantern.review.answer],"値と実際の出力"),operationTrial:"fpl-workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band-review"},
+  ]},
+ 'workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings':{region:'workshop',title:"測らない間は機器を休ませ、取った結果を順番どおりに渡そう",goal:"起きる割合と電力、時刻の自由な仕事と確実な受渡しを考えます。",person:'lira',
+  endingAlt:"小さな計算機は短く起きて明るさを測り、残りの時間は休めます。急がない記録は後でまとめ、重要な合図には応じます。",
+  intro:"小さな計算機は短く起きて明るさを測り、残りの時間は休めます。急がない記録は後でまとめ、重要な合図には応じます。",
+  lesson:"組込み機器では必要なときだけ活動することで電力を抑えられます。時期に余裕のある仕事も、値を渡す順序と、急ぐ仕事に影響しない条件を決めます。",
+  scenarios:[
+   {...scenario("40mWで動く時間が５％、95％を1mWで休む場合、平均はいくつですか？",embeddedDutyCycleAndSynchronization.observe.choices,[embeddedDutyCycleAndSynchronization.observe.answer],"時間の割合で電力を比べる"),operationTrial:"fpl-workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings-observe"},
+   {...scenario("急がない記録を後で処理する時、何を合わせますか？",embeddedDutyCycleAndSynchronization.review.choices,[embeddedDutyCycleAndSynchronization.review.answer],"緩い時間と同期の決まり"),operationTrial:"fpl-workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
