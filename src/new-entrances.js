@@ -1,3 +1,4 @@
+import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
 import {harborSecurityDomains} from "./workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries.js";
 import {testHarborControlEffectiveness} from "./workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions.js";
 import {engineeringProtectionTradeoff} from "./workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.js";
@@ -14269,6 +14270,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("人と認証の記録、通信の記録を見て、何を別に確認しますか？",harborSecurityDomains.observe.choices,[harborSecurityDomains.observe.answer],"届いた所見の分類"),operationTrial:"fpl-workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries-observe"},
    {...scenario("保管庫へ運んだ部品、掲示を作る処理、戸口の記録にはどんな修正が合いますか？",harborSecurityDomains.review.choices,[harborSecurityDomains.review.answer],"違う場所にある前提"),operationTrial:"fpl-workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries-review"},
+  ]},
+ 'workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain':{region:'workshop',title:"作り方の証拠と、道具が起きるときの守りを調べよう",goal:"来歴、仕様に合うか、起動時の検査とサービスの隔離を比較します。",person:'lira',
+  endingAlt:"港へ新しい掲示の部品が届きました。作った集いと記録を照合する証明があります。部品を使う道具は、起動時に次の部品を確かめます。",
+  intro:"港へ新しい掲示の部品が届きました。作った集いと記録を照合する証明があります。部品を使う道具は、起動時に次の部品を確かめます。",
+  lesson:"証明は成果物、署名者、来歴を結びつけます。起動の信頼は保護された基点から次の部品へつなぎ、実行時の隔離では共有する基盤や管理する権限も確認します。",
+  scenarios:[
+   {...scenario("製品の証明の署名が合ったとき、どこまで判断しますか？",buildAttestationAndTrustedBoot.observe.choices,[buildAttestationAndTrustedBoot.observe.answer],"成果物と来歴の確認"),operationTrial:"fpl-workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain-observe"},
+   {...scenario("工房が起動時と実行時の境界をそれぞれ選ぶ場合はどうしますか？",buildAttestationAndTrustedBoot.review.choices,[buildAttestationAndTrustedBoot.review.answer],"信頼がつながる場所"),operationTrial:"fpl-workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
