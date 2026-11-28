@@ -2841,7 +2841,7 @@ SE-Construction:トピック:Non-core:11,SE,SE-Construction,トピック,Non-cor
 SE-Construction:トピック:Non-core:12a,SE,SE-Construction,トピック,Non-core,12a,変更影響の分析,検証済み,新規と既存、保存・利用先・他の部品・運用の変更影響を判断,coverage-se-construction.md,33,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12b,SE,SE-Construction,トピック,Non-core,12b,変更の実施,検証済み,変更前の確認、実装、旧記録・新経路の試験、段階的な切替を選択,coverage-se-construction.md,34,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:13,SE,SE-Construction,トピック,Non-core,13,リリース管理,検証済み,固定された候補と検査済み成果、配布範囲・互換性・以前の状態へ戻る条件を比較,coverage-se-construction.md,35,原典照合結果は監査記録参照
-SE-Construction:トピック:Non-core:14,SE,SE-Construction,トピック,Non-core,14,DevOps,未照合,実運用と開発の実践を要照合。,coverage-se-construction.md,36,原典照合結果は監査記録参照
+SE-Construction:トピック:Non-core:14,SE,SE-Construction,トピック,Non-core,14,DevOps,検証済み,検査、受け渡し、運用の観測、回復と改善を別の役割でつなぐ,coverage-se-construction.md,36,原典照合結果は監査記録参照
 SE-Construction:学習成果:CS Core:1,SE,SE-Construction,学習成果,CS Core,1,単体試験を書く,ゲーム内の代替評価を検証済み,部品ごとに入力と期待結果を組み、誤った期待値や試験の不足を修正する。自由なテスト記述は直接評価しない。[検証記録](workshop-gate-tests-audit.md),coverage-se-construction.md,42,原典照合結果は監査記録参照
 SE-Construction:学習成果:CS Core:2,SE,SE-Construction,学習成果,CS Core,2,契約や実装コメントを書く,ゲーム内の代替評価を検証済み,工房で外から使うときの契約を組み、文庫で計算の流れと理由を残す。自由記述は直接評価しない。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,43,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:3,SE,SE-Construction,学習成果,KA Core,3,品質のための実装技法を説明,ゲーム内の代替評価を検証済み,初期値、境界の試験、最小の変更と回帰防止を結びつける,coverage-se-construction.md,44,原典照合結果は監査記録参照
@@ -2852,7 +2852,7 @@ SE-Construction:学習成果:KA Core:7,SE,SE-Construction,学習成果,KA Core,7
 SE-Construction:学習成果:KA Core:8,SE,SE-Construction,学習成果,KA Core,8,既存コードの変更過程を説明,ゲーム内の代替評価を検証済み,一つの既存の道具の変更を要望から実装と確認へ追う,coverage-se-construction.md,49,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:9,SE,SE-Construction,学習成果,KA Core,9,大規模既存コードの変更過程を説明,ゲーム内の代替評価を検証済み,複数の工房と共有入口・版・所有者・移行を調べる方法を選ぶ,coverage-se-construction.md,50,原典照合結果は監査記録参照
 SE-Construction:学習成果:Non-core:10,SE,SE-Construction,学習成果,Non-core,10,脆弱性を除く修正,ゲーム内の代替評価を検証済み,境界確認、状態の更新と最小権限の防御を３ケースで選び、固定の成功・拒否・回復を確かめる,coverage-se-construction.md,51,原典照合結果は監査記録参照
-SE-Construction:学習成果:Non-core:11,SE,SE-Construction,学習成果,Non-core,11,入力・実行時エラーに耐える部品を作る,部分,250で失敗通知・後片付けの模型。実部品の作成は未評価。,coverage-se-construction.md,52,原典照合結果は監査記録参照
+SE-Construction:学習成果:Non-core:11,SE,SE-Construction,学習成果,Non-core,11,入力・実行時エラーに耐える部品を作る,ゲーム内の代替評価を検証済み,案内の通常、入力拒否、通信失敗の３経路の構成と検査を選ぶ,coverage-se-construction.md,52,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1a,SE,SE-Design,トピック,CS Core,1a,抽象の段階,検証済み,全体の構造、操作の約束、内部の保存を区別,coverage-se-design.md,11,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1b,SE,SE-Design,トピック,CS Core,1b,関心の分離,検証済み,表示、受付の規則、保存を別の責任へ割当,coverage-se-design.md,12,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1c,SE,SE-Design,トピック,CS Core,1c,情報隠蔽,検証済み,直接編集を公開操作へ置き換え、内部書式を隠す,coverage-se-design.md,13,原典照合結果は監査記録参照

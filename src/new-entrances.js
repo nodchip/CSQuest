@@ -1,3 +1,4 @@
+import {operationsFeedbackAndResilientRouteService} from "./workshop-use-operational-feedback-to-keep-a-route-information-service-resilient.js";
 import {releaseManagementForConstructedSoftware} from "./workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan.js";
 import {implementChangesAcrossAnExistingRepository} from "./workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records.js";
 import {generatedDocumentationAndProjectStyle} from "./workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide.js";
@@ -13230,6 +13231,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの成果と設定を、検査した版として渡しますか？",releaseManagementForConstructedSoftware.observe.choices,[releaseManagementForConstructedSoftware.observe.answer],"手元の候補と比較する記録"),operationTrial:"fpl-workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan-observe"},
    {...scenario("戻す必要が出たとき、どの条件と判断の記録を用意しますか？",releaseManagementForConstructedSoftware.review.choices,[releaseManagementForConstructedSoftware.review.answer],"不具合を見付けた時に使う情報"),operationTrial:"fpl-workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan-review"},
+  ]},
+ 'workshop-use-operational-feedback-to-keep-a-route-information-service-resilient':{region:'workshop',title:"案内が一時止まっても使える道を示し、運用の情報から修正しよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は西門の道案内を作って運用します。入力の誤りと、正式な記録が取得できない場合も、どこまで確かめたかを伝えます。",
+  intro:"工房は西門の道案内を作って運用します。入力の誤りと、正式な記録が取得できない場合も、どこまで確かめたかを伝えます。",
+  lesson:"DevOpsでは開発と運用が検査、受け渡し、観測、改良をつなげます。堅牢な部品は、正しく処理する場合と入力や実行の誤りの状態を分け、分かる結果や回復の方法を知らせます。運用の問題を次の設計と試験へ戻します。",
+  scenarios:[
+   {...scenario("入力と通信の失敗を区別し、三つの経路で何を利用者に返しますか？",operationsFeedbackAndResilientRouteService.observe.choices,[operationsFeedbackAndResilientRouteService.observe.answer],"案内の部品を使った三つの経路"),operationTrial:"fpl-workshop-use-operational-feedback-to-keep-a-route-information-service-resilient-observe"},
+   {...scenario("工房と運用の人は、修正のためにどんな記録と試験を共有しますか？",operationsFeedbackAndResilientRouteService.review.choices,[operationsFeedbackAndResilientRouteService.review.answer],"工房と運用の人が協力する"),operationTrial:"fpl-workshop-use-operational-feedback-to-keep-a-route-information-service-resilient-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
