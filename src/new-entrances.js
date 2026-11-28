@@ -1,3 +1,4 @@
+import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
 import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
 import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
@@ -9924,6 +9925,15 @@ export const newEntrances={
    {...scenario("近くの相手との三つの規則は、何を変えますか？",flockLocalAlignmentCases.local.choices,[flockLocalAlignmentCases.local.answer],"近くを飛ぶ三羽が、見える相手だけを使う"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-local"},
    {...scenario("一回の整列を行うと、三羽はどの速度と位置になりますか？",flockLocalAlignmentCases.align.choices,[flockLocalAlignmentCases.align.answer],"距離3以下の相手が見える。今回は整列だけを試す"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-align"},
    {...scenario("群れ全体の動きに局所規則がどう影響するか調べるには、どう試しますか？",flockLocalAlignmentCases.patterns.choices,[flockLocalAlignmentCases.patterns.answer],"少し離れた鳥が、新しい決まりで見えるようになる"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-patterns"},
+  ]},
+ 'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too':{region:'workshop',title:"二体が同時に学ぶとき、協力できる手を探せました",goal:"互いの手で得点が変わることを確かめ、選び方を試したり、相手の変化に備えたりする方法を選びましょう。",person:'lira',
+  endingAlt:"二つの灯りを前に、小さな作業人形と見習いたちが、揃って選べた色の記録を比べています。",
+  intro:"人形二体は、同じ色の灯りを選ぶと一緒に点を得ます。相手の選び方を知らず、それぞれ過去に得た点で次の色を決めます。",
+  lesson:"複数の主体が学ぶ場合、相手の方針が変わるだけでも、自分の手の結果が変わります。ときどき違う手を試し、互いに選ぶ行動と得られた評価を記録します。",
+  scenarios:[
+   {...scenario("自分の行動が同じでも、点が違うのはどんな場合ですか？",jointLearnersCoordinationCases.payoffs.choices,[jointLearnersCoordinationCases.payoffs.answer],"二体が同じ色を選んだ日にだけ、両方に1点入る"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-payoffs"},
+   {...scenario("最初に一回だけ別の色を試した場合、二体の判断はどう変わりますか？",jointLearnersCoordinationCases.tie.choices,[jointLearnersCoordinationCases.tie.answer],"二体とも赤・青の評価を0で始める"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-tie"},
+   {...scenario("相手が途中で替わる場合、どの情報を確かめ、学習を比べますか？",jointLearnersCoordinationCases.adapt.choices,[jointLearnersCoordinationCases.adapt.answer],"途中で相手役が替わり、以前の記録と結果が合わなくなる"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-adapt"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

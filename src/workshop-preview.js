@@ -1,3 +1,4 @@
+import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
 import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
 import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
@@ -5614,6 +5615,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-payoffs":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"相手も学ぶので、同じ行動から得る報酬の分布が途中で変わることがあります。",run:jointLearnersCoordinationCases.payoffs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-tie":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"この固定例では探索を一回入れると、互いに評価を学ぶ条件に違いが生まれます。",run:jointLearnersCoordinationCases.tie.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-adapt":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"ほかの主体も変わると、以前と同じ評価に従っても結果が変わります。",run:jointLearnersCoordinationCases.adapt.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-local":{button:'workshop-update-every-bird-from-the-same-neighbor-snapshot-trial',label:"この判断を試す",success:"行動を決める範囲が近くだけでも、集団の動きが生まれる場合があります。",run:flockLocalAlignmentCases.local.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-align":{button:'workshop-update-every-bird-from-the-same-neighbor-snapshot-trial',label:"この判断を試す",success:"同時に更新する規則では、新しい値が次々に他へ混ざることを防ぎます。",run:flockLocalAlignmentCases.align.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-patterns":{button:'workshop-update-every-bird-from-the-same-neighbor-snapshot-trial',label:"この判断を試す",success:"個体ごとの規則から現れる集団の結果を、条件をそろえて比較できます。",run:flockLocalAlignmentCases.patterns.run,draw:drawNoticeLogicTable},
