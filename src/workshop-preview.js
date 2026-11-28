@@ -1,3 +1,4 @@
+import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
@@ -5322,6 +5323,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-the-right-scale-for-the-gauge-scale":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"目盛りの細かさと範囲を比べる",success:"使える目盛りの違いが分かりました。",run:rightScaleForTheGauge.scale.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-right-scale-for-the-gauge-round":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"中間にある値の丸めを選ぶ",success:"決めた規則で測った値を記録できました。",run:rightScaleForTheGauge.round.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-right-scale-for-the-gauge-boundary":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"丸め後の範囲を確認する",success:"記録できない値を見つけられました。",run:rightScaleForTheGauge.boundary.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-right-scale-for-the-gauge-choose":{button:'workshop-find-the-right-scale-for-the-gauge-trial',label:"注文に合う固定小数点を選ぶ",success:"港で使う計測器の目盛りを決められました。",run:rightScaleForTheGauge.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-bits-to-the-word-width-sizes":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"ビットとバイトを数える",success:"置く値に合う箱を用意できました。",run:bitsToWordWidth.sizes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-bits-to-the-word-width-bytes":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"二つのバイト順を比べる",success:"並びを変えずに二つの数に読めることを確認しました。",run:bitsToWordWidth.bytes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-bits-to-the-word-width-words":{button:'workshop-match-the-bits-to-the-word-width-trial',label:"レジスタとCの型の幅を見分ける",success:"計算台ごとの設定を確かめられました。",run:bitsToWordWidth.words.run,draw:drawNoticeLogicTable},

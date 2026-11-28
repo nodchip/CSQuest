@@ -1,3 +1,4 @@
+import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
 import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
@@ -6912,6 +6913,16 @@ export const newEntrances={
    {...scenario("同じ四つの札が違う整数になるのはなぜですか？",bitsToWordWidth.bytes.choices,[bitsToWordWidth.bytes.answer],"低い番地の札が、数のどの場所に入るかを見ます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-bytes"},
    {...scenario("64ビットの機械で、数の型の幅をどう調べますか？",bitsToWordWidth.words.choices,[bitsToWordWidth.words.answer],"同じ整数レジスタ幅の二つの設定で、Cのlongの幅を比べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-words"},
    {...scenario("違う計算台で同じ値を読むため、どんな取り決めが必要ですか？",bitsToWordWidth.exchange.choices,[bitsToWordWidth.exchange.answer],"送り側と受け取り側が同じ規則を使います。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-exchange"},
+  ]},
+ 'workshop-find-the-right-scale-for-the-gauge':{region:'workshop',title:"値を記す目盛りを選び直す",goal:"測った値を丸め、必要な細かさと範囲を両方満たす形式を選ぼう。",person:'lira',
+  endingAlt:"職人が工房の測り台に二つの重りを置き、細かさの違う目盛りを照らし合わせている。",
+  intro:"港から、微かな振れと大きな振れを同じ計測器で記録したいと頼まれました。数字を入れる札の枚数と、目盛りの間隔をどう決めればよいでしょうか。",
+  lesson:"固定小数点では、格納する整数に決めた倍率を掛けて値を読みます。小数に使うビットが多いと刻みを細かくできます。同じ総ビット数で細かくすると、表せる範囲は狭くなります。実際に測った値が目盛りの間にあれば、記録する値は丸め方で決まります。",
+  scenarios:[
+   {...scenario("同じ8ビットで小数の欄を増やすと、何が変わりますか？",rightScaleForTheGauge.scale.choices,[rightScaleForTheGauge.scale.answer],"隣り合う値の差と、最小・最大を比べます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-scale"},
+   {...scenario("隣り合う目盛りの真ん中にある値をどう記録しますか？",rightScaleForTheGauge.round.choices,[rightScaleForTheGauge.round.answer],"格納する整数の偶数と奇数を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-round"},
+   {...scenario("丸めた結果が上限を越えたらどうしますか？",rightScaleForTheGauge.boundary.choices,[rightScaleForTheGauge.boundary.answer],"値を入れる整数の最小と最大を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-boundary"},
+   {...scenario("−3から3を、0.02以下の刻みで記録するにはどれを使いますか？",rightScaleForTheGauge.choose.choices,[rightScaleForTheGauge.choose.answer],"必要な範囲と目盛りの間隔を両方確認します。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
