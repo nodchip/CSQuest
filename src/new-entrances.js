@@ -1,3 +1,4 @@
+import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
@@ -9107,6 +9108,15 @@ export const newEntrances={
    {...scenario("半分の規模の仕事を四つ使う手順の式は、何を数えていますか？",packingRecurrenceCases.recurrences.choices,[packingRecurrenceCases.recurrences.answer],"小さい荷物に分けてから動く三つの作業"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-recurrences"},
    {...scenario("箱が8つあるとき、半分を四つ使う手順の作業120回はどう求めますか？",packingRecurrenceCases.tree.choices,[packingRecurrenceCases.tree.answer],"n = 1 の仕事を1回として、増え方を比べる"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-tree"},
    {...scenario("四つの手順を比べ、どの段に仕事が集まるか選んでください。",packingRecurrenceCases.compareExponents.choices,[packingRecurrenceCases.compareExponents.answer],"T(n) = aT(n/b) + f(n) で f(n) と n^(log_b a) を比べる"),operationTrial:"fpl-workshop-count-work-at-each-level-of-the-packing-tree-compareExponents"},
+  ]},
+ 'workshop-save-effort-for-the-next-larger-packing-crate':{region:'workshop',title:"次に箱を入れ替えるための作業札を残せました",goal:"箱を替える回を見つけ、品を入れ続けるときの全体の上限を選びましょう。",person:'lira',
+  endingAlt:"倉庫で見習いが、大きさの違う木箱を用意しています。",
+  intro:"箱にはじめは1個入り、満杯になったら容量が倍の箱に替えます。品を置く仕事と、箱を替えるときに前の品を移す仕事を数えます。",
+  lesson:"償却解析では一連の操作に上限をつけ、その費用を各操作に割り当てます。容量を倍にすると、たまに高い追加があっても、追加だけを続けた全体では一回当たり定数の費用になります。",
+  scenarios:[
+   {...scenario("5個目を置くとき、いくつの品を移してから置きますか？",packingCrateAmortizedCases.moves.choices,[packingCrateAmortizedCases.moves.answer],"最初に1個入る箱を用意し、満杯なら容量を倍にする"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-moves"},
+   {...scenario("何回も続く仕事の合計から何が分かりますか？",packingCrateAmortizedCases.whole.choices,[packingCrateAmortizedCases.whole.answer],"入れる作業を最初から続けた合計"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-whole"},
+   {...scenario("残していた作業札が次の拡張に役立つと、追加について何を言えますか？",packingCrateAmortizedCases.accounting.choices,[packingCrateAmortizedCases.accounting.answer],"追加のたびに3枚の作業札を預ける"),operationTrial:"fpl-workshop-save-effort-for-the-next-larger-packing-crate-accounting"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

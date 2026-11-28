@@ -540,7 +540,7 @@ AL-Complexity:トピック:CS Core:4c,AL,AL-Complexity,トピック,CS Core,4c,�
 AL-Complexity:トピック:CS Core:5,AL,AL-Complexity,トピック,CS Core,5,時間・領域のトレードオフ,検証済み,全表の保存、二行による長さの算出、再計算を伴う復元を比較する。,coverage-al-complexity.md,38,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:6,AL,AL-Complexity,トピック,KA Core,6,little-o・little-Ω・little-Θ,検証済み,厳密な増加率の o・ω と標準の Θ の定義を比で判定する。原典の Little Theta 表記は保持し、標準の Θ と区別して監査注記に残す。,coverage-al-complexity.md,39,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:7,AL,AL-Complexity,トピック,KA Core,7,再帰の形式的分析,検証済み,固定漸化式を展開し、各段の仕事と境界条件を確認する。,coverage-al-complexity.md,40,原典照合結果は監査記録参照
-AL-Complexity:トピック:KA Core:8,AL,AL-Complexity,トピック,KA Core,8,償却解析,部分,339・340で容量拡張と会計法を操作。一般の証明は未評価。,coverage-al-complexity.md,41,原典照合結果は監査記録参照
+AL-Complexity:トピック:KA Core:8,AL,AL-Complexity,トピック,KA Core,8,償却解析,検証済み,固定の配列で総和法と会計法を読み分け、連続追加の償却上限と個別の最悪を区別する。,coverage-al-complexity.md,41,原典照合結果は監査記録参照
 AL-Complexity:トピック:KA Core:9,AL,AL-Complexity,トピック,KA Core,9,チューリング機械に基づく計算量,部分,865〜868で固定機械・定理とクラスを扱う。一般の定義と証明は未評価。,coverage-al-complexity.md,42,原典照合結果は監査記録参照・親子重複候補
 AL-Complexity:トピック:KA Core:9a,AL,AL-Complexity,トピック,KA Core,9a,時間計算量,部分,865で遷移数、867・868で定理とクラスを扱う。一般の時間上界の証明は未評価。,coverage-al-complexity.md,43,原典照合結果は監査記録参照・親子重複候補
 AL-Complexity:トピック:KA Core:9a-i,AL,AL-Complexity,トピック,KA Core,9a-i,チューリング機械の時間計算量・P・NP・NP-C・EXP,部分,414で P・NP・NP完全、865で遷移数、868で PSPACE と EXP の包含を扱う。各クラスの機械に基づく一般的な定義は未評価。,coverage-al-complexity.md,44,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {packingCrateAmortizedCases} from "./workshop-save-effort-for-the-next-larger-packing-crate.js";
 import {packingRecurrenceCases} from "./workshop-count-work-at-each-level-of-the-packing-tree.js";
 import {strictRelativeGrowthCases} from "./workshop-compare-work-that-outgrows-or-falls-below-a-baseline.js";
 import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
@@ -5534,6 +5535,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-save-effort-for-the-next-larger-packing-crate-moves":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"4個入った箱が満杯なので移し替えてから置きます。",run:packingCrateAmortizedCases.moves.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-effort-for-the-next-larger-packing-crate-whole":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"容量が倍ずつ増えるため、移し替えの合計は品数の2倍より小さく、置く仕事を含めても定数倍です。",run:packingCrateAmortizedCases.whole.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-effort-for-the-next-larger-packing-crate-accounting":{button:'workshop-save-effort-for-the-next-larger-packing-crate-trial',label:"この判断を試す",success:"貯めた札がまとめて必要な回を支えるので、個別の仕事と全体の上限は違います。",run:packingCrateAmortizedCases.accounting.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-at-each-level-of-the-packing-tree-recurrences":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"部分問題の個数と大きさ、分割以外の手間の内訳が合いました。",run:packingRecurrenceCases.recurrences.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-at-each-level-of-the-packing-tree-tree":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"四つの再帰を足します。段が下がるごとに問題数は4倍、各問題の規模は半分です。",run:packingRecurrenceCases.tree.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-at-each-level-of-the-packing-tree-compareExponents":{button:'workshop-count-work-at-each-level-of-the-packing-tree-trial',label:"この判断を試す",success:"最後の例は f(n) が大きく、a f(n/2) = n/2 で規則性の条件も満たします。",run:packingRecurrenceCases.compareExponents.run,draw:drawNoticeLogicTable},
