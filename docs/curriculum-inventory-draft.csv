@@ -2826,7 +2826,7 @@ SE-Construction:トピック:KA Core:4a,SE,SE-Construction,トピック,KA Core,
 SE-Construction:トピック:KA Core:4b,SE,SE-Construction,トピック,KA Core,4b,安全なコーディング,検証済み,出力の文字扱い、固定の問い合わせと値、正式な処理の権限を選択,coverage-se-construction.md,18,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:4c,SE,SE-Construction,トピック,KA Core,4c,例外処理,検証済み,成功、予期した拒否、予想外の失敗で後片付けと結果を選ぶ,coverage-se-construction.md,19,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:5,SE,SE-Construction,トピック,KA Core,5,デバッグ,検証済み,入力と期待値から不具合を再現し、停止と一手実行で最初のずれを調べ、修正を再試験する。[検証記録](workshop-build-counter-audit.md),coverage-se-construction.md,20,原典照合結果は監査記録参照
-SE-Construction:トピック:KA Core:6,SE,SE-Construction,トピック,KA Core,6,ログ,部分,247で固定記録を照合。実運用・ログ管理は未評価。,coverage-se-construction.md,21,原典照合結果は監査記録参照
+SE-Construction:トピック:KA Core:6,SE,SE-Construction,トピック,KA Core,6,ログ,検証済み,架空の３行を時刻・処理・結果で照合し、記録内容と権限・保存を選ぶ,coverage-se-construction.md,21,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:7,SE,SE-Construction,トピック,KA Core,7,外部ライブラリとフレームワーク,ゲーム内の代替評価を検証済み,既存の数値整形と通知の仕組みを使い、他の港が提供する新版の通知名に合わせて登録・試験する方法を選ぶ。外部パッケージの実導入は直接評価しない。[検証記録](harbor-board-tools-audit.md),coverage-se-construction.md,22,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:8a,SE,SE-Construction,トピック,Non-core,8a,テストダブル,部分,246で成功・失敗を返す代役を操作。実ライブラリは未評価。,coverage-se-construction.md,23,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:8b,SE,SE-Construction,トピック,Non-core,8b,依存性注入,部分,246で伝令の代役を差替え。一般の設計は未評価。,coverage-se-construction.md,24,原典照合結果は監査記録参照

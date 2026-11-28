@@ -18,7 +18,7 @@
 | 4b | KA Core | 安全なコーディング | 検証済み | 出力の文字扱い、固定の問い合わせと値、正式な処理の権限を選択 |
 | 4c | KA Core | 例外処理 | 検証済み | 成功、予期した拒否、予想外の失敗で後片付けと結果を選ぶ |
 | 5 | KA Core | デバッグ | 検証済み | 入力と期待値から不具合を再現し、停止と一手実行で最初のずれを調べ、修正を再試験する。[検証記録](workshop-build-counter-audit.md) |
-| 6 | KA Core | ログ | 部分 | 247で固定記録を照合。実運用・ログ管理は未評価。 |
+| 6 | KA Core | ログ | 検証済み | 架空の３行を時刻・処理・結果で照合し、記録内容と権限・保存を選ぶ |
 | 7 | KA Core | 外部ライブラリとフレームワーク | ゲーム内の代替評価を検証済み | 既存の数値整形と通知の仕組みを使い、他の港が提供する新版の通知名に合わせて登録・試験する方法を選ぶ。外部パッケージの実導入は直接評価しない。[検証記録](harbor-board-tools-audit.md) |
 | 8a | Non-core | テストダブル | 部分 | 246で成功・失敗を返す代役を操作。実ライブラリは未評価。 |
 | 8b | Non-core | 依存性注入 | 部分 | 246で伝令の代役を差替え。一般の設計は未評価。 |
@@ -62,3 +62,5 @@
 操作、検証、評価の範囲は[旅人から受け取った言葉と、道具を操作する命令を分けよう](workshop-separate-user-text-from-its-interpreter-and-protect-managed-records-audit.md)を参照。
 
 操作、検証、評価の範囲は[受付の処理が途中で止まっても、使った道具を片付けよう](workshop-catch-a-reservation-error-and-release-the-desk-in-every-case-audit.md)を参照。
+
+操作、検証、評価の範囲は[困ったとき調べられる記録を残し、旅人の不要な情報を入れないようにしよう](workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-audit.md)を参照。

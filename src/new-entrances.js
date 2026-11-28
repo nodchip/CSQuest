@@ -1,3 +1,4 @@
+import {structuredReservationLogsAndPrivacy} from "./workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data.js";
 import {exceptionHandlingAndCleanup} from "./workshop-catch-a-reservation-error-and-release-the-desk-in-every-case.js";
 import {secureHandlingOfNoticeData} from "./workshop-separate-user-text-from-its-interpreter-and-protect-managed-records.js";
 import {defensivePickupInputValidation} from "./workshop-validate-a-pickup-count-before-making-a-persistent-change.js";
@@ -13149,6 +13150,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("成功と失敗にかかわらず、同じ道具を次の人に渡すには何を選びますか？",exceptionHandlingAndCleanup.observe.choices,[exceptionHandlingAndCleanup.observe.answer],"預かった道具の処理を試した結果"),operationTrial:"fpl-workshop-catch-a-reservation-error-and-release-the-desk-in-every-case-observe"},
    {...scenario("三つの経路で、通知と後片付けをどう確かめますか？",exceptionHandlingAndCleanup.review.choices,[exceptionHandlingAndCleanup.review.answer],"後片付けを確かめる試験"),operationTrial:"fpl-workshop-catch-a-reservation-error-and-release-the-desk-in-every-case-review"},
+  ]},
+ 'workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data':{region:'workshop',title:"困ったとき調べられる記録を残し、旅人の不要な情報を入れないようにしよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"ある時間帯に案内の受付が止まりました。何が起きたかを調べる記録と、人の情報を保管する記録を分けます。",
+  intro:"ある時間帯に案内の受付が止まりました。何が起きたかを調べる記録と、人の情報を保管する記録を分けます。",
+  lesson:"ログには、いつどの処理で何が起きたかを調べられる情報を残します。記録の形式や識別子を揃え、秘密や必要のない個人情報の公開を避けます。アクセス、保存、確認した範囲も決めます。",
+  scenarios:[
+   {...scenario("調査で役立ち、秘密を必要以上に含めない記録はどれですか？",structuredReservationLogsAndPrivacy.observe.choices,[structuredReservationLogsAndPrivacy.observe.answer],"作業の記録に入れる候補"),operationTrial:"fpl-workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-observe"},
+   {...scenario("一度失敗してから結果が届いたとき、どう対応づけますか？",structuredReservationLogsAndPrivacy.review.choices,[structuredReservationLogsAndPrivacy.review.answer],"担当が記録を読む場面"),operationTrial:"fpl-workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
