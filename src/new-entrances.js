@@ -1,3 +1,4 @@
+import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
@@ -8854,6 +8855,15 @@ export const newEntrances={
    {...scenario("四つの荷の組を漏れなく試すにはどうしますか？",exhaustiveCargoSelection.cover.choices,[exhaustiveCargoSelection.cover.answer],"荷ごとに二つの選び方がある点を見ます。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-cover"},
    {...scenario("重さ5の条件を満たし、価値が最も高い組はどれですか？",exhaustiveCargoSelection.valid.choices,[exhaustiveCargoSelection.valid.answer],"いちばん価値が高くても、重さの条件が必要です。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-valid"},
    {...scenario("荷が増えると、確認する組はどう変わりますか？",exhaustiveCargoSelection.growth.choices,[exhaustiveCargoSelection.growth.answer],"元の各候補に、新しい荷を入れるか考えます。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-growth"},
+  ]},
+ 'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step':{region:'workshop',title:"一枚ずつ進む方法と、候補を半分にする方法を区別できました",goal:"各段階で何が残るかを調べ、少なくする手順を比べよう。",person:'lira',
+  endingAlt:"棚を半分ずつ狭める係と、一枚ずつ列に追加する係が、それぞれの札を確認している。",
+  intro:"工房で札を整列し、並べた棚から13を探します。二つの作業で、どれだけ次の仕事が小さくなるでしょう。",
+  lesson:"縮小統治では、元の問題より小さい一つの問題を使って進めます。挿入ソートの例では、扱う範囲の違いが一枚ずつ変わります。二分探索は、整列済みという条件を使って候補をおおむね半分に減らします。縮む回数に加えて、各段階で行う仕事も確かめます。",
+  scenarios:[
+   {...scenario("挿入する方法で次の札を一枚入れます。未処理はどう変わりますか？",decreaseByConstantOrFactor.constant.choices,[decreaseByConstantOrFactor.constant.answer],"一枚ずつ正しい位置へ入れます。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-constant"},
+   {...scenario("16枚から13を探します。比較した後、どうしますか？",decreaseByConstantOrFactor.factor.choices,[decreaseByConstantOrFactor.factor.answer],"どちらの範囲に13があるか、並びを使います。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-factor"},
+   {...scenario("二つの方式の費用は、どう比べればよいですか？",decreaseByConstantOrFactor.contrast.choices,[decreaseByConstantOrFactor.contrast.answer],"減る量と、それぞれの一回の仕事を見ます。"),operationTrial:"fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-contrast"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

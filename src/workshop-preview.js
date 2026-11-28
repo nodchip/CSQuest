@@ -1,3 +1,4 @@
+import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
@@ -5509,6 +5510,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-constant":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"一定数ずつ未処理を減らす",success:"一枚ずつ範囲を広げられました。",run:decreaseByConstantOrFactor.constant.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-factor":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"候補の大きさを一定割合で減らす",success:"残る場所を絞り込めました。",run:decreaseByConstantOrFactor.factor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-contrast":{button:'workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step-trial',label:"減る回数と一回の費用を区別する",success:"問題が小さくなる理由と仕事量が分かりました。",run:decreaseByConstantOrFactor.contrast.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-cover":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"全ての候補を生成する",success:"空の組から四つを選ぶ組まで確認できました。",run:exhaustiveCargoSelection.cover.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-valid":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"候補の適否と価値を比較する",success:"価値11の組を選べました。",run:exhaustiveCargoSelection.valid.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-growth":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"入力規模で探索の量を調べる",success:"全探索の費用が増える理由を確かめられました。",run:exhaustiveCargoSelection.growth.run,draw:drawNoticeLogicTable},

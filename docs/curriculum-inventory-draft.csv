@@ -715,8 +715,8 @@ AL-SEP:学習成果:CS Core:6,AL,AL-SEP,学習成果,CS Core,6,Proof of Work と
 AL-Strategies:トピック:CS Core:1,AL,AL-Strategies,トピック,CS Core,1,アルゴリズムの手法,部分,55・88・110・336などで複数の固定例を操作。全手法の一般的な比較は未評価。,coverage-al-strategies.md,9,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:CS Core:1a,AL,AL-Strategies,トピック,CS Core,1a,全探索,検証済み,四商品の16部分集合を生成し、適否と目的値を分ける。規模の倍増と完備性を確認。,coverage-al-strategies.md,10,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b,AL,AL-Strategies,トピック,CS Core,1b,縮小統治,部分,56・88・96で縮小量が異なる固定例を操作。一般の分析は未評価。,coverage-al-strategies.md,11,原典照合結果は監査記録参照・親子重複候補
-AL-Strategies:トピック:CS Core:1b-i,AL,AL-Strategies,トピック,CS Core,1b-i,一定数ずつ縮小,部分,56で有向グラフの順序付けを操作。一般の手法の説明は未評価。,coverage-al-strategies.md,12,原典照合結果は監査記録参照
-AL-Strategies:トピック:CS Core:1b-ii,AL,AL-Strategies,トピック,CS Core,1b-ii,一定割合で縮小,部分,88で二分探索の候補範囲を調べる。一般の証明は未評価。,coverage-al-strategies.md,13,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1b-i,AL,AL-Strategies,トピック,CS Core,1b-i,一定数ずつ縮小,検証済み,挿入ソートの未処理を一件ずつ減らし、その段階で掛かる仕事を確認する。,coverage-al-strategies.md,12,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1b-ii,AL,AL-Strategies,トピック,CS Core,1b-ii,一定割合で縮小,検証済み,整列済み16札の二分探索で候補を半分程度にし、縮小回数との関係を調べる。,coverage-al-strategies.md,13,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b-iii,AL,AL-Strategies,トピック,CS Core,1b-iii,可変量で縮小,部分,96で互除法の固定例を操作。一般の分析は未評価。,coverage-al-strategies.md,14,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1c,AL,AL-Strategies,トピック,CS Core,1c,分割統治,部分,55・342で併合と分割木を操作。一般の手法比較は未評価。,coverage-al-strategies.md,15,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1d,AL,AL-Strategies,トピック,CS Core,1d,貪欲法,部分,09・32・110で経路・全域木・符号の固定例。一般の最適性の証明は未評価。,coverage-al-strategies.md,16,原典照合結果は監査記録参照
