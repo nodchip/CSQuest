@@ -1,3 +1,4 @@
+import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
 import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
 import {WorkshopBidirectionalTransport} from "./workshop-connect-light-and-camera-subpaths-and-weight-shared-routes.js";
 import {WorkshopPhotonDensity} from "./workshop-record-photon-hits-and-compare-two-gather-radii.js";
@@ -11178,6 +11179,15 @@ export const newEntrances={
    {...scenario("二つの変更をどれくらい受け入れますか？",WorkshopMetropolisPathSampling.propose.choices,[WorkshopMetropolisPathSampling.propose.answer],"光が通る道を一箇所だけ変えてみる"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-propose"},
    {...scenario("提案を受け入れなかったとき、何を記録しますか？",WorkshopMetropolisPathSampling.stay.choices,[WorkshopMetropolisPathSampling.stay.answer],"移る提案を受け入れなかった"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-stay"},
    {...scenario("長く続けるときに何を確かめますか？",WorkshopMetropolisPathSampling.limit.choices,[WorkshopMetropolisPathSampling.limit.answer],"三つの光路を長く調べる"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-limit"},
+  ]},
+ 'workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture':{region:'workshop',title:"撮る時間、レンズ、光の波長でどう見えるか調べた",goal:"時間、焦点、波長の三つの条件が、画面の値をどう変えるか順に確かめてください。",person:'lira',
+  endingAlt:"動く灯の観測、レンズで合焦した像、色の違う光を比べる光学の工房",
+  intro:"写真のように物を映す仕掛けを調べます。動く灯はぶれ、板の位置で焦点が変わり、同じ布も違う灯の下で違う色に見えます。",
+  lesson:"撮る時間が長いと、動く物の光は露光中で平均されます。焦点の位置はレンズと物の距離で決まり、色の手掛かりは波長ごとの照明・反射・受光の違いで変わります。",
+  scenarios:[
+   {...scenario("露光中の四つの値から、この画素はどれくらい明るくなりますか？",WorkshopTimeLensSpectrum.time.choices,[WorkshopTimeLensSpectrum.time.answer],"動く灯を、一つの画素で四回観測する"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-time"},
+   {...scenario("レンズからどの位置に像ができますか？",WorkshopTimeLensSpectrum.lens.choices,[WorkshopTimeLensSpectrum.lens.answer],"レンズから対象と像までの距離を比べる"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-lens"},
+   {...scenario("光源AとBで、どの帯域がどれだけ反射しますか？",WorkshopTimeLensSpectrum.spectrum.choices,[WorkshopTimeLensSpectrum.spectrum.answer],"同じ布を違う光で照らす"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-spectrum"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
