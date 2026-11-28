@@ -1,3 +1,4 @@
+import {howManyTilesMove} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
@@ -7297,6 +7298,16 @@ export const newEntrances={
    {...scenario("始めた仮の仕事が違う道のものだったら、何をしますか？",rightResultAfterGuess.speculate.choices,[rightResultAfterGuess.speculate.answer],"確定した値と、いったん置いた値を別に見ます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-speculate"},
    {...scenario("二つの計算が同じ名前の場所を使う時、必要な値をどう受け取りますか？",rightResultAfterGuess.tags.choices,[rightResultAfterGuess.tags.answer],"各仕事が何の札を待つか調べます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-tags"},
    {...scenario("早くできた値を、どの時点で工房の記録にしますか？",rightResultAfterGuess.commit.choices,[rightResultAfterGuess.commit.answer],"処理が終わる順と、確定する順を分けます。"),operationTrial:"fpl-workshop-keep-the-right-result-after-a-guess-commit"},
+  ]},
+ 'workshop-measure-how-the-many-tiles-move':{region:'workshop',title:"たくさんの札を運ぶ時間と電力を測る",goal:"同じ計算を違う並べ方で実行し、時間と電力の組を散布図にしよう。",person:'lira',
+  endingAlt:"工房の仲間が、多数の札を処理する台を動かしながら、測り台が示した値を図に並べている。",
+  intro:"工房の計算台は、隣にある札をまとめて処理できます。同じ足し算を、隣の札を読む場合と離れた札を読む場合で試し、時間と電力の組を一枚の図にまとめましょう。",
+  lesson:"GPUでは、複数の担当が連続した場所を読むように並べると、メモリとのやり取りをまとめやすくなります。性能や電力を比べるときは、同じ仕事で測る範囲を揃え、実行時間とボード電力を記録します。同じ測定で得た二つの値を散布図の一つの点にします。",
+  scenarios:[
+   {...scenario("同じ足し算で、どの条件を変えると読み方の違いを調べられますか？",howManyTilesMove.access.choices,[howManyTilesMove.access.answer],"読む順を変えても、同じ要素の結果を残します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-access"},
+   {...scenario("一回の時間と、繰り返している間の電力をどう記録しますか？",howManyTilesMove.measure.choices,[howManyTilesMove.measure.answer],"値の単位と、測った機器・時間の範囲を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-measure"},
+   {...scenario("横を時間、縦を電力にする場合、どこに点を置きますか？",howManyTilesMove.graph.choices,[howManyTilesMove.graph.answer],"同じ実行で観測した値を組にします。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-graph"},
+   {...scenario("今回のグラフから、どんなことを工房に報告しますか？",howManyTilesMove.interpret.choices,[howManyTilesMove.interpret.answer],"計測した機器と、結論を使う条件を確認します。"),operationTrial:"fpl-workshop-measure-how-the-many-tiles-move-interpret"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {howManyTilesMove,drawMeasuredGpuBenchmark} from "./workshop-measure-how-the-many-tiles-move.js";
 import {rightResultAfterGuess} from "./workshop-keep-the-right-result-after-a-guess.js";
 import {speedWithEnergySpace} from "./workshop-compare-speed-with-energy-and-space.js";
 import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
@@ -5357,6 +5358,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measure-how-the-many-tiles-move-access":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"同じ仕事で値の並びを比べる",success:"測定する条件を決めました。",run:howManyTilesMove.access.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-how-the-many-tiles-move-measure":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"時間と電力の測定結果を区別する",success:"同じ機器の二回の測定を記録できました。",run:howManyTilesMove.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-how-the-many-tiles-move-graph":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"実測した時間と電力の組を図に置く",success:"軸と点の対応を確かめました。",run:howManyTilesMove.graph.run,draw:drawMeasuredGpuBenchmark},
+ "fpl-workshop-measure-how-the-many-tiles-move-interpret":{button:'workshop-measure-how-the-many-tiles-move-trial',label:"比べた結果と測定の限界を選ぶ",success:"工房に測定した結果と比べ方を伝えられました。",run:howManyTilesMove.interpret.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-right-result-after-a-guess-predict":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"分岐の予測器の状態をたどる",success:"最近の結果で予測が変わることを確認しました。",run:rightResultAfterGuess.predict.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-right-result-after-a-guess-speculate":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"外れた道の結果を取り消して確定する",success:"正しい仕事の結果だけを残せました。",run:rightResultAfterGuess.speculate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-right-result-after-a-guess-tags":{button:'workshop-keep-the-right-result-after-a-guess-trial',label:"演算を待つ札と計算できる台を選ぶ",success:"必要な値を識別し、別の仕事を重ねられました。",run:rightResultAfterGuess.tags.run,draw:drawNoticeLogicTable},
