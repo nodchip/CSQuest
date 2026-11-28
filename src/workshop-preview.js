@@ -1,3 +1,4 @@
+import {recordsAnotherShopCanRead} from "./workshop-pack-records-so-another-shop-can-read-them.js";
 import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
 import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
@@ -5326,6 +5327,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pack-records-so-another-shop-can-read-them-record":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"レコードの欄の位置と余白を比べる",success:"値を置く場所と余白を区別できました。",run:recordsAnotherShopCanRead.record.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pack-records-so-another-shop-can-read-them-array":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"二件目の欄の番地を求める",success:"二種類の配置で正しい番地を見つけました。",run:recordsAnotherShopCanRead.array.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pack-records-so-another-shop-can-read-them-utf":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"UTFの単位とバイトの並びを見分ける",success:"文字を送るときに数えるものが分かりました。",run:recordsAnotherShopCanRead.utf.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pack-records-so-another-shop-can-read-them-share":{button:'workshop-pack-records-so-another-shop-can-read-them-trial',label:"欄と文字列を送る並びを選ぶ",success:"別の棚を使う工房でも、台帳を読めるようになりました。",run:recordsAnotherShopCanRead.share.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-text":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"文字をUTF-8の並びにする",success:"知らせを送るバイトの並びが決まりました。",run:messagePictureAndChime.text.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-image":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"画素の色と順番を確かめる",success:"小さな絵の四つの色を記録できました。",run:messagePictureAndChime.image.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-message-picture-and-chime-sound":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"録音の標本と間隔を確かめる",success:"音の大きさと時刻を一緒に伝えられました。",run:messagePictureAndChime.sound.run,draw:drawNoticeLogicTable},
