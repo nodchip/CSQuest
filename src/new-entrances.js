@@ -1,3 +1,4 @@
+import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
 import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
 import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
@@ -9147,6 +9148,15 @@ export const newEntrances={
    {...scenario("読取り専用の帯を除くと、それぞれいくつの作業マスを訪れましたか？",workTapeSpaceCases.shared.choices,[workTapeSpaceCases.shared.answer],"入力を読む帯と、書き込む作業帯が別にある"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-shared"},
    {...scenario("AとBのどちらにも分岐できる機械は、どう受理と領域を判断しますか？",workTapeSpaceCases.branches.choices,[workTapeSpaceCases.branches.answer],"同じ入力でAとBの枝を選べる"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-branches"},
    {...scenario("同じ入力で一つの構成を記録するには、どの情報が必要ですか？",workTapeSpaceCases.records.choices,[workTapeSpaceCases.records.answer],"作業マスを s 個までに抑えた機械の構成"),operationTrial:"fpl-workshop-count-work-cells-without-counting-the-read-only-input-records"},
+  ]},
+ 'workshop-reach-the-far-gate-by-reusing-the-middle-check':{region:'workshop',title:"峠を中継して東へ行けると確かめられました",goal:"2歩ずつでつながる中継点を見つけ、同じ考えを機械が通る状態に当てはめましょう。",person:'lira',
+  endingAlt:"山道を歩いた二人の案内人が、中継の橋に着いて声をかけ合っています。",
+  intro:"西から東へ行く道を、4歩以内で見つけたいと考えています。近くの峠を候補にして、前半と後半を同じ机で順に調べます。",
+  lesson:"Savitch の定理の構成は、構成の到達可能性を中継点で二つに分けます。多項式領域で判定する決定性機械は、異なる構成の数から指数時間で抑えられます。",
+  scenarios:[
+   {...scenario("西から東へ4歩以内で行けることを確かめる中継点はどこですか？",midpointConfigurationMathCases.middle.choices,[midpointConfigurationMathCases.middle.answer],"西→森→峠→谷→東を結ぶ一方向の道"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-middle"},
+   {...scenario("中継を一つずつ試すには、どれだけの作業領域を置きますか？",midpointConfigurationMathCases.reuse.choices,[midpointConfigurationMathCases.reuse.answer],"同じ判定を、構成の数が M 個の機械に使う"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-reuse"},
+   {...scenario("停止する決定性機械の構成数から、どのクラスの包含が従いますか？",midpointConfigurationMathCases.containment.choices,[midpointConfigurationMathCases.containment.answer],"同じ入力で、決定性の機械が同じ構成に戻る"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

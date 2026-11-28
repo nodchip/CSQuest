@@ -1,3 +1,4 @@
+import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
 import {workTapeSpaceCases} from "./workshop-count-work-cells-without-counting-the-read-only-input.js";
 import {machineFormulaTableauCases} from "./workshop-encode-an-accepting-machine-record-as-conditions.js";
 import {machineTimeLanguageCases} from "./workshop-count-transitions-per-path-before-counting-all-paths.js";
@@ -5538,6 +5539,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-middle":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"西から峠までと、峠から東までがそれぞれ2歩です。",run:midpointConfigurationMathCases.middle.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-reuse":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"中継を順に試し、両側を別々に判定するため、残す情報は再帰の各段だけです。",run:midpointConfigurationMathCases.reuse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment":{button:'workshop-reach-the-far-gate-by-reusing-the-middle-check-trial',label:"この判断を試す",success:"停止までにたどれる異なる構成の数が、遷移数の上界になります。",run:midpointConfigurationMathCases.containment.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-cells-without-counting-the-read-only-input-shared":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"作業帯で訪れた異なるマスを数え、読取り専用の入力帯は分けます。",run:workTapeSpaceCases.shared.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-cells-without-counting-the-read-only-input-branches":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"非決定性の受理は一つの受理枝で決まります。両枝を一つずつ見る上界は3マスです。",run:workTapeSpaceCases.branches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-work-cells-without-counting-the-read-only-input-records":{button:'workshop-count-work-cells-without-counting-the-read-only-input-trial',label:"この判断を試す",success:"次の遷移を判断できるように、機械の状態と読んでいる位置、作業帯の内容をそろえます。",run:workTapeSpaceCases.records.run,draw:drawNoticeLogicTable},

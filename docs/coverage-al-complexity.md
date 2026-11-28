@@ -45,7 +45,7 @@
 | 9a-ii | KA Core | Cook–Levin の定理 | 検証済み | 計算表の初期・一意性・遷移・終点の条件を区別し、受理と充足の両向きを追う。 |
 | 9b | KA Core | 領域計算量 | 部分 | 865・866で訪問マスと到達可能性を比較。一般の領域上界と非決定性は未評価。 |
 | 9b-i | KA Core | 非決定性・決定性の領域計算量 | 検証済み | 入力帯を除いて訪れた作業マスを数え、決定性と非決定性で領域上限を選ぶ。 |
-| 9b-ii | KA Core | Savitch の定理 | 部分 | 866で５門の到達可能性を中継点に分け、領域再利用と定理の条件を説明。一般の構成・領域上界の証明は未評価。 |
+| 9b-ii | KA Core | Savitch の定理 | 検証済み | 到達判定の中継、作業領域の再利用、NSPACE(s)をDSPACE(s²)で抑える理由を選ぶ。 |
 
 ## 例示学習成果
 
@@ -70,7 +70,7 @@
 | 17 | KA Core | Cook–Levin の定理と SAT の NP 完全性 | ゲーム内の代替評価を検証済み | 任意のNP機械から多項式時間でSATへ写す条件と、SATの候補検証を合わせる。 |
 | 18 | KA Core | P と NP | ゲーム内の代替評価を検証済み | 受理する枝と決定性の全探索の違いを選び、P・NPを入力長で分類する。 |
 | 19 | KA Core | 帰着による NP 完全性の証明 | ゲーム内の代替評価を検証済み | 固定例で妥当な帰着の部品を組み、変換とNPに含まれることの根拠を選ぶ。 |
-| 20 | KA Core | PSPACE と EXP の関係 | 部分 | 868で有限の構成数と決定的な再訪を操作し、PSPACE ⊆ EXP を説明。一般の構成数上界や自由な証明は未評価。 |
+| 20 | KA Core | PSPACE と EXP の関係 | ゲーム内の代替評価を検証済み | 必ず停止する決定性機械の構成数を用い、PSPACEがEXPに含まれる向きと根拠を選ぶ。 |
 
 `tests/search-growth.test.js`、`tests/search-benchmark.test.js`、`tests/recursion-tree.test.js`、`tests/amortized-credit.test.js`、`tests/complexity-classes.test.js`、`tests/cover-reduction.test.js` は各固定例を検査する。
 
@@ -105,3 +105,5 @@
 操作、検証、評価の範囲は[受理までの記録を条件の組にできました](workshop-encode-an-accepting-machine-record-as-conditions-audit.md)を参照。
 
 操作、検証、評価の範囲は[入力を読む帯と作業に使う帯を分けられました](workshop-count-work-cells-without-counting-the-read-only-input-audit.md)を参照。
+
+操作、検証、評価の範囲は[峠を中継して東へ行けると確かめられました](workshop-reach-the-far-gate-by-reusing-the-middle-check-audit.md)を参照。
