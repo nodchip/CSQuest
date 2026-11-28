@@ -1,3 +1,4 @@
+import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
 import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
 import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
@@ -8229,6 +8230,15 @@ export const newEntrances={
    {...scenario("最初は使えない装置にどう問い合わせますか？",retryBackoffNotification.backoff.choices,[retryBackoffNotification.backoff.answer],"前の問い合わせからの間隔を見ます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-backoff"},
    {...scenario("状態を変える相手から通知を受け取れます。知らせの後で何をしますか？",retryBackoffNotification.notify.choices,[retryBackoffNotification.notify.answer],"知らせを受けた時と操作を始める条件を分けます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-notify"},
    {...scenario("次の試行が刻み7で、依頼の期限は刻み6です。どうしますか？",retryBackoffNotification.deadline.choices,[retryBackoffNotification.deadline.answer],"どちらが先に来るか見ます。"),operationTrial:"fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-deadline"},
+  ]},
+ 'workshop-let-checked-tags-start-the-next-work':{region:'workshop',title:"点検がそろった知らせで、次の作業を始められました",goal:"点検完了の出来事に反応して、結果を次の仕事へ渡そう。",person:'lira',
+  endingAlt:"二つの作業台から確定した札が届き、知らせを受けた係が次の配達を準備している。",
+  intro:"二つの札を点検し、確定した値を配達先ごとに分けます。札の点検を同時に進めて、配る係へはいつ知らせるか決めましょう。",
+  lesson:"反応型の継続処理では、必要な出来事が起きた時に、次の活動を始めます。先に受け取る準備をしておくと、通知が起きた時に結果を受け渡せます。複数の活動の結果が必要なら、すべてそろう条件で次の一群を始め、その結果も確認します。",
+  scenarios:[
+   {...scenario("二つの札の点検を始めます。同時に、配る係をどう準備しますか？",reactiveCheckedTagStages.listen.choices,[reactiveCheckedTagStages.listen.answer],"どの知らせで次の仕事を始めるか決めます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-listen"},
+   {...scenario("札Bだけが先に確定しました。配る係をいつ動かしますか？",reactiveCheckedTagStages.gate.choices,[reactiveCheckedTagStages.gate.answer],"Aも必要か、点検の状態を確かめます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-gate"},
+   {...scenario("点検した結果がそろいました。作業の予定をどうつなぎますか？",reactiveCheckedTagStages.next.choices,[reactiveCheckedTagStages.next.answer],"次の群の開始と完了も考えます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-next"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

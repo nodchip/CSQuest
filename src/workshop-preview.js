@@ -1,3 +1,4 @@
+import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
 import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
 import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
@@ -5447,6 +5448,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-checked-tags-start-the-next-work-listen":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"次の作業を起こす準備をする",success:"点検と受け手の準備ができました。",run:reactiveCheckedTagStages.listen.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-checked-tags-start-the-next-work-gate":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"必要な完了を待って次を起こす",success:"必要な二つの結果をそろえられました。",run:reactiveCheckedTagStages.gate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-checked-tags-start-the-next-work-next":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"一群の完了に続けて次の活動を開始する",success:"二つの段階を正しくつなげられました。",run:reactiveCheckedTagStages.next.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-backoff":{button:'workshop-check-the-kiln-without-keeping-the-attendant-busy-trial',label:"失敗後の再試行間隔を広げる",success:"装置を必要以上に待たせず使える時を確かめられました。",run:retryBackoffNotification.backoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-notify":{button:'workshop-check-the-kiln-without-keeping-the-attendant-busy-trial',label:"通知の後に条件を確認する",success:"待っていた条件を確認できました。",run:retryBackoffNotification.notify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-kiln-without-keeping-the-attendant-busy-deadline":{button:'workshop-check-the-kiln-without-keeping-the-attendant-busy-trial',label:"再試行と期限を別に管理する",success:"確認できた範囲を期限内に伝えられました。",run:retryBackoffNotification.deadline.run,draw:drawNoticeLogicTable},
