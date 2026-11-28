@@ -1,3 +1,4 @@
+import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
 import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
 import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
@@ -6427,6 +6428,17 @@ export const newEntrances={
    {...scenario("複製する表示を変更すると、元のファイルの値も変わりますか？",workshopCopyAPageOnlyWhenItChangesTrials.mapping.choices,[workshopCopyAPageOnlyWhenItChangesTrials.mapping.answer],"Windowsで同じファイルを開いた二つの表示の結果を見ます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-mapping"},
    {...scenario("仮想機械の中で使う番地は、実機でどこに届きますか？",workshopCopyAPageOnlyWhenItChangesTrials.nested.choices,[workshopCopyAPageOnlyWhenItChangesTrials.nested.answer],"ゲストの中の対応を調べる表と、実機の枠へ変える表を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-nested"},
    {...scenario("同じ記憶を使う仕事で複製や変換を減らすには、どんな条件を見ますか？",workshopCopyAPageOnlyWhenItChangesTrials.trade.choices,[workshopCopyAPageOnlyWhenItChangesTrials.trade.answer],"読む場合、書く場合、広い領域を変換する場合を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-trade"},
+  ]},
+ 'workshop-keep-the-deliveries-moving':{region:'workshop',title:"受け皿と装置を使って、届いた仕事を流す",goal:"短い待ちに備え、装置への番地と転送の方法を選ぼう。",person:'lira',
+  endingAlt:"工房の仲間が水で動く装置と作業机をつなぎ、二つの受け皿で届いた品を確かめている。",
+  intro:"工房へ三組の品が順に届きます。作業机がふさがるたびに、装置まで次の品を待たせていました。受け皿を増やすと何が変わるか調べ、記録を直接、記憶へ運ぶ装置も使ってみましょう。",
+  lesson:"入出力バッファは、装置と計算が進む速さの違いを受け止めます。空きがなくなったら、送る側に待ってもらいます。装置のレジスターを番地で扱う方法や準備ができたかを調べる方法があります。DMAでは、CPUが準備と完了を受け持ち、転送を装置に任せます。",
+  scenarios:[
+   {...scenario("受け皿が一つのときと二つのとき、三組の仕上がりは何刻になりますか？",workshopKeepTheDeliveriesMovingTrials.overlap.choices,[workshopKeepTheDeliveriesMovingTrials.overlap.answer],"一組を受け取る時間は二刻、仕上げは三刻です。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-overlap"},
+   {...scenario("書く側へ待つよう知らせたとき、すでに送った記録はどうなりますか？",workshopKeepTheDeliveriesMovingTrials.backpressure.choices,[workshopKeepTheDeliveriesMovingTrials.backpressure.answer],"受け取っていない場合と、受け取った上で空きを待つ場合を見ます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-backpressure"},
+   {...scenario("装置用の番地では、どう仕事を始め、終わったかを知りますか？",workshopKeepTheDeliveriesMovingTrials.registers.choices,[workshopKeepTheDeliveriesMovingTrials.registers.answer],"制御、状態、データの役割を分けます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-registers"},
+   {...scenario("CPUが一単位に1刻、DMAが準備と完了に計7刻を使うなら、どこでDMAを使いますか？",workshopKeepTheDeliveriesMovingTrials.dma.choices,[workshopKeepTheDeliveriesMovingTrials.dma.answer],"4単位と64単位で、CPUが使う時間を比べます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-dma"},
+   {...scenario("装置が転送の途中で使っているバッファは、誰が使ってよいですか？",workshopKeepTheDeliveriesMovingTrials.policy.choices,[workshopKeepTheDeliveriesMovingTrials.policy.answer],"始める前と、完了を確認した後で使える人を区別します。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-policy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

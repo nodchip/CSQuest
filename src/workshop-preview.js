@@ -1,3 +1,4 @@
+import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
 import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
 import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
@@ -5278,6 +5279,11 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-deliveries-moving-overlap":{button:'workshop-keep-the-deliveries-moving-trial',label:"受取りと仕上げが重なる時間を比べる",success:"二つの受け皿で仕事を重ねられました。",run:workshopKeepTheDeliveriesMovingTrials.overlap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-deliveries-moving-backpressure":{button:'workshop-keep-the-deliveries-moving-trial',label:"バッファと送る側への知らせを確認する",success:"送る速さを調整し、受け取った順を保てました。",run:workshopKeepTheDeliveriesMovingTrials.backpressure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-deliveries-moving-registers":{button:'workshop-keep-the-deliveries-moving-trial',label:"装置の番地の読み書きを分ける",success:"状態とデータを使う役割を確認しました。",run:workshopKeepTheDeliveriesMovingTrials.registers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-deliveries-moving-dma":{button:'workshop-keep-the-deliveries-moving-trial',label:"小さな転送と大きな転送のCPU時間を比べる",success:"装置に任せる利点がある範囲を選べました。",run:workshopKeepTheDeliveriesMovingTrials.dma.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-deliveries-moving-policy":{button:'workshop-keep-the-deliveries-moving-trial',label:"記憶の範囲と完了の確かめ方を選ぶ",success:"転送の間と、終わった後の役割を分けました。",run:workshopKeepTheDeliveriesMovingTrials.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-page-only-when-it-changes-copy":{button:'workshop-copy-a-page-only-when-it-changes-trial',label:"いつページを共有し、いつ複製するか選ぶ",success:"書き換えるページだけを分けられました。",run:workshopCopyAPageOnlyWhenItChangesTrials.copy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-page-only-when-it-changes-mapping":{button:'workshop-copy-a-page-only-when-it-changes-trial',label:"ファイルへの書込みを比べる",success:"変更した側と、元の値の違いを確認しました。",run:workshopCopyAPageOnlyWhenItChangesTrials.mapping.run,draw:drawNoticeLogicTable},
  "fpl-workshop-copy-a-page-only-when-it-changes-nested":{button:'workshop-copy-a-page-only-when-it-changes-trial',label:"ゲストと実機の二段階の変換を追う",success:"どちらの範囲を誰が管理するかを確かめました。",run:workshopCopyAPageOnlyWhenItChangesTrials.nested.run,draw:drawNoticeLogicTable},

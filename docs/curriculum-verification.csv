@@ -11,7 +11,7 @@ MSF-Discrete:outcome:cs-core:5.a,garden-modulo-positive;garden-modulo-negative;g
 AL-Foundational:topic:cs-core:6.a,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
 AL-Foundational:outcome:cs-core:7,station-heap-queue;station-heap-insert;station-heap-remove,docs/endgame-heap-audit.md,tests/endgame-heap.test.js,docs/endgame-heap-audit.md
 AR-Representation:outcome:cs-core:7,forge-carrysigns-signed;forge-carrysigns-unsigned;forge-carrysigns-compare,docs/endgame-carry-signs-audit.md,tests/endgame-carry-signs.test.js,docs/endgame-carry-signs-audit.md
-OS-Devices:outcome:ka-core:5,forge-dmagems-cpu;forge-dmagems-dma;forge-dmagems-compare,docs/endgame-dma-gems-audit.md,tests/endgame-dma-gems.test.js,docs/endgame-dma-gems-audit.md
+OS-Devices:outcome:ka-core:5,forge-dmagems-cpu;forge-dmagems-dma;forge-dmagems-compare;workshop-keep-the-deliveries-moving,docs/endgame-dma-gems-audit.md,tests/endgame-dma-gems.test.js,docs/endgame-dma-gems-audit.md
 PDC-Coordination:topic:cs-core:2.a,harbor-join;harbor-rendezvous-free;harbor-rendezvous-barrier;harbor-rendezvous-compare,docs/endgame-cooperation-audit.md,tests/endgame-rendezvous.test.js,docs/endgame-cooperation-audit.md
 PDC-Coordination:outcome:cs-core:2,harbor-join,docs/endgame-cooperation-audit.md,tests/endgame-cooperation.test.js,docs/endgame-cooperation-audit.md
 DM-Modeling:outcome:cs-core:2,valley-modeling-one;valley-modeling-many;valley-modeling-lookup,docs/endgame-modeling-audit.md,tests/endgame-modeling.test.js,docs/endgame-modeling-audit.md
@@ -1605,3 +1605,7 @@ OS-Memory:topic:ka-core:4,workshop-finish-the-table-with-fewer-page-loads,docs/w
 OS-Memory:outcome:ka-core:5,workshop-finish-the-table-with-fewer-page-loads,docs/workshop-finish-the-table-with-fewer-page-loads-audit.md,tests/workshop-finish-the-table-with-fewer-page-loads.test.js,docs/workshop-finish-the-table-with-fewer-page-loads-audit.md
 OS-Memory:topic:non-core:8,workshop-copy-a-page-only-when-it-changes,docs/workshop-copy-a-page-only-when-it-changes-audit.md,tests/workshop-copy-a-page-only-when-it-changes.test.js,docs/workshop-copy-a-page-only-when-it-changes-audit.md
 OS-Memory:outcome:non-core:6,workshop-copy-a-page-only-when-it-changes,docs/workshop-copy-a-page-only-when-it-changes-audit.md,tests/workshop-copy-a-page-only-when-it-changes.test.js,docs/workshop-copy-a-page-only-when-it-changes-audit.md
+OS-Devices:topic:ka-core:1,workshop-keep-the-deliveries-moving,docs/workshop-keep-the-deliveries-moving-audit.md,tests/workshop-keep-the-deliveries-moving.test.js,docs/workshop-keep-the-deliveries-moving-audit.md
+OS-Devices:topic:ka-core:2,workshop-keep-the-deliveries-moving,docs/workshop-keep-the-deliveries-moving-audit.md,tests/workshop-keep-the-deliveries-moving.test.js,docs/workshop-keep-the-deliveries-moving-audit.md
+OS-Devices:outcome:ka-core:1,workshop-keep-the-deliveries-moving,docs/workshop-keep-the-deliveries-moving-audit.md,tests/workshop-keep-the-deliveries-moving.test.js,docs/workshop-keep-the-deliveries-moving-audit.md
+OS-Devices:outcome:ka-core:4,workshop-keep-the-deliveries-moving,docs/workshop-keep-the-deliveries-moving-audit.md,tests/workshop-keep-the-deliveries-moving.test.js,docs/workshop-keep-the-deliveries-moving-audit.md
