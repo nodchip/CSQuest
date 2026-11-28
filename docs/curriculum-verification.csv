@@ -1517,3 +1517,6 @@ SF-Security:outcome:cs-core:2,workshop-different-locks-for-different-doors,docs/
 SF-Security:topic:ka-core:3.a,workshop-which-guard-notices-what,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,docs/workshop-which-guard-notices-what-audit.md
 SF-Security:topic:ka-core:3.b,workshop-which-guard-notices-what,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,docs/workshop-which-guard-notices-what-audit.md
 SF-Security:outcome:ka-core:3,workshop-which-guard-notices-what,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,docs/workshop-which-guard-notices-what-audit.md
+SF-Design:topic:cs-core:1,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md
+SF-Design:outcome:cs-core:1,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md
+SF-Design:outcome:cs-core:2,workshop-design-the-shared-depot,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,docs/workshop-design-the-shared-depot-audit.md

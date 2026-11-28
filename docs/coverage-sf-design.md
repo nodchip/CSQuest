@@ -6,15 +6,15 @@
 
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
-| 1 | CS Core | 活性、安全性、堅牢性、拡張性、セキュリティなどの設計基準 | 部分 | 依頼242で排他の約束違反、244で行き止まりを固定モデル上で探索。各基準の一般的な定義、拡張性や堅牢性の体系的比較は未評価。 |
+| 1 | CS Core | 活性、安全性、堅牢性、拡張性、セキュリティなどの設計基準 | 検証済み | 共有在庫の設計で各品質条件を定義し、五つの機能・異常と負荷の上限を比較する。 |
 | 2 | KA Core | 代表的なシステムの設計 | 部分 | 1190で Linux VFS の共通窓口、1192で Spark の RDD の遅延評価とキー別再配置を固定例でたどる。Linux・Spark 全体や Apache HTTP Server は未評価。 |
 
 ## 例示学習成果
 
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
-| 1 | CS Core | 一般的な設計基準を説明 | 部分 | 依頼242・244で排他違反と行き止まりを比べる。活性の一般的な保証や自由な説明は評価しない。 |
-| 2 | CS Core | 機能要件と基準から高水準設計を提示 | 部分 | 依頼1189で受付・同時更新・記録・確定の４選択を組み合わせ、通常と４つの品質場面を試す。一般の要件から自由に設計を提示する力は評価しない。 |
+| 1 | CS Core | 一般的な設計基準を説明 | ゲーム内の代替評価を検証済み | 二重配達を防ぐ安全性、待ちに応える活性、異常や再起動、負荷増加、権限の意味を事例に合わせて選ぶ。 |
+| 2 | CS Core | 機能要件と基準から高水準設計を提示 | ゲーム内の代替評価を検証済み | 本人の確認、在庫と台帳をまとめる記録、返事を順序カードで構成し、要件に対応した通常と異常の試験を選ぶ。 |
 | 3 | KA Core | 代表的なシステムの設計を説明 | 部分 | 1190で Linux VFS の共通窓口、1192で Spark の変換・アクション・再配置を固定例で比較。システム全体や自由な説明は未評価。 |
 
 対応する実装と検証は `src/model-checking.js`・`tests/model-checking.test.js`、`src/deadlock-checking.js`・`tests/deadlock-checking.test.js`、`src/contract-exhaustive.js`・`tests/contract-exhaustive.test.js` を参照。有限モデルの網羅は実システム一般の性質を証明しない。
@@ -24,3 +24,5 @@
 依頼1190は [Linux カーネルの VFS 解説](https://docs.kernel.org/filesystems/vfs.html) と [Linux の open](https://man7.org/linux/man-pages/man2/open.2.html) を参考に、既存の ext4 通常ファイルと procfs 疑似ファイルについて、パス・キャッシュ外れ時の種類別探索・ファイル記述子・読取り処理を固定の５段階で追う。実カーネルの実行トレースではなく、権限やキャッシュ詳細、すべての呼び出しや種類は省略。`tests/linux-vfs-trail.test.js` で両例の段階・誤操作・復元を検査する。
 
 依頼1192は [Apache Spark の RDD ガイド](https://spark.apache.org/docs/latest/rdd-programming-guide.html)と[クラスターの構成](https://spark.apache.org/docs/latest/cluster-overview.html)を参考に、固定６札・２分割の色別集計で変換、アクション、キーごとの再配置を操作する。宛先は教材上の規約で、実クラスター、部分集計、通信、耐障害性や性能を評価しない。`tests/spark-shuffle.test.js` で64通りの行き先と途中復元を検査する。
+
+操作、検証、評価の範囲は[二人が同じ倉庫を使える仕組みを組む](workshop-design-the-shared-depot-audit.md)を参照。

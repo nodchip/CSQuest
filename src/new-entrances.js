@@ -1,3 +1,4 @@
+import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
 import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
@@ -5998,6 +5999,16 @@ export const newEntrances={
    {...scenario("見逃しをなくしたい時、境界をどこに置くと、ほかにどんな負担が出ますか？",workshopWhichGuardNoticesWhatTrials.intrusion.choices,[workshopWhichGuardNoticesWhatTrials.intrusion.answer],"本来の例と警報の有無を突き合わせます。"),operationTrial:"fpl-workshop-which-guard-notices-what-intrusion"},
    {...scenario("端末の確認表を更新すると、どの札の隔離が変わりますか？",workshopWhichGuardNoticesWhatTrials.files.choices,[workshopWhichGuardNoticesWhatTrials.files.answer],"隔離されたことだけで、害があるかは決めません。"),operationTrial:"fpl-workshop-which-guard-notices-what-files"},
    {...scenario("通信を通す決まり、見張り、札の検査は、どこで使いますか？",workshopWhichGuardNoticesWhatTrials.roles.choices,[workshopWhichGuardNoticesWhatTrials.roles.answer],"何を受け取り、何を出す仕組みか見ます。"),operationTrial:"fpl-workshop-which-guard-notices-what-roles"},
+  ]},
+ 'workshop-design-the-shared-depot':{region:'workshop',title:"二人が同じ倉庫を使える仕組みを組む",goal:"守る約束を決め、受付、記録、返事をつなげよう。",person:'lira',
+  endingAlt:"工房の仲間が共同倉庫の模型で、受付と記録庫の場所や仕事の流れを確かめる。",
+  intro:"旅人の頼んだ材料を倉庫から渡します。残り一つに二人から依頼が来ても二つは渡せません。返事が来ない人を残さず、停電や予約の多い日にも対応するため、受付から返事までの仕組みを組んでください。",
+  lesson:"システムの設計は、何をするかという機能と、どの条件でどう働くかという基準をもとに考えます。安全性、活性、堅牢性、スケーラビリティ、セキュリティを確認し、役割を分けて組み合わせます。通常、同時、中断、権限、負荷の場面で設計が約束を守るか確かめます。",
+  scenarios:[
+   {...scenario("倉庫で起きてはいけないことと、続けて起きてほしいことは何ですか？",workshopDesignTheSharedDepotTrials.quality.choices,[workshopDesignTheSharedDepotTrials.quality.answer],"在庫の約束を守ることと、依頼に結果が出ることを分けます。"),operationTrial:"fpl-workshop-design-the-shared-depot-quality"},
+   {...sequence("依頼を受けてから返事まで、誰がどの順で処理しますか？",workshopDesignTheSharedDepotTrials.design.choices,workshopDesignTheSharedDepotTrials.design.answer,"誰が使えるかを確かめてから、確定した結果を返します。"),operationTrial:"fpl-workshop-design-the-shared-depot-design"},
+   {...scenario("選んだ仕組みが動くか、どんな場面で試しますか？",workshopDesignTheSharedDepotTrials.tests.choices,[workshopDesignTheSharedDepotTrials.tests.answer],"ふつうの受取りで表れない場合も考えます。"),operationTrial:"fpl-workshop-design-the-shared-depot-tests"},
+   {...scenario("受付を四つに増やすと、一拍にいくつまで確定しますか？",workshopDesignTheSharedDepotTrials.capacity.choices,[workshopDesignTheSharedDepotTrials.capacity.answer],"受付と、全員が使う記録庫の限りを見ます。"),operationTrial:"fpl-workshop-design-the-shared-depot-capacity"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -70,7 +70,8 @@ const chains={
   ['shared-workshop-resources'],
   ['trust-the-workshop-copy'],
   ['keep-the-workshop-running'],
-  ['protect-the-workshop-records']
+  ['protect-the-workshop-records'],
+  ['plan-and-share-the-workshop']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

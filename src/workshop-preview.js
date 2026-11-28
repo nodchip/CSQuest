@@ -1,3 +1,4 @@
+import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
 import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
 import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
@@ -5239,6 +5240,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-the-shared-depot-quality":{button:'workshop-design-the-shared-depot-trial',label:"倉庫に必要な設計基準を選ぶ",success:"守りたい条件が具体的になりました。",run:workshopDesignTheSharedDepotTrials.quality.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-the-shared-depot-design":{button:'workshop-design-the-shared-depot-trial',label:"受付、記録、返事の役割を並べる",success:"設計のつながりを決めました。",run:workshopDesignTheSharedDepotTrials.design.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-the-shared-depot-tests":{button:'workshop-design-the-shared-depot-trial',label:"設計を通常と別の条件で照合する",success:"異なる基準を試す場面を選べました。",run:workshopDesignTheSharedDepotTrials.tests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-the-shared-depot-capacity":{button:'workshop-design-the-shared-depot-trial',label:"仕事を増やし、次の制約を確認する",success:"どこを増やすとよいか判断できました。",run:workshopDesignTheSharedDepotTrials.capacity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-guard-notices-what-firewall":{button:'workshop-which-guard-notices-what-trial',label:"返事と別の通信を入口で照合する",success:"どういう通信を通すか決めました。",run:workshopWhichGuardNoticesWhatTrials.firewall.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-guard-notices-what-intrusion":{button:'workshop-which-guard-notices-what-trial',label:"警報の境界と二種類の誤りを比べる",success:"警報を調べる件数も考えられました。",run:workshopWhichGuardNoticesWhatTrials.intrusion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-which-guard-notices-what-files":{button:'workshop-which-guard-notices-what-trial',label:"確認表の更新と隔離の結果を比べる",success:"人が確認する必要のある結果を選びました。",run:workshopWhichGuardNoticesWhatTrials.files.run,draw:drawNoticeLogicTable},

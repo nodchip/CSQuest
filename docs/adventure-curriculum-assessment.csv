@@ -2091,3 +2091,6 @@ SF-Security:学習成果:CS Core:2,workshop-different-locks-for-different-doors,
 SF-Security:トピック:KA Core:3a,workshop-which-guard-notices-what,検証済み,通信規則の許可と見張りの警報を、履歴・期限・正常な通信と誤警報・見逃しの模型で比較する。,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,実装時の教材照合
 SF-Security:トピック:KA Core:3b,workshop-which-guard-notices-what,検証済み,特徴表の更新前後を比較し、隔離と担当による確認、誤警報、見逃し、動作による検査への広がりを区別する。,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,実装時の教材照合
 SF-Security:学習成果:KA Core:3,workshop-which-guard-notices-what,検証済み,ファイアウォール、侵入検知、端末のウイルス対策に、利用する情報、判断、運用での役割を割り当てる。,docs/workshop-which-guard-notices-what-audit.md,tests/workshop-which-guard-notices-what.test.js,実装時の教材照合
+SF-Design:トピック:CS Core:1,workshop-design-the-shared-depot,検証済み,共有在庫の設計で各品質条件を定義し、五つの機能・異常と負荷の上限を比較する。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
+SF-Design:学習成果:CS Core:1,workshop-design-the-shared-depot,検証済み,二重配達を防ぐ安全性、待ちに応える活性、異常や再起動、負荷増加、権限の意味を事例に合わせて選ぶ。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
+SF-Design:学習成果:CS Core:2,workshop-design-the-shared-depot,検証済み,本人の確認、在庫と台帳をまとめる記録、返事を順序カードで構成し、要件に対応した通常と異常の試験を選ぶ。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
