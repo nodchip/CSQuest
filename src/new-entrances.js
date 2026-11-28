@@ -1,3 +1,4 @@
+import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
 import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
 import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
 import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
@@ -10285,6 +10286,15 @@ export const newEntrances={
    {...scenario("前の模様は次の画像のどこに移りましたか？",CartFramesAndOcclusion.match.choices,[CartFramesAndOcclusion.match.answer],"次の画像で同じ小さな模様を探す"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-match"},
    {...scenario("動かない柵を基準にすると荷台はいくつずれましたか？",CartFramesAndOcclusion.background.choices,[CartFramesAndOcclusion.background.answer],"カメラを動かしたとき、背景もずれた"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-background"},
    {...scenario("荷台が隠れたとき、どう記録しますか？",CartFramesAndOcclusion.hidden.choices,[CartFramesAndOcclusion.hidden.answer],"荷台が柵の後ろに入る"),operationTrial:"fpl-workshop-track-a-cart-in-two-frames-and-remove-background-motion-hidden"},
+  ]},
+ 'workshop-compare-generated-repairs-with-the-details-that-survived':{region:'workshop',title:"残った絵と生成した修復案を区別した",goal:"画像を生成する手順を選び、二案を数で比べ、どこまでを観測として示せるか決めてください。",person:'lira',
+  endingAlt:"壁に残った縁の絵の横に、中央を補った二通りの案を置く工房の絵師",
+  intro:"工房の古い壁絵に、欠けた色を補います。明るさを合わせるだけだと二つの候補を区別できず、どこを生成したかも記録したいそうです。",
+  lesson:"画像の生成モデルは、学んだ像の特徴から候補を作れます。拡散型では乱れを加える過程を使って学び、作るときは逆の向きに進めます。自然に見える補いも、元の像を直接観測した結果とは区別します。",
+  scenarios:[
+   {...scenario("拡散型の生成では、どんな方向に学び、画像を作りますか？",MosaicDenoisingModels.learn.choices,[MosaicDenoisingModels.learn.answer],"絵の乱れを少しずつ作る"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-learn"},
+   {...scenario("二組の値だけから、どちらが元の絵か決められますか？",MosaicDenoisingModels.ambiguous.choices,[MosaicDenoisingModels.ambiguous.answer],"残った二つの色の明るさを合わせる"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-ambiguous"},
+   {...scenario("展示するとき、現存する部分と生成した案をどう示しますか？",MosaicDenoisingModels.mark.choices,[MosaicDenoisingModels.mark.answer],"修復した絵と現存する部分を展示する"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-mark"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
