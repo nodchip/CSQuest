@@ -9,8 +9,8 @@
 | 1a | CS Core | 仕様に照らす検証 | 検証済み | 改修前後の表示と閉鎖・迂回の仕様を照合 |
 | 1b | CS Core | 目的に照らす妥当性確認 | 検証済み | 初めての旅人が用件を達成できたか、条件と結果を判断 |
 | 2 | CS Core | 変更後の機能維持と試験 | 検証済み | 追加動作、通常・拒否・旧保存の回帰を分類 |
-| 3a | CS Core | 使用性の試験 | 部分 | 979で５人の架空の操作結果を目標と比較。実際の利用者調査や一般の使用性は未評価。 |
-| 3b | CS Core | 信頼性の試験 | 部分 | 979で４回の架空の読戻し結果を比較。長期運用や一般の信頼性は未評価。 |
+| 3a | CS Core | 使用性の試験 | 検証済み | 助けなしの達成、時間、迷いと対象の条件を判断 |
+| 3b | CS Core | 信頼性の試験 | 検証済み | 通常と中断、試行数と失敗した状態、再現条件を比較 |
 | 3c | CS Core | 仕様適合の試験 | 部分 | 23 の固定例 |
 | 3d | CS Core | 性能の試験 | 部分 | 254 の固定記録 |
 | 3e | CS Core | セキュリティの試験 | 部分 | 329で正当な利用者と侵入者についてアクセス設定を試す固定例。実際の侵入試験や網羅的な安全性評価は未評価。 |
@@ -147,3 +147,5 @@
 操作、検証、評価の範囲は[決めた通りに動くかと、旅人が目的を果たせるかを確かめよう](workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need-audit.md)を参照。
 
 操作、検証、評価の範囲は[古い約束を守りながら変更し、読める試験を残そう](workshop-keep-regression-checks-readable-while-the-gate-rules-change-audit.md)を参照。
+
+操作、検証、評価の範囲は[案内が使えるかと、繰り返しても結果が失われないかを分けて調べよう](workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice-audit.md)を参照。

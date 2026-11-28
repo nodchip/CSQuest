@@ -1,3 +1,4 @@
+import {usabilityAndReliabilityEvidence} from "./workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice.js";
 import {regressionAndDescriptiveTestStyle} from "./workshop-keep-regression-checks-readable-while-the-gate-rules-change.js";
 import {verifyAndValidateTheGateNeed} from "./workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need.js";
 import {operationsFeedbackAndResilientRouteService} from "./workshop-use-operational-feedback-to-keep-a-route-information-service-resilient.js";
@@ -13257,6 +13258,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("変更後に何を試せば、以前にできたことも確かめられますか？",regressionAndDescriptiveTestStyle.observe.choices,[regressionAndDescriptiveTestStyle.observe.answer],"変更で確かめる経路"),operationTrial:"fpl-workshop-keep-regression-checks-readable-while-the-gate-rules-change-observe"},
    {...scenario("同じ条件を何回か書く試験と、まとめる試験をどう選びますか？",regressionAndDescriptiveTestStyle.review.choices,[regressionAndDescriptiveTestStyle.review.answer],"試験の書き方を比べる"),operationTrial:"fpl-workshop-keep-regression-checks-readable-while-the-gate-rules-change-review"},
+  ]},
+ 'workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice':{region:'workshop',title:"案内が使えるかと、繰り返しても結果が失われないかを分けて調べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は案内で道を選ぶ試験と、保存した予約を読み直す試験を行いました。合格は別々の条件で判断します。",
+  intro:"工房は案内で道を選ぶ試験と、保存した予約を読み直す試験を行いました。合格は別々の条件で判断します。",
+  lesson:"使用性の試験では実際の目的に沿う作業の達成、時間、迷いや支援を調べます。信頼性の試験では繰り返し、条件や障害からの再開で正しく動くかを確かめます。",
+  scenarios:[
+   {...scenario("使いやすさを調べる場合、何を測りますか？",usabilityAndReliabilityEvidence.observe.choices,[usabilityAndReliabilityEvidence.observe.answer],"使いやすさの試験"),operationTrial:"fpl-workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice-observe"},
+   {...scenario("中断しても使えることを、何と比べて確かめますか？",usabilityAndReliabilityEvidence.review.choices,[usabilityAndReliabilityEvidence.review.answer],"信頼性の試験"),operationTrial:"fpl-workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
