@@ -1,3 +1,4 @@
+import {taskBasedDesignEvaluation} from "./workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem.js";
 import {surveyQuestionAndNonresponse} from "./workshop-write-a-neutral-survey-and-interpret-who-did-not-answer.js";
 import {interviewAndNeedsAssessment} from "./workshop-choose-interviews-observation-or-surveys-for-three-different-questions.js";
 import {formativePrototypeCycle} from "./workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change.js";
@@ -12067,6 +12068,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("便の時刻を見つけたか調べるには、どの言い方が合いますか？",surveyQuestionAndNonresponse.question.choices,[surveyQuestionAndNonresponse.question.answer],"利用した人に知らせを見つけられたか聞く"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-question"},
    {...scenario("この結果で、時刻を見つけられなかった人の割合をどう伝えますか？",surveyQuestionAndNonresponse.nonresponse.choices,[surveyQuestionAndNonresponse.nonresponse.answer],"昼と夕方に案内を使う人へ質問を配った架空の記録"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-nonresponse"},
+  ]},
+ 'workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem':{region:'workshop',title:"道を探してもらい、どこで迷ったかを設計に戻そう",goal:"作業を伝えて観察し、できたかと、本人がどう考えたかを分けて記録します。",person:'lira',
+  endingAlt:"案内の試作で便の時刻を探す旅人を、店の担当が静かに観察する",
+  intro:"新しい案内の試作を使って、明日の出発時刻を探してもらいます。操作を案内しすぎず、何を見て迷ったかを調べます。",
+  lesson:"ユーザビリティ試験では、目的の作業を頼み、手順を教えず、達成や間違い、困った箇所を観察します。利用者の立場や理由を聞いて考える共感と、実際に作業を試して確かめる評価は、どちらも改善に必要です。少数の観察をすべての利用者に広げず、案を変えて再確認します。",
+  scenarios:[
+   {...scenario("試作のどこが使いにくいかを見るために、どんな課題を頼みますか？",taskBasedDesignEvaluation.task.choices,[taskBasedDesignEvaluation.task.answer],"試作の案内板で明日の便を探してもらう"),operationTrial:"fpl-workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem-task"},
+   {...scenario("二つの試作で見つかったことを、どこまで結論にして次に何を調べますか？",taskBasedDesignEvaluation.evaluate.choices,[taskBasedDesignEvaluation.evaluate.answer],"同じ役割の参加者が試した架空の結果"),operationTrial:"fpl-workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem-evaluate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
