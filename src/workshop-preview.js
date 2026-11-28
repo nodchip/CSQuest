@@ -1,3 +1,4 @@
+import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
 import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
 import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
 import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
@@ -5850,6 +5851,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-observe":{button:'workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-trial',label:"この判断を試す",success:"製作・使用・交換を同じ期間で加えると9＋8＋9＝26、12＋8＋3＝23です。実際の廃棄や修理で結果は変わり得ます。",run:guideLanternLifecycle.observe.run,reference:guideLanternLifecycle.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-review":{button:'workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-trial',label:"この判断を試す",success:"持続可能性に加え、故障時に誰が困るか、誰が負担を持つか、数字の前提が分かるかも検討します。",run:guideLanternLifecycle.review.run,reference:guideLanternLifecycle.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-observe":{button:'workshop-test-a-conflicting-edit-in-a-shared-route-ledger-trial',label:"この判断を試す",success:"同時利用では更新者が見た版を確かめると、変更の上書きを検出できます。どちらが正しいかは現地の確認が必要です。",run:compareMultiUserLedgerEffects.observe.run,reference:compareMultiUserLedgerEffects.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-review":{button:'workshop-test-a-conflicting-edit-in-a-shared-route-ledger-trial',label:"この判断を試す",success:"複数利用者のシステムでは、操作の順序、権限、公開前の案内の見え方が別の人の行動に影響します。",run:compareMultiUserLedgerEffects.review.run,reference:compareMultiUserLedgerEffects.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-observe":{button:'workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-trial',label:"この判断を試す",success:"オンライン共同体では相談の入口、情報へのアクセス、確認と見直しを運営の手順に含めます。",run:moderateAndSignalInVirtualGathering.observe.run,reference:moderateAndSignalInVirtualGathering.observe.reference,draw:drawNoticeLogicTable},

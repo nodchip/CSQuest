@@ -1,3 +1,4 @@
+import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
 import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
 import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
 import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
@@ -12202,6 +12203,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("後から届いた案内を、そのまま上書きしてよいでしょうか？",compareMultiUserLedgerEffects.observe.choices,[compareMultiUserLedgerEffects.observe.answer],"第7版を見た二つの担当"),operationTrial:"fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-observe"},
    {...scenario("利用者が複数いるので、どんな役割と試験を用意しますか？",compareMultiUserLedgerEffects.review.choices,[compareMultiUserLedgerEffects.review.answer],"台帳に関わる役割"),operationTrial:"fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-review"},
+  ]},
+ 'workshop-include-repair-and-disposal-when-choosing-a-guide-lantern':{region:'workshop',title:"案内の灯りを、修理や引退まで含めて選ぼう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"新しい道しるべを16か所に置きます。工房は同じ明るさの二つの灯りを、交換と手入れを含めて比較します。",
+  intro:"新しい道しるべを16か所に置きます。工房は同じ明るさの二つの灯りを、交換と手入れを含めて比較します。",
+  lesson:"設計の持続可能性は製作、使用、修理、廃棄の範囲で比較します。どこで負荷が掛かるか、保守できるか、誰が故障時の不便や廃材の回収を引き受けるかを調べ、見積もりの前提を伝えます。",
+  scenarios:[
+   {...scenario("四年分の製作・電力・交換を足すと、どちらが小さいですか？",guideLanternLifecycle.observe.choices,[guideLanternLifecycle.observe.answer],"１か所あたり4年使う架空の見積もり"),operationTrial:"fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-observe"},
+   {...scenario("数字だけでは分からない影響をどう確かめますか？",guideLanternLifecycle.review.choices,[guideLanternLifecycle.review.answer],"見積もりから決める前に聞く人"),operationTrial:"fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
