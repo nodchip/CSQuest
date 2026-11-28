@@ -1,3 +1,4 @@
+import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
@@ -7484,6 +7485,16 @@ export const newEntrances={
    {...scenario("細かく水面が揺れた時にも、灯りが忙しく変わらない方法はどれですか？",littleLampByTheWater.threshold.choices,[littleLampByTheWater.threshold.answer],"点ける時と消す時の境目を分けて、間の値でどうするか見ます。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-threshold"},
    {...scenario("案内を50ミリ秒以内に変えるには、どこで判断しますか？",littleLampByTheWater.deadline.choices,[littleLampByTheWater.deadline.answer],"計算時間に、送信、返事、出力に使う時間を足します。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-deadline"},
    {...scenario("値を受け取れない、または古い時は、案内をどうしますか？",littleLampByTheWater.fault.choices,[littleLampByTheWater.fault.answer],"古い値と新しい値は、同じ数字でも別の扱いにします。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-fault"},
+  ]},
+ 'workshop-pass-a-signal-when-the-two-pulses-meet':{region:'workshop',title:"三つの灯りが時を合わせました",goal:"信号を受け取った時刻をたどり、三つの素子がいつ次の信号を送るか調べよう。",person:'lira',
+  endingAlt:"工房で二つの細い信号線が小さな真鍮の灯りに集まり、三つの素子の一つが次の信号を送っている。",
+  intro:"工房には、近い時刻に信号を二つ受け取ると次へ知らせる道具があります。入力が一つずつ離れて届いた時と比べ、三つをつないだ時の出力を調べましょう。",
+  lesson:"ニューロモーフィック計算の一例では、素子が短い信号を送り合います。積分発火モデルは、入力を足し、時間とともに値を減らし、閾値を越えると発火して値を戻します。信号の数と時刻の両方が出力に関わります。通信がまばらな場合はイベントに応じた処理を選べます。",
+  scenarios:[
+   {...scenario("同じ二つの信号でも、どちらの間隔なら次の信号を出せますか？",whenTwoPulsesMeet.close.choices,[whenTwoPulsesMeet.close.answer],"二回目に足す直前に、最初の値がどれだけ残るか見ます。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-close"},
+   {...scenario("二つの素子から一刻遅れて届くと、Cはいつ発火しますか？",whenTwoPulsesMeet.propagate.choices,[whenTwoPulsesMeet.propagate.answer],"Cに届く時刻を並べ、二回目に合計が1以上か調べます。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-propagate"},
+   {...scenario("信号が少ない時は、どんな処理を減らせますか？",whenTwoPulsesMeet.events.choices,[whenTwoPulsesMeet.events.answer],"確認した回数と、信号が届いた回数は違うことに注意します。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-events"},
+   {...scenario("新しい用途で、同じ仕組みが役立つかどう確かめますか？",whenTwoPulsesMeet.ideal.choices,[whenTwoPulsesMeet.ideal.answer],"時刻が答えに関わるか、必要な精度と時間も見ます。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-ideal"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

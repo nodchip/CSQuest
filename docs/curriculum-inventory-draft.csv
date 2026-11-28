@@ -774,7 +774,7 @@ AR-Heterogeneity:トピック:KA Core:3,AR,AR-Heterogeneity,トピック,KA Core
 AR-Heterogeneity:トピック:KA Core:3a,AR,AR-Heterogeneity,トピック,KA Core,3a,機械学習アクセラレータ,検証済み,積和とシストリック配列、入力値の再利用、分割と端、準備・転送・精度の制約。,coverage-ar-heterogeneity.md,15,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:3b,AR,AR-Heterogeneity,トピック,KA Core,3b,ネットワーク内計算,検証済み,中継で同じ合計を作る条件、通信量、回と送り手による重複排除、欠落、数の幅と状態、情報を捨てる限界。,coverage-ar-heterogeneity.md,16,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:3c,AR,AR-Heterogeneity,トピック,KA Core,3c,新しい応用向け組込みシステム,検証済み,センサー・制御・出力の組込み構成、二つの切替境界、観測の時刻と異常、復帰の条件。,coverage-ar-heterogeneity.md,17,原典照合結果は監査記録参照
-AR-Heterogeneity:トピック:KA Core:3d,AR,AR-Heterogeneity,トピック,KA Core,3d,ニューロモーフィック計算,部分,878で離散時間の積分・減衰・閾値・発火後のリセットと入力時刻を操作。実回路、複数素子、学習や実機の性能は未評価。,coverage-ar-heterogeneity.md,18,原典照合結果は監査記録参照
+AR-Heterogeneity:トピック:KA Core:3d,AR,AR-Heterogeneity,トピック,KA Core,3d,ニューロモーフィック計算,検証済み,積分・発火・減衰・リセット、時刻を伝える疎な信号、複数素子の計算、定期処理との違い。,coverage-ar-heterogeneity.md,18,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:3e,AR,AR-Heterogeneity,トピック,KA Core,3e,エッジ計算装置,検証済み,観測点の近くと離れた計算機の役割、端から端までの期限、通信断、記録の遅延送信の使い分け。,coverage-ar-heterogeneity.md,19,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:4,AR,AR-Heterogeneity,トピック,KA Core,4,3D 集積やチップレットの実装・統合,部分,879で一体・横並び・積層の組立てと架空の良品費用を比較し、検査・熱・接続を扱う。実装技術や実製品の費用・性能は未評価。,coverage-ar-heterogeneity.md,20,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:5,AR,AR-Heterogeneity,トピック,KA Core,5,計算機構成の設計への機械学習,部分,880で架空の負荷と２構成を比較。実際の設計空間と実測は未評価。,coverage-ar-heterogeneity.md,21,原典照合結果は監査記録参照・親子重複候補

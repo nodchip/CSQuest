@@ -1,3 +1,4 @@
+import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
@@ -5374,6 +5375,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-close":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"二つの時刻の組を比べる",success:"間隔によって発火するかどうかが変わりました。",run:whenTwoPulsesMeet.close.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-propagate":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"三つの素子の発火をたどる",success:"別々に作られた信号が、Cで合わさりました。",run:whenTwoPulsesMeet.propagate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-events":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"定期確認と信号の回数を比べる",success:"回数の違いと、実機で調べるものを区別できました。",run:whenTwoPulsesMeet.events.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-ideal":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"信号を使う用途の試験を選ぶ",success:"工房で次に使う時の条件を確かめられました。",run:whenTwoPulsesMeet.ideal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-little-lamp-decide-by-the-water-senses":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"観測から案内灯までの流れを調べる",success:"模型の三つの部品がつながりました。",run:littleLampByTheWater.senses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-little-lamp-decide-by-the-water-threshold":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"六回の観測で灯りの変化を見る",success:"観測が境目の近くにある時も、灯りが落ち着きました。",run:littleLampByTheWater.threshold.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-little-lamp-decide-by-the-water-deadline":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"手元と塔の合計時間を比べる",success:"案内は手元でできるようになりました。",run:littleLampByTheWater.deadline.run,draw:drawNoticeLogicTable},
