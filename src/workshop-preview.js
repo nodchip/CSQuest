@@ -1,3 +1,4 @@
+import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
 import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
 import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
@@ -5547,6 +5548,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-building":{button:'workshop-step-through-the-counting-stones-until-a-rule-returns-trial',label:"この判断を試す",success:"射影は選んだ位置の値を返し、合成でその値を別の部品に渡します。",run:recursiveMinimizationCases.building.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-recursion":{button:'workshop-step-through-the-counting-stones-until-a-rule-returns-trial',label:"この判断を試す",success:"原始再帰では自然数の回数分だけ規則を適用し、有限回で止まります。",run:recursiveMinimizationCases.recursion.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-minimize":{button:'workshop-step-through-the-counting-stones-until-a-rule-returns-trial',label:"この判断を試す",success:"帯上で候補を一つずつ増やして計算します。前の候補が終わらない場合も値が定まりません。",run:recursiveMinimizationCases.minimize.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rename-the-tied-mark-before-substituting-capture":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"名前を変えて、外から持ち込んだ自由な y が束縛されるのを防ぎます。",run:captureAvoidingSelectorCases.capture.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rename-the-tied-mark-before-substituting-substitute":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"どの λ が名前を束縛しているかに従って置き換えます。",run:captureAvoidingSelectorCases.substitute.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rename-the-tied-mark-before-substituting-choose":{button:'workshop-rename-the-tied-mark-before-substituting-trial',label:"この判断を試す",success:"関数適用ごとに対応する引数を入れます。b は本体で使われないので Q は残りません。",run:captureAvoidingSelectorCases.choose.run,draw:drawNoticeLogicTable},

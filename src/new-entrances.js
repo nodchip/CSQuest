@@ -1,3 +1,4 @@
+import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
 import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
 import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
@@ -9242,6 +9243,15 @@ export const newEntrances={
    {...scenario("外から来る y が自由なままになる操作は何ですか？",captureAvoidingSelectorCases.capture.choices,[captureAvoidingSelectorCases.capture.answer],"式 (λx. λy. x) y で、自由な y を保つ"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-capture"},
    {...scenario("同じ名前の引数を入れる場所はどう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"引数を、結び付いた場所だけに代入する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
    {...scenario("二つの適用を一つずつ進めたあと、どの札が残りますか？",captureAvoidingSelectorCases.choose.choices,[captureAvoidingSelectorCases.choose.answer],"二つから最初を選ぶ規則を、二回適用する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-choose"},
+  ]},
+ 'workshop-step-through-the-counting-stones-until-a-rule-returns':{region:'workshop',title:"数を作る規則と、値が返らない探索を区別できました",goal:"小さな規則で加算を作り、最初に0になる番号を探す手順と比べましょう。",person:'lira',
+  endingAlt:"書庫の係が、数える石の列と順番に読む帯を作業台に並べています。",
+  intro:"書庫には、0を返す規則、一つ増やす規則、必要な入力を選び出す規則があります。それらを組み合わせ、決まった回数の計算と、答えが出るまでの探索を比べます。",
+  lesson:"原始再帰では初期値と次の値の規則から、指定の回数だけ計算します。µ最小化では条件を満たす最小の番号を順に探し、値が定まらない場合があります。",
+  scenarios:[
+   {...scenario("二つの入力のうち二番目を一つ増やすには、どの部品を合わせますか？",recursiveMinimizationCases.building.choices,[recursiveMinimizationCases.building.answer],"数を使う四つの小さな規則"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-building"},
+   {...scenario("自然数二つの加算を、原始再帰でどう作りますか？",recursiveMinimizationCases.recursion.choices,[recursiveMinimizationCases.recursion.answer],"自然数に対する加算を、後者関数の繰り返しで作る"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-recursion"},
+   {...scenario("最小化で番号が返る場合と、値が返らない場合をどう区別しますか？",recursiveMinimizationCases.minimize.choices,[recursiveMinimizationCases.minimize.answer],"最初に判定の値が0になる番号を探す"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-minimize"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
