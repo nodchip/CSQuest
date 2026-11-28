@@ -1,3 +1,4 @@
+import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
 import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
 import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
 import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
@@ -5429,6 +5430,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-only-the-authorized-guide-read-the-record-peer":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"接続相手を確認し、経路上で記録を保護する",success:"信頼できる接続か確かめられました。",run:protectedRecordDelivery.peer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-only-the-authorized-guide-read-the-record-role":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"認証と認可を使い分ける",success:"記録を渡してよい相手を選べました。",run:protectedRecordDelivery.role.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-only-the-authorized-guide-read-the-record-scope":{button:'workshop-let-only-the-authorized-guide-read-the-record-trial',label:"用途に対する守りの範囲を判断する",success:"対策を用途に合わせて点検できました。",run:protectedRecordDelivery.scope.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-overlap":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"問い合わせと他の作業を重ねる",success:"通信を待ちながら、手元の表を準備できました。",run:crossSiteParallelReduction.overlap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-transfer":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"通信の遅延と転送時間を分ける",success:"条件を合わせた時間を求められました。",run:crossSiteParallelReduction.transfer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-timeout":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"期限後の部分結果と再確認を扱う",success:"得られた範囲を明らかにして、続けて確認できました。",run:crossSiteParallelReduction.timeout.run,draw:drawNoticeLogicTable},
