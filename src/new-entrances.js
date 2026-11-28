@@ -1,3 +1,4 @@
+import {asyncAndConcurrentMessageTestPlan} from "./workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates.js";
 import {monotonicTimingForBenchmarks} from "./workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.js";
 import {pairedBenchmarkConfidenceInterval} from "./workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark.js";
 import {identifyThreePerformanceBottlenecks} from "./workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components.js";
@@ -13500,6 +13501,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("短い操作をどんな時計と手順で測りますか？",monotonicTimingForBenchmarks.observe.choices,[monotonicTimingForBenchmarks.observe.answer],"測る範囲と時刻を選ぶ"),operationTrial:"fpl-workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-observe"},
    {...scenario("測った値から、何を解釈し何を別に記録しますか？",monotonicTimingForBenchmarks.review.choices,[monotonicTimingForBenchmarks.review.answer],"測った結果を比べる"),operationTrial:"fpl-workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations-review"},
+  ]},
+ 'workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates':{region:'workshop',title:"通知が前後したり二度届いたりしても、同じ状態になるか試そう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房の記録と旅人への案内には、別々の知らせが届きます。どの順番と欠け方でも、確定してよい条件を選びます。",
+  intro:"工房の記録と旅人への案内には、別々の知らせが届きます。どの順番と欠け方でも、確定してよい条件を選びます。",
+  lesson:"非同期、並行、並列の試験では、複数の操作が重なる順、欠ける時と繰り返す場合を考えます。固定の順序と実行環境での反復を組み合わせ、入力、途中と最後の状態、試した範囲を記録します。",
+  scenarios:[
+   {...scenario("二つの知らせが来る順と欠け方を、どんな表にしますか？",asyncAndConcurrentMessageTestPlan.observe.choices,[asyncAndConcurrentMessageTestPlan.observe.answer],"試験に組み合わせる作業"),operationTrial:"fpl-workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates-observe"},
+   {...scenario("同じ失敗を再試験するため、どんな入力と実行の条件を決めますか？",asyncAndConcurrentMessageTestPlan.review.choices,[asyncAndConcurrentMessageTestPlan.review.answer],"再試験できる資料"),operationTrial:"fpl-workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
