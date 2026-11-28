@@ -2457,8 +2457,8 @@ OS-Faults:トピック:KA Core:2,OS,OS-Faults,トピック,KA Core,2,耐障害�
 OS-Faults:トピック:Non-core:3,OS,OS-Faults,トピック,Non-core,3,空間・時間の冗長性,検証済み,独立した装置や処理に役割を持たせることと、別の時点に再試行することの費用と限界を比べる。,coverage-os-faults.md,11,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:4,OS,OS-Faults,トピック,Non-core,4,障害耐性の実現方法,検証済み,検出、分離、期限と再試行の上限、切替え、確定した状態への回復と再開の確認を選ぶ。,coverage-os-faults.md,12,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:5,OS,OS-Faults,トピック,Non-core,5,誤り検出・訂正、RAM の検査,検証済み,パリティ、SECDED、巡回点検の時期、訂正可能と不能の報告、既知のパターンでのRAM検査を区別する。,coverage-os-faults.md,13,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:6,OS,OS-Faults,トピック,Non-core,6,ファイルシステムの整合性検査と復旧,部分,736・743で確定記録による復旧。一般の整合性検査や実装は未評価。,coverage-os-faults.md,14,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:7,OS,OS-Faults,トピック,Non-core,7,ジャーナリングとログ構造ファイルシステム,部分,736で確定記録の再適用、737・738で有効記録の移動と復旧点を操作。実装や一般の復旧は未評価。,coverage-os-faults.md,15,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:6,OS,OS-Faults,トピック,Non-core,6,ファイルシステムの整合性検査と復旧,検証済み,ファイルの参照を空きの一覧と照合し、未参照・二重割当て・使用中の空き印を見つけ、復旧後に内容を確認する。,coverage-os-faults.md,14,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:7,OS,OS-Faults,トピック,Non-core,7,ジャーナリングとログ構造ファイルシステム,検証済み,確定した更新の再適用と、追記された本文・配置をチェックポイントなどから戻す場合を比較する。,coverage-os-faults.md,15,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:8,OS,OS-Faults,トピック,Non-core,8,データベース・安全重視システムでの利用,部分,136で単一送金の復旧、395で遮蔽時の停止を別々に体験。安全重視システム全般での障害耐性は未評価。,coverage-os-faults.md,16,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:9,OS,OS-Faults,トピック,Non-core,9,OS の検出・復旧・再起動と OS 自身のサービスへの利用,部分,752で装置の期限切れ後の再試行、759で進捗監視と再起動開始。再起動後の復旧や OS 全体は未評価。,coverage-os-faults.md,17,原典照合結果は監査記録参照
 OS-Faults:学習成果:KA Core:1,OS,OS-Faults,学習成果,KA Core,1,OS が信頼性・可用性・障害耐性を支援する方法を説明,ゲーム内の代替評価を検証済み,異常の検出、障害の分離、処理の再開、保存状態の復元と、影響する指標を選ぶ。,coverage-os-faults.md,23,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
 import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
 import {workshopSendTheSameOrderWithoutDoublingItTrials} from "./workshop-send-the-same-order-without-doubling-it.js";
 import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
@@ -6725,6 +6726,16 @@ export const newEntrances={
    {...scenario("一つ目と二つ目の誤りの間で点検できたとき、何が変わりますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.patrol.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.patrol.answer],"読取り時に一つの記録に残る誤りの数を見ます。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-patrol"},
    {...scenario("記憶を検査するとき、普段の仕事とどう分けますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.diagnosis.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.diagnosis.answer],"誤りの報告、作業中の情報、検査用の範囲を見ます。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-diagnosis"},
    {...scenario("同じ場所で誤りが繰り返されたら、どんな対応をしますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.answer],"記録した回数、使っている仕事、復元方法を確認します。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-policy"},
+  ]},
+ 'workshop-check-the-catalog-before-reopening':{region:'workshop',title:"書庫を開き直す前に、空き棚と台帳の場所を照合する",goal:"途中の更新から復旧し、どの区画にも矛盾がないか確かめよう。",person:'lira',
+  endingAlt:"二人の書庫係が棚の区画と台帳が指している位置を照らし合わせている。",
+  intro:"止まった書庫を開いたところ、使っている棚に空きの札が付いていました。先に確定した変更を戻し、台帳の位置と空きの記録が揃ったかを確かめましょう。",
+  lesson:"ファイルシステムを復旧するときは、ジャーナルやチェックポイントで使える状態を取り戻し、台帳が指す区画と空きの記録が矛盾しないか調べます。管理情報が揃った後に、必要な本文が読めることも確かめます。",
+  scenarios:[
+   {...scenario("台帳の区画と空きの記録のどこに矛盾がありますか？",workshopCheckTheCatalogBeforeReopeningTrials.check.choices,[workshopCheckTheCatalogBeforeReopeningTrials.check.answer],"参照される数と、空きの記録を合わせます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-check"},
+   {...scenario("書庫が止まった時点から、どこまでの変更を使えますか？",workshopCheckTheCatalogBeforeReopeningTrials.order.choices,[workshopCheckTheCatalogBeforeReopeningTrials.order.answer],"変更を書きかけた状態と確定した状態を見ます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-order"},
+   {...scenario("ジャーナルとログ構造は、復旧でどんな記録を使いますか？",workshopCheckTheCatalogBeforeReopeningTrials.log.choices,[workshopCheckTheCatalogBeforeReopeningTrials.log.answer],"戻す記録と、戻した後に調べる構造を比べます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-log"},
+   {...scenario("書庫を開き直す前に、どんな条件で確認しますか？",workshopCheckTheCatalogBeforeReopeningTrials.recover.choices,[workshopCheckTheCatalogBeforeReopeningTrials.recover.answer],"書込み中の台帳と、復元した記録を使う仕事を考えます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-recover"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
