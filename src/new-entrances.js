@@ -1,3 +1,4 @@
+import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
 import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
 import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
 import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
@@ -13914,6 +13915,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("通信に頼る灯りと現地で動く灯りのどちらを選びますか？",localLanternAndIotRecords.observe.choices,[localLanternAndIotRecords.observe.answer],"通信が止まる日の灯り"),operationTrial:"fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-observe"},
    {...scenario("供給元の更新が終わるときに、何を確認しますか？",localLanternAndIotRecords.review.choices,[localLanternAndIotRecords.review.answer],"運用の終わり"),operationTrial:"fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-review"},
+  ]},
+ 'workshop-classify-three-code-review-findings-by-their-defensive-fix':{region:'workshop',title:"工房の三つの指摘を、どの境界の修理か見分けよう",goal:"点検済みの三つの所見から、直す場所と確認する条件を対応させます。",person:'lira',
+  endingAlt:"工房は港の案内と名簿の道具を確認しました。権限、表示、数量の三か所に、種類の違う不具合が記録されました。",
+  intro:"工房は港の案内と名簿の道具を確認しました。権限、表示、数量の三か所に、種類の違う不具合が記録されました。",
+  lesson:"よくある弱点は、守る判断をどこで行うかを決めて防ぎます。権限の更新、入力の解釈、数の範囲を別に調べ、期待された操作もできることを確認します。",
+  scenarios:[
+   {...scenario("担当を外れた係が古い権限で日程を変えられる、という所見はどんな原因ですか？",defensiveReviewFindings.observe.choices,[defensiveReviewFindings.observe.answer],"点検の所見"),operationTrial:"fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-observe"},
+   {...scenario("残り二つの修理の結果はどう確かめますか？",defensiveReviewFindings.review.choices,[defensiveReviewFindings.review.answer],"期待する振る舞い"),operationTrial:"fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

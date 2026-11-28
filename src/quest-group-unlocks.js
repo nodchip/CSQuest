@@ -142,7 +142,8 @@ const chains={
   ['curriculum-se-reliability'],
   ['curriculum-se-formal'],
   ['curriculum-sec-foundations'],
-  ['curriculum-sec-society']
+  ['curriculum-sec-society'],
+  ['curriculum-sec-coding']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

@@ -3095,7 +3095,7 @@ SE-Validation:学習成果:Non-core:28,SE,SE-Validation,学習成果,Non-core,28
 SE-Validation:学習成果:Non-core:29,SE,SE-Validation,学習成果,Non-core,29,非同期・並列・並行ソフトウェアの試験技法と課題を説明,ゲーム内の代替評価を検証済み,順、欠落、タイミング、条件の再現と有限性を判断,coverage-se-validation.md,109,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:30,SE,SE-Validation,学習成果,Non-core,30,非同期・並列・並行コードの試験計画を作成,ゲーム内の代替評価を検証済み,２メッセージの状態と入力を固定し、６ケースと期待・未実施を選ぶ,coverage-se-validation.md,110,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:31,SE,SE-Validation,学習成果,Non-core,31,非コード成果物の検証手法を説明,ゲーム内の代替評価を検証済み,文書・教材の照合、使う人の作業、版の再確認を分類,coverage-se-validation.md,111,原典照合結果は監査記録参照
-SEC-Coding:トピック:CS Core:1,SEC,SEC-Coding,トピック,CS Core,1,よくある脆弱性と弱点,部分,82・524・528・578で注入、入力境界、表示、容量の固定例。脆弱性全般は未評価。,coverage-sec-coding.md,9,原典照合結果は監査記録参照
+SEC-Coding:トピック:CS Core:1,SEC,SEC-Coding,トピック,CS Core,1,よくある脆弱性と弱点,検証済み,権限、表示、数量の所見から原因・境界・守る条件を区別する,coverage-sec-coding.md,9,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:2,SEC,SEC-Coding,トピック,CS Core,2,SQL 等へのインジェクション,部分,82で連結と値のパラメータ化を比較。別の文脈や実アプリは未評価。,coverage-sec-coding.md,10,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:3,SEC,SEC-Coding,トピック,CS Core,3,XSS と緩和,部分,528で HTML 解釈と文字表示、1136でリンク先の URL 解析と許可方針を比較。他の属性・文脈や実アプリは未評価。,coverage-sec-coding.md,11,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:4,SEC,SEC-Coding,トピック,CS Core,4,入力検証とサニタイズ,部分,524で画面側と受信側の範囲検査を比較。一般の処理・サニタイズは未評価。,coverage-sec-coding.md,12,原典照合結果は監査記録参照
@@ -3112,7 +3112,7 @@ SEC-Coding:トピック:KA Core:14,SEC,SEC-Coding,トピック,KA Core,14,マル
 SEC-Coding:トピック:KA Core:15,SEC,SEC-Coding,トピック,KA Core,15,試験・検証・妥当性確認による保証,部分,349で固定の変異入力、657で静的規則と試験の見逃し。実ツールや一般の保証は未評価。,coverage-sec-coding.md,23,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:16,SEC,SEC-Coding,トピック,KA Core,16,静的・動的解析,部分,657で固定の警告と実行試験を比較し、1095で実行されたメモリの不正読取りの検出と修理後の再試験を操作。実際の解析ツールは未評価。,coverage-sec-coding.md,24,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:17,SEC,SEC-Coding,トピック,KA Core,17,安全なコンパイラとコード生成,部分,789で限定した翻訳の意味保存を比較。コンパイラ全体の安全性は未評価。,coverage-sec-coding.md,25,原典照合結果は監査記録参照
-SEC-Coding:学習成果:CS Core:1,SEC,SEC-Coding,学習成果,CS Core,1,代表的な弱点の原因と回避を説明,部分,82・578の固定例。一般の説明や実際の弱点評価は未評価。,coverage-sec-coding.md,31,原典照合結果は監査記録参照
+SEC-Coding:学習成果:CS Core:1,SEC,SEC-Coding,学習成果,CS Core,1,代表的な弱点の原因と回避を説明,ゲーム内の代替評価を検証済み,個別の弱点の原因と修正、再試験の組を選ぶ,coverage-sec-coding.md,31,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:2,SEC,SEC-Coding,学習成果,CS Core,2,入力検証とサニタイズを適用,部分,524で固定の受信側検査を選ぶ。実装と一般のサニタイズは未評価。,coverage-sec-coding.md,32,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:3,SEC,SEC-Coding,学習成果,CS Core,3,言語選択とシステムの安全性を説明,部分,1013で３言語の限定した境界・寿命・競合を比較。一般の設計と自由な説明は未評価。,coverage-sec-coding.md,33,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:4,SEC,SEC-Coding,学習成果,CS Core,4,型安全言語への書換え,部分,1134で旧式の読取りと安全な取得・失敗処理を比較し、仕様に合う方法を選ぶ。実コードの書換えは評価しない。,coverage-sec-coding.md,34,原典照合結果は監査記録参照
