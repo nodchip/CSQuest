@@ -1,3 +1,4 @@
+import {compareMobileAiFairness} from "./workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route.js";
 import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
 import {reviewMobileBookingSafety} from "./workshop-protect-a-mobile-ferry-booking-with-server-side-authorization.js";
 import {makeAccessiblePocketRoute} from "./workshop-design-a-pocket-route-view-for-larger-text-touch-and-screen-reading.js";
@@ -15270,6 +15271,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("知らせを受ける便利さを残しつつ、休みたい人と携帯札のない人を助ける案はどれですか？",reviewPocketSocialEffects.observe.choices,[reviewPocketSocialEffects.observe.answer],"旅人からの話"),operationTrial:"fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-observe"},
    {...scenario("夜の通知は60件から15件に減りました。聞き取りは希望した５人だけです。何が言えますか？",reviewPocketSocialEffects.review.choices,[reviewPocketSocialEffects.review.answer],"数字と利用者の話"),operationTrial:"fpl-workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route-review"},
+  ]},
+ 'workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route':{region:'workshop',title:"近道の勧め方を比べ、旅人が直せるようにしよう",goal:"条件別に勧めの結果を調べ、訂正できる道と手動の案内を用意します。",person:'lira',
+  endingAlt:"携帯札は旅人が選んだ道から次の近道を勧めます。斜面の多い集落では、通れなかったという知らせが届きました。",
+  intro:"携帯札は旅人が選んだ道から次の近道を勧めます。斜面の多い集落では、通れなかったという知らせが届きました。",
+  lesson:"携帯のAIを使うときは、全体と条件別の結果、使った資料の不足を確かめます。理由が分かる表示、人による訂正、自動の勧めを使わない選択を用意します。",
+  scenarios:[
+   {...scenario("平地では100件中５件、坂の地域では20件中６件が通れない勧めでした。どう読みますか？",compareMobileAiFairness.observe.choices,[compareMobileAiFairness.observe.answer],"地域別の勧め"),operationTrial:"fpl-workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-observe"},
+   {...scenario("地図が古く、人が通れるか分からない場合には、どう表示しますか？",compareMobileAiFairness.review.choices,[compareMobileAiFairness.review.answer],"勧めを直す経路"),operationTrial:"fpl-workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
