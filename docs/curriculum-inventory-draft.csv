@@ -940,9 +940,9 @@ AR-Security:学習成果:KA Core:5,AR,AR-Security,学習成果,KA Core,5,仮想�
 AR-SEP:トピック:Non-core:1,AR,AR-SEP,トピック,Non-core,1,実装上の判断が及ぼす環境影響,部分,91・844・858・860で個別の架空比較や推計を扱う。一般の実装判断の環境影響は未評価。,coverage-ar-sep.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-SEP:トピック:Non-core:1a,AR,AR-SEP,トピック,Non-core,1a,持続可能性目標・資源・経済性,検証済み,同じサービス期間を基準に、資源、初期費と使用費、製造と使用の排出、条件の変化を比較する。,coverage-ar-sep.md,10,原典照合結果は監査記録参照
 AR-SEP:トピック:Non-core:1b,AR,AR-SEP,トピック,Non-core,1b,炭素排出・電子廃棄物,検証済み,発生・回収・処理と再使用、2022年の集計の解釈、kgとkg CO₂e、再使用時の比較範囲。,coverage-ar-sep.md,11,原典照合結果は監査記録参照
-AR-SEP:トピック:Non-core:1c,AR,AR-SEP,トピック,Non-core,1c,データセンターの負荷とエネルギー,部分,844で２仕事量・稼働台数・設備を含む電力量を架空の条件で比較。実機測定や電力源は未評価。,coverage-ar-sep.md,12,原典照合結果は監査記録参照
+AR-SEP:トピック:Non-core:1c,AR,AR-SEP,トピック,Non-core,1c,データセンターの負荷とエネルギー,検証済み,同じ処理量、負荷・待機、保存・通信、PUEによる施設境界と電力量、排出係数。,coverage-ar-sep.md,12,原典照合結果は監査記録参照
 AR-SEP:トピック:Non-core:1d,AR,AR-SEP,トピック,Non-core,1d,持続可能な設計基準,部分,858で ENERGY STAR の待機時間の一部を参考に設定と架空の電力量を比較。製品認証や基準全体は未評価。,coverage-ar-sep.md,13,原典照合結果は監査記録参照
-AR-SEP:学習成果:Non-core:1,AR,AR-SEP,学習成果,Non-core,1,プロジェクト配備の環境影響を評価,部分,91で製造と使用、844で仮想化と稼働台数・設備を含む電力量の架空比較。CPU・GPU、電子廃棄物や実環境の影響評価は未対応。,coverage-ar-sep.md,19,原典照合結果は監査記録参照
+AR-SEP:学習成果:Non-core:1,AR,AR-SEP,学習成果,Non-core,1,プロジェクト配備の環境影響を評価,ゲーム内の代替評価を検証済み,三つの異なる配備を負荷・電力量・運転排出で比較し、移行時に製造と運搬等を別途確認する条件を選ぶ。,coverage-ar-sep.md,19,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:1,DM,DM-Analytics,トピック,KA Core,1,探索的手法・記述統計・可視化,検証済み,資料の目的と単位・欠損、有効七件の平均と中央値、区間の度数と散布図を順に比較する。,coverage-dm-analytics.md,9,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:2,DM,DM-Analytics,トピック,KA Core,2,データ科学のライフサイクル,検証済み,目的・理解・準備・模型・評価・導入の六段階を並べ、利用者と受入れを試し、求めた結果に戻る条件を選ぶ。,coverage-dm-analytics.md,10,原典照合結果は監査記録参照
 DM-Analytics:トピック:KA Core:3,DM,DM-Analytics,トピック,KA Core,3,分類・クラスタリング・関連・回帰,検証済み,種類・似た集まり・連続値・共起を区別し、最近傍・k-means の一反復・二候補の回帰・支持度と確信度を試す。,coverage-dm-analytics.md,11,原典照合結果は監査記録参照

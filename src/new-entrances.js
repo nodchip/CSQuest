@@ -1,3 +1,4 @@
+import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
 import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
@@ -7839,6 +7840,15 @@ export const newEntrances={
    {...scenario("修理後の部品を、どう記録しますか？",weighPartsTakenBack.mass.choices,[weighPartsTakenBack.mass.answer],"再使用する物、回収に出す物、その後で原料になる物を分けます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-mass"},
    {...scenario("22.3%は、何の一部の割合ですか？",weighPartsTakenBack.stats.choices,[weighPartsTakenBack.stats.answer],"推計した年と、正式な回収として記録された量を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-stats"},
    {...scenario("質量が減ったことを、どう環境影響に結び付けて報告しますか？",weighPartsTakenBack.bound.choices,[weighPartsTakenBack.bound.answer],"部材の質量と、排出の単位を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-bound"},
+  ]},
+ 'workshop-count-all-the-power-used-by-the-computing-hall':{region:'workshop',title:"工房の仕事を置く施設を選べました",goal:"同じ一日分の仕事でITと施設の電力量を求め、配備する場所による運転の排出を比べよう。",person:'lira',
+  endingAlt:"大きな工房に並ぶ計算台の手前で職人が電力を測り、別の係が換気と給電の設備を確かめている。",
+  intro:"新しい工房の計算機は、複数の施設から場所を選べます。仕事が終わった後の電力、冷却に使う電力、電力の作られ方まで数えましょう。",
+  lesson:"データセンターの電力には、計算、保存、通信に使う分と、冷却や給電などの分があります。PUEは施設全体の電力量をIT設備の電力量で割った値です。配備を比べるときは同じ仕事、期間、電力を測る範囲を揃え、排出を調べる時は電力の作られ方も確認します。",
+  scenarios:[
+   {...scenario("一日の仕事が変わらない時、どこまで電力量を数えますか？",countComputingHallPower.profile.choices,[countComputingHallPower.profile.answer],"動作、待機、保存、通信を足します。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-profile"},
+   {...scenario("施設全体では、どの案の電力量が小さくなりますか？",countComputingHallPower.facility.choices,[countComputingHallPower.facility.answer],"PUEとIT設備の電力量を掛けます。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-facility"},
+   {...scenario("電気の作られ方が違う地域でどう配備しますか？",countComputingHallPower.decide.choices,[countComputingHallPower.decide.answer],"同じ仕事と時間の電力、排出係数、製造の範囲を見ます。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-decide"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

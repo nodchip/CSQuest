@@ -1,3 +1,4 @@
+import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
 import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
@@ -5408,6 +5409,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-all-the-power-used-by-the-computing-hall-profile":{button:'workshop-count-all-the-power-used-by-the-computing-hall-trial',label:"同じ仕事で三つの案を比べる",success:"最も電力を使う時と、一日で使う量を分けられました。",run:countComputingHallPower.profile.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-all-the-power-used-by-the-computing-hall-facility":{button:'workshop-count-all-the-power-used-by-the-computing-hall-trial',label:"冷却や給電を含めて比べる",success:"測る範囲の違いを使って比較できました。",run:countComputingHallPower.facility.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-all-the-power-used-by-the-computing-hall-decide":{button:'workshop-count-all-the-power-used-by-the-computing-hall-trial',label:"電力と配備中の排出を照合する",success:"施設を選ぶための条件を揃えられました。",run:countComputingHallPower.decide.run,draw:drawNoticeLogicTable},
  "fpl-workshop-weigh-the-parts-the-guild-takes-back-mass":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"三つの行き先を比べる",success:"外した部材の行き先を記録できました。",run:weighPartsTakenBack.mass.run,draw:drawNoticeLogicTable},
  "fpl-workshop-weigh-the-parts-the-guild-takes-back-stats":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"世界の電子廃棄物の集計を読む",success:"年と量を揃えて読めました。",run:weighPartsTakenBack.stats.run,draw:drawNoticeLogicTable},
  "fpl-workshop-weigh-the-parts-the-guild-takes-back-bound":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"質量と温室効果ガスの記録を分ける",success:"別々の影響と根拠を比較できました。",run:weighPartsTakenBack.bound.run,draw:drawNoticeLogicTable},
