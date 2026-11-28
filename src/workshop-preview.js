@@ -1,3 +1,4 @@
+import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
 import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
@@ -5399,6 +5400,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-a-period-trial-for-the-boxes-assemble":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"選んだ順で模型を組む",success:"測定までの処理を並べられました。",run:periodTrialForBoxes.assemble.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-period-trial-for-the-boxes-samples":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"四つの測定例を模型で照合する",success:"使える分母を見つけられました。",run:periodTrialForBoxes.samples.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-period-trial-for-the-boxes-classical":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"測定後の約数を確かめる",success:"二十一を7と3に分けられました。",run:periodTrialForBoxes.classical.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-period-trial-for-the-boxes-retry":{button:'workshop-build-a-period-trial-for-the-boxes-trial',label:"二つの底で模型を試す",success:"やり直しの条件を確かめました。",run:periodTrialForBoxes.retry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-spectrum":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"間隔とずれごとの分布を比べる",success:"逆QFTが作る山の位置を確認しました。",run:rhythmFourierMirrors.spectrum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-trace":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"コードの四つの処理をたどる",success:"変換と古典の計算を区別できました。",run:rhythmFourierMirrors.trace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-denom":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"分数と余りを照合する",success:"測定から周期の有力な候補を見つけました。",run:rhythmFourierMirrors.denom.run,draw:drawNoticeLogicTable},

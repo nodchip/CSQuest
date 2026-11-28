@@ -898,7 +898,7 @@ AR-Quantum:学習成果:KA Core:2,AR,AR-Quantum,学習成果,KA Core,2,量子の
 AR-Quantum:学習成果:KA Core:3,AR,AR-Quantum,学習成果,KA Core,3,非古典的相関と超光速通信不能について考察,ゲーム内の代替評価を検証済み,ZとXの四状態の相関、CHSHの比較、片側の分布が局所選択によって変わらない例を固定選択で説明する。,coverage-ar-quantum.md,39,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:4,AR,AR-Quantum,学習成果,KA Core,4,量子並列性と建設的・破壊的干渉の役割を説明,ゲーム内の代替評価を検証済み,位相問い合わせから振幅の合流と判定までを、出力確率を見ながら選択で説明する。,coverage-ar-quantum.md,40,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:5,AR,AR-Quantum,学習成果,KA Core,5,Shor の QFT の役割をコードから分析,ゲーム内の代替評価を検証済み,既存のperiod-qft.jsのpositions、transformed、pと古典の検査を選択でたどる。,coverage-ar-quantum.md,41,原典照合結果は監査記録参照
-AR-Quantum:学習成果:KA Core:6,AR,AR-Quantum,学習成果,KA Core,6,シミュレーターで Shor のプログラムを作り古典部分を示す,部分,610 は後処理の固定例。プログラム作成能力は直接評価しない。,coverage-ar-quantum.md,42,原典照合結果は監査記録参照
+AR-Quantum:学習成果:KA Core:6,AR,AR-Quantum,学習成果,KA Core,6,シミュレーターで Shor のプログラムを作り古典部分を示す,ゲーム内の代替評価を検証済み,用意、余りを結び付ける操作、逆QFT、測定、分母と最大公約数の古典検査を有限模型の選択操作で組む。,coverage-ar-quantum.md,42,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:7,AR,AR-Quantum,学習成果,KA Core,7,各種量子ビットの物理方式の特徴を列挙,部分,1216 で３方式の媒体・準備・操作・読取りの構成例を選ぶ。他方式、一般的な性能比較や自由記述は未評価。,coverage-ar-quantum.md,43,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:8,AR,AR-Quantum,学習成果,KA Core,8,断熱方式とゲート方式及び適する問題を比較,部分,1219 で２方式の操作と２候補のエネルギー最小化を比較。問題全般の適性、実装、自由な説明は未評価。,coverage-ar-quantum.md,44,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:1,AR,AR-Representation,トピック,CS Core,1,コンピュータアーキテクチャの概要と歴史,検証済み,配線、Manchester Babyの電子的な命令記憶、現代の命令セットとCPUの構成を例に比較。命令セットと実装を区別。,coverage-ar-representation.md,9,原典照合結果は監査記録参照

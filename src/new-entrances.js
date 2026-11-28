@@ -1,3 +1,4 @@
+import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
 import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
 import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
@@ -7747,6 +7748,16 @@ export const newEntrances={
    {...scenario("並べ始めをずらすと、測定の山も同じようにずれますか？",rhythmFourierMirrors.spectrum.choices,[rhythmFourierMirrors.spectrum.answer],"元の位置と、変換後の位置を分けます。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-spectrum"},
    {...scenario("どの処理が周期的な振幅を山に変えますか？",rhythmFourierMirrors.trace.choices,[rhythmFourierMirrors.trace.answer],"各番号で位相を回転して足すところを探します。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-trace"},
    {...scenario("測定番号から得た分母をどう確かめますか？",rhythmFourierMirrors.denom.choices,[rhythmFourierMirrors.denom.answer],"分母で余りが1へ戻るかを見ます。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-denom"},
+  ]},
+ 'workshop-build-a-period-trial-for-the-boxes':{region:'workshop',title:"二十一枚の札を二つの約数で並べられました",goal:"選んだ部品で周期を測る模型を動かし、通常の整数計算で二十一を分けよう。",person:'lira',
+  endingAlt:"職人が観測の模型を動かし、二十一枚の木札を二つの約数に沿って並べている。",
+  intro:"二十一枚の札を、同じ数が並ぶ組にします。光で周期を調べる部品と、あとで整数を調べる部品をつなぎましょう。",
+  lesson:"Shorの方法では量子の操作で周期の手がかりを測り、古典の計算で周期と約数を確かめます。条件に合わない周期が出た時は、別の測定や別の底で試し直します。",
+  scenarios:[
+   {...scenario("周期の手がかりを得るには、四つの処理をどの順でつなぎますか？",periodTrialForBoxes.assemble.choices,[periodTrialForBoxes.assemble.answer],"測る前の準備と、測った後の検査を分けます。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-assemble"},
+   {...scenario("与えられた測定番号をどう読んで周期を検査しますか？",periodTrialForBoxes.samples.choices,[periodTrialForBoxes.samples.answer],"番号を512で割り、近い分数の分母で試します。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-samples"},
+   {...scenario("古典の部分で、何と何の最大公約数を求めますか？",periodTrialForBoxes.classical.choices,[periodTrialForBoxes.classical.answer],"周期の半分を指数に使います。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-classical"},
+   {...scenario("底を変えた時、周期が奇数ならどうしますか？",periodTrialForBoxes.retry.choices,[periodTrialForBoxes.retry.answer],"周期を整数で半分にできるかを見ます。"),operationTrial:"fpl-workshop-build-a-period-trial-for-the-boxes-retry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
