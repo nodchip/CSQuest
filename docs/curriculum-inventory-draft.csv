@@ -3613,7 +3613,7 @@ SPD-Embedded:トピック:KA Core:7d,SPD,SPD-Embedded,トピック,KA Core,7d,�
 SPD-Embedded:トピック:KA Core:8,SPD,SPD-Embedded,トピック,KA Core,8,安全への配慮と安全性分析,検証済み,失敗の仕方・起こり得る影響・発見・軽減を、別の停止や安全な状態と関連づける,coverage-spd-embedded.md,35,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:9,SPD,SPD-Embedded,トピック,KA Core,9,センサーとアクチュエーター,検証済み,明るさの観測とLEDの出力、二つの境目と調整を実際の模型で確認,coverage-spd-embedded.md,36,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:10,SPD,SPD-Embedded,トピック,KA Core,10,分析と検証,検証済み,数値の範囲と期限、反例の探索、観測・検証したモデルの範囲を判断,coverage-spd-embedded.md,37,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:11,SPD,SPD-Embedded,トピック,KA Core,11,アプリケーション設計,部分,依頼219の読み取りと駆動の模型のみ。実機のアプリケーション設計は未対応,coverage-spd-embedded.md,38,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:11,SPD,SPD-Embedded,トピック,KA Core,11,アプリケーション設計,検証済み,役割と利用場面、時計と設定の状態、電力、操作と確認、異常からの復旧を設計,coverage-spd-embedded.md,38,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:1,SPD,SPD-Embedded,学習成果,KA Core,1,指定プラットフォーム向けの小さな組込みシステムの設計・実装,ゲーム内の代替評価を検証済み,UNO向けの起動と状態の部品を選び、実Arduinoビルドで使う容量とホストでの状態を確認,coverage-spd-embedded.md,44,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:2,SPD,SPD-Embedded,学習成果,KA Core,2,組込みシステム固有の特徴の説明,ゲーム内の代替評価を検証済み,汎用の集計と機器に組み込む時計・制御で、目的と資源、入出力、時間の前提を比較,coverage-spd-embedded.md,45,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:3,SPD,SPD-Embedded,学習成果,KA Core,3,センサー・アクチュエーターとの接続,ゲーム内の代替評価を検証済み,観測値の種類と範囲、前の状態を使う判断、出力の結果をつなぎ、固定の４入力を照合,coverage-spd-embedded.md,46,原典照合結果は監査記録参照

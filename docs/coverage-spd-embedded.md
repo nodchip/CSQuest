@@ -35,7 +35,7 @@
 | 8 | KA Core | 安全への配慮と安全性分析 | 検証済み | 失敗の仕方・起こり得る影響・発見・軽減を、別の停止や安全な状態と関連づける |
 | 9 | KA Core | センサーとアクチュエーター | 検証済み | 明るさの観測とLEDの出力、二つの境目と調整を実際の模型で確認 |
 | 10 | KA Core | 分析と検証 | 検証済み | 数値の範囲と期限、反例の探索、観測・検証したモデルの範囲を判断 |
-| 11 | KA Core | アプリケーション設計 | 部分 | 依頼219の読み取りと駆動の模型のみ。実機のアプリケーション設計は未対応 |
+| 11 | KA Core | アプリケーション設計 | 検証済み | 役割と利用場面、時計と設定の状態、電力、操作と確認、異常からの復旧を設計 |
 
 ## 例示学習成果
 
@@ -99,3 +99,5 @@
 操作、検証、評価の範囲は[観測や灯りが壊れたとき、模型がどう知らせるかを先に確かめよう](workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern-audit.md)を参照。
 
 操作、検証、評価の範囲は[灯りの締切を越える組合せがあるか、決めた条件から探そう](workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample-audit.md)を参照。
+
+操作、検証、評価の範囲は[持ち歩く目覚ましを、時刻が不明な時も分かるように設計しよう](workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests-audit.md)を参照。

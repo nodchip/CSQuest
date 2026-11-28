@@ -1,3 +1,4 @@
+import {portableAlarmApplicationDesign} from "./workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js";
 import {embeddedFormalDeadlineVerification} from "./workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample.js";
 import {embeddedSafetyAnalysis} from "./workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern.js";
 import {manualAndManagedEmbeddedMemory} from "./workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget.js";
@@ -14936,6 +14937,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("読取り１〜３、計算１〜４、表示１〜３msです。どれが８msを越える例ですか？",embeddedFormalDeadlineVerification.observe.choices,[embeddedFormalDeadlineVerification.observe.answer],"時間の範囲と期限"),operationTrial:"fpl-workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample-observe"},
    {...scenario("計算の上限を２へ変更すると、Z3では期限を越える組は見つかりませんでした。どう判断しますか？",embeddedFormalDeadlineVerification.review.choices,[embeddedFormalDeadlineVerification.review.answer],"新しい範囲で照合"),operationTrial:"fpl-workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample-review"},
+  ]},
+ 'workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests':{region:'workshop',title:"持ち歩く目覚ましを、時刻が不明な時も分かるように設計しよう",goal:"お願いを、入出力、現在の状態、満たす条件と試験に結びつけます。",person:'lira',
+  endingAlt:"旅人は、出航前に決めた時刻で合図を受けたいと頼みました。電池がなくなったあとに時刻が分からない場合や、手で合図を止める場合もあります。",
+  intro:"旅人は、出航前に決めた時刻で合図を受けたいと頼みました。電池がなくなったあとに時刻が分からない場合や、手で合図を止める場合もあります。",
+  lesson:"組込みのアプリケーションは、利用の目的、入力、出力、状態、時間と資源を結びつけて設計します。正常な操作と、電力や時刻がわからなくなる条件を試せる形にします。",
+  scenarios:[
+   {...scenario("旅人が頼んだ合図のために、どの状態を記録しますか？",portableAlarmApplicationDesign.observe.choices,[portableAlarmApplicationDesign.observe.answer],"必要な入力と状態"),operationTrial:"fpl-workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests-observe"},
+   {...scenario("使う前にどの場面を確かめますか？",portableAlarmApplicationDesign.review.choices,[portableAlarmApplicationDesign.review.answer],"この模型の試験"),operationTrial:"fpl-workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
