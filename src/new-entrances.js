@@ -1,3 +1,4 @@
+import {gameAudienceAndAccessibleIteration} from "./workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js";
 import {mechanicsDynamicsAndExperience} from "./workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js";
 import {threeTurnLanternPrototype} from "./workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js";
 import {gameEngineAndToolChoice} from "./workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js";
@@ -15081,6 +15082,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三手という規則、先に相談する行動、達成した時の気持ちは何が違いますか？",mechanicsDynamicsAndExperience.observe.choices,[mechanicsDynamicsAndExperience.observe.answer],"遊びを表す三つの観点"),operationTrial:"fpl-workshop-connect-game-rules-emerging-play-and-the-experience-players-report-observe"},
    {...scenario("もっと考える時間がある遊びにしたら、何を確かめますか？",mechanicsDynamicsAndExperience.review.choices,[mechanicsDynamicsAndExperience.review.answer],"規則を変更したとき"),operationTrial:"fpl-workshop-connect-game-rules-emerging-play-and-the-experience-players-report-review"},
+  ]},
+ 'workshop-iterate-a-game-interface-with-different-players-and-accessible-controls':{region:'workshop',title:"遊ぶ人に試してもらい、操作や進み方を使いやすく変えよう",goal:"誰を想定して設計するか、試す人をどう広げ、結果を次の改善につなげるか考えます。",person:'lira',
+  endingAlt:"工房の遊びでは、色を見分ける必要があり、短い時間しか選べません。旅人の中には、ゆっくり読む、鍵盤で操作する、違う遊び方を好む人がいます。",
+  intro:"工房の遊びでは、色を見分ける必要があり、短い時間しか選べません。旅人の中には、ゆっくり読む、鍵盤で操作する、違う遊び方を好む人がいます。",
+  lesson:"利用者中心のゲーム設計では、好みや環境の違う人に試してもらい、観察から改善します。見分け方、操作の代替、時間の調整を用意し、使えた範囲を確認します。",
+  scenarios:[
+   {...scenario("色だけで札を選ぶため、遊べない人がいました。最初の改善はどれですか？",gameAudienceAndAccessibleIteration.observe.choices,[gameAudienceAndAccessibleIteration.observe.answer],"参加する条件"),operationTrial:"fpl-workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-observe"},
+   {...scenario("少人数で試し、以前は一人が止まった場所を今回は全員通れました。次は何をしますか？",gameAudienceAndAccessibleIteration.review.choices,[gameAudienceAndAccessibleIteration.review.answer],"反復と確認の範囲"),operationTrial:"fpl-workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

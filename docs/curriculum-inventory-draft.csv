@@ -3640,9 +3640,9 @@ SPD-Game:トピック:KA Core:3d,SPD,SPD-Game,トピック,KA Core,3d,開発ツ�
 SPD-Game:トピック:KA Core:4a,SPD,SPD-Game,トピック,KA Core,4a,ゲームエンジン,検証済み,物語用・2D文書/Canvas・3Dエンジンなどを、出力先・編集・描画・物理・ライセンスで比較,coverage-spd-game.md,22,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:4b,SPD,SPD-Game,トピック,KA Core,4b,発想・試作・反復・ビルド・試験・性能・移植・国際化・通信,検証済み,元の遊びの案・短い試作、仕様の検査、ビルド、表示・言語・通信の変更と反復を選ぶ,coverage-spd-game.md,23,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5a,SPD,SPD-Game,トピック,KA Core,5a,ゲームデザインの語彙・経験モデル,検証済み,MDAのルール・遊びの行動・経験を灯りの規則、手の計画、緊張や発見の観測に対応,coverage-spd-game.md,24,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:5b,SPD,SPD-Game,トピック,KA Core,5b,利用者中心の設計・反復,部分,117で架空の２人の声に対応した試作を比較・再試行。実際の利用者調査や開発過程全体は未評価。,coverage-spd-game.md,25,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:5b,SPD,SPD-Game,トピック,KA Core,5b,利用者中心の設計・反復,検証済み,参加者の観察、仮説と試作、改善、アルファ・ベータで確認する範囲や運用の意見を選ぶ,coverage-spd-game.md,25,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5c,SPD,SPD-Game,トピック,KA Core,5c,ゲームのジャンル,未照合,ジャンル比較の照合が必要。,coverage-spd-game.md,26,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:5d,SPD,SPD-Game,トピック,KA Core,5d,遊び手の多様性と分類,未照合,実際の遊び手を含む調査は未確認。,coverage-spd-game.md,27,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:5d,SPD,SPD-Game,トピック,KA Core,5d,遊び手の多様性と分類,検証済み,分類は傾向を考える補助とし、操作、環境、好み、多様な参加者を重ねて捉える,coverage-spd-game.md,27,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5e,SPD,SPD-Game,トピック,KA Core,5e,娯楽以外へのゲーム技術,未照合,教育等での活用の学習体験を確認する必要がある。,coverage-spd-game.md,28,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:1,SPD,SPD-Game,学習成果,KA Core,1,汎用 GPU アーキテクチャの特性,ゲーム内の代替評価を検証済み,独立な大数の処理、グループと分岐、演算の速さと読み書きの帯域を選択,coverage-spd-game.md,34,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:2,SPD,SPD-Game,学習成果,KA Core,2,即時方式の描画パイプライン,ゲーム内の代替評価を検証済み,頂点、図形の組立てと範囲の処理、ラスタライズ、フラグメント、奥行きと画面への合成を並べる,coverage-spd-game.md,35,原典照合結果は監査記録参照
@@ -3657,7 +3657,7 @@ SPD-Game:学習成果:KA Core:10,SPD,SPD-Game,学習成果,KA Core,10,業界標�
 SPD-Game:学習成果:KA Core:11,SPD,SPD-Game,学習成果,KA Core,11,プラットフォームの操作方式と HCI を比較,ゲーム内の代替評価を検証済み,同じ操作を違う入力、フォーカス、追跡精度、押しやすさ・代替とフィードバックで比較,coverage-spd-game.md,44,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:12,SPD,SPD-Game,学習成果,KA Core,12,ジャンル・機器に合う開発道具を推薦,ゲーム内の代替評価を検証済み,物語中心と３Ｄ物理中心の二例で、試作の仕組み・検査の道具・配布と権利を選ぶ,coverage-spd-game.md,45,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:13,SPD,SPD-Game,学習成果,KA Core,13,クロスプラットフォームの課題,未照合,ゲーム固有の課題の照合が必要。,coverage-spd-game.md,46,原典照合結果は監査記録参照
-SPD-Game:学習成果:KA Core:14,SPD,SPD-Game,学習成果,KA Core,14,ゲーム画面のアクセシビリティ改善,部分,117で音の字幕と、同時押し・順に押す代替操作を固定模型で比較。実機や当事者による評価、ゲーム全体の適合や自由な説明は未評価。,coverage-spd-game.md,47,原典照合結果は監査記録参照
+SPD-Game:学習成果:KA Core:14,SPD,SPD-Game,学習成果,KA Core,14,ゲーム画面のアクセシビリティ改善,ゲーム内の代替評価を検証済み,色と文字・形、入力の代替、時間と速度、明確なフォーカスを場面ごとに選択,coverage-spd-game.md,47,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:15,SPD,SPD-Game,学習成果,KA Core,15,新しいプラットフォームを用いた遊びの創作,未照合,実機での創作は未評価。,coverage-spd-game.md,48,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1a,SPD,SPD-Interactive,トピック,Non-core,1a,データ分析プラットフォームとノートブック,部分,357 の３頁と保持状態の固定模型。実ツールやデータ取込みは未評価。,coverage-spd-interactive.md,9,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1b-本体,SPD,SPD-Interactive,トピック,Non-core,1b-本体,クラウド SQL・データ分析基盤,未照合,クラウド基盤自体の操作・設計は未確認。子項目とは別の固有内容として記録。,coverage-spd-interactive.md,10,原典照合結果は監査記録参照・番号を要確認

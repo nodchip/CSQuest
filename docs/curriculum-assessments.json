@@ -593,15 +593,17 @@
       }
     },
     "SPD-Game:トピック:KA Core:5b": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-game-design.md",
-      "row_sha256": "397fcfc3424d1e22ee9eb0ad8910cd1a53709f187b49c378097239557cf4c6bb",
+      "row_sha256": "fcf65da0adb694f4e3c6636c41c8117cf2a6a51edd48dc47d48f822196ab4e56",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
         "src/game-playtest.js": "6802af141df4ffdadf379bcbcea58dc021efc3189abccb7c90e27795ff9ec3a7",
-        "tests/game-playtest.test.js": "3b34c9c976896cc18f26d5a059f45573ba439bef49b4b33fab4b1ef06100219b"
+        "tests/game-playtest.test.js": "3b34c9c976896cc18f26d5a059f45573ba439bef49b4b33fab4b1ef06100219b",
+        "src/workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js": "7e5c100efc037f4015efbeb0b91eb96d9cc0ea977e686a1f437bf289a43717f6",
+        "tests/workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.test.js": "98e10197492a086076c33a815b57b89ef438fa4700bd2c56ddbf036660548b59"
       }
     },
     "SPD-Mobile:トピック:KA Core:1a": {

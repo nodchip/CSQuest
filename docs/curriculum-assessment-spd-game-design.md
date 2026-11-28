@@ -10,3 +10,5 @@
 これらは元の字幕課題の達成条件には含まれない。依頼117の達成だけで追加課題を完了したことにはならず、いずれの固定例も実ゲームの品質や全利用者の体験、規格適合を保証しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-connect-game-rules-emerging-play-and-the-experience-players-report-audit.md)を参照。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-audit.md)を参照。
