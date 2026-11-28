@@ -1,3 +1,4 @@
+import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
 import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
 import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
 import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
@@ -13941,6 +13942,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("知らせの本文を掲示するとき、どこに置きますか？",renderHarborNoticeSafely.observe.choices,[renderHarborNoticeSafely.observe.answer],"文字と掲示のつくり"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe"},
    {...scenario("公式の案内へのリンクを入力に含めるとき、何を別に確かめますか？",renderHarborNoticeSafely.review.choices,[renderHarborNoticeSafely.review.answer],"本文とは違う出力先"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-review"},
+  ]},
+ 'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field':{region:'workshop',title:"予約の数を確かめ、案内に使う文字は目的に合わせて整えよう",goal:"入力の検証を、文字を整える処理と表示の処理から分けます。",person:'lira',
+  endingAlt:"札で予約できる数は１〜８人です。係の道具では入力を分かりやすく案内します。受付が受け取るときにも、同じ条件を確かめます。",
+  intro:"札で予約できる数は１〜８人です。係の道具では入力を分かりやすく案内します。受付が受け取るときにも、同じ条件を確かめます。",
+  lesson:"入力検証は値の型や範囲、正規化は表現の扱いを決めます。受信側が条件を確かめ、対象ごとの定めに従って、失敗した時は状態を変えないようにします。",
+  scenarios:[
+   {...scenario("受付側で何を確かめますか？",safeInputPolicy.observe.choices,[safeInputPolicy.observe.answer],"入力として届いた値"),operationTrial:"fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-observe"},
+   {...scenario("連絡先の欄の前後に余分な空白があります。どこを変えますか？",safeInputPolicy.review.choices,[safeInputPolicy.review.answer],"似ていても用途の異なる欄"),operationTrial:"fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

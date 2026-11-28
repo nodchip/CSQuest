@@ -1,3 +1,4 @@
+import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
 import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
 import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
 import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
@@ -6043,6 +6044,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-observe":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"表示側は利用者への手がかりです。受信する側で型と範囲を確認し、失敗時に状態を変えません。",run:safeInputPolicy.observe.run,reference:safeInputPolicy.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-review":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"正規化してよい表現を定義し、判断と保存で同じ値を使います。表示の処理とは別です。",run:safeInputPolicy.review.run,reference:safeInputPolicy.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe":{button:'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-trial',label:"この判断を試す",success:"XSS の防止は、どこから届いた文でも文字と解釈される構造を区別します。",run:renderHarborNoticeSafely.observe.run,reference:renderHarborNoticeSafely.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-review":{button:'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-trial',label:"この判断を試す",success:"URLの扱いは本文を文字として表示する処理と異なります。構造を解釈して行き先を確かめます。",run:renderHarborNoticeSafely.review.run,reference:renderHarborNoticeSafely.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-observe":{button:'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-trial',label:"この判断を試す",success:"値を別に渡して命令の構造を固定します。入力の長さは別の検査です。",run:parameterizedDockLookup.observe.run,reference:parameterizedDockLookup.observe.reference,draw:drawNoticeLogicTable},
