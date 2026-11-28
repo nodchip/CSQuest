@@ -1,3 +1,4 @@
+import {gameGraphicsApisAndModel} from "./workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it.js";
 import {gameFragmentShaderComparison} from "./workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader.js";
 import {gameProfileTimeAndMemory} from "./workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures.js";
 import {gameMediaRepresentations} from "./workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs.js";
@@ -15045,6 +15046,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("形を変えずに色だけを二段にする場合、何を変えますか？",gameFragmentShaderComparison.observe.choices,[gameFragmentShaderComparison.observe.answer],"どの段階で色と形を決めるか"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-observe"},
    {...scenario("どちらの描画で、暗部と明部を二段の色にしましたか？",gameFragmentShaderComparison.review.choices,[gameFragmentShaderComparison.review.answer],"左右二か所の緑の成分"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-review"},
+  ]},
+ 'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it':{region:'workshop',title:"立体を描くために、形と色と見る向きをそろえよう",goal:"形、描く命令、頂点と色を、対象の描画APIで使う仕組みを試します。",person:'lira',
+  endingAlt:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
+  intro:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
+  lesson:"描画APIを使うときは、形、つながり、見る向き、色や奥行きの設定を指定します。移す先の機器で使えるAPIや他の入力の条件を確認します。",
+  scenarios:[
+   {...scenario("三角形でできた立体を画面へ描くため、何を渡しますか？",gameGraphicsApisAndModel.observe.choices,[gameGraphicsApisAndModel.observe.answer],"描画の入力と状態"),operationTrial:"fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-observe"},
+   {...scenario("別の機器へ移すとき、描画の道具をどう選びますか？",gameGraphicsApisAndModel.review.choices,[gameGraphicsApisAndModel.review.answer],"使える機能と環境"),operationTrial:"fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

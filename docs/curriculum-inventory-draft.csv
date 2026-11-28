@@ -3635,7 +3635,7 @@ SPD-Game:トピック:KA Core:2c,SPD,SPD-Game,トピック,KA Core,2c,ゲーム�
 SPD-Game:トピック:KA Core:2d,SPD,SPD-Game,トピック,KA Core,2d,音・画像・モデル・文章等の媒体表現,検証済み,画像とテクスチャ／スプライト、立体と素材、音声・字幕・会話・触覚を表現と容量へ対応,coverage-spd-game.md,17,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:3a,SPD,SPD-Game,トピック,KA Core,3a,ゲーム開発言語,検証済み,C++、C#、Lua、Python、JavaScriptの用途の例と、対象機器・実行環境・試験の違いを選ぶ,coverage-spd-game.md,18,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:3b,SPD,SPD-Game,トピック,KA Core,3b,シェーダー言語,検証済み,GLSL/HLSLやグラフで頂点・フラグメントの仕事を表し、同じ形に対して実WebGLの色処理を切り替える,coverage-spd-game.md,19,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:3c,SPD,SPD-Game,トピック,KA Core,3c,描画ライブラリ・API,部分,871で WebGL の頂点・索引・シェーダーによる立方体を実際に描画。その他の API と自由な利用は未評価。,coverage-spd-game.md,20,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:3c,SPD,SPD-Game,トピック,KA Core,3c,描画ライブラリ・API,検証済み,WebGLを実行し、描画用APIと入出力・窓などを扱う道具の役割、対象機器ごとの選択を比較,coverage-spd-game.md,20,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:3d,SPD,SPD-Game,トピック,KA Core,3d,開発ツール・環境,検証済み,IDE、デバッガー、プロファイラー、バイナリ素材の版、開発キットやエミュレーターの役割を区別,coverage-spd-game.md,21,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:4a,SPD,SPD-Game,トピック,KA Core,4a,ゲームエンジン,部分,799で場面・対象・共有資産・移動と衝突を固定模型で操作。実エンジンの開発や一般の構成は未評価。,coverage-spd-game.md,22,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:4b,SPD,SPD-Game,トピック,KA Core,4b,発想・試作・反復・ビルド・試験・性能・移植・国際化・通信,部分,799で壁の試作を２試験で比較し、修正後に再試験。実ゲームや性能最適化は未評価。,coverage-spd-game.md,23,原典照合結果は監査記録参照
@@ -3649,7 +3649,7 @@ SPD-Game:学習成果:KA Core:2,SPD,SPD-Game,学習成果,KA Core,2,即時方式
 SPD-Game:学習成果:KA Core:3,SPD,SPD-Game,学習成果,KA Core,3,指定プラットフォームの制約,ゲーム内の代替評価を検証済み,架空の携帯と遠隔配信条件で、素材の容量、入力、通信、処理を選ぶ,coverage-spd-game.md,36,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:4,SPD,SPD-Game,学習成果,KA Core,4,eスポーツの大規模配信,ゲーム内の代替評価を検証済み,"複数品質・分割・目次・配信拠点を構成し、観客1,000人への帯域と元の配信を区別",coverage-spd-game.md,37,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:5,SPD,SPD-Game,学習成果,KA Core,5,数学関数を高性能なコードへ変換,ゲーム内の代替評価を検証済み,固定角の正弦・余弦を一度計算して漸化式で更新し、10万回の誤差と時間の中央値を比較,coverage-spd-game.md,38,原典照合結果は監査記録参照
-SPD-Game:学習成果:KA Core:6,SPD,SPD-Game,学習成果,KA Core,6,描画 API で３Ｄモデルを描く,部分,871で固定立方体を実 WebGL で描き回転・深度を比較。プログラムやモデルの作成能力は直接評価しない。,coverage-spd-game.md,39,原典照合結果は監査記録参照
+SPD-Game:学習成果:KA Core:6,SPD,SPD-Game,学習成果,KA Core,6,描画 API で３Ｄモデルを描く,ゲーム内の代替評価を検証済み,WebGLの実モデルで頂点・索引、ビューの角度と深さの条件を組み、描画と表示の変化を照合,coverage-spd-game.md,39,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:7,SPD,SPD-Game,学習成果,KA Core,7,シェーダーを要求に沿って変更,ゲーム内の代替評価を検証済み,同じ頂点と画面のまま実WebGLのフラグメントの処理を差替え、左右の読み出した色で二段になったことを確認,coverage-spd-game.md,40,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:8,SPD,SPD-Game,学習成果,KA Core,8,仕様に沿ったゲームの実装,未照合,実プログラム作成は対象外。代替体験の確認が必要。,coverage-spd-game.md,41,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:9,SPD,SPD-Game,学習成果,KA Core,9,シミュレーションの衝突検出を最適化,ゲーム内の代替評価を検証済み,"2,048個の矩形で全組2,096,128と格子候補1,024を実測比較し、同じ1,024件と境界条件を照合",coverage-spd-game.md,42,原典照合結果は監査記録参照
