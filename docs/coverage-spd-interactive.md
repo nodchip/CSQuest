@@ -23,7 +23,7 @@
 | 番号 | 区分 | 要約 | 状態 | 代替と限界 |
 | --- | --- | --- | --- | --- |
 | 1 | Non-core | 大規模データを対話的に分析 | ゲーム内の代替評価を検証済み | 実SQLite20万行で、条件と集計を変えて四区分を比較し、二分割の合成を照合 |
-| 2 | Non-core | 演奏の伴奏を作る | 部分 | 842で３種類の合成音を４拍・８位置に並べて２小節の伴奏を再生。ライブコーディングや実演奏との同期は未評価。 |
+| 2 | Non-core | 演奏の伴奏を作る | ゲーム内の代替評価を検証済み | 固定の原曲と120 BPMの４拍を Web Audio で合成し、伴奏のある拍、休み、重ねた出力の最大値を確認 |
 | 3 | Non-core | 報道目的の物語を構成するノートを作る | ゲーム内の代替評価を検証済み | ニュースの要点、比較できる条件、計算のセル、欠落と出所を読者がたどれる順に組む |
 | 4 | Non-core | データを用いて探索的な図を作る対話型コードを実装 | ゲーム内の代替評価を検証済み | 実ブラウザーで件数と割合を切り替え、最大の港の変化と表とグラフの一致を照合 |
 | 5 | Non-core | LLM を用いるプログラムを作る | 未照合 | 実モデル・プログラムの利用と代替は未確認。 |
@@ -54,3 +54,5 @@
 操作、検証、評価の範囲は[港の変化を、調べた数字と確かめられる根拠で説明しよう](workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-audit.md)を参照。
 
 操作、検証、評価の範囲は[絵を描く途中でも、見える反応を遅らせずに線を残そう](workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-audit.md)を参照。
+
+操作、検証、評価の範囲は[鐘の節を聞き、拍に合う伴奏を作ろう](workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-audit.md)を参照。

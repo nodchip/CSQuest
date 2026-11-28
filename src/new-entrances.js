@@ -1,3 +1,4 @@
+import {designAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
 import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
 import {interactiveDataStorytelling} from "./workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js";
 import {interactiveSurveyPlot} from "./workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.js";
@@ -15171,6 +15172,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一つの画面更新の間に、筆の位置が五回届きました。何を表示しますか？",designToolLatency.observe.choices,[designToolLatency.observe.answer],"すぐに見える結果"),operationTrial:"fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-observe"},
    {...scenario("図の大きい素材を動かしたあと、元へ戻せるようにするには何を確かめますか？",designToolLatency.review.choices,[designToolLatency.review.answer],"動かす時と決めた後"),operationTrial:"fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-review"},
+  ]},
+ 'workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase':{region:'workshop',title:"鐘の節を聞き、拍に合う伴奏を作ろう",goal:"上の節と低い伴奏を分けて、始まる時刻と音の強さを決めます。",person:'lira',
+  endingAlt:"鐘の工房では、案内の前に短い節を鳴らします。低い音を添えても、元の鐘や休みを聞き取れるようにしたいそうです。",
+  intro:"鐘の工房では、案内の前に短い節を鳴らします。低い音を添えても、元の鐘や休みを聞き取れるようにしたいそうです。",
+  lesson:"伴奏のプログラムはテンポから拍の時刻を求め、楽器ごとの音の高さ・長さ・強さを決めて重ねます。休む拍と、重ねた音が出力の範囲に収まることも検査します。",
+  scenarios:[
+   {...scenario("120 BPMの４拍で、低い音を第１拍と第３拍に置き、ほかは休みます。どこで鳴らしますか？",designAccompaniment.observe.choices,[designAccompaniment.observe.answer],"４拍の合図"),operationTrial:"fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-observe"},
+   {...scenario("元の鐘が聞き取りづらくなりました。どんな調整をしますか？",designAccompaniment.review.choices,[designAccompaniment.review.answer],"二つの音が重なるとき"),operationTrial:"fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
