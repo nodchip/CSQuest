@@ -1,3 +1,4 @@
+import {auditRouteRankingImpact} from "./workshop-audit-a-route-ranking-model-with-two-groups-of-travelers.js";
 import {privacyAndSafetyInLibraryTokens} from "./workshop-keep-a-library-token-useful-without-publishing-reader-records.js";
 import {inclusiveGuildTrailMap} from "./workshop-check-who-can-use-the-guilds-new-trail-map.js";
 import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
@@ -12229,6 +12230,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("広場に公開する内容をどこまでに絞りますか？",privacyAndSafetyInLibraryTokens.observe.choices,[privacyAndSafetyInLibraryTokens.observe.answer],"公開掲示の案"),operationTrial:"fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-observe"},
    {...scenario("札が失われたり他の人が見たりした場合、何を試しますか？",privacyAndSafetyInLibraryTokens.review.choices,[privacyAndSafetyInLibraryTokens.review.answer],"紛失や呼び違いを試す"),operationTrial:"fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-review"},
+  ]},
+ 'workshop-audit-a-route-ranking-model-with-two-groups-of-travelers':{region:'workshop',title:"自動で道を選ぶ水晶が、誰にどんな影響を与えるか調べよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"工房の水晶が旅人に通り道を勧めます。直近に記録した場面と、門の報告に合っていたかを比べます。",
+  intro:"工房の水晶が旅人に通り道を勧めます。直近に記録した場面と、門の報告に合っていたかを比べます。",
+  lesson:"自動案内による被害の大きさは、利用する人の条件で異なる場合があります。全体と場面別に誤りを調べ、割合の違いと原因を区別します。運用に採り入れる場合は人が訂正できる道と、影響を見直す役割を決めます。",
+  scenarios:[
+   {...scenario("二つの場面で、閉鎖の誤表示はどのくらい違いますか？",auditRouteRankingImpact.observe.choices,[auditRouteRankingImpact.observe.answer],"確認担当が照合した固定の試験"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-observe"},
+   {...scenario("水晶を使うなら、誰がどこで影響を調べますか？",auditRouteRankingImpact.review.choices,[auditRouteRankingImpact.review.answer],"運用を決めるための役割"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-review"},
+   {...scenario("誤り率のほか、使う人や地域にはどんな影響が残りますか？",auditRouteRankingImpact.retake.choices,[auditRouteRankingImpact.retake.answer],"影響を見直す際の相談"),operationTrial:"fpl-workshop-audit-a-route-ranking-model-with-two-groups-of-travelers-retake"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
