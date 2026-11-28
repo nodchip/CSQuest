@@ -17,7 +17,7 @@
 | 4b | KA Core | トランクベース開発 | 検証済み | 短く統合し試験を共有、互換を壊す変更の範囲を分ける |
 | 5a | Non-core | 新旧 API の併存 | 検証済み | 旧の既定2、新の既定1、明示値を各々保つ |
 | 5b | Non-core | 振る舞いの変更を小さくする | 検証済み | 案内、併存、確認と変更の順・戻す条件を選択 |
-| 5c | Non-core | 見えない利用者の存在 | 部分 | 237・681で固定の利用者調査。全利用者の発見は保証しない。 |
+| 5c | Non-core | 見えない利用者の存在 | 検証済み | 手動、低頻度、未観測の利用と、最小限の観測・代替を選択 |
 
 ## 例示学習成果
 
@@ -45,3 +45,5 @@
 操作、検証、評価の範囲は[互換性に合う版を選び、小さな変更を本流で確認しよう](workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk-audit.md)を参照。
 
 操作、検証、評価の範囲は[一度に変えず、二つの窓口で予約の既定値を移そう](workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist-audit.md)を参照。
+
+操作、検証、評価の範囲は[古い窓口を誰が使っているか、分からない場合の備えを決めよう](workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface-audit.md)を参照。

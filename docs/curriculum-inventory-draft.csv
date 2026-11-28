@@ -2919,7 +2919,7 @@ SE-Refactoring:トピック:KA Core:4a,SE,SE-Refactoring,トピック,KA Core,4a
 SE-Refactoring:トピック:KA Core:4b,SE,SE-Refactoring,トピック,KA Core,4b,トランクベース開発,検証済み,短く統合し試験を共有、互換を壊す変更の範囲を分ける,coverage-se-refactoring.md,17,原典照合結果は監査記録参照
 SE-Refactoring:トピック:Non-core:5a,SE,SE-Refactoring,トピック,Non-core,5a,新旧 API の併存,検証済み,旧の既定2、新の既定1、明示値を各々保つ,coverage-se-refactoring.md,18,原典照合結果は監査記録参照
 SE-Refactoring:トピック:Non-core:5b,SE,SE-Refactoring,トピック,Non-core,5b,振る舞いの変更を小さくする,検証済み,案内、併存、確認と変更の順・戻す条件を選択,coverage-se-refactoring.md,19,原典照合結果は監査記録参照
-SE-Refactoring:トピック:Non-core:5c,SE,SE-Refactoring,トピック,Non-core,5c,見えない利用者の存在,部分,237・681で固定の利用者調査。全利用者の発見は保証しない。,coverage-se-refactoring.md,20,原典照合結果は監査記録参照
+SE-Refactoring:トピック:Non-core:5c,SE,SE-Refactoring,トピック,Non-core,5c,見えない利用者の存在,検証済み,手動、低頻度、未観測の利用と、最小限の観測・代替を選択,coverage-se-refactoring.md,20,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:1,SE,SE-Refactoring,学習成果,KA Core,1,明示・暗黙の振る舞いとリスクを特定,ゲーム内の代替評価を検証済み,番号と時刻、暗黙の先頭への依存と変更時の影響を選ぶ,coverage-se-refactoring.md,26,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:2,SE,SE-Refactoring,学習成果,KA Core,2,静的解析や設計原則から改善箇所を特定,ゲーム内の代替評価を検証済み,実際の言語サービスの名前変更と診断から候補を見いだす,coverage-se-refactoring.md,27,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:3,SE,SE-Refactoring,学習成果,KA Core,3,支持する利用方法を踏まえた後方互換性の判断,ゲーム内の代替評価を検証済み,番号参照・厳密読み・先頭依存に対し変更影響と支える範囲を判断,coverage-se-refactoring.md,28,原典照合結果は監査記録参照

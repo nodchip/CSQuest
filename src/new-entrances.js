@@ -1,3 +1,4 @@
+import {reasonAboutUnknownLegacyCallers} from "./workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface.js";
 import {stagedMigrationOfAReservationDefault} from "./workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist.js";
 import {semverAndTrunkBasedRefactoringPolicy} from "./workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk.js";
 import {technicalDebtChangeCostComparison} from "./workshop-decide-when-repeated-change-costs-justify-a-small-refactor.js";
@@ -13581,6 +13582,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの順で新しい既定値を利用者へ渡しますか？",stagedMigrationOfAReservationDefault.observe.choices,[stagedMigrationOfAReservationDefault.observe.answer],"予約の既定値を変える手順"),operationTrial:"fpl-workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist-observe"},
    {...scenario("古い入口を閉じる判断までに、何を試し何を確認しますか？",stagedMigrationOfAReservationDefault.review.choices,[stagedMigrationOfAReservationDefault.review.answer],"切り替えるときに確認すること"),operationTrial:"fpl-workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist-review"},
+  ]},
+ 'workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface':{region:'workshop',title:"古い窓口を誰が使っているか、分からない場合の備えを決めよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"工房の新しい窓口は二つの村で使えました。紙の受付や別の時間に使う道具など、遠くにいる使い手が残っていないかを考えます。",
+  intro:"工房の新しい窓口は二つの村で使えました。紙の受付や別の時間に使う道具など、遠くにいる使い手が残っていないかを考えます。",
+  lesson:"使い手の全体を調べられないことがあります。必要な範囲の利用記録、相談や資料を使って依存を調べ、見えない使い方が残る可能性と戻す方法を明示します。",
+  scenarios:[
+   {...scenario("古い窓口の使い手を見つけるため、何をどこまで調べますか？",reasonAboutUnknownLegacyCallers.observe.choices,[reasonAboutUnknownLegacyCallers.observe.answer],"利用を調べる手段"),operationTrial:"fpl-workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface-observe"},
+   {...scenario("観測できない利用が残る場合、切り替えに何を用意しますか？",reasonAboutUnknownLegacyCallers.review.choices,[reasonAboutUnknownLegacyCallers.review.answer],"見つけた依存を扱う"),operationTrial:"fpl-workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
