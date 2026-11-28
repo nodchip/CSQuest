@@ -1,3 +1,4 @@
+import {coverageVersusFeedbackTime} from "./workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence.js";
 import {compareChecksBeforeAndAfterCommit} from "./workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests.js";
 import {automateSmallProjectVerification} from "./workshop-automate-checks-for-a-small-project-and-report-which-stage-failed.js";
 import {reviewAChangeWithReproductionEvidence} from "./workshop-review-a-route-change-together-using-an-observable-regression.js";
@@ -13374,6 +13375,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("変更を記録する前と共有後で、何を試すのがよいですか？",compareChecksBeforeAndAfterCommit.observe.choices,[compareChecksBeforeAndAfterCommit.observe.answer],"二種類の検査"),operationTrial:"fpl-workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests-observe"},
    {...scenario("二つの場所の合否が異なったら、どのように確認しますか？",compareChecksBeforeAndAfterCommit.review.choices,[compareChecksBeforeAndAfterCommit.review.answer],"検査の結果が違ったら"),operationTrial:"fpl-workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests-review"},
+  ]},
+ 'workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence':{region:'workshop',title:"すぐ返したい試験と、広く確かめる試験を使い分けよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は毎回10分以内に見直したいそうです。残席の規則、別の環境、保存の長い確認を、どこで実行するか考えます。",
+  intro:"工房は毎回10分以内に見直したいそうです。残席の規則、別の環境、保存の長い確認を、どこで実行するか考えます。",
+  lesson:"試験を増やすと調べられる範囲が広がる一方、戻るまでに時間が掛かります。変更の影響が大きい経路を素早く検査し、別の段階で広い調査を行い、対象版と未実施を記録します。",
+  scenarios:[
+   {...scenario("10分の枠でまずどこを検査し、何を後で調べますか？",coverageVersusFeedbackTime.observe.choices,[coverageVersusFeedbackTime.observe.answer],"決められた試験と負担"),operationTrial:"fpl-workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence-observe"},
+   {...scenario("検査を速くする変更で、どんな範囲や結果を記録しますか？",coverageVersusFeedbackTime.review.choices,[coverageVersusFeedbackTime.review.answer],"時間を減らすとき"),operationTrial:"fpl-workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
