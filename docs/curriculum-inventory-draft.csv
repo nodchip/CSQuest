@@ -2710,7 +2710,7 @@ PDC-Evaluation:トピック:KA Core:6a,PDC,PDC-Evaluation,トピック,KA Core,6
 PDC-Evaluation:トピック:KA Core:6b,PDC,PDC-Evaluation,トピック,KA Core,6b,プロトコル・セッション・トランザクションの仕様,検証済み,同じ依頼IDの準備と確定、応答なし、結果の公開条件を固定のプロトコルとして扱う。,coverage-pdc-evaluation.md,16,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6c,UML・TLA・プログラム論理等の道具,検証済み,状態と遷移を表し、実際のTLA+ TLCの不変条件と活性の反例および成功を読む。,coverage-pdc-evaluation.md,17,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6d,PDC,PDC-Evaluation,トピック,KA Core,6d,敵対者・誤動作下の安全性・活性と通信の性質,検証済み,入力と権限の確認、受付元ごとの上限、元6/1/1で2/1/1を処理、詳細の公開範囲を比較する。,coverage-pdc-evaluation.md,18,原典照合結果は監査記録参照
-PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6e,正しさ・性能・資源・エネルギーの静的解析,部分,1288で固定された２主体の有限模型を状態探索し、更新喪失と鍵の効果を調べる。実プログラムや性能・資源・エネルギーの静的解析は未評価。,coverage-pdc-evaluation.md,19,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6e,正しさ・性能・資源・エネルギーの静的解析,検証済み,Clangの静的スタック情報と、並列数で資源を見積もる式、実測が必要な性能・電力の値を比較。,coverage-pdc-evaluation.md,19,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,部分,15で更新喪失の順序を比較、1243で固定された記録の鍵による競合候補と誤警告を調査。実レース検出器、ロック依存検査、負荷試験や生成器を使う能力は未評価。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6h,PDC,PDC-Evaluation,トピック,KA Core,6h,スループット・待ち・競合・通信等の測定と比較,部分,437・492で模型、1286でブラウザ内の Worker 往復と処理量を実測。実ネットワーク・局所性・資源の分析は未評価。,coverage-pdc-evaluation.md,22,原典照合結果は監査記録参照

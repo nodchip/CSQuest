@@ -1,3 +1,4 @@
+import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
 import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
 import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
 import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
@@ -8469,6 +8470,15 @@ export const newEntrances={
    {...scenario("三種類の依頼が届きました。どの条件を調べて受付を決めますか？",safeAvailableRequestGate.validation.choices,[safeAvailableRequestGate.validation.answer],"内容を読めるかと、その役割が許されるかを見ます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-validation"},
    {...scenario("Aから6件、BとCから1件ずつ来ます。元ごとの上限は2件です。何を受けますか？",safeAvailableRequestGate.rate.choices,[safeAvailableRequestGate.rate.answer],"Aと、上限まで届いていない人を分けます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-rate"},
    {...scenario("一般向けの混雑状況を掲示します。どの情報を出し、何を点検しますか？",safeAvailableRequestGate.scope.choices,[safeAvailableRequestGate.scope.answer],"本人に必要な詳しさと公開する範囲が同じか考えます。"),operationTrial:"fpl-workshop-keep-the-guild-counter-open-for-valid-requests-scope"},
+  ]},
+ 'workshop-estimate-workbench-space-before-running-the-jobs':{region:'workshop',title:"作業を始める前に必要な置き場所を見積もれました",goal:"コードを動かす前に見える資源の範囲を使い、後で必要な測定を選ぼう。",person:'lira',
+  endingAlt:"工房で二つの棚の大きさを測った係が、同時に使う四台のための場所を割り振っている。",
+  intro:"同時に動く計算台の置き場所を決めます。二種類の計算にかかる一回分の広さを調べ、四つを始める場合を見積もりましょう。",
+  lesson:"静的解析は、プログラムを実行せずに、経路や資源の上限、守る条件を調べます。この例では、一つの処理のスタックの見積りを、同時に動く数と合わせます。待ち、実際の稼働時間や電力量を調べるには、実行条件に合わせた別の根拠が必要です。",
+  scenarios:[
+   {...scenario("ソースの配列の大きさと、コンパイラの結果が違います。今回は何を比べますか？",staticResourceAndPathAnalysis.stack.choices,[staticResourceAndPathAnalysis.stack.answer],"その処理が使う範囲全体を見ます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-stack"},
+   {...scenario("四つが同時に動きます。示した処理の部分だけで、どのくらい必要ですか？",staticResourceAndPathAnalysis.parallel.choices,[staticResourceAndPathAnalysis.parallel.answer],"一つが使う量と、同時に動く数を掛けます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-parallel"},
+   {...scenario("この値を知った結果、どこまで工房へ伝えられますか？",staticResourceAndPathAnalysis.claims.choices,[staticResourceAndPathAnalysis.claims.answer],"実行前に分かる量と、測る値を分けます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-claims"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

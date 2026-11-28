@@ -1,3 +1,4 @@
+import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
 import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
 import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
 import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
@@ -5471,6 +5472,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-estimate-workbench-space-before-running-the-jobs-stack":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"静的なスタック使用量の値を比べる",success:"二つの処理に必要な量を調べられました。",run:staticResourceAndPathAnalysis.stack.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-estimate-workbench-space-before-running-the-jobs-parallel":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"同時に使う資源の一部を見積もる",success:"四つの処理で使う量を計算できました。",run:staticResourceAndPathAnalysis.parallel.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-estimate-workbench-space-before-running-the-jobs-claims":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"静的な根拠と実測の範囲を区別する",success:"追加で測る値も説明できました。",run:staticResourceAndPathAnalysis.claims.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-guild-counter-open-for-valid-requests-validation":{button:'workshop-keep-the-guild-counter-open-for-valid-requests-trial',label:"入力と通してよい操作を検査する",success:"条件に合った要求を選べました。",run:safeAvailableRequestGate.validation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-guild-counter-open-for-valid-requests-rate":{button:'workshop-keep-the-guild-counter-open-for-valid-requests-trial',label:"上限を守って他の依頼も受け付ける",success:"二つの受付元にも使ってもらえました。",run:safeAvailableRequestGate.rate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-guild-counter-open-for-valid-requests-scope":{button:'workshop-keep-the-guild-counter-open-for-valid-requests-trial',label:"別の経路に出る情報と、利用できる条件を確認する",success:"必要な情報を必要な人に渡せました。",run:safeAvailableRequestGate.scope.run,draw:drawNoticeLogicTable},
