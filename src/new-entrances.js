@@ -1,3 +1,4 @@
+import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
 import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
 import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
@@ -8589,6 +8590,15 @@ export const newEntrances={
    {...scenario("Aの次にBとCの道を調べます。どのように分けますか？",parallelGraphFrontiers.frontier.choices,[parallelGraphFrontiers.frontier.answer],"二つとも同じ距離の地点です。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-frontier"},
    {...scenario("BからもCからもDを発見しました。次の範囲には何を入れますか？",parallelGraphFrontiers.duplicates.choices,[parallelGraphFrontiers.duplicates.answer],"既出と同じ距離で重なる地点を確かめます。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-duplicates"},
    {...scenario("同じ調べ方を続ける時、何を次へ進め、どんな地図で距離を数えますか？",parallelGraphFrontiers.prune.choices,[parallelGraphFrontiers.prune.answer],"もう見つけた地点と、辺の長さを確認します。"),operationTrial:"fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-prune"},
+  ]},
+ 'workshop-share-the-edge-temperatures-before-the-next-tick':{region:'workshop',title:"二つの箱の境目も含めて温度を計算できました",goal:"前の刻みの境目を伝え、同じ結果が出るか確かめよう。",person:'lira',
+  endingAlt:"二つの箱にある温度札を別々の係が並べ、境目の札を互いに確かめている。",
+  intro:"工房の二つの箱で温度が少しずつ伝わります。値を別々に計算し、箱が終わるたびに次の変化をそろえましょう。",
+  lesson:"隣り合う値で次の状態を決める模型では、場所を分けて同時に計算できます。隣の担当へ境界の値を渡し、一つの刻みでは前の段階の値を読みます。条件と各刻みの値を逐次の計算と照合し、分けた時の通信量も考えます。",
+  scenarios:[
+   {...scenario("箱を分けました。どの値を送れば、境目の温度も計算できますか？",parallelDiffusionBoundary.boundary.choices,[parallelDiffusionBoundary.boundary.answer],"前の刻みで隣にあった値を調べます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-boundary"},
+   {...scenario("各箱の計算を始めます。どの刻みの値を使い、いつ次を始めますか？",parallelDiffusionBoundary.step.choices,[parallelDiffusionBoundary.step.answer],"新しい値と前の値を分けます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-step"},
+   {...scenario("分けて計算した値が正しいか、どんな確認をしますか？",parallelDiffusionBoundary.verify.choices,[parallelDiffusionBoundary.verify.answer],"同じ条件の計算と、交換した値を見ます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

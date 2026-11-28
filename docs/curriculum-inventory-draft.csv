@@ -2609,7 +2609,7 @@ PDC-Algorithms:トピック:CS Core:2,PDC,PDC-Algorithms,トピック,CS Core,2,
 PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3a,線形代数・数値精度と応用,検証済み,行列積で独立する出力欄、浮動小数点の加算順と精度、並列の検算を比較する。,coverage-pdc-algorithms.md,13,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,検証済み,範囲を並行に整列・統合し、同値の扱い、整列済み版からの検索と公開を比べる。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,検証済み,辺を分ける幅優先探索、距離ごとの合流、重複を除く訪問と、異なる辺の重みを区別する。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,部分,447で５×５盤面の２領域と境界共有を比較。微分方程式、乱数、多体問題、遺伝的アルゴリズムの並列実装は未評価。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,検証済み,温度の有限差分の固定模型を分け、境界交換と刻みごとの更新を選び逐次と照合する。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,部分,448で固定した SAT を２枝に分ける。一般のソルバーや並行論理プログラミングは未評価。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3f,PDC,PDC-Algorithms,トピック,KA Core,3f,グラフィックス・計算幾何,部分,449で４視線の距離と画素の分担を操作。交差計算、変換、一般の描画や実 GPU は未評価。,coverage-pdc-algorithms.md,18,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3g,PDC,PDC-Algorithms,トピック,KA Core,3g,資源の割当・回収・配置・スケジュール,部分,450で４仕事を２炉に分担。974で２作業者と４仕事の両端キューからの引き受け、975で準備費用０・５・６刻みの完成時間を比較。資源回収、一般の動的割当・横取り、実装や分散管理は未評価。,coverage-pdc-algorithms.md,19,原典照合結果は監査記録参照
@@ -2620,7 +2620,7 @@ PDC-Algorithms:学習成果:CS Core:3,PDC,PDC-Algorithms,学習成果,CS Core,3,
 PDC-Algorithms:学習成果:CS Core:4,PDC,PDC-Algorithms,学習成果,CS Core,4,イベントから新しい活動を起動,ゲーム内の代替評価を検証済み,受信処理を登録し、届いたことをきっかけに別の活動を作り、正しい相手に返す。実コード追加は評価外。,coverage-pdc-algorithms.md,29,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:5,PDC,PDC-Algorithms,学習成果,CS Core,5,並列化・分散化による逐次部品の性能改善,ゲーム内の代替評価を検証済み,同じ配列で部分整列を分け、統合を含む時間を比較。入力規模による利点を選択。実装は評価外。,coverage-pdc-algorithms.md,30,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:6,PDC,PDC-Algorithms,学習成果,CS Core,6,与件に対する設計の選択,ゲーム内の代替評価を検証済み,記録の持ち出し禁止、同じ多数の計算、遠隔接続の制約から配置を選ぶ。自由な設計は評価外。,coverage-pdc-algorithms.md,31,原典照合結果は監査記録参照
-PDC-Algorithms:学習成果:KA Core:7,PDC,PDC-Algorithms,学習成果,KA Core,7,応用領域の部品を設計・実装・分析・評価,部分,445・446などで模型の条件を変更して結果を観察。実装と一般的な設計・分析・評価は未評価。,coverage-pdc-algorithms.md,32,原典照合結果は監査記録参照
+PDC-Algorithms:学習成果:KA Core:7,PDC,PDC-Algorithms,学習成果,KA Core,7,応用領域の部品を設計・実装・分析・評価,ゲーム内の代替評価を検証済み,温度を模擬する部品で境界交換、同じ刻みの入力、逐次結果での評価を選ぶ。自由な設計・実装は評価外。,coverage-pdc-algorithms.md,32,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:KA Core:8,PDC,PDC-Algorithms,学習成果,KA Core,8,既存または他者の実装を批評,未照合,実装を対象とした批評は未確認。,coverage-pdc-algorithms.md,33,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:KA Core:9,PDC,PDC-Algorithms,学習成果,KA Core,9,複数実装の性能・エネルギー効率を比較,部分,161で仮定した実行時間と電力を比較。実装間の実測や一般的な評価は未対応。,coverage-pdc-algorithms.md,34,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:1a,PDC,PDC-Communication,トピック,CS Core,1a,通信路、共有・異種メモリ、データストア,検証済み,値を送信時に写す通信路、同じ場所の共有、名前付きの写しの読み方を比較。異種メモリは計算機間の明示的な転送の依頼と合わせる。,coverage-pdc-communication.md,9,原典照合結果は監査記録参照

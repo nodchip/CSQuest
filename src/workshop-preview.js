@@ -1,3 +1,4 @@
+import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
 import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
 import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
@@ -5483,6 +5484,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-the-edge-temperatures-before-the-next-tick-boundary":{button:'workshop-share-the-edge-temperatures-before-the-next-tick-trial',label:"隣の箱へ境界値を渡す",success:"両方が必要な値を受け取れました。",run:parallelDiffusionBoundary.boundary.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-edge-temperatures-before-the-next-tick-step":{button:'workshop-share-the-edge-temperatures-before-the-next-tick-trial',label:"段階をそろえて値を計算する",success:"二つの刻みの温度を確かめられました。",run:parallelDiffusionBoundary.step.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-edge-temperatures-before-the-next-tick-verify":{button:'workshop-share-the-edge-temperatures-before-the-next-tick-trial',label:"結果と分担の費用を照合する",success:"模型の正しさと分け方を説明できました。",run:parallelDiffusionBoundary.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-frontier":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"同じ探索範囲の辺を分ける",success:"二つの地点の道を並行に調べられました。",run:parallelGraphFrontiers.frontier.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-duplicates":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"次の探索範囲で重複を除く",success:"DとEの二つを記録できました。",run:parallelGraphFrontiers.duplicates.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-prune":{button:'workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-trial',label:"既出を除き、距離の前提を確認する",success:"使う条件と次の範囲を選べました。",run:parallelGraphFrontiers.prune.run,draw:drawNoticeLogicTable},
