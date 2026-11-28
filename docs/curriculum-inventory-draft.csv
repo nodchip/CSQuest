@@ -2750,7 +2750,7 @@ PDC-Programs:トピック:KA Core:5b,PDC,PDC-Programs,トピック,KA Core,5b,SI
 PDC-Programs:トピック:KA Core:5c,PDC,PDC-Programs,トピック,KA Core,5c,マルチコア・タスク・アクター,検証済み,独立した受け箱、私有状態、活動間の未確定な順序と複数コアを区別する。,coverage-pdc-programs.md,30,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5d,PDC,PDC-Programs,トピック,KA Core,5d,クラスタ・クラウド・伸縮,検証済み,複数装置上の配置、行列指標による固定の水平伸縮、準備時間・安定化・容量を扱う。,coverage-pdc-programs.md,31,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5e,PDC,PDC-Programs,トピック,KA Core,5e,ネットワーク分散システム,検証済み,ローカルHTTPで別の通信役へ同一IDの依頼を二度送り、1回の計算と同じ応答を確認。,coverage-pdc-programs.md,32,原典照合結果は監査記録参照
-PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,量子・分子などの新技術,部分,677〜679で量子状態の固定模型。分子計算や実機は未評価。,coverage-pdc-programs.md,33,原典照合結果は監査記録参照
+PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,量子・分子などの新技術,検証済み,色札の候補の選別、量子ビットの干渉、必要な物や操作と読出しの費用を比べる。,coverage-pdc-programs.md,33,原典照合結果は監査記録参照
 PDC-Programs:学習成果:CS Core:1,PDC,PDC-Programs,学習成果,CS Core,1,数値式の並列化を DAG で表す,ゲーム内の代替評価を検証済み,数値式の４作業を直接の依存で結び、二つの加算を同時に始める依存図を作る。任意のグラフ作成は評価外。,coverage-pdc-programs.md,39,原典照合結果は監査記録参照
 PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一貫性・障害耐性と逐次実行の関係,ゲーム内の代替評価を検証済み,逐次実行で消える活動間の競合と、実装装置の停止・記録の回復を区別する。,coverage-pdc-programs.md,40,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:3,PDC,PDC-Programs,学習成果,KA Core,3,イベントを効率的に数える関数を書く,ゲーム内の代替評価を検証済み,毎回の原子的な更新と局所集約を選択し、更新回数と結果を確認する。コードの記述は評価外。,coverage-pdc-programs.md,41,原典照合結果は監査記録参照

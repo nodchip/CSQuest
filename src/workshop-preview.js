@@ -1,3 +1,4 @@
+import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
 import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
@@ -5420,6 +5421,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-workshops-two-new-computing-models-routes":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"候補の集合を二つの条件で絞る",success:"条件に合った候補だけを残せました。",run:newComputingModels.routes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-workshops-two-new-computing-models-interference":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"干渉が測定確率をどう変えるか調べる",success:"干渉後の結果を予想できました。",run:newComputingModels.interference.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-workshops-two-new-computing-models-limits":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"新しい計算方法と費用を比べる",success:"仕組みと費用を分けて説明できました。",run:newComputingModels.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-tally-keeper-a-mailbox-actor":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"各係が自分の受け箱と状態を扱う",success:"二人の帳面を安全に分けられました。",run:actorTallyMailboxes.actor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-tally-keeper-a-mailbox-west":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"担当の状態を読み取る",success:"西の照会に12を返せました。",run:actorTallyMailboxes.west.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-tally-keeper-a-mailbox-across":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"係の中の順序と係同士の順序を区別する",success:"必要な順番の範囲を条件から判断できました。",run:actorTallyMailboxes.across.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
 import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
@@ -7959,6 +7960,15 @@ export const newEntrances={
    {...scenario("二人が別の帳面を持つなら、どう更新しますか？",actorTallyMailboxes.actor.choices,[actorTallyMailboxes.actor.answer],"受け箱と帳面をどの係が扱うか見ます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-actor"},
    {...scenario("西の係が荷3を加えた後、照会が来ました。何を返しますか？",actorTallyMailboxes.west.choices,[actorTallyMailboxes.west.answer],"西の初期値と加えた数を確かめます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-west"},
    {...scenario("東と西の返事のうち、どちらが先に届きますか？",actorTallyMailboxes.across.choices,[actorTallyMailboxes.across.answer],"二つの受け箱の間で、順序が約束されているか見ます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-across"},
+  ]},
+ 'workshop-compare-the-workshops-two-new-computing-models':{region:'workshop',title:"二つの新しい計算方法の違いを伝えられました",goal:"候補をまとめて条件で絞る方法と、振幅を干渉させる方法を比べよう。",person:'lira',
+  endingAlt:"工房の展示台に、道の候補を表す色札と、光の二つの経路を示す鏡が別々に並ぶ。",
+  intro:"工房の展示で、色札で表した道の候補と、二つの光の通り道を使う計算を紹介します。それぞれの模型で何をしているか確かめましょう。",
+  lesson:"分子を計算に用いた初期の実験では、道の候補を物で表し、条件に合うものを選ぶ考え方が使われました。量子計算では、振幅の干渉で測定結果の確率を変えられます。候補を多数扱えても、必要な資源や答えを読み取る費用は、問題と計算方法によって変わります。",
+  scenarios:[
+   {...scenario("全地点を通り、BをCより先に訪れる候補はどれですか？",newComputingModels.routes.choices,[newComputingModels.routes.answer],"四つの地点と条件の順を見ます。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-routes"},
+   {...scenario("0から始め、途中で測定せず H を二回行います。最後の測定はどうなりますか？",newComputingModels.interference.choices,[newComputingModels.interference.answer],"振幅は足し合わさり、符号が逆なら打ち消し合います。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-interference"},
+   {...scenario("二つの計算の方法を比べると、どんな説明ができますか？",newComputingModels.limits.choices,[newComputingModels.limits.answer],"扱う情報と、必要な費用も見ます。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
