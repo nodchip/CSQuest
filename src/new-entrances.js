@@ -1,3 +1,4 @@
+import {historicalPuzzleCiphers} from "./workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js";
 import {verifiedCryptographicBlocks} from "./workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash.js";
 import {ferrySecretAndPublicKeys} from "./workshop-choose-which-party-holds-the-key-for-a-private-ferry-message.js";
 import {primeAndCurveBasics} from "./workshop-compare-small-primes-and-curve-points-used-in-public-key-systems.js";
@@ -14104,6 +14105,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("隠した手紙の内容と変更の両方に備えるには、何を選びますか？",verifiedCryptographicBlocks.observe.choices,[verifiedCryptographicBlocks.observe.answer],"暗号の部品"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-observe"},
    {...scenario("認証に成功した同じ手紙が次の日も届きました。どうしますか？",verifiedCryptographicBlocks.review.choices,[verifiedCryptographicBlocks.review.answer],"検証の記録と再送"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-review"},
+  ]},
+ 'workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions':{region:'workshop',title:"祭りの文字遊びを、字の置換と場所の入替えで解こう",goal:"小さい規則で暗号化・復元し、どんな手がかりが残るか比べます。",person:'lira',
+  endingAlt:"集いの遊びでは『ABCD』という四つの印を使います。文字を別の字に変える方法と、位置を変える方法があります。",
+  intro:"集いの遊びでは『ABCD』という四つの印を使います。文字を別の字に変える方法と、位置を変える方法があります。",
+  lesson:"古典暗号は、文字を置き換える方法や位置を入れ替える方法があります。一定の規則では繰返しや文字数などの特徴が残り、小さい候補を照合できます。",
+  scenarios:[
+   {...scenario("A→B→C→D→A と、一つ先へずらす決まりで『ABDA』を変えるとどうなりますか？",historicalPuzzleCiphers.observe.choices,[historicalPuzzleCiphers.observe.answer],"文字を置換する"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-observe"},
+   {...scenario("『ABDA』の２番と３番を入れ替えると、何が変わりますか？",historicalPuzzleCiphers.review.choices,[historicalPuzzleCiphers.review.answer],"位置を入れ替える"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-review"},
+   {...scenario("新しい遊びの用紙は『BCAB』です。一つ先のシフト、位置の入替え、言葉ごとの符号の違いを見分ける手がかりはどれですか？",historicalPuzzleCiphers.apply.choices,[historicalPuzzleCiphers.apply.answer],"小さい規則の照合"),operationTrial:"fpl-workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
