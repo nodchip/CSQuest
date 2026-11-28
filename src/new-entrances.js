@@ -1,3 +1,4 @@
+import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
@@ -6450,6 +6451,16 @@ export const newEntrances={
    {...scenario("今の位置に近い順へ変えると、どちらの装置で時間が変わりますか？",workshopChooseTheShelfBehindTheStorageTrials.order.choices,[workshopChooseTheShelfBehindTheStorageTrials.order.answer],"模型のどの費用に位置が関係しているかを見ます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-order"},
    {...scenario("フラッシュの古い区画を空ける前に、どの記録を守りますか？",workshopChooseTheShelfBehindTheStorageTrials.flash.choices,[workshopChooseTheShelfBehindTheStorageTrials.flash.answer],"どれが最新で、まだ使うものか確かめます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-flash"},
    {...scenario("一つの装置を二つの棚として見せるとき、棚の0番はどこへ届きますか？",workshopChooseTheShelfBehindTheStorageTrials.virtual.choices,[workshopChooseTheShelfBehindTheStorageTrials.virtual.answer],"表示する番号と元の区画を分けます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-virtual"},
+  ]},
+ 'workshop-send-one-request-to-different-machines':{region:'workshop',title:"同じ依頼を、違う装置に分かる言葉で届ける",goal:"装置まで届く層を分け、途中で外れても参照を守ろう。",person:'lira',
+  endingAlt:"工房で、仲間の一人が伝令を受け、別の仲間が装置を動かして結果を確かめている。",
+  intro:"工房に二種類の灯りがあり、同じ合図では点きません。みんなが同じ言い方で頼めるようにし、違う装置をつないだときや、途中で外したときでも受取り箱を守りましょう。",
+  lesson:"装置を使うアプリは共通の窓口から依頼できます。OSやドライバーは許可を確認し、機種ごとの操作に変え、装置の制御回路へ伝えます。ドライバーの試験では、正常時のほか、途中で外した場合や失敗時に、使っていた記憶をいつ片付けられるかを確かめます。",
+  scenarios:[
+   {...scenario("点灯を頼む人から、装置が実際に動くところまで、誰が仕事を受け持ちますか？",workshopSendOneRequestToDifferentMachinesTrials.layers.choices,[workshopSendOneRequestToDifferentMachinesTrials.layers.answer],"使う側の窓口、装置へ手順を伝える担当、装置の回路を見ます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-layers"},
+   {...scenario("同じ依頼を出して点灯しなかったら、どこで止まったか調べられますか？",workshopSendOneRequestToDifferentMachinesTrials.bridge.choices,[workshopSendOneRequestToDifferentMachinesTrials.bridge.answer],"許可がない場合と、担当するドライバーがない場合を比べます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-bridge"},
+   {...scenario("装置が外れて依頼を中止しても、受取り箱はいつまで使われますか？",workshopSendOneRequestToDifferentMachinesTrials.lifetime.choices,[workshopSendOneRequestToDifferentMachinesTrials.lifetime.answer],"中止を頼んだ時点と、最後の完了を受け取った時点を見ます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-lifetime"},
+   {...scenario("正常な点灯のほかに、どんな状況を試しますか？",workshopSendOneRequestToDifferentMachinesTrials.testing.choices,[workshopSendOneRequestToDifferentMachinesTrials.testing.answer],"許可、対応する装置、切断の前後を見ます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-testing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

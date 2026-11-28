@@ -2443,11 +2443,11 @@ OS-Concurrency:学習成果:KA Core:6,OS,OS-Concurrency,学習成果,KA Core,6,�
 OS-Devices:トピック:KA Core:1,OS,OS-Devices,トピック,KA Core,1,バッファリング戦略,検証済み,二重バッファ、有限の容量、処理が遅いときに送る側へ待機を伝える実際の動作を比較する。,coverage-os-devices.md,9,原典照合結果は監査記録参照
 OS-Devices:トピック:KA Core:2,OS,OS-Devices,トピック,KA Core,2,DMA、ポーリング、メモリマップド I/O,検証済み,メモリマップドI/Oの制御・状態・データ、ポーリング、DMAの割当てとCPU時間の費用を区別する。,coverage-os-devices.md,10,原典照合結果は監査記録参照
 OS-Devices:トピック:KA Core:3,OS,OS-Devices,トピック,KA Core,3,記憶装置の管理と歴史的背景,検証済み,順に読む記録、IBM RAMACの磁気ディスクからフラッシュSSDの保存へ、読み取り位置・更新・消去による管理の違いを比較する。,coverage-os-devices.md,11,原典照合結果は監査記録参照
-OS-Devices:トピック:Non-core:4,OS,OS-Devices,トピック,Non-core,4,装置インターフェースと抽象化層,部分,674で共通窓口と２装置の変換。一般のハードウェア抽象化層は未評価。,coverage-os-devices.md,12,原典照合結果は監査記録参照
-OS-Devices:トピック:Non-core:5,OS,OS-Devices,トピック,Non-core,5,ドライバーの目的、抽象、実装、試験の課題,部分,674で装置ごとの担当と未対応装置、753で切断時の完了処理と参照の寿命を比較。実装や広い試験戦略は未評価。,coverage-os-devices.md,13,原典照合結果は監査記録参照
+OS-Devices:トピック:Non-core:4,OS,OS-Devices,トピック,Non-core,4,装置インターフェースと抽象化層,検証済み,アプリ、OSの共通化する層、ドライバー、装置の制御回路を対応づけ、共通の操作と装置固有の部分を区別する。,coverage-os-devices.md,12,原典照合結果は監査記録参照
+OS-Devices:トピック:Non-core:5,OS,OS-Devices,トピック,Non-core,5,ドライバーの目的、抽象、実装、試験の課題,検証済み,二機種と、権限・対応する担当・切断時の完了を比べ、模型と実機の試験範囲を選ぶ。,coverage-os-devices.md,13,原典照合結果は監査記録参照
 OS-Devices:トピック:Non-core:6,OS,OS-Devices,トピック,Non-core,6,装置通信の高水準の耐障害性,部分,752で期限切れ後の状態確認、停止・初期化・一度の再試行と失敗通知を比較。実装置、書込みの副作用、一般の復旧手順は未評価。,coverage-os-devices.md,14,原典照合結果は監査記録参照
 OS-Devices:学習成果:KA Core:1,OS,OS-Devices,学習成果,KA Core,1,装置制御の構造と OS の仕組み・方針,ゲーム内の代替評価を検証済み,ドライバーによる装置用の番地、記憶の範囲、バッファ、完了の確認を結びつける。,coverage-os-devices.md,20,原典照合結果は監査記録参照
-OS-Devices:学習成果:KA Core:2,OS,OS-Devices,学習成果,KA Core,2,装置管理の層とアーキテクチャ,部分,674で共通窓口、権限、装置担当。実際の制御層は未評価。,coverage-os-devices.md,21,原典照合結果は監査記録参照
+OS-Devices:学習成果:KA Core:2,OS,OS-Devices,学習成果,KA Core,2,装置管理の層とアーキテクチャ,ゲーム内の代替評価を検証済み,共通の入出力窓口、装置の管理、ドライバー、制御回路のうちどこまで依頼が届いたか説明する選択肢を選ぶ。,coverage-os-devices.md,21,原典照合結果は監査記録参照
 OS-Devices:学習成果:KA Core:3,OS,OS-Devices,学習成果,KA Core,3,物理ハードウェアと OS の仮想装置,ゲーム内の代替評価を検証済み,一つの元の装置の区画から二つの非重複の仮想装置を作り、番号、範囲と故障の影響を照合する。,coverage-os-devices.md,22,原典照合結果は監査記録参照
 OS-Devices:学習成果:KA Core:4,OS,OS-Devices,学習成果,KA Core,4,I/O のバッファリングと実装戦略,ゲーム内の代替評価を検証済み,一重と二重の差、有限のバッファへ送る量を相手の処理速度で調整する方法を選ぶ。,coverage-os-devices.md,23,原典照合結果は監査記録参照
 OS-Devices:学習成果:KA Core:5,OS,OS-Devices,学習成果,KA Core,5,DMA の利点・欠点と適用場面,ゲーム内の代替評価を検証済み,鍛冶街の三依頼で所要時間と重なりを比較し、工房で転送量、CPU時間、記憶の割当てと完了を考える。,coverage-os-devices.md,24,原典照合結果は監査記録参照

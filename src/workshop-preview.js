@@ -1,3 +1,4 @@
+import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
@@ -5280,6 +5281,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-one-request-to-different-machines-layers":{button:'workshop-send-one-request-to-different-machines-trial',label:"装置を操作するまでの層を選ぶ",success:"依頼が通る四つの役割を分けられました。",run:workshopSendOneRequestToDifferentMachinesTrials.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-one-request-to-different-machines-bridge":{button:'workshop-send-one-request-to-different-machines-trial',label:"二種類の装置の四つの結果を照合する",success:"許可の段階と装置へ届く段階を確認しました。",run:workshopSendOneRequestToDifferentMachinesTrials.bridge.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-one-request-to-different-machines-lifetime":{button:'workshop-send-one-request-to-different-machines-trial',label:"完了を待って片付ける手順を選ぶ",success:"依頼が使う記憶を守れました。",run:workshopSendOneRequestToDifferentMachinesTrials.lifetime.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-one-request-to-different-machines-testing":{button:'workshop-send-one-request-to-different-machines-trial',label:"失敗や切断も含めた試験を選ぶ",success:"装置をつなぐときの試験を考えられました。",run:workshopSendOneRequestToDifferentMachinesTrials.testing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-shelf-behind-the-storage-history":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"昔の装置から記録の置き方を調べる",success:"保存する仕組みに合う管理を考えられました。",run:workshopChooseTheShelfBehindTheStorageTrials.history.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-shelf-behind-the-storage-order":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"磁気とフラッシュで読む順番を比べる",success:"装置ごとの費用を比べました。",run:workshopChooseTheShelfBehindTheStorageTrials.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-shelf-behind-the-storage-flash":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"ページを書き換え、古い区画を空ける",success:"使う記録を残したまま空きを作れました。",run:workshopChooseTheShelfBehindTheStorageTrials.flash.run,draw:drawNoticeLogicTable},
