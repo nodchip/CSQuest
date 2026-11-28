@@ -1,3 +1,4 @@
+import {compareApiConsistencyAndGrowth} from "./workshop-compare-an-api-for-consistency-composition-and-extending-it.js";
 import {correctnessAndDesignQualityAtScale} from "./workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js";
 import {recognizeStandardArchitectureStyles} from "./workshop-recognize-six-architecture-styles-from-the-way-components-communicate.js";
 import {independentGateClosureSubscribers} from "./workshop-send-gate-closure-events-to-independent-subscribers.js";
@@ -13023,6 +13024,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("すべての例が正しく動く時でも、どこに変更しにくさが見えますか？",correctnessAndDesignQualityAtScale.observe.choices,[correctnessAndDesignQualityAtScale.observe.answer],"いまの試験と、今後の変更"),operationTrial:"fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-observe"},
    {...scenario("大きくなった仕組みは、どんな条件を追加で確かめますか？",correctnessAndDesignQualityAtScale.review.choices,[correctnessAndDesignQualityAtScale.review.answer],"一つの道具と大きなシステム"),operationTrial:"fpl-workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system-review"},
+  ]},
+ 'workshop-compare-an-api-for-consistency-composition-and-extending-it':{region:'workshop',title:"似た予約の操作を同じ規則で使えるよう、二つのAPIを比べよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房は木札と荷物の予約を受ける窓口を作ります。以前覚えた使い方が新しい操作でも使え、確認や変更を組み合わせられるかを見ます。",
+  intro:"工房は木札と荷物の予約を受ける窓口を作ります。以前覚えた使い方が新しい操作でも使え、確認や変更を組み合わせられるかを見ます。",
+  lesson:"一貫したAPIでは、似た操作の入力、単位、結果やエラーに共通の意味があります。別の道具で使う慣習も考えます。組み合わせる操作の入出力が合い、新しい機能を加えても既存の使い方が続くかを確かめます。",
+  scenarios:[
+   {...scenario("同じような操作を覚え直さず使えるのはどちらですか？",compareApiConsistencyAndGrowth.observe.choices,[compareApiConsistencyAndGrowth.observe.answer],"木札と荷物で同じことを頼む操作"),operationTrial:"fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-observe"},
+   {...scenario("変更操作や新しい機能をつなげるとき、どんな使い方を試しますか？",compareApiConsistencyAndGrowth.review.choices,[compareApiConsistencyAndGrowth.review.answer],"組合せと新しい使い方"),operationTrial:"fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

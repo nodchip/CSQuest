@@ -2865,7 +2865,7 @@ SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準ア
 SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の境界・依存,検証済み,画面→受付→保存の依存、公開の境目と変更の範囲を確認,coverage-se-design.md,20,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,検証済み,局所の動作と、境界・統合・運用・移行を比較,coverage-se-design.md,21,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,検証済み,合格する動作と、重複や変更が波及する兆候を区別,coverage-se-design.md,22,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,部分,223で規則と結果を比較。学びやすさ、API 間の一貫性、一般の API 設計は未評価。,coverage-se-design.md,23,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,検証済み,学んだ順と意味を移せ、順序や単位の取り違えが起きにくい案を選択。同じ窓口内部の規則と他の窓口との共通の約束を区別,coverage-se-design.md,23,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,部分,227で２操作の失敗時の状態を比較。一般の組合せは未評価。,coverage-se-design.md,24,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,実装方法と分けて操作の影響を記す契約。事前条件・事後条件・不変条件,部分,223で操作の規則と６試験を照合。実 API 契約の文書化は未評価。,coverage-se-design.md,25,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5d,SE,SE-Design,トピック,KA Core,5d,API の拡張性,部分,234で新旧窓口と利用者の互換性、237で既定値が異なる新窓口への移行を比較。一般の拡張設計・実 API は未評価。,coverage-se-design.md,26,原典照合結果は監査記録参照
@@ -2886,7 +2886,7 @@ SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パ�
 SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を関心分離・情報隠蔽に沿うよう修正,ゲーム内の代替評価を検証済み,倉庫を直接扱う悪い設計から、規則と境界を保つ設計を選ぶ,coverage-se-design.md,46,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:4,SE,SE-Design,学習成果,CS Core,4,部品間の依存を特定,ゲーム内の代替評価を検証済み,内部形式の変更と操作の約束の変更を区別して影響を特定,coverage-se-design.md,47,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:5,SE,SE-Design,学習成果,KA Core,5,API と不変条件・契約・エラーを設計記録,部分,223で規則と固定試験を比較。実際の設計・文書化は未評価。,coverage-se-design.md,48,原典照合結果は監査記録参照
-SE-Design:学習成果:KA Core:6,SE,SE-Design,学習成果,KA Core,6,API の一貫性・組合せ・拡張性を評価,部分,227で２操作の失敗時、234・237で新旧窓口の互換性と移行を比較。一般の API 評価は未評価。,coverage-se-design.md,49,原典照合結果は監査記録参照
+SE-Design:学習成果:KA Core:6,SE,SE-Design,学習成果,KA Core,6,API の一貫性・組合せ・拡張性を評価,ゲーム内の代替評価を検証済み,２案で３性質を識別し、新旧の使い手と操作の受け渡しを照合,coverage-se-design.md,49,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:7,SE,SE-Design,学習成果,KA Core,7,既存設計へ新機能を追加,部分,234・237で既存の窓口に別の窓口を加えて利用者の移行を操作。新機能の自由な設計・実装は未評価。,coverage-se-design.md,50,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:8,SE,SE-Design,学習成果,KA Core,8,提示 API のためのデータ構造を設計,部分,228で二つの記録方式を比較。一般の設計・実装は未評価。,coverage-se-design.md,51,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:9,SE,SE-Design,学習成果,KA Core,9,設計が満たす要件を特定,部分,223で固定要件・試験と規則を比較。一般の追跡は未評価。,coverage-se-design.md,52,原典照合結果は監査記録参照
