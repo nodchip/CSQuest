@@ -1,3 +1,4 @@
+import {surveyQuestionAndNonresponse} from "./workshop-write-a-neutral-survey-and-interpret-who-did-not-answer.js";
 import {interviewAndNeedsAssessment} from "./workshop-choose-interviews-observation-or-surveys-for-three-different-questions.js";
 import {formativePrototypeCycle} from "./workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change.js";
 import {travelerAndDesignerNeeds} from "./workshop-learn-what-travelers-need-before-replacing-their-route-notices.js";
@@ -12058,6 +12059,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("旅人が最後に困った出来事を聞くなら、どの質問を使いますか？",interviewAndNeedsAssessment.interview.choices,[interviewAndNeedsAssessment.interview.answer],"旅行で困った時の様子を聞く"),operationTrial:"fpl-workshop-choose-interviews-observation-or-surveys-for-three-different-questions-interview"},
    {...scenario("理由と現場、同じ経験をした人の割合には、それぞれ何を使いますか？",interviewAndNeedsAssessment.compare.choices,[interviewAndNeedsAssessment.compare.answer],"案内を調べる三つの問い"),operationTrial:"fpl-workshop-choose-interviews-observation-or-surveys-for-three-different-questions-compare"},
+  ]},
+ 'workshop-write-a-neutral-survey-and-interpret-who-did-not-answer':{region:'workshop',title:"中立な質問を作り、答えが集まらなかった人も考えよう",goal:"一つの作業をたずねる質問を作り、回答の割合をどの範囲で使えるか判断します。",person:'lira',
+  endingAlt:"二つの時刻に配った質問紙と回答の数を比べる工房",
+  intro:"工房は時刻の案内を見つけられたか調べます。昼に来た人に比べて、夕方の人からはあまり答えが返りませんでした。",
+  lesson:"質問紙では一問で一つのことをたずね、肯定や否定へ誘導しない言葉と、当てはまらない場合の答えを用意します。誰へ招待したか、誰が実際に答えたかを分け、答えなかった人と違う場合も考えます。質問を配る前に少人数で読み方を確かめる方法もあります。",
+  scenarios:[
+   {...scenario("便の時刻を見つけたか調べるには、どの言い方が合いますか？",surveyQuestionAndNonresponse.question.choices,[surveyQuestionAndNonresponse.question.answer],"利用した人に知らせを見つけられたか聞く"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-question"},
+   {...scenario("この結果で、時刻を見つけられなかった人の割合をどう伝えますか？",surveyQuestionAndNonresponse.nonresponse.choices,[surveyQuestionAndNonresponse.nonresponse.answer],"昼と夕方に案内を使う人へ質問を配った架空の記録"),operationTrial:"fpl-workshop-write-a-neutral-survey-and-interpret-who-did-not-answer-nonresponse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

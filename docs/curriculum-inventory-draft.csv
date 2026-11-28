@@ -2109,7 +2109,7 @@ HCI-User:トピック:CS Core:1a,HCI,HCI-User,トピック,CS Core,1a,設計者�
 HCI-User:トピック:CS Core:1b,HCI,HCI-User,トピック,CS Core,1b,利用者のニーズ発見,検証済み,利用者の目的と観察された障壁を区別し、実際の場面に文脈を置いて判断する,coverage-hci-user.md,11,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1c,HCI,HCI-User,トピック,CS Core,1c,形成的な調査,検証済み,初期の案と途中の試作を観察し、作り直しと比較に使う,coverage-hci-user.md,12,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1d,HCI,HCI-User,トピック,CS Core,1d,面接,検証済み,最近の事例、誘導を避けた質問、行動と理由、記録への合意を選ぶ,coverage-hci-user.md,13,原典照合結果は監査記録参照
-HCI-User:トピック:CS Core:1e,HCI,HCI-User,トピック,CS Core,1e,質問紙調査,部分,960で質問文の誘導・二重質問・選択肢と、２種類の招待・無回答を比較。実際の調査設計・実施と一般化は未評価。,coverage-hci-user.md,14,原典照合結果は監査記録参照
+HCI-User:トピック:CS Core:1e,HCI,HCI-User,トピック,CS Core,1e,質問紙調査,検証済み,質問文の誘導や二つの問いを避け、招待・回答・回答者内の経験率を区別する,coverage-hci-user.md,14,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1f,HCI,HCI-User,トピック,CS Core,1f,ユーザビリティ試験,部分,188で時刻探しの試作品の試用を選択。実際の参加者による試験は未評価。,coverage-hci-user.md,15,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2,HCI,HCI-User,トピック,KA Core,2,利用者中心の設計手法,部分,人物像・利用者物語・関係者との協働などは子を参照。チーム形態による参加の障壁は固定例に限る。,coverage-hci-user.md,16,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:KA Core:2a,HCI,HCI-User,トピック,KA Core,2a,ペルソナとその広がり,部分,961で架空の発言から仮の人物像を組み立て、推測と代表性の限界を確認。実際の調査に基づく複数の人物像は未評価。,coverage-hci-user.md,17,原典照合結果は監査記録参照
