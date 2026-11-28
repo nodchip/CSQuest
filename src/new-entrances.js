@@ -1,3 +1,4 @@
+import {modernIdeFacilitiesForReservationWork} from "./workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor.js";
 import {integrateRequirementsDiagramsAndTools} from "./workshop-link-a-requirement-a-design-diagram-and-a-test-result.js";
 import {componentSemverAndLockfile} from "./workshop-check-a-version-range-and-a-lockfile-before-updating-a-component.js";
 import {buildAutomationAndCiRevision} from "./workshop-match-a-build-and-continuous-integration-report-to-its-revision.js";
@@ -12852,6 +12853,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("要件、設計図と試験を、どう結びつけますか？",integrateRequirementsDiagramsAndTools.observe.choices,[integrateRequirementsDiagramsAndTools.observe.answer],"作る工程で使う資料"),operationTrial:"fpl-workshop-link-a-requirement-a-design-diagram-and-a-test-result-observe"},
    {...scenario("チームで道具を使うとき、どんな連携の条件を確かめますか？",integrateRequirementsDiagramsAndTools.review.choices,[integrateRequirementsDiagramsAndTools.review.answer],"道具をつなぐ選択"),operationTrial:"fpl-workshop-link-a-requirement-a-design-diagram-and-a-test-result-review"},
+  ]},
+ 'workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor':{region:'workshop',title:"動きを止めて予約の値を見て、直したあとに確かめよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"工房の道具が予約を断った理由を確認します。実行を止めてその場の値を調べ、見つけた役割から直す範囲を選びます。",
+  intro:"工房の道具が予約を断った理由を確認します。実行を止めてその場の値を調べ、見つけた役割から直す範囲を選びます。",
+  lesson:"IDEのデバッガーは実行中の値を調べ、索引や検索は関連するコードや試験を見つけます。リファクタリングやコード支援で変更したときは、意図と影響を確認し、試験の結果と版を記録します。",
+  scenarios:[
+   {...scenario("処理を止めて見た三つの値から、次の動作をどう読みますか？",modernIdeFacilitiesForReservationWork.observe.choices,[modernIdeFacilitiesForReservationWork.observe.answer],"デバッガーで止めた例"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-observe"},
+   {...scenario("道具の提案や名前の変更を受けたら、何を検索してどの結果を試しますか？",modernIdeFacilitiesForReservationWork.review.choices,[modernIdeFacilitiesForReservationWork.review.answer],"チームの道具の中で使う機能"),operationTrial:"fpl-workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
