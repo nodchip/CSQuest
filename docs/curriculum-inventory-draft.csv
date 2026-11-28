@@ -575,7 +575,7 @@ AL-Foundational:トピック:CS Core:2a,AL,AL-Foundational,トピック,CS Core,
 AL-Foundational:トピック:CS Core:2b,AL,AL-Foundational,トピック,CS Core,2b,一次元・多次元配列,検証済み,2×3表を行優先と列優先で一次元に置き、同じ位置を違う添字で取得。,coverage-al-foundational.md,13,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:3,AL,AL-Foundational,トピック,CS Core,3,レコード・タプル・オブジェクト,検証済み,港で位置を使うタプルと名前を使うレコードの違いを試し、工房で状態と操作を持つオブジェクトを作る。[検証記録](harbor-manifest-tools-audit.md),coverage-al-foundational.md,14,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:4,AL,AL-Foundational,トピック,CS Core,4,連結リスト,部分,171・911で参照の変更を操作。一般の実装は未評価。,coverage-al-foundational.md,15,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:CS Core:4a,AL,AL-Foundational,トピック,CS Core,4a,単方向・双方向、直線・循環リスト,部分,171で単方向の挿入・切離し、911で双方向循環リストの参照変更を操作。一般の実装、番兵やメモリ管理は未評価。,coverage-al-foundational.md,16,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:4a,AL,AL-Foundational,トピック,CS Core,4a,単方向・双方向、直線・循環リスト,検証済み,片方向の直線、双方向の直線・循環、隣接更新と空の番兵の扱い。,coverage-al-foundational.md,16,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:5,AL,AL-Foundational,トピック,CS Core,5,スタック,検証済み,変更前の記録を積み、一番上を取り出さずに読み、取り出して直前の変更を戻す。空の場合も考える。[検証記録](harbor-manifest-tools-audit.md),coverage-al-foundational.md,17,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:6,AL,AL-Foundational,トピック,CS Core,6,キュー・両端キュー,部分,79・559で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,18,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:6a,AL,AL-Foundational,トピック,CS Core,6a,ヒープによる優先度付きキュー,部分,79・559・164で操作。一般の実装と費用は未評価。,coverage-al-foundational.md,19,原典照合結果は監査記録参照

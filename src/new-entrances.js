@@ -1,3 +1,4 @@
+import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
 import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
 import {dictionaryOperationsAndRepresentation} from "./workshop-find-a-record-without-knowing-which-shelf-holds-it.js";
 import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
@@ -8679,6 +8680,15 @@ export const newEntrances={
    {...scenario("数、名前、文字列の記録を扱います。どれをどの単位で探しますか？",arraysMatricesAndText.types.choices,[arraysMatricesAndText.types.answer],"記録に含む値と、その中の文字の位置を分けます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-types"},
    {...scenario("画面で見える三つのまとまりを、いくつと数えますか？",arraysMatricesAndText.units.choices,[arraysMatricesAndText.units.answer],"JavaScriptの長さと、表示上の文字を比べます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-units"},
    {...scenario("同じ二行三列の表を二種類の順に置きます。二行目の一列目はどう探しますか？",arraysMatricesAndText.flat.choices,[arraysMatricesAndText.flat.answer],"置く順を確かめて添字を求めます。"),operationTrial:"fpl-workshop-read-the-right-value-from-a-row-column-or-string-flat"},
+  ]},
+ 'workshop-unhook-a-card-without-breaking-its-neighbors':{region:'workshop',title:"札を外しても、残る札を前後からたどれました",goal:"片方向と双方向、直線と循環で、外した後の参照を確かめよう。",person:'lira',
+  endingAlt:"工房の係が紐で連なる札の一枚を外し、前と次を示す残る二本を結び直している。",
+  intro:"工房で、順に並んだ札の一つを抜きます。残る札の前と次が食い違わないようにして、最後の一枚を外す場合も確かめましょう。",
+  lesson:"連結リストでは、一つの札から別の札への参照で順序を表します。次だけを持つ方法と、前も持つ方法があります。直線は端で止まり、循環は起点へ戻ります。札を外す時は、外す札を指していた参照を更新します。",
+  scenarios:[
+   {...scenario("札をつなぐ形を比べます。何を見てたどりますか？",linkedRecordRepresentations.variants.choices,[linkedRecordRepresentations.variants.answer],"前の札へ進めるか、端があるかを比べます。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-variants"},
+   {...scenario("AとCの間からBを抜きます。何を変えますか？",linkedRecordRepresentations.remove.choices,[linkedRecordRepresentations.remove.answer],"Bを指していた参照を見ます。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-remove"},
+   {...scenario("目印のついた最後の札を外します。目印の次と前はどこにしますか？",linkedRecordRepresentations.empty.choices,[linkedRecordRepresentations.empty.answer],"空の場合も、たどれる位置を残します。"),operationTrial:"fpl-workshop-unhook-a-card-without-breaking-its-neighbors-empty"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
