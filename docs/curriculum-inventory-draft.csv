@@ -849,7 +849,7 @@ AR-Organization:トピック:KA Core:4,AR,AR-Organization,トピック,KA Core,4
 AR-Organization:学習成果:KA Core:1,AR,AR-Organization,学習成果,KA Core,1,データパスの代替実装を比較,ゲーム内の代替評価を検証済み,同一の命令列を単一刻・二刻にしたHDLの結果を比較し、周期・刻数・状態と分岐を選択。,coverage-ar-organization.md,20,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:2,AR,AR-Organization,学習成果,KA Core,2,加算の制御信号を固定回路とマイクロプログラムで作る,ゲーム内の代替評価を検証済み,加算と一時保存/書込みの信号を固定回路と制御語の両方で選び、同じ4ビット制御出力を検査。,coverage-ar-organization.md,21,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:3,AR,AR-Organization,学習成果,KA Core,3,パイプラインとハザードにより命令レベル並列性を論じる,ゲーム内の代替評価を検証済み,八命令の四段と六段を、待ちなしと三回の分岐予測外れで定量比較し、データ依存を確認。,coverage-ar-organization.md,22,原典照合結果は監査記録参照
-AR-Organization:学習成果:KA Core:4,AR,AR-Organization,学習成果,KA Core,4,データパスと制御を含むプロセッサを設計,部分,1229で４命令の制御、1230で命令別の制御表と命令列、1231で PC・分岐を別々の模型として操作。統合した回路、一般の構成や自由な設計は未評価。,coverage-ar-organization.md,23,原典照合結果は監査記録参照
+AR-Organization:学習成果:KA Core:4,AR,AR-Organization,学習成果,KA Core,4,データパスと制御を含むプロセッサを設計,ゲーム内の代替評価を検証済み,命令ROM、PC、ALU、作業レジスタ、データ保持、分岐選択、書込み許可を合わせた小構成で、配線と制御、分岐2ケースを固定選択。,coverage-ar-organization.md,23,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:5,AR,AR-Organization,学習成果,KA Core,5,所定のプロセッサ・メモリ系の平均 CPI を計算,部分,1232で３装置の10命令とキャッシュ待機を合計し平均を選択。一般の命令列、重なる待機や自由な計算は未評価。,coverage-ar-organization.md,24,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:1,AR,AR-Performance-Energy,トピック,KA Core,1,性能、電力、記憶、通信の費用の評価,部分,161 は架空の所要時間・平均電力・エネルギー。記憶・通信や実測は未評価。,coverage-ar-performance-energy.md,9,原典照合結果は監査記録参照
 AR-Performance-Energy:トピック:KA Core:2,AR,AR-Performance-Energy,トピック,KA Core,2,分岐予測、投機、順序外実行、Tomasulo 法,部分,159・160は予測と投機結果、1233は順序外開始、1234は結果の札と依存の固定例。Tomasulo 法全体や実機は未評価。,coverage-ar-performance-energy.md,10,原典照合結果は監査記録参照

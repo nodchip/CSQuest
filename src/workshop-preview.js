@@ -1,3 +1,4 @@
+import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
@@ -5353,6 +5354,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-connect-the-control-and-data-path-parts":{button:'workshop-connect-the-control-and-data-path-trial',label:"命令、制御、値の通り道を選ぶ",success:"どの部品が何をするか決まりました。",run:controlAndDataPath.parts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-control-and-data-path-keep":{button:'workshop-connect-the-control-and-data-path-trial',label:"分岐しない方の命令と値を照合する",success:"指定した時にだけ棚を更新できました。",run:controlAndDataPath.keep.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-control-and-data-path-skip":{button:'workshop-connect-the-control-and-data-path-trial',label:"分岐する方の命令と値を照合する",success:"余計な書き込みがないことを確認できました。",run:controlAndDataPath.skip.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-the-control-and-data-path-check":{button:'workshop-connect-the-control-and-data-path-trial',label:"二つの経路の制御と結果を確認する",success:"工房に、動作を確かめた一台の計算機を渡せました。",run:controlAndDataPath.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-independent-orders-first-schedule":{button:'workshop-run-the-independent-orders-first-trial',label:"順を変えてよい仕事を選ぶ",success:"二つの演算器で独立した仕事を重ねられました。",run:independentOrdersFirst.schedule.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-independent-orders-first-rename":{button:'workshop-run-the-independent-orders-first-trial',label:"名前の競合と必要な値を区別する",success:"値ができるまで待つ必要がある場所を確認しました。",run:independentOrdersFirst.rename.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-independent-orders-first-model":{button:'workshop-run-the-independent-orders-first-trial',label:"計算の依存とモデルの結果を結びつける",success:"命令が同時に進められる数の違いが分かりました。",run:independentOrdersFirst.model.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
@@ -7253,6 +7254,16 @@ export const newEntrances={
    {...scenario("同じレジスタ名を使う時、どの順が必要ですか？",independentOrdersFirst.rename.choices,[independentOrdersFirst.rename.answer],"後の命令が、前の命令の結果を読むのかを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-rename"},
    {...scenario("同じ400命令でも、完了までの刻数が違うのはなぜですか？",independentOrdersFirst.model.choices,[independentOrdersFirst.model.answer],"実行モデルの二つの結果と、使うレジスタを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-model"},
    {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"実行した時と、プログラムの結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
+  ]},
+ 'workshop-connect-the-control-and-data-path':{region:'workshop',title:"制御器と値の通り道をつなぎ、一台の計算機を動かす",goal:"命令を読んで制御信号を選び、二通りの分岐と記憶の更新を確かめよう。",person:'lira',
+  endingAlt:"組み上がった工房の計算機の前で、職人が命令の列と二つの作業用の棚を順に調べている。",
+  intro:"レジスタと記憶をつないだ計算台に、命令を読んで進む仕組みを付けます。二つの値で動かし、片方は値を棚へ置き、もう片方は棚をそのままにして止まるかを確かめましょう。",
+  lesson:"プロセッサーでは、PCを使って命令を取り出し、制御器で信号に変えます。データパスはその信号に沿って値を運びます。計算結果だけでなく、次の命令の位置や、どの記憶が更新されるかも合わせて確かめます。",
+  scenarios:[
+   {...scenario("どの部品へ何を送り、どこで操作を選びますか？",controlAndDataPath.parts.choices,[controlAndDataPath.parts.answer],"命令の番号と、計算する値を分けて見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-parts"},
+   {...scenario("7を入れた計算台は、どこで8を記録しますか？",controlAndDataPath.keep.choices,[controlAndDataPath.keep.answer],"分岐する条件と、記憶へ書く命令の位置を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-keep"},
+   {...scenario("15を入れて4ビットで1を足すと何が変わりますか？",controlAndDataPath.skip.choices,[controlAndDataPath.skip.answer],"保持できるビットと、分岐で飛ばす命令を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-skip"},
+   {...scenario("組み上がった計算機を、何から検査しますか？",controlAndDataPath.check.choices,[controlAndDataPath.check.answer],"停止した結果だけでなく、途中の信号と残す値も見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
