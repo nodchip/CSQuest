@@ -1,3 +1,4 @@
+import {distributedLedgerTransfers} from "./workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history.js";
 import {quantumAndPostQuantum} from "./workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation.js";
 import {cryptographicThreatReview} from "./workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results.js";
 import {privateComputationAndSharing} from "./workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares.js";
@@ -14197,6 +14198,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("光を送る側と受ける側が測り方を照合します。次に何を確認しますか？",quantumAndPostQuantum.observe.choices,[quantumAndPostQuantum.observe.answer],"量子鍵配送の模型"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-observe"},
    {...scenario("通常の計算機で実行した ML-KEM-768 の結果は、何を示していますか？",quantumAndPostQuantum.review.choices,[quantumAndPostQuantum.review.answer],"耐量子の標準の確認"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-review"},
+  ]},
+ 'workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history':{region:'workshop',title:"取引の記録を比べ、同じ持ち分を二度渡さないようにしよう",goal:"前の記録とのつながり、取引の資格、皆で履歴を選ぶ決まりを区別します。",person:'lira',
+  endingAlt:"三つの取引所には、前の記録の目印を付けた帳面があります。二つの候補の履歴が届き、どこまでの記録を採るかを決めます。",
+  intro:"三つの取引所には、前の記録の目印を付けた帳面があります。二つの候補の履歴が届き、どこまでの記録を採るかを決めます。",
+  lesson:"ブロックチェーンは、前の記録をハッシュで結びつけ、参加者がどの履歴を採るかを取り決めます。暗号資産の取引では権限の署名と、同じ持ち分がすでに使われていないことを別に確認します。",
+  scenarios:[
+   {...scenario("前の記録の目印を確認したところ、つながりが合う二つの帳面が届きました。何をしますか？",distributedLedgerTransfers.observe.choices,[distributedLedgerTransfers.observe.answer],"連鎖と履歴の採用"),operationTrial:"fpl-workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-observe"},
+   {...scenario("譲渡の署名は正しいものの、同じ持ち分の記録が採用済みの帳面で使われました。どうしますか？",distributedLedgerTransfers.review.choices,[distributedLedgerTransfers.review.answer],"取引と使われた記録"),operationTrial:"fpl-workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

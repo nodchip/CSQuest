@@ -3152,8 +3152,8 @@ SEC-Crypto:トピック:KA Core・例:13c,SEC,SEC-Crypto,トピック,KA Core・
 SEC-Crypto:トピック:KA Core・例:13d,SEC,SEC-Crypto,トピック,KA Core・例,13d,故障注入攻撃,検証済み,すでに観測された故障記録から、検証に失敗した出力を渡さない防御を選択,coverage-sec-crypto.md,30,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:14a,SEC,SEC-Crypto,トピック,KA Core・例,14a,量子暗号,検証済み,BB84型の基底と試料の照合、認証された経路、実ML-KEMと移行を比較,coverage-sec-crypto.md,31,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:14b,SEC,SEC-Crypto,トピック,KA Core・例,14b,耐量子暗号,検証済み,通常の計算機で実行したML-KEM-768の一致と、鍵確立・署名・移行の役割を確認,coverage-sec-crypto.md,32,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:15a,SEC,SEC-Crypto,トピック,KA Core・例,15a,ブロックチェーン,部分,606・607でハッシュ連鎖と固定難易度の枝比較。実際の分散合意は未評価。,coverage-sec-crypto.md,33,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:15b,SEC,SEC-Crypto,トピック,KA Core・例,15b,暗号資産,部分,608で署名と未使用記録の譲渡模型。実際の取引・ネットワーク・合意は未評価。,coverage-sec-crypto.md,34,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:15a,SEC,SEC-Crypto,トピック,KA Core・例,15a,ブロックチェーン,検証済み,ハッシュによる連鎖、異なった履歴の選択、署名と未使用の取引記録の検査を比べる,coverage-sec-crypto.md,33,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:15b,SEC,SEC-Crypto,トピック,KA Core・例,15b,暗号資産,検証済み,取引署名と未使用の記録を両方照合し、既使用記録を拒否する,coverage-sec-crypto.md,34,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:1,SEC,SEC-Crypto,学習成果,CS Core,1,安全性とプライバシーを支える暗号の役割を説明,ゲーム内の代替評価を検証済み,同じ秘密での保護、受取人だけの復号、別の認証、収集自体の制限を選ぶ,coverage-sec-crypto.md,40,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:2,SEC,SEC-Crypto,学習成果,CS Core,2,独自暗号を考案する危険を議論,ゲーム内の代替評価を検証済み,独自方式の根拠不足と実装・運用の誤りの可能性を比較する,coverage-sec-crypto.md,41,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:3,SEC,SEC-Crypto,学習成果,CS Core,3,素数の重要性と暗号での利用,ゲーム内の代替評価を検証済み,RSAの素因子と法の準備、曲線の計算で用いる素体を区別し、玩具サイズの限界を選ぶ,coverage-sec-crypto.md,42,原典照合結果は監査記録参照

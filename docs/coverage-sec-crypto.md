@@ -30,8 +30,8 @@
 | 13d | KA Core・例 | 故障注入攻撃 | 検証済み | すでに観測された故障記録から、検証に失敗した出力を渡さない防御を選択 |
 | 14a | KA Core・例 | 量子暗号 | 検証済み | BB84型の基底と試料の照合、認証された経路、実ML-KEMと移行を比較 |
 | 14b | KA Core・例 | 耐量子暗号 | 検証済み | 通常の計算機で実行したML-KEM-768の一致と、鍵確立・署名・移行の役割を確認 |
-| 15a | KA Core・例 | ブロックチェーン | 部分 | 606・607でハッシュ連鎖と固定難易度の枝比較。実際の分散合意は未評価。 |
-| 15b | KA Core・例 | 暗号資産 | 部分 | 608で署名と未使用記録の譲渡模型。実際の取引・ネットワーク・合意は未評価。 |
+| 15a | KA Core・例 | ブロックチェーン | 検証済み | ハッシュによる連鎖、異なった履歴の選択、署名と未使用の取引記録の検査を比べる |
+| 15b | KA Core・例 | 暗号資産 | 検証済み | 取引署名と未使用の記録を両方照合し、既使用記録を拒否する |
 
 ## 例示学習成果
 
@@ -93,3 +93,5 @@
 操作、検証、評価の範囲は[封印から出た結果を、外から見える情報や部品の異常と合わせて確かめよう](workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-audit.md)を参照。
 
 操作、検証、評価の範囲は[光で確かめる鍵の分配と、耐量子の計算を比べよう](workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-audit.md)を参照。
+
+操作、検証、評価の範囲は[取引の記録を比べ、同じ持ち分を二度渡さないようにしよう](workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-audit.md)を参照。
