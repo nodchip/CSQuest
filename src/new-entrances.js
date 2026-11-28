@@ -1,3 +1,4 @@
+import {samplingAndMark} from "./workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives.js";
 import {clothTransformComparison} from "./workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns.js";
 import {imageRedundancyPacking} from "./workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook.js";
 import {repairMosaicBoundary} from "./workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem.js";
@@ -11813,6 +11814,14 @@ export const newEntrances={
    {...scenario("上が明るい２×２の絵で、DCTの平均と縦・横の成分を求めます。",clothTransformComparison.cosine.choices,[clothTransformComparison.cosine.answer],"正規直交の２次元DCT。上の行は4・4、下の行は0・0"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-cosine"},
    {...scenario("二つずつ平均と差を取ると、細かい変化と大きい変化にどんな値が出ますか？",clothTransformComparison.haar.choices,[clothTransformComparison.haar.answer],"四つ並んだ画素4、4、0、0を、対ごとにまとめる"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-haar"},
    {...scenario("余弦の四点をフーリエ変換すると、どんな成分が残りますか？",clothTransformComparison.fourier.choices,[clothTransformComparison.fourier.answer],"周期を仮定する４点の離散フーリエ変換"),operationTrial:"fpl-workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-fourier"},
+  ]},
+ 'workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives':{region:'workshop',title:"布の縞を読み違えない点の数と、残る絵の印を調べよう",goal:"点を取る間隔で見える模様を比べ、画素の小さな印の変化を調べます。",person:'lira',
+  endingAlt:"細い縞の布と、工房の印が記録された色の試し板",
+  intro:"工房は細かい縞を記録します。絵には作った場所の印も入れ、濃淡を丸めても読めるか確かめます。",
+  lesson:"標本化では、間隔で読める変化の速さが限られます。速い成分が遅い模様に見えるのを防ぐため、標本を減らす前に高い周波数を弱めます。電子透かしは画像に情報を埋め込む方法です。変更が見えにくいことと、保存や加工を経ても印を読めることを別々に調べます。",
+  scenarios:[
+   {...scenario("一単位に８点で測ると、６周期と２周期の余弦を区別できますか？",samplingAndMark.sampling.choices,[samplingAndMark.sampling.answer],"１単位の長さに８点で布の濃さを測る"),operationTrial:"fpl-workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-sampling"},
+   {...scenario("工房の印を入れた画素の値と、丸めたときの印を計算してください。",samplingAndMark.mark.choices,[samplingAndMark.mark.answer],"工房が自分たちの絵の四画素に印を入れる"),operationTrial:"fpl-workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-mark"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

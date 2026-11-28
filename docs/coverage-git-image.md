@@ -27,8 +27,8 @@
 | 5a | KA Core | 冗長性 | 検証済み | 色の並びと頻度を分け、連長や頻出値の圧縮に使える性質を判断する |
 | 5b | KA Core | 圧縮 | 検証済み | 接頭語の重ならないハフマン符号の長さを数え、固定長とメタデータ込みの費用を比べる |
 | 5c | KA Core | DCT・ウェーブレット・フーリエ変換 | 検証済み | 同じ小さな模様を余弦の直交基底、Haarの尺度、離散フーリエの周期と共役で比較する |
-| 5d | KA Core | ナイキストの定理 | 部分 | 221で標本化の固定例、724で１行の縞の間引きと平均を比較。一般の標本化定理や２次元画像全体は未評価。 |
-| 5e | KA Core | 透かし | 部分 | 813で最下位ビットの印、１画素の変更、量子化、別画像への同じ印を比較。一般の方式・耐性・実画像は未評価。 |
+| 5d | KA Core | ナイキストの定理 | 検証済み | ８点の６周期と２周期の別名を比較し、間隔を広げる前の低域通過を選ぶ |
+| 5e | KA Core | 透かし | 検証済み | 自作の固定画像のLSBに印を記録し、量子化による検出の限界を比較 |
 | 6 | KA Core | 深層学習との関連 | 部分 | 661で一次元の窓とプーリング、458で復元模型。実画像・２次元 CNN の学習は未評価。 |
 
 ## 例示学習成果
@@ -86,3 +86,5 @@
 操作、検証、評価の範囲は[繰り返す色をまとめ、絵の記録を何ビット減らせるか調べよう](workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-audit.md)を参照。
 
 操作、検証、評価の範囲は[三つの変換で、布の模様がどの成分に現れるか比べよう](workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-audit.md)を参照。
+
+操作、検証、評価の範囲は[布の縞を読み違えない点の数と、残る絵の印を調べよう](workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-audit.md)を参照。
