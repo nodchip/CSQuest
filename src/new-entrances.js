@@ -1,3 +1,4 @@
+import {trackRouteInformationDownstreamEffects} from "./workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information.js";
 import {coDesignAccessibleDetourForCommunity} from "./workshop-co-design-an-accessible-detour-with-people-using-different-tools.js";
 import {reservationServiceOwnershipAndImpact} from "./workshop-design-a-reservation-system-with-visible-ownership-and-community-impact.js";
 import {integratedHumanCenteredRouteProject} from "./workshop-integrate-traveler-feedback-and-testing-into-a-route-project.js";
@@ -12663,6 +12664,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("誰が、どの方法で設計の課題や試作品に関われますか？",coDesignAccessibleDetourForCommunity.observe.choices,[coDesignAccessibleDetourForCommunity.observe.answer],"参加者が使う情報と操作"),operationTrial:"fpl-workshop-co-design-an-accessible-detour-with-people-using-different-tools-observe"},
    {...scenario("どの段階で使う人と案を決めたり評価したりしますか？",coDesignAccessibleDetourForCommunity.review.choices,[coDesignAccessibleDetourForCommunity.review.answer],"案を試す人の役割"),operationTrial:"fpl-workshop-co-design-an-accessible-detour-with-people-using-different-tools-review"},
+  ]},
+ 'workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information':{region:'workshop',title:"案内の仕組みを変えると、どこに負担が移るかを調べよう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"工房は水晶に出す道案内を、端末の中で処理する案と、他の場所で処理する案で比べます。使う記録や保守の人手だけでなく、紙の案内を続ける場合の影響も見ます。",
+  intro:"工房は水晶に出す道案内を、端末の中で処理する案と、他の場所で処理する案で比べます。使う記録や保守の人手だけでなく、紙の案内を続ける場合の影響も見ます。",
+  lesson:"設計の影響評価では、環境、素材、社会、安全、記録、倫理を複数の立場から調べます。通信、設備の利用、人手や安全が別の場所や人に移る場合は、直接の成果と波及効果を分けて記録します。",
+  scenarios:[
+   {...scenario("二案の利点と費用をどんな範囲と観点で評価しますか？",trackRouteInformationDownstreamEffects.observe.choices,[trackRouteInformationDownstreamEffects.observe.answer],"試作の候補と条件"),operationTrial:"fpl-workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information-observe"},
+   {...scenario("設計を広げたとき、誰とどんな波及効果を確認しますか？",trackRouteInformationDownstreamEffects.review.choices,[trackRouteInformationDownstreamEffects.review.answer],"変更が波及する先"),operationTrial:"fpl-workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
