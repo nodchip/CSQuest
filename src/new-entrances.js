@@ -1,3 +1,4 @@
+import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
 import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
@@ -10035,6 +10036,15 @@ export const newEntrances={
    {...scenario("元の指示をどんな意味で訳しますか？",GateTranslationComparison.alignment.choices,[GateTranslationComparison.alignment.answer],"門番の翻訳で意味を確認する"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-alignment"},
    {...scenario("どちらの候補を門番に渡しますか？",GateTranslationComparison.metric.choices,[GateTranslationComparison.metric.answer],"参照訳と二回の翻訳を比較する"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-metric"},
    {...scenario("三つの仕事にどの仕組みを使いますか？",GateTranslationComparison.tools.choices,[GateTranslationComparison.tools.answer],"ほかの仕事にも仕組みを割り振る"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-tools"},
+  ]},
+ 'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones':{region:'workshop',title:"手本から知らせを係に分ける仕組みを作った",goal:"手本だけで重みを決め、同じ重みで試験札を表して、近い手本の係を選んでください。",person:'lira',
+  endingAlt:"二つの係の手本を置き、新しい知らせを近い手本の横に置く書庫の係",
+  intro:"新しい知らせを水路か照明の係へ振り分けます。すでに係が分かる札は四枚あり、あとから試す札は別に二枚取ってあります。",
+  lesson:"単語の袋は各語の回数から資料をベクトルにします。TF-IDF の語彙と重みは訓練で決め、新しい札にも同じ変換を適用します。最近傍法では変換した手本とラベルを保持し、近い手本の係を選びます。",
+  scenarios:[
+   {...scenario("語の重みをどの資料から作りますか？",TrainedNoticeNeighbors.fit.choices,[TrainedNoticeNeighbors.fit.answer],"四枚だけを手本にする"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-fit"},
+   {...scenario("新しい二枚はどちらの係に分けますか？",TrainedNoticeNeighbors.neighbors.choices,[TrainedNoticeNeighbors.neighbors.answer],"各手本との差を二乗して足す"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-neighbors"},
+   {...scenario("語の順番が違う二枚は見分けられますか？",TrainedNoticeNeighbors.limits.choices,[TrainedNoticeNeighbors.limits.answer],"同じ単語が違う順に並ぶ場合"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
 import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
@@ -5625,6 +5626,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-fit":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"試験用の札から特徴の規則を学ぶと、試験の情報が訓練に入ります。四枚で決めた同じ変換を試験にも使います。",run:TrainedNoticeNeighbors.fit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-neighbors":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"最近傍の分類器は固定した特徴で最も近い手本のラベルを返します。E の同点はどちらも水路です。",run:TrainedNoticeNeighbors.neighbors.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-limits":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"単語の袋は回数を残して順序を捨てます。意味を区別したい場合は、語の並びや構造を表す特徴と別の試験が必要です。",run:TrainedNoticeNeighbors.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-alignment":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"英語で語順や表現が変わっても、条件・否定・期限の三つを残します。",run:GateTranslationComparison.alignment.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-metric":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"参照訳との語列の一致は翻訳の傾向を調べる手掛かりです。短文の大事な否定は人が原文に戻って確認します。",run:GateTranslationComparison.metric.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-tools":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"検索は資料の順位、翻訳は別の言語の系列、分類は既存のラベルを返します。手本や評価方法も目的に合わせます。",run:GateTranslationComparison.tools.run,draw:drawNoticeLogicTable},
