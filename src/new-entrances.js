@@ -1,3 +1,4 @@
+import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
 import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
 import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
 import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
@@ -7121,6 +7122,16 @@ export const newEntrances={
    {...scenario("棚にAがある時、Bが来たらどうなりますか？",parcelThroughHatch.buffer.choices,[parcelThroughHatch.buffer.answer],"Aが渡せない間と、Aが渡せる時を比べます。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-buffer"},
    {...scenario("棚を2枠にすると、どこまで待たずに受け取れますか？",parcelThroughHatch.capacity.choices,[parcelThroughHatch.capacity.answer],"受け手が三刻止まって、毎刻一つずつ届く場合です。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-capacity"},
    {...scenario("AとBを一度ずつ受け取ったことは、どう確かめますか？",parcelThroughHatch.confirm.choices,[parcelThroughHatch.confirm.answer],"合図が続いても、受け取っていない刻があります。"),operationTrial:"fpl-workshop-pass-each-parcel-once-through-the-hatch-confirm"},
+  ]},
+ 'workshop-read-the-status-before-taking-the-parcel':{region:'workshop',title:"準備の合図を読み、品物を受け取る",goal:"計算台の手順で受付を確かめ、まだ届いていない時の扱いも決めよう。",person:'lira',
+  endingAlt:"弟子が工房の受け取り機で状態を示す小灯りを確かめ、箱に入った札を取り出している。",
+  intro:"受付では、荷物が来たことを知らせる旗と、受け取る値を読む箱が分かれています。工房の計算台から旗を確かめ、値を読む順番を決めましょう。",
+  lesson:"CPUが装置の状態を調べ、命令で値を読み書きする入出力があります。状態の欄とデータの欄は、それぞれ働きが違います。準備ができない時の待ち方と、わかった結果をどう伝えるかも決めます。",
+  scenarios:[
+   {...scenario("最初に読む欄はどれですか？",statusBeforeTakingParcel.register.choices,[statusBeforeTakingParcel.register.answer],"準備ができているかと、届いた値は別の欄に入ります。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-register"},
+   {...scenario("三回目の確認で準備ができた時、何回データを読みますか？",statusBeforeTakingParcel.observe.choices,[statusBeforeTakingParcel.observe.answer],"旗を見た回数と、箱から受け取った回数を分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-observe"},
+   {...scenario("四回確認しても準備ができない時、どうしますか？",statusBeforeTakingParcel.timeout.choices,[statusBeforeTakingParcel.timeout.answer],"以前の値と、今回届いたかどうかを分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-timeout"},
+   {...scenario("通知する人と荷物を移す人は、いつも同じですか？",statusBeforeTakingParcel.compare.choices,[statusBeforeTakingParcel.compare.answer],"CPUが読む場合と、別の機構が転送する場合を比べます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
