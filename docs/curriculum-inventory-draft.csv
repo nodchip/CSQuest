@@ -1806,7 +1806,7 @@ GIT-Rendering:トピック:KA Core:2b,GIT,GIT-Rendering,トピック,KA Core,2b,
 GIT-Rendering:トピック:KA Core:2c,GIT,GIT-Rendering,トピック,KA Core,2c,射影幾何,検証済み,同じ光線上で尺度だけ異なる点は同じ像になる。庭の平行な２辺の像が消失点へ近づくことを確かめる。,coverage-git-rendering.md,16,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:3,GIT,GIT-Rendering,トピック,KA Core,3,放射測定と光のモデル,部分,1258・1259で一様な代表値を使う固定近似。一般の放射輸送や積分は未評価。,coverage-git-rendering.md,17,原典照合結果は監査記録参照・親子重複候補
 GIT-Rendering:トピック:KA Core:3a,GIT,GIT-Rendering,トピック,KA Core,3a,放射測定,検証済み,輝度・照度・束と面積・立体角・余弦を計算で区別,coverage-git-rendering.md,18,原典照合結果は監査記録参照
-GIT-Rendering:トピック:KA Core:3b,GIT,GIT-Rendering,トピック,KA Core,3b,レンダリング方程式,部分,1258で２方向領域の反射と放出を近似し、半球の積分に結び付ける。一般の積分・間接光は未評価。,coverage-git-rendering.md,19,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:3b,GIT,GIT-Rendering,トピック,KA Core,3b,レンダリング方程式,検証済み,二領域の反射、放出・遮蔽と、間接光・半球積分の関係を数で判定,coverage-git-rendering.md,19,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:3c,GIT,GIT-Rendering,トピック,KA Core,3c,自然界での放出・散乱等,検証済み,発光・反射・空気中の散乱を光の経路で判断,coverage-git-rendering.md,20,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4,GIT,GIT-Rendering,トピック,KA Core,4,レンダリング,部分,83・641・871等の固定例。一般の描画手法や API の実装は未評価。,coverage-git-rendering.md,21,原典照合結果は監査記録参照・親子重複候補
 GIT-Rendering:トピック:KA Core:4a,GIT,GIT-Rendering,トピック,KA Core,4a,三角形のラスタ化,検証済み,辺の向きと中心の位置で判定する。共有辺が二重に塗られる場合と、上側・左側の規則で１回ずつ塗る場合を試す。,coverage-git-rendering.md,22,原典照合結果は監査記録参照

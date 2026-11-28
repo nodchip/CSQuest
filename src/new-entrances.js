@@ -1,3 +1,4 @@
+import {WorkshopRenderingEquation} from "./workshop-add-emission-and-two-reflected-light-directions.js";
 import {WorkshopRadiometryTransport} from "./workshop-trace-light-through-emission-reflection-and-scattering.js";
 import {WorkshopSceneAndClipping} from "./workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window.js";
 import {WorkshopAffineRender} from "./workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions.js";
@@ -10997,6 +10998,15 @@ export const newEntrances={
    {...scenario("灯から眼に光が届くまでに何が起きますか？",WorkshopRadiometryTransport.path.choices,[WorkshopRadiometryTransport.path.answer],"灯から眼まで光の道をたどる"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-path"},
    {...scenario("三つの測定量をどう区別しますか？",WorkshopRadiometryTransport.units.choices,[WorkshopRadiometryTransport.units.answer],"向きのある光と面全体が受ける光を区別する"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-units"},
    {...scenario("この面が受け取る量はいくつですか？",WorkshopRadiometryTransport.estimate.choices,[WorkshopRadiometryTransport.estimate.answer],"小さな方向の範囲から光が当たる"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-estimate"},
+  ]},
+ 'workshop-add-emission-and-two-reflected-light-directions':{region:'workshop',title:"二つの方向から来た光と、面が出す光を合わせた",goal:"方向ごとの寄与を求め、放出と反射を足し、間接の光をどう扱うか選んでください。",person:'lira',
+  endingAlt:"壁を経由する光と灯から届く光を、二つの方向に分けて見る工房の職人",
+  intro:"工房の飾りが自分でも光り、周りの灯も反射しています。一つの方向へどれだけ光が見えるか、光の経路を確かめます。",
+  lesson:"レンダリング方程式は、面が発する光と、各方向から来て反射する光を合わせます。反射した光がまた別の面に入る場合もあり、方向ごとの広がりや角度を考えて計算します。",
+  scenarios:[
+   {...scenario("二方向の光はそれぞれどれだけ反射しますか？",WorkshopRenderingEquation.contribution.choices,[WorkshopRenderingEquation.contribution.answer],"ある一点から一つの向きへの光を見積もる"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-contribution"},
+   {...scenario("片方の方向を遮ると、出ていく光はどうなりますか？",WorkshopRenderingEquation.emission.choices,[WorkshopRenderingEquation.emission.answer],"面を光らせ、入ってきた光を遮る"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-emission"},
+   {...scenario("別の面から来る光も含めると、何が必要ですか？",WorkshopRenderingEquation.many.choices,[WorkshopRenderingEquation.many.answer],"別の壁を反射して届く光も考える"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-many"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
