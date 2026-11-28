@@ -121,7 +121,8 @@ const chains={
   ['curriculum-git-shading'],
   ['curriculum-git-animation'],
   ['curriculum-git-simulation'],
-  ['curriculum-git-immersion']
+  ['curriculum-git-immersion'],
+  ['curriculum-git-interaction']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

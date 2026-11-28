@@ -1,3 +1,4 @@
+import {eventDrivenFlagGame} from "./workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.js";
 import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
 import {auditVirtualExhibitAccess} from "./workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
@@ -11593,6 +11594,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("頭を動かした向きと、目に映る景色が合いません。設計では何を計測し変更しますか？",immersiveComfortAndBoundary.timing.choices,[immersiveComfortAndBoundary.timing.answer],"展示の景色と体の動きに差が出た二つの場面"),operationTrial:"fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-timing"},
    {...scenario("現実の床や人が見えにくい展示で、始める前と途中に何ができますか？",immersiveComfortAndBoundary.room.choices,[immersiveComfortAndBoundary.room.answer],"視界を覆う装置を使う展示室"),operationTrial:"fpl-workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles-room"},
+  ]},
+ 'workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys':{region:'workshop',title:"ボタンと矢印キーで駒を同じ旗まで運ぼう",goal:"入力を盤の移動につなぎ、端や長押しのときの動きを選びます。",person:'lira',
+  endingAlt:"四列四行の盤に置いた駒と、二つ先の列に立つ旗がある工房",
+  intro:"工房の小さな遊びで、駒を旗まで運びます。押しボタンでも矢印キーでも同じように進むか確かめます。",
+  lesson:"イベント駆動のゲームは、入力が届くたびに処理を選んで状態を進めます。マウスのクリックや矢印キーを同じ移動処理へつなげると、盤の端や勝った条件を一か所で扱えます。ゲーム用のキーを使う範囲を決め、ほかのキーとフォーカス移動も確かめます。",
+  scenarios:[
+   {...scenario("ボタンや矢印を試せます。左上から旗へ進む操作の組と、処理のつなぎ方はどれですか？",eventDrivenFlagGame.dispatch.choices,[eventDrivenFlagGame.dispatch.answer],"左上のマスから旗のマスへ移動。列と行を左上から1で数える"),operationTrial:"fpl-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-dispatch"},
+   {...scenario("キーを押し続けたり、端で動かしたりするとき、どのようにしますか？",eventDrivenFlagGame.repeat.choices,[eventDrivenFlagGame.repeat.answer],"キーとボタンを混ぜて遊ぶ場面"),operationTrial:"fpl-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-repeat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1716,7 +1716,7 @@ GIT-Immersion:学習成果:KA Core:7,GIT,GIT-Immersion,学習成果,KA Core,7,�
 GIT-Immersion:学習成果:KA Core:8,GIT,GIT-Immersion,学習成果,KA Core,8,酔いの回避で制御すべき技術特性と理由,ゲーム内の代替評価を検証済み,表示までの遅れとばらつき、急な動き、体の感覚との差と停止操作を比較する,coverage-git-immersion.md,43,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1,GIT,GIT-Interaction,トピック,KA Core,1,イベント駆動プログラミング,部分,マウス・キーボード・音声・センサー・メッセージ・ネットワークは子を参照。音声入力は未照合。,coverage-git-interaction.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:KA Core:1a,GIT,GIT-Interaction,トピック,KA Core,1a,マウス・タッチのイベント,部分,351 で方向ボタンの click を操作。タッチ固有の低水準イベントと実機は未評価。,coverage-git-interaction.md,10,原典照合結果は監査記録参照
-GIT-Interaction:トピック:KA Core:1b,GIT,GIT-Interaction,トピック,KA Core,1b,キーボードのイベント,部分,351 で矢印キーの keydown により移動。一般の入力処理や実装は未評価。,coverage-git-interaction.md,11,原典照合結果は監査記録参照
+GIT-Interaction:トピック:KA Core:1b,GIT,GIT-Interaction,トピック,KA Core,1b,キーボードのイベント,検証済み,キー名、繰り返しとフォーカス、クリックと同じ状態変更を操作して比較する,coverage-git-interaction.md,11,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1c,GIT,GIT-Interaction,トピック,KA Core,1c,音声入力,未照合,音声入力の認識とイベント処理を確認できていない。,coverage-git-interaction.md,12,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1d,GIT,GIT-Interaction,トピック,KA Core,1d,センサー,部分,219 で光の３値を読み、目標を操作する模型。実機のイベント処理は未評価。,coverage-git-interaction.md,13,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1e,GIT,GIT-Interaction,トピック,KA Core,1e,メッセージ通信,部分,92 は架空の印を待ち行列へ送り処理を選ぶ。通信機構の実装は未評価。,coverage-git-interaction.md,14,原典照合結果は監査記録参照
@@ -1740,7 +1740,7 @@ GIT-Interaction:トピック:Non-core:7a,GIT,GIT-Interaction,トピック,Non-co
 GIT-Interaction:トピック:Non-core:7b,GIT,GIT-Interaction,トピック,Non-core,7b,視線追跡付きヘッドセット,未照合,実機と追跡の対応は未確認。,coverage-git-interaction.md,32,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7c,GIT,GIT-Interaction,トピック,Non-core,7c,AR 眼鏡,未照合,端末の利用・設計は未確認。,coverage-git-interaction.md,33,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:8,GIT,GIT-Interaction,トピック,Non-core,8,自然言語インターフェース,未照合,自然言語による対話の構築・評価は未確認。,coverage-git-interaction.md,34,原典照合結果は監査記録参照
-GIT-Interaction:学習成果:KA Core:1,GIT,GIT-Interaction,学習成果,KA Core,1,マウス・キーボードに反応するゲームを作る,部分,351 の完成済み模型を操作。自作能力は直接評価しない。,coverage-git-interaction.md,40,原典照合結果は監査記録参照
+GIT-Interaction:学習成果:KA Core:1,GIT,GIT-Interaction,学習成果,KA Core,1,マウス・キーボードに反応するゲームを作る,ゲーム内の代替評価を検証済み,ボタンと矢印を盤面の共通移動へつなぐ判断を選び、実際の小ゲームで境界を確認する,coverage-git-interaction.md,40,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:2,GIT,GIT-Interaction,学習成果,KA Core,2,タッチに反応するアプリを作る,部分,351 のボタンは click を使う。実タッチ検証やアプリ作成は未評価。,coverage-git-interaction.md,41,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,3,異なるイベントに応じるアプリを設計・作成する,部分,92 の印と処理の対応、351 の２入力を操作。一般的な設計・作成は未評価。,coverage-git-interaction.md,42,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:4,GIT,GIT-Interaction,学習成果,Non-core,4,複数プラットフォームのタッチ操作の一貫性を評価,部分,1298で同じ移動量が２つの仮想的な閾値で異なる結果になることを予想・比較。実機・実プラットフォーム間の評価は未実施。,coverage-git-interaction.md,43,原典照合結果は監査記録参照
