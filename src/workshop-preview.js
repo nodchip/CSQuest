@@ -1,3 +1,4 @@
+import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
 import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
 import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
@@ -6047,6 +6048,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"公開文だけでなく観測できる時刻も比較します。違うなら、模型の公開観測は秘密の影響を受けています。",run:ferryNoninterference.observe.run,reference:ferryNoninterference.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-review":{button:'workshop-compare-what-the-public-can-observe-when-private-status-changes-trial',label:"この判断を試す",success:"可能な観測が同じでも、何回起きるかの確率までは決まりません。",run:ferryNoninterference.review.run,reference:ferryNoninterference.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-observe":{button:'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-trial',label:"この判断を試す",success:"表示と更新の間に状態は変わります。受理の瞬間に空きの検査と更新を一つの操作で行います。",run:atomicFerrySeat.observe.run,reference:atomicFerrySeat.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-review":{button:'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-trial',label:"この判断を試す",success:"台帳の更新が受理の根拠です。順を入れ替えても、受理は一件です。",run:atomicFerrySeat.review.run,reference:atomicFerrySeat.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-observe":{button:'workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-trial',label:"この判断を試す",success:"余分の４字を含めて上限を決めます。演算結果が表せることを確認してから使います。",run:checkedReceiptSize.observe.run,reference:checkedReceiptSize.observe.reference,draw:drawNoticeLogicTable},

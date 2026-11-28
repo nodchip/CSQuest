@@ -1,3 +1,4 @@
+import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
 import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
 import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
 import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
@@ -13977,6 +13978,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの窓口に一席の表示が出ています。予約の受理はどこで決めますか？",atomicFerrySeat.observe.choices,[atomicFerrySeat.observe.answer],"表示と結果の違い"),operationTrial:"fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-observe"},
    {...scenario("二件が受理の操作を行いました。どの表示が正しいですか？",atomicFerrySeat.review.choices,[atomicFerrySeat.review.answer],"実際に得た SQLite の結果"),operationTrial:"fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-review"},
+  ]},
+ 'workshop-compare-what-the-public-can-observe-when-private-status-changes':{region:'workshop',title:"非公開の事情を変えても、掲示から旅人の事情が分からないようにしよう",goal:"非公開の事情だけを入れ替え、外から見える結果の集合を比べます。",person:'lira',
+  endingAlt:"港は個人の支援の必要を保管庫だけで扱います。公開の掲示で見える運行の文と、その文が出る時刻も確認します。",
+  intro:"港は個人の支援の必要を保管庫だけで扱います。公開の掲示で見える運行の文と、その文が出る時刻も確認します。",
+  lesson:"非干渉では、非公開の情報を変えても許された公開の観測が変わらないかを考えます。観測の可能性から秘密を確定できない性質と、観測の分布まで同じという保証は区別します。",
+  scenarios:[
+   {...scenario("公開の時刻と船は同じです。秘密だけが変わる場合、誰でも区別できるものはありますか？",ferryNoninterference.observe.choices,[ferryNoninterference.observe.answer],"決まった結果の比較"),operationTrial:"fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-observe"},
+   {...scenario("時刻が多少揺れる新しい構成では、８時00分という観測から何が言えますか？",ferryNoninterference.review.choices,[ferryNoninterference.review.answer],"どちらの事情でも起こり得る観測"),operationTrial:"fpl-workshop-compare-what-the-public-can-observe-when-private-status-changes-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
