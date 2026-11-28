@@ -2414,7 +2414,7 @@ OS-Advanced-Files:トピック:KA Core:6a,OS,OS-Advanced-Files,トピック,KA C
 OS-Advanced-Files:トピック:KA Core:6b,OS,OS-Advanced-Files,トピック,KA Core,6b,ログ構造ファイルシステム,検証済み,本文・配置をログへ追記し、チェックポイントが示す版と回収できる範囲を比較する。,coverage-os-advanced-files.md,15,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:Non-core:1,OS,OS-Advanced-Files,トピック,Non-core,1,分散ファイルシステム,検証済み,遠隔の共有、手元のキャッシュ、更新の可視性、再接続後の確認と権限を比較する。,coverage-os-advanced-files.md,16,原典照合結果は監査記録参照
 OS-Advanced-Files:トピック:Non-core:2,OS,OS-Advanced-Files,トピック,Non-core,2,暗号化ファイルシステム,検証済み,装置・ファイルシステム・アプリでの暗号化、名前とメタデータ、鍵、開いた後のアクセス制御、別の写しを比べる。,coverage-os-advanced-files.md,17,原典照合結果は監査記録参照
-OS-Advanced-Files:トピック:Non-core:3,OS,OS-Advanced-Files,トピック,Non-core,3,耐障害性,部分,181・290で復元と履歴、736で電源断後の管理情報を比較。装置自体の故障や実機での保証は未評価。,coverage-os-advanced-files.md,18,原典照合結果は監査記録参照
+OS-Advanced-Files:トピック:Non-core:3,OS,OS-Advanced-Files,トピック,Non-core,3,耐障害性,検証済み,ジャーナル、ミラー、チェックサム、バックアップで異なる障害を扱い、戻せる時点と再開時間を確認する。,coverage-os-advanced-files.md,18,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:1,OS,OS-Advanced-Files,学習成果,KA Core,1,ハードウェアの発展による設計・管理上の優先事項の変化,ゲーム内の代替評価を検証済み,装置の種類による移動費用、読み方と配置、フラッシュで消去と書換えが管理に影響することを説明する選択肢を選ぶ。,coverage-os-advanced-files.md,24,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:2,OS,OS-Advanced-Files,学習成果,KA Core,2,ファイル抽象と装置・インターフェースを対応づける,ゲーム内の代替評価を検証済み,普通のファイル、パイプ、特殊な文字装置が共通の開いた参照と操作を使う場合の意味を実験で比べる。,coverage-os-advanced-files.md,25,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:KA Core:3,OS,OS-Advanced-Files,学習成果,KA Core,3,マウントの種類を識別・分類,ゲーム内の代替評価を検証済み,ローカル、NFS等の遠隔、バインド、tmpfsを接続元と目的で分類し、使う・外す条件を判断する。,coverage-os-advanced-files.md,26,原典照合結果は監査記録参照
@@ -2422,7 +2422,7 @@ OS-Advanced-Files:学習成果:KA Core:4,OS,OS-Advanced-Files,学習成果,KA Co
 OS-Advanced-Files:学習成果:KA Core:5,OS,OS-Advanced-Files,学習成果,KA Core,5,ジャーナリングとログ構造の耐障害性を説明,ゲーム内の代替評価を検証済み,保存の中断時点ごとの古い・新しい・途中の状態を照合し、管理情報と本文を守る範囲や前提を選ぶ。,coverage-os-advanced-files.md,28,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:Non-core:6,OS,OS-Advanced-Files,学習成果,Non-core,6,分散ファイルシステムの目的と複雑さ,ゲーム内の代替評価を検証済み,同じ記録を共用しながら、更新順、キャッシュ、接続、権限を条件に応じて扱う。,coverage-os-advanced-files.md,29,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:Non-core:7,OS,OS-Advanced-Files,学習成果,Non-core,7,分散ファイルシステムのプロトコル例,ゲーム内の代替評価を検証済み,NFSv4.1のopen・close・委任、SMBのリースを比較し、それぞれキャッシュの使用条件を調べる。,coverage-os-advanced-files.md,30,原典照合結果は監査記録参照
-OS-Advanced-Files:学習成果:Non-core:8,OS,OS-Advanced-Files,学習成果,Non-core,8,ファイルシステムの耐障害性を高める仕組み,部分,290の写しと736の記録再適用の模型。独立障害、装置故障や実機の保証は未評価。,coverage-os-advanced-files.md,31,原典照合結果は監査記録参照
+OS-Advanced-Files:学習成果:Non-core:8,OS,OS-Advanced-Files,学習成果,Non-core,8,ファイルシステムの耐障害性を高める仕組み,ゲーム内の代替評価を検証済み,装置故障、内容の変化、誤操作に備える方法と、別の場所の写し、内容と検査値の復元の確認を選ぶ。,coverage-os-advanced-files.md,31,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:1,OS,OS-Concurrency,トピック,CS Core,1,スレッドの抽象と並行性,検証済み,実行中の命令やスタックと、同じプロセス内の共有資源を区別する。,coverage-os-concurrency.md,9,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:2,OS,OS-Concurrency,トピック,CS Core,2,競合、クリティカル領域と割込み,検証済み,同じ値の更新が消える順序を実行で照合し、値の更新全体の排他、割込みと複数コアでの保護を扱う。,coverage-os-concurrency.md,10,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:3,OS,OS-Concurrency,トピック,CS Core,3,デッドロックと飢餓,検証済み,鍵を持ち合う待ちの輪と、仕事は進むが特定の作業だけ待ち続ける状態を比較する。,coverage-os-concurrency.md,11,原典照合結果は監査記録参照

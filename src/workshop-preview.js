@@ -1,3 +1,4 @@
+import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
@@ -5293,6 +5294,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-the-archive-from-a-checked-copy-failures":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"三つの故障や誤りに合う備えを選ぶ",success:"使う写しと検査の目的を区別できました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.failures.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-the-archive-from-a-checked-copy-restore":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"写しを取り戻して内容を照合する",success:"書き換わりを見つけ、正しい台帳を戻しました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.restore.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-the-archive-from-a-checked-copy-goals":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"戻れる時点と再開までの時間を比べる",success:"戻せる範囲と、仕事を止めた時間を確認しました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.goals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-the-archive-from-a-checked-copy-plan":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"保存先の独立と業務の再開を確かめる",success:"次の仕事を始められることを確認しました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.plan.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-spare-ledger-encrypted-scope":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"保存する場所ごとに暗号の範囲を選ぶ",success:"守る記録と、別に確認する記録を区別できました。",run:workshopKeepTheSpareLedgerEncryptedTrials.scope.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-spare-ledger-encrypted-actual":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"保護した台帳の実験結果を比べる",success:"読めた場合と、検証で拒否した場合を区別しました。",run:workshopKeepTheSpareLedgerEncryptedTrials.actual.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-spare-ledger-encrypted-levels":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"暗号を使う層と保護の範囲を合わせる",success:"守る単位に応じて、確認する内容を選びました。",run:workshopKeepTheSpareLedgerEncryptedTrials.levels.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
@@ -6593,6 +6594,16 @@ export const newEntrances={
    {...scenario("正しい鍵、別の鍵、内容が変更された台帳では、どれを読めましたか？",workshopKeepTheSpareLedgerEncryptedTrials.actual.choices,[workshopKeepTheSpareLedgerEncryptedTrials.actual.answer],"読み直した本文と、拒否される場合を見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-actual"},
    {...scenario("区画ごと、ファイルごと、アプリごとの暗号化では何を使い分けますか？",workshopKeepTheSpareLedgerEncryptedTrials.levels.choices,[workshopKeepTheSpareLedgerEncryptedTrials.levels.answer],"暗号を使う場所と、何に対する保護かを考えます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-levels"},
    {...scenario("別の館へ置く控えも、必要な人が後から読めるようにするには何をしますか？",workshopKeepTheSpareLedgerEncryptedTrials.keys.choices,[workshopKeepTheSpareLedgerEncryptedTrials.keys.answer],"誰が写しを開けるか、鍵を失ったときにどう戻すかを見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-keys"},
+  ]},
+ 'workshop-restore-the-archive-from-a-checked-copy':{region:'workshop',title:"確かめた写しから書庫を戻し、また仕事を始める",goal:"故障、記録の変化、古い版への復元に合う備えを選ぼう。",person:'lira',
+  endingAlt:"工房の仲間が別に残していた台帳を確認し、修理した書庫で記録を再び読み始めている。",
+  intro:"書庫の装置が故障したときや、台帳に間違った数字を保存したときに備えます。同じ内容を保つ写し、前の時点の写し、内容を照らし合わせる記録を用意しました。どれを使えば仕事を再開できるでしょうか。",
+  lesson:"ファイルシステムの耐障害性には、確定した更新を戻す記録、別の装置で使い続ける冗長性、内容の変化を見つけるチェックサム、以前の版へ戻すバックアップが関係します。戻したい時点と、仕事を再開するまでにかかる時間の両方を確かめます。",
+  scenarios:[
+   {...scenario("装置が壊れる、内容が失われる、間違って書き換える場合に、どんな備えを使いますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.failures.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.failures.answer],"いま使う内容を保つことと、前の版へ戻ることを分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-failures"},
+   {...scenario("写しから戻した台帳は、本当に以前の記録ですか？",workshopRestoreTheArchiveFromACheckedCopyTrials.restore.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.restore.answer],"戻した値と正常と分かっていた時点のハッシュを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-restore"},
+   {...scenario("障害が11:20で再開が11:55なら、どれだけの変更が戻らない可能性がありますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.goals.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.goals.answer],"正常な最後の写しは10:00です。二つの時間を分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-goals"},
+   {...scenario("書庫を開き直す前に、復元したどの情報を確かめますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.plan.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.plan.answer],"名前、本文、権限、必要な人が仕事を続けられるかを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-plan"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
