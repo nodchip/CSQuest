@@ -1,3 +1,4 @@
+import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
 import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
 import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
 import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
@@ -8139,6 +8140,15 @@ export const newEntrances={
    {...scenario("棚Aの40〜47に書く許可があります。4バイトをどこに置けますか？",remoteRegisteredMemory.registered.choices,[remoteRegisteredMemory.registered.answer],"最初だけでなく最後の位置まで見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-registered"},
    {...scenario("転送の完了が送り手に表示されました。受け手の係にも処理してもらうには？",remoteRegisteredMemory.notice.choices,[remoteRegisteredMemory.notice.answer],"装置が値を置くことと、人がそれを処理することを比べます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-notice"},
    {...scenario("別の機械が一つの記憶を共有しているように見えます。何が保証されるかはどう判断しますか？",remoteRegisteredMemory.replicas.choices,[remoteRegisteredMemory.replicas.answer],"写しや直接転送をいつ読めるか見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-replicas"},
+  ]},
+ 'workshop-read-the-latest-entries-and-keep-their-causes':{region:'workshop',title:"帳面を読む順序と写しがそろう条件を確かめられました",goal:"先に完了した更新、返事の元になる記録、写しの一致を調べよう。",person:'lira',
+  endingAlt:"二つの書庫の係が届いた更新を照らし合わせ、古い写しと新しい版の違いを確認している。",
+  intro:"本館と別館で、同じ帳面の写しを読みます。どの記録を先に見る必要があるか、写しがそろうまでどんな値を返すかを確かめましょう。",
+  lesson:"線形化可能性は、操作を一つずつ行ったように説明でき、重なっていない操作の実時間の順も保つ性質です。因果順序は、ある値を見て作った更新のような関係を保ちます。最終的整合性の模型では、更新が止まり、すべての写しに届くと、決めた規則で同じ値へ近づきます。複数の変更を一つの取引で確定する性質は別に考えます。",
+  scenarios:[
+   {...scenario("更新が終わった青札を別館が読んで1を返しました。実時間の順を保つ説明はできますか？",storeConsistencyOrders.linear.choices,[storeConsistencyOrders.linear.answer],"先に終わった更新がどの値を書いたかを見ます。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-linear"},
+   {...scenario("「渡れた」は、橋が開いた知らせを読んでから書きました。何を先に見えるようにしますか？",storeConsistencyOrders.cause.choices,[storeConsistencyOrders.cause.answer],"返信の元になった知らせを探します。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-cause"},
+   {...scenario("同じ札の版が二つあります。更新が止まり両方の写しに届いたら、何を言えますか？",storeConsistencyOrders.conflicts.choices,[storeConsistencyOrders.conflicts.answer],"決めた規則で同じにできる時と、その前を分けます。"),operationTrial:"fpl-workshop-read-the-latest-entries-and-keep-their-causes-conflicts"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
