@@ -1,3 +1,4 @@
+import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
 import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
@@ -5316,6 +5317,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-wait-until-the-signal-can-arrive-clock":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"各段の所要時間を比べる",success:"使えるクロックの間隔が分かりました。",run:signalCanArrive.clock.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-until-the-signal-can-arrive-distance":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"往復でかかる時間を比べる",success:"往復距離に合った時間を見積もれました。",run:signalCanArrive.distance.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-until-the-signal-can-arrive-hazard":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"依存する二つの命令の扱いを選ぶ",success:"古い値を読まない計画を選べました。",run:signalCanArrive.hazard.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-until-the-signal-can-arrive-tradeoff":{button:'workshop-wait-until-the-signal-can-arrive-trial',label:"周期と一件の所要時間を見分ける",success:"計算台の時刻を工房の仲間と確認しました。",run:signalCanArrive.tradeoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prepare-two-transfers-for-one-clock-transfer":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"二つの記憶石の更新方法を選ぶ",success:"合図の前にあった値を正しく渡せました。",run:twoTransfersForOneClock.transfer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prepare-two-transfers-for-one-clock-hdl":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"連続代入とクロック付きの代入を選ぶ",success:"処理に合う記述を選べました。",run:twoTransfersForOneClock.hdl.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prepare-two-transfers-for-one-clock-allocate":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"演算器と刻の組合せを決める",success:"制約に合う計画ができました。",run:twoTransfersForOneClock.allocate.run,draw:drawNoticeLogicTable},

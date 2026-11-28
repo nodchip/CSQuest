@@ -1,3 +1,4 @@
+import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
 import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
@@ -6846,6 +6847,16 @@ export const newEntrances={
    {...scenario("いつ更新するかを記述から見分けられますか？",twoTransfersForOneClock.hdl.choices,[twoTransfersForOneClock.hdl.answer],"クロックを使う記述と、使わない記述を見ます。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-hdl"},
    {...scenario("二つの積がそろうまでに、何刻かかりますか？",twoTransfersForOneClock.allocate.choices,[twoTransfersForOneClock.allocate.answer],"両方の積ができてから加算します。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-allocate"},
    {...scenario("回路を変換した後、何を確認しますか？",twoTransfersForOneClock.limits.choices,[twoTransfersForOneClock.limits.answer],"同じ計算ができることと、実装の制約は別に調べます。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-limits"},
+  ]},
+ 'workshop-wait-until-the-signal-can-arrive':{region:'workshop',title:"信号が届くまでの時間を測る",goal:"クロックの間隔を選び、前の命令の値が間に合うか確かめよう。",person:'lira',
+  endingAlt:"工房の仲間が長い導線をたどり、二段の計算台と砂時計で信号が届く時刻を確認している。",
+  intro:"港向けの計算台を急いで動かしたら、ときどき古い値を読んでしまいます。信号が通る経路をたどり、次の合図までに新しい値がそろう条件を探しましょう。",
+  lesson:"クロックの周期は、送信側のレジスタを出る時間、回路と配線を伝わる時間、受信側で値を安定させる時間から考えます。パイプラインで処理を分けると周期を短くできる場合があります。途中の命令が前の結果を使うときは、結果を直接渡せるか、待つ必要があるかを調べます。",
+  scenarios:[
+   {...scenario("周期3.2 nsで、期限を守れる構成はどれですか？",signalCanArrive.clock.choices,[signalCanArrive.clock.answer],"送り出しから受け取りの準備までを、段ごとに比べます。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-clock"},
+   {...scenario("0.9 m先との往復を8 ns以内にするには、何を見直しますか？",signalCanArrive.distance.choices,[signalCanArrive.distance.answer],"この例の配線では、真空中の光速の60%で進むと仮定します。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-distance"},
+   {...scenario("続く命令へ、前の結果をどう届けますか？",signalCanArrive.hazard.choices,[signalCanArrive.hazard.answer],"刻数だけでなく、青に置いた値も比べます。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-hazard"},
+   {...scenario("二段に分けると、一件の所要時間と次の受付時刻はどう変わりますか？",signalCanArrive.tradeoff.choices,[signalCanArrive.tradeoff.answer],"同じ仕事が全段を通るまでと、次の仕事が始まるまでを分けます。"),operationTrial:"fpl-workshop-wait-until-the-signal-can-arrive-tradeoff"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
