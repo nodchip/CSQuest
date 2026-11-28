@@ -1,3 +1,4 @@
+import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
@@ -5318,6 +5319,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-the-machines-through-the-ages-eras":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"四つの記録の順番を選ぶ",success:"古い記録から順に展示できました。",run:machinesThroughTheAges.eras.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-machines-through-the-ages-chip":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"部品と集積方法の変化を説明する",success:"一つのチップにまとめる工夫を見分けられました。",run:machinesThroughTheAges.chip.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-machines-through-the-ages-systems":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"構成ごとの目的を比べる",success:"装置のまとめ方と目的を区別できました。",run:machinesThroughTheAges.systems.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-machines-through-the-ages-evidence":{button:'workshop-follow-the-machines-through-the-ages-trial',label:"資料で確かめた説明を選ぶ",success:"見学する人が例を比べられる展示になりました。",run:machinesThroughTheAges.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-load-without-wasting-power-load":{button:'workshop-share-the-load-without-wasting-power-trial',label:"ファンインと負荷を見分ける",success:"出力の負荷を分けられました。",run:loadWithoutWastingPower.load.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-load-without-wasting-power-power":{button:'workshop-share-the-load-without-wasting-power-trial',label:"動的電力が変わる理由を選ぶ",success:"電圧と周波数が与える影響を調べました。",run:loadWithoutWastingPower.power.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-load-without-wasting-power-compare":{button:'workshop-share-the-load-without-wasting-power-trial',label:"速さとエネルギーの違いを比べる",success:"並行に動かす台数と、その間の電力を比べられました。",run:loadWithoutWastingPower.compare.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
 import {signalCanArrive} from "./workshop-wait-until-the-signal-can-arrive.js";
 import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
@@ -6868,6 +6869,16 @@ export const newEntrances={
    {...scenario("動的電力は、電圧や周波数を変えるとどう変わりますか？",loadWithoutWastingPower.power.choices,[loadWithoutWastingPower.power.answer],"この例では、負荷20 pFと切り替え率0.25は同じです。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-power"},
    {...scenario("早く終わる計画は、エネルギーも最も少ないですか？",loadWithoutWastingPower.compare.choices,[loadWithoutWastingPower.compare.answer],"台数ごとに所要時間、電力、エネルギーを見ます。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-compare"},
    {...scenario("期限とエネルギー上限の両方を満たすには、何を変えますか？",loadWithoutWastingPower.decision.choices,[loadWithoutWastingPower.decision.answer],"長い準備の仕事に期限10 s、上限50 Jが指定されています。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-decision"},
+  ]},
+ 'workshop-follow-the-machines-through-the-ages':{region:'workshop',title:"真空管から倉庫規模まで、計算機の記録をたどる",goal:"計算機の部品と装置全体がどう変わったか、資料をもとに展示を作ろう。",person:'lira',
+  endingAlt:"工房の広間で、職人が真空管の装置、小さな集積回路、計算機が並ぶ棚の模型を展示している。",
+  intro:"工房で、古い計算機から新しい設備までを紹介する展示を作ります。資料を年代順に並べ、部品を小さくまとめる工夫と、多くの装置を協調させる工夫を説明しましょう。",
+  lesson:"真空管や個別のトランジスターから、多数の回路を一つのチップに載せるVLSIへと、部品の集積方法が変わりました。システム全体を見ると、互換性を重視したメインフレームの製品群や、計算機を多数つないで協調させる倉庫規模の設計があります。",
+  scenarios:[
+   {...scenario("四つの記録を、年の古い順に並べるとどうなりますか？",machinesThroughTheAges.eras.choices,[machinesThroughTheAges.eras.answer],"公開・発表・刊行といった記録に示された時点を見ます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-eras"},
+   {...scenario("部品の作り方には、どんな変化がありましたか？",machinesThroughTheAges.chip.choices,[machinesThroughTheAges.chip.answer],"取り付ける部品と、一つのチップにまとめられる回路を比べます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-chip"},
+   {...scenario("互換性のある機種と、多数の計算機が協調する構成の違いは何ですか？",machinesThroughTheAges.systems.choices,[machinesThroughTheAges.systems.answer],"機械同士で何を共有するか、どんな仕事をするかを見ます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-systems"},
+   {...scenario("この四つの資料から、何を展示の説明に書けますか？",machinesThroughTheAges.evidence.choices,[machinesThroughTheAges.evidence.answer],"資料に示された例と、全体の傾向としては確かめていないことを分けます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-evidence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
