@@ -1,3 +1,4 @@
+import {WorkshopRecommendationAudit} from "./workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js";
 import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
 import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
 import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
@@ -10825,6 +10826,15 @@ export const newEntrances={
    {...scenario("二つの種類の規則で、何点の分類を自由に決められますか？",WorkshopLearningTheoryBound.capacity.choices,[WorkshopLearningTheoryBound.capacity.answer],"分けられる分類の組を数える"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-capacity"},
    {...scenario("訓練の例が20個と100個で、上限はどう違いますか？",WorkshopLearningTheoryBound.bound.choices,[WorkshopLearningTheoryBound.bound.answer],"少ない失敗ではなく、未知の失敗の上限を調べる"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-bound"},
    {...scenario("どんなときに、この保証をそのまま使えませんか？",WorkshopLearningTheoryBound.trade.choices,[WorkshopLearningTheoryBound.trade.answer],"何を保証の条件として残すか"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trade"},
+  ]},
+ 'workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings':{region:'workshop',title:"推薦を同じ試験で比べ、履歴が足りない場合を調べた",goal:"推薦の二方式を選び、実際の試験の集計と、対象に入らなかった人や作品の扱いを判断してください。",person:'lira',
+  endingAlt:"人気の棚と、一人の過去の好みに近い巻物の棚を比べる書庫の係",
+  intro:"書庫で作品を薦めます。公開された映画の評価を、先の記録と後の記録に分け、人気と好みが違うときの結果を測ります。",
+  lesson:"推薦システムは、人気や似た好みを手掛かりに、使う人に複数の候補を示せます。過去で学んで後の記録で評価し、履歴が少ない人や候補に出せない作品は別の試験で確かめます。",
+  scenarios:[
+   {...scenario("記録がある場合と、初めて来た人にどんな候補を出しますか？",WorkshopRecommendationAudit.rank.choices,[WorkshopRecommendationAudit.rank.answer],"二つの推薦の仕方"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-rank"},
+   {...scenario("二つの方式を同じ試験で比べるとどうなりますか？",WorkshopRecommendationAudit.test.choices,[WorkshopRecommendationAudit.test.answer],"公開映画資料で、過去から将来を試す"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-test"},
+   {...scenario("試験に入らなかった場合は何を別に調べますか？",WorkshopRecommendationAudit.scope.choices,[WorkshopRecommendationAudit.scope.answer],"履歴がない人や、新しい作品の推薦"),operationTrial:"fpl-workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings-scope"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
