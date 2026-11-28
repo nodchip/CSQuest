@@ -1,3 +1,4 @@
+import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
 import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
 import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
 import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
@@ -6185,6 +6186,16 @@ export const newEntrances={
    {...scenario("通信装置と演算補助装置を共有するには、何を確かめますか？",workshopGuardTheToolsAndTheirMapsTrials.device.choices,[workshopGuardTheToolsAndTheirMapsTrials.device.answer],"依頼できる人と、装置が読み書きできる範囲を分けます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-device"},
    {...scenario("台帳の漏えいや書き間違いを防ぎながら、三件を早く終えるにはどうしますか？",workshopGuardTheToolsAndTheirMapsTrials.throughput.choices,[workshopGuardTheToolsAndTheirMapsTrials.throughput.answer],"読み取りと照合はそれぞれ別の係ができます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-throughput"},
    {...scenario("仕分け所でも、記録を守りながら同時に作業するにはどうしますか？",workshopGuardTheToolsAndTheirMapsTrials.transfer.choices,[workshopGuardTheToolsAndTheirMapsTrials.transfer.answer],"記録の置き場、確定する役、並行してできる仕事を選びます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-transfer"},
+  ]},
+ 'workshop-let-the-bell-return-the-work':{region:'workshop',title:"鐘を使って、止まっていた仕事を再開する",goal:"時計と装置の知らせで仕事を切り替え、通知の費用を見積もろう。",person:'lira',
+  endingAlt:"工房で、作業用の時計と完成した部品を知らせる鐘に応じて、仲間が別々の仕事を進めている。",
+  intro:"工房の鐘には、同じ作業を長く続けたときに鳴る時計と、装置の仕事が終わったときに鳴るものがあります。鐘が鳴ったとき、OSがどの仕事を次に進めるかを確かめましょう。",
+  lesson:"タイマー割込みは、長い仕事をいったん止め、OSが別の仕事を選ぶ機会を作ります。装置の入出力割込みは、入出力を待っていた仕事を実行できる状態に戻すきっかけになります。頻繁に割込みを処理する費用もあり、仕事の量に応じて通知をまとめる方法も使われます。",
+  scenarios:[
+   {...scenario("長い仕事の時間枠を使い切ったら、Bをどのように始めますか？",workshopLetTheBellReturnTheWorkTrials.timer.choices,[workshopLetTheBellReturnTheWorkTrials.timer.answer],"時計は知らせを出します。次の仕事を決める側を考えます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-timer"},
+   {...scenario("装置が仕事を終えるまで、CPUの三刻は何に使われますか？",workshopLetTheBellReturnTheWorkTrials.wait.choices,[workshopLetTheBellReturnTheWorkTrials.wait.answer],"毎刻確認する方法と、終わるまで待てる方法を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-wait"},
+   {...scenario("装置の割込みを受けたら、OSはどうしますか？",workshopLetTheBellReturnTheWorkTrials.handler.choices,[workshopLetTheBellReturnTheWorkTrials.handler.answer],"起きたことを確認し、待機と実行できる状態を分けます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-handler"},
+   {...scenario("一件ずつの通知に2刻かかる場合、頻繁な通知にはどんな費用がかかりますか？",workshopLetTheBellReturnTheWorkTrials.overhead.choices,[workshopLetTheBellReturnTheWorkTrials.overhead.answer],"20刻のうち、知らせへの対応に使う合計を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-overhead"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
