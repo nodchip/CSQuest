@@ -751,8 +751,8 @@ AR-Assembly:トピック:KA Core:5a,AR,AR-Assembly,トピック,KA Core,5a,固�
 AR-Assembly:トピック:KA Core:5b,AR,AR-Assembly,トピック,KA Core,5b,命令形式,検証済み,実RV32IのR・I・S命令の操作欄、レジスタ欄、符号付き即値の位置と使い方を比較。,coverage-ar-assembly.md,15,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5c,AR,AR-Assembly,トピック,KA Core,5c,データ操作・制御・I/O,検証済み,実RV32Iの読み込み、加算、条件分岐、復帰とストアを模擬I/Oへ対応づけて、実I/Oのアドレス、幅、作用や順序を比較。,coverage-ar-assembly.md,16,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:5d,AR,AR-Assembly,トピック,KA Core,5d,アドレッシング方式,検証済み,即値・レジスタ・基底＋符号付きのバイト差・配列の添字・PC相対分岐を実RV32Iで比較し、範囲と整列を選択。,coverage-ar-assembly.md,17,原典照合結果は監査記録参照
-AR-Assembly:トピック:KA Core:5e,AR,AR-Assembly,トピック,KA Core,5e,機械語プログラミング,部分,643で５枚の命令を符号化して実行。実機械語の記述は直接評価しない。,coverage-ar-assembly.md,18,原典照合結果は監査記録参照
-AR-Assembly:トピック:KA Core:5f,AR,AR-Assembly,トピック,KA Core,5f,アセンブリプログラミング,部分,643で固定の記号札を並べる代替体験。実アセンブリの記述は直接評価しない。,coverage-ar-assembly.md,19,原典照合結果は監査記録参照
+AR-Assembly:トピック:KA Core:5e,AR,AR-Assembly,トピック,KA Core,5e,機械語プログラミング,検証済み,配列と文字列を読む実RV32I符号・幅・条件分岐を選び、組み立てた機械語をtinyRVで照合。,coverage-ar-assembly.md,18,原典照合結果は監査記録参照
+AR-Assembly:トピック:KA Core:5f,AR,AR-Assembly,トピック,KA Core,5f,アセンブリプログラミング,検証済み,配列と文字列のループの操作、停止、範囲の確認、戻り値を選択し、固定の命令列を実アセンブル。,coverage-ar-assembly.md,19,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:6,AR,AR-Assembly,トピック,KA Core,6,サブルーチンの呼出しと復帰,部分,560で入れ子の呼出しと戻り先の保存を比較。実 ISA と呼出し規約は未評価。,coverage-ar-assembly.md,20,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:7,AR,AR-Assembly,トピック,KA Core,7,I/O と割込み,部分,105でポーリングと完了通知を比較。機械レベルの詳細は未評価。,coverage-ar-assembly.md,21,原典照合結果は監査記録参照
 AR-Assembly:トピック:KA Core:8,AR,AR-Assembly,トピック,KA Core,8,ヒープ・静的領域・スタック・コード,部分,388で局所領域とヒープの寿命を比較。静的領域・コードと実配置は未評価。,coverage-ar-assembly.md,22,原典照合結果は監査記録参照
@@ -764,7 +764,7 @@ AR-Assembly:学習成果:KA Core:5,AR,AR-Assembly,学習成果,KA Core,5,高水�
 AR-Assembly:学習成果:KA Core:6,AR,AR-Assembly,学習成果,KA Core,6,命令形式とアドレス数・長さを比較,ゲーム内の代替評価を検証済み,0/1/2/3個の場所を明示する形式をスタック、累算器、独立した読取り・書込先で比較し、命令長と全体サイズの違いを選ぶ。,coverage-ar-assembly.md,33,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:7,AR,AR-Assembly,学習成果,KA Core,7,サブルーチンの呼出しを図から分析,部分,560で入れ子の番地と戻り先を操作。任意の図や自由な説明は未評価。,coverage-ar-assembly.md,34,原典照合結果は監査記録参照
 AR-Assembly:学習成果:KA Core:8,AR,AR-Assembly,学習成果,KA Core,8,割込みと I/O を説明,部分,105で通知を待つ例を操作。一般的な処理と自由な説明は未評価。,coverage-ar-assembly.md,35,原典照合結果は監査記録参照
-AR-Assembly:学習成果:KA Core:9,AR,AR-Assembly,学習成果,KA Core,9,文字列・配列を扱うアセンブリプログラムを書く,部分,1086で架空の命令札を並べ、番地を進めて２配列の合計を実行。文字列、実 ISA やプログラム記述能力は直接評価しない。,coverage-ar-assembly.md,36,原典照合結果は監査記録参照
+AR-Assembly:学習成果:KA Core:9,AR,AR-Assembly,学習成果,KA Core,9,文字列・配列を扱うアセンブリプログラムを書く,ゲーム内の代替評価を検証済み,選択式で配列の読み出しと合計、境界検査付き文字列の終端探索を組み、空、途中終端、不足を含む8例の結果に対応づける。,coverage-ar-assembly.md,36,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:1,AR,AR-Heterogeneity,トピック,KA Core,1,SIMD・MIMD と GPU・TPU・NPU 等,部分,162 で同一・独立命令、872で SIMT の分岐を模型化。各実機の構成は未評価。,coverage-ar-heterogeneity.md,9,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:2,AR,AR-Heterogeneity,トピック,KA Core,2,異種メモリシステム,部分,104・455・873で共有、揮発性、一貫性の固定例を比較。実際の異種構成は未評価。,coverage-ar-heterogeneity.md,10,原典照合結果は監査記録参照・親子重複候補
 AR-Heterogeneity:トピック:KA Core:2a,AR,AR-Heterogeneity,トピック,KA Core,2a,異種メモリ：共有と分散,部分,873で CPU・GPU の別々の記録と論理的に共有する記録、コピーと移動を比較。一般の分散メモリ構成は未評価。,coverage-ar-heterogeneity.md,11,原典照合結果は監査記録参照

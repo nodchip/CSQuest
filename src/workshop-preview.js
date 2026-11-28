@@ -1,3 +1,4 @@
+import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
@@ -5336,6 +5337,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-a-loop-for-tiles-and-letters-array":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"配列を合計する命令の並びを選ぶ",success:"範囲を確認してから値を足せるようになりました。",run:loopForTilesAndLetters.array.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-loop-for-tiles-and-letters-results":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"配列と実行結果を比べる",success:"長さに応じて正しい数を合計できました。",run:loopForTilesAndLetters.results.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-loop-for-tiles-and-letters-text":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"文字列の読み込みと停止を選ぶ",success:"終端の場所が違っても、用意した範囲だけを読めました。",run:loopForTilesAndLetters.text.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-loop-for-tiles-and-letters-encode":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"読み込み命令のビット列を照合する",success:"工房で二つの手順を動かし、結果を渡せました。",run:loopForTilesAndLetters.encode.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-starting-point-for-an-address-modes":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"即値・基底・PCの使い方を比べる",success:"どこを基準にするか決められました。",run:rightStartingPointForAddress.modes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-starting-point-for-an-address-indexed":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"配列の要素を読む番地を求める",success:"三つ先の欄を見つけられました。",run:rightStartingPointForAddress.indexed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-starting-point-for-an-address-trace":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"分岐後のPCとデータの値を照合する",success:"二つの入力で通る番地が分かりました。",run:rightStartingPointForAddress.trace.run,draw:drawNoticeLogicTable},

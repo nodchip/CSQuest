@@ -1,3 +1,4 @@
+import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
@@ -7066,6 +7067,16 @@ export const newEntrances={
    {...scenario("配列の添字3は、基底から何バイト先ですか？",rightStartingPointForAddress.indexed.choices,[rightStartingPointForAddress.indexed.answer],"要素一つの幅が4バイトです。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-indexed"},
    {...scenario("条件で分岐したとき、どの値を読みますか？",rightStartingPointForAddress.trace.choices,[rightStartingPointForAddress.trace.answer],"先に124番地を読んだ結果によって道が分かれます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-trace"},
    {...scenario("番地を求めた後、読み出す前に何を確かめますか？",rightStartingPointForAddress.check.choices,[rightStartingPointForAddress.check.answer],"読む幅、使える範囲、位置の条件を見ます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-check"},
+  ]},
+ 'workshop-build-a-loop-for-tiles-and-letters':{region:'workshop',title:"配列と文字列の終わりまで、命令を組む",goal:"読み込み、次に進む幅、止める条件を選び、二つの処理を完成させよう。",person:'lira',
+  endingAlt:"工房の仲間が、決まった幅の石板と終わりの印がある札の列を、それぞれ別の道具で順に読んでいる。",
+  intro:"品物の数を足す台と、知らせの長さを数える台に、命令の並びを渡します。配列を一つ読む幅と、文字列の終わりを探す幅がどう違うかを確かめましょう。",
+  lesson:"アセンブリの命令を組んで、繰り返し、読み込み、終了条件を決められます。配列は要素の幅と件数を、終端付きの文字列は1バイトずつ調べる終端と、読める長さを使います。機械語にした後も、通常の入力、空の入力、範囲内に終端がない入力を試して確かめます。",
+  scenarios:[
+   {...scenario("配列を範囲内で合計するには、命令をどの順で使いますか？",loopForTilesAndLetters.array.choices,[loopForTilesAndLetters.array.answer],"最初に読む前に、残りの件数を見る必要があります。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-array"},
+   {...scenario("同じ並びで、三つの配列の結果はどうなりますか？",loopForTilesAndLetters.results.choices,[loopForTilesAndLetters.results.answer],"何個を足せば停止するか、空の場合も確認します。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-results"},
+   {...scenario("終端の0を探しながら、どう範囲を守りますか？",loopForTilesAndLetters.text.choices,[loopForTilesAndLetters.text.answer],"1バイト読むたびに、値と残りの長さを見ます。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-text"},
+   {...scenario("読む幅に合う機械語を選べますか？",loopForTilesAndLetters.encode.choices,[loopForTilesAndLetters.encode.answer],"どちらもx10から読んでx6に置きますが、読む幅が違います。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-encode"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
