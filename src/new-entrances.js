@@ -1,3 +1,4 @@
+import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
@@ -8299,6 +8300,15 @@ export const newEntrances={
    {...scenario("AとCは確定しました。Bは毎回読み直しています。何が確認できましたか？",progressAndFairness.system.choices,[progressAndFairness.system.answer],"全員の結果を一人ずつ見ます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-system"},
    {...scenario("一人が何度もやり直すことがある方式で、各人が有限の手順で終わると言えますか？",progressAndFairness.properties.choices,[progressAndFairness.properties.answer],"誰かが進むことと、各人が進むことを比べます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-properties"},
    {...scenario("人ごとに優先の違いがあります。次の順はどう確かめますか？",progressAndFairness.fair.choices,[progressAndFairness.fair.answer],"待つ人に機会があるかを見ます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-fair"},
+  ]},
+ 'workshop-pass-the-instrument-to-one-responsible-workbench':{region:'workshop',title:"一つの計測器を次の係に安全に引き継げました",goal:"いま誰が資源を持ち、誰が返すか決めよう。",person:'lira',
+  endingAlt:"両手で計測器の木箱を受け取る係と、持ち主の札を替える係が工房にいる。",
+  intro:"精密な計測器は工房に一つです。次の係へ移すときと、使っている途中で失敗したときの扱いを決めましょう。",
+  lesson:"共有する道具やメモリには、所有する活動と、一時的に借りる活動があります。所有を渡したら、返却や解放の責任も引き継ぎます。借りる場合は、所有者が資源を保っている間に使います。正常に終わる時も途中で失敗する時も、後片づけできる範囲を決めます。",
+  scenarios:[
+   {...scenario("一つの台から次の係へ計測器を渡します。誰が使い、誰が返しますか？",resourceOwnershipTransfer.transfer.choices,[resourceOwnershipTransfer.transfer.answer],"二人のどちらが今の所有者か見ます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-transfer"},
+   {...scenario("借りた係の仕事が途中で失敗しました。計測器はどうしますか？",resourceOwnershipTransfer.failure.choices,[resourceOwnershipTransfer.failure.answer],"正常な仕事の後と同じように、片づけを考えます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-failure"},
+   {...scenario("所有の引継ぎと、一時的に借りることはどう違いますか？",resourceOwnershipTransfer.borrow.choices,[resourceOwnershipTransfer.borrow.answer],"使える期間と、誰が返すかを分けます。"),operationTrial:"fpl-workshop-pass-the-instrument-to-one-responsible-workbench-borrow"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
@@ -5454,6 +5455,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-transfer":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"所有と返却の担当を引き継ぐ",success:"所有者が変わることを確認しました。",run:resourceOwnershipTransfer.transfer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-failure":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"失敗時にも資源を返す",success:"次の係が使える状態に戻せました。",run:resourceOwnershipTransfer.failure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pass-the-instrument-to-one-responsible-workbench-borrow":{button:'workshop-pass-the-instrument-to-one-responsible-workbench-trial',label:"借用の期間と所有を区別する",success:"資源の使い方と寿命を明確にできました。",run:resourceOwnershipTransfer.borrow.run,draw:drawNoticeLogicTable},
  "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-system":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"全体と個々の進行を区別する",success:"Bの完了はまだ確認できないと判断しました。",run:progressAndFairness.system.run,draw:drawNoticeLogicTable},
  "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-properties":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"二つの進行保証を区別する",success:"約束の違いを確認できました。",run:progressAndFairness.properties.run,draw:drawNoticeLogicTable},
  "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-fair":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"公平さと優先度の関係を調べる",success:"どの人が待ち続けるか考えられました。",run:progressAndFairness.fair.run,draw:drawNoticeLogicTable},
