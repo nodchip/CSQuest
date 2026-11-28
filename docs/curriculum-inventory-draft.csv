@@ -872,7 +872,7 @@ AR-Performance-Energy:学習成果:KA Core:6,AR,AR-Performance-Energy,学習成�
 AR-Performance-Energy:学習成果:KA Core:7,AR,AR-Performance-Energy,学習成果,KA Core,7,８ビット量子化と32ビットの省エネルギー改善を測る,ゲーム内の代替評価を検証済み,同一の加算と全件の結果照合、二回のGPU実測をもとに、平均電力・経過時間・完了回数で一回のエネルギーを推定し、別入力の量子化誤差を比較する。,coverage-ar-performance-energy.md,32,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1,AR,AR-Quantum,トピック,KA Core,1,量子計算の原理,部分,74・676・1214・1215で干渉・測定・相関の固定例を扱う。一般の原理と実験は未評価。,coverage-ar-quantum.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:1a,AR,AR-Quantum,トピック,KA Core,1a,波動と粒子の二重性,検証済み,一個ずつの光子の検出、二経路の振幅の合成、位相差と経路情報、単一の検出と分布の比較。,coverage-ar-quantum.md,10,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:1b,AR,AR-Quantum,トピック,KA Core,1b,二重スリット実験と不確定性,部分,1214 で４区画の検出確率と経路を区別する印、位相反転を比較。1215 で最小不確定性ガウス波束の位置と運動量の幅を比較。二重スリットの連続分布、一般の波束や実験装置は未評価。,coverage-ar-quantum.md,11,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:1b,AR,AR-Quantum,トピック,KA Core,1b,二重スリット実験と不確定性,検証済み,経路の振幅と検出分布、経路の記録、ガウス波束の位置・運動量の標準偏差と不確定性の下限。,coverage-ar-quantum.md,11,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1c,AR,AR-Quantum,トピック,KA Core,1c,量子ビット、重ね合わせ・干渉・測定、光子,部分,74 は単一量子ビットの干渉と途中測定。光子の実現等は未評価。,coverage-ar-quantum.md,12,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1d,AR,AR-Quantum,トピック,KA Core,1d,二量子ビット、もつれ、ベル状態、通信不能定理,部分,676・677 は固定の相関、周辺分布、３種類のベル状態。一般の定理や残りの状態は未評価。,coverage-ar-quantum.md,13,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:2,AR,AR-Quantum,トピック,KA Core,2,重ね合わせ・測定・ユニタリー発展の公準,部分,74・676 は固定例。公準全般は未評価。,coverage-ar-quantum.md,14,原典照合結果は監査記録参照

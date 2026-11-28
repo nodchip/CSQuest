@@ -1,3 +1,4 @@
+import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
 import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
 import {recordsWithoutOpeningSeals} from "./workshop-add-the-records-without-opening-their-seals.js";
 import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
@@ -5389,6 +5390,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-pattern-behind-two-narrow-slits-screen":{button:'workshop-read-the-pattern-behind-two-narrow-slits-trial',label:"四区画の分布を比較する",success:"経路の情報が検出の分布に影響しました。",run:patternBehindTwoSlits.screen.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-pattern-behind-two-narrow-slits-spread":{button:'workshop-read-the-pattern-behind-two-narrow-slits-trial',label:"三つの波束で幅を比べる",success:"一方の幅を狭めた時の変化が分かりました。",run:patternBehindTwoSlits.spread.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-pattern-behind-two-narrow-slits-evidence":{button:'workshop-read-the-pattern-behind-two-narrow-slits-trial',label:"実験で揃える条件を選ぶ",success:"二つの現象を別々の記録から確かめられました。",run:patternBehindTwoSlits.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-light-mark-through-two-paths-single":{button:'workshop-send-one-light-mark-through-two-paths-trial',label:"一個の検出と集めた記録を比べる",success:"光子の一回の検出と、検出が集まる割合を分けられました。",run:oneLightMarkTwoPaths.single.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-light-mark-through-two-paths-phase":{button:'workshop-send-one-light-mark-through-two-paths-trial',label:"二つの出口で確率を比べる",success:"同じ一個の光でも、出口の確率が変わりました。",run:oneLightMarkTwoPaths.phase.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-light-mark-through-two-paths-counts":{button:'workshop-send-one-light-mark-through-two-paths-trial',label:"模型で集めた検出回数を見る",success:"検出の様子から、出口の分布を調べられました。",run:oneLightMarkTwoPaths.counts.run,draw:drawNoticeLogicTable},

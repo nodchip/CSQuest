@@ -1,3 +1,4 @@
+import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
 import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
 import {recordsWithoutOpeningSeals} from "./workshop-add-the-records-without-opening-their-seals.js";
 import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
@@ -7647,6 +7648,15 @@ export const newEntrances={
    {...scenario("位相差を変えると、出口の確率はどう変わりますか？",oneLightMarkTwoPaths.phase.choices,[oneLightMarkTwoPaths.phase.answer],"二つの経路が合流した時に、それぞれで強め合うか見ます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-phase"},
    {...scenario("同じ位相差で10回と1,000回送ると、何を比べられますか？",oneLightMarkTwoPaths.counts.choices,[oneLightMarkTwoPaths.counts.answer],"検出数を、送った数と一緒に見ます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-counts"},
    {...scenario("どちらの経路か分かる印を付けると何が変わりますか？",oneLightMarkTwoPaths.mark.choices,[oneLightMarkTwoPaths.mark.answer],"位相差を同じにして、記録が残る時と残らない時を比べます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-mark"},
+  ]},
+ 'workshop-read-the-pattern-behind-two-narrow-slits':{region:'workshop',title:"すき間の先の模様を読み取れました",goal:"すき間の後ろに現れる分布を比べ、位置と運動量の幅の関係を調べよう。",person:'lira',
+  endingAlt:"観測の工房で職人が二つの細いすき間を並べた板と、光の分布を受けるすりガラスを見ている。",
+  intro:"観測の工房で、二つの細いすき間の先に光が届く場所を調べています。経路が分かる印を残す時と、光の広がり方を変える時を、別々に比べましょう。",
+  lesson:"二重スリットでは、経路が区別できなければ振幅が重なり、検出の多い場所と少ない場所が現れます。位置と運動量の不確定性は、この二つの量の分布の幅に下限があるという性質です。最小の幅の積を持つガウス波束では、位置の幅を狭くすると運動量の幅が広がります。",
+  scenarios:[
+   {...scenario("どんな条件で画面に検出の高低が現れますか？",patternBehindTwoSlits.screen.choices,[patternBehindTwoSlits.screen.answer],"同じ位相差の行で、印がある時とない時を比べます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-screen"},
+   {...scenario("用意する波束の位置を狭くすると、運動量の幅はどうなりますか？",patternBehindTwoSlits.spread.choices,[patternBehindTwoSlits.spread.answer],"二つの標準偏差を同じ行で読みます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-spread"},
+   {...scenario("模様と不確定性を調べる記録は、どう集めますか？",patternBehindTwoSlits.evidence.choices,[patternBehindTwoSlits.evidence.answer],"画面の検出の集まりと、波束の二つの幅を分けます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-evidence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
