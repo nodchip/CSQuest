@@ -483,9 +483,9 @@ AI-SEP:トピック:KA Core:5a,AI,AI-SEP,トピック,KA Core,5a,画像生成の
 AI-SEP:トピック:KA Core:5b,AI,AI-SEP,トピック,KA Core,5b,言語モデルの仕組みと attention,検証済み,自己回帰の一連の処理と局所・全体の因果 attention、長い文章の評価を判定,coverage-ai-sep.md,39,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:5c,AI,AI-SEP,トピック,KA Core,5c,基盤モデルの利用と大量データ学習の利点・問題,検証済み,指示、検索した資料、追加調整を使い分け、規模・偏り・権利・欠点の広がりを判断,coverage-ai-sep.md,40,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:6,AI,AI-SEP,トピック,KA Core,6,AI の社会的影響の分析・議論,部分,118・457・620の限定例を比較。実応用の影響全般と自由な議論は未評価。,coverage-ai-sep.md,41,原典照合結果は監査記録参照・親子重複候補
-AI-SEP:トピック:KA Core:6a,AI,AI-SEP,トピック,KA Core,6a,倫理の分析と議論,部分,118で架空の判断を比較。実応用の倫理分析は未評価。,coverage-ai-sep.md,42,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:6b,AI,AI-SEP,トピック,KA Core,6b,公平性の分析と議論,部分,118で架空の集団別指標を比較。実応用は未評価。,coverage-ai-sep.md,43,原典照合結果は監査記録参照
-AI-SEP:トピック:KA Core:6c,AI,AI-SEP,トピック,KA Core,6c,信頼・説明可能性の分析と議論,部分,620で２分類方式の説明を比較。実利用者と実応用は未評価。,coverage-ai-sep.md,44,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:6a,AI,AI-SEP,トピック,KA Core,6a,倫理の分析と議論,検証済み,顔の分類が必要かを代替手段・参加者の選択・影響から判断,coverage-ai-sep.md,42,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:6b,AI,AI-SEP,トピック,KA Core,6b,公平性の分析と議論,検証済み,実研究の交差集団別誤り、最大値と対象範囲、原因の限界を説明,coverage-ai-sep.md,43,原典照合結果は監査記録参照
+AI-SEP:トピック:KA Core:6c,AI,AI-SEP,トピック,KA Core,6c,信頼・説明可能性の分析と議論,検証済み,集団別評価、個別説明、忠実度と過信、異議の別々の役割を判断,coverage-ai-sep.md,44,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:6d,AI,AI-SEP,トピック,KA Core,6d,学習データとプライバシーの分析,部分,457で公開 GPT-2 に関する研究の方法・結果・限界を比較。一般の応用や対策の効果は未評価。,coverage-ai-sep.md,45,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:6e,AI,AI-SEP,トピック,KA Core,6e,自律性・監督・法の分析,部分,689で架空の共同方式を比較。実応用と法規制は未評価。,coverage-ai-sep.md,46,原典照合結果は監査記録参照
 AI-SEP:トピック:KA Core:6f,AI,AI-SEP,トピック,KA Core,6f,持続可能性の分析,部分,161で一定電力の模型を比較。AI の実際の環境影響は未評価。,coverage-ai-sep.md,47,原典照合結果は監査記録参照

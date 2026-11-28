@@ -1,3 +1,4 @@
+import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
 import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
 import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
 import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
@@ -10495,6 +10496,15 @@ export const newEntrances={
    {...scenario("三つの用途に、どうやって同じ土台を使いますか？",SharedFoundationModels.use.choices,[SharedFoundationModels.use.answer],"一つの大きな模型を三つの仕事に使う"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-use"},
    {...scenario("大きな資料で学ぶと、どんな利点と負担がありますか？",SharedFoundationModels.scale.choices,[SharedFoundationModels.scale.answer],"学習資料を多くしたときの利点と問題"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-scale"},
    {...scenario("記録が変わる仕事と、手順が決まる仕事で何を選びますか？",SharedFoundationModels.choose.choices,[SharedFoundationModels.choose.answer],"特定の仕事にどう合わせるか"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-choose"},
+  ]},
+ 'workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it':{region:'workshop',title:"人の写真を分類する必要と公平さを考えた",goal:"研究の集団別の値、分類の必要性、説明と信頼に要る証拠を順に調べてください。",person:'lira',
+  endingAlt:"絵の分類を使うか、本人が行き先を選べる形にするかを話し合う町の係",
+  intro:"町の会場で写真から人を分類する案が出ました。評議会は過去の製品の評価研究を読み、案内に分類が必要か、誰にどう影響するかを考えます。",
+  lesson:"AI の社会的影響を分析するときは、誰が誤られやすいかに加え、分類が必要か、本人が選べるか、説明をどんな証拠で裏づけるかを考えます。",
+  scenarios:[
+   {...scenario("研究で実際に見つかった差はどれですか？",IntersectionalCouncilAudit.study.choices,[IntersectionalCouncilAudit.study.answer],"写真から男女のラベルを予測した製品の研究"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-study"},
+   {...scenario("行き先案内にこの分類を使う必要がありますか？",IntersectionalCouncilAudit.use.choices,[IntersectionalCouncilAudit.use.answer],"そのような分類を会場の案内に使うか考える"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-use"},
+   {...scenario("どんな資料から、何が分かりますか？",IntersectionalCouncilAudit.explain.choices,[IntersectionalCouncilAudit.explain.answer],"結果の信頼性を確かめる説明"),operationTrial:"fpl-workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-explain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
