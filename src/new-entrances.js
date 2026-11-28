@@ -1,3 +1,4 @@
+import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
 import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
 import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
@@ -6328,6 +6329,16 @@ export const newEntrances={
    {...scenario("鍵を棚ごとにすると、どんな仕事を重ねられますか？",workshopChooseHowToGuardSharedDrawersTrials.tradeoff.choices,[workshopChooseHowToGuardSharedDrawersTrials.tradeoff.answer],"一つの仕事が二つの棚を使う場合も考えます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-tradeoff"},
    {...scenario("リストの先頭がAに戻ったら、前に見たBを次の札にしてよいですか？",workshopChooseHowToGuardSharedDrawersTrials.cas.choices,[workshopChooseHowToGuardSharedDrawersTrials.cas.answer],"先頭と、前に見た次の札が今も同じかを分けて考えます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-cas"},
    {...scenario("鍵を使わないリストで、それぞれの仕事が正しく進むには何を確かめますか？",workshopChooseHowToGuardSharedDrawersTrials.progress.choices,[workshopChooseHowToGuardSharedDrawersTrials.progress.answer],"いつ更新されるか、誰かが進めるか、外した項目の使い手がいないかを見ます。"),operationTrial:"fpl-workshop-choose-how-to-guard-shared-drawers-progress"},
+  ]},
+ 'workshop-keep-the-access-paths-safe':{region:'workshop',title:"受付も集計も続けられるように、工房を守る",goal:"記録と利用できる資源を確認し、必要な仕事を残そう。",person:'lira',
+  endingAlt:"工房で、管理係が使う場所を案内し、別の場所では仲間が受付と集計をそれぞれ続けている。",
+  intro:"道具が増えた工房では、台帳の持ち主と、台帳を使ってよい人を確かめます。長い集計が始まると、新しい注文の受付も待たされるようになりました。読み書きの権限と、仕事を続けるために必要な時間や記憶を守りましょう。",
+  lesson:"OSは扱ってよい記録を制限し、作業に割り当てる資源を管理します。機密性、完全性、可用性を守るため、権限の確認、分離、更新の検証、CPUや記憶などの利用制限、回復の手段を組み合わせます。利用の上限を設定したら、通常の受付が続くかも確かめます。",
+  scenarios:[
+   {...scenario("台帳が読める、勝手に変更されない、必要な仕事が続く。この三つをどう守りますか？",workshopKeepTheAccessPathsSafeTrials.goals.choices,[workshopKeepTheAccessPathsSafeTrials.goals.answer],"誰が何を読み書きでき、受付に必要な資源があるか確かめます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-goals"},
+   {...scenario("同じ種類の作業が一つの資源を使い続けるとき、別の仕事をどう残しますか？",workshopKeepTheAccessPathsSafeTrials.load.choices,[workshopKeepTheAccessPathsSafeTrials.load.answer],"CPU、記憶、ディスクのどれが不足するか見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-load"},
+   {...scenario("上限20％を設定できたとき、どこまで確認できていますか？",workshopKeepTheAccessPathsSafeTrials.cap.choices,[workshopKeepTheAccessPathsSafeTrials.cap.answer],"設定を書いて読んだことと、実際の仕事の状態を分けます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-cap"},
+   {...scenario("集計が増えた日も受付を続けるには、何を確かめますか？",workshopKeepTheAccessPathsSafeTrials.review.choices,[workshopKeepTheAccessPathsSafeTrials.review.answer],"台帳の権限と、受付が使う実行時間や空きを見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

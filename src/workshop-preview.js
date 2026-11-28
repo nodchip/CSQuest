@@ -1,3 +1,4 @@
+import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
 import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
 import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
@@ -5269,6 +5270,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-access-paths-safe-goals":{button:'workshop-keep-the-access-paths-safe-trial',label:"守る目的とOSの仕組みを選ぶ",success:"工房の三つの守りを分けられました。",run:workshopKeepTheAccessPathsSafeTrials.goals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-access-paths-safe-load":{button:'workshop-keep-the-access-paths-safe-trial',label:"足りない資源ごとに対策を選ぶ",success:"必要な仕事のための時間と記憶を考えられました。",run:workshopKeepTheAccessPathsSafeTrials.load.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-access-paths-safe-cap":{button:'workshop-keep-the-access-paths-safe-trial',label:"グループの設定の結果を照合する",success:"実機で確認した設定と、残る測定を区別しました。",run:workshopKeepTheAccessPathsSafeTrials.cap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-access-paths-safe-review":{button:'workshop-keep-the-access-paths-safe-trial',label:"普段の受付と繁忙時の保護を選ぶ",success:"工房の記録を守りながら受付を続けられました。",run:workshopKeepTheAccessPathsSafeTrials.review.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-guard-shared-drawers-grain":{button:'workshop-choose-how-to-guard-shared-drawers-trial',label:"二つの棚と一つの棚を比較する",success:"鍵をかける範囲と、重ねられる仕事を確かめました。",run:workshopChooseHowToGuardSharedDrawersTrials.grain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-guard-shared-drawers-tradeoff":{button:'workshop-choose-how-to-guard-shared-drawers-trial',label:"大きな鍵、小さな鍵、比較交換を比べる",success:"鍵を取る順番と、仕事を重ねる条件を選べました。",run:workshopChooseHowToGuardSharedDrawersTrials.tradeoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-guard-shared-drawers-cas":{button:'workshop-choose-how-to-guard-shared-drawers-trial',label:"先頭と更新番号を見て判断する",success:"同じ値へ戻る間の変化を見つけました。",run:workshopChooseHowToGuardSharedDrawersTrials.cas.run,draw:drawNoticeLogicTable},
