@@ -1,3 +1,4 @@
+import {cadInstancesAndAffinePlacement} from "./workshop-rotate-and-place-an-instance-without-copying-its-cad-shape.js";
 import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
 import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
 import {ledSwitchCircuit} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
@@ -11876,6 +11877,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("くぼみを作る形と、そのあとの体積を選びます。",tokenTrayCadSolid.construct.choices,[tokenTrayCadSolid.construct.answer],"FreeCADで作った小物入れの寸法"),operationTrial:"fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-construct"},
    {...scenario("保存して読み直した形で、何を確かめると狙った立体になったか分かりますか？",tokenTrayCadSolid.inspect.choices,[tokenTrayCadSolid.inspect.answer],"保存して読み直したCADの結果"),operationTrial:"fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-inspect"},
+  ]},
+ 'workshop-rotate-and-place-an-instance-without-copying-its-cad-shape':{region:'workshop',title:"同じ小物入れを回して置き、元の形だけを直そう",goal:"回転と移動の順で位置を計算し、共通の形を参照する配置の変化を確かめます。",person:'lira',
+  endingAlt:"同じ形を持つ二つの小物入れを、別の向きと位置へ配置している工房",
+  intro:"同じ小物入れを大きな台の別の場所に置きます。置く向きは別々にし、形を変えたときは一度の修正でそろえます。",
+  lesson:"CADでは回転、移動、拡大縮小などのアフィン変換を使えます。回転と移動の合成は順序が結果に影響します。同じ形のインスタンスは、形を共有しつつ、それぞれの位置と向きを持てます。元の形を修正した時に参照先の寸法も変わるか確かめます。",
+  scenarios:[
+   {...scenario("元のくぼみの中心を回し、そのあと横へ移すとどこになりますか？",cadInstancesAndAffinePlacement.affine.choices,[cadInstancesAndAffinePlacement.affine.answer],"同じ小物入れを別の向きで置く。寸法の単位はmm"),operationTrial:"fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-affine"},
+   {...scenario("土台の幅を広げたとき、二つの配置はどこまで変わりますか？",cadInstancesAndAffinePlacement.linked.choices,[cadInstancesAndAffinePlacement.linked.answer],"一つの形を二つの配置から参照するFreeCADの例"),operationTrial:"fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-linked"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

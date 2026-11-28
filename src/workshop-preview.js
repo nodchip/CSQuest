@@ -1,3 +1,4 @@
+import {cadInstancesAndAffinePlacement} from "./workshop-rotate-and-place-an-instance-without-copying-its-cad-shape.js";
 import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
 import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
 import {ledSwitchCircuit,drawVirtualLed} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
@@ -5814,6 +5815,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-affine":{button:'workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-trial',label:"この判断を試す",success:"回転すると（−12,14,4）。xへ60足すので（48,14,4）です。順序を逆にすると違う位置へ置かれます。",run:cadInstancesAndAffinePlacement.affine.run,reference:cadInstancesAndAffinePlacement.affine.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-linked":{button:'workshop-rotate-and-place-an-instance-without-copying-its-cad-shape-trial',label:"この判断を試す",success:"インスタンスは共通の形を持ちながら、置いた位置と向きを個別に持てます。元の形を更新すると両方に反映されます。",run:cadInstancesAndAffinePlacement.linked.run,reference:cadInstancesAndAffinePlacement.linked.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-construct":{button:'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-trial',label:"この判断を試す",success:"土台の全体から半径４、深さ４の円柱の体積64πを引きます。くぼみの下に４mmの厚みが残る形です。",run:tokenTrayCadSolid.construct.run,reference:tokenTrayCadSolid.construct.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-inspect":{button:'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-trial',label:"この判断を試す",success:"形が開けることだけでなく、固体が有効で、寸法とくぼみが決めた値になることを確認します。",run:tokenTrayCadSolid.inspect.run,reference:tokenTrayCadSolid.inspect.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-target":{button:'workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-trial',label:"この判断を試す",success:"50から20を引くと30。使う幅60の半分なので、角度は120の半分です。途切れた値は到着した信号と区別します。",run:servoBridgeSample.target.run,reference:servoBridgeSample.target.reference,draw:drawNoticeLogicTable},
