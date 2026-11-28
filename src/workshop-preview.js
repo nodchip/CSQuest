@@ -1,3 +1,4 @@
+import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
 import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
 import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
@@ -5549,6 +5550,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-allocation":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"比較しているのは受け取りの条件を満たす人の割合です。必要度などの別の指標は残ります。",run:equitableAllocationAndAppealCases.allocation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-appeal":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"根拠が本人に分かり、誤りを直せるようにしながら、他の人の原票は守ります。",run:equitableAllocationAndAppealCases.appeal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-impact":{button:'workshop-check-who-can-receive-supplies-and-challenge-a-decision-trial',label:"この判断を試す",success:"同じ総数でも誰に届くかや輸送の負担が変わります。複数の結果を追って見直せます。",run:equitableAllocationAndAppealCases.impact.run,draw:drawNoticeLogicTable},
  "fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-route":{button:'workshop-dispatch-a-supply-cart-using-times-and-open-roads-trial',label:"この判断を試す",success:"2と3を足した5が、三つの経路の中で最も短い時間です。",run:clinicSupplyRoutingCases.route.run,draw:drawNoticeLogicTable},
  "fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-records":{button:'workshop-dispatch-a-supply-cart-using-times-and-open-roads-trial',label:"この判断を試す",success:"道の時間を扱い、まだ確定していない交差点を、候補時刻が最小のものから調べます。",run:clinicSupplyRoutingCases.records.run,draw:drawNoticeLogicTable},
  "fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-report":{button:'workshop-dispatch-a-supply-cart-using-times-and-open-roads-trial',label:"この判断を試す",success:"通れる道だけを比べ、後で条件を確かめられるように理由を添えます。",run:clinicSupplyRoutingCases.report.run,draw:drawNoticeLogicTable},

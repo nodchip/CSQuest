@@ -1,3 +1,4 @@
+import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
 import {recursiveMinimizationCases} from "./workshop-step-through-the-counting-stones-until-a-rule-returns.js";
 import {captureAvoidingSelectorCases} from "./workshop-rename-the-tied-mark-before-substituting.js";
@@ -9262,6 +9263,15 @@ export const newEntrances={
    {...scenario("移動時間が最も短い経路はどれですか？",clinicSupplyRoutingCases.route.choices,[clinicSupplyRoutingCases.route.answer],"門から手当て所に物資を運ぶ"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-route"},
    {...scenario("道の時間に基づいて答えを出すには、何を記録し、どの順で候補を調べますか？",clinicSupplyRoutingCases.records.choices,[clinicSupplyRoutingCases.records.answer],"交差点と、通れる道の記録を作る"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-records"},
    {...scenario("川橋への道が閉じた後、どの道を勧め、理由をどう伝えますか？",clinicSupplyRoutingCases.report.choices,[clinicSupplyRoutingCases.report.answer],"川橋が通行止めという報告が届く"),operationTrial:"fpl-workshop-dispatch-a-supply-cart-using-times-and-open-roads-report"},
+  ]},
+ 'workshop-check-who-can-receive-supplies-and-challenge-a-decision':{region:'workshop',title:"支援が届く割合と、判定を見直す方法が分かりました",goal:"同じ物資の数で届く相手を比べ、説明や訂正ができる仕組みと、調べたい影響を選びましょう。",person:'lira',
+  endingAlt:"川辺の掲示台を囲み、二つの地区の住民と支援係が配り方を話し合っています。",
+  intro:"支援物資の受け取りを早く申し込んだ順にしたら、北と南で受け取れる割合が異なりました。誰に届くか、情報をどう守り、判定をどう見直せるかを相談します。",
+  lesson:"アルゴリズムの影響は、集団ごとの結果や、申請にたどり着ける条件で変わります。判定の理由と訂正の手段を用意し、個人の記録を守りながら、使う資源と結果を見直します。",
+  scenarios:[
+   {...scenario("対象者に届く割合をそろえる案で、何が変わりますか？",equitableAllocationAndAppealCases.allocation.choices,[equitableAllocationAndAppealCases.allocation.answer],"荷物84個を、受け取りの条件を満たす申請に配る"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-allocation"},
+   {...scenario("申請者が判定の理由を知って訂正を申し出られるようにするには、何を用意しますか？",equitableAllocationAndAppealCases.appeal.choices,[equitableAllocationAndAppealCases.appeal.answer],"対象から外れた人が、記録の訂正を申し出た"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-appeal"},
+   {...scenario("新しい配り方を続けるか決める前に、どの影響を確認しますか？",equitableAllocationAndAppealCases.impact.choices,[equitableAllocationAndAppealCases.impact.answer],"支援係は受取率と、会場に来る距離や配送料も見る"),operationTrial:"fpl-workshop-check-who-can-receive-supplies-and-challenge-a-decision-impact"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
