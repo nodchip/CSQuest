@@ -330,14 +330,16 @@
       }
     },
     "SF-Overview:学習成果:CS Core:6": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-sf-overview-layering.md",
-      "row_sha256": "5e08d18f219a4d5ff495da030a214d9d4d37dfec8e894d0a2b295a7291ad0273",
+      "row_sha256": "aca1052ff23f105f986a6ec6c94bcfe11ce339e44afdfb12a1c41b4ff8ac1619",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/read-recovery.js": "112aac26a769e1c3e7ed13a50de1f87830a703d5e6fe17c9a9e508fa122b5f03",
-        "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589"
+        "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589",
+        "src/workshop-requests-across-a-bridge.js": "d2974541516996a5c630ede038ed723a4d51637c0bdd26fdf04739778826a77b",
+        "tests/workshop-requests-across-a-bridge.test.js": "bb3311920f3a846c8a1d7f932bc1d5cc55c86239bf1ab476d2964dbc824b5f56"
       }
     },
     "SF-Reliability:学習成果:KA Core:5": {

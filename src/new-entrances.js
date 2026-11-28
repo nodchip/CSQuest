@@ -1,3 +1,4 @@
+import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
@@ -5613,6 +5614,16 @@ export const newEntrances={
    {...scenario("アプリ、言語処理系、OS、装置はどう協力しますか？",workshopLayersOfAToolTrials.layers.choices,[workshopLayersOfAToolTrials.layers.answer],"四つの層で担当する仕事を見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-layers"},
    {...sequence("係が台帳を開いてから、どんな順で依頼が伝わりますか？",workshopLayersOfAToolTrials.path.choices,workshopLayersOfAToolTrials.path.answer,"依頼する側を先に選びます。"),operationTrial:"fpl-workshop-layers-of-a-tool-path"},
    {...scenario("ライブラリや装置の内部が変わっても、いつ同じアプリを使えますか？",workshopLayersOfAToolTrials.replacements.choices,[workshopLayersOfAToolTrials.replacements.answer],"呼び出しの時と結果を受け取る時に何を約束したか見ます。"),operationTrial:"fpl-workshop-layers-of-a-tool-replacements"},
+  ]},
+ 'workshop-requests-across-a-bridge':{region:'workshop',title:"離れた橋の台帳に、通れる幅を問い合わせる",goal:"橋の名前を向こうへ渡し、返事や失敗を見分けよう。",person:'lira',
+  endingAlt:"工房から橋向こうの詰所へ問い合わせが届き、詰所の係が台帳を確かめて合図を返す。",
+  intro:"出発前に、荷車が北の橋を渡れる幅を知りたいそうです。橋の台帳を持っているのは向こうの詰所です。橋名を伝えて台帳を調べてもらい、正しい返事が来たか確かめてください。",
+  lesson:"遠隔手続き呼出し（RPC）は、通信の向こうにある手続きへ引数を渡して、結果やエラーを受け取る仕組みです。アプリはライブラリを通してOSの通信機能を使えます。返事のIDを要求と照合し、期限切れでは結果が未確認と伝えます。",
+  scenarios:[
+   {...scenario("橋の幅を持っている相手へ、どうやって調査を頼みますか？",workshopRequestsAcrossABridgeTrials.calls.choices,[workshopRequestsAcrossABridgeTrials.calls.answer],"相手に頼むことと、その返事の突き合わせ方を見ます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-calls"},
+   {...sequence("画面で橋を選んでから、どの順で返事を確かめますか？",workshopRequestsAcrossABridgeTrials.steps.choices,workshopRequestsAcrossABridgeTrials.steps.answer,"送る側と、台帳を持つ側の仕事を分けます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-steps"},
+   {...scenario("北の橋の返事を待つ間、違うIDやエラーが来たらどうしますか？",workshopRequestsAcrossABridgeTrials.handling.choices,[workshopRequestsAcrossABridgeTrials.handling.answer],"幅を確認できたときだけ、値を出せます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-handling"},
+   {...scenario("旅人に使ってもらう前に、どの場面を試しますか？",workshopRequestsAcrossABridgeTrials.ending.choices,[workshopRequestsAcrossABridgeTrials.ending.answer],"渡ってよいと判断できる場合と、まだ判断できない場合を調べます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-ending"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

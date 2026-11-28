@@ -1446,3 +1446,5 @@ SF-Overview:outcome:cs-core:2,workshop-sum-and-carry-gates,docs/workshop-sum-and
 SF-Overview:topic:cs-core:3,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
 SF-Overview:outcome:cs-core:3,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
 SF-Overview:outcome:cs-core:4,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
+SF-Overview:topic:cs-core:4,workshop-requests-across-a-bridge,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,docs/workshop-requests-across-a-bridge-audit.md
+SF-Overview:outcome:cs-core:6,workshop-requests-across-a-bridge,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,docs/workshop-requests-across-a-bridge-audit.md
