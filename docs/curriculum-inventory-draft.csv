@@ -1841,12 +1841,12 @@ GIT-SEP:トピック:KA Core:2e-ii,GIT,GIT-SEP,トピック,KA Core,2e-ii,正確
 GIT-SEP:トピック:KA Core:2f,GIT,GIT-SEP,トピック,KA Core,2f,健康情報などのプライバシー,検証済み,展示の調整に必要な設定と理由や病歴、保管、集計で個人を推定される場合を別に扱う,coverage-git-sep.md,17,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2g-i,GIT,GIT-SEP,トピック,KA Core,2g-i,偽画像,検証済み,生成や編集された画像の来歴・署名・事実の確認と、再現の明示を判断する,coverage-git-sep.md,18,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2g-ii,GIT,GIT-SEP,トピック,KA Core,2g-ii,肌色・髪型等による誤認識,検証済み,条件別の誤拒否率、全体平均、撮影条件の影響と原因の確認、救済を扱う,coverage-git-sep.md,19,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:3a,GIT,GIT-SEP,トピック,KA Core,3a,生成 AI の訓練画像と知的財産,部分,1267で架空の絵の作者・来歴と学習・公開の条件を確認。実際の権利や法域の分析は未評価。,coverage-git-sep.md,20,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:3b,GIT,GIT-SEP,トピック,KA Core,3b,生成画像と知的財産,部分,1267で元の絵に似た出力と記録された条件を分けて確認。実際の生成物の法的判断は未評価。,coverage-git-sep.md,21,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:3a,GIT,GIT-SEP,トピック,KA Core,3a,生成 AI の訓練画像と知的財産,検証済み,訓練に使う資料の来歴と、架空の許諾や閲覧条件の違いを判断する,coverage-git-sep.md,20,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:3b,GIT,GIT-SEP,トピック,KA Core,3b,生成画像と知的財産,検証済み,生成物の公開、似た出力、制作の記録と許諾を訓練時の条件と区別する,coverage-git-sep.md,21,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:4,GIT,GIT-SEP,トピック,KA Core,4,この分野の現在・過去の貢献者,未照合,対応例を要照合。,coverage-git-sep.md,22,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:1,GIT,GIT-SEP,学習成果,KA Core,1,位置タグに内在する安全性の問題,ゲーム内の代替評価を検証済み,公開で漏れる位置と時刻、古さや誤り、タグと権限の違いを複数の事例で選ぶ,coverage-git-sep.md,28,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,ゲーム内の代替評価を検証済み,代替・必要性・異議申立て・偏り・保管範囲を含む採否の案を選ぶ,coverage-git-sep.md,29,原典照合結果は監査記録参照
-GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,未照合,法域や条件を含む議論を要照合。,coverage-git-sep.md,30,原典照合結果は監査記録参照
+GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,ゲーム内の代替評価を検証済み,透かしと許可を混同せず、候補画像と出所・権利・利用範囲、生成時の判断を固定例に適用する,coverage-git-sep.md,30,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,検証済み,複数条件の標本と反射光路を区別し、重要度標本の重みを計算,coverage-git-shading.md,9,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,検証済み,光源からの記録と密度推定を分け、半径と面積から光量を比較,coverage-git-shading.md,10,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1c,GIT,GIT-Shading,トピック,KA Core,1c,双方向パストレーシング,検証済み,両側の部分経路、遮蔽、同じ光路での２方法の均衡重みを判定,coverage-git-shading.md,11,原典照合結果は監査記録参照

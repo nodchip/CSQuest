@@ -1,3 +1,4 @@
+import {artworkPermissionAndWatermark} from "./workshop-separate-permissions-for-training-images-from-publication-of-generated-images.js";
 import {imageProcessingErrorDifferences} from "./workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause.js";
 import {imageProvenanceVerification} from "./workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim.js";
 import {personalPreferencesPrivacy} from "./workshop-offer-a-quiet-mode-without-demanding-private-health-records.js";
@@ -12013,6 +12014,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ人だと分かっている写真の組で、各条件の見落としは何%ですか？",imageProcessingErrorDifferences.rates.choices,[imageProcessingErrorDifferences.rates.answer],"同じ人の二枚の画像が一致するか調べた架空の記録"),operationTrial:"fpl-workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause-rates"},
    {...scenario("照明と見た目の条件が重なっています。次に何を確かめますか？",imageProcessingErrorDifferences.causes.choices,[imageProcessingErrorDifferences.causes.answer],"条件乙には、写真に写る条件の違いが重なっていた"),operationTrial:"fpl-workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause-causes"},
+  ]},
+ 'workshop-separate-permissions-for-training-images-from-publication-of-generated-images':{region:'workshop',title:"学ぶ絵の出所と、できた絵を公開できる条件を確かめよう",goal:"訓練に使う資料の来歴と許可を確認し、生成した絵は別に公開の条件を調べます。",person:'lira',
+  endingAlt:"工房で絵についた作者の印と、その絵を使える条件の記録を照合する",
+  intro:"工房は絵から模様を学ぶ試作をし、新しい絵を公開する案を考えています。作品についた作者の印と、実際に許された用途を確かめます。",
+  lesson:"生成AIの知的財産を考えるときは、学習用画像の出所と利用の条件、生成画像を使う条件を分けます。透かしは出所の手がかりになっても、使用できる範囲はそれだけでは決まりません。生成した絵の制作の記録、既存の作品との関係、公開する条件を調べます。",
+  scenarios:[
+   {...scenario("作者の透かし、許可、出所の不明な絵で、何を確かめますか？",artworkPermissionAndWatermark.training.choices,[artworkPermissionAndWatermark.training.answer],"工房が生成AIの学習用に絵を集める"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-training"},
+   {...scenario("生成した絵を公開するとき、訓練時に確認した記録のほかに何を調べますか？",artworkPermissionAndWatermark.publication.choices,[artworkPermissionAndWatermark.publication.answer],"学習に使ったあと、生成画像を展示する"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-publication"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
