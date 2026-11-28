@@ -3206,7 +3206,7 @@ SEC-Forensics:学習成果:KA Core:12,SEC,SEC-Forensics,学習成果,KA Core,12,
 SEC-Foundations:トピック:CS Core:1,SEC,SEC-Foundations,トピック,CS Core,1,機密性・完全性・可用性、リスク、システム・攻撃者・利用者の視点,検証済み,データの流れから３性質と利用者への影響を確認し、修正の順を選ぶ,coverage-sec-foundations.md,9,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:2,SEC,SEC-Foundations,トピック,CS Core,2,認証・認可とアクセス制御,検証済み,本人確認の成否と、役割ごとの閲覧・更新の許可を区別する。役割が変わった場合も判断する。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,10,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,3,脆弱性・脅威・攻撃面・攻撃経路,検証済み,接点、設定の弱さ、影響、守る条件を区別,coverage-sec-foundations.md,11,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,部分,492で単一・複数・共有送信元と回数制限の固定例。実通信と一般の防御は未評価。,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,検証済み,観測済みの単一・分散由来の負荷と共有回線を比較し、飽和点ごとの対応を選ぶ,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,部分,関所で最小権限と安全な既定値の設計を試す。公開設計・多層防御・ゼロトラストの体系的な適用は未評価。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,13,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,部分,328で対策枠と架空の影響点、916で復旧の可用性と第三者の受付を比較。実際の性能・プライバシー・費用を含む評価は未対応。,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:7,SEC,SEC-Foundations,トピック,CS Core,7,AI が防御・攻撃に与える影響,部分,495で学習札の細工と入力変更、496で多数決の固定例を操作。実際の攻防や AI を使った攻撃能力の一般評価は未対応。,coverage-sec-foundations.md,15,原典照合結果は監査記録参照

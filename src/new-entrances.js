@@ -1,3 +1,4 @@
+import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
 import {ferryManifestThreatReview} from "./workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js";
 import {compareModelCheckingWithConstraintSolving} from "./workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three.js";
 import {formalVerificationVersusExampleAndGeneratedTests} from "./workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests.js";
@@ -13734,6 +13735,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("公開した日程と受付の名簿について、何を守りますか？",ferryManifestThreatReview.observe.choices,[ferryManifestThreatReview.observe.answer],"守る記録と役割"),operationTrial:"fpl-workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-observe"},
    {...scenario("一つだけ先に直せるとしたら、どこを保護しますか？",ferryManifestThreatReview.review.choices,[ferryManifestThreatReview.review.answer],"境界と影響の見積り"),operationTrial:"fpl-workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-review"},
+  ]},
+ 'workshop-keep-the-ferry-desk-available-during-an-overload':{region:'workshop',title:"急に混んだ受付を調べ、旅人が出航の知らせを読めるようにしよう",goal:"混雑の範囲を読み、止まった受付を復旧する手順を選びます。",person:'lira',
+  endingAlt:"港の受付が返事をしなくなりました。混み始めた時と、どの窓口まで届いたかが帳面に残っています。",
+  intro:"港の受付が返事をしなくなりました。混み始めた時と、どの窓口まで届いたかが帳面に残っています。",
+  lesson:"サービス妨害は可用性に影響します。送信元の分布と詰まった場所を観測し、提供元との連携、代替経路、正当な利用の維持を組み合わせて復旧します。",
+  scenarios:[
+   {...scenario("二つの日の帳面から何が分かりますか？",ferryDeskAvailability.observe.choices,[ferryDeskAvailability.observe.answer],"同じ停止に見える二つの日"),operationTrial:"fpl-workshop-keep-the-ferry-desk-available-during-an-overload-observe"},
+   {...scenario("手前の回線が埋まった場合は、どの対策が届きますか？",ferryDeskAvailability.review.choices,[ferryDeskAvailability.review.answer],"守る場所と復旧手順"),operationTrial:"fpl-workshop-keep-the-ferry-desk-available-during-an-overload-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
