@@ -1,3 +1,4 @@
+import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
 import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
 import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
 import {workshopSendTheSameOrderWithoutDoublingItTrials} from "./workshop-send-the-same-order-without-doubling-it.js";
@@ -6736,6 +6737,16 @@ export const newEntrances={
    {...scenario("書庫が止まった時点から、どこまでの変更を使えますか？",workshopCheckTheCatalogBeforeReopeningTrials.order.choices,[workshopCheckTheCatalogBeforeReopeningTrials.order.answer],"変更を書きかけた状態と確定した状態を見ます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-order"},
    {...scenario("ジャーナルとログ構造は、復旧でどんな記録を使いますか？",workshopCheckTheCatalogBeforeReopeningTrials.log.choices,[workshopCheckTheCatalogBeforeReopeningTrials.log.answer],"戻す記録と、戻した後に調べる構造を比べます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-log"},
    {...scenario("書庫を開き直す前に、どんな条件で確認しますか？",workshopCheckTheCatalogBeforeReopeningTrials.recover.choices,[workshopCheckTheCatalogBeforeReopeningTrials.recover.answer],"書込み中の台帳と、復元した記録を使う仕事を考えます。"),operationTrial:"fpl-workshop-check-the-catalog-before-reopening-recover"},
+  ]},
+ 'workshop-restore-the-record-and-resume-safely':{region:'workshop',title:"記録を揃えて戻し、道具を動かせる状態を確かめる",goal:"取引の復旧と、危険のある作業を止める条件を区別しよう。",person:'lira',
+  endingAlt:"工房で仲間が台帳を復元し、機械は止めたまま状態を確かめている。",
+  intro:"工房で一つの予約を記録する途中に、作業が止まりました。設備も動きを確認できなくなっています。記録を正しい組へ戻し、道具は安全に動かせることを確かめてから再開しましょう。",
+  lesson:"データベースでは関連する更新を一つのまとまりとして確定し、中断しても途中の組を残さないようにします。安全を重視する装置では、記録を戻した後でも安全が確認できるまで動かさない場合があります。停止を早く知ることと、遅い正常処理を止めないことも比較します。",
+  scenarios:[
+   {...scenario("空きが減り、予約が増える更新が途中で止まったら、再開後に何が残りますか？",workshopRestoreTheRecordAndResumeSafelyTrials.database.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.database.answer],"確定の前と後を比べます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-database"},
+   {...scenario("装置から返事がない場合、何を確かめてから再開しますか？",workshopRestoreTheRecordAndResumeSafelyTrials.safe.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.safe.answer],"データが正しいことと、設備の状態が安全なことを分けます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-safe"},
+   {...scenario("異常と判断するまでに3刻か5刻待つと、どんな違いが起きますか？",workshopRestoreTheRecordAndResumeSafelyTrials.watch.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.watch.answer],"正常でも返事が4刻かかる場合を見ます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-watch"},
+   {...scenario("台帳と安全を重視する道具に必要な試験は何ですか？",workshopRestoreTheRecordAndResumeSafelyTrials.difference.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.difference.answer],"それぞれが守る状態と、異常後に確認することを見ます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-difference"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

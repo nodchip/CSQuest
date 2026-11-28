@@ -2459,13 +2459,13 @@ OS-Faults:トピック:Non-core:4,OS,OS-Faults,トピック,Non-core,4,障害耐
 OS-Faults:トピック:Non-core:5,OS,OS-Faults,トピック,Non-core,5,誤り検出・訂正、RAM の検査,検証済み,パリティ、SECDED、巡回点検の時期、訂正可能と不能の報告、既知のパターンでのRAM検査を区別する。,coverage-os-faults.md,13,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:6,OS,OS-Faults,トピック,Non-core,6,ファイルシステムの整合性検査と復旧,検証済み,ファイルの参照を空きの一覧と照合し、未参照・二重割当て・使用中の空き印を見つけ、復旧後に内容を確認する。,coverage-os-faults.md,14,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:7,OS,OS-Faults,トピック,Non-core,7,ジャーナリングとログ構造ファイルシステム,検証済み,確定した更新の再適用と、追記された本文・配置をチェックポイントなどから戻す場合を比較する。,coverage-os-faults.md,15,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:8,OS,OS-Faults,トピック,Non-core,8,データベース・安全重視システムでの利用,部分,136で単一送金の復旧、395で遮蔽時の停止を別々に体験。安全重視システム全般での障害耐性は未評価。,coverage-os-faults.md,16,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:8,OS,OS-Faults,トピック,Non-core,8,データベース・安全重視システムでの利用,検証済み,確定前後で戻る取引と、安全を確認できない場合に動かさない条件、監視の時間の選び方を比較する。,coverage-os-faults.md,16,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:9,OS,OS-Faults,トピック,Non-core,9,OS の検出・復旧・再起動と OS 自身のサービスへの利用,部分,752で装置の期限切れ後の再試行、759で進捗監視と再起動開始。再起動後の復旧や OS 全体は未評価。,coverage-os-faults.md,17,原典照合結果は監査記録参照
 OS-Faults:学習成果:KA Core:1,OS,OS-Faults,学習成果,KA Core,1,OS が信頼性・可用性・障害耐性を支援する方法を説明,ゲーム内の代替評価を検証済み,異常の検出、障害の分離、処理の再開、保存状態の復元と、影響する指標を選ぶ。,coverage-os-faults.md,23,原典照合結果は監査記録参照
 OS-Faults:学習成果:KA Core:2,OS,OS-Faults,学習成果,KA Core,2,OS の障害耐性の幅広い実現方法を説明,ゲーム内の代替評価を検証済み,装置の故障検出、複製やパリティ、再構成と記録の変更前の版を保存する方法を区別する。,coverage-os-faults.md,24,原典照合結果は監査記録参照
 OS-Faults:学習成果:KA Core:3,OS,OS-Faults,学習成果,KA Core,3,障害後に OS が動作を継続する方法を説明,部分,736で保存済み記録による復旧、752で装置の復旧または失敗報告。OS サービス継続全般は未評価。,coverage-os-faults.md,25,原典照合結果は監査記録参照
 OS-Faults:学習成果:KA Core:4,OS,OS-Faults,学習成果,KA Core,4,障害耐性と性能・柔軟性の兼ね合いを説明,ゲーム内の代替評価を検証済み,使用可能な容量、書込む費用、故障中の復元の負荷、故障台数に合わせ手法を選ぶ。,coverage-os-faults.md,26,原典照合結果は監査記録参照
-OS-Faults:学習成果:Non-core:5,OS,OS-Faults,学習成果,Non-core,5,OS の障害耐性の課題と機構を詳述,部分,736・752で特定の記録・再試行を操作。実 OS の詳細と自由記述は未評価。,coverage-os-faults.md,27,原典照合結果は監査記録参照
+OS-Faults:学習成果:Non-core:5,OS,OS-Faults,学習成果,Non-core,5,OS の障害耐性の課題と機構を詳述,ゲーム内の代替評価を検証済み,状態の確定と復旧、故障検出と誤検出、停止時の保護、復旧後に試す条件を別々に選ぶ。,coverage-os-faults.md,27,原典照合結果は監査記録参照
 OS-Files:トピック:KA Core:1,OS,OS-Files,トピック,KA Core,1,ファイルの内容、メタデータ、操作、アクセスモード,検証済み,内容、ファイルの大きさ・時刻・識別子、名前の変更、読み取り・追記・切詰め・排他的な作成を区別する。,coverage-os-files.md,9,原典照合結果は監査記録参照
 OS-Files:トピック:KA Core:2,OS,OS-Files,トピック,KA Core,2,マウント,検証済み,接続点での名前解決、つないだ先の表示、先に開いた参照、取り外しを区別する。,coverage-os-files.md,10,原典照合結果は監査記録参照
 OS-Files:トピック:KA Core:3,OS,OS-Files,トピック,KA Core,3,ファイルのアクセス制御,検証済み,親への探索および名前変更の許可、本文への読み書き、対象のACLや主体の役割を区別する。,coverage-os-files.md,11,原典照合結果は監査記録参照
