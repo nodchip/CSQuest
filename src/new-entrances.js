@@ -1,3 +1,4 @@
+import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
 import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
 import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
 import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
@@ -13959,6 +13960,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("Cの確認を残す動作を、Rustではどのように組みますか？",safeRustShelfRewrite.observe.choices,[safeRustShelfRewrite.observe.answer],"棚は３つ、棚番号は０から始まる"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe"},
    {...scenario("新しい部品で値を取れることが確認できたとき、何がまだ必要ですか？",safeRustShelfRewrite.review.choices,[safeRustShelfRewrite.review.answer],"両実装で照合する結果"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-review"},
+  ]},
+ 'workshop-check-the-size-of-a-bounded-receipt-before-reserving-space':{region:'workshop',title:"伝票の大きさを先に確かめ、記入欄の外に書かないようにしよう",goal:"演算の前と書く直前の両方で、守る範囲を確かめます。",person:'lira',
+  endingAlt:"工房の伝票には一件８字を書き、表紙４字を足します。印刷に使える欄は64字までで、件数を書いた札は別の窓口から届きます。",
+  intro:"工房の伝票には一件８字を書き、表紙４字を足します。印刷に使える欄は64字までで、件数を書いた札は別の窓口から届きます。",
+  lesson:"整数の演算が表せる範囲と、書込みが届いてよい領域は別です。長さを検査して計算し、確保した長さを超えない操作を選びます。",
+  scenarios:[
+   {...scenario("64字の領域に収まる件数はいくつまでですか？",checkedReceiptSize.observe.choices,[checkedReceiptSize.observe.answer],"表紙４字、各件８字"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-observe"},
+   {...scenario("長さを確保した後、書くときは何を確認しますか？",checkedReceiptSize.review.choices,[checkedReceiptSize.review.answer],"長さと書く位置"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
