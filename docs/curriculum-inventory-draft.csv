@@ -3643,7 +3643,7 @@ SPD-Game:トピック:KA Core:5a,SPD,SPD-Game,トピック,KA Core,5a,ゲーム�
 SPD-Game:トピック:KA Core:5b,SPD,SPD-Game,トピック,KA Core,5b,利用者中心の設計・反復,検証済み,参加者の観察、仮説と試作、改善、アルファ・ベータで確認する範囲や運用の意見を選ぶ,coverage-spd-game.md,25,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5c,SPD,SPD-Game,トピック,KA Core,5c,ゲームのジャンル,検証済み,探索や物語、役割、即時の操作、計画と対戦等を、主な行動や目的から比較,coverage-spd-game.md,26,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5d,SPD,SPD-Game,トピック,KA Core,5d,遊び手の多様性と分類,検証済み,分類は傾向を考える補助とし、操作、環境、好み、多様な参加者を重ねて捉える,coverage-spd-game.md,27,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:5e,SPD,SPD-Game,トピック,KA Core,5e,娯楽以外へのゲーム技術,未照合,教育等での活用の学習体験を確認する必要がある。,coverage-spd-game.md,28,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:5e,SPD,SPD-Game,トピック,KA Core,5e,娯楽以外へのゲーム技術,検証済み,学習や訓練、表現の用途、道の推測と模型からの学び、楽しさと評価を区別,coverage-spd-game.md,28,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:1,SPD,SPD-Game,学習成果,KA Core,1,汎用 GPU アーキテクチャの特性,ゲーム内の代替評価を検証済み,独立な大数の処理、グループと分岐、演算の速さと読み書きの帯域を選択,coverage-spd-game.md,34,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:2,SPD,SPD-Game,学習成果,KA Core,2,即時方式の描画パイプライン,ゲーム内の代替評価を検証済み,頂点、図形の組立てと範囲の処理、ラスタライズ、フラグメント、奥行きと画面への合成を並べる,coverage-spd-game.md,35,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:3,SPD,SPD-Game,学習成果,KA Core,3,指定プラットフォームの制約,ゲーム内の代替評価を検証済み,架空の携帯と遠隔配信条件で、素材の容量、入力、通信、処理を選ぶ,coverage-spd-game.md,36,原典照合結果は監査記録参照
@@ -3658,7 +3658,7 @@ SPD-Game:学習成果:KA Core:11,SPD,SPD-Game,学習成果,KA Core,11,プラッ�
 SPD-Game:学習成果:KA Core:12,SPD,SPD-Game,学習成果,KA Core,12,ジャンル・機器に合う開発道具を推薦,ゲーム内の代替評価を検証済み,物語中心と３Ｄ物理中心の二例で、試作の仕組み・検査の道具・配布と権利を選ぶ,coverage-spd-game.md,45,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:13,SPD,SPD-Game,学習成果,KA Core,13,クロスプラットフォームの課題,ゲーム内の代替評価を検証済み,同じゲーム状態と保存、描画の刻み、入力、素材・文字、性能と互換性の移植試験を対応,coverage-spd-game.md,46,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:14,SPD,SPD-Game,学習成果,KA Core,14,ゲーム画面のアクセシビリティ改善,ゲーム内の代替評価を検証済み,色と文字・形、入力の代替、時間と速度、明確なフォーカスを場面ごとに選択,coverage-spd-game.md,47,原典照合結果は監査記録参照
-SPD-Game:学習成果:KA Core:15,SPD,SPD-Game,学習成果,KA Core,15,新しいプラットフォームを用いた遊びの創作,未照合,実機での創作は未評価。,coverage-spd-game.md,48,原典照合結果は監査記録参照
+SPD-Game:学習成果:KA Core:15,SPD,SPD-Game,学習成果,KA Core,15,新しいプラットフォームを用いた遊びの創作,ゲーム内の代替評価を検証済み,重ねて見る案、役割を交換する遊び、非カメラの代替、検証と振り返りを部品から組む,coverage-spd-game.md,48,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1a,SPD,SPD-Interactive,トピック,Non-core,1a,データ分析プラットフォームとノートブック,部分,357 の３頁と保持状態の固定模型。実ツールやデータ取込みは未評価。,coverage-spd-interactive.md,9,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1b-本体,SPD,SPD-Interactive,トピック,Non-core,1b-本体,クラウド SQL・データ分析基盤,未照合,クラウド基盤自体の操作・設計は未確認。子項目とは別の固有内容として記録。,coverage-spd-interactive.md,10,原典照合結果は監査記録参照・番号を要確認
 SPD-Interactive:トピック:Non-core:1b-i,SPD,SPD-Interactive,トピック,Non-core,1b-i,Spark 等の分散処理,部分,1192で Spark RDD の変換・アクションとキー別シャッフルを固定模型で操作。実クラスターや実運用は未評価。,coverage-spd-interactive.md,11,原典照合結果は監査記録参照

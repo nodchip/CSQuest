@@ -1,3 +1,4 @@
+import {frontierPlatformLearningPlay} from "./workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules.js";
 import {portableGameVerification} from "./workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform.js";
 import {gameGenreChoices} from "./workshop-classify-game-genres-by-their-dominant-actions-and-player-goals.js";
 import {gameAudienceAndAccessibleIteration} from "./workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js";
@@ -15108,6 +15109,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一方の描画回数が少ないとき、同じ遊びを保つには何を確認しますか？",portableGameVerification.observe.choices,[portableGameVerification.observe.answer],"共通にするものと機器ごとのもの"),operationTrial:"fpl-workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform-observe"},
    {...scenario("翻訳で文字が長くなり、以前の保存も開く必要があります。どんな試験ですか？",portableGameVerification.review.choices,[portableGameVerification.review.answer],"移すときの境界"),operationTrial:"fpl-workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform-review"},
+  ]},
+ 'workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules':{region:'workshop',title:"場の特徴を使い、協力して水の行き先を見つける遊びを組み立てよう",goal:"新しい入力や見せ方を使い、何を学んだか、誰でも同じ目的を楽しめるか試します。",person:'lira',
+  endingAlt:"工房は、水の流れがどこへ向かうかを学ぶ遊びを考えます。一人が目印を置き、もう一人が水の道を選びます。画面に地図を重ねる方法や、札だけで進む方法を選べます。",
+  intro:"工房は、水の流れがどこへ向かうかを学ぶ遊びを考えます。一人が目印を置き、もう一人が水の道を選びます。画面に地図を重ねる方法や、札だけで進む方法を選べます。",
+  lesson:"ゲーム技術は学習や訓練、表現にも使えます。装置の特徴を遊びの役割と学ぶ目的に合わせ、操作できる代替と、学びを確かめる方法を組み合わせます。",
+  scenarios:[
+   {...scenario("水が通る道を、旅人が自分で確かめられる仕掛けはどれですか？",frontierPlatformLearningPlay.observe.choices,[frontierPlatformLearningPlay.observe.answer],"新しい道具と遊びの関係"),operationTrial:"fpl-workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-observe"},
+   {...scenario("早い人が点をたくさん取りました。水の流れを学んだかはどう調べますか？",frontierPlatformLearningPlay.review.choices,[frontierPlatformLearningPlay.review.answer],"楽しいこと、学んだこと"),operationTrial:"fpl-workshop-combine-a-new-platform-affordance-with-accessible-cooperative-learning-rules-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
