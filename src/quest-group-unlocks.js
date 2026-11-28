@@ -128,7 +128,8 @@ const chains={
   ['curriculum-git-sep'],
   ['curriculum-hci-user'],
   ['curriculum-hci-accountability'],
-  ['curriculum-hci-accessibility']
+  ['curriculum-hci-accessibility'],
+  ['curriculum-hci-evaluation']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

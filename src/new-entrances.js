@@ -1,3 +1,4 @@
+import {checkResearchReviewBeforeRecruiting} from "./workshop-check-the-rules-before-recruiting-travelers-for-a-study.js";
 import {estimateInclusiveDesignReturn} from "./workshop-calculate-the-cost-and-benefits-of-more-accessible-directions.js";
 import {historicalDesignBiasEvidence} from "./workshop-trace-historical-exclusion-to-choices-in-data-and-media-design.js";
 import {planParticipatoryGateControlResearch} from "./workshop-plan-user-research-and-co-design-a-gate-grip.js";
@@ -12366,6 +12367,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三年での費用と節約を同じ期間で比べると、単純な投資対効果はどの程度ですか？",estimateInclusiveDesignReturn.observe.choices,[estimateInclusiveDesignReturn.observe.answer],"固定の３年の見積もり"),operationTrial:"fpl-workshop-calculate-the-cost-and-benefits-of-more-accessible-directions-observe"},
    {...scenario("見積もりが外れた場合や、計算に入らない利点をどう扱いますか？",estimateInclusiveDesignReturn.review.choices,[estimateInclusiveDesignReturn.review.answer],"見積もりが変わった場合"),operationTrial:"fpl-workshop-calculate-the-cost-and-benefits-of-more-accessible-directions-review"},
+  ]},
+ 'workshop-check-the-rules-before-recruiting-travelers-for-a-study':{region:'workshop',title:"旅人を調査に招く前に、研究の審査が必要か確認しよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"研究工房は初めて来た旅人に二種類の札を試してもらいます。工房の規則では、募集する前に審査の要否を窓口が判定します。",
+  intro:"研究工房は初めて来た旅人に二種類の札を試してもらいます。工房の規則では、募集する前に審査の要否を窓口が判定します。",
+  lesson:"利用者を対象に研究する場合は、所属先や適用される制度で審査の要否を先に確かめます。必要な承認と協力者本人の選択は別です。調査の目的、記録や共有を変えるときも、始める前に必要な手続を確認します。",
+  scenarios:[
+   {...scenario("この工房では、募集前に誰に何を確認しますか？",checkResearchReviewBeforeRecruiting.observe.choices,[checkResearchReviewBeforeRecruiting.observe.answer],"記録を始める前の手続"),operationTrial:"fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-observe"},
+   {...scenario("録音を追加すると、何を再確認しますか？",checkResearchReviewBeforeRecruiting.review.choices,[checkResearchReviewBeforeRecruiting.review.answer],"承認後の予定変更"),operationTrial:"fpl-workshop-check-the-rules-before-recruiting-travelers-for-a-study-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

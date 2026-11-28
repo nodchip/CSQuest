@@ -2052,7 +2052,7 @@ HCI-Design:学習成果:Non-core:8,HCI,HCI-Design,学習成果,Non-core,8,VR・A
 HCI-Evaluation:トピック:CS Core:1,HCI,HCI-Evaluation,トピック,CS Core,1,利用者と行う評価の方法,部分,評価の目的・対象・倫理承認は子を参照。一般の評価計画と実施は未評価。,coverage-hci-evaluation.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:CS Core:1a,HCI,HCI-Evaluation,トピック,CS Core,1a,形成的・総括的評価,部分,60 で改善のための観察と評価の違いを提示。実利用者や総括的評価は未評価。,coverage-hci-evaluation.md,10,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:CS Core:1b,HCI,HCI-Evaluation,トピック,CS Core,1b,有用性、効率、学習しやすさ、満足度、感情等,検証済み,案内の有用性、達成、所要時間、別の道での再試行、満足度と不安を評価の観点に分ける。,coverage-hci-evaluation.md,11,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:CS Core:1c,HCI,HCI-Evaluation,トピック,CS Core,1c,利用者研究前の倫理承認要件,部分,532 で架空の同意範囲と保存期限を比較。実際の倫理審査・承認要件の適用は未評価。,coverage-hci-evaluation.md,12,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:CS Core:1c,HCI,HCI-Evaluation,トピック,CS Core,1c,利用者研究前の倫理承認要件,検証済み,募集前の要否判断・承認・参加者の選択・計画変更を分離,coverage-hci-evaluation.md,12,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2,HCI,HCI-Evaluation,トピック,KA Core,2,利用者と行う評価の方法,部分,質的・量的・混合的方法や課題は子を参照。実利用者の評価は未実施。,coverage-hci-evaluation.md,13,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:KA Core:2a,HCI,HCI-Evaluation,トピック,KA Core,2a,質的な分類とテーマ分析,検証済み,発言と推測を分け、一つの発言に二つの分類を付ける。共通の意味をテーマにし、別の経験で範囲を見直す。,coverage-hci-evaluation.md,14,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:2b,HCI,HCI-Evaluation,トピック,KA Core,2b,量的方法と統計検定,検証済み,均等に割り当てた二群で時間内の達成を比べ、924通りの割当のうち今回以上の差になる74件を集計する。,coverage-hci-evaluation.md,15,原典照合結果は監査記録参照
