@@ -1,3 +1,4 @@
+import {traceRequirementsToFerryDesignAndTests} from "./workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests.js";
 import {tripApiDataStructuresAndPersistentIndex} from "./workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.js";
 import {designModelsForFerryReservations} from "./workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation.js";
 import {apiActionableErrorsAndReliableRecovery} from "./workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js";
@@ -13086,6 +13087,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの呼び出しを用意するにはどんな記録と索引を使いますか？",tripApiDataStructuresAndPersistentIndex.observe.choices,[tripApiDataStructuresAndPersistentIndex.observe.answer],"APIで使う二つの読み方"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-observe"},
    {...scenario("SQLiteで出た計画と、閉じて開き直した結果から何が分かりますか？",tripApiDataStructuresAndPersistentIndex.review.choices,[tripApiDataStructuresAndPersistentIndex.review.answer],"SQLiteの短い記録で比較"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-review"},
+  ]},
+ 'workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests':{region:'workshop',title:"要件と設計と試験を並べ、確かめていない経路を見つけよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"船の受付を動かせるようにしました。全部動くと考える前に、どの設計と試験が、何の約束を裏付けているか確認します。",
+  intro:"船の受付を動かせるようにしました。全部動くと考える前に、どの設計と試験が、何の約束を裏付けているか確認します。",
+  lesson:"要件の追跡では、一つの用件に対応する設計、実装、試験とその結果をつなぎます。設計で満たすと判断したことと、動作を確かめたことを分け、未確認の経路や次の変更を明示します。",
+  scenarios:[
+   {...scenario("要件ごとに、設計と試験の根拠がそろっているかをどう判断しますか？",traceRequirementsToFerryDesignAndTests.observe.choices,[traceRequirementsToFerryDesignAndTests.observe.answer],"要件、設計と試験の対応"),operationTrial:"fpl-workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests-observe"},
+   {...scenario("残っている試験と設計をどう補い、変更した版へつなげますか？",traceRequirementsToFerryDesignAndTests.review.choices,[traceRequirementsToFerryDesignAndTests.review.answer],"受け渡しまでにすること"),operationTrial:"fpl-workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
