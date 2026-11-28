@@ -1,3 +1,4 @@
+import {coDesignAccessibleDetourForCommunity} from "./workshop-co-design-an-accessible-detour-with-people-using-different-tools.js";
 import {reservationServiceOwnershipAndImpact} from "./workshop-design-a-reservation-system-with-visible-ownership-and-community-impact.js";
 import {integratedHumanCenteredRouteProject} from "./workshop-integrate-traveler-feedback-and-testing-into-a-route-project.js";
 import {routeVoiceInterfaceClarification} from "./workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback.js";
@@ -12654,6 +12655,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの予約経路の記録や修正を、どのように設計しますか？",reservationServiceOwnershipAndImpact.observe.choices,[reservationServiceOwnershipAndImpact.observe.answer],"予約に関わる人と道具"),operationTrial:"fpl-workshop-design-a-reservation-system-with-visible-ownership-and-community-impact-observe"},
    {...scenario("予約が増えたという結果のほか、何を誰に説明しますか？",reservationServiceOwnershipAndImpact.review.choices,[reservationServiceOwnershipAndImpact.review.answer],"見つかった社会的な影響"),operationTrial:"fpl-workshop-design-a-reservation-system-with-visible-ownership-and-community-impact-review"},
+  ]},
+ 'workshop-co-design-an-accessible-detour-with-people-using-different-tools':{region:'workshop',title:"道具や伝え方が異なる人と、迂回の案内を一緒に作ろう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"道が閉じたとき、旅人が次にどう動くかを案内します。工房は作る場所と時間を工夫し、異なる方法で案を使う人に参加してもらいます。",
+  intro:"道が閉じたとき、旅人が次にどう動くかを案内します。工房は作る場所と時間を工夫し、異なる方法で案を使う人に参加してもらいます。",
+  lesson:"アクセシビリティの検証では、使う情報や操作を別の方法でも利用できるかを確かめます。包摂的な参加型設計では、当事者が問題、案、評価、次の判断に関われるように、参加の障壁も調べて取り除きます。",
+  scenarios:[
+   {...scenario("誰が、どの方法で設計の課題や試作品に関われますか？",coDesignAccessibleDetourForCommunity.observe.choices,[coDesignAccessibleDetourForCommunity.observe.answer],"参加者が使う情報と操作"),operationTrial:"fpl-workshop-co-design-an-accessible-detour-with-people-using-different-tools-observe"},
+   {...scenario("どの段階で使う人と案を決めたり評価したりしますか？",coDesignAccessibleDetourForCommunity.review.choices,[coDesignAccessibleDetourForCommunity.review.answer],"案を試す人の役割"),operationTrial:"fpl-workshop-co-design-an-accessible-detour-with-people-using-different-tools-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
