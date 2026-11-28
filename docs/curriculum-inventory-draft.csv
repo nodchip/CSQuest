@@ -2078,7 +2078,7 @@ HCI-Evaluation:トピック:KA Core:4g,HCI,HCI-Evaluation,トピック,KA Core,4
 HCI-Evaluation:トピック:Non-core:5,HCI,HCI-Evaluation,トピック,Non-core,5,量的分析の方法と道具,部分,統計道具・可視化・検定・効果量は子を参照。実ツールや一般的な分析は未評価。,coverage-hci-evaluation.md,35,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:Non-core:5a,HCI,HCI-Evaluation,トピック,Non-core,5a,統計パッケージ,検証済み,SciPy の ttest_rel と信頼区間を６組で算出し、操作中に検定を選んで出力を解釈,coverage-hci-evaluation.md,36,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5b,HCI,HCI-Evaluation,トピック,Non-core,5b,可視化ツール,検証済み,実際の点の図で固定の6組と7組を切り替え、共通軸と表で確認,coverage-hci-evaluation.md,37,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:Non-core:5c,HCI,HCI-Evaluation,トピック,Non-core,5c,各種統計検定,部分,529 は４組の置換検定と対応のある t 検定。その他の検定と一般の選択は未評価。,coverage-hci-evaluation.md,38,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:Non-core:5c,HCI,HCI-Evaluation,トピック,Non-core,5c,各種統計検定,検証済み,SciPyの両側 ttest_rel・ttest_ind と fisher_exact の３計算を比較,coverage-hci-evaluation.md,38,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5d,HCI,HCI-Evaluation,トピック,Non-core,5d,データ探索、視覚分析、効果量,検証済み,離れた値、平均・中央値・dz を比較し、除外の根拠を記録,coverage-hci-evaluation.md,39,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:6,HCI,HCI-Evaluation,トピック,Non-core,6,データ管理,部分,保存・共有・機微性・識別可能性は子を参照。実データの管理は未評価。,coverage-hci-evaluation.md,40,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:Non-core:6a,HCI,HCI-Evaluation,トピック,Non-core,6a,データの保存・共有,部分,532 は架空の同意範囲と保存期限。実データの管理は未評価。,coverage-hci-evaluation.md,41,原典照合結果は監査記録参照

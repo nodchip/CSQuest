@@ -1,3 +1,4 @@
+import {chooseAmongThreeStatisticalTests} from "./workshop-choose-tests-for-paired-independent-and-small-count-research.js";
 import {routeTimeDotPlotAndEffectSizes} from "./workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes.js";
 import {pairedRouteTimeStatistics} from "./workshop-verify-paired-route-times-with-a-real-statistics-package.js";
 import {evaluateBroaderRouteSystemEffects} from "./workshop-compare-broad-side-effects-before-choosing-a-route-notice-system.js";
@@ -12438,6 +12439,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("七人目を点の図に加えると、平均や効果の大きさはどう変わりますか？",routeTimeDotPlotAndEffectSizes.observe.choices,[routeTimeDotPlotAndEffectSizes.observe.answer],"同じ旅人の『従来 − 変更後』の差"),operationTrial:"fpl-workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-observe"},
    {...scenario("数字の変化をどう説明し、どんな記録を残しますか？",routeTimeDotPlotAndEffectSizes.review.choices,[routeTimeDotPlotAndEffectSizes.review.answer],"別の資料にも残すもの"),operationTrial:"fpl-workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-review"},
+  ]},
+ 'workshop-choose-tests-for-paired-independent-and-small-count-research':{region:'workshop',title:"同じ人の差、別々の人の時間、少人数の割合に合う検定を選ぼう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"工房から三種類の研究の記録が届きました。測った対象を確認し、検定と結果を組み合わせます。",
+  intro:"工房から三種類の研究の記録が届きました。測った対象を確認し、検定と結果を組み合わせます。",
+  lesson:"検定は研究の設計、測定の種類、仮定に合わせて選びます。対応あり t 検定、Welch の t 検定、Fisher の正確検定は違う問いを扱います。結果は効果の大きさと区間にも照らし、判断できる範囲を記録します。",
+  scenarios:[
+   {...scenario("目的と観測方法から、どの検定の組合せを選びますか？",chooseAmongThreeStatisticalTests.observe.choices,[chooseAmongThreeStatisticalTests.observe.answer],"最初の試行で測ったもの"),operationTrial:"fpl-workshop-choose-tests-for-paired-independent-and-small-count-research-observe"},
+   {...scenario("事前に決めた５％と照らすと、固定の出力をどう読みますか？",chooseAmongThreeStatisticalTests.review.choices,[chooseAmongThreeStatisticalTests.review.answer],"SciPy 1.18.1 で両側を比較"),operationTrial:"fpl-workshop-choose-tests-for-paired-independent-and-small-count-research-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

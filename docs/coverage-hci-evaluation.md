@@ -35,7 +35,7 @@
 | 5 | Non-core | 量的分析の方法と道具 | 部分 | 統計道具・可視化・検定・効果量は子を参照。実ツールや一般的な分析は未評価。 |
 | 5a | Non-core | 統計パッケージ | 検証済み | SciPy の ttest_rel と信頼区間を６組で算出し、操作中に検定を選んで出力を解釈 |
 | 5b | Non-core | 可視化ツール | 検証済み | 実際の点の図で固定の6組と7組を切り替え、共通軸と表で確認 |
-| 5c | Non-core | 各種統計検定 | 部分 | 529 は４組の置換検定と対応のある t 検定。その他の検定と一般の選択は未評価。 |
+| 5c | Non-core | 各種統計検定 | 検証済み | SciPyの両側 ttest_rel・ttest_ind と fisher_exact の３計算を比較 |
 | 5d | Non-core | データ探索、視覚分析、効果量 | 検証済み | 離れた値、平均・中央値・dz を比較し、除外の根拠を記録 |
 | 6 | Non-core | データ管理 | 部分 | 保存・共有・機微性・識別可能性は子を参照。実データの管理は未評価。 |
 | 6a | Non-core | データの保存・共有 | 部分 | 532 は架空の同意範囲と保存期限。実データの管理は未評価。 |
@@ -87,3 +87,5 @@
 操作、検証、評価の範囲は[同じ旅人の時間を組にして、統計パッケージの結果を読もう](workshop-verify-paired-route-times-with-a-real-statistics-package-audit.md)を参照。
 
 操作、検証、評価の範囲は[珍しい時間差を点の図で見つけ、効果の大きさを確かめよう](workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-audit.md)を参照。
+
+操作、検証、評価の範囲は[同じ人の差、別々の人の時間、少人数の割合に合う検定を選ぼう](workshop-choose-tests-for-paired-independent-and-small-count-research-audit.md)を参照。
