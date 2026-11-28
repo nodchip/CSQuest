@@ -1,3 +1,4 @@
+import {compareFerryWorkEstimatesWithActual} from "./workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js";
 import {traceReservationRequirementChange} from "./workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records.js";
 import {prototypeFerrySeatsForRequirements} from "./workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.js";
 import {formalizeReservationTransitions} from "./workshop-assemble-a-reservation-specification-from-checkable-state-transitions.js";
@@ -12942,6 +12943,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("新しい一席の上限は、どの機能や記録に影響しますか？",traceReservationRequirementChange.observe.choices,[traceReservationRequirementChange.observe.answer],"上限を参照する場所"),operationTrial:"fpl-workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records-observe"},
    {...scenario("変更後に使えることを、どの版と状態で確かめますか？",traceReservationRequirementChange.review.choices,[traceReservationRequirementChange.review.answer],"版を渡すための確認"),operationTrial:"fpl-workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records-review"},
+  ]},
+ 'workshop-compare-three-point-effort-estimates-with-a-recorded-work-log':{region:'workshop',title:"早い場合と遅い場合を見積もり、作業記録と比べよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"工房は案内の文、試作、検査に使う時間の目安を出しました。期限との約束にせず、進んだあとで何が違ったかを見ます。",
+  intro:"工房は案内の文、試作、検査に使う時間の目安を出しました。期限との約束にせず、進んだあとで何が違ったかを見ます。",
+  lesson:"工数には幅があるので、楽観、最頻、悲観の複数の値を置いて考えられます。見積もりと実績を比べ、仕事の範囲、依存、経験や追加の条件を確認し、次の計画を更新します。",
+  scenarios:[
+   {...scenario("仕事ごとの三つの見積もりから、どんな目安を出しますか？",compareFerryWorkEstimatesWithActual.observe.choices,[compareFerryWorkEstimatesWithActual.observe.answer],"架空の作業の見積もり（時間）"),operationTrial:"fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-observe"},
+   {...scenario("作業記録とどこが違い、次は何を見直しますか？",compareFerryWorkEstimatesWithActual.review.choices,[compareFerryWorkEstimatesWithActual.review.answer],"同じ架空の工房の作業記録"),operationTrial:"fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
