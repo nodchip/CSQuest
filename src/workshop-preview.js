@@ -1,3 +1,4 @@
+import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
 import {workshopSendTheSameOrderWithoutDoublingItTrials} from "./workshop-send-the-same-order-without-doubling-it.js";
 import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
 import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
@@ -5304,6 +5305,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-memory-before-the-next-error-codes":{button:'workshop-check-the-memory-before-the-next-error-trial',label:"検出、訂正、記憶の点検を比べる",success:"記録を確かめる方法の役割を分けました。",run:workshopCheckTheMemoryBeforeTheNextErrorTrials.codes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-memory-before-the-next-error-patrol":{button:'workshop-check-the-memory-before-the-next-error-trial',label:"点検の順と訂正できる数を確かめる",success:"正しい記録を渡せる条件を選びました。",run:workshopCheckTheMemoryBeforeTheNextErrorTrials.patrol.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-memory-before-the-next-error-diagnosis":{button:'workshop-check-the-memory-before-the-next-error-trial',label:"記憶の報告と検査の用途を分ける",success:"使用中の記録を守って点検する方法を選べました。",run:workshopCheckTheMemoryBeforeTheNextErrorTrials.diagnosis.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-memory-before-the-next-error-policy":{button:'workshop-check-the-memory-before-the-next-error-trial',label:"記憶の状態と利用を続ける条件を選ぶ",success:"誤りが続く範囲を調べられました。",run:workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-order-without-doubling-it-types":{button:'workshop-send-the-same-order-without-doubling-it-trial',label:"場所と時間で増やす備えを分ける",success:"故障の種類に合う備えを選びました。",run:workshopSendTheSameOrderWithoutDoublingItTrials.types.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-order-without-doubling-it-once":{button:'workshop-send-the-same-order-without-doubling-it-trial',label:"注文番号と記録の値を照合する",success:"再送された依頼を二度適用せずに済みました。",run:workshopSendTheSameOrderWithoutDoublingItTrials.once.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-order-without-doubling-it-mechanisms":{button:'workshop-send-the-same-order-without-doubling-it-trial',label:"故障の種類に合わせて対策を選ぶ",success:"工房で必要な対処を分けられました。",run:workshopSendTheSameOrderWithoutDoublingItTrials.mechanisms.run,draw:drawNoticeLogicTable},

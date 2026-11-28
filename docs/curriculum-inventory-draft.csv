@@ -2456,7 +2456,7 @@ OS-Faults:トピック:KA Core:1,OS,OS-Faults,トピック,KA Core,1,信頼性�
 OS-Faults:トピック:KA Core:2,OS,OS-Faults,トピック,KA Core,2,耐障害性へのソフト・ハード両面の手法、RAID,検証済み,独立した装置とOSの配置、ミラー、パリティ、RAID 5・6・10の容量と故障範囲を比較する。,coverage-os-faults.md,10,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:3,OS,OS-Faults,トピック,Non-core,3,空間・時間の冗長性,検証済み,独立した装置や処理に役割を持たせることと、別の時点に再試行することの費用と限界を比べる。,coverage-os-faults.md,11,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:4,OS,OS-Faults,トピック,Non-core,4,障害耐性の実現方法,検証済み,検出、分離、期限と再試行の上限、切替え、確定した状態への回復と再開の確認を選ぶ。,coverage-os-faults.md,12,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:5,OS,OS-Faults,トピック,Non-core,5,誤り検出・訂正、RAM の検査,部分,106・107で符号による検出・訂正。実際の RAM の検査や制御は未評価。,coverage-os-faults.md,13,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:5,OS,OS-Faults,トピック,Non-core,5,誤り検出・訂正、RAM の検査,検証済み,パリティ、SECDED、巡回点検の時期、訂正可能と不能の報告、既知のパターンでのRAM検査を区別する。,coverage-os-faults.md,13,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:6,OS,OS-Faults,トピック,Non-core,6,ファイルシステムの整合性検査と復旧,部分,736・743で確定記録による復旧。一般の整合性検査や実装は未評価。,coverage-os-faults.md,14,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:7,OS,OS-Faults,トピック,Non-core,7,ジャーナリングとログ構造ファイルシステム,部分,736で確定記録の再適用、737・738で有効記録の移動と復旧点を操作。実装や一般の復旧は未評価。,coverage-os-faults.md,15,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:8,OS,OS-Faults,トピック,Non-core,8,データベース・安全重視システムでの利用,部分,136で単一送金の復旧、395で遮蔽時の停止を別々に体験。安全重視システム全般での障害耐性は未評価。,coverage-os-faults.md,16,原典照合結果は監査記録参照

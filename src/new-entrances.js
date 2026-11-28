@@ -1,3 +1,4 @@
+import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
 import {workshopSendTheSameOrderWithoutDoublingItTrials} from "./workshop-send-the-same-order-without-doubling-it.js";
 import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
 import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
@@ -6714,6 +6715,16 @@ export const newEntrances={
    {...scenario("同じ番号の依頼がもう一度来たとき、台帳の値はどうなりますか？",workshopSendTheSameOrderWithoutDoublingItTrials.once.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.once.answer],"以前の内容と、今回の内容を確かめます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-once"},
    {...scenario("止まった処理や通信、消えた台帳を戻すにはどうしますか？",workshopSendTheSameOrderWithoutDoublingItTrials.mechanisms.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.mechanisms.answer],"止まった原因と、正常な仕事を続ける条件を見ます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-mechanisms"},
    {...scenario("複製、再試行、定期的な保存はどれだけ多くの資源を使いますか？",workshopSendTheSameOrderWithoutDoublingItTrials.cost.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.cost.answer],"普段に追加する費用と、異常が起きた後の時間を見ます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-cost"},
+  ]},
+ 'workshop-check-the-memory-before-the-next-error':{region:'workshop',title:"記憶に残った誤りを点検し、正しい台帳だけを渡す",goal:"誤りを見つける場合と訂正できる場合を区別しよう。",person:'lira',
+  endingAlt:"工房で二人が色の付いた石の列を照合し、正しい石だけを枠へ戻している。",
+  intro:"工房が作業中の数字を記憶する札で、一つの灯りが反転しました。しばらくすると、別の灯りも変わるそうです。いつ点検し、どのときに値を使うのをやめるか決めましょう。",
+  lesson:"記憶の誤りを検出する符号と、位置を見つけて訂正できる符号があります。一ビットを訂正し、二ビットを検出する方式でも、誤りが同じ記録へ重なると訂正できない場合があります。点検の記録と、訂正できないときの保護も考えます。",
+  scenarios:[
+   {...scenario("確認の情報を使うと、どんな誤りを見つけたり直したりできますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.codes.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.codes.answer],"見つかること、位置が分かること、元に戻ることを区別します。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-codes"},
+   {...scenario("一つ目と二つ目の誤りの間で点検できたとき、何が変わりますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.patrol.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.patrol.answer],"読取り時に一つの記録に残る誤りの数を見ます。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-patrol"},
+   {...scenario("記憶を検査するとき、普段の仕事とどう分けますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.diagnosis.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.diagnosis.answer],"誤りの報告、作業中の情報、検査用の範囲を見ます。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-diagnosis"},
+   {...scenario("同じ場所で誤りが繰り返されたら、どんな対応をしますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.answer],"記録した回数、使っている仕事、復元方法を確認します。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-policy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
