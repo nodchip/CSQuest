@@ -48,7 +48,7 @@
 | 17 | Non-core | 暗号関連アルゴリズム | 検証済み | SHA-256のパディング、32ビット語の生成、圧縮更新、既知の256ビットの出力を比較する。 |
 | 18 | Non-core | 並列アルゴリズム | 検証済み | 累積和で段階ごとの同期、整列で分担と併合、幅優先探索で同じ距離の辺の分担と重複除外を検証した。任意の並列コードや性能の保証は評価外。 [同期と累積和](workshop-finish-the-running-total-one-round-at-a-time-audit.md)、[部分整列と併合](workshop-merge-sorted-piles-and-check-when-helpers-pay-off-audit.md)、[距離ごとの探索](workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-audit.md) |
 | 19 | Non-core | 合意アルゴリズム | 部分 | 607で固定難易度の枝を比較。実際の分散合意は未評価。 |
-| 19a | Non-core | 作業証明・ステーク証明 | 部分 | 607で固定難易度の枝と資源配分を比較。実際の分散合意・確定は未評価。 |
+| 19a | Non-core | 作業証明・ステーク証明 | 検証済み | 有効な履歴の仕事量と預けた重みの承認、決定の条件と資源を固定例で比較する。 |
 | 20 | Non-core | 量子計算のアルゴリズム | 部分 | 610・820〜822で限定例を操作。一般の入力、実機と証明は未評価。 |
 | 20a | Non-core | オラクルを用いる量子アルゴリズム | 部分 | 821で２ビットの Bernstein–Vazirani、822で Simon の測定結果から秘密を絞る固定例。一般の入力、Simon の回路、オラクル構築費用や実機は未評価。 |
 | 20b | Non-core | QFT による高速化 | 部分 | 610で15の周期探索の理想的な測定結果と古典的後処理。QFT 回路や一般の高速化は未評価。 |
@@ -151,3 +151,5 @@
 操作、検証、評価の範囲は[七つの手法から、例と正しい途中の操作を選べました](workshop-review-seven-specialized-ways-to-solve-archive-tasks-audit.md)を参照。
 
 操作、検証、評価の範囲は[三つの文字から照合用の印を計算できました](workshop-follow-the-archive-mark-through-a-hash-block-audit.md)を参照。
+
+操作、検証、評価の範囲は[二つの方式で、記録を選ぶ根拠を見分けられました](workshop-compare-two-ways-the-council-accepts-a-ledger-audit.md)を参照。

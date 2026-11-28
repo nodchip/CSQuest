@@ -1,3 +1,4 @@
+import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
@@ -8804,6 +8805,15 @@ export const newEntrances={
    {...scenario("abcに長さの情報を添えます。どう加工しますか？",sha256AlgorithmStages.pad.choices,[sha256AlgorithmStages.pad.answer],"入力は3バイトです。末尾の長さはビットで表します。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-pad"},
    {...scenario("はじめの16語から何をしますか？",sha256AlgorithmStages.words.choices,[sha256AlgorithmStages.words.answer],"定められた規則で次の語を広げます。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-words"},
    {...scenario("ブロックを処理した後、何を結果として確認しますか？",sha256AlgorithmStages.digest.choices,[sha256AlgorithmStages.digest.answer],"定められた大きさと、既知の答えを見ます。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-digest"},
+  ]},
+ 'workshop-compare-two-ways-the-council-accepts-a-ledger':{region:'workshop',title:"二つの方式で、記録を選ぶ根拠を見分けられました",goal:"履歴の仕事量と預けた重みを比べ、確かめる条件を選ぼう。",person:'lira',
+  endingAlt:"二つの卓に並んだ公開の記録を町の係が見比べ、どんな根拠を数えたか確認している。",
+  intro:"二つの記録所の仕組みを見比べます。どんな証拠を数え、いつ決定を確かめられるか調べましょう。",
+  lesson:"作業証明を使うある方式では、有効な履歴の積み上がった仕事量を比べます。ステーク証明を使うある方式では、預けた資源の重みを使って、決められた参加者の承認を扱います。記録の妥当性、分岐や決定の扱い、費用を方式ごとの条件で調べます。",
+  scenarios:[
+   {...scenario("有効な二つの履歴があります。仕事量で比べる場合にどちらを選びますか？",workAndStakeConsensus.work.choices,[workAndStakeConsensus.work.answer],"記録の段数ではなく、合計の仕事量を見ます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-work"},
+   {...scenario("全体の重み12のうち、同じ決定に9が賛成しました。3分の2以上ですか？",workAndStakeConsensus.stake.choices,[workAndStakeConsensus.stake.answer],"どの承認を同じ決定に数えるか調べます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-stake"},
+   {...scenario("ふたつの方式に必要な条件や費用をどう比べますか？",workAndStakeConsensus.compare.choices,[workAndStakeConsensus.compare.answer],"方式が決める記録と参加の条件を見ます。"),operationTrial:"fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

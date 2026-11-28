@@ -1,3 +1,4 @@
+import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
@@ -5504,6 +5505,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-work":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"有効な履歴の仕事量を比べる",success:"この方式が選ぶ記録を見つけられました。",run:workAndStakeConsensus.work.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-stake":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"預けた重みによる条件を確認する",success:"基準を満たす承認を確かめられました。",run:workAndStakeConsensus.stake.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-two-ways-the-council-accepts-a-ledger-compare":{button:'workshop-compare-two-ways-the-council-accepts-a-ledger-trial',label:"確定の根拠と使う資源を区別する",success:"方式ごとの条件を説明できました。",run:workAndStakeConsensus.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-archive-mark-through-a-hash-block-pad":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"元の長さを保ってブロックを作る",success:"一つのブロックを用意できました。",run:sha256AlgorithmStages.pad.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-archive-mark-through-a-hash-block-words":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"内部の更新に使う64語を作る",success:"途中の語を照合できました。",run:sha256AlgorithmStages.words.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-archive-mark-through-a-hash-block-digest":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"状態更新と出力を確認する",success:"同じ入力のハッシュを照合できました。",run:sha256AlgorithmStages.digest.run,draw:drawNoticeLogicTable},
