@@ -1,3 +1,4 @@
+import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
@@ -10635,6 +10636,15 @@ export const newEntrances={
    {...scenario("最初の１回で、AとBの価値はいくつですか？",WorkshopBellmanPolicies.first.choices,[WorkshopBellmanPolicies.first.answer],"一手で得られる報酬を比べる"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-first"},
    {...scenario("Bの価値が６になった後は、Aで何を選びますか？",WorkshopBellmanPolicies.value.choices,[WorkshopBellmanPolicies.value.answer],"前の回でBの価値が６になった"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-value"},
    {...scenario("今の方針から、新しい方針へどう変えますか？",WorkshopBellmanPolicies.policy.choices,[WorkshopBellmanPolicies.policy.answer],"一つの行動方針をいったん決める"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-policy"},
+  ]},
+ 'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states':{region:'workshop',title:"報酬が増える方向へ、選ぶ確率を調整した",goal:"期待する報酬を比べ、方策の変え方を選んでから、網で近似する値と試験を決めてください。",person:'lira',
+  endingAlt:"二つの扉を選んだ報酬を並べて、方針を調整する工房の見習い",
+  intro:"工房で、どの扉を何回選ぶかを変えると報酬も変わる模型を試します。状態が多くなったときに、何を学ぶかも考えます。",
+  lesson:"方策勾配法は、期待する報酬を増やす方向に、行動の選び方を決めるパラメーターを調整します。深層強化学習は多くの状態で使う価値や方策を網で近似し、学んだ経験とは別の条件で確かめます。",
+  scenarios:[
+   {...scenario("青を選ぶ確率を上げると、平均報酬はいくつになりますか？",WorkshopPolicyGradient.expect.choices,[WorkshopPolicyGradient.expect.answer],"方策が二つの扉を選ぶ確率を持つ"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-expect"},
+   {...scenario("平均報酬を高くするには、どんな方向へ方策を動かしますか？",WorkshopPolicyGradient.gradient.choices,[WorkshopPolicyGradient.gradient.answer],"どの方向へ方策を調整するか"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-gradient"},
+   {...scenario("状態が多くなると、網で何を近似できますか？",WorkshopPolicyGradient.deep.choices,[WorkshopPolicyGradient.deep.answer],"画面が何種類もある仕事に取り組む"),operationTrial:"fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-deep"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

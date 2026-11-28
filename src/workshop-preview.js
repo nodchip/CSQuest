@@ -1,3 +1,4 @@
+import {WorkshopPolicyGradient} from "./workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states.js";
 import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
@@ -5685,6 +5686,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-expect":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"方策の確率で重みを付けると4p＋1×(1−p)です。この例ではpが大きいほど平均が増えます。",run:WorkshopPolicyGradient.expect.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-gradient":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"方策勾配は、方策のパラメーターが変わると期待報酬がどちらへ動くかを使います。",run:WorkshopPolicyGradient.gradient.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-deep":{button:'workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states-trial',label:"この判断を試す",success:"深層強化学習ではニューラルネットワークで価値や方策を近似できます。別の盤面で学習した行動を評価します。",run:WorkshopPolicyGradient.deep.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-first":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"前回の価値を０とし、今の報酬とその先を足して最大の行動を取ります。１回目に見える価値は２と６です。",run:WorkshopBellmanPolicies.first.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-value":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"価値反復は、今回の価値を、どの行動が一番大きくなるかで更新します。この回は最大が０＋1/2×６＝３です。",run:WorkshopBellmanPolicies.value.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-policy":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"方策反復は決めた行動の価値を求め、その結果で方針を変えます。価値反復は、更新のたびに一番よい行動の価値を取ります。",run:WorkshopBellmanPolicies.policy.run,draw:drawNoticeLogicTable},
