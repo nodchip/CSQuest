@@ -1,3 +1,4 @@
+import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
 import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
 import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
@@ -7614,6 +7615,16 @@ export const newEntrances={
    {...scenario("どの報告を使って、部屋の状態を承認しますか？",checkRoomBeforeKey.report.choices,[checkRoomBeforeKey.report.answer],"発行元に加え、今回の照会への応答と部屋の条件を見ます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-report"},
    {...scenario("報告が合った後は、どこへ鍵を届けますか？",checkRoomBeforeKey.release.choices,[checkRoomBeforeKey.release.answer],"合格した部屋を、受取先の鍵と結び付けます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-release"},
    {...scenario("部屋を更新したり別の場所で再開したりすると、何を調べ直しますか？",checkRoomBeforeKey.life.choices,[checkRoomBeforeKey.life.answer],"場所や版に結び付いた、前の承認の条件を見ます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-life"},
+  ]},
+ 'workshop-open-only-the-right-parcel-at-the-guarded-bench':{region:'workshop',title:"保護された台から必要な合計が届きました",goal:"保護された容器の中身を確かめ、必要な資料だけを受け取り、許された合計を返そう。",person:'lira',
+  endingAlt:"囲いのある工房の作業台で、職人が受け取った札を調べ、出口を通して外の係へ合計の札だけを渡している。",
+  intro:"人に見せられない注文票を、保護された工房で集計します。中の道具が約束どおりかを確かめ、渡された札と外に返す答えを決めましょう。",
+  lesson:"TEEを使った構成で容器を保護する時は、実行環境、容器の識別値、受け取る役割を確認します。保護された小さなソフトウェアの区画でも、入口で資料を確かめ、検査した値を内部で使います。出口で返す情報、記録、更新を管理します。",
+  scenarios:[
+   {...scenario("どの容器に、集計に必要な札を届けますか？",parcelAtGuardedBench.container.choices,[parcelAtGuardedBench.container.answer],"保護された部屋と中の道具、使ってよい人かを確認します。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-container"},
+   {...scenario("集計する前に、入ってきた札の何を調べますか？",parcelAtGuardedBench.inputs.choices,[parcelAtGuardedBench.inputs.answer],"数と種類、すべての値の範囲を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-inputs"},
+   {...scenario("集計の後、外で使う係へ何を渡しますか？",parcelAtGuardedBench.out.choices,[parcelAtGuardedBench.out.answer],"目的に必要な値と、外で使う許可がある値を比べます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-out"},
+   {...scenario("容器と小さな保護区画を使う時、どんな点検を残しますか？",parcelAtGuardedBench.scope.choices,[parcelAtGuardedBench.scope.answer],"どこが守られるかと、そこを通る値を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-scope"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

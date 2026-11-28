@@ -1,3 +1,4 @@
+import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
 import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
 import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
@@ -5386,6 +5387,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-container":{button:'workshop-open-only-the-right-parcel-at-the-guarded-bench-trial',label:"四つの報告から容器を照合する",success:"合う作業環境だけに札を届けられました。",run:parcelAtGuardedBench.container.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-inputs":{button:'workshop-open-only-the-right-parcel-at-the-guarded-bench-trial',label:"保護区画に入る資料を確認する",success:"調べた値を使って、正しい合計を作れました。",run:parcelAtGuardedBench.inputs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-out":{button:'workshop-open-only-the-right-parcel-at-the-guarded-bench-trial',label:"保護区画から渡す情報を確認する",success:"必要な合計だけを外へ渡せました。",run:parcelAtGuardedBench.out.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-scope":{button:'workshop-open-only-the-right-parcel-at-the-guarded-bench-trial',label:"保護の境界と運用の条件を選ぶ",success:"保護する資料を、受け取ってから返すまで扱えました。",run:parcelAtGuardedBench.scope.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-room-before-sending-the-key-boundary":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"信頼基盤と管理の範囲を調べる",success:"守る部分と信頼する条件を確かめました。",run:checkRoomBeforeKey.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-room-before-sending-the-key-report":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"六つの報告を照合する",success:"期待する部屋の報告を選べました。",run:checkRoomBeforeKey.report.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-room-before-sending-the-key-release":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"証拠と送付先の手順を選ぶ",success:"合格を確認した送り先へ、記録の鍵を届けられました。",run:checkRoomBeforeKey.release.run,draw:drawNoticeLogicTable},
