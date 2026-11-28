@@ -1,3 +1,4 @@
+import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
@@ -5822,6 +5823,16 @@ export const newEntrances={
    {...scenario("20拍や5拍をどうしても残すと、理想でもどこまで速くなりますか？",workshopTheWorkThatCannotBeSharedTrials.serial.choices,[workshopTheWorkThatCannotBeSharedTrials.serial.answer],"分ける作業がどこまでも短くなったときに残る時間を見ます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-serial"},
    {...scenario("連絡に8拍かかるなら、共通作業を減らすとどうなりますか？",workshopTheWorkThatCannotBeSharedTrials.practical.choices,[workshopTheWorkThatCannotBeSharedTrials.practical.answer],"分担後の時間に連絡も足し、共通作業だけを変えます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-practical"},
    {...scenario("この見積りは、どのような場合まで使えますか？",workshopTheWorkThatCannotBeSharedTrials.limits.choices,[workshopTheWorkThatCannotBeSharedTrials.limits.answer],"注文と連絡の条件を変えたとき、計算に含まれるか見ます。"),operationTrial:"fpl-workshop-the-work-that-cannot-be-shared-limits"},
+  ]},
+ 'workshop-how-much-more-work':{region:'workshop',title:"本を倍にすると、探す回数はどれだけ増えるか調べる",goal:"同じ操作を何回するか数えて、規模が変わるときの増え方を比べよう。",person:'lira',
+  endingAlt:"広い本棚の前で、工房の仲間が一冊ずつ探す方法と中央から候補を分ける方法を確かめる。",
+  intro:"書庫に新しい棚ができ、順番に本を探すのに時間がかかっています。並んだ本を半分ずつ絞る方法と、すべての本の組を調べる仕事も比べます。本が倍になると、それぞれの作業の回数がどう増えるか確かめてください。",
+  lesson:"O記法は入力が大きくなるときの増え方の上限を示します。最悪で、一冊ずつ調べる比較回数はO(n)、半分ずつ絞る回数はO(log n)です。二冊の組をすべて見るとO(n²)です。特定の入力での回数や、実際の秒数は別に調べます。",
+  scenarios:[
+   {...scenario("順に探す方法と半分ずつ絞る方法で、最も多い比較は何回ですか？",workshopHowMuchMoreWorkTrials.growth.choices,[workshopHowMuchMoreWorkTrials.growth.answer],"候補を一冊ずつ減らす場合と、半分ずつ減らす場合を見ます。"),operationTrial:"fpl-workshop-how-much-more-work-growth"},
+   {...scenario("本を32冊から64冊にすると、三つの仕事はどのくらい増えますか？",workshopHowMuchMoreWorkTrials.doubling.choices,[workshopHowMuchMoreWorkTrials.doubling.answer],"二冊の組は、それぞれをどこから取るか考えます。"),operationTrial:"fpl-workshop-how-much-more-work-doubling"},
+   {...scenario("同じ64冊でも、最初の本を探す場合はどうなりますか？",workshopHowMuchMoreWorkTrials.extremes.choices,[workshopHowMuchMoreWorkTrials.extremes.answer],"いつも最大の回数を使うか見ます。"),operationTrial:"fpl-workshop-how-much-more-work-extremes"},
+   {...scenario("増え方の記号だけで、自分の装置でかかる時間が分かりますか？",workshopHowMuchMoreWorkTrials.assumptions.choices,[workshopHowMuchMoreWorkTrials.assumptions.answer],"操作を何回するかと、一回にかかる時間を分けます。"),operationTrial:"fpl-workshop-how-much-more-work-assumptions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

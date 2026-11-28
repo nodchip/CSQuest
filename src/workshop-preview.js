@@ -1,3 +1,4 @@
+import {workshopHowMuchMoreWorkTrials} from "./workshop-how-much-more-work.js";
 import {workshopTheWorkThatCannotBeSharedTrials} from "./workshop-the-work-that-cannot-be-shared.js";
 import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
@@ -5223,6 +5224,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-how-much-more-work-growth":{button:'workshop-how-much-more-work-trial',label:"本を増やし最も多い比較を数える",success:"探す方法ごとの回数を比べました。",run:workshopHowMuchMoreWorkTrials.growth.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-how-much-more-work-doubling":{button:'workshop-how-much-more-work-trial',label:"入力を倍にして増え方を比べる",success:"回数の異なる増え方を分類しました。",run:workshopHowMuchMoreWorkTrials.doubling.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-how-much-more-work-extremes":{button:'workshop-how-much-more-work-trial',label:"探す本の位置を変えて試す",success:"どの本を探したかで回数が違うと分かりました。",run:workshopHowMuchMoreWorkTrials.extremes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-how-much-more-work-assumptions":{button:'workshop-how-much-more-work-trial',label:"増え方と実際の時間の扱いを選ぶ",success:"見積りに使える情報を区別できました。",run:workshopHowMuchMoreWorkTrials.assumptions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-work-that-cannot-be-shared-bound":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"残る仕事と分けた仕事の時間を足す",success:"四人にして得られる速さを計算しました。",run:workshopTheWorkThatCannotBeSharedTrials.bound.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-work-that-cannot-be-shared-serial":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"減らない時間から速さの上限を求める",success:"短くできない時間が決める上限が分かりました。",run:workshopTheWorkThatCannotBeSharedTrials.serial.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-work-that-cannot-be-shared-practical":{button:'workshop-the-work-that-cannot-be-shared-trial',label:"分担の費用と共通作業の改善を比べる",success:"改善で短くなる時間を確かめました。",run:workshopTheWorkThatCannotBeSharedTrials.practical.run,draw:drawNoticeLogicTable},
