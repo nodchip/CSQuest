@@ -1,3 +1,4 @@
+import {ferryManifestThreatReview} from "./workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js";
 import {compareModelCheckingWithConstraintSolving} from "./workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three.js";
 import {formalVerificationVersusExampleAndGeneratedTests} from "./workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests.js";
 import {modelCheckAsynchronousCircularWait} from "./workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc.js";
@@ -13725,6 +13726,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("予約の状態を確認するため、何を初期条件や遷移、性質にしますか？",compareModelCheckingWithConstraintSolving.observe.choices,[compareModelCheckingWithConstraintSolving.observe.answer],"TLCで見た予約の状態"),operationTrial:"fpl-workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three-observe"},
    {...scenario("条件を満たす割当を見つけた結果と、状態を順に調べた結果はどう違いますか？",compareModelCheckingWithConstraintSolving.review.choices,[compareModelCheckingWithConstraintSolving.review.answer],"Z3で解いた割当"),operationTrial:"fpl-workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three-review"},
+  ]},
+ 'workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries':{region:'workshop',title:"渡し舟の名簿が通る場所をたどり、影響が大きい弱点を見つけよう",goal:"記録の通り道と三つの守る性質から、直す順を決めます。",person:'lira',
+  endingAlt:"渡し舟の受付は、名前と乗る便を記録します。日程は皆に知らせ、名前は担当の係だけが見ます。",
+  intro:"渡し舟の受付は、名前と乗る便を記録します。日程は皆に知らせ、名前は担当の係だけが見ます。",
+  lesson:"脅威は被害を起こし得るものです。接点と脆弱性が重なると、脅威が資産に届く経路が生まれます。機密性・完全性・可用性を誰の視点で守るかを決め、影響と起こりやすさから優先します。",
+  scenarios:[
+   {...scenario("公開した日程と受付の名簿について、何を守りますか？",ferryManifestThreatReview.observe.choices,[ferryManifestThreatReview.observe.answer],"守る記録と役割"),operationTrial:"fpl-workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-observe"},
+   {...scenario("一つだけ先に直せるとしたら、どこを保護しますか？",ferryManifestThreatReview.review.choices,[ferryManifestThreatReview.review.answer],"境界と影響の見積り"),operationTrial:"fpl-workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

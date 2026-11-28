@@ -140,7 +140,8 @@ const chains={
   ['curriculum-se-validation'],
   ['curriculum-se-refactoring'],
   ['curriculum-se-reliability'],
-  ['curriculum-se-formal']
+  ['curriculum-se-formal'],
+  ['curriculum-sec-foundations']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

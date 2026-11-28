@@ -3203,9 +3203,9 @@ SEC-Forensics:学習成果:KA Core:9,SEC,SEC-Forensics,学習成果,KA Core,9,�
 SEC-Forensics:学習成果:KA Core:10,SEC,SEC-Forensics,学習成果,KA Core,10,モバイル調査の課題への対処,未照合,対応教材を要照合。,coverage-sec-forensics.md,30,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:11,SEC,SEC-Forensics,学習成果,KA Core,11,ツールによる侵害調査,未照合,対応教材を要照合。,coverage-sec-forensics.md,31,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:12,SEC,SEC-Forensics,学習成果,KA Core,12,調査妨害の特定と軽減,未照合,対応教材を要照合。,coverage-sec-forensics.md,32,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:1,SEC,SEC-Foundations,トピック,CS Core,1,機密性・完全性・可用性、リスク、システム・攻撃者・利用者の視点,部分,493で３性質、328で資産・攻撃経路・架空の影響点と対策を比較。リスクや各視点の体系的検討は未評価。,coverage-sec-foundations.md,9,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:1,SEC,SEC-Foundations,トピック,CS Core,1,機密性・完全性・可用性、リスク、システム・攻撃者・利用者の視点,検証済み,データの流れから３性質と利用者への影響を確認し、修正の順を選ぶ,coverage-sec-foundations.md,9,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:2,SEC,SEC-Foundations,トピック,CS Core,2,認証・認可とアクセス制御,検証済み,本人確認の成否と、役割ごとの閲覧・更新の許可を区別する。役割が変わった場合も判断する。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,10,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,3,脆弱性・脅威・攻撃面・攻撃経路,部分,328で受付・通信・保管の３経路と、鍵や設定の前提が崩れる場合を操作し、329で公開設定と鍵の漏出を扱う。一般の脆弱性分析や多様な攻撃面は未評価。,coverage-sec-foundations.md,11,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,3,脆弱性・脅威・攻撃面・攻撃経路,検証済み,接点、設定の弱さ、影響、守る条件を区別,coverage-sec-foundations.md,11,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,部分,492で単一・複数・共有送信元と回数制限の固定例。実通信と一般の防御は未評価。,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,部分,関所で最小権限と安全な既定値の設計を試す。公開設計・多層防御・ゼロトラストの体系的な適用は未評価。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,13,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,部分,328で対策枠と架空の影響点、916で復旧の可用性と第三者の受付を比較。実際の性能・プライバシー・費用を含む評価は未対応。,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
@@ -3219,7 +3219,7 @@ SEC-Foundations:トピック:KA Core:13,SEC,SEC-Foundations,トピック,KA Core
 SEC-Foundations:トピック:KA Core:14,SEC,SEC-Foundations,トピック,KA Core,14,AI の安全性・信頼・検証・予期しない影響,部分,495で学習札の細工と入力変更を比較。独立検証、実システムや他の影響は未評価。,coverage-sec-foundations.md,22,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:15,SEC,SEC-Foundations,トピック,KA Core,15,AI 構築・運用上のリスク,部分,495で不正な学習札と運用時の入力変更を比較。偏り・知財など一般のリスクは未評価。,coverage-sec-foundations.md,23,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:16,SEC,SEC-Foundations,トピック,KA Core,16,ハードウェアと安全性,部分,494で投機実行後の痕跡を固定模型で扱う。暗号処理の加速や一般の安全なハードウェアは未評価。,coverage-sec-foundations.md,24,原典照合結果は監査記録参照
-SEC-Foundations:学習成果:CS Core:1,SEC,SEC-Foundations,学習成果,CS Core,1,攻撃可能性を評価,部分,328・329で固定された攻撃経路と修正前後を試す。一般の脅威分析や実システムは未評価。,coverage-sec-foundations.md,30,原典照合結果は監査記録参照
+SEC-Foundations:学習成果:CS Core:1,SEC,SEC-Foundations,学習成果,CS Core,1,攻撃可能性を評価,ゲーム内の代替評価を検証済み,資産・境界別の弱点と起こりやすさ・影響を評価し、修正の優先を選ぶ,coverage-sec-foundations.md,30,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:CS Core:2,SEC,SEC-Foundations,学習成果,CS Core,2,特定した脅威への保護を設計・開発,ゲーム内の代替評価を検証済み,送り先の漏えい、時刻の誤変更を防ぐ権限規則を組み、６条件で試す。実システムの設計・実装は直接評価しない。[検証記録](gate-ledger-policy-audit.md),coverage-sec-foundations.md,31,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:3,SEC,SEC-Foundations,学習成果,KA Core,3,プライバシー被害の回避を説明,部分,194〜196で収集・閲覧・集計推論の固定例を扱う。自由な説明や被害全般は未評価。,coverage-sec-foundations.md,32,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:4,SEC,SEC-Foundations,学習成果,KA Core,4,安全性とプライバシー原則を組み込んだシステムを開発,部分,194〜196・328で提示済みの選択肢を操作。実システムの設計・開発は評価しない。,coverage-sec-foundations.md,33,原典照合結果は監査記録参照
