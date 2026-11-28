@@ -1,3 +1,4 @@
+import {findSharedFailureDomains} from "./workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent.js";
 import {combineEvidenceForReservationReliability} from "./workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability.js";
 import {chooseRedundancyForDifferentRequirements} from "./workshop-design-fault-tolerance-for-two-different-route-services.js";
 import {estimateReliabilityWithMultipleModels} from "./workshop-estimate-reliability-with-observed-rates-and-two-probability-models.js";
@@ -13653,6 +13654,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("レビューと試験、モデル検査で何を分けて確かめますか？",combineEvidenceForReservationReliability.observe.choices,[combineEvidenceForReservationReliability.observe.answer],"同じ用件に三つの根拠を使う"),operationTrial:"fpl-workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-observe"},
    {...scenario("有限のモデルの結果を、実際の道具の検査にどう使いますか？",combineEvidenceForReservationReliability.review.choices,[combineEvidenceForReservationReliability.review.answer],"TLCで確認した固定モデル"),operationTrial:"fpl-workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-review"},
+  ]},
+ 'workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent':{region:'workshop',title:"二つの道があっても、同時に止まる場所を見つけよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房から西と東の道へ、別々の案内を届けます。別の札を使っていても、元の記録と途中の道具が一つの場合があります。",
+  intro:"工房から西と東の道へ、別々の案内を届けます。別の札を使っていても、元の記録と途中の道具が一つの場合があります。",
+  lesson:"故障領域は同じ原因で影響を受ける範囲です。別々の経路でも、記録、電源や部品、運用が共通なら同時に止まることがあります。単一障害点を見つけ、使う条件で一方の故障と共通の故障を確かめます。",
+  scenarios:[
+   {...scenario("二つの表示を同時に止める可能性がある場所はどこですか？",findSharedFailureDomains.observe.choices,[findSharedFailureDomains.observe.answer],"二つの経路と共通のもの"),operationTrial:"fpl-workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent-observe"},
+   {...scenario("独立に近づける変更のあと、何を試してどこまで言えますか？",findSharedFailureDomains.review.choices,[findSharedFailureDomains.review.answer],"独立に近づける変更と検査"),operationTrial:"fpl-workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
