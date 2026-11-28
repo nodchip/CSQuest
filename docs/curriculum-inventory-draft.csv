@@ -2494,7 +2494,7 @@ OS-Memory:学習成果:KA Core:5,OS,OS-Memory,学習成果,KA Core,5,ページ�
 OS-Memory:学習成果:Non-core:6,OS,OS-Memory,学習成果,Non-core,6,効率的な仮想化へのハードウェア利用を説明,部分,依頼486で頁保護を使うコピーオンライトの固定例。一般的な説明や自由記述は未対応,coverage-os-memory.md,27,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:1,OS,OS-Principles,トピック,CS Core,1,モノリシック、階層型、モジュール、マイクロカーネル等の設計方式,検証済み,五方式の配置、開発単位、実行の信頼境界を整理し、一体と分離の同じ要求の経路を比較する。,coverage-os-principles.md,9,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:2,OS,OS-Principles,トピック,CS Core,2,抽象化、プロセス、資源,検証済み,プロセス、アドレス空間、ファイル、通信口と、時間・記憶・入出力の資源の関係を例で選ぶ。,coverage-os-principles.md,10,原典照合結果は監査記録参照
-OS-Principles:トピック:CS Core:3,OS,OS-Principles,トピック,CS Core,3,システムコールと API の関係,部分,54・384 の OS への依頼とファイル操作。実 API 呼出しは未評価。,coverage-os-principles.md,11,原典照合結果は監査記録参照
+OS-Principles:トピック:CS Core:3,OS,OS-Principles,トピック,CS Core,3,システムコールと API の関係,検証済み,同じファイル操作をWin32、Java、POSIXで比べ、APIの契約とカーネルの境界を区別する。,coverage-os-principles.md,11,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:4,OS,OS-Principles,トピック,CS Core,4,ハードウェアと OS 機能の関係の発展,部分,672 の協調的実行と保護されたタイマー。歴史と他の支援は未評価。,coverage-os-principles.md,12,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:5,OS,OS-Principles,トピック,CS Core,5,命令・機能の制限による資源保護,部分,54 の装置への直接操作と許可。具体的な命令や資源全般は未評価。,coverage-os-principles.md,13,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core・例:5a,OS,OS-Principles,トピック,CS Core・例,5a,メモリ位置や装置アドレスへの任意アクセスの禁止,部分,54 の保護された装置、40 のページ変換。実機のアクセス制御は未評価。,coverage-os-principles.md,14,原典照合結果は監査記録参照
@@ -2506,7 +2506,7 @@ OS-Principles:トピック:CS Core:7,OS,OS-Principles,トピック,CS Core,7,利
 OS-Principles:トピック:CS Core:8,OS,OS-Principles,トピック,CS Core,8,システムコール呼出し、モード・コンテキスト切替えと復帰,部分,54 のモード変化と復帰。呼出し機構や一般のコンテキスト保存は未評価。,coverage-os-principles.md,20,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:9,OS,OS-Principles,トピック,CS Core,9,切替えと Spectre 緩和環境のキャッシュへの性能費用,部分,381 は模型のモード変更回数。キャッシュ影響や実性能は未評価。,coverage-os-principles.md,21,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:1,OS,OS-Principles,学習成果,CS Core,1,設計方式が OS の堅牢性・保守性に与える影響,ゲーム内の代替評価を検証済み,故障範囲、再開できる状態、交換可能な部品の窓口、境界の通過と保守に必要な確認を選ぶ。,coverage-os-principles.md,27,原典照合結果は監査記録参照
-OS-Principles:学習成果:CS Core:2,OS,OS-Principles,学習成果,CS Core,2,システムコールを目的別に分類,部分,384 のファイル操作、386 の生成・実行・終了確認。一般の分類は未評価。,coverage-os-principles.md,28,原典照合結果は監査記録参照
+OS-Principles:学習成果:CS Core:2,OS,OS-Principles,学習成果,CS Core,2,システムコールを目的別に分類,ゲーム内の代替評価を検証済み,プロセス管理、ファイル入出力、記憶管理、プロセス間通信を具体例から分類する。,coverage-os-principles.md,28,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:3,OS,OS-Principles,学習成果,CS Core,3,システムコールの引数やモード変更を理解,部分,54 のモード変更、384 の番号・読取量・返り値。実機機構は未評価。,coverage-os-principles.md,29,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:4,OS,OS-Principles,学習成果,CS Core,4,アプリケーション層とシステムコールが必要な機能を区別,ゲーム内の代替評価を検証済み,準備された記憶の計算と、ファイル、プロセスのようなカーネル管理の資源を使う依頼を分ける。,coverage-os-principles.md,30,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS の分離、保護、スループットの技術を他の場面へ応用,部分,保護・待機の限定例。一般的な応用と横断的分析は未評価。,coverage-os-principles.md,31,原典照合結果は監査記録参照

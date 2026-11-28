@@ -1,3 +1,4 @@
+import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
 import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
@@ -5253,6 +5254,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-ask-the-system-through-its-interface-layers":{button:'workshop-ask-the-system-through-its-interface-trial',label:"窓口ごとの約束を比べる",success:"窓口ごとに呼び方と返り値を確かめました。",run:workshopAskTheSystemThroughItsInterfaceTrials.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-the-system-through-its-interface-contract":{button:'workshop-ask-the-system-through-its-interface-trial',label:"確認したWindowsの結果を比べる",success:"正常な読取りと失敗を区別しました。",run:workshopAskTheSystemThroughItsInterfaceTrials.contract.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-the-system-through-its-interface-purposes":{button:'workshop-ask-the-system-through-its-interface-trial',label:"四つの依頼を目的別に分類する",success:"依頼の目的ごとに整理しました。",run:workshopAskTheSystemThroughItsInterfaceTrials.purposes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-the-system-through-its-interface-entry":{button:'workshop-ask-the-system-through-its-interface-trial',label:"ライブラリからカーネルへの入口を追う",success:"APIとシステムコールの関係を整理しました。",run:workshopAskTheSystemThroughItsInterfaceTrials.entry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-refer-to-a-shared-resource-abstractions":{button:'workshop-refer-to-a-shared-resource-trial',label:"資源の見え方と実際に使うものを合わせる",success:"仕事のためのOSの窓口を理解できました。",run:workshopReferToASharedResourceTrials.abstractions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-refer-to-a-shared-resource-work":{button:'workshop-refer-to-a-shared-resource-trial',label:"待つ処理と実行する処理の状態を追う",success:"二つの仕事が途中の状態を保てました。",run:workshopReferToASharedResourceTrials.work.run,draw:drawNoticeLogicTable},
  "fpl-workshop-refer-to-a-shared-resource-descriptors":{button:'workshop-refer-to-a-shared-resource-trial',label:"実際に読んだ四つの文字を照合する",success:"同じファイルと同じ開き方の違いを確認しました。",run:workshopReferToASharedResourceTrials.descriptors.run,draw:drawNoticeLogicTable},

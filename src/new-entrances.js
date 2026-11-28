@@ -1,3 +1,4 @@
+import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
 import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
@@ -6152,6 +6153,16 @@ export const newEntrances={
    {...scenario("台帳係が待っているとき、別の係は同じ機械で働けますか？",workshopReferToASharedResourceTrials.work.choices,[workshopReferToASharedResourceTrials.work.answer],"何を保っていれば元の仕事へ戻れるか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-work"},
    {...scenario("同じ参照を複製した場合と、同じファイルをもう一度開いた場合では、どこから読みますか？",workshopReferToASharedResourceTrials.descriptors.choices,[workshopReferToASharedResourceTrials.descriptors.answer],"どちらが最初の読取り位置を共有したか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-descriptors"},
    {...scenario("手元の値を足す操作と、記録を開く操作は、どこが引き受けますか？",workshopReferToASharedResourceTrials.boundaries.choices,[workshopReferToASharedResourceTrials.boundaries.answer],"アプリで扱える情報と、OSへ新しく依頼する操作を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-boundaries"},
+  ]},
+ 'workshop-ask-the-system-through-its-interface':{region:'workshop',title:"違う窓口へ、工房の台帳を読むよう頼む",goal:"ファイルを読む呼び方を比べ、OSに何を頼むか分類しよう。",person:'lira',
+  endingAlt:"工房の仲間が三つの窓口の札を比べながら、小さな台帳を受け取っている。",
+  intro:"別の工房から持ってきた道具で台帳を開きます。どの道具も台帳を読めますが、受け取る値や、失敗を知らせる方法が違います。窓口で約束されることと、資源を使うためにOSへ頼むことを調べましょう。",
+  lesson:"APIはアプリやライブラリが使う呼び出しの約束です。システムコールはカーネルに仕事を頼む入口です。一つのAPIの呼び出しがどんなシステムコールを使うかは、OSや実行環境、操作によって変わります。OSへの依頼は、ファイル、プロセス、記憶、通信など、主な目的で分類できます。",
+  scenarios:[
+   {...scenario("別々の窓口で同じ台帳を読むとき、何を確かめますか？",workshopAskTheSystemThroughItsInterfaceTrials.layers.choices,[workshopAskTheSystemThroughItsInterfaceTrials.layers.answer],"頼むときに渡すものと、返ってくるものを見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-layers"},
+   {...scenario("一部を読めた場合と、ファイルが見つからない場合はどう伝わりますか？",workshopAskTheSystemThroughItsInterfaceTrials.contract.choices,[workshopAskTheSystemThroughItsInterfaceTrials.contract.answer],"実際に読めたデータとエラーを分けます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-contract"},
+   {...scenario("起動・台帳・記憶領域・パイプの依頼は、何を目的にしていますか？",workshopAskTheSystemThroughItsInterfaceTrials.purposes.choices,[workshopAskTheSystemThroughItsInterfaceTrials.purposes.answer],"OSがどんな資源や状態を扱うかを追います。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-purposes"},
+   {...scenario("APIを一回呼ぶと、毎回一回だけシステムコールが起きますか？",workshopAskTheSystemThroughItsInterfaceTrials.entry.choices,[workshopAskTheSystemThroughItsInterfaceTrials.entry.answer],"ライブラリに任せる処理と、カーネルが扱う処理を見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-entry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
