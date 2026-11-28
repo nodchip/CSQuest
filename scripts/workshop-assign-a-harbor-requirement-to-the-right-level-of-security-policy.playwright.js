@@ -47,11 +47,18 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage="observe";
+   const displayedOrder=()=>p.locator('[data-new-choice]').evaluateAll(buttons=>buttons.map(button=>button.dataset.newChoice).join(','));
+   if(await displayedOrder()!=='2,0,1')throw Error('the independent answers did not use their presentation order');
+   await choice(2).focus();
+   await p.keyboard.press('Tab');
+   if(await p.evaluate(()=>document.activeElement.dataset.newChoice)!=='0')throw Error('keyboard order did not follow the displayed answers');
    await answer([1]);await mustShow("個別の設定が、そのまま全体に使えるとは限りません。");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 2'))throw Error('incorrect action advanced');
    await choice(1).click();
    await answer([0]);await mustShow("同じ目標を、組織、課題、対象システムの順で具体化します。");await check();
+   const reviewOrder=await displayedOrder();
    await choice(1).focus();await p.keyboard.press('Space');await resume();
+   if(await displayedOrder()!==reviewOrder)throw Error('answer order changed after resuming');
    if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
    await trial();await mustShow("例外にも権限と目的、範囲を決め、いつまでも残らないようにします。");await check();
    if(!(await p.locator('#success-dialog').innerText()).includes("組織の方針は共通の原則、課題別の方針は具体的な問題の扱い、システム別の方針は個別の運用や設定を示します"))throw Error('lesson missing');
