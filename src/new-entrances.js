@@ -1,3 +1,4 @@
+import {designModelsForFerryReservations} from "./workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation.js";
 import {apiActionableErrorsAndReliableRecovery} from "./workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js";
 import {extendReservationApiWithCompatibility} from "./workshop-extend-a-reservation-api-without-changing-older-callers.js";
 import {reservationOperationContractAndInvariants} from "./workshop-write-an-operation-contract-and-check-data-and-time-invariants.js";
@@ -13068,6 +13069,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("人数の誤り、満員、同じ受領で、どの結果を返しますか？",apiActionableErrorsAndReliableRecovery.observe.choices,[apiActionableErrorsAndReliableRecovery.observe.answer],"失敗が起きた経路"),operationTrial:"fpl-workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it-observe"},
    {...scenario("内部で安全に扱えることと、利用者の確認が必要なことをどう分けますか？",apiActionableErrorsAndReliableRecovery.review.choices,[apiActionableErrorsAndReliableRecovery.review.answer],"回復できる条件を確かめる"),operationTrial:"fpl-workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it-review"},
+  ]},
+ 'workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation':{region:'workshop',title:"予約の種類、保存する情報、やりとりを別の図に表そう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房は『一つの便にいくつもの予約があり、一件の予約は一つの便のもの』という説明を受け取りました。何を示したいかで図を使い分けます。",
+  intro:"工房は『一つの便にいくつもの予約があり、一件の予約は一つの便のもの』という説明を受け取りました。何を示したいかで図を使い分けます。",
+  lesson:"構造のモデルはクラスや保存する実体の関係を表し、振る舞いのモデルは部品がどんな順にやりとりするかを表します。目的に応じてクラス図、ER図、シーケンス図を使い、言葉から対象、関係する数、操作を確認します。",
+  scenarios:[
+   {...scenario("図によって何を伝え、どの情報を別の図にしますか？",designModelsForFerryReservations.observe.choices,[designModelsForFerryReservations.observe.answer],"図が表すこと"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-observe"},
+   {...scenario("説明された便と予約の関係を、どの部品と数で表せますか？",designModelsForFerryReservations.review.choices,[designModelsForFerryReservations.review.answer],"説明からクラスの部品を選ぶ"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
