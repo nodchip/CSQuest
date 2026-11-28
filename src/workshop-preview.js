@@ -1,3 +1,4 @@
+import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
 import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
@@ -5308,6 +5309,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-public-repair-notice-visible":{button:'workshop-check-the-public-repair-notice-trial',label:"調べる機会と修正の手順を分ける",success:"公開された情報で確かめられることを整理しました。",run:workshopCheckThePublicRepairNoticeTrials.visible.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-public-repair-notice-evidence":{button:'workshop-check-the-public-repair-notice-trial',label:"報告、修正、動いている版を照合する",success:"必要な更新が工房へ届いたかを確かめました。",run:workshopCheckThePublicRepairNoticeTrials.evidence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-public-repair-notice-response":{button:'workshop-check-the-public-repair-notice-trial',label:"情報を知らせる相手と内容を選ぶ",success:"保守の担当が確認できる形にしました。",run:workshopCheckThePublicRepairNoticeTrials.response.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-public-repair-notice-balance":{button:'workshop-check-the-public-repair-notice-trial',label:"修理を使える状態にする条件を選ぶ",success:"公開の利点と修理を届ける作業を比べました。",run:workshopCheckThePublicRepairNoticeTrials.balance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restart-only-the-stalled-work-signals":{button:'workshop-restart-only-the-stalled-work-trial',label:"生存の合図と進捗の合図を分ける",success:"受付の返事と記録する仕事を区別しました。",run:workshopRestartOnlyTheStalledWorkTrials.signals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restart-only-the-stalled-work-restart":{button:'workshop-restart-only-the-stalled-work-trial',label:"別の処理で保存済みの台帳を読む",success:"受付を始め直しても確定済みの記録は残りました。",run:workshopRestartOnlyTheStalledWorkTrials.restart.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restart-only-the-stalled-work-scope":{button:'workshop-restart-only-the-stalled-work-trial',label:"故障の範囲に合う再開方法を選ぶ",success:"ほかの作業を続けながら必要な復旧を考えられました。",run:workshopRestartOnlyTheStalledWorkTrials.scope.run,draw:drawNoticeLogicTable},

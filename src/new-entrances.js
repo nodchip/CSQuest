@@ -1,3 +1,4 @@
+import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
 import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
@@ -6758,6 +6759,16 @@ export const newEntrances={
    {...scenario("停止した受付を終えたあと、どの記録を復旧できましたか？",workshopRestartOnlyTheStalledWorkTrials.restart.choices,[workshopRestartOnlyTheStalledWorkTrials.restart.answer],"終了した処理と、起動し直した処理の結果を見ます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-restart"},
    {...scenario("一つのサービス、装置、機械全体のどこが止まったかで、どう対応しますか？",workshopRestartOnlyTheStalledWorkTrials.scope.choices,[workshopRestartOnlyTheStalledWorkTrials.scope.answer],"ほかに続けられる仕事と、再起動する範囲を考えます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-scope"},
    {...scenario("同じ停止が続いたら、再開できたことを何で判断しますか？",workshopRestartOnlyTheStalledWorkTrials.policy.choices,[workshopRestartOnlyTheStalledWorkTrials.policy.answer],"試す回数と、実際に記録が進んだかを見ます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-policy"},
+  ]},
+ 'workshop-check-the-public-repair-notice':{region:'workshop',title:"公開された修理の知らせを読んで、工房の道具を確かめる",goal:"公開されたソースを調べられる利点と、修理を届けるための作業を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が公開の設計書と修理した道具を照らし合わせている。",
+  intro:"他の工房から、機械の土台に関する保守の知らせが届きました。公開された修理を誰でも調べられますが、工房の機械ではどの版が使われているでしょうか。",
+  lesson:"公開されたカーネルのソースは、開発者以外も調べ、修正を検証する機会を増やします。その機会が実際の修正につながるには、報告、検査、配布、使用する機械での適用と確認が必要です。",
+  scenarios:[
+   {...scenario("公開されたソースと修正から、何を調べられますか？",workshopCheckThePublicRepairNoticeTrials.visible.choices,[workshopCheckThePublicRepairNoticeTrials.visible.answer],"誰が調べられるかと、修理がすでに届いたかを分けます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-visible"},
+   {...scenario("工房で使うカーネルに関係する修正は、どんな情報で確認しますか？",workshopCheckThePublicRepairNoticeTrials.evidence.choices,[workshopCheckThePublicRepairNoticeTrials.evidence.answer],"配布元の知らせと、実際に動く版を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-evidence"},
+   {...scenario("まだ知られていない問題かもしれないときは、誰に伝えますか？",workshopCheckThePublicRepairNoticeTrials.response.choices,[workshopCheckThePublicRepairNoticeTrials.response.answer],"公開されている情報と、担当する窓口を調べます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-response"},
+   {...scenario("公開されていることの長所と、続けるために要る仕事は何ですか？",workshopCheckThePublicRepairNoticeTrials.balance.choices,[workshopCheckThePublicRepairNoticeTrials.balance.answer],"調べる人、確認、使う人への配布を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-balance"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
