@@ -1,3 +1,4 @@
+import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
 import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
 import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
@@ -5246,6 +5247,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-plan-for-each-machine-goals":{button:'workshop-choose-a-plan-for-each-machine-trial',label:"場所ごとの設計条件を合わせる",success:"用途ごとに調べることを決めました。",run:workshopChooseAPlanForEachMachineTrials.goals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-plan-for-each-machine-deadlines":{button:'workshop-choose-a-plan-for-each-machine-trial',label:"途中の制御と切替えの時刻を数える",success:"期限に合わせた選択を確認できました。",run:workshopChooseAPlanForEachMachineTrials.deadlines.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-plan-for-each-machine-mobile":{button:'workshop-choose-a-plan-for-each-machine-trial',label:"再開する時間と、待つ間の費用を比べる",success:"速さと電力を合わせて決めました。",run:workshopChooseAPlanForEachMachineTrials.mobile.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-plan-for-each-machine-tradeoffs":{button:'workshop-choose-a-plan-for-each-machine-trial',label:"守る条件と測る値を一緒に選ぶ",success:"用途に応じた設計を考えられました。",run:workshopChooseAPlanForEachMachineTrials.tradeoffs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-same-system-in-different-places-specialized":{button:'workshop-the-same-system-in-different-places-trial',label:"用途別に使う機能を選ぶ",success:"同じ仕事と用途ごとの仕事を見分けました。",run:workshopTheSameSystemInDifferentPlacesTrials.specialized.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-same-system-in-different-places-startup":{button:'workshop-the-same-system-in-different-places-trial',label:"起動係と中心部、使える版を確認する",success:"起動前の扱いが分かりました。",run:workshopTheSameSystemInDifferentPlacesTrials.startup.run,draw:drawNoticeLogicTable},
  "fpl-workshop-the-same-system-in-different-places-efficiency":{button:'workshop-the-same-system-in-different-places-trial',label:"毎回の確認と完了の合図を比べる",success:"待つ間の仕事の違いを確かめました。",run:workshopTheSameSystemInDifferentPlacesTrials.efficiency.run,draw:drawNoticeLogicTable},

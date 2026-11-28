@@ -1,3 +1,4 @@
+import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
 import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
 import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
@@ -6075,6 +6076,16 @@ export const newEntrances={
    {...scenario("工房の装置が起動する前に、どの部品をどんな順で確かめますか？",workshopTheSameSystemInDifferentPlacesTrials.startup.choices,[workshopTheSameSystemInDifferentPlacesTrials.startup.answer],"先に使う仕組みは、信頼できない部品に頼らないようにします。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-startup"},
    {...scenario("三刻かかる装置を待つ間に、ほかの仕事を進めるには？",workshopTheSameSystemInDifferentPlacesTrials.efficiency.choices,[workshopTheSameSystemInDifferentPlacesTrials.efficiency.answer],"いつ終わったかを知らせる仕組みと、進む作業を見ます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-efficiency"},
    {...scenario("新しい装置Bに替えても、古い道具が同じ方法で点灯を頼むには？",workshopTheSameSystemInDifferentPlacesTrials.devices.choices,[workshopTheSameSystemInDifferentPlacesTrials.devices.answer],"使う人との約束と、装置に合わせる仕事を分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-devices"},
+  ]},
+ 'workshop-choose-a-plan-for-each-machine':{region:'workshop',title:"期限を守る装置、持ち運ぶ道具、受付に合う設計を選ぶ",goal:"守る条件を決めてから、処理の速さや電力との兼ね合いを調べよう。",person:'lira',
+  endingAlt:"工房の仲間が、時刻どおりに動く小型装置、携帯用の灯り、何件も受ける受付をそれぞれ試す。",
+  intro:"工房は庭の制御、持ち運ぶ灯り、旅人の受付を作ります。庭では決まった時刻に動く必要があり、灯りは電池を使います。受付は正しい依頼を守りながら、忙しい時間に返事を届けます。何を優先して設計するかを決めてください。",
+  lesson:"OSを設計するときは、効率、堅牢性、互換性、移植性、電力、安全性などを用途に合わせて比べます。リアルタイムでは締切、持ち運ぶ機器では電力と応答、サーバーでは処理量と遅い返事、保護の条件が効きます。必要な条件を保つ選択肢の中で、費用を比べます。",
+  scenarios:[
+   {...scenario("三つの用途では、まず何を失わないように設計しますか？",workshopChooseAPlanForEachMachineTrials.goals.choices,[workshopChooseAPlanForEachMachineTrials.goals.answer],"一番速い時だけでなく、必ず必要なことを見ます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-goals"},
+   {...scenario("制御を時刻4までに終えるには、通常の仕事の途中でどう動きますか？",workshopChooseAPlanForEachMachineTrials.deadlines.choices,[workshopChooseAPlanForEachMachineTrials.deadlines.answer],"仕事を切替える時間も数えます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-deadlines"},
+   {...scenario("入力のあと一拍以内に再開する灯りは、どの待ち方で電力を抑えられますか？",workshopChooseAPlanForEachMachineTrials.mobile.choices,[workshopChooseAPlanForEachMachineTrials.mobile.answer],"返事に間に合う方式だけを残して費用を比べます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-mobile"},
+   {...scenario("受付の安全と使いやすさを保って、どう性能を見直しますか？",workshopChooseAPlanForEachMachineTrials.tradeoffs.choices,[workshopChooseAPlanForEachMachineTrials.tradeoffs.answer],"守りたい条件を残したまま測る方法を考えます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-tradeoffs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
