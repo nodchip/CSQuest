@@ -1,3 +1,4 @@
+import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
@@ -7033,6 +7034,16 @@ export const newEntrances={
    {...scenario("長さが混じる場合、次の命令はどこから始まりますか？",eachInstructionBegins.walk.choices,[eachInstructionBegins.walk.answer],"今回の長さを、その命令の先頭に足します。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-walk"},
    {...scenario("命令に書いていない値を、どこから取る場合がありますか？",eachInstructionBegins.operands.choices,[eachInstructionBegins.operands.answer],"スタック、累算器、レジスタの書き込み先を比べます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-operands"},
    {...scenario("短い形式を使うか決めるには何を確かめますか？",eachInstructionBegins.trade.choices,[eachInstructionBegins.trade.answer],"同じ仕事を表す命令の総数とバイト数を見ます。"),operationTrial:"fpl-workshop-find-where-each-instruction-begins-trade"},
+  ]},
+ 'workshop-read-the-fields-on-an-instruction-plate':{region:'workshop',title:"命令札の欄に、操作と値の場所を刻む",goal:"命令のビットを操作と引数に分け、記号を機械語へ読み替えよう。",person:'lira',
+  endingAlt:"弟子が割り付けの違う三枚の真鍮の命令札を並べ、工房の師匠が読み取り機に合う札を確認している。",
+  intro:"工房の二つの計算台で、読み方の違う札が混ざりました。操作の種類、値を読む場所、値を書く場所を示す欄を見て、札に書かれた処理を読み解きましょう。",
+  lesson:"命令セットは、機械語のどのビットが操作と引数を表し、その命令が何をするかを定めます。RISC-VのR形式は入力元と書き込み先のレジスタ番号を、I形式は即値などを使い、S形式は書き込む番地のための即値を二つの箇所に分けます。",
+  scenarios:[
+   {...scenario("addの結果をどこへ置きますか？",fieldsOnInstructionPlate.register.choices,[fieldsOnInstructionPlate.register.answer],"記号表記の最初の引数と、命令のrdの欄を見ます。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-register"},
+   {...scenario("同じ即値−4を持つ二つの命令は、同じことをしますか？",fieldsOnInstructionPlate.immediate.choices,[fieldsOnInstructionPlate.immediate.answer],"演算する命令と、メモリから値を読む命令を比べます。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-immediate"},
+   {...scenario("swはどの値をどこへ置きますか？",fieldsOnInstructionPlate.store.choices,[fieldsOnInstructionPlate.store.answer],"基点、差、渡す値がそれぞれ別の欄にあります。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-store"},
+   {...scenario("機械語と記号表記が合うか、どう調べますか？",fieldsOnInstructionPlate.check.choices,[fieldsOnInstructionPlate.check.answer],"読む機械の命令セットが決まっている必要があります。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

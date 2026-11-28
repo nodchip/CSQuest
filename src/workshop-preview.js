@@ -1,3 +1,4 @@
+import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
 import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
@@ -5333,6 +5334,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-fields-on-an-instruction-plate-register":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"R形式の入力元と書き込み先を選ぶ",success:"三つのレジスタの役割を見分けられました。",run:fieldsOnInstructionPlate.register.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-fields-on-an-instruction-plate-immediate":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"I形式の即値の使い方を選ぶ",success:"即値が算術と番地に使われることを確認しました。",run:fieldsOnInstructionPlate.immediate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-fields-on-an-instruction-plate-store":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"S形式で書き込む番地と値を選ぶ",success:"工房の棚に指定どおり値を保存できました。",run:fieldsOnInstructionPlate.store.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-fields-on-an-instruction-plate-check":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"符号化と逆アセンブルの関係を選ぶ",success:"札を組み立てた人と、計算台が読む結果を照らし合わせられました。",run:fieldsOnInstructionPlate.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-instruction-begins-length":{button:'workshop-find-where-each-instruction-begins-trial',label:"固定長と圧縮命令の働きを比べる",success:"同じ加算を表す二つの形を見分けました。",run:eachInstructionBegins.length.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-instruction-begins-walk":{button:'workshop-find-where-each-instruction-begins-trial',label:"命令の先頭と長さをたどる",success:"札の途中を先頭として読まずに進めました。",run:eachInstructionBegins.walk.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-instruction-begins-operands":{button:'workshop-find-where-each-instruction-begins-trial',label:"明示する場所の数を比べる",success:"どの場所を命令が指定するか区別できました。",run:eachInstructionBegins.operands.run,draw:drawNoticeLogicTable},
