@@ -13,7 +13,7 @@
 | 3 | KA Core | 静的・動的試験ツール | 検証済み | 実 Node の構文が成功、実行が失敗する例と確認する性質を比較 |
 | 4a | KA Core | ビルドシステム・再現性 | 検証済み | 全て作る・差分・入力の隔離・比較を選択 |
 | 4b | KA Core | 継続的インテグレーション | 検証済み | 版A/B/Cと自動ビルド・基本試験の状態を照合 |
-| 4c | KA Core | 依存関係管理 | 部分 | 656で材料表とキャッシュの固定例。実パッケージ管理は未評価。 |
+| 4c | KA Core | 依存関係管理 | 検証済み | npmと同じSemVerライブラリーの範囲照合、直接・間接とロックの役割を確認 |
 | 5 | KA Core | 設計・意思疎通の道具 | 未照合 | 実ツールの選択と利用を要照合。 |
 | 6 | KA Core | 道具の統合 | 未照合 | 実際の統合を要照合。 |
 | 7 | KA Core | IDE のデバッグ・検索等 | 部分 | 工房で実行・停止・一手実行を使う。検索・索引、リファクタリング、コード支援、実 IDE の操作は直接評価しない。[検証記録](workshop-build-counter-audit.md) |
@@ -47,3 +47,5 @@
 操作、検証、評価の範囲は[文法の検査が通っても、動かした試験が失敗する例を調べよう](workshop-compare-a-static-syntax-check-with-a-failed-runtime-test-audit.md)を参照。
 
 操作、検証、評価の範囲は[組み立てと試験が、どの版を確かめた結果か調べよう](workshop-match-a-build-and-continuous-integration-report-to-its-revision-audit.md)を参照。
+
+操作、検証、評価の範囲は[材料の版を選ぶ範囲と、いま使っている版を調べよう](workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-audit.md)を参照。

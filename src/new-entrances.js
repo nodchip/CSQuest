@@ -1,3 +1,4 @@
+import {componentSemverAndLockfile} from "./workshop-check-a-version-range-and-a-lockfile-before-updating-a-component.js";
 import {buildAutomationAndCiRevision} from "./workshop-match-a-build-and-continuous-integration-report-to-its-revision.js";
 import {staticAndRuntimeChecksInDevelopment} from "./workshop-compare-a-static-syntax-check-with-a-failed-runtime-test.js";
 import {releaseTagAndRollback} from "./workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version.js";
@@ -12834,6 +12835,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("速い組み立てと、同じ結果を作るためにどんな検査を用意しますか？",buildAutomationAndCiRevision.observe.choices,[buildAutomationAndCiRevision.observe.answer],"二つの組み立て方"),operationTrial:"fpl-workshop-match-a-build-and-continuous-integration-report-to-its-revision-observe"},
    {...scenario("共有コードの状態を、どの実行と版で判断しますか？",buildAutomationAndCiRevision.review.choices,[buildAutomationAndCiRevision.review.answer],"共通の枝の検査記録"),operationTrial:"fpl-workshop-match-a-build-and-continuous-integration-report-to-its-revision-review"},
+  ]},
+ 'workshop-check-a-version-range-and-a-lockfile-before-updating-a-component':{region:'workshop',title:"材料の版を選ぶ範囲と、いま使っている版を調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"工房は案内の文字を整える部品を更新します。選んでもよい版の範囲と、今の成果を作った正確な版を区別します。",
+  intro:"工房は案内の文字を整える部品を更新します。選んでもよい版の範囲と、今の成果を作った正確な版を区別します。",
+  lesson:"依存関係の管理では、選ぶ版の範囲と採用した版を区別し、他の部品が必要とする版も記録します。互換性の目安としてSemVerを読み、更新記録とロックを確認して、固定された構成から作り直して試験します。",
+  scenarios:[
+   {...scenario("部品の候補の範囲と、現在使った版は何が違いますか？",componentSemverAndLockfile.observe.choices,[componentSemverAndLockfile.observe.answer],"npmのSemVer処理で確かめた候補"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-observe"},
+   {...scenario("部品を更新する場合、どの内容を確認して共有しますか？",componentSemverAndLockfile.review.choices,[componentSemverAndLockfile.review.answer],"安全に更新する手順"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

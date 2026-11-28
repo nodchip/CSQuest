@@ -3000,7 +3000,7 @@ SE-Tools:トピック:KA Core:2,SE,SE-Tools,トピック,KA Core,2,リリース�
 SE-Tools:トピック:KA Core:3,SE,SE-Tools,トピック,KA Core,3,静的・動的試験ツール,検証済み,実 Node の構文が成功、実行が失敗する例と確認する性質を比較,coverage-se-tools.md,13,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4a,SE,SE-Tools,トピック,KA Core,4a,ビルドシステム・再現性,検証済み,全て作る・差分・入力の隔離・比較を選択,coverage-se-tools.md,14,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4b,SE,SE-Tools,トピック,KA Core,4b,継続的インテグレーション,検証済み,版A/B/Cと自動ビルド・基本試験の状態を照合,coverage-se-tools.md,15,原典照合結果は監査記録参照
-SE-Tools:トピック:KA Core:4c,SE,SE-Tools,トピック,KA Core,4c,依存関係管理,部分,656で材料表とキャッシュの固定例。実パッケージ管理は未評価。,coverage-se-tools.md,16,原典照合結果は監査記録参照
+SE-Tools:トピック:KA Core:4c,SE,SE-Tools,トピック,KA Core,4c,依存関係管理,検証済み,npmと同じSemVerライブラリーの範囲照合、直接・間接とロックの役割を確認,coverage-se-tools.md,16,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:5,SE,SE-Tools,トピック,KA Core,5,設計・意思疎通の道具,未照合,実ツールの選択と利用を要照合。,coverage-se-tools.md,17,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:6,SE,SE-Tools,トピック,KA Core,6,道具の統合,未照合,実際の統合を要照合。,coverage-se-tools.md,18,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:7,SE,SE-Tools,トピック,KA Core,7,IDE のデバッグ・検索等,部分,工房で実行・停止・一手実行を使う。検索・索引、リファクタリング、コード支援、実 IDE の操作は直接評価しない。[検証記録](workshop-build-counter-audit.md),coverage-se-tools.md,19,原典照合結果は監査記録参照
