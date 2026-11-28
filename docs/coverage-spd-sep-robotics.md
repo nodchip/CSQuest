@@ -9,7 +9,7 @@
 | 1 | Non-core | ロボットのアルゴリズムの公平性・透明性・説明責任 | 検証済み | 条件別失敗、判断に使った情報と説明、変更や問い合わせの担当を区別 |
 | 2 | Non-core | 判断における偏りの緩和 | 検証済み | 失敗の多い条件を増やし、止める条件と改良の両方を別のデータで再評価 |
 | 3 | Non-core | 公共空間における安全 | 検証済み | 歩行者と経路が重なる所、遮蔽・天候・故障と安全側の停止を調べる |
-| 4 | Non-core | データ保護法の遵守 | 未照合 | 対応例を要照合。 |
+| 4 | Non-core | データ保護法の遵守 | 検証済み | 画像で個人を識別できる場合を考え、目的、案内、限定取得、保護・削除と適用法の確認を選ぶ |
 | 5 | Non-core | 医療ロボットと患者の同意・信頼 | 未照合 | 対応例を要照合。 |
 
 ## 例示学習成果
@@ -29,3 +29,5 @@
 操作、検証、評価の範囲は[荷車を改良した後の記録と、公開されたロボットの調査を読もう](workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-audit.md)を参照。
 
 操作、検証、評価の範囲は[見通せない角で、荷車と歩く人が安全に待てるようにしよう](workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart-audit.md)を参照。
+
+操作、検証、評価の範囲は[動く荷車が見たものから、残す理由のある記録を選ぼう](workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {reviewRobotDataRetention} from "./workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose.js";
 import {planPublicRobotRisk} from "./workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart.js";
 import {evaluateRobotBiasMitigation} from "./workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit.js";
 import {evaluateFairCartDecisions} from "./workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation.js";
@@ -15469,6 +15470,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("模型の試験では、停止に必要な距離が１m、追加の余裕も１mです。角で見えるのは1.5mだけです。どうしますか？",planPublicRobotRisk.observe.choices,[planPublicRobotRisk.observe.answer],"角を曲がる前"),operationTrial:"fpl-workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart-observe"},
    {...scenario("運行の案内を加えました。開放前と変更が出たときに何を確認しますか？",planPublicRobotRisk.review.choices,[planPublicRobotRisk.review.answer],"人が通る場所での点検"),operationTrial:"fpl-workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart-review"},
+  ]},
+ 'workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose':{region:'workshop',title:"動く荷車が見たものから、残す理由のある記録を選ぼう",goal:"利用目的、個人を識別できる範囲、保存期間と閲覧の担当を確かめます。",person:'lira',
+  endingAlt:"市場の荷車は近くを確認するため、人や店が映る観測を一時的に使います。観測がそのまま記録庫へ流れている例が見つかりました。",
+  intro:"市場の荷車は近くを確認するため、人や店が映る観測を一時的に使います。観測がそのまま記録庫へ流れている例が見つかりました。",
+  lesson:"ロボットで得たデータは、目的、個人を識別できるか、保存と提供を調べて管理します。用途を変える場合は、適用される制度と必要な手続を確認します。",
+  scenarios:[
+   {...scenario("人をよけるための連続した画像を、荷車が止まった後にもすべて残す必要がありますか？",reviewRobotDataRetention.observe.choices,[reviewRobotDataRetention.observe.answer],"観測と保存"),operationTrial:"fpl-workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose-observe"},
+   {...scenario("次に、別の会社から画像を研究にも使いたいと言われました。運営側は何を確かめますか？",reviewRobotDataRetention.review.choices,[reviewRobotDataRetention.review.answer],"提供と変更の判断"),operationTrial:"fpl-workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
