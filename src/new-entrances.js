@@ -1,3 +1,4 @@
+import {relationalCompatibilityOfReservationClients} from "./workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it.js";
 import {implicitOrderingContractAndRisks} from "./workshop-find-an-undocumented-ordering-assumption-before-changing-a-list.js";
 import {verifyDocumentationAndInstructionalArtifacts} from "./workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it.js";
 import {asyncAndConcurrentMessageTestPlan} from "./workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates.js";
@@ -13527,6 +13528,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("書いていない順序が変わると、どのような影響が出ますか？",implicitOrderingContractAndRisks.observe.choices,[implicitOrderingContractAndRisks.observe.answer],"文書と、使われ方の違い"),operationTrial:"fpl-workshop-find-an-undocumented-ordering-assumption-before-changing-a-list-observe"},
    {...scenario("違う使い方と並びの約束を、どう調査して記録しますか？",implicitOrderingContractAndRisks.review.choices,[implicitOrderingContractAndRisks.review.answer],"並びを変える場合の確認"),operationTrial:"fpl-workshop-find-an-undocumented-ordering-assumption-before-changing-a-list-review"},
+  ]},
+ 'workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it':{region:'workshop',title:"同じ変更でも、どの旅人の道具が使えなくなるかを確かめよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"工房は便の一覧に出発地名を追加し、並び方も変える案を出しました。違う使い方をする三つの道具を見ます。",
+  intro:"工房は便の一覧に出発地名を追加し、並び方も変える案を出しました。違う使い方をする三つの道具を見ます。",
+  lesson:"後方互換性は、提供した約束と利用側の動作が合うかに関わります。名前や型を保っても、順序や既定値、厳密な読み方によって影響します。支える使い方を試し、必要な移行を計画します。",
+  scenarios:[
+   {...scenario("二つの変更は、三つの道具にそれぞれどう影響しますか？",relationalCompatibilityOfReservationClients.observe.choices,[relationalCompatibilityOfReservationClients.observe.answer],"公開した約束と三つの利用方法"),operationTrial:"fpl-workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it-observe"},
+   {...scenario("変更の前に確認する契約と使い方をどう決めますか？",relationalCompatibilityOfReservationClients.review.choices,[relationalCompatibilityOfReservationClients.review.answer],"支える範囲を決める"),operationTrial:"fpl-workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
