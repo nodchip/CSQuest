@@ -1604,7 +1604,7 @@ GIT-Animation:トピック:KA Core:6d,GIT,GIT-Animation,トピック,KA Core,6d,
 GIT-Animation:学習成果:KA Core:1,GIT,GIT-Animation,学習成果,KA Core,1,モデルとリグで各原則を視覚的に説明,ゲーム内の代替評価を検証済み,CC0の芽の精霊のモデルから抽出した姿勢と固定場面を使い、見える効果と原則の対応を選ぶ,coverage-git-animation.md,37,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:2,GIT,GIT-Animation,学習成果,KA Core,2,順運動学で各部の位置・向き,部分,183で平面２関節を操作。任意の角度や３次元は未評価。,coverage-git-animation.md,38,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:3,GIT,GIT-Animation,学習成果,KA Core,3,位置・向きから逆運動学で関節の向き,部分,184で選択肢から姿勢を探す。一般の解法と先端の向きは未評価。,coverage-git-animation.md,39,原典照合結果は監査記録参照
-GIT-Animation:学習成果:KA Core:4,GIT,GIT-Animation,学習成果,KA Core,4,回転表現のトレードオフ比較,部分,730でオイラー角の特異点とクォータニオン、731で正規化線形補間と球面線形補間を比較。一般の姿勢、精度・性能は未評価。,coverage-git-animation.md,40,原典照合結果は監査記録参照
+GIT-Animation:学習成果:KA Core:4,GIT,GIT-Animation,学習成果,KA Core,4,回転表現のトレードオフ比較,ゲーム内の代替評価を検証済み,オイラー角、行列、単位クォータニオンの制約を比べ、角度の継ぎ目で短い回転を選ぶ,coverage-git-animation.md,40,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:5,GIT,GIT-Animation,学習成果,KA Core,5,スプライン補間のプログラム,部分,634で１次元の Catmull–Rom を操作。一般の位置・向きと実際のプログラム作成は評価しない。,coverage-git-animation.md,41,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:6,GIT,GIT-Animation,学習成果,KA Core,6,既存ソフトで単純な有機的形状を構築・リグ付け・アニメーション制作,未照合,実際のソフトでの制作は未評価。,coverage-git-animation.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:1,GIT,GIT-Fundamentals,トピック,CS Core,1,グラフィックス・対話技術の用途とリスク,部分,用途とリスクの固定例は子項目を参照。一般的な比較は未評価。,coverage-git-fundamentals.md,9,原典照合結果は監査記録参照・親子重複候補

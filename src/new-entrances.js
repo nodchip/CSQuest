@@ -1,3 +1,4 @@
+import {lanternRotationRepresentations} from "./workshop-choose-a-rotation-for-a-lantern-between-two-key-poses.js";
 import {alignmentOfMotionCapture} from "./workshop-synchronize-two-views-and-reconstruct-a-spirit-marker.js";
 import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js";
 import {budMotionPrinciples} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
@@ -11295,6 +11296,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの記録を同じ時刻で組み合わせると、２コマ目の印はどこですか？",alignmentOfMotionCapture.cameras.choices,[alignmentOfMotionCapture.cameras.answer],"直交する二つのカメラ。事前に尺度と向きをそろえた簡略例"),operationTrial:"fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-cameras"},
    {...scenario("次の収録では何を準備し、隠れた印はどう記録しますか？",alignmentOfMotionCapture.setup.choices,[alignmentOfMotionCapture.setup.answer],"立体の姿勢を記録する前に確認するもの"),operationTrial:"fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-setup"},
+  ]},
+ 'workshop-choose-a-rotation-for-a-lantern-between-two-key-poses':{region:'workshop',title:"二つの姿勢の間でランタンを短く回そう",goal:"三つの回転表現と短い弧の選び方を比べます。",person:'lira',
+  endingAlt:"三つの輪を備えた回転台と、別の向きの球を調べる工房",
+  intro:"道案内のランタンが、少し向きを変えるだけの場面で大きく一周しかけます。姿勢をどう記録し、どちらの弧でつなぐかを確かめます。",
+  lesson:"回転表現の選び方で、読み取りやすさと数値計算の扱いが変わります。オイラー角は軸の順と特異点に注意し、回転行列は直交性を保ちます。単位クォータニオンには同じ姿勢を表す二つの符号があり、球面線形補間では符号を選んで短い弧をたどります。",
+  scenarios:[
+   {...scenario("角度の編集、回転の補間、点の移動にどう表現を使い分けますか？",lanternRotationRepresentations.axes.choices,[lanternRotationRepresentations.axes.answer],"同じ三次元の向きを記録する方法"),operationTrial:"fpl-workshop-choose-a-rotation-for-a-lantern-between-two-key-poses-axes"},
+   {...scenario("350°から10°へ最短で進むとき、その中間の向きはどれですか？",lanternRotationRepresentations.shortArc.choices,[lanternRotationRepresentations.shortArc.answer],"同じ軸まわりのランタンの向き"),operationTrial:"fpl-workshop-choose-a-rotation-for-a-lantern-between-two-key-poses-shortArc"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
