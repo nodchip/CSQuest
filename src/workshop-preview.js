@@ -1,3 +1,4 @@
+import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
 import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
 import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
@@ -5259,6 +5260,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-who-may-change-the-ledger-surface":{button:'workshop-check-who-may-change-the-ledger-trial',label:"三つの受付と守る対象を結びつける",success:"何がどこで守られているか確認しました。",run:workshopCheckWhoMayChangeTheLedgerTrials.surface.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-who-may-change-the-ledger-grant":{button:'workshop-check-who-may-change-the-ledger-trial',label:"利用者と対象ごとの許可を選ぶ",success:"各係が必要な記録だけを開けるようになりました。",run:workshopCheckWhoMayChangeTheLedgerTrials.grant.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-who-may-change-the-ledger-defenses":{button:'workshop-check-who-may-change-the-ledger-trial',label:"守りの役割と確かめる結果を選ぶ",success:"異なる確認を組み合わせられました。",run:workshopCheckWhoMayChangeTheLedgerTrials.defenses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-who-may-change-the-ledger-evidence":{button:'workshop-check-who-may-change-the-ledger-trial',label:"許可と拒否の両方を確かめる",success:"必要な操作を保ったまま保護を照合しました。",run:workshopCheckWhoMayChangeTheLedgerTrials.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-cost-of-crossing-the-gate-cost":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"OSの境界を通る回数と費用を比べる",success:"同じ仕事にかかる境界の費用を比較しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.cost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-cost-of-crossing-the-gate-tlb":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"TLBの再利用とやり直しを比べる",success:"保存された番地の変換と再利用の関係を確認しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.tlb.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-cost-of-crossing-the-gate-cache":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"同じコアと別のコアの時間を照合する",success:"データが残っている利点とコアの空き方を比較しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.cache.run,draw:drawNoticeLogicTable},

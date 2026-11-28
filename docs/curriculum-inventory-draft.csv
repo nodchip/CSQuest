@@ -2512,7 +2512,7 @@ OS-Principles:学習成果:CS Core:4,OS,OS-Principles,学習成果,CS Core,4,ア
 OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS の分離、保護、スループットの技術を他の場面へ応用,ゲーム内の代替評価を検証済み,台帳の記録と認可を守って工程を重ね、仕分け所の地区別の場所・確定役・別工程へ応用する。,coverage-os-principles.md,31,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:6,OS,OS-Principles,学習成果,CS Core,6,モード分離が安全性・性能に与える影響,ゲーム内の代替評価を検証済み,装置操作を制限し、複数の小さな依頼をまとめる際に権限確認を保ち、境界を通る回数の違いを判断する。,coverage-os-principles.md,32,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:7,OS,OS-Principles,学習成果,CS Core,7,多重プログラミングでの割込みの利点と欠点,ゲーム内の代替評価を検証済み,CPUの空き時間の利用と、頻繁な通知処理に費やす時間を、同じ負荷の模型で比較する。,coverage-os-principles.md,33,原典照合結果は監査記録参照
-OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,部分,671 の受付権限・照合。一般の攻撃分析と実 OS は未評価。,coverage-os-principles.md,34,原典照合結果は監査記録参照
+OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,ゲーム内の代替評価を検証済み,台帳へのアクセス、権限の大きいサービスへの入力、装置の割当て範囲を防御側から分類し、権限・入力の検査、DMA制限、記録で確認する。,coverage-os-principles.md,34,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:1,OS,OS-Process,トピック,KA Core,1,プロセス・スレッド、仮想化、保護、状態、メモリ分離,検証済み,`forge-task-contexts` で実行位置を分けるスレッドとプロセス、記録の共有、番地の保護と状態を、３件の交代と頁の対応で確かめる。,coverage-os-process.md,9,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:2,OS,OS-Process,トピック,KA Core,2,メモリの構成・区分,検証済み,`forge-memory-layout` でコード、値を持つ静的データ、ゼロで始まる静的データと、呼出しのスタック、動的なヒープを用途と寿命で使い分ける。,coverage-os-process.md,10,原典照合結果は監査記録参照
 OS-Process:トピック:KA Core:3,OS,OS-Process,トピック,KA Core,3,実行ファイルの作成と読込み、共有ライブラリ、動的リンク,検証済み,`forge-link-and-load` でオブジェクトの定義と相対呼出しを結び、領域と開始位置を用意する。共有ライブラリの欠落と名前の欠落、起動時と呼出し時の結び付けを区別する。,coverage-os-process.md,11,原典照合結果は監査記録参照
