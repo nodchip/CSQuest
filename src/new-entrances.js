@@ -1,3 +1,4 @@
+import {opaqueAndTransparentReservationTests} from "./workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check.js";
 import {objectTestsAndMockDependencies} from "./workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators.js";
 import {tddAndAutomatedRepeatTests} from "./workshop-automatically-repeat-a-test-first-cycle-when-a-manifest-changes.js";
 import {runMatrixAndInterpretCodeAndEnvironmentCoverage} from "./workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage.js";
@@ -13329,6 +13330,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ操作を持つ違う実体で、何を共通に、何を別に試しますか？",objectTestsAndMockDependencies.observe.choices,[objectTestsAndMockDependencies.observe.answer],"インターフェースを同じにした二つの実体"),operationTrial:"fpl-workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators-observe"},
    {...scenario("伝令を外から渡せると、どの動きを検査できますか？",objectTestsAndMockDependencies.review.choices,[objectTestsAndMockDependencies.review.answer],"伝令を入れ替えて試す"),operationTrial:"fpl-workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators-review"},
+  ]},
+ 'workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check':{region:'workshop',title:"外から分かる約束と、中の分岐から別の試験を選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"残席をチェックする道具を試します。用件だけを読む場合と、中が見える場合では、どんな条件が見つかるか比べます。",
+  intro:"残席をチェックする道具を試します。用件だけを読む場合と、中が見える場合では、どんな条件が見つかるか比べます。",
+  lesson:"ブラックボックスの試験は仕様や外からの振る舞いで条件を選びます。ホワイトボックスは内部の判定や経路を使います。両方で期待する結果を検証し、試していない範囲を記録します。",
+  scenarios:[
+   {...scenario("二つの試験では、試す条件を何から選びますか？",opaqueAndTransparentReservationTests.observe.choices,[opaqueAndTransparentReservationTests.observe.answer],"二つの方法で選ぶ試験"),operationTrial:"fpl-workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check-observe"},
+   {...scenario("両方の方法で得た条件をどう組み合わせますか？",opaqueAndTransparentReservationTests.review.choices,[opaqueAndTransparentReservationTests.review.answer],"両方を使う理由"),operationTrial:"fpl-workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
