@@ -1,3 +1,4 @@
+import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
 import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
@@ -5302,6 +5303,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-rebuild-one-missing-shelf-layers":{button:'workshop-rebuild-one-missing-shelf-trial',label:"ハードウェアとソフトウェアの備えを選ぶ",success:"故障を見つけて、別の資源で続ける手段を用意しました。",run:workshopRebuildOneMissingShelfTrials.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rebuild-one-missing-shelf-parity":{button:'workshop-rebuild-one-missing-shelf-trial',label:"失った一つと二つの記録を比べる",success:"確認札で値を決められる範囲が分かりました。",run:workshopRebuildOneMissingShelfTrials.parity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rebuild-one-missing-shelf-levels":{button:'workshop-rebuild-one-missing-shelf-trial',label:"三つの方式の容量と条件を比較する",success:"必要な容量と故障の数を両方考えられました。",run:workshopRebuildOneMissingShelfTrials.levels.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rebuild-one-missing-shelf-tradeoff":{button:'workshop-rebuild-one-missing-shelf-trial',label:"記録を守る費用と、その範囲を選ぶ",success:"通常時と故障時に必要な保存の方法を選べました。",run:workshopRebuildOneMissingShelfTrials.tradeoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-harbor-lights-available-compare":{button:'workshop-keep-the-harbor-lights-available-trial',label:"使えた割合と中断しなかった数を照合する",success:"時間と連続して使えた仕事を区別しました。",run:workshopKeepTheHarborLightsAvailableTrials.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-harbor-lights-available-repair":{button:'workshop-keep-the-harbor-lights-available-trial',label:"修理、故障を減らす、切替えを比べる",success:"仕事を止めずに続けるための対策を考えられました。",run:workshopKeepTheHarborLightsAvailableTrials.repair.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-harbor-lights-available-measures":{button:'workshop-keep-the-harbor-lights-available-trial',label:"可用性を観察する二つの数を選ぶ",success:"仕事の条件に合う測り方を選びました。",run:workshopKeepTheHarborLightsAvailableTrials.measures.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
 import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
 import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
@@ -6692,6 +6693,16 @@ export const newEntrances={
    {...scenario("灯りを早く修理することと、最初から止まりにくくすることは、何を変えますか？",workshopKeepTheHarborLightsAvailableTrials.repair.choices,[workshopKeepTheHarborLightsAvailableTrials.repair.answer],"止まってから戻る時間と、止まる前の状態を分けます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-repair"},
    {...scenario("使えなかった時間と、受け付けた依頼の失敗は同じ数え方ですか？",workshopKeepTheHarborLightsAvailableTrials.measures.choices,[workshopKeepTheHarborLightsAvailableTrials.measures.answer],"依頼が多い時刻と、成功した依頼の割合を見ます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-measures"},
    {...scenario("OSは、一つの仕事が止まっても他の仕事を続けるために何をしますか？",workshopKeepTheHarborLightsAvailableTrials.os.choices,[workshopKeepTheHarborLightsAvailableTrials.os.answer],"異常の確認、使っている状態、復旧で必要な情報を見ます。"),operationTrial:"fpl-workshop-keep-the-harbor-lights-available-os"},
+  ]},
+ 'workshop-rebuild-one-missing-shelf':{region:'workshop',title:"一つなくなった棚の記録を、残った棚から組み立てる",goal:"有効な容量と、失った記録を戻せる範囲を比べよう。",person:'lira',
+  endingAlt:"工房の仲間が二列の別の棚に保管した木の札を見て、失った一枚を用意している。",
+  intro:"工房は二つの別の棚に台帳を置き、片方が壊れても作業を続けたいそうです。同じ内容を保つ方法と、確認の札で足りない内容を戻す方法を比べ、何枚を保存に使えるか考えましょう。",
+  lesson:"OSや装置の制御は、記録を複製したり、残った値とパリティから失った値を作り直したりします。許せる故障数、使える容量、書込みの時間、故障中の復旧の負荷を比べます。間違って保存した記録を戻すためのバックアップも別に考えます。",
+  scenarios:[
+   {...scenario("装置とOSで、止まっても記録を保つ役割をどう分けますか？",workshopRebuildOneMissingShelfTrials.layers.choices,[workshopRebuildOneMissingShelfTrials.layers.answer],"一台が止まった時のための別の資源と、記録の管理を見ます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-layers"},
+   {...scenario("記録の片方または両方が失われた場合、残った確認札から値を決められますか？",workshopRebuildOneMissingShelfTrials.parity.choices,[workshopRebuildOneMissingShelfTrials.parity.answer],"確認札が1なら、どんな組合せがあるか調べます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-parity"},
+   {...scenario("四台を使って容量と故障への備えを選ぶ場合、どの構成を使いますか？",workshopRebuildOneMissingShelfTrials.levels.choices,[workshopRebuildOneMissingShelfTrials.levels.answer],"複製する範囲や確認のために使う記録量を見ます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-levels"},
+   {...scenario("故障中の受付と、前の版へ戻すことも含めると、何を追加で調べますか？",workshopRebuildOneMissingShelfTrials.tradeoff.choices,[workshopRebuildOneMissingShelfTrials.tradeoff.answer],"平常時の書込み、組み直している間の仕事、古い版を分けます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-tradeoff"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
