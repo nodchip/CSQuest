@@ -45,7 +45,7 @@
 | 16a | KA Core | 効率的な文字列照合 | 検証済み | KMP の重なり表と Boyer–Moore の不一致文字・一致した末尾による送りを試す。重複した一致を検出し、入力による比較回数と前処理を区別する。[検証記録](archive-pattern-work-audit.md) |
 | 16b | KA Core | 最長共通部分列 | 検証済み | 印を飛ばして共通する並びを選び、接頭辞ごとの表を作る。表の同値から異なる最長解を復元し、長さだけの場合の記憶量と比べる。[検証記録](archive-common-work-audit.md) |
 | 16c | KA Core | 正規表現照合 | 検証済み | 選択・繰り返しの規則を作り、文字を読むたびに候補の状態を更新する。巻物全体を読む場合と途中を探す場合を比較する。[検証記録](archive-regex-work-audit.md) |
-| 17 | Non-core | 暗号関連アルゴリズム | 部分 | 601で Web Crypto の SHA-256 と HMAC を比較。SHA-256 の内部アルゴリズムは未評価。 |
+| 17 | Non-core | 暗号関連アルゴリズム | 検証済み | SHA-256のパディング、32ビット語の生成、圧縮更新、既知の256ビットの出力を比較する。 |
 | 18 | Non-core | 並列アルゴリズム | 検証済み | 累積和で段階ごとの同期、整列で分担と併合、幅優先探索で同じ距離の辺の分担と重複除外を検証した。任意の並列コードや性能の保証は評価外。 [同期と累積和](workshop-finish-the-running-total-one-round-at-a-time-audit.md)、[部分整列と併合](workshop-merge-sorted-piles-and-check-when-helpers-pay-off-audit.md)、[距離ごとの探索](workshop-mark-the-next-trail-frontier-without-counting-a-place-twice-audit.md) |
 | 19 | Non-core | 合意アルゴリズム | 部分 | 607で固定難易度の枝を比較。実際の分散合意は未評価。 |
 | 19a | Non-core | 作業証明・ステーク証明 | 部分 | 607で固定難易度の枝と資源配分を比較。実際の分散合意・確定は未評価。 |
@@ -149,3 +149,5 @@
 操作、検証、評価の範囲は[使う人と仕事の条件に合う方法を選べました](workshop-pick-an-archive-design-the-next-keeper-can-maintain-audit.md)を参照。
 
 操作、検証、評価の範囲は[七つの手法から、例と正しい途中の操作を選べました](workshop-review-seven-specialized-ways-to-solve-archive-tasks-audit.md)を参照。
+
+操作、検証、評価の範囲は[三つの文字から照合用の印を計算できました](workshop-follow-the-archive-mark-through-a-hash-block-audit.md)を参照。

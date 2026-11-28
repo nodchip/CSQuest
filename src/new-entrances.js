@@ -1,3 +1,4 @@
+import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
@@ -8794,6 +8795,15 @@ export const newEntrances={
    {...scenario("文字列が途中で一致しなくなりました。二つの方法はどう使い分けますか？",reviewCoreAlgorithmExamples.match.choices,[reviewCoreAlgorithmExamples.match.answer],"どの情報を使って次の候補を調べるかを見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-match"},
    {...scenario("二つの並びで、何を共通する順として残せますか？",reviewCoreAlgorithmExamples.lcs.choices,[reviewCoreAlgorithmExamples.lcs.answer],"飛ばした札があっても、残した札の順が同じか確かめます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-lcs"},
    {...scenario("規則a(b|c)*dで札の全体を調べます。どの結果になりますか？",reviewCoreAlgorithmExamples.regex.choices,[reviewCoreAlgorithmExamples.regex.answer],"繰り返しの0回と、最後の文字を見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-regex"},
+  ]},
+ 'workshop-follow-the-archive-mark-through-a-hash-block':{region:'workshop',title:"三つの文字から照合用の印を計算できました",goal:"入力をそろえ、次に使う語を作り、最後のハッシュを照合しよう。",person:'lira',
+  endingAlt:"書庫の係が三文字の短い札と、処理の途中で並べ直した印を照らし合わせている。",
+  intro:"書庫の札に照合用の印を付けます。同じ三文字から決まった印を作る途中で、どんな値を使うか見ましょう。",
+  lesson:"SHA-256では、長さに関する情報を添えてブロックを作り、32ビットの語を広げます。各ブロックで定められた64回の状態更新を行います。同じ入力は同じ256ビットの結果に変わります。結果の一致は、送った人の身元まで示すものではありません。",
+  scenarios:[
+   {...scenario("abcに長さの情報を添えます。どう加工しますか？",sha256AlgorithmStages.pad.choices,[sha256AlgorithmStages.pad.answer],"入力は3バイトです。末尾の長さはビットで表します。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-pad"},
+   {...scenario("はじめの16語から何をしますか？",sha256AlgorithmStages.words.choices,[sha256AlgorithmStages.words.answer],"定められた規則で次の語を広げます。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-words"},
+   {...scenario("ブロックを処理した後、何を結果として確認しますか？",sha256AlgorithmStages.digest.choices,[sha256AlgorithmStages.digest.answer],"定められた大きさと、既知の答えを見ます。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-digest"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

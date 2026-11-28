@@ -1,3 +1,4 @@
+import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
 import {reviewCoreAlgorithmExamples} from "./workshop-review-seven-specialized-ways-to-solve-archive-tasks.js";
 import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
@@ -5503,6 +5504,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-the-archive-mark-through-a-hash-block-pad":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"元の長さを保ってブロックを作る",success:"一つのブロックを用意できました。",run:sha256AlgorithmStages.pad.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-archive-mark-through-a-hash-block-words":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"内部の更新に使う64語を作る",success:"途中の語を照合できました。",run:sha256AlgorithmStages.words.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-archive-mark-through-a-hash-block-digest":{button:'workshop-follow-the-archive-mark-through-a-hash-block-trial',label:"状態更新と出力を確認する",success:"同じ入力のハッシュを照合できました。",run:sha256AlgorithmStages.digest.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-heap":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"ヒープ整列で最大9を末尾に置く",success:"末尾と残りのヒープを分けられました。",run:reviewCoreAlgorithmExamples.heap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-radix":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"一の位、十の位の順に整える",success:"同じ番号12でもAとDの元の順が保てました。",run:reviewCoreAlgorithmExamples.radix.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-reach":{button:'workshop-review-seven-specialized-ways-to-solve-archive-tasks-trial',label:"A→BとB→Cの地図",success:"経由地を使って到達表を更新できました。",run:reviewCoreAlgorithmExamples.reach.run,draw:drawNoticeLogicTable},
