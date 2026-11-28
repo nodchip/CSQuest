@@ -1,3 +1,4 @@
+import {generateTestsFromReservationModel} from "./workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries.js";
 import {chooseTestingLevelsForFerryReservations} from "./workshop-choose-unit-integration-system-acceptance-and-regression-testing.js";
 import {conformancePerformanceAndSecurityTestObjectives} from "./workshop-select-different-tests-for-contracts-speed-and-authorized-access.js";
 import {usabilityAndReliabilityEvidence} from "./workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice.js";
@@ -13284,6 +13285,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一つの部品、境目、全体の流れをどの範囲で試しますか？",chooseTestingLevelsForFerryReservations.observe.choices,[chooseTestingLevelsForFerryReservations.observe.answer],"違う範囲の三つの試験"),operationTrial:"fpl-workshop-choose-unit-integration-system-acceptance-and-regression-testing-observe"},
    {...scenario("使い手が受け取れるかと、変更後に動きが保たれたかをどう確かめますか？",chooseTestingLevelsForFerryReservations.review.choices,[chooseTestingLevelsForFerryReservations.review.answer],"利用目的と変更後の確認"),operationTrial:"fpl-workshop-choose-unit-integration-system-acceptance-and-regression-testing-review"},
+  ]},
+ 'workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries':{region:'workshop',title:"受付の状態をたどり、試す入力と結果を選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は、受付が始まる前から確定や拒否までの動きを表にしました。テストする場合を、表と入力の条件から選びます。",
+  intro:"工房は、受付が始まる前から確定や拒否までの動きを表にしました。テストする場合を、表と入力の条件から選びます。",
+  lesson:"モデルや仕様から入力、実行する順と期待を作れます。必要な状態の変化と入力の境界を選び、正しい結果だけでなく拒否時に保つ記録も確認します。",
+  scenarios:[
+   {...scenario("状態の表から、どのような入力と結果を試しますか？",generateTestsFromReservationModel.observe.choices,[generateTestsFromReservationModel.observe.answer],"受付のモデル"),operationTrial:"fpl-workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries-observe"},
+   {...scenario("入力ごとの境界と結果を、どの試験に追加しますか？",generateTestsFromReservationModel.review.choices,[generateTestsFromReservationModel.review.answer],"入力の規則から作る例"),operationTrial:"fpl-workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
