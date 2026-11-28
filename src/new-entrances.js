@@ -1,3 +1,4 @@
+import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
 import {lanternRotationRepresentations} from "./workshop-choose-a-rotation-for-a-lantern-between-two-key-poses.js";
 import {alignmentOfMotionCapture} from "./workshop-synchronize-two-views-and-reconstruct-a-spirit-marker.js";
 import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js";
@@ -11304,6 +11305,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("角度の編集、回転の補間、点の移動にどう表現を使い分けますか？",lanternRotationRepresentations.axes.choices,[lanternRotationRepresentations.axes.answer],"同じ三次元の向きを記録する方法"),operationTrial:"fpl-workshop-choose-a-rotation-for-a-lantern-between-two-key-poses-axes"},
    {...scenario("350°から10°へ最短で進むとき、その中間の向きはどれですか？",lanternRotationRepresentations.shortArc.choices,[lanternRotationRepresentations.shortArc.answer],"同じ軸まわりのランタンの向き"),operationTrial:"fpl-workshop-choose-a-rotation-for-a-lantern-between-two-key-poses-shortArc"},
+  ]},
+ 'workshop-place-in-between-frames-along-a-smooth-motion-curve':{region:'workshop',title:"決めた姿勢のあいだを滑らかな動きでつなごう",goal:"次の原画までの途中を計算する方法を選び、位置や向きがつながるか確かめます。",person:'lira',
+  endingAlt:"開始と終了の原画の間に、緩やかな軌道を描く工房の舞台係",
+  intro:"精霊は橋を渡り、向きを変えて舞台の端で止まります。位置と向きの記録は、間のコマすべてにはありません。",
+  lesson:"キーフレームで位置や角度の要点を指定し、間は補間で埋めます。線形補間、回転に使う球面線形補間、接線を使うスプラインには違う性質があります。３次 Hermite 補間では端点の値と接線を使います。回転成分をスプライン補間する方式では、符号と接線を整えて単位長に戻し、境目を確かめます。",
+  scenarios:[
+   {...scenario("橋を一定に進む場面、向きを変える場面、止まる場面にはどの補間を使いますか？",inBetweenCurveFrames.interpolate.choices,[inBetweenCurveFrames.interpolate.answer],"６秒の演技のあいだに必要な補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-interpolate"},
+   {...scenario("時刻0.25の位置を、端の速度を考えた場合と直線の場合で比べてください。",inBetweenCurveFrames.position.choices,[inBetweenCurveFrames.position.answer],"位置 0 から 2 への３次 Hermite 補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-position"},
+   {...scenario("時刻と接線を使い、位置と単位回転の値を出すには、どんな手順にしますか？",inBetweenCurveFrames.script.choices,[inBetweenCurveFrames.script.answer],"位置と向きをキーから得る処理を並べる"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-script"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -14,7 +14,7 @@
 | 2d | KA Core | モーショングラフィックス | 検証済み | 原典の2bと同じ内容。祭り案内の文字と印で検証し、件数には一度数える |
 | 2e | KA Core | ストップモーション | 検証済み | 離散的に撮ったポーズと再生コマ数を区別し、所要時間を計算 |
 | 3 | KA Core | キーフレームアニメーション | 部分 | 182・633・634・731で補間の固定例を比較。任意の３次元回転や実制作は未評価。 |
-| 3a | KA Core | キーフレームの線形・球面線形・スプライン補間 | 部分 | 182・633・634で線形、平面角、Catmull–Rom、731で３軸の固定例、回転済みの始点と異なる軸の終点、同一姿勢・180°を球面線形補間。任意の３次元回転の学習操作と補間実装は未評価。 |
+| 3a | KA Core | キーフレームの線形・球面線形・スプライン補間 | 検証済み | 固定場面で３方式を選び、接線付き Hermite の途中の位置を計算する |
 | 4 | KA Core | 順運動学・逆運動学 | 部分 | 183・184で平面２関節の位置と姿勢を操作。一般の３次元や逆運動学の解法は未評価。 |
 | 5 | KA Core | スキニングのアルゴリズム | 部分 | 子項目５a〜５eの固定例を参照。双対クォータニオンや一般の３次元制作は未評価。 |
 | 5a | KA Core | スキニングの捕捉 | 部分 | 原典の Capturing の解釈の一例として、1257で観測例に合う重みを比較。原典は詳細を指定しておらず、一般的な捕捉手法の網羅は未確認。 |
@@ -38,7 +38,7 @@
 | 2 | KA Core | 順運動学で各部の位置・向き | 部分 | 183で平面２関節を操作。任意の角度や３次元は未評価。 |
 | 3 | KA Core | 位置・向きから逆運動学で関節の向き | 部分 | 184で選択肢から姿勢を探す。一般の解法と先端の向きは未評価。 |
 | 4 | KA Core | 回転表現のトレードオフ比較 | ゲーム内の代替評価を検証済み | オイラー角、行列、単位クォータニオンの制約を比べ、角度の継ぎ目で短い回転を選ぶ |
-| 5 | KA Core | スプライン補間のプログラム | 部分 | 634で１次元の Catmull–Rom を操作。一般の位置・向きと実際のプログラム作成は評価しない。 |
+| 5 | KA Core | スプライン補間のプログラム | ゲーム内の代替評価を検証済み | 位置と向きの区間探索、時刻の換算、接線、回転の正規化、境界検査を選ぶ |
 | 6 | KA Core | 既存ソフトで単純な有機的形状を構築・リグ付け・アニメーション制作 | 未照合 | 実際のソフトでの制作は未評価。 |
 
 関連検査は `tests/keyframe-motion.test.js`、`tests/forward-kinematics.test.js`、`tests/inverse-kinematics.test.js`、`tests/linear-skinning.test.js`、`tests/rotation-interpolation.test.js`、`tests/spline-motion.test.js`、`tests/motion-capture-gap.test.js`、`tests/motion-blend.test.js`、`tests/gimbal-lock.test.js`、`tests/spherical-rotation.test.js`。各検査は限定された模型に限る。
@@ -72,3 +72,5 @@
 操作、検証、評価の範囲は[二方向の記録をそろえて精霊の動きを測ろう](workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-audit.md)を参照。
 
 操作、検証、評価の範囲は[二つの姿勢の間でランタンを短く回そう](workshop-choose-a-rotation-for-a-lantern-between-two-key-poses-audit.md)を参照。
+
+操作、検証、評価の範囲は[決めた姿勢のあいだを滑らかな動きでつなごう](workshop-place-in-between-frames-along-a-smooth-motion-curve-audit.md)を参照。
