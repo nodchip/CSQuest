@@ -1,3 +1,4 @@
+import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
 import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
 import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
@@ -10065,6 +10066,15 @@ export const newEntrances={
    {...scenario("未来の語を除くと、重みと結果はどうなりますか？",MaskedArchiveAttention.weights.choices,[MaskedArchiveAttention.weights.answer],"現在の語が参照できる位置"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-weights"},
    {...scenario("同じ言葉の順を見分けるには何を残しますか？",MaskedArchiveAttention.position.choices,[MaskedArchiveAttention.position.answer],"二つの伝言の札"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-position"},
    {...scenario("一回の参照を次の層へどうつなぎますか？",MaskedArchiveAttention.layers.choices,[MaskedArchiveAttention.layers.answer],"結果を次の層に渡す"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-layers"},
+  ]},
+ 'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label':{region:'workshop',title:"絵と文章の似た特徴を組み合わせた",goal:"絵と文を比べる数の使い方、学ぶ手本、候補不足のときの回答を選んでください。",person:'lira',
+  endingAlt:"橋の灯と棚の油差しの絵を、それぞれの説明と並べる書庫の係",
+  intro:"文章で探せる絵の目録を作ります。絵と説明を似た特徴でつなげます。",
+  lesson:"複数モダリティの埋込みは、絵と文章のように違う入力を比較できる数にします。対応する組を近づけて検索に使えますが、最上位に欲しいものが揃うとは限りません。",
+  scenarios:[
+   {...scenario("「灯のある橋」に近い絵はどちらですか？",ArchiveModalAlignment.compare.choices,[ArchiveModalAlignment.compare.answer],"文章と絵を同じ表に置く"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-compare"},
+   {...scenario("二枚の絵と二つの文から何を学びますか？",ArchiveModalAlignment.training.choices,[ArchiveModalAlignment.training.answer],"絵と元の説明で学ぶ"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-training"},
+   {...scenario("舟が描かれた候補がないとき、どう答えますか？",ArchiveModalAlignment.missing.choices,[ArchiveModalAlignment.missing.answer],"目録にない物を求められた"),operationTrial:"fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-missing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

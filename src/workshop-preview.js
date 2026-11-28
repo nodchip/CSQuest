@@ -1,3 +1,4 @@
+import {ArchiveModalAlignment} from "./workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label.js";
 import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
 import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
 import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
@@ -5628,6 +5629,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-compare":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"同じ種類の数に表せば、違う入力も方向で比べられます。A は文と同じ方向です。",run:ArchiveModalAlignment.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-training":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"対照学習では絵と文の表し方を調整し、対応する組が他の組より近くなるようにします。",run:ArchiveModalAlignment.training.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-missing":{button:'workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label-trial',label:"この判断を試す",success:"順位は候補集合の中での近さです。絵を確かめて候補も増やしましょう。",run:ArchiveModalAlignment.missing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-earlier-words-with-masked-attention-weights":{button:'workshop-use-the-right-earlier-words-with-masked-attention-trial',label:"この判断を試す",success:"未来をマスクして、指数 3 と 1 を正規化します。10×3/4＋2×1/4＝8 です。",run:MaskedArchiveAttention.weights.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-earlier-words-with-masked-attention-position":{button:'workshop-use-the-right-earlier-words-with-masked-attention-trial',label:"この判断を試す",success:"語が同じでも、位置との組み合わせで順序を区別できます。",run:MaskedArchiveAttention.position.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-earlier-words-with-masked-attention-layers":{button:'workshop-use-the-right-earlier-words-with-masked-attention-trial',label:"この判断を試す",success:"参照を複数持てます。各位置の表現は、参照の結果や残差などを通じて次へ渡ります。",run:MaskedArchiveAttention.layers.run,draw:drawNoticeLogicTable},
