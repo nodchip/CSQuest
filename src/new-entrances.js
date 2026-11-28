@@ -1,3 +1,4 @@
+import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
 import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
@@ -9783,6 +9784,15 @@ export const newEntrances={
    {...scenario("最初の状態、場所の関係、目標をどのように表しますか？",pddlArchiveLampCases.facts.choices,[pddlArchiveLampCases.facts.answer],"書庫まで灯りを運ぶために、今の事実を決める"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-facts"},
    {...scenario("各行動を選ぶ前と後で、どんな事実を調べて変えますか？",pddlArchiveLampCases.actions.choices,[pddlArchiveLampCases.actions.answer],"鍵を取り、門を開いて灯りを持ち込む"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-actions"},
    {...scenario("同じ領域の規則で、最初から開いた門をどう扱えますか？",pddlArchiveLampCases.planner.choices,[pddlArchiveLampCases.planner.answer],"PDDLでは領域と問題を二つの記述に分ける"),operationTrial:"fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-planner"},
+  ]},
+ 'workshop-protect-the-cleared-path-without-ordering-every-job':{region:'workshop',title:"通り道を守りながら、準備の順を選べました",goal:"必要な前後関係だけを選び、通れる状態を途中で壊す仕事が入らないようにしましょう。",person:'lira',
+  endingAlt:"広場の二つの作業台で、祭りの係が灯りと道具を集め、互いの作業が終わったか確認しています。",
+  intro:"灯りを飾るには、灯りを取りに行き、通り道を片づける必要があります。途中で道に布を置く別の仕事もあり、飾るまでは道が通れるようにします。",
+  lesson:"半順序計画は必要な前後関係を残し、条件を守れるなら複数の実行順を許します。作った前提が次の仕事で使われるまで、別の仕事がそれを壊さないようにします。",
+  scenarios:[
+   {...scenario("作業の制約を守る全順序はどれですか？",lanternPartialOrderCases.precedence.choices,[lanternPartialOrderCases.precedence.answer],"飾る前に灯りと通り道を用意する"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-precedence"},
+   {...scenario("通路に布を置く仕事をどこに置けば、飾る時に通れますか？",lanternPartialOrderCases.threat.choices,[lanternPartialOrderCases.threat.answer],"通り道をまたふさぐ作業Tが見つかった"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-threat"},
+   {...scenario("全順序と半順序で、現場で動かせる順にはどんな違いがありますか？",lanternPartialOrderCases.order.choices,[lanternPartialOrderCases.order.answer],"固めた順序と、順序を自由に残した記録を比べる"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-order"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

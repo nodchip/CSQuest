@@ -1,3 +1,4 @@
+import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
 import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
@@ -5600,6 +5601,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-precedence":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"RとPの順は指定していません。両方がHより先であることを確認します。",run:lanternPartialOrderCases.precedence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-threat":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"通れるという条件を作った後から、それを使う直前までの間に、Tが入らないようにします。",run:lanternPartialOrderCases.threat.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-order":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"必要な順と選んだ実行順を区別すると、現場で他の作業を先に進められる範囲が分かります。",run:lanternPartialOrderCases.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-facts":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"行動を探すには、最初の状態と途中で変えたい事実を分けます。",run:pddlArchiveLampCases.facts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-actions":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"作用しない事実は残り、追加と削除に含まれる事実だけが変わります。",run:pddlArchiveLampCases.actions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-planner":{button:'workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them-trial',label:"この判断を試す",success:"同じ行動の記述に異なる初期状態を与えられます。",run:pddlArchiveLampCases.planner.run,draw:drawNoticeLogicTable},

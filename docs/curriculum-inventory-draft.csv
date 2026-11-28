@@ -313,8 +313,8 @@ AI-NLP:学習成果:未記載:5,AI,AI-NLP,学習成果,未記載,5,検索・翻�
 AI-NLP:学習成果:未記載:6,AI,AI-NLP,学習成果,未記載,6,TF-IDF の実装と分類器の訓練,部分,120で固定語と２語の重みを算出し、1144で単語数を特徴とする分類器を４手本から訓練。実コード、実コーパスの特徴抽出や TF-IDF による訓練は未評価。,coverage-ai-nlp.md,45,原典照合結果は監査記録参照・区分を要確認
 AI-Planning:トピック:Non-core:1,AI,AI-Planning,トピック,Non-core,1,命題論理・一階論理の復習,検証済み,場所の引数を持つ述語と具体的な初期状態の命題、目標を選択する。,coverage-ai-planning.md,9,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:2,AI,AI-Planning,トピック,Non-core,2,計画の操作と状態表現,検証済み,前提と追加・削除を持つ鍵、解錠、運搬の操作で、次の状態を構成する。,coverage-ai-planning.md,10,原典照合結果は監査記録参照
-AI-Planning:トピック:Non-core:3,AI,AI-Planning,トピック,Non-core,3,全順序計画,部分,依頼85・100で移動と仕掛けを順に選ぶ。一般の計画手法は未評価。,coverage-ai-planning.md,11,原典照合結果は監査記録参照
-AI-Planning:トピック:Non-core:4,AI,AI-Planning,トピック,Non-core,4,半順序計画,部分,依頼541で４作業の順序制約、542で固定された因果リンクの脅威と保護を操作。任意の操作や因果リンクは未評価。,coverage-ai-planning.md,12,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:3,AI,AI-Planning,トピック,Non-core,3,全順序計画,検証済み,固定の順序を二通り検査し、全ての行動を一列にした実行と前提を確かめる。,coverage-ai-planning.md,11,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:4,AI,AI-Planning,トピック,Non-core,4,半順序計画,検証済み,RとPの独立、PからHへの因果リンク、通れる条件を消すTの前後制約を選ぶ。,coverage-ai-planning.md,12,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:5,AI,AI-Planning,トピック,Non-core,5,計画グラフと GraphPlan,部分,依頼543で固定された２操作・２段階のグラフと相互排他を調べ、目標から支援をたどる。一般の GraphPlan と自動的なバックトラックは未評価。,coverage-ai-planning.md,13,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:6,AI,AI-Planning,トピック,Non-core,6,階層的計画,部分,依頼545で配達を分解し、在庫と道に応じた方法を選ぶ。一般のタスクネットワークや自動探索は未評価。,coverage-ai-planning.md,14,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:7,AI,AI-Planning,トピック,Non-core,7,計画言語と表現,部分,依頼544で札と PDDL の固定断片から初期状態・目標・前提・効果の意味を確認。言語全体や計画器の利用は未評価。,coverage-ai-planning.md,15,原典照合結果は監査記録参照・親子重複候補
@@ -327,7 +327,7 @@ AI-Planning:トピック:Non-core:10b,AI,AI-Planning,トピック,Non-core,10b,�
 AI-Planning:トピック:Non-core:10c,AI,AI-Planning,トピック,Non-core,10c,確率的な計画,部分,依頼547で既知の確率を持つ有限２段階の選択を比較。一般の確率的な計画や動的な再計画との接続は未評価。,coverage-ai-planning.md,22,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:1,AI,AI-Planning,学習成果,明示なし,1,計画問題の状態・目標・操作を構築,ゲーム内の代替評価を検証済み,閉じた門と開いた門からの計画の各状態と操作の部品を選ぶ。,coverage-ai-planning.md,30,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:2,AI,AI-Planning,学習成果,明示なし,2,問題を PDDL で記述し計画器で解く,ゲーム内の代替評価を検証済み,PDDLの領域と問題の記述に対応する札と、二つの初期状態で可能な計画を選ぶ。,coverage-ai-planning.md,31,原典照合結果は監査記録参照
-AI-Planning:学習成果:明示なし:3,AI,AI-Planning,学習成果,明示なし,3,操作・初期状態・目標から半順序計画を描き、衝突を解消,部分,依頼541で固定作業の順序関係を選び、542で一つの因果リンクへの脅威を前後の制約で解消。任意の問題の図の構築と全衝突の解消は未評価。,coverage-ai-planning.md,32,原典照合結果は監査記録参照
+AI-Planning:学習成果:明示なし:3,AI,AI-Planning,学習成果,明示なし,3,操作・初期状態・目標から半順序計画を描き、衝突を解消,ゲーム内の代替評価を検証済み,固定の祭り準備で必要な順を選び、因果リンクが壊れる手を前または後へ移す。,coverage-ai-planning.md,32,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:4,AI,AI-Planning,学習成果,明示なし,4,問題を解く完全な GraphPlan の計画グラフを構築,部分,依頼543で固定例の２段階の候補・相互排他と後向きの支援を操作。任意の問題で完全なグラフを構築する能力は未評価。,coverage-ai-planning.md,33,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:1,AI,AI-Probability,トピック,Non-core,1,条件付き独立の復習,検証済み,露を知れば滑りに鐘が直接関わらない模型から条件付きの積を選ぶ。,coverage-ai-probability.md,9,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2,AI,AI-Probability,トピック,Non-core,2,不確実性の知識表現,部分,依頼81のベイズネットワーク、504の隠れ状態と観測。表現全般の比較・構築は未評価。,coverage-ai-probability.md,10,原典照合結果は監査記録参照・親子重複候補
