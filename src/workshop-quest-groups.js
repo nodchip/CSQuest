@@ -45,9 +45,10 @@ const groups=[
  {id:'shared-workshop-resources',title:"限られた道具と時間を分ける",quests:['workshop-give-each-job-enough','workshop-make-a-clock-for-jobs','workshop-choose-what-the-queue-should-protect']},
  {id:'trust-the-workshop-copy',title:"写しの更新と速さを調べる",quests:['workshop-which-copy-should-we-read','workshop-measures-that-answer-the-question','workshop-benchmarks-from-guild-orders','workshop-follow-the-cycles','workshop-the-work-that-cannot-be-shared','workshop-how-much-more-work','workshop-track-the-slow-path','workshop-listen-for-the-busy-step','workshop-test-one-ledger-setting','workshop-did-we-actually-time-the-work']},
  {id:'keep-the-workshop-running',title:"止まった仕事を見つけて戻す",quests:['workshop-where-the-failure-begins','workshop-which-light-stays-on','workshop-send-the-same-request-once-more','workshop-repair-the-altered-mark','workshop-keep-a-spare-ledger','workshop-record-before-moving-the-shelf','workshop-choose-which-check-to-pay-for']},
- {id:'protect-the-workshop-records',title:"工房の記録と受付を守る",quests:['workshop-three-ways-a-service-can-fail']},
+ {id:'protect-the-workshop-records',title:"工房の記録と受付を守る",quests:['workshop-three-ways-a-service-can-fail','workshop-seal-the-message-and-check-its-source']},
 ];
 const prerequisites={
+ 'workshop-seal-the-message-and-check-its-source':["workshop-three-ways-a-service-can-fail"],
  'workshop-three-ways-a-service-can-fail':["workshop-choose-which-check-to-pay-for"],
  'workshop-choose-which-check-to-pay-for':["workshop-record-before-moving-the-shelf"],
  'workshop-record-before-moving-the-shelf':["workshop-keep-a-spare-ledger"],

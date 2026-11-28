@@ -1,3 +1,4 @@
+import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
 import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
 import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
 import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
@@ -5236,6 +5237,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-seal-the-message-and-check-its-source-controls":{button:'workshop-seal-the-message-and-check-its-source-trial',label:"暗号と署名で守ることを選ぶ",success:"目的ごとに仕組みを選びました。",run:workshopSealTheMessageAndCheckItsSourceTrials.controls.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-message-and-check-its-source-encryption":{button:'workshop-seal-the-message-and-check-its-source-trial',label:"暗号文、宛先、確認タグを照合する",success:"確認に失敗した内容を使わずに済みました。",run:workshopSealTheMessageAndCheckItsSourceTrials.encryption.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-message-and-check-its-source-signature":{button:'workshop-seal-the-message-and-check-its-source-trial',label:"知らせと公開鍵を変えた結果を比べる",success:"正しい発行元と結びつけられました。",run:workshopSealTheMessageAndCheckItsSourceTrials.signature.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-message-and-check-its-source-keyHandling":{button:'workshop-seal-the-message-and-check-its-source-trial',label:"正しい相手と鍵を使う条件を選ぶ",success:"鍵を扱うときの約束が分かりました。",run:workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-ways-a-service-can-fail-programs":{button:'workshop-three-ways-a-service-can-fail-trial',label:"三つの振る舞いを見て種類を選ぶ",success:"許可のない処理の違いを確認しました。",run:workshopThreeWaysAServiceCanFailTrials.programs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-ways-a-service-can-fail-load":{button:'workshop-three-ways-a-service-can-fail-trial',label:"受付を使える枠と正規の仕事を数える",success:"使いたい人が受けた影響が分かりました。",run:workshopThreeWaysAServiceCanFailTrials.load.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-ways-a-service-can-fail-messages":{button:'workshop-three-ways-a-service-can-fail-trial',label:"知られてはいけない内容を見られた例を選ぶ",success:"盗み見で破られた約束を確認しました。",run:workshopThreeWaysAServiceCanFailTrials.messages.run,draw:drawNoticeLogicTable},

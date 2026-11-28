@@ -1,3 +1,4 @@
+import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
 import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
 import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
 import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
@@ -5965,6 +5966,16 @@ export const newEntrances={
    {...scenario("受付の枠が埋まり、正しい依頼が届きません。何を守る必要がありますか？",workshopThreeWaysAServiceCanFailTrials.load.choices,[workshopThreeWaysAServiceCanFailTrials.load.answer],"利用する人の権限と、処理できる枠は別です。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-load"},
    {...scenario("途中で手紙を見られましたが、内容は変わりません。何が問題ですか？",workshopThreeWaysAServiceCanFailTrials.messages.choices,[workshopThreeWaysAServiceCanFailTrials.messages.answer],"読む人が変わることと、届く内容が変わることを分けます。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-messages"},
    {...scenario("工房の三つの問題で、それぞれどの約束が破れましたか？",workshopThreeWaysAServiceCanFailTrials.triad.choices,[workshopThreeWaysAServiceCanFailTrials.triad.answer],"内容、使えること、知る人の範囲を照合します。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-triad"},
+  ]},
+ 'workshop-seal-the-message-and-check-its-source':{region:'workshop',title:"知らせの内容と、送り手が正しいことを確かめる",goal:"秘密にする知らせと、誰の知らせかを確かめたいものを分けよう。",person:'lira',
+  endingAlt:"届いた知らせの封を調べ、正しい鍵を持つ係が受け取った箱を開く。",
+  intro:"工房では、限られた係だけが開ける知らせと、誰でも読めるが発行した人を確かめたい知らせを渡します。受け取る内容や宛先が変わった場合の扱いも決めてください。",
+  lesson:"暗号化は内容を読む人を限るために使います。認証付き暗号は改変を検査し、署名は対応する公開鍵で内容と出所の確認に使えます。鍵を守り、検証する相手と鍵の関係を確かめます。これらの仕組みで守れるのは、確認の対象に含めたものです。",
+  scenarios:[
+   {...scenario("秘密の知らせと、誰の知らせかが重要な公開の知らせでは、どの仕組みを使いますか？",workshopSealTheMessageAndCheckItsSourceTrials.controls.choices,[workshopSealTheMessageAndCheckItsSourceTrials.controls.answer],"読むこと、変わっていないこと、相手が誰かを分けます。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-controls"},
+   {...scenario("共有鍵の暗号文を受け取りました。変更の疑いがある場合、いつ内容を使いますか？",workshopSealTheMessageAndCheckItsSourceTrials.encryption.choices,[workshopSealTheMessageAndCheckItsSourceTrials.encryption.answer],"内容だけでなく、確認に入れた宛先も合うか見ます。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-encryption"},
+   {...scenario("公開した知らせに、使う鍵が違う場合でも署名が正しいと判断できますか？",workshopSealTheMessageAndCheckItsSourceTrials.signature.choices,[workshopSealTheMessageAndCheckItsSourceTrials.signature.answer],"公開鍵を確認し、知らせと署名を組にします。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-signature"},
+   {...scenario("鍵や宛先を確かめるとき、何を変えず何を使い回さないようにしますか？",workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.choices,[workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.answer],"署名を確かめる鍵と、秘密にする鍵には違いがあります。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-keyHandling"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

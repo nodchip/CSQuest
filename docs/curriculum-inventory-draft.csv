@@ -3554,7 +3554,7 @@ SF-Resource:学習成果:CS Core:3,SF,SF-Resource,学習成果,CS Core,3,方式�
 SF-Resource:学習成果:KA Core:4,SF,SF-Resource,学習成果,KA Core,4,各方式の利点・欠点を説明,ゲーム内の代替評価を検証済み,最長初回待ち、個別と全体の終了、優先度と未完了を目的に合わせて選び、固定負荷と費用の違いから説明する。,coverage-sf-resource.md,20,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:1,SF,SF-Security,トピック,CS Core,1,システムの安全上の問題と例,検証済み,許可のないプログラムの特徴、受付が使えなくなる妨害、盗聴・改変を観察結果と機密性・完全性・可用性で区別する。,coverage-sf-security.md,9,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:2,SF,SF-Security,トピック,CS Core,2,安全上の問題への対策,部分,暗号と防御構成の固定例は子項目に記載。対策全般と運用は未評価。,coverage-sf-security.md,10,原典照合結果は監査記録参照・親子重複候補
-SF-Security:トピック:CS Core:2a,SF,SF-Security,トピック,CS Core,2a,暗号による対策,部分,依頼180の媒体保護、58の XOR と鍵再利用、128の署名の模型。正しい鍵管理や実用的な暗号方式の実装は評価しない。,coverage-sf-security.md,11,原典照合結果は監査記録参照
+SF-Security:トピック:CS Core:2a,SF,SF-Security,トピック,CS Core,2a,暗号による対策,検証済み,機密性と認証付き暗号の改変検査、署名による内容と出所の確認、通信相手と鍵を結びつける前提を実験記録で比較する。,coverage-sf-security.md,11,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:2b,SF,SF-Security,トピック,CS Core,2b,セキュリティアーキテクチャ,部分,依頼180で３経路と対応する保護を比較。対策の正しい動作は仮定し、実システムの設計や安全性は評価しない。,coverage-sf-security.md,12,原典照合結果は監査記録参照
 SF-Security:トピック:KA Core:3,SF,SF-Security,トピック,KA Core,3,代表的な対策システム,部分,侵入検知・通信制御・特徴照合の固定例は子項目に記載。対策システム全般と運用は未評価。,coverage-sf-security.md,13,原典照合結果は監査記録参照・親子重複候補
 SF-Security:トピック:KA Core:3a,SF,SF-Security,トピック,KA Core,3a,侵入検知とファイアウォール,部分,依頼279で応答の履歴を用いる通信制御、280でしきい値と誤判定を比較。実際の設定や運用は未評価。,coverage-sf-security.md,14,原典照合結果は監査記録参照
