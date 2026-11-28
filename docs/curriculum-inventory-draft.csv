@@ -2712,7 +2712,7 @@ PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6
 PDC-Evaluation:トピック:KA Core:6d,PDC,PDC-Evaluation,トピック,KA Core,6d,敵対者・誤動作下の安全性・活性と通信の性質,検証済み,入力と権限の確認、受付元ごとの上限、元6/1/1で2/1/1を処理、詳細の公開範囲を比較する。,coverage-pdc-evaluation.md,18,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6e,正しさ・性能・資源・エネルギーの静的解析,検証済み,Clangの静的スタック情報と、並列数で資源を見積もる式、実測が必要な性能・電力の値を比較。,coverage-pdc-evaluation.md,19,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
-PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,部分,15で更新喪失の順序を比較、1243で固定された記録の鍵による競合候補と誤警告を調査。実レース検出器、ロック依存検査、負荷試験や生成器を使う能力は未評価。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,検証済み,容量違反を起こす順を生成・検査・再現し、修正の後も回帰試験で確認する。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6h,PDC,PDC-Evaluation,トピック,KA Core,6h,スループット・待ち・競合・通信等の測定と比較,部分,437・492で模型、1286でブラウザ内の Worker 往復と処理量を実測。実ネットワーク・局所性・資源の分析は未評価。,coverage-pdc-evaluation.md,22,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6i,PDC,PDC-Evaluation,トピック,KA Core,6i,応用分野固有の分析・評価,未照合,特定領域の実システムに対する固有の評価手法は未確認。,coverage-pdc-evaluation.md,23,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:1,PDC,PDC-Evaluation,学習成果,CS Core,1,他の性質を守り並列・分散化できるよう仕様を修正,ゲーム内の代替評価を検証済み,独立する変換は複数で実行し、各結果を一回、元の順で公開する仕様を選ぶ。自由な仕様記述は評価外。,coverage-pdc-evaluation.md,29,原典照合結果は監査記録参照

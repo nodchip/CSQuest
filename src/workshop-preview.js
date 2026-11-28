@@ -1,3 +1,4 @@
+import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
 import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
 import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
 import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
@@ -5472,6 +5473,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-trace":{button:'workshop-generate-orders-that-might-overfill-the-waiting-shelf-trial',label:"条件を破る実行順を見つける",success:"反例になった四つの操作を見つけられました。",run:generatedScheduleChecks.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-generate":{button:'workshop-generate-orders-that-might-overfill-the-waiting-shelf-trial',label:"可能な並びを生成して条件を検査する",success:"小さな模型にある全ての順を比べられました。",run:generatedScheduleChecks.generate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-repeat":{button:'workshop-generate-orders-that-might-overfill-the-waiting-shelf-trial',label:"再現の記録を回帰試験にする",success:"修正を繰り返し確認できるようにできました。",run:generatedScheduleChecks.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-estimate-workbench-space-before-running-the-jobs-stack":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"静的なスタック使用量の値を比べる",success:"二つの処理に必要な量を調べられました。",run:staticResourceAndPathAnalysis.stack.run,draw:drawNoticeLogicTable},
  "fpl-workshop-estimate-workbench-space-before-running-the-jobs-parallel":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"同時に使う資源の一部を見積もる",success:"四つの処理で使う量を計算できました。",run:staticResourceAndPathAnalysis.parallel.run,draw:drawNoticeLogicTable},
  "fpl-workshop-estimate-workbench-space-before-running-the-jobs-claims":{button:'workshop-estimate-workbench-space-before-running-the-jobs-trial',label:"静的な根拠と実測の範囲を区別する",success:"追加で測る値も説明できました。",run:staticResourceAndPathAnalysis.claims.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
 import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
 import {safeAvailableRequestGate} from "./workshop-keep-the-guild-counter-open-for-valid-requests.js";
 import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
@@ -8479,6 +8480,15 @@ export const newEntrances={
    {...scenario("ソースの配列の大きさと、コンパイラの結果が違います。今回は何を比べますか？",staticResourceAndPathAnalysis.stack.choices,[staticResourceAndPathAnalysis.stack.answer],"その処理が使う範囲全体を見ます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-stack"},
    {...scenario("四つが同時に動きます。示した処理の部分だけで、どのくらい必要ですか？",staticResourceAndPathAnalysis.parallel.choices,[staticResourceAndPathAnalysis.parallel.answer],"一つが使う量と、同時に動く数を掛けます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-parallel"},
    {...scenario("この値を知った結果、どこまで工房へ伝えられますか？",staticResourceAndPathAnalysis.claims.choices,[staticResourceAndPathAnalysis.claims.answer],"実行前に分かる量と、測る値を分けます。"),operationTrial:"fpl-workshop-estimate-workbench-space-before-running-the-jobs-claims"},
+  ]},
+ 'workshop-generate-orders-that-might-overfill-the-waiting-shelf':{region:'workshop',title:"一つの棚で起きるまれな受付順を見つけられました",goal:"操作の並びを作って、守る条件を検査し、反例を次の試験に残そう。",person:'lira',
+  endingAlt:"二人の係が受付の手順札を入れ替え、置けるはずの数を超えた場合を帳面に記録している。",
+  intro:"置き場所が一つの棚に、二人が同時に札を置こうとします。片方だけで試した場合に見逃す並びを探しましょう。",
+  lesson:"並行な操作の試験では、各人の順序を守りながら、他の活動と重なる順を作れます。全ての試験に同じ不変条件を適用します。失敗した順と入力を残せば、修正後も同じ反例を自動で検査できます。より多い入力や実行環境では、別の検査も組み合わせます。",
+  scenarios:[
+   {...scenario("二人が先に空きだけを確かめました。後で両方が置いた結果から何が分かりますか？",generatedScheduleChecks.trace.choices,[generatedScheduleChecks.trace.answer],"誰が確認したかと実際の件数を見ます。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-trace"},
+   {...scenario("二人の操作を入れ替えて試します。どのような方法にしますか？",generatedScheduleChecks.generate.choices,[generatedScheduleChecks.generate.answer],"同じ人の操作の順は守ります。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-generate"},
+   {...scenario("失敗した順を見つけました。修正の前後でどう活用しますか？",generatedScheduleChecks.repeat.choices,[generatedScheduleChecks.repeat.answer],"後も同じ試験を実行できるようにします。"),operationTrial:"fpl-workshop-generate-orders-that-might-overfill-the-waiting-shelf-repeat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
