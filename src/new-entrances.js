@@ -1,3 +1,4 @@
+import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
@@ -8844,6 +8845,15 @@ export const newEntrances={
    {...scenario("三つの別の候補から、どのように新しい値を用意しますか？",differentialEvolutionGenerations.donor.choices,[differentialEvolutionGenerations.donor.answer],"二つの候補の差を重み付きで、残る一つに足します。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-donor"},
    {...scenario("新しい成分と元の成分を混ぜて（2, 2）になりました。何を残しますか？",differentialEvolutionGenerations.trial.choices,[differentialEvolutionGenerations.trial.answer],"同じ式で元の候補と比べます。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-trial"},
    {...scenario("四回の結果が改善しました。どんな説明をしますか？",differentialEvolutionGenerations.repeat.choices,[differentialEvolutionGenerations.repeat.answer],"同じ入力と同じ選び方なら再現できる条件を見ます。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-repeat"},
+  ]},
+ 'workshop-check-every-cargo-combination-that-fits-the-cart':{region:'workshop',title:"荷車に載せられる中で、最も価値の高い組を選べました",goal:"すべての組を調べ、重さの条件と価値を別々に比べよう。",person:'lira',
+  endingAlt:"工房の係が四つの荷から、運べる重さに収まる組を一組ずつ調べている。",
+  intro:"荷車には重さ5までの荷を載せられます。四つの荷から、どんな組ができるかを確かめ、価値を最大にしましょう。",
+  lesson:"全探索は、候補を漏れなく調べ、条件を満たすものの中で最もよい答えを確かめます。四つの荷をそれぞれ入れるかどうか選ぶなら、組は16通りです。このような問題では、荷が一つ増えるたび組が二倍に増えるので、使える規模を考えます。",
+  scenarios:[
+   {...scenario("四つの荷の組を漏れなく試すにはどうしますか？",exhaustiveCargoSelection.cover.choices,[exhaustiveCargoSelection.cover.answer],"荷ごとに二つの選び方がある点を見ます。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-cover"},
+   {...scenario("重さ5の条件を満たし、価値が最も高い組はどれですか？",exhaustiveCargoSelection.valid.choices,[exhaustiveCargoSelection.valid.answer],"いちばん価値が高くても、重さの条件が必要です。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-valid"},
+   {...scenario("荷が増えると、確認する組はどう変わりますか？",exhaustiveCargoSelection.growth.choices,[exhaustiveCargoSelection.growth.answer],"元の各候補に、新しい荷を入れるか考えます。"),operationTrial:"fpl-workshop-check-every-cargo-combination-that-fits-the-cart-growth"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

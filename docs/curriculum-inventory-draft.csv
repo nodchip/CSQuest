@@ -713,7 +713,7 @@ AL-SEP:学習成果:CS Core:4,AL,AL-SEP,学習成果,CS Core,4,差分プライ�
 AL-SEP:学習成果:CS Core:5,AL,AL-SEP,学習成果,CS Core,5,アルゴリズム設計の選択による環境影響を説明,部分,161で時間と電力の固定値を比較。環境影響全体は未評価。,coverage-al-sep.md,26,原典照合結果は監査記録参照
 AL-SEP:学習成果:CS Core:6,AL,AL-SEP,学習成果,CS Core,6,Proof of Work と Proof of Stake のトレードオフを説明,部分,607で計算能力と預けた資源の２配分を比べ、負担と損失を検討。実際の合意・運用や自由な説明は未評価。,coverage-al-sep.md,27,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1,AL,AL-Strategies,トピック,CS Core,1,アルゴリズムの手法,部分,55・88・110・336などで複数の固定例を操作。全手法の一般的な比較は未評価。,coverage-al-strategies.md,9,原典照合結果は監査記録参照・親子重複候補
-AL-Strategies:トピック:CS Core:1a,AL,AL-Strategies,トピック,CS Core,1a,全探索,部分,336で４個の石の全16候補を調べる。一般の分析は未評価。,coverage-al-strategies.md,10,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1a,AL,AL-Strategies,トピック,CS Core,1a,全探索,検証済み,四商品の16部分集合を生成し、適否と目的値を分ける。規模の倍増と完備性を確認。,coverage-al-strategies.md,10,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b,AL,AL-Strategies,トピック,CS Core,1b,縮小統治,部分,56・88・96で縮小量が異なる固定例を操作。一般の分析は未評価。,coverage-al-strategies.md,11,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:CS Core:1b-i,AL,AL-Strategies,トピック,CS Core,1b-i,一定数ずつ縮小,部分,56で有向グラフの順序付けを操作。一般の手法の説明は未評価。,coverage-al-strategies.md,12,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b-ii,AL,AL-Strategies,トピック,CS Core,1b-ii,一定割合で縮小,部分,88で二分探索の候補範囲を調べる。一般の証明は未評価。,coverage-al-strategies.md,13,原典照合結果は監査記録参照

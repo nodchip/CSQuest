@@ -1,3 +1,4 @@
+import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
 import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
@@ -5508,6 +5509,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-cover":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"全ての候補を生成する",success:"空の組から四つを選ぶ組まで確認できました。",run:exhaustiveCargoSelection.cover.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-valid":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"候補の適否と価値を比較する",success:"価値11の組を選べました。",run:exhaustiveCargoSelection.valid.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-every-cargo-combination-that-fits-the-cart-growth":{button:'workshop-check-every-cargo-combination-that-fits-the-cart-trial',label:"入力規模で探索の量を調べる",success:"全探索の費用が増える理由を確かめられました。",run:exhaustiveCargoSelection.growth.run,draw:drawNoticeLogicTable},
  "fpl-workshop-improve-the-valley-plan-by-combining-differences-donor":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"候補同士の重み付きの差を使う",success:"新しい成分を作れました。",run:differentialEvolutionGenerations.donor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-improve-the-valley-plan-by-combining-differences-trial":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"組み合わせた候補と元の候補を比較する",success:"目的の値が小さい方を選べました。",run:differentialEvolutionGenerations.trial.run,draw:drawNoticeLogicTable},
  "fpl-workshop-improve-the-valley-plan-by-combining-differences-repeat":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"再現条件と最小値の保証を区別する",success:"観察した改善の範囲を確かめられました。",run:differentialEvolutionGenerations.repeat.run,draw:drawNoticeLogicTable},
