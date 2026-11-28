@@ -1,3 +1,4 @@
+import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
@@ -5212,6 +5213,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-machines-keeping-their-place-machine":{button:'workshop-machines-keeping-their-place-trial',label:"番地と記憶から、機関の遷移を追う",success:"命令が決める状態の変化を見つけました。",run:workshopMachinesKeepingTheirPlaceTrials.machine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-machines-keeping-their-place-alternate":{button:'workshop-machines-keeping-their-place-trial',label:"命令による表現と結果の式を比べる",success:"同じ計算を異なる目的で表せました。",run:workshopMachinesKeepingTheirPlaceTrials.alternate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-machines-keeping-their-place-connection":{button:'workshop-machines-keeping-their-place-trial',label:"つなぐ、使う、閉じる順に並べる",success:"合図を送る側と受ける側の状態を追えました。",run:workshopMachinesKeepingTheirPlaceTrials.connection.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-machines-keeping-their-place-observed":{button:'workshop-machines-keeping-their-place-trial',label:"同じ時刻の両端の状態を照合する",success:"同じ接続の両側を別々に確認できました。",run:workshopMachinesKeepingTheirPlaceTrials.observed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-state-from-many-trails-branching":{button:'workshop-one-state-from-many-trails-trial',label:"赤の後の候補をすべて残す",success:"分かれた道をどちらも残せました。",run:workshopOneStateFromManyTrailsTrials.branching.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-state-from-many-trails-deterministic":{button:'workshop-one-state-from-many-trails-trial',label:"候補の組の次の行き先を決める",success:"一種類の印で次の組を一つに決めました。",run:workshopOneStateFromManyTrailsTrials.deterministic.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-state-from-many-trails-sequences":{button:'workshop-one-state-from-many-trails-trial',label:"印の順を追い、最後の組を調べる",success:"最後まで読んで判定を出しました。",run:workshopOneStateFromManyTrailsTrials.sequences.run,draw:drawNoticeLogicTable},

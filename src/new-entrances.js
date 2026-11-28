@@ -1,3 +1,4 @@
+import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
 import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
@@ -5701,6 +5702,16 @@ export const newEntrances={
    {...scenario("今の候補が始と赤のとき、青を読んだ次の組は何ですか？",workshopOneStateFromManyTrailsTrials.deterministic.choices,[workshopOneStateFromManyTrailsTrials.deterministic.answer],"候補ごとに青の行き先を調べ、合わせます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-deterministic"},
    {...scenario("赤・青・赤の列を読んだとき、どの時点で開くかを決めますか？",workshopOneStateFromManyTrailsTrials.sequences.choices,[workshopOneStateFromManyTrailsTrials.sequences.answer],"最後を読み終えた後に受理の場所があるか見ます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-sequences"},
    {...scenario("前の仕掛けと同じ判定になるか、どう確かめますか？",workshopOneStateFromManyTrailsTrials.checks.choices,[workshopOneStateFromManyTrailsTrials.checks.answer],"何通り試したかと、次の組を作る決まりを見ます。"),operationTrial:"fpl-workshop-one-state-from-many-trails-checks"},
+  ]},
+ 'workshop-machines-keeping-their-place':{region:'workshop',title:"機関の命令と、橋を結ぶ通信の状態を追う",goal:"命令の番地を持つ機関と、接続の進み具合を覚える通信を調べよう。",person:'lira',
+  endingAlt:"工房の機関が命令を実行し、向こう岸の中継塔とは合図を送り合う。",
+  intro:"工房の機関は、記憶の値が0ならそのまま止まり、3なら2を足します。工房と橋の塔の通信は、用が済んだ側から送信を閉じます。機関の状態をたどり、通信の両端でもそれぞれ何を覚えているか調べてください。",
+  lesson:"計算機は命令の番地、レジスター、記憶などを状態として持ち、命令を解釈して次の状態に移ります。接続の通信規則も、合図や待機時間をきっかけに両端の状態が変わる状態機械として表せます。同じ計算を結果の式と状態の遷移の両方で表すと、目的に応じて詳細を選べます。",
+  scenarios:[
+   {...scenario("同じ命令の並びでも、入力が0と3で経過が違うのはなぜですか？",workshopMachinesKeepingTheirPlaceTrials.machine.choices,[workshopMachinesKeepingTheirPlaceTrials.machine.answer],"どの番地の命令を読むかと、途中の値を見ます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-machine"},
+   {...scenario("停止時の結果だけを伝えるには、同じ計算をどう表せますか？",workshopMachinesKeepingTheirPlaceTrials.alternate.choices,[workshopMachinesKeepingTheirPlaceTrials.alternate.answer],"途中の動きと、入力を結果に結びつける規則を分けます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-alternate"},
+   {...sequence("同じつながりを開き、片方ずつ送信を閉じるには、出来事はどの順ですか？",workshopMachinesKeepingTheirPlaceTrials.connection.choices,workshopMachinesKeepingTheirPlaceTrials.connection.answer,"始めた接続が両端で成立してから閉じます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-connection"},
+   {...scenario("記録した三つの時点で、先に閉じた側と後から閉じた側はどう違いますか？",workshopMachinesKeepingTheirPlaceTrials.observed.choices,[workshopMachinesKeepingTheirPlaceTrials.observed.answer],"一方が送信を終えた知らせを、相手が受け取った後を見ます。"),operationTrial:"fpl-workshop-machines-keeping-their-place-observed"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
