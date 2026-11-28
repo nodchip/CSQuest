@@ -3692,7 +3692,7 @@ SPD-Mobile:トピック:Non-core:4b,SPD,SPD-Mobile,トピック,Non-core,4b,モ�
 SPD-Mobile:トピック:Non-core:5a,SPD,SPD-Mobile,トピック,Non-core,5a,レスポンシブ UI,検証済み,幅と文字の拡大で一列・複数列を切り替え、読める順と操作を維持,coverage-spd-mobile.md,18,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:5b,SPD,SPD-Mobile,トピック,Non-core,5b,端末の多様性と移動,検証済み,端末名によらず利用可能な領域、入力方法・画面形状、通信と復帰を確認,coverage-spd-mobile.md,19,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:5c,SPD,SPD-Mobile,トピック,Non-core,5c,モバイルと Web の利用体験の違い,検証済み,アプリとWebの通知・共有・オフライン・復帰の違いを、採用した構成と権限で比較,coverage-spd-mobile.md,20,原典照合結果は監査記録参照
-SPD-Mobile:トピック:Non-core:5d,SPD,SPD-Mobile,トピック,Non-core,5d,電力と性能のトレードオフ,部分,356で架空の資源と遅れを比較。実端末の電力・性能は未評価。,coverage-spd-mobile.md,21,原典照合結果は監査記録参照
+SPD-Mobile:トピック:Non-core:5d,SPD,SPD-Mobile,トピック,Non-core,5d,電力と性能のトレードオフ,検証済み,一件ごとと10件のまとめ送信のエネルギーを比較し、警報の時間制約と計測の限界を判断,coverage-spd-mobile.md,21,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:6a,SPD,SPD-Mobile,トピック,Non-core,6a,位置情報を使うアプリ,部分,393で位置の精度・時間・手動代替を選ぶ模型。実位置やアプリは未評価。,coverage-spd-mobile.md,22,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:6b,SPD,SPD-Mobile,トピック,Non-core,6b,センサーを使う計算,部分,219〜222で測定・量子化等、1325で仮想の明るさ入力の固定模型。モバイル実センサーは未評価。,coverage-spd-mobile.md,23,原典照合結果は監査記録参照
 SPD-Mobile:トピック:Non-core:6c,SPD,SPD-Mobile,トピック,Non-core,6c,電話と即時メッセージ,部分,1327で保留・受付・配達・既読通知を操作。電話・実通信は未評価。,coverage-spd-mobile.md,24,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {mobilePowerAndPerformance} from "./workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline.js";
 import {mobileAdaptiveLayout} from "./workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use.js";
 import {mobileOfflinePatterns} from "./workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice.js";
 import {nativeAndCrossPlatformMobile} from "./workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work.js";
@@ -14629,6 +14630,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("幅320で文字を大きくした場合と、幅720で一覧に余裕がある場合に何を選びますか？",mobileAdaptiveLayout.observe.choices,[mobileAdaptiveLayout.observe.answer],"画面の使える幅"),operationTrial:"fpl-workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-observe"},
    {...scenario("歩いている間に通信が止まり、次は物理のキーボードを使います。何を試しますか？",mobileAdaptiveLayout.review.choices,[mobileAdaptiveLayout.review.answer],"利用の途中で変わること"),operationTrial:"fpl-workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-review"},
+  ]},
+ 'workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline':{region:'workshop',title:"普段の記録をまとめて送り、急ぐ知らせはすぐに届けよう",goal:"送る回数と待ち時間を計算し、短い締切がある知らせを分けます。",person:'lira',
+  endingAlt:"港の小さな端末は記録を１秒に10回取ります。通信を始めるたびに電力を使います。普段の記録は１秒ぐらい待てますが、警報は0.25秒以内に表示する必要があります。",
+  intro:"港の小さな端末は記録を１秒に10回取ります。通信を始めるたびに電力を使います。普段の記録は１秒ぐらい待てますが、警報は0.25秒以内に表示する必要があります。",
+  lesson:"モバイルの電力と性能は、読取りや通信の回数、待ち時間、用途で変わります。まとめられる仕事と急ぐ仕事を分け、実際の端末で時間と電力を測ります。",
+  scenarios:[
+   {...scenario("通信を始めると３mJ、記録１件を送るたび0.1mJとします。１秒10件をまとめるとどうなりますか？",mobilePowerAndPerformance.observe.choices,[mobilePowerAndPerformance.observe.answer],"同じ10件を送る費用"),operationTrial:"fpl-workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-observe"},
+   {...scenario("警報の締切は0.25秒です。普段の記録と同じまとめ方を使いますか？",mobilePowerAndPerformance.review.choices,[mobilePowerAndPerformance.review.answer],"用途ごとに測る"),operationTrial:"fpl-workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

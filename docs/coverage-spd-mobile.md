@@ -18,7 +18,7 @@
 | 5a | Non-core | レスポンシブ UI | 検証済み | 幅と文字の拡大で一列・複数列を切り替え、読める順と操作を維持 |
 | 5b | Non-core | 端末の多様性と移動 | 検証済み | 端末名によらず利用可能な領域、入力方法・画面形状、通信と復帰を確認 |
 | 5c | Non-core | モバイルと Web の利用体験の違い | 検証済み | アプリとWebの通知・共有・オフライン・復帰の違いを、採用した構成と権限で比較 |
-| 5d | Non-core | 電力と性能のトレードオフ | 部分 | 356で架空の資源と遅れを比較。実端末の電力・性能は未評価。 |
+| 5d | Non-core | 電力と性能のトレードオフ | 検証済み | 一件ごとと10件のまとめ送信のエネルギーを比較し、警報の時間制約と計測の限界を判断 |
 | 6a | Non-core | 位置情報を使うアプリ | 部分 | 393で位置の精度・時間・手動代替を選ぶ模型。実位置やアプリは未評価。 |
 | 6b | Non-core | センサーを使う計算 | 部分 | 219〜222で測定・量子化等、1325で仮想の明るさ入力の固定模型。モバイル実センサーは未評価。 |
 | 6c | Non-core | 電話と即時メッセージ | 部分 | 1327で保留・受付・配達・既読通知を操作。電話・実通信は未評価。 |
@@ -78,3 +78,5 @@
 操作、検証、評価の範囲は[端末を閉じて開き直しても、確認した時刻と途中の操作を区別しよう](workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-audit.md)を参照。
 
 操作、検証、評価の範囲は[狭い画面でも広い画面でも、時刻と次の操作を見つけられるようにしよう](workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use-audit.md)を参照。
+
+操作、検証、評価の範囲は[普段の記録をまとめて送り、急ぐ知らせはすぐに届けよう](workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-audit.md)を参照。
