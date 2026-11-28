@@ -1,3 +1,4 @@
+import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
 import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
 import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
@@ -5553,6 +5554,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-resources":{button:'workshop-compare-work-and-stake-before-adopting-a-shared-ledger-trial',label:"この判断を試す",success:"選ばれやすさの基準にする資源が違い、結果として提案の分布が変わります。",run:resourceWeightedConsensusCases.resources.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-work":{button:'workshop-compare-work-and-stake-before-adopting-a-shared-ledger-trial',label:"この判断を試す",success:"資産を預ける方式でも参加者がネットワークを運用し、規則を確かめます。",run:resourceWeightedConsensusCases.work.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-conditions":{button:'workshop-compare-work-and-stake-before-adopting-a-shared-ledger-trial',label:"この判断を試す",success:"安全性や運用の費用は、方式の名前だけで決めず、具体的な規則と資源を確認します。",run:resourceWeightedConsensusCases.conditions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-and-where-the-bridge-report-was-made-reports":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"通行状況を観測した時刻と、その人がいる場所で、候補の道を更新します。",run:contextForBridgeReportsCases.reports.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-and-where-the-bridge-report-was-made-uncertain":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"位置や道の情報の不確かさを扱い、確かな範囲で案内できます。",run:contextForBridgeReportsCases.uncertain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-when-and-where-the-bridge-report-was-made-minimum":{button:'workshop-check-when-and-where-the-bridge-report-was-made-trial',label:"この判断を試す",success:"同じ目的に必要な情報を限り、条件が変われば手順を切り替えます。",run:contextForBridgeReportsCases.minimum.run,draw:drawNoticeLogicTable},

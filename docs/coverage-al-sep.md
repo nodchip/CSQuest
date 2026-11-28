@@ -24,7 +24,7 @@
 | 3 | CS Core | 実問題に選んだ構造や手法の根拠を発表 | ゲーム内の代替評価を検証済み | 時間と道の本数という別の目的、隣接リスト、優先度付きキュー、変更時の理由を揃えて報告する。 |
 | 4 | CS Core | 差分プライバシーが個人の情報を守る例を説明 | ゲーム内の代替評価を検証済み | 一回と二回の報告の確率比、元の答えの不確実性、集計での推定を説明する選択をする。 |
 | 5 | CS Core | アルゴリズム設計の選択による環境影響を説明 | ゲーム内の代替評価を検証済み | 全棚の走査と索引を使う仕分けの固定模型で、処理時間、電力量と、測定の境界を説明する選択をする。 |
-| 6 | CS Core | Proof of Work と Proof of Stake のトレードオフを説明 | 部分 | 607で計算能力と預けた資源の２配分を比べ、負担と損失を検討。実際の合意・運用や自由な説明は未評価。 |
+| 6 | CS Core | Proof of Work と Proof of Stake のトレードオフを説明 | ゲーム内の代替評価を検証済み | 計算と預けた資産の仮定で提案の分布、参加費用、検証、違反への対応とエネルギーの違いを比較する。 |
 
 `tests/fairness.test.js`、`tests/aggregate-inference.test.js`、`tests/energy-comparison.test.js`、`tests/iris-explanation.test.js` は各固定例を検査する。実際の乱数や公開の安全性、実環境の影響は保証しない。
 
@@ -41,3 +41,5 @@
 操作、検証、評価の範囲は[同じ荷物の仕分けに使う電力量を比べられました](workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-audit.md)を参照。
 
 操作、検証、評価の範囲は[橋の最新の知らせに合わせて案内できました](workshop-check-when-and-where-the-bridge-report-was-made-audit.md)を参照。
+
+操作、検証、評価の範囲は[共同の台帳を支える二つの方式を比べられました](workshop-compare-work-and-stake-before-adopting-a-shared-ledger-audit.md)を参照。

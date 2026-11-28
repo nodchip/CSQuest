@@ -1,3 +1,4 @@
+import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
 import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
 import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
@@ -9302,6 +9303,15 @@ export const newEntrances={
    {...scenario("川橋についての新しい観測が届いたら、どんな案内に変えますか？",contextForBridgeReportsCases.reports.choices,[contextForBridgeReportsCases.reports.answer],"川橋について届いた二つの報告"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-reports"},
    {...scenario("報告が食い違い、位置が大まかにしか分からない場合はどうしますか？",contextForBridgeReportsCases.uncertain.choices,[contextForBridgeReportsCases.uncertain.answer],"同じ時刻の報告が食い違い、現在地にも幅がある"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-uncertain"},
    {...scenario("今の道を案内するために、どこまでの位置情報を使いますか？",contextForBridgeReportsCases.minimum.choices,[contextForBridgeReportsCases.minimum.answer],"案内に必要な情報と、集めておかなくてよい情報"),operationTrial:"fpl-workshop-check-when-and-where-the-bridge-report-was-made-minimum"},
+  ]},
+ 'workshop-compare-work-and-stake-before-adopting-a-shared-ledger':{region:'workshop',title:"共同の台帳を支える二つの方式を比べられました",goal:"誰が選ばれやすいか確かめ、運営に使う資源と集まり方の違いを説明する選択をしましょう。",person:'lira',
+  endingAlt:"円卓を囲む記録係が、預ける札と台帳を作る道具を見比べています。",
+  intro:"組合が共同で使う台帳では、だれが次の記録を提案するか決めます。繰り返し計算する方式と、預けた資産を基に選ぶ方式を比べます。",
+  lesson:"Proof of Work は計算の繰り返しを、Proof of Stake は預けた資産を用います。提案者の選び方、規則に従う動機、電力と資産の負担は、具体的な方式と参加者によって変わります。",
+  scenarios:[
+   {...scenario("二つの方式で、どの工房が選ばれやすくなりますか？",resourceWeightedConsensusCases.resources.choices,[resourceWeightedConsensusCases.resources.answer],"三つの工房が、次の記録を提案する仕組みを比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-resources"},
+   {...scenario("参加する人は、それぞれ何を使い、どんな負担がありますか？",resourceWeightedConsensusCases.work.choices,[resourceWeightedConsensusCases.work.answer],"二つの方式で求められる作業と負担を比べる"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-work"},
+   {...scenario("組合が方式を選ぶとしたら、どの条件まで確かめますか？",resourceWeightedConsensusCases.conditions.choices,[resourceWeightedConsensusCases.conditions.answer],"二方式の選び方を組合で話し合う"),operationTrial:"fpl-workshop-compare-work-and-stake-before-adopting-a-shared-ledger-conditions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
