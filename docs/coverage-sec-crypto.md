@@ -85,3 +85,5 @@
 操作、検証、評価の範囲は[離れた港と同じ鍵ができても、話し相手を確かめよう](workshop-confirm-key-agreement-and-authenticate-the-other-station-audit.md)を参照。
 
 操作、検証、評価の範囲は[荷の連絡が変わっていないことと、誰の署名かを確かめよう](workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-audit.md)を参照。
+
+操作、検証、評価の範囲は[秘密を見せずに持っていることを示し、後出しできないようにしよう](workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-audit.md)を参照。
