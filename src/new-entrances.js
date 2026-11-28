@@ -1,3 +1,4 @@
+import {recordsWithoutOpeningSeals} from "./workshop-add-the-records-without-opening-their-seals.js";
 import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
 import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
 import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
@@ -7625,6 +7626,16 @@ export const newEntrances={
    {...scenario("集計する前に、入ってきた札の何を調べますか？",parcelAtGuardedBench.inputs.choices,[parcelAtGuardedBench.inputs.answer],"数と種類、すべての値の範囲を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-inputs"},
    {...scenario("集計の後、外で使う係へ何を渡しますか？",parcelAtGuardedBench.out.choices,[parcelAtGuardedBench.out.answer],"目的に必要な値と、外で使う許可がある値を比べます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-out"},
    {...scenario("容器と小さな保護区画を使う時、どんな点検を残しますか？",parcelAtGuardedBench.scope.choices,[parcelAtGuardedBench.scope.answer],"どこが守られるかと、そこを通る値を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-scope"},
+  ]},
+ 'workshop-add-the-records-without-opening-their-seals':{region:'workshop',title:"封を開けずに集めた答えが届きました",goal:"暗号化された二つの記録を使って合計を作り、復号できる人と出す情報を選ぼう。",person:'lira',
+  endingAlt:"工房の三人が封印を開けずに二つの記録箱を集め、合計の箱だけを復号の鍵を持つ係に渡している。",
+  intro:"二つの工房では、自分の帳面を見せず、合計だけを知りたいそうです。帳面を閉じたまま計算を頼み、答えを読める係を決めましょう。",
+  lesson:"準同型暗号では、暗号文を使って計算し、復号すると元の値を計算した答えを得られます。使える演算と、正しく計算できる値の範囲や回数は方式や設定に左右されます。暗号文の容量や計算費用に加え、答えを誰にどこまで見せるかも考えます。",
+  scenarios:[
+   {...scenario("記録を開かない合計係に何を渡しますか？",recordsWithoutOpeningSeals.roles.choices,[recordsWithoutOpeningSeals.roles.answer],"暗号化、暗号文の計算、結果の復号を別の役割にします。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-roles"},
+   {...scenario("暗号文を足した結果を復号すると、どんな数になりますか？",recordsWithoutOpeningSeals.actual.choices,[recordsWithoutOpeningSeals.actual.answer],"元の二種類の数字を位置ごとに比べます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-actual"},
+   {...scenario("加算と乗算で、どのような違いを調べますか？",recordsWithoutOpeningSeals.cost.choices,[recordsWithoutOpeningSeals.cost.answer],"一例の大きさと、正しい復号を続けられる余裕を見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-cost"},
+   {...scenario("答えを渡す前に、何を確認しますか？",recordsWithoutOpeningSeals.publish.choices,[recordsWithoutOpeningSeals.publish.answer],"誰に何回渡すか、どの値まで必要かを見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-publish"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

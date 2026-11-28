@@ -931,7 +931,7 @@ AR-Security:トピック:KA Core:5a,AR,AR-Security,トピック,KA Core,5a,TEE �
 AR-Security:トピック:KA Core:5b,AR,AR-Security,トピック,KA Core,5b,TEE による仮想マシンの保護,検証済み,処理中のメモリ隔離の目的、構成証明、現在の照会、期待測定値、最低の版、受取先の鍵と移動。,coverage-ar-security.md,21,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:5c,AR,AR-Security,トピック,KA Core,5c,TEE によるコンテナの保護,検証済み,保護する実行環境、容器の識別値、役割、受入れの根拠と秘密の受渡し。,coverage-ar-security.md,22,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:5d,AR,AR-Security,トピック,KA Core,5d,信頼されたソフトウェアモジュール,検証済み,小さな信頼範囲、入力の形式・値、確認した写し、必要な出力と開示範囲、運用の確認。,coverage-ar-security.md,23,原典照合結果は監査記録参照
-AR-Security:トピック:KA Core:6,AR,AR-Security,トピック,KA Core,6,プライバシーを保つ処理と準同型暗号,部分,259 は教科書的 RSA の乗算の模型。安全な方式、加算や実用費用は未評価。,coverage-ar-security.md,24,原典照合結果は監査記録参照
+AR-Security:トピック:KA Core:6,AR,AR-Security,トピック,KA Core,6,プライバシーを保つ処理と準同型暗号,検証済み,公開鍵による暗号化、復号鍵なしの暗号文評価、加算と乗算、容量・復号の余裕・演算の範囲、結果の開示・正しさの別確認。,coverage-ar-security.md,24,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:1,AR,AR-Security,学習成果,KA Core,1,安全なハードウェアの原則とリスク分析・資産保護を論じる,ゲーム内の代替評価を検証済み,工房の四資産に対して守る操作と条件を確認し、リスクの比較、対策の比較、再確認の備えを選ぶ。,coverage-ar-security.md,30,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:2,AR,AR-Security,学習成果,KA Core,2,PUF による装置固有識別を要約,ゲーム内の代替評価を検証済み,同じ装置と別の装置の測定を比べ、照合の境界と二種類の誤り、再測定の条件を選択して説明を組み立てる。,coverage-ar-security.md,31,原典照合結果は監査記録参照
 AR-Security:学習成果:KA Core:3,AR,AR-Security,学習成果,KA Core,3,専用ハードウェアのある乱数生成器とないものを区別,ゲーム内の代替評価を検証済み,専用命令で受け取る種向け出力と決定的生成器の出力、専用回路を直接使わないOSの乱数の利用を分類し、異常を扱う。,coverage-ar-security.md,32,原典照合結果は監査記録参照
