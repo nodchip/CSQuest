@@ -2900,12 +2900,12 @@ SE-Formal:トピック:Non-core:2,SE,SE-Formal,トピック,Non-core,2,形式手
 SE-Formal:トピック:Non-core:2a,SE,SE-Formal,トピック,Non-core,2a,ロックフリーとデータ競合,検証済み,原子的更新、競合を防ぐ条件、全体と各処理の進行を分類,coverage-se-formal.md,15,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:2b,SE,SE-Formal,トピック,Non-core,2b,非同期・分散・デッドロック,検証済み,実TLCで循環待ちの１状態と循環しない３状態、正常終了と停止を区別,coverage-se-formal.md,16,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:3,SE,SE-Formal,トピック,Non-core,3,他の欠陥検出技法との比較,部分,243で有限範囲と一例、349で手動変異と模型を比較。一般の比較は未評価。,coverage-se-formal.md,17,原典照合結果は監査記録参照・親子重複候補
-SE-Formal:トピック:Non-core:3a,SE,SE-Formal,トピック,Non-core,3a,試験との比較,部分,243で１例と有限の網羅を比較。実プログラムは未評価。,coverage-se-formal.md,18,原典照合結果は監査記録参照
-SE-Formal:トピック:Non-core:3b,SE,SE-Formal,トピック,Non-core,3b,ファジングとの比較,部分,349で手動変異による観察と故障の道を省いた有限模型の検査を比較。実ファザー・実検査器や一般の比較は未評価。,coverage-se-formal.md,19,原典照合結果は監査記録参照
+SE-Formal:トピック:Non-core:3a,SE,SE-Formal,トピック,Non-core,3a,試験との比較,検証済み,固定例を実行する試験と、モデルの到達全状態を調べる結果を分類,coverage-se-formal.md,18,原典照合結果は監査記録参照
+SE-Formal:トピック:Non-core:3b,SE,SE-Formal,トピック,Non-core,3b,ファジングとの比較,検証済み,安全な固定範囲の自動入力と、定義された状態全部の探索の目的を比較,coverage-se-formal.md,19,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:4,SE,SE-Formal,トピック,Non-core,4,形式的なモデル化と解析,部分,242・244で有限模型を探索。一般のモデル化や実ツールは未評価。,coverage-se-formal.md,20,原典照合結果は監査記録参照・親子重複候補
 SE-Formal:トピック:Non-core:4a,SE,SE-Formal,トピック,Non-core,4a,モデル検査器,部分,242・244で有限状態を探索。実検査器は未評価。,coverage-se-formal.md,21,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:4b,SE,SE-Formal,トピック,Non-core,4b,モデル探索器,部分,242で遷移規則と同時入室を満たす手順を手数上限付きで列挙。実際のモデル探索器や一般の論理式は未評価。,coverage-se-formal.md,22,原典照合結果は監査記録参照
-SE-Formal:学習成果:原典に明記なし:1,SE,SE-Formal,学習成果,原典に明記なし,1,形式仕様・解析の役割と試験との比較,部分,242・243で有限模型と試験の限界を操作。一般の比較は未評価。,coverage-se-formal.md,28,原典照合結果は監査記録参照
+SE-Formal:学習成果:原典に明記なし:1,SE,SE-Formal,学習成果,原典に明記なし,1,形式仕様・解析の役割と試験との比較,ゲーム内の代替評価を検証済み,モデル、例の実行、入力の探索の根拠・不足と優先を選ぶ,coverage-se-formal.md,28,原典照合結果は監査記録参照
 SE-Formal:学習成果:原典に明記なし:2,SE,SE-Formal,学習成果,原典に明記なし,2,小規模な設計・プログラムに形式手法を適用,部分,242で与えられた有限模型を探索。仕様作成や実コード解析は未評価。,coverage-se-formal.md,29,原典照合結果は監査記録参照
 SE-Formal:学習成果:原典に明記なし:3,SE,SE-Formal,学習成果,原典に明記なし,3,形式仕様言語の利点と欠点,ゲーム内の代替評価を検証済み,精密さ・機械的な検査、学習・抽象化と状態数の負担を比較,coverage-se-formal.md,30,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:1,SE,SE-Refactoring,トピック,KA Core,1,暗黙のインターフェース,検証済み,一覧の順序と公開された内容に対する使い方を比較,coverage-se-refactoring.md,9,原典照合結果は監査記録参照

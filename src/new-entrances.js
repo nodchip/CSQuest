@@ -1,3 +1,4 @@
+import {formalVerificationVersusExampleAndGeneratedTests} from "./workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests.js";
 import {modelCheckAsynchronousCircularWait} from "./workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc.js";
 import {lockFreeProgressAndDataRaceDistinction} from "./workshop-reason-about-shared-state-and-progress-in-a-lock-free-design.js";
 import {compareFormalSpecificationLanguageTradeoffs} from "./workshop-compare-natural-language-with-a-precise-reservation-model.js";
@@ -13707,6 +13708,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初に動ける人を作ると、どの状態を調べられるようになりますか？",modelCheckAsynchronousCircularWait.observe.choices,[modelCheckAsynchronousCircularWait.observe.answer],"TLCで調べた２つの模型"),operationTrial:"fpl-workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc-observe"},
    {...scenario("実際の連絡にこの結果を使うには、何を追加して調べますか？",modelCheckAsynchronousCircularWait.review.choices,[modelCheckAsynchronousCircularWait.review.answer],"実際に使う場合に残る条件"),operationTrial:"fpl-workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc-review"},
+  ]},
+ 'workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests':{region:'workshop',title:"一つずつ動かす試験と、規則の中の状態を全部調べる検査を比べよう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"工房は予約の合計と、端末の表示が正しいかを調べます。モデル、用意した試験、決めた範囲で入力を変える試験に違う仕事を任せます。",
+  intro:"工房は予約の合計と、端末の表示が正しいかを調べます。モデル、用意した試験、決めた範囲で入力を変える試験に違う仕事を任せます。",
+  lesson:"形式仕様と解析では、表した規則や到達する状態に性質が成り立つかを調べます。試験は実装の選んだ条件を動かし、自動で入力を変える試験は例を広げます。検査した範囲を記録して補い合います。",
+  scenarios:[
+   {...scenario("三つの方法で、どんな結果を確認でき、何が残りますか？",formalVerificationVersusExampleAndGeneratedTests.observe.choices,[formalVerificationVersusExampleAndGeneratedTests.observe.answer],"使う根拠の違い"),operationTrial:"fpl-workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests-observe"},
+   {...scenario("合計、保存、入力の幅をどう調べ分けますか？",formalVerificationVersusExampleAndGeneratedTests.review.choices,[formalVerificationVersusExampleAndGeneratedTests.review.answer],"仕事を三つに分ける"),operationTrial:"fpl-workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
