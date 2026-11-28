@@ -1,3 +1,4 @@
+import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
@@ -10255,6 +10256,15 @@ export const newEntrances={
    {...scenario("数を見比べる前に、画像の何を確かめますか？",DigitEdgeAtelier.acquire.choices,[DigitEdgeAtelier.acquire.answer],"手書きの札を数にするまで"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-acquire"},
    {...scenario("実際の筆跡から、どの境界の特徴を取り出しますか？",DigitEdgeAtelier.feature.choices,[DigitEdgeAtelier.feature.answer],"本物の手書き数字の一行を調べる"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-feature"},
    {...scenario("用途ごとに何を検出しますか？",DigitEdgeAtelier.uses.choices,[DigitEdgeAtelier.uses.answer],"画像を読む仕事を割り当てる"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-uses"},
+  ]},
+ 'workshop-split-pictures-by-brightness-boundaries-and-connected-regions':{region:'workshop',title:"像の特徴に合わせて三つの切り分け方を使った",goal:"全体の明暗、変化する境目、種からつながる色の三つの方法を比較してください。",person:'lira',
+  endingAlt:"同じ絵に明暗、輪郭と連結する範囲の型紙を重ねて比べる工房の人",
+  intro:"工房に、明るさがそろった札、影の下の札、似た札が二枚並ぶ像が届きました。画像からほしい札だけを抜き出します。",
+  lesson:"画像分割では、画素の値で分ける方法、急な変化を境界にする方法、種に近い隣へ広げる方法を使えます。照明、境界の切れ目、種の選び方によって向く方法が変わります。",
+  scenarios:[
+   {...scenario("明るい札を暗い背景からどう分けますか？",ThreeWaysToSegment.threshold.choices,[ThreeWaysToSegment.threshold.answer],"明るさがそろった札の単純な像"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-threshold"},
+   {...scenario("影がかかる札の境界をどう探しますか？",ThreeWaysToSegment.edge.choices,[ThreeWaysToSegment.edge.answer],"像は場所によって明るさが違う"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-edge"},
+   {...scenario("左の札から始める領域はどこまで広がりますか？",ThreeWaysToSegment.grow.choices,[ThreeWaysToSegment.grow.answer],"同じ明るさの札が離れて並ぶ"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-grow"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

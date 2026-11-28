@@ -1,3 +1,4 @@
+import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
@@ -5647,6 +5648,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-threshold":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"全体で明るさが分かれていれば、一つのしきい値で素早く分けられます。影で両方の明るさが重なると区別が難しくなります。",run:ThreeWaysToSegment.threshold.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-edge":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"エッジ法では変化を手掛かりに境界を集めます。札の模様にも反応し、切れた境界から内側が決まらない場合があります。",run:ThreeWaysToSegment.edge.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-grow":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"領域拡張は種から、条件に合う隣へ広がります。孤立した別の札を除けますが、種の置き方や隣の条件で結果が変わります。",run:ThreeWaysToSegment.grow.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-acquire":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"光学像を格子と値にすると扱えます。取得や表現で失った細部は、数の並びだけから必ず戻せるわけではありません。",run:DigitEdgeAtelier.acquire.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-feature":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"隣との差の大きさは順に 0、7、8、2、12、1、0 です。8 以上の二か所を境界の特徴として残します。",run:DigitEdgeAtelier.feature.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-uses":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"数字の種類、欠陥の場所、物体の数は必要な出力が違います。用途に合わせて、どんな見逃しが起こると困るかも考えます。",run:DigitEdgeAtelier.uses.run,draw:drawNoticeLogicTable},

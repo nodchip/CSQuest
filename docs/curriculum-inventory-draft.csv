@@ -494,7 +494,7 @@ AI-SEP:学習成果:未記載:2,AI,AI-SEP,学習成果,未記載,2,実 AI 応用
 AI-SEP:学習成果:未記載:3,AI,AI-SEP,学習成果,未記載,3,現在の生成モデルの失敗と応用への影響を説明,部分,457で架空の誤生成と GPT-2 の学習データ抽出研究を比較。実モデルを用いた分析や影響全般は未評価。,coverage-ai-sep.md,57,原典照合結果は監査記録参照・区分を要確認
 AI-Vision:トピック:Non-core:1,AI,AI-Vision,トピック,Non-core,1,コンピュータビジョン,部分,141・230〜233で固定画素の変化・分割・動きを操作。実画像や一般の認識は未評価。,coverage-ai-vision.md,9,原典照合結果は監査記録参照・親子重複候補
 AI-Vision:トピック:Non-core:1a,AI,AI-Vision,トピック,Non-core,1a,画像の取得・表現・処理,検証済み,光学像、格子化と量子化、隣接差による境界を順に判断,coverage-ai-vision.md,10,原典照合結果は監査記録参照
-AI-Vision:トピック:Non-core:1b,AI,AI-Vision,トピック,Non-core,1b,形状表現・物体認識・領域分割,部分,144・230〜232で固定画像の連結成分・分割・形の特徴を比較。実画像の認識は未評価。,coverage-ai-vision.md,11,原典照合結果は監査記録参照
+AI-Vision:トピック:Non-core:1b,AI,AI-Vision,トピック,Non-core,1b,形状表現・物体認識・領域分割,検証済み,三つの分割で形の候補領域を決定し、用途と誤りを区別,coverage-ai-vision.md,11,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:1c,AI,AI-Vision,トピック,Non-core,1c,動きの分析,部分,233で１方向の対応付けを操作。実動画の動きは未評価。,coverage-ai-vision.md,12,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:1d,AI,AI-Vision,トピック,Non-core,1d,生成モデル,部分,458で乱れた像と条件付き復元の固定例。実モデルの学習・生成性能は未評価。,coverage-ai-vision.md,13,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:2,AI,AI-Vision,トピック,Non-core,2,音・音声認識,部分,930で環境音の種類と話された内容を、既知のラベルを使う固定例で区別。実音声・信号処理・認識器は未評価。,coverage-ai-vision.md,14,原典照合結果は監査記録参照
@@ -506,7 +506,7 @@ AI-Vision:トピック:Non-core:6a,AI,AI-Vision,トピック,Non-core,6a,分類�
 AI-Vision:トピック:Non-core:6b,AI,AI-Vision,トピック,Non-core,6b,統計的手法,部分,231で固定明るさの２クラスタリングを操作。一般の統計手法は未評価。,coverage-ai-vision.md,20,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:6c,AI,AI-Vision,トピック,Non-core,6c,深層学習,部分,661で１次元畳み込み・プーリングを操作。実画像の学習・評価は未評価。,coverage-ai-vision.md,21,原典照合結果は監査記録参照
 AI-Vision:学習成果:未記載:1,AI,AI-Vision,学習成果,未記載,1,画像・物体認識の意義と応用,ゲーム内の代替評価を検証済み,文字、工業、顕微鏡に必要な識別・位置・計数を区別,coverage-ai-vision.md,27,原典照合結果は監査記録参照・区分を要確認
-AI-Vision:学習成果:未記載:2,AI,AI-Vision,学習成果,未記載,2,３種類以上の領域分割を比較,部分,231で閾値・領域拡張・明るさの２群を比較。実画像と一般の長短は未評価。,coverage-ai-vision.md,28,原典照合結果は監査記録参照・区分を要確認
+AI-Vision:学習成果:未記載:2,AI,AI-Vision,学習成果,未記載,2,３種類以上の領域分割を比較,ゲーム内の代替評価を検証済み,しきい値、エッジ、領域拡張を状況と特徴・限界に割り当てる,coverage-ai-vision.md,28,原典照合結果は監査記録参照・区分を要確認
 AI-Vision:学習成果:未記載:3,AI,AI-Vision,学習成果,未記載,3,２次元物体認識を実装,部分,232で固定画像の画素数・位置・外接長方形を比較。認識器の実装は未評価。,coverage-ai-vision.md,29,原典照合結果は監査記録参照・区分を要確認
 AI-Vision:学習成果:未記載:4,AI,AI-Vision,学習成果,未記載,4,音・音声・話者認識を区別,部分,930で同じ言葉を話す別人、異なる言葉を話す同一人物、発話なしを比較。実音声や自由な説明は未評価。,coverage-ai-vision.md,30,原典照合結果は監査記録参照・区分を要確認
 AI-Vision:学習成果:未記載:5,AI,AI-Vision,学習成果,未記載,5,感覚間のデータ変換の例,部分,933で視覚的な灯りの数を２方式で音の高さへ変え、区別の保持と損失を比較。実利用者による評価や一般の変換は未評価。,coverage-ai-vision.md,31,原典照合結果は監査記録参照・区分を要確認
