@@ -3710,7 +3710,7 @@ SPD-Mobile:学習成果:KA Core:5,SPD,SPD-Mobile,学習成果,KA Core,5,ネイ�
 SPD-Robot:トピック:KA Core:1,SPD,SPD-Robot,トピック,KA Core,1,ロボットのプラットフォームと機器の種類,検証済み,据置き、関節の腕、車輪付きなどの機器を作業、移動範囲、制御部と結びつける,coverage-spd-robot.md,11,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:2,SPD,SPD-Robot,トピック,KA Core,2,センサー、組込み計算、動作器,検証済み,３つの役割と観測→制御→動作・再観測を対応づけ、値が分からない場合を選ぶ,coverage-spd-robot.md,12,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:3,SPD,SPD-Robot,トピック,KA Core,3,ロボット用言語とライブラリ,検証済み,C/C++やPython、装置のライブラリ、ROSの通信、実時間と試験の役割を比較,coverage-spd-robot.md,13,原典照合結果は監査記録参照
-SPD-Robot:トピック:KA Core:4,SPD,SPD-Robot,トピック,KA Core,4,ロボットのソフトウェア構成,部分,依頼690で送信・購読の名前と型、目的に応じたトピック・サービス・アクションの選択を扱う。実際の ROS 実装や構成全般は未評価。,coverage-spd-robot.md,14,原典照合結果は監査記録参照
+SPD-Robot:トピック:KA Core:4,SPD,SPD-Robot,トピック,KA Core,4,ロボットのソフトウェア構成,検証済み,ROSを例にノード、トピック、サービス、アクションとつながりの意味を選ぶ,coverage-spd-robot.md,14,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:5,SPD,SPD-Robot,トピック,KA Core,5,プラットフォームの制約と設計,部分,依頼71・691で移動、力、地形などの架空の制約を比較。現実の制約や設計全般は未確認。,coverage-spd-robot.md,15,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:6,SPD,SPD-Robot,トピック,KA Core,6,物理系や模擬系との接続,部分,依頼28・71の格子模型を操作。外部システムや実機との接続は扱わない。,coverage-spd-robot.md,16,原典照合結果は監査記録参照
 SPD-Robot:トピック:KA Core:7a,SPD,SPD-Robot,トピック,KA Core,7a,順運動学,部分,依頼183で２関節の角度から関節・先端位置を計算。90度刻みの平面模型で、一般の姿勢や実機は未対応。,coverage-spd-robot.md,17,原典照合結果は監査記録参照
@@ -3723,7 +3723,7 @@ SPD-Robot:学習成果:KA Core:1,SPD,SPD-Robot,学習成果,KA Core,1,所与の�
 SPD-Robot:学習成果:KA Core:2,SPD,SPD-Robot,学習成果,KA Core,2,Arduino ロボットを組み立て迷路走行をプログラムする,未照合,実機の組立てや実言語によるプログラミングは扱わない。,coverage-spd-robot.md,29,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:3,SPD,SPD-Robot,学習成果,KA Core,3,ロボット用の言語・技法と汎用開発を比較する,ゲーム内の代替評価を検証済み,同じ計算でも実機の時間・入出力・現実の動きがある点を、制御と再現可能な模擬に対応づける,coverage-spd-robot.md,30,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:4,SPD,SPD-Robot,学習成果,KA Core,4,ロボット設計と物理系・模擬系への接続の理由を説明する,部分,固定格子の模擬を操作する例がある。接続の設計や自由な説明能力は評価しない。,coverage-spd-robot.md,31,原典照合結果は監査記録参照
-SPD-Robot:学習成果:KA Core:5,SPD,SPD-Robot,学習成果,KA Core,5,ROS の構成要素と接続を設計する,部分,依頼690で２つの係の話題・型と、３目的に対する通信方法を選ぶ固定模型。実際の ROS の構成・実装は評価しない。,coverage-spd-robot.md,32,原典照合結果は監査記録参照
+SPD-Robot:学習成果:KA Core:5,SPD,SPD-Robot,学習成果,KA Core,5,ROS の構成要素と接続を設計する,ゲーム内の代替評価を検証済み,観測・経路・制御と地図の要求を構成し、型と時刻、進捗・取消の経路を指定,coverage-spd-robot.md,32,原典照合結果は監査記録参照
 SPD-Robot:学習成果:KA Core:6,SPD,SPD-Robot,学習成果,KA Core,6,プラットフォームが課す制約を議論する,部分,依頼71・691で力や通行の制約を体験。現実の制約全般や自由な議論は評価しない。,coverage-spd-robot.md,33,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:1a,SPD,SPD-SEP/Game,トピック,Non-core,1a,創作の知的財産権の所有、生成 AI など,未照合,対応例を要照合。,coverage-spd-sep-game.md,9,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:1b,SPD,SPD-SEP/Game,トピック,Non-core,1b,利用許諾、例外、ライセンスと権利の執行,部分,依頼399で販売用の架空素材に CC BY・BY-NC の条件を比較。例外や執行は未対応,coverage-spd-sep-game.md,10,原典照合結果は監査記録参照

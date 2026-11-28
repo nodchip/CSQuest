@@ -1,3 +1,4 @@
+import {rosCartConnections} from "./workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action.js";
 import {robotLanguageLibraryFit} from "./workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation.js";
 import {robotSensePlanAct} from "./workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application.js";
 import {robotPlatformChoice} from "./workshop-choose-a-robot-platform-by-its-tools-and-where-it-must-move.js";
@@ -14720,6 +14721,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("短い締切で端末に指示する処理と、道の模型で試す処理はどのように選びますか？",robotLanguageLibraryFit.observe.choices,[robotLanguageLibraryFit.observe.answer],"道具だけで期限は決まらない"),operationTrial:"fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-observe"},
    {...scenario("汎用の道順の計算が試験に通りました。ロボットへの追加の確認は何ですか？",robotLanguageLibraryFit.review.choices,[robotLanguageLibraryFit.review.answer],"現実に働く条件"),operationTrial:"fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-review"},
+  ]},
+ 'workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action':{region:'workshop',title:"模型の車で、観測、問合せ、途中で止められる仕事をつなごう",goal:"ROSのノードとつながりを選び、読む時点と連絡の型を決めます。",person:'lira',
+  endingAlt:"車の観測を読む部品、次の道を考える部品、動きを調べる部品を用意します。道の図を一回読む仕事と、進み具合が変わる仕事もあります。",
+  intro:"車の観測を読む部品、次の道を考える部品、動きを調べる部品を用意します。道の図を一回読む仕事と、進み具合が変わる仕事もあります。",
+  lesson:"ROS の設計では、仕事をノードへ分け、トピック、サービス、アクションを必要なつながりに使います。値の型や時刻、途中経過、停止の扱いを統一します。",
+  scenarios:[
+   {...scenario("車の観測を毎回配り、地図は頼んだ時だけ返すには、どんなつながりですか？",rosCartConnections.observe.choices,[rosCartConnections.observe.answer],"この模型のROSの構成"),operationTrial:"fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-observe"},
+   {...scenario("目的地へ進む途中で知らせを返し、指示を止めたい場合には何を使いますか？",rosCartConnections.review.choices,[rosCartConnections.review.answer],"長く続く動き"),operationTrial:"fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
