@@ -1,3 +1,4 @@
+import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
 import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
 import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
@@ -10325,6 +10326,15 @@ export const newEntrances={
    {...scenario("三つの香りは二つの反応で区別できますか？",SensoryModuleReports.smell.choices,[SensoryModuleReports.smell.answer],"香りの違いを二つのセンサーで読む"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-smell"},
    {...scenario("形と硬さをどう使って品を見分けますか？",SensoryModuleReports.modules.choices,[SensoryModuleReports.modules.answer],"工房の手伝い人形が荷を認識する"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-modules"},
    {...scenario("画像だけが欠けたときはどうしますか？",SensoryModuleReports.failure.choices,[SensoryModuleReports.failure.answer],"形を見る役に渡る像が欠けた"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-failure"},
+  ]},
+ 'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags':{region:'workshop',title:"同じ手書き資料で特徴と分類の方法を比べた",goal:"三種類の分類方法を比べ、学習用とは別の資料で確かめた結果を読んでください。",person:'lira',
+  endingAlt:"手書きの荷札を三種類に仕分け、試した方法ごとの正解を数える工房の係",
+  intro:"工房で、荷札の数字の３、５、８を読み分けます。公開資料で、形を小さくまとめても読めるかを調べます。",
+  lesson:"分類器を比べるには、学習に使わない同じ試験資料で、正解と間違いの内訳を見ます。特徴のまとめ方を変えると失われる細部が変わり、分類の方法によって結果も変わります。",
+  scenarios:[
+   {...scenario("どんな手本や条件で、それぞれの方法を使いますか？",DigitClassifierEvaluation.models.choices,[DigitClassifierEvaluation.models.answer],"三つの方法で荷札を分類する"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-models"},
+   {...scenario("正解の割合と、５の適合率・再現率を求めてください。",DigitClassifierEvaluation.counts.choices,[DigitClassifierEvaluation.counts.answer],"手書き数字の試験90枚に最近傍を使った"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-counts"},
+   {...scenario("盤面の値を平均すると何が変わりますか？",DigitClassifierEvaluation.compare.choices,[DigitClassifierEvaluation.compare.answer],"同じ試験のまま特徴を変える"),operationTrial:"fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

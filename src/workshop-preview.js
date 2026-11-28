@@ -1,3 +1,4 @@
+import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
 import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
 import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
@@ -5654,6 +5655,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-models":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"規則は条件を決め、最近傍は手本のラベルを使い、最近重心はラベルごとの代表と比べます。",run:DigitClassifierEvaluation.models.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-counts":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"対角の合計が88です。５という予測30枚、実際の５も30枚のうち、29枚が両方に入ります。",run:DigitClassifierEvaluation.counts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-compare":{button:'workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags-trial',label:"この判断を試す",success:"特徴の効果は分類方式によって変わります。この表は３種類の数字の固定試験の結果です。",run:DigitClassifierEvaluation.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-smell":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"匂いなどの受け取り方には、複数の反応の組を使えます。区別できない候補があれば、別の情報も必要です。",run:SensoryModuleReports.smell.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-modules":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"別々の特徴を出す部品と、部品の結果から荷を選ぶ部品を分けます。入力の種類ごとに適した処理を使えます。",run:SensoryModuleReports.modules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-failure":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"認識を分けると、一方が失敗しても他方の結果を保てます。統合側は足りない特徴を表し、必要なら取り直します。",run:SensoryModuleReports.failure.run,draw:drawNoticeLogicTable},
