@@ -1,3 +1,4 @@
+import {mobileAsynchronousNoticeCallbacks} from "./workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close.js";
 import {mobileSpecificationsAndTests} from "./workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart.js";
 import {mobileAugmentedRealityGuidance} from "./workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide.js";
 import {mobileCallAndMessageFlows} from "./workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device.js";
@@ -14683,6 +14684,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("『途中から続けられる』という仕様をどう確かめますか？",mobileSpecificationsAndTests.observe.choices,[mobileSpecificationsAndTests.observe.answer],"使う人が見る状態"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-observe"},
    {...scenario("試験を繰り返す時に、どの実行環境を使いますか？",mobileSpecificationsAndTests.review.choices,[mobileSpecificationsAndTests.review.answer],"試す条件と道具"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review"},
+  ]},
+ 'workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close':{region:'workshop',title:"答えが順不同で戻っても、今選んだ港の案内だけを出そう",goal:"待ち時間に操作を続け、古い応答、今の失敗、画面を閉じた後の状態を確かめます。",person:'lira',
+  endingAlt:"旅人は東の時刻を頼み、すぐ西へ切り替えました。西の結果が先に届いた後に、東の古い結果が届きます。",
+  intro:"旅人は東の時刻を頼み、すぐ西へ切り替えました。西の結果が先に届いた後に、東の古い結果が届きます。",
+  lesson:"非同期では、返事を待つ間も操作でき、返事が順不同で届くことがあります。どの依頼が有効かを追い、成功・失敗、画面を離れた場合を制御した試験で確かめます。",
+  scenarios:[
+   {...scenario("西の返事が先に来て、その後に東の返事が来ました。何を見せますか？",mobileAsynchronousNoticeCallbacks.observe.choices,[mobileAsynchronousNoticeCallbacks.observe.answer],"順番の違う応答"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-observe"},
+   {...scenario("今の依頼が失敗する場合と、画面を閉じた後に結果が来る場合をどう扱いますか？",mobileAsynchronousNoticeCallbacks.review.choices,[mobileAsynchronousNoticeCallbacks.review.answer],"成功、失敗と画面を離れた後"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-review"},
+   {...scenario("試験を毎回同じ条件で行うには何を使いますか？",mobileAsynchronousNoticeCallbacks.apply.choices,[mobileAsynchronousNoticeCallbacks.apply.answer],"到着の順を決められる試験"),operationTrial:"fpl-workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
