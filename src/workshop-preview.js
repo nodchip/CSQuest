@@ -1,3 +1,4 @@
+import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
 import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
 import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
@@ -5465,6 +5466,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-goals":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"サービスの条件を測る値に対応づける",success:"約束ごとの測り方を決められました。",run:busyCounterServiceMetrics.goals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-observe":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"観測した値を決めた目標と比べる",success:"この回に達成した条件を確認できました。",run:busyCounterServiceMetrics.observe.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-plan":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"入力・待ち・拒否・反復を比較に含める",success:"混み合った時の測り方を用意できました。",run:busyCounterServiceMetrics.plan.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-the-counter-when-two-workers-write-together-replay":{button:'workshop-test-the-counter-when-two-workers-write-together-trial',label:"更新が失われる実行を確かめる",success:"問題が起きる順番を特定できました。",run:parallelCounterTraceRepair.replay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-the-counter-when-two-workers-write-together-race":{button:'workshop-test-the-counter-when-two-workers-write-together-trial',label:"通信で順づいていない競合を見分ける",success:"確かめるべき操作の組を見つけられました。",run:parallelCounterTraceRepair.race.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-the-counter-when-two-workers-write-together-fix":{button:'workshop-test-the-counter-when-two-workers-write-together-trial',label:"修正する範囲を選んで再び試す",success:"修正後の順序と終了を確かめられました。",run:parallelCounterTraceRepair.fix.run,draw:drawNoticeLogicTable},

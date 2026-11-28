@@ -1,3 +1,4 @@
+import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
 import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
 import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
@@ -8409,6 +8410,15 @@ export const newEntrances={
    {...scenario("どの順番で試すと、二回増やしたはずの数が一回しか残らないことを見つけられますか？",parallelCounterTraceRepair.replay.choices,[parallelCounterTraceRepair.replay.answer],"二人が古い値を読める順番を探します。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-replay"},
    {...scenario("同じ値の操作を検査します。どのような組を確認しますか？",parallelCounterTraceRepair.race.choices,[parallelCounterTraceRepair.race.answer],"同期の有無と書込みを調べます。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-race"},
    {...scenario("更新を落とさないように直しました。どこまで調べますか？",parallelCounterTraceRepair.fix.choices,[parallelCounterTraceRepair.fix.answer],"どこからどこまで一緒に守る必要があるか見ます。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-fix"},
+  ]},
+ 'workshop-measure-waiting-and-throughput-at-a-busy-counter':{region:'workshop',title:"混み合う受付の処理量と待ちを比べられました",goal:"受付の約束を決め、同じ負荷での測定値を比べよう。",person:'lira',
+  endingAlt:"混み合った受付で、係が到着した依頼と返した依頼を記録し、別の係が砂時計を確かめている。",
+  intro:"短い間に多くの人が受付に来ます。並ぶ時間と一秒で処理する件数を、同じ条件で見比べましょう。",
+  lesson:"サービスの評価では、一秒で完了した件数、待ちを含む応答時間、受け付けられた件数と拒否した件数、使った資源を目的に合わせて測ります。例えば遅い依頼への約束を置くなら、応答時間の分布を調べます。測定条件をそろえ、回によって変わる値も報告します。",
+  scenarios:[
+   {...scenario("受付の約束を守ったか、何を測れば分かりますか？",busyCounterServiceMetrics.goals.choices,[busyCounterServiceMetrics.goals.answer],"件数、遅い依頼、使える時間、資源を区別します。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-goals"},
+   {...scenario("96件の試験で、95%が15 ms以内という目標を満たしたのはどちらですか？",busyCounterServiceMetrics.observe.choices,[busyCounterServiceMetrics.observe.answer],"この回の95パーセンタイルを見ます。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-observe"},
+   {...scenario("さらに多くの依頼を想定して、何をそろえて測りますか？",busyCounterServiceMetrics.plan.choices,[busyCounterServiceMetrics.plan.answer],"全部が終わらない場合の記録も考えます。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-plan"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
