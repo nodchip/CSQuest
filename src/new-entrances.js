@@ -1,3 +1,4 @@
+import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
 import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
 import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
 import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
@@ -6086,6 +6087,16 @@ export const newEntrances={
    {...scenario("制御を時刻4までに終えるには、通常の仕事の途中でどう動きますか？",workshopChooseAPlanForEachMachineTrials.deadlines.choices,[workshopChooseAPlanForEachMachineTrials.deadlines.answer],"仕事を切替える時間も数えます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-deadlines"},
    {...scenario("入力のあと一拍以内に再開する灯りは、どの待ち方で電力を抑えられますか？",workshopChooseAPlanForEachMachineTrials.mobile.choices,[workshopChooseAPlanForEachMachineTrials.mobile.answer],"返事に間に合う方式だけを残して費用を比べます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-mobile"},
    {...scenario("受付の安全と使いやすさを保って、どう性能を見直しますか？",workshopChooseAPlanForEachMachineTrials.tradeoffs.choices,[workshopChooseAPlanForEachMachineTrials.tradeoffs.answer],"守りたい条件を残したまま測る方法を考えます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-tradeoffs"},
+  ]},
+ 'workshop-keep-an-old-tool-working-in-a-new-shop':{region:'workshop',title:"古い道具を使い続けながら、新しい仕事にも対応する",goal:"用途が求める機能を増やし、以前から使う窓口をどこまで保つか調べよう。",person:'lira',
+  endingAlt:"工房の仲間が新しい装置につないだ後も、以前の道具が同じ持ち方で使えることを試す。",
+  intro:"新しい工房で通信、音の再生、二人で使う台帳を動かします。以前の道具も持ってきた人がいます。用途に合わせて仕組みを変えながら、以前の道具で続けられることと、守るために変えることを決めてください。",
+  lesson:"安全、通信、マルチメディア、並列や分散の仕事は、OSが必要とする仕組みに影響します。使い続けられる窓口は利用者の仕事を守り、新しい仕組みは機能や安全の改善を助けます。古い動きをどこまで保つか決め、新旧と変更した場合を分けて試します。",
+  scenarios:[
+   {...scenario("秘密の保管、通信、音、共同で使う記録は、OSにどのような仕事を求めますか？",workshopKeepAnOldToolWorkingInANewShopTrials.uses.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.uses.answer],"同じ機械で動いても、使う機能は異なります。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-uses"},
+   {...scenario("通信口や音の準備、二人の記録を、どう扱うと結果が変わりますか？",workshopKeepAnOldToolWorkingInANewShopTrials.responses.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.responses.answer],"各場面で同じ条件を使い、別の仕組みを試します。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-responses"},
+   {...scenario("離れた工房で台帳を調べてもらったのに、返事だけが消えました。何を考えますか？",workshopKeepAnOldToolWorkingInANewShopTrials.distributed.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.distributed.answer],"片方が待っている間に、もう一方は仕事を終えた場合があります。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-distributed"},
+   {...scenario("古い窓口が必要な道具を残して、範囲外の操作には新しい検査を使えますか？",workshopKeepAnOldToolWorkingInANewShopTrials.evolution.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.evolution.answer],"共通に続けられる動きと、無理に引き継がない動きを見ます。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-evolution"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

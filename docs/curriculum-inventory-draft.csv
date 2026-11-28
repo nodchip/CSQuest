@@ -2540,7 +2540,7 @@ OS-Purpose:トピック:CS Core:1,OS,OS-Purpose,トピック,CS Core,1,汎用ハ
 OS-Purpose:トピック:CS Core:2,OS,OS-Purpose,トピック,CS Core,2,プロセス、利用者・装置との窓口、データ永続化等の共通機能,検証済み,プロセスの実行、入力・表示を支える機能、装置の窓口、保存・読み取りを同じ工房の仕事へ結びつける。,coverage-os-purpose.md,10,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:3,OS,OS-Purpose,トピック,CS Core,3,組込み、サーバ、起動等の拡張・専門機能,検証済み,組込み、ファイルとWebのサーバー、マルチメディアの処理と、OSより前の起動係を事例で選ぶ。,coverage-os-purpose.md,11,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:4,OS,OS-Purpose,トピック,CS Core,4,効率、堅牢性、柔軟性、移植性、安全性等の設計上のトレードオフ,検証済み,締切と切替えの費用、待機時の電力と再開、受付の成功や安全、装置の選択と互換性を比較する。,coverage-os-purpose.md,12,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core:5,OS,OS-Purpose,トピック,CS Core,5,セキュリティ、ネットワーク、マルチメディア、並列・分散処理から受ける影響,部分,1103 で認可・通信口の準備・音声の蓄え・並行更新を固定条件で比較。分散処理の影響や実 OS の設計・性能は未評価。,coverage-os-purpose.md,13,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core:5,OS,OS-Purpose,トピック,CS Core,5,セキュリティ、ネットワーク、マルチメディア、並列・分散処理から受ける影響,検証済み,認可、通信口の通知、音のデータの一時保管、同時の更新、返事のない分散処理の異なるOSやサービスへの要求を比較する。,coverage-os-purpose.md,13,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:6,OS,OS-Purpose,トピック,CS Core,6,各層での保護と OS の保護を迂回する攻撃経路,部分,54・180・383・671 の固定模型。全層の脅威と対策は未評価。,coverage-os-purpose.md,14,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6a,OS,OS-Purpose,トピック,CS Core・例,6a,未暗号化媒体の持出しによるアクセス,部分,180 の媒体持出しと対策の模型。実媒体の暗号や攻撃は未評価。,coverage-os-purpose.md,15,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6b,OS,OS-Purpose,トピック,CS Core・例,6b,OS 起動前の起動層への侵入,部分,180・383 の起動部品と署名検証。実際の起動環境や鍵管理は未評価。,coverage-os-purpose.md,16,原典照合結果は監査記録参照
@@ -2552,7 +2552,7 @@ OS-Purpose:トピック:CS Core:7,OS,OS-Purpose,トピック,CS Core,7,シェル
 OS-Purpose:学習成果:CS Core:1,OS,OS-Purpose,学習成果,CS Core,1,現代の OS の目的と機能を理解,ゲーム内の代替評価を検証済み,用途を決めるアプリと、共通の機能・資源・機器を仲介するOSの役割を、二プロセスのファイル実験や四機能で選ぶ。,coverage-os-purpose.md,27,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:2,OS,OS-Purpose,学習成果,CS Core,2,用途ごとの設計上の問題を評価,ゲーム内の代替評価を検証済み,リアルタイム・モバイル・サーバーの固定条件から守る設計条件を選び、期限や電力、成功件数と保護を比較する。,coverage-os-purpose.md,28,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:3,OS,OS-Purpose,学習成果,CS Core,3,利便性、効率、進化可能性に関わる OS の機能を理解,ゲーム内の代替評価を検証済み,共通の操作、通知による待ち時間の利用、新装置への対応のそれぞれを模型で比較する。,coverage-os-purpose.md,29,原典照合結果は監査記録参照
-OS-Purpose:学習成果:CS Core:4,OS,OS-Purpose,学習成果,CS Core,4,OS の進化と安定性の利点・緊張関係を理解,部分,673 の旧窓口、廃止、検査付き仲介。実 OS と一般の互換性は未評価。,coverage-os-purpose.md,30,原典照合結果は監査記録参照
+OS-Purpose:学習成果:CS Core:4,OS,OS-Purpose,学習成果,CS Core,4,OS の進化と安定性の利点・緊張関係を理解,ゲーム内の代替評価を検証済み,古い正常な窓口の維持と、危険な動きを新しい検査で拒否する変更の両方を模型で比較し、互換性を確認する方法を選ぶ。,coverage-os-purpose.md,30,原典照合結果は監査記録参照
 OS-Real-time:トピック:KA Core:1,OS,OS-Real-time,トピック,KA Core,1,プロセス・仕事のスケジューリング,検証済み,`forge-realtime-energy` で周期で優先する固定方式と、到着した仕事の期限で優先する方式の並びと実行結果を比較する。,coverage-os-real-time.md,9,原典照合結果は監査記録参照
 OS-Real-time:トピック:KA Core:2,OS,OS-Real-time,トピック,KA Core,2,期限とリアルタイムの問題,検証済み,`forge-realtime-energy` で各周期の期限、予定を基準にした起動、周期を超える実行、負荷が処理能力を上回る場合を区別する。,coverage-os-real-time.md,10,原典照合結果は監査記録参照
 OS-Real-time:トピック:KA Core:3,OS,OS-Real-time,トピック,KA Core,3,低遅延、ソフト・ハードリアルタイム,検証済み,`forge-realtime-energy` で毎回の期限、遅れによる品質の低下、平均を短くしたい仕事を区別し、平均と超過件数を比較する。,coverage-os-real-time.md,11,原典照合結果は監査記録参照
