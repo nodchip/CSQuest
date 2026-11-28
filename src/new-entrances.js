@@ -1,3 +1,4 @@
+import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
 import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
 import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
 import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
@@ -8399,6 +8400,15 @@ export const newEntrances={
    {...scenario("門の内側に一人までという約束は、どの状態で破られますか？",safetyAndLivenessAtGate.always.choices,[safetyAndLivenessAtGate.always.answer],"後にどうなるかより、その状態の人数を見ます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-always"},
    {...scenario("Bだけが何度も門を通り、Aは待ち続けます。何を言えますか？",safetyAndLivenessAtGate.eventual.choices,[safetyAndLivenessAtGate.eventual.answer],"人数の条件と、誰がいずれ入れるかを分けます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-eventual"},
    {...scenario("空くたびにAが入れる機会ができます。Aがいずれ入るには何を確かめますか？",safetyAndLivenessAtGate.fair.choices,[safetyAndLivenessAtGate.fair.answer],"一時的に使えることと、その操作を実行する約束を見ます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-fair"},
+  ]},
+ 'workshop-test-the-counter-when-two-workers-write-together':{region:'workshop',title:"二人で数える時に落ちた一件を見つけて直せました",goal:"更新が重なる順を試し、競合を見つける条件と対策を選ぼう。",person:'lira',
+  endingAlt:"二人の係が同じ数え器を見ながら、更新が失われた時の札と修正した順を照合している。",
+  intro:"二人が一回ずつ数を増やしたのに、帳面には一回しか残っていません。操作の順番と、止めずに直す方法を調べましょう。",
+  lesson:"並行な作業では、同じ処理でも順が変わると結果や終了が変わることがあります。一つの場所で順序付けられていないアクセスに書込みが含まれると、検査すべき競合が生じます。読みと書込みの一続きの必要な範囲を守り、順番や終了の条件を変えて試します。",
+  scenarios:[
+   {...scenario("どの順番で試すと、二回増やしたはずの数が一回しか残らないことを見つけられますか？",parallelCounterTraceRepair.replay.choices,[parallelCounterTraceRepair.replay.answer],"二人が古い値を読める順番を探します。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-replay"},
+   {...scenario("同じ値の操作を検査します。どのような組を確認しますか？",parallelCounterTraceRepair.race.choices,[parallelCounterTraceRepair.race.answer],"同期の有無と書込みを調べます。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-race"},
+   {...scenario("更新を落とさないように直しました。どこまで調べますか？",parallelCounterTraceRepair.fix.choices,[parallelCounterTraceRepair.fix.answer],"どこからどこまで一緒に守る必要があるか見ます。"),operationTrial:"fpl-workshop-test-the-counter-when-two-workers-write-together-fix"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
