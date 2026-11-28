@@ -1,3 +1,4 @@
+import {robotDynamicsLoadComparison} from "./workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads.js";
 import {twoLinkRobotKinematics} from "./workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it.js";
 import {robotSimulationAndHardwareConnections} from "./workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model.js";
 import {cartPlatformBudget} from "./workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits.js";
@@ -14756,6 +14757,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の棒は右へ水平、二本目はそこから90度上向きです。先端はどこですか？",twoLinkRobotKinematics.observe.choices,[twoLinkRobotKinematics.observe.answer],"角度から先端の位置を求める"),operationTrial:"fpl-workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it-observe"},
    {...scenario("逆に先端を(2,1)へ持っていくとき、どの結論が合っていますか？",twoLinkRobotKinematics.review.choices,[twoLinkRobotKinematics.review.answer],"位置から角度を求める"),operationTrial:"fpl-workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it-review"},
+  ]},
+ 'workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads':{region:'workshop',title:"同じ力でも、荷物で車の動きがどう変わるか確かめよう",goal:"動きの位置と、その動きを生む力、重さ、摩擦を区別します。",person:'lira',
+  endingAlt:"模型の車に２kgと３kgの荷を載せた試験を考えます。同じ前向きの力を受ける場合でも、加速が変わります。",
+  intro:"模型の車に２kgと３kgの荷を載せた試験を考えます。同じ前向きの力を受ける場合でも、加速が変わります。",
+  lesson:"動力学は位置だけでなく、力、質量、加速の関係を考えます。同じ指示でも摩擦や荷の重さが変わると動きが変わるので、模型の前提と実際を比べます。",
+  scenarios:[
+   {...scenario("正味の力が６Nのままなら、２kgと３kgの加速度はいくつですか？",robotDynamicsLoadComparison.observe.choices,[robotDynamicsLoadComparison.observe.answer],"力と加速度の模型"),operationTrial:"fpl-workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads-observe"},
+   {...scenario("実際の机で、予定より進まなかったときには何を調べますか？",robotDynamicsLoadComparison.review.choices,[robotDynamicsLoadComparison.review.answer],"凡その模型と実際の動き"),operationTrial:"fpl-workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
