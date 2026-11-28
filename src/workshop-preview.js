@@ -1,3 +1,4 @@
+import {formatFestivalTimeForReaders,drawFestivalLocaleControls} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
 import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
 import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
 import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
@@ -5843,6 +5844,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-observe":{button:'workshop-set-a-festival-time-and-format-it-for-each-reader-trial',label:"この判断を試す",success:"同じ瞬間でも場所によって現地の日付と時刻が変わり、書式は言語・地域設定で変わります。",run:formatFestivalTimeForReaders.observe.run,reference:formatFestivalTimeForReaders.observe.reference,draw:drawFestivalLocaleControls},
+ "fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-review":{button:'workshop-set-a-festival-time-and-format-it-for-each-reader-trial',label:"この判断を試す",success:"国際化では、翻訳できる文と日付などの表記を分け、初めから地域や言語に合わせて変えられるようにします。",run:formatFestivalTimeForReaders.review.run,reference:formatFestivalTimeForReaders.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-redesign-a-map-for-two-different-travel-conditions-observe":{button:'workshop-redesign-a-map-for-two-different-travel-conditions-trial',label:"この判断を試す",success:"異なる行動と条件から問題を分け、それぞれの条件に対応する変更を試します。",run:redesignMapForDifferentNeeds.observe.run,reference:redesignMapForDifferentNeeds.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-redesign-a-map-for-two-different-travel-conditions-review":{button:'workshop-redesign-a-map-for-two-different-travel-conditions-trial',label:"この判断を試す",success:"変更した案を同じ目標で試すと、改善した箇所と別の問題を確認できます。",run:redesignMapForDifferentNeeds.review.run,reference:redesignMapForDifferentNeeds.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-for-resumption-and-review-a-default-choice-observe":{button:'workshop-design-for-resumption-and-review-a-default-choice-trial',label:"この判断を試す",success:"注意が一時別の場所に向くと、色の変化だけを見落とす場合があります。再開の手がかりで記憶だけに頼る場面を減らせます。",run:cognitiveCuesAndDefaults.observe.run,reference:cognitiveCuesAndDefaults.observe.reference,draw:drawNoticeLogicTable},

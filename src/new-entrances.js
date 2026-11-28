@@ -1,3 +1,4 @@
+import {formatFestivalTimeForReaders} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
 import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
 import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
 import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
@@ -12139,6 +12140,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの困りごとに対応する案はどれですか？",redesignMapForDifferentNeeds.observe.choices,[redesignMapForDifferentNeeds.observe.answer],"今の案を試した事情"),operationTrial:"fpl-workshop-redesign-a-map-for-two-different-travel-conditions-observe"},
    {...scenario("改修後、どの条件で何を確かめますか？",redesignMapForDifferentNeeds.review.choices,[redesignMapForDifferentNeeds.review.answer],"同じ目的で試し直す"),operationTrial:"fpl-workshop-redesign-a-map-for-two-different-travel-conditions-review"},
+  ]},
+ 'workshop-set-a-festival-time-and-format-it-for-each-reader':{region:'workshop',title:"同じ祭りの時刻を、それぞれの表示で確かめよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"工房に一つの開催時刻が届きました。旅人は、日付の順序と表示する場所を別々に選べます。",
+  intro:"工房に一つの開催時刻が届きました。旅人は、日付の順序と表示する場所を別々に選べます。",
+  lesson:"国際化では言語や日付、数、文字の向きなどを扱える設計にします。地域や言語に合わせた調整が地域化です。開始の瞬間を保存し、表示する場所と形式をそれぞれ選ぶと、日をまたぐ場合や月と日の読み違いを扱えます。",
+  scenarios:[
+   {...scenario("同じ開催時刻を別の町に伝えるには、何を別々に指定しますか？",formatFestivalTimeForReaders.observe.choices,[formatFestivalTimeForReaders.observe.answer],"2024年4月3日23:30 UTC に対応する表示"),operationTrial:"fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-observe"},
+   {...scenario("短い日付を読み違えないようにするには何を変えますか？",formatFestivalTimeForReaders.review.choices,[formatFestivalTimeForReaders.review.answer],"短い日付を共有する場合"),operationTrial:"fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
