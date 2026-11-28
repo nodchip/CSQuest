@@ -1,3 +1,4 @@
+import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
 import {designAccompaniment,drawBellAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
 import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
 import {interactiveDataStorytelling} from "./workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js";
@@ -6180,6 +6181,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-observe":{button:'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-trial',label:"この判断を試す",success:"目的と参照範囲、結果の形式を決めると、次の検査を組み立てられます。",run:validateMockLanguageReply.observe.run,reference:validateMockLanguageReply.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-review":{button:'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-trial',label:"この判断を試す",success:"欄が読めるかと、書かれた内容に根拠があるかを別に検査します。",run:validateMockLanguageReply.review.run,reference:validateMockLanguageReply.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-observe":{button:'workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-trial',label:"この判断を試す",success:"１分に120拍なら１拍は0.5秒です。拍の位置とそれぞれの休みを保ちます。",run:designAccompaniment.observe.run,reference:designAccompaniment.observe.reference,draw:drawBellAccompaniment},
  "fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-review":{button:'workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-trial',label:"この判断を試す",success:"拍の合わせ方と重ねる音の強さを別に確かめます。",run:designAccompaniment.review.run,reference:designAccompaniment.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-observe":{button:'workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-trial',label:"この判断を試す",success:"応答の速さと、線を再現するのに必要な情報を分けます。より細かな描画も必要な時点を決めます。",run:designToolLatency.observe.run,reference:designToolLatency.observe.reference,draw:drawNoticeLogicTable},

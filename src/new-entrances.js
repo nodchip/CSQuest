@@ -1,3 +1,4 @@
+import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
 import {designAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
 import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
 import {interactiveDataStorytelling} from "./workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js";
@@ -15180,6 +15181,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("120 BPMの４拍で、低い音を第１拍と第３拍に置き、ほかは休みます。どこで鳴らしますか？",designAccompaniment.observe.choices,[designAccompaniment.observe.answer],"４拍の合図"),operationTrial:"fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-observe"},
    {...scenario("元の鐘が聞き取りづらくなりました。どんな調整をしますか？",designAccompaniment.review.choices,[designAccompaniment.review.answer],"二つの音が重なるとき"),operationTrial:"fpl-workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase-review"},
+  ]},
+ 'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant':{region:'workshop',title:"知らせをまとめる補助役に頼み、返事を確かめよう",goal:"目的、参照できる知らせ、返答欄と未定時の扱いを指定し、返答を検査します。",person:'lira',
+  endingAlt:"港の係が、出航の知らせをまとめる補助役を試しています。原本では西は09:35、東は時刻未定です。返事の形と時刻の両方を確かめます。",
+  intro:"港の係が、出航の知らせをまとめる補助役を試しています。原本では西は09:35、東は時刻未定です。返事の形と時刻の両方を確かめます。",
+  lesson:"言語モデルを使う処理では、指示と渡す資料を選び、返った欄と値を検査します。もっともらしい返答も原本と照合し、合わない場合の保留や確認を用意します。",
+  scenarios:[
+   {...scenario("どの頼み方なら、係が東と西の結果を検査しやすいですか？",validateMockLanguageReply.observe.choices,[validateMockLanguageReply.observe.answer],"補助役に渡せるもの"),operationTrial:"fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-observe"},
+   {...scenario("補助役は西09:35と東09:50を返しました。決めた欄はそろっています。どうしますか？",validateMockLanguageReply.review.choices,[validateMockLanguageReply.review.answer],"返答と原本"),operationTrial:"fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
