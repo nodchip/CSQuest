@@ -1,3 +1,4 @@
+import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
@@ -5261,6 +5262,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-both-ledger-increments-readwrite":{button:'workshop-keep-both-ledger-increments-trial',label:"作業の順番と最後の在庫を選ぶ",success:"一人分の更新が失われる順番を確認しました。",run:workshopKeepBothLedgerIncrementsTrials.readwrite.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-both-ledger-increments-measured":{button:'workshop-keep-both-ledger-increments-trial',label:"別々の操作と原子的な加算を比べる",success:"実験で一つの更新として守る理由を確かめました。",run:workshopKeepBothLedgerIncrementsTrials.measured.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-both-ledger-increments-critical":{button:'workshop-keep-both-ledger-increments-trial',label:"排他する範囲を選ぶ",success:"必要な範囲を決めて二人分の更新を守りました。",run:workshopKeepBothLedgerIncrementsTrials.critical.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-both-ledger-increments-interrupt":{button:'workshop-keep-both-ledger-increments-trial',label:"割込みと複数コアの保護を選ぶ",success:"同じ記録を触る経路を整理できました。",run:workshopKeepBothLedgerIncrementsTrials.interrupt.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-bench-or-send-a-note-thread":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"二つのスレッドと別プロセスを比べる",success:"実行している場所と共有する資源を分けました。",run:workshopShareTheBenchOrSendANoteTrials.thread.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-bench-or-send-a-note-experiment":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"親に残った値を照合する",success:"実際に共有できた値と渡した値を区別しました。",run:workshopShareTheBenchOrSendANoteTrials.experiment.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-the-bench-or-send-a-note-benefit":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"並行して進む利点と費用を比べる",success:"待つ時間と共有する仕事の費用を区別しました。",run:workshopShareTheBenchOrSendANoteTrials.benefit.run,draw:drawNoticeLogicTable},

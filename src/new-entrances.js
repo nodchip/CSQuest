@@ -1,3 +1,4 @@
+import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
@@ -6240,6 +6241,16 @@ export const newEntrances={
    {...scenario("4から値を変えたとき、親の値が変わるのはどの実験ですか？",workshopShareTheBenchOrSendANoteTrials.experiment.choices,[workshopShareTheBenchOrSendANoteTrials.experiment.answer],"共有する領域、コピー、パイプの違いを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-experiment"},
    {...scenario("二つの仕事を並行して行うと、何が良くなり、何を確認する必要がありますか？",workshopShareTheBenchOrSendANoteTrials.benefit.choices,[workshopShareTheBenchOrSendANoteTrials.benefit.answer],"台帳を待つ時間と、同じ記録を変えるときの決まりを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-benefit"},
    {...scenario("どの仕事を同じプロセス内に置き、どの仕事を別にしますか？",workshopShareTheBenchOrSendANoteTrials.design.choices,[workshopShareTheBenchOrSendANoteTrials.design.answer],"共有、分離、手順の依存を手がかりにします。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-design"},
+  ]},
+ 'workshop-keep-both-ledger-increments':{region:'workshop',title:"二人が足した分を、同じ台帳に残す",goal:"読み取りと書き込みの順番を比べ、二人分の更新を守ろう。",person:'lira',
+  endingAlt:"工房で二人が、順番を示す木札を使いながら一つの台帳にそれぞれの件数を入れている。",
+  intro:"受付の二人が同じ台帳の数を増やします。二人とも増やしたはずなのに、一人分しか残りませんでした。二人がどの値を読んだか追って、途中の操作をどう守るか選びましょう。",
+  lesson:"読み取り、加算、書き込みに別々の手順があると、二人が同じ値を読み、一方の更新を失う場合があります。値を取り出して戻すところまで排他するか、原子的な加算を使います。割込み処理も同じ状態を使うときは、いつ中断でき、誰が記録を変更できるかを確かめます。",
+  scenarios:[
+   {...scenario("二人が同じ4を読んだとき、最後にいくつ残りますか？",workshopKeepBothLedgerIncrementsTrials.readwrite.choices,[workshopKeepBothLedgerIncrementsTrials.readwrite.answer],"Bが書くときに、いつ読んだ値を使うかを見ます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-readwrite"},
+   {...scenario("読み取りと書き込みをそれぞれ原子的にすれば、二人分が残りますか？",workshopKeepBothLedgerIncrementsTrials.measured.choices,[workshopKeepBothLedgerIncrementsTrials.measured.answer],"一つずつ行うことと、一連の更新をまとめることを比べます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-measured"},
+   {...scenario("どこからどこまで、同じ件数の更新を重ねないようにしますか？",workshopKeepBothLedgerIncrementsTrials.critical.choices,[workshopKeepBothLedgerIncrementsTrials.critical.answer],"計算に使う値をどの時点で読み取るか見ます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-critical"},
+   {...scenario("割込み処理が同じ記録を触る場合、止められた作業の鍵はどうなりますか？",workshopKeepBothLedgerIncrementsTrials.interrupt.choices,[workshopKeepBothLedgerIncrementsTrials.interrupt.answer],"他のコアからも同じ記録に触れるか、待つ仕事が再開できるか考えます。"),operationTrial:"fpl-workshop-keep-both-ledger-increments-interrupt"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
