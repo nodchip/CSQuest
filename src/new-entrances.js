@@ -1,3 +1,4 @@
+import {formalReservationPreAndPostconditions} from "./workshop-check-preconditions-and-postconditions-for-booking-and-cancellation.js";
 import {measureAndAlertOnFailureWindows} from "./workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.js";
 import {findSharedFailureDomains} from "./workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent.js";
 import {combineEvidenceForReservationReliability} from "./workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability.js";
@@ -13671,6 +13672,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの窓で条件を満たし、いつ警報を出しますか？",measureAndAlertOnFailureWindows.observe.choices,[measureAndAlertOnFailureWindows.observe.answer],"架空の測定窓と警報の方針"),operationTrial:"fpl-workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-observe"},
    {...scenario("警報が出たら、どの資料と担当で原因と回復を調べますか？",measureAndAlertOnFailureWindows.review.choices,[measureAndAlertOnFailureWindows.review.answer],"警報が出た後に確認すること"),operationTrial:"fpl-workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match-review"},
+  ]},
+ 'workshop-check-preconditions-and-postconditions-for-booking-and-cancellation':{region:'workshop',title:"申込みや取消ができる条件と、終わった後の数を確かめよう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"船は二人まで乗れます。残りと予約の件数について、どんな状態で動かし、結果がどうなるかを決めます。",
+  intro:"船は二人まで乗れます。残りと予約の件数について、どんな状態で動かし、結果がどうなるかを決めます。",
+  lesson:"事前条件は操作が成立する前の状態を定め、事後条件は終わった結果と状態の変化を定めます。予約・取消で変わる数と、いつでも守りたい合計や値の範囲を分けます。",
+  scenarios:[
+   {...scenario("予約と取消で、操作してよい条件と結果はどう違いますか？",formalReservationPreAndPostconditions.observe.choices,[formalReservationPreAndPostconditions.observe.answer],"容量２で行う操作"),operationTrial:"fpl-workshop-check-preconditions-and-postconditions-for-booking-and-cancellation-observe"},
+   {...scenario("二つの境界の状態からできる操作で、何が保たれますか？",formalReservationPreAndPostconditions.review.choices,[formalReservationPreAndPostconditions.review.answer],"境界の例を検査"),operationTrial:"fpl-workshop-check-preconditions-and-postconditions-for-booking-and-cancellation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

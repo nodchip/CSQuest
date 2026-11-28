@@ -2894,7 +2894,7 @@ SE-Design:学習成果:Non-core:10,SE,SE-Design,学習成果,Non-core,10,自然�
 SE-Design:学習成果:Non-core:11,SE,SE-Design,学習成果,Non-core,11,最小権限・安全側の初期値に沿う修正,ゲーム内の代替評価を検証済み,過大・未確認の権限を絞り、担当と復旧を保つ設定に修正,coverage-se-design.md,54,原典照合結果は監査記録参照
 SE-Design:学習成果:Non-core:12,SE,SE-Design,学習成果,Non-core,12,異なる品質で２設計を比較,ゲーム内の代替評価を検証済み,２案の３つの品質と使用条件、未検証の影響を選ぶ,coverage-se-design.md,55,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:1,SE,SE-Formal,トピック,Non-core,1,インターフェースの形式仕様,部分,223・243で固定の契約を比較。一般の形式仕様は未評価。,coverage-se-formal.md,11,原典照合結果は監査記録参照・親子重複候補
-SE-Formal:トピック:Non-core:1a,SE,SE-Formal,トピック,Non-core,1a,事前・事後条件,部分,223・243で固定の契約と有限の入力を比較。形式仕様の作成は未評価。,coverage-se-formal.md,12,原典照合結果は監査記録参照
+SE-Formal:トピック:Non-core:1a,SE,SE-Formal,トピック,Non-core,1a,事前・事後条件,検証済み,２操作の前提、前後の関係、外れた条件と不変条件を照合,coverage-se-formal.md,12,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:1b,SE,SE-Formal,トピック,Non-core,1b,仕様の形式言語,未照合,実際の形式言語の記述と解析を要照合。,coverage-se-formal.md,13,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:2,SE,SE-Formal,トピック,Non-core,2,形式手法が有用な問題領域,部分,242・244で並行動作を有限模型として探索。一般の適用は未評価。,coverage-se-formal.md,14,原典照合結果は監査記録参照・親子重複候補
 SE-Formal:トピック:Non-core:2a,SE,SE-Formal,トピック,Non-core,2a,ロックフリーとデータ競合,部分,15で固定の並行更新。ロックフリー一般は未評価。,coverage-se-formal.md,15,原典照合結果は監査記録参照
