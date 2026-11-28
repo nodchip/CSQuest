@@ -1,3 +1,4 @@
+import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
 import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
 import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
 import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
@@ -5258,6 +5259,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measure-the-cost-of-crossing-the-gate-cost":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"OSの境界を通る回数と費用を比べる",success:"同じ仕事にかかる境界の費用を比較しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.cost.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-cost-of-crossing-the-gate-tlb":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"TLBの再利用とやり直しを比べる",success:"保存された番地の変換と再利用の関係を確認しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.tlb.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-cost-of-crossing-the-gate-cache":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"同じコアと別のコアの時間を照合する",success:"データが残っている利点とコアの空き方を比較しました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.cache.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-the-cost-of-crossing-the-gate-mitigation":{button:'workshop-measure-the-cost-of-crossing-the-gate-trial',label:"CPUとOSの支えにかかる費用を考える",success:"安全対策の費用を個別に確かめる方法を選べました。",run:workshopMeasureTheCostOfCrossingTheGateTrials.mitigation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-ledger-through-the-gate-modes":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"利用者とカーネルの役割を分ける",success:"OSが共有する装置を管理できました。",run:workshopReturnTheLedgerThroughTheGateTrials.modes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-ledger-through-the-gate-arguments":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"読み取りの引数と結果を選ぶ",success:"読み取りに使う入口を理解できました。",run:workshopReturnTheLedgerThroughTheGateTrials.arguments.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-ledger-through-the-gate-branches":{button:'workshop-return-the-ledger-through-the-gate-trial',label:"戻る先が同じ場合と変わる場合を比べる",success:"切り替わったものが何かを追えました。",run:workshopReturnTheLedgerThroughTheGateTrials.branches.run,draw:drawNoticeLogicTable},

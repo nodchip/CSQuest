@@ -2504,7 +2504,7 @@ OS-Principles:トピック:CS Core・例:6a,OS,OS-Principles,トピック,CS Cor
 OS-Principles:トピック:CS Core・例:6b,OS,OS-Principles,トピック,CS Core・例,6b,ポーリングせず待機させる I/O 割込み,検証済み,入出力の完了を割込み処理で確認して待機中の処理を実行可能にし、CPUで他の仕事を進める。,coverage-os-principles.md,18,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:7,OS,OS-Principles,トピック,CS Core,7,利用者・カーネル状態とシステムコールによる移行,検証済み,許された入口で特権のある処理に移り、引数と権限を検査する過程を追う。,coverage-os-principles.md,19,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:8,OS,OS-Principles,トピック,CS Core,8,システムコール呼出し、モード・コンテキスト切替えと復帰,検証済み,xv6のシステムコールと、割込みから別の作業へ切り替える経路を比べる。,coverage-os-principles.md,20,原典照合結果は監査記録参照
-OS-Principles:トピック:CS Core:9,OS,OS-Principles,トピック,CS Core,9,切替えと Spectre 緩和環境のキャッシュへの性能費用,部分,381 は模型のモード変更回数。キャッシュ影響や実性能は未評価。,coverage-os-principles.md,21,原典照合結果は監査記録参照
+OS-Principles:トピック:CS Core:9,OS,OS-Principles,トピック,CS Core,9,切替えと Spectre 緩和環境のキャッシュへの性能費用,検証済み,境界通過の回数と費用を計算し、TLBとデータキャッシュの再利用を区別し、Spectre緩和策の追加処理が環境と負荷で異なることを扱う。,coverage-os-principles.md,21,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:1,OS,OS-Principles,学習成果,CS Core,1,設計方式が OS の堅牢性・保守性に与える影響,ゲーム内の代替評価を検証済み,故障範囲、再開できる状態、交換可能な部品の窓口、境界の通過と保守に必要な確認を選ぶ。,coverage-os-principles.md,27,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:2,OS,OS-Principles,学習成果,CS Core,2,システムコールを目的別に分類,ゲーム内の代替評価を検証済み,プロセス管理、ファイル入出力、記憶管理、プロセス間通信を具体例から分類する。,coverage-os-principles.md,28,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:3,OS,OS-Principles,学習成果,CS Core,3,システムコールの引数やモード変更を理解,ゲーム内の代替評価を検証済み,xv6のreadの番号と三引数、呼出しとカーネル側の引数の確認、返り値を選ぶ。,coverage-os-principles.md,29,原典照合結果は監査記録参照

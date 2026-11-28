@@ -1,3 +1,4 @@
+import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
 import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
 import {workshopLetTheBellReturnTheWorkTrials} from "./workshop-let-the-bell-return-the-work.js";
 import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
@@ -6207,6 +6208,16 @@ export const newEntrances={
    {...scenario("xv6の読み取りでは、何を渡して何を受け取りますか？",workshopReturnTheLedgerThroughTheGateTrials.arguments.choices,[workshopReturnTheLedgerThroughTheGateTrials.arguments.answer],"記録の場所、結果を入れる先、読み取る量を見ます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-arguments"},
    {...scenario("OSに入った後も、同じ作業へ戻ることはありますか？",workshopReturnTheLedgerThroughTheGateTrials.branches.choices,[workshopReturnTheLedgerThroughTheGateTrials.branches.answer],"利用者とカーネルのモードと、実行する作業を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-branches"},
    {...scenario("何度も台帳を読むとき、装置を守りながら回数を減らせますか？",workshopReturnTheLedgerThroughTheGateTrials.tradeoff.choices,[workshopReturnTheLedgerThroughTheGateTrials.tradeoff.answer],"頼む量と、それを許可する確認を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-tradeoff"},
+  ]},
+ 'workshop-measure-the-cost-of-crossing-the-gate':{region:'workshop',title:"入口を通って仕事へ戻る時間を測る",goal:"OSの入口、記憶の再利用、CPUの保護にかかる費用を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が二つの作業机を使い、記録の札と砂時計で作業が終わるまでを比べている。",
+  intro:"台帳を作る係は、同じ量でも小分けに頼むたびにOSの入口を往復します。途中の仕事へ戻るときは、前に使った記録が手元からなくなっている場合があります。時間に何が影響したか、一つずつ確かめてください。",
+  lesson:"OSの境界を通る処理と、別の作業の状態を保存して復元する処理には費用がかかります。仕事に戻ったときは、データキャッシュや番地の変換を覚えておくTLBの状態も影響します。Spectreへの緩和策の費用は、CPUやOS、負荷、選んだ緩和策で変わります。",
+  scenarios:[
+   {...scenario("境界を一往復するのに2刻、ほかの仕事に30刻かかるとき、頼み方を変えると何刻になりますか？",workshopMeasureTheCostOfCrossingTheGateTrials.cost.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.cost.answer],"10往復と4往復を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-cost"},
+   {...scenario("PからQに切り替えてPに戻るとき、番地の変換を使い直せますか？",workshopMeasureTheCostOfCrossingTheGateTrials.tlb.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.tlb.answer],"PとQの変換を区別して保持する方法を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-tlb"},
+   {...scenario("仕事が使ったデータを保存してあるコアに戻すと、いつ早く終わりますか？",workshopMeasureTheCostOfCrossingTheGateTrials.cache.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.cache.answer],"データの再利用と二つの仕事を並行する利点を見ます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-cache"},
+   {...scenario("Spectreへの緩和策で何が増えるかを確かめるとき、何を比べますか？",workshopMeasureTheCostOfCrossingTheGateTrials.mitigation.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.mitigation.answer],"分岐予測の状態、データ、番地の変換を分けます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-mitigation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
