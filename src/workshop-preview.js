@@ -1,3 +1,4 @@
+import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
 import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
 import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
@@ -5858,6 +5859,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-observe":{button:'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-trial',label:"この判断を試す",success:"本人と対話して、取り除ける障壁と実際の運営で可能な方法を確かめます。",run:reasonableAccommodationAtFestival.observe.run,reference:reasonableAccommodationAtFestival.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-review":{button:'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-trial',label:"この判断を試す",success:"技術上の標準と、法に基づく義務や個別の配慮は目的や適用が異なります。",run:reasonableAccommodationAtFestival.review.run,reference:reasonableAccommodationAtFestival.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-observe":{button:'workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-trial',label:"この判断を試す",success:"説得のための画面が、誰の利益か、目的は明らかか、断れるかを確認します。",run:comparePersuasionAndChoice.observe.run,reference:comparePersuasionAndChoice.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-review":{button:'workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-trial',label:"この判断を試す",success:"目標が本人の利益に合うかを調べ、勧め方の透明性と選択できることを守ります。",run:comparePersuasionAndChoice.review.run,reference:comparePersuasionAndChoice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-retake":{button:'workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-trial',label:"この判断を試す",success:"意図した行動と望ましくない影響を両方調べます。この固定例は本当の休息や選んだ理由を測定した結果ではありません。",run:comparePersuasionAndChoice.retake.run,reference:comparePersuasionAndChoice.retake.reference,draw:drawNoticeLogicTable},

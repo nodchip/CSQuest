@@ -859,25 +859,29 @@
       }
     },
     "HCI-Accessibility:学習成果:KA Core:6": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-hci-accessibility-dialogue.md",
-      "row_sha256": "da368d54f64b0b4cd7d21773dd72c3d673f5b2e12467e8b0701f1e82756be7ea",
+      "row_sha256": "56dfb2757c325946fa2c13f4976e3aac2aefdde0e74b76aac9f49f3ec8358c4a",
       "files": {
         "src/accessibility-dialogue.js": "85e1a55981f8268fc19623958601f5dd456206c2cb3349de6c7f610fd489186e",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f"
+        "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f",
+        "src/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js": "158789b7fdb66f31618046772d2cf20c2492e7a6778ac2021e8990a5e8e8fed4",
+        "tests/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.test.js": "4bfa2d16c394344d7fcfa5b0c551533950c0157280f960ad0b2eb7f4917f09a5"
       }
     },
     "HCI-Accessibility:学習成果:KA Core:7": {
-      "date": "2026-11-06",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-hci-accessibility-dialogue.md",
-      "row_sha256": "629af2c6f790e52642f3a38132874766e3a362517ad05bbe57bb6cd0cc9731d6",
+      "row_sha256": "ac8d8e5acac44c9f552b255e31d0040aab70a72b9c472d437f379fbdd9048d63",
       "files": {
         "src/accessibility-dialogue.js": "85e1a55981f8268fc19623958601f5dd456206c2cb3349de6c7f610fd489186e",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f"
+        "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f",
+        "src/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js": "158789b7fdb66f31618046772d2cf20c2492e7a6778ac2021e8990a5e8e8fed4",
+        "tests/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.test.js": "4bfa2d16c394344d7fcfa5b0c551533950c0157280f960ad0b2eb7f4917f09a5"
       }
     }
   }

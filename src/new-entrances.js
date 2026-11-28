@@ -1,3 +1,4 @@
+import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
 import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
 import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
@@ -12276,6 +12277,14 @@ export const newEntrances={
    {...scenario("二つの選択画面では、何を知らないまま承諾する可能性がありますか？",comparePersuasionAndChoice.observe.choices,[comparePersuasionAndChoice.observe.answer],"休憩と追加の知らせの案"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-observe"},
    {...scenario("本人が休憩を選べる画面には、どんな操作を残しますか？",comparePersuasionAndChoice.review.choices,[comparePersuasionAndChoice.review.answer],"利用者の都合を優先した設計"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-review"},
    {...scenario("工房の休憩を増やす意図と、利用者が報告した結果をどう比べますか？",comparePersuasionAndChoice.retake.choices,[comparePersuasionAndChoice.retake.answer],"同じ場面で試した架空の結果"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-retake"},
+  ]},
+ 'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk':{region:'workshop',title:"売り場で申し込みやすい方法を、本人と一緒に決めよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"祭りの案内所では、その場の説明を聞いて参加を申し込みます。聞いただけでは手続を進めづらいという相談が届きました。",
+  intro:"祭りの案内所では、その場の説明を聞いて参加を申し込みます。聞いただけでは手続を進めづらいという相談が届きました。",
+  lesson:"アクセシビリティには技術指針、法制度、相談や支援があります。日本では2024年4月から事業者による合理的配慮の提供が義務になりました。障壁があり意思が伝えられた場合、本人と対話して、過重な負担にも留意しながら必要な対応を具体的に検討します。",
+  scenarios:[
+   {...scenario("相談に答えるとき、まず本人と何を決めますか？",reasonableAccommodationAtFestival.observe.choices,[reasonableAccommodationAtFestival.observe.answer],"相談した架空の要望"),operationTrial:"fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-observe"},
+   {...scenario("技術指針の確認に加えて、どんな事柄を確認しますか？",reasonableAccommodationAtFestival.review.choices,[reasonableAccommodationAtFestival.review.answer],"法と設計を確認するための資料"),operationTrial:"fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

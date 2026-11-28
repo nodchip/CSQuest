@@ -127,7 +127,8 @@ const chains={
   ['curriculum-git-physical'],
   ['curriculum-git-sep'],
   ['curriculum-hci-user'],
-  ['curriculum-hci-accountability']
+  ['curriculum-hci-accountability'],
+  ['curriculum-hci-accessibility']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
