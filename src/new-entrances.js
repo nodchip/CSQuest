@@ -1,3 +1,4 @@
+import {harborCloudScaleAndCost} from "./workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush.js";
 import {harborWebRequirements} from "./workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements.js";
 import {secureHarborWebPrivacy} from "./workshop-keep-public-schedules-separate-from-private-web-booking-records.js";
 import {webStandardsNoticeReview} from "./workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js";
@@ -14530,6 +14531,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("『いつでも知らせを読める』という希望を、どの約束へ落とし込みますか？",harborWebRequirements.observe.choices,[harborWebRequirements.observe.answer],"利用者と場面"),operationTrial:"fpl-workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements-observe"},
    {...scenario("引き渡す前の検査を何に対応づけますか？",harborWebRequirements.review.choices,[harborWebRequirements.review.answer],"要件から検査へ"),operationTrial:"fpl-workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements-review"},
+  ]},
+ 'workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush':{region:'workshop',title:"旅人が増える時間に、受付の数と費用を見積もろう",goal:"門と受付の上限、自動調整の遅れと費用を比較します。",person:'lira',
+  endingAlt:"港の祭りでは、一分間に250件の問い合わせが届きます。受付を増やせますが、その前の共通の門で受けられる数には上限があります。",
+  intro:"港の祭りでは、一分間に250件の問い合わせが届きます。受付を増やせますが、その前の共通の門で受けられる数には上限があります。",
+  lesson:"Web を置く基盤は、公開の配信、処理と保管を分けて考えます。台数の合計だけでなく共有する場所の上限と調整の遅れを見て、保存・配信を含む費用を見積もります。",
+  scenarios:[
+   {...scenario("３つの受付があっても、最初の門は一分240件です。毎分250件への対応はどうしますか？",harborCloudScaleAndCost.observe.choices,[harborCloudScaleAndCost.observe.answer],"受付と共通の門"),operationTrial:"fpl-workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush-observe"},
+   {...scenario("１台１時間２枚、最初の１台を２時間、追加２台を各30分使います。保存２枚と配信３枚も必要です。費用は何枚ですか？",harborCloudScaleAndCost.review.choices,[harborCloudScaleAndCost.review.answer],"この契約での見積り"),operationTrial:"fpl-workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

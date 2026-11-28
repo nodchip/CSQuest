@@ -3800,9 +3800,9 @@ SPD-Web:トピック:KA Core:3,SPD,SPD-Web,トピック,KA Core,3,SaaS,検証済
 SPD-Web:トピック:KA Core:4,SPD,SPD-Web,トピック,KA Core,4,DOM・アクセシビリティ等の Web 標準,検証済み,DOMと読み上げの構造、見出し・ボタンや展開の意味、名前とキーボードを選ぶ,coverage-spd-web.md,14,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:5,SPD,SPD-Web,トピック,KA Core,5,セキュリティとプライバシー,検証済み,HTTPS、本人と対象ごとの認可、公開キャッシュと私的な検索、必要量と保存期間を選ぶ,coverage-spd-web.md,15,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:6,SPD,SPD-Web,トピック,Non-core,6,Web アプリの要件分析,検証済み,役割別の読取り・変更、端末と回線、測れる成功条件、アクセシビリティ・プライバシーを試験に対応,coverage-spd-web.md,16,原典照合結果は監査記録参照
-SPD-Web:トピック:Non-core:7a,SPD,SPD-Web,トピック,Non-core,7a,クラウドホスティング,未照合,実サービスの運用を含め要照合。,coverage-spd-web.md,17,原典照合結果は監査記録参照
-SPD-Web:トピック:Non-core:7b,SPD,SPD-Web,トピック,Non-core,7b,拡張性と自動スケーリング,部分,1292で固定人数と自動調整、受付係と共通の門の上限を比較。待ち行列や実サービスは未評価。,coverage-spd-web.md,18,原典照合結果は監査記録参照
-SPD-Web:トピック:Non-core:7c,SPD,SPD-Web,トピック,Non-core,7c,サービス費用の見積り,部分,1292で人数と時間から架空の費用を比較。実料金や複数の料金項目は未評価。,coverage-spd-web.md,19,原典照合結果は監査記録参照
+SPD-Web:トピック:Non-core:7a,SPD,SPD-Web,トピック,Non-core,7a,クラウドホスティング,検証済み,静的な案内の配信と受付や記録の運用、提供される基盤と管理の範囲を区別,coverage-spd-web.md,17,原典照合結果は監査記録参照
+SPD-Web:トピック:Non-core:7b,SPD,SPD-Web,トピック,Non-core,7b,拡張性と自動スケーリング,検証済み,受付一つ100件／分、３つ300件／分と共通の門240件／分、自動調整開始の遅れを比較,coverage-spd-web.md,18,原典照合結果は監査記録参照
+SPD-Web:トピック:Non-core:7c,SPD,SPD-Web,トピック,Non-core,7c,サービス費用の見積り,検証済み,時間と台数の費用に保存・配信費を加え、見積りの前提を判断,coverage-spd-web.md,19,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:8a,SPD,SPD-Web,トピック,Non-core,8a,データ所在・アクセス経路,部分,1269で原本と別の倉庫の控えを操作。実際の複製先・アクセス経路や所在の調査は未評価。,coverage-spd-web.md,20,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:8b,SPD,SPD-Web,トピック,Non-core,8b,データのアクセスと必要時の削除,部分,1269で原本と控えの削除・復元と、単純な検査値の一致・不一致を比較。実際の消去の確認や一般的な完全性保護は未評価。,coverage-spd-web.md,21,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:9a,SPD,SPD-Web,トピック,Non-core,9a,モノリスとマイクロサービス,部分,1291で一体型と２作業場の停止・共通の門の固定例を比較し、1292で受付の要件に適用。実サービスの設計・性能と他の依存は未評価。,coverage-spd-web.md,22,原典照合結果は監査記録参照
@@ -3812,7 +3812,7 @@ SPD-Web:トピック:Non-core:9d,SPD,SPD-Web,トピック,Non-core,9d,サーバ�
 SPD-Web:トピック:Non-core:10a,SPD,SPD-Web,トピック,Non-core,10a,関係データベース,部分,13で結合の固定例。Web アプリへの実接続は未評価。,coverage-spd-web.md,26,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:10b,SPD,SPD-Web,トピック,Non-core,10b,NoSQL,部分,189で鍵と文書の固定例。Web アプリへの実接続は未評価。,coverage-spd-web.md,27,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:1,SPD,SPD-Web,学習成果,KA Core,1,マイクロサービスの Web アプリ設計・実装,部分,1291で分割した作業場と共通の入口の障害を比較。設計・実装の能力や実 Web アプリは直接評価しない。,coverage-spd-web.md,33,原典照合結果は監査記録参照
-SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティング・サービス・拡張の制約,部分,1292で負荷への反応遅れ・処理漏れ・費用の固定例を比較。実際のホスティングや体系的な比較は未評価。,coverage-spd-web.md,34,原典照合結果は監査記録参照
+SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティング・サービス・拡張の制約,ゲーム内の代替評価を検証済み,保存と受付を置く条件、共有の上限・増設時間・費用を組み合わせた設計を選ぶ,coverage-spd-web.md,34,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,ゲーム内の代替評価を検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,coverage-spd-web.md,35,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:4,SPD,SPD-Web,学習成果,KA Core,4,SaaS と従来製品の比較,ゲーム内の代替評価を検証済み,共有、回線断、更新、費用と持出しの前提を確認し、各条件に合う方式を選ぶ,coverage-spd-web.md,36,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:5,SPD,SPD-Web,学習成果,KA Core,5,Web 標準が開発に与える影響,ゲーム内の代替評価を検証済み,ブラウザーや支援技術が標準の要素から得る役割と操作を確認し、実装・試験の違いを判断,coverage-spd-web.md,37,原典照合結果は監査記録参照
