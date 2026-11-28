@@ -1430,3 +1430,4 @@ FPL-Design:topic:non-core:5,workshop-design-a-delivery-language,docs/workshop-de
 FPL-Design:topic:non-core:3,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md
 FPL-Design:topic:non-core:4,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md
 FPL-Design:outcome:non-core:1,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md
+FPL-Design:topic:non-core:6,workshop-energy-across-a-language-tool,docs/workshop-energy-across-a-language-tool-audit.md,tests/workshop-energy-across-a-language-tool.test.js,docs/workshop-energy-across-a-language-tool-audit.md

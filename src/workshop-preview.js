@@ -1,3 +1,4 @@
+import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
 import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
 import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
@@ -5196,6 +5197,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-energy-across-a-language-tool-totals":{button:'workshop-energy-across-a-language-tool-trial',label:"実行回数と合計エネルギーを比べる",success:"使う回数に合う案を選べました。",run:workshopEnergyAcrossALanguageToolTrials.totals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-energy-across-a-language-tool-efficiency":{button:'workshop-energy-across-a-language-tool-trial',label:"重複する仕事を減らす方法を選ぶ",success:"結果を保って減らせる仕事を見つけました。",run:workshopEnergyAcrossALanguageToolTrials.efficiency.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-energy-across-a-language-tool-carbon":{button:'workshop-energy-across-a-language-tool-trial',label:"エネルギーと推定排出量の違いを選ぶ",success:"電力の供給が結果に関わると分かりました。",run:workshopEnergyAcrossALanguageToolTrials.carbon.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-energy-across-a-language-tool-boundary":{button:'workshop-energy-across-a-language-tool-trial',label:"比較の範囲と残る測定を選ぶ",success:"結果を使える範囲を説明できました。",run:workshopEnergyAcrossALanguageToolTrials.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-binary-two-hosts-boundary":{button:'workshop-one-binary-two-hosts-trial',label:"異なる言語間で受け渡す値を選ぶ",success:"値を検査してから部品を試せました。",run:workshopOneBinaryTwoHostsTrials.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-binary-two-hosts-interoperability":{button:'workshop-one-binary-two-hosts-trial',label:"部品どうしの接続の約束を選ぶ",success:"呼出し方と値の形を確認できました。",run:workshopOneBinaryTwoHostsTrials.interoperability.run,draw:drawNoticeLogicTable},
  "fpl-workshop-one-binary-two-hosts-portability":{button:'workshop-one-binary-two-hosts-trial',label:"別々の処理系で同じ部品を試す",success:"条件をそろえて移植性を確認できました。",run:workshopOneBinaryTwoHostsTrials.portability.run,draw:drawNoticeLogicTable},

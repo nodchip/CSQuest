@@ -2004,3 +2004,4 @@ FPL-Design:トピック:Non-core:5,workshop-design-a-delivery-language,検証済
 FPL-Design:トピック:Non-core:3,workshop-one-binary-two-hosts,検証済み,JavaScriptとCから翻訳した部品の名前、整数の型、入力の範囲と結果の意味を照合する。,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:4,workshop-one-binary-two-hosts,検証済み,同じWebAssemblyのバイト列をNode.jsとEdgeで実行し、結果と必要な実行環境を比較する。,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,実装時の教材照合
 FPL-Design:学習成果:Non-core:1,workshop-one-binary-two-hosts,検証済み,値の表現、表示、処理系、型の境界で、CとJavaScriptの設計がこの仕事に合うかを判断する。,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:6,workshop-energy-across-a-language-tool,検証済み,翻訳と反復実行を含むエネルギー、部品の再利用、運転中の排出量と測定範囲を判断する。,docs/workshop-energy-across-a-language-tool-audit.md,tests/workshop-energy-across-a-language-tool.test.js,実装時の教材照合

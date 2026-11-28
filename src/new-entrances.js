@@ -1,3 +1,4 @@
+import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
 import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
 import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
@@ -5525,6 +5526,16 @@ export const newEntrances={
    {...scenario("違う言語から呼び出すには、どんな約束を合わせますか？",workshopOneBinaryTwoHostsTrials.interoperability.choices,[workshopOneBinaryTwoHostsTrials.interoperability.answer],"呼ばれる名前と、値を送る形を分けます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-interoperability"},
    {...scenario("同じ部品を二つの環境で使えたことは、どう確かめますか？",workshopOneBinaryTwoHostsTrials.portability.choices,[workshopOneBinaryTwoHostsTrials.portability.answer],"部品の中身と入力を同じにして結果を比べます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-portability"},
    {...scenario("この仕事では、二つの言語をどの条件で評価できますか？",workshopOneBinaryTwoHostsTrials.tradeoffs.choices,[workshopOneBinaryTwoHostsTrials.tradeoffs.answer],"表示、型、環境で何ができるかを分けます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-tradeoffs"},
+  ]},
+ 'workshop-energy-across-a-language-tool':{region:'workshop',title:"作ってから何度も使う道具の電力を考える",goal:"翻訳と実行の回数、電力の供給、測った範囲から比べよう。",person:'lira',
+  endingAlt:"係が二つの時計と電力を表す計器で、道具を作る時と繰り返し動かす時を比べる。",
+  intro:"工房では、いくつもの道具を何度も使います。作る時と動かす時に使う電気を分けて考え、使う回数で選び方が変わるか、電力の供給にも違いがあるか調べましょう。",
+  lesson:"グリーンコンピューティングでは、同じ目的を満たす中で、重複を減らし、準備や繰り返す実行を含むエネルギーを考えます。電力の供給に応じて運転中の排出量を推定し、どこまでを比較したかも明確にします。",
+  scenarios:[
+   {...scenario("二つの作り方で、翻訳1回の後に1回または10回使うとどうなりますか？",workshopEnergyAcrossALanguageToolTrials.totals.choices,[workshopEnergyAcrossALanguageToolTrials.totals.answer],"翻訳と、一回ごとに必要なエネルギーを足します。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-totals"},
+   {...scenario("必要な結果を変えず、どうやって作業を減らしますか？",workshopEnergyAcrossALanguageToolTrials.efficiency.choices,[workshopEnergyAcrossALanguageToolTrials.efficiency.answer],"使い回せる条件と、不要な処理を調べます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-efficiency"},
+   {...scenario("同じ100 Jでも、供給する電力が違うとどうなりますか？",workshopEnergyAcrossALanguageToolTrials.carbon.choices,[workshopEnergyAcrossALanguageToolTrials.carbon.answer],"1 kWh当たりの排出量を比べます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-carbon"},
+   {...scenario("二つの測定を比べるとき、どの範囲を記録しますか？",workshopEnergyAcrossALanguageToolTrials.boundary.choices,[workshopEnergyAcrossALanguageToolTrials.boundary.answer],"翻訳、実行、待機、装置の製造のどれが含まれるか考えます。"),operationTrial:"fpl-workshop-energy-across-a-language-tool-boundary"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

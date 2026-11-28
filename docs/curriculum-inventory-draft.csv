@@ -1233,7 +1233,7 @@ FPL-Design:トピック:Non-core:2,FPL,FPL-Design,トピック,Non-core,2,特定
 FPL-Design:トピック:Non-core:3,FPL,FPL-Design,トピック,Non-core,3,言語間の相互運用性,検証済み,JavaScriptとCから翻訳した部品の名前、整数の型、入力の範囲と結果の意味を照合する。,coverage-fpl-design.md,18,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:4,FPL,FPL-Design,トピック,Non-core,4,言語の移植性,検証済み,同じWebAssemblyのバイト列をNode.jsとEdgeで実行し、結果と必要な実行環境を比較する。,coverage-fpl-design.md,19,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:5,FPL,FPL-Design,トピック,Non-core,5,プログラミング言語の形式的記述,検証済み,「届ける」・品・村の文法と四つの操作に対応する実行規則を決め、構文と依頼の結果を分ける。,coverage-fpl-design.md,20,原典照合結果は監査記録参照
-FPL-Design:トピック:Non-core:6,FPL,FPL-Design,トピック,Non-core,6,グリーンコンピューティングの原則,部分,1223で２つの翻訳方法の仮定した実行時間・平均電力からエネルギーを比較。言語の設計全体や製造・冷却等の影響は未評価。,coverage-fpl-design.md,21,原典照合結果は監査記録参照
+FPL-Design:トピック:Non-core:6,FPL,FPL-Design,トピック,Non-core,6,グリーンコンピューティングの原則,検証済み,翻訳と反復実行を含むエネルギー、部品の再利用、運転中の排出量と測定範囲を判断する。,coverage-fpl-design.md,21,原典照合結果は監査記録参照
 FPL-Design:学習成果:Non-core:1,FPL,FPL-Design,学習成果,Non-core,1,良い言語設計を理解し実在言語の評価へ適用,ゲーム内の代替評価を検証済み,値の表現、表示、処理系、型の境界で、CとJavaScriptの設計がこの仕事に合うかを判断する。,coverage-fpl-design.md,27,原典照合結果は監査記録参照
 FPL-Event-Driven:トピック:CS Core:1,FPL,FPL-Event-Driven,トピック,CS Core,1,手続き型と反応型の比較,検証済み,決まった時刻に現在値を読む処理と、発生を受けて動く処理で短い信号を比較する。,coverage-fpl-event-driven.md,9,原典照合結果は監査記録参照
 FPL-Event-Driven:トピック:CS Core:2,FPL,FPL-Event-Driven,トピック,CS Core,2,発生源・信号・リスナー・ディスパッチ・イベント・アダプタ・処理,検証済み,外と予約の信号をそろえ、イベントの作成、送信、受取りと更新を実行する。,coverage-fpl-event-driven.md,10,原典照合結果は監査記録参照
