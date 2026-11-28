@@ -75,7 +75,8 @@ const chains={
   ['tools-under-one-operating-system'],
   ['inside-the-operating-system'],
   ['work-together-without-losing-count'],
-  ['protect-the-workshop-and-its-records']
+  ['protect-the-workshop-and-its-records'],
+  ['keep-memory-for-each-job']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

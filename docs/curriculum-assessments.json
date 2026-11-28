@@ -284,29 +284,33 @@
       }
     },
     "OS-Memory:トピック:KA Core:1": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-os-memory-address.md",
-      "row_sha256": "afb1d84575c9030d7c274878f655bbf32e0da82240d738cadc67d2de190bf6e9",
+      "row_sha256": "e601e220e218c8de8c529eae13d085c91b9eaebae03478f8126b8b0d2c5706ee",
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
-        "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565"
+        "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
+        "src/workshop-find-where-each-page-is-kept.js": "d8595d665e42b99be461c512c3ff653b175eac78dc01156fca0adcca59c44a79",
+        "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
       }
     },
     "OS-Memory:トピック:KA Core:3": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-os-memory-address.md",
-      "row_sha256": "cc03cc3a0f80c48f34b304224b3609085a6c52f3491474963ea30c33b1e89605",
+      "row_sha256": "896abc004f86bc69c0454c1d038c921e49dd6cd76355aa37527a94b4ba7eeb68",
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
-        "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565"
+        "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
+        "src/workshop-find-where-each-page-is-kept.js": "d8595d665e42b99be461c512c3ff653b175eac78dc01156fca0adcca59c44a79",
+        "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
       }
     },
     "AL-SEP:トピック:KA Core:8": {

@@ -1,3 +1,4 @@
+import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
@@ -6372,6 +6373,16 @@ export const newEntrances={
    {...scenario("仮想化された機械のOSは、どこまで管理できますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.guests.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.guests.answer],"ゲストの中と、ゲストそのものを管理する側を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-guests"},
    {...scenario("リング−1やリング−2と呼ばれることがあるのは、どんな仕組みですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.terms.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.terms.answer],"x86の特権レベル、仮想化、ファームウェアなどの管理を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-terms"},
    {...scenario("分離や起動の確認がそれぞれ守る範囲はどこまでですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.limits.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.limits.answer],"守りを実行する側の設定、更新、許可も確かめます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-limits"},
+  ]},
+ 'workshop-find-where-each-page-is-kept':{region:'workshop',title:"台帳の番号で、記憶のどこに届くか調べる",goal:"仮想番地を変換し、同じ番号の二つの頁を使い分けよう。",person:'lira',
+  endingAlt:"工房で地図を作る仲間が、木の板の番号と決められた棚の場所を照らし合わせている。",
+  intro:"二人の職人がどちらも「一枚目の台帳」を使っています。呼び方が同じでも、場所も中身も違うことがあります。仕事ごとの番号が機械のどの場所に届き、誰に読み書きを許すかを調べましょう。",
+  lesson:"アプリの使う仮想番地を、OSが用意したページ表などで物理番地に変換します。別のプロセスで同じ番号でも、対応する物理枠を分けられます。TLBに記憶する番地の変換と、データキャッシュが持つデータは役割が異なります。",
+  scenarios:[
+   {...scenario("仮想番地291を、ページを置いた枠と枠内の位置から探せますか？",workshopFindWhereEachPageIsKeptTrials.map.choices,[workshopFindWhereEachPageIsKeptTrials.map.answer],"一ページ256バイトで分け、ページ1を枠3に対応させます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-map"},
+   {...scenario("AとBが同じページ番号を使うと、どんなときに変更を共有できますか？",workshopFindWhereEachPageIsKeptTrials.visibility.choices,[workshopFindWhereEachPageIsKeptTrials.visibility.answer],"別々の物理枠に置く場合と、同じ枠を共有する場合を見ます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-visibility"},
+   {...scenario("隣り合う仮想ページのうち、二枚目だけ読取り専用にできますか？",workshopFindWhereEachPageIsKeptTrials.runtime.choices,[workshopFindWhereEachPageIsKeptTrials.runtime.answer],"Windowsで二枚目を変えた前後の保護を見ます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-runtime"},
+   {...scenario("番地の変換と、計算に必要なデータはどこで調べますか？",workshopFindWhereEachPageIsKeptTrials.hardware.choices,[workshopFindWhereEachPageIsKeptTrials.hardware.answer],"変換を保存するところと、データを保存するところを分けます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-hardware"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

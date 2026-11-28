@@ -51,8 +51,10 @@ const groups=[
  {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system','workshop-refer-to-a-shared-resource','workshop-ask-the-system-through-its-interface','workshop-a-clock-that-returns-the-bench','workshop-guard-the-tools-and-their-maps','workshop-let-the-bell-return-the-work','workshop-return-the-ledger-through-the-gate','workshop-measure-the-cost-of-crossing-the-gate','workshop-check-who-may-change-the-ledger']},
  {id:'work-together-without-losing-count',title:"仕事を重ねて、順序を守る",quests:['workshop-share-the-bench-or-send-a-note','workshop-keep-both-ledger-increments','workshop-give-the-next-worker-a-turn','workshop-keep-two-forges-working-safely','workshop-wait-for-the-apprentice-to-finish','workshop-lend-the-tools-in-a-safe-order','workshop-share-the-workbench-slots','workshop-reserve-the-last-item-once','workshop-choose-how-to-guard-shared-drawers']},
  {id:'protect-the-workshop-and-its-records',title:"工房と記録を守る",quests:['workshop-keep-the-access-paths-safe','workshop-restore-after-a-maintenance-notice','workshop-read-the-credential-and-check-the-permission','workshop-who-guards-each-room-of-the-machine']},
+ {id:'keep-memory-for-each-job',title:"仕事のための記憶を割り当てる",quests:['workshop-find-where-each-page-is-kept']},
 ];
 const prerequisites={
+ 'workshop-find-where-each-page-is-kept':["workshop-who-guards-each-room-of-the-machine"],
  'workshop-who-guards-each-room-of-the-machine':["workshop-read-the-credential-and-check-the-permission"],
  'workshop-read-the-credential-and-check-the-permission':["workshop-restore-after-a-maintenance-notice"],
  'workshop-restore-after-a-maintenance-notice':["workshop-keep-the-access-paths-safe"],

@@ -1,3 +1,4 @@
+import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
@@ -5273,6 +5274,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-where-each-page-is-kept-map":{button:'workshop-find-where-each-page-is-kept-trial',label:"ページ表の変換で物理番地を選ぶ",success:"ページの番号と場所を区別できました。",run:workshopFindWhereEachPageIsKeptTrials.map.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-page-is-kept-visibility":{button:'workshop-find-where-each-page-is-kept-trial',label:"同じ番号から見える記録を比べる",success:"記憶を分けることと共有することを比べました。",run:workshopFindWhereEachPageIsKeptTrials.visibility.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-page-is-kept-runtime":{button:'workshop-find-where-each-page-is-kept-trial',label:"二ページの実際の保護を照合する",success:"一枚ずつ許可を確かめられました。",run:workshopFindWhereEachPageIsKeptTrials.runtime.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-where-each-page-is-kept-hardware":{button:'workshop-find-where-each-page-is-kept-trial',label:"TLB、データキャッシュ、ページの状態を分ける",success:"仮想の置き場所から読み出すまでを整理しました。",run:workshopFindWhereEachPageIsKeptTrials.hardware.run,draw:drawNoticeLogicTable},
  "fpl-workshop-who-guards-each-room-of-the-machine-history":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"保護リングの歴史と目的を比べる",success:"機械の区分と使う権限の関係を整理しました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.history.run,draw:drawNoticeLogicTable},
  "fpl-workshop-who-guards-each-room-of-the-machine-guests":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"ゲスト内と仮想化の管理を分ける",success:"仮想化の二つの管理範囲を確かめました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.guests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-who-guards-each-room-of-the-machine-terms":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"通称と実際のハードウェアの区分を比べる",success:"負の番号の通称と、機械の実際の仕組みを区別しました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.terms.run,draw:drawNoticeLogicTable},
