@@ -1,3 +1,4 @@
+import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
 import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
@@ -9944,6 +9945,15 @@ export const newEntrances={
    {...scenario("残り1箱で予定がなく、明日5箱にしたいとき、何を頼みますか？",supplyAgentHandoffCases.inventory.choices,[supplyAgentHandoffCases.inventory.answer],"倉庫から、明日の利用に間に合うよう補充を頼む"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-inventory"},
    {...scenario("すでに4箱を頼んでいる場合、新しく注文しますか？",supplyAgentHandoffCases.pending.choices,[supplyAgentHandoffCases.pending.answer],"同じ台帳から未到着の注文と新しい不足を区別する"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-pending"},
    {...scenario("便が遅れて次の判断が必要なとき、どんな知らせや操作を用意しますか？",supplyAgentHandoffCases.handoff.choices,[supplyAgentHandoffCases.handoff.answer],"便が遅れ、次の処理が人の判断を必要とする"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-handoff"},
+  ]},
+ 'workshop-show-who-is-answering-and-keep-the-choice-with-the-person':{region:'workshop',title:"案内を任せる範囲と、知らせるべき内容を決められました",goal:"支援の目的と人への影響を整理し、資料が示す開示と、人が選ぶために必要な情報を区別しましょう。",person:'lira',
+  endingAlt:"公共の案内所で、機械の案内役のそばにいる係が住民と話し、用件を聞いています。",
+  intro:"町は、通れる道を調べる道具、予定を手伝う道具、人のように話す案内人形を使います。利用者が何を任せるかを選べるように、情報の扱いとAIだと伝える条件を考えます。",
+  lesson:"人と関わるAIは、勧める理由や使う情報を分かるようにし、利用者が確認して選べる形にします。AIとのやり取りを伝える規定は、地域、用途、役割ごとに条文を確認します。",
+  scenarios:[
+   {...scenario("三つの支援では、使う人にそれぞれどんな確認や選択を残しますか？",agentEthicsAndDisclosureCases.roles.choices,[agentEthicsAndDisclosureCases.roles.answer],"三つの仕組みが、人の仕事を手伝う"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-roles"},
+   {...scenario("勧めた店が特別な条件で選ばれている場合、何を知らせますか？",agentEthicsAndDisclosureCases.ethics.choices,[agentEthicsAndDisclosureCases.ethics.answer],"案内の人形が、特定の店だけをいつも勧める"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-ethics"},
+   {...scenario("EU AI Act の資料をこの架空の場面に当てはめると、どういう表示を選びますか？",agentEthicsAndDisclosureCases.law.choices,[agentEthicsAndDisclosureCases.law.answer],"人と直接やり取りするAIの規定を、資料から確かめる"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-law"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

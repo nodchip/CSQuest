@@ -1,3 +1,4 @@
+import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
 import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
@@ -5616,6 +5617,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-roles":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"各仕組みの役割と、使う人が何を確かめ変更できるかをつなぎます。",run:agentEthicsAndDisclosureCases.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-ethics":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"相手が誰に何を頼み、どんな理由で動くか理解して選べるようにします。",run:agentEthicsAndDisclosureCases.ethics.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-law":{button:'workshop-show-who-is-answering-and-keep-the-choice-with-the-person-trial',label:"この判断を試す",success:"対象や提供者の役割と、利用者に明らかな場合の条件を条文から読みます。",run:agentEthicsAndDisclosureCases.law.run,draw:drawNoticeLogicTable},
  "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-inventory":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"いま残る数だけでなく、いつ何箱届くかを合わせて判断します。",run:supplyAgentHandoffCases.inventory.run,draw:drawNoticeLogicTable},
  "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-pending":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"受け取った数と、到着予定の数を別の記録にします。",run:supplyAgentHandoffCases.pending.run,draw:drawNoticeLogicTable},
  "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-handoff":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"何が予想と違ったかと、誰が動きを変えられるかを明示します。",run:supplyAgentHandoffCases.handoff.run,draw:drawNoticeLogicTable},
