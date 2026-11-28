@@ -1,3 +1,4 @@
+import {WorkshopCoordinateFrames} from "./workshop-move-a-lantern-between-body-and-workshop-coordinate-frames.js";
 import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
 import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
 import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
@@ -10115,6 +10116,15 @@ export const newEntrances={
    {...scenario("地図を何に使い分けますか？",CartConfigurationAtlas.maps.choices,[CartConfigurationAtlas.maps.answer],"三通りの地図を比べる"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-maps"},
    {...scenario("同じ支点の二つの向きをどう扱いますか？",CartConfigurationAtlas.footprint.choices,[CartConfigurationAtlas.footprint.answer],"人形の胴体は二マスを占める"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-footprint"},
    {...scenario("衝突を除いて、どの手順で経路を探しますか？",CartConfigurationAtlas.queue.choices,[CartConfigurationAtlas.queue.answer],"北向きを保ち、動ける状態を近い順に探す"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-queue"},
+  ]},
+ 'workshop-move-a-lantern-between-body-and-workshop-coordinate-frames':{region:'workshop',title:"人形から見た灯の位置を工房の地図に直した",goal:"二次元と三次元の位置を、一方の座標からもう一方へ移し、逆にも戻してください。",person:'lira',
+  endingAlt:"三つの方向の印を付けた二つの枠を回して、灯の位置を比べる工房",
+  intro:"人形は自分の前を基準にして灯の位置を報告します。工房の地図では向きと原点の両方が違います。",
+  lesson:"座標系を移すときは、軸の向きを回転で合わせ、原点の違いを平行移動で加えます。反対に戻るときは、移動を取り消してから向きを戻します。",
+  scenarios:[
+   {...scenario("工房の地図で灯はどの位置ですか？",WorkshopCoordinateFrames.planar.choices,[WorkshopCoordinateFrames.planar.answer],"二次元で人形から工房の座標に直す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-planar"},
+   {...scenario("高さも加わると工房で何と記録しますか？",WorkshopCoordinateFrames.space.choices,[WorkshopCoordinateFrames.space.answer],"三次元で高さも含めて位置を直す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-space"},
+   {...scenario("工房の座標から人形の座標へどう戻しますか？",WorkshopCoordinateFrames.inverse.choices,[WorkshopCoordinateFrames.inverse.answer],"工房から人形の座標に戻す"),operationTrial:"fpl-workshop-move-a-lantern-between-body-and-workshop-coordinate-frames-inverse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
