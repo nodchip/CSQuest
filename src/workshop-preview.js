@@ -1,3 +1,4 @@
+import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
 import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
@@ -5566,6 +5567,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"より安い道の情報で記録を更新します。目標は最小の優先度で取り出したときに採用します。",run:routeBeamAndBidirectionalCases.maintain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"ビーム探索は各段の候補数を制限し、取り除いた場所が必要だと探索に失敗します。",run:routeBeamAndBidirectionalCases.beam.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-twoEnds":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"Gから戻るには逆向きの辺を調べ、MからGまでの実際の向きと合わせます。",run:routeBeamAndBidirectionalCases.twoEnds.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-grounding":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"障害を減らすと通れる経路が増え、必要な最小費用は大きくなりません。",run:safeHeuristicComparisonCases.grounding.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-orders":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"A*はg+h、貪欲最良優先はhで順序を決めるので、同じ見積もりでも変わります。",run:safeHeuristicComparisonCases.orders.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-guarantee":{button:'workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-trial',label:"この判断を試す",success:"各地点で高く見積もらないことと、各辺の前後で見積もりが整合することを区別します。",run:safeHeuristicComparisonCases.guarantee.run,draw:drawNoticeLogicTable},

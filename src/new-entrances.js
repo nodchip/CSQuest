@@ -1,3 +1,4 @@
+import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
 import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
@@ -9439,6 +9440,15 @@ export const newEntrances={
    {...scenario("四方向に進める盤で、目標までの残り費用を高く見積もらない案はどれですか？",safeHeuristicComparisonCases.grounding.choices,[safeHeuristicComparisonCases.grounding.answer],"盤の縦横に一歩ずつ移動する。斜めは通れず、各一歩の費用は1"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-grounding"},
    {...scenario("すでに使った費用を足すA*と、見積もり順で進む貪欲最良優先で、何が変わりますか？",safeHeuristicComparisonCases.orders.choices,[safeHeuristicComparisonCases.orders.answer],"見積もりhと、すでに使った費用gを照らす"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-orders"},
    {...scenario("元の見積もりの許容性と整合性を確かめると、A*はどんな条件で使えますか？",safeHeuristicComparisonCases.guarantee.choices,[safeHeuristicComparisonCases.guarantee.answer],"見積もりと実際の最小の残り費用を比べる"),operationTrial:"fpl-workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path-guarantee"},
+  ]},
+ 'workshop-keep-two-route-candidates-until-the-searches-meet':{region:'workshop',title:"候補を何本残すかで、道が見つかるか変わると分かりました",goal:"到着までの費用の記録を更新し、候補を残す幅と両側からの探索を選びましょう。",person:'lira',
+  endingAlt:"橋の中央で二組の使者が合流し、残して持ってきた経路の札を照らし合わせています。",
+  intro:"一番よさそうな道を一つだけ残すと、その先が行き止まりだった場合に戻れません。候補を残す幅や、目標の側からも調べる方法を比べます。",
+  lesson:"ビーム探索は各深さで残す候補を絞り、場所を節約する一方で必要な道を捨てる場合があります。双方向に調べるときは、進む側と戻る側で見る辺の向きに気を付けます。",
+  scenarios:[
+   {...scenario("同じ場所へもっと安く行ける道を見つけたら、どの記録を更新しますか？",routeBeamAndBidirectionalCases.maintain.choices,[routeBeamAndBidirectionalCases.maintain.answer],"A*の候補に、同じ場所までのもっと安い道が届く"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain"},
+   {...scenario("ビーム幅1、幅2、A*の展開と結果を比べて、何が言えますか？",routeBeamAndBidirectionalCases.beam.choices,[routeBeamAndBidirectionalCases.beam.answer],"深さごとに見積もりの良い場所だけを残す"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam"},
+   {...scenario("矢印のある道で、目的地の側から戻る探索は何をたどりますか？",routeBeamAndBidirectionalCases.twoEnds.choices,[routeBeamAndBidirectionalCases.twoEnds.answer],"道は矢印の向きにしか進めない。ここでは辺の本数を数える"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-twoEnds"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

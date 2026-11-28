@@ -412,13 +412,13 @@ AI-Search:トピック:CS Core:3c.i,AI,AI-Search,トピック,CS Core,3c.i,局�
 AI-Search:トピック:CS Core:3d,AI,AI-Search,トピック,CS Core,3d,貪欲最良優先探索,検証済み,見積もりhだけを基準にした順序と費用8の結果を、同じグラフのA*と比較する。,coverage-ai-search.md,27,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:3e,AI,AI-Search,トピック,CS Core,3e,A* 探索,検証済み,g+hの順序、低いgでの再展開、目標を取り出した時点の終了条件を照合する。,coverage-ai-search.md,28,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:4,AI,AI-Search,トピック,CS Core,4,グラフ探索の時間・空間計算量,検証済み,隣接リスト・発見済み・待機列を使う幅優先の時間O(V+E)と領域O(V)、木の指数増加を区別する。,coverage-ai-search.md,29,原典照合結果は監査記録参照
-AI-Search:トピック:KA Core:5,AI,AI-Search,トピック,KA Core,5,双方向探索,部分,依頼371で有向・等費用の固定グラフを両端から探索。一般の重み付きグラフは未評価。,coverage-ai-search.md,30,原典照合結果は監査記録参照
-AI-Search:トピック:KA Core:6,AI,AI-Search,トピック,KA Core,6,ビーム探索,部分,依頼370で幅１・２と探索漏れを比較。同点・循環や一般の実装は未評価。,coverage-ai-search.md,31,原典照合結果は監査記録参照
+AI-Search:トピック:KA Core:5,AI,AI-Search,トピック,KA Core,5,双方向探索,検証済み,有向の地図で入辺と出辺を使い分け、同じ地点まで深さごとに進めて経路を組む。,coverage-ai-search.md,30,原典照合結果は監査記録参照
+AI-Search:トピック:KA Core:6,AI,AI-Search,トピック,KA Core,6,ビーム探索,検証済み,各深さの幅を1と2にして、見つけた経路と候補から外した道を比較する。,coverage-ai-search.md,31,原典照合結果は監査記録参照
 AI-Search:トピック:KA Core:7,AI,AI-Search,トピック,KA Core,7,２人対戦の探索,部分,依頼44・45・97の有限な固定例。一般の対戦木は未評価。,coverage-ai-search.md,32,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:KA Core:7a,AI,AI-Search,トピック,KA Core,7a,ミニマックス探索,部分,依頼44・45で２手の木と石取りの終局探索。一般の評価関数は未評価。,coverage-ai-search.md,33,原典照合結果は監査記録参照
 AI-Search:トピック:KA Core:7b,AI,AI-Search,トピック,KA Core,7b,アルファ・ベータ枝刈り,部分,依頼97の２手の固定木で順序と枝刈りを比較。任意の木は未評価。,coverage-ai-search.md,34,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:KA Core:7b.i,AI,AI-Search,トピック,KA Core,7b.i,手数による打切り,部分,依頼44でミニマックスを１手先の仮評価と２手先の終局値で比較。枝刈りと打切りの組合せは未評価。,coverage-ai-search.md,35,原典照合結果は監査記録参照
-AI-Search:トピック:KA Core:8,AI,AI-Search,トピック,KA Core,8,A* の実装,部分,依頼42で固定グラフを操作。実言語での実装能力は評価しない。,coverage-ai-search.md,36,原典照合結果は監査記録参照
+AI-Search:トピック:KA Core:8,AI,AI-Search,トピック,KA Core,8,A* の実装,検証済み,より安い到着費用で前の記録、親と優先順位を直し、古い待機項目を無視する操作を選ぶ。,coverage-ai-search.md,36,原典照合結果は監査記録参照
 AI-Search:トピック:KA Core:9,AI,AI-Search,トピック,KA Core,9,制約充足,部分,依頼49で塔の色、後戻り、アーク整合性を操作。一般のモデル設計は未評価。,coverage-ai-search.md,37,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10,AI,AI-Search,トピック,Non-core,10,探索空間の理解,部分,依頼369・372の固定された木と地形、85の橋が閉じる固定例。一般の動的空間等は未評価。,coverage-ai-search.md,38,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:10a,AI,AI-Search,トピック,Non-core,10a,探索木を作る,検証済み,一状態から合法な操作の枝を作り、経路を延ばすときの扱いを選ぶ。,coverage-ai-search.md,39,原典照合結果は監査記録参照
@@ -445,7 +445,7 @@ AI-Search:学習成果:明示なし:4,AI,AI-Search,学習成果,明示なし,4,�
 AI-Search:学習成果:KA Core:5,AI,AI-Search,学習成果,KA Core,5,評価関数と手数制限を用いてミニマックスを適用,部分,依頼44で１手先の仮評価と２手の終局値を比較、45で終局探索。任意の評価関数や対戦木は未評価。,coverage-ai-search.md,67,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:6,AI,AI-Search,学習成果,明示なし,6,遺伝的アルゴリズムを設計・実装,部分,依頼374で固定例の交叉・変異を操作。一般の設計・実装は未評価。,coverage-ai-search.md,68,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:7,AI,AI-Search,学習成果,明示なし,7,焼きなましの温度を設計・実装,部分,依頼373で与えられた温度と抽選を比較。温度設計・実装は未評価。,coverage-ai-search.md,69,原典照合結果は監査記録参照
-AI-Search:学習成果:明示なし:8,AI,AI-Search,学習成果,明示なし,8,A*・ビーム探索を設計・実装し費用や展開数を比較,部分,依頼370で同じ木・見積もりの幅１・２ビームと A* を操作し、探索漏れ・到達経路と展開を比較。停止時点が異なる固定例で、実言語の実装と一般の比較は未評価。,coverage-ai-search.md,70,原典照合結果は監査記録参照
+AI-Search:学習成果:明示なし:8,AI,AI-Search,学習成果,明示なし,8,A*・ビーム探索を設計・実装し費用や展開数を比較,ゲーム内の代替評価を検証済み,A*の待機列の操作と、ビーム幅別の展開・費用・探索失敗を同じグラフで比較する。,coverage-ai-search.md,70,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:9,AI,AI-Search,学習成果,明示なし,9,ミニマックスとアルファ・ベータ枝刈りを適用,部分,依頼97で固定木と枝刈り順を操作。任意の木や実装は未評価。,coverage-ai-search.md,71,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:10,AI,AI-Search,学習成果,明示なし,10,遺伝的手法と他の探索・最適化を比較,部分,依頼374で同じ４灯の目的に対し固定した交叉と全列挙の評価回数を比較。勾配法は文章で触れるのみで、モデル学習や一般の適用条件は未評価。,coverage-ai-search.md,72,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:11,AI,AI-Search,学習成果,明示なし,11,複数のヒューリスティック探索の適用性を比較,ゲーム内の代替評価を検証済み,前回の一様費用、今回の貪欲・A*、次の依頼のビームを、使える見積もりと最適性の必要な場面で比較する。,coverage-ai-search.md,73,原典照合結果は監査記録参照
