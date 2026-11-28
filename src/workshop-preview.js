@@ -1,3 +1,4 @@
+import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
@@ -6050,6 +6051,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-observe":{button:'workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial',label:"この判断を試す",success:"広がりを抑え、調査の記録を守りながら必要な案内を続けます。",run:recoverFromProtectedCopies.observe.run,reference:recoverFromProtectedCopies.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-review":{button:'workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial',label:"この判断を試す",success:"予防と復旧の両方を用意します。写しを戻せるか、結果が使えるかを試します。",run:recoverFromProtectedCopies.review.run,reference:recoverFromProtectedCopies.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-observe":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"警報の総数は正しい警報と誤報の合計です。中間で警報22件のうち16件が実際の危険で、適合率は約73％です。",run:defensiveAlertThresholds.observe.run,reference:defensiveAlertThresholds.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-review":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"しきい値、実際の頻度と環境、警報後の確認が効き方に影響します。",run:defensiveAlertThresholds.review.run,reference:defensiveAlertThresholds.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-observe":{button:'workshop-review-authorized-assessment-records-and-retest-the-fixed-guard-trial',label:"この判断を試す",success:"検証の範囲と停止条件を最初に確かめます。実際の利用者への影響を避け、所見を防御に使います。",run:safeAssessmentScope.observe.run,reference:safeAssessmentScope.observe.reference,draw:drawNoticeLogicTable},

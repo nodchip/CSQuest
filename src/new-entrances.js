@@ -1,3 +1,4 @@
+import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
 import {ferryNoninterference} from "./workshop-compare-what-the-public-can-observe-when-private-status-changes.js";
@@ -14004,6 +14005,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("見逃しが４件以下で、確認は25件までです。どの方法を使いますか？",defensiveAlertThresholds.observe.choices,[defensiveAlertThresholds.observe.answer],"危険20件、通常80件を別で点検"),operationTrial:"fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-observe"},
    {...scenario("別の時期の記録で通常の警報が増えたら、どうしますか？",defensiveAlertThresholds.review.choices,[defensiveAlertThresholds.review.answer],"警報は扱う状況で変わる"),operationTrial:"fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-review"},
+  ]},
+ 'workshop-restore-a-harbor-service-from-separately-protected-clean-copies':{region:'workshop',title:"帳面が読めなくなっても、別に守った写しから港の受付を戻そう",goal:"予防と発生後の対応、確認済みの写しから戻す順を考えます。",person:'lira',
+  endingAlt:"港の受付の帳面と、同じ部屋につながった写しが同時に読めなくなりました。外したまま別の庫に置いた写しと、復旧係が使える受付があります。",
+  intro:"港の受付の帳面と、同じ部屋につながった写しが同時に読めなくなりました。外したまま別の庫に置いた写しと、復旧係が使える受付があります。",
+  lesson:"ランサムウェアへの備えは、更新、最小権限と範囲の分離、別に保護したバックアップ、復元の点検を組み合わせます。異常が起きたら広がりを抑え、確認済みのデータから戻します。",
+  scenarios:[
+   {...scenario("今読み取りに異常があり、他の窓口にも影響しそうです。最初にどうしますか？",recoverFromProtectedCopies.observe.choices,[recoverFromProtectedCopies.observe.answer],"つながりと証拠"),operationTrial:"fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-observe"},
+   {...scenario("同じ種類の事故に備えて、どの備えを試しますか？",recoverFromProtectedCopies.review.choices,[recoverFromProtectedCopies.review.answer],"予防、点検と復旧"),operationTrial:"fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
