@@ -1,3 +1,4 @@
+import {guardedArchiveOntologyCases} from "./workshop-give-the-guilds-records-meanings-that-can-be-combined.js";
 import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
 import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
 import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
@@ -9691,6 +9692,16 @@ export const newEntrances={
    {...scenario("まず記録にある事実から始めると、どの順で結論が得られますか？",forwardBackwardResolutionCases.forward.choices,[forwardBackwardResolutionCases.forward.answer],"番人が灯りを見て、鍵を持っている"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-forward"},
    {...scenario("問いから下がって調べるとき、何を確かめますか？",forwardBackwardResolutionCases.backward.choices,[forwardBackwardResolutionCases.backward.answer],"「通れるか」に答えるため、何があればよいかを逆にたどる"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-backward"},
    {...scenario("通れないという否定を足して空の節になったら、元の問いにどう答えますか？",forwardBackwardResolutionCases.resolution.choices,[forwardBackwardResolutionCases.resolution.answer],"「通れる」の否定を加え、節の矛盾を探す"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-resolution"},
+  ]},
+ 'workshop-give-the-guilds-records-meanings-that-can-be-combined':{region:'workshop',title:"書庫の種類と、番人や町との関係を表せました",goal:"種類や関係の定義を選び、明示されていない情報や、表現を選ぶ目的の違いを確かめましょう。",person:'lira',
+  endingAlt:"書庫の係が、棚に入れた建物や番人の模型を種類ごとに並べています。",
+  intro:"館を管理する係は、どの建物が書庫か、どんな見張りが付くか、どの町にあるかを知りたいと考えています。今ある記録と、定義から導けることを分けます。",
+  lesson:"記述論理やオントロジーでは、種類と関係の定義をそろえて、どの対象が分類に入るか確かめられます。関係の網や既定値を持つ表現は、記録したい知識や問いに合わせて選びます。",
+  scenarios:[
+   {...scenario("北の館の種類と番人の記録から、どの分類が従いますか？",guardedArchiveOntologyCases.classification.choices,[guardedArchiveOntologyCases.classification.answer],"見張り付きの書庫を、種類と関係で表す"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-classification"},
+   {...scenario("番人の記録がない場合や、番人と鐘の種類が衝突する場合をどう区別しますか？",guardedArchiveOntologyCases.openWorld.choices,[guardedArchiveOntologyCases.openWorld.answer],"西の書庫には、まだ誰が見張るかを記録していない"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-openWorld"},
+   {...scenario("関係のつながりを二つたどるとき、何を確認しますか？",guardedArchiveOntologyCases.link.choices,[guardedArchiveOntologyCases.link.answer],"書庫から町へつながる意味ネットワークをたどる"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-link"},
+   {...scenario("関係の網、オントロジー、既定値の枠や条件規則は、どう使い分けますか？",guardedArchiveOntologyCases.compare.choices,[guardedArchiveOntologyCases.compare.answer],"資料をどの形で保存するか決める"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
