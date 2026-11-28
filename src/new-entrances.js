@@ -1,3 +1,4 @@
+import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
@@ -8269,6 +8270,15 @@ export const newEntrances={
    {...scenario("鍵を持った範囲の途中で失敗しました。次の係も使えるよう、何をしますか？",scopedLocksAndCallbacks.guard.choices,[scopedLocksAndCallbacks.guard.answer],"どこからその範囲を出ても鍵を返す方法を探します。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-guard"},
    {...scenario("別の係に意見を聞きます。どの範囲で鍵を使いますか？",scopedLocksAndCallbacks.callback.choices,[scopedLocksAndCallbacks.callback.answer],"外の処理が使う鍵を知らない場合を考えます。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-callback"},
    {...scenario("外の意見を使って同じ帳面に書き戻します。何を確認しますか？",scopedLocksAndCallbacks.review.choices,[scopedLocksAndCallbacks.review.answer],"鍵を返していた間に条件が変わる場合を考えます。"),operationTrial:"fpl-workshop-return-the-key-before-asking-for-outside-help-review"},
+  ]},
+ 'workshop-agree-how-to-take-both-keys-before-starting':{region:'workshop',title:"二つの鍵を使う仕事を安全に始められました",goal:"必要な鍵の取り方を比べ、互いに待ち続ける組合せを避けよう。",person:'lira',
+  endingAlt:"二人の係が鍵の順を確認し、二つの鍵がそろってから共通の棚を開けている。",
+  intro:"二つの棚を同時に使う人が増えました。仕事を途中で止めずに、必要な鍵をそろえる方法を選びましょう。",
+  lesson:"複数の鍵による循環待ちには、全員で取得順をそろえる、管理する役が必要な組を渡す、取れなかった場合に返すといった対策があります。同じ時刻の再試行で同じ衝突が続く場合は、間隔や時刻を調整します。個々の活動が完了できる条件は、別に調べます。",
+  scenarios:[
+   {...scenario("二人で両方の鍵を使います。どんな順なら相手の鍵を待つ輪を避けられますか？",multipleSafeLockAcquisition.order.choices,[multipleSafeLockAcquisition.order.answer],"二人が最初に取る鍵をそろえます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-order"},
+   {...scenario("二つがそろうまでは仕事を始めません。鍵はどう取りますか？",multipleSafeLockAcquisition.managed.choices,[multipleSafeLockAcquisition.managed.answer],"片方を持ったまま待つ必要があるか考えます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-managed"},
+   {...scenario("二人とも同じ時刻に鍵を試し続けています。どうしますか？",multipleSafeLockAcquisition.retry.choices,[multipleSafeLockAcquisition.retry.answer],"同じ衝突が繰り返されないように考えます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-retry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

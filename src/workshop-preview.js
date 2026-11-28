@@ -1,3 +1,4 @@
+import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
@@ -5451,6 +5452,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-agree-how-to-take-both-keys-before-starting-order":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"共通の取得順を決める",success:"循環する待ちを避けられました。",run:multipleSafeLockAcquisition.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-how-to-take-both-keys-before-starting-managed":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"必要な組をそろえる",success:"二つの鍵をまとめて扱えました。",run:multipleSafeLockAcquisition.managed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-how-to-take-both-keys-before-starting-retry":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"再試行の時刻と進行を分ける",success:"時刻と個別の完了を区別できました。",run:multipleSafeLockAcquisition.retry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-key-before-asking-for-outside-help-guard":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"使用範囲に合わせて鍵を返す",success:"途中の失敗でも鍵を戻せました。",run:scopedLocksAndCallbacks.guard.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-key-before-asking-for-outside-help-callback":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"鍵を持つ範囲と外の処理の範囲を分ける",success:"外の係が必要な鍵も使えました。",run:scopedLocksAndCallbacks.callback.run,draw:drawNoticeLogicTable},
  "fpl-workshop-return-the-key-before-asking-for-outside-help-review":{button:'workshop-return-the-key-before-asking-for-outside-help-trial',label:"共有の条件を再び保護して確かめる",success:"途中の変更と食い違わずに進められました。",run:scopedLocksAndCallbacks.review.run,draw:drawNoticeLogicTable},
