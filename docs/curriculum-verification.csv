@@ -1425,3 +1425,5 @@ FPL-Design:topic:non-core:1.b,workshop-checks-at-the-boundary,docs/workshop-chec
 FPL-Design:topic:non-core:1.c,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
 FPL-Design:topic:non-core:1.d,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
 FPL-Design:topic:non-core:1.h,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
+FPL-Design:topic:non-core:2,workshop-design-a-delivery-language,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,docs/workshop-design-a-delivery-language-audit.md
+FPL-Design:topic:non-core:5,workshop-design-a-delivery-language,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,docs/workshop-design-a-delivery-language-audit.md

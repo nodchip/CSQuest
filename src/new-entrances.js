@@ -1,3 +1,4 @@
+import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
 import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
@@ -5503,6 +5504,16 @@ export const newEntrances={
    {...scenario("別の仕事でも、同じくらい実行が早くなりますか？",workshopLanguageTranslationCostsTrials.otherWorkload.choices,[workshopLanguageTranslationCostsTrials.otherWorkload.answer],"別の仕事で測った結果を確認します。"),operationTrial:"fpl-workshop-language-translation-costs-otherWorkload"},
    {...scenario("翻訳を一度行い、その後1回または10回実行します。合計はどうなりますか？",workshopLanguageTranslationCostsTrials.estimates.choices,[workshopLanguageTranslationCostsTrials.estimates.answer],"一度の翻訳と、繰り返す実行の時間を足します。"),operationTrial:"fpl-workshop-language-translation-costs-estimates"},
    {...scenario("変換する時点と、実行する形にどんな選び方がありますか？",workshopLanguageTranslationCostsTrials.implementations.choices,[workshopLanguageTranslationCostsTrials.implementations.answer],"実行器、仮想機械、機械語へ進む時点を比べます。"),operationTrial:"fpl-workshop-language-translation-costs-implementations"},
+  ]},
+ 'workshop-design-a-delivery-language':{region:'workshop',title:"配達の仕事に合う言葉と、動く決まりを作る",goal:"何を表す必要があるかを決め、文の形と実行する意味をつなごう。",person:'lira',
+  endingAlt:"配達人が草と行き先を表す札を並べ、四つの動きで荷物を届ける。",
+  intro:"配達では、毎回同じ四つの動きがあります。品と行き先を言うだけで配達でき、書く順と実行する順が分かる言葉を作ってください。",
+  lesson:"領域に合う言語設計は、よく必要な指定を短く表し、条件が変わるときにどこまで扱えるかを考えます。形式的記述では、文法で書ける形を定め、実行規則で文が何をするかを決めます。",
+  scenarios:[
+   {...scenario("配達のたびに決めるものと、いつも四つの動きで行うものを分けます。何を指定しますか？",workshopDesignADeliveryLanguageTrials.tasks.choices,[workshopDesignADeliveryLanguageTrials.tasks.answer],"品と村、よく行う動きを分けます。"),operationTrial:"fpl-workshop-design-a-delivery-language-tasks"},
+   {...scenario("どの札をこの言語の文として受け付けますか？",workshopDesignADeliveryLanguageTrials.grammar.choices,[workshopDesignADeliveryLanguageTrials.grammar.answer],"書く順番と、必要な品と村を調べます。"),operationTrial:"fpl-workshop-design-a-delivery-language-grammar"},
+   {...scenario("文法に合う札に、どんな動きの規則を与えますか？",workshopDesignADeliveryLanguageTrials.rule.choices,[workshopDesignADeliveryLanguageTrials.rule.answer],"品を取って渡すまでの順を見ます。"),operationTrial:"fpl-workshop-design-a-delivery-language-rule"},
+   {...scenario("文法に合う二つの札を実行し、川の村の依頼と比べます。何が違いますか？",workshopDesignADeliveryLanguageTrials.trace.choices,[workshopDesignADeliveryLanguageTrials.trace.answer],"札の形と、品が頼まれたものと同じかは別です。"),operationTrial:"fpl-workshop-design-a-delivery-language-trace"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

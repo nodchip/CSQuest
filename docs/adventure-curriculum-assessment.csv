@@ -1999,3 +1999,5 @@ FPL-Design:トピック:Non-core:1b,workshop-checks-at-the-boundary,検証済み
 FPL-Design:トピック:Non-core:1c,workshop-language-translation-costs,検証済み,同じソースと環境で翻訳とリンクを測り、動かす時間と分けて比較する。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:1d,workshop-language-translation-costs,検証済み,同じ出力を確認してから二種類の仕事で実行時間と生成IRを比べる。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:1h,workshop-language-translation-costs,検証済み,構造の直接解釈、仮想命令、事前の機械語と実行中の翻訳を、変換する時点と使用する実行器で比べる。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:2,workshop-design-a-delivery-language,検証済み,品と村を指定する配達言語を選び、四つの動きの共用と途中に点検を挟む場合の違いを比べる。,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:5,workshop-design-a-delivery-language,検証済み,「届ける」・品・村の文法と四つの操作に対応する実行規則を決め、構文と依頼の結果を分ける。,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,実装時の教材照合

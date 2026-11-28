@@ -1,3 +1,4 @@
+import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
 import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
@@ -5194,6 +5195,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-a-delivery-language-tasks":{button:'workshop-design-a-delivery-language-trial',label:"配達の領域に合う命令を選ぶ",success:"よく行う仕事を短く指定できました。",run:workshopDesignADeliveryLanguageTrials.tasks.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-delivery-language-grammar":{button:'workshop-design-a-delivery-language-trial',label:"文法に合う札を選ぶ",success:"言葉の形が合う場合を確認できました。",run:workshopDesignADeliveryLanguageTrials.grammar.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-delivery-language-rule":{button:'workshop-design-a-delivery-language-trial',label:"文を実行する規則を選ぶ",success:"書いた指示から実際の動きを作れました。",run:workshopDesignADeliveryLanguageTrials.rule.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-delivery-language-trace":{button:'workshop-design-a-delivery-language-trial',label:"文法、意味、依頼の結果を照合する",success:"書ける形と何が起こるかを分けられました。",run:workshopDesignADeliveryLanguageTrials.trace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-language-translation-costs-observations":{button:'workshop-language-translation-costs-trial',label:"翻訳と実行に掛かる時間を比べる",success:"どちらの時間が変わったか分かりました。",run:workshopLanguageTranslationCostsTrials.observations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-language-translation-costs-otherWorkload":{button:'workshop-language-translation-costs-trial',label:"仕事と入力をそろえる条件を選ぶ",success:"観察した結果を使える範囲が分かりました。",run:workshopLanguageTranslationCostsTrials.otherWorkload.run,draw:drawNoticeLogicTable},
  "fpl-workshop-language-translation-costs-estimates":{button:'workshop-language-translation-costs-trial',label:"使う回数に合わせて合計を求める",success:"費用を分けて案を比較できました。",run:workshopLanguageTranslationCostsTrials.estimates.run,draw:drawNoticeLogicTable},

@@ -38,9 +38,10 @@ const groups=[
  {id:'language-choices',title:"仕事に合う言語の仕組みを比べる",quests:['workshop-changing-language-needs','workshop-consistent-defaults','workshop-defined-rounds','workshop-expression-rules','workshop-delayed-decisions','workshop-modular-workbenches','workshop-system-library-links']},
  {id:'formal-rules',title:"道具の意味を規則からたどる",quests:['workshop-rules-and-storage','workshop-four-views-of-rules','workshop-preserved-receipts','workshop-possible-path-conditions','workshop-functions-with-free-names','workshop-induction-through-trees','workshop-types-along-a-step','workshop-proofs-and-sized-rows','workshop-same-choice-after-mapping']},
  {id:'formal-practice',title:"仕様と実際の動きを照らし合わせる",quests:['workshop-one-worker-at-a-time','workshop-allocation-with-proof','workshop-witness-in-tests','workshop-choose-a-verification-method']},
- {id:'design-principles',title:"役に立つ言語の決まりを選ぶ",quests:['workshop-four-design-questions','workshop-checks-at-the-boundary','workshop-language-translation-costs']},
+ {id:'design-principles',title:"役に立つ言語の決まりを選ぶ",quests:['workshop-four-design-questions','workshop-checks-at-the-boundary','workshop-language-translation-costs','workshop-design-a-delivery-language']},
 ];
 const prerequisites={
+ 'workshop-design-a-delivery-language':["workshop-language-translation-costs"],
  'workshop-language-translation-costs':["workshop-checks-at-the-boundary"],
  'workshop-checks-at-the-boundary':["workshop-four-design-questions"],
  'workshop-four-design-questions':["workshop-consistent-defaults","workshop-task-languages"],
