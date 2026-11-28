@@ -1,3 +1,4 @@
+import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
@@ -5423,6 +5424,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-chute-until-all-its-writers-have-left-empty":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"いま読めない状態と終わりを区別する",success:"受け渡しが続く状態を見分けられました。",run:pipeReadStates.empty.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-chute-until-all-its-writers-have-left-read":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"短い読み取りの結果を使う",success:"届いた3バイトを処理できました。",run:pipeReadStates.read.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof":{button:'workshop-read-the-chute-until-all-its-writers-have-left-trial',label:"入力の内容を読み切って終わりを確かめる",success:"残りを読んでから終了できました。",run:pipeReadStates.eof.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-an-interface-for-a-distant-calculation-stream":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"バイト列から依頼の境界を取り出す",success:"二つの依頼を復元できました。",run:networkInterfaceLayers.stream.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"通信グループ、宛先、タグを区別する",success:"グループの中の相手に届けられました。",run:networkInterfaceLayers.mpi.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-an-interface-for-a-distant-calculation-rpc":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"遠隔呼出しと依頼IDを対応づける",success:"離れた計算役から正しい結果を得られました。",run:networkInterfaceLayers.rpc.run,draw:drawNoticeLogicTable},

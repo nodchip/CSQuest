@@ -1,3 +1,4 @@
+import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
@@ -7989,6 +7990,15 @@ export const newEntrances={
    {...scenario("TCP から読み取った最初の塊は、依頼Aの途中まででした。次にどうしますか？",networkInterfaceLayers.stream.choices,[networkInterfaceLayers.stream.answer],"読む塊の終わりと、依頼の終わりを区別します。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-stream"},
    {...scenario("青の集団にいる番号1に、タグ12の札を届けます。送り方を選びましょう。",networkInterfaceLayers.mpi.choices,[networkInterfaceLayers.mpi.answer],"同じ番号はどの範囲で使われますか？"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi"},
    {...scenario("別の工房の二倍の処理を呼びます。対応する結果を受け取るにはどうしますか？",networkInterfaceLayers.rpc.choices,[networkInterfaceLayers.rpc.answer],"引数と依頼IDが何に使われるか考えます。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-rpc"},
+  ]},
+ 'workshop-read-the-chute-until-all-its-writers-have-left':{region:'workshop',title:"伝言口から読み終わりまで確かめられました",goal:"今は情報がない場合、少しだけ読めた場合、入力が終わった場合を区別しよう。",person:'lira',
+  endingAlt:"伝言を通す木の小口の前で、係が手元の札を読み終え、書き手が閉じた入口を確認している。",
+  intro:"工房では小さい伝言を読み口から取り出します。書き手がまだ伝言を届けるのか、すべて終わったのかを確かめましょう。",
+  lesson:"パイプなどの入出力では、取得したバイト数、今は何も読めない状態、入力が終わった状態を区別します。読む長さの指定は一度の上限です。読み手が閉じられた入力を判断する前に、すでにバッファにある情報を読み取れる場合があります。",
+  scenarios:[
+   {...scenario("書き口は一つ開いていて、いま読み口に何もありません。どう判断しますか？",pipeReadStates.empty.choices,[pipeReadStates.empty.answer],"後から書き込まれる可能性を考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-empty"},
+   {...scenario("上限16バイトで、ABCの3バイトが届きました。どう扱いますか？",pipeReadStates.read.choices,[pipeReadStates.read.answer],"上限と、実際の読取りの長さを見ます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-read"},
+   {...scenario("最後の書き口が閉じました。すでに届いたABCが残っているときはどうしますか？",pipeReadStates.eof.choices,[pipeReadStates.eof.answer],"残りの情報と、その次の読取りを順に考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2627,7 +2627,7 @@ PDC-Communication:トピック:CS Core:1a,PDC,PDC-Communication,トピック,CS 
 PDC-Communication:トピック:CS Core:1b,PDC,PDC-Communication,トピック,CS Core,1b,ハードウェア、接続、プロトコル、言語への依存,検証済み,バイト転送、通信グループ、遠隔呼出しを区別し、装置と接続、上位の形式とAPIの選択を確認する。,coverage-pdc-communication.md,10,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:2a,PDC,PDC-Communication,トピック,CS Core,2a,主体間の明示的な通信路,検証済み,西と東の窓口、内容を写す送信と一通の受信を具体化する。,coverage-pdc-communication.md,11,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:2b,PDC,PDC-Communication,トピック,CS Core,2b,ソケット、MPI、RPC 等の API,検証済み,ローカルTCPとJSON-RPCの依頼・応答を照合し、MPIのグループ・ランク・タグを固定模型で操作する。,coverage-pdc-communication.md,12,原典照合結果は監査記録参照
-PDC-Communication:トピック:CS Core:2c,PDC,PDC-Communication,トピック,CS Core,2c,I/O 通信路の API,部分,389でパイプの待機中の読取り、1110で書き口と１バイトの待機・EAGAIN・EOFを模型で比較。実際の I/O API を使う能力は評価しない。,coverage-pdc-communication.md,13,原典照合結果は監査記録参照
+PDC-Communication:トピック:CS Core:2c,PDC,PDC-Communication,トピック,CS Core,2c,I/O 通信路の API,検証済み,パイプの非ブロッキングと読み取り上限、データが残る閉鎖とEOFを比較する。,coverage-pdc-communication.md,13,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3a,PDC,PDC-Communication,トピック,CS Core,3a,共有メモリと異種メモリ間の転送,部分,依頼15・16の共有値と DMA の固定例。複数種の実メモリ間転送は未評価。,coverage-pdc-communication.md,14,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3b,PDC,PDC-Communication,トピック,CS Core,3b,階層・共有範囲・局所性・偽共有,部分,依頼103・104・505でブロックや偽共有を操作。実機の階層・遅延は未評価。,coverage-pdc-communication.md,15,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3c,PDC,PDC-Communication,トピック,CS Core,3c,原子性の限界、一貫性、局所順序,部分,依頼104・508で単一値の無効化と操作順、1002で原子的・非原子的な品物の固定例を比較。一般の原子性や実装は未評価。,coverage-pdc-communication.md,16,原典照合結果は監査記録参照
