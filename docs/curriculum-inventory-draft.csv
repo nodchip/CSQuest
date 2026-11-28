@@ -1223,12 +1223,12 @@ FPL-Constructs:学習成果:Non-core:2,FPL,FPL-Constructs,学習成果,Non-core,
 FPL-Constructs:学習成果:Non-core:3,FPL,FPL-Constructs,学習成果,Non-core,3,他の言語機能との相互作用を論じる,ゲーム内の代替評価を検証済み,例外や継続による片付けと記録の変化、Optionによる次の処理の副作用を比べる。,coverage-fpl-constructs.md,28,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1a,FPL,FPL-Design,トピック,Non-core,1a,言語設計の単純さ,検証済み,同じ組合せを個別に説明する四規則と、独立して説明する二規則を比較する。,coverage-fpl-design.md,9,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1b,FPL,FPL-Design,トピック,Non-core,1b,セキュリティ,検証済み,範囲外の記憶を使わず、所有の移動を検査する設計をRustの診断・実行と照合し、認可と区別する。,coverage-fpl-design.md,10,原典照合結果は監査記録参照
-FPL-Design:トピック:Non-core:1c,FPL,FPL-Design,トピック,Non-core,1c,翻訳の速さ,部分,1223 で翻訳の一時費用と利用回数の架空の固定例を比較。実コンパイラの翻訳時間や言語全体は未評価。,coverage-fpl-design.md,11,原典照合結果は監査記録参照
-FPL-Design:トピック:Non-core:1d,FPL,FPL-Design,トピック,Non-core,1d,生成コードの効率,部分,1223 で同じ結果を返す２候補の翻訳・実行費用を比較。実機の性能、一般の入力や最適化は未評価。,coverage-fpl-design.md,12,原典照合結果は監査記録参照
+FPL-Design:トピック:Non-core:1c,FPL,FPL-Design,トピック,Non-core,1c,翻訳の速さ,検証済み,同じソースと環境で翻訳とリンクを測り、動かす時間と分けて比較する。,coverage-fpl-design.md,11,原典照合結果は監査記録参照
+FPL-Design:トピック:Non-core:1d,FPL,FPL-Design,トピック,Non-core,1d,生成コードの効率,検証済み,同じ出力を確認してから二種類の仕事で実行時間と生成IRを比べる。,coverage-fpl-design.md,12,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1e,FPL,FPL-Design,トピック,Non-core,1e,直交性,検証済み,二つの対象と仕上げを独立して選べる四組を確認する。,coverage-fpl-design.md,13,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1f,FPL,FPL-Design,トピック,Non-core,1f,可読性,検証済み,数だけの記述と、意味と単位を明示した記述を、読む人が得られる情報で比べる。,coverage-fpl-design.md,14,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:1g,FPL,FPL-Design,トピック,Non-core,1g,完全性,検証済み,対象の仕事に必要な一回の操作、入力に応じた反復、条件付きの処理を表せるか照合する。,coverage-fpl-design.md,15,原典照合結果は監査記録参照
-FPL-Design:トピック:Non-core:1h,FPL,FPL-Design,トピック,Non-core,1h,実装戦略,部分,355 は組合せ増加の複雑さに触れる。実装戦略の比較は未評価。,coverage-fpl-design.md,16,原典照合結果は監査記録参照
+FPL-Design:トピック:Non-core:1h,FPL,FPL-Design,トピック,Non-core,1h,実装戦略,検証済み,構造の直接解釈、仮想命令、事前の機械語と実行中の翻訳を、変換する時点と使用する実行器で比べる。,coverage-fpl-design.md,16,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:2,FPL,FPL-Design,トピック,Non-core,2,特定領域・問題に適合する言語設計,部分,1245で薬草と村を指定する配達用命令と細かい操作を比較。言語の独立した設計や一般の評価は未検証。,coverage-fpl-design.md,17,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:3,FPL,FPL-Design,トピック,Non-core,3,言語間の相互運用性,部分,831で共通のバイト順、1184で異なる架空の呼出し規約を比較。実言語間の相互運用や実 ABI は未評価。,coverage-fpl-design.md,18,原典照合結果は監査記録参照
 FPL-Design:トピック:Non-core:4,FPL,FPL-Design,トピック,Non-core,4,言語の移植性,部分,787で機械語の対象と VM の対応を比較。実言語の移植性、実装差や実機は未評価。,coverage-fpl-design.md,19,原典照合結果は監査記録参照

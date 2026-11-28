@@ -1996,3 +1996,6 @@ FPL-Design:トピック:Non-core:1e,workshop-four-design-questions,検証済み,
 FPL-Design:トピック:Non-core:1f,workshop-four-design-questions,検証済み,数だけの記述と、意味と単位を明示した記述を、読む人が得られる情報で比べる。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:1g,workshop-four-design-questions,検証済み,対象の仕事に必要な一回の操作、入力に応じた反復、条件付きの処理を表せるか照合する。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合
 FPL-Design:トピック:Non-core:1b,workshop-checks-at-the-boundary,検証済み,範囲外の記憶を使わず、所有の移動を検査する設計をRustの診断・実行と照合し、認可と区別する。,docs/workshop-checks-at-the-boundary-audit.md,tests/workshop-checks-at-the-boundary.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1c,workshop-language-translation-costs,検証済み,同じソースと環境で翻訳とリンクを測り、動かす時間と分けて比較する。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1d,workshop-language-translation-costs,検証済み,同じ出力を確認してから二種類の仕事で実行時間と生成IRを比べる。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1h,workshop-language-translation-costs,検証済み,構造の直接解釈、仮想命令、事前の機械語と実行中の翻訳を、変換する時点と使用する実行器で比べる。,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,実装時の教材照合

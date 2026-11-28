@@ -1,3 +1,4 @@
+import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
@@ -5492,6 +5493,16 @@ export const newEntrances={
    {...scenario("持ち主の名前をoriginalからmovedへ移しました。どちらから読めますか？",workshopChecksAtTheBoundaryTrials.lifetime.choices,[workshopChecksAtTheBoundaryTrials.lifetime.answer],"複製と移動の違いを考えます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-lifetime"},
    {...scenario("箱について、実行前に調べられるものと、値を受け取った後に調べるものは何ですか？",workshopChecksAtTheBoundaryTrials.validation.choices,[workshopChecksAtTheBoundaryTrials.validation.answer],"所有と、その場で分かる位置や許可を分けます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-validation"},
    {...scenario("安全に値を読める仕組みがあるとき、他にどんな条件を定めますか？",workshopChecksAtTheBoundaryTrials.decisions.choices,[workshopChecksAtTheBoundaryTrials.decisions.answer],"許される使い方と、値がない場合を考えます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-decisions"},
+  ]},
+ 'workshop-language-translation-costs':{region:'workshop',title:"道具を早く作ることと、早く仕事を終えることを比べる",goal:"翻訳の時間と実行の時間を分けて、使い方に合う方式を選ぼう。",person:'lira',
+  endingAlt:"職人が二つの時計で、先に組み立てる時間と動かす時間を測る。",
+  intro:"道具を作る時に時間を使えば、何度も動かす時の手間を減らせる場合があります。同じ答えを出す二つの案で、翻訳と実行に掛かった時間を比べてください。",
+  lesson:"翻訳の速さと生成したコードの効率は、別々に調べます。構造を読んで実行する方法、仮想機械に渡す方法、先に機械語へ翻訳する方法、実行中に一部を翻訳する方法では、費用が発生する時点と使える環境が変わります。",
+  scenarios:[
+   {...scenario("同じ答えの二つの版は、翻訳と実行のどちらに時間が掛かりましたか？",workshopLanguageTranslationCostsTrials.observations.choices,[workshopLanguageTranslationCostsTrials.observations.answer],"測った時間と答えを、列で分けて見ます。"),operationTrial:"fpl-workshop-language-translation-costs-observations"},
+   {...scenario("別の仕事でも、同じくらい実行が早くなりますか？",workshopLanguageTranslationCostsTrials.otherWorkload.choices,[workshopLanguageTranslationCostsTrials.otherWorkload.answer],"別の仕事で測った結果を確認します。"),operationTrial:"fpl-workshop-language-translation-costs-otherWorkload"},
+   {...scenario("翻訳を一度行い、その後1回または10回実行します。合計はどうなりますか？",workshopLanguageTranslationCostsTrials.estimates.choices,[workshopLanguageTranslationCostsTrials.estimates.answer],"一度の翻訳と、繰り返す実行の時間を足します。"),operationTrial:"fpl-workshop-language-translation-costs-estimates"},
+   {...scenario("変換する時点と、実行する形にどんな選び方がありますか？",workshopLanguageTranslationCostsTrials.implementations.choices,[workshopLanguageTranslationCostsTrials.implementations.answer],"実行器、仮想機械、機械語へ進む時点を比べます。"),operationTrial:"fpl-workshop-language-translation-costs-implementations"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
@@ -5193,6 +5194,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-language-translation-costs-observations":{button:'workshop-language-translation-costs-trial',label:"翻訳と実行に掛かる時間を比べる",success:"どちらの時間が変わったか分かりました。",run:workshopLanguageTranslationCostsTrials.observations.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-language-translation-costs-otherWorkload":{button:'workshop-language-translation-costs-trial',label:"仕事と入力をそろえる条件を選ぶ",success:"観察した結果を使える範囲が分かりました。",run:workshopLanguageTranslationCostsTrials.otherWorkload.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-language-translation-costs-estimates":{button:'workshop-language-translation-costs-trial',label:"使う回数に合わせて合計を求める",success:"費用を分けて案を比較できました。",run:workshopLanguageTranslationCostsTrials.estimates.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-language-translation-costs-implementations":{button:'workshop-language-translation-costs-trial',label:"実装方法と実行の形を比べる",success:"どの方式で何が必要か説明できました。",run:workshopLanguageTranslationCostsTrials.implementations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checks-at-the-boundary-bounds":{button:'workshop-checks-at-the-boundary-trial',label:"範囲外の位置を安全に扱う",success:"検査してから値を得られました。",run:workshopChecksAtTheBoundaryTrials.bounds.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checks-at-the-boundary-lifetime":{button:'workshop-checks-at-the-boundary-trial',label:"所有を移した後に使える名前を選ぶ",success:"コンパイルで拒否される場合を確認できました。",run:workshopChecksAtTheBoundaryTrials.lifetime.run,draw:drawNoticeLogicTable},
  "fpl-workshop-checks-at-the-boundary-validation":{button:'workshop-checks-at-the-boundary-trial',label:"検査する時点を決める",success:"言語と実行中の検査を使い分けられました。",run:workshopChecksAtTheBoundaryTrials.validation.run,draw:drawNoticeLogicTable},

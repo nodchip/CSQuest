@@ -1422,3 +1422,6 @@ FPL-Design:topic:non-core:1.e,workshop-four-design-questions,docs/workshop-four-
 FPL-Design:topic:non-core:1.f,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md
 FPL-Design:topic:non-core:1.g,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md
 FPL-Design:topic:non-core:1.b,workshop-checks-at-the-boundary,docs/workshop-checks-at-the-boundary-audit.md,tests/workshop-checks-at-the-boundary.test.js,docs/workshop-checks-at-the-boundary-audit.md
+FPL-Design:topic:non-core:1.c,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
+FPL-Design:topic:non-core:1.d,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
+FPL-Design:topic:non-core:1.h,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
