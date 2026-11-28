@@ -1673,8 +1673,8 @@ GIT-Image:トピック:KA Core:4a,GIT,GIT-Image,トピック,KA Core,4a,ノイ�
 GIT-Image:トピック:KA Core:4b,GIT,GIT-Image,トピック,KA Core,4b,インペインティング等の補完,検証済み,既知の境界と欠損マスク、離散ポアソン方程式の反復と勾配による補完を比較する,coverage-git-image.md,24,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:4c,GIT,GIT-Image,トピック,KA Core,4c,Wiener フィルタ,検証済み,実数の一周波数でぼけと雑音を含む最小二乗の倍率を計算し、単純な逆フィルタと比べる,coverage-git-image.md,25,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5,GIT,GIT-Image,トピック,KA Core,5,画像の符号化,部分,110・175・221・811〜813の固定例。実画像の符号化、一般の変換や耐性は未評価。,coverage-git-image.md,26,原典照合結果は監査記録参照・親子重複候補
-GIT-Image:トピック:KA Core:5a,GIT,GIT-Image,トピック,KA Core,5a,冗長性,部分,811で一様な画素から模様の係数が０となる固定例を比較。一般の冗長性や符号化は未評価。,coverage-git-image.md,27,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:5b,GIT,GIT-Image,トピック,KA Core,5b,圧縮,部分,110で一般のハフマン符号、811で２×２の DCT と量子化、812で差分と連長の固定例。画像ファイルの符号化・実際の圧縮率は未評価。,coverage-git-image.md,28,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:5a,GIT,GIT-Image,トピック,KA Core,5a,冗長性,検証済み,色の並びと頻度を分け、連長や頻出値の圧縮に使える性質を判断する,coverage-git-image.md,27,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:5b,GIT,GIT-Image,トピック,KA Core,5b,圧縮,検証済み,接頭語の重ならないハフマン符号の長さを数え、固定長とメタデータ込みの費用を比べる,coverage-git-image.md,28,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5c,GIT,GIT-Image,トピック,KA Core,5c,DCT・ウェーブレット・フーリエ変換,部分,175・808で離散フーリエ変換、811で２×２画像の DCT と４画素列の２段階 Haar 変換。一般の画像や他のウェーブレットは未評価。,coverage-git-image.md,29,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5d,GIT,GIT-Image,トピック,KA Core,5d,ナイキストの定理,部分,221で標本化の固定例、724で１行の縞の間引きと平均を比較。一般の標本化定理や２次元画像全体は未評価。,coverage-git-image.md,30,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5e,GIT,GIT-Image,トピック,KA Core,5e,透かし,部分,813で最下位ビットの印、１画素の変更、量子化、別画像への同じ印を比較。一般の方式・耐性・実画像は未評価。,coverage-git-image.md,31,原典照合結果は監査記録参照

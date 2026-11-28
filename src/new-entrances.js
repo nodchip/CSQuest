@@ -1,3 +1,4 @@
+import {imageRedundancyPacking} from "./workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook.js";
 import {repairMosaicBoundary} from "./workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem.js";
 import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
 import {wovenFrequencyBands} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
@@ -11794,6 +11795,14 @@ export const newEntrances={
    {...scenario("図で補完の回数を選べます。どこを更新して、いくつに近づけますか？",repairMosaicBoundary.solve.choices,[repairMosaicBoundary.solve.answer],"中央９マスが欠けた７×７画像。端の濃淡はそのまま"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-solve"},
    {...scenario("周囲の平均と勾配を使うポアソン補完はどのようにつながりますか？",repairMosaicBoundary.poisson.choices,[repairMosaicBoundary.poisson.answer],"別の模様では、隣の明るさの差を手がかりにしたい"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-poisson"},
    {...scenario("元の見本を使って結果をどう確かめ、実物の欠けをどう扱いますか？",repairMosaicBoundary.verify.choices,[repairMosaicBoundary.verify.answer],"補完後の記録。今回は欠ける前の見本が分かる"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-verify"},
+  ]},
+ 'workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook':{region:'workshop',title:"繰り返す色をまとめ、絵の記録を何ビット減らせるか調べよう",goal:"連続した色と、よく出る色の記録を短くして、増える情報も含めて比べます。",person:'lira',
+  endingAlt:"繰り返す色の数を数え、短い札に置き換えている工房",
+  intro:"工房の模様を遠い地域へ届けるため、同じ色の繰り返しや出る色の多さを使って記録を短くします。",
+  lesson:"画像の冗長性には、近くの画素が同じ値になる、特定の色や変化がよく出るなどがあります。連長は同じ値と回数をまとめ、ハフマン符号はよく出る値へ短い符号を割り当てます。元の値を戻せる符号化と、値を丸めて情報を減らす処理を区別し、対応表の費用も調べます。",
+  scenarios:[
+   {...scenario("同じ色が続く二つの列で、回数を使う方法はいつ短くなりますか？",imageRedundancyPacking.runs.choices,[imageRedundancyPacking.runs.answer],"並んだ８画素。色はＡ、Ｂ、Ｃ、Ｄの４種類"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-runs"},
+   {...scenario("色の回数と符号の長さを掛け合わせると、本体は何ビットですか？",imageRedundancyPacking.huffman.choices,[imageRedundancyPacking.huffman.answer],"色の頻度から短い符号を作る"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-huffman"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
