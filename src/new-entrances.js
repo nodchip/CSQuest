@@ -1,3 +1,4 @@
+import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
 import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
@@ -7593,6 +7594,15 @@ export const newEntrances={
    {...scenario("ページに収まっても、札の範囲から出る時はどうしますか？",wholeRecordBeforeMoving.guard.choices,[wholeRecordBeforeMoving.guard.answer],"使える最後の位置と、移す個数を見ます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-guard"},
    {...scenario("別の担当に、どんな札を渡しますか？",wholeRecordBeforeMoving.tag.choices,[wholeRecordBeforeMoving.tag.answer],"札が有効か、必要な範囲と操作かを確かめます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-tag"},
    {...scenario("範囲付きの命令を使っても、どんな点を確認し続けますか？",wholeRecordBeforeMoving.limits.choices,[wholeRecordBeforeMoving.limits.answer],"許可された範囲と、実際に使うべき値の違いを見ます。"),operationTrial:"fpl-workshop-measure-the-whole-record-before-moving-it-limits"},
+  ]},
+ 'workshop-keep-the-quiet-work-on-a-separate-bench':{region:'workshop',title:"機密の仕事を分けて運べるようになりました",goal:"工房の計算機が内部で共有するものを調べ、保護と締切の両方を満たす案を選ぼう。",person:'lira',
+  endingAlt:"工房の職人が間仕切りのある二台の計算台と、承認した交換部品を確かめている。",
+  intro:"同じ道具で、公開する計算と、工房だけに残す計算を始めます。結果が合うかに加え、内部の道具をどこまで共用するか調べましょう。",
+  lesson:"計算機は、予測や小さな記憶などの内部の仕組みで処理を速めます。違う信頼範囲の作業で資源を共有する場合は、機器とOSの更新、提供元が示す保護設定、作業場所の分離を組み合わせます。対策の範囲と普段の仕事への影響を確認します。",
+  scenarios:[
+   {...scenario("計算結果が正しくても、どんな共用を調べますか？",quietWorkSeparateBench.layers.choices,[quietWorkSeparateBench.layers.answer],"命令の結果と、その結果を速く作る内部の仕組みを分けます。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-layers"},
+   {...scenario("新版と作業場所の分離が必要で、95%が12 ms以内に終わるのはどれですか？",quietWorkSeparateBench.policy.choices,[quietWorkSeparateBench.policy.answer],"三つがそろう行を探します。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-policy"},
+   {...scenario("使い始めた後も同じ保護を保つには、何を確認しますか？",quietWorkSeparateBench.evidence.choices,[quietWorkSeparateBench.evidence.answer],"更新だけでなく、設定、配置と通常の仕事も見ます。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-evidence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

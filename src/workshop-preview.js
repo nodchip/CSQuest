@@ -1,3 +1,4 @@
+import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
 import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
@@ -5384,6 +5385,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-layers":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"計算の内側と外側で確認する",success:"異なる仕事の間で共有する資源を考えられました。",run:quietWorkSeparateBench.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-policy":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"保護の条件と締切を照合する",success:"今回の条件を同時に満たせました。",run:quietWorkSeparateBench.policy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-evidence":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"工房の点検で使う証拠を選ぶ",success:"新しい装置でも保護を確認し直せるようになりました。",run:quietWorkSeparateBench.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-whole-record-before-moving-it-fit":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"札束全体と許された範囲を照合する",success:"許された範囲と操作を確かめました。",run:wholeRecordBeforeMoving.fit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-whole-record-before-moving-it-guard":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"ページと札の二つの範囲を比べる",success:"余分な場所を読む前に、止める条件を選べました。",run:wholeRecordBeforeMoving.guard.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-the-whole-record-before-moving-it-tag":{button:'workshop-measure-the-whole-record-before-moving-it-trial',label:"有効な札と絞った権限を比べる",success:"必要な範囲だけを別の担当へ渡せました。",run:wholeRecordBeforeMoving.tag.run,draw:drawNoticeLogicTable},
