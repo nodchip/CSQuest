@@ -1,3 +1,4 @@
+import {mobileOfflinePatterns} from "./workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice.js";
 import {nativeAndCrossPlatformMobile} from "./workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work.js";
 import {mobileApiNetworkConstraints} from "./workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js";
 import {mobileUiAndSecurityLimits} from "./workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions.js";
@@ -14611,6 +14612,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("両方の端末で画面を共有し、片方だけの機能も使いたい場合に何を調べますか？",nativeAndCrossPlatformMobile.observe.choices,[nativeAndCrossPlatformMobile.observe.answer],"二つの作り方"),operationTrial:"fpl-workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-observe"},
    {...scenario("常に使う通知が一つの端末で遅いと分かりました。どう決めますか？",nativeAndCrossPlatformMobile.review.choices,[nativeAndCrossPlatformMobile.review.answer],"機能と観測"),operationTrial:"fpl-workshop-evaluate-native-and-shared-mobile-development-for-ordinary-and-device-specific-work-review"},
+  ]},
+ 'workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice':{region:'workshop',title:"端末を閉じて開き直しても、確認した時刻と途中の操作を区別しよう",goal:"画面の状態、記録を扱う部品、送ったかどうかを分けて決めます。",person:'lira',
+  endingAlt:"旅人は端末を開いて東の便を選び、その途中で別の画面へ移りました。通信が止まり、最後に確認した案内だけが保存されています。",
+  intro:"旅人は端末を開いて東の便を選び、その途中で別の画面へ移りました。通信が止まり、最後に確認した案内だけが保存されています。",
+  lesson:"モバイルでは表示する状態と、記録を取得・保存する仕事を分けます。端末のアプリと Web は、通知、保管、通信断や再開の条件を実際の構成に合わせて確かめます。",
+  scenarios:[
+   {...scenario("画面を作る仕事と、時刻を調べて保つ仕事をどこに置きますか？",mobileOfflinePatterns.observe.choices,[mobileOfflinePatterns.observe.answer],"責任を分ける"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-observe"},
+   {...scenario("端末のアプリとブラウザーの案内を両方用意する時、何を同じと考えてよいですか？",mobileOfflinePatterns.review.choices,[mobileOfflinePatterns.review.answer],"配布方法と実際の体験"),operationTrial:"fpl-workshop-separate-screen-state-and-persistent-repository-data-in-a-mobile-notice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
