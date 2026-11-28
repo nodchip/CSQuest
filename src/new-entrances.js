@@ -1,3 +1,4 @@
+import {tripApiDataStructuresAndPersistentIndex} from "./workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.js";
 import {designModelsForFerryReservations} from "./workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation.js";
 import {apiActionableErrorsAndReliableRecovery} from "./workshop-choose-clear-errors-and-recover-internally-when-the-contract-allows-it.js";
 import {extendReservationApiWithCompatibility} from "./workshop-extend-a-reservation-api-without-changing-older-callers.js";
@@ -13077,6 +13078,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("図によって何を伝え、どの情報を別の図にしますか？",designModelsForFerryReservations.observe.choices,[designModelsForFerryReservations.observe.answer],"図が表すこと"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-observe"},
    {...scenario("説明された便と予約の関係を、どの部品と数で表せますか？",designModelsForFerryReservations.review.choices,[designModelsForFerryReservations.review.answer],"説明からクラスの部品を選ぶ"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-review"},
+  ]},
+ 'workshop-choose-data-structures-and-a-storage-index-for-a-trip-api':{region:'workshop',title:"便を番号で探したり、東門の便を時刻順に並べたりできる記録を設計しよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房は四つの便を保存します。番号で一つ読む場合と、門を指定して出発時刻順に読む場合を調べます。",
+  intro:"工房は四つの便を保存します。番号で一つ読む場合と、門を指定して出発時刻順に読む場合を調べます。",
+  lesson:"APIが必要とする検索、並べ方、更新を考えてデータ構造と保存方法を決めます。索引は問い合わせの道筋を変えられます。保存後に読み直せること、同じ結果が出ること、更新や性能の費用を分けて調べます。",
+  scenarios:[
+   {...scenario("二つの呼び出しを用意するにはどんな記録と索引を使いますか？",tripApiDataStructuresAndPersistentIndex.observe.choices,[tripApiDataStructuresAndPersistentIndex.observe.answer],"APIで使う二つの読み方"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-observe"},
+   {...scenario("SQLiteで出た計画と、閉じて開き直した結果から何が分かりますか？",tripApiDataStructuresAndPersistentIndex.review.choices,[tripApiDataStructuresAndPersistentIndex.review.answer],"SQLiteの短い記録で比較"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
