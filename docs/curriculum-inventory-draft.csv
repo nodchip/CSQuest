@@ -3025,10 +3025,10 @@ SE-Validation:トピック:CS Core:4c,SE,SE-Validation,トピック,CS Core,4c,�
 SE-Validation:トピック:CS Core:4d,SE,SE-Validation,トピック,CS Core,4d,システム試験,検証済み,組み上げた画面から保存・再開までの条件を選ぶ,coverage-se-validation.md,20,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:5,SE,SE-Validation,トピック,CS Core,5,試験と製品コードのスタイル,検証済み,DAMPとDRYを意図、見える期待、変更する知識で比較,coverage-se-validation.md,21,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6a,SE,SE-Validation,トピック,KA Core,6a,仕様等から試験を生成,検証済み,状態モデルの遷移、境界と同じ受付の３種類からケースを構成,coverage-se-validation.md,22,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:6b-i,SE,SE-Validation,トピック,KA Core,6b-i,テストマトリクス,部分,801 の４環境×２操作。実計画は未評価,coverage-se-validation.md,23,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:6b-i,SE,SE-Validation,トピック,KA Core,6b-i,テストマトリクス,検証済み,新規・再開、残席、操作環境を組み合わせ、未実施を区別,coverage-se-validation.md,23,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6b-ii,SE,SE-Validation,トピック,KA Core,6b-ii,コードカバレッジ,部分,251 の固定判定。一般の網羅は未評価,coverage-se-validation.md,24,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:6b-iii,SE,SE-Validation,トピック,KA Core,6b-iii,実行環境のカバレッジ,部分,801 の架空４環境。実機・ブラウザは未評価,coverage-se-validation.md,25,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:6c,SE,SE-Validation,トピック,KA Core,6c,テストデータと入力,部分,23 の固定入力,coverage-se-validation.md,26,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:6c,SE,SE-Validation,トピック,KA Core,6c,テストデータと入力,検証済み,空き、境界、拒否、旧記録の架空データと期待を選ぶ,coverage-se-validation.md,26,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7a,SE,SE-Validation,トピック,KA Core,7a,テスト駆動開発,部分,245 の固定例,coverage-se-validation.md,27,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7b,SE,SE-Validation,トピック,KA Core,7b,オブジェクト指向・モック・依存性注入,部分,246 の代役。一般の OO と依存性注入は未評価,coverage-se-validation.md,28,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:7c,SE,SE-Validation,トピック,KA Core,7c,ブラックボックスとホワイトボックス,部分,依頼1047で仕様の境界と単一判定の分岐を比較し、欠陥の修理と再試験を行う固定模型。一般的な手法や実際のコードの検査は未網羅。,coverage-se-validation.md,29,原典照合結果は監査記録参照
@@ -3069,7 +3069,7 @@ SE-Validation:学習成果:CS Core:2,SE,SE-Validation,学習成果,CS Core,2,検
 SE-Validation:学習成果:CS Core:3,SE,SE-Validation,学習成果,CS Core,3,試験の異なる目的を説明,ゲーム内の代替評価を検証済み,５つの異なる観測と基準を分類し根拠を選ぶ,coverage-se-validation.md,83,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:4,SE,SE-Validation,学習成果,CS Core,4,回帰、単体、統合、システム、受入の各試験を比較,ゲーム内の代替評価を検証済み,５種類と試験の目的、レベルと回帰の関係を確認,coverage-se-validation.md,84,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:5,SE,SE-Validation,学習成果,KA Core,5,試験計画とケース生成の技法を説明,ゲーム内の代替評価を検証済み,状態の変化、境界と期待を一緒に選ぶ,coverage-se-validation.md,85,原典照合結果は監査記録参照
-SE-Validation:学習成果:KA Core:6,SE,SE-Validation,学習成果,KA Core,6,中規模コードの試験計画と入力を作成,部分,801 の固定候補を選ぶ代替体験。中規模コードや試験データの作成は未評価。,coverage-se-validation.md,86,原典照合結果は監査記録参照
+SE-Validation:学習成果:KA Core:6,SE,SE-Validation,学習成果,KA Core,6,中規模コードの試験計画と入力を作成,ゲーム内の代替評価を検証済み,連携する３部品の固定マトリクスと試験データを組み立てる,coverage-se-validation.md,86,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:7,SE,SE-Validation,学習成果,KA Core,7,中規模コードの試験計画を実行,未照合,未着手,coverage-se-validation.md,87,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:8,SE,SE-Validation,学習成果,KA Core,8,TDD と自動試験の役割を説明,部分,245で失敗・修正・再試験・整理を操作。実際の自動試験の作成や自由な説明は未評価。,coverage-se-validation.md,88,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:9,SE,SE-Validation,学習成果,KA Core,9,オブジェクト指向の試験の課題を議論,部分,1261で継承した操作から種類ごとに異なる問い合わせを試し、容量の境界を再試験。一般のクラス階層や自由な議論は未評価。,coverage-se-validation.md,89,原典照合結果は監査記録参照

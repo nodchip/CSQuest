@@ -1,3 +1,4 @@
+import {reservationTestMatrixAndDataGeneration} from "./workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data.js";
 import {generateTestsFromReservationModel} from "./workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries.js";
 import {chooseTestingLevelsForFerryReservations} from "./workshop-choose-unit-integration-system-acceptance-and-regression-testing.js";
 import {conformancePerformanceAndSecurityTestObjectives} from "./workshop-select-different-tests-for-contracts-speed-and-authorized-access.js";
@@ -13293,6 +13294,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("状態の表から、どのような入力と結果を試しますか？",generateTestsFromReservationModel.observe.choices,[generateTestsFromReservationModel.observe.answer],"受付のモデル"),operationTrial:"fpl-workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries-observe"},
    {...scenario("入力ごとの境界と結果を、どの試験に追加しますか？",generateTestsFromReservationModel.review.choices,[generateTestsFromReservationModel.review.answer],"入力の規則から作る例"),operationTrial:"fpl-workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries-review"},
+  ]},
+ 'workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data':{region:'workshop',title:"新規と保存・再開を掛け合わせて、試験用の予約を選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房では受付画面、正式な記録、保存と再開を連携させます。異なる条件を組み合わせ、試す理由を決めます。",
+  intro:"工房では受付画面、正式な記録、保存と再開を連携させます。異なる条件を組み合わせ、試す理由を決めます。",
+  lesson:"試験の計画には環境、操作や入力の組合せ、優先順位、結果を表す条件を記録します。規則の内側と境界、拒否、以前の記録を使う経路に合うデータを用意して試します。",
+  scenarios:[
+   {...scenario("新規・再開、入力や環境にどのような行と列を作りますか？",reservationTestMatrixAndDataGeneration.observe.choices,[reservationTestMatrixAndDataGeneration.observe.answer],"試験の計画として並べる条件"),operationTrial:"fpl-workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data-observe"},
+   {...scenario("具体的な初期状態、入力と期待をどう選びますか？",reservationTestMatrixAndDataGeneration.review.choices,[reservationTestMatrixAndDataGeneration.review.answer],"試験用のデータを用意"),operationTrial:"fpl-workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
