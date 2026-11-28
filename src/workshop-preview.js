@@ -1,3 +1,4 @@
+import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
@@ -5192,6 +5193,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-checks-at-the-boundary-bounds":{button:'workshop-checks-at-the-boundary-trial',label:"範囲外の位置を安全に扱う",success:"検査してから値を得られました。",run:workshopChecksAtTheBoundaryTrials.bounds.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-checks-at-the-boundary-lifetime":{button:'workshop-checks-at-the-boundary-trial',label:"所有を移した後に使える名前を選ぶ",success:"コンパイルで拒否される場合を確認できました。",run:workshopChecksAtTheBoundaryTrials.lifetime.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-checks-at-the-boundary-validation":{button:'workshop-checks-at-the-boundary-trial',label:"検査する時点を決める",success:"言語と実行中の検査を使い分けられました。",run:workshopChecksAtTheBoundaryTrials.validation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-checks-at-the-boundary-decisions":{button:'workshop-checks-at-the-boundary-trial',label:"設計の効果と残る仕様を選ぶ",success:"言語で確かめる範囲を説明できました。",run:workshopChecksAtTheBoundaryTrials.decisions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-design-questions-simplicity":{button:'workshop-four-design-questions-trial',label:"必要な規則を少なくまとめる",success:"組合せの意味を保って規則を少なくできました。",run:workshopFourDesignQuestionsTrials.simplicity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-design-questions-orthogonality":{button:'workshop-four-design-questions-trial',label:"独立して使える組を確かめる",success:"四つの組が使えると確認できました。",run:workshopFourDesignQuestionsTrials.orthogonality.run,draw:drawNoticeLogicTable},
  "fpl-workshop-four-design-questions-readability":{button:'workshop-four-design-questions-trial',label:"読む人が意味を取れる書き方を選ぶ",success:"値の意味が伝わる書き方を選べました。",run:workshopFourDesignQuestionsTrials.readability.run,draw:drawNoticeLogicTable},

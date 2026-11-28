@@ -1,3 +1,4 @@
+import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
 import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
@@ -5481,6 +5482,16 @@ export const newEntrances={
    {...scenario("対象と仕上げの選び方は、互いに影響する必要がありますか？",workshopFourDesignQuestionsTrials.orthogonality.choices,[workshopFourDesignQuestionsTrials.orthogonality.answer],"同じ対象で、二つの仕上げを両方選べるかを見ます。"),operationTrial:"fpl-workshop-four-design-questions-orthogonality"},
    {...scenario("待つ値の5が何を表すか、札だけでどう伝えますか？",workshopFourDesignQuestionsTrials.readability.choices,[workshopFourDesignQuestionsTrials.readability.answer],"名前と単位が読み取れるかを比べます。"),operationTrial:"fpl-workshop-four-design-questions-readability"},
    {...scenario("件数があとから決まり、破損を飛ばします。用意した規則で必要なことを表せるか調べます。",workshopFourDesignQuestionsTrials.completeness.choices,[workshopFourDesignQuestionsTrials.completeness.answer],"一回の操作以外に、反復と条件が必要かを考えます。"),operationTrial:"fpl-workshop-four-design-questions-completeness"},
+  ]},
+ 'workshop-checks-at-the-boundary':{region:'workshop',title:"箱を使えると判断する条件を決める",goal:"箱の位置、持ち主、使う人の許可を別々に確かめよう。",person:'lira',
+  endingAlt:"職人が箱と部品の形を調べ、枠に合う場所だけを使う。",
+  intro:"二つの値が入った箱があります。指定された位置があるか、箱を渡した後も古い名前で使えるかを、道具の仕組みで確かめます。箱を使ってよい人を決める約束も比べましょう。",
+  lesson:"セキュリティに関わる言語設計では、実行前に拒む誤りや、値を受け取ってから検査する条件を考えます。Rustの所有の規則は移した後の使用を拒み、getは範囲外を値なしで知らせます。誰が何を行えるかは使う側でも定めます。",
+  scenarios:[
+   {...scenario("二つの値を持つ箱で、0から数えた位置2を指定しました。何を返しますか？",workshopChecksAtTheBoundaryTrials.bounds.choices,[workshopChecksAtTheBoundaryTrials.bounds.answer],"位置0、1、2を比べます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-bounds"},
+   {...scenario("持ち主の名前をoriginalからmovedへ移しました。どちらから読めますか？",workshopChecksAtTheBoundaryTrials.lifetime.choices,[workshopChecksAtTheBoundaryTrials.lifetime.answer],"複製と移動の違いを考えます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-lifetime"},
+   {...scenario("箱について、実行前に調べられるものと、値を受け取った後に調べるものは何ですか？",workshopChecksAtTheBoundaryTrials.validation.choices,[workshopChecksAtTheBoundaryTrials.validation.answer],"所有と、その場で分かる位置や許可を分けます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-validation"},
+   {...scenario("安全に値を読める仕組みがあるとき、他にどんな条件を定めますか？",workshopChecksAtTheBoundaryTrials.decisions.choices,[workshopChecksAtTheBoundaryTrials.decisions.answer],"許される使い方と、値がない場合を考えます。"),operationTrial:"fpl-workshop-checks-at-the-boundary-decisions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
