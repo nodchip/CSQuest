@@ -1,3 +1,4 @@
+import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
 import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
 import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
@@ -10415,6 +10416,15 @@ export const newEntrances={
    {...scenario("どの仕事に生成した文章を使いますか？",LanguageDraftLimits.purpose.choices,[LanguageDraftLimits.purpose.answer],"大きな言語モデルに書庫の文を渡す"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-purpose"},
    {...scenario("元の条件を保つには、要約をどう直しますか？",LanguageDraftLimits.verify.choices,[LanguageDraftLimits.verify.answer],"要約と台帳を突き合わせる"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-verify"},
    {...scenario("言葉と絵で、どの失敗をどう確かめますか？",LanguageDraftLimits.compare.choices,[LanguageDraftLimits.compare.answer],"同じ失敗でも用途への影響が違う"),operationTrial:"fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-compare"},
+  ]},
+ 'workshop-use-only-the-records-needed-and-protect-the-training-data':{region:'workshop',title:"使う記録を絞り、学習後の情報の扱いを確かめた",goal:"目的に必要な記録だけを選び、出力と削除の範囲も確認してください。",person:'lira',
+  endingAlt:"個人が分かる記録を保管し、必要な件数だけを別の台帳に移す書庫の係",
+  intro:"評議会の集計に相談記録を使いたいという申し出がありました。元の記録や学習済みの模型をどこまで見せられるか考えます。",
+  lesson:"学習データは目的に要る範囲を決めて集めます。元の記録を守ることに加え、出力に個人の情報が現れないかを調べ、削除がどのコピーや学習済みのものまで及ぶかを説明します。",
+  scenarios:[
+   {...scenario("件数の予測に必要な記録はどこまでですか？",CouncilTrainingDataPrivacy.purpose.choices,[CouncilTrainingDataPrivacy.purpose.answer],"相談の記録を学習に使うか考える"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-purpose"},
+   {...scenario("モデルを共有する前に何を確かめますか？",CouncilTrainingDataPrivacy.release.choices,[CouncilTrainingDataPrivacy.release.answer],"モデルを外に渡す前に確かめる"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-release"},
+   {...scenario("元の資料を削除した後、別に何を確認しますか？",CouncilTrainingDataPrivacy.timing.choices,[CouncilTrainingDataPrivacy.timing.answer],"記録を外したいという連絡を受けた"),operationTrial:"fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-timing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

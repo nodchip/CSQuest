@@ -1,3 +1,4 @@
+import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
 import {LanguageDraftLimits} from "./workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail.js";
 import {ImageDraftLimits} from "./workshop-use-an-image-generator-for-a-draft-and-check-relationships.js";
 import {ReviewableSupportScore} from "./workshop-trace-a-candidate-score-and-know-what-its-explanation-proves.js";
@@ -5663,6 +5664,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-purpose":{button:'workshop-use-only-the-records-needed-and-protect-the-training-data-trial',label:"この判断を試す",success:"何を予測するかに合わせて必要な範囲を選びます。異なる項目の組み合わせで誰か分かる場合も調べます。",run:CouncilTrainingDataPrivacy.purpose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-release":{button:'workshop-use-only-the-records-needed-and-protect-the-training-data-trial',label:"この判断を試す",success:"一部の言語モデルを扱った公開研究は、学習資料の一部に由来する内容がモデルの出力に現れ得ると示しました。公開前に用途と出力を確かめます。",run:CouncilTrainingDataPrivacy.release.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-only-the-records-needed-and-protect-the-training-data-timing":{button:'workshop-use-only-the-records-needed-and-protect-the-training-data-trial',label:"この判断を試す",success:"コピー、派生資料、学習済みの重みでは保存と削除の意味が違います。確認した範囲を本人に説明します。",run:CouncilTrainingDataPrivacy.timing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-purpose":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"公開された大規模言語モデルは、長い文を受け取り、用途に応じた文を生成できます。事実の確認には元の資料が必要です。",run:LanguageDraftLimits.purpose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-verify":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"主語が合っていても、曜日の変更、時刻の付け足し、否定の取りこぼしがあります。原本にない情報は未確認と伝えます。",run:LanguageDraftLimits.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-compare":{button:'workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail-trial',label:"この判断を試す",success:"言葉と画像で出力の形は違います。用途ごとの失敗を想定し、原本や指定と一つずつ照合できます。",run:LanguageDraftLimits.compare.run,draw:drawNoticeLogicTable},
