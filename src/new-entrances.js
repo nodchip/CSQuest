@@ -1,3 +1,4 @@
+import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
 import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
 import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
 import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
@@ -15369,6 +15370,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("灯りの操作が終わって分からないことと、戻る操作を見つけられないことは、それぞれどんな問題ですか？",runGameUsabilityReview.observe.choices,[runGameUsabilityReview.observe.answer],"評価の観点"),operationTrial:"fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-observe"},
    {...scenario("残り手数の表示と、遊びから戻る操作を加えました。どの試験を行いますか？",runGameUsabilityReview.review.choices,[runGameUsabilityReview.review.answer],"修正後の試験"),operationTrial:"fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-review"},
+  ]},
+ 'workshop-give-a-lantern-game-visual-auditory-and-input-alternatives':{region:'workshop',title:"音・色・すばやい操作のどれかが使えなくても、遊べるようにしよう",goal:"どの合図をどんな形で置き換えられるか、同じ用事で試します。",person:'lira',
+  endingAlt:"灯りのゲームでは、赤と緑で印を分け、鐘の向きで次に見る所を知らせます。色や音を頼りにしにくい時や、すばやく連打できない時も遊べるようにします。",
+  intro:"灯りのゲームでは、赤と緑で印を分け、鐘の向きで次に見る所を知らせます。色や音を頼りにしにくい時や、すばやく連打できない時も遊べるようにします。",
+  lesson:"ゲームのアクセシビリティでは、色や音だけの手がかりを複数の方法で伝え、操作の条件を変えられるようにします。音なし、読み上げや異なる操作でも同じ用事を試します。",
+  scenarios:[
+   {...scenario("灯りの緑と赤、左から来る鐘、連打の合図をどう変えますか？",designAccessibleLanternGame.observe.choices,[designAccessibleLanternGame.observe.answer],"頼る情報が違う条件"),operationTrial:"fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-observe"},
+   {...scenario("直した案をどう評価しますか？",designAccessibleLanternGame.review.choices,[designAccessibleLanternGame.review.answer],"同じ用事を試す"),operationTrial:"fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
