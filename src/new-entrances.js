@@ -1,3 +1,4 @@
+import {WorkshopVectorFieldViews} from "./workshop-read-vector-fields-and-identify-visualization-applications.js";
 import {WorkshopVolumeRendering} from "./workshop-combine-what-you-see-through-the-front-and-back-of-a-volume.js";
 import {WorkshopScalarField} from "./workshop-display-a-scalar-field-and-find-where-it-crosses-one-value.js";
 import {WorkshopGeospatialValues} from "./workshop-choose-a-map-projection-and-a-rate-that-matches-the-question.js";
@@ -10906,6 +10907,15 @@ export const newEntrances={
    {...scenario("中の値をどんな色と不透明度で表示しますか？",WorkshopVolumeRendering.transfer.choices,[WorkshopVolumeRendering.transfer.answer],"結晶の中の値を色と見え方に変える"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-transfer"},
    {...scenario("赤、青、背景はそれぞれどれだけ見えますか？",WorkshopVolumeRendering.composite.choices,[WorkshopVolumeRendering.composite.answer],"手前の赤と奥の青を一緒に見る"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-composite"},
    {...scenario("細い層を描く点をどう選びますか？",WorkshopVolumeRendering.samples.choices,[WorkshopVolumeRendering.samples.answer],"視線の途中に細い層がある"),operationTrial:"fpl-workshop-combine-what-you-see-through-the-front-and-back-of-a-volume-samples"},
+  ]},
+ 'workshop-read-vector-fields-and-identify-visualization-applications':{region:'workshop',title:"風の向きをつないで流れを調べた",goal:"風と粒の動きの図を読み、別分野の記録にはどんな図が向くか選んでください。",person:'lira',
+  endingAlt:"観測の矢印をつないだ道と、粒が描く円を比べる水辺の観測係",
+  intro:"工房の風の記録には、場所ごとの速さと向きがあります。矢印で風を見て、小さな粒をどんな道で運ぶか試します。",
+  lesson:"ベクトル場の矢印は場所ごとの向きと大きさを表します。向きをたどる線で流れを見られますが、刻み方で近似の結果が変わります。見る目的ごとにデータと図の対応を選びます。",
+  scenarios:[
+   {...scenario("観測点ごとの風をどう表しますか？",WorkshopVectorFieldViews.arrows.choices,[WorkshopVectorFieldViews.arrows.answer],"風の測定を矢印で示す"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-arrows"},
+   {...scenario("向きから二刻後の粒をどこに描きますか？",WorkshopVectorFieldViews.stream.choices,[WorkshopVectorFieldViews.stream.answer],"向きに沿って、粒の通り道を近似する"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-stream"},
+   {...scenario("五種類の資料と欲しい答えに、どんな図を使いますか？",WorkshopVectorFieldViews.uses.choices,[WorkshopVectorFieldViews.uses.answer],"研究と暮らしの図を選ぶ"),operationTrial:"fpl-workshop-read-vector-fields-and-identify-visualization-applications-uses"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
