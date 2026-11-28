@@ -2107,7 +2107,7 @@ HCI-SEP:学習成果:Non-core:4,HCI,HCI-SEP,学習成果,Non-core,4,VR・AR・MR
 HCI-User:トピック:CS Core:1,HCI,HCI-User,トピック,CS Core,1,利用者中心の設計・評価方法,部分,ニーズ発見・形成的調査・面接・質問紙・試験の固定例は子を参照。実調査は未評価。,coverage-hci-user.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:CS Core:1a,HCI,HCI-User,トピック,CS Core,1a,設計者自身と利用者の違い,検証済み,設計者だけで使った条件と、通信・時刻・荷物が異なる利用場面を照合する,coverage-hci-user.md,10,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1b,HCI,HCI-User,トピック,CS Core,1b,利用者のニーズ発見,検証済み,利用者の目的と観察された障壁を区別し、実際の場面に文脈を置いて判断する,coverage-hci-user.md,11,原典照合結果は監査記録参照
-HCI-User:トピック:CS Core:1c,HCI,HCI-User,トピック,CS Core,1c,形成的な調査,部分,188で設計前の声と場面確認を操作。実調査の設計・実施は未評価。,coverage-hci-user.md,12,原典照合結果は監査記録参照
+HCI-User:トピック:CS Core:1c,HCI,HCI-User,トピック,CS Core,1c,形成的な調査,検証済み,初期の案と途中の試作を観察し、作り直しと比較に使う,coverage-hci-user.md,12,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1d,HCI,HCI-User,トピック,CS Core,1d,面接,部分,188で経験を詳しく知る方法として選択。実面接は行わない。,coverage-hci-user.md,13,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1e,HCI,HCI-User,トピック,CS Core,1e,質問紙調査,部分,960で質問文の誘導・二重質問・選択肢と、２種類の招待・無回答を比較。実際の調査設計・実施と一般化は未評価。,coverage-hci-user.md,14,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1f,HCI,HCI-User,トピック,CS Core,1f,ユーザビリティ試験,部分,188で時刻探しの試作品の試用を選択。実際の参加者による試験は未評価。,coverage-hci-user.md,15,原典照合結果は監査記録参照
@@ -2140,7 +2140,7 @@ HCI-User:トピック:KA Core:5e,HCI,HCI-User,トピック,KA Core,5e,オンラ�
 HCI-User:トピック:KA Core:5f,HCI,HCI-User,トピック,KA Core,5f,社会的調整とオンライン共同体,部分,1209 で架空の掲示板への相談、限定共有、確認と再確認をたどる。実際の運営や対応の妥当性は未評価。,coverage-hci-user.md,42,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5g,HCI,HCI-User,トピック,KA Core,5g,アバター・キャラクター・仮想世界,部分,1178 で共有仮想空間の精霊の身振りと文字の伝達を固定条件で比較。実際の利用者や仮想世界全般は未評価。,coverage-hci-user.md,43,原典照合結果は監査記録参照
 HCI-User:トピック:Non-core:6,HCI,HCI-User,トピック,Non-core,6,複数利用者システム,部分,288で２画面と共有台帳の版・競合を扱う固定例。一般のシステム設計や実利用は未評価。,coverage-hci-user.md,44,原典照合結果は監査記録参照
-HCI-User:学習成果:CS Core:1,HCI,HCI-User,学習成果,CS Core,1,プロジェクトに統合した利用者中心設計,部分,188で架空の声・設計・場面確認を操作。実際のプロセスは未評価。,coverage-hci-user.md,50,原典照合結果は監査記録参照
+HCI-User:学習成果:CS Core:1,HCI,HCI-User,学習成果,CS Core,1,プロジェクトに統合した利用者中心設計,ゲーム内の代替評価を検証済み,利用場面・試作・評価・修正・再確認を工程全体へ入れ、根拠を記録する手順を選ぶ,coverage-hci-user.md,50,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:2,HCI,HCI-User,学習成果,KA Core,2,利用者と設計者のニーズを比較,ゲーム内の代替評価を検証済み,旅人の情報利用、設計・維持担当の更新の負担と誤りを比べ、両方を試せる案を選ぶ,coverage-hci-user.md,51,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:3,HCI,HCI-User,学習成果,KA Core,3,代表的な利用者と他の影響を受ける人を特定,部分,188で旅人と維持担当を扱う。代表性・他の関係者の調査は未評価。,coverage-hci-user.md,52,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:4,HCI,HCI-User,学習成果,KA Core,4,共感と評価の役割を説明,部分,188で声を聞いて場面を確認。自由な説明は未評価。,coverage-hci-user.md,53,原典照合結果は監査記録参照

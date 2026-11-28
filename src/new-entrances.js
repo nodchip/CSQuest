@@ -1,3 +1,4 @@
+import {formativePrototypeCycle} from "./workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change.js";
 import {travelerAndDesignerNeeds} from "./workshop-learn-what-travelers-need-before-replacing-their-route-notices.js";
 import {graphicsContributorsCatalogue} from "./workshop-match-three-graphics-contributions-to-the-original-work-that-records-them.js";
 import {artworkPermissionAndWatermark} from "./workshop-separate-permissions-for-training-images-from-publication-of-generated-images.js";
@@ -12040,6 +12041,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("工房で使った結果だけで決める前に、何を調べますか？",travelerAndDesignerNeeds.assumptions.choices,[travelerAndDesignerNeeds.assumptions.answer],"設計者は新しい案内を、毎日同じ工房で試している"),operationTrial:"fpl-workshop-learn-what-travelers-need-before-replacing-their-route-notices-assumptions"},
    {...scenario("案内を使う人と、設計と維持をする人の必要なことをどう両立させますか？",travelerAndDesignerNeeds.needs.choices,[travelerAndDesignerNeeds.needs.answer],"同じ案内の更新について、二つの立場から考える"),operationTrial:"fpl-workshop-learn-what-travelers-need-before-replacing-their-route-notices-needs"},
+  ]},
+ 'workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change':{region:'workshop',title:"試作を早く試し、困る場所を見つけて直そう",goal:"形を整える前に試し、観察を設計と検査の計画につなぎます。",person:'lira',
+  endingAlt:"二種類の案内の試作を並べ、次の便を探す場所を観察する工房",
+  intro:"橋の案内の試作を触ってもらうと、便の資料に気づかず道を選んだ人がいました。資料の位置を変え、同じ目的の操作を見直します。",
+  lesson:"利用者中心の設計では利用場面を理解し、案を試し、結果を次の設計に反映します。形成的な調査は完成前の判断を良くするために行います。調査、設計、確認の時期と担当を計画に入れて、案を変えた理由と再確認した結果を残します。",
+  scenarios:[
+   {...scenario("作り途中で見つけた問題をどう調べ、変えた案をどう試しますか？",formativePrototypeCycle.early.choices,[formativePrototypeCycle.early.answer],"案内の試作で、客に「次の便を調べて道を選ぶ」と頼む"),operationTrial:"fpl-workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change-early"},
+   {...scenario("調査をプロジェクトのどこに入れて、何を残しますか？",formativePrototypeCycle.loop.choices,[formativePrototypeCycle.loop.answer],"調査と設計を同じ計画に入れる"),operationTrial:"fpl-workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change-loop"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
