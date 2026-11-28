@@ -1,3 +1,4 @@
+import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
 import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
 import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
 import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
@@ -10295,6 +10296,15 @@ export const newEntrances={
    {...scenario("拡散型の生成では、どんな方向に学び、画像を作りますか？",MosaicDenoisingModels.learn.choices,[MosaicDenoisingModels.learn.answer],"絵の乱れを少しずつ作る"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-learn"},
    {...scenario("二組の値だけから、どちらが元の絵か決められますか？",MosaicDenoisingModels.ambiguous.choices,[MosaicDenoisingModels.ambiguous.answer],"残った二つの色の明るさを合わせる"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-ambiguous"},
    {...scenario("展示するとき、現存する部分と生成した案をどう示しますか？",MosaicDenoisingModels.mark.choices,[MosaicDenoisingModels.mark.answer],"修復した絵と現存する部分を展示する"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-mark"},
+  ]},
+ 'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately':{region:'workshop',title:"鳴った物と話した内容と声の主を分けて聞いた",goal:"音が鳴ったこと、言葉の内容、声の主を分け、必要な特徴と手掛かりを選んでください。",person:'lira',
+  endingAlt:"呼び鈴と読まれた言葉を、波の形の札として見比べる工房の聞き役",
+  intro:"工房の控えに呼び鈴と声が記録されました。誰が何と話したかも知りたいのですが、鈴と声の重なった部分があります。",
+  lesson:"音認識は音の種類を、音声認識は言葉の並びを、話者認識は声の主を調べます。同じ信号でも、音の強さ、時間ごとの音の特徴、複数の区間に共通する声質など、目的によって使う手掛かりが変わります。",
+  scenarios:[
+   {...scenario("三つの音をどの仕事でどう区別しますか？",WorkshopAudioTasks.tasks.choices,[WorkshopAudioTasks.tasks.answer],"三つの音の記録"),operationTrial:"fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-tasks"},
+   {...scenario("目的によって、波形から何を残しますか？",WorkshopAudioTasks.signal.choices,[WorkshopAudioTasks.signal.answer],"同じ波形から三つの特徴を作る"),operationTrial:"fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-signal"},
+   {...scenario("音が重なり、言葉が聞こえないときに何を記録しますか？",WorkshopAudioTasks.missing.choices,[WorkshopAudioTasks.missing.answer],"声に呼び鈴が重なった"),operationTrial:"fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-missing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

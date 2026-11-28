@@ -1,3 +1,4 @@
+import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
 import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
 import {CartFramesAndOcclusion} from "./workshop-track-a-cart-in-two-frames-and-remove-background-motion.js";
 import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
@@ -5651,6 +5652,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-tasks":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"何が鳴ったか、何と話したか、誰の声かでは欲しい答えが違います。発話のない音にも種類があります。",run:WorkshopAudioTasks.tasks.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-signal":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"元の波形は同じでも、目標に合わせて残す特徴と処理の順番を選びます。",run:WorkshopAudioTasks.signal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-missing":{button:'workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately-trial',label:"この判断を試す",success:"三つの仕事で使える手掛かりと確からしさは異なります。同じ録音でも分かった項目だけを確定します。",run:WorkshopAudioTasks.missing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-generated-repairs-with-the-details-that-survived-learn":{button:'workshop-compare-generated-repairs-with-the-details-that-survived-trial',label:"この判断を試す",success:"拡散型の画像生成では、乱す方向を学ぶための手がかりに使い、逆向きの推定を繰り返して像を生成できます。",run:MosaicDenoisingModels.learn.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-generated-repairs-with-the-details-that-survived-ambiguous":{button:'workshop-compare-generated-repairs-with-the-details-that-survived-trial',label:"この判断を試す",success:"A も B も差の大きさは１ずつです。観測で区別できないときは、由来や他の手掛かりが必要です。",run:MosaicDenoisingModels.ambiguous.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-generated-repairs-with-the-details-that-survived-mark":{button:'workshop-compare-generated-repairs-with-the-details-that-survived-trial',label:"この判断を試す",success:"自然に見えることは元の内容の証明ではありません。残った部分と推定した部分の出所を記録します。",run:MosaicDenoisingModels.mark.run,draw:drawNoticeLogicTable},
