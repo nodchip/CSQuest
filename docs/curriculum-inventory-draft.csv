@@ -1718,9 +1718,9 @@ GIT-Interaction:トピック:KA Core:1,GIT,GIT-Interaction,トピック,KA Core,
 GIT-Interaction:トピック:KA Core:1a,GIT,GIT-Interaction,トピック,KA Core,1a,マウス・タッチのイベント,検証済み,pointerdown、pointerup、pointercancel、異なるポインターの識別を試作で操作する,coverage-git-interaction.md,10,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1b,GIT,GIT-Interaction,トピック,KA Core,1b,キーボードのイベント,検証済み,キー名、繰り返しとフォーカス、クリックと同じ状態変更を操作して比較する,coverage-git-interaction.md,11,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1c,GIT,GIT-Interaction,トピック,KA Core,1c,音声入力,検証済み,部分・最終結果、確信度の扱い、取消し、許可拒否と代替の状態を選ぶ,coverage-git-interaction.md,12,原典照合結果は監査記録参照
-GIT-Interaction:トピック:KA Core:1d,GIT,GIT-Interaction,トピック,KA Core,1d,センサー,部分,219 で光の３値を読み、目標を操作する模型。実機のイベント処理は未評価。,coverage-git-interaction.md,13,原典照合結果は監査記録参照
-GIT-Interaction:トピック:KA Core:1e,GIT,GIT-Interaction,トピック,KA Core,1e,メッセージ通信,部分,92 は架空の印を待ち行列へ送り処理を選ぶ。通信機構の実装は未評価。,coverage-git-interaction.md,14,原典照合結果は監査記録参照
-GIT-Interaction:トピック:KA Core:1f,GIT,GIT-Interaction,トピック,KA Core,1f,ネットワークイベント,部分,依頼1213で固定ファイルを Fetch し、応答内容に応じて灯りを操作。双方向通信や実アプリの設計は未評価。,coverage-git-interaction.md,15,原典照合結果は監査記録参照
+GIT-Interaction:トピック:KA Core:1d,GIT,GIT-Interaction,トピック,KA Core,1d,センサー,検証済み,合成した光の値を非同期で送り、点灯と消灯の閾値を区別,coverage-git-interaction.md,13,原典照合結果は監査記録参照
+GIT-Interaction:トピック:KA Core:1e,GIT,GIT-Interaction,トピック,KA Core,1e,メッセージ通信,検証済み,MessageChannelを使う部品間の非同期通知と順番の扱いを操作,coverage-git-interaction.md,14,原典照合結果は監査記録参照
+GIT-Interaction:トピック:KA Core:1f,GIT,GIT-Interaction,トピック,KA Core,1f,ネットワークイベント,検証済み,HTTPでの失敗、通信失敗、成功した応答の内容確認を区別,coverage-git-interaction.md,15,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:2,GIT,GIT-Interaction,トピック,KA Core,2,単一チャネルの GUI,部分,窓・アイコン・メニュー・ポインティングは子を参照。実利用者と一般の設計は未評価。,coverage-git-interaction.md,16,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:KA Core:2a,GIT,GIT-Interaction,トピック,KA Core,2a,ウィンドウ,部分,1297で確認の窓を閉じた後の戻り先を比較。実際のウィンドウ管理や実装は未評価。,coverage-git-interaction.md,17,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:2b,GIT,GIT-Interaction,トピック,KA Core,2b,アイコン,部分,1297で絵のみと文字付きの札を比較。実利用者や一般的な図案の評価は未対応。,coverage-git-interaction.md,18,原典照合結果は監査記録参照
@@ -1742,7 +1742,7 @@ GIT-Interaction:トピック:Non-core:7c,GIT,GIT-Interaction,トピック,Non-co
 GIT-Interaction:トピック:Non-core:8,GIT,GIT-Interaction,トピック,Non-core,8,自然言語インターフェース,未照合,自然言語による対話の構築・評価は未確認。,coverage-git-interaction.md,34,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:1,GIT,GIT-Interaction,学習成果,KA Core,1,マウス・キーボードに反応するゲームを作る,ゲーム内の代替評価を検証済み,ボタンと矢印を盤面の共通移動へつなぐ判断を選び、実際の小ゲームで境界を確認する,coverage-git-interaction.md,40,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:2,GIT,GIT-Interaction,学習成果,KA Core,2,タッチに反応するアプリを作る,ゲーム内の代替評価を検証済み,実際に動く札の試作で横・縦、閾値、端、取消し、単一のボタンの代替を選ぶ,coverage-git-interaction.md,41,原典照合結果は監査記録参照
-GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,3,異なるイベントに応じるアプリを設計・作成する,部分,92 の印と処理の対応、351 の２入力を操作。一般的な設計・作成は未評価。,coverage-git-interaction.md,42,原典照合結果は監査記録参照
+GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,3,異なるイベントに応じるアプリを設計・作成する,ゲーム内の代替評価を検証済み,種類・順番・状態に合わせて三種類の処理の条件を組み立てる,coverage-git-interaction.md,42,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:4,GIT,GIT-Interaction,学習成果,Non-core,4,複数プラットフォームのタッチ操作の一貫性を評価,部分,1298で同じ移動量が２つの仮想的な閾値で異なる結果になることを予想・比較。実機・実プラットフォーム間の評価は未実施。,coverage-git-interaction.md,43,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:5,GIT,GIT-Interaction,学習成果,Non-core,5,触覚フィードバックのアプリを設計・作成,部分,1298 の完成済み模型で振動の条件と文字案内を比較。実際の触覚出力やアプリの設計・作成は評価しない。,coverage-git-interaction.md,44,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:6,GIT,GIT-Interaction,学習成果,Non-core,6,ジェスチャーで制御するプログラムを作る,部分,1298で横方向のジェスチャーと代替ボタンを操作。プログラムの作成能力は直接評価しない。,coverage-git-interaction.md,45,原典照合結果は監査記録参照
