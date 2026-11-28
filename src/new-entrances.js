@@ -1,3 +1,4 @@
+import {WorkshopCubeTessellation} from "./workshop-tessellate-six-faces-and-orient-the-triangles-outwards.js";
 import {WorkshopSegmentGeometry} from "./workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor.js";
 import {WorkshopBoundingHierarchy} from "./workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit.js";
 import {WorkshopTextureSampling} from "./workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance.js";
@@ -11057,6 +11058,15 @@ export const newEntrances={
    {...scenario("床の印とどの棒が交わりますか？",WorkshopSegmentGeometry.cross.choices,[WorkshopSegmentGeometry.cross.answer],"二本の短い線がどこで重なるか"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-cross"},
    {...scenario("二枚の札に最も近い線分上の点はどこですか？",WorkshopSegmentGeometry.closest.choices,[WorkshopSegmentGeometry.closest.answer],"線分から一番近い点を見つける"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-closest"},
    {...scenario("同じ直線上の二つの長さは、どの範囲で重なりますか？",WorkshopSegmentGeometry.parallel.choices,[WorkshopSegmentGeometry.parallel.answer],"同じ線の上で重なる部分を調べる"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-parallel"},
+  ]},
+ 'workshop-tessellate-six-faces-and-orient-the-triangles-outwards':{region:'workshop',title:"三角形で六つの面を張り、立方体を作った",goal:"面を三角形に分け、角を共有し、三角形を外へ向けて組み立ててください。",person:'lira',
+  endingAlt:"六面それぞれを三角形の板で張り、辺をそろえた木の立方体",
+  intro:"工房が、小さな板を組み合わせて立方体を作ります。面の内側に穴や重なりを残さず、表を向けて張ります。",
+  lesson:"面を三角形に分けると、頂点と辺で多面体を表せます。面の間で境界を共有して閉じ、頂点の並びから面がどちらを向くかをそろえます。",
+  scenarios:[
+   {...scenario("四角の面をどの三角形で覆いますか？",WorkshopCubeTessellation.faces.choices,[WorkshopCubeTessellation.faces.answer],"一つの面を三角形に分ける"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-faces"},
+   {...scenario("六つの面を組むと、角と辺と三角形はいくつですか？",WorkshopCubeTessellation.stitch.choices,[WorkshopCubeTessellation.stitch.answer],"六つの面から一つの立方体を作る"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-stitch"},
+   {...scenario("上の面を外へ向けるには何をそろえますか？",WorkshopCubeTessellation.normal.choices,[WorkshopCubeTessellation.normal.answer],"面の外を向く順を確かめる"),operationTrial:"fpl-workshop-tessellate-six-faces-and-orient-the-triangles-outwards-normal"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
