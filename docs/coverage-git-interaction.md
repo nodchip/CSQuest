@@ -26,7 +26,7 @@
 | 5a | Non-core | 触覚機器の外部駆動装置 | 検証済み | 持ち手や外部の駆動装置から伝わる振動とその用途を選択 |
 | 5b | Non-core | 触覚グローブ | 検証済み | 指ごとの局所的な接触や振動を返す設計を比較 |
 | 5c | Non-core | 外骨格 | 検証済み | 関節に働く力と振動の合図を区別し、用途と対応づける |
-| 6 | Non-core | 複数モダリティのインターフェース | 部分 | 427 は固定された利用条件と音声・画面等の組合せを比較。実際の統合設計・動作は未評価。 |
+| 6 | Non-core | 複数モダリティのインターフェース | 検証済み | ポインターと発話の時刻・対象を結び付け、食い違いに対する確認と別の入力を選ぶ |
 | 7 | Non-core | 頭部装着型インターフェース | 未照合 | 脳と計算機、視線追跡、AR 眼鏡は子を参照。いずれも未照合。 |
 | 7a | Non-core | 脳と計算機のインターフェース | 未照合 | EEG 等の方法と制約は未確認。 |
 | 7b | Non-core | 視線追跡付きヘッドセット | 未照合 | 実機と追跡の対応は未確認。 |
@@ -73,3 +73,5 @@
 操作、検証、評価の範囲は[手を上げた合図を、一回だけ受け取れるようにしよう](workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-audit.md)を参照。
 
 操作、検証、評価の範囲は[触れた場所や選んだ結果を、どんな感触で伝えるか決めよう](workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-audit.md)を参照。
+
+操作、検証、評価の範囲は[指した場所と声で言ったことを照合しよう](workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-audit.md)を参照。

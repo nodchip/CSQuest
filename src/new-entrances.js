@@ -1,3 +1,4 @@
+import {combineModalEvents} from "./workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together.js";
 import {hapticFeedbackDesign} from "./workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo.js";
 import {bodyGestureCommand} from "./workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers.js";
 import {crossPlatformSwipeExpectation} from "./workshop-compare-the-same-swipe-on-two-handheld-platforms.js";
@@ -11683,6 +11684,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("選んだ合図、指先の接触、手を押し返す感覚には、どんな装置を選びますか？",hapticFeedbackDesign.devices.choices,[hapticFeedbackDesign.devices.answer],"手元で三種類の違いを知らせる"),operationTrial:"fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-devices"},
    {...scenario("触覚が使えない場合も、選んだ結果を伝えるには？",hapticFeedbackDesign.feedback.choices,[hapticFeedbackDesign.feedback.answer],"展示の道具を選ぶ操作に触覚の合図を付ける"),operationTrial:"fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-feedback"},
+  ]},
+ 'workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together':{region:'workshop',title:"指した場所と声で言ったことを照合しよう",goal:"入力の時刻と内容を照らし合わせ、一つの方法でも行き先を選べるようにします。",person:'lira',
+  endingAlt:"地図を指す旅人に二つの行き先を聞き直す案内係",
+  intro:"案内役は地図で指すことと、行き先を声で言うことの両方を受け付けます。前に指した場所や、声と違う場所を選ばないようにします。",
+  lesson:"複数モダリティのインターフェースは、声、指差し、文字などを同じ作業に使えます。複数の入力を組み合わせるときは、時刻や選んだ対象の関係を調べます。候補が一致しない場合は確認し、一つの方法だけでも同じ作業を進められるようにします。",
+  scenarios:[
+   {...scenario("声の直前に指した二つの場所のうち、どちらが今の候補ですか？",combineModalEvents.join.choices,[combineModalEvents.join.answer],"案内役は、「この道」と言った時刻に近い指示を組み合わせる"),operationTrial:"fpl-workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-join"},
+   {...scenario("声と指した場所が違うとき、本人にどう選んでもらいますか？",combineModalEvents.conflict.choices,[combineModalEvents.conflict.answer],"指した場所と声で言った場所が違う"),operationTrial:"fpl-workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-conflict"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
