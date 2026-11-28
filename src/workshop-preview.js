@@ -1,3 +1,4 @@
+import {alignmentOfMotionCapture} from "./workshop-synchronize-two-views-and-reconstruct-a-spirit-marker.js";
 import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js";
 import {budMotionPrinciples,drawBudPoses} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
 import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
@@ -5750,6 +5751,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-cameras":{button:'workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-trial',label:"この判断を試す",success:"同じ時刻の同じ印を照合します。この平行投影の例は正面から横と高さ、側面から奥行きと高さが読み取れます。",run:alignmentOfMotionCapture.cameras.run,reference:alignmentOfMotionCapture.cameras.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-setup":{button:'workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-trial',label:"この判断を試す",success:"収録前に時間と空間をそろえ、別に印の対応を確認します。見えなかった軸を埋める場合は推定として扱います。",run:alignmentOfMotionCapture.setup.run,reference:alignmentOfMotionCapture.setup.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-dimensions":{button:'workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-trial',label:"この判断を試す",success:"平面素材の重なり順で奥行き感を作れます。立体素材は高さ・幅・奥行きを持つので、カメラの位置で隠れる面が変わります。",run:animationMediumChoices.dimensions.run,reference:animationMediumChoices.dimensions.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-sign":{button:'workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-trial',label:"この判断を試す",success:"モーショングラフィックスは図形、文字、映像の時間的な変化で情報を示します。変化の合図と読む時間を分けられます。",run:animationMediumChoices.sign.run,reference:animationMediumChoices.sign.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-stop":{button:'workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-trial',label:"この判断を試す",success:"実物を少しずつ動かして一枚ずつ撮るのがストップモーションです。12枚×２コマで24コマ。新しい姿勢の数は12個です。",run:animationMediumChoices.stop.run,reference:animationMediumChoices.stop.reference,draw:drawNoticeLogicTable},

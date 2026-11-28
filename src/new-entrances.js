@@ -1,3 +1,4 @@
+import {alignmentOfMotionCapture} from "./workshop-synchronize-two-views-and-reconstruct-a-spirit-marker.js";
 import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js";
 import {budMotionPrinciples} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
 import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
@@ -11286,6 +11287,14 @@ export const newEntrances={
    {...scenario("横からの姿を作るとき、平面の絵と立体模型をどう使いますか？",animationMediumChoices.dimensions.choices,[animationMediumChoices.dimensions.answer],"同じ精霊の絵を別の方向から見せる"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-dimensions"},
    {...scenario("案内の時刻を読み取れるようにするには、どんな動きにしますか？",animationMediumChoices.sign.choices,[animationMediumChoices.sign.answer],"祭りの案内に載せたい情報"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-sign"},
    {...scenario("撮った12枚を毎秒24コマで再生します。１秒にそろえるには？",animationMediumChoices.stop.choices,[animationMediumChoices.stop.answer],"１秒の人形映画を撮る"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-stop"},
+  ]},
+ 'workshop-synchronize-two-views-and-reconstruct-a-spirit-marker':{region:'workshop',title:"二方向の記録をそろえて精霊の動きを測ろう",goal:"記録から立体の位置を読み、測れなかった部分を記録します。",person:'lira',
+  endingAlt:"舞台を正面と横から測る二台の撮影機と、動きを示す小さな印",
+  intro:"姿勢を展示に使うため、舞台の正面と横から、芽の精霊に付けた印の動きを記録しました。最後のコマは片方の記録で印が隠れています。",
+  lesson:"モーションキャプチャは動く体や物の位置や向きを時間とともに記録します。複数のカメラを使う方式では、時刻をそろえ、カメラの向きと距離を校正し、同じ点を対応付けます。遮蔽や対応の誤りで情報が失われることがあり、推定で補った値は観測と区別します。",
+  scenarios:[
+   {...scenario("二つの記録を同じ時刻で組み合わせると、２コマ目の印はどこですか？",alignmentOfMotionCapture.cameras.choices,[alignmentOfMotionCapture.cameras.answer],"直交する二つのカメラ。事前に尺度と向きをそろえた簡略例"),operationTrial:"fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-cameras"},
+   {...scenario("次の収録では何を準備し、隠れた印はどう記録しますか？",alignmentOfMotionCapture.setup.choices,[alignmentOfMotionCapture.setup.answer],"立体の姿勢を記録する前に確認するもの"),operationTrial:"fpl-workshop-synchronize-two-views-and-reconstruct-a-spirit-marker-setup"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

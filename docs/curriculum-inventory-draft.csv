@@ -1582,7 +1582,7 @@ GIT-Animation:トピック:KA Core:1,GIT,GIT-Animation,トピック,KA Core,1,�
 GIT-Animation:トピック:KA Core:2,GIT,GIT-Animation,トピック,KA Core,2,アニメーションの種類,部分,子項目２a〜２eの固定例を参照。３次元制作や種類全体の比較は未評価。,coverage-git-animation.md,10,原典照合結果は監査記録参照・親子重複候補
 GIT-Animation:トピック:KA Core:2a,GIT,GIT-Animation,トピック,KA Core,2a,２次元・３次元,検証済み,平面素材で別の輪郭を用意する場合と、立体を再投影する場合を比較,coverage-git-animation.md,11,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:2b,GIT,GIT-Animation,トピック,KA Core,2b,モーショングラフィックス,検証済み,案内の注視点と読む時間に合わせて文字と印の動きを計画,coverage-git-animation.md,12,原典照合結果は監査記録参照
-GIT-Animation:トピック:KA Core:2c,GIT,GIT-Animation,トピック,KA Core,2c,モーションキャプチャ,部分,635で欠測を含む架空の記録を操作。実収録や制作は未評価。,coverage-git-animation.md,13,原典照合結果は監査記録参照
+GIT-Animation:トピック:KA Core:2c,GIT,GIT-Animation,トピック,KA Core,2c,モーションキャプチャ,検証済み,演技の時刻付き標本から軸を組み合わせ、手描きによる姿勢の指定と区別,coverage-git-animation.md,13,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:2d,GIT,GIT-Animation,トピック,KA Core,2d,モーショングラフィックス,検証済み,原典の2bと同じ内容。祭り案内の文字と印で検証し、件数には一度数える,coverage-git-animation.md,14,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:2e,GIT,GIT-Animation,トピック,KA Core,2e,ストップモーション,検証済み,離散的に撮ったポーズと再生コマ数を区別し、所要時間を計算,coverage-git-animation.md,15,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:3,GIT,GIT-Animation,トピック,KA Core,3,キーフレームアニメーション,部分,182・633・634・731で補間の固定例を比較。任意の３次元回転や実制作は未評価。,coverage-git-animation.md,16,原典照合結果は監査記録参照・親子重複候補
@@ -1595,7 +1595,7 @@ GIT-Animation:トピック:KA Core:5c,GIT,GIT-Animation,トピック,KA Core,5c,
 GIT-Animation:トピック:KA Core:5d,GIT,GIT-Animation,トピック,KA Core,5d,ブレンド形状,部分,1249で基準の２次元の口に笑顔と開口の変化を重み付きで加え、３見本に合わせる。３次元形状の制作や実ソフトは未評価。,coverage-git-animation.md,23,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5e,GIT,GIT-Animation,トピック,KA Core,5e,姿勢空間変形,部分,1250で１関節の３角度から２次元の補正量を選び、手動と連動を比較。一般の姿勢空間・３次元制作は未評価。,coverage-git-animation.md,24,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:6,GIT,GIT-Animation,トピック,KA Core,6,モーションキャプチャ,部分,子項目６a〜６dの架空の固定例を参照。実収録や実利用者との共同設計は未評価。,coverage-git-animation.md,25,原典照合結果は監査記録参照・親子重複候補
-GIT-Animation:トピック:KA Core:6a,GIT,GIT-Animation,トピック,KA Core,6a,モーションキャプチャの準備と基礎,部分,635で遮蔽と欠測の模型。実際の装置の準備・測定は未評価。,coverage-git-animation.md,26,原典照合結果は監査記録参照
+GIT-Animation:トピック:KA Core:6a,GIT,GIT-Animation,トピック,KA Core,6a,モーションキャプチャの準備と基礎,検証済み,平行投影の直交する二視点、同期・校正・対応と欠測を扱う,coverage-git-animation.md,26,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:6b,GIT,GIT-Animation,トピック,KA Core,6b,モーションキャプチャのクリップ合成,部分,729で２つの架空の位置記録を重み付きで合成。実際の収録、関節と接地は未評価。,coverage-git-animation.md,27,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:6c,GIT,GIT-Animation,トピック,KA Core,6c,キャプチャとキーフレームの合成,部分,1252で架空の５刻の角度記録に補間したキーフレーム調整を加算・置換して比較。実収録、３次元回転や制作ソフトは未評価。,coverage-git-animation.md,28,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:6d-i,GIT,GIT-Animation,トピック,KA Core,6d-i,一つの歩行を標準とみなさない,部分,1255で架空の３位置列と１・２見本の照合を比較し、不一致だけで良し悪しを決めないことを扱う。実際の多様な歩行データは未評価。,coverage-git-animation.md,29,原典照合結果は監査記録参照
