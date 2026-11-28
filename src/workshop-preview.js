@@ -1,3 +1,4 @@
+import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
 import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
 import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js";
 import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
@@ -6185,6 +6186,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-observe":{button:'workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-trial',label:"この判断を試す",success:"周波数の刻みは毎秒の測定回数を点の数で割ります。測る速さと成分の番号を結びつけます。",run:interpretSampledFourierSignal.observe.run,reference:interpretSampledFourierSignal.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-review":{button:'workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-trial',label:"この判断を試す",success:"点を取る速さと、測った時間の長さは異なる制約を決めます。",run:interpretSampledFourierSignal.review.run,reference:interpretSampledFourierSignal.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-observe":{button:'workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-trial',label:"この判断を試す",success:"依頼を受け付けた時点では回路の測定結果がありません。",run:followQuantumJob.observe.run,reference:followQuantumJob.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-review":{button:'workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-trial',label:"この判断を試す",success:"確率と有限回の標本、実行条件を分けて記録します。",run:followQuantumJob.review.run,reference:followQuantumJob.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-observe":{button:'workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-trial',label:"この判断を試す",success:"Hの後の二つの成分は、制御反転により00と11に対応します。",run:compareQuantumMeasurements.observe.run,reference:compareQuantumMeasurements.observe.reference,draw:drawNoticeLogicTable},

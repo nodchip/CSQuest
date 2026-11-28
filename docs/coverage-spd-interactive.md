@@ -16,7 +16,7 @@
 | 2a | Non-core | 生成 AI・大規模言語モデルへのプロンプト | 検証済み | 目的、根拠にできる入力、出力の欄と制約、未定の扱いを指定する |
 | 3a | Non-core | 量子機械での論理演算のプログラム | 検証済み | 量子ビット、重ね合わせ、Hと制御反転、測定と状態を扱う |
 | 3b | Non-core | 量子サービス API | 検証済み | 回路、バックエンドと観測回数、受付番号、状態、得られた分布を扱う |
-| 3c | Non-core | 信号・フーリエ解析と音声・無線の処理 | 部分 | 175 の２入力に対する４点変換の模型。実信号・音声・無線は未評価。 |
+| 3c | Non-core | 信号・フーリエ解析と音声・無線の処理 | 検証済み | 合成信号の離散フーリエ変換で定数と二つの周波数成分を分離し、標本化間隔・周波数分解能・折り返しを判断 |
 
 ## 例示学習成果
 
@@ -66,3 +66,5 @@
 操作、検証、評価の範囲は[二つの量子ビットで、測るときの組み合わせを調べよう](workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-audit.md)を参照。
 
 操作、検証、評価の範囲は[量子回路の試験を頼み、番号から結果を受け取ろう](workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-audit.md)を参照。
+
+操作、検証、評価の範囲は[混じった音の記録から、もとの高さを分けて調べよう](workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-audit.md)を参照。

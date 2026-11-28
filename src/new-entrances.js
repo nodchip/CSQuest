@@ -1,3 +1,4 @@
+import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
 import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
 import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js";
 import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
@@ -15225,6 +15226,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("測定回数1000の依頼を出し、番号と『待機中』が返りました。次はどうしますか？",followQuantumJob.observe.choices,[followQuantumJob.observe.answer],"依頼から集計まで"),operationTrial:"fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-observe"},
    {...scenario("観測1000回の結果が00で493回、11で507回です。理想モデルは最初から半々でした。どう記録しますか？",followQuantumJob.review.choices,[followQuantumJob.review.answer],"提出した条件と得た数"),operationTrial:"fpl-workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report-review"},
+  ]},
+ 'workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis':{region:'workshop',title:"混じった音の記録から、もとの高さを分けて調べよう",goal:"測る速さと回数から、見分けられる周波数の間隔や上限を判断します。",person:'lira',
+  endingAlt:"楽器工房が短い振動を一定の間隔で測ると、二つの音と一定のずれが重なっていました。どの高さがどれだけ入っているかを調べます。",
+  intro:"楽器工房が短い振動を一定の間隔で測ると、二つの音と一定のずれが重なっていました。どの高さがどれだけ入っているかを調べます。",
+  lesson:"離散フーリエ変換は、測った値を周波数ごとの成分に分けます。観測の長さが成分の刻みを、標本化の速さが折り返しを避けられる範囲を左右します。",
+  scenarios:[
+   {...scenario("毎秒1600回で16点を測りました。強く出た成分が２番目と５番目なら何Hzですか？",interpretSampledFourierSignal.observe.choices,[interpretSampledFourierSignal.observe.answer],"短い記録を解析"),operationTrial:"fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-observe"},
+   {...scenario("900Hzの成分も調べたいです。毎秒1600回のまま、測る時間だけ長くすれば十分ですか？",interpretSampledFourierSignal.review.choices,[interpretSampledFourierSignal.review.answer],"速さと記録の長さ"),operationTrial:"fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
