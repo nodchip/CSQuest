@@ -1,3 +1,4 @@
+import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
@@ -5551,6 +5552,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-energy":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"同じ仕事で電力と時間の積を比べると、表を使う手順の電力量は半分です。",run:parcelEnergyTimeCases.energy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-running":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"処理分の差は算出できます。実際の総費用は前後の作業や待機、機材などでも変わります。",run:parcelEnergyTimeCases.running.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-life":{button:'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-trial',label:"この判断を試す",success:"運転の電力量と、設備や電源を含めた影響を別々に比べます。",run:parcelEnergyTimeCases.life.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-random":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"どちらの実際の回答でも、どちらの報告もあり得ます。",run:privateSurveyResponsesCases.random.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-odds":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"全体の推定では無作為化を補正できます。個人の確率を考えるには、報告前の情報も関わります。",run:privateSurveyResponsesCases.odds.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-votes-without-revealing-an-individual-answer-repeated":{button:'workshop-count-the-votes-without-revealing-an-individual-answer-trial',label:"この判断を試す",success:"独立な二回の確率を掛けると比は9になり、プライバシーの費用が重なります。",run:privateSurveyResponsesCases.repeated.run,draw:drawNoticeLogicTable},

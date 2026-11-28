@@ -1,3 +1,4 @@
+import {parcelEnergyTimeCases} from "./workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels.js";
 import {privateSurveyResponsesCases} from "./workshop-count-the-votes-without-revealing-an-individual-answer.js";
 import {equitableAllocationAndAppealCases} from "./workshop-check-who-can-receive-supplies-and-challenge-a-decision.js";
 import {clinicSupplyRoutingCases} from "./workshop-dispatch-a-supply-cart-using-times-and-open-roads.js";
@@ -9282,6 +9283,15 @@ export const newEntrances={
    {...scenario("「はい」という報告が一つ届いたとき、元の答えについて何が言えますか？",privateSurveyResponsesCases.random.choices,[privateSurveyResponsesCases.random.answer],"各人が自分の札を投函する前に結果を無作為に変える"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-random"},
    {...scenario("個人の回答の推測と、町全体の傾向を推定する仕事をどう区別しますか？",privateSurveyResponsesCases.odds.choices,[privateSurveyResponsesCases.odds.answer],"個人を見た場合と、全体の傾向を推定する場合を分ける"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-odds"},
    {...scenario("同じ人から独立に二回公開したとき、推測できる範囲はどう変わりますか？",privateSurveyResponsesCases.repeated.choices,[privateSurveyResponsesCases.repeated.answer],"同じ回答について、独立な報告を二回公開する"),operationTrial:"fpl-workshop-count-the-votes-without-revealing-an-individual-answer-repeated"},
+  ]},
+ 'workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels':{region:'workshop',title:"同じ荷物の仕分けに使う電力量を比べられました",goal:"電力と時間から電力量を比べ、運転費用と環境への影響をどう調べるか選びましょう。",person:'lira',
+  endingAlt:"水車小屋の作業場で、職人が仕分けを終えた荷物を数え、使い終わった照明を消しています。",
+  intro:"仕分け工房は、荷物を同じ場所に届ける二つの手順を比べています。作業中の時間と電力を基に、月に使う量と調べておきたい他の負担を見積もります。",
+  lesson:"同じ仕事にかかる電力量は、平均電力と動かした時間を掛けて比べます。施設全体や長期の影響を考えるときは、待機、冷却、電源、機材の製造や交換も調べます。",
+  scenarios:[
+   {...scenario("千件の仕分けに使う電力量は、どちらが小さくなりますか？",parcelEnergyTimeCases.energy.choices,[parcelEnergyTimeCases.energy.answer],"同じ千件の荷物の仕分けを、二つの手順で行う"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-energy"},
+   {...scenario("同じ量を繰り返し処理すると、月の電力費をどう見積もれますか？",parcelEnergyTimeCases.running.choices,[parcelEnergyTimeCases.running.answer],"工房が千件の荷物を一月に3,000回処理する"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-running"},
+   {...scenario("新しい仕分け方法の環境への影響を比べるには、ほかに何を調べますか？",parcelEnergyTimeCases.life.choices,[parcelEnergyTimeCases.life.answer],"運用を変える前に記録を広げる"),operationTrial:"fpl-workshop-compare-the-energy-of-two-ways-to-sort-the-same-parcels-life"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
