@@ -1,3 +1,4 @@
+import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
 import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
 import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
 import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
@@ -11343,6 +11344,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("先に骨ごとに座標を回し、二つの座標を平均すると、点はどこに来ますか？",twistedSleeveBlends.linearSkin.choices,[twistedSleeveBlends.linearSkin.answer],"筒の断面で一つの点を二本の骨で動かす"),operationTrial:"fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-linearSkin"},
    {...scenario("先に剛体の回転を混ぜて単位長に直すと、点はどこに来ますか？",twistedSleeveBlends.dualQuat.choices,[twistedSleeveBlends.dualQuat.answer],"同じ例で変換を合成してから点を動かす"),operationTrial:"fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-dualQuat"},
+  ]},
+ 'workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose':{region:'workshop',title:"表情を混ぜ、ひじの角度に合わせて布のへこみを直そう",goal:"二種類の形の差分を足し、関節の姿勢から別の補正を求めます。",person:'lira',
+  endingAlt:"精霊の表情見本と、ひじを曲げたときの衣装の形を比べる職人",
+  intro:"舞台の精霊には違う表情を作る必要があります。腕を曲げたときだけ、服のへこみも直します。",
+  lesson:"ブレンド形状は、基準の頂点に表情などの差分を重み付きで足します。姿勢空間変形では姿勢を入力とし、その周辺に作っておいた補正を混ぜてスキニングのへこみなどを直せます。この例は一つの角度ですが、複数の関節を姿勢の空間として扱う方法もあります。",
+  scenarios:[
+   {...scenario("基準の顔に二つの変化を重ねると、目の下の点はどこに来ますか？",correctiveShapes.blend.choices,[correctiveShapes.blend.answer],"目の下の点について、基準の顔と差分が二つ"),operationTrial:"fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-blend"},
+   {...scenario("ひじを45°曲げた姿勢だけに適用される横の補正量はどれですか？",correctiveShapes.poseCorrect.choices,[correctiveShapes.poseCorrect.answer],"ひじの内側にできるへこみを直す"),operationTrial:"fpl-workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose-poseCorrect"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
