@@ -1,3 +1,4 @@
+import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
 import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
 import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
 import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
@@ -8599,6 +8600,15 @@ export const newEntrances={
    {...scenario("箱を分けました。どの値を送れば、境目の温度も計算できますか？",parallelDiffusionBoundary.boundary.choices,[parallelDiffusionBoundary.boundary.answer],"前の刻みで隣にあった値を調べます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-boundary"},
    {...scenario("各箱の計算を始めます。どの刻みの値を使い、いつ次を始めますか？",parallelDiffusionBoundary.step.choices,[parallelDiffusionBoundary.step.answer],"新しい値と前の値を分けます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-step"},
    {...scenario("分けて計算した値が正しいか、どんな確認をしますか？",parallelDiffusionBoundary.verify.choices,[parallelDiffusionBoundary.verify.answer],"同じ条件の計算と、交換した値を見ます。"),operationTrial:"fpl-workshop-share-the-edge-temperatures-before-the-next-tick-verify"},
+  ]},
+ 'workshop-split-the-guilds-logic-puzzle-into-two-cases':{region:'workshop',title:"違う枝を別々に試して、三つの条件を満たせました",goal:"候補を分担し、満たした証拠と全てが失敗した場合を区別しよう。",person:'lira',
+  endingAlt:"二人の係が別々の札の組合せを試し、同じ三つの決まりと照合している。",
+  intro:"札A・B・Cの取り方に三つの決まりがあります。候補を二つに分け、どちらに全ての決まりに合う札があるか調べましょう。",
+  lesson:"論理の条件を満たす値を探す時は、一つの値を選ぶ場合と選ばない場合で分けて調べられます。候補が一つでも全条件を満たせば証拠になります。どの候補でも成立しないことを言うには、すべての枝を確認します。共通の値を持つ小さな条件を合わせる時は、同じ値で成立するか確かめます。",
+  scenarios:[
+   {...scenario("全条件を満たす候補を二人で調べます。何を分けますか？",parallelSatisfiabilityBranches.branches.choices,[parallelSatisfiabilityBranches.branches.answer],"札Aを選ぶかどうかで候補を分けます。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-branches"},
+   {...scenario("Aを使う枝では候補がありません。全体について何を調べますか？",parallelSatisfiabilityBranches.results.choices,[parallelSatisfiabilityBranches.results.answer],"まだ調べていないAを使わない枝があります。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-results"},
+   {...scenario("小さな論理の仕事をまとめます。何に気をつけますか？",parallelSatisfiabilityBranches.logic.choices,[parallelSatisfiabilityBranches.logic.answer],"同じ記号は、同じ値で両方の条件を満たせるか見ます。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-logic"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

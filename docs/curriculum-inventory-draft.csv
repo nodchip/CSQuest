@@ -2610,7 +2610,7 @@ PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3
 PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,検証済み,範囲を並行に整列・統合し、同値の扱い、整列済み版からの検索と公開を比べる。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,検証済み,辺を分ける幅優先探索、距離ごとの合流、重複を除く訪問と、異なる辺の重みを区別する。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,検証済み,温度の有限差分の固定模型を分け、境界交換と刻みごとの更新を選び逐次と照合する。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,部分,448で固定した SAT を２枝に分ける。一般のソルバーや並行論理プログラミングは未評価。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,検証済み,三条件のSATをAの真偽で二枝に分け、証拠の全条件、失敗の全枝、共有の値を検査する。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3f,PDC,PDC-Algorithms,トピック,KA Core,3f,グラフィックス・計算幾何,部分,449で４視線の距離と画素の分担を操作。交差計算、変換、一般の描画や実 GPU は未評価。,coverage-pdc-algorithms.md,18,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3g,PDC,PDC-Algorithms,トピック,KA Core,3g,資源の割当・回収・配置・スケジュール,部分,450で４仕事を２炉に分担。974で２作業者と４仕事の両端キューからの引き受け、975で準備費用０・５・６刻みの完成時間を比較。資源回収、一般の動的割当・横取り、実装や分散管理は未評価。,coverage-pdc-algorithms.md,19,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3h,PDC,PDC-Algorithms,トピック,KA Core,3h,サービスの実装,部分,451で共有在庫の条件付き更新を比較。実 Web API・電子通貨・取引・複数人ゲームの実装は未評価。,coverage-pdc-algorithms.md,20,原典照合結果は監査記録参照
