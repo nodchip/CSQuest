@@ -1,3 +1,4 @@
+import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
@@ -5421,6 +5422,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-the-workshops-pass-a-value-channel":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"宛先を定める通信路を使う",success:"東の係が伝言1を受け取れました。",run:channelSharedStoreMedia.channel.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-the-workshops-pass-a-value-shared":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"一つの共通の値を更新する",success:"二人が一つの値を参照できました。",run:channelSharedStoreMedia.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-the-workshops-pass-a-value-replica":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"名前付きの記録と更新の反映を読み分ける",success:"目的と更新の時刻から受け渡し方を選べました。",run:channelSharedStoreMedia.replica.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-workshops-two-new-computing-models-routes":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"候補の集合を二つの条件で絞る",success:"条件に合った候補だけを残せました。",run:newComputingModels.routes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-workshops-two-new-computing-models-interference":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"干渉が測定確率をどう変えるか調べる",success:"干渉後の結果を予想できました。",run:newComputingModels.interference.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-workshops-two-new-computing-models-limits":{button:'workshop-compare-the-workshops-two-new-computing-models-trial',label:"新しい計算方法と費用を比べる",success:"仕組みと費用を分けて説明できました。",run:newComputingModels.limits.run,draw:drawNoticeLogicTable},

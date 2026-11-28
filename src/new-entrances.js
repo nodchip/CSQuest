@@ -1,3 +1,4 @@
+import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
@@ -7969,6 +7970,15 @@ export const newEntrances={
    {...scenario("全地点を通り、BをCより先に訪れる候補はどれですか？",newComputingModels.routes.choices,[newComputingModels.routes.answer],"四つの地点と条件の順を見ます。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-routes"},
    {...scenario("0から始め、途中で測定せず H を二回行います。最後の測定はどうなりますか？",newComputingModels.interference.choices,[newComputingModels.interference.answer],"振幅は足し合わさり、符号が逆なら打ち消し合います。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-interference"},
    {...scenario("二つの計算の方法を比べると、どんな説明ができますか？",newComputingModels.limits.choices,[newComputingModels.limits.answer],"扱う情報と、必要な費用も見ます。"),operationTrial:"fpl-workshop-compare-the-workshops-two-new-computing-models-limits"},
+  ]},
+ 'workshop-choose-how-the-workshops-pass-a-value':{region:'workshop',title:"三つの受け渡し方を使い分けられました",goal:"宛先へ知らせる、メモリを共有する、記録を読む方法を比べよう。",person:'lira',
+  endingAlt:"工房の係は伝言を窓口から届け、別の係は共通の帳面と書庫の写しを見比べている。",
+  intro:"工房の係が数を伝えます。一通の伝言、ふたりが書ける場所、別館にも写しのある記録の違いを確かめましょう。",
+  lesson:"通信路は、相手や受け取る窓口を定めて伝言をやりとりします。共有メモリでは、活動が同じ場所を読み書きします。一部のデータストアでは、名前を使って値を探し、他の場所に写しを保持します。写しが追いつく時刻や、別の装置との値の移動を考えて方法を選びます。",
+  scenarios:[
+   {...scenario("西の係は値1を送り、自分の札だけ2に替えました。東では何を読みますか？",channelSharedStoreMedia.channel.choices,[channelSharedStoreMedia.channel.answer],"いつ写された伝言かと、どの窓口かを見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-channel"},
+   {...scenario("二人で一つの共通の数を使います。東が2に交換するとどうなりますか？",channelSharedStoreMedia.shared.choices,[channelSharedStoreMedia.shared.answer],"二人が同じ場所を読める点を見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-shared"},
+   {...scenario("本館が更新した後、別館の写しに値が届くまではどうなりますか？",channelSharedStoreMedia.replica.choices,[channelSharedStoreMedia.replica.answer],"同じ名前の値を別々に持っている点を見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-replica"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
