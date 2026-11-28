@@ -2745,8 +2745,8 @@ PDC-Programs:トピック:CS Core:4a,PDC,PDC-Programs,トピック,CS Core,4a,�
 PDC-Programs:トピック:CS Core:4b,PDC,PDC-Programs,トピック,CS Core,4b,一貫性・安全性・原子性,検証済み,東西の確定値の合計を維持し、更新途中の状態を公開しない取引を選ぶ。,coverage-pdc-programs.md,25,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4c,PDC,PDC-Programs,トピック,CS Core,4c,障害耐性,検証済み,未確定状態と確定した状態を、接続の停止と再開後の値によって比較する。,coverage-pdc-programs.md,26,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4d,PDC,PDC-Programs,トピック,CS Core,4d,設計のトレードオフ,検証済み,共有更新の回数、途中の最新性、再送と重複記録の扱いを比較する。,coverage-pdc-programs.md,27,原典照合結果は監査記録参照
-PDC-Programs:トピック:KA Core:5a,PDC,PDC-Programs,トピック,KA Core,5a,命令・データ並列,部分,158で命令の重なり、162でデータ並列を操作。実機は未評価。,coverage-pdc-programs.md,28,原典照合結果は監査記録参照
-PDC-Programs:トピック:KA Core:5b,PDC,PDC-Programs,トピック,KA Core,5b,SIMD・異種データ並列,部分,162で SIMD・MIMD の固定例。実 GPU や異種構成は未評価。,coverage-pdc-programs.md,29,原典照合結果は監査記録参照
+PDC-Programs:トピック:KA Core:5a,PDC,PDC-Programs,トピック,KA Core,5a,命令・データ並列,検証済み,複数の値への同一処理と独立した命令の重なりを区別する。,coverage-pdc-programs.md,28,原典照合結果は監査記録参照
+PDC-Programs:トピック:KA Core:5b,PDC,PDC-Programs,トピック,KA Core,5b,SIMD・異種データ並列,検証済み,複数要素の処理と、GPUの組ごとの集約をCPUで最終集約する固定例。,coverage-pdc-programs.md,29,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5c,PDC,PDC-Programs,トピック,KA Core,5c,マルチコア・タスク・アクター,部分,628で作業の生成と合流、829で伝言を処理するアクターの固定例。一般の実行環境とアクターシステムは未評価。,coverage-pdc-programs.md,30,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5d,PDC,PDC-Programs,トピック,KA Core,5d,クラスタ・クラウド・伸縮,検証済み,複数装置上の配置、行列指標による固定の水平伸縮、準備時間・安定化・容量を扱う。,coverage-pdc-programs.md,31,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5e,PDC,PDC-Programs,トピック,KA Core,5e,ネットワーク分散システム,検証済み,ローカルHTTPで別の通信役へ同一IDの依頼を二度送り、1回の計算と同じ応答を確認。,coverage-pdc-programs.md,32,原典照合結果は監査記録参照
@@ -2754,7 +2754,7 @@ PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,�
 PDC-Programs:学習成果:CS Core:1,PDC,PDC-Programs,学習成果,CS Core,1,数値式の並列化を DAG で表す,ゲーム内の代替評価を検証済み,数値式の４作業を直接の依存で結び、二つの加算を同時に始める依存図を作る。任意のグラフ作成は評価外。,coverage-pdc-programs.md,39,原典照合結果は監査記録参照
 PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一貫性・障害耐性と逐次実行の関係,ゲーム内の代替評価を検証済み,逐次実行で消える活動間の競合と、実装装置の停止・記録の回復を区別する。,coverage-pdc-programs.md,40,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:3,PDC,PDC-Programs,学習成果,KA Core,3,イベントを効率的に数える関数を書く,ゲーム内の代替評価を検証済み,毎回の原子的な更新と局所集約を選択し、更新回数と結果を確認する。コードの記述は評価外。,coverage-pdc-programs.md,41,原典照合結果は監査記録参照
-PDC-Programs:学習成果:KA Core:4,PDC,PDC-Programs,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,部分,130・419で分担・選択・集約を操作。実コードと一般の方式は評価しない。,coverage-pdc-programs.md,42,原典照合結果は監査記録参照
+PDC-Programs:学習成果:KA Core:4,PDC,PDC-Programs,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,ゲーム内の代替評価を検証済み,逐次と並列の各段階を選んで同じ結果を照合する。自由な記述は評価外。,coverage-pdc-programs.md,42,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:5,PDC,PDC-Programs,学習成果,KA Core,5,要求ごとに活動を作るサービスを書く,ゲーム内の代替評価を検証済み,案内ページへの要求、待ち列、活動の生成、ID付きの処理結果の配分を固定例から選ぶ。実物のサービス作成は評価外。,coverage-pdc-programs.md,43,原典照合結果は監査記録参照
 SDF-Data-Structures:トピック:CS Core:1,SDF,SDF-Data-Structures,トピック,CS Core,1,リスト、スタック、待ち行列、集合、辞書等の抽象データ型と操作,検証済み,港の札入れで、列の位置、スタックと待ち行列の順序、辞書の鍵と集合の所属を操作・判断する。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,13,原典照合結果は監査記録参照
 SDF-Data-Structures:トピック:CS Core:2,SDF,SDF-Data-Structures,トピック,CS Core,2,適切なデータ構造の選択と利用,検証済み,到着順、鍵による検索、処理の重複防止に対応する道具を選んで試す。[検証記録](harbor-structure-choice-audit.md),coverage-sdf-core.md,14,原典照合結果は監査記録参照

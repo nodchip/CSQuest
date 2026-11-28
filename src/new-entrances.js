@@ -1,3 +1,4 @@
+import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
 import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
 import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
@@ -7939,6 +7940,15 @@ export const newEntrances={
    {...scenario("終了時の合計を正しく出し、共通の更新を少なくするなら何を選びますか？",countFewerSharedUpdates.updates.choices,[countFewerSharedUpdates.updates.answer],"それぞれの方法で、共通の帳面に何回足すか調べます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-updates"},
    {...scenario("まだ小計が届いていません。共通の帳面は何を示しますか？",countFewerSharedUpdates.fresh.choices,[countFewerSharedUpdates.fresh.answer],"共通の帳面に書かれた数と、各塔で数えた値を比べます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-fresh"},
    {...scenario("西の小計札が再送され、東の札も届きました。どう集計しますか？",countFewerSharedUpdates.repeat.choices,[countFewerSharedUpdates.repeat.answer],"数と、どの仕事の小計かを示す記号を見ます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-repeat"},
+  ]},
+ 'workshop-let-many-calculators-filter-and-sum-the-tags':{region:'workshop',title:"並行に処理した札の合計を確かめられました",goal:"札を選び、値を変換し、小計をまとめる二つの方法を比べよう。",person:'lira',
+  endingAlt:"工房の計算係が何列もの札を選り分け、各組の小計を一枚の集計板にまとめている。",
+  intro:"値が4以上の札を選び、その値を二倍した合計を出します。札を一枚ずつ見た合計と、計算機でまとめて処理した合計を合わせましょう。",
+  lesson:"データ並列では、多くの要素に同じ処理を当てます。SIMD では一つの命令で複数の要素を扱えます。ここでは GPU で選択と変換を各要素に行い、小計を組ごとにまとめ、CPUで全体を足します。命令を重ねる方法とは、並列にする対象が異なります。",
+  scenarios:[
+   {...scenario("四以上を二倍して足すと、合計はいくつですか？",parallelSelectionAndSum.scalar.choices,[parallelSelectionAndSum.scalar.answer],"どの札が合計に含まれるか確認しましょう。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-scalar"},
+   {...scenario("複数の札を同時に見ます。条件に合わない札と範囲外の枠はどうしますか？",parallelSelectionAndSum.lanes.choices,[parallelSelectionAndSum.lanes.answer],"足し算の結果を変えない値を考えます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-lanes"},
+   {...scenario("GPUから三つの小計が返りました。CPUの検算とどう比べますか？",parallelSelectionAndSum.reduce.choices,[parallelSelectionAndSum.reduce.answer],"個別の小計から全体の合計を求めます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-reduce"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
