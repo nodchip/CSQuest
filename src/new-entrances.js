@@ -1,3 +1,4 @@
+import {runMatrixAndInterpretCodeAndEnvironmentCoverage} from "./workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage.js";
 import {reservationTestMatrixAndDataGeneration} from "./workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data.js";
 import {generateTestsFromReservationModel} from "./workshop-generate-tests-from-a-ferry-reservation-state-model-and-boundaries.js";
 import {chooseTestingLevelsForFerryReservations} from "./workshop-choose-unit-integration-system-acceptance-and-regression-testing.js";
@@ -13302,6 +13303,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("新規・再開、入力や環境にどのような行と列を作りますか？",reservationTestMatrixAndDataGeneration.observe.choices,[reservationTestMatrixAndDataGeneration.observe.answer],"試験の計画として並べる条件"),operationTrial:"fpl-workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data-observe"},
    {...scenario("具体的な初期状態、入力と期待をどう選びますか？",reservationTestMatrixAndDataGeneration.review.choices,[reservationTestMatrixAndDataGeneration.review.answer],"試験用のデータを用意"),operationTrial:"fpl-workshop-build-a-test-matrix-with-valid-boundary-and-restored-reservation-data-review"},
+  ]},
+ 'workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage':{region:'workshop',title:"試した分岐と、試した環境を別々に数えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は予約の判定をまず一つの入力で試し、あとから拒否と境界の条件を足します。同じ数値でも判断できることが違います。",
+  intro:"工房は予約の判定をまず一つの入力で試し、あとから拒否と境界の条件を足します。同じ数値でも判断できることが違います。",
+  lesson:"コードカバレッジは実際に動いた行や分岐などを数えます。実行環境のカバレッジはブラウザー、OS、端末や入力の条件を数えます。試験を実行して期待と照合し、両方で確認した範囲を示します。",
+  scenarios:[
+   {...scenario("行の割合が同じでも、追加の試験で何が分かりましたか？",runMatrixAndInterpretCodeAndEnvironmentCoverage.observe.choices,[runMatrixAndInterpretCodeAndEnvironmentCoverage.observe.answer],"Node.jsが実際に表示した試験の範囲"),operationTrial:"fpl-workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage-observe"},
+   {...scenario("計画した実行と環境の未試験を、どう記録しますか？",runMatrixAndInterpretCodeAndEnvironmentCoverage.review.choices,[runMatrixAndInterpretCodeAndEnvironmentCoverage.review.answer],"別の実行環境を試す"),operationTrial:"fpl-workshop-run-a-test-matrix-and-distinguish-branch-and-browser-coverage-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
