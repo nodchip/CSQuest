@@ -1,3 +1,4 @@
+import {designGateNoticeTradeoffs} from "./workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice.js";
 import {platformAndDeviceGuideConstraints} from "./workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal.js";
 import {designOneActionNoticeInteraction} from "./workshop-make-a-notice-usable-with-one-action-and-clear-feedback.js";
 import {iterateAPrototypeForClosedRouteNotices} from "./workshop-repeat-a-route-sign-design-after-observing-its-use.js";
@@ -12501,6 +12502,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("初訪問と再訪、オンラインのそれぞれでどの情報を渡せますか？",platformAndDeviceGuideConstraints.observe.choices,[platformAndDeviceGuideConstraints.observe.answer],"使うプラットフォームの条件"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-observe"},
    {...scenario("小さい道具と広場の端末で、どう配置を変えますか？",platformAndDeviceGuideConstraints.review.choices,[platformAndDeviceGuideConstraints.review.answer],"端末の条件を比べる"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-review"},
+  ]},
+ 'workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice':{region:'workshop',title:"案内の予算が変わったとき、使いやすさと安全を両立できる案を選ぼう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"門が閉じた時に知らせる道具の予算が十枚から七枚に減りました。安全に迂回し、余計な記録を残さずに案内できる方法を選びます。",
+  intro:"門が閉じた時に知らせる道具の予算が十枚から七枚に減りました。安全に迂回し、余計な記録を残さずに案内できる方法を選びます。",
+  lesson:"設計の制約には予算、時間、人手、機器があります。前提を変えたときは用件を満たす案を絞り、便利さ、情報の扱い、危険な案内を避ける方法を一緒に考えます。どの条件が選択の理由になったかを記録します。",
+  scenarios:[
+   {...scenario("予算が七枚に変わった場合、どの案をどんな条件付きで選びますか？",designGateNoticeTradeoffs.observe.choices,[designGateNoticeTradeoffs.observe.answer],"案を作り運用する架空の費用"),operationTrial:"fpl-workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice-observe"},
+   {...scenario("人手や更新の速さが変わったら、何を調べ直しますか？",designGateNoticeTradeoffs.review.choices,[designGateNoticeTradeoffs.review.answer],"条件がさらに変わった場合"),operationTrial:"fpl-workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
