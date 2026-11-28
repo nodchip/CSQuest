@@ -1,3 +1,4 @@
+import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
 import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
 import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
@@ -9449,6 +9450,15 @@ export const newEntrances={
    {...scenario("同じ場所へもっと安く行ける道を見つけたら、どの記録を更新しますか？",routeBeamAndBidirectionalCases.maintain.choices,[routeBeamAndBidirectionalCases.maintain.answer],"A*の候補に、同じ場所までのもっと安い道が届く"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain"},
    {...scenario("ビーム幅1、幅2、A*の展開と結果を比べて、何が言えますか？",routeBeamAndBidirectionalCases.beam.choices,[routeBeamAndBidirectionalCases.beam.answer],"深さごとに見積もりの良い場所だけを残す"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam"},
    {...scenario("矢印のある道で、目的地の側から戻る探索は何をたどりますか？",routeBeamAndBidirectionalCases.twoEnds.choices,[routeBeamAndBidirectionalCases.twoEnds.answer],"道は矢印の向きにしか進めない。ここでは辺の本数を数える"),operationTrial:"fpl-workshop-keep-two-route-candidates-until-the-searches-meet-twoEnds"},
+  ]},
+ 'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge':{region:'workshop',title:"近くの谷と、地図全体で一番低い場所を見分けられました",goal:"隣だけを調べる手順をたどり、より遠くへ進むとどの候補が見つかるか選びましょう。",person:'lira',
+  endingAlt:"調査隊が尾根と尾根をつなぐ低い地点から、向こうの谷と草地を見渡しています。",
+  intro:"調査隊は、工房を置くときの負担が小さい場所を探しています。一番近い谷が全体で一番良いとは限らず、道の向きによって地形が変わります。",
+  lesson:"山登り法などの局所探索は、隣の候補の値を使って進むので、地図全体の最良に届かないことがあります。タブー探索は直近の動きを一時的に禁止し、同じ場所での往復を避ける方法です。",
+  scenarios:[
+   {...scenario("今より負担の小さい隣へだけ動くと、どこまで進みますか？",ridgeLocalSearchCases.valley.choices,[ridgeLocalSearchCases.valley.answer],"負担の小さい場所を探す。道は A―B―C―D だけ"),operationTrial:"fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-valley"},
+   {...scenario("一方向へ歩いた記録から、尾根、鞍点、谷の違いをどう読みますか？",ridgeLocalSearchCases.topology.choices,[ridgeLocalSearchCases.topology.answer],"東西と南北に一歩動いたときの高さ"),operationTrial:"fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-topology"},
+   {...scenario("タブー探索では、どんなときに一時的な悪化や禁止した動きを許しますか？",ridgeLocalSearchCases.tabu.choices,[ridgeLocalSearchCases.tabu.answer],"局所探索に、しばらく禁止する動きを加える"),operationTrial:"fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-tabu"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

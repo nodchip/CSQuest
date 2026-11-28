@@ -406,9 +406,9 @@ AI-Search:トピック:CS Core:2b.i,AI,AI-Search,トピック,CS Core,2b.i,反�
 AI-Search:トピック:CS Core:2c,AI,AI-Search,トピック,CS Core,2c,一様費用探索,検証済み,累積費用を優先する待機列で、非負の固定費用の最適な経路を選ぶ。,coverage-ai-search.md,21,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:3,AI,AI-Search,トピック,CS Core,3,ヒューリスティックを使う探索,部分,依頼42・43・372などの固定例。一般の手法選択は未評価。,coverage-ai-search.md,22,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:CS Core:3a,AI,AI-Search,トピック,CS Core,3a,見積もりの構築と許容性,検証済み,四方向の移動を壁なしに緩め、縦横の距離を作り、高い見積もりの例と許容性を判定する。,coverage-ai-search.md,23,原典照合結果は監査記録参照
-AI-Search:トピック:CS Core:3b,AI,AI-Search,トピック,CS Core,3b,山登り法,部分,依頼372で高い隣へ移動。一般の地形や同点は未評価。,coverage-ai-search.md,24,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:3b,AI,AI-Search,トピック,CS Core,3b,山登り法,検証済み,目的値が改善する隣だけへ進む手順を、負担を最小化する固定地図に適用する。,coverage-ai-search.md,24,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:3c,AI,AI-Search,トピック,CS Core,3c,局所最小と探索地形,部分,依頼372で見晴らし最大化の局所最大と谷を扱う。局所最小化の一般例や地形全般は未評価。,coverage-ai-search.md,25,原典照合結果は監査記録参照・親子重複候補
-AI-Search:トピック:CS Core:3c.i,AI,AI-Search,トピック,CS Core,3c.i,局所解と大域解,部分,依頼372で C と E を比較。一般の大域最適性は未評価。,coverage-ai-search.md,26,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:3c.i,AI,AI-Search,トピック,CS Core,3c.i,局所解と大域解,検証済み,隣り合う場所に対して最小のBと、全体で最小のDを区別する。,coverage-ai-search.md,26,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:3d,AI,AI-Search,トピック,CS Core,3d,貪欲最良優先探索,検証済み,見積もりhだけを基準にした順序と費用8の結果を、同じグラフのA*と比較する。,coverage-ai-search.md,27,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:3e,AI,AI-Search,トピック,CS Core,3e,A* 探索,検証済み,g+hの順序、低いgでの再展開、目標を取り出した時点の終了条件を照合する。,coverage-ai-search.md,28,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:4,AI,AI-Search,トピック,CS Core,4,グラフ探索の時間・空間計算量,検証済み,隣接リスト・発見済み・待機列を使う幅優先の時間O(V+E)と領域O(V)、木の指数増加を区別する。,coverage-ai-search.md,29,原典照合結果は監査記録参照
@@ -424,9 +424,9 @@ AI-Search:トピック:Non-core:10,AI,AI-Search,トピック,Non-core,10,探索�
 AI-Search:トピック:Non-core:10a,AI,AI-Search,トピック,Non-core,10a,探索木を作る,検証済み,一状態から合法な操作の枝を作り、経路を延ばすときの扱いを選ぶ。,coverage-ai-search.md,39,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10b,AI,AI-Search,トピック,Non-core,10b,動的な探索空間,検証済み,使う操作が途中で変わり、現在の状態で次の候補と以前の計画を見直す。,coverage-ai-search.md,40,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10c,AI,AI-Search,トピック,Non-core,10c,組合せ爆発,検証済み,深さ6の二分木で127節を数え、層を深くするごとの候補数を比較する。,coverage-ai-search.md,41,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:10d,AI,AI-Search,トピック,Non-core,10d,尾根・鞍点・局所最小などの地形,部分,依頼372で局所最大と谷、固定格子の尾根方向と鞍点の近傍を比較。一般の連続地形や局所最小化は未評価。,coverage-ai-search.md,42,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:11,AI,AI-Search,トピック,Non-core,11,局所探索,部分,依頼372で山登りと別の開始地点を操作。一般の局所探索は未評価。,coverage-ai-search.md,43,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:12,AI,AI-Search,トピック,Non-core,12,タブー探索,部分,依頼372で直前の地点を１回禁止し、最良値の更新による例外を同点を含む固定例で比較。長い記憶や一般の例外基準は未評価。,coverage-ai-search.md,44,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:10d,AI,AI-Search,トピック,Non-core,10d,尾根・鞍点・局所最小などの地形,検証済み,縦と横の差が異なる三地点を比較し、尾根・鞍点・谷底を見分ける。,coverage-ai-search.md,42,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:11,AI,AI-Search,トピック,Non-core,11,局所探索,検証済み,近傍だけの反復改善を試し、より悪い地点を許す方法と比較する。,coverage-ai-search.md,43,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:12,AI,AI-Search,トピック,Non-core,12,タブー探索,検証済み,直前の動きに関する有限の禁止と、最良を更新する場合の例外を選ぶ。,coverage-ai-search.md,44,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:13,AI,AI-Search,トピック,Non-core,13,A* の変種,部分,依頼369で IDA* の上限３→４→５→６と道筋の深さ優先探索を操作。SMA*・RBFS、循環や一般の性能は未評価。,coverage-ai-search.md,45,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:14,AI,AI-Search,トピック,Non-core,14,２人対戦の追加事項,部分,依頼45で有限の石取りを終局まで探索。各子項目全体は未照合。,coverage-ai-search.md,46,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:14a,AI,AI-Search,トピック,Non-core,14a,地平効果,部分,依頼44で浅い仮評価が打切りの先の不利な応手を見落とす固定例。一般の対戦や対策は未評価。,coverage-ai-search.md,47,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
 import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
 import {safeHeuristicComparisonCases} from "./workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path.js";
 import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
@@ -5567,6 +5568,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-valley":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"Bは隣より良い局所最小です。Dへ行くには一度負担の増えるCを通ります。",run:ridgeLocalSearchCases.valley.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-topology":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"方向により変化を調べると、同じ高さの方向や上下が混じる地点を区別できます。",run:ridgeLocalSearchCases.topology.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-tabu":{button:'workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-trial',label:"この判断を試す",success:"タブーの期間を決め、必要なら最良値を更新する動きの例外も決めます。",run:ridgeLocalSearchCases.tabu.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-maintain":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"より安い道の情報で記録を更新します。目標は最小の優先度で取り出したときに採用します。",run:routeBeamAndBidirectionalCases.maintain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-beam":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"ビーム探索は各段の候補数を制限し、取り除いた場所が必要だと探索に失敗します。",run:routeBeamAndBidirectionalCases.beam.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-route-candidates-until-the-searches-meet-twoEnds":{button:'workshop-keep-two-route-candidates-until-the-searches-meet-trial',label:"この判断を試す",success:"Gから戻るには逆向きの辺を調べ、MからGまでの実際の向きと合わせます。",run:routeBeamAndBidirectionalCases.twoEnds.run,draw:drawNoticeLogicTable},
