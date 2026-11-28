@@ -1,3 +1,4 @@
+import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
 import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
@@ -7929,6 +7930,15 @@ export const newEntrances={
    {...scenario("西から引き、東に足す在庫を、いつ確定しますか？",committedWarehouseTransfer.during.choices,[committedWarehouseTransfer.during.answer],"外から見える合計がどうなるか考えます。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-during"},
    {...scenario("西の分を引いたところで確定せず閉じました。開き直すとどうなりますか？",committedWarehouseTransfer.crash.choices,[committedWarehouseTransfer.crash.answer],"確定する前に閉じたときの行を見ます。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-crash"},
    {...scenario("一つずつ処理するだけで、故障に備えられますか？",committedWarehouseTransfer.claim.choices,[committedWarehouseTransfer.claim.answer],"活動の競合を防ぐ条件と、記録を守る条件を整理します。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-claim"},
+  ]},
+ 'workshop-count-many-signals-with-fewer-shared-updates':{region:'workshop',title:"二つの塔の知らせを効率よく数えられました",goal:"共通の更新回数、途中の読み取り、小計の重複を比べよう。",person:'lira',
+  endingAlt:"二つの塔の係がそれぞれ数えた知らせを小計札に書き、共通の大きな帳面の前で照合している。",
+  intro:"二つの塔から多くの知らせが届きます。共通の帳面に毎回書く方法と、塔ごとの小計を届ける方法では何が変わるでしょう。",
+  lesson:"共通の更新を減らすには、各活動が別々に数え、後で小計をまとめる方法があります。何回共有状態を更新するかと、いつ他の活動から新しい数が見えるかを比べます。再送を受け付けるなら、どの小計をすでに足したかを記録する方法も必要です。",
+  scenarios:[
+   {...scenario("終了時の合計を正しく出し、共通の更新を少なくするなら何を選びますか？",countFewerSharedUpdates.updates.choices,[countFewerSharedUpdates.updates.answer],"それぞれの方法で、共通の帳面に何回足すか調べます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-updates"},
+   {...scenario("まだ小計が届いていません。共通の帳面は何を示しますか？",countFewerSharedUpdates.fresh.choices,[countFewerSharedUpdates.fresh.answer],"共通の帳面に書かれた数と、各塔で数えた値を比べます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-fresh"},
+   {...scenario("西の小計札が再送され、東の札も届きました。どう集計しますか？",countFewerSharedUpdates.repeat.choices,[countFewerSharedUpdates.repeat.answer],"数と、どの仕事の小計かを示す記号を見ます。"),operationTrial:"fpl-workshop-count-many-signals-with-fewer-shared-updates-repeat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

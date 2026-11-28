@@ -1,3 +1,4 @@
+import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
 import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
@@ -5417,6 +5418,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-many-signals-with-fewer-shared-updates-updates":{button:'workshop-count-many-signals-with-fewer-shared-updates-trial',label:"小計の共有回数を比べる",success:"共通の書き込み回数を減らせました。",run:countFewerSharedUpdates.updates.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-many-signals-with-fewer-shared-updates-fresh":{button:'workshop-count-many-signals-with-fewer-shared-updates-trial',label:"途中の合計と最新性を区別する",success:"数が見える時刻を説明できました。",run:countFewerSharedUpdates.fresh.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-many-signals-with-fewer-shared-updates-repeat":{button:'workshop-count-many-signals-with-fewer-shared-updates-trial',label:"再送された小計の重複を避ける",success:"小計を一つずつ数えられました。",run:countFewerSharedUpdates.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-during":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"二つの更新を一つにまとめて確定する",success:"箱の合計を16に保てました。",run:committedWarehouseTransfer.during.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-crash":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"未確定と確定の記録を読み分ける",success:"途中の変更を取り消した値を確認できました。",run:committedWarehouseTransfer.crash.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-claim":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"実行の順序と障害後の記録を区別する",success:"順序と障害を別の条件として扱えました。",run:committedWarehouseTransfer.claim.run,draw:drawNoticeLogicTable},
