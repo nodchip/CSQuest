@@ -1,3 +1,4 @@
+import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
 import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
 import {designAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
 import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
@@ -15189,6 +15190,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの頼み方なら、係が東と西の結果を検査しやすいですか？",validateMockLanguageReply.observe.choices,[validateMockLanguageReply.observe.answer],"補助役に渡せるもの"),operationTrial:"fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-observe"},
    {...scenario("補助役は西09:35と東09:50を返しました。決めた欄はそろっています。どうしますか？",validateMockLanguageReply.review.choices,[validateMockLanguageReply.review.answer],"返答と原本"),operationTrial:"fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-review"},
+  ]},
+ 'workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases':{region:'workshop',title:"二つの集計案を、重なった札と空欄で比べよう",goal:"作者によらず、同じ入力と期待値で二つの案を試します。",person:'lira',
+  endingAlt:"係が書いた案と補助役が作った案で、普段の札を数えると結果がそろいました。一人が二度出した札や空欄も、同じ規則で数えられるか調べます。",
+  intro:"係が書いた案と補助役が作った案で、普段の札を数えると結果がそろいました。一人が二度出した札や空欄も、同じ規則で数えられるか調べます。",
+  lesson:"人とAIが作った実装は、共通の仕様・データ・環境で比較できます。期待値を先に決め、差の出た例を説明し、観察した範囲と採用後の点検を残します。",
+  scenarios:[
+   {...scenario("空欄を除き、同じ番号は一つに数えます。入力 `A、A、空欄、B` の正答と合うのはどちらですか？",compareGeneratedPrograms.observe.choices,[compareGeneratedPrograms.observe.answer],"同じ入力を渡す"),operationTrial:"fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-observe"},
+   {...scenario("案２を採用する前に、どんな比較を続けますか？",compareGeneratedPrograms.review.choices,[compareGeneratedPrograms.review.answer],"採用前に残る確認"),operationTrial:"fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

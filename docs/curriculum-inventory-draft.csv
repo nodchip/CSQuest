@@ -3675,7 +3675,7 @@ SPD-Interactive:学習成果:Non-core:2,SPD,SPD-Interactive,学習成果,Non-cor
 SPD-Interactive:学習成果:Non-core:3,SPD,SPD-Interactive,学習成果,Non-core,3,報道目的の物語を構成するノートを作る,ゲーム内の代替評価を検証済み,ニュースの要点、比較できる条件、計算のセル、欠落と出所を読者がたどれる順に組む,coverage-spd-interactive.md,27,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:4,SPD,SPD-Interactive,学習成果,Non-core,4,データを用いて探索的な図を作る対話型コードを実装,ゲーム内の代替評価を検証済み,実ブラウザーで件数と割合を切り替え、最大の港の変化と表とグラフの一致を照合,coverage-spd-interactive.md,28,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:5,SPD,SPD-Interactive,学習成果,Non-core,5,LLM を用いるプログラムを作る,ゲーム内の代替評価を検証済み,固定の依頼文と模擬返答を使い、欄・値・原本を照合して不適合の返答を保留,coverage-spd-interactive.md,29,原典照合結果は監査記録参照
-SPD-Interactive:学習成果:Non-core:6,SPD,SPD-Interactive,学習成果,Non-core,6,AI と人が開発したプログラムを比較,部分,841で架空の人製・AI製の二候補に同じ固定試験を適用し、修正後を再試験。実プログラムの生成や一般的な比較は未評価。,coverage-spd-interactive.md,30,原典照合結果は監査記録参照
+SPD-Interactive:学習成果:Non-core:6,SPD,SPD-Interactive,学習成果,Non-core,6,AI と人が開発したプログラムを比較,ゲーム内の代替評価を検証済み,同じ仕様と重複・空欄のテストで２案の出力を比べ、両方の正確さと比較の限界を判断,coverage-spd-interactive.md,30,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:7,SPD,SPD-Interactive,学習成果,Non-core,7,画面なしで人と対話するシステムを実装,未照合,実システムと代替は未確認。,coverage-spd-interactive.md,31,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:8,SPD,SPD-Interactive,学習成果,Non-core,8,対話型分析と構築されたパイプライン等を比較,ゲーム内の代替評価を検証済み,探索の条件変更・可視化と、規則・入力・版・結果・例外を残す反復処理を比較,coverage-spd-interactive.md,32,原典照合結果は監査記録参照
 SPD-Interactive:学習成果:Non-core:9,SPD,SPD-Interactive,学習成果,Non-core,9,ノートブックでプログラムを書く,ゲーム内の代替評価を検証済み,Jupyter NotebookClientで２回の新規カーネルを実行し、再計算前の古い値と再計算後の値を照合,coverage-spd-interactive.md,33,原典照合結果は監査記録参照
