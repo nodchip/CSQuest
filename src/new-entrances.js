@@ -1,3 +1,4 @@
+import {CartTrajectoryTiming} from "./workshop-keep-a-carts-route-and-smooth-its-timing.js";
 import {WorkshopArmAndGrip} from "./workshop-place-a-two-joint-arm-and-hold-a-fragile-jar.js";
 import {WorkshopNavigationChoices} from "./workshop-choose-between-reflex-shortest-route-and-expected-travel-cost.js";
 import {WorkshopJointMap} from "./workshop-update-a-map-and-position-together-when-landmarks-are-uncertain.js";
@@ -10165,6 +10166,15 @@ export const newEntrances={
    {...scenario("どの角度から同じ手先の位置になりますか？",WorkshopArmAndGrip.forward.choices,[WorkshopArmAndGrip.forward.answer],"長さ１ずつの腕を二つ曲げる"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-forward"},
    {...scenario("棚を避けて壺を取るにはどの姿勢を選びますか？",WorkshopArmAndGrip.inverse.choices,[WorkshopArmAndGrip.inverse.answer],"手先の位置から曲げ方を選ぶ"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-inverse"},
    {...scenario("壺を滑らせず壊さない力はどれですか？",WorkshopArmAndGrip.grip.choices,[WorkshopArmAndGrip.grip.answer],"左右の指で垂直な壺を支える"),operationTrial:"fpl-workshop-place-a-two-joint-arm-and-hold-a-fragile-jar-grip"},
+  ]},
+ 'workshop-keep-a-carts-route-and-smooth-its-timing':{region:'workshop',title:"荷台の道と走る速さを調整した",goal:"通る線を選び、速さと加速度の上限を守る所要時間を決めてください。",person:'lira',
+  endingAlt:"三つの砂時計を置いた工房で、棚をよける弧を通って荷台が着く様子",
+  intro:"工房で荷台の経路を選びます。棚を避けるだけでなく、品を倒さず滑らかに発進して止まりたいそうです。",
+  lesson:"経路は通る場所を決め、軌道はその場所を通る時刻も決めます。同じ経路でも速さを変えると、速さや加速度の上限を守れる候補が変わります。",
+  scenarios:[
+   {...scenario("どの線を通りますか？",CartTrajectoryTiming.path.choices,[CartTrajectoryTiming.path.answer],"ぶつからない通り道を選びます。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-path"},
+   {...scenario("出発と到着で止まり、途中の上限も守る最短候補は何秒ですか？",CartTrajectoryTiming.timing.choices,[CartTrajectoryTiming.timing.answer],"最大の速さは 1 以下、加速度の大きさは 2 以下です。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-timing"},
+   {...scenario("加速度の上限だけが下がったら、どう変えますか？",CartTrajectoryTiming.failure.choices,[CartTrajectoryTiming.failure.answer],"通常と重い品の上限を比べてください。"),operationTrial:"fpl-workshop-keep-a-carts-route-and-smooth-its-timing-failure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
