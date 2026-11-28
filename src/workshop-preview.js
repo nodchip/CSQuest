@@ -1,3 +1,4 @@
+import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
 import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
 import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
 import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
@@ -5659,6 +5660,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-impact":{button:'workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-trial',label:"この判断を試す",success:"分母は97パーセンタイルのしきい値で自動選定された患者です。46.5%は別の選び方での試算です。",run:SupportImpactCouncil.impact.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-ethics":{button:'workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-trial',label:"この判断を試す",success:"利益と負担の両方を見ます。本人が記録を訂正したり、別の決め方で調べたりできるようにします。",run:SupportImpactCouncil.ethics.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-explain":{button:'workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-trial',label:"この判断を試す",success:"説明は判断を確かめる手掛かりです。根拠が本人の事情と合うかは別に見直します。",run:SupportImpactCouncil.explain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-proxy":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"学習したい答えの代理として費用を使うと、利用できるサービスの差も反映します。支援目的に合う正解で評価します。",run:AssistanceBiasAudit.proxy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-measure":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"評価の分母を必要だった人にそろえ、それぞれの再現率を比べます。全体を良く見せるだけでは違いを発見できません。",run:AssistanceBiasAudit.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-remedy":{button:'workshop-check-the-prediction-target-and-measure-whose-need-was-missed-trial',label:"この判断を試す",success:"どの目的で順位を付けるかと、どの見逃しを測るかを合わせます。同じ件数だけでは、支援の機会が等しくなったかは決まりません。",run:AssistanceBiasAudit.remedy.run,draw:drawNoticeLogicTable},

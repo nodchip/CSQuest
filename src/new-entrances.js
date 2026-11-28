@@ -1,3 +1,4 @@
+import {SupportImpactCouncil} from "./workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal.js";
 import {AssistanceBiasAudit} from "./workshop-check-the-prediction-target-and-measure-whose-need-was-missed.js";
 import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
 import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
@@ -10375,6 +10376,15 @@ export const newEntrances={
    {...scenario("費用の予測が合っていれば、支援の必要性も公平に測れていますか？",AssistanceBiasAudit.proxy.choices,[AssistanceBiasAudit.proxy.answer],"医療支援プログラムを調べた研究"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-proxy"},
    {...scenario("全体と二群の再現率をどう読みますか？",AssistanceBiasAudit.measure.choices,[AssistanceBiasAudit.measure.answer],"後日確認した、支援が必要だった人の見逃し"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-measure"},
    {...scenario("どんな条件をそろえて次の評価をしますか？",AssistanceBiasAudit.remedy.choices,[AssistanceBiasAudit.remedy.answer],"結果の読み方を選ぶ"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-remedy"},
+  ]},
+ 'workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal':{region:'workshop',title:"支援の予測が人に与える影響と見直し方を調べた",goal:"研究の分母を確認し、支援への影響と、説明と訂正の方法を選んでください。",person:'lira',
+  endingAlt:"支援を受ける条件と見直しの方法を住民と話し合う評議会",
+  intro:"評議会は、支援の候補に入れなかった人の話を聞きました。実際の研究の結果と、間違いがあったときの見直し方を考えます。",
+  lesson:"社会への影響は、予測の成績だけでなく、誰が機会を得て誰が負担を受けたかで確かめます。根拠と限界を示し、影響を受ける人が説明や見直しを求められるようにします。",
+  scenarios:[
+   {...scenario("研究の17.7%と46.5%は何を比べていますか？",SupportImpactCouncil.impact.choices,[SupportImpactCouncil.impact.answer],"支援候補の構成がどう変わるか"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-impact"},
+   {...scenario("支援の仕組みで誰のどんな影響を確かめますか？",SupportImpactCouncil.ethics.choices,[SupportImpactCouncil.ethics.answer],"窓口で起きる影響"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-ethics"},
+   {...scenario("選ばれた理由を何とともに伝えますか？",SupportImpactCouncil.explain.choices,[SupportImpactCouncil.explain.answer],"候補に入った理由を尋ねられた"),operationTrial:"fpl-workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal-explain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
