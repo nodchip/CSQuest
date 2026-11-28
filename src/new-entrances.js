@@ -1,3 +1,4 @@
+import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
 import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
 import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
@@ -8039,6 +8040,15 @@ export const newEntrances={
    {...scenario("荷札を漏れなく重複なしで数えるには、どう配りますか？",workerSegmentsAndRouting.segments.choices,[workerSegmentsAndRouting.segments.answer],"何回一つの札が数えられるか確かめます。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-segments"},
    {...scenario("甲の荷札と、三人に必要な手順変更はどこへ送りますか？",workerSegmentsAndRouting.routing.choices,[workerSegmentsAndRouting.routing.answer],"送りたい範囲をそれぞれ決めます。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-routing"},
    {...scenario("甲12、乙10、丙8の小計が届きました。全体の重さは？",workerSegmentsAndRouting.collect.choices,[workerSegmentsAndRouting.collect.answer],"三つの小計をすべて使います。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-collect"},
+  ]},
+ 'workshop-collect-two-depots-reports-without-waiting-in-line':{region:'workshop',title:"二つの倉庫の報告をあわせて集計できました",goal:"独立した問い合わせを進め、通信の時間と未確認の結果を扱おう。",person:'lira',
+  endingAlt:"二つの集落から別々の使いが荷の報告を持って橋を渡り、工房の係が二枚の札を合わせる。",
+  intro:"二つの倉庫から荷の数を聞きます。問い合わせを待つ間にできる仕事を進め、来なかった報告の扱いも決めましょう。",
+  lesson:"互いに依存しない通信は同時に始め、待つ間に他の計算を進められます。通信の遅延と、一秒で運べる量は別の条件です。報告をまとめるときは、全部そろう条件と、期限内に報告がそろわなかった場合を決めます。再送する場合は、同じ依頼の結果を二度足さないようにします。",
+  scenarios:[
+   {...scenario("独立した二つの報告と、すぐに書ける見出しがあります。どの順番に進めますか？",crossSiteParallelReduction.overlap.choices,[crossSiteParallelReduction.overlap.answer],"それぞれが何を待つか見ます。"),operationTrial:"fpl-workshop-collect-two-depots-reports-without-waiting-in-line-overlap"},
+   {...scenario("この模型で、20 MiB の転送に往復分も足すと何秒ですか？",crossSiteParallelReduction.transfer.choices,[crossSiteParallelReduction.transfer.answer],"転送量を一秒で運べる量で割り、往復分を足します。"),operationTrial:"fpl-workshop-collect-two-depots-reports-without-waiting-in-line-transfer"},
+   {...scenario("西だけ返事があり、東は期限を過ぎました。集計をどう扱いますか？",crossSiteParallelReduction.timeout.choices,[crossSiteParallelReduction.timeout.answer],"得られた情報と、まだ分からない情報を区別します。"),operationTrial:"fpl-workshop-collect-two-depots-reports-without-waiting-in-line-timeout"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

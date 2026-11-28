@@ -1,3 +1,4 @@
+import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
 import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
 import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
@@ -5428,6 +5429,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-overlap":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"問い合わせと他の作業を重ねる",success:"通信を待ちながら、手元の表を準備できました。",run:crossSiteParallelReduction.overlap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-transfer":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"通信の遅延と転送時間を分ける",success:"条件を合わせた時間を求められました。",run:crossSiteParallelReduction.transfer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-two-depots-reports-without-waiting-in-line-timeout":{button:'workshop-collect-two-depots-reports-without-waiting-in-line-trial',label:"期限後の部分結果と再確認を扱う",success:"得られた範囲を明らかにして、続けて確認できました。",run:crossSiteParallelReduction.timeout.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-segments":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"入力範囲を複数の係に割り当てる",success:"すべての札を別々の係に渡せました。",run:workerSegmentsAndRouting.segments.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-routing":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"一人向けと複数の受け手向けの連絡を送る",success:"必要な場所に知らせを届けられました。",run:workerSegmentsAndRouting.routing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-collect":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"重複しない小計を集約する",success:"全体で30になりました。",run:workerSegmentsAndRouting.collect.run,draw:drawNoticeLogicTable},
