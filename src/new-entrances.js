@@ -1,3 +1,4 @@
+import {implementChangesAcrossAnExistingRepository} from "./workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records.js";
 import {generatedDocumentationAndProjectStyle} from "./workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide.js";
 import {initializeCollectionServiceAndRepairDefensively} from "./workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges.js";
 import {atomicReservationStateAcrossWorkers} from "./workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update.js";
@@ -13212,6 +13213,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("小さな部品をチームで作る場合、どの規約と文を使いますか？",generatedDocumentationAndProjectStyle.observe.choices,[generatedDocumentationAndProjectStyle.observe.answer],"小さなPythonの部品で揃えること"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-observe"},
    {...scenario("自動生成された文書から、何を確かめて更新しますか？",generatedDocumentationAndProjectStyle.review.choices,[generatedDocumentationAndProjectStyle.review.answer],"pydocで作った文書"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-review"},
+  ]},
+ 'workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records':{region:'workshop',title:"変更が及ぶ場所を先に調べ、既存の道具を使う人を確かめよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は案内の更新日に時刻も出したいと考えています。新しく作る場合と、別の工房で使われている古い案内を直す場合を比べます。",
+  intro:"工房は案内の更新日に時刻も出したいと考えています。新しく作る場合と、別の工房で使われている古い案内を直す場合を比べます。",
+  lesson:"既存の仕組みを変えるときは、影響する利用者、公開する操作、保存、他の部品と試験を調べます。変更前に動作を確認し、小さく実施して、新しい条件と既存の結果を試し、運用と記録を更新します。",
+  scenarios:[
+   {...scenario("新しく作る場合と既存の道具を直す場合で、影響をどう調べますか？",implementChangesAcrossAnExistingRepository.observe.choices,[implementChangesAcrossAnExistingRepository.observe.answer],"どこへ変更が広がるか"),operationTrial:"fpl-workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records-observe"},
+   {...scenario("変える範囲を決めたあと、実装と新旧の動作をどの順で確かめますか？",implementChangesAcrossAnExistingRepository.review.choices,[implementChangesAcrossAnExistingRepository.review.answer],"具体的に直す順番"),operationTrial:"fpl-workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
