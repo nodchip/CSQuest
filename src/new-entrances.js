@@ -1,3 +1,4 @@
+import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
 import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
 import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
 import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
@@ -9560,6 +9561,15 @@ export const newEntrances={
    {...scenario("花弁が5 cm以上と分かったとき、virginicaの割合をどの件数から求めますか？",irisBayesWorkedExamples.actual.choices,[irisBayesWorkedExamples.actual.answer],"二種類のアヤメを各50件測った実データ"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-actual"},
    {...scenario("同時に起こる二つの条件を使い、仮説の事後確率をどう求めますか？",irisBayesWorkedExamples.derive.choices,[irisBayesWorkedExamples.derive.answer],"二つの条件付き確率から、同時に起こる確率を作る"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-derive"},
    {...scenario("もとの種類の割合を変えると、同じ証拠からの推定はどう変わりますか？",irisBayesWorkedExamples.prior.choices,[irisBayesWorkedExamples.prior.answer],"新しい集団では、仮にvirginicaが全体の20%だとする"),operationTrial:"fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-prior"},
+  ]},
+ 'workshop-count-shared-coin-outcomes-only-once':{region:'workshop',title:"二枚の硬貨から、重なりと独立を見分けられました",goal:"枚数の確率を求め、出来事の重なりと、独立かどうかを区別しましょう。",person:'lira',
+  endingAlt:"市の作業台に二枚の硬貨と色の石があり、係が重なり合う結果を分けて数えています。",
+  intro:"二枚の硬貨を投げ、表の枚数を記録します。表になる出来事を足すとき、二つの出来事に同じ結果が含まれるか確認します。",
+  lesson:"確率は0以上で、全体の確率は1です。重なりのない出来事は確率を足せます。独立かどうかは、同時に起こる確率と、個別に起こる確率の積を比べます。",
+  scenarios:[
+   {...scenario("表の枚数Xは0、1、2のどれかです。それぞれどの確率になりますか？",probabilityCoinsAndIndependenceCases.outcomeSpace.choices,[probabilityCoinsAndIndependenceCases.outcomeSpace.answer],"二枚の公平な硬貨を、互いに影響せず投げる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-outcomeSpace"},
+   {...scenario("少なくとも一枚が表になる確率をどう求めますか？",probabilityCoinsAndIndependenceCases.union.choices,[probabilityCoinsAndIndependenceCases.union.answer],"少なくとも一枚が表になる確率を調べる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-union"},
+   {...scenario("表の出来事を二つ比べたとき、どの組が独立ですか？",probabilityCoinsAndIndependenceCases.independence.choices,[probabilityCoinsAndIndependenceCases.independence.answer],"同時に起こる確率を、個別の確率の積と比べる"),operationTrial:"fpl-workshop-count-shared-coin-outcomes-only-once-independence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

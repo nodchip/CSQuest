@@ -1,3 +1,4 @@
+import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
 import {irisBayesWorkedExamples} from "./workshop-update-the-iris-estimate-after-measuring-a-petal.js";
 import {symbolicAndLearnedRecordsCases} from "./workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs.js";
 import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
@@ -5578,6 +5579,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-shared-coin-outcomes-only-once-outcomeSpace":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"枚数が同じ別の結果は、重ならないので両方の確率を足します。",run:probabilityCoinsAndIndependenceCases.outcomeSpace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-shared-coin-outcomes-only-once-union":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"排反なら確率を足せます。重なる場合は二回数えた分を戻します。",run:probabilityCoinsAndIndependenceCases.union.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-shared-coin-outcomes-only-once-independence":{button:'workshop-count-shared-coin-outcomes-only-once-trial',label:"この判断を試す",success:"独立かは同時確率と個別の確率の積を比較します。",run:probabilityCoinsAndIndependenceCases.independence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-actual":{button:'workshop-update-the-iris-estimate-after-measuring-a-petal-trial',label:"この判断を試す",success:"証拠に当てはまる46件を分母にし、その中の44件を数えます。",run:irisBayesWorkedExamples.actual.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-derive":{button:'workshop-update-the-iris-estimate-after-measuring-a-petal-trial',label:"この判断を試す",success:"同時に起こる確率は二つの書き方で等しく、証拠の確率で割ると事後確率を求められます。",run:irisBayesWorkedExamples.derive.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-the-iris-estimate-after-measuring-a-petal-prior":{button:'workshop-update-the-iris-estimate-after-measuring-a-petal-trial',label:"この判断を試す",success:"条件付きの長さの率と、観測前の二種の割合を合わせるため、事後の割合が変わります。",run:irisBayesWorkedExamples.prior.run,draw:drawNoticeLogicTable},
