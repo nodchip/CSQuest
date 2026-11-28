@@ -1,3 +1,4 @@
+import {doorNoticeSamplingAndUniversalDesign} from "./workshop-review-a-small-sample-and-design-route-information-for-more-people.js";
 import {interpretRouteSymbolsAcrossCultures} from "./workshop-check-what-a-route-symbol-means-to-each-traveler.js";
 import {formatFestivalTimeForReaders} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
 import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
@@ -12157,6 +12158,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("旅人から、何を決めつけずに聞きますか？",interpretRouteSymbolsAcrossCultures.observe.choices,[interpretRouteSymbolsAcrossCultures.observe.answer],"知らせを受け取った人"),operationTrial:"fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-observe"},
    {...scenario("異なる解釈の人が使う案内をどう試作しますか？",interpretRouteSymbolsAcrossCultures.review.choices,[interpretRouteSymbolsAcrossCultures.review.answer],"共同で決める案"),operationTrial:"fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-review"},
+  ]},
+ 'workshop-review-a-small-sample-and-design-route-information-for-more-people':{region:'workshop',title:"試せた人の範囲を確かめ、案内を使える場面を増やそう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"西門に新しい案内を置きました。晴れた昼の観察が終わり、次に誰に試してもらうか考えます。",
+  intro:"西門に新しい案内を置きました。晴れた昼の観察が終わり、次に誰に試してもらうか考えます。",
+  lesson:"評価では誰が参加できたかと、観察した環境を示します。ユニバーサルデザインでは利用条件の違いを初めから考え、情報の同等性、使う場所や選べる操作を試し、残る障壁の調整を考えます。",
+  scenarios:[
+   {...scenario("今の試験結果を、ほかの利用者にどこまで広げられますか？",doorNoticeSamplingAndUniversalDesign.observe.choices,[doorNoticeSamplingAndUniversalDesign.observe.answer],"案内の最初の試行"),operationTrial:"fpl-workshop-review-a-small-sample-and-design-route-information-for-more-people-observe"},
+   {...scenario("同じ用件が伝わる方法をどう増やしますか？",doorNoticeSamplingAndUniversalDesign.review.choices,[doorNoticeSamplingAndUniversalDesign.review.answer],"共通の案内で増やせる手がかり"),operationTrial:"fpl-workshop-review-a-small-sample-and-design-route-information-for-more-people-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

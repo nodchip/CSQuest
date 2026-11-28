@@ -2129,8 +2129,8 @@ HCI-User:トピック:KA Core:4a,HCI,HCI-User,トピック,KA Core,4a,利用者�
 HCI-User:トピック:KA Core:4b,HCI,HCI-User,トピック,KA Core,4b,国際化,検証済み,固定瞬間の２時間帯と日付書式を比較し、データと表記を分ける,coverage-hci-user.md,31,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4c,HCI,HCI-User,トピック,KA Core,4c,他文化の利用者向け設計,検証済み,個人が希望する言語と札の解釈を、出身地から推定せずに確認,coverage-hci-user.md,32,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4d,HCI,HCI-User,トピック,KA Core,4d,異文化間の設計,検証済み,異なる解釈の当事者を交えた設計と再確認を選択,coverage-hci-user.md,33,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:4e,HCI,HCI-User,トピック,KA Core,4e,標本・一般化・障害経験など評価の課題,部分,188で架空の調査は代表性を示さないと説明。実際の標本設計や一般化は未評価。,coverage-hci-user.md,34,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:4f,HCI,HCI-User,トピック,KA Core,4f,ユニバーサルデザイン,部分,22で異なる利用条件への工夫を操作。原則全体と参加型設計は未評価。,coverage-hci-user.md,35,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:4e,HCI,HCI-User,トピック,KA Core,4e,標本・一般化・障害経験など評価の課題,検証済み,時刻・階段で生じる標本の偏りを特定し、異なる参加方法を選択,coverage-hci-user.md,34,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:4f,HCI,HCI-User,トピック,KA Core,4f,ユニバーサルデザイン,検証済み,複数の手がかりと経路、高低差、同等の用件を確認する案を選択,coverage-hci-user.md,35,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5,HCI,HCI-User,トピック,KA Core,5,協働とコミュニケーション,部分,同期・非同期通信、連絡網、協働の固定例は子を参照。社会的調整・仮想世界は固定例に限る。,coverage-hci-user.md,36,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:KA Core:5a,HCI,HCI-User,トピック,KA Core,5a,複数利用者の状況,部分,188で旅人と維持担当の事情を比較。実際の複数利用者システムは未評価。,coverage-hci-user.md,37,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5b,HCI,HCI-User,トピック,KA Core,5b,同期的な集団通信,部分,964で２時刻の生放送と受信者を比較。実際の会議や相互作用は未評価。,coverage-hci-user.md,38,原典照合結果は監査記録参照
