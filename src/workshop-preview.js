@@ -1,3 +1,4 @@
+import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
 import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
@@ -5478,6 +5479,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-finish-the-running-total-one-round-at-a-time-level":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"同じ段階の元の値を使う",success:"みんなが同じ段階を読めました。",run:prefixScanSynchronization.level.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-finish-the-running-total-one-round-at-a-time-join":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"結果がそろった段階から次を計算する",success:"間隔2で累積和を求められました。",run:prefixScanSynchronization.join.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-finish-the-running-total-one-round-at-a-time-correct":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"同期と段階ごとの参照を選ぶ",success:"二つの段階を混ぜずに計算できました。",run:prefixScanSynchronization.correct.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"到着に反応して活動を始める",success:"知らせと計算をつなげられました。",run:eventDrivenChannelWork.event.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"返答を送る相手をIDで照合する",success:"別々の依頼へ答えを届けられました。",run:eventDrivenChannelWork.reply.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport":{button:'workshop-start-a-calculation-when-a-message-reaches-the-workshop-trial',label:"実行の制御と通信の形を組み合わせる",success:"通信に応じた処理を決められました。",run:eventDrivenChannelWork.transport.run,draw:drawNoticeLogicTable},

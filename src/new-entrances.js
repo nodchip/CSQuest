@@ -1,3 +1,4 @@
+import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
 import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
@@ -8539,6 +8540,15 @@ export const newEntrances={
    {...scenario("工房が待っている間、計算の依頼が届いたらどうしますか？",eventDrivenChannelWork.event.choices,[eventDrivenChannelWork.event.answer],"どの出来事で計算を始めるか決めます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event"},
    {...scenario("二つの計算が別々に終わりました。どうやって返しますか？",eventDrivenChannelWork.reply.choices,[eventDrivenChannelWork.reply.answer],"必要なのは、どの依頼に対する答えか分かることです。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply"},
    {...scenario("チャネル、ソケット、遠隔呼出しをどんな条件で使いますか？",eventDrivenChannelWork.transport.choices,[eventDrivenChannelWork.transport.answer],"送り先、区切り、結果の戻り方を比べます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport"},
+  ]},
+ 'workshop-finish-the-running-total-one-round-at-a-time':{region:'workshop',title:"同時に計算して、四か所の累積和を求められました",goal:"前段階の値を使い、次の段階へ進む条件を選ぼう。",person:'lira',
+  endingAlt:"複数人で札の累積を計算し、一段目の値がそろってから次の台に札を置いている。",
+  intro:"札が左から3、1、4、2と並びます。各位置で、左端から自分までの合計を求める仕事を分けてみましょう。",
+  lesson:"累積和を並行に計算する一方式では、最初に1個前の近い値を使い、次に2個前、4個前と間隔を広げます。同じ段階では前の段階の値だけを読みます。出力を別に置いて合流すると、計算する順が変わっても途中の値を読み違えずに進めます。",
+  scenarios:[
+   {...scenario("一段目を計算します。どの状態の入力を各人が読みますか？",prefixScanSynchronization.level.choices,[prefixScanSynchronization.level.answer],"一人が早く書いた場合を考えます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-level"},
+   {...scenario("一つ前を足す段階が済みます。次はいつ、何をしますか？",prefixScanSynchronization.join.choices,[prefixScanSynchronization.join.answer],"次の段階で使う間隔と、その元の値を見ます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-join"},
+   {...scenario("二人が順を変えても結果を保つために、何を決めますか？",prefixScanSynchronization.correct.choices,[prefixScanSynchronization.correct.answer],"読む値と新しく書く値を分けます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-correct"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
