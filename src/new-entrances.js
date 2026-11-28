@@ -1,3 +1,4 @@
+import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
@@ -10615,6 +10616,15 @@ export const newEntrances={
    {...scenario("生成する役と識別する役は何を学びますか？",WorkshopAdversarialShapes.roles.choices,[WorkshopAdversarialShapes.roles.answer],"模様を作る役と見分ける役"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-roles"},
    {...scenario("同じ円ばかり出る仕掛けをどう評価しますか？",WorkshopAdversarialShapes.collapse.choices,[WorkshopAdversarialShapes.collapse.answer],"識別を通った模様を並べる"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-collapse"},
    {...scenario("かすれた模様への丈夫さはどう試しますか？",WorkshopAdversarialShapes.robust.choices,[WorkshopAdversarialShapes.robust.answer],"別の模型で、かすれた模様も分類する"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-robust"},
+  ]},
+ 'workshop-balance-exploration-and-exploitation-and-model-a-gate-state':{region:'workshop',title:"良い選択を使いながら、新しい選択も試した",goal:"試す確率を計算し、次の状況と報酬のある道で、二種類の強化学習の考え方を選んでください。",person:'lira',
+  endingAlt:"三つの箱の報酬を比べ、次に試す箱を決める工房の見習い",
+  intro:"運び人形が門へ行きます。いつも良かった動きだけを使うか、まだ知らない動きも試すか決めます。",
+  lesson:"強化学習ではよいと思う行動を使う活用と、新しい情報を得る探索を調整します。状態から行動で何が変わるかを表し、先の報酬を計画する方法と、経験から学ぶ方法を選べます。",
+  scenarios:[
+   {...scenario("箱A、B、Cを選ぶ確率はどうなりますか？",WorkshopExplorationModels.bandit.choices,[WorkshopExplorationModels.bandit.answer],"三つの箱から一つを選ぶ"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-bandit"},
+   {...scenario("門を渡るための状態に何を含めますか？",WorkshopExplorationModels.state.choices,[WorkshopExplorationModels.state.answer],"行動で、行ける場所が変わる"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-state"},
+   {...scenario("道の仕組みを知るかどうかで、何を使いますか？",WorkshopExplorationModels.methods.choices,[WorkshopExplorationModels.methods.answer],"道の変化の仕組みを知っているか"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-methods"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

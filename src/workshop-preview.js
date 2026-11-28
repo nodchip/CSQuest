@@ -1,3 +1,4 @@
+import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
@@ -5683,6 +5684,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-bandit":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"活用でAを選ぶ4/5に、探索のAの1/15が加わります。試した結果で最もよい箱が変わることがあります。",run:WorkshopExplorationModels.bandit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-state":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"マルコフ決定過程は状態、行動、遷移と報酬を表します。この例は開閉を状態に持たないと、同じ行動の結果を区別できません。",run:WorkshopExplorationModels.state.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-methods":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"強化学習には、明示的な状況の模型で見積もる方法と、経験から直接に価値や方策を調整する方法があります。",run:WorkshopExplorationModels.methods.run,draw:drawNoticeLogicTable},
  "fpl-workshop-train-a-shape-generator-and-check-its-variety-roles":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"GAN では生成器と識別器の目標を対にします。識別器が見分けられる特徴を、生成器の学習にも使います。",run:WorkshopAdversarialShapes.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-train-a-shape-generator-and-check-its-variety-collapse":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"同じ一部の模様ばかりを出すと、見た目がよくても分布全体を学べていません。質と多様性を評価します。",run:WorkshopAdversarialShapes.collapse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-train-a-shape-generator-and-check-its-variety-robust":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"ここでは意味を保つ難しい例に備える学習を考えます。難しい条件への丈夫さと、通常の成績は別の試験で確認します。",run:WorkshopAdversarialShapes.robust.run,draw:drawNoticeLogicTable},
