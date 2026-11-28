@@ -656,7 +656,7 @@ AL-Models:トピック:KA Core:10,AL,AL-Models,トピック,KA Core,10,帰着可
 AL-Models:トピック:KA Core:11,AL,AL-Models,トピック,KA Core,11,チューリング機械に基づく時間計算量,部分,865の単一記号の処理と、印を複写する機械で遷移の手数を比べる。一般の機械や時間階層は未評価。,coverage-al-models.md,32,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:12,AL,AL-Models,トピック,KA Core,12,領域計算量・Savitch の定理,部分,865で決定性１帯機械の訪問マス、866で中継点分割と領域再利用を扱う。非決定性機械の一般的構成や定理の証明は未評価。,coverage-al-models.md,33,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13,AL,AL-Models,トピック,KA Core,13,計算モデルの等価性,部分,283・646・864で各模型の限定例を扱う。一般の等価性の証明は未評価。,coverage-al-models.md,34,原典照合結果は監査記録参照・親子重複候補
-AL-Models:トピック:KA Core:13a,AL,AL-Models,トピック,KA Core,13a,チューリング機械と変種,部分,645・646で限定された帯と２箱の機械を比較。多テープ・非決定性と一般の等価性は未評価。,coverage-al-models.md,35,原典照合結果は監査記録参照
+AL-Models:トピック:KA Core:13a,AL,AL-Models,トピック,KA Core,13a,チューリング機械と変種,検証済み,多テープの符号化と走査を選び、非決定性の枝の幅優先模倣は次の依頼で比較する。,coverage-al-models.md,35,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13b,AL,AL-Models,トピック,KA Core,13b,ラムダ計算,部分,283で α 変換と β 簡約を選択。機械との一般の等価性は未評価。,coverage-al-models.md,36,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:13c,AL,AL-Models,トピック,KA Core,13c,μ 再帰関数,部分,864で最小化と値が返らない場合を３例で操作。一般の関数体系・機械との等価性は未評価。,coverage-al-models.md,37,原典照合結果は監査記録参照
 AL-Models:トピック:Non-core:14,AL,AL-Models,トピック,Non-core,14,量子計算,部分,74・676・677で状態とゲートの固定例を操作。一般の計算と実機は未評価。,coverage-al-models.md,38,原典照合結果は監査記録参照・親子重複候補
@@ -678,7 +678,7 @@ AL-Models:学習成果:CS Core:4,AL,AL-Models,学習成果,CS Core,4,理論と�
 AL-Models:学習成果:CS Core:5,AL,AL-Models,学習成果,CS Core,5,各形式モデルの特徴と例を説明,部分,644で限定された門と文法を比較。階層全体と自由な説明は未評価。,coverage-al-models.md,59,原典照合結果は監査記録参照・親子重複候補
 AL-Models:学習成果:CS Core:5a,AL,AL-Models,学習成果,CS Core,5a,形式モデルの定義・特徴を比較,ゲーム内の代替評価を検証済み,四種類の機械と文法を定義、規則、扱える言語で比較する。[検証記録](archive-models-audit.md),coverage-al-models.md,60,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:5b,AL,AL-Models,学習成果,CS Core,5b,言語・文法に含まれる入力と含まれない入力,ゲーム内の代替評価を検証済み,四種類それぞれで、受理または生成できる入力とできない入力を比べる。[検証記録](archive-models-audit.md),coverage-al-models.md,61,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:6,AL,AL-Models,学習成果,CS Core,6,万能チューリング機械,部分,645で限定された規則表を共通機構で模倣。任意の機械や符号化は未評価。,coverage-al-models.md,62,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:6,AL,AL-Models,学習成果,CS Core,6,万能チューリング機械,ゲーム内の代替評価を検証済み,固定の反転・同一写しで規則表を入力に含める方法と、構成を一段ずつ模倣する操作をたどる。,coverage-al-models.md,62,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:7,AL,AL-Models,学習成果,CS Core,7,停止問題の不可能性と実務上の意義を発表,ゲーム内の代替評価を検証済み,万能の停止判定の不可能性と理由、現場の報告方法を、責任者と同僚に向けて順に伝える。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,63,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:8,AL,AL-Models,学習成果,CS Core,8,代表的な計算不能問題,ゲーム内の代替評価を検証済み,停止、受理、空言語、等価性の問いを区別し、有限オートマトンの場合と比べる。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,64,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:9,AL,AL-Models,学習成果,CS Core,9,Church–Turing のテーゼと意義,ゲーム内の代替評価を検証済み,固定例と、万能の停止判定が等価モデルでも得られないことを通じて意義を説明する部品を選ぶ。,coverage-al-models.md,65,原典照合結果は監査記録参照

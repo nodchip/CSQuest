@@ -1,3 +1,4 @@
+import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
@@ -5543,6 +5544,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-put-the-instructions-on-the-reading-bench-oneMove":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"今の状態と読んだ0から、最初の規則を見つけて適用します。",run:universalTapeRuleCases.oneMove.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-the-instructions-on-the-reading-bench-twoTapes":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"二つの帯の中身と読取り位置を符号化すれば、それぞれの操作を順にまねられます。",run:universalTapeRuleCases.twoTapes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-the-instructions-on-the-reading-bench-changeTable":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"別の規則を使うときも、読み手自身は規則を引くという同じ手順を使います。",run:universalTapeRuleCases.changeTable.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-same-calculation-on-different-models-models":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"固定例は同じ結果を示し、模型全体の等価性には一般の変換が必要です。",run:equivalentWorkshopThesisCases.models.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-same-calculation-on-different-models-thesis":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"形式的な定義を持つ模型の等価性と、直観的な手続きの範囲に関する主張を区別できました。",run:equivalentWorkshopThesisCases.thesis.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-same-calculation-on-different-models-limitation":{button:'workshop-compare-the-same-calculation-on-different-models-trial',label:"この判断を試す",success:"同じ計算可能性を持つ模型に替えても、万能判定に変わりません。",run:equivalentWorkshopThesisCases.limitation.run,draw:drawNoticeLogicTable},

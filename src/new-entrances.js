@@ -1,3 +1,4 @@
+import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
@@ -9201,6 +9202,15 @@ export const newEntrances={
    {...scenario("三つの模型で五個の印が得られました。この例で分かることは何ですか？",equivalentWorkshopThesisCases.models.choices,[equivalentWorkshopThesisCases.models.answer],"五個の印を求める三つの計算"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-models"},
    {...scenario("数学的な等価性と Church–Turing のテーゼをどう区別しますか？",equivalentWorkshopThesisCases.thesis.choices,[equivalentWorkshopThesisCases.thesis.answer],"違う模型で計算できる範囲を考える"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-thesis"},
    {...scenario("全手順の停止を判定する依頼に、別の等価な模型を使うと何が変わりますか？",equivalentWorkshopThesisCases.limitation.choices,[equivalentWorkshopThesisCases.limitation.answer],"どんな手順も停止するか調べる依頼を受けた"),operationTrial:"fpl-workshop-compare-the-same-calculation-on-different-models-limitation"},
+  ]},
+ 'workshop-put-the-instructions-on-the-reading-bench':{region:'workshop',title:"一つの読取り機で複数の規則を動かせました",goal:"規則と入力を区別し、一つの読取り機が異なる処理をどうまねるか選びましょう。",person:'lira',
+  endingAlt:"工房の読取り機のそばに、入れ替えられる規則の札と長い作業帯が置かれています。",
+  intro:"工房は、規則を入れ替えると違う動きをする読取り機を試しています。複数の帯で行う仕事を、一つの帯でまねる方法も確認します。",
+  lesson:"万能チューリング機械は、別の機械の規則と入力を符号化したものを読み、対象の構成を一段ずつまねます。帯の本数などが異なる模型でも、必要な位置と内容を符号化して処理を続けられます。",
+  scenarios:[
+   {...scenario("反転する規則表を入れたら、01に対する最初の操作は何ですか？",universalTapeRuleCases.oneMove.choices,[universalTapeRuleCases.oneMove.answer],"帯に載せる規則表と入力を交換できる読取り機"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-oneMove"},
+   {...scenario("二つの帯を一つでまねると、記録と実行時間について何が変わりますか？",universalTapeRuleCases.twoTapes.choices,[universalTapeRuleCases.twoTapes.answer],"二つの帯を一つで表すときの記録"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-twoTapes"},
+   {...scenario("同じ読取り機が複数の手順をまねられる理由は何ですか？",universalTapeRuleCases.changeTable.choices,[universalTapeRuleCases.changeTable.answer],"同じ読取り機で、別の規則表を動かす"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-changeTable"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
