@@ -1,3 +1,4 @@
+import {colorHistogramStretch} from "./workshop-read-color-histograms-and-stretch-contrast-without-using-outliers.js";
 import {emblemOperationOrder} from "./workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters.js";
 import {clothRegionMetrics} from "./workshop-label-the-patches-of-a-cloth-and-measure-their-shapes.js";
 import {archiveNaturalLanguageDialog} from "./workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result.js";
@@ -11737,6 +11738,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二枚に処理を切り替えて試せます。どちらにどの順で使うと目的に合いますか？",emblemOperationOrder.order.choices,[emblemOperationOrder.order.answer],"上下左右と自分を使う十字の構造要素。画像の外は0"),operationTrial:"fpl-workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-order"},
    {...scenario("見る近隣を十字から四角に広げると、１回の膨張と収縮はどう変わりますか？",emblemOperationOrder.structure.choices,[emblemOperationOrder.structure.answer],"構造要素を大きくすると変わること"),operationTrial:"fpl-workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters-structure"},
+  ]},
+ 'workshop-read-color-histograms-and-stretch-contrast-without-using-outliers':{region:'workshop',title:"色を数え、絵の濃淡を読み取りやすくしよう",goal:"色を数える方法を選び、濃淡の幅を広げます。",person:'lira',
+  endingAlt:"濃淡を変えた二枚の色見本を比べる工房",
+  intro:"工房の絵巻は濃淡の差が小さく、模様が見えにくくなっています。色の組と明るさの分布を調べます。",
+  lesson:"色ヒストグラムは値や区間に入る画素の数を表します。成分ごとの分布と色の組の分布から分かることは違います。濃淡を広げるには値の幅を決めて線形に伸ばします。外れ値やノイズで伸ばした結果が変わるので、基準と色の変化も調べます。",
+  scenarios:[
+   {...scenario("甲と乙を区別するには、色をどう数えますか？",colorHistogramStretch.distribution.choices,[colorHistogramStretch.distribution.answer],"二つの色見本。青の値はどれも0"),operationTrial:"fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-distribution"},
+   {...scenario("８から200までを広げると、104はどの値になりますか？",colorHistogramStretch.stretch.choices,[colorHistogramStretch.stretch.answer],"暗いところと明るいところの差を広げる"),operationTrial:"fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-stretch"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
