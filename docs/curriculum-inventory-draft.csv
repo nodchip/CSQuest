@@ -202,10 +202,10 @@ AI-ML:トピック:Non-core:20f.i,AI,AI-ML,トピック,Non-core,20f.i,交差検
 AI-ML:トピック:Non-core:20f.ii,AI,AI-ML,トピック,Non-core,20f.ii,誤り・適合率・再現率・混同行列,検証済み,実測データの混同行列を各指標につなげ、全件を陰性とする方式との違いを確認する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,95,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20f.iii,AI,AI-ML,トピック,Non-core,20f.iii,ROC 曲線と AUC,検証済み,実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。[検証記録](observatory-probability-ranking-audit.md),coverage-ai-ml.md,96,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21,AI,AI-ML,トピック,Non-core,21,ベイズ学習,部分,依頼497で二種類のベータ事前分布と８回までの二値観測を比較。一般のモデルや導出は未対応,coverage-ai-ml.md,97,原典照合結果は監査記録参照・親子重複候補
-AI-ML:トピック:Non-core:21a,AI,AI-ML,トピック,Non-core,21a,ナイーブベイズと線形模型の関係,部分,1027で２つの二値特徴と２事前確率による事後確率、線形の対数オッズを比較。一般の特徴・推定や実データは未評価。,coverage-ai-ml.md,98,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:21a,AI,AI-ML,トピック,Non-core,21a,ナイーブベイズと線形模型の関係,検証済み,条件付き独立から尤度比を掛け、対数の加算の形と比較,coverage-ai-ml.md,98,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21b,AI,AI-ML,トピック,Non-core,21b,ベイズネットワーク,部分,81で固定の３変数ネットワーク。学習や一般の模型は未評価。,coverage-ai-ml.md,99,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:21c,AI,AI-ML,トピック,Non-core,21c,事前・事後,部分,497で２事前分布と二値観測の事後平均・分散を比較。一般の導出は未評価。,coverage-ai-ml.md,100,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:21d,AI,AI-ML,トピック,Non-core,21d,生成モデル,部分,1145で二色の生成分布と識別器を比較。一般の生成モデルや実データは未評価。,coverage-ai-ml.md,101,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:21c,AI,AI-ML,トピック,Non-core,21c,事前・事後,検証済み,二種類の事前で同じ観測の事後確率を計算,coverage-ai-ml.md,100,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:21d,AI,AI-ML,トピック,Non-core,21d,生成モデル,検証済み,クラスと特徴の同時分布から生成する順と分類を比較,coverage-ai-ml.md,101,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22,AI,AI-ML,トピック,Non-core,22,深層学習の各手法,部分,依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応,coverage-ai-ml.md,102,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:22a,AI,AI-ML,トピック,Non-core,22a,深い順伝播ネットワーク,検証済み,非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md),coverage-ai-ml.md,103,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22b,AI,AI-ML,トピック,Non-core,22b,ニューラル接線カーネルと訓練の理解,検証済み,勾配内積と固定接線での一歩、有限モデルでのずれを計算,coverage-ai-ml.md,104,原典照合結果は監査記録参照

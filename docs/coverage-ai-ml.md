@@ -95,10 +95,10 @@
 | 20f.ii | Non-core | 誤り・適合率・再現率・混同行列 | 検証済み | 実測データの混同行列を各指標につなげ、全件を陰性とする方式との違いを確認する。[検証記録](observatory-iris-fieldwork-audit.md) |
 | 20f.iii | Non-core | ROC 曲線と AUC | 検証済み | 実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。[検証記録](observatory-probability-ranking-audit.md) |
 | 21 | Non-core | ベイズ学習 | 部分 | 依頼497で二種類のベータ事前分布と８回までの二値観測を比較。一般のモデルや導出は未対応 |
-| 21a | Non-core | ナイーブベイズと線形模型の関係 | 部分 | 1027で２つの二値特徴と２事前確率による事後確率、線形の対数オッズを比較。一般の特徴・推定や実データは未評価。 |
+| 21a | Non-core | ナイーブベイズと線形模型の関係 | 検証済み | 条件付き独立から尤度比を掛け、対数の加算の形と比較 |
 | 21b | Non-core | ベイズネットワーク | 部分 | 81で固定の３変数ネットワーク。学習や一般の模型は未評価。 |
-| 21c | Non-core | 事前・事後 | 部分 | 497で２事前分布と二値観測の事後平均・分散を比較。一般の導出は未評価。 |
-| 21d | Non-core | 生成モデル | 部分 | 1145で二色の生成分布と識別器を比較。一般の生成モデルや実データは未評価。 |
+| 21c | Non-core | 事前・事後 | 検証済み | 二種類の事前で同じ観測の事後確率を計算 |
+| 21d | Non-core | 生成モデル | 検証済み | クラスと特徴の同時分布から生成する順と分類を比較 |
 | 22 | Non-core | 深層学習の各手法 | 部分 | 依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応 |
 | 22a | Non-core | 深い順伝播ネットワーク | 検証済み | 非線形の２中間層、シグモイド出力、逆伝播と全15係数の同時更新を操作する。[検証記録](observatory-learned-features-audit.md) |
 | 22b | Non-core | ニューラル接線カーネルと訓練の理解 | 検証済み | 勾配内積と固定接線での一歩、有限モデルでのずれを計算 |
@@ -285,3 +285,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[境目を広く取り、特徴を変えて札を分けた](workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-audit.md)を参照。
 
 操作、検証、評価の範囲は[近い測定から予測の値と不確かさを求めた](workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-audit.md)を参照。
+
+操作、検証、評価の範囲は[二つの印から係の見込みを更新し、模型の得点を読んだ](workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-audit.md)を参照。

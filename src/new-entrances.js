@@ -1,3 +1,4 @@
+import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
 import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
@@ -10775,6 +10776,15 @@ export const newEntrances={
    {...scenario("近くと遠くの場所の平均はどうなりますか？",WorkshopGaussianPrediction.mean.choices,[WorkshopGaussianPrediction.mean.answer],"平均は事前の０に、表の係数×測定値２を足します。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-mean"},
    {...scenario("一回測った後、どちらの不確かさが減りますか？",WorkshopGaussianPrediction.variance.choices,[WorkshopGaussianPrediction.variance.answer],"事前分散から、共分散の二乗÷1.25を引きます。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-variance"},
    {...scenario("特徴を２から６に増やすと、記録の集まり方はどう変わりますか？",WorkshopGaussianPrediction.dimensions.choices,[WorkshopGaussianPrediction.dimensions.answer],"組み合わせは区分数を特徴の数だけ掛け合わせます。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-dimensions"},
+  ]},
+ 'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class':{region:'workshop',title:"二つの印から係の見込みを更新し、模型の得点を読んだ",goal:"印の尤度から係の確率を計算し、足し算で得点にする方法と、印の生成の仕方を比べてください。",person:'lira',
+  endingAlt:"二つの印を付けた荷札から、係の見込みを灯のそばで調べる書庫の係",
+  intro:"書庫に係の書かれていない荷札が来ました。付いている二つの印と、最初にどの係の品が多いかで、行き先の見込みを調べます。",
+  lesson:"ナイーブベイズは、係を条件に印が独立と仮定し、事前の見込みと各印の尤度から事後を求めます。オッズの対数では寄与を足す形になり、係と印が一緒に出る模型として生成にも使えます。",
+  scenarios:[
+   {...scenario("二つの印があったとき、Aの見込みはいくつですか？",WorkshopNaiveBayesOdds.posterior.choices,[WorkshopNaiveBayesOdds.posterior.answer],"二つの手掛かりから荷の係を推定する"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-posterior"},
+   {...scenario("事前の見込みと印の持つ証拠を、対数でどう組み合わせますか？",WorkshopNaiveBayesOdds.odds.choices,[WorkshopNaiveBayesOdds.odds.answer],"得点にする方法を比べる"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-odds"},
+   {...scenario("事前の割合が変わるとどうなり、どんな順で札を生成できますか？",WorkshopNaiveBayesOdds.generate.choices,[WorkshopNaiveBayesOdds.generate.answer],"係が違う日にこの模型を使う"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-generate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

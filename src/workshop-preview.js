@@ -1,3 +1,4 @@
+import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
 import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
@@ -5699,6 +5700,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-posterior":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"同じ係のもとで独立と仮定し、二つの確率を掛けます。等しい事前からは 0.48÷(0.48＋0.08)＝6/7です。",run:WorkshopNaiveBayesOdds.posterior.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-odds":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"事後オッズは事前オッズと尤度比の積です。対数で足し算になるので、仮定を置くと線形模型と同じ形の得点で分類できます。",run:WorkshopNaiveBayesOdds.odds.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-generate":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"事前が変わると事後も変わります。生成モデルは係と観測がどう一緒に出るかを表すため、係を選んでから印を引けます。",run:WorkshopNaiveBayesOdds.generate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-mean":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"ガウス過程は、入力ごとの値とそれらの共分散から未知の場所を見積もります。この例では近い所に測定が強く反映されます。",run:WorkshopGaussianPrediction.mean.run,draw:drawNoticeLogicTable},
  "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-variance":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"この模型は分散から（共分散の二乗÷1.25）を引きます。近くは1−0.45＝0.55です。",run:WorkshopGaussianPrediction.variance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-dimensions":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"次元が増えると、同じ細かさを保つのに必要な標本が急に増えます。関連しない特徴が入ると、近さも扱いにくくなります。",run:WorkshopGaussianPrediction.dimensions.run,draw:drawNoticeLogicTable},
