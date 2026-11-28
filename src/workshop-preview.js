@@ -1,3 +1,4 @@
+import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
 import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
 import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
 import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
@@ -5632,6 +5633,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-maps":{button:'workshop-choose-a-world-map-and-plan-for-the-whole-body-trial',label:"この判断を試す",success:"つながりの地図は小さく保てますが通路の幅などが抜けます。格子と連続座標では細かさと計算の量を考えます。",run:CartConfigurationAtlas.maps.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-footprint":{button:'workshop-choose-a-world-map-and-plan-for-the-whole-body-trial',label:"この判断を試す",success:"機体の全体が重ならない状態だけ残します。位置が同じでも、向きが違うと必要な場所が変わります。",run:CartConfigurationAtlas.footprint.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-queue":{button:'workshop-choose-a-world-map-and-plan-for-the-whole-body-trial',label:"この判断を試す",success:"同じ費用の移動だけなので、衝突しない状態を幅優先でたどれば最少歩数の経路が得られます。",run:CartConfigurationAtlas.queue.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-integration":{button:'workshop-wire-sensors-motors-and-rules-into-a-courier-trial',label:"この判断を試す",success:"観測、計算、作動を順につないで反応を確かめます。不明は距離が十分という意味ではありません。",run:CourierControllerModes.integration.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-react":{button:'workshop-wire-sensors-motors-and-rules-into-a-courier-trial',label:"この判断を試す",success:"反対側の測定値を渡す交差配線なので、明るい左に対して右車輪が速くなります。二輪の速さの差で左に曲がります。",run:CourierControllerModes.react.run,draw:drawNoticeLogicTable},
  "fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-combine":{button:'workshop-wire-sensors-motors-and-rules-into-a-courier-trial',label:"この判断を試す",success:"停止は反射の規則で先に行い、熟慮する部分が新しい状況に合わせて経路を選びます。",run:CourierControllerModes.combine.run,draw:drawNoticeLogicTable},

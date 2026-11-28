@@ -1,3 +1,4 @@
+import {CartConfigurationAtlas} from "./workshop-choose-a-world-map-and-plan-for-the-whole-body.js";
 import {CourierControllerModes} from "./workshop-wire-sensors-motors-and-rules-into-a-courier.js";
 import {RoverWorkshopSystems} from "./workshop-choose-the-sensors-and-motion-for-two-real-robot-tasks.js";
 import {NoticeLanguageSampler} from "./workshop-choose-how-to-generate-a-notice-and-check-what-it-claims.js";
@@ -10105,6 +10106,15 @@ export const newEntrances={
    {...scenario("三つの部品をどうつなぎますか？",CourierControllerModes.integration.choices,[CourierControllerModes.integration.answer],"からくりを通路で動かす三つの部品"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-integration"},
    {...scenario("左が明るいと、模型はどう動きますか？",CourierControllerModes.react.choices,[CourierControllerModes.react.answer],"光へ向かう二輪の模型"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-react"},
    {...scenario("新しい箱が見つかったら、どう止まり、どう再開しますか？",CourierControllerModes.combine.choices,[CourierControllerModes.combine.answer],"出発後に置かれた箱を見つける"),operationTrial:"fpl-workshop-wire-sensors-motors-and-rules-into-a-courier-combine"},
+  ]},
+ 'workshop-choose-a-world-map-and-plan-for-the-whole-body':{region:'workshop',title:"人形の向きまで地図に入れて道を見つけた",goal:"目的に合う地図を選び、人形の全体が通れる状態だけで最短の移動を計画してください。",person:'lira',
+  endingAlt:"障害物のある木の格子上で、長い人形の駒の向きを試す職人",
+  intro:"細長い人形が工房の棚の間を通ります。支点だけを見て選んだ道では、前の端が棚に当たりました。",
+  lesson:"世界モデルは目的に必要な外界の情報を残します。構成空間では機体の位置や向きを一つの状態とし、機体の全体が衝突しない状態と移動だけを探索します。",
+  scenarios:[
+   {...scenario("地図を何に使い分けますか？",CartConfigurationAtlas.maps.choices,[CartConfigurationAtlas.maps.answer],"三通りの地図を比べる"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-maps"},
+   {...scenario("同じ支点の二つの向きをどう扱いますか？",CartConfigurationAtlas.footprint.choices,[CartConfigurationAtlas.footprint.answer],"人形の胴体は二マスを占める"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-footprint"},
+   {...scenario("衝突を除いて、どの手順で経路を探しますか？",CartConfigurationAtlas.queue.choices,[CartConfigurationAtlas.queue.answer],"北向きを保ち、動ける状態を近い順に探す"),operationTrial:"fpl-workshop-choose-a-world-map-and-plan-for-the-whole-body-queue"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
