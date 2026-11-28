@@ -1,3 +1,4 @@
+import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
@@ -5205,6 +5206,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-trace-the-ledger-failure-errors":{button:'workshop-trace-the-ledger-failure-trial',label:"三つの場合を検出した層に分ける",success:"正常な0とエラーを分けました。",run:workshopTraceTheLedgerFailureTrials.errors.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-the-ledger-failure-propagation":{button:'workshop-trace-the-ledger-failure-trial',label:"失敗を層の間で伝える",success:"エラーを隠さず役立つ知らせを出せます。",run:workshopTraceTheLedgerFailureTrials.propagation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-the-ledger-failure-trace":{button:'workshop-trace-the-ledger-failure-trial',label:"途中で実行を止め、値をたどる",success:"取り違えた箇所を見つけました。",run:workshopTraceTheLedgerFailureTrials.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-the-ledger-failure-repairs":{button:'workshop-trace-the-ledger-failure-trial',label:"条件を直して正常と失敗の両方を試す",success:"読めた値を保ち、失敗時の案内も確かめました。",run:workshopTraceTheLedgerFailureTrials.repairs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-requests-across-a-bridge-calls":{button:'workshop-requests-across-a-bridge-trial',label:"橋名を渡して台帳の調査を頼む",success:"要求した手続きを相手が実行しました。",run:workshopRequestsAcrossABridgeTrials.calls.run,draw:drawNoticeLogicTable},
  "fpl-workshop-requests-across-a-bridge-steps":{button:'workshop-requests-across-a-bridge-trial',label:"要求を送って返事を読む処理をつなぐ",success:"呼び出しの流れを組み立てました。",run:workshopRequestsAcrossABridgeTrials.steps.run,draw:drawNoticeLogicTable},
  "fpl-workshop-requests-across-a-bridge-handling":{button:'workshop-requests-across-a-bridge-trial',label:"要求IDと結果を照合する",success:"返事を北の橋の判断に使えるか分かりました。",run:workshopRequestsAcrossABridgeTrials.handling.run,draw:drawNoticeLogicTable},

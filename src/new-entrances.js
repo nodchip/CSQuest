@@ -1,3 +1,4 @@
+import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
 import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
@@ -5624,6 +5625,16 @@ export const newEntrances={
    {...sequence("画面で橋を選んでから、どの順で返事を確かめますか？",workshopRequestsAcrossABridgeTrials.steps.choices,workshopRequestsAcrossABridgeTrials.steps.answer,"送る側と、台帳を持つ側の仕事を分けます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-steps"},
    {...scenario("北の橋の返事を待つ間、違うIDやエラーが来たらどうしますか？",workshopRequestsAcrossABridgeTrials.handling.choices,[workshopRequestsAcrossABridgeTrials.handling.answer],"幅を確認できたときだけ、値を出せます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-handling"},
    {...scenario("旅人に使ってもらう前に、どの場面を試しますか？",workshopRequestsAcrossABridgeTrials.ending.choices,[workshopRequestsAcrossABridgeTrials.ending.answer],"渡ってよいと判断できる場合と、まだ判断できない場合を調べます。"),operationTrial:"fpl-workshop-requests-across-a-bridge-ending"},
+  ]},
+ 'workshop-trace-the-ledger-failure':{region:'workshop',title:"在庫の表示が変わった行を突き止めて直す",goal:"どの層で異常に気づき、どこで在庫の値が変わったかをたどろう。",person:'lira',
+  endingAlt:"工房の仲間が、台帳を読む三つの工程を見渡し、値を取り違えた表示の箇所を確かめる。",
+  intro:"台帳に在庫0とあるのに、係の画面には9が出ています。台帳が空だったり壊れていたりする場合もあるため、異常を知らせる仕組みは残します。処理を一つずつ止めて、どの段階で値が変わったか調べてください。",
+  lesson:"層をまたぐ処理では、失敗を検出した層が理由を伝え、上の層で利用者が取れる行動を案内します。デバッガーで実行を一行ずつ進め、途中の値を調べると、期待した結果から外れた箇所を絞れます。修正後は正常な0と、欠落や破損を区別して試します。",
+  scenarios:[
+   {...scenario("台帳がない、書式が壊れた、在庫が0の三つは、どこで区別できますか？",workshopTraceTheLedgerFailureTrials.errors.choices,[workshopTraceTheLedgerFailureTrials.errors.answer],"ファイルを開く操作と、そのデータの意味を確認する操作は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-errors"},
+   {...scenario("読取りに失敗したことを、どのように係へ知らせますか？",workshopTraceTheLedgerFailureTrials.propagation.choices,[workshopTraceTheLedgerFailureTrials.propagation.answer],"下の層が分かることと、係が次にできることをつなぎます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-propagation"},
+   {...scenario("正しい0が9になった最初の場所はどこですか？",workshopTraceTheLedgerFailureTrials.trace.choices,[workshopTraceTheLedgerFailureTrials.trace.answer],"止めた行ごとに、読んだ値と渡す値を比べます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-trace"},
+   {...scenario("予備の値を使う条件をどう直してから、何を試しますか？",workshopTraceTheLedgerFailureTrials.repairs.choices,[workshopTraceTheLedgerFailureTrials.repairs.answer],"在庫なしの記録と、記録が見つからない場合は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-repairs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2022,3 +2022,5 @@ SF-Overview:学習成果:CS Core:3,workshop-layers-of-a-tool,検証済み,解析
 SF-Overview:学習成果:CS Core:4,workshop-layers-of-a-tool,検証済み,四つの層を役割に対応づけ、アプリから実行環境とOSを経由して装置の読み取りを使う順を組み立てる。,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,実装時の教材照合
 SF-Overview:トピック:CS Core:4,workshop-requests-across-a-bridge,検証済み,アプリがライブラリとOSの通信を介して相手の手続きを起動し、引数とID、結果とエラーを照合する。,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,実装時の教材照合
 SF-Overview:学習成果:CS Core:6,workshop-requests-across-a-bridge,検証済み,順序カードで画面、通信、遠隔台帳、応答処理を構築し、要求ID、異常な引数、期限切れに対応する表示とテスト場面を選ぶ。,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:5,workshop-trace-the-ledger-failure,検証済み,OSのENOENT、ライブラリの書式異常、正常な在庫0を区別し、下で検出した失敗を上へ伝えて利用者へ意味のある案内を出す。,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:7,workshop-trace-the-ledger-failure,検証済み,解析後の0が表示までの一行で9になる変化をステップ記録から特定し、修正と回帰ケースを選ぶ。,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,実装時の教材照合

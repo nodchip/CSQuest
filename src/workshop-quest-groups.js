@@ -40,9 +40,10 @@ const groups=[
  {id:'formal-practice',title:"仕様と実際の動きを照らし合わせる",quests:['workshop-one-worker-at-a-time','workshop-allocation-with-proof','workshop-witness-in-tests','workshop-choose-a-verification-method']},
  {id:'design-principles',title:"役に立つ言語の決まりを選ぶ",quests:['workshop-four-design-questions','workshop-checks-at-the-boundary','workshop-language-translation-costs','workshop-design-a-delivery-language','workshop-one-binary-two-hosts','workshop-energy-across-a-language-tool']},
  {id:'inclusive-languages',title:"いろいろな人が使える言葉を作る",quests:['workshop-languages-and-reading-tools','workshop-readable-structure-and-formats','workshop-names-and-roles','workshop-letters-in-shared-records']},
- {id:'computer-building-blocks',title:"計算機の部品と仕事をつなぐ",quests:['workshop-parts-of-a-computer','workshop-sum-and-carry-gates','workshop-layers-of-a-tool','workshop-requests-across-a-bridge']},
+ {id:'computer-building-blocks',title:"計算機の部品と仕事をつなぐ",quests:['workshop-parts-of-a-computer','workshop-sum-and-carry-gates','workshop-layers-of-a-tool','workshop-requests-across-a-bridge','workshop-trace-the-ledger-failure']},
 ];
 const prerequisites={
+ 'workshop-trace-the-ledger-failure':["workshop-requests-across-a-bridge"],
  'workshop-requests-across-a-bridge':["workshop-layers-of-a-tool"],
  'workshop-layers-of-a-tool':["workshop-sum-and-carry-gates"],
  'workshop-sum-and-carry-gates':["workshop-parts-of-a-computer"],

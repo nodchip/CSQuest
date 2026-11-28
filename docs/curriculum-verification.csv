@@ -1448,3 +1448,5 @@ SF-Overview:outcome:cs-core:3,workshop-layers-of-a-tool,docs/workshop-layers-of-
 SF-Overview:outcome:cs-core:4,workshop-layers-of-a-tool,docs/workshop-layers-of-a-tool-audit.md,tests/workshop-layers-of-a-tool.test.js,docs/workshop-layers-of-a-tool-audit.md
 SF-Overview:topic:cs-core:4,workshop-requests-across-a-bridge,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,docs/workshop-requests-across-a-bridge-audit.md
 SF-Overview:outcome:cs-core:6,workshop-requests-across-a-bridge,docs/workshop-requests-across-a-bridge-audit.md,tests/workshop-requests-across-a-bridge.test.js,docs/workshop-requests-across-a-bridge-audit.md
+SF-Overview:outcome:cs-core:5,workshop-trace-the-ledger-failure,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,docs/workshop-trace-the-ledger-failure-audit.md
+SF-Overview:outcome:cs-core:7,workshop-trace-the-ledger-failure,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,docs/workshop-trace-the-ledger-failure-audit.md
