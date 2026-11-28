@@ -719,7 +719,7 @@ AL-Strategies:トピック:CS Core:1b-i,AL,AL-Strategies,トピック,CS Core,1b
 AL-Strategies:トピック:CS Core:1b-ii,AL,AL-Strategies,トピック,CS Core,1b-ii,一定割合で縮小,検証済み,整列済み16札の二分探索で候補を半分程度にし、縮小回数との関係を調べる。,coverage-al-strategies.md,13,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1b-iii,AL,AL-Strategies,トピック,CS Core,1b-iii,可変量で縮小,検証済み,余りで問題が可変に小さくなる互除法、共通約数の保存と停止条件を確認する。,coverage-al-strategies.md,14,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1c,AL,AL-Strategies,トピック,CS Core,1c,分割統治,検証済み,両側を整列し先頭比較で併合する固定例。片側を選ぶ縮小との違いと分割・統合費用を比較。,coverage-al-strategies.md,15,原典照合結果は監査記録参照
-AL-Strategies:トピック:CS Core:1d,AL,AL-Strategies,トピック,CS Core,1d,貪欲法,部分,09・32・110で経路・全域木・符号の固定例。一般の最適性の証明は未評価。,coverage-al-strategies.md,16,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1d,AL,AL-Strategies,トピック,CS Core,1d,貪欲法,検証済み,固定の額面の反例と、早く終わる区間を選ぶ場合の置換による判断。,coverage-al-strategies.md,16,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1e,AL,AL-Strategies,トピック,CS Core,1e,変換統治,部分,165・337・694などで表現や問題の変換を扱う。一般の設計は未評価。,coverage-al-strategies.md,17,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:CS Core:1e-i,AL,AL-Strategies,トピック,CS Core,1e-i,問題例の簡約,部分,694で５札の全組比較と、整列後の隣接比較を操作。別の整列法・一般の入力は未評価。,coverage-al-strategies.md,18,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1e-ii,AL,AL-Strategies,トピック,CS Core,1e-ii,表現の変換,部分,165でヒープ整列の固定例を操作。表現の変換としての一般的説明は未評価。,coverage-al-strategies.md,19,原典照合結果は監査記録参照
@@ -740,7 +740,7 @@ AL-Strategies:学習成果:CS Core:2,AL,AL-Strategies,学習成果,CS Core,2,基
 AL-Strategies:学習成果:CS Core:3,AL,AL-Strategies,学習成果,CS Core,3,与えられたアルゴリズムの手法を説明,部分,個々の固定例はある。未知の手法の分類や自由な説明は未評価。,coverage-al-strategies.md,39,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:4,AL,AL-Strategies,学習成果,CS Core,4,実問題に対して手法とトレードオフを評価,部分,980で検索の固定問題について３方法の準備・検索点と領域・期限を比較。実問題の測定や一般の評価は未評価。,coverage-al-strategies.md,40,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:5,AL,AL-Strategies,学習成果,CS Core,5,同一問題の反復と再帰の長短を説明,部分,566で和と呼出しを比較。実測・自由な説明と他の問題は未評価。,coverage-al-strategies.md,41,原典照合結果は監査記録参照
-AL-Strategies:学習成果:CS Core:6,AL,AL-Strategies,学習成果,CS Core,6,貪欲法の最適性を評価,部分,76で固定した硬貨の貪欲法と最少枚数を比較。一般の証明は未評価。,coverage-al-strategies.md,42,原典照合結果は監査記録参照
+AL-Strategies:学習成果:CS Core:6,AL,AL-Strategies,学習成果,CS Core,6,貪欲法の最適性を評価,ゲーム内の代替評価を検証済み,同一目的で貪欲と最適の枚数を比較し、別問題で置換の条件を選ぶ。一般の証明作成は評価外。,coverage-al-strategies.md,42,原典照合結果は監査記録参照
 AL-Strategies:学習成果:CS Core:7,AL,AL-Strategies,学習成果,CS Core,7,指数的な問題への複数の対処を説明,部分,42・49・97で探索や枝刈り、1198で全組合せ・動的計画と分枝限定の固定例を比較。一般的な比較と自由な説明は未評価。,coverage-al-strategies.md,43,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:1,AR,AR-Assembly,トピック,CS Core,1,フォン・ノイマン型構成,検証済み,共有メモリからの命令と数の読み、命令・データ経路を分ける構成、命令・データ別キャッシュで主記憶を共有する構成を比較。,coverage-ar-assembly.md,9,原典照合結果は監査記録参照
 AR-Assembly:トピック:CS Core:2,AR,AR-Assembly,トピック,CS Core,2,命令の取出し・解読・実行,検証済み,既存のPC・IR・演算・分岐・書き戻しの状態を選択で確認し、二つの入力で実際に通る番地を比較する。,coverage-ar-assembly.md,10,原典照合結果は監査記録参照

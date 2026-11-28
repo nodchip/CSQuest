@@ -1,3 +1,4 @@
+import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
 import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
 import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
@@ -8884,6 +8885,15 @@ export const newEntrances={
    {...scenario("八枚を左右に分けた後、どこを整列しますか？",divideAndConquerMerge.divide.choices,[divideAndConquerMerge.divide.answer],"全体に必要な値がどこにあるか考えます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-divide"},
    {...scenario("二つの整列した組をどう合わせますか？",divideAndConquerMerge.combine.choices,[divideAndConquerMerge.combine.answer],"二つの先頭より小さい値はない条件を使います。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine"},
    {...scenario("片側を使う探索と、両側を使う整列をどう比べますか？",divideAndConquerMerge.shape.choices,[divideAndConquerMerge.shape.answer],"分けた後に結果がいくつ要るかを見ます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape"},
+  ]},
+ 'workshop-check-whether-the-first-best-choice-stays-best':{region:'workshop',title:"目の前のよい選択が、全体でもよい条件を確かめました",goal:"貪欲法が成功する理由と、反例がある場合を比べよう。",person:'lira',
+  endingAlt:"市場の係が少ない枚数の組を示し、工房の係が時間の重ならない仕事札を広げている。",
+  intro:"市場で小さな札を選び、工房では時間が重ならない仕事を選びます。どちらも目の前のよい候補を先に選ぶと、最後までうまくいくでしょうか。",
+  lesson:"貪欲法では、その段階でよいと判断した候補を選びます。最適になることを言うには、選んでも最良の結果を失わない理由が要ります。時間の重ならない仕事を多く選ぶ例では、最初の仕事を早く終わる候補に替えても後の仕事を妨げません。額面が1、3、4の例では最大から選んでも最少枚数になりません。",
+  scenarios:[
+   {...scenario("価値6をできるだけ少ない札で作ります。最大から選ぶと最少ですか？",greedyCounterexampleAndExchange.coins.choices,[greedyCounterexampleAndExchange.coins.answer],"少ない組が他にないか比べます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-coins"},
+   {...scenario("重ならない仕事を多く選びます。最初にどれを選びますか？",greedyCounterexampleAndExchange.intervals.choices,[greedyCounterexampleAndExchange.intervals.answer],"後の仕事を選べる時間を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-intervals"},
+   {...scenario("その選び方で最適な件数になると言うには、何を確かめますか？",greedyCounterexampleAndExchange.exchange.choices,[greedyCounterexampleAndExchange.exchange.answer],"最適な並びの最初を置き換えた後を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-exchange"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

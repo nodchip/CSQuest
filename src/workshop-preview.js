@@ -1,3 +1,4 @@
+import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
 import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
 import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
@@ -5512,6 +5513,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-whether-the-first-best-choice-stays-best-coins":{button:'workshop-check-whether-the-first-best-choice-stays-best-trial',label:"貪欲法の反例を確かめる",success:"二枚で作れる別の答えを見つけました。",run:greedyCounterexampleAndExchange.coins.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-whether-the-first-best-choice-stays-best-intervals":{button:'workshop-check-whether-the-first-best-choice-stays-best-trial',label:"早く終わる仕事を先に取る",success:"B、C、Dの三つを選べました。",run:greedyCounterexampleAndExchange.intervals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-whether-the-first-best-choice-stays-best-exchange":{button:'workshop-check-whether-the-first-best-choice-stays-best-trial',label:"最良の数を落とさない置換を判断する",success:"貪欲法を使える根拠を確かめられました。",run:greedyCounterexampleAndExchange.exchange.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-divide":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"同じ形の小さな問題を二つ解く",success:"二つの整列済みの組を用意できました。",run:divideAndConquerMerge.divide.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"小さい答えを規則にそって合わせる",success:"二つから一つの整列した列にできました。",run:divideAndConquerMerge.combine.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"縮小する場合と複数の答えを合わせる場合を分ける",success:"分け方と費用を考えられました。",run:divideAndConquerMerge.shape.run,draw:drawNoticeLogicTable},
