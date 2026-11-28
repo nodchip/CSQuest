@@ -48,9 +48,10 @@ const groups=[
  {id:'protect-the-workshop-records',title:"工房の記録と受付を守る",quests:['workshop-three-ways-a-service-can-fail','workshop-seal-the-message-and-check-its-source','workshop-different-locks-for-different-doors','workshop-which-guard-notices-what']},
  {id:'plan-and-share-the-workshop',title:"工房の仕組みを設計し、分けて使う",quests:['workshop-design-the-shared-depot','workshop-three-systems-three-jobs','workshop-whose-work-may-we-share','workshop-share-with-the-right-terms','workshop-read-the-incident-before-naming-it']},
  {id:'tools-under-one-operating-system',title:"道具を動かすOSの仕事を調べる",quests:['workshop-an-operating-system-between-tools','workshop-the-same-system-in-different-places','workshop-choose-a-plan-for-each-machine','workshop-keep-an-old-tool-working-in-a-new-shop','workshop-before-the-gate-starts-working','workshop-protect-the-layer-under-the-system','workshop-work-from-the-command-line']},
- {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system']},
+ {id:'inside-the-operating-system',title:"OSの中を組み、境界を見守る",quests:['workshop-fit-the-pieces-of-an-operating-system','workshop-refer-to-a-shared-resource']},
 ];
 const prerequisites={
+ 'workshop-refer-to-a-shared-resource':["workshop-fit-the-pieces-of-an-operating-system"],
  'workshop-fit-the-pieces-of-an-operating-system':["workshop-work-from-the-command-line"],
  'workshop-work-from-the-command-line':["workshop-protect-the-layer-under-the-system"],
  'workshop-protect-the-layer-under-the-system':["workshop-before-the-gate-starts-working"],

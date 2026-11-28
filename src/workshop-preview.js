@@ -1,3 +1,4 @@
+import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
 import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
 import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
@@ -5252,6 +5253,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-refer-to-a-shared-resource-abstractions":{button:'workshop-refer-to-a-shared-resource-trial',label:"資源の見え方と実際に使うものを合わせる",success:"仕事のためのOSの窓口を理解できました。",run:workshopReferToASharedResourceTrials.abstractions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-refer-to-a-shared-resource-work":{button:'workshop-refer-to-a-shared-resource-trial',label:"待つ処理と実行する処理の状態を追う",success:"二つの仕事が途中の状態を保てました。",run:workshopReferToASharedResourceTrials.work.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-refer-to-a-shared-resource-descriptors":{button:'workshop-refer-to-a-shared-resource-trial',label:"実際に読んだ四つの文字を照合する",success:"同じファイルと同じ開き方の違いを確認しました。",run:workshopReferToASharedResourceTrials.descriptors.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-refer-to-a-shared-resource-boundaries":{button:'workshop-refer-to-a-shared-resource-trial',label:"アプリの計算とOSへの依頼を分ける",success:"仕事を担当する場所を選べました。",run:workshopReferToASharedResourceTrials.boundaries.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-pieces-of-an-operating-system-designs":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"五つの設計で部品の置き方を比べる",success:"部品を分ける考え方を整理しました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.designs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-pieces-of-an-operating-system-trace":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"依頼が保護の境界を通る順を数える",success:"部品の置き方でやりとりが変わることを確認しました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.trace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-the-pieces-of-an-operating-system-repair":{button:'workshop-fit-the-pieces-of-an-operating-system-trial',label:"故障の影響と再開を考える",success:"故障を閉じ込める条件を選べました。",run:workshopFitThePiecesOfAnOperatingSystemTrials.repair.run,draw:drawNoticeLogicTable},

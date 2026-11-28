@@ -1,3 +1,4 @@
+import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
 import {workshopWorkFromTheCommandLineTrials} from "./workshop-work-from-the-command-line.js";
 import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
@@ -6141,6 +6142,16 @@ export const newEntrances={
    {...scenario("同じファイルを読み、結果を返すときの境界の通過はどう違いますか？",workshopFitThePiecesOfAnOperatingSystemTrials.trace.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.trace.answer],"記録を読む係と装置を動かす係が、どこにいるか確かめます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-trace"},
    {...scenario("記録の担当が故障した場合、他の作業はどうなりますか？",workshopFitThePiecesOfAnOperatingSystemTrials.repair.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.repair.answer],"部品がどの記憶や権限を共有するか見ます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-repair"},
    {...scenario("部品を替え、再び仕事を始める時に何を試しますか？",workshopFitThePiecesOfAnOperatingSystemTrials.operation.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.operation.answer],"交換する部分と、外から頼む約束を分けます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-operation"},
+  ]},
+ 'workshop-refer-to-a-shared-resource':{region:'workshop',title:"同じ棚を使う二つの道具が、どこから読み続けるか調べる",goal:"道具に見える記録と、OSが管理する実行や資源を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が別の作業机で、同じ棚を開く別々の道具と共有する参照を比べる。",
+  intro:"工房では、台帳を読む人と品を数える人が同じ機械を使います。二人が同じ棚を読む場合でも、どこまで読んだかを別々に持てます。何をOSが管理し、何を自分の道具で計算するかを考えてください。",
+  lesson:"OSは、プロセス、アドレス空間、開いたファイル、通信口といった使いやすい形で資源を扱います。異なる仕事の途中の状態と、実際に使う時間や記憶を管理します。すでにある値の計算はアプリででき、ファイルを開くことなどはOSの窓口を使います。",
+  scenarios:[
+   {...scenario("アプリで見えるプロセスやファイルには、OSがどんな資源を割り当てますか？",workshopReferToASharedResourceTrials.abstractions.choices,[workshopReferToASharedResourceTrials.abstractions.answer],"使う人に見える取り扱いと、その裏の記録を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-abstractions"},
+   {...scenario("台帳係が待っているとき、別の係は同じ機械で働けますか？",workshopReferToASharedResourceTrials.work.choices,[workshopReferToASharedResourceTrials.work.answer],"何を保っていれば元の仕事へ戻れるか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-work"},
+   {...scenario("同じ参照を複製した場合と、同じファイルをもう一度開いた場合では、どこから読みますか？",workshopReferToASharedResourceTrials.descriptors.choices,[workshopReferToASharedResourceTrials.descriptors.answer],"どちらが最初の読取り位置を共有したか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-descriptors"},
+   {...scenario("手元の値を足す操作と、記録を開く操作は、どこが引き受けますか？",workshopReferToASharedResourceTrials.boundaries.choices,[workshopReferToASharedResourceTrials.boundaries.answer],"アプリで扱える情報と、OSへ新しく依頼する操作を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-boundaries"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
