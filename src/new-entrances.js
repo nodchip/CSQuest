@@ -1,3 +1,4 @@
+import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
 import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
 import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
 import {deliveryRecordLifetimeOwners} from "./workshop-assign-owners-and-protect-a-delivery-record-through-retirement.js";
@@ -12266,6 +12267,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("地図を見ない人も含め、誰に話を聞きますか？",gardenRouteStakeholderValues.observe.choices,[gardenRouteStakeholderValues.observe.answer],"関係する人からの声"),operationTrial:"fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-observe"},
    {...scenario("速さと安全、夜の静けさが衝突するとき、何を試しますか？",gardenRouteStakeholderValues.review.choices,[gardenRouteStakeholderValues.review.answer],"経路を並べて試す"),operationTrial:"fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-review"},
+  ]},
+ 'workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse':{region:'workshop',title:"やめやすい休憩の案内と、断りにくい画面を比べよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"工房が長い作業のあとに休憩を勧めます。勧める目的、選びやすさ、使った後の結果を調べます。",
+  intro:"工房が長い作業のあとに休憩を勧めます。勧める目的、選びやすさ、使った後の結果を調べます。",
+  lesson:"説得を設計に使うなら、目的と利益を明らかにし、断れることと選び直せることを確かめます。誘導で人数が増えたかと、利用者自身の目標に合ったかは別の結果です。意図した行動と、予期していなかった負担を調べます。",
+  scenarios:[
+   {...scenario("二つの選択画面では、何を知らないまま承諾する可能性がありますか？",comparePersuasionAndChoice.observe.choices,[comparePersuasionAndChoice.observe.answer],"休憩と追加の知らせの案"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-observe"},
+   {...scenario("本人が休憩を選べる画面には、どんな操作を残しますか？",comparePersuasionAndChoice.review.choices,[comparePersuasionAndChoice.review.answer],"利用者の都合を優先した設計"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-review"},
+   {...scenario("工房の休憩を増やす意図と、利用者が報告した結果をどう比べますか？",comparePersuasionAndChoice.retake.choices,[comparePersuasionAndChoice.retake.answer],"同じ場面で試した架空の結果"),operationTrial:"fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-retake"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

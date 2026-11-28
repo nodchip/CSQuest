@@ -1985,16 +1985,16 @@ HCI-Accountability:トピック:KA Core:4,HCI,HCI-Accountability,トピック,KA
 HCI-Accountability:トピック:KA Core:4a,HCI,HCI-Accountability,トピック,KA Core,4a,直接・間接の関係者の特定,検証済み,地図の利用・更新と、利用せず環境が変わる役割を特定,coverage-hci-accountability.md,23,原典照合結果は監査記録参照
 HCI-Accountability:トピック:KA Core:4b,HCI,HCI-Accountability,トピック,KA Core,4b,多様な関係者の価値を特定して含める,検証済み,相反する速さ、安全、静けさ、保守を設計案に反映,coverage-hci-accountability.md,24,原典照合結果は監査記録参照
 HCI-Accountability:トピック:KA Core:5,HCI,HCI-Accountability,トピック,KA Core,5,設計による説得,部分,説得の内容・目標・操作的画面の区別は子を参照。一般の設計や実際の行動は未評価。,coverage-hci-accountability.md,25,原典照合結果は監査記録参照・親子重複候補
-HCI-Accountability:トピック:KA Core:5a,HCI,HCI-Accountability,トピック,KA Core,5a,設計の説得的な内容を評価,部分,289 は初期設定と選択肢の見せ方の固定例。実際の意図・効果は未評価。,coverage-hci-accountability.md,26,原典照合結果は監査記録参照
-HCI-Accountability:トピック:KA Core:5b,HCI,HCI-Accountability,トピック,KA Core,5b,説得を設計の目標として用いる,部分,289 で休憩を考えるきっかけを設計し、理由と選択のある案を選ぶ。自由設計や実際の効果は未評価。,coverage-hci-accountability.md,27,原典照合結果は監査記録参照
-HCI-Accountability:トピック:KA Core:5c,HCI,HCI-Accountability,トピック,KA Core,5c,説得的・操作的な画面を区別,部分,289 で設定と結果を比較。一般の意図や実行動は未評価。,coverage-hci-accountability.md,28,原典照合結果は監査記録参照
+HCI-Accountability:トピック:KA Core:5a,HCI,HCI-Accountability,トピック,KA Core,5a,設計の説得的な内容を評価,検証済み,ボタンと文が何を知らせ、どの行動に導くかを比較,coverage-hci-accountability.md,26,原典照合結果は監査記録参照
+HCI-Accountability:トピック:KA Core:5b,HCI,HCI-Accountability,トピック,KA Core,5b,説得を設計の目標として用いる,検証済み,本人の目標、透明性と中断・停止がある設計を選択,coverage-hci-accountability.md,27,原典照合結果は監査記録参照
+HCI-Accountability:トピック:KA Core:5c,HCI,HCI-Accountability,トピック,KA Core,5c,説得的・操作的な画面を区別,検証済み,任意登録と本来の継続、拒否の費用と情報の見え方を区別,coverage-hci-accountability.md,28,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:CS Core:1,HCI,HCI-Accountability,学習成果,CS Core,1,設計の社会・共同体への影響を特定し批判的に検討,ゲーム内の代替評価を検証済み,案内の集団別の誤りと生活への影響を見いだし、追加検証を選ぶ。さらに、安全、記録の範囲、包摂、道具の維持と代替を照合する。,coverage-hci-accountability.md,34,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:2,HCI,HCI-Accountability,学習成果,KA Core,2,設計に関わる人間要因を特定,ゲーム内の代替評価を検証済み,身体・認知・知覚・補助技術と利用環境を列挙し試用計画を選ぶ,coverage-hci-accountability.md,35,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:3,HCI,HCI-Accountability,学習成果,KA Core,3,直接・間接の関係者を特定し理解,ゲーム内の代替評価を検証済み,役割別の影響を把握し聞くべき人と根拠を選ぶ,coverage-hci-accountability.md,36,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:4,HCI,HCI-Accountability,学習成果,KA Core,4,利用期間全体と直接・間接の関係者を考慮したシナリオを作る,ゲーム内の代替評価を検証済み,設計から廃止まで、関係者と影響、担当・記録を結びつける,coverage-hci-accountability.md,37,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:5,HCI,HCI-Accountability,学習成果,KA Core,5,関係者と社会に影響する要因を特定し批判的に検討,ゲーム内の代替評価を検証済み,数値の透明性、持続可能性、故障時の信頼、関係者への負担を確認,coverage-hci-accountability.md,38,原典照合結果は監査記録参照
-HCI-Accountability:学習成果:KA Core:6,HCI,HCI-Accountability,学習成果,KA Core,6,説得的内容と利用者の利益に対する意図を評価,部分,289 の見せ方の固定例。実際の意図・利益は未評価。,coverage-hci-accountability.md,39,原典照合結果は監査記録参照
-HCI-Accountability:学習成果:KA Core:7,HCI,HCI-Accountability,学習成果,KA Core,7,設計の意図に対する結果を批判的に検討,部分,289 の事前設定と結果を比較。実際の結果と自由な議論は未評価。,coverage-hci-accountability.md,40,原典照合結果は監査記録参照
+HCI-Accountability:学習成果:KA Core:6,HCI,HCI-Accountability,学習成果,KA Core,6,説得的内容と利用者の利益に対する意図を評価,ゲーム内の代替評価を検証済み,説明された目的と、選ばせる操作が本人の利益にどう関わるかを判断,coverage-hci-accountability.md,39,原典照合結果は監査記録参照
+HCI-Accountability:学習成果:KA Core:7,HCI,HCI-Accountability,学習成果,KA Core,7,設計の意図に対する結果を批判的に検討,ゲーム内の代替評価を検証済み,増えた休憩と望まない割り込みを別に解釈し、追加の証拠を選択,coverage-hci-accountability.md,40,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:8,HCI,HCI-Accountability,学習成果,KA Core,8,設計上の判断の影響を理解,ゲーム内の代替評価を検証済み,公開範囲と回復手順を変え、引渡しと照合への違いを判断,coverage-hci-accountability.md,41,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:1,HCI,HCI-Design,トピック,CS Core,1,試作の技法と道具,部分,低忠実度・迅速・使い捨て・粒度は子を参照。実際の試作は未評価。,coverage-hci-design.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:CS Core:1a,HCI,HCI-Design,トピック,CS Core,1a,低忠実度の試作,部分,287 で架空の紙の試作品を操作。実際の試作は未評価。,coverage-hci-design.md,10,原典照合結果は監査記録参照
