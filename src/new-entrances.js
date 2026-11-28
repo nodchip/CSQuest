@@ -1,3 +1,4 @@
+import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
@@ -9397,6 +9398,16 @@ export const newEntrances={
    {...scenario("係に注目する場合と仕組み全体に注目する場合では、論点がどう違いますか？",letterRoomPhilosophyCases.room.choices,[letterRoomPhilosophyCases.room.answer],"印を返す部屋を、どこまで含めて理解を考えるか"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-room"},
    {...scenario("新しい場所でも道を案内できたとき、何を確かめられましたか？",letterRoomPhilosophyCases.evidence.choices,[letterRoomPhilosophyCases.evidence.answer],"新しい道や別の場面について、案内を頼む"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-evidence"},
    {...scenario("人らしさ、仕事の達成、意識や理解について、どういう根拠が要りますか？",letterRoomPhilosophyCases.goal.choices,[letterRoomPhilosophyCases.goal.answer],"同じ動く道具でも、何をよい返答と考えるかが違う"),operationTrial:"fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-goal"},
+  ]},
+ 'workshop-arrange-the-archive-of-ideas-about-intelligent-machines':{region:'workshop',title:"機械が解く仕事の変化を、研究の記録からたどれました",goal:"資料にある年、取り組んだ問題、解き方を照らし、後に組み合わせて使われた考え方も確かめましょう。",person:'lira',
+  endingAlt:"書庫の展示台に並ぶいくつかの時代の道具を、見習いたちが順に見ています。",
+  intro:"書庫には、対話の研究、専門家の規則で部品を選んだ研究、画像や翻訳を学習した研究の記録があります。時代ごとに何を知的な仕事と考え、どう実現したか調べます。",
+  lesson:"AIの歴史には、対話で振る舞いを考える研究、知識を規則にする応用、画像やことばのデータで学ぶ研究があります。さまざまな考え方を組み合わせる例もあります。",
+  scenarios:[
+   {...scenario("論文と研究会の提案が書かれた年を確認してください。",intelligenceHistoryExhibitCases.early.choices,[intelligenceHistoryExhibitCases.early.answer],"知的だと考える仕事を議論した早い時期の記録"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-early"},
+   {...scenario("R1 は専門家が持つ知識をどんな仕事に使いましたか？",intelligenceHistoryExhibitCases.rules.choices,[intelligenceHistoryExhibitCases.rules.answer],"人が調べた条件を規則にした応用"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-rules"},
+   {...scenario("画像分類と翻訳の研究はそれぞれ何を訓練し、評価しましたか？",intelligenceHistoryExhibitCases.learning.choices,[intelligenceHistoryExhibitCases.learning.answer],"訓練データで値を変える研究を比べる"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-learning"},
+   {...scenario("新しい学習の研究と、以前からある記号の規則は、どのように一緒に使われますか？",intelligenceHistoryExhibitCases.mixed.choices,[intelligenceHistoryExhibitCases.mixed.answer],"後の研究で、以前と異なる考え方を組み合わせる"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-mixed"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

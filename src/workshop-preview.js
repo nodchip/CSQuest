@@ -1,3 +1,4 @@
+import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
 import {embodiedCartFeedbackCases} from "./workshop-leave-enough-room-for-the-little-cart-to-stop.js";
@@ -5562,6 +5563,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-early":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"文書ができた年と、文書の中で計画している年を分けて読みます。",run:intelligenceHistoryExhibitCases.early.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-rules":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"どの仕事の知識を、人がどのようにシステムへ伝えたかを見ると、得意な範囲が分かります。",run:intelligenceHistoryExhibitCases.rules.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-learning":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"何を入力し、どんな模型を訓練し、何で評価したかを照らします。",run:intelligenceHistoryExhibitCases.learning.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-mixed":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"手法が時代ごとに一つだったと考えず、どの解き方が何の役割を持つか照らします。",run:intelligenceHistoryExhibitCases.mixed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-room":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"誰や何の理解を扱うか、どんな経験を必要とするかで、論点が変わります。",run:letterRoomPhilosophyCases.room.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-evidence":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"観察できる能力の記録は増えます。哲学的な問いに必要な前提と区別して扱います。",run:letterRoomPhilosophyCases.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-what-it-means-for-the-letter-room-to-understand-goal":{button:'workshop-ask-what-it-means-for-the-letter-room-to-understand-trial',label:"この判断を試す",success:"問いごとに必要な観察や前提を選びます。",run:letterRoomPhilosophyCases.goal.run,draw:drawNoticeLogicTable},
