@@ -1,3 +1,4 @@
+import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
 import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
 import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
@@ -5380,6 +5381,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-each-workroom-a-separate-map-map":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"二段の地図で記憶をたどる",success:"同じ番号を使いながら、別々の場所で作業できました。",run:eachWorkroomSeparateMap.map.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-a-separate-map-rights":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"操作ごとに判断する場所を選ぶ",success:"部屋の外に影響する操作を分けられました。",run:eachWorkroomSeparateMap.rights.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-a-separate-map-choose":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"仮想マシンとコンテナを比べる",success:"二組の仕事を分けられる環境が決まりました。",run:eachWorkroomSeparateMap.choose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-a-separate-map-evidence":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"整備で確かめる証拠を選ぶ",success:"運用するときも、各部屋の境界を確認できるようになりました。",run:eachWorkroomSeparateMap.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-seal-the-records-at-the-right-workbench-same":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"同じ鍵と入力で出力を見る",success:"既知の結果と、専用命令の結果を照合できました。",run:sealAtRightWorkbench.same.run,draw:drawNoticeLogicTable},
  "fpl-workshop-seal-the-records-at-the-right-workbench-batch":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"仕事量に応じて道具を比べる",success:"工房の注文ごとに、待ちの少ない道具を選べました。",run:sealAtRightWorkbench.batch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-seal-the-records-at-the-right-workbench-auth":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"認証が合う場合と合わない場合を見る",success:"認証を確認してから記録を使えました。",run:sealAtRightWorkbench.auth.run,draw:drawNoticeLogicTable},

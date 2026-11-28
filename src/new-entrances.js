@@ -1,3 +1,4 @@
+import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
 import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
 import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
@@ -7549,6 +7550,16 @@ export const newEntrances={
    {...scenario("一個と百個の注文を、どの道具に預けますか？",sealAtRightWorkbench.batch.choices,[sealAtRightWorkbench.batch.answer],"一個ずつの時間に加え、準備と転送を数えます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-batch"},
    {...scenario("どの記録なら、受け取って内容を使ってよいですか？",sealAtRightWorkbench.auth.choices,[sealAtRightWorkbench.auth.answer],"受け取った認証の情報が合うか、結果で確かめます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-auth"},
    {...scenario("ほかの工房にも使ってもらうなら、何を点検しますか？",sealAtRightWorkbench.compare.choices,[sealAtRightWorkbench.compare.answer],"計算の速さと、使う鍵をどこに置くか調べます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-compare"},
+  ]},
+ 'workshop-give-each-workroom-a-separate-map':{region:'workshop',title:"二つの仕事部屋の道具が分かれました",goal:"部屋ごとの記憶と特権操作を分け、共通の計算機で別々のOSを動かす仕組みを調べよう。",person:'lira',
+  endingAlt:"工房に作られた二つの仮想仕事部屋へ別々の通路が続き、中央の監督役が運ぶ道具を部屋ごとに管理している。",
+  intro:"一台の計算機を二組で使います。それぞれに同じ札番号でも別の道具が届くようにし、計算機全体の動きを変える操作が誰に任されるか見ましょう。",
+  lesson:"仮想化を支えるハードウェアは、ゲストOSの操作と監督役の操作を分けます。二段のアドレス変換では、ゲストが使う記憶を別々の実際の場所に割り当てます。装置の割当てと、コンテナが共有するカーネルも、どこまで隔離できるかに関わります。",
+  scenarios:[
+   {...scenario("部屋AとBで同じ番号が使われる時、外の記憶はどう割り当てますか？",eachWorkroomSeparateMap.map.choices,[eachWorkroomSeparateMap.map.answer],"内側と外側の地図を順に見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-map"},
+   {...scenario("計算機全体に関わる操作は、誰が確かめますか？",eachWorkroomSeparateMap.rights.choices,[eachWorkroomSeparateMap.rights.answer],"ゲストが任される範囲と、監督役が調べる装置を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-rights"},
+   {...scenario("別々のカーネルが必要な二組には、どの仕組みを選びますか？",eachWorkroomSeparateMap.choose.choices,[eachWorkroomSeparateMap.choose.answer],"仮想マシンとコンテナで、何を共有するか比べます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-choose"},
+   {...scenario("機能の一覧を見たら、次に何を調べますか？",eachWorkroomSeparateMap.evidence.choices,[eachWorkroomSeparateMap.evidence.answer],"部品の対応と、実際の割当ての確かさは、別の点検です。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-evidence"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
