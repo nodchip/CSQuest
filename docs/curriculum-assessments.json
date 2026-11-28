@@ -394,14 +394,16 @@
       }
     },
     "AI-NLP:トピック:Non-core:3d": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-ai-nlp-attitudes.md",
-      "row_sha256": "8709641675d08e0e96549fbff3d04f0d84bb5b5aec2c1b438bd94bee3dcca97d",
+      "row_sha256": "cb068db7ec6cd95fe94daca4d7a064ec975fcd7fd42c8cb4d656eadc1a68392d",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/agent-bdi-courier.js": "46ed7893580e71fc86a449c07ba28d35ad7c2ecaf4a6aa2a4ca1f865cd8c4215",
-        "tests/agent-bdi-courier.test.js": "e895553a0efcb87b0c9b2615fbed8fed159c21faf89e822466dc827dc4d42205"
+        "tests/agent-bdi-courier.test.js": "e895553a0efcb87b0c9b2615fbed8fed159c21faf89e822466dc827dc4d42205",
+        "src/workshop-read-who-did-what-and-what-a-messenger-only-intends.js": "8dc05344ade3e39d8b87bbb28623e6cdf77483744f89cd201915905af7fe0253",
+        "tests/workshop-read-who-did-what-and-what-a-messenger-only-intends.test.js": "d8a4b38c7538ce944a5bb574e88f8fe5b90f286864b65d7704ad61e90780abcb"
       }
     },
     "AI-Vision:学習成果:未記載:1": {

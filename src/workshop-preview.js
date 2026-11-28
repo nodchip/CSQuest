@@ -1,3 +1,4 @@
+import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
 import {weightedCykTelescopeCases} from "./workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence.js";
 import {cfgChartSpanCases} from "./workshop-build-a-sentence-one-adjacent-span-at-a-time.js";
 import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
@@ -5619,6 +5620,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-roles":{button:'workshop-read-who-did-what-and-what-a-messenger-only-intends-trial',label:"この判断を試す",success:"助詞や受け身の形から、同じ出来事か役割の違う出来事かを見分けます。",run:messengerMeaningCases.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-scope":{button:'workshop-read-who-did-what-and-what-a-messenger-only-intends-trial',label:"この判断を試す",success:"言い方に複数の範囲があり、記録によってどの読み方が成り立つか変わります。",run:messengerMeaningCases.scope.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-time":{button:'workshop-read-who-did-what-and-what-a-messenger-only-intends-trial',label:"この判断を試す",success:"文から順や重なりが言える場合と、関係が分からない場合があります。",run:messengerMeaningCases.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-belief":{button:'workshop-read-who-did-what-and-what-a-messenger-only-intends-trial',label:"この判断を試す",success:"文に出た事実の範囲と、人が現在考えていることを区別できます。",run:messengerMeaningCases.belief.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-attachments":{button:'workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-trial',label:"この判断を試す",success:"道具を、見る行為に付ける場合と、旅人の説明に付ける場合を分けます。",run:weightedCykTelescopeCases.attachments.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-viterbi":{button:'workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-trial',label:"この判断を試す",success:"同じ区間・種類に複数の分け方があれば、一つの最良解析には最大の値を残します。",run:weightedCykTelescopeCases.viterbi.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-inside":{button:'workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-trial',label:"この判断を試す",success:"表を埋めるとき、何を求めるかに合わせて最大か合計を選べます。",run:weightedCykTelescopeCases.inside.run,draw:drawNoticeLogicTable},

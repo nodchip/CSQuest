@@ -1,3 +1,4 @@
+import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
 import {weightedCykTelescopeCases} from "./workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence.js";
 import {cfgChartSpanCases} from "./workshop-build-a-sentence-one-adjacent-span-at-a-time.js";
 import {agentEthicsAndDisclosureCases} from "./workshop-show-who-is-answering-and-keep-the-choice-with-the-person.js";
@@ -9974,6 +9975,16 @@ export const newEntrances={
    {...scenario("遠眼鏡は文のどの部分に付けられますか？",weightedCykTelescopeCases.attachments.choices,[weightedCykTelescopeCases.attachments.answer],"「番人 見た 旅人 遠眼鏡」の最後をどこにつけるか"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-attachments"},
    {...scenario("確率の積が大きい構造を一つ選ぶと、どちらの読み方ですか？",weightedCykTelescopeCases.viterbi.choices,[weightedCykTelescopeCases.viterbi.answer],"各構造で、使った規則が出る確率を掛ける"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-viterbi"},
    {...scenario("最良の構造を知る場合と、語列の確率を求める場合で、表に残す値はどう違いますか？",weightedCykTelescopeCases.inside.choices,[weightedCykTelescopeCases.inside.answer],"構造を一つ選ぶ場合と、文全体の重みを求める場合"),operationTrial:"fpl-workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence-inside"},
+  ]},
+ 'workshop-read-who-did-what-and-what-a-messenger-only-intends':{region:'workshop',title:"知らせの意味を、役割、時間、話し手の考えに分けられました",goal:"誰が何をしたか、いつ起きたか、人が思ったことや予定を選び、曖昧なときは確かめましょう。",person:'lira',
+  endingAlt:"市で書状が届き、二人が門の近くにいる人と灯りを見ながら、話の内容を確かめています。",
+  intro:"書庫には、荷を渡した知らせと、これからの予定や人の考えを表した知らせが届きます。同じ名前や道の語があっても、何を言っているかを区別します。",
+  lesson:"文の意味を表すには、登場する人や物の役割、条件が及ぶ範囲、時間、話し手が知っていると考えることや意図を区別します。文だけで確かめられないことは不明として残します。",
+  scenarios:[
+   {...scenario("語順と受け身が違っても、誰が渡したと言えますか？",messengerMeaningCases.roles.choices,[messengerMeaningCases.roles.answer],"同じ荷物について、語順や受け身が違う知らせが届く"),operationTrial:"fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-roles"},
+   {...scenario("使者ごとに門があるのか、全員に共通の一つの門なのかで、意味はどう違いますか？",messengerMeaningCases.scope.choices,[messengerMeaningCases.scope.answer],"「どの使者も、ある門で荷を渡した」の読み方"),operationTrial:"fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-scope"},
+   {...scenario("渡すことと閉じることの順や重なりを、どの表現から読み取りますか？",messengerMeaningCases.time.choices,[messengerMeaningCases.time.answer],"荷を渡したことと、門を閉じたことの順を読む"),operationTrial:"fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-time"},
+   {...scenario("話し手が思うこと、望むこと、しようと思うことは、実際の出来事とどう違いますか？",messengerMeaningCases.belief.choices,[messengerMeaningCases.belief.answer],"使者が何を知っていると思い、どうしたいかを記録する"),operationTrial:"fpl-workshop-read-who-did-what-and-what-a-messenger-only-intends-belief"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
