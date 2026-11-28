@@ -1,3 +1,4 @@
+import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
 import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
 import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
 import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
@@ -13932,6 +13933,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("検索時に、名前の記号が命令の記号と混ざらない設計はどれですか？",parameterizedDockLookup.observe.choices,[parameterizedDockLookup.observe.answer],"名前を受け取る境界"),operationTrial:"fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-observe"},
    {...scenario("結果を並べる列も変更できるようにするときはどうしますか？",parameterizedDockLookup.review.choices,[parameterizedDockLookup.review.answer],"実行の照合と新しい設定"),operationTrial:"fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-review"},
+  ]},
+ 'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead':{region:'workshop',title:"旅人が書いた知らせを、書いた文字のまま掲示しよう",goal:"文字、文書の構造、リンク先を別々に扱う案を選びます。",person:'lira',
+  endingAlt:"港の掲示には『波 < 目盛り２』のような、記号を含む文があります。必要な場合は公式の案内へつなぐリンクも載せます。",
+  intro:"港の掲示には『波 < 目盛り２』のような、記号を含む文があります。必要な場合は公式の案内へつなぐリンクも載せます。",
+  lesson:"XSS の防止では、信頼できない文を表示先に合う安全な方法で扱います。本文は文字として表示し、リンクのように意味のある入力はその構造と許す範囲を確認します。",
+  scenarios:[
+   {...scenario("知らせの本文を掲示するとき、どこに置きますか？",renderHarborNoticeSafely.observe.choices,[renderHarborNoticeSafely.observe.answer],"文字と掲示のつくり"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe"},
+   {...scenario("公式の案内へのリンクを入力に含めるとき、何を別に確かめますか？",renderHarborNoticeSafely.review.choices,[renderHarborNoticeSafely.review.answer],"本文とは違う出力先"),operationTrial:"fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
