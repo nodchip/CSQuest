@@ -1,3 +1,4 @@
+import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
@@ -5244,6 +5245,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-an-operating-system-between-tools-shared":{button:'workshop-an-operating-system-between-tools-trial',label:"アプリとOSの仕事を分ける",success:"どちらに任せる仕事か確認しました。",run:workshopAnOperatingSystemBetweenToolsTrials.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-an-operating-system-between-tools-functions":{button:'workshop-an-operating-system-between-tools-trial',label:"OSの共通機能を使う場面に合わせる",success:"道具を支える仕事をつなげられました。",run:workshopAnOperatingSystemBetweenToolsTrials.functions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-an-operating-system-between-tools-processes":{button:'workshop-an-operating-system-between-tools-trial',label:"二つのプロセスと保存記録を照合する",success:"保存されるものを区別できました。",run:workshopAnOperatingSystemBetweenToolsTrials.processes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-an-operating-system-between-tools-boundaries":{button:'workshop-an-operating-system-between-tools-trial',label:"アプリと機械の間の窓口を選ぶ",success:"OSを通して資源を使う理由が分かりました。",run:workshopAnOperatingSystemBetweenToolsTrials.boundaries.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-incident-before-naming-it-reports":{button:'workshop-read-the-incident-before-naming-it-trial',label:"報告の特徴と調べる類型を合わせる",success:"四つの類型の違いを整理しました。",run:workshopReadTheIncidentBeforeNamingItTrials.reports.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-incident-before-naming-it-confirmation":{button:'workshop-read-the-incident-before-naming-it-trial',label:"確認できる事実と、追加で見ることを選ぶ",success:"不明なことをそのまま残せました。",run:workshopReadTheIncidentBeforeNamingItTrials.confirmation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-incident-before-naming-it-consent":{button:'workshop-read-the-incident-before-naming-it-trial',label:"調べてよい範囲を先に確かめる",success:"任された対象だけを扱う方法を決めました。",run:workshopReadTheIncidentBeforeNamingItTrials.consent.run,draw:drawNoticeLogicTable},

@@ -2536,8 +2536,8 @@ OS-Protection:学習成果:CS Core:1,OS,OS-Protection,学習成果,CS Core,1,OS 
 OS-Protection:学習成果:CS Core:2,OS,OS-Protection,学習成果,CS Core,2,OS の脆弱性を利用する攻撃経路を列挙・説明,部分,180で３経路、491で脆弱性の概要と架空模型を比較。一般の列挙や自由記述は未評価。,coverage-os-protection.md,24,原典照合結果は監査記録参照
 OS-Protection:学習成果:CS Core:3,OS,OS-Protection,学習成果,CS Core,3,OS 資源のアクセス制御機構を理解,部分,11・54・490で権限と方針・機構の固定例。実 OS の機構は未評価。,coverage-os-protection.md,25,原典照合結果は監査記録参照
 OS-Protection:学習成果:KA Core:4,OS,OS-Protection,学習成果,KA Core,4,OS の安全性に関係する機能・限界を要約,部分,180で各対策の前提と限界。体系的な要約や自由記述は未評価。,coverage-os-protection.md,26,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core:1,OS,OS-Purpose,トピック,CS Core,1,汎用ハードウェアと用途別ソフトウェアの仲介,部分,54・382・674 は装置の保護と共通窓口の固定模型。一般の機器や API は未評価。,coverage-os-purpose.md,9,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core:2,OS,OS-Purpose,トピック,CS Core,2,プロセス、利用者・装置との窓口、データ永続化等の共通機能,部分,53・77・105・382 の個別模型。機能の全体像と実装は未評価。,coverage-os-purpose.md,10,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core:1,OS,OS-Purpose,トピック,CS Core,1,汎用ハードウェアと用途別ソフトウェアの仲介,検証済み,用途の異なるアプリの要求を受けて機器、資源や操作を管理する共通の窓口を事例で比較する。,coverage-os-purpose.md,9,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core:2,OS,OS-Purpose,トピック,CS Core,2,プロセス、利用者・装置との窓口、データ永続化等の共通機能,検証済み,プロセスの実行、入力・表示を支える機能、装置の窓口、保存・読み取りを同じ工房の仕事へ結びつける。,coverage-os-purpose.md,10,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:3,OS,OS-Purpose,トピック,CS Core,3,組込み、サーバ、起動等の拡張・専門機能,部分,133 の期限、383 の起動検証。用途別 OS や実際の起動機構は未評価。,coverage-os-purpose.md,11,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:4,OS,OS-Purpose,トピック,CS Core,4,効率、堅牢性、柔軟性、移植性、安全性等の設計上のトレードオフ,部分,105・176・381 で待機、切替え、分離と故障影響を比較。体系的な設計比較は未評価。,coverage-os-purpose.md,12,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:5,OS,OS-Purpose,トピック,CS Core,5,セキュリティ、ネットワーク、マルチメディア、並列・分散処理から受ける影響,部分,1103 で認可・通信口の準備・音声の蓄え・並行更新を固定条件で比較。分散処理の影響や実 OS の設計・性能は未評価。,coverage-os-purpose.md,13,原典照合結果は監査記録参照
@@ -2549,7 +2549,7 @@ OS-Purpose:トピック:CS Core・例:6d,OS,OS-Purpose,トピック,CS Core・�
 OS-Purpose:トピック:CS Core・例:6e,OS,OS-Purpose,トピック,CS Core・例,6e,仮想機械の不十分な隔離によるホストへの攻撃,部分,828 は A に割り当てた装置が別のゲストの記憶を読む例。ホストへの攻撃、一般の隔離や実環境の安全性は未評価。,coverage-os-purpose.md,19,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6f,OS,OS-Purpose,トピック,CS Core・例,6f,ハードウェア・ファームウェア脆弱性の緩和と性能への影響,部分,494 は投機後の状態と待機を比較。実対策の安全性や性能測定は未評価。,coverage-os-purpose.md,20,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:7,OS,OS-Purpose,トピック,CS Core,7,シェルとシステムプログラミングでの OS 機能の利用,部分,151〜153 は処理の受渡し、終了状態、環境変数。実シェルや API の記述は未評価。,coverage-os-purpose.md,21,原典照合結果は監査記録参照
-OS-Purpose:学習成果:CS Core:1,OS,OS-Purpose,学習成果,CS Core,1,現代の OS の目的と機能を理解,部分,382 の記録仲介・永続化・権限。機能の全体像は未評価。,coverage-os-purpose.md,27,原典照合結果は監査記録参照
+OS-Purpose:学習成果:CS Core:1,OS,OS-Purpose,学習成果,CS Core,1,現代の OS の目的と機能を理解,ゲーム内の代替評価を検証済み,用途を決めるアプリと、共通の機能・資源・機器を仲介するOSの役割を、二プロセスのファイル実験や四機能で選ぶ。,coverage-os-purpose.md,27,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:2,OS,OS-Purpose,学習成果,CS Core,2,用途ごとの設計上の問題を評価,部分,133・176 の期限・完了時刻と切替え費用。実際の用途間の比較は未評価。,coverage-os-purpose.md,28,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:3,OS,OS-Purpose,学習成果,CS Core,3,利便性、効率、進化可能性に関わる OS の機能を理解,部分,105・176・674 の待機、切替え、共通窓口。一般の効率・進化可能性は未評価。,coverage-os-purpose.md,29,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:4,OS,OS-Purpose,学習成果,CS Core,4,OS の進化と安定性の利点・緊張関係を理解,部分,673 の旧窓口、廃止、検査付き仲介。実 OS と一般の互換性は未評価。,coverage-os-purpose.md,30,原典照合結果は監査記録参照

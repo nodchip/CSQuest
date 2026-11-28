@@ -1,3 +1,4 @@
+import {workshopAnOperatingSystemBetweenToolsTrials} from "./workshop-an-operating-system-between-tools.js";
 import {workshopReadTheIncidentBeforeNamingItTrials} from "./workshop-read-the-incident-before-naming-it.js";
 import {workshopShareWithTheRightTermsTrials} from "./workshop-share-with-the-right-terms.js";
 import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
@@ -6053,6 +6054,16 @@ export const newEntrances={
    {...scenario("受付が止まっただけで、原因や関わった人が決まりますか？",workshopReadTheIncidentBeforeNamingItTrials.confirmation.choices,[workshopReadTheIncidentBeforeNamingItTrials.confirmation.answer],"本当に見たことと予想したことを分けます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-confirmation"},
    {...scenario("記録を調べる前に、誰に何を確かめますか？",workshopReadTheIncidentBeforeNamingItTrials.consent.choices,[workshopReadTheIncidentBeforeNamingItTrials.consent.answer],"できる操作と、許可された操作の範囲を見ます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-consent"},
    {...sequence("異常を確認してから窓口に伝えるまではどう進みますか？",workshopReadTheIncidentBeforeNamingItTrials.response.choices,workshopReadTheIncidentBeforeNamingItTrials.response.answer,"事実や秘密を扱う範囲を考えます。"),operationTrial:"fpl-workshop-read-the-incident-before-naming-it-response"},
+  ]},
+ 'workshop-an-operating-system-between-tools':{region:'workshop',title:"共通の機械で、いくつもの道具が働く仕組みを調べる",goal:"実行する処理、入力、装置、保存をOSがどう取り持つかを見よう。",person:'lira',
+  endingAlt:"工房でいくつもの道具が共通の制御装置を通して入力を受け取り、記録を保存する。",
+  intro:"工房では、同じ機械を灯油の記録や注文の整理に使います。道具を交換しても前の記録は残り、別の道具からも開けます。小さな動力や記録箱をどう分けて、道具が同じ機械を使えるかを調べてください。",
+  lesson:"オペレーティングシステム（OS）は、用途の違うアプリが共通のハードウェアを使えるよう仲介します。プロセスにCPUと主記憶を割り当て、利用者や装置との入出力、データの保存、権限を扱います。アプリが決める仕事と、OSの共通機能を分けると、同じ機械で用途を変えられます。",
+  scenarios:[
+   {...scenario("灯油の記録を読む道具と、注文を並べる道具が、同じ機械を使うには？",workshopAnOperatingSystemBetweenToolsTrials.shared.choices,[workshopAnOperatingSystemBetweenToolsTrials.shared.answer],"道具に共通するものと、それぞれで決めることを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-shared"},
+   {...scenario("人の操作から記録を保存するまで、OSにはどんな仕事がありますか？",workshopAnOperatingSystemBetweenToolsTrials.functions.choices,[workshopAnOperatingSystemBetweenToolsTrials.functions.answer],"人、装置、使う資源、後で読む記録を考えます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-functions"},
+   {...scenario("灯油を記録した道具を閉じたあと、別の道具で何を読み取れますか？",workshopAnOperatingSystemBetweenToolsTrials.processes.choices,[workshopAnOperatingSystemBetweenToolsTrials.processes.answer],"動いていた処理と、保存したファイルを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-processes"},
+   {...scenario("アプリが最初から最後まで担当する仕事と、OSへ頼む仕事の境界はどこですか？",workshopAnOperatingSystemBetweenToolsTrials.boundaries.choices,[workshopAnOperatingSystemBetweenToolsTrials.boundaries.answer],"表示する意味と、共有する機器の割り当てを分けます。"),operationTrial:"fpl-workshop-an-operating-system-between-tools-boundaries"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

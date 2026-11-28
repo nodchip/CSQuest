@@ -250,10 +250,10 @@
       }
     },
     "OS-Purpose:トピック:CS Core:1": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-os-purpose-services.md",
-      "row_sha256": "9dd05d0ac4c3755d948032f18305f477f5d4116f83259fc5399757c49640f683",
+      "row_sha256": "d3b75ee9a0747ac62bca04bcd19bd5957374be0dc6d5a8ca50a0d9d9aa9c4ddc",
       "files": {
         "src/os-service.js": "ac474d6be6bfa6f9ac96aed16bc9c3d372bde9be422a792dcb40534c9ac6e20d",
         "src/syscall.js": "6abcafa19874e56f71fc664f77b097b9483dec394e7d8e1c087e07199346979c",
@@ -261,14 +261,16 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
-        "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c"
+        "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
+        "src/workshop-an-operating-system-between-tools.js": "c5c7779e1f0a0e7d77351d15df64b9e1492b07b6690a955c4944fb5d5525c73c",
+        "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
       }
     },
     "OS-Purpose:学習成果:CS Core:1": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-os-purpose-services.md",
-      "row_sha256": "2a521d997c81262c33fabd27c927c8b554f4ab7fb2a06c83c2ea4b9c29045bb4",
+      "row_sha256": "dd279268409b160614b2dc96d6f5fb80bb90a1ed5870c25363b5516c232746b6",
       "files": {
         "src/os-service.js": "ac474d6be6bfa6f9ac96aed16bc9c3d372bde9be422a792dcb40534c9ac6e20d",
         "src/syscall.js": "6abcafa19874e56f71fc664f77b097b9483dec394e7d8e1c087e07199346979c",
@@ -276,7 +278,9 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
-        "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c"
+        "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
+        "src/workshop-an-operating-system-between-tools.js": "c5c7779e1f0a0e7d77351d15df64b9e1492b07b6690a955c4944fb5d5525c73c",
+        "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
       }
     },
     "OS-Memory:トピック:KA Core:1": {

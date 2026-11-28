@@ -47,8 +47,10 @@ const groups=[
  {id:'keep-the-workshop-running',title:"止まった仕事を見つけて戻す",quests:['workshop-where-the-failure-begins','workshop-which-light-stays-on','workshop-send-the-same-request-once-more','workshop-repair-the-altered-mark','workshop-keep-a-spare-ledger','workshop-record-before-moving-the-shelf','workshop-choose-which-check-to-pay-for']},
  {id:'protect-the-workshop-records',title:"工房の記録と受付を守る",quests:['workshop-three-ways-a-service-can-fail','workshop-seal-the-message-and-check-its-source','workshop-different-locks-for-different-doors','workshop-which-guard-notices-what']},
  {id:'plan-and-share-the-workshop',title:"工房の仕組みを設計し、分けて使う",quests:['workshop-design-the-shared-depot','workshop-three-systems-three-jobs','workshop-whose-work-may-we-share','workshop-share-with-the-right-terms','workshop-read-the-incident-before-naming-it']},
+ {id:'tools-under-one-operating-system',title:"道具を動かすOSの仕事を調べる",quests:['workshop-an-operating-system-between-tools']},
 ];
 const prerequisites={
+ 'workshop-an-operating-system-between-tools':["workshop-read-the-incident-before-naming-it"],
  'workshop-read-the-incident-before-naming-it':["workshop-share-with-the-right-terms"],
  'workshop-share-with-the-right-terms':["workshop-whose-work-may-we-share"],
  'workshop-whose-work-may-we-share':["workshop-three-systems-three-jobs"],
