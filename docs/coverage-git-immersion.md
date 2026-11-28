@@ -6,8 +6,8 @@
 
 | 番号 | 区分 | 要約 | 状態 | 対応と限界 |
 | --- | --- | --- | --- | --- |
-| 1 | KA Core | VR・AR・MR と没入の段階 | 部分 | 218 で現実の柱と仮想の印の重ね合わせ・遮蔽を比較。各方式の範囲や違い全体は未評価。 |
-| 2 | KA Core | 没入とプレゼンスの定義・違い | 部分 | 1179で装置の表示能力と旅人の主観的な感覚を分類。一つの定義に基づく２例で、他の定義や実利用者の測定は未評価。 |
+| 1 | KA Core | VR・AR・MR と没入の段階 | 検証済み | 現実の場を残す重ね合わせ、現実の座標との関係、全体を仮想に置き換える場面を比較 |
+| 2 | KA Core | 没入とプレゼンスの定義・違い | 検証済み | 装置の表示・追跡条件の共通性と本人の感じ方の差を別に測る |
 | 3 | KA Core | 360度映像 | 部分 | 1177で固定視点の全方位記録と横移動による視差を比較。実際の撮影・表示・回転は未評価。 |
 | 4 | KA Core | 立体表示 | 部分 | 216で左右の投影を比較。実際の装置や両眼視は未評価。 |
 | 4a | KA Core | 頭部装着型の立体表示 | 部分 | 216 は２視点の点の投影と視差の模型。装置を用いる立体表示は未評価。 |
@@ -59,3 +59,5 @@
 依頼1179は [PlayStation VR2 の安全説明](https://www.playstation.com/content/dam/global_pdc/en-gb/corporate/support/manuals/psvr2-docs/CFI-ZVR1_PSVR2_IM%24en-gb.pdf)を参考に、開始前の床の荷物・家具と、途中で動物が入る架空の２場面について対応を選ぶ。境界の検出は完全とは限らず、この模型の達成は実際の安全を保証しない。利用機器の説明書と現場の状況に応じた確認が必要で、酔いや実際の環境評価は扱わない。
 
 依頼1180は [Microsoft の３軸の移動と回転](https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/advanced-hololens-emulator-and-mixed-reality-simulator-input)を参考に、依頼640の回転を使って格子内の物体の位置と矢印の方向を操作する。`tests/spatial-cargo-3d.test.js` は各格子・各移動の境界と壁、経路、回転・保存と達成を検査。連続的な衝突、完全な姿勢、実機操作や利用者評価は扱わない。
+
+操作、検証、評価の範囲は[現実に重なる景色と、仮想の景色を見比べよう](workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {museumRealityContinuum} from "./workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum.js";
 import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
 import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
 import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
@@ -5771,6 +5772,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-continuum":{button:'workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-trial',label:"この判断を試す",success:"この分類では、現実と仮想の表示がどう混ざるか、現実の位置に結び付くかを比べます。ARと複合現実の呼び分けは文献や機器でも変わります。",run:museumRealityContinuum.continuum.run,reference:museumRealityContinuum.continuum.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-experience":{button:'workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-trial',label:"この判断を試す",success:"この定義では没入を支える表示や追跡は装置・環境の性質で、プレゼンスはその場にいると感じる体験です。",run:museumRealityContinuum.experience.run,reference:museumRealityContinuum.experience.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-rewrite":{button:'workshop-grow-branches-and-step-a-cell-garden-using-local-rules-trial',label:"この判断を試す",success:"１つのFが毎回３つになります。亀のように進む描画処理では、括弧で位置と向きを保存し、枝を描いたら復元します。",run:workshopGrowthRules.rewrite.run,reference:workshopGrowthRules.rewrite.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-colonize":{button:'workshop-grow-branches-and-step-a-cell-garden-using-local-rules-trial',label:"この判断を試す",success:"PはAへ、QはBへ割り当てます。各枝が0.5伸びると目印まで0.5に近づき、消す条件を満たします。",run:workshopGrowthRules.colonize.run,reference:workshopGrowthRules.colonize.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-life":{button:'workshop-grow-branches-and-step-a-cell-garden-using-local-rules-trial',label:"この判断を試す",success:"ライフゲームは空きが3で誕生し、生きた区画は2か3で生き残ります。すべての区画で同じ時刻の情報を読みます。",run:workshopGrowthRules.life.run,reference:workshopGrowthRules.life.reference,draw:drawNoticeLogicTable},

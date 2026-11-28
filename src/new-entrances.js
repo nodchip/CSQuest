@@ -1,3 +1,4 @@
+import {museumRealityContinuum} from "./workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum.js";
 import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
 import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
 import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
@@ -11483,6 +11484,14 @@ export const newEntrances={
    {...scenario("Fの数は世代ごとにどう変わり、枝を描くときは角括弧をどう使いますか？",workshopGrowthRules.rewrite.choices,[workshopGrowthRules.rewrite.answer],"枝を作る文字の書き換え"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-rewrite"},
    {...scenario("二つの枝はどこへ伸びますか。近くなった目印はどうしますか？",workshopGrowthRules.colonize.choices,[workshopGrowthRules.colonize.answer],"実のなる場所へ近くの枝を伸ばす"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-colonize"},
    {...scenario("三つの区画には次の刻みに何が起きますか？",workshopGrowthRules.life.choices,[workshopGrowthRules.life.answer],"区画が次の刻みに生きるか決める"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-life"},
+  ]},
+ 'workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum':{region:'workshop',title:"現実に重なる景色と、仮想の景色を見比べよう",goal:"現実の物と仮想の絵の扱いを比べ、装置の働きと体験した人の感想を分けます。",person:'lira',
+  endingAlt:"現実の机、そこに重なる印、仮想だけで作った景色を比べる展示室",
+  intro:"工房の展示室で、部屋を見ながら案内を受ける展示と、別の場所にいるように見える展示を用意します。",
+  lesson:"現実と仮想の表示の組み合わせには幅があります。ARは現実の上に情報を加え、現実の場所と仮想の物が互いに関わる例は複合現実と呼ばれることがあります。現実と仮想が混ざる表示を広く複合現実と呼び、ARも含める分類もあります。VRは仮想環境を中心に見せます。没入を支える表示や追跡の性質と、そこにいると感じるプレゼンスを分けて考えます。",
+  scenarios:[
+   {...scenario("三つの展示では、現実の部屋や机と計算した絵はどう関係していますか？",museumRealityContinuum.continuum.choices,[museumRealityContinuum.continuum.answer],"展示室で三つの見え方を切り替えます"),operationTrial:"fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-continuum"},
+   {...scenario("同じ装置を使った二人の感想が違います。没入とプレゼンスをどう区別しますか？",museumRealityContinuum.experience.choices,[museumRealityContinuum.experience.answer],"同じ装置を二人が使ったときの記録"),operationTrial:"fpl-workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum-experience"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
