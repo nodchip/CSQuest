@@ -407,14 +407,16 @@
       }
     },
     "AI-Vision:学習成果:未記載:1": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-ai-vision-applications.md",
-      "row_sha256": "e2983ca8f917771468fb7eaf5f5c662c96774e47cec5c9d2cd974bb20c921186",
+      "row_sha256": "58b2bd5aada1d935b3c9c7538d0dfc47d5e9a345cad534466c7ca09ac0fe6c1c",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
-        "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee"
+        "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
+        "src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js": "95f08d598b911df839dbe3ec3f60d6656b1cd637b4c57336dbbaa2c405474216",
+        "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "2d7e1b0e63d59a22b96eea572f117f3d3c167f36a2900607c678af0984a20195"
       }
     },
     "AI-Search:トピック:CS Core:4": {

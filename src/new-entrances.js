@@ -1,3 +1,4 @@
+import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
@@ -10245,6 +10246,15 @@ export const newEntrances={
    {...scenario("事故報告は、誰の何を調べていますか？",WorkshopHumanOversight.incident.choices,[WorkshopHumanOversight.incident.answer],"自動走行の試験事故について報告を読む"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-incident"},
    {...scenario("工房で、人が監督し続けるには何が必要ですか？",WorkshopHumanOversight.supervise.choices,[WorkshopHumanOversight.supervise.answer],"工房の荷台を人が見守る"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-supervise"},
    {...scenario("この資料は人の判断と規制について何を求めていますか？",WorkshopHumanOversight.ethics.choices,[WorkshopHumanOversight.ethics.answer],"自律兵器に関する見解を資料で読む"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-ethics"},
+  ]},
+ 'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences':{region:'workshop',title:"取り込んだ画像から数字の境目を見つけた",goal:"画像を記録する段階と、実際の手書き数字からどんな特徴が取れるかを見て、仕事に合う出力を選んでください。",person:'lira',
+  endingAlt:"小さな札の像を映し、レンズと格子の細かさを確かめる工房の職人",
+  intro:"工房で、荷札の数字が小さいと読みにくいことに気付きました。札をどう数にして、何を目印に読むかを確かめます。",
+  lesson:"画像を扱うには、光から取り込んだ像を格子と数に変えます。隣の数が大きく変わる場所を特徴にでき、目的によって文字の種類や物体の位置・個数の出力を使い分けます。",
+  scenarios:[
+   {...scenario("数を見比べる前に、画像の何を確かめますか？",DigitEdgeAtelier.acquire.choices,[DigitEdgeAtelier.acquire.answer],"手書きの札を数にするまで"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-acquire"},
+   {...scenario("実際の筆跡から、どの境界の特徴を取り出しますか？",DigitEdgeAtelier.feature.choices,[DigitEdgeAtelier.feature.answer],"本物の手書き数字の一行を調べる"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-feature"},
+   {...scenario("用途ごとに何を検出しますか？",DigitEdgeAtelier.uses.choices,[DigitEdgeAtelier.uses.answer],"画像を読む仕事を割り当てる"),operationTrial:"fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-uses"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
@@ -5646,6 +5647,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-acquire":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"光学像を格子と値にすると扱えます。取得や表現で失った細部は、数の並びだけから必ず戻せるわけではありません。",run:DigitEdgeAtelier.acquire.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-feature":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"隣との差の大きさは順に 0、7、8、2、12、1、0 です。8 以上の二か所を境界の特徴として残します。",run:DigitEdgeAtelier.feature.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-uses":{button:'workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-trial',label:"この判断を試す",success:"数字の種類、欠陥の場所、物体の数は必要な出力が違います。用途に合わせて、どんな見逃しが起こると困るかも考えます。",run:DigitEdgeAtelier.uses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-incident":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"事故調査は、技術や人、組織で何が起きたかを調べ、事故を防ぐための情報を扱います。個々の法的責任の確定とは手続きが違います。",run:WorkshopHumanOversight.incident.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-supervise":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"監督する人が関われるよう、判断に必要な情報と停止・再開の権限を持たせます。",run:WorkshopHumanOversight.supervise.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-ethics":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"ICRC は人道上の影響と責任を理由に、禁止と制限を提案しています。人が起動することと、その後の個別の判断を人が行うことは区別します。",run:WorkshopHumanOversight.ethics.run,draw:drawNoticeLogicTable},
