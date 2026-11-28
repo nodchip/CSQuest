@@ -1,3 +1,4 @@
+import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
@@ -5609,6 +5610,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-requests":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"道を区別し、いつ誰が確認できたかを記録します。",run:collaborativeEvidenceLedgerCases.requests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-lateReport":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"届いた時刻と、実際に観測した時刻を使い分けます。",run:collaborativeEvidenceLedgerCases.lateReport.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-conflict":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"収集する情報と判断を担当するところを分け、必要な証拠で知識を見直します。",run:collaborativeEvidenceLedgerCases.conflict.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-bandit":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"試した回数が少ないと、記録の割合から成功の見込みがまだ分かりにくいことがあります。",run:agentLearningFeedbackCases.bandit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-learning":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"Q学習では、今の報酬と次の状態の価値を使い、見積もりを目標へ少し近づけます。",run:agentLearningFeedbackCases.learning.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-paradigms":{button:'workshop-learn-from-the-route-you-chose-before-choosing-again-trial',label:"この判断を試す",success:"どんな経験があるかと、学んだ値を何に使うかを確かめます。",run:agentLearningFeedbackCases.paradigms.run,draw:drawNoticeLogicTable},

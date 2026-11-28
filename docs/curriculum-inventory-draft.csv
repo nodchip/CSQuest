@@ -6,14 +6,14 @@ AI-Agents:トピック:Non-core:3a,AI,AI-Agents,トピック,Non-core,3a,意思�
 AI-Agents:トピック:Non-core:3b,AI,AI-Agents,トピック,Non-core,3b,MDP,検証済み,行動に応じて次状態の確率が変わる模型で、当期と継続の価値を条件にした方針を選ぶ。,coverage-ai-agents.md,13,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:3c,AI,AI-Agents,トピック,Non-core,3c,バンディット,検証済み,試行回数が異なる二択で、既知の好成績を使うことと、選んだ手だけ観測できる不確かな手を試すことを選ぶ。,coverage-ai-agents.md,14,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:4,AI,AI-Agents,トピック,Non-core,4,ソフトウェア主体・個人支援・情報へのアクセス,部分,1330・1338で情報共有と感情表現の固定例。一般の個人支援や情報アクセスは未評価。,coverage-ai-agents.md,15,原典照合結果は監査記録参照・親子重複候補
-AI-Agents:トピック:Non-core:4a,AI,AI-Agents,トピック,Non-core,4a,協調するソフトウェア主体,部分,1330で二体の固定観測を報告し運び役が利用。一般の情報アクセスや自律協調は未評価。,coverage-ai-agents.md,16,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:4b,AI,AI-Agents,トピック,Non-core,4b,情報収集主体,部分,1330で各見張りが異なる道の固定情報を収集。実情報源へのアクセスは未評価。,coverage-ai-agents.md,17,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:4a,AI,AI-Agents,トピック,Non-core,4a,協調するソフトウェア主体,検証済み,二つの観測役と配達役で、報告、集約、確認の仕事を分担して選ぶ。,coverage-ai-agents.md,16,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:4b,AI,AI-Agents,トピック,Non-core,4b,情報収集主体,検証済み,対象と出所、観測時間を記録し、必要な場合は調べ直す仕事を選ぶ。,coverage-ai-agents.md,17,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:4c,AI,AI-Agents,トピック,Non-core,4c,感情を模した主体,部分,1338で出来事から架空の状態・表現を選ぶ固定規則を操作。感情や意識、利用者の認識は未評価。,coverage-ai-agents.md,18,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:5,AI,AI-Agents,トピック,Non-core,5,学習主体,検証済み,行動の結果で次の選択に使う値を更新し、Q学習の一段を選ぶ。,coverage-ai-agents.md,19,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:6,AI,AI-Agents,トピック,Non-core,6,認知システム,部分,1331・1334・1335で構造と情報更新の固定例。一般の認知システムは未評価。,coverage-ai-agents.md,20,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:6a,AI,AI-Agents,トピック,Non-core,6a,認知アーキテクチャ,部分,1331で BDI の信念・目的・意図を固定例で操作。形式理論や一般的な実装は未評価。,coverage-ai-agents.md,21,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:6b,AI,AI-Agents,トピック,Non-core,6b,知覚・決定・予測・知識管理,部分,109・504で観測・記憶・隠れた状態の更新を扱う。認知システム全体は未評価。,coverage-ai-agents.md,22,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:6c,AI,AI-Agents,トピック,Non-core,6c,知識の表現・取得・改善,部分,1334で道・状態・時刻・出所を記録し、新旧報告で案内を更新。一般の認知システムと知識獲得は未評価。,coverage-ai-agents.md,23,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:6c,AI,AI-Agents,トピック,Non-core,6c,知識の表現・取得・改善,検証済み,表現の項目を揃え、到着順と観測順の違い、同時刻の矛盾の扱いから知識の更新を決める。,coverage-ai-agents.md,23,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:6d,AI,AI-Agents,トピック,Non-core,6d,認知システムの応用・評価,部分,1335で報告の到着順２条件と更新方式２種を固定例で比較。実システム・一般的な評価は未実施。,coverage-ai-agents.md,24,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7,AI,AI-Agents,トピック,Non-core,7,マルチエージェントシステム,部分,548・849・1078で移動・群れ・競売の固定例。一般の相互作用は未評価。,coverage-ai-agents.md,25,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:7a,AI,AI-Agents,トピック,Non-core,7a,協調する複数主体,部分,548で２人の同時移動と衝突を操作。一般の協調は未評価。,coverage-ai-agents.md,26,原典照合結果は監査記録参照

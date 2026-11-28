@@ -1,3 +1,4 @@
+import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
 import {threeCourierAgentArchitecturesCases} from "./workshop-choose-a-helper-that-can-react-and-remember.js";
@@ -9873,6 +9874,15 @@ export const newEntrances={
    {...scenario("二つの道の試行結果から、次に調べる理由があるのはどちらですか？",agentLearningFeedbackCases.bandit.choices,[agentLearningFeedbackCases.bandit.answer],"二つの道を試し、成功した回数を記録する"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-bandit"},
    {...scenario("今の報酬と次の状態の値を使うと、今回のQはどこまで更新しますか？",agentLearningFeedbackCases.learning.choices,[agentLearningFeedbackCases.learning.answer],"今の点だけでなく、次に選べる手も使って学ぶ"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-learning"},
    {...scenario("正解の見本や、結果を試して得た報酬を使う方法はどう違いますか？",agentLearningFeedbackCases.paradigms.choices,[agentLearningFeedbackCases.paradigms.answer],"どこから学ぶための手掛かりが来るかを比べる"),operationTrial:"fpl-workshop-learn-from-the-route-you-chose-before-choosing-again-paradigms"},
+  ]},
+ 'workshop-let-two-scouts-collect-different-facts-for-one-courier':{region:'workshop',title:"二人の見張りの報告を合わせて道を選べました",goal:"分担と報告の項目を決め、遅れた知らせや食い違う知らせで、記録と判断を見直しましょう。",person:'lira',
+  endingAlt:"霧の谷をはさんだ見張り場から合図を受け、配達係が道の記録を作業机で比べています。",
+  intro:"橋と峠は同じ場所から見えません。別々の見張り場から報告を集め、配達係が今通れる道を選びます。",
+  lesson:"情報を集める主体が観測の場所を分担し、判断する主体が報告を合わせます。対象、観測時刻、出所を残すと、報告の遅れや食い違いがあっても知識を見直せます。",
+  scenarios:[
+   {...scenario("二つの場所から何を観測し、誰が使いますか？",collaborativeEvidenceLedgerCases.requests.choices,[collaborativeEvidenceLedgerCases.requests.answer],"二つの見張り場で、通る道の情報を集める"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-requests"},
+   {...scenario("古い記録が後から届いたら、現在の状態をどう整理しますか？",collaborativeEvidenceLedgerCases.lateReport.choices,[collaborativeEvidenceLedgerCases.lateReport.answer],"後から届いた知らせが、以前の観測を伝えていた"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-lateReport"},
+   {...scenario("同じ時刻の報告が矛盾したら、どの情報を残し何を確かめますか？",collaborativeEvidenceLedgerCases.conflict.choices,[collaborativeEvidenceLedgerCases.conflict.answer],"二人から同じ時刻の違う報告が届く"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-conflict"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
