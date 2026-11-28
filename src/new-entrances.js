@@ -1,3 +1,4 @@
+import {workshopSendTheSameOrderWithoutDoublingItTrials} from "./workshop-send-the-same-order-without-doubling-it.js";
 import {workshopRebuildOneMissingShelfTrials} from "./workshop-rebuild-one-missing-shelf.js";
 import {workshopKeepTheHarborLightsAvailableTrials} from "./workshop-keep-the-harbor-lights-available.js";
 import {workshopChooseWhoRunsTheVirtualMachineTrials} from "./workshop-choose-who-runs-the-virtual-machine.js";
@@ -6703,6 +6704,16 @@ export const newEntrances={
    {...scenario("記録の片方または両方が失われた場合、残った確認札から値を決められますか？",workshopRebuildOneMissingShelfTrials.parity.choices,[workshopRebuildOneMissingShelfTrials.parity.answer],"確認札が1なら、どんな組合せがあるか調べます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-parity"},
    {...scenario("四台を使って容量と故障への備えを選ぶ場合、どの構成を使いますか？",workshopRebuildOneMissingShelfTrials.levels.choices,[workshopRebuildOneMissingShelfTrials.levels.answer],"複製する範囲や確認のために使う記録量を見ます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-levels"},
    {...scenario("故障中の受付と、前の版へ戻すことも含めると、何を追加で調べますか？",workshopRebuildOneMissingShelfTrials.tradeoff.choices,[workshopRebuildOneMissingShelfTrials.tradeoff.answer],"平常時の書込み、組み直している間の仕事、古い版を分けます。"),operationTrial:"fpl-workshop-rebuild-one-missing-shelf-tradeoff"},
+  ]},
+ 'workshop-send-the-same-order-without-doubling-it':{region:'workshop',title:"返事が遅れた注文を、二重に数えずに届け直す",goal:"写しを置く場所と、繰り返す操作を使い分けよう。",person:'lira',
+  endingAlt:"工房へ二人の伝令が同じ注文を運び、管理係が一度だけ台帳へ記入されたことを確かめている。",
+  intro:"同じ注文を運んだ二人の伝令のうち、片方の帰りが遅れました。すでに書いた注文をもう一度受け取っても、一件だけを記録しましょう。故障に備え、同じ記録を別の場所にも置く方法を考えます。",
+  lesson:"空間の冗長性は、同じ役割を担う資源を別に用意します。時間の冗長性は、必要な処理を別の時点で試します。書込みの返事が来ない場合は、依頼の番号や内容を確認して、以前の結果を取り出せるようにします。",
+  scenarios:[
+   {...scenario("別の装置に写しを置く場合と、少し待ってやり直す場合は、どんな故障に備えられますか？",workshopSendTheSameOrderWithoutDoublingItTrials.types.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.types.answer],"停止が長く続く場合と、一時的に返事が来ない場合を分けます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-types"},
+   {...scenario("同じ番号の依頼がもう一度来たとき、台帳の値はどうなりますか？",workshopSendTheSameOrderWithoutDoublingItTrials.once.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.once.answer],"以前の内容と、今回の内容を確かめます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-once"},
+   {...scenario("止まった処理や通信、消えた台帳を戻すにはどうしますか？",workshopSendTheSameOrderWithoutDoublingItTrials.mechanisms.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.mechanisms.answer],"止まった原因と、正常な仕事を続ける条件を見ます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-mechanisms"},
+   {...scenario("複製、再試行、定期的な保存はどれだけ多くの資源を使いますか？",workshopSendTheSameOrderWithoutDoublingItTrials.cost.choices,[workshopSendTheSameOrderWithoutDoublingItTrials.cost.answer],"普段に追加する費用と、異常が起きた後の時間を見ます。"),operationTrial:"fpl-workshop-send-the-same-order-without-doubling-it-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

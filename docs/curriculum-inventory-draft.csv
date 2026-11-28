@@ -2454,8 +2454,8 @@ OS-Devices:学習成果:KA Core:5,OS,OS-Devices,学習成果,KA Core,5,DMA の�
 OS-Devices:学習成果:Non-core:6,OS,OS-Devices,学習成果,Non-core,6,ドライバー作成の複雑さと実践,ゲーム内の代替評価を検証済み,中止と完了の非同期性、使われている記憶の寿命、成功・失敗・去った装置・遅い完了の試験を選ぶ。,coverage-os-devices.md,25,原典照合結果は監査記録参照
 OS-Faults:トピック:KA Core:1,OS,OS-Faults,トピック,KA Core,1,信頼性と可用性,検証済み,同じ可用性で中断しない回数が違う場合と、修理・予防・切替えの違い、時間と依頼で測る指標を判断する。,coverage-os-faults.md,9,原典照合結果は監査記録参照
 OS-Faults:トピック:KA Core:2,OS,OS-Faults,トピック,KA Core,2,耐障害性へのソフト・ハード両面の手法、RAID,検証済み,独立した装置とOSの配置、ミラー、パリティ、RAID 5・6・10の容量と故障範囲を比較する。,coverage-os-faults.md,10,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:3,OS,OS-Faults,トピック,Non-core,3,空間・時間の冗長性,部分,229で複製、10で消失後の再送を別々に体験。OS による体系的な比較は未評価。,coverage-os-faults.md,11,原典照合結果は監査記録参照
-OS-Faults:トピック:Non-core:4,OS,OS-Faults,トピック,Non-core,4,障害耐性の実現方法,部分,181の写し、736のジャーナル、752の装置再試行の固定例。一般の方式や OS 全体は未評価。,coverage-os-faults.md,12,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:3,OS,OS-Faults,トピック,Non-core,3,空間・時間の冗長性,検証済み,独立した装置や処理に役割を持たせることと、別の時点に再試行することの費用と限界を比べる。,coverage-os-faults.md,11,原典照合結果は監査記録参照
+OS-Faults:トピック:Non-core:4,OS,OS-Faults,トピック,Non-core,4,障害耐性の実現方法,検証済み,検出、分離、期限と再試行の上限、切替え、確定した状態への回復と再開の確認を選ぶ。,coverage-os-faults.md,12,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:5,OS,OS-Faults,トピック,Non-core,5,誤り検出・訂正、RAM の検査,部分,106・107で符号による検出・訂正。実際の RAM の検査や制御は未評価。,coverage-os-faults.md,13,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:6,OS,OS-Faults,トピック,Non-core,6,ファイルシステムの整合性検査と復旧,部分,736・743で確定記録による復旧。一般の整合性検査や実装は未評価。,coverage-os-faults.md,14,原典照合結果は監査記録参照
 OS-Faults:トピック:Non-core:7,OS,OS-Faults,トピック,Non-core,7,ジャーナリングとログ構造ファイルシステム,部分,736で確定記録の再適用、737・738で有効記録の移動と復旧点を操作。実装や一般の復旧は未評価。,coverage-os-faults.md,15,原典照合結果は監査記録参照
