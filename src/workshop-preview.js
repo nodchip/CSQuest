@@ -1,3 +1,4 @@
+import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
@@ -5187,6 +5188,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-one-worker-at-a-time-specification":{button:'workshop-one-worker-at-a-time-trial',label:"状態と守る性質の仕様を選ぶ",success:"初期状態と操作、検査する性質を選べました。",run:workshopOneWorkerAtATimeTrials.specification.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-worker-at-a-time-states":{button:'workshop-one-worker-at-a-time-trial',label:"到達できる状態を検査する",success:"二つの案の状態を比べられました。",run:workshopOneWorkerAtATimeTrials.states.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-worker-at-a-time-counterexample":{button:'workshop-one-worker-at-a-time-trial',label:"性質を破る操作の列を選ぶ",success:"違反する場所までの順を再現できました。",run:workshopOneWorkerAtATimeTrials.counterexample.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-one-worker-at-a-time-refinement":{button:'workshop-one-worker-at-a-time-trial',label:"モデルの状態を実装の記録へ対応づける",success:"実装の記録と仕様の関係を説明できました。",run:workshopOneWorkerAtATimeTrials.refinement.run,draw:drawNoticeLogicTable},
  "fpl-workshop-same-choice-after-mapping-assumptions":{button:'workshop-same-choice-after-mapping-trial',label:"型から推論する前提を選ぶ",success:"型に依らない振る舞いの条件を確認しました。",run:workshopSameChoiceAfterMappingTrials.assumptions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-same-choice-after-mapping-mappings":{button:'workshop-same-choice-after-mapping-trial',label:"値を写す前後の選択を比べる",success:"型の情報を使う場合の反例も確認できました。",run:workshopSameChoiceAfterMappingTrials.mappings.run,draw:drawNoticeLogicTable},
  "fpl-workshop-same-choice-after-mapping-theorem":{button:'workshop-same-choice-after-mapping-trial',label:"値の対応を使って結果を導く",success:"手本の結果から、同じ側を返す理由を説明できました。",run:workshopSameChoiceAfterMappingTrials.theorem.run,draw:drawNoticeLogicTable},

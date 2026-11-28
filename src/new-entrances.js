@@ -1,3 +1,4 @@
+import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
 import {workshopProofsAndSizedRowsTrials} from "./workshop-proofs-and-sized-rows.js";
 import {workshopTypesAlongAStepTrials} from "./workshop-types-along-a-step.js";
@@ -5425,6 +5426,16 @@ export const newEntrances={
    {...scenario("値を先に変換する場合と、選んだ後に変換する場合で、結果はどうなりますか？",workshopSameChoiceAfterMappingTrials.mappings.choices,[workshopSameChoiceAfterMappingTrials.mappings.answer],"二つの道具で、どちらを選ぶかを別々に追います。"),operationTrial:"fpl-workshop-same-choice-after-mapping-mappings"},
    {...scenario("手本で左を選ぶと分かりました。対応する任意の二つの値では何が言えますか？",workshopSameChoiceAfterMappingTrials.theorem.choices,[workshopSameChoiceAfterMappingTrials.theorem.answer],"手本の左・右を、その組の左・右へ写します。"),operationTrial:"fpl-workshop-same-choice-after-mapping-theorem"},
    {...scenario("Rustのように型のサイズを調べられる場合、何を確認しますか？",workshopSameChoiceAfterMappingTrials.limits.choices,[workshopSameChoiceAfterMappingTrials.limits.answer],"型引数の形と、関数内で実際に使える情報を分けます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-limits"},
+  ]},
+ 'workshop-one-worker-at-a-time':{region:'workshop',title:"二人が使う作業台の仕様を調べる",goal:"最初の状態と出入りの決まりから、二人同時に入れないか確かめよう。",person:'lira',
+  endingAlt:"二人の職人が入口を使い、安全を表す一つだけの鍵を順に受け取る。",
+  intro:"北と南の職人が同じ作業台を使います。使えるのは一人ずつです。空きから始め、どんな出入りで二人が中に入ってしまうかを調べ、実際に使う担当の記録と比べます。",
+  lesson:"形式仕様では、状態、状態を変える決まり、保つ性質を明示します。モデル検査で到達できる状態を探し、破れる場合は反例となる操作の列を調べます。実装に移すときは、具体的な記録と仕様の状態の対応を確かめます。",
+  scenarios:[
+   {...scenario("作業台の状態と出入りから、どんな仕様を書きますか？",workshopOneWorkerAtATimeTrials.specification.choices,[workshopOneWorkerAtATimeTrials.specification.answer],"最初の状態、操作の条件、保つ性質を分けます。"),operationTrial:"fpl-workshop-one-worker-at-a-time-specification"},
+   {...scenario("空きが必要な案と、空いていなくても入れる案で到達する状態はどう違いますか？",workshopOneWorkerAtATimeTrials.states.choices,[workshopOneWorkerAtATimeTrials.states.answer],"最初から各操作を試して、新しい状態を探します。"),operationTrial:"fpl-workshop-one-worker-at-a-time-states"},
+   {...scenario("高々一人という性質を破る経路を再現します。どの順で起きますか？",workshopOneWorkerAtATimeTrials.counterexample.choices,[workshopOneWorkerAtATimeTrials.counterexample.answer],"一人目が出る操作をする前に、二人目が入れるかを見ます。"),operationTrial:"fpl-workshop-one-worker-at-a-time-counterexample"},
+   {...scenario("実装では担当者を一人分だけ記録します。仕様との関係をどう確かめますか？",workshopOneWorkerAtATimeTrials.refinement.choices,[workshopOneWorkerAtATimeTrials.refinement.answer],"空きや担当者を対応付け、入る・出る条件を照合します。"),operationTrial:"fpl-workshop-one-worker-at-a-time-refinement"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

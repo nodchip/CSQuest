@@ -1403,3 +1403,7 @@ FPL-Formalism:topic:non-core:7.a,workshop-proofs-and-sized-rows,docs/workshop-pr
 FPL-Formalism:topic:non-core:7.b,workshop-proofs-and-sized-rows,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,docs/workshop-proofs-and-sized-rows-audit.md
 FPL-Formalism:topic:non-core:7.c,workshop-same-choice-after-mapping,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,docs/workshop-same-choice-after-mapping-audit.md
 FPL-Formalism:outcome:non-core:6,workshop-same-choice-after-mapping,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,docs/workshop-same-choice-after-mapping-audit.md
+FPL-Methodologies:topic:unspecified:1,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
+FPL-Methodologies:topic:unspecified:6,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
+FPL-Methodologies:topic:unspecified:8,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md
+FPL-Methodologies:outcome:non-core:1,workshop-one-worker-at-a-time,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,docs/workshop-one-worker-at-a-time-audit.md

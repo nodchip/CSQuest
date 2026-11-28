@@ -61,7 +61,8 @@ const chains={
   ['machine-code'],
   ['advanced-constructs'],
   ['language-choices'],
-  ['formal-rules']
+  ['formal-rules'],
+  ['formal-practice']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

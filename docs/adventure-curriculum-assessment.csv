@@ -1977,3 +1977,7 @@ FPL-Formalism:トピック:Non-core:7a,workshop-proofs-and-sized-rows,検証済�
 FPL-Formalism:トピック:Non-core:7b,workshop-proofs-and-sized-rows,検証済み,入力の数によって結果の列の型が変わり、数と対応する列を依存対にまとめる。,docs/workshop-proofs-and-sized-rows-audit.md,tests/workshop-proofs-and-sized-rows.test.js,実装時の教材照合
 FPL-Formalism:トピック:Non-core:7c,workshop-same-choice-after-mapping,検証済み,型に依らない前提、値の写し方と結果の一致、型を調べる場合の反例を対応づける。,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,実装時の教材照合
 FPL-Formalism:学習成果:Non-core:6,workshop-same-choice-after-mapping,検証済み,手本の選択を任意の値へ写して結論を導き、型を調べられるRustの例が前提を破ることを確かめる。,docs/workshop-same-choice-after-mapping-audit.md,tests/workshop-same-choice-after-mapping.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:1,workshop-one-worker-at-a-time,検証済み,初期状態、遷移、不変条件をTLA+の小さい仕様に対応づけ、モデルと実装を照合する。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:6,workshop-one-worker-at-a-time,検証済み,抽象状態を、担当なしまたは一人を記録する設計へ写し、各操作の対応を選ぶ。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:8,workshop-one-worker-at-a-time,検証済み,モデルの到達状態を探索し、性質が成立する三状態と、違反への道を比べる。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
+FPL-Methodologies:学習成果:Non-core:1,workshop-one-worker-at-a-time,検証済み,二つの担当が共有場所を使う構造をモデルにして、相互排除と不適合案の反例、実装の記録の対応を選ぶ。,docs/workshop-one-worker-at-a-time-audit.md,tests/workshop-one-worker-at-a-time.test.js,実装時の教材照合
