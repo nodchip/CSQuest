@@ -1,3 +1,4 @@
+import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
@@ -5507,6 +5508,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-improve-the-valley-plan-by-combining-differences-donor":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"候補同士の重み付きの差を使う",success:"新しい成分を作れました。",run:differentialEvolutionGenerations.donor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-improve-the-valley-plan-by-combining-differences-trial":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"組み合わせた候補と元の候補を比較する",success:"目的の値が小さい方を選べました。",run:differentialEvolutionGenerations.trial.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-improve-the-valley-plan-by-combining-differences-repeat":{button:'workshop-improve-the-valley-plan-by-combining-differences-trial',label:"再現条件と最小値の保証を区別する",success:"観察した改善の範囲を確かめられました。",run:differentialEvolutionGenerations.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-split":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"値の位置で入力を分ける",success:"二つの小さい変換に分けられました。",run:fastFourierTransformLayers.split.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-join":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"位相を合わせて結果を組み立てる",success:"同じ八つの成分を得られました。",run:fastFourierTransformLayers.join.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-work":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"結果を照合し、計算を分けた効果を確認する",success:"違う方法でも同じ変換になりました。",run:fastFourierTransformLayers.work.run,draw:drawNoticeLogicTable},

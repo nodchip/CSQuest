@@ -1,3 +1,4 @@
+import {differentialEvolutionGenerations} from "./workshop-improve-the-valley-plan-by-combining-differences.js";
 import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
@@ -8834,6 +8835,15 @@ export const newEntrances={
    {...scenario("八つの値を二組に分けます。どの位置を集めますか？",fastFourierTransformLayers.split.choices,[fastFourierTransformLayers.split.answer],"添字が偶数か奇数かを使います。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-split"},
    {...scenario("二組の結果から、八つ分の結果をどう作りますか？",fastFourierTransformLayers.join.choices,[fastFourierTransformLayers.join.answer],"奇数の位置から来た結果を、元の場所に合うよう調整します。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-join"},
    {...scenario("定義どおりの変換と比べるとき、何を調べますか？",fastFourierTransformLayers.work.choices,[fastFourierTransformLayers.work.answer],"出力と、計算を再利用したところを見ます。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-work"},
+  ]},
+ 'workshop-improve-the-valley-plan-by-combining-differences':{region:'workshop',title:"候補を組み替え、谷の案を少しずつ改善できました",goal:"別の候補の差を使い、二つの成分を組み合わせ、目的の値を比べよう。",person:'lira',
+  endingAlt:"谷の地形の案をいくつも描いた係が差を取った新しい案を選び、もとの案と比べている。",
+  intro:"谷の展示に使う形を二つの値で決めます。いくつかの候補を残し、少しずつ目的に合う案を探しましょう。",
+  lesson:"差分進化は、候補の集団を持ち、別の候補同士の差を使って新しい値を作る方法です。成分を組み替えた案と元の案の目的の値を比べます。同じ世代の候補を使う形では、更新の前の候補を保ちます。乱数の選び方で結果は変わり、決めた回数で最小値が得られるとは限りません。",
+  scenarios:[
+   {...scenario("三つの別の候補から、どのように新しい値を用意しますか？",differentialEvolutionGenerations.donor.choices,[differentialEvolutionGenerations.donor.answer],"二つの候補の差を重み付きで、残る一つに足します。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-donor"},
+   {...scenario("新しい成分と元の成分を混ぜて（2, 2）になりました。何を残しますか？",differentialEvolutionGenerations.trial.choices,[differentialEvolutionGenerations.trial.answer],"同じ式で元の候補と比べます。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-trial"},
+   {...scenario("四回の結果が改善しました。どんな説明をしますか？",differentialEvolutionGenerations.repeat.choices,[differentialEvolutionGenerations.repeat.answer],"同じ入力と同じ選び方なら再現できる条件を見ます。"),operationTrial:"fpl-workshop-improve-the-valley-plan-by-combining-differences-repeat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

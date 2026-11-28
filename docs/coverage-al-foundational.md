@@ -54,7 +54,7 @@
 | 20b | Non-core | QFT による高速化 | 検証済み | QFTによる周期の推定とShorの古典後処理を、15と底2の固定例に照合する。 |
 | 20c | Non-core | 振幅増幅による高速化 | 検証済み | 4候補1解の理想の例、オラクル、試行回数の条件を区別する。 |
 | 21 | Non-core | FFT | 検証済み | 8点の偶奇分割・位相を含む合成、直接DFTとの出力の一致と計算の再利用を操作する。 |
-| 22 | Non-core | 差分進化 | 部分 | 908で固定４個体・２変数について差による変異、交叉、選択を４条件で比較。乱数による集団全体の更新、一般の問題や収束は未評価。 |
+| 22 | Non-core | 差分進化 | 検証済み | 別の三候補の差、組み替え、評価と置換、同じ世代の固定と再現条件を操作する。 |
 
 ## 例示学習成果
 
@@ -157,3 +157,5 @@
 操作、検証、評価の範囲は[量子計算の三つの手法を使い分けられました](workshop-choose-the-quantum-method-that-matches-the-puzzle-audit.md)を参照。
 
 操作、検証、評価の範囲は[繰り返す波を小さく分けて計算できました](workshop-combine-the-two-small-patterns-into-one-spectrum-audit.md)を参照。
+
+操作、検証、評価の範囲は[候補を組み替え、谷の案を少しずつ改善できました](workshop-improve-the-valley-plan-by-combining-differences-audit.md)を参照。
