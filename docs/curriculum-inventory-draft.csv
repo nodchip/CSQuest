@@ -2673,14 +2673,14 @@ PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Co
 PDC-Coordination:トピック:CS Core:2d,PDC,PDC-Coordination,トピック,CS Core,2d,反応型の継続処理,検証済み,点検の完了通知を購読し、点検結果がそろってから別の活動を開始する。,coverage-pdc-coordination.md,18,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3,PDC,PDC-Coordination,トピック,CS Core,3,原子性,部分,16・567・631で排他や鍵の取得を操作。実装や一般の進行保証は未評価。,coverage-pdc-coordination.md,19,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:3a,PDC,PDC-Coordination,トピック,CS Core,3a,原子的命令と局所順序,検証済み,原子的な比較交換の成功・失敗・再試行と、複数の更新を公開する際の順序を比較する。,coverage-pdc-coordination.md,20,原典照合結果は監査記録参照
-PDC-Coordination:トピック:CS Core:3b,PDC,PDC-Coordination,トピック,CS Core,3b,ロック・排他・粒度,部分,16で排他、630で鍵の粒度を比較。実装・一般性能は未評価。,coverage-pdc-coordination.md,21,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:3b,PDC,PDC-Coordination,トピック,CS Core,3b,ロック・排他・粒度,検証済み,共通鍵と棚別の鍵、排他、複数棚へまたがる更新の範囲を選ぶ。,coverage-pdc-coordination.md,21,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3c,PDC,PDC-Coordination,トピック,CS Core,3c,実言語のロックと競合のない進行,部分,16で鍵による固定模型。実言語の使用や一般の進行保証は未評価。,coverage-pdc-coordination.md,22,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3d,PDC,PDC-Coordination,トピック,CS Core,3d,デッドロックの回避,部分,631で取得順と一括取得、244で決められた再試行と行動順を比較。ランダム化や一般の保証は未評価。,coverage-pdc-coordination.md,23,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3e,PDC,PDC-Coordination,トピック,CS Core,3e,ロック忘れ等の誤り,部分,15・16で排他なしの更新喪失を比較。解放忘れや未知の操作は未評価。,coverage-pdc-coordination.md,24,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3f,PDC,PDC-Coordination,トピック,CS Core,3f,複製・読取専用・所有権・非ブロッキング,部分,814で原子的比較交換、1003で所有権の一体取得と回収を固定模型で操作。1003の一体取得は内部で鍵を使わない保証がない。複製・読取専用や実装の進行保証は未評価。,coverage-pdc-coordination.md,25,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4,PDC,PDC-Coordination,トピック,KA Core,4,同期の性質と拡張から１つ以上を選ぶ,部分,177・630・814などで固定例を比較。全手法の一般的な実装や進行保証は未評価。,coverage-pdc-coordination.md,26,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:KA Core:4a,PDC,PDC-Coordination,トピック,KA Core,4a,進行特性・公平性・優先度,部分,177で優先度と飢餓を比較。ロックフリー等の一般保証は未評価。,coverage-pdc-coordination.md,27,原典照合結果は監査記録参照
-PDC-Coordination:トピック:KA Core:4b,PDC,PDC-Coordination,トピック,KA Core,4b,競合・粒度・スケーリングの性能,部分,630で共通鍵と棚別の鍵を比較。実測や一般性能は未評価。,coverage-pdc-coordination.md,28,原典照合結果は監査記録参照
+PDC-Coordination:トピック:KA Core:4b,PDC,PDC-Coordination,トピック,KA Core,4b,競合・粒度・スケーリングの性能,検証済み,長い仕事を待つ短い仕事、完了時刻5対4と、多数の活動で生じる競合と制約を比較する。,coverage-pdc-coordination.md,28,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4c,PDC,PDC-Coordination,トピック,KA Core,4c,非ブロッキング構造・アルゴリズム,部分,814で比較交換による２更新、815でスタックの ABA と更新番号、816・1296で回収延期を操作。一般の構造、実装と進行保証は未評価。,coverage-pdc-coordination.md,29,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4d,PDC,PDC-Coordination,トピック,KA Core,4d,所有権と資源制御,部分,816・1296で読み手の公表と回収延期、1003で参照の取得順と所有数・回収を比較。一般的な所有権管理、実装と資源制御は未評価。,coverage-pdc-coordination.md,30,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4e,PDC,PDC-Coordination,トピック,KA Core,4e,ロックの変種・再入・スピンと待機,部分,567・568でスピンと再入の固定例。一般のロックや実装は未評価。,coverage-pdc-coordination.md,31,原典照合結果は監査記録参照

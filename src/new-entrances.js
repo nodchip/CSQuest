@@ -1,3 +1,4 @@
+import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
@@ -8249,6 +8250,15 @@ export const newEntrances={
    {...scenario("東が9を見た後に、西が先に10と書きました。東はどうしますか？",compareExchangeTally.cas.choices,[compareExchangeTally.cas.answer],"東が比べたかった値と、今の値を見ます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-cas"},
    {...scenario("東が10を読み直しました。次はどう試しますか？",compareExchangeTally.retry.choices,[compareExchangeTally.retry.answer],"今の値と、次に書く値を考えます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-retry"},
    {...scenario("一回の原子的な操作と、別の目印で値を公開することはどう違いますか？",compareExchangeTally.ordering.choices,[compareExchangeTally.ordering.answer],"一度に扱う場所と、複数の操作順を見ます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-ordering"},
+  ]},
+ 'workshop-give-independent-shelves-separate-keys':{region:'workshop',title:"別々の棚の仕事を待たせずに進められました",goal:"棚を守る鍵の範囲を決め、長い作業と短い作業の待ちを比べよう。",person:'lira',
+  endingAlt:"二つの棚に並ぶ仕事札と別々の鍵を前に、職人が待っていた係をそれぞれの作業台へ案内している。",
+  intro:"北と南の棚を点検します。長い仕事と短い仕事が同じ鍵で待つ場合と、別々の鍵を使う場合を比べましょう。",
+  lesson:"鍵で共有する記録を守ると、同じ場所の変更を一人ずつ行えます。一つの大きな範囲を守る鍵では、別々に進められる作業も待つ場合があります。鍵を細かく分けると関係のない待ちを減らせますが、複数の場所を同時に変える作業で、取得の順と守る範囲をそろえます。",
+  scenarios:[
+   {...scenario("二人が別々の棚の記録を直します。どの鍵を使いますか？",lockGuardGranularity.granularity.choices,[lockGuardGranularity.granularity.answer],"同じ記録を変えるか確かめます。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-granularity"},
+   {...scenario("長いAが先に共通の鍵を取りました。鍵を分けると完了時刻はどう変わりますか？",lockGuardGranularity.convoy.choices,[lockGuardGranularity.convoy.answer],"仕事の時間と、鍵を待つ時間を分けます。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-convoy"},
+   {...scenario("札を別の棚に移す仕事が追加されました。何を決めますか？",lockGuardGranularity.coupled.choices,[lockGuardGranularity.coupled.answer],"二つの棚に同時に関わる作業です。"),operationTrial:"fpl-workshop-give-independent-shelves-separate-keys-coupled"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

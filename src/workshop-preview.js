@@ -1,3 +1,4 @@
+import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
 import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
@@ -5449,6 +5450,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-independent-shelves-separate-keys-granularity":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"鍵で守る範囲を決める",success:"棚ごとに安全に作業を始められました。",run:lockGuardGranularity.granularity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-independent-shelves-separate-keys-convoy":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"鍵の競合による待ちを比べる",success:"短い作業が先に終われる理由を確認できました。",run:lockGuardGranularity.convoy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-independent-shelves-separate-keys-coupled":{button:'workshop-give-independent-shelves-separate-keys-trial',label:"複数の鍵と一緒に守る更新を決める",success:"鍵を分ける場合にも必要な条件を考えられました。",run:lockGuardGranularity.coupled.run,draw:drawNoticeLogicTable},
  "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-cas":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"共有値が変更された途中を見分ける",success:"上書きして記録を失うことを防げました。",run:compareExchangeTally.cas.run,draw:drawNoticeLogicTable},
  "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-retry":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"期待値を取り直して比較交換する",success:"二つの更新を保持できました。",run:compareExchangeTally.retry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-ordering":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"原子性と公開の順序を区別する",success:"一つの操作と他の操作のつながりを確認できました。",run:compareExchangeTally.ordering.run,draw:drawNoticeLogicTable},
