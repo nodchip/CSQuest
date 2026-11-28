@@ -1,3 +1,4 @@
+import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
@@ -5403,6 +5404,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-new-seal-for-each-message-purpose":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"三つの暗号の役割を選ぶ",success:"必要な保護に合う方法が分かりました。",run:newSealEachMessage.purpose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-new-seal-for-each-message-fixture":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"実ライブラリの確認を読む",success:"正しく受け取れる条件が分かりました。",run:newSealEachMessage.fixture.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-new-seal-for-each-message-migration":{button:'workshop-choose-the-new-seal-for-each-message-trial',label:"移行の順を選ぶ",success:"長く守る記録の方式を、相手と確認できました。",run:newSealEachMessage.migration.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-two-checks-before-correcting-the-light-control":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"二つの制御の時間を比べる",success:"期限内の制御を選べました。",run:twoChecksCorrectLight.control.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-two-checks-before-correcting-the-light-mitigate":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"読み取りの確率分布を比べる",success:"集計の補正を確かめました。",run:twoChecksCorrectLight.mitigate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-two-checks-before-correcting-the-light-correct":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"補助測定から訂正を選ぶ",success:"一つの反転を直せる条件が分かりました。",run:twoChecksCorrectLight.correct.run,draw:drawNoticeLogicTable},

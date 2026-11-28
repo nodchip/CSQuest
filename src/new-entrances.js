@@ -1,3 +1,4 @@
+import {newSealEachMessage} from "./workshop-choose-the-new-seal-for-each-message.js";
 import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
@@ -7789,6 +7790,15 @@ export const newEntrances={
    {...scenario("読取りの二方向の誤差から、元の分布をどう推定しますか？",twoChecksCorrectLight.mitigate.choices,[twoChecksCorrectLight.mitigate.answer],"55%のうち0から来た分も含めて見ます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-mitigate"},
    {...scenario("補助の二ビットから、どんな誤りを訂正できますか？",twoChecksCorrectLight.correct.choices,[twoChecksCorrectLight.correct.answer],"一つの反転と、同じ印が出る二つの反転を比べます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-correct"},
    {...scenario("今より長い計算では、どんな保護が必要ですか？",twoChecksCorrectLight.length.choices,[twoChecksCorrectLight.length.answer],"分布の推定と、途中の誤りを直すことを分けます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-length"},
+  ]},
+ 'workshop-choose-the-new-seal-for-each-message':{region:'workshop',title:"用途に合う封印で記録を運べました",goal:"鍵の準備と署名を分けて確認し、新しい暗号へ移る順を選ぼう。",person:'lira',
+  endingAlt:"記録係が二つの封印の道具を確かめ、閉じた書状を使いに渡している。",
+  intro:"工房で長く守る書状の封印を新しくします。鍵を届ける道具と、書いた人を確かめる道具を分けて、相手の工房でも確認しましょう。",
+  lesson:"耐量子暗号は、量子計算機が利用される将来を想定して、古典の計算機で動く暗号を用意します。ML-KEMは共有秘密を用意し、ML-DSAは署名を確認するために使います。移行では用途を棚卸しし、互換性と検証結果を実際の相手と確かめます。",
+  scenarios:[
+   {...scenario("共有する鍵と書き手の確認には、どの方式を使いますか？",newSealEachMessage.purpose.choices,[newSealEachMessage.purpose.answer],"鍵の用意、署名、本文の保護を分けます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-purpose"},
+   {...scenario("新しい方式を試した時、値と署名が合った証拠はどれですか？",newSealEachMessage.fixture.choices,[newSealEachMessage.fixture.answer],"合うべき値と、別の鍵や別の文での結果を見ます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-fixture"},
+   {...scenario("新しい封印へ移す前に、どの情報を集めますか？",newSealEachMessage.migration.choices,[newSealEachMessage.migration.answer],"守る期間と相手側の対応を見ます。"),operationTrial:"fpl-workshop-choose-the-new-seal-for-each-message-migration"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
