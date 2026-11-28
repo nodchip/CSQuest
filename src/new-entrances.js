@@ -1,3 +1,4 @@
+import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
 import {robotSafetyAndInteraction} from "./workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path.js";
 import {softModelGraspAndManipulation} from "./workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder.js";
 import {arduinoModelMazeRoute} from "./workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked.js";
@@ -14792,6 +14793,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("人が道に入った場合と、観測がなくなった場合にどうしますか？",robotSafetyAndInteraction.observe.choices,[robotSafetyAndInteraction.observe.answer],"人のそばで使う模型"),operationTrial:"fpl-workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path-observe"},
    {...scenario("停止した理由をどう知らせ、いつ再び進みますか？",robotSafetyAndInteraction.review.choices,[robotSafetyAndInteraction.review.answer],"人への状態の伝え方"),operationTrial:"fpl-workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path-review"},
+  ]},
+ 'workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline':{region:'workshop',title:"灯りの中に入る小さな計算機が、時間を守る仕事を選ぼう",goal:"組込みの仕事、使える資源、締切を守る必要を対応づけます。",person:'lira',
+  endingAlt:"模型の時計と灯りには、小さな計算機が入っています。時刻を知らせる動きと、あとから読む点検の記録とでは、遅れた時の影響が違います。",
+  intro:"模型の時計と灯りには、小さな計算機が入っています。時刻を知らせる動きと、あとから読む点検の記録とでは、遅れた時の影響が違います。",
+  lesson:"組込みの計算機は、機器の中で決まった仕事を行い、実際の入出力や資源を扱います。遅れを許せる程度と役割を比べ、必要な時間の条件を決めます。",
+  scenarios:[
+   {...scenario("どの仕事に、遅れを許せない厳しい締切が必要ですか？",embeddedSystemTimeClasses.observe.choices,[embeddedSystemTimeClasses.observe.answer],"締切と役目"),operationTrial:"fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-observe"},
+   {...scenario("同じ計算を机の計算機から時計の中へ移す時、何を変えて調べますか？",embeddedSystemTimeClasses.review.choices,[embeddedSystemTimeClasses.review.answer],"機器に入る条件"),operationTrial:"fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

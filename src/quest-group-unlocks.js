@@ -150,7 +150,8 @@ const chains={
   ['curriculum-sec-governance'],
   ['curriculum-spd-web'],
   ['curriculum-spd-mobile'],
-  ['curriculum-spd-robot']
+  ['curriculum-spd-robot'],
+  ['curriculum-spd-embedded']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
