@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 
-STATES = ('未照合', '部分', '完了')
+from coverage_inventory import STATES
 
 
 def count_rows(text: str, source: str) -> Counter:

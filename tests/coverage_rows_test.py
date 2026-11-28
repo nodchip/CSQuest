@@ -21,8 +21,12 @@ class CoverageRowsTest(unittest.TestCase):
 | 番号 | 区分 | 要約 | 状態 |
 |---|---|---|---|
 | 1 | CS Core | 成果 | 完了 |
+| 2 | KA Core | 操作 | 検証済み |
+| 3 | Non-core | 代替 | ゲーム内の代替評価を検証済み |
 '''
-        self.assertEqual(count_rows(text, 'fixture'), {'部分': 1, '未照合': 1, '完了': 1})
+        self.assertEqual(count_rows(text, 'fixture'), {
+            '部分': 1, '未照合': 1, '完了': 1, '検証済み': 1, 'ゲーム内の代替評価を検証済み': 1,
+        })
 
     def test_audit_evidence_is_not_split_one_character_per_cell(self):
         docs = Path(__file__).resolve().parents[1] / 'docs'
