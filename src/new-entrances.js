@@ -1,3 +1,4 @@
+import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
 import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
 import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
 import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
@@ -8359,6 +8360,15 @@ export const newEntrances={
    {...scenario("四つの時刻を比べます。行きと帰りに同じ時間がかかると仮定すると、時計の差はどれですか？",estimateClockAgreement.offset.choices,[estimateClockAgreement.offset.answer],"東での待ち時間を通信の往復から除きます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-offset"},
    {...scenario("差の候補が2、3、15です。暫定の値をどう扱いますか？",estimateClockAgreement.choose.choices,[estimateClockAgreement.choose.answer],"離れた値が含まれる時、真ん中の値を考えます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-choose"},
    {...scenario("同じ四つの時刻で、実際の差が2の条件と6の条件があります。何を説明しますか？",estimateClockAgreement.asymmetry.choices,[estimateClockAgreement.asymmetry.answer],"行き道と帰り道にどれだけ時間がかかるかを見ます。"),operationTrial:"fpl-workshop-agree-on-a-clock-reading-and-check-the-delays-asymmetry"},
+  ]},
+ 'workshop-stop-the-other-searches-after-finding-the-right-part':{region:'workshop',title:"部品が見つかり、残る探索を安全に終えられました",goal:"見つかった結果を選び、残りに中止を伝え、片づけを確かめよう。",person:'lira',
+  endingAlt:"ランタンの部品を見つけた係が手を上げ、ほかの係が使った道具を棚へ戻している。",
+  intro:"三人が別々の場所でランタンの部品を探します。正しい部品が見つかったら、ほかの活動をどう終えるか決めましょう。",
+  lesson:"複数の候補を同時に試す場合、条件に合う結果を一つ選び、残る活動に中止を求めることができます。中止の知らせと、活動が片づけて終わることを区別します。途中で外に見える変更を行う場合、後から中止しても自動で元に戻るとは限りません。",
+  scenarios:[
+   {...scenario("西の係が条件に合う部品を見つけました。次にどうしますか？",stopSpeculativeSearches.select.choices,[stopSpeculativeSearches.select.answer],"使う結果と、続けなくてもよくなった仕事を見ます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-select"},
+   {...scenario("中止を知らせた後、残る二人の活動をどう扱いますか？",stopSpeculativeSearches.cancel.choices,[stopSpeculativeSearches.cancel.answer],"止まる地点と道具を返すまでを分けます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-cancel"},
+   {...scenario("選ばなかった活動が、すでに共通の帳面を変更していたらどうしますか？",stopSpeculativeSearches.observable.choices,[stopSpeculativeSearches.observable.answer],"どの操作が後でも残るか考えます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-observable"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
