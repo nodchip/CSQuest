@@ -2070,10 +2070,10 @@ HCI-Evaluation:トピック:KA Core:3e,HCI,HCI-Evaluation,トピック,KA Core,3
 HCI-Evaluation:トピック:KA Core:4,HCI,HCI-Evaluation,トピック,KA Core,4,設計による影響,部分,環境・素材・社会・安全・プライバシー・倫理と広い影響は子を参照。全体の評価は未対応。,coverage-hci-evaluation.md,27,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:KA Core:4a,HCI,HCI-Evaluation,トピック,KA Core,4a,設計の環境への影響,検証済み,架空の電力係数と製作・交換を８年分足し、範囲を明示,coverage-hci-evaluation.md,28,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4b,HCI,HCI-Evaluation,トピック,KA Core,4b,設計の素材への影響,検証済み,８年の材料使用と交換部品、運搬と廃棄が未反映なことを判断,coverage-hci-evaluation.md,29,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:4c,HCI,HCI-Evaluation,トピック,KA Core,4c,設計の社会への影響,部分,536 は利用条件の固定比較。社会への影響全般は未評価。,coverage-hci-evaluation.md,30,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:4c,HCI,HCI-Evaluation,トピック,KA Core,4c,設計の社会への影響,検証済み,現地・通信の２経路の利用者と参加できない人や負担を調べる,coverage-hci-evaluation.md,30,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4d,HCI,HCI-Evaluation,トピック,KA Core,4d,設計のセキュリティへの影響,部分,536 は情報の露出と通信停止を比較。実際の安全性は未評価。,coverage-hci-evaluation.md,31,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4e,HCI,HCI-Evaluation,トピック,KA Core,4e,設計のプライバシーへの影響,部分,536 は公開範囲の固定比較。実際のプライバシー評価は未評価。,coverage-hci-evaluation.md,32,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:4f,HCI,HCI-Evaluation,トピック,KA Core,4f,設計の倫理への影響,部分,532・536 は同意や利用条件の固定例。実際の利害関係者による評価は未評価。,coverage-hci-evaluation.md,33,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:4f,HCI,HCI-Evaluation,トピック,KA Core,4f,設計の倫理への影響,検証済み,参加同意と記録の別用途、断った場合の扱いを分ける,coverage-hci-evaluation.md,33,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4g,HCI,HCI-Evaluation,トピック,KA Core,4g,設計の広い影響,部分,536 は４観点の固定比較。全影響の評価は未対応。,coverage-hci-evaluation.md,34,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5,HCI,HCI-Evaluation,トピック,Non-core,5,量的分析の方法と道具,部分,統計道具・可視化・検定・効果量は子を参照。実ツールや一般的な分析は未評価。,coverage-hci-evaluation.md,35,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:Non-core:5a,HCI,HCI-Evaluation,トピック,Non-core,5a,統計パッケージ,未照合,実ツールに相当する教材を要照合。,coverage-hci-evaluation.md,36,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {evaluateSocialImpactAndConsent} from "./workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to.js";
 import {evaluateEnergyAndMaterialUse} from "./workshop-measure-energy-and-materials-across-two-repair-lifetimes.js";
 import {inspectThreeUsabilityHeuristics} from "./workshop-inspect-a-notice-prototype-with-three-usability-heuristics.js";
 import {checkResearchReviewBeforeRecruiting} from "./workshop-check-the-rules-before-recruiting-travelers-for-a-study.js";
@@ -12393,6 +12394,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("八年間の排出と材料を別々に足すと、二つの案はどうなりますか？",evaluateEnergyAndMaterialUse.observe.choices,[evaluateEnergyAndMaterialUse.observe.answer],"同じ明るさで8年使う架空の比べ方"),operationTrial:"fpl-workshop-measure-energy-and-materials-across-two-repair-lifetimes-observe"},
    {...scenario("比較の前提が変わったとき、どう報告し直しますか？",evaluateEnergyAndMaterialUse.review.choices,[evaluateEnergyAndMaterialUse.review.answer],"前提を変える場合"),operationTrial:"fpl-workshop-measure-energy-and-materials-across-two-repair-lifetimes-review"},
+  ]},
+ 'workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to':{region:'workshop',title:"申し込めない人がいないか、記録が別の用途に使われないかを調べよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"祭りは広場と離れた場所で申し込めます。来場した人数だけでは見つからない影響と、記録の扱いを調べます。",
+  intro:"祭りは広場と離れた場所で申し込めます。来場した人数だけでは見つからない影響と、記録の扱いを調べます。",
+  lesson:"設計の社会的な評価では、誰が参加でき、誰が別の負担を引き受けたかを調べます。倫理の評価では、本人に示した目的、選択の自由、記録の別用途、断った人への影響を確かめます。",
+  scenarios:[
+   {...scenario("申し込んだ人数のほかに、誰にどんな影響があったかどう調べますか？",evaluateSocialImpactAndConsent.observe.choices,[evaluateSocialImpactAndConsent.observe.answer],"会場と水晶で申し込む固定例"),operationTrial:"fpl-workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to-observe"},
+   {...scenario("別の活動に連絡先を使うとき、今の説明のままでよいでしょうか？",evaluateSocialImpactAndConsent.review.choices,[evaluateSocialImpactAndConsent.review.answer],"案内を別の活動に活用したいという相談"),operationTrial:"fpl-workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
