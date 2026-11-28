@@ -1,3 +1,4 @@
+import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
 import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
 import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
@@ -5497,6 +5498,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-one-entry-for-each-kind-of-flower-unique":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"集合の要素を一度ずつ記録する",success:"違う種類だけを残せました。",run:setOperationsAndRepresentations.unique.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-one-entry-for-each-kind-of-flower-operations":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"共通部分と片方だけの部分を求める",success:"二つの集合から必要な種類を選べました。",run:setOperationsAndRepresentations.operations.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-one-entry-for-each-kind-of-flower-layout":{button:'workshop-keep-one-entry-for-each-kind-of-flower-trial',label:"要素に合う集合の表現を選ぶ",success:"扱う範囲に合う表現を比べられました。",run:setOperationsAndRepresentations.layout.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-avl":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"AVL木の回転を使う",success:"大きさの順を保って形を直せました。",run:balancedTreesAndHeapOrder.avl.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"赤黒木の条件を検査する",success:"色と道を合わせて確認できました。",run:balancedTreesAndHeapOrder.colors.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-heap":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"ヒープの親子順を検査する",success:"探索木と別の親子順を判断できました。",run:balancedTreesAndHeapOrder.heap.run,draw:drawNoticeLogicTable},

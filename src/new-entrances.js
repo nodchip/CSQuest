@@ -1,3 +1,4 @@
+import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
 import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
 import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
@@ -8729,6 +8730,15 @@ export const newEntrances={
    {...scenario("30、20、10が左に続きました。順序を保ち、高さの差を直すには？",balancedTreesAndHeapOrder.avl.choices,[balancedTreesAndHeapOrder.avl.answer],"真ん中の値と、両側の値に注目します。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-avl"},
    {...scenario("赤黒木で、色によって確認するのはどの条件ですか？",balancedTreesAndHeapOrder.colors.choices,[balancedTreesAndHeapOrder.colors.answer],"隣り合う色と、一つの道にある黒い節を分けます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors"},
    {...scenario("左に7、右に4がある最小ヒープです。どこが条件ですか？",balancedTreesAndHeapOrder.heap.choices,[balancedTreesAndHeapOrder.heap.answer],"各節とすぐ下の子を見ます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-heap"},
+  ]},
+ 'workshop-keep-one-entry-for-each-kind-of-flower':{region:'workshop',title:"二つの場所で見つけた花の種類を比べられました",goal:"同じ種類を一回ずつ数え、共通する種類と片側だけの種類を求めよう。",person:'lira',
+  endingAlt:"庭の係が別々に集めた花の種類を三つの台に分け、重なる花を見比べている。",
+  intro:"東と西で見つけた花を集めます。同じ種類が何度も出ても、一つずつの種類として覚えられるようにしましょう。",
+  lesson:"集合は同じ要素を重ねず、順序に依存しません。どちらかにある要素を集める和、両方にある積、片方だけの差を求められます。位置を決められる小さい範囲ならビットで表せます。持つ要素が少ない広い範囲なら、別の表現を検討します。",
+  scenarios:[
+   {...scenario("東で同じ種類Cを二度見つけました。種類の集合にはどう入れますか？",setOperationsAndRepresentations.unique.choices,[setOperationsAndRepresentations.unique.answer],"花の本数と、異なる種類の数を分けます。"),operationTrial:"fpl-workshop-keep-one-entry-for-each-kind-of-flower-unique"},
+   {...scenario("両方の場所にある花と、東にだけある花は何ですか？",setOperationsAndRepresentations.operations.choices,[setOperationsAndRepresentations.operations.answer],"東と西のそれぞれに本当にあるか確かめます。"),operationTrial:"fpl-workshop-keep-one-entry-for-each-kind-of-flower-operations"},
+   {...scenario("五種類の花と、種類の数が決まらない花を扱います。表し方はどう決めますか？",setOperationsAndRepresentations.layout.choices,[setOperationsAndRepresentations.layout.answer],"すべての候補と、実際に記録する数の違いを見ます。"),operationTrial:"fpl-workshop-keep-one-entry-for-each-kind-of-flower-layout"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
