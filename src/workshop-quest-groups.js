@@ -54,9 +54,10 @@ const groups=[
  {id:'keep-memory-for-each-job',title:"仕事のための記憶を割り当てる",quests:['workshop-find-where-each-page-is-kept','workshop-keep-only-authorized-pages','workshop-fit-the-busy-ledgers-in-fast-memory','workshop-finish-the-table-with-fewer-page-loads','workshop-copy-a-page-only-when-it-changes']},
  {id:'guide-the-workshop-machines',title:"仕事を装置へつなぐ",quests:['workshop-keep-the-deliveries-moving','workshop-choose-the-shelf-behind-the-storage','workshop-send-one-request-to-different-machines','workshop-recover-a-delivery-without-duplicating-it']},
  {id:'organize-the-workshop-files',title:"記録の名前と置き場所を整える",quests:['workshop-read-the-ledger-with-the-right-mode','workshop-find-the-file-behind-the-shared-path','workshop-choose-how-to-place-the-ledger-pages','workshop-make-room-for-the-next-ledger','workshop-follow-a-name-to-the-right-ledger']},
- {id:'make-the-archive-reliable',title:"書庫の仕組みを組み合わせる",quests:['workshop-open-different-shelves-through-one-place','workshop-save-an-older-version-in-a-separate-place','workshop-use-the-right-view-of-a-file','workshop-recover-the-last-committed-ledger','workshop-read-the-new-ledger-from-across-the-valley']},
+ {id:'make-the-archive-reliable',title:"書庫の仕組みを組み合わせる",quests:['workshop-open-different-shelves-through-one-place','workshop-save-an-older-version-in-a-separate-place','workshop-use-the-right-view-of-a-file','workshop-recover-the-last-committed-ledger','workshop-read-the-new-ledger-from-across-the-valley','workshop-keep-the-spare-ledger-encrypted']},
 ];
 const prerequisites={
+ 'workshop-keep-the-spare-ledger-encrypted':["workshop-read-the-new-ledger-from-across-the-valley"],
  'workshop-read-the-new-ledger-from-across-the-valley':["workshop-recover-the-last-committed-ledger"],
  'workshop-recover-the-last-committed-ledger':["workshop-use-the-right-view-of-a-file"],
  'workshop-use-the-right-view-of-a-file':["workshop-save-an-older-version-in-a-separate-place"],

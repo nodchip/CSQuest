@@ -1,3 +1,4 @@
+import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
@@ -6582,6 +6583,16 @@ export const newEntrances={
    {...scenario("書き手が台帳を閉じてから、読み手が古い版を読むことはありますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.answer],"今持っている参照を使う場合と、開き直す場合を比べます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-open"},
    {...scenario("NFSとSMBでは、いつ手元の控えを使えますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.answer],"サーバーが控えを許す場合と、他の仕事がその条件を変える場合を見ます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols"},
    {...scenario("通信が切れた後に同じ記録を使うには、何を確かめますか？",workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.choices,[workshopReadTheNewLedgerFromAcrossTheValleyTrials.partition.answer],"どんな権限で、どの版へ、どんな変更を行えたか考えます。"),operationTrial:"fpl-workshop-read-the-new-ledger-from-across-the-valley-partition"},
+  ]},
+ 'workshop-keep-the-spare-ledger-encrypted':{region:'workshop',title:"鍵を使って、工房の台帳と別に置いた写しを守る",goal:"暗号化する範囲を選び、鍵と写しを確かめよう。",person:'lira',
+  endingAlt:"工房の記録係が鍵で台帳の箱を開け、別の写しも封をして保管している。",
+  intro:"工房で預かった台帳を、許可を受けた係だけが読めるようにします。予備の写しを別の館へ置くことになり、写しと開く鍵の扱いも考える必要があります。",
+  lesson:"保存した記録の暗号化は、鍵を持たない側から本文などを守ります。使っている方式によって、残る名前やメタデータ、変更を検出する仕組みは異なります。開いた後の権限と、別に置く写しを守る方法も確かめます。",
+  scenarios:[
+   {...scenario("暗号化した台帳では、どんな情報が守られ、何を別に確かめますか？",workshopKeepTheSpareLedgerEncryptedTrials.scope.choices,[workshopKeepTheSpareLedgerEncryptedTrials.scope.answer],"装置を読む場合、鍵を使う場合、写しを置く場合を比べます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-scope"},
+   {...scenario("正しい鍵、別の鍵、内容が変更された台帳では、どれを読めましたか？",workshopKeepTheSpareLedgerEncryptedTrials.actual.choices,[workshopKeepTheSpareLedgerEncryptedTrials.actual.answer],"読み直した本文と、拒否される場合を見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-actual"},
+   {...scenario("区画ごと、ファイルごと、アプリごとの暗号化では何を使い分けますか？",workshopKeepTheSpareLedgerEncryptedTrials.levels.choices,[workshopKeepTheSpareLedgerEncryptedTrials.levels.answer],"暗号を使う場所と、何に対する保護かを考えます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-levels"},
+   {...scenario("別の館へ置く控えも、必要な人が後から読めるようにするには何をしますか？",workshopKeepTheSpareLedgerEncryptedTrials.keys.choices,[workshopKeepTheSpareLedgerEncryptedTrials.keys.answer],"誰が写しを開けるか、鍵を失ったときにどう戻すかを見ます。"),operationTrial:"fpl-workshop-keep-the-spare-ledger-encrypted-keys"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
 import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
@@ -5292,6 +5293,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-spare-ledger-encrypted-scope":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"保存する場所ごとに暗号の範囲を選ぶ",success:"守る記録と、別に確認する記録を区別できました。",run:workshopKeepTheSpareLedgerEncryptedTrials.scope.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-spare-ledger-encrypted-actual":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"保護した台帳の実験結果を比べる",success:"読めた場合と、検証で拒否した場合を区別しました。",run:workshopKeepTheSpareLedgerEncryptedTrials.actual.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-spare-ledger-encrypted-levels":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"暗号を使う層と保護の範囲を合わせる",success:"守る単位に応じて、確認する内容を選びました。",run:workshopKeepTheSpareLedgerEncryptedTrials.levels.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-spare-ledger-encrypted-keys":{button:'workshop-keep-the-spare-ledger-encrypted-trial',label:"鍵と控えの権限を決める",success:"台帳の内容と、使う人の仕事を守れました。",run:workshopKeepTheSpareLedgerEncryptedTrials.keys.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-new-ledger-from-across-the-valley-need":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"共用する目的と確認することを選ぶ",success:"遠くの工房でも記録を扱う条件を考えられました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.need.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-new-ledger-from-across-the-valley-open":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"開いている記録の版を照合する",success:"どんな時点で新しい版を読めるか分かりました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.open.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-new-ledger-from-across-the-valley-protocols":{button:'workshop-read-the-new-ledger-from-across-the-valley-trial',label:"二つの方式で許されるキャッシュを比べる",success:"更新の見え方に関係する仕組みを区別しました。",run:workshopReadTheNewLedgerFromAcrossTheValleyTrials.protocols.run,draw:drawNoticeLogicTable},
