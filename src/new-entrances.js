@@ -1,3 +1,4 @@
+import {embeddedFormalDeadlineVerification} from "./workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample.js";
 import {embeddedSafetyAnalysis} from "./workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern.js";
 import {manualAndManagedEmbeddedMemory} from "./workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget.js";
 import {embeddedMemoryLocations} from "./workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory.js";
@@ -14927,6 +14928,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("時計の入力が止まり、今の時刻が分からなくなりました。何を記録しますか？",embeddedSafetyAnalysis.observe.choices,[embeddedSafetyAnalysis.observe.answer],"失敗の仕方とその影響"),operationTrial:"fpl-workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern-observe"},
    {...scenario("二つの検査に同じ時計の値を使っていました。両方の結果が同じなら十分ですか？",embeddedSafetyAnalysis.review.choices,[embeddedSafetyAnalysis.review.answer],"共通の前提と保護"),operationTrial:"fpl-workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern-review"},
+  ]},
+ 'workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample':{region:'workshop',title:"灯りの締切を越える組合せがあるか、決めた条件から探そう",goal:"条件を数にして、遅れる例と、遅れが見つからない範囲を区別します。",person:'lira',
+  endingAlt:"灯りの試験では、読取り、計算、表示がすべて終わるまで８msまでとします。各過程にかかる時間が違い、その範囲から締切に遅れる例を探します。",
+  intro:"灯りの試験では、読取り、計算、表示がすべて終わるまで８msまでとします。各過程にかかる時間が違い、その範囲から締切に遅れる例を探します。",
+  lesson:"時間制約を形式化すると、期限を越える反例を探し、どんな範囲なら反例がないか確かめられます。状態や時間をモデルに含めた範囲と、実機がその前提を満たすことを分けます。",
+  scenarios:[
+   {...scenario("読取り１〜３、計算１〜４、表示１〜３msです。どれが８msを越える例ですか？",embeddedFormalDeadlineVerification.observe.choices,[embeddedFormalDeadlineVerification.observe.answer],"時間の範囲と期限"),operationTrial:"fpl-workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample-observe"},
+   {...scenario("計算の上限を２へ変更すると、Z3では期限を越える組は見つかりませんでした。どう判断しますか？",embeddedFormalDeadlineVerification.review.choices,[embeddedFormalDeadlineVerification.review.answer],"新しい範囲で照合"),operationTrial:"fpl-workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
