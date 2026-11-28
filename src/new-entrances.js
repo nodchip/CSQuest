@@ -1,3 +1,4 @@
+import {measureSustainableNoticeDelivery} from "./workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js";
 import {evaluateMobileHealthReminders} from "./workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route.js";
 import {manageNoticeBoundaries} from "./workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js";
 import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
@@ -15315,6 +15316,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("共有の札にも通知を出せます。予約を思い出せて、表示を見た別の人に内容を伝えない案はどれですか？",evaluateMobileHealthReminders.observe.choices,[evaluateMobileHealthReminders.observe.answer],"予約の知らせと確認"),operationTrial:"fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-observe"},
    {...scenario("自動の補助役が自由な質問に答えます。予約に役立ったかと安全に使えたかを、どう評価しますか？",evaluateMobileHealthReminders.review.choices,[evaluateMobileHealthReminders.review.answer],"効果と自動補助"),operationTrial:"fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-review"},
+  ]},
+ 'workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal':{region:'workshop',title:"同じ知らせを繰り返し運ぶ負担を減らし、届き方も確かめよう",goal:"同じ件数で通信量を比べ、利用者に届く結果と持続可能性の目標を結びつけます。",person:'lira',
+  endingAlt:"複数の集落が同じ案内を毎日確認しています。届けるデータを小さくしても、通信の弱い地域に最新版が届くか調べます。",
+  intro:"複数の集落が同じ案内を毎日確認しています。届けるデータを小さくしても、通信の弱い地域に最新版が届くか調べます。",
+  lesson:"持続可能な配信では必要な転送と稼働に減らせる所があるか調べ、弱い通信での到達を一緒に確かめます。国連の目標との関係は、観測した指標と限界を示します。",
+  scenarios:[
+   {...scenario("案内1000回のうち900回は変わっていません。元の案は毎回200 kB、新しい案では変更なし２ kB、変更あり200 kBです。どれだけ運びますか？",measureSustainableNoticeDelivery.observe.choices,[measureSustainableNoticeDelivery.observe.answer],"転送の記録"),operationTrial:"fpl-workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-observe"},
+   {...scenario("持続可能性に役立ったか、どう調べますか？",measureSustainableNoticeDelivery.review.choices,[measureSustainableNoticeDelivery.review.answer],"目標と観測"),operationTrial:"fpl-workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
