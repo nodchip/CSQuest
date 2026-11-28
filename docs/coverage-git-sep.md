@@ -15,7 +15,7 @@
 | 2e-i | KA Core | 不正確なデータ処理による誤解 | 検証済み | 欠測を補った値と生の値、平滑化した描画と未知の変化を区別する |
 | 2e-ii | KA Core | 正確なデータから生じる誤解 | 検証済み | ３枚の羽根の周期120°で+80°と−40°の標本が一致することを操作して確認する |
 | 2f | KA Core | 健康情報などのプライバシー | 検証済み | 展示の調整に必要な設定と理由や病歴、保管、集計で個人を推定される場合を別に扱う |
-| 2g-i | KA Core | 偽画像 | 未照合 | 対応例を要照合。 |
+| 2g-i | KA Core | 偽画像 | 検証済み | 生成や編集された画像の来歴・署名・事実の確認と、再現の明示を判断する |
 | 2g-ii | KA Core | 肌色・髪型等による誤認識 | 未照合 | 対応例を要照合。 |
 | 3a | KA Core | 生成 AI の訓練画像と知的財産 | 部分 | 1267で架空の絵の作者・来歴と学習・公開の条件を確認。実際の権利や法域の分析は未評価。 |
 | 3b | KA Core | 生成画像と知的財産 | 部分 | 1267で元の絵に似た出力と記録された条件を分けて確認。実際の生成物の法的判断は未評価。 |
@@ -46,3 +46,5 @@
 操作、検証、評価の範囲は[測っていない値を区別し、羽根が逆に回って見える理由を調べよう](workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward-audit.md)を参照。
 
 操作、検証、評価の範囲は[音や表示の設定を選べるようにし、健康の記録を守ろう](workshop-offer-a-quiet-mode-without-demanding-private-health-records-audit.md)を参照。
+
+操作、検証、評価の範囲は[そっくりな絵の出所を調べ、何が起きたのか確かめよう](workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim-audit.md)を参照。

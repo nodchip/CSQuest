@@ -1,3 +1,4 @@
+import {imageProvenanceVerification} from "./workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim.js";
 import {personalPreferencesPrivacy} from "./workshop-offer-a-quiet-mode-without-demanding-private-health-records.js";
 import {estimateAndAliasingDisclosure} from "./workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward.js";
 import {ethicalFaceRecognitionScope} from "./workshop-decide-whether-face-recognition-is-justified-at-a-museum-door.js";
@@ -11995,6 +11996,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("音や動きの調整に、どの情報を聞きますか？",personalPreferencesPrivacy.minimize.choices,[personalPreferencesPrivacy.minimize.answer],"展示の設定を考える。人によって音と明るさの希望がある"),operationTrial:"fpl-workshop-offer-a-quiet-mode-without-demanding-private-health-records-minimize"},
    {...scenario("利用状況を公開する場合、個人が分からないか何を確かめますか？",personalPreferencesPrivacy.release.choices,[personalPreferencesPrivacy.release.answer],"工房が展示の利用結果を知らせたい"),operationTrial:"fpl-workshop-offer-a-quiet-mode-without-demanding-private-health-records-release"},
+  ]},
+ 'workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim':{region:'workshop',title:"そっくりな絵の出所を調べ、何が起きたのか確かめよう",goal:"絵の制作の記録と、出来事が実際に起きた根拠を分け、どう見せるか選びます。",person:'lira',
+  endingAlt:"二つの絵と制作の記録を光の台で比べ、再現の札を添える書庫",
+  intro:"書庫に、同じ場面を示す二枚の絵が届きました。一枚は後に作った再現ですが、見た人には実際の記録と区別がつきません。",
+  lesson:"人や出来事を本物のように見せる偽画像は、観察した記録との混同を起こせます。画像の来歴や署名を調べ、誰がどんな編集や主張をしたかを分けます。来歴があっても出来事の事実は別の情報で確認し、再現や不明なところは見た人に明示します。",
+  scenarios:[
+   {...scenario("出所の署名が付いた絵と付いていない絵について、何を確かめられますか？",imageProvenanceVerification.source.choices,[imageProvenanceVerification.source.answer],"同じできごとを示すと書かれた、二つの絵の記録"),operationTrial:"fpl-workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim-source"},
+   {...scenario("再現を使う展示では、どんな説明と確認が必要ですか？",imageProvenanceVerification.disclosure.choices,[imageProvenanceVerification.disclosure.answer],"展覧会で再現の絵を使う"),operationTrial:"fpl-workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim-disclosure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
