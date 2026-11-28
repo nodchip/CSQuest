@@ -256,8 +256,8 @@ AI-ML:トピック:Non-core:34c,AI,AI-ML,トピック,Non-core,34c,教育,検証
 AI-ML:トピック:Non-core:34d,AI,AI-ML,トピック,Non-core,34d,視覚,検証済み,UCI手書き資料の実例から、画素・ラベル・他の書き手での評価を選ぶ,coverage-ai-ml.md,149,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:34e,AI,AI-ML,トピック,Non-core,34e,自然言語,検証済み,実UDの品詞付けの入力・注釈・別資料の評価を選ぶ,coverage-ai-ml.md,150,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:34f,AI,AI-ML,トピック,Non-core,34f,ロボット,検証済み,実AI4MARSの地形認識を用い、分類と動作を区別する,coverage-ai-ml.md,151,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:34g,AI,AI-ML,トピック,Non-core,34g,ゲーム,部分,1188で宝の部屋への移動と報酬を用いる２状態の深層 Q 学習模型。実ゲームや汎用のプレイ能力は未評価。,coverage-ai-ml.md,152,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:34h,AI,AI-ML,トピック,Non-core,34h,データマイニング,部分,968・969で架空の買い物帳簿から関連規則と頻出集合を抽出。実データや一般の採掘は未評価。,coverage-ai-ml.md,153,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:34g,AI,AI-ML,トピック,Non-core,34g,ゲーム,検証済み,AlphaZeroの自己対戦、方策・価値と探索、別条件での評価を区別,coverage-ai-ml.md,152,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:34h,AI,AI-ML,トピック,Non-core,34h,データマイニング,検証済み,公開取引から支持度・信頼度・liftを読み、時期と件数を比較,coverage-ai-ml.md,153,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:35,AI,AI-ML,トピック,Non-core,35,機械学習の倫理,部分,118・196・620の固定模型。実際の応用に関する総合分析は未評価。,coverage-ai-ml.md,154,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:35a,AI,AI-ML,トピック,Non-core,35a,実データ・実事例,部分,705で医療予測に関する実研究の代理指標と集計を比較。実際の運用評価や他の事例は未評価。,coverage-ai-ml.md,155,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:35b,AI,AI-ML,トピック,Non-core,35b,偏り・プライバシー・公平性,部分,118・196で架空の公平性とプライバシー。実応用の総合評価は未評価。,coverage-ai-ml.md,156,原典照合結果は監査記録参照

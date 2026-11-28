@@ -1,3 +1,4 @@
+import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
@@ -5691,6 +5692,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-selfplay":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"自己対戦の結果は学習に使えます。学んだ方策と価値の見込みを探索と組み合わせます。",run:WorkshopGamesAndMining.selfplay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-baskets":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"一緒に買う割合は、Aの購入者に限るか全体で数えるかで違います。後の期間では比率を支える件数が小さくなっています。",run:WorkshopGamesAndMining.baskets.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-check":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"めずらしい品では倍数が大きくても根拠の件数が少ないことがあります。集計と因果関係は区別します。",run:WorkshopGamesAndMining.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-language":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"品詞は語ごとに予測します。言語で異なる語の分け方や、前後の手掛かりも使います。",run:WorkshopLanguageAndRoverML.language.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-terrain":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"地形分類は、走行の際の手掛かりです。機体と地形を合わせてどんな動きができるかは別に確かめます。",run:WorkshopLanguageAndRoverML.terrain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-review":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"資料の意味と支援する仕事によって、誤りの影響や確認方法は変わります。",run:WorkshopLanguageAndRoverML.review.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
@@ -10695,6 +10696,15 @@ export const newEntrances={
    {...scenario("英語と日本語の資料から何を学びますか？",WorkshopLanguageAndRoverML.language.choices,[WorkshopLanguageAndRoverML.language.answer],"伝言の語の役割を学ぶ"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-language"},
    {...scenario("探査車の画像から何を予測しますか？",WorkshopLanguageAndRoverML.terrain.choices,[WorkshopLanguageAndRoverML.terrain.answer],"探査車の足元の種類を予測する"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-terrain"},
    {...scenario("知らない言葉や地面が出たら、どうしますか？",WorkshopLanguageAndRoverML.review.choices,[WorkshopLanguageAndRoverML.review.answer],"知らない種類の記録に出会う"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-review"},
+  ]},
+ 'workshop-learn-from-self-play-and-measure-a-retail-association':{region:'workshop',title:"自己対戦で学ぶ方法と、取引のパターンを調べる方法を比べた",goal:"対戦結果と取引履歴の使い方を区別し、公開取引の割合が何を示すか読んでください。",person:'lira',
+  endingAlt:"小さな対戦盤の結果と、店の品が一緒に出た回数を別々に記録する書庫の係",
+  intro:"評議会の一方は遊びで次の手を学び、もう一方は店の公開記録から品の組み合わせを探します。どちらも、見た条件と別の条件で確かめます。",
+  lesson:"ゲームの自己対戦では行動と勝敗を学習に使います。データマイニングでは、すでにある取引の中から一緒に現れる品などを見つけます。割合だけでなく、件数と条件を確かめて結果を使います。",
+  scenarios:[
+   {...scenario("自己対戦では次の手をどう学びますか？",WorkshopGamesAndMining.selfplay.choices,[WorkshopGamesAndMining.selfplay.answer],"既存の盤上ゲームを題材にした学習研究"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-selfplay"},
+   {...scenario("実取引では二品の頻度を何で割りますか？",WorkshopGamesAndMining.baskets.choices,[WorkshopGamesAndMining.baskets.answer],"実際の取引から一緒に買った回数を数える"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-baskets"},
+   {...scenario("強い関係に見えても何を確認しますか？",WorkshopGamesAndMining.check.choices,[WorkshopGamesAndMining.check.answer],"強く見える関係を報告する"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

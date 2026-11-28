@@ -149,8 +149,8 @@
 | 34d | Non-core | 視覚 | 検証済み | UCI手書き資料の実例から、画素・ラベル・他の書き手での評価を選ぶ |
 | 34e | Non-core | 自然言語 | 検証済み | 実UDの品詞付けの入力・注釈・別資料の評価を選ぶ |
 | 34f | Non-core | ロボット | 検証済み | 実AI4MARSの地形認識を用い、分類と動作を区別する |
-| 34g | Non-core | ゲーム | 部分 | 1188で宝の部屋への移動と報酬を用いる２状態の深層 Q 学習模型。実ゲームや汎用のプレイ能力は未評価。 |
-| 34h | Non-core | データマイニング | 部分 | 968・969で架空の買い物帳簿から関連規則と頻出集合を抽出。実データや一般の採掘は未評価。 |
+| 34g | Non-core | ゲーム | 検証済み | AlphaZeroの自己対戦、方策・価値と探索、別条件での評価を区別 |
+| 34h | Non-core | データマイニング | 検証済み | 公開取引から支持度・信頼度・liftを読み、時期と件数を比較 |
 | 35 | Non-core | 機械学習の倫理 | 部分 | 118・196・620の固定模型。実際の応用に関する総合分析は未評価。 |
 | 35a | Non-core | 実データ・実事例 | 部分 | 705で医療予測に関する実研究の代理指標と集計を比較。実際の運用評価や他の事例は未評価。 |
 | 35b | Non-core | 偏り・プライバシー・公平性 | 部分 | 118・196で架空の公平性とプライバシー。実応用の総合評価は未評価。 |
@@ -269,3 +269,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[一回の正解から練習を考え、視覚の判断と比べた](workshop-compare-educational-knowledge-tracing-with-real-visual-classification-audit.md)を参照。
 
 操作、検証、評価の範囲は[言葉と地面を学び、予測をどう使うか決めた](workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-audit.md)を参照。
+
+操作、検証、評価の範囲は[自己対戦で学ぶ方法と、取引のパターンを調べる方法を比べた](workshop-learn-from-self-play-and-measure-a-retail-association-audit.md)を参照。
