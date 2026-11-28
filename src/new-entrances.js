@@ -1,3 +1,4 @@
+import {benchmarkScanAndIndexedLookup} from "./workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.js";
 import {amdahlGustafsonAndScalingModes} from "./workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies.js";
 import {queueOrderThroughputAndLatency} from "./workshop-measure-throughput-and-individual-latency-under-two-queue-orders.js";
 import {repeatPseudoRandomValidationTests} from "./workshop-repeat-a-bounded-random-test-with-the-same-seed-and-input-range.js";
@@ -13464,6 +13465,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("固定した仕事と仕事を増やした場合では、値をどう比較しますか？",amdahlGustafsonAndScalingModes.observe.choices,[amdahlGustafsonAndScalingModes.observe.answer],"四人で作業するときの二つの式"),operationTrial:"fpl-workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies-observe"},
    {...scenario("人数を変えて測る場合、強と弱でどの量を揃えますか？",amdahlGustafsonAndScalingModes.review.choices,[amdahlGustafsonAndScalingModes.review.answer],"実測で確かめるとき"),operationTrial:"fpl-workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies-review"},
+  ]},
+ 'workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work':{region:'workshop',title:"同じ札を一覧と索引で探し、測った時間を図にしよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は8192件の札で2048回の問い合わせを行います。見つけた件数を確認してから、二つの方法の経過時間を比べます。",
+  intro:"工房は8192件の札で2048回の問い合わせを行います。見つけた件数を確認してから、二つの方法の経過時間を比べます。",
+  lesson:"性能を比べるには、同じ仕事ができたことを確認し、時間や件数など指標と測定範囲を決めます。複数回の値と代表値を同じ尺度で示し、初めの準備や異なる環境への適用は別に扱います。",
+  scenarios:[
+   {...scenario("何を同じ条件にし、どんな指標を計測しますか？",benchmarkScanAndIndexedLookup.observe.choices,[benchmarkScanAndIndexedLookup.observe.answer],"何を同じ条件にするか"),operationTrial:"fpl-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-observe"},
+   {...scenario("測定結果を別の人も比べられるように、どう図と数字にしますか？",benchmarkScanAndIndexedLookup.review.choices,[benchmarkScanAndIndexedLookup.review.answer],"Node.jsの一度の計測（各８回）"),operationTrial:"fpl-workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
