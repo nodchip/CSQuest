@@ -1,3 +1,4 @@
+import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
@@ -7979,6 +7980,15 @@ export const newEntrances={
    {...scenario("西の係は値1を送り、自分の札だけ2に替えました。東では何を読みますか？",channelSharedStoreMedia.channel.choices,[channelSharedStoreMedia.channel.answer],"いつ写された伝言かと、どの窓口かを見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-channel"},
    {...scenario("二人で一つの共通の数を使います。東が2に交換するとどうなりますか？",channelSharedStoreMedia.shared.choices,[channelSharedStoreMedia.shared.answer],"二人が同じ場所を読める点を見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-shared"},
    {...scenario("本館が更新した後、別館の写しに値が届くまではどうなりますか？",channelSharedStoreMedia.replica.choices,[channelSharedStoreMedia.replica.answer],"同じ名前の値を別々に持っている点を見ます。"),operationTrial:"fpl-workshop-choose-how-the-workshops-pass-a-value-replica"},
+  ]},
+ 'workshop-choose-an-interface-for-a-distant-calculation':{region:'workshop',title:"離れた計算へ三つの方法で依頼できました",goal:"バイト列、作業集団のメッセージ、遠隔の処理呼出しを使い分けよう。",person:'lira',
+  endingAlt:"別々の工作台をつなぐ受け渡し口で、係が二つの依頼とその返事を紙札で照合している。",
+  intro:"別の工房に二倍の計算を頼みます。いくつかのやりとりの方法で、どの相手に何を送ればよいか比べましょう。",
+  lesson:"ソケットで TCP を使うと、通信は順序付きのバイト列として読めます。何を一つの依頼にするかは、上の取り決めで決めます。MPIはグループや相手を区別したメッセージのやりとりを提供し、RPCは遠くの処理に引数を渡し、結果を受け取ります。利用できる仕組みは装置、接続、言語と実行環境に依存します。",
+  scenarios:[
+   {...scenario("TCP から読み取った最初の塊は、依頼Aの途中まででした。次にどうしますか？",networkInterfaceLayers.stream.choices,[networkInterfaceLayers.stream.answer],"読む塊の終わりと、依頼の終わりを区別します。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-stream"},
+   {...scenario("青の集団にいる番号1に、タグ12の札を届けます。送り方を選びましょう。",networkInterfaceLayers.mpi.choices,[networkInterfaceLayers.mpi.answer],"同じ番号はどの範囲で使われますか？"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi"},
+   {...scenario("別の工房の二倍の処理を呼びます。対応する結果を受け取るにはどうしますか？",networkInterfaceLayers.rpc.choices,[networkInterfaceLayers.rpc.answer],"引数と依頼IDが何に使われるか考えます。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-rpc"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

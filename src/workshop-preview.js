@@ -1,3 +1,4 @@
+import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
 import {channelSharedStoreMedia} from "./workshop-choose-how-the-workshops-pass-a-value.js";
 import {newComputingModels} from "./workshop-compare-the-workshops-two-new-computing-models.js";
 import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
@@ -5422,6 +5423,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-an-interface-for-a-distant-calculation-stream":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"バイト列から依頼の境界を取り出す",success:"二つの依頼を復元できました。",run:networkInterfaceLayers.stream.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"通信グループ、宛先、タグを区別する",success:"グループの中の相手に届けられました。",run:networkInterfaceLayers.mpi.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-an-interface-for-a-distant-calculation-rpc":{button:'workshop-choose-an-interface-for-a-distant-calculation-trial',label:"遠隔呼出しと依頼IDを対応づける",success:"離れた計算役から正しい結果を得られました。",run:networkInterfaceLayers.rpc.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-the-workshops-pass-a-value-channel":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"宛先を定める通信路を使う",success:"東の係が伝言1を受け取れました。",run:channelSharedStoreMedia.channel.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-the-workshops-pass-a-value-shared":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"一つの共通の値を更新する",success:"二人が一つの値を参照できました。",run:channelSharedStoreMedia.shared.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-the-workshops-pass-a-value-replica":{button:'workshop-choose-how-the-workshops-pass-a-value-trial',label:"名前付きの記録と更新の反映を読み分ける",success:"目的と更新の時刻から受け渡し方を選べました。",run:channelSharedStoreMedia.replica.run,draw:drawNoticeLogicTable},
