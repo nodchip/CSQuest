@@ -1,3 +1,4 @@
+import {privateSpatialDataExport} from "./workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags.js";
 import {multisensoryExhibitAccess} from "./workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms.js";
 import {physicalAccessEquivalentTasks} from "./workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions.js";
 import {dispenserLinkAndReceipt} from "./workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation.js";
@@ -11950,6 +11951,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("次へ行ける合図と、右側の案内、人の声をどう伝えますか？",multisensoryExhibitAccess.cue.choices,[multisensoryExhibitAccess.cue.answer],"展示が三つの状態を光や音で知らせる"),operationTrial:"fpl-workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms-cue"},
    {...scenario("違う方法で表示を確かめる人が、同じ操作に進めるか何を試しますか？",multisensoryExhibitAccess.test.choices,[multisensoryExhibitAccess.test.answer],"展示が切り替わっても次の操作が分かるか点検する"),operationTrial:"fpl-workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms-test"},
+  ]},
+ 'workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags':{region:'workshop',title:"部屋の案内を公開する前に、私物と位置の記録を確認しよう",goal:"案内に必要な情報だけを残し、位置タグの使い方を確認します。",person:'lira',
+  endingAlt:"部屋の詳しい走査から、通路の輪郭だけを残す工房の案内係",
+  intro:"工房が部屋の案内を配ります。測った模型には人や私物、撮った場所の詳しい記録も含まれていました。",
+  lesson:"部屋の走査、身体の寸法、動作中のカメラは、案内の目的とは別の情報を含むことがあります。必要な範囲を決め、画像や模型と一緒に位置や時刻が残るか確かめます。位置タグは情報の漏れや誤った判断にも関わるので、出所、新しさ、権限の根拠を分けます。",
+  scenarios:[
+   {...scenario("室内や人の記録のうち、何を使い、何を公開資料から外しますか？",privateSpatialDataExport.minimize.choices,[privateSpatialDataExport.minimize.answer],"案内用の部屋の形を調べるときに集まる記録"),operationTrial:"fpl-workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags-minimize"},
+   {...scenario("位置タグを公開する場合と、場所から権限を判断する場合に何を考えますか？",privateSpatialDataExport.tags.choices,[privateSpatialDataExport.tags.answer],"写真や展示に残る位置タグ"),operationTrial:"fpl-workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags-tags"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
