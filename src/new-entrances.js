@@ -1,3 +1,4 @@
+import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
 import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
 import {aiExhibitionResearchCases} from "./workshop-match-three-ai-research-examples-to-their-tasks.js";
 import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
@@ -9333,6 +9334,16 @@ export const newEntrances={
    {...scenario("絵と音声が違う色を知らせたら、どんな確認を頼みますか？",messengerImitationAndModalCases.modal.choices,[messengerImitationAndModalCases.modal.answer],"倉庫から、同じ荷物について異なる手掛かりが届く"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-modal"},
    {...scenario("案内係に似せた返答が返ると、どんな場合に誤りを見つけられますか？",messengerImitationAndModalCases.simulate.choices,[messengerImitationAndModalCases.simulate.answer],"案内係がよく返す返答を規則でまねる"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-simulate"},
    {...scenario("模倣ゲームと中国語の部屋の思考実験は、何を調べるものですか？",messengerImitationAndModalCases.room.choices,[messengerImitationAndModalCases.room.answer],"部屋の中の係が、読めない印を規則表で返す"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-room"},
+  ]},
+ 'workshop-choose-the-gatekeepers-next-action-and-explain-its-goal':{region:'workshop',title:"門番が何を見て動き、何を優先するか分かりました",goal:"観測と行動から主体を見分け、目的と不確実な手掛かりに応じた判断を選びましょう。",person:'lira',
+  endingAlt:"門の手前で、係と見習いが灯りのレバーと川へ向かう荷車を見守っています。",
+  intro:"門の灯りは人が近づくと点きます。一方、案内人形は地図から道を選びます。川を渡る時間が変わる日には、何を優先して動くかも決めます。",
+  lesson:"エージェントは環境から観測し、行動を選びます。人がよく選ぶものをまねるのか、与えられた情報と目的で良い結果を選ぶのかで、方針は変わります。",
+  scenarios:[
+   {...scenario("どの道具がエージェントとして環境に働きかけますか？",agentPolicyAndReasoningCases.interaction.choices,[agentPolicyAndReasoningCases.interaction.answer],"門に置いた道具を、観測と動作で比べる"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-interaction"},
+   {...scenario("反射、目標、効用で決めるとき、何を使って行動を選びますか？",agentPolicyAndReasoningCases.policies.choices,[agentPolicyAndReasoningCases.policies.answer],"道案内の依頼に、異なる決め方を当てはめる"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-policies"},
+   {...scenario("平均時間を短くしたい場合と、人の以前の選び方を再現したい場合では、どちらを選びますか？",agentPolicyAndReasoningCases.rational.choices,[agentPolicyAndReasoningCases.rational.answer],"川を渡る船と遠回りの道を比べる"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-rational"},
+   {...scenario("新しい情報を確認できるとき、行動は何を基に決めますか？",agentPolicyAndReasoningCases.uncertain.choices,[agentPolicyAndReasoningCases.uncertain.answer],"船を待つ間に、新しい知らせが届くことがある"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-uncertain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

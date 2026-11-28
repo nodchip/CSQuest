@@ -34,12 +34,12 @@ AI-Agents:学習成果:未記載:3,AI,AI-Agents,学習成果,未記載,3,学習�
 AI-Agents:学習成果:未記載:4,AI,AI-Agents,学習成果,未記載,4,複数主体間の相互作用を実例で示す,部分,548で２人の移動・待避、849で三羽の局所規則、1078で２体の競売を操作。一般の相互作用は未評価。,coverage-ai-agents.md,46,原典照合結果は監査記録参照・区分を要確認
 AI-Agents:学習成果:未記載:5,AI,AI-Agents,学習成果,未記載,5,確立した認知構造で主体を構築,部分,1331で BDI の簡略模型の状態と計画を操作。実アーキテクチャの設計・構築は未評価。,coverage-ai-agents.md,47,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:トピック:CS Core:1,AI,AI-Introduction,トピック,CS Core,1,AI の問題と近年の成功した応用例,検証済み,気象予測・音声認識・幾何の証明を具体的な入力と出力で比較し、実論文の評価の範囲を確かめる。,coverage-ai-introduction.md,9,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:2,AI,AI-Introduction,トピック,CS Core,2,エージェントの定義と例,部分,依頼109・688で観測、記憶、反応と計画の固定例。一般的な分類・定義は未完成,coverage-ai-introduction.md,10,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:2,AI,AI-Introduction,トピック,CS Core,2,エージェントの定義と例,検証済み,観測と行動を持つ反応型と計画型を、環境に働きかけない記録と比較する。,coverage-ai-introduction.md,10,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:3,AI,AI-Introduction,トピック,CS Core,3,知的な振る舞い,部分,依頼686・688で対話の判定と推論方針を比較。知能の一般的な定義や自由な議論は未評価,coverage-ai-introduction.md,11,原典照合結果は監査記録参照・親子重複候補
 AI-Introduction:トピック:CS Core:3a,AI,AI-Introduction,トピック,CS Core,3a,模倣ゲームと限界,検証済み,短い書状の判定、判定が外れた例、理解と他の課題への一般化を検証する。,coverage-ai-introduction.md,12,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:3b,AI,AI-Introduction,トピック,CS Core,3b,複数の種類の入力・出力,検証済み,絵と音の情報の矛盾と、読み上げ・絵記号という出力の目的を選択する。,coverage-ai-introduction.md,13,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:3c,AI,AI-Introduction,トピック,CS Core,3c,知的な振る舞いの模倣,検証済み,語に反応する手書きの規則が、一部で人に似た返答を作る場合と誤る場合を比較する。,coverage-ai-introduction.md,14,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:3d,AI,AI-Introduction,トピック,CS Core,3d,合理的・非合理的な推論,部分,依頼368・688で与えられた費用と期待値、688で架空の多数派予測との目的の違いを比較。人の思考過程や一般の合理性は未評価,coverage-ai-introduction.md,15,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:3d,AI,AI-Introduction,トピック,CS Core,3d,合理的・非合理的な推論,検証済み,与えられた目的で期待値を最小にする判断と、観察された人間の行動をまねる判断を区別する。,coverage-ai-introduction.md,15,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:4,AI,AI-Introduction,トピック,CS Core,4,問題の特性,部分,依頼687で観測・主体・変化などの特性を選択。一般の環境や自由な説明は未評価,coverage-ai-introduction.md,16,原典照合結果は監査記録参照・親子重複候補
 AI-Introduction:トピック:CS Core:4a,AI,AI-Introduction,トピック,CS Core,4a,完全観測と部分観測,部分,依頼109・687の固定環境。一般の観測モデルは未対応,coverage-ai-introduction.md,17,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:4b,AI,AI-Introduction,トピック,CS Core,4b,単一主体と複数主体,部分,依頼687の人形と番人。一般の主体間相互作用は未対応,coverage-ai-introduction.md,18,原典照合結果は監査記録参照
@@ -48,8 +48,8 @@ AI-Introduction:トピック:CS Core:4d,AI,AI-Introduction,トピック,CS Core,
 AI-Introduction:トピック:CS Core:4e,AI,AI-Introduction,トピック,CS Core,4e,離散と連続,部分,依頼687で離散の２環境と、実数の時刻・位置を持つ川の模型を比較。川の表示は３時点の観測例であり、連続性は模型の定義による。一般の連続環境は未対応,coverage-ai-introduction.md,21,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5,AI,AI-Introduction,トピック,CS Core,5,主体の性質,部分,依頼688・689で固定方針と人との分担を比較。一般の主体や実環境は未評価,coverage-ai-introduction.md,22,原典照合結果は監査記録参照・親子重複候補
 AI-Introduction:トピック:CS Core:5a,AI,AI-Introduction,トピック,CS Core,5a,自律・半自律・混合主導,部分,依頼689で人・人形の提案と確認を比較。方式全般や実際の人との協働は未評価,coverage-ai-introduction.md,23,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:5b,AI,AI-Introduction,トピック,CS Core,5b,反射・目標・効用に基づく主体,部分,依頼688で３つの固定方針を比較。一般の主体構造は未対応,coverage-ai-introduction.md,24,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:5c,AI,AI-Introduction,トピック,CS Core,5c,不確実・不完全な情報の下での判断,部分,依頼98・685で条件付き見込みと費用を比較。一般の判断は未対応,coverage-ai-introduction.md,25,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:5b,AI,AI-Introduction,トピック,CS Core,5b,反射・目標・効用に基づく主体,検証済み,反応規則、目的への到達、達成法に対する効用評価の違いを固定された道案内で説明する。,coverage-ai-introduction.md,24,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:5c,AI,AI-Introduction,トピック,CS Core,5c,不確実・不完全な情報の下での判断,検証済み,確率で変わる所要時間、未確認の運航情報、平均と締切の目的を照合する。,coverage-ai-introduction.md,25,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5d,AI,AI-Introduction,トピック,CS Core,5d,知覚と環境との相互作用,部分,依頼28・687・691の観測と動作。実機や一般の環境は未対応,coverage-ai-introduction.md,26,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5e,AI,AI-Introduction,トピック,CS Core,5e,学習する主体,部分,依頼379の２状態での行動価値更新。一般の学習主体は未対応,coverage-ai-introduction.md,27,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5f,AI,AI-Introduction,トピック,CS Core,5f,身体を持つ主体,部分,依頼28・691の人形の移動模型。実機や一般の身体性は未対応,coverage-ai-introduction.md,28,原典照合結果は監査記録参照・親子重複候補
@@ -61,7 +61,7 @@ AI-Introduction:トピック:KA Core:9,AI,AI-Introduction,トピック,KA Core,9
 AI-Introduction:トピック:Non-core:10,AI,AI-Introduction,トピック,Non-core,10,哲学的な問題,部分,依頼686で中国語の部屋と異なる立場に触れる。他の哲学的問題や自由な議論は未評価,coverage-ai-introduction.md,34,原典照合結果は監査記録参照
 AI-Introduction:トピック:Non-core:11,AI,AI-Introduction,トピック,Non-core,11,AI の歴史,部分,依頼363で1955年の研究計画提案、1980年の R1、2012年の画像分類、2017年の Transformer を史料とともに並べる。多くの人物・研究系統・社会的背景や歴史全体は未対応,coverage-ai-introduction.md,35,原典照合結果は監査記録参照
 AI-Introduction:学習成果:未記載:1,AI,AI-Introduction,学習成果,未記載,1,チューリングテストと中国語の部屋を説明,ゲーム内の代替評価を検証済み,対話で外から行う判定と、規則を使う係・仕組み全体の理解を問う思考実験を説明する選択をする。,coverage-ai-introduction.md,41,原典照合結果は監査記録参照・区分を要確認
-AI-Introduction:学習成果:未記載:2,AI,AI-Introduction,学習成果,未記載,2,最適・合理的な推論と人間らしい推論を区別,部分,依頼688で期待費用による選択と架空の人々の多数派予測を比較。観察行動の固定例であり、人間らしい思考過程そのものや自由な説明は未評価,coverage-ai-introduction.md,42,原典照合結果は監査記録参照・区分を要確認
+AI-Introduction:学習成果:未記載:2,AI,AI-Introduction,学習成果,未記載,2,最適・合理的な推論と人間らしい推論を区別,ゲーム内の代替評価を検証済み,所要時間と、架空の選択傾向を再現する問いから目的に合う方針を選ぶ。,coverage-ai-introduction.md,42,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:学習成果:未記載:3,AI,AI-Introduction,学習成果,未記載,3,AI・機械学習・深層学習を区別,ゲーム内の代替評価を検証済み,規則や記号探索、データによる推定、多層ニューラルネットワークを分類し、混合する例を区別する。,coverage-ai-introduction.md,43,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:学習成果:未記載:4,AI,AI-Introduction,学習成果,未記載,4,具体的な問題の特性を列挙,部分,依頼687で３環境の特性を選択。自由な列挙や一般の環境の判断は未評価,coverage-ai-introduction.md,44,原典照合結果は監査記録参照・区分を要確認
 AI-KRR:トピック:CS Core:1,AI,AI-KRR,トピック,CS Core,1,知識表現の種類,部分,682・456・81で記号、学習表現、確率モデルの限定例を操作。一般的な比較と設計は未評価。,coverage-ai-krr.md,9,原典照合結果は監査記録参照・親子重複候補

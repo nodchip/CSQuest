@@ -1,3 +1,4 @@
+import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
 import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
 import {aiExhibitionResearchCases} from "./workshop-match-three-ai-research-examples-to-their-tasks.js";
 import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
@@ -5556,6 +5557,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-interaction":{button:'workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-trial',label:"この判断を試す",success:"反応の規則を使うものも、先の行動を考えるものも、観測を基に環境に働きかけます。",run:agentPolicyAndReasoningCases.interaction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-policies":{button:'workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-trial',label:"この判断を試す",success:"目的に届くかと、複数の達成方法から良さを比べることを区別します。",run:agentPolicyAndReasoningCases.policies.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-rational":{button:'workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-trial',label:"この判断を試す",success:"何を良い結果とするかで判断が変わります。少ない平均時間と人の選び方の再現は異なります。",run:agentPolicyAndReasoningCases.rational.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-uncertain":{button:'workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-trial',label:"この判断を試す",success:"目的に応じて、不確実な結果と情報の追加が判断にどう影響するかを見ます。",run:agentPolicyAndReasoningCases.uncertain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-imitation":{button:'workshop-check-the-messenger-when-words-and-pictures-disagree-trial',label:"この判断を試す",success:"書状による振る舞いと、他の仕事で何ができるかを分けて考えます。",run:messengerImitationAndModalCases.imitation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-modal":{button:'workshop-check-the-messenger-when-words-and-pictures-disagree-trial',label:"この判断を試す",success:"違う種類の情報を組み合わせると手掛かりが増えます。食い違うなら確かめ方も必要です。",run:messengerImitationAndModalCases.modal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-simulate":{button:'workshop-check-the-messenger-when-words-and-pictures-disagree-trial',label:"この判断を試す",success:"まねた返答が、どの状況でも適切かは別に確かめます。",run:messengerImitationAndModalCases.simulate.run,draw:drawNoticeLogicTable},
