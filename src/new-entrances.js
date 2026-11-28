@@ -1,3 +1,4 @@
+import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
 import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
@@ -7198,6 +7199,16 @@ export const newEntrances={
    {...scenario("荷物を運んでいる間に、計算台では何ができますか？",carrierMoveCrates.time.choices,[carrierMoveCrates.time.answer],"別の道を使わない計算と、同じ道を使う操作を見ます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-time"},
    {...scenario("指示の長さや向きが合わないと、どうなりますか？",carrierMoveCrates.check.choices,[carrierMoveCrates.check.answer],"箱に用意した容量と、指示の内容を比べます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-check"},
    {...scenario("同じ荷物を計算台が運んだ場合とどう比べますか？",carrierMoveCrates.compare.choices,[carrierMoveCrates.compare.answer],"転送が終わる時と、他の仕事が終わる時を分けます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-compare"},
+  ]},
+ 'workshop-compare-one-long-step-with-two-short-ones':{region:'workshop',title:"同じ計算を、一刻と二刻に分けて動かす",goal:"値が通る道を選び、同じ答えになる二つの計算台を時間や部品で比べよう。",person:'lira',
+  endingAlt:"工房の職人らが、長い経路を一度で動かす台と、二つの短い段を使う別の台の動きを見比べている。",
+  intro:"工房で、同じ動きをする二台の計算台を作ります。一台は長い作業を一刻で行い、もう一台は途中の値を置いて二刻で行います。二つの入力を試し、答えと仕事にかかる時間を比べましょう。",
+  lesson:"データパスは、レジスタ、演算器、記憶などの間で値を運びます。同じ命令でも、一刻で処理する方式と、途中の値を保持しながら複数の刻で処理する方式を作れます。処理を重ねる場合は、先の結果が届く時刻や使う部品の競合も調べます。",
+  scenarios:[
+   {...scenario("どこから値を読み、どこだけを書き換えますか？",oneLongStepTwoShortOnes.data.choices,[oneLongStepTwoShortOnes.data.answer],"命令ごとに使う道と、最後に残す結果を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-data"},
+   {...scenario("同じ命令を一刻と二刻で処理すると、何が変わりますか？",oneLongStepTwoShortOnes.versions.choices,[oneLongStepTwoShortOnes.versions.answer],"入力6と13を入れ、刻数と停止後の値を比べます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-versions"},
+   {...scenario("一刻の長さが違ったら、どれが早く終わりますか？",oneLongStepTwoShortOnes.timing.choices,[oneLongStepTwoShortOnes.timing.answer],"一刻の長さだけでなく、必要な刻数を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-timing"},
+   {...scenario("複数の命令を重ねる場合、どんな確認が増えますか？",oneLongStepTwoShortOnes.plan.choices,[oneLongStepTwoShortOnes.plan.answer],"途中で使う部品と、先の結果がそろう時刻を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-plan"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

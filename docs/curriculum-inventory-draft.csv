@@ -840,13 +840,13 @@ AR-Memory:学習成果:CS Core:1,AR,AR-Memory,学習成果,CS Core,1,図から�
 AR-Memory:学習成果:CS Core:2,AR,AR-Memory,学習成果,CS Core,2,メモリ遅延の実行時間への影響を計測,ゲーム内の代替評価を検証済み,代替評価。定めたミス遅延の違いで全体の時間を求め、ブラウザーで同じ個数の二つの読み方を実測する。実機の遅延を分離する能力は評価外。,coverage-ar-memory.md,32,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:3,AR,AR-Memory,学習成果,CS Core,3,仮想記憶管理の機能を列挙,ゲーム内の代替評価を検証済み,代替評価。番地変換、権限・共有、頁の読込み、枠の割当てと入替えを選ぶ。任意の実装での機能列挙は評価外。,coverage-ar-memory.md,33,原典照合結果は監査記録参照
 AR-Memory:学習成果:CS Core:4,AR,AR-Memory,学習成果,CS Core,4,複数構成・命令とデータの参照混合で平均アクセス時間を計算,ゲーム内の代替評価を検証済み,代替評価。合計２枠で命令とデータを共通・別々に保ち、命令４対データ４と命令７対データ１の平均を求める。自由な計算と実機は評価外。,coverage-ar-memory.md,34,原典照合結果は監査記録参照
-AR-Organization:トピック:KA Core:1,AR,AR-Organization,トピック,KA Core,1,単純なデータパスとパイプライン、ハザード検出・解決,部分,158 で１つの依存と待機・転送を比較。一般の設計や他のハザードは未評価。,coverage-ar-organization.md,9,原典照合結果は監査記録参照
+AR-Organization:トピック:KA Core:1,AR,AR-Organization,トピック,KA Core,1,単純なデータパスとパイプライン、ハザード検出・解決,検証済み,値が通る道、レジスタと記憶の更新を照合し、単一刻・複数刻・命令を重ねる方式と依存時の待ち・転送を比較。,coverage-ar-organization.md,9,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:2,AR,AR-Organization,トピック,KA Core,2,制御装置,部分,1033で固定回路とマイクロプログラムの２刻の信号を比較。一般の制御装置設計は未評価。,coverage-ar-organization.md,10,原典照合結果は監査記録参照・親子重複候補
 AR-Organization:トピック:KA Core:2a,AR,AR-Organization,トピック,KA Core,2a,固定回路による制御,部分,1033で命令と刻から制御信号を生成する固定規則の模型。実際の論理回路の設計は未評価。,coverage-ar-organization.md,11,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:2b,AR,AR-Organization,トピック,KA Core,2b,マイクロプログラムによる制御,部分,1033で２刻の制御札を読み、同じ計算路を動かす模型。分岐や一般のマイクロ命令は未評価。,coverage-ar-organization.md,12,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:3,AR,AR-Organization,トピック,KA Core,3,命令パイプライン,部分,158 は３段階の固定例。一般の段階構成や分岐は未評価。,coverage-ar-organization.md,13,原典照合結果は監査記録参照
 AR-Organization:トピック:KA Core:4,AR,AR-Organization,トピック,KA Core,4,命令レベル並列性の導入,部分,158で命令の段階を重ね、1233で依存を守り独立命令を先に開始。一般の並列性と制約は未評価。,coverage-ar-organization.md,14,原典照合結果は監査記録参照
-AR-Organization:学習成果:KA Core:1,AR,AR-Organization,学習成果,KA Core,1,データパスの代替実装を比較,部分,158 は待機と転送の固定例。実機の構成一般は未評価。,coverage-ar-organization.md,20,原典照合結果は監査記録参照
+AR-Organization:学習成果:KA Core:1,AR,AR-Organization,学習成果,KA Core,1,データパスの代替実装を比較,ゲーム内の代替評価を検証済み,同一の命令列を単一刻・二刻にしたHDLの結果を比較し、周期・刻数・状態と分岐を選択。,coverage-ar-organization.md,20,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:2,AR,AR-Organization,学習成果,KA Core,2,加算の制御信号を固定回路とマイクロプログラムで作る,部分,1033で両方式の規則に従い２刻の信号を選択。回路やマイクロプログラムの自由な設計は直接評価しない。,coverage-ar-organization.md,21,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:3,AR,AR-Organization,学習成果,KA Core,3,パイプラインとハザードにより命令レベル並列性を論じる,部分,158 は１つのデータ依存。一般のハザードと自由な説明は未評価。,coverage-ar-organization.md,22,原典照合結果は監査記録参照
 AR-Organization:学習成果:KA Core:4,AR,AR-Organization,学習成果,KA Core,4,データパスと制御を含むプロセッサを設計,部分,1229で４命令の制御、1230で命令別の制御表と命令列、1231で PC・分岐を別々の模型として操作。統合した回路、一般の構成や自由な設計は未評価。,coverage-ar-organization.md,23,原典照合結果は監査記録参照

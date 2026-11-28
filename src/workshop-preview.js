@@ -1,3 +1,4 @@
+import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
 import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
@@ -5348,6 +5349,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-one-long-step-with-two-short-ones-data":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"命令ごとに値が通る道を選ぶ",success:"指定した場所だけを更新する配線ができました。",run:oneLongStepTwoShortOnes.data.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-one-long-step-with-two-short-ones-versions":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"二つの実装の状態を照合する",success:"停止時に同じ答えが出ることを確かめました。",run:oneLongStepTwoShortOnes.versions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-one-long-step-with-two-short-ones-timing":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"二種類の周期と完了時間を比べる",success:"同じ仕事の時間を、数え方をそろえて比べられました。",run:oneLongStepTwoShortOnes.timing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-one-long-step-with-two-short-ones-plan":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"実装を変える時の条件を選ぶ",success:"工房で使える二つの計算台と、確かめた範囲を報告できました。",run:oneLongStepTwoShortOnes.plan.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-carrier-move-the-crates-request":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送の元、先、範囲、方向を選ぶ",success:"使ってよい範囲に転送を設定できました。",run:carrierMoveCrates.request.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-carrier-move-the-crates-time":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送と計算を重ね、競合を避ける",success:"二つの仕事を進める場所が決まりました。",run:carrierMoveCrates.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-the-carrier-move-the-crates-check":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送を始めてよい条件を確認する",success:"間違った指示で別の場所を書き換えずにすみました。",run:carrierMoveCrates.check.run,draw:drawNoticeLogicTable},
