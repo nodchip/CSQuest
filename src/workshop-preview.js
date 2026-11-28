@@ -1,3 +1,4 @@
+import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
@@ -5320,6 +5321,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-same-tiles-as-number-or-command-machines":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"プログラム内蔵方式の特徴を選ぶ",success:"指示の置き場所の違いが分かりました。",run:sameTilesAsNumberOrCommand.machines.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-same-tiles-as-number-or-command-read":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"バイト列の二つの読み方を選ぶ",success:"同じ石板から二種類の意味を読み取れました。",run:sameTilesAsNumberOrCommand.read.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-same-tiles-as-number-or-command-execute":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"命令とレジスタの値を順に追う",success:"正しい値を棚に保存できました。",run:sameTilesAsNumberOrCommand.execute.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-same-tiles-as-number-or-command-boundary":{button:'workshop-read-the-same-tiles-as-number-or-command-trial',label:"読み方と実行の条件を説明する",success:"工房の仲間が同じ石板を読み分けられました。",run:sameTilesAsNumberOrCommand.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-different-machines-share-the-work-within":{button:'workshop-let-different-machines-share-the-work-trial',label:"同時に計算できる条件を選ぶ",success:"値を待つ計算と独立した計算を見分けられました。",run:differentMachinesShareWork.within.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-different-machines-share-the-work-compiler":{button:'workshop-let-different-machines-share-the-work-trial',label:"Clangの診断と検査結果を読み解く",success:"実行した条件に合った説明を選べました。",run:differentMachinesShareWork.compiler.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-different-machines-share-the-work-across":{button:'workshop-let-different-machines-share-the-work-trial',label:"二つの台に仕事を割り当てる",success:"必要な値を待ってから結果を受け取れました。",run:differentMachinesShareWork.across.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {sameTilesAsNumberOrCommand} from "./workshop-read-the-same-tiles-as-number-or-command.js";
 import {differentMachinesShareWork} from "./workshop-let-different-machines-share-the-work.js";
 import {machinesThroughTheAges} from "./workshop-follow-the-machines-through-the-ages.js";
 import {loadWithoutWastingPower} from "./workshop-share-the-load-without-wasting-power.js";
@@ -6890,6 +6891,16 @@ export const newEntrances={
    {...scenario("出力された命令と試した値から何が分かりますか？",differentMachinesShareWork.compiler.choices,[differentMachinesShareWork.compiler.answer],"命令が何個の値に対応し、出力をどう確かめたか見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-compiler"},
    {...scenario("CPUとGPUは何を同時に進められますか？",differentMachinesShareWork.across.choices,[differentMachinesShareWork.across.answer],"別の注文を準備する場所と、最初の注文の集計を始める時刻を見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-across"},
    {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"GPUを使うときは、値の受け渡しも時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
+  ]},
+ 'workshop-read-the-same-tiles-as-number-or-command':{region:'workshop',title:"同じ石板を、数と命令に読み分ける",goal:"計算台に並ぶ命令をたどり、同じビット列を異なる規則で読もう。",person:'lira',
+  endingAlt:"工房の仲間が記憶棚から同じ形の石板を取り出し、命令を読む台と数を量る台で使い分けている。",
+  intro:"古い計算台は、仕事が変わるたびに配線を見直していました。新しい計算台には、数と同じように命令も石板へ入れておけます。石板を読む場所と規則を変え、どんな働きになるかを比べましょう。",
+  lesson:"プログラム内蔵方式では、命令をメモリに置き、CPUがPCの示す場所から読み取ります。数も命令もビット列で表せます。ビット列を数にするか命令にするかは、読み方と使う場所で決まります。",
+  scenarios:[
+   {...scenario("配線で指示する装置と、記憶から命令を読む装置にはどんな違いがありますか？",sameTilesAsNumberOrCommand.machines.choices,[sameTilesAsNumberOrCommand.machines.answer],"Manchester Babyがどこに手順を置いたか見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-machines"},
+   {...scenario("同じ4バイトを命令と数として読んだ結果を説明できますか？",sameTilesAsNumberOrCommand.read.choices,[sameTilesAsNumberOrCommand.read.answer],"命令として読む行と、符号なし整数として読む行を比べます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-read"},
+   {...scenario("三つの命令を実行すると、棚にどの値が保存されますか？",sameTilesAsNumberOrCommand.execute.choices,[sameTilesAsNumberOrCommand.execute.answer],"x5に置いた値をx6の計算で使います。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-execute"},
+   {...scenario("命令を読む場所と数を読む場所を変えるときに、何を確かめますか？",sameTilesAsNumberOrCommand.boundary.choices,[sameTilesAsNumberOrCommand.boundary.answer],"値の並びだけでなく、許可や使う規則も見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-boundary"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
