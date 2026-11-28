@@ -1,3 +1,4 @@
+import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
 import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
 import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
@@ -5313,6 +5314,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-a-clocked-calculation-bench-signal":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"順序回路の動作を選ぶ",success:"合図に合わせて前の値を引き継げました。",run:clockedCalculationBench.signal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-clocked-calculation-bench-compute":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"演算を選ぶ回路を決める",success:"演算結果を切り替えられました。",run:clockedCalculationBench.compute.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-clocked-calculation-bench-trace":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"レジスタ・棚・PCの値を確かめる",success:"命令ごとの変更先を見分けられました。",run:clockedCalculationBench.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-clocked-calculation-bench-verify":{button:'workshop-build-a-clocked-calculation-bench-trial',label:"部品ごとの検査結果を選ぶ",success:"検査に使った条件と分かった範囲を確認しました。",run:clockedCalculationBench.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-circuit-that-follows-the-inputs-adder":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"八つの入力で加算を確かめる",success:"足し算の結果と、次へ渡す値を分けました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.adder.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"選択回路、復号回路、加算を区別する",success:"使う信号に合う回路を選べました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.shapes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-circuit-that-follows-the-inputs-lut":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"ルックアップ表をつないだ働きを選ぶ",success:"二つの表を組み合わせられました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.lut.run,draw:drawNoticeLogicTable},

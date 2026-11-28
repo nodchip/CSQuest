@@ -1,3 +1,4 @@
+import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
 import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
 import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
@@ -6813,6 +6814,16 @@ export const newEntrances={
    {...scenario("二つの信号から一つを選ぶ場合と、番号で一つの灯りを選ぶ場合では何を使いますか？",workshopBuildACircuitThatFollowsTheInputsTrials.shapes.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.shapes.answer],"入力のどれを出力に使うかを見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes"},
    {...scenario("二つの入力表をつなぐと、三つの信号からどんな値を作れますか？",workshopBuildACircuitThatFollowsTheInputsTrials.lut.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.lut.answer],"最初の表の出力を次の表が使います。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-lut"},
    {...scenario("作った加算回路を検査し、合成した後にどんなことが残りますか？",workshopBuildACircuitThatFollowsTheInputsTrials.check.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.check.answer],"すべての入力が合うことと、装置が決められた時間で動くことを分けます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-check"},
+  ]},
+ 'workshop-build-a-clocked-calculation-bench':{region:'workshop',title:"クロックで動く計算台を組む",goal:"部品を選び、命令が進むごとに何が変わるか確かめよう。",person:'lira',
+  endingAlt:"職人と仲間が、工房の計算台で作業レジスタと仕分け棚の灯りを順に確認している。",
+  intro:"計算台には、今の数を覚える場所と、保存した数を後から取り出す棚が必要です。工房の合図で一つずつ命令を進め、計算と保存を確かめましょう。",
+  lesson:"Dフリップフロップはクロックの立上りで入力を取り込み、次の立上りまで値を保持します。いくつか組み合わせたレジスタに値を置き、ALUが計算を行います。CPUはPCが示す命令を読み、命令に応じてレジスタやメモリを更新します。",
+  scenarios:[
+   {...scenario("いつ値を取り込む部品を使いますか？",clockedCalculationBench.signal.choices,[clockedCalculationBench.signal.answer],"入力だけを変えた行と、合図が来た行を比べます。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-signal"},
+   {...scenario("加算とANDをどのように1台で使いますか？",clockedCalculationBench.compute.choices,[clockedCalculationBench.compute.answer],"下4ビットと繰上がりは別の出力です。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-compute"},
+   {...scenario("棚に残る値と、次に実行する命令は何ですか？",clockedCalculationBench.trace.choices,[clockedCalculationBench.trace.answer],"演算、保存、分岐で変える場所を順に見ます。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-trace"},
+   {...scenario("この命令の並びで、構成要素をどう評価しますか？",clockedCalculationBench.verify.choices,[clockedCalculationBench.verify.answer],"同じ最終値でも、途中で違う部品が動くことがあります。"),operationTrial:"fpl-workshop-build-a-clocked-calculation-bench-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

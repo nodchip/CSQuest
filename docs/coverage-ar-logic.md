@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | KA Core | 組合せ論理・順序論理と FPGA | 部分 | 06・37で組合せ回路、265〜267で記憶とカウンター、923で設定可能な LUT の固定模型を操作。実 FPGA と一般の回路比較は未評価。 |
 | 1a | KA Core | 基本的な組合せ回路 | 検証済み | 加算、選択、復号と二つのFPGA型ルックアップ表について、今の入力から出力を決め、全入力を照合する。 |
-| 1b | KA Core | 順序論理の基本要素 | 部分 | 265〜267でフリップフロップ、シフトと同期カウンターを操作。実回路や一般の設計は未評価。 |
+| 1b | KA Core | 順序論理の基本要素 | 検証済み | Dフリップフロップ、同期リセット、シフトレジスタ、カウンターとして働くPCと書き込み先を明示し、決まった立上りの状態を比較。 |
 | 2 | KA Core | 設計支援ツール | 部分 | 929で論理試験・合成・配置配線・検査の固定された流れを操作。実際の設計ツールは実行しない。 |
 | 3 | KA Core | 高位合成 | 部分 | 925で２乗算と加算の依存関係を、乗算器１台・２台の固定模型で割り当てる。実ツールや一般の合成は未評価。 |
 | 3a | KA Core | レジスタ転送表記 | 部分 | 924で A ← B と B ← A を同じ刻で行う模型と順次の上書きを比較。一般の RTL 表記、実記述やタイミング解析は未評価。 |
@@ -27,8 +27,8 @@
 | 1 | KA Core | 真空管から VLSI、大型計算機から大規模構成への発展 | 部分 | 363で真空管・メインフレーム・集積回路・倉庫規模の４例を年代順に比較。発展の全体像と自由な論述は未評価。 |
 | 2 | KA Core | 異種構成要素の内外での並列性と依存関係 | 部分 | 158で２命令の依存、162で SIMD・MIMD を比較。異種構成全体と自由な説明は未評価。 |
 | 3 | KA Core | 並列性と電力消費の関係 | 部分 | 161で１・２・４人の分担と仮定した一定電力・時間・エネルギーを比較。実機、一般の消費と自由な説明は未評価。 |
-| 4 | KA Core | ALU・レジスタ・CPU・メモリの基本要素を設計 | 部分 | 37で加算器を組み、266で固定のレジスタを操作。一般の ALU・CPU・メモリ設計は未評価。 |
-| 5 | KA Core | 簡単なコンピューターの構成要素を評価 | 部分 | 266でシフト動作、73で架空の命令実行を操作。構成要素全体の評価は未対応。 |
+| 4 | KA Core | ALU・レジスタ・CPU・メモリの基本要素を設計 | ゲーム内の代替評価を検証済み | ALUの加算とAND、レジスタ、PC、棚の書き込み先を選び、固定の命令列で接続結果を照合。 |
+| 5 | KA Core | 簡単なコンピューターの構成要素を評価 | ゲーム内の代替評価を検証済み | 別のHDLに対する時系列SAT検査で、加算直前の状態と繰上がり、保存と分岐の後のPC、作業レジスタ、棚2の値を確認。 |
 | 6 | KA Core | パイプラインのタイミングとデータ依存を分析 | 部分 | 158で２命令の依存・待機・転送を比較。一般のハザードと実機は未評価。 |
 
 `tests/shift-register.test.js`、`tests/two-bit-counter.test.js`、`tests/gate-delay.test.js`、`tests/instruction-pipeline.test.js`、`tests/parallel-energy.test.js` 等は固定模型の一部を検査する。前提・出典は[既存の調査](ar-logic.md)を参照。未照合は未実装の証拠ではない。
@@ -48,3 +48,5 @@
 依頼363の追加記録は [Computer History Museum の ENIAC](https://www.computerhistory.org/tdih/may/17/)、[IBM System/360](https://www.ibm.com/history/system-360)、[Intel 386](https://timeline.intel.com/1985/raising-the-bar-with-the-386)、[Barroso・Hölzle の倉庫規模計算機](https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines/)を参照。真空管、互換性を持つ大型機群、高集積プロセッサー、多数の計算機の協調を４例で区別する。唯一の発展経路や歴史全体ではなく、自由な論述は評価しない。`tests/computing-history.test.js` は順序・誤答・旧記録を検査する。
 
 操作、検証、評価の範囲は[今届いた信号から、計算台の灯りをつける](workshop-build-a-circuit-that-follows-the-inputs-audit.md)を参照。
+
+操作、検証、評価の範囲は[クロックで動く計算台を組む](workshop-build-a-clocked-calculation-bench-audit.md)を参照。
