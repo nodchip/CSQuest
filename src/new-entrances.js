@@ -1,3 +1,4 @@
+import {verifyDocumentationAndInstructionalArtifacts} from "./workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it.js";
 import {asyncAndConcurrentMessageTestPlan} from "./workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates.js";
 import {monotonicTimingForBenchmarks} from "./workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.js";
 import {pairedBenchmarkConfidenceInterval} from "./workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark.js";
@@ -13509,6 +13510,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの知らせが来る順と欠け方を、どんな表にしますか？",asyncAndConcurrentMessageTestPlan.observe.choices,[asyncAndConcurrentMessageTestPlan.observe.answer],"試験に組み合わせる作業"),operationTrial:"fpl-workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates-observe"},
    {...scenario("同じ失敗を再試験するため、どんな入力と実行の条件を決めますか？",asyncAndConcurrentMessageTestPlan.review.choices,[asyncAndConcurrentMessageTestPlan.review.answer],"再試験できる資料"),operationTrial:"fpl-workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates-review"},
+  ]},
+ 'workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it':{region:'workshop',title:"船の手引きを実際の案内と照らし、初めての人が使えるか確認しよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は、画面で船を予約する方法を書きました。画面と違う言葉がないか、手引きだけで目的を果たせるかを試します。",
+  intro:"工房は、画面で船を予約する方法を書きました。画面と違う言葉がないか、手引きだけで目的を果たせるかを試します。",
+  lesson:"コード以外の成果物でも、使った版、用語、根拠、手順と実際の動作を照合します。利用する人に試してもらうと、書いてあることから作業や学習の目的を達成できるか確かめられます。",
+  scenarios:[
+   {...scenario("手引きの順、名前、結果をどう検証しますか？",verifyDocumentationAndInstructionalArtifacts.observe.choices,[verifyDocumentationAndInstructionalArtifacts.observe.answer],"文書と動作を照合する箇所"),operationTrial:"fpl-workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it-observe"},
+   {...scenario("手引きや教材が目的に合うか、どのように使って確かめますか？",verifyDocumentationAndInstructionalArtifacts.review.choices,[verifyDocumentationAndInstructionalArtifacts.review.answer],"教材が目的に合うか"),operationTrial:"fpl-workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

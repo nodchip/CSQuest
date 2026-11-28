@@ -3063,7 +3063,7 @@ SE-Validation:トピック:Non-core:12f-ii,SE,SE-Validation,トピック,Non-cor
 SE-Validation:トピック:Non-core:12g,SE,SE-Validation,トピック,Non-core,12g,分析と図示,検証済み,実ブラウザーの８回×２方式、同じ軸、表と中央値を照合,coverage-se-validation.md,58,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:12h,SE,SE-Validation,トピック,Non-core,12h,時間測定の手法,検証済み,実performance.nowを前提に、単調性、束ねた測定、順と準備を扱う,coverage-se-validation.md,59,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:13,SE,SE-Validation,トピック,Non-core,13,非同期・並行・並列システムの試験,検証済み,固定した順、重複、欠ける場合、制御した試験と反復を比較,coverage-se-validation.md,60,原典照合結果は監査記録参照
-SE-Validation:トピック:Non-core:14,SE,SE-Validation,トピック,Non-core,14,コード以外の成果物の検証,部分,1098で手順書と薬棚模型を照合し、順序・名称・在庫切れの説明を修正。実文書、教育資料や一般の検証は未評価。,coverage-se-validation.md,61,原典照合結果は監査記録参照
+SE-Validation:トピック:Non-core:14,SE,SE-Validation,トピック,Non-core,14,コード以外の成果物の検証,検証済み,手引きの表示名・手順・例外と実際の結果、利用目的を照合,coverage-se-validation.md,61,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:1,SE,SE-Validation,学習成果,CS Core,1,試験の重要性を説明,ゲーム内の代替評価を検証済み,既存機能に影響する変更と、新しい動作の回帰防止を選ぶ,coverage-se-validation.md,81,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:2,SE,SE-Validation,学習成果,CS Core,2,検証と妥当性確認を区別,ゲーム内の代替評価を検証済み,同じ版で仕様の合格と利用目的の未達が共存する理由を選ぶ,coverage-se-validation.md,82,原典照合結果は監査記録参照
 SE-Validation:学習成果:CS Core:3,SE,SE-Validation,学習成果,CS Core,3,試験の異なる目的を説明,ゲーム内の代替評価を検証済み,５つの異なる観測と基準を分類し根拠を選ぶ,coverage-se-validation.md,83,原典照合結果は監査記録参照
@@ -3094,7 +3094,7 @@ SE-Validation:学習成果:Non-core:27,SE,SE-Validation,学習成果,Non-core,27
 SE-Validation:学習成果:Non-core:28,SE,SE-Validation,学習成果,Non-core,28,指標選択、ベンチマーク実行、分析・可視化,ゲーム内の代替評価を検証済み,固定の２方式を起動し、性能指標、実行、中央値、時刻図を選択・検証,coverage-se-validation.md,108,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:29,SE,SE-Validation,学習成果,Non-core,29,非同期・並列・並行ソフトウェアの試験技法と課題を説明,ゲーム内の代替評価を検証済み,順、欠落、タイミング、条件の再現と有限性を判断,coverage-se-validation.md,109,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:30,SE,SE-Validation,学習成果,Non-core,30,非同期・並列・並行コードの試験計画を作成,ゲーム内の代替評価を検証済み,２メッセージの状態と入力を固定し、６ケースと期待・未実施を選ぶ,coverage-se-validation.md,110,原典照合結果は監査記録参照
-SE-Validation:学習成果:Non-core:31,SE,SE-Validation,学習成果,Non-core,31,非コード成果物の検証手法を説明,部分,1098で案内を装置と照合し、実際の利用者確認の必要性を考える。一般の手法と自由な説明は未評価。,coverage-se-validation.md,111,原典照合結果は監査記録参照
+SE-Validation:学習成果:Non-core:31,SE,SE-Validation,学習成果,Non-core,31,非コード成果物の検証手法を説明,ゲーム内の代替評価を検証済み,文書・教材の照合、使う人の作業、版の再確認を分類,coverage-se-validation.md,111,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:1,SEC,SEC-Coding,トピック,CS Core,1,よくある脆弱性と弱点,部分,82・524・528・578で注入、入力境界、表示、容量の固定例。脆弱性全般は未評価。,coverage-sec-coding.md,9,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:2,SEC,SEC-Coding,トピック,CS Core,2,SQL 等へのインジェクション,部分,82で連結と値のパラメータ化を比較。別の文脈や実アプリは未評価。,coverage-sec-coding.md,10,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:3,SEC,SEC-Coding,トピック,CS Core,3,XSS と緩和,部分,528で HTML 解釈と文字表示、1136でリンク先の URL 解析と許可方針を比較。他の属性・文脈や実アプリは未評価。,coverage-sec-coding.md,11,原典照合結果は監査記録参照
