@@ -3732,8 +3732,8 @@ SPD-SEP/Game:トピック:Non-core:2b,SPD,SPD-SEP/Game,トピック,Non-core,2b,
 SPD-SEP/Game:トピック:Non-core:3a,SPD,SPD-SEP/Game,トピック,Non-core,3a,プレイ時の上半身のけがと緩和,検証済み,繰返し、届きにくさ、姿勢や休みの設計で負担を減らす,coverage-spd-sep-game.md,13,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3b,SPD,SPD-SEP/Game,トピック,Non-core,3b,イベント・製造における火災、電気などのリスク評価,検証済み,起因、程度、影響を受ける人、対策の後に残る危険を区別,coverage-spd-sep-game.md,14,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3c,SPD,SPD-SEP/Game,トピック,Non-core,3c,遊ぶ動機、ゲーム心理と精神的健康,検証済み,挑戦・交流・気分転換と、失いたくない圧力や生活の負担を区別,coverage-spd-sep-game.md,15,原典照合結果は監査記録参照
-SPD-SEP/Game:トピック:Non-core:4a,SPD,SPD-SEP/Game,トピック,Non-core,4a,機器の材料・製造・使用・再利用と持続可能性,未照合,対応例を要照合。,coverage-spd-sep-game.md,16,原典照合結果は監査記録参照
-SPD-SEP/Game:トピック:Non-core:4b,SPD,SPD-SEP/Game,トピック,Non-core,4b,調達網での強制労働、労働条件、認証と支援,未照合,対応例を要照合。,coverage-spd-sep-game.md,17,原典照合結果は監査記録参照
+SPD-SEP/Game:トピック:Non-core:4a,SPD,SPD-SEP/Game,トピック,Non-core,4a,機器の材料・製造・使用・再利用と持続可能性,検証済み,原材料・製造・使用電力・修理・回収を使う年数や台数を揃えて比較,coverage-spd-sep-game.md,16,原典照合結果は監査記録参照
+SPD-SEP/Game:トピック:Non-core:4b,SPD,SPD-SEP/Game,トピック,Non-core,4b,調達網での強制労働、労働条件、認証と支援,検証済み,採用費、移動の自由、苦情と是正を調達網の範囲や証拠と照合,coverage-spd-sep-game.md,17,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:5a,SPD,SPD-SEP/Game,トピック,Non-core,5a,表象、包摂、ステレオタイプとメディアリテラシー,未照合,対応例を要照合。,coverage-spd-sep-game.md,18,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:5b,SPD,SPD-SEP/Game,トピック,Non-core,5b,業界の平等、職業経験、社会的流動性,未照合,対応例を要照合。,coverage-spd-sep-game.md,19,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:1,SPD,SPD-SEP/Game,学習成果,Non-core,1,制作者の知的財産の保護,ゲーム内の代替評価を検証済み,素材ごとの契約や作業記録、表示・利用範囲、争いが出た場合の連絡と確認を選ぶ,coverage-spd-sep-game.md,25,原典照合結果は監査記録参照
@@ -3745,7 +3745,7 @@ SPD-SEP/Game:学習成果:Non-core:6,SPD,SPD-SEP/Game,学習成果,Non-core,6,�
 SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LAN イベントの火災リスク低減策,ゲーム内の代替評価を検証済み,避難路・電源・機器点検、責任者、受付の前に危険を解消する手順を選ぶ,coverage-spd-sep-game.md,31,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:8,SPD,SPD-SEP/Game,学習成果,Non-core,8,啓発ゲームのゲーミフィケーション設計,未照合,対応例を要照合。,coverage-spd-sep-game.md,32,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:9,SPD,SPD-SEP/Game,学習成果,Non-core,9,採用方針や支援と社会的流動性,未照合,対応例を要照合。,coverage-spd-sep-game.md,33,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:10,SPD,SPD-SEP/Game,学習成果,Non-core,10,ゲーム機製造業者の適切性の評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,34,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:10,SPD,SPD-SEP/Game,学習成果,Non-core,10,ゲーム機製造業者の適切性の評価,ゲーム内の代替評価を検証済み,同じ使い方のライフサイクルと労働の証拠、改善の監視を調達の判断に結びつける,coverage-spd-sep-game.md,34,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:11,SPD,SPD-SEP/Game,学習成果,Non-core,11,ゲーム開発ツールのオープンソースライセンス比較,ゲーム内の代替評価を検証済み,MITとGPL-3.0で改変したライブラリーを組み込んで配布する場合の主要条件を比較,coverage-spd-sep-game.md,35,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:12,SPD,SPD-SEP/Game,学習成果,Non-core,12,聴覚に障害のある人のアクセスを改善する UI,ゲーム内の代替評価を検証済み,重要な鐘を時点・方向・意味の分かる文字や図にし、音なしで同じ用事を検査,coverage-spd-sep-game.md,36,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:13,SPD,SPD-SEP/Game,学習成果,Non-core,13,ゲームの依存性についての議論,ゲーム内の代替評価を検証済み,時間の長さだけで判断せず、制御、日常への影響、必要な資料と支援への案内を比較,coverage-spd-sep-game.md,37,原典照合結果は監査記録参照

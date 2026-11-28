@@ -1,3 +1,4 @@
+import {assessGameDeviceSuppliers} from "./workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase.js";
 import {evaluatePlayMotivation} from "./workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone.js";
 import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
 import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
@@ -15405,6 +15406,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("遊びたい理由を保ちながら、やめたい時にもやめられる設計はどれですか？",evaluatePlayMotivation.observe.choices,[evaluatePlayMotivation.observe.answer],"続ける気持ちの違い"),operationTrial:"fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-observe"},
    {...scenario("二人が同じ時間だけ遊びました。一人は困ることがなく、もう一人は止めにくくて日常の用事を繰り返し妨げています。記録だけから何が言えますか？",evaluatePlayMotivation.review.choices,[evaluatePlayMotivation.review.answer],"プレイ時間以外の資料"),operationTrial:"fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-review"},
+  ]},
+ 'workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase':{region:'workshop',title:"遊びの道具を長く使い、作る人の仕事も確かめよう",goal:"使う期間と修理、電力、引き取り、材料と仕事の記録を比べます。",person:'lira',
+  endingAlt:"工房は遊び台を50台そろえます。安い機器は壊れたら交換する契約です。別の機器は部品を替えられますが、材料と製造所の確認も必要です。",
+  intro:"工房は遊び台を50台そろえます。安い機器は壊れたら交換する契約です。別の機器は部品を替えられますが、材料と製造所の確認も必要です。",
+  lesson:"機器の持続可能性は材料から修理・回収までの負担で比較できます。調達では、認証が確認した範囲と実際の作業場所を照合し、働く人が安全に相談でき、問題を是正できることを確認します。",
+  scenarios:[
+   {...scenario("３年使う間に一部が壊れます。初回の値段以外に何を比べますか？",assessGameDeviceSuppliers.observe.choices,[assessGameDeviceSuppliers.observe.answer],"３年使うとき"),operationTrial:"fpl-workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase-observe"},
+   {...scenario("候補の会社は認証を示しましたが、契約先の工場が含まれるか分かりません。どうしますか？",assessGameDeviceSuppliers.review.choices,[assessGameDeviceSuppliers.review.answer],"働く人に関わる資料"),operationTrial:"fpl-workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
