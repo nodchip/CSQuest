@@ -1759,14 +1759,14 @@ GIT-Modeling:トピック:KA Core:3b,GIT,GIT-Modeling,トピック,KA Core,3b,�
 GIT-Modeling:トピック:KA Core:3c,GIT,GIT-Modeling,トピック,KA Core,3c,疎なボリューム,検証済み,密と階層を比較し、既定の背景と負担、OpenVDB の考え方を判断,coverage-git-modeling.md,19,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:3d,GIT,GIT-Modeling,トピック,KA Core,3d,CSG 表現,検証済み,立方体と球の和、共通、差を標本の集合と式で比較,coverage-git-modeling.md,20,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:4,GIT,GIT-Modeling,トピック,KA Core,4,手続き的な表現とモデル,部分,1175で有限段の曲線と枝分かれ。一般の手続き的な形状は未評価。,coverage-git-modeling.md,21,原典照合結果は監査記録参照・親子重複候補
-GIT-Modeling:トピック:KA Core:4a,GIT,GIT-Modeling,トピック,KA Core,4a,フラクタルの手続き表現,部分,1175でコッホ曲線の有限近似を３世代生成。一般のフラクタルと極限は未評価。,coverage-git-modeling.md,22,原典照合結果は監査記録参照
-GIT-Modeling:トピック:KA Core:4b,GIT,GIT-Modeling,トピック,KA Core,4b,L システム,部分,845の枝分かれを再利用し、1175で２つの並列書き換えと描画・枝の状態保存を比較。一般の文法・３次元や確率的な成長は未評価。,coverage-git-modeling.md,23,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:4a,GIT,GIT-Modeling,トピック,KA Core,4a,フラクタルの手続き表現,検証済み,置換で増えるコッホ曲線の本数と長さを計算,coverage-git-modeling.md,22,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:4b,GIT,GIT-Modeling,トピック,KA Core,4b,L システム,検証済み,並行書き換えと、描画の括弧で位置・向きを保存して戻す処理を選ぶ,coverage-git-modeling.md,23,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:5,GIT,GIT-Modeling,トピック,KA Core,5,多重解像度モデリング,部分,1179で手前と奥の詳細度と三角形数の固定例を比較。形状データの生成・保存や一般的な多重解像度表現は未評価。,coverage-git-modeling.md,24,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:6,GIT,GIT-Modeling,トピック,KA Core,6,走査・写真測量などからの復元,未照合,実データからの３次元形状復元は未確認。,coverage-git-modeling.md,25,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:1,GIT,GIT-Modeling,学習成果,KA Core,1,陰的・パラメトリックな曲線・曲面の比較,ゲーム内の代替評価を検証済み,曲線と曲面を両表現で読み、生成と点検に使い分ける,coverage-git-modeling.md,31,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:2,GIT,GIT-Modeling,学習成果,KA Core,2,曲面分割による多面体モデルの作成,ゲーム内の代替評価を検証済み,六つの面から三角形、共有頂点・辺と外向き法線を固定選択で組み立てる,coverage-git-modeling.md,32,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:3,GIT,GIT-Modeling,学習成果,KA Core,3,陰的曲面からメッシュを作成,ゲーム内の代替評価を検証済み,四面体の辺から交点を補い、一つの三角形と隣接セルの共有を組み立てる代替,coverage-git-modeling.md,33,原典照合結果は監査記録参照
-GIT-Modeling:学習成果:KA Core:4,GIT,GIT-Modeling,学習成果,KA Core,4,手続き的手法でフラクタルや地形を作成,部分,1175で規則を選んでコッホ曲線の有限近似を生成。実ツール・一般の形・地形は未評価。,coverage-git-modeling.md,34,原典照合結果は監査記録参照
+GIT-Modeling:学習成果:KA Core:4,GIT,GIT-Modeling,学習成果,KA Core,4,手続き的手法でフラクタルや地形を作成,ゲーム内の代替評価を検証済み,線の置換と世代、枝の書き換えの結果を固定操作で作る代替,coverage-git-modeling.md,34,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:5,GIT,GIT-Modeling,学習成果,KA Core,5,レーザー走査点からメッシュを作成,未照合,実走査点からの再構成は未確認。,coverage-git-modeling.md,35,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:6,GIT,GIT-Modeling,学習成果,KA Core,6,基本立体による CSG モデルを作成,ゲーム内の代替評価を検証済み,基本立体の内外から三つの合成と対応する符号式を選ぶ代替,coverage-git-modeling.md,36,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:7,GIT,GIT-Modeling,学習成果,KA Core,7,方式の時間・空間計算量と画像品質を比較,未照合,異なるモデリング方式の一般的な費用・品質比較は未確認。,coverage-git-modeling.md,37,原典照合結果は監査記録参照

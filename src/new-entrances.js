@@ -1,3 +1,4 @@
+import {WorkshopProceduralForms} from "./workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system.js";
 import {WorkshopSignedConstructive} from "./workshop-classify-points-by-signed-distance-and-combine-solid-shapes.js";
 import {WorkshopSparseVolumes} from "./workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy.js";
 import {WorkshopParametricAndImplicit} from "./workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation.js";
@@ -11108,6 +11109,15 @@ export const newEntrances={
    {...scenario("球の内側・表面・外側で距離の符号はどうなりますか？",WorkshopSignedConstructive.distance.choices,[WorkshopSignedConstructive.distance.answer],"球の表面からの距離を符号で表す"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-distance"},
    {...scenario("二つの立体で三つの組み合わせを作ると、どの点が残りますか？",WorkshopSignedConstructive.sets.choices,[WorkshopSignedConstructive.sets.answer],"立方体と球を組み合わせる"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-sets"},
    {...scenario("値の符号で組み合わせるとき、何を確かめますか？",WorkshopSignedConstructive.combine.choices,[WorkshopSignedConstructive.combine.answer],"二つの場の符号で新しい形を作る"),operationTrial:"fpl-workshop-classify-points-by-signed-distance-and-combine-solid-shapes-combine"},
+  ]},
+ 'workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system':{region:'workshop',title:"簡単な規則を繰り返し、細かい曲線と枝を作った",goal:"線を置き換えて本数を求め、Lシステムの書き換えと枝を描く順を選んでください。",person:'lira',
+  endingAlt:"繰り返しでできた曲線と枝分かれを、庭の設計図で確かめる見習い",
+  intro:"庭に細かな曲線の道と、枝の分かれる木の形を作ります。似た部分を少ない規則から増やしていきます。",
+  lesson:"手続き的な形は、少ない規則を繰り返して細部を作れます。フラクタルの有限近似は世代ごとに細かくなり、Lシステムでは印を書き換え、位置と向きの保存を使って枝を描けます。",
+  scenarios:[
+   {...scenario("二回置き換えると本数と長さはどうなりますか？",WorkshopProceduralForms.koch.choices,[WorkshopProceduralForms.koch.answer],"一本の線を四本の新しい線に置き換える"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-koch"},
+   {...scenario("枝を描くには、いつ書き換え、どこへ戻りますか？",WorkshopProceduralForms.grammar.choices,[WorkshopProceduralForms.grammar.answer],"書き換えで枝を作る"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-grammar"},
+   {...scenario("１世代目にどんな幹と枝ができますか？",WorkshopProceduralForms.build.choices,[WorkshopProceduralForms.build.answer],"最初の世代の幹と枝を作る"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-build"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
