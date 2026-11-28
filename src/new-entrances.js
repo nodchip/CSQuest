@@ -1,3 +1,4 @@
+import {compareMergeAndRebaseHistory} from "./workshop-compare-git-merge-and-rebase-with-the-same-final-tree.js";
 import {branchingAndRepositoryModels} from "./workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work.js";
 import {versionedRecipeBuildReproducibility} from "./workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs.js";
 import {teamModeRiskAndRecoveryPlan} from "./workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams.js";
@@ -12798,6 +12799,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("中央に置く履歴と、手元にも履歴を持つ方式では何が違いますか？",branchingAndRepositoryModels.observe.choices,[branchingAndRepositoryModels.observe.answer],"版管理の二つの方式"),operationTrial:"fpl-workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-observe"},
    {...scenario("本流を進めながら公開済み版を直すには、どの枝で何をしますか？",branchingAndRepositoryModels.review.choices,[branchingAndRepositoryModels.review.answer],"開発と公開済みの保守"),operationTrial:"fpl-workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-review"},
+  ]},
+ 'workshop-compare-git-merge-and-rebase-with-the-same-final-tree':{region:'workshop',title:"出来上がった案内が同じでも、マージとリベースで履歴がどう違うか調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
+  intro:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
+  lesson:"マージとリベースは変更を合わせる方法ですが、履歴の親とコミットの識別子が異なります。マージで二つの流れを結ぶ方法と、未共有の変更を別の基点へ作り直す方法を、共有と方針に合わせて選びます。結果は試験します。",
+  scenarios:[
+   {...scenario("二つの方法で、ファイルと履歴はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"実Gitで二通りを試した結果"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
+   {...scenario("手元だけの作業と共有済みの作業では、何を確かめて選びますか？",compareMergeAndRebaseHistory.review.choices,[compareMergeAndRebaseHistory.review.answer],"どの履歴を使うか"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
