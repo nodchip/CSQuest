@@ -1,3 +1,4 @@
+import {WorkshopBidirectionalTransport} from "./workshop-connect-light-and-camera-subpaths-and-weight-shared-routes.js";
 import {WorkshopPhotonDensity} from "./workshop-record-photon-hits-and-compare-two-gather-radii.js";
 import {WorkshopPathSampleProperties} from "./workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees.js";
 import {WorkshopLaserReconstruction} from "./workshop-build-a-small-surface-from-real-laser-scan-points.js";
@@ -11158,6 +11159,15 @@ export const newEntrances={
    {...scenario("光を先にどこからたどって記録しますか？",WorkshopPhotonDensity.record.choices,[WorkshopPhotonDensity.record.answer],"光が届いた場所を先に記録する"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-record"},
    {...scenario("半径１と２で見積もる密度はいくつですか？",WorkshopPhotonDensity.density.choices,[WorkshopPhotonDensity.density.answer],"観察点の近くで、光を受けた密度を見積もる"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-density"},
    {...scenario("細かさとばらつきを調べるには何を変えますか？",WorkshopPhotonDensity.radius.choices,[WorkshopPhotonDensity.radius.answer],"細い明かりの跡を見たい"),operationTrial:"fpl-workshop-record-photon-hits-and-compare-two-gather-radii-radius"},
+  ]},
+ 'workshop-connect-light-and-camera-subpaths-and-weight-shared-routes':{region:'workshop',title:"見る側と光の側の道をつなぎ、同じ光を数え直した",goal:"二つの経路を結べるか確かめ、同じ光路を作れる場合の重みを求めてください。",person:'lira',
+  endingAlt:"観測者と灯から伸ばした光の筋を途中で結んで確認する工房",
+  intro:"小さな灯からの光が、壁の後ろへ回り込んでいます。工房では見る側と灯の側の両方から経路を探します。",
+  lesson:"双方向パストレーシングは、カメラと光源から作った部分経路をつなぎます。様々な方法で同じ道を作るときは、確率密度を使った重みで寄与を組み合わせます。",
+  scenarios:[
+   {...scenario("部分経路をどのようにつなげますか？",WorkshopBidirectionalTransport.join.choices,[WorkshopBidirectionalTransport.join.answer],"二つの側から経路を作る"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-join"},
+   {...scenario("同じ光路を二種類で作れるとき、重みはどうなりますか？",WorkshopBidirectionalTransport.weights.choices,[WorkshopBidirectionalTransport.weights.answer],"同じ光路を作れる二つの方法"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-weights"},
+   {...scenario("両方法を使う利点をどう比較しますか？",WorkshopBidirectionalTransport.check.choices,[WorkshopBidirectionalTransport.check.answer],"光源を直接見つけにくい場所"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
