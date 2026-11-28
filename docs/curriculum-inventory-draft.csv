@@ -1785,7 +1785,7 @@ GIT-Physical:トピック:KA Core:3,GIT,GIT-Physical,トピック,KA Core,3,モ�
 GIT-Physical:トピック:KA Core:3a,GIT,GIT-Physical,トピック,KA Core,3a,ネットワーク接続,部分,10 の消失と再送の模型。物理機器とネットワークの接続は未評価。,coverage-git-physical.md,21,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:3b,GIT,GIT-Physical,トピック,KA Core,3b,無線通信,未照合,実際の IoT 通信方式の比較・接続は未確認。,coverage-git-physical.md,22,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:1,GIT,GIT-Physical,学習成果,KA Core,1,スイッチ・ボタンから LED を点灯,ゲーム内の代替評価を検証済み,画面のスイッチを制御部につなぎ、押す・離す時の入力と点灯を操作して確かめる,coverage-git-physical.md,28,原典照合結果は監査記録参照
-GIT-Physical:学習成果:KA Core:2,GIT,GIT-Physical,学習成果,KA Core,2,センサーに応じてサーボを動かすシステムを作る,部分,219 の固定模型で読取り・目標・動作を操作。実機の構築は未評価。,coverage-git-physical.md,29,原典照合結果は監査記録参照
+GIT-Physical:学習成果:KA Core:2,GIT,GIT-Physical,学習成果,KA Core,2,センサーに応じてサーボを動かすシステムを作る,ゲーム内の代替評価を検証済み,標本・変換・目標の送信・回転・位置確認・無効時の処理を選ぶ,coverage-git-physical.md,29,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:3,GIT,GIT-Physical,学習成果,KA Core,3,光センサーに反応する回路とマイコンのコード,ゲーム内の代替評価を検証済み,固定の回路で電圧を計算し、マイコンの読取りと表示への変換を選ぶ,coverage-git-physical.md,30,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:4,GIT,GIT-Physical,学習成果,KA Core,4,可変抵抗を読む回路とプログラム,ゲーム内の代替評価を検証済み,固定の回路で端子の電圧と10ビットの読み取りを求め、校正と範囲外の扱いを選ぶ,coverage-git-physical.md,31,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:5,GIT,GIT-Physical,学習成果,KA Core,5,CAD で３次元の形を作成,未照合,実 CAD における３次元形状の作成は未評価。,coverage-git-physical.md,32,原典照合結果は監査記録参照・親子重複候補

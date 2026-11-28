@@ -1,3 +1,4 @@
+import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
 import {ledSwitchCircuit} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
 import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
 import {lightSensorSignalChain} from "./workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness.js";
@@ -11858,6 +11859,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("試作の配線とボタンを操作できます。入力が低いときに点ける規則を選びます。",ledSwitchCircuit.switch.choices,[ledSwitchCircuit.switch.answer],"試作の入力は、押していないときに高くなるようにする"),operationTrial:"fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-switch"},
    {...scenario("LEDにどれだけ電流が流れますか。ほかの負荷も動かす場合は何を確かめますか？",ledSwitchCircuit.drive.choices,[ledSwitchCircuit.drive.answer],"出力の先につないだ部品に対して、必要なものを選ぶ"),operationTrial:"fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-drive"},
+  ]},
+ 'workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target':{region:'workshop',title:"センサーの値で旗を回し、目標へ着いたか確かめよう",goal:"センサーの数を角度に換算し、旗が動いて目標に着く過程を計算します。",person:'lira',
+  endingAlt:"センサーで風見の目標を決め、少しずつ回る旗を調べる工房",
+  intro:"旗は部屋の明るさを示す向きへ回ります。角度を指定したときの記録と、旗の実際の向きを分けて調べます。",
+  lesson:"センサーからアクチュエーターへ値を渡すには、読み取った値が有効か確かめ、使える範囲を動作の範囲に割り当てます。サーボに向きの指示を出しただけでは、その角度に着いたとは分かりません。動作を観測できる場合は、目標や動く位置と時間を別々に比べます。",
+  scenarios:[
+   {...scenario("50を読むと角度の目標はいくつですか。信号が無効ならどう扱いますか？",servoBridgeSample.target.choices,[servoBridgeSample.target.answer],"センサーの値20〜80を旗の目標0〜120°へ変換する"),operationTrial:"fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-target"},
+   {...scenario("旗が30°で目標が120°です。一回の更新で実際に向く角度はいくつですか？",servoBridgeSample.movement.choices,[servoBridgeSample.movement.answer],"旗はまだ30°。80を読んだあとに一回進める"),operationTrial:"fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-movement"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
