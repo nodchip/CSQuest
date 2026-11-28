@@ -1,3 +1,4 @@
+import {gameCollisionAndSimulationLoop} from "./workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid.js";
 import {gamePipelineAndTiming} from "./workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading.js";
 import {gameCpuGpuArchitecture} from "./workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path.js";
 import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
@@ -14999,6 +15000,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("珠の位置を更新した後、画面へ描く流れはどれですか？",gamePipelineAndTiming.observe.choices,[gamePipelineAndTiming.observe.answer],"画面の点を決める順"),operationTrial:"fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-observe"},
    {...scenario("同じ珠を描くとき、画面を小さい区画へ分ける構成の目的は何ですか？",gamePipelineAndTiming.review.choices,[gamePipelineAndTiming.review.answer],"描画を行う場所"),operationTrial:"fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-review"},
+  ]},
+ 'workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid':{region:'workshop',title:"画面を描く回数が変わっても、衝突する場所を同じように調べよう",goal:"同じ入力で同じ結果を得ながら、少ない組だけを詳しく調べる仕組みを選びます。",person:'lira',
+  endingAlt:"工房の遊びでは、たくさんの札が動きます。物理の時を進める順、衝突を調べる相手、画面に描く範囲を決めます。",
+  intro:"工房の遊びでは、たくさんの札が動きます。物理の時を進める順、衝突を調べる相手、画面に描く範囲を決めます。",
+  lesson:"ゲームループでは遊びの状態と描画の頻度を分けます。衝突の候補を空間で絞り、境界を含めて実際の重なりを検査し、衝突後の動きは別に確かめます。",
+  scenarios:[
+   {...scenario("画面をゆっくり描く時も、珠の動きを比較できるようにどうしますか？",gameCollisionAndSimulationLoop.observe.choices,[gameCollisionAndSimulationLoop.observe.answer],"遊びと表示の更新"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-observe"},
+   {...scenario("合計2,048個の札はすべて一つの区画に収まり、一つの区画に２個ずつで置かれました。何を確認しましたか？",gameCollisionAndSimulationLoop.review.choices,[gameCollisionAndSimulationLoop.review.answer],"同じ札で比較した候補"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-review"},
+   {...scenario("札がぶつかった後に離れる確かさは、どこで確認しますか？",gameCollisionAndSimulationLoop.apply.choices,[gameCollisionAndSimulationLoop.apply.answer],"見つけることと処理すること"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
