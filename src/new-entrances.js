@@ -1,3 +1,4 @@
+import {arduinoModelMazeRoute} from "./workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked.js";
 import {robotDynamicsLoadComparison} from "./workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads.js";
 import {twoLinkRobotKinematics} from "./workshop-compute-the-end-of-a-two-link-arm-and-find-two-ways-to-reach-it.js";
 import {robotSimulationAndHardwareConnections} from "./workshop-connect-the-same-cart-planner-to-a-simulator-and-an-instrumented-model.js";
@@ -14765,6 +14766,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("正味の力が６Nのままなら、２kgと３kgの加速度はいくつですか？",robotDynamicsLoadComparison.observe.choices,[robotDynamicsLoadComparison.observe.answer],"力と加速度の模型"),operationTrial:"fpl-workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads-observe"},
    {...scenario("実際の机で、予定より進まなかったときには何を調べますか？",robotDynamicsLoadComparison.review.choices,[robotDynamicsLoadComparison.review.answer],"凡その模型と実際の動き"),operationTrial:"fpl-workshop-compare-how-the-same-force-accelerates-two-different-model-cart-loads-review"},
+  ]},
+ 'workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked':{region:'workshop',title:"小さな車の迷路を調べ、道がなければ止まろう",goal:"出発と到着、通れないマスを設定し、道順と停止の条件を確認します。",person:'lira',
+  endingAlt:"小さな車は、四方向の隣のマスへ進む模型です。壁のない道だけを通ります。通路の途中に新しい障害物が置かれることもあります。",
+  intro:"小さな車は、四方向の隣のマスへ進む模型です。壁のない道だけを通ります。通路の途中に新しい障害物が置かれることもあります。",
+  lesson:"迷路では通れるマスと次の移動を決め、経路を探します。観測で通路が変わったら探し直し、道がなければ進まないようにします。",
+  scenarios:[
+   {...scenario("観測と計算と車の動きをどうつなぎますか？",arduinoModelMazeRoute.observe.choices,[arduinoModelMazeRoute.observe.answer],"模型の仕事"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-observe"},
+   {...scenario("模型で、通路の(3,3)がふさがった場合、どんな結果でしたか？",arduinoModelMazeRoute.review.choices,[arduinoModelMazeRoute.review.answer],"実際に探索した結果"),operationTrial:"fpl-workshop-plan-a-route-for-a-model-arduino-cart-and-stop-when-the-way-is-blocked-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
