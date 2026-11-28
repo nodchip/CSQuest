@@ -124,7 +124,7 @@ AI-ML:トピック:CS Core:1c,AI,AI-ML,トピック,CS Core,1c,教師なし学�
 AI-ML:トピック:CS Core:1c.i,AI,AI-ML,トピック,CS Core,1c.i,クラスタリング,検証済み,種名を使わずに測定値で組を作り、目的に合う個数と後から照合した種名の違いを確かめる。[検証記録](observatory-cluster-map-audit.md),coverage-ai-ml.md,17,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:2,AI,AI-ML,トピック,CS Core,2,学習方法の限界、誤りの原因,部分,依頼495で出所不明の学習札と入力変更、554で実測 Iris の未学習の種類と距離による保留を比較。他の手法と一般の限界は未対応,coverage-ai-ml.md,18,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:CS Core:2a,AI,AI-ML,トピック,CS Core,2a,万能の学習法がないことと表現設計の影響,検証済み,同じ手本を保つ未観測の正解を全列挙し、一様なときの平均と偏りがあるときの差を比較する。[検証記録](observatory-feature-basis-audit.md),coverage-ai-ml.md,19,原典照合結果は監査記録参照
-AI-ML:トピック:CS Core:2b,AI,AI-ML,トピック,CS Core,2b,誤りの原因と決定不能性,部分,898で特徴と分類誤り、899で全入力の性質を停止問題から帰着して比較。一般の誤り原因・学習モデルの検証・自由な証明は未評価。,coverage-ai-ml.md,20,原典照合結果は監査記録参照
+AI-ML:トピック:CS Core:2b,AI,AI-ML,トピック,CS Core,2b,誤りの原因と決定不能性,検証済み,観測や分布による誤りと、任意入力の停止判定が不可能な場合を区別,coverage-ai-ml.md,20,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:3,AI,AI-ML,トピック,CS Core,3,単純な統計的教師あり学習の仕組み,部分,依頼115で直線候補、549・550で Iris の分類、701で２特徴の決定木を操作。一般の学習や既存実装の利用は未評価,coverage-ai-ml.md,21,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:CS Core:3a,AI,AI-ML,トピック,CS Core,3a,仕組みと既存実装の適切な利用,検証済み,既存の境界と最近傍の実装を使い、訓練に使う値と検証・テストの役割を区別する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,22,原典照合結果は監査記録参照
 AI-ML:トピック:CS Core:4,AI,AI-ML,トピック,CS Core,4,過学習とモデルの複雑さ,部分,依頼70で訓練と未使用記録、702で決定木の枝刈りと検証を比較。一般的な複雑さの調整は未評価,coverage-ai-ml.md,23,原典照合結果は監査記録参照・親子重複候補
@@ -193,8 +193,8 @@ AI-ML:トピック:Non-core:19a,AI,AI-ML,トピック,Non-core,19a,次元の呪�
 AI-ML:トピック:Non-core:19b,AI,AI-ML,トピック,Non-core,19b,L1・L2 正則化の計算,検証済み,直交した手本と連動する手本で係数を計算し、絶対値と二乗の違い、目盛による影響を確かめる。[検証記録](observatory-penalty-tuning-audit.md),coverage-ai-ml.md,86,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20,AI,AI-ML,トピック,Non-core,20,実験設計、分割、調整、評価,部分,依頼377で用意された２候補と３分割の固定例。一般の実験設計・調整は未対応,coverage-ai-ml.md,87,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:20a,AI,AI-ML,トピック,Non-core,20a,データ準備と表現,検証済み,数値の尺度、補完と欠損の印、one-hot の表現を組み、同じ変換と評価を二つの方式に適用する。[検証記録](observatory-prepare-records-audit.md),coverage-ai-ml.md,88,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:20b,AI,AI-ML,トピック,Non-core,20b,仮説空間,部分,378で固定の候補と特徴。一般の空間は未評価。,coverage-ai-ml.md,89,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:20c,AI,AI-ML,トピック,Non-core,20c,アルゴリズム・探索の偏り,部分,1262で有限候補の探索順序と候補制限を比較。一般の最適化や社会的公平性は未評価。,coverage-ai-ml.md,90,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:20b,AI,AI-ML,トピック,Non-core,20b,仮説空間,検証済み,試せる二つの候補が同じ訓練例と異なる未観測予測を持つ点を判定,coverage-ai-ml.md,89,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:20c,AI,AI-ML,トピック,Non-core,20c,アルゴリズム・探索の偏り,検証済み,候補の順と停止で探索範囲が変わることを試験方法と結びつける,coverage-ai-ml.md,90,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20d,AI,AI-ML,トピック,Non-core,20d,層化と訓練・検証・テストの分割,検証済み,２種を各分割に同数ずつ割り付け、各分割に元の記録が重複しないことを確認する。[検証記録](observatory-iris-fieldwork-audit.md),coverage-ai-ml.md,91,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20e,AI,AI-ML,トピック,Non-core,20e,交差検証によるパラメータ調整,検証済み,２種類の尺度と５種類の近傍数で格子探索を行い、そのうち４候補を引くランダム探索と比較する。[検証記録](observatory-model-search-audit.md),coverage-ai-ml.md,92,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:20f,AI,AI-ML,トピック,Non-core,20f,性能評価,部分,118・551で固定指標と検証。一般の評価は未評価。,coverage-ai-ml.md,93,原典照合結果は監査記録参照・親子重複候補
