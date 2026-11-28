@@ -1,3 +1,4 @@
+import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
@@ -5481,6 +5482,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-merge":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"二つの順序付きの範囲をまとめる",success:"同じ番号も順序を保てました。",run:parallelMergeAndLookup.merge.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-benchmark":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"分担の費用を含む実測を比べる",success:"速くなる場合の条件を整理できました。",run:parallelMergeAndLookup.benchmark.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-search":{button:'workshop-merge-sorted-piles-and-check-when-helpers-pay-off-trial',label:"並べ終わった範囲を検索に渡す",success:"検索できる状態で渡せました。",run:parallelMergeAndLookup.search.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-matrix":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"出力の欄ごとに独立して計算する",success:"同じ入力から四つの出力を得られました。",run:linearAlgebraPrecisionParallel.matrix.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-fp":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"値を加える順と丸めを判断する",success:"順序で答えが変わる条件を確かめられました。",run:linearAlgebraPrecisionParallel.fp.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-plan":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"並列化の単位と数値精度を一緒に調べる",success:"正しさと処理にかかる費用を区別できました。",run:linearAlgebraPrecisionParallel.plan.run,draw:drawNoticeLogicTable},

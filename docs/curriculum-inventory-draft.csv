@@ -2607,7 +2607,7 @@ PDC-Algorithms:トピック:CS Core:1b,PDC,PDC-Algorithms,トピック,CS Core,1
 PDC-Algorithms:トピック:CS Core:1c,PDC,PDC-Algorithms,トピック,CS Core,1c,ロック・バリア等による競合防止と進行,検証済み,共有の値を読む段階と書く段階、二回のバリア、更新の重なりを扱う。,coverage-pdc-algorithms.md,11,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:CS Core:2,PDC,PDC-Algorithms,トピック,CS Core,2,実行主体・通信・用途・目的の領域別比較,検証済み,六方式の実行主体・データと接続・待機条件を比較し、同じデータに計算する用途を選ぶ。,coverage-pdc-algorithms.md,12,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3a,線形代数・数値精度と応用,検証済み,行列積で独立する出力欄、浮動小数点の加算順と精度、並列の検算を比較する。,coverage-pdc-algorithms.md,13,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,部分,446で２〜６要素の並列整列、285で累積和を操作。一般の探索・検索、並行データ構造や実並列実行は未評価。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,検証済み,範囲を並行に整列・統合し、同値の扱い、整列済み版からの検索と公開を比べる。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,部分,445で６地点の無向グラフの幅優先探索を操作。辺単位の並列化、枝刈り、投機、一般のグラフ分析や実装は未評価。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,部分,447で５×５盤面の２領域と境界共有を比較。微分方程式、乱数、多体問題、遺伝的アルゴリズムの並列実装は未評価。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,部分,448で固定した SAT を２枝に分ける。一般のソルバーや並行論理プログラミングは未評価。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
@@ -2618,7 +2618,7 @@ PDC-Algorithms:学習成果:CS Core:1,PDC,PDC-Algorithms,学習成果,CS Core,1,
 PDC-Algorithms:学習成果:CS Core:2,PDC,PDC-Algorithms,学習成果,CS Core,2,配列の平均などを求めるデータ並列プログラム,ゲーム内の代替評価を検証済み,頁を重複なく分け、担当ごとの合計と件数から平均を求める作業を組み立てる。自由なコードは評価外。,coverage-pdc-algorithms.md,27,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:3,PDC,PDC-Algorithms,学習成果,CS Core,3,生産者・消費者の平均と小さい値・多倍長値の速度比較,部分,442で分担と逐次処理の仮定上の時間を比較。小さい値と多倍長値の実測・実装は未評価。,coverage-pdc-algorithms.md,28,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:4,PDC,PDC-Algorithms,学習成果,CS Core,4,イベントから新しい活動を起動,ゲーム内の代替評価を検証済み,受信処理を登録し、届いたことをきっかけに別の活動を作り、正しい相手に返す。実コード追加は評価外。,coverage-pdc-algorithms.md,29,原典照合結果は監査記録参照
-PDC-Algorithms:学習成果:CS Core:5,PDC,PDC-Algorithms,学習成果,CS Core,5,並列化・分散化による逐次部品の性能改善,部分,285・418で段階数と仕事量を比較。実装や実測による改善は未評価。,coverage-pdc-algorithms.md,30,原典照合結果は監査記録参照
+PDC-Algorithms:学習成果:CS Core:5,PDC,PDC-Algorithms,学習成果,CS Core,5,並列化・分散化による逐次部品の性能改善,ゲーム内の代替評価を検証済み,同じ配列で部分整列を分け、統合を含む時間を比較。入力規模による利点を選択。実装は評価外。,coverage-pdc-algorithms.md,30,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:6,PDC,PDC-Algorithms,学習成果,CS Core,6,与件に対する設計の選択,ゲーム内の代替評価を検証済み,記録の持ち出し禁止、同じ多数の計算、遠隔接続の制約から配置を選ぶ。自由な設計は評価外。,coverage-pdc-algorithms.md,31,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:KA Core:7,PDC,PDC-Algorithms,学習成果,KA Core,7,応用領域の部品を設計・実装・分析・評価,部分,445・446などで模型の条件を変更して結果を観察。実装と一般的な設計・分析・評価は未評価。,coverage-pdc-algorithms.md,32,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:KA Core:8,PDC,PDC-Algorithms,学習成果,KA Core,8,既存または他者の実装を批評,未照合,実装を対象とした批評は未確認。,coverage-pdc-algorithms.md,33,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {parallelMergeAndLookup} from "./workshop-merge-sorted-piles-and-check-when-helpers-pay-off.js";
 import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
@@ -8569,6 +8570,15 @@ export const newEntrances={
    {...scenario("行列の積の四つの出力を、どう分けて計算しますか？",linearAlgebraPrecisionParallel.matrix.choices,[linearAlgebraPrecisionParallel.matrix.answer],"別の欄の計算と同じ入力が必要です。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-matrix"},
    {...scenario("同じ数を異なる順に足した結果が1、2、0です。理由はどれですか？",linearAlgebraPrecisionParallel.fp.choices,[linearAlgebraPrecisionParallel.fp.answer],"大きな値に小さな値を加えたときの丸めを考えます。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-fp"},
    {...scenario("別の装置や計算の順を使います。採用前に何を確かめますか？",linearAlgebraPrecisionParallel.plan.choices,[linearAlgebraPrecisionParallel.plan.answer],"求める誤差と、装置へデータを運ぶ費用を見ます。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-plan"},
+  ]},
+ 'workshop-merge-sorted-piles-and-check-when-helpers-pay-off':{region:'workshop',title:"札を並行に並べ、検索できる形にまとめられました",goal:"部分の整列と統合を進め、同じ条件で処理時間を比べよう。",person:'lira',
+  endingAlt:"別々に並べた札を係が中央の台で合わせ、他の係が元の番号の並びを確認している。",
+  intro:"倉庫の札を何人かで並べます。すべての札が元の条件のまま残るように合わせ、検索を開ける時を決めましょう。",
+  lesson:"並行な整列では、別々の範囲を先に並べ、順序を保ってまとめられます。検索は、完成した一つの版を使って行えます。実行時間を比べる時には、部分を処理する時間だけでなく、データの転送と結果の統合も含めます。",
+  scenarios:[
+   {...scenario("同じ番号の札を含む二つの列を、どの順にまとめますか？",parallelMergeAndLookup.merge.choices,[parallelMergeAndLookup.merge.answer],"両方の先頭を比べ、同じ時は元の左を先にします。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-merge"},
+   {...scenario("4万件と40万件の時間を比べます。この記録から何が分かりますか？",parallelMergeAndLookup.benchmark.choices,[parallelMergeAndLookup.benchmark.answer],"入力の大きさで時間の傾向が変わるか見ます。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-benchmark"},
+   {...scenario("札を検索する係は、どの版を使いますか？",parallelMergeAndLookup.search.choices,[parallelMergeAndLookup.search.answer],"検索に必要な順序と、まだ変えている版を区別します。"),operationTrial:"fpl-workshop-merge-sorted-piles-and-check-when-helpers-pay-off-search"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
