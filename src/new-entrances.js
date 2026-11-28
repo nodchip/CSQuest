@@ -1,3 +1,4 @@
+import {WorkshopShapeModels} from "./workshop-build-two-dimensional-shapes-from-points-and-curve-controls.js";
 import {WorkshopVisualizationEvaluation} from "./workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers.js";
 import {WorkshopGestaltAccess} from "./workshop-group-a-chart-without-making-color-the-only-way-to-read-it.js";
 import {WorkshopOpticsAndColor} from "./workshop-follow-light-through-the-eye-and-compare-color-luminance.js";
@@ -10957,6 +10958,15 @@ export const newEntrances={
    {...scenario("棒の始まりを45にすると、量の見え方はどう変わりますか？",WorkshopVisualizationEvaluation.axes.choices,[WorkshopVisualizationEvaluation.axes.answer],"同じ二つの量を棒の長さで比べる"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-axes"},
    {...scenario("二枚の図が役に立つか、どう調べますか？",WorkshopVisualizationEvaluation.evaluate.choices,[WorkshopVisualizationEvaluation.evaluate.answer],"どちらが読みやすいか、同じ仕事で確かめる"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-evaluate"},
    {...scenario("試験で分かった結果をどこまで伝えますか？",WorkshopVisualizationEvaluation.result.choices,[WorkshopVisualizationEvaluation.result.answer],"試した結果を別の用途に広げる前に考える"),operationTrial:"fpl-workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers-result"},
+  ]},
+ 'workshop-build-two-dimensional-shapes-from-points-and-curve-controls':{region:'workshop',title:"頂点と曲線の形を、画面に描く順を組んだ",goal:"形を保存する方法を選び、画面に塗る手順と、曲線を線で近づける条件を決めてください。",person:'lira',
+  endingAlt:"直線の三角形と、制御点から引いた曲線の飾りを並べる工房",
+  intro:"工房で、角のある飾りと曲がった飾りを作ります。形の記録を描く手順に渡して、画面で違いを確かめます。",
+  lesson:"ポリゴンは順序のある頂点を直線で結び、パラメトリックな曲線は進み方から場所を計算します。画面に描くには、輪郭を作って閉じ、色を塗るなどの手順を使います。",
+  scenarios:[
+   {...scenario("三角形と曲線には、どんな情報を保存しますか？",WorkshopShapeModels.geometry.choices,[WorkshopShapeModels.geometry.answer],"飾りの輪郭を二通りで描く"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-geometry"},
+   {...scenario("三角形を画面に出す命令の順を組んでください。",WorkshopShapeModels.commands.choices,[WorkshopShapeModels.commands.answer],"画面に三角形の印を出す"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-commands"},
+   {...scenario("短い直線を増やすと何が変わりますか？",WorkshopShapeModels.detail.choices,[WorkshopShapeModels.detail.answer],"曲がった飾りを少ない直線で近づける"),operationTrial:"fpl-workshop-build-two-dimensional-shapes-from-points-and-curve-controls-detail"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

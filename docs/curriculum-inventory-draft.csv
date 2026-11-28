@@ -1797,7 +1797,7 @@ GIT-Physical:学習成果:KA Core:6,GIT,GIT-Physical,学習成果,KA Core,6,G・
 GIT-Physical:学習成果:KA Core:7,GIT,GIT-Physical,学習成果,KA Core,7,IoT 薬剤ディスペンサーの通信選択と製作,未照合,具体的な接続方式の選択と製作は未確認。,coverage-git-physical.md,38,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:8,GIT,GIT-Physical,学習成果,KA Core,8,製作方式の違いと用途,部分,807 で土台の断面と薄い覆いを作り、３方式の材料の変化を比較。一般の用途選定や自由な説明は未評価。,coverage-git-physical.md,39,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:1,GIT,GIT-Rendering,トピック,KA Core,1,物体とシーンのモデリング,部分,26・83・637の固定図形と親子変換。一般の物体表現・シーン構築は未評価。,coverage-git-rendering.md,9,原典照合結果は監査記録参照・親子重複候補
-GIT-Rendering:トピック:KA Core:1a,GIT,GIT-Rendering,トピック,KA Core,1a,ポリゴン・パラメトリック等の物体表現,部分,83で三角形、514で図形からの標本化を扱う。一般のポリゴンやパラメトリック表現は未評価。,coverage-git-rendering.md,10,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:1a,GIT,GIT-Rendering,トピック,KA Core,1a,ポリゴン・パラメトリック等の物体表現,検証済み,多角形の頂点と曲線の制御点、曲線の中間と近似を比較,coverage-git-rendering.md,10,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:1b,GIT,GIT-Rendering,トピック,KA Core,1b,アフィン・座標系の変換,部分,26・640で固定角度の回転と移動を操作。一般の変換・行列の記述は未評価。,coverage-git-rendering.md,11,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:1c,GIT,GIT-Rendering,トピック,KA Core,1c,シーングラフ,部分,637で台座・腕・旗・灯りの親子変換を操作。一般の階層や構築は未評価。,coverage-git-rendering.md,12,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:2,GIT,GIT-Rendering,トピック,KA Core,2,カメラと投影のモデリング,部分,64・636で固定点の投影と横移動を比較。一般の姿勢や投影モデルは未評価。,coverage-git-rendering.md,13,原典照合結果は監査記録参照・親子重複候補
@@ -1819,7 +1819,7 @@ GIT-Rendering:トピック:KA Core:4g,GIT,GIT-Rendering,トピック,KA Core,4g,
 GIT-Rendering:学習成果:KA Core:1,GIT,GIT-Rendering,学習成果,KA Core,1,光輸送の問題を説明・図示,部分,507で点光源と遮蔽。反射・散乱を含む一般の光輸送は未評価。,coverage-git-rendering.md,34,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:2,GIT,GIT-Rendering,学習成果,KA Core,2,基本的な描画パイプラインを説明,部分,639で変換から深度比較までを操作。実 API と一般の工程は未評価。,coverage-git-rendering.md,35,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:3,GIT,GIT-Rendering,学習成果,KA Core,3,前方・後方レンダリングを比較,部分,506・641で物体側と視線側の固定例。一般の手法と自由な説明は未評価。,coverage-git-rendering.md,36,原典照合結果は監査記録参照
-GIT-Rendering:学習成果:KA Core:4,GIT,GIT-Rendering,学習成果,KA Core,4,２次元図形を表示するプログラムを作成,部分,26で２次元図形を操作。プログラム作成は直接評価しない。,coverage-git-rendering.md,37,原典照合結果は監査記録参照
+GIT-Rendering:学習成果:KA Core:4,GIT,GIT-Rendering,学習成果,KA Core,4,２次元図形を表示するプログラムを作成,ゲーム内の代替評価を検証済み,固定の描画パスを作る命令順を選び、実際のCanvasの２次元表示を確認する代替,coverage-git-rendering.md,37,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:5,GIT,GIT-Rendering,学習成果,KA Core,5,３次元モデルを表示するプログラムを作成,部分,871で固定立方体の実 WebGL 描画を操作。コード・モデルの作成は直接評価しない。,coverage-git-rendering.md,38,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:6,GIT,GIT-Rendering,学習成果,KA Core,6,相似三角形から透視投影を計算,ゲーム内の代替評価を検証済み,代替評価。奥行き２と８を使い、横と縦の位置を z で割る二つの結果を選ぶ。自由な計算や導出は評価外。,coverage-git-rendering.md,39,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:7,GIT,GIT-Rendering,学習成果,KA Core,7,２・３次元の点にアフィン変換を適用,部分,26で２次元、640で３次元の固定回転・移動。任意角度や一般の計算は未評価。,coverage-git-rendering.md,40,原典照合結果は監査記録参照
