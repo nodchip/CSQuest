@@ -1,3 +1,4 @@
+import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
 import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
 import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
@@ -5344,6 +5345,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-to-keep-the-outside-archives-physical":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"二種類の記憶装置の部品を比べる",success:"同じ記録を置く二つの仕組みが分かりました。",run:outsideArchives.physical.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-keep-the-outside-archives-time":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"読取りの仕事ごとの所要時間を比べる",success:"倉庫の使い方によって待ち時間が変わると分かりました。",run:outsideArchives.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-keep-the-outside-archives-choose":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"二つの用途に合う装置を選ぶ",success:"倉庫ごとの条件に合わせて選べました。",run:outsideArchives.choose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-keep-the-outside-archives-verify":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"実際の記録管理に必要な検査を選ぶ",success:"倉庫で、使い方に合う記憶と復元の計画ができました。",run:outsideArchives.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-devices-to-what-they-sense-and-do-devices":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"入力と出力の道具を分類する",success:"道具を目的に合う場所へ置けました。",run:devicesSenseAndDo.devices.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-devices-to-what-they-sense-and-do-events":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"キーとポインターの入力を見分ける",success:"人の操作から画面へ届く流れを確かめました。",run:devicesSenseAndDo.events.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-devices-to-what-they-sense-and-do-sensor":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"センサーと動かす装置の役割を選ぶ",success:"指定の条件で装置を使う方法を決めました。",run:devicesSenseAndDo.sensor.run,draw:drawNoticeLogicTable},

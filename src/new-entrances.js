@@ -1,3 +1,4 @@
+import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
 import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
 import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
@@ -7154,6 +7155,16 @@ export const newEntrances={
    {...scenario("同じキーを二回押しても、入力された文字が変わるのはなぜですか？",devicesSenseAndDo.events.choices,[devicesSenseAndDo.events.answer],"押した場所の情報と、入力された値を比べます。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-events"},
    {...scenario("温度を読んで窓を開けるには、どんな道具をつなぎますか？",devicesSenseAndDo.sensor.choices,[devicesSenseAndDo.sensor.answer],"測定、判断、指示、実際に動いた結果を確認します。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-sensor"},
    {...scenario("装置から新しい値が届かないとき、どう扱いますか？",devicesSenseAndDo.failure.choices,[devicesSenseAndDo.failure.answer],"古い値、今の値、値がない場合を区別します。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-failure"},
+  ]},
+ 'workshop-choose-how-to-keep-the-outside-archives':{region:'workshop',title:"回る棚と動かない棚のどちらに記録を置くか",goal:"装置の中を比べ、容量と読取り方の異なる二つの倉庫に使う装置を考えよう。",person:'lira',
+  endingAlt:"工房の保管係が、回転する円盤と読み取りの腕を持つ装置と、小さな記憶の部品を並べた装置を見比べている。",
+  intro:"一つの倉庫は大きな台帳を長く置くため、もう一つは小さい見出しをすぐに引くために使います。磁気ディスクと半導体の記憶装置を調べ、どう使い分けるか考えましょう。",
+  lesson:"HDDは回転する円盤とヘッドで値を読み書きします。NANDフラッシュを使うSSDは回る部品を持たず、半導体に記録した値を制御装置で読み書きします。大きな連続転送と離れた小さな読取りでは、準備時間が全体に与える影響が違います。",
+  scenarios:[
+   {...scenario("HDDとSSDは、どこに値を置き、どう取り出しますか？",outsideArchives.physical.choices,[outsideArchives.physical.answer],"実際の部品と、プログラムが指定する番号を見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-physical"},
+   {...scenario("小さな値を読む時と、大きく続けて読む時で何が違いますか？",outsideArchives.time.choices,[outsideArchives.time.answer],"転送が始まるまでの時間と、読み続ける時間を分けます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-time"},
+   {...scenario("容量や予算が違う二つの倉庫に、どんな装置を選びますか？",outsideArchives.choose.choices,[outsideArchives.choose.answer],"足りる容量と、よく読むときの待ち時間を比べます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-choose"},
+   {...scenario("装置を置いたら、模型で分からなかった何を確かめますか？",outsideArchives.verify.choices,[outsideArchives.verify.answer],"実際の仕事の読み書きと、故障後に必要なことを見ます。"),operationTrial:"fpl-workshop-choose-how-to-keep-the-outside-archives-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
