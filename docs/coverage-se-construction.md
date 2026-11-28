@@ -25,7 +25,7 @@
 | 9a | Non-core | 作業の依存関係 | 検証済み | AからB/C、両方からDという依存と並行の可能性を確認 |
 | 9b | Non-core | マイルストーン | 検証済み | 完了した機能のまとまり、渡す証拠と残りを選ぶ |
 | 9c | Non-core | リスクへの早期対応 | 検証済み | 遅れの試験を統合前に行い結果で順を調整 |
-| 10a | Non-core | バッファ等のオーバーフロー | 未照合 | 実コードの脆弱性修正を要照合。 |
+| 10a | Non-core | バッファ等のオーバーフロー | 検証済み | 固定の収納容量と数の表現を区別し、境界検査と状態の保護を判断 |
 | 10b | Non-core | 競合状態 | 部分 | 15で固定の並行更新を操作。実装の修正は未評価。 |
 | 10c | Non-core | 初期化と権限 | 未照合 | 実コードの初期化と権限設定を要照合。 |
 | 10d | Non-core | 入力検証 | 検証済み | 型・整数・正数・上限や現在の状態を正式処理で検証 |
@@ -68,3 +68,5 @@
 操作、検証、評価の範囲は[部品を代役に換えて試し、どちらから組み立てるか比べよう](workshop-substitute-workshop-components-and-compare-three-integration-orders-audit.md)を参照。
 
 操作、検証、評価の範囲は[先に要るものを揃え、使えるまとまりと早めの試験を決めよう](workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-audit.md)を参照。
+
+操作、検証、評価の範囲は[置ける数と数えられる範囲を先に確かめ、記録を安全に更新しよう](workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection-audit.md)を参照。

@@ -2833,7 +2833,7 @@ SE-Construction:トピック:Non-core:8b,SE,SE-Construction,トピック,Non-cor
 SE-Construction:トピック:Non-core:9a,SE,SE-Construction,トピック,Non-core,9a,作業の依存関係,検証済み,AからB/C、両方からDという依存と並行の可能性を確認,coverage-se-construction.md,25,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:9b,SE,SE-Construction,トピック,Non-core,9b,マイルストーン,検証済み,完了した機能のまとまり、渡す証拠と残りを選ぶ,coverage-se-construction.md,26,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:9c,SE,SE-Construction,トピック,Non-core,9c,リスクへの早期対応,検証済み,遅れの試験を統合前に行い結果で順を調整,coverage-se-construction.md,27,原典照合結果は監査記録参照
-SE-Construction:トピック:Non-core:10a,SE,SE-Construction,トピック,Non-core,10a,バッファ等のオーバーフロー,未照合,実コードの脆弱性修正を要照合。,coverage-se-construction.md,28,原典照合結果は監査記録参照
+SE-Construction:トピック:Non-core:10a,SE,SE-Construction,トピック,Non-core,10a,バッファ等のオーバーフロー,検証済み,固定の収納容量と数の表現を区別し、境界検査と状態の保護を判断,coverage-se-construction.md,28,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10b,SE,SE-Construction,トピック,Non-core,10b,競合状態,部分,15で固定の並行更新を操作。実装の修正は未評価。,coverage-se-construction.md,29,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10c,SE,SE-Construction,トピック,Non-core,10c,初期化と権限,未照合,実コードの初期化と権限設定を要照合。,coverage-se-construction.md,30,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10d,SE,SE-Construction,トピック,Non-core,10d,入力検証,検証済み,型・整数・正数・上限や現在の状態を正式処理で検証,coverage-se-construction.md,31,原典照合結果は監査記録参照

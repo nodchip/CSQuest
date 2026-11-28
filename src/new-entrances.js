@@ -1,3 +1,4 @@
+import {boundedStorageAndCheckedArithmetic} from "./workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection.js";
 import {dependencyMilestoneAndRiskRetirement} from "./workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check.js";
 import {testDoublesAndIntegrationOrders} from "./workshop-substitute-workshop-components-and-compare-three-integration-orders.js";
 import {structuredReservationLogsAndPrivacy} from "./workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data.js";
@@ -13176,6 +13177,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作業の依存を踏まえ、遅れの心配はどの段階で検査しますか？",dependencyMilestoneAndRiskRetirement.observe.choices,[dependencyMilestoneAndRiskRetirement.observe.answer],"四つの仕事と条件"),operationTrial:"fpl-workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-observe"},
    {...scenario("この工房でどの段階を節目として、どう説明しますか？",dependencyMilestoneAndRiskRetirement.review.choices,[dependencyMilestoneAndRiskRetirement.review.answer],"進捗を誰かに渡す節目"),operationTrial:"fpl-workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-review"},
+  ]},
+ 'workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection':{region:'workshop',title:"置ける数と数えられる範囲を先に確かめ、記録を安全に更新しよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房の小箱と数を記録する道具には、それぞれ上限があります。条件を満たした場合だけ書き込む方法を選びます。",
+  intro:"工房の小箱と数を記録する道具には、それぞれ上限があります。条件を満たした場合だけ書き込む方法を選びます。",
+  lesson:"容量のある記録を更新する前に、長さ、位置、表せる数の範囲を確かめます。上限に収まることを検査する演算や管理された構造を使い、受理と拒否でデータがどうなるかを試します。",
+  scenarios:[
+   {...scenario("箱の入れる場所と、数字で表せる上限をどう確かめますか？",boundedStorageAndCheckedArithmetic.observe.choices,[boundedStorageAndCheckedArithmetic.observe.answer],"固定の収納場所と数の条件"),operationTrial:"fpl-workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection-observe"},
+   {...scenario("修正したことを、どの入力と保存状態を見て確かめますか？",boundedStorageAndCheckedArithmetic.review.choices,[boundedStorageAndCheckedArithmetic.review.answer],"安全な実装を確認する試験"),operationTrial:"fpl-workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
