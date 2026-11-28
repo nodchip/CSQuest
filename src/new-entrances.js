@@ -1,3 +1,4 @@
+import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
 import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
 import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
 import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
@@ -11398,6 +11399,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの格子点から、この時刻の揺れの大きさをどう作りますか？",flagGradientNoise.sample.choices,[flagGradientNoise.sample.answer],"１次元の勾配ノイズ。時刻0.25を標本にする"),operationTrial:"fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-sample"},
    {...scenario("大きくゆっくりした揺れと、細かな揺れを再現するには？",flagGradientNoise.combine.choices,[flagGradientNoise.combine.answer],"旗の動きを二つの速さで作る"),operationTrial:"fpl-workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise-combine"},
+  ]},
+ 'workshop-calculate-a-moving-particle-with-three-update-orders':{region:'workshop',title:"水滴の位置を、時間の進め方を変えて求めよう",goal:"位置と速度を進める順を比べ、試した方法の誤差を調べます。",person:'lira',
+  endingAlt:"上に跳ねた一滴と、時間ごとの位置を測る工房の板",
+  intro:"工房の水滴を見せる模型で、同じ加速度を設定しても、計算する順によって位置が変わりました。",
+  lesson:"ニュートン力学では力を質量で割って加速度を求め、速度と位置を時間に沿って更新します。オイラー法の更新順、中点で調べる傾き、位置と速度を半歩ずらす方法では、誤差や安定性が変わります。刻みを変え、解析解やエネルギーなど比較の基準を用意します。",
+  scenarios:[
+   {...scenario("0.5秒のあと、前進オイラー法と半陰的オイラー法で位置と速度はどうなりますか？",gravityIntegratorSteps.euler.choices,[gravityIntegratorSteps.euler.answer],"上向きを正とする粒子。時間間隔は0.5秒"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-euler"},
+   {...scenario("0.25秒での速度を使って位置を更新するとどうなりますか？",gravityIntegratorSteps.midpoint.choices,[gravityIntegratorSteps.midpoint.answer],"同じ粒子の半分進んだ時刻での値"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-midpoint"},
+   {...scenario("一定加速度の例を越えて、ばねで揺れるときは何を調べますか？",gravityIntegratorSteps.test.choices,[gravityIntegratorSteps.test.answer],"ばねで揺れる質点の計算を検査する"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
