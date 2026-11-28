@@ -1,3 +1,4 @@
+import {paintInkBands,drawInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
 import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
@@ -5745,6 +5746,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-illustrate":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"同じ光から得た明るさを、決めた二つの境目で三色に割り当てます。輪郭の条件を別にすると、ふちを独立して描けます。",run:paintInkBands.illustrate.run,reference:paintInkBands.illustrate.reference,draw:drawInkBands},
+ "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-fragment":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"形の外は背景、ふち2画素は輪郭、その内側は明るさで三色のいずれかを選びます。その順で各画素を塗ります。",run:paintInkBands.fragment.run,reference:paintInkBands.fragment.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize":{button:'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-trial',label:"この判断を試す",success:"境目の配置と線を手がかりにします。画像から制作手順を特定するには、工程の記録など別の証拠も要ります。",run:paintInkBands.recognize.run,reference:paintInkBands.recognize.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-reprojection":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"画面上では左へ移ります。動く量は焦点距離と移動量の積を奥行きで割るので、それぞれ1画素と0.5画素です。",run:reprojectExistingViews.reprojection.run,reference:reprojectExistingViews.reprojection.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-holes":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"別の視点の画像があれば、抜けた部分を補えます。どこからも見えない領域は推定するか、追加の画像が必要です。",run:reprojectExistingViews.holes.run,reference:reprojectExistingViews.holes.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-wax":{button:'workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-trial',label:"この判断を試す",success:"光は材質の中で方向を変え、別の場所から出られます。内部の散乱と吸収で広がり方や色が変わります。",run:waxAreaLight.wax.run,reference:waxAreaLight.wax.reference,draw:drawNoticeLogicTable},

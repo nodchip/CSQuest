@@ -1,3 +1,4 @@
+import {paintInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
 import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
@@ -11235,6 +11236,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("新しい視点では欄干と石壁の画面上の位置はどう変わりますか？",reprojectExistingViews.reprojection.choices,[reprojectExistingViews.reprojection.answer],"平行な二つのカメラ。右へ 1 単位移動"),operationTrial:"fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-reprojection"},
    {...scenario("二枚の元絵で見える場所を比べます。どこまで補えますか？",reprojectExistingViews.holes.choices,[reprojectExistingViews.holes.answer],"新しい視点で見える石壁の二つの部分"),operationTrial:"fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-holes"},
+  ]},
+ 'workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline':{region:'workshop',title:"同じ球を三段階の明暗と輪郭線で描こう",goal:"二つの描き方を見比べ、絵札風の画素を決める規則を組み立てます。",person:'lira',
+  endingAlt:"工房の机に並ぶ、なめらかな陰の球の絵と三段階の陰で描いた球の絵",
+  intro:"灯花の街で使う絵札に球を描きます。印刷所では、少ない色で輪郭と立体感を残したいそうです。",
+  lesson:"非写実的描画では、見せたい輪郭や形が伝わるように意図して明暗を変えます。この例では球面法線と光の向きの内積から明るさを求め、二つの境目で三段階に分け、外周の2画素には輪郭色を優先します。画素を列挙して RGBA を書き込み、連続した明暗と同じ光で描き比べます。",
+  scenarios:[
+   {...scenario("二つの球は同じ形と光です。絵札のような見た目を作る処理はどれですか？",paintInkBands.illustrate.choices,[paintInkBands.illustrate.answer],"二つの絵に使った光と形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-illustrate"},
+   {...scenario("境目より明るい画素と輪郭上の画素を、どの色で塗りますか？",paintInkBands.fragment.choices,[paintInkBands.fragment.answer],"絵札風に塗る画素の記録"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-fragment"},
+   {...scenario("工程が分からない別の衣装札から、どの描画処理を推測できますか？",paintInkBands.recognize.choices,[paintInkBands.recognize.answer],"別の衣装札に見える造形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -20,7 +20,7 @@
 | 7 | KA Core | 面光源 | 検証済み | 面の標本ごとに遮蔽を調べ、半影の相対的な明るさを求める |
 | 8 | KA Core | 階層的深度バッファ | 検証済み | 子タイルから最大深度を集約し、粗い階層での保守的な判定を選ぶ |
 | 9 | KA Core | 画像ベースレンダリング | 検証済み | 奥行きに基づく再投影を計算し、元の視点から見えなかった場所を区別する |
-| 10 | KA Core | 非写実的描画 | 部分 | 186で拡散光を３段階に分ける。輪郭線や一般の様式は未評価。 |
+| 10 | KA Core | 非写実的描画 | 検証済み | 球の連続的な明暗を三段階に変換し輪郭線を重ねる |
 | 11 | KA Core | リアルタイム描画 | 部分 | 639で描画段階、870でフラグメント色計算を模型化。リアルタイム実装と性能は未評価。 |
 | 12 | KA Core | GPU アーキテクチャ | 部分 | 162・163で SIMD とアクセラレータ、872で SIMT 分岐の模型。GPU の実描画パイプラインや性能は未評価。 |
 | 13 | KA Core | 視覚順応、ノイズ感度、ちらつき融合 | 部分 | 891で背景条件と検出、892で架空の観察記録からちらつき境界、893で架空の錐体・桿体の暗順応を比較。実際の視覚の測定、一般の順応や画面の見え方は未評価。 |
@@ -32,10 +32,10 @@
 | 1 | KA Core | レンダリング方程式の解の推定を説明 | ゲーム内の代替評価を検証済み | 有限の光路の寄与と選択確率で、積分を推定する仕組みを説明する選択 |
 | 2 | KA Core | 完全性・一致性・不偏性を議論 | ゲーム内の代替評価を検証済み | 支持の不足、不偏な期待値、独立標本での一致性、有限回の誤差を判断 |
 | 3 | KA Core | シェーディングの帯域・計算量の分析 | 部分 | 890で固定の明暗計算と１・４回の色読み取りについて、画素数・転送量・算術操作を見積もり予算と比較。キャッシュ・実 GPU・実測や一般のシェーダー分析は未評価。 |
-| 4 | KA Core | 描画 API でシェーディングを実装 | 部分 | 186でトゥーン調の明暗を操作。描画 API と実装能力は未評価。 |
-| 5 | KA Core | 芸術的技法を描画で実現する方法 | 部分 | 186で明暗の段階化を選ぶ。一般の技法の設計・自由記述は未評価。 |
-| 6 | KA Core | 画像から描画技法を見分ける方法 | 部分 | 186で段階化と滑らかな明暗を比較。実画像や自由な説明は未評価。 |
-| 7 | KA Core | 画素単位の描画プログラム | 部分 | 870で色計算の係数・制限を選ぶ代替体験。プログラム作成や実 API は直接評価しない。 |
+| 4 | KA Core | 描画 API でシェーディングを実装 | ゲーム内の代替評価を検証済み | 描画された固定のトゥーンシェーダーに対し明暗と輪郭の処理を選ぶ |
+| 5 | KA Core | 芸術的技法を描画で実現する方法 | ゲーム内の代替評価を検証済み | 照明の段階化と境界の別処理を選ぶ |
+| 6 | KA Core | 画像から描画技法を見分ける方法 | ゲーム内の代替評価を検証済み | 色の帯と輪郭を手掛かりに候補を挙げ、作者の工程までは判定できないことを判断 |
+| 7 | KA Core | 画素単位の描画プログラム | ゲーム内の代替評価を検証済み | 各画素で使う分岐と上書きの優先順位を選ぶ |
 | 8 | KA Core | BRDF・反射・屈折を用いたレイトレーサ | ゲーム内の代替評価を検証済み | 三つの計算を選び、交点での光線分岐を組み立てる |
 
 関連検査は `tests/shadow-rays.test.js`、`tests/shadow-map.test.js`、`tests/ray-bounds.test.js`、`tests/area-light.test.js`、`tests/light-estimator.test.js`、`tests/path-sampling.test.js`、`tests/microfacet-mirrors.test.js`、`tests/subsurface-walk.test.js`、`tests/thin-lens-focus.test.js`、`tests/photon-map.test.js`、`tests/bidirectional-path.test.js`、`tests/metropolis-light.test.js`、`tests/spectral-metamer.test.js`、`tests/toon-shading.test.js`、`tests/render-pipeline.test.js`、`tests/depth-buffer.test.js`、`tests/hierarchical-depth.test.js`、`tests/motion-exposure.test.js`。各模型の範囲に限る。
@@ -59,3 +59,5 @@
 操作、検証、評価の範囲は[ろうの花に広がる光とやわらかい影を描こう](workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-audit.md)を参照。
 
 操作、検証、評価の範囲は[二枚の絵から橋を別の場所で眺めよう](workshop-synthesize-a-view-and-mark-places-absent-from-both-images-audit.md)を参照。
+
+操作、検証、評価の範囲は[同じ球を三段階の明暗と輪郭線で描こう](workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-audit.md)を参照。
