@@ -1,3 +1,4 @@
+import {chooseRedundancyForDifferentRequirements} from "./workshop-design-fault-tolerance-for-two-different-route-services.js";
 import {estimateReliabilityWithMultipleModels} from "./workshop-estimate-reliability-with-observed-rates-and-two-probability-models.js";
 import {failureBudgetAndFaultPrevention} from "./workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors.js";
 import {lifecycleDefectPreventionAndRemoval} from "./workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback.js";
@@ -13635,6 +13636,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("観察、時間のモデル、二つの構成で何を比べていますか？",estimateReliabilityWithMultipleModels.observe.choices,[estimateReliabilityWithMultipleModels.observe.answer],"意味の違う三つの数量"),operationTrial:"fpl-workshop-estimate-reliability-with-observed-rates-and-two-probability-models-observe"},
    {...scenario("二つの道具が必要な構成では、モデルのどんな前提を調べますか？",estimateReliabilityWithMultipleModels.review.choices,[estimateReliabilityWithMultipleModels.review.answer],"二つの道具の確率"),operationTrial:"fpl-workshop-estimate-reliability-with-observed-rates-and-two-probability-models-review"},
+  ]},
+ 'workshop-design-fault-tolerance-for-two-different-route-services':{region:'workshop',title:"故障したとき何を続けるかに合わせて、道具の予備を選ぼう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房の表示は一つだけでも案内できます。もう一つの仕事では、異なる答えが返る場合に確かめた結果を選ぶ必要があります。",
+  intro:"工房の表示は一つだけでも案内できます。もう一つの仕事では、異なる答えが返る場合に確かめた結果を選ぶ必要があります。",
+  lesson:"障害許容では予備への切替、複数の結果の照合、使える範囲を狭める方法などを選びます。必要な成功数、故障の原因と切替や判断の部分を考え、求める用件が続くことを確かめます。",
+  scenarios:[
+   {...scenario("必要な結果に合う予備と故障時の扱いはどれですか？",chooseRedundancyForDifferentRequirements.observe.choices,[chooseRedundancyForDifferentRequirements.observe.answer],"予備の道具を使う二つのケース"),operationTrial:"fpl-workshop-design-fault-tolerance-for-two-different-route-services-observe"},
+   {...scenario("固定の確率と、共通の原因や判断する部品をどう扱いますか？",chooseRedundancyForDifferentRequirements.review.choices,[chooseRedundancyForDifferentRequirements.review.answer],"数字で考える固定例"),operationTrial:"fpl-workshop-design-fault-tolerance-for-two-different-route-services-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
