@@ -1,3 +1,4 @@
+import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
@@ -7044,6 +7045,16 @@ export const newEntrances={
    {...scenario("同じ即値−4を持つ二つの命令は、同じことをしますか？",fieldsOnInstructionPlate.immediate.choices,[fieldsOnInstructionPlate.immediate.answer],"演算する命令と、メモリから値を読む命令を比べます。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-immediate"},
    {...scenario("swはどの値をどこへ置きますか？",fieldsOnInstructionPlate.store.choices,[fieldsOnInstructionPlate.store.answer],"基点、差、渡す値がそれぞれ別の欄にあります。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-store"},
    {...scenario("機械語と記号表記が合うか、どう調べますか？",fieldsOnInstructionPlate.check.choices,[fieldsOnInstructionPlate.check.answer],"読む機械の命令セットが決まっている必要があります。"),operationTrial:"fpl-workshop-read-the-fields-on-an-instruction-plate-check"},
+  ]},
+ 'workshop-turn-a-rule-into-orders-for-the-shutter':{region:'workshop',title:"温度で決めた手順を、計算台の命令にする",goal:"条件で分かれる手順を実際の命令に対応づけ、出力が変わる境界を確かめよう。",person:'lira',
+  endingAlt:"温室の計算台を前に、職人が温度の針を見て二つの操作を使い分けている。",
+  intro:"温室に、温度に合わせて窓を動かす仕組みを追加します。人が書いた条件が、計算台が読む命令のどこに現れるかを探します。温度19と20で窓の指示が変わるか確かめましょう。",
+  lesson:"一つの条件文は、値を読む命令、比較や分岐、出力へ書く命令などに分かれます。装置が使うアドレスを指定して入出力する方式もあります。命令の読み書きがどの値や装置に届くかを、配置や仕様から確認します。",
+  scenarios:[
+   {...scenario("「温度が20未満」は、どの命令に対応しますか？",ordersForTheShutter.read.choices,[ordersForTheShutter.read.answer],"19より大きいかを比較すると、反対側の経路を選べます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-read"},
+   {...scenario("19と20で、どの設定を読み、何を書きますか？",ordersForTheShutter.cold.choices,[ordersForTheShutter.cold.answer],"飛ぶかどうかを決めてから、経路の設定を見ます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold"},
+   {...scenario("読み出しや書き込みと、次の命令を決める操作はどれですか？",ordersForTheShutter.store.choices,[ordersForTheShutter.store.answer],"同じ値を引数にしても、命令の働きが違います。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store"},
+   {...scenario("実際の温室の装置へつなぐには、何を別に確認しますか？",ordersForTheShutter.io.choices,[ordersForTheShutter.io.answer],"試験で使った変数と、装置が読む書込み先を区別します。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
 import {lineMustWait} from "./workshop-find-three-reasons-the-line-must-wait.js";
@@ -5334,6 +5335,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-read":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"条件と分岐を対応づける",success:"人の決めた条件がどこで分岐になるか分かりました。",run:ordersForTheShutter.read.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"二つの経路と出力を照合する",success:"しきい値をまたいだ時の出力を確かめました。",run:ordersForTheShutter.cold.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"データ、制御、出力の命令を見分ける",success:"命令に沿って出力までたどれました。",run:ordersForTheShutter.store.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"装置の入出力を検証する条件を選ぶ",success:"温室の係と接続前の確認を済ませました。",run:ordersForTheShutter.io.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-fields-on-an-instruction-plate-register":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"R形式の入力元と書き込み先を選ぶ",success:"三つのレジスタの役割を見分けられました。",run:fieldsOnInstructionPlate.register.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-fields-on-an-instruction-plate-immediate":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"I形式の即値の使い方を選ぶ",success:"即値が算術と番地に使われることを確認しました。",run:fieldsOnInstructionPlate.immediate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-fields-on-an-instruction-plate-store":{button:'workshop-read-the-fields-on-an-instruction-plate-trial',label:"S形式で書き込む番地と値を選ぶ",success:"工房の棚に指定どおり値を保存できました。",run:fieldsOnInstructionPlate.store.run,draw:drawNoticeLogicTable},
