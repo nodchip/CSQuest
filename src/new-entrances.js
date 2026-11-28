@@ -1,3 +1,4 @@
+import {teamRolesAndReleasePlan} from "./workshop-assign-roles-and-follow-a-team-plan-through-a-release-review.js";
 import {threeWayMergeForGateReports} from "./workshop-merge-two-gate-reports-and-verify-the-common-base.js";
 import {reviewInventoryBoundaryInAChange} from "./workshop-review-a-reservation-change-with-an-inventory-boundary-test.js";
 import {pairAndSwarmWorkshopRoles} from "./workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work.js";
@@ -12735,6 +12736,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの版を見て、どの内容を現地で確認しますか？",threeWayMergeForGateReports.observe.choices,[threeWayMergeForGateReports.observe.answer],"Gitで取り出した route.txt の三つの版"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-observe"},
    {...scenario("統合した記録の状態と、案内の内容をどう確かめますか？",threeWayMergeForGateReports.review.choices,[threeWayMergeForGateReports.review.answer],"統合するために確認したこと"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-review"},
+  ]},
+ 'workshop-assign-roles-and-follow-a-team-plan-through-a-release-review':{region:'workshop',title:"工房の仕事を分け、直した内容を別の仲間と確かめよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"予約の道具を作る工房では、要望を確認する人、作る人、試す人、運用する人が協力します。担当の引継ぎと試す順番を決めます。",
+  intro:"予約の道具を作る工房では、要望を確認する人、作る人、試す人、運用する人が協力します。担当の引継ぎと試す順番を決めます。",
+  lesson:"チームでは役割と判断の責任を明らかにし、異なる得意分野から変更を確認できます。引継ぎや集中を放置すると、待ち時間や見落としが増えます。失敗を知らせやすくし、計画、実行、確認と振り返りで作業の分担を見直します。",
+  scenarios:[
+   {...scenario("最初にどんな役割、受け渡し、確認を決めますか？",teamRolesAndReleasePlan.observe.choices,[teamRolesAndReleasePlan.observe.answer],"道具の仕事と確認したいこと"),operationTrial:"fpl-workshop-assign-roles-and-follow-a-team-plan-through-a-release-review-observe"},
+   {...scenario("試験で問題が出た場合と、作業を振り返るときはどう分担しますか？",teamRolesAndReleasePlan.review.choices,[teamRolesAndReleasePlan.review.answer],"実行中に見つかったこと"),operationTrial:"fpl-workshop-assign-roles-and-follow-a-team-plan-through-a-release-review-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
