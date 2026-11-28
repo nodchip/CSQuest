@@ -1,3 +1,4 @@
+import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
@@ -5564,6 +5565,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-unmarked-trail-to-examine-next-differentOrders":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"辺の数と、辺ごとに異なる費用は別の目的です。",run:uninformedSearchOrderCases.differentOrders.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-unmarked-trail-to-examine-next-deepen":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"浅い節を調べ直す費用と、幅一層を保持しなくてよい利点を比べます。",run:uninformedSearchOrderCases.deepen.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-unmarked-trail-to-examine-next-dedup":{button:'workshop-choose-which-unmarked-trail-to-examine-next-trial',label:"この判断を試す",success:"定数時間で印と待機列を扱えるとし、頂点と辺の両方を数えます。",run:uninformedSearchOrderCases.dedup.run,draw:drawNoticeLogicTable},
  "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-state":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"各容器の中身が、次の状態を作るのに必要な情報です。",run:jugPuzzleStateSpaceCases.state.run,draw:drawNoticeLogicTable},
  "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-operators":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"元にある量と、移す先の空きのうち小さい方を移し、その場で次の候補を得ます。",run:jugPuzzleStateSpaceCases.operators.run,draw:drawNoticeLogicTable},
  "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-graph":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"中身の組全体で重複を見て、決まった規則のもとで繰り返しを減らします。",run:jugPuzzleStateSpaceCases.graph.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {uninformedSearchOrderCases} from "./workshop-choose-which-unmarked-trail-to-examine-next.js";
 import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
@@ -9419,6 +9420,15 @@ export const newEntrances={
    {...scenario("最初の組から次に調べる組を、いつ、どう作りますか？",jugPuzzleStateSpaceCases.operators.choices,[jugPuzzleStateSpaceCases.operators.answer],"初めの組から、次に行ける組をその場で求める"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-operators"},
    {...scenario("違う道筋から同じ中身の組に着いたら、どう扱いますか？",jugPuzzleStateSpaceCases.graph.choices,[jugPuzzleStateSpaceCases.graph.answer],"同じ中身になった道筋を見比べる"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-graph"},
    {...scenario("使える注ぎ方が途中で変わったら、以前の計画をどう扱いますか？",jugPuzzleStateSpaceCases.change.choices,[jugPuzzleStateSpaceCases.change.answer],"途中で注ぎ口が一つ壊れたという知らせが届く"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-change"},
+  ]},
+ 'workshop-choose-which-unmarked-trail-to-examine-next':{region:'workshop',title:"道の本数を減らす方法と費用を減らす方法を選べました",goal:"目標に届く順と使う場所を比べて、要求に合う手順を選びましょう。",person:'lira',
+  endingAlt:"村の案内係と見習いが、何通りかに分かれる道を石段の目印で確かめています。",
+  intro:"門から目的地まで、本数の少ない道と費用の低い道が違います。目標の方向を教える手掛かりがないとき、次の候補を選ぶ順番を比べます。",
+  lesson:"幅優先は同じ手数の候補を先に調べます。一様費用探索は出発点からの費用が小さい候補を先に調べます。反復深化は深さ優先の上限を広げ、上の節の再訪と作業領域を引き換えにします。",
+  scenarios:[
+   {...scenario("道の本数を減らすときと費用を減らすときで、どの手順が合いますか？",uninformedSearchOrderCases.differentOrders.choices,[uninformedSearchOrderCases.differentOrders.answer],"門Sから目標Gへの道を、三つの順で調べる"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-differentOrders"},
+   {...scenario("制限を広げる反復深化では、時間と必要な場所について何が変わりますか？",uninformedSearchOrderCases.deepen.choices,[uninformedSearchOrderCases.deepen.answer],"木を調べるとき、許す深さを増やす"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-deepen"},
+   {...scenario("有限の地図で幅優先を行うとき、頂点の数Vと辺の数Eから計算量をどう見積もりますか？",uninformedSearchOrderCases.dedup.choices,[uninformedSearchOrderCases.dedup.answer],"道が輪になっている地図で、同じ場所を何度も調べない"),operationTrial:"fpl-workshop-choose-which-unmarked-trail-to-examine-next-dedup"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

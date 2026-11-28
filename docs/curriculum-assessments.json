@@ -416,10 +416,10 @@
       }
     },
     "AI-Search:トピック:CS Core:4": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-ai-search-basics.md",
-      "row_sha256": "7f7b87f84cf75df68dfc7ec108439dd6937295413e1e4f018cbf56077a7b4b1f",
+      "row_sha256": "37d080bebe5205f2550ca6a27545fb9a9f11ce36af0ffab95ac21fd0bff1f0db",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
@@ -432,14 +432,16 @@
         "tests/search-budget.test.js": "7881918dbb7ac3a825128c7072a6b4c28696ec8ffaffec70a6ed8e2a21a3fe2e",
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
-        "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250"
+        "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "da17e4045296572804278e109df42c2124ac594d6be4e5c7c057896ba9062687",
+        "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
     "AI-Search:学習成果:明示なし:2": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-ai-search-basics.md",
-      "row_sha256": "bb69c23dafe63cac88dc64c2536b20a0a4e8c4b0f9d7538f6c3dd8d3d851b92b",
+      "row_sha256": "e064dd01ee2d58c57445fcc6cce25ef95512d416ff7023180e5748d904552581",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
@@ -452,7 +454,9 @@
         "tests/search-budget.test.js": "7881918dbb7ac3a825128c7072a6b4c28696ec8ffaffec70a6ed8e2a21a3fe2e",
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
-        "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250"
+        "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "da17e4045296572804278e109df42c2124ac594d6be4e5c7c057896ba9062687",
+        "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
     "FPL-Syntax:トピック:Non-core:6c": {

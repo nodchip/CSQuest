@@ -21,3 +21,5 @@
 `tests/search.test.js`、`tests/iterative-deepening.test.js`、`tests/search-budget.test.js`、`tests/ida-star.test.js` の12件、および循環地図の `tests/graph-cycle-search.test.js` の２件が成功。390px幅の公開版で依頼08の順序誤り・途中再開・最短経路、依頼369の左右端・深さ６・途中再開、二つの探索と３つの候補上限を確認し、横あふれはなかった。循環地図の追加はローカル配信用ビルドの390・1280px幅で２方式・誤答・再開・正答を確認した。369の木の成長実験と循環地図は現行の依頼達成条件に含まれず、依頼クリアだけでその操作を行ったとは判断できない。
 
 任意のグラフや探索方法の設計、実コード、自由な説明、一般の計算量、実メモリ量・速度は評価していない。項目の十分性や学習効果はこの固定例と操作確認だけでは証明しない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-choose-which-unmarked-trail-to-examine-next-audit.md)を参照。
