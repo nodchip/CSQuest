@@ -2822,7 +2822,7 @@ SE-Construction:トピック:CS Core:2b-ii,SE,SE-Construction,トピック,CS Co
 SE-Construction:トピック:KA Core:3a,SE,SE-Construction,トピック,KA Core,3a,コーディング規約,検証済み,PEP 8 に沿って小文字とアンダースコア、４空白の字下げを選ぶ。Python の構文が決める処理範囲と規約を区別する。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,14,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:3b,SE,SE-Construction,トピック,KA Core,3b,コメント,検証済み,実際の動作に合う説明と、初期化の理由を伝えるコメントを選び、説明と動作のずれを確認する。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,15,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:3c,SE,SE-Construction,トピック,KA Core,3c,命名,検証済み,個数と合計重量の名前を区別し、重量の単位を含めて定義と参照をそろえる。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,16,原典照合結果は監査記録参照
-SE-Construction:トピック:KA Core:4a,SE,SE-Construction,トピック,KA Core,4a,防御的なコーディング,部分,223で入力拒否と状態保持の固定例。実装は未評価。,coverage-se-construction.md,17,原典照合結果は監査記録参照
+SE-Construction:トピック:KA Core:4a,SE,SE-Construction,トピック,KA Core,4a,防御的なコーディング,検証済み,事前の境界確認、拒否時の状態保持と回帰試験を選択,coverage-se-construction.md,17,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:4b,SE,SE-Construction,トピック,KA Core,4b,安全なコーディング,未照合,安全な実コードの構築を要照合。,coverage-se-construction.md,18,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:4c,SE,SE-Construction,トピック,KA Core,4c,例外処理,部分,250で通知と後片付けの固定例。実言語の実装は未評価。,coverage-se-construction.md,19,原典照合結果は監査記録参照
 SE-Construction:トピック:KA Core:5,SE,SE-Construction,トピック,KA Core,5,デバッグ,検証済み,入力と期待値から不具合を再現し、停止と一手実行で最初のずれを調べ、修正を再試験する。[検証記録](workshop-build-counter-audit.md),coverage-se-construction.md,20,原典照合結果は監査記録参照
@@ -2836,7 +2836,7 @@ SE-Construction:トピック:Non-core:9c,SE,SE-Construction,トピック,Non-cor
 SE-Construction:トピック:Non-core:10a,SE,SE-Construction,トピック,Non-core,10a,バッファ等のオーバーフロー,未照合,実コードの脆弱性修正を要照合。,coverage-se-construction.md,28,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10b,SE,SE-Construction,トピック,Non-core,10b,競合状態,部分,15で固定の並行更新を操作。実装の修正は未評価。,coverage-se-construction.md,29,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10c,SE,SE-Construction,トピック,Non-core,10c,初期化と権限,未照合,実コードの初期化と権限設定を要照合。,coverage-se-construction.md,30,原典照合結果は監査記録参照
-SE-Construction:トピック:Non-core:10d,SE,SE-Construction,トピック,Non-core,10d,入力検証,部分,223で個数が整数・正・在庫以下か確認する固定例。82は命令と値の分離で、入力値の妥当性検証そのものではない。任意の入力や実コードは未評価。,coverage-se-construction.md,31,原典照合結果は監査記録参照
+SE-Construction:トピック:Non-core:10d,SE,SE-Construction,トピック,Non-core,10d,入力検証,検証済み,型・整数・正数・上限や現在の状態を正式処理で検証,coverage-se-construction.md,31,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:11,SE,SE-Construction,トピック,Non-core,11,自動生成文書,未照合,実ツールと成果物を要照合。,coverage-se-construction.md,32,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12a,SE,SE-Construction,トピック,Non-core,12a,変更影響の分析,部分,225で固定の変更箇所を比較。一般の分析は未評価。,coverage-se-construction.md,33,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12b,SE,SE-Construction,トピック,Non-core,12b,変更の実施,部分,225で固定の変更先を選ぶ。実コードの変更は未評価。,coverage-se-construction.md,34,原典照合結果は監査記録参照
@@ -2846,7 +2846,7 @@ SE-Construction:学習成果:CS Core:1,SE,SE-Construction,学習成果,CS Core,1
 SE-Construction:学習成果:CS Core:2,SE,SE-Construction,学習成果,CS Core,2,契約や実装コメントを書く,ゲーム内の代替評価を検証済み,工房で外から使うときの契約を組み、文庫で計算の流れと理由を残す。自由記述は直接評価しない。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,43,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:3,SE,SE-Construction,学習成果,KA Core,3,品質のための実装技法を説明,ゲーム内の代替評価を検証済み,初期値、境界の試験、最小の変更と回帰防止を結びつける,coverage-se-construction.md,44,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:4,SE,SE-Construction,学習成果,KA Core,4,例外を使う堅牢なコードを書く,部分,250で後片付けの固定例。実コードは未評価。,coverage-se-construction.md,45,原典照合結果は監査記録参照
-SE-Construction:学習成果:KA Core:5,SE,SE-Construction,学習成果,KA Core,5,安全・防御的な技法を説明,部分,223で入力拒否の固定例。一般の技法は未評価。,coverage-se-construction.md,46,原典照合結果は監査記録参照
+SE-Construction:学習成果:KA Core:5,SE,SE-Construction,学習成果,KA Core,5,安全・防御的な技法を説明,ゲーム内の代替評価を検証済み,入力、権限、状態、返事の必要な範囲を固定場面から選択,coverage-se-construction.md,46,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:6,SE,SE-Construction,学習成果,KA Core,6,規約を選んで使う,未照合,実コード・規約の利用を要照合。,coverage-se-construction.md,47,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:7,SE,SE-Construction,学習成果,KA Core,7,統合戦略を比較,部分,249で上・下・両端からの統合順を比較。一般の比較は未評価。,coverage-se-construction.md,48,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:8,SE,SE-Construction,学習成果,KA Core,8,既存コードの変更過程を説明,部分,225で固定の変更箇所を比較。自由な説明は未評価。,coverage-se-construction.md,49,原典照合結果は監査記録参照

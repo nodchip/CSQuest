@@ -1,3 +1,4 @@
+import {defensivePickupInputValidation} from "./workshop-validate-a-pickup-count-before-making-a-persistent-change.js";
 import {testDrivenManifestTotal} from "./workshop-add-a-failing-empty-manifest-test-before-fixing-a-total.js";
 import {leastPrivilegeAndPsychologicalAcceptability} from "./workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use.js";
 import {measureFerryNoticeDesignQualityTradeoffs} from "./workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs.js";
@@ -13122,6 +13123,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("空の荷物表で、新しい動作をどのような順番で作りますか？",testDrivenManifestTotal.observe.choices,[testDrivenManifestTotal.observe.answer],"試験を先に決めるとき"),operationTrial:"fpl-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-observe"},
    {...scenario("二つの試験が通ったあと、処理を整理したことをどう確かめますか？",testDrivenManifestTotal.review.choices,[testDrivenManifestTotal.review.answer],"同じ試験を実際に走らせた記録"),operationTrial:"fpl-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-review"},
+  ]},
+ 'workshop-validate-a-pickup-count-before-making-a-persistent-change':{region:'workshop',title:"荷物の数を先に確かめ、受け付けられなければ記録を保とう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"港の工房は荷物を受け取る数を指定します。入力できたことと、その数を本当に受け付けてよいことを区別します。",
+  intro:"港の工房は荷物を受け取る数を指定します。入力できたことと、その数を本当に受け付けてよいことを区別します。",
+  lesson:"防御的な実装では、入力の形と意味、利用できる範囲を確かめます。状態を変える直前でも必要な条件を検査します。拒否で正式な状態を保ち、次の操作が分かる結果を伝えます。",
+  scenarios:[
+   {...scenario("どんな入力を受け付け、どの段階で条件を確かめますか？",defensivePickupInputValidation.observe.choices,[defensivePickupInputValidation.observe.answer],"引き渡せる荷物が4個あるとき"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-observe"},
+   {...scenario("拒否する場合、利用者と正式な記録には何が起きるべきですか？",defensivePickupInputValidation.review.choices,[defensivePickupInputValidation.review.answer],"拒否したときの返事と試験"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
