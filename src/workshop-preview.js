@@ -1,3 +1,4 @@
+import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
 import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
 import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
 import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
@@ -6044,6 +6045,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe":{button:'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-trial',label:"この判断を試す",success:"型の変換、境界付きの取得、業務上の条件をそろえると、以前の処理の結果を保てます。",run:safeRustShelfRewrite.observe.run,reference:safeRustShelfRewrite.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-review":{button:'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-trial',label:"この判断を試す",success:"安全な型や参照はメモリの安全性に役立ちます。必要な規則と返す失敗も確認します。",run:safeRustShelfRewrite.review.run,reference:safeRustShelfRewrite.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-observe":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"表示側は利用者への手がかりです。受信する側で型と範囲を確認し、失敗時に状態を変えません。",run:safeInputPolicy.observe.run,reference:safeInputPolicy.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-review":{button:'workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-trial',label:"この判断を試す",success:"正規化してよい表現を定義し、判断と保存で同じ値を使います。表示の処理とは別です。",run:safeInputPolicy.review.run,reference:safeInputPolicy.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-observe":{button:'workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead-trial',label:"この判断を試す",success:"XSS の防止は、どこから届いた文でも文字と解釈される構造を区別します。",run:renderHarborNoticeSafely.observe.run,reference:renderHarborNoticeSafely.observe.reference,draw:drawNoticeLogicTable},

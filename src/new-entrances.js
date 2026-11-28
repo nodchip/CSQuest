@@ -1,3 +1,4 @@
+import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
 import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
 import {renderHarborNoticeSafely} from "./workshop-display-a-harbor-notice-as-text-and-limit-where-links-can-lead.js";
 import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
@@ -13950,6 +13951,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付側で何を確かめますか？",safeInputPolicy.observe.choices,[safeInputPolicy.observe.answer],"入力として届いた値"),operationTrial:"fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-observe"},
    {...scenario("連絡先の欄の前後に余分な空白があります。どこを変えますか？",safeInputPolicy.review.choices,[safeInputPolicy.review.answer],"似ていても用途の異なる欄"),operationTrial:"fpl-workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field-review"},
+  ]},
+ 'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations':{region:'workshop',title:"同じ棚を調べる道具を、安全な Rust の部品に組み直そう",goal:"読む位置の型、境界の検査、失敗の返し方を選び、実行結果を比べます。",person:'lira',
+  endingAlt:"棚ごとの在庫を読み出す C の道具を、同じ結果を返す Rust の道具へ組み直します。棚が見つからない場合と、在庫が足りない場合も返せます。",
+  intro:"棚ごとの在庫を読み出す C の道具を、同じ結果を返す Rust の道具へ組み直します。棚が見つからない場合と、在庫が足りない場合も返せます。",
+  lesson:"安全な Rust の型と境界付きの操作は、メモリを安全に扱う助けになります。書換えでは、呼び手が受け取る結果と、在庫を越えないといった業務の規則も保ちます。",
+  scenarios:[
+   {...scenario("Cの確認を残す動作を、Rustではどのように組みますか？",safeRustShelfRewrite.observe.choices,[safeRustShelfRewrite.observe.answer],"棚は３つ、棚番号は０から始まる"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe"},
+   {...scenario("新しい部品で値を取れることが確認できたとき、何がまだ必要ですか？",safeRustShelfRewrite.review.choices,[safeRustShelfRewrite.review.answer],"両実装で照合する結果"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
