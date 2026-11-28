@@ -1,3 +1,4 @@
+import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
@@ -5283,6 +5284,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-the-file-behind-the-shared-path-mount":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"書庫をつなぐ前後の道を追う",success:"道から見える本と、手に取った本を区別しました。",run:workshopFindTheFileBehindTheSharedPathTrials.mount.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-file-behind-the-shared-path-permission":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"書庫の探索と台帳の許可を照合する",success:"どの記録や場所を守る許可かを確認しました。",run:workshopFindTheFileBehindTheSharedPathTrials.permission.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-file-behind-the-shared-path-shared":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"実際に共有した台帳と別の版を比べる",success:"名前と台帳がどう結びつくか整理しました。",run:workshopFindTheFileBehindTheSharedPathTrials.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-file-behind-the-shared-path-design":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"使い方に合う更新と共有の方法を選ぶ",success:"工房の使い方に合う更新を選べました。",run:workshopFindTheFileBehindTheSharedPathTrials.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-ledger-with-the-right-mode-parts":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"ファイルの四種類の情報を分ける",success:"名前、本文、管理情報、開いた状態を区別しました。",run:workshopReadTheLedgerWithTheRightModeTrials.parts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-ledger-with-the-right-mode-modes":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"読み取り、追記、書き込み、新規作成を比べる",success:"古い台帳を残す方法を選べました。",run:workshopReadTheLedgerWithTheRightModeTrials.modes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-ledger-with-the-right-mode-actual":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"Windowsで確認した五つの結果を照合する",success:"同じ台帳を別の名前で開き、内容の扱いも比べました。",run:workshopReadTheLedgerWithTheRightModeTrials.actual.run,draw:drawNoticeLogicTable},

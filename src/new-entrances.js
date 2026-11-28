@@ -1,3 +1,4 @@
+import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
@@ -6483,6 +6484,16 @@ export const newEntrances={
    {...scenario("古い内容を残したい場合、どんな開き方を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.modes.choices,[workshopReadTheLedgerWithTheRightModeTrials.modes.answer],"開いた時点に既存の内容がどうなるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-modes"},
    {...scenario("ファイルの名前を変えた後、実験で何が変わりましたか？",workshopReadTheLedgerWithTheRightModeTrials.actual.choices,[workshopReadTheLedgerWithTheRightModeTrials.actual.answer],"名前、管理情報、本文のうち、どれが変わるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-actual"},
    {...scenario("変更せずに読む、書き足す、同名を防いで新しく作る場合、何を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.choose.choices,[workshopReadTheLedgerWithTheRightModeTrials.choose.answer],"する操作と、既存のファイルをどう扱うかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-choose"},
+  ]},
+ 'workshop-find-the-file-behind-the-shared-path':{region:'workshop',title:"書庫をつないで、同じ道と別の名前が指す台帳を確かめる",goal:"書庫をつないだときの道、台帳の共有、操作の許可を分けよう。",person:'lira',
+  endingAlt:"二つの書庫をつなぐ入口で、仲間が同じ台帳にたどり着く道と使う許可を確かめている。",
+  intro:"工房の「地図」の場所に、遠くの書庫をつなぎました。新しい道から見える本と、すでに開いていた本を比べましょう。二人が読む台帳には別々の名前を付け、変更がどう伝わるかを確かめます。",
+  lesson:"マウントでは、ファイルシステムを接続した場所から、名前をたどって参照できます。名前を探す許可と内容を読む許可は分けて確認します。二つの名前が同じ実体を指す場合は同じ内容を読みます。一方の名前だけ別の実体へ入れ替えることもできます。",
+  scenarios:[
+   {...scenario("別の書庫をつないだ後、同じ道をたどる本と先に開いた本は同じでしょうか？",workshopFindTheFileBehindTheSharedPathTrials.mount.choices,[workshopFindTheFileBehindTheSharedPathTrials.mount.answer],"開く前に道をたどる場合と、参照をすでに持っている場合を比べます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-mount"},
+   {...scenario("本文を読んだり、名前を消したりするとき、どこに許可が要りますか？",workshopFindTheFileBehindTheSharedPathTrials.permission.choices,[workshopFindTheFileBehindTheSharedPathTrials.permission.answer],"本文の許可と、名前を持っている親ディレクトリの許可を見ます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-permission"},
+   {...scenario("二つの名前から同じ台帳に届くとき、片方で書くとどうなりますか？",workshopFindTheFileBehindTheSharedPathTrials.shared.choices,[workshopFindTheFileBehindTheSharedPathTrials.shared.answer],"本文を変えることと、名前の付け先を変えることを比べます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-shared"},
+   {...scenario("みんなが読む報告を更新する場合、どんな手順を選びますか？",workshopFindTheFileBehindTheSharedPathTrials.design.choices,[workshopFindTheFileBehindTheSharedPathTrials.design.answer],"途中の内容を見せるか、完成するまで別に置くかを考えます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
