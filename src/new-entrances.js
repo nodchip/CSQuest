@@ -1,3 +1,4 @@
+import {auditAiAssistedReporting} from "./workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js";
 import {supportPatientConsentAndTrust} from "./workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control.js";
 import {reviewRobotDataRetention} from "./workshop-inventory-robot-camera-observations-and-delete-data-without-a-defined-purpose.js";
 import {planPublicRobotRisk} from "./workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart.js";
@@ -15487,6 +15488,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("機器が初めて動く前に、何を確かめますか？",supportPatientConsentAndTrust.observe.choices,[supportPatientConsentAndTrust.observe.answer],"使うことを決める前"),operationTrial:"fpl-workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control-observe"},
    {...scenario("途中で『止めたい』と言われました。信頼と安全を保つためにどうしますか？",supportPatientConsentAndTrust.review.choices,[supportPatientConsentAndTrust.review.answer],"撤回を受けた後"),operationTrial:"fpl-workshop-design-a-voluntary-rehabilitation-robot-session-with-a-reachable-stop-control-review"},
+  ]},
+ 'workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability':{region:'workshop',title:"下書きを原本と照らし合わせ、誰が確かめたか記録しよう",goal:"原資料、どこで補助を使ったか、公開を決める人と後から直す手順をつなぎます。",person:'lira',
+  endingAlt:"港の広報係が、知らせの下書きを出す補助役を試しました。流れは読みやすくなりましたが、東の便について原本にない時刻が加わっていました。",
+  intro:"港の広報係が、知らせの下書きを出す補助役を試しました。流れは読みやすくなりましたが、東の便について原本にない時刻が加わっていました。",
+  lesson:"報道や制作にAIを使うときは、出典、入力できる資料、修正と確認者、公開判断を記録します。内容の責任を担当者が持ち、使った範囲と訂正の窓口を示します。",
+  scenarios:[
+   {...scenario("下書きには『東の便は09:50』とあります。元の知らせは『調整中』です。どう扱いますか？",auditAiAssistedReporting.observe.choices,[auditAiAssistedReporting.observe.answer],"下書きと資料"),operationTrial:"fpl-workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability-observe"},
+   {...scenario("ほかの係もこの補助を使うには、どんな約束が必要ですか？",auditAiAssistedReporting.review.choices,[auditAiAssistedReporting.review.answer],"作業と記録の分担"),operationTrial:"fpl-workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

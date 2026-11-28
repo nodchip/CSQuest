@@ -3751,11 +3751,11 @@ SPD-SEP/Game:学習成果:Non-core:12,SPD,SPD-SEP/Game,学習成果,Non-core,12,
 SPD-SEP/Game:学習成果:Non-core:13,SPD,SPD-SEP/Game,学習成果,Non-core,13,ゲームの依存性についての議論,ゲーム内の代替評価を検証済み,時間の長さだけで判断せず、制御、日常への影響、必要な資料と支援への案内を比較,coverage-spd-sep-game.md,37,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:14,SPD,SPD-SEP/Game,学習成果,Non-core,14,女性の表象とプレイヤーの認識,ゲーム内の代替評価を検証済み,人数と意思決定・見せ方を分け、異なるプレイヤーの受け止めを検査,coverage-spd-sep-game.md,38,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:15,SPD,SPD-SEP/Game,学習成果,Non-core,15,気候科学を訴えるゲームの制作,ゲーム内の代替評価を検証済み,実ブラウザーで模型の条件を切り替えて放出240・234と差0・+6を比べ、気温の短期変動と長期傾向を説明する選択を検査,coverage-spd-sep-game.md,39,原典照合結果は監査記録参照
-SPD-SEP/Interactive:トピック:Non-core:1,SPD,SPD-SEP/Interactive,トピック,Non-core,1,報道・制作を支援する AI 利用の倫理,部分,依頼397で架空の下書きと原資料の照合、利用表示を扱う。実際の報道倫理の実践は未対応,coverage-spd-sep-interactive.md,9,原典照合結果は監査記録参照
-SPD-SEP/Interactive:トピック:Non-core:2,SPD,SPD-SEP/Interactive,トピック,Non-core,2,AI 出力への説明責任,部分,依頼397で出典と担当者の確認を記録する固定例。一般の説明責任は未対応,coverage-spd-sep-interactive.md,10,原典照合結果は監査記録参照
+SPD-SEP/Interactive:トピック:Non-core:1,SPD,SPD-SEP/Interactive,トピック,Non-core,1,報道・制作を支援する AI 利用の倫理,検証済み,根拠のない主張と個人データを見直し、AIの利用表示と編集の判断を選ぶ,coverage-spd-sep-interactive.md,9,原典照合結果は監査記録参照
+SPD-SEP/Interactive:トピック:Non-core:2,SPD,SPD-SEP/Interactive,トピック,Non-core,2,AI 出力への説明責任,検証済み,入力に使った資料、出力、修正、確認者と公開判断を追えるようにする,coverage-spd-sep-interactive.md,10,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:3,SPD,SPD-SEP/Interactive,トピック,Non-core,3,プロンプト担当者と AI 開発者の行動,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,11,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:4,SPD,SPD-SEP/Interactive,トピック,Non-core,4,AI 利用時の社会からの信頼,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,12,原典照合結果は監査記録参照
-SPD-SEP/Interactive:学習成果:Non-core:1,SPD,SPD-SEP/Interactive,学習成果,Non-core,1,記録・帰属を含む AI 導入の説明責任の枠組み,部分,依頼397で編集上の確認・出典・利用表示の固定例。組織全体の枠組みは未対応,coverage-spd-sep-interactive.md,18,原典照合結果は監査記録参照
+SPD-SEP/Interactive:学習成果:Non-core:1,SPD,SPD-SEP/Interactive,学習成果,Non-core,1,記録・帰属を含む AI 導入の説明責任の枠組み,ゲーム内の代替評価を検証済み,素材・出典、利用した工程、編集者の責任、修正と問い合わせを一つの運用に結ぶ,coverage-spd-sep-interactive.md,18,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:2,SPD,SPD-SEP/Interactive,学習成果,Non-core,2,プロンプト作成と AI 開発の倫理・専門職基準,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,19,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:3,SPD,SPD-SEP/Interactive,学習成果,Non-core,3,AI の能力・限界・安全策を伝える計画と資料,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,20,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:1,SPD,SPD-SEP/Mobile,トピック,Non-core,1,プライバシーとデータ保護,検証済み,目的と必要な精度、利用中の取得、共有先、保存・削除を決める,coverage-spd-sep-mobile.md,9,原典照合結果は監査記録参照
