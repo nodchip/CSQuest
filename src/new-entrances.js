@@ -1,3 +1,4 @@
+import {WorkshopBoundingHierarchy} from "./workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit.js";
 import {WorkshopTextureSampling} from "./workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance.js";
 import {WorkshopRayAndRasterMethods} from "./workshop-find-the-first-ray-hit-and-compare-rendering-directions.js";
 import {WorkshopBufferShaderPipeline} from "./workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model.js";
@@ -11037,6 +11038,15 @@ export const newEntrances={
    {...scenario("近くの(0.25,0.25)では、二つの選び方で値はどう変わりますか？",WorkshopTextureSampling.magnify.choices,[WorkshopTextureSampling.magnify.answer],"布の模様を近くから眺める"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-magnify"},
    {...scenario("遠くで画素に多くの細部が入るときはどう描きますか？",WorkshopTextureSampling.minify.choices,[WorkshopTextureSampling.minify.answer],"遠くの布を小さな点に描く"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-minify"},
    {...scenario("細かさが二つのレベルの間なら値はいくつですか？",WorkshopTextureSampling.levels.choices,[WorkshopTextureSampling.levels.answer],"細かさの違う二つのレベルを混ぜる"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-levels"},
+  ]},
+ 'workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit':{region:'workshop',title:"大きな箱で光が通らない候補を先に省いた",goal:"箱と実際の形の当たり方を区別し、手前の交点が分かった後に省けるものを選んでください。",person:'lira',
+  endingAlt:"工房の模型を囲う箱に沿って光の筋を確かめ、手前だけを調べる職人",
+  intro:"工房に小さな物が増え、光の筋が当たる物を探す時間が長くなりました。中に入らない箱を飛ばす仕組みを試します。",
+  lesson:"描画で使う空間の構造は、物を囲む箱などを先に調べ、多くの形を一度に見送れます。箱に入ったことと、形に当たったことを分け、構造の準備と効果を比較します。",
+  scenarios:[
+   {...scenario("光が通らない箱はどれですか？",WorkshopBoundingHierarchy.boxes.choices,[WorkshopBoundingHierarchy.boxes.answer],"光の筋と、物を囲む箱を比べる"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-boxes"},
+   {...scenario("一番近い物を探すとき、残りのどこを省けますか？",WorkshopBoundingHierarchy.prune.choices,[WorkshopBoundingHierarchy.prune.answer],"中央の箱を細かい二つの箱へ分ける"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-prune"},
+   {...scenario("箱を使う負担と利点をどんな条件で比べますか？",WorkshopBoundingHierarchy.cost.choices,[WorkshopBoundingHierarchy.cost.answer],"工房の模型が毎回動くとき"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

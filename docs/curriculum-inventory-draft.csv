@@ -1813,7 +1813,7 @@ GIT-Rendering:トピック:KA Core:4a,GIT,GIT-Rendering,トピック,KA Core,4a,
 GIT-Rendering:トピック:KA Core:4b,GIT,GIT-Rendering,トピック,KA Core,4b,シェーダーを用いる API による描画,検証済み,実WebGLの頂点・索引・頂点／フラグメントシェーダーを割り当てる,coverage-git-rendering.md,23,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4c,GIT,GIT-Rendering,トピック,KA Core,4c,可視性・遮蔽と解決方法,部分,506・641で深度比較と視線交差、869で描画順序と深さ判定を比較。一般の３次元・透過は未評価。,coverage-git-rendering.md,24,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4d,GIT,GIT-Rendering,トピック,KA Core,4d,テクスチャの縮小・拡大,検証済み,最近傍と二線形補間、縮小、ミップレベル間補間を数値で比較,coverage-git-rendering.md,25,原典照合結果は監査記録参照
-GIT-Rendering:トピック:KA Core:4e,GIT,GIT-Rendering,トピック,KA Core,4e,描画への空間データ構造の適用,部分,720で２箱の境界を使う視線、800で２次元の区画と画面の候補を絞る。一般の階層構築・３次元・実測は未評価。,coverage-git-rendering.md,26,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:4e,GIT,GIT-Rendering,トピック,KA Core,4e,描画への空間データ構造の適用,検証済み,境界体積階層の枝刈りと、近い実交点を使う探索、準備更新の費用を判定,coverage-git-rendering.md,26,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4f,GIT,GIT-Rendering,トピック,KA Core,4f,レイトレーシング,検証済み,符号付き距離から最初の交点を選び、影・反射へ向かうレイを区別,coverage-git-rendering.md,27,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:4g,GIT,GIT-Rendering,トピック,KA Core,4g,標本化・アンチエイリアス,検証済み,中心だけで塗る場合と４点で被覆率を出す場合を比較する。時刻の標本で異なる波形が同じ記録となる例も扱う。,coverage-git-rendering.md,28,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:1,GIT,GIT-Rendering,学習成果,KA Core,1,光輸送の問題を説明・図示,ゲーム内の代替評価を検証済み,光源→相互作用→観測を固定経路で構成し、方向・角度・面積を説明,coverage-git-rendering.md,34,原典照合結果は監査記録参照
