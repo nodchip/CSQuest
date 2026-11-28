@@ -1,3 +1,4 @@
+import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
 import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
 import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
@@ -10485,6 +10486,15 @@ export const newEntrances={
    {...scenario("文章を一語ずつ作る手順はどれですか？",LongContextLanguageModel.flow.choices,[LongContextLanguageModel.flow.answer],"長い知らせから次の語を作る"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-flow"},
    {...scenario("遠い位置２を直接見られるのはどちらですか？",LongContextLanguageModel.window.choices,[LongContextLanguageModel.window.answer],"最後の語の表現が参照できる場所"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-window"},
    {...scenario("長い文章でも言葉を取り違えないか、どう試しますか？",LongContextLanguageModel.test.choices,[LongContextLanguageModel.test.answer],"人物名を間違えないか調べる"),operationTrial:"fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-test"},
+  ]},
+ 'workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone':{region:'workshop',title:"共通の基盤模型を仕事ごとに使い分けた",goal:"どこまで共通に使い、どの仕事で何を足し、資料が大きくなると何を調べるか選んでください。",person:'lira',
+  endingAlt:"一つの大きな書架から異なる作業机に資料を渡し、別々の仕事で試す様子",
+  intro:"書庫は、一つのよく学んだからくりを、案内、資料探し、台帳の分類にも使おうとしています。",
+  lesson:"基盤モデルは、幅広い資料で学んだものを、異なる仕事に合わせて利用します。学ぶ資料が増える利点に加え、偏りや権利、計算の負担、同じ土台の誤りが複数の用途に出ることも考えます。",
+  scenarios:[
+   {...scenario("三つの用途に、どうやって同じ土台を使いますか？",SharedFoundationModels.use.choices,[SharedFoundationModels.use.answer],"一つの大きな模型を三つの仕事に使う"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-use"},
+   {...scenario("大きな資料で学ぶと、どんな利点と負担がありますか？",SharedFoundationModels.scale.choices,[SharedFoundationModels.scale.answer],"学習資料を多くしたときの利点と問題"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-scale"},
+   {...scenario("記録が変わる仕事と、手順が決まる仕事で何を選びますか？",SharedFoundationModels.choose.choices,[SharedFoundationModels.choose.answer],"特定の仕事にどう合わせるか"),operationTrial:"fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
 import {LongContextLanguageModel} from "./workshop-follow-local-and-global-attention-while-generating-a-long-notice.js";
 import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
@@ -5670,6 +5671,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-use":{button:'workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-trial',label:"この判断を試す",success:"基盤モデルは広い資料で学び、複数の用途の土台になります。指示、資料を添える方法、重みを調整する方法は違います。",run:SharedFoundationModels.use.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-scale":{button:'workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-trial',label:"この判断を試す",success:"資料の量だけで品質、偏り、権利が解決するとは限りません。共通の土台では、複数の用途に同じ欠点も広がり得ます。",run:SharedFoundationModels.scale.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-choose":{button:'workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone-trial',label:"この判断を試す",success:"用途に合わせて個別の適用を選びます。学習し直さずに最新の資料を提示する方法や、基盤モデルを使わない比較対象もあります。",run:SharedFoundationModels.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-flow":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"文章の続きは、前のトークンから次の候補を計算する過程を繰り返して作ります。",run:LongContextLanguageModel.flow.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-window":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"同じ因果マスクでも、近い範囲と全体の範囲では、直接見る場所が違います。実際のモデルも近い層と広い層を組み合わせることがあります。",run:LongContextLanguageModel.window.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-local-and-global-attention-while-generating-a-long-notice-test":{button:'workshop-follow-local-and-global-attention-while-generating-a-long-notice-trial',label:"この判断を試す",success:"広い場所を参照できることと、必要な内容をいつも正しく使えることは別です。出力は元の文で確かめます。",run:LongContextLanguageModel.test.run,draw:drawNoticeLogicTable},
