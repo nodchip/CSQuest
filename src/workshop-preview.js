@@ -1,3 +1,4 @@
+import {ledSwitchCircuit,drawVirtualLed} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
 import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
 import {lightSensorSignalChain} from "./workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness.js";
 import {reuseTrainedInkRecognition} from "./workshop-follow-the-image-operations-of-a-trained-digit-recognition-model.js";
@@ -5811,6 +5812,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-switch":{button:'workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-trial',label:"この判断を試す",success:"プルアップでは離した入力が高く、押すと低くなります。制御部がその状態を判断して、別の出力に点灯を指示します。",run:ledSwitchCircuit.switch.run,reference:ledSwitchCircuit.switch.reference,draw:drawVirtualLed},
+ "fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-drive":{button:'workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-trial',label:"この判断を試す",success:"抵抗に掛かるのはこの近似では1.3 Vなので、1.3÷330 Aです。出力は信号で、負荷に電力を渡す条件は別に確認します。",run:ledSwitchCircuit.drive.run,reference:ledSwitchCircuit.drive.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-adc":{button:'workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-trial',label:"この判断を試す",success:".25×1023=255.75、.5×1023=511.5、.75×1023=767.25。最も近い整数にすると256、512、767です。",run:dialAdcCalibration.adc.run,reference:dialAdcCalibration.adc.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-calibrate":{button:'workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-trial',label:"この判断を試す",success:"読み取り回路の範囲と、実際につまみを動かせる範囲が違うことがあります。使える両端で調整し、範囲外や不安定な値も処理します。",run:dialAdcCalibration.calibrate.run,reference:dialAdcCalibration.calibrate.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-voltage":{button:'workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness-trial',label:"この判断を試す",success:"測る点より0 V側に固定抵抗があるので、暗いと3.3×10/40、明るいと3.3×10/15です。二つの抵抗の位置を逆にすると関係も変わります。",run:lightSensorSignalChain.voltage.run,reference:lightSensorSignalChain.voltage.reference,draw:drawNoticeLogicTable},

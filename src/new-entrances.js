@@ -1,3 +1,4 @@
+import {ledSwitchCircuit} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
 import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
 import {lightSensorSignalChain} from "./workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness.js";
 import {reuseTrainedInkRecognition} from "./workshop-follow-the-image-operations-of-a-trained-digit-recognition-model.js";
@@ -11849,6 +11850,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("つまみを４分の１、中央、４分の３にすると、読み取り値は何ですか？",dialAdcCalibration.adc.choices,[dialAdcCalibration.adc.answer],"つまみを3.3 Vと0 Vの間につなぐ。読み取りを説明する固定模型"),operationTrial:"fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-adc"},
    {...scenario("道具につなぐと回る範囲が狭くなります。どう値を調整しますか？",dialAdcCalibration.calibrate.choices,[dialAdcCalibration.calibrate.answer],"道具につないだつまみは端まで回らない"),operationTrial:"fpl-workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting-calibrate"},
+  ]},
+ 'workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led':{region:'workshop',title:"操作ボタンをつなぎ、押すと小さな灯りが点くようにしよう",goal:"ボタンとLEDの操作を組み立て、入力と出力の違いを計算します。",person:'lira',
+  endingAlt:"押しボタンに反応して、小さなLEDの見本が点灯する工房",
+  intro:"工房で押すと灯る台を作ります。ボタンを押していない時と押した時に読む値を、まず画面の模型で確かめます。",
+  lesson:"外部の部品を動かすときは、入力の規則、制御の判断、出力の働きを分けます。入力が低くなったことを押下として扱う例もあります。LEDは電流を制限する部品と組み合わせ、負荷が大きい場合は制御信号で駆動段を扱います。試作で押す・離す時の動きを確かめます。",
+  scenarios:[
+   {...scenario("試作の配線とボタンを操作できます。入力が低いときに点ける規則を選びます。",ledSwitchCircuit.switch.choices,[ledSwitchCircuit.switch.answer],"試作の入力は、押していないときに高くなるようにする"),operationTrial:"fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-switch"},
+   {...scenario("LEDにどれだけ電流が流れますか。ほかの負荷も動かす場合は何を確かめますか？",ledSwitchCircuit.drive.choices,[ledSwitchCircuit.drive.answer],"出力の先につないだ部品に対して、必要なものを選ぶ"),operationTrial:"fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-drive"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
