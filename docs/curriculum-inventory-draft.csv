@@ -2621,8 +2621,8 @@ PDC-Algorithms:学習成果:CS Core:4,PDC,PDC-Algorithms,学習成果,CS Core,4,
 PDC-Algorithms:学習成果:CS Core:5,PDC,PDC-Algorithms,学習成果,CS Core,5,並列化・分散化による逐次部品の性能改善,ゲーム内の代替評価を検証済み,同じ配列で部分整列を分け、統合を含む時間を比較。入力規模による利点を選択。実装は評価外。,coverage-pdc-algorithms.md,30,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:6,PDC,PDC-Algorithms,学習成果,CS Core,6,与件に対する設計の選択,ゲーム内の代替評価を検証済み,記録の持ち出し禁止、同じ多数の計算、遠隔接続の制約から配置を選ぶ。自由な設計は評価外。,coverage-pdc-algorithms.md,31,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:KA Core:7,PDC,PDC-Algorithms,学習成果,KA Core,7,応用領域の部品を設計・実装・分析・評価,ゲーム内の代替評価を検証済み,温度を模擬する部品で境界交換、同じ刻みの入力、逐次結果での評価を選ぶ。自由な設計・実装は評価外。,coverage-pdc-algorithms.md,32,原典照合結果は監査記録参照
-PDC-Algorithms:学習成果:KA Core:8,PDC,PDC-Algorithms,学習成果,KA Core,8,既存または他者の実装を批評,未照合,実装を対象とした批評は未確認。,coverage-pdc-algorithms.md,33,原典照合結果は監査記録参照
-PDC-Algorithms:学習成果:KA Core:9,PDC,PDC-Algorithms,学習成果,KA Core,9,複数実装の性能・エネルギー効率を比較,部分,161で仮定した実行時間と電力を比較。実装間の実測や一般的な評価は未対応。,coverage-pdc-algorithms.md,34,原典照合結果は監査記録参照
+PDC-Algorithms:学習成果:KA Core:8,PDC,PDC-Algorithms,学習成果,KA Core,8,既存または他者の実装を批評,ゲーム内の代替評価を検証済み,実際に測ったGPU実装の読み込み順、同じ出力、測定の範囲を照合し、改善案と追加検証を選ぶ。自由な批評は評価外。,coverage-pdc-algorithms.md,33,原典照合結果は監査記録参照
+PDC-Algorithms:学習成果:KA Core:9,PDC,PDC-Algorithms,学習成果,KA Core,9,複数実装の性能・エネルギー効率を比較,ゲーム内の代替評価を検証済み,同じGPUと実行内容で、連続読取りと飛び飛びの実行時間・時間当たり平均電力・回数から参考のエネルギーを比べる。,coverage-pdc-algorithms.md,34,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:1a,PDC,PDC-Communication,トピック,CS Core,1a,通信路、共有・異種メモリ、データストア,検証済み,値を送信時に写す通信路、同じ場所の共有、名前付きの写しの読み方を比較。異種メモリは計算機間の明示的な転送の依頼と合わせる。,coverage-pdc-communication.md,9,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:1b,PDC,PDC-Communication,トピック,CS Core,1b,ハードウェア、接続、プロトコル、言語への依存,検証済み,バイト転送、通信グループ、遠隔呼出しを区別し、装置と接続、上位の形式とAPIの選択を確認する。,coverage-pdc-communication.md,10,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:2a,PDC,PDC-Communication,トピック,CS Core,2a,主体間の明示的な通信路,検証済み,西と東の窓口、内容を写す送信と一通の受信を具体化する。,coverage-pdc-communication.md,11,原典照合結果は監査記録参照

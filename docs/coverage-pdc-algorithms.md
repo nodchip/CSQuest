@@ -30,8 +30,8 @@
 | 5 | CS Core | 並列化・分散化による逐次部品の性能改善 | ゲーム内の代替評価を検証済み | 同じ配列で部分整列を分け、統合を含む時間を比較。入力規模による利点を選択。実装は評価外。 |
 | 6 | CS Core | 与件に対する設計の選択 | ゲーム内の代替評価を検証済み | 記録の持ち出し禁止、同じ多数の計算、遠隔接続の制約から配置を選ぶ。自由な設計は評価外。 |
 | 7 | KA Core | 応用領域の部品を設計・実装・分析・評価 | ゲーム内の代替評価を検証済み | 温度を模擬する部品で境界交換、同じ刻みの入力、逐次結果での評価を選ぶ。自由な設計・実装は評価外。 |
-| 8 | KA Core | 既存または他者の実装を批評 | 未照合 | 実装を対象とした批評は未確認。 |
-| 9 | KA Core | 複数実装の性能・エネルギー効率を比較 | 部分 | 161で仮定した実行時間と電力を比較。実装間の実測や一般的な評価は未対応。 |
+| 8 | KA Core | 既存または他者の実装を批評 | ゲーム内の代替評価を検証済み | 実際に測ったGPU実装の読み込み順、同じ出力、測定の範囲を照合し、改善案と追加検証を選ぶ。自由な批評は評価外。 |
+| 9 | KA Core | 複数実装の性能・エネルギー効率を比較 | ゲーム内の代替評価を検証済み | 同じGPUと実行内容で、連続読取りと飛び飛びの実行時間・時間当たり平均電力・回数から参考のエネルギーを比べる。 |
 
 関連する検査には `tests/parallel-scan.test.js`、`tests/pipeline-average.test.js`、`tests/parallel-matrix.test.js`、`tests/parallel-bfs-lab.test.js`、`tests/parallel-sat.test.js`、`tests/parallel-rays.test.js` がある。テストはそれぞれの模型の範囲を対象とし、原典の全分野の達成を保証しない。
 
@@ -66,3 +66,5 @@
 操作、検証、評価の範囲は[同じ注文を二度受け付けず、在庫を守れました](workshop-accept-each-warehouse-order-only-once-audit.md)を参照。
 
 操作、検証、評価の範囲は[小さな値と大きな値を受け取り、平均を確かめられました](workshop-average-deliveries-of-small-and-very-large-values-audit.md)を参照。
+
+操作、検証、評価の範囲は[二つの計算方法を、時間と電力量で評価できました](workshop-compare-the-two-guild-calculators-under-the-same-test-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
 import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
 import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
@@ -8649,6 +8650,15 @@ export const newEntrances={
    {...scenario("三つの値を作る係と平均を求める係で分けます。答えはいつ、どう出しますか？",producerConsumerExactMean.produce.choices,[producerConsumerExactMean.produce.answer],"合計と実際の件数を確かめます。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-produce"},
    {...scenario("大きな基準値に2、6、10を加えた三つを扱います。何を保って計算しますか？",producerConsumerExactMean.precision.choices,[producerConsumerExactMean.precision.answer],"小さい差を丸めず、平均を求める手順を考えます。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-precision"},
    {...scenario("二つの方式を測った結果から、何が言えますか？",producerConsumerExactMean.metric.choices,[producerConsumerExactMean.metric.answer],"小さい値と大きい値を別に比較します。"),operationTrial:"fpl-workshop-average-deliveries-of-small-and-very-large-values-metric"},
+  ]},
+ 'workshop-compare-the-two-guild-calculators-under-the-same-test':{region:'workshop',title:"二つの計算方法を、時間と電力量で評価できました",goal:"同じ出力の二方式について、速さ、電力量、測った範囲を確認しよう。",person:'lira',
+  endingAlt:"工房の係二人が同じ加算の結果を照合し、データの並び方と装置の消費を比べている。",
+  intro:"別々の順番で記録を読む二つの計算道具があります。答えが同じことを確かめ、どちらを選ぶか記録に基づいて話し合いましょう。",
+  lesson:"同じ処理でもデータの配置や読み方で、速度と電力が変わることがあります。まず出力が合うことを確かめ、計測した区間、実行の回数、電力に含めた機器を示して比較します。速度や電力量を評価する時は、同じ入力で反復し、転送など別の費用も必要に応じて調べます。",
+  scenarios:[
+   {...scenario("二方式のどちらが優れているか比べます。最初にそろえる条件は何ですか？",reviewParallelImplementationsAndEnergy.equivalence.choices,[reviewParallelImplementationsAndEnergy.equivalence.answer],"比較するデータと、返す答えをそろえます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-equivalence"},
+   {...scenario("この測定で二つの方式を比べると、何が言えますか？",reviewParallelImplementationsAndEnergy.compare.choices,[reviewParallelImplementationsAndEnergy.compare.answer],"一回の時間と、測定区間から見積もった電力量を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-compare"},
+   {...scenario("既存の計算道具を見直します。利用者に結果を伝えるときは何を書きますか？",reviewParallelImplementationsAndEnergy.critique.choices,[reviewParallelImplementationsAndEnergy.critique.answer],"同じ測定で分かる事実と、追加の測定が必要な点を見ます。"),operationTrial:"fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-critique"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

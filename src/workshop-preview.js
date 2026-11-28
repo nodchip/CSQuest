@@ -1,3 +1,4 @@
+import {reviewParallelImplementationsAndEnergy} from "./workshop-compare-the-two-guild-calculators-under-the-same-test.js";
 import {producerConsumerExactMean} from "./workshop-average-deliveries-of-small-and-very-large-values.js";
 import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
@@ -5489,6 +5490,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-equivalence":{button:'workshop-compare-the-two-guild-calculators-under-the-same-test-trial',label:"同じ仕事と出力の条件を確認する",success:"比較できる条件を決められました。",run:reviewParallelImplementationsAndEnergy.equivalence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-compare":{button:'workshop-compare-the-two-guild-calculators-under-the-same-test-trial',label:"時間と装置の電力量の概算を比べる",success:"測定範囲で方式を選べました。",run:reviewParallelImplementationsAndEnergy.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-two-guild-calculators-under-the-same-test-critique":{button:'workshop-compare-the-two-guild-calculators-under-the-same-test-trial',label:"既存の方式と測定を批評する",success:"実装と測定で改善した点を説明できました。",run:reviewParallelImplementationsAndEnergy.critique.run,draw:drawNoticeLogicTable},
  "fpl-workshop-average-deliveries-of-small-and-very-large-values-produce":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"生産と消費を分け、平均を求める",success:"すべてを使って平均6を求められました。",run:producerConsumerExactMean.produce.run,draw:drawNoticeLogicTable},
  "fpl-workshop-average-deliveries-of-small-and-very-large-values-precision":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"大きな値の合計と件数を正確に保つ",success:"基準値からの差を保てました。",run:producerConsumerExactMean.precision.run,draw:drawNoticeLogicTable},
  "fpl-workshop-average-deliveries-of-small-and-very-large-values-metric":{button:'workshop-average-deliveries-of-small-and-very-large-values-trial',label:"型と通信を含めて時間を比較する",success:"測定に含まれる時間と結果を合わせて考えられました。",run:producerConsumerExactMean.metric.run,draw:drawNoticeLogicTable},
