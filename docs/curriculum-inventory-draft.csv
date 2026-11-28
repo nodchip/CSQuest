@@ -615,7 +615,7 @@ AL-Foundational:トピック:Non-core:20,AL,AL-Foundational,トピック,Non-cor
 AL-Foundational:トピック:Non-core:20a,AL,AL-Foundational,トピック,Non-core,20a,オラクルを用いる量子アルゴリズム,検証済み,Deutsch–Jozsa、Bernstein–Vazirani、Simonの入力の約束と出力を区別する。,coverage-al-foundational.md,53,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:20b,AL,AL-Foundational,トピック,Non-core,20b,QFT による高速化,検証済み,QFTによる周期の推定とShorの古典後処理を、15と底2の固定例に照合する。,coverage-al-foundational.md,54,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:20c,AL,AL-Foundational,トピック,Non-core,20c,振幅増幅による高速化,検証済み,4候補1解の理想の例、オラクル、試行回数の条件を区別する。,coverage-al-foundational.md,55,原典照合結果は監査記録参照
-AL-Foundational:トピック:Non-core:21,AL,AL-Foundational,トピック,Non-core,21,FFT,部分,175で４点の分割と結合。一般の長さと分析は未評価。,coverage-al-foundational.md,56,原典照合結果は監査記録参照
+AL-Foundational:トピック:Non-core:21,AL,AL-Foundational,トピック,Non-core,21,FFT,検証済み,8点の偶奇分割・位相を含む合成、直接DFTとの出力の一致と計算の再利用を操作する。,coverage-al-foundational.md,56,原典照合結果は監査記録参照
 AL-Foundational:トピック:Non-core:22,AL,AL-Foundational,トピック,Non-core,22,差分進化,部分,908で固定４個体・２変数について差による変異、交叉、選択を４条件で比較。乱数による集団全体の更新、一般の問題や収束は未評価。,coverage-al-foundational.md,57,原典照合結果は監査記録参照
 AL-Foundational:学習成果:CS Core:1,AL,AL-Foundational,学習成果,CS Core,1,各データ構造の性質と操作を説明,部分,171・174などの固定例。全構造と自由な説明は未評価。,coverage-al-foundational.md,63,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:学習成果:CS Core:1a,AL,AL-Foundational,学習成果,CS Core,1a,各データ構造の定義・性質・表現・操作を説明,ゲーム内の代替評価を検証済み,各データ構造の既存演習と、位置・キー・順序・関係の総合比較を選ぶ。自由な説明は評価外。,coverage-al-foundational.md,64,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
@@ -5506,6 +5507,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-split":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"値の位置で入力を分ける",success:"二つの小さい変換に分けられました。",run:fastFourierTransformLayers.split.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-join":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"位相を合わせて結果を組み立てる",success:"同じ八つの成分を得られました。",run:fastFourierTransformLayers.join.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-work":{button:'workshop-combine-the-two-small-patterns-into-one-spectrum-trial',label:"結果を照合し、計算を分けた効果を確認する",success:"違う方法でも同じ変換になりました。",run:fastFourierTransformLayers.work.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-oracle":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"オラクルの条件と探す情報を照合する",success:"三つで違う役割を確認できました。",run:compareQuantumAlgorithmTasks.oracle.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-period":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"周期の推定と約数の確認を分ける",success:"3と5を検算できました。",run:compareQuantumAlgorithmTasks.period.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-AMPLIFY":{button:'workshop-choose-the-quantum-method-that-matches-the-puzzle-trial',label:"振幅を増幅する条件を選ぶ",success:"対象の確率が高くなる回数を選べました。",run:compareQuantumAlgorithmTasks.AMPLIFY.run,draw:drawNoticeLogicTable},

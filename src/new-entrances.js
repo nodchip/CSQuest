@@ -1,3 +1,4 @@
+import {fastFourierTransformLayers} from "./workshop-combine-the-two-small-patterns-into-one-spectrum.js";
 import {compareQuantumAlgorithmTasks} from "./workshop-choose-the-quantum-method-that-matches-the-puzzle.js";
 import {workAndStakeConsensus} from "./workshop-compare-two-ways-the-council-accepts-a-ledger.js";
 import {sha256AlgorithmStages} from "./workshop-follow-the-archive-mark-through-a-hash-block.js";
@@ -8824,6 +8825,15 @@ export const newEntrances={
    {...scenario("三つのオラクル問題から何を調べられますか？",compareQuantumAlgorithmTasks.oracle.choices,[compareQuantumAlgorithmTasks.oracle.answer],"入力に答える仕組みの約束を先に見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-oracle"},
    {...scenario("15での余りの周期が4です。約数をどう求めますか？",compareQuantumAlgorithmTasks.period.choices,[compareQuantumAlgorithmTasks.period.answer],"測定で得る周期の候補と、追加の計算を見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-period"},
    {...scenario("印のある候補を見つけます。位相の反転と拡散をどう使いますか？",compareQuantumAlgorithmTasks.AMPLIFY.choices,[compareQuantumAlgorithmTasks.AMPLIFY.answer],"欲しい候補が測定される確率を見ます。"),operationTrial:"fpl-workshop-choose-the-quantum-method-that-matches-the-puzzle-AMPLIFY"},
+  ]},
+ 'workshop-combine-the-two-small-patterns-into-one-spectrum':{region:'workshop',title:"繰り返す波を小さく分けて計算できました",goal:"位置の偶数・奇数で分け、前に計算した結果を合成しよう。",person:'lira',
+  endingAlt:"工房の係が水面の繰り返しに合わせて、二つの小さい記録を照らし合わせている。",
+  intro:"水面に記録した八つの値から、繰り返す形を調べます。小さい組に分けた結果を合わせ、別の方法でも同じになるか確かめましょう。",
+  lesson:"高速フーリエ変換（FFT）は、離散フーリエ変換と同じ出力を少ない計算で求める方法です。二のべき乗の入力で、位置を偶数と奇数に分ける方式があります。小さい変換を再利用し、位相の係数で調整した結果を足し引きして合わせます。",
+  scenarios:[
+   {...scenario("八つの値を二組に分けます。どの位置を集めますか？",fastFourierTransformLayers.split.choices,[fastFourierTransformLayers.split.answer],"添字が偶数か奇数かを使います。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-split"},
+   {...scenario("二組の結果から、八つ分の結果をどう作りますか？",fastFourierTransformLayers.join.choices,[fastFourierTransformLayers.join.answer],"奇数の位置から来た結果を、元の場所に合うよう調整します。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-join"},
+   {...scenario("定義どおりの変換と比べるとき、何を調べますか？",fastFourierTransformLayers.work.choices,[fastFourierTransformLayers.work.answer],"出力と、計算を再利用したところを見ます。"),operationTrial:"fpl-workshop-combine-the-two-small-patterns-into-one-spectrum-work"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
