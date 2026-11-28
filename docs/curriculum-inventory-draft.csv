@@ -2861,7 +2861,7 @@ SE-Design:トピック:CS Core:2a-i,SE,SE-Design,トピック,CS Core,2a-i,ト�
 SE-Design:トピック:CS Core:2a-ii,SE,SE-Design,トピック,CS Core,2a-ii,データ指向アーキテクチャ,検証済み,実際のUint16Arrayでデータ自体を一致させ、２種類の配置と読み方を比較,coverage-se-design.md,16,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-iii,SE,SE-Design,トピック,CS Core,2a-iii,オブジェクト指向の分析・設計,検証済み,倉庫の対象、個別の在庫、共通の操作と検査、他への影響を比較,coverage-se-design.md,17,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-iv,SE,SE-Design,トピック,CS Core,2a-iv,イベント駆動設計,検証済み,実EventTargetで発行・購読・解除を照合し、配達の保証の範囲を区別,coverage-se-design.md,18,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準アーキテクチャ,部分,1010で層・パイプとフィルター・発行購読の３模型を比較。標準方式の体系的比較は未評価。,coverage-se-design.md,19,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:2b,SE,SE-Design,トピック,CS Core,2b,標準アーキテクチャ,検証済み,層、パイプ・フィルター、MVC、クライアント・サーバー、RESTの観点、マイクロサービスを比較,coverage-se-design.md,19,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の境界・依存,検証済み,画面→受付→保存の依存、公開の境目と変更の範囲を確認,coverage-se-design.md,20,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,部分,681で受付試験と利用者の段階移行を接続。実チームや大規模開発は未評価。,coverage-se-design.md,21,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,部分,680で重複と変更時の食い違いを比較。一般のコード品質は未評価。,coverage-se-design.md,22,原典照合結果は監査記録参照
@@ -2881,7 +2881,7 @@ SE-Design:トピック:Non-core:12a,SE,SE-Design,トピック,Non-core,12a,最�
 SE-Design:トピック:Non-core:12b,SE,SE-Design,トピック,Non-core,12b,安全側の初期値,検証済み,規則にない役割・操作、本人確認の失敗では許可しない設計を試す。正当な利用への影響と復旧後の再確認も扱う。[検証記録](gate-ledger-policy-audit.md),coverage-se-design.md,36,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心理的受容性,部分,916で復旧方法と本人・第三者の結果を比較。実利用者の操作や受容性は未評価。,coverage-se-design.md,37,原典照合結果は監査記録参照
 SE-Design:トピック:Non-core:13,SE,SE-Design,トピック,Non-core,13,効率・信頼性・使いやすさ等のトレードオフ,部分,680で重複・変更時の不一致と振る舞いを比較。一般の効率・安全性評価は未評価。,coverage-se-design.md,38,原典照合結果は監査記録参照
-SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,部分,1010で各模型を操作して３方式に対応づける。一般の設計図・自由な説明は未評価。,coverage-se-design.md,44,原典照合結果は監査記録参照
+SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,ゲーム内の代替評価を検証済み,２資料から６つの関係の根拠と方式を照合する,coverage-se-design.md,44,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パラダイムを選び原則の適用を説明,ゲーム内の代替評価を検証済み,３つの目的から層を選択し、責任と依存を固定ケースに適用,coverage-se-design.md,45,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を関心分離・情報隠蔽に沿うよう修正,ゲーム内の代替評価を検証済み,倉庫を直接扱う悪い設計から、規則と境界を保つ設計を選ぶ,coverage-se-design.md,46,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:4,SE,SE-Design,学習成果,CS Core,4,部品間の依存を特定,ゲーム内の代替評価を検証済み,内部形式の変更と操作の約束の変更を区別して影響を特定,coverage-se-design.md,47,原典照合結果は監査記録参照
