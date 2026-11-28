@@ -1,3 +1,4 @@
+import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
 import {whenToReadLight} from "./workshop-decide-when-to-read-the-light.js";
 import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
 import {turnGlassMeasureQubit} from "./workshop-turn-the-glass-to-measure-a-qubit.js";
@@ -7687,6 +7688,15 @@ export const newEntrances={
    {...scenario("そのまま量子状態として使える振幅はどれですか？",whenToReadLight.norm.choices,[whenToReadLight.norm.answer],"振幅の大きさを二乗した値の和を見ます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-norm"},
    {...scenario("閉じた系の発展に合う操作は何で見分けますか？",whenToReadLight.operation.choices,[whenToReadLight.operation.answer],"出力の確率の合計と、別の入力を区別できるかを見ます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-operation"},
    {...scenario("途中で0と読んだ場合、次の測定には何を使いますか？",whenToReadLight.observe.choices,[whenToReadLight.observe.answer],"測定に通した後の条件と、合わせ直す操作を分けます。"),operationTrial:"fpl-workshop-decide-when-to-read-the-light-observe"},
+  ]},
+ 'workshop-turn-three-gates-to-guide-the-light':{region:'workshop',title:"三つのゲートで光の答えを選べました",goal:"X、Z、Hで振幅を動かし、順番を変えた時にどの答えが見えるか調べよう。",person:'lira',
+  endingAlt:"観測の工房で職人が三種類の真鍮とガラスのゲートを使い、台の両端で光の合流先を確かめている。",
+  intro:"工房で光を導く三つの道具を組み合わせます。振幅の場所を入れ替える道具、符号を変える道具、二つを合わせる道具を試しましょう。",
+  lesson:"一量子ビットのXは0と1の振幅を交換し、Zは1の振幅の符号を反転します。Hは二つの振幅の和と差を作ります。ゲートは並べた順に作用し、最後の振幅の大きさを二乗すると、測定の結果を予測できます。",
+  scenarios:[
+   {...scenario("三つのゲートは、それぞれ振幅をどう変えますか？",turnThreeLightGates.single.choices,[turnThreeLightGates.single.answer],"場所が変わるか、符号が変わるか、合わさるかを見ます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-single"},
+   {...scenario("Hを二つ使い、真ん中だけ入れ替えると結果はどう変わりますか？",turnThreeLightGates.sequence.choices,[turnThreeLightGates.sequence.answer],"最初のHでできた振幅に、次のゲートを当てます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-sequence"},
+   {...scenario("振幅に虚数が入っている時はどうしますか？",turnThreeLightGates.complex.choices,[turnThreeLightGates.complex.answer],"出力の振幅と、測定時の確率を分けます。"),operationTrial:"fpl-workshop-turn-three-gates-to-guide-the-light-complex"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
