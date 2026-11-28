@@ -1,3 +1,4 @@
+import {evaluatePlayMotivation} from "./workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone.js";
 import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
 import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
@@ -15396,6 +15397,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("会場の避難口を荷物がふさぎ、電源は点検されていません。どちらから進めますか？",prioritizeTournamentFireRisks.observe.choices,[prioritizeTournamentFireRisks.observe.answer],"受け入れ前に止める条件"),operationTrial:"fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-observe"},
    {...scenario("片付けと点検が終わりました。運営中に何を確認しますか？",prioritizeTournamentFireRisks.review.choices,[prioritizeTournamentFireRisks.review.answer],"対策した後の点検"),operationTrial:"fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-review"},
+  ]},
+ 'workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone':{region:'workshop',title:"遊びたい気持ちと、休みたいときの選択を両方大切にしよう",goal:"遊ぶ動機、時間の使い方、日常への影響と利用者が選べる操作を別に考えます。",person:'lira',
+  endingAlt:"灯り遊びを気に入った人の中に、毎日来ないと前の成果が消えることを負担に感じる人がいました。遊んだ時間だけで理由を決めず、違う設計を比べます。",
+  intro:"灯り遊びを気に入った人の中に、毎日来ないと前の成果が消えることを負担に感じる人がいました。遊んだ時間だけで理由を決めず、違う設計を比べます。",
+  lesson:"ゲームの心理と健康を考えるときは、楽しさや交流、やめにくさ、日常への影響を分けます。時間だけで判断せず、利用者が中断や通知を選び、必要なら支援にアクセスできるようにします。",
+  scenarios:[
+   {...scenario("遊びたい理由を保ちながら、やめたい時にもやめられる設計はどれですか？",evaluatePlayMotivation.observe.choices,[evaluatePlayMotivation.observe.answer],"続ける気持ちの違い"),operationTrial:"fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-observe"},
+   {...scenario("二人が同じ時間だけ遊びました。一人は困ることがなく、もう一人は止めにくくて日常の用事を繰り返し妨げています。記録だけから何が言えますか？",evaluatePlayMotivation.review.choices,[evaluatePlayMotivation.review.answer],"プレイ時間以外の資料"),operationTrial:"fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

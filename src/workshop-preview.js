@@ -1,3 +1,4 @@
+import {evaluatePlayMotivation} from "./workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone.js";
 import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
 import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
@@ -6204,6 +6205,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-observe":{button:'workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-trial',label:"この判断を試す",success:"遊ぶ楽しさと、遊びを休む選択に不利益がないことを別に設計します。",run:evaluatePlayMotivation.observe.run,reference:evaluatePlayMotivation.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-review":{button:'workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone-trial',label:"この判断を試す",success:"遊んだ時間は一つの観測です。本人の経験、長く続く影響と診断を区別します。",run:evaluatePlayMotivation.review.run,reference:evaluatePlayMotivation.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-observe":{button:'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-trial',label:"この判断を試す",success:"重大な危険が残る間は受け入れを保留し、避難と設備をそれぞれ確認します。",run:prioritizeTournamentFireRisks.observe.run,reference:prioritizeTournamentFireRisks.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-review":{button:'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-trial',label:"この判断を試す",success:"対策を決めた後も、実施されているかと残る危険を確認します。",run:prioritizeTournamentFireRisks.review.run,reference:prioritizeTournamentFireRisks.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-observe":{button:'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-trial',label:"この判断を試す",success:"道具の位置、姿勢と繰り返す時間を一緒に点検します。",run:reduceGameInjuryRisk.observe.run,reference:reduceGameInjuryRisk.observe.reference,draw:drawNoticeLogicTable},
