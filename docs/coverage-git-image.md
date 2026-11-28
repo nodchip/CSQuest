@@ -21,7 +21,7 @@
 | 3d | KA Core | 周波数フィルタ | 検証済み | ２次元DFTを実際に切り替え、低域・高域・平均と対を比較 |
 | 4 | KA Core | 画像の復元 | 部分 | 458・727・810の固定例。一般の劣化・実画像・スペクトル推定は未評価。 |
 | 4a | KA Core | ノイズ・劣化 | 検証済み | 空間の混合、加法雑音、量子化を比較し、情報の欠けを判断する |
-| 4b | KA Core | インペインティング等の補完 | 部分 | 727で隣り合う２画素を４近傍の同時平均で反復補完。任意の欠損、実画像と他の補完法は未評価。 |
+| 4b | KA Core | インペインティング等の補完 | 検証済み | 既知の境界と欠損マスク、離散ポアソン方程式の反復と勾配による補完を比較する |
 | 4c | KA Core | Wiener フィルタ | 検証済み | 実数の一周波数でぼけと雑音を含む最小二乗の倍率を計算し、単純な逆フィルタと比べる |
 | 5 | KA Core | 画像の符号化 | 部分 | 110・175・221・811〜813の固定例。実画像の符号化、一般の変換や耐性は未評価。 |
 | 5a | KA Core | 冗長性 | 部分 | 811で一様な画素から模様の係数が０となる固定例を比較。一般の冗長性や符号化は未評価。 |
@@ -38,7 +38,7 @@
 | 1 | KA Core | 膨張と収縮で二値画像の縁を平滑化するプログラム | ゲーム内の代替評価を検証済み | 実装済みの二つの順序を画像へ適用し、汚れ・穴・輪郭の違いに合わせて処理を選択する |
 | 2 | KA Core | 画像の色相を操作 | ゲーム内の代替評価を検証済み | 実際に描いた四色の見本で、色相の角度だけを変え、無彩色とRGB値の変化を観察する |
 | 3 | KA Core | 画像への高域フィルタのプログラム | ゲーム内の代替評価を検証済み | 周波数でそのまま選ぶ処理の工程と、一定画像が０になることと合成の検査を構成する |
-| 4 | KA Core | インペインティングで欠損画像を復元するプログラム | 部分 | 727で欠損範囲の指定と反復補完を操作。一般のアルゴリズム、実画像とプログラムを書く能力は未評価。 |
+| 4 | KA Core | インペインティングで欠損画像を復元するプログラム | ゲーム内の代替評価を検証済み | 固定の画像で実際の反復補完を操作し、更新範囲と初期値、境界の保持、既知の見本との評価を選ぶ |
 | 5 | KA Core | 周波数領域の選択的フィルタの結果を評価 | ゲーム内の代替評価を検証済み | 元画像と二種類の逆変換について、残った模様と画素の範囲・表示条件を比較する |
 
 関連検査は `tests/morphology.test.js`、`tests/components.test.js`、`tests/shape-features.test.js`、`tests/image-contrast.test.js`、`tests/image-kernel.test.js`、`tests/image-hue.test.js`、`tests/image-inpaint.test.js`、`tests/emblem-rescue.test.js`、`tests/highpass.test.js`、`tests/convolution.test.js` 等。検査は各教材が定めた模型に限る。
@@ -80,3 +80,5 @@
 操作、検証、評価の範囲は[大きな縞と細かい市松を、周波数で分けよう](workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-audit.md)を参照。
 
 操作、検証、評価の範囲は[ぼけとノイズを分け、絵の細かい部分を復元しよう](workshop-restore-a-painted-panel-without-magnifying-its-noise-audit.md)を参照。
+
+操作、検証、評価の範囲は[欠けたモザイクの九つのマスを、周りから補おう](workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-audit.md)を参照。

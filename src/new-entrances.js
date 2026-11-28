@@ -1,3 +1,4 @@
+import {repairMosaicBoundary} from "./workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem.js";
 import {panelWienerDegradation} from "./workshop-restore-a-painted-panel-without-magnifying-its-noise.js";
 import {wovenFrequencyBands} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
 import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
@@ -11784,6 +11785,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("ぼけ、ノイズ、明るさの丸めで、元の絵に何が起きますか？",panelWienerDegradation.model.choices,[panelWienerDegradation.model.answer],"濁った絵に起きた三つの変化"),operationTrial:"fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-model"},
    {...scenario("この周波数では、観測の値を何倍するとぼけとノイズの両方を考えた復元になりますか？",panelWienerDegradation.gain.choices,[panelWienerDegradation.gain.answer],"一つの実数の周波数成分を見積もる。信号と雑音は平均0、互いに独立"),operationTrial:"fpl-workshop-restore-a-painted-panel-without-magnifying-its-noise-gain"},
+  ]},
+ 'workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem':{region:'workshop',title:"欠けたモザイクの九つのマスを、周りから補おう",goal:"境界を残した補完を実行し、誤差と本当の模様が分からない場合の扱いを選びます。",person:'lira',
+  endingAlt:"欠けた中央のマスを周りの濃淡から少しずつ補うモザイクの工房",
+  intro:"モザイクの中央の九つのマスが欠けました。まず、元の絵が分かる見本を作って、周りからどれだけ近い色を戻せるか試します。",
+  lesson:"インペインティングは欠けた画素を周囲の情報から推定します。周りを固定し、上下左右の平均に近づける処理は右辺が0の離散ポアソン方程式を解く方法です。勾配を使う方法では右辺に保存したい差を入れます。元の値が既知の試験で誤差を測れますが、未知の実物では補完を推定として扱います。",
+  scenarios:[
+   {...scenario("図で補完の回数を選べます。どこを更新して、いくつに近づけますか？",repairMosaicBoundary.solve.choices,[repairMosaicBoundary.solve.answer],"中央９マスが欠けた７×７画像。端の濃淡はそのまま"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-solve"},
+   {...scenario("周囲の平均と勾配を使うポアソン補完はどのようにつながりますか？",repairMosaicBoundary.poisson.choices,[repairMosaicBoundary.poisson.answer],"別の模様では、隣の明るさの差を手がかりにしたい"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-poisson"},
+   {...scenario("元の見本を使って結果をどう確かめ、実物の欠けをどう扱いますか？",repairMosaicBoundary.verify.choices,[repairMosaicBoundary.verify.answer],"補完後の記録。今回は欠ける前の見本が分かる"),operationTrial:"fpl-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
