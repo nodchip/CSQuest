@@ -1,3 +1,4 @@
+import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
@@ -6659,6 +6660,16 @@ export const newEntrances={
    {...scenario("同じ計算を進める部品で、命令を毎回調べると何が変わりましたか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.answer],"二つの実行で答えが同じか、時間がどれだけ違うか見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-emulation"},
    {...scenario("仮想化にかかる費用を、どんな仕事別に測りますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.answer],"CPU、記憶、入出力が持つ違う費用を見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-paths"},
    {...scenario("依頼をまとめる方法で、どんな結果を確かめますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.answer],"仕事全体で終わる数と、一件の待ち時間を比べます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-compare"},
+  ]},
+ 'workshop-keep-the-host-and-each-guest-protected':{region:'workshop',title:"作業場を分けて、管理室への鍵を守る",goal:"仮想の工房に必要な資源だけを渡し、管理と共有の境界を確かめよう。",person:'lira',
+  endingAlt:"工房の管理係が二人の職人へそれぞれの作業場の鍵を渡し、共有する入口を確かめている。",
+  intro:"同じ建物の中で、いくつもの工房が仕事をしています。普段の作業に使う鍵と、建物全体を管理する鍵を分け、どの工房にも必要な分の資源だけを渡しましょう。",
+  lesson:"仮想機械やコンテナの中の処理が、意図しない範囲まで届くことを防ぎます。共有するカーネルや仮想装置、ファイル、ホストの管理機能を分け、役割に必要な権限だけを渡します。許可された仕事ができ、設定した境界が保たれているかを確認します。",
+  scenarios:[
+   {...scenario("コンテナと仮想機械で、どの場所に他の仕事への境界がありますか？",workshopKeepTheHostAndEachGuestProtectedTrials.surface.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.surface.answer],"共有するカーネル、仮想装置、管理の入口を分けて見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-surface"},
+   {...scenario("工房の仕事を続けるため、何への操作だけを許しますか？",workshopKeepTheHostAndEachGuestProtectedTrials.capability.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.capability.answer],"読む記録、必要な通信、装置が使う記憶を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-capability"},
+   {...scenario("新しい環境の設定が、予定した範囲で機能しているかどう確かめますか？",workshopKeepTheHostAndEachGuestProtectedTrials.assessment.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.assessment.answer],"通常の作業と、他の工房や管理の入口を見ます。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-assessment"},
+   {...scenario("仮想機械、コンテナ、装置の守りにある違いは何ですか？",workshopKeepTheHostAndEachGuestProtectedTrials.layers.choices,[workshopKeepTheHostAndEachGuestProtectedTrials.layers.answer],"どの層への保護なのか、管理するものを確認します。"),operationTrial:"fpl-workshop-keep-the-host-and-each-guest-protected-layers"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

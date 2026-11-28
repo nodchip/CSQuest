@@ -1,3 +1,4 @@
+import {workshopKeepTheHostAndEachGuestProtectedTrials} from "./workshop-keep-the-host-and-each-guest-protected.js";
 import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
@@ -5299,6 +5300,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-host-and-each-guest-protected-surface":{button:'workshop-keep-the-host-and-each-guest-protected-trial',label:"別の作業場と管理側の境界を探す",success:"どの範囲を保護するか確認できました。",run:workshopKeepTheHostAndEachGuestProtectedTrials.surface.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-host-and-each-guest-protected-capability":{button:'workshop-keep-the-host-and-each-guest-protected-trial',label:"必要な権限と貸す資源を選ぶ",success:"工房の仕事に必要な範囲を渡せました。",run:workshopKeepTheHostAndEachGuestProtectedTrials.capability.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-host-and-each-guest-protected-assessment":{button:'workshop-keep-the-host-and-each-guest-protected-trial',label:"許す仕事と保護する資源を照合する",success:"通常の仕事と、守る境界の確認ができました。",run:workshopKeepTheHostAndEachGuestProtectedTrials.assessment.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-host-and-each-guest-protected-layers":{button:'workshop-keep-the-host-and-each-guest-protected-trial',label:"各層の共有と保守の条件を選ぶ",success:"工房と、建物全体の管理を分けられました。",run:workshopKeepTheHostAndEachGuestProtectedTrials.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-what-the-virtual-workroom-adds-exits":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"管理側へ渡す回数と時間を比べる",success:"同じ仕事に必要な追加の時間を比べました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-what-the-virtual-workroom-adds-emulation":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"計算の答えと実行の時間を照合する",success:"命令を選ぶ仕事が加わった場合を観察しました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-what-the-virtual-workroom-adds-paths":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"測る負荷と費用の項目を選ぶ",success:"費用が変わる場所を整理できました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.run,draw:drawNoticeLogicTable},

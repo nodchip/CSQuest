@@ -2596,7 +2596,7 @@ OS-Virtualization:トピック:KA Core:5,OS,OS-Virtualization,トピック,KA Co
 OS-Virtualization:トピック:Non-core:6,OS,OS-Virtualization,トピック,Non-core,6,ハードウェア・ソフトウェア、OS、サーバー、サービス、ネットワークの仮想化,検証済み,CPUを含む仮想機械、仮想命令の実行環境、同じカーネルの分離、仮想サーバー、サービスとネットワークの見え方を分類する。,coverage-os-virtualization.md,14,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:7,OS,OS-Virtualization,トピック,Non-core,7,移植可能な仮想化、エミュレーションと隔離,検証済み,WebAssemblyを複数の実行環境で確認し、命令変換、依存する外部機能、ファイルの隔離を区別する。,coverage-os-virtualization.md,15,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:8,OS,OS-Virtualization,トピック,Non-core,8,仮想化の費用,検証済み,管理側への移行、命令の解釈、二段階変換、装置の通知とコピーの費用を区別し、同じ仕事と複数の指標で比べる。,coverage-os-virtualization.md,16,原典照合結果は監査記録参照
-OS-Virtualization:トピック:Non-core:9,OS,OS-Virtualization,トピック,Non-core,9,VM・コンテナからの脱出とセキュリティ上の危険,部分,828 は割り当てた装置の DMA が別ゲストの記憶を読む固定例。ホストへの攻撃、実装と一般の脱出経路は未評価。,coverage-os-virtualization.md,17,原典照合結果は監査記録参照
+OS-Virtualization:トピック:Non-core:9,OS,OS-Virtualization,トピック,Non-core,9,VM・コンテナからの脱出とセキュリティ上の危険,検証済み,許可された処理が想定の境界を越えないよう、共有カーネル、仮想装置、管理機能と権限の範囲を防御側から判断する。,coverage-os-virtualization.md,17,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:10,OS,OS-Virtualization,トピック,Non-core,10,ハイパーバイザー、ハードウェア拡張、カーネル支援、QEMU・KVM,部分,754で保護された設定変更を門番へ渡し塔ごとの状態を切替える模型。QEMU・KVM と実装は未評価。,coverage-os-virtualization.md,18,原典照合結果は監査記録参照
 OS-Virtualization:学習成果:KA Core:1,OS,OS-Virtualization,学習成果,KA Core,1,仮想化のためのハードウェア支援と効率を説明,ゲーム内の代替評価を検証済み,普通の命令の実行、管理が必要な操作の通知、二段階変換とTLB、仮想装置のキューで減る仕事を選ぶ。,coverage-os-virtualization.md,24,原典照合結果は監査記録参照
 OS-Virtualization:学習成果:KA Core:2,OS,OS-Virtualization,学習成果,KA Core,2,エミュレーションと隔離の違いを説明,ゲーム内の代替評価を検証済み,別の命令を実行する機能と、隣の資源への操作を拒否することを同じ模型で別々に予測する。,coverage-os-virtualization.md,25,原典照合結果は監査記録参照
