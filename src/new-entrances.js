@@ -1,3 +1,4 @@
+import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
@@ -8770,6 +8771,15 @@ export const newEntrances={
    {...scenario("順不同の列、整列した列、枝のある地図から探します。どう手順を選びますか？",algorithmStepReview.search.choices,[algorithmStepReview.search.answer],"先に分かっている順序や道の条件を見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search"},
    {...scenario("挿入する方法と、整列した列を合わせる方法はどう進みますか？",algorithmStepReview.sort.choices,[algorithmStepReview.sort.answer],"どの部分がすでに並んでいるか見ます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort"},
    {...scenario("AからCへ早く行く方法と、全地点を最小費用で結ぶ方法の結果は何ですか？",algorithmStepReview.graph.choices,[algorithmStepReview.graph.answer],"何のために、どこまでの道を数えるか考えます。"),operationTrial:"fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph"},
+  ]},
+ 'workshop-pick-an-archive-design-the-next-keeper-can-maintain':{region:'workshop',title:"使う人と仕事の条件に合う方法を選べました",goal:"必要な操作、入力の傾向、保守や引継ぎを比べよう。",person:'lira',
+  endingAlt:"書庫の係が別々の記録方式を試し、期限と今後扱う札の種類を確かめている。",
+  intro:"工房の帳面を新しい方法で管理します。早いことと、決めた期限に動き続けることの両方を考え、二つ以上の案を選びましょう。",
+  lesson:"データ構造やアルゴリズムは、必要な操作、実際の入力の特徴、かかる時間に合わせて選びます。使い始める期限、テストのある道具を使えるか、次の担当者が保守できるかも判断に関係します。同じ番号の順など、利用者が必要とする性質も確かめます。",
+  scenarios:[
+   {...scenario("三つの作業に合う記録方法をどう比べますか？",chooseAlgorithmsWithMaintenance.needs.choices,[chooseAlgorithmsWithMaintenance.needs.answer],"値の範囲と、更新の頻度などを見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-needs"},
+   {...scenario("明日までに運用を始めます。実装案を比べるとき何を考えますか？",chooseAlgorithmsWithMaintenance.maintain.choices,[chooseAlgorithmsWithMaintenance.maintain.answer],"次に担当する人や、確かめる時間も見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-maintain"},
+   {...scenario("ほぼ並んだ入力や同じ番号が多い場合はどうしますか？",chooseAlgorithmsWithMaintenance.pattern.choices,[chooseAlgorithmsWithMaintenance.pattern.answer],"普段の特徴と、広い範囲で必要な性質を見ます。"),operationTrial:"fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-pattern"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

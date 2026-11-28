@@ -1,3 +1,4 @@
+import {chooseAlgorithmsWithMaintenance} from "./workshop-pick-an-archive-design-the-next-keeper-can-maintain.js";
 import {algorithmStepReview} from "./workshop-show-how-the-archive-solves-search-sort-and-route-tasks.js";
 import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
@@ -5501,6 +5502,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-needs":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"必要な操作から複数の候補を評価する",success:"用途に合う候補を選べました。",run:chooseAlgorithmsWithMaintenance.needs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-maintain":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"開発時間と保守性を含める",success:"運用の条件に合う判断を選べました。",run:chooseAlgorithmsWithMaintenance.maintain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-pick-an-archive-design-the-next-keeper-can-maintain-pattern":{button:'workshop-pick-an-archive-design-the-next-keeper-can-maintain-trial',label:"入力の傾向と例外を評価する",success:"仕事に合う根拠をそろえられました。",run:chooseAlgorithmsWithMaintenance.pattern.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-search":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"探索の前提を調べ、手順を選ぶ",success:"構造に合う探索を決められました。",run:algorithmStepReview.search.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-sort":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"二通りの代表的な整列の手順を確認する",success:"二つの手順を読み分けられました。",run:algorithmStepReview.sort.run,draw:drawNoticeLogicTable},
  "fpl-workshop-show-how-the-archive-solves-search-sort-and-route-tasks-graph":{button:'workshop-show-how-the-archive-solves-search-sort-and-route-tasks-trial',label:"最短路と最小全域木を使い分ける",success:"同じ地図で違う目的の費用を求められました。",run:algorithmStepReview.graph.run,draw:drawNoticeLogicTable},
