@@ -1,3 +1,4 @@
+import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
 import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
 import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
@@ -5398,6 +5399,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-spectrum":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"間隔とずれごとの分布を比べる",success:"逆QFTが作る山の位置を確認しました。",run:rhythmFourierMirrors.spectrum.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-trace":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"コードの四つの処理をたどる",success:"変換と古典の計算を区別できました。",run:rhythmFourierMirrors.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-denom":{button:'workshop-find-the-rhythm-in-the-fourier-mirrors-trial',label:"分数と余りを照合する",success:"測定から周期の有力な候補を見つけました。",run:rhythmFourierMirrors.denom.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-phases-to-the-right-exit-paths":{button:'workshop-send-two-phases-to-the-right-exit-trial',label:"四つの返事を使って出口を試す",success:"返事の一致を出口で確かめられました。",run:twoPhasesRightExit.paths.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-phases-to-the-right-exit-many":{button:'workshop-send-two-phases-to-the-right-exit-trial',label:"一定と半分ずつの分布を比べる",success:"約束に合う規則を測定で区別できました。",run:twoPhasesRightExit.many.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-phases-to-the-right-exit-interfere":{button:'workshop-send-two-phases-to-the-right-exit-trial',label:"計算と測定を順につなぐ",success:"干渉を判定の結果に使えました。",run:twoPhasesRightExit.interfere.run,draw:drawNoticeLogicTable},

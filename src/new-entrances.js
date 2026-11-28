@@ -1,3 +1,4 @@
+import {rhythmFourierMirrors} from "./workshop-find-the-rhythm-in-the-fourier-mirrors.js";
 import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
 import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
 import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
@@ -7737,6 +7738,15 @@ export const newEntrances={
    {...scenario("一ビットの二つの返事で出口はどう変わりますか？",twoPhasesRightExit.paths.choices,[twoPhasesRightExit.paths.answer],"二経路の位相が同じかを見ます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-paths"},
    {...scenario("入口を三ビットに増やすと、どこに注目しますか？",twoPhasesRightExit.many.choices,[twoPhasesRightExit.many.answer],"000に振幅が残るか比べます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-many"},
    {...scenario("問い合わせの後、なぜ振幅を合わせますか？",twoPhasesRightExit.interfere.choices,[twoPhasesRightExit.interfere.answer],"符号だけが変わる段階と、測定の確率が変わる段階を比べます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-interfere"},
+  ]},
+ 'workshop-find-the-rhythm-in-the-fourier-mirrors':{region:'workshop',title:"札の間隔を鏡の山から読み取れました",goal:"逆QFTのコードをたどり、振幅の山から得られる周期の候補を確かめよう。",person:'lira',
+  endingAlt:"観測の職人が等間隔の札を並べ、四つの鏡の測定を照合している。",
+  intro:"木札を繰り返して並べる工房で、繰り返しの間隔を鏡で測ります。どの処理が、並んだ札を測れる山に変えるかたどりましょう。",
+  lesson:"Shorの方法では、余りが繰り返す状態を逆QFTで周波数側の分布に変えます。測定した番号から分数の分母を候補にし、元の余りの規則で周期を確かめます。",
+  scenarios:[
+   {...scenario("並べ始めをずらすと、測定の山も同じようにずれますか？",rhythmFourierMirrors.spectrum.choices,[rhythmFourierMirrors.spectrum.answer],"元の位置と、変換後の位置を分けます。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-spectrum"},
+   {...scenario("どの処理が周期的な振幅を山に変えますか？",rhythmFourierMirrors.trace.choices,[rhythmFourierMirrors.trace.answer],"各番号で位相を回転して足すところを探します。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-trace"},
+   {...scenario("測定番号から得た分母をどう確かめますか？",rhythmFourierMirrors.denom.choices,[rhythmFourierMirrors.denom.answer],"分母で余りが1へ戻るかを見ます。"),operationTrial:"fpl-workshop-find-the-rhythm-in-the-fourier-mirrors-denom"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
