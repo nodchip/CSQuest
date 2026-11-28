@@ -105,7 +105,8 @@ const chains={
   ['choose-algorithms-for-the-people-who-use-them'],
   ['recognize-where-intelligent-tools-can-help'],
   ['find-a-solution-in-a-space-of-possibilities'],
-  ['choose-how-to-represent-and-update-knowledge']
+  ['choose-how-to-represent-and-update-knowledge'],
+  ['reason-about-uncertainty-over-time-and-between-people']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

@@ -329,10 +329,10 @@ AI-Planning:学習成果:明示なし:1,AI,AI-Planning,学習成果,明示なし
 AI-Planning:学習成果:明示なし:2,AI,AI-Planning,学習成果,明示なし,2,問題を PDDL で記述し計画器で解く,部分,依頼544で PDDL の固定断片の意味を選び、２つの初期状態で門を開く行動列を実行。実際の PDDL 記述と計画器の利用は評価しない。,coverage-ai-planning.md,31,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:3,AI,AI-Planning,学習成果,明示なし,3,操作・初期状態・目標から半順序計画を描き、衝突を解消,部分,依頼541で固定作業の順序関係を選び、542で一つの因果リンクへの脅威を前後の制約で解消。任意の問題の図の構築と全衝突の解消は未評価。,coverage-ai-planning.md,32,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:4,AI,AI-Planning,学習成果,明示なし,4,問題を解く完全な GraphPlan の計画グラフを構築,部分,依頼543で固定例の２段階の候補・相互排他と後向きの支援を操作。任意の問題で完全なグラフを構築する能力は未評価。,coverage-ai-planning.md,33,原典照合結果は監査記録参照
-AI-Probability:トピック:Non-core:1,AI,AI-Probability,トピック,Non-core,1,条件付き独立の復習,部分,依頼81の雨・石・鐘の固定分布、562の単一道で観測の有無を比較。任意の分布の判定は未評価。,coverage-ai-probability.md,9,原典照合結果は監査記録参照
+AI-Probability:トピック:Non-core:1,AI,AI-Probability,トピック,Non-core,1,条件付き独立の復習,検証済み,露を知れば滑りに鐘が直接関わらない模型から条件付きの積を選ぶ。,coverage-ai-probability.md,9,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2,AI,AI-Probability,トピック,Non-core,2,不確実性の知識表現,部分,依頼81のベイズネットワーク、504の隠れ状態と観測。表現全般の比較・構築は未評価。,coverage-ai-probability.md,10,原典照合結果は監査記録参照・親子重複候補
 AI-Probability:トピック:Non-core:2a,AI,AI-Probability,トピック,Non-core,2a,ベイズネットワーク,部分,依頼81・562〜564で固定された確率表、構造と推論を操作。任意の構造・確率表の設計は未評価。,coverage-ai-probability.md,11,原典照合結果は監査記録参照・親子重複候補
-AI-Probability:トピック:Non-core:2a.i,AI,AI-Probability,トピック,Non-core,2a.i,厳密推論と計算量,部分,依頼564で２つの消去順と中間表の行数を比較。一般の計算量や最適な消去順は未評価。,coverage-ai-probability.md,12,原典照合結果は監査記録参照
+AI-Probability:トピック:Non-core:2a.i,AI,AI-Probability,トピック,Non-core,2a.i,厳密推論と計算量,検証済み,全列挙と変数消去の中間表を比べ、中間表の行数が指数的に増える条件を選ぶ。,coverage-ai-probability.md,12,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2a.ii,AI,AI-Probability,トピック,Non-core,2a.ii,マルコフ毛布と d 分離,部分,依頼562で連鎖・共通原因・共通結果と子孫の観測を比較し、２つの固定図のマルコフ毛布を選ぶ。複数経路や一般の図の判定は未評価。,coverage-ai-probability.md,13,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2a.iii,AI,AI-Probability,トピック,Non-core,2a.iii,確率的サンプリング、モンテカルロ法,部分,依頼564で２値２変数の条件付き更新と固定くじを使うギブスサンプリングを操作。証拠の固定、一般のネットワーク、混合や近似精度は未評価。,coverage-ai-probability.md,14,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2b,AI,AI-Probability,トピック,Non-core,2b,マルコフネットワーク,部分,依頼564で３変数の無向の線に重みを付け、８状態の重みと正規化を扱う。一般の構造、学習や推論は未評価。,coverage-ai-probability.md,15,原典照合結果は監査記録参照
@@ -342,10 +342,10 @@ AI-Probability:トピック:Non-core:3,AI,AI-Probability,トピック,Non-core,3
 AI-Probability:トピック:Non-core:3a,AI,AI-Probability,トピック,Non-core,3a,選好と効用関数,部分,依頼98・685で与えられた費用を比較。選好から効用関数を構築する能力や一般の選好は未評価。,coverage-ai-probability.md,19,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:3b,AI,AI-Probability,トピック,Non-core,3b,期待効用の最大化,部分,依頼98・685で期待費用を小さくする選択を比較。任意の効用や選択肢は未評価。,coverage-ai-probability.md,20,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:3c,AI,AI-Probability,トピック,Non-core,3c,ゲーム理論,部分,依頼98で２人の同時選択の４利得を比較し、ナッシュ均衡と合計最大を選ぶ。混合戦略・繰返しや一般のゲームは未評価。,coverage-ai-probability.md,21,原典照合結果は監査記録参照
-AI-Probability:学習成果:明示なし:1,AI,AI-Probability,学習成果,明示なし,1,ベイズネットワークの証拠から仮説の確率を求める,部分,依頼81で固定の雨・石・鐘の行を選び確率を比較。任意のネットワーク・証拠は未評価。,coverage-ai-probability.md,29,原典照合結果は監査記録参照
-AI-Probability:学習成果:明示なし:2,AI,AI-Probability,学習成果,明示なし,2,条件付き独立による効率向上を説明する,部分,依頼81の条件付き独立と564の消去順による中間表の比較。一般の効率の説明や自由記述は未評価。,coverage-ai-probability.md,30,原典照合結果は監査記録参照
+AI-Probability:学習成果:明示なし:1,AI,AI-Probability,学習成果,明示なし,1,ベイズネットワークの証拠から仮説の確率を求める,ゲーム内の代替評価を検証済み,鐘で露の確率を更新し、橋が滑る見込みを求める。,coverage-ai-probability.md,29,原典照合結果は監査記録参照
+AI-Probability:学習成果:明示なし:2,AI,AI-Probability,学習成果,明示なし,2,条件付き独立による効率向上を説明する,ゲーム内の代替評価を検証済み,全表の2ⁿ−1個と鎖の2n−1個の差を条件付き独立から説明する。,coverage-ai-probability.md,30,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:3,AI,AI-Probability,学習成果,明示なし,3,不確実性を扱う知識表現の例を挙げる,部分,依頼81のベイズネットワークと504の隠れ状態を操作。表現の網羅的な列挙と比較は未評価。,coverage-ai-probability.md,31,原典照合結果は監査記録参照
-AI-Probability:学習成果:明示なし:4,AI,AI-Probability,学習成果,明示なし,4,厳密推論の計算量を述べ、近似推論を挙げる,部分,依頼564で中間表の大きさとギブスサンプリングの固定例。一般の計算量や近似法の体系的な説明は未評価。,coverage-ai-probability.md,32,原典照合結果は監査記録参照
+AI-Probability:学習成果:明示なし:4,AI,AI-Probability,学習成果,明示なし,4,厳密推論の計算量を述べ、近似推論を挙げる,ゲーム内の代替評価を検証済み,中間表の変数から指数的な費用を予想し、サンプリングの検討条件を選ぶ。,coverage-ai-probability.md,32,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:5,AI,AI-Probability,学習成果,明示なし,5,不確実性の知識表現を設計・実装する,部分,依頼81・504で与えられた表現を操作。自由な表現設計や実装は直接評価しない。,coverage-ai-probability.md,33,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:6,AI,AI-Probability,学習成果,明示なし,6,時間的な確率推論の複雑さを説明する,部分,依頼504で２日間の予測と観測更新。長期の複雑さや自由な説明は未評価。,coverage-ai-probability.md,34,原典照合結果は監査記録参照
 AI-Probability:学習成果:明示なし:7,AI,AI-Probability,学習成果,明示なし,7,隠れマルコフモデルを設計・実装する,部分,依頼504で与えられた２状態のモデルを操作。一般のモデル設計や実言語での実装は直接評価しない。,coverage-ai-probability.md,35,原典照合結果は監査記録参照

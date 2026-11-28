@@ -1,3 +1,4 @@
+import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
 import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
 import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
 import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
@@ -9600,6 +9601,15 @@ export const newEntrances={
    {...scenario("霧の見込みが6/7のとき、帳面は覆った方が平均の損失を減らせますか？",fogUtilitySelectionCases.loss.choices,[fogUtilitySelectionCases.loss.answer],"濡らしたくない荷を守る覆いをかけるか決める"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-loss"},
    {...scenario("湿るときの費用だけが違う荷物について、どう選び分けますか？",fogUtilitySelectionCases.different.choices,[fogUtilitySelectionCases.different.answer],"同じ見込みでも、別の荷は湿っても損失が小さい"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-different"},
    {...scenario("平均と最大の損失をどう扱うか決めるとき、どんな条件も確かめますか？",fogUtilitySelectionCases.preference.choices,[fogUtilitySelectionCases.preference.answer],"安いことと、最大の損失を小さくすることを比べる"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-preference"},
+  ]},
+ 'workshop-sum-only-the-hidden-weather-states-that-are-needed':{region:'workshop',title:"記録した関係から、橋の滑りやすさを見積もれました",goal:"観測の確率をまとめ、条件付き独立で計算を減らし、厳密な計算に必要な表の大きさを確かめましょう。",person:'lira',
+  endingAlt:"窓の外の霧を見ながら、書庫の係が観測の色札を木の仕切りに分けて並べています。",
+  intro:"鐘が鳴ったとき、露で橋が滑りやすいことがあります。直接見ていない天気や露を考えながら、必要な関係を順に数えます。",
+  lesson:"条件付き独立が分かれば、小さい確率表を使って推論できます。必要な状態だけが残るよう順に計算しますが、多くの変数を同時に含む表では行数が急増します。",
+  scenarios:[
+   {...scenario("鐘を聞いたときの露の見込みから、橋が滑る確率をどう求めますか？",bayesVariableEliminationCases.chain.choices,[bayesVariableEliminationCases.chain.answer],"鐘が鳴ったとき、露で橋が滑りやすいか調べる"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-chain"},
+   {...scenario("鎖につながる状態を使うと、なぜ表の値が少なくなりますか？",bayesVariableEliminationCases.factor.choices,[bayesVariableEliminationCases.factor.answer],"場面ごとに記録する確率の数を比べる"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-factor"},
+   {...scenario("中間表が大きくなったとき、厳密推論と近似をどのように考えますか？",bayesVariableEliminationCases.width.choices,[bayesVariableEliminationCases.width.answer],"一緒に考えなければならない変数の数を見る"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-width"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
