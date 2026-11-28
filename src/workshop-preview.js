@@ -1,3 +1,4 @@
+import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
 import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
 import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
@@ -5529,6 +5530,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-plan-an-answer-before-the-gates-open-shift":{button:'workshop-plan-an-answer-before-the-gates-open-trial',label:"この判断を試す",success:"道を一本追加するたび候補は2倍になるので、10本の増加は1,024倍です。",run:gateBudgetComparisonCases.shift.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-plan-an-answer-before-the-gates-open-choice":{button:'workshop-plan-an-answer-before-the-gates-open-trial',label:"この判断を試す",success:"必要な答えと締切を確認し、使える手順の実装と実行を見積もります。",run:gateBudgetComparisonCases.choice.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-plan-an-answer-before-the-gates-open-tell":{button:'workshop-plan-an-answer-before-the-gates-open-trial',label:"この判断を試す",success:"候補の増え方と、仮定した速さからの見積もりを区別できました。",run:gateBudgetComparisonCases.tell.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-a-lookup-through-the-orchard-branches":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"値の大小で片方の枝だけを使い、平衡なら長い片寄りができません。",run:orchardLookupCostsCases.branches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-a-lookup-through-the-orchard-queues":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"参照の前提と、最悪でどこまでたどるかを考えられました。",run:orchardLookupCostsCases.queues.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-a-lookup-through-the-orchard-trails":{button:'workshop-shorten-a-lookup-through-the-orchard-trial',label:"この判断を試す",success:"目的と、調べる可能性のある部分を基に回数を数えます。",run:orchardLookupCostsCases.trails.run,draw:drawNoticeLogicTable},

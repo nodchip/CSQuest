@@ -553,11 +553,11 @@ AL-Complexity:学習成果:CS Core:2,AL,AL-Complexity,学習成果,CS Core,2,各
 AL-Complexity:学習成果:CS Core:3,AL,AL-Complexity,学習成果,CS Core,3,各成長を示すアルゴリズムを説明,ゲーム内の代替評価を検証済み,表の積、部分集合列挙、順列列挙、二つの整列でどこを数えたかを選ぶ。,coverage-al-complexity.md,56,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:4,AL,AL-Complexity,学習成果,CS Core,4,基礎単位の各アルゴリズムの計算量と理由,ゲーム内の代替評価を検証済み,基礎の個別検証と、探索・整列・グラフ・文字列・データ構造で上限を決める操作の照合を組み合わせる。,coverage-al-complexity.md,57,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:5,AL,AL-Complexity,学習成果,CS Core,5,単純な手順の成長を非形式的に評価,ゲーム内の代替評価を検証済み,棚が増えた場合の三手順の回数を予想し、前提を確認する。,coverage-al-complexity.md,58,原典照合結果は監査記録参照
-AL-Complexity:学習成果:CS Core:6,AL,AL-Complexity,学習成果,CS Core,6,実装と実行の実行可能性を考え解法を選択,部分,344で固定探索の比較。一般の設計と実行可能性は未評価。,coverage-al-complexity.md,59,原典照合結果は監査記録参照
+AL-Complexity:学習成果:CS Core:6,AL,AL-Complexity,学習成果,CS Core,6,実装と実行の実行可能性を考え解法を選択,ゲーム内の代替評価を検証済み,候補数と締切の固定例で、実装できるかと実行が収まるかを分けて判断する。,coverage-al-complexity.md,59,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:7,AL,AL-Complexity,学習成果,CS Core,7,規模を変えた実測と理論分析を比較,ゲーム内の代替評価を検証済み,二規模の計測を線形探索の O(n) と二分探索の O(log n) の最悪回数と比較する。,coverage-al-complexity.md,60,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:8,AL,AL-Complexity,学習成果,CS Core,8,時間と領域のトレードオフを例示,ゲーム内の代替評価を検証済み,納品する情報が異なる三場面で時間と領域のどちらを使うか選ぶ。,coverage-al-complexity.md,61,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:9,AL,AL-Complexity,学習成果,CS Core,9,木の平衡と探索効率,ゲーム内の代替評価を検証済み,15節の片寄った木と平衡な木の最悪比較を根を含む15回と4回で比較する。,coverage-al-complexity.md,62,原典照合結果は監査記録参照
-AL-Complexity:学習成果:CS Core:10,AL,AL-Complexity,学習成果,CS Core,10,非技術者に実行可能性と O を説明,部分,334・335で固定例を比較。自由な説明は未評価。,coverage-al-complexity.md,63,原典照合結果は監査記録参照
+AL-Complexity:学習成果:CS Core:10,AL,AL-Complexity,学習成果,CS Core,10,非技術者に実行可能性と O を説明,ゲーム内の代替評価を検証済み,増え方を道一本で候補が倍と表し、仮の処理速度での所要時間と区別して伝える。,coverage-al-complexity.md,63,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:11,AL,AL-Complexity,学習成果,CS Core,11,NP完全性の意義,部分,414で P と NP への含意を整理。一般の説明は未評価。,coverage-al-complexity.md,64,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:12,AL,AL-Complexity,学習成果,CS Core,12,NP困難・NP・NP完全の関係,部分,414で性質を整理。一般の証明は未評価。,coverage-al-complexity.md,65,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:13,AL,AL-Complexity,学習成果,CS Core,13,NP完全問題の例,部分,411・412で固定例を操作。一般の説明は未評価。,coverage-al-complexity.md,66,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
 import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
 import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
@@ -9057,6 +9058,15 @@ export const newEntrances={
    {...scenario("左右の深さをそろえると、どうして探索を短くできるのですか？",orchardLookupCostsCases.branches.choices,[orchardLookupCostsCases.branches.answer],"15個の札を探索木に並べる"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-branches"},
    {...scenario("四つのデータの持ち方では、どの条件が仕事を決めますか？",orchardLookupCostsCases.queues.choices,[orchardLookupCostsCases.queues.answer],"基礎の依頼で、数えた操作を取り出す"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-queues"},
    {...scenario("一つの札を探す仕事と、複数の候補や道を調べる仕事をどう数えますか？",orchardLookupCostsCases.trails.choices,[orchardLookupCostsCases.trails.answer],"すべての交差点に到達する探索と、一つの札を探す操作"),operationTrial:"fpl-workshop-shorten-a-lookup-through-the-orchard-trails"},
+  ]},
+ 'workshop-plan-an-answer-before-the-gates-open':{region:'workshop',title:"門が開くまでの計画を立てられました",goal:"20本と30本の候補で時間を見積もり、誰にでも伝わる説明を選びましょう。",person:'lira',
+  endingAlt:"村の係たちが、灯りのともる掲示台で開門に備えた道の案を確認しています。",
+  intro:"使う道の組合せを1分で調べたい、と係が相談にきました。一候補を同じ仕事量で扱い、仮に毎秒10万件を調べられるとします。",
+  lesson:"実行可能性を判断するには、仕事の増え方、規模、処理能力の仮定、締切を合わせます。代わりの手順は、求める保証と実装にかかる時間も比べて選びます。",
+  scenarios:[
+   {...scenario("1分の締切に間に合うのはどちらの規模ですか？",gateBudgetComparisonCases.shift.choices,[gateBudgetComparisonCases.shift.answer],"門が開くまでに使える時間を確認する"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-shift"},
+   {...scenario("30本で別の手順を選ぶには何を確かめますか？",gateBudgetComparisonCases.choice.choices,[gateBudgetComparisonCases.choice.answer],"30本から条件に合う候補を締切までに選びたい"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-choice"},
+   {...scenario("担当者に、候補の増え方と見積もりをどう説明しますか？",gateBudgetComparisonCases.tell.choices,[gateBudgetComparisonCases.tell.answer],"実測をしていない見積もりを担当者に伝える"),operationTrial:"fpl-workshop-plan-an-answer-before-the-gates-open-tell"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
