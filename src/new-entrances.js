@@ -1,3 +1,4 @@
+import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
@@ -7919,6 +7920,15 @@ export const newEntrances={
    {...scenario("朝の点検と荷物の確認を、どのきっかけで始めますか？",whenRequestsArrive.start.choices,[whenRequestsArrive.start.answer],"時刻に合わせる仕事と、依頼が来る仕事を分けます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-start"},
    {...scenario("依頼が三つ届きました。空いている活動枠が二つならどうしますか？",whenRequestsArrive.limit.choices,[whenRequestsArrive.limit.answer],"空きと列の先頭を見ます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-limit"},
    {...scenario("返事が C、A、B の順で届きました。どの値を誰に返しますか？",whenRequestsArrive.reply.choices,[whenRequestsArrive.reply.answer],"結果の順よりも、結果に付いた依頼IDを見ます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-reply"},
+  ]},
+ 'workshop-keep-both-ledgers-correct-when-a-room-closes':{region:'workshop',title:"二つの帳面の在庫を正しく引き継げました",goal:"二つの帳面の確定と、閉じた後の記録を確かめよう。",person:'lira',
+  endingAlt:"工房の二つの帳面と移動する箱を前に、受付係が回復した記録と移動前の札を照合している。",
+  intro:"箱三つを西から東へ移し、在庫を帳面に書きます。途中で部屋が閉じた場合も、帳面の合計が合うようにしましょう。",
+  lesson:"原子性は、一組の更新がすべて確定するか、確定しないかをうまく区切る性質です。この例では一つの取引にして、東西の確定値の合計が16になる条件を守ります。一つずつの実行は同時更新の競合を除けます。装置の故障に備えるためには、確定した記録をどこまで回復できるかも調べます。",
+  scenarios:[
+   {...scenario("西から引き、東に足す在庫を、いつ確定しますか？",committedWarehouseTransfer.during.choices,[committedWarehouseTransfer.during.answer],"外から見える合計がどうなるか考えます。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-during"},
+   {...scenario("西の分を引いたところで確定せず閉じました。開き直すとどうなりますか？",committedWarehouseTransfer.crash.choices,[committedWarehouseTransfer.crash.answer],"確定する前に閉じたときの行を見ます。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-crash"},
+   {...scenario("一つずつ処理するだけで、故障に備えられますか？",committedWarehouseTransfer.claim.choices,[committedWarehouseTransfer.claim.answer],"活動の競合を防ぐ条件と、記録を守る条件を整理します。"),operationTrial:"fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-claim"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

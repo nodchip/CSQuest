@@ -2742,8 +2742,8 @@ PDC-Programs:トピック:CS Core:3c,PDC,PDC-Programs,トピック,CS Core,3c,�
 PDC-Programs:トピック:CS Core:3d,PDC,PDC-Programs,トピック,CS Core,3d,他の完了に依存する活動,検証済み,変換がそろうまでは集計を開始せず、両方の小計ができてから最終合計を求める。,coverage-pdc-programs.md,22,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:3e,PDC,PDC-Programs,トピック,CS Core,3e,粒度と活動開始の費用,検証済み,荷物12個を１・６・12個の束で扱い、２人の準備回数と完了時間を比べる。,coverage-pdc-programs.md,23,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4a,PDC,PDC-Programs,トピック,CS Core,4a,順序のない動作の非決定性,検証済み,二人の読み・加算・書戻しの順を変え、同じ二つの更新の結果が１または２になることを試す。,coverage-pdc-programs.md,24,原典照合結果は監査記録参照
-PDC-Programs:トピック:CS Core:4b,PDC,PDC-Programs,トピック,CS Core,4b,一貫性・安全性・原子性,部分,16・39で排他と競合順序を比較。一般の合意や一貫性は未評価。,coverage-pdc-programs.md,25,原典照合結果は監査記録参照
-PDC-Programs:トピック:CS Core:4c,PDC,PDC-Programs,トピック,CS Core,4c,障害耐性,部分,502で成功・例外時の中止を比較。分散障害やビザンチン障害は未評価。,coverage-pdc-programs.md,26,原典照合結果は監査記録参照
+PDC-Programs:トピック:CS Core:4b,PDC,PDC-Programs,トピック,CS Core,4b,一貫性・安全性・原子性,検証済み,東西の確定値の合計を維持し、更新途中の状態を公開しない取引を選ぶ。,coverage-pdc-programs.md,25,原典照合結果は監査記録参照
+PDC-Programs:トピック:CS Core:4c,PDC,PDC-Programs,トピック,CS Core,4c,障害耐性,検証済み,未確定状態と確定した状態を、接続の停止と再開後の値によって比較する。,coverage-pdc-programs.md,26,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:4d,PDC,PDC-Programs,トピック,CS Core,4d,設計のトレードオフ,部分,161で仮定した分担・時間・電力・エネルギーを比較。一般の設計や実測は未評価。,coverage-pdc-programs.md,27,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5a,PDC,PDC-Programs,トピック,KA Core,5a,命令・データ並列,部分,158で命令の重なり、162でデータ並列を操作。実機は未評価。,coverage-pdc-programs.md,28,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5b,PDC,PDC-Programs,トピック,KA Core,5b,SIMD・異種データ並列,部分,162で SIMD・MIMD の固定例。実 GPU や異種構成は未評価。,coverage-pdc-programs.md,29,原典照合結果は監査記録参照
@@ -2752,7 +2752,7 @@ PDC-Programs:トピック:KA Core:5d,PDC,PDC-Programs,トピック,KA Core,5d,�
 PDC-Programs:トピック:KA Core:5e,PDC,PDC-Programs,トピック,KA Core,5e,ネットワーク分散システム,検証済み,ローカルHTTPで別の通信役へ同一IDの依頼を二度送り、1回の計算と同じ応答を確認。,coverage-pdc-programs.md,32,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,量子・分子などの新技術,部分,677〜679で量子状態の固定模型。分子計算や実機は未評価。,coverage-pdc-programs.md,33,原典照合結果は監査記録参照
 PDC-Programs:学習成果:CS Core:1,PDC,PDC-Programs,学習成果,CS Core,1,数値式の並列化を DAG で表す,ゲーム内の代替評価を検証済み,数値式の４作業を直接の依存で結び、二つの加算を同時に始める依存図を作る。任意のグラフ作成は評価外。,coverage-pdc-programs.md,39,原典照合結果は監査記録参照
-PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一貫性・障害耐性と逐次実行の関係,部分,1043で逐次更新・競合・複製遅延と停止を比較。逐次の抽象モデルと実装装置の故障を区別し、自由な説明や一般の保証は未評価。,coverage-pdc-programs.md,40,原典照合結果は監査記録参照
+PDC-Programs:学習成果:CS Core:2,PDC,PDC-Programs,学習成果,CS Core,2,一貫性・障害耐性と逐次実行の関係,ゲーム内の代替評価を検証済み,逐次実行で消える活動間の競合と、実装装置の停止・記録の回復を区別する。,coverage-pdc-programs.md,40,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:3,PDC,PDC-Programs,学習成果,KA Core,3,イベントを効率的に数える関数を書く,部分,1121で毎回の共有更新と塔ごとの小計・集約を操作し、更新回数と途中の値を比較。実コードや実性能は評価しない。,coverage-pdc-programs.md,41,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:4,PDC,PDC-Programs,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,部分,130・419で分担・選択・集約を操作。実コードと一般の方式は評価しない。,coverage-pdc-programs.md,42,原典照合結果は監査記録参照
 PDC-Programs:学習成果:KA Core:5,PDC,PDC-Programs,学習成果,KA Core,5,要求ごとに活動を作るサービスを書く,ゲーム内の代替評価を検証済み,案内ページへの要求、待ち列、活動の生成、ID付きの処理結果の配分を固定例から選ぶ。実物のサービス作成は評価外。,coverage-pdc-programs.md,43,原典照合結果は監査記録参照

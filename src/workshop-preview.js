@@ -1,3 +1,4 @@
+import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
 import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
@@ -5416,6 +5417,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-during":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"二つの更新を一つにまとめて確定する",success:"箱の合計を16に保てました。",run:committedWarehouseTransfer.during.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-crash":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"未確定と確定の記録を読み分ける",success:"途中の変更を取り消した値を確認できました。",run:committedWarehouseTransfer.crash.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-both-ledgers-correct-when-a-room-closes-claim":{button:'workshop-keep-both-ledgers-correct-when-a-room-closes-trial',label:"実行の順序と障害後の記録を区別する",success:"順序と障害を別の条件として扱えました。",run:committedWarehouseTransfer.claim.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-right-work-when-a-request-arrives-start":{button:'workshop-start-the-right-work-when-a-request-arrives-trial',label:"手続きと出来事で活動を始める",success:"別々のきっかけを選べました。",run:whenRequestsArrive.start.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-right-work-when-a-request-arrives-limit":{button:'workshop-start-the-right-work-when-a-request-arrives-trial',label:"要求の列で同時に動く数を制限する",success:"三つの要求を順に受け付けられました。",run:whenRequestsArrive.limit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-start-the-right-work-when-a-request-arrives-reply":{button:'workshop-start-the-right-work-when-a-request-arrives-trial',label:"完了の順と依頼を区別する",success:"三人に別々の返事を届けられました。",run:whenRequestsArrive.reply.run,draw:drawNoticeLogicTable},
