@@ -2003,8 +2003,8 @@ HCI-Design:トピック:CS Core:1c,HCI,HCI-Design,トピック,CS Core,1c,使い
 HCI-Design:トピック:CS Core:1d,HCI,HCI-Design,トピック,CS Core,1d,試作の粒度,検証済み,外見、範囲の広さ、動く処理の深さを比較,coverage-hci-design.md,13,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:2,HCI,HCI-Design,トピック,CS Core,2,設計パターン,部分,反復・ユニバーサル・インタラクション設計は子を参照。実践全般は未評価。,coverage-hci-design.md,14,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:CS Core:2a,HCI,HCI-Design,トピック,CS Core,2a,反復設計,検証済み,利用の目的、変更、操作での観察と次の改修をつなぐ,coverage-hci-design.md,15,原典照合結果は監査記録参照
-HCI-Design:トピック:CS Core:2b,HCI,HCI-Design,トピック,CS Core,2b,ユニバーサルデザイン,部分,22・427 は複数の手がかりと入出力方法。一般の設計過程は未評価。,coverage-hci-design.md,16,原典照合結果は監査記録参照
-HCI-Design:トピック:CS Core:2c,HCI,HCI-Design,トピック,CS Core,2c,インタラクション設計,部分,287 は固定の表示と取消し。設計全般は未評価。,coverage-hci-design.md,17,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:2b,HCI,HCI-Design,トピック,CS Core,2b,ユニバーサルデザイン,検証済み,一回で操作する代替、同等の情報、異なる条件での検査を選択,coverage-hci-design.md,16,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:2c,HCI,HCI-Design,トピック,CS Core,2c,インタラクション設計,検証済み,動作・状態・フィードバック・回復を用件に合わせて選択,coverage-hci-design.md,17,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3,HCI,HCI-Design,トピック,CS Core,3,設計上の制約,部分,プラットフォーム・端末・資源とトレードオフは子を参照。一般の設計判断は未評価。,coverage-hci-design.md,18,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:CS Core:3a,HCI,HCI-Design,トピック,CS Core,3a,プラットフォームの制約,部分,1030で Web の事前保存と通信・初訪問の固定条件を比較。ブラウザーや実端末全般は未評価。,coverage-hci-design.md,19,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3b,HCI,HCI-Design,トピック,CS Core,3b,端末の制約,部分,427 は架空の入出力方法を比較。実端末は未評価。,coverage-hci-design.md,20,原典照合結果は監査記録参照
@@ -2037,7 +2037,7 @@ HCI-Design:トピック:Non-core:9,HCI,HCI-Design,トピック,Non-core,9,３D �
 HCI-Design:トピック:Non-core:10,HCI,HCI-Design,トピック,Non-core,10,非同期インタラクション,部分,288 は遅れた通知と競合。モデル全般は未評価。,coverage-hci-design.md,47,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:11,HCI,HCI-Design,トピック,Non-core,11,創造性を支援する道具,部分,826 で紋章の升目を編集し、操作を戻し、２案を保存して比較。実利用者の創作・道具の効果は未評価。,coverage-hci-design.md,48,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:12,HCI,HCI-Design,トピック,Non-core,12,音声 UI,部分,427 は架空の音声入出力を候補として比較。音声 UI の設計全般は未評価。,coverage-hci-design.md,49,原典照合結果は監査記録参照
-HCI-Design:学習成果:CS Core:1,HCI,HCI-Design,学習成果,CS Core,1,指定された対話方法に合わせてシステム設計を提案,部分,287・427 の固定選択。自由な提案は未評価。,coverage-hci-design.md,55,原典照合結果は監査記録参照
+HCI-Design:学習成果:CS Core:1,HCI,HCI-Design,学習成果,CS Core,1,指定された対話方法に合わせてシステム設計を提案,ゲーム内の代替評価を検証済み,一押しとキーボードの指定条件から設計候補と確認を選ぶ,coverage-hci-design.md,55,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2,HCI,HCI-Design,学習成果,CS Core,2,利用者理解・開発・評価・反映を含む反復過程,ゲーム内の代替評価を検証済み,声と目的から増分を作り試し、別の条件での次の反復を選ぶ,coverage-hci-design.md,56,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:学習成果:CS Core:2a,HCI,HCI-Design,学習成果,CS Core,2a,反復過程：利用者を理解,ゲーム内の代替評価を検証済み,旅人の目的、手荷物と入口での行動から必要を選ぶ,coverage-hci-design.md,57,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2b,HCI,HCI-Design,学習成果,CS Core,2b,反復過程：増分を開発,ゲーム内の代替評価を検証済み,試作結果から次の増分の表示と状態条件を選ぶ,coverage-hci-design.md,58,原典照合結果は監査記録参照

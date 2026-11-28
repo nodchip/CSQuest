@@ -1,3 +1,4 @@
+import {designOneActionNoticeInteraction} from "./workshop-make-a-notice-usable-with-one-action-and-clear-feedback.js";
 import {iterateAPrototypeForClosedRouteNotices} from "./workshop-repeat-a-route-sign-design-after-observing-its-use.js";
 import {disposableNoticePrototypeScope} from "./workshop-choose-what-to-build-and-discard-after-a-notice-prototype.js";
 import {rapidPaperRoutePrototype} from "./workshop-try-two-paper-notices-before-building-a-routing-tool.js";
@@ -12483,6 +12484,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初の観察から、どの増分を作ってどう確かめますか？",iterateAPrototypeForClosedRouteNotices.observe.choices,[iterateAPrototypeForClosedRouteNotices.observe.answer],"最初の札を試した記録"),operationTrial:"fpl-workshop-repeat-a-route-sign-design-after-observing-its-use-observe"},
    {...scenario("変更後の結果を、次にどの案へ反映しますか？",iterateAPrototypeForClosedRouteNotices.review.choices,[iterateAPrototypeForClosedRouteNotices.review.answer],"改修後の架空の観察"),operationTrial:"fpl-workshop-repeat-a-route-sign-design-after-observing-its-use-review"},
+  ]},
+ 'workshop-make-a-notice-usable-with-one-action-and-clear-feedback':{region:'workshop',title:"一回の操作で、今使える道を確かめられるようにしよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房が地図を引っ張って別の道に切り替える模型を作りました。一つの押し操作やキーで、同じ案内を得られるか確かめます。",
+  intro:"工房が地図を引っ張って別の道に切り替える模型を作りました。一つの押し操作やキーで、同じ案内を得られるか確かめます。",
+  lesson:"インタラクション設計では、入力、変化した状態、結果を伝える方法、誤りから戻る手段を組み立てます。同じ目的に対し、初めから複数の人が無理なく操作できる方法を用意し、使う条件ごとに検証します。",
+  scenarios:[
+   {...scenario("一回押す操作で道を選ぶとき、どんな返事と戻り方が必要ですか？",designOneActionNoticeInteraction.observe.choices,[designOneActionNoticeInteraction.observe.answer],"地図で同じ仕事をする条件"),operationTrial:"fpl-workshop-make-a-notice-usable-with-one-action-and-clear-feedback-observe"},
+   {...scenario("同じ地図がいろいろな人に使えるか、どう試しますか？",designOneActionNoticeInteraction.review.choices,[designOneActionNoticeInteraction.review.answer],"同じ案内が得られるかの試験"),operationTrial:"fpl-workshop-make-a-notice-usable-with-one-action-and-clear-feedback-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
