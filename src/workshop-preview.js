@@ -1,3 +1,4 @@
+import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
@@ -5442,6 +5443,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-few":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"競合が少ない場合の待ちと再試行を比べる",success:"少ない競合で取れる方法を選べました。",run:optimisticConflictAndProgress.few.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-many":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"競合が多い場合の負担を数える",success:"比較に使うやり直し回数を求められました。",run:optimisticConflictAndProgress.many.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-progress":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"全体の進行と個別の完了を区別する",success:"一人が完了できない条件を確かめられました。",run:optimisticConflictAndProgress.progress.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-confirmations-when-replies-may-disagree-fault":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"停止と矛盾する返信を区別する",success:"違う失敗のしかたを分類できました。",run:trustQuorumsAndWork.fault.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-confirmations-when-replies-may-disagree-quorum":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"矛盾する承認を防ぐ共通部分を調べる",success:"どの一か所が問題でも、共通する規則を守る場所を確認できました。",run:trustQuorumsAndWork.quorum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-confirmations-when-replies-may-disagree-work":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"決定の根拠と残る条件を比べる",success:"方式に依る信頼の前提を説明できました。",run:trustQuorumsAndWork.work.run,draw:drawNoticeLogicTable},

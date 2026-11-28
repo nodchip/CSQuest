@@ -1,3 +1,4 @@
+import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
@@ -8179,6 +8180,15 @@ export const newEntrances={
    {...scenario("返事が来ない場合と、同じ場所から矛盾する返事が来る場合をどう扱いますか？",trustQuorumsAndWork.fault.choices,[trustQuorumsAndWork.fault.answer],"止まった場所は答えを返しません。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-fault"},
    {...scenario("四か所のうち三か所ずつの承認を比べます。片方が規則を破っても何が言えますか？",trustQuorumsAndWork.quorum.choices,[trustQuorumsAndWork.quorum.answer],"二組に重なる場所の数を調べます。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-quorum"},
    {...scenario("身元で投票を数える方式と、作業証明を使う方式をどう比べますか？",trustQuorumsAndWork.work.choices,[trustQuorumsAndWork.work.answer],"履歴を選ぶ根拠と前提を確認します。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-work"},
+  ]},
+ 'workshop-decide-when-to-wait-and-when-to-retry-an-update':{region:'workshop',title:"同じ帳面の変更で、待つ場合とやり直す場合を比べられました",goal:"同じ値を何人が変えるかを見て、再試行と鍵を使う方法を選ぼう。",person:'lira',
+  endingAlt:"同じ帳面の前で二人の係が版の札を確かめ、先に通す変更を決めている。",
+  intro:"四人で帳面を更新します。版を照らし合わせてから確定する方法と、先に鍵を取って作業する方法を比べましょう。",
+  lesson:"楽観的な制御では、競合が少ないと作業を進めやすい一方、同じ値を変える活動が重なると読み直しが増えます。先にロックで保護する方式ではやり直しを抑えられる場合がありますが、他の活動を待たせます。同じ割り込みが続くと、全体で更新が進んでいても、ある活動だけが完了しない場合があります。",
+  scenarios:[
+   {...scenario("それぞれ違う札を更新する場合に、最初に考えるべき違いはどれですか？",optimisticConflictAndProgress.few.choices,[optimisticConflictAndProgress.few.answer],"関係ない変更同士が競合するか考えます。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-few"},
+   {...scenario("四人が同じ版を読んで始め、毎回一人だけ成功します。やり直しは何回ですか？",optimisticConflictAndProgress.many.choices,[optimisticConflictAndProgress.many.answer],"各回の、成功しなかった人数を足します。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-many"},
+   {...scenario("Aが読み直すたびにBが先に確定しています。Aが終われるか、どう考えますか？",optimisticConflictAndProgress.progress.choices,[optimisticConflictAndProgress.progress.answer],"何が繰り返されるとAの版が古くなるかを見ます。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-progress"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

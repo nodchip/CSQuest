@@ -2659,8 +2659,8 @@ PDC-Communication:学習成果:KA Core:6,PDC,PDC-Communication,学習成果,KA C
 PDC-Communication:学習成果:KA Core:7,PDC,PDC-Communication,学習成果,KA Core,7,待機する送信によるデッドロックの例,ゲーム内の代替評価を検証済み,両者の待機する送信と、片方の受信を先にする例を選ぶ。自由な構成は評価外。,coverage-pdc-communication.md,49,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:8,PDC,PDC-Communication,学習成果,KA Core,8,複数ロックの進行不能を避ける手法,ゲーム内の代替評価を検証済み,二つの鍵の循環待ちを見つけ、共通の取得順を設計し、公平性と区別する。自由な説明は評価外。,coverage-pdc-communication.md,50,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:9,PDC,PDC-Communication,学習成果,KA Core,9,アクセスやメッセージの順序変更を示すプログラム,ゲーム内の代替評価を検証済み,保留と反映、公開に必要な順序を選ぶ。自由なコードと実機再現は評価外。,coverage-pdc-communication.md,51,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:10,PDC,PDC-Communication,学習成果,KA Core,10,競合率による楽観・保守的制御の比較,部分,依頼451で競合のない・ある固定順序の拒否と待ちを比較。確率的な競合率や実時間は未評価。,coverage-pdc-communication.md,52,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:11,PDC,PDC-Communication,学習成果,KA Core,11,楽観的更新が完了しない例,部分,依頼451で他方が割り込み２回拒否される固定順序。同じ干渉が続く場合の可能性を説明し、有限の観察から無限を断定しない。一般の進行保証は未評価。,coverage-pdc-communication.md,53,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:10,PDC,PDC-Communication,学習成果,KA Core,10,競合率による楽観・保守的制御の比較,ゲーム内の代替評価を検証済み,違うキー、同じキーに競合する固定履歴、読み直しと待機を比較。自由に説明する評価は対象外。,coverage-pdc-communication.md,52,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:11,PDC,PDC-Communication,学習成果,KA Core,11,楽観的更新が完了しない例,ゲーム内の代替評価を検証済み,Bが毎回先に更新しAを失敗させる実行と、有限の観測と無限に続く仮定を区別する。,coverage-pdc-communication.md,53,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:12,PDC,PDC-Communication,学習成果,KA Core,12,より拡張性・信頼性・可用性の高いストアへ変更,未照合,実システムの変更と評価は未確認。,coverage-pdc-communication.md,54,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:13,PDC,PDC-Communication,学習成果,KA Core,13,複製ストア上で障害時も map を維持するプログラム,部分,依頼190・193の複製の固定模型は関連例。実プラットフォーム上の耐障害プログラムは未評価。,coverage-pdc-communication.md,55,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:1,PDC,PDC-Coordination,トピック,CS Core,1,作業間の依存関係,部分,16・30・90で排他、循環、作業完了を比較。一般の依存関係は未評価。,coverage-pdc-coordination.md,11,原典照合結果は監査記録参照・親子重複候補
