@@ -1,3 +1,4 @@
+import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
 import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
 import {ledSwitchCircuit,drawVirtualLed} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
 import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
@@ -5813,6 +5814,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-construct":{button:'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-trial',label:"この判断を試す",success:"土台の全体から半径４、深さ４の円柱の体積64πを引きます。くぼみの下に４mmの厚みが残る形です。",run:tokenTrayCadSolid.construct.run,reference:tokenTrayCadSolid.construct.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-inspect":{button:'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-trial',label:"この判断を試す",success:"形が開けることだけでなく、固体が有効で、寸法とくぼみが決めた値になることを確認します。",run:tokenTrayCadSolid.inspect.run,reference:tokenTrayCadSolid.inspect.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-target":{button:'workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-trial',label:"この判断を試す",success:"50から20を引くと30。使う幅60の半分なので、角度は120の半分です。途切れた値は到着した信号と区別します。",run:servoBridgeSample.target.run,reference:servoBridgeSample.target.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-movement":{button:'workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-trial',label:"この判断を試す",success:"30°は120°より小さいので正の方向に15°進みます。送った目標と、動く速さ、位置の確認は別です。",run:servoBridgeSample.movement.run,reference:servoBridgeSample.movement.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-switch":{button:'workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led-trial',label:"この判断を試す",success:"プルアップでは離した入力が高く、押すと低くなります。制御部がその状態を判断して、別の出力に点灯を指示します。",run:ledSwitchCircuit.switch.run,reference:ledSwitchCircuit.switch.reference,draw:drawVirtualLed},

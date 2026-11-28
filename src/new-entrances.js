@@ -1,3 +1,4 @@
+import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
 import {servoBridgeSample} from "./workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target.js";
 import {ledSwitchCircuit} from "./workshop-connect-a-virtual-switch-to-a-controller-and-light-an-led.js";
 import {dialAdcCalibration} from "./workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting.js";
@@ -11867,6 +11868,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("50を読むと角度の目標はいくつですか。信号が無効ならどう扱いますか？",servoBridgeSample.target.choices,[servoBridgeSample.target.answer],"センサーの値20〜80を旗の目標0〜120°へ変換する"),operationTrial:"fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-target"},
    {...scenario("旗が30°で目標が120°です。一回の更新で実際に向く角度はいくつですか？",servoBridgeSample.movement.choices,[servoBridgeSample.movement.answer],"旗はまだ30°。80を読んだあとに一回進める"),operationTrial:"fpl-workshop-send-a-sensor-reading-to-a-servo-and-check-when-it-reaches-the-target-movement"},
+  ]},
+ 'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package':{region:'workshop',title:"小物入れの立体を作り、くぼみの深さを確認しよう",goal:"立体の土台とくぼみの形を決め、CADで作った結果の寸法と体積を確かめます。",person:'lira',
+  endingAlt:"三次元の土台から浅い丸いくぼみを取り除いて作った小物入れ",
+  intro:"工房が札を置く小さな台を作ります。上に丸いくぼみがありますが、下まで穴が通らないようにします。",
+  lesson:"CADで立体を作るときは、部品の寸法と位置、足したり引いたりする操作を定めます。小物入れでは箱から円柱を引き、円柱と重なった深さだけくぼみを空けます。読み直した形が有効かを確認し、寸法や体積、くぼみの位置を設計と比べます。",
+  scenarios:[
+   {...scenario("くぼみを作る形と、そのあとの体積を選びます。",tokenTrayCadSolid.construct.choices,[tokenTrayCadSolid.construct.answer],"FreeCADで作った小物入れの寸法"),operationTrial:"fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-construct"},
+   {...scenario("保存して読み直した形で、何を確かめると狙った立体になったか分かりますか？",tokenTrayCadSolid.inspect.choices,[tokenTrayCadSolid.inspect.answer],"保存して読み直したCADの結果"),operationTrial:"fpl-workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package-inspect"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

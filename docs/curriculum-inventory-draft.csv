@@ -1774,7 +1774,7 @@ GIT-Physical:トピック:KA Core:1,GIT,GIT-Physical,トピック,KA Core,1,物�
 GIT-Physical:トピック:KA Core:1a,GIT,GIT-Physical,トピック,KA Core,1a,センサーからの取得,検証済み,光の強さで変わる抵抗、電圧、基準、標本化、量子化をつなぐ,coverage-git-physical.md,10,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:1b,GIT,GIT-Physical,トピック,KA Core,1b,外部アクチュエーターの駆動,検証済み,信号を読む入力と、LEDや別の負荷を駆動する出力の範囲を確認する,coverage-git-physical.md,11,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:2,GIT,GIT-Physical,トピック,KA Core,2,物理的な製作物との接続,部分,26・143・807の固定模型。CAD/CAMや実際の製作は未評価。,coverage-git-physical.md,12,原典照合結果は監査記録参照・親子重複候補
-GIT-Physical:トピック:KA Core:2a,GIT,GIT-Physical,トピック,KA Core,2a,CAD,部分,26 の２次元変換、143 の形状集合演算の模型。CAD での３次元設計は未評価。,coverage-git-physical.md,13,原典照合結果は監査記録参照
+GIT-Physical:トピック:KA Core:2a,GIT,GIT-Physical,トピック,KA Core,2a,CAD,検証済み,FreeCADで作った立体の土台・くぼみ・差の条件を読み、保存後の検査を構成する,coverage-git-physical.md,13,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:2b,GIT,GIT-Physical,トピック,KA Core,2b,CAM,未照合,製造工程の設計と連携の対応は未確認。,coverage-git-physical.md,14,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:2c,GIT,GIT-Physical,トピック,KA Core,2c,製作,部分,807で積層・切削・成形の固定模型。試作、実物の製作や評価は未確認。,coverage-git-physical.md,15,原典照合結果は監査記録参照・親子重複候補
 GIT-Physical:トピック:KA Core:2c-i,GIT,GIT-Physical,トピック,KA Core,2c-i,試作,未照合,物理的な試作と評価は未確認。,coverage-git-physical.md,16,原典照合結果は監査記録参照
@@ -1788,7 +1788,7 @@ GIT-Physical:学習成果:KA Core:1,GIT,GIT-Physical,学習成果,KA Core,1,ス�
 GIT-Physical:学習成果:KA Core:2,GIT,GIT-Physical,学習成果,KA Core,2,センサーに応じてサーボを動かすシステムを作る,ゲーム内の代替評価を検証済み,標本・変換・目標の送信・回転・位置確認・無効時の処理を選ぶ,coverage-git-physical.md,29,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:3,GIT,GIT-Physical,学習成果,KA Core,3,光センサーに反応する回路とマイコンのコード,ゲーム内の代替評価を検証済み,固定の回路で電圧を計算し、マイコンの読取りと表示への変換を選ぶ,coverage-git-physical.md,30,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:4,GIT,GIT-Physical,学習成果,KA Core,4,可変抵抗を読む回路とプログラム,ゲーム内の代替評価を検証済み,固定の回路で端子の電圧と10ビットの読み取りを求め、校正と範囲外の扱いを選ぶ,coverage-git-physical.md,31,原典照合結果は監査記録参照
-GIT-Physical:学習成果:KA Core:5,GIT,GIT-Physical,学習成果,KA Core,5,CAD で３次元の形を作成,未照合,実 CAD における３次元形状の作成は未評価。,coverage-git-physical.md,32,原典照合結果は監査記録参照・親子重複候補
+GIT-Physical:学習成果:KA Core:5,GIT,GIT-Physical,学習成果,KA Core,5,CAD で３次元の形を作成,ゲーム内の代替評価を検証済み,既知の寸法のCADモデルの作図・立体差・保存・検査の工程を選ぶ,coverage-git-physical.md,32,原典照合結果は監査記録参照・親子重複候補
 GIT-Physical:学習成果:KA Core:5a,GIT,GIT-Physical,学習成果,KA Core,5a,CAD で３Ｄ形状とアフィン変換を示す,部分,26 は２次元の固定変換。３Ｄ CAD の作成は未評価。,coverage-git-physical.md,33,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:5b,GIT,GIT-Physical,学習成果,KA Core,5b,物体のインスタンスを示す,未照合,CAD 内のインスタンス操作は未確認。,coverage-git-physical.md,34,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:5c,GIT,GIT-Physical,学習成果,KA Core,5c,製造方法・費用・時間を計画,部分,807で積層と切削の仮定された費用・時間を１個と10個で見積もる。実際の見積りや製造計画は未評価。,coverage-git-physical.md,35,原典照合結果は監査記録参照
