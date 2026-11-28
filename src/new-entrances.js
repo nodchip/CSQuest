@@ -1,3 +1,4 @@
+import {wovenFrequencyBands} from "./workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency.js";
 import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
 import {rotateGlazedPigments} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
 import {colorHistogramStretch} from "./workshop-read-color-histograms-and-stretch-contrast-without-using-outliers.js";
@@ -11765,6 +11766,15 @@ export const newEntrances={
    {...scenario("重みを置いた順と反転した順で、値はどう変わりますか？",imageKernelStrategies.direction.choices,[imageKernelStrategies.direction.answer],"中心の左右を見る３画素。左10、中央20、右30"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-direction"},
    {...scenario("一様な平均とガウス型では、中心に残る値はいくつですか？",imageKernelStrategies.blur.choices,[imageKernelStrategies.blur.answer],"中心が64、それ以外が0の小さな明るい点"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-blur"},
    {...scenario("ラプラシアンで輪郭を強めると元の値とノイズはどうなりますか？",imageKernelStrategies.sharp.choices,[imageKernelStrategies.sharp.answer],"中心8の周りに、上下左右の4が並ぶ"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-sharp"},
+  ]},
+ 'workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency':{region:'workshop',title:"大きな縞と細かい市松を、周波数で分けよう",goal:"フーリエ変換で明度を分け、残した成分と絵の明るさの関係を確かめます。",person:'lira',
+  endingAlt:"大きな濃淡の縞と細かな市松模様を分けて見せる織りの工房",
+  intro:"工房の布には、大きな濃淡と細かい市松が重なっています。変化の速さを分けて取り出し、元の布と見比べます。",
+  lesson:"周波数フィルタは、画像を成分に分け、変化の速さに応じて残す値を選びます。平均と大きな濃淡は低い周波数、細かな変化は高い周波数に多く含まれます。実数画像では複素共役になる成分を対で扱います。負の値を表示で調整した場合も、計算の値と区別して評価します。",
+  scenarios:[
+   {...scenario("三つの図を切り替えられます。低い周波数と高い周波数にはどの模様が残りますか？",wovenFrequencyBands.bands.choices,[wovenFrequencyBands.bands.answer],"周波数を調べた16×16の模様。明度の平均は128"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-bands"},
+   {...scenario("高い周波数だけを残した絵を作り、出力を検査するには？",wovenFrequencyBands.implement.choices,[wovenFrequencyBands.implement.answer],"実数の絵に両側の波を残して戻す"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-implement"},
+   {...scenario("布や写真では、低域と高域のどんな違いを見て処理を選びますか？",wovenFrequencyBands.evaluate.choices,[wovenFrequencyBands.evaluate.answer],"同じ領域を見ながら二種類のフィルタを比べる"),operationTrial:"fpl-workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency-evaluate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
