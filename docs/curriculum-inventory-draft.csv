@@ -3040,8 +3040,8 @@ SE-Validation:トピック:KA Core:8d,SE,SE-Validation,トピック,KA Core,8d,�
 SE-Validation:トピック:KA Core:8e,SE,SE-Validation,トピック,KA Core,8e,欠陥追跡と再現性,検証済み,再現用の版・初期状態・期待と実際、優先度と再検証を選択,coverage-se-validation.md,35,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:9a,SE,SE-Validation,トピック,KA Core,9a,性能試験・ベンチマーク,検証済み,負荷、道具、準備、反復と性能指標に基づく試験を選ぶ,coverage-se-validation.md,36,原典照合結果は監査記録参照
 SE-Validation:トピック:KA Core:9b,SE,SE-Validation,トピック,KA Core,9b,非同期・並列・並行処理,検証済み,到着順・欠落・確定状態を選ぶ,coverage-se-validation.md,37,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:9c,SE,SE-Validation,トピック,KA Core,9c,安全性が重要な領域,部分,1076で水門の３条件の独立した影響、３欠陥の発見と再試験を扱う。実機・実コード・安全性保証は未評価。,coverage-se-validation.md,38,原典照合結果は監査記録参照
-SE-Validation:トピック:KA Core:9d,SE,SE-Validation,トピック,KA Core,9d,数値に関する試験,部分,1050で厳密一致、固定の絶対差、絶対・相対許容差を４例で比較。一般の誤差解析・実装の検証は未評価。,coverage-se-validation.md,39,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:9c,SE,SE-Validation,トピック,KA Core,9c,安全性が重要な領域,検証済み,有限な模型の論理、実機の条件・人・故障の別評価を判断,coverage-se-validation.md,38,原典照合結果は監査記録参照
+SE-Validation:トピック:KA Core:9d,SE,SE-Validation,トピック,KA Core,9d,数値に関する試験,検証済み,浮動小数点、絶対・相対の差、NaNと用途の精度を分離,coverage-se-validation.md,39,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:10a,SE,SE-Validation,トピック,Non-core,10a,静的解析,部分,657 の一規則。実ツールは未評価,coverage-se-validation.md,40,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:10b,SE,SE-Validation,トピック,Non-core,10b,コードカバレッジ,部分,251 の固定判定,coverage-se-validation.md,41,原典照合結果は監査記録参照
 SE-Validation:トピック:Non-core:10c,SE,SE-Validation,トピック,Non-core,10c,ファジング,部分,349で３ビット入力を変異、978で新しい道を通る正常な入力を種に残す。自動生成、実際の計測や実プログラムは未評価。,coverage-se-validation.md,42,原典照合結果は監査記録参照
@@ -3080,7 +3080,7 @@ SE-Validation:学習成果:KA Core:13,SE,SE-Validation,学習成果,KA Core,13,�
 SE-Validation:学習成果:KA Core:14,SE,SE-Validation,学習成果,KA Core,14,コミット前後のテストの役割と長短を説明,ゲーム内の代替評価を検証済み,先に得る結果と共有後の組合せ、版と時間の利点・限界を判断,coverage-se-validation.md,94,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:15,SE,SE-Validation,学習成果,KA Core,15,試験範囲と実行時間のトレードオフを議論,ゲーム内の代替評価を検証済み,10分の枠で優先する証拠、後で行う確認、残るリスクを比較,coverage-se-validation.md,95,原典照合結果は監査記録参照
 SE-Validation:学習成果:KA Core:16,SE,SE-Validation,学習成果,KA Core,16,欠陥追跡ツールを使用,ゲーム内の代替評価を検証済み,固定の報告を作り、再現・修正・検証の状態を操作,coverage-se-validation.md,96,原典照合結果は監査記録参照
-SE-Validation:学習成果:KA Core:17,SE,SE-Validation,学習成果,KA Core,17,特定分野での試験の限界を議論,部分,1076で水門の有限な論理試験と実センサー・環境の限界を比較。実機の安全性分析や自由な議論は未評価。,coverage-se-validation.md,97,原典照合結果は監査記録参照
+SE-Validation:学習成果:KA Core:17,SE,SE-Validation,学習成果,KA Core,17,特定分野での試験の限界を議論,ゲーム内の代替評価を検証済み,安全や数値の試験と、性能・同期のように入力・環境の不足を判断する,coverage-se-validation.md,97,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:18,SE,SE-Validation,学習成果,Non-core,18,検証・妥当性確認のツールを比較,部分,依頼657で単一の静的規則と少数の実行試験を比較。実ツールの選定や妥当性確認は未対応,coverage-se-validation.md,98,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:19,SE,SE-Validation,学習成果,Non-core,19,複数ツールの利用を自動化,未照合,未着手,coverage-se-validation.md,99,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:20,SE,SE-Validation,学習成果,Non-core,20,試験での乱数の使用方法と時期を説明,部分,1049で疑似乱数による入力の選択と再現を体験。使用時期の一般的判断や自由な説明は未評価。,coverage-se-validation.md,100,原典照合結果は監査記録参照

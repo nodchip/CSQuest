@@ -1,3 +1,4 @@
+import {limitsOfSafetyAndNumericValidation} from "./workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results.js";
 import {domainSpecificLatencyAndEventOrderTests} from "./workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains.js";
 import {trackAReproducibleReservationDefect} from "./workshop-record-a-repeatable-reservation-defect-and-verify-its-fix.js";
 import {coverageVersusFeedbackTime} from "./workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence.js";
@@ -13401,6 +13402,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("性能を比べるとき、どの条件をそろえ何を記録しますか？",domainSpecificLatencyAndEventOrderTests.observe.choices,[domainSpecificLatencyAndEventOrderTests.observe.answer],"性能を測る条件"),operationTrial:"fpl-workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains-observe"},
    {...scenario("別の順序や一部が届かない場合、どんな試験を追加しますか？",domainSpecificLatencyAndEventOrderTests.review.choices,[domainSpecificLatencyAndEventOrderTests.review.answer],"別の順に届く状態"),operationTrial:"fpl-workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains-review"},
+  ]},
+ 'workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results':{region:'workshop',title:"模型が合格しても、実際の環境や数の誤差で何が残るか調べよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は手順の模型と数を測る部品を試します。安全に大きく関わる判断や、近い値を扱う計算では確認の範囲を区切ります。",
+  intro:"工房は手順の模型と数を測る部品を試します。安全に大きく関わる判断や、近い値を扱う計算では確認の範囲を区切ります。",
+  lesson:"安全が重要な領域では、試した論理と実際の環境や故障を区別し、必要な検証と運用を考えます。数値を扱う試験では用途の精度と丸め、絶対・相対の差、例外を確かめます。どの範囲を確認したか記録します。",
+  scenarios:[
+   {...scenario("模型で安全に関する条件を試した後、どの確認が必要かどう判断しますか？",limitsOfSafetyAndNumericValidation.observe.choices,[limitsOfSafetyAndNumericValidation.observe.answer],"模型の制御の試験"),operationTrial:"fpl-workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results-observe"},
+   {...scenario("小数の計算と不明な値を、どんな基準で検査しますか？",limitsOfSafetyAndNumericValidation.review.choices,[limitsOfSafetyAndNumericValidation.review.answer],"数値を比較する三つの例"),operationTrial:"fpl-workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
