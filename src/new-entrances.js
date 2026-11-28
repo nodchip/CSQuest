@@ -1,3 +1,4 @@
+import {manageNoticeBoundaries} from "./workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js";
 import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
 import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
 import {compareMobileAiFairness} from "./workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route.js";
@@ -15297,6 +15298,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("『いつもの便を探す』が目的なら、最初の操作は何にしますか？",evaluateInclusiveFerryWeb.observe.choices,[evaluateInclusiveFerryWeb.observe.answer],"日常の確認"),operationTrial:"fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-observe"},
    {...scenario("細い表示幅で、文字を大きくすると『時刻を確認』が画面から外れます。どうしますか？",evaluateInclusiveFerryWeb.review.choices,[evaluateInclusiveFerryWeb.review.answer],"使い方を変えて試す"),operationTrial:"fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-review"},
+  ]},
+ 'workshop-separate-emergency-notices-from-routine-work-on-pocket-devices':{region:'workshop',title:"急ぐ知らせを残し、仕事の通知は休みの後に読めるようにしよう",goal:"誰にいつ届くべきかを分け、通常の知らせを止めても困らない手順を選びます。",person:'lira',
+  endingAlt:"係の携帯札には、夜も引き継ぎと急な欠航が届きます。夜に当番の人だけが緊急の変更に気づき、ほかの人は休めるようにします。",
+  intro:"係の携帯札には、夜も引き継ぎと急な欠航が届きます。夜に当番の人だけが緊急の変更に気づき、ほかの人は休めるようにします。",
+  lesson:"通知は内容ごとの購読、頻度、静かな時間、解除を利用者が選べるようにします。仕事の継続には、必要な人だけが急ぐ知らせを受け取る当番と引き継ぎも必要です。",
+  scenarios:[
+   {...scenario("翌日でよい引き継ぎと今すぐの欠航を、夜に誰へ送りますか？",manageNoticeBoundaries.observe.choices,[manageNoticeBoundaries.observe.answer],"配信条件"),operationTrial:"fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-observe"},
+   {...scenario("夜に返信する必要がない運用へ変更しました。何を確認しますか？",manageNoticeBoundaries.review.choices,[manageNoticeBoundaries.review.answer],"仕事と休みの点検"),operationTrial:"fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
