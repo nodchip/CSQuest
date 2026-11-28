@@ -1752,11 +1752,11 @@ GIT-Modeling:トピック:KA Core:2a,GIT,GIT-Modeling,トピック,KA Core,2a,�
 GIT-Modeling:トピック:KA Core:2b,GIT,GIT-Modeling,トピック,KA Core,2b,メッシュ表現・平滑化・生成,検証済み,点からのデローニー・等値面からの三角形・頂点平均による平滑化を比較,coverage-git-modeling.md,12,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:2c,GIT,GIT-Modeling,トピック,KA Core,2c,パラメトリックな多項式曲線・曲面,検証済み,"tとu,vから多項式曲線・曲面上の座標を計算",coverage-git-modeling.md,13,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:2d,GIT,GIT-Modeling,トピック,KA Core,2d,曲線・曲面の陰的表現,検証済み,ゼロになる等式と定義域で曲線・曲面の点を判定,coverage-git-modeling.md,14,原典照合結果は監査記録参照
-GIT-Modeling:トピック:KA Core:2e,GIT,GIT-Modeling,トピック,KA Core,2e,空間分割,部分,1174で４×４×４空間を八分し、各領域をさらに分割。一般の分割・性能は未評価。,coverage-git-modeling.md,15,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:2e,GIT,GIT-Modeling,トピック,KA Core,2e,空間分割,検証済み,３次元の８分割から点の入る二箱と省ける箱を求める,coverage-git-modeling.md,15,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:3,GIT,GIT-Modeling,トピック,KA Core,3,体積の表現とモデル,部分,143・723・1174の固定模型。143で立方体・球の各27標本点の集合演算。一般の体積表現や連続境界は未評価。,coverage-git-modeling.md,16,原典照合結果は監査記録参照・親子重複候補
-GIT-Modeling:トピック:KA Core:3a,GIT,GIT-Modeling,トピック,KA Core,3a,ボリューム・ボクセル・点表現,部分,1174で３次元の格子と５個の値を表示。点群や実データは未評価。,coverage-git-modeling.md,17,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:3a,GIT,GIT-Modeling,トピック,KA Core,3a,ボリューム・ボクセル・点表現,検証済み,点群、格子の値、補間した体積の情報を区別,coverage-git-modeling.md,17,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:3b,GIT,GIT-Modeling,トピック,KA Core,3b,符号付き距離場,部分,723で円の距離と内外の25点を操作。一般の３次元形状は未評価。,coverage-git-modeling.md,18,原典照合結果は監査記録参照
-GIT-Modeling:トピック:KA Core:3c,GIT,GIT-Modeling,トピック,KA Core,3c,疎なボリューム,部分,1174で空の領域を省く二段階の八分木を構築。VDB や実装の性能・容量は未評価。,coverage-git-modeling.md,19,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:3c,GIT,GIT-Modeling,トピック,KA Core,3c,疎なボリューム,検証済み,密と階層を比較し、既定の背景と負担、OpenVDB の考え方を判断,coverage-git-modeling.md,19,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:3d,GIT,GIT-Modeling,トピック,KA Core,3d,CSG 表現,部分,143で２次元画素と、立方体・球の３次元標本点に対する和・共通・差を操作。連続境界や一般の立体は未評価。,coverage-git-modeling.md,20,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:4,GIT,GIT-Modeling,トピック,KA Core,4,手続き的な表現とモデル,部分,1175で有限段の曲線と枝分かれ。一般の手続き的な形状は未評価。,coverage-git-modeling.md,21,原典照合結果は監査記録参照・親子重複候補
 GIT-Modeling:トピック:KA Core:4a,GIT,GIT-Modeling,トピック,KA Core,4a,フラクタルの手続き表現,部分,1175でコッホ曲線の有限近似を３世代生成。一般のフラクタルと極限は未評価。,coverage-git-modeling.md,22,原典照合結果は監査記録参照

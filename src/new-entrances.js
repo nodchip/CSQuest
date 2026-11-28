@@ -1,3 +1,4 @@
+import {WorkshopSparseVolumes} from "./workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy.js";
 import {WorkshopParametricAndImplicit} from "./workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation.js";
 import {WorkshopImplicitMesh} from "./workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border.js";
 import {WorkshopCubeTessellation} from "./workshop-tessellate-six-faces-and-orient-the-triangles-outwards.js";
@@ -11088,6 +11089,15 @@ export const newEntrances={
    {...scenario("二つの式から、曲線の同じ点をどう見つけますか？",WorkshopParametricAndImplicit.curve.choices,[WorkshopParametricAndImplicit.curve.answer],"同じ曲線を二通りで表す"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-curve"},
    {...scenario("板を表す二式では、どんな点が範囲に入りますか？",WorkshopParametricAndImplicit.surface.choices,[WorkshopParametricAndImplicit.surface.answer],"曲面を二つの進み方で張る"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-surface"},
    {...scenario("どの作業でどちらの表し方を使いますか？",WorkshopParametricAndImplicit.choose.choices,[WorkshopParametricAndImplicit.choose.answer],"作る順が必要な仕事と、内外を調べる仕事"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-choose"},
+  ]},
+ 'workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy':{region:'workshop',title:"値のある箱だけを細かく記録した",goal:"点と体積の表現を選び、八つの箱のどこに値が入るか、疎な表現で何を残すか調べてください。",person:'lira',
+  endingAlt:"小さな箱を入れた大きな箱を開き、測った点のある区画を調べる職人",
+  intro:"立体をたくさんの小区画に分けて記録しました。値がほとんどない箱もあり、要る所を探せるようにまとめます。",
+  lesson:"空間を分割すると、見たい範囲で詳しく調べる場所を絞れます。疎なボリュームは背景の値をまとめて、小区画の値がある所に記録を集中します。",
+  scenarios:[
+   {...scenario("点群とボクセルと体積は、何が違いますか？",WorkshopSparseVolumes.what.choices,[WorkshopSparseVolumes.what.answer],"同じ立体資料を別の形で残す"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-what"},
+   {...scenario("八つの箱のうち、どこを詳しく調べますか？",WorkshopSparseVolumes.split.choices,[WorkshopSparseVolumes.split.answer],"４×４×４の格子を２×２×２ずつに分ける"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-split"},
+   {...scenario("全ての格子を持つ方法と何が変わりますか？",WorkshopSparseVolumes.sparse.choices,[WorkshopSparseVolumes.sparse.answer],"全部の格子を持つ場合と比べる"),operationTrial:"fpl-workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy-sparse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
