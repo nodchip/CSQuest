@@ -1,3 +1,4 @@
+import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
 import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
 import {harborGovernanceRoles} from "./workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js";
 import {criticalHarborAssets} from "./workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals.js";
@@ -14413,6 +14414,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("交代した後に更新を受け付ける条件はどれですか？",controlledTimetableOperations.observe.choices,[controlledTimetableOperations.observe.answer],"変更の判定と監査"),operationTrial:"fpl-workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-observe"},
    {...scenario("窓口が止まったときも案内を出したいとき、どこを保護しますか？",controlledTimetableOperations.review.choices,[controlledTimetableOperations.review.answer],"使えること、正しいこと、守る情報"),operationTrial:"fpl-workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-review"},
+  ]},
+ 'workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy':{region:'workshop',title:"港全体の決まりを、持ち歩く道具と一つの帳面の設定に落とし込もう",goal:"組織全体、課題、個別のシステムの各決まりを区別し、矛盾を見つけます。",person:'lira',
+  endingAlt:"評議会には全窓口に関わる方針があります。係は持ち歩く道具に共通の規則と、港の台帳だけに関わる設定を決めます。",
+  intro:"評議会には全窓口に関わる方針があります。係は持ち歩く道具に共通の規則と、港の台帳だけに関わる設定を決めます。",
+  lesson:"組織の方針は共通の原則、課題別の方針は具体的な問題の扱い、システム別の方針は個別の運用や設定を示します。例外は理由と権限、範囲と期限を確かめます。",
+  scenarios:[
+   {...scenario("どの決まりを、どの所で定めますか？",harborPolicyLevels.observe.choices,[harborPolicyLevels.observe.answer],"方針の広さ"),operationTrial:"fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-observe"},
+   {...scenario("台帳の新しい設定が、組織の共有の原則と合わなかったらどうしますか？",harborPolicyLevels.review.choices,[harborPolicyLevels.review.answer],"例外と見直し"),operationTrial:"fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
