@@ -1,3 +1,4 @@
+import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
 import {responsiveMapAcrossPlatforms} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
 import {lanternRegisterArchitectureComparison} from "./workshop-choose-an-architecture-for-two-views-of-a-lantern-register.js";
 import {designGateNoticeTradeoffs} from "./workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice.js";
@@ -12528,6 +12529,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ内容を幅の違う画面に表示するには、何を変えますか？",responsiveMapAcrossPlatforms.observe.choices,[responsiveMapAcrossPlatforms.observe.answer],"同じ案内を表示する二つの幅"),operationTrial:"fpl-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-observe"},
    {...scenario("端末や使う条件が異なるとき、どの手順で検証しますか？",responsiveMapAcrossPlatforms.review.choices,[responsiveMapAcrossPlatforms.review.answer],"二つの案内の検証"),operationTrial:"fpl-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-review"},
+  ]},
+ 'workshop-keep-a-pending-notice-distinct-from-a-synced-route-update':{region:'workshop',title:"まだ送っていない案内と、二つの村で確認できた案内を分けよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"東門と西門で道の案内を直せます。片方が通信を失ったとき、下書き、公開済み、内容が食い違う場合を分けます。",
+  intro:"東門と西門で道の案内を直せます。片方が通信を失ったとき、下書き、公開済み、内容が食い違う場合を分けます。",
+  lesson:"分散や非同期の対話では、操作が画面でできた時点と共有が終わった時点が異なります。ローカルの記録、確認済みの版、送信の状態を示し、衝突では確かめる材料と選択を利用者に渡します。",
+  scenarios:[
+   {...scenario("通信が切れている間、下書きと共有した案内をどう表示しますか？",asyncRouteNoticeSynchronization.observe.choices,[asyncRouteNoticeSynchronization.observe.answer],"通信を失った端末にある状態"),operationTrial:"fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-observe"},
+   {...scenario("通信が戻り二つの内容が食い違ったら、どう進めますか？",asyncRouteNoticeSynchronization.review.choices,[asyncRouteNoticeSynchronization.review.answer],"再びつながった時の場面"),operationTrial:"fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
