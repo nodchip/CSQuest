@@ -1451,3 +1451,5 @@ SF-Overview:outcome:cs-core:6,workshop-requests-across-a-bridge,docs/workshop-re
 SF-Overview:outcome:cs-core:5,workshop-trace-the-ledger-failure,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,docs/workshop-trace-the-ledger-failure-audit.md
 SF-Overview:outcome:cs-core:7,workshop-trace-the-ledger-failure,docs/workshop-trace-the-ledger-failure-audit.md,tests/workshop-trace-the-ledger-failure.test.js,docs/workshop-trace-the-ledger-failure-audit.md
 SF-Overview:topic:cs-core:5,workshop-overlapping-workbench-steps,docs/workshop-overlapping-workbench-steps-audit.md,tests/workshop-overlapping-workbench-steps.test.js,docs/workshop-overlapping-workbench-steps-audit.md
+SF-Overview:topic:cs-core:6,workshop-more-hands-more-panels,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,docs/workshop-more-hands-more-panels-audit.md
+SF-Overview:outcome:cs-core:8,workshop-more-hands-more-panels,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,docs/workshop-more-hands-more-panels-audit.md

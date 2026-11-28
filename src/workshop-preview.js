@@ -1,3 +1,4 @@
+import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
@@ -5207,6 +5208,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-more-hands-more-panels-fixed":{button:'workshop-more-hands-more-panels-trial',label:"全体を16枚にして時間を測る",success:"同じ仕事の所要時間を比べられました。",run:workshopMoreHandsMorePanelsTrials.fixed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-more-hands-more-panels-growing":{button:'workshop-more-hands-more-panels-trial',label:"一人16枚のまま全体の枚数を増やす",success:"増えた注文にも対応できるか比べられました。",run:workshopMoreHandsMorePanelsTrials.growing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-more-hands-more-panels-overhead":{button:'workshop-more-hands-more-panels-trial',label:"準備と連絡の費用を合わせて比べる",success:"どこで時間が増えたかを説明できました。",run:workshopMoreHandsMorePanelsTrials.overhead.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-more-hands-more-panels-measured":{button:'workshop-more-hands-more-panels-trial',label:"二つの実測結果から言えることを選ぶ",success:"測った条件と結果を対応づけられました。",run:workshopMoreHandsMorePanelsTrials.measured.run,draw:drawNoticeLogicTable},
  "fpl-workshop-overlapping-workbench-steps-timeline":{button:'workshop-overlapping-workbench-steps-trial',label:"違う板の工程を同じ拍に置く",success:"三つの台が同じ拍に動きました。",run:workshopOverlappingWorkbenchStepsTrials.timeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-overlapping-workbench-steps-performance":{button:'workshop-overlapping-workbench-steps-trial',label:"一枚の時間と全体の時間を比べる",success:"数が増えると工程を重ねる効果が出ました。",run:workshopOverlappingWorkbenchStepsTrials.performance.run,draw:drawNoticeLogicTable},
  "fpl-workshop-overlapping-workbench-steps-hazards":{button:'workshop-overlapping-workbench-steps-trial',label:"待ちと転送を実行して比べる",success:"速さと最後の値を両方確かめました。",run:workshopOverlappingWorkbenchStepsTrials.hazards.run,draw:drawNoticeLogicTable},

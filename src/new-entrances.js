@@ -1,3 +1,4 @@
+import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
@@ -5646,6 +5647,16 @@ export const newEntrances={
    {...scenario("工程を重ねたとき、最初の一枚と4枚すべてにかかる時間はどう変わりますか？",workshopOverlappingWorkbenchStepsTrials.performance.choices,[workshopOverlappingWorkbenchStepsTrials.performance.answer],"一枚目の工程数と、入れられる次の板の間隔を分けます。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-performance"},
    {...scenario("前の命令が作る赤の値を、次の命令が正しく使える方式はどれですか？",workshopOverlappingWorkbenchStepsTrials.hazards.choices,[workshopOverlappingWorkbenchStepsTrials.hazards.answer],"青は赤の新しい値に1を足します。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-hazards"},
    {...scenario("真ん中の検査だけ2拍かかるとき、長い間に仕上げられる枚数はどこで決まりますか？",workshopOverlappingWorkbenchStepsTrials.slow.choices,[workshopOverlappingWorkbenchStepsTrials.slow.answer],"同じ台で検査を二枚同時にはできません。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-slow"},
+  ]},
+ 'workshop-more-hands-more-panels':{region:'workshop',title:"工房の人数と板の枚数を変えて時間を比べる",goal:"同じ枚数を早く終えるときと、同じ時間に枚数を増やすときを比べよう。",person:'lira',
+  endingAlt:"四人の職人が別々の台で板を加工し、中央の検査台を共有して仕上げる。",
+  intro:"工房に手伝いの人が来ます。同じ板を早く仕上げたい場合と、注文が増えた分も同じくらいの時間で仕上げたい場合では、試す枚数が違います。準備と連絡を数えに入れ、人数を増やす効果をそれぞれ調べてください。",
+  lesson:"強スケーリングは問題の全体の大きさを固定して、働き手を増やしたときの時間を比べます。弱スケーリングは一人分の仕事を固定して、全体をどれだけ増やせるかを時間で確かめます。共通の準備や連絡の費用があるので、人数を増やしても目標の速さには届かない場合があります。",
+  scenarios:[
+   {...scenario("同じ注文を早く仕上げるには、人数と板の枚数をどう変えて比べますか？",workshopMoreHandsMorePanelsTrials.fixed.choices,[workshopMoreHandsMorePanelsTrials.fixed.answer],"全員で行う仕事の量をそろえます。"),operationTrial:"fpl-workshop-more-hands-more-panels-fixed"},
+   {...scenario("人数とともに注文が増える場合、どう比べますか？",workshopMoreHandsMorePanelsTrials.growing.choices,[workshopMoreHandsMorePanelsTrials.growing.answer],"各人が担当する枚数を変えずに調べます。"),operationTrial:"fpl-workshop-more-hands-more-panels-growing"},
+   {...scenario("板16枚を四人と八人で仕上げると、この工房ではどちらが早いですか？",workshopMoreHandsMorePanelsTrials.overhead.choices,[workshopMoreHandsMorePanelsTrials.overhead.answer],"連絡にかかる時間も合計に入れます。"),operationTrial:"fpl-workshop-more-hands-more-panels-overhead"},
+   {...scenario("計算機で板に見立てた計算を行いました。この記録から何が分かりますか？",workshopMoreHandsMorePanelsTrials.measured.choices,[workshopMoreHandsMorePanelsTrials.measured.answer],"試験ごとに、何を固定したかを読んでください。"),operationTrial:"fpl-workshop-more-hands-more-panels-measured"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

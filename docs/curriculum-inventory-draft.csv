@@ -3508,7 +3508,7 @@ SF-Overview:トピック:CS Core:2,SF,SF-Overview,トピック,CS Core,2,論理�
 SF-Overview:トピック:CS Core:3,SF,SF-Overview,トピック,CS Core,3,プログラミング抽象化、インターフェース、ライブラリ,検証済み,標準ライブラリのJSON解析を使う在庫読取で、入力・結果の契約、隠蔽する解析の詳細、交換時に維持する意味を区別する。,coverage-sf-overview.md,11,原典照合結果は監査記録参照
 SF-Overview:トピック:CS Core:4,SF,SF-Overview,トピック,CS Core,4,アプリと OS サービスの連携、遠隔手続き呼出し,検証済み,アプリがライブラリとOSの通信を介して相手の手続きを起動し、引数とID、結果とエラーを照合する。,coverage-sf-overview.md,12,原典照合結果は監査記録参照
 SF-Overview:トピック:CS Core:5,SF,SF-Overview,トピック,CS Core,5,パイプラインと段階の重なり,検証済み,時刻表で別の品の三段階が重なる様子、一件の待ち時間と仕事率の違い、遅い段階の上限、命令の値依存を照合する。,coverage-sf-overview.md,13,原典照合結果は監査記録参照
-SF-Overview:トピック:CS Core:6,SF,SF-Overview,トピック,CS Core,6,規模と性能のスケーリング,部分,依頼437で固定量と一人あたり固定の規模を比較。一般の性能や実測は未評価。,coverage-sf-overview.md,14,原典照合結果は監査記録参照
+SF-Overview:トピック:CS Core:6,SF,SF-Overview,トピック,CS Core,6,規模と性能のスケーリング,検証済み,全体の仕事と働き手を変え、処理時間、準備や連絡の増分、固定量のときの最適な人数を模型と実測で比較する。,coverage-sf-overview.md,14,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:1,SF,SF-Overview,学習成果,CS Core,1,計算機の基本部品と歴史を説明,ゲーム内の代替評価を検証済み,部品の役割を説明する札と、リレー、真空管、記憶した命令、集積CPUの変化を結び付ける。,coverage-sf-overview.md,20,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:2,SF,SF-Overview,学習成果,CS Core,2,基本部品から単純な論理回路を設計,ゲーム内の代替評価を検証済み,既存の加算器モデルで部品の異なる候補を実行し、三入力の8通りを期待値と照合する。,coverage-sf-overview.md,21,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:3,SF,SF-Overview,学習成果,CS Core,3,層の境界と詳細の隠蔽を説明,ゲーム内の代替評価を検証済み,解析器や装置を交換したときに尊重する境界を、空白、値0、記録なし、異常の例で選ぶ。,coverage-sf-overview.md,22,原典照合結果は監査記録参照
@@ -3516,7 +3516,7 @@ SF-Overview:学習成果:CS Core:4,SF,SF-Overview,学習成果,CS Core,4,ハー�
 SF-Overview:学習成果:CS Core:5,SF,SF-Overview,学習成果,CS Core,5,階層間の誤りの検出・通知・処理を説明,ゲーム内の代替評価を検証済み,OSのENOENT、ライブラリの書式異常、正常な在庫0を区別し、下で検出した失敗を上へ伝えて利用者へ意味のある案内を出す。,coverage-sf-overview.md,24,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:6,SF,SF-Overview,学習成果,CS Core,6,階層化と誤り処理を使うプログラムを構築,ゲーム内の代替評価を検証済み,順序カードで画面、通信、遠隔台帳、応答処理を構築し、要求ID、異常な引数、期限切れに対応する表示とテスト場面を選ぶ。,coverage-sf-overview.md,25,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:7,SF,SF-Overview,学習成果,CS Core,7,トレース等で階層化プログラムの不具合を特定,ゲーム内の代替評価を検証済み,解析後の0が表示までの一行で9になる変化をステップ記録から特定し、修正と回帰ケースを選ぶ。,coverage-sf-overview.md,26,原典照合結果は監査記録参照
-SF-Overview:学習成果:CS Core:8,SF,SF-Overview,学習成果,CS Core,8,強・弱スケーリングの違いを理解,部分,依頼437で４人数・２仕事量の模型を比較。実測や一般の分析は未評価。,coverage-sf-overview.md,27,原典照合結果は監査記録参照
+SF-Overview:学習成果:CS Core:8,SF,SF-Overview,学習成果,CS Core,8,強・弱スケーリングの違いを理解,ゲーム内の代替評価を検証済み,全体を固定する場合と各人の分担を固定する場合の計画、表の解釈、結果を当てはめられる範囲を選ぶ。,coverage-sf-overview.md,27,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:1,SF,SF-Performance,トピック,CS Core,1,計算機システムの遅延,部分,依頼25で光速や記憶・遠隔アクセスの固定例を比較。実機や一般の遅延は未評価。,coverage-sf-performance.md,9,原典照合結果は監査記録参照・親子重複候補
 SF-Performance:トピック:CS Core:1a,SF,SF-Performance,トピック,CS Core,1a,光速と計算機の時間,検証済み,真空中を３ m 進む時間を計算し、同じ時間が1 GHz・2 GHz の計算器で何周期かを比べる。,coverage-sf-performance.md,10,原典照合結果は監査記録参照
 SF-Performance:トピック:CS Core:1b,SF,SF-Performance,トピック,CS Core,1b,メモリ・ディスク・ネットワークの遅延,検証済み,主記憶の読取り、ディスクの機械的な待ち、遠隔の伝搬・送出・塔での処理を区別して比較する。,coverage-sf-performance.md,11,原典照合結果は監査記録参照
