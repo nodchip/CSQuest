@@ -1,3 +1,4 @@
+import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
 import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
 import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
 import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
@@ -5763,6 +5764,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-network":{button:'workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-trial',label:"この判断を試す",success:"左の長さ1.5は0.5伸び、左へ2引きます。右の長さ2は1伸び、右へ4引くので合力は+2です。",run:springNetAndConstraints.network.run,reference:springNetAndConstraints.network.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-constraint":{button:'workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-trial',label:"この判断を試す",success:"位置ベースの力学では制約を満たすように予測位置を修正します。同じ逆質量の２点なので半分ずつ。前の時刻からの位置の変化を時間で割り、速度を更新します。",run:springNetAndConstraints.constraint.run,reference:springNetAndConstraints.constraint.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-calculate-a-moving-particle-with-three-update-orders-euler":{button:'workshop-calculate-a-moving-particle-with-three-update-orders-trial',label:"この判断を試す",success:"前進法は古い速度2を使って位置を進めます。半陰的オイラー法は速度を0へ更新してから、位置を進めます。",run:gravityIntegratorSteps.euler.run,reference:gravityIntegratorSteps.euler.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-calculate-a-moving-particle-with-three-update-orders-midpoint":{button:'workshop-calculate-a-moving-particle-with-three-update-orders-trial',label:"この判断を試す",success:"中点法は中点での傾きを使います。リープフロッグでも位置と速度の時刻を半歩ずらせます。一定加速度では、正しく初期化した中間速度を使うと位置0.5になります。",run:gravityIntegratorSteps.midpoint.run,reference:gravityIntegratorSteps.midpoint.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-calculate-a-moving-particle-with-three-update-orders-test":{button:'workshop-calculate-a-moving-particle-with-three-update-orders-trial',label:"この判断を試す",success:"位置で力が変わる問題では、算出する時刻に合わせて力を再計算します。刻みと方法によって軌跡やエネルギーの誤差が変わります。",run:gravityIntegratorSteps.test.run,reference:gravityIntegratorSteps.test.reference,draw:drawNoticeLogicTable},

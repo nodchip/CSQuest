@@ -1,3 +1,4 @@
+import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
 import {gravityIntegratorSteps} from "./workshop-calculate-a-moving-particle-with-three-update-orders.js";
 import {flagGradientNoise} from "./workshop-make-a-flag-move-with-repeatable-and-smooth-gradient-noise.js";
 import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
@@ -11408,6 +11409,14 @@ export const newEntrances={
    {...scenario("0.5秒のあと、前進オイラー法と半陰的オイラー法で位置と速度はどうなりますか？",gravityIntegratorSteps.euler.choices,[gravityIntegratorSteps.euler.answer],"上向きを正とする粒子。時間間隔は0.5秒"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-euler"},
    {...scenario("0.25秒での速度を使って位置を更新するとどうなりますか？",gravityIntegratorSteps.midpoint.choices,[gravityIntegratorSteps.midpoint.answer],"同じ粒子の半分進んだ時刻での値"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-midpoint"},
    {...scenario("一定加速度の例を越えて、ばねで揺れるときは何を調べますか？",gravityIntegratorSteps.test.choices,[gravityIntegratorSteps.test.answer],"ばねで揺れる質点の計算を検査する"),operationTrial:"fpl-workshop-calculate-a-moving-particle-with-three-update-orders-test"},
+  ]},
+ 'workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins':{region:'workshop',title:"ばねを張った布の力と、布の長さの直し方を調べよう",goal:"中央の点を引く力を足し、別の模型で二点の距離を戻します。",person:'lira',
+  endingAlt:"布を支える三つの点とばねの引っ張り方を見比べる工房",
+  intro:"工房の幕が張ったときに動きすぎます。ばねの力を計算する模型と、離れすぎた点の位置を直す模型を作りました。",
+  lesson:"質点・ばねのネットワークでは、つながったばねの伸びに応じた力を各点に足し、速度と位置を進めます。位置ベースの力学は、予測位置を制約で補正してから速度を更新します。複数の制約では、前の直し方が後の補正に影響するので繰り返しが必要な場合があります。",
+  scenarios:[
+   {...scenario("中央の点を左と右から引く力は、それぞれどちら向きにどれだけ働きますか？",springNetAndConstraints.network.choices,[springNetAndConstraints.network.answer],"ひもを張る三つの質点の位置"),operationTrial:"fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-network"},
+   {...scenario("位置を直接直して間隔1にします。同じ重さの点をどこへ移しますか？",springNetAndConstraints.constraint.choices,[springNetAndConstraints.constraint.answer],"別の布の模型。位置を直接修正する"),operationTrial:"fpl-workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins-constraint"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
