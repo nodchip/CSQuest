@@ -3229,13 +3229,13 @@ SEC-Foundations:学習成果:KA Core:7,SEC,SEC-Foundations,学習成果,KA Core,
 SEC-Foundations:学習成果:KA Core:8,SEC,SEC-Foundations,学習成果,KA Core,8,ソフトウェアに影響するハードウェアの脆弱性,ゲーム内の代替評価を検証済み,共有資源の観測で直接読めない情報にも影響し得ること、更新後の確認を選ぶ,coverage-sec-foundations.md,37,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:1,SEC,SEC-Governance,トピック,KA Core,1,重要資産の脅威からの保護,検証済み,重要な道具・記録・決定の依存先を調べ、停止・改変・開示に合う保護を選ぶ,coverage-sec-governance.md,9,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:2,SEC,SEC-Governance,トピック,KA Core,2,組織目標・リスク評価とガバナンス,検証済み,必要なサービス目標、許容するリスク、権限と説明責任、見直しを判断,coverage-sec-governance.md,10,原典照合結果は監査記録参照
-SEC-Governance:トピック:KA Core:3,SEC,SEC-Governance,トピック,KA Core,3,機密性・完全性・可用性・説明責任・真正性・信頼性の管理,部分,195の監査、353の復旧可能性と訓練。各性質の体系的管理は未評価。,coverage-sec-governance.md,11,原典照合結果は監査記録参照
+SEC-Governance:トピック:KA Core:3,SEC,SEC-Governance,トピック,KA Core,3,機密性・完全性・可用性・説明責任・真正性・信頼性の管理,検証済み,６性質を対象と観測に対応づけ、正常・拒否・停止の根拠を選ぶ,coverage-sec-governance.md,11,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:4,SEC,SEC-Governance,トピック,KA Core,4,組織・課題・システム別の方針,部分,353で復旧目標を選ぶ。方針の種類と運用全般は未評価。,coverage-sec-governance.md,12,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:5,SEC,SEC-Governance,トピック,KA Core,5,基盤のリスクの特定・軽減,部分,328・329の脅威と対策、353の倉庫損失。一般の評価と導入は未評価。,coverage-sec-governance.md,13,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:6,SEC,SEC-Governance,トピック,KA Core,6,データ収集・バックアップ・保存期間・クラウド・通知,部分,181・353のバックアップと復旧、1269の架空クラウド委託、1270の架空の通知方針。保存期間や実法令は未評価。,coverage-sec-governance.md,14,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:1,SEC,SEC-Governance,学習成果,KA Core,1,重要資産とその保護を説明,ゲーム内の代替評価を検証済み,必要なサービスの優先順位と、影響に対する個別の保護を選択,coverage-sec-governance.md,20,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:2,SEC,SEC-Governance,学習成果,KA Core,2,ガバナンス・管理・対策を例で区別,ゲーム内の代替評価を検証済み,評議会の方針、係の運用管理、技術的な保護の三種類を場面と対応づける,coverage-sec-governance.md,21,原典照合結果は監査記録参照
-SEC-Governance:学習成果:KA Core:3,SEC,SEC-Governance,学習成果,KA Core,3,脅威を軽減する技術対策の説明・実装,部分,328・353で固定の対策を選択。実装は直接評価しない。,coverage-sec-governance.md,22,原典照合結果は監査記録参照
+SEC-Governance:学習成果:KA Core:3,SEC,SEC-Governance,学習成果,KA Core,3,脅威を軽減する技術対策の説明・実装,ゲーム内の代替評価を検証済み,現在の役による更新、監査記録、失敗時の古い案内の部品を選択して、許可と拒否の結果を照合,coverage-sec-governance.md,22,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:4,SEC,SEC-Governance,学習成果,KA Core,4,プログラム・DB の漏えいリスクの特定・評価,部分,329で固定の公開設定を試す。一般の評価は未評価。,coverage-sec-governance.md,23,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:5,SEC,SEC-Governance,学習成果,KA Core,5,方針に沿うバックアップ戦略の設計・実装,部分,353で固定の配置・訓練と目標を比較。実際の設計・実装は未評価。,coverage-sec-governance.md,24,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:6,SEC,SEC-Governance,学習成果,KA Core,6,法的要件に基づく漏えい通知方針の議論・実施,部分,1270で架空の期限と初報・補足を操作。実法令、実際の通知や自由な議論は未評価。,coverage-sec-governance.md,25,原典照合結果は監査記録参照

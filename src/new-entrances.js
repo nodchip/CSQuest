@@ -1,3 +1,4 @@
+import {controlledTimetableOperations} from "./workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence.js";
 import {harborGovernanceRoles} from "./workshop-distinguish-governance-management-and-controls-at-the-harbor-council.js";
 import {criticalHarborAssets} from "./workshop-prioritize-critical-harbor-assets-by-dependencies-and-restoration-goals.js";
 import {chainOfCustodyAndExpertEvidence} from "./workshop-document-evidence-custody-from-collection-through-disposal-and-testimony.js";
@@ -14404,6 +14405,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("案内役が一人しかおらず、停止の危険を減らす予算が要ります。評議会の役割はどれですか？",harborGovernanceRoles.observe.choices,[harborGovernanceRoles.observe.answer],"誰がどの判断をするか"),operationTrial:"fpl-workshop-distinguish-governance-management-and-controls-at-the-harbor-council-observe"},
    {...scenario("再開の試験で目標に足りなかった場合は、どのように扱いますか？",harborGovernanceRoles.review.choices,[harborGovernanceRoles.review.answer],"結果を報告して見直す"),operationTrial:"fpl-workshop-distinguish-governance-management-and-controls-at-the-harbor-council-review"},
+  ]},
+ 'workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence':{region:'workshop',title:"案内を変えた人と、変えた内容を確かめられる仕組みを使おう",goal:"許可した更新、拒否、記録、案内し続けるための条件を確かめます。",person:'lira',
+  endingAlt:"港の時刻表は誰でも読めます。変更する係が交代した日、前の係と今の係が同じ便の時刻を提出しました。",
+  intro:"港の時刻表は誰でも読めます。変更する係が交代した日、前の係と今の係が同じ便の時刻を提出しました。",
+  lesson:"保護を運用するときは、情報の機密性・完全性・可用性に加え、誰の記録か、説明できる記録、期待どおりに働く信頼性も確認します。",
+  scenarios:[
+   {...scenario("交代した後に更新を受け付ける条件はどれですか？",controlledTimetableOperations.observe.choices,[controlledTimetableOperations.observe.answer],"変更の判定と監査"),operationTrial:"fpl-workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-observe"},
+   {...scenario("窓口が止まったときも案内を出したいとき、どこを保護しますか？",controlledTimetableOperations.review.choices,[controlledTimetableOperations.review.answer],"使えること、正しいこと、守る情報"),operationTrial:"fpl-workshop-apply-a-timetable-update-control-and-confirm-its-audit-evidence-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
