@@ -1,3 +1,4 @@
+import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
 import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
 import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
 import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
@@ -9610,6 +9611,15 @@ export const newEntrances={
    {...scenario("鐘を聞いたときの露の見込みから、橋が滑る確率をどう求めますか？",bayesVariableEliminationCases.chain.choices,[bayesVariableEliminationCases.chain.answer],"鐘が鳴ったとき、露で橋が滑りやすいか調べる"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-chain"},
    {...scenario("鎖につながる状態を使うと、なぜ表の値が少なくなりますか？",bayesVariableEliminationCases.factor.choices,[bayesVariableEliminationCases.factor.answer],"場面ごとに記録する確率の数を比べる"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-factor"},
    {...scenario("中間表が大きくなったとき、厳密推論と近似をどのように考えますか？",bayesVariableEliminationCases.width.choices,[bayesVariableEliminationCases.width.answer],"一緒に考えなければならない変数の数を見る"),operationTrial:"fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-width"},
+  ]},
+ 'workshop-close-or-open-an-evidence-path-before-reading-the-lamps':{region:'workshop',title:"どの灯りの記録が別の灯りの手掛かりになるか分かりました",goal:"どの道筋が開くか確かめ、一つの灯りを考えるためにそろえる記録を選びましょう。",person:'lira',
+  endingAlt:"書庫で、見習いが色のひもで結んだ数本の灯りと、その間の道筋を調べています。",
+  intro:"一つの出来事が二つの灯りに関わる場合と、二つの出来事が一つの灯りにつながる場合で、観測したときに何が分かるか違います。",
+  lesson:"d分離では、どの道筋も観測によって閉じているときに条件付き独立が従います。マルコフ毛布は親、子、その子のほかの親を集め、残りの節からその変数を隔てます。",
+  scenarios:[
+   {...scenario("共通の原因や途中にある値が分かったとき、道筋はどう変わりますか？",lampIndependencePathsCases.fork.choices,[lampIndependencePathsCases.fork.answer],"二つの灯りの観測を、道筋に沿って見る"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-fork"},
+   {...scenario("二つの矢印が集まる地点や、その先の値が分かったときはどうですか？",lampIndependencePathsCases.collider.choices,[lampIndependencePathsCases.collider.answer],"二つの原因 A と B から X に矢印が集まる"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-collider"},
+   {...scenario("Xをほかの節から隔てるマルコフ毛布は、どの節からなりますか？",lampIndependencePathsCases.blanket.choices,[lampIndependencePathsCases.blanket.answer],"Xについて知るために、先に条件として置く節を選ぶ"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-blanket"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

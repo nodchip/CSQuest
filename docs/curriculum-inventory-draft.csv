@@ -333,7 +333,7 @@ AI-Probability:トピック:Non-core:1,AI,AI-Probability,トピック,Non-core,1
 AI-Probability:トピック:Non-core:2,AI,AI-Probability,トピック,Non-core,2,不確実性の知識表現,部分,依頼81のベイズネットワーク、504の隠れ状態と観測。表現全般の比較・構築は未評価。,coverage-ai-probability.md,10,原典照合結果は監査記録参照・親子重複候補
 AI-Probability:トピック:Non-core:2a,AI,AI-Probability,トピック,Non-core,2a,ベイズネットワーク,部分,依頼81・562〜564で固定された確率表、構造と推論を操作。任意の構造・確率表の設計は未評価。,coverage-ai-probability.md,11,原典照合結果は監査記録参照・親子重複候補
 AI-Probability:トピック:Non-core:2a.i,AI,AI-Probability,トピック,Non-core,2a.i,厳密推論と計算量,検証済み,全列挙と変数消去の中間表を比べ、中間表の行数が指数的に増える条件を選ぶ。,coverage-ai-probability.md,12,原典照合結果は監査記録参照
-AI-Probability:トピック:Non-core:2a.ii,AI,AI-Probability,トピック,Non-core,2a.ii,マルコフ毛布と d 分離,部分,依頼562で連鎖・共通原因・共通結果と子孫の観測を比較し、２つの固定図のマルコフ毛布を選ぶ。複数経路や一般の図の判定は未評価。,coverage-ai-probability.md,13,原典照合結果は監査記録参照
+AI-Probability:トピック:Non-core:2a.ii,AI,AI-Probability,トピック,Non-core,2a.ii,マルコフ毛布と d 分離,検証済み,鎖と分岐、合流する節とその子の観測、親・子・子の親で隔てられる節を固定の図で確認する。,coverage-ai-probability.md,13,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2a.iii,AI,AI-Probability,トピック,Non-core,2a.iii,確率的サンプリング、モンテカルロ法,部分,依頼564で２値２変数の条件付き更新と固定くじを使うギブスサンプリングを操作。証拠の固定、一般のネットワーク、混合や近似精度は未評価。,coverage-ai-probability.md,14,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2b,AI,AI-Probability,トピック,Non-core,2b,マルコフネットワーク,部分,依頼564で３変数の無向の線に重みを付け、８状態の重みと正規化を扱う。一般の構造、学習や推論は未評価。,coverage-ai-probability.md,15,原典照合結果は監査記録参照
 AI-Probability:トピック:Non-core:2c,AI,AI-Probability,トピック,Non-core,2c,関係確率モデル,部分,依頼81で人が訪れる山と共有する天気の固定関係に、共通の確率規則を適用。同じ山・別の山と観測結果を比較。関係自体の不確実性や一般のモデル・学習は未評価。,coverage-ai-probability.md,16,原典照合結果は監査記録参照

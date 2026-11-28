@@ -1,3 +1,4 @@
+import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
 import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
 import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
 import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
@@ -5583,6 +5584,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-fork":{button:'workshop-close-or-open-an-evidence-path-before-reading-the-lamps-trial',label:"この判断を試す",success:"条件が揃うと、その道筋では片方がもう片方について新しい手掛かりになりません。",run:lampIndependencePathsCases.fork.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-collider":{button:'workshop-close-or-open-an-evidence-path-before-reading-the-lamps-trial',label:"この判断を試す",success:"共通の結果を知ると、一つの原因の情報が他の原因を考える手掛かりになることがあります。",run:lampIndependencePathsCases.collider.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-blanket":{button:'workshop-close-or-open-an-evidence-path-before-reading-the-lamps-trial',label:"この判断を試す",success:"親、子、子のほかの親を集めると、周りの節からXを隔てるマルコフ毛布になります。",run:lampIndependencePathsCases.blanket.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-chain":{button:'workshop-sum-only-the-hidden-weather-states-that-are-needed-trial',label:"この判断を試す",success:"鐘は露の見込みを変えます。露の二つの状態について滑る確率を重み付きで足します。",run:bayesVariableEliminationCases.chain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-factor":{button:'workshop-sum-only-the-hidden-weather-states-that-are-needed-trial',label:"この判断を試す",success:"どんな情報がそろえばほかの値に依存しないかを使って表を分けます。",run:bayesVariableEliminationCases.factor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sum-only-the-hidden-weather-states-that-are-needed-width":{button:'workshop-sum-only-the-hidden-weather-states-that-are-needed-trial',label:"この判断を試す",success:"最大の中間表や順序が費用を変えます。近似は精度と試行回数も確認します。",run:bayesVariableEliminationCases.width.run,draw:drawNoticeLogicTable},
