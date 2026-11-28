@@ -1,3 +1,4 @@
+import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
@@ -6637,6 +6638,16 @@ export const newEntrances={
    {...scenario("仮想化して動かす機械について、どんなことを満たす必要がありますか？",workshopMakeAWorkroomInsideAWorkroomTrials.properties.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.properties.answer],"見える振る舞い、管理できる範囲、時間の使い方を分けます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-properties"},
    {...scenario("普通の計算と、記憶を割り当てる命令は、同じように実行できますか？",workshopMakeAWorkroomInsideAWorkroomTrials.instructions.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.instructions.answer],"直接進められる操作と、管理側へ通すべき操作を調べます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-instructions"},
    {...scenario("内側にも工房を作ることと、ページを何度も入れ替えることは同じ問題ですか？",workshopMakeAWorkroomInsideAWorkroomTrials.nested.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.nested.answer],"内側が使う機能と、その仕事が使う記憶を区別します。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-nested"},
+  ]},
+ 'workshop-run-the-same-plan-with-different-tools':{region:'workshop',title:"道具が変わっても、同じ仕事を進められるようにする",goal:"命令の読み替えと資源を守る範囲を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が異なる道具で同じ模様を仕上げ、それぞれの机で使える部品を確認している。",
+  intro:"山の向こうの職人から、見たことのない符で書いた作業の手順が届きました。工房でその手順を使いながら、隣の職人の台帳を誤って開かないようにします。何を読み替え、何を分けるか考えましょう。",
+  lesson:"仮想化は、機械、OSの環境、サービス、通信路などを、利用者に別のものとして見せられます。エミュレーションは別の機械や命令の働きを再現し、隔離は使える資源を制限します。移植できるかは、実行する命令と使える外部の機能に依存します。",
+  scenarios:[
+   {...scenario("仮想化するとき、使う人へどんなものを見せることができますか？",workshopRunTheSamePlanWithDifferentToolsTrials.layers.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.layers.answer],"機械、OSの範囲、サービス、通信路を分けて見ます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-layers"},
+   {...scenario("違う符を動かしながら、隣の箱には入れないようにするには何が必要ですか？",workshopRunTheSamePlanWithDifferentToolsTrials.independent.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.independent.answer],"符を読み替える場合と、箱を別に守る場合を比べます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-independent"},
+   {...scenario("同じWebAssemblyの部品をNode.jsとEdgeで動かすと、どんな結果になりましたか？",workshopRunTheSamePlanWithDifferentToolsTrials.portable.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.portable.answer],"入力と結果を見て、別に必要な機能があるか考えます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-portable"},
+   {...scenario("違う機械や実行環境へ手順を移す場合、何を確かめますか？",workshopRunTheSamePlanWithDifferentToolsTrials.select.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.select.answer],"命令、ファイルと通信、使う窓口を分けて用意します。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-select"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

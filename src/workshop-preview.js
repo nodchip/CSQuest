@@ -1,3 +1,4 @@
+import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
@@ -5297,6 +5298,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-run-the-same-plan-with-different-tools-layers":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"仮想化する対象を分類する",success:"見せるものと、裏で動くものを分けました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-same-plan-with-different-tools-independent":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"エミュレーションと隔離を組み合わせる",success:"必要な機能と使える物の範囲を別々に選べました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.independent.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-same-plan-with-different-tools-portable":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"二つの環境で同じ命令を試す",success:"同じ仮想の命令が動くことを確かめました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.portable.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-same-plan-with-different-tools-select":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"動くことと使う資源の制限を確かめる",success:"同じ仕事を続けられる条件を確認しました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-workroom-inside-a-workroom-pressure":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"二つの配分でページの取寄せを比べる",success:"仕事を進めるために必要な枠の数を確かめました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.pressure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-workroom-inside-a-workroom-properties":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"仮想化の三つの要件を選ぶ",success:"実機と似た使い方と、資源を守る条件を確認しました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.properties.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-workroom-inside-a-workroom-instructions":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"古典的な仮想化の命令の条件を選ぶ",success:"管理側へ渡す役割を整理しました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.instructions.run,draw:drawNoticeLogicTable},
