@@ -1,3 +1,4 @@
+import {rapidPaperRoutePrototype} from "./workshop-try-two-paper-notices-before-building-a-routing-tool.js";
 import {evaluateResearchRecordsAndSharing} from "./workshop-keep-research-records-and-share-only-an-appropriate-summary.js";
 import {chooseAmongThreeStatisticalTests} from "./workshop-choose-tests-for-paired-independent-and-small-count-research.js";
 import {routeTimeDotPlotAndEffectSizes} from "./workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes.js";
@@ -12456,6 +12457,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("実際の氏名に結び付く記録を、誰がいつまで使いますか？",evaluateResearchRecordsAndSharing.observe.choices,[evaluateResearchRecordsAndSharing.observe.answer],"架空の調査の記録と約束"),operationTrial:"fpl-workshop-keep-research-records-and-share-only-an-appropriate-summary-observe"},
    {...scenario("個別の原票を公開せずに、必要な結果を共有できますか？",evaluateResearchRecordsAndSharing.review.choices,[evaluateResearchRecordsAndSharing.review.answer],"共有候補の点検"),operationTrial:"fpl-workshop-keep-research-records-and-share-only-an-appropriate-summary-review"},
+  ]},
+ 'workshop-try-two-paper-notices-before-building-a-routing-tool':{region:'workshop',title:"道案内を作り込む前に、二枚の紙で道を選んでもらおう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房は閉鎖中の門を案内します。紙の試作品を二つ作り、目的に必要な情報が見つかるかを調べます。",
+  intro:"工房は閉鎖中の門を案内します。紙の試作品を二つ作り、目的に必要な情報が見つかるかを調べます。",
+  lesson:"低忠実度の試作では、紙などで必要なところを作り、利用者が情報から目的を達成できるかを短時間で試せます。実装していない動作は他の試作で調べます。最初に使う場面と行動の目的を確かめます。",
+  scenarios:[
+   {...scenario("閉鎖した門へ迷わず対応できるか、何を作って試しますか？",rapidPaperRoutePrototype.observe.choices,[rapidPaperRoutePrototype.observe.answer],"門で道を探す際の困りごと"),operationTrial:"fpl-workshop-try-two-paper-notices-before-building-a-routing-tool-observe"},
+   {...scenario("紙の試作で今わかることと、別の試作で確かめることは何ですか？",rapidPaperRoutePrototype.review.choices,[rapidPaperRoutePrototype.review.answer],"紙で調べられること"),operationTrial:"fpl-workshop-try-two-paper-notices-before-building-a-routing-tool-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

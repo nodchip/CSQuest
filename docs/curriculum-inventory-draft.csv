@@ -1997,8 +1997,8 @@ HCI-Accountability:学習成果:KA Core:6,HCI,HCI-Accountability,学習成果,KA
 HCI-Accountability:学習成果:KA Core:7,HCI,HCI-Accountability,学習成果,KA Core,7,設計の意図に対する結果を批判的に検討,ゲーム内の代替評価を検証済み,増えた休憩と望まない割り込みを別に解釈し、追加の証拠を選択,coverage-hci-accountability.md,40,原典照合結果は監査記録参照
 HCI-Accountability:学習成果:KA Core:8,HCI,HCI-Accountability,学習成果,KA Core,8,設計上の判断の影響を理解,ゲーム内の代替評価を検証済み,公開範囲と回復手順を変え、引渡しと照合への違いを判断,coverage-hci-accountability.md,41,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:1,HCI,HCI-Design,トピック,CS Core,1,試作の技法と道具,部分,低忠実度・迅速・使い捨て・粒度は子を参照。実際の試作は未評価。,coverage-hci-design.md,9,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:トピック:CS Core:1a,HCI,HCI-Design,トピック,CS Core,1a,低忠実度の試作,部分,287 で架空の紙の試作品を操作。実際の試作は未評価。,coverage-hci-design.md,10,原典照合結果は監査記録参照
-HCI-Design:トピック:CS Core:1b,HCI,HCI-Design,トピック,CS Core,1b,迅速な試作,部分,826 で架空の準備時間と目的を比べる。実際の作成時間や試作過程は未評価。,coverage-hci-design.md,11,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:1a,HCI,HCI-Design,トピック,CS Core,1a,低忠実度の試作,検証済み,紙で作った二案の文と配置・判断を操作して比較,coverage-hci-design.md,10,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:1b,HCI,HCI-Design,トピック,CS Core,1b,迅速な試作,検証済み,短時間で作り替えられる論点と別の試作が必要な部分を選択,coverage-hci-design.md,11,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:1c,HCI,HCI-Design,トピック,CS Core,1c,使い捨ての試作,部分,826 で試作を作り直す場合も知見を引き継ぐことを振り返る。実際の試作・破棄は未評価。,coverage-hci-design.md,12,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:1d,HCI,HCI-Design,トピック,CS Core,1d,試作の粒度,部分,826 で紙、動く模型、精密な静止画を比較。一般の試作手法や実利用者は未評価。,coverage-hci-design.md,13,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:2,HCI,HCI-Design,トピック,CS Core,2,設計パターン,部分,反復・ユニバーサル・インタラクション設計は子を参照。実践全般は未評価。,coverage-hci-design.md,14,原典照合結果は監査記録参照・親子重複候補
@@ -2039,7 +2039,7 @@ HCI-Design:トピック:Non-core:11,HCI,HCI-Design,トピック,Non-core,11,創�
 HCI-Design:トピック:Non-core:12,HCI,HCI-Design,トピック,Non-core,12,音声 UI,部分,427 は架空の音声入出力を候補として比較。音声 UI の設計全般は未評価。,coverage-hci-design.md,49,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:1,HCI,HCI-Design,学習成果,CS Core,1,指定された対話方法に合わせてシステム設計を提案,部分,287・427 の固定選択。自由な提案は未評価。,coverage-hci-design.md,55,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2,HCI,HCI-Design,学習成果,CS Core,2,利用者理解・開発・評価・反映を含む反復過程,部分,188・287 の架空の声と固定試作は子を参照。実利用者を含む開発過程は未評価。,coverage-hci-design.md,56,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:学習成果:CS Core:2a,HCI,HCI-Design,学習成果,CS Core,2a,反復過程：利用者を理解,部分,188 の架空の困りごと。実利用者の調査は未評価。,coverage-hci-design.md,57,原典照合結果は監査記録参照
+HCI-Design:学習成果:CS Core:2a,HCI,HCI-Design,学習成果,CS Core,2a,反復過程：利用者を理解,ゲーム内の代替評価を検証済み,旅人の目的、手荷物と入口での行動から必要を選ぶ,coverage-hci-design.md,57,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2b,HCI,HCI-Design,学習成果,CS Core,2b,反復過程：増分を開発,部分,287 で固定の改善を選択。実際の開発は未評価。,coverage-hci-design.md,58,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2c,HCI,HCI-Design,学習成果,CS Core,2c,反復過程：増分を評価,部分,287 の固定反応で再試行。実利用者評価は未評価。,coverage-hci-design.md,59,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2d,HCI,HCI-Design,学習成果,CS Core,2d,反復過程：結果を次の反復に反映,部分,287 の観察と固定の改善。一般の設計過程は未評価。,coverage-hci-design.md,60,原典照合結果は監査記録参照

@@ -129,7 +129,8 @@ const chains={
   ['curriculum-hci-user'],
   ['curriculum-hci-accountability'],
   ['curriculum-hci-accessibility'],
-  ['curriculum-hci-evaluation']
+  ['curriculum-hci-evaluation'],
+  ['curriculum-hci-design']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
