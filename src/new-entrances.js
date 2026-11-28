@@ -1,3 +1,4 @@
+import {assessGameCareerAccess} from "./workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress.js";
 import {evaluateGameRepresentation} from "./workshop-review-character-agency-and-community-exclusion-in-a-new-game-story.js";
 import {assessGameDeviceSuppliers} from "./workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase.js";
 import {evaluatePlayMotivation} from "./workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone.js";
@@ -15424,6 +15425,14 @@ export const newEntrances={
    {...scenario("『山の出身者はいつも指示を待つ』という台詞が何度も出ます。どう直しますか？",evaluateGameRepresentation.observe.choices,[evaluateGameRepresentation.observe.answer],"人物が選べる行動"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-observe"},
    {...scenario("広場で外見や出自を理由に参加させない人がいました。何を確認しますか？",evaluateGameRepresentation.review.choices,[evaluateGameRepresentation.review.answer],"物語と集まる場所"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-review"},
    {...scenario("女性と男性の人数が同じになりました。プレイヤーの受け止め方も詳しく調べるなら、どんな点を見ますか？",evaluateGameRepresentation.apply.choices,[evaluateGameRepresentation.apply.answer],"人数と役割"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-apply"},
+  ]},
+ 'workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress':{region:'workshop',title:"初めて遊びを作る人が、工房の仕事に参加できる道をつくろう",goal:"募集の条件、評価する課題、参加の支援、翌年に確かめる値を選びます。",person:'lira',
+  endingAlt:"工房の見習いを集めると、知り合いが多く長い無給の期間を取れる人ばかり応募しました。違う生活をする人も経験を積める道を作ります。",
+  intro:"工房の見習いを集めると、知り合いが多く長い無給の期間を取れる人ばかり応募しました。違う生活をする人も経験を積める道を作ります。",
+  lesson:"ゲーム業界の機会は、募集が届くこと、応募できること、働きながら学べること、その先に進めることで変わります。有給枠、共通の選考基準、支援と、その後の機会を確かめます。",
+  scenarios:[
+   {...scenario("技術を学ぶ力があっても無給で通えない人がいます。募集と評価をどう直しますか？",assessGameCareerAccess.observe.choices,[assessGameCareerAccess.observe.answer],"応募の障壁"),operationTrial:"fpl-workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress-observe"},
+   {...scenario("翌年に改善が役に立ったかをどう確かめますか？",assessGameCareerAccess.review.choices,[assessGameCareerAccess.review.answer],"受け入れた後の機会"),operationTrial:"fpl-workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
