@@ -29,7 +29,7 @@
 | 11a | Non-core | 単語の袋による分類 | 検証済み | 回数の特徴で最近傍分類を行い、語順を失う効果を判定 |
 | 12 | Non-core | 自然言語処理の深層学習 | 部分 | 459・901・1158で固定ベクトルや状態を比較。実言語での学習や一般化は未評価。 |
 | 12a | Non-core | RNN | 検証済み | 状態の再帰更新、入力順、遠い時点への勾配を比較 |
-| 12b | Non-core | Transformer | 部分 | 459で attention の重み付き和の固定例。Transformer 全体や学習は未評価。 |
+| 12b | Non-core | Transformer | 検証済み | 因果マスク、softmax attention、位置、複数 head と残差を判定 |
 | 12c | Non-core | 複数モダリティの埋込み | 部分 | 1158で文章・画像の固定ベクトルの類似度と候補集合を比較。実モデルの学習・認識や一般化は未評価。 |
 | 12d | Non-core | 生成言語モデル | 部分 | 457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。 |
 
@@ -79,3 +79,5 @@
 操作、検証、評価の範囲は[手本から知らせを係に分ける仕組みを作った](workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-audit.md)を参照。
 
 操作、検証、評価の範囲は[伝言の前の言葉を記憶しながら読んだ](workshop-carry-a-fading-record-of-earlier-words-audit.md)を参照。
+
+操作、検証、評価の範囲は[必要な前の言葉を選んで重ねた](workshop-use-the-right-earlier-words-with-masked-attention-audit.md)を参照。

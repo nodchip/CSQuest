@@ -1,3 +1,4 @@
+import {MaskedArchiveAttention} from "./workshop-use-the-right-earlier-words-with-masked-attention.js";
 import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
 import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
 import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
@@ -10055,6 +10056,15 @@ export const newEntrances={
    {...scenario("末尾が同じ二枚の記憶はどうなりますか？",RecurrentNoticeTrace.memory.choices,[RecurrentNoticeTrace.memory.answer],"最初の記憶を 0 にして一語ずつ読む"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-memory"},
    {...scenario("同じ札の順を変えるとどうなりますか？",RecurrentNoticeTrace.order.choices,[RecurrentNoticeTrace.order.answer],"順序の異なる札"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-order"},
    {...scenario("４回前の状態のわずかな違いはどれだけ伝わりますか？",RecurrentNoticeTrace.decay.choices,[RecurrentNoticeTrace.decay.answer],"学習の信号がさかのぼる距離"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-decay"},
+  ]},
+ 'workshop-use-the-right-earlier-words-with-masked-attention':{region:'workshop',title:"必要な前の言葉を選んで重ねた",goal:"見える札だけで値を計算し、位置を区別して次の層につないでください。",person:'lira',
+  endingAlt:"言葉の札を違う色と太さの糸が前の札につなぐ書庫の作業机",
+  intro:"書庫に、今の語から以前の語を直接見比べる仕掛けが届きました。",
+  lesson:"Transformer の attention は query と key から得点を作り、正規化した重みで value を合わせます。次の語を予測する場合は未来をマスクでき、位置情報や複数の参照で違う関係を扱います。",
+  scenarios:[
+   {...scenario("未来の語を除くと、重みと結果はどうなりますか？",MaskedArchiveAttention.weights.choices,[MaskedArchiveAttention.weights.answer],"現在の語が参照できる位置"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-weights"},
+   {...scenario("同じ言葉の順を見分けるには何を残しますか？",MaskedArchiveAttention.position.choices,[MaskedArchiveAttention.position.answer],"二つの伝言の札"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-position"},
+   {...scenario("一回の参照を次の層へどうつなぎますか？",MaskedArchiveAttention.layers.choices,[MaskedArchiveAttention.layers.answer],"結果を次の層に渡す"),operationTrial:"fpl-workshop-use-the-right-earlier-words-with-masked-attention-layers"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -302,7 +302,7 @@ AI-NLP:トピック:Non-core:11,AI,AI-NLP,トピック,Non-core,11,文章の分�
 AI-NLP:トピック:Non-core:11a,AI,AI-NLP,トピック,Non-core,11a,単語の袋による分類,検証済み,回数の特徴で最近傍分類を行い、語順を失う効果を判定,coverage-ai-nlp.md,29,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12,AI,AI-NLP,トピック,Non-core,12,自然言語処理の深層学習,部分,459・901・1158で固定ベクトルや状態を比較。実言語での学習や一般化は未評価。,coverage-ai-nlp.md,30,原典照合結果は監査記録参照・親子重複候補
 AI-NLP:トピック:Non-core:12a,AI,AI-NLP,トピック,Non-core,12a,RNN,検証済み,状態の再帰更新、入力順、遠い時点への勾配を比較,coverage-ai-nlp.md,31,原典照合結果は監査記録参照
-AI-NLP:トピック:Non-core:12b,AI,AI-NLP,トピック,Non-core,12b,Transformer,部分,459で attention の重み付き和の固定例。Transformer 全体や学習は未評価。,coverage-ai-nlp.md,32,原典照合結果は監査記録参照
+AI-NLP:トピック:Non-core:12b,AI,AI-NLP,トピック,Non-core,12b,Transformer,検証済み,因果マスク、softmax attention、位置、複数 head と残差を判定,coverage-ai-nlp.md,32,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12c,AI,AI-NLP,トピック,Non-core,12c,複数モダリティの埋込み,部分,1158で文章・画像の固定ベクトルの類似度と候補集合を比較。実モデルの学習・認識や一般化は未評価。,coverage-ai-nlp.md,33,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12d,AI,AI-NLP,トピック,Non-core,12d,生成言語モデル,部分,457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。,coverage-ai-nlp.md,34,原典照合結果は監査記録参照
 AI-NLP:学習成果:未記載:1,AI,AI-NLP,学習成果,未記載,1,決定的・確率的文法の比較,ゲーム内の代替評価を検証済み,構文の許否と候補に確率を付ける仕事を、固定の命令と曖昧な文で比較する。,coverage-ai-nlp.md,40,原典照合結果は監査記録参照・区分を要確認
