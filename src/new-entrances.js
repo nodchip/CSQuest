@@ -1,3 +1,4 @@
+import {routeTimeDotPlotAndEffectSizes} from "./workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes.js";
 import {pairedRouteTimeStatistics} from "./workshop-verify-paired-route-times-with-a-real-statistics-package.js";
 import {evaluateBroaderRouteSystemEffects} from "./workshop-compare-broad-side-effects-before-choosing-a-route-notice-system.js";
 import {evaluateSharedKioskSecurityAndPrivacy} from "./workshop-test-who-can-view-shared-kiosk-information-after-a-visit.js";
@@ -12429,6 +12430,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ旅人を二度測ったデータを、何を保ったまま分析しますか？",pairedRouteTimeStatistics.observe.choices,[pairedRouteTimeStatistics.observe.answer],"架空の対になった道案内の記録"),operationTrial:"fpl-workshop-verify-paired-route-times-with-a-real-statistics-package-observe"},
    {...scenario("検定の表から何が分かり、何を別に調べますか？",pairedRouteTimeStatistics.review.choices,[pairedRouteTimeStatistics.review.answer],"SciPy 1.18.1 の両側 ttest_rel の出力"),operationTrial:"fpl-workshop-verify-paired-route-times-with-a-real-statistics-package-review"},
+  ]},
+ 'workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes':{region:'workshop',title:"珍しい時間差を点の図で見つけ、効果の大きさを確かめよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"最初の六人に加え、途中で案内が読めず時間がかかったという七人目の記録が届きました。点を追加し、結果の読み方を比べます。",
+  intro:"最初の六人に加え、途中で案内が読めず時間がかかったという七人目の記録が届きました。点を追加し、結果の読み方を比べます。",
+  lesson:"視覚分析では観測値を同じ尺度で示し、偏り、ばらつき、離れた値を目で調べます。平均差は秒で表せます。対応のある標準化平均差 dz は差の平均を差の標本標準偏差で割ります。外れた値の理由と影響を確かめます。",
+  scenarios:[
+   {...scenario("七人目を点の図に加えると、平均や効果の大きさはどう変わりますか？",routeTimeDotPlotAndEffectSizes.observe.choices,[routeTimeDotPlotAndEffectSizes.observe.answer],"同じ旅人の『従来 − 変更後』の差"),operationTrial:"fpl-workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-observe"},
+   {...scenario("数字の変化をどう説明し、どんな記録を残しますか？",routeTimeDotPlotAndEffectSizes.review.choices,[routeTimeDotPlotAndEffectSizes.review.answer],"別の資料にも残すもの"),operationTrial:"fpl-workshop-explore-an-outlying-route-time-with-a-dot-plot-and-effect-sizes-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
