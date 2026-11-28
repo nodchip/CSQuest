@@ -1,3 +1,4 @@
+import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
 import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
@@ -7849,6 +7850,15 @@ export const newEntrances={
    {...scenario("一日の仕事が変わらない時、どこまで電力量を数えますか？",countComputingHallPower.profile.choices,[countComputingHallPower.profile.answer],"動作、待機、保存、通信を足します。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-profile"},
    {...scenario("施設全体では、どの案の電力量が小さくなりますか？",countComputingHallPower.facility.choices,[countComputingHallPower.facility.answer],"PUEとIT設備の電力量を掛けます。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-facility"},
    {...scenario("電気の作られ方が違う地域でどう配備しますか？",countComputingHallPower.decide.choices,[countComputingHallPower.decide.answer],"同じ仕事と時間の電力、排出係数、製造の範囲を見ます。"),operationTrial:"fpl-workshop-count-all-the-power-used-by-the-computing-hall-decide"},
+  ]},
+ 'workshop-verify-the-machine-in-each-power-mode':{region:'workshop',title:"計算機の休ませ方を測って選べました",goal:"省エネルギーの設計基準を読み、休む設定と電力量を同じ条件で点検しよう。",person:'lira',
+  endingAlt:"工房の点検係が同じ機械の動作中と休んでいる時の電力を、計器と砂時計で確かめている。",
+  intro:"工房で計算機の画面と本体を休ませる設定を調整します。いつ休み、どの状態でどれくらい電力を使うかを確かめましょう。",
+  lesson:"省エネルギーの設計基準を使う時は、版と製品の種類を確認し、動作や休止の切り替え、各状態の電力を決められた手順で調べます。一日の電力量は各状態の電力と時間から見積もれます。製品全体の認証には、該当する要件に沿った試験と確認が必要です。",
+  scenarios:[
+   {...scenario("画面と本体は、それぞれ何分で休む必要がありますか？",verifyPowerModes.defaults.choices,[verifyPowerModes.defaults.answer],"同じ種類の機械で、それぞれの上限を比べます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-defaults"},
+   {...scenario("一日の使い方が同じなら、どちらの電力量が少ないですか？",verifyPowerModes.energy.choices,[verifyPowerModes.energy.answer],"状態ごとに電力と時間を掛けます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-energy"},
+   {...scenario("測定結果から何を伝えられますか？",verifyPowerModes.claim.choices,[verifyPowerModes.claim.answer],"今回の設定と、規格の他の要件や第三者の認証を見ます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-claim"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
