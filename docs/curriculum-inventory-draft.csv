@@ -3136,7 +3136,7 @@ SEC-Crypto:トピック:CS Core:5,SEC,SEC-Crypto,トピック,CS Core,5,シフ�
 SEC-Crypto:トピック:CS Core:6,SEC,SEC-Crypto,トピック,CS Core,6,ケルクホフスの原理と検証されたライブラリ,検証済み,公開された方式、秘密鍵、広く検証されたライブラリと運用の境界を選ぶ,coverage-sec-crypto.md,14,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:7,SEC,SEC-Crypto,トピック,CS Core,7,通信・電子通貨・認証・投票等への応用,検証済み,通信・メール・認証・機器登録・電子通貨・投票・存在を目立たなくする手段を目的別に比較,coverage-sec-crypto.md,15,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core:8,SEC,SEC-Crypto,トピック,KA Core,8,素数・因数分解・楕円曲線,検証済み,素数で作る積と素体上の点の条件・加法を数値で照合し、困難とされる問題の違いを読む,coverage-sec-crypto.md,16,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core:9,SEC,SEC-Crypto,トピック,KA Core,9,共通鍵方式・線形／差分解析・DES・AES,部分,600で AES-GCM 実験、613〜615で MixColumns と S-box の固定例。DES や AES 全体の解析は未評価。,coverage-sec-crypto.md,17,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core:9,SEC,SEC-Crypto,トピック,KA Core,9,共通鍵方式・線形／差分解析・DES・AES,検証済み,代入・拡散の役割、AESのラウンドとDESの歴史的な違い、解析で注目する性質を比較,coverage-sec-crypto.md,17,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core:10,SEC,SEC-Crypto,トピック,KA Core,10,公開鍵方式：Diffie–Hellman と RSA,部分,259〜261で小さい模型、603で Web Crypto ECDH と鍵の差替え。認証・実運用は未評価。,coverage-sec-crypto.md,18,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core:11,SEC,SEC-Crypto,トピック,KA Core,11,ハッシュ・署名による完全性と認証,部分,601で SHA-256・HMAC、602で ECDSA を実計算。公開鍵の本人認証や鍵管理は未評価。,coverage-sec-crypto.md,19,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:12a,SEC,SEC-Crypto,トピック,KA Core・例,12a,チャレンジ・レスポンス認証,部分,836で小さな Schnorr 風の対話と失敗例。実際の認証や鍵管理は未評価。,coverage-sec-crypto.md,20,原典照合結果は監査記録参照
@@ -3160,7 +3160,7 @@ SEC-Crypto:学習成果:CS Core:3,SEC,SEC-Crypto,学習成果,CS Core,3,素数�
 SEC-Crypto:学習成果:CS Core:4,SEC,SEC-Crypto,学習成果,CS Core,4,古典暗号の実装と暗号解析,ゲーム内の代替評価を検証済み,小さいシフトと位置の入替えを選び、繰り返しや長さから候補を照らし合わせる,coverage-sec-crypto.md,43,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:5,SEC,SEC-Crypto,学習成果,KA Core,5,鍵の安全な管理を説明,ゲーム内の代替評価を検証済み,生成・安全な保管と配布・有効期限・漏えい時の取消と切替、公開検証情報と復号用の旧鍵を比較,coverage-sec-crypto.md,44,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:6,SEC,SEC-Crypto,学習成果,KA Core,6,暗号方式の時間・領域性能を比較,部分,612で限られた入力と端末の Web Crypto 実測・出力長。一般の性能やメモリ使用量は未評価。,coverage-sec-crypto.md,45,原典照合結果は監査記録参照
-SEC-Crypto:学習成果:KA Core:7,SEC,SEC-Crypto,学習成果,KA Core,7,現代の共通鍵暗号と暗号解析を議論,部分,600・613〜615で AES-GCM と部品の固定例。全体の解析や自由な議論は未評価。,coverage-sec-crypto.md,46,原典照合結果は監査記録参照
+SEC-Crypto:学習成果:KA Core:7,SEC,SEC-Crypto,学習成果,KA Core,7,現代の共通鍵暗号と暗号解析を議論,ゲーム内の代替評価を検証済み,固定の関係と入力差の偏り、公開の安全性評価、現行方式を選ぶ判断を行う,coverage-sec-crypto.md,46,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:8,SEC,SEC-Crypto,学習成果,KA Core,8,現代の公開鍵暗号と暗号解析を議論,部分,259・260の教科書的 RSA と603の ECDH 実験。現代方式全般の解析は未評価。,coverage-sec-crypto.md,47,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:9,SEC,SEC-Crypto,学習成果,KA Core,9,暗号アルゴリズムの安全性を比較,ゲーム内の代替評価を検証済み,比較する機密性と完全性、予測される再送への対策、用途ごとの認証の根拠を選ぶ,coverage-sec-crypto.md,48,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:10,SEC,SEC-Crypto,学習成果,KA Core,10,鍵交換と失敗を軽減する方法を説明,部分,261・603で差替えと確認済み鍵の照合。実際の認証手段や自由な説明は未評価。,coverage-sec-crypto.md,49,原典照合結果は監査記録参照

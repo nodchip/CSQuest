@@ -1,3 +1,4 @@
+import {symmetricRoundsAndStandards} from "./workshop-compare-symmetric-round-structure-and-choose-a-current-standard.js";
 import {ferryKeyManagement} from "./workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification.js";
 import {cryptographicApplicationGoals} from "./workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js";
 import {historicalPuzzleCiphers} from "./workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js";
@@ -6064,6 +6065,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-observe":{button:'workshop-compare-symmetric-round-structure-and-choose-a-current-standard-trial',label:"この判断を試す",success:"AES のような方式は、置換と拡散、鍵の情報を組み合わせます。それぞれの役割が違います。",run:symmetricRoundsAndStandards.observe.run,reference:symmetricRoundsAndStandards.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-review":{button:'workshop-compare-symmetric-round-structure-and-choose-a-current-standard-trial',label:"この判断を試す",success:"公開の評価では複数の観点で調べます。方式、鍵の長さ、認証を含む使い方を用途に合わせます。",run:symmetricRoundsAndStandards.review.run,reference:symmetricRoundsAndStandards.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-observe":{button:'workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-trial',label:"この判断を試す",success:"鍵は作る時点から保管、配布、利用、期限までを管理します。",run:ferryKeyManagement.observe.run,reference:ferryKeyManagement.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-review":{button:'workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-trial',label:"この判断を試す",success:"鍵の更新と、古い鍵に対する信頼の取消を組にします。過去の検証に必要な公開情報と秘密鍵を分けます。",run:ferryKeyManagement.review.run,reference:ferryKeyManagement.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-observe":{button:'workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots-trial',label:"この判断を試す",success:"途中を保護すること、手紙自体を保護すること、通信相手の確認を分けます。",run:cryptographicApplicationGoals.observe.run,reference:cryptographicApplicationGoals.observe.reference,draw:drawNoticeLogicTable},

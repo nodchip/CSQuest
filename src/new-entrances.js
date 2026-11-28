@@ -1,3 +1,4 @@
+import {symmetricRoundsAndStandards} from "./workshop-compare-symmetric-round-structure-and-choose-a-current-standard.js";
 import {ferryKeyManagement} from "./workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification.js";
 import {cryptographicApplicationGoals} from "./workshop-match-cryptographic-protection-to-letters-payments-pairing-and-ballots.js";
 import {historicalPuzzleCiphers} from "./workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions.js";
@@ -14132,6 +14133,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("配る前の新しい鍵を、どのような扱いにしますか？",ferryKeyManagement.observe.choices,[ferryKeyManagement.observe.answer],"使う前に決めること"),operationTrial:"fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-observe"},
    {...scenario("署名に使う秘密鍵をなくしました。何をしますか？",ferryKeyManagement.review.choices,[ferryKeyManagement.review.answer],"なくした後と過去の記録"),operationTrial:"fpl-workshop-replace-a-lost-key-and-keep-the-scope-of-old-record-verification-review"},
+  ]},
+ 'workshop-compare-symmetric-round-structure-and-choose-a-current-standard':{region:'workshop',title:"共通鍵の方式が、いくつもの操作を重ねる理由を知ろう",goal:"重ねる操作にどんな役割があり、選んだ方式をどう評価するか考えます。",person:'lira',
+  endingAlt:"工房の模型は、一つの印を別の印へ置き換え、並びを動かし、残る値を混ぜます。古い港の道具と、今使う暗号も比較します。",
+  intro:"工房の模型は、一つの印を別の印へ置き換え、並びを動かし、残る値を混ぜます。古い港の道具と、今使う暗号も比較します。",
+  lesson:"共通鍵暗号では、非線形の置換、拡散、鍵を組み合わせた処理を重ねます。評価では線形の関係や差の現れ方など、偏りの種類と前提を区別します。",
+  scenarios:[
+   {...scenario("印の置換、並べ替え、混合の順を、何のために繰り返しますか？",symmetricRoundsAndStandards.observe.choices,[symmetricRoundsAndStandards.observe.answer],"ラウンドの役割"),operationTrial:"fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-observe"},
+   {...scenario("現用の封印を選ぶとき、どの説明が合っていますか？",symmetricRoundsAndStandards.review.choices,[symmetricRoundsAndStandards.review.answer],"解析で見る性質と現行の方式"),operationTrial:"fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
