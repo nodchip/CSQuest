@@ -1,3 +1,4 @@
+import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
 import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
 import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
@@ -7176,6 +7177,16 @@ export const newEntrances={
    {...scenario("AXIで読み書きの要求を出す時、値と応答はどこを通りますか？",rightRoadForEachDevice.axi.choices,[rightRoadForEachDevice.axi.answer],"読み取りと書き込みは違う道に分けられています。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-axi"},
    {...scenario("I²C、USB、PCIe、メモリは装置をどうつなぎますか？",rightRoadForEachDevice.topology.choices,[rightRoadForEachDevice.topology.answer],"同じ線を共有する場合と、枝やリンクで分かれる場合を見ます。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-topology"},
    {...scenario("値が違う場所に届いたとき、どこを調べますか？",rightRoadForEachDevice.decide.choices,[rightRoadForEachDevice.decide.answer],"起きた場所で使う規則から調べます。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-decide"},
+  ]},
+ 'workshop-give-every-cart-a-turn-at-the-crossing':{region:'workshop',title:"一本の道で、次に通る荷車を決める",goal:"同時に来た要求から使う順を決め、待ち時間との違いを確かめよう。",person:'lira',
+  endingAlt:"工房の交差点で三台の小さな荷車が待ち、係が一台ずつ通るように木の合図を回している。",
+  intro:"倉庫へ通じる道が一本しかないので、同時に来た荷車に順番をつけます。先を固定する方法と、受け渡しの後に順番を回す方法を比べましょう。",
+  lesson:"複数の装置が同じバスを使いたい時に、誰に使用を許すか決めることを調停といいます。固定優先と巡回では、仕事を先に通す順が異なります。使用許可が出たことと、実際に転送できたことは分けて見ます。",
+  scenarios:[
+   {...scenario("三台が要求を出し続けると、次に通るのはどの台ですか？",cartTurnAtCrossing.compete.choices,[cartTurnAtCrossing.compete.answer],"固定の優先順と、受け付けるたびに先を変える規則を見ます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-compete"},
+   {...scenario("受け手が止まった一刻で、順番を回しますか？",cartTurnAtCrossing.stall.choices,[cartTurnAtCrossing.stall.answer],"要求に許可を出した時と、受け取った時を比べます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-stall"},
+   {...scenario("三台に順を回せば、到着時刻も保証できますか？",cartTurnAtCrossing.wait.choices,[cartTurnAtCrossing.wait.answer],"回数の上限と、道が使えない時間を別に数えます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-wait"},
+   {...scenario("急ぐ荷物と、順に運ぶ荷物をどう扱いますか？",cartTurnAtCrossing.choose.choices,[cartTurnAtCrossing.choose.answer],"優先度と、後ろに残る荷物の条件を見ます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

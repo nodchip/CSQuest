@@ -1,3 +1,4 @@
+import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
 import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
 import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
@@ -5346,6 +5347,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-every-cart-a-turn-at-the-crossing-compete":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"固定優先と巡回順を比べる",success:"二つの決め方で通れる荷車が変わると分かりました。",run:cartTurnAtCrossing.compete.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-every-cart-a-turn-at-the-crossing-stall":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"受け渡しが成立するまで順を保つ",success:"荷車を通してから、次の順に進めました。",run:cartTurnAtCrossing.stall.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-every-cart-a-turn-at-the-crossing-wait":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"順と待ち時間を区別する",success:"道が止まった時の待ちも考えられました。",run:cartTurnAtCrossing.wait.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-every-cart-a-turn-at-the-crossing-choose":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"道を使う規則と確かめ方を選ぶ",success:"工房の道に合う通行の順を記録できました。",run:cartTurnAtCrossing.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-right-road-for-each-device-signals":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"アドレス・制御・データを見分ける",success:"相手と作業と値が決まりました。",run:rightRoadForEachDevice.signals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-right-road-for-each-device-axi":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"読み書きに使う道と応答を決める",success:"要求から完了までを追えました。",run:rightRoadForEachDevice.axi.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-right-road-for-each-device-topology":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"装置の接続に合う方式を選ぶ",success:"工房の各装置へ別の道を使って到達できました。",run:rightRoadForEachDevice.topology.run,draw:drawNoticeLogicTable},
