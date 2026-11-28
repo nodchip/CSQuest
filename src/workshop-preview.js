@@ -1,3 +1,4 @@
+import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
 import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
 import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
@@ -5307,6 +5308,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restart-only-the-stalled-work-signals":{button:'workshop-restart-only-the-stalled-work-trial',label:"生存の合図と進捗の合図を分ける",success:"受付の返事と記録する仕事を区別しました。",run:workshopRestartOnlyTheStalledWorkTrials.signals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restart-only-the-stalled-work-restart":{button:'workshop-restart-only-the-stalled-work-trial',label:"別の処理で保存済みの台帳を読む",success:"受付を始め直しても確定済みの記録は残りました。",run:workshopRestartOnlyTheStalledWorkTrials.restart.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restart-only-the-stalled-work-scope":{button:'workshop-restart-only-the-stalled-work-trial',label:"故障の範囲に合う再開方法を選ぶ",success:"ほかの作業を続けながら必要な復旧を考えられました。",run:workshopRestartOnlyTheStalledWorkTrials.scope.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restart-only-the-stalled-work-policy":{button:'workshop-restart-only-the-stalled-work-trial',label:"復旧の条件と最後の確認を選ぶ",success:"復旧した受付で新しい作業を進められました。",run:workshopRestartOnlyTheStalledWorkTrials.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-record-and-resume-safely-database":{button:'workshop-restore-the-record-and-resume-safely-trial',label:"二つの値を一組として照合する",success:"予約が途中のまま残らないことを確認しました。",run:workshopRestoreTheRecordAndResumeSafelyTrials.database.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-record-and-resume-safely-safe":{button:'workshop-restore-the-record-and-resume-safely-trial',label:"異常の後に安全を確認する",success:"確認した状態から再開できました。",run:workshopRestoreTheRecordAndResumeSafelyTrials.safe.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-record-and-resume-safely-watch":{button:'workshop-restore-the-record-and-resume-safely-trial',label:"監視の速さと誤って止める場合を比べる",success:"二つの条件から待つ時間を選べました。",run:workshopRestoreTheRecordAndResumeSafelyTrials.watch.run,draw:drawNoticeLogicTable},

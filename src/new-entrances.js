@@ -1,3 +1,4 @@
+import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
 import {workshopRestoreTheRecordAndResumeSafelyTrials} from "./workshop-restore-the-record-and-resume-safely.js";
 import {workshopCheckTheCatalogBeforeReopeningTrials} from "./workshop-check-the-catalog-before-reopening.js";
 import {workshopCheckTheMemoryBeforeTheNextErrorTrials} from "./workshop-check-the-memory-before-the-next-error.js";
@@ -6747,6 +6748,16 @@ export const newEntrances={
    {...scenario("装置から返事がない場合、何を確かめてから再開しますか？",workshopRestoreTheRecordAndResumeSafelyTrials.safe.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.safe.answer],"データが正しいことと、設備の状態が安全なことを分けます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-safe"},
    {...scenario("異常と判断するまでに3刻か5刻待つと、どんな違いが起きますか？",workshopRestoreTheRecordAndResumeSafelyTrials.watch.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.watch.answer],"正常でも返事が4刻かかる場合を見ます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-watch"},
    {...scenario("台帳と安全を重視する道具に必要な試験は何ですか？",workshopRestoreTheRecordAndResumeSafelyTrials.difference.choices,[workshopRestoreTheRecordAndResumeSafelyTrials.difference.answer],"それぞれが守る状態と、異常後に確認することを見ます。"),operationTrial:"fpl-workshop-restore-the-record-and-resume-safely-difference"},
+  ]},
+ 'workshop-restart-only-the-stalled-work':{region:'workshop',title:"止まった仕事を見つけ、残した記録からその仕事だけ再開する",goal:"生存と進捗を区別し、停止したサービスを再開しよう。",person:'lira',
+  endingAlt:"工房の仲間が止まった時計のそばで作業を再開し、もう一人が前に保存した注文を確認している。",
+  intro:"工房の受付は返事をしていますが、注文を一件も記録しなくなりました。どこが止まったかを確かめ、残しておいた台帳を使って、新しい受付の仕事を始めましょう。",
+  lesson:"OSや監視する処理は、返事があるかに加え、実際の仕事が進んでいるかを調べます。止まった範囲に合わせて処理や装置を復旧し、必要なら再起動します。再開後は保存した状態を読み、新しい仕事が進むことを確認します。",
+  scenarios:[
+   {...scenario("受付が返事をしていても、仕事が止まっていると分かるのはどんなときですか？",workshopRestartOnlyTheStalledWorkTrials.signals.choices,[workshopRestartOnlyTheStalledWorkTrials.signals.answer],"新しい注文が一件進んだかを見ます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-signals"},
+   {...scenario("停止した受付を終えたあと、どの記録を復旧できましたか？",workshopRestartOnlyTheStalledWorkTrials.restart.choices,[workshopRestartOnlyTheStalledWorkTrials.restart.answer],"終了した処理と、起動し直した処理の結果を見ます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-restart"},
+   {...scenario("一つのサービス、装置、機械全体のどこが止まったかで、どう対応しますか？",workshopRestartOnlyTheStalledWorkTrials.scope.choices,[workshopRestartOnlyTheStalledWorkTrials.scope.answer],"ほかに続けられる仕事と、再起動する範囲を考えます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-scope"},
+   {...scenario("同じ停止が続いたら、再開できたことを何で判断しますか？",workshopRestartOnlyTheStalledWorkTrials.policy.choices,[workshopRestartOnlyTheStalledWorkTrials.policy.answer],"試す回数と、実際に記録が進んだかを見ます。"),operationTrial:"fpl-workshop-restart-only-the-stalled-work-policy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
