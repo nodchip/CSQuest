@@ -29,7 +29,7 @@
 | 5c | KA Core | DCT・ウェーブレット・フーリエ変換 | 検証済み | 同じ小さな模様を余弦の直交基底、Haarの尺度、離散フーリエの周期と共役で比較する |
 | 5d | KA Core | ナイキストの定理 | 検証済み | ８点の６周期と２周期の別名を比較し、間隔を広げる前の低域通過を選ぶ |
 | 5e | KA Core | 透かし | 検証済み | 自作の固定画像のLSBに印を記録し、量子化による検出の限界を比較 |
-| 6 | KA Core | 深層学習との関連 | 部分 | 661で一次元の窓とプーリング、458で復元模型。実画像・２次元 CNN の学習は未評価。 |
+| 6 | KA Core | 深層学習との関連 | 検証済み | 実データの畳み込み網について、局所窓・重み共有・プールでの形の変化と、学習前後の評価を選ぶ |
 
 ## 例示学習成果
 
@@ -88,3 +88,5 @@
 操作、検証、評価の範囲は[三つの変換で、布の模様がどの成分に現れるか比べよう](workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns-audit.md)を参照。
 
 操作、検証、評価の範囲は[布の縞を読み違えない点の数と、残る絵の印を調べよう](workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-audit.md)を参照。
+
+操作、検証、評価の範囲は[覚えた窓で、画像の数字を見分ける流れをたどろう](workshop-follow-the-image-operations-of-a-trained-digit-recognition-model-audit.md)を参照。

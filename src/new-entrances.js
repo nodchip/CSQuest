@@ -1,3 +1,4 @@
+import {reuseTrainedInkRecognition} from "./workshop-follow-the-image-operations-of-a-trained-digit-recognition-model.js";
 import {samplingAndMark} from "./workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives.js";
 import {clothTransformComparison} from "./workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns.js";
 import {imageRedundancyPacking} from "./workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook.js";
@@ -11822,6 +11823,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一単位に８点で測ると、６周期と２周期の余弦を区別できますか？",samplingAndMark.sampling.choices,[samplingAndMark.sampling.answer],"１単位の長さに８点で布の濃さを測る"),operationTrial:"fpl-workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-sampling"},
    {...scenario("工房の印を入れた画素の値と、丸めたときの印を計算してください。",samplingAndMark.mark.choices,[samplingAndMark.mark.answer],"工房が自分たちの絵の四画素に印を入れる"),operationTrial:"fpl-workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives-mark"},
+  ]},
+ 'workshop-follow-the-image-operations-of-a-trained-digit-recognition-model':{region:'workshop',title:"覚えた窓で、画像の数字を見分ける流れをたどろう",goal:"畳み込みとプール後の形を選び、学習する前と後の試験を比べます。",person:'lira',
+  endingAlt:"数字に見える札を畳み込み前後の模様に分け、学習結果と照らし合わせる書庫",
+  intro:"工房で札を読み取るとき、どんな形の部分を使って数字を選ぶか確認します。ここでは訓練用と試験用を分けた実験の数字を使います。",
+  lesson:"畳み込みニューラルネットワークは、画像の各位置で同じ重みを使い、その重みを学習データから調整します。非線形な変換とプーリングを使って、局所の模様を次の段へ渡します。読み取りの評価には学習に使わなかった画像を使い、試した数字、筆記、画像の条件を記録します。",
+  scenarios:[
+   {...scenario("どこで画像の大きさが変わり、次の段に何個の値を渡しますか？",reuseTrainedInkRecognition.layers.choices,[reuseTrainedInkRecognition.layers.answer],"実データを使った３・５・８の画像の分類器"),operationTrial:"fpl-workshop-follow-the-image-operations-of-a-trained-digit-recognition-model-layers"},
+   {...scenario("学習前と学習後で、90枚のうち何枚の数字を読み取れましたか？",reuseTrainedInkRecognition.learn.choices,[reuseTrainedInkRecognition.learn.answer],"三つの数字について各30枚ずつ、計90枚を別に取って評価"),operationTrial:"fpl-workshop-follow-the-image-operations-of-a-trained-digit-recognition-model-learn"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

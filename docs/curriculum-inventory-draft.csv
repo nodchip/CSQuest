@@ -1678,7 +1678,7 @@ GIT-Image:トピック:KA Core:5b,GIT,GIT-Image,トピック,KA Core,5b,圧縮,�
 GIT-Image:トピック:KA Core:5c,GIT,GIT-Image,トピック,KA Core,5c,DCT・ウェーブレット・フーリエ変換,検証済み,同じ小さな模様を余弦の直交基底、Haarの尺度、離散フーリエの周期と共役で比較する,coverage-git-image.md,29,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5d,GIT,GIT-Image,トピック,KA Core,5d,ナイキストの定理,検証済み,８点の６周期と２周期の別名を比較し、間隔を広げる前の低域通過を選ぶ,coverage-git-image.md,30,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:5e,GIT,GIT-Image,トピック,KA Core,5e,透かし,検証済み,自作の固定画像のLSBに印を記録し、量子化による検出の限界を比較,coverage-git-image.md,31,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:6,GIT,GIT-Image,トピック,KA Core,6,深層学習との関連,部分,661で一次元の窓とプーリング、458で復元模型。実画像・２次元 CNN の学習は未評価。,coverage-git-image.md,32,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:6,GIT,GIT-Image,トピック,KA Core,6,深層学習との関連,検証済み,実データの畳み込み網について、局所窓・重み共有・プールでの形の変化と、学習前後の評価を選ぶ,coverage-git-image.md,32,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:1,GIT,GIT-Image,学習成果,KA Core,1,膨張と収縮で二値画像の縁を平滑化するプログラム,ゲーム内の代替評価を検証済み,実装済みの二つの順序を画像へ適用し、汚れ・穴・輪郭の違いに合わせて処理を選択する,coverage-git-image.md,38,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:2,GIT,GIT-Image,学習成果,KA Core,2,画像の色相を操作,ゲーム内の代替評価を検証済み,実際に描いた四色の見本で、色相の角度だけを変え、無彩色とRGB値の変化を観察する,coverage-git-image.md,39,原典照合結果は監査記録参照
 GIT-Image:学習成果:KA Core:3,GIT,GIT-Image,学習成果,KA Core,3,画像への高域フィルタのプログラム,ゲーム内の代替評価を検証済み,周波数でそのまま選ぶ処理の工程と、一定画像が０になることと合成の検査を構成する,coverage-git-image.md,40,原典照合結果は監査記録参照
