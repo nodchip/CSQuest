@@ -1,3 +1,4 @@
+import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
 import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
 import {compareMobileAiFairness} from "./workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route.js";
 import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
@@ -6192,6 +6193,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-observe":{button:'workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-trial',label:"この判断を試す",success:"日常の作業を先に決めて、どの使い方でも最初から終わりまでできるようにします。",run:evaluateInclusiveFerryWeb.observe.run,reference:evaluateInclusiveFerryWeb.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-review":{button:'workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-trial',label:"この判断を試す",success:"途中で手が止まる場面を記録し、操作を変えても用事を終えられるか再試験します。",run:evaluateInclusiveFerryWeb.review.run,reference:evaluateInclusiveFerryWeb.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-observe":{button:'workshop-keep-public-route-notices-readable-without-personal-tracking-trial',label:"この判断を試す",success:"公開情報と個人宛て連絡で必要なデータを分けます。",run:distributePrivateRouteNotices.observe.run,reference:distributePrivateRouteNotices.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-review":{button:'workshop-keep-public-route-notices-readable-without-personal-tracking-trial',label:"この判断を試す",success:"同じ原本と更新時点を使い、経路の違いで取りこぼした人を確認できます。",run:distributePrivateRouteNotices.review.run,reference:distributePrivateRouteNotices.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-observe":{button:'workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route-trial',label:"この判断を試す",success:"率と件数を両方見て、差が起きる条件の資料を調べます。",run:compareMobileAiFairness.observe.run,reference:compareMobileAiFairness.observe.reference,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
 import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
 import {compareMobileAiFairness} from "./workshop-compare-pocket-route-recommendations-and-give-travelers-a-correction-route.js";
 import {reviewPocketSocialEffects} from "./workshop-balance-pocket-messages-with-rest-and-an-offline-notice-route.js";
@@ -15288,6 +15289,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("急な変更を全員に知らせるため、どのデータがいりますか？",distributePrivateRouteNotices.observe.choices,[distributePrivateRouteNotices.observe.answer],"情報の流れる先"),operationTrial:"fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-observe"},
    {...scenario("古い掲示板では出航、携帯札では欠航のままです。どの対応で違いが減りますか？",distributePrivateRouteNotices.review.choices,[distributePrivateRouteNotices.review.answer],"伝え方の点検"),operationTrial:"fpl-workshop-keep-public-route-notices-readable-without-personal-tracking-review"},
+  ]},
+ 'workshop-make-a-daily-web-ferry-task-completable-with-different-inputs':{region:'workshop',title:"違う操作を使う人も、いつもの便を確かめられる案内を作ろう",goal:"目的の便を探して詳しい時刻を確認し、別の便に選び直せる流れを決めます。",person:'lira',
+  endingAlt:"港の係が、よく乗る便を見つけやすくしたいそうです。訪ねる人には、文字を拡大する人、キーで移動する人、混雑した場所で片手を使う人がいます。",
+  intro:"港の係が、よく乗る便を見つけやすくしたいそうです。訪ねる人には、文字を拡大する人、キーで移動する人、混雑した場所で片手を使う人がいます。",
+  lesson:"日常の作業を支える案内は、探す、確かめる、選び直す流れを設計します。入力方法、拡大、狭い幅や接続を変えて、用事が終わるところまで試します。",
+  scenarios:[
+   {...scenario("『いつもの便を探す』が目的なら、最初の操作は何にしますか？",evaluateInclusiveFerryWeb.observe.choices,[evaluateInclusiveFerryWeb.observe.answer],"日常の確認"),operationTrial:"fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-observe"},
+   {...scenario("細い表示幅で、文字を大きくすると『時刻を確認』が画面から外れます。どうしますか？",evaluateInclusiveFerryWeb.review.choices,[evaluateInclusiveFerryWeb.review.answer],"使い方を変えて試す"),operationTrial:"fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
