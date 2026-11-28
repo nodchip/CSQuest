@@ -1,3 +1,4 @@
+import {whenRequestsArrive} from "./workshop-start-the-right-work-when-a-request-arrives.js";
 import {prepareWorkshopWorkers} from "./workshop-prepare-the-benches-before-calling-more-workers.js";
 import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
 import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
@@ -7909,6 +7910,15 @@ export const newEntrances={
    {...scenario("一つの計算室で活動を始めます。どの準備なら資源を満たしますか？",prepareWorkshopWorkers.prepare.choices,[prepareWorkshopWorkers.prepare.answer],"二つの資源の数に加えて、通知先を確認します。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-prepare"},
    {...scenario("受け付けた仕事が15件に増えました。平均5件以内にしたい時、何人を用意しますか？",prepareWorkshopWorkers.scale.choices,[prepareWorkshopWorkers.scale.answer],"目標と現在の件数から人数を求めます。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-scale"},
    {...scenario("列が一時的に短くなりました。人数を調整するときに、何を考えますか？",prepareWorkshopWorkers.settle.choices,[prepareWorkshopWorkers.settle.answer],"一度の測定で動くと、短い揺れにも反応します。"),operationTrial:"fpl-workshop-prepare-the-benches-before-calling-more-workers-settle"},
+  ]},
+ 'workshop-start-the-right-work-when-a-request-arrives':{region:'workshop',title:"依頼ごとの仕事を始めて返事ができました",goal:"手続きと依頼の到着で活動を始め、枠が空いたら次の依頼に進もう。",person:'lira',
+  endingAlt:"受付係が依頼札を手前にそろえ、二席の確認係が数字を確かめている。",
+  intro:"工房は、朝に二つの点検を行い、荷物が届くたびに集計を始めます。活動ごとの作り方と、結果を返す相手を決めましょう。",
+  lesson:"複数の活動は、決められた手続きでまとめて作ったり、要求の到着などの出来事で作ったりできます。依頼された案内ページを用意する場合も、使える資源には限りがあります。空きができるまで列で待つ設計と、依頼IDで結果の送り先を確かめる設計を組み合わせられます。",
+  scenarios:[
+   {...scenario("朝の点検と荷物の確認を、どのきっかけで始めますか？",whenRequestsArrive.start.choices,[whenRequestsArrive.start.answer],"時刻に合わせる仕事と、依頼が来る仕事を分けます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-start"},
+   {...scenario("依頼が三つ届きました。空いている活動枠が二つならどうしますか？",whenRequestsArrive.limit.choices,[whenRequestsArrive.limit.answer],"空きと列の先頭を見ます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-limit"},
+   {...scenario("返事が C、A、B の順で届きました。どの値を誰に返しますか？",whenRequestsArrive.reply.choices,[whenRequestsArrive.reply.answer],"結果の順よりも、結果に付いた依頼IDを見ます。"),operationTrial:"fpl-workshop-start-the-right-work-when-a-request-arrives-reply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
