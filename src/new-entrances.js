@@ -1,3 +1,4 @@
+import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
 import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
@@ -8439,6 +8440,15 @@ export const newEntrances={
    {...scenario("値2を書く操作と、1を返した二つの読みがあります。どの読取りは順序を決められますか？",parallelSpecAndRealTime.overlap.choices,[parallelSpecAndRealTime.overlap.answer],"それぞれが書込みの完了前後のどちらで始まったかを見ます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-overlap"},
    {...scenario("独立する依頼を同時に変換します。どの条件を残せばよいですか？",parallelSpecAndRealTime.rewrite.choices,[parallelSpecAndRealTime.rewrite.answer],"変換の順と、利用者に見える結果の順を分けます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-rewrite"},
    {...scenario("B、C、Aの順に作業が終わりました。結果の公開で何を確認しますか？",parallelSpecAndRealTime.check.choices,[parallelSpecAndRealTime.check.answer],"一回ずつ、元の順で載せる条件を見ます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-check"},
+  ]},
+ 'workshop-check-what-must-stay-true-before-publishing-the-total':{region:'workshop',title:"処理の各段階を確かめ、合計を正しく公開できました",goal:"分担・計算・確定ごとに、変わってはいけない条件を選ぼう。",person:'lira',
+  endingAlt:"二つの記録所で集めた確認札を合わせ、帳面に合計を公開する前に内容を照合している。",
+  intro:"二人で三枚の札を数え、同じ帳面に公開します。最初に何を確認し、どの時点で全体の結果を確定できるか考えましょう。",
+  lesson:"複数の活動を段階ごとに進める時、段階の入口と出口で守る条件を決めます。分担ではIDが重複しないこと、小計では受け持った札が含まれること、公開では必要な結果がそろって決定を確認したことが条件です。準備と確定は別の段階として記録できます。",
+  scenarios:[
+   {...scenario("札を二人に渡します。最初の段階で必ず確かめることは？",bulkStageInvariants.partition.choices,[bulkStageInvariants.partition.answer],"札の値だけでなく、どのIDを渡したかを見ます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-partition"},
+   {...scenario("二人が小計を返します。何を確かめてから合わせますか？",bulkStageInvariants.sum.choices,[bulkStageInvariants.sum.answer],"どの札を含む小計かを調べます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-sum"},
+   {...scenario("片方の準備中に連絡が途切れました。結果をどのように扱いますか？",bulkStageInvariants.commit.choices,[bulkStageInvariants.commit.answer],"まだ準備の段階か、確定の決定があるかを見ます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-commit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

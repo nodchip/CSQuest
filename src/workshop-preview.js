@@ -1,3 +1,4 @@
+import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
 import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
@@ -5468,6 +5469,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-partition":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"分担の段階の不変条件を選ぶ",success:"漏れと重複なく二人に渡せました。",run:bulkStageInvariants.partition.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-sum":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"小計と全体に必要な条件を選ぶ",success:"それぞれが数えた札を確かめられました。",run:bulkStageInvariants.sum.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-commit":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"準備・応答・確定を区別する",success:"決定後に確認した結果だけを公開できました。",run:bulkStageInvariants.commit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-overlap":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"読取りと書込みが重なった時間を使う",success:"実時間と順の違いを確かめられました。",run:parallelSpecAndRealTime.overlap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-rewrite":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"守る性質を残して分担できる仕様を選ぶ",success:"作業の分け方と公開の約束を整理できました。",run:parallelSpecAndRealTime.rewrite.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-check":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"元の順と完了した件数に照らして検査する",success:"途中と公開できる結果を区別できました。",run:parallelSpecAndRealTime.check.run,draw:drawNoticeLogicTable},
