@@ -1,3 +1,4 @@
+import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
 import {measureSustainableNoticeDelivery} from "./workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js";
 import {evaluateMobileHealthReminders} from "./workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route.js";
 import {manageNoticeBoundaries} from "./workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js";
@@ -15324,6 +15325,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("案内1000回のうち900回は変わっていません。元の案は毎回200 kB、新しい案では変更なし２ kB、変更あり200 kBです。どれだけ運びますか？",measureSustainableNoticeDelivery.observe.choices,[measureSustainableNoticeDelivery.observe.answer],"転送の記録"),operationTrial:"fpl-workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-observe"},
    {...scenario("持続可能性に役立ったか、どう調べますか？",measureSustainableNoticeDelivery.review.choices,[measureSustainableNoticeDelivery.review.answer],"目標と観測"),operationTrial:"fpl-workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-review"},
+  ]},
+ 'workshop-respond-privately-to-a-harassment-report-and-improve-community-practices':{region:'workshop',title:"嫌がらせの報告を守り、安心して話せる掲示板をつくろう",goal:"今すぐの対応、記録と再確認、掲示板に人を迎える工夫を選びます。",person:'lira',
+  endingAlt:"広場の掲示欄である旅人に向けた嫌がらせが続きました。旅人は自分の名前を広めずに、係に知らせたいそうです。",
+  intro:"広場の掲示欄である旅人に向けた嫌がらせが続きました。旅人は自分の名前を広めずに、係に知らせたいそうです。",
+  lesson:"掲示板の安全には非公開の報告、被害を抑える操作、規則に沿った対応が要ります。参加の案内と支援を用意し、報告件数に加えて利用者が実際に報告できるかも確かめます。",
+  scenarios:[
+   {...scenario("嫌がらせを止め、必要な人だけが報告を読める案はどれですか？",moderateHarborNoticeCommunity.observe.choices,[moderateHarborNoticeCommunity.observe.answer],"最初の対応"),operationTrial:"fpl-workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-observe"},
+   {...scenario("報告の数が減りました。初めて来る人も話しやすくなったか、何を確かめますか？",moderateHarborNoticeCommunity.review.choices,[moderateHarborNoticeCommunity.review.answer],"よい参加の手がかり"),operationTrial:"fpl-workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

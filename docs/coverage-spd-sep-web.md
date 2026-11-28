@@ -11,8 +11,8 @@
 | 3 | Non-core | モバイルアプリでの AI の倫理的利用 | 検証済み | 自動補助の不確かさ、利用の説明、診療を判断する人と経路を区別 |
 | 4 | Non-core | 持続可能な開発とサーバーホスティング | 検証済み | 配る量、更新の仕組み、稼働の計測、端末・通信と電源の条件を比較 |
 | 5 | Non-core | スパムや押し付けがましい通知の回避 | 検証済み | 目的別の購読、頻度や静かな時間、解除と当番向けの緊急経路を選ぶ |
-| 6 | Non-core | ネット上のいじめ・嫌がらせへの対応 | 未照合 | 対応例を要照合。 |
-| 7 | Non-core | 前向きなオンラインコミュニティ | 未照合 | 対応例を要照合。 |
+| 6 | Non-core | ネット上のいじめ・嫌がらせへの対応 | 検証済み | 非公開の報告、証拠の限定共有、遮断、責任者判断と再確認を選ぶ |
+| 7 | Non-core | 前向きなオンラインコミュニティ | 検証済み | 明確な行動基準、参加を助ける仕組み、支援と再発指標を設計 |
 | 8 | Non-core | 収益化と広告 | 未照合 | 対応例を要照合。 |
 | 9 | Non-core | ゲーミフィケーションの倫理 | 部分 | 依頼398で休憩時の進捗と通知の固定例を比較。広い設計評価は未対応 |
 
@@ -37,3 +37,5 @@
 操作、検証、評価の範囲は[通院の知らせを役立てながら、診療の内容を守ろう](workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ知らせを繰り返し運ぶ負担を減らし、届き方も確かめよう](workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal-audit.md)を参照。
+
+操作、検証、評価の範囲は[嫌がらせの報告を守り、安心して話せる掲示板をつくろう](workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-audit.md)を参照。
