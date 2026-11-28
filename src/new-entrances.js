@@ -1,3 +1,4 @@
+import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
@@ -8289,6 +8290,15 @@ export const newEntrances={
    {...scenario("いまの帳面を読んでいる人がいます。新しい版をどう公開しますか？",immutableSnapshotsAndAtomicUpdates.readonly.choices,[immutableSnapshotsAndAtomicUpdates.readonly.answer],"いま使っている版をいつまで保つか考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-readonly"},
    {...scenario("同じ値を二人が変える時、比較交換でどう進められますか？",immutableSnapshotsAndAtomicUpdates.cas.choices,[immutableSnapshotsAndAtomicUpdates.cas.answer],"先に他の人が書き替えた場合を考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-cas"},
    {...scenario("参照を一つの操作で替えられます。それ以外に何を確かめますか？",immutableSnapshotsAndAtomicUpdates.lifetime.choices,[immutableSnapshotsAndAtomicUpdates.lifetime.answer],"古い版を使う相手と、実装の待ちを分けて考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-lifetime"},
+  ]},
+ 'workshop-see-who-can-finish-while-the-shared-work-progresses':{region:'workshop',title:"仕事全体と一人ずつの進み方を見分けられました",goal:"誰かが進むこと、全員が終わること、公平な順番を比べよう。",person:'lira',
+  endingAlt:"複数の係が作業台を交代で使い、台の外では一人の係が次に使える時を待っている。",
+  intro:"三人が一つの数え器を使っています。工房全体の帳面は進んでも、長く使えない人がいる場合を調べましょう。",
+  lesson:"ロックフリーの進行保証は、競合する活動の全体で処理が進むことを指します。ウェイトフリーでは各処理が自分の有限の手順で終わることを求めます。処理の正しさ、誰に完了の機会があるか、優先度の扱いは分けて確かめます。",
+  scenarios:[
+   {...scenario("AとCは確定しました。Bは毎回読み直しています。何が確認できましたか？",progressAndFairness.system.choices,[progressAndFairness.system.answer],"全員の結果を一人ずつ見ます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-system"},
+   {...scenario("一人が何度もやり直すことがある方式で、各人が有限の手順で終わると言えますか？",progressAndFairness.properties.choices,[progressAndFairness.properties.answer],"誰かが進むことと、各人が進むことを比べます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-properties"},
+   {...scenario("人ごとに優先の違いがあります。次の順はどう確かめますか？",progressAndFairness.fair.choices,[progressAndFairness.fair.answer],"待つ人に機会があるかを見ます。"),operationTrial:"fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-fair"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
 import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
@@ -5453,6 +5454,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-system":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"全体と個々の進行を区別する",success:"Bの完了はまだ確認できないと判断しました。",run:progressAndFairness.system.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-properties":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"二つの進行保証を区別する",success:"約束の違いを確認できました。",run:progressAndFairness.properties.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-see-who-can-finish-while-the-shared-work-progresses-fair":{button:'workshop-see-who-can-finish-while-the-shared-work-progresses-trial',label:"公平さと優先度の関係を調べる",success:"どの人が待ち続けるか考えられました。",run:progressAndFairness.fair.run,draw:drawNoticeLogicTable},
  "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-readonly":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"変更しない版の読み手を守る",success:"旧版を保って新版を公開できました。",run:immutableSnapshotsAndAtomicUpdates.readonly.run,draw:drawNoticeLogicTable},
  "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-cas":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"古い値と一致したか確かめる",success:"古い値で上書きせず更新できました。",run:immutableSnapshotsAndAtomicUpdates.cas.run,draw:drawNoticeLogicTable},
  "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-lifetime":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"参照の安全と進行を区別する",success:"三つの性質を別々に調べられました。",run:immutableSnapshotsAndAtomicUpdates.lifetime.run,draw:drawNoticeLogicTable},
