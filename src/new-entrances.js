@@ -1,3 +1,4 @@
+import {estimateInclusiveDesignReturn} from "./workshop-calculate-the-cost-and-benefits-of-more-accessible-directions.js";
 import {historicalDesignBiasEvidence} from "./workshop-trace-historical-exclusion-to-choices-in-data-and-media-design.js";
 import {planParticipatoryGateControlResearch} from "./workshop-plan-user-research-and-co-design-a-gate-grip.js";
 import {rightsAndCriticalDesignPerspectives} from "./workshop-compare-rights-settings-and-participation-across-villages.js";
@@ -12357,6 +12358,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの実例で、設計や評価のどの選択が結果に関わりましたか？",historicalDesignBiasEvidence.observe.choices,[historicalDesignBiasEvidence.observe.answer],"実例の資料"),operationTrial:"fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-observe"},
    {...scenario("工房が同じ人を取り残さないために、設計や検証をどう変えますか？",historicalDesignBiasEvidence.review.choices,[historicalDesignBiasEvidence.review.answer],"次の設計に生かせること"),operationTrial:"fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-review"},
+  ]},
+ 'workshop-calculate-the-cost-and-benefits-of-more-accessible-directions':{region:'workshop',title:"使える人を増やす案の費用と利点を比べよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"工房に、読み上げと文字で道の状態を確かめやすくする案が届きました。時間の見積もりと、お金に置き換えられない利点を考えます。",
+  intro:"工房に、読み上げと文字で道の状態を確かめやすくする案が届きました。時間の見積もりと、お金に置き換えられない利点を考えます。",
+  lesson:"アクセシビリティへの投資対効果は、同じ期間を使い、設計、試験、維持の費用と測れる便益を比べます。見積もりを変えた場合も調べ、参加の機会、本人の選択、制度上の責任など、同じ単位で測れていない要素を区別して記録します。",
+  scenarios:[
+   {...scenario("三年での費用と節約を同じ期間で比べると、単純な投資対効果はどの程度ですか？",estimateInclusiveDesignReturn.observe.choices,[estimateInclusiveDesignReturn.observe.answer],"固定の３年の見積もり"),operationTrial:"fpl-workshop-calculate-the-cost-and-benefits-of-more-accessible-directions-observe"},
+   {...scenario("見積もりが外れた場合や、計算に入らない利点をどう扱いますか？",estimateInclusiveDesignReturn.review.choices,[estimateInclusiveDesignReturn.review.answer],"見積もりが変わった場合"),operationTrial:"fpl-workshop-calculate-the-cost-and-benefits-of-more-accessible-directions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

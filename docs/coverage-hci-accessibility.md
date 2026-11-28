@@ -31,7 +31,7 @@
 | 10 | Non-core | 障害に関する背景 | 部分 | 思い込みの問い直しと障害学は子を参照。障害学は未照合。 |
 | 10a | Non-core | 思い込みの問い直し | 検証済み | 理由を人に帰さず、環境と運用を調べる案を選ぶ |
 | 10b | Non-core | 障害学 | 検証済み | 個人の経験を尊重し、制度と道具が作る障壁を説明 |
-| 11 | Non-core | 包摂の投資対効果 | 部分 | 793 で作業時間の仮定と期間を変えた単純な収支を比較。実測、全利益や一般の投資判断は未評価。 |
+| 11 | Non-core | 包摂の投資対効果 | 検証済み | ３年費用58、基本の便益66、低い見積もり42と測らない価値を判断 |
 | 12 | Non-core | 利用者に配慮した包括的設計 | 検証済み | 人と場面による違いと本人の希望を調査・開発へ取り入れる |
 | 13 | Non-core | HCI の批判的アプローチ | 検証済み | 想定利用者と意思決定・負担の偏りを問い直す |
 
@@ -81,3 +81,5 @@
 操作、検証、評価の範囲は[戸の取っ手を使う人と一緒に試し、調査を組み立てよう](workshop-plan-user-research-and-co-design-a-gate-grip-audit.md)を参照。
 
 操作、検証、評価の範囲は[技術の記録を読み、誰の条件が設計から外れていたかを調べよう](workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-audit.md)を参照。
+
+操作、検証、評価の範囲は[使える人を増やす案の費用と利点を比べよう](workshop-calculate-the-cost-and-benefits-of-more-accessible-directions-audit.md)を参照。
