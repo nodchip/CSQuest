@@ -77,7 +77,8 @@ const chains={
   ['work-together-without-losing-count'],
   ['protect-the-workshop-and-its-records'],
   ['keep-memory-for-each-job'],
-  ['guide-the-workshop-machines']
+  ['guide-the-workshop-machines'],
+  ['organize-the-workshop-files']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

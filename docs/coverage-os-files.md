@@ -6,7 +6,7 @@
 
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
-| 1 | KA Core | ファイルの内容、メタデータ、操作、アクセスモード | 部分 | 77で名前と参照、384で開くモードと返り値。一般のメタデータ・操作は未評価。 |
+| 1 | KA Core | ファイルの内容、メタデータ、操作、アクセスモード | 検証済み | 内容、ファイルの大きさ・時刻・識別子、名前の変更、読み取り・追記・切詰め・排他的な作成を区別する。 |
 | 2 | KA Core | マウント | 部分 | 291で接続点と名前解決。複数方式や実装は未評価。 |
 | 3 | KA Core | ファイルのアクセス制御 | 部分 | 384で読み書きモード、740で所有者等の許可と親ディレクトリの探索・削除。ACL や管理者権限は未評価。 |
 | 4 | KA Core | ファイル共有 | 部分 | 77で別の名前から同じ実体、739で２利用者の遠隔共有と写し。一般の競合・同期は未評価。 |
@@ -31,3 +31,5 @@
 依頼741は [UIC の空き領域管理の解説](https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/12_FileSystemImplementation.html) を参考に、８棚のビット表と空きリストで単一棚の確保・解放と連続する空きを比較。`tests/free-space-index.test.js` で全256種類の空き配置と連続長１〜８を独立したビット演算で照合する。リストを先頭から取得する模型で、探索費用、実装性能や障害を評価しない。
 
 依頼742は [OSTEP: File System Implementation](https://pages.cs.wisc.edu/~remzi/OSFEP/file-implementation.pdf) の名前と inode 番号の対応、[path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html) を参考に、３ディレクトリ・２名前について項目の有無と参照先を比較する。名前の同一性とファイルの同一性は異なる。１ファイルシステム内の固定表であり、シンボリックリンク、マウント、権限やディレクトリの実際の保存構造を扱わない。検査は `tests/directory-lookup.test.js`。
+
+操作、検証、評価の範囲は[台帳の名前と中身を確かめ、必要な操作で開く](workshop-read-the-ledger-with-the-right-mode-audit.md)を参照。

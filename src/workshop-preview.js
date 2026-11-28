@@ -1,3 +1,4 @@
+import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
@@ -5282,6 +5283,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-ledger-with-the-right-mode-parts":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"ファイルの四種類の情報を分ける",success:"名前、本文、管理情報、開いた状態を区別しました。",run:workshopReadTheLedgerWithTheRightModeTrials.parts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-ledger-with-the-right-mode-modes":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"読み取り、追記、書き込み、新規作成を比べる",success:"古い台帳を残す方法を選べました。",run:workshopReadTheLedgerWithTheRightModeTrials.modes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-ledger-with-the-right-mode-actual":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"Windowsで確認した五つの結果を照合する",success:"同じ台帳を別の名前で開き、内容の扱いも比べました。",run:workshopReadTheLedgerWithTheRightModeTrials.actual.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-ledger-with-the-right-mode-choose":{button:'workshop-read-the-ledger-with-the-right-mode-trial',label:"台帳を開いてから閉じるまでを選ぶ",success:"必要な記録を守って台帳を扱えました。",run:workshopReadTheLedgerWithTheRightModeTrials.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-a-delivery-without-duplicating-it-outcomes":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"四つの状態と回復方法を比べる",success:"装置の状態に合う方法で結果を確認しました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.outcomes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-a-delivery-without-duplicating-it-repeat":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"途中まで進んだ依頼を照合する",success:"二重に行わないよう、依頼の結果を確かめました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-recover-a-delivery-without-duplicating-it-closing":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"完了する前と後の箱の扱いを選ぶ",success:"依頼が終わるまで使う記憶を残しました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.run,draw:drawNoticeLogicTable},

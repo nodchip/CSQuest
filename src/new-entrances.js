@@ -1,3 +1,4 @@
+import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
@@ -6472,6 +6473,16 @@ export const newEntrances={
    {...scenario("同じ依頼をもう一度送ると、どんなときに記録が二件になりますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.answer],"読む操作と、台帳へ一件を追加する操作を比べます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-repeat"},
    {...scenario("装置の切断後、使っていた箱をいつ片付けますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.answer],"中止の要求と、最後に参照する可能性を考えます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-closing"},
    {...scenario("装置の回復を試すとき、どんな状況を用意しますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.answer],"応答が遅れる場合、同じ依頼がまた届く場合、再び失敗する場合を見ます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-tests"},
+  ]},
+ 'workshop-read-the-ledger-with-the-right-mode':{region:'workshop',title:"台帳の名前と中身を確かめ、必要な操作で開く",goal:"ファイルの内容と管理情報を区別して、記録を消さずに扱おう。",person:'lira',
+  endingAlt:"工房の書庫で、二人が台帳の表紙の名前と中身を調べ、読みたい台帳を取り出している。",
+  intro:"書庫で台帳の名前を変えたあと、仲間がページに記録を書き足してほしいと頼みました。毎回、新しい台帳に書き直す必要があるでしょうか。名前を変えることと、中身が変わることを比べます。",
+  lesson:"ファイルには中身のデータと、サイズや時刻、権限などのメタデータがあります。ディレクトリの名前を使ってファイルを見つけ、目的に合うモードで開きます。読み取り、追記、書き込み、同名を拒否する新規作成では、すでにある内容の扱いが異なります。",
+  scenarios:[
+   {...scenario("台帳の名前、大きさ、本文、開いた位置は、何を示していますか？",workshopReadTheLedgerWithTheRightModeTrials.parts.choices,[workshopReadTheLedgerWithTheRightModeTrials.parts.answer],"記録した値と、探したり操作したりするための情報を分けます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-parts"},
+   {...scenario("古い内容を残したい場合、どんな開き方を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.modes.choices,[workshopReadTheLedgerWithTheRightModeTrials.modes.answer],"開いた時点に既存の内容がどうなるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-modes"},
+   {...scenario("ファイルの名前を変えた後、実験で何が変わりましたか？",workshopReadTheLedgerWithTheRightModeTrials.actual.choices,[workshopReadTheLedgerWithTheRightModeTrials.actual.answer],"名前、管理情報、本文のうち、どれが変わるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-actual"},
+   {...scenario("変更せずに読む、書き足す、同名を防いで新しく作る場合、何を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.choose.choices,[workshopReadTheLedgerWithTheRightModeTrials.choose.answer],"する操作と、既存のファイルをどう扱うかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
