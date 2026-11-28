@@ -1,3 +1,4 @@
+import {WorkshopOpticsAndColor} from "./workshop-follow-light-through-the-eye-and-compare-color-luminance.js";
 import {WorkshopHighDimensionalViews} from "./workshop-reduce-many-measurements-and-read-them-with-parallel-axes.js";
 import {WorkshopVectorFieldViews} from "./workshop-read-vector-fields-and-identify-visualization-applications.js";
 import {WorkshopVolumeRendering} from "./workshop-combine-what-you-see-through-the-front-and-back-of-a-volume.js";
@@ -10926,6 +10927,15 @@ export const newEntrances={
    {...scenario("二方向にまとめるとどのくらいの分散が残りますか？",WorkshopHighDimensionalViews.features.choices,[WorkshopHighDimensionalViews.features.answer],"四つの特徴をどこまで残すか"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-features"},
    {...scenario("四つの軸の線からどんな違いが分かりますか？",WorkshopHighDimensionalViews.parallel.choices,[WorkshopHighDimensionalViews.parallel.answer],"四つの値を一列ずつの軸に置く"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-parallel"},
    {...scenario("時間帯の違いをどんな表示で見比べますか？",WorkshopHighDimensionalViews.small.choices,[WorkshopHighDimensionalViews.small.answer],"線が重なって見にくい図を分ける"),operationTrial:"fpl-workshop-reduce-many-measurements-and-read-them-with-parallel-axes-small"},
+  ]},
+ 'workshop-follow-light-through-the-eye-and-compare-color-luminance':{region:'workshop',title:"眼に入る光と、色や明暗の見え方を調べた",goal:"光を集める部分と感じ取る部分を区別し、二色の明るさと図の条件を確かめてください。",person:'lira',
+  endingAlt:"レンズに入る光と、異なる背景の赤と青を見比べる工房の職人",
+  intro:"夕暮れにも読める図を作ります。光が眼に届く仕組みと、色が違っても読めるとは限らない理由を調べます。",
+  lesson:"眼は角膜と水晶体で網膜に光を集め、光を信号に変えます。図の色と明暗の見え方は光や背景で変わるため、色の成分と明るさの尺度、実際の読みやすさを区別します。",
+  scenarios:[
+   {...scenario("光が眼に入った後、何がどの順に起きますか？",WorkshopOpticsAndColor.eye.choices,[WorkshopOpticsAndColor.eye.answer],"眼に入った光が信号になるまで"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-eye"},
+   {...scenario("夕暮れでも読める図はどう確かめますか？",WorkshopOpticsAndColor.light.choices,[WorkshopOpticsAndColor.light.answer],"明るい場所と、暗い場所で図を読む"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-light"},
+   {...scenario("赤と青の明るさをどう比べますか？",WorkshopOpticsAndColor.color.choices,[WorkshopOpticsAndColor.color.answer],"赤色と青色を、画面の明るさと比べる"),operationTrial:"fpl-workshop-follow-light-through-the-eye-and-compare-color-luminance-color"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
