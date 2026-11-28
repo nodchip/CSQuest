@@ -1,3 +1,4 @@
+import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
 import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
 import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
 import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
@@ -9500,6 +9501,15 @@ export const newEntrances={
    {...scenario("潮が確率で変わるとき、平均で多く運べる手を選んでください。",expectimaxTideCases.chance.choices,[expectimaxTideCases.chance.answer],"潮が変わると、船が運ぶ荷物の数が変わる"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-chance"},
    {...scenario("潮を観測してから運ぶ方法を変えられるとき、期待値はどう計算しますか？",expectimaxTideCases.laterChoice.choices,[expectimaxTideCases.laterChoice.answer],"潮を知った後でも、どの方法で運ぶか選べる"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-laterChoice"},
    {...scenario("複数の便を扱うなら、どの情報を状態に入れ、どの順で値を調べますか？",expectimaxTideCases.model.choices,[expectimaxTideCases.model.answer],"一日の中で二回まで運び方を選べる模型"),operationTrial:"fpl-workshop-choose-a-plan-after-the-tide-can-change-it-model"},
+  ]},
+ 'workshop-let-a-warmer-search-cross-the-ridge-before-cooling':{region:'workshop',title:"別の谷を探すときに、温度をどう下げるか分かりました",goal:"温度と抽選値を比べ、悪化を越えて進める温度の案と、その試し方を選びましょう。",person:'lira',
+  endingAlt:"山の見習いが、いくつかの段を下りながら目印の灯りと温度を測る道具を見ています。",
+  intro:"別の谷へ行くには、一度だけ負担が増える道を通る必要があります。序盤にその道も選べるようにして、最後は悪化を受け入れにくくします。",
+  lesson:"焼きなまし法では、悪くなる候補も温度に応じた確率で選びます。初めは離れた候補に届く可能性を残し、温度を下げながら、同じ評価回数で結果を比べられます。",
+  scenarios:[
+   {...scenario("負担が2増える候補を、温度4と温度1でそれぞれ採用しますか？",annealingScheduleCases.temperature.choices,[annealingScheduleCases.temperature.answer],"運ぶ負担が2増える候補を調べる"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-temperature"},
+   {...scenario("局所最小を離れ、その後は悪化を抑えたいとき、どの温度の使い方が合いますか？",annealingScheduleCases.escape.choices,[annealingScheduleCases.escape.answer],"負担2の谷から、負担0の谷に向かう"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-escape"},
+   {...scenario("温度を下げる二つのやり方を、どんな条件で比較しますか？",annealingScheduleCases.compareRuns.choices,[annealingScheduleCases.compareRuns.answer],"温度を下げる案を比較する"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-compareRuns"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
