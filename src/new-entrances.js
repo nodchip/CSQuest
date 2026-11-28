@@ -1,3 +1,4 @@
+import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
@@ -6560,6 +6561,16 @@ export const newEntrances={
    {...scenario("実際に64 KiBから読み書きした台帳には、何が残りましたか？",workshopUseTheRightViewOfAFileTrials.observable.choices,[workshopUseTheRightViewOfAFileTrials.observable.answer],"開始位置と、変更後に読み直した結果を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-observable"},
    {...scenario("今の動きを調べる場所、一時の控え、後で残す記録はどこに置きますか？",workshopUseTheRightViewOfAFileTrials.special.choices,[workshopUseTheRightViewOfAFileTrials.special.answer],"使われる期間や、記録がどこから来るかを見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-special"},
    {...scenario("大きな台帳の一部、一時の中間結果、長く残す結果には何を使いますか？",workshopUseTheRightViewOfAFileTrials.requirements.choices,[workshopUseTheRightViewOfAFileTrials.requirements.answer],"使い方と故障の後に必要なことから選びます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-requirements"},
+  ]},
+ 'workshop-recover-the-last-committed-ledger':{region:'workshop',title:"書きかけの記録から、最後に確定した台帳へ戻す",goal:"書込みの順番を追って、ジャーナルとログ構造の復旧を比べよう。",person:'lira',
+  endingAlt:"灯りが戻った工房で、仲間が更新した台帳の確かな版を控えから復元している。",
+  intro:"書庫で台帳の置き場所を変えている間に、灯りが消えました。書込みの何が終わり、どこから再開できるか、確定の印と復旧のしおりを見比べましょう。",
+  lesson:"ジャーナリングでは更新の記録を確かめ、確定した更新を復旧時に再適用できます。ログ構造では本文や管理情報を後ろへ追記し、チェックポイントなどから確かな版を見つけます。管理情報を揃えること、最後の本文を残すこと、別の装置から復元することを区別します。",
+  scenarios:[
+   {...scenario("書きかけの更新は、どこまで適用しますか？",workshopRecoverTheLastCommittedLedgerTrials.journal.choices,[workshopRecoverTheLastCommittedLedgerTrials.journal.answer],"確定の印があるか、記録のどこまでが保存されたか見ます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-journal"},
+   {...scenario("追記した記録を戻すには、復旧のしおりをいつ動かしますか？",workshopRecoverTheLastCommittedLedgerTrials.log.choices,[workshopRecoverTheLastCommittedLedgerTrials.log.answer],"新しいしおりが、すでに保存したものを指すようにします。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-log"},
+   {...scenario("二つの方式は、どうログを使いますか？",workshopRecoverTheLastCommittedLedgerTrials.compare.choices,[workshopRecoverTheLastCommittedLedgerTrials.compare.answer],"更新の控えを書く場合と、本文そのものを追記する場合を分けます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-compare"},
+   {...scenario("途中で止まる場合と、保存する装置が壊れる場合は、どこまで戻せますか？",workshopRecoverTheLastCommittedLedgerTrials.claims.choices,[workshopRecoverTheLastCommittedLedgerTrials.claims.answer],"管理情報、本文、装置全体を分けて考えます。"),operationTrial:"fpl-workshop-recover-the-last-committed-ledger-claims"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

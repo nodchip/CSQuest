@@ -1,3 +1,4 @@
+import {workshopRecoverTheLastCommittedLedgerTrials} from "./workshop-recover-the-last-committed-ledger.js";
 import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
@@ -5290,6 +5291,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-recover-the-last-committed-ledger-journal":{button:'workshop-recover-the-last-committed-ledger-trial',label:"更新記録がある場合とない場合の復旧を比べる",success:"確定した更新だけから、台帳と空きを揃えられました。",run:workshopRecoverTheLastCommittedLedgerTrials.journal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-the-last-committed-ledger-log":{button:'workshop-recover-the-last-committed-ledger-trial',label:"本文、対応、しおりの順で確かめる",success:"最後に戻せる版を見つけました。",run:workshopRecoverTheLastCommittedLedgerTrials.log.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-the-last-committed-ledger-compare":{button:'workshop-recover-the-last-committed-ledger-trial',label:"ジャーナリングとログ構造を比べる",success:"ログの役割と、戻す場所を区別できました。",run:workshopRecoverTheLastCommittedLedgerTrials.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-the-last-committed-ledger-claims":{button:'workshop-recover-the-last-committed-ledger-trial',label:"確定の記録が守る範囲を選ぶ",success:"復旧のために別の備えが必要な場合を確認しました。",run:workshopRecoverTheLastCommittedLedgerTrials.claims.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-mapping":{button:'workshop-use-the-right-view-of-a-file-trial',label:"ファイルを記憶へ対応づける条件を選ぶ",success:"使いたい範囲を選べました。",run:workshopUseTheRightViewOfAFileTrials.mapping.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-observable":{button:'workshop-use-the-right-view-of-a-file-trial',label:"対応づけと書戻しの実験結果を確認する",success:"開始位置を確かめ、必要な記録だけを書き換えました。",run:workshopUseTheRightViewOfAFileTrials.observable.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-the-right-view-of-a-file-special":{button:'workshop-use-the-right-view-of-a-file-trial',label:"特別なファイルシステムの使い方を選ぶ",success:"必要な期間に合う置き場所を選べました。",run:workshopUseTheRightViewOfAFileTrials.special.run,draw:drawNoticeLogicTable},
