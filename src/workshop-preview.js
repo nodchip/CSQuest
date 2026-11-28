@@ -1,3 +1,4 @@
+import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
 import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
 import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
@@ -5469,6 +5470,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-state":{button:'workshop-read-the-checkers-evidence-for-the-guild-gate-trial',label:"検査する状態と遷移を決める",success:"状態のつながりを検査できました。",run:inspectFormalModelCounterexamples.state.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-counterexample":{button:'workshop-read-the-checkers-evidence-for-the-guild-gate-trial',label:"不変条件と活性の検査結果を区別する",success:"検査した性質に対応する反例を読めました。",run:inspectFormalModelCounterexamples.counterexample.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-requirements":{button:'workshop-read-the-checkers-evidence-for-the-guild-gate-trial',label:"模型の検査結果と別の試験を区別する",success:"使った仮定を添えて結果を伝えられました。",run:inspectFormalModelCounterexamples.requirements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-partition":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"分担の段階の不変条件を選ぶ",success:"漏れと重複なく二人に渡せました。",run:bulkStageInvariants.partition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-sum":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"小計と全体に必要な条件を選ぶ",success:"それぞれが数えた札を確かめられました。",run:bulkStageInvariants.sum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-must-stay-true-before-publishing-the-total-commit":{button:'workshop-check-what-must-stay-true-before-publishing-the-total-trial',label:"準備・応答・確定を区別する",success:"決定後に確認した結果だけを公開できました。",run:bulkStageInvariants.commit.run,draw:drawNoticeLogicTable},

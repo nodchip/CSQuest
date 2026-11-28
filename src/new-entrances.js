@@ -1,3 +1,4 @@
+import {inspectFormalModelCounterexamples} from "./workshop-read-the-checkers-evidence-for-the-guild-gate.js";
 import {bulkStageInvariants} from "./workshop-check-what-must-stay-true-before-publishing-the-total.js";
 import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
@@ -8449,6 +8450,15 @@ export const newEntrances={
    {...scenario("札を二人に渡します。最初の段階で必ず確かめることは？",bulkStageInvariants.partition.choices,[bulkStageInvariants.partition.answer],"札の値だけでなく、どのIDを渡したかを見ます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-partition"},
    {...scenario("二人が小計を返します。何を確かめてから合わせますか？",bulkStageInvariants.sum.choices,[bulkStageInvariants.sum.answer],"どの札を含む小計かを調べます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-sum"},
    {...scenario("片方の準備中に連絡が途切れました。結果をどのように扱いますか？",bulkStageInvariants.commit.choices,[bulkStageInvariants.commit.answer],"まだ準備の段階か、確定の決定があるかを見ます。"),operationTrial:"fpl-workshop-check-what-must-stay-true-before-publishing-the-total-commit"},
+  ]},
+ 'workshop-read-the-checkers-evidence-for-the-guild-gate':{region:'workshop',title:"模型の検査結果から、門の約束を確かめられました",goal:"状態と遷移を読み、検査の反例と保証の範囲を判断しよう。",person:'lira',
+  endingAlt:"二人の係が木の模型で門の状態を並べ、どの順番で約束が破られるかを調べている。",
+  intro:"門の内側に入れる人と、出入りの順を図にしました。同じ模型で条件を少しずつ変え、何が成り立つか調べましょう。",
+  lesson:"状態機械は、起こり得る状態と操作による遷移を表します。TLA+ と TLC のような道具を使うと、固定モデルに対して不変条件や時間をまたぐ性質を検査できます。反例を読んで、どの動きが条件を破るかを見ます。結果を伝える時には、使った状態の範囲と公平性などの仮定も示します。",
+  scenarios:[
+   {...scenario("門の動きを検査するとき、最初に何を用意しますか？",inspectFormalModelCounterexamples.state.choices,[inspectFormalModelCounterexamples.state.answer],"初めの状態と、そこから進める操作を見ます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-state"},
+   {...scenario("三つの模型から異なる反例が返りました。どう読み分けますか？",inspectFormalModelCounterexamples.counterexample.choices,[inspectFormalModelCounterexamples.counterexample.answer],"一つの状態で破る条件と、何度も繰り返して進まない条件を見ます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-counterexample"},
+   {...scenario("今回の模型が検査を通りました。どこまで言えますか？",inspectFormalModelCounterexamples.requirements.choices,[inspectFormalModelCounterexamples.requirements.answer],"道具に渡した範囲と、実装で起き得ることを比べます。"),operationTrial:"fpl-workshop-read-the-checkers-evidence-for-the-guild-gate-requirements"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

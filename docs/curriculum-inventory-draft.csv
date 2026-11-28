@@ -2708,7 +2708,7 @@ PDC-Evaluation:トピック:CS Core:5,PDC,PDC-Evaluation,トピック,CS Core,5,
 PDC-Evaluation:トピック:KA Core:6,PDC,PDC-Evaluation,トピック,KA Core,6,評価方法・道具から１つ以上を選ぶ,部分,439・440・1286・1288で時相論理、履歴、計測と状態探索の固定例。一般の実ツールやすべての方法は未評価。,coverage-pdc-evaluation.md,14,原典照合結果は監査記録参照・親子重複候補
 PDC-Evaluation:トピック:KA Core:6a,PDC,PDC-Evaluation,トピック,KA Core,6a,逐次仕様の拡張と線形化可能性,検証済み,操作が重なる場合と完了後に始まる場合の実時間を比較し、逐次の説明に合う読取りを選ぶ。,coverage-pdc-evaluation.md,15,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6b,PDC,PDC-Evaluation,トピック,KA Core,6b,プロトコル・セッション・トランザクションの仕様,検証済み,同じ依頼IDの準備と確定、応答なし、結果の公開条件を固定のプロトコルとして扱う。,coverage-pdc-evaluation.md,16,原典照合結果は監査記録参照
-PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6c,UML・TLA・プログラム論理等の道具,部分,439で２つの時相論理式を有限表現の循環に適用。実際の TLA ツール、UML や一般の論理の使用は未評価。,coverage-pdc-evaluation.md,17,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6c,UML・TLA・プログラム論理等の道具,検証済み,状態と遷移を表し、実際のTLA+ TLCの不変条件と活性の反例および成功を読む。,coverage-pdc-evaluation.md,17,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6d,PDC,PDC-Evaluation,トピック,KA Core,6d,敵対者・誤動作下の安全性・活性と通信の性質,部分,492で到着集中と送信元別制限を比較。層をまたぐ漏洩、入力検査や一般的な攻撃下の性質は未評価。,coverage-pdc-evaluation.md,18,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6e,正しさ・性能・資源・エネルギーの静的解析,部分,1288で固定された２主体の有限模型を状態探索し、更新喪失と鍵の効果を調べる。実プログラムや性能・資源・エネルギーの静的解析は未評価。,coverage-pdc-evaluation.md,19,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
