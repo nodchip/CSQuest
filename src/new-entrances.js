@@ -1,3 +1,4 @@
+import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
 import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
@@ -9934,6 +9935,15 @@ export const newEntrances={
    {...scenario("自分の行動が同じでも、点が違うのはどんな場合ですか？",jointLearnersCoordinationCases.payoffs.choices,[jointLearnersCoordinationCases.payoffs.answer],"二体が同じ色を選んだ日にだけ、両方に1点入る"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-payoffs"},
    {...scenario("最初に一回だけ別の色を試した場合、二体の判断はどう変わりますか？",jointLearnersCoordinationCases.tie.choices,[jointLearnersCoordinationCases.tie.answer],"二体とも赤・青の評価を0で始める"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-tie"},
    {...scenario("相手が途中で替わる場合、どの情報を確かめ、学習を比べますか？",jointLearnersCoordinationCases.adapt.choices,[jointLearnersCoordinationCases.adapt.answer],"途中で相手役が替わり、以前の記録と結果が合わなくなる"),operationTrial:"fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-adapt"},
+  ]},
+ 'workshop-account-for-the-crates-already-due-before-ordering-more':{region:'workshop',title:"届く予定を確かめてから、箱を補充できました",goal:"在庫と入荷予定を区別し、補充の提案と引き継ぎを選びましょう。",person:'lira',
+  endingAlt:"倉庫の係が残りの箱を数え、船着き場で待つ運び役に翌朝の予定を伝えています。",
+  intro:"在庫係と運び役は、倉庫を翌朝までに補充します。頼んだ荷が未到着の間や、予定より遅い場合、どの注文を出し、いつ人に相談するか考えます。",
+  lesson:"供給網では、手元の在庫、注文済みの数、到着の見込みを分けて扱います。例外の知らせと、判断を確認して修正できる手段を、主体と人の間に用意します。",
+  scenarios:[
+   {...scenario("残り1箱で予定がなく、明日5箱にしたいとき、何を頼みますか？",supplyAgentHandoffCases.inventory.choices,[supplyAgentHandoffCases.inventory.answer],"倉庫から、明日の利用に間に合うよう補充を頼む"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-inventory"},
+   {...scenario("すでに4箱を頼んでいる場合、新しく注文しますか？",supplyAgentHandoffCases.pending.choices,[supplyAgentHandoffCases.pending.answer],"同じ台帳から未到着の注文と新しい不足を区別する"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-pending"},
+   {...scenario("便が遅れて次の判断が必要なとき、どんな知らせや操作を用意しますか？",supplyAgentHandoffCases.handoff.choices,[supplyAgentHandoffCases.handoff.answer],"便が遅れ、次の処理が人の判断を必要とする"),operationTrial:"fpl-workshop-account-for-the-crates-already-due-before-ordering-more-handoff"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

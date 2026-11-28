@@ -23,9 +23,9 @@ AI-Agents:トピック:Non-core:7d,AI,AI-Agents,トピック,Non-core,7d,群れ�
 AI-Agents:トピック:Non-core:7e,AI,AI-Agents,トピック,Non-core,7e,複数主体の学習,検証済み,同じ色なら報酬1の共通目的を用い、異なる同点規則、初回探索、相手の変化で各学習の結果を比べる。,coverage-ai-agents.md,30,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8,AI,AI-Agents,トピック,Non-core,8,人と主体の相互作用,部分,689・1336で確認と通信の固定例。実利用者との相互作用は未評価。,coverage-ai-agents.md,31,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:8a,AI,AI-Agents,トピック,Non-core,8a,人との言語・非言語の通信,検証済み,曖昧な言葉と身ぶりの例で、何を確認するかと、音以外の使える伝達手段を選ぶ。,coverage-ai-agents.md,32,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:8b,AI,AI-Agents,トピック,Non-core,8b,人とのやり取りの実用上の問題,部分,689で人と人形の提案・確認を比較。実利用者や実機の評価は未評価。,coverage-ai-agents.md,33,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:8b,AI,AI-Agents,トピック,Non-core,8b,人とのやり取りの実用上の問題,検証済み,遅れと不足の理由を伝え、事前に決めた自動化範囲を超える場合に人へ引き継ぎ、修正可能にする。,coverage-ai-agents.md,33,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c,AI,AI-Agents,トピック,Non-core,8c,人と主体の相互作用の応用,部分,1337で補充、689で人の確認を比較。実際の取引・倫理・法規制は未評価。,coverage-ai-agents.md,34,原典照合結果は監査記録参照・親子重複候補
-AI-Agents:トピック:Non-core:8c-i,AI,AI-Agents,トピック,Non-core,8c-i,取引・供給網への応用,部分,1337で在庫係と運び役による補充・翌朝の到着を３日間比較。実取引や一般の供給網は未評価。,coverage-ai-agents.md,35,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:8c-i,AI,AI-Agents,トピック,Non-core,8c-i,取引・供給網への応用,検証済み,固定の在庫、目標、未到着数、届く時刻を用いて補充を計算し重複を防ぐ。,coverage-ai-agents.md,35,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c-ii,AI,AI-Agents,トピック,Non-core,8c-ii,人とのやり取りの倫理,部分,689で人が確認する方法を比較。倫理的影響の体系的分析は未評価。,coverage-ai-agents.md,36,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c-iii,AI,AI-Agents,トピック,Non-core,8c-iii,人と関わる AI の法規制,未照合,法域に応じた教材は未確認。,coverage-ai-agents.md,37,原典照合結果は監査記録参照
 AI-Agents:学習成果:未記載:1,AI,AI-Agents,学習成果,未記載,1,標準的な構造の特徴と比較,ゲーム内の代替評価を検証済み,固定の配達と安全停止の例で、反応、層の優先、認知型の計画更新を比較する。,coverage-ai-agents.md,43,原典照合結果は監査記録参照・区分を要確認

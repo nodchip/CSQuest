@@ -1,3 +1,4 @@
+import {supplyAgentHandoffCases} from "./workshop-account-for-the-crates-already-due-before-ordering-more.js";
 import {jointLearnersCoordinationCases} from "./workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too.js";
 import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
 import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
@@ -5615,6 +5616,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-inventory":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"いま残る数だけでなく、いつ何箱届くかを合わせて判断します。",run:supplyAgentHandoffCases.inventory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-pending":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"受け取った数と、到着予定の数を別の記録にします。",run:supplyAgentHandoffCases.pending.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-account-for-the-crates-already-due-before-ordering-more-handoff":{button:'workshop-account-for-the-crates-already-due-before-ordering-more-trial',label:"この判断を試す",success:"何が予想と違ったかと、誰が動きを変えられるかを明示します。",run:supplyAgentHandoffCases.handoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-payoffs":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"相手も学ぶので、同じ行動から得る報酬の分布が途中で変わることがあります。",run:jointLearnersCoordinationCases.payoffs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-tie":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"この固定例では探索を一回入れると、互いに評価を学ぶ条件に違いが生まれます。",run:jointLearnersCoordinationCases.tie.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-adapt":{button:'workshop-learn-to-pick-the-same-lamp-while-the-other-helper-learns-too-trial',label:"この判断を試す",success:"ほかの主体も変わると、以前と同じ評価に従っても結果が変わります。",run:jointLearnersCoordinationCases.adapt.run,draw:drawNoticeLogicTable},
