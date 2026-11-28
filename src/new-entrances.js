@@ -1,3 +1,4 @@
+import {compareRowAndColumnStorageLayouts} from "./workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays.js";
 import {topDownLayeredFerryService} from "./workshop-decompose-a-ferry-request-from-the-top-into-tested-layers.js";
 import {reservationCouplingAndCohesionDependencies} from "./workshop-trace-dependencies-and-keep-related-reservation-work-together.js";
 import {separateReservationConcernsAndAbstraction} from "./workshop-separate-a-public-reservation-operation-from-its-storage-details.js";
@@ -12978,6 +12979,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付の仕事をどの層に割り当て、どの順で通しますか？",topDownLayeredFerryService.observe.choices,[topDownLayeredFerryService.observe.answer],"全体の仕事から分けた層"),operationTrial:"fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-observe"},
    {...scenario("設計方法をこの問題と別の問題でどう選びますか？",topDownLayeredFerryService.review.choices,[topDownLayeredFerryService.review.answer],"この問題に設計方法を選ぶ"),operationTrial:"fpl-workshop-decompose-a-ferry-request-from-the-top-into-tested-layers-review"},
+  ]},
+ 'workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays':{region:'workshop',title:"予約札を一人ずつ並べる場合と、書く項目ごとに並べる場合を比べよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房は四人の予約について三つの値を保存します。人数分の一項目を読む仕事と、一人のすべてを見る仕事の違いを確かめます。",
+  intro:"工房は四人の予約について三つの値を保存します。人数分の一項目を読む仕事と、一人のすべてを見る仕事の違いを確かめます。",
+  lesson:"データ指向の設計の一例では、処理が読む場所や順序とデータの並べ方を一緒に考えます。同じ項目を連続で読む仕事と、一件の値をまとめて見る仕事では適した配置が異なることがあります。実機では条件ごとに試します。",
+  scenarios:[
+   {...scenario("二つの読み方で、どの並びがいくつの区画に触れますか？",compareRowAndColumnStorageLayouts.observe.choices,[compareRowAndColumnStorageLayouts.observe.answer],"Uint16Arrayに同じデータを置いた例"),operationTrial:"fpl-workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-observe"},
+   {...scenario("実際に使う並べ方を決めるため、何を測りますか？",compareRowAndColumnStorageLayouts.review.choices,[compareRowAndColumnStorageLayouts.review.answer],"並べ方を選ぶ根拠"),operationTrial:"fpl-workshop-compare-contiguous-row-and-column-layouts-for-real-typed-arrays-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
