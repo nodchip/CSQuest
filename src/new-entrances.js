@@ -1,3 +1,4 @@
+import {reliabilityTargetsByServicePurpose} from "./workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information.js";
 import {readObservedReliabilityAndAvailability} from "./workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log.js";
 import {reasonAboutUnknownLegacyCallers} from "./workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface.js";
 import {stagedMigrationOfAReservationDefault} from "./workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist.js";
@@ -13599,6 +13600,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("この記録から、故障までの稼働時間と使えた割合をどう計算しますか？",readObservedReliabilityAndAvailability.observe.choices,[readObservedReliabilityAndAvailability.observe.answer],"固定の３回の稼働と停止"),operationTrial:"fpl-workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log-observe"},
    {...scenario("観測した故障と、原因や今後の確率をどう区別しますか？",readObservedReliabilityAndAvailability.review.choices,[readObservedReliabilityAndAvailability.review.answer],"欠陥と故障の違い"),operationTrial:"fpl-workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log-review"},
+  ]},
+ 'workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information':{region:'workshop',title:"記念の表示と、道を案内する表示で、どこまで止まってよいか決めよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房の二つの道具は止まっても影響が違います。一方は祭りの記念用で、もう一方は閉鎖した門の案内を伝えます。",
+  intro:"工房の二つの道具は止まっても影響が違います。一方は祭りの記念用で、もう一方は閉鎖した門の案内を伝えます。",
+  lesson:"信頼性の要件は、失敗の影響、必要な時間、許される失敗、どの代替を使えるかで決めます。目的に合う測り方を決め、利用者に行き先と状態が伝わるかを確認します。",
+  scenarios:[
+   {...scenario("用途が異なる二つの道具で、何を同じにせず決めますか？",reliabilityTargetsByServicePurpose.observe.choices,[reliabilityTargetsByServicePurpose.observe.answer],"使われる場面を比べる"),operationTrial:"fpl-workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information-observe"},
+   {...scenario("信頼性の要件を試せる形にするため、どんな条件を明記しますか？",reliabilityTargetsByServicePurpose.review.choices,[reliabilityTargetsByServicePurpose.review.answer],"要件を検証できる形にする"),operationTrial:"fpl-workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
