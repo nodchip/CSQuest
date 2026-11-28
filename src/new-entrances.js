@@ -1,3 +1,4 @@
+import {chainOfCustodyAndExpertEvidence} from "./workshop-document-evidence-custody-from-collection-through-disposal-and-testimony.js";
 import {forensicEvidenceRules} from "./workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records.js";
 import {harborIncidentResponse} from "./workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service.js";
 import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js";
@@ -14377,6 +14378,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("許可の範囲にない別地区の記録を見つけました。どの資料を使いますか？",forensicEvidenceRules.observe.choices,[forensicEvidenceRules.observe.answer],"取得・使用できる範囲"),operationTrial:"fpl-workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records-observe"},
    {...scenario("取得した写しを証拠として示すとき、何を確認しますか？",forensicEvidenceRules.review.choices,[forensicEvidenceRules.review.answer],"制度によって異なる条件"),operationTrial:"fpl-workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records-review"},
+  ]},
+ 'workshop-document-evidence-custody-from-collection-through-disposal-and-testimony':{region:'workshop',title:"預かった証拠が誰の手を通ったか記録し、分かった範囲を説明しよう",goal:"取得から廃棄までの受渡しを残し、専門家が説明できる範囲を選びます。",person:'lira',
+  endingAlt:"港の係が原本と写しを預かりました。写しを調べる工房へ引き渡し、役目が終わった後の扱いも決めます。",
+  intro:"港の係が原本と写しを預かりました。写しを調べる工房へ引き渡し、役目が終わった後の扱いも決めます。",
+  lesson:"証拠は誰が、いつ、どんな状態で扱ったかを取得から廃棄まで追えるようにします。専門家は、根拠と確認の範囲を示し、観測できない部分を断定しません。",
+  scenarios:[
+   {...scenario("調査工房へ写しを渡し、原本は保管を続けます。何を記録しますか？",chainOfCustodyAndExpertEvidence.observe.choices,[chainOfCustodyAndExpertEvidence.observe.answer],"取得と受渡しの記録"),operationTrial:"fpl-workshop-document-evidence-custody-from-collection-through-disposal-and-testimony-observe"},
+   {...scenario("調べた道具の結果は一件の不一致です。説明する場で何を言いますか？",chainOfCustodyAndExpertEvidence.review.choices,[chainOfCustodyAndExpertEvidence.review.answer],"専門家の説明"),operationTrial:"fpl-workshop-document-evidence-custody-from-collection-through-disposal-and-testimony-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
