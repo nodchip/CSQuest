@@ -1,3 +1,4 @@
+import {menuChoiceAndPointer} from "./workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices.js";
 import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
 import {lanternEventDispatch} from "./workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions.js";
 import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
@@ -11638,6 +11639,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("確認の窓を開き、取り消します。その前後でどこを操作できるようにしますか？",windowAndIconSemantics.window.choices,[windowAndIconSemantics.window.answer],"作業を閉じる前に確かめる小窓"),operationTrial:"fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-window"},
    {...scenario("見た目が似た二つの印で、操作の違いをどう伝えますか？",windowAndIconSemantics.icon.choices,[windowAndIconSemantics.icon.answer],"作業帳に手入れの道具を置く"),operationTrial:"fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-icon"},
+  ]},
+ 'workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices':{region:'workshop',title:"道具の一覧を、指でもマウスでもキーでも選べるようにしよう",goal:"命令と移動先の一覧に合う操作を選び、入力方法ごとに押しやすさを確かめます。",person:'lira',
+  endingAlt:"道具が並ぶ一覧と、それを指すマウスと指の操作を比べる工房",
+  intro:"小さな道具の印をマウスでは押せても、指では隣を押してしまうことがありました。一覧から選ぶ方法と押せる範囲を整えます。",
+  lesson:"メニューは項目を選ぶ手段と、閉じて作業へ戻る手段を持ちます。選択に使う機器はマウス、画面への接触、ペンなどで、指す精度やボタンの数が違います。押せる範囲、目標の間隔、見える文字を確かめ、キーボードでも同じ操作を選べるようにします。",
+  scenarios:[
+   {...scenario("作業の命令を選ぶ一覧と、地域へ移動する一覧をどう作りますか？",menuChoiceAndPointer.menu.choices,[menuChoiceAndPointer.menu.answer],"道具の選択を開く二つの一覧"),operationTrial:"fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-menu"},
+   {...scenario("指、マウス、キーで同じ命令を選べるようにするには、どの案を試しますか？",menuChoiceAndPointer.point.choices,[menuChoiceAndPointer.point.answer],"画面の同じ道具を選ぶ二つの設計"),operationTrial:"fpl-workshop-make-a-list-of-commands-easy-to-select-with-different-pointing-devices-point"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
