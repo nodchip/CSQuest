@@ -1835,7 +1835,7 @@ GIT-SEP:トピック:KA Core:1b,GIT,GIT-SEP,トピック,KA Core,1b,視覚・聴
 GIT-SEP:トピック:KA Core:2a,GIT,GIT-SEP,トピック,KA Core,2a,室内・身体・カメラ等の私的データ取得,検証済み,目的に必要な空間データと、身体・私物・映像などの取得と保管を区別する,coverage-git-sep.md,11,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2b,GIT,GIT-SEP,トピック,KA Core,2b,没入時に目をそらしにくい問題,検証済み,表示が視界を覆う状況で、停止・退出と低い刺激の案内を選ぶ,coverage-git-sep.md,12,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2c,GIT,GIT-SEP,トピック,KA Core,2c,没入時の本人・周囲の危険,検証済み,利用者と周囲の人・物、開始前と途中、両側の停止と代替を扱う,coverage-git-sep.md,13,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:2d,GIT,GIT-SEP,トピック,KA Core,2d,顔認識の倫理的問題,未照合,利用条件と影響を要照合。,coverage-git-sep.md,14,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:2d,GIT,GIT-SEP,トピック,KA Core,2d,顔認識の倫理的問題,検証済み,一対一照合と多数からの探索の影響、誤り、目的と同意を比較する,coverage-git-sep.md,14,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2e-i,GIT,GIT-SEP,トピック,KA Core,2e-i,不正確なデータ処理による誤解,未照合,補間・平滑化等の誤りによる例を要照合。,coverage-git-sep.md,15,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2e-ii,GIT,GIT-SEP,トピック,KA Core,2e-ii,正確なデータから生じる誤解,部分,111・112で棒の下端と集計範囲の固定例。原典のエイリアシング例は未評価。,coverage-git-sep.md,16,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2f,GIT,GIT-SEP,トピック,KA Core,2f,健康情報などのプライバシー,未照合,352は室内の例であり、健康情報は未評価。,coverage-git-sep.md,17,原典照合結果は監査記録参照
@@ -1845,7 +1845,7 @@ GIT-SEP:トピック:KA Core:3a,GIT,GIT-SEP,トピック,KA Core,3a,生成 AI �
 GIT-SEP:トピック:KA Core:3b,GIT,GIT-SEP,トピック,KA Core,3b,生成画像と知的財産,部分,1267で元の絵に似た出力と記録された条件を分けて確認。実際の生成物の法的判断は未評価。,coverage-git-sep.md,21,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:4,GIT,GIT-SEP,トピック,KA Core,4,この分野の現在・過去の貢献者,未照合,対応例を要照合。,coverage-git-sep.md,22,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:1,GIT,GIT-SEP,学習成果,KA Core,1,位置タグに内在する安全性の問題,ゲーム内の代替評価を検証済み,公開で漏れる位置と時刻、古さや誤り、タグと権限の違いを複数の事例で選ぶ,coverage-git-sep.md,28,原典照合結果は監査記録参照
-GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,未照合,対応例を要照合。,coverage-git-sep.md,29,原典照合結果は監査記録参照
+GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,ゲーム内の代替評価を検証済み,代替・必要性・異議申立て・偏り・保管範囲を含む採否の案を選ぶ,coverage-git-sep.md,29,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,未照合,法域や条件を含む議論を要照合。,coverage-git-sep.md,30,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,検証済み,複数条件の標本と反射光路を区別し、重要度標本の重みを計算,coverage-git-shading.md,9,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,検証済み,光源からの記録と密度推定を分け、半径と面積から光量を比較,coverage-git-shading.md,10,原典照合結果は監査記録参照

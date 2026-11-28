@@ -1,3 +1,4 @@
+import {ethicalFaceRecognitionScope} from "./workshop-decide-whether-face-recognition-is-justified-at-a-museum-door.js";
 import {stopAndLookOutsideExhibit} from "./workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings.js";
 import {privateSpatialDataExport} from "./workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags.js";
 import {multisensoryExhibitAccess} from "./workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms.js";
@@ -11968,6 +11969,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("見たいものを変えるだけでは現実が見えません。困ったときに何を選べますか？",stopAndLookOutsideExhibit.lookAway.choices,[stopAndLookOutsideExhibit.lookAway.answer],"目の前の画面で展示を見ると、実際の部屋を確かめにくい"),operationTrial:"fpl-workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings-lookAway"},
    {...scenario("始めた後に通路の人や物が変わります。どう気づいて止めますか？",stopAndLookOutsideExhibit.space.choices,[stopAndLookOutsideExhibit.space.answer],"見ている間に、人や物が近くの通路へ入った"),operationTrial:"fpl-workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings-space"},
+  ]},
+ 'workshop-decide-whether-face-recognition-is-justified-at-a-museum-door':{region:'workshop',title:"書庫の入口で顔を使う必要があるか確かめよう",goal:"顔の確認が必要か、どう誤りが起こり、利用者がどう選べるかを整理します。",person:'lira',
+  endingAlt:"書庫の入口でカメラと顔を使わない会員札を選べる案内台",
+  intro:"書庫の入口で顔を使う案が出ました。顔を使わずに入れる方法もあり、同じ人物が同じように扱われるかを確かめます。",
+  lesson:"顔認識では本人の写真を間違って退けたり、別の人を一致と判断したりすることがあります。利用の目的、人の数、誤りで起きることを把握します。利用する場合も、必要性、本人が選べること、顔を使わない方法、異議を伝える手順、データの範囲と誤りの点検を考えます。",
+  scenarios:[
+   {...scenario("会員証の確認と、通行人全体を照合する案では、何が違いますか？",ethicalFaceRecognitionScope.impact.choices,[ethicalFaceRecognitionScope.impact.answer],"同じ書庫で、顔の一致を調べる二つの案"),operationTrial:"fpl-workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-impact"},
+   {...scenario("顔を利用する案を採用できる条件は何ですか？",ethicalFaceRecognitionScope.conditions.choices,[ethicalFaceRecognitionScope.conditions.answer],"顔を使って書庫を開きたいという案を見直す"),operationTrial:"fpl-workshop-decide-whether-face-recognition-is-justified-at-a-museum-door-conditions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
