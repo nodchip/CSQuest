@@ -1,3 +1,4 @@
+import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
 import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
 import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
 import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
@@ -9479,6 +9480,16 @@ export const newEntrances={
    {...scenario("相手がこちらの得点を減らすとき、先にどの手を選びますか？",boundedAlphabetaCases.backUp.choices,[boundedAlphabetaCases.backUp.answer],"二人対戦で相手がこちらの得点を最小にしようとする"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-backUp"},
    {...scenario("一手で打ち切ったときと、相手の次の手まで見るときで、どの手を選びますか？",boundedAlphabetaCases.cutoff.choices,[boundedAlphabetaCases.cutoff.answer],"見られる手数が限られると、途中の点で選ぶ"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-cutoff"},
    {...scenario("Aで4を確保でき、Bの相手の手で3が見つかったら、何を調べなくて済みますか？",boundedAlphabetaCases.prune.choices,[boundedAlphabetaCases.prune.answer],"Aの値4が分かったあと、Bの相手の手から3が見つかる"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-prune"},
+  ]},
+ 'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved':{region:'workshop',title:"最後の局面から、石取りで選べる手を確かめられました",goal:"石の数ごとの勝敗と手を作り、定跡、終盤表、ゲームを解くことの違いを選びましょう。",person:'lira',
+  endingAlt:"祭りのゲーム係が、磨いた川の石と手を記録した木の札の組を棚に並べています。",
+  intro:"祭りの石取りを遊ぶ人から、どの手を選べば勝てるか聞かれました。石が少ないときから調べ、いつ使える答えかを確かめます。",
+  lesson:"終盤の表は、次の人が負ける局面に移せるかを調べ、確定した局面から作ります。ゲームを解いたというときは、開始点の答えや戦略が分かったのか、すべての合法な状態まで調べたのかを示します。",
+  scenarios:[
+   {...scenario("残り5個で勝つには、いくつ取り、いくつ残しますか？",stoneGameTablebaseCases.endgame.choices,[stoneGameTablebaseCases.endgame.answer],"石を一個か二個取り、取れなくなった人が負ける"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-endgame"},
+   {...scenario("序盤の候補を記録した表と、終盤を解いた表はどう違いますか？",stoneGameTablebaseCases.book.choices,[stoneGameTablebaseCases.book.answer],"最初にいくつかの手が用意されている場面"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-book"},
+   {...scenario("ゲームをどこまで解いたかは、何を確かめると分かりますか？",stoneGameTablebaseCases.solved.choices,[stoneGameTablebaseCases.solved.answer],"勝ち負けをどこまで確かめたかを記録する"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-solved"},
+   {...scenario("ミニマックスとビーム探索の処理を組み立てるとき、どんな違いがありますか？",stoneGameTablebaseCases.procedures.choices,[stoneGameTablebaseCases.procedures.answer],"探索の組み立てを二つの依頼で見直す"),operationTrial:"fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-procedures"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

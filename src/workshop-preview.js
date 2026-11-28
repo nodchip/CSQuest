@@ -1,3 +1,4 @@
+import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
 import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
 import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
 import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
@@ -5570,6 +5571,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-endgame":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"3個は一つ取っても二つ取っても相手が勝つ状態なので、相手に3個を残す手が有利です。",run:stoneGameTablebaseCases.endgame.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-book":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"定跡にはよく選ぶ手の候補を入れられ、終盤表には調べた状態の確定した値を入れられます。",run:stoneGameTablebaseCases.book.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-solved":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"最善の相手を想定した結果と、どの範囲で最善の手を選べるかを記録します。",run:stoneGameTablebaseCases.solved.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-procedures":{button:'workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved-trial',label:"この判断を試す",success:"どんな候補を作り、どの時点で値を戻すかを、手順ごとに区別します。",run:stoneGameTablebaseCases.procedures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-backUp":{button:'workshop-prune-the-reply-that-cannot-change-the-game-choice-trial',label:"この判断を試す",success:"相手の手では最小、自分の手では最大です。Aで保証できる4を選びます。",run:boundedAlphabetaCases.backUp.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-cutoff":{button:'workshop-prune-the-reply-that-cannot-change-the-game-choice-trial',label:"この判断を試す",success:"相手が反応できる次の一手をまだ見ていないと、有利に見える手を選ぶことがあります。",run:boundedAlphabetaCases.cutoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-prune":{button:'workshop-prune-the-reply-that-cannot-change-the-game-choice-trial',label:"この判断を試す",success:"α–β枝刈りは、調べていない候補が今の選択を変えられない場合に省きます。",run:boundedAlphabetaCases.prune.run,draw:drawNoticeLogicTable},

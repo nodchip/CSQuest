@@ -430,9 +430,9 @@ AI-Search:トピック:Non-core:12,AI,AI-Search,トピック,Non-core,12,タブ�
 AI-Search:トピック:Non-core:13,AI,AI-Search,トピック,Non-core,13,A* の変種,検証済み,IDA*の閾値更新、SMA*で外した葉の評価の伝達、RBFSで別候補の値を使う上限を固定の探索木で比較する。,coverage-ai-search.md,45,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:14,AI,AI-Search,トピック,Non-core,14,２人対戦の追加事項,部分,依頼45で有限の石取りを終局まで探索。各子項目全体は未照合。,coverage-ai-search.md,46,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:14a,AI,AI-Search,トピック,Non-core,14a,地平効果,検証済み,仮評価で得に見えたBが、打ち切りの先で相手が応答すると悪化する固定例を調べる。,coverage-ai-search.md,47,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:14b,AI,AI-Search,トピック,Non-core,14b,定跡と終盤の解,部分,依頼45で石０〜８個の勝敗・勝てる手の表を終局から作り、対戦結果と比較。実際の定跡集や大規模な終盤表は未評価。,coverage-ai-search.md,48,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:14c,AI,AI-Search,トピック,Non-core,14c,ゲームを解くことの意味,部分,依頼45で０〜８個の勝敗・手を終局から全て記録。一般のゲームの解決概念は未評価。,coverage-ai-search.md,49,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:15,AI,AI-Search,トピック,Non-core,15,ミニマックス・ビーム探索の実装,部分,依頼45・370の操作。実言語での実装能力は評価しない。,coverage-ai-search.md,50,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:14b,AI,AI-Search,トピック,Non-core,14b,定跡と終盤の解,検証済み,定跡の候補と、0から6個までの終盤で確定した勝敗と手を比較する。,coverage-ai-search.md,48,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:14c,AI,AI-Search,トピック,Non-core,14c,ゲームを解くことの意味,検証済み,最善を想定した開始点の値、開始点からの戦略、全合法状態の戦略を区別する。,coverage-ai-search.md,49,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:15,AI,AI-Search,トピック,Non-core,15,ミニマックス・ビーム探索の実装,検証済み,二つの先行依頼の操作を基に、合法手の展開、評価の戻し方、段ごとの幅制限の処理を組み分ける。,coverage-ai-search.md,50,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:16,AI,AI-Search,トピック,Non-core,16,偶然の分岐と期待値による探索,部分,依頼44の２段の固定例で確率と期待値を比較。一般の MDP や複数段の探索は未評価。,coverage-ai-search.md,51,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17,AI,AI-Search,トピック,Non-core,17,確率的探索,部分,依頼373・374の固定例。一般の設計や他の手法は未評価。,coverage-ai-search.md,52,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:17a,AI,AI-Search,トピック,Non-core,17a,焼きなまし,部分,依頼373で固定した温度・提案・抽選値を比較。一般の温度設計は未評価。,coverage-ai-search.md,53,原典照合結果は監査記録参照
