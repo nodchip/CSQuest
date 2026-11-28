@@ -1,3 +1,4 @@
+import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
 import {CouncilInferenceEnergy} from "./workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js";
 import {CouncilReleaseOversight} from "./workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js";
 import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
@@ -10525,6 +10526,15 @@ export const newEntrances={
    {...scenario("研究の二つの平均は、何を示していますか？",CouncilInferenceEnergy.inference.choices,[CouncilInferenceEnergy.inference.answer],"AI を使うときの電力量を比べた研究"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-inference"},
    {...scenario("同じ条件で１万回生成すると電力量と排出はいくつですか？",CouncilInferenceEnergy.carbon.choices,[CouncilInferenceEnergy.carbon.answer],"同じ条件で画像生成を１万回使うと仮定する"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-carbon"},
    {...scenario("運用全体で、何を同じ条件で調べますか？",CouncilInferenceEnergy.system.choices,[CouncilInferenceEnergy.system.answer],"二つの運用案で測る条件をそろえる"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-system"},
+  ]},
+ 'workshop-choose-the-learning-style-and-tell-ai-from-deep-learning':{region:'workshop',title:"三つの学び方と、作る仕掛けの違いを見分けた",goal:"三つの学習方法を選び、探索と学習、分類と生成の違いを確かめてください。",person:'lira',
+  endingAlt:"正解付きの札、報酬のある運び道、似た絵を集める台を見比べる見習い",
+  intro:"見習いは、札に係を付ける、灯を運ぶ、似た図をまとめる三つの仕事を任されました。手元の手掛かりに合う仕掛けを選びます。",
+  lesson:"教師あり学習は正解付きの例、強化学習は選んだ行動への報酬、教師なし学習はラベルのないデータを使います。AI は探索なども含む分野で、深層学習は多層の表現を学ぶ機械学習の一部です。",
+  scenarios:[
+   {...scenario("三つの仕事にはどの学び方を使いますか？",WorkshopLearningForms.forms.choices,[WorkshopLearningForms.forms.answer],"三つの仕事にある手掛かりを比べる"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-forms"},
+   {...scenario("AI、機械学習、深層学習をどう区別しますか？",WorkshopLearningForms.families.choices,[WorkshopLearningForms.families.answer],"工房にある三つの仕掛け"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-families"},
+   {...scenario("言語を生成する網は、分類の網とどう違いますか？",WorkshopLearningForms.generate.choices,[WorkshopLearningForms.generate.answer],"文章を出す網を使う"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-generate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

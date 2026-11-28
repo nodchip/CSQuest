@@ -113,7 +113,8 @@ const chains={
   ['read-meaning-in-the-words-and-their-context'],
   ['curriculum-ai-robotics'],
   ['curriculum-ai-vision'],
-  ['curriculum-ai-social-effects']
+  ['curriculum-ai-social-effects'],
+  ['curriculum-ai-machine-learning']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

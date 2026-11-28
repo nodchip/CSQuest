@@ -1,3 +1,4 @@
+import {WorkshopLearningForms} from "./workshop-choose-the-learning-style-and-tell-ai-from-deep-learning.js";
 import {CouncilInferenceEnergy} from "./workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js";
 import {CouncilReleaseOversight} from "./workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js";
 import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
@@ -5674,6 +5675,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-forms":{button:'workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-trial',label:"この判断を試す",success:"正解付きの例、行動した後の報酬、ラベルのない似た例では、学習に使う情報が違います。",run:WorkshopLearningForms.forms.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-families":{button:'workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-trial',label:"この判断を試す",success:"AI は探索や推論も含みます。機械学習のうち、多くの層を重ねて表現を学ぶ手法が深層学習です。",run:WorkshopLearningForms.families.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-generate":{button:'workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-trial',label:"この判断を試す",success:"生成の模型は、候補を選んで続きを作ります。学んだ表現から新しい出力を作る用途です。",run:WorkshopLearningForms.generate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-inference":{button:'workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-trial',label:"この判断を試す",success:"これは論文で比較したモデルと環境の平均です。働きが違う作業は、必要な出力も合わせて比べます。",run:CouncilInferenceEnergy.inference.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-carbon":{button:'workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-trial',label:"この判断を試す",success:"１万回は1,000回の10組なので29.07 kWhです。仮定した排出原単位0.4を掛けて11.628 kg CO₂eです。",run:CouncilInferenceEnergy.carbon.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-system":{button:'workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-trial',label:"この判断を試す",success:"モデルの環境影響を比べるには、何を含むかを整理し、同じ仕事に使う総量を調べます。",run:CouncilInferenceEnergy.system.run,draw:drawNoticeLogicTable},
