@@ -1833,8 +1833,8 @@ GIT-Rendering:学習成果:KA Core:14,GIT,GIT-Rendering,学習成果,KA Core,14,
 GIT-SEP:トピック:KA Core:1a,GIT,GIT-SEP,トピック,KA Core,1a,運動に制約がある人のアクセス,検証済み,着座と到達範囲、代替の入力、停止を同じ作業と結果で評価する,coverage-git-sep.md,9,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:1b,GIT,GIT-SEP,トピック,KA Core,1b,視覚・聴覚に制約がある人のアクセス,検証済み,光・空間音・話し声を意味や方向の分かる代替に結び付け、順序と時間を評価する,coverage-git-sep.md,10,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2a,GIT,GIT-SEP,トピック,KA Core,2a,室内・身体・カメラ等の私的データ取得,検証済み,目的に必要な空間データと、身体・私物・映像などの取得と保管を区別する,coverage-git-sep.md,11,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:2b,GIT,GIT-SEP,トピック,KA Core,2b,没入時に目をそらしにくい問題,未照合,対応例を要照合。,coverage-git-sep.md,12,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:2c,GIT,GIT-SEP,トピック,KA Core,2c,没入時の本人・周囲の危険,未照合,対応例を要照合。,coverage-git-sep.md,13,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:2b,GIT,GIT-SEP,トピック,KA Core,2b,没入時に目をそらしにくい問題,検証済み,表示が視界を覆う状況で、停止・退出と低い刺激の案内を選ぶ,coverage-git-sep.md,12,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:2c,GIT,GIT-SEP,トピック,KA Core,2c,没入時の本人・周囲の危険,検証済み,利用者と周囲の人・物、開始前と途中、両側の停止と代替を扱う,coverage-git-sep.md,13,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2d,GIT,GIT-SEP,トピック,KA Core,2d,顔認識の倫理的問題,未照合,利用条件と影響を要照合。,coverage-git-sep.md,14,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2e-i,GIT,GIT-SEP,トピック,KA Core,2e-i,不正確なデータ処理による誤解,未照合,補間・平滑化等の誤りによる例を要照合。,coverage-git-sep.md,15,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2e-ii,GIT,GIT-SEP,トピック,KA Core,2e-ii,正確なデータから生じる誤解,部分,111・112で棒の下端と集計範囲の固定例。原典のエイリアシング例は未評価。,coverage-git-sep.md,16,原典照合結果は監査記録参照

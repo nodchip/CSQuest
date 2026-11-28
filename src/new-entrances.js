@@ -1,3 +1,4 @@
+import {stopAndLookOutsideExhibit} from "./workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings.js";
 import {privateSpatialDataExport} from "./workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags.js";
 import {multisensoryExhibitAccess} from "./workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms.js";
 import {physicalAccessEquivalentTasks} from "./workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions.js";
@@ -11959,6 +11960,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("室内や人の記録のうち、何を使い、何を公開資料から外しますか？",privateSpatialDataExport.minimize.choices,[privateSpatialDataExport.minimize.answer],"案内用の部屋の形を調べるときに集まる記録"),operationTrial:"fpl-workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags-minimize"},
    {...scenario("位置タグを公開する場合と、場所から権限を判断する場合に何を考えますか？",privateSpatialDataExport.tags.choices,[privateSpatialDataExport.tags.answer],"写真や展示に残る位置タグ"),operationTrial:"fpl-workshop-share-a-room-plan-without-exposing-private-scans-or-location-tags-tags"},
+  ]},
+ 'workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings':{region:'workshop',title:"展示を止めて、現実の部屋を確かめられるようにしよう",goal:"展示中に一度止めて外を確かめる方法と、周りの人や物が動いた場合の対応を選びます。",person:'lira',
+  endingAlt:"通路をよけた安全な場所で、来場者が展示を止めて装置を外す",
+  intro:"目の前を覆う装置で展示を見ると、途中で見るのをやめたり、近くの人に気づいたりしにくいことがあります。",
+  lesson:"画面が視界についてくる装置では、顔を向け直すだけで表示から離れられない場合があります。短い操作で止めたり退出したりでき、静止した案内に切り替えられるようにします。実際の部屋や周囲の人が変わったら、体験中でも止めて安全な範囲を確かめます。",
+  scenarios:[
+   {...scenario("見たいものを変えるだけでは現実が見えません。困ったときに何を選べますか？",stopAndLookOutsideExhibit.lookAway.choices,[stopAndLookOutsideExhibit.lookAway.answer],"目の前の画面で展示を見ると、実際の部屋を確かめにくい"),operationTrial:"fpl-workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings-lookAway"},
+   {...scenario("始めた後に通路の人や物が変わります。どう気づいて止めますか？",stopAndLookOutsideExhibit.space.choices,[stopAndLookOutsideExhibit.space.answer],"見ている間に、人や物が近くの通路へ入った"),operationTrial:"fpl-workshop-let-visitors-pause-an-immersive-exhibit-and-check-their-surroundings-space"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
