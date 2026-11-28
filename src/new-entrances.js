@@ -1,3 +1,4 @@
+import {integrateRequirementsDiagramsAndTools} from "./workshop-link-a-requirement-a-design-diagram-and-a-test-result.js";
 import {componentSemverAndLockfile} from "./workshop-check-a-version-range-and-a-lockfile-before-updating-a-component.js";
 import {buildAutomationAndCiRevision} from "./workshop-match-a-build-and-continuous-integration-report-to-its-revision.js";
 import {staticAndRuntimeChecksInDevelopment} from "./workshop-compare-a-static-syntax-check-with-a-failed-runtime-test.js";
@@ -12843,6 +12844,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("部品の候補の範囲と、現在使った版は何が違いますか？",componentSemverAndLockfile.observe.choices,[componentSemverAndLockfile.observe.answer],"npmのSemVer処理で確かめた候補"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-observe"},
    {...scenario("部品を更新する場合、どの内容を確認して共有しますか？",componentSemverAndLockfile.review.choices,[componentSemverAndLockfile.review.answer],"安全に更新する手順"),operationTrial:"fpl-workshop-check-a-version-range-and-a-lockfile-before-updating-a-component-review"},
+  ]},
+ 'workshop-link-a-requirement-a-design-diagram-and-a-test-result':{region:'workshop',title:"要件と図、その動作を確かめる試験をつなごう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"工房は西門の閉鎖を案内する道具を分担して作ります。書いた要件、図、変更と試験が同じ用件を扱うか調べます。",
+  intro:"工房は西門の閉鎖を案内する道具を分担して作ります。書いた要件、図、変更と試験が同じ用件を扱うか調べます。",
+  lesson:"設計と意思疎通の道具は、説明すること、変更の追跡と検証に合わせて選びます。要件と図、変更と試験を共通の識別子でつなぎ、入力の版、出力の形式と失敗時の扱いを決めます。",
+  scenarios:[
+   {...scenario("要件、設計図と試験を、どう結びつけますか？",integrateRequirementsDiagramsAndTools.observe.choices,[integrateRequirementsDiagramsAndTools.observe.answer],"作る工程で使う資料"),operationTrial:"fpl-workshop-link-a-requirement-a-design-diagram-and-a-test-result-observe"},
+   {...scenario("チームで道具を使うとき、どんな連携の条件を確かめますか？",integrateRequirementsDiagramsAndTools.review.choices,[integrateRequirementsDiagramsAndTools.review.answer],"道具をつなぐ選択"),operationTrial:"fpl-workshop-link-a-requirement-a-design-diagram-and-a-test-result-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

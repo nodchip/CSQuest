@@ -3001,15 +3001,15 @@ SE-Tools:トピック:KA Core:3,SE,SE-Tools,トピック,KA Core,3,静的・動�
 SE-Tools:トピック:KA Core:4a,SE,SE-Tools,トピック,KA Core,4a,ビルドシステム・再現性,検証済み,全て作る・差分・入力の隔離・比較を選択,coverage-se-tools.md,14,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4b,SE,SE-Tools,トピック,KA Core,4b,継続的インテグレーション,検証済み,版A/B/Cと自動ビルド・基本試験の状態を照合,coverage-se-tools.md,15,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4c,SE,SE-Tools,トピック,KA Core,4c,依存関係管理,検証済み,npmと同じSemVerライブラリーの範囲照合、直接・間接とロックの役割を確認,coverage-se-tools.md,16,原典照合結果は監査記録参照
-SE-Tools:トピック:KA Core:5,SE,SE-Tools,トピック,KA Core,5,設計・意思疎通の道具,未照合,実ツールの選択と利用を要照合。,coverage-se-tools.md,17,原典照合結果は監査記録参照
-SE-Tools:トピック:KA Core:6,SE,SE-Tools,トピック,KA Core,6,道具の統合,未照合,実際の統合を要照合。,coverage-se-tools.md,18,原典照合結果は監査記録参照
+SE-Tools:トピック:KA Core:5,SE,SE-Tools,トピック,KA Core,5,設計・意思疎通の道具,検証済み,要件台帳、やりとりを示す図、文書と試験を比較,coverage-se-tools.md,17,原典照合結果は監査記録参照
+SE-Tools:トピック:KA Core:6,SE,SE-Tools,トピック,KA Core,6,道具の統合,検証済み,ID、ファイルやCLI、API、機械が読める結果と失敗を照合,coverage-se-tools.md,18,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:7,SE,SE-Tools,トピック,KA Core,7,IDE のデバッグ・検索等,部分,工房で実行・停止・一手実行を使う。検索・索引、リファクタリング、コード支援、実 IDE の操作は直接評価しない。[検証記録](workshop-build-counter-audit.md),coverage-se-tools.md,19,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:1,SE,SE-Tools,学習成果,CS Core,1,集中型と分散型の構成管理の違いを説明,ゲーム内の代替評価を検証済み,共有先と手元の履歴、切断中の記録・統合を比較,coverage-se-tools.md,25,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:2,SE,SE-Tools,学習成果,CS Core,2,リリース管理への版管理の利用を説明,部分,依頼655で固定した目印と先端の版・試験結果を比較。実際のリリースや自由な説明は未対応,coverage-se-tools.md,26,原典照合結果は監査記録参照
 SE-Tools:学習成果:CS Core:3,SE,SE-Tools,学習成果,CS Core,3,チームで構成項目を特定し版管理ツールを使う,ゲーム内の代替評価を検証済み,構成項目と参照版を選び、再生成と結果の照合を操作で追う,coverage-se-tools.md,27,原典照合結果は監査記録参照
 SE-Tools:学習成果:KA Core:4,SE,SE-Tools,学習成果,KA Core,4,静的・動的試験ツールの開発環境への統合,ゲーム内の代替評価を検証済み,変更時、共有前、CIでの静的・動的な検査と合否を組み合わせ,coverage-se-tools.md,28,原典照合結果は監査記録参照
 SE-Tools:学習成果:KA Core:5,SE,SE-Tools,学習成果,KA Core,5,共有コードの状態を把握する CI,ゲーム内の代替評価を検証済み,結果を対象版に結び、未実行・組み立て成功・テスト合格を区別,coverage-se-tools.md,29,原典照合結果は監査記録参照
-SE-Tools:学習成果:KA Core:6,SE,SE-Tools,学習成果,KA Core,6,プロジェクト向けのツール選択を検討,未照合,対応例を要照合。,coverage-se-tools.md,30,原典照合結果は監査記録参照
+SE-Tools:学習成果:KA Core:6,SE,SE-Tools,学習成果,KA Core,6,プロジェクト向けのツール選択を検討,ゲーム内の代替評価を検証済み,要件・設計・実装・ビルド・試験に必要な道具・保守・参加の条件を比較,coverage-se-tools.md,30,原典照合結果は監査記録参照
 SE-Tools:学習成果:KA Core:7,SE,SE-Tools,学習成果,KA Core,7,中規模製品の開発にツールを使う,未照合,対応例を要照合。,coverage-se-tools.md,31,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:1a,SE,SE-Validation,トピック,CS Core,1a,仕様に照らす検証,部分,252 の固定例,coverage-se-validation.md,9,原典照合結果は監査記録参照
 SE-Validation:トピック:CS Core:1b,SE,SE-Validation,トピック,CS Core,1b,目的に照らす妥当性確認,部分,252 の固定例,coverage-se-validation.md,10,原典照合結果は監査記録参照
