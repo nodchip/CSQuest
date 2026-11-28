@@ -1,3 +1,4 @@
+import {designToolLatency} from "./workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes.js";
 import {interactiveDataStorytelling} from "./workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty.js";
 import {interactiveSurveyPlot} from "./workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset.js";
 import {interactiveAnalysisAndDataPipeline} from "./workshop-promote-an-interactive-data-check-to-an-automated-versioned-pipeline.js";
@@ -15162,6 +15163,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("『遅れは減った』と伝える前に、どの数字を比べますか？",interactiveDataStorytelling.observe.choices,[interactiveDataStorytelling.observe.answer],"二つの月の記録"),operationTrial:"fpl-workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-observe"},
    {...scenario("別の旅人も説明を確かめられるように、どんな順でノートに置きますか？",interactiveDataStorytelling.review.choices,[interactiveDataStorytelling.review.answer],"読者が確かめられる流れ"),operationTrial:"fpl-workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-review"},
+  ]},
+ 'workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes':{region:'workshop',title:"絵を描く途中でも、見える反応を遅らせずに線を残そう",goal:"送られる動き、すぐ出す見本、後から行う描画と保存を分けます。",person:'lira',
+  endingAlt:"工房の画面では、筆を動かすたびに観測が届きます。全部の処理を毎回行うと、線が遅れて見える場合があります。",
+  intro:"工房の画面では、筆を動かすたびに観測が届きます。全部の処理を毎回行うと、線が遅れて見える場合があります。",
+  lesson:"描画や図の設計では、操作にすぐ返す見本と、後から行う精密な処理を分けられます。線や操作の記録、決めた形と取り消しを保って、応答にかかる時間を調べます。",
+  scenarios:[
+   {...scenario("一つの画面更新の間に、筆の位置が五回届きました。何を表示しますか？",designToolLatency.observe.choices,[designToolLatency.observe.answer],"すぐに見える結果"),operationTrial:"fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-observe"},
+   {...scenario("図の大きい素材を動かしたあと、元へ戻せるようにするには何を確かめますか？",designToolLatency.review.choices,[designToolLatency.review.answer],"動かす時と決めた後"),operationTrial:"fpl-workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

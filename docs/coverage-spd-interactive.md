@@ -11,8 +11,8 @@
 | 1b-i | Non-core | Spark 等の分散処理 | 検証済み | 分割して数と合計を算出し、結果の移動と統合、平均の重みを判断 |
 | 1b-ii | Non-core | データ可視化 | 検証済み | 件数と割合、軸・単位、元の値と視覚表示の対応を選ぶ |
 | 1c | Non-core | データに基づく対話型プレゼンテーション | 検証済み | 図表の切替と説明、選んだ条件と元の数字、結論と限界をつなぐ |
-| 1d-i | Non-core | 低遅延が必要な描画ツール | 部分 | 843で筆の６入力と表示を刻ごとに比較。実際の入力・端末・表示遅延は未測定。 |
-| 1d-ii | Non-core | 低遅延が必要なグラフィック設計ツール | 未照合 | 設計ツールの操作と遅延は未確認。 |
+| 1d-i | Non-core | 低遅延が必要な描画ツール | 検証済み | 入力から画面の更新まで、次のフレームに表示する処理と終わった後の描画を分ける |
+| 1d-ii | Non-core | 低遅延が必要なグラフィック設計ツール | 検証済み | 動いている間の簡易表示、保存する形・取り消しと後の精密処理を考える |
 | 2a | Non-core | 生成 AI・大規模言語モデルへのプロンプト | 未照合 | 実モデルを用いたプロンプトの作成・評価は未確認。 |
 | 3a | Non-core | 量子機械での論理演算のプログラム | 部分 | 74 の固定された量子状態の模型。実機・プログラムは未評価。 |
 | 3b | Non-core | 量子サービス API | 未照合 | 実 API の利用・代替は未確認。 |
@@ -52,3 +52,5 @@
 操作、検証、評価の範囲は[遅れた回数と割合を切り替え、どの港が多いか確かめよう](workshop-switch-between-delay-counts-and-rates-to-explore-a-harbor-dataset-audit.md)を参照。
 
 操作、検証、評価の範囲は[港の変化を、調べた数字と確かめられる根拠で説明しよう](workshop-build-a-data-backed-harbor-story-from-observations-sources-and-uncertainty-audit.md)を参照。
+
+操作、検証、評価の範囲は[絵を描く途中でも、見える反応を遅らせずに線を残そう](workshop-keep-an-interactive-drawing-tool-responsive-by-batching-updates-without-losing-strokes-audit.md)を参照。
