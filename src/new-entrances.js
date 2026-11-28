@@ -1,3 +1,4 @@
+import {workshopDifferentLocksForDifferentDoorsTrials} from "./workshop-different-locks-for-different-doors.js";
 import {workshopSealTheMessageAndCheckItsSourceTrials} from "./workshop-seal-the-message-and-check-its-source.js";
 import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
 import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
@@ -5976,6 +5977,16 @@ export const newEntrances={
    {...scenario("共有鍵の暗号文を受け取りました。変更の疑いがある場合、いつ内容を使いますか？",workshopSealTheMessageAndCheckItsSourceTrials.encryption.choices,[workshopSealTheMessageAndCheckItsSourceTrials.encryption.answer],"内容だけでなく、確認に入れた宛先も合うか見ます。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-encryption"},
    {...scenario("公開した知らせに、使う鍵が違う場合でも署名が正しいと判断できますか？",workshopSealTheMessageAndCheckItsSourceTrials.signature.choices,[workshopSealTheMessageAndCheckItsSourceTrials.signature.answer],"公開鍵を確認し、知らせと署名を組にします。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-signature"},
    {...scenario("鍵や宛先を確かめるとき、何を変えず何を使い回さないようにしますか？",workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.choices,[workshopSealTheMessageAndCheckItsSourceTrials.keyHandling.answer],"署名を確かめる鍵と、秘密にする鍵には違いがあります。"),operationTrial:"fpl-workshop-seal-the-message-and-check-its-source-keyHandling"},
+  ]},
+ 'workshop-different-locks-for-different-doors':{region:'workshop',title:"公開の掲示と、担当しか読めない台帳を別々に守る",goal:"誰が何を使うかを決め、受付と記録と起動をそれぞれ守ろう。",person:'lira',
+  endingAlt:"工房の仲間が公開の窓口を開けたまま、担当する人だけが使う台帳を別の場所に保管する。",
+  intro:"工房の玄関では誰でも掲示を見られます。奥の台帳は担当の係だけが読み、変更を確定する人も限ります。窓口の権限だけでなく、台帳を置く媒体や工房の装置が起動するときに、どう守るかも決めてください。",
+  lesson:"安全なシステムでは、本人の確認と操作の許可を分け、役割が使う最低限の権限を与えます。受付の前後、保存媒体、起動など別の境界に応じて、暗号や署名の検証、権限の確認を組み合わせます。失敗を監視しても、鍵や記録の秘密はログに残しません。",
+  scenarios:[
+   {...scenario("旅人、作業係、管理係には何をできるようにしますか？",workshopDifferentLocksForDifferentDoorsTrials.access.choices,[workshopDifferentLocksForDifferentDoorsTrials.access.answer],"読む範囲と、変更を確定する権限を分けます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-access"},
+   {...scenario("受付の検査だけで、媒体の内容や新しい起動部品も守れますか？",workshopDifferentLocksForDifferentDoorsTrials.layers.choices,[workshopDifferentLocksForDifferentDoorsTrials.layers.answer],"同じ台帳に違う道から触れる場合を考えます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-layers"},
+   {...scenario("本人を確認した作業係が、担当外の台帳を求めています。どう答えますか？",workshopDifferentLocksForDifferentDoorsTrials.boundary.choices,[workshopDifferentLocksForDifferentDoorsTrials.boundary.answer],"誰か分かることと、何を許されるかは別です。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-boundary"},
+   {...scenario("工房で仕組みを使い続けるには、どの情報を記録して見守りますか？",workshopDifferentLocksForDifferentDoorsTrials.operations.choices,[workshopDifferentLocksForDifferentDoorsTrials.operations.answer],"調べるのに必要な情報と、秘密のままにする情報を分けます。"),operationTrial:"fpl-workshop-different-locks-for-different-doors-operations"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
