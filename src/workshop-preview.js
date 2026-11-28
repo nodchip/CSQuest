@@ -1,3 +1,4 @@
+import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
 import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
 import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
 import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
@@ -5741,6 +5742,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-occlusion":{button:'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-trial',label:"この判断を試す",success:"木箱の最前面 0.8 は既存面の最大 0.7 より奥にあります。飾り板は一部が見える可能性があります。",run:depthTileOcclusion.occlusion.run,reference:depthTileOcclusion.occlusion.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-hierarchy":{button:'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-trial',label:"この判断を試す",success:"親では全領域の最大深度を保持します。範囲が狭ければ、当たる子タイルに下りることで判定できる場合があります。",run:depthTileOcclusion.hierarchy.run,reference:depthTileOcclusion.hierarchy.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-map":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"シャドウマップは、光源がどの面を先に見るかを記録します。描く面の場所は光源の座標へ移して同じ尺度で比べます。",run:WorkshopShadowDepthBias.map.run,reference:WorkshopShadowDepthBias.map.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-depth":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"記録した深さに余裕を足した0.5010と比べます。小さな丸めの差で同じ面が影になるのを防げます。",run:WorkshopShadowDepthBias.depth.run,reference:WorkshopShadowDepthBias.depth.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-tune":{button:'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-trial',label:"この判断を試す",success:"余裕が大きいと、実際に別の面で遮られた点まで明るいと扱うことがあります。深さの精度と影の形を合わせて試します。",run:WorkshopShadowDepthBias.tune.run,reference:WorkshopShadowDepthBias.tune.reference,draw:drawNoticeLogicTable},

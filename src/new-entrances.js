@@ -1,3 +1,4 @@
+import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
 import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
 import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
 import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
@@ -11198,6 +11199,14 @@ export const newEntrances={
    {...scenario("光源からの深さを、描く点とどう照合しますか？",WorkshopShadowDepthBias.map.choices,[WorkshopShadowDepthBias.map.answer],"光源から最も近い面の深さを記録する"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-map"},
    {...scenario("深さの差の小さい点と、背後の点をどう分けますか？",WorkshopShadowDepthBias.depth.choices,[WorkshopShadowDepthBias.depth.answer],"同じ位置で記録された深さは0.5000"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-depth"},
    {...scenario("比較の余裕を大きくすると何を見落としますか？",WorkshopShadowDepthBias.tune.choices,[WorkshopShadowDepthBias.tune.answer],"余裕を大きくしすぎた"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-tune"},
+  ]},
+ 'workshop-skip-only-objects-hidden-by-every-depth-in-a-tile':{region:'workshop',title:"奥行きの地図で隠れる荷物を調べよう",goal:"画面を区切った奥行きの記録で、完全に隠れた物体を見分けます。",person:'lira',
+  endingAlt:"工房の高い棚が荷物の一部を隠している",
+  intro:"工房の展示を描くたびに、棚の裏の荷物まで描いています。ミナは見えるものを欠かさず、余計な作業だけ減らしたいと考えます。",
+  lesson:"遮蔽カリングは、投影範囲の全画素で手前が覆われると確かめられた物体の描画を省きます。階層深度は画面の小領域の値をまとめ、広い領域から先に調べます。手前が小さい設定では、対象側は最も手前の深度、遮る側は最も奥の深度を使います。",
+  scenarios:[
+   {...scenario("二つの候補がタイル内に収まります。完全に隠れると確かめられるのはどちらですか？",depthTileOcclusion.occlusion.choices,[depthTileOcclusion.occlusion.answer],"手前ほど小さい通常の深度"),operationTrial:"fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-occlusion"},
+   {...scenario("四つの領域を親タイルにまとめます。未描画の画素があると判定はどうなりますか？",depthTileOcclusion.hierarchy.choices,[depthTileOcclusion.hierarchy.answer],"タイルをまとめる階層"),operationTrial:"fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-hierarchy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
