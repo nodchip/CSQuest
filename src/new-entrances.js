@@ -1,3 +1,4 @@
+import {hapticFeedbackDesign} from "./workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo.js";
 import {bodyGestureCommand} from "./workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers.js";
 import {crossPlatformSwipeExpectation} from "./workshop-compare-the-same-swipe-on-two-handheld-platforms.js";
 import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
@@ -11674,6 +11675,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("記録を順に読めます。どの時刻で最初の合図になり、いつ次の合図を受け付けますか？",bodyGestureCommand.recognize.choices,[bodyGestureCommand.recognize.answer],"手が肩より0.2m以上高い記録を400ms以上続けたら合図する"),operationTrial:"fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-recognize"},
    {...scenario("別の試験では、意図した合図と誤った合図をどう評価しますか？",bodyGestureCommand.measure.choices,[bodyGestureCommand.measure.answer],"別の一組の試験で合図の正しさを確認する"),operationTrial:"fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-measure"},
+  ]},
+ 'workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo':{region:'workshop',title:"触れた場所や選んだ結果を、どんな感触で伝えるか決めよう",goal:"三種類の触覚を比べ、使える装置が違っても同じ結果が伝わる案を作ります。",person:'lira',
+  endingAlt:"振動する持ち手、触覚グローブ、力の違いを示す受動模型を並べた工房",
+  intro:"展示で物を選んだことや、指が触れた場所を音以外でも伝えたいそうです。装置の働きに合う合図を選びます。",
+  lesson:"触覚インターフェースは、振動や皮膚で感じる刺激、関節を動かすときに感じる力などを返します。外部の駆動装置、グローブ、外骨格型などでは刺激を返せる場所や種類が異なります。操作と合図の時刻をそろえ、止める方法と別の知らせ方も用意します。",
+  scenarios:[
+   {...scenario("選んだ合図、指先の接触、手を押し返す感覚には、どんな装置を選びますか？",hapticFeedbackDesign.devices.choices,[hapticFeedbackDesign.devices.answer],"手元で三種類の違いを知らせる"),operationTrial:"fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-devices"},
+   {...scenario("触覚が使えない場合も、選んだ結果を伝えるには？",hapticFeedbackDesign.feedback.choices,[hapticFeedbackDesign.feedback.answer],"展示の道具を選ぶ操作に触覚の合図を付ける"),operationTrial:"fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-feedback"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

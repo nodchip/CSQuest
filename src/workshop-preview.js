@@ -1,3 +1,4 @@
+import {hapticFeedbackDesign} from "./workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo.js";
 import {bodyGestureCommand,drawGesturePlayback} from "./workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers.js";
 import {crossPlatformSwipeExpectation} from "./workshop-compare-the-same-swipe-on-two-handheld-platforms.js";
 import {accessibleControlFeedback} from "./workshop-make-an-error-and-its-recovery-visible-without-relying-on-color.js";
@@ -5792,6 +5793,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-devices":{button:'workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-trial',label:"この判断を試す",success:"使う場所や伝えたい感覚によって、局所の触覚と動かしたときの力の感覚を分けて考えます。装置により、返せる刺激の種類や位置が違います。",run:hapticFeedbackDesign.devices.run,reference:hapticFeedbackDesign.devices.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-feedback":{button:'workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo-trial',label:"この判断を試す",success:"触覚は結果を伝える一つの経路にできます。使えない装置や入力があっても、選択の状態は見たり読み上げたりできます。",run:hapticFeedbackDesign.feedback.run,reference:hapticFeedbackDesign.feedback.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-recognize":{button:'workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-trial',label:"この判断を試す",success:"0msで候補となり、400msを越えた最初の450msで一回合図します。この例では手が肩から0.1m未満まで下がると次の合図を待ちます。",run:bodyGestureCommand.recognize.run,reference:bodyGestureCommand.recognize.reference,draw:drawGesturePlayback},
  "fpl-workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-measure":{button:'workshop-turn-a-hand-pose-into-one-command-and-check-false-triggers-trial',label:"この判断を試す",success:"取りこぼしと誤発火は別の問題です。位置、動かしやすさ、見え方を変えて試し、撮影を使わなくても同じ操作ができるようにします。",run:bodyGestureCommand.measure.run,reference:bodyGestureCommand.measure.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-same-swipe-on-two-handheld-platforms-system":{button:'workshop-compare-the-same-swipe-on-two-handheld-platforms-trial',label:"この判断を試す",success:"見た目が同じでも、端の操作は端末の案内や戻る動きと競合します。同じ結果へ進める操作を用意し、端と画面中央を別に試します。",run:crossPlatformSwipeExpectation.system.run,reference:crossPlatformSwipeExpectation.system.reference,draw:drawNoticeLogicTable},
