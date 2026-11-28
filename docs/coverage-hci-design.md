@@ -43,7 +43,7 @@
 | 8 | Non-core | 没入環境 | 部分 | XR と空間音響は子を参照。実際の没入環境は未評価。 |
 | 8a | Non-core | XR | 検証済み | 仮想環境、現実への重ね合わせ、空間に配置して操作する特徴を比較 |
 | 8b | Non-core | 空間音響 | 検証済み | 実際の Web Audio の２チャンネルでピークを検証し、左右と他の空間情報を区別 |
-| 9 | Non-core | ３D 印刷と製作 | 部分 | 807 は材料を積む・削る・成形する固定模型。実際の３D 印刷機や製作過程は未評価。 |
+| 9 | Non-core | ３D 印刷と製作 | 検証済み | 実際に検証したCADの寸法と層の数、積層・切削・組立の制約を選択 |
 | 10 | Non-core | 非同期インタラクション | 検証済み | 下書き、送信保留、確認済みと結果が届く時点を区別 |
 | 11 | Non-core | 創造性を支援する道具 | 部分 | 826 で紋章の升目を編集し、操作を戻し、２案を保存して比較。実利用者の創作・道具の効果は未評価。 |
 | 12 | Non-core | 音声 UI | 部分 | 427 は架空の音声入出力を候補として比較。音声 UI の設計全般は未評価。 |
@@ -114,3 +114,5 @@
 操作、検証、評価の範囲は[VR・AR・MRの展示で、周りの空間がどこまで記録されるか調べよう](workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality-audit.md)を参照。
 
 操作、検証、評価の範囲は[音を左右に振り、二つの出力の大きさを比べよう](workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-audit.md)を参照。
+
+操作、検証、評価の範囲は[卓上の模型を作るとき、積む、削る、組み立てる方法を比べよう](workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-audit.md)を参照。

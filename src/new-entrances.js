@@ -1,3 +1,4 @@
+import {fabricationAnd3dPrintingPlan} from "./workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part.js";
 import {stereoPanningAndSpatialCues} from "./workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues.js";
 import {mixedRealityPrivacyComparison} from "./workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality.js";
 import {routeNoticeColorLayoutGestalt} from "./workshop-check-text-contrast-and-group-related-parts-of-a-route-notice.js";
@@ -12609,6 +12610,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ音を左右に振ると、二つの出力はどのように変わりますか？",stereoPanningAndSpatialCues.observe.choices,[stereoPanningAndSpatialCues.observe.answer],"一定のモノラルの試験信号を振ったときのピーク"),operationTrial:"fpl-workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-observe"},
    {...scenario("左右の大きさからは分からないことも試すには、何を考えますか？",stereoPanningAndSpatialCues.review.choices,[stereoPanningAndSpatialCues.review.answer],"配分だけで分からないこと"),operationTrial:"fpl-workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-review"},
+  ]},
+ 'workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part':{region:'workshop',title:"卓上の模型を作るとき、積む、削る、組み立てる方法を比べよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房で木札の受け皿に使う型を作ります。工作用の文書を読み、形や材料と、作った後に測る寸法を確かめます。",
+  intro:"工房で木札の受け皿に使う型を作ります。工作用の文書を読み、形や材料と、作った後に測る寸法を確かめます。",
+  lesson:"3D印刷では層を重ね、方向や張り出し、材料、細かな寸法を考えて試作します。切削や組立にも別の制約があります。設計の寸法と、製作の経路、作った物の寸法と用途を分け、必要な確認を行います。",
+  scenarios:[
+   {...scenario("高さを層で作る案と、削る・組む案では何を比べますか？",fabricationAnd3dPrintingPlan.observe.choices,[fabricationAnd3dPrintingPlan.observe.answer],"受け皿の模型と作り方の候補"),operationTrial:"fpl-workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-observe"},
+   {...scenario("作る前と作った後で、どの寸法や動作を確かめますか？",fabricationAnd3dPrintingPlan.review.choices,[fabricationAnd3dPrintingPlan.review.answer],"模型から試作品を確認する"),operationTrial:"fpl-workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
