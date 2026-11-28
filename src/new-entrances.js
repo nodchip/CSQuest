@@ -1,3 +1,4 @@
+import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
 import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
 import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
@@ -6174,6 +6175,16 @@ export const newEntrances={
    {...scenario("仕事が自分から譲らない場合に、OSへどう戻りますか？",workshopAClockThatReturnsTheBenchTrials.clock.choices,[workshopAClockThatReturnsTheBenchTrials.clock.answer],"時間を知らせる機能と、実行順を決める役割を分けます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-clock"},
    {...scenario("System/360 Model 67では、どんな機能が時分割を支えましたか？",workshopAClockThatReturnsTheBenchTrials.history.choices,[workshopAClockThatReturnsTheBenchTrials.history.answer],"機種をまたぐ互換性と、番地の変換は別です。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-history"},
    {...scenario("機械にコアやIOMMUが加わったら、システムはどんな仕事をしますか？",workshopAClockThatReturnsTheBenchTrials.modern.choices,[workshopAClockThatReturnsTheBenchTrials.modern.answer],"機械が可能にする操作と、使ってよい範囲を決める側を見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-modern"},
+  ]},
+ 'workshop-guard-the-tools-and-their-maps':{region:'workshop',title:"借りた道具に、必要な棚だけを開ける",goal:"作業係と装置が使える範囲を決め、仕事の重ね方を考えよう。",person:'lira',
+  endingAlt:"工房では、仲間が通信の道具と演算の道具を、それぞれ決められた棚につないで使っている。",
+  intro:"工房には遠くの仲間へ知らせを送る道具と、複雑な計算を助ける道具があります。どちらも、仕事に必要な記憶だけを扱えるようにします。その守りを使いながら、台帳を早く仕上げる方法も考えましょう。",
+  lesson:"OSはアプリのメモリと装置の制御用アドレスを守ります。装置を使ってよい人の確認と、装置自身がDMAで読み書きできる範囲の制限は別の役割です。作業領域を分け、操作を許可する役を決め、独立した工程を重ねる考え方は、仕分けなどの作業にも使えます。",
+  scenarios:[
+   {...scenario("作業係が記憶や装置の番地を使える範囲を、どう決めますか？",workshopGuardTheToolsAndTheirMapsTrials.addresses.choices,[workshopGuardTheToolsAndTheirMapsTrials.addresses.answer],"自分の記憶と、許可が要る共有する装置を分けます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-addresses"},
+   {...scenario("通信装置と演算補助装置を共有するには、何を確かめますか？",workshopGuardTheToolsAndTheirMapsTrials.device.choices,[workshopGuardTheToolsAndTheirMapsTrials.device.answer],"依頼できる人と、装置が読み書きできる範囲を分けます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-device"},
+   {...scenario("台帳の漏えいや書き間違いを防ぎながら、三件を早く終えるにはどうしますか？",workshopGuardTheToolsAndTheirMapsTrials.throughput.choices,[workshopGuardTheToolsAndTheirMapsTrials.throughput.answer],"読み取りと照合はそれぞれ別の係ができます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-throughput"},
+   {...scenario("仕分け所でも、記録を守りながら同時に作業するにはどうしますか？",workshopGuardTheToolsAndTheirMapsTrials.transfer.choices,[workshopGuardTheToolsAndTheirMapsTrials.transfer.answer],"記録の置き場、確定する役、並行してできる仕事を選びます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-transfer"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

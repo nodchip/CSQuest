@@ -2497,8 +2497,8 @@ OS-Principles:トピック:CS Core:2,OS,OS-Principles,トピック,CS Core,2,抽
 OS-Principles:トピック:CS Core:3,OS,OS-Principles,トピック,CS Core,3,システムコールと API の関係,検証済み,同じファイル操作をWin32、Java、POSIXで比べ、APIの契約とカーネルの境界を区別する。,coverage-os-principles.md,11,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:4,OS,OS-Principles,トピック,CS Core,4,ハードウェアと OS 機能の関係の発展,検証済み,バッチから多重プログラミングと時分割、System/360 Model 67の動的アドレス変換、VM/370、現代の複数コアと仮想化・IOMMU支援を結びつける。,coverage-os-principles.md,12,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:5,OS,OS-Principles,トピック,CS Core,5,命令・機能の制限による資源保護,部分,54 の装置への直接操作と許可。具体的な命令や資源全般は未評価。,coverage-os-principles.md,13,原典照合結果は監査記録参照
-OS-Principles:トピック:CS Core・例:5a,OS,OS-Principles,トピック,CS Core・例,5a,メモリ位置や装置アドレスへの任意アクセスの禁止,部分,54 の保護された装置、40 のページ変換。実機のアクセス制御は未評価。,coverage-os-principles.md,14,原典照合結果は監査記録参照
-OS-Principles:トピック:CS Core・例:5b,OS,OS-Principles,トピック,CS Core・例,5b,コプロセッサとネットワーク装置の保護,部分,1046で両装置の依頼者認可と DMA の記憶制限を比較。実装置や隔離の保証は未評価。,coverage-os-principles.md,15,原典照合結果は監査記録参照
+OS-Principles:トピック:CS Core・例:5a,OS,OS-Principles,トピック,CS Core・例,5a,メモリ位置や装置アドレスへの任意アクセスの禁止,検証済み,アプリの記憶の割当てと装置の制御用アドレスを分け、直接操作と認可済みの依頼を区別する。,coverage-os-principles.md,14,原典照合結果は監査記録参照
+OS-Principles:トピック:CS Core・例:5b,OS,OS-Principles,トピック,CS Core・例,5b,コプロセッサとネットワーク装置の保護,検証済み,両装置への利用者の依頼許可とDMA領域の制限を、既存モデルでも比較する。,coverage-os-principles.md,15,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:6,OS,OS-Principles,トピック,CS Core,6,ハードウェア割込み、処理ルーチンと実装,部分,105 の装置完了通知、672 のタイマー。実機の処理ルーチンと優先順位は未評価。,coverage-os-principles.md,16,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core・例:6a,OS,OS-Principles,トピック,CS Core・例,6a,時分割に用いるタイマー割込み,部分,672 の保護された時計と別作業への切替え。実機の割込みと保存は未評価。,coverage-os-principles.md,17,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core・例:6b,OS,OS-Principles,トピック,CS Core・例,6b,ポーリングせず待機させる I/O 割込み,部分,105 はポーリングと通知を比較。スレッド待機と実スケジューラは未評価。,coverage-os-principles.md,18,原典照合結果は監査記録参照
@@ -2509,7 +2509,7 @@ OS-Principles:学習成果:CS Core:1,OS,OS-Principles,学習成果,CS Core,1,設
 OS-Principles:学習成果:CS Core:2,OS,OS-Principles,学習成果,CS Core,2,システムコールを目的別に分類,ゲーム内の代替評価を検証済み,プロセス管理、ファイル入出力、記憶管理、プロセス間通信を具体例から分類する。,coverage-os-principles.md,28,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:3,OS,OS-Principles,学習成果,CS Core,3,システムコールの引数やモード変更を理解,部分,54 のモード変更、384 の番号・読取量・返り値。実機機構は未評価。,coverage-os-principles.md,29,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:4,OS,OS-Principles,学習成果,CS Core,4,アプリケーション層とシステムコールが必要な機能を区別,ゲーム内の代替評価を検証済み,準備された記憶の計算と、ファイル、プロセスのようなカーネル管理の資源を使う依頼を分ける。,coverage-os-principles.md,30,原典照合結果は監査記録参照
-OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS の分離、保護、スループットの技術を他の場面へ応用,部分,保護・待機の限定例。一般的な応用と横断的分析は未評価。,coverage-os-principles.md,31,原典照合結果は監査記録参照
+OS-Principles:学習成果:CS Core:5,OS,OS-Principles,学習成果,CS Core,5,OS の分離、保護、スループットの技術を他の場面へ応用,ゲーム内の代替評価を検証済み,台帳の記録と認可を守って工程を重ね、仕分け所の地区別の場所・確定役・別工程へ応用する。,coverage-os-principles.md,31,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:6,OS,OS-Principles,学習成果,CS Core,6,モード分離が安全性・性能に与える影響,部分,54 の直接操作の制限、381 の故障影響と切替え回数。実性能は未評価。,coverage-os-principles.md,32,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:7,OS,OS-Principles,学習成果,CS Core,7,多重プログラミングでの割込みの利点と欠点,部分,105 の装置待ち、672 の別作業への移行。実費用と欠点の定量評価は未評価。,coverage-os-principles.md,33,原典照合結果は監査記録参照
 OS-Principles:学習成果:CS Core:8,OS,OS-Principles,学習成果,CS Core,8,OS を介した攻撃経路と防御を分析,部分,671 の受付権限・照合。一般の攻撃分析と実 OS は未評価。,coverage-os-principles.md,34,原典照合結果は監査記録参照

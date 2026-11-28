@@ -1,3 +1,4 @@
+import {workshopGuardTheToolsAndTheirMapsTrials} from "./workshop-guard-the-tools-and-their-maps.js";
 import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
 import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
@@ -5255,6 +5256,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-guard-the-tools-and-their-maps-addresses":{button:'workshop-guard-the-tools-and-their-maps-trial',label:"アプリが使ってよい番地を選ぶ",success:"作業係の記憶と装置の制御を守れました。",run:workshopGuardTheToolsAndTheirMapsTrials.addresses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-guard-the-tools-and-their-maps-device":{button:'workshop-guard-the-tools-and-their-maps-trial',label:"装置の利用許可とDMAを照合する",success:"二つの制限で装置を共有できました。",run:workshopGuardTheToolsAndTheirMapsTrials.device.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-guard-the-tools-and-their-maps-throughput":{button:'workshop-guard-the-tools-and-their-maps-trial',label:"独立した工程が重なる結果を比べる",success:"作業領域を保護したまま待ち時間を減らしました。",run:workshopGuardTheToolsAndTheirMapsTrials.throughput.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-guard-the-tools-and-their-maps-transfer":{button:'workshop-guard-the-tools-and-their-maps-trial',label:"工房で使った三つの考え方を移す",success:"仕分け所でも仕事の保護と進みやすさを両立しました。",run:workshopGuardTheToolsAndTheirMapsTrials.transfer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-that-returns-the-bench-batch":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"三つの仕事の扱い方を比べる",success:"台帳を待つ時間を使えるようになりました。",run:workshopAClockThatReturnsTheBenchTrials.batch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-that-returns-the-bench-clock":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"タイマーとスケジューラの役割を分ける",success:"機械とOSの役割を分けました。",run:workshopAClockThatReturnsTheBenchTrials.clock.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-that-returns-the-bench-history":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"IBMの機械とOSの変化を追う",success:"機械の変更がOSにどう使われたか確かめました。",run:workshopAClockThatReturnsTheBenchTrials.history.run,draw:drawNoticeLogicTable},
