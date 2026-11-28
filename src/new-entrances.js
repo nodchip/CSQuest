@@ -1,3 +1,4 @@
+import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
 import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
 import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
 import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
@@ -11334,6 +11335,14 @@ export const newEntrances={
    {...scenario("胴の動きが葉へ伝わるように、形と関節をどう用意しますか？",bindBudArmature.rig.choices,[bindBudArmature.rig.answer],"芽の精霊のリグを作る工程"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-rig"},
    {...scenario("観測と同じ位置へ動くには、どの重みにしますか？",bindBudArmature.captureWeights.choices,[bindBudArmature.captureWeights.answer],"一つの点で観測した位置に合う重みを求める"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-captureWeights"},
    {...scenario("読み直したモデルも舞台で動くと判断するには、何を確かめますか？",bindBudArmature.roundTrip.choices,[bindBudArmature.roundTrip.answer],"Blender 5.3 で書き出した芽の精霊"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-roundTrip"},
+  ]},
+ 'workshop-keep-a-sleeve-round-while-two-joints-twist':{region:'workshop',title:"袖をひねっても筒の丸みが残る方法を選ぼう",goal:"二つの変形法で同じ点を動かし、円の中心からの距離を比べます。",person:'lira',
+  endingAlt:"二つの袖をねじり、断面のつぶれを比べる工房の職人",
+  intro:"精霊が腕をひねると袖の途中が細くなります。胴側と手先側の骨から受ける動きを、どんな順で混ぜるかを調べます。",
+  lesson:"線形ブレンドスキニングは各骨で動かした位置を重み付きで足します。ねじれの途中で断面が縮むことがあります。双対クォータニオンは回転と平行移動を組にして剛体変換を表し、符号を整えて混ぜて点を動かします。拡大縮小や補正形状は別に扱います。",
+  scenarios:[
+   {...scenario("先に骨ごとに座標を回し、二つの座標を平均すると、点はどこに来ますか？",twistedSleeveBlends.linearSkin.choices,[twistedSleeveBlends.linearSkin.answer],"筒の断面で一つの点を二本の骨で動かす"),operationTrial:"fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-linearSkin"},
+   {...scenario("先に剛体の回転を混ぜて単位長に直すと、点はどこに来ますか？",twistedSleeveBlends.dualQuat.choices,[twistedSleeveBlends.dualQuat.answer],"同じ例で変換を合成してから点を動かす"),operationTrial:"fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-dualQuat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

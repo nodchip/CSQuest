@@ -1,3 +1,4 @@
+import {twistedSleeveBlends} from "./workshop-keep-a-sleeve-round-while-two-joints-twist.js";
 import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
 import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
 import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
@@ -5755,6 +5756,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-linearSkin":{button:'workshop-keep-a-sleeve-round-while-two-joints-twist-trial',label:"この判断を試す",success:"線形ブレンドでは、骨ごとに変換した点を重み付きで足します。二つの点を直線でつなぐため、回転軸に近づくことがあります。",run:twistedSleeveBlends.linearSkin.run,reference:twistedSleeveBlends.linearSkin.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-sleeve-round-while-two-joints-twist-dualQuat":{button:'workshop-keep-a-sleeve-round-while-two-joints-twist-trial',label:"この判断を試す",success:"軸に沿う成分は打ち消し合います。双対クォータニオンでは、符号をそろえ、回転と平行移動に対応する成分を合わせた剛体変換を作ってから点に適用します。",run:twistedSleeveBlends.dualQuat.run,reference:twistedSleeveBlends.dualQuat.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-rig":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"骨の親子関係と静止姿勢をそろえ、頂点の重みとキーフレームで再生時の変形を確かめます。",run:bindBudArmature.rig.run,reference:bindBudArmature.rig.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-captureWeights":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"二つの位置の中点なので半分ずつです。多数の姿勢を使うと、別の動きでも同じ重みで合うかを点検できます。",run:bindBudArmature.captureWeights.run,reference:bindBudArmature.captureWeights.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-roundTrip":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"別の場で読む形式に移したら、形、関節の位置、重み、動きの開始と終了を確かめます。頂点数は法線などの属性の分かれ目でも変わり得ます。",run:bindBudArmature.roundTrip.run,reference:bindBudArmature.roundTrip.reference,draw:drawNoticeLogicTable},

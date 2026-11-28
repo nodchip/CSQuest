@@ -1590,7 +1590,7 @@ GIT-Animation:トピック:KA Core:3a,GIT,GIT-Animation,トピック,KA Core,3a,
 GIT-Animation:トピック:KA Core:4,GIT,GIT-Animation,トピック,KA Core,4,順運動学・逆運動学,検証済み,相対角度から姿勢を求める問題と、姿勢から相対角度を探す問題を比較する,coverage-git-animation.md,18,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5,GIT,GIT-Animation,トピック,KA Core,5,スキニングのアルゴリズム,部分,子項目５a〜５eの固定例を参照。双対クォータニオンや一般の３次元制作は未評価。,coverage-git-animation.md,19,原典照合結果は監査記録参照・親子重複候補
 GIT-Animation:トピック:KA Core:5a,GIT,GIT-Animation,トピック,KA Core,5a,スキニングの捕捉,検証済み,原典の Capturing を、観測した姿勢と変形から重みを合わせる簡単な例として扱う,coverage-git-animation.md,20,原典照合結果は監査記録参照
-GIT-Animation:トピック:KA Core:5b,GIT,GIT-Animation,トピック,KA Core,5b,線形ブレンドと双対クォータニオン,部分,185で平面２変換の線形ブレンド。双対クォータニオンと一般のメッシュは未評価。,coverage-git-animation.md,21,原典照合結果は監査記録参照
+GIT-Animation:トピック:KA Core:5b,GIT,GIT-Animation,トピック,KA Core,5b,線形ブレンドと双対クォータニオン,検証済み,同じ軸の２回転で座標平均と剛体変換の合成を比較し、断面縮小と剛体表現の限界を確認する,coverage-git-animation.md,21,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5c,GIT,GIT-Animation,トピック,KA Core,5c,リギング,検証済み,実際に作った胴と葉の骨、頂点グループ、姿勢の手順を選び、書き出しと比較する,coverage-git-animation.md,22,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5d,GIT,GIT-Animation,トピック,KA Core,5d,ブレンド形状,部分,1249で基準の２次元の口に笑顔と開口の変化を重み付きで加え、３見本に合わせる。３次元形状の制作や実ソフトは未評価。,coverage-git-animation.md,23,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5e,GIT,GIT-Animation,トピック,KA Core,5e,姿勢空間変形,部分,1250で１関節の３角度から２次元の補正量を選び、手動と連動を比較。一般の姿勢空間・３次元制作は未評価。,coverage-git-animation.md,24,原典照合結果は監査記録参照
