@@ -1,3 +1,4 @@
+import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
 import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
@@ -7187,6 +7188,16 @@ export const newEntrances={
    {...scenario("受け手が止まった一刻で、順番を回しますか？",cartTurnAtCrossing.stall.choices,[cartTurnAtCrossing.stall.answer],"要求に許可を出した時と、受け取った時を比べます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-stall"},
    {...scenario("三台に順を回せば、到着時刻も保証できますか？",cartTurnAtCrossing.wait.choices,[cartTurnAtCrossing.wait.answer],"回数の上限と、道が使えない時間を別に数えます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-wait"},
    {...scenario("急ぐ荷物と、順に運ぶ荷物をどう扱いますか？",cartTurnAtCrossing.choose.choices,[cartTurnAtCrossing.choose.answer],"優先度と、後ろに残る荷物の条件を見ます。"),operationTrial:"fpl-workshop-give-every-cart-a-turn-at-the-crossing-choose"},
+  ]},
+ 'workshop-let-the-carrier-move-the-crates':{region:'workshop',title:"荷物を任せ、計算台は別の仕事を進める",goal:"転送する範囲を決め、荷物が運ばれる間の仕事と完了の扱いを確かめよう。",person:'lira',
+  endingAlt:"工房の作業員が箱を運ぶ機構に行き先を指定して台帳に戻り、隣の仲間が完了の鈴を確かめている。",
+  intro:"工房では、箱を運ぶ間にも伝票の計算を進めたいそうです。転送を任せる仕組みに送り先と長さを伝え、他の仕事と干渉しないか、届いたことがいつ分かるかを確かめましょう。",
+  lesson:"DMAでは、CPUが転送の準備をして、データの移動を装置や転送機構に任せます。CPUはその間に無関係な仕事を進められます。転送とほかの仕事が同じ道を使えば待つ場合があり、受け取った値は完了と必要な同期を確かめてから使います。",
+  scenarios:[
+   {...scenario("荷物を任せる時、何を転送の指示に入れますか？",carrierMoveCrates.request.choices,[carrierMoveCrates.request.answer],"どこからどこまで、何バイトをどちらへ運ぶかを考えます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-request"},
+   {...scenario("荷物を運んでいる間に、計算台では何ができますか？",carrierMoveCrates.time.choices,[carrierMoveCrates.time.answer],"別の道を使わない計算と、同じ道を使う操作を見ます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-time"},
+   {...scenario("指示の長さや向きが合わないと、どうなりますか？",carrierMoveCrates.check.choices,[carrierMoveCrates.check.answer],"箱に用意した容量と、指示の内容を比べます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-check"},
+   {...scenario("同じ荷物を計算台が運んだ場合とどう比べますか？",carrierMoveCrates.compare.choices,[carrierMoveCrates.compare.answer],"転送が終わる時と、他の仕事が終わる時を分けます。"),operationTrial:"fpl-workshop-let-the-carrier-move-the-crates-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

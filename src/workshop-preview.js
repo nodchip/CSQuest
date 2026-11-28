@@ -1,3 +1,4 @@
+import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
 import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
 import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
@@ -5347,6 +5348,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-the-carrier-move-the-crates-request":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送の元、先、範囲、方向を選ぶ",success:"使ってよい範囲に転送を設定できました。",run:carrierMoveCrates.request.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-carrier-move-the-crates-time":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送と計算を重ね、競合を避ける",success:"二つの仕事を進める場所が決まりました。",run:carrierMoveCrates.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-carrier-move-the-crates-check":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送を始めてよい条件を確認する",success:"間違った指示で別の場所を書き換えずにすみました。",run:carrierMoveCrates.check.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-carrier-move-the-crates-compare":{button:'workshop-let-the-carrier-move-the-crates-trial',label:"転送の完了と、その間の仕事を比べる",success:"工房で荷物を受け取り、計算も進められました。",run:carrierMoveCrates.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-every-cart-a-turn-at-the-crossing-compete":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"固定優先と巡回順を比べる",success:"二つの決め方で通れる荷車が変わると分かりました。",run:cartTurnAtCrossing.compete.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-every-cart-a-turn-at-the-crossing-stall":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"受け渡しが成立するまで順を保つ",success:"荷車を通してから、次の順に進めました。",run:cartTurnAtCrossing.stall.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-every-cart-a-turn-at-the-crossing-wait":{button:'workshop-give-every-cart-a-turn-at-the-crossing-trial',label:"順と待ち時間を区別する",success:"道が止まった時の待ちも考えられました。",run:cartTurnAtCrossing.wait.run,draw:drawNoticeLogicTable},

@@ -16,7 +16,7 @@
 | 5 | CS Core | バスの基礎 | 部分 | 454・819・132で受渡し、調停、DMAの固定例。一般のバス規格や実装は未評価。 |
 | 5a | CS Core | バスのプロトコル | 検証済み | アドレス、データ、制御を区別し、AXIの5チャネルの方向と完了、I²Cで共有する線、USB・PCIeの接続を比較。 |
 | 5b | CS Core | バス調停 | 検証済み | 三装置の固定優先と巡回、許可と受取の違い、止まった刻と飢餓、実効待ち時間を比較。 |
-| 5c | CS Core | DMA | 部分 | 132 で転送と CPU の別作業の重なりを比較。バス競合と実装は未評価。 |
+| 5c | CS Core | DMA | 検証済み | 転送の設定、方向・範囲、別機構による読書き、CPUの重なり、バス競合、完了と同期を比較。 |
 
 ## 例示学習成果
 
@@ -49,3 +49,5 @@
 操作、検証、評価の範囲は[装置をつなぐ道ごとに、受け渡しの決まりを選ぶ](workshop-choose-the-right-road-for-each-device-audit.md)を参照。
 
 操作、検証、評価の範囲は[一本の道で、次に通る荷車を決める](workshop-give-every-cart-a-turn-at-the-crossing-audit.md)を参照。
+
+操作、検証、評価の範囲は[荷物を任せ、計算台は別の仕事を進める](workshop-let-the-carrier-move-the-crates-audit.md)を参照。
