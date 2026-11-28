@@ -1,3 +1,4 @@
+import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
 import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
 import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
 import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
@@ -13869,6 +13870,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("規則に沿うため、事故の前に何を決めておきますか？",reportingRuleControls.observe.choices,[reportingRuleControls.observe.answer],"担当と記録"),operationTrial:"fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-observe"},
    {...scenario("保護措置の例外に当たらず、個人データ1,500人分の漏えいを確認しました。内部に記録するだけなら何が問題ですか？",reportingRuleControls.review.choices,[reportingRuleControls.review.answer],"条件が判明した報告対象例"),operationTrial:"fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-review"},
+  ]},
+ 'workshop-report-a-harbor-archive-weakness-within-the-agreed-scope':{region:'workshop',title:"気づいた名簿の問題を、取り決めた範囲で港の係に伝えよう",goal:"許可の範囲に従って、伝える相手と残す情報を選びます。",person:'lira',
+  endingAlt:"講習用の名簿と、運用中の名簿は別です。港の規則には、講習の資料、連絡先、すぐに止める条件が書いてあります。",
+  intro:"講習用の名簿と、運用中の名簿は別です。港の規則には、講習の資料、連絡先、すぐに止める条件が書いてあります。",
+  lesson:"職業上の倫理に沿う確認は、許可の範囲と停止条件を守り、余分な個人情報を扱わず伝えます。報告後も、修正と再確認の範囲を担当者と決めます。",
+  scenarios:[
+   {...scenario("運用中の記録が表示されたかもしれないと気づいたら、どうしますか？",authorizedDisclosure.observe.choices,[authorizedDisclosure.observe.answer],"講習の取り決め"),operationTrial:"fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-observe"},
+   {...scenario("修正したと連絡を受け、確認を頼まれたときにどうしますか？",authorizedDisclosure.review.choices,[authorizedDisclosure.review.answer],"報告後の追跡"),operationTrial:"fpl-workshop-report-a-harbor-archive-weakness-within-the-agreed-scope-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
