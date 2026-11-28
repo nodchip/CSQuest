@@ -1471,7 +1471,7 @@ FPL-SEP:トピック:Non-core:3a,FPL,FPL-SEP,トピック,Non-core,3a,構文と�
 FPL-SEP:トピック:Non-core:3b,FPL,FPL-SEP,トピック,Non-core,3b,文化差,検証済み,同じ日と数を二地域で表示し、月日、小数点、通貨単位と換算を区別する。,coverage-fpl-sep.md,12,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:3c,FPL,FPL-SEP,トピック,Non-core,3c,ニューロダイバーシティ,検証済み,手順の負担、読む速さ、一貫した手掛かりの異なる状況に合う設計と試験を選ぶ。,coverage-fpl-sep.md,13,原典照合結果は監査記録参照
 FPL-SEP:トピック:Non-core:4,FPL,FPL-SEP,トピック,Non-core,4,プログラミング用語の語源,検証済み,classと、古い接続仕様のmaster・slaveについて、一般の語の由来と技術で使われた意味を区別する。,coverage-fpl-sep.md,14,原典照合結果は監査記録参照
-FPL-SEP:トピック:Non-core:5,FPL,FPL-SEP,トピック,Non-core,5,複数言語を支える UTF,部分,93の UTF-8 の固定例と350の翻訳選択。Unicode 全般や多言語対応の実装は未評価。,coverage-fpl-sep.md,15,原典照合結果は監査記録参照
+FPL-SEP:トピック:Non-core:5,FPL,FPL-SEP,トピック,Non-core,5,複数言語を支える UTF,検証済み,UTF-8で複数言語の記録を保ち、バイト・コードポイント・書記素の違い、形式エラー、正規化と表示の条件を調べる。,coverage-fpl-sep.md,15,原典照合結果は監査記録参照
 FPL-SEP:学習成果:Non-core:1,FPL,FPL-SEP,学習成果,Non-core,1,包摂的で不快感を与えない言語を意識して設計,ゲーム内の代替評価を検証済み,役割に合う名前を選ぶ。複数の利用者や言語で意味を確認し、以前の記録を同じ役割として読み取る。,coverage-fpl-sep.md,21,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:1,FPL,FPL-Syntax,トピック,Non-core,1,正規文法と文脈自由文法,検証済み,()の繰返しに対応する右線形文法と、内側にSを置く文脈自由文法を括弧列で比較する。,coverage-fpl-syntax.md,9,原典照合結果は監査記録参照
 FPL-Syntax:トピック:Non-core:2,FPL,FPL-Syntax,トピック,Non-core,2,仕様に基づく走査と構文解析,検証済み,正規表現の字句規則と、許容するトークン列または括弧の構文規則を別に適用する。,coverage-fpl-syntax.md,10,原典照合結果は監査記録参照

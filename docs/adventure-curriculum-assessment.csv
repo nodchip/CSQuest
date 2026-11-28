@@ -2012,3 +2012,4 @@ FPL-SEP:トピック:Non-core:3b,workshop-readable-structure-and-formats,検証�
 FPL-SEP:トピック:Non-core:3c,workshop-readable-structure-and-formats,検証済み,手順の負担、読む速さ、一貫した手掛かりの異なる状況に合う設計と試験を選ぶ。,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,実装時の教材照合
 FPL-SEP:トピック:Non-core:4,workshop-names-and-roles,検証済み,classと、古い接続仕様のmaster・slaveについて、一般の語の由来と技術で使われた意味を区別する。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合
 FPL-SEP:学習成果:Non-core:1,workshop-names-and-roles,検証済み,役割に合う名前を選ぶ。複数の利用者や言語で意味を確認し、以前の記録を同じ役割として読み取る。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合
+FPL-SEP:トピック:Non-core:5,workshop-letters-in-shared-records,検証済み,UTF-8で複数言語の記録を保ち、バイト・コードポイント・書記素の違い、形式エラー、正規化と表示の条件を調べる。,docs/workshop-letters-in-shared-records-audit.md,tests/workshop-letters-in-shared-records.test.js,実装時の教材照合

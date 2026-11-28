@@ -1,3 +1,4 @@
+import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
@@ -5569,6 +5570,16 @@ export const newEntrances={
    {...scenario("更新する側と写しを持つ側、機器に指示する側では、どんな名前を選びますか？",workshopNamesAndRolesTrials.names.choices,[workshopNamesAndRolesTrials.names.answer],"実際に行うことが名前から分かるようにします。"),operationTrial:"fpl-workshop-names-and-roles-names"},
    {...scenario("昔の名前が保存されている記録も使います。どのように移行しますか？",workshopNamesAndRolesTrials.compatibility.choices,[workshopNamesAndRolesTrials.compatibility.answer],"古い名前を読んだ時と、新しい記録を書く時を分けます。"),operationTrial:"fpl-workshop-names-and-roles-compatibility"},
    {...scenario("新しい名前を決めたら、どのような人や場面で試しますか？",workshopNamesAndRolesTrials.inclusive.choices,[workshopNamesAndRolesTrials.inclusive.answer],"関係する人、説明を翻訳する場合、以前の記録を考えます。"),operationTrial:"fpl-workshop-names-and-roles-inclusive"},
+  ]},
+ 'workshop-letters-in-shared-records':{region:'workshop',title:"違う言葉の名前を、同じ台帳に残す",goal:"複数の言葉を保存し、読み直しと長さの違いを確かめよう。",person:'lira',
+  endingAlt:"見習いが異なる文字の札を一つの台帳に記し、符号を表す玉を比べる。",
+  intro:"旅人の名前には、いろいろな言葉の文字や記号があります。名前を決めたまま保存して読み直し、同じように見える並びや、数える単位の違いも調べましょう。",
+  lesson:"UTF-8は多くの言葉の文字を同じ仕組みで保存できます。バイト数、Unicodeのコードポイントの数、読む人が一つと見るまとまりの数は違う場合があります。名前を照合する方法、表示する方法も合わせて確かめます。",
+  scenarios:[
+   {...scenario("記録で使う長さは、いつも画面に見える文字数と同じですか？",workshopLettersInSharedRecordsTrials.measurements.choices,[workshopLettersInSharedRecordsTrials.measurements.answer],"保存する量、文字を表す符号、読めるまとまりを分けます。"),operationTrial:"fpl-workshop-letters-in-shared-records-measurements"},
+   {...scenario("他の言葉の名前を保存し、読み直すには何を合わせますか？",workshopLettersInSharedRecordsTrials.transport.choices,[workshopLettersInSharedRecordsTrials.transport.answer],"同じ符号化を使い、形式が合わない場合も確認します。"),operationTrial:"fpl-workshop-letters-in-shared-records-transport"},
+   {...scenario("同じように見える名前の並びが違います。どう照合しますか？",workshopLettersInSharedRecordsTrials.equality.choices,[workshopLettersInSharedRecordsTrials.equality.answer],"記録の並びと、同じ名前として扱う仕様を分けます。"),operationTrial:"fpl-workshop-letters-in-shared-records-equality"},
+   {...scenario("複数の言語を使えるか調べます。読み直しのほかに何を試しますか？",workshopLettersInSharedRecordsTrials.support.choices,[workshopLettersInSharedRecordsTrials.support.answer],"見え方、読む方法、入力に使える長さも考えます。"),operationTrial:"fpl-workshop-letters-in-shared-records-support"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

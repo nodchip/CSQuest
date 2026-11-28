@@ -1,3 +1,4 @@
+import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
@@ -5200,6 +5201,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-letters-in-shared-records-measurements":{button:'workshop-letters-in-shared-records-trial',label:"文字を数える三つの単位を比べる",success:"文字によって三つの数が違うことを確認できました。",run:workshopLettersInSharedRecordsTrials.measurements.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-letters-in-shared-records-transport":{button:'workshop-letters-in-shared-records-trial',label:"複数の文字を同じ方式で保存する",success:"名前を保って読み直せました。",run:workshopLettersInSharedRecordsTrials.transport.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-letters-in-shared-records-equality":{button:'workshop-letters-in-shared-records-trial',label:"元の記録と正規化した名前を比べる",success:"照合するための処理を選べました。",run:workshopLettersInSharedRecordsTrials.equality.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-letters-in-shared-records-support":{button:'workshop-letters-in-shared-records-trial',label:"違う言葉での保存・表示・照合を調べる",success:"同じ台帳を使える条件が分かりました。",run:workshopLettersInSharedRecordsTrials.support.run,draw:drawNoticeLogicTable},
  "fpl-workshop-names-and-roles-history":{button:'workshop-names-and-roles-trial',label:"用語の由来と技術の意味を照合する",success:"歴史を調べ、古い資料で指していた意味が分かりました。",run:workshopNamesAndRolesTrials.history.run,draw:drawNoticeLogicTable},
  "fpl-workshop-names-and-roles-names":{button:'workshop-names-and-roles-trial',label:"実際の役割が分かる名前を選ぶ",success:"二つの場面で違う役割を表せました。",run:workshopNamesAndRolesTrials.names.run,draw:drawNoticeLogicTable},
  "fpl-workshop-names-and-roles-compatibility":{button:'workshop-names-and-roles-trial',label:"前の記録と新しい名前を対応付ける",success:"役割を保って新しい名前に移せました。",run:workshopNamesAndRolesTrials.compatibility.run,draw:drawNoticeLogicTable},
