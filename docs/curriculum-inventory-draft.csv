@@ -2606,7 +2606,7 @@ PDC-Algorithms:トピック:CS Core:1a,PDC,PDC-Algorithms,トピック,CS Core,1
 PDC-Algorithms:トピック:CS Core:1b,PDC,PDC-Algorithms,トピック,CS Core,1b,チャネル・ソケット・RPC の送受信,検証済み,手続きによる送付、到着に反応する受け取りと活動、依頼と結果のIDを比較。,coverage-pdc-algorithms.md,10,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:CS Core:1c,PDC,PDC-Algorithms,トピック,CS Core,1c,ロック・バリア等による競合防止と進行,検証済み,共有の値を読む段階と書く段階、二回のバリア、更新の重なりを扱う。,coverage-pdc-algorithms.md,11,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:CS Core:2,PDC,PDC-Algorithms,トピック,CS Core,2,実行主体・通信・用途・目的の領域別比較,検証済み,六方式の実行主体・データと接続・待機条件を比較し、同じデータに計算する用途を選ぶ。,coverage-pdc-algorithms.md,12,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3a,線形代数・数値精度と応用,部分,443で２×２行列積、444で加算順の丸めを操作。一般の精度・安定性やデータ分析・機械学習への並列実装は未評価。,coverage-pdc-algorithms.md,13,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3a,PDC,PDC-Algorithms,トピック,KA Core,3a,線形代数・数値精度と応用,検証済み,行列積で独立する出力欄、浮動小数点の加算順と精度、並列の検算を比較する。,coverage-pdc-algorithms.md,13,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3b,PDC,PDC-Algorithms,トピック,KA Core,3b,データ処理・整列・探索・並行データ構造,部分,446で２〜６要素の並列整列、285で累積和を操作。一般の探索・検索、並行データ構造や実並列実行は未評価。,coverage-pdc-algorithms.md,14,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3c,PDC,PDC-Algorithms,トピック,KA Core,3c,グラフ・探索・組合せ,部分,445で６地点の無向グラフの幅優先探索を操作。辺単位の並列化、枝刈り、投機、一般のグラフ分析や実装は未評価。,coverage-pdc-algorithms.md,15,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3d,モデル化・シミュレーション,部分,447で５×５盤面の２領域と境界共有を比較。微分方程式、乱数、多体問題、遺伝的アルゴリズムの並列実装は未評価。,coverage-pdc-algorithms.md,16,原典照合結果は監査記録参照

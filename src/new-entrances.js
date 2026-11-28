@@ -1,3 +1,4 @@
+import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
@@ -8559,6 +8560,15 @@ export const newEntrances={
    {...scenario("一つの工房に、異なる三つの仕事が来ました。何を見て分け方を決めますか？",applicationDomainsAndDesigns.local.choices,[applicationDomainsAndDesigns.local.answer],"始めるきっかけと、同じ処理を使えるか見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-local"},
    {...scenario("いくつかの拠点で協力します。構成を比べるには何を調べますか？",applicationDomainsAndDesigns.larger.choices,[applicationDomainsAndDesigns.larger.answer],"管理の違い、接続や資源の増減の条件を見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-larger"},
    {...scenario("記録の持ち出しはできません。同じ計算が多い場合は何を選びますか？",applicationDomainsAndDesigns.choose.choices,[applicationDomainsAndDesigns.choose.answer],"早さ以外に、記録の所在と接続の条件を見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-choose"},
+  ]},
+ 'workshop-check-the-matrix-totals-on-more-than-one-calculator':{region:'workshop',title:"表の計算を分担し、値を失わない条件を確かめられました",goal:"表の欄を分けて計算し、足す順と丸めが結果に与える影響を調べよう。",person:'lira',
+  endingAlt:"大きな表の四つの欄を別々に確認し、計算係が数の近い結果を照合している。",
+  intro:"工房で二枚の大きな表を掛け合わせます。表の場所ごとに計算を分け、細かい数を足す順にも気をつけましょう。",
+  lesson:"行列の積は、出力の各欄を入力の対応する行と列から計算できます。結果を並行にまとめる時、浮動小数点の加算では、順が変わると丸めの結果も変わる場合があります。求める精度に合わせ、別の計算方法や上位の精度で検算します。",
+  scenarios:[
+   {...scenario("行列の積の四つの出力を、どう分けて計算しますか？",linearAlgebraPrecisionParallel.matrix.choices,[linearAlgebraPrecisionParallel.matrix.answer],"別の欄の計算と同じ入力が必要です。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-matrix"},
+   {...scenario("同じ数を異なる順に足した結果が1、2、0です。理由はどれですか？",linearAlgebraPrecisionParallel.fp.choices,[linearAlgebraPrecisionParallel.fp.answer],"大きな値に小さな値を加えたときの丸めを考えます。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-fp"},
+   {...scenario("別の装置や計算の順を使います。採用前に何を確かめますか？",linearAlgebraPrecisionParallel.plan.choices,[linearAlgebraPrecisionParallel.plan.answer],"求める誤差と、装置へデータを運ぶ費用を見ます。"),operationTrial:"fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-plan"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

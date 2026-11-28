@@ -1,3 +1,4 @@
+import {linearAlgebraPrecisionParallel} from "./workshop-check-the-matrix-totals-on-more-than-one-calculator.js";
 import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
@@ -5480,6 +5481,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-matrix":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"出力の欄ごとに独立して計算する",success:"同じ入力から四つの出力を得られました。",run:linearAlgebraPrecisionParallel.matrix.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-fp":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"値を加える順と丸めを判断する",success:"順序で答えが変わる条件を確かめられました。",run:linearAlgebraPrecisionParallel.fp.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-matrix-totals-on-more-than-one-calculator-plan":{button:'workshop-check-the-matrix-totals-on-more-than-one-calculator-trial',label:"並列化の単位と数値精度を一緒に調べる",success:"正しさと処理にかかる費用を区別できました。",run:linearAlgebraPrecisionParallel.plan.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-local":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"実行主体と用途に合う方式を選ぶ",success:"仕事の要件に合わせて割り振れました。",run:applicationDomainsAndDesigns.local.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-larger":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"管理した設備、クラウド、別拠点の連携を比べる",success:"使える条件を整理できました。",run:applicationDomainsAndDesigns.larger.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-choose":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"必要な制約を満たす構成を選ぶ",success:"工房内で試せる案を選べました。",run:applicationDomainsAndDesigns.choose.run,draw:drawNoticeLogicTable},
