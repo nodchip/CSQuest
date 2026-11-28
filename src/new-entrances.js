@@ -1,3 +1,4 @@
+import {compareFerryAccessModels} from "./workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js";
 import {assistFogAlert} from "./workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js";
 import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
 import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
@@ -13770,6 +13771,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("実際の危険を見逃す件数を減らし、誤報を20件以内に抑える案はどれですか？",assistFogAlert.observe.choices,[assistFogAlert.observe.answer],"既知の危険20件・通常80件"),operationTrial:"fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-observe"},
    {...scenario("警報が多い日が続いたら、何を調べますか？",assistFogAlert.review.choices,[assistFogAlert.review.answer],"警報は証拠の一つ"),operationTrial:"fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-review"},
+  ]},
+ 'workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands':{region:'workshop',title:"名簿を読む許可を四つの決め方で比べよう",goal:"四方式の違いを見つけ、運用と判定に必要な作業を比べます。",person:'lira',
+  endingAlt:"港の台帳を川の係へ引き継ぐことになりました。持ち主が分ける権限、中央で決めた区分、仕事の役、時間と担当地区の条件が使えます。",
+  intro:"港の台帳を川の係へ引き継ぐことになりました。持ち主が分ける権限、中央で決めた区分、仕事の役、時間と担当地区の条件が使えます。",
+  lesson:"アクセス制御は裁量、中央が定めた区分、役割、属性などを根拠にします。同じ要求を表せるかと、誰が更新し、何を毎回読み込むかを比べます。",
+  scenarios:[
+   {...scenario("名簿の持ち主でも公的な区分に反して配れない方式と、時刻や地区も調べる方式を選びます。どの組ですか？",compareFerryAccessModels.observe.choices,[compareFerryAccessModels.observe.answer],"四方式の小さな規則"),operationTrial:"fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-observe"},
+   {...scenario("この港の実装で一件を判断する負担と、方式の選び方について、何が言えますか？",compareFerryAccessModels.review.choices,[compareFerryAccessModels.review.answer],"この模型で取得する値の回数"),operationTrial:"fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

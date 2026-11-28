@@ -1,3 +1,4 @@
+import {compareFerryAccessModels} from "./workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js";
 import {assistFogAlert} from "./workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js";
 import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
 import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
@@ -6024,6 +6025,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-observe":{button:'workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-trial',label:"この判断を試す",success:"規則を誰が変えられるかと、何を根拠に判断するかを別に見ます。",run:compareFerryAccessModels.observe.run,reference:compareFerryAccessModels.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-review":{button:'workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-trial',label:"この判断を試す",success:"所属変更、例外の管理、属性の鮮度やキャッシュでも変わります。",run:compareFerryAccessModels.review.run,reference:compareFerryAccessModels.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-observe":{button:'workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-trial',label:"この判断を試す",success:"別の観測を照合すると条件の両方を満たします。通常時の警報は誤報です。",run:assistFogAlert.observe.run,reference:assistFogAlert.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-review":{button:'workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-trial',label:"この判断を試す",success:"通常の環境変化や意図的に誤らせようとする行為もあり得ます。第二の観測と確認の負担を調べます。",run:assistFogAlert.review.run,reference:assistFogAlert.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-observe":{button:'workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-trial',label:"この判断を試す",success:"決めた条件の両方を確認します。速さだけ・短い保存だけでは決まりません。",run:counterTradeoff.observe.run,reference:counterTradeoff.observe.reference,draw:drawNoticeLogicTable},
