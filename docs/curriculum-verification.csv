@@ -1439,3 +1439,5 @@ FPL-SEP:topic:non-core:3.c,workshop-readable-structure-and-formats,docs/workshop
 FPL-SEP:topic:non-core:4,workshop-names-and-roles,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,docs/workshop-names-and-roles-audit.md
 FPL-SEP:outcome:non-core:1,workshop-names-and-roles,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,docs/workshop-names-and-roles-audit.md
 FPL-SEP:topic:non-core:5,workshop-letters-in-shared-records,docs/workshop-letters-in-shared-records-audit.md,tests/workshop-letters-in-shared-records.test.js,docs/workshop-letters-in-shared-records-audit.md
+SF-Overview:topic:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,docs/workshop-parts-of-a-computer-audit.md
+SF-Overview:outcome:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,docs/workshop-parts-of-a-computer-audit.md

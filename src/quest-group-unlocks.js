@@ -64,7 +64,8 @@ const chains={
   ['formal-rules'],
   ['formal-practice'],
   ['design-principles'],
-  ['inclusive-languages']
+  ['inclusive-languages'],
+  ['computer-building-blocks']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

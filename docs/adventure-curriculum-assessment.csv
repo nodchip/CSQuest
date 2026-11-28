@@ -2013,3 +2013,5 @@ FPL-SEP:トピック:Non-core:3c,workshop-readable-structure-and-formats,検証�
 FPL-SEP:トピック:Non-core:4,workshop-names-and-roles,検証済み,classと、古い接続仕様のmaster・slaveについて、一般の語の由来と技術で使われた意味を区別する。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合
 FPL-SEP:学習成果:Non-core:1,workshop-names-and-roles,検証済み,役割に合う名前を選ぶ。複数の利用者や言語で意味を確認し、以前の記録を同じ役割として読み取る。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合
 FPL-SEP:トピック:Non-core:5,workshop-letters-in-shared-records,検証済み,UTF-8で複数言語の記録を保ち、バイト・コードポイント・書記素の違い、形式エラー、正規化と表示の条件を調べる。,docs/workshop-letters-in-shared-records-audit.md,tests/workshop-letters-in-shared-records.test.js,実装時の教材照合
+SF-Overview:トピック:CS Core:1,workshop-parts-of-a-computer,検証済み,ゲート、フリップフロップ、レジスターを区別し、命令実行でデータを運び、記憶へ戻す部品を選ぶ。,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:1,workshop-parts-of-a-computer,検証済み,部品の役割を説明する札と、リレー、真空管、記憶した命令、集積CPUの変化を結び付ける。,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,実装時の教材照合

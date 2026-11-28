@@ -1,3 +1,4 @@
+import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
@@ -5201,6 +5202,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-parts-of-a-computer-components":{button:'workshop-parts-of-a-computer-trial',label:"部品を役割に合わせる",success:"各部品をどうつなぐか説明できました。",run:workshopPartsOfAComputerTrials.components.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parts-of-a-computer-trace":{button:'workshop-parts-of-a-computer-trial',label:"データ経路と命令の順をたどる",success:"途中の値と書く場所を確認できました。",run:workshopPartsOfAComputerTrials.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parts-of-a-computer-storage":{button:'workshop-parts-of-a-computer-trial',label:"値を作る回路と値を保つ回路を比べる",success:"合図で値が変わる理由が分かりました。",run:workshopPartsOfAComputerTrials.storage.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-parts-of-a-computer-history":{button:'workshop-parts-of-a-computer-trial',label:"計算機の部品と構成の変化を照合する",success:"計算機の歴史と部品の役割をつなげられました。",run:workshopPartsOfAComputerTrials.history.run,draw:drawNoticeLogicTable},
  "fpl-workshop-letters-in-shared-records-measurements":{button:'workshop-letters-in-shared-records-trial',label:"文字を数える三つの単位を比べる",success:"文字によって三つの数が違うことを確認できました。",run:workshopLettersInSharedRecordsTrials.measurements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-letters-in-shared-records-transport":{button:'workshop-letters-in-shared-records-trial',label:"複数の文字を同じ方式で保存する",success:"名前を保って読み直せました。",run:workshopLettersInSharedRecordsTrials.transport.run,draw:drawNoticeLogicTable},
  "fpl-workshop-letters-in-shared-records-equality":{button:'workshop-letters-in-shared-records-trial',label:"元の記録と正規化した名前を比べる",success:"照合するための処理を選べました。",run:workshopLettersInSharedRecordsTrials.equality.run,draw:drawNoticeLogicTable},

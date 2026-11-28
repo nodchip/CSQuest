@@ -1,3 +1,4 @@
+import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
@@ -5580,6 +5581,16 @@ export const newEntrances={
    {...scenario("他の言葉の名前を保存し、読み直すには何を合わせますか？",workshopLettersInSharedRecordsTrials.transport.choices,[workshopLettersInSharedRecordsTrials.transport.answer],"同じ符号化を使い、形式が合わない場合も確認します。"),operationTrial:"fpl-workshop-letters-in-shared-records-transport"},
    {...scenario("同じように見える名前の並びが違います。どう照合しますか？",workshopLettersInSharedRecordsTrials.equality.choices,[workshopLettersInSharedRecordsTrials.equality.answer],"記録の並びと、同じ名前として扱う仕様を分けます。"),operationTrial:"fpl-workshop-letters-in-shared-records-equality"},
    {...scenario("複数の言語を使えるか調べます。読み直しのほかに何を試しますか？",workshopLettersInSharedRecordsTrials.support.choices,[workshopLettersInSharedRecordsTrials.support.answer],"見え方、読む方法、入力に使える長さも考えます。"),operationTrial:"fpl-workshop-letters-in-shared-records-support"},
+  ]},
+ 'workshop-parts-of-a-computer':{region:'workshop',title:"計算機の中で、数と命令がどこを通るか調べる",goal:"命令を読む、値を運ぶ、計算する、記憶に書く仕事を分けて見よう。",person:'lira',
+  endingAlt:"工房に計算の部品が接続され、係が古いリレーから集積回路までを見比べる。",
+  intro:"工房の小さな機関が、箱に入った数を読み、2を足して記録します。途中の数がどこにあり、いつ箱の値が変わるかをたどります。古い計算機では、どの部品で同じような役割を果たしたかも調べてください。",
+  lesson:"計算機のデータ経路は値を運び、演算する部品へ届けます。制御は命令から部品を動かす順を選び、記憶とレジスターは命令や値を保ちます。計算機の歴史には、信号を切り替える部品の変化と、命令を記憶に置く構成の変化が見られます。",
+  scenarios:[
+   {...scenario("計算機の部品はどんな仕事を分けて行いますか？",workshopPartsOfAComputerTrials.components.choices,[workshopPartsOfAComputerTrials.components.answer],"値を計算する、保つ、運ぶ、動く順を選ぶ役割を分けます。"),operationTrial:"fpl-workshop-parts-of-a-computer-components"},
+   {...scenario("番地12にある値3に2を足して戻します。どの時点で箱の値が変わりますか？",workshopPartsOfAComputerTrials.trace.choices,[workshopPartsOfAComputerTrials.trace.answer],"途中の数と、箱に書いた値を比べます。"),operationTrial:"fpl-workshop-parts-of-a-computer-trace"},
+   {...scenario("入力を受け取ったとき、どの部品がいつ前の値を変えますか？",workshopPartsOfAComputerTrials.storage.choices,[workshopPartsOfAComputerTrials.storage.answer],"値を計算することと、合図で値を保つことを分けます。"),operationTrial:"fpl-workshop-parts-of-a-computer-storage"},
+   {...scenario("リレー、真空管、命令を記憶する仕組み、集積回路をどう比べますか？",workshopPartsOfAComputerTrials.history.choices,[workshopPartsOfAComputerTrials.history.answer],"部品の違いと、命令をどう使うかの違いを見ます。"),operationTrial:"fpl-workshop-parts-of-a-computer-history"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
