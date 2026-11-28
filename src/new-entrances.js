@@ -1,3 +1,4 @@
+import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
 import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
 import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
@@ -7231,6 +7232,16 @@ export const newEntrances={
    {...scenario("加算で、どの制御語をどの順に読みますか？",controlCardEachStep.micro.choices,[controlCardEachStep.micro.answer],"最初の語が演算と一時保存を指定しています。"),operationTrial:"fpl-workshop-read-a-control-card-at-each-step-micro"},
    {...scenario("二つの制御器で、同じ信号が出るかどうかをどう調べますか？",controlCardEachStep.match.choices,[controlCardEachStep.match.answer],"操作を変えたときと、書き込む刻も比べます。"),operationTrial:"fpl-workshop-read-a-control-card-at-each-step-match"},
    {...scenario("新しい処理を追加した後、どんな条件を試しますか？",controlCardEachStep.change.choices,[controlCardEachStep.change.answer],"追加した命令以外で、信号が不用意に出ないか見ます。"),operationTrial:"fpl-workshop-read-a-control-card-at-each-step-change"},
+  ]},
+ 'workshop-choose-how-deep-the-calculation-line-goes':{region:'workshop',title:"計算を分ける段数で、待ち時間が変わる",goal:"段数と周期、分岐のやり直しの回数を比べ、注文に合う作業列を選ぼう。",person:'lira',
+  endingAlt:"工房の長い作業列で、職人が途中まで加工した枠を次の台へ送り、別の職人が不足した部品を待っている。",
+  intro:"工房に、もっと細かく段を分ければ速くなるという案が届きました。待たずに進む注文と、道を選び直す注文で、段の数による違いを比べましょう。",
+  lesson:"パイプラインは命令の処理をいくつかの段に分け、別々の命令が各段を同時に使えるようにします。段を増やすと周期を短くできる場合があります。分岐が確定するまでに進んだ命令の取り消しや、先の結果を待つ時間も、仕事全体の所要時間に影響します。",
+  scenarios:[
+   {...scenario("待ちがない八つの命令は、どちらが先に終わりますか？",deepCalculationLine.stages.choices,[deepCalculationLine.stages.answer],"必要な刻数と、一刻の長さを確認します。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-stages"},
+   {...scenario("分岐の予測が三回外れると、どちらが先に終わりますか？",deepCalculationLine.branch.choices,[deepCalculationLine.branch.answer],"それぞれの段で、取り消した後に増える刻を足します。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-branch"},
+   {...scenario("先の読込みを待つ仕事と、待たずにできる仕事はどれですか？",deepCalculationLine.dependency.choices,[deepCalculationLine.dependency.answer],"命令が読む値と、その値が使える時刻を見ます。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-dependency"},
+   {...scenario("工房の注文に合う作業列は、どんな例で確かめますか？",deepCalculationLine.test.choices,[deepCalculationLine.test.answer],"待ちが少ない注文と、分かれ道や読込みが多い注文を比べます。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
 import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
 import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
@@ -5351,6 +5352,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-deep-the-calculation-line-goes-stages":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"四段と六段の完了時間を比べる",success:"命令の数が同じでも終わる時刻が違うと分かりました。",run:deepCalculationLine.stages.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-deep-the-calculation-line-goes-branch":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"分岐のやり直しを時間に入れる",success:"分岐の有無で速い構成が変わることを確認しました。",run:deepCalculationLine.branch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-deep-the-calculation-line-goes-dependency":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"待ちが必要な命令と重ねられる命令を区別する",success:"結果を守りながら進める仕事を選べました。",run:deepCalculationLine.dependency.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-deep-the-calculation-line-goes-test":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"待ちと正しさを含めて作業列を選ぶ",success:"組み立てた作業列の得意な仕事を報告できました。",run:deepCalculationLine.test.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-control-card-at-each-step-build":{button:'workshop-read-a-control-card-at-each-step-trial',label:"加算器と一時保存、書込みの順を選ぶ",success:"二刻で加算の結果を出せました。",run:controlCardEachStep.build.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-control-card-at-each-step-micro":{button:'workshop-read-a-control-card-at-each-step-trial',label:"制御語の場所を選び、順に信号を出す",success:"計算台が二枚の札を読んで進めるようになりました。",run:controlCardEachStep.micro.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-control-card-at-each-step-match":{button:'workshop-read-a-control-card-at-each-step-trial',label:"固定回路と制御語の出力を比べる",success:"二つの台の計算器を同じ信号で動かせました。",run:controlCardEachStep.match.run,draw:drawNoticeLogicTable},
