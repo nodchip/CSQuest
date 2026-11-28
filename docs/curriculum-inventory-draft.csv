@@ -2895,7 +2895,7 @@ SE-Design:学習成果:Non-core:11,SE,SE-Design,学習成果,Non-core,11,最小�
 SE-Design:学習成果:Non-core:12,SE,SE-Design,学習成果,Non-core,12,異なる品質で２設計を比較,ゲーム内の代替評価を検証済み,２案の３つの品質と使用条件、未検証の影響を選ぶ,coverage-se-design.md,55,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:1,SE,SE-Formal,トピック,Non-core,1,インターフェースの形式仕様,部分,223・243で固定の契約を比較。一般の形式仕様は未評価。,coverage-se-formal.md,11,原典照合結果は監査記録参照・親子重複候補
 SE-Formal:トピック:Non-core:1a,SE,SE-Formal,トピック,Non-core,1a,事前・事後条件,検証済み,２操作の前提、前後の関係、外れた条件と不変条件を照合,coverage-se-formal.md,12,原典照合結果は監査記録参照
-SE-Formal:トピック:Non-core:1b,SE,SE-Formal,トピック,Non-core,1b,仕様の形式言語,未照合,実際の形式言語の記述と解析を要照合。,coverage-se-formal.md,13,原典照合結果は監査記録参照
+SE-Formal:トピック:Non-core:1b,SE,SE-Formal,トピック,Non-core,1b,仕様の形式言語,検証済み,TLA+の状態・遷移・不変条件と自然文の扱いを比較,coverage-se-formal.md,13,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:2,SE,SE-Formal,トピック,Non-core,2,形式手法が有用な問題領域,部分,242・244で並行動作を有限模型として探索。一般の適用は未評価。,coverage-se-formal.md,14,原典照合結果は監査記録参照・親子重複候補
 SE-Formal:トピック:Non-core:2a,SE,SE-Formal,トピック,Non-core,2a,ロックフリーとデータ競合,部分,15で固定の並行更新。ロックフリー一般は未評価。,coverage-se-formal.md,15,原典照合結果は監査記録参照
 SE-Formal:トピック:Non-core:2b,SE,SE-Formal,トピック,Non-core,2b,非同期・分散・デッドロック,部分,242で入口の封鎖と入室可能性、244で有限のデッドロックと同時再挑戦のライブロックを比較。一般の実行や実装は未評価。,coverage-se-formal.md,16,原典照合結果は監査記録参照
@@ -2907,7 +2907,7 @@ SE-Formal:トピック:Non-core:4a,SE,SE-Formal,トピック,Non-core,4a,モデ�
 SE-Formal:トピック:Non-core:4b,SE,SE-Formal,トピック,Non-core,4b,モデル探索器,部分,242で遷移規則と同時入室を満たす手順を手数上限付きで列挙。実際のモデル探索器や一般の論理式は未評価。,coverage-se-formal.md,22,原典照合結果は監査記録参照
 SE-Formal:学習成果:原典に明記なし:1,SE,SE-Formal,学習成果,原典に明記なし,1,形式仕様・解析の役割と試験との比較,部分,242・243で有限模型と試験の限界を操作。一般の比較は未評価。,coverage-se-formal.md,28,原典照合結果は監査記録参照
 SE-Formal:学習成果:原典に明記なし:2,SE,SE-Formal,学習成果,原典に明記なし,2,小規模な設計・プログラムに形式手法を適用,部分,242で与えられた有限模型を探索。仕様作成や実コード解析は未評価。,coverage-se-formal.md,29,原典照合結果は監査記録参照
-SE-Formal:学習成果:原典に明記なし:3,SE,SE-Formal,学習成果,原典に明記なし,3,形式仕様言語の利点と欠点,未照合,一般の比較と自由な説明を要照合。,coverage-se-formal.md,30,原典照合結果は監査記録参照
+SE-Formal:学習成果:原典に明記なし:3,SE,SE-Formal,学習成果,原典に明記なし,3,形式仕様言語の利点と欠点,ゲーム内の代替評価を検証済み,精密さ・機械的な検査、学習・抽象化と状態数の負担を比較,coverage-se-formal.md,30,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:1,SE,SE-Refactoring,トピック,KA Core,1,暗黙のインターフェース,検証済み,一覧の順序と公開された内容に対する使い方を比較,coverage-se-refactoring.md,9,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:2a,SE,SE-Refactoring,トピック,KA Core,2a,互換性は提供側と利用側の関係,検証済み,３つの具体的な使い手と提供形式の組合せを確認,coverage-se-refactoring.md,10,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:2b,SE,SE-Refactoring,トピック,KA Core,2b,約束と利用方法による互換性,検証済み,文書の約束と実際の期待、旧版を使う検査を選ぶ,coverage-se-refactoring.md,11,原典照合結果は監査記録参照

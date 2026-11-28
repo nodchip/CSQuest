@@ -1,3 +1,4 @@
+import {compareFormalSpecificationLanguageTradeoffs} from "./workshop-compare-natural-language-with-a-precise-reservation-model.js";
 import {formalReservationPreAndPostconditions} from "./workshop-check-preconditions-and-postconditions-for-booking-and-cancellation.js";
 import {measureAndAlertOnFailureWindows} from "./workshop-monitor-failure-windows-and-alert-only-when-the-sample-and-duration-match.js";
 import {findSharedFailureDomains} from "./workshop-find-a-shared-point-of-failure-before-counting-two-paths-as-independent.js";
@@ -13680,6 +13681,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("予約と取消で、操作してよい条件と結果はどう違いますか？",formalReservationPreAndPostconditions.observe.choices,[formalReservationPreAndPostconditions.observe.answer],"容量２で行う操作"),operationTrial:"fpl-workshop-check-preconditions-and-postconditions-for-booking-and-cancellation-observe"},
    {...scenario("二つの境界の状態からできる操作で、何が保たれますか？",formalReservationPreAndPostconditions.review.choices,[formalReservationPreAndPostconditions.review.answer],"境界の例を検査"),operationTrial:"fpl-workshop-check-preconditions-and-postconditions-for-booking-and-cancellation-review"},
+  ]},
+ 'workshop-compare-natural-language-with-a-precise-reservation-model':{region:'workshop',title:"自然な言葉の用件と、式で決めた予約の規則を比べよう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"工房は『席があれば予約できる』という言葉を使っています。形式言語の規則でどの状態と動きを調べられるか確かめます。",
+  intro:"工房は『席があれば予約できる』という言葉を使っています。形式言語の規則でどの状態と動きを調べられるか確かめます。",
+  lesson:"形式仕様言語は、状態と変化、守りたい性質を明確に記せます。入力の規則や抽象化が正しいかと、使う人の意図に合うかも調べます。表す費用と、検査できる性質・実行できる規模を考えます。",
+  scenarios:[
+   {...scenario("出発の用件と形式言語の記録は、それぞれ何を知らせますか？",compareFormalSpecificationLanguageTradeoffs.observe.choices,[compareFormalSpecificationLanguageTradeoffs.observe.answer],"二つの書き方で違うこと"),operationTrial:"fpl-workshop-compare-natural-language-with-a-precise-reservation-model-observe"},
+   {...scenario("形式言語の利点と負担を考え、どの範囲を調べますか？",compareFormalSpecificationLanguageTradeoffs.review.choices,[compareFormalSpecificationLanguageTradeoffs.review.answer],"導入前に比べる利点と費用"),operationTrial:"fpl-workshop-compare-natural-language-with-a-precise-reservation-model-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
