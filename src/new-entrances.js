@@ -1,3 +1,4 @@
+import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
 import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
@@ -7603,6 +7604,16 @@ export const newEntrances={
    {...scenario("計算結果が正しくても、どんな共用を調べますか？",quietWorkSeparateBench.layers.choices,[quietWorkSeparateBench.layers.answer],"命令の結果と、その結果を速く作る内部の仕組みを分けます。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-layers"},
    {...scenario("新版と作業場所の分離が必要で、95%が12 ms以内に終わるのはどれですか？",quietWorkSeparateBench.policy.choices,[quietWorkSeparateBench.policy.answer],"三つがそろう行を探します。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-policy"},
    {...scenario("使い始めた後も同じ保護を保つには、何を確認しますか？",quietWorkSeparateBench.evidence.choices,[quietWorkSeparateBench.evidence.answer],"更新だけでなく、設定、配置と通常の仕事も見ます。"),operationTrial:"fpl-workshop-keep-the-quiet-work-on-a-separate-bench-evidence"},
+  ]},
+ 'workshop-check-the-room-before-sending-the-key':{region:'workshop',title:"確認した仕事部屋に鍵が届きました",goal:"保護された仕事部屋が期待の状態か確かめ、条件を満たす相手だけに鍵を届けよう。",person:'lira',
+  endingAlt:"工房の仕事部屋の模型と保護された部屋を前に、独立した確認役が封の印を照合して、小さな鍵の箱を渡している。",
+  intro:"離れた工房から、保護された部屋で計算できると知らせが来ました。どんな部品を信頼するか、今動いている部屋をどんな証拠で確かめるかを決めましょう。",
+  lesson:"TEEを使う仮想マシンでは、ハードウェアが処理中のメモリを他の部分から保護します。信頼基盤には、保護を実現する機器やファームウェアと、その方針を守るために頼る部品が含まれます。構成証明の署名、今の照会、起動した構成、版、渡し先を確かめると、鍵を渡す判断に使えます。",
+  scenarios:[
+   {...scenario("どの部品と担当が、保護された部屋を信頼する条件に入りますか？",checkRoomBeforeKey.boundary.choices,[checkRoomBeforeKey.boundary.answer],"処理中の値を守る機器と、報告を確かめる役割を分けます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-boundary"},
+   {...scenario("どの報告を使って、部屋の状態を承認しますか？",checkRoomBeforeKey.report.choices,[checkRoomBeforeKey.report.answer],"発行元に加え、今回の照会への応答と部屋の条件を見ます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-report"},
+   {...scenario("報告が合った後は、どこへ鍵を届けますか？",checkRoomBeforeKey.release.choices,[checkRoomBeforeKey.release.answer],"合格した部屋を、受取先の鍵と結び付けます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-release"},
+   {...scenario("部屋を更新したり別の場所で再開したりすると、何を調べ直しますか？",checkRoomBeforeKey.life.choices,[checkRoomBeforeKey.life.answer],"場所や版に結び付いた、前の承認の条件を見ます。"),operationTrial:"fpl-workshop-check-the-room-before-sending-the-key-life"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

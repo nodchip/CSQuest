@@ -1,3 +1,4 @@
+import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
 import {quietWorkSeparateBench} from "./workshop-keep-the-quiet-work-on-a-separate-bench.js";
 import {wholeRecordBeforeMoving} from "./workshop-measure-the-whole-record-before-moving-it.js";
 import {sourceOfEachMark} from "./workshop-check-the-source-of-each-unpredictable-mark.js";
@@ -5385,6 +5386,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-room-before-sending-the-key-boundary":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"信頼基盤と管理の範囲を調べる",success:"守る部分と信頼する条件を確かめました。",run:checkRoomBeforeKey.boundary.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-room-before-sending-the-key-report":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"六つの報告を照合する",success:"期待する部屋の報告を選べました。",run:checkRoomBeforeKey.report.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-room-before-sending-the-key-release":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"証拠と送付先の手順を選ぶ",success:"合格を確認した送り先へ、記録の鍵を届けられました。",run:checkRoomBeforeKey.release.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-room-before-sending-the-key-life":{button:'workshop-check-the-room-before-sending-the-key-trial',label:"更新・移動・復元で確かめる",success:"これからも部屋を確認して使えるようになりました。",run:checkRoomBeforeKey.life.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-layers":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"計算の内側と外側で確認する",success:"異なる仕事の間で共有する資源を考えられました。",run:quietWorkSeparateBench.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-policy":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"保護の条件と締切を照合する",success:"今回の条件を同時に満たせました。",run:quietWorkSeparateBench.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-quiet-work-on-a-separate-bench-evidence":{button:'workshop-keep-the-quiet-work-on-a-separate-bench-trial',label:"工房の点検で使う証拠を選ぶ",success:"新しい装置でも保護を確認し直せるようになりました。",run:quietWorkSeparateBench.evidence.run,draw:drawNoticeLogicTable},
