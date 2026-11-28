@@ -319,7 +319,7 @@ AI-Planning:トピック:Non-core:5,AI,AI-Planning,トピック,Non-core,5,計�
 AI-Planning:トピック:Non-core:6,AI,AI-Planning,トピック,Non-core,6,階層的計画,検証済み,配達の抽象タスクを分解し、在庫と通れる道で別の方法を選び、実行できる操作と干渉を確認する。,coverage-ai-planning.md,14,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:7,AI,AI-Planning,トピック,Non-core,7,計画言語と表現,部分,依頼544で札と PDDL の固定断片から初期状態・目標・前提・効果の意味を確認。言語全体や計画器の利用は未評価。,coverage-ai-planning.md,15,原典照合結果は監査記録参照・親子重複候補
 AI-Planning:トピック:Non-core:7a,AI,AI-Planning,トピック,Non-core,7a,PDDL,検証済み,固定の領域と問題の記述で述語、前提、効果、初期状態、目標を区別する。,coverage-ai-planning.md,16,原典照合結果は監査記録参照
-AI-Planning:トピック:Non-core:8,AI,AI-Planning,トピック,Non-core,8,複数エージェントの計画,部分,依頼548で２人の地点と向かい合う移動の衝突を避ける。一般の多人数・資源競合は未評価。,coverage-ai-planning.md,17,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:8,AI,AI-Planning,トピック,Non-core,8,複数エージェントの計画,検証済み,二台の共同の状態と待機を使い、同時の頂点衝突と逆向きの辺衝突を検査する。,coverage-ai-planning.md,17,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:9,AI,AI-Planning,トピック,Non-core,9,MDP に基づく計画,部分,依頼547で既知の確率と報酬に対し残り１・２回の選択を比較。一般の MDP や無限期間は未評価。,coverage-ai-planning.md,18,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:10,AI,AI-Planning,トピック,Non-core,10,計画・実行・動的な再計画の接続,部分,依頼546で橋の観測後に経路を選び直し、797で旅の途中に２回の変化へ対応。観測誤りや一般の動的環境は未評価。,coverage-ai-planning.md,19,原典照合結果は監査記録参照・親子重複候補
 AI-Planning:トピック:Non-core:10a,AI,AI-Planning,トピック,Non-core,10a,条件付き計画,部分,依頼546で通行可否に応じた２分岐を事前に決める。一般の観測と分岐は未評価。,coverage-ai-planning.md,20,原典照合結果は監査記録参照

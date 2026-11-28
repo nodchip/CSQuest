@@ -1,3 +1,4 @@
+import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
 import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
 import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
 import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
@@ -9813,6 +9814,15 @@ export const newEntrances={
    {...scenario("大きい配達の仕事から、実行できる手を得るにはどう分けますか？",hierarchicalDeliveryTaskCases.decompose.choices,[hierarchicalDeliveryTaskCases.decompose.answer],"「村に届ける」を、三つの仕事に分ける"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-decompose"},
    {...scenario("品がなく、橋も閉じている場合、どの部品を選び直しますか？",hierarchicalDeliveryTaskCases.methods.choices,[hierarchicalDeliveryTaskCases.methods.answer],"荷がないときと、橋が閉じたときを見分ける"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-methods"},
    {...scenario("使える計画を見つけるには、階層のどの条件を確かめますか？",hierarchicalDeliveryTaskCases.limits.choices,[hierarchicalDeliveryTaskCases.limits.answer],"どんな作業の分け方を用意したかを確かめる"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-limits"},
+  ]},
+ 'workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses':{region:'workshop',title:"橋と待避場所を使い、二台の荷車を通せました",goal:"同じ場所と同じ道の衝突を見つけ、待つ場所と通る順を二台分選びましょう。",person:'lira',
+  endingAlt:"狭い橋の両端で、案内係が色の旗を上げて荷車が渡る順を伝えています。",
+  intro:"西と東の荷車が入れ替わる必要があります。狭い道では同じ場所に重ならず、同じ道を逆向きに同時に使えません。橋の横に、一台を置ける待避場所があります。",
+  lesson:"複数の主体が使う道は、各時刻の場所と、その間に通る辺を合わせて調べます。待機と待避を含めて計画すると、一台ずつでは見つけられない組み合わせで目的地へ行けます。",
+  scenarios:[
+   {...scenario("二台とも橋の中央へ向かうとき、どう順番を決めますか？",twoCartJointPlanCases.vertex.choices,[twoCartJointPlanCases.vertex.answer],"二台の荷車が狭い橋の中央Cに向かう"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-vertex"},
+   {...scenario("同じ道で西と中央を同時に入れ替えられますか？",twoCartJointPlanCases.edge.choices,[twoCartJointPlanCases.edge.answer],"西Wと中央Cを結ぶ一本の道で、同時にすれ違う"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-edge"},
+   {...scenario("待避場所を使う計画で、二台はどの時刻にどこを使いますか？",twoCartJointPlanCases.joint.choices,[twoCartJointPlanCases.joint.answer],"中央の横に待避場所Sがある"),operationTrial:"fpl-workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses-joint"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
