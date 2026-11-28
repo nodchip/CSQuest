@@ -1,3 +1,4 @@
+import {extractSharedRuleWithoutChangingPublicBehavior} from "./workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results.js";
 import {relationalCompatibilityOfReservationClients} from "./workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it.js";
 import {implicitOrderingContractAndRisks} from "./workshop-find-an-undocumented-ordering-assumption-before-changing-a-list.js";
 import {verifyDocumentationAndInstructionalArtifacts} from "./workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it.js";
@@ -13536,6 +13537,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの変更は、三つの道具にそれぞれどう影響しますか？",relationalCompatibilityOfReservationClients.observe.choices,[relationalCompatibilityOfReservationClients.observe.answer],"公開した約束と三つの利用方法"),operationTrial:"fpl-workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it-observe"},
    {...scenario("変更の前に確認する契約と使い方をどう決めますか？",relationalCompatibilityOfReservationClients.review.choices,[relationalCompatibilityOfReservationClients.review.answer],"支える範囲を決める"),operationTrial:"fpl-workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it-review"},
+  ]},
+ 'workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results':{region:'workshop',title:"二つの窓口が持つ同じ規則をまとめ、別々の料金はそのまま確かめよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"木札を受け付ける二つの窓口は、個数の条件が同じで、料金は違います。条件を書き直しても使う人の結果は変えません。",
+  intro:"木札を受け付ける二つの窓口は、個数の条件が同じで、料金は違います。条件を書き直しても使う人の結果は変えません。",
+  lesson:"リファクタリングでは外からの動作を保ちながら、重複の除去、関数の抽出や名前の整理を行います。共有する条件と違う仕様を区別し、入力・返事・状態・副作用を修正前後で確かめます。",
+  scenarios:[
+   {...scenario("同じところをまとめるなら、利用者とのどの約束を残しますか？",extractSharedRuleWithoutChangingPublicBehavior.observe.choices,[extractSharedRuleWithoutChangingPublicBehavior.observe.answer],"二つの窓口の動き"),operationTrial:"fpl-workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results-observe"},
+   {...scenario("修正の前後で、どんな入力と結果を比べますか？",extractSharedRuleWithoutChangingPublicBehavior.review.choices,[extractSharedRuleWithoutChangingPublicBehavior.review.answer],"実Nodeで確認した条件"),operationTrial:"fpl-workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2911,7 +2911,7 @@ SE-Formal:学習成果:原典に明記なし:3,SE,SE-Formal,学習成果,原典�
 SE-Refactoring:トピック:KA Core:1,SE,SE-Refactoring,トピック,KA Core,1,暗黙のインターフェース,検証済み,一覧の順序と公開された内容に対する使い方を比較,coverage-se-refactoring.md,9,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:2a,SE,SE-Refactoring,トピック,KA Core,2a,互換性は提供側と利用側の関係,検証済み,３つの具体的な使い手と提供形式の組合せを確認,coverage-se-refactoring.md,10,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:2b,SE,SE-Refactoring,トピック,KA Core,2b,約束と利用方法による互換性,検証済み,文書の約束と実際の期待、旧版を使う検査を選ぶ,coverage-se-refactoring.md,11,原典照合結果は監査記録参照
-SE-Refactoring:トピック:KA Core:3a,SE,SE-Refactoring,トピック,KA Core,3a,リファクタリングの型,部分,235で条件の共通化を操作。実コードの変更は未評価。,coverage-se-refactoring.md,12,原典照合結果は監査記録参照
+SE-Refactoring:トピック:KA Core:3a,SE,SE-Refactoring,トピック,KA Core,3a,リファクタリングの型,検証済み,共通の検査を抽出し、窓口ごとの料金・拒否を保つ,coverage-se-refactoring.md,12,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:3b,SE,SE-Refactoring,トピック,KA Core,3b,IDE の整理機能,未照合,実 IDE の機能は未評価。,coverage-se-refactoring.md,13,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:3c,SE,SE-Refactoring,トピック,KA Core,3c,静的解析による改善,未照合,実ツールによる検出と変更は未評価。,coverage-se-refactoring.md,14,原典照合結果は監査記録参照
 SE-Refactoring:トピック:KA Core:3d,SE,SE-Refactoring,トピック,KA Core,3d,技術的負債と整理,未照合,負債の評価と長期の費用を要照合。,coverage-se-refactoring.md,15,原典照合結果は監査記録参照
@@ -2923,7 +2923,7 @@ SE-Refactoring:トピック:Non-core:5c,SE,SE-Refactoring,トピック,Non-core,
 SE-Refactoring:学習成果:KA Core:1,SE,SE-Refactoring,学習成果,KA Core,1,明示・暗黙の振る舞いとリスクを特定,ゲーム内の代替評価を検証済み,番号と時刻、暗黙の先頭への依存と変更時の影響を選ぶ,coverage-se-refactoring.md,26,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:2,SE,SE-Refactoring,学習成果,KA Core,2,静的解析や設計原則から改善箇所を特定,部分,依頼680で２受付に重複した数量確認を比較し、異なる配達料を保持しながら共有する固定例。実際の静的解析や一般のコード調査は未対応,coverage-se-refactoring.md,27,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:3,SE,SE-Refactoring,学習成果,KA Core,3,支持する利用方法を踏まえた後方互換性の判断,ゲーム内の代替評価を検証済み,番号参照・厳密読み・先頭依存に対し変更影響と支える範囲を判断,coverage-se-refactoring.md,28,原典照合結果は監査記録参照
-SE-Refactoring:学習成果:KA Core:4,SE,SE-Refactoring,学習成果,KA Core,4,既存利用者への影響を抑えた実装のリファクタリング,部分,依頼235で共通条件への参照先を変更し、６試験で比較する固定例。実際の実装の変更は未評価,coverage-se-refactoring.md,29,原典照合結果は監査記録参照
+SE-Refactoring:学習成果:KA Core:4,SE,SE-Refactoring,学習成果,KA Core,4,既存利用者への影響を抑えた実装のリファクタリング,ゲーム内の代替評価を検証済み,実Nodeの42固定ケースで前後の受付、料金、残りを照合,coverage-se-refactoring.md,29,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:5,SE,SE-Refactoring,学習成果,KA Core,5,バージョン付け方針に照らした変更の安全性,部分,依頼236で互換性の性質が所与の３変更と番号を比較。実際の互換性分析や一般の方針は未評価,coverage-se-refactoring.md,30,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:Non-core:6,SE,SE-Refactoring,学習成果,Non-core,6,API の既定動作を安全に変える複数段階の計画,部分,依頼237で既定数変更に伴う窓口併存・利用者の移行・旧窓口の閉鎖を操作。実際の計画や未知の利用者の発見は未評価,coverage-se-refactoring.md,31,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:1,SE,SE-Reliability,トピック,KA Core,1,故障確率・平均故障間隔と欠陥,部分,108で稼働記録、241で故障確率の固定例。一般の分析は未評価。,coverage-se-reliability.md,9,原典照合結果は監査記録参照
