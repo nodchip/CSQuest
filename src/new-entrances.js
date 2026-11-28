@@ -1,3 +1,4 @@
+import {estimateReliabilityWithMultipleModels} from "./workshop-estimate-reliability-with-observed-rates-and-two-probability-models.js";
 import {failureBudgetAndFaultPrevention} from "./workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors.js";
 import {lifecycleDefectPreventionAndRemoval} from "./workshop-reduce-defects-through-requirements-review-tests-and-operational-feedback.js";
 import {reliabilityTargetsByServicePurpose} from "./workshop-set-reliability-requirements-for-a-souvenir-display-and-route-information.js";
@@ -13626,6 +13627,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("成功目標から決まる失敗枠と、開通を誤って知らせる条件はどう違いますか？",failureBudgetAndFaultPrevention.observe.choices,[failureBudgetAndFaultPrevention.observe.answer],"固定の１万件と成功の目標"),operationTrial:"fpl-workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors-observe"},
    {...scenario("故障時の振る舞いと誤りの予防を、どう一緒に確かめますか？",failureBudgetAndFaultPrevention.review.choices,[failureBudgetAndFaultPrevention.review.answer],"故障が起きたときの仕組み"),operationTrial:"fpl-workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors-review"},
+  ]},
+ 'workshop-estimate-reliability-with-observed-rates-and-two-probability-models':{region:'workshop',title:"観察の割合と、故障を仮定して計算した確率を比べよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房は道具の成功を記録しました。一定時間で故障しない確率や、二つの道具を組み合わせた場合の確率も、仮定を置いて考えます。",
+  intro:"工房は道具の成功を記録しました。一定時間で故障しない確率や、二つの道具を組み合わせた場合の確率も、仮定を置いて考えます。",
+  lesson:"信頼性は観察した成功や、時間と故障率のモデル、構成した部分の成功条件から推定できます。測る量と仮定を示し、直列・並列や共通の故障を区別して、数値の使える範囲を考えます。",
+  scenarios:[
+   {...scenario("観察、時間のモデル、二つの構成で何を比べていますか？",estimateReliabilityWithMultipleModels.observe.choices,[estimateReliabilityWithMultipleModels.observe.answer],"意味の違う三つの数量"),operationTrial:"fpl-workshop-estimate-reliability-with-observed-rates-and-two-probability-models-observe"},
+   {...scenario("二つの道具が必要な構成では、モデルのどんな前提を調べますか？",estimateReliabilityWithMultipleModels.review.choices,[estimateReliabilityWithMultipleModels.review.answer],"二つの道具の確率"),operationTrial:"fpl-workshop-estimate-reliability-with-observed-rates-and-two-probability-models-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2932,7 +2932,7 @@ SE-Reliability:トピック:KA Core:3,SE,SE-Reliability,トピック,KA Core,3,�
 SE-Reliability:トピック:KA Core:4,SE,SE-Reliability,トピック,KA Core,4,ソフトウェア・システムの故障時の振る舞い,検証済み,確認できない状態、代替、復旧と条件を判断,coverage-se-reliability.md,12,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:5,SE,SE-Reliability,トピック,KA Core,5,欠陥の混入・除去のサイクル,検証済み,要件→実装→運用の混入、検出、修正、回帰を追う,coverage-se-reliability.md,13,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:6,SE,SE-Reliability,トピック,KA Core,6,失敗枠と無誤りを目指す方式,検証済み,成功率と10件の枠、重大な誤りを防ぐ設計・検証を区別,coverage-se-reliability.md,14,原典照合結果は監査記録参照
-SE-Reliability:トピック:Non-core:7,SE,SE-Reliability,トピック,Non-core,7,信頼性モデル,部分,241で独立と完全連動の有限模型。一般のモデルは未評価。,coverage-se-reliability.md,15,原典照合結果は監査記録参照
+SE-Reliability:トピック:Non-core:7,SE,SE-Reliability,トピック,Non-core,7,信頼性モデル,検証済み,一定の故障率と直列・並列、独立性のモデルを比較,coverage-se-reliability.md,15,原典照合結果は監査記録参照
 SE-Reliability:トピック:Non-core:8-本体,SE,SE-Reliability,トピック,Non-core,8-本体,障害許容の技法とモデル,部分,238・240で冗長化と多数決の固定例。実設計は未評価。,coverage-se-reliability.md,16,原典照合結果は監査記録参照・番号を要確認
 SE-Reliability:トピック:Non-core:8a,SE,SE-Reliability,トピック,Non-core,8a,文脈ごとの障害許容,未照合,用途ごとの許容条件の比較を要照合。,coverage-se-reliability.md,17,原典照合結果は監査記録参照
 SE-Reliability:トピック:Non-core:9,SE,SE-Reliability,トピック,Non-core,9,レビュー・試験・モデル検査,部分,23・242で有限試験と状態探索。実開発での実践は未評価。,coverage-se-reliability.md,18,原典照合結果は監査記録参照
@@ -2941,7 +2941,7 @@ SE-Reliability:トピック:Non-core:11,SE,SE-Reliability,トピック,Non-core,
 SE-Reliability:学習成果:KA Core:1,SE,SE-Reliability,学習成果,KA Core,1,必要な信頼性の決定,ゲーム内の代替評価を検証済み,害の違いと試す条件を見て、確認すべき目標と代替を選択,coverage-se-reliability.md,26,原典照合結果は監査記録参照
 SE-Reliability:学習成果:KA Core:2,SE,SE-Reliability,学習成果,KA Core,2,高信頼性の達成の困難,ゲーム内の代替評価を検証済み,不明な故障、有限の証拠、予防と運用の組合せを選ぶ,coverage-se-reliability.md,27,原典照合結果は監査記録参照
 SE-Reliability:学習成果:KA Core:3,SE,SE-Reliability,学習成果,KA Core,3,各段階での欠陥抑制,ゲーム内の代替評価を検証済み,段階ごとの対策と、見つかった条件を試験へ戻す判断,coverage-se-reliability.md,28,原典照合結果は監査記録参照
-SE-Reliability:学習成果:Non-core:4,SE,SE-Reliability,学習成果,Non-core,4,複数の方法による信頼性推定,未照合,複数の数値推定手法を要照合。,coverage-se-reliability.md,29,原典照合結果は監査記録参照
+SE-Reliability:学習成果:Non-core:4,SE,SE-Reliability,学習成果,Non-core,4,複数の方法による信頼性推定,ゲーム内の代替評価を検証済み,観測の0.99、時間の0.9802、独立な構成の２計算を照合,coverage-se-reliability.md,29,原典照合結果は監査記録参照
 SE-Reliability:学習成果:Non-core:5,SE,SE-Reliability,学習成果,Non-core,5,指定の信頼性を達成する構成,部分,238で固定の障害条件に対応する構成を選択。数値要件の保証は未評価。,coverage-se-reliability.md,30,原典照合結果は監査記録参照
 SE-Reliability:学習成果:Non-core:6,SE,SE-Reliability,学習成果,Non-core,6,冗長化による障害許容,部分,238・240で二系統と多数決の固定例。一般の設計は未評価。,coverage-se-reliability.md,31,原典照合結果は監査記録参照
 SE-Reliability:学習成果:Non-core:7,SE,SE-Reliability,学習成果,Non-core,7,単一障害点の特定,部分,238で共通配電盤と別経路を比較。実システムは未評価。,coverage-se-reliability.md,32,原典照合結果は監査記録参照
