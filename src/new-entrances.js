@@ -1,3 +1,4 @@
+import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
 import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
@@ -9640,6 +9641,15 @@ export const newEntrances={
    {...scenario("同じ峠を使う案内人たちについて、どの状態を共有しますか？",relationalMountainWeatherCases.relation.choices,[relationalMountainWeatherCases.relation.answer],"二人の案内人が、同じ峠を通るか別の峠を通る"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-relation"},
    {...scenario("二人が同じ峠を使う場合と別の峠を使う場合で、どんなことが変わりますか？",relationalMountainWeatherCases.numbers.choices,[relationalMountainWeatherCases.numbers.answer],"雨の割合は3/10。遅れる割合は雨なら8/10、晴れなら1/10"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-numbers"},
    {...scenario("人と峠、二つの灯り、日ごとの潮で、どんな確率の表現を選びますか？",relationalMountainWeatherCases.design.choices,[relationalMountainWeatherCases.design.answer],"新しい案内人、灯りの記録、数日の潮を表す"),operationTrial:"fpl-workshop-share-one-mountain-weather-record-between-the-travelers-design"},
+  ]},
+ 'workshop-read-the-second-bell-to-reconsider-the-first-days-fog':{region:'workshop',title:"今日の鐘から、昨日と今日の霧を推定できました",goal:"隠れた天気、鐘の観測、時間の変化を表し、現在と過去の推定を選びましょう。",person:'lira',
+  endingAlt:"渡し場の係が翌朝の霧を窓から確かめ、鐘が鳴った日の記録を見直しています。",
+  intro:"渡し場の係は、実際の霧を見られない時間にも鐘の報告を受けられます。昨日と今日の鐘から今の霧を推定し、昨日の霧も見直します。",
+  lesson:"隠れマルコフモデルは、時刻ごとの隠れた状態と、それを基に生じる観測を分けます。予測と観測による更新で現在の状態を推定し、後の観測を使うと過去も見直せます。",
+  scenarios:[
+   {...scenario("霧の状態と、観測として届く鐘をどんな確率でつなぎますか？",twoDayHiddenWeatherCases.model.choices,[twoDayHiddenWeatherCases.model.answer],"霧があるか直接は見えず、鐘の記録を聞く"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-model"},
+   {...scenario("二日目に鐘が鳴らなかったとき、二日目の霧の見込みをどう更新しますか？",twoDayHiddenWeatherCases.filter.choices,[twoDayHiddenWeatherCases.filter.answer],"一日目に鐘あり、二日目に鐘なしと記録した"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-filter"},
+   {...scenario("二日目の観測から一日目の見込みを変えるとき、今の推定と何が違いますか？",twoDayHiddenWeatherCases.smoothing.choices,[twoDayHiddenWeatherCases.smoothing.answer],"二日目の観測を使って、一日目の天気も考え直す"),operationTrial:"fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-smoothing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

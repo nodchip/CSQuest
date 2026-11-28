@@ -1,3 +1,4 @@
+import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
 import {relationalMountainWeatherCases} from "./workshop-share-one-mountain-weather-record-between-the-travelers.js";
 import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
 import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
@@ -5586,6 +5587,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-model":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"隠れた天気の変化と、そこから観測が出る規則を分けます。",run:twoDayHiddenWeatherCases.model.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-filter":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"遷移で予測し、その日の観測で正規化する二つの操作を使います。",run:twoDayHiddenWeatherCases.filter.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-second-bell-to-reconsider-the-first-days-fog-smoothing":{button:'workshop-read-the-second-bell-to-reconsider-the-first-days-fog-trial',label:"この判断を試す",success:"後の情報を使う平滑化と、今までの情報で調べるフィルタリングを区別します。",run:twoDayHiddenWeatherCases.smoothing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-relation":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"人と峠を関係で結ぶと、共通の条件を持つ人が分かります。",run:relationalMountainWeatherCases.relation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-numbers":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"天気を共有する場合は、その値に条件づけてから二人の確率を掛けます。",run:relationalMountainWeatherCases.numbers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-one-mountain-weather-record-between-the-travelers-design":{button:'workshop-share-one-mountain-weather-record-between-the-travelers-trial',label:"この判断を試す",success:"どの対象が値を共有し、何が変わるかを決めると、必要な確率を記録できます。",run:relationalMountainWeatherCases.design.run,draw:drawNoticeLogicTable},
