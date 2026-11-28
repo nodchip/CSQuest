@@ -3797,7 +3797,7 @@ SPD-Web:トピック:KA Core:2-本体,SPD,SPD-Web,トピック,KA Core,2-本体,
 SPD-Web:トピック:KA Core:2a,SPD,SPD-Web,トピック,KA Core,2a,プラットフォームとクラウド,検証済み,ブラウザー、静的ホスティング、サーバー、管理された記録の提供範囲と責任を区別,coverage-spd-web.md,11,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:2b,SPD,SPD-Web,トピック,KA Core,2b,API と Web Components,検証済み,二つのネイティブWeb Componentで同じテンプレート・名前付きslot・結果を使い分け、APIとして返された固定の正常・利用不可を選択,coverage-spd-web.md,12,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:3,SPD,SPD-Web,トピック,KA Core,3,SaaS,検証済み,SaaSで提供者が稼働・本体更新を担う構成と、利用側が扱う権限・データ・通信を選択,coverage-spd-web.md,13,原典照合結果は監査記録参照
-SPD-Web:トピック:KA Core:4,SPD,SPD-Web,トピック,KA Core,4,DOM・アクセシビリティ等の Web 標準,部分,806で形・読み上げ名・キーボードの固定例。実 Web アプリの標準適合は未評価。,coverage-spd-web.md,14,原典照合結果は監査記録参照
+SPD-Web:トピック:KA Core:4,SPD,SPD-Web,トピック,KA Core,4,DOM・アクセシビリティ等の Web 標準,検証済み,DOMと読み上げの構造、見出し・ボタンや展開の意味、名前とキーボードを選ぶ,coverage-spd-web.md,14,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:5,SPD,SPD-Web,トピック,KA Core,5,セキュリティとプライバシー,部分,805でセッション固定・番号交換・失効の模型。実装やプライバシー全般は未評価。,coverage-spd-web.md,15,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:6,SPD,SPD-Web,トピック,Non-core,6,Web アプリの要件分析,未照合,Web 固有の要件分析との対応を要照合。,coverage-spd-web.md,16,原典照合結果は監査記録参照
 SPD-Web:トピック:Non-core:7a,SPD,SPD-Web,トピック,Non-core,7a,クラウドホスティング,未照合,実サービスの運用を含め要照合。,coverage-spd-web.md,17,原典照合結果は監査記録参照
@@ -3815,5 +3815,5 @@ SPD-Web:学習成果:KA Core:1,SPD,SPD-Web,学習成果,KA Core,1,マイクロ�
 SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティング・サービス・拡張の制約,部分,1292で負荷への反応遅れ・処理漏れ・費用の固定例を比較。実際のホスティングや体系的な比較は未評価。,coverage-spd-web.md,34,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,ゲーム内の代替評価を検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,coverage-spd-web.md,35,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:4,SPD,SPD-Web,学習成果,KA Core,4,SaaS と従来製品の比較,ゲーム内の代替評価を検証済み,共有、回線断、更新、費用と持出しの前提を確認し、各条件に合う方式を選ぶ,coverage-spd-web.md,36,原典照合結果は監査記録参照
-SPD-Web:学習成果:KA Core:5,SPD,SPD-Web,学習成果,KA Core,5,Web 標準が開発に与える影響,部分,806で３つの利用条件と改善策の固定例。Web 標準全般の議論は未評価。,coverage-spd-web.md,37,原典照合結果は監査記録参照
+SPD-Web:学習成果:KA Core:5,SPD,SPD-Web,学習成果,KA Core,5,Web 標準が開発に与える影響,ゲーム内の代替評価を検証済み,ブラウザーや支援技術が標準の要素から得る役割と操作を確認し、実装・試験の違いを判断,coverage-spd-web.md,37,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:6,SPD,SPD-Web,学習成果,KA Core,6,Web アプリを標準に照らし評価,未照合,実アプリへの評価・適合は未確認。,coverage-spd-web.md,38,原典照合結果は監査記録参照

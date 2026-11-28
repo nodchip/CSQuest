@@ -1,3 +1,4 @@
+import {webStandardsAndDocumentMeaning} from "./workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js";
 import {saasAndLocalSoftware} from "./workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool.js";
 import {componentAndTimetableApi} from "./workshop-reuse-a-web-component-with-two-timetable-api-responses.js";
 import {webFrameworkHostingChoices} from "./workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services.js";
@@ -14494,6 +14495,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの町で同じ現在の台帳を見て、本体の更新は提供者に任せたいときはどの案ですか？",saasAndLocalSoftware.observe.choices,[saasAndLocalSoftware.observe.answer],"提供の形と操作"),operationTrial:"fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-observe"},
    {...scenario("外との通信が止まった間にも、確認済みの記録を開く必要があります。どの案を考えますか？",saasAndLocalSoftware.review.choices,[saasAndLocalSoftware.review.answer],"停止と契約の条件"),operationTrial:"fpl-workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-review"},
+  ]},
+ 'workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice':{region:'workshop',title:"形が似た見出しやボタンを、読み上げとキーボードでも使えるようにしよう",goal:"文書の構造と、操作に必要な意味を標準の要素で確かめます。",person:'lira',
+  endingAlt:"港の案内には、文書の見出しと、詳しい時刻を開く操作があります。見た目が同じでも、使う人や道具へ伝わる意味は違います。",
+  intro:"港の案内には、文書の見出しと、詳しい時刻を開く操作があります。見た目が同じでも、使う人や道具へ伝わる意味は違います。",
+  lesson:"Web 標準は、文書の構造、操作の意味、表示の方法をブラウザーや支援技術へ伝えます。標準の要素を使い、実際のフォーカス、名前、役割と状態を確かめます。",
+  scenarios:[
+   {...scenario("同じ大きさに見える二つの文字を、本当の見出しとして使うにはどうしますか？",webStandardsAndDocumentMeaning.observe.choices,[webStandardsAndDocumentMeaning.observe.answer],"画面の形と文書"),operationTrial:"fpl-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-observe"},
+   {...scenario("詳しい時刻を開く動きは、どの方法で確かめますか？",webStandardsAndDocumentMeaning.review.choices,[webStandardsAndDocumentMeaning.review.answer],"標準の操作を確かめる"),operationTrial:"fpl-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
