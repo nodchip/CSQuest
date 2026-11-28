@@ -1,3 +1,4 @@
+import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
 import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
@@ -8419,6 +8420,15 @@ export const newEntrances={
    {...scenario("受付の約束を守ったか、何を測れば分かりますか？",busyCounterServiceMetrics.goals.choices,[busyCounterServiceMetrics.goals.answer],"件数、遅い依頼、使える時間、資源を区別します。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-goals"},
    {...scenario("96件の試験で、95%が15 ms以内という目標を満たしたのはどちらですか？",busyCounterServiceMetrics.observe.choices,[busyCounterServiceMetrics.observe.answer],"この回の95パーセンタイルを見ます。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-observe"},
    {...scenario("さらに多くの依頼を想定して、何をそろえて測りますか？",busyCounterServiceMetrics.plan.choices,[busyCounterServiceMetrics.plan.answer],"全部が終わらない場合の記録も考えます。"),operationTrial:"fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-plan"},
+  ]},
+ 'workshop-compare-the-time-and-energy-of-many-calculating-benches':{region:'workshop',title:"速さと電力量を比べて計算の方法を選べました",goal:"分け方、準備、記録の合意、速さと電力量を比べよう。",person:'lira',
+  endingAlt:"工房で複数の計算台を点検する係が、束の数と、終了までの時間や電力を記録している。",
+  intro:"同じ八十枚の荷札を、一台または複数の台で数えます。速さに加え、仕事を分ける手間や電力量も確かめましょう。",
+  lesson:"同じ仕事を複数に分けると処理量が上がる場合があります。分け方が細かいほど、段取りや通信、結果をそろえる回数が増える場合があります。同じ仕事の電力量は、電力と稼働時間に依ります。複製先と結果を確定する条件があるなら、その通信と待ちも見積もります。",
+  scenarios:[
+   {...scenario("同じ仕事を一台で8秒、複数台で3秒で行います。電力量も含めて、どう比べますか？",parallelCostsAndEnergy.time_energy.choices,[parallelCostsAndEnergy.time_energy.answer],"装置の範囲をそろえて、平均電力と時間を合わせます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-time_energy"},
+   {...scenario("80枚を渡す時、準備を減らしながら複数に分けるにはどうしますか？",parallelCostsAndEnergy.grain.choices,[parallelCostsAndEnergy.grain.answer],"準備の回数と分けられる数を見ます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-grain"},
+   {...scenario("別の記録所と結果がそろってから確定します。何を比べますか？",parallelCostsAndEnergy.agree.choices,[parallelCostsAndEnergy.agree.answer],"通信と確定を待つ時間も考えます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-agree"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
 import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
@@ -5466,6 +5467,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-time_energy":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"速さと電力量を別々に比較する",success:"同じ仕事の二つの費用を求められました。",run:parallelCostsAndEnergy.time_energy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-grain":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"束の大きさと準備の費用を比べる",success:"束ごとの段取りと分担を決められました。",run:parallelCostsAndEnergy.grain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-agree":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"合意に必要な待ちと費用を含める",success:"同じ条件を守って処理の費用を比べられました。",run:parallelCostsAndEnergy.agree.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-goals":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"サービスの条件を測る値に対応づける",success:"約束ごとの測り方を決められました。",run:busyCounterServiceMetrics.goals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-observe":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"観測した値を決めた目標と比べる",success:"この回に達成した条件を確認できました。",run:busyCounterServiceMetrics.observe.run,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-waiting-and-throughput-at-a-busy-counter-plan":{button:'workshop-measure-waiting-and-throughput-at-a-busy-counter-trial',label:"入力・待ち・拒否・反復を比較に含める",success:"混み合った時の測り方を用意できました。",run:busyCounterServiceMetrics.plan.run,draw:drawNoticeLogicTable},
