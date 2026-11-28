@@ -1,3 +1,4 @@
+import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
 import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
@@ -5515,6 +5516,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-sums":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"二つの累積和から範囲の和を求める",success:"二～四日目の荷が7個だと確かめられました。",run:prefixTimeSpaceTradeoff.sums.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-before":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"使う領域と質問の速さを比べる",success:"質問が多い時に用意する価値を考えられました。",run:prefixTimeSpaceTradeoff.before.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-update":{button:'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-trial',label:"問い合わせと更新の費用を評価する",success:"運用に必要な費用を照合できました。",run:prefixTimeSpaceTradeoff.update.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-known-solution-to-answer-a-different-question-lcm":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"別の問いの答えから数を復元する",success:"36を求められました。",run:problemReductionAndRecovery.lcm.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-known-solution-to-answer-a-different-question-graph":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"補集合で別の問いの条件を確かめる",success:"同じ地図の別の形に変えられました。",run:problemReductionAndRecovery.graph.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-known-solution-to-answer-a-different-question-recover":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"元の問いと応答の対応を検査する",success:"元の問いの答えを取り戻せると確認できました。",run:problemReductionAndRecovery.recover.run,draw:drawNoticeLogicTable},

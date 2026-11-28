@@ -1,3 +1,4 @@
+import {prefixTimeSpaceTradeoff} from "./workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them.js";
 import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
 import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
@@ -8914,6 +8915,15 @@ export const newEntrances={
    {...scenario("12と18が初めてそろう位置を、最大公約数6から求めます。何をしますか？",problemReductionAndRecovery.lcm.choices,[problemReductionAndRecovery.lcm.answer],"二つの値を掛ける時、共通の分を意識します。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-lcm"},
    {...scenario("BとDで全ての辺を覆いました。残るAとCについて何を確かめますか？",problemReductionAndRecovery.graph.choices,[problemReductionAndRecovery.graph.answer],"両端とも残る辺があれば、その辺は覆われません。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-graph"},
    {...scenario("別の問題を解く方法を使うとき、どんなつながりを示しますか？",problemReductionAndRecovery.recover.choices,[problemReductionAndRecovery.recover.answer],"入力を渡す時と答えを受け取る時を分けます。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-recover"},
+  ]},
+ 'workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them':{region:'workshop',title:"質問が多い時と記録が変わる時の費用を比べられました",goal:"合計を先に用意し、追加で使う場所、速くなる質問、更新の手間を調べよう。",person:'lira',
+  endingAlt:"書庫の係が累積の数量を書き、繰り返し聞かれる範囲を二つの記録から確かめている。",
+  intro:"五日分の荷から、指定された範囲を何度も足します。毎回計算するか、先に合計を作るかを決めましょう。",
+  lesson:"計算済みの結果を保存すれば、次の問いに短い手順で答えられることがあります。累積和で範囲を尋ねられたら、終わりまでの数から、その範囲より前までの数を引きます。準備と追加の記憶、元の値を変更した時に直す範囲を、質問の回数と比べます。",
+  scenarios:[
+   {...scenario("二～四日目の荷の数を、累積和から求めます。どう計算しますか？",prefixTimeSpaceTradeoff.sums.choices,[prefixTimeSpaceTradeoff.sums.answer],"四日目までに含まれる要らない日を除きます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-sums"},
+   {...scenario("同じ範囲をたくさん尋ねられるとき、何を考えますか？",prefixTimeSpaceTradeoff.before.choices,[prefixTimeSpaceTradeoff.before.answer],"先に作った記録を何度使うかを見ます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-before"},
+   {...scenario("三日目の数が変わりました。どの記録を直す必要がありますか？",prefixTimeSpaceTradeoff.update.choices,[prefixTimeSpaceTradeoff.update.answer],"三日目の値を含む累積和を見ます。"),operationTrial:"fpl-workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them-update"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
