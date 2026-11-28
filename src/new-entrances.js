@@ -1,3 +1,4 @@
+import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
@@ -5547,6 +5548,16 @@ export const newEntrances={
    {...scenario("初めて言葉を使う人に、どんな説明と例を渡しますか？",workshopLanguagesAndReadingToolsTrials.audiences.choices,[workshopLanguagesAndReadingToolsTrials.audiences.answer],"使いたい言葉で同じ操作ができるか考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-audiences"},
    {...scenario("手順を開くボタンの名前を、画面と支援技術にどう伝えますか？",workshopLanguagesAndReadingToolsTrials.names.choices,[workshopLanguagesAndReadingToolsTrials.names.answer],"何を開くのかを、同じ名前で伝えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-names"},
    {...scenario("誰かがキーと支援技術で使うとき、何を確認しますか？",workshopLanguagesAndReadingToolsTrials.access.choices,[workshopLanguagesAndReadingToolsTrials.access.answer],"名前、選ぶ順、今の状態、誤りへの対処を考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-access"},
+  ]},
+ 'workshop-readable-structure-and-formats':{region:'workshop',title:"読む手掛かりと、慣れた表し方を選ぶ",goal:"文の範囲や数の意味が伝わり、使う人の速さで進める形にしよう。",person:'lira',
+  endingAlt:"見習いたちが暦と指示の札を読み、理解しやすい並べ方と進む速さを選ぶ。",
+  intro:"工房では、記号の読み方も、日付や数の見え方も人によって違います。入れ子になった処理の範囲を調べ、同じ値を保って表示し、読み返せる手順にしましょう。",
+  lesson:"構文とアクセシビリティの関係は、入れ子の範囲や記号が、どの読み方でも分かるかに現れます。日付・数値・通貨の表示は地域で変わります。ニューロダイバーシティを考慮し、状況や人によって支援の必要性が異なることを踏まえて、進む速さや確認の方法を選べるようにします。",
+  scenarios:[
+   {...scenario("条件の中にある処理を、字下げや記号の見え方以外でもどう伝えますか？",workshopReadableStructureAndFormatsTrials.structure.choices,[workshopReadableStructureAndFormatsTrials.structure.answer],"意味のある範囲を道具から取り出します。"),operationTrial:"fpl-workshop-readable-structure-and-formats-structure"},
+   {...scenario("同じ日付と数、通貨を別の地域で表示するにはどうしますか？",workshopReadableStructureAndFormatsTrials.formats.choices,[workshopReadableStructureAndFormatsTrials.formats.answer],"値と表示の規則を分けます。"),operationTrial:"fpl-workshop-readable-structure-and-formats-formats"},
+   {...scenario("別の速さと確認方法が必要な人にも、どうやって手順を渡しますか？",workshopReadableStructureAndFormatsTrials.pacing.choices,[workshopReadableStructureAndFormatsTrials.pacing.answer],"途中で止まり、前の説明を読めるようにします。"),operationTrial:"fpl-workshop-readable-structure-and-formats-pacing"},
+   {...scenario("設計を使って、どのような状況で同じ仕事ができるか試します。どんな条件を変えますか？",workshopReadableStructureAndFormatsTrials.evaluation.choices,[workshopReadableStructureAndFormatsTrials.evaluation.answer],"地域、読み方、進む速さを変えます。"),operationTrial:"fpl-workshop-readable-structure-and-formats-evaluation"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

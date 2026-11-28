@@ -1,3 +1,4 @@
+import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
 import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
@@ -5198,6 +5199,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-readable-structure-and-formats-structure":{button:'workshop-readable-structure-and-formats-trial',label:"構文の範囲が伝わる方法を選ぶ",success:"入れ子の情報を受け取りやすくできました。",run:workshopReadableStructureAndFormatsTrials.structure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-readable-structure-and-formats-formats":{button:'workshop-readable-structure-and-formats-trial',label:"同じ値を地域に合う形で表示する",success:"表し方から誤って別の値に読まれないようにできました。",run:workshopReadableStructureAndFormatsTrials.formats.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-readable-structure-and-formats-pacing":{button:'workshop-readable-structure-and-formats-trial',label:"読み方や進む速さを選べるようにする",success:"自分の操作を確認しながら進める案にできました。",run:workshopReadableStructureAndFormatsTrials.pacing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-readable-structure-and-formats-evaluation":{button:'workshop-readable-structure-and-formats-trial',label:"異なる読み方と進め方を検査する",success:"使い方を変えて同じ仕事を確かめられました。",run:workshopReadableStructureAndFormatsTrials.evaluation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-languages-and-reading-tools-languages":{button:'workshop-languages-and-reading-tools-trial',label:"翻訳と構文の違いを確かめる",success:"言葉を選べる範囲が分かりました。",run:workshopLanguagesAndReadingToolsTrials.languages.run,draw:drawNoticeLogicTable},
  "fpl-workshop-languages-and-reading-tools-audiences":{button:'workshop-languages-and-reading-tools-trial',label:"複数の言葉で学べる手引きを選ぶ",success:"必要な説明と検査を選べました。",run:workshopLanguagesAndReadingToolsTrials.audiences.run,draw:drawNoticeLogicTable},
  "fpl-workshop-languages-and-reading-tools-names":{button:'workshop-languages-and-reading-tools-trial',label:"ボタンの役割と名前を選ぶ",success:"操作名を両方で使えるようにできました。",run:workshopLanguagesAndReadingToolsTrials.names.run,draw:drawNoticeLogicTable},

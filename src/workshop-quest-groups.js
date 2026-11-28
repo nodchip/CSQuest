@@ -39,9 +39,10 @@ const groups=[
  {id:'formal-rules',title:"道具の意味を規則からたどる",quests:['workshop-rules-and-storage','workshop-four-views-of-rules','workshop-preserved-receipts','workshop-possible-path-conditions','workshop-functions-with-free-names','workshop-induction-through-trees','workshop-types-along-a-step','workshop-proofs-and-sized-rows','workshop-same-choice-after-mapping']},
  {id:'formal-practice',title:"仕様と実際の動きを照らし合わせる",quests:['workshop-one-worker-at-a-time','workshop-allocation-with-proof','workshop-witness-in-tests','workshop-choose-a-verification-method']},
  {id:'design-principles',title:"役に立つ言語の決まりを選ぶ",quests:['workshop-four-design-questions','workshop-checks-at-the-boundary','workshop-language-translation-costs','workshop-design-a-delivery-language','workshop-one-binary-two-hosts','workshop-energy-across-a-language-tool']},
- {id:'inclusive-languages',title:"いろいろな人が使える言葉を作る",quests:['workshop-languages-and-reading-tools']},
+ {id:'inclusive-languages',title:"いろいろな人が使える言葉を作る",quests:['workshop-languages-and-reading-tools','workshop-readable-structure-and-formats']},
 ];
 const prerequisites={
+ 'workshop-readable-structure-and-formats':["workshop-languages-and-reading-tools"],
  'workshop-languages-and-reading-tools':["workshop-task-languages","workshop-four-design-questions"],
  'workshop-energy-across-a-language-tool':["workshop-one-binary-two-hosts"],
  'workshop-one-binary-two-hosts':["workshop-design-a-delivery-language"],
