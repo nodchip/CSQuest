@@ -1,3 +1,4 @@
+import {modelCheckAsynchronousCircularWait} from "./workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc.js";
 import {lockFreeProgressAndDataRaceDistinction} from "./workshop-reason-about-shared-state-and-progress-in-a-lock-free-design.js";
 import {compareFormalSpecificationLanguageTradeoffs} from "./workshop-compare-natural-language-with-a-precise-reservation-model.js";
 import {formalReservationPreAndPostconditions} from "./workshop-check-preconditions-and-postconditions-for-booking-and-cancellation.js";
@@ -13698,6 +13699,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一つの更新の正しさと、二人の仕事が進むことはどう違いますか？",lockFreeProgressAndDataRaceDistinction.observe.choices,[lockFreeProgressAndDataRaceDistinction.observe.answer],"二つの性質"),operationTrial:"fpl-workshop-reason-about-shared-state-and-progress-in-a-lock-free-design-observe"},
    {...scenario("何をモデルにして、どこまでの性質を確認しますか？",lockFreeProgressAndDataRaceDistinction.review.choices,[lockFreeProgressAndDataRaceDistinction.review.answer],"形式化する前に決める条件"),operationTrial:"fpl-workshop-reason-about-shared-state-and-progress-in-a-lock-free-design-review"},
+  ]},
+ 'workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc':{region:'workshop',title:"二人が互いの返事を待って止まる模型を、進めるように直そう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"工房には準備したことを伝え合う二人がいます。両方が先に相手の返事を待つ場合と、先に一人が知らせる場合を考えます。",
+  intro:"工房には準備したことを伝え合う二人がいます。両方が先に相手の返事を待つ場合と、先に一人が知らせる場合を考えます。",
+  lesson:"非同期・分散システムでは、相手の連絡や状態に依存するため作業が互いに待つことがあります。状態と次にできる操作から、途中の停止と決めた終了を区別します。実際の遅延や欠落などを加える時は条件を調べ直します。",
+  scenarios:[
+   {...scenario("最初に動ける人を作ると、どの状態を調べられるようになりますか？",modelCheckAsynchronousCircularWait.observe.choices,[modelCheckAsynchronousCircularWait.observe.answer],"TLCで調べた２つの模型"),operationTrial:"fpl-workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc-observe"},
+   {...scenario("実際の連絡にこの結果を使うには、何を追加して調べますか？",modelCheckAsynchronousCircularWait.review.choices,[modelCheckAsynchronousCircularWait.review.answer],"実際に使う場合に残る条件"),operationTrial:"fpl-workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
