@@ -1,3 +1,4 @@
+import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
 import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
 import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
@@ -5248,6 +5249,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-before-the-gate-starts-working-checkpoints":{button:'workshop-before-the-gate-starts-working-trial',label:"保存と起動の境界を確認する",success:"受付と別に守る場所が見つかりました。",run:workshopBeforeTheGateStartsWorkingTrials.checkpoints.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-before-the-gate-starts-working-boot":{button:'workshop-before-the-gate-starts-working-trial',label:"起動する部品と版の検証をたどる",success:"検査で止まる場所を見分けました。",run:workshopBeforeTheGateStartsWorkingTrials.boot.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-before-the-gate-starts-working-boundary":{button:'workshop-before-the-gate-starts-working-trial',label:"窓口で依頼者と対象の権限を合わせる",success:"記録を代理で読むときも許可を守れました。",run:workshopBeforeTheGateStartsWorkingTrials.boundary.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-before-the-gate-starts-working-tests":{button:'workshop-before-the-gate-starts-working-trial',label:"三つの境界の保護を組んで試す",success:"境界のそれぞれで保護が働きました。",run:workshopBeforeTheGateStartsWorkingTrials.tests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-old-tool-working-in-a-new-shop-uses":{button:'workshop-keep-an-old-tool-working-in-a-new-shop-trial',label:"用途ごとに必要な働きを選ぶ",success:"どの使い方が設計へ影響するか分けられました。",run:workshopKeepAnOldToolWorkingInANewShopTrials.uses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-old-tool-working-in-a-new-shop-responses":{button:'workshop-keep-an-old-tool-working-in-a-new-shop-trial',label:"四つの用途で結果を照合する",success:"仕組みを用途に合わせて選べました。",run:workshopKeepAnOldToolWorkingInANewShopTrials.responses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-an-old-tool-working-in-a-new-shop-distributed":{button:'workshop-keep-an-old-tool-working-in-a-new-shop-trial',label:"通信と向こうの処理の状態を分ける",success:"分けた仕事で起きる問題を区別しました。",run:workshopKeepAnOldToolWorkingInANewShopTrials.distributed.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
 import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
 import {workshopTheSameSystemInDifferentPlacesTrials} from "./workshop-the-same-system-in-different-places.js";
@@ -6097,6 +6098,16 @@ export const newEntrances={
    {...scenario("通信口や音の準備、二人の記録を、どう扱うと結果が変わりますか？",workshopKeepAnOldToolWorkingInANewShopTrials.responses.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.responses.answer],"各場面で同じ条件を使い、別の仕組みを試します。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-responses"},
    {...scenario("離れた工房で台帳を調べてもらったのに、返事だけが消えました。何を考えますか？",workshopKeepAnOldToolWorkingInANewShopTrials.distributed.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.distributed.answer],"片方が待っている間に、もう一方は仕事を終えた場合があります。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-distributed"},
    {...scenario("古い窓口が必要な道具を残して、範囲外の操作には新しい検査を使えますか？",workshopKeepAnOldToolWorkingInANewShopTrials.evolution.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.evolution.answer],"共通に続けられる動きと、無理に引き継がない動きを見ます。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-evolution"},
+  ]},
+ 'workshop-before-the-gate-starts-working':{region:'workshop',title:"閉じた記録箱、起動する装置、開いた受付を守る",goal:"受付の権限が使えないときも、記録と装置を守れるようにしよう。",person:'lira',
+  endingAlt:"工房の仲間が、閉じた保管箱、起動前の仕掛け、利用者に向いた窓口を別々に確かめる。",
+  intro:"工房で保存した記録を、閉じた装置に入れて保管しています。装置を動かす前にも、開けた受付で別の人の記録を求められた時にも判断が必要です。受付だけで調べられることと、別の場所で守ることを選んでください。",
+  lesson:"OSが動く間に確かめる許可だけでは、すべての境界を守れません。保存媒体には暗号などが必要で、起動時には信頼できる部品を順に確かめます。窓口では、依頼を実行する側の権限と、依頼者が対象に対して持つ権限を分けて検査します。",
+  scenarios:[
+   {...scenario("受付を閉じている装置や、まだ動き始めていない装置では、どうやって記録を守りますか？",workshopBeforeTheGateStartsWorkingTrials.checkpoints.choices,[workshopBeforeTheGateStartsWorkingTrials.checkpoints.answer],"受付でできる検査が働き始める前を考えます。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-checkpoints"},
+   {...scenario("起動係と中心の部品を、どの順で確かめますか？",workshopBeforeTheGateStartsWorkingTrials.boot.choices,[workshopBeforeTheGateStartsWorkingTrials.boot.answer],"最初に動くものが信頼できるとき、その後も確認をつなぎます。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-boot"},
+   {...scenario("窓口は台帳を読めます。作業係から担当外の台帳を求められたら？",workshopBeforeTheGateStartsWorkingTrials.boundary.choices,[workshopBeforeTheGateStartsWorkingTrials.boundary.answer],"窓口の能力と、頼んだ人の許可は違います。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-boundary"},
+   {...scenario("保存、起動、受付で保護をどう組み合わせますか？",workshopBeforeTheGateStartsWorkingTrials.tests.choices,[workshopBeforeTheGateStartsWorkingTrials.tests.answer],"一つの保護が違う境界でも働くか確かめます。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-tests"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2542,9 +2542,9 @@ OS-Purpose:トピック:CS Core:3,OS,OS-Purpose,トピック,CS Core,3,組込み
 OS-Purpose:トピック:CS Core:4,OS,OS-Purpose,トピック,CS Core,4,効率、堅牢性、柔軟性、移植性、安全性等の設計上のトレードオフ,検証済み,締切と切替えの費用、待機時の電力と再開、受付の成功や安全、装置の選択と互換性を比較する。,coverage-os-purpose.md,12,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:5,OS,OS-Purpose,トピック,CS Core,5,セキュリティ、ネットワーク、マルチメディア、並列・分散処理から受ける影響,検証済み,認可、通信口の通知、音のデータの一時保管、同時の更新、返事のない分散処理の異なるOSやサービスへの要求を比較する。,coverage-os-purpose.md,13,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:6,OS,OS-Purpose,トピック,CS Core,6,各層での保護と OS の保護を迂回する攻撃経路,部分,54・180・383・671 の固定模型。全層の脅威と対策は未評価。,coverage-os-purpose.md,14,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6a,OS,OS-Purpose,トピック,CS Core・例,6a,未暗号化媒体の持出しによるアクセス,部分,180 の媒体持出しと対策の模型。実媒体の暗号や攻撃は未評価。,coverage-os-purpose.md,15,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6b,OS,OS-Purpose,トピック,CS Core・例,6b,OS 起動前の起動層への侵入,部分,180・383 の起動部品と署名検証。実際の起動環境や鍵管理は未評価。,coverage-os-purpose.md,16,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6c,OS,OS-Purpose,トピック,CS Core・例,6c,API 境界の不十分な認可による分離の迂回,部分,671 は受付の広い権限と依頼者照合を比較。実 OS の権限モデルは未評価。,coverage-os-purpose.md,17,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6a,OS,OS-Purpose,トピック,CS Core・例,6a,未暗号化媒体の持出しによるアクセス,検証済み,OSの受付が適用されないオフラインの媒体と、その場で作用する暗号化と鍵の管理を分ける。,coverage-os-purpose.md,15,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6b,OS,OS-Purpose,トピック,CS Core・例,6b,OS 起動前の起動層への侵入,検証済み,OSより前の信頼の起点・起動係・中心部の検証順で、改変や許可していない版を止める境界を選ぶ。,coverage-os-purpose.md,16,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6c,OS,OS-Purpose,トピック,CS Core・例,6c,API 境界の不十分な認可による分離の迂回,検証済み,窓口のプロセスが持つ権限をそのまま使わず、代わりに動く場合も依頼者と対象に許可があるか照合する。,coverage-os-purpose.md,17,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6d,OS,OS-Purpose,トピック,CS Core・例,6d,ファームウェア脆弱性を通じた迂回,部分,1045で OS 再設置後も起動前の層が残り得る模型と LoJax の研究を比較。実機の脆弱性、検出・復旧は未評価。,coverage-os-purpose.md,18,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6e,OS,OS-Purpose,トピック,CS Core・例,6e,仮想機械の不十分な隔離によるホストへの攻撃,部分,828 は A に割り当てた装置が別のゲストの記憶を読む例。ホストへの攻撃、一般の隔離や実環境の安全性は未評価。,coverage-os-purpose.md,19,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6f,OS,OS-Purpose,トピック,CS Core・例,6f,ハードウェア・ファームウェア脆弱性の緩和と性能への影響,部分,494 は投機後の状態と待機を比較。実対策の安全性や性能測定は未評価。,coverage-os-purpose.md,20,原典照合結果は監査記録参照
