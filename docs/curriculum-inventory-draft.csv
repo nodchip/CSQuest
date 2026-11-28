@@ -3139,13 +3139,13 @@ SEC-Crypto:トピック:KA Core:8,SEC,SEC-Crypto,トピック,KA Core,8,素数�
 SEC-Crypto:トピック:KA Core:9,SEC,SEC-Crypto,トピック,KA Core,9,共通鍵方式・線形／差分解析・DES・AES,検証済み,代入・拡散の役割、AESのラウンドとDESの歴史的な違い、解析で注目する性質を比較,coverage-sec-crypto.md,17,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core:10,SEC,SEC-Crypto,トピック,KA Core,10,公開鍵方式：Diffie–Hellman と RSA,検証済み,X25519の実行で鍵合意を確認し、RSAの用途・因数分解への依存と公開値を確認する条件を比較,coverage-sec-crypto.md,18,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core:11,SEC,SEC-Crypto,トピック,KA Core,11,ハッシュ・署名による完全性と認証,検証済み,期待したハッシュ、本人に結び付く署名、実Ed25519の正常例と別本文での拒否を判定,coverage-sec-crypto.md,19,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12a,SEC,SEC-Crypto,トピック,KA Core・例,12a,チャレンジ・レスポンス認証,部分,836で小さな Schnorr 風の対話と失敗例。実際の認証や鍵管理は未評価。,coverage-sec-crypto.md,20,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12b,SEC,SEC-Crypto,トピック,KA Core・例,12b,ゼロ知識プロトコル,部分,836で正直な検証者の記録を逆算し、封印後に問いを受ける順序と比較。一般の安全性は未評価。,coverage-sec-crypto.md,21,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12c,SEC,SEC-Crypto,トピック,KA Core・例,12c,コミットメント,部分,835で小さい群の隠蔽性と束縛性の限界を操作。一般の証明や実装は未評価。,coverage-sec-crypto.md,22,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12d,SEC,SEC-Crypto,トピック,KA Core・例,12d,秘匿転送,部分,989で教科書的 RSA の小さな２択模型を操作し、送信側からの選択の見え方と受信側による総当たりを比較。実用方式や敵対的な相手への安全性は未評価。,coverage-sec-crypto.md,23,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12e,SEC,SEC-Crypto,トピック,KA Core・例,12e,秘密計算・複数主体の計算,部分,259で小さい教科書的 RSA の積の模型。一般の秘密計算やプロトコルは未評価。,coverage-sec-crypto.md,24,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12f,SEC,SEC-Crypto,トピック,KA Core・例,12f,ハッシュ関数,部分,601で固定本文の SHA-256 を実計算。一般的な安全性と運用は未評価。,coverage-sec-crypto.md,25,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:12g,SEC,SEC-Crypto,トピック,KA Core・例,12g,秘密分散と応用,部分,604で法11の２-of-３分散。安全な乱数・配送と実運用は未評価。,coverage-sec-crypto.md,26,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12a,SEC,SEC-Crypto,トピック,KA Core・例,12a,チャレンジ・レスポンス認証,検証済み,新しい問い、秘密を示さない証明、約束、秘匿転送、秘密計算、ハッシュと秘密分散の性質・用途を1344と1345の二依頼で照合,coverage-sec-crypto.md,20,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12b,SEC,SEC-Crypto,トピック,KA Core・例,12b,ゼロ知識プロトコル,検証済み,1344で秘密の根拠を明かさない証明の用途を確認,coverage-sec-crypto.md,21,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12c,SEC,SEC-Crypto,トピック,KA Core・例,12c,コミットメント,検証済み,1344で隠蔽性と束縛性を組み合わせて判断,coverage-sec-crypto.md,22,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12d,SEC,SEC-Crypto,トピック,KA Core・例,12d,秘匿転送,検証済み,1345で選んだ値と選択を知る範囲を区別,coverage-sec-crypto.md,23,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12e,SEC,SEC-Crypto,トピック,KA Core・例,12e,秘密計算・複数主体の計算,検証済み,1345で個々の入力と共同の合計から分かる範囲を判断,coverage-sec-crypto.md,24,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12f,SEC,SEC-Crypto,トピック,KA Core・例,12f,ハッシュ関数,検証済み,1345で比較値による照合と復元の違いを比較,coverage-sec-crypto.md,25,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:12g,SEC,SEC-Crypto,トピック,KA Core・例,12g,秘密分散と応用,検証済み,1345で法11の二つの札から位置０の４を復元,coverage-sec-crypto.md,26,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:13a,SEC,SEC-Crypto,トピック,KA Core・例,13a,署名への選択メッセージ攻撃,部分,838で教科書的 RSA の署名を組み合わせ、未依頼対象と依頼済み対象を比較。実用方式の安全性は未評価。,coverage-sec-crypto.md,27,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:13b,SEC,SEC-Crypto,トピック,KA Core・例,13b,誕生日攻撃,部分,264で一様な８種類の衝突確率。実ハッシュへの攻撃は未評価。,coverage-sec-crypto.md,28,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:13c,SEC,SEC-Crypto,トピック,KA Core・例,13c,サイドチャネル,部分,617で比較回数の漏えいの固定模型。実測や一般の側信道は未評価。,coverage-sec-crypto.md,29,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {privateComputationAndSharing} from "./workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares.js";
 import {challengeZeroKnowledgeCommitment} from "./workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret.js";
 import {signedDispatchVerification} from "./workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature.js";
 import {authenticatedKeyAgreement} from "./workshop-confirm-key-agreement-and-authenticate-the-other-station.js";
@@ -14168,6 +14169,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("前の通行の返事を覚えた人がいても、今の通行を同じ返事では通れなくするには何を使いますか？",challengeZeroKnowledgeCommitment.observe.choices,[challengeZeroKnowledgeCommitment.observe.answer],"問いと返事"),operationTrial:"fpl-workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-observe"},
    {...scenario("投票の前に答えを変えられないようにし、答えそのものは後まで伏せたいときは何を使いますか？",challengeZeroKnowledgeCommitment.review.choices,[challengeZeroKnowledgeCommitment.review.answer],"秘密を扱う二つの道具"),operationTrial:"fpl-workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret-review"},
+  ]},
+ 'workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares':{region:'workshop',title:"役割に合う秘密の道具を選び、二人の札で封印を開こう",goal:"秘密にしたいものを見分け、小さな札の数を法11で照合します。",person:'lira',
+  endingAlt:"三人の保管係に札を分け、二人が集まったときだけ復元できる模型があります。使う人が選んだ品や、他の人と集計する値も守りたいと考えています。",
+  intro:"三人の保管係に札を分け、二人が集まったときだけ復元できる模型があります。使う人が選んだ品や、他の人と集計する値も守りたいと考えています。",
+  lesson:"暗号プロトコルは、選択を明かさず受け取ることや、入力を渡さず計算することなどをそれぞれ扱います。秘密分散の模型では、必要な枚数の札があれば元の値を復元できます。",
+  scenarios:[
+   {...scenario("選んだ一つの品を受け取り、受け渡す人にどれか知られない方法と、元の記録を渡さず合計だけ得る方法はどれですか？",privateComputationAndSharing.observe.choices,[privateComputationAndSharing.observe.answer],"伝えるものを限る二つの目的"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-observe"},
+   {...scenario("法11で作った札 (1,7) と (2,10) から、元の数を選びます。二つの値の差は３です。",privateComputationAndSharing.review.choices,[privateComputationAndSharing.review.answer],"二枚から切片を求める"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-review"},
+   {...scenario("ハッシュの値や、一枚だけの札から何を言えますか？",privateComputationAndSharing.apply.choices,[privateComputationAndSharing.apply.answer],"照合と復元の違い"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
