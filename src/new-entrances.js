@@ -1,3 +1,4 @@
+import {quantumAndPostQuantum} from "./workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation.js";
 import {cryptographicThreatReview} from "./workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results.js";
 import {privateComputationAndSharing} from "./workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares.js";
 import {challengeZeroKnowledgeCommitment} from "./workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret.js";
@@ -14188,6 +14189,14 @@ export const newEntrances={
    {...scenario("決められた文章に署名し、署名と本文を公開する窓口にはどんな前提が必要ですか？",cryptographicThreatReview.observe.choices,[cryptographicThreatReview.observe.answer],"署名の公開と記録"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-observe"},
    {...scenario("８種類の目印から、三回独立に選ぶ模型で、重なり方はどうなりますか？",cryptographicThreatReview.review.choices,[cryptographicThreatReview.review.answer],"衝突の小さな確率"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-review"},
    {...scenario("いつもと違う輪の動きと、外から観測できる時間の差が報告されました。どの対策を選びますか？",cryptographicThreatReview.apply.choices,[cryptographicThreatReview.apply.answer],"外からの観測と部品異常"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-apply"},
+  ]},
+ 'workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation':{region:'workshop',title:"光で確かめる鍵の分配と、耐量子の計算を比べよう",goal:"量子の道具を使う方法と、量子計算を想定して作られた計算手順を区別します。",person:'lira',
+  endingAlt:"工房には光の測り方を使って鍵を分ける模型があります。既存の通信で使える耐量子の計算も、別の道具として確認しました。",
+  intro:"工房には光の測り方を使って鍵を分ける模型があります。既存の通信で使える耐量子の計算も、別の道具として確認しました。",
+  lesson:"量子鍵配送は光などの量子状態を使い、別の認証経路と検査を組み合わせます。耐量子暗号は量子計算の影響を想定し、通常の計算機で使える鍵共有や署名の仕組みです。",
+  scenarios:[
+   {...scenario("光を送る側と受ける側が測り方を照合します。次に何を確認しますか？",quantumAndPostQuantum.observe.choices,[quantumAndPostQuantum.observe.answer],"量子鍵配送の模型"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-observe"},
+   {...scenario("通常の計算機で実行した ML-KEM-768 の結果は、何を示していますか？",quantumAndPostQuantum.review.choices,[quantumAndPostQuantum.review.answer],"耐量子の標準の確認"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

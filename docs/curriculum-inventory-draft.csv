@@ -3150,8 +3150,8 @@ SEC-Crypto:トピック:KA Core・例:13a,SEC,SEC-Crypto,トピック,KA Core・
 SEC-Crypto:トピック:KA Core・例:13b,SEC,SEC-Crypto,トピック,KA Core・例,13b,誕生日攻撃,検証済み,８種類に三回割り当てた衝突確率22/64と１組の確率を比較,coverage-sec-crypto.md,28,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:13c,SEC,SEC-Crypto,トピック,KA Core・例,13c,サイドチャネル,検証済み,外から見える時間と秘密の関係を考え、実装を評価する方針を選択,coverage-sec-crypto.md,29,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:13d,SEC,SEC-Crypto,トピック,KA Core・例,13d,故障注入攻撃,検証済み,すでに観測された故障記録から、検証に失敗した出力を渡さない防御を選択,coverage-sec-crypto.md,30,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:14a,SEC,SEC-Crypto,トピック,KA Core・例,14a,量子暗号,部分,605で BB84 風の基底と標本を操作。実装や一般の安全性は未評価。,coverage-sec-crypto.md,31,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:14b,SEC,SEC-Crypto,トピック,KA Core・例,14b,耐量子暗号,部分,839で小さい LWE 公開鍵暗号の生成・復元と改変例。ML-KEM の実装や一般の安全性は未評価。,coverage-sec-crypto.md,32,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:14a,SEC,SEC-Crypto,トピック,KA Core・例,14a,量子暗号,検証済み,BB84型の基底と試料の照合、認証された経路、実ML-KEMと移行を比較,coverage-sec-crypto.md,31,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:14b,SEC,SEC-Crypto,トピック,KA Core・例,14b,耐量子暗号,検証済み,通常の計算機で実行したML-KEM-768の一致と、鍵確立・署名・移行の役割を確認,coverage-sec-crypto.md,32,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:15a,SEC,SEC-Crypto,トピック,KA Core・例,15a,ブロックチェーン,部分,606・607でハッシュ連鎖と固定難易度の枝比較。実際の分散合意は未評価。,coverage-sec-crypto.md,33,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:15b,SEC,SEC-Crypto,トピック,KA Core・例,15b,暗号資産,部分,608で署名と未使用記録の譲渡模型。実際の取引・ネットワーク・合意は未評価。,coverage-sec-crypto.md,34,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:CS Core:1,SEC,SEC-Crypto,学習成果,CS Core,1,安全性とプライバシーを支える暗号の役割を説明,ゲーム内の代替評価を検証済み,同じ秘密での保護、受取人だけの復号、別の認証、収集自体の制限を選ぶ,coverage-sec-crypto.md,40,原典照合結果は監査記録参照
@@ -3165,7 +3165,7 @@ SEC-Crypto:学習成果:KA Core:8,SEC,SEC-Crypto,学習成果,KA Core,8,現代�
 SEC-Crypto:学習成果:KA Core:9,SEC,SEC-Crypto,学習成果,KA Core,9,暗号アルゴリズムの安全性を比較,ゲーム内の代替評価を検証済み,比較する機密性と完全性、予測される再送への対策、用途ごとの認証の根拠を選ぶ,coverage-sec-crypto.md,48,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:10,SEC,SEC-Crypto,学習成果,KA Core,10,鍵交換と失敗を軽減する方法を説明,ゲーム内の代替評価を検証済み,X25519で同じ32バイトを得た結果と、相手・やり取り・用途の認証を別に選ぶ,coverage-sec-crypto.md,49,原典照合結果は監査記録参照
 SEC-Crypto:学習成果:KA Core:11,SEC,SEC-Crypto,学習成果,KA Core,11,暗号の部品とプロトコルの実用例を説明,ゲーム内の代替評価を検証済み,利用の例から認証する相手、保護する区間、署名、秘密、複数の要件を選ぶ,coverage-sec-crypto.md,50,原典照合結果は監査記録参照
-SEC-Crypto:学習成果:KA Core:12,SEC,SEC-Crypto,学習成果,KA Core,12,量子暗号と量子計算の影響を議論,部分,605の BB84 風模型と610の小さい周期探索。耐量子方式や自由な議論は未評価。,coverage-sec-crypto.md,51,原典照合結果は監査記録参照
+SEC-Crypto:学習成果:KA Core:12,SEC,SEC-Crypto,学習成果,KA Core,12,量子暗号と量子計算の影響を議論,ゲーム内の代替評価を検証済み,測定・基底の照合と誤りの検査、RSA・楕円曲線への影響、耐量子の鍵共有と署名を選び分ける,coverage-sec-crypto.md,51,原典照合結果は監査記録参照
 SEC-Engineering:トピック:CS Core:1,SEC,SEC-Engineering,トピック,CS Core,1,誤り・事故・攻撃下でも信頼できるシステム,部分,依頼328で３経路と対策を比較し、329で公開設定と漏れた鍵の固定例を試す。事故・誤りを含む一般的な設計は未対応,coverage-sec-engineering.md,9,原典照合結果は監査記録参照
 SEC-Engineering:トピック:CS Core:2,SEC,SEC-Engineering,トピック,CS Core,2,プライバシー機能・制御の設計と導入,部分,依頼194〜196で収集・閲覧・監査と集計推論の固定例。実際の設計・導入は未対応,coverage-sec-engineering.md,10,原典照合結果は監査記録参照
 SEC-Engineering:トピック:CS Core:3,SEC,SEC-Engineering,トピック,CS Core,3,問題・状況の分析,部分,依頼328で資産・経路・前提・限られた対策を扱う固定模型。一般の分析は未対応,coverage-sec-engineering.md,11,原典照合結果は監査記録参照
