@@ -3199,7 +3199,7 @@ SEC-Forensics:学習成果:KA Core:5,SEC,SEC-Forensics,学習成果,KA Core,5,�
 SEC-Forensics:学習成果:KA Core:6,SEC,SEC-Forensics,学習成果,KA Core,6,専門家証言の責任,未照合,対応教材を要照合。,coverage-sec-forensics.md,26,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:7,SEC,SEC-Forensics,学習成果,KA Core,7,イメージから検索語でデータを回復,ゲーム内の代替評価を検証済み,二つの許可ファイルに対し、検索語FERRYの一致とファイル・行・記録時刻を照合,coverage-sec-forensics.md,27,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:8,SEC,SEC-Forensics,学習成果,KA Core,8,アプリ・Web 等の履歴から再構成,ゲーム内の代替評価を検証済み,実SQLiteに三つの時差付き記録を入れ、共通の時点で並べ、最初に観測した操作を選ぶ,coverage-sec-forensics.md,28,原典照合結果は監査記録参照
-SEC-Forensics:学習成果:KA Core:9,SEC,SEC-Forensics,学習成果,KA Core,9,ネットワーク通信の取得・分析,未照合,対応教材を要照合。,coverage-sec-forensics.md,29,原典照合結果は監査記録参照
+SEC-Forensics:学習成果:KA Core:9,SEC,SEC-Forensics,学習成果,KA Core,9,ネットワーク通信の取得・分析,ゲーム内の代替評価を検証済み,自分で作ったループバックTCP通信を端点で記録し、３メッセージの順・ラベル・長さと層の違いを分析,coverage-sec-forensics.md,29,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:10,SEC,SEC-Forensics,学習成果,KA Core,10,モバイル調査の課題への対処,未照合,対応教材を要照合。,coverage-sec-forensics.md,30,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:11,SEC,SEC-Forensics,学習成果,KA Core,11,ツールによる侵害調査,ゲーム内の代替評価を検証済み,写しのハッシュ照合と二つの独立した記録の相違から、追加確認の必要を選ぶ,coverage-sec-forensics.md,31,原典照合結果は監査記録参照
 SEC-Forensics:学習成果:KA Core:12,SEC,SEC-Forensics,学習成果,KA Core,12,調査妨害の特定と軽減,未照合,対応教材を要照合。,coverage-sec-forensics.md,32,原典照合結果は監査記録参照

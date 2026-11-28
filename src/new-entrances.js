@@ -1,3 +1,4 @@
+import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
 import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
 import {normalizeHarborForensicTimeline} from "./workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones.js";
 import {defensibleHarborAuditLog} from "./workshop-design-an-independent-audit-log-with-protected-sequence-and-time.js";
@@ -14332,6 +14333,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受け取った資料を、どの範囲まで扱いますか？",readOnlyDiskEvidence.observe.choices,[readOnlyDiskEvidence.observe.answer],"指定された検索の範囲"),operationTrial:"fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-observe"},
    {...scenario("検索語『FERRY』について、何を記録して返しますか？",readOnlyDiskEvidence.review.choices,[readOnlyDiskEvidence.review.answer],"FAT12 のイメージでの検索結果"),operationTrial:"fpl-workshop-recover-a-permitted-note-from-a-verified-training-disk-image-review"},
+  ]},
+ 'workshop-record-the-length-and-order-of-owned-loopback-ferry-messages':{region:'workshop',title:"工房の二つの道具の間で、どの知らせが届いたか記録しよう",goal:"調べてよい通信だけを記録し、明らかになった範囲を説明します。",person:'lira',
+  endingAlt:"工房で用意した送る道具と受け取る道具を、同じ計算機の中でつなぎます。架空の運航情報だけをやりとりし、着いた順と大きさを数えました。",
+  intro:"工房で用意した送る道具と受け取る道具を、同じ計算機の中でつなぎます。架空の運航情報だけをやりとりし、着いた順と大きさを数えました。",
+  lesson:"通信の調査では、許可された接続と記録する範囲を決めます。受信したメッセージの順や長さを調べ、どの層の観測から何が分かるかを分けます。",
+  scenarios:[
+   {...scenario("運航の試験のため、どの通信を調べますか？",reviewOwnedLoopbackTraffic.observe.choices,[reviewOwnedLoopbackTraffic.observe.answer],"試験の対象"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-observe"},
+   {...scenario("受け取る道具に残った値から、何を確認できますか？",reviewOwnedLoopbackTraffic.review.choices,[reviewOwnedLoopbackTraffic.review.answer],"工房内のTCPで実際に受けた三件"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

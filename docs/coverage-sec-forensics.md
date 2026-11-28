@@ -26,7 +26,7 @@
 | 6 | KA Core | 専門家証言の責任 | 未照合 | 対応教材を要照合。 |
 | 7 | KA Core | イメージから検索語でデータを回復 | ゲーム内の代替評価を検証済み | 二つの許可ファイルに対し、検索語FERRYの一致とファイル・行・記録時刻を照合 |
 | 8 | KA Core | アプリ・Web 等の履歴から再構成 | ゲーム内の代替評価を検証済み | 実SQLiteに三つの時差付き記録を入れ、共通の時点で並べ、最初に観測した操作を選ぶ |
-| 9 | KA Core | ネットワーク通信の取得・分析 | 未照合 | 対応教材を要照合。 |
+| 9 | KA Core | ネットワーク通信の取得・分析 | ゲーム内の代替評価を検証済み | 自分で作ったループバックTCP通信を端点で記録し、３メッセージの順・ラベル・長さと層の違いを分析 |
 | 10 | KA Core | モバイル調査の課題への対処 | 未照合 | 対応教材を要照合。 |
 | 11 | KA Core | ツールによる侵害調査 | ゲーム内の代替評価を検証済み | 写しのハッシュ照合と二つの独立した記録の相違から、追加確認の必要を選ぶ |
 | 12 | KA Core | 調査妨害の特定と軽減 | 未照合 | 対応教材を要照合。 |
@@ -42,3 +42,5 @@
 操作、検証、評価の範囲は[時計の書き方が違う記録を、同じ時刻へ揃えて並べよう](workshop-reconstruct-a-harbor-timeline-from-records-in-several-time-zones-audit.md)を参照。
 
 操作、検証、評価の範囲は[調べてよい帳面だけを、原本と同じ写しから探そう](workshop-recover-a-permitted-note-from-a-verified-training-disk-image-audit.md)を参照。
+
+操作、検証、評価の範囲は[工房の二つの道具の間で、どの知らせが届いたか記録しよう](workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-audit.md)を参照。
