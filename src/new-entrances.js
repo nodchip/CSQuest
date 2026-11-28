@@ -1,3 +1,4 @@
+import {evaluateSharedKioskSecurityAndPrivacy} from "./workshop-test-who-can-view-shared-kiosk-information-after-a-visit.js";
 import {evaluateSocialImpactAndConsent} from "./workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to.js";
 import {evaluateEnergyAndMaterialUse} from "./workshop-measure-energy-and-materials-across-two-repair-lifetimes.js";
 import {inspectThreeUsabilityHeuristics} from "./workshop-inspect-a-notice-prototype-with-three-usability-heuristics.js";
@@ -12402,6 +12403,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("申し込んだ人数のほかに、誰にどんな影響があったかどう調べますか？",evaluateSocialImpactAndConsent.observe.choices,[evaluateSocialImpactAndConsent.observe.answer],"会場と水晶で申し込む固定例"),operationTrial:"fpl-workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to-observe"},
    {...scenario("別の活動に連絡先を使うとき、今の説明のままでよいでしょうか？",evaluateSocialImpactAndConsent.review.choices,[evaluateSocialImpactAndConsent.review.answer],"案内を別の活動に活用したいという相談"),operationTrial:"fpl-workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to-review"},
+  ]},
+ 'workshop-test-who-can-view-shared-kiosk-information-after-a-visit':{region:'workshop',title:"共同の案内端末で、次の人に何が見えるか調べよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"祭りの案内端末は何人も順に使います。旅人が離れたあと、記録が必要な人と、見える範囲を確かめます。",
+  intro:"祭りの案内端末は何人も順に使います。旅人が離れたあと、記録が必要な人と、見える範囲を確かめます。",
+  lesson:"セキュリティの評価では、許可された人の操作と不適切な参照・変更の防止を検証します。プライバシーの評価では、必要な情報か、目的と公開範囲に合うかを調べます。共用端末では手続後と再開時も同じ条件が保たれるか確かめます。",
+  scenarios:[
+   {...scenario("手続を終えた後の共用端末では、どの情報を確認しますか？",evaluateSharedKioskSecurityAndPrivacy.observe.choices,[evaluateSharedKioskSecurityAndPrivacy.observe.answer],"旅人が申し込みを終えた場面"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-observe"},
+   {...scenario("セキュリティとプライバシーの確認票に、どの違いを残しますか？",evaluateSharedKioskSecurityAndPrivacy.review.choices,[evaluateSharedKioskSecurityAndPrivacy.review.answer],"確認票に残す内容"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
