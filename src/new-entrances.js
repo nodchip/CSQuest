@@ -1,3 +1,4 @@
+import {traceReservationRequirementChange} from "./workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records.js";
 import {prototypeFerrySeatsForRequirements} from "./workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.js";
 import {formalizeReservationTransitions} from "./workshop-assemble-a-reservation-specification-from-checkable-state-transitions.js";
 import {prioritizeEarlyRequirementRiskReduction} from "./workshop-schedule-early-tests-for-the-riskiest-route-requirements.js";
@@ -12933,6 +12934,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("空きと満員の両方を確かめる試作に、どの部品を置きますか？",prototypeFerrySeatsForRequirements.observe.choices,[prototypeFerrySeatsForRequirements.observe.answer],"受付に置く候補"),operationTrial:"fpl-workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-observe"},
    {...scenario("旅人が満員で止まったとき、どんな要件を加えて試しますか？",prototypeFerrySeatsForRequirements.review.choices,[prototypeFerrySeatsForRequirements.review.answer],"使った人から届いた固定の意見"),operationTrial:"fpl-workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement-review"},
+  ]},
+ 'workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records':{region:'workshop',title:"予約の上限を変えると、どこを作り直すか調べよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"工房は一人に二席まで認めていました。今後は一席までにします。以前の予約を持っている旅人への扱いを分けて考えます。",
+  intro:"工房は一人に二席まで認めていました。今後は一席までにします。以前の予約を持っている旅人への扱いを分けて考えます。",
+  lesson:"製品の要件が変わると、関連する設計、実装、保存データ、試験と利用者への案内を調べます。新しい条件で作る記録と、以前の約束で作った記録を分け、扱いと確認方法を決めます。",
+  scenarios:[
+   {...scenario("新しい一席の上限は、どの機能や記録に影響しますか？",traceReservationRequirementChange.observe.choices,[traceReservationRequirementChange.observe.answer],"上限を参照する場所"),operationTrial:"fpl-workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records-observe"},
+   {...scenario("変更後に使えることを、どの版と状態で確かめますか？",traceReservationRequirementChange.review.choices,[traceReservationRequirementChange.review.answer],"版を渡すための確認"),operationTrial:"fpl-workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
