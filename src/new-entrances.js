@@ -1,3 +1,4 @@
+import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
 import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
 import {pipeReadStates} from "./workshop-read-the-chute-until-all-its-writers-have-left.js";
 import {networkInterfaceLayers} from "./workshop-choose-an-interface-for-a-distant-calculation.js";
@@ -8009,6 +8010,15 @@ export const newEntrances={
    {...scenario("別の記憶を持つ GPU で同じ入力への処理を続けます。入力をどこに置きますか？",layoutNearWork.memory.choices,[layoutNearWork.memory.answer],"必要な時に、どの装置から読めるか確認します。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory"},
    {...scenario("得たいのは重さだけです。四件の重さを連続して読みたいなら、どちらの配置にしますか？",layoutNearWork.layout.choices,[layoutNearWork.layout.answer],"重さだけの列を作った場合と比べます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-layout"},
    {...scenario("二人が別々の値を書きます。どちらの位置なら同じキャッシュ行に書きますか？",layoutNearWork.lines.choices,[layoutNearWork.lines.answer],"値の位置を64バイトごとの範囲に分けます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-lines"},
+  ]},
+ 'workshop-check-when-the-other-bench-can-see-the-writing':{region:'workshop',title:"二つの台で記録の見える順番を確かめられました",goal:"二人の操作順と、他の活動に値が見える条件を調べよう。",person:'lira',
+  endingAlt:"別々の台にいる二人が、木箱に保管した品と掲げた目印を順に確認している。",
+  intro:"東と西の係がそれぞれ一つの値を書き、相手の値を読みます。それぞれが見た順序のほかに、二人に共通する一つの順序を決められるか考えましょう。",
+  lesson:"逐次一貫性では、各活動の順番を保つ一つの全体順序で、読み取った値を説明できます。各操作が原子的でも、異なる場所の操作が全員に同じ順で見えるとは限りません。release 書込みの値を対応する acquire 読取りが受け取ると、その前に書いたデータを公開する順序を作れます。",
+  scenarios:[
+   {...scenario("二人が書いてから相手を読みます。逐次一貫な順序で、二人がともに0を読めますか？",memoryOrderingAndPublication.orders.choices,[memoryOrderingAndPublication.orders.answer],"それぞれの0に必要な順番を足します。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-orders"},
+   {...scenario("二人の書込みがしばらく保留されました。二人が0を読む理由はどれですか？",memoryOrderingAndPublication.buffer.choices,[memoryOrderingAndPublication.buffer.answer],"実行した操作と、相手に見えるまでを分けます。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-buffer"},
+   {...scenario("品物を書いた後の旗1を、読み手が acquire で読みました。いつ品物が見えますか？",memoryOrderingAndPublication.release.choices,[memoryOrderingAndPublication.release.answer],"旗の値だけでなく、書き手と読み手の操作を見ます。"),operationTrial:"fpl-workshop-check-when-the-other-bench-can-see-the-writing-release"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

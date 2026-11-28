@@ -2630,7 +2630,7 @@ PDC-Communication:トピック:CS Core:2b,PDC,PDC-Communication,トピック,CS 
 PDC-Communication:トピック:CS Core:2c,PDC,PDC-Communication,トピック,CS Core,2c,I/O 通信路の API,検証済み,パイプの非ブロッキングと読み取り上限、データが残る閉鎖とEOFを比較する。,coverage-pdc-communication.md,13,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3a,PDC,PDC-Communication,トピック,CS Core,3a,共有メモリと異種メモリ間の転送,検証済み,CPU側とGPU側の記憶の違い、必要な入力と中間値の転送、共有メモリの依頼と対照。,coverage-pdc-communication.md,14,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:3b,PDC,PDC-Communication,トピック,CS Core,3b,階層・共有範囲・局所性・偽共有,検証済み,64バイトの行の例と、書く変数を分けただけでは行が分かれない場合を確認。,coverage-pdc-communication.md,15,原典照合結果は監査記録参照
-PDC-Communication:トピック:CS Core:3c,PDC,PDC-Communication,トピック,CS Core,3c,原子性の限界、一貫性、局所順序,部分,依頼104・508で単一値の無効化と操作順、1002で原子的・非原子的な品物の固定例を比較。一般の原子性や実装は未評価。,coverage-pdc-communication.md,16,原典照合結果は監査記録参照
+PDC-Communication:トピック:CS Core:3c,PDC,PDC-Communication,トピック,CS Core,3c,原子性の限界、一貫性、局所順序,検証済み,各場所の原子的操作と全体順、局所順、保留を区別する。,coverage-pdc-communication.md,16,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:4a,PDC,PDC-Communication,トピック,CS Core,4a,協調して維持する map 等のデータ構造,部分,依頼129で鍵ごとの記録を読む固定例。複数主体による協調維持や実装は未評価。,coverage-pdc-communication.md,17,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:4b,PDC,PDC-Communication,トピック,CS Core,4b,所有、共有、分割、複製、不変、版管理,部分,依頼190・191で複製と分割の固定模型。不変・版管理や一般の選択は未評価。,coverage-pdc-communication.md,18,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5a,PDC,PDC-Communication,トピック,KA Core,5a,単送・多送・中継と経路,部分,依頼129で１対１の伝言箱。多送や一般の経路構成は未評価。,coverage-pdc-communication.md,19,原典照合結果は監査記録参照
@@ -2642,7 +2642,7 @@ PDC-Communication:トピック:KA Core:5f,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5g,PDC,PDC-Communication,トピック,KA Core,5g,多重化、完了・スケジューラ、非同期 API,部分,997で２通信路の準備通知、通知後の競合、非同期操作の保留と完了を比較。実 API・スケジューラ・一般の多重化は未評価。,coverage-pdc-communication.md,25,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5h,PDC,PDC-Communication,トピック,KA Core,5h,通信路の形式化と解析,部分,1000で２主体の待ち合わせ・１通箱の有限状態を全探索し、完了とデッドロックを区別。CSP の構文や一般の形式的検証は未評価。,coverage-pdc-communication.md,26,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA Core,5i,待ち行列理論による性能予測,部分,993で M/M/1 の定常平均、994で有限観測の未完了時間、995で疑似乱数による４つの有限観測を比較。有限バッファ、実測や一般の分布は未評価。,coverage-pdc-communication.md,27,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,部分,依頼508で逐次一貫性と書込み待機を比較し、1001で２つの原子的変数、1002で原子的・非原子的な品物の release/acquire と relaxed を比較。一般の実行や実装は未評価。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,検証済み,逐次一貫な六通りの並びと非逐次一貫の模型、公開の条件を比較する。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA Core,5k,共有データの解放と参照管理,部分,816で使用中の目印と再確認、1003で生の参照と安全な所有権取得を固定した順序で比較。一般の回収方式や実装は未評価。,coverage-pdc-communication.md,29,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5l,PDC,PDC-Communication,トピック,KA Core,5l,データ配置・転送、局所性、通信量の削減,検証済み,行ごとの並びと項目ごとの並び、GPUに中間結果を保つ実測、転送や計算を重ねる余地を比較。,coverage-pdc-communication.md,30,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA Core,5m,分散共有メモリ、RDMA,部分,1004で通常の RDMA 書込みと伝言、登録範囲・鍵・権限・通知を固定例で比較。1005で分散共有メモリの写しの無効化と完了順序を固定例で比較。一般の整合性モデルと実装は未評価。,coverage-pdc-communication.md,31,原典照合結果は監査記録参照
@@ -2655,10 +2655,10 @@ PDC-Communication:学習成果:KA Core:2,PDC,PDC-Communication,学習成果,KA C
 PDC-Communication:学習成果:KA Core:3,PDC,PDC-Communication,学習成果,KA Core,3,複数拠点から取得し集約する並列プログラム,部分,依頼130の分担・集約は関連例。複数拠点への要求や実プログラムは未評価。,coverage-pdc-communication.md,45,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:4,PDC,PDC-Communication,学習成果,KA Core,4,バッファあり・なしの生産者消費者の性能比較,部分,依頼129で待機と順序を比較。性能測定と実プログラムは未評価。,coverage-pdc-communication.md,46,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:5,PDC,PDC-Communication,学習成果,KA Core,5,通信の安全性が用途に十分か判断,部分,998で固定した用途と４つの攻撃に対する設定を試す。実システムや一般の安全性判断は未評価。,coverage-pdc-communication.md,47,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:6,PDC,PDC-Communication,学習成果,KA Core,6,逐次一貫性に反するアクセス順の例,部分,依頼508で書込みを一時保持して双方が０を読む固定例。一般の実装は未評価。,coverage-pdc-communication.md,48,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:6,PDC,PDC-Communication,学習成果,KA Core,6,逐次一貫性に反するアクセス順の例,ゲーム内の代替評価を検証済み,二台の書込み・読取りとそれぞれ0を読む順を操作し、全体順が存在しない根拠を選ぶ。,coverage-pdc-communication.md,48,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:7,PDC,PDC-Communication,学習成果,KA Core,7,待機する送信によるデッドロックの例,部分,依頼131で双方向の同期送信待ちを操作。一般の API は未評価。,coverage-pdc-communication.md,49,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:8,PDC,PDC-Communication,学習成果,KA Core,8,複数ロックの進行不能を避ける手法,部分,依頼30で共通順序を選ぶ固定例。自由な説明や一般のプログラムは未評価。,coverage-pdc-communication.md,50,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:9,PDC,PDC-Communication,学習成果,KA Core,9,アクセスやメッセージの順序変更を示すプログラム,部分,依頼508の一時置き場の固定模型。実言語での再現は未評価。,coverage-pdc-communication.md,51,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:9,PDC,PDC-Communication,学習成果,KA Core,9,アクセスやメッセージの順序変更を示すプログラム,ゲーム内の代替評価を検証済み,保留と反映、公開に必要な順序を選ぶ。自由なコードと実機再現は評価外。,coverage-pdc-communication.md,51,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:10,PDC,PDC-Communication,学習成果,KA Core,10,競合率による楽観・保守的制御の比較,部分,依頼451で競合のない・ある固定順序の拒否と待ちを比較。確率的な競合率や実時間は未評価。,coverage-pdc-communication.md,52,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:11,PDC,PDC-Communication,学習成果,KA Core,11,楽観的更新が完了しない例,部分,依頼451で他方が割り込み２回拒否される固定順序。同じ干渉が続く場合の可能性を説明し、有限の観察から無限を断定しない。一般の進行保証は未評価。,coverage-pdc-communication.md,53,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:12,PDC,PDC-Communication,学習成果,KA Core,12,より拡張性・信頼性・可用性の高いストアへ変更,未照合,実システムの変更と評価は未確認。,coverage-pdc-communication.md,54,原典照合結果は監査記録参照
