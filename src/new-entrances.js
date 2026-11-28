@@ -1,3 +1,4 @@
+import {pairedBenchmarkConfidenceInterval} from "./workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark.js";
 import {identifyThreePerformanceBottlenecks} from "./workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components.js";
 import {benchmarkScanAndIndexedLookup} from "./workshop-measure-and-plot-a-scan-and-an-index-on-the-same-lookup-work.js";
 import {amdahlGustafsonAndScalingModes} from "./workshop-calculate-fixed-work-and-scaled-work-speedups-and-efficiencies.js";
@@ -13482,6 +13483,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三工房でどこを半分にすると効果が大きく、何ミリ秒になりますか？",identifyThreePerformanceBottlenecks.observe.choices,[identifyThreePerformanceBottlenecks.observe.answer],"順に進む３部分の時間（ミリ秒）"),operationTrial:"fpl-workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components-observe"},
    {...scenario("帯域と応答の待ち、計算の時間をどう区別しますか？",identifyThreePerformanceBottlenecks.review.choices,[identifyThreePerformanceBottlenecks.review.answer],"測定して区別する手がかり"),operationTrial:"fpl-workshop-identify-compute-bandwidth-and-latency-bottlenecks-from-timing-components-review"},
+  ]},
+ 'workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark':{region:'workshop',title:"繰り返し計測した差から、どれくらいの不確かさがあるか読もう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は一覧と索引の検索を、同じ条件で組にして８回ずつ測りました。差の平均だけでなく、測ったばらつきと区間も調べます。",
+  intro:"工房は一覧と索引の検索を、同じ条件で組にして８回ずつ測りました。差の平均だけでなく、測ったばらつきと区間も調べます。",
+  lesson:"性能の計測にはばらつきと測定条件の違いがあります。比較の対応を保って差をまとめ、平均の信頼区間の仮定を確認します。入力、順序、回数や環境を記録し、次の試験を考えます。",
+  scenarios:[
+   {...scenario("平均、ばらつき、区間はそれぞれ何を表しますか？",pairedBenchmarkConfidenceInterval.observe.choices,[pairedBenchmarkConfidenceInterval.observe.answer],"実際の８組の時間差（一覧 − 索引）"),operationTrial:"fpl-workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark-observe"},
+   {...scenario("同じ測定を使う時に、どんな前提や未確認を記録しますか？",pairedBenchmarkConfidenceInterval.review.choices,[pairedBenchmarkConfidenceInterval.review.answer],"計測で残る不確かさ"),operationTrial:"fpl-workshop-estimate-uncertainty-with-a-paired-confidence-interval-for-a-benchmark-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
