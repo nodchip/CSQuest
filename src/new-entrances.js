@@ -1,3 +1,4 @@
+import {threeWayMergeForGateReports} from "./workshop-merge-two-gate-reports-and-verify-the-common-base.js";
 import {reviewInventoryBoundaryInAChange} from "./workshop-review-a-reservation-change-with-an-inventory-boundary-test.js";
 import {pairAndSwarmWorkshopRoles} from "./workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work.js";
 import {facilitateTeamDesignConflictResolution} from "./workshop-resolve-a-route-design-conflict-without-attacking-colleagues.js";
@@ -12726,6 +12727,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの結果のどこに問題があり、何を直してほしいと伝えますか？",reviewInventoryBoundaryInAChange.observe.choices,[reviewInventoryBoundaryInAChange.observe.answer],"在庫が３枚あるときの試験"),operationTrial:"fpl-workshop-review-a-reservation-change-with-an-inventory-boundary-test-observe"},
    {...scenario("直した後、どの経路を再試験してレビューを終えますか？",reviewInventoryBoundaryInAChange.review.choices,[reviewInventoryBoundaryInAChange.review.answer],"修正後に見る結果"),operationTrial:"fpl-workshop-review-a-reservation-change-with-an-inventory-boundary-test-review"},
+  ]},
+ 'workshop-merge-two-gate-reports-and-verify-the-common-base':{region:'workshop',title:"共通の記録から二人が変えた箇所を見て、二つの案を統合しよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"二人の係が西門の案内を別々に変えました。使った元の記録と双方の変更を、版管理で並べて調べます。",
+  intro:"二人の係が西門の案内を別々に変えました。使った元の記録と双方の変更を、版管理で並べて調べます。",
+  lesson:"版管理での協働では、共通の版とそれぞれの変更を残します。変更が衝突した場合は意図と正しい内容を関係者と確認し、統合後の記録と未解決の状態を検査します。",
+  scenarios:[
+   {...scenario("三つの版を見て、どの内容を現地で確認しますか？",threeWayMergeForGateReports.observe.choices,[threeWayMergeForGateReports.observe.answer],"Gitで取り出した route.txt の三つの版"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-observe"},
+   {...scenario("統合した記録の状態と、案内の内容をどう確かめますか？",threeWayMergeForGateReports.review.choices,[threeWayMergeForGateReports.review.answer],"統合するために確認したこと"),operationTrial:"fpl-workshop-merge-two-gate-reports-and-verify-the-common-base-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

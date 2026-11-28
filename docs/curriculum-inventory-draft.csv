@@ -2973,7 +2973,7 @@ SE-Teamwork:トピック:CS Core:1,SE,SE-Teamwork,トピック,CS Core,1,公式�
 SE-Teamwork:トピック:CS Core:2,SE,SE-Teamwork,トピック,CS Core,2,チーム内の対立と解決,検証済み,違う目的・負担を見つけ、傾聴、共通の基準、試行、判断の手順を選ぶ,coverage-se-teamwork.md,10,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:3a,SE,SE-Teamwork,トピック,CS Core,3a,ペア作業・群作業,検証済み,２人・３人の役割と変更、確認、交代を選ぶ,coverage-se-teamwork.md,11,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:3b,SE,SE-Teamwork,トピック,CS Core,3b,コードレビュー,検証済み,通常、境界、過大な予約の違いを見つけ、具体的な指摘と再検証を選ぶ,coverage-se-teamwork.md,12,原典照合結果は監査記録参照
-SE-Teamwork:トピック:CS Core:3c,SE,SE-Teamwork,トピック,CS Core,3c,版管理による協働,部分,59で３版の固定例。実チーム・実ツールは未評価。,coverage-se-teamwork.md,13,原典照合結果は監査記録参照
+SE-Teamwork:トピック:CS Core:3c,SE,SE-Teamwork,トピック,CS Core,3c,版管理による協働,検証済み,実Gitの３段階と、現地の根拠を使った２親の統合を追う,coverage-se-teamwork.md,13,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:4-本体,SE,SE-Teamwork,トピック,CS Core,4-本体,役割と責任,部分,650で３担当の固定例。ソフトウェアチームの実践は未評価。,coverage-se-teamwork.md,14,原典照合結果は監査記録参照・番号を要確認
 SE-Teamwork:トピック:CS Core:4a,SE,SE-Teamwork,トピック,CS Core,4a,チームワークの利点,部分,1111で異なる視点・確認事項の共有を扱う。一般の効果や実チームは未評価。,coverage-se-teamwork.md,15,原典照合結果は監査記録参照
 SE-Teamwork:トピック:CS Core:4b,SE,SE-Teamwork,トピック,CS Core,4b,協働のリスクと複雑さ,部分,1111で参加の偏りや疲労への配慮を選ぶ。一般のリスク分析・実チームは未評価。,coverage-se-teamwork.md,16,原典照合結果は監査記録参照
