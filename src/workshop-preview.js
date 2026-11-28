@@ -1,3 +1,4 @@
+import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
 import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
 import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
@@ -5602,6 +5603,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-decompose":{button:'workshop-turn-a-delivery-job-into-smaller-conditional-tasks-trial',label:"この判断を試す",success:"上の仕事から下の仕事へ分け、その条件が合う方法を選びます。",run:hierarchicalDeliveryTaskCases.decompose.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-methods":{button:'workshop-turn-a-delivery-job-into-smaller-conditional-tasks-trial',label:"この判断を試す",success:"作る、道を通るなど、別の部分の条件を読みながら組み合わせます。",run:hierarchicalDeliveryTaskCases.methods.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-limits":{button:'workshop-turn-a-delivery-job-into-smaller-conditional-tasks-trial',label:"この判断を試す",success:"専門知識で探索を絞ります。用意した方法の範囲で、必要な条件を調べます。",run:hierarchicalDeliveryTaskCases.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-layers":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"前の事実で選べる行動を置き、その次に生じ得る事実を置きます。",run:lampPlanningGraphCases.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-mutex":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"二つの目標を支える行動が同時に使えない場合、事実もその段で相互排他になります。",run:lampPlanningGraphCases.mutex.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-extract":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"最後の目標を支える行動を選び、その前提を前の段に戻って確かめます。",run:lampPlanningGraphCases.extract.run,draw:drawNoticeLogicTable},

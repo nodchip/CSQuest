@@ -1,3 +1,4 @@
+import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
 import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
 import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
@@ -9803,6 +9804,15 @@ export const newEntrances={
    {...scenario("最初の状態から、どんな行動を置けますか？",lampPlanningGraphCases.layers.choices,[lampPlanningGraphCases.layers.answer],"一回分の力を持つ道具で、灯りAとBをつける"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-layers"},
    {...scenario("次の段に二つの灯りの情報が出たら、その場で両方が点灯したといえますか？",lampPlanningGraphCases.mutex.choices,[lampPlanningGraphCases.mutex.answer],"事実や行動が同じ段に並んでも、同時に使えるとは限らない"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-mutex"},
    {...scenario("両方が点灯する最初の段から、どんな計画を取り出せますか？",lampPlanningGraphCases.extract.choices,[lampPlanningGraphCases.extract.answer],"放電済みの道具を、もう一度充電できる"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-extract"},
+  ]},
+ 'workshop-turn-a-delivery-job-into-smaller-conditional-tasks':{region:'workshop',title:"配達の仕事を分け、今できる手を組み合わせられました",goal:"配達を小さい仕事に分け、今の条件で実行できる手の組を選びましょう。",person:'lira',
+  endingAlt:"配達工房の係が品を包む作業台や道を選ぶ場所を順に確認しています。",
+  intro:"村の配達には品の支度、道選び、運ぶ作業があります。品の在庫がない、橋が閉じているといったときには、その部分だけ別の手順を選びます。",
+  lesson:"階層的計画では、大きな仕事に対して用意した方法を選び、実行できる行動になるまで分けます。方法を選ぶ条件と、分けた仕事同士が使う資源や順序を確認します。",
+  scenarios:[
+   {...scenario("大きい配達の仕事から、実行できる手を得るにはどう分けますか？",hierarchicalDeliveryTaskCases.decompose.choices,[hierarchicalDeliveryTaskCases.decompose.answer],"「村に届ける」を、三つの仕事に分ける"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-decompose"},
+   {...scenario("品がなく、橋も閉じている場合、どの部品を選び直しますか？",hierarchicalDeliveryTaskCases.methods.choices,[hierarchicalDeliveryTaskCases.methods.answer],"荷がないときと、橋が閉じたときを見分ける"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-methods"},
+   {...scenario("使える計画を見つけるには、階層のどの条件を確かめますか？",hierarchicalDeliveryTaskCases.limits.choices,[hierarchicalDeliveryTaskCases.limits.answer],"どんな作業の分け方を用意したかを確かめる"),operationTrial:"fpl-workshop-turn-a-delivery-job-into-smaller-conditional-tasks-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

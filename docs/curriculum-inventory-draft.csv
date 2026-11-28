@@ -316,7 +316,7 @@ AI-Planning:トピック:Non-core:2,AI,AI-Planning,トピック,Non-core,2,計�
 AI-Planning:トピック:Non-core:3,AI,AI-Planning,トピック,Non-core,3,全順序計画,検証済み,固定の順序を二通り検査し、全ての行動を一列にした実行と前提を確かめる。,coverage-ai-planning.md,11,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:4,AI,AI-Planning,トピック,Non-core,4,半順序計画,検証済み,RとPの独立、PからHへの因果リンク、通れる条件を消すTの前後制約を選ぶ。,coverage-ai-planning.md,12,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:5,AI,AI-Planning,トピック,Non-core,5,計画グラフと GraphPlan,検証済み,事実と行動の層、維持の行動、干渉と両立しない支えを調べ、前提まで戻る。,coverage-ai-planning.md,13,原典照合結果は監査記録参照
-AI-Planning:トピック:Non-core:6,AI,AI-Planning,トピック,Non-core,6,階層的計画,部分,依頼545で配達を分解し、在庫と道に応じた方法を選ぶ。一般のタスクネットワークや自動探索は未評価。,coverage-ai-planning.md,14,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:6,AI,AI-Planning,トピック,Non-core,6,階層的計画,検証済み,配達の抽象タスクを分解し、在庫と通れる道で別の方法を選び、実行できる操作と干渉を確認する。,coverage-ai-planning.md,14,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:7,AI,AI-Planning,トピック,Non-core,7,計画言語と表現,部分,依頼544で札と PDDL の固定断片から初期状態・目標・前提・効果の意味を確認。言語全体や計画器の利用は未評価。,coverage-ai-planning.md,15,原典照合結果は監査記録参照・親子重複候補
 AI-Planning:トピック:Non-core:7a,AI,AI-Planning,トピック,Non-core,7a,PDDL,検証済み,固定の領域と問題の記述で述語、前提、効果、初期状態、目標を区別する。,coverage-ai-planning.md,16,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:8,AI,AI-Planning,トピック,Non-core,8,複数エージェントの計画,部分,依頼548で２人の地点と向かい合う移動の衝突を避ける。一般の多人数・資源競合は未評価。,coverage-ai-planning.md,17,原典照合結果は監査記録参照
