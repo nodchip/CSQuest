@@ -1,3 +1,4 @@
+import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
@@ -7869,6 +7870,15 @@ export const newEntrances={
    {...scenario("荷札の確定と灯りの点検を別々に始めました。荷札が確定したら何をしますか？",cartWorkOrder.waiting.choices,[cartWorkOrder.waiting.answer],"積み込みと出発で必要な仕事を一つずつ確かめます。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-waiting"},
    {...scenario("刻み2で荷を積み終え、灯りの点検は刻み4で終わりました。いつ出発しますか？",cartWorkOrder.release.choices,[cartWorkOrder.release.answer],"積み込みと点検が両方終わる時刻を探します。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-release"},
    {...scenario("灯りの点検を途中で中止しました。次に何をしますか？",cartWorkOrder.failure.choices,[cartWorkOrder.failure.answer],"仕事が終わった理由も区別しましょう。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-failure"},
+  ]},
+ 'workshop-find-which-worker-and-address-to-use':{region:'workshop',title:"荷物を担当する係に知らせを届けられました",goal:"仕事の担当、処理する活動、知らせの届く場所を区別しよう。",person:'lira',
+  endingAlt:"東と西の窓口を示す札を前に、連絡係が受け持ちと新しい届け先を確認している。",
+  intro:"東門と西門には別々の集計係がいます。西の係が別の窓口に移っても、担当の係に到着の知らせを届けましょう。",
+  lesson:"並行に進む仕事では、担当の名前、処理するプロセスやスレッド、通信に使う届け先を区別します。一つのプロセスに複数のスレッドが存在できます。人や装置から届く出来事は、発信元をプログラム内の活動と分けて扱います。",
+  scenarios:[
+   {...scenario("西の係が新しい窓口に移ります。西の荷の知らせを届けるには何を変えますか？",workerAddresses.role.choices,[workerAddresses.role.answer],"同じ担当と変わる届け先を分けて考えます。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-role"},
+   {...scenario("東西二つの処理は、一つの Node.js プロセスで動きます。どう区別しますか？",workerAddresses.worker.choices,[workerAddresses.worker.answer],"同じ値を持つ識別子だけでは区別できません。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-worker"},
+   {...scenario("門番とセンサーが到着を知らせます。受け手の処理とどう区別しますか？",workerAddresses.boundary.choices,[workerAddresses.boundary.answer],"発信元と、その入力を受けて動く活動を見ます。"),operationTrial:"fpl-workshop-find-which-worker-and-address-to-use-boundary"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

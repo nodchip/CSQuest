@@ -1,3 +1,4 @@
+import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
@@ -5411,6 +5412,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-which-worker-and-address-to-use-role":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"担当と届け先の対応を設定する",success:"移動した係にも届けられました。",run:workerAddresses.role.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-which-worker-and-address-to-use-worker":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"一つのプロセスにある活動を識別する",success:"二つの活動を識別できました。",run:workerAddresses.worker.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-which-worker-and-address-to-use-boundary":{button:'workshop-find-which-worker-and-address-to-use-trial',label:"外部主体とプログラム内の活動を区別する",success:"発信元の種類と受け手を整理できました。",run:workerAddresses.boundary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-load-the-cart-before-everyone-has-finished-waiting":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"必要な前提だけに合わせて始める",success:"積み込みを早く始められました。",run:cartWorkOrder.waiting.run,draw:drawNoticeLogicTable},
  "fpl-workshop-load-the-cart-before-everyone-has-finished-release":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"二つの仕事の合流を確かめる",success:"必要な二つの仕事の完了を待てました。",run:cartWorkOrder.release.run,draw:drawNoticeLogicTable},
  "fpl-workshop-load-the-cart-before-everyone-has-finished-failure":{button:'workshop-load-the-cart-before-everyone-has-finished-trial',label:"失敗した前提に依存する仕事を保留する",success:"点検が済むまで安全に待てました。",run:cartWorkOrder.failure.run,draw:drawNoticeLogicTable},
