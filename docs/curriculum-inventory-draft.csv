@@ -322,8 +322,8 @@ AI-Planning:トピック:Non-core:7a,AI,AI-Planning,トピック,Non-core,7a,PDD
 AI-Planning:トピック:Non-core:8,AI,AI-Planning,トピック,Non-core,8,複数エージェントの計画,検証済み,二台の共同の状態と待機を使い、同時の頂点衝突と逆向きの辺衝突を検査する。,coverage-ai-planning.md,17,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:9,AI,AI-Planning,トピック,Non-core,9,MDP に基づく計画,検証済み,状態、報酬、行動依存の遷移確率と有限地平の最善値の更新を選ぶ。,coverage-ai-planning.md,18,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:10,AI,AI-Planning,トピック,Non-core,10,計画・実行・動的な再計画の接続,部分,依頼546で橋の観測後に経路を選び直し、797で旅の途中に２回の変化へ対応。観測誤りや一般の動的環境は未評価。,coverage-ai-planning.md,19,原典照合結果は監査記録参照・親子重複候補
-AI-Planning:トピック:Non-core:10a,AI,AI-Planning,トピック,Non-core,10a,条件付き計画,部分,依頼546で通行可否に応じた２分岐を事前に決める。一般の観測と分岐は未評価。,coverage-ai-planning.md,20,原典照合結果は監査記録参照
-AI-Planning:トピック:Non-core:10b,AI,AI-Planning,トピック,Non-core,10b,継続的な計画,部分,797 で固定地図の２回の変更を観測し、その都度現在地から道順を選ぶ。一般の連続的な計画器・観測誤りは未評価。,coverage-ai-planning.md,21,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:10a,AI,AI-Planning,トピック,Non-core,10a,条件付き計画,検証済み,出発時の観測に合う複数の分岐を用意し、観測が不明な場合の行動を選ぶ。,coverage-ai-planning.md,20,原典照合結果は監査記録参照
+AI-Planning:トピック:Non-core:10b,AI,AI-Planning,トピック,Non-core,10b,継続的な計画,検証済み,移動後の現在地、変わった辺、残る目標から計画を更新し、さらに観測の矛盾を扱う。,coverage-ai-planning.md,21,原典照合結果は監査記録参照
 AI-Planning:トピック:Non-core:10c,AI,AI-Planning,トピック,Non-core,10c,確率的な計画,検証済み,一日と二日で違う方針、確率で変わる次の状態の最善の手を比較する。,coverage-ai-planning.md,22,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:1,AI,AI-Planning,学習成果,明示なし,1,計画問題の状態・目標・操作を構築,ゲーム内の代替評価を検証済み,閉じた門と開いた門からの計画の各状態と操作の部品を選ぶ。,coverage-ai-planning.md,30,原典照合結果は監査記録参照
 AI-Planning:学習成果:明示なし:2,AI,AI-Planning,学習成果,明示なし,2,問題を PDDL で記述し計画器で解く,ゲーム内の代替評価を検証済み,PDDLの領域と問題の記述に対応する札と、二つの初期状態で可能な計画を選ぶ。,coverage-ai-planning.md,31,原典照合結果は監査記録参照

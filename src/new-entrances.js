@@ -1,3 +1,4 @@
+import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
 import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
@@ -9833,6 +9834,15 @@ export const newEntrances={
    {...scenario("今何ができて、次にどうなるかを、どの状態と手で表しますか？",finiteFerryMdpCases.states.choices,[finiteFerryMdpCases.states.answer],"渡し舟の状態と、選んだ手で得られる点を記録する"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-states"},
    {...scenario("残り一日なら、状態ごとの最善はどの手ですか？",finiteFerryMdpCases.lastDay.choices,[finiteFerryMdpCases.lastDay.answer],"残りが一日なら、明日以降の点は使わない"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-lastDay"},
    {...scenario("残り二日で舟が使える場合、二日分を合わせてどの手を選びますか？",finiteFerryMdpCases.twoDays.choices,[finiteFerryMdpCases.twoDays.answer],"残り二日で、舟はいま使える"),operationTrial:"fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-twoDays"},
+  ]},
+ 'workshop-replan-from-the-ridge-when-the-next-road-closes':{region:'workshop',title:"道が変わっても、着いた場所から先を組み直せました",goal:"出発前の条件に備えて道を選び、旅の途中で条件が変わったら今いる場所から組み直しましょう。",person:'lira',
+  endingAlt:"修理中の橋の近くで、使者が通れる道を見つけて塔へ向かっています。",
+  intro:"塔へ知らせを届けるため、橋と峠のどちらが通れるか確かめます。峠まで進むと、その先の道が閉じたという新しい報告が来ます。",
+  lesson:"条件付き計画は、観測した条件に応じて選ぶ手順を用意します。継続的な計画では、実行中も前提を確かめ、新しい観測を使って今の状態から残りを組み直します。",
+  scenarios:[
+   {...scenario("出発の時に分かる通行の違いに、どんな手順を用意しますか？",conditionalAndContinualPlansCases.branches.choices,[conditionalAndContinualPlansCases.branches.answer],"出発前に、橋を使えるかで二つの手順を用意する"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-branches"},
+   {...scenario("峠で新しい閉鎖を聞いたら、どこから残りの手順を考えますか？",conditionalAndContinualPlansCases.during.choices,[conditionalAndContinualPlansCases.during.answer],"峠まで進んだところで、峠から塔へ行く道が閉じた"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-during"},
+   {...scenario("さらに報告が食い違った場合、どのように実行を続けますか？",conditionalAndContinualPlansCases.observe.choices,[conditionalAndContinualPlansCases.observe.answer],"書庫まで進んだら、今度は塔への報告が食い違う"),operationTrial:"fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-observe"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {conditionalAndContinualPlansCases} from "./workshop-replan-from-the-ridge-when-the-next-road-closes.js";
 import {finiteFerryMdpCases} from "./workshop-plan-for-two-ferry-days-with-action-dependent-chances.js";
 import {twoCartJointPlanCases} from "./workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses.js";
 import {hierarchicalDeliveryTaskCases} from "./workshop-turn-a-delivery-job-into-smaller-conditional-tasks.js";
@@ -5605,6 +5606,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-branches":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"観測の結果に対応する手順を持っておけば、出発時の条件で処理を選べます。",run:conditionalAndContinualPlansCases.branches.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-during":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"現にいる場所、観測した変更、まだ残っている目標をそろえて計画します。",run:conditionalAndContinualPlansCases.during.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-replan-from-the-ridge-when-the-next-road-closes-observe":{button:'workshop-replan-from-the-ridge-when-the-next-road-closes-trial',label:"この判断を試す",success:"最初に分けた条件だけでは扱えない変更があれば、その時の状況で手順を見直します。",run:conditionalAndContinualPlansCases.observe.run,draw:drawNoticeLogicTable},
  "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-states":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"この模型では、今の状態と手に応じて報酬と次の状態が決まります。",run:finiteFerryMdpCases.states.run,draw:drawNoticeLogicTable},
  "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-lastDay":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"最終日にはその日の点を比較し、状態ごとに最大の値を使います。",run:finiteFerryMdpCases.lastDay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-plan-for-two-ferry-days-with-action-dependent-chances-twoDays":{button:'workshop-plan-for-two-ferry-days-with-action-dependent-chances-trial',label:"この判断を試す",success:"今日の得点と、次の状態で選べる手の価値を合わせると、残りの日数に応じた判断ができます。",run:finiteFerryMdpCases.twoDays.run,draw:drawNoticeLogicTable},
