@@ -1,3 +1,4 @@
+import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
@@ -6527,6 +6528,16 @@ export const newEntrances={
    {...scenario("32件のうち後ろのほうにある台帳29を、いくつの名前で見つけられますか？",workshopFollowANameToTheRightLedgerTrials.indices.choices,[workshopFollowANameToTheRightLedgerTrials.indices.answer],"最初から確かめる場合と、並びを使って候補を減らす場合を比べます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-indices"},
    {...scenario("大きな書庫で、名前から候補を絞ったら何を確認しますか？",workshopFollowANameToTheRightLedgerTrials.real.choices,[workshopFollowANameToTheRightLedgerTrials.real.answer],"似た表示や同じハッシュでも、本当に同じ名前かを見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-real"},
    {...scenario("台帳の名前や、本文の実際の置き場所が変わったら、何を更新しますか？",workshopFollowANameToTheRightLedgerTrials.updates.choices,[workshopFollowANameToTheRightLedgerTrials.updates.answer],"名前から台帳を探す情報と、台帳の本文を探す情報を分けます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-updates"},
+  ]},
+ 'workshop-open-different-shelves-through-one-place':{region:'workshop',title:"違う場所の書庫に、一つの入口から通う",goal:"装置を分けて管理し、目的に合う書庫をつないで使おう。",person:'lira',
+  endingAlt:"工房で仲間が異なる保管場所につながる入口を設け、それぞれの書庫を開いている。",
+  intro:"広くなった工房には、近くの棚、遠くの仲間と共有する棚、一時的に使う棚があります。同じ道で入れるようにしながら、向こうでどの道具が何をしているか調べましょう。",
+  lesson:"装置上の領域の分割、記録を管理するファイルシステム、名前空間へのマウントは違う段階です。共通の窓口から、ローカルや遠隔のファイルシステム、一時領域などにアクセスできます。共通の読み書きの窓口でも、下で引き受ける処理は対象によって異なります。",
+  scenarios:[
+   {...scenario("記録装置を分け、利用できる書庫にするには何が必要ですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.answer],"記憶の範囲、ファイルの管理、名前から使う入口を区別します。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-partition"},
+   {...scenario("どの種類の書庫を使うと、近くの記録、遠い記録、作業中の記録を読めますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.answer],"どこからデータを取り、どう見せるか考えます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-styles"},
+   {...scenario("同じように開いたファイル、パイプ、装置は同じものですか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.answer],"Windowsで調べた種類と、実行した操作を見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-interfaces"},
+   {...scenario("書庫を取り外す前に、どんな状態を確かめますか？",workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.choices,[workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.answer],"名前を探す入口、既に開いた参照、保存を待つ書込みを見ます。"),operationTrial:"fpl-workshop-open-different-shelves-through-one-place-vfs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

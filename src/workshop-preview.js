@@ -1,3 +1,4 @@
+import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
@@ -5287,6 +5288,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-open-different-shelves-through-one-place-partition":{button:'workshop-open-different-shelves-through-one-place-trial',label:"領域の分割から書庫をつなぐまでを分ける",success:"物理装置と、名前を付けて使う仕組みを整理しました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.partition.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-different-shelves-through-one-place-styles":{button:'workshop-open-different-shelves-through-one-place-trial',label:"四種類の接続を使い分ける",success:"仕事に合う接続先を選べました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.styles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-different-shelves-through-one-place-interfaces":{button:'workshop-open-different-shelves-through-one-place-trial',label:"三つの開いた参照を照合する",success:"共通の窓口と対象の種類を分けました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.interfaces.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-open-different-shelves-through-one-place-vfs":{button:'workshop-open-different-shelves-through-one-place-trial',label:"つなぐ、使う、外すときの役割を選ぶ",success:"書庫を利用する前後の条件を決められました。",run:workshopOpenDifferentShelvesThroughOnePlaceTrials.vfs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-name-to-the-right-ledger-paths":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"名前と台帳の識別番号を照合する",success:"同じ名前と同じ実体を区別しました。",run:workshopFollowANameToTheRightLedgerTrials.paths.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-name-to-the-right-ledger-indices":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"二つの探索で確認する名前の数を比べる",success:"順番を使って探す候補を減らせました。",run:workshopFollowANameToTheRightLedgerTrials.indices.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-name-to-the-right-ledger-real":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"索引と最後の名前の照合を選ぶ",success:"探す範囲と、確かめる名前を分けました。",run:workshopFollowANameToTheRightLedgerTrials.real.run,draw:drawNoticeLogicTable},

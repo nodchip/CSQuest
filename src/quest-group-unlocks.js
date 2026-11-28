@@ -78,7 +78,8 @@ const chains={
   ['protect-the-workshop-and-its-records'],
   ['keep-memory-for-each-job'],
   ['guide-the-workshop-machines'],
-  ['organize-the-workshop-files']
+  ['organize-the-workshop-files'],
+  ['make-the-archive-reliable']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
