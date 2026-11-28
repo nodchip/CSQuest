@@ -1,3 +1,4 @@
+import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
@@ -5684,6 +5685,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-first":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"前回の価値を０とし、今の報酬とその先を足して最大の行動を取ります。１回目に見える価値は２と６です。",run:WorkshopBellmanPolicies.first.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-value":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"価値反復は、今回の価値を、どの行動が一番大きくなるかで更新します。この回は最大が０＋1/2×６＝３です。",run:WorkshopBellmanPolicies.value.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-policy":{button:'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-trial',label:"この判断を試す",success:"方策反復は決めた行動の価値を求め、その結果で方針を変えます。価値反復は、更新のたびに一番よい行動の価値を取ります。",run:WorkshopBellmanPolicies.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-bandit":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"活用でAを選ぶ4/5に、探索のAの1/15が加わります。試した結果で最もよい箱が変わることがあります。",run:WorkshopExplorationModels.bandit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-state":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"マルコフ決定過程は状態、行動、遷移と報酬を表します。この例は開閉を状態に持たないと、同じ行動の結果を区別できません。",run:WorkshopExplorationModels.state.run,draw:drawNoticeLogicTable},
  "fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-methods":{button:'workshop-balance-exploration-and-exploitation-and-model-a-gate-state-trial',label:"この判断を試す",success:"強化学習には、明示的な状況の模型で見積もる方法と、経験から直接に価値や方策を調整する方法があります。",run:WorkshopExplorationModels.methods.run,draw:drawNoticeLogicTable},

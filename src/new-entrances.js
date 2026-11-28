@@ -1,3 +1,4 @@
+import {WorkshopBellmanPolicies} from "./workshop-update-values-and-improve-a-policy-on-the-same-two-state-map.js";
 import {WorkshopExplorationModels} from "./workshop-balance-exploration-and-exploitation-and-model-a-gate-state.js";
 import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
@@ -10625,6 +10626,15 @@ export const newEntrances={
    {...scenario("箱A、B、Cを選ぶ確率はどうなりますか？",WorkshopExplorationModels.bandit.choices,[WorkshopExplorationModels.bandit.answer],"三つの箱から一つを選ぶ"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-bandit"},
    {...scenario("門を渡るための状態に何を含めますか？",WorkshopExplorationModels.state.choices,[WorkshopExplorationModels.state.answer],"行動で、行ける場所が変わる"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-state"},
    {...scenario("道の仕組みを知るかどうかで、何を使いますか？",WorkshopExplorationModels.methods.choices,[WorkshopExplorationModels.methods.answer],"道の変化の仕組みを知っているか"),operationTrial:"fpl-workshop-balance-exploration-and-exploitation-and-model-a-gate-state-methods"},
+  ]},
+ 'workshop-update-values-and-improve-a-policy-on-the-same-two-state-map':{region:'workshop',title:"先の報酬から価値と運び方を選び直した",goal:"一回ずつ価値を更新する方法と、方針を決めてから改善する方法を試してください。",person:'lira',
+  endingAlt:"二つの工房をつないだ小道で、今の報酬と後の報酬を置き比べる見習い",
+  intro:"小さな地図の二地点に仕事があります。いま仕事を終えるか、少し先へ進んで大きな報酬を得るかを比べます。",
+  lesson:"価値反復は、次の状態の価値と今の報酬から、最もよい行動の価値を更新します。方策反復では、現在の方策での価値を調べてから、その結果を使って行動を改善します。",
+  scenarios:[
+   {...scenario("最初の１回で、AとBの価値はいくつですか？",WorkshopBellmanPolicies.first.choices,[WorkshopBellmanPolicies.first.answer],"一手で得られる報酬を比べる"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-first"},
+   {...scenario("Bの価値が６になった後は、Aで何を選びますか？",WorkshopBellmanPolicies.value.choices,[WorkshopBellmanPolicies.value.answer],"前の回でBの価値が６になった"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-value"},
+   {...scenario("今の方針から、新しい方針へどう変えますか？",WorkshopBellmanPolicies.policy.choices,[WorkshopBellmanPolicies.policy.answer],"一つの行動方針をいったん決める"),operationTrial:"fpl-workshop-update-values-and-improve-a-policy-on-the-same-two-state-map-policy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
