@@ -1,3 +1,4 @@
+import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
@@ -5298,6 +5299,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-measure-what-the-virtual-workroom-adds-exits":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"管理側へ渡す回数と時間を比べる",success:"同じ仕事に必要な追加の時間を比べました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-what-the-virtual-workroom-adds-emulation":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"計算の答えと実行の時間を照合する",success:"命令を選ぶ仕事が加わった場合を観察しました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-what-the-virtual-workroom-adds-paths":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"測る負荷と費用の項目を選ぶ",success:"費用が変わる場所を整理できました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-measure-what-the-virtual-workroom-adds-compare":{button:'workshop-measure-what-the-virtual-workroom-adds-trial',label:"全体の仕事と一人の待ちを測る",success:"まとめる利点と待たせる時間を選べました。",run:workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-same-plan-with-different-tools-layers":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"仮想化する対象を分類する",success:"見せるものと、裏で動くものを分けました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-same-plan-with-different-tools-independent":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"エミュレーションと隔離を組み合わせる",success:"必要な機能と使える物の範囲を別々に選べました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.independent.run,draw:drawNoticeLogicTable},
  "fpl-workshop-run-the-same-plan-with-different-tools-portable":{button:'workshop-run-the-same-plan-with-different-tools-trial',label:"二つの環境で同じ命令を試す",success:"同じ仮想の命令が動くことを確かめました。",run:workshopRunTheSamePlanWithDifferentToolsTrials.portable.run,draw:drawNoticeLogicTable},

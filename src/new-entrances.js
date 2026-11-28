@@ -1,3 +1,4 @@
+import {workshopMeasureWhatTheVirtualWorkroomAddsTrials} from "./workshop-measure-what-the-virtual-workroom-adds.js";
 import {workshopRunTheSamePlanWithDifferentToolsTrials} from "./workshop-run-the-same-plan-with-different-tools.js";
 import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
@@ -6648,6 +6649,16 @@ export const newEntrances={
    {...scenario("違う符を動かしながら、隣の箱には入れないようにするには何が必要ですか？",workshopRunTheSamePlanWithDifferentToolsTrials.independent.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.independent.answer],"符を読み替える場合と、箱を別に守る場合を比べます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-independent"},
    {...scenario("同じWebAssemblyの部品をNode.jsとEdgeで動かすと、どんな結果になりましたか？",workshopRunTheSamePlanWithDifferentToolsTrials.portable.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.portable.answer],"入力と結果を見て、別に必要な機能があるか考えます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-portable"},
    {...scenario("違う機械や実行環境へ手順を移す場合、何を確かめますか？",workshopRunTheSamePlanWithDifferentToolsTrials.select.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.select.answer],"命令、ファイルと通信、使う窓口を分けて用意します。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-select"},
+  ]},
+ 'workshop-measure-what-the-virtual-workroom-adds':{region:'workshop',title:"別の工房として動かしたときに増える時間を測る",goal:"計算、記憶、装置を分け、同じ仕事で増える費用を比べよう。",person:'lira',
+  endingAlt:"工房の仲間が作業を終えた品をそろえながら、砂時計で手順ごとにかかる時間を見ている。",
+  intro:"別々の工房として一つの機械を使うようになり、注文によって仕上がる時間が変わりました。道具が計算する時間と、建物の管理係に頼んで返事を待つ時間を分けて数えましょう。",
+  lesson:"仮想化の費用には、CPUが管理側へ処理を渡す回数、番地の変換、装置の処理や待ち時間があります。同じ結果になる仕事を比べ、どこで追加の費用が発生するかを調べます。依頼をまとめると回数は減りますが、最初の依頼を待たせることがあります。",
+  scenarios:[
+   {...scenario("一回40 nsのやり取りが八回の場合と二回の場合で、どれだけ違いますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.answer],"仕事の計算はどちらも1000 nsとします。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-exits"},
+   {...scenario("同じ計算を進める部品で、命令を毎回調べると何が変わりましたか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.answer],"二つの実行で答えが同じか、時間がどれだけ違うか見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-emulation"},
+   {...scenario("仮想化にかかる費用を、どんな仕事別に測りますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.answer],"CPU、記憶、入出力が持つ違う費用を見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-paths"},
+   {...scenario("依頼をまとめる方法で、どんな結果を確かめますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.answer],"仕事全体で終わる数と、一件の待ち時間を比べます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
