@@ -1,3 +1,4 @@
+import {communicateWithSponsorCustomerAndUsers} from "./workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users.js";
 import {includeDifferentPeopleInTeamReview} from "./workshop-remove-barriers-so-more-guild-members-can-review-a-change.js";
 import {meetingAgendaAndDependentWork} from "./workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule.js";
 import {teamRolesAndReleasePlan} from "./workshop-assign-roles-and-follow-a-team-plan-through-a-release-review.js";
@@ -12762,6 +12763,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("違う条件で使う仲間が報告できるように、何を変えますか？",includeDifferentPeopleInTeamReview.observe.choices,[includeDifferentPeopleInTeamReview.observe.answer],"確認に参加する仲間"),operationTrial:"fpl-workshop-remove-barriers-so-more-guild-members-can-review-a-change-observe"},
    {...scenario("参加しやすさと、意見が役に立ったかをどう調べますか？",includeDifferentPeopleInTeamReview.review.choices,[includeDifferentPeopleInTeamReview.review.answer],"参加の方法を直した後"),operationTrial:"fpl-workshop-remove-barriers-so-more-guild-members-can-review-a-change-review"},
+  ]},
+ 'workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users':{region:'workshop',title:"管理する人、頼んだ人、使う人と、それぞれ何を確かめるか決めよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"祭りの案内を道具にします。支払いや運営を決める人、発注した組合、普段使う旅人は、別の事情を持っています。",
+  intro:"祭りの案内を道具にします。支払いや運営を決める人、発注した組合、普段使う旅人は、別の事情を持っています。",
+  lesson:"チームの外の管理者、非技術職、顧客、実際の利用者は、必要な情報や意思決定の役割が異なります。目的と技術の仕組みを適切な言葉で伝え、要望の理由と利用場面を確かめ、誰と何を決めたかを記録します。",
+  scenarios:[
+   {...scenario("相手ごとにどんな情報を伝え、どんな判断を聞きますか？",communicateWithSponsorCustomerAndUsers.observe.choices,[communicateWithSponsorCustomerAndUsers.observe.answer],"工房の外の関係者"),operationTrial:"fpl-workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users-observe"},
+   {...scenario("管理側の希望と旅人の必要が違うとき、どう調べ誰と決めますか？",communicateWithSponsorCustomerAndUsers.review.choices,[communicateWithSponsorCustomerAndUsers.review.answer],"要望が違ったとき"),operationTrial:"fpl-workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
