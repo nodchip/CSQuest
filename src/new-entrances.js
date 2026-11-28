@@ -1,3 +1,4 @@
+import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
 import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
@@ -8339,6 +8340,15 @@ export const newEntrances={
    {...scenario("西の貸出が終わりました。東が次に借りる時はどの番号を使いますか？",leaseAndGuardedWrite.lease.choices,[leaseAndGuardedWrite.lease.answer],"前の貸出と、新しい貸出を区別します。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-lease"},
    {...scenario("以前の西の更新と、今の東の更新が届きました。どう扱いますか？",leaseAndGuardedWrite.fence.choices,[leaseAndGuardedWrite.fence.answer],"更新する場所で、それぞれの番号を比較します。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-fence"},
    {...scenario("貸出の記録を確認できなくなりました。どのように更新を扱いますか？",leaseAndGuardedWrite.service.choices,[leaseAndGuardedWrite.service.answer],"いまの貸出番号を確かめられるか見ます。"),operationTrial:"fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-service"},
+  ]},
+ 'workshop-start-the-next-job-with-its-own-results-and-order':{region:'workshop',title:"必要な結果だけをそろえて、次の仕事に進めました",goal:"結果を待つ条件、同じ結果の受付、通信の前後を決めよう。",person:'lira',
+  endingAlt:"別々の作業台から二つの確認札が集まり、受付係が必要な仕事だけを始めている。",
+  intro:"配達係はAとBの札を必要とします。別の仕事の札Cを待たずに始める条件を決め、札の順や重複にも気をつけましょう。",
+  lesson:"一部の結果で進める活動には、全員が集まるまで待つ代わりに、必要な結果を待つ future や、届いた結果を集計する方式を使えます。数を条件にするときは、同じ結果を重ねて数えないようにします。論理時計は、伝言などで結ばれた出来事の前後を番号で表す方法です。",
+  scenarios:[
+   {...scenario("AとBがそろいました。別の結果Cがまだの場合、配達を始められますか？",alternativesToGlobalBarrier.needed.choices,[alternativesToGlobalBarrier.needed.answer],"配る作業が必要とする結果を見ます。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-needed"},
+   {...scenario("Aの札が二回、Bが一回届きました。どこで結果がそろいますか？",alternativesToGlobalBarrier.count.choices,[alternativesToGlobalBarrier.count.answer],"到着した通数と、必要な結果の数を区別します。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-count"},
+   {...scenario("伝言の順に番号を付けました。番号だけから何が分かりますか？",alternativesToGlobalBarrier.clock.choices,[alternativesToGlobalBarrier.clock.answer],"番号と、伝言で結ばれる出来事の前後を見ます。"),operationTrial:"fpl-workshop-start-the-next-job-with-its-own-results-and-order-clock"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

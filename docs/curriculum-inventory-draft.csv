@@ -2686,7 +2686,7 @@ PDC-Coordination:トピック:KA Core:4d,PDC,PDC-Coordination,トピック,KA Co
 PDC-Coordination:トピック:KA Core:4e,PDC,PDC-Coordination,トピック,KA Core,4e,ロックの変種・再入・スピンと待機,検証済み,読書きロック、シーケンスロックとRCU、再入、番号札、スピン・休止を使う状況を比較する。,coverage-pdc-coordination.md,31,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4f,PDC,PDC-Coordination,トピック,KA Core,4f,楽観的・保守的な取引制御,検証済み,版を確かめて確定する方式、予約してから値を読む方式、やり直しと待機を比較する。,coverage-pdc-coordination.md,32,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4g,PDC,PDC-Coordination,トピック,KA Core,4g,分散ロックと信頼性,検証済み,期限付きロックの更新、古い取得番号の検査、連絡不能時に更新を確定しない条件を扱う。,coverage-pdc-coordination.md,33,原典照合結果は監査記録参照
-PDC-Coordination:トピック:KA Core:4h,PDC,PDC-Coordination,トピック,KA Core,4h,時計・カウンター・future 等によるバリアの代替,部分,503で時計推定、130で小計の集約を操作。一般のバリア代替・実装は未評価。,coverage-pdc-coordination.md,34,原典照合結果は監査記録参照
+PDC-Coordination:トピック:KA Core:4h,PDC,PDC-Coordination,トピック,KA Core,4h,時計・カウンター・future 等によるバリアの代替,検証済み,必要な結果だけを待つfuture、再送を除いて数える集約、伝言の論理時計を比較する。,coverage-pdc-coordination.md,34,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4i,PDC,PDC-Coordination,トピック,KA Core,4i,投機・選択・取消しと観測・安全性,部分,502で探索の中止依頼と後片付けを比較。一般の取消し・安全性は未評価。,coverage-pdc-coordination.md,35,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4j,PDC,PDC-Coordination,トピック,KA Core,4j,セマフォと条件変数による資源制御,検証済み,二つの許可の取得・返却、条件変数の通知と述語の確認を区別する。,coverage-pdc-coordination.md,36,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4k,PDC,PDC-Coordination,トピック,KA Core,4k,予定・並列ループ・パイプライン・入れ子並列,部分,418で４計算を２人に割当。一般の制御構造は未評価。,coverage-pdc-coordination.md,37,原典照合結果は監査記録参照

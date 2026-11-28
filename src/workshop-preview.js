@@ -1,3 +1,4 @@
+import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
 import {leaseAndGuardedWrite} from "./workshop-check-that-a-borrowed-key-still-belongs-to-its-holder.js";
 import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
@@ -5458,6 +5459,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-start-the-next-job-with-its-own-results-and-order-needed":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"必要な結果だけを待つ",success:"無関係の作業を待たずに始められました。",run:alternativesToGlobalBarrier.needed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-start-the-next-job-with-its-own-results-and-order-count":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"必要な結果を重複させずに数える",success:"別々の二つの確認を待てました。",run:alternativesToGlobalBarrier.count.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-start-the-next-job-with-its-own-results-and-order-clock":{button:'workshop-start-the-next-job-with-its-own-results-and-order-trial',label:"論理時計と実際の時刻を区別する",success:"順序を扱う番号の意味を確かめられました。",run:alternativesToGlobalBarrier.clock.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-lease":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"期限後に新しい貸出を記録する",success:"新しい番号で使える状態にできました。",run:leaseAndGuardedWrite.lease.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-fence":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"古い貸出からの更新を受け付けない",success:"いま有効な更新だけを受け入れられました。",run:leaseAndGuardedWrite.fence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-service":{button:'workshop-check-that-a-borrowed-key-still-belongs-to-its-holder-trial',label:"確認できない状態での安全を保つ",success:"貸出が確認できるまで、確定を誤って伝えずに済みました。",run:leaseAndGuardedWrite.service.run,draw:drawNoticeLogicTable},
