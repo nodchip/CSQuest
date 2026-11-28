@@ -1799,7 +1799,7 @@ GIT-Physical:学習成果:KA Core:8,GIT,GIT-Physical,学習成果,KA Core,8,製�
 GIT-Rendering:トピック:KA Core:1,GIT,GIT-Rendering,トピック,KA Core,1,物体とシーンのモデリング,部分,26・83・637の固定図形と親子変換。一般の物体表現・シーン構築は未評価。,coverage-git-rendering.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Rendering:トピック:KA Core:1a,GIT,GIT-Rendering,トピック,KA Core,1a,ポリゴン・パラメトリック等の物体表現,検証済み,多角形の頂点と曲線の制御点、曲線の中間と近似を比較,coverage-git-rendering.md,10,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:1b,GIT,GIT-Rendering,トピック,KA Core,1b,アフィン・座標系の変換,検証済み,局所座標から世界座標への回転・移動、順序、同次座標を判定,coverage-git-rendering.md,11,原典照合結果は監査記録参照
-GIT-Rendering:トピック:KA Core:1c,GIT,GIT-Rendering,トピック,KA Core,1c,シーングラフ,部分,637で台座・腕・旗・灯りの親子変換を操作。一般の階層や構築は未評価。,coverage-git-rendering.md,12,原典照合結果は監査記録参照
+GIT-Rendering:トピック:KA Core:1c,GIT,GIT-Rendering,トピック,KA Core,1c,シーングラフ,検証済み,台座、腕、灯と別の枝で親変換が伝わる先を計算,coverage-git-rendering.md,12,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:2,GIT,GIT-Rendering,トピック,KA Core,2,カメラと投影のモデリング,部分,64・636で固定点の投影と横移動を比較。一般の姿勢や投影モデルは未評価。,coverage-git-rendering.md,13,原典照合結果は監査記録参照・親子重複候補
 GIT-Rendering:トピック:KA Core:2a,GIT,GIT-Rendering,トピック,KA Core,2a,ピンホールカメラ・相似三角形・投影,検証済み,穴から仮想の面までの距離と、点の奥行きの比から像の横位置と高さを選ぶ。,coverage-git-rendering.md,14,原典照合結果は監査記録参照
 GIT-Rendering:トピック:KA Core:2b,GIT,GIT-Rendering,トピック,KA Core,2b,カメラモデル,検証済み,正面の面への透視と平行投影を比べ、面の距離、カメラの場所と90度の向きを選んで像を確かめる。,coverage-git-rendering.md,15,原典照合結果は監査記録参照
@@ -1826,7 +1826,7 @@ GIT-Rendering:学習成果:KA Core:7,GIT,GIT-Rendering,学習成果,KA Core,7,�
 GIT-Rendering:学習成果:KA Core:8,GIT,GIT-Rendering,学習成果,KA Core,8,２次元変換を３次元へ拡張,ゲーム内の代替評価を検証済み,奥行き・回転軸・行列の大きさ・点と方向を選ぶ固定操作,coverage-git-rendering.md,41,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:9,GIT,GIT-Rendering,学習成果,KA Core,9,テクスチャ・標本化・アンチエイリアスの定義と例,部分,83・638で固定標本と補間を比較。一般的な定義と自由な説明は未評価。,coverage-git-rendering.md,42,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:10,GIT,GIT-Rendering,学習成果,KA Core,10,可視性についてレイトレーシングとラスタ化を比較,部分,641で２線分の投影と視線交差を比較。一般の３次元と性能は未評価。,coverage-git-rendering.md,43,原典照合結果は監査記録参照
-GIT-Rendering:学習成果:KA Core:11,GIT,GIT-Rendering,学習成果,KA Core,11,２次元変換・クリッピングを行うプログラムを作成,部分,26・639で変換と切取りの固定模型。実プログラムの作成は直接評価しない。,coverage-git-rendering.md,44,原典照合結果は監査記録参照
+GIT-Rendering:学習成果:KA Core:11,GIT,GIT-Rendering,学習成果,KA Core,11,２次元変換・クリッピングを行うプログラムを作成,ゲーム内の代替評価を検証済み,並進、枠との交点、中の区間を描く固定処理を順に組む代替,coverage-git-rendering.md,44,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:12,GIT,GIT-Rendering,学習成果,KA Core,12,頂点バッファ・シェーダーを使う実時間描画を実装,部分,871は頂点・索引バッファとシェーダーによる手動描画。連続アニメーションやコード作成は直接評価しない。,coverage-git-rendering.md,45,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:13,GIT,GIT-Rendering,学習成果,KA Core,13,描画手法を比較,部分,641で投影・深度と視線交差、869で即時書込みとタイル内保存の模型を比較。一般の方式や実性能は未評価。,coverage-git-rendering.md,46,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:14,GIT,GIT-Rendering,学習成果,KA Core,14,カメラ変換とモデル変換を比較,ゲーム内の代替評価を検証済み,代替評価。模型ひとつとカメラを別々に動かし、二つの像のどこが変わるか判断する。自由な比較は評価外。,coverage-git-rendering.md,47,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {WorkshopSceneAndClipping} from "./workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window.js";
 import {WorkshopAffineRender} from "./workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions.js";
 import {WorkshopShapeModels} from "./workshop-build-two-dimensional-shapes-from-points-and-curve-controls.js";
 import {WorkshopVisualizationEvaluation} from "./workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers.js";
@@ -10977,6 +10978,15 @@ export const newEntrances={
    {...scenario("回してから移すと、平面の点はどこへ移りますか？",WorkshopAffineRender.plane.choices,[WorkshopAffineRender.plane.answer],"飾りを回してから、工房の座標へ移す"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-plane"},
    {...scenario("x 軸の周りに回した立体の点はどこですか？",WorkshopAffineRender.space.choices,[WorkshopAffineRender.space.answer],"３次元では回す軸を決める"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-space"},
    {...scenario("平面の計算を立体と方向にも使うとき、何が変わりますか？",WorkshopAffineRender.extend.choices,[WorkshopAffineRender.extend.answer],"同じ形の計算で位置と方向を扱う"),operationTrial:"fpl-workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions-extend"},
+  ]},
+ 'workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window':{region:'workshop',title:"親の動きを伝え、窓から見える線だけを残した",goal:"物の親子関係で位置を計算し、線を移して窓の内側を描く手順を選んでください。",person:'lira',
+  endingAlt:"腕につるした灯を回し、窓の枠に入った線の部分を確かめる工房",
+  intro:"工房の小さな腕を回すと灯が付いていきます。模型の線を窓から見せるため、外にはみ出す部分を確かめます。",
+  lesson:"シーングラフでは親の変換を子へ順に重ねます。画面の枠と線を同じ座標にして交点を調べると、範囲の内側だけを残して描けます。",
+  scenarios:[
+   {...scenario("腕を回すと灯と旗はどこに見えますか？",WorkshopSceneAndClipping.tree.choices,[WorkshopSceneAndClipping.tree.answer],"飾りの腕を回したときに動く物"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-tree"},
+   {...scenario("枠の中に残る線はどこからどこですか？",WorkshopSceneAndClipping.clip.choices,[WorkshopSceneAndClipping.clip.answer],"画面に入る部分だけを残す"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-clip"},
+   {...scenario("右へ移す計算と切り取りは、どの順で行いますか？",WorkshopSceneAndClipping.order.choices,[WorkshopSceneAndClipping.order.answer],"移動してから画面の枠に合わせる"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-order"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
