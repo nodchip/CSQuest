@@ -99,7 +99,8 @@ const chains={
   ['test-the-workshops-parallel-designs'],
   ['build-parallel-and-distributed-algorithms'],
   ['represent-and-work-with-the-workshops-records'],
-  ['choose-a-strategy-that-fits-the-problem']
+  ['choose-a-strategy-that-fits-the-problem'],
+  ['compare-the-cost-of-solving-the-problem']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

@@ -15,7 +15,7 @@
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
 | 1 | CS Core | 計算量分析の枠組み | 部分 | 88・334・341・344で操作回数や実測を比較。一般の分析と測定は未評価。 |
-| 1a | CS Core | 最良・平均・最悪 | 部分 | 88で探索位置ごとの比較回数、見つかる本を一様に選ぶ場合の平均と最小・最大を調べる。一般の分布・最悪分析は未評価。 |
+| 1a | CS Core | 最良・平均・最悪 | 検証済み | 線形探索の最良・最悪、成功・不成功の混合を確率で重み付けする平均を比較する。 |
 | 1b | CS Core | 実測と成長の尺度 | 部分 | 344で２規模の不在探索を測り比較回数と併記。一般の実験計画は未評価。 |
 | 1c | CS Core | 入力規模と基本操作 | 検証済み | 入力規模を冊数、基本操作を番号の比較として選び、４規模で同じ条件の線形探索と二分探索を比べる。整列と最後の一致確認の費用は別に扱う。[検証記録](archive-search-policy-audit.md) |
 | 1d | CS Core | 時間と領域の効率 | 部分 | 341で表の保持と再計算を比較。一般の効率評価は未評価。 |
@@ -73,3 +73,5 @@
 | 20 | KA Core | PSPACE と EXP の関係 | 部分 | 868で有限の構成数と決定的な再訪を操作し、PSPACE ⊆ EXP を説明。一般の構成数上界や自由な証明は未評価。 |
 
 `tests/search-growth.test.js`、`tests/search-benchmark.test.js`、`tests/recursion-tree.test.js`、`tests/amortized-credit.test.js`、`tests/complexity-classes.test.js`、`tests/cover-reduction.test.js` は各固定例を検査する。
+
+操作、検証、評価の範囲は[注文の内訳から書庫の仕事を見積もれました](workshop-count-the-search-when-some-orders-are-missing-audit.md)を参照。

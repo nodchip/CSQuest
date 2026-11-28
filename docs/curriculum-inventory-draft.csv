@@ -517,7 +517,7 @@ AI-Vision:学習成果:未記載:9,AI,AI-Vision,学習成果,未記載,9,特徴�
 AI-Vision:学習成果:未記載:10,AI,AI-Vision,学習成果,未記載,10,３種類以上の分類手法を説明,部分,935で高さの規則・最近傍・重心を画素から抽出した特徴で比較。一般的な長短と自由な説明は未評価。,coverage-ai-vision.md,36,原典照合結果は監査記録参照・区分を要確認
 AI-Vision:学習成果:未記載:11,AI,AI-Vision,学習成果,未記載,11,深層学習による視覚問題を実装・評価,部分,661で１次元の畳み込みとプーリングを操作。実画像の学習・評価と自由な実装は未評価。,coverage-ai-vision.md,37,原典照合結果は監査記録参照・区分を要確認
 AL-Complexity:トピック:CS Core:1,AL,AL-Complexity,トピック,CS Core,1,計算量分析の枠組み,部分,88・334・341・344で操作回数や実測を比較。一般の分析と測定は未評価。,coverage-al-complexity.md,17,原典照合結果は監査記録参照・親子重複候補
-AL-Complexity:トピック:CS Core:1a,AL,AL-Complexity,トピック,CS Core,1a,最良・平均・最悪,部分,88で探索位置ごとの比較回数、見つかる本を一様に選ぶ場合の平均と最小・最大を調べる。一般の分布・最悪分析は未評価。,coverage-al-complexity.md,18,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:1a,AL,AL-Complexity,トピック,CS Core,1a,最良・平均・最悪,検証済み,線形探索の最良・最悪、成功・不成功の混合を確率で重み付けする平均を比較する。,coverage-al-complexity.md,18,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:1b,AL,AL-Complexity,トピック,CS Core,1b,実測と成長の尺度,部分,344で２規模の不在探索を測り比較回数と併記。一般の実験計画は未評価。,coverage-al-complexity.md,19,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:1c,AL,AL-Complexity,トピック,CS Core,1c,入力規模と基本操作,検証済み,入力規模を冊数、基本操作を番号の比較として選び、４規模で同じ条件の線形探索と二分探索を比べる。整列と最後の一致確認の費用は別に扱う。[検証記録](archive-search-policy-audit.md),coverage-al-complexity.md,20,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:1d,AL,AL-Complexity,トピック,CS Core,1d,時間と領域の効率,部分,341で表の保持と再計算を比較。一般の効率評価は未評価。,coverage-al-complexity.md,21,原典照合結果は監査記録参照

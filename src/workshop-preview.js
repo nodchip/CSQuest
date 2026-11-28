@@ -1,3 +1,4 @@
+import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
 import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
 import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
@@ -5522,6 +5523,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-the-search-when-some-orders-are-missing-firstAndLast":{button:'workshop-count-the-search-when-some-orders-are-missing-trial',label:"この判断を試す",success:"先頭なら1回で終わり、最後と不在では8冊を調べます。",run:mixedLibrarySearchCases.firstAndLast.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-search-when-some-orders-are-missing-uniform":{button:'workshop-count-the-search-when-some-orders-are-missing-trial',label:"この判断を試す",success:"平均は各回数を確率で重み付けした値です。",run:mixedLibrarySearchCases.uniform.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-search-when-some-orders-are-missing-withMisses":{button:'workshop-count-the-search-when-some-orders-are-missing-trial',label:"この判断を試す",success:"二つの寄与を足すと5.375回で、最大の比較回数は8回です。",run:mixedLibrarySearchCases.withMisses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-why-each-method-fits-its-problem-reduce":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"候補をすべて見るか、小さい問いを一つ残すか",success:"候補の残し方から三つを分類できました。",run:recognizeAlgorithmParadigms.reduce.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-why-each-method-fits-its-problem-combine":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"分ける変換、並び替える変換、答えを保存する方法",success:"手順が保つ情報と、各方法の目的を対応づけられました。",run:recognizeAlgorithmParadigms.combine.run,draw:drawNoticeLogicTable},
  "fpl-workshop-review-why-each-method-fits-its-problem-improve":{button:'workshop-review-why-each-method-fits-its-problem-trial',label:"候補を決める方法と、後で戻れる方法",success:"それぞれが保つ性質から方法を区別できました。",run:recognizeAlgorithmParadigms.improve.run,draw:drawNoticeLogicTable},

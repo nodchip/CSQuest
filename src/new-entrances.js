@@ -1,3 +1,4 @@
+import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
 import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
 import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
 import {iterativeImprovementResiduals} from "./workshop-reroute-earlier-flow-to-let-more-water-through.js";
@@ -8987,6 +8988,15 @@ export const newEntrances={
    {...scenario("時間がかかる問題にどの対応を使ったか、どう調べますか？",recognizeAlgorithmParadigms.cost.choices,[recognizeAlgorithmParadigms.cost.answer],"何を減らし、どこまでの答えを保証するか見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-cost"},
    {...scenario("途中の値を更新する場合と、小さい問いを呼ぶ場合で、何を比べますか？",recognizeAlgorithmParadigms.implement.choices,[recognizeAlgorithmParadigms.implement.answer],"求めるものが同じでも、保持する途中の状態を見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-implement"},
    {...scenario("量子の手順と、通常の探索との比較で何を確認しますか？",recognizeAlgorithmParadigms.quantum.choices,[recognizeAlgorithmParadigms.quantum.answer],"オラクル、測定して得る情報、後の計算の条件を見ます。"),operationTrial:"fpl-workshop-review-why-each-method-fits-its-problem-quantum"},
+  ]},
+ 'workshop-count-the-search-when-some-orders-are-missing':{region:'workshop',title:"注文の内訳から書庫の仕事を見積もれました",goal:"一番少ない比較と多い比較を数え、注文の割合から平均を選びましょう。",person:'lira',
+  endingAlt:"書庫で司書と見習いが、棚の本と注文札を照らし合わせています。",
+  intro:"8冊を先頭から調べます。司書は見つかる注文と棚にない注文を合わせて、比較の回数を知りたがっています。",
+  lesson:"同じ入力規模でも比較回数は探す対象によって変わります。平均は探す対象の確率分布が決め、最悪はその規模で起こる最大の回数を指します。",
+  scenarios:[
+   {...scenario("先頭と最後を含む探索では、最良と最悪は何回ですか？",mixedLibrarySearchCases.firstAndLast.choices,[mixedLibrarySearchCases.firstAndLast.answer],"本の番号を左から一つずつ確かめる"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-firstAndLast"},
+   {...scenario("存在する本の選び方を変えると、平均に何が起きますか？",mixedLibrarySearchCases.uniform.choices,[mixedLibrarySearchCases.uniform.answer],"存在する本を同じ確率で選ぶ"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-uniform"},
+   {...scenario("本が棚にない注文を含め、平均と最悪を選んでください。",mixedLibrarySearchCases.withMisses.choices,[mixedLibrarySearchCases.withMisses.answer],"注文の四分の一では本が棚にない"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-withMisses"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
