@@ -1,3 +1,4 @@
+import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
 import {recordsWithoutOpeningSeals} from "./workshop-add-the-records-without-opening-their-seals.js";
 import {parcelAtGuardedBench} from "./workshop-open-only-the-right-parcel-at-the-guarded-bench.js";
 import {checkRoomBeforeKey} from "./workshop-check-the-room-before-sending-the-key.js";
@@ -7636,6 +7637,16 @@ export const newEntrances={
    {...scenario("暗号文を足した結果を復号すると、どんな数になりますか？",recordsWithoutOpeningSeals.actual.choices,[recordsWithoutOpeningSeals.actual.answer],"元の二種類の数字を位置ごとに比べます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-actual"},
    {...scenario("加算と乗算で、どのような違いを調べますか？",recordsWithoutOpeningSeals.cost.choices,[recordsWithoutOpeningSeals.cost.answer],"一例の大きさと、正しい復号を続けられる余裕を見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-cost"},
    {...scenario("答えを渡す前に、何を確認しますか？",recordsWithoutOpeningSeals.publish.choices,[recordsWithoutOpeningSeals.publish.answer],"誰に何回渡すか、どの値まで必要かを見ます。"),operationTrial:"fpl-workshop-add-the-records-without-opening-their-seals-publish"},
+  ]},
+ 'workshop-send-one-light-mark-through-two-paths':{region:'workshop',title:"二つの経路を通った光の記録が揃いました",goal:"光子を一つずつ送る模型で、経路と位相によって検出の分布が変わることを調べよう。",person:'lira',
+  endingAlt:"観測の工房で、二本の光の経路が木とガラスの道具の上で合わさり、職人が出口ごとに検出札を置いている。",
+  intro:"観測の工房に、一つずつ送った光を二つの出口で調べる道具があります。一回ごとにどこで見つかるかを記録し、光を通す道の設定を変えましょう。",
+  lesson:"光子は一個ずつ用意して、検出の一件ずつとして数えられます。二つの経路が合流する時は、波のように振幅が強め合ったり打ち消し合ったりします。一件ごとの結果を集めると、位相や経路の情報で変わる確率分布が見えてきます。",
+  scenarios:[
+   {...scenario("光を一個ずつ送った時、何を記録しますか？",oneLightMarkTwoPaths.single.choices,[oneLightMarkTwoPaths.single.answer],"一度の検出と、回数を増やした時の割合を分けます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-single"},
+   {...scenario("位相差を変えると、出口の確率はどう変わりますか？",oneLightMarkTwoPaths.phase.choices,[oneLightMarkTwoPaths.phase.answer],"二つの経路が合流した時に、それぞれで強め合うか見ます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-phase"},
+   {...scenario("同じ位相差で10回と1,000回送ると、何を比べられますか？",oneLightMarkTwoPaths.counts.choices,[oneLightMarkTwoPaths.counts.answer],"検出数を、送った数と一緒に見ます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-counts"},
+   {...scenario("どちらの経路か分かる印を付けると何が変わりますか？",oneLightMarkTwoPaths.mark.choices,[oneLightMarkTwoPaths.mark.answer],"位相差を同じにして、記録が残る時と残らない時を比べます。"),operationTrial:"fpl-workshop-send-one-light-mark-through-two-paths-mark"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

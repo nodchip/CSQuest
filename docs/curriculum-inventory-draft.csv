@@ -871,7 +871,7 @@ AR-Performance-Energy:学習成果:KA Core:5,AR,AR-Performance-Energy,学習成�
 AR-Performance-Energy:学習成果:KA Core:6,AR,AR-Performance-Energy,学習成果,KA Core,6,電圧・周波数の動的調整の要点を挙げる,ゲーム内の代替評価を検証済み,電圧の二乗、周波数、仕事の依存、大きさの違う切替費用を比べ、調整と観測の条件を選ぶ。,coverage-ar-performance-energy.md,31,原典照合結果は監査記録参照
 AR-Performance-Energy:学習成果:KA Core:7,AR,AR-Performance-Energy,学習成果,KA Core,7,８ビット量子化と32ビットの省エネルギー改善を測る,ゲーム内の代替評価を検証済み,同一の加算と全件の結果照合、二回のGPU実測をもとに、平均電力・経過時間・完了回数で一回のエネルギーを推定し、別入力の量子化誤差を比較する。,coverage-ar-performance-energy.md,32,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1,AR,AR-Quantum,トピック,KA Core,1,量子計算の原理,部分,74・676・1214・1215で干渉・測定・相関の固定例を扱う。一般の原理と実験は未評価。,coverage-ar-quantum.md,9,原典照合結果は監査記録参照・親子重複候補
-AR-Quantum:トピック:KA Core:1a,AR,AR-Quantum,トピック,KA Core,1a,波動と粒子の二重性,部分,74 の二つの道の干渉と光子の個々の検出・反復した割合を対応づける理想模型。一般の波動・粒子の性質や物理実験は未評価。,coverage-ar-quantum.md,10,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:1a,AR,AR-Quantum,トピック,KA Core,1a,波動と粒子の二重性,検証済み,一個ずつの光子の検出、二経路の振幅の合成、位相差と経路情報、単一の検出と分布の比較。,coverage-ar-quantum.md,10,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1b,AR,AR-Quantum,トピック,KA Core,1b,二重スリット実験と不確定性,部分,1214 で４区画の検出確率と経路を区別する印、位相反転を比較。1215 で最小不確定性ガウス波束の位置と運動量の幅を比較。二重スリットの連続分布、一般の波束や実験装置は未評価。,coverage-ar-quantum.md,11,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1c,AR,AR-Quantum,トピック,KA Core,1c,量子ビット、重ね合わせ・干渉・測定、光子,部分,74 は単一量子ビットの干渉と途中測定。光子の実現等は未評価。,coverage-ar-quantum.md,12,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:1d,AR,AR-Quantum,トピック,KA Core,1d,二量子ビット、もつれ、ベル状態、通信不能定理,部分,676・677 は固定の相関、周辺分布、３種類のベル状態。一般の定理や残りの状態は未評価。,coverage-ar-quantum.md,13,原典照合結果は監査記録参照
@@ -893,7 +893,7 @@ AR-Quantum:トピック:KA Core:8,AR,AR-Quantum,トピック,KA Core,8,新しい
 AR-Quantum:トピック:KA Core:8a,AR,AR-Quantum,トピック,KA Core,8a,耐量子暗号,部分,依頼839で LWE の小模型の復元と改変を操作し、関連する ML-KEM と模型の違いを確認。実用方式の実装、安全性や量子攻撃への証明は未評価。,coverage-ar-quantum.md,29,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:8b,AR,AR-Quantum,トピック,KA Core,8b,量子インターネット,部分,1220 で三地点のもつれ交換と測定結果の古典通信を操作。損失・メモリー・接続、一般のネットワークや実機は未評価。,coverage-ar-quantum.md,30,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:8c,AR,AR-Quantum,トピック,KA Core,8c,断熱量子計算と量子アニーリング,部分,1219 で１量子ビットの基底状態とエネルギー差の変化を比較。時間発展、一般の最適化問題、雑音や実機は未評価。,coverage-ar-quantum.md,31,原典照合結果は監査記録参照
-AR-Quantum:学習成果:KA Core:1,AR,AR-Quantum,学習成果,KA Core,1,粒子として生成・検出され波として伝わる対象と確率分布を論じる,部分,74 の二つの道と光子検出の理想例。生成の仕組み、一般の空間分布と自由記述は未評価。,coverage-ar-quantum.md,37,原典照合結果は監査記録参照
+AR-Quantum:学習成果:KA Core:1,AR,AR-Quantum,学習成果,KA Core,1,粒子として生成・検出され波として伝わる対象と確率分布を論じる,ゲーム内の代替評価を検証済み,用意と検出を一個ずつ扱い、二つの経路の合流で現れる確率分布と、記録が残る場合の違いを選ぶ。,coverage-ar-quantum.md,37,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:2,AR,AR-Quantum,学習成果,KA Core,2,量子の確率的性質を論じる,部分,74・676 の固定された測定確率。一般的説明と自由記述は未評価。,coverage-ar-quantum.md,38,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:3,AR,AR-Quantum,学習成果,KA Core,3,非古典的相関と超光速通信不能について考察,部分,676 は固定の相関と１局所操作後の周辺分布。一般の証明と自由記述は未評価。,coverage-ar-quantum.md,39,原典照合結果は監査記録参照
 AR-Quantum:学習成果:KA Core:4,AR,AR-Quantum,学習成果,KA Core,4,量子並列性と建設的・破壊的干渉の役割を説明,部分,74 の干渉、820 の探索、1221 の Deutsch 問題で振幅を比較。アルゴリズム全般と自由な説明は未評価。,coverage-ar-quantum.md,40,原典照合結果は監査記録参照

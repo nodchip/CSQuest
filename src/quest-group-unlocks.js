@@ -90,7 +90,8 @@ const chains={
   ['choose-the-path-that-runs-the-workshops-machine'],
   ['choose-the-workshops-machines-under-real-limits'],
   ['divide-the-workshops-orders-among-different-machines'],
-  ['guard-the-workshops-calculating-machines']
+  ['guard-the-workshops-calculating-machines'],
+  ['follow-the-workshops-quantum-experiments']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
