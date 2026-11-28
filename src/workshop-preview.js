@@ -1,3 +1,4 @@
+import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
 import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
 import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
 import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
@@ -5597,6 +5598,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-compare":{button:'workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-trial',label:"この判断を試す",success:"二つの列は別々の模型です。可能性が最大でも、その説明が確実とは限りません。",run:uncertaintyMeasuresAndMembershipCases.compare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-combine":{button:'workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-trial',label:"この判断を試す",success:"可能な説明をまとめるときと、その説明にどれだけ確信できるかで計算を分けます。",run:uncertaintyMeasuresAndMembershipCases.combine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-membership":{button:'workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-trial',label:"この判断を試す",success:"数が同じでも、その数が事象の見込みか、言葉への適合を表すかで意味が違います。",run:uncertaintyMeasuresAndMembershipCases.membership.run,draw:drawNoticeLogicTable},
  "fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-rules":{button:'workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-trial',label:"この判断を試す",success:"どの観測がどの規則を使う理由になったかたどれます。",run:millThreeDiagnosisMethodsCases.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-cases":{button:'workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-trial',label:"この判断を試す",success:"似た記録でも原因が違うことを考え、今回の情報で修理を調整します。",run:millThreeDiagnosisMethodsCases.cases.run,draw:drawNoticeLogicTable},
  "fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-model":{button:'workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-trial',label:"この判断を試す",success:"期待する動作と現れた症状を比べ、仕組みから候補を絞れました。",run:millThreeDiagnosisMethodsCases.model.run,draw:drawNoticeLogicTable},

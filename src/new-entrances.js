@@ -1,3 +1,4 @@
+import {uncertaintyMeasuresAndMembershipCases} from "./workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes.js";
 import {millThreeDiagnosisMethodsCases} from "./workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model.js";
 import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
 import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
@@ -9753,6 +9754,15 @@ export const newEntrances={
    {...scenario("専門家が書いた規則では、観測からどのように調べる場所を決めますか？",millThreeDiagnosisMethodsCases.rules.choices,[millThreeDiagnosisMethodsCases.rules.answer],"水車は回るが、同じ工房の灯りがつかない"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-rules"},
    {...scenario("似た事例から、今回に使える修理をどう選びますか？",millThreeDiagnosisMethodsCases.cases.choices,[millThreeDiagnosisMethodsCases.cases.answer],"同じ症状の修理記録を探す"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-cases"},
    {...scenario("部品の動きの模型に今回の観測を当てはめると、どの候補が残りますか？",millThreeDiagnosisMethodsCases.model.choices,[millThreeDiagnosisMethodsCases.model.answer],"仕組みの模型で、矛盾しない原因を絞る"),operationTrial:"fpl-workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model-model"},
+  ]},
+ 'workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes':{region:'workshop',title:"山の連絡が足りないときに、不確かさを表せました",goal:"確率、可能性と必然性、言葉に当てはまる度合いが何を表すか、結果を比べましょう。",person:'lira',
+  endingAlt:"山の書庫の係が、青と灰色の石を置いた器を見ながら、山から届いた記録を整理しています。",
+  intro:"鐘の知らせが届かなかった理由はいくつか考えられます。どの原因が起きると見込むか、どれが今ある情報と矛盾しないか、見えた霧がどれくらい濃いかを分けます。",
+  lesson:"不確かさを表す方法には、結果が起こる確率と、情報に照らしてどの結果があり得るか示す可能性があります。観測したものが言葉に当てはまる度合いは、起きる見込みと区別します。",
+  scenarios:[
+   {...scenario("三つの説明を持つ確率と可能性の模型では、値の意味はどう違いますか？",uncertaintyMeasuresAndMembershipCases.compare.choices,[uncertaintyMeasuresAndMembershipCases.compare.answer],"山からの連絡がまだ少ない。三つの説明を比べる"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-compare"},
+   {...scenario("説明を組み合わせた値や、Aの必然性をどう求めますか？",uncertaintyMeasuresAndMembershipCases.combine.choices,[uncertaintyMeasuresAndMembershipCases.combine.answer],"BまたはCが起きた場合を比べる"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-combine"},
+   {...scenario("濃い霧の度合い0.4と、霧が出る確率0.4は何を表しますか？",uncertaintyMeasuresAndMembershipCases.membership.choices,[uncertaintyMeasuresAndMembershipCases.membership.answer],"濃い霧という言葉の境界を表したい"),operationTrial:"fpl-workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes-membership"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
