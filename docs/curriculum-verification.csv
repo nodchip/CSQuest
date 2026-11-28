@@ -1441,3 +1441,5 @@ FPL-SEP:outcome:non-core:1,workshop-names-and-roles,docs/workshop-names-and-role
 FPL-SEP:topic:non-core:5,workshop-letters-in-shared-records,docs/workshop-letters-in-shared-records-audit.md,tests/workshop-letters-in-shared-records.test.js,docs/workshop-letters-in-shared-records-audit.md
 SF-Overview:topic:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,docs/workshop-parts-of-a-computer-audit.md
 SF-Overview:outcome:cs-core:1,workshop-parts-of-a-computer,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,docs/workshop-parts-of-a-computer-audit.md
+SF-Overview:topic:cs-core:2,workshop-sum-and-carry-gates,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,docs/workshop-sum-and-carry-gates-audit.md
+SF-Overview:outcome:cs-core:2,workshop-sum-and-carry-gates,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,docs/workshop-sum-and-carry-gates-audit.md

@@ -2015,3 +2015,5 @@ FPL-SEP:学習成果:Non-core:1,workshop-names-and-roles,検証済み,役割に�
 FPL-SEP:トピック:Non-core:5,workshop-letters-in-shared-records,検証済み,UTF-8で複数言語の記録を保ち、バイト・コードポイント・書記素の違い、形式エラー、正規化と表示の条件を調べる。,docs/workshop-letters-in-shared-records-audit.md,tests/workshop-letters-in-shared-records.test.js,実装時の教材照合
 SF-Overview:トピック:CS Core:1,workshop-parts-of-a-computer,検証済み,ゲート、フリップフロップ、レジスターを区別し、命令実行でデータを運び、記憶へ戻す部品を選ぶ。,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,実装時の教材照合
 SF-Overview:学習成果:CS Core:1,workshop-parts-of-a-computer,検証済み,部品の役割を説明する札と、リレー、真空管、記憶した命令、集積CPUの変化を結び付ける。,docs/workshop-parts-of-a-computer-audit.md,tests/workshop-parts-of-a-computer.test.js,実装時の教材照合
+SF-Overview:トピック:CS Core:2,workshop-sum-and-carry-gates,検証済み,真理値表から1を出す行を積和形へ変換し、繰り上がり条件を三つの積へ整理する。誤った式も001で照合する。,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,実装時の教材照合
+SF-Overview:学習成果:CS Core:2,workshop-sum-and-carry-gates,検証済み,既存の加算器モデルで部品の異なる候補を実行し、三入力の8通りを期待値と照合する。,docs/workshop-sum-and-carry-gates-audit.md,tests/workshop-sum-and-carry-gates.test.js,実装時の教材照合

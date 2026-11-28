@@ -1,3 +1,4 @@
+import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
@@ -5202,6 +5203,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-sum-and-carry-gates-truth":{button:'workshop-sum-and-carry-gates-trial',label:"和と繰り上がりの表を見る",success:"二つの出力を区別しました。",run:workshopSumAndCarryGatesTrials.truth.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sum-and-carry-gates-products":{button:'workshop-sum-and-carry-gates-trial',label:"真理値表から積和形を選ぶ",success:"繰り上がる行の条件を式にまとめました。",run:workshopSumAndCarryGatesTrials.products.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sum-and-carry-gates-simplify":{button:'workshop-sum-and-carry-gates-trial',label:"短い式を全入力で比較する",success:"短い式が8通りとも一致しました。",run:workshopSumAndCarryGatesTrials.simplify.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sum-and-carry-gates-build":{button:'workshop-sum-and-carry-gates-trial',label:"部品をつないで8通りで試す",success:"計数台が正しく動きました。",run:workshopSumAndCarryGatesTrials.build.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parts-of-a-computer-components":{button:'workshop-parts-of-a-computer-trial',label:"部品を役割に合わせる",success:"各部品をどうつなぐか説明できました。",run:workshopPartsOfAComputerTrials.components.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parts-of-a-computer-trace":{button:'workshop-parts-of-a-computer-trial',label:"データ経路と命令の順をたどる",success:"途中の値と書く場所を確認できました。",run:workshopPartsOfAComputerTrials.trace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-parts-of-a-computer-storage":{button:'workshop-parts-of-a-computer-trial',label:"値を作る回路と値を保つ回路を比べる",success:"合図で値が変わる理由が分かりました。",run:workshopPartsOfAComputerTrials.storage.run,draw:drawNoticeLogicTable},

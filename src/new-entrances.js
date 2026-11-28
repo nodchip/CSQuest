@@ -1,3 +1,4 @@
+import {workshopSumAndCarryGatesTrials} from "./workshop-sum-and-carry-gates.js";
 import {workshopPartsOfAComputerTrials} from "./workshop-parts-of-a-computer.js";
 import {workshopLettersInSharedRecordsTrials} from "./workshop-letters-in-shared-records.js";
 import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
@@ -5591,6 +5592,16 @@ export const newEntrances={
    {...scenario("番地12にある値3に2を足して戻します。どの時点で箱の値が変わりますか？",workshopPartsOfAComputerTrials.trace.choices,[workshopPartsOfAComputerTrials.trace.answer],"途中の数と、箱に書いた値を比べます。"),operationTrial:"fpl-workshop-parts-of-a-computer-trace"},
    {...scenario("入力を受け取ったとき、どの部品がいつ前の値を変えますか？",workshopPartsOfAComputerTrials.storage.choices,[workshopPartsOfAComputerTrials.storage.answer],"値を計算することと、合図で値を保つことを分けます。"),operationTrial:"fpl-workshop-parts-of-a-computer-storage"},
    {...scenario("リレー、真空管、命令を記憶する仕組み、集積回路をどう比べますか？",workshopPartsOfAComputerTrials.history.choices,[workshopPartsOfAComputerTrials.history.answer],"部品の違いと、命令をどう使うかの違いを見ます。"),operationTrial:"fpl-workshop-parts-of-a-computer-history"},
+  ]},
+ 'workshop-sum-and-carry-gates':{region:'workshop',title:"二進数を足す回路を組み、繰り上がりを確かめる",goal:"入力の組み合わせから、和と繰り上がりを出す回路を選ぼう。",person:'lira',
+  endingAlt:"工房の試験台で三本の入力線から加算器へ信号が届き、和と繰り上がりのランプが光る。",
+  intro:"工房の計数台に、二つの数と前の桁から届く繰り上がりを足す部品が要ります。入力が0か1のときの全通りを調べ、今の桁と次の桁へ渡す信号を選んでください。A、Bは足す数、Cは前の桁から届く値です。",
+  lesson:"真理値表で1になる行を選び、それぞれの行を表すANDをORでつなぐと積和形になります。共通する条件をまとめた式も、全入力で結果が同じか確かめられます。全加算器は、XORでこの桁の和を作り、ANDとORを組み合わせて次の桁へ繰り上がりを渡します。",
+  scenarios:[
+   {...scenario("この桁の和と繰り上がりが1になるのは、それぞれいつですか？",workshopSumAndCarryGatesTrials.truth.choices,[workshopSumAndCarryGatesTrials.truth.answer],"三つの入力に1がいくつあるか数えます。"),operationTrial:"fpl-workshop-sum-and-carry-gates-truth"},
+   {...scenario("繰り上がりが1になる行を論理式で表すには、どうつなぎますか？",workshopSumAndCarryGatesTrials.products.choices,[workshopSumAndCarryGatesTrials.products.answer],"一行の中ではすべての条件が必要です。行はどれか一つ当てはまれば十分です。"),operationTrial:"fpl-workshop-sum-and-carry-gates-products"},
+   {...scenario("同じ出力のまま、繰り上がりの式を短くするにはどうしますか？",workshopSumAndCarryGatesTrials.simplify.choices,[workshopSumAndCarryGatesTrials.simplify.answer],"一緒に1になった入力の組を見ます。"),operationTrial:"fpl-workshop-sum-and-carry-gates-simplify"},
+   {...scenario("XOR、AND、ORをどこにつないで加算器にしますか？",workshopSumAndCarryGatesTrials.build.choices,[workshopSumAndCarryGatesTrials.build.answer],"PはAとBのどちらか片方だけが1のとき立つ途中の信号です。"),operationTrial:"fpl-workshop-sum-and-carry-gates-build"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
