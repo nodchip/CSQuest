@@ -2633,7 +2633,7 @@ PDC-Communication:トピック:CS Core:3b,PDC,PDC-Communication,トピック,CS 
 PDC-Communication:トピック:CS Core:3c,PDC,PDC-Communication,トピック,CS Core,3c,原子性の限界、一貫性、局所順序,検証済み,各場所の原子的操作と全体順、局所順、保留を区別する。,coverage-pdc-communication.md,16,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:4a,PDC,PDC-Communication,トピック,CS Core,4a,協調して維持する map 等のデータ構造,検証済み,キーごとに値を保持し、同じキーを二人で変更する時に版を照合する。,coverage-pdc-communication.md,17,原典照合結果は監査記録参照
 PDC-Communication:トピック:CS Core:4b,PDC,PDC-Communication,トピック,CS Core,4b,所有、共有、分割、複製、不変、版管理,検証済み,変更する役と保持する棚を分け、範囲の分割・複製・過去の不変な版を比較する。,coverage-pdc-communication.md,18,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5a,PDC,PDC-Communication,トピック,KA Core,5a,単送・多送・中継と経路,部分,依頼129で１対１の伝言箱。多送や一般の経路構成は未評価。,coverage-pdc-communication.md,19,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5a,PDC,PDC-Communication,トピック,KA Core,5a,単送・多送・中継と経路,検証済み,一つの担当と複数の指定した担当を比較し、木の役割の中継で転送先を区別する。,coverage-pdc-communication.md,19,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5b,PDC,PDC-Communication,トピック,KA Core,5b,順序、一貫性、冪等性、通信と計算の重なり,部分,依頼129の順序、10・62の再送・再試行の固定例。一般の冪等性や重なりは未評価。,coverage-pdc-communication.md,20,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5c,PDC,PDC-Communication,トピック,KA Core,5c,遅延、帯域、競合、進行と信頼性,部分,依頼129・131で待機、10で再送を操作。実測や一般の性能・進行保証は未評価。,coverage-pdc-communication.md,21,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5d,PDC,PDC-Communication,トピック,KA Core,5d,完全性、機密性、認証、認可,部分,998で非公開の記録を扱う４場面と４つの理想化した守りを比較。実装・鍵管理や一般の脅威は未評価。,coverage-pdc-communication.md,22,原典照合結果は監査記録参照
@@ -2651,7 +2651,7 @@ PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5p,PDC,PDC-Communication,トピック,KA Core,5p,一貫性・可用性・分断への耐性の兼ね合い,部分,依頼190で更新完了後の分断された分館の読み取りを、古い値で応答する方式と待つ方式で比較。形式的な一般証明や実サービスの保証は未評価。,coverage-pdc-communication.md,34,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5q,PDC,PDC-Communication,トピック,KA Core,5q,ビザンチン障害、信頼、proof of work 等,部分,607で固定難易度の作業証明と有効な枝を比較。実際の分散合意・ビザンチン障害は未評価。,coverage-pdc-communication.md,35,原典照合結果は監査記録参照
 PDC-Communication:学習成果:CS Core:1,PDC,PDC-Communication,学習成果,CS Core,1,伝言、共有変数、分散共有 map の類似点と違い,ゲーム内の代替評価を検証済み,`forge-process-communication` で１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,coverage-pdc-communication.md,43,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:2,PDC,PDC-Communication,学習成果,KA Core,2,データを作業者に分け結果を集約するプログラム,部分,依頼130で固定の分担と小計。実プログラムは未評価。,coverage-pdc-communication.md,44,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:2,PDC,PDC-Communication,学習成果,KA Core,2,データを作業者に分け結果を集約するプログラム,ゲーム内の代替評価を検証済み,重複しない三つの入力範囲と小計12、10、8の集約を選ぶ。コード作成は評価外。,coverage-pdc-communication.md,44,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:3,PDC,PDC-Communication,学習成果,KA Core,3,複数拠点から取得し集約する並列プログラム,部分,依頼130の分担・集約は関連例。複数拠点への要求や実プログラムは未評価。,coverage-pdc-communication.md,45,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:4,PDC,PDC-Communication,学習成果,KA Core,4,バッファあり・なしの生産者消費者の性能比較,部分,依頼129で待機と順序を比較。性能測定と実プログラムは未評価。,coverage-pdc-communication.md,46,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:5,PDC,PDC-Communication,学習成果,KA Core,5,通信の安全性が用途に十分か判断,部分,998で固定した用途と４つの攻撃に対する設定を試す。実システムや一般の安全性判断は未評価。,coverage-pdc-communication.md,47,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
 import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
 import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
@@ -8029,6 +8030,15 @@ export const newEntrances={
    {...scenario("二人で共通の帳面を使い、同じ青札を変更します。何を決めますか？",keyValuePartitionVersion.map.choices,[keyValuePartitionVersion.map.answer],"キーごとの値と、どの版を変えるかを見ます。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-map"},
    {...scenario("棚を分ける方法と写しを置く方法は、どう違いますか？",keyValuePartitionVersion.divide.choices,[keyValuePartitionVersion.divide.answer],"各棚にどの札があるか見ます。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-divide"},
    {...scenario("版7を元に更新した札が、版8の後で届きました。どうしますか？",keyValuePartitionVersion.version.choices,[keyValuePartitionVersion.version.answer],"過去に公開した内容と、現在の版を区別します。"),operationTrial:"fpl-workshop-keep-each-workshops-place-in-a-shared-record-version"},
+  ]},
+ 'workshop-send-separate-tag-piles-and-sum-the-replies':{region:'workshop',title:"荷札を三人に分けて、全体の重さが分かりました",goal:"重複しない範囲を各係へ渡し、共有の連絡と小計を扱おう。",person:'lira',
+  endingAlt:"大きな倉庫の三つの作業台で係が別々に札を数え、中央の集計台へ小計を持ち寄っている。",
+  intro:"七つの荷札を三人で数えます。荷札は担当の係に、共通の手順は全員に届けて、戻った数字を一つにまとめましょう。",
+  lesson:"並行な集計では、入力の範囲を重複や漏れなく分け、部分結果をまとめます。一人に送る通信と、意図した複数の受け手に届ける通信を使い分けます。中継する装置やソフトウェアは、それぞれの知らせをどこへ転送するかを決めます。",
+  scenarios:[
+   {...scenario("荷札を漏れなく重複なしで数えるには、どう配りますか？",workerSegmentsAndRouting.segments.choices,[workerSegmentsAndRouting.segments.answer],"何回一つの札が数えられるか確かめます。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-segments"},
+   {...scenario("甲の荷札と、三人に必要な手順変更はどこへ送りますか？",workerSegmentsAndRouting.routing.choices,[workerSegmentsAndRouting.routing.answer],"送りたい範囲をそれぞれ決めます。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-routing"},
+   {...scenario("甲12、乙10、丙8の小計が届きました。全体の重さは？",workerSegmentsAndRouting.collect.choices,[workerSegmentsAndRouting.collect.answer],"三つの小計をすべて使います。"),operationTrial:"fpl-workshop-send-separate-tag-piles-and-sum-the-replies-collect"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

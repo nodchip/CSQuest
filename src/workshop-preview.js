@@ -1,3 +1,4 @@
+import {workerSegmentsAndRouting} from "./workshop-send-separate-tag-piles-and-sum-the-replies.js";
 import {keyValuePartitionVersion} from "./workshop-keep-each-workshops-place-in-a-shared-record.js";
 import {memoryOrderingAndPublication} from "./workshop-check-when-the-other-bench-can-see-the-writing.js";
 import {layoutNearWork} from "./workshop-put-each-kind-of-tag-near-the-work-that-uses-it.js";
@@ -5427,6 +5428,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-segments":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"入力範囲を複数の係に割り当てる",success:"すべての札を別々の係に渡せました。",run:workerSegmentsAndRouting.segments.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-routing":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"一人向けと複数の受け手向けの連絡を送る",success:"必要な場所に知らせを届けられました。",run:workerSegmentsAndRouting.routing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-separate-tag-piles-and-sum-the-replies-collect":{button:'workshop-send-separate-tag-piles-and-sum-the-replies-trial',label:"重複しない小計を集約する",success:"全体で30になりました。",run:workerSegmentsAndRouting.collect.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-each-workshops-place-in-a-shared-record-map":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"同じキーの更新を調整する",success:"別のキーを保ち、競合する変更を区別できました。",run:keyValuePartitionVersion.map.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-each-workshops-place-in-a-shared-record-divide":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"分割と複製を区別する",success:"二つの棚の受け持ちを選べました。",run:keyValuePartitionVersion.divide.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-each-workshops-place-in-a-shared-record-version":{button:'workshop-keep-each-workshops-place-in-a-shared-record-trial',label:"古い版を保ち、競合する版を確認する",success:"元の版を見て変更の扱いを決められました。",run:keyValuePartitionVersion.version.run,draw:drawNoticeLogicTable},
