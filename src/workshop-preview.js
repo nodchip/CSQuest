@@ -1,3 +1,4 @@
+import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
 import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
 import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
 import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
@@ -5558,6 +5559,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-the-route-decision-and-learn-from-deliveries-authority":{button:'workshop-share-the-route-decision-and-learn-from-deliveries-trial',label:"この判断を試す",success:"誰が実行を決め、誰が次の提案や確認を始められるかを見ます。",run:courierInitiativeAndLearningCases.authority.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-route-decision-and-learn-from-deliveries-learn":{button:'workshop-share-the-route-decision-and-learn-from-deliveries-trial',label:"この判断を試す",success:"行動のあとに得た点で、次の判断に使う値が変わります。",run:courierInitiativeAndLearningCases.learn.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-route-decision-and-learn-from-deliveries-feedback":{button:'workshop-share-the-route-decision-and-learn-from-deliveries-trial',label:"この判断を試す",success:"新しい結果を集める利点と、試す費用や安全を一緒に考えます。",run:courierInitiativeAndLearningCases.feedback.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-five-separate-features-of-a-moving-market-observation":{button:'workshop-read-five-separate-features-of-a-moving-market-trial',label:"この判断を試す",success:"行動に必要な状態を、今の観測で区別できるかを確かめます。",run:fiveAgentEnvironmentAxesCases.observation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-five-separate-features-of-a-moving-market-actors":{button:'workshop-read-five-separate-features-of-a-moving-market-trial',label:"この判断を試す",success:"別の主体も行動を選び、その結果に影響します。",run:fiveAgentEnvironmentAxesCases.actors.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-five-separate-features-of-a-moving-market-stochastic":{button:'workshop-read-five-separate-features-of-a-moving-market-trial',label:"この判断を試す",success:"状態と操作が同じ場合に次の状態が一つに決まるかを見ます。",run:fiveAgentEnvironmentAxesCases.stochastic.run,draw:drawNoticeLogicTable},

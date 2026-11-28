@@ -1,3 +1,4 @@
+import {courierInitiativeAndLearningCases} from "./workshop-share-the-route-decision-and-learn-from-deliveries.js";
 import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
 import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
 import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
@@ -9357,6 +9358,15 @@ export const newEntrances={
    {...scenario("判断している間に周囲が動くかで、二つの環境をどう分けますか？",fiveAgentEnvironmentAxesCases.time.choices,[fiveAgentEnvironmentAxesCases.time.answer],"台車が次の道を考えている間の状況"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-time"},
    {...scenario("区画の模型と実数の模型を、値の取り方でどう区別しますか？",fiveAgentEnvironmentAxesCases.positions.choices,[fiveAgentEnvironmentAxesCases.positions.answer],"川の台車を、二つの模型で考える"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-positions"},
    {...scenario("濡れた市場を走る二台の荷車の五つの性質を選んでください。",fiveAgentEnvironmentAxesCases.newScenario.choices,[fiveAgentEnvironmentAxesCases.newScenario.answer],"濡れた市を走る二台の荷車に当てはめる"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-newScenario"},
+  ]},
+ 'workshop-share-the-route-decision-and-learn-from-deliveries':{region:'workshop',title:"案内の分担を決め、配達の結果を次に生かせました",goal:"人形と人の分担、配達後に学習する内容、結果が変わったかの確認方法を選びましょう。",person:'lira',
+  endingAlt:"荷物を届けた人形が、受け取りの係と作業台で道の記録を確かめています。",
+  intro:"案内人形は、道を選び、荷物が届いたかを記録します。市の係は、どこまで人形に任せ、誤りが出たとき誰が調べるか決めたいと考えています。",
+  lesson:"主体が何を自分で決めるかと、人がどんな場面で提案や確認を始めるかを決めます。行動の結果を学ぶ主体は、得た記録を使って次の判断を更新します。",
+  scenarios:[
+   {...scenario("通行の判断で、人と人形が誰から提案を始めるかを比べてください。",courierInitiativeAndLearningCases.authority.choices,[courierInitiativeAndLearningCases.authority.answer],"新しい道が使えるか、人形と係で決める"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-authority"},
+   {...scenario("配達の記録で、どの手順が学習を行っていますか？",courierInitiativeAndLearningCases.learn.choices,[courierInitiativeAndLearningCases.learn.answer],"届いた荷物を褒められたとき1点、届かなかったら0点"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-learn"},
+   {...scenario("橋が閉じて結果が変わり得るとき、配達の成績をどう見直しますか？",courierInitiativeAndLearningCases.feedback.choices,[courierInitiativeAndLearningCases.feedback.answer],"新しい道具を渡した後の失敗を調べる"),operationTrial:"fpl-workshop-share-the-route-decision-and-learn-from-deliveries-feedback"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
