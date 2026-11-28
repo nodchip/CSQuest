@@ -1,3 +1,4 @@
+import {microcontrollerLanternApplication} from "./workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output.js";
 import {embeddedFpgaAndCrossPlatform} from "./workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js";
 import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
 import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
@@ -14828,6 +14829,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("初めの結果に４周期、以降は毎周期１つの結果を出す回路と、命令を順に実行する計算機をどう使いますか？",embeddedFpgaAndCrossPlatform.observe.choices,[embeddedFpgaAndCrossPlatform.observe.answer],"固定の周期と変わる仕事"),operationTrial:"fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-observe"},
    {...scenario("二つの装置へ同じ値を渡して試す時、何を決めますか？",embeddedFpgaAndCrossPlatform.review.choices,[embeddedFpgaAndCrossPlatform.review.answer],"装置の間で確認する約束"),operationTrial:"fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-review"},
+  ]},
+ 'workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output':{region:'workshop',title:"小さな計算機で時刻と状態を記録し、模型の灯りを切り替えよう",goal:"小さな計算機の役割と、処理の流れを組み合わせます。",person:'lira',
+  endingAlt:"工房では、時刻を覚える時計の模型を作ります。普段は観測を待ち、決めた時に表示を変えます。電源が入ったばかりの振る舞いも決めます。",
+  intro:"工房では、時刻を覚える時計の模型を作ります。普段は観測を待ち、決めた時に表示を変えます。電源が入ったばかりの振る舞いも決めます。",
+  lesson:"マイクロコントローラーは計算、記憶、タイマー、入出力などを小さな機器にまとめます。初期化から使う状態と時点を決め、ビルドと実際の動作の検証を分けます。",
+  scenarios:[
+   {...scenario("計算機と時計の模型を動かすために、どの部品を対応させますか？",microcontrollerLanternApplication.observe.choices,[microcontrollerLanternApplication.observe.answer],"機器の中の役割"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-observe"},
+   {...scenario("ビルドが通りました。何が分かり、何がまだ必要ですか？",microcontrollerLanternApplication.review.choices,[microcontrollerLanternApplication.review.answer],"機器向けビルドと実行の確認"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
