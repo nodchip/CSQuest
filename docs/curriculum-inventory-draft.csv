@@ -2926,7 +2926,7 @@ SE-Refactoring:学習成果:KA Core:3,SE,SE-Refactoring,学習成果,KA Core,3,�
 SE-Refactoring:学習成果:KA Core:4,SE,SE-Refactoring,学習成果,KA Core,4,既存利用者への影響を抑えた実装のリファクタリング,ゲーム内の代替評価を検証済み,実Nodeの42固定ケースで前後の受付、料金、残りを照合,coverage-se-refactoring.md,29,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:KA Core:5,SE,SE-Refactoring,学習成果,KA Core,5,バージョン付け方針に照らした変更の安全性,ゲーム内の代替評価を検証済み,実際の呼び出しと契約に照らし、小さい変更と番号を選ぶ,coverage-se-refactoring.md,30,原典照合結果は監査記録参照
 SE-Refactoring:学習成果:Non-core:6,SE,SE-Refactoring,学習成果,Non-core,6,API の既定動作を安全に変える複数段階の計画,ゲーム内の代替評価を検証済み,旧・新・保存の３経路と段階、移行の判断を選択,coverage-se-refactoring.md,31,原典照合結果は監査記録参照
-SE-Reliability:トピック:KA Core:1,SE,SE-Reliability,トピック,KA Core,1,故障確率・平均故障間隔と欠陥,部分,108で稼働記録、241で故障確率の固定例。一般の分析は未評価。,coverage-se-reliability.md,9,原典照合結果は監査記録参照
+SE-Reliability:トピック:KA Core:1,SE,SE-Reliability,トピック,KA Core,1,故障確率・平均故障間隔と欠陥,検証済み,100時間に３回、平均約33.3時間と可用性約90.9％を計算し、原因と確率を区別,coverage-se-reliability.md,9,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:2,SE,SE-Reliability,トピック,KA Core,2,用途別の信頼性要件,部分,239で与えられた成功目標と失敗枠。用途別の決定は未評価。,coverage-se-reliability.md,10,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:3,SE,SE-Reliability,トピック,KA Core,3,欠陥を減らし試験・レビューで除去,部分,23で有限の試験選択。ライフサイクル全体は未評価。,coverage-se-reliability.md,11,原典照合結果は監査記録参照
 SE-Reliability:トピック:KA Core:4,SE,SE-Reliability,トピック,KA Core,4,ソフトウェア・システムの故障時の振る舞い,部分,238で設備故障と受付の固定例。一般の比較は未評価。,coverage-se-reliability.md,12,原典照合結果は監査記録参照

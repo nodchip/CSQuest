@@ -1,3 +1,4 @@
+import {readObservedReliabilityAndAvailability} from "./workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log.js";
 import {reasonAboutUnknownLegacyCallers} from "./workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface.js";
 import {stagedMigrationOfAReservationDefault} from "./workshop-migrate-an-api-default-in-small-steps-while-old-and-new-entry-points-coexist.js";
 import {semverAndTrunkBasedRefactoringPolicy} from "./workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk.js";
@@ -13590,6 +13591,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("古い窓口の使い手を見つけるため、何をどこまで調べますか？",reasonAboutUnknownLegacyCallers.observe.choices,[reasonAboutUnknownLegacyCallers.observe.answer],"利用を調べる手段"),operationTrial:"fpl-workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface-observe"},
    {...scenario("観測できない利用が残る場合、切り替えに何を用意しますか？",reasonAboutUnknownLegacyCallers.review.choices,[reasonAboutUnknownLegacyCallers.review.answer],"見つけた依存を扱う"),operationTrial:"fpl-workshop-find-possible-unknown-consumers-before-retiring-a-legacy-interface-review"},
+  ]},
+ 'workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log':{region:'workshop',title:"故障した回数と、案内を使えた時間を数え分けよう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房は灯りの道具が止まった時刻と、また使えるようになった時刻を記録しました。どの数字がどの性質を表すか調べます。",
+  intro:"工房は灯りの道具が止まった時刻と、また使えるようになった時刻を記録しました。どの数字がどの性質を表すか調べます。",
+  lesson:"故障した期間と回数を記録すると、平均の稼働時間や可用性の観測値を求められます。欠陥が露呈して起きる故障と、これから故障する確率の推定を区別し、測った環境や期間を記録します。",
+  scenarios:[
+   {...scenario("この記録から、故障までの稼働時間と使えた割合をどう計算しますか？",readObservedReliabilityAndAvailability.observe.choices,[readObservedReliabilityAndAvailability.observe.answer],"固定の３回の稼働と停止"),operationTrial:"fpl-workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log-observe"},
+   {...scenario("観測した故障と、原因や今後の確率をどう区別しますか？",readObservedReliabilityAndAvailability.review.choices,[readObservedReliabilityAndAvailability.review.answer],"欠陥と故障の違い"),operationTrial:"fpl-workshop-calculate-observed-failure-frequency-and-availability-from-a-service-log-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
