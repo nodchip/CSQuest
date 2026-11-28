@@ -1,3 +1,4 @@
+import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
 import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
 import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
@@ -5668,6 +5669,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-latent":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"潜在拡散モデルでは、小さな表現の上で繰り返し生成し、最後に表示できる絵へ変えます。",run:LatentImageCrossAttention.latent.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-cross":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"絵の位置が query、文の語が key と value になります。得点を指数にして割合を作り、値を合わせます。",run:LatentImageCrossAttention.cross.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-check":{button:'workshop-condition-image-generation-on-the-words-that-matter-at-a-location-trial',label:"この判断を試す",success:"語の参照は条件付けの一部です。配置が合ったかは完成した絵で確認します。",run:LatentImageCrossAttention.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-month":{button:'workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-trial',label:"この判断を試す",success:"時刻の使われ方が変わると誤差の順も変わります。選ぶために使った期間と後の試験を分けます。",run:PowerForecastEvaluation.month.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-peaks":{button:'workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-trial',label:"この判断を試す",success:"新たな高負荷に過去の値が追いつかず、この例ではどちらも15時間中14時間が過小でした。",run:PowerForecastEvaluation.peaks.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-effects":{button:'workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-trial',label:"この判断を試す",success:"予測の誤りと運用の結果は、別の記録や他世帯でも確かめます。",run:PowerForecastEvaluation.effects.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {LatentImageCrossAttention} from "./workshop-condition-image-generation-on-the-words-that-matter-at-a-location.js";
 import {PowerForecastEvaluation} from "./workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks.js";
 import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
 import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
@@ -10465,6 +10466,15 @@ export const newEntrances={
    {...scenario("６月と７月でどちらの誤差が小さいですか？",PowerForecastEvaluation.month.choices,[PowerForecastEvaluation.month.answer],"二つの期間に同じ予測を使う"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-month"},
    {...scenario("高い時間だけ見るとどちら向きの誤りですか？",PowerForecastEvaluation.peaks.choices,[PowerForecastEvaluation.peaks.answer],"７月全体と、実測が高かった時間を比べる"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-peaks"},
    {...scenario("どんな影響を運用前に確かめますか？",PowerForecastEvaluation.effects.choices,[PowerForecastEvaluation.effects.answer],"供給の備えに使う前に考える"),operationTrial:"fpl-workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-effects"},
+  ]},
+ 'workshop-condition-image-generation-on-the-words-that-matter-at-a-location':{region:'workshop',title:"描いている場所から、文の必要な語を参照した",goal:"文から絵を作る流れを組み、位置に応じた語の重みと、絵を確かめる手順を選んでください。",person:'lira',
+  endingAlt:"描きかけの壁絵の場所と、その説明の言葉を糸でつないで調べる絵師",
+  intro:"絵師は、橋の上と下で、説明のどの語を見ればよいかを確かめます。小さな模型で描いている場所と文の関係を見ます。",
+  lesson:"潜在拡散型の画像生成では、文を表現にして像の小さな表現を段階的に変えます。クロスアテンションで像の位置ごとに文中の語を参照できます。実際の配置は生成した絵で確かめます。",
+  scenarios:[
+   {...scenario("文から絵になるまでの流れはどれですか？",LatentImageCrossAttention.latent.choices,[LatentImageCrossAttention.latent.answer],"文章を手掛かりに絵を作る"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-latent"},
+   {...scenario("二つの語の値をどんな割合で使いますか？",LatentImageCrossAttention.cross.choices,[LatentImageCrossAttention.cross.answer],"絵の位置から、二つの語を参照する"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-cross"},
+   {...scenario("語を参照した結果から、何を確かめますか？",LatentImageCrossAttention.check.choices,[LatentImageCrossAttention.check.answer],"違う位置に同じ文を渡した"),operationTrial:"fpl-workshop-condition-image-generation-on-the-words-that-matter-at-a-location-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

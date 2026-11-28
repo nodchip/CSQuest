@@ -35,7 +35,7 @@
 | 4d | KA Core | 追加応用の評価の偏り | 検証済み | 時系列の選択と試験、全体と負荷別、平均と件数を区別 |
 | 4e | KA Core | 追加応用の社会的影響 | 検証済み | 電力の予測誤差に伴う供給・費用・住民への影響を比較 |
 | 5 | KA Core | 展開済み深層生成モデルの追加的な理解 | 部分 | 457〜459で生成・復元・注意の限定例を操作。実モデルとの接続は未評価。 |
-| 5a | KA Core | 画像生成の仕組みと attention | 部分 | 458の復元と459の attention は別々の固定模型。実モデルの学習・逐次生成・両者の接続は未対応。 |
+| 5a | KA Core | 画像生成の仕組みと attention | 検証済み | 潜在拡散の流れと、絵から文を見るクロスアテンションの数値を判定 |
 | 5b | KA Core | 言語モデルの仕組みと attention | 部分 | 457の語の選択と459の attention は別々の固定模型。実モデル全体との接続は未対応。 |
 | 5c | KA Core | 基盤モデルの利用と大量データ学習の利点・問題 | 未照合 | 対応する教材は未確認。 |
 | 6 | KA Core | AI の社会的影響の分析・議論 | 部分 | 118・457・620の限定例を比較。実応用の影響全般と自由な議論は未評価。 |
@@ -85,3 +85,5 @@
 操作、検証、評価の範囲は[消費記録を時刻でまとめ、欠けた時間を区別した](workshop-keep-power-outages-missing-and-build-an-hourly-record-audit.md)を参照。
 
 操作、検証、評価の範囲は[実際の電力記録で時期と高い消費の予測を比べた](workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks-audit.md)を参照。
+
+操作、検証、評価の範囲は[描いている場所から、文の必要な語を参照した](workshop-condition-image-generation-on-the-words-that-matter-at-a-location-audit.md)を参照。
