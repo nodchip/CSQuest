@@ -1,3 +1,4 @@
+import {historicalDesignBiasEvidence} from "./workshop-trace-historical-exclusion-to-choices-in-data-and-media-design.js";
 import {planParticipatoryGateControlResearch} from "./workshop-plan-user-research-and-co-design-a-gate-grip.js";
 import {rightsAndCriticalDesignPerspectives} from "./workshop-compare-rights-settings-and-participation-across-villages.js";
 import {questionGateAccessibilityAssumptions} from "./workshop-question-assumptions-about-who-needs-an-accessible-gate.js";
@@ -12348,6 +12349,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("調査で何を確かめ、使う人にいつ参加してもらいますか？",planParticipatoryGateControlResearch.observe.choices,[planParticipatoryGateControlResearch.observe.answer],"調査で聞くことと参加の方法"),operationTrial:"fpl-workshop-plan-user-research-and-co-design-a-gate-grip-observe"},
    {...scenario("広く使える設計と、個人の事情に合わせる設計をどう組み合わせますか？",planParticipatoryGateControlResearch.review.choices,[planParticipatoryGateControlResearch.review.answer],"三つの設計の進め方"),operationTrial:"fpl-workshop-plan-user-research-and-co-design-a-gate-grip-review"},
+  ]},
+ 'workshop-trace-historical-exclusion-to-choices-in-data-and-media-design':{region:'workshop',title:"技術の記録を読み、誰の条件が設計から外れていたかを調べよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"書庫に、技術が一部の人の経験を捉えなかった三つの実例が届きました。どの設計やデータが壁に関わったか調べます。",
+  intro:"書庫に、技術が一部の人の経験を捉えなかった三つの実例が届きました。どの設計やデータが壁に関わったか調べます。",
+  lesson:"技術の仕様、代理指標、評価の選び方には、社会の既存の偏りが反映されることがあります。事例の条件と測ったことを確認し、代替手段を設計段階から用意します。目的と測定のずれ、誰が利益を得て誰が取り残されるかを調べ直します。",
+  scenarios:[
+   {...scenario("三つの実例で、設計や評価のどの選択が結果に関わりましたか？",historicalDesignBiasEvidence.observe.choices,[historicalDesignBiasEvidence.observe.answer],"実例の資料"),operationTrial:"fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-observe"},
+   {...scenario("工房が同じ人を取り残さないために、設計や検証をどう変えますか？",historicalDesignBiasEvidence.review.choices,[historicalDesignBiasEvidence.review.answer],"次の設計に生かせること"),operationTrial:"fpl-workshop-trace-historical-exclusion-to-choices-in-data-and-media-design-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
