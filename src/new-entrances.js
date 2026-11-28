@@ -1,3 +1,4 @@
+import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
 import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
@@ -8189,6 +8190,15 @@ export const newEntrances={
    {...scenario("それぞれ違う札を更新する場合に、最初に考えるべき違いはどれですか？",optimisticConflictAndProgress.few.choices,[optimisticConflictAndProgress.few.answer],"関係ない変更同士が競合するか考えます。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-few"},
    {...scenario("四人が同じ版を読んで始め、毎回一人だけ成功します。やり直しは何回ですか？",optimisticConflictAndProgress.many.choices,[optimisticConflictAndProgress.many.answer],"各回の、成功しなかった人数を足します。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-many"},
    {...scenario("Aが読み直すたびにBが先に確定しています。Aが終われるか、どう考えますか？",optimisticConflictAndProgress.progress.choices,[optimisticConflictAndProgress.progress.answer],"何が繰り返されるとAの版が古くなるかを見ます。"),operationTrial:"fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-progress"},
+  ]},
+ 'workshop-keep-the-warehouse-map-after-the-leader-stops':{region:'workshop',title:"記録所が止まっても、安全に帳面を引き継げました",goal:"一か所の帳面と写しのある帳面を比べ、障害後の読み書きを確認しよう。",person:'lira',
+  endingAlt:"三つの書庫のうち一室は灯りが消え、残る二人が見比べた帳面の更新を確認している。",
+  intro:"工房の荷を記録する帳面を、一つの記録所から三つの記録所に移す計画です。ふだんと、順に記録所が止まった場合の読み書きを確かめましょう。",
+  lesson:"記録を複数の場所に置くと、一部が止まった後も利用できる方式を選べます。過半数を必要とする仕組みでは、十分な記録所が残れば、代表が止まっても記録を確認して更新できます。過半数を失った時に更新の応答が来なければ、確定を利用者に約束せず、後から状態を確認します。",
+  scenarios:[
+   {...scenario("一か所が止まった後も、帳面を読めるようにします。どの構成を選びますか？",replicatedStoreAfterFailure.layout.choices,[replicatedStoreAfterFailure.layout.answer],"同じ場所の別名より、読み書きに必要な数と置く場所を見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-layout"},
+   {...scenario("代表が止まり、残る二つは通信できます。青い荷の数をどう確認しますか？",replicatedStoreAfterFailure.leader.choices,[replicatedStoreAfterFailure.leader.answer],"新しい代表が決まった後の読取りと更新を見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-leader"},
+   {...scenario("残りが一つになり、11への更新に応答がありません。利用者にどう伝えますか？",replicatedStoreAfterFailure.loss.choices,[replicatedStoreAfterFailure.loss.answer],"確定を裏づける応答を得たか見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-loss"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

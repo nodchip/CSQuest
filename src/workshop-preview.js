@@ -1,3 +1,4 @@
+import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
 import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
@@ -5443,6 +5444,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-layout":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"複製して故障に備える構成を選ぶ",success:"一部の停止を想定した配置を決められました。",run:replicatedStoreAfterFailure.layout.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-leader":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"障害後の読取りと更新を確認する",success:"もとの値を保ち、新しい更新も確かめられました。",run:replicatedStoreAfterFailure.leader.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-loss":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"過半数を失った時の更新を扱う",success:"確認できる結果を約束できました。",run:replicatedStoreAfterFailure.loss.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-few":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"競合が少ない場合の待ちと再試行を比べる",success:"少ない競合で取れる方法を選べました。",run:optimisticConflictAndProgress.few.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-many":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"競合が多い場合の負担を数える",success:"比較に使うやり直し回数を求められました。",run:optimisticConflictAndProgress.many.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-when-to-wait-and-when-to-retry-an-update-progress":{button:'workshop-decide-when-to-wait-and-when-to-retry-an-update-trial',label:"全体の進行と個別の完了を区別する",success:"一人が完了できない条件を確かめられました。",run:optimisticConflictAndProgress.progress.run,draw:drawNoticeLogicTable},

@@ -2661,8 +2661,8 @@ PDC-Communication:学習成果:KA Core:8,PDC,PDC-Communication,学習成果,KA C
 PDC-Communication:学習成果:KA Core:9,PDC,PDC-Communication,学習成果,KA Core,9,アクセスやメッセージの順序変更を示すプログラム,ゲーム内の代替評価を検証済み,保留と反映、公開に必要な順序を選ぶ。自由なコードと実機再現は評価外。,coverage-pdc-communication.md,51,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:10,PDC,PDC-Communication,学習成果,KA Core,10,競合率による楽観・保守的制御の比較,ゲーム内の代替評価を検証済み,違うキー、同じキーに競合する固定履歴、読み直しと待機を比較。自由に説明する評価は対象外。,coverage-pdc-communication.md,52,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:11,PDC,PDC-Communication,学習成果,KA Core,11,楽観的更新が完了しない例,ゲーム内の代替評価を検証済み,Bが毎回先に更新しAを失敗させる実行と、有限の観測と無限に続く仮定を区別する。,coverage-pdc-communication.md,53,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:12,PDC,PDC-Communication,学習成果,KA Core,12,より拡張性・信頼性・可用性の高いストアへ変更,未照合,実システムの変更と評価は未確認。,coverage-pdc-communication.md,54,原典照合結果は監査記録参照
-PDC-Communication:学習成果:KA Core:13,PDC,PDC-Communication,学習成果,KA Core,13,複製ストア上で障害時も map を維持するプログラム,部分,依頼190・193の複製の固定模型は関連例。実プラットフォーム上の耐障害プログラムは未評価。,coverage-pdc-communication.md,55,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:12,PDC,PDC-Communication,学習成果,KA Core,12,より拡張性・信頼性・可用性の高いストアへ変更,ゲーム内の代替評価を検証済み,一つの記録所を三つの複製に替え、一故障後の継続と過半数を失うと止まる範囲を選択する。自由な変更は評価外。,coverage-pdc-communication.md,54,原典照合結果は監査記録参照
+PDC-Communication:学習成果:KA Core:13,PDC,PDC-Communication,学習成果,KA Core,13,複製ストア上で障害時も map を維持するプログラム,ゲーム内の代替評価を検証済み,etcdの単一キーで旧リーダー停止後の読取り7、更新と読取り9、1/3の確定不可を体験する。コードの記述は評価外。,coverage-pdc-communication.md,55,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:1,PDC,PDC-Coordination,トピック,CS Core,1,作業間の依存関係,部分,16・30・90で排他、循環、作業完了を比較。一般の依存関係は未評価。,coverage-pdc-coordination.md,11,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:1a,PDC,PDC-Coordination,トピック,CS Core,1a,依存により競合回避・終了を保証,検証済み,鍵を手にしてから共有札を読む順を試す。別の課題ではすべての完了がそろってから終了する。,coverage-pdc-coordination.md,12,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Core,1b,依存循環の回避・単調条件・不要な依存の除去,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,coverage-pdc-coordination.md,13,原典照合結果は監査記録参照
