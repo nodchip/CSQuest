@@ -1,3 +1,4 @@
+import {mechanicsDynamicsAndExperience} from "./workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js";
 import {threeTurnLanternPrototype} from "./workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js";
 import {gameEngineAndToolChoice} from "./workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js";
 import {gameGraphicsApisAndModel} from "./workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it.js";
@@ -15072,6 +15073,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("この模型で、東を二回、西を一回選んだ人はどうなりますか？",threeTurnLanternPrototype.observe.choices,[threeTurnLanternPrototype.observe.answer],"短い遊びの仕様"),operationTrial:"fpl-workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-observe"},
    {...scenario("完成したものを、別の人と別の装置にも渡す前にどう確かめますか？",threeTurnLanternPrototype.review.choices,[threeTurnLanternPrototype.review.answer],"試作から使える形へ"),operationTrial:"fpl-workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-review"},
+  ]},
+ 'workshop-connect-game-rules-emerging-play-and-the-experience-players-report':{region:'workshop',title:"遊びの決まり、そこから起きる行動、遊んだ人の気持ちを分けて考えよう",goal:"規則から行動が生まれ、どんな経験につながったかを確認します。",person:'lira',
+  endingAlt:"二人の旅人が、三手以内に東と西の灯りを点ける遊びを試しました。一人は手を先に考え、もう一人は思い付くたびに試しました。",
+  intro:"二人の旅人が、三手以内に東と西の灯りを点ける遊びを試しました。一人は手を先に考え、もう一人は思い付くたびに試しました。",
+  lesson:"遊びの設計では、規則と、規則のもとで生まれる行動、遊んだ人の経験を区別します。経験を確かめ、狙った体験が生まれるように規則や見せ方を調整します。",
+  scenarios:[
+   {...scenario("三手という規則、先に相談する行動、達成した時の気持ちは何が違いますか？",mechanicsDynamicsAndExperience.observe.choices,[mechanicsDynamicsAndExperience.observe.answer],"遊びを表す三つの観点"),operationTrial:"fpl-workshop-connect-game-rules-emerging-play-and-the-experience-players-report-observe"},
+   {...scenario("もっと考える時間がある遊びにしたら、何を確かめますか？",mechanicsDynamicsAndExperience.review.choices,[mechanicsDynamicsAndExperience.review.answer],"規則を変更したとき"),operationTrial:"fpl-workshop-connect-game-rules-emerging-play-and-the-experience-players-report-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

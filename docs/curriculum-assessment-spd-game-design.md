@@ -8,3 +8,5 @@
 `tests/game-design-rules.test.js` は両ルールにおける３回分の全行動列、盾２回・回避１回のすべての順序、振り返りと保存の復元を検査する。`tests/game-playtest.test.js` は２人と２つの設定の全８条件、記録の復元と従来記録の読み込みを検査する。画面上の操作や字幕課題完了後の保存は `src/app.js` と `src/game-captions.js` の実装、および[進捗記録](progress.md)のローカル・公開版の確認結果を参照する。
 
 これらは元の字幕課題の達成条件には含まれない。依頼117の達成だけで追加課題を完了したことにはならず、いずれの固定例も実ゲームの品質や全利用者の体験、規格適合を保証しない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-connect-game-rules-emerging-play-and-the-experience-players-report-audit.md)を参照。

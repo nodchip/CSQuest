@@ -21,7 +21,7 @@
 | 3d | KA Core | 開発ツール・環境 | 検証済み | IDE、デバッガー、プロファイラー、バイナリ素材の版、開発キットやエミュレーターの役割を区別 |
 | 4a | KA Core | ゲームエンジン | 検証済み | 物語用・2D文書/Canvas・3Dエンジンなどを、出力先・編集・描画・物理・ライセンスで比較 |
 | 4b | KA Core | 発想・試作・反復・ビルド・試験・性能・移植・国際化・通信 | 検証済み | 元の遊びの案・短い試作、仕様の検査、ビルド、表示・言語・通信の変更と反復を選ぶ |
-| 5a | KA Core | ゲームデザインの語彙・経験モデル | 部分 | 117で盾のルール・遊び中の行動・本人の体験を MDA の視点で比較。定義全体や他の経験モデルは未評価。 |
+| 5a | KA Core | ゲームデザインの語彙・経験モデル | 検証済み | MDAのルール・遊びの行動・経験を灯りの規則、手の計画、緊張や発見の観測に対応 |
 | 5b | KA Core | 利用者中心の設計・反復 | 部分 | 117で架空の２人の声に対応した試作を比較・再試行。実際の利用者調査や開発過程全体は未評価。 |
 | 5c | KA Core | ゲームのジャンル | 未照合 | ジャンル比較の照合が必要。 |
 | 5d | KA Core | 遊び手の多様性と分類 | 未照合 | 実際の遊び手を含む調査は未確認。 |
@@ -88,3 +88,5 @@
 操作、検証、評価の範囲は[物語を選ぶ遊びと、立体を動かす遊びで、作る道具を選ぼう](workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-audit.md)を参照。
 
 操作、検証、評価の範囲は[三手以内に二つの灯りを点ける遊びを、実際に試そう](workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser-audit.md)を参照。
+
+操作、検証、評価の範囲は[遊びの決まり、そこから起きる行動、遊んだ人の気持ちを分けて考えよう](workshop-connect-game-rules-emerging-play-and-the-experience-players-report-audit.md)を参照。

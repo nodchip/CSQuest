@@ -579,15 +579,17 @@
       }
     },
     "SPD-Game:トピック:KA Core:5a": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-game-design.md",
-      "row_sha256": "edcfcd928a5435d93868a5ce537d2b7fcfab9cb8b2f1192c040747dfada98223",
+      "row_sha256": "6e1fa8ddcf4b891d692861c4220917268f367f5f004dd4672a4e86dae73d8d4b",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
         "src/game-design-rules.js": "23b9bb951ea88fee9327016cd266470fdb1634c70c4ef1903d56ce49349cc6a5",
-        "tests/game-design-rules.test.js": "4f6e20c9579d21a5c30cf28d2c6ba0e22a079d03dacbc029195399740f3de895"
+        "tests/game-design-rules.test.js": "4f6e20c9579d21a5c30cf28d2c6ba0e22a079d03dacbc029195399740f3de895",
+        "src/workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js": "3a58270aab3703d754e625b72bcfe5ee7a6fd0e90ba60821e7890fc21d5269f3",
+        "tests/workshop-connect-game-rules-emerging-play-and-the-experience-players-report.test.js": "f6ee22403c494840cc4ed8b12b21e3779ac7a758ac9f0ff7ce11433c70255c5d"
       }
     },
     "SPD-Game:トピック:KA Core:5b": {
