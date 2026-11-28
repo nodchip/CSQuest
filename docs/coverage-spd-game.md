@@ -14,7 +14,7 @@
 | 2a | KA Core | CPU・GPU の構成と並列性 | 検証済み | CPUの制御、GPUの並列な計算、共有・専用の記憶、メモリ・バス・表示へ渡す経路を比較 |
 | 2b | KA Core | 物理シミュレーションと描画のパイプライン | 検証済み | 状態と時間の進行から描画へ渡し、即時方式と画面の区画ごとの組立てを比較 |
 | 2c | KA Core | ゲームループ・空間分割・描画範囲・衝突・物理・エージェント・生成 | 検証済み | 固定時間刻み、描く範囲と細かさ、空間分割と当たり方、行動や再現できる生成を場面に対応 |
-| 2d | KA Core | 音・画像・モデル・文章等の媒体表現 | 未照合 | ゲーム媒体全体との対応確認が必要。 |
+| 2d | KA Core | 音・画像・モデル・文章等の媒体表現 | 検証済み | 画像とテクスチャ／スプライト、立体と素材、音声・字幕・会話・触覚を表現と容量へ対応 |
 | 3a | KA Core | ゲーム開発言語 | 未照合 | 言語と用途の比較は未確認。 |
 | 3b | KA Core | シェーダー言語 | 部分 | 870でフラグメントの色計算を係数・制限で調整し、GLSL ES・HLSL に言及。実際の言語の構文や記述は未評価。 |
 | 3c | KA Core | 描画ライブラリ・API | 部分 | 871で WebGL の頂点・索引・シェーダーによる立方体を実際に描画。その他の API と自由な利用は未評価。 |
@@ -76,3 +76,5 @@
 操作、検証、評価の範囲は[画面を描く回数が変わっても、衝突する場所を同じように調べよう](workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ角度で回す計算を軽くし、位置のずれを確かめよう](workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-audit.md)を参照。
+
+操作、検証、評価の範囲は[音、絵、形、文字を、使う場面に合う形で用意しよう](workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-audit.md)を参照。

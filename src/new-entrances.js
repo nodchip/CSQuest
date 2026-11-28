@@ -1,3 +1,4 @@
+import {gameMediaRepresentations} from "./workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs.js";
 import {gameRotationRecurrence} from "./workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift.js";
 import {gameCollisionAndSimulationLoop} from "./workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid.js";
 import {gamePipelineAndTiming} from "./workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading.js";
@@ -15018,6 +15019,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("毎回の角度の正弦・余弦を一から求める代わりに、何を使いますか？",gameRotationRecurrence.observe.choices,[gameRotationRecurrence.observe.answer],"同じ小さい角度の回転"),operationTrial:"fpl-workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-observe"},
    {...scenario("同じ端末で10万回の計算を９回ずつ行いました。何を報告しますか？",gameRotationRecurrence.review.choices,[gameRotationRecurrence.review.answer],"実行した結果"),operationTrial:"fpl-workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-review"},
+  ]},
+ 'workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs':{region:'workshop',title:"音、絵、形、文字を、使う場面に合う形で用意しよう",goal:"情報の種類で表現を選び、必要な容量と代わりの見せ方を考えます。",person:'lira',
+  endingAlt:"工房の短い場面には、絵の札、立体の模型、音、文章があります。しまうときの大きさと、実際に表示・再生するときの大きさは違う場合があります。",
+  intro:"工房の短い場面には、絵の札、立体の模型、音、文章があります。しまうときの大きさと、実際に表示・再生するときの大きさは違う場合があります。",
+  lesson:"ゲームの素材には音、画像、立体、文章や触覚などがあります。配る大きさ、表示や再生で使う領域、同じ情報を利用できる方法を媒体ごとに考えます。",
+  scenarios:[
+   {...scenario("256×256のRGBA画像を圧縮せずに画面用に置きます。一画素４バイトなら大きさはいくつですか？",gameMediaRepresentations.observe.choices,[gameMediaRepresentations.observe.answer],"素材と表示の領域"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe"},
+   {...scenario("音や振動で知らせる場面を、別の道具でも使えるようにするには何を用意しますか？",gameMediaRepresentations.review.choices,[gameMediaRepresentations.review.answer],"素材ごとの使い方"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
