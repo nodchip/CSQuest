@@ -1,3 +1,4 @@
+import {WorkshopTextFormats} from "./workshop-compare-word-rates-and-select-formats-that-preserve-the-data.js";
 import {WorkshopVisualizationAccuracy} from "./workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points.js";
 import {WorkshopVisualizationPipeline} from "./workshop-show-a-spatial-measurement-and-a-category-count-in-different-views.js";
 import {WorkshopLearningAccelerators} from "./workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer.js";
@@ -10866,6 +10867,15 @@ export const newEntrances={
    {...scenario("四つの問いにはどの図を使いますか？",WorkshopVisualizationAccuracy.which.choices,[WorkshopVisualizationAccuracy.which.answer],"資料の質問に合わせて図を選ぶ"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-which"},
    {...scenario("二つの範囲の棒の高さは何件ですか？",WorkshopVisualizationAccuracy.buckets.choices,[WorkshopVisualizationAccuracy.buckets.answer],"記録を二つの範囲に数える"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-buckets"},
    {...scenario("１点ずつおきに表示すると、何が見えなくなりますか？",WorkshopVisualizationAccuracy.sample.choices,[WorkshopVisualizationAccuracy.sample.answer],"８刻の水位を表示する"),operationTrial:"fpl-workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points-sample"},
+  ]},
+ 'workshop-compare-word-rates-and-select-formats-that-preserve-the-data':{region:'workshop',title:"語の割合をそろえ、資料の形に合う形式を選んだ",goal:"語の割合と意味の違いを見分け、資料に合う形式を選んでください。",person:'lira',
+  endingAlt:"長さの違う巻物の語を数え、違う形の台帳に記録を移す書庫の係",
+  intro:"書庫は長さの違う文書を比較します。集計の後は、地図や測定の記録も必要な形で残します。",
+  lesson:"文章の語の回数は資料の長さで変わるので、割合も示せます。データ形式は、表、入れ子、位置を持つ画像、時刻を持つ配列など、必要な構造から選びます。",
+  scenarios:[
+   {...scenario("回数と100語あたりの頻度はどう違いますか？",WorkshopTextFormats.words.choices,[WorkshopTextFormats.words.answer],"長さの違う資料で語を比べる"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-words"},
+   {...scenario("語の意味を知りたいときは何を表示しますか？",WorkshopTextFormats.context.choices,[WorkshopTextFormats.context.answer],"同じ語が出ても、意味が異なる"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-context"},
+   {...scenario("どんな構造にどの形式を使いますか？",WorkshopTextFormats.formats.choices,[WorkshopTextFormats.formats.answer],"記録の形を保つ"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-formats"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
