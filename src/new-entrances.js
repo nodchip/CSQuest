@@ -1,3 +1,4 @@
+import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
 import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
 import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
@@ -15378,6 +15379,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("灯りの緑と赤、左から来る鐘、連打の合図をどう変えますか？",designAccessibleLanternGame.observe.choices,[designAccessibleLanternGame.observe.answer],"頼る情報が違う条件"),operationTrial:"fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-observe"},
    {...scenario("直した案をどう評価しますか？",designAccessibleLanternGame.review.choices,[designAccessibleLanternGame.review.answer],"同じ用事を試す"),operationTrial:"fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-review"},
+  ]},
+ 'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament':{region:'workshop',title:"長く遊ぶ人の手や肩に負担がかからない会場にしよう",goal:"姿勢、操作の繰返し、休憩の取りやすさを別に調べます。",person:'lira',
+  endingAlt:"灯りの競技では同じ操作を何度も行います。試遊のあと、手首を曲げ続けた人や、離れた道具に手を伸ばし続けた人が、負担を感じたと話しました。",
+  intro:"灯りの競技では同じ操作を何度も行います。試遊のあと、手首を曲げ続けた人や、離れた道具に手を伸ばし続けた人が、負担を感じたと話しました。",
+  lesson:"長時間のプレイでは、届きにくい機器や無理な姿勢、同じ動きの繰返しが負担になります。道具、休憩、操作の選択を工夫し、参加者の経験も確認します。",
+  scenarios:[
+   {...scenario("負担を減らすため、会場の準備をどんな順で見直しますか？",reduceGameInjuryRisk.observe.choices,[reduceGameInjuryRisk.observe.answer],"報告された使い方"),operationTrial:"fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-observe"},
+   {...scenario("台を調整できるようにして、休憩も加えました。何を記録しますか？",reduceGameInjuryRisk.review.choices,[reduceGameInjuryRisk.review.answer],"調整後の確認"),operationTrial:"fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

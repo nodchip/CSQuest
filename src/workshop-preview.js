@@ -1,3 +1,4 @@
+import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
 import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
 import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
@@ -6202,6 +6203,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-observe":{button:'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-trial',label:"この判断を試す",success:"道具の位置、姿勢と繰り返す時間を一緒に点検します。",run:reduceGameInjuryRisk.observe.run,reference:reduceGameInjuryRisk.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-review":{button:'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-trial',label:"この判断を試す",success:"会場の改善を実際に使えたか調べ、健康上の判断は適切な担当につなぎます。",run:reduceGameInjuryRisk.review.run,reference:reduceGameInjuryRisk.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-observe":{button:'workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-trial',label:"この判断を試す",success:"必要な情報を伝えることと、その情報に使う感覚や操作を分けます。",run:designAccessibleLanternGame.observe.run,reference:designAccessibleLanternGame.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-review":{button:'workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-trial',label:"この判断を試す",success:"複数の使い方で同じ目的を達成できることを調べ、途中で迷った場所も記録します。",run:designAccessibleLanternGame.review.run,reference:designAccessibleLanternGame.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-observe":{button:'workshop-find-and-retest-usability-problems-in-an-original-lantern-game-trial',label:"この判断を試す",success:"見える状態と途中で戻れるかは、それぞれ別の判断基準です。",run:runGameUsabilityReview.observe.run,reference:runGameUsabilityReview.observe.reference,draw:drawNoticeLogicTable},

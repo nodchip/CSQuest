@@ -3729,7 +3729,7 @@ SPD-SEP/Game:トピック:Non-core:1a,SPD,SPD-SEP/Game,トピック,Non-core,1a,
 SPD-SEP/Game:トピック:Non-core:1b,SPD,SPD-SEP/Game,トピック,Non-core,1b,利用許諾、例外、ライセンスと権利の執行,検証済み,販売と改変で許諾範囲を比べ、法定の例外と連絡・是正を別に扱う,coverage-spd-sep-game.md,10,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:2a,SPD,SPD-SEP/Game,トピック,Non-core,2a,ゲーム UI の要件、使いやすさと評価,検証済み,状態の見え方、操作の意味、取り消しで課題と指標を設計,coverage-spd-sep-game.md,11,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:2b,SPD,SPD-SEP/Game,トピック,Non-core,2b,障害の種類、ゲーム UI のアクセシビリティと評価,検証済み,視覚・聴覚・運動・認知の条件別の障壁と代替操作、参加してもらう評価を選ぶ,coverage-spd-sep-game.md,12,原典照合結果は監査記録参照
-SPD-SEP/Game:トピック:Non-core:3a,SPD,SPD-SEP/Game,トピック,Non-core,3a,プレイ時の上半身のけがと緩和,未照合,対応例を要照合。,coverage-spd-sep-game.md,13,原典照合結果は監査記録参照
+SPD-SEP/Game:トピック:Non-core:3a,SPD,SPD-SEP/Game,トピック,Non-core,3a,プレイ時の上半身のけがと緩和,検証済み,繰返し、届きにくさ、姿勢や休みの設計で負担を減らす,coverage-spd-sep-game.md,13,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3b,SPD,SPD-SEP/Game,トピック,Non-core,3b,イベント・製造における火災、電気などのリスク評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,14,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3c,SPD,SPD-SEP/Game,トピック,Non-core,3c,遊ぶ動機、ゲーム心理と精神的健康,部分,依頼398で休憩時の進捗と通知の選択を比較。実際の心理や健康は評価しない,coverage-spd-sep-game.md,15,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:4a,SPD,SPD-SEP/Game,トピック,Non-core,4a,機器の材料・製造・使用・再利用と持続可能性,未照合,対応例を要照合。,coverage-spd-sep-game.md,16,原典照合結果は監査記録参照
@@ -3739,7 +3739,7 @@ SPD-SEP/Game:トピック:Non-core:5b,SPD,SPD-SEP/Game,トピック,Non-core,5b,
 SPD-SEP/Game:学習成果:Non-core:1,SPD,SPD-SEP/Game,学習成果,Non-core,1,制作者の知的財産の保護,ゲーム内の代替評価を検証済み,素材ごとの契約や作業記録、表示・利用範囲、争いが出た場合の連絡と確認を選ぶ,coverage-spd-sep-game.md,25,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:2,SPD,SPD-SEP/Game,学習成果,Non-core,2,視覚に障害のある人を排除する UI の問題,ゲーム内の代替評価を検証済み,色の区別、読める名前と状態、キーと読み上げでの操作を確認,coverage-spd-sep-game.md,26,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:3,SPD,SPD-SEP/Game,学習成果,Non-core,3,ヒューリスティック評価による UI 問題の発見,ゲーム内の代替評価を検証済み,基準ごとに違反箇所と影響を書き分け、修正案とプレイによる確認を選ぶ,coverage-spd-sep-game.md,27,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:4,SPD,SPD-SEP/Game,学習成果,Non-core,4,e スポーツでの上半身のけが,未照合,対応例を要照合。,coverage-spd-sep-game.md,28,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:4,SPD,SPD-SEP/Game,学習成果,Non-core,4,e スポーツでの上半身のけが,ゲーム内の代替評価を検証済み,手首・肩などの負担要因と、休憩・機器位置・操作変更の効果を調べる計画を選ぶ,coverage-spd-sep-game.md,28,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:5,SPD,SPD-SEP/Game,学習成果,Non-core,5,登場人物や台詞とステレオタイプの改善,未照合,対応例を要照合。,coverage-spd-sep-game.md,29,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:6,SPD,SPD-SEP/Game,学習成果,Non-core,6,人種の表象とオンラインコミュニティでの排除,未照合,対応例を要照合。,coverage-spd-sep-game.md,30,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LAN イベントの火災リスク低減策,未照合,対応例を要照合。,coverage-spd-sep-game.md,31,原典照合結果は監査記録参照
