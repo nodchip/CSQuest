@@ -1,3 +1,4 @@
+import {separateReservationConcernsAndAbstraction} from "./workshop-separate-a-public-reservation-operation-from-its-storage-details.js";
 import {compareFerryWorkEstimatesWithActual} from "./workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js";
 import {traceReservationRequirementChange} from "./workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records.js";
 import {prototypeFerrySeatsForRequirements} from "./workshop-assemble-and-use-a-ferry-reservation-mockup-to-confirm-a-requirement.js";
@@ -12951,6 +12952,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("仕事ごとの三つの見積もりから、どんな目安を出しますか？",compareFerryWorkEstimatesWithActual.observe.choices,[compareFerryWorkEstimatesWithActual.observe.answer],"架空の作業の見積もり（時間）"),operationTrial:"fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-observe"},
    {...scenario("作業記録とどこが違い、次は何を見直しますか？",compareFerryWorkEstimatesWithActual.review.choices,[compareFerryWorkEstimatesWithActual.review.answer],"同じ架空の工房の作業記録"),operationTrial:"fpl-workshop-compare-three-point-effort-estimates-with-a-recorded-work-log-review"},
+  ]},
+ 'workshop-separate-a-public-reservation-operation-from-its-storage-details':{region:'workshop',title:"予約の進め方と、記録の保存方法を分けよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"渡し舟の予約を作り直します。旅人の画面が倉庫の中身を直接書き換えているため、記録方法を変えると複数の場所が壊れそうです。",
+  intro:"渡し舟の予約を作り直します。旅人の画面が倉庫の中身を直接書き換えているため、記録方法を変えると複数の場所が壊れそうです。",
+  lesson:"抽象化では説明の段階ごとに必要な細部を選びます。関心の分離は仕事を適切な部品へ分け、情報隠蔽は使い手が内部の表や形式に依存しないようにします。契約を保ちながら保存の方法を変えられるかを確かめます。",
+  scenarios:[
+   {...scenario("画面が記録を直接変えてしまう設計を、どのように直しますか？",separateReservationConcernsAndAbstraction.observe.choices,[separateReservationConcernsAndAbstraction.observe.answer],"今の設計で見えていること"),operationTrial:"fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-observe"},
+   {...scenario("全体、公開操作、内部をどのように分けて伝えますか？",separateReservationConcernsAndAbstraction.review.choices,[separateReservationConcernsAndAbstraction.review.answer],"どの段階の設計を話しているか"),operationTrial:"fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

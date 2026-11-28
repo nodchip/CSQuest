@@ -134,7 +134,8 @@ const chains={
   ['curriculum-hci-sep'],
   ['curriculum-se-teamwork'],
   ['curriculum-se-tools'],
-  ['curriculum-se-requirements']
+  ['curriculum-se-requirements'],
+  ['curriculum-se-design']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

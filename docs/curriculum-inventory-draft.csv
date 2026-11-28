@@ -2853,9 +2853,9 @@ SE-Construction:学習成果:KA Core:8,SE,SE-Construction,学習成果,KA Core,8
 SE-Construction:学習成果:KA Core:9,SE,SE-Construction,学習成果,KA Core,9,大規模既存コードの変更過程を説明,未照合,大規模な分析・変更を要照合。,coverage-se-construction.md,50,原典照合結果は監査記録参照
 SE-Construction:学習成果:Non-core:10,SE,SE-Construction,学習成果,Non-core,10,脆弱性を除く修正,未照合,実コードの修正能力は直接評価しない。,coverage-se-construction.md,51,原典照合結果は監査記録参照
 SE-Construction:学習成果:Non-core:11,SE,SE-Construction,学習成果,Non-core,11,入力・実行時エラーに耐える部品を作る,部分,250で失敗通知・後片付けの模型。実部品の作成は未評価。,coverage-se-construction.md,52,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:1a,SE,SE-Design,トピック,CS Core,1a,抽象の段階,部分,224で公開操作と内部形式を比較。一般の段階や大規模設計は未評価。,coverage-se-design.md,11,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:1b,SE,SE-Design,トピック,CS Core,1b,関心の分離,部分,224で画面・受付・倉庫の依存を調整。一般の設計は未評価。,coverage-se-design.md,12,原典照合結果は監査記録参照
-SE-Design:トピック:CS Core:1c,SE,SE-Design,トピック,CS Core,1c,情報隠蔽,部分,224で内部記録への依存を公開操作に変更。一般の設計は未評価。,coverage-se-design.md,13,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:1a,SE,SE-Design,トピック,CS Core,1a,抽象の段階,検証済み,全体の構造、操作の約束、内部の保存を区別,coverage-se-design.md,11,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:1b,SE,SE-Design,トピック,CS Core,1b,関心の分離,検証済み,表示、受付の規則、保存を別の責任へ割当,coverage-se-design.md,12,原典照合結果は監査記録参照
+SE-Design:トピック:CS Core:1c,SE,SE-Design,トピック,CS Core,1c,情報隠蔽,検証済み,直接編集を公開操作へ置き換え、内部書式を隠す,coverage-se-design.md,13,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:1d,SE,SE-Design,トピック,CS Core,1d,結合度・凝集度,部分,225で変更の波及を比較。一般の評価は未評価。,coverage-se-design.md,14,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-i,SE,SE-Design,トピック,CS Core,2a-i,トップダウン・層構造,部分,1010で受付・審査・薬棚の層を通る／飛ばす固定例を比較。トップダウン設計全般と実システムは未評価。,coverage-se-design.md,15,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:2a-ii,SE,SE-Design,トピック,CS Core,2a-ii,データ指向アーキテクチャ,部分,1117でデータ構造と処理を共に考える配置の一例を比較。原典の語の範囲は未定義で、システム全体のアーキテクチャや実性能は未評価。,coverage-se-design.md,16,原典照合結果は監査記録参照
@@ -2883,7 +2883,7 @@ SE-Design:トピック:Non-core:12c,SE,SE-Design,トピック,Non-core,12c,心�
 SE-Design:トピック:Non-core:13,SE,SE-Design,トピック,Non-core,13,効率・信頼性・使いやすさ等のトレードオフ,部分,680で重複・変更時の不一致と振る舞いを比較。一般の効率・安全性評価は未評価。,coverage-se-design.md,38,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:1,SE,SE-Design,学習成果,CS Core,1,概要設計から標準アーキテクチャを特定,部分,1010で各模型を操作して３方式に対応づける。一般の設計図・自由な説明は未評価。,coverage-se-design.md,44,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:2,SE,SE-Design,学習成果,CS Core,2,設計パラダイムを選び原則の適用を説明,部分,1108で棚ごとの状態と操作による設計を選び、直接変更との違いを振り返る。複数パラダイムの一般的比較や自由な説明は未評価。,coverage-se-design.md,45,原典照合結果は監査記録参照
-SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を関心分離・情報隠蔽に沿うよう修正,部分,224で内部記録への直接依存を公開操作に変更。一般の修正は未評価。,coverage-se-design.md,46,原典照合結果は監査記録参照
+SE-Design:学習成果:CS Core:3,SE,SE-Design,学習成果,CS Core,3,設計を関心分離・情報隠蔽に沿うよう修正,ゲーム内の代替評価を検証済み,倉庫を直接扱う悪い設計から、規則と境界を保つ設計を選ぶ,coverage-se-design.md,46,原典照合結果は監査記録参照
 SE-Design:学習成果:CS Core:4,SE,SE-Design,学習成果,CS Core,4,部品間の依存を特定,部分,224・225で依存先と変更箇所を比較。一般の設計は未評価。,coverage-se-design.md,47,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:5,SE,SE-Design,学習成果,KA Core,5,API と不変条件・契約・エラーを設計記録,部分,223で規則と固定試験を比較。実際の設計・文書化は未評価。,coverage-se-design.md,48,原典照合結果は監査記録参照
 SE-Design:学習成果:KA Core:6,SE,SE-Design,学習成果,KA Core,6,API の一貫性・組合せ・拡張性を評価,部分,227で２操作の失敗時、234・237で新旧窓口の互換性と移行を比較。一般の API 評価は未評価。,coverage-se-design.md,49,原典照合結果は監査記録参照
