@@ -1,3 +1,4 @@
+import {WorkshopParametricAndImplicit} from "./workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation.js";
 import {WorkshopImplicitMesh} from "./workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border.js";
 import {WorkshopCubeTessellation} from "./workshop-tessellate-six-faces-and-orient-the-triangles-outwards.js";
 import {WorkshopSegmentGeometry} from "./workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor.js";
@@ -11078,6 +11079,15 @@ export const newEntrances={
    {...scenario("値０の面の三つの頂点はどこですか？",WorkshopImplicitMesh.iso.choices,[WorkshopImplicitMesh.iso.answer],"値が０になる面を、ひとつの四面体に張る"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-iso"},
    {...scenario("隣のセルと割れ目なくつなぐにはどうしますか？",WorkshopImplicitMesh.stitch.choices,[WorkshopImplicitMesh.stitch.answer],"隣のセルと接する面を同じように処理する"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-stitch"},
    {...scenario("隣の平均に向けて半分動かすと、高さはどれくらいですか？",WorkshopImplicitMesh.smooth.choices,[WorkshopImplicitMesh.smooth.answer],"三角形を張った後で表面をなめらかにする"),operationTrial:"fpl-workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border-smooth"},
+  ]},
+ 'workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation':{region:'workshop',title:"曲線と曲面を、点を作る式と条件を調べる式で表した",goal:"パラメーターから曲線と曲面の点を作り、点が条件と範囲に合うか確かめてください。",person:'lira',
+  endingAlt:"湾曲した板に点を置き、式の条件でどこが板の中か調べる工房の職人",
+  intro:"形を作る職人は、板の点を順に並べたいそうです。測定係は、点がその板の上にあるか調べます。",
+  lesson:"パラメトリックな表現は進み方の変数から位置を作り、陰的な表現は座標で満たす条件を与えます。同じ曲線や曲面でも、点を作るか、条件を調べるかで使いやすさが変わります。",
+  scenarios:[
+   {...scenario("二つの式から、曲線の同じ点をどう見つけますか？",WorkshopParametricAndImplicit.curve.choices,[WorkshopParametricAndImplicit.curve.answer],"同じ曲線を二通りで表す"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-curve"},
+   {...scenario("板を表す二式では、どんな点が範囲に入りますか？",WorkshopParametricAndImplicit.surface.choices,[WorkshopParametricAndImplicit.surface.answer],"曲面を二つの進み方で張る"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-surface"},
+   {...scenario("どの作業でどちらの表し方を使いますか？",WorkshopParametricAndImplicit.choose.choices,[WorkshopParametricAndImplicit.choose.answer],"作る順が必要な仕事と、内外を調べる仕事"),operationTrial:"fpl-workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
