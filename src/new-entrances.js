@@ -1,3 +1,4 @@
+import {portableGameVerification} from "./workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform.js";
 import {gameGenreChoices} from "./workshop-classify-game-genres-by-their-dominant-actions-and-player-goals.js";
 import {gameAudienceAndAccessibleIteration} from "./workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js";
 import {mechanicsDynamicsAndExperience} from "./workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js";
@@ -15099,6 +15100,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("道を探し手がかりで物語を進める遊びと、現場の道具を急いで配る遊びでは、何が中心ですか？",gameGenreChoices.observe.choices,[gameGenreChoices.observe.answer],"遊ぶ人がよくすること"),operationTrial:"fpl-workshop-classify-game-genres-by-their-dominant-actions-and-player-goals-observe"},
    {...scenario("違う遊び方を合わせる時に、旅人へ何を伝えますか？",gameGenreChoices.review.choices,[gameGenreChoices.review.answer],"組み合わせと入りやすさ"),operationTrial:"fpl-workshop-classify-game-genres-by-their-dominant-actions-and-player-goals-review"},
+  ]},
+ 'workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform':{region:'workshop',title:"違う機器へ移しても、遊びと保存が同じ意味になるようにしよう",goal:"共通にできる規則と、機器ごとに試す条件を選びます。",person:'lira',
+  endingAlt:"灯りの三手の遊びを、狭い画面と広い画面の両方で使います。入力する道具、使える画像や音、保存の場所が違います。",
+  intro:"灯りの三手の遊びを、狭い画面と広い画面の両方で使います。入力する道具、使える画像や音、保存の場所が違います。",
+  lesson:"クロスプラットフォームでは、同じ規則と状態を保ちつつ、入力・表示、素材と保存の条件を機器ごとに扱います。移した後は、以前の保存、翻訳、動作と性能も確かめます。",
+  scenarios:[
+   {...scenario("一方の描画回数が少ないとき、同じ遊びを保つには何を確認しますか？",portableGameVerification.observe.choices,[portableGameVerification.observe.answer],"共通にするものと機器ごとのもの"),operationTrial:"fpl-workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform-observe"},
+   {...scenario("翻訳で文字が長くなり、以前の保存も開く必要があります。どんな試験ですか？",portableGameVerification.review.choices,[portableGameVerification.review.answer],"移すときの境界"),operationTrial:"fpl-workshop-port-a-small-game-and-check-input-save-rendering-and-localization-on-each-platform-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

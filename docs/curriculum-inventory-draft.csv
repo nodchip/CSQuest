@@ -3656,7 +3656,7 @@ SPD-Game:学習成果:KA Core:9,SPD,SPD-Game,学習成果,KA Core,9,シミュレ
 SPD-Game:学習成果:KA Core:10,SPD,SPD-Game,学習成果,KA Core,10,業界標準ツールで時間・メモリ性能を評価,ゲーム内の代替評価を検証済み,NodeのInspectorのCPUサンプリングとメモリの測定を読み、幾何配列の32768バイト、全体のヒープと区別,coverage-spd-game.md,43,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:11,SPD,SPD-Game,学習成果,KA Core,11,プラットフォームの操作方式と HCI を比較,ゲーム内の代替評価を検証済み,同じ操作を違う入力、フォーカス、追跡精度、押しやすさ・代替とフィードバックで比較,coverage-spd-game.md,44,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:12,SPD,SPD-Game,学習成果,KA Core,12,ジャンル・機器に合う開発道具を推薦,ゲーム内の代替評価を検証済み,物語中心と３Ｄ物理中心の二例で、試作の仕組み・検査の道具・配布と権利を選ぶ,coverage-spd-game.md,45,原典照合結果は監査記録参照
-SPD-Game:学習成果:KA Core:13,SPD,SPD-Game,学習成果,KA Core,13,クロスプラットフォームの課題,未照合,ゲーム固有の課題の照合が必要。,coverage-spd-game.md,46,原典照合結果は監査記録参照
+SPD-Game:学習成果:KA Core:13,SPD,SPD-Game,学習成果,KA Core,13,クロスプラットフォームの課題,ゲーム内の代替評価を検証済み,同じゲーム状態と保存、描画の刻み、入力、素材・文字、性能と互換性の移植試験を対応,coverage-spd-game.md,46,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:14,SPD,SPD-Game,学習成果,KA Core,14,ゲーム画面のアクセシビリティ改善,ゲーム内の代替評価を検証済み,色と文字・形、入力の代替、時間と速度、明確なフォーカスを場面ごとに選択,coverage-spd-game.md,47,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:15,SPD,SPD-Game,学習成果,KA Core,15,新しいプラットフォームを用いた遊びの創作,未照合,実機での創作は未評価。,coverage-spd-game.md,48,原典照合結果は監査記録参照
 SPD-Interactive:トピック:Non-core:1a,SPD,SPD-Interactive,トピック,Non-core,1a,データ分析プラットフォームとノートブック,部分,357 の３頁と保持状態の固定模型。実ツールやデータ取込みは未評価。,coverage-spd-interactive.md,9,原典照合結果は監査記録参照
