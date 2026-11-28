@@ -1,3 +1,4 @@
+import {formalizeReservationTransitions} from "./workshop-assemble-a-reservation-specification-from-checkable-state-transitions.js";
 import {prioritizeEarlyRequirementRiskReduction} from "./workshop-schedule-early-tests-for-the-riskiest-route-requirements.js";
 import {functionalAndQualityFerryRequirements} from "./workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets.js";
 import {elicitFerryRequirementsFromSources} from "./workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers.js";
@@ -12915,6 +12916,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("依存を守りながら、危険な案内を早く確かめるにはどの順番で作業しますか？",prioritizeEarlyRequirementRiskReduction.observe.choices,[prioritizeEarlyRequirementRiskReduction.observe.answer],"予定している作業"),operationTrial:"fpl-workshop-schedule-early-tests-for-the-riskiest-route-requirements-observe"},
    {...scenario("予想外の記録や通知の影響をどう見つけ、誰が確かめますか？",prioritizeEarlyRequirementRiskReduction.review.choices,[prioritizeEarlyRequirementRiskReduction.review.answer],"別の危うさと扱い方"),operationTrial:"fpl-workshop-schedule-early-tests-for-the-riskiest-route-requirements-review"},
+  ]},
+ 'workshop-assemble-a-reservation-specification-from-checkable-state-transitions':{region:'workshop',title:"受付の状態がいつ変わるかをそろえ、確かめられる仕様にしよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"船の予約を、まだ送っていない、確認された、断られた状態に分けます。工房のどの人も同じ動作を確認できるようにします。",
+  intro:"船の予約を、まだ送っていない、確認された、断られた状態に分けます。工房のどの人も同じ動作を確認できるようにします。",
+  lesson:"仕様は目的、範囲と用語を説明し、何が起きたとき、どの条件で、状態と結果がどう変わるかを伝えます。文、表、状態の規則を組み合わせ、確認方法と未解決のことを区別して引き継ぎます。",
+  scenarios:[
+   {...scenario("受付の条件、前と後の状態をどう記録しますか？",formalizeReservationTransitions.observe.choices,[formalizeReservationTransitions.observe.answer],"仕様に入れる決まり"),operationTrial:"fpl-workshop-assemble-a-reservation-specification-from-checkable-state-transitions-observe"},
+   {...scenario("違う役割の人が同じように試せる仕様には何が必要ですか？",formalizeReservationTransitions.review.choices,[formalizeReservationTransitions.review.answer],"工房へ渡す仕様の部品"),operationTrial:"fpl-workshop-assemble-a-reservation-specification-from-checkable-state-transitions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
