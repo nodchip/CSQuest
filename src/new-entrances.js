@@ -1,3 +1,4 @@
+import {twoPhasesRightExit} from "./workshop-send-two-phases-to-the-right-exit.js";
 import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
 import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
 import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
@@ -7727,6 +7728,15 @@ export const newEntrances={
    {...scenario("一か所ずつ入力で選ぶと、どんな列が返事から分かりますか？",ruleHiddenInPairedTiles.mask.choices,[ruleHiddenInPairedTiles.mask.answer],"4つの場所の返事を並べます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-mask"},
    {...scenario("重ね合わせを使う時は、どこで測れば列を読めますか？",ruleHiddenInPairedTiles.phase.choices,[ruleHiddenInPairedTiles.phase.answer],"符号と、振幅が片方に集まる段階を分けます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-phase"},
    {...scenario("対が同じ返事になる道具では、測るたびに何が分かりますか？",ruleHiddenInPairedTiles.simon.choices,[ruleHiddenInPairedTiles.simon.answer],"同じ記録の繰り返しと、独立した記録を比べます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-simon"},
+  ]},
+ 'workshop-send-two-phases-to-the-right-exit':{region:'workshop',title:"二つの出口で規則を見分けられました",goal:"位相で返事を付け、干渉を使って一定の規則と半分ずつの規則を区別しよう。",person:'lira',
+  endingAlt:"観測の工房で、職人が二経路の干渉計を調整し、二つの出口を確かめている。",
+  intro:"工房の光の道で、返事に応じて位相を変えられます。届く出口を調べて、返事の規則を見つけましょう。",
+  lesson:"Deutsch–Jozsa法は、すべて同じ値を返すか、0と1が半分ずつかを判定します。一ビットでは二経路に位相を付け、出口の干渉で区別できます。重ね合わせへの問い合わせと、強め合いや打ち消し合いが判定に関わります。",
+  scenarios:[
+   {...scenario("一ビットの二つの返事で出口はどう変わりますか？",twoPhasesRightExit.paths.choices,[twoPhasesRightExit.paths.answer],"二経路の位相が同じかを見ます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-paths"},
+   {...scenario("入口を三ビットに増やすと、どこに注目しますか？",twoPhasesRightExit.many.choices,[twoPhasesRightExit.many.answer],"000に振幅が残るか比べます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-many"},
+   {...scenario("問い合わせの後、なぜ振幅を合わせますか？",twoPhasesRightExit.interfere.choices,[twoPhasesRightExit.interfere.answer],"符号だけが変わる段階と、測定の確率が変わる段階を比べます。"),operationTrial:"fpl-workshop-send-two-phases-to-the-right-exit-interfere"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
