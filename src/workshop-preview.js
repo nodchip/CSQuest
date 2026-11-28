@@ -1,3 +1,4 @@
+import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
@@ -5452,6 +5453,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-readonly":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"変更しない版の読み手を守る",success:"旧版を保って新版を公開できました。",run:immutableSnapshotsAndAtomicUpdates.readonly.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-cas":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"古い値と一致したか確かめる",success:"古い値で上書きせず更新できました。",run:immutableSnapshotsAndAtomicUpdates.cas.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-lifetime":{button:'workshop-publish-a-new-record-without-changing-the-copy-being-read-trial',label:"参照の安全と進行を区別する",success:"三つの性質を別々に調べられました。",run:immutableSnapshotsAndAtomicUpdates.lifetime.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-how-to-take-both-keys-before-starting-order":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"共通の取得順を決める",success:"循環する待ちを避けられました。",run:multipleSafeLockAcquisition.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-how-to-take-both-keys-before-starting-managed":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"必要な組をそろえる",success:"二つの鍵をまとめて扱えました。",run:multipleSafeLockAcquisition.managed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-how-to-take-both-keys-before-starting-retry":{button:'workshop-agree-how-to-take-both-keys-before-starting-trial',label:"再試行の時刻と進行を分ける",success:"時刻と個別の完了を区別できました。",run:multipleSafeLockAcquisition.retry.run,draw:drawNoticeLogicTable},

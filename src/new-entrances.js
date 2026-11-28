@@ -1,3 +1,4 @@
+import {immutableSnapshotsAndAtomicUpdates} from "./workshop-publish-a-new-record-without-changing-the-copy-being-read.js";
 import {multipleSafeLockAcquisition} from "./workshop-agree-how-to-take-both-keys-before-starting.js";
 import {scopedLocksAndCallbacks} from "./workshop-return-the-key-before-asking-for-outside-help.js";
 import {lockGuardGranularity} from "./workshop-give-independent-shelves-separate-keys.js";
@@ -8279,6 +8280,15 @@ export const newEntrances={
    {...scenario("二人で両方の鍵を使います。どんな順なら相手の鍵を待つ輪を避けられますか？",multipleSafeLockAcquisition.order.choices,[multipleSafeLockAcquisition.order.answer],"二人が最初に取る鍵をそろえます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-order"},
    {...scenario("二つがそろうまでは仕事を始めません。鍵はどう取りますか？",multipleSafeLockAcquisition.managed.choices,[multipleSafeLockAcquisition.managed.answer],"片方を持ったまま待つ必要があるか考えます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-managed"},
    {...scenario("二人とも同じ時刻に鍵を試し続けています。どうしますか？",multipleSafeLockAcquisition.retry.choices,[multipleSafeLockAcquisition.retry.answer],"同じ衝突が繰り返されないように考えます。"),operationTrial:"fpl-workshop-agree-how-to-take-both-keys-before-starting-retry"},
+  ]},
+ 'workshop-publish-a-new-record-without-changing-the-copy-being-read':{region:'workshop',title:"読む人の版を残しながら、新しい記録を公開できました",goal:"変更しない版と、比較交換による更新を使い分けよう。",person:'lira',
+  endingAlt:"複数の係が保たれた帳面を読み、別の台で新版を作った係が公開用の台へ運んでいる。",
+  intro:"工房の帳面を読む人がいる間に、新しい内容を公開します。現在の読み手を守り、次の読み手に新版を渡しましょう。",
+  lesson:"変更しない版や所有者ごとのデータに分ける方法で、読み書きの競合を避けられる場合があります。比較交換で共有状態を更新する方法もあります。原子的に動くか、実装が鍵なしで進めるか、古い参照を回収できるかは別々の性質です。",
+  scenarios:[
+   {...scenario("いまの帳面を読んでいる人がいます。新しい版をどう公開しますか？",immutableSnapshotsAndAtomicUpdates.readonly.choices,[immutableSnapshotsAndAtomicUpdates.readonly.answer],"いま使っている版をいつまで保つか考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-readonly"},
+   {...scenario("同じ値を二人が変える時、比較交換でどう進められますか？",immutableSnapshotsAndAtomicUpdates.cas.choices,[immutableSnapshotsAndAtomicUpdates.cas.answer],"先に他の人が書き替えた場合を考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-cas"},
+   {...scenario("参照を一つの操作で替えられます。それ以外に何を確かめますか？",immutableSnapshotsAndAtomicUpdates.lifetime.choices,[immutableSnapshotsAndAtomicUpdates.lifetime.answer],"古い版を使う相手と、実装の待ちを分けて考えます。"),operationTrial:"fpl-workshop-publish-a-new-record-without-changing-the-copy-being-read-lifetime"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
