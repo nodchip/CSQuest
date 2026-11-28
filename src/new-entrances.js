@@ -1,3 +1,4 @@
+import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js";
 import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
 import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
 import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
@@ -14350,6 +14351,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("端末の記録が一部だけ読め、外の保管庫との同期が続く可能性があります。どうしますか？",mobileEvidenceCollectionPlan.observe.choices,[mobileEvidenceCollectionPlan.observe.answer],"扱う状態と権限"),operationTrial:"fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-observe"},
    {...scenario("同期前と同期後の写しで、件数が違います。調査結果をどう出しますか？",mobileEvidenceCollectionPlan.review.choices,[mobileEvidenceCollectionPlan.review.answer],"二つの写しの範囲"),operationTrial:"fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-review"},
+  ]},
+ 'workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records':{region:'workshop',title:"帳面の抜けを見つけ、別に保っていた記録と照らそう",goal:"欠落、時計のずれ、資料の変更を見分け、根拠が残る設計を選びます。",person:'lira',
+  endingAlt:"港の記録は２番目だけがありません。別の庫には同じ時刻の観測と、写しの内容を確かめるために保存した値があります。",
+  intro:"港の記録は２番目だけがありません。別の庫には同じ時刻の観測と、写しの内容を確かめるために保存した値があります。",
+  lesson:"調査の妨害や収集の故障は、番号、別の記録、照合値などを比べて気づく場合があります。見つけた不整合と原因を分け、記録と確認の根拠を別に保護します。",
+  scenarios:[
+   {...scenario("番号２が抜け、別の記録には同じ頃の観測があります。どこまで分かりますか？",defendEvidenceIntegrity.observe.choices,[defendEvidenceIntegrity.observe.answer],"調査中の所見"),operationTrial:"fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-observe"},
+   {...scenario("次から帳面に抜けがあることを見つけやすくするにはどうしますか？",defendEvidenceIntegrity.review.choices,[defendEvidenceIntegrity.review.answer],"記録を守る仕組み"),operationTrial:"fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js";
 import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
 import {reviewOwnedLoopbackTraffic} from "./workshop-record-the-length-and-order-of-owned-loopback-ferry-messages.js";
 import {readOnlyDiskEvidence} from "./workshop-recover-a-permitted-note-from-a-verified-training-disk-image.js";
@@ -6088,6 +6089,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-observe":{button:'workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-trial',label:"この判断を試す",success:"欠落を見つけた事実と、原因を確認したことを分けます。別の時計と記録も照合します。",run:defendEvidenceIntegrity.observe.run,reference:defendEvidenceIntegrity.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-review":{button:'workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records-trial',label:"この判断を試す",success:"記録やその照合値を別に保護すると、一つの故障や権限の問題に備えられます。",run:defendEvidenceIntegrity.review.run,reference:defendEvidenceIntegrity.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-observe":{button:'workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-trial',label:"この判断を試す",success:"端末とサービスの記録は別の場所にあり、権限と時点の扱いも異なります。",run:mobileEvidenceCollectionPlan.observe.run,reference:mobileEvidenceCollectionPlan.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-review":{button:'workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original-trial',label:"この判断を試す",success:"取得できた時点と範囲の違いで、証拠の数が変わります。欠けている理由をまず確かめます。",run:mobileEvidenceCollectionPlan.review.run,reference:mobileEvidenceCollectionPlan.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-observe":{button:'workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-trial',label:"この判断を試す",success:"通信を観測する前に、対象と権限、必要な観測の範囲を決めます。",run:reviewOwnedLoopbackTraffic.observe.run,reference:reviewOwnedLoopbackTraffic.observe.reference,draw:drawNoticeLogicTable},
