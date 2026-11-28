@@ -106,7 +106,7 @@
 | 22d | Non-core | オートエンコーダ | 検証済み | 符号化・ボトルネック・復号・二乗再構成誤差を計算して用途の限界を判断 |
 | 22e | Non-core | 再帰ネットワーク | 検証済み | 固定の再帰更新から順序で変わる状態を計算 |
 | 22f | Non-core | 表現と知識転移 | 検証済み | 学習した中間層を固定し、同じ手本と未使用の８件で二つの分類に使い、正解数を比べる。[検証記録](observatory-learned-features-audit.md) |
-| 22g | Non-core | 敵対的訓練と GAN | 部分 | 1145で生成・識別の理想模型と最善手を比較。敵対的摂動への訓練、ニューラル GAN と一般の収束は未評価。 |
+| 22g | Non-core | 敵対的訓練と GAN | 検証済み | 生成・識別の対立する目標と多様性、難しいが意味を保つ例での防御的評価を判断 |
 | 22h | Non-core | アテンション | 検証済み | 因果マスクと正規化で二つの位置の値を計算 |
 | 23 | Non-core | 表現 | 部分 | 378で手作りの積特徴、897で主成分から得た特徴を比較。一般の設計や深層ネットワークの表現は未評価。 |
 | 23a | Non-core | 手作りの表現 | 検証済み | 面積・幅・高さ・位置を比較し、目的に合わせて同じ模様を見分けるための特徴を選ぶ。[検証記録](observatory-feature-basis-audit.md) |
@@ -251,3 +251,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[学習のはじめの反応から、その先を近似した](workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-audit.md)を参照。
 
 操作、検証、評価の範囲は[像を小さくまとめ、作り直したときに残る形を見た](workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-audit.md)を参照。
+
+操作、検証、評価の範囲は[模様を作る役と見分ける役の学び方を比べた](workshop-train-a-shape-generator-and-check-its-variety-audit.md)を参照。

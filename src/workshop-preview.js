@@ -1,3 +1,4 @@
+import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
 import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
@@ -5682,6 +5683,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-train-a-shape-generator-and-check-its-variety-roles":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"GAN では生成器と識別器の目標を対にします。識別器が見分けられる特徴を、生成器の学習にも使います。",run:WorkshopAdversarialShapes.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-train-a-shape-generator-and-check-its-variety-collapse":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"同じ一部の模様ばかりを出すと、見た目がよくても分布全体を学べていません。質と多様性を評価します。",run:WorkshopAdversarialShapes.collapse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-train-a-shape-generator-and-check-its-variety-robust":{button:'workshop-train-a-shape-generator-and-check-its-variety-trial',label:"この判断を試す",success:"ここでは意味を保つ難しい例に備える学習を考えます。難しい条件への丈夫さと、通常の成績は別の試験で確認します。",run:WorkshopAdversarialShapes.robust.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-code":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"狭い表現では情報が落ち得ます。この符号の値だけでは左右の違いを区別できません。",run:WorkshopCodeAndReconstruction.code.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-loss":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"最初は差が１ずつで二乗和は２です。復元の誤差から、符号化と復号のパラメーターを学ぶ方法が自己符号化器です。",run:WorkshopCodeAndReconstruction.loss.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-uses":{button:'workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-trial',label:"この判断を試す",success:"平均の再構成誤差が小さくても、目的によって大切な細部を失うことがあります。",run:WorkshopCodeAndReconstruction.uses.run,draw:drawNoticeLogicTable},

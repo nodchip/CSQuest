@@ -1,3 +1,4 @@
+import {WorkshopAdversarialShapes} from "./workshop-train-a-shape-generator-and-check-its-variety.js";
 import {WorkshopCodeAndReconstruction} from "./workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct.js";
 import {NeuralTangentWorkshop} from "./workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path.js";
 import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
@@ -10605,6 +10606,15 @@ export const newEntrances={
    {...scenario("三つの図は一つの札だけで見分けられますか？",WorkshopCodeAndReconstruction.code.choices,[WorkshopCodeAndReconstruction.code.answer],"二つの値を一つの札に変える"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-code"},
    {...scenario("元との二乗誤差はいくつですか？",WorkshopCodeAndReconstruction.loss.choices,[WorkshopCodeAndReconstruction.loss.answer],"一つの札から二つの値を作り直す"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-loss"},
    {...scenario("この短い表現をどんな仕事で試しますか？",WorkshopCodeAndReconstruction.uses.choices,[WorkshopCodeAndReconstruction.uses.answer],"短くしても何を残せたか調べる"),operationTrial:"fpl-workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct-uses"},
+  ]},
+ 'workshop-train-a-shape-generator-and-check-its-variety':{region:'workshop',title:"模様を作る役と見分ける役の学び方を比べた",goal:"二つの役の目標、作れる模様の種類、難しい条件での分類を確かめてください。",person:'lira',
+  endingAlt:"元の形をまねる絵師と、幾何学模様の種類と形を点検する絵師",
+  intro:"工房で、いろいろな幾何学模様を作る役と見分ける役を組み合わせます。別の日には、かすれた図でも読めるか試します。",
+  lesson:"敵対的生成ネットワークでは、模様を作る生成器と、本物と生成物を分ける識別器が相手の結果を使って学びます。難しい像に備える別の学習では、意味を保つ条件を決め、通常と難しい例で別に性能を測ります。",
+  scenarios:[
+   {...scenario("生成する役と識別する役は何を学びますか？",WorkshopAdversarialShapes.roles.choices,[WorkshopAdversarialShapes.roles.answer],"模様を作る役と見分ける役"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-roles"},
+   {...scenario("同じ円ばかり出る仕掛けをどう評価しますか？",WorkshopAdversarialShapes.collapse.choices,[WorkshopAdversarialShapes.collapse.answer],"識別を通った模様を並べる"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-collapse"},
+   {...scenario("かすれた模様への丈夫さはどう試しますか？",WorkshopAdversarialShapes.robust.choices,[WorkshopAdversarialShapes.robust.answer],"別の模型で、かすれた模様も分類する"),operationTrial:"fpl-workshop-train-a-shape-generator-and-check-its-variety-robust"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
