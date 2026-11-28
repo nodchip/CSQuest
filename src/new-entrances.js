@@ -1,3 +1,4 @@
+import {motionToPhotonBudget} from "./workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
 import {pairedEyeProjection} from "./workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights.js";
 import {galleryPanoramaReprojection} from "./workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room.js";
@@ -11528,6 +11529,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("頭の向きに合わせて景色を変え、手も操作に使います。何を追跡しますか？",viewerTrackingFallbacks.axes.choices,[viewerTrackingFallbacks.axes.answer],"展示で利用者の位置と姿勢を測る"),operationTrial:"fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-axes"},
    {...scenario("装着側と部屋に置く側の方式を比べ、どこで記録が途切れやすいか確かめます。",viewerTrackingFallbacks.tradeoffs.choices,[viewerTrackingFallbacks.tradeoffs.answer],"移動の多い展示と狭い舞台の追跡"),operationTrial:"fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-tradeoffs"},
+  ]},
+ 'workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost':{region:'workshop',title:"頭を動かしてから景色が出るまでの時間を測ろう",goal:"動きから表示までの時間を求め、奥のものの詳しさを変えたときの差を確かめます。",person:'lira',
+  endingAlt:"展示の景色が頭の動きに追従するまでを区間ごとに調べる工房",
+  intro:"展示室で頭を振り向けると、景色が少しあとから動きます。装置、計算、画面のどこに時間がかかるかを確かめます。",
+  lesson:"動作から表示までの遅延は、動きを測り、更新し、画面に光が出るまでの時間です。表示周期や１コマの描画時間とは異なります。必要な見た目を残して奥の物の詳細度を落とす方法があります。予測して描く場合も、実際に見える時刻と姿勢のずれ、時間のばらつきを測ります。",
+  scenarios:[
+   {...scenario("一つずつ測った時間から、頭を動かしてから見えるまでの時間を求めます。",motionToPhotonBudget.budget.choices,[motionToPhotonBudget.budget.answer],"頭が動いた後、表示が光るまでを順に測った例"),operationTrial:"fpl-workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-budget"},
+   {...scenario("奥の像を簡単に描いて処理を減らすと、全体の時間と見た目をどう確かめますか？",motionToPhotonBudget.reduce.choices,[motionToPhotonBudget.reduce.answer],"角を曲がった先の遠い像を別の詳しさで描く"),operationTrial:"fpl-workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-reduce"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
