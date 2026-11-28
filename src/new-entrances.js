@@ -1,3 +1,4 @@
+import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
 import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
 import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
@@ -13860,6 +13861,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どちらかの受付を使えなかった人は何人ですか？",harborOutageImpact.observe.choices,[harborOutageImpact.observe.answer],"窓口別と重複"),operationTrial:"fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-observe"},
    {...scenario("紙の窓口で14人が用を足せました。何が言えますか？",harborOutageImpact.review.choices,[harborOutageImpact.review.answer],"代替と未把握"),operationTrial:"fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-review"},
+  ]},
+ 'workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence':{region:'workshop',title:"港の事故時に、報告と本人への通知ができるようにしておこう",goal:"規則を担当と記録に対応させ、届け出る判断を支える資料を選びます。",person:'lira',
+  endingAlt:"港は帳面が外へ出た場合の記録と連絡先を見直します。例の私営窓口には、日本の個人情報保護法の該当する規定が適用されるとします。",
+  intro:"港は帳面が外へ出た場合の記録と連絡先を見直します。例の私営窓口には、日本の個人情報保護法の該当する規定が適用されるとします。",
+  lesson:"法令の適用は主体、データ、人数、保護措置などの条件で決まります。該当する例では法令の義務を担当・記録・連絡に落とし込み、実施できた根拠を残します。",
+  scenarios:[
+   {...scenario("規則に沿うため、事故の前に何を決めておきますか？",reportingRuleControls.observe.choices,[reportingRuleControls.observe.answer],"担当と記録"),operationTrial:"fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-observe"},
+   {...scenario("保護措置の例外に当たらず、個人データ1,500人分の漏えいを確認しました。内部に記録するだけなら何が問題ですか？",reportingRuleControls.review.choices,[reportingRuleControls.review.answer],"条件が判明した報告対象例"),operationTrial:"fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

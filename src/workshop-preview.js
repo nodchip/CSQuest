@@ -1,3 +1,4 @@
+import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
 import {harborOutageImpact} from "./workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting.js";
 import {ferryPrivacyPractice} from "./workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation.js";
 import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
@@ -6034,6 +6035,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-observe":{button:'workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-trial',label:"この判断を試す",success:"法令にある義務を、判断に必要なデータ・担当・操作へ対応づけます。",run:reportingRuleControls.observe.run,reference:reportingRuleControls.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-review":{button:'workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence-trial',label:"この判断を試す",success:"この設定では報告と本人への通知が求められます。調査中の項目と、分かっている報告項目を分けます。",run:reportingRuleControls.review.run,reference:reportingRuleControls.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-observe":{button:'workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-trial',label:"この判断を試す",success:"両方に含まれる６人は、合計で一度だけ数えます。",run:harborOutageImpact.observe.run,reference:harborOutageImpact.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-review":{button:'workshop-count-the-people-affected-by-a-harbor-outage-without-double-counting-trial',label:"この判断を試す",success:"数えられた影響と、代替後に残る範囲と、まだ見えない影響を分けます。",run:harborOutageImpact.review.run,reference:harborOutageImpact.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-observe":{button:'workshop-collect-only-the-contact-data-needed-for-a-ferry-cancellation-trial',label:"この判断を試す",success:"何をするためかを決め、必要な範囲にしぼります。",run:ferryPrivacyPractice.observe.run,reference:ferryPrivacyPractice.observe.reference,draw:drawNoticeLogicTable},
