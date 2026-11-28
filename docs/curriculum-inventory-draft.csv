@@ -3588,8 +3588,8 @@ SPD-Embedded:トピック:KA Core:1-本体,SPD,SPD-Embedded,トピック,KA Core
 SPD-Embedded:トピック:KA Core:1a,SPD,SPD-Embedded,トピック,KA Core,1a,リアルタイム、ソフトリアルタイム、非リアルタイム,検証済み,締切の失敗が許されるか、役立ち方が下がるか、決まった締切がないかを分類,coverage-spd-embedded.md,10,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1b,SPD,SPD-Embedded,トピック,KA Core,1b,メモリや期限などの資源制約,検証済み,"2,048バイトに対して二つのバッファ、状態、スタックの見積りと余裕を計算し、増量時を判断",coverage-spd-embedded.md,11,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:2a,SPD,SPD-Embedded,トピック,KA Core,2a,GPU 技術のための API,検証済み,入力・出力の領域、作業の並列実行と完了確認、転送や開始の費用を比較,coverage-spd-embedded.md,12,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:2b,SPD,SPD-Embedded,トピック,KA Core,2b,FPGA のための API,未照合,依頼923で設定可能な LUT の固定模型を操作。FPGA の開発環境や API は未対応,coverage-spd-embedded.md,13,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:2c,SPD,SPD-Embedded,トピック,KA Core,2c,異なるプラットフォームをまたぐシステム,部分,877で観測点近くと遠方の判断・通信を比較。実プラットフォーム間の連携・実装は未評価。,coverage-spd-embedded.md,14,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:2b,SPD,SPD-Embedded,トピック,KA Core,2b,FPGA のための API,検証済み,再構成できる論理、パイプラインの遅れと処理間隔、ホストからの転送と制御を選ぶ,coverage-spd-embedded.md,13,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:2c,SPD,SPD-Embedded,トピック,KA Core,2c,異なるプラットフォームをまたぐシステム,検証済み,ホストと別の基盤でデータの型・単位・順序・時刻・失敗を明示する,coverage-spd-embedded.md,14,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:3a,SPD,SPD-Embedded,トピック,KA Core,3a,マイクロコントローラー,部分,依頼919で CPU、フラッシュ、RAM、タイマーと入出力を持つ固定模型を操作。実機の構成や開発は未対応,coverage-spd-embedded.md,15,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:3b,SPD,SPD-Embedded,トピック,KA Core,3b,割込みとフィードバック,部分,依頼105・919で割込み、921で温度の再測定を使う閉ループと固定加熱を比較。実機の割込み・制御や一般的な安定性は未評価,coverage-spd-embedded.md,16,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:3c,SPD,SPD-Embedded,トピック,KA Core,3c,高水準言語の割込みハンドラー,部分,依頼105で通知後の処理と復帰を操作。実言語での実装は未対応,coverage-spd-embedded.md,17,原典照合結果は監査記録参照
@@ -3619,7 +3619,7 @@ SPD-Embedded:学習成果:KA Core:2,SPD,SPD-Embedded,学習成果,KA Core,2,組�
 SPD-Embedded:学習成果:KA Core:3,SPD,SPD-Embedded,学習成果,KA Core,3,センサー・アクチュエーターとの接続,部分,依頼219〜222で固定模型を操作。実機の接続は直接練習・評価しない,coverage-spd-embedded.md,46,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:4,SPD,SPD-Embedded,学習成果,KA Core,4,既存の組込みプラットフォームの問題のデバッグ,部分,依頼922で架空の割込み禁止と温度変換の不具合を記録から切り分け、修復後に３条件を再試験。実機やデバッガーは未評価,coverage-spd-embedded.md,47,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:5,SPD,SPD-Embedded,学習成果,KA Core,5,組込みアーキテクチャの種類の識別,ゲーム内の代替評価を検証済み,CPU・GPUを組む設計、専用の処理や一般の制御、他の用途の組込み構成を選ぶ,coverage-spd-embedded.md,48,原典照合結果は監査記録参照
-SPD-Embedded:学習成果:KA Core:6,SPD,SPD-Embedded,学習成果,KA Core,6,要件に合うアーキテクチャの評価,部分,依頼163で固定費用と処理量を比べる模型。組込みの要件全般や実機評価は未対応,coverage-spd-embedded.md,49,原典照合結果は監査記録参照
+SPD-Embedded:学習成果:KA Core:6,SPD,SPD-Embedded,学習成果,KA Core,6,要件に合うアーキテクチャの評価,ゲーム内の代替評価を検証済み,周期的なフィルターと変わる制御を、遅れ・実行する量・更新・接続の条件で比較,coverage-spd-embedded.md,49,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:7,SPD,SPD-Embedded,学習成果,KA Core,7,ハードウェアとやりとりし制御するソフトウェアの設計・開発,部分,依頼219の固定された読み取り・駆動操作のみ。実際のソフトウェアの設計・開発は直接練習・評価しない,coverage-spd-embedded.md,50,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:8,SPD,SPD-Embedded,学習成果,KA Core,8,リアルタイムシステムの設計手法,部分,依頼133・134で期限と優先度継承、420で２種類の周期待機の固定例。一般の設計手法は未対応,coverage-spd-embedded.md,51,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:9,SPD,SPD-Embedded,学習成果,KA Core,9,リアルタイムスケジューリングとスケジュール可能性の評価,部分,依頼133で２仕事の３刻、757で周期４・６の仕事を12刻にわたり比較。一般の到着や実行時間での解析は未評価,coverage-spd-embedded.md,52,原典照合結果は監査記録参照

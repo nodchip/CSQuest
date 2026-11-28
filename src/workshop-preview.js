@@ -1,3 +1,4 @@
+import {embeddedFpgaAndCrossPlatform} from "./workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js";
 import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
 import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
 import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
@@ -6140,6 +6141,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-observe":{button:'workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-trial',label:"この判断を試す",success:"一つが届くまでの遅れと、続けて処理できる間隔は違います。",run:embeddedFpgaAndCrossPlatform.observe.run,reference:embeddedFpgaAndCrossPlatform.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-review":{button:'workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-trial',label:"この判断を試す",success:"装置をまたぐときは、渡す値の意味と使える時点を合わせて試します。",run:embeddedFpgaAndCrossPlatform.review.run,reference:embeddedFpgaAndCrossPlatform.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe":{button:'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-trial',label:"この判断を試す",success:"処理の速さだけでなく移動、開始、完了を確認する時間を足します。",run:embeddedGpuOffload.observe.run,reference:embeddedGpuOffload.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review":{button:'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-trial',label:"この判断を試す",success:"APIはCPU側の準備と並列処理、受け取りの手順をつなぎます。",run:embeddedGpuOffload.review.run,reference:embeddedGpuOffload.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe":{button:'workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-trial',label:"この判断を試す",success:"件数、表の数と一件の大きさを確かめ、毎回の作業分も含めます。",run:embeddedRamBudget.observe.run,reference:embeddedRamBudget.observe.reference,draw:drawNoticeLogicTable},

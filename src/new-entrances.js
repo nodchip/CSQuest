@@ -1,3 +1,4 @@
+import {embeddedFpgaAndCrossPlatform} from "./workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js";
 import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
 import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
 import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
@@ -14819,6 +14820,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("画面の小さい領域と、大きい領域で同じ処理をします。どの計測を使いますか？",embeddedGpuOffload.observe.choices,[embeddedGpuOffload.observe.answer],"この模型の処理時間"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe"},
    {...scenario("GPUを使うAPIで提出した後に、どの状態で結果を読みますか？",embeddedGpuOffload.review.choices,[embeddedGpuOffload.review.answer],"処理の入出力"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review"},
+  ]},
+ 'workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge':{region:'workshop',title:"同じ周期の処理と、あとから規則が変わる処理を、どこで動かすか決めよう",goal:"計算機で命令を実行する処理と、再構成できる回路、接続の約束を比べます。",person:'lira',
+  endingAlt:"灯りの計測値を毎回同じ形に整える作業があります。後から手順が変わる仕事は別の部品で扱い、二つの間で数値と時点を渡します。",
+  intro:"灯りの計測値を毎回同じ形に整える作業があります。後から手順が変わる仕事は別の部品で扱い、二つの間で数値と時点を渡します。",
+  lesson:"FPGAでは用途に合わせた回路を構成し、連続して処理できる間隔を設計できます。CPUなど別の基盤と接続するときは、値の形式、時刻、状態と失敗の扱いを決めます。",
+  scenarios:[
+   {...scenario("初めの結果に４周期、以降は毎周期１つの結果を出す回路と、命令を順に実行する計算機をどう使いますか？",embeddedFpgaAndCrossPlatform.observe.choices,[embeddedFpgaAndCrossPlatform.observe.answer],"固定の周期と変わる仕事"),operationTrial:"fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-observe"},
+   {...scenario("二つの装置へ同じ値を渡して試す時、何を決めますか？",embeddedFpgaAndCrossPlatform.review.choices,[embeddedFpgaAndCrossPlatform.review.answer],"装置の間で確認する約束"),operationTrial:"fpl-workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
