@@ -1,3 +1,4 @@
+import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
 import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
 import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
 import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
@@ -11380,6 +11381,14 @@ export const newEntrances={
    {...scenario("球の表面の内外を区別して、二つの印の符号付き距離を求めてください。",roundCargoImpact.distance.choices,[roundCargoImpact.distance.answer],"球の中心から三方向の差を測る"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-distance"},
    {...scenario("二つの球は離れていますか、触れていますか、それとも重なっていますか？",roundCargoImpact.contact.choices,[roundCargoImpact.contact.answer],"二つの球の中心と半径"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-contact"},
    {...scenario("接触後に運動量と離れる速さを満たす速度の組はどれですか？",roundCargoImpact.impulse.choices,[roundCargoImpact.impulse.answer],"同じ質量の二球が一直線上で衝突する"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-impulse"},
+  ]},
+ 'workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions':{region:'workshop',title:"上から交差して見える糸は、本当に触れているか確かめよう",goal:"三角形と点、二つの辺について、奥行きも含めて接触を判定します。",person:'lira',
+  endingAlt:"三角形の上を通る糸と、そのすき間を横から見る工房",
+  intro:"舞台の糸と三角形の飾りが、上から見ると重なっています。横からも観測して、実際に触れる位置を調べます。",
+  lesson:"三角形と点の接触は、点が面の平面にあり、三つの辺が囲む範囲にあることを確かめます。三次元の辺同士は、投影で交差しても高さが違うことがあり、二つの線分の最短距離で接触を調べます。厚みがある物体は、その厚みと計算で許す誤差を区別します。",
+  scenarios:[
+   {...scenario("平面と三つの辺の条件を使うと、三角形に触れる点はどれですか？",surfaceEdgeContacts.triangle.choices,[surfaceEdgeContacts.triangle.answer],"三角形の頂点は（0,0,0）、（2,0,0）、（0,2,0）"),operationTrial:"fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-triangle"},
+   {...scenario("上からは同じ交差に見えます。二つの候補のうち、基準の辺と実際に交差するのは？",surfaceEdgeContacts.edges.choices,[surfaceEdgeContacts.edges.answer],"棒の中心線を太さのない線分として調べる"),operationTrial:"fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-edges"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {surfaceEdgeContacts} from "./workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions.js";
 import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
 import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
 import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
@@ -5760,6 +5761,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-triangle":{button:'workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial',label:"この判断を試す",success:"同じ平面にあるかを先に調べ、その中で三つの辺が囲む領域に入るかを調べます。",run:surfaceEdgeContacts.triangle.run,reference:surfaceEdgeContacts.triangle.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-edges":{button:'workshop-see-whether-a-point-or-two-edges-really-touch-in-three-dimensions-trial',label:"この判断を試す",success:"両線分で互いに最も近い位置を比較します。甲は投影では交差しますが、実際は高さが0.2違います。乙は同じ点を共有します。",run:surfaceEdgeContacts.edges.run,reference:surfaceEdgeContacts.edges.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-distance":{button:'workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial',label:"この判断を試す",success:"球の距離場は、中心との距離から半径を引きます。外は√(1²+2²+2²)−2＝1、内は1−2＝−1です。",run:roundCargoImpact.distance.run,reference:roundCargoImpact.distance.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-contact":{button:'workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial',label:"この判断を試す",success:"三方向の差から求めた距離は3です。半径の和より小さければ重なり、大きければ離れます。速い球は前後の位置の間も調べます。",run:roundCargoImpact.contact.run,reference:roundCargoImpact.contact.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-impulse":{button:'workshop-judge-when-round-cargo-touches-and-predict-its-rebound-trial',label:"この判断を試す",success:"和が2、乙から甲を引くと1。甲が0.5、乙が1.5です。まず接触を見つけ、その後に法線方向の速度を更新します。",run:roundCargoImpact.impulse.run,reference:roundCargoImpact.impulse.reference,draw:drawNoticeLogicTable},
