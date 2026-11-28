@@ -147,8 +147,8 @@
 | 34b | Non-core | 経済 | 検証済み | 一世帯の実測値を使う消費予測から数値誤差と調達費用への影響を区別 |
 | 34c | Non-core | 教育 | 検証済み | ACT Programming Tutor の知識追跡を背景に、応答と潜在技能を区別してベイズ更新 |
 | 34d | Non-core | 視覚 | 検証済み | UCI手書き資料の実例から、画素・ラベル・他の書き手での評価を選ぶ |
-| 34e | Non-core | 自然言語 | 部分 | 1144で架空の語の数から分類器を訓練し固定例を分類。実言語の分割と実用性能は未評価。 |
-| 34f | Non-core | ロボット | 部分 | 1265で２値の距離を使う人形の進行・停止を学習し、読み取りの見落としを試す。実機・一般の移動や安全性は未評価。 |
+| 34e | Non-core | 自然言語 | 検証済み | 実UDの品詞付けの入力・注釈・別資料の評価を選ぶ |
+| 34f | Non-core | ロボット | 検証済み | 実AI4MARSの地形認識を用い、分類と動作を区別する |
 | 34g | Non-core | ゲーム | 部分 | 1188で宝の部屋への移動と報酬を用いる２状態の深層 Q 学習模型。実ゲームや汎用のプレイ能力は未評価。 |
 | 34h | Non-core | データマイニング | 部分 | 968・969で架空の買い物帳簿から関連規則と頻出集合を抽出。実データや一般の採掘は未評価。 |
 | 35 | Non-core | 機械学習の倫理 | 部分 | 118・196・620の固定模型。実際の応用に関する総合分析は未評価。 |
@@ -267,3 +267,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[医療支援と費用の見積もりに合う学習の使い方を比べた](workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-audit.md)を参照。
 
 操作、検証、評価の範囲は[一回の正解から練習を考え、視覚の判断と比べた](workshop-compare-educational-knowledge-tracing-with-real-visual-classification-audit.md)を参照。
+
+操作、検証、評価の範囲は[言葉と地面を学び、予測をどう使うか決めた](workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-audit.md)を参照。

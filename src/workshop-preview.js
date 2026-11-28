@@ -1,3 +1,4 @@
+import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
 import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
@@ -5690,6 +5691,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-language":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"品詞は語ごとに予測します。言語で異なる語の分け方や、前後の手掛かりも使います。",run:WorkshopLanguageAndRoverML.language.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-terrain":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"地形分類は、走行の際の手掛かりです。機体と地形を合わせてどんな動きができるかは別に確かめます。",run:WorkshopLanguageAndRoverML.terrain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-review":{button:'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-trial',label:"この判断を試す",success:"資料の意味と支援する仕事によって、誤りの影響や確認方法は変わります。",run:WorkshopLanguageAndRoverML.review.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-tutor":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"覚えている場合に正解する重みは9/40、まだの場合は6/40です。二つの重みで割ると9/15＝3/5です。",run:WorkshopTeachingAndVision.tutor.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-education":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"予測は練習の案を選ぶ助けです。支援にどうつながったかや、別の人や技能でも判断できるかを調べます。",run:WorkshopTeachingAndVision.education.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-vision":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"視覚では画像の内容を、教育では練習過程の状態を扱います。使う情報と求める評価が違います。",run:WorkshopTeachingAndVision.vision.run,draw:drawNoticeLogicTable},

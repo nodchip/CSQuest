@@ -1,3 +1,4 @@
+import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
 import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
@@ -10685,6 +10686,15 @@ export const newEntrances={
    {...scenario("一度正解した後に、技能を覚えている見込みはどれですか？",WorkshopTeachingAndVision.tutor.choices,[WorkshopTeachingAndVision.tutor.answer],"練習の正解を、覚えたことの手掛かりにする"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-tutor"},
    {...scenario("次の練習に推定をどう使いますか？",WorkshopTeachingAndVision.education.choices,[WorkshopTeachingAndVision.education.answer],"結果を次の練習のために使う"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-education"},
    {...scenario("教育と画像で、欲しい出力はどう違いますか？",WorkshopTeachingAndVision.vision.choices,[WorkshopTeachingAndVision.vision.answer],"手書き数字を別の資料で試す"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-vision"},
+  ]},
+ 'workshop-learn-from-language-tags-and-marked-rover-terrain-with-care':{region:'workshop',title:"言葉と地面を学び、予測をどう使うか決めた",goal:"二種類の資料の観測と正解を区別し、分からないときの確かめ方を選んでください。",person:'lira',
+  endingAlt:"品詞を確かめる書庫の係と、地面を観測する探査人形",
+  intro:"書庫は言葉の役割を、工房は探査人形の足元を調べます。どちらも人が印を付けた実際の資料を使います。",
+  lesson:"言語の品詞付けは注釈のある語の並びを使い、探査ロボットの地形認識は画像の領域の注釈を使います。分類した種類と、その結果で行う仕事は別々に確かめます。",
+  scenarios:[
+   {...scenario("英語と日本語の資料から何を学びますか？",WorkshopLanguageAndRoverML.language.choices,[WorkshopLanguageAndRoverML.language.answer],"伝言の語の役割を学ぶ"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-language"},
+   {...scenario("探査車の画像から何を予測しますか？",WorkshopLanguageAndRoverML.terrain.choices,[WorkshopLanguageAndRoverML.terrain.answer],"探査車の足元の種類を予測する"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-terrain"},
+   {...scenario("知らない言葉や地面が出たら、どうしますか？",WorkshopLanguageAndRoverML.review.choices,[WorkshopLanguageAndRoverML.review.answer],"知らない種類の記録に出会う"),operationTrial:"fpl-workshop-learn-from-language-tags-and-marked-rover-terrain-with-care-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
