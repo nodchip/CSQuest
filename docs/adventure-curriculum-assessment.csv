@@ -2033,3 +2033,7 @@ SF-Foundations:トピック:CS Core:2,workshop-a-clock-to-keep-bits,検証済み
 SF-Foundations:トピック:CS Core:3,workshop-a-clock-to-keep-bits,検証済み,立上りで入力を取る波形に相当する表と、同じ合図で古い二値から両方を更新するカウンターを追う。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
 SF-Foundations:トピック:CS Core:6,workshop-a-clock-to-keep-bits,検証済み,組合せ回路の出力、立上りで取り込むビット、番地で選んで書くレジスターの組を比較する。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
 SF-Foundations:学習成果:CS Core:3,workshop-a-clock-to-keep-bits,検証済み,同じ入力でも時計の前後と履歴により記憶の出力が異なる例で、現在の入力で決まるものを区別する。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
+SF-Foundations:トピック:CS Core:4,workshop-gate-through-one-shift,検証済み,一勤務の初期・終端、条件の違う二状態の同じ表示、定義された遷移と他入力での保持を扱う。,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,実装時の教材照合
+SF-Foundations:学習成果:CS Core:2,workshop-gate-through-one-shift,検証済み,現在状態と入力を対にして次の状態を選び、同じ入力の事例三つを比較する。,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,実装時の教材照合
+SF-Foundations:学習成果:CS Core:4,workshop-gate-through-one-shift,検証済み,庭の通行規則から状態と変わる事象を選んで一回の通行を組み、障害と終業の条件を試す。,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,実装時の教材照合
+SF-Foundations:学習成果:CS Core:7,workshop-gate-through-one-shift,検証済み,正常列と障害のある列を遷移関数へ順に適用し、いつ通行可になるか選ぶ。,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,実装時の教材照合

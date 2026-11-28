@@ -1459,3 +1459,7 @@ SF-Foundations:topic:cs-core:2,workshop-a-clock-to-keep-bits,docs/workshop-a-clo
 SF-Foundations:topic:cs-core:3,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
 SF-Foundations:topic:cs-core:6,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
 SF-Foundations:outcome:cs-core:3,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
+SF-Foundations:topic:cs-core:4,workshop-gate-through-one-shift,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,docs/workshop-gate-through-one-shift-audit.md
+SF-Foundations:outcome:cs-core:2,workshop-gate-through-one-shift,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,docs/workshop-gate-through-one-shift-audit.md
+SF-Foundations:outcome:cs-core:4,workshop-gate-through-one-shift,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,docs/workshop-gate-through-one-shift-audit.md
+SF-Foundations:outcome:cs-core:7,workshop-gate-through-one-shift,docs/workshop-gate-through-one-shift-audit.md,tests/workshop-gate-through-one-shift.test.js,docs/workshop-gate-through-one-shift-audit.md

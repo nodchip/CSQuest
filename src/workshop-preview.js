@@ -1,3 +1,4 @@
+import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
@@ -5210,6 +5211,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-gate-through-one-shift-configuration":{button:'workshop-gate-through-one-shift-trial',label:"始めと終わりを含めて状態を決める",success:"入口の仕事を状態に分けました。",run:workshopGateThroughOneShiftTrials.configuration.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-gate-through-one-shift-journey":{button:'workshop-gate-through-one-shift-trial',label:"通過に必要な遷移を順に並べる",success:"一回の通過に必要な規則を組みました。",run:workshopGateThroughOneShiftTrials.journey.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-gate-through-one-shift-alternative":{button:'workshop-gate-through-one-shift-trial',label:"現在の状態ごとの次を比べる",success:"入力と現在の状態の両方を使えました。",run:workshopGateThroughOneShiftTrials.alternative.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-gate-through-one-shift-repairs":{button:'workshop-gate-through-one-shift-trial',label:"異なる経過を時刻順にたどる",success:"通してよい時刻を追えました。",run:workshopGateThroughOneShiftTrials.repairs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-to-keep-bits-gateTrace":{button:'workshop-a-clock-to-keep-bits-trial',label:"ゲートをまとめて全入力で試す",success:"出力が同じになる短い式を見つけました。",run:workshopAClockToKeepBitsTrials.gateTrace.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-to-keep-bits-storage":{button:'workshop-a-clock-to-keep-bits-trial',label:"入力と、合図に残る値を比べる",success:"値を覚える回路の違いを確認できました。",run:workshopAClockToKeepBitsTrials.storage.run,draw:drawNoticeLogicTable},
  "fpl-workshop-a-clock-to-keep-bits-sequential":{button:'workshop-a-clock-to-keep-bits-trial',label:"二つの値を更新する順を確かめる",success:"合図に沿って00から順に進められました。",run:workshopAClockToKeepBitsTrials.sequential.run,draw:drawNoticeLogicTable},

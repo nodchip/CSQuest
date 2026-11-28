@@ -1,3 +1,4 @@
+import {workshopGateThroughOneShiftTrials} from "./workshop-gate-through-one-shift.js";
 import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
@@ -5679,6 +5680,16 @@ export const newEntrances={
    {...scenario("入力が変わった後で、いつ記憶石の出力が変わりますか？",workshopAClockToKeepBitsTrials.storage.choices,[workshopAClockToKeepBitsTrials.storage.answer],"同じ入力に対し、最初の合図の前と後を比べます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-storage"},
    {...scenario("左右のビットを一緒に更新するとき、どの時点の値を使いますか？",workshopAClockToKeepBitsTrials.sequential.choices,[workshopAClockToKeepBitsTrials.sequential.answer],"それぞれを更新する前に、同じ時点の二つのビットを読みます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-sequential"},
    {...scenario("書込み先を変えながら、どうすれば別々の値を保てますか？",workshopAClockToKeepBitsTrials.memory.choices,[workshopAClockToKeepBitsTrials.memory.answer],"番地、許可、合図を一つずつ確認します。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-memory"},
+  ]},
+ 'workshop-gate-through-one-shift':{region:'workshop',title:"庭の入口で、灯りが変わる決まりを組む",goal:"到着から通過、勤務終了までに必要な状態と、移るきっかけを決めよう。",person:'lira',
+  endingAlt:"庭の入口で、工房の仲間が色の異なるランプと安全な通路を確認する。",
+  intro:"庭の入口に、荷車が通るときだけ緑に光る仕掛けを作ります。到着しても通路が安全だと分かるまで待ち、通過したら戸を閉めます。戸を閉じてから勤務を終え、後に到着してもその勤務中の受付は再開しません。",
+  lesson:"状態機械は、今の状態と起きたことから次の状態を決めます。始めと終わりを決め、同じ色の灯りでも次にできることが異なる状態を分けます。出来事の順に遷移をたどると、どの時刻に通行できるかを予測できます。",
+  scenarios:[
+   {...scenario("この勤務に必要な状態はどれですか？",workshopGateThroughOneShiftTrials.configuration.choices,[workshopGateThroughOneShiftTrials.configuration.answer],"同じ色でも、次の行動が違う場合があります。"),operationTrial:"fpl-workshop-gate-through-one-shift-configuration"},
+   {...sequence("荷車が着いてから戸を閉じるまで、順にどの操作が必要ですか？",workshopGateThroughOneShiftTrials.journey.choices,workshopGateThroughOneShiftTrials.journey.answer,"通路が安全だと分かってから荷車を通します。"),operationTrial:"fpl-workshop-gate-through-one-shift-journey"},
+   {...scenario("「安全を確認する」入力は、どの状態で通行許可に変わりますか？",workshopGateThroughOneShiftTrials.alternative.choices,[workshopGateThroughOneShiftTrials.alternative.answer],"同じ入力で、今いる状態を変えてみます。"),operationTrial:"fpl-workshop-gate-through-one-shift-alternative"},
+   {...scenario("障害物があり、次にまた荷車が来ました。いつ緑に変わりますか？",workshopGateThroughOneShiftTrials.repairs.choices,[workshopGateThroughOneShiftTrials.repairs.answer],"最初の到着から、列の出来事を一つずつ規則に当てはめます。"),operationTrial:"fpl-workshop-gate-through-one-shift-repairs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
