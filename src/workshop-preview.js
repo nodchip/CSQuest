@@ -1,3 +1,4 @@
+import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
 import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
 import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
 import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
@@ -5581,6 +5582,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-loss":{button:'workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-trial',label:"この判断を試す",success:"観測から求めた確率で損失を重み付けし、行動ごとの期待値を比べます。",run:fogUtilitySelectionCases.loss.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-different":{button:'workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-trial',label:"この判断を試す",success:"同じ確率でも、結果の良さや悪さの値が荷物で違います。",run:fogUtilitySelectionCases.different.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-preference":{button:'workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-trial',label:"この判断を試す",success:"結果の望ましさと、それが起こる見込みを別々に記録すると、選んだ理由が分かります。",run:fogUtilitySelectionCases.preference.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-three-weather-states-through-two-ferry-days-steps":{button:'workshop-follow-three-weather-states-through-two-ferry-days-trial',label:"この判断を試す",success:"一回の遷移だけでは起きない状態にも、途中の状態を通って着く場合があります。",run:threeWeatherMarkovCases.steps.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-three-weather-states-through-two-ferry-days-multiply":{button:'workshop-follow-three-weather-states-through-two-ferry-days-trial',label:"この判断を試す",success:"一日目に霧である割合1/2を、そのあと雨になる割合1/4に掛けます。",run:threeWeatherMarkovCases.multiply.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-three-weather-states-through-two-ferry-days-stationary":{button:'workshop-follow-three-weather-states-through-two-ferry-days-trial',label:"この判断を試す",success:"分布全体が変わらないことと、一つの経路の状態が変わらないことを分けます。",run:threeWeatherMarkovCases.stationary.run,draw:drawNoticeLogicTable},

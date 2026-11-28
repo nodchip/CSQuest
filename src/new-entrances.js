@@ -1,3 +1,4 @@
+import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
 import {threeWeatherMarkovCases} from "./workshop-follow-three-weather-states-through-two-ferry-days.js";
 import {fogBayesianGraphCases} from "./workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause.js";
 import {probabilityCoinsAndIndependenceCases} from "./workshop-count-shared-coin-outcomes-only-once.js";
@@ -9590,6 +9591,15 @@ export const newEntrances={
    {...scenario("晴れの日から、雨に至る経路はありますか？",threeWeatherMarkovCases.steps.choices,[threeWeatherMarkovCases.steps.answer],"港には晴れ、霧、雨の三つの状態がある"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-steps"},
    {...scenario("晴れから始めて、二日後に雨になる確率はどう求めますか？",threeWeatherMarkovCases.multiply.choices,[threeWeatherMarkovCases.multiply.answer],"晴れから始めた場合の、二日後の見込み"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-multiply"},
    {...scenario("一回の遷移を適用しても分布が同じとき、何が言えますか？",threeWeatherMarkovCases.stationary.choices,[threeWeatherMarkovCases.stationary.answer],"多くの日の平均が変わらない分布かを確かめる"),operationTrial:"fpl-workshop-follow-three-weather-states-through-two-ferry-days-stationary"},
+  ]},
+ 'workshop-cover-the-ledgers-when-the-expected-damage-justifies-it':{region:'workshop',title:"荷物の結果に合わせて覆いをかけられました",goal:"観測から求めた確率と荷物の損失を合わせ、どの荷を覆うか選びましょう。",person:'lira',
+  endingAlt:"港の荷物係が、濡れやすい帳面に布をかけ、別の箱の様子を見ています。",
+  intro:"霧の見込みを計算したので、荷を覆うか決めます。濡れて困る帳面と、湿りを防いである箱では、覆うことの価値が違います。",
+  lesson:"判断では、証拠から求めた結果の確率と、その結果をどのくらい望ましいと考えるかを合わせます。効用や損失の値を変えると、同じ見込みから別の行動を選ぶ場合があります。",
+  scenarios:[
+   {...scenario("霧の見込みが6/7のとき、帳面は覆った方が平均の損失を減らせますか？",fogUtilitySelectionCases.loss.choices,[fogUtilitySelectionCases.loss.answer],"濡らしたくない荷を守る覆いをかけるか決める"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-loss"},
+   {...scenario("湿るときの費用だけが違う荷物について、どう選び分けますか？",fogUtilitySelectionCases.different.choices,[fogUtilitySelectionCases.different.answer],"同じ見込みでも、別の荷は湿っても損失が小さい"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-different"},
+   {...scenario("平均と最大の損失をどう扱うか決めるとき、どんな条件も確かめますか？",fogUtilitySelectionCases.preference.choices,[fogUtilitySelectionCases.preference.answer],"安いことと、最大の損失を小さくすることを比べる"),operationTrial:"fpl-workshop-cover-the-ledgers-when-the-expected-damage-justifies-it-preference"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
