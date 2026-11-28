@@ -80,9 +80,9 @@
 | 18d | Non-core | 線形回帰 | 検証済み | 傾きと切片を最小二乗で求め、大きな値を含む場合の予測、勾配による調整、取り置いた例を比較する。[検証記録](observatory-lamp-regression-audit.md) |
 | 18e | Non-core | ロジスティック回帰 | 検証済み | 点を確率に変え、対数損失と勾配で学習し、検証で選んだ設定を実測のテストに適用する。[検証記録](observatory-probability-ranking-audit.md) |
 | 18f | Non-core | サポートベクターマシンとカーネル | 検証済み | 最大マージン、二次特徴の内積カーネル、ソフトマージンの費用を判定 |
-| 18g | Non-core | ガウス過程 | 部分 | 1159で RBF カーネル・正規の観測誤差を仮定した１次元回帰の平均と分散を比較。一般のカーネル、最適化、実データや実装は未評価。 |
+| 18g | Non-core | ガウス過程 | 検証済み | 一観測の事後平均と分散、共分散が離れた位置に与える影響を計算 |
 | 19 | Non-core | 過学習、次元、正則化 | 部分 | 70で過学習、906で標本数と次元、907で L1・L2 正則化を比較。一般の分布、回帰や汎化は未評価。 |
-| 19a | Non-core | 次元の呪い | 部分 | 906で独立一様な２・５・10特徴の領域内に標本が入る確率を比較。一般の分布・距離や予測精度は未評価。 |
+| 19a | Non-core | 次元の呪い | 検証済み | 区分数のべき乗と固定標本の疎さを比較し、特徴の扱いを選ぶ |
 | 19b | Non-core | L1・L2 正則化の計算 | 検証済み | 直交した手本と連動する手本で係数を計算し、絶対値と二乗の違い、目盛による影響を確かめる。[検証記録](observatory-penalty-tuning-audit.md) |
 | 20 | Non-core | 実験設計、分割、調整、評価 | 部分 | 依頼377で用意された２候補と３分割の固定例。一般の実験設計・調整は未対応 |
 | 20a | Non-core | データ準備と表現 | 検証済み | 数値の尺度、補完と欠損の印、one-hot の表現を組み、同じ変換と評価を二つの方式に適用する。[検証記録](observatory-prepare-records-audit.md) |
@@ -283,3 +283,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[観測した記録に最も合う確率の値を選んだ](workshop-choose-parameters-that-make-the-observed-records-most-likely-audit.md)を参照。
 
 操作、検証、評価の範囲は[境目を広く取り、特徴を変えて札を分けた](workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-audit.md)を参照。
+
+操作、検証、評価の範囲は[近い測定から予測の値と不確かさを求めた](workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-audit.md)を参照。

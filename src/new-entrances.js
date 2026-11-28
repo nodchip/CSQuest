@@ -1,3 +1,4 @@
+import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
 import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
@@ -10765,6 +10766,15 @@ export const newEntrances={
    {...scenario("どの境目なら近い札から広く離れますか？",WorkshopMarginsAndKernels.margin.choices,[WorkshopMarginsAndKernels.margin.answer],"札を分ける境目を選ぶ"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-margin"},
    {...scenario("二乗の特徴に変えると、どう分けられますか？",WorkshopMarginsAndKernels.kernel.choices,[WorkshopMarginsAndKernels.kernel.answer],"単純な直線では分けられない並び"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-kernel"},
    {...scenario("違反への費用をどう決めますか？",WorkshopMarginsAndKernels.penalty.choices,[WorkshopMarginsAndKernels.penalty.answer],"一枚だけ異なる印が付いた"),operationTrial:"fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-penalty"},
+  ]},
+ 'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data':{region:'workshop',title:"近い測定から予測の値と不確かさを求めた",goal:"新しい位置の予測値と不確かさを求め、特徴が増えると足りなくなる資料を調べてください。",person:'lira',
+  endingAlt:"測定の近くと遠くで不確かさの幅を見比べる工房の測定係",
+  intro:"工房が、測っていない場所の明るさを知りたいそうです。近くの測定がどのくらい手掛かりになるかと、調べる特徴を増やす難しさを確かめます。",
+  lesson:"ガウス過程は近さを表す共分散を使って、予測の平均と不確かさを求めます。特徴の次元が増えると、同じ細かさで観測するのに必要な例が急に増えます。",
+  scenarios:[
+   {...scenario("近くと遠くの場所の平均はどうなりますか？",WorkshopGaussianPrediction.mean.choices,[WorkshopGaussianPrediction.mean.answer],"平均は事前の０に、表の係数×測定値２を足します。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-mean"},
+   {...scenario("一回測った後、どちらの不確かさが減りますか？",WorkshopGaussianPrediction.variance.choices,[WorkshopGaussianPrediction.variance.answer],"事前分散から、共分散の二乗÷1.25を引きます。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-variance"},
+   {...scenario("特徴を２から６に増やすと、記録の集まり方はどう変わりますか？",WorkshopGaussianPrediction.dimensions.choices,[WorkshopGaussianPrediction.dimensions.answer],"組み合わせは区分数を特徴の数だけ掛け合わせます。"),operationTrial:"fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-dimensions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

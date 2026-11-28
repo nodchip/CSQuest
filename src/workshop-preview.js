@@ -1,3 +1,4 @@
+import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
 import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
 import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
@@ -5698,6 +5699,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-mean":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"ガウス過程は、入力ごとの値とそれらの共分散から未知の場所を見積もります。この例では近い所に測定が強く反映されます。",run:WorkshopGaussianPrediction.mean.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-variance":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"この模型は分散から（共分散の二乗÷1.25）を引きます。近くは1−0.45＝0.55です。",run:WorkshopGaussianPrediction.variance.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-dimensions":{button:'workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data-trial',label:"この判断を試す",success:"次元が増えると、同じ細かさを保つのに必要な標本が急に増えます。関連しない特徴が入ると、近さも扱いにくくなります。",run:WorkshopGaussianPrediction.dimensions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-margin":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"サポートベクターマシンは境目と近い例の間隔を広くします。境目を決めるのに効くこれらの例をサポートベクターと呼びます。",run:WorkshopMarginsAndKernels.margin.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-kernel":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"特徴を二乗にすると、内側は１、外側は４以上です。この例ではカーネルが新しい特徴どうしの積 x²z² を計算します。",run:WorkshopMarginsAndKernels.kernel.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-penalty":{button:'workshop-use-a-wider-margin-and-separate-cards-with-a-kernel-trial',label:"この判断を試す",success:"ソフトマージンは間隔と違反の費用を両方扱います。訓練での分け方と、未知の札での性能を分けます。",run:WorkshopMarginsAndKernels.penalty.run,draw:drawNoticeLogicTable},
