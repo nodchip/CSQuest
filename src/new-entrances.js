@@ -1,3 +1,4 @@
+import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
@@ -7088,6 +7089,16 @@ export const newEntrances={
    {...scenario("二つ目の戻り先に書き換える前に、何をどこへ置きますか？",wayBackFromTwoCalls.frame.choices,[wayBackFromTwoCalls.frame.answer],"raに残っている外側の戻り先とspを見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-frame"},
    {...scenario("二つの計算が終わったら、どこに戻り、どの値を返しますか？",wayBackFromTwoCalls.trace.choices,[wayBackFromTwoCalls.trace.answer],"内側の復帰と外側の復帰を順にたどります。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-trace"},
    {...scenario("他の計算台と処理を呼び合うには、何を同じ約束にしますか？",wayBackFromTwoCalls.agreement.choices,[wayBackFromTwoCalls.agreement.answer],"引数と戻り値と、作業前の値へ戻す場所を見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-agreement"},
+  ]},
+ 'workshop-answer-the-bell-and-resume-the-work':{region:'workshop',title:"装置からの知らせに応じ、元の仕事に戻る",goal:"状態を見に行く方法と通知を受ける方法を比べ、割込みの後にすることを選ぼう。",person:'lira',
+  endingAlt:"作業を続ける弟子の隣で、係の職人が鳴った鐘に振り向き、装置の状態を確かめている。",
+  intro:"倉庫の装置が仕分けを続ける間に、工房では別の計算を進めたいそうです。何度も装置を見に行く方法と、装置の知らせで手を止める方法を比べ、元の計算に戻る手順を組みましょう。",
+  lesson:"ポーリングでは、処理が装置の状態を繰り返し確認します。割込みでは、CPUが通知を受けると、対応する処理に一時的に移ります。処理側は原因を確かめ、必要な状態を保存して戻します。アプリが受ける完了通知は、OSが用意する仕組みでも受け取れます。",
+  scenarios:[
+   {...scenario("装置が仕事を終えたことを、どの方法で知りますか？",bellAndResumeWork.notice.choices,[bellAndResumeWork.notice.answer],"状態を読み直す場合と、装置側から知らせる場合を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-notice"},
+   {...scenario("割込みに対応してから元の作業を再開するには、何をしますか？",bellAndResumeWork.resume.choices,[bellAndResumeWork.resume.answer],"割込みの理由、再開する場所、途中で使っていた値を見ます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-resume"},
+   {...scenario("別の作業を先にし、その後に完了通知を受け取れますか？",bellAndResumeWork.observe.choices,[bellAndResumeWork.observe.answer],"試験で使ったOSのイベントの状態と、戻り値を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-observe"},
+   {...scenario("通知を受け取った後に何を調べますか？",bellAndResumeWork.separate.choices,[bellAndResumeWork.separate.answer],"通知を受けたことと、作業の結果を確認したことは別です。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-separate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

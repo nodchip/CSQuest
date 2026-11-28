@@ -1,3 +1,4 @@
+import {bellAndResumeWork} from "./workshop-answer-the-bell-and-resume-the-work.js";
 import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
@@ -5338,6 +5339,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-answer-the-bell-and-resume-the-work-notice":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"ポーリングと割込みの違いを選ぶ",success:"工房に合う連絡方法を考えられました。",run:bellAndResumeWork.notice.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-answer-the-bell-and-resume-the-work-resume":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"受付、応答、復帰の手順を選ぶ",success:"装置の確認をして元の命令を再開できました。",run:bellAndResumeWork.resume.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-answer-the-bell-and-resume-the-work-observe":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"通知の前後の動きを確かめる",success:"別の計算を先に進め、通知を受け取れました。",run:bellAndResumeWork.observe.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-answer-the-bell-and-resume-the-work-separate":{button:'workshop-answer-the-bell-and-resume-the-work-trial',label:"通知の理由と装置の状態を確認する",success:"工房で結果を読み、元の作業に戻れました。",run:bellAndResumeWork.separate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-way-back-from-two-calls-link":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"呼出しと復帰の番地を追う",success:"内側の台から戻る場所が分かりました。",run:wayBackFromTwoCalls.link.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-way-back-from-two-calls-frame":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"外側の戻り先をスタックに保存する",success:"新しい呼出しの後も、先の戻り先を読めました。",run:wayBackFromTwoCalls.frame.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-way-back-from-two-calls-trace":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"二つの呼出しの実行の順をたどる",success:"元の依頼に、二つの計算を終えた値を返せました。",run:wayBackFromTwoCalls.trace.run,draw:drawNoticeLogicTable},
