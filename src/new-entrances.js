@@ -1,3 +1,4 @@
+import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
 import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
 import {lanternRotationRepresentations} from "./workshop-choose-a-rotation-for-a-lantern-between-two-key-poses.js";
 import {alignmentOfMotionCapture} from "./workshop-synchronize-two-views-and-reconstruct-a-spirit-marker.js";
@@ -11314,6 +11315,15 @@ export const newEntrances={
    {...scenario("橋を一定に進む場面、向きを変える場面、止まる場面にはどの補間を使いますか？",inBetweenCurveFrames.interpolate.choices,[inBetweenCurveFrames.interpolate.answer],"６秒の演技のあいだに必要な補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-interpolate"},
    {...scenario("時刻0.25の位置を、端の速度を考えた場合と直線の場合で比べてください。",inBetweenCurveFrames.position.choices,[inBetweenCurveFrames.position.answer],"位置 0 から 2 への３次 Hermite 補間"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-position"},
    {...scenario("時刻と接線を使い、位置と単位回転の値を出すには、どんな手順にしますか？",inBetweenCurveFrames.script.choices,[inBetweenCurveFrames.script.answer],"位置と向きをキーから得る処理を並べる"),operationTrial:"fpl-workshop-place-in-between-frames-along-a-smooth-motion-curve-script"},
+  ]},
+ 'workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles':{region:'workshop',title:"台の二つの関節を曲げてランタンを置こう",goal:"指定の角度から先端を求め、次に目標から使える角度を選びます。",person:'lira',
+  endingAlt:"木製の二関節アームで棚の右側にランタンを置く工房",
+  intro:"舞台係は、台に固定した二本の腕でランタンを右向きに置きます。ひじは最初の腕に対して曲がるので、角度を順に確かめます。",
+  lesson:"順運動学では根元から関節の相対変換を順に合成し、各部の位置と向きを求めます。逆運動学では目標の位置や向きから関節を探します。解が複数あるときは関節の範囲や動きやすさを条件にできます。距離や向きによっては解がありません。",
+  scenarios:[
+   {...scenario("肩を90°、ひじを肩の向きから−90°曲げます。先端はどこを向きますか？",lanternArmKinematics.forward.choices,[lanternArmKinematics.forward.answer],"平面で二つの長さ1の棒をつなぐ"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-forward"},
+   {...scenario("二つの姿勢で同じ位置に着きます。ランタンを右向きに置けるのはどちらですか？",lanternArmKinematics.inverse.choices,[lanternArmKinematics.inverse.answer],"先端の位置が同じ二つの姿勢"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-inverse"},
+   {...scenario("右へ3離れた棚に、長さ1の腕を二つ使って届きますか？",lanternArmKinematics.reach.choices,[lanternArmKinematics.reach.answer],"届くかどうかを先に調べる"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-reach"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
