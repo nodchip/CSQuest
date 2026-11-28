@@ -1,3 +1,4 @@
+import {turnGlassMeasureQubit} from "./workshop-turn-the-glass-to-measure-a-qubit.js";
 import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
 import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
 import {recordsWithoutOpeningSeals} from "./workshop-add-the-records-without-opening-their-seals.js";
@@ -7657,6 +7658,15 @@ export const newEntrances={
    {...scenario("どんな条件で画面に検出の高低が現れますか？",patternBehindTwoSlits.screen.choices,[patternBehindTwoSlits.screen.answer],"同じ位相差の行で、印がある時とない時を比べます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-screen"},
    {...scenario("用意する波束の位置を狭くすると、運動量の幅はどうなりますか？",patternBehindTwoSlits.spread.choices,[patternBehindTwoSlits.spread.answer],"二つの標準偏差を同じ行で読みます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-spread"},
    {...scenario("模様と不確定性を調べる記録は、どう集めますか？",patternBehindTwoSlits.evidence.choices,[patternBehindTwoSlits.evidence.answer],"画面の検出の集まりと、波束の二つの幅を分けます。"),operationTrial:"fpl-workshop-read-the-pattern-behind-two-narrow-slits-evidence"},
+  ]},
+ 'workshop-turn-the-glass-to-measure-a-qubit':{region:'workshop',title:"光子を測る向きを使い分けられました",goal:"光子の偏光を量子ビットとして扱い、測る向きと位相で結果の分布がどう変わるか調べよう。",person:'lira',
+  endingAlt:"観測の工房で職人が真鍮に収めた偏光用のガラスを回し、二つの出口に届いた記録を分けている。",
+  intro:"観測の工房に、偏光をいくつかの向きで測れる道具があります。二つの光子の用意が同じかを、測る向きを変えて確かめましょう。",
+  lesson:"光子の偏光の二つの直交した状態を、量子ビットの基底として使えます。確率は振幅の大きさを二乗した値です。相対位相が違う状態は、同じ基底で測って同じ分布でも、別の基底では干渉によって分布が変わることがあります。",
+  scenarios:[
+   {...scenario("甲と乙を水平・垂直で測ると、どんな確率になりますか？",turnGlassMeasureQubit.prepare.choices,[turnGlassMeasureQubit.prepare.answer],"振幅が複素数でも、大きさを二乗して考えます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-prepare"},
+   {...scenario("位相の違いを見たい時、どの向きで測りますか？",turnGlassMeasureQubit.choose.choices,[turnGlassMeasureQubit.choose.answer],"斜めの測定では、水平と垂直の振幅を組み合わせます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-choose"},
+   {...scenario("水平が得られた後は、次の測定をどう予測しますか？",turnGlassMeasureQubit.measure.choices,[turnGlassMeasureQubit.measure.answer],"結果を得た後の状態と、次に使う基底を見ます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-measure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
