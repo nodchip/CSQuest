@@ -3758,12 +3758,12 @@ SPD-SEP/Interactive:トピック:Non-core:4,SPD,SPD-SEP/Interactive,トピック
 SPD-SEP/Interactive:学習成果:Non-core:1,SPD,SPD-SEP/Interactive,学習成果,Non-core,1,記録・帰属を含む AI 導入の説明責任の枠組み,部分,依頼397で編集上の確認・出典・利用表示の固定例。組織全体の枠組みは未対応,coverage-spd-sep-interactive.md,18,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:2,SPD,SPD-SEP/Interactive,学習成果,Non-core,2,プロンプト作成と AI 開発の倫理・専門職基準,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,19,原典照合結果は監査記録参照
 SPD-SEP/Interactive:学習成果:Non-core:3,SPD,SPD-SEP/Interactive,学習成果,Non-core,3,AI の能力・限界・安全策を伝える計画と資料,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,20,原典照合結果は監査記録参照
-SPD-SEP/Mobile:トピック:Non-core:1,SPD,SPD-SEP/Mobile,トピック,Non-core,1,プライバシーとデータ保護,部分,依頼393で携帯端末の位置取得の範囲と時間を比較。保存・共有・削除や法的判断は未対応,coverage-spd-sep-mobile.md,9,原典照合結果は監査記録参照
+SPD-SEP/Mobile:トピック:Non-core:1,SPD,SPD-SEP/Mobile,トピック,Non-core,1,プライバシーとデータ保護,検証済み,目的と必要な精度、利用中の取得、共有先、保存・削除を決める,coverage-spd-sep-mobile.md,9,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:2,SPD,SPD-SEP/Mobile,トピック,Non-core,2,モバイル設計のアクセシビリティ,部分,依頼394で操作対象の大きさ・間隔と押し間違いの固定例。実端末や多様な利用者の検証は未対応,coverage-spd-sep-mobile.md,10,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:3,SPD,SPD-SEP/Mobile,トピック,Non-core,3,セキュリティ,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,11,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:4,SPD,SPD-SEP/Mobile,トピック,Non-core,4,モバイル技術の社会的影響,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,12,原典照合結果は監査記録参照
 SPD-SEP/Mobile:トピック:Non-core:5,SPD,SPD-SEP/Mobile,トピック,Non-core,5,AI・アルゴリズムの倫理的利用,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,13,原典照合結果は監査記録参照
-SPD-SEP/Mobile:学習成果:Non-core:1,SPD,SPD-SEP/Mobile,学習成果,Non-core,1,モバイルアプリのプライバシー保護に関する責任,部分,依頼393で固定の位置取得と手動の代替を比較。実際の責任や運用は未対応,coverage-spd-sep-mobile.md,19,原典照合結果は監査記録参照
+SPD-SEP/Mobile:学習成果:Non-core:1,SPD,SPD-SEP/Mobile,学習成果,Non-core,1,モバイルアプリのプライバシー保護に関する責任,ゲーム内の代替評価を検証済み,設計者・運営者の説明、承認、運用点検、削除記録と問い合わせを区別,coverage-spd-sep-mobile.md,19,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:2,SPD,SPD-SEP/Mobile,学習成果,Non-core,2,障害のある人が使えるモバイルアプリの設計,部分,依頼394で二つの対象配置を比較。実際の設計・当事者との評価は未対応,coverage-spd-sep-mobile.md,20,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:3,SPD,SPD-SEP/Mobile,学習成果,Non-core,3,モバイル開発における安全なコーディング,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,21,原典照合結果は監査記録参照
 SPD-SEP/Mobile:学習成果:Non-core:4,SPD,SPD-SEP/Mobile,学習成果,Non-core,4,通信・人間関係・精神的健康を含む社会的影響の分析,未照合,対応例を要照合。,coverage-spd-sep-mobile.md,22,原典照合結果は監査記録参照

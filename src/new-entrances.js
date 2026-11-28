@@ -1,3 +1,4 @@
+import {protectPocketLocation} from "./workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route.js";
 import {interpretSampledFourierSignal} from "./workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis.js";
 import {followQuantumJob} from "./workshop-follow-a-quantum-experiment-job-and-check-the-measurement-report.js";
 import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js";
@@ -15234,6 +15235,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("毎秒1600回で16点を測りました。強く出た成分が２番目と５番目なら何Hzですか？",interpretSampledFourierSignal.observe.choices,[interpretSampledFourierSignal.observe.answer],"短い記録を解析"),operationTrial:"fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-observe"},
    {...scenario("900Hzの成分も調べたいです。毎秒1600回のまま、測る時間だけ長くすれば十分ですか？",interpretSampledFourierSignal.review.choices,[interpretSampledFourierSignal.review.answer],"速さと記録の長さ"),operationTrial:"fpl-workshop-separate-known-tones-from-a-sampled-signal-with-fourier-analysis-review"},
+  ]},
+ 'workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route':{region:'workshop',title:"現在地を使うとき、何をいつまで残すか決めよう",goal:"位置を読む時点、地図を閉じた後の扱い、係の確認を決めます。",person:'lira',
+  endingAlt:"港を選ぶ携帯札は、現在地があると近い港を一度だけ示せます。旅人が現在地を渡さず、港を選ぶこともできます。",
+  intro:"港を選ぶ携帯札は、現在地があると近い港を一度だけ示せます。旅人が現在地を渡さず、港を選ぶこともできます。",
+  lesson:"モバイルの位置情報は、目的に必要なときだけ取得し、送信、保存、削除まで管理します。利用者への説明と、保存先を点検する担当を決めます。",
+  scenarios:[
+   {...scenario("近い港を一度出すために、十分な情報と期間はどれですか？",protectPocketLocation.observe.choices,[protectPocketLocation.observe.answer],"旅人が選べる経路"),operationTrial:"fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-observe"},
+   {...scenario("端末では位置を消したのに、送信された記録にも位置が残っていました。誰が何をしますか？",protectPocketLocation.review.choices,[protectPocketLocation.review.answer],"運営前に決める分担"),operationTrial:"fpl-workshop-design-a-mobile-location-data-lifecycle-with-a-manual-route-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
