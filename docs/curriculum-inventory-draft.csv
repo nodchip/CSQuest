@@ -3101,7 +3101,7 @@ SEC-Coding:トピック:CS Core:3,SEC,SEC-Coding,トピック,CS Core,3,XSS と�
 SEC-Coding:トピック:CS Core:4,SEC,SEC-Coding,トピック,CS Core,4,入力検証とサニタイズ,検証済み,型・範囲、正規化する欄、用途別の安全な表示を区別し、受信側で確かめる,coverage-sec-coding.md,12,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:5,SEC,SEC-Coding,トピック,CS Core,5,型安全と言語,検証済み,整数の変換、参照範囲・寿命、配列を読む失敗、言語で防げない仕様の誤りを区別,coverage-sec-coding.md,13,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:6,SEC,SEC-Coding,トピック,CS Core,6,領域外書込み・スタック破壊・整数桁あふれ,検証済み,容量計算の桁あふれと領域外書込み、スタック内の書込みの影響を概念で区別し、防ぐ条件を選ぶ,coverage-sec-coding.md,14,原典照合結果は監査記録参照
-SEC-Coding:トピック:CS Core:7,SEC,SEC-Coding,トピック,CS Core,7,競合状態による安全上の問題,部分,818で在庫確認と更新の競合、版の検査を比較。一般の悪用と防止は未評価。,coverage-sec-coding.md,15,原典照合結果は監査記録参照
+SEC-Coding:トピック:CS Core:7,SEC,SEC-Coding,トピック,CS Core,7,競合状態による安全上の問題,検証済み,確認と更新が別のときの競合を比較し、受理を判定する条件付き更新を選ぶ,coverage-sec-coding.md,15,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:8,SEC,SEC-Coding,トピック,KA Core,8,非干渉と非推論可能性,部分,971で秘密の変更と公開結果、972で公開値と処理時間、973で終了後の値と終了の有無を有限の模型で比較。一般の非推論可能性・実言語・他の観測は未評価。,coverage-sec-coding.md,16,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:9,SEC,SEC-Coding,トピック,KA Core,9,情報フロー攻撃の防止,部分,196で２集計の差からの推論を確認。一般的な防止や形式的保証は未評価。,coverage-sec-coding.md,17,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:10,SEC,SEC-Coding,トピック,KA Core,10,防御のための攻撃的手法,部分,1154で許可された架空の複製に対し、入力変化による異常発見・再現・修正後の再試験を操作。実際の侵入試験や脆弱性評価は未評価。,coverage-sec-coding.md,18,原典照合結果は監査記録参照
@@ -3117,7 +3117,7 @@ SEC-Coding:学習成果:CS Core:2,SEC,SEC-Coding,学習成果,CS Core,2,入力�
 SEC-Coding:学習成果:CS Core:3,SEC,SEC-Coding,学習成果,CS Core,3,言語選択とシステムの安全性を説明,ゲーム内の代替評価を検証済み,安全なRustの参照・境界検査と、Cの明示検査、残る業務上の条件を比較,coverage-sec-coding.md,33,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:4,SEC,SEC-Coding,学習成果,CS Core,4,型安全言語への書換え,ゲーム内の代替評価を検証済み,型安全な取り出し・失敗分岐・量の検査の構成を選び、CとRustの６例の結果を比べる,coverage-sec-coding.md,34,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:5,SEC,SEC-Coding,学習成果,CS Core,5,領域外書込みを評価・修正,ゲーム内の代替評価を検証済み,最初に７件を上限とし、検査付き演算と境界付きの書込みで正常・越境を判定する代替案を選ぶ,coverage-sec-coding.md,35,原典照合結果は監査記録参照
-SEC-Coding:学習成果:CS Core:6,SEC,SEC-Coding,学習成果,CS Core,6,競合を評価し悪用を防ぐ,部分,818で版を再確認する固定模型。実プログラムの評価・修正は未評価。,coverage-sec-coding.md,36,原典照合結果は監査記録参照
+SEC-Coding:学習成果:CS Core:6,SEC,SEC-Coding,学習成果,CS Core,6,競合を評価し悪用を防ぐ,ゲーム内の代替評価を検証済み,同じ空き表示を読んだ正当な二件について、一つの原子的更新と結果を照合,coverage-sec-coding.md,36,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:7,SEC,SEC-Coding,学習成果,CS Core,7,SQL インジェクションを評価・防止,ゲーム内の代替評価を検証済み,SQLite のプリペアド文で、アポストロフィを含む通常名が一致し、他の行や件数が変わらない結果を照合,coverage-sec-coding.md,37,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:8,SEC,SEC-Coding,学習成果,CS Core,8,XSS を評価・防止,ゲーム内の代替評価を検証済み,通常の文字に記号が含まれても文書の構造を変えず、承認されたリンク先を示す構成を選択,coverage-sec-coding.md,38,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:9,SEC,SEC-Coding,学習成果,KA Core,9,マルウェアの種類を説明,部分,985で３種類の固定模型の特徴を比較。実物や自由な説明は評価しない。,coverage-sec-coding.md,39,原典照合結果は監査記録参照

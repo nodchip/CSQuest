@@ -1,3 +1,4 @@
+import {atomicFerrySeat} from "./workshop-confirm-the-last-ferry-seat-with-one-atomic-decision.js";
 import {checkedReceiptSize} from "./workshop-check-the-size-of-a-bounded-receipt-before-reserving-space.js";
 import {safeRustShelfRewrite} from "./workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations.js";
 import {safeInputPolicy} from "./workshop-validate-a-reservation-number-before-saving-and-normalize-only-the-right-field.js";
@@ -13968,6 +13969,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("64字の領域に収まる件数はいくつまでですか？",checkedReceiptSize.observe.choices,[checkedReceiptSize.observe.answer],"表紙４字、各件８字"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-observe"},
    {...scenario("長さを確保した後、書くときは何を確認しますか？",checkedReceiptSize.review.choices,[checkedReceiptSize.review.answer],"長さと書く位置"),operationTrial:"fpl-workshop-check-the-size-of-a-bounded-receipt-before-reserving-space-review"},
+  ]},
+ 'workshop-confirm-the-last-ferry-seat-with-one-atomic-decision':{region:'workshop',title:"最後の一席を二つの窓口から同時に申し込んでも、一件だけ受け付けよう",goal:"空きを表示することと、予約の結果を決めることを分けます。",person:'lira',
+  endingAlt:"二つの受付が残り一席の表示を読みました。どちらの旅人も正しく予約を申し込みました。一席を二人へ渡さないようにします。",
+  intro:"二つの受付が残り一席の表示を読みました。どちらの旅人も正しく予約を申し込みました。一席を二人へ渡さないようにします。",
+  lesson:"競合状態は、別々の依頼が同じ状態を読む間に起きます。守る条件の確認と更新を一つにし、更新した事実をもとに窓口へ答えます。",
+  scenarios:[
+   {...scenario("二つの窓口に一席の表示が出ています。予約の受理はどこで決めますか？",atomicFerrySeat.observe.choices,[atomicFerrySeat.observe.answer],"表示と結果の違い"),operationTrial:"fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-observe"},
+   {...scenario("二件が受理の操作を行いました。どの表示が正しいですか？",atomicFerrySeat.review.choices,[atomicFerrySeat.review.answer],"実際に得た SQLite の結果"),operationTrial:"fpl-workshop-confirm-the-last-ferry-seat-with-one-atomic-decision-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
