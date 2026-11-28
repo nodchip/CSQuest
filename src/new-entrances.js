@@ -1,3 +1,4 @@
+import {reviewInventoryBoundaryInAChange} from "./workshop-review-a-reservation-change-with-an-inventory-boundary-test.js";
 import {pairAndSwarmWorkshopRoles} from "./workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work.js";
 import {facilitateTeamDesignConflictResolution} from "./workshop-resolve-a-route-design-conflict-without-attacking-colleagues.js";
 import {formalAndInformalTeamCommunication} from "./workshop-send-an-urgent-update-and-keep-a-written-team-decision.js";
@@ -12717,6 +12718,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二人で一つの機能を変更するとき、どう作業を分けますか？",pairAndSwarmWorkshopRoles.observe.choices,[pairAndSwarmWorkshopRoles.observe.answer],"二人で進める仕事"),operationTrial:"fpl-workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work-observe"},
    {...scenario("三人目が別の見落としに気付いた場合、どう試験に取り入れますか？",pairAndSwarmWorkshopRoles.review.choices,[pairAndSwarmWorkshopRoles.review.answer],"三人で一つの問題を直す"),operationTrial:"fpl-workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work-review"},
+  ]},
+ 'workshop-review-a-reservation-change-with-an-inventory-boundary-test':{region:'workshop',title:"予約数が在庫を超えるときの動きを確かめ、修正を提案しよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"工房の仲間が、空いている木札の数から予約数を引く仕組みを作りました。依頼の意図に照らし、具体的な例でレビューします。",
+  intro:"工房の仲間が、空いている木札の数から予約数を引く仕組みを作りました。依頼の意図に照らし、具体的な例でレビューします。",
+  lesson:"コードレビューでは、機能の目的、動作と試験を調べ、根拠のある具体的な指摘を伝えます。境界での失敗を直した後も通常の経路を確かめ、修正が期待を満たした記録を残します。",
+  scenarios:[
+   {...scenario("三つの結果のどこに問題があり、何を直してほしいと伝えますか？",reviewInventoryBoundaryInAChange.observe.choices,[reviewInventoryBoundaryInAChange.observe.answer],"在庫が３枚あるときの試験"),operationTrial:"fpl-workshop-review-a-reservation-change-with-an-inventory-boundary-test-observe"},
+   {...scenario("直した後、どの経路を再試験してレビューを終えますか？",reviewInventoryBoundaryInAChange.review.choices,[reviewInventoryBoundaryInAChange.review.answer],"修正後に見る結果"),operationTrial:"fpl-workshop-review-a-reservation-change-with-an-inventory-boundary-test-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
