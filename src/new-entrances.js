@@ -1,3 +1,4 @@
+import {disposableNoticePrototypeScope} from "./workshop-choose-what-to-build-and-discard-after-a-notice-prototype.js";
 import {rapidPaperRoutePrototype} from "./workshop-try-two-paper-notices-before-building-a-routing-tool.js";
 import {evaluateResearchRecordsAndSharing} from "./workshop-keep-research-records-and-share-only-an-appropriate-summary.js";
 import {chooseAmongThreeStatisticalTests} from "./workshop-choose-tests-for-paired-independent-and-small-count-research.js";
@@ -12465,6 +12466,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("閉鎖した門へ迷わず対応できるか、何を作って試しますか？",rapidPaperRoutePrototype.observe.choices,[rapidPaperRoutePrototype.observe.answer],"門で道を探す際の困りごと"),operationTrial:"fpl-workshop-try-two-paper-notices-before-building-a-routing-tool-observe"},
    {...scenario("紙の試作で今わかることと、別の試作で確かめることは何ですか？",rapidPaperRoutePrototype.review.choices,[rapidPaperRoutePrototype.review.answer],"紙で調べられること"),operationTrial:"fpl-workshop-try-two-paper-notices-before-building-a-routing-tool-review"},
+  ]},
+ 'workshop-choose-what-to-build-and-discard-after-a-notice-prototype':{region:'workshop',title:"何を動かす試作にするか決め、使い終えた部分を手放そう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"案内の見た目、探す順番、通信が戻った時の動きを、工房は別々に確かめます。すべてを本物と同じにする時間はありません。",
+  intro:"案内の見た目、探す順番、通信が戻った時の動きを、工房は別々に確かめます。すべてを本物と同じにする時間はありません。",
+  lesson:"試作の粒度は見た目の詳しさ、範囲、実際に動く深さで変えられます。使い捨ての試作でも、選んだ条件と観察の結果は次に引き継ぎます。本番の増分では、必要な機能を実装して所定の条件で試します。",
+  scenarios:[
+   {...scenario("通信の復旧時の表示には、どの範囲と細かさの模型が必要ですか？",disposableNoticePrototypeScope.observe.choices,[disposableNoticePrototypeScope.observe.answer],"設計で確かめたい問い"),operationTrial:"fpl-workshop-choose-what-to-build-and-discard-after-a-notice-prototype-observe"},
+   {...scenario("使い捨ての模型から、どんな形で次の設計や開発に引き継ぎますか？",disposableNoticePrototypeScope.review.choices,[disposableNoticePrototypeScope.review.answer],"模型の役目を終えたとき"),operationTrial:"fpl-workshop-choose-what-to-build-and-discard-after-a-notice-prototype-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
