@@ -1,3 +1,4 @@
+import {WorkshopRadiometryTransport} from "./workshop-trace-light-through-emission-reflection-and-scattering.js";
 import {WorkshopSceneAndClipping} from "./workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window.js";
 import {WorkshopAffineRender} from "./workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions.js";
 import {WorkshopShapeModels} from "./workshop-build-two-dimensional-shapes-from-points-and-curve-controls.js";
@@ -10987,6 +10988,15 @@ export const newEntrances={
    {...scenario("腕を回すと灯と旗はどこに見えますか？",WorkshopSceneAndClipping.tree.choices,[WorkshopSceneAndClipping.tree.answer],"飾りの腕を回したときに動く物"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-tree"},
    {...scenario("枠の中に残る線はどこからどこですか？",WorkshopSceneAndClipping.clip.choices,[WorkshopSceneAndClipping.clip.answer],"画面に入る部分だけを残す"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-clip"},
    {...scenario("右へ移す計算と切り取りは、どの順で行いますか？",WorkshopSceneAndClipping.order.choices,[WorkshopSceneAndClipping.order.answer],"移動してから画面の枠に合わせる"),operationTrial:"fpl-workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window-order"},
+  ]},
+ 'workshop-trace-light-through-emission-reflection-and-scattering':{region:'workshop',title:"灯から届く光の道と測る量を区別した",goal:"光の経路をたどり、方向と角度から面が受ける量を求めてください。",person:'lira',
+  endingAlt:"灯から壁へ光が渡り、空気中の粒や壁から眼に届く様子を調べる工房",
+  intro:"小さな灯で壁や空気がどのように明るくなるか調べます。光が通る順を整理し、面に届く量を数えます。",
+  lesson:"光は出た場所から表面や空気で反射・散乱し、観測者へ届きます。方向ごとの放射輝度から面で受ける放射照度を求め、面積が分かれば面全体の放射束を見積もれます。",
+  scenarios:[
+   {...scenario("灯から眼に光が届くまでに何が起きますか？",WorkshopRadiometryTransport.path.choices,[WorkshopRadiometryTransport.path.answer],"灯から眼まで光の道をたどる"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-path"},
+   {...scenario("三つの測定量をどう区別しますか？",WorkshopRadiometryTransport.units.choices,[WorkshopRadiometryTransport.units.answer],"向きのある光と面全体が受ける光を区別する"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-units"},
+   {...scenario("この面が受け取る量はいくつですか？",WorkshopRadiometryTransport.estimate.choices,[WorkshopRadiometryTransport.estimate.answer],"小さな方向の範囲から光が当たる"),operationTrial:"fpl-workshop-trace-light-through-emission-reflection-and-scattering-estimate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
