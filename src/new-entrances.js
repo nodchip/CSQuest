@@ -1,3 +1,4 @@
+import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
 import {aiExhibitionResearchCases} from "./workshop-match-three-ai-research-examples-to-their-tasks.js";
 import {resourceWeightedConsensusCases} from "./workshop-compare-work-and-stake-before-adopting-a-shared-ledger.js";
 import {contextForBridgeReportsCases} from "./workshop-check-when-and-where-the-bridge-report-was-made.js";
@@ -9322,6 +9323,16 @@ export const newEntrances={
    {...scenario("三つの応用が解く問題と評価をどう区別しますか？",aiExhibitionResearchCases.tasks.choices,[aiExhibitionResearchCases.tasks.answer],"記録された三つの研究例"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-tasks"},
    {...scenario("規則を探索する方法、データから学ぶ方法、深層学習の関係はどうなっていますか？",aiExhibitionResearchCases.families.choices,[aiExhibitionResearchCases.families.answer],"どのように答えを得るかで手法を整理する"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-families"},
    {...scenario("研究と違う場所で使う前に、何を確かめますか？",aiExhibitionResearchCases.verification.choices,[aiExhibitionResearchCases.verification.answer],"研究の成績が別の場面でも役立つか調べる"),operationTrial:"fpl-workshop-match-three-ai-research-examples-to-their-tasks-verification"},
+  ]},
+ 'workshop-check-the-messenger-when-words-and-pictures-disagree':{region:'workshop',title:"返答が人らしく見える条件と、その限界が分かりました",goal:"外から見える振る舞いと、手掛かりを理解して使えたかどうかを分けて確かめましょう。",person:'lira',
+  endingAlt:"工房の職人と見習いが、絵札と書き付けの手掛かりを作業台で見比べています。",
+  intro:"書状をやり取りしても相手の姿は見えません。人らしい返答、絵や音から分かる情報、返答の規則が何を確かめられるかを比べます。",
+  lesson:"模倣ゲームは対話で観察できる振る舞いを見ます。絵や音声などを使うと手掛かりが増えますが、振る舞いが人に似ていることと、状況を理解して適切に答えられることは別に確かめます。",
+  scenarios:[
+   {...scenario("書状のやり取りで人間のように見えたことから、何が言えますか？",messengerImitationAndModalCases.imitation.choices,[messengerImitationAndModalCases.imitation.answer],"話し相手を見ずに短い書状だけを交換する"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-imitation"},
+   {...scenario("絵と音声が違う色を知らせたら、どんな確認を頼みますか？",messengerImitationAndModalCases.modal.choices,[messengerImitationAndModalCases.modal.answer],"倉庫から、同じ荷物について異なる手掛かりが届く"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-modal"},
+   {...scenario("案内係に似せた返答が返ると、どんな場合に誤りを見つけられますか？",messengerImitationAndModalCases.simulate.choices,[messengerImitationAndModalCases.simulate.answer],"案内係がよく返す返答を規則でまねる"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-simulate"},
+   {...scenario("模倣ゲームと中国語の部屋の思考実験は、何を調べるものですか？",messengerImitationAndModalCases.room.choices,[messengerImitationAndModalCases.room.answer],"部屋の中の係が、読めない印を規則表で返す"),operationTrial:"fpl-workshop-check-the-messenger-when-words-and-pictures-disagree-room"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
