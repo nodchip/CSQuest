@@ -13,7 +13,7 @@
 | 3 | KA Core | SaaS | 検証済み | SaaSで提供者が稼働・本体更新を担う構成と、利用側が扱う権限・データ・通信を選択 |
 | 4 | KA Core | DOM・アクセシビリティ等の Web 標準 | 検証済み | DOMと読み上げの構造、見出し・ボタンや展開の意味、名前とキーボードを選ぶ |
 | 5 | KA Core | セキュリティとプライバシー | 検証済み | HTTPS、本人と対象ごとの認可、公開キャッシュと私的な検索、必要量と保存期間を選ぶ |
-| 6 | Non-core | Web アプリの要件分析 | 未照合 | Web 固有の要件分析との対応を要照合。 |
+| 6 | Non-core | Web アプリの要件分析 | 検証済み | 役割別の読取り・変更、端末と回線、測れる成功条件、アクセシビリティ・プライバシーを試験に対応 |
 | 7a | Non-core | クラウドホスティング | 未照合 | 実サービスの運用を含め要照合。 |
 | 7b | Non-core | 拡張性と自動スケーリング | 部分 | 1292で固定人数と自動調整、受付係と共通の門の上限を比較。待ち行列や実サービスは未評価。 |
 | 7c | Non-core | サービス費用の見積り | 部分 | 1292で人数と時間から架空の費用を比較。実料金や複数の料金項目は未評価。 |
@@ -62,3 +62,5 @@
 操作、検証、評価の範囲は[港の案内の文字、操作の名前、キーボードでの動きを点検しよう](workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-audit.md)を参照。
 
 操作、検証、評価の範囲は[公開する時刻と、本人だけが使う予約の内容を分けよう](workshop-keep-public-schedules-separate-from-private-web-booking-records-audit.md)を参照。
+
+操作、検証、評価の範囲は[旅人が案内所でできることを、試せる約束にしよう](workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements-audit.md)を参照。

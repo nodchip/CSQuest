@@ -1,3 +1,4 @@
+import {harborWebRequirements} from "./workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements.js";
 import {secureHarborWebPrivacy} from "./workshop-keep-public-schedules-separate-from-private-web-booking-records.js";
 import {webStandardsNoticeReview} from "./workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js";
 import {webStandardsAndDocumentMeaning} from "./workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js";
@@ -14521,6 +14522,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("本人が予約を開いたとき、どこで読める範囲を決めますか？",secureHarborWebPrivacy.observe.choices,[secureHarborWebPrivacy.observe.answer],"公開と予約の経路"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-observe"},
    {...scenario("受付の状態を保ちたい場合、旅人の情報をどこまで扱いますか？",secureHarborWebPrivacy.review.choices,[secureHarborWebPrivacy.review.answer],"使う情報と保管"),operationTrial:"fpl-workshop-keep-public-schedules-separate-from-private-web-booking-records-review"},
+  ]},
+ 'workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements':{region:'workshop',title:"旅人が案内所でできることを、試せる約束にしよう",goal:"要件ごとに必要な結果、条件、確認方法に分けます。",person:'lira',
+  endingAlt:"旅人は古い通信でも今日の運航を確認できるようにしたいと言います。本人の予約は公開せず、回線が止まったときに見える情報も考えます。",
+  intro:"旅人は古い通信でも今日の運航を確認できるようにしたいと言います。本人の予約は公開せず、回線が止まったときに見える情報も考えます。",
+  lesson:"Web アプリの要件は、誰が何をするか、端末や通信の状態、権限、どんな結果を確認するかまで記述します。失敗しても必要な知らせをどう伝えるか決めます。",
+  scenarios:[
+   {...scenario("『いつでも知らせを読める』という希望を、どの約束へ落とし込みますか？",harborWebRequirements.observe.choices,[harborWebRequirements.observe.answer],"利用者と場面"),operationTrial:"fpl-workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements-observe"},
+   {...scenario("引き渡す前の検査を何に対応づけますか？",harborWebRequirements.review.choices,[harborWebRequirements.review.answer],"要件から検査へ"),operationTrial:"fpl-workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
