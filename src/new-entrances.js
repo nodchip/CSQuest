@@ -1,3 +1,4 @@
+import {meetingAgendaAndDependentWork} from "./workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule.js";
 import {teamRolesAndReleasePlan} from "./workshop-assign-roles-and-follow-a-team-plan-through-a-release-review.js";
 import {threeWayMergeForGateReports} from "./workshop-merge-two-gate-reports-and-verify-the-common-base.js";
 import {reviewInventoryBoundaryInAChange} from "./workshop-review-a-reservation-change-with-an-inventory-boundary-test.js";
@@ -12744,6 +12745,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最初にどんな役割、受け渡し、確認を決めますか？",teamRolesAndReleasePlan.observe.choices,[teamRolesAndReleasePlan.observe.answer],"道具の仕事と確認したいこと"),operationTrial:"fpl-workshop-assign-roles-and-follow-a-team-plan-through-a-release-review-observe"},
    {...scenario("試験で問題が出た場合と、作業を振り返るときはどう分担しますか？",teamRolesAndReleasePlan.review.choices,[teamRolesAndReleasePlan.review.answer],"実行中に見つかったこと"),operationTrial:"fpl-workshop-assign-roles-and-follow-a-team-plan-through-a-release-review-review"},
+  ]},
+ 'workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule':{region:'workshop',title:"打ち合わせで決めることをそろえ、作業のつながりから予定を立てよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"工房は閉鎖の案内板を作ります。工程の見積もりと、いつ誰が決めるかを短い打ち合わせで確認します。",
+  intro:"工房は閉鎖の案内板を作ります。工程の見積もりと、いつ誰が決めるかを短い打ち合わせで確認します。",
+  lesson:"チームの予定には担当、依存、工数、見積もりの前提を含めます。打ち合わせでは何を決めるかと時間を共有し、担当と次の連絡を記録します。仕事の実績が見積もりと変われば、依存する予定も見直します。",
+  scenarios:[
+   {...scenario("二つの担当が同時に動けるとき、最も短い見積もりは何時間ですか？",meetingAgendaAndDependentWork.observe.choices,[meetingAgendaAndDependentWork.observe.answer],"作業の初めの見積もり"),operationTrial:"fpl-workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule-observe"},
+   {...scenario("打ち合わせの議題と、終わった後に残す結果をどう決めますか？",meetingAgendaAndDependentWork.review.choices,[meetingAgendaAndDependentWork.review.answer],"打ち合わせの議題"),operationTrial:"fpl-workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
