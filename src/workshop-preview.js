@@ -1,3 +1,4 @@
+import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
@@ -5692,6 +5693,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-source":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"観測数と人数が違い、含まれた人にも条件があります。",run:RecommenderPrivacyCases.source.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-privacy":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"名前以外の記録も検討します。集計の細かさやアクセスの範囲が影響します。",run:RecommenderPrivacyCases.privacy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-report":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"説明のために必要な条件と、利用者の詳細を分けます。",run:RecommenderPrivacyCases.report.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-selfplay":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"自己対戦の結果は学習に使えます。学んだ方策と価値の見込みを探索と組み合わせます。",run:WorkshopGamesAndMining.selfplay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-baskets":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"一緒に買う割合は、Aの購入者に限るか全体で数えるかで違います。後の期間では比率を支える件数が小さくなっています。",run:WorkshopGamesAndMining.baskets.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-from-self-play-and-measure-a-retail-association-check":{button:'workshop-learn-from-self-play-and-measure-a-retail-association-trial',label:"この判断を試す",success:"めずらしい品では倍数が大きくても根拠の件数が少ないことがあります。集計と因果関係は区別します。",run:WorkshopGamesAndMining.check.run,draw:drawNoticeLogicTable},

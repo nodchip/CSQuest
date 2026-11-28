@@ -1,3 +1,4 @@
+import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
 import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
@@ -10705,6 +10706,15 @@ export const newEntrances={
    {...scenario("自己対戦では次の手をどう学びますか？",WorkshopGamesAndMining.selfplay.choices,[WorkshopGamesAndMining.selfplay.answer],"既存の盤上ゲームを題材にした学習研究"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-selfplay"},
    {...scenario("実取引では二品の頻度を何で割りますか？",WorkshopGamesAndMining.baskets.choices,[WorkshopGamesAndMining.baskets.answer],"実際の取引から一緒に買った回数を数える"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-baskets"},
    {...scenario("強い関係に見えても何を確認しますか？",WorkshopGamesAndMining.check.choices,[WorkshopGamesAndMining.check.answer],"強く見える関係を報告する"),operationTrial:"fpl-workshop-learn-from-self-play-and-measure-a-retail-association-check"},
+  ]},
+ 'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind':{region:'workshop',title:"推薦の実資料で、使う記録と公開する範囲を考えた",goal:"誰が記録に入り、どんな情報を学習や報告に使うか考えてください。",person:'lira',
+  endingAlt:"書庫の係が評価記録を集計し、個人の履歴を別の棚にしまう",
+  intro:"書庫が公開資料で推薦を試します。人の名前は載っていませんが、同じ人の評価履歴は残っています。",
+  lesson:"実データを使うときは、どんな人が記録に入るかを確かめます。名前を外しても細かな履歴から人が分かる場合があり、用途、閲覧者、集計の細かさを検討します。",
+  scenarios:[
+   {...scenario("映画の記録はどんな人を含みますか？",RecommenderPrivacyCases.source.choices,[RecommenderPrivacyCases.source.answer],"映画の公開評価資料"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-source"},
+   {...scenario("名前を置き換えた後も何を調べますか？",RecommenderPrivacyCases.privacy.choices,[RecommenderPrivacyCases.privacy.answer],"名前を置き換えた後の記録"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-privacy"},
+   {...scenario("成績の報告には何を示しますか？",RecommenderPrivacyCases.report.choices,[RecommenderPrivacyCases.report.answer],"成績を説明する"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-report"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
