@@ -1,3 +1,4 @@
+import {questionGateAccessibilityAssumptions} from "./workshop-question-assumptions-about-who-needs-an-accessible-gate.js";
 import {inspectAccessibleGateControl} from "./workshop-inspect-a-keyboard-operated-gate-control-against-web-standards.js";
 import {visualAudioTouchGateWarning} from "./workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning.js";
 import {assistiveToolsForWayfinding} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
@@ -12321,6 +12322,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("この操作で、三つの指針をどのように確かめますか？",inspectAccessibleGateControl.observe.choices,[inspectAccessibleGateControl.observe.answer],"試験する指針と動作"),operationTrial:"fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-observe"},
    {...scenario("変更後も使えるように、何を開発に組み込みますか？",inspectAccessibleGateControl.review.choices,[inspectAccessibleGateControl.review.answer],"変更を続けて届ける方法"),operationTrial:"fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-review"},
+  ]},
+ 'workshop-question-assumptions-about-who-needs-an-accessible-gate':{region:'workshop',title:"同じ門を使いづらい理由を、一人ずつ確かめよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"重い押し戸の前で何人かが困っています。外から見える様子や診断名だけで、必要な対応を決めないようにします。",
+  intro:"重い押し戸の前で何人かが困っています。外から見える様子や診断名だけで、必要な対応を決めないようにします。",
+  lesson:"障害の経験や使える道具は、同じ人でも時期と環境で変わり得ます。当人が選ぶ方法を尊重し、人の条件と環境の壁の関係を調べます。付き添いや診断名に基づく思い込みを問い直すと、設計で変えられる点が見つかります。",
+  scenarios:[
+   {...scenario("同じ戸でも使いづらい理由が違うとき、どう調べますか？",questionGateAccessibilityAssumptions.observe.choices,[questionGateAccessibilityAssumptions.observe.answer],"戸を開けづらいと話した三人"),operationTrial:"fpl-workshop-question-assumptions-about-who-needs-an-accessible-gate-observe"},
+   {...scenario("付き添いを前提にしていた工房の設計を、何から見直しますか？",questionGateAccessibilityAssumptions.review.choices,[questionGateAccessibilityAssumptions.review.answer],"工房が出した理由を検討する"),operationTrial:"fpl-workshop-question-assumptions-about-who-needs-an-accessible-gate-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
