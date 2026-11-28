@@ -1,3 +1,4 @@
+import {interpretRouteSymbolsAcrossCultures} from "./workshop-check-what-a-route-symbol-means-to-each-traveler.js";
 import {formatFestivalTimeForReaders} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
 import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
 import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
@@ -12148,6 +12149,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ開催時刻を別の町に伝えるには、何を別々に指定しますか？",formatFestivalTimeForReaders.observe.choices,[formatFestivalTimeForReaders.observe.answer],"2024年4月3日23:30 UTC に対応する表示"),operationTrial:"fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-observe"},
    {...scenario("短い日付を読み違えないようにするには何を変えますか？",formatFestivalTimeForReaders.review.choices,[formatFestivalTimeForReaders.review.answer],"短い日付を共有する場合"),operationTrial:"fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-review"},
+  ]},
+ 'workshop-check-what-a-route-symbol-means-to-each-traveler':{region:'workshop',title:"記号がどう読まれるかを旅人に聞こう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"峠の門にひし形の札を試しています。同じ記号でも、二人が受け取った意味が異なりました。",
+  intro:"峠の門にひし形の札を試しています。同じ記号でも、二人が受け取った意味が異なりました。",
+  lesson:"他文化向けの設計では表現の意味と好みを本人に尋ねます。異文化間の設計では異なる経験を持つ人が一緒に解釈と修正に関わり、同じ用件を受け取れるかを確認します。",
+  scenarios:[
+   {...scenario("旅人から、何を決めつけずに聞きますか？",interpretRouteSymbolsAcrossCultures.observe.choices,[interpretRouteSymbolsAcrossCultures.observe.answer],"知らせを受け取った人"),operationTrial:"fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-observe"},
+   {...scenario("異なる解釈の人が使う案内をどう試作しますか？",interpretRouteSymbolsAcrossCultures.review.choices,[interpretRouteSymbolsAcrossCultures.review.answer],"共同で決める案"),operationTrial:"fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2127,8 +2127,8 @@ HCI-User:トピック:KA Core:3c,HCI,HCI-User,トピック,KA Core,3c,社会・�
 HCI-User:トピック:KA Core:4,HCI,HCI-User,トピック,KA Core,4,多様な利用者集団向け設計,部分,利用条件・国際化・評価・ユニバーサルデザインは子を参照。他文化・異文化向けの固定例は子を参照。,coverage-hci-user.md,29,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:KA Core:4a,HCI,HCI-User,トピック,KA Core,4a,利用者の違いと経験・ニーズ,検証済み,反射と手袋に伴う異なる操作上の必要を分類,coverage-hci-user.md,30,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4b,HCI,HCI-User,トピック,KA Core,4b,国際化,検証済み,固定瞬間の２時間帯と日付書式を比較し、データと表記を分ける,coverage-hci-user.md,31,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:4c,HCI,HCI-User,トピック,KA Core,4c,他文化の利用者向け設計,部分,1132 で３人に希望言語・時間帯を聞き、同じ場所でも言語の希望が異なる例を扱う。文化全般や実利用者は未評価。,coverage-hci-user.md,32,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:4d,HCI,HCI-User,トピック,KA Core,4d,異文化間の設計,部分,1132 で異なる受け取り方の架空の旅人２人と記号・説明を比較。実際の異文化調査や共同設計は未評価。,coverage-hci-user.md,33,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:4c,HCI,HCI-User,トピック,KA Core,4c,他文化の利用者向け設計,検証済み,個人が希望する言語と札の解釈を、出身地から推定せずに確認,coverage-hci-user.md,32,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:4d,HCI,HCI-User,トピック,KA Core,4d,異文化間の設計,検証済み,異なる解釈の当事者を交えた設計と再確認を選択,coverage-hci-user.md,33,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4e,HCI,HCI-User,トピック,KA Core,4e,標本・一般化・障害経験など評価の課題,部分,188で架空の調査は代表性を示さないと説明。実際の標本設計や一般化は未評価。,coverage-hci-user.md,34,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4f,HCI,HCI-User,トピック,KA Core,4f,ユニバーサルデザイン,部分,22で異なる利用条件への工夫を操作。原則全体と参加型設計は未評価。,coverage-hci-user.md,35,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5,HCI,HCI-User,トピック,KA Core,5,協働とコミュニケーション,部分,同期・非同期通信、連絡網、協働の固定例は子を参照。社会的調整・仮想世界は固定例に限る。,coverage-hci-user.md,36,原典照合結果は監査記録参照・親子重複候補

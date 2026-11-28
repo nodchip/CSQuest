@@ -1,3 +1,4 @@
+import {interpretRouteSymbolsAcrossCultures} from "./workshop-check-what-a-route-symbol-means-to-each-traveler.js";
 import {formatFestivalTimeForReaders,drawFestivalLocaleControls} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
 import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
 import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
@@ -5844,6 +5845,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-observe":{button:'workshop-check-what-a-route-symbol-means-to-each-traveler-trial',label:"この判断を試す",success:"文化や言語の違いに配慮した設計は、当事者の解釈を聞き、例の範囲を明確にします。",run:interpretRouteSymbolsAcrossCultures.observe.run,reference:interpretRouteSymbolsAcrossCultures.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-what-a-route-symbol-means-to-each-traveler-review":{button:'workshop-check-what-a-route-symbol-means-to-each-traveler-trial',label:"この判断を試す",success:"複数の文化的な経験を持つ人と見直し、同じ案内から用件が伝わるかを試します。",run:interpretRouteSymbolsAcrossCultures.review.run,reference:interpretRouteSymbolsAcrossCultures.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-observe":{button:'workshop-set-a-festival-time-and-format-it-for-each-reader-trial',label:"この判断を試す",success:"同じ瞬間でも場所によって現地の日付と時刻が変わり、書式は言語・地域設定で変わります。",run:formatFestivalTimeForReaders.observe.run,reference:formatFestivalTimeForReaders.observe.reference,draw:drawFestivalLocaleControls},
  "fpl-workshop-set-a-festival-time-and-format-it-for-each-reader-review":{button:'workshop-set-a-festival-time-and-format-it-for-each-reader-trial',label:"この判断を試す",success:"国際化では、翻訳できる文と日付などの表記を分け、初めから地域や言語に合わせて変えられるようにします。",run:formatFestivalTimeForReaders.review.run,reference:formatFestivalTimeForReaders.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-redesign-a-map-for-two-different-travel-conditions-observe":{button:'workshop-redesign-a-map-for-two-different-travel-conditions-trial',label:"この判断を試す",success:"異なる行動と条件から問題を分け、それぞれの条件に対応する変更を試します。",run:redesignMapForDifferentNeeds.observe.run,reference:redesignMapForDifferentNeeds.observe.reference,draw:drawNoticeLogicTable},
