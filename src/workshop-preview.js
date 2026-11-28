@@ -1,3 +1,4 @@
+import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
 import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
 import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
@@ -5700,6 +5701,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-directed":{button:'workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-trial',label:"この判断を試す",success:"ベイズネットワークは矢印で条件の関係を表し、ここでは雨を条件に二つの観測の確率を掛けられます。",run:WorkshopGraphicalInference.directed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-inference":{button:'workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-trial',label:"この判断を試す",success:"両観測の全体の確率は0.135です。雨を条件とする重み0.12をそれで正規化します。",run:WorkshopGraphicalInference.inference.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-undirected":{button:'workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-trial',label:"この判断を試す",success:"無向のグラフィカルモデルは、隣どうしの因子の積を正規化して表せます。この鎖は途中のBを固定すると端の依存が切れます。",run:WorkshopGraphicalInference.undirected.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-posterior":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"同じ係のもとで独立と仮定し、二つの確率を掛けます。等しい事前からは 0.48÷(0.48＋0.08)＝6/7です。",run:WorkshopNaiveBayesOdds.posterior.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-odds":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"事後オッズは事前オッズと尤度比の積です。対数で足し算になるので、仮定を置くと線形模型と同じ形の得点で分類できます。",run:WorkshopNaiveBayesOdds.odds.run,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-generate":{button:'workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-trial',label:"この判断を試す",success:"事前が変わると事後も変わります。生成モデルは係と観測がどう一緒に出るかを表すため、係を選んでから印を引けます。",run:WorkshopNaiveBayesOdds.generate.run,draw:drawNoticeLogicTable},

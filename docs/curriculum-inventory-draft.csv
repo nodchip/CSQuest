@@ -203,7 +203,7 @@ AI-ML:トピック:Non-core:20f.ii,AI,AI-ML,トピック,Non-core,20f.ii,誤り�
 AI-ML:トピック:Non-core:20f.iii,AI,AI-ML,トピック,Non-core,20f.iii,ROC 曲線と AUC,検証済み,実測値でしきい値を動かし、二つの割合を描く。面積を計算し、同点と校正の違いを確認する。[検証記録](observatory-probability-ranking-audit.md),coverage-ai-ml.md,96,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21,AI,AI-ML,トピック,Non-core,21,ベイズ学習,部分,依頼497で二種類のベータ事前分布と８回までの二値観測を比較。一般のモデルや導出は未対応,coverage-ai-ml.md,97,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:21a,AI,AI-ML,トピック,Non-core,21a,ナイーブベイズと線形模型の関係,検証済み,条件付き独立から尤度比を掛け、対数の加算の形と比較,coverage-ai-ml.md,98,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:21b,AI,AI-ML,トピック,Non-core,21b,ベイズネットワーク,部分,81で固定の３変数ネットワーク。学習や一般の模型は未評価。,coverage-ai-ml.md,99,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:21b,AI,AI-ML,トピック,Non-core,21b,ベイズネットワーク,検証済み,共通の条件を持つ二観測を因数分解し、事後確率を計算,coverage-ai-ml.md,99,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21c,AI,AI-ML,トピック,Non-core,21c,事前・事後,検証済み,二種類の事前で同じ観測の事後確率を計算,coverage-ai-ml.md,100,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:21d,AI,AI-ML,トピック,Non-core,21d,生成モデル,検証済み,クラスと特徴の同時分布から生成する順と分類を比較,coverage-ai-ml.md,101,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:22,AI,AI-ML,トピック,Non-core,22,深層学習の各手法,部分,依頼661で１次元の共有重み・ReLU・最大プーリングを操作。重みの学習や他の手法は未対応,coverage-ai-ml.md,102,原典照合結果は監査記録参照・親子重複候補
@@ -226,7 +226,7 @@ AI-ML:トピック:Non-core:24c,AI,AI-ML,トピック,Non-core,24c,期待値最�
 AI-ML:トピック:Non-core:24d,AI,AI-ML,トピック,Non-core,24d,自己組織化写像,検証済み,実測の測定値で２次元格子を学習し、地図上の距離による更新、学習率と更新範囲の縮小、未使用の花での二つの誤差を比べる。[検証記録](observatory-som-grid-audit.md),coverage-ai-ml.md,119,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:25,AI,AI-ML,トピック,Non-core,25,グラフ解析,部分,依頼301で３頂点の PageRank、501で６頂点のラベル伝播を操作。一般のグラフ解析は未評価,coverage-ai-ml.md,120,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:26,AI,AI-ML,トピック,Non-core,26,半教師あり学習,部分,依頼501で２手本を固定し、ラベルのない４頂点を隣の平均で更新。実データや一般の手法は未対応,coverage-ai-ml.md,121,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:27,AI,AI-ML,トピック,Non-core,27,グラフィカルモデル,部分,81で３変数の固定ネットワークを操作。模型の学習と一般の構築は未評価。,coverage-ai-ml.md,122,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:27,AI,AI-ML,トピック,Non-core,27,グラフィカルモデル,検証済み,有向の条件付き確率の積と無向の隣接因子、分離を比較,coverage-ai-ml.md,122,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28,AI,AI-ML,トピック,Non-core,28,アンサンブル,部分,依頼496で多数決、942で復元抽出と特徴候補、943で逐次的なブースティングの固定例。一般的な設計は未対応,coverage-ai-ml.md,123,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:28a,AI,AI-ML,トピック,Non-core,28a,重み付き多数決,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,124,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28b,AI,AI-ML,トピック,Non-core,28b,ブースティング・バギング,検証済み,記録を木ごとに復元抽出する方法と、誤りに合わせて手本の重みを更新する逐次学習を実測値で比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,125,原典照合結果は監査記録参照

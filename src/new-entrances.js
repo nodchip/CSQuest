@@ -1,3 +1,4 @@
+import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
 import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
 import {WorkshopGaussianPrediction} from "./workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data.js";
 import {WorkshopMarginsAndKernels} from "./workshop-use-a-wider-margin-and-separate-cards-with-a-kernel.js";
@@ -10785,6 +10786,15 @@ export const newEntrances={
    {...scenario("二つの印があったとき、Aの見込みはいくつですか？",WorkshopNaiveBayesOdds.posterior.choices,[WorkshopNaiveBayesOdds.posterior.answer],"二つの手掛かりから荷の係を推定する"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-posterior"},
    {...scenario("事前の見込みと印の持つ証拠を、対数でどう組み合わせますか？",WorkshopNaiveBayesOdds.odds.choices,[WorkshopNaiveBayesOdds.odds.answer],"得点にする方法を比べる"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-odds"},
    {...scenario("事前の割合が変わるとどうなり、どんな順で札を生成できますか？",WorkshopNaiveBayesOdds.generate.choices,[WorkshopNaiveBayesOdds.generate.answer],"係が違う日にこの模型を使う"),operationTrial:"fpl-workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class-generate"},
+  ]},
+ 'workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types':{region:'workshop',title:"観測を結ぶ見えない条件を図から推定した",goal:"条件と観測の関係で雨の見込みを計算し、向きのない図との使い分けを確かめてください。",person:'lira',
+  endingAlt:"見えない雨と二つの手掛かりを糸でつなぎ、原因役の札を読む工房の係",
+  intro:"工房の窓が曇り、地面も濡れました。二つには共通の原因がありそうです。別の掲示では、原因を決めずに隣の相性だけを表します。",
+  lesson:"グラフィカルモデルは、どんな変数が直接結びつくかを図にします。有向のベイズネットでは親に条件を付けた確率を使い、無向の模型は隣どうしの因子から全体の確率を表せます。",
+  scenarios:[
+   {...scenario("雨と二つの観測をどんな向きでつなぎますか？",WorkshopGraphicalInference.directed.choices,[WorkshopGraphicalInference.directed.answer],"雨が二つの観測へ影響する"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-directed"},
+   {...scenario("両方を観測した後の雨の見込みはどれですか？",WorkshopGraphicalInference.inference.choices,[WorkshopGraphicalInference.inference.answer],"濡れた地面と曇った窓の両方を見た"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-inference"},
+   {...scenario("因果の向きなしで隣同士を結ぶと、何が分かりますか？",WorkshopGraphicalInference.undirected.choices,[WorkshopGraphicalInference.undirected.answer],"隣の掲示と絵の色が似る関係を表す"),operationTrial:"fpl-workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-undirected"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
