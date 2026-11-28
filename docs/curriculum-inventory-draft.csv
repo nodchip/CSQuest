@@ -2592,7 +2592,7 @@ OS-Virtualization:トピック:KA Core:1,OS,OS-Virtualization,トピック,KA Co
 OS-Virtualization:トピック:KA Core:2,OS,OS-Virtualization,トピック,KA Core,2,高度なページングと仮想メモリ,検証済み,二段階で番地と許可を確認し、ゲストのページ表と実機側の対応、TLBの再利用を扱う。,coverage-os-virtualization.md,10,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:3,OS,OS-Virtualization,トピック,KA Core,3,仮想ファイルシステムと仮想装置,検証済み,ゲストのブロック装置やネットワーク機能、VFSの共通操作と、実機で処理する装置やファイルの対応を比較する。,coverage-os-virtualization.md,11,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:4,OS,OS-Virtualization,トピック,KA Core,4,コンテナと仮想機械の比較,検証済み,ホストカーネルを共有するコンテナと別のカーネルを用意する仮想機械を、互換性と保守、資源の配分で選ぶ。,coverage-os-virtualization.md,12,原典照合結果は監査記録参照
-OS-Virtualization:トピック:KA Core:5,OS,OS-Virtualization,トピック,KA Core,5,スラッシングと再帰的仮想化の要件の例,部分,137で頁の枠数と読込み回数を比較。実時間のスラッシングや Popek–Goldberg の再帰的仮想化の要件は未評価。両者を同じ概念とは扱わない。,coverage-os-virtualization.md,13,原典照合結果は監査記録参照
+OS-Virtualization:トピック:KA Core:5,OS,OS-Virtualization,トピック,KA Core,5,スラッシングと再帰的仮想化の要件の例,検証済み,ページの参照に必要な枠不足と、Popek–Goldbergの仮想化の三要件・命令に関する十分条件と再帰の条件を別に扱う。,coverage-os-virtualization.md,13,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:6,OS,OS-Virtualization,トピック,Non-core,6,ハードウェア・ソフトウェア、OS、サーバー、サービス、ネットワークの仮想化,部分,135でコンテナと VM、751で仮想ブロック装置を比較。サーバー、サービス、ネットワーク等の全般は未評価。,coverage-os-virtualization.md,14,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:7,OS,OS-Virtualization,トピック,Non-core,7,移植可能な仮想化、エミュレーションと隔離,部分,755で異なる符の読み替えと隣へのアクセス制限を別々に比較。実際の互換性や移植は未評価。,coverage-os-virtualization.md,15,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:8,OS,OS-Virtualization,トピック,Non-core,8,仮想化の費用,部分,135で固定された資源分配と未使用分を比較。仮想化そのもののオーバーヘッドや実測は未評価。,coverage-os-virtualization.md,16,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
@@ -6626,6 +6627,16 @@ export const newEntrances={
    {...scenario("ゲストが書くことを許したページでも、どこで止まる場合がありますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.answer],"二段階の許可をそれぞれ調べます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-rights"},
    {...scenario("同じ仮想の装置に見える場合、実機では何が仕事を受け持ちますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.answer],"ゲストに見せる操作と、実機が使うものを分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-devices"},
    {...scenario("CPUや共有のキューが支えると、どの仕事を減らせますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.answer],"そのまま進める操作と、管理が必要な操作を分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-hardware"},
+  ]},
+ 'workshop-make-a-workroom-inside-a-workroom':{region:'workshop',title:"工房の中にも工房を作り、その仕事に使う記憶を用意する",goal:"ゲストの中にまたゲストを作る条件と、記憶不足の問題を分けよう。",person:'lira',
+  endingAlt:"大きな工房の中で、仲間が小さな工房の機械と、その仕事に必要な三枚の台帳を用意している。",
+  intro:"工房の中に小さな工房を作って、その中でも道具を動かしたいと頼まれました。内側の工房に使える機能を伝えながら、いつも使う台帳を手元に置けるか確かめます。",
+  lesson:"仮想化の古典的な要件では、実機に近い振る舞い、管理側による資源の制御、効率を考えます。ゲストの中でさらに仮想機械を動かすには、仮想化に要る仕組みを内側へ用意します。ページの入替えが多く仕事が進まないスラッシングは、記憶の割当てなどの問題です。",
+  scenarios:[
+   {...scenario("二つの工房が三ページずつ使うとき、枠を何個ずつ渡すと使い直せますか？",workshopMakeAWorkroomInsideAWorkroomTrials.pressure.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.pressure.answer],"二枠と三枠で、使いたいページの取寄せが何回起こるか見ます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-pressure"},
+   {...scenario("仮想化して動かす機械について、どんなことを満たす必要がありますか？",workshopMakeAWorkroomInsideAWorkroomTrials.properties.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.properties.answer],"見える振る舞い、管理できる範囲、時間の使い方を分けます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-properties"},
+   {...scenario("普通の計算と、記憶を割り当てる命令は、同じように実行できますか？",workshopMakeAWorkroomInsideAWorkroomTrials.instructions.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.instructions.answer],"直接進められる操作と、管理側へ通すべき操作を調べます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-instructions"},
+   {...scenario("内側にも工房を作ることと、ページを何度も入れ替えることは同じ問題ですか？",workshopMakeAWorkroomInsideAWorkroomTrials.nested.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.nested.answer],"内側が使う機能と、その仕事が使う記憶を区別します。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-nested"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

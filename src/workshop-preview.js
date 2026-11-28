@@ -1,3 +1,4 @@
+import {workshopMakeAWorkroomInsideAWorkroomTrials} from "./workshop-make-a-workroom-inside-a-workroom.js";
 import {workshopAlignTwoMapsBeforeOpeningABoxTrials} from "./workshop-align-two-maps-before-opening-a-box.js";
 import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
@@ -5296,6 +5297,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-a-workroom-inside-a-workroom-pressure":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"二つの配分でページの取寄せを比べる",success:"仕事を進めるために必要な枠の数を確かめました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.pressure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-workroom-inside-a-workroom-properties":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"仮想化の三つの要件を選ぶ",success:"実機と似た使い方と、資源を守る条件を確認しました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.properties.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-workroom-inside-a-workroom-instructions":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"古典的な仮想化の命令の条件を選ぶ",success:"管理側へ渡す役割を整理しました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.instructions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-workroom-inside-a-workroom-nested":{button:'workshop-make-a-workroom-inside-a-workroom-trial',label:"再帰的仮想化と記憶不足を分ける",success:"仮想化を重ねる条件と、仕事が進む条件を確認しました。",run:workshopMakeAWorkroomInsideAWorkroomTrials.nested.run,draw:drawNoticeLogicTable},
  "fpl-workshop-align-two-maps-before-opening-a-box-address":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"二段階で求めた番地を照合する",success:"同じ仮想番地を別の物理枠へつなげました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.address.run,draw:drawNoticeLogicTable},
  "fpl-workshop-align-two-maps-before-opening-a-box-rights":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"書込みを決める二つの条件を確認する",success:"二つの管理の範囲を分けました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.run,draw:drawNoticeLogicTable},
  "fpl-workshop-align-two-maps-before-opening-a-box-devices":{button:'workshop-align-two-maps-before-opening-a-box-trial',label:"仮想の装置と実機の関係を選ぶ",success:"使っている装置の見え方を区別しました。",run:workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.run,draw:drawNoticeLogicTable},
