@@ -1,3 +1,4 @@
+import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
 import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
@@ -14022,6 +14023,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("修正が必要かを確かめるため、最初に見るものは何ですか？",ferryDependencyLifecycle.observe.choices,[ferryDependencyLifecycle.observe.answer],"部品が使われている場所"),operationTrial:"fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-observe"},
    {...scenario("正式な新しい版を用意しました。入れたら何を確認しますか？",ferryDependencyLifecycle.review.choices,[ferryDependencyLifecycle.review.answer],"更新の記録"),operationTrial:"fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-review"},
+  ]},
+ 'workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk':{region:'workshop',title:"点検報告から異常の種類を見分け、影響を受けた掲示を戻そう",goal:"被害を抑えながら、所見を分類し、確認した写しから復旧する順を選びます。",person:'lira',
+  endingAlt:"港の工房に、帳面や掲示の道具が普段と違うという報告が届きました。元の状態を保全した記録と、担当者が確認した写しがあります。",
+  intro:"港の工房に、帳面や掲示の道具が普段と違うという報告が届きました。元の状態を保全した記録と、担当者が確認した写しがあります。",
+  lesson:"マルウェアは広がり方、見せかけ、被害の種類から考えます。影響を受けた場所を切り分け、必要な観測を保全し、正常と確認した構成へ戻します。",
+  scenarios:[
+   {...scenario("報告を分類するとき、どの見方が合っていますか？",defensiveMalwareTriage.observe.choices,[defensiveMalwareTriage.observe.answer],"点検係がすでに観測した特徴"),operationTrial:"fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-observe"},
+   {...scenario("掲示が影響を受けたことが分かりました。どう戻しますか？",defensiveMalwareTriage.review.choices,[defensiveMalwareTriage.review.answer],"復旧の順"),operationTrial:"fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

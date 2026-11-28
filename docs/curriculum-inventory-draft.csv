@@ -3108,7 +3108,7 @@ SEC-Coding:トピック:KA Core:10,SEC,SEC-Coding,トピック,KA Core,10,防御
 SEC-Coding:トピック:KA Core:11,SEC,SEC-Coding,トピック,KA Core,11,AI によるマルウェア検知,検証済み,合成済みの特徴・ラベルとしきい値で、見逃し・適合率・確認件数を比較し、別期間の評価を選ぶ,coverage-sec-coding.md,19,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:12,SEC,SEC-Coding,トピック,KA Core,12,ランサムウェアの作成・予防・軽減,検証済み,予防の更新と権限、影響の隔離、保護した写しの復元を判断。作成は代替評価に含めない,coverage-sec-coding.md,20,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:13,SEC,SEC-Coding,トピック,KA Core,13,外部コンポーネントの安全な利用,検証済み,直接・間接の依存、証明と信頼できる配布の確認、版の追跡を選ぶ,coverage-sec-coding.md,21,原典照合結果は監査記録参照
-SEC-Coding:トピック:KA Core:14,SEC,SEC-Coding,トピック,KA Core,14,マルウェアの種類・解析・防御,部分,985でウイルス・ワーム・トロイの木馬の模型と実行・経路の遮断を比較。実物の解析や防御は未評価。,coverage-sec-coding.md,22,原典照合結果は監査記録参照
+SEC-Coding:トピック:KA Core:14,SEC,SEC-Coding,トピック,KA Core,14,マルウェアの種類・解析・防御,検証済み,ウイルス・ワーム・トロイの木馬と目的の違い、隔離・証拠保全・復旧を分類。作成は代替評価に含めない,coverage-sec-coding.md,22,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:15,SEC,SEC-Coding,トピック,KA Core,15,試験・検証・妥当性確認による保証,部分,349で固定の変異入力、657で静的規則と試験の見逃し。実ツールや一般の保証は未評価。,coverage-sec-coding.md,23,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:16,SEC,SEC-Coding,トピック,KA Core,16,静的・動的解析,部分,657で固定の警告と実行試験を比較し、1095で実行されたメモリの不正読取りの検出と修理後の再試験を操作。実際の解析ツールは未評価。,coverage-sec-coding.md,24,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:17,SEC,SEC-Coding,トピック,KA Core,17,安全なコンパイラとコード生成,部分,789で限定した翻訳の意味保存を比較。コンパイラ全体の安全性は未評価。,coverage-sec-coding.md,25,原典照合結果は監査記録参照
@@ -3120,13 +3120,13 @@ SEC-Coding:学習成果:CS Core:5,SEC,SEC-Coding,学習成果,CS Core,5,領域�
 SEC-Coding:学習成果:CS Core:6,SEC,SEC-Coding,学習成果,CS Core,6,競合を評価し悪用を防ぐ,ゲーム内の代替評価を検証済み,同じ空き表示を読んだ正当な二件について、一つの原子的更新と結果を照合,coverage-sec-coding.md,36,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:7,SEC,SEC-Coding,学習成果,CS Core,7,SQL インジェクションを評価・防止,ゲーム内の代替評価を検証済み,SQLite のプリペアド文で、アポストロフィを含む通常名が一致し、他の行や件数が変わらない結果を照合,coverage-sec-coding.md,37,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:8,SEC,SEC-Coding,学習成果,CS Core,8,XSS を評価・防止,ゲーム内の代替評価を検証済み,通常の文字に記号が含まれても文書の構造を変えず、承認されたリンク先を示す構成を選択,coverage-sec-coding.md,38,原典照合結果は監査記録参照
-SEC-Coding:学習成果:KA Core:9,SEC,SEC-Coding,学習成果,KA Core,9,マルウェアの種類を説明,部分,985で３種類の固定模型の特徴を比較。実物や自由な説明は評価しない。,coverage-sec-coding.md,39,原典照合結果は監査記録参照
+SEC-Coding:学習成果:KA Core:9,SEC,SEC-Coding,学習成果,KA Core,9,マルウェアの種類を説明,ゲーム内の代替評価を検証済み,観測済みの報告から広がり方、見え方、行うことの特徴を対応づける,coverage-sec-coding.md,39,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:10,SEC,SEC-Coding,学習成果,KA Core,10,入力処理の誤りを検査するプログラムを構築,部分,349・657で限定された入力・検査を操作。全誤りの検査やプログラム作成は未評価。,coverage-sec-coding.md,40,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:11,SEC,SEC-Coding,学習成果,KA Core,11,外部コードの利用上のリスクと適切な利用,ゲーム内の代替評価を検証済み,外部の部品に従う入力・権限・版の契約を分け、出所と依存を照合,coverage-sec-coding.md,41,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:12,SEC,SEC-Coding,学習成果,KA Core,12,脆弱性修正の更新とライフサイクル,ゲーム内の代替評価を検証済み,版の棚卸し、更新の優先、試験、展開確認、準備した復旧を選ぶ,coverage-sec-coding.md,42,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:13,SEC,SEC-Coding,学習成果,KA Core,13,不正な情報フローを防ぐシステムを構築,ゲーム内の代替評価を検証済み,公開する状態と時刻を選び、有限の観測から個人の支援の有無を確定できない構成を選ぶ,coverage-sec-coding.md,43,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:14,SEC,SEC-Coding,学習成果,KA Core,14,静的・動的ツールで欠陥を特定,部分,657で固定された規則と試験を操作。実ツールの利用は未評価。,coverage-sec-coding.md,44,原典照合結果は監査記録参照
-SEC-Coding:学習成果:KA Core:15,SEC,SEC-Coding,学習成果,KA Core,15,マルウェアを評価・除去,部分,1155で感染状態の調査、隔離、記録保全、影響を受けた塔の作り直しと復元後の確認を操作する代替体験。実物の解析・除去は未評価。,coverage-sec-coding.md,45,原典照合結果は監査記録参照
+SEC-Coding:学習成果:KA Core:15,SEC,SEC-Coding,学習成果,KA Core,15,マルウェアを評価・除去,ゲーム内の代替評価を検証済み,記録を確認して隔離し、正常と確認した状態へ復元する選択を行う,coverage-sec-coding.md,45,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:16,SEC,SEC-Coding,学習成果,KA Core,16,ランサムウェアの予防策を実装,ゲーム内の代替評価を検証済み,更新・権限の分離と定期の復元点検を組み、確認済みの写しからの復旧を選ぶ,coverage-sec-coding.md,46,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:1,SEC,SEC-Crypto,トピック,CS Core,1,アルゴリズム・応用・数学の観点の違い,部分,1032で小さい RSA の逆元、変換手順、公開鍵と受取人の対応を比較。一般の暗号や自由な説明は未評価。,coverage-sec-crypto.md,9,原典照合結果は監査記録参照
 SEC-Crypto:トピック:CS Core:2,SEC,SEC-Crypto,トピック,CS Core,2,合同算術・整数論・確率・線形代数・有限体・計算量等,部分,405・599で合同と因数、611・613で小さい有限体の固定例。数学的基礎の全範囲は未評価。,coverage-sec-crypto.md,10,原典照合結果は監査記録参照
