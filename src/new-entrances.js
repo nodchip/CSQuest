@@ -1,3 +1,4 @@
+import {semverAndTrunkBasedRefactoringPolicy} from "./workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk.js";
 import {technicalDebtChangeCostComparison} from "./workshop-decide-when-repeated-change-costs-justify-a-small-refactor.js";
 import {ideSymbolRenameAndStaticDiagnostics} from "./workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics.js";
 import {extractSharedRuleWithoutChangingPublicBehavior} from "./workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results.js";
@@ -13563,6 +13564,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("６回変える場合、二つの費用をどんな前提で比べますか？",technicalDebtChangeCostComparison.observe.choices,[technicalDebtChangeCostComparison.observe.answer],"架空の工数の違い"),operationTrial:"fpl-workshop-decide-when-repeated-change-costs-justify-a-small-refactor-observe"},
    {...scenario("時間の見積もり以外に、整理するかを何から判断しますか？",technicalDebtChangeCostComparison.review.choices,[technicalDebtChangeCostComparison.review.answer],"整理を判断する別の条件"),operationTrial:"fpl-workshop-decide-when-repeated-change-costs-justify-a-small-refactor-review"},
+  ]},
+ 'workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk':{region:'workshop',title:"互換性に合う版を選び、小さな変更を本流で確認しよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"工房の道具は安定版1.4.2を使います。修正、追加、使い方を変える変更を区別し、作業を長く分けない方法を選びます。",
+  intro:"工房の道具は安定版1.4.2を使います。修正、追加、使い方を変える変更を区別し、作業を長く分けない方法を選びます。",
+  lesson:"SemVerでは公開した契約への影響から、安定版の修正、互換な追加と互換を壊す変更を区別します。0.xや事前公開の約束も確かめます。トランクベース開発では小さな変更を頻繁に統合し、共有の検査結果を確認します。",
+  scenarios:[
+   {...scenario("安定版を使う窓口の３つの変更を、どの版にしますか？",semverAndTrunkBasedRefactoringPolicy.observe.choices,[semverAndTrunkBasedRefactoringPolicy.observe.answer],"安定版1.4.2からの変更例"),operationTrial:"fpl-workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk-observe"},
+   {...scenario("普段の統合とまだ安定していない版をどう扱いますか？",semverAndTrunkBasedRefactoringPolicy.review.choices,[semverAndTrunkBasedRefactoringPolicy.review.answer],"本流とまだ安定していない版"),operationTrial:"fpl-workshop-choose-semantic-versions-and-integrate-small-changes-on-the-trunk-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
