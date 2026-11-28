@@ -1,3 +1,4 @@
+import {interviewAndNeedsAssessment} from "./workshop-choose-interviews-observation-or-surveys-for-three-different-questions.js";
 import {formativePrototypeCycle} from "./workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change.js";
 import {travelerAndDesignerNeeds} from "./workshop-learn-what-travelers-need-before-replacing-their-route-notices.js";
 import {graphicsContributorsCatalogue} from "./workshop-match-three-graphics-contributions-to-the-original-work-that-records-them.js";
@@ -12049,6 +12050,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作り途中で見つけた問題をどう調べ、変えた案をどう試しますか？",formativePrototypeCycle.early.choices,[formativePrototypeCycle.early.answer],"案内の試作で、客に「次の便を調べて道を選ぶ」と頼む"),operationTrial:"fpl-workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change-early"},
    {...scenario("調査をプロジェクトのどこに入れて、何を残しますか？",formativePrototypeCycle.loop.choices,[formativePrototypeCycle.loop.answer],"調査と設計を同じ計画に入れる"),operationTrial:"fpl-workshop-observe-an-early-prototype-and-repeat-the-design-after-a-change-loop"},
+  ]},
+ 'workshop-choose-interviews-observation-or-surveys-for-three-different-questions':{region:'workshop',title:"旅人に理由を聞き、知りたいことに合う調べ方を選ぼう",goal:"面接の質問を選び、理由・現場・割合に合わせて調べる方法を選びます。",person:'lira',
+  endingAlt:"旅人が便を探した出来事を話し、面接の記録を取る工房",
+  intro:"案内が読めなかった理由を探します。何が起きたか詳しく聞くことと、経験した人の割合を知ることでは、調べ方が違います。",
+  lesson:"面接では普段や最近の行動を具体的に聞き、答えを誘導しないようにします。現場の観察では道具や人と一緒に起きる行動を確かめ、質問紙は適切に選んだ人々で経験の分布を調べます。複数の根拠から、望んでいる結果と設計の条件を整理します。",
+  scenarios:[
+   {...scenario("旅人が最後に困った出来事を聞くなら、どの質問を使いますか？",interviewAndNeedsAssessment.interview.choices,[interviewAndNeedsAssessment.interview.answer],"旅行で困った時の様子を聞く"),operationTrial:"fpl-workshop-choose-interviews-observation-or-surveys-for-three-different-questions-interview"},
+   {...scenario("理由と現場、同じ経験をした人の割合には、それぞれ何を使いますか？",interviewAndNeedsAssessment.compare.choices,[interviewAndNeedsAssessment.compare.answer],"案内を調べる三つの問い"),operationTrial:"fpl-workshop-choose-interviews-observation-or-surveys-for-three-different-questions-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2108,14 +2108,14 @@ HCI-User:トピック:CS Core:1,HCI,HCI-User,トピック,CS Core,1,利用者中
 HCI-User:トピック:CS Core:1a,HCI,HCI-User,トピック,CS Core,1a,設計者自身と利用者の違い,検証済み,設計者だけで使った条件と、通信・時刻・荷物が異なる利用場面を照合する,coverage-hci-user.md,10,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1b,HCI,HCI-User,トピック,CS Core,1b,利用者のニーズ発見,検証済み,利用者の目的と観察された障壁を区別し、実際の場面に文脈を置いて判断する,coverage-hci-user.md,11,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1c,HCI,HCI-User,トピック,CS Core,1c,形成的な調査,検証済み,初期の案と途中の試作を観察し、作り直しと比較に使う,coverage-hci-user.md,12,原典照合結果は監査記録参照
-HCI-User:トピック:CS Core:1d,HCI,HCI-User,トピック,CS Core,1d,面接,部分,188で経験を詳しく知る方法として選択。実面接は行わない。,coverage-hci-user.md,13,原典照合結果は監査記録参照
+HCI-User:トピック:CS Core:1d,HCI,HCI-User,トピック,CS Core,1d,面接,検証済み,最近の事例、誘導を避けた質問、行動と理由、記録への合意を選ぶ,coverage-hci-user.md,13,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1e,HCI,HCI-User,トピック,CS Core,1e,質問紙調査,部分,960で質問文の誘導・二重質問・選択肢と、２種類の招待・無回答を比較。実際の調査設計・実施と一般化は未評価。,coverage-hci-user.md,14,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1f,HCI,HCI-User,トピック,CS Core,1f,ユーザビリティ試験,部分,188で時刻探しの試作品の試用を選択。実際の参加者による試験は未評価。,coverage-hci-user.md,15,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2,HCI,HCI-User,トピック,KA Core,2,利用者中心の設計手法,部分,人物像・利用者物語・関係者との協働などは子を参照。チーム形態による参加の障壁は固定例に限る。,coverage-hci-user.md,16,原典照合結果は監査記録参照・親子重複候補
 HCI-User:トピック:KA Core:2a,HCI,HCI-User,トピック,KA Core,2a,ペルソナとその広がり,部分,961で架空の発言から仮の人物像を組み立て、推測と代表性の限界を確認。実際の調査に基づく複数の人物像は未評価。,coverage-hci-user.md,17,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2b,HCI,HCI-User,トピック,KA Core,2b,利用者物語と収集方法,部分,87で２つの固定事情から立場・望み・理由を組み立てる。実際の収集・自由な作成は未評価。,coverage-hci-user.md,18,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2c,HCI,HCI-User,トピック,KA Core,2c,共感マップ,部分,961で架空の発言、行動、本人が語った気持ちと要確認の推測を整理。実際の調査・自由な作成は未評価。,coverage-hci-user.md,19,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:2d,HCI,HCI-User,トピック,KA Core,2d,ニーズの把握と要求収集,部分,87・188で架空の声と要求、３方法を扱う。実際の調査と分析は未評価。,coverage-hci-user.md,20,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:2d,HCI,HCI-User,トピック,KA Core,2d,ニーズの把握と要求収集,検証済み,面接、質問紙、現場での観察や聞き取りを必要な根拠と対応づける,coverage-hci-user.md,20,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2e,HCI,HCI-User,トピック,KA Core,2e,ジャーニーマップ,部分,961で架空の移動・通信断・紙の確認を順に並べ、改善案を選択。実際の調査・複数経路・自由な作成は未評価。,coverage-hci-user.md,21,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2f,HCI,HCI-User,トピック,KA Core,2f,設計の評価,部分,60・188で架空の評価記録と場面確認を操作。実際の利用者評価は未評価。,coverage-hci-user.md,22,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:2g,HCI,HCI-User,トピック,KA Core,2g,チームで関係者と関わる,部分,650で架空の技師・伝令・通行者の事情と担当を整理。実際のチームや関係者との対話は未評価。,coverage-hci-user.md,23,原典照合結果は監査記録参照
@@ -2147,7 +2147,7 @@ HCI-User:学習成果:KA Core:4,HCI,HCI-User,学習成果,KA Core,4,共感と評
 HCI-User:学習成果:KA Core:5,HCI,HCI-User,学習成果,KA Core,5,利用者とニーズの分析・記録,部分,188で架空の声と要求を選択。実際の分析・記録は未評価。,coverage-hci-user.md,54,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:6,HCI,HCI-User,学習成果,KA Core,6,ニーズ分析から利用者物語を作成,部分,87で２つの固定事情に合う立場・望み・理由を選択。実際の分析・自由な作成は未評価。,coverage-hci-user.md,55,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,部分,22で３条件に合わせて案内板を改善。実際の集団への再設計は未評価。,coverage-hci-user.md,56,原典照合結果は監査記録参照
-HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,部分,188で面接・現場観察・試用、960で質問票の文面と招待方法を比較。実際の調査と一般の方法選択は未評価。,coverage-hci-user.md,57,原典照合結果は監査記録参照
+HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,ゲーム内の代替評価を検証済み,理由、現場、割合を調べる方法を比較し、複数の根拠を使う案を選ぶ,coverage-hci-user.md,57,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・非技術の要素の有用性を考察,部分,188で紙と手作業の更新を扱う。実運用や他の選択肢は未評価。,coverage-hci-user.md,58,原典照合結果は監査記録参照
 HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,部分,188で旅人と維持担当の事情を確認。実際の複数利用者システムは未評価。,coverage-hci-user.md,59,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:1,MSF,MSF-Calculus,トピック,KA Core,1,数列・級数・極限,検証済み,二つの数列、数列と関数の極限、部分和の収束と発散、比の極限を操作で比較。,coverage-msf-calculus.md,9,原典照合結果は監査記録参照
