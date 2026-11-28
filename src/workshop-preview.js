@@ -1,3 +1,4 @@
+import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
@@ -5544,6 +5545,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"集合で枝を同時に追うことで、NFAとDFAは同じ言語を受理します。",run:machineNondeterminismCases.finite.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"中央を仮定する枝のうち、逆順が最後まで合うものがあれば受理します。",run:machineNondeterminismCases.stack.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-bounded":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"計算できるかどうかと、同じ領域上限に収まるかを分けます。",run:machineNondeterminismCases.bounded.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-turing":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"幅を広げながら全枝を公平に追うと、受理する有限の道に到達します。",run:machineNondeterminismCases.turing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-the-instructions-on-the-reading-bench-oneMove":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"今の状態と読んだ0から、最初の規則を見つけて適用します。",run:universalTapeRuleCases.oneMove.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-the-instructions-on-the-reading-bench-twoTapes":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"二つの帯の中身と読取り位置を符号化すれば、それぞれの操作を順にまねられます。",run:universalTapeRuleCases.twoTapes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-the-instructions-on-the-reading-bench-changeTable":{button:'workshop-put-the-instructions-on-the-reading-bench-trial',label:"この判断を試す",success:"別の規則を使うときも、読み手自身は規則を引くという同じ手順を使います。",run:universalTapeRuleCases.changeTable.run,draw:drawNoticeLogicTable},

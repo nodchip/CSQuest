@@ -1,3 +1,4 @@
+import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
 import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
@@ -9211,6 +9212,16 @@ export const newEntrances={
    {...scenario("反転する規則表を入れたら、01に対する最初の操作は何ですか？",universalTapeRuleCases.oneMove.choices,[universalTapeRuleCases.oneMove.answer],"帯に載せる規則表と入力を交換できる読取り機"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-oneMove"},
    {...scenario("二つの帯を一つでまねると、記録と実行時間について何が変わりますか？",universalTapeRuleCases.twoTapes.choices,[universalTapeRuleCases.twoTapes.answer],"二つの帯を一つで表すときの記録"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-twoTapes"},
    {...scenario("同じ読取り機が複数の手順をまねられる理由は何ですか？",universalTapeRuleCases.changeTable.choices,[universalTapeRuleCases.changeTable.answer],"同じ読取り機で、別の規則表を動かす"),operationTrial:"fpl-workshop-put-the-instructions-on-the-reading-bench-changeTable"},
+  ]},
+ 'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory':{region:'workshop',title:"枝分かれしても答えにたどり着ける方法が分かりました",goal:"四種類の機械で、道を一つに決める場合と分岐を認める場合の違いを確かめましょう。",person:'lira',
+  endingAlt:"果樹園で案内人と見習いが、いくつかに分かれる小道を地図で確かめています。",
+  intro:"規則に合う道が一つでもあるときに札を通す機械を考えます。有限の状態、山札、長さを制限した帯、広げられる帯で、道を試せる範囲を比べます。",
+  lesson:"枝の選び方が変わっても同じ言語を扱える場合と、受理できる範囲が広がる場合があります。どんな記憶が使えるかと、動作をまねる費用を分けて考えます。",
+  scenarios:[
+   {...scenario("NFAで複数の行き先が見つかったとき、対応するDFAは何を記録しますか？",machineNondeterminismCases.finite.choices,[machineNondeterminismCases.finite.answer],"同じ印を見て二つに分かれる門"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite"},
+   {...scenario("区切りのない列とその逆順の連結を判定するとき、山札の枝分かれは何に役立ちますか？",machineNondeterminismCases.stack.choices,[machineNondeterminismCases.stack.answer],"荷物の順と逆順が続く列で、山札の使い方を切り替える"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack"},
+   {...scenario("線形の領域を使う非決定性機械を二次の領域でまねられるとき、何が言えますか？",machineNondeterminismCases.bounded.choices,[machineNondeterminismCases.bounded.answer],"入力の長さに制限した帯で別の道を試す"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-bounded"},
+   {...scenario("最初の枝が止まらず、別の枝で受理する機械をどうまねますか？",machineNondeterminismCases.turing.choices,[machineNondeterminismCases.turing.answer],"広げられる帯で、止まらない道も含めて模倣する"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-turing"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
