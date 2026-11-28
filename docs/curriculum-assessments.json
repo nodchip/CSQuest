@@ -647,29 +647,33 @@
       }
     },
     "SPD-Mobile:トピック:KA Core:3a": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
-      "row_sha256": "14a86d27d0abd0221a97b7c366bf79f412d32b3aef70d59b66c31b91c09eaa82",
+      "row_sha256": "f27ca895584a7e66b3d0a673dde77aae07825820aaedcfec1d6c8366ee47f608",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
-        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef"
+        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef",
+        "src/workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js": "991ad3cb64bf6461cd32b4696e688caa72fc2a34fbd02f5124720ecac8253ce5",
+        "tests/workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.test.js": "680d6d6f9338126f96aeed0a2ee4bef6940da128e2bbde0fe903583fa6969d0b"
       }
     },
     "SPD-Mobile:トピック:KA Core:3c": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
-      "row_sha256": "64e128be5aeed6976bf82476346acefc5bc494dd50c673fb38394a2271528c8c",
+      "row_sha256": "a4b9a8f80cac509262fbca2e845a90d9f6c232888d85741e43f4f4fde3a1c4d0",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
-        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef"
+        "tests/mobile-location-api.test.js": "8dea1c7ffaa092706bc349c914debce85ed68c679f6f081ae0aaf84f8f1a53ef",
+        "src/workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js": "991ad3cb64bf6461cd32b4696e688caa72fc2a34fbd02f5124720ecac8253ce5",
+        "tests/workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.test.js": "680d6d6f9338126f96aeed0a2ee4bef6940da128e2bbde0fe903583fa6969d0b"
       }
     },
     "SPD-Mobile:学習成果:KA Core:2": {

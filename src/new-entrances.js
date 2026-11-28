@@ -1,3 +1,4 @@
+import {mobileApiNetworkConstraints} from "./workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection.js";
 import {mobileUiAndSecurityLimits} from "./workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions.js";
 import {mobileLanguagesAndToolchains} from "./workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js";
 import {relationalAndDocumentWays} from "./workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service.js";
@@ -14593,6 +14594,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("文字を大きくした狭い画面で、旅人が先に使うものをどう置きますか？",mobileUiAndSecurityLimits.observe.choices,[mobileUiAndSecurityLimits.observe.answer],"画面の条件"),operationTrial:"fpl-workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions-observe"},
    {...scenario("近くの港だけを探したいとき、どの情報を使いますか？",mobileUiAndSecurityLimits.review.choices,[mobileUiAndSecurityLimits.review.answer],"許可と代替"),operationTrial:"fpl-workshop-keep-a-small-mobile-notice-usable-with-minimal-device-permissions-review"},
+  ]},
+ 'workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection':{region:'workshop',title:"通信が切れやすい場所でも、必要な分だけ時刻を取り出そう",goal:"APIの使う項目、読み出す量、失敗と再開の扱いを決めます。",person:'lira',
+  endingAlt:"端末では、選んだ港の時刻を十件ずつ読みます。旅人は移動するので、返事が遅れたり途中でつながらなくなったりします。",
+  intro:"端末では、選んだ港の時刻を十件ずつ読みます。旅人は移動するので、返事が遅れたり途中でつながらなくなったりします。",
+  lesson:"モバイルの API は、必要なデータを小さく取得し、成功・失敗、回線断、応答がない状態を区別します。再送する操作は、同じ予約が二度できない条件も確かめます。",
+  scenarios:[
+   {...scenario("最初の10件と、その続きが必要なときにどう頼みますか？",mobileApiNetworkConstraints.observe.choices,[mobileApiNetworkConstraints.observe.answer],"必要な時刻と応答"),operationTrial:"fpl-workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-observe"},
+   {...scenario("時刻の読取りと、予約の返事が来ない場合をそれぞれどう扱いますか？",mobileApiNetworkConstraints.review.choices,[mobileApiNetworkConstraints.review.answer],"通信が途中で止まった時"),operationTrial:"fpl-workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

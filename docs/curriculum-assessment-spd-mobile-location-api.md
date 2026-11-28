@@ -9,3 +9,5 @@
 `tests/mobile-location-api.test.js` は許可・地区決定方法・手動地区・通信・窓口状態の全32組合せ、３条件の観察、圏外とエラー応答の区別、旧記録の復元を検査する。`tests/mobile-location.test.js` は元の位置設定の比較と復元を検査する。画面上の操作や元の依頼の達成後の記録保持は `src/app.js`、`src/mobile-location.js` と[進捗記録](progress.md)に記したローカル・公開版の確認を参照する。
 
 これらの追加課題は元の依頼の達成条件に含まれず、依頼達成だけで追加課題の完了や実機での開発能力を示すものではない。モデルの入力と結果は固定され、位置の誤差、サーバーの認証・保存、多様なエラー、情報保護の全体も評価しない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-request-a-bounded-page-of-ferry-times-and-handle-an-interrupted-mobile-connection-audit.md)を参照。
