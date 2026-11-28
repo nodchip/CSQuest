@@ -1,3 +1,4 @@
+import {measureFerryNoticeDesignQualityTradeoffs} from "./workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs.js";
 import {traceRequirementsToFerryDesignAndTests} from "./workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests.js";
 import {tripApiDataStructuresAndPersistentIndex} from "./workshop-choose-data-structures-and-a-storage-index-for-a-trip-api.js";
 import {designModelsForFerryReservations} from "./workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation.js";
@@ -13095,6 +13096,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("要件ごとに、設計と試験の根拠がそろっているかをどう判断しますか？",traceRequirementsToFerryDesignAndTests.observe.choices,[traceRequirementsToFerryDesignAndTests.observe.answer],"要件、設計と試験の対応"),operationTrial:"fpl-workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests-observe"},
    {...scenario("残っている試験と設計をどう補い、変更した版へつなげますか？",traceRequirementsToFerryDesignAndTests.review.choices,[traceRequirementsToFerryDesignAndTests.review.answer],"受け渡しまでにすること"),operationTrial:"fpl-workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests-review"},
+  ]},
+ 'workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs':{region:'workshop',title:"速い案内と、通信が止まっても代わりを読める案内を比べよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"案内の設計を二つ作りました。返信が来る時間、停止したときにどこまで使えるか、誤った古い案内を避けられるかを測ります。",
+  intro:"案内の設計を二つ作りました。返信が来る時間、停止したときにどこまで使えるか、誤った古い案内を避けられるかを測ります。",
+  lesson:"設計品質は処理時間、失敗や復旧、使える範囲、使いやすさなどの観点で分析します。同じ条件で試し、どちらかを良くしたときの費用と別の影響を記録して、用途に合う基準で選びます。",
+  scenarios:[
+   {...scenario("二つの案の時間と停止時の結果を、どの品質と結びつけて読みますか？",measureFerryNoticeDesignQualityTradeoffs.observe.choices,[measureFerryNoticeDesignQualityTradeoffs.observe.answer],"固定の五回の待ち時間（ミリ秒）"),operationTrial:"fpl-workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs-observe"},
+   {...scenario("設置する案を決める場合、どんな測定と利用の確認を行いますか？",measureFerryNoticeDesignQualityTradeoffs.review.choices,[measureFerryNoticeDesignQualityTradeoffs.review.answer],"設置前に調べる品質"),operationTrial:"fpl-workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
