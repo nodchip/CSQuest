@@ -29,8 +29,8 @@
 | 6 | Non-core | 複数モダリティのインターフェース | 検証済み | ポインターと発話の時刻・対象を結び付け、食い違いに対する確認と別の入力を選ぶ |
 | 7 | Non-core | 頭部装着型インターフェース | 未照合 | 脳と計算機、視線追跡、AR 眼鏡は子を参照。いずれも未照合。 |
 | 7a | Non-core | 脳と計算機のインターフェース | 検証済み | EEGと多電極アレイを使う研究例の観測範囲、雑音、固定課題での推定と確認を区別する |
-| 7b | Non-core | 視線追跡付きヘッドセット | 未照合 | 実機と追跡の対応は未確認。 |
-| 7c | Non-core | AR 眼鏡 | 未照合 | 端末の利用・設計は未確認。 |
+| 7b | Non-core | 視線追跡付きヘッドセット | 検証済み | 候補・確定・追跡消失を分け、見る動きと操作の意図を区別する |
+| 7c | Non-core | AR 眼鏡 | 検証済み | 位置合わせと表示の失効、光・視野、別の表示で同じ情報を取る条件を比較する |
 | 8 | Non-core | 自然言語インターフェース | 未照合 | 自然言語による対話の構築・評価は未確認。 |
 
 ## 例示学習成果
@@ -77,3 +77,5 @@
 操作、検証、評価の範囲は[指した場所と声で言ったことを照合しよう](workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together-audit.md)を参照。
 
 操作、検証、評価の範囲は[脳の信号から推定した選択を、本人にも確かめよう](workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal-audit.md)を参照。
+
+操作、検証、評価の範囲は[視線で候補を見つけ、眼鏡の目印が合っているか確かめよう](workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-audit.md)を参照。

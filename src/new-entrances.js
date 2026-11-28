@@ -1,3 +1,4 @@
+import {eyeTrackingAndArGlasses} from "./workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes.js";
 import {brainSignalAndIntent} from "./workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal.js";
 import {combineModalEvents} from "./workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together.js";
 import {hapticFeedbackDesign} from "./workshop-choose-which-kind-of-touch-feedback-fits-a-workshop-demo.js";
@@ -11701,6 +11702,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("外から計る脳波と、組織に近い所で観測する研究では、記録をどう読みますか？",brainSignalAndIntent.signal.choices,[brainSignalAndIntent.signal.answer],"ことばの札を選ぶ研究で、信号を観測した二つの方式"),operationTrial:"fpl-workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal-signal"},
    {...scenario("二つの札の値がほとんど同じのとき、選択と記録をどう扱いますか？",brainSignalAndIntent.confirm.choices,[brainSignalAndIntent.confirm.answer],"二つの札から一つを選ぶ模擬の記録"),operationTrial:"fpl-workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal-confirm"},
+  ]},
+ 'workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes':{region:'workshop',title:"視線で候補を見つけ、眼鏡の目印が合っているか確かめよう",goal:"見るだけの場合と確定操作を分け、戸との位置合わせがずれたときの表示を選びます。",person:'lira',
+  endingAlt:"視線で札を選ぶ展示と、戸に合うよう案内を表示する眼鏡",
+  intro:"工房は展示の札を視線で選び、現実の戸に目印を重ねます。視線や戸の位置が一時的に分からない場合もあります。",
+  lesson:"頭部装着型の装置は視線を測ったり、現実の景色に情報を重ねたりします。視線は候補を示す手がかりにできますが、操作を確定する条件は別に設けます。AR眼鏡では実物と表示の位置を合わせ、光や視野の条件、追跡が途切れた時の扱いを調べます。",
+  scenarios:[
+   {...scenario("来場者が札を一瞬見た場合、候補と選択の状態はどう変わりますか？",eyeTrackingAndArGlasses.gaze.choices,[eyeTrackingAndArGlasses.gaze.answer],"眼鏡は、来場者が見た札を強調する"),operationTrial:"fpl-workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-gaze"},
+   {...scenario("現実の戸との位置がずれた場合、重ねた目印をどう扱いますか？",eyeTrackingAndArGlasses.align.choices,[eyeTrackingAndArGlasses.align.answer],"現実の戸に案内を重ねた眼鏡を試す"),operationTrial:"fpl-workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-align"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
