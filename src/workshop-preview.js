@@ -1,3 +1,4 @@
+import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
 import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
@@ -5279,6 +5280,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-shelf-behind-the-storage-history":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"昔の装置から記録の置き方を調べる",success:"保存する仕組みに合う管理を考えられました。",run:workshopChooseTheShelfBehindTheStorageTrials.history.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-shelf-behind-the-storage-order":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"磁気とフラッシュで読む順番を比べる",success:"装置ごとの費用を比べました。",run:workshopChooseTheShelfBehindTheStorageTrials.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-shelf-behind-the-storage-flash":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"ページを書き換え、古い区画を空ける",success:"使う記録を残したまま空きを作れました。",run:workshopChooseTheShelfBehindTheStorageTrials.flash.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-shelf-behind-the-storage-virtual":{button:'workshop-choose-the-shelf-behind-the-storage-trial',label:"仮想の番地と元の区画を対応づける",success:"二つの仮想の保存先を分けられました。",run:workshopChooseTheShelfBehindTheStorageTrials.virtual.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-deliveries-moving-overlap":{button:'workshop-keep-the-deliveries-moving-trial',label:"受取りと仕上げが重なる時間を比べる",success:"二つの受け皿で仕事を重ねられました。",run:workshopKeepTheDeliveriesMovingTrials.overlap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-deliveries-moving-backpressure":{button:'workshop-keep-the-deliveries-moving-trial',label:"バッファと送る側への知らせを確認する",success:"送る速さを調整し、受け取った順を保てました。",run:workshopKeepTheDeliveriesMovingTrials.backpressure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-deliveries-moving-registers":{button:'workshop-keep-the-deliveries-moving-trial',label:"装置の番地の読み書きを分ける",success:"状態とデータを使う役割を確認しました。",run:workshopKeepTheDeliveriesMovingTrials.registers.run,draw:drawNoticeLogicTable},

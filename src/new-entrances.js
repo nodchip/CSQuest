@@ -1,3 +1,4 @@
+import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
 import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
 import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
@@ -6439,6 +6440,16 @@ export const newEntrances={
    {...scenario("装置用の番地では、どう仕事を始め、終わったかを知りますか？",workshopKeepTheDeliveriesMovingTrials.registers.choices,[workshopKeepTheDeliveriesMovingTrials.registers.answer],"制御、状態、データの役割を分けます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-registers"},
    {...scenario("CPUが一単位に1刻、DMAが準備と完了に計7刻を使うなら、どこでDMAを使いますか？",workshopKeepTheDeliveriesMovingTrials.dma.choices,[workshopKeepTheDeliveriesMovingTrials.dma.answer],"4単位と64単位で、CPUが使う時間を比べます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-dma"},
    {...scenario("装置が転送の途中で使っているバッファは、誰が使ってよいですか？",workshopKeepTheDeliveriesMovingTrials.policy.choices,[workshopKeepTheDeliveriesMovingTrials.policy.answer],"始める前と、完了を確認した後で使える人を区別します。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-policy"},
+  ]},
+ 'workshop-choose-the-shelf-behind-the-storage':{region:'workshop',title:"記録の種類に合わせ、どの棚のどこへ届くか調べる",goal:"磁気とフラッシュの違いを知り、二つの保存先を一つの装置に割り当てよう。",person:'lira',
+  endingAlt:"工房の仲間が古い回転装置と別々の記録箱を見比べ、四つの注文を順に揃えている。",
+  intro:"工房に昔の回転する記録台と、新しい記録箱が届きました。同じ順で記録を読むときでも、場所を探す時間が異なります。仲間に見せる棚の番号と、本当の記録場所も確かめましょう。",
+  lesson:"磁気ディスクでは、読み取り部が目的の位置に届くまでの時間がかかります。フラッシュを使うSSDでは、空きページへ書いて場所の対応を変え、まとめて消します。OSが一つの物理装置の別々の範囲を、複数の仮想装置として用意する場合があります。",
+  scenarios:[
+   {...scenario("磁気の装置とフラッシュの装置では、時間を使う理由がどう違いますか？",workshopChooseTheShelfBehindTheStorageTrials.history.choices,[workshopChooseTheShelfBehindTheStorageTrials.history.answer],"機械が動く時間と、記録の更新を管理する作業を分けます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-history"},
+   {...scenario("今の位置に近い順へ変えると、どちらの装置で時間が変わりますか？",workshopChooseTheShelfBehindTheStorageTrials.order.choices,[workshopChooseTheShelfBehindTheStorageTrials.order.answer],"模型のどの費用に位置が関係しているかを見ます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-order"},
+   {...scenario("フラッシュの古い区画を空ける前に、どの記録を守りますか？",workshopChooseTheShelfBehindTheStorageTrials.flash.choices,[workshopChooseTheShelfBehindTheStorageTrials.flash.answer],"どれが最新で、まだ使うものか確かめます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-flash"},
+   {...scenario("一つの装置を二つの棚として見せるとき、棚の0番はどこへ届きますか？",workshopChooseTheShelfBehindTheStorageTrials.virtual.choices,[workshopChooseTheShelfBehindTheStorageTrials.virtual.answer],"表示する番号と元の区画を分けます。"),operationTrial:"fpl-workshop-choose-the-shelf-behind-the-storage-virtual"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
