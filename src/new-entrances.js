@@ -1,3 +1,4 @@
+import {evaluateGameRepresentation} from "./workshop-review-character-agency-and-community-exclusion-in-a-new-game-story.js";
 import {assessGameDeviceSuppliers} from "./workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase.js";
 import {evaluatePlayMotivation} from "./workshop-compare-healthy-play-options-without-diagnosing-a-player-from-time-alone.js";
 import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
@@ -15414,6 +15415,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("３年使う間に一部が壊れます。初回の値段以外に何を比べますか？",assessGameDeviceSuppliers.observe.choices,[assessGameDeviceSuppliers.observe.answer],"３年使うとき"),operationTrial:"fpl-workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase-observe"},
    {...scenario("候補の会社は認証を示しましたが、契約先の工場が含まれるか分かりません。どうしますか？",assessGameDeviceSuppliers.review.choices,[assessGameDeviceSuppliers.review.answer],"働く人に関わる資料"),operationTrial:"fpl-workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase-review"},
+  ]},
+ 'workshop-review-character-agency-and-community-exclusion-in-a-new-game-story':{region:'workshop',title:"仲間の役割を広げ、誰もが物語と広場に参加できるようにしよう",goal:"台詞と物語の選択、掲示板での参加、遊んだ人が受けた印象を別々に確かめます。",person:'lira',
+  endingAlt:"工房の物語には、同じ地域や外見の人をいつも一つの役に置く場面があります。遊ぶ人の掲示板にも、同じ思い込みで参加を止められた人がいました。",
+  intro:"工房の物語には、同じ地域や外見の人をいつも一つの役に置く場面があります。遊ぶ人の掲示板にも、同じ思い込みで参加を止められた人がいました。",
+  lesson:"ゲームの表象は、誰が登場するか、何を選べるか、どんな視点で伝わるかを調べます。遊ぶ人の受け取り方と、参加の場で誰が排除されるかも確かめます。",
+  scenarios:[
+   {...scenario("『山の出身者はいつも指示を待つ』という台詞が何度も出ます。どう直しますか？",evaluateGameRepresentation.observe.choices,[evaluateGameRepresentation.observe.answer],"人物が選べる行動"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-observe"},
+   {...scenario("広場で外見や出自を理由に参加させない人がいました。何を確認しますか？",evaluateGameRepresentation.review.choices,[evaluateGameRepresentation.review.answer],"物語と集まる場所"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-review"},
+   {...scenario("女性と男性の人数が同じになりました。プレイヤーの受け止め方も詳しく調べるなら、どんな点を見ますか？",evaluateGameRepresentation.apply.choices,[evaluateGameRepresentation.apply.answer],"人数と役割"),operationTrial:"fpl-workshop-review-character-agency-and-community-exclusion-in-a-new-game-story-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
