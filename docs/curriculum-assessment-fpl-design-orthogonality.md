@@ -7,3 +7,5 @@
 `tests/language-orthogonality.test.js` の２テストは８組合せの判定、全例と振り返りの達成条件、復元時の結果の整合を検査する。ローカル版の390px幅で８組合せと振り返りを操作し、達成を確認した。架空の例での比較は、実在言語を総合的に評価できる能力の証明ではない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-four-design-questions-audit.md)を参照。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-one-binary-two-hosts-audit.md)を参照。

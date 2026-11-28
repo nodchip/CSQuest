@@ -1427,3 +1427,6 @@ FPL-Design:topic:non-core:1.d,workshop-language-translation-costs,docs/workshop-
 FPL-Design:topic:non-core:1.h,workshop-language-translation-costs,docs/workshop-language-translation-costs-audit.md,tests/workshop-language-translation-costs.test.js,docs/workshop-language-translation-costs-audit.md
 FPL-Design:topic:non-core:2,workshop-design-a-delivery-language,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,docs/workshop-design-a-delivery-language-audit.md
 FPL-Design:topic:non-core:5,workshop-design-a-delivery-language,docs/workshop-design-a-delivery-language-audit.md,tests/workshop-design-a-delivery-language.test.js,docs/workshop-design-a-delivery-language-audit.md
+FPL-Design:topic:non-core:3,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md
+FPL-Design:topic:non-core:4,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md
+FPL-Design:outcome:non-core:1,workshop-one-binary-two-hosts,docs/workshop-one-binary-two-hosts-audit.md,tests/workshop-one-binary-two-hosts.test.js,docs/workshop-one-binary-two-hosts-audit.md

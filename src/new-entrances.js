@@ -1,3 +1,4 @@
+import {workshopOneBinaryTwoHostsTrials} from "./workshop-one-binary-two-hosts.js";
 import {workshopDesignADeliveryLanguageTrials} from "./workshop-design-a-delivery-language.js";
 import {workshopLanguageTranslationCostsTrials} from "./workshop-language-translation-costs.js";
 import {workshopChecksAtTheBoundaryTrials} from "./workshop-checks-at-the-boundary.js";
@@ -5514,6 +5515,16 @@ export const newEntrances={
    {...scenario("どの札をこの言語の文として受け付けますか？",workshopDesignADeliveryLanguageTrials.grammar.choices,[workshopDesignADeliveryLanguageTrials.grammar.answer],"書く順番と、必要な品と村を調べます。"),operationTrial:"fpl-workshop-design-a-delivery-language-grammar"},
    {...scenario("文法に合う札に、どんな動きの規則を与えますか？",workshopDesignADeliveryLanguageTrials.rule.choices,[workshopDesignADeliveryLanguageTrials.rule.answer],"品を取って渡すまでの順を見ます。"),operationTrial:"fpl-workshop-design-a-delivery-language-rule"},
    {...scenario("文法に合う二つの札を実行し、川の村の依頼と比べます。何が違いますか？",workshopDesignADeliveryLanguageTrials.trace.choices,[workshopDesignADeliveryLanguageTrials.trace.answer],"札の形と、品が頼まれたものと同じかは別です。"),operationTrial:"fpl-workshop-design-a-delivery-language-trace"},
+  ]},
+ 'workshop-one-binary-two-hosts':{region:'workshop',title:"違う言葉の部品を、別々の場所で動かす",goal:"数を受け渡す約束をそろえ、同じ部品が二つの場所で動くか確かめよう。",person:'lira',
+  endingAlt:"同じ部品を二つの工房へ運び、異なる作業台で返る数を比べる。",
+  intro:"ある工房で作ったCの部品を、二つの場所でJavaScriptから呼びます。名前と数の約束をそろえて、同じ部品に同じ入力を渡してみましょう。",
+  lesson:"相互運用性は違う言語の部品が名前や型、値の約束をそろえて連携することです。移植性は同じプログラムや変換済みの部品を別の環境で使える性質です。WebAssemblyを動かせる環境でも、必要な外部機能がある場合は別に確かめます。",
+  scenarios:[
+   {...scenario("この部品が受け取るのは決めた範囲の整数です。どんな値を選ぶと確かめられますか？",workshopOneBinaryTwoHostsTrials.boundary.choices,[workshopOneBinaryTwoHostsTrials.boundary.answer],"型に合わない値は、呼ぶ前に判定します。"),operationTrial:"fpl-workshop-one-binary-two-hosts-boundary"},
+   {...scenario("違う言語から呼び出すには、どんな約束を合わせますか？",workshopOneBinaryTwoHostsTrials.interoperability.choices,[workshopOneBinaryTwoHostsTrials.interoperability.answer],"呼ばれる名前と、値を送る形を分けます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-interoperability"},
+   {...scenario("同じ部品を二つの環境で使えたことは、どう確かめますか？",workshopOneBinaryTwoHostsTrials.portability.choices,[workshopOneBinaryTwoHostsTrials.portability.answer],"部品の中身と入力を同じにして結果を比べます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-portability"},
+   {...scenario("この仕事では、二つの言語をどの条件で評価できますか？",workshopOneBinaryTwoHostsTrials.tradeoffs.choices,[workshopOneBinaryTwoHostsTrials.tradeoffs.answer],"表示、型、環境で何ができるかを分けます。"),operationTrial:"fpl-workshop-one-binary-two-hosts-tradeoffs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

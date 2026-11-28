@@ -743,14 +743,16 @@
       }
     },
     "FPL-Design:学習成果:Non-core:1": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-fpl-design-orthogonality.md",
-      "row_sha256": "24d2162a3e1195e2e063753380a73791dea3dc340db26bfbddf2e970329b01d7",
+      "row_sha256": "efc034edba27fe031faaaf8323cc9e466820cbbd0ba15bf1b04cb87483c05b58",
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e"
+        "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
+        "src/workshop-one-binary-two-hosts.js": "229db4bab734dc75b361fb80ddb6bdf83db835e620ecea5e77fea6084520e1a9",
+        "tests/workshop-one-binary-two-hosts.test.js": "f68c0909bd778fa14697c96e3572bea31b4ca1edd70ffae4a20475241b019354"
       }
     },
     "FPL-Systems:トピック:CS Core:6c": {
