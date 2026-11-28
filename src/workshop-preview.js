@@ -1,3 +1,4 @@
+import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
@@ -5294,6 +5295,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-each-workroom-the-power-it-needs-kernels":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"二種類の道具が動く条件を調べる",success:"道具に必要な環境を用意できました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-the-power-it-needs-capacity":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"仕事を配分した結果を照合する",success:"負荷が増えた時の進み方を比較しました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-the-power-it-needs-limits":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"三つの保護と配分を選ぶ",success:"守る範囲と使える資源を区別しました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.limits.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-workroom-the-power-it-needs-selection":{button:'workshop-give-each-workroom-the-power-it-needs-trial',label:"必要な条件に合う運用を選ぶ",success:"保護と仕事の進みやすさを考えられました。",run:workshopGiveEachWorkroomThePowerItNeedsTrials.selection.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-archive-from-a-checked-copy-failures":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"三つの故障や誤りに合う備えを選ぶ",success:"使う写しと検査の目的を区別できました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.failures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-archive-from-a-checked-copy-restore":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"写しを取り戻して内容を照合する",success:"書き換わりを見つけ、正しい台帳を戻しました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.restore.run,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-the-archive-from-a-checked-copy-goals":{button:'workshop-restore-the-archive-from-a-checked-copy-trial',label:"戻れる時点と再開までの時間を比べる",success:"戻せる範囲と、仕事を止めた時間を確認しました。",run:workshopRestoreTheArchiveFromACheckedCopyTrials.goals.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopGiveEachWorkroomThePowerItNeedsTrials} from "./workshop-give-each-workroom-the-power-it-needs.js";
 import {workshopRestoreTheArchiveFromACheckedCopyTrials} from "./workshop-restore-the-archive-from-a-checked-copy.js";
 import {workshopKeepTheSpareLedgerEncryptedTrials} from "./workshop-keep-the-spare-ledger-encrypted.js";
 import {workshopReadTheNewLedgerFromAcrossTheValleyTrials} from "./workshop-read-the-new-ledger-from-across-the-valley.js";
@@ -6604,6 +6605,16 @@ export const newEntrances={
    {...scenario("写しから戻した台帳は、本当に以前の記録ですか？",workshopRestoreTheArchiveFromACheckedCopyTrials.restore.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.restore.answer],"戻した値と正常と分かっていた時点のハッシュを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-restore"},
    {...scenario("障害が11:20で再開が11:55なら、どれだけの変更が戻らない可能性がありますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.goals.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.goals.answer],"正常な最後の写しは10:00です。二つの時間を分けます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-goals"},
    {...scenario("書庫を開き直す前に、復元したどの情報を確かめますか？",workshopRestoreTheArchiveFromACheckedCopyTrials.plan.choices,[workshopRestoreTheArchiveFromACheckedCopyTrials.plan.answer],"名前、本文、権限、必要な人が仕事を続けられるかを見ます。"),operationTrial:"fpl-workshop-restore-the-archive-from-a-checked-copy-plan"},
+  ]},
+ 'workshop-give-each-workroom-the-power-it-needs':{region:'workshop',title:"二つの工房に、必要な土台と動かす力を貸す",goal:"カーネルを共有するか分けるかを決め、負荷が変わった時の仕事を比べよう。",person:'lira',
+  endingAlt:"二つの仕事場で仲間が作業を続け、管理係がそれぞれに割り当てる機械の力を調整している。",
+  intro:"一つの建物に、違う土台が必要な道具を持ち込むことになりました。どちらかの作業が増えても、もう片方の注文が止まらないように力を分けましょう。",
+  lesson:"コンテナはホストのカーネルを使いながら、見えるものや使う資源を分けます。仮想機械はゲストのカーネルを用意できます。隔離と使う資源の配分は別に決め、仕事が集中したときの進み方と、空きが残る場合を比べます。",
+  scenarios:[
+   {...scenario("二つの道具に別のカーネルが必要なとき、どの構成を選びますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.kernels.answer],"共有するホストのカーネルと、ゲストが使うカーネルを比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-kernels"},
+   {...scenario("Bの仕事が増えても、Aが二件を終えるにはどう配分しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.capacity.answer],"同じ四枠で、Bが休む場合と仕事が多い場合を比べます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-capacity"},
+   {...scenario("別の工房に見えるものと、使える時間はどう管理しますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.limits.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.limits.answer],"名前や記憶、許可、CPU時間を分けます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-limits"},
+   {...scenario("工房ごとに、どんな場合に仮想機械やコンテナを選びますか？",workshopGiveEachWorkroomThePowerItNeedsTrials.selection.choices,[workshopGiveEachWorkroomThePowerItNeedsTrials.selection.answer],"必要なカーネル、保守するもの、使う資源を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-the-power-it-needs-selection"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

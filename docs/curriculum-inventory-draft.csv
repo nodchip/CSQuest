@@ -2588,10 +2588,10 @@ OS-SEP:学習成果:KA Core:1,OS,OS-SEP,学習成果,KA Core,1,公開カーネ�
 OS-SEP:学習成果:KA Core:2,OS,OS-SEP,学習成果,KA Core,2,Linux の歴史とオープンソースの影響,部分,857で GNU 計画、Linux 0.01、GNU 条件への移行と公開による調査機会・限界を扱う。歴史全体や影響の一般的分析は未評価。,coverage-os-sep.md,22,原典照合結果は監査記録参照
 OS-SEP:学習成果:KA Core:3,OS,OS-SEP,学習成果,KA Core,3,サポート終了後の OS 依存の問題,部分,361で修正提供の終了と互換性の固定例。一般の問題の列挙は未評価。,coverage-os-sep.md,23,原典照合結果は監査記録参照
 OS-SEP:学習成果:KA Core:4,OS,OS-SEP,学習成果,KA Core,4,課金方式とバグ発見・対処の違い,部分,846・857で公開による調査機会と、無償更新・有償の応答契約を区別。実際の発見率、修正時間や契約全般は未評価。,coverage-os-sep.md,24,原典照合結果は監査記録参照
-OS-Virtualization:トピック:KA Core:1,OS,OS-Virtualization,トピック,KA Core,1,仮想化と隔離による保護と予測可能な性能,部分,135で２ VM の資源の上限と共用を比較。385で別の物理枠を比較。実 VM の保護と性能は未評価。,coverage-os-virtualization.md,9,原典照合結果は監査記録参照
+OS-Virtualization:トピック:KA Core:1,OS,OS-Virtualization,トピック,KA Core,1,仮想化と隔離による保護と予測可能な性能,検証済み,別々の名前や記憶・装置への権限を扱い、四つの仕事枠から取り合う負荷シナリオで性能の変化を比べる。,coverage-os-virtualization.md,9,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:2,OS,OS-Virtualization,トピック,KA Core,2,高度なページングと仮想メモリ,部分,40・485・486で頁表、TLB、書込み時複製、756でゲスト仮想・ゲスト物理・ホスト物理の二段階変換と権限の固定例。一般の実装は未評価。,coverage-os-virtualization.md,10,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:3,OS,OS-Virtualization,トピック,KA Core,3,仮想ファイルシステムと仮想装置,部分,751で１台から二つの仮想ブロック装置を構成。共通ファイル窓口の実装や一般の装置は未評価。,coverage-os-virtualization.md,11,原典照合結果は監査記録参照
-OS-Virtualization:トピック:KA Core:4,OS,OS-Virtualization,トピック,KA Core,4,コンテナと仮想機械の比較,部分,135で共通カーネルと別ゲストの互換性を比較。実環境の性能や安全性は未評価。,coverage-os-virtualization.md,12,原典照合結果は監査記録参照
+OS-Virtualization:トピック:KA Core:4,OS,OS-Virtualization,トピック,KA Core,4,コンテナと仮想機械の比較,検証済み,ホストカーネルを共有するコンテナと別のカーネルを用意する仮想機械を、互換性と保守、資源の配分で選ぶ。,coverage-os-virtualization.md,12,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:5,OS,OS-Virtualization,トピック,KA Core,5,スラッシングと再帰的仮想化の要件の例,部分,137で頁の枠数と読込み回数を比較。実時間のスラッシングや Popek–Goldberg の再帰的仮想化の要件は未評価。両者を同じ概念とは扱わない。,coverage-os-virtualization.md,13,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:6,OS,OS-Virtualization,トピック,Non-core,6,ハードウェア・ソフトウェア、OS、サーバー、サービス、ネットワークの仮想化,部分,135でコンテナと VM、751で仮想ブロック装置を比較。サーバー、サービス、ネットワーク等の全般は未評価。,coverage-os-virtualization.md,14,原典照合結果は監査記録参照
 OS-Virtualization:トピック:Non-core:7,OS,OS-Virtualization,トピック,Non-core,7,移植可能な仮想化、エミュレーションと隔離,部分,755で異なる符の読み替えと隣へのアクセス制限を別々に比較。実際の互換性や移植は未評価。,coverage-os-virtualization.md,15,原典照合結果は監査記録参照
@@ -2600,7 +2600,7 @@ OS-Virtualization:トピック:Non-core:9,OS,OS-Virtualization,トピック,Non-
 OS-Virtualization:トピック:Non-core:10,OS,OS-Virtualization,トピック,Non-core,10,ハイパーバイザー、ハードウェア拡張、カーネル支援、QEMU・KVM,部分,754で保護された設定変更を門番へ渡し塔ごとの状態を切替える模型。QEMU・KVM と実装は未評価。,coverage-os-virtualization.md,18,原典照合結果は監査記録参照
 OS-Virtualization:学習成果:KA Core:1,OS,OS-Virtualization,学習成果,KA Core,1,仮想化のためのハードウェア支援と効率を説明,部分,754で特定の設定変更を捕まえてハイパーバイザーへ渡す模型。効率や実際の仕組みは未評価。,coverage-os-virtualization.md,24,原典照合結果は監査記録参照
 OS-Virtualization:学習成果:KA Core:2,OS,OS-Virtualization,学習成果,KA Core,2,エミュレーションと隔離の違いを説明,部分,755で読み替えとアクセス制限を組み合わせて結果を予想。一般の実装と自由記述は未評価。,coverage-os-virtualization.md,25,原典照合結果は監査記録参照
-OS-Virtualization:学習成果:KA Core:3,OS,OS-Virtualization,学習成果,KA Core,3,仮想化のトレードオフを評価,部分,135で固定の資源上限による安定と未使用の容量を比較。実際の VM と一般の費用は未評価。,coverage-os-virtualization.md,26,原典照合結果は監査記録参照
+OS-Virtualization:学習成果:KA Core:3,OS,OS-Virtualization,学習成果,KA Core,3,仮想化のトレードオフを評価,ゲーム内の代替評価を検証済み,別のOS、保護の範囲、負荷で変わる性能、使わない空きの配分に合わせて方式を選ぶ。,coverage-os-virtualization.md,26,原典照合結果は監査記録参照
 OS-Virtualization:学習成果:Non-core:4,OS,OS-Virtualization,学習成果,Non-core,4,ハイパーバイザーの必要性と種類を説明,部分,754で共有設定と門番による切替えを比較。種類や実際の実装は未評価。,coverage-os-virtualization.md,27,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:CS Core:1a,PDC,PDC-Algorithms,トピック,CS Core,1a,データ並列と map/reduce,検証済み,０や同じ値の別札も別々に変換し、二つの部分和をどちらからでも計算して合流する。実装は評価外。,coverage-pdc-algorithms.md,9,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:CS Core:1b,PDC,PDC-Algorithms,トピック,CS Core,1b,チャネル・ソケット・RPC の送受信,部分,129・131・442で通信や容量を操作。実 API と一般の送受信制御は未評価。,coverage-pdc-algorithms.md,10,原典照合結果は監査記録参照

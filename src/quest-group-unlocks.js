@@ -79,7 +79,8 @@ const chains={
   ['keep-memory-for-each-job'],
   ['guide-the-workshop-machines'],
   ['organize-the-workshop-files'],
-  ['make-the-archive-reliable']
+  ['make-the-archive-reliable'],
+  ['share-one-machine-with-many-workrooms']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
