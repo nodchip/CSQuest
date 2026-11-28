@@ -1,3 +1,4 @@
+import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
 import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
 import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
@@ -10675,6 +10676,15 @@ export const newEntrances={
    {...scenario("医療支援の候補に適した評価はどれですか？",WorkshopHealthAndEconomics.support.choices,[WorkshopHealthAndEconomics.support.answer],"医療支援が必要か、順に調べる助けを作る"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-support"},
    {...scenario("電力の準備費用を考えるとき何を調べますか？",WorkshopHealthAndEconomics.power.choices,[WorkshopHealthAndEconomics.power.answer],"一軒の消費量の予測から、準備費用を考える"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-power"},
    {...scenario("二つの応用で出力と指標をどう変えますか？",WorkshopHealthAndEconomics.metrics.choices,[WorkshopHealthAndEconomics.metrics.answer],"二つの応用の似た点と違い"),operationTrial:"fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-metrics"},
+  ]},
+ 'workshop-compare-educational-knowledge-tracing-with-real-visual-classification':{region:'workshop',title:"一回の正解から練習を考え、視覚の判断と比べた",goal:"練習後の見込みを更新し、画像の学習と何を評価するか区別してください。",person:'lira',
+  endingAlt:"練習の記録と手書きの札を別々の台に置き、次の案を考える先生",
+  intro:"先生は子どもの練習を考え、職人は手書きの荷札を読みます。両方の学習で、入力と正しい結果の確かめ方を比べます。",
+  lesson:"教育では答えの系列から練習する技能の状態を推定できます。視覚では画素を特徴にして、画像のラベルや位置を推定します。それぞれで実際の用途に合う試験を行います。",
+  scenarios:[
+   {...scenario("一度正解した後に、技能を覚えている見込みはどれですか？",WorkshopTeachingAndVision.tutor.choices,[WorkshopTeachingAndVision.tutor.answer],"練習の正解を、覚えたことの手掛かりにする"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-tutor"},
+   {...scenario("次の練習に推定をどう使いますか？",WorkshopTeachingAndVision.education.choices,[WorkshopTeachingAndVision.education.answer],"結果を次の練習のために使う"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-education"},
+   {...scenario("教育と画像で、欲しい出力はどう違いますか？",WorkshopTeachingAndVision.vision.choices,[WorkshopTeachingAndVision.vision.answer],"手書き数字を別の資料で試す"),operationTrial:"fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-vision"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

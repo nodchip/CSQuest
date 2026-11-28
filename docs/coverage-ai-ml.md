@@ -145,8 +145,8 @@
 | 34 | Non-core | 各分野への応用 | 部分 | 705で医療予測研究、936で手書き数字の分類を扱う。各分野の一般的な適用や実運用は未評価。 |
 | 34a | Non-core | 医療・健康 | 検証済み | 実支援選定の予測目的と、見逃し・集団別評価を使う範囲を選ぶ |
 | 34b | Non-core | 経済 | 検証済み | 一世帯の実測値を使う消費予測から数値誤差と調達費用への影響を区別 |
-| 34c | Non-core | 教育 | 部分 | 1266で架空の答えからベイズ知識追跡の状態確率を更新。実学習者への適用・モデルの妥当性や教育効果は未評価。 |
-| 34d | Non-core | 視覚 | 部分 | 936で前処理済みの手書き数字標本と２つの分類法を比較。画像取得や実用性能は未評価。 |
+| 34c | Non-core | 教育 | 検証済み | ACT Programming Tutor の知識追跡を背景に、応答と潜在技能を区別してベイズ更新 |
+| 34d | Non-core | 視覚 | 検証済み | UCI手書き資料の実例から、画素・ラベル・他の書き手での評価を選ぶ |
 | 34e | Non-core | 自然言語 | 部分 | 1144で架空の語の数から分類器を訓練し固定例を分類。実言語の分割と実用性能は未評価。 |
 | 34f | Non-core | ロボット | 部分 | 1265で２値の距離を使う人形の進行・停止を学習し、読み取りの見落としを試す。実機・一般の移動や安全性は未評価。 |
 | 34g | Non-core | ゲーム | 部分 | 1188で宝の部屋への移動と報酬を用いる２状態の深層 Q 学習模型。実ゲームや汎用のプレイ能力は未評価。 |
@@ -265,3 +265,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[五つの学習手法を、使う仕事の違いから比べた](workshop-match-learning-methods-to-the-kind-of-evidence-and-task-audit.md)を参照。
 
 操作、検証、評価の範囲は[医療支援と費用の見積もりに合う学習の使い方を比べた](workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-audit.md)を参照。
+
+操作、検証、評価の範囲は[一回の正解から練習を考え、視覚の判断と比べた](workshop-compare-educational-knowledge-tracing-with-real-visual-classification-audit.md)を参照。

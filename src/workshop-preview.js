@@ -1,3 +1,4 @@
+import {WorkshopTeachingAndVision} from "./workshop-compare-educational-knowledge-tracing-with-real-visual-classification.js";
 import {WorkshopHealthAndEconomics} from "./workshop-choose-evaluation-for-support-allocation-and-cost-forecasting.js";
 import {WorkshopMethodsByDomain} from "./workshop-match-learning-methods-to-the-kind-of-evidence-and-task.js";
 import {WorkshopDemonstrationRewards} from "./workshop-copy-a-demonstration-and-test-two-possible-reward-explanations.js";
@@ -5689,6 +5690,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-tutor":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"覚えている場合に正解する重みは9/40、まだの場合は6/40です。二つの重みで割ると9/15＝3/5です。",run:WorkshopTeachingAndVision.tutor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-education":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"予測は練習の案を選ぶ助けです。支援にどうつながったかや、別の人や技能でも判断できるかを調べます。",run:WorkshopTeachingAndVision.education.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-educational-knowledge-tracing-with-real-visual-classification-vision":{button:'workshop-compare-educational-knowledge-tracing-with-real-visual-classification-trial',label:"この判断を試す",success:"視覚では画像の内容を、教育では練習過程の状態を扱います。使う情報と求める評価が違います。",run:WorkshopTeachingAndVision.vision.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-support":{button:'workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-trial',label:"この判断を試す",success:"用途の目的と、予測の正解に使う記録を合わせます。費用だけでは支援の必要性を同じように表せない場合があります。",run:WorkshopHealthAndEconomics.support.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-power":{button:'workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-trial',label:"この判断を試す",success:"経済の使い道では、どちら向きの誤差がどう費用に影響するか考えます。同じ資料で簡単な基準と比べます。",run:WorkshopHealthAndEconomics.power.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-metrics":{button:'workshop-choose-evaluation-for-support-allocation-and-cost-forecasting-trial',label:"この判断を試す",success:"限られた資源をどう備えるかは共通でも、求める出力と誤りの意味が違います。",run:WorkshopHealthAndEconomics.metrics.run,draw:drawNoticeLogicTable},
