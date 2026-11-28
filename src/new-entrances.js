@@ -1,3 +1,4 @@
+import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
@@ -9222,6 +9223,15 @@ export const newEntrances={
    {...scenario("区切りのない列とその逆順の連結を判定するとき、山札の枝分かれは何に役立ちますか？",machineNondeterminismCases.stack.choices,[machineNondeterminismCases.stack.answer],"荷物の順と逆順が続く列で、山札の使い方を切り替える"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack"},
    {...scenario("線形の領域を使う非決定性機械を二次の領域でまねられるとき、何が言えますか？",machineNondeterminismCases.bounded.choices,[machineNondeterminismCases.bounded.answer],"入力の長さに制限した帯で別の道を試す"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-bounded"},
    {...scenario("最初の枝が止まらず、別の枝で受理する機械をどうまねますか？",machineNondeterminismCases.turing.choices,[machineNondeterminismCases.turing.answer],"広げられる帯で、止まらない道も含めて模倣する"),operationTrial:"fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-turing"},
+  ]},
+ 'workshop-keep-a-claim-true-through-each-step':{region:'workshop',title:"途中に保つ条件から三つの仕事を確かめられました",goal:"反復、再帰、木の探索それぞれで、毎回保つ条件から結末までたどりましょう。",person:'lira',
+  endingAlt:"果樹園の職人が、順に置いた籠と、枝ごとに付けた札を見比べています。",
+  intro:"工房では、荷物の長さを足す、並んだ品を合わせる、木から札を探すという三つの仕事を確認します。どの仕事も途中で何を保つか、何が減るかを調べます。",
+  lesson:"不変条件は、処理の最初に成り立ち、操作のたびに保たれ、終了時に求める結果を示す性質です。終了することは、残りが減ることなどから別に確かめます。",
+  scenarios:[
+   {...scenario("初期の合計から一つずつ進めるとき、何を保ちますか？",threeProofInvariantsCases.iteration.choices,[threeProofInvariantsCases.iteration.answer],"品を順に調べて長さの合計を出す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-iteration"},
+   {...scenario("二つの列を合わせるとき、再帰で短い問題へ進めても順序が保たれるのはどの操作ですか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
+   {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"二分探索木で、境界を保って札を探す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

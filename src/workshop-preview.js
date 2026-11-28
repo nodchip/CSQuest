@@ -1,3 +1,4 @@
+import {threeProofInvariantsCases} from "./workshop-keep-a-claim-true-through-each-step.js";
 import {machineNondeterminismCases} from "./workshop-follow-any-accepting-branch-with-the-right-kind-of-memory.js";
 import {universalTapeRuleCases} from "./workshop-put-the-instructions-on-the-reading-bench.js";
 import {equivalentWorkshopThesisCases} from "./workshop-compare-the-same-calculation-on-different-models.js";
@@ -5545,6 +5546,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-claim-true-through-each-step-iteration":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"初期の合計、次へ進んだ後にも成り立つ条件、最後に全件を読んだことを合わせます。",run:threeProofInvariantsCases.iteration.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-claim-true-through-each-step-recursive":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"先に取り出した値は残りの各値以下で、残りを再帰で順に並べられます。",run:threeProofInvariantsCases.recursive.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-claim-true-through-each-step-tree":{button:'workshop-keep-a-claim-true-through-each-step-trial',label:"この判断を試す",success:"各比較で目的を含まない側だけを捨てるため、空になれば不在です。",run:threeProofInvariantsCases.tree.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-finite":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"集合で枝を同時に追うことで、NFAとDFAは同じ言語を受理します。",run:machineNondeterminismCases.finite.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-stack":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"中央を仮定する枝のうち、逆順が最後まで合うものがあれば受理します。",run:machineNondeterminismCases.stack.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-bounded":{button:'workshop-follow-any-accepting-branch-with-the-right-kind-of-memory-trial',label:"この判断を試す",success:"計算できるかどうかと、同じ領域上限に収まるかを分けます。",run:machineNondeterminismCases.bounded.run,draw:drawNoticeLogicTable},

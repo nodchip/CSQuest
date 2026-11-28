@@ -645,7 +645,7 @@ AL-Models:トピック:CS Core:3,AL,AL-Models,トピック,CS Core,3,オート�
 AL-Models:トピック:CS Core:4,AL,AL-Models,トピック,CS Core,4,決定可能性・計算不能性・停止,検証済み,万能の停止判定を仮定して矛盾を示し、個別の停止、繰り返し、未確認の記録を区別する。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,21,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:5,AL,AL-Models,トピック,CS Core,5,Church–Turing のテーゼ,検証済み,有効な手続きの捉え方と、形式モデル間の変換の証明、実行費用を区別する。,coverage-al-models.md,22,原典照合結果は監査記録参照
 AL-Models:トピック:CS Core:6,AL,AL-Models,トピック,CS Core,6,アルゴリズムの正しさ,部分,69で不変条件の固定例を操作。一般の正しさの証明は未評価。,coverage-al-models.md,23,原典照合結果は監査記録参照・親子重複候補
-AL-Models:トピック:CS Core:6a,AL,AL-Models,トピック,CS Core,6a,正しさと不変条件,部分,69で二分探索の候補範囲と反例を調べる。一般の証明は未評価。,coverage-al-models.md,24,原典照合結果は監査記録参照
+AL-Models:トピック:CS Core:6a,AL,AL-Models,トピック,CS Core,6a,正しさと不変条件,検証済み,反復による合計、再帰での併合、木の探索について維持する条件を選ぶ。,coverage-al-models.md,24,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:7,AL,AL-Models,トピック,KA Core,7,決定性・非決定性,検証済み,有限状態と山札での表現力の違い、帯模型で模倣するための領域や受理の条件を選ぶ。,coverage-al-models.md,25,原典照合結果は監査記録参照
 AL-Models:トピック:KA Core:8,AL,AL-Models,トピック,KA Core,8,ポンピング補題による証明,部分,696で文脈自由言語の固定例を扱う。正規言語の補題や一般の証明は未評価。,coverage-al-models.md,26,原典照合結果は監査記録参照・親子重複候補
 AL-Models:トピック:KA Core:8a,AL,AL-Models,トピック,KA Core,8a,正規言語・有限状態の限界の証明,検証済み,正規言語のポンピング補題を二色の列に適用し、許された任意の分割で a だけが減る理由を選ぶ。逆が成り立たない例も区別する。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,27,原典照合結果は監査記録参照
@@ -682,7 +682,7 @@ AL-Models:学習成果:CS Core:6,AL,AL-Models,学習成果,CS Core,6,万能チ�
 AL-Models:学習成果:CS Core:7,AL,AL-Models,学習成果,CS Core,7,停止問題の不可能性と実務上の意義を発表,ゲーム内の代替評価を検証済み,万能の停止判定の不可能性と理由、現場の報告方法を、責任者と同僚に向けて順に伝える。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,63,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:8,AL,AL-Models,学習成果,CS Core,8,代表的な計算不能問題,ゲーム内の代替評価を検証済み,停止、受理、空言語、等価性の問いを区別し、有限オートマトンの場合と比べる。自由な帰着の構築・証明は評価外。[検証記録](archive-reductions-audit.md),coverage-al-models.md,64,原典照合結果は監査記録参照
 AL-Models:学習成果:CS Core:9,AL,AL-Models,学習成果,CS Core,9,Church–Turing のテーゼと意義,ゲーム内の代替評価を検証済み,固定例と、万能の停止判定が等価モデルでも得られないことを通じて意義を説明する部品を選ぶ。,coverage-al-models.md,65,原典照合結果は監査記録参照
-AL-Models:学習成果:CS Core:10,AL,AL-Models,学習成果,CS Core,10,不変条件による正しさの証明,部分,69で初期・維持・終了と反例を扱う。自由な証明は未評価。,coverage-al-models.md,66,原典照合結果は監査記録参照
+AL-Models:学習成果:CS Core:10,AL,AL-Models,学習成果,CS Core,10,不変条件による正しさの証明,ゲーム内の代替評価を検証済み,初期・維持・終了と停止の根拠を固定例から選び、条件が破れた場合を区別する。,coverage-al-models.md,66,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:11,AL,AL-Models,学習成果,KA Core,11,各オートマトンの決定性・非決定性,ゲーム内の代替評価を検証済み,四種類の模型を比較し、候補集合、山札の中央選択、領域上限、幅優先の模倣を対応づける。,coverage-al-models.md,67,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:12,AL,AL-Models,学習成果,KA Core,12,ポンピング補題などによる限界の証明,ゲーム内の代替評価を検証済み,補題の量化の順に札を組み、有限状態と山札の限界を反例で確認する。任意の言語の自由な証明は評価外。[検証記録](archive-pumping-audit.md),coverage-al-models.md,68,原典照合結果は監査記録参照
 AL-Models:学習成果:KA Core:13,AL,AL-Models,学習成果,KA Core,13,算術化と対角化による停止問題の証明,ゲーム内の代替評価を検証済み,手順の数への符号化、逆に動く手順の構成、自己入力の二つの矛盾を順に確認する。自由な証明・実際の口頭発表は評価外。[検証記録](archive-halting-review-audit.md),coverage-al-models.md,69,原典照合結果は監査記録参照
