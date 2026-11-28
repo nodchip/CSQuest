@@ -9,7 +9,7 @@
 | 1a | CS Core | 構成管理と再現可能なビルド | 検証済み | 入力、実行版・手順、実際の生成とハッシュで一致・不一致を比較 |
 | 1b | CS Core | 開発・リリース分岐とトランク | 検証済み | 本流への早い統合と公開済みの保守の対象・変更の流れを比較 |
 | 1c | CS Core | マージとリベース | 検証済み | 実Gitで同じ最終ツリー、２親と１親、別の識別子と共有時の判断を比較 |
-| 2 | KA Core | リリース管理 | 部分 | 655で試験済みの目印と先端を比較。実リリースは未評価。 |
+| 2 | KA Core | リリース管理 | 検証済み | 実Gitの目印と候補を区別し、試験、成果物、復旧と互換性を選択 |
 | 3 | KA Core | 静的・動的試験ツール | 部分 | 657で静的規則と実行試験の模型。実ツールは未評価。 |
 | 4a | KA Core | ビルドシステム・再現性 | 部分 | 656で版・材料・組立の固定例。実環境の全入力は未評価。 |
 | 4b | KA Core | 継続的インテグレーション | 部分 | 656で対象版と試験結果を対応付ける。実 CI は未評価。 |
@@ -41,3 +41,5 @@
 操作、検証、評価の範囲は[別の場所で変更を記録し、本流と保守の枝を使い分けよう](workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-audit.md)を参照。
 
 操作、検証、評価の範囲は[出来上がった案内が同じでも、マージとリベースで履歴がどう違うか調べよう](workshop-compare-git-merge-and-rebase-with-the-same-final-tree-audit.md)を参照。
+
+操作、検証、評価の範囲は[試験を通った版に目印を付け、戻る版も分かるようにしよう](workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-audit.md)を参照。

@@ -2996,7 +2996,7 @@ SE-Teamwork:学習成果:KA Core:10,SE,SE-Teamwork,学習成果,KA Core,10,多�
 SE-Tools:トピック:CS Core:1a,SE,SE-Tools,トピック,CS Core,1a,構成管理と再現可能なビルド,検証済み,入力、実行版・手順、実際の生成とハッシュで一致・不一致を比較,coverage-se-tools.md,9,原典照合結果は監査記録参照
 SE-Tools:トピック:CS Core:1b,SE,SE-Tools,トピック,CS Core,1b,開発・リリース分岐とトランク,検証済み,本流への早い統合と公開済みの保守の対象・変更の流れを比較,coverage-se-tools.md,10,原典照合結果は監査記録参照
 SE-Tools:トピック:CS Core:1c,SE,SE-Tools,トピック,CS Core,1c,マージとリベース,検証済み,実Gitで同じ最終ツリー、２親と１親、別の識別子と共有時の判断を比較,coverage-se-tools.md,11,原典照合結果は監査記録参照
-SE-Tools:トピック:KA Core:2,SE,SE-Tools,トピック,KA Core,2,リリース管理,部分,655で試験済みの目印と先端を比較。実リリースは未評価。,coverage-se-tools.md,12,原典照合結果は監査記録参照
+SE-Tools:トピック:KA Core:2,SE,SE-Tools,トピック,KA Core,2,リリース管理,検証済み,実Gitの目印と候補を区別し、試験、成果物、復旧と互換性を選択,coverage-se-tools.md,12,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:3,SE,SE-Tools,トピック,KA Core,3,静的・動的試験ツール,部分,657で静的規則と実行試験の模型。実ツールは未評価。,coverage-se-tools.md,13,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4a,SE,SE-Tools,トピック,KA Core,4a,ビルドシステム・再現性,部分,656で版・材料・組立の固定例。実環境の全入力は未評価。,coverage-se-tools.md,14,原典照合結果は監査記録参照
 SE-Tools:トピック:KA Core:4b,SE,SE-Tools,トピック,KA Core,4b,継続的インテグレーション,部分,656で対象版と試験結果を対応付ける。実 CI は未評価。,coverage-se-tools.md,15,原典照合結果は監査記録参照

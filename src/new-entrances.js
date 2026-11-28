@@ -1,3 +1,4 @@
+import {releaseTagAndRollback} from "./workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version.js";
 import {compareMergeAndRebaseHistory} from "./workshop-compare-git-merge-and-rebase-with-the-same-final-tree.js";
 import {branchingAndRepositoryModels} from "./workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work.js";
 import {versionedRecipeBuildReproducibility} from "./workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs.js";
@@ -12807,6 +12808,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの方法で、ファイルと履歴はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"実Gitで二通りを試した結果"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
    {...scenario("手元だけの作業と共有済みの作業では、何を確かめて選びますか？",compareMergeAndRebaseHistory.review.choices,[compareMergeAndRebaseHistory.review.answer],"どの履歴を使うか"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-review"},
+  ]},
+ 'workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version':{region:'workshop',title:"試験を通った版に目印を付け、戻る版も分かるようにしよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"広場の案内は19時に閉じる版を検査しました。開発中の20時の案が同じ枝へ進んだとき、どちらが検査済みかを調べます。",
+  intro:"広場の案内は19時に閉じる版を検査しました。開発中の20時の案が同じ枝へ進んだとき、どちらが検査済みかを調べます。",
+  lesson:"リリース管理では、確認した版と成果物、設定、検査、使う人への連絡を対応づけます。開発の先端が進んでも、前に使った版を特定できるようにします。戻す場合は保存や設定の互換性も確かめます。",
+  scenarios:[
+   {...scenario("開発の先端が動いたあと、どの版を検査したかどう確かめますか？",releaseTagAndRollback.observe.choices,[releaseTagAndRollback.observe.answer],"実Gitで目印を読み直した結果"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-observe"},
+   {...scenario("次の版をやめて戻る場合、どんな条件を先に試しますか？",releaseTagAndRollback.review.choices,[releaseTagAndRollback.review.answer],"次の版で問題が出たとき"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
