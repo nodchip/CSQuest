@@ -1,3 +1,4 @@
+import {evaluateFairCartDecisions} from "./workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation.js";
 import {designClimateSciencePlay} from "./workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.js";
 import {assessGameCareerAccess} from "./workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress.js";
 import {evaluateGameRepresentation} from "./workshop-review-character-agency-and-community-exclusion-in-a-new-game-story.js";
@@ -15442,6 +15443,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("最近の５年で寒い年がありましたが、長い記録では気温の平均が高くなっています。遊び手に何を比べてもらいますか？",designClimateSciencePlay.observe.choices,[designClimateSciencePlay.observe.answer],"観測の長さ"),operationTrial:"fpl-workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-observe"},
    {...scenario("遊び手が目標を理解したか、どんな課題を出しますか？",designClimateSciencePlay.review.choices,[designClimateSciencePlay.review.answer],"遊びと学びを確かめる"),operationTrial:"fpl-workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-review"},
+  ]},
+ 'workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation':{region:'workshop',title:"荷車の見落としを条件別に数え、判断の理由を説明しよう",goal:"同じ定義で数を比べ、記録と説明、見落としの多い条件での対応を選びます。",person:'lira',
+  endingAlt:"市場の自走荷車は、人が渡るとき止まります。試験では明るい広場と日陰で、止まる必要があった回数と見落としの数に差がありました。",
+  intro:"市場の自走荷車は、人が渡るとき止まります。試験では明るい広場と日陰で、止まる必要があった回数と見落としの数に差がありました。",
+  lesson:"ロボットの公平性は、運用する条件ごとに失敗の種類と件数を比べます。判断に使う条件、調べていない範囲、修正と再試験の担当を伝えます。",
+  scenarios:[
+   {...scenario("明るい場所では100回の横断で２回、日陰では20回で５回見落としました。何が分かりますか？",evaluateFairCartDecisions.observe.choices,[evaluateFairCartDecisions.observe.answer],"見落としの記録"),operationTrial:"fpl-workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation-observe"},
+   {...scenario("係と住民には、結果と次にすることをどう伝えますか？",evaluateFairCartDecisions.review.choices,[evaluateFairCartDecisions.review.answer],"説明と変更の担当"),operationTrial:"fpl-workshop-measure-crossing-detection-fairness-and-publish-a-useful-explanation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
