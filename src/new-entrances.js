@@ -1,3 +1,4 @@
+import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
 import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
 import {measureSustainableNoticeDelivery} from "./workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js";
@@ -15342,6 +15343,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("地図を開く近くに店の有料広告が出ます。押す前に何が分かるとよいですか？",evaluateFairWebOffers.observe.choices,[evaluateFairWebOffers.observe.answer],"広告と地図の操作"),operationTrial:"fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-observe"},
    {...scenario("旅人が星集めを途中でやめたいと言いました。どの案にしますか？",evaluateFairWebOffers.review.choices,[evaluateFairWebOffers.review.answer],"星集めを続ける自由"),operationTrial:"fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-review"},
+  ]},
+ 'workshop-check-the-rights-and-provenance-of-original-game-stage-assets':{region:'workshop',title:"舞台の絵と音を誰が作り、どこまで使えるか確かめよう",goal:"素材ごとに作った人、使える範囲、追加で確かめることを分けます。",person:'lira',
+  endingAlt:"工房の新作には、職人が描いた絵、頼んで録った音、生成の道具で出した背景候補があります。別の集落でも上演したいので、使い方を確かめます。",
+  intro:"工房の新作には、職人が描いた絵、頼んで録った音、生成の道具で出した背景候補があります。別の集落でも上演したいので、使い方を確かめます。",
+  lesson:"ゲームの知的財産は絵、音、コードなどごとに作成者や許諾を管理します。生成の道具を使った場合も制作過程と配布条件を確認し、後から連絡を受けられるようにします。",
+  scenarios:[
+   {...scenario("工房が買った素材なら、配布するゲームへすべて組み込めますか？",checkGameAssetOwnership.observe.choices,[checkGameAssetOwnership.observe.answer],"素材ごとに違う条件"),operationTrial:"fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-observe"},
+   {...scenario("配布後に作者から、許可した範囲が違うと連絡がありました。何をしますか？",checkGameAssetOwnership.review.choices,[checkGameAssetOwnership.review.answer],"後から確かめられる記録"),operationTrial:"fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

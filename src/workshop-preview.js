@@ -1,3 +1,4 @@
+import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
 import {moderateHarborNoticeCommunity} from "./workshop-respond-privately-to-a-harassment-report-and-improve-community-practices.js";
 import {measureSustainableNoticeDelivery} from "./workshop-reduce-repeat-notice-transfers-and-check-a-sustainability-goal.js";
@@ -6198,6 +6199,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-observe":{button:'workshop-check-the-rights-and-provenance-of-original-game-stage-assets-trial',label:"この判断を試す",success:"素材を入手したことと、必要な使い方を許可されたことを分けます。",run:checkGameAssetOwnership.observe.run,reference:checkGameAssetOwnership.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-review":{button:'workshop-check-the-rights-and-provenance-of-original-game-stage-assets-trial',label:"この判断を試す",success:"権利と利用の記録があると、問題の範囲を絞り、制作者と修正できます。",run:checkGameAssetOwnership.review.run,reference:checkGameAssetOwnership.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-observe":{button:'workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-trial',label:"この判断を試す",success:"広告、基本の案内、費用が発生する操作を、利用者が選ぶ前に区別できます。",run:evaluateFairWebOffers.observe.run,reference:evaluateFairWebOffers.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-review":{button:'workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional-trial',label:"この判断を試す",success:"報酬は用事の妨げにならず、参加や中断を自分で選べる設計にします。",run:evaluateFairWebOffers.review.run,reference:evaluateFairWebOffers.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-observe":{button:'workshop-respond-privately-to-a-harassment-report-and-improve-community-practices-trial',label:"この判断を試す",success:"被害の拡大を止めながら、判断と見直しに必要な範囲で記録を使います。",run:moderateHarborNoticeCommunity.observe.run,reference:moderateHarborNoticeCommunity.observe.reference,draw:drawNoticeLogicTable},
