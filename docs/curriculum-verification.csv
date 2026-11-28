@@ -1412,3 +1412,6 @@ FPL-Methodologies:topic:unspecified:4,workshop-allocation-with-proof,docs/worksh
 FPL-Methodologies:topic:unspecified:5,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
 FPL-Methodologies:outcome:non-core:2,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
 FPL-Methodologies:outcome:non-core:3,workshop-allocation-with-proof,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,docs/workshop-allocation-with-proof-audit.md
+FPL-Methodologies:topic:unspecified:3,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
+FPL-Methodologies:topic:unspecified:7,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
+FPL-Methodologies:outcome:non-core:4,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md

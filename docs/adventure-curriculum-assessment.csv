@@ -1986,3 +1986,6 @@ FPL-Methodologies:トピック:記載なし:4,workshop-allocation-with-proof,検
 FPL-Methodologies:トピック:記載なし:5,workshop-allocation-with-proof,検証済み,自然数の入力と、全体保存・上限・最大割当てを満たすリファインメントを定義し、全場合の証明義務を確かめる。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
 FPL-Methodologies:学習成果:Non-core:2,workshop-allocation-with-proof,検証済み,配分の全条件、場合分け、結果を添えた証明を選び、対応するCoq成果物が型検査を通ることを確かめる。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
 FPL-Methodologies:学習成果:Non-core:3,workshop-allocation-with-proof,検証済み,すべての入力について仕様が成立する証明を確かめ、具体例の実行や仕様のない案との違いを選ぶ。,docs/workshop-allocation-with-proof-audit.md,tests/workshop-allocation-with-proof.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:3,workshop-witness-in-tests,検証済み,入力の範囲、経路、検査したい違反を合わせて、Z3の成立と不成立を照合する。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
+FPL-Methodologies:トピック:記載なし:7,workshop-witness-in-tests,検証済み,条件から探す入力と生成して実行する入力で反例を探し、具体的な再現例を回帰試験に残す。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
+FPL-Methodologies:学習成果:Non-core:4,workshop-witness-in-tests,検証済み,反例の再現・修正・回帰試験・継続する入力生成と制約の検査の順を選び、ツールの結果と照合する。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合

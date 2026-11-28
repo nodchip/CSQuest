@@ -1,3 +1,4 @@
+import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
@@ -5448,6 +5449,16 @@ export const newEntrances={
    {...scenario("四つの例に対し、実際に渡す数と残す数を求めます。",workshopAllocationWithProofTrials.results.choices,[workshopAllocationWithProofTrials.results.answer],"希望と使える数の小さい方を使います。"),operationTrial:"fpl-workshop-allocation-with-proof-results"},
    {...scenario("どの入力でも正しい結果を返すとき、何を一緒に返しますか？",workshopAllocationWithProofTrials.quantifiers.choices,[workshopAllocationWithProofTrials.quantifiers.answer],"すべての入力と、その入力で作った結果を区別します。"),operationTrial:"fpl-workshop-allocation-with-proof-quantifiers"},
    {...scenario("使える数を全部渡す案は、どこで仕様を破りますか？",workshopAllocationWithProofTrials.failures.choices,[workshopAllocationWithProofTrials.failures.answer],"合計を保っても、希望を超える場合があります。"),operationTrial:"fpl-workshop-allocation-with-proof-failures"},
+  ]},
+ 'workshop-witness-in-tests':{region:'workshop',title:"見つけた失敗を、次の変更でも調べられるようにする",goal:"入力を探す方法と、違反を再現する試験を組み合わせよう。",person:'lira',
+  endingAlt:"見習いが違反の出た小さな札を、試験台の決まった入口へもう一度通す。",
+  intro:"道具の境目を調整したところ、ある入力で約束を破ると分かりました。入力を探し、同じ失敗をもう一度起こし、修正後も検査できる手順を選びましょう。",
+  lesson:"制約検査器を使う記号テストは、条件に合う入力を求めます。ファジングは入力を生成して実際に動かし、違反する例を探します。見つけた例は再現できる形で残し、修正後の回帰試験と、変更ごとの検査に使えます。",
+  scenarios:[
+   {...scenario("前の版と修正後で、どの入力の結果が違いますか？",workshopWitnessInTestsTrials.cases.choices,[workshopWitnessInTestsTrials.cases.answer],"二つの版で通る道が変わる境目を見ます。"),operationTrial:"fpl-workshop-witness-in-tests-cases"},
+   {...scenario("違反となる入力は、どんな制約を同時に満たす必要がありますか？",workshopWitnessInTestsTrials.constraint.choices,[workshopWitnessInTestsTrials.constraint.answer],"入力の範囲、経路の条件、結果の三つを合わせます。"),operationTrial:"fpl-workshop-witness-in-tests-constraint"},
+   {...scenario("生成した試験で違反した入力を、どう開発に生かしますか？",workshopWitnessInTestsTrials.replay.choices,[workshopWitnessInTestsTrials.replay.answer],"後から同じ失敗を調べられる記録を残します。"),operationTrial:"fpl-workshop-witness-in-tests-replay"},
+   {...scenario("次の変更から、どの試験と検査を繰り返しますか？",workshopWitnessInTestsTrials.integration.choices,[workshopWitnessInTestsTrials.integration.answer],"実際に動かす試験と、条件に対する検査の役割を分けます。"),operationTrial:"fpl-workshop-witness-in-tests-integration"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
 import {workshopOneWorkerAtATimeTrials} from "./workshop-one-worker-at-a-time.js";
 import {workshopSameChoiceAfterMappingTrials} from "./workshop-same-choice-after-mapping.js";
@@ -5189,6 +5190,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-witness-in-tests-cases":{button:'workshop-witness-in-tests-trial',label:"同じ入力で修正前後を試す",success:"違反が現れる境目の値を見つけられました。",run:workshopWitnessInTestsTrials.cases.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-witness-in-tests-constraint":{button:'workshop-witness-in-tests-trial',label:"制約検査器の入力と結果を調べる",success:"違反する値の有無を条件から調べられました。",run:workshopWitnessInTestsTrials.constraint.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-witness-in-tests-replay":{button:'workshop-witness-in-tests-trial',label:"見つけた反例を回帰試験へ残す",success:"更新後も同じ例を検査できました。",run:workshopWitnessInTestsTrials.replay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-witness-in-tests-integration":{button:'workshop-witness-in-tests-trial',label:"開発時に行う検査の組を選ぶ",success:"三つの確認を変更時に繰り返す手順を選べました。",run:workshopWitnessInTestsTrials.integration.run,draw:drawNoticeLogicTable},
  "fpl-workshop-allocation-with-proof-specification":{button:'workshop-allocation-with-proof-trial',label:"配分の三つの約束を選ぶ",success:"検査する仕様を選べました。",run:workshopAllocationWithProofTrials.specification.run,draw:drawNoticeLogicTable},
  "fpl-workshop-allocation-with-proof-proof":{button:'workshop-allocation-with-proof-trial',label:"仕様を示す場合分けを選ぶ",success:"二つの場合の根拠を説明できました。",run:workshopAllocationWithProofTrials.proof.run,draw:drawNoticeLogicTable},
  "fpl-workshop-allocation-with-proof-results":{button:'workshop-allocation-with-proof-trial',label:"証明した道具を例で試す",success:"結果が仕様に合うことを照合できました。",run:workshopAllocationWithProofTrials.results.run,draw:drawNoticeLogicTable},
