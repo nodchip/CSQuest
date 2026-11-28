@@ -1,3 +1,4 @@
+import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
 import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
@@ -9017,6 +9018,15 @@ export const newEntrances={
    {...scenario("共通の並びを選ぶ条件は何ですか？",ribbonGridStorageCases.pattern.choices,[ribbonGridStorageCases.pattern.answer],"二本の帯から、順番を保って同じ色を選ぶ"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-pattern"},
    {...scenario("長さだけが必要なら、どちらの表で求められますか？",ribbonGridStorageCases.storage.choices,[ribbonGridStorageCases.storage.answer],"全表と二行でそれぞれ何が求められるか"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-storage"},
    {...scenario("並びの復元にも備えるには、何を先に決めますか？",ribbonGridStorageCases.rebuild.choices,[ribbonGridStorageCases.rebuild.answer],"依頼に必要な納品物で方法を選ぶ"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-rebuild"},
+  ]},
+ 'workshop-put-a-ceiling-and-a-floor-on-work':{region:'workshop',title:"作業と補助マスの上限が分かりました",goal:"表の値を確かめ、すべての n ≥ 1 で成り立つ上界と下界を選びましょう。",person:'lira',
+  endingAlt:"倉庫の係が、陶板を積み上げて大きさを測っています。",
+  intro:"倉庫で箱数 n に応じた作業回数と補助マスの式が分かりました。どの箱数でも使える見積もりを作ります。",
+  lesson:"O は定数倍で上から、Ω は下から、Θ は両方から成長を抑えます。入力が十分に大きい範囲で成り立つ定数と開始点を選びます。",
+  scenarios:[
+   {...scenario("表にない n でも12n²が上界になる理由は何ですか？",matchingWorkBoundsCases.upper.choices,[matchingWorkBoundsCases.upper.answer],"箱数 n と、作業 3n² + 2n + 7"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-upper"},
+   {...scenario("二次の上下界と三次の上界から、何が言えますか？",matchingWorkBoundsCases.tight.choices,[matchingWorkBoundsCases.tight.answer],"どこを境に、どの向きに抑えるか"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-tight"},
+   {...scenario("作業の時間と補助領域をそれぞれ O で表してください。",matchingWorkBoundsCases.memory.choices,[matchingWorkBoundsCases.memory.answer],"時間と補助領域を別々に見積もる"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-memory"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

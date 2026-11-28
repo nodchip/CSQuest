@@ -522,7 +522,7 @@ AL-Complexity:トピック:CS Core:1b,AL,AL-Complexity,トピック,CS Core,1b,�
 AL-Complexity:トピック:CS Core:1c,AL,AL-Complexity,トピック,CS Core,1c,入力規模と基本操作,検証済み,入力規模を冊数、基本操作を番号の比較として選び、４規模で同じ条件の線形探索と二分探索を比べる。整列と最後の一致確認の費用は別に扱う。[検証記録](archive-search-policy-audit.md),coverage-al-complexity.md,20,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:1d,AL,AL-Complexity,トピック,CS Core,1d,時間と領域の効率,検証済み,同じ値を求める全表と二行の記憶量、復元時の作業を区別する。,coverage-al-complexity.md,21,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2,AL,AL-Complexity,トピック,CS Core,2,漸近計算量の分析,部分,334・335で固定の成長と上界を比較。一般の平均・最悪の分析は未評価。,coverage-al-complexity.md,22,原典照合結果は監査記録参照・親子重複候補
-AL-Complexity:トピック:CS Core:2a,AL,AL-Complexity,トピック,CS Core,2a,O・Ω・Θ の形式的記法,部分,335で固定関数と上界を比較。３記法の形式的な証明全体は未評価。,coverage-al-complexity.md,23,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:2a,AL,AL-Complexity,トピック,CS Core,2a,O・Ω・Θ の形式的記法,検証済み,正の定数と開始点を用い、固定関数の上界と下界を不等式で選ぶ。,coverage-al-complexity.md,23,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b,AL,AL-Complexity,トピック,CS Core,2b,基本的な成長と代表例,部分,88・334・342で複数の成長を比較。一般の導出と全例は未評価。,coverage-al-complexity.md,24,原典照合結果は監査記録参照・親子重複候補
 AL-Complexity:トピック:CS Core:2b-i,AL,AL-Complexity,トピック,CS Core,2b-i,定数,部分,334で指定された棚を１回で直接参照する模型を比較。一般のデータ構造や実機の性能は未評価。,coverage-al-complexity.md,25,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-ii,AL,AL-Complexity,トピック,CS Core,2b-ii,対数,部分,88・334で二分探索などを比較。一般の導出は未評価。,coverage-al-complexity.md,26,原典照合結果は監査記録参照
@@ -563,7 +563,7 @@ AL-Complexity:学習成果:CS Core:12,AL,AL-Complexity,学習成果,CS Core,12,N
 AL-Complexity:学習成果:CS Core:13,AL,AL-Complexity,学習成果,CS Core,13,NP完全問題の例,部分,411・412で固定例を操作。一般の説明は未評価。,coverage-al-complexity.md,66,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:14,AL,AL-Complexity,学習成果,KA Core,14,漸化式による再帰の時間分析,部分,409で固定の書込みを比較。一般の導出は未評価。,coverage-al-complexity.md,67,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:15,AL,AL-Complexity,学習成果,KA Core,15,マスター定理を使う,部分,409・410で固定した２分割と費用を比較。一般の条件は未評価。,coverage-al-complexity.md,68,原典照合結果は監査記録参照
-AL-Complexity:学習成果:KA Core:16,AL,AL-Complexity,学習成果,KA Core,16,O 記法による時間・領域の上界,部分,335で固定関数の上界を比較。一般の時間・領域分析は未評価。,coverage-al-complexity.md,69,原典照合結果は監査記録参照
+AL-Complexity:学習成果:KA Core:16,AL,AL-Complexity,学習成果,KA Core,16,O 記法による時間・領域の上界,ゲーム内の代替評価を検証済み,作業回数と補助領域に別々の上界を選び、固定式を成長として報告する。,coverage-al-complexity.md,69,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:17,AL,AL-Complexity,学習成果,KA Core,17,Cook–Levin の定理と SAT の NP 完全性,部分,867で受理する記録と充足割当ての固定対応、SAT の候補検証と NP 完全性を説明。一般の証明と自由な説明は未評価。,coverage-al-complexity.md,70,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:18,AL,AL-Complexity,学習成果,KA Core,18,P と NP,部分,412・414で候補検証とクラスの関係を操作。一般の説明は未評価。,coverage-al-complexity.md,71,原典照合結果は監査記録参照
 AL-Complexity:学習成果:KA Core:19,AL,AL-Complexity,学習成果,KA Core,19,帰着による NP 完全性の証明,部分,411・413で固定の問題変換を操作。完全な証明の構築は未評価。,coverage-al-complexity.md,72,原典照合結果は監査記録参照

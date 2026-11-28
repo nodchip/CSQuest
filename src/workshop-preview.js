@@ -1,3 +1,4 @@
+import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
 import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
@@ -5525,6 +5526,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-put-a-ceiling-and-a-floor-on-work-upper":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"各項を n² の定数倍で抑えれば、1以上のすべての整数 n に通用します。",run:matchingWorkBoundsCases.upper.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-a-ceiling-and-a-floor-on-work-tight":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"n² ≤ n³ なので三次の上界も使えます。二次は上下両方から抑えられます。",run:matchingWorkBoundsCases.tight.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-put-a-ceiling-and-a-floor-on-work-memory":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"補助マスの5は n ≥ 1 なら5nで抑えられます。",run:matchingWorkBoundsCases.memory.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-pattern":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"どちらでも飛び飛びに選び、残った文字の順序は保ちます。",run:ribbonGridStorageCases.pattern.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-storage":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"次の行の長さを出すには直前の行と今の行があれば足ります。",run:ribbonGridStorageCases.storage.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-rebuild":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"必要な出力と使える領域を決めると、保存と再計算の判断ができます。",run:ribbonGridStorageCases.rebuild.run,draw:drawNoticeLogicTable},
