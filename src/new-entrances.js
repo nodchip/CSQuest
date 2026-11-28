@@ -1,3 +1,4 @@
+import {WorkshopBufferShaderPipeline} from "./workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model.js";
 import {WorkshopRenderingEquation} from "./workshop-add-emission-and-two-reflected-light-directions.js";
 import {WorkshopRadiometryTransport} from "./workshop-trace-light-through-emission-reflection-and-scattering.js";
 import {WorkshopSceneAndClipping} from "./workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window.js";
@@ -11007,6 +11008,15 @@ export const newEntrances={
    {...scenario("二方向の光はそれぞれどれだけ反射しますか？",WorkshopRenderingEquation.contribution.choices,[WorkshopRenderingEquation.contribution.answer],"ある一点から一つの向きへの光を見積もる"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-contribution"},
    {...scenario("片方の方向を遮ると、出ていく光はどうなりますか？",WorkshopRenderingEquation.emission.choices,[WorkshopRenderingEquation.emission.answer],"面を光らせ、入ってきた光を遮る"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-emission"},
    {...scenario("別の面から来る光も含めると、何が必要ですか？",WorkshopRenderingEquation.many.choices,[WorkshopRenderingEquation.many.answer],"別の壁を反射して届く光も考える"),operationTrial:"fpl-workshop-add-emission-and-two-reflected-light-directions-many"},
+  ]},
+ 'workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model':{region:'workshop',title:"頂点とシェーダーをつないで立方体を描いた",goal:"描画の工程を並べ、立方体を表示する部品と、向きを変えて再描画する手順を選んでください。",person:'lira',
+  endingAlt:"工房の画面で色付きの立方体を回し、見える面が変わることを確かめる職人",
+  intro:"図形を作る係が、画面で立方体の向きを変えたいそうです。形の記録を組み、何を渡すと描けるか確かめます。",
+  lesson:"頂点バッファの位置や色、頂点を結ぶ索引、変換や色を計算するシェーダーをつなぐと立体を描けます。向きや深さの条件だけが変わるときは、同じ形を使って再描画できます。",
+  scenarios:[
+   {...scenario("形が画面に映るまで、どんな順で処理しますか？",WorkshopBufferShaderPipeline.pipeline.choices,[WorkshopBufferShaderPipeline.pipeline.answer],"３次元の形が画面の点になるまで"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-pipeline"},
+   {...scenario("この立方体の描画には何を用意しますか？",WorkshopBufferShaderPipeline.assets.choices,[WorkshopBufferShaderPipeline.assets.answer],"立方体の描画に渡す物を用意する"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-assets"},
+   {...scenario("向きや深さを変えたら、何を渡し直しますか？",WorkshopBufferShaderPipeline.live.choices,[WorkshopBufferShaderPipeline.live.answer],"模型を回したときに、情報を再利用する"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-live"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
