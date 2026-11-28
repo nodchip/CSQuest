@@ -1,3 +1,4 @@
+import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
@@ -5286,6 +5287,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-a-name-to-the-right-ledger-paths":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"名前と台帳の識別番号を照合する",success:"同じ名前と同じ実体を区別しました。",run:workshopFollowANameToTheRightLedgerTrials.paths.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-a-name-to-the-right-ledger-indices":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"二つの探索で確認する名前の数を比べる",success:"順番を使って探す候補を減らせました。",run:workshopFollowANameToTheRightLedgerTrials.indices.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-a-name-to-the-right-ledger-real":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"索引と最後の名前の照合を選ぶ",success:"探す範囲と、確かめる名前を分けました。",run:workshopFollowANameToTheRightLedgerTrials.real.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-a-name-to-the-right-ledger-updates":{button:'workshop-follow-a-name-to-the-right-ledger-trial',label:"名前と保存場所の対応を更新する",success:"名前を変えたり記録を移したりしても、正しい内容にたどり着けました。",run:workshopFollowANameToTheRightLedgerTrials.updates.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-next-ledger-fragmentation":{button:'workshop-make-room-for-the-next-ledger-trial',label:"二つの断片化と記録を移す費用を比べる",success:"余り方に合う対処を選べました。",run:workshopMakeRoomForTheNextLedgerTrials.fragmentation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-next-ledger-bitmap":{button:'workshop-make-room-for-the-next-ledger-trial',label:"ビット表で連続する範囲を見つける",success:"合計と続いている数を区別しました。",run:workshopMakeRoomForTheNextLedgerTrials.bitmap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-next-ledger-list":{button:'workshop-make-room-for-the-next-ledger-trial',label:"リストの確保、返却、番号を区別する",success:"先頭から使う場合と連続した場所を探す場合を比べました。",run:workshopMakeRoomForTheNextLedgerTrials.list.run,draw:drawNoticeLogicTable},

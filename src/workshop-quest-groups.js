@@ -53,9 +53,10 @@ const groups=[
  {id:'protect-the-workshop-and-its-records',title:"工房と記録を守る",quests:['workshop-keep-the-access-paths-safe','workshop-restore-after-a-maintenance-notice','workshop-read-the-credential-and-check-the-permission','workshop-who-guards-each-room-of-the-machine']},
  {id:'keep-memory-for-each-job',title:"仕事のための記憶を割り当てる",quests:['workshop-find-where-each-page-is-kept','workshop-keep-only-authorized-pages','workshop-fit-the-busy-ledgers-in-fast-memory','workshop-finish-the-table-with-fewer-page-loads','workshop-copy-a-page-only-when-it-changes']},
  {id:'guide-the-workshop-machines',title:"仕事を装置へつなぐ",quests:['workshop-keep-the-deliveries-moving','workshop-choose-the-shelf-behind-the-storage','workshop-send-one-request-to-different-machines','workshop-recover-a-delivery-without-duplicating-it']},
- {id:'organize-the-workshop-files',title:"記録の名前と置き場所を整える",quests:['workshop-read-the-ledger-with-the-right-mode','workshop-find-the-file-behind-the-shared-path','workshop-choose-how-to-place-the-ledger-pages','workshop-make-room-for-the-next-ledger']},
+ {id:'organize-the-workshop-files',title:"記録の名前と置き場所を整える",quests:['workshop-read-the-ledger-with-the-right-mode','workshop-find-the-file-behind-the-shared-path','workshop-choose-how-to-place-the-ledger-pages','workshop-make-room-for-the-next-ledger','workshop-follow-a-name-to-the-right-ledger']},
 ];
 const prerequisites={
+ 'workshop-follow-a-name-to-the-right-ledger':["workshop-make-room-for-the-next-ledger"],
  'workshop-make-room-for-the-next-ledger':["workshop-choose-how-to-place-the-ledger-pages"],
  'workshop-choose-how-to-place-the-ledger-pages':["workshop-find-the-file-behind-the-shared-path"],
  'workshop-find-the-file-behind-the-shared-path':["workshop-read-the-ledger-with-the-right-mode"],

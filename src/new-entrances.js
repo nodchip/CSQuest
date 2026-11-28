@@ -1,3 +1,4 @@
+import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
 import {workshopMakeRoomForTheNextLedgerTrials} from "./workshop-make-room-for-the-next-ledger.js";
 import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
@@ -6516,6 +6517,16 @@ export const newEntrances={
    {...scenario("空きが五つあるとき、三つ続く場所が必要なら何を見ますか？",workshopMakeRoomForTheNextLedgerTrials.bitmap.choices,[workshopMakeRoomForTheNextLedgerTrials.bitmap.answer],"空いている区画の番号と、特定の区画を返した後を比べます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-bitmap"},
    {...scenario("一つの区画を貸したり返したりする場合、空きリストのどこを変えますか？",workshopMakeRoomForTheNextLedgerTrials.list.choices,[workshopMakeRoomForTheNextLedgerTrials.list.answer],"空きの次の項目が、実際の装置で隣かどうか見ます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-list"},
    {...scenario("小さい記録と長い記録には、どんな配置や空きの管理を選びますか？",workshopMakeRoomForTheNextLedgerTrials.select.choices,[workshopMakeRoomForTheNextLedgerTrials.select.answer],"使う区画の数や、書き足すことを考えます。"),operationTrial:"fpl-workshop-make-room-for-the-next-ledger-select"},
+  ]},
+ 'workshop-follow-a-name-to-the-right-ledger':{region:'workshop',title:"たくさんの名前から、必要な台帳を探す",goal:"名前を探す順番を決め、台帳の番号と置き場所を確かめよう。",person:'lira',
+  endingAlt:"広い書庫で二人が読みたい台帳の名前をたどり、別の仲間が読み取り台に正しい台帳を届けている。",
+  intro:"書庫が広がり、同じ名前の台帳が別々の場所にあります。一覧から一枚ずつ探す方法と、名前で目当ての場所を絞る方法を試しましょう。名前を変えた台帳を前の場所へ探しに行かないようにします。",
+  lesson:"ディレクトリはそれぞれの場所で名前とファイルの識別番号を対応づけます。小さな一覧を順に探す方法や、大きいディレクトリで索引を使う方法があります。名前から番号を見つけた後、管理情報によってファイルの実際の置き場所へたどります。",
+  scenarios:[
+   {...scenario("二つの書庫で同じ名前を見つけたら、同じ台帳かどうかをどう判断しますか？",workshopFollowANameToTheRightLedgerTrials.paths.choices,[workshopFollowANameToTheRightLedgerTrials.paths.answer],"名前を見つけた場所と、そこに載る識別番号を見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-paths"},
+   {...scenario("32件のうち後ろのほうにある台帳29を、いくつの名前で見つけられますか？",workshopFollowANameToTheRightLedgerTrials.indices.choices,[workshopFollowANameToTheRightLedgerTrials.indices.answer],"最初から確かめる場合と、並びを使って候補を減らす場合を比べます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-indices"},
+   {...scenario("大きな書庫で、名前から候補を絞ったら何を確認しますか？",workshopFollowANameToTheRightLedgerTrials.real.choices,[workshopFollowANameToTheRightLedgerTrials.real.answer],"似た表示や同じハッシュでも、本当に同じ名前かを見ます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-real"},
+   {...scenario("台帳の名前や、本文の実際の置き場所が変わったら、何を更新しますか？",workshopFollowANameToTheRightLedgerTrials.updates.choices,[workshopFollowANameToTheRightLedgerTrials.updates.answer],"名前から台帳を探す情報と、台帳の本文を探す情報を分けます。"),operationTrial:"fpl-workshop-follow-a-name-to-the-right-ledger-updates"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
