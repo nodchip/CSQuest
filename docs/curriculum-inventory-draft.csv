@@ -524,9 +524,9 @@ AL-Complexity:トピック:CS Core:1d,AL,AL-Complexity,トピック,CS Core,1d,�
 AL-Complexity:トピック:CS Core:2,AL,AL-Complexity,トピック,CS Core,2,漸近計算量の分析,部分,334・335で固定の成長と上界を比較。一般の平均・最悪の分析は未評価。,coverage-al-complexity.md,22,原典照合結果は監査記録参照・親子重複候補
 AL-Complexity:トピック:CS Core:2a,AL,AL-Complexity,トピック,CS Core,2a,O・Ω・Θ の形式的記法,検証済み,正の定数と開始点を用い、固定関数の上界と下界を不等式で選ぶ。,coverage-al-complexity.md,23,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b,AL,AL-Complexity,トピック,CS Core,2b,基本的な成長と代表例,部分,88・334・342で複数の成長を比較。一般の導出と全例は未評価。,coverage-al-complexity.md,24,原典照合結果は監査記録参照・親子重複候補
-AL-Complexity:トピック:CS Core:2b-i,AL,AL-Complexity,トピック,CS Core,2b-i,定数,部分,334で指定された棚を１回で直接参照する模型を比較。一般のデータ構造や実機の性能は未評価。,coverage-al-complexity.md,25,原典照合結果は監査記録参照
-AL-Complexity:トピック:CS Core:2b-ii,AL,AL-Complexity,トピック,CS Core,2b-ii,対数,部分,88・334で二分探索などを比較。一般の導出は未評価。,coverage-al-complexity.md,26,原典照合結果は監査記録参照
-AL-Complexity:トピック:CS Core:2b-iii,AL,AL-Complexity,トピック,CS Core,2b-iii,線形,部分,88・334で逐次操作を比較。一般の導出は未評価。,coverage-al-complexity.md,27,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:2b-i,AL,AL-Complexity,トピック,CS Core,2b-i,定数,検証済み,位置既知の直接参照を四規模で比較する。,coverage-al-complexity.md,25,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:2b-ii,AL,AL-Complexity,トピック,CS Core,2b-ii,対数,検証済み,2の累乗の枠を半減して1枠にする手順を比較する。,coverage-al-complexity.md,26,原典照合結果は監査記録参照
+AL-Complexity:トピック:CS Core:2b-iii,AL,AL-Complexity,トピック,CS Core,2b-iii,線形,検証済み,各枠を一度見る回数が枠数になることを比較する。,coverage-al-complexity.md,27,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-iv,AL,AL-Complexity,トピック,CS Core,2b-iv,n log n,検証済み,マージソートで併合の段数と各段の書き戻しを４規模で調べ、その積が n log₂ n になる理由を選ぶ。クイックソートの分割が偏る場合と比較する。[検証記録](archive-run-sorting-audit.md),coverage-al-complexity.md,28,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-v,AL,AL-Complexity,トピック,CS Core,2b-v,二次,検証済み,４規模で選択ソートと逆順に対する挿入ソートを動かし、比較回数の和が n(n−1)/2 になることを確かめる。昇順に対する挿入ソートの n−1 回と比べる。[検証記録](archive-sort-work-audit.md),coverage-al-complexity.md,29,原典照合結果は監査記録参照
 AL-Complexity:トピック:CS Core:2b-vi,AL,AL-Complexity,トピック,CS Core,2b-vi,多項式,部分,334の二次の例。一般の多項式と代表例の比較は未評価。,coverage-al-complexity.md,30,原典照合結果は監査記録参照
@@ -552,7 +552,7 @@ AL-Complexity:学習成果:CS Core:1,AL,AL-Complexity,学習成果,CS Core,1,初
 AL-Complexity:学習成果:CS Core:2,AL,AL-Complexity,学習成果,CS Core,2,各基本的成長を例で説明,部分,88・334・336・342の固定例。全種類と自由な説明は未評価。,coverage-al-complexity.md,55,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:3,AL,AL-Complexity,学習成果,CS Core,3,各成長を示すアルゴリズムを説明,部分,88・334・342の固定例。全種類と自由な説明は未評価。,coverage-al-complexity.md,56,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:4,AL,AL-Complexity,学習成果,CS Core,4,基礎単位の各アルゴリズムの計算量と理由,部分,88・342などの操作回数。全アルゴリズムと一般的な理由は未評価。,coverage-al-complexity.md,57,原典照合結果は監査記録参照
-AL-Complexity:学習成果:CS Core:5,AL,AL-Complexity,学習成果,CS Core,5,単純な手順の成長を非形式的に評価,部分,334で３種類の操作を比較。未知の手順への適用は未評価。,coverage-al-complexity.md,58,原典照合結果は監査記録参照
+AL-Complexity:学習成果:CS Core:5,AL,AL-Complexity,学習成果,CS Core,5,単純な手順の成長を非形式的に評価,ゲーム内の代替評価を検証済み,棚が増えた場合の三手順の回数を予想し、前提を確認する。,coverage-al-complexity.md,58,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:6,AL,AL-Complexity,学習成果,CS Core,6,実装と実行の実行可能性を考え解法を選択,部分,344で固定探索の比較。一般の設計と実行可能性は未評価。,coverage-al-complexity.md,59,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:7,AL,AL-Complexity,学習成果,CS Core,7,規模を変えた実測と理論分析を比較,ゲーム内の代替評価を検証済み,二規模の計測を線形探索の O(n) と二分探索の O(log n) の最悪回数と比較する。,coverage-al-complexity.md,60,原典照合結果は監査記録参照
 AL-Complexity:学習成果:CS Core:8,AL,AL-Complexity,学習成果,CS Core,8,時間と領域のトレードオフを例示,ゲーム内の代替評価を検証済み,納品する情報が異なる三場面で時間と領域のどちらを使うか選ぶ。,coverage-al-complexity.md,61,原典照合結果は監査記録参照

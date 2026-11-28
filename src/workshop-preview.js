@@ -1,3 +1,4 @@
+import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
@@ -5526,6 +5527,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-shelfCounts":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"仕事はそれぞれ1回ずつ、半分にする回数、枠の数で決まります。",run:threeShelfGrowthCases.shelfCounts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-moreShelves":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"128 = 2⁷ なので、半分を7回取ると1になります。",run:threeShelfGrowthCases.moreShelves.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-indexCost":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"数え方には棚の構造や位置情報の前提があります。",run:threeShelfGrowthCases.indexCost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-a-ceiling-and-a-floor-on-work-upper":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"各項を n² の定数倍で抑えれば、1以上のすべての整数 n に通用します。",run:matchingWorkBoundsCases.upper.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-a-ceiling-and-a-floor-on-work-tight":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"n² ≤ n³ なので三次の上界も使えます。二次は上下両方から抑えられます。",run:matchingWorkBoundsCases.tight.run,draw:drawNoticeLogicTable},
  "fpl-workshop-put-a-ceiling-and-a-floor-on-work-memory":{button:'workshop-put-a-ceiling-and-a-floor-on-work-trial',label:"この判断を試す",success:"補助マスの5は n ≥ 1 なら5nで抑えられます。",run:matchingWorkBoundsCases.memory.run,draw:drawNoticeLogicTable},

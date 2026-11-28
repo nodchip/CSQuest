@@ -1,3 +1,4 @@
+import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
@@ -9027,6 +9028,15 @@ export const newEntrances={
    {...scenario("表にない n でも12n²が上界になる理由は何ですか？",matchingWorkBoundsCases.upper.choices,[matchingWorkBoundsCases.upper.answer],"箱数 n と、作業 3n² + 2n + 7"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-upper"},
    {...scenario("二次の上下界と三次の上界から、何が言えますか？",matchingWorkBoundsCases.tight.choices,[matchingWorkBoundsCases.tight.answer],"どこを境に、どの向きに抑えるか"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-tight"},
    {...scenario("作業の時間と補助領域をそれぞれ O で表してください。",matchingWorkBoundsCases.memory.choices,[matchingWorkBoundsCases.memory.answer],"時間と補助領域を別々に見積もる"),operationTrial:"fpl-workshop-put-a-ceiling-and-a-floor-on-work-memory"},
+  ]},
+ 'workshop-read-one-shelf-half-the-shelves-or-all-of-them':{region:'workshop',title:"棚が広がったときの手間を見積もれました",goal:"それぞれの回数の増え方を見分け、次の棚で起こることを選びましょう。",person:'lira',
+  endingAlt:"配達所で見習いが、棚の仕切りと入れた品を確かめています。",
+  intro:"位置が分かる枠を一つ読む、半分ずつ候補を減らす、全体を一度読む。三つの作業を棚の大きさを変えて比べます。",
+  lesson:"直接読む回数は一定、候補を毎回半分にする回数は対数に従い、すべてを一度読む回数は線形に増えます。手順ごとに回数を数える条件があります。",
+  scenarios:[
+   {...scenario("表の三つの作業は、それぞれ何に比例して増えますか？",threeShelfGrowthCases.shelfCounts.choices,[threeShelfGrowthCases.shelfCounts.answer],"番号順の札を用意した棚で数える"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-shelfCounts"},
+   {...scenario("128枠で上から順に数えると何回ですか？",threeShelfGrowthCases.moreShelves.choices,[threeShelfGrowthCases.moreShelves.answer],"128枠になったときの仕事を予想する"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-moreShelves"},
+   {...scenario("どの速さで棚を調べられるかは何で変わりますか？",threeShelfGrowthCases.indexCost.choices,[threeShelfGrowthCases.indexCost.answer],"番号から何が分かるかを見て手順を選ぶ"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-indexCost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
