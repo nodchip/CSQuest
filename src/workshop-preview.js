@@ -1,3 +1,4 @@
+import {privacyAndSafetyInLibraryTokens} from "./workshop-keep-a-library-token-useful-without-publishing-reader-records.js";
 import {inclusiveGuildTrailMap} from "./workshop-check-who-can-use-the-guilds-new-trail-map.js";
 import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
 import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
@@ -5852,6 +5853,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-observe":{button:'workshop-keep-a-library-token-useful-without-publishing-reader-records-trial',label:"この判断を試す",success:"必要な情報だけを公開し、記録へのアクセス、後からの照合、保存する期間も考えます。番号自体も誰と結び付くかを確かめます。",run:privacyAndSafetyInLibraryTokens.observe.run,reference:privacyAndSafetyInLibraryTokens.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-review":{button:'workshop-keep-a-library-token-useful-without-publishing-reader-records-trial',label:"この判断を試す",success:"安全な引き渡しと情報を守る設計は、間違いの回復や代替手段も含めて評価します。",run:privacyAndSafetyInLibraryTokens.review.run,reference:privacyAndSafetyInLibraryTokens.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-can-use-the-guilds-new-trail-map-observe":{button:'workshop-check-who-can-use-the-guilds-new-trail-map-trial',label:"この判断を試す",success:"環境と操作の違いを変更対象にし、目的を達成できたかを評価します。",run:inclusiveGuildTrailMap.observe.run,reference:inclusiveGuildTrailMap.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-can-use-the-guilds-new-trail-map-review":{button:'workshop-check-who-can-use-the-guilds-new-trail-map-trial',label:"この判断を試す",success:"身体、認知、道具、利用場所を一緒に考えます。人から聞いた必要と、観察した結果を設計へ戻します。",run:inclusiveGuildTrailMap.review.run,reference:inclusiveGuildTrailMap.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-observe":{button:'workshop-include-repair-and-disposal-when-choosing-a-guide-lantern-trial',label:"この判断を試す",success:"製作・使用・交換を同じ期間で加えると9＋8＋9＝26、12＋8＋3＝23です。実際の廃棄や修理で結果は変わり得ます。",run:guideLanternLifecycle.observe.run,reference:guideLanternLifecycle.observe.reference,draw:drawNoticeLogicTable},

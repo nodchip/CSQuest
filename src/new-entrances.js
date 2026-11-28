@@ -1,3 +1,4 @@
+import {privacyAndSafetyInLibraryTokens} from "./workshop-keep-a-library-token-useful-without-publishing-reader-records.js";
 import {inclusiveGuildTrailMap} from "./workshop-check-who-can-use-the-guilds-new-trail-map.js";
 import {guideLanternLifecycle} from "./workshop-include-repair-and-disposal-when-choosing-a-guide-lantern.js";
 import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
@@ -12220,6 +12221,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("工房以外で地図を使えるようにするには、何を変えますか？",inclusiveGuildTrailMap.observe.choices,[inclusiveGuildTrailMap.observe.answer],"試用した架空の条件"),operationTrial:"fpl-workshop-check-who-can-use-the-guilds-new-trail-map-observe"},
    {...scenario("設置前にどんな人間要因を調べますか？",inclusiveGuildTrailMap.review.choices,[inclusiveGuildTrailMap.review.answer],"設置前に見る条件"),operationTrial:"fpl-workshop-check-who-can-use-the-guilds-new-trail-map-review"},
+  ]},
+ 'workshop-keep-a-library-token-useful-without-publishing-reader-records':{region:'workshop',title:"受け取りの札で、必要なことだけを知らせよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"書庫の受け取り口で予約の順番を知らせます。待つ人に必要な情報と、書庫だけが使う記録を分けます。",
+  intro:"書庫の受け取り口で予約の順番を知らせます。待つ人に必要な情報と、書庫だけが使う記録を分けます。",
+  lesson:"設計上の判断によって、不必要な公開、誤った引き渡し、復旧の負担が変わります。何を見せるか、誰が記録を扱うか、間違えたときにどう戻せるかを決め、使う人と確認担当への影響を調べます。",
+  scenarios:[
+   {...scenario("広場に公開する内容をどこまでに絞りますか？",privacyAndSafetyInLibraryTokens.observe.choices,[privacyAndSafetyInLibraryTokens.observe.answer],"公開掲示の案"),operationTrial:"fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-observe"},
+   {...scenario("札が失われたり他の人が見たりした場合、何を試しますか？",privacyAndSafetyInLibraryTokens.review.choices,[privacyAndSafetyInLibraryTokens.review.answer],"紛失や呼び違いを試す"),operationTrial:"fpl-workshop-keep-a-library-token-useful-without-publishing-reader-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
