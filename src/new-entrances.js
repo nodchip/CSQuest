@@ -1,3 +1,4 @@
+import {physicalAccessEquivalentTasks} from "./workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions.js";
 import {dispenserLinkAndReceipt} from "./workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation.js";
 import {workshopIotLinkChoice} from "./workshop-connect-workshop-objects-by-the-link-that-fits-their-location.js";
 import {mazeCadCamPathCheck} from "./workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.js";
@@ -11932,6 +11933,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("線を置けない教室で、３０回の通知の消費と通信の条件を比べます。",dispenserLinkAndReceipt.select.choices,[dispenserLinkAndReceipt.select.answer],"教室で色付きの札を一枚ずつ渡す練習用の装置"),operationTrial:"fpl-workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation-select"},
    {...scenario("札を一枚渡したあとで応答が来ません。次に何を送ってよいですか？",dispenserLinkAndReceipt.retry.choices,[dispenserLinkAndReceipt.retry.answer],"札を出した記録を送ったあと、応答が途切れた"),operationTrial:"fpl-workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation-retry"},
+  ]},
+ 'workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions':{region:'workshop',title:"座ったままでも橋の模型を選び、動かせるようにしよう",goal:"届く高さと入力の条件を変え、選択から停止まで同じ作業をできるか確かめます。",person:'lira',
+  endingAlt:"座った位置から橋を選んで動かせる台と、通りやすい展示室",
+  intro:"橋の模型の握りが高く、長く握り続けることが難しい人もいます。みんなが同じ模型を自分で動かす方法を考えます。",
+  lesson:"運動に制約がある人にも展示を使ってもらうには、操作の高さ、押し続ける必要、持てる時間、通路や停止の位置を確かめます。姿勢や入力が異なっても、同じ操作と結果にたどり着けるようにし、使う人と試して困った箇所を記録します。",
+  scenarios:[
+   {...scenario("腕を高く伸ばさなくても、模型を操れるようにするには？",physicalAccessEquivalentTasks.reach.choices,[physicalAccessEquivalentTasks.reach.answer],"来場者が模型の橋を動かす三つの方法"),operationTrial:"fpl-workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions-reach"},
+   {...scenario("新しい配置と入力を試すとき、何の記録を残しますか？",physicalAccessEquivalentTasks.evaluate.choices,[physicalAccessEquivalentTasks.evaluate.answer],"新しい橋の展示を試す"),operationTrial:"fpl-workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions-evaluate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
