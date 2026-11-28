@@ -1,3 +1,4 @@
+import {undirectedGibbsLanternCases} from "./workshop-draw-one-lantern-color-at-a-time-from-its-neighbors.js";
 import {lampIndependencePathsCases} from "./workshop-close-or-open-an-evidence-path-before-reading-the-lamps.js";
 import {bayesVariableEliminationCases} from "./workshop-sum-only-the-hidden-weather-states-that-are-needed.js";
 import {fogUtilitySelectionCases} from "./workshop-cover-the-ledgers-when-the-expected-damage-justifies-it.js";
@@ -9620,6 +9621,15 @@ export const newEntrances={
    {...scenario("共通の原因や途中にある値が分かったとき、道筋はどう変わりますか？",lampIndependencePathsCases.fork.choices,[lampIndependencePathsCases.fork.answer],"二つの灯りの観測を、道筋に沿って見る"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-fork"},
    {...scenario("二つの矢印が集まる地点や、その先の値が分かったときはどうですか？",lampIndependencePathsCases.collider.choices,[lampIndependencePathsCases.collider.answer],"二つの原因 A と B から X に矢印が集まる"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-collider"},
    {...scenario("Xをほかの節から隔てるマルコフ毛布は、どの節からなりますか？",lampIndependencePathsCases.blanket.choices,[lampIndependencePathsCases.blanket.answer],"Xについて知るために、先に条件として置く節を選ぶ"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-blanket"},
+  ]},
+ 'workshop-draw-one-lantern-color-at-a-time-from-its-neighbors':{region:'workshop',title:"隣の灯りの色に合わせて、くじから次の色を引けました",goal:"重みを確率に直し、片方を条件にして引き直す順を選びましょう。",person:'lira',
+  endingAlt:"工房の見習いが二つの灯りの片方を残し、袋から色の石を一つ取り出しています。",
+  intro:"二つの灯りは近くに同じ色があると、その組が出やすくなります。台帳を全て数える方法と、片方の色から次のくじを引く方法を試します。",
+  lesson:"マルコフネットワークは無向の関係に重みを置いて、全体の和で確率に直します。ギブスサンプリングは、他の変数の今の値を条件に、一つの変数を引き直します。",
+  scenarios:[
+   {...scenario("四つの組の重みから、確率をどう求めますか？",undirectedGibbsLanternCases.weights.choices,[undirectedGibbsLanternCases.weights.answer],"二つの灯りが同じ色のとき、重みを大きくする"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-weights"},
+   {...scenario("左と右を順に引き直したとき、どの値を次の条件にしますか？",undirectedGibbsLanternCases.conditional.choices,[undirectedGibbsLanternCases.conditional.answer],"片方の色を固定し、もう片方を引き直す"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-conditional"},
+   {...scenario("観測の証拠を反映して、くじで近似するにはどう扱いますか？",undirectedGibbsLanternCases.estimate.choices,[undirectedGibbsLanternCases.estimate.answer],"観測した灯りがある場合と、分布を推定する場合"),operationTrial:"fpl-workshop-draw-one-lantern-color-at-a-time-from-its-neighbors-estimate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
