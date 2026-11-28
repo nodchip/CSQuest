@@ -1,3 +1,4 @@
+import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
@@ -5610,6 +5611,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-display":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"表現と、感じていることを確かめる方法を区別します。",run:believableAgentCommunicationCases.display.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-ambiguity":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"言葉と身ぶりの両方が手掛かりです。矛盾や曖昧さがあれば確認します。",run:believableAgentCommunicationCases.ambiguity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-channels":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"利用者が受け取って確かめられる形で、行動と結果を伝えられます。",run:believableAgentCommunicationCases.channels.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-requests":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"道を区別し、いつ誰が確認できたかを記録します。",run:collaborativeEvidenceLedgerCases.requests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-lateReport":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"届いた時刻と、実際に観測した時刻を使い分けます。",run:collaborativeEvidenceLedgerCases.lateReport.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-conflict":{button:'workshop-let-two-scouts-collect-different-facts-for-one-courier-trial',label:"この判断を試す",success:"収集する情報と判断を担当するところを分け、必要な証拠で知識を見直します。",run:collaborativeEvidenceLedgerCases.conflict.run,draw:drawNoticeLogicTable},

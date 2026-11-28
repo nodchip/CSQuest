@@ -8,7 +8,7 @@ AI-Agents:トピック:Non-core:3c,AI,AI-Agents,トピック,Non-core,3c,バン�
 AI-Agents:トピック:Non-core:4,AI,AI-Agents,トピック,Non-core,4,ソフトウェア主体・個人支援・情報へのアクセス,部分,1330・1338で情報共有と感情表現の固定例。一般の個人支援や情報アクセスは未評価。,coverage-ai-agents.md,15,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:4a,AI,AI-Agents,トピック,Non-core,4a,協調するソフトウェア主体,検証済み,二つの観測役と配達役で、報告、集約、確認の仕事を分担して選ぶ。,coverage-ai-agents.md,16,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:4b,AI,AI-Agents,トピック,Non-core,4b,情報収集主体,検証済み,対象と出所、観測時間を記録し、必要な場合は調べ直す仕事を選ぶ。,coverage-ai-agents.md,17,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:4c,AI,AI-Agents,トピック,Non-core,4c,感情を模した主体,部分,1338で出来事から架空の状態・表現を選ぶ固定規則を操作。感情や意識、利用者の認識は未評価。,coverage-ai-agents.md,18,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:4c,AI,AI-Agents,トピック,Non-core,4c,感情を模した主体,検証済み,固定の出来事から表現の型を選び、演出された状態と感情の断定を区別する。,coverage-ai-agents.md,18,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:5,AI,AI-Agents,トピック,Non-core,5,学習主体,検証済み,行動の結果で次の選択に使う値を更新し、Q学習の一段を選ぶ。,coverage-ai-agents.md,19,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:6,AI,AI-Agents,トピック,Non-core,6,認知システム,部分,1331・1334・1335で構造と情報更新の固定例。一般の認知システムは未評価。,coverage-ai-agents.md,20,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:6a,AI,AI-Agents,トピック,Non-core,6a,認知アーキテクチャ,部分,1331で BDI の信念・目的・意図を固定例で操作。形式理論や一般的な実装は未評価。,coverage-ai-agents.md,21,原典照合結果は監査記録参照
@@ -22,7 +22,7 @@ AI-Agents:トピック:Non-core:7c,AI,AI-Agents,トピック,Non-core,7c,競争�
 AI-Agents:トピック:Non-core:7d,AI,AI-Agents,トピック,Non-core,7d,群れ・生物に着想を得た模型,部分,849で各個体の局所規則による１刻みの同時更新を比較。三羽・一次元の固定例で、長期挙動や一般の群知能は未評価。,coverage-ai-agents.md,29,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7e,AI,AI-Agents,トピック,Non-core,7e,複数主体の学習,部分,1332で独立評価を更新、1333で固定方策による４回の協調と探索を比較。一般の方策や収束は未評価。,coverage-ai-agents.md,30,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8,AI,AI-Agents,トピック,Non-core,8,人と主体の相互作用,部分,689・1336で確認と通信の固定例。実利用者との相互作用は未評価。,coverage-ai-agents.md,31,原典照合結果は監査記録参照・親子重複候補
-AI-Agents:トピック:Non-core:8a,AI,AI-Agents,トピック,Non-core,8a,人との言語・非言語の通信,部分,1336で言葉と曖昧な身ぶりの固定例を比較し確認を操作。実音声・実身ぶり・利用者は未評価。,coverage-ai-agents.md,32,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:8a,AI,AI-Agents,トピック,Non-core,8a,人との言語・非言語の通信,検証済み,曖昧な言葉と身ぶりの例で、何を確認するかと、音以外の使える伝達手段を選ぶ。,coverage-ai-agents.md,32,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8b,AI,AI-Agents,トピック,Non-core,8b,人とのやり取りの実用上の問題,部分,689で人と人形の提案・確認を比較。実利用者や実機の評価は未評価。,coverage-ai-agents.md,33,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8c,AI,AI-Agents,トピック,Non-core,8c,人と主体の相互作用の応用,部分,1337で補充、689で人の確認を比較。実際の取引・倫理・法規制は未評価。,coverage-ai-agents.md,34,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:8c-i,AI,AI-Agents,トピック,Non-core,8c-i,取引・供給網への応用,部分,1337で在庫係と運び役による補充・翌朝の到着を３日間比較。実取引や一般の供給網は未評価。,coverage-ai-agents.md,35,原典照合結果は監査記録参照

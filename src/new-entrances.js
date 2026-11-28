@@ -1,3 +1,4 @@
+import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
 import {valueOfInformationAgentCases} from "./workshop-pay-for-a-forecast-only-when-it-can-change-the-right-decision.js";
@@ -9883,6 +9884,15 @@ export const newEntrances={
    {...scenario("二つの場所から何を観測し、誰が使いますか？",collaborativeEvidenceLedgerCases.requests.choices,[collaborativeEvidenceLedgerCases.requests.answer],"二つの見張り場で、通る道の情報を集める"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-requests"},
    {...scenario("古い記録が後から届いたら、現在の状態をどう整理しますか？",collaborativeEvidenceLedgerCases.lateReport.choices,[collaborativeEvidenceLedgerCases.lateReport.answer],"後から届いた知らせが、以前の観測を伝えていた"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-lateReport"},
    {...scenario("同じ時刻の報告が矛盾したら、どの情報を残し何を確かめますか？",collaborativeEvidenceLedgerCases.conflict.choices,[collaborativeEvidenceLedgerCases.conflict.answer],"二人から同じ時刻の違う報告が届く"),operationTrial:"fpl-workshop-let-two-scouts-collect-different-facts-for-one-courier-conflict"},
+  ]},
+ 'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you':{region:'workshop',title:"身ぶりや声が曖昧なとき、確かめてから荷を運べました",goal:"人形の表現と相手の意図を区別し、必要な知らせを受け取りやすい方法で確認しましょう。",person:'lira',
+  endingAlt:"広間で、見習いと人形が荷物を指した人と向き合い、絵札で運ぶ先を確認しています。",
+  intro:"案内人形は出来事に合わせて声や顔の表現を変えます。出す表現の役割と、住民の短い言葉や身ぶりから意図を確かめる方法を考えます。",
+  lesson:"エージェントは、言葉、身ぶり、絵や声を手掛かりとして使えます。模した感情の表現と実際に分かった情報を区別し、必要なら別の方法で確認します。",
+  scenarios:[
+   {...scenario("人形が残念そうな表現を選んだとき、何が分かりますか？",believableAgentCommunicationCases.display.choices,[believableAgentCommunicationCases.display.answer],"案内人形が、荷物が見つからなかったと知らせる"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-display"},
+   {...scenario("言葉と身ぶりが複数の意味に取れる場合、どう確認しますか？",believableAgentCommunicationCases.ambiguity.choices,[believableAgentCommunicationCases.ambiguity.answer],"荷を指す身ぶりが、人形からは二つの意味に見える"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-ambiguity"},
+   {...scenario("音を使いにくい場合も、案内と確認をどう伝えますか？",believableAgentCommunicationCases.channels.choices,[believableAgentCommunicationCases.channels.answer],"利用する人によって、受け取れる知らせが異なる"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-channels"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
