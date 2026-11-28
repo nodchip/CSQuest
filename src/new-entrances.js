@@ -1,3 +1,4 @@
+import {reservationCouplingAndCohesionDependencies} from "./workshop-trace-dependencies-and-keep-related-reservation-work-together.js";
 import {separateReservationConcernsAndAbstraction} from "./workshop-separate-a-public-reservation-operation-from-its-storage-details.js";
 import {compareFerryWorkEstimatesWithActual} from "./workshop-compare-three-point-effort-estimates-with-a-recorded-work-log.js";
 import {traceReservationRequirementChange} from "./workshop-trace-a-new-boat-reservation-cap-through-tests-and-saved-records.js";
@@ -12960,6 +12961,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("画面が記録を直接変えてしまう設計を、どのように直しますか？",separateReservationConcernsAndAbstraction.observe.choices,[separateReservationConcernsAndAbstraction.observe.answer],"今の設計で見えていること"),operationTrial:"fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-observe"},
    {...scenario("全体、公開操作、内部をどのように分けて伝えますか？",separateReservationConcernsAndAbstraction.review.choices,[separateReservationConcernsAndAbstraction.review.answer],"どの段階の設計を話しているか"),operationTrial:"fpl-workshop-separate-a-public-reservation-operation-from-its-storage-details-review"},
+  ]},
+ 'workshop-trace-dependencies-and-keep-related-reservation-work-together':{region:'workshop',title:"受付の表示、規則、保存をつなぎ、変更すると影響する先を調べよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"工房には同じ予約を表示する地図と窓口があります。受付の規則と保存方法を変えたとき、どの部品を確認するか決めます。",
+  intro:"工房には同じ予約を表示する地図と窓口があります。受付の規則と保存方法を変えたとき、どの部品を確認するか決めます。",
+  lesson:"部品の境界では、何を担当し、他の部品のどの操作や約束を使うかを示します。結合度で他の部品への依存を、凝集度で部品内の仕事のまとまりを考え、変更の影響をたどります。",
+  scenarios:[
+   {...scenario("倉庫の内部形式を変えたとき、変更はどの部品まで及びますか？",reservationCouplingAndCohesionDependencies.observe.choices,[reservationCouplingAndCohesionDependencies.observe.answer],"部品の依存を比べる"),operationTrial:"fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-observe"},
+   {...scenario("関連した仕事をどこへ集めて、他の役割とどう分けますか？",reservationCouplingAndCohesionDependencies.review.choices,[reservationCouplingAndCohesionDependencies.review.answer],"一つの部品に置く仕事"),operationTrial:"fpl-workshop-trace-dependencies-and-keep-related-reservation-work-together-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
