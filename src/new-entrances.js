@@ -1,3 +1,4 @@
+import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
 import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
 import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
@@ -12285,6 +12286,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("相談に答えるとき、まず本人と何を決めますか？",reasonableAccommodationAtFestival.observe.choices,[reasonableAccommodationAtFestival.observe.answer],"相談した架空の要望"),operationTrial:"fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-observe"},
    {...scenario("技術指針の確認に加えて、どんな事柄を確認しますか？",reasonableAccommodationAtFestival.review.choices,[reasonableAccommodationAtFestival.review.answer],"法と設計を確認するための資料"),operationTrial:"fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-review"},
+  ]},
+ 'workshop-design-one-route-notice-that-works-in-several-conditions':{region:'workshop',title:"同じ道の知らせを、いくつもの条件で受け取れるようにしよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"峠の道は風が強く、音が聞こえにくい日があります。案内の用途が分かり、使える方法を選べるか確かめます。",
+  intro:"峠の道は風が強く、音が聞こえにくい日があります。案内の用途が分かり、使える方法を選べるか確かめます。",
+  lesson:"ユニバーサルデザインは、初めからさまざまな人が使えるように、使い方を選べること、少ない負担、届く場所と分かる情報を考えます。同じ改善が、障害のある人や、荷物を持つ人、利用環境が変わった人にも役立つことがあります。",
+  scenarios:[
+   {...scenario("風や暗さなどが違っても案内が届く組合せはどれですか？",universalRouteNotice.observe.choices,[universalRouteNotice.observe.answer],"同じ閉鎖情報を使う場面"),operationTrial:"fpl-workshop-design-one-route-notice-that-works-in-several-conditions-observe"},
+   {...scenario("同じ案内をいろいろな人が使えるか、どんな条件で試しますか？",universalRouteNotice.review.choices,[universalRouteNotice.review.answer],"設計後に確かめること"),operationTrial:"fpl-workshop-design-one-route-notice-that-works-in-several-conditions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

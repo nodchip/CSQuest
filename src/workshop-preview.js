@@ -1,3 +1,4 @@
+import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
 import {reasonableAccommodationAtFestival} from "./workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js";
 import {comparePersuasionAndChoice} from "./workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse.js";
 import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
@@ -5859,6 +5860,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-one-route-notice-that-works-in-several-conditions-observe":{button:'workshop-design-one-route-notice-that-works-in-several-conditions-trial',label:"この判断を試す",success:"同じ用件に複数の方法で到達できる作りは、支援が必要な人に加えて環境や荷物のために困る人にも役立ちます。",run:universalRouteNotice.observe.run,reference:universalRouteNotice.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-one-route-notice-that-works-in-several-conditions-review":{button:'workshop-design-one-route-notice-that-works-in-several-conditions-trial',label:"この判断を試す",success:"ユニバーサルデザインでは情報、操作の力、利用空間などを初めから考え、いろいろな人と評価します。",run:universalRouteNotice.review.run,reference:universalRouteNotice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-observe":{button:'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-trial',label:"この判断を試す",success:"本人と対話して、取り除ける障壁と実際の運営で可能な方法を確かめます。",run:reasonableAccommodationAtFestival.observe.run,reference:reasonableAccommodationAtFestival.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-review":{button:'workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-trial',label:"この判断を試す",success:"技術上の標準と、法に基づく義務や個別の配慮は目的や適用が異なります。",run:reasonableAccommodationAtFestival.review.run,reference:reasonableAccommodationAtFestival.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-observe":{button:'workshop-compare-a-rest-reminder-with-a-choice-that-is-hard-to-refuse-trial',label:"この判断を試す",success:"説得のための画面が、誰の利益か、目的は明らかか、断れるかを確認します。",run:comparePersuasionAndChoice.observe.run,reference:comparePersuasionAndChoice.observe.reference,draw:drawNoticeLogicTable},

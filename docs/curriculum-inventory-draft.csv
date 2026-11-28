@@ -1930,14 +1930,14 @@ GIT-Visualization:学習成果:KA Core:6,GIT,GIT-Visualization,学習成果,KA C
 GIT-Visualization:学習成果:KA Core:7,GIT,GIT-Visualization,学習成果,KA Core,7,科学・医療・数学・流れ・空間分析の応用例を特定,ゲーム内の代替評価を検証済み,５分野の入力資料と見たい内容を等値線、断面、関数、流線、地図に割当てる,coverage-git-visualization.md,45,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:1,HCI,HCI-Accessibility,トピック,CS Core,1,アクセシビリティの背景,部分,社会的・法的支援と広い利益の固定例は子を参照。背景全般は未評価。,coverage-hci-accessibility.md,9,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:1a,HCI,HCI-Accessibility,トピック,CS Core,1a,社会的・法的支援と義務,検証済み,日本の制度の例と本人との対話、個別の適用を分ける,coverage-hci-accessibility.md,10,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:CS Core:1b,HCI,HCI-Accessibility,トピック,CS Core,1b,アクセシブルな設計の広い利益,部分,575 で複数条件への効用を検討。一般的な利益は未評価。,coverage-hci-accessibility.md,11,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:CS Core:1b,HCI,HCI-Accessibility,トピック,CS Core,1b,アクセシブルな設計の広い利益,検証済み,風、暗さ、手荷物の場面の複数の利点を説明,coverage-hci-accessibility.md,11,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:2,HCI,HCI-Accessibility,トピック,CS Core,2,アクセシビリティの技法,部分,標準の固定例は子を参照。技法全般は未評価。,coverage-hci-accessibility.md,12,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:2a,HCI,HCI-Accessibility,トピック,CS Core,2a,アクセシビリティ標準,部分,394・575 は WCAG の一部を参照。適合判定全体ではない。,coverage-hci-accessibility.md,13,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:3,HCI,HCI-Accessibility,トピック,CS Core,3,アクセシビリティの技術,部分,機能や支援製品の固定例は子を参照。実機と技術全般は未評価。,coverage-hci-accessibility.md,14,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:3a,HCI,HCI-Accessibility,トピック,CS Core,3a,包括的開発を支える機能・製品,部分,22 で読み上げ・キーボード、117 で字幕を模型化。実機や開発支援製品は未評価。,coverage-hci-accessibility.md,15,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:4,HCI,HCI-Accessibility,トピック,CS Core,4,包括的設計の枠組み,部分,違いの認識の固定例は子を参照。枠組み全般は未評価。,coverage-hci-accessibility.md,16,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:4a,HCI,HCI-Accessibility,トピック,CS Core,4a,違いの認識,部分,22・575・793 で異なる条件と参加を扱う。枠組み全般は未評価。,coverage-hci-accessibility.md,17,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:CS Core:5,HCI,HCI-Accessibility,トピック,CS Core,5,ユニバーサルデザイン,部分,575 で一つの改善の広がりを考える。原則全般は未評価。,coverage-hci-accessibility.md,18,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:CS Core:5,HCI,HCI-Accessibility,トピック,CS Core,5,ユニバーサルデザイン,検証済み,公平な用件、情報・力・届く範囲・調整を比較,coverage-hci-accessibility.md,18,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:6,HCI,HCI-Accessibility,トピック,KA Core,6,障害と社会の背景,部分,状況・国際的観点・態度は子を参照。背景全般は未評価。,coverage-hci-accessibility.md,19,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:6a,HCI,HCI-Accessibility,トピック,KA Core,6a,永続・一時・状況的な障害,部分,575 は一時的なけがと状況に触れる。多様な経験の全体は未評価。,coverage-hci-accessibility.md,20,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:6b,HCI,HCI-Accessibility,トピック,KA Core,6b,障害の国際的観点,未照合,国・文化別の検討が必要。,coverage-hci-accessibility.md,21,原典照合結果は監査記録参照
