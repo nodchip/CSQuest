@@ -19,7 +19,7 @@ AI-Agents:トピック:Non-core:7,AI,AI-Agents,トピック,Non-core,7,マルチ
 AI-Agents:トピック:Non-core:7a,AI,AI-Agents,トピック,Non-core,7a,協調する複数主体,検証済み,共通目標と道の時間予約で、自分と他の主体が行う動きの衝突を避ける。,coverage-ai-agents.md,26,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7b,AI,AI-Agents,トピック,Non-core,7b,主体のチーム,検証済み,案内と二人の運び役の役割、行動前提、合図と共通目標を選ぶ。,coverage-ai-agents.md,27,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7c,AI,AI-Agents,トピック,Non-core,7c,競争する主体,検証済み,二人の封印入札で最高者に配分し、第一価格と第二価格の支払いを比べる。,coverage-ai-agents.md,28,原典照合結果は監査記録参照
-AI-Agents:トピック:Non-core:7d,AI,AI-Agents,トピック,Non-core,7d,群れ・生物に着想を得た模型,部分,849で各個体の局所規則による１刻みの同時更新を比較。三羽・一次元の固定例で、長期挙動や一般の群知能は未評価。,coverage-ai-agents.md,29,原典照合結果は監査記録参照
+AI-Agents:トピック:Non-core:7d,AI,AI-Agents,トピック,Non-core,7d,群れ・生物に着想を得た模型,検証済み,分離、整列、結合、相手を調べる距離、同時の更新を三羽の模型で選ぶ。,coverage-ai-agents.md,29,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:7e,AI,AI-Agents,トピック,Non-core,7e,複数主体の学習,部分,1332で独立評価を更新、1333で固定方策による４回の協調と探索を比較。一般の方策や収束は未評価。,coverage-ai-agents.md,30,原典照合結果は監査記録参照
 AI-Agents:トピック:Non-core:8,AI,AI-Agents,トピック,Non-core,8,人と主体の相互作用,部分,689・1336で確認と通信の固定例。実利用者との相互作用は未評価。,coverage-ai-agents.md,31,原典照合結果は監査記録参照・親子重複候補
 AI-Agents:トピック:Non-core:8a,AI,AI-Agents,トピック,Non-core,8a,人との言語・非言語の通信,検証済み,曖昧な言葉と身ぶりの例で、何を確認するかと、音以外の使える伝達手段を選ぶ。,coverage-ai-agents.md,32,原典照合結果は監査記録参照

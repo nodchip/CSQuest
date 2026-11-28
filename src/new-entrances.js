@@ -1,3 +1,4 @@
+import {flockLocalAlignmentCases} from "./workshop-update-every-bird-from-the-same-neighbor-snapshot.js";
 import {cooperativeAndCompetitiveTeamsCases} from "./workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim.js";
 import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
 import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
@@ -9914,6 +9915,15 @@ export const newEntrances={
    {...scenario("大きな荷を運ぶには、三つの役でどう調整しますか？",cooperativeAndCompetitiveTeamsCases.teams.choices,[cooperativeAndCompetitiveTeamsCases.teams.answer],"二人で重い荷を運び、別の案内役が道を確認する"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-teams"},
    {...scenario("狭い道を他の荷車と使うとき、どの情報を共有しますか？",cooperativeAndCompetitiveTeamsCases.reservedPath.choices,[cooperativeAndCompetitiveTeamsCases.reservedPath.answer],"狭い区画では、別の荷の担当も通る"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-reservedPath"},
    {...scenario("舟の利用札を競う二つの規則で、誰が使い、いくら支払いますか？",cooperativeAndCompetitiveTeamsCases.compete.choices,[cooperativeAndCompetitiveTeamsCases.compete.answer],"人形二体が、残る一つの渡し舟の利用札を求める"),operationTrial:"fpl-workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim-compete"},
+  ]},
+ 'workshop-update-every-bird-from-the-same-neighbor-snapshot':{region:'workshop',title:"近くの仲間を見て飛ぶ群れの動きを確かめられました",goal:"近い相手を選び、同じ時点の観測で動きを更新し、群れの動きの調べ方を決めましょう。",person:'lira',
+  endingAlt:"風車のそばを三羽の鳥が通り、それぞれ近い仲間を見ながら飛ぶ向きを変えています。",
+  intro:"鳥の模型は、それぞれ近くを飛ぶ相手だけを見ます。一羽ずつ指示を出さずに、分離、整列、結合の三つの規則で集まる動きを調べます。",
+  lesson:"群れの模型では、離れる、向きや速度を合わせる、近くの中心へ寄るといった局所の規則を使います。同じ時点の観測から個々が動くと、全体の動きが現れます。",
+  scenarios:[
+   {...scenario("近くの相手との三つの規則は、何を変えますか？",flockLocalAlignmentCases.local.choices,[flockLocalAlignmentCases.local.answer],"近くを飛ぶ三羽が、見える相手だけを使う"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-local"},
+   {...scenario("一回の整列を行うと、三羽はどの速度と位置になりますか？",flockLocalAlignmentCases.align.choices,[flockLocalAlignmentCases.align.answer],"距離3以下の相手が見える。今回は整列だけを試す"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-align"},
+   {...scenario("群れ全体の動きに局所規則がどう影響するか調べるには、どう試しますか？",flockLocalAlignmentCases.patterns.choices,[flockLocalAlignmentCases.patterns.answer],"少し離れた鳥が、新しい決まりで見えるようになる"),operationTrial:"fpl-workshop-update-every-bird-from-the-same-neighbor-snapshot-patterns"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
