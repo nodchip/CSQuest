@@ -1,3 +1,4 @@
+import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
 import {verifyPowerModes} from "./workshop-verify-the-machine-in-each-power-mode.js";
 import {countComputingHallPower} from "./workshop-count-all-the-power-used-by-the-computing-hall.js";
 import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
@@ -7859,6 +7860,15 @@ export const newEntrances={
    {...scenario("画面と本体は、それぞれ何分で休む必要がありますか？",verifyPowerModes.defaults.choices,[verifyPowerModes.defaults.answer],"同じ種類の機械で、それぞれの上限を比べます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-defaults"},
    {...scenario("一日の使い方が同じなら、どちらの電力量が少ないですか？",verifyPowerModes.energy.choices,[verifyPowerModes.energy.answer],"状態ごとに電力と時間を掛けます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-energy"},
    {...scenario("測定結果から何を伝えられますか？",verifyPowerModes.claim.choices,[verifyPowerModes.claim.answer],"今回の設定と、規格の他の要件や第三者の認証を見ます。"),operationTrial:"fpl-workshop-verify-the-machine-in-each-power-mode-claim"},
+  ]},
+ 'workshop-load-the-cart-before-everyone-has-finished':{region:'workshop',title:"必要な仕事だけを待って出発できました",goal:"何を待てば次の仕事を始められるか確かめよう。",person:'lira',
+  endingAlt:"荷札を見て荷を積む係と、車輪の隣で灯りを点検する係が、出発前の荷車を準備している。",
+  intro:"荷札を確かめる係と、荷車の灯りを点検する係がいます。荷車を待たせすぎず、安全に出発できる順番を決めましょう。",
+  lesson:"並行する活動では、受け渡す値や安全の条件に必要な順序を守ります。依存しない活動は同時に進められます。全員を待つ同期と、必要な相手だけを待つ同期では、始められる時刻が変わります。中止と成功を区別すると、失敗した前提を待つ活動だけを止められます。",
+  scenarios:[
+   {...scenario("荷札の確定と灯りの点検を別々に始めました。荷札が確定したら何をしますか？",cartWorkOrder.waiting.choices,[cartWorkOrder.waiting.answer],"積み込みと出発で必要な仕事を一つずつ確かめます。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-waiting"},
+   {...scenario("刻み2で荷を積み終え、灯りの点検は刻み4で終わりました。いつ出発しますか？",cartWorkOrder.release.choices,[cartWorkOrder.release.answer],"積み込みと点検が両方終わる時刻を探します。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-release"},
+   {...scenario("灯りの点検を途中で中止しました。次に何をしますか？",cartWorkOrder.failure.choices,[cartWorkOrder.failure.answer],"仕事が終わった理由も区別しましょう。"),operationTrial:"fpl-workshop-load-the-cart-before-everyone-has-finished-failure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

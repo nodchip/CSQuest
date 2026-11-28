@@ -2731,7 +2731,7 @@ PDC-Evaluation:学習成果:KA Core:13,PDC,PDC-Evaluation,学習成果,KA Core,1
 PDC-Programs:トピック:CS Core:1a,PDC,PDC-Programs,トピック,CS Core,1a,並列可能な作用と不可な作用,検証済み,点検後の灯りと荷物の準備を独立に選び、両方を待つ積込みと出航連絡を区別する。,coverage-pdc-programs.md,11,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1b,PDC,PDC-Programs,トピック,CS Core,1b,順序と有向非巡回グラフ,検証済み,有向グラフの前提を読み、Kahn 法で可能な順番を選ぶ。循環を足すと当事者と後続の停止を分ける。,coverage-pdc-programs.md,12,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:1c,PDC,PDC-Programs,トピック,CS Core,1c,独立性・可換性・前提,検証済み,結果を共有しない二作業は順序を入れ替えられ、合流の前提は残る。港の小計も二つの順で試す。,coverage-pdc-programs.md,13,原典照合結果は監査記録参照
-PDC-Programs:トピック:CS Core:1d,PDC,PDC-Programs,トピック,CS Core,1d,必要な順序を保証・不要な順序を緩和,部分,16で排他、90でバリアを操作。安全な公開や一般の順序は未評価。,coverage-pdc-programs.md,14,原典照合結果は監査記録参照
+PDC-Programs:トピック:CS Core:1d,PDC,PDC-Programs,トピック,CS Core,1d,必要な順序を保証・不要な順序を緩和,検証済み,荷札と点検の前提を分け、片方を待つ開始、両方を待つ出発、中止と成功の分岐を操作する。,coverage-pdc-programs.md,14,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2a,PDC,PDC-Programs,トピック,CS Core,2a,場所・装置・外部主体,部分,129・130で２主体の固定模型。一般の装置・配置は未評価。,coverage-pdc-programs.md,15,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2b,PDC,PDC-Programs,トピック,CS Core,2b,少数の処理装置による並行動作,部分,53で複数仕事の切替えを操作。一般の仮想化・実装は未評価。,coverage-pdc-programs.md,16,原典照合結果は監査記録参照
 PDC-Programs:トピック:CS Core:2c,PDC,PDC-Programs,トピック,CS Core,2c,場所と主体の識別,部分,129・130で２主体の役割を区別。実 ID の管理は未評価。,coverage-pdc-programs.md,17,原典照合結果は監査記録参照

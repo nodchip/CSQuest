@@ -92,7 +92,8 @@ const chains={
   ['divide-the-workshops-orders-among-different-machines'],
   ['guard-the-workshops-calculating-machines'],
   ['follow-the-workshops-quantum-experiments'],
-  ['keep-the-workshops-machines-usable-over-time']
+  ['keep-the-workshops-machines-usable-over-time'],
+  ['split-and-coordinate-work-in-the-workshop']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
