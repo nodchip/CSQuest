@@ -1,3 +1,4 @@
+import {composableTwoPartReservations} from "./workshop-compose-two-reservation-operations-with-a-clear-failure-outcome.js";
 import {compareApiConsistencyAndGrowth} from "./workshop-compare-an-api-for-consistency-composition-and-extending-it.js";
 import {correctnessAndDesignQualityAtScale} from "./workshop-distinguish-correct-behavior-from-design-smells-in-a-growing-system.js";
 import {recognizeStandardArchitectureStyles} from "./workshop-recognize-six-architecture-styles-from-the-way-components-communicate.js";
@@ -13032,6 +13033,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じような操作を覚え直さず使えるのはどちらですか？",compareApiConsistencyAndGrowth.observe.choices,[compareApiConsistencyAndGrowth.observe.answer],"木札と荷物で同じことを頼む操作"),operationTrial:"fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-observe"},
    {...scenario("変更操作や新しい機能をつなげるとき、どんな使い方を試しますか？",compareApiConsistencyAndGrowth.review.choices,[compareApiConsistencyAndGrowth.review.answer],"組合せと新しい使い方"),operationTrial:"fpl-workshop-compare-an-api-for-consistency-composition-and-extending-it-review"},
+  ]},
+ 'workshop-compose-two-reservation-operations-with-a-clear-failure-outcome':{region:'workshop',title:"船と荷物の二つの予約を組み合わせ、片方で失敗した場合を決めよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
+  endingAlt:"旅人は船の座席と荷物の置き場を一緒に取りたいそうです。一つずつ受付に頼むと、座席だけ取れる場合があります。",
+  intro:"旅人は船の座席と荷物の置き場を一緒に取りたいそうです。一つずつ受付に頼むと、座席だけ取れる場合があります。",
+  lesson:"APIを組み合わせると、片方の結果を次の入力に使い、いくつかの仕事を実現できます。部分成功、失敗、再試行を考え、一括で確定できるか、先に行った処理を補償するかを決め、途中の状態を含めて検査します。",
+  scenarios:[
+   {...scenario("船と荷物を一緒に申し込むとき、片方で失敗する場合にどう対処しますか？",composableTwoPartReservations.observe.choices,[composableTwoPartReservations.observe.answer],"二つの操作を順につなげた場合"),operationTrial:"fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-observe"},
+   {...scenario("一括の処理と、別々の操作を戻すことはどう違いますか？",composableTwoPartReservations.review.choices,[composableTwoPartReservations.review.answer],"途中で戻すことも失敗するとき"),operationTrial:"fpl-workshop-compose-two-reservation-operations-with-a-clear-failure-outcome-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2866,7 +2866,7 @@ SE-Design:トピック:CS Core:2c,SE,SE-Design,トピック,CS Core,2c,部品の
 SE-Design:トピック:CS Core:3,SE,SE-Design,トピック,CS Core,3,大規模と小規模のプログラミング,検証済み,局所の動作と、境界・統合・運用・移行を比較,coverage-se-design.md,21,原典照合結果は監査記録参照
 SE-Design:トピック:CS Core:4,SE,SE-Design,トピック,CS Core,4,正しさと別の品質・コードスメル,検証済み,合格する動作と、重複や変更が波及する兆候を区別,coverage-se-design.md,22,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5a,SE,SE-Design,トピック,KA Core,5a,API の一貫性。学びやすさと誤りの起こりにくさ、API 内部と他の API に対する一貫性,検証済み,学んだ順と意味を移せ、順序や単位の取り違えが起きにくい案を選択。同じ窓口内部の規則と他の窓口との共通の約束を区別,coverage-se-design.md,23,原典照合結果は監査記録参照
-SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,部分,227で２操作の失敗時の状態を比較。一般の組合せは未評価。,coverage-se-design.md,24,原典照合結果は監査記録参照
+SE-Design:トピック:KA Core:5b,SE,SE-Design,トピック,KA Core,5b,API の組合せ,検証済み,２操作をつないだ部分成功、同じ依頼、原子的な確定と補償の範囲を比較,coverage-se-design.md,24,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5c,SE,SE-Design,トピック,KA Core,5c,実装方法と分けて操作の影響を記す契約。事前条件・事後条件・不変条件,部分,223で操作の規則と６試験を照合。実 API 契約の文書化は未評価。,coverage-se-design.md,25,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5d,SE,SE-Design,トピック,KA Core,5d,API の拡張性,部分,234で新旧窓口と利用者の互換性、237で既定値が異なる新窓口への移行を比較。一般の拡張設計・実 API は未評価。,coverage-se-design.md,26,原典照合結果は監査記録参照
 SE-Design:トピック:KA Core:5e,SE,SE-Design,トピック,KA Core,5e,明確で予測でき、次の行動が分かるエラー報告。契約違反の通知と、通知せず確実に扱える問題の処理,部分,223で拒否と状態保持を選択。一般のエラー表現や通知せず処理する条件は未評価。,coverage-se-design.md,27,原典照合結果は監査記録参照
