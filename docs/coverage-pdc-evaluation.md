@@ -37,7 +37,7 @@
 | 9 | KA Core | 複数実装のスループットを実測比較 | ゲーム内の代替評価を検証済み | 同じ256計算の二方式を、計測時間と処理量・結果の一致をそろえて比較する。実コードの設計は評価外。 |
 | 10 | KA Core | 通信・データ遅延の問題を特定・修正 | ゲーム内の代替評価を検証済み | 送る処理の回数を減らす固定の方式を選択し、全体・初回遅延などの変化を確認する。自由な実装修正は評価外。 |
 | 11 | KA Core | 通信・データ遅延の問題を特定・修正 | 検証済み | 原典の10と同文のため対象総数は10にまとめた。ゲーム内の代替評価と範囲は同じ。 |
-| 12 | KA Core | 資源管理のオーバーヘッドの問題を特定・修正 | 部分 | 1287で Worker の毎回作成と再利用を実測比較。起動のみの分離測定、一般の実装の原因特定・修正は未評価。 |
+| 12 | KA Core | 資源管理のオーバーヘッドの問題を特定・修正 | ゲーム内の代替評価を検証済み | 準備と終了の回数・計測範囲を見て再利用を選び、同じ結果と測定を照合する。任意のコード修正は評価外。 |
 | 13 | KA Core | 信頼性・可用性の問題を特定・修正 | 部分 | 229で装置故障時の複製への切替えと誤更新時の控えからの復旧を操作。固定模型で実サービスの診断や修正は未評価。 |
 
 関連する検査には `tests/temporal-traces.test.js`、`tests/liveness-queue.test.js`、`tests/pdc-scaling.test.js`、`tests/parallel-dag.test.js`、`tests/availability-attack.test.js` がある。各模型で定めた条件の検査であり、原典全体の達成を保証しない。
@@ -77,3 +77,5 @@
 操作、検証、評価の範囲は[一つの棚で起きるまれな受付順を見つけられました](workshop-generate-orders-that-might-overfill-the-waiting-shelf-audit.md)を参照。
 
 操作、検証、評価の範囲は[仕事の束を比べ、受け渡しを効率よくできました](workshop-send-the-same-jobs-in-smaller-or-larger-bundles-audit.md)を参照。
+
+操作、検証、評価の範囲は[計算の準備を繰り返さず、八件を処理できました](workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-audit.md)を参照。

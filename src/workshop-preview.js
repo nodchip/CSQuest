@@ -1,3 +1,4 @@
+import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
 import {batchingThroughputAndCommunication} from "./workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js";
 import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
 import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
@@ -5474,6 +5475,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-counts":{button:'workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-trial',label:"同じ資源を次の仕事にも使う",success:"準備を繰り返さず処理できました。",run:workerReuseAndLifecycle.counts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-measure":{button:'workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-trial',label:"時間の測定範囲と結果を照合する",success:"測った範囲に合わせて改善を確かめられました。",run:workerReuseAndLifecycle.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-reuse":{button:'workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-trial',label:"資源の再利用後も処理と返却を確認する",success:"次の依頼も最後の片づけも正しく扱えました。",run:workerReuseAndLifecycle.reuse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-batches":{button:'workshop-send-the-same-jobs-in-smaller-or-larger-bundles-trial',label:"送る回数と結果の件数を分ける",success:"同じ256件が正しく戻ると確認できました。",run:batchingThroughputAndCommunication.batches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-measure":{button:'workshop-send-the-same-jobs-in-smaller-or-larger-bundles-trial',label:"測定した処理量と最初の時間を比較する",success:"同じ単位で時間と処理量を比べられました。",run:batchingThroughputAndCommunication.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-fix":{button:'workshop-send-the-same-jobs-in-smaller-or-larger-bundles-trial',label:"通信遅延の対策を再測定する",success:"用途に応じた比較の条件を決められました。",run:batchingThroughputAndCommunication.fix.run,draw:drawNoticeLogicTable},

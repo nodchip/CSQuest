@@ -1,3 +1,4 @@
+import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
 import {batchingThroughputAndCommunication} from "./workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js";
 import {generatedScheduleChecks} from "./workshop-generate-orders-that-might-overfill-the-waiting-shelf.js";
 import {staticResourceAndPathAnalysis} from "./workshop-estimate-workbench-space-before-running-the-jobs.js";
@@ -8499,6 +8500,15 @@ export const newEntrances={
    {...scenario("256件を送ります。16件ずつにまとめても変わらない確認は何ですか？",batchingThroughputAndCommunication.batches.choices,[batchingThroughputAndCommunication.batches.answer],"何をいくつ送るかと、何件の答えが戻るか調べます。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-batches"},
    {...scenario("一回目の測定から、どんな比較ができますか？",batchingThroughputAndCommunication.measure.choices,[batchingThroughputAndCommunication.measure.answer],"同じ件数で、全体と最初の時刻を別々に見ます。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-measure"},
    {...scenario("日によって仕事が少しずつ来ます。束の大きさはどう決めますか？",batchingThroughputAndCommunication.fix.choices,[batchingThroughputAndCommunication.fix.answer],"送る回数だけでなく、集まるまでの待ちにも注意します。"),operationTrial:"fpl-workshop-send-the-same-jobs-in-smaller-or-larger-bundles-fix"},
+  ]},
+ 'workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order':{region:'workshop',title:"計算の準備を繰り返さず、八件を処理できました",goal:"作る、使う、片づける時間をそろえて比べよう。",person:'lira',
+  endingAlt:"一人が準備済みの作業台で次の依頼を受け、もう一人が繰り返した準備の回数を数えている。",
+  intro:"工房では短い計算の度に、作業台を作っていました。続けて同じ台を使った場合も、答えと処理にかかる費用を確かめましょう。",
+  lesson:"小さな仕事で資源を毎回作る場合、計算以外の準備と片づけが全体の費用になることがあります。再利用して同じ結果が得られるか、何回作るか、どこまでの時間を測るかを比べます。再利用する場合も、前の依頼の状態と資源を返す時を考えます。",
+  scenarios:[
+   {...scenario("八件の計算を同じように行います。準備の回数はどう減らせますか？",workerReuseAndLifecycle.counts.choices,[workerReuseAndLifecycle.counts.answer],"入力を次の仕事として別に渡せるか考えます。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-counts"},
+   {...scenario("全体の時間を測りました。何が短くなったと伝えますか？",workerReuseAndLifecycle.measure.choices,[workerReuseAndLifecycle.measure.answer],"測った時間に何が含まれるか確認します。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-measure"},
+   {...scenario("同じ作業者を続けて使うには、何を確認しますか？",workerReuseAndLifecycle.reuse.choices,[workerReuseAndLifecycle.reuse.answer],"前の状態と、仕事がなくなった時を考えます。"),operationTrial:"fpl-workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-reuse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
