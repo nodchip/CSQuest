@@ -1,3 +1,4 @@
+import {modelBridgeSafetyTiming} from "./workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge.js";
 import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
 import {harborSecurityDomains} from "./workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries.js";
 import {testHarborControlEffectiveness} from "./workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions.js";
@@ -14278,6 +14279,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("製品の証明の署名が合ったとき、どこまで判断しますか？",buildAttestationAndTrustedBoot.observe.choices,[buildAttestationAndTrustedBoot.observe.answer],"成果物と来歴の確認"),operationTrial:"fpl-workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain-observe"},
    {...scenario("工房が起動時と実行時の境界をそれぞれ選ぶ場合はどうしますか？",buildAttestationAndTrustedBoot.review.choices,[buildAttestationAndTrustedBoot.review.answer],"信頼がつながる場所"),operationTrial:"fpl-workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain-review"},
+  ]},
+ 'workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge':{region:'workshop',title:"橋の模型で、条件がそろったときだけ動かし、止まるまでの時間も確かめよう",goal:"人の命令、模型の状態、締切と故障時の動きを区別します。",person:'lira',
+  endingAlt:"工房では小さな橋の模型を使い、通り道が空いているときの動きと、途中で測定が失われたときの動きを調べます。",
+  intro:"工房では小さな橋の模型を使い、通り道が空いているときの動きと、途中で測定が失われたときの動きを調べます。",
+  lesson:"サイバーフィジカルな設計では、物理の状態、測る時間、制御、作動を一緒に考えます。安全な状態の条件と、測定がないときや反応に時間がかかるときの動きを試します。",
+  scenarios:[
+   {...scenario("確認済みの命令が届き、二つの測定は通り道が空いていると示します。他に何を見ますか？",modelBridgeSafetyTiming.observe.choices,[modelBridgeSafetyTiming.observe.answer],"模型を動かす条件"),operationTrial:"fpl-workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-observe"},
+   {...scenario("200ミリ秒以内に停止する模型で、計測をどう評価しますか？",modelBridgeSafetyTiming.review.choices,[modelBridgeSafetyTiming.review.answer],"計測した反応時間の内訳"),operationTrial:"fpl-workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
