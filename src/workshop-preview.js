@@ -1,3 +1,4 @@
+import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
 import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
@@ -5496,6 +5497,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-avl":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"AVL木の回転を使う",success:"大きさの順を保って形を直せました。",run:balancedTreesAndHeapOrder.avl.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"赤黒木の条件を検査する",success:"色と道を合わせて確認できました。",run:balancedTreesAndHeapOrder.colors.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-what-a-balanced-tree-must-keep-true-heap":{button:'workshop-choose-what-a-balanced-tree-must-keep-true-trial',label:"ヒープの親子順を検査する",success:"探索木と別の親子順を判断できました。",run:balancedTreesAndHeapOrder.heap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-branch-and-replace-a-tree-root-binary":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"大小から探索する枝を選ぶ",success:"35へ向かう道を選べました。",run:searchTreeBranchesAndDeletion.binary.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-branch-and-replace-a-tree-root-delete":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"二つの枝を持つ節を削除する",success:"残りの探索順を保てました。",run:searchTreeBranchesAndDeletion.delete.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-the-branch-and-replace-a-tree-root-multi":{button:'workshop-choose-the-branch-and-replace-a-tree-root-trial',label:"多くの枝から値の範囲を選ぶ",success:"真ん中の枝を選べました。",run:searchTreeBranchesAndDeletion.multi.run,draw:drawNoticeLogicTable},

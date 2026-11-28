@@ -1,3 +1,4 @@
+import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
 import {searchTreeBranchesAndDeletion} from "./workshop-choose-the-branch-and-replace-a-tree-root.js";
 import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
@@ -8719,6 +8720,15 @@ export const newEntrances={
    {...scenario("30から始め、35を探します。どちらの枝を進みますか？",searchTreeBranchesAndDeletion.binary.choices,[searchTreeBranchesAndDeletion.binary.answer],"それぞれの節の値と比べます。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-binary"},
    {...scenario("根30を外します。残る値の順を保つには、どの値を移しますか？",searchTreeBranchesAndDeletion.delete.choices,[searchTreeBranchesAndDeletion.delete.answer],"右側の最も小さい値を探します。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-delete"},
    {...scenario("20と40を持つ節の先で、33はどの枝にありますか？",searchTreeBranchesAndDeletion.multi.choices,[searchTreeBranchesAndDeletion.multi.answer],"二つの値を区切りにします。"),operationTrial:"fpl-workshop-choose-the-branch-and-replace-a-tree-root-multi"},
+  ]},
+ 'workshop-choose-what-a-balanced-tree-must-keep-true':{region:'workshop',title:"三つの木で、保つ順序と形を見分けられました",goal:"AVL木、赤黒木、ヒープで確認する条件を比べよう。",person:'lira',
+  endingAlt:"工房の係が枝の高さがそろった棚と、先に使う小さい札を置く木枠を見比べる。",
+  intro:"探す札を早く見つける木と、いちばん小さい札を早く出す木を比べます。木が片側に伸びたときと、色の約束を調べるときの違いを確かめましょう。",
+  lesson:"AVL木は節の左右の高さの差を抑え、必要な時に探索の大小順を保って回転します。赤黒木は赤い節の連続と黒い節の数などの条件で高さを抑えます。最小ヒープは親が子以下という順を保ち、最小を見つけやすくします。探索木の左右の大小とは違う条件です。",
+  scenarios:[
+   {...scenario("30、20、10が左に続きました。順序を保ち、高さの差を直すには？",balancedTreesAndHeapOrder.avl.choices,[balancedTreesAndHeapOrder.avl.answer],"真ん中の値と、両側の値に注目します。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-avl"},
+   {...scenario("赤黒木で、色によって確認するのはどの条件ですか？",balancedTreesAndHeapOrder.colors.choices,[balancedTreesAndHeapOrder.colors.answer],"隣り合う色と、一つの道にある黒い節を分けます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors"},
+   {...scenario("左に7、右に4がある最小ヒープです。どこが条件ですか？",balancedTreesAndHeapOrder.heap.choices,[balancedTreesAndHeapOrder.heap.answer],"各節とすぐ下の子を見ます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-heap"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
