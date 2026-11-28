@@ -1,3 +1,4 @@
+import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
 import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
@@ -6163,6 +6164,16 @@ export const newEntrances={
    {...scenario("一部を読めた場合と、ファイルが見つからない場合はどう伝わりますか？",workshopAskTheSystemThroughItsInterfaceTrials.contract.choices,[workshopAskTheSystemThroughItsInterfaceTrials.contract.answer],"実際に読めたデータとエラーを分けます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-contract"},
    {...scenario("起動・台帳・記憶領域・パイプの依頼は、何を目的にしていますか？",workshopAskTheSystemThroughItsInterfaceTrials.purposes.choices,[workshopAskTheSystemThroughItsInterfaceTrials.purposes.answer],"OSがどんな資源や状態を扱うかを追います。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-purposes"},
    {...scenario("APIを一回呼ぶと、毎回一回だけシステムコールが起きますか？",workshopAskTheSystemThroughItsInterfaceTrials.entry.choices,[workshopAskTheSystemThroughItsInterfaceTrials.entry.answer],"ライブラリに任せる処理と、カーネルが扱う処理を見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-entry"},
+  ]},
+ 'workshop-a-clock-that-returns-the-bench':{region:'workshop',title:"古い工房と新しい工房で、機械の仕事を分ける",goal:"機械に増えた機能と、OSが引き受ける仕事を結びつけよう。",person:'lira',
+  endingAlt:"古い作業機と新しい作業機の間で、仲間が時計と複数の作業机を使っている。",
+  intro:"工房が小さかったころは、一つの注文が終わるまで次を待たせていました。注文が増え、台帳が来ない間にも別の仕事を進めたくなりました。機械とOSのどちらが何を助けるようになったか調べましょう。",
+  lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。",
+  scenarios:[
+   {...scenario("台帳を読む間に次の仕事を進めるには、何を組み合わせますか？",workshopAClockThatReturnsTheBenchTrials.batch.choices,[workshopAClockThatReturnsTheBenchTrials.batch.answer],"一件ずつ預かるか、別の仕事を動かせるかを見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-batch"},
+   {...scenario("仕事が自分から譲らない場合に、OSへどう戻りますか？",workshopAClockThatReturnsTheBenchTrials.clock.choices,[workshopAClockThatReturnsTheBenchTrials.clock.answer],"時間を知らせる機能と、実行順を決める役割を分けます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-clock"},
+   {...scenario("System/360 Model 67では、どんな機能が時分割を支えましたか？",workshopAClockThatReturnsTheBenchTrials.history.choices,[workshopAClockThatReturnsTheBenchTrials.history.answer],"機種をまたぐ互換性と、番地の変換は別です。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-history"},
+   {...scenario("機械にコアやIOMMUが加わったら、システムはどんな仕事をしますか？",workshopAClockThatReturnsTheBenchTrials.modern.choices,[workshopAClockThatReturnsTheBenchTrials.modern.answer],"機械が可能にする操作と、使ってよい範囲を決める側を見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-modern"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

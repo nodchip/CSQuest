@@ -1,3 +1,4 @@
+import {workshopAClockThatReturnsTheBenchTrials} from "./workshop-a-clock-that-returns-the-bench.js";
 import {workshopAskTheSystemThroughItsInterfaceTrials} from "./workshop-ask-the-system-through-its-interface.js";
 import {workshopReferToASharedResourceTrials} from "./workshop-refer-to-a-shared-resource.js";
 import {workshopFitThePiecesOfAnOperatingSystemTrials} from "./workshop-fit-the-pieces-of-an-operating-system.js";
@@ -5254,6 +5255,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-a-clock-that-returns-the-bench-batch":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"三つの仕事の扱い方を比べる",success:"台帳を待つ時間を使えるようになりました。",run:workshopAClockThatReturnsTheBenchTrials.batch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-that-returns-the-bench-clock":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"タイマーとスケジューラの役割を分ける",success:"機械とOSの役割を分けました。",run:workshopAClockThatReturnsTheBenchTrials.clock.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-that-returns-the-bench-history":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"IBMの機械とOSの変化を追う",success:"機械の変更がOSにどう使われたか確かめました。",run:workshopAClockThatReturnsTheBenchTrials.history.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-that-returns-the-bench-modern":{button:'workshop-a-clock-that-returns-the-bench-trial',label:"今の機械とシステムの分担を選ぶ",success:"CPUや記憶の割当てを考えられました。",run:workshopAClockThatReturnsTheBenchTrials.modern.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-the-system-through-its-interface-layers":{button:'workshop-ask-the-system-through-its-interface-trial',label:"窓口ごとの約束を比べる",success:"窓口ごとに呼び方と返り値を確かめました。",run:workshopAskTheSystemThroughItsInterfaceTrials.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-the-system-through-its-interface-contract":{button:'workshop-ask-the-system-through-its-interface-trial',label:"確認したWindowsの結果を比べる",success:"正常な読取りと失敗を区別しました。",run:workshopAskTheSystemThroughItsInterfaceTrials.contract.run,draw:drawNoticeLogicTable},
  "fpl-workshop-ask-the-system-through-its-interface-purposes":{button:'workshop-ask-the-system-through-its-interface-trial',label:"四つの依頼を目的別に分類する",success:"依頼の目的ごとに整理しました。",run:workshopAskTheSystemThroughItsInterfaceTrials.purposes.run,draw:drawNoticeLogicTable},
