@@ -1,3 +1,4 @@
+import {combineNoticeChannelsForGroups} from "./workshop-combine-live-and-recorded-notices-with-a-paper-copy.js";
 import {doorNoticeSamplingAndUniversalDesign} from "./workshop-review-a-small-sample-and-design-route-information-for-more-people.js";
 import {interpretRouteSymbolsAcrossCultures} from "./workshop-check-what-a-route-symbol-means-to-each-traveler.js";
 import {formatFestivalTimeForReaders} from "./workshop-set-a-festival-time-and-format-it-for-each-reader.js";
@@ -12166,6 +12167,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("今の試験結果を、ほかの利用者にどこまで広げられますか？",doorNoticeSamplingAndUniversalDesign.observe.choices,[doorNoticeSamplingAndUniversalDesign.observe.answer],"案内の最初の試行"),operationTrial:"fpl-workshop-review-a-small-sample-and-design-route-information-for-more-people-observe"},
    {...scenario("同じ用件が伝わる方法をどう増やしますか？",doorNoticeSamplingAndUniversalDesign.review.choices,[doorNoticeSamplingAndUniversalDesign.review.answer],"共通の案内で増やせる手がかり"),operationTrial:"fpl-workshop-review-a-small-sample-and-design-route-information-for-more-people-review"},
+  ]},
+ 'workshop-combine-live-and-recorded-notices-with-a-paper-copy':{region:'workshop',title:"生の知らせと記録を使い分け、紙の案内も届けよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"山道が閉じました。門番はすぐ相談したい人と、後から知らせを見る人の両方に案内します。",
+  intro:"山道が閉じました。門番はすぐ相談したい人と、後から知らせを見る人の両方に案内します。",
+  lesson:"複数の人が使う案内は、同時に相談する同期通信と後で読める非同期通信を使い分けます。紙や口頭確認は端末や通信が使えない場面で役立ちます。連絡手段ごとに鮮度、担当、確認方法を決めます。",
+  scenarios:[
+   {...scenario("三人に必要な知らせを届けるには、どの手段を組み合わせますか？",combineNoticeChannelsForGroups.observe.choices,[combineNoticeChannelsForGroups.observe.answer],"知らせを使う三人"),operationTrial:"fpl-workshop-combine-live-and-recorded-notices-with-a-paper-copy-observe"},
+   {...scenario("閉鎖の状況が変わったら、古い案内をどう扱いますか？",combineNoticeChannelsForGroups.review.choices,[combineNoticeChannelsForGroups.review.answer],"閉鎖の状況が変わった後"),operationTrial:"fpl-workshop-combine-live-and-recorded-notices-with-a-paper-copy-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

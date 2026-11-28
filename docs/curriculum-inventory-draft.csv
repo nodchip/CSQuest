@@ -2132,9 +2132,9 @@ HCI-User:トピック:KA Core:4d,HCI,HCI-User,トピック,KA Core,4d,異文化�
 HCI-User:トピック:KA Core:4e,HCI,HCI-User,トピック,KA Core,4e,標本・一般化・障害経験など評価の課題,検証済み,時刻・階段で生じる標本の偏りを特定し、異なる参加方法を選択,coverage-hci-user.md,34,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4f,HCI,HCI-User,トピック,KA Core,4f,ユニバーサルデザイン,検証済み,複数の手がかりと経路、高低差、同等の用件を確認する案を選択,coverage-hci-user.md,35,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5,HCI,HCI-User,トピック,KA Core,5,協働とコミュニケーション,部分,同期・非同期通信、連絡網、協働の固定例は子を参照。社会的調整・仮想世界は固定例に限る。,coverage-hci-user.md,36,原典照合結果は監査記録参照・親子重複候補
-HCI-User:トピック:KA Core:5a,HCI,HCI-User,トピック,KA Core,5a,複数利用者の状況,部分,188で旅人と維持担当の事情を比較。実際の複数利用者システムは未評価。,coverage-hci-user.md,37,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:5b,HCI,HCI-User,トピック,KA Core,5b,同期的な集団通信,部分,964で２時刻の生放送と受信者を比較。実際の会議や相互作用は未評価。,coverage-hci-user.md,38,原典照合結果は監査記録参照
-HCI-User:トピック:KA Core:5c,HCI,HCI-User,トピック,KA Core,5c,非同期の集団通信,部分,964で掲示板の記録と後からの確認を比較。実際の掲示板や配信保証は未評価。,coverage-hci-user.md,39,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:5a,HCI,HCI-User,トピック,KA Core,5a,複数利用者の状況,検証済み,異なる時刻・端末・役割の３人と情報の条件を区別,coverage-hci-user.md,37,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:5b,HCI,HCI-User,トピック,KA Core,5b,同期的な集団通信,検証済み,同時の相談で即応が必要な場面を選ぶ,coverage-hci-user.md,38,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:5c,HCI,HCI-User,トピック,KA Core,5c,非同期の集団通信,検証済み,後から閲覧可能な決定記録と更新方法を選ぶ,coverage-hci-user.md,39,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5d,HCI,HCI-User,トピック,KA Core,5d,社会的計算・ソーシャルネットワーク分析,部分,965で架空の無向連絡網の到達範囲と関節点を比較。実際の社会関係・影響力や一般の社会的計算は未評価。,coverage-hci-user.md,40,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5e,HCI,HCI-User,トピック,KA Core,5e,オンライン協働,部分,288で別画面の競合と確認、655で接続断後の変更統合を操作。実際の共同作業や他の協働形態は未評価。,coverage-hci-user.md,41,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5f,HCI,HCI-User,トピック,KA Core,5f,社会的調整とオンライン共同体,部分,1209 で架空の掲示板への相談、限定共有、確認と再確認をたどる。実際の運営や対応の妥当性は未評価。,coverage-hci-user.md,42,原典照合結果は監査記録参照
@@ -2148,7 +2148,7 @@ HCI-User:学習成果:KA Core:5,HCI,HCI-User,学習成果,KA Core,5,利用者と
 HCI-User:学習成果:KA Core:6,HCI,HCI-User,学習成果,KA Core,6,ニーズ分析から利用者物語を作成,ゲーム内の代替評価を検証済み,配達人と門番の記録から異なる利用者物語を組み立てる,coverage-hci-user.md,55,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,ゲーム内の代替評価を検証済み,地図の判断と札の操作を変更し、２条件ずつ試す計画を選ぶ,coverage-hci-user.md,56,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,ゲーム内の代替評価を検証済み,理由、現場、割合を調べる方法を比較し、複数の根拠を使う案を選ぶ,coverage-hci-user.md,57,原典照合結果は監査記録参照
-HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・非技術の要素の有用性を考察,部分,188で紙と手作業の更新を扱う。実運用や他の選択肢は未評価。,coverage-hci-user.md,58,原典照合結果は監査記録参照
+HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・非技術の要素の有用性を考察,ゲーム内の代替評価を検証済み,紙の可用性、更新の人手、口頭の確認を比較,coverage-hci-user.md,58,原典照合結果は監査記録参照
 HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,部分,188で旅人と維持担当の事情を確認。実際の複数利用者システムは未評価。,coverage-hci-user.md,59,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:1,MSF,MSF-Calculus,トピック,KA Core,1,数列・級数・極限,検証済み,二つの数列、数列と関数の極限、部分和の収束と発散、比の極限を操作で比較。,coverage-msf-calculus.md,9,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:2,MSF,MSF-Calculus,トピック,KA Core,2,一変数の導関数、計算規則と応用,検証済み,差商から導関数を作り、両側の極限、和・積・商・連鎖律と三角・指数・対数、速度と加速度を比較。,coverage-msf-calculus.md,10,原典照合結果は監査記録参照
