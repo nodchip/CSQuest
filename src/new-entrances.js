@@ -1,3 +1,4 @@
+import {authenticatedEncryptionBenchmark} from "./workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench.js";
 import {distributedLedgerTransfers} from "./workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history.js";
 import {quantumAndPostQuantum} from "./workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation.js";
 import {cryptographicThreatReview} from "./workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results.js";
@@ -14206,6 +14207,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("前の記録の目印を確認したところ、つながりが合う二つの帳面が届きました。何をしますか？",distributedLedgerTransfers.observe.choices,[distributedLedgerTransfers.observe.answer],"連鎖と履歴の採用"),operationTrial:"fpl-workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-observe"},
    {...scenario("譲渡の署名は正しいものの、同じ持ち分の記録が採用済みの帳面で使われました。どうしますか？",distributedLedgerTransfers.review.choices,[distributedLedgerTransfers.review.answer],"取引と使われた記録"),operationTrial:"fpl-workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history-review"},
+  ]},
+ 'workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench':{region:'workshop',title:"同じ大きさの手紙で、封印にかかる時間と出来上がる長さを比べよう",goal:"処理時間と送る長さを分け、何が測れて何が未確認かを選びます。",person:'lira',
+  endingAlt:"工房は同じ長さの手紙を、二つの認証付き暗号で封じました。一回の時間だけではばらつくので、同じ計測を繰り返しています。",
+  intro:"工房は同じ長さの手紙を、二つの認証付き暗号で封じました。一回の時間だけではばらつくので、同じ計測を繰り返しています。",
+  lesson:"暗号の性能を比べるときは、同じ端末と入力の大きさ、反復回数とばらつき、出力や別に送る値の長さを記録します。出力長と処理中のメモリ使用量は別に測ります。",
+  scenarios:[
+   {...scenario("この端末の１KiBの試験で、処理時間と長さをどう比べますか？",authenticatedEncryptionBenchmark.observe.choices,[authenticatedEncryptionBenchmark.observe.answer],"１KiB、100回の暗号化を７回"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-observe"},
+   {...scenario("64KiBに変えたとき、どんな結果と未確認の範囲を残しますか？",authenticatedEncryptionBenchmark.review.choices,[authenticatedEncryptionBenchmark.review.answer],"64KiB、同じ反復"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
