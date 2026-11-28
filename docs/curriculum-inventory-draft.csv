@@ -2645,7 +2645,7 @@ PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,検証済み,逐次一貫な六通りの並びと非逐次一貫の模型、公開の条件を比較する。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5k,PDC,PDC-Communication,トピック,KA Core,5k,共有データの解放と参照管理,検証済み,所有する参照・弱い参照・削除後の回収を区別し、参照数と安全な時点を待つ方式を比較する。,coverage-pdc-communication.md,29,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5l,PDC,PDC-Communication,トピック,KA Core,5l,データ配置・転送、局所性、通信量の削減,検証済み,行ごとの並びと項目ごとの並び、GPUに中間結果を保つ実測、転送や計算を重ねる余地を比較。,coverage-pdc-communication.md,30,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA Core,5m,分散共有メモリ、RDMA,部分,1004で通常の RDMA 書込みと伝言、登録範囲・鍵・権限・通知を固定例で比較。1005で分散共有メモリの写しの無効化と完了順序を固定例で比較。一般の整合性モデルと実装は未評価。,coverage-pdc-communication.md,31,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA Core,5m,分散共有メモリ、RDMA,検証済み,登録する範囲と許可、完了と通知、共有されたように見える記憶と写しの更新を扱う。,coverage-pdc-communication.md,31,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5n,PDC,PDC-Communication,トピック,KA Core,5n,ストアの原子性、線形化可能性、因果順序、結果整合性等,部分,依頼190・193・293で複製の遅れや分散取引の固定例。列挙された整合性の一般比較は未評価。,coverage-pdc-communication.md,32,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA Core,5o,分断・部分障害・投票・合意プロトコル,部分,依頼293で分散取引の調整役停止と待機を操作。1006で Raft の記録の確定、1007でログの新しさと既投票による選挙を固定例で扱う。Paxos、Raft の時間経過・ログ修復や一般の合意は未評価。,coverage-pdc-communication.md,33,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5p,PDC,PDC-Communication,トピック,KA Core,5p,一貫性・可用性・分断への耐性の兼ね合い,部分,依頼190で更新完了後の分断された分館の読み取りを、古い値で応答する方式と待つ方式で比較。形式的な一般証明や実サービスの保証は未評価。,coverage-pdc-communication.md,34,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
 import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
 import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
 import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
@@ -8129,6 +8130,15 @@ export const newEntrances={
    {...scenario("読み手が強い参照を取った後、棚は帳面を外しました。記録はどうしますか？",sharedRecordLifetime.taken.choices,[sharedRecordLifetime.taken.answer],"今も所有する相手を見ます。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-taken"},
    {...scenario("最後の読み手も記録を手放し、弱い参照だけが残りました。どうしますか？",sharedRecordLifetime.late.choices,[sharedRecordLifetime.late.answer],"弱い参照が使えるか、先に所有権の取得を試します。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-late"},
    {...scenario("参照を数える方法と、安全な時刻を待つ方法をどう比べますか？",sharedRecordLifetime.choice.choices,[sharedRecordLifetime.choice.answer],"回収を許す条件と、そこでかかる負担を見ます。"),operationTrial:"fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-choice"},
+  ]},
+ 'workshop-place-a-record-in-the-other-workshops-allowed-tray':{region:'workshop',title:"離れた工房の決められた場所に記録を置けました",goal:"受け手が許した範囲と、値が届いてからの処理を確かめよう。",person:'lira',
+  endingAlt:"橋を挟んだ二つの工房の係が、受け取り用の棚と到着を知らせる小さな鐘をそれぞれ確認している。",
+  intro:"別の工房に記録を届けます。向こうが書いてよい場所を決めており、書いた後には担当者にも知らせる必要があります。",
+  lesson:"RDMA は、登録して許可を受けた別の機械のメモリへ、対応する装置を使ってデータを転送する仕組みです。許可する操作と、メモリの範囲を確かめます。転送の完了と受け手による処理は別です。分散共有メモリでは別の機械の記憶を共有しているように使えますが、更新が見える条件は方式に従います。",
+  scenarios:[
+   {...scenario("棚Aの40〜47に書く許可があります。4バイトをどこに置けますか？",remoteRegisteredMemory.registered.choices,[remoteRegisteredMemory.registered.answer],"最初だけでなく最後の位置まで見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-registered"},
+   {...scenario("転送の完了が送り手に表示されました。受け手の係にも処理してもらうには？",remoteRegisteredMemory.notice.choices,[remoteRegisteredMemory.notice.answer],"装置が値を置くことと、人がそれを処理することを比べます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-notice"},
+   {...scenario("別の機械が一つの記憶を共有しているように見えます。何が保証されるかはどう判断しますか？",remoteRegisteredMemory.replicas.choices,[remoteRegisteredMemory.replicas.answer],"写しや直接転送をいつ読めるか見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-replicas"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

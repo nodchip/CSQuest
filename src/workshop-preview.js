@@ -1,3 +1,4 @@
+import {remoteRegisteredMemory} from "./workshop-place-a-record-in-the-other-workshops-allowed-tray.js";
 import {sharedRecordLifetime} from "./workshop-keep-the-scroll-while-someone-is-still-reading-it.js";
 import {orderedDrawerLocks} from "./workshop-take-both-drawer-keys-in-the-same-order.js";
 import {finiteQueuePrediction} from "./workshop-estimate-how-many-letters-a-small-counter-can-keep.js";
@@ -5437,6 +5438,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-registered":{button:'workshop-place-a-record-in-the-other-workshops-allowed-tray-trial',label:"登録された範囲と操作の許可を照合する",success:"許可のある転送を選べました。",run:remoteRegisteredMemory.registered.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-notice":{button:'workshop-place-a-record-in-the-other-workshops-allowed-tray-trial',label:"転送と受け手への通知を区別する",success:"受け手の処理を別に確かめられました。",run:remoteRegisteredMemory.notice.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-replicas":{button:'workshop-place-a-record-in-the-other-workshops-allowed-tray-trial',label:"共有の見え方と値がそろう条件を分ける",success:"使い方と更新を確認できました。",run:remoteRegisteredMemory.replicas.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-taken":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"棚からの取り除きと実際の回収を分ける",success:"使っている記録を保持できました。",run:sharedRecordLifetime.taken.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-late":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"安全に所有できるか確認する",success:"もう記録を読めない場合を見分けられました。",run:sharedRecordLifetime.late.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-scroll-while-someone-is-still-reading-it-choice":{button:'workshop-keep-the-scroll-while-someone-is-still-reading-it-trial',label:"共有データの回収条件を比べる",success:"読み手を守る方法と費用を整理できました。",run:sharedRecordLifetime.choice.run,draw:drawNoticeLogicTable},
