@@ -1,3 +1,4 @@
+import {workshopIotLinkChoice} from "./workshop-connect-workshop-objects-by-the-link-that-fits-their-location.js";
 import {mazeCadCamPathCheck,drawMazePlan} from "./workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.js";
 import {selectFabricationMethod} from "./workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming.js";
 import {tokenTrayPrototypePlan} from "./workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time.js";
@@ -5818,6 +5819,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-connect":{button:'workshop-connect-workshop-objects-by-the-link-that-fits-their-location-trial',label:"この判断を試す",success:"使う場所と既にある設備、電源、送る量で接続を選びます。近くで読む札は、館内と常につながる装置とは目的が異なります。",run:workshopIotLinkChoice.connect.run,reference:workshopIotLinkChoice.connect.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-gateway":{button:'workshop-connect-workshop-objects-by-the-link-that-fits-their-location-trial',label:"この判断を試す",success:"近距離で届いたことと、インターネット経由で届いたことは別です。状態と版を残し、現地で使える動作の範囲を決めます。",run:workshopIotLinkChoice.gateway.run,reference:workshopIotLinkChoice.gateway.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-pathMode":{button:'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-trial',label:"この判断を試す",success:"工具が通った立体と溝の形を比べます。甲では外へ出た体積0、直線の乙では約168.73 mm³を予定外に削る計算でした。",run:mazeCadCamPathCheck.pathMode.run,reference:mazeCadCamPathCheck.pathMode.reference,draw:drawMazePlan},
  "fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-commands":{button:'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-trial',label:"この判断を試す",success:"指令の種類と順を分け、工具を上げる移動、深さを変える移動、溝に沿う移動、終了が設計と合うか比較します。",run:mazeCadCamPathCheck.commands.run,reference:mazeCadCamPathCheck.commands.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-verify":{button:'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-trial',label:"この判断を試す",success:"保存後も動きに関係する座標や順と、設計する形が合うかを確認します。この模型では単位の扱いが変わり、動く指令は残りました。",run:mazeCadCamPathCheck.verify.run,reference:mazeCadCamPathCheck.verify.reference,draw:drawNoticeLogicTable},

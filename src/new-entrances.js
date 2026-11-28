@@ -1,3 +1,4 @@
+import {workshopIotLinkChoice} from "./workshop-connect-workshop-objects-by-the-link-that-fits-their-location.js";
 import {mazeCadCamPathCheck} from "./workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.js";
 import {selectFabricationMethod} from "./workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming.js";
 import {tokenTrayPrototypePlan} from "./workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time.js";
@@ -11914,6 +11915,14 @@ export const newEntrances={
    {...scenario("二つの経路を図で切り替えられます。溝だけを削るにはどちらが合いますか？",mazeCadCamPathCheck.pathMode.choices,[mazeCadCamPathCheck.pathMode.answer],"60×40×6 mmの台。上面から深さ２mmの溝を作る模型"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-pathMode"},
    {...scenario("設計と合うことを確かめるには、移動と終了のどこを確認しますか？",mazeCadCamPathCheck.commands.choices,[mazeCadCamPathCheck.commands.answer],"計算機で検査した経路の一部を読む"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-commands"},
    {...scenario("読み直すと、記録の件数が一つ違います。どこを確認しますか？",mazeCadCamPathCheck.verify.choices,[mazeCadCamPathCheck.verify.answer],"FreeCADの記録を保存して読み直す"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-verify"},
+  ]},
+ 'workshop-connect-workshop-objects-by-the-link-that-fits-their-location':{region:'workshop',title:"工房の道具を、置く場所と使う目的に合う方法でつなごう",goal:"有線と無線、近距離と館外の通信を使い分け、届かないときも状態を伝えます。",person:'lira',
+  endingAlt:"近くで読む札と、有線や受け渡し機で離れた部屋へ状態を送る道具",
+  intro:"工房の灯り、測定器、名前を読む札をつなぎます。線が届くか、電池で使うか、館外まで送るかがそれぞれ違います。",
+  lesson:"モノのインターネットでは、機器の接続を設置場所や電力、通信の距離、送る量に合わせます。無線で近くの受け渡し機へ送る経路と、受け渡し機から館外へ送る経路は別です。つながらないときに残す機能、再送、受け渡した状態の確認を決めます。",
+  scenarios:[
+   {...scenario("固定の灯り、持ち歩く測定器、その場で読む札にはどんな方法を選びますか？",workshopIotLinkChoice.connect.choices,[workshopIotLinkChoice.connect.answer],"四種類の部品をつなぐ"),operationTrial:"fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-connect"},
+   {...scenario("近くの受け渡し機に届いても館外へ届かない場合、何を記録しますか？",workshopIotLinkChoice.gateway.choices,[workshopIotLinkChoice.gateway.answer],"電池で動く箱と、館内から外へつながる仕組み"),operationTrial:"fpl-workshop-connect-workshop-objects-by-the-link-that-fits-their-location-gateway"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

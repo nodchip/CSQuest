@@ -1782,8 +1782,8 @@ GIT-Physical:トピック:KA Core:2c-ii,GIT,GIT-Physical,トピック,KA Core,2c
 GIT-Physical:トピック:KA Core:2c-iii,GIT,GIT-Physical,トピック,KA Core,2c-iii,切削加工,検証済み,切削工具の半径と加工の届く範囲を内側の溝と照合する,coverage-git-physical.md,18,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:2c-iv,GIT,GIT-Physical,トピック,KA Core,2c-iv,成形,検証済み,板の伸びと型の取り外し条件から覆いに成形を選ぶ,coverage-git-physical.md,19,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:3,GIT,GIT-Physical,トピック,KA Core,3,モノのインターネット,部分,10で消失と再送を操作。実際の物理機器や通信方式との接続は未評価。,coverage-git-physical.md,20,原典照合結果は監査記録参照・親子重複候補
-GIT-Physical:トピック:KA Core:3a,GIT,GIT-Physical,トピック,KA Core,3a,ネットワーク接続,部分,10 の消失と再送の模型。物理機器とネットワークの接続は未評価。,coverage-git-physical.md,21,原典照合結果は監査記録参照
-GIT-Physical:トピック:KA Core:3b,GIT,GIT-Physical,トピック,KA Core,3b,無線通信,未照合,実際の IoT 通信方式の比較・接続は未確認。,coverage-git-physical.md,22,原典照合結果は監査記録参照
+GIT-Physical:トピック:KA Core:3a,GIT,GIT-Physical,トピック,KA Core,3a,ネットワーク接続,検証済み,有線とネットワークへの中継の役割、段階ごとの接続と復帰を選ぶ,coverage-git-physical.md,21,原典照合結果は監査記録参照
+GIT-Physical:トピック:KA Core:3b,GIT,GIT-Physical,トピック,KA Core,3b,無線通信,検証済み,Wi-Fi、BLE、近接タグを設置・電力・距離・データ量で比較する,coverage-git-physical.md,22,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:1,GIT,GIT-Physical,学習成果,KA Core,1,スイッチ・ボタンから LED を点灯,ゲーム内の代替評価を検証済み,画面のスイッチを制御部につなぎ、押す・離す時の入力と点灯を操作して確かめる,coverage-git-physical.md,28,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:2,GIT,GIT-Physical,学習成果,KA Core,2,センサーに応じてサーボを動かすシステムを作る,ゲーム内の代替評価を検証済み,標本・変換・目標の送信・回転・位置確認・無効時の処理を選ぶ,coverage-git-physical.md,29,原典照合結果は監査記録参照
 GIT-Physical:学習成果:KA Core:3,GIT,GIT-Physical,学習成果,KA Core,3,光センサーに反応する回路とマイコンのコード,ゲーム内の代替評価を検証済み,固定の回路で電圧を計算し、マイコンの読取りと表示への変換を選ぶ,coverage-git-physical.md,30,原典照合結果は監査記録参照

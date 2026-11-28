@@ -18,8 +18,8 @@
 | 2c-iii | KA Core | 切削加工 | 検証済み | 切削工具の半径と加工の届く範囲を内側の溝と照合する |
 | 2c-iv | KA Core | 成形 | 検証済み | 板の伸びと型の取り外し条件から覆いに成形を選ぶ |
 | 3 | KA Core | モノのインターネット | 部分 | 10で消失と再送を操作。実際の物理機器や通信方式との接続は未評価。 |
-| 3a | KA Core | ネットワーク接続 | 部分 | 10 の消失と再送の模型。物理機器とネットワークの接続は未評価。 |
-| 3b | KA Core | 無線通信 | 未照合 | 実際の IoT 通信方式の比較・接続は未確認。 |
+| 3a | KA Core | ネットワーク接続 | 検証済み | 有線とネットワークへの中継の役割、段階ごとの接続と復帰を選ぶ |
+| 3b | KA Core | 無線通信 | 検証済み | Wi-Fi、BLE、近接タグを設置・電力・距離・データ量で比較する |
 
 ## 例示学習成果
 
@@ -67,3 +67,5 @@
 操作、検証、評価の範囲は[層で作る、削る、型に沿わせる方法を使い分けよう](workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-audit.md)を参照。
 
 操作、検証、評価の範囲は[迷路の溝に沿う経路を、CADとCAMの記録で確かめよう](workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-audit.md)を参照。
+
+操作、検証、評価の範囲は[工房の道具を、置く場所と使う目的に合う方法でつなごう](workshop-connect-workshop-objects-by-the-link-that-fits-their-location-audit.md)を参照。
