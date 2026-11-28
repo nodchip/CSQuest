@@ -1,3 +1,4 @@
+import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
 import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
 import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
@@ -5524,6 +5525,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-pattern":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"どちらでも飛び飛びに選び、残った文字の順序は保ちます。",run:ribbonGridStorageCases.pattern.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-storage":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"次の行の長さを出すには直前の行と今の行があれば足ります。",run:ribbonGridStorageCases.storage.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-rebuild":{button:'workshop-save-two-rows-or-keep-the-whole-ribbon-grid-trial',label:"この判断を試す",success:"必要な出力と使える領域を決めると、保存と再計算の判断ができます。",run:ribbonGridStorageCases.rebuild.run,draw:drawNoticeLogicTable},
  "fpl-workshop-time-the-same-archive-queries-at-two-scales-comparisons":{button:'workshop-time-the-same-archive-queries-at-two-scales-trial',label:"この判断を試す",success:"不在探索で線形の増え方と対数の増え方を比べられます。",run:archiveSearchMeasurementCases.comparisons.run,draw:drawNoticeLogicTable},
  "fpl-workshop-time-the-same-archive-queries-at-two-scales-timings":{button:'workshop-time-the-same-archive-queries-at-two-scales-trial',label:"この判断を試す",success:"比較の回数と、機械で測った経過時間を区別できました。",run:archiveSearchMeasurementCases.timings.run,draw:drawNoticeLogicTable},
  "fpl-workshop-time-the-same-archive-queries-at-two-scales-design":{button:'workshop-time-the-same-archive-queries-at-two-scales-trial',label:"この判断を試す",success:"変えた条件が規模と手順だけになるようにし、反復でばらつきも確かめます。",run:archiveSearchMeasurementCases.design.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
 import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
 import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
 import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
@@ -9007,6 +9008,15 @@ export const newEntrances={
    {...scenario("冊数が16倍になったとき、本が棚にない場合の確認回数はどう変わりましたか？",archiveSearchMeasurementCases.comparisons.choices,[archiveSearchMeasurementCases.comparisons.answer],"同じ四つの探し方で、位置を確かめた回数"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-comparisons"},
    {...scenario("両方の数え方と、繰り返した実測時間から言えることは何ですか？",archiveSearchMeasurementCases.timings.choices,[archiveSearchMeasurementCases.timings.answer],"同じ四つの検索を128巡した時間"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-timings"},
    {...scenario("別の機械でも二つの手順を公平に比べるにはどう測りますか？",archiveSearchMeasurementCases.design.choices,[archiveSearchMeasurementCases.design.answer],"次の計測でそろえる条件"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-design"},
+  ]},
+ 'workshop-save-two-rows-or-keep-the-whole-ribbon-grid':{region:'workshop',title:"帯の模様を覚える表を選び分けられました",goal:"長さだけが必要なときと、並びも必要なときの表の残し方を選びましょう。",person:'lira',
+  endingAlt:"運河沿いの工房で、二本の帯から選んだ色を作業台に並べています。",
+  intro:"工房では二本の帯の色を途中で飛ばしながら、同じ順番で最も多く選びます。大きい表を置くか、直前と現在の行だけ残すか迷っています。",
+  lesson:"最長共通部分列の長さは隣り合う二行を使って求められます。復元に必要な情報を保持するか再計算するかで、使う領域と時間の組み合わせが変わります。",
+  scenarios:[
+   {...scenario("共通の並びを選ぶ条件は何ですか？",ribbonGridStorageCases.pattern.choices,[ribbonGridStorageCases.pattern.answer],"二本の帯から、順番を保って同じ色を選ぶ"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-pattern"},
+   {...scenario("長さだけが必要なら、どちらの表で求められますか？",ribbonGridStorageCases.storage.choices,[ribbonGridStorageCases.storage.answer],"全表と二行でそれぞれ何が求められるか"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-storage"},
+   {...scenario("並びの復元にも備えるには、何を先に決めますか？",ribbonGridStorageCases.rebuild.choices,[ribbonGridStorageCases.rebuild.answer],"依頼に必要な納品物で方法を選ぶ"),operationTrial:"fpl-workshop-save-two-rows-or-keep-the-whole-ribbon-grid-rebuild"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
