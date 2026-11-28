@@ -2840,7 +2840,7 @@ SE-Construction:トピック:Non-core:10d,SE,SE-Construction,トピック,Non-co
 SE-Construction:トピック:Non-core:11,SE,SE-Construction,トピック,Non-core,11,自動生成文書,検証済み,実pydocで署名と説明を抽出し、生成元と結果・実装の確認を選ぶ,coverage-se-construction.md,32,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12a,SE,SE-Construction,トピック,Non-core,12a,変更影響の分析,検証済み,新規と既存、保存・利用先・他の部品・運用の変更影響を判断,coverage-se-construction.md,33,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12b,SE,SE-Construction,トピック,Non-core,12b,変更の実施,検証済み,変更前の確認、実装、旧記録・新経路の試験、段階的な切替を選択,coverage-se-construction.md,34,原典照合結果は監査記録参照
-SE-Construction:トピック:Non-core:13,SE,SE-Construction,トピック,Non-core,13,リリース管理,部分,236で安定版の番号を選択。実リリースは未評価。,coverage-se-construction.md,35,原典照合結果は監査記録参照
+SE-Construction:トピック:Non-core:13,SE,SE-Construction,トピック,Non-core,13,リリース管理,検証済み,固定された候補と検査済み成果、配布範囲・互換性・以前の状態へ戻る条件を比較,coverage-se-construction.md,35,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:14,SE,SE-Construction,トピック,Non-core,14,DevOps,未照合,実運用と開発の実践を要照合。,coverage-se-construction.md,36,原典照合結果は監査記録参照
 SE-Construction:学習成果:CS Core:1,SE,SE-Construction,学習成果,CS Core,1,単体試験を書く,ゲーム内の代替評価を検証済み,部品ごとに入力と期待結果を組み、誤った期待値や試験の不足を修正する。自由なテスト記述は直接評価しない。[検証記録](workshop-gate-tests-audit.md),coverage-se-construction.md,42,原典照合結果は監査記録参照
 SE-Construction:学習成果:CS Core:2,SE,SE-Construction,学習成果,CS Core,2,契約や実装コメントを書く,ゲーム内の代替評価を検証済み,工房で外から使うときの契約を組み、文庫で計算の流れと理由を残す。自由記述は直接評価しない。[検証記録](archive-style-handoff-audit.md),coverage-se-construction.md,43,原典照合結果は監査記録参照

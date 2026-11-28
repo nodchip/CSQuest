@@ -32,7 +32,7 @@
 | 11 | Non-core | 自動生成文書 | 検証済み | 実pydocで署名と説明を抽出し、生成元と結果・実装の確認を選ぶ |
 | 12a | Non-core | 変更影響の分析 | 検証済み | 新規と既存、保存・利用先・他の部品・運用の変更影響を判断 |
 | 12b | Non-core | 変更の実施 | 検証済み | 変更前の確認、実装、旧記録・新経路の試験、段階的な切替を選択 |
-| 13 | Non-core | リリース管理 | 部分 | 236で安定版の番号を選択。実リリースは未評価。 |
+| 13 | Non-core | リリース管理 | 検証済み | 固定された候補と検査済み成果、配布範囲・互換性・以前の状態へ戻る条件を比較 |
 | 14 | Non-core | DevOps | 未照合 | 実運用と開発の実践を要照合。 |
 
 ## 例示学習成果
@@ -78,3 +78,5 @@
 操作、検証、評価の範囲は[規約をそろえ、作った文書が道具の実際の約束を表すか確かめよう](workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-audit.md)を参照。
 
 操作、検証、評価の範囲は[変更が及ぶ場所を先に調べ、既存の道具を使う人を確かめよう](workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records-audit.md)を参照。
+
+操作、検証、評価の範囲は[確認した成果を渡し、元に戻す条件も揃えよう](workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan-audit.md)を参照。

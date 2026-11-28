@@ -1,3 +1,4 @@
+import {releaseManagementForConstructedSoftware} from "./workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan.js";
 import {implementChangesAcrossAnExistingRepository} from "./workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records.js";
 import {generatedDocumentationAndProjectStyle} from "./workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide.js";
 import {initializeCollectionServiceAndRepairDefensively} from "./workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges.js";
@@ -13221,6 +13222,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("新しく作る場合と既存の道具を直す場合で、影響をどう調べますか？",implementChangesAcrossAnExistingRepository.observe.choices,[implementChangesAcrossAnExistingRepository.observe.answer],"どこへ変更が広がるか"),operationTrial:"fpl-workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records-observe"},
    {...scenario("変える範囲を決めたあと、実装と新旧の動作をどの順で確かめますか？",implementChangesAcrossAnExistingRepository.review.choices,[implementChangesAcrossAnExistingRepository.review.answer],"具体的に直す順番"),operationTrial:"fpl-workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records-review"},
+  ]},
+ 'workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan':{region:'workshop',title:"確認した成果を渡し、元に戻す条件も揃えよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は新しい受付の道具を次の担当へ渡します。使う成果、設定、試験を同じ版として確認します。",
+  intro:"工房は新しい受付の道具を次の担当へ渡します。使う成果、設定、試験を同じ版として確認します。",
+  lesson:"リリース管理では、確認した版から作った同じ成果、設定と移行、検査結果を対応させます。どの範囲から渡すかと、失敗した場合の停止、連絡、保存データと戻せる条件を決めます。",
+  scenarios:[
+   {...scenario("どの成果と設定を、検査した版として渡しますか？",releaseManagementForConstructedSoftware.observe.choices,[releaseManagementForConstructedSoftware.observe.answer],"手元の候補と比較する記録"),operationTrial:"fpl-workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan-observe"},
+   {...scenario("戻す必要が出たとき、どの条件と判断の記録を用意しますか？",releaseManagementForConstructedSoftware.review.choices,[releaseManagementForConstructedSoftware.review.answer],"不具合を見付けた時に使う情報"),operationTrial:"fpl-workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
