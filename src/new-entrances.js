@@ -1,3 +1,4 @@
+import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
 import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
 import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
 import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
@@ -8894,6 +8895,15 @@ export const newEntrances={
    {...scenario("価値6をできるだけ少ない札で作ります。最大から選ぶと最少ですか？",greedyCounterexampleAndExchange.coins.choices,[greedyCounterexampleAndExchange.coins.answer],"少ない組が他にないか比べます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-coins"},
    {...scenario("重ならない仕事を多く選びます。最初にどれを選びますか？",greedyCounterexampleAndExchange.intervals.choices,[greedyCounterexampleAndExchange.intervals.answer],"後の仕事を選べる時間を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-intervals"},
    {...scenario("その選び方で最適な件数になると言うには、何を確かめますか？",greedyCounterexampleAndExchange.exchange.choices,[greedyCounterexampleAndExchange.exchange.answer],"最適な並びの最初を置き換えた後を考えます。"),operationTrial:"fpl-workshop-check-whether-the-first-best-choice-stays-best-exchange"},
+  ]},
+ 'workshop-rearrange-the-list-before-looking-for-matches':{region:'workshop',title:"調べる前に並べ替えて、必要な札を見つけられました",goal:"同じ番号を調べやすくし、次に取り出す値を表し方から選ぼう。",person:'lira',
+  endingAlt:"不揃いな札の束を順に並べた係が、隣り合う同じ色の札と取り出し用の根を調べている。",
+  intro:"番号が重なる札や、次に取り出す札を調べます。調べやすくなるように初めに何を変えるか考えましょう。",
+  lesson:"変換統治では、入力や記録を別の形に変え、その形で目的の操作を行いやすくします。整列すれば同じ番号は隣り合うので、隣を調べて重なりを見つけられます。ヒープは親子の順を作り、最小値を根から読めます。変換の準備と後の操作を合わせて比べます。",
+  scenarios:[
+   {...scenario("元の順では、二つの3が離れています。同じ番号をどう調べますか？",instanceAndRepresentationTransform.simplify.choices,[instanceAndRepresentationTransform.simplify.answer],"整列した後なら何と何を比べればよいですか？"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-simplify"},
+   {...scenario("次に最小値を取り出します。どの形を作ると根から分かりますか？",instanceAndRepresentationTransform.heap.choices,[instanceAndRepresentationTransform.heap.answer],"親とすぐ下の子の順を見ます。"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-heap"},
+   {...scenario("最初に変換する利点を、どう比べますか？",instanceAndRepresentationTransform.distinguish.choices,[instanceAndRepresentationTransform.distinguish.answer],"準備と、その後に必要な操作を分けます。"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-distinguish"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
