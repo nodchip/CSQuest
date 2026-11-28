@@ -1,3 +1,4 @@
+import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
 import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
 import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
@@ -8749,6 +8750,16 @@ export const newEntrances={
    {...scenario("Dを探します。深さ優先と幅優先では、どの順に訪れますか？",treeSearchDepthAndWidth.order.choices,[treeSearchDepthAndWidth.order.answer],"近い場所を先に調べる場合と、道を深く進む場合を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-order"},
    {...scenario("Gが最後の葉にあります。枝を知らない場合と、分かっている場合をどう比べますか？",treeSearchDepthAndWidth.worst.choices,[treeSearchDepthAndWidth.worst.answer],"深さだけでなく、訪れた全ての場所を数えます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-worst"},
    {...scenario("広い木を調べます。方法ごとに、どんな記録が必要ですか？",treeSearchDepthAndWidth.space.choices,[treeSearchDepthAndWidth.space.answer],"いま進む道と、次に調べる距離の組を分けます。"),operationTrial:"fpl-workshop-follow-a-tree-path-or-check-every-branch-space"},
+  ]},
+ 'workshop-choose-a-structure-and-follow-what-its-operations-change':{region:'workshop',title:"工房の記録に合う構造と、その操作を選べました",goal:"記録の種類と必要な操作を比べ、操作の前後の状態を確認しよう。",person:'lira',
+  endingAlt:"工房の係が棚、置き台、品札の控えを新しい仲間に示し、それぞれ取り出す条件を説明している。",
+  intro:"道具の保管、取り出す順、道の記録に、それぞれ合う方法を選びます。作業で何を知りたいかに合わせて、使う構造を決めましょう。",
+  lesson:"抽象データ型では、利用者ができる操作と、その操作が守る条件を定めます。実際のデータ構造では、位置やキー、前後の参照、親子、辺などで条件を支えます。操作の前後を確かめると、同じ目的を達成する別の表し方も比べられます。",
+  scenarios:[
+   {...scenario("品札を探す三つの仕事をどう分けますか？",reviewDataStructuresAndOperations.lookup.choices,[reviewDataStructuresAndOperations.lookup.answer],"位置、名前、含まれるかを比べます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-lookup"},
+   {...scenario("次の札を取り出す三つの仕事を比べます。何が違いますか？",reviewDataStructuresAndOperations.sequence.choices,[reviewDataStructuresAndOperations.sequence.answer],"最後、先着、優先度のどれを使うか見ます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-sequence"},
+   {...scenario("札を外す、節を外す、道を加える時に何を確かめますか？",reviewDataStructuresAndOperations.shapes.choices,[reviewDataStructuresAndOperations.shapes.answer],"位置の替わり方と、保つ関係を比べます。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-shapes"},
+   {...scenario("品名と数量を一緒に扱います。何を使って読んだり更新したりしますか？",reviewDataStructuresAndOperations.records.choices,[reviewDataStructuresAndOperations.records.answer],"項目の名前、順、操作に着目します。"),operationTrial:"fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-records"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {reviewDataStructuresAndOperations} from "./workshop-choose-a-structure-and-follow-what-its-operations-change.js";
 import {treeSearchDepthAndWidth} from "./workshop-follow-a-tree-path-or-check-every-branch.js";
 import {setOperationsAndRepresentations} from "./workshop-keep-one-entry-for-each-kind-of-flower.js";
 import {balancedTreesAndHeapOrder} from "./workshop-choose-what-a-balanced-tree-must-keep-true.js";
@@ -5499,6 +5500,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-lookup":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"配列・辞書・集合の操作を合わせる",success:"三つの問いに合う操作を選べました。",run:reviewDataStructuresAndOperations.lookup.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-sequence":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"取り出す順序から構造と結果を選ぶ",success:"別々の順序を使えました。",run:reviewDataStructuresAndOperations.sequence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-shapes":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"構造ごとの状態の変化を照合する",success:"必要な参照と条件を守れました。",run:reviewDataStructuresAndOperations.shapes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-structure-and-follow-what-its-operations-change-records":{button:'workshop-choose-a-structure-and-follow-what-its-operations-change-trial',label:"レコード・タプル・状態の操作を区別する",success:"値の形と使い方を選べました。",run:reviewDataStructuresAndOperations.records.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-tree-path-or-check-every-branch-order":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"探す順による訪問数を比べる",success:"Dまでの二つの順を確かめられました。",run:treeSearchDepthAndWidth.order.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-tree-path-or-check-every-branch-worst":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"探索の訪問数と木の高さを区別する",success:"高さだけで決められない費用を説明できました。",run:treeSearchDepthAndWidth.worst.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-a-tree-path-or-check-every-branch-space":{button:'workshop-follow-a-tree-path-or-check-every-branch-trial',label:"道の記録と、広い層の待ち列を比べる",success:"順と必要な記録を区別できました。",run:treeSearchDepthAndWidth.space.run,draw:drawNoticeLogicTable},
