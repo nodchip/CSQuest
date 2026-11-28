@@ -1,3 +1,4 @@
+import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
 import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
@@ -13815,6 +13816,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("道具を持たない人にも使え、名前を公開しなくてよい案はどれですか？",privatePassRecovery.observe.choices,[privatePassRecovery.observe.answer],"札を戻す手順"),operationTrial:"fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-observe"},
    {...scenario("窓口を使う人は増えました。改善のために何を残しますか？",privatePassRecovery.review.choices,[privatePassRecovery.review.answer],"改善に必要な記録"),operationTrial:"fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-review"},
+  ]},
+ 'workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm':{region:'workshop',title:"霧を知らせる道具を、作った工房とは別の係が確かめよう",goal:"用途を定め、資料の由来と独立した確認、運用の条件を選びます。",person:'lira',
+  endingAlt:"霧の警報器は晴れの日の帳面でよく働きました。川の上流では雨の日の記録が少なく、警報だけで休航を決めると旅人に影響します。",
+  intro:"霧の警報器は晴れの日の帳面でよく働きました。川の上流では雨の日の記録が少なく、警報だけで休航を決めると旅人に影響します。",
+  lesson:"AI の信頼性は、用途と動かす範囲、資料の由来、版の一致、再現できる検査、独立した評価から考えます。誤った判断による間接の影響も調べます。",
+  scenarios:[
+   {...scenario("作った工房とは別の係に、何を確認してもらいますか？",fogModelAssurance.observe.choices,[fogModelAssurance.observe.answer],"由来と検査"),operationTrial:"fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-observe"},
+   {...scenario("見逃しの少ない場所でも、別の影響は何を記録しますか？",fogModelAssurance.review.choices,[fogModelAssurance.review.answer],"運用の境界と影響"),operationTrial:"fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

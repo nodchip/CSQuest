@@ -1,3 +1,4 @@
+import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
 import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
@@ -6029,6 +6030,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-observe":{button:'workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-trial',label:"この判断を試す",success:"版の照合は検査した対象の確認です。用途、代表性、評価はそれぞれ根拠が必要です。",run:fogModelAssurance.observe.run,reference:fogModelAssurance.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-review":{button:'workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm-trial',label:"この判断を試す",success:"利用範囲と監督、直接の誤り以外の影響も点検します。",run:fogModelAssurance.review.run,reference:fogModelAssurance.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-observe":{button:'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-trial',label:"この判断を試す",success:"本人確認ができる別経路と、周囲への情報の開示を減らす方法を組み合わせます。",run:privatePassRecovery.observe.run,reference:privatePassRecovery.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-review":{button:'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-trial',label:"この判断を試す",success:"分析の目的から必要な情報を決め、諦める人も含めて確かめます。",run:privatePassRecovery.review.run,reference:privatePassRecovery.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-observe":{button:'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-trial',label:"この判断を試す",success:"命令が正しく届くことと、今動かしても安全なことは別です。",run:safeModelFloodgate.observe.run,reference:safeModelFloodgate.observe.reference,draw:drawNoticeLogicTable},
