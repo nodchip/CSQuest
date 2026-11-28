@@ -92,7 +92,7 @@ AI-LRR:トピック:Non-core:2a,AI,AI-LRR,トピック,Non-core,2a,前向き・�
 AI-LRR:トピック:Non-core:3,AI,AI-LRR,トピック,Non-core,3,知識表現の課題,部分,537・1062で種類の関係や既定値を比較。一般の設計課題は未評価。,coverage-ai-lrr.md,12,原典照合結果は監査記録参照・親子重複候補
 AI-LRR:トピック:Non-core:3a,AI,AI-LRR,トピック,Non-core,3a,記述論理,検証済み,種類の積集合、ある関係を持つこと、開世界での未記録と種類の矛盾を評価する。,coverage-ai-lrr.md,13,原典照合結果は監査記録参照
 AI-LRR:トピック:Non-core:3b,AI,AI-LRR,トピック,Non-core,3b,オントロジー構築,検証済み,書庫、番人、見張りの関係、排他的な種類の定義を選び、どの結論と衝突が生じるか確かめる。,coverage-ai-lrr.md,14,原典照合結果は監査記録参照
-AI-LRR:トピック:Non-core:4,AI,AI-LRR,トピック,Non-core,4,セマンティック Web,部分,1055で例示 IRI の RDF 三つ組を N-Triples で表示し、共通 IRI による固定の２条件を照合。外部取得や一般の SPARQL・推論は未評価。,coverage-ai-lrr.md,15,原典照合結果は監査記録参照
+AI-LRR:トピック:Non-core:4,AI,AI-LRR,トピック,Non-core,4,セマンティック Web,検証済み,二つの固定のRDF記録を共通IRIで結合し、SPARQLのOPTIONALで未結合の値を残し、単純照合の範囲を判断する。,coverage-ai-lrr.md,15,原典照合結果は監査記録参照
 AI-LRR:トピック:Non-core:5,AI,AI-LRR,トピック,Non-core,5,非単調推論,部分,538で新しい例外情報による結論の取下げを比較。一般の論理は未評価。,coverage-ai-lrr.md,16,原典照合結果は監査記録参照
 AI-LRR:トピック:Non-core:6,AI,AI-LRR,トピック,Non-core,6,議論,部分,1058で３主張の２種類の反論関係を操作し、衝突・防御・基礎・安定の組を比較。一般の議論・根拠や反論の妥当性は未評価。,coverage-ai-lrr.md,17,原典照合結果は監査記録参照
 AI-LRR:トピック:Non-core:7,AI,AI-LRR,トピック,Non-core,7,行動と変化の推論,部分,1035で状況の前提条件と変化、1036で離散時点の出来事と事実の維持を操作。一般の論理理論は未評価。,coverage-ai-lrr.md,18,原典照合結果は監査記録参照

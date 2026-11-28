@@ -1,3 +1,4 @@
+import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
 import {guardedArchiveOntologyCases} from "./workshop-give-the-guilds-records-meanings-that-can-be-combined.js";
 import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
 import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
@@ -9702,6 +9703,15 @@ export const newEntrances={
    {...scenario("番人の記録がない場合や、番人と鐘の種類が衝突する場合をどう区別しますか？",guardedArchiveOntologyCases.openWorld.choices,[guardedArchiveOntologyCases.openWorld.answer],"西の書庫には、まだ誰が見張るかを記録していない"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-openWorld"},
    {...scenario("関係のつながりを二つたどるとき、何を確認しますか？",guardedArchiveOntologyCases.link.choices,[guardedArchiveOntologyCases.link.answer],"書庫から町へつながる意味ネットワークをたどる"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-link"},
    {...scenario("関係の網、オントロジー、既定値の枠や条件規則は、どう使い分けますか？",guardedArchiveOntologyCases.compare.choices,[guardedArchiveOntologyCases.compare.answer],"資料をどの形で保存するか決める"),operationTrial:"fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-compare"},
+  ]},
+ 'workshop-join-two-archives-on-a-shared-place-identifier':{region:'workshop',title:"町の識別子で、別の台帳の記録をつなげられました",goal:"同じ識別子の記録をつなぎ、開く時刻のない館も問い合わせの結果に残しましょう。",person:'lira',
+  endingAlt:"二つの書庫の係が、扉越しに同じ色の封印を持つ町の記録を照らし合わせています。",
+  intro:"書庫と町を担当する係は、それぞれ別の台帳を作っています。同じ町の識別子を使い、館がどの地方にあり、いつ開くか調べます。",
+  lesson:"RDFでは、主語、述語、目的語の三つ組で記録を表します。SPARQLは同じ変数の値を使って記録をつなぎ、OPTIONALで見つかれば添える条件を指定できます。",
+  scenarios:[
+   {...scenario("どの共通の項目で二つの台帳をつなぎますか？",semanticWebArchiveQueryCases.join.choices,[semanticWebArchiveQueryCases.join.answer],"書庫の台帳と、町の地域を管理する台帳を合わせる"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-join"},
+   {...scenario("開く時刻を知らない館も、結果を捨てずに出すにはどうしますか？",semanticWebArchiveQueryCases.optional.choices,[semanticWebArchiveQueryCases.optional.answer],"開く時刻が入っていない館も、探した結果に残したい"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-optional"},
+   {...scenario("空欄の時刻や、別の識別子から何が言えますか？",semanticWebArchiveQueryCases.semantics.choices,[semanticWebArchiveQueryCases.semantics.answer],"問い合わせが返さなかった項目を読む"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-semantics"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

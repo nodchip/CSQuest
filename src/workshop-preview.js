@@ -1,3 +1,4 @@
+import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
 import {guardedArchiveOntologyCases} from "./workshop-give-the-guilds-records-meanings-that-can-be-combined.js";
 import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
 import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
@@ -5592,6 +5593,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-join-two-archives-on-a-shared-place-identifier-join":{button:'workshop-join-two-archives-on-a-shared-place-identifier-trial',label:"この判断を試す",success:"共通のIRIを使うと、別々の記録の同じ値を照合できます。",run:semanticWebArchiveQueryCases.join.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-two-archives-on-a-shared-place-identifier-optional":{button:'workshop-join-two-archives-on-a-shared-place-identifier-trial',label:"この判断を試す",success:"OPTIONALなら、時刻が見つからないことだけで前の結果を捨てません。",run:semanticWebArchiveQueryCases.optional.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-two-archives-on-a-shared-place-identifier-semantics":{button:'workshop-join-two-archives-on-a-shared-place-identifier-trial',label:"この判断を試す",success:"問い合わせに値が出なかったのは、記録の中でパターンに合わなかったという結果です。",run:semanticWebArchiveQueryCases.semantics.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-classification":{button:'workshop-give-the-guilds-records-meanings-that-can-be-combined-trial',label:"この判断を試す",success:"種類と、関係の先の種類を合わせて判定します。",run:guardedArchiveOntologyCases.classification.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-openWorld":{button:'workshop-give-the-guilds-records-meanings-that-can-be-combined-trial',label:"この判断を試す",success:"未記録の情報を決めつけず、定義と記録の両方で種類が食い違うときは調べ直します。",run:guardedArchiveOntologyCases.openWorld.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-guilds-records-meanings-that-can-be-combined-link":{button:'workshop-give-the-guilds-records-meanings-that-can-be-combined-trial',label:"この判断を試す",success:"関係に名前があるので、どの経路が何を表しているか確認できます。",run:guardedArchiveOntologyCases.link.run,draw:drawNoticeLogicTable},
