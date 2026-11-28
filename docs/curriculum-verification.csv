@@ -1497,3 +1497,4 @@ SF-Evaluation:outcome:cs-core:6,workshop-listen-for-the-busy-step,docs/workshop-
 SF-Evaluation:topic:ka-core:8,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
 SF-Evaluation:outcome:ka-core:7,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
 SF-Evaluation:outcome:ka-core:8,workshop-test-one-ledger-setting,docs/workshop-test-one-ledger-setting-audit.md,tests/workshop-test-one-ledger-setting.test.js,docs/workshop-test-one-ledger-setting-audit.md
+SF-Evaluation:topic:ka-core:9,workshop-did-we-actually-time-the-work,docs/workshop-did-we-actually-time-the-work-audit.md,tests/workshop-did-we-actually-time-the-work.test.js,docs/workshop-did-we-actually-time-the-work-audit.md

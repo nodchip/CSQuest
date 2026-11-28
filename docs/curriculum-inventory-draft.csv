@@ -3474,7 +3474,7 @@ SF-Evaluation:トピック:CS Core:6,SF,SF-Evaluation,トピック,CS Core,6,遅
 SF-Evaluation:トピック:CS Core:7,SF,SF-Evaluation,トピック,CS Core,7,ストールやミスの性能への影響,検証済み,命令の値が準備できるまでの停止、キャッシュミス、記憶装置からページを読むフォールトの追加費用を区別する。,coverage-sf-evaluation.md,15,原典照合結果は監査記録参照
 SF-Evaluation:トピック:KA Core:7,SF,SF-Evaluation,トピック,KA Core,7,定量評価を導く分析ツール,検証済み,ブラウザーのUser Timingで区間、Node.jsのCPUプロファイラーの標本、用途に応じた他の計測の使い分けを比較する。,coverage-sf-evaluation.md,16,原典照合結果は監査記録参照
 SF-Evaluation:トピック:KA Core:8,SF,SF-Evaluation,トピック,KA Core,8,階層・負荷・プラットフォームと評価の難しさ,検証済み,アプリとSQLiteの実行計画、OSのファイル・キャッシュを区別し、対象と負荷が変わると比較の適用範囲も変わると確認する。,coverage-sf-evaluation.md,17,原典照合結果は監査記録参照
-SF-Evaluation:トピック:KA Core:9,SF,SF-Evaluation,トピック,KA Core,9,マイクロベンチマークの落とし穴,部分,依頼572で未使用の計算の省略、測定の固定費と反復回数を固定模型で比較。実際の処理系・他の最適化や測定手法は未評価。,coverage-sf-evaluation.md,18,原典照合結果は監査記録参照
+SF-Evaluation:トピック:KA Core:9,SF,SF-Evaluation,トピック,KA Core,9,マイクロベンチマークの落とし穴,検証済み,実際のClangの最適化で未使用ループが除かれる例に加え、時計の費用、分解能、初回と反復、順序、利用者の待ちと異なる測定範囲を扱う。,coverage-sf-evaluation.md,18,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:1,SF,SF-Evaluation,学習成果,CS Core,1,システムの構成要素と性能改善を説明,ゲーム内の代替評価を検証済み,命令の処理、パイプラインの待ち、記憶のミス、クロックが総時間に与える経路を選ぶ。,coverage-sf-evaluation.md,24,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:2,SF,SF-Evaluation,学習成果,CS Core,2,指標が有用な状況を説明,ゲーム内の代替評価を検証済み,待つ人、一定時間の成功、要求増加で列が積もる条件に役立つ指標を選ぶ。,coverage-sf-evaluation.md,25,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:CS Core:3,SF,SF-Evaluation,学習成果,CS Core,3,ベンチマークの利用と限界を説明,ゲーム内の代替評価を検証済み,同じ入力と出力の照合、繰り返し、測定区間を選択し、条件の変化にそのまま適用できない結果を判断する。,coverage-sf-evaluation.md,26,原典照合結果は監査記録参照
