@@ -22,9 +22,9 @@
 | 7 | KA Core | 外部ライブラリとフレームワーク | ゲーム内の代替評価を検証済み | 既存の数値整形と通知の仕組みを使い、他の港が提供する新版の通知名に合わせて登録・試験する方法を選ぶ。外部パッケージの実導入は直接評価しない。[検証記録](harbor-board-tools-audit.md) |
 | 8a | Non-core | テストダブル | 検証済み | スタブ、モック、フェイクを試験の目的で使い分け |
 | 8b | Non-core | 依存性注入 | 検証済み | 同じ約束の伝令を外から渡し、試す対象の周りを選ぶ |
-| 9a | Non-core | 作業の依存関係 | 部分 | 248で固定の依存を操作。実計画は未評価。 |
-| 9b | Non-core | マイルストーン | 部分 | 248で受取の節目を操作。実計画は未評価。 |
-| 9c | Non-core | リスクへの早期対応 | 部分 | 248で伝令遅延の実験順を操作。実見積りは未評価。 |
+| 9a | Non-core | 作業の依存関係 | 検証済み | AからB/C、両方からDという依存と並行の可能性を確認 |
+| 9b | Non-core | マイルストーン | 検証済み | 完了した機能のまとまり、渡す証拠と残りを選ぶ |
+| 9c | Non-core | リスクへの早期対応 | 検証済み | 遅れの試験を統合前に行い結果で順を調整 |
 | 10a | Non-core | バッファ等のオーバーフロー | 未照合 | 実コードの脆弱性修正を要照合。 |
 | 10b | Non-core | 競合状態 | 部分 | 15で固定の並行更新を操作。実装の修正は未評価。 |
 | 10c | Non-core | 初期化と権限 | 未照合 | 実コードの初期化と権限設定を要照合。 |
@@ -66,3 +66,5 @@
 操作、検証、評価の範囲は[困ったとき調べられる記録を残し、旅人の不要な情報を入れないようにしよう](workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-audit.md)を参照。
 
 操作、検証、評価の範囲は[部品を代役に換えて試し、どちらから組み立てるか比べよう](workshop-substitute-workshop-components-and-compare-three-integration-orders-audit.md)を参照。
+
+操作、検証、評価の範囲は[先に要るものを揃え、使えるまとまりと早めの試験を決めよう](workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-audit.md)を参照。

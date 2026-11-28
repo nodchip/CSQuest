@@ -1,3 +1,4 @@
+import {dependencyMilestoneAndRiskRetirement} from "./workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check.js";
 import {testDoublesAndIntegrationOrders} from "./workshop-substitute-workshop-components-and-compare-three-integration-orders.js";
 import {structuredReservationLogsAndPrivacy} from "./workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data.js";
 import {exceptionHandlingAndCleanup} from "./workshop-catch-a-reservation-error-and-release-the-desk-in-every-case.js";
@@ -13167,6 +13168,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("伝令を変えずに、成功や失敗を試すにはどのように代役を使いますか？",testDoublesAndIntegrationOrders.observe.choices,[testDoublesAndIntegrationOrders.observe.answer],"まだ使えない部品を補う方法"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-observe"},
    {...scenario("三つの組み立て方で最初に試せる範囲はどう違いますか？",testDoublesAndIntegrationOrders.review.choices,[testDoublesAndIntegrationOrders.review.answer],"三つの組み立て方"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-review"},
+  ]},
+ 'workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check':{region:'workshop',title:"先に要るものを揃え、使えるまとまりと早めの試験を決めよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房の新しい伝令を作ります。使えるようになる節目と、まだ不明な動作を試す順番を決めます。",
+  intro:"工房の新しい伝令を作ります。使えるようになる節目と、まだ不明な動作を試す順番を決めます。",
+  lesson:"作業の依存は、どの結果が次に必要かを表します。マイルストーンには使える機能や判断できる証拠をまとめます。設計を変える不確かさがあるとき、依存に沿って早めに試してから計画を見直します。",
+  scenarios:[
+   {...scenario("作業の依存を踏まえ、遅れの心配はどの段階で検査しますか？",dependencyMilestoneAndRiskRetirement.observe.choices,[dependencyMilestoneAndRiskRetirement.observe.answer],"四つの仕事と条件"),operationTrial:"fpl-workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-observe"},
+   {...scenario("この工房でどの段階を節目として、どう説明しますか？",dependencyMilestoneAndRiskRetirement.review.choices,[dependencyMilestoneAndRiskRetirement.review.answer],"進捗を誰かに渡す節目"),operationTrial:"fpl-workshop-order-dependent-build-work-around-a-useful-milestone-and-risk-check-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
