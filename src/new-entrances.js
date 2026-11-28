@@ -1,3 +1,4 @@
+import {galleryPanoramaReprojection} from "./workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room.js";
 import {presenceExhibitionFactors} from "./workshop-compare-two-exhibits-and-work-out-what-affects-presence.js";
 import {museumRealityContinuum} from "./workshop-compare-real-overlaid-and-fully-virtual-views-of-a-museum.js";
 import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
@@ -11501,6 +11502,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの展示で視野と遅れが違います。本人の感想の差から何が判断できますか？",presenceExhibitionFactors.factors.choices,[presenceExhibitionFactors.factors.answer],"訪れた人が手を伸ばしたときの展示"),operationTrial:"fpl-workshop-compare-two-exhibits-and-work-out-what-affects-presence-factors"},
    {...scenario("反応の遅れと体験との関係を見たいとき、どう試しますか？",presenceExhibitionFactors.evaluate.choices,[presenceExhibitionFactors.evaluate.answer],"手の反応時間とプレゼンスを比べる試しの展示"),operationTrial:"fpl-workshop-compare-two-exhibits-and-work-out-what-affects-presence-evaluate"},
+  ]},
+ 'workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room':{region:'workshop',title:"全方向の映像を見回し、横へ動ける模型と比べよう",goal:"方向と時刻から映像の一部分を選び、視点を移せる条件を見比べます。",person:'lira',
+  endingAlt:"全方向の景色を映す円形展示と、別の視点から見直す立体の柱",
+  intro:"工房の展示室に、定点から撮った映像と、見ている人が横に動ける模型を置きました。両方とも見回せますが、柱の後ろを見るときに違いがあります。",
+  lesson:"360度映像は、撮影地点を囲む全方向の景色を時刻ごとに持ち、見る方向に合わせて切り出します。一地点の映像だけでは、横に移動した視差や隠れていた面は得られません。立体模型は新しい位置から見える面を計算し、画像ベースのVRも複数視点や深度から見え方を推定できます。",
+  scenarios:[
+   {...scenario("右へ90°向いたときに見る列と、次のコマの扱いを決めます。",galleryPanoramaReprojection.panorama.choices,[galleryPanoramaReprojection.panorama.answer],"360度映像を横幅720画素の帯にするときの約束"),operationTrial:"fpl-workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-panorama"},
+   {...scenario("柱の裏を見たいとき、三つの方法でできることはどう違いますか？",galleryPanoramaReprojection.parallax.choices,[galleryPanoramaReprojection.parallax.answer],"同じ展示室を横から見直す"),operationTrial:"fpl-workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-parallax"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
