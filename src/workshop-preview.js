@@ -1,3 +1,4 @@
+import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
 import {archiveTrustEvidence} from "./workshop-review-evidence-before-trusting-an-external-archive.js";
@@ -6028,6 +6029,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-observe":{button:'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-trial',label:"この判断を試す",success:"本人確認ができる別経路と、周囲への情報の開示を減らす方法を組み合わせます。",run:privatePassRecovery.observe.run,reference:privatePassRecovery.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-review":{button:'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-trial',label:"この判断を試す",success:"分析の目的から必要な情報を決め、諦める人も含めて確かめます。",run:privatePassRecovery.review.run,reference:privatePassRecovery.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-observe":{button:'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-trial',label:"この判断を試す",success:"命令が正しく届くことと、今動かしても安全なことは別です。",run:safeModelFloodgate.observe.run,reference:safeModelFloodgate.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-review":{button:'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-trial',label:"この判断を試す",success:"共通の故障で両測定が失われます。物理条件と停止時の役割を現地で確認します。",run:safeModelFloodgate.review.run,reference:safeModelFloodgate.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-observe":{button:'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-trial',label:"この判断を試す",success:"表示、サーバーの認可、手元へ送るデータは別です。提供者と利用側の責任も確認します。",run:harborWebCloudMobile.observe.run,reference:harborWebCloudMobile.observe.reference,draw:drawNoticeLogicTable},

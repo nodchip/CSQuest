@@ -1,3 +1,4 @@
+import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
 import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
 import {archiveTrustEvidence} from "./workshop-review-evidence-before-trusting-an-external-archive.js";
@@ -13806,6 +13807,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("今の門の状態で、どのように動かしますか？",safeModelFloodgate.observe.choices,[safeModelFloodgate.observe.answer],"動かす前の三つの確認"),operationTrial:"fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-observe"},
    {...scenario("位置の測定が二つとも同じ電源を使うことには、何の影響がありますか？",safeModelFloodgate.review.choices,[safeModelFloodgate.review.answer],"機器と保護の範囲"),operationTrial:"fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-review"},
+  ]},
+ 'workshop-restore-a-lost-pass-with-an-accessible-private-help-desk':{region:'workshop',title:"札をなくした人が、身元の情報を人前に出さずに乗れるようにしよう",goal:"本人がたどれる手続きと、周りに渡る情報の量を比べます。",person:'lira',
+  endingAlt:"出航前に札をなくした旅人がいます。連絡用の道具を持たない人にも窓口が必要です。周りの人まで氏名や行き先を聞ける場所では困ります。",
+  intro:"出航前に札をなくした旅人がいます。連絡用の道具を持たない人にも窓口が必要です。周りの人まで氏名や行き先を聞ける場所では困ります。",
+  lesson:"使える安全性は、本人確認と復旧を、実際に使う人の条件で確かめます。必要な情報を適切な場所だけで集め、他の人への開示と保存期間を減らします。",
+  scenarios:[
+   {...scenario("道具を持たない人にも使え、名前を公開しなくてよい案はどれですか？",privatePassRecovery.observe.choices,[privatePassRecovery.observe.answer],"札を戻す手順"),operationTrial:"fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-observe"},
+   {...scenario("窓口を使う人は増えました。改善のために何を残しますか？",privatePassRecovery.review.choices,[privatePassRecovery.review.answer],"改善に必要な記録"),operationTrial:"fpl-workshop-restore-a-lost-pass-with-an-accessible-private-help-desk-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
