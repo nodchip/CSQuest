@@ -1,3 +1,4 @@
+import {conformancePerformanceAndSecurityTestObjectives} from "./workshop-select-different-tests-for-contracts-speed-and-authorized-access.js";
 import {usabilityAndReliabilityEvidence} from "./workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice.js";
 import {regressionAndDescriptiveTestStyle} from "./workshop-keep-regression-checks-readable-while-the-gate-rules-change.js";
 import {verifyAndValidateTheGateNeed} from "./workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need.js";
@@ -13266,6 +13267,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("使いやすさを調べる場合、何を測りますか？",usabilityAndReliabilityEvidence.observe.choices,[usabilityAndReliabilityEvidence.observe.answer],"使いやすさの試験"),operationTrial:"fpl-workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice-observe"},
    {...scenario("中断しても使えることを、何と比べて確かめますか？",usabilityAndReliabilityEvidence.review.choices,[usabilityAndReliabilityEvidence.review.answer],"信頼性の試験"),operationTrial:"fpl-workshop-compare-usability-and-reliability-evidence-for-a-ferry-notice-review"},
+  ]},
+ 'workshop-select-different-tests-for-contracts-speed-and-authorized-access':{region:'workshop',title:"仕様、速さ、権限を、それぞれ別の試験で確かめよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"受付ができるようになりました。何が動いたかと、十分速いか、許した操作だけできるかを別々に調べます。",
+  intro:"受付ができるようになりました。何が動いたかと、十分速いか、許した操作だけできるかを別々に調べます。",
+  lesson:"試験には仕様適合、使用性、信頼性、性能やセキュリティなどの目的があります。目的に合う入力や実行条件と、どの結果を合格とするかを決め、確認できた範囲を記録します。",
+  scenarios:[
+   {...scenario("仕様、性能、許可された操作は、どう確かめれば区別できますか？",conformancePerformanceAndSecurityTestObjectives.observe.choices,[conformancePerformanceAndSecurityTestObjectives.observe.answer],"工房へ届いた記録"),operationTrial:"fpl-workshop-select-different-tests-for-contracts-speed-and-authorized-access-observe"},
+   {...scenario("使う人や運用の別の目的は、どんな試験で調べますか？",conformancePerformanceAndSecurityTestObjectives.review.choices,[conformancePerformanceAndSecurityTestObjectives.review.answer],"設計の目的を変えた時の追加"),operationTrial:"fpl-workshop-select-different-tests-for-contracts-speed-and-authorized-access-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
