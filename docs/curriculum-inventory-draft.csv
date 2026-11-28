@@ -2074,7 +2074,7 @@ HCI-Evaluation:トピック:KA Core:4c,HCI,HCI-Evaluation,トピック,KA Core,4
 HCI-Evaluation:トピック:KA Core:4d,HCI,HCI-Evaluation,トピック,KA Core,4d,設計のセキュリティへの影響,検証済み,共用端末、画面、役割別のアクセスとセッション復旧を防御側で検査,coverage-hci-evaluation.md,31,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4e,HCI,HCI-Evaluation,トピック,KA Core,4e,設計のプライバシーへの影響,検証済み,必要な記録、公開範囲、保存期間と本人への説明を評価,coverage-hci-evaluation.md,32,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:KA Core:4f,HCI,HCI-Evaluation,トピック,KA Core,4f,設計の倫理への影響,検証済み,参加同意と記録の別用途、断った場合の扱いを分ける,coverage-hci-evaluation.md,33,原典照合結果は監査記録参照
-HCI-Evaluation:トピック:KA Core:4g,HCI,HCI-Evaluation,トピック,KA Core,4g,設計の広い影響,部分,536 は４観点の固定比較。全影響の評価は未対応。,coverage-hci-evaluation.md,34,原典照合結果は監査記録参照
+HCI-Evaluation:トピック:KA Core:4g,HCI,HCI-Evaluation,トピック,KA Core,4g,設計の広い影響,検証済み,６観点の根拠、利益と異なる人への負担、残る不確かさを統合,coverage-hci-evaluation.md,34,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5,HCI,HCI-Evaluation,トピック,Non-core,5,量的分析の方法と道具,部分,統計道具・可視化・検定・効果量は子を参照。実ツールや一般的な分析は未評価。,coverage-hci-evaluation.md,35,原典照合結果は監査記録参照・親子重複候補
 HCI-Evaluation:トピック:Non-core:5a,HCI,HCI-Evaluation,トピック,Non-core,5a,統計パッケージ,未照合,実ツールに相当する教材を要照合。,coverage-hci-evaluation.md,36,原典照合結果は監査記録参照
 HCI-Evaluation:トピック:Non-core:5b,HCI,HCI-Evaluation,トピック,Non-core,5b,可視化ツール,未照合,調査分析用ツールの対応を要照合。,coverage-hci-evaluation.md,37,原典照合結果は監査記録参照
@@ -2086,7 +2086,7 @@ HCI-Evaluation:トピック:Non-core:6b,HCI,HCI-Evaluation,トピック,Non-core
 HCI-Evaluation:学習成果:CS Core:1,HCI,HCI-Evaluation,学習成果,CS Core,1,形成的・総括的評価の違いと役割を論じる,部分,60 の固定例。自由な議論は未評価。,coverage-hci-evaluation.md,48,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:2,HCI,HCI-Evaluation,学習成果,KA Core,2,設計段階に合う形成的・総括的評価方法を選ぶ,部分,60・287 の試作品の例。多様な段階や方法は未評価。,coverage-hci-evaluation.md,49,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:3,HCI,HCI-Evaluation,学習成果,KA Core,3,質的・量的方法を併用する利点を論じる,ゲーム内の代替評価を検証済み,到着割合の差と札の解釈の発言を結びつけ、変更の候補と次の確認を選ぶ。自由な議論は評価外。,coverage-hci-evaluation.md,50,原典照合結果は監査記録参照
-HCI-Evaluation:学習成果:KA Core:4,HCI,HCI-Evaluation,学習成果,KA Core,4,設計の広い影響を評価,部分,536 の固定４観点。実際の利害関係者と実測は未評価。,coverage-hci-evaluation.md,51,原典照合結果は監査記録参照
+HCI-Evaluation:学習成果:KA Core:4,HCI,HCI-Evaluation,学習成果,KA Core,4,設計の広い影響を評価,ゲーム内の代替評価を検証済み,二案と条件付きの選択、次に計測・見直しする論点を選ぶ,coverage-hci-evaluation.md,51,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:5,HCI,HCI-Evaluation,学習成果,KA Core,5,目的・仮説・研究設計を正当化し評価を計画,ゲーム内の代替評価を検証済み,目的、誘導を避ける課題、達成の指標、検証できる仮説、参加者の割当を選び、経験差と学習効果を考慮する。自由な計画作成は評価外。,coverage-hci-evaluation.md,52,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:KA Core:6,HCI,HCI-Evaluation,学習成果,KA Core,6,利用者評価を実施し、研究設計に即した結論を出す,ゲーム内の代替評価を検証済み,二案を操作し、架空の利用者の観察、助けの有無を分けた集計、この試行に限った報告を選ぶ。実利用者への試験は評価外。,coverage-hci-evaluation.md,53,原典照合結果は監査記録参照
 HCI-Evaluation:学習成果:Non-core:7,HCI,HCI-Evaluation,学習成果,Non-core,7,提示されたデータの有意性を調べる統計検定を選び実施,ゲーム内の代替評価を検証済み,一人一案の二群で無作為化検定を選び、両側74／924を５％と比較する。任意の実データからの検定選択は評価外。,coverage-hci-evaluation.md,54,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {evaluateBroaderRouteSystemEffects} from "./workshop-compare-broad-side-effects-before-choosing-a-route-notice-system.js";
 import {evaluateSharedKioskSecurityAndPrivacy} from "./workshop-test-who-can-view-shared-kiosk-information-after-a-visit.js";
 import {evaluateSocialImpactAndConsent} from "./workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to.js";
 import {evaluateEnergyAndMaterialUse} from "./workshop-measure-energy-and-materials-across-two-repair-lifetimes.js";
@@ -12411,6 +12412,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("手続を終えた後の共用端末では、どの情報を確認しますか？",evaluateSharedKioskSecurityAndPrivacy.observe.choices,[evaluateSharedKioskSecurityAndPrivacy.observe.answer],"旅人が申し込みを終えた場面"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-observe"},
    {...scenario("セキュリティとプライバシーの確認票に、どの違いを残しますか？",evaluateSharedKioskSecurityAndPrivacy.review.choices,[evaluateSharedKioskSecurityAndPrivacy.review.answer],"確認票に残す内容"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-review"},
+  ]},
+ 'workshop-compare-broad-side-effects-before-choosing-a-route-notice-system':{region:'workshop',title:"誰の負担がどう変わるかを比べて、案内の設計を決めよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  endingAlt:"工房が紙と水晶の二つの案内を比べます。一番よく見える結果だけで決めず、環境、資源、人、記録、安全を並べます。",
+  intro:"工房が紙と水晶の二つの案内を比べます。一番よく見える結果だけで決めず、環境、資源、人、記録、安全を並べます。",
+  lesson:"設計の広い影響を評価するときは、環境・素材・社会・安全・プライバシー・倫理を比べ、どの人に利点があり、どの人に負担が移るかを考えます。観察と仮定、未確認の影響を記録し、期限を決めて見直します。",
+  scenarios:[
+   {...scenario("どちらの案で、誰に利益や負担が生じますか？",evaluateBroaderRouteSystemEffects.observe.choices,[evaluateBroaderRouteSystemEffects.observe.answer],"試行した案の架空の記録"),operationTrial:"fpl-workshop-compare-broad-side-effects-before-choosing-a-route-notice-system-observe"},
+   {...scenario("試行した後、案を選んで見直せるように何を残しますか？",evaluateBroaderRouteSystemEffects.review.choices,[evaluateBroaderRouteSystemEffects.review.answer],"設計を選ぶために比較すること"),operationTrial:"fpl-workshop-compare-broad-side-effects-before-choosing-a-route-notice-system-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
