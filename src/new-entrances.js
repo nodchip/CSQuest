@@ -1,3 +1,4 @@
+import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
 import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
@@ -6394,6 +6395,16 @@ export const newEntrances={
    {...scenario("別の作業へ切り替えて元の作業に戻るとき、古い変換を使えますか？",workshopKeepOnlyAuthorizedPagesTrials.retention.choices,[workshopKeepOnlyAuthorizedPagesTrials.retention.answer],"仮想番地に加えて、どのアドレス空間かを確かめます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-retention"},
    {...scenario("台帳を読ませるために、道具にどの資源を使わせますか？",workshopKeepOnlyAuthorizedPagesTrials.sandbox.choices,[workshopKeepOnlyAuthorizedPagesTrials.sandbox.answer],"どの仕組みが記憶やファイルを制限するか考えます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-sandbox"},
    {...scenario("以前の変換を残すとき、どんな変化を確かめますか？",workshopKeepOnlyAuthorizedPagesTrials.protection.choices,[workshopKeepOnlyAuthorizedPagesTrials.protection.answer],"番地、許可、CPUが共有する情報のうち何が関係するか見ます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-protection"},
+  ]},
+ 'workshop-fit-the-busy-ledgers-in-fast-memory':{region:'workshop',title:"急いで使う台帳を、どれだけ手元に置くか決める",goal:"記憶の大きさと速さ、プロセッサの時間を比べよう。",person:'lira',
+  endingAlt:"工房で、仲間が高い棚から紙を取り、よく使うものを手元の机に移している。",
+  intro:"台帳が増えて、よく使うページを小さな机に置くことにしました。広い机は多く置けますが、探す時間や費用が増えます。道具を速く動かすことと、近くに置ける記録を増やすことのどちらが仕事を早くするか見てみましょう。",
+  lesson:"記憶階層では、速く小さい記憶と、より大きく遅い記憶を組み合わせます。平均の読取り時間は、最初に調べる時間と、ミスしたときにかかる追加時間で決まります。OSが仕事を動かすコアやページを置く場所も影響するため、計算時間と記憶を待つ時間を分けて比べます。",
+  scenarios:[
+   {...scenario("キャッシュ、主記憶、保存先では、何を置いてどう使いますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"OSが仕事のコアや記憶をどう割り当てるか見ます。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy"},
+   {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average"},
+   {...scenario("CPUを速くするか容量を増やすか、同じ費用で一つだけ選ぶとどうなりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed"},
+   {...scenario("同じ表を違う順で読むと、実際の時間は変わりましたか？",workshopFitTheBusyLedgersInFastMemoryTrials.actual.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.actual.answer],"合計を比べて、同じ仕事の時間かを確認します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-actual"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

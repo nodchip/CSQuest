@@ -1,3 +1,4 @@
+import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
 import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
@@ -5275,6 +5276,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"記憶の階層とOSの役割を合わせる",success:"記憶の大きさと速さに合わせた使い方を選べました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"平均の読取り時間を比べる",success:"同じ予算の中で早く読める記憶を選びました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.average.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"プロセッサ速度とメモリ容量の効果を比べる",success:"待ち時間を減らす改善を選べました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.speed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-the-busy-ledgers-in-fast-memory-actual":{button:'workshop-fit-the-busy-ledgers-in-fast-memory-trial',label:"同じ値を読む二つの順序を比べる",success:"処理する値が同じでも速度が変わる例を確認しました。",run:workshopFitTheBusyLedgersInFastMemoryTrials.actual.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-only-authorized-pages-coherence":{button:'workshop-keep-only-authorized-pages-trial',label:"共有するデータをどう揃えるか選ぶ",success:"データと操作の順序の両方を確認しました。",run:workshopKeepOnlyAuthorizedPagesTrials.coherence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-only-authorized-pages-retention":{button:'workshop-keep-only-authorized-pages-trial',label:"変換を捨てる場合と分けて保持する場合を比べる",success:"別の処理の変換を使わずに再利用できました。",run:workshopKeepOnlyAuthorizedPagesTrials.retention.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-only-authorized-pages-sandbox":{button:'workshop-keep-only-authorized-pages-trial',label:"アプリが使える資源を選ぶ",success:"必要な台帳の読取りだけを確認しました。",run:workshopKeepOnlyAuthorizedPagesTrials.sandbox.run,draw:drawNoticeLogicTable},

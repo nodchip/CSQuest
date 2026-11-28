@@ -2479,16 +2479,16 @@ OS-Files:学習成果:KA Core:1,OS,OS-Files,学習成果,KA Core,1,ファイル�
 OS-Files:学習成果:KA Core:2,OS,OS-Files,学習成果,KA Core,2,ファイル構成方式の長所・短所を評価,部分,576で固定の空き配置と読取棚数を比較。一般の負荷や実測は未評価。,coverage-os-files.md,24,原典照合結果は監査記録参照
 OS-Files:学習成果:KA Core:3,OS,OS-Files,学習成果,KA Core,3,実装の理解に基づき適切なソフトウェア構成を適用,部分,77・384・576・577で操作や割当を選択。実際のソフトウェア構築は未評価。,coverage-os-files.md,25,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:1,OS,OS-Memory,トピック,KA Core,1,物理メモリ、アドレス変換、管理ハードウェア,検証済み,ページとページ内の位置を物理枠へ変換し、ページ表、MMUとTLB、ページごとのアクセス許可を扱う。,coverage-os-memory.md,9,原典照合結果は監査記録参照
-OS-Memory:トピック:KA Core:2,OS,OS-Memory,トピック,KA Core,2,キャッシュを含むメモリ階層が OS の仕組みと方針に与える影響,部分,依頼25でキャッシュの固定例。CPU ごとのキャッシュや OS 方針への影響は未対応,coverage-os-memory.md,10,原典照合結果は監査記録参照
+OS-Memory:トピック:KA Core:2,OS,OS-Memory,トピック,KA Core,2,キャッシュを含むメモリ階層が OS の仕組みと方針に与える影響,検証済み,キャッシュ再利用と処理を置くコア、物理メモリの割当て、主記憶にないページの扱いを比較する。,coverage-os-memory.md,10,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:3,OS,OS-Memory,トピック,KA Core,3,論理・物理アドレスとアドレス空間の仮想化,検証済み,プロセス別の同じ仮想番号が別の枠や共有枠に対応する結果を比較する。,coverage-os-memory.md,11,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:4,OS,OS-Memory,トピック,KA Core,4,ページング、置換、スラッシング、ページと枠の割当,部分,依頼34・137の固定例と、依頼487で５種類・最大12参照の列を組み立て、３・４枠の FIFO・LRU・理想方式を比較。実際のスラッシングや一般の割当は未対応,coverage-os-memory.md,12,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:5,OS,OS-Memory,トピック,KA Core,5,メモリの確保・解放・格納手法の性能と柔軟性,検証済み,`forge-memory-layout` で空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,coverage-os-memory.md,13,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:6,OS,OS-Memory,トピック,KA Core,6,メモリキャッシュ、一貫性、脆弱性対策としてのフラッシュ,検証済み,データの一貫性、番地の変換の破棄と空間別の保持、共有するCPUの状態を対象とする緩和策を区別する。,coverage-os-memory.md,14,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:7,OS,OS-Memory,トピック,KA Core,7,サンドボックス、保護、分離と攻撃経路,検証済み,ページ保護、ファイルの利用範囲、実行環境の制限を比較し、許可した資源と別の層で守るものを選ぶ。,coverage-os-memory.md,15,原典照合結果は監査記録参照
 OS-Memory:トピック:Non-core:8,OS,OS-Memory,トピック,Non-core,8,仮想メモリのハードウェアを利用した OS の効率化,部分,依頼486で頁保護と書込み時の複製を操作する固定例。一般の仮想化や実装は未対応,coverage-os-memory.md,16,原典照合結果は監査記録参照
-OS-Memory:学習成果:KA Core:1,OS,OS-Memory,学習成果,KA Core,1,メモリ階層と費用・性能のトレードオフを説明,部分,依頼489で仮定した２階層の費用と読取り時間を比較。一般の階層と自由記述は未対応,coverage-os-memory.md,22,原典照合結果は監査記録参照
+OS-Memory:学習成果:KA Core:1,OS,OS-Memory,学習成果,KA Core,1,メモリ階層と費用・性能のトレードオフを説明,ゲーム内の代替評価を検証済み,平均時間と費用の条件を満たすキャッシュを選び、容量と探索時間およびミスの追加費用を区別する。,coverage-os-memory.md,22,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:2,OS,OS-Memory,学習成果,KA Core,2,キャッシュ・ページングにおける仮想メモリの原理を要約,ゲーム内の代替評価を検証済み,ページ表、TLB、データキャッシュとページフォルトに至る条件を、仮想・物理番地と区別する。,coverage-os-memory.md,23,原典照合結果は監査記録参照
-OS-Memory:学習成果:KA Core:3,OS,OS-Memory,学習成果,KA Core,3,記憶容量とプロセッサ速度のトレードオフを評価,部分,依頼489で容量・費用と仮定した読取り時間を比較。プロセッサ速度の変化や実機は未対応,coverage-os-memory.md,24,原典照合結果は監査記録参照
+OS-Memory:学習成果:KA Core:3,OS,OS-Memory,学習成果,KA Core,3,記憶容量とプロセッサ速度のトレードオフを評価,ゲーム内の代替評価を検証済み,GHzを時間に換算し、同じ費用で容量だけ・クロックだけ改善する場合を待ち時間の違いから選ぶ。,coverage-os-memory.md,24,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:4,OS,OS-Memory,学習成果,KA Core,4,キャッシュの目的・利用と分離への影響を説明,ゲーム内の代替評価を検証済み,データの再利用、アドレス空間ごとの変換の保持、古い変換の破棄、権限の分離を比較する。,coverage-os-memory.md,25,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:5,OS,OS-Memory,学習成果,KA Core,5,ページ置換と枠割当を考慮した効率的なプログラムを開発,部分,依頼488で同じ表の走査順を選び２枠の頁取寄せを比較する代替体験。実言語のプログラム開発能力は直接評価しない,coverage-os-memory.md,26,原典照合結果は監査記録参照
 OS-Memory:学習成果:Non-core:6,OS,OS-Memory,学習成果,Non-core,6,効率的な仮想化へのハードウェア利用を説明,部分,依頼486で頁保護を使うコピーオンライトの固定例。一般的な説明や自由記述は未対応,coverage-os-memory.md,27,原典照合結果は監査記録参照
