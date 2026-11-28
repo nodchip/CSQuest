@@ -1,3 +1,4 @@
+import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
 import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
 import {howManyBenches} from "./workshop-find-how-many-benches-to-open.js";
 import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
@@ -7374,6 +7375,16 @@ export const newEntrances={
    {...scenario("命令のまとめ方は、計算機ごとにどう違いますか？",benchForKindOfOrder.design.choices,[benchForKindOfOrder.design.answer],"コンパイラで決めることと、実行中に決めることを見ます。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-design"},
    {...scenario("小口と大口で、どう道具を使い分けますか？",benchForKindOfOrder.accelerator.choices,[benchForKindOfOrder.accelerator.answer],"計算時間に、注文を預けるまでの時間を足します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-accelerator"},
    {...scenario("工房に新しい計算台を提案するとき、何を確かめますか？",benchForKindOfOrder.proposal.choices,[benchForKindOfOrder.proposal.answer],"注文ごとのデータの依存と量を確認します。"),operationTrial:"fpl-workshop-choose-a-bench-for-each-kind-of-order-proposal"},
+  ]},
+ 'workshop-turn-the-clock-to-match-the-work':{region:'workshop',title:"作業に合う速さで炉が動きました",goal:"計算中と待つ間に合う設定を選び、期限内に使うエネルギーを比べよう。",person:'lira',
+  endingAlt:"職人が工房の木製時計と真鍮の調整つまみを見ながら、計算機が部材を受け取る時を待っている。",
+  intro:"計算機は注文を計算したあと、届く部材を二秒待ちます。速さを変えられるので、期限の四秒を守りながら、使うエネルギーを減らせるか試しましょう。",
+  lesson:"DVFSは電圧と動作周波数を状況に応じて調整する方法です。同じ活動量なら動的電力は電圧の二乗と周波数に応じて変わります。仕事のエネルギーには、動作時間、基礎電力、切り替えの負担も関わります。期限や外部の返事を待つ時間も合わせて考えます。",
+  scenarios:[
+   {...scenario("計算機を速くするとき、動的な電力が増える理由はどれですか？",clockForTheWork.voltage.choices,[clockForTheWork.voltage.answer],"表の周波数だけでなく、電圧も比べます。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-voltage"},
+   {...scenario("切り替えに費用がかからない時、期限内で一番消費が少ない設定はどれですか？",clockForTheWork.wait.choices,[clockForTheWork.wait.answer],"部材を待つ二秒は設定にかかわらず同じです。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-wait"},
+   {...scenario("切り替えでエネルギーを使うなら、設定はどう変えますか？",clockForTheWork.switchCost.choices,[clockForTheWork.switchCost.answer],"設定を変える時だけ、0.6を足して比べます。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-switchCost"},
+   {...scenario("工房の別の機械でも試すとき、どの条件を記録しますか？",clockForTheWork.watch.choices,[clockForTheWork.watch.answer],"同じ設定でも、使う時間や待つ理由で消費が変わります。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-watch"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
