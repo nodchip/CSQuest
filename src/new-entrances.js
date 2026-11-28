@@ -1,3 +1,4 @@
+import {howManyBenches} from "./workshop-find-how-many-benches-to-open.js";
 import {everyoneBeforeGate} from "./workshop-wait-for-everyone-before-opening-the-gate.js";
 import {flagAfterParcelReady} from "./workshop-show-the-flag-after-the-parcel-is-ready.js";
 import {ledgerOneWorkerHolds} from "./workshop-keep-the-ledger-while-just-one-worker-holds-it.js";
@@ -7352,6 +7353,16 @@ export const newEntrances={
    {...scenario("同じ欄で二回目の値を作るには何を待ちますか？",everyoneBeforeGate.reuse.choices,[everyoneBeforeGate.reuse.answer],"一回目の取得と、二回目の書込みの順を見ます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-reuse"},
    {...scenario("同時に到着した数と、今回の区切りをどう記録しますか？",everyoneBeforeGate.support.choices,[everyoneBeforeGate.support.answer],"同じ回の人数が揃ったことを確かめます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-support"},
    {...scenario("二人の通知、ロック、全員の待ち合わせをどう使い分けますか？",everyoneBeforeGate.choose.choices,[everyoneBeforeGate.choose.answer],"共有の値を待つ相手と、同時に変更できるかを見ます。"),operationTrial:"fpl-workshop-wait-for-everyone-before-opening-the-gate-choose"},
+  ]},
+ 'workshop-find-how-many-benches-to-open':{region:'workshop',title:"八つの作業台を開く",goal:"注文を分けたときの時間を比べ、どこまで人数を増やすとよいか調べよう。",person:'lira',
+  endingAlt:"八つの木の作業台を開いた工房で、職人が分担して注文を仕上げ、中央で部品を受け渡している。",
+  intro:"一人で抱えていた注文を、何人かで分けられそうです。道具を増やすほど早く終わるか、受け渡しにかかる時間も数えて確かめましょう。",
+  lesson:"強スケーリングでは同じ大きさの仕事を分け、弱スケーリングでは一人当たりの仕事を揃えて全体を増やします。人数が増えても分けられない部分は残ります。受け渡しや入出力の負担も変わるので、完了時間と処理した量を合わせて記録します。",
+  scenarios:[
+   {...scenario("同じ注文を一件仕上げるには、何人がいちばん早いですか？",howManyBenches.fixed.choices,[howManyBenches.fixed.answer],"表の合計を見ます。分けられない部分はどの行でも8秒です。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-fixed"},
+   {...scenario("受け渡しがなかったとして、人数だけでは越えられない上限はどれですか？",howManyBenches.ceiling.choices,[howManyBenches.ceiling.answer],"一人の100秒と、必ず残る8秒を比べます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-ceiling"},
+   {...scenario("仕事が増えても待ち時間を保てるか、どう比べますか？",howManyBenches.growing.choices,[howManyBenches.growing.answer],"一人が引き受ける仕事を揃えます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-growing"},
+   {...scenario("季節の違う注文にも使えるように、次は何を測りますか？",howManyBenches.survey.choices,[howManyBenches.survey.answer],"同じ量の注文と、人数に合わせて増やした注文を分けます。"),operationTrial:"fpl-workshop-find-how-many-benches-to-open-survey"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
