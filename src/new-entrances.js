@@ -1,3 +1,4 @@
+import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
 import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
@@ -7829,6 +7830,15 @@ export const newEntrances={
    {...scenario("三年で同じ仕事をするには、どの費用を比べますか？",mendOrReplaceMachine.life.choices,[mendOrReplaceMachine.life.answer],"本体や部品と電気を両方数えます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-life"},
    {...scenario("電力を作るときの排出が少ない地域では、どちらが少なくなりますか？",mendOrReplaceMachine.carbon.choices,[mendOrReplaceMachine.carbon.answer],"部材と使用中の合計を電力係数ごとに見ます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-carbon"},
    {...scenario("予算と排出の目標をどちらも守るなら、どの方法を選びますか？",mendOrReplaceMachine.plan.choices,[mendOrReplaceMachine.plan.answer],"160枚と140 kgの上限を両方見ます。"),operationTrial:"fpl-workshop-mend-or-replace-the-guilds-machine-plan"},
+  ]},
+ 'workshop-weigh-the-parts-the-guild-takes-back':{region:'workshop',title:"外した部材の行き先が分かりました",goal:"再使用・回収・処理した量を分け、電子廃棄物と排出の記録を読もう。",person:'lira',
+  endingAlt:"回収場所で職人が再使用できる部材を脇に置き、係が他の部材を行き先ごとの箱に量っている。",
+  intro:"修理した後に、外した部材がいくつか残りました。まだ使う機械と、回収へ出す部品と、処理に回るものを別々に数えましょう。",
+  lesson:"電子廃棄物は装置や部材の質量で記録し、回収とその後の処理を分けます。温室効果ガスは、製造、使用、運搬や処理で出る量を別の単位で数えます。再使用や回収による変化は、何をしなかった場合と比べ、どの期間を数えたかで変わります。",
+  scenarios:[
+   {...scenario("修理後の部品を、どう記録しますか？",weighPartsTakenBack.mass.choices,[weighPartsTakenBack.mass.answer],"再使用する物、回収に出す物、その後で原料になる物を分けます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-mass"},
+   {...scenario("22.3%は、何の一部の割合ですか？",weighPartsTakenBack.stats.choices,[weighPartsTakenBack.stats.answer],"推計した年と、正式な回収として記録された量を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-stats"},
+   {...scenario("質量が減ったことを、どう環境影響に結び付けて報告しますか？",weighPartsTakenBack.bound.choices,[weighPartsTakenBack.bound.answer],"部材の質量と、排出の単位を見ます。"),operationTrial:"fpl-workshop-weigh-the-parts-the-guild-takes-back-bound"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

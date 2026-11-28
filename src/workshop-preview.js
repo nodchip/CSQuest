@@ -1,3 +1,4 @@
+import {weighPartsTakenBack} from "./workshop-weigh-the-parts-the-guild-takes-back.js";
 import {mendOrReplaceMachine} from "./workshop-mend-or-replace-the-guilds-machine.js";
 import {changeValleySlowly} from "./workshop-change-the-valley-slowly-to-find-the-lowest-place.js";
 import {joinLightPairs} from "./workshop-join-the-light-pairs-between-three-towers.js";
@@ -5407,6 +5408,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-weigh-the-parts-the-guild-takes-back-mass":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"三つの行き先を比べる",success:"外した部材の行き先を記録できました。",run:weighPartsTakenBack.mass.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-weigh-the-parts-the-guild-takes-back-stats":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"世界の電子廃棄物の集計を読む",success:"年と量を揃えて読めました。",run:weighPartsTakenBack.stats.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-weigh-the-parts-the-guild-takes-back-bound":{button:'workshop-weigh-the-parts-the-guild-takes-back-trial',label:"質量と温室効果ガスの記録を分ける",success:"別々の影響と根拠を比較できました。",run:weighPartsTakenBack.bound.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mend-or-replace-the-guilds-machine-life":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"同じ仕事の費用を比較する",success:"修理と交換の三年の費用を照合できました。",run:mendOrReplaceMachine.life.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mend-or-replace-the-guilds-machine-carbon":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"電気の作り方を変えて比べる",success:"製造と使用を合わせて排出を考えられました。",run:mendOrReplaceMachine.carbon.run,draw:drawNoticeLogicTable},
  "fpl-workshop-mend-or-replace-the-guilds-machine-plan":{button:'workshop-mend-or-replace-the-guilds-machine-trial',label:"工房の条件を同時に確かめる",success:"今回の仕事を続けられる方法が決まりました。",run:mendOrReplaceMachine.plan.run,draw:drawNoticeLogicTable},
