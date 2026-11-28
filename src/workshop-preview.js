@@ -1,3 +1,4 @@
+import {sharedExhibitVersions} from "./workshop-agree-on-a-shared-model-when-two-visitors-act-at-once.js";
 import {branchingFilmBuffers} from "./workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork.js";
 import {motionToPhotonBudget} from "./workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
@@ -5778,6 +5779,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-collision":{button:'workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-trial',label:"この判断を試す",success:"前へ動く方向は回転で変わります。どの版を見て操作したかを確かめ、意味を変えず適用できる場合だけ新しい状態に組み込みます。",run:sharedExhibitVersions.collision.run,reference:sharedExhibitVersions.collision.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-delivery":{button:'workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-trial',label:"この判断を試す",success:"版番号は順序を確かめ、操作の印は二重適用を防ぎます。差分の前提が揃わないときは、足りない更新か完全な状態を得ます。",run:sharedExhibitVersions.delivery.run,reference:sharedExhibitVersions.delivery.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-buffer":{button:'workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-trial',label:"この判断を試す",success:"0.4秒に対し右は0.3秒、左は0.6秒かかります。左の冒頭は場面の切り替えより0.6秒以上前、選択より0.2秒以上前から読みます。",run:branchingFilmBuffers.buffer.run,reference:branchingFilmBuffers.buffer.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-transition":{button:'workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-trial',label:"この判断を試す",success:"選択と読み込みは別の状態です。分岐先が準備できるまで選択を保存し、遅れた場合は状態と行き先が分かる表示を出します。",run:branchingFilmBuffers.transition.run,reference:branchingFilmBuffers.transition.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-budget":{button:'workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost-trial',label:"この判断を試す",success:"3＋5＋4＋7＝19 msです。表示周期は1,000÷90。描画を速くする時間だけで利用者が待つ全体は決まりません。",run:motionToPhotonBudget.budget.run,reference:motionToPhotonBudget.budget.reference,draw:drawNoticeLogicTable},

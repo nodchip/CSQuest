@@ -1,3 +1,4 @@
+import {sharedExhibitVersions} from "./workshop-agree-on-a-shared-model-when-two-visitors-act-at-once.js";
 import {branchingFilmBuffers} from "./workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork.js";
 import {motionToPhotonBudget} from "./workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost.js";
 import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
@@ -11546,6 +11547,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("来場者が選んでから読み始めると、どちらの映像が次の場面に間に合いますか？",branchingFilmBuffers.buffer.choices,[branchingFilmBuffers.buffer.answer],"分かれ道の場面が終わる0.4秒前に、来場者の選択が決まる"),operationTrial:"fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-buffer"},
    {...scenario("左が用意できていないとき、選択内容と音声の案内をどう扱いますか？",branchingFilmBuffers.transition.choices,[branchingFilmBuffers.transition.answer],"二つの道を分岐させる映像の設計"),operationTrial:"fpl-workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork-transition"},
+  ]},
+ 'workshop-agree-on-a-shared-model-when-two-visitors-act-at-once':{region:'workshop',title:"離れた展示室の二人に、同じ模型を動かしてもらおう",goal:"同時に届いた操作を受け付ける条件を決め、古い通知や再送、接続の復帰も扱います。",person:'lira',
+  endingAlt:"別々の展示台から同じ模型を動かす二人の職人",
+  intro:"別々の展示室から、二人が同じ模型を回して動かします。片方が見る景色が古いままでも、操作の意味がずれないようにします。",
+  lesson:"通信で共有するVR環境では、操作が届く時刻や順序が違います。確定する側で状態の版と操作の識別子を確認し、どの状態を前提にした操作かを照合します。必要な更新が欠けた場合は再送を頼むか完全な状態を取得し、他の人と同じ結果へそろえます。",
+  scenarios:[
+   {...scenario("同じ版を見て二人が別の操作を送りました。回転後に、回転前を前提とした移動が届いたらどうしますか？",sharedExhibitVersions.collision.choices,[sharedExhibitVersions.collision.answer],"二人が同じ模型の版5を見ながら操作する"),operationTrial:"fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-collision"},
+   {...scenario("通知の順番が入れ替わり、同じ操作の再送と欠けた差分も届きました。どうそろえますか？",sharedExhibitVersions.delivery.choices,[sharedExhibitVersions.delivery.answer],"その後に来場者へ状態を届ける"),operationTrial:"fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-delivery"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
