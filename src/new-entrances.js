@@ -1,3 +1,4 @@
+import {generatedDocumentationAndProjectStyle} from "./workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide.js";
 import {initializeCollectionServiceAndRepairDefensively} from "./workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges.js";
 import {atomicReservationStateAcrossWorkers} from "./workshop-coordinate-two-legitimate-reservation-requests-with-an-atomic-update.js";
 import {boundedStorageAndCheckedArithmetic} from "./workshop-use-bounded-storage-and-checked-arithmetic-in-a-collection.js";
@@ -13203,6 +13204,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受付を始める前に、どんな設定と権限を確かめますか？",initializeCollectionServiceAndRepairDefensively.observe.choices,[initializeCollectionServiceAndRepairDefensively.observe.answer],"起動と初期の状態"),operationTrial:"fpl-workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges-observe"},
    {...scenario("容量、同時更新、初期状態で、それぞれどの修正を選びますか？",initializeCollectionServiceAndRepairDefensively.review.choices,[initializeCollectionServiceAndRepairDefensively.review.answer],"三つの修正候補を合わせて確認"),operationTrial:"fpl-workshop-start-a-collection-service-in-a-known-state-with-only-required-privileges-review"},
+  ]},
+ 'workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide':{region:'workshop',title:"規約をそろえ、作った文書が道具の実際の約束を表すか確かめよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房は人数を受け取って残りを返す道具を作りました。名前と表示を揃え、正式な文書を自動で出します。",
+  intro:"工房は人数を受け取って残りを返す道具を作りました。名前と表示を揃え、正式な文書を自動で出します。",
+  lesson:"コーディング規約は名前、字下げ、分かりにくい条件の伝え方をそろえます。pydocなどは署名と説明から文書を生成できます。説明の元、生成結果と実際の操作が一致するかを同じ版で確かめます。",
+  scenarios:[
+   {...scenario("小さな部品をチームで作る場合、どの規約と文を使いますか？",generatedDocumentationAndProjectStyle.observe.choices,[generatedDocumentationAndProjectStyle.observe.answer],"小さなPythonの部品で揃えること"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-observe"},
+   {...scenario("自動生成された文書から、何を確かめて更新しますか？",generatedDocumentationAndProjectStyle.review.choices,[generatedDocumentationAndProjectStyle.review.answer],"pydocで作った文書"),operationTrial:"fpl-workshop-inspect-generated-documentation-and-apply-a-small-project-style-guide-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

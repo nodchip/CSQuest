@@ -2837,7 +2837,7 @@ SE-Construction:トピック:Non-core:10a,SE,SE-Construction,トピック,Non-co
 SE-Construction:トピック:Non-core:10b,SE,SE-Construction,トピック,Non-core,10b,競合状態,検証済み,残席1の２更新に対し、検査と変更の原子性、確定と拒否の状態を検証,coverage-se-construction.md,29,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10c,SE,SE-Construction,トピック,Non-core,10c,初期化と権限,検証済み,既知の初期値、権限の範囲、設定の不足時に受付を開始しないことを選ぶ,coverage-se-construction.md,30,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:10d,SE,SE-Construction,トピック,Non-core,10d,入力検証,検証済み,型・整数・正数・上限や現在の状態を正式処理で検証,coverage-se-construction.md,31,原典照合結果は監査記録参照
-SE-Construction:トピック:Non-core:11,SE,SE-Construction,トピック,Non-core,11,自動生成文書,未照合,実ツールと成果物を要照合。,coverage-se-construction.md,32,原典照合結果は監査記録参照
+SE-Construction:トピック:Non-core:11,SE,SE-Construction,トピック,Non-core,11,自動生成文書,検証済み,実pydocで署名と説明を抽出し、生成元と結果・実装の確認を選ぶ,coverage-se-construction.md,32,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12a,SE,SE-Construction,トピック,Non-core,12a,変更影響の分析,部分,225で固定の変更箇所を比較。一般の分析は未評価。,coverage-se-construction.md,33,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:12b,SE,SE-Construction,トピック,Non-core,12b,変更の実施,部分,225で固定の変更先を選ぶ。実コードの変更は未評価。,coverage-se-construction.md,34,原典照合結果は監査記録参照
 SE-Construction:トピック:Non-core:13,SE,SE-Construction,トピック,Non-core,13,リリース管理,部分,236で安定版の番号を選択。実リリースは未評価。,coverage-se-construction.md,35,原典照合結果は監査記録参照
@@ -2847,7 +2847,7 @@ SE-Construction:学習成果:CS Core:2,SE,SE-Construction,学習成果,CS Core,2
 SE-Construction:学習成果:KA Core:3,SE,SE-Construction,学習成果,KA Core,3,品質のための実装技法を説明,ゲーム内の代替評価を検証済み,初期値、境界の試験、最小の変更と回帰防止を結びつける,coverage-se-construction.md,44,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:4,SE,SE-Construction,学習成果,KA Core,4,例外を使う堅牢なコードを書く,ゲーム内の代替評価を検証済み,処理と回復・後片付けの固定された構成を選び、３経路を照合する,coverage-se-construction.md,45,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:5,SE,SE-Construction,学習成果,KA Core,5,安全・防御的な技法を説明,ゲーム内の代替評価を検証済み,入力、権限、状態、返事の必要な範囲を固定場面から選択,coverage-se-construction.md,46,原典照合結果は監査記録参照
-SE-Construction:学習成果:KA Core:6,SE,SE-Construction,学習成果,KA Core,6,規約を選んで使う,未照合,実コード・規約の利用を要照合。,coverage-se-construction.md,47,原典照合結果は監査記録参照
+SE-Construction:学習成果:KA Core:6,SE,SE-Construction,学習成果,KA Core,6,規約を選んで使う,ゲーム内の代替評価を検証済み,小さな部品に名前と字下げ、文書の規約を選ぶ,coverage-se-construction.md,47,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:7,SE,SE-Construction,学習成果,KA Core,7,統合戦略を比較,ゲーム内の代替評価を検証済み,トップダウン、ボトムアップ、サンドイッチの先に調べる範囲と代役を比較,coverage-se-construction.md,48,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:8,SE,SE-Construction,学習成果,KA Core,8,既存コードの変更過程を説明,部分,225で固定の変更箇所を比較。自由な説明は未評価。,coverage-se-construction.md,49,原典照合結果は監査記録参照
 SE-Construction:学習成果:KA Core:9,SE,SE-Construction,学習成果,KA Core,9,大規模既存コードの変更過程を説明,未照合,大規模な分析・変更を要照合。,coverage-se-construction.md,50,原典照合結果は監査記録参照
