@@ -1,3 +1,4 @@
+import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
 import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
 import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
@@ -8389,6 +8390,15 @@ export const newEntrances={
    {...scenario("整数を0で割った係から例外が報告されました。三人を一つの組で動かす場合はどうしますか？",coordinatedNumericalFailure.failure.choices,[coordinatedNumericalFailure.failure.answer],"三つすべての結果が必要な計算です。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-failure"},
    {...scenario("残る二人が中止を受け、道具を片づけています。次はどうしますか？",coordinatedNumericalFailure.cleanup.choices,[coordinatedNumericalFailure.cleanup.answer],"中止が届いた時と片づけが終わる時を分けます。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-cleanup"},
    {...scenario("別の場所の活動から、期限内に返事がありません。何が分かりますか？",coordinatedNumericalFailure.detection.choices,[coordinatedNumericalFailure.detection.answer],"処理がどこまで進んだか、明示的な報告があるか見ます。"),operationTrial:"fpl-workshop-end-the-other-calculations-after-a-number-error-detection"},
+  ]},
+ 'workshop-test-whether-every-waiting-visitor-can-enter':{region:'workshop',title:"門を安全に使え、待つ人が進める条件を確かめられました",goal:"常に守る条件と、待つ人がいずれ進める条件を区別しよう。",person:'lira',
+  endingAlt:"門を守る係が同時に中にいる人数を確かめ、二列の利用者を公平に案内している。",
+  intro:"二人が門を使う順を点検します。中に一人までという約束のほかに、待つ人がいずれ入れるかを調べましょう。",
+  lesson:"安全性は、違反する状態が決して起きないことを求めます。活性は、必要な出来事が将来起こることを求めます。並行な活動では、一度の終了だけを考える場合に加え、誰が繰り返し進めるかも調べます。安全に見える状態の繰り返しでも、ある活動が進まない場合があります。",
+  scenarios:[
+   {...scenario("門の内側に一人までという約束は、どの状態で破られますか？",safetyAndLivenessAtGate.always.choices,[safetyAndLivenessAtGate.always.answer],"後にどうなるかより、その状態の人数を見ます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-always"},
+   {...scenario("Bだけが何度も門を通り、Aは待ち続けます。何を言えますか？",safetyAndLivenessAtGate.eventual.choices,[safetyAndLivenessAtGate.eventual.answer],"人数の条件と、誰がいずれ入れるかを分けます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-eventual"},
+   {...scenario("空くたびにAが入れる機会ができます。Aがいずれ入るには何を確かめますか？",safetyAndLivenessAtGate.fair.choices,[safetyAndLivenessAtGate.fair.answer],"一時的に使えることと、その操作を実行する約束を見ます。"),operationTrial:"fpl-workshop-test-whether-every-waiting-visitor-can-enter-fair"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

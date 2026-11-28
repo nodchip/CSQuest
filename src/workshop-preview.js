@@ -1,3 +1,4 @@
+import {safetyAndLivenessAtGate} from "./workshop-test-whether-every-waiting-visitor-can-enter.js";
 import {coordinatedNumericalFailure} from "./workshop-end-the-other-calculations-after-a-number-error.js";
 import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
@@ -5463,6 +5464,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-test-whether-every-waiting-visitor-can-enter-always":{button:'workshop-test-whether-every-waiting-visitor-can-enter-trial',label:"安全性の違反を有限の状態で見つける",success:"約束が破られる状態を確認できました。",run:safetyAndLivenessAtGate.always.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-whether-every-waiting-visitor-can-enter-eventual":{button:'workshop-test-whether-every-waiting-visitor-can-enter-trial',label:"繰り返す記録から活性の違反を見つける",success:"一人ずつでも、待つ人が進まない場合を見つけられました。",run:safetyAndLivenessAtGate.eventual.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-whether-every-waiting-visitor-can-enter-fair":{button:'workshop-test-whether-every-waiting-visitor-can-enter-trial',label:"進行を支える公平性を確認する",success:"待つ人が進める条件を選べました。",run:safetyAndLivenessAtGate.fair.run,draw:drawNoticeLogicTable},
  "fpl-workshop-end-the-other-calculations-after-a-number-error-failure":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"失敗の情報を他の活動へ伝える",success:"間違った組の結果として確定することを避けられました。",run:coordinatedNumericalFailure.failure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-end-the-other-calculations-after-a-number-error-cleanup":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"終了まで待って例外を処理する",success:"残る作業が終わった所で例外を扱えました。",run:coordinatedNumericalFailure.cleanup.run,draw:drawNoticeLogicTable},
  "fpl-workshop-end-the-other-calculations-after-a-number-error-detection":{button:'workshop-end-the-other-calculations-after-a-number-error-trial',label:"例外、遅延、停止を区別する",success:"確認できた範囲から次の処理を決められました。",run:coordinatedNumericalFailure.detection.run,draw:drawNoticeLogicTable},

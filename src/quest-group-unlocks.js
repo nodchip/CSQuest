@@ -95,7 +95,8 @@ const chains={
   ['keep-the-workshops-machines-usable-over-time'],
   ['split-and-coordinate-work-in-the-workshop'],
   ['communicate-between-workshops-and-devices'],
-  ['coordinate-the-workshops-parallel-activities']
+  ['coordinate-the-workshops-parallel-activities'],
+  ['test-the-workshops-parallel-designs']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
