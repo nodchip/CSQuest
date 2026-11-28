@@ -1,3 +1,4 @@
+import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
 import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
@@ -9793,6 +9794,15 @@ export const newEntrances={
    {...scenario("作業の制約を守る全順序はどれですか？",lanternPartialOrderCases.precedence.choices,[lanternPartialOrderCases.precedence.answer],"飾る前に灯りと通り道を用意する"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-precedence"},
    {...scenario("通路に布を置く仕事をどこに置けば、飾る時に通れますか？",lanternPartialOrderCases.threat.choices,[lanternPartialOrderCases.threat.answer],"通り道をまたふさぐ作業Tが見つかった"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-threat"},
    {...scenario("全順序と半順序で、現場で動かせる順にはどんな違いがありますか？",lanternPartialOrderCases.order.choices,[lanternPartialOrderCases.order.answer],"固めた順序と、順序を自由に残した記録を比べる"),operationTrial:"fpl-workshop-protect-the-cleared-path-without-ordering-every-job-order"},
+  ]},
+ 'workshop-build-the-planning-layers-before-lighting-both-lamps':{region:'workshop',title:"二つの灯りをつけられる段まで計画を組めました",goal:"事実と行動の段を順に作り、両立しない候補を外して、目標を支える手をたどりましょう。",person:'lira',
+  endingAlt:"祭りの係が段々の作業棚に灯りと充電の道具を用意し、順に手を進めています。",
+  intro:"一回分の力を使う道具で、二つの灯りをつけます。最初は一つしか同時につけられません。道具を充電しながら、二つの目標が同じ段で成り立つか調べます。",
+  lesson:"計画グラフでは、事実の段と行動の段を交互に作り、同時に使えない組を記録します。両立する目標から支える行動を選び、前の段へ戻って計画を取り出します。",
+  scenarios:[
+   {...scenario("最初の状態から、どんな行動を置けますか？",lampPlanningGraphCases.layers.choices,[lampPlanningGraphCases.layers.answer],"一回分の力を持つ道具で、灯りAとBをつける"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-layers"},
+   {...scenario("次の段に二つの灯りの情報が出たら、その場で両方が点灯したといえますか？",lampPlanningGraphCases.mutex.choices,[lampPlanningGraphCases.mutex.answer],"事実や行動が同じ段に並んでも、同時に使えるとは限らない"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-mutex"},
+   {...scenario("両方が点灯する最初の段から、どんな計画を取り出せますか？",lampPlanningGraphCases.extract.choices,[lampPlanningGraphCases.extract.answer],"放電済みの道具を、もう一度充電できる"),operationTrial:"fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-extract"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

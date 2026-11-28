@@ -1,3 +1,4 @@
+import {lampPlanningGraphCases} from "./workshop-build-the-planning-layers-before-lighting-both-lamps.js";
 import {lanternPartialOrderCases} from "./workshop-protect-the-cleared-path-without-ordering-every-job.js";
 import {pddlArchiveLampCases} from "./workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them.js";
 import {threePlanningApproachesCases} from "./workshop-choose-how-to-plan-the-same-delivery-before-moving.js";
@@ -5601,6 +5602,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-layers":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"前の事実で選べる行動を置き、その次に生じ得る事実を置きます。",run:lampPlanningGraphCases.layers.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-mutex":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"二つの目標を支える行動が同時に使えない場合、事実もその段で相互排他になります。",run:lampPlanningGraphCases.mutex.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-the-planning-layers-before-lighting-both-lamps-extract":{button:'workshop-build-the-planning-layers-before-lighting-both-lamps-trial',label:"この判断を試す",success:"最後の目標を支える行動を選び、その前提を前の段に戻って確かめます。",run:lampPlanningGraphCases.extract.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-precedence":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"RとPの順は指定していません。両方がHより先であることを確認します。",run:lanternPartialOrderCases.precedence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-threat":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"通れるという条件を作った後から、それを使う直前までの間に、Tが入らないようにします。",run:lanternPartialOrderCases.threat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-cleared-path-without-ordering-every-job-order":{button:'workshop-protect-the-cleared-path-without-ordering-every-job-trial',label:"この判断を試す",success:"必要な順と選んだ実行順を区別すると、現場で他の作業を先に進められる範囲が分かります。",run:lanternPartialOrderCases.order.run,draw:drawNoticeLogicTable},
