@@ -1,3 +1,4 @@
+import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
 import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
 import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
 import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
@@ -11207,6 +11208,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの候補がタイル内に収まります。完全に隠れると確かめられるのはどちらですか？",depthTileOcclusion.occlusion.choices,[depthTileOcclusion.occlusion.answer],"手前ほど小さい通常の深度"),operationTrial:"fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-occlusion"},
    {...scenario("四つの領域を親タイルにまとめます。未描画の画素があると判定はどうなりますか？",depthTileOcclusion.hierarchy.choices,[depthTileOcclusion.hierarchy.answer],"タイルをまとめる階層"),operationTrial:"fpl-workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-hierarchy"},
+  ]},
+ 'workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament':{region:'workshop',title:"ガラス飾りで反射する光と通る光を追おう",goal:"光線が面に当たったあと、どの式で明るさを決め、どの方向へ光線を伸ばすかを選びます。",person:'lira',
+  endingAlt:"磨いたガラス飾りと曇りのあるガラス飾りを比べる工房",
+  intro:"工房の展示に使う二つのガラス飾りを、照明の当たり方まで描き分けることになりました。",
+  lesson:"BSDF は面で光が方向ごとに反射・透過する関係です。微小面モデルは向きの分布、微小面同士の遮り、Fresnel 項を組み合わせます。光線追跡では交点を見つけ、局所的な照明や反射・屈折光線の寄与を合成し、追う深さなどで打ち切ります。",
+  scenarios:[
+   {...scenario("Phong モデルの鏡面反射項のうち、角度に依存する係数はいくつですか？",glassRayBranches.phong.choices,[glassRayBranches.phong.answer],"球のつやを調べる簡略な Phong モデル"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-phong"},
+   {...scenario("微小面の向きのばらつきが大きくなると、つやはどう変わりますか？",glassRayBranches.surface.choices,[glassRayBranches.surface.answer],"同じ材質の二つの加工"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-surface"},
+   {...scenario("空気からガラスに入る光について、光線追跡の続きはどれですか？",glassRayBranches.rays.choices,[glassRayBranches.rays.answer],"空気からガラスに入る、吸収なしの境界"),operationTrial:"fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-rays"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

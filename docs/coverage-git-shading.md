@@ -15,7 +15,7 @@
 | 2c | KA Core | 波長と色 | 検証済み | 二波長帯の照明と材質から反射光を比較し、連続スペクトルの扱いを判断 |
 | 3 | KA Core | シャドウマッピング | 検証済み | 光源の座標・深さ比較・バイアスと影の欠落を数値で判断 |
 | 4 | KA Core | 遮蔽カリング | 検証済み | 画面上の範囲と奥行きから完全に隠れる対象を省く |
-| 5 | KA Core | BSDF とマイクロファセット | 部分 | 882で６枚の鏡の法線分布と反射方向を比較。遮蔽、フレネル、透過、連続分布や一般の BSDF は未評価。 |
+| 5 | KA Core | BSDF とマイクロファセット | 検証済み | 粗さ・遮り・Fresnel 項を分けて反射と透過を理解する |
 | 6 | KA Core | 表面下散乱 | 部分 | 883で石の中の散乱・吸収と異なる位置からの出射、打切りを比較。連続媒体・波長・BSSRDF の数値評価や実画像は未評価。 |
 | 7 | KA Core | 面光源 | 部分 | 732で線状光源の５点と遮蔽、733で５点の可視割合の標本推定を比較。連続的な面積積分・光量・３次元は未評価。 |
 | 8 | KA Core | 階層的深度バッファ | 検証済み | 子タイルから最大深度を集約し、粗い階層での保守的な判定を選ぶ |
@@ -36,7 +36,7 @@
 | 5 | KA Core | 芸術的技法を描画で実現する方法 | 部分 | 186で明暗の段階化を選ぶ。一般の技法の設計・自由記述は未評価。 |
 | 6 | KA Core | 画像から描画技法を見分ける方法 | 部分 | 186で段階化と滑らかな明暗を比較。実画像や自由な説明は未評価。 |
 | 7 | KA Core | 画素単位の描画プログラム | 部分 | 870で色計算の係数・制限を選ぶ代替体験。プログラム作成や実 API は直接評価しない。 |
-| 8 | KA Core | BRDF・反射・屈折を用いたレイトレーサ | 部分 | 641・720で固定の交差・可視性を操作。BRDF、反射・屈折や実プログラムは未評価。 |
+| 8 | KA Core | BRDF・反射・屈折を用いたレイトレーサ | ゲーム内の代替評価を検証済み | 三つの計算を選び、交点での光線分岐を組み立てる |
 
 関連検査は `tests/shadow-rays.test.js`、`tests/shadow-map.test.js`、`tests/ray-bounds.test.js`、`tests/area-light.test.js`、`tests/light-estimator.test.js`、`tests/path-sampling.test.js`、`tests/microfacet-mirrors.test.js`、`tests/subsurface-walk.test.js`、`tests/thin-lens-focus.test.js`、`tests/photon-map.test.js`、`tests/bidirectional-path.test.js`、`tests/metropolis-light.test.js`、`tests/spectral-metamer.test.js`、`tests/toon-shading.test.js`、`tests/render-pipeline.test.js`、`tests/depth-buffer.test.js`、`tests/hierarchical-depth.test.js`、`tests/motion-exposure.test.js`。各模型の範囲に限る。
 
@@ -53,3 +53,5 @@
 操作、検証、評価の範囲は[光が先に見た面を使って影を選んだ](workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-audit.md)を参照。
 
 操作、検証、評価の範囲は[奥行きの地図で隠れる荷物を調べよう](workshop-skip-only-objects-hidden-by-every-depth-in-a-tile-audit.md)を参照。
+
+操作、検証、評価の範囲は[ガラス飾りで反射する光と通る光を追おう](workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-audit.md)を参照。
