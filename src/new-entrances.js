@@ -1,3 +1,4 @@
+import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
 import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
 import {benchForKindOfOrder} from "./workshop-choose-a-bench-for-each-kind-of-order.js";
 import {howManyBenches} from "./workshop-find-how-many-benches-to-open.js";
@@ -7385,6 +7386,16 @@ export const newEntrances={
    {...scenario("切り替えに費用がかからない時、期限内で一番消費が少ない設定はどれですか？",clockForTheWork.wait.choices,[clockForTheWork.wait.answer],"部材を待つ二秒は設定にかかわらず同じです。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-wait"},
    {...scenario("切り替えでエネルギーを使うなら、設定はどう変えますか？",clockForTheWork.switchCost.choices,[clockForTheWork.switchCost.answer],"設定を変える時だけ、0.6を足して比べます。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-switchCost"},
    {...scenario("工房の別の機械でも試すとき、どの条件を記録しますか？",clockForTheWork.watch.choices,[clockForTheWork.watch.answer],"同じ設定でも、使う時間や待つ理由で消費が変わります。"),operationTrial:"fpl-workshop-turn-the-clock-to-match-the-work-watch"},
+  ]},
+ 'workshop-light-only-the-cores-the-forge-can-feed':{region:'workshop',title:"電力の枠の中で核が動きました",goal:"使う核の数と速さを変え、電力の上限を守って仕事を進めよう。",person:'lira',
+  endingAlt:"八つある計算台のうち割り当てた台だけに灯りがともり、職人が中央の真鍮の計器で電力の上限を確かめている。",
+  intro:"工房の計算機には八つの計算核があります。一度に全部を普段の速さで動かすと、使える電力を超えます。仕事の量と電力を比べて、使う核と速さを選びましょう。",
+  lesson:"ダークシリコンとは、電力や発熱の制約で、チップに載った回路の一部を同時には十分に動かせない状況です。核の一部を休ませたり、使う速さを抑えたりします。どの設定で仕事が進むかは、使える電力と並行にできる作業量によります。",
+  scenarios:[
+   {...scenario("電力の上限が16.5 Wの時、どの設定が一刻に一番仕事を進めますか？",coresTheForgeCanFeed.budget.choices,[coresTheForgeCanFeed.budget.answer],"上限を超える行を除き、一刻の処理量を比べます。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-budget"},
+   {...scenario("電力の上限が13 Wになった時は、どの設定が合いますか？",coresTheForgeCanFeed.cap.choices,[coresTheForgeCanFeed.cap.answer],"基本の4 Wに、通常の核は2.5 Wずつ、低速の核は1.5 Wずつを足します。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-cap"},
+   {...scenario("使わない核には、何が起きていると説明しますか？",coresTheForgeCanFeed.idle.choices,[coresTheForgeCanFeed.idle.answer],"設定を変えた行でも、取り付けた核の数は八つです。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-idle"},
+   {...scenario("続けて工房で使うとき、どんな結果を確かめますか？",coresTheForgeCanFeed.confirm.choices,[coresTheForgeCanFeed.confirm.answer],"同時に進める仕事がどれだけあるかで変わります。"),operationTrial:"fpl-workshop-light-only-the-cores-the-forge-can-feed-confirm"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
