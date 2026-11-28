@@ -1,3 +1,4 @@
+import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
 import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
 import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
 import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
@@ -7527,6 +7528,16 @@ export const newEntrances={
    {...scenario("同じ合計を作るために、記録庫から何を運びますか？",totalFromStoreRoom.payload.choices,[totalFromStoreRoom.payload.answer],"工房が使うのは全ての内訳か、最後の合計だけか見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-payload"},
    {...scenario("記憶の近くで行う計算にはどんな方法がありますか？",totalFromStoreRoom.where.choices,[totalFromStoreRoom.where.answer],"どこに演算器を置き、使える演算がどう変わるかを見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-where"},
    {...scenario("どんな時に記録側で足し、何を注意しますか？",totalFromStoreRoom.conditions.choices,[totalFromStoreRoom.conditions.answer],"必要な答えの形、更新された値の範囲、準備にかかる時間を見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-conditions"},
+  ]},
+ 'workshop-guard-the-assets-that-keep-it-running':{region:'workshop',title:"工房を守る分担が決まりました",goal:"計算機で守るものを決め、部品、鍵、復元の対策を選ぼう。",person:'lira',
+  endingAlt:"工房の整備担当と職人が、保管箱の鍵、起動部品、復元用の部品を前に、異なる守り方を確認している。",
+  intro:"計算機の整備を始める前に、守りたいものを並べましょう。起動部品、注文を承認する鍵、再開のための控えを、誰にどこまで任せるか決めます。",
+  lesson:"安全なハードウェアを考える時は、守る資産と許す操作、信頼する人や部品を先に明らかにします。起きる可能性と影響を比べ、予防、検出、復旧を組み合わせます。鍵の管理や部品の更新で前提が変わった時は、残るリスクを点検します。",
+  scenarios:[
+   {...scenario("何を、誰のどの操作から守りますか？",assetsThatKeepItRunning.assets.choices,[assetsThatKeepItRunning.assets.answer],"機械が動くことだけでなく、鍵や仕事を再開する部品も見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-assets"},
+   {...scenario("今回の表では、何を先に点検しますか？",assetsThatKeepItRunning.rank.choices,[assetsThatKeepItRunning.rank.answer],"影響の大きさと起こりやすさの両方を見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-rank"},
+   {...scenario("起動部品を守るには、どんな役割を用意しますか？",assetsThatKeepItRunning.layers.choices,[assetsThatKeepItRunning.layers.answer],"あらかじめ防ぐこと、異変を見つけること、作業を戻すことを見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-layers"},
+   {...scenario("鍵や担当が変わる時、点検をどう続けますか？",assetsThatKeepItRunning.check.choices,[assetsThatKeepItRunning.check.answer],"最初の検査結果と、使う間に変わる前提を見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

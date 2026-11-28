@@ -7,7 +7,7 @@
 | 番号 | 区分 | 内容 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
 | 1 | KA Core | 安全なハードウェアの原則 | 部分 | 180・1088などで脅威と加速の固定例を比較。実機の安全性は未評価。 |
-| 1a | KA Core | ハードウェアのリスク分析、資産保護、脅威モデル | 部分 | 180 は固定の脅威と対策の比較。ハードウェア固有の分析は未評価。 |
+| 1a | KA Core | ハードウェアのリスク分析、資産保護、脅威モデル | 検証済み | 資産、権限、信頼境界、起こりやすさと影響、予防・検出・復旧の分担と前提。 |
 | 1b | KA Core | 暗号処理のハードウェア加速 | 部分 | 1088で専用命令と外付け装置の仮の準備・処理時間を比較。実装・実機の性能や安全性は未評価。 |
 | 1c | KA Core | 仮想化支援と OS 隔離 | 部分 | 135 は仮想マシンとコンテナのカーネル共有を比較。ハードウェア支援と隔離の安全性は未評価。 |
 | 2 | KA Core | 信頼の起点と PUF | 部分 | 257 で個体差と揺らぎ、383 で信頼された検証器を仮定した起動検証。実装と構築は未評価。 |
@@ -27,7 +27,7 @@
 
 | 番号 | 区分 | 内容 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
-| 1 | KA Core | 安全なハードウェアの原則とリスク分析・資産保護を論じる | 部分 | 180 は固定の攻撃経路と対策。ハードウェア固有の分析と自由な議論は未評価。 |
+| 1 | KA Core | 安全なハードウェアの原則とリスク分析・資産保護を論じる | ゲーム内の代替評価を検証済み | 工房の四資産に対して守る操作と条件を確認し、リスクの比較、対策の比較、再確認の備えを選ぶ。 |
 | 2 | KA Core | PUF による装置固有識別を要約 | 部分 | 257 は登録・再測定と誤判定の固定例。実装、攻撃耐性、自由な要約は未評価。 |
 | 3 | KA Core | 専用ハードウェアのある乱数生成器とないものを区別 | 部分 | 256 は物理的雑音源と決定的規則を比較。実生成器の構成と検証は未評価。 |
 | 4 | KA Core | ISA 水準のメモリ保護の利点・欠点を列挙 | 部分 | 255 は範囲外検出とその限界。一般の比較と自由な列挙は未評価。 |
@@ -40,3 +40,5 @@
 依頼1090は [Google Cloud の保護された容器と構成証明](https://docs.cloud.google.com/docs/security/confidential-space)および [Confidential Containers の方針](https://confidentialcontainers.org/docs/attestation/policies/)を参考に、署名を確認した後、照会・容器の識別値・信頼基盤・宛先の固定結果と方針を照合する。`tests/confidential-container.test.js` は６証拠と24通りの項目確認順、署名無効、途中復元と達成を検査する。検証器・鍵・基準は正しいと仮定し、実装、TEE の隔離、容器の脆弱性や出力は未評価。
 
 依頼1091は [Intel のエンクレーブ境界](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sgx-web-based-training.html)と [境界を越えるデータの説明](https://www.intel.com/content/www/us/en/developer/articles/code-sample/intel-software-guard-extensions-developing-a-sample-enclave-application.html)を参考に、外側の値の検査後の変更と内部の写し、外への出力を比較する。`tests/enclave-boundary.test.js` は４操作列・順序・保存と達成を検査。単一値の写しが安定する理想模型で、実 TEE のコピー中の競合やサイドチャネルは未評価。
+
+操作、検証、評価の範囲は[工房を守る分担が決まりました](workshop-guard-the-assets-that-keep-it-running-audit.md)を参照。
