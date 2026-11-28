@@ -1,3 +1,4 @@
+import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
 import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
 import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
@@ -5235,6 +5236,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-three-ways-a-service-can-fail-programs":{button:'workshop-three-ways-a-service-can-fail-trial',label:"三つの振る舞いを見て種類を選ぶ",success:"許可のない処理の違いを確認しました。",run:workshopThreeWaysAServiceCanFailTrials.programs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-ways-a-service-can-fail-load":{button:'workshop-three-ways-a-service-can-fail-trial',label:"受付を使える枠と正規の仕事を数える",success:"使いたい人が受けた影響が分かりました。",run:workshopThreeWaysAServiceCanFailTrials.load.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-ways-a-service-can-fail-messages":{button:'workshop-three-ways-a-service-can-fail-trial',label:"知られてはいけない内容を見られた例を選ぶ",success:"盗み見で破られた約束を確認しました。",run:workshopThreeWaysAServiceCanFailTrials.messages.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-three-ways-a-service-can-fail-triad":{button:'workshop-three-ways-a-service-can-fail-trial',label:"出来事を守りたい約束に合わせる",success:"次にどこを守るか決められました。",run:workshopThreeWaysAServiceCanFailTrials.triad.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-check-to-pay-for-space":{button:'workshop-choose-which-check-to-pay-for-trial',label:"確認のビット数と増える割合を比べる",success:"領域と検出・訂正の範囲を比べました。",run:workshopChooseWhichCheckToPayForTrials.space.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-check-to-pay-for-rules":{button:'workshop-choose-which-check-to-pay-for-trial',label:"付ける、調べる、直す手順を比べる",success:"方式ごとに必要な処理が分かりました。",run:workshopChooseWhichCheckToPayForTrials.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-check-to-pay-for-measured":{button:'workshop-choose-which-check-to-pay-for-trial',label:"符号化、検出、訂正の実測を照合する",success:"処理の段階ごとに費用を比べられました。",run:workshopChooseWhichCheckToPayForTrials.measured.run,draw:drawNoticeLogicTable},

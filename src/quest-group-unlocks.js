@@ -69,7 +69,8 @@ const chains={
   ['clock-state-and-work'],
   ['shared-workshop-resources'],
   ['trust-the-workshop-copy'],
-  ['keep-the-workshop-running']
+  ['keep-the-workshop-running'],
+  ['protect-the-workshop-records']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

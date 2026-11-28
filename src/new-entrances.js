@@ -1,3 +1,4 @@
+import {workshopThreeWaysAServiceCanFailTrials} from "./workshop-three-ways-a-service-can-fail.js";
 import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
 import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
@@ -5954,6 +5955,16 @@ export const newEntrances={
    {...scenario("同じ誤りを調べるにも、三つの方式の処理はどう違いますか？",workshopChooseWhichCheckToPayForTrials.rules.choices,[workshopChooseWhichCheckToPayForTrials.rules.answer],"一つの確認、複数の組、変わった位置を使う処理を分けます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-rules"},
    {...scenario("実際に測った記録から、検出と直す時間をどう比べますか？",workshopChooseWhichCheckToPayForTrials.measured.choices,[workshopChooseWhichCheckToPayForTrials.measured.answer],"一つの列を別の処理の時間として読まないようにします。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-measured"},
    {...scenario("送り直せる場合と、受け手だけで直す場合は、何を重く見ますか？",workshopChooseWhichCheckToPayForTrials.choice.choices,[workshopChooseWhichCheckToPayForTrials.choice.answer],"必要な対応と、時間や領域を使える範囲を見ます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-choice"},
+  ]},
+ 'workshop-three-ways-a-service-can-fail':{region:'workshop',title:"工房の記録と受付に起きた三つの問題を調べる",goal:"記録が変わる、使えなくなる、知られてはいけない内容を見られる場合を分けよう。",person:'lira',
+  endingAlt:"工房の係が開かない確認箱、混み合う受付、覆いのある伝言の道を順に見守る。",
+  intro:"工房で、道具の内容が勝手に変わったという知らせ、受付が使えないという知らせ、外に出していない話を聞かれたという知らせが届きました。記録を見比べて、どの約束が破られたか確かめてください。",
+  lesson:"システムの安全を守るには、内容を知られない機密性、正しい内容と動きを守る完全性、必要な時に使える可用性を考えます。ウイルスなど許可のない処理は動き方を調べ、受付を使えなくする妨害や、内容を書き換えずに見る盗聴とは分けて扱います。",
+  scenarios:[
+   {...scenario("道具の変更の記録から、ウイルスの特徴に合うものはどれですか？",workshopThreeWaysAServiceCanFailTrials.programs.choices,[workshopThreeWaysAServiceCanFailTrials.programs.answer],"別の道具を使って広がるか、何をすると見せかけたかを比べます。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-programs"},
+   {...scenario("受付の枠が埋まり、正しい依頼が届きません。何を守る必要がありますか？",workshopThreeWaysAServiceCanFailTrials.load.choices,[workshopThreeWaysAServiceCanFailTrials.load.answer],"利用する人の権限と、処理できる枠は別です。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-load"},
+   {...scenario("途中で手紙を見られましたが、内容は変わりません。何が問題ですか？",workshopThreeWaysAServiceCanFailTrials.messages.choices,[workshopThreeWaysAServiceCanFailTrials.messages.answer],"読む人が変わることと、届く内容が変わることを分けます。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-messages"},
+   {...scenario("工房の三つの問題で、それぞれどの約束が破れましたか？",workshopThreeWaysAServiceCanFailTrials.triad.choices,[workshopThreeWaysAServiceCanFailTrials.triad.answer],"内容、使えること、知る人の範囲を照合します。"),operationTrial:"fpl-workshop-three-ways-a-service-can-fail-triad"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
