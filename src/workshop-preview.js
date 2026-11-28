@@ -1,3 +1,4 @@
+import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
 import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
@@ -5511,6 +5512,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-divide":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"同じ形の小さな問題を二つ解く",success:"二つの整列済みの組を用意できました。",run:divideAndConquerMerge.divide.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"小さい答えを規則にそって合わせる",success:"二つから一つの整列した列にできました。",run:divideAndConquerMerge.combine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape":{button:'workshop-sort-two-small-piles-before-joining-the-whole-row-trial',label:"縮小する場合と複数の答えを合わせる場合を分ける",success:"分け方と費用を考えられました。",run:divideAndConquerMerge.shape.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-remainder":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"余りの大きさだけ次の問題を小さくする",success:"問いを小さくできました。",run:euclidVariableDecrease.remainder.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-preserve":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"縮小後も保つ約数を確認する",success:"同じ共通の区切りを探せることが分かりました。",run:euclidVariableDecrease.preserve.run,draw:drawNoticeLogicTable},
  "fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-stop":{button:'workshop-shorten-the-next-measuring-question-by-using-the-remainder-trial',label:"終わる条件と答えを区別する",success:"共通の長さ14を得られました。",run:euclidVariableDecrease.stop.run,draw:drawNoticeLogicTable},

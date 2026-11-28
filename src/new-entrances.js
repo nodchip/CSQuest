@@ -1,3 +1,4 @@
+import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
 import {euclidVariableDecrease} from "./workshop-shorten-the-next-measuring-question-by-using-the-remainder.js";
 import {decreaseByConstantOrFactor} from "./workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step.js";
 import {exhaustiveCargoSelection} from "./workshop-check-every-cargo-combination-that-fits-the-cart.js";
@@ -8874,6 +8875,15 @@ export const newEntrances={
    {...scenario("112と42から、次はどの組を調べますか？",euclidVariableDecrease.remainder.choices,[euclidVariableDecrease.remainder.answer],"112を42で割った余り28を使います。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-remainder"},
    {...scenario("42と28で、元と同じ共通の長さを調べられるのはなぜですか？",euclidVariableDecrease.preserve.choices,[euclidVariableDecrease.preserve.answer],"112は42二本と余り28です。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-preserve"},
    {...scenario("最後の余りが0です。答えはいくつですか？",euclidVariableDecrease.stop.choices,[euclidVariableDecrease.stop.answer],"0は止まる条件です。"),operationTrial:"fpl-workshop-shorten-the-next-measuring-question-by-using-the-remainder-stop"},
+  ]},
+ 'workshop-sort-two-small-piles-before-joining-the-whole-row':{region:'workshop',title:"二つの小さい列を並べ、全体を一つにできました",goal:"問題を分け、必要な小さな答えを合わせて全体を求めよう。",person:'lira',
+  endingAlt:"二つの整列した荷札の束を工房の係が先頭から確認し、一つの列に併合している。",
+  intro:"札を八枚、番号順に整えます。左右の組を小さくしてから、二つの答えで全体を作りましょう。",
+  lesson:"分割統治では、問題を複数の小さな問題に分け、解いた結果を合わせます。併合する整列では、両方の整列が必要です。片側だけを使う探索とは、分けた後に解く仕事の数が違います。合わせる操作も含めて費用を考えます。",
+  scenarios:[
+   {...scenario("八枚を左右に分けた後、どこを整列しますか？",divideAndConquerMerge.divide.choices,[divideAndConquerMerge.divide.answer],"全体に必要な値がどこにあるか考えます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-divide"},
+   {...scenario("二つの整列した組をどう合わせますか？",divideAndConquerMerge.combine.choices,[divideAndConquerMerge.combine.answer],"二つの先頭より小さい値はない条件を使います。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-combine"},
+   {...scenario("片側を使う探索と、両側を使う整列をどう比べますか？",divideAndConquerMerge.shape.choices,[divideAndConquerMerge.shape.answer],"分けた後に結果がいくつ要るかを見ます。"),operationTrial:"fpl-workshop-sort-two-small-piles-before-joining-the-whole-row-shape"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
