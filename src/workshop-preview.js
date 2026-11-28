@@ -1,3 +1,4 @@
+import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
 import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
 import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
@@ -6200,6 +6201,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-observe":{button:'workshop-find-and-retest-usability-problems-in-an-original-lantern-game-trial',label:"この判断を試す",success:"見える状態と途中で戻れるかは、それぞれ別の判断基準です。",run:runGameUsabilityReview.observe.run,reference:runGameUsabilityReview.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-review":{button:'workshop-find-and-retest-usability-problems-in-an-original-lantern-game-trial',label:"この判断を試す",success:"観点を用いた評価で問題の候補を探し、実際の用事で改善と進行を確かめます。",run:runGameUsabilityReview.review.run,reference:runGameUsabilityReview.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-observe":{button:'workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-trial',label:"この判断を試す",success:"表示の条件、商用利用の許諾、法定の例外は別に確かめます。",run:compareGameReuseLicenses.observe.run,reference:compareGameReuseLicenses.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review":{button:'workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-trial',label:"この判断を試す",success:"ソフトの利用、改変と配布で関わる条件を区別し、組み合わせの条件を判断します。",run:compareGameReuseLicenses.review.run,reference:compareGameReuseLicenses.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-rights-and-provenance-of-original-game-stage-assets-observe":{button:'workshop-check-the-rights-and-provenance-of-original-game-stage-assets-trial',label:"この判断を試す",success:"素材を入手したことと、必要な使い方を許可されたことを分けます。",run:checkGameAssetOwnership.observe.run,reference:checkGameAssetOwnership.observe.reference,draw:drawNoticeLogicTable},

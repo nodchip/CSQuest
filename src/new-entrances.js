@@ -1,3 +1,4 @@
+import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
 import {compareGameReuseLicenses} from "./workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries.js";
 import {checkGameAssetOwnership} from "./workshop-check-the-rights-and-provenance-of-original-game-stage-assets.js";
 import {evaluateFairWebOffers} from "./workshop-separate-paid-offers-from-route-controls-and-make-rewards-optional.js";
@@ -15360,6 +15361,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("CC BYの旧港の絵と、CC BY-NCの北の絵があります。販売する作品に使うならどちらをどう確かめますか？",compareGameReuseLicenses.observe.choices,[compareGameReuseLicenses.observe.answer],"絵を販売する作品に使う"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-observe"},
    {...scenario("改変したライブラリーを作品に組み込んで実行形を配布する場合、どこを比べますか？",compareGameReuseLicenses.review.choices,[compareGameReuseLicenses.review.answer],"二つのライセンスの着目点"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review"},
+  ]},
+ 'workshop-find-and-retest-usability-problems-in-an-original-lantern-game':{region:'workshop',title:"灯りの遊びで、いま何が起きて次に何をできるか確かめよう",goal:"用事、起きた問題、直したこと、同じ用事での再試験を対応させます。",person:'lira',
+  endingAlt:"試作を遊んだ人は、灯りがついたのか分からず同じ操作を繰り返しました。やめたいときに、どこから戻るかも見つけられませんでした。",
+  intro:"試作を遊んだ人は、灯りがついたのか分からず同じ操作を繰り返しました。やめたいときに、どこから戻るかも見つけられませんでした。",
+  lesson:"ゲームの使いやすさは、状態の見え方、自分で戻れるかなどの観点から問題を探します。直したあと、同じ用事を別の人がたどれるかを確かめます。",
+  scenarios:[
+   {...scenario("灯りの操作が終わって分からないことと、戻る操作を見つけられないことは、それぞれどんな問題ですか？",runGameUsabilityReview.observe.choices,[runGameUsabilityReview.observe.answer],"評価の観点"),operationTrial:"fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-observe"},
+   {...scenario("残り手数の表示と、遊びから戻る操作を加えました。どの試験を行いますか？",runGameUsabilityReview.review.choices,[runGameUsabilityReview.review.answer],"修正後の試験"),operationTrial:"fpl-workshop-find-and-retest-usability-problems-in-an-original-lantern-game-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
