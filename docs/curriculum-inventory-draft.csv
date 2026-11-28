@@ -3096,7 +3096,7 @@ SE-Validation:学習成果:Non-core:29,SE,SE-Validation,学習成果,Non-core,29
 SE-Validation:学習成果:Non-core:30,SE,SE-Validation,学習成果,Non-core,30,非同期・並列・並行コードの試験計画を作成,ゲーム内の代替評価を検証済み,２メッセージの状態と入力を固定し、６ケースと期待・未実施を選ぶ,coverage-se-validation.md,110,原典照合結果は監査記録参照
 SE-Validation:学習成果:Non-core:31,SE,SE-Validation,学習成果,Non-core,31,非コード成果物の検証手法を説明,ゲーム内の代替評価を検証済み,文書・教材の照合、使う人の作業、版の再確認を分類,coverage-se-validation.md,111,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:1,SEC,SEC-Coding,トピック,CS Core,1,よくある脆弱性と弱点,検証済み,権限、表示、数量の所見から原因・境界・守る条件を区別する,coverage-sec-coding.md,9,原典照合結果は監査記録参照
-SEC-Coding:トピック:CS Core:2,SEC,SEC-Coding,トピック,CS Core,2,SQL 等へのインジェクション,部分,82で連結と値のパラメータ化を比較。別の文脈や実アプリは未評価。,coverage-sec-coding.md,10,原典照合結果は監査記録参照
+SEC-Coding:トピック:CS Core:2,SEC,SEC-Coding,トピック,CS Core,2,SQL 等へのインジェクション,検証済み,クエリーの構造と値の境界を見て、パラメーターと構造に使う許可リストを選ぶ,coverage-sec-coding.md,10,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:3,SEC,SEC-Coding,トピック,CS Core,3,XSS と緩和,部分,528で HTML 解釈と文字表示、1136でリンク先の URL 解析と許可方針を比較。他の属性・文脈や実アプリは未評価。,coverage-sec-coding.md,11,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:4,SEC,SEC-Coding,トピック,CS Core,4,入力検証とサニタイズ,部分,524で画面側と受信側の範囲検査を比較。一般の処理・サニタイズは未評価。,coverage-sec-coding.md,12,原典照合結果は監査記録参照
 SEC-Coding:トピック:CS Core:5,SEC,SEC-Coding,トピック,CS Core,5,型安全と言語,部分,1013で C11・Java・安全な Rust の配列境界、参照寿命と並行書込みを固定例で比較。実プログラム全般は未評価。,coverage-sec-coding.md,13,原典照合結果は監査記録参照
@@ -3118,7 +3118,7 @@ SEC-Coding:学習成果:CS Core:3,SEC,SEC-Coding,学習成果,CS Core,3,言語�
 SEC-Coding:学習成果:CS Core:4,SEC,SEC-Coding,学習成果,CS Core,4,型安全言語への書換え,部分,1134で旧式の読取りと安全な取得・失敗処理を比較し、仕様に合う方法を選ぶ。実コードの書換えは評価しない。,coverage-sec-coding.md,34,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:5,SEC,SEC-Coding,学習成果,CS Core,5,領域外書込みを評価・修正,部分,578で計算前の範囲検査を選ぶ。実プログラムの評価・修正は未評価。,coverage-sec-coding.md,35,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:6,SEC,SEC-Coding,学習成果,CS Core,6,競合を評価し悪用を防ぐ,部分,818で版を再確認する固定模型。実プログラムの評価・修正は未評価。,coverage-sec-coding.md,36,原典照合結果は監査記録参照
-SEC-Coding:学習成果:CS Core:7,SEC,SEC-Coding,学習成果,CS Core,7,SQL インジェクションを評価・防止,部分,82の固定例。実アプリ全般の評価・修正は未評価。,coverage-sec-coding.md,37,原典照合結果は監査記録参照
+SEC-Coding:学習成果:CS Core:7,SEC,SEC-Coding,学習成果,CS Core,7,SQL インジェクションを評価・防止,ゲーム内の代替評価を検証済み,SQLite のプリペアド文で、アポストロフィを含む通常名が一致し、他の行や件数が変わらない結果を照合,coverage-sec-coding.md,37,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:8,SEC,SEC-Coding,学習成果,CS Core,8,XSS を評価・防止,部分,528の固定表示模型。実サイト全般の評価・修正は未評価。,coverage-sec-coding.md,38,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:9,SEC,SEC-Coding,学習成果,KA Core,9,マルウェアの種類を説明,部分,985で３種類の固定模型の特徴を比較。実物や自由な説明は評価しない。,coverage-sec-coding.md,39,原典照合結果は監査記録参照
 SEC-Coding:学習成果:KA Core:10,SEC,SEC-Coding,学習成果,KA Core,10,入力処理の誤りを検査するプログラムを構築,部分,349・657で限定された入力・検査を操作。全誤りの検査やプログラム作成は未評価。,coverage-sec-coding.md,40,原典照合結果は監査記録参照

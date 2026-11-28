@@ -1,3 +1,4 @@
+import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
 import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
 import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
 import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
@@ -6041,6 +6042,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-observe":{button:'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-trial',label:"この判断を試す",success:"値を別に渡して命令の構造を固定します。入力の長さは別の検査です。",run:parameterizedDockLookup.observe.run,reference:parameterizedDockLookup.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-review":{button:'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-trial',label:"この判断を試す",success:"値のパラメーターと文の構造は別です。構造を変える場合は許可された選択肢へ対応づけます。",run:parameterizedDockLookup.review.run,reference:parameterizedDockLookup.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-observe":{button:'workshop-classify-three-code-review-findings-by-their-defensive-fix-trial',label:"この判断を試す",success:"変更を受ける側が最新の権限を確認します。表示や計算の修正とは作用する境界が違います。",run:defensiveReviewFindings.observe.run,reference:defensiveReviewFindings.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-review":{button:'workshop-classify-three-code-review-findings-by-their-defensive-fix-trial',label:"この判断を試す",success:"弱点を直す場所ごとに、許可・拒否の結果と状態を確認します。",run:defensiveReviewFindings.review.run,reference:defensiveReviewFindings.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-observe":{button:'workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data-trial',label:"この判断を試す",success:"接続がなくても役割を保ち、必要とする住民への影響を考えます。",run:localLanternAndIotRecords.observe.run,reference:localLanternAndIotRecords.observe.reference,draw:drawNoticeLogicTable},

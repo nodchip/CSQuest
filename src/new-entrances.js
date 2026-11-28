@@ -1,3 +1,4 @@
+import {parameterizedDockLookup} from "./workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed.js";
 import {defensiveReviewFindings} from "./workshop-classify-three-code-review-findings-by-their-defensive-fix.js";
 import {localLanternAndIotRecords} from "./workshop-keep-a-public-lantern-working-locally-with-limited-sensor-data.js";
 import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
@@ -13923,6 +13924,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("担当を外れた係が古い権限で日程を変えられる、という所見はどんな原因ですか？",defensiveReviewFindings.observe.choices,[defensiveReviewFindings.observe.answer],"点検の所見"),operationTrial:"fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-observe"},
    {...scenario("残り二つの修理の結果はどう確かめますか？",defensiveReviewFindings.review.choices,[defensiveReviewFindings.review.answer],"期待する振る舞い"),operationTrial:"fpl-workshop-classify-three-code-review-findings-by-their-defensive-fix-review"},
+  ]},
+ 'workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed':{region:'workshop',title:"波止場の名前を検索の命令と分けて扱おう",goal:"問い合わせの構造を固定し、名前を値として渡す処理を照合します。",person:'lira',
+  endingAlt:"港には「L’Anse」のように区切りに見える記号を含む波止場があります。係は、名前をそのまま探せて、検索の決まりが変わらない作り方を選びます。",
+  intro:"港には「L’Anse」のように区切りに見える記号を含む波止場があります。係は、名前をそのまま探せて、検索の決まりが変わらない作り方を選びます。",
+  lesson:"SQL インジェクションの防止では、問い合わせの構造と、名前などの値を分けます。並べる列のような構造を変える箇所は、決めておいた選択肢から選びます。",
+  scenarios:[
+   {...scenario("検索時に、名前の記号が命令の記号と混ざらない設計はどれですか？",parameterizedDockLookup.observe.choices,[parameterizedDockLookup.observe.answer],"名前を受け取る境界"),operationTrial:"fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-observe"},
+   {...scenario("結果を並べる列も変更できるようにするときはどうしますか？",parameterizedDockLookup.review.choices,[parameterizedDockLookup.review.answer],"実行の照合と新しい設定"),operationTrial:"fpl-workshop-retrieve-dock-names-as-parameters-and-keep-the-query-structure-fixed-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
