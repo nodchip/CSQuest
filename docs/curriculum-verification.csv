@@ -1485,3 +1485,5 @@ SF-Evaluation:topic:cs-core:1,workshop-measures-that-answer-the-question,docs/wo
 SF-Evaluation:outcome:cs-core:2,workshop-measures-that-answer-the-question,docs/workshop-measures-that-answer-the-question-audit.md,tests/workshop-measures-that-answer-the-question.test.js,docs/workshop-measures-that-answer-the-question-audit.md
 SF-Evaluation:topic:cs-core:2,workshop-benchmarks-from-guild-orders,docs/workshop-benchmarks-from-guild-orders-audit.md,tests/workshop-benchmarks-from-guild-orders.test.js,docs/workshop-benchmarks-from-guild-orders-audit.md
 SF-Evaluation:outcome:cs-core:3,workshop-benchmarks-from-guild-orders,docs/workshop-benchmarks-from-guild-orders-audit.md,tests/workshop-benchmarks-from-guild-orders.test.js,docs/workshop-benchmarks-from-guild-orders-audit.md
+SF-Evaluation:topic:cs-core:3,workshop-follow-the-cycles,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,docs/workshop-follow-the-cycles-audit.md
+SF-Evaluation:outcome:cs-core:1,workshop-follow-the-cycles,docs/workshop-follow-the-cycles-audit.md,tests/workshop-follow-the-cycles.test.js,docs/workshop-follow-the-cycles-audit.md

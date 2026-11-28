@@ -1,3 +1,4 @@
+import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
@@ -5221,6 +5222,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-the-cycles-types":{button:'workshop-follow-the-cycles-trial',label:"命令の内訳を変えて時間を比べる",success:"同じ命令数でもかかる時間が違うことを確かめました。",run:workshopFollowTheCyclesTrials.types.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-cycles-count":{button:'workshop-follow-the-cycles-trial',label:"命令数と平均周期から時間を求める",success:"増えた値と減った値を合わせて比べられました。",run:workshopFollowTheCyclesTrials.count.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-cycles-memory":{button:'workshop-follow-the-cycles-trial',label:"二種類の記憶への待ちを数える",success:"待ちを減らすとCPIが変わると分かりました。",run:workshopFollowTheCyclesTrials.memory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-cycles-changes":{button:'workshop-follow-the-cycles-trial',label:"命令、工程、記憶の効果を比べる",success:"装置の組み方を全体の時間へ結びつけました。",run:workshopFollowTheCyclesTrials.changes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-totals":{button:'workshop-benchmarks-from-guild-orders-trial',label:"二つの日の注文の構成で時間を比べる",success:"試験が代表する負荷を選べました。",run:workshopBenchmarksFromGuildOrdersTrials.totals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-planning":{button:'workshop-benchmarks-from-guild-orders-trial',label:"公平に比べる測定の条件を選ぶ",success:"測る前の条件を決めました。",run:workshopBenchmarksFromGuildOrdersTrials.planning.run,draw:drawNoticeLogicTable},
  "fpl-workshop-benchmarks-from-guild-orders-measure":{button:'workshop-benchmarks-from-guild-orders-trial',label:"この端末で二つの探索を測る",success:"実測値と照合した結果を受け取りました。",run:workshopBenchmarksFromGuildOrdersTrials.measure.run,draw:drawNoticeLogicTable},

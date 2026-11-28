@@ -1,3 +1,4 @@
+import {workshopFollowTheCyclesTrials} from "./workshop-follow-the-cycles.js";
 import {workshopBenchmarksFromGuildOrdersTrials} from "./workshop-benchmarks-from-guild-orders.js";
 import {workshopMeasuresThatAnswerTheQuestionTrials} from "./workshop-measures-that-answer-the-question.js";
 import {workshopWhichCopyShouldWeReadTrials} from "./workshop-which-copy-should-we-read.js";
@@ -5800,6 +5801,16 @@ export const newEntrances={
    {...scenario("結果を比べる前に、二つの装置の試験で何をそろえますか？",workshopBenchmarksFromGuildOrdersTrials.planning.choices,[workshopBenchmarksFromGuildOrdersTrials.planning.answer],"違ってよいのは今回比べる方法です。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-planning"},
    {...scenario("同じ棚で、二つの探し方を実際に測るには？",workshopBenchmarksFromGuildOrdersTrials.measure.choices,[workshopBenchmarksFromGuildOrdersTrials.measure.answer],"入力と結果を確認し、どちらを先に実行するかも考えます。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-measure"},
    {...scenario("ここで測った時間から、工房のどんな仕事まで判断できますか？",workshopBenchmarksFromGuildOrdersTrials.interpretation.choices,[workshopBenchmarksFromGuildOrdersTrials.interpretation.answer],"時計で測った区間と、そこで使った入力を確認します。"),operationTrial:"fpl-workshop-benchmarks-from-guild-orders-interpretation"},
+  ]},
+ 'workshop-follow-the-cycles':{region:'workshop',title:"命令ごとの時計を数え、装置を組み直す",goal:"実行する命令の数、一命令の平均の周期、クロックから時間を求めよう。",person:'lira',
+  endingAlt:"工房の仲間が、同じ仕事をする二つの機関とその時計の回転を見比べる。",
+  intro:"装置のクロックを速くしたのに、思ったほど仕事が早く終わりません。組み方を変えた機関は、命令の種類ごとにかける周期が違います。実行した命令、記憶を待つ周期、時計の速さに分けて比べてください。",
+  lesson:"実行時間は、実行命令数に一命令あたりの平均周期（CPI）をかけて、クロック周波数で割ったものです。命令セットは命令の個数や種類、パイプラインは待つ周期、記憶装置はミスで増える待ちに影響します。同じ仕事の総時間で設計を比べます。",
+  scenarios:[
+   {...scenario("計算の多いPと、記録の多いQに、どちらの装置が向いていますか？",workshopFollowTheCyclesTrials.types.choices,[workshopFollowTheCyclesTrials.types.answer],"命令を種類ごとに数え、何周期が必要か見ます。"),operationTrial:"fpl-workshop-follow-the-cycles-types"},
+   {...scenario("命令を減らす方法では、平均CPIが高くなりました。全体は遅くなりますか？",workshopFollowTheCyclesTrials.count.choices,[workshopFollowTheCyclesTrials.count.answer],"命令数に平均周期をかけ、1秒あたりの周期数で割ります。"),operationTrial:"fpl-workshop-follow-the-cycles-count"},
+   {...scenario("命令を読む待ちと、データを読む待ちを含めると何周期ですか？",workshopFollowTheCyclesTrials.memory.choices,[workshopFollowTheCyclesTrials.memory.answer],"基本周期に一回ずつの待ちを足します。"),operationTrial:"fpl-workshop-follow-the-cycles-memory"},
+   {...scenario("装置の構成を変えた効果は、それぞれどの数で確認しますか？",workshopFollowTheCyclesTrials.changes.choices,[workshopFollowTheCyclesTrials.changes.answer],"変えたところから、全体の時間をどう確かめるか考えます。"),operationTrial:"fpl-workshop-follow-the-cycles-changes"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
