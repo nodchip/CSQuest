@@ -1,3 +1,4 @@
+import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
 import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
@@ -5744,6 +5745,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-reprojection":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"画面上では左へ移ります。動く量は焦点距離と移動量の積を奥行きで割るので、それぞれ1画素と0.5画素です。",run:reprojectExistingViews.reprojection.run,reference:reprojectExistingViews.reprojection.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-holes":{button:'workshop-synthesize-a-view-and-mark-places-absent-from-both-images-trial',label:"この判断を試す",success:"別の視点の画像があれば、抜けた部分を補えます。どこからも見えない領域は推定するか、追加の画像が必要です。",run:reprojectExistingViews.holes.run,reference:reprojectExistingViews.holes.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-wax":{button:'workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-trial',label:"この判断を試す",success:"光は材質の中で方向を変え、別の場所から出られます。内部の散乱と吸収で広がり方や色が変わります。",run:waxAreaLight.wax.run,reference:waxAreaLight.wax.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-areaLight":{button:'workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-trial',label:"この判断を試す",success:"同じ重みなら、見える三つの寄与を足して4で割ります。点光源との差を、見える面の割合で説明できます。",run:waxAreaLight.areaLight.run,reference:waxAreaLight.areaLight.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-phong":{button:'workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament-trial',label:"この判断を試す",success:"0.5 を二乗します。この係数に光の強さと鏡面反射の係数を掛けるモデルです。",run:glassRayBranches.phong.run,reference:glassRayBranches.phong.reference,draw:drawNoticeLogicTable},

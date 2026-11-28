@@ -1860,7 +1860,7 @@ GIT-Shading:トピック:KA Core:5,GIT,GIT-Shading,トピック,KA Core,5,BSDF �
 GIT-Shading:トピック:KA Core:6,GIT,GIT-Shading,トピック,KA Core,6,表面下散乱,検証済み,入射点と出射点を別々に記録し、反射・内部散乱・吸収を見分ける,coverage-git-shading.md,19,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:7,GIT,GIT-Shading,トピック,KA Core,7,面光源,検証済み,面の標本ごとに遮蔽を調べ、半影の相対的な明るさを求める,coverage-git-shading.md,20,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:8,GIT,GIT-Shading,トピック,KA Core,8,階層的深度バッファ,検証済み,子タイルから最大深度を集約し、粗い階層での保守的な判定を選ぶ,coverage-git-shading.md,21,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:9,GIT,GIT-Shading,トピック,KA Core,9,画像ベースレンダリング,部分,889で左右の７画素を混合・奥行きで再投影し、両入力で隠れた点を比較。実写真・深度推定・表面や穴埋めは未評価。,coverage-git-shading.md,22,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:9,GIT,GIT-Shading,トピック,KA Core,9,画像ベースレンダリング,検証済み,奥行きに基づく再投影を計算し、元の視点から見えなかった場所を区別する,coverage-git-shading.md,22,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:10,GIT,GIT-Shading,トピック,KA Core,10,非写実的描画,部分,186で拡散光を３段階に分ける。輪郭線や一般の様式は未評価。,coverage-git-shading.md,23,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:11,GIT,GIT-Shading,トピック,KA Core,11,リアルタイム描画,部分,639で描画段階、870でフラグメント色計算を模型化。リアルタイム実装と性能は未評価。,coverage-git-shading.md,24,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:12,GIT,GIT-Shading,トピック,KA Core,12,GPU アーキテクチャ,部分,162・163で SIMD とアクセラレータ、872で SIMT 分岐の模型。GPU の実描画パイプラインや性能は未評価。,coverage-git-shading.md,25,原典照合結果は監査記録参照

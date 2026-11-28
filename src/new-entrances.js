@@ -1,3 +1,4 @@
+import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
 import {glassRayBranches} from "./workshop-follow-reflected-and-refracted-rays-through-a-glass-ornament.js";
 import {depthTileOcclusion} from "./workshop-skip-only-objects-hidden-by-every-depth-in-a-tile.js";
@@ -11226,6 +11227,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("入口から離れた場所に出る光はどれですか？",waxAreaLight.wax.choices,[waxAreaLight.wax.answer],"ろうの花に入る光の経路"),operationTrial:"fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-wax"},
    {...scenario("四つの標本のうち三つが見える場所の明るさは、全部見えるときの何割ですか？",waxAreaLight.areaLight.choices,[waxAreaLight.areaLight.answer],"面光源上の四つの同じ重みの標本"),operationTrial:"fpl-workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow-areaLight"},
+  ]},
+ 'workshop-synthesize-a-view-and-mark-places-absent-from-both-images':{region:'workshop',title:"二枚の絵から橋を別の場所で眺めよう",goal:"視点の移動に合わせて絵の位置を移し、どちらの絵にも写らなかった場所を見分けます。",person:'lira',
+  endingAlt:"工房に並んだ二枚の橋の絵は、手前の欄干が少しずれている",
+  intro:"橋の展示には二か所から描いた絵があります。ミナは間の場所に立ったときに何が見えるか、元の絵を使って示します。",
+  lesson:"画像ベースレンダリングは観測済みの画像を使って新しい視点の見え方を作る方法です。奥行きがあれば画素を新しい画面に投影し直せます。複数の面が同じ画素に集まるなら、手前の面を確認します。物陰から現れる場所は別の画像で補えることもあり、どの画像にも写らない場所は推定の範囲です。",
+  scenarios:[
+   {...scenario("新しい視点では欄干と石壁の画面上の位置はどう変わりますか？",reprojectExistingViews.reprojection.choices,[reprojectExistingViews.reprojection.answer],"平行な二つのカメラ。右へ 1 単位移動"),operationTrial:"fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-reprojection"},
+   {...scenario("二枚の元絵で見える場所を比べます。どこまで補えますか？",reprojectExistingViews.holes.choices,[reprojectExistingViews.holes.answer],"新しい視点で見える石壁の二つの部分"),operationTrial:"fpl-workshop-synthesize-a-view-and-mark-places-absent-from-both-images-holes"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
