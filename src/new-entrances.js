@@ -1,3 +1,4 @@
+import {WorkshopRayAndRasterMethods} from "./workshop-find-the-first-ray-hit-and-compare-rendering-directions.js";
 import {WorkshopBufferShaderPipeline} from "./workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model.js";
 import {WorkshopRenderingEquation} from "./workshop-add-emission-and-two-reflected-light-directions.js";
 import {WorkshopRadiometryTransport} from "./workshop-trace-light-through-emission-reflection-and-scattering.js";
@@ -11017,6 +11018,15 @@ export const newEntrances={
    {...scenario("形が画面に映るまで、どんな順で処理しますか？",WorkshopBufferShaderPipeline.pipeline.choices,[WorkshopBufferShaderPipeline.pipeline.answer],"３次元の形が画面の点になるまで"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-pipeline"},
    {...scenario("この立方体の描画には何を用意しますか？",WorkshopBufferShaderPipeline.assets.choices,[WorkshopBufferShaderPipeline.assets.answer],"立方体の描画に渡す物を用意する"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-assets"},
    {...scenario("向きや深さを変えたら、何を渡し直しますか？",WorkshopBufferShaderPipeline.live.choices,[WorkshopBufferShaderPipeline.live.answer],"模型を回したときに、情報を再利用する"),operationTrial:"fpl-workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model-live"},
+  ]},
+ 'workshop-find-the-first-ray-hit-and-compare-rendering-directions':{region:'workshop',title:"見る側と光の側からたどる描画を比べた",goal:"見える最初の面を決め、出発する側と、複数の描画法の使い分けを選んでください。",person:'lira',
+  endingAlt:"重なった二つの面と、その向こうの光の道を別々にたどる工房の画家",
+  intro:"工房では、重なった面のうちどちらが見えるかを調べます。さらに、反射した光をどこから追うとよいか考えます。",
+  lesson:"レイトレーシングは、視線が最初に当たる面や光が届く経路を調べます。描画法によって画面の点を探す順や反射の扱いが違い、必要な表現と負担を比較できます。",
+  scenarios:[
+   {...scenario("視線の前にある、最初に見える面はどれですか？",WorkshopRayAndRasterMethods.hit.choices,[WorkshopRayAndRasterMethods.hit.answer],"同じ画面の点に二つの面が重なる"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-hit"},
+   {...scenario("光の側と、見ている側では何から追いますか？",WorkshopRayAndRasterMethods.directions.choices,[WorkshopRayAndRasterMethods.directions.answer],"光が出る側から追う方法と、見る側から追う方法"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-directions"},
+   {...scenario("三つの描画方法は、どんな図に向きますか？",WorkshopRayAndRasterMethods.methods.choices,[WorkshopRayAndRasterMethods.methods.answer],"遮蔽や反射のある図で方法を選ぶ"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-methods"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
