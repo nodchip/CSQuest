@@ -801,7 +801,7 @@ AR-IO:学習成果:CS Core:1,AR,AR-IO,学習成果,CS Core,1,割込み制御図�
 AR-IO:学習成果:CS Core:2,AR,AR-IO,学習成果,CS Core,2,コンピュータ内の各種バスを列挙,部分,1021でアドレス・データ・制御の役割、1022で I²C・USB・PCIe の固定接続例を区別。各規格の一般的な構成や自由な列挙は未評価。,coverage-ar-io.md,26,原典照合結果は監査記録参照
 AR-IO:学習成果:CS Core:3,AR,AR-IO,学習成果,CS Core,3,磁気ディスクと SSD の利点を比較,部分,749 は位置決め費用の固定例。容量、価格、耐久性や実測は未評価。,coverage-ar-io.md,27,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:1,AR,AR-Logic,トピック,KA Core,1,組合せ論理・順序論理と FPGA,部分,06・37で組合せ回路、265〜267で記憶とカウンター、923で設定可能な LUT の固定模型を操作。実 FPGA と一般の回路比較は未評価。,coverage-ar-logic.md,9,原典照合結果は監査記録参照・親子重複候補
-AR-Logic:トピック:KA Core:1a,AR,AR-Logic,トピック,KA Core,1a,基本的な組合せ回路,部分,06で論理回路、37で加算器を操作。一般の回路設計は未評価。,coverage-ar-logic.md,10,原典照合結果は監査記録参照
+AR-Logic:トピック:KA Core:1a,AR,AR-Logic,トピック,KA Core,1a,基本的な組合せ回路,検証済み,加算、選択、復号と二つのFPGA型ルックアップ表について、今の入力から出力を決め、全入力を照合する。,coverage-ar-logic.md,10,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:1b,AR,AR-Logic,トピック,KA Core,1b,順序論理の基本要素,部分,265〜267でフリップフロップ、シフトと同期カウンターを操作。実回路や一般の設計は未評価。,coverage-ar-logic.md,11,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:2,AR,AR-Logic,トピック,KA Core,2,設計支援ツール,部分,929で論理試験・合成・配置配線・検査の固定された流れを操作。実際の設計ツールは実行しない。,coverage-ar-logic.md,12,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:3,AR,AR-Logic,トピック,KA Core,3,高位合成,部分,925で２乗算と加算の依存関係を、乗算器１台・２台の固定模型で割り当てる。実ツールや一般の合成は未評価。,coverage-ar-logic.md,13,原典照合結果は監査記録参照・親子重複候補

@@ -7,7 +7,7 @@
 | 番号 | 区分 | 要約 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
 | 1 | KA Core | 組合せ論理・順序論理と FPGA | 部分 | 06・37で組合せ回路、265〜267で記憶とカウンター、923で設定可能な LUT の固定模型を操作。実 FPGA と一般の回路比較は未評価。 |
-| 1a | KA Core | 基本的な組合せ回路 | 部分 | 06で論理回路、37で加算器を操作。一般の回路設計は未評価。 |
+| 1a | KA Core | 基本的な組合せ回路 | 検証済み | 加算、選択、復号と二つのFPGA型ルックアップ表について、今の入力から出力を決め、全入力を照合する。 |
 | 1b | KA Core | 順序論理の基本要素 | 部分 | 265〜267でフリップフロップ、シフトと同期カウンターを操作。実回路や一般の設計は未評価。 |
 | 2 | KA Core | 設計支援ツール | 部分 | 929で論理試験・合成・配置配線・検査の固定された流れを操作。実際の設計ツールは実行しない。 |
 | 3 | KA Core | 高位合成 | 部分 | 925で２乗算と加算の依存関係を、乗算器１台・２台の固定模型で割り当てる。実ツールや一般の合成は未評価。 |
@@ -46,3 +46,5 @@
 依頼929は [OpenLane の回路設計フロー](https://openlane2.readthedocs.io/en/dev/getting_started/newcomers/index.html)を参考に、固定の論理試験・合成・配置・配線と架空の面積・遅延を比較する。実ツール、SoC 全体、物理検証や製造可能性を検証しない。
 
 依頼363の追加記録は [Computer History Museum の ENIAC](https://www.computerhistory.org/tdih/may/17/)、[IBM System/360](https://www.ibm.com/history/system-360)、[Intel 386](https://timeline.intel.com/1985/raising-the-bar-with-the-386)、[Barroso・Hölzle の倉庫規模計算機](https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines/)を参照。真空管、互換性を持つ大型機群、高集積プロセッサー、多数の計算機の協調を４例で区別する。唯一の発展経路や歴史全体ではなく、自由な論述は評価しない。`tests/computing-history.test.js` は順序・誤答・旧記録を検査する。
+
+操作、検証、評価の範囲は[今届いた信号から、計算台の灯りをつける](workshop-build-a-circuit-that-follows-the-inputs-audit.md)を参照。

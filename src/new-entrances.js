@@ -1,3 +1,4 @@
+import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
 import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
@@ -6802,6 +6803,16 @@ export const newEntrances={
    {...scenario("道具を移すとき、どんな仕事や記録に古い土台が必要ですか？",workshopMoveBeforeTheOldSupportEndsTrials.dependencies.choices,[workshopMoveBeforeTheOldSupportEndsTrials.dependencies.answer],"アプリだけでなく、記録、装置、他の工房とのやり取りも調べます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-dependencies"},
    {...scenario("仕事を止めずに新しい環境へ移すには、どんな順で確かめますか？",workshopMoveBeforeTheOldSupportEndsTrials.move.choices,[workshopMoveBeforeTheOldSupportEndsTrials.move.answer],"写しと、実際の仕事を試した結果を見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-move"},
    {...scenario("記録を保存するときや、使っている状況を調べる機能はどんな情報を扱いますか？",workshopMoveBeforeTheOldSupportEndsTrials.privacy.choices,[workshopMoveBeforeTheOldSupportEndsTrials.privacy.answer],"診断、広告、クラウドの機能を一つずつ見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-privacy"},
+  ]},
+ 'workshop-build-a-circuit-that-follows-the-inputs':{region:'workshop',title:"今届いた信号から、計算台の灯りをつける",goal:"組合せ回路を選び、八種類の入力で一桁の計算を照合しよう。",person:'lira',
+  endingAlt:"工房の職人が小さな三つの取っ手を操作し、計算台の二つの灯りを確認している。",
+  intro:"工房で、二つの数字と前の桁から届く繰上がりを、一桁ずつ足すことになりました。入力を変えたら二つの灯りがどう変わるかを調べましょう。",
+  lesson:"組合せ回路の出力は今の入力から決まります。入力の一つを選ぶ回路、番号で出力を決める回路、足し算を行う回路があります。FPGAでは、小さなルックアップ表と配線を設定して、必要な組合せを作れます。",
+  scenarios:[
+   {...scenario("一桁で足す三つのビットから、今の桁と次へ渡す値をどう決めますか？",workshopBuildACircuitThatFollowsTheInputsTrials.adder.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.adder.answer],"1がいくつあると、どの灯りがつくか見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-adder"},
+   {...scenario("二つの信号から一つを選ぶ場合と、番号で一つの灯りを選ぶ場合では何を使いますか？",workshopBuildACircuitThatFollowsTheInputsTrials.shapes.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.shapes.answer],"入力のどれを出力に使うかを見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes"},
+   {...scenario("二つの入力表をつなぐと、三つの信号からどんな値を作れますか？",workshopBuildACircuitThatFollowsTheInputsTrials.lut.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.lut.answer],"最初の表の出力を次の表が使います。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-lut"},
+   {...scenario("作った加算回路を検査し、合成した後にどんなことが残りますか？",workshopBuildACircuitThatFollowsTheInputsTrials.check.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.check.answer],"すべての入力が合うことと、装置が決められた時間で動くことを分けます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -58,8 +58,10 @@ const groups=[
  {id:'share-one-machine-with-many-workrooms',title:"一つの機械を、別々の工房で使う",quests:['workshop-give-each-workroom-the-power-it-needs','workshop-align-two-maps-before-opening-a-box','workshop-make-a-workroom-inside-a-workroom','workshop-run-the-same-plan-with-different-tools','workshop-measure-what-the-virtual-workroom-adds','workshop-keep-the-host-and-each-guest-protected','workshop-choose-who-runs-the-virtual-machine']},
  {id:'keep-the-workshop-running-through-trouble',title:"道具が止まっても仕事を続ける",quests:['workshop-keep-the-harbor-lights-available','workshop-rebuild-one-missing-shelf','workshop-send-the-same-order-without-doubling-it','workshop-check-the-memory-before-the-next-error','workshop-check-the-catalog-before-reopening','workshop-restore-the-record-and-resume-safely','workshop-restart-only-the-stalled-work']},
  {id:'choose-how-to-maintain-the-workshops-tools',title:"工房の道具を長く使うために",quests:['workshop-check-the-public-repair-notice','workshop-maintain-the-host-and-each-guest','workshop-decide-what-maintenance-to-pay-for','workshop-move-before-the-old-support-ends']},
+ {id:'build-the-circuits-that-run-the-workshop',title:"信号で動く工房を組み立てる",quests:['workshop-build-a-circuit-that-follows-the-inputs']},
 ];
 const prerequisites={
+ 'workshop-build-a-circuit-that-follows-the-inputs':["workshop-move-before-the-old-support-ends"],
  'workshop-move-before-the-old-support-ends':["workshop-decide-what-maintenance-to-pay-for"],
  'workshop-decide-what-maintenance-to-pay-for':["workshop-maintain-the-host-and-each-guest"],
  'workshop-maintain-the-host-and-each-guest':["workshop-check-the-public-repair-notice"],

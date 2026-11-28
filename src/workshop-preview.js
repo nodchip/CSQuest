@@ -1,3 +1,4 @@
+import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
 import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
@@ -5312,6 +5313,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-a-circuit-that-follows-the-inputs-adder":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"八つの入力で加算を確かめる",success:"足し算の結果と、次へ渡す値を分けました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.adder.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"選択回路、復号回路、加算を区別する",success:"使う信号に合う回路を選べました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.shapes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-circuit-that-follows-the-inputs-lut":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"ルックアップ表をつないだ働きを選ぶ",success:"二つの表を組み合わせられました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.lut.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-a-circuit-that-follows-the-inputs-check":{button:'workshop-build-a-circuit-that-follows-the-inputs-trial',label:"論理の検証と合成した結果を比べる",success:"期待する計算を八つの場合で確認できました。",run:workshopBuildACircuitThatFollowsTheInputsTrials.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-before-the-old-support-ends-lifecycle":{button:'workshop-move-before-the-old-support-ends-trial',label:"OSの版と保守の期間を照合する",success:"普段の仕事と、更新を受ける条件を区別しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-before-the-old-support-ends-dependencies":{button:'workshop-move-before-the-old-support-ends-trial',label:"古い環境に依存するものを選ぶ",success:"移す仕事と保存する情報を確認しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.dependencies.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-before-the-old-support-ends-move":{button:'workshop-move-before-the-old-support-ends-trial',label:"移す前後と問題があったときの手順を選ぶ",success:"同じ仕事を始められる環境を確認しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.move.run,draw:drawNoticeLogicTable},
