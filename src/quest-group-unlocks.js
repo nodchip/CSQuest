@@ -118,7 +118,8 @@ const chains={
   ['curriculum-git-visualization'],
   ['curriculum-git-rendering'],
   ['curriculum-git-modeling'],
-  ['curriculum-git-shading']
+  ['curriculum-git-shading'],
+  ['curriculum-git-animation']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

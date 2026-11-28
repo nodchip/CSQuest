@@ -1,3 +1,4 @@
+import {budMotionPrinciples} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
 import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
 import {shaderFrameBudget} from "./workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader.js";
 import {paintInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
@@ -11265,6 +11266,16 @@ export const newEntrances={
    {...scenario("暗い部屋で同じ案内をもう一度見ます。何に注意しますか？",lanternVisualPerception.adapt.choices,[lanternVisualPerception.adapt.answer],"暗い工房へ移った直後としばらくした後"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-adapt"},
    {...scenario("紙のまだらな模様があるとき、先に試す案内はどちらですか？",lanternVisualPerception.noise.choices,[lanternVisualPerception.noise.answer],"台に載せる案内の明暗差と背景のばらつき"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-noise"},
    {...scenario("点滅が続いた灯りに見える境目について、何が分かりますか？",lanternVisualPerception.flicker.choices,[lanternVisualPerception.flicker.answer],"見え方を研究した二つの測定条件。表は数値の説明だけ"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-flicker"},
+  ]},
+ 'workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump':{region:'workshop',title:"芽の精霊の跳び方を見て、動きの作り方を選ぼう",goal:"姿勢を一枚ずつ見て、動きが伝わる理由と原画の作り方を選びます。",person:'lira',
+  endingAlt:"芽の精霊が身をかがめてから跳び、着地で葉を揺らす姿を描いた工房",
+  intro:"灯花の街の舞台に、小さな芽の精霊が跳ぶ絵を出します。胴と葉の二本の骨を動かした試しの姿勢を見ることができます。",
+  lesson:"アニメーションの原則は、予備動作で次の行動を知らせ、つぶしと伸ばしで力を表し、弧や緩急で動く経路と重さを見せます。部位の反応をずらすと動きがつながります。原画を先に決める方法と一枚ずつ進む方法を使い分け、構図や誇張で動きを読みやすくし、精霊らしい姿勢で魅力を支えます。",
+  scenarios:[
+   {...scenario("図の姿勢を進めてみます。跳ぶ前と着地で胴を変形させると、何が伝わりますか？",budMotionPrinciples.anticipate.choices,[budMotionPrinciples.anticipate.answer],"芽の精霊の跳躍を作った原画と姿勢"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-anticipate"},
+   {...scenario("跳び始めと着地前の移動量を比べます。跳躍の形と緩急はどのように作りますか？",budMotionPrinciples.pacing.choices,[budMotionPrinciples.pacing.answer],"横方向の位置を同じ4コマ間隔で測った記録"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-pacing"},
+   {...scenario("胴が横に動かなくなったあと、葉はどうすると自然に揺れますか？",budMotionPrinciples.follow.choices,[budMotionPrinciples.follow.answer],"接地後に胴と葉が落ち着く時刻"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-follow"},
+   {...scenario("着地と葉をそれぞれどの手順で描き、観客の視線や印象をどう導きますか？",budMotionPrinciples.make.choices,[budMotionPrinciples.make.answer],"工房で使える二つの原画の描き方"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-make"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
