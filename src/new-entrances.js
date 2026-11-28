@@ -1,3 +1,4 @@
+import {travelerAndDesignerNeeds} from "./workshop-learn-what-travelers-need-before-replacing-their-route-notices.js";
 import {graphicsContributorsCatalogue} from "./workshop-match-three-graphics-contributions-to-the-original-work-that-records-them.js";
 import {artworkPermissionAndWatermark} from "./workshop-separate-permissions-for-training-images-from-publication-of-generated-images.js";
 import {imageProcessingErrorDifferences} from "./workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause.js";
@@ -12031,6 +12032,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの工夫に、それぞれどの資料を添えますか？",graphicsContributorsCatalogue.historic.choices,[graphicsContributorsCatalogue.historic.answer],"書庫の展示が三つの工夫を紹介する"),operationTrial:"fpl-workshop-match-three-graphics-contributions-to-the-original-work-that-records-them-historic"},
    {...scenario("貢献を伝える札には、研究者や共同の作業をどう書きますか？",graphicsContributorsCatalogue.credit.choices,[graphicsContributorsCatalogue.credit.answer],"展示に貢献した人の紹介を添える"),operationTrial:"fpl-workshop-match-three-graphics-contributions-to-the-original-work-that-records-them-credit"},
+  ]},
+ 'workshop-learn-what-travelers-need-before-replacing-their-route-notices':{region:'workshop',title:"案内を作る前に、旅人がどこで困るか調べよう",goal:"使う人と作る人の条件の違いを整理し、次に試す案を選びます。",person:'lira',
+  endingAlt:"設計者が旅人と一緒に橋の案内を読み、読みづらい位置を確かめる",
+  intro:"案内を作る工房では便をすぐ探せました。橋まで行った旅人からは、通信が切れて変更を確かめられなかったという話がありました。",
+  lesson:"利用者中心の設計では、設計者と実際に使う人で場所や目的、慣れ、使える道具が違うことを確かめます。使う人が必要な結果と、作り手や維持担当の条件を分け、発言や作業で得た根拠を使って案を見直します。",
+  scenarios:[
+   {...scenario("工房で使った結果だけで決める前に、何を調べますか？",travelerAndDesignerNeeds.assumptions.choices,[travelerAndDesignerNeeds.assumptions.answer],"設計者は新しい案内を、毎日同じ工房で試している"),operationTrial:"fpl-workshop-learn-what-travelers-need-before-replacing-their-route-notices-assumptions"},
+   {...scenario("案内を使う人と、設計と維持をする人の必要なことをどう両立させますか？",travelerAndDesignerNeeds.needs.choices,[travelerAndDesignerNeeds.needs.answer],"同じ案内の更新について、二つの立場から考える"),operationTrial:"fpl-workshop-learn-what-travelers-need-before-replacing-their-route-notices-needs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
