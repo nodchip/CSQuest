@@ -1,3 +1,4 @@
+import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
 import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
 import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
@@ -6262,6 +6263,16 @@ export const newEntrances={
    {...scenario("二つの鍵を使う仕事を止めないために、どんな受取り方ができますか？",workshopGiveTheNextWorkerATurnTrials.orders.choices,[workshopGiveTheNextWorkerATurnTrials.orders.answer],"逆順、同じ順、まとめて取るときの待ち方を見ます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-orders"},
    {...scenario("急ぎの手紙だけを選んでいると、修理はどうなりますか？",workshopGiveTheNextWorkerATurnTrials.priority.choices,[workshopGiveTheNextWorkerATurnTrials.priority.answer],"手紙が何通進み、修理が何回選ばれたか比べます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-priority"},
    {...scenario("CPU、記憶装置、セマフォで待ち続ける仕事に共通するものは何ですか？",workshopGiveTheNextWorkerATurnTrials.compare.choices,[workshopGiveTheNextWorkerATurnTrials.compare.answer],"仕事を選ぶ条件に、待った時間や順番をどう加えるか考えます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-compare"},
+  ]},
+ 'workshop-keep-two-forges-working-safely':{region:'workshop',title:"二つの炉で一度に作業して、途中の仕事を守る",goal:"空いている鍵を安全に取り、同じ道具を途中で呼ぶときの記録を守ろう。",person:'lira',
+  endingAlt:"二つの炉が動く工房で、二人が一枚の札を使って一つの戸棚を順番に使う。",
+  intro:"工房に二つ目の炉を設けました。二人が同じ瞬間に戸棚の空きを確かめられます。また、片方の仕事を終える前に、同じ道具を別の仕事から呼ぶことがあります。二つの仕事が互いの記録を壊さない方法を考えましょう。",
+  lesson:"原子的に鍵を取るスピンロックは、空くまで繰り返し試すため、待っているコアもCPUを使います。再入可能な処理は、途中で同じ処理を呼んでも元の処理の状態を守ります。呼出しごとの状態と、複数コアや割込みから一緒に使う状態を区別します。",
+  scenarios:[
+   {...scenario("別々のコアの二人が空きを調べるとき、どんな手順なら片方だけが入れますか？",workshopKeepTwoForgesWorkingSafelyTrials.spin.choices,[workshopKeepTwoForgesWorkingSafelyTrials.spin.answer],"空きを確かめて鍵を取るまでの間を考えます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-spin"},
+   {...scenario("鍵が空くまで、待っているコアは何をできますか？",workshopKeepTwoForgesWorkingSafelyTrials.waiting.choices,[workshopKeepTwoForgesWorkingSafelyTrials.waiting.answer],"繰り返し試す方法と、その仕事を休ませる方法を比べます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-waiting"},
+   {...scenario("Aの途中でBが同じ道具を使うと、Aの印をどう守れますか？",workshopKeepTwoForgesWorkingSafelyTrials.reentrant.choices,[workshopKeepTwoForgesWorkingSafelyTrials.reentrant.answer],"Bが返った後に残る記録を見ます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-reentrant"},
+   {...scenario("複数のコアと割込みから同じ関数を使うとき、何を確かめますか？",workshopKeepTwoForgesWorkingSafelyTrials.rules.choices,[workshopKeepTwoForgesWorkingSafelyTrials.rules.answer],"呼出しごとに置く記録と、みんなで使うものを分けます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-rules"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

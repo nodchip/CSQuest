@@ -1,3 +1,4 @@
+import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
 import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
 import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
 import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
@@ -5263,6 +5264,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-two-forges-working-safely-spin":{button:'workshop-keep-two-forges-working-safely-trial',label:"二つの鍵の取り方を試す",success:"二人が一緒に入る状態を防げました。",run:workshopKeepTwoForgesWorkingSafelyTrials.spin.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-two-forges-working-safely-waiting":{button:'workshop-keep-two-forges-working-safely-trial',label:"待ちが短いときと長いときを選ぶ",success:"待つ方式がCPUをどのように使うか比べました。",run:workshopKeepTwoForgesWorkingSafelyTrials.waiting.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-two-forges-working-safely-reentrant":{button:'workshop-keep-two-forges-working-safely-trial',label:"共通の札と呼出しごとの記録を比べる",success:"元の道具へ戻ったときの記録を守れました。",run:workshopKeepTwoForgesWorkingSafelyTrials.reentrant.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-two-forges-working-safely-rules":{button:'workshop-keep-two-forges-working-safely-trial',label:"共有状態と再入への備えを選ぶ",success:"再び呼んだ場合の状態と鍵を確認できました。",run:workshopKeepTwoForgesWorkingSafelyTrials.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-next-worker-a-turn-blocked":{button:'workshop-give-the-next-worker-a-turn-trial',label:"互いに待っているものを確認する",success:"二人を止める待ちの輪を見つけました。",run:workshopGiveTheNextWorkerATurnTrials.blocked.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-next-worker-a-turn-orders":{button:'workshop-give-the-next-worker-a-turn-trial',label:"三つの鍵の受取り方を比較する",success:"二人がどちらも仕事を終えられました。",run:workshopGiveTheNextWorkerATurnTrials.orders.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-the-next-worker-a-turn-priority":{button:'workshop-give-the-next-worker-a-turn-trial',label:"他の仕事は進んでいるか調べる",success:"修理が待ち続ける問題を確認しました。",run:workshopGiveTheNextWorkerATurnTrials.priority.run,draw:drawNoticeLogicTable},
