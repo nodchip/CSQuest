@@ -1,3 +1,4 @@
+import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
 import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
 import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
@@ -12112,6 +12113,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("誰が改修の決定に参加しづらいか、どう確かめますか？",gateDecisionParticipation.observe.choices,[gateDecisionParticipation.observe.answer],"参加できる条件"),operationTrial:"fpl-workshop-include-distant-and-present-members-in-a-gate-decision-observe"},
    {...scenario("参加方法を変えると、どの条件を試す必要がありますか？",gateDecisionParticipation.review.choices,[gateDecisionParticipation.review.answer],"相談方式と取りこぼし"),operationTrial:"fpl-workshop-include-distant-and-present-members-in-a-gate-decision-review"},
+  ]},
+ 'workshop-compare-reach-and-target-size-at-a-trail-control':{region:'workshop',title:"押しやすい札の大きさと置き場所を比べよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"道案内を切り替える札を試作しました。指すための距離と札の幅に加えて、届く場所かを見ます。",
+  intro:"道案内を切り替える札を試作しました。指すための距離と札の幅に加えて、届く場所かを見ます。",
+  lesson:"Fitts の法則は距離と的の幅から、指す動作の難しさと移動時間をモデル化します。到達範囲、操作に必要な力、姿勢、誤操作を含む実際の設計は、利用条件に合わせて別に評価します。",
+  scenarios:[
+   {...scenario("距離と的の幅を比べると、どの札が指しやすいと模型は予測しますか？",trailTargetReach.observe.choices,[trailTargetReach.observe.answer],"移動時間の模型に入力する値"),operationTrial:"fpl-workshop-compare-reach-and-target-size-at-a-trail-control-observe"},
+   {...scenario("模型に含まれない身体的な条件をどう確かめますか？",trailTargetReach.review.choices,[trailTargetReach.review.answer],"案内の設置条件"),operationTrial:"fpl-workshop-compare-reach-and-target-size-at-a-trail-control-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

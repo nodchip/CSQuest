@@ -1,3 +1,4 @@
+import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
 import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
 import {routeClosureJourney} from "./workshop-trace-a-travelers-journey-through-a-route-closure.js";
 import {turnNeedsIntoStories} from "./workshop-turn-two-needs-into-user-stories-and-check-them.js";
@@ -5840,6 +5841,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-reach-and-target-size-at-a-trail-control-observe":{button:'workshop-compare-reach-and-target-size-at-a-trail-control-trial',label:"この判断を試す",success:"甲は log₂ 6≒2.58、乙は log₂ 3≒1.58、丙は log₂ 5≒2.32です。距離が短く的が広いと模型の指標は下がります。",run:trailTargetReach.observe.run,reference:trailTargetReach.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-reach-and-target-size-at-a-trail-control-review":{button:'workshop-compare-reach-and-target-size-at-a-trail-control-trial',label:"この判断を試す",success:"Fitts の法則は指し動作の範囲のモデルです。設置高さや操作に必要な力、使う姿勢は別に評価します。",run:trailTargetReach.review.run,reference:trailTargetReach.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-include-distant-and-present-members-in-a-gate-decision-observe":{button:'workshop-include-distant-and-present-members-in-a-gate-decision-trial',label:"この判断を試す",success:"混合会議では資料と発言の扱いをそろえ、別の時間でも一次情報にアクセスできる経路を確保します。",run:gateDecisionParticipation.observe.run,reference:gateDecisionParticipation.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-include-distant-and-present-members-in-a-gate-decision-review":{button:'workshop-include-distant-and-present-members-in-a-gate-decision-trial',label:"この判断を試す",success:"参加方法の違いに応じて意見が届けられるかを試し、返事と決定を共有します。",run:gateDecisionParticipation.review.run,reference:gateDecisionParticipation.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-a-travelers-journey-through-a-route-closure-observe":{button:'workshop-trace-a-travelers-journey-through-a-route-closure-trial',label:"この判断を試す",success:"ジャーニーマップは場面の時系列、接点、困った箇所を一緒に扱います。",run:routeClosureJourney.observe.run,reference:routeClosureJourney.observe.reference,draw:drawNoticeLogicTable},
