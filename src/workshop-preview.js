@@ -1,3 +1,4 @@
+import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
 import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
 import {deliveryRecordLifetimeOwners} from "./workshop-assign-owners-and-protect-a-delivery-record-through-retirement.js";
 import {auditRouteRankingImpact} from "./workshop-audit-a-route-ranking-model-with-two-groups-of-travelers.js";
@@ -5856,6 +5857,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-observe":{button:'workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-trial',label:"この判断を試す",success:"直接使う人と、使わなくても経路の変化に影響を受ける人を調べます。同じ価値を持つと仮定しません。",run:gardenRouteStakeholderValues.observe.run,reference:gardenRouteStakeholderValues.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-review":{button:'workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-trial',label:"この判断を試す",success:"価値を考慮する設計では、価値の違いとその衝突を見える形にし、誰と決めたか、案を変えた根拠を残します。",run:gardenRouteStakeholderValues.review.run,reference:gardenRouteStakeholderValues.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-look-past-faster-replies-when-designing-night-alerts-observe":{button:'workshop-look-past-faster-replies-when-designing-night-alerts-trial',label:"この判断を試す",success:"応答速度を上げたい直接の目的に加え、休息、能動的に選べるか、必要な知らせが届くかを扱います。",run:nightAlertWellbeing.observe.run,reference:nightAlertWellbeing.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-look-past-faster-replies-when-designing-night-alerts-review":{button:'workshop-look-past-faster-replies-when-designing-night-alerts-trial',label:"この判断を試す",success:"始めの目標を超えて生活への影響を分析し、変更後も知らせの失敗と本人の選択を確かめます。",run:nightAlertWellbeing.review.run,reference:nightAlertWellbeing.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-assign-owners-and-protect-a-delivery-record-through-retirement-observe":{button:'workshop-assign-owners-and-protect-a-delivery-record-through-retirement-trial',label:"この判断を試す",success:"目的・項目・閲覧・訂正・廃止の確認を段階ごとに担当に割り当てます。使わなくても記録に入る人への影響を含めます。",run:deliveryRecordLifetimeOwners.observe.run,reference:deliveryRecordLifetimeOwners.observe.reference,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {gardenRouteStakeholderValues} from "./workshop-map-direct-and-indirect-stakeholders-around-a-garden-route.js";
 import {nightAlertWellbeing} from "./workshop-look-past-faster-replies-when-designing-night-alerts.js";
 import {deliveryRecordLifetimeOwners} from "./workshop-assign-owners-and-protect-a-delivery-record-through-retirement.js";
 import {auditRouteRankingImpact} from "./workshop-audit-a-route-ranking-model-with-two-groups-of-travelers.js";
@@ -12257,6 +12258,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("返事を早くする以外に、どんな目的や問題を考えますか？",nightAlertWellbeing.observe.choices,[nightAlertWellbeing.observe.answer],"架空の夜の知らせ"),operationTrial:"fpl-workshop-look-past-faster-replies-when-designing-night-alerts-observe"},
    {...scenario("通知を変更した後、何を分けて確かめますか？",nightAlertWellbeing.review.choices,[nightAlertWellbeing.review.answer],"変更後に見る結果"),operationTrial:"fpl-workshop-look-past-faster-replies-when-designing-night-alerts-review"},
+  ]},
+ 'workshop-map-direct-and-indirect-stakeholders-around-a-garden-route':{region:'workshop',title:"庭を通る道の案内を作るとき、誰の何を大切にするか確かめよう",goal:"工房に届いた資料から、設計を変えると誰に何が起きるかを考えます。",person:'lira',
+  endingAlt:"新しい近道を地図で目立たせる案が出ました。道を使う人と、近くで暮らす人が大切にしたいことを聞きます。",
+  intro:"新しい近道を地図で目立たせる案が出ました。道を使う人と、近くで暮らす人が大切にしたいことを聞きます。",
+  lesson:"価値を考慮する設計では、道具を直接使う人と、その結果に影響を受ける人を見つけます。何を大切にするかを確認し、速さ、安全、静けさ、保守で案ごとの利点と負担を比較します。",
+  scenarios:[
+   {...scenario("地図を見ない人も含め、誰に話を聞きますか？",gardenRouteStakeholderValues.observe.choices,[gardenRouteStakeholderValues.observe.answer],"関係する人からの声"),operationTrial:"fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-observe"},
+   {...scenario("速さと安全、夜の静けさが衝突するとき、何を試しますか？",gardenRouteStakeholderValues.review.choices,[gardenRouteStakeholderValues.review.answer],"経路を並べて試す"),operationTrial:"fpl-workshop-map-direct-and-indirect-stakeholders-around-a-garden-route-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
