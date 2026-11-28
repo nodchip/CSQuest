@@ -1,3 +1,4 @@
+import {buildAutomationAndCiRevision} from "./workshop-match-a-build-and-continuous-integration-report-to-its-revision.js";
 import {staticAndRuntimeChecksInDevelopment} from "./workshop-compare-a-static-syntax-check-with-a-failed-runtime-test.js";
 import {releaseTagAndRollback} from "./workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version.js";
 import {compareMergeAndRebaseHistory} from "./workshop-compare-git-merge-and-rebase-with-the-same-final-tree.js";
@@ -12825,6 +12826,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ例で二つの検査の結果が違ったのはなぜですか？",staticAndRuntimeChecksInDevelopment.observe.choices,[staticAndRuntimeChecksInDevelopment.observe.answer],"Node.jsで同じ短い例を調べた結果"),operationTrial:"fpl-workshop-compare-a-static-syntax-check-with-a-failed-runtime-test-observe"},
    {...scenario("変更の途中、共有前と共有後に、どの検査を配置しますか？",staticAndRuntimeChecksInDevelopment.review.choices,[staticAndRuntimeChecksInDevelopment.review.answer],"開発にどう組み合わせるか"),operationTrial:"fpl-workshop-compare-a-static-syntax-check-with-a-failed-runtime-test-review"},
+  ]},
+ 'workshop-match-a-build-and-continuous-integration-report-to-its-revision':{region:'workshop',title:"組み立てと試験が、どの版を確かめた結果か調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"工房は更新するたびに道具を組み立てて試験します。速く作り直せる道具と、同じ条件に限定して繰り返す検査を考えます。",
+  intro:"工房は更新するたびに道具を組み立てて試験します。速く作り直せる道具と、同じ条件に限定して繰り返す検査を考えます。",
+  lesson:"ビルドは入力と依存を管理し、必要な組み立てを行います。継続的インテグレーションでは、共有する版を組み立てて決めた検査を自動で行います。結果の版、組み立てと試験の状態、調べた範囲を確認します。",
+  scenarios:[
+   {...scenario("速い組み立てと、同じ結果を作るためにどんな検査を用意しますか？",buildAutomationAndCiRevision.observe.choices,[buildAutomationAndCiRevision.observe.answer],"二つの組み立て方"),operationTrial:"fpl-workshop-match-a-build-and-continuous-integration-report-to-its-revision-observe"},
+   {...scenario("共有コードの状態を、どの実行と版で判断しますか？",buildAutomationAndCiRevision.review.choices,[buildAutomationAndCiRevision.review.answer],"共通の枝の検査記録"),operationTrial:"fpl-workshop-match-a-build-and-continuous-integration-report-to-its-revision-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
