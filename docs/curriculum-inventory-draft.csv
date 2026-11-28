@@ -3245,14 +3245,14 @@ SEC-SEP:トピック:CS Core:2,SEC,SEC-SEP,トピック,CS Core,2,安全性・�
 SEC-SEP:トピック:CS Core:3,SEC,SEC-SEP,トピック,CS Core,3,セキュリティ・プライバシーの法令・規制,検証済み,主体・対象・地域と例外を確認し、該当時の報告と通知を分ける,coverage-sec-sep.md,11,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:4,SEC,SEC-SEP,トピック,CS Core,4,安全設計・プライバシーと職業倫理、倫理的な調査,検証済み,権限範囲、最小限の記録、停止、機密を守る連絡と修正の確認を判断,coverage-sec-sep.md,12,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:5,SEC,SEC-SEP,トピック,KA Core,5,設計段階からのセキュリティ,検証済み,設計時点の境界、既定値、役割と履歴、設計レビュー・検証の条件を決める,coverage-sec-sep.md,13,原典照合結果は監査記録参照
-SEC-SEP:トピック:KA Core:6,SEC,SEC-SEP,トピック,KA Core,6,設計段階からのプライバシー,部分,194・352で収集範囲を比較。一般の実装は未評価。,coverage-sec-sep.md,14,原典照合結果は監査記録参照
+SEC-SEP:トピック:KA Core:6,SEC,SEC-SEP,トピック,KA Core,6,設計段階からのプライバシー,検証済み,初期の用途とデータ経路、既定値、保存と消去を判断,coverage-sec-sep.md,14,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:7,SEC,SEC-SEP,トピック,KA Core,7,悪意ある AI・機械学習と安全・プライバシー,部分,1196で架空の声と画像について来歴・別経路・文脈を比較。実際の合成検出やプライバシー影響の網羅は未評価。,coverage-sec-sep.md,15,原典照合結果は監査記録参照
 SEC-SEP:トピック:KA Core:8,SEC,SEC-SEP,トピック,KA Core,8,IoT 等の新技術が社会の安全・プライバシーに与える影響,部分,352で室内情報収集の固定例。実社会と技術全般は未評価。,coverage-sec-sep.md,16,原典照合結果は監査記録参照
 SEC-SEP:学習成果:CS Core:1,SEC,SEC-SEP,学習成果,CS Core,1,システムの安全性破綻による影響を計算,ゲーム内の代替評価を検証済み,27+18−6=39人、代替14人を引いた25人を別に集計し、未計測を判断,coverage-sec-sep.md,22,原典照合結果は監査記録参照
 SEC-SEP:学習成果:CS Core:2,SEC,SEC-SEP,学習成果,CS Core,2,安全に関する法に適合するシステムを構築,ゲーム内の代替評価を検証済み,報告義務を支える集計・担当・通知の部品を組み合わせる,coverage-sec-sep.md,23,原典照合結果は監査記録参照
 SEC-SEP:学習成果:CS Core:3,SEC,SEC-SEP,学習成果,CS Core,3,プライバシー規制を適用して設計,ゲーム内の代替評価を検証済み,GDPR 5条・25条の一部を模した場面で、既定の範囲と必要な情報を選ぶ,coverage-sec-sep.md,24,原典照合結果は監査記録参照
 SEC-SEP:学習成果:KA Core:4,SEC,SEC-SEP,学習成果,KA Core,4,法令に適合しないシステムの法的影響を評価,ゲーム内の代替評価を検証済み,該当する固定例で、報告や通知の不履行になる可能性と記録不足を判定する,coverage-sec-sep.md,25,原典照合結果は監査記録参照
-SEC-SEP:学習成果:KA Core:5,SEC,SEC-SEP,学習成果,KA Core,5,利用者のプライバシーへの害を避けるシステムを構築,部分,194・352の固定の選択。実システムの構築は評価しない。,coverage-sec-sep.md,26,原典照合結果は監査記録参照
+SEC-SEP:学習成果:KA Core:5,SEC,SEC-SEP,学習成果,KA Core,5,利用者のプライバシーへの害を避けるシステムを構築,ゲーム内の代替評価を検証済み,個人の通過履歴を外に送らず人数を集計し、少人数区分の公開を扱う,coverage-sec-sep.md,26,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:1,SEP,SEP-Communication,トピック,CS Core,1,口頭、文章、電子的なチーム・集団内の連絡,検証済み,口頭での連絡、残る掲示、離れた係が後から読める電子的な文字連絡を使い分ける。,coverage-sep-communication.md,9,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:2,SEP,SEP-Communication,トピック,CS Core,2,ソース、文書、チュートリアル、参照・API 文書等,検証済み,五つの読者の目的に合わせてチュートリアル、手順、API 参照、解説、ソースを選び、灯具の版と動作の例を照合する。,coverage-sep-communication.md,10,原典照合結果は監査記録参照
 SEP-Communication:トピック:CS Core:3,SEP,SEP-Communication,トピック,CS Core,3,顧客、管理者、一般の人など異なる相手への伝達,検証済み,橋を通る人、町の責任者、修理係に必要な内容を区別し、同じ事実を異なる詳しさで伝える。,coverage-sep-communication.md,11,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
 import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
 import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
 import {reportingRuleControls} from "./workshop-turn-incident-reporting-rules-into-controls-and-check-missing-evidence.js";
@@ -13887,6 +13888,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("建設前に決めるのはどの組ですか？",harborSecurityByDesign.observe.choices,[harborSecurityByDesign.observe.answer],"道具の入口と権限"),operationTrial:"fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-observe"},
    {...scenario("引き渡す前の証拠には何が必要ですか？",harborSecurityByDesign.review.choices,[harborSecurityByDesign.review.answer],"境界を越える場面"),operationTrial:"fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-review"},
+  ]},
+ 'workshop-read-a-useful-path-counter-without-collecting-travel-histories':{region:'workshop',title:"道の利用人数を、旅人ごとの通り道を残さず数えよう",goal:"数える場所と公開する範囲を組み、細かい集計から分かる情報を考えます。",person:'lira',
+  endingAlt:"道を直す係は、通過人数を時間帯別に知りたいと考えています。分かりやすい説明と、普段の設定でほかに使われない仕組みが必要です。",
+  intro:"道を直す係は、通過人数を時間帯別に知りたいと考えています。分かりやすい説明と、普段の設定でほかに使われない仕組みが必要です。",
+  lesson:"設計段階からのプライバシーでは、利用目的に足りる情報を決め、扱う場所、既定値、期限、公開の細かさを設計します。集計値も他の情報と組み合わせた影響を調べます。",
+  scenarios:[
+   {...scenario("道を補修する目的だけなら、どの構成が合いますか？",pathCounterPrivacyDesign.observe.choices,[pathCounterPrivacyDesign.observe.answer],"何を外へ渡すか"),operationTrial:"fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-observe"},
+   {...scenario("ある時間帯に一人しか通らなかった場合、公開のしかたをどうしますか？",pathCounterPrivacyDesign.review.choices,[pathCounterPrivacyDesign.review.answer],"集計でも分かること"),operationTrial:"fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
