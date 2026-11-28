@@ -1,3 +1,4 @@
+import {creativeTileDraftsAndUndo} from "./workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring.js";
 import {fabricationAnd3dPrintingPlan} from "./workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part.js";
 import {stereoPanningAndSpatialCues} from "./workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues.js";
 import {mixedRealityPrivacyComparison} from "./workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality.js";
@@ -12618,6 +12619,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("高さを層で作る案と、削る・組む案では何を比べますか？",fabricationAnd3dPrintingPlan.observe.choices,[fabricationAnd3dPrintingPlan.observe.answer],"受け皿の模型と作り方の候補"),operationTrial:"fpl-workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-observe"},
    {...scenario("作る前と作った後で、どの寸法や動作を確かめますか？",fabricationAnd3dPrintingPlan.review.choices,[fabricationAnd3dPrintingPlan.review.answer],"模型から試作品を確認する"),operationTrial:"fpl-workshop-choose-a-three-dimensional-printing-or-other-fabrication-plan-for-a-part-review"},
+  ]},
+ 'workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring':{region:'workshop',title:"二つの模様を試し、前の案を残したまま変更を取り消そう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房は祭りの紋章を升目で作ります。すぐに一案へ決めず、同じ下絵から作った二つの案を見比べます。",
+  intro:"工房は祭りの紋章を升目で作ります。すぐに一案へ決めず、同じ下絵から作った二つの案を見比べます。",
+  lesson:"創作を助ける道具には、試す、保存する、戻る、並べて比べる方法を用意できます。操作がしやすいかと、何を表現できたかや発想の質は分けて調べます。",
+  scenarios:[
+   {...scenario("元の形を保ちながら模様を試すには、どの操作を組み合わせますか？",creativeTileDraftsAndUndo.observe.choices,[creativeTileDraftsAndUndo.observe.answer],"模様を変えるときに便利な操作"),operationTrial:"fpl-workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-observe"},
+   {...scenario("この道具で比較できることと、別に聞くことは何ですか？",creativeTileDraftsAndUndo.review.choices,[creativeTileDraftsAndUndo.review.answer],"道具を試した結果"),operationTrial:"fpl-workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
