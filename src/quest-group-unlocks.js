@@ -103,7 +103,8 @@ const chains={
   ['compare-the-cost-of-solving-the-problem'],
   ['match-a-rule-to-a-machine'],
   ['choose-algorithms-for-the-people-who-use-them'],
-  ['recognize-where-intelligent-tools-can-help']
+  ['recognize-where-intelligent-tools-can-help'],
+  ['find-a-solution-in-a-space-of-possibilities']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

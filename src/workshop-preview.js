@@ -1,3 +1,4 @@
+import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
@@ -5563,6 +5564,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-state":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"各容器の中身が、次の状態を作るのに必要な情報です。",run:jugPuzzleStateSpaceCases.state.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-operators":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"元にある量と、移す先の空きのうち小さい方を移し、その場で次の候補を得ます。",run:jugPuzzleStateSpaceCases.operators.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-graph":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"中身の組全体で重複を見て、決まった規則のもとで繰り返しを減らします。",run:jugPuzzleStateSpaceCases.graph.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-change":{button:'workshop-discover-the-jug-puzzle-by-generating-its-next-states-trial',label:"この判断を試す",success:"同じ状態でも、環境が変われば出ていける辺が変わります。",run:jugPuzzleStateSpaceCases.change.run,draw:drawNoticeLogicTable},
  "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-early":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"文書ができた年と、文書の中で計画している年を分けて読みます。",run:intelligenceHistoryExhibitCases.early.run,draw:drawNoticeLogicTable},
  "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-rules":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"どの仕事の知識を、人がどのようにシステムへ伝えたかを見ると、得意な範囲が分かります。",run:intelligenceHistoryExhibitCases.rules.run,draw:drawNoticeLogicTable},
  "fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-learning":{button:'workshop-arrange-the-archive-of-ideas-about-intelligent-machines-trial',label:"この判断を試す",success:"何を入力し、どんな模型を訓練し、何で評価したかを照らします。",run:intelligenceHistoryExhibitCases.learning.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {jugPuzzleStateSpaceCases} from "./workshop-discover-the-jug-puzzle-by-generating-its-next-states.js";
 import {intelligenceHistoryExhibitCases} from "./workshop-arrange-the-archive-of-ideas-about-intelligent-machines.js";
 import {letterRoomPhilosophyCases} from "./workshop-ask-what-it-means-for-the-letter-room-to-understand.js";
 import {forecastSystemImpactCases} from "./workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port.js";
@@ -9408,6 +9409,16 @@ export const newEntrances={
    {...scenario("R1 は専門家が持つ知識をどんな仕事に使いましたか？",intelligenceHistoryExhibitCases.rules.choices,[intelligenceHistoryExhibitCases.rules.answer],"人が調べた条件を規則にした応用"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-rules"},
    {...scenario("画像分類と翻訳の研究はそれぞれ何を訓練し、評価しましたか？",intelligenceHistoryExhibitCases.learning.choices,[intelligenceHistoryExhibitCases.learning.answer],"訓練データで値を変える研究を比べる"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-learning"},
    {...scenario("新しい学習の研究と、以前からある記号の規則は、どのように一緒に使われますか？",intelligenceHistoryExhibitCases.mixed.choices,[intelligenceHistoryExhibitCases.mixed.answer],"後の研究で、以前と異なる考え方を組み合わせる"),operationTrial:"fpl-workshop-arrange-the-archive-of-ideas-about-intelligent-machines-mixed"},
+  ]},
+ 'workshop-discover-the-jug-puzzle-by-generating-its-next-states':{region:'workshop',title:"三つの容器の中身から、次の手を探せるようになりました",goal:"容器の状態と次の手を表し、同じ状態や規則が途中で変わるときの扱いを選びましょう。",person:'lira',
+  endingAlt:"見習いが水を量る地下室で、大きさの異なる三つの容器を並べています。",
+  intro:"八杯の水を二人で等しく分けたいのですが、容器の容量は八、五、三杯です。空になるか満杯になるまで注ぐ操作を組み合わせます。",
+  lesson:"探索の状態には、次にできる操作と目標の判定に必要な情報を含めます。状態を調べる時に次の候補を作り、同じ組を何度も調べず、規則が変わったら計画を見直します。",
+  scenarios:[
+   {...scenario("何を記録すると、次にできることと目標を判定できますか？",jugPuzzleStateSpaceCases.state.choices,[jugPuzzleStateSpaceCases.state.answer],"八、五、三杯入る容器で水を分ける"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-state"},
+   {...scenario("最初の組から次に調べる組を、いつ、どう作りますか？",jugPuzzleStateSpaceCases.operators.choices,[jugPuzzleStateSpaceCases.operators.answer],"初めの組から、次に行ける組をその場で求める"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-operators"},
+   {...scenario("違う道筋から同じ中身の組に着いたら、どう扱いますか？",jugPuzzleStateSpaceCases.graph.choices,[jugPuzzleStateSpaceCases.graph.answer],"同じ中身になった道筋を見比べる"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-graph"},
+   {...scenario("使える注ぎ方が途中で変わったら、以前の計画をどう扱いますか？",jugPuzzleStateSpaceCases.change.choices,[jugPuzzleStateSpaceCases.change.answer],"途中で注ぎ口が一つ壊れたという知らせが届く"),operationTrial:"fpl-workshop-discover-the-jug-puzzle-by-generating-its-next-states-change"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

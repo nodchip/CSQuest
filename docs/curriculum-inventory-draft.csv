@@ -394,11 +394,11 @@ AI-Robotics:学習成果:未記載:8,AI,AI-Robotics,学習成果,未記載,8,複
 AI-Robotics:学習成果:未記載:9,AI,AI-Robotics,学習成果,未記載,9,複数ロボットと人との協働を比較,部分,1147で548の二体の位置調整と689の人による確認・変更後の再計画を続けて操作し、違いを比較。実ロボット・人との協働や一般の比較は未評価。,coverage-ai-robotics.md,54,原典照合結果は監査記録参照・区分を要確認
 AI-Robotics:学習成果:未記載:10,AI,AI-Robotics,学習成果,未記載,10,実応用の社会・経済・倫理を分析,部分,1275で米国の産業用ロボットに関する実研究の経済的推定を分析。社会・倫理全般、別の実応用や自由記述の分析は未評価。,coverage-ai-robotics.md,55,原典照合結果は監査記録参照・区分を要確認
 AI-Search:トピック:CS Core:1,AI,AI-Search,トピック,CS Core,1,問題の状態空間表現,部分,依頼85・100の位置、鍵などを含む固定状態。一般の状態設計は未評価。,coverage-ai-search.md,11,原典照合結果は監査記録参照・親子重複候補
-AI-Search:トピック:CS Core:1a,AI,AI-Search,トピック,CS Core,1a,状態・目標・操作の指定,部分,依頼100の鍵・水晶・位置と行動。自由な状態空間設計は未評価。,coverage-ai-search.md,12,原典照合結果は監査記録参照
-AI-Search:トピック:CS Core:1b,AI,AI-Search,トピック,CS Core,1b,状態を要素に分けて表現,部分,依頼85・100の複数の状態要素。仮説空間一般は未評価。,coverage-ai-search.md,13,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:1a,AI,AI-Search,トピック,CS Core,1a,状態・目標・操作の指定,検証済み,初期状態、等分の目標、移す量を決める操作を選ぶ。,coverage-ai-search.md,12,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:1b,AI,AI-Search,トピック,CS Core,1b,状態を要素に分けて表現,検証済み,三つの量に分けた組で操作と目標判定ができ、合計だけでは不足すると選ぶ。,coverage-ai-search.md,13,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:1c,AI,AI-Search,トピック,CS Core,1c,グラフ探索による問題解決,部分,依頼08・42で与えられた道を探索。一般の問題への適用は未評価。,coverage-ai-search.md,14,原典照合結果は監査記録参照・親子重複候補
-AI-Search:トピック:CS Core:1c.i,AI,AI-Search,トピック,CS Core,1c.i,グラフ上の空間と木のたどり方,部分,依頼08・369のグラフや固定木の探索。一般のグラフ・木の構築は未評価。,coverage-ai-search.md,15,原典照合結果は監査記録参照
-AI-Search:トピック:CS Core:1c.ii,AI,AI-Search,トピック,CS Core,1c.ii,探索中のグラフの動的構築,部分,依頼85で部屋・鍵を状態とし、隣の状態と遷移を展開時に生成。固定規則と幅優先の例で、一般の生成・探索は未評価。,coverage-ai-search.md,16,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:1c.i,AI,AI-Search,トピック,CS Core,1c.i,グラフ上の空間と木のたどり方,検証済み,状態グラフでは一つの頂点になる組が、探索木では複数枝に現れると判断する。,coverage-ai-search.md,15,原典照合結果は監査記録参照
+AI-Search:トピック:CS Core:1c.ii,AI,AI-Search,トピック,CS Core,1c.ii,探索中のグラフの動的構築,検証済み,残り容量と注ぐ側の量から、初期状態の二つの後続を展開時に求める。,coverage-ai-search.md,16,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:2,AI,AI-Search,トピック,CS Core,2,情報を使わないグラフ探索,部分,依頼08・21・42・369の固定例。一般の実装は未評価。,coverage-ai-search.md,17,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:CS Core:2a,AI,AI-Search,トピック,CS Core,2a,幅優先探索,部分,依頼08・369で候補の順序を操作。一般グラフでの実装は未評価。,coverage-ai-search.md,18,原典照合結果は監査記録参照
 AI-Search:トピック:CS Core:2b,AI,AI-Search,トピック,CS Core,2b,深さ優先探索,部分,依頼21・369に深さ方向の固定例。一般の実装は未評価。,coverage-ai-search.md,19,原典照合結果は監査記録参照・親子重複候補
@@ -421,8 +421,8 @@ AI-Search:トピック:KA Core:7b.i,AI,AI-Search,トピック,KA Core,7b.i,手�
 AI-Search:トピック:KA Core:8,AI,AI-Search,トピック,KA Core,8,A* の実装,部分,依頼42で固定グラフを操作。実言語での実装能力は評価しない。,coverage-ai-search.md,36,原典照合結果は監査記録参照
 AI-Search:トピック:KA Core:9,AI,AI-Search,トピック,KA Core,9,制約充足,部分,依頼49で塔の色、後戻り、アーク整合性を操作。一般のモデル設計は未評価。,coverage-ai-search.md,37,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10,AI,AI-Search,トピック,Non-core,10,探索空間の理解,部分,依頼369・372の固定された木と地形、85の橋が閉じる固定例。一般の動的空間等は未評価。,coverage-ai-search.md,38,原典照合結果は監査記録参照・親子重複候補
-AI-Search:トピック:Non-core:10a,AI,AI-Search,トピック,Non-core,10a,探索木を作る,部分,依頼369で固定木をたどる。自由な木の構築は未評価。,coverage-ai-search.md,39,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:10b,AI,AI-Search,トピック,Non-core,10b,動的な探索空間,部分,依頼85で分かれ道への到着後に橋が閉じ、現在地から回り道を選ぶ。閉鎖１回・正確な観測の固定例で、一般の動的環境は未評価。,coverage-ai-search.md,40,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:10a,AI,AI-Search,トピック,Non-core,10a,探索木を作る,検証済み,一状態から合法な操作の枝を作り、経路を延ばすときの扱いを選ぶ。,coverage-ai-search.md,39,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:10b,AI,AI-Search,トピック,Non-core,10b,動的な探索空間,検証済み,使う操作が途中で変わり、現在の状態で次の候補と以前の計画を見直す。,coverage-ai-search.md,40,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10c,AI,AI-Search,トピック,Non-core,10c,組合せ爆発,部分,依頼369で深さ２〜６の木の候補数と回数を比較。一般の増大率は未評価。,coverage-ai-search.md,41,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:10d,AI,AI-Search,トピック,Non-core,10d,尾根・鞍点・局所最小などの地形,部分,依頼372で局所最大と谷、固定格子の尾根方向と鞍点の近傍を比較。一般の連続地形や局所最小化は未評価。,coverage-ai-search.md,42,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:11,AI,AI-Search,トピック,Non-core,11,局所探索,部分,依頼372で山登りと別の開始地点を操作。一般の局所探索は未評価。,coverage-ai-search.md,43,原典照合結果は監査記録参照
@@ -438,7 +438,7 @@ AI-Search:トピック:Non-core:17,AI,AI-Search,トピック,Non-core,17,確率�
 AI-Search:トピック:Non-core:17a,AI,AI-Search,トピック,Non-core,17a,焼きなまし,部分,依頼373で固定した温度・提案・抽選値を比較。一般の温度設計は未評価。,coverage-ai-search.md,53,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17b,AI,AI-Search,トピック,Non-core,17b,遺伝的アルゴリズム,部分,依頼374で４ビットの交叉・変異・保存を操作。一般の設計は未評価。,coverage-ai-search.md,54,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17c,AI,AI-Search,トピック,Non-core,17c,モンテカルロ木探索,部分,依頼45で石取りの UCT による選択、展開、模擬対戦、結果の集計を操作。固定ルール・乱数列の小規模例で一般の対戦や最適性は未評価。,coverage-ai-search.md,55,原典照合結果は監査記録参照
-AI-Search:学習成果:明示なし:1,AI,AI-Search,学習成果,明示なし,1,パズルの状態空間を設計,部分,依頼85・100で決まった状態要素を操作。自由に設計する能力は未評価。,coverage-ai-search.md,63,原典照合結果は監査記録参照
+AI-Search:学習成果:明示なし:1,AI,AI-Search,学習成果,明示なし,1,パズルの状態空間を設計,ゲーム内の代替評価を検証済み,三容器の容量と量を用いて状態、目標、操作、後続の生成を部品として選ぶ。,coverage-ai-search.md,63,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:2,AI,AI-Search,学習成果,明示なし,2,非ヒューリスティック探索を選び実装、計算量を評価,部分,依頼08・369で固定例の探索、回数と発見済みの印を比較。実装・一般の計算量の分析は未評価。,coverage-ai-search.md,64,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:3,AI,AI-Search,学習成果,明示なし,3,見積もりを設計し探索を選び実装,部分,依頼42で与えられた見積もりを使用。自由な設計と実装は未評価。,coverage-ai-search.md,65,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:4,AI,AI-Search,学習成果,明示なし,4,許容性と最適性を評価,部分,依頼43で固定地図の０〜10の見積もりを選び、過大な地点と整合しない辺、探索結果を確認。任意の地図や一般の最適性は未評価。,coverage-ai-search.md,66,原典照合結果は監査記録参照
