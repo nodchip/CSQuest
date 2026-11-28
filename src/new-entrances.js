@@ -1,3 +1,4 @@
+import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
 import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
 import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
@@ -6295,6 +6296,16 @@ export const newEntrances={
    {...scenario("止まる前にできることと、止まった後に必要なことは何ですか？",workshopLendTheToolsInASafeOrderTrials.prevention.choices,[workshopLendTheToolsInASafeOrderTrials.prevention.answer],"借りる手順、貸出しの判断、途中の仕事を元へ戻せるかを見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-prevention"},
    {...scenario("Aは最大3本、Bは最大2本の工具を使います。残り一本をどう扱えば二人が終わりますか？",workshopLendTheToolsInASafeOrderTrials.safe.choices,[workshopLendTheToolsInASafeOrderTrials.safe.answer],"先に終えられる人が、工具を返してから次の人を進めます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-safe"},
    {...scenario("後から来た仕事が続くとき、古い一件にもどう順番を回しますか？",workshopLendTheToolsInASafeOrderTrials.fairness.choices,[workshopLendTheToolsInASafeOrderTrials.fairness.answer],"待った順と時間、持ち主が工具を返す条件を見ます。"),operationTrial:"fpl-workshop-lend-the-tools-in-a-safe-order-fairness"},
+  ]},
+ 'workshop-share-the-workbench-slots':{region:'workshop',title:"空いた作業枠を次の人に渡す",goal:"台帳の鍵、残りの枠、棚に記録がある条件を使い分けよう。",person:'lira',
+  endingAlt:"工房で、仲間が二枚の作業札を使って二つの机を交代で使い、空いた札を次の人へ渡している。",
+  intro:"工房に二つの作業机ができました。机を使う人数を二人までにしながら、別の係が届いた記録を待てるようにもします。台帳を変える鍵、机の残数、記録が届いたことを区別して扱いましょう。",
+  lesson:"ミューテックスは同時に変更すると困る場所を一人ずつ使うために役立ちます。セマフォは同時に使える枠の数を管理します。条件変数では、鍵を一時的に解放して知らせを待ち、戻ったら鍵を取り直して、待っていた条件が成り立つか確かめます。",
+  scenarios:[
+   {...scenario("一つの台帳、二つの作業枠、届く記録には何を使いますか？",workshopShareTheWorkbenchSlotsTrials.tools.choices,[workshopShareTheWorkbenchSlotsTrials.tools.answer],"一人だけ使う部分、残数、待つ条件を分けます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-tools"},
+   {...scenario("二つの枠を二人が使うと、三人目はいつ借りられますか？",workshopShareTheWorkbenchSlotsTrials.slots.choices,[workshopShareTheWorkbenchSlotsTrials.slots.answer],"誰かが返す前後の残りを見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-slots"},
+   {...scenario("棚を使う鍵を持っている人が、記録を待っているときはどうしますか？",workshopShareTheWorkbenchSlotsTrials.predicate.choices,[workshopShareTheWorkbenchSlotsTrials.predicate.answer],"知らせの後に実際の棚の状態を見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-predicate"},
+   {...scenario("鍵と条件変数を使い、作業枠をどう貸し出しますか？",workshopShareTheWorkbenchSlotsTrials.build.choices,[workshopShareTheWorkbenchSlotsTrials.build.answer],"残数を誰が、いつ変えられるかを考えます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-build"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

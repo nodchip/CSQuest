@@ -1,3 +1,4 @@
+import {workshopShareTheWorkbenchSlotsTrials} from "./workshop-share-the-workbench-slots.js";
 import {workshopLendTheToolsInASafeOrderTrials} from "./workshop-lend-the-tools-in-a-safe-order.js";
 import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
 import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
@@ -5266,6 +5267,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-the-workbench-slots-tools":{button:'workshop-share-the-workbench-slots-trial',label:"三つの用途に同期の方法を選ぶ",success:"守るものを手がかりに道具を選べました。",run:workshopShareTheWorkbenchSlotsTrials.tools.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-workbench-slots-slots":{button:'workshop-share-the-workbench-slots-trial',label:"セマフォで作業の枠を貸し出す",success:"枠の貸出しと返却を確かめました。",run:workshopShareTheWorkbenchSlotsTrials.slots.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-workbench-slots-predicate":{button:'workshop-share-the-workbench-slots-trial',label:"待機と条件の再確認を追う",success:"記録が届くまで、ほかの作業が進みました。",run:workshopShareTheWorkbenchSlotsTrials.predicate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-workbench-slots-build":{button:'workshop-share-the-workbench-slots-trial',label:"残数を保護する手順を選ぶ",success:"枠が空いたときに次の人へ知らせる手順を作れました。",run:workshopShareTheWorkbenchSlotsTrials.build.run,draw:drawNoticeLogicTable},
  "fpl-workshop-lend-the-tools-in-a-safe-order-conditions":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"デッドロックが起こる四条件を照合する",success:"四つの条件を追えました。",run:workshopLendTheToolsInASafeOrderTrials.conditions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-lend-the-tools-in-a-safe-order-prevention":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"予防、貸出し前の判断、回復を分ける",success:"仕事が止まる前後の方法を選べました。",run:workshopLendTheToolsInASafeOrderTrials.prevention.run,draw:drawNoticeLogicTable},
  "fpl-workshop-lend-the-tools-in-a-safe-order-safe":{button:'workshop-lend-the-tools-in-a-safe-order-trial',label:"工具が戻る順序を照合する",success:"全員が完了できる貸し方を確認しました。",run:workshopLendTheToolsInASafeOrderTrials.safe.run,draw:drawNoticeLogicTable},

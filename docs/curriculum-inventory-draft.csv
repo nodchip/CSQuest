@@ -2431,14 +2431,14 @@ OS-Concurrency:トピック:CS Core:5,OS,OS-Concurrency,トピック,CS Core,5,�
 OS-Concurrency:トピック:KA Core:6,OS,OS-Concurrency,トピック,KA Core,6,スレッドの生成・状態・構造,検証済み,生成、実行可能、実行、待機、終了を追い、実行状態とプロセスの共有資源を区別する。,coverage-os-concurrency.md,14,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:7,OS,OS-Concurrency,トピック,KA Core,7,スレッド API,検証済み,実際のPython start、join、is_aliveの結果と失敗を照合し、POSIX pthread_joinとpthread_detachの契約を比べる。,coverage-os-concurrency.md,15,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:8,OS,OS-Concurrency,トピック,KA Core,8,デッドロックと飢餓の条件・緩和,検証済み,四条件、取得順での予防、割当ての安全な完了順、検出後の回復、受付の公平さが成り立つ条件を比べる。,coverage-os-concurrency.md,16,原典照合結果は監査記録参照
-OS-Concurrency:トピック:KA Core:9,OS,OS-Concurrency,トピック,KA Core,9,セマフォ・ミューテックス・条件変数による安全な実装,部分,16・178・629・832で排他、セマフォ、待機時の鍵の解放と再確認を操作。実装と一般の同期機構は未評価。,coverage-os-concurrency.md,17,原典照合結果は監査記録参照
+OS-Concurrency:トピック:KA Core:9,OS,OS-Concurrency,トピック,KA Core,9,セマフォ・ミューテックス・条件変数による安全な実装,検証済み,排他、同時に利用できる数、条件の待機と再確認を使い分け、一件のログの受渡しと二枠の貸出しを実行例で評価する。,coverage-os-concurrency.md,17,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:10,OS,OS-Concurrency,トピック,KA Core,10,共有メモリの競合,部分,15で読取りと書込みの順序を操作。一般の実行や実メモリモデルは未評価。,coverage-os-concurrency.md,18,原典照合結果は監査記録参照
 OS-Concurrency:トピック:Non-core:11,OS,OS-Concurrency,トピック,Non-core,11,OS オブジェクトの原子的アクセス、鍵の粒度、ロックなしの構造,部分,567で原子的な操作、630で鍵の粒度、814で比較交換と再試行、815で ABA と更新番号を固定模型で比較。一般のロックなしリスト、実 OS のオブジェクトや性能は未評価。,coverage-os-concurrency.md,19,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:1,OS,OS-Concurrency,学習成果,CS Core,1,OS の並行処理の利点・欠点,ゲーム内の代替評価を検証済み,待機中の別作業、複数コアでの同時実行と、切替え・共有状態の同期費用を判断する。,coverage-os-concurrency.md,25,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:2,OS,OS-Concurrency,学習成果,CS Core,2,アーキテクチャ上の実行と競合の関係,ゲーム内の代替評価を検証済み,読み取り、加算、書き込みの順序と共有値の関係を追い、割込みやコアの数に応じて失敗する選択を見分ける。,coverage-os-concurrency.md,26,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:3,OS,OS-Concurrency,学習成果,CS Core,3,複数プロセッサの並行処理の問題,ゲーム内の代替評価を検証済み,コアごとの実行と共有値、割込みの範囲、原子的に更新する利点を区別する。,coverage-os-concurrency.md,27,原典照合結果は監査記録参照
-OS-Concurrency:学習成果:KA Core:4,OS,OS-Concurrency,学習成果,KA Core,4,OS の並行処理機構と各機構の利点,部分,16・178で排他と待機・通知を扱う。機構の体系的な比較は未評価。,coverage-os-concurrency.md,28,原典照合結果は監査記録参照
-OS-Concurrency:学習成果:KA Core:5,OS,OS-Concurrency,学習成果,KA Core,5,OS の同期技法と原子操作,部分,16・178・567で鍵、セマフォ、原子的な検査・設定を扱う。OS の基本操作による実装は未評価。,coverage-os-concurrency.md,29,原典照合結果は監査記録参照
+OS-Concurrency:学習成果:KA Core:4,OS,OS-Concurrency,学習成果,KA Core,4,OS の並行処理機構と各機構の利点,ゲーム内の代替評価を検証済み,三つの機構を状況ごとに選び、保護する値、CPUを譲る利点と残数の意味を比較する。,coverage-os-concurrency.md,28,原典照合結果は監査記録参照
+OS-Concurrency:学習成果:KA Core:5,OS,OS-Concurrency,学習成果,KA Core,5,OS の同期技法と原子操作,ゲーム内の代替評価を検証済み,排他的な更新、条件待ちと通知でセマフォの動作を組み立て、原子的な更新が必要な範囲を区別する。,coverage-os-concurrency.md,29,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:KA Core:6,OS,OS-Concurrency,学習成果,KA Core,6,コードから競合と解決策を分析,部分,固定模型の操作順序を比較。実コードの分析と記述は直接評価しない。,coverage-os-concurrency.md,30,原典照合結果は監査記録参照
 OS-Devices:トピック:KA Core:1,OS,OS-Devices,トピック,KA Core,1,バッファリング戦略,部分,129で通信路の容量、746で一重・二重の受取りと処理。可変の速度や実装は未評価。,coverage-os-devices.md,9,原典照合結果は監査記録参照
 OS-Devices:トピック:KA Core:2,OS,OS-Devices,トピック,KA Core,2,DMA、ポーリング、メモリマップド I/O,部分,105・132で待機と DMA、454で手順、747で装置番地、748で環状管理、828で DMA の対応範囲を操作。実機 MMIO、DMA 実装・一般のプロトコルは未評価。,coverage-os-devices.md,10,原典照合結果は監査記録参照
