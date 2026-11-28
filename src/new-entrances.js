@@ -1,3 +1,4 @@
+import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
@@ -5657,6 +5658,16 @@ export const newEntrances={
    {...scenario("人数とともに注文が増える場合、どう比べますか？",workshopMoreHandsMorePanelsTrials.growing.choices,[workshopMoreHandsMorePanelsTrials.growing.answer],"各人が担当する枚数を変えずに調べます。"),operationTrial:"fpl-workshop-more-hands-more-panels-growing"},
    {...scenario("板16枚を四人と八人で仕上げると、この工房ではどちらが早いですか？",workshopMoreHandsMorePanelsTrials.overhead.choices,[workshopMoreHandsMorePanelsTrials.overhead.answer],"連絡にかかる時間も合計に入れます。"),operationTrial:"fpl-workshop-more-hands-more-panels-overhead"},
    {...scenario("計算機で板に見立てた計算を行いました。この記録から何が分かりますか？",workshopMoreHandsMorePanelsTrials.measured.choices,[workshopMoreHandsMorePanelsTrials.measured.answer],"試験ごとに、何を固定したかを読んでください。"),operationTrial:"fpl-workshop-more-hands-more-panels-measured"},
+  ]},
+ 'workshop-signals-and-marks':{region:'workshop',title:"川の水位と灯台の光を、時刻と印で記録する",goal:"いつ測るかと、測った強さを何種類の印に分けるかを考えよう。",person:'lira',
+  endingAlt:"川の水位を指す針と、離れた時刻の観測を残す記録機を工房の仲間が見比べる。",
+  intro:"水位計の針は目盛の間も動きます。係は正時ごとに針を見て、水位を四種類の印で残そうとしています。離れた時刻で読むことと、値をいくつかの印に変えることを分けて試してください。夜には灯台の短い合図も記録します。",
+  lesson:"連続した量を扱うアナログの測定と、区別できる印で値を表すデジタルの記録を比べました。離れた時刻を選ぶ標本化と、値をいくつかの段階に分ける量子化は別です。時刻の間隔や値の区切りによって、記録に残る情報が変わります。",
+  scenarios:[
+   {...scenario("水位計の針と、正時だけの記録では、時刻と値がどう違いますか？",workshopSignalsAndMarksTrials.representations.choices,[workshopSignalsAndMarksTrials.representations.answer],"選んだ時刻と、その時刻に取れる値を分けます。"),operationTrial:"fpl-workshop-signals-and-marks-representations"},
+   {...scenario("灯台の短い合図は、何刻みで読むと残りますか？",workshopSignalsAndMarksTrials.time.choices,[workshopSignalsAndMarksTrials.time.answer],"記録していない時刻1に何があるか見ます。"),operationTrial:"fpl-workshop-signals-and-marks-time"},
+   {...scenario("強さ0.2と0.8、範囲外の4.2は、どう記録しますか？",workshopSignalsAndMarksTrials.quantity.choices,[workshopSignalsAndMarksTrials.quantity.answer],"同じ範囲の値を同じ印で表し、範囲の外には印と別に記録を残します。"),operationTrial:"fpl-workshop-signals-and-marks-quantity"},
+   {...scenario("残らなかった情報に合わせて、測り方をどう変えますか？",workshopSignalsAndMarksTrials.improvements.choices,[workshopSignalsAndMarksTrials.improvements.answer],"短い合図と似た強さを、別の理由で区別できない場合があります。"),operationTrial:"fpl-workshop-signals-and-marks-improvements"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

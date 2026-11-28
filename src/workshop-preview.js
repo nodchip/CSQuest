@@ -1,3 +1,4 @@
+import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
@@ -5208,6 +5209,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-signals-and-marks-representations":{button:'workshop-signals-and-marks-trial',label:"時刻と値の扱いを例ごとに比べる",success:"二つの違いを実例で説明できました。",run:workshopSignalsAndMarksTrials.representations.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-signals-and-marks-time":{button:'workshop-signals-and-marks-trial',label:"読む時刻と合図の記録を比べる",success:"短い合図がどこで残るか見つけました。",run:workshopSignalsAndMarksTrials.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-signals-and-marks-quantity":{button:'workshop-signals-and-marks-trial',label:"四つの印と測れる範囲を調べる",success:"値の区切りと範囲外を確認しました。",run:workshopSignalsAndMarksTrials.quantity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-signals-and-marks-improvements":{button:'workshop-signals-and-marks-trial',label:"問題ごとの測り方を選び直す",success:"必要な情報を残す方法を分けられました。",run:workshopSignalsAndMarksTrials.improvements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-more-hands-more-panels-fixed":{button:'workshop-more-hands-more-panels-trial',label:"全体を16枚にして時間を測る",success:"同じ仕事の所要時間を比べられました。",run:workshopMoreHandsMorePanelsTrials.fixed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-more-hands-more-panels-growing":{button:'workshop-more-hands-more-panels-trial',label:"一人16枚のまま全体の枚数を増やす",success:"増えた注文にも対応できるか比べられました。",run:workshopMoreHandsMorePanelsTrials.growing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-more-hands-more-panels-overhead":{button:'workshop-more-hands-more-panels-trial',label:"準備と連絡の費用を合わせて比べる",success:"どこで時間が増えたかを説明できました。",run:workshopMoreHandsMorePanelsTrials.overhead.run,draw:drawNoticeLogicTable},

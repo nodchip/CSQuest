@@ -41,8 +41,10 @@ const groups=[
  {id:'design-principles',title:"役に立つ言語の決まりを選ぶ",quests:['workshop-four-design-questions','workshop-checks-at-the-boundary','workshop-language-translation-costs','workshop-design-a-delivery-language','workshop-one-binary-two-hosts','workshop-energy-across-a-language-tool']},
  {id:'inclusive-languages',title:"いろいろな人が使える言葉を作る",quests:['workshop-languages-and-reading-tools','workshop-readable-structure-and-formats','workshop-names-and-roles','workshop-letters-in-shared-records']},
  {id:'computer-building-blocks',title:"計算機の部品と仕事をつなぐ",quests:['workshop-parts-of-a-computer','workshop-sum-and-carry-gates','workshop-layers-of-a-tool','workshop-requests-across-a-bridge','workshop-trace-the-ledger-failure','workshop-overlapping-workbench-steps','workshop-more-hands-more-panels']},
+ {id:'clock-state-and-work',title:"信号と状態から計算の動きを調べる",quests:['workshop-signals-and-marks']},
 ];
 const prerequisites={
+ 'workshop-signals-and-marks':["workshop-more-hands-more-panels"],
  'workshop-more-hands-more-panels':["workshop-overlapping-workbench-steps"],
  'workshop-overlapping-workbench-steps':["workshop-trace-the-ledger-failure"],
  'workshop-trace-the-ledger-failure':["workshop-requests-across-a-bridge"],

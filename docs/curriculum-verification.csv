@@ -1453,3 +1453,5 @@ SF-Overview:outcome:cs-core:7,workshop-trace-the-ledger-failure,docs/workshop-tr
 SF-Overview:topic:cs-core:5,workshop-overlapping-workbench-steps,docs/workshop-overlapping-workbench-steps-audit.md,tests/workshop-overlapping-workbench-steps.test.js,docs/workshop-overlapping-workbench-steps-audit.md
 SF-Overview:topic:cs-core:6,workshop-more-hands-more-panels,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,docs/workshop-more-hands-more-panels-audit.md
 SF-Overview:outcome:cs-core:8,workshop-more-hands-more-panels,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,docs/workshop-more-hands-more-panels-audit.md
+SF-Foundations:topic:cs-core:1,workshop-signals-and-marks,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,docs/workshop-signals-and-marks-audit.md
+SF-Foundations:outcome:cs-core:1,workshop-signals-and-marks,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,docs/workshop-signals-and-marks-audit.md
