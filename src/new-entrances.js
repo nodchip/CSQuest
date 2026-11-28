@@ -1,3 +1,4 @@
+import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
@@ -8079,6 +8080,15 @@ export const newEntrances={
    {...scenario("棚を設けると、送り手の受付時刻と最後の処理時刻はどうなりますか？",bufferedDispatch.buffer.choices,[bufferedDispatch.buffer.answer],"同じ読み手だという条件を見ます。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-buffer"},
    {...scenario("置ける二通で棚が一杯です。失えない新しい伝言Dをどうしますか？",bufferedDispatch.full.choices,[bufferedDispatch.full.answer],"置く場所と、送り手で保てるかを確かめます。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-full"},
    {...scenario("差し出す伝言が処理より速く届き続けます。長い間にどうなりますか？",bufferedDispatch.rate.choices,[bufferedDispatch.rate.answer],"一時的な空きと、処理が続けられる速さを区別します。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-rate"},
+  ]},
+ 'workshop-watch-two-delivery-slots-with-one-dispatcher':{region:'workshop',title:"二つの受け口から、届いた伝言を見分けられました",goal:"どの受け口が使え、どの仕事の結果が戻ったかを区別しよう。",person:'lira',
+  endingAlt:"高い工房で一人の受付係が二つの伝言口を見守り、届いた方の札を取り出している。",
+  intro:"二つの受け口を一人で見守ります。片方がまだ空でも、読める相手と、別の仕事を進められる時を選びましょう。",
+  lesson:"低速な複数の接続で通信を扱うときは、読み書きできる接続を見つけ、接続ごとの処理へ振り分けます。準備できたという通知後でも、実際の読取りで待ちが必要になる場合があります。非同期に開始した操作では、完了を待つ間に、結果に依存しない作業を実行できます。",
+  scenarios:[
+   {...scenario("Aにだけ読み取り可能の知らせが来ました。どうしますか？",ioReadinessAndCompletion.select.choices,[ioReadinessAndCompletion.select.answer],"どの接続から得た知らせかを確認します。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-select"},
+   {...scenario("通知の後、別の読み手が先に取ってAが空になりました。次に何をしますか？",ioReadinessAndCompletion.ready.choices,[ioReadinessAndCompletion.ready.answer],"通知と実際の読取りの結果を見ます。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-ready"},
+   {...scenario("Aに非同期の要求を出しました。結果を待つ時はどうしますか？",ioReadinessAndCompletion.completion.choices,[ioReadinessAndCompletion.completion.answer],"結果が必要な仕事と、結果がなくてもできる仕事を分けます。"),operationTrial:"fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-completion"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

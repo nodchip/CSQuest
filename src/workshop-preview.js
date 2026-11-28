@@ -1,3 +1,4 @@
+import {ioReadinessAndCompletion} from "./workshop-watch-two-delivery-slots-with-one-dispatcher.js";
 import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
@@ -5432,6 +5433,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-select":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"複数の接続から準備できたものを選ぶ",success:"通知の来た受け口から取れました。",run:ioReadinessAndCompletion.select.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-ready":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"読取りの競合時に再度準備を待つ",success:"まだ接続が続く場合を区別できました。",run:ioReadinessAndCompletion.ready.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-watch-two-delivery-slots-with-one-dispatcher-completion":{button:'workshop-watch-two-delivery-slots-with-one-dispatcher-trial',label:"完了と保留を見分けて独立した仕事を行う",success:"二つの仕事を適切な順で進められました。",run:ioReadinessAndCompletion.completion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-buffer":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"棚のある場合とない場合で二つの時刻を比べる",success:"棚で短くできた待ちを見つけました。",run:bufferedDispatch.buffer.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-full":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"棚が一杯の時に保留か受付拒否かを使い分ける",success:"伝言Dを保ったまま待てました。",run:bufferedDispatch.full.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-rate":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"有限の置き場と流量を判断する",success:"送り手の量と受け手の能力を合わせられました。",run:bufferedDispatch.rate.run,draw:drawNoticeLogicTable},

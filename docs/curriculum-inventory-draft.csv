@@ -2639,7 +2639,7 @@ PDC-Communication:トピック:KA Core:5c,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5d,PDC,PDC-Communication,トピック,KA Core,5d,完全性、機密性、認証、認可,検証済み,接続相手と保護された経路、利用者の認証と読取りの認可を区別する。,coverage-pdc-communication.md,22,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5e,PDC,PDC-Communication,トピック,KA Core,5e,形式、整列化、検証、暗号化、圧縮,検証済み,二バイトの長さとバイト順、gzipの往復、受信時の長さ・形式・展開量、暗号化との差を選ぶ。,coverage-pdc-communication.md,23,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5f,PDC,PDC-Communication,トピック,KA Core,5f,接続、バッファ、飽和時の待機・破棄、流量,検証済み,一人の送り手と受付を結んだ固定場面で、棚容量0または2と、満員時の残し方・流量を比較する。,coverage-pdc-communication.md,24,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5g,PDC,PDC-Communication,トピック,KA Core,5g,多重化、完了・スケジューラ、非同期 API,部分,997で２通信路の準備通知、通知後の競合、非同期操作の保留と完了を比較。実 API・スケジューラ・一般の多重化は未評価。,coverage-pdc-communication.md,25,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5g,PDC,PDC-Communication,トピック,KA Core,5g,多重化、完了・スケジューラ、非同期 API,検証済み,二つの接続について選択・振り分け、通知後に空の場合と非同期の保留・完了を比較する。,coverage-pdc-communication.md,25,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5h,PDC,PDC-Communication,トピック,KA Core,5h,通信路の形式化と解析,部分,1000で２主体の待ち合わせ・１通箱の有限状態を全探索し、完了とデッドロックを区別。CSP の構文や一般の形式的検証は未評価。,coverage-pdc-communication.md,26,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5i,PDC,PDC-Communication,トピック,KA Core,5i,待ち行列理論による性能予測,部分,993で M/M/1 の定常平均、994で有限観測の未完了時間、995で疑似乱数による４つの有限観測を比較。有限バッファ、実測や一般の分布は未評価。,coverage-pdc-communication.md,27,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5j,PDC,PDC-Communication,トピック,KA Core,5j,逐次一貫性と release/acquire,検証済み,逐次一貫な六通りの並びと非逐次一貫の模型、公開の条件を比較する。,coverage-pdc-communication.md,28,原典照合結果は監査記録参照
