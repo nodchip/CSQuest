@@ -3538,7 +3538,7 @@ SF-Reliability:トピック:CS Core:2,SF,SF-Reliability,トピック,CS Core,2,�
 SF-Reliability:トピック:CS Core:3,SF,SF-Reliability,トピック,CS Core,3,冗長性による信頼性,部分,再送・符号・複製の固定例は子項目に記載。一般の信頼性設計は未評価。,coverage-sf-reliability.md,11,原典照合結果は監査記録参照・親子重複候補
 SF-Reliability:トピック:CS Core:3a,SF,SF-Reliability,トピック,CS Core,3a,確認と再試行,検証済み,最初のデータと応答の損失、期限切れ、同じIDで再送と重複処理、再試行の上限を選択して照合する。,coverage-sf-reliability.md,12,原典照合結果は監査記録参照
 SF-Reliability:トピック:CS Core:3b,SF,SF-Reliability,トピック,CS Core,3b,冗長符号化,検証済み,Hamming符号で一位置を訂正し、SECDEDで二重を通知する例、CRCの検出、返事なしの訂正、RAID型の失われた装置の復元を照合する。,coverage-sf-reliability.md,13,原典照合結果は監査記録参照
-SF-Reliability:トピック:CS Core:3c,SF,SF-Reliability,トピック,CS Core,3c,複製・ミラー,部分,依頼229で装置故障と誤更新を比較。非同期複製・分断時の復旧全般は未評価。,coverage-sf-reliability.md,14,原典照合結果は監査記録参照
+SF-Reliability:トピック:CS Core:3c,SF,SF-Reliability,トピック,CS Core,3c,複製・ミラー,検証済み,装置故障時のミラー切替え、同じ誤更新の伝播、別時点の控え、複製の遅れ、共有の故障原因を比較する。,coverage-sf-reliability.md,14,原典照合結果は監査記録参照
 SF-Reliability:トピック:KA Core:4,SF,SF-Reliability,トピック,KA Core,4,冗長化以外の方法、ジャーナリングなど,部分,依頼136で単一送金、736でファイル管理情報の確定記録を再適用。実ファイルシステムや一般の復旧手法は未評価。,coverage-sf-reliability.md,15,原典照合結果は監査記録参照
 SF-Reliability:学習成果:CS Core:1,SF,SF-Reliability,学習成果,CS Core,1,プログラム・システムの誤り、ハードウェア故障と例外を区別,ゲーム内の代替評価を検証済み,実装・物理記憶・OSファイルの前提・整数除算の例外を分け、調べる箇所や例外後に案内を返す条件を選ぶ。,coverage-sf-reliability.md,21,原典照合結果は監査記録参照
 SF-Reliability:学習成果:CS Core:2,SF,SF-Reliability,学習成果,CS Core,2,検出・処理・復旧の違いと実現方法を説明,ゲーム内の代替評価を検証済み,確認がないことを検出し、処理として上限付き再試行を選び、重複を避ける記録と正しい終了による復旧を区別する。,coverage-sf-reliability.md,22,原典照合結果は監査記録参照

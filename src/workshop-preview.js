@@ -1,3 +1,4 @@
+import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
@@ -5232,6 +5233,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-spare-ledger-mirroring":{button:'workshop-keep-a-spare-ledger-trial',label:"困りごとごとに復旧先を選ぶ",success:"装置の故障と誤った更新を分けました。",run:workshopKeepASpareLedgerTrials.mirroring.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-spare-ledger-version":{button:'workshop-keep-a-spare-ledger-trial',label:"控えとその後の記録を比べる",success:"復元できる時点を確かめられました。",run:workshopKeepASpareLedgerTrials.version.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-spare-ledger-pending":{button:'workshop-keep-a-spare-ledger-trial',label:"更新の遅れと切替えを調べる",success:"書ける役割と知らない更新を区別しました。",run:workshopKeepASpareLedgerTrials.pending.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-spare-ledger-domains":{button:'workshop-keep-a-spare-ledger-trial',label:"独立した障害と同じ原因を比べる",success:"一緒に止まらない配置の意味が分かりました。",run:workshopKeepASpareLedgerTrials.domains.run,draw:drawNoticeLogicTable},
  "fpl-workshop-repair-the-altered-mark-correction":{button:'workshop-repair-the-altered-mark-trial',label:"確認の組から一箇所を直す",success:"一つの印を戻し、もう一度確認に通しました。",run:workshopRepairTheAlteredMarkTrials.correction.run,draw:drawNoticeLogicTable},
  "fpl-workshop-repair-the-altered-mark-extended":{button:'workshop-repair-the-altered-mark-trial',label:"全体の確認で訂正するか判断する",success:"直せる場合と知らせる場合を区別しました。",run:workshopRepairTheAlteredMarkTrials.extended.run,draw:drawNoticeLogicTable},
  "fpl-workshop-repair-the-altered-mark-network":{button:'workshop-repair-the-altered-mark-trial',label:"CRCの検出と受け手での訂正を比べる",success:"通信に合う二つの使い方を選べました。",run:workshopRepairTheAlteredMarkTrials.network.run,draw:drawNoticeLogicTable},

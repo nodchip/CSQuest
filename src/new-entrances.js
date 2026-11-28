@@ -1,3 +1,4 @@
+import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
@@ -5921,6 +5922,16 @@ export const newEntrances={
    {...scenario("位置を示す確認が同じでも、一箇所と二箇所の誤りをどう区別しますか？",workshopRepairTheAlteredMarkTrials.extended.choices,[workshopRepairTheAlteredMarkTrials.extended.answer],"全体を一つの組にした確認の結果も見ます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-extended"},
    {...scenario("通信で誤りが見つかったとき、返事ですぐ送り直してもらえないならどうしますか？",workshopRepairTheAlteredMarkTrials.network.choices,[workshopRepairTheAlteredMarkTrials.network.answer],"検出で分かることと、訂正できる符号が持つ情報を分けます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-network"},
    {...scenario("三つに分けた装置のうち一つか二つが止まりました。何が復元できますか？",workshopRepairTheAlteredMarkTrials.storage.choices,[workshopRepairTheAlteredMarkTrials.storage.answer],"残った記録と、確認札の数を見ます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-storage"},
+  ]},
+ 'workshop-keep-a-spare-ledger':{region:'workshop',title:"倉庫が止まったとき、どの台帳から仕事を戻すか決める",goal:"同じ更新を受ける複製と、前の時点を保つ控えを使い分けよう。",person:'lira',
+  endingAlt:"工房の仲間が無事な収納棚から複製を移し、別に保管した古い版の台帳を守る。",
+  intro:"工房の台帳は二つの倉庫に置き、毎日別の控えも残しています。倉庫が壊れた場合と、係が誤った数を書いた場合を試し、どの時点まで戻せるか調べます。遠くの倉庫へ更新がまだ届かない場合も考えてください。",
+  lesson:"ミラーや複製を置くと、一台を失っても読める場合があります。誤った更新が全部に広がることもあるため、前の版を別に残す控えには違う役割があります。離れた複製への切替えでは更新の遅れと両方への書込みを管理し、同じ原因で止まる配置にも注意します。",
+  scenarios:[
+   {...scenario("本倉庫が読めない場合と、誤った0が複製にも届いた場合で、どこから戻しますか？",workshopKeepASpareLedgerTrials.mirroring.choices,[workshopKeepASpareLedgerTrials.mirroring.answer],"今読める記録と、更新前を保つ控えの値を比べます。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-mirroring"},
+   {...scenario("別の控えの後に正しく追加して、その次の更新を間違えました。何を戻せますか？",workshopKeepASpareLedgerTrials.version.choices,[workshopKeepASpareLedgerTrials.version.answer],"控えを取った時刻を思い出します。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-version"},
+   {...scenario("遠くの倉庫を本館の代わりにする前に、何を確かめますか？",workshopKeepASpareLedgerTrials.pending.choices,[workshopKeepASpareLedgerTrials.pending.answer],"届いていない更新と、切替え後にどちらが書けるかを見ます。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-pending"},
+   {...scenario("二つの倉庫が同じ電源で止まる場合、複製に何が起きますか？",workshopKeepASpareLedgerTrials.domains.choices,[workshopKeepASpareLedgerTrials.domains.answer],"一度に両方が止まる原因を考えます。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-domains"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
