@@ -9,6 +9,8 @@ CS2023 の OS-Principles を扱う。アプリからアクセスできる範囲�
 
 装置の動作と時間はゲーム内の有限模型。実機のIOMMU設定、ドライバの動作、実サービスのスループット、任意の業務の設計は評価しない。
 
+CPU、記憶装置、セマフォで同じ仕事が後回しになる条件と緩和策は、[二人とも止まる仕事と、一人が待ち続ける仕事を見分ける](workshop-give-the-next-worker-a-turn-audit.md) で照合する。
+
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [Linux kernel Dynamic DMA mapping guide](https://docs.kernel.org/core-api/dma-api-howto.html)
 - [Linux kernel VFIO](https://docs.kernel.org/driver-api/vfio.html)
