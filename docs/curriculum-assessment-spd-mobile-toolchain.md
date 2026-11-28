@@ -8,3 +8,5 @@
 `tests/mobile-toolchain.test.js` は２依頼×２言語×２環境の選択、手順と従来記録の復元を検査する。`tests/mobile-virtual-sensor.test.js` は仮想値０・９・10・12における閾値の判定、境界の振り返りと記録復元を検査する。仮想値は架空で、実際のセンサーを読まない。画面、途中記録と元の依頼を達成した後の記録保持は `src/app.js` と `src/mobile-platform-choice.js` を確認し、[進捗記録](progress.md)のローカル・公開版の操作結果を参照する。９・10の境界は公開版でも操作と途中再開を確認した。
 
 これらは元の依頼の達成条件には含まれず、その達成だけでは追加課題の完了を示さない。固定例やテストは、実端末・実開発環境を使った能力、すべての環境の対応や技能の網羅を保証しない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-audit.md)を参照。

@@ -7,3 +7,5 @@
 `tests/mobile-general-compare.test.js` は３状況と３選択の正誤、保存の復元を検査する。`tests/mobile-session-recovery.test.js` は２端末・２方式の結果と段階、途中記録を検査する。画面の選択と保存は `src/app.js`、`src/mobile-platform-choice.js` と[進捗記録](progress.md)に記したローカル・公開版の操作で確認した。
 
 固定された状況・選択肢の理解を扱う代替体験であり、一般の開発環境・端末・言語・アーキテクチャの網羅的な比較や、自由な言葉で説明する能力を直接評価しない。追加課題は元の依頼の達成条件に含まれないため、依頼を達成しただけでは追加課題を終えた証拠にならない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-audit.md)を参照。

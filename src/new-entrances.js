@@ -1,3 +1,4 @@
+import {mobileLanguagesAndToolchains} from "./workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app.js";
 import {relationalAndDocumentWays} from "./workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service.js";
 import {webRequestsEventsServerless} from "./workshop-choose-between-resource-requests-events-and-on-demand-processing-for-harbor-work.js";
 import {timetableBookingMicroservices} from "./workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation.js";
@@ -14575,6 +14576,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ便に二件の予約があり、便の時刻は一か所で直したい場合はどうしますか？",relationalAndDocumentWays.observe.choices,[relationalAndDocumentWays.observe.answer],"実際に結びつけた予約と便"),operationTrial:"fpl-workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-observe"},
    {...scenario("公開の知らせを便ごとに一まとまりで読み、書くときの条件を比べます。どんな選び方ですか？",relationalAndDocumentWays.review.choices,[relationalAndDocumentWays.review.answer],"キーと文書の模型"),operationTrial:"fpl-workshop-compare-a-relational-join-and-a-keyed-notice-document-for-a-web-service-review"},
+  ]},
+ 'workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app':{region:'workshop',title:"持ち歩く案内を作る言語と、動きを確かめる道具を選ぼう",goal:"端末向けの言語と道具、汎用の計算と端末の確認を対応づけます。",person:'lira',
+  endingAlt:"港は小さな端末でも使える案内を作ります。表示する時刻を決める計算は、机の道具と同じように調べられます。端末の権限や画面の開き直しは、端末の環境でも確かめます。",
+  intro:"港は小さな端末でも使える案内を作ります。表示する時刻を決める計算は、机の道具と同じように調べられます。端末の権限や画面の開き直しは、端末の環境でも確かめます。",
+  lesson:"モバイル開発では、言語で書く計算に加え、OSのAPI、ライフサイクル、通信やセンサー、端末の画面を扱います。SDKや端末を選び、どの環境で何を確かめたかを残します。",
+  scenarios:[
+   {...scenario("台帳の時刻を選ぶ計算と、端末の画面で操作を受ける処理はどのように確かめますか？",mobileLanguagesAndToolchains.observe.choices,[mobileLanguagesAndToolchains.observe.answer],"言語と実行環境"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-observe"},
+   {...scenario("エミュレーターで案内が開きました。追加でどの場面を調べたいですか？",mobileLanguagesAndToolchains.review.choices,[mobileLanguagesAndToolchains.review.answer],"試験の根拠"),operationTrial:"fpl-workshop-match-a-mobile-language-toolchain-and-device-test-to-a-harbor-app-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
