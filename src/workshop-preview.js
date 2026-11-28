@@ -1,3 +1,4 @@
+import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
 import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
 import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
 import {lanternRotationRepresentations} from "./workshop-choose-a-rotation-for-a-lantern-between-two-key-poses.js";
@@ -5754,6 +5755,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-rig":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"骨の親子関係と静止姿勢をそろえ、頂点の重みとキーフレームで再生時の変形を確かめます。",run:bindBudArmature.rig.run,reference:bindBudArmature.rig.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-captureWeights":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"二つの位置の中点なので半分ずつです。多数の姿勢を使うと、別の動きでも同じ重みで合うかを点検できます。",run:bindBudArmature.captureWeights.run,reference:bindBudArmature.captureWeights.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-roundTrip":{button:'workshop-build-bind-and-export-a-small-leaf-spirit-rig-trial',label:"この判断を試す",success:"別の場で読む形式に移したら、形、関節の位置、重み、動きの開始と終了を確かめます。頂点数は法線などの属性の分かれ目でも変わり得ます。",run:bindBudArmature.roundTrip.run,reference:bindBudArmature.roundTrip.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-forward":{button:'workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-trial',label:"この判断を試す",success:"最初の棒は上へ長さ1。二つ目の向きは90°−90°＝0°なので、ひじから右へ長さ1です。",run:lanternArmKinematics.forward.run,reference:lanternArmKinematics.forward.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-inverse":{button:'workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-trial',label:"この判断を試す",success:"位置と向きを指定したとき、両方の条件を照合します。位置だけなら、棒を折る向きが違う複数の解があり得ます。",run:lanternArmKinematics.inverse.run,reference:lanternArmKinematics.inverse.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-reach":{button:'workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-trial',label:"この判断を試す",success:"棒がまっすぐ伸びたときでも合計は2です。距離が範囲内でも、角度制限や求める向きで使える姿勢は変わります。",run:lanternArmKinematics.reach.run,reference:lanternArmKinematics.reach.reference,draw:drawNoticeLogicTable},

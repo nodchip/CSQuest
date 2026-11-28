@@ -1589,9 +1589,9 @@ GIT-Animation:トピック:KA Core:3,GIT,GIT-Animation,トピック,KA Core,3,�
 GIT-Animation:トピック:KA Core:3a,GIT,GIT-Animation,トピック,KA Core,3a,キーフレームの線形・球面線形・スプライン補間,検証済み,固定場面で３方式を選び、接線付き Hermite の途中の位置を計算する,coverage-git-animation.md,17,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:4,GIT,GIT-Animation,トピック,KA Core,4,順運動学・逆運動学,検証済み,相対角度から姿勢を求める問題と、姿勢から相対角度を探す問題を比較する,coverage-git-animation.md,18,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5,GIT,GIT-Animation,トピック,KA Core,5,スキニングのアルゴリズム,部分,子項目５a〜５eの固定例を参照。双対クォータニオンや一般の３次元制作は未評価。,coverage-git-animation.md,19,原典照合結果は監査記録参照・親子重複候補
-GIT-Animation:トピック:KA Core:5a,GIT,GIT-Animation,トピック,KA Core,5a,スキニングの捕捉,部分,原典の Capturing の解釈の一例として、1257で観測例に合う重みを比較。原典は詳細を指定しておらず、一般的な捕捉手法の網羅は未確認。,coverage-git-animation.md,20,原典照合結果は監査記録参照
+GIT-Animation:トピック:KA Core:5a,GIT,GIT-Animation,トピック,KA Core,5a,スキニングの捕捉,検証済み,原典の Capturing を、観測した姿勢と変形から重みを合わせる簡単な例として扱う,coverage-git-animation.md,20,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5b,GIT,GIT-Animation,トピック,KA Core,5b,線形ブレンドと双対クォータニオン,部分,185で平面２変換の線形ブレンド。双対クォータニオンと一般のメッシュは未評価。,coverage-git-animation.md,21,原典照合結果は監査記録参照
-GIT-Animation:トピック:KA Core:5c,GIT,GIT-Animation,トピック,KA Core,5c,リギング,部分,1251で固定位置の２本の骨をつなぎ、１点の重みと３姿勢を試す。自由な３次元リグ構築や実ソフトは未評価。,coverage-git-animation.md,22,原典照合結果は監査記録参照
+GIT-Animation:トピック:KA Core:5c,GIT,GIT-Animation,トピック,KA Core,5c,リギング,検証済み,実際に作った胴と葉の骨、頂点グループ、姿勢の手順を選び、書き出しと比較する,coverage-git-animation.md,22,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5d,GIT,GIT-Animation,トピック,KA Core,5d,ブレンド形状,部分,1249で基準の２次元の口に笑顔と開口の変化を重み付きで加え、３見本に合わせる。３次元形状の制作や実ソフトは未評価。,coverage-git-animation.md,23,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:5e,GIT,GIT-Animation,トピック,KA Core,5e,姿勢空間変形,部分,1250で１関節の３角度から２次元の補正量を選び、手動と連動を比較。一般の姿勢空間・３次元制作は未評価。,coverage-git-animation.md,24,原典照合結果は監査記録参照
 GIT-Animation:トピック:KA Core:6,GIT,GIT-Animation,トピック,KA Core,6,モーションキャプチャ,部分,子項目６a〜６dの架空の固定例を参照。実収録や実利用者との共同設計は未評価。,coverage-git-animation.md,25,原典照合結果は監査記録参照・親子重複候補
@@ -1606,7 +1606,7 @@ GIT-Animation:学習成果:KA Core:2,GIT,GIT-Animation,学習成果,KA Core,2,�
 GIT-Animation:学習成果:KA Core:3,GIT,GIT-Animation,学習成果,KA Core,3,位置・向きから逆運動学で関節の向き,ゲーム内の代替評価を検証済み,同じ位置へ届く二つの姿勢から指定向きを満たす角度を選び、届かない場合を判定する,coverage-git-animation.md,39,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:4,GIT,GIT-Animation,学習成果,KA Core,4,回転表現のトレードオフ比較,ゲーム内の代替評価を検証済み,オイラー角、行列、単位クォータニオンの制約を比べ、角度の継ぎ目で短い回転を選ぶ,coverage-git-animation.md,40,原典照合結果は監査記録参照
 GIT-Animation:学習成果:KA Core:5,GIT,GIT-Animation,学習成果,KA Core,5,スプライン補間のプログラム,ゲーム内の代替評価を検証済み,位置と向きの区間探索、時刻の換算、接線、回転の正規化、境界検査を選ぶ,coverage-git-animation.md,41,原典照合結果は監査記録参照
-GIT-Animation:学習成果:KA Core:6,GIT,GIT-Animation,学習成果,KA Core,6,既存ソフトで単純な有機的形状を構築・リグ付け・アニメーション制作,未照合,実際のソフトでの制作は未評価。,coverage-git-animation.md,42,原典照合結果は監査記録参照
+GIT-Animation:学習成果:KA Core:6,GIT,GIT-Animation,学習成果,KA Core,6,既存ソフトで単純な有機的形状を構築・リグ付け・アニメーション制作,ゲーム内の代替評価を検証済み,Blenderで作成・glTF書き出し・読み直した有機的な形の制作工程を選択し、観測された姿勢を点検する,coverage-git-animation.md,42,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:1,GIT,GIT-Fundamentals,トピック,CS Core,1,グラフィックス・対話技術の用途とリスク,部分,用途とリスクの固定例は子項目を参照。一般的な比較は未評価。,coverage-git-fundamentals.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Fundamentals:トピック:CS Core:1a,GIT,GIT-Fundamentals,トピック,CS Core,1a,娯楽・事業・科学での用途,検証済み,芝居の加工と創作、操作で変わる遊び、注文・設計・加工、実測に基づく可視化、画像からの計測、VR・AR・MR の用途を区別する。,coverage-git-fundamentals.md,10,原典照合結果は監査記録参照
 GIT-Fundamentals:トピック:CS Core:1b,GIT,GIT-Fundamentals,トピック,CS Core,1b,知的財産・偽画像・顔認識・プライバシー,検証済み,展示の許可と出典、映像の署名と発言の事実、顔照合の二種類の誤りと必要な情報を区別する。,coverage-git-fundamentals.md,11,原典照合結果は監査記録参照

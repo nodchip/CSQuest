@@ -1,3 +1,4 @@
+import {bindBudArmature} from "./workshop-build-bind-and-export-a-small-leaf-spirit-rig.js";
 import {lanternArmKinematics} from "./workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles.js";
 import {inBetweenCurveFrames} from "./workshop-place-in-between-frames-along-a-smooth-motion-curve.js";
 import {lanternRotationRepresentations} from "./workshop-choose-a-rotation-for-a-lantern-between-two-key-poses.js";
@@ -11324,6 +11325,15 @@ export const newEntrances={
    {...scenario("肩を90°、ひじを肩の向きから−90°曲げます。先端はどこを向きますか？",lanternArmKinematics.forward.choices,[lanternArmKinematics.forward.answer],"平面で二つの長さ1の棒をつなぐ"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-forward"},
    {...scenario("二つの姿勢で同じ位置に着きます。ランタンを右向きに置けるのはどちらですか？",lanternArmKinematics.inverse.choices,[lanternArmKinematics.inverse.answer],"先端の位置が同じ二つの姿勢"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-inverse"},
    {...scenario("右へ3離れた棚に、長さ1の腕を二つ使って届きますか？",lanternArmKinematics.reach.choices,[lanternArmKinematics.reach.answer],"届くかどうかを先に調べる"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-reach"},
+  ]},
+ 'workshop-build-bind-and-export-a-small-leaf-spirit-rig':{region:'workshop',title:"芽の精霊に骨を通し、別の舞台で動くか確かめよう",goal:"形、親子の骨、重み、姿勢を作る順を決め、書き出し後の点検を選びます。",person:'lira',
+  endingAlt:"職人が芽の精霊に胴と葉の二本の骨を通し、曲がり方を調べている",
+  intro:"芽の精霊を別の工房の舞台にも持って行きます。面の形に骨をつなぎ、動きも渡せる形式にします。",
+  lesson:"リギングでは、静止姿勢に骨や操作点を用意して親子関係と頂点の重みを設定します。スキニングではその重みで関節の姿勢を面の変形に伝えます。制作ソフトでは姿勢をキーに記録し、書き出したモデルを読み直して関節、重み、アニメーションが使えることを確かめます。",
+  scenarios:[
+   {...scenario("胴の動きが葉へ伝わるように、形と関節をどう用意しますか？",bindBudArmature.rig.choices,[bindBudArmature.rig.answer],"芽の精霊のリグを作る工程"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-rig"},
+   {...scenario("観測と同じ位置へ動くには、どの重みにしますか？",bindBudArmature.captureWeights.choices,[bindBudArmature.captureWeights.answer],"一つの点で観測した位置に合う重みを求める"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-captureWeights"},
+   {...scenario("読み直したモデルも舞台で動くと判断するには、何を確かめますか？",bindBudArmature.roundTrip.choices,[bindBudArmature.roundTrip.answer],"Blender 5.3 で書き出した芽の精霊"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-roundTrip"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
