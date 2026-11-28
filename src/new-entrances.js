@@ -1,3 +1,4 @@
+import {verifyAndValidateTheGateNeed} from "./workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need.js";
 import {operationsFeedbackAndResilientRouteService} from "./workshop-use-operational-feedback-to-keep-a-route-information-service-resilient.js";
 import {releaseManagementForConstructedSoftware} from "./workshop-promote-a-tested-build-with-a-versioned-handoff-and-a-recovery-plan.js";
 import {implementChangesAcrossAnExistingRepository} from "./workshop-trace-and-implement-a-change-with-existing-exports-and-saved-records.js";
@@ -13239,6 +13240,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("入力と通信の失敗を区別し、三つの経路で何を利用者に返しますか？",operationsFeedbackAndResilientRouteService.observe.choices,[operationsFeedbackAndResilientRouteService.observe.answer],"案内の部品を使った三つの経路"),operationTrial:"fpl-workshop-use-operational-feedback-to-keep-a-route-information-service-resilient-observe"},
    {...scenario("工房と運用の人は、修正のためにどんな記録と試験を共有しますか？",operationsFeedbackAndResilientRouteService.review.choices,[operationsFeedbackAndResilientRouteService.review.answer],"工房と運用の人が協力する"),operationTrial:"fpl-workshop-use-operational-feedback-to-keep-a-route-information-service-resilient-review"},
+  ]},
+ 'workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need':{region:'workshop',title:"決めた通りに動くかと、旅人が目的を果たせるかを確かめよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房の札には決めた言葉が表示されました。旅人が、閉じた門の代わりにどこへ行くか分かったかも確かめます。",
+  intro:"工房の札には決めた言葉が表示されました。旅人が、閉じた門の代わりにどこへ行くか分かったかも確かめます。",
+  lesson:"検証は決めた仕様に沿って作れているかを確かめます。妥当性確認は作ったものが目的と利用の場面に合うかを確かめます。両方の根拠と試した条件を残します。",
+  scenarios:[
+   {...scenario("二つの記録では、それぞれ何が確認できましたか？",verifyAndValidateTheGateNeed.observe.choices,[verifyAndValidateTheGateNeed.observe.answer],"二つの確認"),operationTrial:"fpl-workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need-observe"},
+   {...scenario("改修したときにどんな二つの試験を行いますか？",verifyAndValidateTheGateNeed.review.choices,[verifyAndValidateTheGateNeed.review.answer],"改修の確かめ方"),operationTrial:"fpl-workshop-verify-a-gate-notice-against-its-specification-and-validate-the-need-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
