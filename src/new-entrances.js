@@ -1,3 +1,4 @@
+import {responsiveMapAcrossPlatforms} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
 import {lanternRegisterArchitectureComparison} from "./workshop-choose-an-architecture-for-two-views-of-a-lantern-register.js";
 import {designGateNoticeTradeoffs} from "./workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice.js";
 import {platformAndDeviceGuideConstraints} from "./workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal.js";
@@ -12519,6 +12520,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("表示を三回変更する予定ならどの構成が合いますか？",lanternRegisterArchitectureComparison.observe.choices,[lanternRegisterArchitectureComparison.observe.answer],"表示を追加する場合の二つの設計"),operationTrial:"fpl-workshop-choose-an-architecture-for-two-views-of-a-lantern-register-observe"},
    {...scenario("共通の設定と別々の表示を確かめるには、どの役割を調べますか？",lanternRegisterArchitectureComparison.review.choices,[lanternRegisterArchitectureComparison.review.answer],"例にするモデル・ビュー・コントローラー"),operationTrial:"fpl-workshop-choose-an-architecture-for-two-views-of-a-lantern-register-review"},
+  ]},
+ 'workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts':{region:'workshop',title:"地図の案内を、狭い画面と広い画面で読みやすく並べよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房は携帯用の水晶と広場の表示板で、同じ閉鎖情報を届けます。紙の大きさが変わっても、順序が分かるようにします。",
+  intro:"工房は携帯用の水晶と広場の表示板で、同じ閉鎖情報を届けます。紙の大きさが変わっても、順序が分かるようにします。",
+  lesson:"複数のプラットフォームで利用できるようにするには、同じ用件、文の順序、操作の意味を保ち、幅や機能に応じて配置と補助情報を変えます。見え方、入力、機能が足りない場合を別々に確認します。",
+  scenarios:[
+   {...scenario("同じ内容を幅の違う画面に表示するには、何を変えますか？",responsiveMapAcrossPlatforms.observe.choices,[responsiveMapAcrossPlatforms.observe.answer],"同じ案内を表示する二つの幅"),operationTrial:"fpl-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-observe"},
+   {...scenario("端末や使う条件が異なるとき、どの手順で検証しますか？",responsiveMapAcrossPlatforms.review.choices,[responsiveMapAcrossPlatforms.review.answer],"二つの案内の検証"),operationTrial:"fpl-workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
