@@ -1,3 +1,4 @@
+import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
 import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
 import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
@@ -8629,6 +8630,15 @@ export const newEntrances={
    {...scenario("右の台が早く空きます。どう仕事を引き継ぎますか？",resourcePlacementAndStealing.steal.choices,[resourcePlacementAndStealing.steal.answer],"左で始まっていない仕事を見ます。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-steal"},
    {...scenario("札Dに刻み2までの期限が付きました。どの順にしますか？",resourcePlacementAndStealing.deadline.choices,[resourcePlacementAndStealing.deadline.answer],"右はBが刻み1に終わり、CとDは1刻みです。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-deadline"},
    {...scenario("台の空きや数が変わります。何を調べますか？",resourcePlacementAndStealing.capacity.choices,[resourcePlacementAndStealing.capacity.answer],"通信と記憶を使う条件も見ます。"),operationTrial:"fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-capacity"},
+  ]},
+ 'workshop-accept-each-warehouse-order-only-once':{region:'workshop',title:"同じ注文を二度受け付けず、在庫を守れました",goal:"注文の返事と在庫をそろえ、使い道ごとのサービスの条件を比べよう。",person:'lira',
+  endingAlt:"倉庫の係が二つの受付の控えを照合し、予約済みの荷と手元に残る荷を確認している。",
+  intro:"二つの窓口が一つの在庫を扱います。再送された札と新しい注文を区別し、在庫が足りない時も返事を届けましょう。",
+  lesson:"複数の要求を扱うサービスでは、入力、状態を更新する条件、返した結果を決めます。注文では依頼IDと在庫・返事を一つの取引で管理でき、同じ要求を再び受けても、結果を読み出せます。他の用途では残高や行動の順など、守る条件が変わります。",
+  scenarios:[
+   {...scenario("同じIDの注文Aが同じ内容で届きました。次はどうしますか？",serviceRequestAndTransactions.retry.choices,[serviceRequestAndTransactions.retry.answer],"前の依頼がすでに記録されているか確かめます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-retry"},
+   {...scenario("在庫は3個です。新しい依頼Bは4個を求めています。何を確かめますか？",serviceRequestAndTransactions.transaction.choices,[serviceRequestAndTransactions.transaction.answer],"在庫の条件といつ確定させるかを見ます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-transaction"},
+   {...scenario("通貨の記録や複数人で遊ぶゲームを扱う時は、どんな条件を決めますか？",serviceRequestAndTransactions.services.choices,[serviceRequestAndTransactions.services.answer],"注文と違って、何を共有するか考えます。"),operationTrial:"fpl-workshop-accept-each-warehouse-order-only-once-services"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

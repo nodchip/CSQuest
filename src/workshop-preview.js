@@ -1,3 +1,4 @@
+import {serviceRequestAndTransactions} from "./workshop-accept-each-warehouse-order-only-once.js";
 import {resourcePlacementAndStealing} from "./workshop-move-waiting-jobs-to-the-first-free-workbench.js";
 import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
 import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
@@ -5487,6 +5488,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-accept-each-warehouse-order-only-once-retry":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"再送と別の注文を区別する",success:"同じ依頼を重複で引かずに扱えました。",run:serviceRequestAndTransactions.retry.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-accept-each-warehouse-order-only-once-transaction":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"取引の範囲と在庫の条件を確かめる",success:"足りない注文を適切に扱えました。",run:serviceRequestAndTransactions.transaction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-accept-each-warehouse-order-only-once-services":{button:'workshop-accept-each-warehouse-order-only-once-trial',label:"各用途の状態と更新条件を比べる",success:"受付で守る性質を用途ごとに選べました。",run:serviceRequestAndTransactions.services.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-steal":{button:'workshop-move-waiting-jobs-to-the-first-free-workbench-trial',label:"空いた台へ未着手の仕事を移す",success:"四つを終えるまでの時間を短くできました。",run:resourcePlacementAndStealing.steal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-deadline":{button:'workshop-move-waiting-jobs-to-the-first-free-workbench-trial',label:"締切に合わせ優先する仕事を選ぶ",success:"Dが期限までに終わりました。",run:resourcePlacementAndStealing.deadline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-waiting-jobs-to-the-first-free-workbench-capacity":{button:'workshop-move-waiting-jobs-to-the-first-free-workbench-trial',label:"割当て・引継ぎ・回収の条件をまとめる",success:"限られた資源で進められました。",run:resourcePlacementAndStealing.capacity.run,draw:drawNoticeLogicTable},

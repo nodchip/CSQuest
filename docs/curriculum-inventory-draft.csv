@@ -2613,7 +2613,7 @@ PDC-Algorithms:トピック:KA Core:3d,PDC,PDC-Algorithms,トピック,KA Core,3
 PDC-Algorithms:トピック:KA Core:3e,PDC,PDC-Algorithms,トピック,KA Core,3e,計算論理,検証済み,三条件のSATをAの真偽で二枝に分け、証拠の全条件、失敗の全枝、共有の値を検査する。,coverage-pdc-algorithms.md,17,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3f,PDC,PDC-Algorithms,トピック,KA Core,3f,グラフィックス・計算幾何,検証済み,物体の座標への移動、球との交差と接線、光ごとのGPU並列を操作する。,coverage-pdc-algorithms.md,18,原典照合結果は監査記録参照
 PDC-Algorithms:トピック:KA Core:3g,PDC,PDC-Algorithms,トピック,KA Core,3g,資源の割当・回収・配置・スケジュール,検証済み,固定割当てと未着手の仕事の横取りを比較。使用状況・優先期限・移動・資源返却を選ぶ。,coverage-pdc-algorithms.md,19,原典照合結果は監査記録参照
-PDC-Algorithms:トピック:KA Core:3h,PDC,PDC-Algorithms,トピック,KA Core,3h,サービスの実装,部分,451で共有在庫の条件付き更新を比較。実 Web API・電子通貨・取引・複数人ゲームの実装は未評価。,coverage-pdc-algorithms.md,20,原典照合結果は監査記録参照
+PDC-Algorithms:トピック:KA Core:3h,PDC,PDC-Algorithms,トピック,KA Core,3h,サービスの実装,検証済み,取引で守る在庫と依頼ID、重複と内容違い、値や順を守る別用途を比較する。,coverage-pdc-algorithms.md,20,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:1,PDC,PDC-Algorithms,学習成果,CS Core,1,既知アルゴリズムによる並列・分散部品の実装,ゲーム内の代替評価を検証済み,並行累積和を間隔1と2で計算し、参照と更新の順を部品として選ぶ。実コードの作成は評価外。,coverage-pdc-algorithms.md,26,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:2,PDC,PDC-Algorithms,学習成果,CS Core,2,配列の平均などを求めるデータ並列プログラム,ゲーム内の代替評価を検証済み,頁を重複なく分け、担当ごとの合計と件数から平均を求める作業を組み立てる。自由なコードは評価外。,coverage-pdc-algorithms.md,27,原典照合結果は監査記録参照
 PDC-Algorithms:学習成果:CS Core:3,PDC,PDC-Algorithms,学習成果,CS Core,3,生産者・消費者の平均と小さい値・多倍長値の速度比較,部分,442で分担と逐次処理の仮定上の時間を比較。小さい値と多倍長値の実測・実装は未評価。,coverage-pdc-algorithms.md,28,原典照合結果は監査記録参照
