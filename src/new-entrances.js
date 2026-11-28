@@ -1,3 +1,4 @@
+import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
 import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
@@ -6945,6 +6946,16 @@ export const newEntrances={
    {...scenario("0xD2の幅を広げるとき、元の値をどう保ちますか？",moveValueWithoutChangingIt.extend.choices,[moveValueWithoutChangingIt.extend.answer],"元が符号付きか、符号なしかを別々に見ます。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-extend"},
    {...scenario("固定小数点の3.25を浮動小数点に移すにはどうしますか？",moveValueWithoutChangingIt.fraction.choices,[moveValueWithoutChangingIt.fraction.answer],"ビット列そのものと、そこから読んだ値を区別します。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-fraction"},
    {...scenario("移す先に同じ値を置けない場合は何を確かめますか？",moveValueWithoutChangingIt.check.choices,[moveValueWithoutChangingIt.check.answer],"丸め方を変えた結果と、移す先の上限を見ます。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-check"},
+  ]},
+ 'workshop-keep-a-message-picture-and-chime':{region:'workshop',title:"知らせと絵と音を、同じ箱で運ぶ",goal:"文字・画素・音の標本をバイトに変え、読み方を伝えよう。",person:'lira',
+  endingAlt:"書き手、絵師、楽師が、知らせの紙、小さな色絵、音を記録する道具を一つの工房の台に並べた。",
+  intro:"旅の仲間へ知らせと絵と鐘の音を届けます。運び屋に渡す箱にはバイトの並びを入れます。受け取った人が知らせを読み、絵を見て、音を聞けるように、形式ごとのきまりを添えましょう。",
+  lesson:"文字は符号位置を決めた文字コードで並べます。画像は画素の位置と色、音は決めた時刻で採った振幅などを数にして記録できます。同じバイトでも、形式ごとの決まりに従って初めて意味が分かります。",
+  scenarios:[
+   {...scenario("知らせのA灯は、UTF-8で何バイトになりますか？",messagePictureAndChime.text.choices,[messagePictureAndChime.text.answer],"二つの文字が、同じ幅のバイト数になるとは限りません。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-text"},
+   {...scenario("四つの色を並べた絵には、画素部分に何バイト必要ですか？",messagePictureAndChime.image.choices,[messagePictureAndChime.image.answer],"一つの画素に、赤・緑・青の三つの値を置きます。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-image"},
+   {...scenario("音を録音するには、振幅以外に何を記録しますか？",messagePictureAndChime.sound.choices,[messagePictureAndChime.sound.answer],"四つの振幅を、どの間隔で採ったかを調べます。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-sound"},
+   {...scenario("三種類の贈り物を読み戻すには、どう渡しますか？",messagePictureAndChime.identify.choices,[messagePictureAndChime.identify.answer],"種類ごとに、受け取る側が知るべききまりを見ます。"),operationTrial:"fpl-workshop-keep-a-message-picture-and-chime-identify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

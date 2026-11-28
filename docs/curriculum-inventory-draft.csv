@@ -907,7 +907,7 @@ AR-Representation:トピック:CS Core:3,AR,AR-Representation,トピック,CS Co
 AR-Representation:トピック:CS Core:4,AR,AR-Representation,トピック,CS Core,4,数値表現と基数,部分,36で二進整数、68・712で浮動小数点、710で固定小数点。その他の基数や一般の形式は未評価。,coverage-ar-representation.md,12,原典照合結果は監査記録参照・親子重複候補
 AR-Representation:トピック:CS Core:4a,AR,AR-Representation,トピック,CS Core,4a,固定小数点,検証済み,符号付き8・16ビットの固定スケール、刻みと最大・最小、中間偶数、丸めた後の範囲外の拒否を比較。,coverage-ar-representation.md,13,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:4b,AR,AR-Representation,トピック,CS Core,4b,浮動小数点,検証済み,binary32の符号・指数・小数部、正規・非正規・符号付きゼロ・無限大・NaN、1と16近傍の間隔と0.1の丸めを比較。,coverage-ar-representation.md,14,原典照合結果は監査記録参照
-AR-Representation:トピック:CS Core:5,AR,AR-Representation,トピック,CS Core,5,非数値データの表現,部分,93で文字の UTF-8 を操作。一般の画像・音などの符号化は未評価。,coverage-ar-representation.md,15,原典照合結果は監査記録参照
+AR-Representation:トピック:CS Core:5,AR,AR-Representation,トピック,CS Core,5,非数値データの表現,検証済み,二文字のUTF-8、2×2 PPM RGB、PCM単一チャンネルの4標本をバイトにし、メタデータと媒体別の読み方を比較。,coverage-ar-representation.md,15,原典照合結果は監査記録参照
 AR-Representation:トピック:CS Core:6,AR,AR-Representation,トピック,CS Core,6,レコード・配列・UTF の表現,部分,93で UTF-8、173で３×３配列とレコードの固定配置を操作。一般的なビット表現、他の符号化や実 ABI は未評価。,coverage-ar-representation.md,16,原典照合結果は監査記録参照
 AR-Representation:学習成果:CS Core:1,AR,AR-Representation,学習成果,CS Core,1,命令を含むコンピュータ内のものがデータである理由,ゲーム内の代替評価を検証済み,実際のRV32Iオブジェクトの4バイトを命令・符号なし整数と読み、命令フェッチと整数読みの経路を選ぶ。,coverage-ar-representation.md,22,原典照合結果は監査記録参照
 AR-Representation:学習成果:CS Core:2,AR,AR-Representation,学習成果,CS Core,2,固定長表現が正確さ・精度に与える影響,ゲーム内の代替評価を検証済み,同じ8ビットの配置、16ビットの形式で範囲と刻みを比較し、入力と読み戻した値の差、精度と範囲の両条件を選ぶ。,coverage-ar-representation.md,23,原典照合結果は監査記録参照

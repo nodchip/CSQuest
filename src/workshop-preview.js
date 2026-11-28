@@ -1,3 +1,4 @@
+import {messagePictureAndChime} from "./workshop-keep-a-message-picture-and-chime.js";
 import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
 import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
@@ -5325,6 +5326,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-message-picture-and-chime-text":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"文字をUTF-8の並びにする",success:"知らせを送るバイトの並びが決まりました。",run:messagePictureAndChime.text.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-message-picture-and-chime-image":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"画素の色と順番を確かめる",success:"小さな絵の四つの色を記録できました。",run:messagePictureAndChime.image.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-message-picture-and-chime-sound":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"録音の標本と間隔を確かめる",success:"音の大きさと時刻を一緒に伝えられました。",run:messagePictureAndChime.sound.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-message-picture-and-chime-identify":{button:'workshop-keep-a-message-picture-and-chime-trial',label:"形式と読み方の情報を渡す",success:"受け取った仲間は三種類とも読み戻せました。",run:messagePictureAndChime.identify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-value-without-changing-it-bases":{button:'workshop-move-a-value-without-changing-it-trial',label:"三つの基数を読み比べる",success:"同じ整数を三通りで表せました。",run:moveValueWithoutChangingIt.bases.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-value-without-changing-it-extend":{button:'workshop-move-a-value-without-changing-it-trial',label:"上位に足すビットを決める",success:"符号に合った変換ができました。",run:moveValueWithoutChangingIt.extend.run,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-value-without-changing-it-fraction":{button:'workshop-move-a-value-without-changing-it-trial',label:"小数を読み戻して新しい形式を選ぶ",success:"同じ値を別の形式へ移せました。",run:moveValueWithoutChangingIt.fraction.run,draw:drawNoticeLogicTable},
