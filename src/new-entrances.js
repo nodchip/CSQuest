@@ -1,3 +1,4 @@
+import {archiveSearchMeasurementCases} from "./workshop-time-the-same-archive-queries-at-two-scales.js";
 import {mixedLibrarySearchCases} from "./workshop-count-the-search-when-some-orders-are-missing.js";
 import {recognizeAlgorithmParadigms} from "./workshop-review-why-each-method-fits-its-problem.js";
 import {randomizedCutExpectation} from "./workshop-count-which-trails-cross-a-random-two-color-split.js";
@@ -8997,6 +8998,15 @@ export const newEntrances={
    {...scenario("先頭と最後を含む探索では、最良と最悪は何回ですか？",mixedLibrarySearchCases.firstAndLast.choices,[mixedLibrarySearchCases.firstAndLast.answer],"本の番号を左から一つずつ確かめる"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-firstAndLast"},
    {...scenario("存在する本の選び方を変えると、平均に何が起きますか？",mixedLibrarySearchCases.uniform.choices,[mixedLibrarySearchCases.uniform.answer],"存在する本を同じ確率で選ぶ"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-uniform"},
    {...scenario("本が棚にない注文を含め、平均と最悪を選んでください。",mixedLibrarySearchCases.withMisses.choices,[mixedLibrarySearchCases.withMisses.answer],"注文の四分の一では本が棚にない"),operationTrial:"fpl-workshop-count-the-search-when-some-orders-are-missing-withMisses"},
+  ]},
+ 'workshop-time-the-same-archive-queries-at-two-scales':{region:'workshop',title:"大小二つの書庫の探索を比べられました",goal:"棚の規模を変えた二つの手順の回数と時間を比べ、次の計測方法を選びましょう。",person:'lira',
+  endingAlt:"二人の書庫係が、二つの探索に使った時計を作業台に並べています。",
+  intro:"番号順に置いた本を、先頭から調べる手順と、範囲を半分ずつにする手順で探しました。記録には、用意済みの棚で繰り返し探した実測と調べた位置の回数があります。",
+  lesson:"一回の探索で調べた位置の数は入力規模に対する仕事の尺度です。実測時間は対象と繰り返し数をそろえ、準備や機器の影響を記録して比較します。",
+  scenarios:[
+   {...scenario("冊数が16倍になったとき、本が棚にない場合の確認回数はどう変わりましたか？",archiveSearchMeasurementCases.comparisons.choices,[archiveSearchMeasurementCases.comparisons.answer],"同じ四つの探し方で、位置を確かめた回数"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-comparisons"},
+   {...scenario("両方の数え方と、繰り返した実測時間から言えることは何ですか？",archiveSearchMeasurementCases.timings.choices,[archiveSearchMeasurementCases.timings.answer],"同じ四つの検索を128巡した時間"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-timings"},
+   {...scenario("別の機械でも二つの手順を公平に比べるにはどう測りますか？",archiveSearchMeasurementCases.design.choices,[archiveSearchMeasurementCases.design.answer],"次の計測でそろえる条件"),operationTrial:"fpl-workshop-time-the-same-archive-queries-at-two-scales-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
