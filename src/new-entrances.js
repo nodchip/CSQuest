@@ -1,3 +1,4 @@
+import {archiveTrustEvidence} from "./workshop-review-evidence-before-trusting-an-external-archive.js";
 import {compareFerryAccessModels} from "./workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js";
 import {assistFogAlert} from "./workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js";
 import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
@@ -13779,6 +13780,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("名簿の持ち主でも公的な区分に反して配れない方式と、時刻や地区も調べる方式を選びます。どの組ですか？",compareFerryAccessModels.observe.choices,[compareFerryAccessModels.observe.answer],"四方式の小さな規則"),operationTrial:"fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-observe"},
    {...scenario("この港の実装で一件を判断する負担と、方式の選び方について、何が言えますか？",compareFerryAccessModels.review.choices,[compareFerryAccessModels.review.answer],"この模型で取得する値の回数"),operationTrial:"fpl-workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands-review"},
+  ]},
+ 'workshop-review-evidence-before-trusting-an-external-archive':{region:'workshop',title:"港に届いた写しを、誰の証明とどの記録で確かめるか決めよう",goal:"渡した相手と確かめた事実を分け、信頼する範囲を決めます。",person:'lira',
+  endingAlt:"古い運行記録が別の保管庫から届きました。正規の印はありますが、有効期限は昨日までです。係には別の台帳で照合できる方法があります。",
+  intro:"古い運行記録が別の保管庫から届きました。正規の印はありますが、有効期限は昨日までです。係には別の台帳で照合できる方法があります。",
+  lesson:"信頼性の判断に使う根拠は、情報源、対象、用途、期限、他の根拠との依存関係です。異なる窓口でも同じ情報源なら、共通の誤りを見逃せます。",
+  scenarios:[
+   {...scenario("届いた写しを今の公式の記録として使う前に何をしますか？",archiveTrustEvidence.observe.choices,[archiveTrustEvidence.observe.answer],"根拠と確認日時"),operationTrial:"fpl-workshop-review-evidence-before-trusting-an-external-archive-observe"},
+   {...scenario("二つの確認窓口が同じ台帳から答えると分かったら、どう判断しますか？",archiveTrustEvidence.review.choices,[archiveTrustEvidence.review.answer],"確認先の依存関係"),operationTrial:"fpl-workshop-review-evidence-before-trusting-an-external-archive-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
