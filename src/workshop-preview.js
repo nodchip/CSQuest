@@ -1,3 +1,4 @@
+import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
 import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
@@ -5693,6 +5694,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-prepare":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"元の構成が偏っていると、よく含まれる群の成績が中心になります。前処理で除かれた件数も確認します。",run:FairLearningAuditCouncil.prepare.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-models":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"どんな誤りが誰に起きるかと、その用途に分類が必要かを検討します。公平のための属性も、必要な範囲で扱います。",run:FairLearningAuditCouncil.models.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-present":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"公平性の問題を見えるようにしながら、不要な記録は明かさない方法を考えます。",run:FairLearningAuditCouncil.present.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-source":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"観測数と人数が違い、含まれた人にも条件があります。",run:RecommenderPrivacyCases.source.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-privacy":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"名前以外の記録も検討します。集計の細かさやアクセスの範囲が影響します。",run:RecommenderPrivacyCases.privacy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-report":{button:'workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-trial',label:"この判断を試す",success:"説明のために必要な条件と、利用者の詳細を分けます。",run:RecommenderPrivacyCases.report.run,draw:drawNoticeLogicTable},

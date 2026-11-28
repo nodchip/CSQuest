@@ -1,3 +1,4 @@
+import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
 import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
 import {WorkshopLanguageAndRoverML} from "./workshop-learn-from-language-tags-and-marked-rover-terrain-with-care.js";
@@ -10715,6 +10716,15 @@ export const newEntrances={
    {...scenario("映画の記録はどんな人を含みますか？",RecommenderPrivacyCases.source.choices,[RecommenderPrivacyCases.source.answer],"映画の公開評価資料"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-source"},
    {...scenario("名前を置き換えた後も何を調べますか？",RecommenderPrivacyCases.privacy.choices,[RecommenderPrivacyCases.privacy.answer],"名前を置き換えた後の記録"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-privacy"},
    {...scenario("成績の報告には何を示しますか？",RecommenderPrivacyCases.report.choices,[RecommenderPrivacyCases.report.answer],"成績を説明する"),operationTrial:"fpl-workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind-report"},
+  ]},
+ 'workshop-explain-fairness-and-privacy-from-sampling-through-reporting':{region:'workshop',title:"公平な評価と、記録を守る報告の両方を考えた",goal:"資料・前処理・模型・報告で、偏りとプライバシーにどんな問題があるか判断してください。",person:'lira',
+  endingAlt:"顔による分類の評価結果を、件数と条件を見比べながら読む評議会",
+  intro:"評議会では顔の画像を分類した製品の研究を読みます。資料の偏り、調べ方、報告の細かさが、誰にどんな影響を与えるか考えます。",
+  lesson:"公平性を調べるには、データを集め整える条件、模型がどんな人に誤るか、結果を誰にどう報告するかを考えます。細かく出すときは、個人情報を守る方法も確かめます。",
+  scenarios:[
+   {...scenario("二つの公開資料の構成から、何を点検しますか？",FairLearningAuditCouncil.prepare.choices,[FairLearningAuditCouncil.prepare.answer],"顔の画像で作られた二つの評価資料"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-prepare"},
+   {...scenario("模型と用途を選ぶ前に何を調べますか？",FairLearningAuditCouncil.models.choices,[FairLearningAuditCouncil.models.answer],"分類の使い方を決める"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-models"},
+   {...scenario("全体と集団別の結果をどう報告しますか？",FairLearningAuditCouncil.present.choices,[FairLearningAuditCouncil.present.answer],"結果を読める形で出す"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-present"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
