@@ -1,3 +1,4 @@
+import {doubleDiamondFestivalDesign} from "./workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js";
 import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
 import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
 import {responsiveMapAcrossPlatforms,drawResponsiveGateLayout} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
@@ -5888,6 +5889,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-observe":{button:'workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-trial',label:"この判断を試す",success:"ダブルダイヤモンドの前半は発見と定義です。使う人の経験を広く集め、共通の課題を根拠から絞ります。",run:doubleDiamondFestivalDesign.observe.run,reference:doubleDiamondFestivalDesign.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-review":{button:'workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-trial',label:"この判断を試す",success:"後半は解決案を発散させ、試して収束させます。作業をやり直すこともあり、必ず一方向に進む手順ではありません。",run:doubleDiamondFestivalDesign.review.run,reference:doubleDiamondFestivalDesign.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-observe":{button:'workshop-let-travelers-co-design-a-notice-and-share-decisions-trial',label:"この判断を試す",success:"参加型設計では利用する人が設計過程の判断に関わります。共同設計では関係者が経験や技術を持ち寄って解決案を作ります。",run:coDesignACommunityRouteNotice.observe.run,reference:coDesignACommunityRouteNotice.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-review":{button:'workshop-let-travelers-co-design-a-notice-and-share-decisions-trial',label:"この判断を試す",success:"提案の理由を比べ、参加できなかった条件も調べ、どこを誰と決めたかを残します。",run:coDesignACommunityRouteNotice.review.run,reference:coDesignACommunityRouteNotice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-observe":{button:'workshop-keep-a-pending-notice-distinct-from-a-synced-route-update-trial',label:"この判断を試す",success:"途中で通信が止まると、入力できても受け手には届きません。下書き、保留、公開版と時刻を区別します。",run:asyncRouteNoticeSynchronization.observe.run,reference:asyncRouteNoticeSynchronization.observe.reference,draw:drawNoticeLogicTable},

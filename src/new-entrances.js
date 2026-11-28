@@ -1,3 +1,4 @@
+import {doubleDiamondFestivalDesign} from "./workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js";
 import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
 import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
 import {responsiveMapAcrossPlatforms} from "./workshop-adapt-the-same-map-notice-to-wide-and-narrow-layouts.js";
@@ -12546,6 +12547,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("参加型・共同設計では、旅人にいつ何へ関わってもらいますか？",coDesignACommunityRouteNotice.observe.choices,[coDesignACommunityRouteNotice.observe.answer],"設計のどこに関われるか"),operationTrial:"fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-observe"},
    {...scenario("異なる案が出たとき、どう理由を比べて決めますか？",coDesignACommunityRouteNotice.review.choices,[coDesignACommunityRouteNotice.review.answer],"違う案が出た時の試行"),operationTrial:"fpl-workshop-let-travelers-co-design-a-notice-and-share-decisions-review"},
+  ]},
+ 'workshop-widen-and-narrow-the-design-questions-in-a-double-diamond':{region:'workshop',title:"困りごとを広く集め、試した案から次の工夫を絞り込もう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房は祭りの入口で旅人が迷う理由を調べます。課題と案をそれぞれ広げてから絞る手順をたどります。",
+  intro:"工房は祭りの入口で旅人が迷う理由を調べます。課題と案をそれぞれ広げてから絞る手順をたどります。",
+  lesson:"ダブルダイヤモンドは、課題の発見と定義、案の開発と実施を表します。前半で利用状況を広げて課題を絞り、後半で解決案を広げて試した結果から絞ります。新しいことが分かった場合は前の段階も見直します。",
+  scenarios:[
+   {...scenario("課題を決める前に、何を広げて何を絞りますか？",doubleDiamondFestivalDesign.observe.choices,[doubleDiamondFestivalDesign.observe.answer],"前半で確かめたこと"),operationTrial:"fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-observe"},
+   {...scenario("解決案を作ってから実施するまでに、何を比べますか？",doubleDiamondFestivalDesign.review.choices,[doubleDiamondFestivalDesign.review.answer],"後半で比べる案"),operationTrial:"fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
