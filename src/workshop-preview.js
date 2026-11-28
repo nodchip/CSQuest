@@ -1,3 +1,4 @@
+import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
 import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
 import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
@@ -5419,6 +5420,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-give-each-tally-keeper-a-mailbox-actor":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"各係が自分の受け箱と状態を扱う",success:"二人の帳面を安全に分けられました。",run:actorTallyMailboxes.actor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-tally-keeper-a-mailbox-west":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"担当の状態を読み取る",success:"西の照会に12を返せました。",run:actorTallyMailboxes.west.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-give-each-tally-keeper-a-mailbox-across":{button:'workshop-give-each-tally-keeper-a-mailbox-trial',label:"係の中の順序と係同士の順序を区別する",success:"必要な順番の範囲を条件から判断できました。",run:actorTallyMailboxes.across.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-many-calculators-filter-and-sum-the-tags-scalar":{button:'workshop-let-many-calculators-filter-and-sum-the-tags-trial',label:"選択・変換・集約の順に考える",success:"一枚ずつ調べた合計を求められました。",run:parallelSelectionAndSum.scalar.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-many-calculators-filter-and-sum-the-tags-lanes":{button:'workshop-let-many-calculators-filter-and-sum-the-tags-trial',label:"同じ処理を複数の札に当てる",success:"有効な札を選んで小計できました。",run:parallelSelectionAndSum.lanes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-many-calculators-filter-and-sum-the-tags-reduce":{button:'workshop-let-many-calculators-filter-and-sum-the-tags-trial',label:"GPUの小計をCPUで集約して検算する",success:"二つの実行方法の答えが一致しました。",run:parallelSelectionAndSum.reduce.run,draw:drawNoticeLogicTable},

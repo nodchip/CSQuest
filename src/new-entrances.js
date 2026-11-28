@@ -1,3 +1,4 @@
+import {actorTallyMailboxes} from "./workshop-give-each-tally-keeper-a-mailbox.js";
 import {parallelSelectionAndSum} from "./workshop-let-many-calculators-filter-and-sum-the-tags.js";
 import {countFewerSharedUpdates} from "./workshop-count-many-signals-with-fewer-shared-updates.js";
 import {committedWarehouseTransfer} from "./workshop-keep-both-ledgers-correct-when-a-room-closes.js";
@@ -7949,6 +7950,15 @@ export const newEntrances={
    {...scenario("四以上を二倍して足すと、合計はいくつですか？",parallelSelectionAndSum.scalar.choices,[parallelSelectionAndSum.scalar.answer],"どの札が合計に含まれるか確認しましょう。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-scalar"},
    {...scenario("複数の札を同時に見ます。条件に合わない札と範囲外の枠はどうしますか？",parallelSelectionAndSum.lanes.choices,[parallelSelectionAndSum.lanes.answer],"足し算の結果を変えない値を考えます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-lanes"},
    {...scenario("GPUから三つの小計が返りました。CPUの検算とどう比べますか？",parallelSelectionAndSum.reduce.choices,[parallelSelectionAndSum.reduce.answer],"個別の小計から全体の合計を求めます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-reduce"},
+  ]},
+ 'workshop-give-each-tally-keeper-a-mailbox':{region:'workshop',title:"東西の集計係が別々に伝言を扱えました",goal:"伝言、係の手元の記録、返事の順序を分けて考えよう。",person:'lira',
+  endingAlt:"東と西の集計係が別々の木箱から伝言を取り出し、それぞれの小さな帳面を更新している。",
+  intro:"東と西に荷の集計係がいます。それぞれが自分の帳面を持ち、伝言を受け取って数字を変えたり、結果を返したりします。",
+  lesson:"タスクは実行する仕事の単位です。アクターは状態を持つ活動として、伝言を受けて自分の状態を変えたり、返事を送ったりします。複数の活動を別のコアで動かせても、活動間の結果の順は依存関係や通信の約束で決まります。",
+  scenarios:[
+   {...scenario("二人が別の帳面を持つなら、どう更新しますか？",actorTallyMailboxes.actor.choices,[actorTallyMailboxes.actor.answer],"受け箱と帳面をどの係が扱うか見ます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-actor"},
+   {...scenario("西の係が荷3を加えた後、照会が来ました。何を返しますか？",actorTallyMailboxes.west.choices,[actorTallyMailboxes.west.answer],"西の初期値と加えた数を確かめます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-west"},
+   {...scenario("東と西の返事のうち、どちらが先に届きますか？",actorTallyMailboxes.across.choices,[actorTallyMailboxes.across.answer],"二つの受け箱の間で、順序が約束されているか見ます。"),operationTrial:"fpl-workshop-give-each-tally-keeper-a-mailbox-across"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

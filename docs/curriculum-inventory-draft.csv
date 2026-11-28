@@ -2747,7 +2747,7 @@ PDC-Programs:トピック:CS Core:4c,PDC,PDC-Programs,トピック,CS Core,4c,�
 PDC-Programs:トピック:CS Core:4d,PDC,PDC-Programs,トピック,CS Core,4d,設計のトレードオフ,検証済み,共有更新の回数、途中の最新性、再送と重複記録の扱いを比較する。,coverage-pdc-programs.md,27,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5a,PDC,PDC-Programs,トピック,KA Core,5a,命令・データ並列,検証済み,複数の値への同一処理と独立した命令の重なりを区別する。,coverage-pdc-programs.md,28,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5b,PDC,PDC-Programs,トピック,KA Core,5b,SIMD・異種データ並列,検証済み,複数要素の処理と、GPUの組ごとの集約をCPUで最終集約する固定例。,coverage-pdc-programs.md,29,原典照合結果は監査記録参照
-PDC-Programs:トピック:KA Core:5c,PDC,PDC-Programs,トピック,KA Core,5c,マルチコア・タスク・アクター,部分,628で作業の生成と合流、829で伝言を処理するアクターの固定例。一般の実行環境とアクターシステムは未評価。,coverage-pdc-programs.md,30,原典照合結果は監査記録参照
+PDC-Programs:トピック:KA Core:5c,PDC,PDC-Programs,トピック,KA Core,5c,マルチコア・タスク・アクター,検証済み,独立した受け箱、私有状態、活動間の未確定な順序と複数コアを区別する。,coverage-pdc-programs.md,30,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5d,PDC,PDC-Programs,トピック,KA Core,5d,クラスタ・クラウド・伸縮,検証済み,複数装置上の配置、行列指標による固定の水平伸縮、準備時間・安定化・容量を扱う。,coverage-pdc-programs.md,31,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5e,PDC,PDC-Programs,トピック,KA Core,5e,ネットワーク分散システム,検証済み,ローカルHTTPで別の通信役へ同一IDの依頼を二度送り、1回の計算と同じ応答を確認。,coverage-pdc-programs.md,32,原典照合結果は監査記録参照
 PDC-Programs:トピック:KA Core:5f,PDC,PDC-Programs,トピック,KA Core,5f,量子・分子などの新技術,部分,677〜679で量子状態の固定模型。分子計算や実機は未評価。,coverage-pdc-programs.md,33,原典照合結果は監査記録参照
