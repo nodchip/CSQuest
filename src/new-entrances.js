@@ -1,3 +1,4 @@
+import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
 import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
@@ -7407,6 +7408,16 @@ export const newEntrances={
    {...scenario("GPUの実行時間とボード全体の平均電力を、どう記録しますか？",wideAndNarrowNumberSlips.samples.choices,[wideAndNarrowNumberSlips.samples.answer],"一つの値にまとめる前に、二回分の数値を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-samples"},
    {...scenario("測定区間全体から一回分を見積もると、どんな結論になりますか？",wideAndNarrowNumberSlips.energy.choices,[wideAndNarrowNumberSlips.energy.answer],"同じ加算一回の推定値を二回分とも比べます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-energy"},
    {...scenario("小数も扱う注文では、何を追加で確かめますか？",wideAndNarrowNumberSlips.accuracy.choices,[wideAndNarrowNumberSlips.accuracy.answer],"刻みの細かさと、記録で表せる範囲を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-accuracy"},
+  ]},
+ 'workshop-follow-the-orders-to-each-bench':{region:'workshop',title:"それぞれの計算台に注文が届きました",goal:"命令の送り先と使うデータをたどり、同じ命令で進む仕事と独立に進む仕事を分けよう。",person:'lira',
+  endingAlt:"一つのレバーで四つの部品を同時に押す台と、それぞれ違う仕事をしている職人の作業台を、二人が見比べている。",
+  intro:"工房に四つの部品を一度に加工する台と、好きな順で仕事ができる二つの台があります。台の数ではなく、命令をどこで決めているかを見ましょう。",
+  lesson:"SIMDは一つの命令で複数のデータを扱います。MIMDは各処理装置が別々の命令列を進めます。スカラ演算は一つの値を処理し、ベクトル演算は複数の値を並べて処理します。一台の機械に独立したコアとベクトル演算器が共存する場合もあります。",
+  scenarios:[
+   {...scenario("命令が通る図で、SIMDとMIMDはどれですか？",ordersToEachBench.routes.choices,[ordersToEachBench.routes.answer],"矢印を、命令を決める場所から演算する場所へたどります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-routes"},
+   {...scenario("32ビットの数字を10,003個足すには、どう並べますか？",ordersToEachBench.width.choices,[ordersToEachBench.width.answer],"128ビットには32ビットが四つ入り、最後は三つ余ります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-width"},
+   {...scenario("CPU、GPU、TPUなどにはどんな違いがありますか？",ordersToEachBench.engines.choices,[ordersToEachBench.engines.answer],"一つの装置にも、速く処理できる仕事の違う部分があります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-engines"},
+   {...scenario("注文を違う計算台に振り分ける計画をどう確かめますか？",ordersToEachBench.compare.choices,[ordersToEachBench.compare.answer],"同じ数が出ることと、使うレーンや待ちも確かめます。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

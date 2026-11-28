@@ -1,3 +1,4 @@
+import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
 import {clockForTheWork} from "./workshop-turn-the-clock-to-match-the-work.js";
@@ -5367,6 +5368,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-follow-the-orders-to-each-bench-routes":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"制御と作業台の関係を確かめる",success:"同じ命令の配り方と、独立の命令列を区別できました。",run:ordersToEachBench.routes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-orders-to-each-bench-width":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"ベクトル加算とスカラ加算を比べる",success:"同じ和を、四つずつと一つずつで確かめました。",run:ordersToEachBench.width.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-orders-to-each-bench-engines":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"三種類の計算機に合う仕事を調べる",success:"計算機の構成と得意な仕事の関係が分かりました。",run:ordersToEachBench.engines.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-follow-the-orders-to-each-bench-compare":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"工房での検証を選ぶ",success:"仕事に合う台を確かめる条件を選べました。",run:ordersToEachBench.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-wide-and-narrow-number-slips-sameSum":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"同じ仕事で加算結果を照合する",success:"入力の幅だけを変え、同じ出力になったと分かりました。",run:wideAndNarrowNumberSlips.sameSum.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-wide-and-narrow-number-slips-samples":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"時間とボード電力の測定を見る",success:"時間と電力を別々に記録できました。",run:wideAndNarrowNumberSlips.samples.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-wide-and-narrow-number-slips-energy":{button:'workshop-compare-wide-and-narrow-number-slips-trial',label:"加算一回の推定値を比べる",success:"二回とも同じ傾向が見られることを確認しました。",run:wideAndNarrowNumberSlips.energy.run,draw:drawNoticeLogicTable},
