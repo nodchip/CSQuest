@@ -9,7 +9,7 @@
 | 1 | KA Core | イベント駆動プログラミング | 部分 | マウス・キーボード・音声・センサー・メッセージ・ネットワークは子を参照。音声入力は未照合。 |
 | 1a | KA Core | マウス・タッチのイベント | 検証済み | pointerdown、pointerup、pointercancel、異なるポインターの識別を試作で操作する |
 | 1b | KA Core | キーボードのイベント | 検証済み | キー名、繰り返しとフォーカス、クリックと同じ状態変更を操作して比較する |
-| 1c | KA Core | 音声入力 | 未照合 | 音声入力の認識とイベント処理を確認できていない。 |
+| 1c | KA Core | 音声入力 | 検証済み | 部分・最終結果、確信度の扱い、取消し、許可拒否と代替の状態を選ぶ |
 | 1d | KA Core | センサー | 部分 | 219 で光の３値を読み、目標を操作する模型。実機のイベント処理は未評価。 |
 | 1e | KA Core | メッセージ通信 | 部分 | 92 は架空の印を待ち行列へ送り処理を選ぶ。通信機構の実装は未評価。 |
 | 1f | KA Core | ネットワークイベント | 部分 | 依頼1213で固定ファイルを Fetch し、応答内容に応じて灯りを操作。双方向通信や実アプリの設計は未評価。 |
@@ -57,3 +57,5 @@
 操作、検証、評価の範囲は[ボタンと矢印キーで駒を同じ旗まで運ぼう](workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-audit.md)を参照。
 
 操作、検証、評価の範囲は[指で地図の札をめくり、縦にはページを動かそう](workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-audit.md)を参照。
+
+操作、検証、評価の範囲は[名前が似た灯りを、声を聞いた直後に決めないようにしよう](workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-audit.md)を参照。

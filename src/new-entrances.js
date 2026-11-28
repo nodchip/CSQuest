@@ -1,3 +1,4 @@
+import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
 import {pointerCardPressFlow} from "./workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.js";
 import {eventDrivenFlagGame} from "./workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.js";
 import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
@@ -11611,6 +11612,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの指の動きのうち、次の札に切り替えるのはどちらですか？",pointerCardPressFlow.gesture.choices,[pointerCardPressFlow.gesture.answer],"横へ札をめくり、縦へはページを動かせるようにする"),operationTrial:"fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-gesture"},
    {...scenario("指を離す前にブラウザーが操作を取り消したら、何を処理しますか？",pointerCardPressFlow.cancel.choices,[pointerCardPressFlow.cancel.answer],"接触から離すまでに起きること"),operationTrial:"fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel"},
+  ]},
+ 'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike':{region:'workshop',title:"名前が似た灯りを、声を聞いた直後に決めないようにしよう",goal:"音声の受け付けから候補、確認、取り消しまでの出来事を扱います。",person:'lira',
+  endingAlt:"二つの灯りの名前を声で聞き、候補の札を比べる工房",
+  intro:"展示の灯りを声で選ぶ試作で、似た名前の候補が二つ出ました。話さずに選ぶ人も同じ展示を使います。",
+  lesson:"音声入力では、聞き始め、途中結果、最終結果、誤り、終了などのイベントで表示や処理を変えます。途中の文字は変わることがあります。似た候補を本人に確認し、音声が使えない場合もボタンや一覧で同じ操作を用意します。",
+  scenarios:[
+   {...scenario("声を聞いている途中と話し終えた時点で、それぞれ何をしますか？",lanternVoiceEvents.sequence.choices,[lanternVoiceEvents.sequence.answer],"声で灯りの展示を選ぶ試作"),operationTrial:"fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-sequence"},
+   {...scenario("声を聞けないか、途中で取り消したときも、灯りを選べるようにするには？",lanternVoiceEvents.error.choices,[lanternVoiceEvents.error.answer],"話さずにも展示を選べるようにする"),operationTrial:"fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-error"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

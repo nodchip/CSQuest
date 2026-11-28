@@ -1,3 +1,4 @@
+import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
 import {pointerCardPressFlow,drawPointerCards} from "./workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.js";
 import {eventDrivenFlagGame,drawFlagGame} from "./workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys.js";
 import {immersiveComfortAndBoundary} from "./workshop-keep-an-immersive-exhibit-easy-to-stop-and-clear-of-obstacles.js";
@@ -5785,6 +5786,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-sequence":{button:'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-trial',label:"この判断を試す",success:"話し終わるまで途中の候補は変わることがあります。最後も曖昧なら候補を示して確認します。認識器の確信度は、どんな場面でも同じ意味の確率になるとは限りません。",run:lanternVoiceEvents.sequence.run,reference:lanternVoiceEvents.sequence.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-error":{button:'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike-trial',label:"この判断を試す",success:"音声認識に対応していないときや、取り消したときも操作を続けられるようにします。結果が今の入力に対応するか確認します。",run:lanternVoiceEvents.error.run,reference:lanternVoiceEvents.error.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-gesture":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"甲は横の移動が32以上で、縦より長いです。縦を主とする操作や指での拡大はブラウザーに任せます。",run:pointerCardPressFlow.gesture.run,reference:pointerCardPressFlow.gesture.reference,draw:drawPointerCards},
  "fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel":{button:'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-trial',label:"この判断を試す",success:"ポインターIDを使い、一つの操作の始めと終わりをそろえます。ブラウザーに取り消されたら初期状態に戻します。押しボタンでも同じ一覧を使います。",run:pointerCardPressFlow.cancel.run,reference:pointerCardPressFlow.cancel.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-dispatch":{button:'workshop-move-a-game-piece-to-the-flag-with-buttons-or-arrow-keys-trial',label:"この判断を試す",success:"出発は１列目の１行目です。右へ２、下へ１で旗の位置になります。入力が違っても、同じ状態を同じ規則で進めます。",run:eventDrivenFlagGame.dispatch.run,reference:eventDrivenFlagGame.dispatch.reference,draw:drawFlagGame},
