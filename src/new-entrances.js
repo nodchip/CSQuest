@@ -1,3 +1,4 @@
+import {mobileCallAndMessageFlows} from "./workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device.js";
 import {sensorLoggingMobile} from "./workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once.js";
 import {mobileLocationAndDataApi} from "./workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js";
 import {mobilePowerAndPerformance} from "./workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline.js";
@@ -14656,6 +14657,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("荷車の動きを比較するには、何を記録しますか？",sensorLoggingMobile.observe.choices,[sensorLoggingMobile.observe.answer],"揺れの計測"),operationTrial:"fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-observe"},
    {...scenario("同じ測定の組を送り、返事がないため再送しました。どう受け付けますか？",sensorLoggingMobile.review.choices,[sensorLoggingMobile.review.answer],"記録する流れ"),operationTrial:"fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-review"},
+  ]},
+ 'workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device':{region:'workshop',title:"電話をかける操作と、文が届いたかを確かめる操作を分けよう",goal:"通話の確認と、文を送った・届いた状態を分け、重複と誤送信を避けます。",person:'lira',
+  endingAlt:"旅人は港に電話するか、短い用件を送ります。電話で何をするかは本人が決めます。文は通信が止まると、届くまで時間がかかります。",
+  intro:"旅人は港に電話するか、短い用件を送ります。電話で何をするかは本人が決めます。文は通信が止まると、届くまで時間がかかります。",
+  lesson:"通話とメッセージでは、相手と操作を本人が確認し、端末の状態と遠隔の結果を分けます。メッセージの保留、受理、到達や既読で分かる範囲を示します。",
+  scenarios:[
+   {...scenario("港へ電話する時、端末側でどこまで進めますか？",mobileCallAndMessageFlows.observe.choices,[mobileCallAndMessageFlows.observe.answer],"操作と確認"),operationTrial:"fpl-workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-observe"},
+   {...scenario("短い文を送って、受付で受理した知らせは来ました。相手が読んだかは未確認です。どう示しますか？",mobileCallAndMessageFlows.review.choices,[mobileCallAndMessageFlows.review.answer],"同じ文の状態"),operationTrial:"fpl-workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
