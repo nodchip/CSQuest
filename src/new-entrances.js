@@ -1,3 +1,4 @@
+import {WorkshopTextureSampling} from "./workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance.js";
 import {WorkshopRayAndRasterMethods} from "./workshop-find-the-first-ray-hit-and-compare-rendering-directions.js";
 import {WorkshopBufferShaderPipeline} from "./workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model.js";
 import {WorkshopRenderingEquation} from "./workshop-add-emission-and-two-reflected-light-directions.js";
@@ -11027,6 +11028,15 @@ export const newEntrances={
    {...scenario("視線の前にある、最初に見える面はどれですか？",WorkshopRayAndRasterMethods.hit.choices,[WorkshopRayAndRasterMethods.hit.answer],"同じ画面の点に二つの面が重なる"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-hit"},
    {...scenario("光の側と、見ている側では何から追いますか？",WorkshopRayAndRasterMethods.directions.choices,[WorkshopRayAndRasterMethods.directions.answer],"光が出る側から追う方法と、見る側から追う方法"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-directions"},
    {...scenario("三つの描画方法は、どんな図に向きますか？",WorkshopRayAndRasterMethods.methods.choices,[WorkshopRayAndRasterMethods.methods.answer],"遮蔽や反射のある図で方法を選ぶ"),operationTrial:"fpl-workshop-find-the-first-ray-hit-and-compare-rendering-directions-methods"},
+  ]},
+ 'workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance':{region:'workshop',title:"遠くの模様を保ち、近くの画素のつなぎ方を比べた",goal:"近くと遠くで値を取る方法を選び、二つの細かさの間でどう混ぜるか計算してください。",person:'lira',
+  endingAlt:"遠くの布と近くの布で、模様の変化を見比べる工房の職人",
+  intro:"同じ布を近くで大きく描くと角張り、遠くで小さく描くとちらつきました。画面の一点に模様の何を使うか決めます。",
+  lesson:"テクスチャを画面で使うときは、模様のどこから値を取るかを決めます。拡大は近い値の混ぜ方、縮小は細かい模様の平均、三線形補間は異なる細かさのレベルをつなぐ方法を扱います。",
+  scenarios:[
+   {...scenario("近くの(0.25,0.25)では、二つの選び方で値はどう変わりますか？",WorkshopTextureSampling.magnify.choices,[WorkshopTextureSampling.magnify.answer],"布の模様を近くから眺める"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-magnify"},
+   {...scenario("遠くで画素に多くの細部が入るときはどう描きますか？",WorkshopTextureSampling.minify.choices,[WorkshopTextureSampling.minify.answer],"遠くの布を小さな点に描く"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-minify"},
+   {...scenario("細かさが二つのレベルの間なら値はいくつですか？",WorkshopTextureSampling.levels.choices,[WorkshopTextureSampling.levels.answer],"細かさの違う二つのレベルを混ぜる"),operationTrial:"fpl-workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance-levels"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
