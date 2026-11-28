@@ -1,3 +1,4 @@
+import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
@@ -14972,6 +14973,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("キーと指の画面で『選ぶ』を使う場合、何が同じで何を確認しますか？",gamePlatformInputAndHci.observe.choices,[gamePlatformInputAndHci.observe.answer],"同じ意味と別の道具"),operationTrial:"fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-observe"},
    {...scenario("振動を使って『選べた』と知らせる場合、どんな違いを調べますか？",gamePlatformInputAndHci.review.choices,[gamePlatformInputAndHci.review.answer],"入力と反応の出力"),operationTrial:"fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-review"},
+  ]},
+ 'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches':{region:'workshop',title:"工房の大会を、遠くの観客へ途切れにくく届けよう",goal:"撮影、映像の変換、区切って配る方法、観客の選ぶ品質をつなぎます。",person:'lira',
+  endingAlt:"大会の映像と声をまとめて流します。観客の通信の速さは違い、一つの窓口から全員に映像を送ると負担が増えます。",
+  intro:"大会の映像と声をまとめて流します。観客の通信の速さは違い、一つの窓口から全員に映像を送ると負担が増えます。",
+  lesson:"競技の配信では映像・実況と字幕を合わせ、複数の品質で分割し、配信拠点から届けます。観客側の合計と元の配信への負担、遅れや見られる条件を別に確認します。",
+  scenarios:[
+   {...scenario("同じ競技を、違う通信の速さで見る人へどう渡しますか？",gameEventStreaming.observe.choices,[gameEventStreaming.observe.answer],"映像が観客に届くまで"),operationTrial:"fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-observe"},
+   {...scenario("1,000人が各4Mbpsで見ています。配信する拠点から出る合計と、次に確認する点はどれですか？",gameEventStreaming.review.choices,[gameEventStreaming.review.answer],"配信拠点の負荷"),operationTrial:"fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

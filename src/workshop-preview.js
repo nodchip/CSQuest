@@ -1,3 +1,4 @@
+import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
@@ -6157,6 +6158,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-observe":{button:'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-trial',label:"この判断を試す",success:"映像を短い単位で取り出せる形にし、端末が状況に合う品質を選べます。",run:gameEventStreaming.observe.run,reference:gameEventStreaming.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-review":{button:'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-trial',label:"この判断を試す",success:"大勢へ届ける量と、拠点が元から取得する量を分けます。映像の遅れや操作の条件も確かめます。",run:gameEventStreaming.review.run,reference:gameEventStreaming.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-observe":{button:'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-trial',label:"この判断を試す",success:"操作の目的と、機器で操作する方法を分けます。",run:gamePlatformInputAndHci.observe.run,reference:gamePlatformInputAndHci.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-review":{button:'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-trial',label:"この判断を試す",success:"センサーは測り、コントローラーは操作を受け、出力装置が反応を伝えます。",run:gamePlatformInputAndHci.review.run,reference:gamePlatformInputAndHci.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe":{button:'workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-trial',label:"この判断を試す",success:"容量、演算、画面、電力は別々の制約です。",run:gamePlatformConstraints.observe.run,reference:gamePlatformConstraints.observe.reference,draw:drawNoticeLogicTable},
