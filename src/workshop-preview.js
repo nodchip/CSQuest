@@ -1,3 +1,4 @@
+import {cartPlatformBudget} from "./workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits.js";
 import {rosCartConnections} from "./workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action.js";
 import {robotLanguageLibraryFit} from "./workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation.js";
 import {robotSensePlanAct} from "./workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application.js";
@@ -6130,6 +6131,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-observe":{button:'workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-trial',label:"この判断を試す",success:"寸法だけでなく、運ぶ物や向きを変えるときに必要な余裕を見ます。",run:cartPlatformBudget.observe.run,reference:cartPlatformBudget.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-review":{button:'workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-trial',label:"この判断を試す",success:"時間は一つの処理だけでなく、必要な仕事の合計を考えます。最も遅い条件も確かめます。",run:cartPlatformBudget.review.run,reference:cartPlatformBudget.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-observe":{button:'workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-trial',label:"この判断を試す",success:"繰り返し流す観測と、短い要求に応答する仕事は、つながり方を分けられます。",run:rosCartConnections.observe.run,reference:rosCartConnections.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-review":{button:'workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-trial',label:"この判断を試す",success:"長い仕事では、受けた目標、進み具合、終了、取消を区別します。",run:rosCartConnections.review.run,reference:rosCartConnections.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-observe":{button:'workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-trial',label:"この判断を試す",success:"言語の選択、使うOS、実行時間、機器の接続を合わせて確かめます。",run:robotLanguageLibraryFit.observe.run,reference:robotLanguageLibraryFit.observe.reference,draw:drawNoticeLogicTable},

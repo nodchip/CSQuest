@@ -1,3 +1,4 @@
+import {cartPlatformBudget} from "./workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits.js";
 import {rosCartConnections} from "./workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action.js";
 import {robotLanguageLibraryFit} from "./workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation.js";
 import {robotSensePlanAct} from "./workshop-connect-sensor-controller-and-indicator-for-a-small-cart-application.js";
@@ -14729,6 +14730,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("車の観測を毎回配り、地図は頼んだ時だけ返すには、どんなつながりですか？",rosCartConnections.observe.choices,[rosCartConnections.observe.answer],"この模型のROSの構成"),operationTrial:"fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-observe"},
    {...scenario("目的地へ進む途中で知らせを返し、指示を止めたい場合には何を使いますか？",rosCartConnections.review.choices,[rosCartConnections.review.answer],"長く続く動き"),operationTrial:"fpl-workshop-connect-robot-nodes-with-topics-services-and-a-cancellable-movement-action-review"},
+  ]},
+ 'workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits':{region:'workshop',title:"車が通れる幅と、判断する時間と電力を確かめよう",goal:"幅、計算の時間、消費を別々に照合し、守る条件を選びます。",person:'lira',
+  endingAlt:"模型の車は幅28cmです。左右に各４cmの余裕が必要です。次の判断には20ミリ秒まで、電池の予備も残します。",
+  intro:"模型の車は幅28cmです。左右に各４cmの余裕が必要です。次の判断には20ミリ秒まで、電池の予備も残します。",
+  lesson:"ロボットの設計には、動ける寸法、計算時間、電池、通信などの制約が重なります。条件を一つずつ比べ、守れないときの動きを決めます。",
+  scenarios:[
+   {...scenario("幅34cmの道と幅40cmの道で、使える候補はどちらですか？",cartPlatformBudget.observe.choices,[cartPlatformBudget.observe.answer],"車と両側の余裕"),operationTrial:"fpl-workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-observe"},
+   {...scenario("測定に６ms、計算が18msか８msのどちらかです。20ms以内に次を判断するため何を選びますか？",cartPlatformBudget.review.choices,[cartPlatformBudget.review.answer],"判断の時間と予備"),operationTrial:"fpl-workshop-choose-a-robot-plan-within-tick-budget-clearance-and-battery-limits-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
