@@ -1,3 +1,4 @@
+import {estimateRemainingBugCountsFromTwoModels} from "./workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors.js";
 import {automateBoundedTrialsAndFaultLogging} from "./workshop-automate-bounded-input-tests-and-log-failures-for-replay.js";
 import {compareAnalysisAndFaultIsolationTools} from "./workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools.js";
 import {limitsOfSafetyAndNumericValidation} from "./workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results.js";
@@ -13428,6 +13429,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("受け付ける数と拒否する数を自動で動かしたとき、何を失敗としますか？",automateBoundedTrialsAndFaultLogging.observe.choices,[automateBoundedTrialsAndFaultLogging.observe.answer],"安全なデータに限定した自動試験"),operationTrial:"fpl-workshop-automate-bounded-input-tests-and-log-failures-for-replay-observe"},
    {...scenario("違いが見つかった場合、複数の道具の結果をどう記録しますか？",automateBoundedTrialsAndFaultLogging.review.choices,[automateBoundedTrialsAndFaultLogging.review.answer],"調査する人に残すこと"),operationTrial:"fpl-workshop-automate-bounded-input-tests-and-log-failures-for-replay-review"},
+  ]},
+ 'workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors':{region:'workshop',title:"見つからなかった欠陥の数を、二つの方法で概算しよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房が見直しを終える前に、どのくらいの問題が残るかを考えます。過去の密度と、調べる人に知らせず混ぜた小さな不具合の記録を使います。",
+  intro:"工房が見直しを終える前に、どのくらいの問題が残るかを考えます。過去の密度と、調べる人に知らせず混ぜた小さな不具合の記録を使います。",
+  lesson:"欠陥密度の推定は規模と近い条件の実績を使います。埋込み法は既知の欠陥が見つかる割合を使い、自然の欠陥も同程度に見つかると仮定します。偏りや分からない範囲を考え、他の根拠とともに終了を判断します。",
+  scenarios:[
+   {...scenario("過去の密度と埋込み法から、どの数量を推定しますか？",estimateRemainingBugCountsFromTwoModels.observe.choices,[estimateRemainingBugCountsFromTwoModels.observe.answer],"二つの架空の見積もり"),operationTrial:"fpl-workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors-observe"},
+   {...scenario("この見積もりからどこまで判断し、何を別に調べますか？",estimateRemainingBugCountsFromTwoModels.review.choices,[estimateRemainingBugCountsFromTwoModels.review.answer],"試験を続けるか決める根拠"),operationTrial:"fpl-workshop-estimate-remaining-defects-from-density-and-seeded-toy-errors-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
