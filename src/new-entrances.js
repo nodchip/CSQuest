@@ -1,3 +1,4 @@
+import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {bridgeExhibitInteraction} from "./workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit.js";
 import {sharedExhibitVersions} from "./workshop-agree-on-a-shared-model-when-two-visitors-act-at-once.js";
 import {branchingFilmBuffers} from "./workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork.js";
@@ -11565,6 +11566,15 @@ export const newEntrances={
    {...scenario("模型をつかみ、奥へ一回動かして右へ一回回します。記録はどう変わりますか？",bridgeExhibitInteraction.transform.choices,[bridgeExhibitInteraction.transform.answer],"模型をつかんで、位置と向きを調整する"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-transform"},
    {...scenario("手では届かない奥行きに部品があります。光線を向けたとき、どちらを選びますか？",bridgeExhibitInteraction.select.choices,[bridgeExhibitInteraction.select.answer],"参加者が指す方向に見える、二つの部品"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-select"},
    {...scenario("展示の操作が正しくできることを確認するには、何を試しますか？",bridgeExhibitInteraction.testApp.choices,[bridgeExhibitInteraction.testApp.answer],"展示の操作を作ってから確かめたい場面"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-testApp"},
+  ]},
+ 'workshop-write-display-requirements-for-a-healers-synthetic-training-room':{region:'workshop',title:"手術室での重ね合わせを、人形を使って設計しよう",goal:"三つの用途に合う評価を選び、重ね合わせが正しく働く条件と、働かないときの挙動を決めます。",person:'lira',
+  endingAlt:"模型の人形に重ねる案内と手元の資料を比べる模擬訓練室",
+  intro:"街の療術師は、手術室を想定した訓練で人形に目印を重ねたいと考えています。工房は作り始める前に、何を表示し、どんなときに消し、何を試すかを決めます。",
+  lesson:"没入型の表示は医療の模擬訓練やシミュレーション、立体の可視化に使われます。手術室向けのARを設計するときは、実物と画像の位置合わせ、位置が分からなくなったら重ねた目印を消す条件、視界、操作、データの扱い、模擬環境での検証を具体化します。用途と検証の範囲を記録します。",
+  scenarios:[
+   {...scenario("模擬訓練、避難の練習、橋の理解で、それぞれ何を評価しますか？",operatingRoomOverlaySpecification.applications.choices,[operatingRoomOverlaySpecification.applications.answer],"工房に頼まれた三つの展示"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-applications"},
+   {...scenario("目印がずれたときも含めて、表示にはどんな条件を定めますか？",operatingRoomOverlaySpecification.spec.choices,[operatingRoomOverlaySpecification.spec.answer],"手術室を想定した模擬評価で表示を設計する"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-spec"},
+   {...scenario("人形の試しでは、成功する場面と失敗する場面をどう確認しますか？",operatingRoomOverlaySpecification.verification.choices,[operatingRoomOverlaySpecification.verification.answer],"合意した仕様を模型で確認する"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-verification"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

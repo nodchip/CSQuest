@@ -1702,7 +1702,7 @@ GIT-Immersion:トピック:KA Core:6c,GIT,GIT-Immersion,トピック,KA Core,6c,
 GIT-Immersion:トピック:KA Core:7,GIT,GIT-Immersion,トピック,KA Core,7,通信を介する分散 VR と共同作業,検証済み,別々の部屋から操作する共有模型で、相手と確定状態を合わせる,coverage-git-immersion.md,24,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:8,GIT,GIT-Immersion,トピック,KA Core,8,プレゼンスと没入に影響する要因,検証済み,表示と入力の条件、装置の測定と主観、試す順の影響を分けて評価案を選ぶ,coverage-git-immersion.md,25,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:9,GIT,GIT-Immersion,トピック,KA Core,9,３次元の操作,検証済み,物体の選択、握る状態、３軸の移動、回転と固定操作の返答を試す,coverage-git-immersion.md,26,原典照合結果は監査記録参照
-GIT-Immersion:トピック:KA Core:10,GIT,GIT-Immersion,トピック,KA Core,10,医療・訓練・可視化等への応用,未照合,各応用の具体的な要件は未確認。,coverage-git-immersion.md,27,原典照合結果は監査記録参照
+GIT-Immersion:トピック:KA Core:10,GIT,GIT-Immersion,トピック,KA Core,10,医療・訓練・可視化等への応用,検証済み,手術室を想定した模擬訓練、避難のシミュレーション、橋の可視化の要件と評価を比較,coverage-git-immersion.md,27,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:11,GIT,GIT-Immersion,トピック,KA Core,11,没入型アプリケーションの安全性,部分,1179で障害物と動物の架空の２場面を扱う。酔いや実環境での安全評価は未確認。,coverage-git-immersion.md,28,原典照合結果は監査記録参照・親子重複候補
 GIT-Immersion:トピック:KA Core:11a,GIT,GIT-Immersion,トピック,KA Core,11a,没入時の酔い,未照合,症状と設計上の要因の対応は未確認。,coverage-git-immersion.md,29,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:11b,GIT,GIT-Immersion,トピック,KA Core,11b,実世界を見失うことによる転倒等,部分,1179で開始前の障害物と途中の動物への対応を選ぶ。実環境の確認や安全の保証は未評価。,coverage-git-immersion.md,30,原典照合結果は監査記録参照
@@ -1711,7 +1711,7 @@ GIT-Immersion:学習成果:KA Core:2,GIT,GIT-Immersion,学習成果,KA Core,2,AR
 GIT-Immersion:学習成果:KA Core:3,GIT,GIT-Immersion,学習成果,KA Core,3,利用者追跡の各方式の長短,ゲーム内の代替評価を検証済み,光・遮蔽・設置の負担・測れる範囲を条件に合わせて比較する,coverage-git-immersion.md,38,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:4,GIT,GIT-Immersion,学習成果,KA Core,4,幾何ベースと画像ベースの VR を比較,ゲーム内の代替評価を検証済み,視差・隠れた領域・記録される情報の違いで表示方法を選ぶ,coverage-git-immersion.md,39,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:5,GIT,GIT-Immersion,学習成果,KA Core,5,ネットワーク環境の同期・データ一貫性の設計課題を分析,ゲーム内の代替評価を検証済み,同時操作の前提、順不同、再送、欠けた差分、復帰後の完全状態を判断する,coverage-git-immersion.md,40,原典照合結果は監査記録参照
-GIT-Immersion:学習成果:KA Core:6,GIT,GIT-Immersion,学習成果,KA Core,6,手術室向け AR の仕様を作成,未照合,実用途に関する要件・仕様の作成は未評価。,coverage-git-immersion.md,41,原典照合結果は監査記録参照
+GIT-Immersion:学習成果:KA Core:6,GIT,GIT-Immersion,学習成果,KA Core,6,手術室向け AR の仕様を作成,ゲーム内の代替評価を検証済み,模擬評価用の静的な仕様から、位置合わせ・失効・視界・記録・検証条件を組み立てる,coverage-git-immersion.md,41,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:7,GIT,GIT-Immersion,学習成果,KA Core,7,没入型アプリのアクセシビリティを評価,未照合,実環境と多様な利用者による評価は未確認。,coverage-git-immersion.md,42,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:8,GIT,GIT-Immersion,学習成果,KA Core,8,酔いの回避で制御すべき技術特性と理由,未照合,条件と根拠の比較は未確認。,coverage-git-immersion.md,43,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1,GIT,GIT-Interaction,トピック,KA Core,1,イベント駆動プログラミング,部分,マウス・キーボード・音声・センサー・メッセージ・ネットワークは子を参照。音声入力は未照合。,coverage-git-interaction.md,9,原典照合結果は監査記録参照・親子重複候補
