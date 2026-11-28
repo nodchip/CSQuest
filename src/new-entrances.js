@@ -1,3 +1,4 @@
+import {harborThreatModel} from "./workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations.js";
 import {engineeredContactPrivacy} from "./workshop-trace-a-ferry-contact-record-through-access-correction-and-retention.js";
 import {dependableFerryNotice} from "./workshop-keep-a-critical-ferry-notice-service-dependable-during-different-failures.js";
 import {authenticatedEncryptionBenchmark} from "./workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench.js";
@@ -14233,6 +14234,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("利用者が連絡先の扱いを分かり、間違っていれば直せる設計はどれですか？",engineeredContactPrivacy.observe.choices,[engineeredContactPrivacy.observe.answer],"受け付けた情報の利用"),operationTrial:"fpl-workshop-trace-a-ferry-contact-record-through-access-correction-and-retention-observe"},
    {...scenario("保管期限の後で、復旧用の写しを使うことになりました。何を確かめますか？",engineeredContactPrivacy.review.choices,[engineeredContactPrivacy.review.answer],"期限、復旧、閲覧"),operationTrial:"fpl-workshop-trace-a-ferry-contact-record-through-access-correction-and-retention-review"},
+  ]},
+ 'workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations':{region:'workshop',title:"港の図に、守る情報、外とつながる境目、確かめる条件を置こう",goal:"資産、信頼境界、脅威、確認済みの弱点、対策を対応づけます。",person:'lira',
+  endingAlt:"港の受付、公開の時刻表、別に保つ名簿がつながります。公開から私的な記録に移る場所で、どこに何を確かめる条件を置くかを決めます。",
+  intro:"港の受付、公開の時刻表、別に保つ名簿がつながります。公開から私的な記録に移る場所で、どこに何を確かめる条件を置くかを決めます。",
+  lesson:"脅威モデルでは、資産、主体、情報の流れと境界を描きます。境界ごとに要件、脅威、確認した弱点、対策と残る範囲を調べます。",
+  scenarios:[
+   {...scenario("時刻表と名簿の図には、何を置きますか？",harborThreatModel.observe.choices,[harborThreatModel.observe.answer],"知らせの道筋"),operationTrial:"fpl-workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations-observe"},
+   {...scenario("公開用の写しにも名前が残ると確認しました。何を脅威モデルに追加しますか？",harborThreatModel.review.choices,[harborThreatModel.review.answer],"要件、所見、修正"),operationTrial:"fpl-workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
