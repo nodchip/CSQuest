@@ -1,3 +1,4 @@
+import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
 import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
 import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
@@ -10725,6 +10726,15 @@ export const newEntrances={
    {...scenario("二つの公開資料の構成から、何を点検しますか？",FairLearningAuditCouncil.prepare.choices,[FairLearningAuditCouncil.prepare.answer],"顔の画像で作られた二つの評価資料"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-prepare"},
    {...scenario("模型と用途を選ぶ前に何を調べますか？",FairLearningAuditCouncil.models.choices,[FairLearningAuditCouncil.models.answer],"分類の使い方を決める"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-models"},
    {...scenario("全体と集団別の結果をどう報告しますか？",FairLearningAuditCouncil.present.choices,[FairLearningAuditCouncil.present.answer],"結果を読める形で出す"),operationTrial:"fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-present"},
+  ]},
+ 'workshop-check-data-and-model-license-conditions-before-using-or-sharing-them':{region:'workshop',title:"学習用の資料、重み、配るものの条件を確かめた",goal:"資料と模型の出所を確認し、使う場面と配る場面で確認すべきことを選んでください。",person:'lira',
+  endingAlt:"二つの書庫の資料の出典と利用条件を台帳で比べる係",
+  intro:"工房の学習記録を教材として配りたいそうです。別々の提供元から来た資料と模型の条件を確認します。",
+  lesson:"機械学習では、データ、コード、学習済みの重み、配る成果で条件が異なることがあります。出所を残し、使う目的、変更、配り方に応じて資料ごとの約束を読みます。",
+  scenarios:[
+   {...scenario("公開された二つの資料の条件はどう違いますか？",WorkshopLearningLicenseTerms.terms.choices,[WorkshopLearningLicenseTerms.terms.answer],"同じように読める二つの公開資料"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-terms"},
+   {...scenario("どの段階で何の条件を確かめますか？",WorkshopLearningLicenseTerms.stages.choices,[WorkshopLearningLicenseTerms.stages.answer],"学習の前後で使うものを分ける"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-stages"},
+   {...scenario("使う目的が変わったら、どこを読み直しますか？",WorkshopLearningLicenseTerms.change.choices,[WorkshopLearningLicenseTerms.change.answer],"研究の比較から、教材を配る計画に変わった"),operationTrial:"fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-change"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
 import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
 import {RecommenderPrivacyCases} from "./workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind.js";
 import {WorkshopGamesAndMining} from "./workshop-learn-from-self-play-and-measure-a-retail-association.js";
@@ -5694,6 +5695,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-terms":{button:'workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-trial',label:"この判断を試す",success:"公開と、許される使い方は別です。個別の条件を読み、出典や使い道を整理します。",run:WorkshopLearningLicenseTerms.terms.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-stages":{button:'workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-trial',label:"この判断を試す",success:"同じ工作に使っても、資料とコードの条件は別であることがあります。どこから来て何を変えたか残します。",run:WorkshopLearningLicenseTerms.stages.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-change":{button:'workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-trial',label:"この判断を試す",success:"使い道、変更、配布の条件をそれぞれ確認します。出典は、条件の一つです。",run:WorkshopLearningLicenseTerms.change.run,draw:drawNoticeLogicTable},
  "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-prepare":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"元の構成が偏っていると、よく含まれる群の成績が中心になります。前処理で除かれた件数も確認します。",run:FairLearningAuditCouncil.prepare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-models":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"どんな誤りが誰に起きるかと、その用途に分類が必要かを検討します。公平のための属性も、必要な範囲で扱います。",run:FairLearningAuditCouncil.models.run,draw:drawNoticeLogicTable},
  "fpl-workshop-explain-fairness-and-privacy-from-sampling-through-reporting-present":{button:'workshop-explain-fairness-and-privacy-from-sampling-through-reporting-trial',label:"この判断を試す",success:"公平性の問題を見えるようにしながら、不要な記録は明かさない方法を考えます。",run:FairLearningAuditCouncil.present.run,draw:drawNoticeLogicTable},
