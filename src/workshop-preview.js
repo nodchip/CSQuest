@@ -1,3 +1,4 @@
+import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
 import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
 import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
 import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
@@ -5703,6 +5704,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-capacity":{button:'workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trial',label:"この判断を試す",success:"VC次元は、同じ点の集合で、全ての正負の付け方を表せる最大の点数です。区間は２点なら全てを表せます。",run:WorkshopLearningTheoryBound.capacity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-bound":{button:'workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trial',label:"この判断を試す",success:"１候補が誤りを見せずに通る確率を、16候補分足した上限です。条件が同じなら例が多いほど小さくなります。",run:WorkshopLearningTheoryBound.bound.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trade":{button:'workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trial',label:"この判断を試す",success:"学習理論は、模型の複雑さと標本から一般化を調べます。新しい入力の分布や、大きな網が何を学ぶかには別の研究や評価も要ります。",run:WorkshopLearningTheoryBound.trade.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-models":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"ゲート付きアンサンブルでは、状況を読む部分が専門の模型の重みを選びます。平均するだけの方式と比べられます。",run:WorkshopGatedExperts.models.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-mix":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"0.8×3/4＋0.2×1/4＝0.65です。重みの合計は１で、入力に応じた組み合わせになります。",run:WorkshopGatedExperts.mix.run,draw:drawNoticeLogicTable},
  "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-drift":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"個々の模型が当たっても、どれを重く見るかが間違えば全体が外れます。入力の条件が変わったときに確認します。",run:WorkshopGatedExperts.drift.run,draw:drawNoticeLogicTable},

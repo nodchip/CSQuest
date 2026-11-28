@@ -1,3 +1,4 @@
+import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
 import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
 import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
 import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
@@ -10815,6 +10816,15 @@ export const newEntrances={
    {...scenario("いつも同じ割合で混ぜる方式と、何が変わりますか？",WorkshopGatedExperts.models.choices,[WorkshopGatedExperts.models.answer],"二人の修理係の見込みを使う"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-models"},
    {...scenario("重みが3/4と1/4のとき予測はどの値ですか？",WorkshopGatedExperts.mix.choices,[WorkshopGatedExperts.mix.answer],"ゲートが乾いた日だと強く見込んだ"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-mix"},
    {...scenario("ゲートがいつも同じ答えを出すときは何を調べますか？",WorkshopGatedExperts.drift.choices,[WorkshopGatedExperts.drift.answer],"いつも乾いたと判断するようになった"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-drift"},
+  ]},
+ 'workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers':{region:'workshop',title:"規則の複雑さから、初めて見る例での誤りを考えた",goal:"違う分類を表せる力を比べ、未知の誤りの確率を制限する条件と限界を読んでください。",person:'lira',
+  endingAlt:"色を付け分けた札と、増やした標本の束から保証の条件を確かめる見習い",
+  intro:"見習いは、調べた札をすべて正しく分けました。初めて見る札でもどこまで当たるか、使える規則の数と資料の量を確かめます。",
+  lesson:"学習理論は、使える規則の複雑さと観測した例から、未知の入力でどこまで成績を期待できるか考えます。前提が変わる場合は、理論の保証と実際に測った結果を分けます。",
+  scenarios:[
+   {...scenario("二つの種類の規則で、何点の分類を自由に決められますか？",WorkshopLearningTheoryBound.capacity.choices,[WorkshopLearningTheoryBound.capacity.answer],"分けられる分類の組を数える"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-capacity"},
+   {...scenario("訓練の例が20個と100個で、上限はどう違いますか？",WorkshopLearningTheoryBound.bound.choices,[WorkshopLearningTheoryBound.bound.answer],"少ない失敗ではなく、未知の失敗の上限を調べる"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-bound"},
+   {...scenario("どんなときに、この保証をそのまま使えませんか？",WorkshopLearningTheoryBound.trade.choices,[WorkshopLearningTheoryBound.trade.answer],"何を保証の条件として残すか"),operationTrial:"fpl-workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers-trade"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
