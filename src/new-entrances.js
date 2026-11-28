@@ -1,3 +1,4 @@
+import {imageProcessingErrorDifferences} from "./workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause.js";
 import {imageProvenanceVerification} from "./workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim.js";
 import {personalPreferencesPrivacy} from "./workshop-offer-a-quiet-mode-without-demanding-private-health-records.js";
 import {estimateAndAliasingDisclosure} from "./workshop-show-which-values-were-estimated-and-why-a-fan-can-appear-to-spin-backward.js";
@@ -12004,6 +12005,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("出所の署名が付いた絵と付いていない絵について、何を確かめられますか？",imageProvenanceVerification.source.choices,[imageProvenanceVerification.source.answer],"同じできごとを示すと書かれた、二つの絵の記録"),operationTrial:"fpl-workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim-source"},
    {...scenario("再現を使う展示では、どんな説明と確認が必要ですか？",imageProvenanceVerification.disclosure.choices,[imageProvenanceVerification.disclosure.answer],"展覧会で再現の絵を使う"),operationTrial:"fpl-workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim-disclosure"},
+  ]},
+ 'workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause':{region:'workshop',title:"画像の読み違いが、撮り方や条件で偏っていないか調べよう",goal:"失敗を件数と割合で比べ、原因を確かめる計画と判定を受けた人の対応を選びます。",person:'lira',
+  endingAlt:"撮る条件が違う架空の写真を並べ、見落としと誤りを別に記録する書庫",
+  intro:"書庫の画像の試験で、本人なのに違うと判定された数が条件によって異なりました。どこで差が出たかを調べます。",
+  lesson:"画像処理や認識の誤りは、入力の違い、写真の撮り方、データや方式で偏ることがあります。本人を見落とす率と別人を一致と判断する率を区別し、条件ごとの分母も示します。原因を調べるときに複数の条件をそろえ、人へ影響が出たときに別の確認と相談ができるようにします。",
+  scenarios:[
+   {...scenario("同じ人だと分かっている写真の組で、各条件の見落としは何%ですか？",imageProcessingErrorDifferences.rates.choices,[imageProcessingErrorDifferences.rates.answer],"同じ人の二枚の画像が一致するか調べた架空の記録"),operationTrial:"fpl-workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause-rates"},
+   {...scenario("照明と見た目の条件が重なっています。次に何を確かめますか？",imageProcessingErrorDifferences.causes.choices,[imageProcessingErrorDifferences.causes.answer],"条件乙には、写真に写る条件の違いが重なっていた"),operationTrial:"fpl-workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause-causes"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
