@@ -1,3 +1,4 @@
+import {webDataResidencyAndDeletion} from "./workshop-trace-data-residency-access-and-deletion-through-web-service-copies.js";
 import {harborCloudScaleAndCost} from "./workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush.js";
 import {harborWebRequirements} from "./workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements.js";
 import {secureHarborWebPrivacy} from "./workshop-keep-public-schedules-separate-from-private-web-booking-records.js";
@@ -14539,6 +14540,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("３つの受付があっても、最初の門は一分240件です。毎分250件への対応はどうしますか？",harborCloudScaleAndCost.observe.choices,[harborCloudScaleAndCost.observe.answer],"受付と共通の門"),operationTrial:"fpl-workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush-observe"},
    {...scenario("１台１時間２枚、最初の１台を２時間、追加２台を各30分使います。保存２枚と配信３枚も必要です。費用は何枚ですか？",harborCloudScaleAndCost.review.choices,[harborCloudScaleAndCost.review.answer],"この契約での見積り"),operationTrial:"fpl-workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush-review"},
+  ]},
+ 'workshop-trace-data-residency-access-and-deletion-through-web-service-copies':{region:'workshop',title:"予約の記録がどこに残り、誰がどこから見られるかを追おう",goal:"元の場所、写し、閲覧する経路、保存期限と復元を対応づけます。",person:'lira',
+  endingAlt:"港の予約は中央の保管庫にあり、災害に備えて別の地域に写しを置きます。公開の時刻を配る場所と、夜に仕事をする係もあります。",
+  intro:"港の予約は中央の保管庫にあり、災害に備えて別の地域に写しを置きます。公開の時刻を配る場所と、夜に仕事をする係もあります。",
+  lesson:"Web で保管するデータは、元の場所、複製と予備、閲覧・管理の経路を確認します。必要な記録が正しく使え、期限が来た記録が再び使われないように、復元まで含めて決めます。",
+  scenarios:[
+   {...scenario("『主な保管庫は港にある』と分かったとき、他に何を調べますか？",webDataResidencyAndDeletion.observe.choices,[webDataResidencyAndDeletion.observe.answer],"同じ情報が現れる場所"),operationTrial:"fpl-workshop-trace-data-residency-access-and-deletion-through-web-service-copies-observe"},
+   {...scenario("保存期限になった記録が、復元した写しにだけ残っています。どうしますか？",webDataResidencyAndDeletion.review.choices,[webDataResidencyAndDeletion.review.answer],"利用できることと削除"),operationTrial:"fpl-workshop-trace-data-residency-access-and-deletion-through-web-service-copies-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
