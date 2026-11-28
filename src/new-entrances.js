@@ -1,3 +1,4 @@
+import {compareChecksBeforeAndAfterCommit} from "./workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests.js";
 import {automateSmallProjectVerification} from "./workshop-automate-checks-for-a-small-project-and-report-which-stage-failed.js";
 import {reviewAChangeWithReproductionEvidence} from "./workshop-review-a-route-change-together-using-an-observable-regression.js";
 import {validationToolChoicesCoverageAndData} from "./workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation.js";
@@ -13365,6 +13366,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("自動で組み立てと実行試験を行うには、どの順で何を使いますか？",automateSmallProjectVerification.observe.choices,[automateSmallProjectVerification.observe.answer],"工房が実行する三段階"),operationTrial:"fpl-workshop-automate-checks-for-a-small-project-and-report-which-stage-failed-observe"},
    {...scenario("途中で失敗した実行を、どのような結果として渡しますか？",automateSmallProjectVerification.review.choices,[automateSmallProjectVerification.review.answer],"実行結果の読み方"),operationTrial:"fpl-workshop-automate-checks-for-a-small-project-and-report-which-stage-failed-review"},
+  ]},
+ 'workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests':{region:'workshop',title:"記録する前にすぐ調べ、共有した版でも組み合わせて試そう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"手元で受付を変えたあと、別の工房の変更と合わせます。共有の先端で動く条件と、自分の変更ですぐ確認できる条件を分けます。",
+  intro:"手元で受付を変えたあと、別の工房の変更と合わせます。共有の先端で動く条件と、自分の変更ですぐ確認できる条件を分けます。",
+  lesson:"コミット前には影響の近い検査を短い時間で返せます。共有版では合わさった変更や異なる環境で広い試験を行います。結果がどの版と条件を扱ったかを確かめ、失敗を再現して見直します。",
+  scenarios:[
+   {...scenario("変更を記録する前と共有後で、何を試すのがよいですか？",compareChecksBeforeAndAfterCommit.observe.choices,[compareChecksBeforeAndAfterCommit.observe.answer],"二種類の検査"),operationTrial:"fpl-workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests-observe"},
+   {...scenario("二つの場所の合否が異なったら、どのように確認しますか？",compareChecksBeforeAndAfterCommit.review.choices,[compareChecksBeforeAndAfterCommit.review.answer],"検査の結果が違ったら"),operationTrial:"fpl-workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
