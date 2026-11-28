@@ -1,3 +1,4 @@
+import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
 import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
 import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
@@ -5396,6 +5397,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-mask":{button:'workshop-read-the-rule-hidden-in-the-paired-tiles-trial',label:"一か所ずつ偶奇を調べる",success:"隠れた四ビットの列を求められました。",run:ruleHiddenInPairedTiles.mask.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-phase":{button:'workshop-read-the-rule-hidden-in-the-paired-tiles-trial',label:"問い合わせと干渉の順を選ぶ",success:"位相を付けた後に列を読めました。",run:ruleHiddenInPairedTiles.phase.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-simon":{button:'workshop-read-the-rule-hidden-in-the-paired-tiles-trial',label:"二種類の対の分布を比べる",success:"測定で得た条件を古典の計算で組み合わせられました。",run:ruleHiddenInPairedTiles.simon.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-marks-to-restore-the-light-copy":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"複製の前後の内積を比べる",success:"二つの入力で完全複製に必要な条件を調べました。",run:restoreLightTwoMarks.copy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-marks-to-restore-the-light-correct":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"届いた記録に合わせて補正する",success:"古典の値で補正を選べました。",run:restoreLightTwoMarks.correct.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-two-marks-to-restore-the-light-deliver":{button:'workshop-send-two-marks-to-restore-the-light-trial',label:"二つの塔に残るものを調べる",success:"状態を一つの受け手へ移せました。",run:restoreLightTwoMarks.deliver.run,draw:drawNoticeLogicTable},

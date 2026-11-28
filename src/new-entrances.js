@@ -1,3 +1,4 @@
+import {ruleHiddenInPairedTiles} from "./workshop-read-the-rule-hidden-in-the-paired-tiles.js";
 import {restoreLightTwoMarks} from "./workshop-send-two-marks-to-restore-the-light.js";
 import {controlTwoLightRails} from "./workshop-follow-the-control-between-two-light-rails.js";
 import {turnThreeLightGates} from "./workshop-turn-three-gates-to-guide-the-light.js";
@@ -7717,6 +7718,15 @@ export const newEntrances={
    {...scenario("0と＋を同じ操作で完全に複製できますか？",restoreLightTwoMarks.copy.choices,[restoreLightTwoMarks.copy.answer],"操作の前後で同じになるべき値を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-copy"},
    {...scenario("二ビットの記録が届いたら、何をしますか？",restoreLightTwoMarks.correct.choices,[restoreLightTwoMarks.correct.answer],"測った値ごとの補正を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-correct"},
    {...scenario("元の状態はどこに残りますか？",restoreLightTwoMarks.deliver.choices,[restoreLightTwoMarks.deliver.answer],"送り手の測定と、受け手の補正を分けます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-deliver"},
+  ]},
+ 'workshop-read-the-rule-hidden-in-the-paired-tiles':{region:'workshop',title:"二種類の隠れた規則を読み取れました",goal:"偶奇を返す道具と入力を組にする道具の規則を、それぞれの測定から見つけよう。",person:'lira',
+  endingAlt:"観測の工房の二人が、真鍮の装置から返る木札を組に分けて比べている。",
+  intro:"同じ札を入れても別の規則で返事をする二つの道具があります。位相を合わせて一つの列を読む方法と、何度か測って規則を絞る方法を試しましょう。",
+  lesson:"Bernstein–Vazirani法は、隠れた列との重なりの偶奇を位相に移し、Hで合わせて列を読みます。Simon法は対になる入力のXORの差を調べます。測定値が差に直交する条件を集め、古典の計算で差を絞ります。",
+  scenarios:[
+   {...scenario("一か所ずつ入力で選ぶと、どんな列が返事から分かりますか？",ruleHiddenInPairedTiles.mask.choices,[ruleHiddenInPairedTiles.mask.answer],"4つの場所の返事を並べます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-mask"},
+   {...scenario("重ね合わせを使う時は、どこで測れば列を読めますか？",ruleHiddenInPairedTiles.phase.choices,[ruleHiddenInPairedTiles.phase.answer],"符号と、振幅が片方に集まる段階を分けます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-phase"},
+   {...scenario("対が同じ返事になる道具では、測るたびに何が分かりますか？",ruleHiddenInPairedTiles.simon.choices,[ruleHiddenInPairedTiles.simon.answer],"同じ記録の繰り返しと、独立した記録を比べます。"),operationTrial:"fpl-workshop-read-the-rule-hidden-in-the-paired-tiles-simon"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

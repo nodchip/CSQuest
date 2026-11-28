@@ -16,7 +16,7 @@
 | 4 | KA Core | 二量子ビットゲート、テンソル積、行列 | 検証済み | 振幅の四成分とテンソル積、CNOTの置換と制御方向、制御Zの対角位相、Hとの合成。 |
 | 5 | KA Core | 複製不能定理と量子テレポーテーション | 検証済み | 非直交状態の内積、未知状態の複製不能、ベル対、二ビットの測定・古典通信・条件付き補正。 |
 | 6 | KA Core | 量子アルゴリズム | 部分 | 610・820〜822・1221・1222で限定された探索や周期の例を操作。一般の実装と実機は未評価。 |
-| 6a | KA Core | Bernstein–Vazirani と Simon のアルゴリズム | 部分 | 821 で２ビットの Bernstein–Vazirani 問題、822 で Simon の測定結果から３ビットの非ゼロ周期を絞る固定例。Simon の量子回路、ゼロ周期、一般入力、オラクルの実装費用や実機は未評価。 |
+| 6a | KA Core | Bernstein–Vazirani と Simon のアルゴリズム | 検証済み | BVの偶奇・位相・H、SimonのXOR差と直交する測定条件、独立な条件と古典後処理。 |
 | 6b | KA Core | Mach–Zehnder 干渉計での Deutsch–Jozsa | 部分 | 1221 で２経路の理想干渉計と位相問い合わせを使う１ビットの Deutsch 問題。一般の入力数、補助量子ビット、実機は未評価。 |
 | 6c | KA Core | Shor の因数分解 | 部分 | 610 は固定の測定結果と古典的後処理。1222 は周期２・４の逆 QFT と測定値からの候補を比較。一般の周期・量子回路と因数分解は未評価。 |
 | 6d | KA Core | Grover の探索 | 部分 | 820 で４候補の符号反転と拡散、861で４・８・16候補の反復回数と確率を比較。一般の候補数・正解数、オラクルの構築費用、実機や計算量の証明は未評価。 |
@@ -80,3 +80,5 @@
 操作、検証、評価の範囲は[二本の光に共同の計算を行えました](workshop-follow-the-control-between-two-light-rails-audit.md)を参照。
 
 操作、検証、評価の範囲は[離れた塔で光の状態を復元できました](workshop-send-two-marks-to-restore-the-light-audit.md)を参照。
+
+操作、検証、評価の範囲は[二種類の隠れた規則を読み取れました](workshop-read-the-rule-hidden-in-the-paired-tiles-audit.md)を参照。

@@ -880,7 +880,7 @@ AR-Quantum:トピック:KA Core:3,AR,AR-Quantum,トピック,KA Core,3,一量子
 AR-Quantum:トピック:KA Core:4,AR,AR-Quantum,トピック,KA Core,4,二量子ビットゲート、テンソル積、行列,検証済み,振幅の四成分とテンソル積、CNOTの置換と制御方向、制御Zの対角位相、Hとの合成。,coverage-ar-quantum.md,16,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:5,AR,AR-Quantum,トピック,KA Core,5,複製不能定理と量子テレポーテーション,検証済み,非直交状態の内積、未知状態の複製不能、ベル対、二ビットの測定・古典通信・条件付き補正。,coverage-ar-quantum.md,17,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6,AR,AR-Quantum,トピック,KA Core,6,量子アルゴリズム,部分,610・820〜822・1221・1222で限定された探索や周期の例を操作。一般の実装と実機は未評価。,coverage-ar-quantum.md,18,原典照合結果は監査記録参照・親子重複候補
-AR-Quantum:トピック:KA Core:6a,AR,AR-Quantum,トピック,KA Core,6a,Bernstein–Vazirani と Simon のアルゴリズム,部分,821 で２ビットの Bernstein–Vazirani 問題、822 で Simon の測定結果から３ビットの非ゼロ周期を絞る固定例。Simon の量子回路、ゼロ周期、一般入力、オラクルの実装費用や実機は未評価。,coverage-ar-quantum.md,19,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:6a,AR,AR-Quantum,トピック,KA Core,6a,Bernstein–Vazirani と Simon のアルゴリズム,検証済み,BVの偶奇・位相・H、SimonのXOR差と直交する測定条件、独立な条件と古典後処理。,coverage-ar-quantum.md,19,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6b,AR,AR-Quantum,トピック,KA Core,6b,Mach–Zehnder 干渉計での Deutsch–Jozsa,部分,1221 で２経路の理想干渉計と位相問い合わせを使う１ビットの Deutsch 問題。一般の入力数、補助量子ビット、実機は未評価。,coverage-ar-quantum.md,20,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6c,AR,AR-Quantum,トピック,KA Core,6c,Shor の因数分解,部分,610 は固定の測定結果と古典的後処理。1222 は周期２・４の逆 QFT と測定値からの候補を比較。一般の周期・量子回路と因数分解は未評価。,coverage-ar-quantum.md,21,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:6d,AR,AR-Quantum,トピック,KA Core,6d,Grover の探索,部分,820 で４候補の符号反転と拡散、861で４・８・16候補の反復回数と確率を比較。一般の候補数・正解数、オラクルの構築費用、実機や計算量の証明は未評価。,coverage-ar-quantum.md,22,原典照合結果は監査記録参照
