@@ -1,3 +1,4 @@
+import {compareModelCheckingWithConstraintSolving} from "./workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three.js";
 import {formalVerificationVersusExampleAndGeneratedTests} from "./workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests.js";
 import {modelCheckAsynchronousCircularWait} from "./workshop-check-a-circular-wait-and-a-noncircular-message-protocol-in-tlc.js";
 import {lockFreeProgressAndDataRaceDistinction} from "./workshop-reason-about-shared-state-and-progress-in-a-lock-free-design.js";
@@ -13716,6 +13717,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの方法で、どんな結果を確認でき、何が残りますか？",formalVerificationVersusExampleAndGeneratedTests.observe.choices,[formalVerificationVersusExampleAndGeneratedTests.observe.answer],"使う根拠の違い"),operationTrial:"fpl-workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests-observe"},
    {...scenario("合計、保存、入力の幅をどう調べ分けますか？",formalVerificationVersusExampleAndGeneratedTests.review.choices,[formalVerificationVersusExampleAndGeneratedTests.review.answer],"仕事を三つに分ける"),operationTrial:"fpl-workshop-compare-a-finite-model-check-with-examples-and-safe-generated-tests-review"},
+  ]},
+ 'workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three':{region:'workshop',title:"予約のすべての状態を調べる検査と、条件に合う割当を探す道具を使おう",goal:"決めた状態と規則から、成り立つことを確かめます。",person:'lira',
+  endingAlt:"工房は二席の予約の規則と、一枚だけ渡す札の割当を調べます。状態をたどる道具と、条件を満たす値を探す道具を比べます。",
+  intro:"工房は二席の予約の規則と、一枚だけ渡す札の割当を調べます。状態をたどる道具と、条件を満たす値を探す道具を比べます。",
+  lesson:"モデル検査では規則から到達する状態や遷移を調べます。制約を満たすモデルを探す道具は、与えた条件を満たす割当を探し、無い場合も判断できます。問いに合わせて形式化し、確認した範囲を明示します。",
+  scenarios:[
+   {...scenario("予約の状態を確認するため、何を初期条件や遷移、性質にしますか？",compareModelCheckingWithConstraintSolving.observe.choices,[compareModelCheckingWithConstraintSolving.observe.answer],"TLCで見た予約の状態"),operationTrial:"fpl-workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three-observe"},
+   {...scenario("条件を満たす割当を見つけた結果と、状態を順に調べた結果はどう違いますか？",compareModelCheckingWithConstraintSolving.review.choices,[compareModelCheckingWithConstraintSolving.review.answer],"Z3で解いた割当"),operationTrial:"fpl-workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
