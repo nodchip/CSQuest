@@ -1,3 +1,4 @@
+import {webFrameworkHostingChoices} from "./workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services.js";
 import {webLanguageRoles} from "./workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer.js";
 import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
 import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
@@ -14467,6 +14468,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("見出しを作り、広さに合わせて配置を変え、ボタンで表示する便を変えるときに何を使いますか？",webLanguageRoles.observe.choices,[webLanguageRoles.observe.answer],"ブラウザーで使う材料"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe"},
    {...scenario("旅人が人数を選んで送りました。空席を確定する処理はどこで行いますか？",webLanguageRoles.review.choices,[webLanguageRoles.review.answer],"画面と受付"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review"},
+  ]},
+ 'workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services':{region:'workshop',title:"案内の規模に合う作り方と、どこに置くかを選ぼう",goal:"作る枠組みと、データや実行を置く場所を分けて比べます。",person:'lira',
+  endingAlt:"最初は変わらない時刻表を置きます。次に窓口や便ごとに違う画面を作り、毎日更新する役割も増えます。",
+  intro:"最初は変わらない時刻表を置きます。次に窓口や便ごとに違う画面を作り、毎日更新する役割も増えます。",
+  lesson:"Web の枠組みは、共通の部品、経路、データ取得、ページの出力などを助けます。サイトが必要とする働きを先に決め、公開や受付を動かす基盤と、運用する責任を合わせます。",
+  scenarios:[
+   {...scenario("一枚の案内と、役によって毎回違う受付画面では、同じ構成を使う必要がありますか？",webFrameworkHostingChoices.observe.choices,[webFrameworkHostingChoices.observe.answer],"作り方の比較"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-observe"},
+   {...scenario("基盤を外に置く場合、何を任せて何を確かめますか？",webFrameworkHostingChoices.review.choices,[webFrameworkHostingChoices.review.answer],"置き場所と担当"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

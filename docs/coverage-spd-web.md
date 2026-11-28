@@ -7,8 +7,8 @@
 | 番号 | 区分 | 要約 | 状態 | 対応例と限界 |
 |---|---|---|---|---|
 | 1 | KA Core | Web の言語 | 検証済み | HTMLの意味と組立て、CSSの配置・状態、ブラウザーのJavaScript、サーバー側のPHP等の層と役割を選択 |
-| 2-本体 | KA Core | Web プラットフォーム・フレームワーク | 未照合 | フレームワークやメタフレームワークの役割を要照合。 |
-| 2a | KA Core | プラットフォームとクラウド | 未照合 | 実サービス・フレームワークとの対応を要照合。 |
+| 2-本体 | KA Core | Web プラットフォーム・フレームワーク | 検証済み | 小さい静的サイト、UIの共通の部品、ルーティングやサーバー出力も提供する枠組みを比較 |
+| 2a | KA Core | プラットフォームとクラウド | 検証済み | ブラウザー、静的ホスティング、サーバー、管理された記録の提供範囲と責任を区別 |
 | 2b | KA Core | API と Web Components | 部分 | 62で受付と再送、803で画面・受付・台帳の役割を操作。実 API と Web Components は未評価。 |
 | 3 | KA Core | SaaS | 部分 | 1290で遠隔の共有サービスと端末導入型の固定条件を比較し、1292で通信断時の村の要件に適用。実サービス、契約・料金や多様な提供方式は未評価。 |
 | 4 | KA Core | DOM・アクセシビリティ等の Web 標準 | 部分 | 806で形・読み上げ名・キーボードの固定例。実 Web アプリの標準適合は未評価。 |
@@ -50,3 +50,5 @@
 依頼 `guide-web-counter` の操作、検証、評価の範囲は[薬草の受付と旅のしおりをつなぐ](guide-web-counter-audit.md)を参照。
 
 操作、検証、評価の範囲は[港の案内の見出し、見た目、操作、受付の処理を分担しよう](workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-audit.md)を参照。
+
+操作、検証、評価の範囲は[案内の規模に合う作り方と、どこに置くかを選ぼう](workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-audit.md)を参照。
