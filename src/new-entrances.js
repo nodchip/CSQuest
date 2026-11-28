@@ -1,3 +1,4 @@
+import {boundedAlphabetaCases} from "./workshop-prune-the-reply-that-cannot-change-the-game-choice.js";
 import {memoryBoundedAStarCases} from "./workshop-search-again-when-the-small-workbench-fills.js";
 import {ridgeLocalSearchCases} from "./workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge.js";
 import {routeBeamAndBidirectionalCases} from "./workshop-keep-two-route-candidates-until-the-searches-meet.js";
@@ -9469,6 +9470,15 @@ export const newEntrances={
    {...scenario("IDA*は一度の探索で目標に着けなかったら、次の上限をどう選びますか？",memoryBoundedAStarCases.ida.choices,[memoryBoundedAStarCases.ida.answer],"机が小さいため、一本の経路を調べて戻る"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-ida"},
    {...scenario("SMA*では机に収まらなくなった候補を、どう扱いますか？",memoryBoundedAStarCases.sma.choices,[memoryBoundedAStarCases.sma.answer],"候補を記憶に置き続ける場所がなくなった"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-sma"},
    {...scenario("RBFSで今の枝を続けるかを、どう判断しますか？",memoryBoundedAStarCases.rbfs.choices,[memoryBoundedAStarCases.rbfs.answer],"今の道を進むか、根元で残した別の道に替えるか"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-rbfs"},
+  ]},
+ 'workshop-prune-the-reply-that-cannot-change-the-game-choice':{region:'workshop',title:"相手の返事を先に考え、調べなくてよい手を選べました",goal:"一手と二手の評価を比べ、答えを変えないことが分かった枝を選びましょう。",person:'lira',
+  endingAlt:"石の広場で二人が盤の手を考え、見守る係が使わなくなった駒を引き出しに戻しています。",
+  intro:"祭りの盤では、自分が点を増やす手を、相手はこちらの点を減らす手を選びます。考える手数を決め、今の選択を覆せる返し手だけを調べます。",
+  lesson:"ミニマックスは自分の最大と相手の最小を交互に根へ戻します。打ち切る深さでは仮の評価を使い、α–β枝刈りでは、選択を変えないと判断できる枝を省きます。",
+  scenarios:[
+   {...scenario("相手がこちらの得点を減らすとき、先にどの手を選びますか？",boundedAlphabetaCases.backUp.choices,[boundedAlphabetaCases.backUp.answer],"二人対戦で相手がこちらの得点を最小にしようとする"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-backUp"},
+   {...scenario("一手で打ち切ったときと、相手の次の手まで見るときで、どの手を選びますか？",boundedAlphabetaCases.cutoff.choices,[boundedAlphabetaCases.cutoff.answer],"見られる手数が限られると、途中の点で選ぶ"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-cutoff"},
+   {...scenario("Aで4を確保でき、Bの相手の手で3が見つかったら、何を調べなくて済みますか？",boundedAlphabetaCases.prune.choices,[boundedAlphabetaCases.prune.answer],"Aの値4が分かったあと、Bの相手の手から3が見つかる"),operationTrial:"fpl-workshop-prune-the-reply-that-cannot-change-the-game-choice-prune"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
