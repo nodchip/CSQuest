@@ -1,3 +1,4 @@
+import {WorkshopModelDetailTradeoffs} from "./workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs.js";
 import {WorkshopProceduralForms} from "./workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system.js";
 import {WorkshopSignedConstructive} from "./workshop-classify-points-by-signed-distance-and-combine-solid-shapes.js";
 import {WorkshopSparseVolumes} from "./workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy.js";
@@ -11118,6 +11119,15 @@ export const newEntrances={
    {...scenario("二回置き換えると本数と長さはどうなりますか？",WorkshopProceduralForms.koch.choices,[WorkshopProceduralForms.koch.answer],"一本の線を四本の新しい線に置き換える"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-koch"},
    {...scenario("枝を描くには、いつ書き換え、どこへ戻りますか？",WorkshopProceduralForms.grammar.choices,[WorkshopProceduralForms.grammar.answer],"書き換えで枝を作る"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-grammar"},
    {...scenario("１世代目にどんな幹と枝ができますか？",WorkshopProceduralForms.build.choices,[WorkshopProceduralForms.build.answer],"最初の世代の幹と枝を作る"),operationTrial:"fpl-workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system-build"},
+  ]},
+ 'workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs':{region:'workshop',title:"見る距離に合わせて塔の細かさを選んだ",goal:"画面の見え方を確かめ、必要な記録と時間に合う表現を選んでください。",person:'lira',
+  endingAlt:"細かさの違う三つの塔の模型を、近くや遠くから比べる職人",
+  intro:"塔の細かな形は近くで役に立ちますが、遠くでは違いがほとんど見えません。表面の模型と、立体全体や規則で表す方法も比べます。",
+  lesson:"多重解像度のモデリングでは、使う距離や画面で許せる誤差に合わせて細かさを選びます。表面、体積、手続きから作る方法では、保存量、計算の場所、見た目に残る情報が変わります。",
+  scenarios:[
+   {...scenario("１画素以内に収めるなら、どの細かさを使いますか？",WorkshopModelDetailTradeoffs.distance.choices,[WorkshopModelDetailTradeoffs.distance.answer],"同じ塔を近くと遠くから見る"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-distance"},
+   {...scenario("格子を細かくしたときの記録の数は、二方式でどう違いますか？",WorkshopModelDetailTradeoffs.count.choices,[WorkshopModelDetailTradeoffs.count.answer],"形の表現を細かくしたときの量"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-count"},
+   {...scenario("保存、作る時間、画面で見る品質をどう比べますか？",WorkshopModelDetailTradeoffs.choice.choices,[WorkshopModelDetailTradeoffs.choice.answer],"三種類の方法を作業で比べる"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-choice"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
