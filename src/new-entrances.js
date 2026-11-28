@@ -1,3 +1,4 @@
+import {animationMediumChoices} from "./workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film.js";
 import {budMotionPrinciples} from "./workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump.js";
 import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
 import {shaderFrameBudget} from "./workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader.js";
@@ -11276,6 +11277,15 @@ export const newEntrances={
    {...scenario("跳び始めと着地前の移動量を比べます。跳躍の形と緩急はどのように作りますか？",budMotionPrinciples.pacing.choices,[budMotionPrinciples.pacing.answer],"横方向の位置を同じ4コマ間隔で測った記録"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-pacing"},
    {...scenario("胴が横に動かなくなったあと、葉はどうすると自然に揺れますか？",budMotionPrinciples.follow.choices,[budMotionPrinciples.follow.answer],"接地後に胴と葉が落ち着く時刻"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-follow"},
    {...scenario("着地と葉をそれぞれどの手順で描き、観客の視線や印象をどう導きますか？",budMotionPrinciples.make.choices,[budMotionPrinciples.make.answer],"工房で使える二つの原画の描き方"),operationTrial:"fpl-workshop-read-the-bud-spirits-poses-and-stage-a-clear-jump-make"},
+  ]},
+ 'workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film':{region:'workshop',title:"舞台絵と動く案内と人形映画の作り方を選ぼう",goal:"必要な素材、文字を読む時間、撮った写真の使い方を作品に合わせて決めます。",person:'lira',
+  endingAlt:"平面の紙の絵、立体の人形、動く紋章の案内を並べた工房",
+  intro:"工房が発表会に使う三つの作品を受け持ちました。向きを変えて見せる絵、内容を読ませる案内、少しずつ人形を動かす映画です。",
+  lesson:"平面アニメーションは平面の素材の形や重なりを変え、立体アニメーションはカメラに映る面を奥行きから決めます。モーショングラフィックスは文字や記号の動きで意味を伝えます。ストップモーションは物を動かして撮った写真を順に表示します。撮る姿勢の数と再生コマ数は別に設計できます。",
+  scenarios:[
+   {...scenario("横からの姿を作るとき、平面の絵と立体模型をどう使いますか？",animationMediumChoices.dimensions.choices,[animationMediumChoices.dimensions.answer],"同じ精霊の絵を別の方向から見せる"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-dimensions"},
+   {...scenario("案内の時刻を読み取れるようにするには、どんな動きにしますか？",animationMediumChoices.sign.choices,[animationMediumChoices.sign.answer],"祭りの案内に載せたい情報"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-sign"},
+   {...scenario("撮った12枚を毎秒24コマで再生します。１秒にそろえるには？",animationMediumChoices.stop.choices,[animationMediumChoices.stop.answer],"１秒の人形映画を撮る"),operationTrial:"fpl-workshop-choose-how-to-make-a-stage-picture-a-moving-sign-and-a-puppet-film-stop"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
