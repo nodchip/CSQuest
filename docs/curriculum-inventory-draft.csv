@@ -1739,7 +1739,7 @@ GIT-Interaction:トピック:Non-core:7,GIT,GIT-Interaction,トピック,Non-cor
 GIT-Interaction:トピック:Non-core:7a,GIT,GIT-Interaction,トピック,Non-core,7a,脳と計算機のインターフェース,検証済み,EEGと多電極アレイを使う研究例の観測範囲、雑音、固定課題での推定と確認を区別する,coverage-git-interaction.md,31,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7b,GIT,GIT-Interaction,トピック,Non-core,7b,視線追跡付きヘッドセット,検証済み,候補・確定・追跡消失を分け、見る動きと操作の意図を区別する,coverage-git-interaction.md,32,原典照合結果は監査記録参照
 GIT-Interaction:トピック:Non-core:7c,GIT,GIT-Interaction,トピック,Non-core,7c,AR 眼鏡,検証済み,位置合わせと表示の失効、光・視野、別の表示で同じ情報を取る条件を比較する,coverage-git-interaction.md,33,原典照合結果は監査記録参照
-GIT-Interaction:トピック:Non-core:8,GIT,GIT-Interaction,トピック,Non-core,8,自然言語インターフェース,未照合,自然言語による対話の構築・評価は未確認。,coverage-git-interaction.md,34,原典照合結果は監査記録参照
+GIT-Interaction:トピック:Non-core:8,GIT,GIT-Interaction,トピック,Non-core,8,自然言語インターフェース,検証済み,発話の意図・値・会話の文脈と確認を組み立て、複数粒度の正解率を計算する,coverage-git-interaction.md,34,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:1,GIT,GIT-Interaction,学習成果,KA Core,1,マウス・キーボードに反応するゲームを作る,ゲーム内の代替評価を検証済み,ボタンと矢印を盤面の共通移動へつなぐ判断を選び、実際の小ゲームで境界を確認する,coverage-git-interaction.md,40,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:2,GIT,GIT-Interaction,学習成果,KA Core,2,タッチに反応するアプリを作る,ゲーム内の代替評価を検証済み,実際に動く札の試作で横・縦、閾値、端、取消し、単一のボタンの代替を選ぶ,coverage-git-interaction.md,41,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,3,異なるイベントに応じるアプリを設計・作成する,ゲーム内の代替評価を検証済み,種類・順番・状態に合わせて三種類の処理の条件を組み立てる,coverage-git-interaction.md,42,原典照合結果は監査記録参照

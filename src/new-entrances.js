@@ -1,3 +1,4 @@
+import {archiveNaturalLanguageDialog} from "./workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result.js";
 import {eyeTrackingAndArGlasses} from "./workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes.js";
 import {brainSignalAndIntent} from "./workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal.js";
 import {combineModalEvents} from "./workshop-combine-a-point-and-a-spoken-request-only-when-they-belong-together.js";
@@ -11710,6 +11711,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("来場者が札を一瞬見た場合、候補と選択の状態はどう変わりますか？",eyeTrackingAndArGlasses.gaze.choices,[eyeTrackingAndArGlasses.gaze.answer],"眼鏡は、来場者が見た札を強調する"),operationTrial:"fpl-workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-gaze"},
    {...scenario("現実の戸との位置がずれた場合、重ねた目印をどう扱いますか？",eyeTrackingAndArGlasses.align.choices,[eyeTrackingAndArGlasses.align.answer],"現実の戸に案内を重ねた眼鏡を試す"),operationTrial:"fpl-workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes-align"},
+  ]},
+ 'workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result':{region:'workshop',title:"本を探すことばを読み取り、借りる前に本を確かめよう",goal:"発話の目的と必要な値を区別し、確認の方法と会話の結果を調べます。",person:'lira',
+  endingAlt:"題名が似た二冊を掲げて、どちらを探しているか尋ねる書庫係",
+  intro:"書庫では旅人が本をことばで探します。題名の一部が似たり、前の会話から続けて頼んだりすると、目当てを決められないことがあります。",
+  lesson:"自然言語インターフェースは、普通のことばで指示や質問を受けます。発話を操作の目的と必要な値に結び付け、曖昧なときや前の会話が参照できないときは尋ねます。操作が合ったか、必要な値が合ったか、目的まで達したかを分けて調べます。",
+  scenarios:[
+   {...scenario("話から目的と本は決まりますか。候補が複数ならどう案内しますか？",archiveNaturalLanguageDialog.intent.choices,[archiveNaturalLanguageDialog.intent.answer],"書庫で二人が普通のことばで頼みます"),operationTrial:"fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-intent"},
+   {...scenario("五つの例で、目的だけ、必要な値だけ、両方が正しい割合を比べます。",archiveNaturalLanguageDialog.score.choices,[archiveNaturalLanguageDialog.score.answer],"五つの固定の発話を評価する"),operationTrial:"fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-score"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
