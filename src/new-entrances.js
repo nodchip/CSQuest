@@ -1,3 +1,4 @@
+import {cryptographicThreatReview} from "./workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results.js";
 import {privateComputationAndSharing} from "./workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares.js";
 import {challengeZeroKnowledgeCommitment} from "./workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret.js";
 import {signedDispatchVerification} from "./workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature.js";
@@ -14178,6 +14179,15 @@ export const newEntrances={
    {...scenario("選んだ一つの品を受け取り、受け渡す人にどれか知られない方法と、元の記録を渡さず合計だけ得る方法はどれですか？",privateComputationAndSharing.observe.choices,[privateComputationAndSharing.observe.answer],"伝えるものを限る二つの目的"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-observe"},
    {...scenario("法11で作った札 (1,7) と (2,10) から、元の数を選びます。二つの値の差は３です。",privateComputationAndSharing.review.choices,[privateComputationAndSharing.review.answer],"二枚から切片を求める"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-review"},
    {...scenario("ハッシュの値や、一枚だけの札から何を言えますか？",privateComputationAndSharing.apply.choices,[privateComputationAndSharing.apply.answer],"照合と復元の違い"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-apply"},
+  ]},
+ 'workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results':{region:'workshop',title:"封印から出た結果を、外から見える情報や部品の異常と合わせて確かめよう",goal:"暗号の計算だけでなく、ログに残る外からの観測と異常時の扱いを調べます。",person:'lira',
+  endingAlt:"工房では署名の履歴、短い目印の重なり、故障した時の記録を比べます。検査に通らない結果は渡さず、何を根拠に信用できるかを考えます。",
+  intro:"工房では署名の履歴、短い目印の重なり、故障した時の記録を比べます。検査に通らない結果は渡さず、何を根拠に信用できるかを考えます。",
+  lesson:"暗号を運用するときは、公開してよい署名や衝突の確率、外から見える時間の差、装置で故障した場合の結果を別に考えます。確認できない結果は扱いを止め、根拠を調べます。",
+  scenarios:[
+   {...scenario("決められた文章に署名し、署名と本文を公開する窓口にはどんな前提が必要ですか？",cryptographicThreatReview.observe.choices,[cryptographicThreatReview.observe.answer],"署名の公開と記録"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-observe"},
+   {...scenario("８種類の目印から、三回独立に選ぶ模型で、重なり方はどうなりますか？",cryptographicThreatReview.review.choices,[cryptographicThreatReview.review.answer],"衝突の小さな確率"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-review"},
+   {...scenario("いつもと違う輪の動きと、外から観測できる時間の差が報告されました。どの対策を選びますか？",cryptographicThreatReview.apply.choices,[cryptographicThreatReview.apply.answer],"外からの観測と部品異常"),operationTrial:"fpl-workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results-apply"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

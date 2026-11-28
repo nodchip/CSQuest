@@ -3146,10 +3146,10 @@ SEC-Crypto:トピック:KA Core・例:12d,SEC,SEC-Crypto,トピック,KA Core・
 SEC-Crypto:トピック:KA Core・例:12e,SEC,SEC-Crypto,トピック,KA Core・例,12e,秘密計算・複数主体の計算,検証済み,1345で個々の入力と共同の合計から分かる範囲を判断,coverage-sec-crypto.md,24,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:12f,SEC,SEC-Crypto,トピック,KA Core・例,12f,ハッシュ関数,検証済み,1345で比較値による照合と復元の違いを比較,coverage-sec-crypto.md,25,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:12g,SEC,SEC-Crypto,トピック,KA Core・例,12g,秘密分散と応用,検証済み,1345で法11の二つの札から位置０の４を復元,coverage-sec-crypto.md,26,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:13a,SEC,SEC-Crypto,トピック,KA Core・例,13a,署名への選択メッセージ攻撃,部分,838で教科書的 RSA の署名を組み合わせ、未依頼対象と依頼済み対象を比較。実用方式の安全性は未評価。,coverage-sec-crypto.md,27,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:13b,SEC,SEC-Crypto,トピック,KA Core・例,13b,誕生日攻撃,部分,264で一様な８種類の衝突確率。実ハッシュへの攻撃は未評価。,coverage-sec-crypto.md,28,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:13c,SEC,SEC-Crypto,トピック,KA Core・例,13c,サイドチャネル,部分,617で比較回数の漏えいの固定模型。実測や一般の側信道は未評価。,coverage-sec-crypto.md,29,原典照合結果は監査記録参照
-SEC-Crypto:トピック:KA Core・例:13d,SEC,SEC-Crypto,トピック,KA Core・例,13d,故障注入攻撃,部分,837で RSA-CRT の小さな数の故障と送信前検証を比較。実機への注入や一般の対策は未評価。,coverage-sec-crypto.md,30,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:13a,SEC,SEC-Crypto,トピック,KA Core・例,13a,署名への選択メッセージ攻撃,検証済み,公開の署名を見られる相手を前提にした設計、衝突確率、外部観測と故障時の再検証を防御側から判断,coverage-sec-crypto.md,27,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:13b,SEC,SEC-Crypto,トピック,KA Core・例,13b,誕生日攻撃,検証済み,８種類に三回割り当てた衝突確率22/64と１組の確率を比較,coverage-sec-crypto.md,28,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:13c,SEC,SEC-Crypto,トピック,KA Core・例,13c,サイドチャネル,検証済み,外から見える時間と秘密の関係を考え、実装を評価する方針を選択,coverage-sec-crypto.md,29,原典照合結果は監査記録参照
+SEC-Crypto:トピック:KA Core・例:13d,SEC,SEC-Crypto,トピック,KA Core・例,13d,故障注入攻撃,検証済み,すでに観測された故障記録から、検証に失敗した出力を渡さない防御を選択,coverage-sec-crypto.md,30,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:14a,SEC,SEC-Crypto,トピック,KA Core・例,14a,量子暗号,部分,605で BB84 風の基底と標本を操作。実装や一般の安全性は未評価。,coverage-sec-crypto.md,31,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:14b,SEC,SEC-Crypto,トピック,KA Core・例,14b,耐量子暗号,部分,839で小さい LWE 公開鍵暗号の生成・復元と改変例。ML-KEM の実装や一般の安全性は未評価。,coverage-sec-crypto.md,32,原典照合結果は監査記録参照
 SEC-Crypto:トピック:KA Core・例:15a,SEC,SEC-Crypto,トピック,KA Core・例,15a,ブロックチェーン,部分,606・607でハッシュ連鎖と固定難易度の枝比較。実際の分散合意は未評価。,coverage-sec-crypto.md,33,原典照合結果は監査記録参照
