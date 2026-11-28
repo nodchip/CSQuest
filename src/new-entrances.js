@@ -1,3 +1,4 @@
+import {includeDifferentPeopleInTeamReview} from "./workshop-remove-barriers-so-more-guild-members-can-review-a-change.js";
 import {meetingAgendaAndDependentWork} from "./workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule.js";
 import {teamRolesAndReleasePlan} from "./workshop-assign-roles-and-follow-a-team-plan-through-a-release-review.js";
 import {threeWayMergeForGateReports} from "./workshop-merge-two-gate-reports-and-verify-the-common-base.js";
@@ -12753,6 +12754,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの担当が同時に動けるとき、最も短い見積もりは何時間ですか？",meetingAgendaAndDependentWork.observe.choices,[meetingAgendaAndDependentWork.observe.answer],"作業の初めの見積もり"),operationTrial:"fpl-workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule-observe"},
    {...scenario("打ち合わせの議題と、終わった後に残す結果をどう決めますか？",meetingAgendaAndDependentWork.review.choices,[meetingAgendaAndDependentWork.review.answer],"打ち合わせの議題"),operationTrial:"fpl-workshop-run-a-planning-meeting-and-revise-a-dependent-work-schedule-review"},
+  ]},
+ 'workshop-remove-barriers-so-more-guild-members-can-review-a-change':{region:'workshop',title:"別の経験が試験に生きるように、意見を出せる場所を増やそう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"変更を確認するとき、工房の一部の人しか説明を聞けず、別の条件が試験から漏れていました。参加の方法と試験の範囲を見直します。",
+  intro:"変更を確認するとき、工房の一部の人しか説明を聞けず、別の条件が試験から漏れていました。参加の方法と試験の範囲を見直します。",
+  lesson:"開発チームに異なる経験があると、試験や設計の見落としを見つけやすくなる場合があります。参加の場所や方法を用意し、どんな判断や試験に意見が反映されたかを確認して、参加の壁を見直します。",
+  scenarios:[
+   {...scenario("違う条件で使う仲間が報告できるように、何を変えますか？",includeDifferentPeopleInTeamReview.observe.choices,[includeDifferentPeopleInTeamReview.observe.answer],"確認に参加する仲間"),operationTrial:"fpl-workshop-remove-barriers-so-more-guild-members-can-review-a-change-observe"},
+   {...scenario("参加しやすさと、意見が役に立ったかをどう調べますか？",includeDifferentPeopleInTeamReview.review.choices,[includeDifferentPeopleInTeamReview.review.answer],"参加の方法を直した後"),operationTrial:"fpl-workshop-remove-barriers-so-more-guild-members-can-review-a-change-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
