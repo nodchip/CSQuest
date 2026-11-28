@@ -1,3 +1,4 @@
+import {reservationServiceOwnershipAndImpact} from "./workshop-design-a-reservation-system-with-visible-ownership-and-community-impact.js";
 import {integratedHumanCenteredRouteProject} from "./workshop-integrate-traveler-feedback-and-testing-into-a-route-project.js";
 import {routeVoiceInterfaceClarification} from "./workshop-clarify-a-spoken-route-request-and-allow-a-text-fallback.js";
 import {creativeTileDraftsAndUndo} from "./workshop-keep-two-tile-pattern-drafts-and-undo-a-change-while-exploring.js";
@@ -12645,6 +12646,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("設計を進める間に、使う人とどの作業を行いますか？",integratedHumanCenteredRouteProject.observe.choices,[integratedHumanCenteredRouteProject.observe.answer],"計画に入れる作業"),operationTrial:"fpl-workshop-integrate-traveler-feedback-and-testing-into-a-route-project-observe"},
    {...scenario("明るさと更新で困った記録を、次の案と試験にどう入れますか？",integratedHumanCenteredRouteProject.review.choices,[integratedHumanCenteredRouteProject.review.answer],"試作品で見つかったこと"),operationTrial:"fpl-workshop-integrate-traveler-feedback-and-testing-into-a-route-project-review"},
+  ]},
+ 'workshop-design-a-reservation-system-with-visible-ownership-and-community-impact':{region:'workshop',title:"予約の仕組みを整え、困ったときに誰が対応するか決めよう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"山の休憩小屋を予約できる仕組みを作ります。予約をする人、使わずに小屋へ来る人、管理する人への影響を調べます。",
+  intro:"山の休憩小屋を予約できる仕組みを作ります。予約をする人、使わずに小屋へ来る人、管理する人への影響を調べます。",
+  lesson:"社会に関わるシステム設計では、入力、正式な記録、現地の運用や代替を一緒に考えます。誰が判断・訂正を行うか、設計が使う人と周囲に与える影響、問題が分かった後に誰が説明し見直すかを明らかにします。",
+  scenarios:[
+   {...scenario("三つの予約経路の記録や修正を、どのように設計しますか？",reservationServiceOwnershipAndImpact.observe.choices,[reservationServiceOwnershipAndImpact.observe.answer],"予約に関わる人と道具"),operationTrial:"fpl-workshop-design-a-reservation-system-with-visible-ownership-and-community-impact-observe"},
+   {...scenario("予約が増えたという結果のほか、何を誰に説明しますか？",reservationServiceOwnershipAndImpact.review.choices,[reservationServiceOwnershipAndImpact.review.answer],"見つかった社会的な影響"),operationTrial:"fpl-workshop-design-a-reservation-system-with-visible-ownership-and-community-impact-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
