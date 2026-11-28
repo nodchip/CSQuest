@@ -1,3 +1,4 @@
+import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
 import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
 import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
@@ -9681,6 +9682,15 @@ export const newEntrances={
    {...scenario("開いているのに灯りがない門がある、という文を表す式はどれですか？",firstOrderAndClauseCases.quantifier.choices,[firstOrderAndClauseCases.quantifier.answer],"開いているのに灯りがない門がある"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-quantifier"},
    {...scenario("含意と二つの条件を、どの節の組にしますか？",firstOrderAndClauseCases.cnf.choices,[firstOrderAndClauseCases.cnf.answer],"Pなら、QとRが両方必要という条件を節の組にする"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-cnf"},
    {...scenario("どの扉にも使う条件を、どのように一つの節にしますか？",firstOrderAndClauseCases.predicateClause.choices,[firstOrderAndClauseCases.predicateClause.answer],"一つの留め金の条件を、どの対象にも使う節にする"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-predicateClause"},
+  ]},
+ 'workshop-arrive-at-the-same-gate-from-facts-or-from-a-question':{region:'workshop',title:"通れる条件を、事実と問いの両方から確かめられました",goal:"事実から結論に進む順と、欲しい結論から条件に戻る順を比べ、節を使って問いに答えましょう。",person:'lira',
+  endingAlt:"二組の案内係が川の両側から調べた記録を持って、橋の中央で照らし合わせています。",
+  intro:"灯りがあれば道が分かり、道と鍵があれば門を通れます。道が分かっている場合に、通れることを事実から示し、通れないと仮定すると何が起きるかも確かめます。",
+  lesson:"前向き推論は事実から規則をたどり、後ろ向き推論は問いに必要な条件を調べます。節の導出では相補の符号を組み合わせ、結論の否定から矛盾を得て問いに答えられます。",
+  scenarios:[
+   {...scenario("まず記録にある事実から始めると、どの順で結論が得られますか？",forwardBackwardResolutionCases.forward.choices,[forwardBackwardResolutionCases.forward.answer],"番人が灯りを見て、鍵を持っている"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-forward"},
+   {...scenario("問いから下がって調べるとき、何を確かめますか？",forwardBackwardResolutionCases.backward.choices,[forwardBackwardResolutionCases.backward.answer],"「通れるか」に答えるため、何があればよいかを逆にたどる"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-backward"},
+   {...scenario("通れないという否定を足して空の節になったら、元の問いにどう答えますか？",forwardBackwardResolutionCases.resolution.choices,[forwardBackwardResolutionCases.resolution.answer],"「通れる」の否定を加え、節の矛盾を探す"),operationTrial:"fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-resolution"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

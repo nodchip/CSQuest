@@ -1,3 +1,4 @@
+import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
 import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
 import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
@@ -5590,6 +5591,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-forward":{button:'workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-trial',label:"この判断を試す",success:"前向き推論は、今の事実で前提が成り立つ規則から結論を追加します。",run:forwardBackwardResolutionCases.forward.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-backward":{button:'workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-trial',label:"この判断を試す",success:"後ろ向き推論は、欲しい結論から、それに必要な条件へ下がります。",run:forwardBackwardResolutionCases.backward.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-resolution":{button:'workshop-arrive-at-the-same-gate-from-facts-or-from-a-question-trial',label:"この判断を試す",success:"結論の否定を加えたとき同時に満たせなくなるので、元の事実と規則から結論が従います。",run:forwardBackwardResolutionCases.resolution.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-propositions":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"対象が増えたら、述語の引数を変えて同じ種類の性質を表せます。",run:firstOrderAndClauseCases.propositions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-quantifier":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"ある一つの対象が、開いている条件と灯りがない条件を同時に満たします。",run:firstOrderAndClauseCases.quantifier.run,draw:drawNoticeLogicTable},
  "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-cnf":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"各節の中はORで結び、その二節がともに成り立つことを求めます。",run:firstOrderAndClauseCases.cnf.run,draw:drawNoticeLogicTable},
