@@ -1,3 +1,4 @@
+import {mazeCadCamPathCheck} from "./workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.js";
 import {selectFabricationMethod} from "./workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming.js";
 import {tokenTrayPrototypePlan} from "./workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time.js";
 import {cadInstancesAndAffinePlacement} from "./workshop-rotate-and-place-an-instance-without-copying-its-cad-shape.js";
@@ -11904,6 +11905,15 @@ export const newEntrances={
    {...scenario("通路のある複雑な飾り台を、層で作る場合に何を確かめますか？",selectFabricationMethod.additive.choices,[selectFabricationMethod.additive.answer],"複雑な飾り台を一個作る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-additive"},
    {...scenario("木を削るとき、丸い工具と溝の内側の角をどう扱いますか？",selectFabricationMethod.cut.choices,[selectFabricationMethod.cut.answer],"平らな木の塊から溝つきの台を削る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-cut"},
    {...scenario("薄い覆いを型に沿わせるとき、厚みや外し方で気を付けることは？",selectFabricationMethod.forming.choices,[selectFabricationMethod.forming.answer],"展示の薄い透明な覆いを何枚か作る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-forming"},
+  ]},
+ 'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze':{region:'workshop',title:"迷路の溝に沿う経路を、CADとCAMの記録で確かめよう",goal:"設計した溝と二つの工具の経路を比べ、位置、移動、終了の指令を確かめます。",person:'lira',
+  endingAlt:"木の迷路の上で、溝に沿う工具の経路とまっすぐな近道を比べる工房",
+  intro:"工房で木の迷路を作ります。形を決めた後、工具が通る範囲が溝から外れないかを模型で調べます。",
+  lesson:"CAMはCADの形から加工の経路と条件を決めます。Gコードでは移動の基準、動く位置、速さを指定でき、Mコードは終了などに使われます。経路の中心に加えて工具が通った立体を設計の溝と比べ、保存後も座標や順を照合します。",
+  scenarios:[
+   {...scenario("二つの経路を図で切り替えられます。溝だけを削るにはどちらが合いますか？",mazeCadCamPathCheck.pathMode.choices,[mazeCadCamPathCheck.pathMode.answer],"60×40×6 mmの台。上面から深さ２mmの溝を作る模型"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-pathMode"},
+   {...scenario("設計と合うことを確かめるには、移動と終了のどこを確認しますか？",mazeCadCamPathCheck.commands.choices,[mazeCadCamPathCheck.commands.answer],"計算機で検査した経路の一部を読む"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-commands"},
+   {...scenario("読み直すと、記録の件数が一つ違います。どこを確認しますか？",mazeCadCamPathCheck.verify.choices,[mazeCadCamPathCheck.verify.answer],"FreeCADの記録を保存して読み直す"),operationTrial:"fpl-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
