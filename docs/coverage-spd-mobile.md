@@ -22,7 +22,7 @@
 | 6a | Non-core | 位置情報を使うアプリ | 検証済み | 位置を使う許可と精度、距離の判定、近隣の選択、手動の代替を比較 |
 | 6b | Non-core | センサーを使う計算 | 検証済み | 加速度・回転、軸と単位、間隔と向き、権限や機器の有無を比較 |
 | 6c | Non-core | 電話と即時メッセージ | 検証済み | OSが表示する通話の選択、宛先、文の保留・受理・到達と未確認を区別 |
-| 6d | Non-core | 拡張現実 | 部分 | 217・218で重ね合わせの固定模型。実モバイル端末は未評価。 |
+| 6d | Non-core | 拡張現実 | 検証済み | カメラと動きから姿勢を推定し、現地に結びつけた位置、照明・追跡低下と代替を比較 |
 | 7 | Non-core | 仕様と試験 | 部分 | 354で二つの再送方針を比較。実アプリの試験は未評価。 |
 | 8a | Non-core | 同期処理との違い | 部分 | 1321で画面の処理が待つ場合と操作を受ける場合を比較。実端末・一般の並行処理は未評価。 |
 | 8b | Non-core | コールバックによる成功処理 | 部分 | 1321で返事の到着と結果を扱う処理を分け、到着順を比較。実コードと一般の API は未評価。 |
@@ -86,3 +86,5 @@
 操作、検証、評価の範囲は[揺れの記録を集め、通信が戻っても同じ組を二度数えないようにしよう](workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-audit.md)を参照。
 
 操作、検証、評価の範囲は[電話をかける操作と、文が届いたかを確かめる操作を分けよう](workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-audit.md)を参照。
+
+操作、検証、評価の範囲は[画面に重ねた道しるべがずれたら、ふつうの案内に切り替えよう](workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-audit.md)を参照。

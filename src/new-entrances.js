@@ -1,3 +1,4 @@
+import {mobileAugmentedRealityGuidance} from "./workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide.js";
 import {mobileCallAndMessageFlows} from "./workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device.js";
 import {sensorLoggingMobile} from "./workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once.js";
 import {mobileLocationAndDataApi} from "./workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js";
@@ -14665,6 +14666,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("港へ電話する時、端末側でどこまで進めますか？",mobileCallAndMessageFlows.observe.choices,[mobileCallAndMessageFlows.observe.answer],"操作と確認"),operationTrial:"fpl-workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-observe"},
    {...scenario("短い文を送って、受付で受理した知らせは来ました。相手が読んだかは未確認です。どう示しますか？",mobileCallAndMessageFlows.review.choices,[mobileCallAndMessageFlows.review.answer],"同じ文の状態"),operationTrial:"fpl-workshop-keep-call-confirmation-and-message-delivery-states-separate-on-a-mobile-device-review"},
+  ]},
+ 'workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide':{region:'workshop',title:"画面に重ねた道しるべがずれたら、ふつうの案内に切り替えよう",goal:"道しるべを置く場所と追跡の状態を確かめ、別の使い方を用意します。",person:'lira',
+  endingAlt:"港の端末には、見えている地面に道しるべを重ねる案内があります。暗い場所では場所の追跡が不安定になり、撮影を許可しない旅人もいます。",
+  intro:"港の端末には、見えている地面に道しるべを重ねる案内があります。暗い場所では場所の追跡が不安定になり、撮影を許可しない旅人もいます。",
+  lesson:"拡張現実では、端末の姿勢と現地の位置を結びつけて目印を描きます。追跡が不確かな場合やカメラを使わない場合は、文字や地図で案内を続けます。",
+  scenarios:[
+   {...scenario("端末を横へ動かしても、同じ現地の場所を指したいときに何を使いますか？",mobileAugmentedRealityGuidance.observe.choices,[mobileAugmentedRealityGuidance.observe.answer],"画面の位置と現地の位置"),operationTrial:"fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-observe"},
+   {...scenario("目印が隠れたり、撮影の許可がなかったりしたら、どう知らせますか？",mobileAugmentedRealityGuidance.review.choices,[mobileAugmentedRealityGuidance.review.answer],"追跡と案内の代替"),operationTrial:"fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
