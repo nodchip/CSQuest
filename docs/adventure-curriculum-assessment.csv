@@ -2029,3 +2029,7 @@ SF-Overview:トピック:CS Core:6,workshop-more-hands-more-panels,検証済み,
 SF-Overview:学習成果:CS Core:8,workshop-more-hands-more-panels,検証済み,全体を固定する場合と各人の分担を固定する場合の計画、表の解釈、結果を当てはめられる範囲を選ぶ。,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,実装時の教材照合
 SF-Foundations:トピック:CS Core:1,workshop-signals-and-marks,検証済み,水位計、定時観測、二状態のランプ、四段階記録で、指定時刻と値の集合を別軸で分類し、標本化と量子化を実行する。,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,実装時の教材照合
 SF-Foundations:学習成果:CS Core:1,workshop-signals-and-marks,検証済み,針の位置、指定時刻、離散的な印の違いを説明する候補を選び、事例ごとに失われる情報と測定の変更を選ぶ。,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,実装時の教材照合
+SF-Foundations:トピック:CS Core:2,workshop-a-clock-to-keep-bits,検証済み,許可と操作のゲート式の共通項をくくり、元の式と短い式の出力を全8入力で照合する。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
+SF-Foundations:トピック:CS Core:3,workshop-a-clock-to-keep-bits,検証済み,立上りで入力を取る波形に相当する表と、同じ合図で古い二値から両方を更新するカウンターを追う。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
+SF-Foundations:トピック:CS Core:6,workshop-a-clock-to-keep-bits,検証済み,組合せ回路の出力、立上りで取り込むビット、番地で選んで書くレジスターの組を比較する。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合
+SF-Foundations:学習成果:CS Core:3,workshop-a-clock-to-keep-bits,検証済み,同じ入力でも時計の前後と履歴により記憶の出力が異なる例で、現在の入力で決まるものを区別する。,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,実装時の教材照合

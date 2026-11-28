@@ -1455,3 +1455,7 @@ SF-Overview:topic:cs-core:6,workshop-more-hands-more-panels,docs/workshop-more-h
 SF-Overview:outcome:cs-core:8,workshop-more-hands-more-panels,docs/workshop-more-hands-more-panels-audit.md,tests/workshop-more-hands-more-panels.test.js,docs/workshop-more-hands-more-panels-audit.md
 SF-Foundations:topic:cs-core:1,workshop-signals-and-marks,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,docs/workshop-signals-and-marks-audit.md
 SF-Foundations:outcome:cs-core:1,workshop-signals-and-marks,docs/workshop-signals-and-marks-audit.md,tests/workshop-signals-and-marks.test.js,docs/workshop-signals-and-marks-audit.md
+SF-Foundations:topic:cs-core:2,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
+SF-Foundations:topic:cs-core:3,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
+SF-Foundations:topic:cs-core:6,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md
+SF-Foundations:outcome:cs-core:3,workshop-a-clock-to-keep-bits,docs/workshop-a-clock-to-keep-bits-audit.md,tests/workshop-a-clock-to-keep-bits.test.js,docs/workshop-a-clock-to-keep-bits-audit.md

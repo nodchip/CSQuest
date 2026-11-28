@@ -1,3 +1,4 @@
+import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
@@ -5668,6 +5669,16 @@ export const newEntrances={
    {...scenario("灯台の短い合図は、何刻みで読むと残りますか？",workshopSignalsAndMarksTrials.time.choices,[workshopSignalsAndMarksTrials.time.answer],"記録していない時刻1に何があるか見ます。"),operationTrial:"fpl-workshop-signals-and-marks-time"},
    {...scenario("強さ0.2と0.8、範囲外の4.2は、どう記録しますか？",workshopSignalsAndMarksTrials.quantity.choices,[workshopSignalsAndMarksTrials.quantity.answer],"同じ範囲の値を同じ印で表し、範囲の外には印と別に記録を残します。"),operationTrial:"fpl-workshop-signals-and-marks-quantity"},
    {...scenario("残らなかった情報に合わせて、測り方をどう変えますか？",workshopSignalsAndMarksTrials.improvements.choices,[workshopSignalsAndMarksTrials.improvements.answer],"短い合図と似た強さを、別の理由で区別できない場合があります。"),operationTrial:"fpl-workshop-signals-and-marks-improvements"},
+  ]},
+ 'workshop-a-clock-to-keep-bits':{region:'workshop',title:"クロックの合図でビットを覚える棚を動かす",goal:"信号をその場で計算する回路と、前の結果を覚えている回路を比べよう。",person:'lira',
+  endingAlt:"クロックが振れる工房で、開くタイミングの違う二組の記憶の戸を確かめる。",
+  intro:"工房に、合図に合わせて前の記録を残す仕掛けを入れます。扉を開けてよいか判断する回路は今の入力を使い、記憶の棚は書き換える合図までは値を残します。合図の前後と二つの番地の記録を追ってください。",
+  lesson:"組合せ回路の出力は現在の入力で決まります。順序回路は前の状態も使い、レジスターはクロックの合図で新しい値を取り込んで次の合図まで保ちます。番地でレジスターを選べば、別々の値を記憶できます。同じ合図で更新するビットは、直前の共通の状態を使います。",
+  scenarios:[
+   {...scenario("手動と自動のどちらにも共通する許可を、どうまとめますか？",workshopAClockToKeepBitsTrials.gateTrace.choices,[workshopAClockToKeepBitsTrials.gateTrace.answer],"許可が0のときは、どちらを操作しても扉は開きません。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-gateTrace"},
+   {...scenario("入力が変わった後で、いつ記憶石の出力が変わりますか？",workshopAClockToKeepBitsTrials.storage.choices,[workshopAClockToKeepBitsTrials.storage.answer],"同じ入力に対し、最初の合図の前と後を比べます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-storage"},
+   {...scenario("左右のビットを一緒に更新するとき、どの時点の値を使いますか？",workshopAClockToKeepBitsTrials.sequential.choices,[workshopAClockToKeepBitsTrials.sequential.answer],"それぞれを更新する前に、同じ時点の二つのビットを読みます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-sequential"},
+   {...scenario("書込み先を変えながら、どうすれば別々の値を保てますか？",workshopAClockToKeepBitsTrials.memory.choices,[workshopAClockToKeepBitsTrials.memory.answer],"番地、許可、合図を一つずつ確認します。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-memory"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -3484,18 +3484,18 @@ SF-Evaluation:学習成果:CS Core:6,SF,SF-Evaluation,学習成果,CS Core,6,ツ
 SF-Evaluation:学習成果:KA Core:7,SF,SF-Evaluation,学習成果,KA Core,7,代表的なシステムの性能実験を設計・実施,未照合,実システムの実験は未確認。,coverage-sf-evaluation.md,30,原典照合結果は監査記録参照
 SF-Evaluation:学習成果:KA Core:8,SF,SF-Evaluation,学習成果,KA Core,8,階層化システムのパラメータと性能の実験を設計,部分,依頼573は固定キャッシュ模型の配置と時間を比較。一般の実験設計や実測は未評価。,coverage-sf-evaluation.md,31,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:1,SF,SF-Foundations,トピック,CS Core,1,デジタル・アナログ、離散・連続,検証済み,水位計、定時観測、二状態のランプ、四段階記録で、指定時刻と値の集合を別軸で分類し、標本化と量子化を実行する。,coverage-sf-foundations.md,9,原典照合結果は監査記録参照
-SF-Foundations:トピック:CS Core:2,SF,SF-Foundations,トピック,CS Core,2,論理ゲート、論理式、簡単化,部分,依頼06の回路。一般の簡単化は未評価。,coverage-sf-foundations.md,10,原典照合結果は監査記録参照
-SF-Foundations:トピック:CS Core:3,SF,SF-Foundations,トピック,CS Core,3,クロック、状態、順序,部分,依頼265で合図による記憶、73で命令段階。一般のクロック設計は未評価。,coverage-sf-foundations.md,11,原典照合結果は監査記録参照
+SF-Foundations:トピック:CS Core:2,SF,SF-Foundations,トピック,CS Core,2,論理ゲート、論理式、簡単化,検証済み,許可と操作のゲート式の共通項をくくり、元の式と短い式の出力を全8入力で照合する。,coverage-sf-foundations.md,10,原典照合結果は監査記録参照
+SF-Foundations:トピック:CS Core:3,SF,SF-Foundations,トピック,CS Core,3,クロック、状態、順序,検証済み,立上りで入力を取る波形に相当する表と、同じ合図で古い二値から両方を更新するカウンターを追う。,coverage-sf-foundations.md,11,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:4,SF,SF-Foundations,トピック,CS Core,4,初期・終端を含む状態と遷移,部分,依頼31の固定遷移、267の４状態。一般の状態設計は未評価。,coverage-sf-foundations.md,12,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:5,SF,SF-Foundations,トピック,CS Core,5,有限状態機械、NFA と DFA,部分,依頼561で NFA の候補集合から DFA の遷移を構築。一般の構築と他の機械は未評価。,coverage-sf-foundations.md,13,原典照合結果は監査記録参照
-SF-Foundations:トピック:CS Core:6,SF,SF-Foundations,トピック,CS Core,6,組合せ・順序論理、レジスタ、メモリ,部分,依頼06・37・265〜267の固定回路。一般の回路・メモリ設計は未評価。,coverage-sf-foundations.md,14,原典照合結果は監査記録参照
+SF-Foundations:トピック:CS Core:6,SF,SF-Foundations,トピック,CS Core,6,組合せ・順序論理、レジスタ、メモリ,検証済み,組合せ回路の出力、立上りで取り込むビット、番地で選んで書くレジスターの組を比較する。,coverage-sf-foundations.md,14,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:7,SF,SF-Foundations,トピック,CS Core,7,状態機械としての計算機とネットワークプロトコル,部分,依頼73の命令処理と263の番号付き伝令。一般の計算機・実プロトコルは未評価。,coverage-sf-foundations.md,15,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:8,SF,SF-Foundations,トピック,CS Core,8,逐次処理と並列処理,部分,依頼130・254で固定の仕事を比較。一般の実行は未評価。,coverage-sf-foundations.md,16,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:9,SF,SF-Foundations,トピック,CS Core,9,単一スレッドの逐次処理,部分,依頼14の固定仕事順。実行環境全般は未評価。,coverage-sf-foundations.md,17,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:10,SF,SF-Foundations,トピック,CS Core,10,要求単位の並列・サーバー・スレッド・パイプライン,部分,依頼254の受付、272の区間の重なり。実サーバーやスレッドは未評価。,coverage-sf-foundations.md,18,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:1,SF,SF-Foundations,学習成果,CS Core,1,デジタル・アナログ、離散・連続の違いと例,ゲーム内の代替評価を検証済み,針の位置、指定時刻、離散的な印の違いを説明する候補を選び、事例ごとに失われる情報と測定の変更を選ぶ。,coverage-sf-foundations.md,24,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:2,SF,SF-Foundations,学習成果,CS Core,2,計算を状態と遷移で説明,部分,依頼31・73の固定例。一般の説明は未評価。,coverage-sf-foundations.md,25,原典照合結果は監査記録参照
-SF-Foundations:学習成果:CS Core:3,SF,SF-Foundations,学習成果,CS Core,3,状態を持つ系と持たない系の区別,部分,依頼109で記憶の有無を比較。一般の説明は未評価。,coverage-sf-foundations.md,26,原典照合結果は監査記録参照
+SF-Foundations:学習成果:CS Core:3,SF,SF-Foundations,学習成果,CS Core,3,状態を持つ系と持たない系の区別,ゲーム内の代替評価を検証済み,同じ入力でも時計の前後と履歴により記憶の出力が異なる例で、現在の入力で決まるものを区別する。,coverage-sf-foundations.md,26,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:4,SF,SF-Foundations,学習成果,CS Core,4,単純な問題の状態機械を構築,部分,依頼267で４状態の規則、561で固定 NFA の遷移表を構築。任意の問題は未評価。,coverage-sf-foundations.md,27,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:5,SF,SF-Foundations,学習成果,CS Core,5,命令を解釈する状態機械としての計算機,部分,依頼73で架空命令の取出し・解読・実行。自由な説明は未評価。,coverage-sf-foundations.md,28,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:6,SF,SF-Foundations,学習成果,CS Core,6,プログラム・プロトコルの状態機械と別表現,部分,依頼263の番号付き伝令。一般的な別表現との比較は未評価。,coverage-sf-foundations.md,29,原典照合結果は監査記録参照

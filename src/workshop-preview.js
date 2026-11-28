@@ -1,3 +1,4 @@
+import {workshopAClockToKeepBitsTrials} from "./workshop-a-clock-to-keep-bits.js";
 import {workshopSignalsAndMarksTrials} from "./workshop-signals-and-marks.js";
 import {workshopMoreHandsMorePanelsTrials} from "./workshop-more-hands-more-panels.js";
 import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
@@ -5209,6 +5210,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-a-clock-to-keep-bits-gateTrace":{button:'workshop-a-clock-to-keep-bits-trial',label:"ゲートをまとめて全入力で試す",success:"出力が同じになる短い式を見つけました。",run:workshopAClockToKeepBitsTrials.gateTrace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-to-keep-bits-storage":{button:'workshop-a-clock-to-keep-bits-trial',label:"入力と、合図に残る値を比べる",success:"値を覚える回路の違いを確認できました。",run:workshopAClockToKeepBitsTrials.storage.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-to-keep-bits-sequential":{button:'workshop-a-clock-to-keep-bits-trial',label:"二つの値を更新する順を確かめる",success:"合図に沿って00から順に進められました。",run:workshopAClockToKeepBitsTrials.sequential.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-a-clock-to-keep-bits-memory":{button:'workshop-a-clock-to-keep-bits-trial',label:"番地を選び、合図で値を書き込む",success:"書いた番地と残した番地を確認できました。",run:workshopAClockToKeepBitsTrials.memory.run,draw:drawNoticeLogicTable},
  "fpl-workshop-signals-and-marks-representations":{button:'workshop-signals-and-marks-trial',label:"時刻と値の扱いを例ごとに比べる",success:"二つの違いを実例で説明できました。",run:workshopSignalsAndMarksTrials.representations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-signals-and-marks-time":{button:'workshop-signals-and-marks-trial',label:"読む時刻と合図の記録を比べる",success:"短い合図がどこで残るか見つけました。",run:workshopSignalsAndMarksTrials.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-signals-and-marks-quantity":{button:'workshop-signals-and-marks-trial',label:"四つの印と測れる範囲を調べる",success:"値の区切りと範囲外を確認しました。",run:workshopSignalsAndMarksTrials.quantity.run,draw:drawNoticeLogicTable},
