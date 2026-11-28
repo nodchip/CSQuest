@@ -1,3 +1,4 @@
+import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
 import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
@@ -9893,6 +9894,16 @@ export const newEntrances={
    {...scenario("人形が残念そうな表現を選んだとき、何が分かりますか？",believableAgentCommunicationCases.display.choices,[believableAgentCommunicationCases.display.answer],"案内人形が、荷物が見つからなかったと知らせる"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-display"},
    {...scenario("言葉と身ぶりが複数の意味に取れる場合、どう確認しますか？",believableAgentCommunicationCases.ambiguity.choices,[believableAgentCommunicationCases.ambiguity.answer],"荷を指す身ぶりが、人形からは二つの意味に見える"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-ambiguity"},
    {...scenario("音を使いにくい場合も、案内と確認をどう伝えますか？",believableAgentCommunicationCases.channels.choices,[believableAgentCommunicationCases.channels.answer],"利用する人によって、受け取れる知らせが異なる"),operationTrial:"fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-channels"},
+  ]},
+ 'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules':{region:'workshop',title:"観測に合う操作を選ぶ人形を、Soarの部品で組めました",goal:"作業記憶と操作の規則を選び、判断できない状態や異なる観測で動作を確かめましょう。",person:'lira',
+  endingAlt:"小さな人形が門の様子を見て、作業台に並んだ操作の札から一枚を選んでいます。",
+  intro:"門を通って荷を届ける人形を、Soarの認知構造を参考に組みます。観測を記憶に入れ、操作を提案し、選んで実行します。",
+  lesson:"Soarでは、作業記憶にある状態をもとに操作を提案し、優先を付けて選び、適用します。選ぶ根拠が足りない場合には、その判断に必要な情報を補助の状態で調べられます。",
+  scenarios:[
+   {...scenario("作業記憶に何を入れて、最初の操作に備えますか？",soarGateOperatorCases.memory.choices,[soarGateOperatorCases.memory.answer],"Soarを参考に、門を通って荷物を届ける人形を作る"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-memory"},
+   {...scenario("閉じた門と鍵があるとき、どの順に操作を選びますか？",soarGateOperatorCases.operators.choices,[soarGateOperatorCases.operators.answer],"作業記憶に合う規則で、操作を提案して選ぶ"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-operators"},
+   {...scenario("操作を選ぶ知識が足りない場合、Soarではどう扱えるでしょうか？",soarGateOperatorCases.impasse.choices,[soarGateOperatorCases.impasse.answer],"複数の操作が提案されたときの違いを調べる"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-impasse"},
+   {...scenario("できた人形を三つの条件で比べるには、どの結果を確認しますか？",soarGateOperatorCases.evaluate.choices,[soarGateOperatorCases.evaluate.answer],"同じ係で、門の状況を変えて評価する"),operationTrial:"fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-evaluate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

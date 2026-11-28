@@ -1,3 +1,4 @@
+import {soarGateOperatorCases} from "./workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules.js";
 import {believableAgentCommunicationCases} from "./workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you.js";
 import {collaborativeEvidenceLedgerCases} from "./workshop-let-two-scouts-collect-different-facts-for-one-courier.js";
 import {agentLearningFeedbackCases} from "./workshop-learn-from-the-route-you-chose-before-choosing-again.js";
@@ -5611,6 +5612,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-memory":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"作業記憶にある今の状態が、提案する操作の条件になります。",run:soarGateOperatorCases.memory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-operators":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"操作の前提と効果を選び、変化の観測に合わせて次の規則を使います。",run:soarGateOperatorCases.operators.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-impasse":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"Soarでは操作を選べないときにインパスが生じ、原因を扱う補助の状態を作れます。",run:soarGateOperatorCases.impasse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-evaluate":{button:'workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules-trial',label:"この判断を試す",success:"条件ごとに何を知り何をしたかを記録すると、知覚・判断・適用の失敗を見つけられます。",run:soarGateOperatorCases.evaluate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-display":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"表現と、感じていることを確かめる方法を区別します。",run:believableAgentCommunicationCases.display.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-ambiguity":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"言葉と身ぶりの両方が手掛かりです。矛盾や曖昧さがあれば確認します。",run:believableAgentCommunicationCases.ambiguity.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-channels":{button:'workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you-trial',label:"この判断を試す",success:"利用者が受け取って確かめられる形で、行動と結果を伝えられます。",run:believableAgentCommunicationCases.channels.run,draw:drawNoticeLogicTable},
