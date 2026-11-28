@@ -1,3 +1,4 @@
+import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
 import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
 import {defaultReasoningAndArgumentsCases} from "./workshop-revise-the-bridge-judgment-when-a-new-notice-arrives.js";
 import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
@@ -5595,6 +5596,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-unify":{button:'workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-trial',label:"この判断を試す",success:"Prolog型の問いでは、変数を事実と合わせ、行き先の候補を後戻りしながら求められます。",run:prologAndAnswerSetCases.unify.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-stable":{button:'workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-trial',label:"この判断を試す",success:"答え集合プログラミングでは安定モデルを求めます。並べた順だけで東に決めるものではありません。",run:prologAndAnswerSetCases.stable.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-constraint":{button:'workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-trial',label:"この判断を試す",success:"組としてどの条件にも違反しない選択が残ります。",run:prologAndAnswerSetCases.constraint.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-action":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"次の行動を選ぶときは、その直前の状況で前提を確かめます。",run:situationEventAndIntervalsCases.action.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-event":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"この模型では、出来事の効果が次の時点から、次に終わるまで残ります。",run:situationEventAndIntervalsCases.event.run,draw:drawNoticeLogicTable},
  "fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-axes":{button:'workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-trial',label:"この判断を試す",success:"一緒に使えないかは、同じ場所に同時にいるかで判断します。",run:situationEventAndIntervalsCases.axes.run,draw:drawNoticeLogicTable},

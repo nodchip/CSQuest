@@ -1,3 +1,4 @@
+import {prologAndAnswerSetCases} from "./workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan.js";
 import {situationEventAndIntervalsCases} from "./workshop-track-what-a-door-action-changes-and-when-a-track-is-shared.js";
 import {defaultReasoningAndArgumentsCases} from "./workshop-revise-the-bridge-judgment-when-a-new-notice-arrives.js";
 import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
@@ -9733,6 +9734,15 @@ export const newEntrances={
    {...scenario("灯りをつけたあと、別の出来事がない区間ではどうなりますか？",situationEventAndIntervalsCases.event.choices,[situationEventAndIntervalsCases.event.answer],"灯りの点灯と消灯の知らせを時刻で追う"),operationTrial:"fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-event"},
    {...scenario("二台が同じ場所を使い、使う時刻が接するだけなら、この模型では同時に使いますか？",situationEventAndIntervalsCases.axes.choices,[situationEventAndIntervalsCases.axes.answer],"二台の荷車が同じ道を使うとき、時刻と場所を比べる"),operationTrial:"fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-axes"},
    {...scenario("Bの来る時刻が早まったら、二台を続けて使わせてよいかどう変わりますか？",situationEventAndIntervalsCases.change.choices,[situationEventAndIntervalsCases.change.answer],"Bが早く来たので、使う時刻が[2,5)へ変わる"),operationTrial:"fpl-workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-change"},
+  ]},
+ 'workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan':{region:'workshop',title:"道の問いに答える規則と、条件を満たす選択の組を使えました",goal:"道の問いに入る値を選び、東西の選択が制約を追加するとどう変わるか確かめましょう。",person:'lira',
+  endingAlt:"工房の職人が作業台で、道をつなぐ札と、選択肢ごとの札の組を見比べています。",
+  intro:"案内帳に到達できる行き先を尋ねる規則と、東西どちらを選ぶかの条件を用意しました。問いから候補を探す場合と、条件を同時に満たす組を探す場合を比べます。",
+  lesson:"Prologの問いでは、規則と事実に合う変数を探します。答え集合プログラミングでは、規則と制約から成る問題に対し、選択の組が安定モデルになるかを調べます。",
+  scenarios:[
+   {...scenario("aから届く行き先を変数Yに入れると、どの答えが得られますか？",prologAndAnswerSetCases.unify.choices,[prologAndAnswerSetCases.unify.answer],"道の事実と再帰する規則から、どこへ行けるか調べる"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-unify"},
+   {...scenario("制約を加える前に、東西の規則のどの答え集合が得られますか？",prologAndAnswerSetCases.stable.choices,[prologAndAnswerSetCases.stable.answer],"東か西を、片方ずつ選べるという規則を使う"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-stable"},
+   {...scenario("閉じた東を選べないという制約を加えると、どの候補が残りますか？",prologAndAnswerSetCases.constraint.choices,[prologAndAnswerSetCases.constraint.answer],"東が通行止めになり、規則に制約を足す"),operationTrial:"fpl-workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-constraint"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

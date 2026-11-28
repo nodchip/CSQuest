@@ -18,7 +18,7 @@
 | 7 | Non-core | 行動と変化の推論 | 検証済み | 状況計算の後続状態とイベント計算の開始・終了・慣性を固定例で追う。 |
 | 8 | Non-core | 時間・空間の推論 | 検証済み | 時間と同じ一次元の道の区間で、接触と共通点を調べ、同時使用を判断する。 |
 | 9 | Non-core | 論理プログラミング | 部分 | 146〜150で単一化・規則・探索を操作。実言語のプログラムは未評価。 |
-| 9a | Non-core | Prolog・Answer Set Programming | 部分 | 1236で Prolog の連結を参考にした固定模型を操作。実際の Prolog と Answer Set Programming は未評価。 |
+| 9a | Non-core | Prolog・Answer Set Programming | 検証済み | Prologの変数の単一化・規則と後戻りの例、ASPの二つの安定モデルと制約追加を操作する。 |
 | 10 | Non-core | 規則ベースの専門家システム | 部分 | 1056で２つの固定規則から故障候補を提示。知識獲得・不確実性・一般の専門家システムは未評価。 |
 | 11 | Non-core | 意味ネットワーク | 検証済み | 向きと種類のある関係をつなぐ例で、経路と、新しい関係を得るための追加規則を区別する。 |
 | 12 | Non-core | モデル・事例ベース推論 | 部分 | 1056で過去事例と動作模型を比較し、1057で事例の検索・再利用・修正・保存を操作。一般の事例検索・適応や診断は未評価。 |
@@ -77,3 +77,5 @@
 操作、検証、評価の範囲は[橋の知らせが変わったとき、判断を見直せました](workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-audit.md)を参照。
 
 操作、検証、評価の範囲は[扉が変わる順と、荷車が道を使う時刻を確かめられました](workshop-track-what-a-door-action-changes-and-when-a-track-is-shared-audit.md)を参照。
+
+操作、検証、評価の範囲は[道の問いに答える規則と、条件を満たす選択の組を使えました](workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan-audit.md)を参照。
