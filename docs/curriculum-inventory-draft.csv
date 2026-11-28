@@ -1887,14 +1887,14 @@ GIT-Simulation:トピック:KA Core:3c,GIT,GIT-Simulation,トピック,KA Core,3
 GIT-Simulation:トピック:KA Core:3d,GIT,GIT-Simulation,トピック,KA Core,3d,群れ等の規則,検証済み,二次元の分離・整列・集合を別の近傍情報で求め、重みと上限で進路を決める,coverage-git-simulation.md,20,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:3e,GIT,GIT-Simulation,トピック,KA Core,3e,剛体,検証済み,同じ力積でも作用点で回転が変わることを重心速度と角運動量で確かめる,coverage-git-simulation.md,21,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:4,GIT,GIT-Simulation,トピック,KA Core,4,格子に基づく流体,部分,213・850・856で移流と圧力投影の固定例。一般の格子流体や実装は未評価。,coverage-git-simulation.md,22,原典照合結果は監査記録参照・親子重複候補
-GIT-Simulation:トピック:KA Core:4a,GIT,GIT-Simulation,トピック,KA Core,4a,半ラグランジュ移流,部分,213で一次元の逆追跡と線形補間。一般の流体は未評価。,coverage-git-simulation.md,23,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:4a,GIT,GIT-Simulation,トピック,KA Core,4a,半ラグランジュ移流,検証済み,更新地点から前の時刻へ逆追跡し、格子間の濃さを補間する,coverage-git-simulation.md,23,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:4b,GIT,GIT-Simulation,トピック,KA Core,4b,圧力投影,部分,850で閉じた４区画の圧力差を選び、流れの出入りと循環を比較。一般の圧力ソルバーや流体全体は未評価。,coverage-git-simulation.md,24,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:5,GIT,GIT-Simulation,トピック,KA Core,5,高さ場,部分,215・852で地形の輸送と水面の波の固定例。一般の高さ場や浅水方程式全体は未評価。,coverage-git-simulation.md,25,原典照合結果は監査記録参照・親子重複候補
 GIT-Simulation:トピック:KA Core:5a,GIT,GIT-Simulation,トピック,KA Core,5a,高さ場の地形輸送・侵食,部分,215で３列の高さの差による移動。実際の侵食は未評価。,coverage-git-simulation.md,26,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:5b,GIT,GIT-Simulation,トピック,KA Core,5b,水面の波紋・浅水,部分,852で線形化した波の１次元５地点の固定差分例。浅水方程式全体、流速や一般の安定性は未評価。,coverage-git-simulation.md,27,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:6,GIT,GIT-Simulation,トピック,KA Core,6,L システム・空間占有・ライフゲーム,部分,212で有限盤面の３初期配置と２世代、845で枝のある固定 L システムを３世代。空間占有や一般の規則系は未評価。,coverage-git-simulation.md,28,原典照合結果は監査記録参照
 GIT-Simulation:学習成果:KA Core:1,GIT,GIT-Simulation,学習成果,KA Core,1,ニュートン力学に基づく粒子の実装,ゲーム内の代替評価を検証済み,固定の力から加速度を得て位置と速度の更新を組み立て、安定性の検査方法を選ぶ,coverage-git-simulation.md,34,原典照合結果は監査記録参照
-GIT-Simulation:学習成果:KA Core:2,GIT,GIT-Simulation,学習成果,KA Core,2,水しぶき等の軌道に関する流体シミュレーション法を比較,部分,855で独立粒子と PIC・FLIP の速度伝達・１刻みの軌跡を比較。固定重みの模型で、実際の水しぶきや一般の手法比較は未評価。,coverage-git-simulation.md,35,原典照合結果は監査記録参照
+GIT-Simulation:学習成果:KA Core:2,GIT,GIT-Simulation,学習成果,KA Core,2,水しぶき等の軌道に関する流体シミュレーション法を比較,ゲーム内の代替評価を検証済み,独立した弾道粒子、格子の流体、PIC・FLIPの転送を現象と評価軸に対応させる,coverage-git-simulation.md,35,原典照合結果は監査記録参照
 GIT-Simulation:学習成果:KA Core:3,GIT,GIT-Simulation,学習成果,KA Core,3,操作可能な煙のソルバーを実装,部分,856で煙の追加・風の選択と、２×２区画の投影・濃度移流を操作。速度移流、浮力等や実コードの作成は未評価。,coverage-git-simulation.md,36,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:1,GIT,GIT-Visualization,トピック,KA Core,1,科学データの可視化と情報可視化,検証済み,物理空間に結び付いた測定と、分類による抽象的な集計を比較,coverage-git-visualization.md,9,原典照合結果は監査記録参照
 GIT-Visualization:トピック:KA Core:2,GIT,GIT-Visualization,トピック,KA Core,2,可視化技法,部分,統計・文字・空間・場・体積の固定例は子を参照。一般の技法は未評価。,coverage-git-visualization.md,10,原典照合結果は監査記録参照・親子重複候補

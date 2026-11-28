@@ -1,3 +1,4 @@
+import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
 import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
 import {valleyBoidSteering} from "./workshop-guide-a-flock-with-three-local-steering-rules.js";
 import {springNetAndConstraints} from "./workshop-balance-spring-forces-and-restore-the-distance-between-cloth-pins.js";
@@ -11435,6 +11436,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("ランタンの重心を右に押した場合、重心の速度と角速度はどう変わりますか？",rigidLanternImpulse.center.choices,[rigidLanternImpulse.center.answer],"平面で動く剛体ランタン。右がx、上がyで反時計回りを正"),operationTrial:"fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-center"},
    {...scenario("重心より高い位置を同じ力積で押したら、どちら向きにどれだけ回りますか？",rigidLanternImpulse.offset.choices,[rigidLanternImpulse.offset.answer],"同じ強さで別の所を押す"),operationTrial:"fpl-workshop-move-a-rigid-lantern-and-calculate-its-twist-offset"},
+  ]},
+ 'workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop':{region:'workshop',title:"霧の行き先を逆にたどり、水滴の軌道と比べよう",goal:"流れから格子の濃さを更新し、水滴とまとまった流体を扱う方法を比べます。",person:'lira',
+  endingAlt:"木の器から跳ねる水滴と、周りの流れに沿って広がる霧を比べる舞台",
+  intro:"工房で一滴ずつ飛ぶ水と、流れに乗る霧を見せます。どちらも同じ方法で動かすと、困る場面があるか考えます。",
+  lesson:"半ラグランジュ移流は、更新したい格子点から流れを逆にたどり、前の時刻の値を補間します。個々の飛沫は重力で進む軌道を使えます。まとまりのある流体は格子上の流れを解く方法や、粒子と格子を行き来して圧力と軌道を組み合わせる方法を使えます。",
+  scenarios:[
+   {...scenario("右に流れた後のx=2に届く霧を、前の時刻のどの場所から求めますか？",backtraceOrBallistic.advect.choices,[backtraceOrBallistic.advect.answer],"格子で右向きの速度を一定とする"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-advect"},
+   {...scenario("三つの現象に必要な模型を選びます。どのように使い分けますか？",backtraceOrBallistic.choose.choices,[backtraceOrBallistic.choose.answer],"同じ舞台で二つの現象を描く"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-choose"},
+   {...scenario("二つの粒子と格子の方式を比べるとき、粒子に戻すものと、測るものは何ですか？",backtraceOrBallistic.hybrid.choices,[backtraceOrBallistic.hybrid.answer],"格子の速度と粒子の両方を使う水の模型"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-hybrid"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
