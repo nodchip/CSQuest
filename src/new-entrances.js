@@ -1,3 +1,4 @@
+import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
@@ -6383,6 +6384,16 @@ export const newEntrances={
    {...scenario("AとBが同じページ番号を使うと、どんなときに変更を共有できますか？",workshopFindWhereEachPageIsKeptTrials.visibility.choices,[workshopFindWhereEachPageIsKeptTrials.visibility.answer],"別々の物理枠に置く場合と、同じ枠を共有する場合を見ます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-visibility"},
    {...scenario("隣り合う仮想ページのうち、二枚目だけ読取り専用にできますか？",workshopFindWhereEachPageIsKeptTrials.runtime.choices,[workshopFindWhereEachPageIsKeptTrials.runtime.answer],"Windowsで二枚目を変えた前後の保護を見ます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-runtime"},
    {...scenario("番地の変換と、計算に必要なデータはどこで調べますか？",workshopFindWhereEachPageIsKeptTrials.hardware.choices,[workshopFindWhereEachPageIsKeptTrials.hardware.answer],"変換を保存するところと、データを保存するところを分けます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-hardware"},
+  ]},
+ 'workshop-keep-only-authorized-pages':{region:'workshop',title:"別の作業に替わっても、使ってよい記憶だけを開く",goal:"共有するデータ、番地の控え、使うファイルの許可を確かめよう。",person:'lira',
+  endingAlt:"工房で、二つの作業台の記憶を別の棚へ入れ、仲間が必要な台帳だけを受け取る。",
+  intro:"工房では、台帳の番地の控えをすぐ取れる場所に置いていました。番地を使う人が変わった後も、誰の控えかを確かめられるようにします。道具に使わせる記憶と、読んでよい台帳も調べましょう。",
+  lesson:"データキャッシュは値の再取得を減らし、一貫性の仕組みは複数のコアの同じデータを扱います。番地の変換を保存するTLBは別の役割で、OSが対応を変えたときには古い変換を使わないようにします。OSや実行環境の保護は、道具に許す記憶やファイルを限定します。",
+  scenarios:[
+   {...scenario("二つのコアの同じ記録は、片方が書いた後もどう使えますか？",workshopKeepOnlyAuthorizedPagesTrials.coherence.choices,[workshopKeepOnlyAuthorizedPagesTrials.coherence.answer],"一つの記録の一貫性と、複数の更新の順番を分けます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-coherence"},
+   {...scenario("別の作業へ切り替えて元の作業に戻るとき、古い変換を使えますか？",workshopKeepOnlyAuthorizedPagesTrials.retention.choices,[workshopKeepOnlyAuthorizedPagesTrials.retention.answer],"仮想番地に加えて、どのアドレス空間かを確かめます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-retention"},
+   {...scenario("台帳を読ませるために、道具にどの資源を使わせますか？",workshopKeepOnlyAuthorizedPagesTrials.sandbox.choices,[workshopKeepOnlyAuthorizedPagesTrials.sandbox.answer],"どの仕組みが記憶やファイルを制限するか考えます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-sandbox"},
+   {...scenario("以前の変換を残すとき、どんな変化を確かめますか？",workshopKeepOnlyAuthorizedPagesTrials.protection.choices,[workshopKeepOnlyAuthorizedPagesTrials.protection.answer],"番地、許可、CPUが共有する情報のうち何が関係するか見ます。"),operationTrial:"fpl-workshop-keep-only-authorized-pages-protection"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

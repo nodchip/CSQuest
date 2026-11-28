@@ -1,3 +1,4 @@
+import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
 import {workshopFindWhereEachPageIsKeptTrials} from "./workshop-find-where-each-page-is-kept.js";
 import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
@@ -5274,6 +5275,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-only-authorized-pages-coherence":{button:'workshop-keep-only-authorized-pages-trial',label:"共有するデータをどう揃えるか選ぶ",success:"データと操作の順序の両方を確認しました。",run:workshopKeepOnlyAuthorizedPagesTrials.coherence.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-only-authorized-pages-retention":{button:'workshop-keep-only-authorized-pages-trial',label:"変換を捨てる場合と分けて保持する場合を比べる",success:"別の処理の変換を使わずに再利用できました。",run:workshopKeepOnlyAuthorizedPagesTrials.retention.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-only-authorized-pages-sandbox":{button:'workshop-keep-only-authorized-pages-trial',label:"アプリが使える資源を選ぶ",success:"必要な台帳の読取りだけを確認しました。",run:workshopKeepOnlyAuthorizedPagesTrials.sandbox.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-only-authorized-pages-protection":{button:'workshop-keep-only-authorized-pages-trial',label:"残る記録と保護範囲を選ぶ",success:"古い記録を使わない条件を整理しました。",run:workshopKeepOnlyAuthorizedPagesTrials.protection.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-page-is-kept-map":{button:'workshop-find-where-each-page-is-kept-trial',label:"ページ表の変換で物理番地を選ぶ",success:"ページの番号と場所を区別できました。",run:workshopFindWhereEachPageIsKeptTrials.map.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-page-is-kept-visibility":{button:'workshop-find-where-each-page-is-kept-trial',label:"同じ番号から見える記録を比べる",success:"記憶を分けることと共有することを比べました。",run:workshopFindWhereEachPageIsKeptTrials.visibility.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-where-each-page-is-kept-runtime":{button:'workshop-find-where-each-page-is-kept-trial',label:"二ページの実際の保護を照合する",success:"一枚ずつ許可を確かめられました。",run:workshopFindWhereEachPageIsKeptTrials.runtime.run,draw:drawNoticeLogicTable},
