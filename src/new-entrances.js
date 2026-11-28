@@ -1,3 +1,4 @@
+import {workshopCopyAPageOnlyWhenItChangesTrials} from "./workshop-copy-a-page-only-when-it-changes.js";
 import {workshopFinishTheTableWithFewerPageLoadsTrials} from "./workshop-finish-the-table-with-fewer-page-loads.js";
 import {workshopFitTheBusyLedgersInFastMemoryTrials} from "./workshop-fit-the-busy-ledgers-in-fast-memory.js";
 import {workshopKeepOnlyAuthorizedPagesTrials} from "./workshop-keep-only-authorized-pages.js";
@@ -6416,6 +6417,16 @@ export const newEntrances={
    {...scenario("置換方式と枠の数を変えると、同じ順で読んでも結果は変わりますか？",workshopFinishTheTableWithFewerPageLoadsTrials.policies.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.policies.answer],"最初に入れたもの、最近使ったもの、次に使うものの違いを見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-policies"},
    {...scenario("合計5枠の機械で、三ページずつ使う二件の仕事をどう進めますか？",workshopFinishTheTableWithFewerPageLoadsTrials.allocation.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.allocation.answer],"いつも必要なページが手元にない仕事を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-allocation"},
    {...scenario("同じ表のすべての値を使うとき、取寄せが少ない順番はどれですか？",workshopFinishTheTableWithFewerPageLoadsTrials.traversal.choices,[workshopFinishTheTableWithFewerPageLoadsTrials.traversal.answer],"一行に使うページと、手元の二枠を見ます。"),operationTrial:"fpl-workshop-finish-the-table-with-fewer-page-loads-traversal"},
+  ]},
+ 'workshop-copy-a-page-only-when-it-changes':{region:'workshop',title:"変えることになった台帳の一枚だけを写す",goal:"ページ保護と二段階の番地変換を使い、同じ記憶を効率よく扱おう。",person:'lira',
+  endingAlt:"工房で二人が同じ木の版を読んだ後、それぞれの写しを確認し、片方だけ色を加えている。",
+  intro:"二人が同じ台帳を参照し、一人だけ数字を書き換えたいと言っています。すべてを先に写さず、変更するページだけを分けられるでしょうか。別の機械に見える仕事にも、実機の記憶を安全に貸す方法を調べましょう。",
+  lesson:"書込み時の複製は、ページの保護を使って、変更する必要がある時点で記憶を分けます。仮想機械では、ゲスト内の番地を変換し、さらにゲストの物理番地を実機の記憶に結びつけます。CPUの支援や大きいページによって、変換を何度も求める費用を減らせる場合があります。",
+  scenarios:[
+   {...scenario("二人で読むページを片方が書き換えるとき、いつ新しい枠を用意しますか？",workshopCopyAPageOnlyWhenItChangesTrials.copy.choices,[workshopCopyAPageOnlyWhenItChangesTrials.copy.answer],"読むだけのページと、変更が必要なページを分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-copy"},
+   {...scenario("複製する表示を変更すると、元のファイルの値も変わりますか？",workshopCopyAPageOnlyWhenItChangesTrials.mapping.choices,[workshopCopyAPageOnlyWhenItChangesTrials.mapping.answer],"Windowsで同じファイルを開いた二つの表示の結果を見ます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-mapping"},
+   {...scenario("仮想機械の中で使う番地は、実機でどこに届きますか？",workshopCopyAPageOnlyWhenItChangesTrials.nested.choices,[workshopCopyAPageOnlyWhenItChangesTrials.nested.answer],"ゲストの中の対応を調べる表と、実機の枠へ変える表を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-nested"},
+   {...scenario("同じ記憶を使う仕事で複製や変換を減らすには、どんな条件を見ますか？",workshopCopyAPageOnlyWhenItChangesTrials.trade.choices,[workshopCopyAPageOnlyWhenItChangesTrials.trade.answer],"読む場合、書く場合、広い領域を変換する場合を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-trade"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

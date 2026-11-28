@@ -2485,13 +2485,13 @@ OS-Memory:トピック:KA Core:4,OS,OS-Memory,トピック,KA Core,4,ページ�
 OS-Memory:トピック:KA Core:5,OS,OS-Memory,トピック,KA Core,5,メモリの確保・解放・格納手法の性能と柔軟性,検証済み,`forge-memory-layout` で空き一覧の先頭・最小適合と解放、頁の末尾の余り、バディ方式による等分と合流で、確保・解放の作業と柔軟性を比較する。,coverage-os-memory.md,13,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:6,OS,OS-Memory,トピック,KA Core,6,メモリキャッシュ、一貫性、脆弱性対策としてのフラッシュ,検証済み,データの一貫性、番地の変換の破棄と空間別の保持、共有するCPUの状態を対象とする緩和策を区別する。,coverage-os-memory.md,14,原典照合結果は監査記録参照
 OS-Memory:トピック:KA Core:7,OS,OS-Memory,トピック,KA Core,7,サンドボックス、保護、分離と攻撃経路,検証済み,ページ保護、ファイルの利用範囲、実行環境の制限を比較し、許可した資源と別の層で守るものを選ぶ。,coverage-os-memory.md,15,原典照合結果は監査記録参照
-OS-Memory:トピック:Non-core:8,OS,OS-Memory,トピック,Non-core,8,仮想メモリのハードウェアを利用した OS の効率化,部分,依頼486で頁保護と書込み時の複製を操作する固定例。一般の仮想化や実装は未対応,coverage-os-memory.md,16,原典照合結果は監査記録参照
+OS-Memory:トピック:Non-core:8,OS,OS-Memory,トピック,Non-core,8,仮想メモリのハードウェアを利用した OS の効率化,検証済み,ページ保護を用いた書込み時の複製、ページの大きさ、CPUの二段階変換支援の役割を比較する。,coverage-os-memory.md,16,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:1,OS,OS-Memory,学習成果,KA Core,1,メモリ階層と費用・性能のトレードオフを説明,ゲーム内の代替評価を検証済み,平均時間と費用の条件を満たすキャッシュを選び、容量と探索時間およびミスの追加費用を区別する。,coverage-os-memory.md,22,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:2,OS,OS-Memory,学習成果,KA Core,2,キャッシュ・ページングにおける仮想メモリの原理を要約,ゲーム内の代替評価を検証済み,ページ表、TLB、データキャッシュとページフォルトに至る条件を、仮想・物理番地と区別する。,coverage-os-memory.md,23,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:3,OS,OS-Memory,学習成果,KA Core,3,記憶容量とプロセッサ速度のトレードオフを評価,ゲーム内の代替評価を検証済み,GHzを時間に換算し、同じ費用で容量だけ・クロックだけ改善する場合を待ち時間の違いから選ぶ。,coverage-os-memory.md,24,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:4,OS,OS-Memory,学習成果,KA Core,4,キャッシュの目的・利用と分離への影響を説明,ゲーム内の代替評価を検証済み,データの再利用、アドレス空間ごとの変換の保持、古い変換の破棄、権限の分離を比較する。,coverage-os-memory.md,25,原典照合結果は監査記録参照
 OS-Memory:学習成果:KA Core:5,OS,OS-Memory,学習成果,KA Core,5,ページ置換と枠割当を考慮した効率的なプログラムを開発,ゲーム内の代替評価を検証済み,2枠の行格納された表でアプリの走査順を選び、合計を保ってページ参照を減らす。,coverage-os-memory.md,26,原典照合結果は監査記録参照
-OS-Memory:学習成果:Non-core:6,OS,OS-Memory,学習成果,Non-core,6,効率的な仮想化へのハードウェア利用を説明,部分,依頼486で頁保護を使うコピーオンライトの固定例。一般的な説明や自由記述は未対応,coverage-os-memory.md,27,原典照合結果は監査記録参照
+OS-Memory:学習成果:Non-core:6,OS,OS-Memory,学習成果,Non-core,6,効率的な仮想化へのハードウェア利用を説明,ゲーム内の代替評価を検証済み,ゲスト仮想・ゲスト物理・実機物理の対応と、CPUの変換やTLBの支援、必要なページだけ複製する考え方を選ぶ。,coverage-os-memory.md,27,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:1,OS,OS-Principles,トピック,CS Core,1,モノリシック、階層型、モジュール、マイクロカーネル等の設計方式,検証済み,五方式の配置、開発単位、実行の信頼境界を整理し、一体と分離の同じ要求の経路を比較する。,coverage-os-principles.md,9,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:2,OS,OS-Principles,トピック,CS Core,2,抽象化、プロセス、資源,検証済み,プロセス、アドレス空間、ファイル、通信口と、時間・記憶・入出力の資源の関係を例で選ぶ。,coverage-os-principles.md,10,原典照合結果は監査記録参照
 OS-Principles:トピック:CS Core:3,OS,OS-Principles,トピック,CS Core,3,システムコールと API の関係,検証済み,同じファイル操作をWin32、Java、POSIXで比べ、APIの契約とカーネルの境界を区別する。,coverage-os-principles.md,11,原典照合結果は監査記録参照
