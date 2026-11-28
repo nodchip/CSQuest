@@ -1,3 +1,4 @@
+import {noticePersonasAndAffectedPeople} from "./workshop-separate-who-uses-a-notice-from-who-is-affected.js";
 import {taskBasedDesignEvaluation} from "./workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem.js";
 import {surveyQuestionAndNonresponse} from "./workshop-write-a-neutral-survey-and-interpret-who-did-not-answer.js";
 import {interviewAndNeedsAssessment} from "./workshop-choose-interviews-observation-or-surveys-for-three-different-questions.js";
@@ -12076,6 +12077,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("試作のどこが使いにくいかを見るために、どんな課題を頼みますか？",taskBasedDesignEvaluation.task.choices,[taskBasedDesignEvaluation.task.answer],"試作の案内板で明日の便を探してもらう"),operationTrial:"fpl-workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem-task"},
    {...scenario("二つの試作で見つかったことを、どこまで結論にして次に何を調べますか？",taskBasedDesignEvaluation.evaluate.choices,[taskBasedDesignEvaluation.evaluate.answer],"同じ役割の参加者が試した架空の結果"),operationTrial:"fpl-workshop-observe-a-usable-route-finding-task-and-check-your-explanation-of-the-problem-evaluate"},
+  ]},
+ 'workshop-separate-who-uses-a-notice-from-who-is-affected':{region:'workshop',title:"案内を使う人と、案内の影響を受ける人を調べよう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"道案内の試作を検討するため、工房に三人の観察記録が届きました。",
+  intro:"道案内の試作を検討するため、工房に三人の観察記録が届きました。",
+  lesson:"ペルソナは調査で見つけた利用の型を共有するための人物像です。共感マップには発言、行動、本人が語った感じ方と調査者の仮説を区別して記録します。案内を直接使う人のほか、変更や結果の影響を受ける人にも確かめます。",
+  scenarios:[
+   {...scenario("案内を作る前に、誰を調査に含めますか？",noticePersonasAndAffectedPeople.observe.choices,[noticePersonasAndAffectedPeople.observe.answer],"夕方の門に関する記録"),operationTrial:"fpl-workshop-separate-who-uses-a-notice-from-who-is-affected-observe"},
+   {...scenario("観察と、まだ確かめていない推測をどう分けますか？",noticePersonasAndAffectedPeople.review.choices,[noticePersonasAndAffectedPeople.review.answer],"配達人の発言と観察"),operationTrial:"fpl-workshop-separate-who-uses-a-notice-from-who-is-affected-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
