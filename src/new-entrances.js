@@ -1,3 +1,4 @@
+import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
 import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
 import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
 import {robotSafetyAndInteraction} from "./workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path.js";
@@ -14810,6 +14811,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの表に各64件、一件２バイト。状態256バイトと作業に512バイトを使うと、何バイト残りますか？",embeddedRamBudget.observe.choices,[embeddedRamBudget.observe.answer],"この設計のRAMの見積り"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe"},
    {...scenario("各表に512件置くように変更したらどうしますか？",embeddedRamBudget.review.choices,[embeddedRamBudget.review.answer],"増えた容量と応答時間"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review"},
+  ]},
+ 'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy':{region:'workshop',title:"同じ色の計算をまとめて任せる時、移す時間まで比べよう",goal:"CPUとGPUの役割、APIで渡すデータ、処理が終わるまでの時間を比べます。",person:'lira',
+  endingAlt:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
+  intro:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
+  lesson:"GPUは多数の似た処理を並列で行う助けになります。組込み機器で使うときは、領域の構成、処理を提出する方法、完了の確認、転送や開始を含む時間を見ます。",
+  scenarios:[
+   {...scenario("画面の小さい領域と、大きい領域で同じ処理をします。どの計測を使いますか？",embeddedGpuOffload.observe.choices,[embeddedGpuOffload.observe.answer],"この模型の処理時間"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe"},
+   {...scenario("GPUを使うAPIで提出した後に、どの状態で結果を読みますか？",embeddedGpuOffload.review.choices,[embeddedGpuOffload.review.answer],"処理の入出力"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

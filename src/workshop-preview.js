@@ -1,3 +1,4 @@
+import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
 import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
 import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
 import {robotSafetyAndInteraction} from "./workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path.js";
@@ -6139,6 +6140,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe":{button:'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-trial',label:"この判断を試す",success:"処理の速さだけでなく移動、開始、完了を確認する時間を足します。",run:embeddedGpuOffload.observe.run,reference:embeddedGpuOffload.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review":{button:'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-trial',label:"この判断を試す",success:"APIはCPU側の準備と並列処理、受け取りの手順をつなぎます。",run:embeddedGpuOffload.review.run,reference:embeddedGpuOffload.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe":{button:'workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-trial',label:"この判断を試す",success:"件数、表の数と一件の大きさを確かめ、毎回の作業分も含めます。",run:embeddedRamBudget.observe.run,reference:embeddedRamBudget.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review":{button:'workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-trial',label:"この判断を試す",success:"一つの領域を大きくすると、ほかの作業と時間の余裕に影響します。",run:embeddedRamBudget.review.run,reference:embeddedRamBudget.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-observe":{button:'workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-trial',label:"この判断を試す",success:"リアルタイム性は、速いことだけでなく、決めた時間までに応答する条件を指します。",run:embeddedSystemTimeClasses.observe.run,reference:embeddedSystemTimeClasses.observe.reference,draw:drawNoticeLogicTable},
