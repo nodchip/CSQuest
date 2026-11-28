@@ -1,3 +1,4 @@
+import {functionalAndQualityFerryRequirements} from "./workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets.js";
 import {elicitFerryRequirementsFromSources} from "./workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers.js";
 import {checkReservationRequirementProperties} from "./workshop-check-whether-reservation-requirements-are-consistent-and-testable.js";
 import {userStoryOrUseCaseTradeoff} from "./workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case.js";
@@ -12897,6 +12898,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("船の受付と使う場面から、誰の必要をどんな方法で調べますか？",elicitFerryRequirementsFromSources.observe.choices,[elicitFerryRequirementsFromSources.observe.answer],"必要を知っている人と場面"),operationTrial:"fpl-workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers-observe"},
    {...scenario("それぞれの方法で得られることと、次に補う証拠は何ですか？",elicitFerryRequirementsFromSources.review.choices,[elicitFerryRequirementsFromSources.review.answer],"方法ごとに得やすいこと"),operationTrial:"fpl-workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers-review"},
+  ]},
+ 'workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets':{region:'workshop',title:"船を予約する機能と、速さや使いやすさの約束を分けよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"渡し舟の受付を完成とする前に、どの動作をして、どんな条件で使える必要があるかを調べます。",
+  intro:"渡し舟の受付を完成とする前に、どの動作をして、どんな条件で使える必要があるかを調べます。",
+  lesson:"機能要件は道具がすることを示し、品質特性は性能、使いやすさ、安全などの条件を表します。試せる形になるよう、操作、負荷、計測の方法と合格の値を記録し、機能と品質を別に確認します。",
+  scenarios:[
+   {...scenario("三つの約束で、機能と品質の条件はどれですか？",functionalAndQualityFerryRequirements.observe.choices,[functionalAndQualityFerryRequirements.observe.answer],"受付の三つの約束"),operationTrial:"fpl-workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets-observe"},
+   {...scenario("試験のどの結果が約束を満たし、どれを直しますか？",functionalAndQualityFerryRequirements.review.choices,[functionalAndQualityFerryRequirements.review.answer],"どの条件で合格とするか"),operationTrial:"fpl-workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2951,7 +2951,7 @@ SE-Requirements:トピック:KA Core:1c,SE,SE-Requirements,トピック,KA Core,
 SE-Requirements:トピック:KA Core:2,SE,SE-Requirements,トピック,KA Core,2,整合性・妥当性・完全性・実現可能性,検証済み,A/Bの矛盾、時間と環境の不足、目的と実行できる条件を確認,coverage-se-requirements.md,14,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:3a,SE,SE-Requirements,トピック,KA Core,3a,利用者・管理者等の要件源,検証済み,利用者、管理者、受付、保守や資料から必要を集める,coverage-se-requirements.md,15,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:3b,SE,SE-Requirements,トピック,KA Core,3b,質問紙・面接・行動分析等の収集方法,検証済み,幅、深さ、行動、偏りと費用で３方法を比較,coverage-se-requirements.md,16,原典照合結果は監査記録参照
-SE-Requirements:トピック:KA Core:4,SE,SE-Requirements,トピック,KA Core,4,非機能要件・品質特性,部分,87でキーボード操作等を分類。一般の品質属性は未評価。,coverage-se-requirements.md,17,原典照合結果は監査記録参照
+SE-Requirements:トピック:KA Core:4,SE,SE-Requirements,トピック,KA Core,4,非機能要件・品質特性,検証済み,性能の負荷・p95と入力方法、機能との個別の合格を確認,coverage-se-requirements.md,17,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:5,SE,SE-Requirements,トピック,KA Core,5,倫理を含むリスクの識別・管理,未照合,関連依頼との対応は未確認。,coverage-se-requirements.md,18,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:6,SE,SE-Requirements,トピック,KA Core,6,要件仕様の伝達・形式化,部分,87で固定要件の振る舞いを分類。実際の伝達や仕様書作成は未評価。,coverage-se-requirements.md,19,原典照合結果は監査記録参照
 SE-Requirements:トピック:Non-core:7,SE,SE-Requirements,トピック,Non-core,7,要件収集・確認のための試作,未照合,関連依頼との対応は未確認。,coverage-se-requirements.md,20,原典照合結果は監査記録参照
@@ -2964,7 +2964,7 @@ SE-Requirements:学習成果:KA Core:2,SE,SE-Requirements,学習成果,KA Core,2
 SE-Requirements:学習成果:KA Core:3,SE,SE-Requirements,学習成果,KA Core,3,要件から必要・許可・禁止の振る舞いを識別,ゲーム内の代替評価を検証済み,残席条件と表示方式から３種類を判定し未規定を区別,coverage-se-requirements.md,32,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:4,SE,SE-Requirements,学習成果,KA Core,4,単純なシステムの要件を収集,ゲーム内の代替評価を検証済み,船の予約、満員、運用の手段とまだ確かめる条件を選択,coverage-se-requirements.md,33,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:5,SE,SE-Requirements,学習成果,KA Core,5,新要件による変更箇所を特定,部分,681で固定の上限変更と不一致を確認。一般の変更影響は未評価。,coverage-se-requirements.md,34,原典照合結果は監査記録参照
-SE-Requirements:学習成果:KA Core:6,SE,SE-Requirements,学習成果,KA Core,6,機能要件と非機能要件を識別,部分,87で固定発言を分類。一般の要件集合は未評価。,coverage-se-requirements.md,35,原典照合結果は監査記録参照
+SE-Requirements:学習成果:KA Core:6,SE,SE-Requirements,学習成果,KA Core,6,機能要件と非機能要件を識別,ゲーム内の代替評価を検証済み,予約番号、時間、キーボードの３条件を分類し結果を判定,coverage-se-requirements.md,35,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:7,SE,SE-Requirements,学習成果,Non-core,7,要件確認の試作品を作る,未照合,関連する代替体験は未確認。実装能力は直接評価しない。,coverage-se-requirements.md,36,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:8,SE,SE-Requirements,学習成果,Non-core,8,工数を見積り実績と比較,部分,1072で３値の平均と架空の実績を人日・完了日で比較。実案件の計測と自由な見積りは未評価。,coverage-se-requirements.md,37,原典照合結果は監査記録参照
 SE-Requirements:学習成果:Non-core:9,SE,SE-Requirements,学習成果,Non-core,9,依存とリスクを考慮した作業順,部分,1072で４作業の依存と担当数を踏まえて開始順を選ぶ。不確実性は見積り幅の確認に限り、一般のリスク管理は未評価。,coverage-se-requirements.md,38,原典照合結果は監査記録参照
