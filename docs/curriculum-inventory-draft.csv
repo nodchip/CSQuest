@@ -1890,7 +1890,7 @@ GIT-Simulation:トピック:KA Core:4,GIT,GIT-Simulation,トピック,KA Core,4,
 GIT-Simulation:トピック:KA Core:4a,GIT,GIT-Simulation,トピック,KA Core,4a,半ラグランジュ移流,検証済み,更新地点から前の時刻へ逆追跡し、格子間の濃さを補間する,coverage-git-simulation.md,23,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:4b,GIT,GIT-Simulation,トピック,KA Core,4b,圧力投影,検証済み,閉じた二マスの解析解と、実装した８×８格子で出入りの評価を行う,coverage-git-simulation.md,24,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:5,GIT,GIT-Simulation,トピック,KA Core,5,高さ場,部分,215・852で地形の輸送と水面の波の固定例。一般の高さ場や浅水方程式全体は未評価。,coverage-git-simulation.md,25,原典照合結果は監査記録参照・親子重複候補
-GIT-Simulation:トピック:KA Core:5a,GIT,GIT-Simulation,トピック,KA Core,5a,高さ場の地形輸送・侵食,部分,215で３列の高さの差による移動。実際の侵食は未評価。,coverage-git-simulation.md,26,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:5a,GIT,GIT-Simulation,トピック,KA Core,5a,高さ場の地形輸送・侵食,検証済み,侵食・水による輸送・堆積を閉じた量の移動として計算し、次の地形を判断する,coverage-git-simulation.md,26,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:5b,GIT,GIT-Simulation,トピック,KA Core,5b,水面の波紋・浅水,部分,852で線形化した波の１次元５地点の固定差分例。浅水方程式全体、流速や一般の安定性は未評価。,coverage-git-simulation.md,27,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:6,GIT,GIT-Simulation,トピック,KA Core,6,L システム・空間占有・ライフゲーム,部分,212で有限盤面の３初期配置と２世代、845で枝のある固定 L システムを３世代。空間占有や一般の規則系は未評価。,coverage-git-simulation.md,28,原典照合結果は監査記録参照
 GIT-Simulation:学習成果:KA Core:1,GIT,GIT-Simulation,学習成果,KA Core,1,ニュートン力学に基づく粒子の実装,ゲーム内の代替評価を検証済み,固定の力から加速度を得て位置と速度の更新を組み立て、安定性の検査方法を選ぶ,coverage-git-simulation.md,34,原典照合結果は監査記録参照

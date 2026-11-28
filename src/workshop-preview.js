@@ -1,3 +1,4 @@
+import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
 import {smokePressureLoop,drawSmokeGrid} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
 import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
 import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
@@ -5768,6 +5769,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-carry":{button:'workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-trial',label:"この判断を試す",success:"削った0.40が水に移り、そのうち0.15と0.25が別の区画の地面に戻ります。地面と水の両方の量を合わせて確かめます。",run:rainSedimentConservation.carry.run,reference:rainSedimentConservation.carry.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-iterate":{button:'workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-trial',label:"この判断を試す",success:"地面を削ると傾斜が変わり、次の流れや、運べる砂の量も変わります。量の移動を対応させ、閉じた箱と外へ出る境界を区別します。",run:rainSedimentConservation.iterate.run,reference:rainSedimentConservation.iterate.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-inspect":{button:'workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-trial',label:"この判断を試す",success:"流れの出入りの差を調べ、圧力差で速度を直します。煙の濃さはその速度で運ばれます。",run:smokePressureLoop.inspect.run,reference:smokePressureLoop.inspect.reference,draw:drawSmokeGrid},
  "fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-project":{button:'workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-trial',label:"この判断を試す",success:"外壁から流れ出ない条件を保ち、中央の面だけを直します。この二マスの例では、両方の正味の出入りが0になります。",run:smokePressureLoop.project.run,reference:smokePressureLoop.project.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-order":{button:'workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-trial',label:"この判断を試す",success:"濃さと速度は別のデータです。直した速度で濃さを前の場所から補間し、煙を動かします。源と風を変えて動きの違いを確かめます。",run:smokePressureLoop.order.run,reference:smokePressureLoop.order.reference,draw:drawNoticeLogicTable},

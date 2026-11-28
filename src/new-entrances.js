@@ -1,3 +1,4 @@
+import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
 import {smokePressureLoop} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
 import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
 import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
@@ -11455,6 +11456,14 @@ export const newEntrances={
    {...scenario("煙を入れるボタンを試せます。格子の速度を圧力で直したとき、どの値で改善を見ますか？",smokePressureLoop.inspect.choices,[smokePressureLoop.inspect.answer],"舞台の霧を格子でモデルにする"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-inspect"},
    {...scenario("二つのマスだけに絞ります。外壁を閉じたまま、中央の流れをいくつにしますか？",smokePressureLoop.project.choices,[smokePressureLoop.project.answer],"二つのマスの箱。外壁の流れは0、中央だけ右へ1流れる"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-project"},
    {...scenario("煙の位置を前の状態から進める処理は、何をどの順に更新しますか？",smokePressureLoop.order.choices,[smokePressureLoop.order.answer],"一回の更新で使う操作"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-order"},
+  ]},
+ 'workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited':{region:'workshop',title:"斜面を削った砂がどこへ移るか調べよう",goal:"水が運ぶ土と地面の高さを一緒に更新し、砂が消えたり増えたりしたように見えないか確かめます。",person:'lira',
+  endingAlt:"模型の斜面から流れた砂が、水路の下流に積もっている工房",
+  intro:"工房の小さな谷に雨を降らせると、上の土が削れ、下に砂の堆積ができました。どの区画でどれだけ移ったかを記録します。",
+  lesson:"高さ場は地面の位置ごとに高さを持つ模型です。水が運ぶ土砂を別に記録し、侵食では地面から水へ、堆積では水から地面へ量を戻します。地面と水の傾きや運べる土砂の量が変わるため、次の刻みで流れを再び求めます。",
+  scenarios:[
+   {...scenario("一杯の水が三つの区画を通りました。土と砂の量はそれぞれいくつ変わりますか？",rainSedimentConservation.carry.choices,[rainSedimentConservation.carry.answer],"同じ広さの三つの区画を一杯の水が順に通る（質量の単位は共通）"),operationTrial:"fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-carry"},
+   {...scenario("もう一回雨を流すとき、今の地面と水の記録から何を決めますか？",rainSedimentConservation.iterate.choices,[rainSedimentConservation.iterate.answer],"地面と水の計算の次の刻み"),operationTrial:"fpl-workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-iterate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
