@@ -1,3 +1,4 @@
+import {branchingAndRepositoryModels} from "./workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work.js";
 import {versionedRecipeBuildReproducibility} from "./workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs.js";
 import {teamModeRiskAndRecoveryPlan} from "./workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams.js";
 import {communicateWithSponsorCustomerAndUsers} from "./workshop-choose-how-to-communicate-with-a-sponsor-a-customer-and-users.js";
@@ -12789,6 +12790,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ成果物を作れるようにするため、何を版管理しますか？",versionedRecipeBuildReproducibility.observe.choices,[versionedRecipeBuildReproducibility.observe.answer],"構成項目にできるもの"),operationTrial:"fpl-workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs-observe"},
    {...scenario("二回の生成と、データを変えて作った結果をどう記録しますか？",versionedRecipeBuildReproducibility.review.choices,[versionedRecipeBuildReproducibility.review.answer],"二回に分けて作った結果"),operationTrial:"fpl-workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs-review"},
+  ]},
+ 'workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work':{region:'workshop',title:"別の場所で変更を記録し、本流と保守の枝を使い分けよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  endingAlt:"二つの工房に同じ道具の変更が届きます。最新の開発を早く一緒に進めたい一方、既に使われている案内だけを直すことがあります。",
+  intro:"二つの工房に同じ道具の変更が届きます。最新の開発を早く一緒に進めたい一方、既に使われている案内だけを直すことがあります。",
+  lesson:"集中型では主に中央で版を管理し、分散型は手元の履歴でもコミットできます。共有方法を定めたうえで、開発を早く統合する本流、短い作業の枝、必要な公開版の保守の枝を目的に合わせて扱います。",
+  scenarios:[
+   {...scenario("中央に置く履歴と、手元にも履歴を持つ方式では何が違いますか？",branchingAndRepositoryModels.observe.choices,[branchingAndRepositoryModels.observe.answer],"版管理の二つの方式"),operationTrial:"fpl-workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-observe"},
+   {...scenario("本流を進めながら公開済み版を直すには、どの枝で何をしますか？",branchingAndRepositoryModels.review.choices,[branchingAndRepositoryModels.review.answer],"開発と公開済みの保守"),operationTrial:"fpl-workshop-choose-a-branching-strategy-and-compare-centralized-and-distributed-work-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
