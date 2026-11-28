@@ -1,3 +1,4 @@
+import {WorkshopGeospatialValues} from "./workshop-choose-a-map-projection-and-a-rate-that-matches-the-question.js";
 import {WorkshopTextFormats} from "./workshop-compare-word-rates-and-select-formats-that-preserve-the-data.js";
 import {WorkshopVisualizationAccuracy} from "./workshop-pick-a-statistical-view-and-keep-a-peak-when-cutting-chart-points.js";
 import {WorkshopVisualizationPipeline} from "./workshop-show-a-spatial-measurement-and-a-category-count-in-different-views.js";
@@ -10876,6 +10877,15 @@ export const newEntrances={
    {...scenario("回数と100語あたりの頻度はどう違いますか？",WorkshopTextFormats.words.choices,[WorkshopTextFormats.words.answer],"長さの違う資料で語を比べる"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-words"},
    {...scenario("語の意味を知りたいときは何を表示しますか？",WorkshopTextFormats.context.choices,[WorkshopTextFormats.context.answer],"同じ語が出ても、意味が異なる"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-context"},
    {...scenario("どんな構造にどの形式を使いますか？",WorkshopTextFormats.formats.choices,[WorkshopTextFormats.formats.answer],"記録の形を保つ"),operationTrial:"fpl-workshop-compare-word-rates-and-select-formats-that-preserve-the-data-formats"},
+  ]},
+ 'workshop-choose-a-map-projection-and-a-rate-that-matches-the-question':{region:'workshop',title:"面積と角度を見分けて地図を選んだ",goal:"投影でどんな性質が変わるか確かめ、目的に合う地図と色の値を選んでください。",person:'lira',
+  endingAlt:"緯度によって間隔の変わる地図と、地域別の色の見本を比べる地図職人",
+  intro:"町の地図に連絡の記録を重ねます。地図によって見かけの広さが違い、連絡の件数と住民あたりの頻度も違います。",
+  lesson:"地理空間の可視化では、球面を平面に移す投影によって長さ、面積、角度の見え方が変わります。地域を比べるときは、図の投影と、色に割り当てる数の単位を確かめます。",
+  scenarios:[
+   {...scenario("同じ30度の二つの区間は、地図でも同じ長さですか？",WorkshopGeospatialValues.projection.choices,[WorkshopGeospatialValues.projection.answer],"同じ緯度差を二種類の地図で見比べる"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-projection"},
+   {...scenario("面積と角度を調べる場合、どんな投影が向きますか？",WorkshopGeospatialValues.use.choices,[WorkshopGeospatialValues.use.answer],"広さを比べたい場合と、向きを見たい場合"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-use"},
+   {...scenario("地域に色を付けるなら、何を表示しますか？",WorkshopGeospatialValues.rate.choices,[WorkshopGeospatialValues.rate.answer],"地域に色を塗る前に、比較したい値を選ぶ"),operationTrial:"fpl-workshop-choose-a-map-projection-and-a-rate-that-matches-the-question-rate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
