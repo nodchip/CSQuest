@@ -1,3 +1,4 @@
+import {WorkshopShadowDepthBias} from "./workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow.js";
 import {WorkshopTimeLensSpectrum} from "./workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture.js";
 import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
 import {WorkshopBidirectionalTransport} from "./workshop-connect-light-and-camera-subpaths-and-weight-shared-routes.js";
@@ -11188,6 +11189,15 @@ export const newEntrances={
    {...scenario("露光中の四つの値から、この画素はどれくらい明るくなりますか？",WorkshopTimeLensSpectrum.time.choices,[WorkshopTimeLensSpectrum.time.answer],"動く灯を、一つの画素で四回観測する"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-time"},
    {...scenario("レンズからどの位置に像ができますか？",WorkshopTimeLensSpectrum.lens.choices,[WorkshopTimeLensSpectrum.lens.answer],"レンズから対象と像までの距離を比べる"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-lens"},
    {...scenario("光源AとBで、どの帯域がどれだけ反射しますか？",WorkshopTimeLensSpectrum.spectrum.choices,[WorkshopTimeLensSpectrum.spectrum.answer],"同じ布を違う光で照らす"),operationTrial:"fpl-workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture-spectrum"},
+  ]},
+ 'workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow':{region:'workshop',title:"光が先に見た面を使って影を選んだ",goal:"光源の地図と描く点を同じ座標にそろえ、比較の余裕が影に及ぼす違いを調べてください。",person:'lira',
+  endingAlt:"光源から見た奥行きを照合し、塔が落とす影を確かめる工房の職人",
+  intro:"塔が落とす影を、光源側から見た深さの地図で調べます。同じ面がわずかな丸めのために影になり、比較の余裕を調整します。",
+  lesson:"シャドウマッピングでは、光源から先に見える面を記録し、描く点までの深さと比べます。小さな誤差を許しますが、大きすぎると本来の影まで失う場合があります。",
+  scenarios:[
+   {...scenario("光源からの深さを、描く点とどう照合しますか？",WorkshopShadowDepthBias.map.choices,[WorkshopShadowDepthBias.map.answer],"光源から最も近い面の深さを記録する"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-map"},
+   {...scenario("深さの差の小さい点と、背後の点をどう分けますか？",WorkshopShadowDepthBias.depth.choices,[WorkshopShadowDepthBias.depth.answer],"同じ位置で記録された深さは0.5000"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-depth"},
+   {...scenario("比較の余裕を大きくすると何を見落としますか？",WorkshopShadowDepthBias.tune.choices,[WorkshopShadowDepthBias.tune.answer],"余裕を大きくしすぎた"),operationTrial:"fpl-workshop-check-shadow-map-depths-with-a-bias-that-does-not-erase-real-shadow-tune"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

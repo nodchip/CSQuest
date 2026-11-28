@@ -1854,7 +1854,7 @@ GIT-Shading:トピック:KA Core:1d,GIT,GIT-Shading,トピック,KA Core,1d,メ�
 GIT-Shading:トピック:KA Core:2a,GIT,GIT-Shading,トピック,KA Core,2a,時間とモーションブラー,検証済み,露光四標本・薄いレンズ二距離・二波長帯の条件を比較,coverage-git-shading.md,13,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2b,GIT,GIT-Shading,トピック,KA Core,2b,レンズ位置と焦点,検証済み,薄いレンズで二物体距離から像75 mm/60 mmを求め、板や開口の効果を判定,coverage-git-shading.md,14,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2c,GIT,GIT-Shading,トピック,KA Core,2c,波長と色,検証済み,二波長帯の照明と材質から反射光を比較し、連続スペクトルの扱いを判断,coverage-git-shading.md,15,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:3,GIT,GIT-Shading,トピック,KA Core,3,シャドウマッピング,部分,187で３本の光の深度比較。２次元深度画像、投影やバイアスは未評価。,coverage-git-shading.md,16,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:3,GIT,GIT-Shading,トピック,KA Core,3,シャドウマッピング,検証済み,光源の座標・深さ比較・バイアスと影の欠落を数値で判断,coverage-git-shading.md,16,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:4,GIT,GIT-Shading,トピック,KA Core,4,遮蔽カリング,部分,734で深度の領域最大値と旗の最も近い深さから保守的に描画を省く。一般の視錐台・投影・実性能は未評価。,coverage-git-shading.md,17,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:5,GIT,GIT-Shading,トピック,KA Core,5,BSDF とマイクロファセット,部分,882で６枚の鏡の法線分布と反射方向を比較。遮蔽、フレネル、透過、連続分布や一般の BSDF は未評価。,coverage-git-shading.md,18,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:6,GIT,GIT-Shading,トピック,KA Core,6,表面下散乱,部分,883で石の中の散乱・吸収と異なる位置からの出射、打切りを比較。連続媒体・波長・BSSRDF の数値評価や実画像は未評価。,coverage-git-shading.md,19,原典照合結果は監査記録参照
