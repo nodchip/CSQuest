@@ -1,3 +1,4 @@
+import {graphicsContributorsCatalogue} from "./workshop-match-three-graphics-contributions-to-the-original-work-that-records-them.js";
 import {artworkPermissionAndWatermark} from "./workshop-separate-permissions-for-training-images-from-publication-of-generated-images.js";
 import {imageProcessingErrorDifferences} from "./workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause.js";
 import {imageProvenanceVerification} from "./workshop-check-the-source-of-a-suspicious-image-before-accepting-its-claim.js";
@@ -12022,6 +12023,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("作者の透かし、許可、出所の不明な絵で、何を確かめますか？",artworkPermissionAndWatermark.training.choices,[artworkPermissionAndWatermark.training.answer],"工房が生成AIの学習用に絵を集める"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-training"},
    {...scenario("生成した絵を公開するとき、訓練時に確認した記録のほかに何を調べますか？",artworkPermissionAndWatermark.publication.choices,[artworkPermissionAndWatermark.publication.answer],"学習に使ったあと、生成画像を展示する"),operationTrial:"fpl-workshop-separate-permissions-for-training-images-from-publication-of-generated-images-publication"},
+  ]},
+ 'workshop-match-three-graphics-contributions-to-the-original-work-that-records-them':{region:'workshop',title:"画面で描く工夫、光を描く工夫、動きを測る工夫をたどろう",goal:"古い研究と新しい共同研究を対応させ、貢献と記録を確かめます。",person:'lira',
+  endingAlt:"直接描く画面と反射する光の模型、動作を記録する展示を置く書庫",
+  intro:"書庫が、絵を作る道具や、光を描く方法、動きを測る新しい方法を紹介します。誰が何を作ったかを元の資料から探します。",
+  lesson:"コンピューターグラフィックスと対話技術には、画面で形を編集するSketchpad、反射や屈折を光線で描く過去の研究、動作を誰もが記録しやすいようにする現在の研究など、異なる仕事がつながっています。資料の著者と年代、提案と実際に試した範囲、共同で考えた人を確認します。",
+  scenarios:[
+   {...scenario("三つの工夫に、それぞれどの資料を添えますか？",graphicsContributorsCatalogue.historic.choices,[graphicsContributorsCatalogue.historic.answer],"書庫の展示が三つの工夫を紹介する"),operationTrial:"fpl-workshop-match-three-graphics-contributions-to-the-original-work-that-records-them-historic"},
+   {...scenario("貢献を伝える札には、研究者や共同の作業をどう書きますか？",graphicsContributorsCatalogue.credit.choices,[graphicsContributorsCatalogue.credit.answer],"展示に貢献した人の紹介を添える"),operationTrial:"fpl-workshop-match-three-graphics-contributions-to-the-original-work-that-records-them-credit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

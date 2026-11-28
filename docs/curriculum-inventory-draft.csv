@@ -1843,7 +1843,7 @@ GIT-SEP:トピック:KA Core:2g-i,GIT,GIT-SEP,トピック,KA Core,2g-i,偽画�
 GIT-SEP:トピック:KA Core:2g-ii,GIT,GIT-SEP,トピック,KA Core,2g-ii,肌色・髪型等による誤認識,検証済み,条件別の誤拒否率、全体平均、撮影条件の影響と原因の確認、救済を扱う,coverage-git-sep.md,19,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:3a,GIT,GIT-SEP,トピック,KA Core,3a,生成 AI の訓練画像と知的財産,検証済み,訓練に使う資料の来歴と、架空の許諾や閲覧条件の違いを判断する,coverage-git-sep.md,20,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:3b,GIT,GIT-SEP,トピック,KA Core,3b,生成画像と知的財産,検証済み,生成物の公開、似た出力、制作の記録と許諾を訓練時の条件と区別する,coverage-git-sep.md,21,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:4,GIT,GIT-SEP,トピック,KA Core,4,この分野の現在・過去の貢献者,未照合,対応例を要照合。,coverage-git-sep.md,22,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:4,GIT,GIT-SEP,トピック,KA Core,4,この分野の現在・過去の貢献者,検証済み,1963年のSketchpad、1980年のWhitted、2025年のHilton・Hawkinsらの成果を原資料と照合して紹介する,coverage-git-sep.md,22,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:1,GIT,GIT-SEP,学習成果,KA Core,1,位置タグに内在する安全性の問題,ゲーム内の代替評価を検証済み,公開で漏れる位置と時刻、古さや誤り、タグと権限の違いを複数の事例で選ぶ,coverage-git-sep.md,28,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,ゲーム内の代替評価を検証済み,代替・必要性・異議申立て・偏り・保管範囲を含む採否の案を選ぶ,coverage-git-sep.md,29,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,ゲーム内の代替評価を検証済み,透かしと許可を混同せず、候補画像と出所・権利・利用範囲、生成時の判断を固定例に適用する,coverage-git-sep.md,30,原典照合結果は監査記録参照

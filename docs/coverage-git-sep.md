@@ -19,7 +19,7 @@
 | 2g-ii | KA Core | 肌色・髪型等による誤認識 | 検証済み | 条件別の誤拒否率、全体平均、撮影条件の影響と原因の確認、救済を扱う |
 | 3a | KA Core | 生成 AI の訓練画像と知的財産 | 検証済み | 訓練に使う資料の来歴と、架空の許諾や閲覧条件の違いを判断する |
 | 3b | KA Core | 生成画像と知的財産 | 検証済み | 生成物の公開、似た出力、制作の記録と許諾を訓練時の条件と区別する |
-| 4 | KA Core | この分野の現在・過去の貢献者 | 未照合 | 対応例を要照合。 |
+| 4 | KA Core | この分野の現在・過去の貢献者 | 検証済み | 1963年のSketchpad、1980年のWhitted、2025年のHilton・Hawkinsらの成果を原資料と照合して紹介する |
 
 ## 例示学習成果
 
@@ -52,3 +52,5 @@
 操作、検証、評価の範囲は[画像の読み違いが、撮り方や条件で偏っていないか調べよう](workshop-compare-missed-face-matches-across-test-conditions-without-assuming-a-cause-audit.md)を参照。
 
 操作、検証、評価の範囲は[学ぶ絵の出所と、できた絵を公開できる条件を確かめよう](workshop-separate-permissions-for-training-images-from-publication-of-generated-images-audit.md)を参照。
+
+操作、検証、評価の範囲は[画面で描く工夫、光を描く工夫、動きを測る工夫をたどろう](workshop-match-three-graphics-contributions-to-the-original-work-that-records-them-audit.md)を参照。
