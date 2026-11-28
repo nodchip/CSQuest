@@ -1,3 +1,4 @@
+import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
 import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
@@ -5448,6 +5449,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-cas":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"共有値が変更された途中を見分ける",success:"上書きして記録を失うことを防げました。",run:compareExchangeTally.cas.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-retry":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"期待値を取り直して比較交換する",success:"二つの更新を保持できました。",run:compareExchangeTally.retry.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-ordering":{button:'workshop-raise-the-shared-tally-only-if-the-old-value-matches-trial',label:"原子性と公開の順序を区別する",success:"一つの操作と他の操作のつながりを確認できました。",run:compareExchangeTally.ordering.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-checked-tags-start-the-next-work-listen":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"次の作業を起こす準備をする",success:"点検と受け手の準備ができました。",run:reactiveCheckedTagStages.listen.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-checked-tags-start-the-next-work-gate":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"必要な完了を待って次を起こす",success:"必要な二つの結果をそろえられました。",run:reactiveCheckedTagStages.gate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-checked-tags-start-the-next-work-next":{button:'workshop-let-checked-tags-start-the-next-work-trial',label:"一群の完了に続けて次の活動を開始する",success:"二つの段階を正しくつなげられました。",run:reactiveCheckedTagStages.next.run,draw:drawNoticeLogicTable},

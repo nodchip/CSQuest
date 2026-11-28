@@ -1,3 +1,4 @@
+import {compareExchangeTally} from "./workshop-raise-the-shared-tally-only-if-the-old-value-matches.js";
 import {reactiveCheckedTagStages} from "./workshop-let-checked-tags-start-the-next-work.js";
 import {retryBackoffNotification} from "./workshop-check-the-kiln-without-keeping-the-attendant-busy.js";
 import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
@@ -8239,6 +8240,15 @@ export const newEntrances={
    {...scenario("二つの札の点検を始めます。同時に、配る係をどう準備しますか？",reactiveCheckedTagStages.listen.choices,[reactiveCheckedTagStages.listen.answer],"どの知らせで次の仕事を始めるか決めます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-listen"},
    {...scenario("札Bだけが先に確定しました。配る係をいつ動かしますか？",reactiveCheckedTagStages.gate.choices,[reactiveCheckedTagStages.gate.answer],"Aも必要か、点検の状態を確かめます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-gate"},
    {...scenario("点検した結果がそろいました。作業の予定をどうつなぎますか？",reactiveCheckedTagStages.next.choices,[reactiveCheckedTagStages.next.answer],"次の群の開始と完了も考えます。"),operationTrial:"fpl-workshop-let-checked-tags-start-the-next-work-next"},
+  ]},
+ 'workshop-raise-the-shared-tally-only-if-the-old-value-matches':{region:'workshop',title:"二人の増分を落とさず数えられました",goal:"いまの値を確かめてから上書きし、変わったら読み直そう。",person:'lira',
+  endingAlt:"二人の係が一つの機械式の数え器を見て、古い値と現在の値を確かめている。",
+  intro:"二人が同じ帳面の数を一つずつ増やします。記録した値が相手の操作で変わっていたら、何を比べて更新すればよいでしょう。",
+  lesson:"原子的な比較交換は、今の値を期待値と比べ、一致した時だけ一つの操作として更新します。違えば最新の値を確認して計算し直せます。別々の場所への複数の操作を使うときは、どの順番で公開されるかも確かめます。",
+  scenarios:[
+   {...scenario("東が9を見た後に、西が先に10と書きました。東はどうしますか？",compareExchangeTally.cas.choices,[compareExchangeTally.cas.answer],"東が比べたかった値と、今の値を見ます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-cas"},
+   {...scenario("東が10を読み直しました。次はどう試しますか？",compareExchangeTally.retry.choices,[compareExchangeTally.retry.answer],"今の値と、次に書く値を考えます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-retry"},
+   {...scenario("一回の原子的な操作と、別の目印で値を公開することはどう違いますか？",compareExchangeTally.ordering.choices,[compareExchangeTally.ordering.answer],"一度に扱う場所と、複数の操作順を見ます。"),operationTrial:"fpl-workshop-raise-the-shared-tally-only-if-the-old-value-matches-ordering"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

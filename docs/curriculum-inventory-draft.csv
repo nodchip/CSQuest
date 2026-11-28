@@ -2672,7 +2672,7 @@ PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Co
 PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Core,2c,条件に基づく再試行・待機・通知等,検証済み,再試行の間隔1・2・4、通知後の確認、許可された手伝い、依頼の期限を識別する。,coverage-pdc-coordination.md,17,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2d,PDC,PDC-Coordination,トピック,CS Core,2d,反応型の継続処理,検証済み,点検の完了通知を購読し、点検結果がそろってから別の活動を開始する。,coverage-pdc-coordination.md,18,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3,PDC,PDC-Coordination,トピック,CS Core,3,原子性,部分,16・567・631で排他や鍵の取得を操作。実装や一般の進行保証は未評価。,coverage-pdc-coordination.md,19,原典照合結果は監査記録参照・親子重複候補
-PDC-Coordination:トピック:CS Core:3a,PDC,PDC-Coordination,トピック,CS Core,3a,原子的命令と局所順序,部分,567で原子的な検査・設定を操作。実機命令とメモリ順序は未評価。,coverage-pdc-coordination.md,20,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:3a,PDC,PDC-Coordination,トピック,CS Core,3a,原子的命令と局所順序,検証済み,原子的な比較交換の成功・失敗・再試行と、複数の更新を公開する際の順序を比較する。,coverage-pdc-coordination.md,20,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3b,PDC,PDC-Coordination,トピック,CS Core,3b,ロック・排他・粒度,部分,16で排他、630で鍵の粒度を比較。実装・一般性能は未評価。,coverage-pdc-coordination.md,21,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3c,PDC,PDC-Coordination,トピック,CS Core,3c,実言語のロックと競合のない進行,部分,16で鍵による固定模型。実言語の使用や一般の進行保証は未評価。,coverage-pdc-coordination.md,22,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3d,PDC,PDC-Coordination,トピック,CS Core,3d,デッドロックの回避,部分,631で取得順と一括取得、244で決められた再試行と行動順を比較。ランダム化や一般の保証は未評価。,coverage-pdc-coordination.md,23,原典照合結果は監査記録参照
