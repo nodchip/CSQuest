@@ -1,3 +1,4 @@
+import {planParticipatoryGateControlResearch} from "./workshop-plan-user-research-and-co-design-a-gate-grip.js";
 import {rightsAndCriticalDesignPerspectives} from "./workshop-compare-rights-settings-and-participation-across-villages.js";
 import {questionGateAccessibilityAssumptions} from "./workshop-question-assumptions-about-who-needs-an-accessible-gate.js";
 import {inspectAccessibleGateControl} from "./workshop-inspect-a-keyboard-operated-gate-control-against-web-standards.js";
@@ -12339,6 +12340,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("共通の権利の観点と、地域ごとの違いをどう考えますか？",rightsAndCriticalDesignPerspectives.observe.choices,[rightsAndCriticalDesignPerspectives.observe.answer],"アクセシビリティを考える観点"),operationTrial:"fpl-workshop-compare-rights-settings-and-participation-across-villages-observe"},
    {...scenario("技術が使える人の範囲について、どんな前提を問い直しますか？",rightsAndCriticalDesignPerspectives.review.choices,[rightsAndCriticalDesignPerspectives.review.answer],"技術を使える人の範囲を決めるのは誰か"),operationTrial:"fpl-workshop-compare-rights-settings-and-participation-across-villages-review"},
+  ]},
+ 'workshop-plan-user-research-and-co-design-a-gate-grip':{region:'workshop',title:"戸の取っ手を使う人と一緒に試し、調査を組み立てよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"手の動きや使う道具が異なる人が、同じ門を使います。調査の段階から一緒に取っ手と操作方法を変えます。",
+  intro:"手の動きや使う道具が異なる人が、同じ門を使います。調査の段階から一緒に取っ手と操作方法を変えます。",
+  lesson:"参加型設計では、当事者が課題を見つけ、案を作り、結果を評価する段階で選択に関わります。いろいろな人に共通して使える設計と、本人の使える操作や希望に合わせた調整を組み合わせ、利用場面を調べて繰り返し見直します。",
+  scenarios:[
+   {...scenario("調査で何を確かめ、使う人にいつ参加してもらいますか？",planParticipatoryGateControlResearch.observe.choices,[planParticipatoryGateControlResearch.observe.answer],"調査で聞くことと参加の方法"),operationTrial:"fpl-workshop-plan-user-research-and-co-design-a-gate-grip-observe"},
+   {...scenario("広く使える設計と、個人の事情に合わせる設計をどう組み合わせますか？",planParticipatoryGateControlResearch.review.choices,[planParticipatoryGateControlResearch.review.answer],"三つの設計の進め方"),operationTrial:"fpl-workshop-plan-user-research-and-co-design-a-gate-grip-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
