@@ -1,3 +1,4 @@
+import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
@@ -5624,6 +5625,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-alignment":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"英語で語順や表現が変わっても、条件・否定・期限の三つを残します。",run:GateTranslationComparison.alignment.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-metric":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"参照訳との語列の一致は翻訳の傾向を調べる手掛かりです。短文の大事な否定は人が原文に戻って確認します。",run:GateTranslationComparison.metric.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-tools":{button:'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-trial',label:"この判断を試す",success:"検索は資料の順位、翻訳は別の言語の系列、分類は既存のラベルを返します。手本や評価方法も目的に合わせます。",run:GateTranslationComparison.tools.run,draw:drawNoticeLogicTable},
  "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-roles":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"「渡した」と「受け取った」では、文頭の人の役割が異なります。品、受け渡し元、受け渡し先を別欄に記録します。",run:CourierExtractionModel.roles.run,draw:drawNoticeLogicTable},
  "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-statuses":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"否定と予定は別の状態で残します。根拠になった箇所を残して、あとで伝言を見直せるようにします。",run:CourierExtractionModel.statuses.run,draw:drawNoticeLogicTable},
  "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-uncertain":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"文脈で候補は絞れても、配達者が明示されていません。欄を未確定にすれば、確認後に記録を更新できます。",run:CourierExtractionModel.uncertain.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
@@ -10025,6 +10026,15 @@ export const newEntrances={
    {...scenario("三つの伝言を受け渡しの表にどう書きますか？",CourierExtractionModel.roles.choices,[CourierExtractionModel.roles.answer],"荷物を動かした記録"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-roles"},
    {...scenario("どの品を配達済みにしますか？",CourierExtractionModel.statuses.choices,[CourierExtractionModel.statuses.answer],"配達済みの記録を取り出す"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-statuses"},
    {...scenario("配達者の欄には何を入れますか？",CourierExtractionModel.uncertain.choices,[CourierExtractionModel.uncertain.answer],"主語が二通りに読める伝言"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-uncertain"},
+  ]},
+ 'workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high':{region:'workshop',title:"訳文が門番に正しい指示を届けるか確かめた",goal:"原文から三つの条件を取り出し、訳の意味と語の重なりを見比べてください。",person:'lira',
+  endingAlt:"書庫で原文と訳文を突き合わせながら、夜明けを待つ門番に知らせを渡す様子",
+  intro:"話す言葉の違う門番へ、夜明けまでの注意を届けます。候補訳の一つは言葉がよく重なりますが、指示を逆にしてしまいます。",
+  lesson:"機械翻訳には、対訳で学んで元の文を別の言語の文に変える方法があります。参照訳に似た語を使うかと、指示や条件の意味が保たれたかは、別々に確認します。",
+  scenarios:[
+   {...scenario("元の指示をどんな意味で訳しますか？",GateTranslationComparison.alignment.choices,[GateTranslationComparison.alignment.answer],"門番の翻訳で意味を確認する"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-alignment"},
+   {...scenario("どちらの候補を門番に渡しますか？",GateTranslationComparison.metric.choices,[GateTranslationComparison.metric.answer],"参照訳と二回の翻訳を比較する"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-metric"},
+   {...scenario("三つの仕事にどの仕組みを使いますか？",GateTranslationComparison.tools.choices,[GateTranslationComparison.tools.answer],"ほかの仕事にも仕組みを割り振る"),operationTrial:"fpl-workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-tools"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
