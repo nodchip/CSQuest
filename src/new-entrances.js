@@ -1,3 +1,4 @@
+import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
 import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
 import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
@@ -7132,6 +7133,16 @@ export const newEntrances={
    {...scenario("三回目の確認で準備ができた時、何回データを読みますか？",statusBeforeTakingParcel.observe.choices,[statusBeforeTakingParcel.observe.answer],"旗を見た回数と、箱から受け取った回数を分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-observe"},
    {...scenario("四回確認しても準備ができない時、どうしますか？",statusBeforeTakingParcel.timeout.choices,[statusBeforeTakingParcel.timeout.answer],"以前の値と、今回届いたかどうかを分けます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-timeout"},
    {...scenario("通知する人と荷物を移す人は、いつも同じですか？",statusBeforeTakingParcel.compare.choices,[statusBeforeTakingParcel.compare.answer],"CPUが読む場合と、別の機構が転送する場合を比べます。"),operationTrial:"fpl-workshop-read-the-status-before-taking-the-parcel-compare"},
+  ]},
+ 'workshop-choose-which-bell-to-answer-first':{region:'workshop',title:"二つの鐘が鳴ったら、応じる順を決める",goal:"通知の入口と優先順位を確認し、対応中の作業を途中から再開しよう。",person:'lira',
+  endingAlt:"工房の係が奥で鳴った鐘に先に応じ、弟子が先ほどの作業の続きを戻り札で残している。",
+  intro:"工房に、荷物の到着と急ぎの知らせを伝える二つの鐘があります。両方が続けて鳴っても取りこぼさないように、入口と順番、荷物を受け取る流れを決めましょう。",
+  lesson:"割込みコントローラーは、どの通知をCPUへ通すかを調整します。CPUはベクタ表から対応する処理の入口を読みます。受信の知らせを受けたら、装置の決まりに従って状態やデータを読み、途中の仕事は保存した場所から再開します。",
+  scenarios:[
+   {...scenario("割込みの通知と、受信したデータはどんな道を通りますか？",bellToAnswerFirst.circuit.choices,[bellToAnswerFirst.circuit.answer],"通知の線と実際に値を読む場所を見ます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-circuit"},
+   {...scenario("IRQ4に対応する処理の入口を、表のどこから読みますか？",bellToAnswerFirst.vector.choices,[bellToAnswerFirst.vector.answer],"外部IRQの番号に、表の先頭までの16を足します。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-vector"},
+   {...scenario("対応中に優先する通知が届いたら、どちらを先に扱いますか？",bellToAnswerFirst.priority.choices,[bellToAnswerFirst.priority.answer],"この例では優先度の値1が3より上で、途中から再開できます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-priority"},
+   {...scenario("装置へ応答した後、時間のかかる処理をどこで進めますか？",bellToAnswerFirst.respond.choices,[bellToAnswerFirst.respond.answer],"続く通知に対応できるように、すぐ必要な作業を選びます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-respond"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

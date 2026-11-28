@@ -1,3 +1,4 @@
+import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
 import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
 import {whereEachWorkpieceLives} from "./workshop-choose-where-each-workpiece-lives.js";
@@ -5342,6 +5343,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-bell-to-answer-first-circuit":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"通知を見てデータを受け取る順を選ぶ",success:"入出力の値と完了の通知を分けられました。",run:bellToAnswerFirst.circuit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-bell-to-answer-first-vector":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"通知番号からベクタ表の位置を求める",success:"別の通知で、別の入口を選べました。",run:bellToAnswerFirst.vector.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-bell-to-answer-first-priority":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"保留、割込み、復帰の順を決める",success:"二つの鐘の順と戻り方を調整できました。",run:bellToAnswerFirst.priority.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-bell-to-answer-first-respond":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"割込み中に行う仕事と後の仕事を決める",success:"工房は二つの知らせを順に受け取れました。",run:bellToAnswerFirst.respond.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-status-before-taking-the-parcel-register":{button:'workshop-read-the-status-before-taking-the-parcel-trial',label:"状態とデータを読む順を選ぶ",success:"装置にデータが届いてから読めるようになりました。",run:statusBeforeTakingParcel.register.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-status-before-taking-the-parcel-observe":{button:'workshop-read-the-status-before-taking-the-parcel-trial',label:"確認と受け取りの回数を数える",success:"届いたものだけを一度読みました。",run:statusBeforeTakingParcel.observe.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-status-before-taking-the-parcel-timeout":{button:'workshop-read-the-status-before-taking-the-parcel-trial',label:"待ち時間切れの扱いを選ぶ",success:"届かなかったときの記録も整理できました。",run:statusBeforeTakingParcel.timeout.run,draw:drawNoticeLogicTable},
