@@ -1,3 +1,4 @@
+import {stereoPanningAndSpatialCues} from "./workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues.js";
 import {mixedRealityPrivacyComparison} from "./workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality.js";
 import {routeNoticeColorLayoutGestalt} from "./workshop-check-text-contrast-and-group-related-parts-of-a-route-notice.js";
 import {recoverAnErroneousRouteNotice} from "./workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo.js";
@@ -12600,6 +12601,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの展示で使う信号と、画面に見せるものは何が違いますか？",mixedRealityPrivacyComparison.observe.choices,[mixedRealityPrivacyComparison.observe.answer],"三つの展示案の仮定"),operationTrial:"fpl-workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality-observe"},
    {...scenario("展示に必要な体験と、取っておく情報の範囲をどう決めますか？",mixedRealityPrivacyComparison.review.choices,[mixedRealityPrivacyComparison.review.answer],"展示を始める前の設計"),operationTrial:"fpl-workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality-review"},
+  ]},
+ 'workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues':{region:'workshop',title:"音を左右に振り、二つの出力の大きさを比べよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房の模型が一つの音を左・中央・右に振ります。どの出力が大きいかを波形ではなく数値で確認しても進めます。",
+  intro:"工房の模型が一つの音を左・中央・右に振ります。どの出力が大きいかを波形ではなく数値で確認しても進めます。",
+  lesson:"空間音響は位置に関わる音の手がかりを設計します。等電力のステレオパンは、左と右の信号の配分を変える方法です。距離や高さ、前後の判断には、それ以外の手がかりを調べることも必要です。",
+  scenarios:[
+   {...scenario("同じ音を左右に振ると、二つの出力はどのように変わりますか？",stereoPanningAndSpatialCues.observe.choices,[stereoPanningAndSpatialCues.observe.answer],"一定のモノラルの試験信号を振ったときのピーク"),operationTrial:"fpl-workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-observe"},
+   {...scenario("左右の大きさからは分からないことも試すには、何を考えますか？",stereoPanningAndSpatialCues.review.choices,[stereoPanningAndSpatialCues.review.answer],"配分だけで分からないこと"),operationTrial:"fpl-workshop-render-a-mono-signal-on-two-channels-and-compare-spatial-cues-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

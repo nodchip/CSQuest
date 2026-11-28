@@ -2032,7 +2032,7 @@ HCI-Design:トピック:KA Core:7b,HCI,HCI-Design,トピック,KA Core,7b,配置
 HCI-Design:トピック:KA Core:7c,HCI,HCI-Design,トピック,KA Core,7c,ゲシュタルト原則,検証済み,近接と共通領域によるまとまり方を比較,coverage-hci-design.md,42,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:8,HCI,HCI-Design,トピック,Non-core,8,没入環境,部分,XR と空間音響は子を参照。実際の没入環境は未評価。,coverage-hci-design.md,43,原典照合結果は監査記録参照・親子重複候補
 HCI-Design:トピック:Non-core:8a,HCI,HCI-Design,トピック,Non-core,8a,XR,検証済み,仮想環境、現実への重ね合わせ、空間に配置して操作する特徴を比較,coverage-hci-design.md,44,原典照合結果は監査記録参照
-HCI-Design:トピック:Non-core:8b,HCI,HCI-Design,トピック,Non-core,8b,空間音響,部分,933 で音源と見張りの向きから単純な左右のステレオ出力を比較。距離・反射・前後上下や実際の知覚は未評価。,coverage-hci-design.md,45,原典照合結果は監査記録参照
+HCI-Design:トピック:Non-core:8b,HCI,HCI-Design,トピック,Non-core,8b,空間音響,検証済み,実際の Web Audio の２チャンネルでピークを検証し、左右と他の空間情報を区別,coverage-hci-design.md,45,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:9,HCI,HCI-Design,トピック,Non-core,9,３D 印刷と製作,部分,807 は材料を積む・削る・成形する固定模型。実際の３D 印刷機や製作過程は未評価。,coverage-hci-design.md,46,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:10,HCI,HCI-Design,トピック,Non-core,10,非同期インタラクション,検証済み,下書き、送信保留、確認済みと結果が届く時点を区別,coverage-hci-design.md,47,原典照合結果は監査記録参照
 HCI-Design:トピック:Non-core:11,HCI,HCI-Design,トピック,Non-core,11,創造性を支援する道具,部分,826 で紋章の升目を編集し、操作を戻し、２案を保存して比較。実利用者の創作・道具の効果は未評価。,coverage-hci-design.md,48,原典照合結果は監査記録参照
