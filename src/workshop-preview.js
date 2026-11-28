@@ -1,3 +1,4 @@
+import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
 import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
 import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
@@ -5461,6 +5462,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-move-four-lanterns-through-three-workbenches-pipeline":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"進められる工程へ別の組を流す",success:"二つの台を使って同時に進められました。",run:pipelineAndNestedWork.pipeline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-four-lanterns-through-three-workbenches-time":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"段階の速さから全体の完了を求める",success:"四組目の終わる時刻を求められました。",run:pipelineAndNestedWork.time.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-four-lanterns-through-three-workbenches-nested":{button:'workshop-move-four-lanterns-through-three-workbenches-trial',label:"入れ子にした作業と工程の容量を管理する",success:"続く仕事も始められるようにできました。",run:pipelineAndNestedWork.nested.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-the-other-searches-after-finding-the-right-part-select":{button:'workshop-stop-the-other-searches-after-finding-the-right-part-trial',label:"採用する結果を選び、残る活動に知らせる",success:"確認した部品を採用できました。",run:stopSpeculativeSearches.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-the-other-searches-after-finding-the-right-part-cancel":{button:'workshop-stop-the-other-searches-after-finding-the-right-part-trial',label:"中止の要求と実際の終了を区別する",success:"片づけまで待てました。",run:stopSpeculativeSearches.cancel.run,draw:drawNoticeLogicTable},
  "fpl-workshop-stop-the-other-searches-after-finding-the-right-part-observable":{button:'workshop-stop-the-other-searches-after-finding-the-right-part-trial',label:"中止の前の変更と確定を区別する",success:"採用しない候補の影響を抑えられました。",run:stopSpeculativeSearches.observable.run,draw:drawNoticeLogicTable},

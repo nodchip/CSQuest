@@ -1,3 +1,4 @@
+import {pipelineAndNestedWork} from "./workshop-move-four-lanterns-through-three-workbenches.js";
 import {stopSpeculativeSearches} from "./workshop-stop-the-other-searches-after-finding-the-right-part.js";
 import {estimateClockAgreement} from "./workshop-agree-on-a-clock-reading-and-check-the-delays.js";
 import {alternativesToGlobalBarrier} from "./workshop-start-the-next-job-with-its-own-results-and-order.js";
@@ -8369,6 +8370,15 @@ export const newEntrances={
    {...scenario("西の係が条件に合う部品を見つけました。次にどうしますか？",stopSpeculativeSearches.select.choices,[stopSpeculativeSearches.select.answer],"使う結果と、続けなくてもよくなった仕事を見ます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-select"},
    {...scenario("中止を知らせた後、残る二人の活動をどう扱いますか？",stopSpeculativeSearches.cancel.choices,[stopSpeculativeSearches.cancel.answer],"止まる地点と道具を返すまでを分けます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-cancel"},
    {...scenario("選ばなかった活動が、すでに共通の帳面を変更していたらどうしますか？",stopSpeculativeSearches.observable.choices,[stopSpeculativeSearches.observable.answer],"どの操作が後でも残るか考えます。"),operationTrial:"fpl-workshop-stop-the-other-searches-after-finding-the-right-part-observable"},
+  ]},
+ 'workshop-move-four-lanterns-through-three-workbenches':{region:'workshop',title:"四組の部品を流れるように仕上げられました",goal:"各台が開くたび別の部品を進め、全部の終わる時を求めよう。",person:'lira',
+  endingAlt:"三つの台で、それぞれ別の部品が切られ、磨かれ、点検されている。",
+  intro:"四組の部品を切り、磨き、点検します。別の組なら違う台で進められます。全体が終わる時刻と、仕事の分け方を考えましょう。",
+  lesson:"パイプラインでは、各組が順に工程を通り、異なる組は別工程で同時に進みます。最初の組が終わる時間と、その後の完了間隔を区別します。仕事を分けた先でさらに仕事を作る場合、他の活動を待つ仕事が、使える枠をすべて埋めないように調整します。",
+  scenarios:[
+   {...scenario("一組目を磨き台に渡しました。空いた切る台では何ができますか？",pipelineAndNestedWork.pipeline.choices,[pipelineAndNestedWork.pipeline.answer],"別の組なら工程が重ならないか見ます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-pipeline"},
+   {...scenario("一組ずつ作る場合と比べ、四組が終わるのはいつですか？",pipelineAndNestedWork.time.choices,[pipelineAndNestedWork.time.answer],"一組目にかかる時間と、それからの間隔を調べます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-time"},
+   {...scenario("別の係の作業を始める時、枠の使い方はどうしますか？",pipelineAndNestedWork.nested.choices,[pipelineAndNestedWork.nested.answer],"他の作業を待つ係が全枠を持っていないか見ます。"),operationTrial:"fpl-workshop-move-four-lanterns-through-three-workbenches-nested"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
