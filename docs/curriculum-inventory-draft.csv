@@ -3546,11 +3546,11 @@ SF-Reliability:学習成果:CS Core:3,SF,SF-Reliability,学習成果,CS Core,3,�
 SF-Reliability:学習成果:CS Core:4,SF,SF-Reliability,学習成果,CS Core,4,冗長情報を使う簡単な訂正手順を適用,部分,依頼106の７ビット符号で固定の単一誤りを訂正。任意の符号や一般的な手順の構築は評価しない。,coverage-sf-reliability.md,24,原典照合結果は監査記録参照
 SF-Reliability:学習成果:KA Core:5,SF,SF-Reliability,学習成果,KA Core,5,検出・訂正方式のデータ量、実装の複雑さ、符号化・検出・訂正に要する相対時間を比較,部分,依頼107で７ビットの CRC と８ビットの訂正符号の検査を比較し、固定実装の XOR 回数を数える。実時間や符号化・訂正の処理量、実装全体の複雑さは未評価。,coverage-sf-reliability.md,25,原典照合結果は監査記録参照
 SF-Resource:トピック:CS Core:1,SF,SF-Resource,トピック,CS Core,1,CPU、メモリ、記憶装置、帯域などの有限資源,検証済み,四資源を、期間ごとに再割当てする量と占有する領域に分け、四要求について容量制約を比べる。,coverage-sf-resource.md,9,原典照合結果は監査記録参照
-SF-Resource:トピック:CS Core:2,SF,SF-Resource,トピック,CS Core,2,先着・優先度・公平・中断などの割当方式,部分,依頼14で先着とラウンドロビン、176で中断、177で優先度と待ち時間を操作。一般の方式や公平性は未評価。,coverage-sf-resource.md,10,原典照合結果は監査記録参照
+SF-Resource:トピック:CS Core:2,SF,SF-Resource,トピック,CS Core,2,先着・優先度・公平・中断などの割当方式,検証済み,先着順と時間片で回す方式を実行し、固定優先度、待ち時間での順位変更、実行中の仕事の中断を比較する。,coverage-sf-resource.md,10,原典照合結果は監査記録参照
 SF-Resource:トピック:KA Core:3,SF,SF-Resource,トピック,KA Core,3,一般的な方式の長所・短所,部分,依頼176で応答と切替費用、177で優先度と飢餓を比較。広い負荷・方式の比較は未評価。,coverage-sf-resource.md,11,原典照合結果は監査記録参照
 SF-Resource:学習成果:CS Core:1,SF,SF-Resource,学習成果,CS Core,1,有限資源を割り当てて管理することを定義,ゲーム内の代替評価を検証済み,仕事に必要な資源を関連づけ、空きが不足する場合に待機や作業量の変更を選び、保存ファイルの占有が残ることを説明する。,coverage-sf-resource.md,17,原典照合結果は監査記録参照
-SF-Resource:学習成果:CS Core:2,SF,SF-Resource,学習成果,CS Core,2,一般的な割当・スケジューリング方式を説明,部分,依頼14・176・177の固定規則を操作する。一般の方式と自由な説明は評価しない。,coverage-sf-resource.md,18,原典照合結果は監査記録参照
-SF-Resource:学習成果:CS Core:3,SF,SF-Resource,学習成果,CS Core,3,方式を開発し性能を評価,部分,依頼14で２方式の実行順を操作し完了時刻を比較。実コードの開発、実測や任意の負荷の評価は対象外。,coverage-sf-resource.md,19,原典照合結果は監査記録参照
+SF-Resource:学習成果:CS Core:2,SF,SF-Resource,学習成果,CS Core,2,一般的な割当・スケジューリング方式を説明,ゲーム内の代替評価を検証済み,四方式の規則がどの仕事を次に選ぶか、および未完了で中断した仕事をどうするか説明を選ぶ。,coverage-sf-resource.md,18,原典照合結果は監査記録参照
+SF-Resource:学習成果:CS Core:3,SF,SF-Resource,学習成果,CS Core,3,方式を開発し性能を評価,ゲーム内の代替評価を検証済み,待ち列を使う時間片の規則をカードで組み、同じ負荷に対する最初の実行、仕事の終了、全体の終了の時刻を実際のモデルで照合する。,coverage-sf-resource.md,19,原典照合結果は監査記録参照
 SF-Resource:学習成果:KA Core:4,SF,SF-Resource,学習成果,KA Core,4,各方式の利点・欠点を説明,部分,依頼176の応答と切替費用、177の待ち続ける仕事と優先度の固定例。一般の説明は評価しない。,coverage-sf-resource.md,20,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:1,SF,SF-Security,トピック,CS Core,1,システムの安全上の問題と例,部分,依頼180は媒体・起動・受付への３経路、492は送信元と回数制限の固定例。ウイルス・盗聴などを含む全般的な分類は未評価。,coverage-sf-security.md,9,原典照合結果は監査記録参照
 SF-Security:トピック:CS Core:2,SF,SF-Security,トピック,CS Core,2,安全上の問題への対策,部分,暗号と防御構成の固定例は子項目に記載。対策全般と運用は未評価。,coverage-sf-security.md,10,原典照合結果は監査記録参照・親子重複候補

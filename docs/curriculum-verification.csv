@@ -1475,3 +1475,6 @@ SF-Foundations:outcome:cs-core:10,workshop-count-the-same-panels,docs/workshop-c
 SF-Foundations:topic:cs-core:10,workshop-four-orders-at-the-counters,docs/workshop-four-orders-at-the-counters-audit.md,tests/workshop-four-orders-at-the-counters.test.js,docs/workshop-four-orders-at-the-counters-audit.md
 SF-Resource:topic:cs-core:1,workshop-give-each-job-enough,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,docs/workshop-give-each-job-enough-audit.md
 SF-Resource:outcome:cs-core:1,workshop-give-each-job-enough,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,docs/workshop-give-each-job-enough-audit.md
+SF-Resource:topic:cs-core:2,workshop-make-a-clock-for-jobs,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,docs/workshop-make-a-clock-for-jobs-audit.md
+SF-Resource:outcome:cs-core:2,workshop-make-a-clock-for-jobs,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,docs/workshop-make-a-clock-for-jobs-audit.md
+SF-Resource:outcome:cs-core:3,workshop-make-a-clock-for-jobs,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,docs/workshop-make-a-clock-for-jobs-audit.md

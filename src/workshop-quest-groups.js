@@ -42,9 +42,10 @@ const groups=[
  {id:'inclusive-languages',title:"いろいろな人が使える言葉を作る",quests:['workshop-languages-and-reading-tools','workshop-readable-structure-and-formats','workshop-names-and-roles','workshop-letters-in-shared-records']},
  {id:'computer-building-blocks',title:"計算機の部品と仕事をつなぐ",quests:['workshop-parts-of-a-computer','workshop-sum-and-carry-gates','workshop-layers-of-a-tool','workshop-requests-across-a-bridge','workshop-trace-the-ledger-failure','workshop-overlapping-workbench-steps','workshop-more-hands-more-panels']},
  {id:'clock-state-and-work',title:"信号と状態から計算の動きを調べる",quests:['workshop-signals-and-marks','workshop-a-clock-to-keep-bits','workshop-gate-through-one-shift','workshop-one-state-from-many-trails','workshop-machines-keeping-their-place','workshop-count-the-same-panels','workshop-four-orders-at-the-counters']},
- {id:'shared-workshop-resources',title:"限られた道具と時間を分ける",quests:['workshop-give-each-job-enough']},
+ {id:'shared-workshop-resources',title:"限られた道具と時間を分ける",quests:['workshop-give-each-job-enough','workshop-make-a-clock-for-jobs']},
 ];
 const prerequisites={
+ 'workshop-make-a-clock-for-jobs':["workshop-give-each-job-enough"],
  'workshop-give-each-job-enough':["workshop-four-orders-at-the-counters"],
  'workshop-four-orders-at-the-counters':["workshop-count-the-same-panels"],
  'workshop-count-the-same-panels':["workshop-machines-keeping-their-place"],

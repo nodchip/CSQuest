@@ -2049,3 +2049,6 @@ SF-Foundations:学習成果:CS Core:10,workshop-count-the-same-panels,検証済�
 SF-Foundations:トピック:CS Core:10,workshop-four-orders-at-the-counters,検証済み,一つの受付の一人、複数受付の一人ずつ・複数ずつ、待つ依頼の並行、受付から返事までの段階のパイプラインを比較する。,docs/workshop-four-orders-at-the-counters-audit.md,tests/workshop-four-orders-at-the-counters.test.js,実装時の教材照合
 SF-Resource:トピック:CS Core:1,workshop-give-each-job-enough,検証済み,四資源を、期間ごとに再割当てする量と占有する領域に分け、四要求について容量制約を比べる。,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,実装時の教材照合
 SF-Resource:学習成果:CS Core:1,workshop-give-each-job-enough,検証済み,仕事に必要な資源を関連づけ、空きが不足する場合に待機や作業量の変更を選び、保存ファイルの占有が残ることを説明する。,docs/workshop-give-each-job-enough-audit.md,tests/workshop-give-each-job-enough.test.js,実装時の教材照合
+SF-Resource:トピック:CS Core:2,workshop-make-a-clock-for-jobs,検証済み,先着順と時間片で回す方式を実行し、固定優先度、待ち時間での順位変更、実行中の仕事の中断を比較する。,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,実装時の教材照合
+SF-Resource:学習成果:CS Core:2,workshop-make-a-clock-for-jobs,検証済み,四方式の規則がどの仕事を次に選ぶか、および未完了で中断した仕事をどうするか説明を選ぶ。,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,実装時の教材照合
+SF-Resource:学習成果:CS Core:3,workshop-make-a-clock-for-jobs,検証済み,待ち列を使う時間片の規則をカードで組み、同じ負荷に対する最初の実行、仕事の終了、全体の終了の時刻を実際のモデルで照合する。,docs/workshop-make-a-clock-for-jobs-audit.md,tests/workshop-make-a-clock-for-jobs.test.js,実装時の教材照合

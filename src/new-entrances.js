@@ -1,3 +1,4 @@
+import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
@@ -5745,6 +5746,16 @@ export const newEntrances={
    {...scenario("最初の依頼は、このままの量で始められますか？",workshopGiveEachJobEnoughTrials.attempts.choices,[workshopGiveEachJobEnoughTrials.attempts.answer],"もう使っている量を要求に足し、それぞれの上限と比較します。"),operationTrial:"fpl-workshop-give-each-job-enough-attempts"},
    {...scenario("主記憶や通信帯域が足りないとき、どう仕事を進めますか？",workshopGiveEachJobEnoughTrials.schedules.choices,[workshopGiveEachJobEnoughTrials.schedules.answer],"保存と送信、途中の記録には別々の限りがあります。"),operationTrial:"fpl-workshop-give-each-job-enough-schedules"},
    {...scenario("台帳の計算が終わった後で、再び使える資源はどれですか？",workshopGiveEachJobEnoughTrials.release.choices,[workshopGiveEachJobEnoughTrials.release.answer],"作業中だけ使う値と、完成後も残す台帳を分けます。"),operationTrial:"fpl-workshop-give-each-job-enough-release"},
+  ]},
+ 'workshop-make-a-clock-for-jobs':{region:'workshop',title:"三つの仕事に、工房の動力を渡す順を決める",goal:"先着順、時間を分ける順、優先度や中断のある順を組んで比べよう。",person:'lira',
+  endingAlt:"工房の係が依頼の順番札と砂時計を確認し、小さな依頼へ順を渡す。",
+  intro:"一つの炉に、大きさの違う三つの仕事が届きます。届いた順に最後まで進める方法と、一拍ずつ順を渡す方法を組みます。その後で急ぎの知らせが続く場合も試し、急ぐ仕事と待ち続ける仕事の両方を考えてください。",
+  lesson:"スケジューラーは、限りのあるCPUなどを次に使う仕事を決めます。先着順は先の仕事を終えるまで続けます。ラウンドロビンは一定時間で交代して順を回します。優先度を使う場合は、待っている仕事を選び直す方法や、動いている処理を中断して先に別の処理を行う方式があります。",
+  scenarios:[
+   {...scenario("A、B、Cが同時にこの順で並んだ場合、先着順でCをいつ始めますか？",workshopMakeAClockForJobsTrials.queue.choices,[workshopMakeAClockForJobsTrials.queue.answer],"先の二つの仕事が終わる時刻を見ます。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-queue"},
+   {...sequence("一拍ずつ順を渡すには、待ち行列をどう動かしますか？",workshopMakeAClockForJobsTrials.build.choices,workshopMakeAClockForJobsTrials.build.answer,"終わっていない仕事だけ列に戻します。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-build"},
+   {...scenario("急ぎの知らせがずっと来る場合、待っている修理にも順を渡すには？",workshopMakeAClockForJobsTrials.urgency.choices,[workshopMakeAClockForJobsTrials.urgency.answer],"同じ優先度のままの場合と、待った時間で変える場合を見ます。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-urgency"},
+   {...scenario("長い仕事の途中で急ぎの知らせが来ました。中断するとどう変わりますか？",workshopMakeAClockForJobsTrials.interruption.choices,[workshopMakeAClockForJobsTrials.interruption.answer],"急ぎと全体が終わる時刻は別々に比べます。"),operationTrial:"fpl-workshop-make-a-clock-for-jobs-interruption"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {workshopMakeAClockForJobsTrials} from "./workshop-make-a-clock-for-jobs.js";
 import {workshopGiveEachJobEnoughTrials} from "./workshop-give-each-job-enough.js";
 import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
@@ -5216,6 +5217,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-a-clock-for-jobs-queue":{button:'workshop-make-a-clock-for-jobs-trial',label:"先着順でA、B、Cを進める",success:"短い仕事が待つ理由を確認しました。",run:workshopMakeAClockForJobsTrials.queue.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-clock-for-jobs-build":{button:'workshop-make-a-clock-for-jobs-trial',label:"先頭を取る、進める、戻す規則を並べる",success:"交代する規則を組んで終了時刻を比べました。",run:workshopMakeAClockForJobsTrials.build.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-clock-for-jobs-urgency":{button:'workshop-make-a-clock-for-jobs-trial',label:"修理の優先度を変えて選ぶ",success:"古い仕事も進められる規則を試しました。",run:workshopMakeAClockForJobsTrials.urgency.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-a-clock-for-jobs-interruption":{button:'workshop-make-a-clock-for-jobs-trial',label:"中断する方式と続ける方式を実行する",success:"切り替えの時間と仕事の終了を比べました。",run:workshopMakeAClockForJobsTrials.interruption.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-job-enough-resources":{button:'workshop-give-each-job-enough-trial',label:"四つの資源を使い方で分ける",success:"仕事に必要な容量と時間を区別しました。",run:workshopGiveEachJobEnoughTrials.resources.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-job-enough-attempts":{button:'workshop-give-each-job-enough-trial',label:"使用中の量を足して上限を確かめる",success:"開始を妨げる資源が分かりました。",run:workshopGiveEachJobEnoughTrials.attempts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-job-enough-schedules":{button:'workshop-give-each-job-enough-trial',label:"足りない資源に合わせて割当てを変える",success:"仕事に合う進め方を見つけました。",run:workshopGiveEachJobEnoughTrials.schedules.run,draw:drawNoticeLogicTable},
