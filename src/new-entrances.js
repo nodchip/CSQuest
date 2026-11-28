@@ -1,3 +1,4 @@
+import {userStoryOrUseCaseTradeoff} from "./workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case.js";
 import {functionalFerryPassRequirements} from "./workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement.js";
 import {modernIdeFacilitiesForReservationWork} from "./workshop-inspect-a-running-reservation-and-retest-after-an-ide-refactor.js";
 import {integrateRequirementsDiagramsAndTools} from "./workshop-link-a-requirement-a-design-diagram-and-a-test-result.js";
@@ -12870,6 +12871,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("旅人の話を、通常と満員で確認できる用件にどう整理しますか？",functionalFerryPassRequirements.observe.choices,[functionalFerryPassRequirements.observe.answer],"機能を伝える記録"),operationTrial:"fpl-workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement-observe"},
    {...scenario("実装した動作と、満たす約束をどう照合しますか？",functionalFerryPassRequirements.review.choices,[functionalFerryPassRequirements.review.answer],"設計と実装への引継ぎ"),operationTrial:"fpl-workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement-review"},
+  ]},
+ 'workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case':{region:'workshop',title:"短い利用者物語と、手順を詳しく記す利用場面を使い分けよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"渡し舟の受付について、最初の相談と実装に渡す段階で、どの資料が役立つか比べます。",
+  intro:"渡し舟の受付について、最初の相談と実装に渡す段階で、どの資料が役立つか比べます。",
+  lesson:"利用者物語は立場、望むこと、理由を簡潔に共有します。ユースケースは利用者と道具のやりとり、始めと終わり、通常と例外を詳しく示せます。決めたいことに合う書き方を用い、条件と検査を補います。",
+  scenarios:[
+   {...scenario("最初の相談と詳しい要件を引き継ぐ場合に、どの書き方を使いますか？",userStoryOrUseCaseTradeoff.observe.choices,[userStoryOrUseCaseTradeoff.observe.answer],"二つの書き方"),operationTrial:"fpl-workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case-observe"},
+   {...scenario("満員から代わりの便を選ぶとき、何を具体的に記しますか？",userStoryOrUseCaseTradeoff.review.choices,[userStoryOrUseCaseTradeoff.review.answer],"満員後の例外を記す必要がある場面"),operationTrial:"fpl-workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

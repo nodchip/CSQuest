@@ -2947,7 +2947,7 @@ SE-Reliability:学習成果:Non-core:6,SE,SE-Reliability,学習成果,Non-core,6
 SE-Reliability:学習成果:Non-core:7,SE,SE-Reliability,学習成果,Non-core,7,単一障害点の特定,部分,238で共通配電盤と別経路を比較。実システムは未評価。,coverage-se-reliability.md,32,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:1a,SE,SE-Requirements,トピック,KA Core,1a,機能要件を文書化・構造化,検証済み,立場と目的、条件、正常・例外、期待結果を選ぶ,coverage-se-requirements.md,11,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:1b,SE,SE-Requirements,トピック,KA Core,1b,記述方法による設計・実装への支援,検証済み,要件F-1/F-2の実装の担当・受入試験を結ぶ,coverage-se-requirements.md,12,原典照合結果は監査記録参照
-SE-Requirements:トピック:KA Core:1c,SE,SE-Requirements,トピック,KA Core,1c,特定の記述方法の長所・短所,未照合,関連依頼との対応は未確認。,coverage-se-requirements.md,13,原典照合結果は監査記録参照
+SE-Requirements:トピック:KA Core:1c,SE,SE-Requirements,トピック,KA Core,1c,特定の記述方法の長所・短所,検証済み,目的の会話、前提・例外の明示、変更の費用を比較,coverage-se-requirements.md,13,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:2,SE,SE-Requirements,トピック,KA Core,2,整合性・妥当性・完全性・実現可能性,部分,87で曖昧な速度と閲覧範囲の食い違いを扱う。一般の検証は未評価。,coverage-se-requirements.md,14,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:3a,SE,SE-Requirements,トピック,KA Core,3a,利用者・管理者等の要件源,部分,87で４人の架空の発言を読む。実際の関係者調査は未評価。,coverage-se-requirements.md,15,原典照合結果は監査記録参照
 SE-Requirements:トピック:KA Core:3b,SE,SE-Requirements,トピック,KA Core,3b,質問紙・面接・行動分析等の収集方法,部分,188で面接・現場観察・試用を選択。実際の収集と質問紙は未評価。,coverage-se-requirements.md,16,原典照合結果は監査記録参照
@@ -2960,7 +2960,7 @@ SE-Requirements:トピック:Non-core:9a,SE,SE-Requirements,トピック,Non-cor
 SE-Requirements:トピック:Non-core:9b,SE,SE-Requirements,トピック,Non-core,9b,見積りと実時間の比較,部分,1072で架空の実績と見積りの人日・完了日を比較。実測や複数の実案件は未評価。,coverage-se-requirements.md,23,原典照合結果は監査記録参照
 SE-Requirements:トピック:Non-core:9c,SE,SE-Requirements,トピック,Non-core,9c,見積りの難しさと経験,部分,1072で３値と固定実績との差、幅と前提の見直しを扱う。経験に基づく実際の見積り改善は未評価。,coverage-se-requirements.md,24,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:1,SE,SE-Requirements,学習成果,KA Core,1,要件収集方法を複数観点で比較,部分,188で面接・現場観察・試用と限界を比較。実調査や一般の方法比較は未評価。,coverage-se-requirements.md,30,原典照合結果は監査記録参照
-SE-Requirements:学習成果:KA Core:2,SE,SE-Requirements,学習成果,KA Core,2,機能要件を捉える２方法と適用場面を区別,部分,188で知りたいことに応じた調査方法を選択。要件記述方法の体系的比較は未評価。,coverage-se-requirements.md,31,原典照合結果は監査記録参照
+SE-Requirements:学習成果:KA Core:2,SE,SE-Requirements,学習成果,KA Core,2,機能要件を捉える２方法と適用場面を区別,ゲーム内の代替評価を検証済み,短い利用者物語と詳しいユースケースを選ぶ場面を判断,coverage-se-requirements.md,31,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:3,SE,SE-Requirements,学習成果,KA Core,3,要件から必要・許可・禁止の振る舞いを識別,部分,87で固定された必要・禁止・未規定を分類。一般の仕様の解釈は未評価。,coverage-se-requirements.md,32,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:4,SE,SE-Requirements,学習成果,KA Core,4,単純なシステムの要件を収集,部分,87で４人の架空の発言を分類。実際の収集と合意形成は未評価。,coverage-se-requirements.md,33,原典照合結果は監査記録参照
 SE-Requirements:学習成果:KA Core:5,SE,SE-Requirements,学習成果,KA Core,5,新要件による変更箇所を特定,部分,681で固定の上限変更と不一致を確認。一般の変更影響は未評価。,coverage-se-requirements.md,34,原典照合結果は監査記録参照
