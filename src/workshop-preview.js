@@ -1,3 +1,4 @@
+import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
 import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
 import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
@@ -5574,6 +5575,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-select":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"この値は試す候補の優先度です。回数の少ない候補には大きめの加点があります。",run:festivalMctsCases.select.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-rollout":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"模擬対戦の値は、その試行で通った経路に戻します。",run:festivalMctsCases.rollout.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-move":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"木を広げるときは探索のために未確認の手を試し、最後は決めた基準で判断します。",run:festivalMctsCases.move.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-encode":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"四つの灯りの順が保たれ、どの灯りが合ったかを比較できます。",run:geneticLanternPatternCases.encode.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-evolve":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"組み合わせ方で値が変わり、各候補をもう一度評価する必要があります。",run:geneticLanternPatternCases.evolve.run,draw:drawNoticeLogicTable},
  "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-select":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"離散の候補を扱うか、連続で変化の向きを使えるかを確かめます。",run:geneticLanternPatternCases.select.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
 import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
 import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
@@ -9520,6 +9521,15 @@ export const newEntrances={
    {...scenario("四つの灯りを、ほしい並びへの近さでどう評価しますか？",geneticLanternPatternCases.encode.choices,[geneticLanternPatternCases.encode.answer],"四個の灯りを、明るい1と暗い0にする"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-encode"},
    {...scenario("交叉や変異でできた並びのうち、何を確かめて次の候補に残しますか？",geneticLanternPatternCases.evolve.choices,[geneticLanternPatternCases.evolve.answer],"二枚を中央で切って入れ替え、必要なら一か所の値を変える"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-evolve"},
    {...scenario("全列挙、遺伝的な探索、勾配による更新を、どういう問題に使いますか？",geneticLanternPatternCases.select.choices,[geneticLanternPatternCases.select.answer],"別の探索と、かけた仕事を比べる"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-select"},
+  ]},
+ 'workshop-use-another-practice-game-before-picking-the-festival-move':{region:'workshop',title:"模擬対戦を増やし、広げる枝と本番の手を分けられました",goal:"次の模擬対戦で使う枝を選び、勝敗を通った経路に戻し、本番の手を決める条件を選びましょう。",person:'lira',
+  endingAlt:"祭りの盤を囲む人たちが、駒と別の机で試した手を見ながら次の手を考えています。",
+  intro:"祭りの盤の全ての手を最後まで調べる時間がありません。よく勝つ手と、まだ少ししか試せていない手を比べ、短い模擬対戦を重ねます。",
+  lesson:"モンテカルロ木探索は、調べる枝の選択、まだない手の追加、模擬対戦、その結果の更新を繰り返します。まだ情報が少ない枝も試し、最後は決めた基準で本番の手を選びます。",
+  scenarios:[
+   {...scenario("平均での成績と試行回数を合わせると、次に調べる手はどれですか？",festivalMctsCases.select.choices,[festivalMctsCases.select.answer],"祭りの盤で、次に試す手を決める。親は20回訪れた"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-select"},
+   {...scenario("Bから新しい手を広げて勝った記録を、どこへ戻しますか？",festivalMctsCases.rollout.choices,[festivalMctsCases.rollout.answer],"Bの先でまだ記録していない手を一つ加える"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-rollout"},
+   {...scenario("調べる時間が終わったら、次に試す手の評価と本番の手をどう区別しますか？",festivalMctsCases.move.choices,[festivalMctsCases.move.answer],"使える時間に達し、本番の手を選ぶ"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-move"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

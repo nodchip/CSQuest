@@ -437,7 +437,7 @@ AI-Search:トピック:Non-core:16,AI,AI-Search,トピック,Non-core,16,偶然�
 AI-Search:トピック:Non-core:17,AI,AI-Search,トピック,Non-core,17,確率的探索,部分,依頼373・374の固定例。一般の設計や他の手法は未評価。,coverage-ai-search.md,52,原典照合結果は監査記録参照・親子重複候補
 AI-Search:トピック:Non-core:17a,AI,AI-Search,トピック,Non-core,17a,焼きなまし,検証済み,悪化の幅と温度から受理確率を比較し、局所最小から移る固定例を操作する。,coverage-ai-search.md,53,原典照合結果は監査記録参照
 AI-Search:トピック:Non-core:17b,AI,AI-Search,トピック,Non-core,17b,遺伝的アルゴリズム,検証済み,四ビットの表現と適応度を選び、選択、交叉、変異、評価を固定の一世代で確かめる。,coverage-ai-search.md,54,原典照合結果は監査記録参照
-AI-Search:トピック:Non-core:17c,AI,AI-Search,トピック,Non-core,17c,モンテカルロ木探索,部分,依頼45で石取りの UCT による選択、展開、模擬対戦、結果の集計を操作。固定ルール・乱数列の小規模例で一般の対戦や最適性は未評価。,coverage-ai-search.md,55,原典照合結果は監査記録参照
+AI-Search:トピック:Non-core:17c,AI,AI-Search,トピック,Non-core,17c,モンテカルロ木探索,検証済み,選択、展開、模擬対戦、経路への結果の更新を行い、少ない試行を調べる点と最終の手の基準を区別する。,coverage-ai-search.md,55,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:1,AI,AI-Search,学習成果,明示なし,1,パズルの状態空間を設計,ゲーム内の代替評価を検証済み,三容器の容量と量を用いて状態、目標、操作、後続の生成を部品として選ぶ。,coverage-ai-search.md,63,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:2,AI,AI-Search,学習成果,明示なし,2,非ヒューリスティック探索を選び実装、計算量を評価,ゲーム内の代替評価を検証済み,同じ地図で待機列の順と重複を決める部品を選び、回数・領域を理論と固定例から判断する。,coverage-ai-search.md,64,原典照合結果は監査記録参照
 AI-Search:学習成果:明示なし:3,AI,AI-Search,学習成果,明示なし,3,見積もりを設計し探索を選び実装,ゲーム内の代替評価を検証済み,四方向の経路から見積もりの部品を作り、gとhに基づく順序を選ぶ。,coverage-ai-search.md,65,原典照合結果は監査記録参照
