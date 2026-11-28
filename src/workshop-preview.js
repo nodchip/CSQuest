@@ -1,3 +1,4 @@
+import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
 import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
 import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
@@ -5626,6 +5627,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-carry-a-fading-record-of-earlier-words-memory":{button:'workshop-carry-a-fading-record-of-earlier-words-trial',label:"この判断を試す",success:"前の記憶の半分と現在の入力を足すと、過去の違いが少し残ります。",run:RecurrentNoticeTrace.memory.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-carry-a-fading-record-of-earlier-words-order":{button:'workshop-carry-a-fading-record-of-earlier-words-trial',label:"この判断を試す",success:"順番に状態を更新するので、順序が残ります。",run:RecurrentNoticeTrace.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-carry-a-fading-record-of-earlier-words-decay":{button:'workshop-carry-a-fading-record-of-earlier-words-trial',label:"この判断を試す",success:"この線形の例では連鎖律で倍率を４回掛けます。初期の区間ほど勾配が小さくなります。",run:RecurrentNoticeTrace.decay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-fit":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"試験用の札から特徴の規則を学ぶと、試験の情報が訓練に入ります。四枚で決めた同じ変換を試験にも使います。",run:TrainedNoticeNeighbors.fit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-neighbors":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"最近傍の分類器は固定した特徴で最も近い手本のラベルを返します。E の同点はどちらも水路です。",run:TrainedNoticeNeighbors.neighbors.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-limits":{button:'workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-trial',label:"この判断を試す",success:"単語の袋は回数を残して順序を捨てます。意味を区別したい場合は、語の並びや構造を表す特徴と別の試験が必要です。",run:TrainedNoticeNeighbors.limits.run,draw:drawNoticeLogicTable},

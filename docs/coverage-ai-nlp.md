@@ -28,7 +28,7 @@
 | 11 | Non-core | 文章の分類・カテゴリ化 | 部分 | 1144で固定手本による分類を操作。実文書や一般化は未評価。 |
 | 11a | Non-core | 単語の袋による分類 | 検証済み | 回数の特徴で最近傍分類を行い、語順を失う効果を判定 |
 | 12 | Non-core | 自然言語処理の深層学習 | 部分 | 459・901・1158で固定ベクトルや状態を比較。実言語での学習や一般化は未評価。 |
-| 12a | Non-core | RNN | 部分 | 901で架空の３合図の再帰状態を比較し、902で１つの共有重みの時間方向の逆伝播を操作。実言語の埋め込み、次語予測と一般の訓練は未評価。 |
+| 12a | Non-core | RNN | 検証済み | 状態の再帰更新、入力順、遠い時点への勾配を比較 |
 | 12b | Non-core | Transformer | 部分 | 459で attention の重み付き和の固定例。Transformer 全体や学習は未評価。 |
 | 12c | Non-core | 複数モダリティの埋込み | 部分 | 1158で文章・画像の固定ベクトルの類似度と候補集合を比較。実モデルの学習・認識や一般化は未評価。 |
 | 12d | Non-core | 生成言語モデル | 部分 | 457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。 |
@@ -77,3 +77,5 @@
 操作、検証、評価の範囲は[訳文が門番に正しい指示を届けるか確かめた](workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high-audit.md)を参照。
 
 操作、検証、評価の範囲は[手本から知らせを係に分ける仕組みを作った](workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-audit.md)を参照。
+
+操作、検証、評価の範囲は[伝言の前の言葉を記憶しながら読んだ](workshop-carry-a-fading-record-of-earlier-words-audit.md)を参照。

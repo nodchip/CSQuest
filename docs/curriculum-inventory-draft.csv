@@ -301,7 +301,7 @@ AI-NLP:トピック:Non-core:10,AI,AI-NLP,トピック,Non-core,10,機械翻訳,
 AI-NLP:トピック:Non-core:11,AI,AI-NLP,トピック,Non-core,11,文章の分類・カテゴリ化,部分,1144で固定手本による分類を操作。実文書や一般化は未評価。,coverage-ai-nlp.md,28,原典照合結果は監査記録参照・親子重複候補
 AI-NLP:トピック:Non-core:11a,AI,AI-NLP,トピック,Non-core,11a,単語の袋による分類,検証済み,回数の特徴で最近傍分類を行い、語順を失う効果を判定,coverage-ai-nlp.md,29,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12,AI,AI-NLP,トピック,Non-core,12,自然言語処理の深層学習,部分,459・901・1158で固定ベクトルや状態を比較。実言語での学習や一般化は未評価。,coverage-ai-nlp.md,30,原典照合結果は監査記録参照・親子重複候補
-AI-NLP:トピック:Non-core:12a,AI,AI-NLP,トピック,Non-core,12a,RNN,部分,901で架空の３合図の再帰状態を比較し、902で１つの共有重みの時間方向の逆伝播を操作。実言語の埋め込み、次語予測と一般の訓練は未評価。,coverage-ai-nlp.md,31,原典照合結果は監査記録参照
+AI-NLP:トピック:Non-core:12a,AI,AI-NLP,トピック,Non-core,12a,RNN,検証済み,状態の再帰更新、入力順、遠い時点への勾配を比較,coverage-ai-nlp.md,31,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12b,AI,AI-NLP,トピック,Non-core,12b,Transformer,部分,459で attention の重み付き和の固定例。Transformer 全体や学習は未評価。,coverage-ai-nlp.md,32,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12c,AI,AI-NLP,トピック,Non-core,12c,複数モダリティの埋込み,部分,1158で文章・画像の固定ベクトルの類似度と候補集合を比較。実モデルの学習・認識や一般化は未評価。,coverage-ai-nlp.md,33,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:12d,AI,AI-NLP,トピック,Non-core,12d,生成言語モデル,部分,457で架空の生成文章と根拠照合を比較。モデルの訓練・一般の挙動は未評価。,coverage-ai-nlp.md,34,原典照合結果は監査記録参照

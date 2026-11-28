@@ -1,3 +1,4 @@
+import {RecurrentNoticeTrace} from "./workshop-carry-a-fading-record-of-earlier-words.js";
 import {TrainedNoticeNeighbors} from "./workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones.js";
 import {GateTranslationComparison} from "./workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high.js";
 import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
@@ -10045,6 +10046,15 @@ export const newEntrances={
    {...scenario("語の重みをどの資料から作りますか？",TrainedNoticeNeighbors.fit.choices,[TrainedNoticeNeighbors.fit.answer],"四枚だけを手本にする"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-fit"},
    {...scenario("新しい二枚はどちらの係に分けますか？",TrainedNoticeNeighbors.neighbors.choices,[TrainedNoticeNeighbors.neighbors.answer],"各手本との差を二乗して足す"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-neighbors"},
    {...scenario("語の順番が違う二枚は見分けられますか？",TrainedNoticeNeighbors.limits.choices,[TrainedNoticeNeighbors.limits.answer],"同じ単語が違う順に並ぶ場合"),operationTrial:"fpl-workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones-limits"},
+  ]},
+ 'workshop-carry-a-fading-record-of-earlier-words':{region:'workshop',title:"伝言の前の言葉を記憶しながら読んだ",goal:"並びを変えたときの状態と、遠い語が学習に伝わる強さを調べてください。",person:'lira',
+  endingAlt:"前の語の印が薄れながら残る、紙の帯を通す書庫のからくり",
+  intro:"書庫のからくりが、一語ずつ読みながら前の語の印を少し残します。",
+  lesson:"再帰型ニューラルネットワークは前の状態と今の入力から次の状態を作ります。離れた語の影響や、学習でそこまで戻る勾配が弱まることがあります。",
+  scenarios:[
+   {...scenario("末尾が同じ二枚の記憶はどうなりますか？",RecurrentNoticeTrace.memory.choices,[RecurrentNoticeTrace.memory.answer],"最初の記憶を 0 にして一語ずつ読む"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-memory"},
+   {...scenario("同じ札の順を変えるとどうなりますか？",RecurrentNoticeTrace.order.choices,[RecurrentNoticeTrace.order.answer],"順序の異なる札"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-order"},
+   {...scenario("４回前の状態のわずかな違いはどれだけ伝わりますか？",RecurrentNoticeTrace.decay.choices,[RecurrentNoticeTrace.decay.answer],"学習の信号がさかのぼる距離"),operationTrial:"fpl-workshop-carry-a-fading-record-of-earlier-words-decay"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
