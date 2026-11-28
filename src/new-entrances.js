@@ -1,3 +1,4 @@
+import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
 import {portableAlarmApplicationDesign} from "./workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js";
 import {embeddedFormalDeadlineVerification} from "./workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample.js";
@@ -14954,6 +14955,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("1967〜68年の Brown Box の試作と後の機器で、何が変わりますか？",gamePlatformEvolution.observe.choices,[gamePlatformEvolution.observe.answer],"遊ぶ装置の変化"),operationTrial:"fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-observe"},
    {...scenario("今の小さな装置にも同じ遊びを持っていくときに、どんな条件が変わりますか？",gamePlatformEvolution.review.choices,[gamePlatformEvolution.review.answer],"計算と接続の条件"),operationTrial:"fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-review"},
+  ]},
+ 'workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets':{region:'workshop',title:"一つの遊びを、持ち歩く端末と広い画面でどう動かすか決めよう",goal:"遊ぶ場所と入力、処理と記憶、電力や通信を比べます。",person:'lira',
+  endingAlt:"工房の遊びは、持ち歩く板、机の画面、離れた機械から受ける映像などで動かせます。どの場所にも容量や通信の条件があります。",
+  intro:"工房の遊びは、持ち歩く板、机の画面、離れた機械から受ける映像などで動かせます。どの場所にも容量や通信の条件があります。",
+  lesson:"ゲームを届ける場所は、家庭用や携帯、ブラウザー、施設型や遠隔配信などに広がります。容量、CPU・GPU、通信、入力、電力や熱を、実際の構成ごとに確かめます。",
+  scenarios:[
+   {...scenario("持ち歩く板では描画用の予算は80MBですが、絵の素材と画面用のバッファの合計が100MBです。何を直しますか？",gamePlatformConstraints.observe.choices,[gamePlatformConstraints.observe.answer],"装置に合わせた予算"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe"},
+   {...scenario("ブラウザーで遊ぶ案と、遠くで動かした映像を受け取る案は、どこで同じですか？",gamePlatformConstraints.review.choices,[gamePlatformConstraints.review.answer],"描画する場所と通信"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

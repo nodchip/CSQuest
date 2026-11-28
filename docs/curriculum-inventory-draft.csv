@@ -3625,8 +3625,8 @@ SPD-Embedded:学習成果:KA Core:8,SPD,SPD-Embedded,学習成果,KA Core,8,リ�
 SPD-Embedded:学習成果:KA Core:9,SPD,SPD-Embedded,学習成果,KA Core,9,リアルタイムスケジューリングとスケジュール可能性の評価,ゲーム内の代替評価を検証済み,独立な二つの周期作業を20msまたは12ms進め、使用率と期限違反を評価,coverage-spd-embedded.md,52,原典照合結果は監査記録参照
 SPD-Embedded:学習成果:KA Core:10,SPD,SPD-Embedded,学習成果,KA Core,10,時間制約・性質の形式仕様と検証の評価,ゲーム内の代替評価を検証済み,"Z3で合計８を超える条件の解(3,4,3)と、計算上限２で解なしを確認し、含めた前提を選ぶ",coverage-spd-embedded.md,53,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:1a,SPD,SPD-Game,トピック,KA Core,1a,ゲームプラットフォームの発展,検証済み,テレビの初期の試作、CPU/GPUと持ち歩く道具、ネットや没入空間・機器の機能の共有を歴史の例から比較,coverage-spd-game.md,9,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:1b,SPD,SPD-Game,トピック,KA Core,1b,代表的なゲームプラットフォーム,部分,117で携帯・据置・ブラウザー向けの架空の提供方法を比較。実製品や配信方式全般は未評価。,coverage-spd-game.md,10,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:1c,SPD,SPD-Game,トピック,KA Core,1c,プラットフォームの特性・制約,部分,117で通信・導入・操作の固定条件を比較。実機の性能、資源や一般の制約は未評価。,coverage-spd-game.md,11,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:1b,SPD,SPD-Game,トピック,KA Core,1b,代表的なゲームプラットフォーム,検証済み,PC・家庭用・携帯・アーケード・テレビ・モバイル・HMD/施設型・Web・IoT・クラウド配信の役割を分類,coverage-spd-game.md,10,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:1c,SPD,SPD-Game,トピック,KA Core,1c,プラットフォームの特性・制約,検証済み,メモリや保存、CPU/GPU、帯域、電力・熱、入力と機器の違いを設計に対応,coverage-spd-game.md,11,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:1d,SPD,SPD-Game,トピック,KA Core,1d,センサー・コントローラー・駆動装置,部分,117で操作桿・傾きの入力と振動・画面の出力を４条件で比較。実機や多様な装置は未評価。,coverage-spd-game.md,12,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:1e,SPD,SPD-Game,トピック,KA Core,1e,eスポーツの環境,未照合,競技・配信・観客を含む内容の確認が必要。,coverage-spd-game.md,13,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:2a,SPD,SPD-Game,トピック,KA Core,2a,CPU・GPU の構成と並列性,部分,162・163 は SIMD・MIMD と専用機、872は SIMT 分岐の固定模型。ゲーム向け構成要素全般は未評価。,coverage-spd-game.md,14,原典照合結果は監査記録参照
@@ -3646,7 +3646,7 @@ SPD-Game:トピック:KA Core:5d,SPD,SPD-Game,トピック,KA Core,5d,遊び手�
 SPD-Game:トピック:KA Core:5e,SPD,SPD-Game,トピック,KA Core,5e,娯楽以外へのゲーム技術,未照合,教育等での活用の学習体験を確認する必要がある。,coverage-spd-game.md,28,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:1,SPD,SPD-Game,学習成果,KA Core,1,汎用 GPU アーキテクチャの特性,部分,872で４レーンの SIMT 分岐と再編成を模型化。実 GPU 全体の構成や性能は未評価。,coverage-spd-game.md,34,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:2,SPD,SPD-Game,学習成果,KA Core,2,即時方式の描画パイプライン,部分,869で描画順序・深さ判定・色書込みを操作。頂点処理や実 API を含む全工程は未評価。,coverage-spd-game.md,35,原典照合結果は監査記録参照
-SPD-Game:学習成果:KA Core:3,SPD,SPD-Game,学習成果,KA Core,3,指定プラットフォームの制約,未照合,具体的なプラットフォームでの評価が必要。,coverage-spd-game.md,36,原典照合結果は監査記録参照
+SPD-Game:学習成果:KA Core:3,SPD,SPD-Game,学習成果,KA Core,3,指定プラットフォームの制約,ゲーム内の代替評価を検証済み,架空の携帯と遠隔配信条件で、素材の容量、入力、通信、処理を選ぶ,coverage-spd-game.md,36,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:4,SPD,SPD-Game,学習成果,KA Core,4,eスポーツの大規模配信,未照合,配信全体の確認が必要。,coverage-spd-game.md,37,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:5,SPD,SPD-Game,学習成果,KA Core,5,数学関数を高性能なコードへ変換,未照合,実コードの記述・性能評価は対象外。代替体験の確認が必要。,coverage-spd-game.md,38,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:6,SPD,SPD-Game,学習成果,KA Core,6,描画 API で３Ｄモデルを描く,部分,871で固定立方体を実 WebGL で描き回転・深度を比較。プログラムやモデルの作成能力は直接評価しない。,coverage-spd-game.md,39,原典照合結果は監査記録参照
