@@ -1,3 +1,4 @@
+import {workshopChooseWhichCheckToPayForTrials} from "./workshop-choose-which-check-to-pay-for.js";
 import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
@@ -5943,6 +5944,16 @@ export const newEntrances={
    {...sequence("更新の手順をどう並べれば、止まった後に残りをそろえられますか？",workshopRecordBeforeMovingTheShelfTrials.journal.choices,workshopRecordBeforeMovingTheShelfTrials.journal.answer,"何をするかと、使うと決めた印を実物より先に残します。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-journal"},
    {...scenario("台帳の二つの値を変える処理を途中と確定後で止めると、何が残りましたか？",workshopRecordBeforeMovingTheShelfTrials.actual.choices,[workshopRecordBeforeMovingTheShelfTrials.actual.answer],"開き直しただけで読める値を二つ合わせて見ます。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-actual"},
    {...scenario("確定した更新と、以前の台帳を何で守りますか？",workshopRecordBeforeMovingTheShelfTrials.storage.choices,[workshopRecordBeforeMovingTheShelfTrials.storage.answer],"今回の記録でどこまで戻せるかを確かめます。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-storage"},
+  ]},
+ 'workshop-choose-which-check-to-pay-for':{region:'workshop',title:"確認の印を増やすと、記録と時間に何が加わるか",goal:"どこまで誤りに対応したいかに合わせ、追加のビットと処理時間を比べよう。",person:'lira',
+  endingAlt:"工房の仲間が、少ない確認印を使う装置と誤りを直す装置の手間を見比べる。",
+  intro:"工房の記録に誤りを見つけるための印を足します。印が少ない方式でも変化は見つかりますが、変わった場所を直せるとは限りません。印の多さ、処理の複雑さ、実際に測った時間を合わせて、使う方法を選んでください。",
+  lesson:"誤り検出・訂正の方式は、元のデータに加えるビット、仕組みの複雑さ、符号化・検出・訂正にかかる時間で比べられます。結果の読み直しや再送が可能かによっても選ぶ方式が変わります。時間は実装・入力・環境・誤りの出方によって変わります。",
+  scenarios:[
+   {...scenario("同じ4ビットを扱うなら、確認にどれだけ領域が増えますか？",workshopChooseWhichCheckToPayForTrials.space.choices,[workshopChooseWhichCheckToPayForTrials.space.answer],"合計から元の4ビットを除きます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-space"},
+   {...scenario("同じ誤りを調べるにも、三つの方式の処理はどう違いますか？",workshopChooseWhichCheckToPayForTrials.rules.choices,[workshopChooseWhichCheckToPayForTrials.rules.answer],"一つの確認、複数の組、変わった位置を使う処理を分けます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-rules"},
+   {...scenario("実際に測った記録から、検出と直す時間をどう比べますか？",workshopChooseWhichCheckToPayForTrials.measured.choices,[workshopChooseWhichCheckToPayForTrials.measured.answer],"一つの列を別の処理の時間として読まないようにします。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-measured"},
+   {...scenario("送り直せる場合と、受け手だけで直す場合は、何を重く見ますか？",workshopChooseWhichCheckToPayForTrials.choice.choices,[workshopChooseWhichCheckToPayForTrials.choice.answer],"必要な対応と、時間や領域を使える範囲を見ます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-choice"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1508,3 +1508,4 @@ SF-Reliability:outcome:cs-core:3,workshop-repair-the-altered-mark,docs/workshop-
 SF-Reliability:outcome:cs-core:4,workshop-repair-the-altered-mark,docs/workshop-repair-the-altered-mark-audit.md,tests/workshop-repair-the-altered-mark.test.js,docs/workshop-repair-the-altered-mark-audit.md
 SF-Reliability:topic:cs-core:3.c,workshop-keep-a-spare-ledger,docs/workshop-keep-a-spare-ledger-audit.md,tests/workshop-keep-a-spare-ledger.test.js,docs/workshop-keep-a-spare-ledger-audit.md
 SF-Reliability:topic:ka-core:4,workshop-record-before-moving-the-shelf,docs/workshop-record-before-moving-the-shelf-audit.md,tests/workshop-record-before-moving-the-shelf.test.js,docs/workshop-record-before-moving-the-shelf-audit.md
+SF-Reliability:outcome:ka-core:5,workshop-choose-which-check-to-pay-for,docs/workshop-choose-which-check-to-pay-for-audit.md,tests/workshop-choose-which-check-to-pay-for.test.js,docs/workshop-choose-which-check-to-pay-for-audit.md

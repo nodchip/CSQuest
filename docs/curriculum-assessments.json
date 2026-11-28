@@ -343,16 +343,18 @@
       }
     },
     "SF-Reliability:学習成果:KA Core:5": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "ゲーム内の代替評価を検証済み",
       "document": "docs/curriculum-assessment-sf-reliability-cost.md",
-      "row_sha256": "1a9f0b1d75ec02eb586acf9f77730260b5dac5dce1219a17bd2959a5e2501b27",
+      "row_sha256": "a76cd24cc64bf39c6b035847e5c83baebaeb11f2f1082df5c6591e227165b09d",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/crc-lab.js": "8665f5eb08f0a637643ae16ddad4761d965f824a1cd65b29e7337c56a3ac09a6",
         "src/secded.js": "12601d44d31374053b20175c7c4f7910ff0faf5cbdb51f916c9177558f5ce492",
         "tests/crc-lab.test.js": "2d68dbd187b7b4aca1053eddf4fe0fcca55b483a3439af5e88159f713661a50a",
-        "tests/secded.test.js": "fd27e9c6e54fffed5932352f9e1adcc00f115bebe0ff3ed54beb7638900b2b45"
+        "tests/secded.test.js": "fd27e9c6e54fffed5932352f9e1adcc00f115bebe0ff3ed54beb7638900b2b45",
+        "src/workshop-choose-which-check-to-pay-for.js": "9684f5988f407205ccdf7d11f0d1a00f2438e57115866f7d85e9339347827945",
+        "tests/workshop-choose-which-check-to-pay-for.test.js": "564b8b2ad798858bcde80a966a7ffd13b9f69925487dadcfd5ada4e4917066f9"
       }
     },
     "SF-Evaluation:トピック:KA Core:7": {

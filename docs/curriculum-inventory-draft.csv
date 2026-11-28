@@ -3544,7 +3544,7 @@ SF-Reliability:学習成果:CS Core:1,SF,SF-Reliability,学習成果,CS Core,1,�
 SF-Reliability:学習成果:CS Core:2,SF,SF-Reliability,学習成果,CS Core,2,検出・処理・復旧の違いと実現方法を説明,ゲーム内の代替評価を検証済み,確認がないことを検出し、処理として上限付き再試行を選び、重複を避ける記録と正しい終了による復旧を区別する。,coverage-sf-reliability.md,22,原典照合結果は監査記録参照
 SF-Reliability:学習成果:CS Core:3,SF,SF-Reliability,学習成果,CS Core,3,メモリ・記憶装置・ネットワークにおける誤り検査と訂正符号の役割を説明,ゲーム内の代替評価を検証済み,メモリの全体確認、通信の検出とその場の訂正、保存装置の一台分の復元をそれぞれ選ぶ。,coverage-sf-reliability.md,23,原典照合結果は監査記録参照
 SF-Reliability:学習成果:CS Core:4,SF,SF-Reliability,学習成果,CS Core,4,冗長情報を使う簡単な訂正手順を適用,ゲーム内の代替評価を検証済み,不一致の組の和から一ビットを戻し、確認を再度行う。残りの記録のXORから一枚を復元するモデルの結果も選ぶ。,coverage-sf-reliability.md,24,原典照合結果は監査記録参照
-SF-Reliability:学習成果:KA Core:5,SF,SF-Reliability,学習成果,KA Core,5,検出・訂正方式のデータ量、実装の複雑さ、符号化・検出・訂正に要する相対時間を比較,部分,依頼107で７ビットの CRC と８ビットの訂正符号の検査を比較し、固定実装の XOR 回数を数える。実時間や符号化・訂正の処理量、実装全体の複雑さは未評価。,coverage-sf-reliability.md,25,原典照合結果は監査記録参照
+SF-Reliability:学習成果:KA Core:5,SF,SF-Reliability,学習成果,KA Core,5,検出・訂正方式のデータ量、実装の複雑さ、符号化・検出・訂正に要する相対時間を比較,ゲーム内の代替評価を検証済み,4ビットに加わる領域、確認計算・訂正の実装、Node.jsでの段階別実測、送り直しができる条件を比較する。,coverage-sf-reliability.md,25,原典照合結果は監査記録参照
 SF-Resource:トピック:CS Core:1,SF,SF-Resource,トピック,CS Core,1,CPU、メモリ、記憶装置、帯域などの有限資源,検証済み,四資源を、期間ごとに再割当てする量と占有する領域に分け、四要求について容量制約を比べる。,coverage-sf-resource.md,9,原典照合結果は監査記録参照
 SF-Resource:トピック:CS Core:2,SF,SF-Resource,トピック,CS Core,2,先着・優先度・公平・中断などの割当方式,検証済み,先着順と時間片で回す方式を実行し、固定優先度、待ち時間での順位変更、実行中の仕事の中断を比較する。,coverage-sf-resource.md,10,原典照合結果は監査記録参照
 SF-Resource:トピック:KA Core:3,SF,SF-Resource,トピック,KA Core,3,一般的な方式の長所・短所,検証済み,先着、交代、優先度で待ちが変わる例を比較し、中断と再開の費用で方式の優劣が逆転する条件を扱う。,coverage-sf-resource.md,11,原典照合結果は監査記録参照
