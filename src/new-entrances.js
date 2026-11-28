@@ -1,3 +1,4 @@
+import {multisensoryExhibitAccess} from "./workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms.js";
 import {physicalAccessEquivalentTasks} from "./workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions.js";
 import {dispenserLinkAndReceipt} from "./workshop-build-a-network-plan-for-a-token-dispenser-and-handle-a-lost-confirmation.js";
 import {workshopIotLinkChoice} from "./workshop-connect-workshop-objects-by-the-link-that-fits-their-location.js";
@@ -11941,6 +11942,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("腕を高く伸ばさなくても、模型を操れるようにするには？",physicalAccessEquivalentTasks.reach.choices,[physicalAccessEquivalentTasks.reach.answer],"来場者が模型の橋を動かす三つの方法"),operationTrial:"fpl-workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions-reach"},
    {...scenario("新しい配置と入力を試すとき、何の記録を残しますか？",physicalAccessEquivalentTasks.evaluate.choices,[physicalAccessEquivalentTasks.evaluate.answer],"新しい橋の展示を試す"),operationTrial:"fpl-workshop-make-one-workshop-exhibit-operable-from-seated-or-standing-positions-evaluate"},
+  ]},
+ 'workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms':{region:'workshop',title:"展示の光や鐘の意味を、別の方法でも伝えよう",goal:"光と音の意味を別の形式にし、案内を読み終えてから次の操作へ進めるようにします。",person:'lira',
+  endingAlt:"文字の案内と、触って確かめられるしるしのある展示室",
+  intro:"展示の台は光と鐘で道を知らせます。小さな光が見づらい人や鐘の方向が分かりにくい人も、同じ作業を進められるようにします。",
+  lesson:"視覚や聴覚に制約がある人へ、知らせの意味とその場所、選べる操作を複数の方法で伝えます。色や音の代わりの文字、読み上げる名前や状態、字幕、必要に応じた触れられる目印を用意し、読む時刻と次の操作まで実際に確かめます。",
+  scenarios:[
+   {...scenario("次へ行ける合図と、右側の案内、人の声をどう伝えますか？",multisensoryExhibitAccess.cue.choices,[multisensoryExhibitAccess.cue.answer],"展示が三つの状態を光や音で知らせる"),operationTrial:"fpl-workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms-cue"},
+   {...scenario("違う方法で表示を確かめる人が、同じ操作に進めるか何を試しますか？",multisensoryExhibitAccess.test.choices,[multisensoryExhibitAccess.test.answer],"展示が切り替わっても次の操作が分かるか点検する"),operationTrial:"fpl-workshop-make-the-exhibits-light-and-sound-cues-available-in-other-forms-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1831,7 +1831,7 @@ GIT-Rendering:学習成果:KA Core:12,GIT,GIT-Rendering,学習成果,KA Core,12,
 GIT-Rendering:学習成果:KA Core:13,GIT,GIT-Rendering,学習成果,KA Core,13,描画手法を比較,ゲーム内の代替評価を検証済み,ラスタ化、交点からの描画、経路標本化で表せるものと計算の特徴を比較,coverage-git-rendering.md,46,原典照合結果は監査記録参照
 GIT-Rendering:学習成果:KA Core:14,GIT,GIT-Rendering,学習成果,KA Core,14,カメラ変換とモデル変換を比較,ゲーム内の代替評価を検証済み,代替評価。模型ひとつとカメラを別々に動かし、二つの像のどこが変わるか判断する。自由な比較は評価外。,coverage-git-rendering.md,47,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:1a,GIT,GIT-SEP,トピック,KA Core,1a,運動に制約がある人のアクセス,検証済み,着座と到達範囲、代替の入力、停止を同じ作業と結果で評価する,coverage-git-sep.md,9,原典照合結果は監査記録参照
-GIT-SEP:トピック:KA Core:1b,GIT,GIT-SEP,トピック,KA Core,1b,視覚・聴覚に制約がある人のアクセス,部分,22・117・350で文字、字幕、読み上げ名の固定例。多様な利用者による実評価は未対応。,coverage-git-sep.md,10,原典照合結果は監査記録参照
+GIT-SEP:トピック:KA Core:1b,GIT,GIT-SEP,トピック,KA Core,1b,視覚・聴覚に制約がある人のアクセス,検証済み,光・空間音・話し声を意味や方向の分かる代替に結び付け、順序と時間を評価する,coverage-git-sep.md,10,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2a,GIT,GIT-SEP,トピック,KA Core,2a,室内・身体・カメラ等の私的データ取得,部分,352で室内の位置と私物の取得範囲を比較。実スキャンや身体寸法は未評価。,coverage-git-sep.md,11,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2b,GIT,GIT-SEP,トピック,KA Core,2b,没入時に目をそらしにくい問題,未照合,対応例を要照合。,coverage-git-sep.md,12,原典照合結果は監査記録参照
 GIT-SEP:トピック:KA Core:2c,GIT,GIT-SEP,トピック,KA Core,2c,没入時の本人・周囲の危険,未照合,対応例を要照合。,coverage-git-sep.md,13,原典照合結果は監査記録参照
