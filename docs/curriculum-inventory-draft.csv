@@ -2125,7 +2125,7 @@ HCI-User:トピック:KA Core:3a,HCI,HCI-User,トピック,KA Core,3a,身体的�
 HCI-User:トピック:KA Core:3b,HCI,HCI-User,トピック,KA Core,3b,注意・知覚・記憶等の認知モデル,検証済み,中断後の注意・知覚、記憶を助ける見える手がかりを選択,coverage-hci-user.md,27,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:3c,HCI,HCI-User,トピック,KA Core,3c,社会・行動心理と認知バイアス,検証済み,無作為比較の初期値と結果、その範囲を解釈,coverage-hci-user.md,28,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4,HCI,HCI-User,トピック,KA Core,4,多様な利用者集団向け設計,部分,利用条件・国際化・評価・ユニバーサルデザインは子を参照。他文化・異文化向けの固定例は子を参照。,coverage-hci-user.md,29,原典照合結果は監査記録参照・親子重複候補
-HCI-User:トピック:KA Core:4a,HCI,HCI-User,トピック,KA Core,4a,利用者の違いと経験・ニーズ,部分,22・188で異なる利用条件を扱う。人々の違い全般は未評価。,coverage-hci-user.md,30,原典照合結果は監査記録参照
+HCI-User:トピック:KA Core:4a,HCI,HCI-User,トピック,KA Core,4a,利用者の違いと経験・ニーズ,検証済み,反射と手袋に伴う異なる操作上の必要を分類,coverage-hci-user.md,30,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4b,HCI,HCI-User,トピック,KA Core,4b,国際化,部分,962で同じ瞬間の３表示方法・３時間帯と日付の曖昧さを比較。963で2024年のニューヨークの夏時間境界と東京の通常日を比較。翻訳、他の暦・言語・文化や他の時間帯・年の規則は未評価。,coverage-hci-user.md,31,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4c,HCI,HCI-User,トピック,KA Core,4c,他文化の利用者向け設計,部分,1132 で３人に希望言語・時間帯を聞き、同じ場所でも言語の希望が異なる例を扱う。文化全般や実利用者は未評価。,coverage-hci-user.md,32,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:4d,HCI,HCI-User,トピック,KA Core,4d,異文化間の設計,部分,1132 で異なる受け取り方の架空の旅人２人と記号・説明を比較。実際の異文化調査や共同設計は未評価。,coverage-hci-user.md,33,原典照合結果は監査記録参照
@@ -2146,7 +2146,7 @@ HCI-User:学習成果:KA Core:3,HCI,HCI-User,学習成果,KA Core,3,代表的な
 HCI-User:学習成果:KA Core:4,HCI,HCI-User,学習成果,KA Core,4,共感と評価の役割を説明,ゲーム内の代替評価を検証済み,作業の観察と本人の説明をつなぎ、各根拠から判断できる範囲を選ぶ,coverage-hci-user.md,53,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:5,HCI,HCI-User,学習成果,KA Core,5,利用者とニーズの分析・記録,ゲーム内の代替評価を検証済み,観察と要望を根拠としてつなぎ仮説と分ける,coverage-hci-user.md,54,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:6,HCI,HCI-User,学習成果,KA Core,6,ニーズ分析から利用者物語を作成,ゲーム内の代替評価を検証済み,配達人と門番の記録から異なる利用者物語を組み立てる,coverage-hci-user.md,55,原典照合結果は監査記録参照
-HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,部分,22で３条件に合わせて案内板を改善。実際の集団への再設計は未評価。,coverage-hci-user.md,56,原典照合結果は監査記録参照
+HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,ゲーム内の代替評価を検証済み,地図の判断と札の操作を変更し、２条件ずつ試す計画を選ぶ,coverage-hci-user.md,56,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,ゲーム内の代替評価を検証済み,理由、現場、割合を調べる方法を比較し、複数の根拠を使う案を選ぶ,coverage-hci-user.md,57,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・非技術の要素の有用性を考察,部分,188で紙と手作業の更新を扱う。実運用や他の選択肢は未評価。,coverage-hci-user.md,58,原典照合結果は監査記録参照
 HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,部分,188で旅人と維持担当の事情を確認。実際の複数利用者システムは未評価。,coverage-hci-user.md,59,原典照合結果は監査記録参照

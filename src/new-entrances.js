@@ -1,3 +1,4 @@
+import {redesignMapForDifferentNeeds} from "./workshop-redesign-a-map-for-two-different-travel-conditions.js";
 import {cognitiveCuesAndDefaults} from "./workshop-design-for-resumption-and-review-a-default-choice.js";
 import {trailTargetReach} from "./workshop-compare-reach-and-target-size-at-a-trail-control.js";
 import {gateDecisionParticipation} from "./workshop-include-distant-and-present-members-in-a-gate-decision.js";
@@ -12130,6 +12131,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("中断した仕事を再開するには、何を画面に残しますか？",cognitiveCuesAndDefaults.observe.choices,[cognitiveCuesAndDefaults.observe.answer],"中断して戻った場面"),operationTrial:"fpl-workshop-design-for-resumption-and-review-a-default-choice-observe"},
    {...scenario("初期値を変えたこの比較から、何を判断できますか？",cognitiveCuesAndDefaults.review.choices,[cognitiveCuesAndDefaults.review.answer],"無作為に分けた架空の比較"),operationTrial:"fpl-workshop-design-for-resumption-and-review-a-default-choice-review"},
+  ]},
+ 'workshop-redesign-a-map-for-two-different-travel-conditions':{region:'workshop',title:"同じ地図を、別の条件でも使えるように作り直そう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"工房が作った道案内を二人が別の条件で試し、改善したい箇所を教えてくれました。",
+  intro:"工房が作った道案内を二人が別の条件で試し、改善したい箇所を教えてくれました。",
+  lesson:"同じ目的を持つ人でも見える情報や操作する条件は異なります。利用の場面から必要を整理し、既存案を作り直したら、異なる条件で同じ目的を達成できるか確かめます。",
+  scenarios:[
+   {...scenario("二つの困りごとに対応する案はどれですか？",redesignMapForDifferentNeeds.observe.choices,[redesignMapForDifferentNeeds.observe.answer],"今の案を試した事情"),operationTrial:"fpl-workshop-redesign-a-map-for-two-different-travel-conditions-observe"},
+   {...scenario("改修後、どの条件で何を確かめますか？",redesignMapForDifferentNeeds.review.choices,[redesignMapForDifferentNeeds.review.answer],"同じ目的で試し直す"),operationTrial:"fpl-workshop-redesign-a-map-for-two-different-travel-conditions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
