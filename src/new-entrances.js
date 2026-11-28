@@ -1,3 +1,4 @@
+import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
 import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
@@ -10265,6 +10266,15 @@ export const newEntrances={
    {...scenario("明るい札を暗い背景からどう分けますか？",ThreeWaysToSegment.threshold.choices,[ThreeWaysToSegment.threshold.answer],"明るさがそろった札の単純な像"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-threshold"},
    {...scenario("影がかかる札の境界をどう探しますか？",ThreeWaysToSegment.edge.choices,[ThreeWaysToSegment.edge.answer],"像は場所によって明るさが違う"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-edge"},
    {...scenario("左の札から始める領域はどこまで広がりますか？",ThreeWaysToSegment.grow.choices,[ThreeWaysToSegment.grow.answer],"同じ明るさの札が離れて並ぶ"),operationTrial:"fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-grow"},
+  ]},
+ 'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile':{region:'workshop',title:"小さな線から形を作り、輪のある札を見分けた",goal:"線を閉じた形にまとめ、領域の大きさと穴を使って品を見分けてください。",person:'lira',
+  endingAlt:"小さな線を写した紙と丸い穴のある札を、工房で別の箱に分ける人",
+  intro:"外寸が同じ印章でも、中央が空いている物と埋まっている物があります。木箱に分けるために、取り込んだ形を比べます。",
+  lesson:"形状認識では、線の端をつないで輪郭にしたり、領域の面積や穴を数えたりします。まとめた特徴を使うと、外寸が同じ品の区別に使えます。",
+  scenarios:[
+   {...scenario("四つの線から、どう一つの輪郭を作りますか？",ContourCharmObjects.contour.choices,[ContourCharmObjects.contour.answer],"小さな線をつないで輪郭を作る"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-contour"},
+   {...scenario("外寸が同じ二種類をどう区別しますか？",ContourCharmObjects.label.choices,[ContourCharmObjects.label.answer],"外寸が同じ二種類の品を見分ける"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-label"},
+   {...scenario("形の手掛かりが失われたときはどうしますか？",ContourCharmObjects.limit.choices,[ContourCharmObjects.limit.answer],"細い部分が見えない画像を読む"),operationTrial:"fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-limit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {ContourCharmObjects} from "./workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile.js";
 import {ThreeWaysToSegment} from "./workshop-split-pictures-by-brightness-boundaries-and-connected-regions.js";
 import {DigitEdgeAtelier} from "./workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js";
 import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
@@ -5648,6 +5649,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-contour":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"線分の端が同じ点なら続けてたどれます。四つが閉じれば、線の集まりを一つの輪郭として扱えます。",run:ContourCharmObjects.contour.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-label":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"領域の画素数と内側の輪郭を特徴にすると同じ外寸でも分類できます。",run:ContourCharmObjects.label.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-limit":{button:'workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile-trial',label:"この判断を試す",success:"特徴が失われたときは、規則に合う候補だけで確定せず、別の観測と合わせて判断します。",run:ContourCharmObjects.limit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-threshold":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"全体で明るさが分かれていれば、一つのしきい値で素早く分けられます。影で両方の明るさが重なると区別が難しくなります。",run:ThreeWaysToSegment.threshold.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-edge":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"エッジ法では変化を手掛かりに境界を集めます。札の模様にも反応し、切れた境界から内側が決まらない場合があります。",run:ThreeWaysToSegment.edge.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-pictures-by-brightness-boundaries-and-connected-regions-grow":{button:'workshop-split-pictures-by-brightness-boundaries-and-connected-regions-trial',label:"この判断を試す",success:"領域拡張は種から、条件に合う隣へ広がります。孤立した別の札を除けますが、種の置き方や隣の条件で結果が変わります。",run:ThreeWaysToSegment.grow.run,draw:drawNoticeLogicTable},
