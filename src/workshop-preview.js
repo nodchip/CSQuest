@@ -1,3 +1,4 @@
+import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
@@ -5335,6 +5336,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-the-right-starting-point-for-an-address-modes":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"即値・基底・PCの使い方を比べる",success:"どこを基準にするか決められました。",run:rightStartingPointForAddress.modes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-starting-point-for-an-address-indexed":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"配列の要素を読む番地を求める",success:"三つ先の欄を見つけられました。",run:rightStartingPointForAddress.indexed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-starting-point-for-an-address-trace":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"分岐後のPCとデータの値を照合する",success:"二つの入力で通る番地が分かりました。",run:rightStartingPointForAddress.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-starting-point-for-an-address-check":{button:'workshop-use-the-right-starting-point-for-an-address-trial',label:"データを読める条件を選ぶ",success:"命令と値を、正しい場所から取り出せました。",run:rightStartingPointForAddress.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-read":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"条件と分岐を対応づける",success:"人の決めた条件がどこで分岐になるか分かりました。",run:ordersForTheShutter.read.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"二つの経路と出力を照合する",success:"しきい値をまたいだ時の出力を確かめました。",run:ordersForTheShutter.cold.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store":{button:'workshop-turn-a-rule-into-orders-for-the-shutter-trial',label:"データ、制御、出力の命令を見分ける",success:"命令に沿って出力までたどれました。",run:ordersForTheShutter.store.run,draw:drawNoticeLogicTable},

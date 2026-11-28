@@ -1,3 +1,4 @@
+import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
 import {fieldsOnInstructionPlate} from "./workshop-read-the-fields-on-an-instruction-plate.js";
 import {eachInstructionBegins} from "./workshop-find-where-each-instruction-begins.js";
@@ -7055,6 +7056,16 @@ export const newEntrances={
    {...scenario("19と20で、どの設定を読み、何を書きますか？",ordersForTheShutter.cold.choices,[ordersForTheShutter.cold.answer],"飛ぶかどうかを決めてから、経路の設定を見ます。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-cold"},
    {...scenario("読み出しや書き込みと、次の命令を決める操作はどれですか？",ordersForTheShutter.store.choices,[ordersForTheShutter.store.answer],"同じ値を引数にしても、命令の働きが違います。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-store"},
    {...scenario("実際の温室の装置へつなぐには、何を別に確認しますか？",ordersForTheShutter.io.choices,[ordersForTheShutter.io.answer],"試験で使った変数と、装置が読む書込み先を区別します。"),operationTrial:"fpl-workshop-turn-a-rule-into-orders-for-the-shutter-io"},
+  ]},
+ 'workshop-use-the-right-starting-point-for-an-address':{region:'workshop',title:"番地によって、数える出発点を変える",goal:"基底やPCからの差を読み、欲しいデータや次の命令がある場所へ進もう。",person:'lira',
+  endingAlt:"工房の職人が大きい基準の印と棚の小さい仕切りを使い、手を伸ばす位置を弟子に示している。",
+  intro:"工房の棚には、読む値の番地と、次に見る札の番地があります。どちらを基準に進むのか確かめ、配列の値と分岐先を間違えずに見つけましょう。",
+  lesson:"即値は命令に入った値です。基底レジスタに差を足してデータの番地を決める方式や、現在のPCに差を足して分岐先を決める方式があります。配列の添字は、要素の幅に合わせてバイトの差へ変換します。",
+  scenarios:[
+   {...scenario("同じ数字が、いつ値になり、いつ番地を決めますか？",rightStartingPointForAddress.modes.choices,[rightStartingPointForAddress.modes.answer],"命令が値を計算するのか、何かを読みに行くのかを見ます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-modes"},
+   {...scenario("配列の添字3は、基底から何バイト先ですか？",rightStartingPointForAddress.indexed.choices,[rightStartingPointForAddress.indexed.answer],"要素一つの幅が4バイトです。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-indexed"},
+   {...scenario("条件で分岐したとき、どの値を読みますか？",rightStartingPointForAddress.trace.choices,[rightStartingPointForAddress.trace.answer],"先に124番地を読んだ結果によって道が分かれます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-trace"},
+   {...scenario("番地を求めた後、読み出す前に何を確かめますか？",rightStartingPointForAddress.check.choices,[rightStartingPointForAddress.check.answer],"読む幅、使える範囲、位置の条件を見ます。"),operationTrial:"fpl-workshop-use-the-right-starting-point-for-an-address-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
