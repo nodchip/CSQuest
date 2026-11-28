@@ -1,3 +1,4 @@
+import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
 import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
 import {ferryManifestThreatReview} from "./workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js";
 import {compareModelCheckingWithConstraintSolving,drawTlcAndZ3Evidence} from "./workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three.js";
@@ -6021,6 +6022,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-observe":{button:'workshop-protect-the-archive-with-independent-guards-and-safe-defaults-trial',label:"この判断を試す",success:"最小権限、安全な既定値、接続場所だけで信頼しない原則を組み合わせます。",run:independentArchiveDefenses.observe.run,reference:independentArchiveDefenses.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-review":{button:'workshop-protect-the-archive-with-independent-guards-and-safe-defaults-trial',label:"この判断を試す",success:"予防、検出、復旧は役割が違います。公開できる設計と秘密鍵などの秘密を分けます。",run:independentArchiveDefenses.review.run,reference:independentArchiveDefenses.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-ferry-desk-available-during-an-overload-observe":{button:'workshop-keep-the-ferry-desk-available-during-an-overload-trial',label:"この判断を試す",success:"DoS は可用性の妨害で、DDoS では多数の地点に分かれます。人数や停止だけで意図は確定しません。",run:ferryDeskAvailability.observe.run,reference:ferryDeskAvailability.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-ferry-desk-available-during-an-overload-review":{button:'workshop-keep-the-ferry-desk-available-during-an-overload-trial',label:"この判断を試す",success:"処理場所より前の回線が埋まると、処理場所だけの増員では足りません。提供元と代替案内を使います。",run:ferryDeskAvailability.review.run,reference:ferryDeskAvailability.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-observe":{button:'workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries-trial',label:"この判断を試す",success:"情報ごとに誰が読み書きし、どの状態なら用を果たせるかを見ます。",run:ferryManifestThreatReview.observe.run,reference:ferryManifestThreatReview.observe.reference,draw:drawNoticeLogicTable},

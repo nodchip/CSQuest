@@ -1,3 +1,4 @@
+import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
 import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
 import {ferryManifestThreatReview} from "./workshop-protect-a-ferry-manifest-by-tracing-assets-and-trust-boundaries.js";
 import {compareModelCheckingWithConstraintSolving} from "./workshop-check-reservation-states-with-tlc-and-find-valid-assignments-with-z-three.js";
@@ -13743,6 +13744,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの日の帳面から何が分かりますか？",ferryDeskAvailability.observe.choices,[ferryDeskAvailability.observe.answer],"同じ停止に見える二つの日"),operationTrial:"fpl-workshop-keep-the-ferry-desk-available-during-an-overload-observe"},
    {...scenario("手前の回線が埋まった場合は、どの対策が届きますか？",ferryDeskAvailability.review.choices,[ferryDeskAvailability.review.answer],"守る場所と復旧手順"),operationTrial:"fpl-workshop-keep-the-ferry-desk-available-during-an-overload-review"},
+  ]},
+ 'workshop-protect-the-archive-with-independent-guards-and-safe-defaults':{region:'workshop',title:"一つの門が開いても名簿を守れるようにしよう",goal:"役割と既定値を決め、別の層でも保護できることを確認します。",person:'lira',
+  endingAlt:"港の警備係は、内側の保管庫に入れる人を減らしたいと考えています。受付係は時刻だけ変更できれば仕事を続けられます。",
+  intro:"港の警備係は、内側の保管庫に入れる人を減らしたいと考えています。受付係は時刻だけ変更できれば仕事を続けられます。",
+  lesson:"防御は予防・検出・復旧を組み合わせます。必要な操作だけを許し、根拠がない場合は拒みます。設計は他の人も点検できるようにし、保護を秘密鍵のように変えられる秘密に置きます。",
+  scenarios:[
+   {...scenario("受付係の権限と、判定できないときの動きをどう決めますか？",independentArchiveDefenses.observe.choices,[independentArchiveDefenses.observe.answer],"役割と検査"),operationTrial:"fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-observe"},
+   {...scenario("入口の検査が壊れた場合、何を別に備えますか？",independentArchiveDefenses.review.choices,[independentArchiveDefenses.review.answer],"違う役割の制御"),operationTrial:"fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
