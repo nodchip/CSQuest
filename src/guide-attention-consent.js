@@ -11,7 +11,7 @@ const compare=table('架空の試験で百人ずつ案内を使った結果',['�
  ['配信と広告用の記録を分けて選ぶ',...Object.values(booth.separate).map(String)],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

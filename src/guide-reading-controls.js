@@ -11,7 +11,7 @@ const stakeholders=table('同じ本について人によって違う条件',['�
  ['図書室・資料を守る人','許諾や法で認められた貸出、保存、読みやすい形','将来読める手段、提供元が止まった場合の取り決め'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

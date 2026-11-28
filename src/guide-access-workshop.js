@@ -7,7 +7,7 @@ const spaces=table('使えるか調べる三つの場所',['場所','はじめ�
  ['Web の受付','絵の印を押すと欄が変わるが、操作名がなくキーボードでは押せない','Tab と Enter で選び、操作の名前・役割、進む時に伝わる状態、終了までの経路を確かめる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

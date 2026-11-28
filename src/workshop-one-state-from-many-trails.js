@@ -41,7 +41,7 @@ const checks={
  rows:[['試した列の数',String(words.length)],['受理した列の数',String(accepted)],['「末尾が赤・青」と異なる判定の数',String(matches)]],
 };
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

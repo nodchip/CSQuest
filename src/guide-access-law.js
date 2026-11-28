@@ -10,7 +10,7 @@ const proposals=table('町で検討する三つの法律案（架空）',['案',
  ['決まりの数を減らし、金銭の被害だけ扱う','限られた条件で分かりやすく判断する','プライバシーや利用への重大な被害が残る場合'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

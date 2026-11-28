@@ -14,7 +14,7 @@ const objects=table('同じ品に関わる表示と権利',['工房の品','別�
  [ipCases.recipe.name,'工房の情報と、他の人が自分で調べた情報','営業秘密として守られた情報を例にする'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

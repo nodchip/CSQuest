@@ -16,7 +16,7 @@ const safety=table('困った人がいた三つの場面',['困りごと','影�
  ['本物と違う支払いの案内を信じた人がいる','財産や生活','当局の確認済み案内と違う場合、知らせて訂正する仕組みを見る'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

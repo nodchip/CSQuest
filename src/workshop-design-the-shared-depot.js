@@ -38,7 +38,7 @@ const capacity={
  rows:[1,2,4].map(fronts=>[String(fronts),String(fronts*3),'7',String(Math.min(fronts*3,7))]),
 };
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

@@ -1,7 +1,7 @@
 const byteView = new DataView(Uint8Array.of(0x78, 0x56, 0x34, 0x12).buffer);
 
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

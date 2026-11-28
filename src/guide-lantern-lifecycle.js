@@ -14,7 +14,7 @@ const boundaries=table('一つの案内に関わる設備',['場所','主に使�
  ['遠い工房','記録を保存し、閲覧と連絡を受け付ける装置','共同で使う設備の電気、冷却と機器の製造'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

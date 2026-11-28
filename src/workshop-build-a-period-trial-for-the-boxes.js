@@ -22,7 +22,7 @@ function measured(){
 }
 const retries=[[2,"偶数なので続ける"],[4,"奇数なので別の底を試す"]].map(([base,action])=>[String(base),String(order(base)),action]);
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

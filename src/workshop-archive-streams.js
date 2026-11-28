@@ -34,7 +34,7 @@ const shortcuts={
  rows:[['< origin.txt','入力','既存の内容'],['>> origin.txt','出力','末尾に追加する内容'],['2> diagnostic.txt','標準エラー','データと分けた診断']],
 };
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

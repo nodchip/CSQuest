@@ -14,7 +14,7 @@ const practices=table('地域をまたぐ案内で聞いておくこと',['場�
  ['集いの意見を受け取る','発言の順、手話や通訳、後で伝える手段','普段と違う方法を希望する人と運営側'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

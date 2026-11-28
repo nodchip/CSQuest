@@ -10,7 +10,7 @@ const changes=table('町の案内の更新案（架空）',['案','今日の安�
  ['今のまま続ける','案内は出せるが、見つかった危険は残る','誰が、いつ、何を直すかが決まっていない'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

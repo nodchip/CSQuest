@@ -11,7 +11,7 @@ const tasks=table('ネットにつながる前後で変わること',['用事','
  ['品を探して注文する','見本を見て相談し、店や郵便で注文する','遠い店も検索し、在庫の表示から注文する'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

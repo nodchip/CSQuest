@@ -14,7 +14,7 @@ const arrangements=table('料金をどう受け取り、何を利用できるか
  ['オープンソースや自由ソフトウェア','保守や導入の支援、寄付、費用を負担して共同で開発することなど','利用の権利、誰が直すか、支援や運用にかかる費用'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

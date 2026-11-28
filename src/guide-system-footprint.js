@@ -14,7 +14,7 @@ const impacts=table('窓口の外でも変化する負担',['変化','減るこ�
  ['遠くの人と掲示で交流','交流のための一部の移動','画像や動画などの送受信、保存、閲覧時間の増加'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

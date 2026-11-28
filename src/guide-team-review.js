@@ -19,7 +19,7 @@ const examples=table('設計の相談に持ち寄れる経験',['開発の仲間
 const costs=table('町で試した三つの相談方法（架空）',['相談方法','見つけられた問題','後から直す時間','相談と後から直す時間の合計'],
  designs.map((design,i)=>[design.label,String(teamReviewCosts[i].found.length),`${teamReviewCosts[i].extra} 時間`,`${teamReviewCosts[i].total} 時間`]));
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

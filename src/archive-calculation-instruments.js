@@ -10,7 +10,7 @@ const computationalIdeas=table('計算を機械や記号で考えた資料',['�
  ['チューリングの仕事','帯の上の記号を読み書きする抽象的な機械を想定して、計算可能性を調べる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

@@ -13,7 +13,7 @@ const words=table('人に使い方が伝わる説明に直す',['どこで使う
  ['作業を引き継ぐ仲間へ','受付の記録を担当する人','役割を伝え、どう呼ばれたいかは本人に確かめる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

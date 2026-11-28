@@ -48,7 +48,7 @@ const interruption={
 const buildCards=['先頭の仕事を一拍だけ進める','未完了なら最後に並べ直す','今の待ち列から先頭を取る'];
 const buildOrder=[2,0,1];
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

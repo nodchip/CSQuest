@@ -15,7 +15,7 @@ const stages=table('構成の割合と、段階ごとの割合',['地域','対�
  name,percent(eligible,totals.eligible),percent(joined,totals.joined),percent(applied,eligible),percent(joined,applied),
 ]));
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

@@ -12,7 +12,7 @@ const art=table('文章や絵を再利用する候補',['条件','どんな場�
  ['CC BY-NC 4.0','非営利の利用に限られる','商業的な利用をする場合は別の許諾を得るか、別の素材を選ぶ'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

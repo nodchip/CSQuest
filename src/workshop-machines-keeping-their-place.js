@@ -43,7 +43,7 @@ const observed={
 const sequenceChoices=['後から閉じる側のFINに確認を返す','接続を始める','先に送信を閉じ、相手から確認を受ける','双方が接続を確立する'];
 const sequenceAnswer=[1,3,2,0];
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

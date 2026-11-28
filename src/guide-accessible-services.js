@@ -14,7 +14,7 @@ const swatches=[
 const samples=table('白い背景に載せる普通の文字',['候補','文字の色','白い背景との比'],
  swatches.map(({name,code})=>[name,code,`${contrastOnWhite(code).toFixed(4)} : 1`]));
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

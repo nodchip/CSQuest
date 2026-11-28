@@ -26,7 +26,7 @@ const measures=table('集いの参加の仕方を見直す五つの考え方',['
  ['アクセシビリティ','障害のある人も、建物に入ったり掲示を読んで操作したりできるようにする'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

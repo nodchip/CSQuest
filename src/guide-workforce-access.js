@@ -20,7 +20,7 @@ const tasks=table('案内の下書きに道具を使う場合',['仕事','道具
  ['案内を受け取る','必要そうな案内を探しやすくする','必要な言葉と手段を選び、誤りを知らせ、別の方法で尋ねる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

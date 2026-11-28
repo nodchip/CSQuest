@@ -20,7 +20,7 @@ const routes=table('医療の案内を続ける場面（架空）',['受け付�
  ['他の町からの照会','前の共有台帳は安全確認中','急ぎの情報は別の正規の窓口から必要な分のみ照会する'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

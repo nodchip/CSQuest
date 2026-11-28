@@ -9,7 +9,7 @@
       "files": {
         "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
         "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
-        "src/valley-record-lifecycle.js": "86cb5b86317776723ae5e8edcb988c1ee82f217255d02b096eb6bc78418124a1",
+        "src/valley-record-lifecycle.js": "7c50e8168f0fa13828efa51185d221a7b885b00aefefb0d1239e9230886098ca",
         "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
       }
     },
@@ -21,7 +21,7 @@
       "files": {
         "src/lifecycle-expedition.js": "3a454e5141d6665b32abe10a603931c5accde54d2f36fd2195b831bd13551f8a",
         "tests/lifecycle-expedition.test.js": "ac25bf747812027bb01d06d87755409e89ea6156a44a39ebc46028da10d7b4e6",
-        "src/valley-record-lifecycle.js": "86cb5b86317776723ae5e8edcb988c1ee82f217255d02b096eb6bc78418124a1",
+        "src/valley-record-lifecycle.js": "7c50e8168f0fa13828efa51185d221a7b885b00aefefb0d1239e9230886098ca",
         "tests/valley-record-lifecycle.test.js": "39b70b78136068669e9229ea55a6d1756a81707284d59d6e74ff26932facf59a"
       }
     },
@@ -262,7 +262,7 @@
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
-        "src/workshop-an-operating-system-between-tools.js": "c5c7779e1f0a0e7d77351d15df64b9e1492b07b6690a955c4944fb5d5525c73c",
+        "src/workshop-an-operating-system-between-tools.js": "c4c0ed9494d712ae4d21ea59ec1f087714bef8ecbb98764ad44536e8ebaaef66",
         "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
       }
     },
@@ -279,7 +279,7 @@
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
-        "src/workshop-an-operating-system-between-tools.js": "c5c7779e1f0a0e7d77351d15df64b9e1492b07b6690a955c4944fb5d5525c73c",
+        "src/workshop-an-operating-system-between-tools.js": "c4c0ed9494d712ae4d21ea59ec1f087714bef8ecbb98764ad44536e8ebaaef66",
         "tests/workshop-an-operating-system-between-tools.test.js": "2225a50db7437071eae11aba045cc2fa01d69dd82643db439ad0b1adf1c0ef39"
       }
     },
@@ -294,7 +294,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
-        "src/workshop-find-where-each-page-is-kept.js": "d8595d665e42b99be461c512c3ff653b175eac78dc01156fca0adcca59c44a79",
+        "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
         "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
       }
     },
@@ -309,7 +309,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
-        "src/workshop-find-where-each-page-is-kept.js": "d8595d665e42b99be461c512c3ff653b175eac78dc01156fca0adcca59c44a79",
+        "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
         "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
       }
     },
@@ -322,7 +322,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/road-replanning.js": "fae6c79893c06560646797cb5d23869ee20694cf0e3e6e545545eb9dea594f07",
         "tests/road-replanning.test.js": "b4cdccd1e847adc61299d650610d7ba9e342cd6d9b84e60d2965d96dfd97b633",
-        "src/workshop-check-when-and-where-the-bridge-report-was-made.js": "11b53f99bfb4da7fed52b73923a10244d423f932a7db247f1164630257b6be28",
+        "src/workshop-check-when-and-where-the-bridge-report-was-made.js": "ee0a423e31542e76ed79fad515601c268cb2f7070377b4a3135171f9433f6718",
         "tests/workshop-check-when-and-where-the-bridge-report-was-made.test.js": "2efbf7d20dd7fd07e586af5ce15b00491588822ecc84484aa57b09ab41b378b6"
       }
     },
@@ -335,7 +335,7 @@
         "src/library-framework.js": "a47562772de853ceb6ac245fb7e0707d0c856bfb8812f11657b6555fa6909088",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/library-framework.test.js": "e27c3bc44bde92423b16f96728bdde7af28d523dd45eb2a4b91085592c5b62ea",
-        "src/workshop-layers-of-a-tool.js": "e0eb2d0a8ad1319527364122498a7a613af79089df0548c5caf2929e9201727f",
+        "src/workshop-layers-of-a-tool.js": "317ea96d61e97a7aadaee8ba36ddc91afda7d9229cda153920899b6866bf2a02",
         "tests/workshop-layers-of-a-tool.test.js": "52b85df93a90bc47df3b1bda4360da6ff2c44204330daed318503e56a4be4146"
       }
     },
@@ -348,7 +348,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/read-recovery.js": "112aac26a769e1c3e7ed13a50de1f87830a703d5e6fe17c9a9e508fa122b5f03",
         "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589",
-        "src/workshop-requests-across-a-bridge.js": "d2974541516996a5c630ede038ed723a4d51637c0bdd26fdf04739778826a77b",
+        "src/workshop-requests-across-a-bridge.js": "8f5ff03b1d9a21691370b1a6423b85b56fb429f0966964718bce09837a01615b",
         "tests/workshop-requests-across-a-bridge.test.js": "bb3311920f3a846c8a1d7f932bc1d5cc55c86239bf1ab476d2964dbc824b5f56"
       }
     },
@@ -363,7 +363,7 @@
         "src/secded.js": "12601d44d31374053b20175c7c4f7910ff0faf5cbdb51f916c9177558f5ce492",
         "tests/crc-lab.test.js": "2d68dbd187b7b4aca1053eddf4fe0fcca55b483a3439af5e88159f713661a50a",
         "tests/secded.test.js": "fd27e9c6e54fffed5932352f9e1adcc00f115bebe0ff3ed54beb7638900b2b45",
-        "src/workshop-choose-which-check-to-pay-for.js": "9684f5988f407205ccdf7d11f0d1a00f2438e57115866f7d85e9339347827945",
+        "src/workshop-choose-which-check-to-pay-for.js": "c9f0e9d35320bd1c0d1bb93f14008043e77afe8ac38ee278b2fe0e541907666f",
         "tests/workshop-choose-which-check-to-pay-for.test.js": "564b8b2ad798858bcde80a966a7ffd13b9f69925487dadcfd5ada4e4917066f9"
       }
     },
@@ -376,7 +376,7 @@
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "322169d245f038ce61007f7e6c4b95597879605c63e0a7ea7b999d59d77550cc",
+        "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
       }
     },
@@ -389,7 +389,7 @@
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "322169d245f038ce61007f7e6c4b95597879605c63e0a7ea7b999d59d77550cc",
+        "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
       }
     },
@@ -402,7 +402,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/agent-bdi-courier.js": "46ed7893580e71fc86a449c07ba28d35ad7c2ecaf4a6aa2a4ca1f865cd8c4215",
         "tests/agent-bdi-courier.test.js": "e895553a0efcb87b0c9b2615fbed8fed159c21faf89e822466dc827dc4d42205",
-        "src/workshop-read-who-did-what-and-what-a-messenger-only-intends.js": "8dc05344ade3e39d8b87bbb28623e6cdf77483744f89cd201915905af7fe0253",
+        "src/workshop-read-who-did-what-and-what-a-messenger-only-intends.js": "843f631a1468a3a65b1c9bf5abe19a97ff9a13d59f77522d2df3305459ea84ed",
         "tests/workshop-read-who-did-what-and-what-a-messenger-only-intends.test.js": "d8a4b38c7538ce944a5bb574e88f8fe5b90f286864b65d7704ad61e90780abcb"
       }
     },
@@ -415,7 +415,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
         "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
-        "src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js": "95f08d598b911df839dbe3ec3f60d6656b1cd637b4c57336dbbaa2c405474216",
+        "src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js": "8f2584709e1a3c400cda2cbb9479d22977a6fd97cb4a4aca7d3fdd2db7c09909",
         "tests/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.test.js": "2d7e1b0e63d59a22b96eea572f117f3d3c167f36a2900607c678af0984a20195"
       }
     },
@@ -437,7 +437,7 @@
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
         "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
-        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "da17e4045296572804278e109df42c2124ac594d6be4e5c7c057896ba9062687",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "b1d9beeed4d63ab7cc0879dbb45031af8642e6a6b296258abbee06d7a7c7c5ee",
         "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
@@ -459,7 +459,7 @@
         "tests/ida-star.test.js": "5af0482906fa58f61a198ec9232f799406211bf508a9334ec8c4abb30c61241e",
         "src/graph-cycle-search.js": "c07bb8f895e42c6d6cc82aa1d6ac3a423e3e147cfb05eeec72b88990d0eb7276",
         "tests/graph-cycle-search.test.js": "27b014d5d6bc362d770b2f32acc8488d3687d0e7e853edd880ff406574ebe250",
-        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "da17e4045296572804278e109df42c2124ac594d6be4e5c7c057896ba9062687",
+        "src/workshop-choose-which-unmarked-trail-to-examine-next.js": "b1d9beeed4d63ab7cc0879dbb45031af8642e6a6b296258abbee06d7a7c7c5ee",
         "tests/workshop-choose-which-unmarked-trail-to-examine-next.test.js": "2c877b62ba70d9fcc6b385c54b48c93ff2819e3d84add931aea36a950942cbbf"
       }
     },
@@ -514,7 +514,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
-        "src/workshop-less-machine-work.js": "862f437c7b0794745840328cde6f980ec9fce8b6e6848fcb0e9dcbb1765e90ea",
+        "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
         "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
       }
     },
@@ -528,7 +528,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
-        "src/workshop-less-machine-work.js": "862f437c7b0794745840328cde6f980ec9fce8b6e6848fcb0e9dcbb1765e90ea",
+        "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
         "tests/workshop-less-machine-work.test.js": "95bc844b0c59fb7d7bec733cf2304219bbafc5d9c939b2745d8d244ba7d01e08"
       }
     },
@@ -542,7 +542,7 @@
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
-        "src/workshop-reviewed-suggestions.js": "b950db331a17f69d4ce4bf4418e75706a94ee74359200b6e68e14aba8bafebd6",
+        "src/workshop-reviewed-suggestions.js": "923da518d3a37ba603b2b24f4d95f5cf5e4f796f03b97ba2a878f4bbe708d692",
         "tests/workshop-reviewed-suggestions.test.js": "db518cbd8cc069689241e08ff6ad84dcafdcd0680eaf561cd9463e14425c517e"
       }
     },
@@ -688,7 +688,7 @@
         "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
-        "src/workshop-brief-signals.js": "60cb02fe4da90c90b0ed431c8f8e89eca946a9350de96e0378828bc03ad2126f",
+        "src/workshop-brief-signals.js": "14689e71f88687ceba7c1ec8dc9bdfe28302b89645b591edc8fa1d085730b4a0",
         "tests/workshop-brief-signals.test.js": "70bbcc3af2196b0e59c34984c43810a37d31e96e02e65991dc5ac861323194b0"
       }
     },
@@ -701,7 +701,7 @@
         "src/environment.js": "256cfa805807a20956820cbd7d53e9de69efa17336c4a8e7c25d2b84804618e7",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789",
-        "src/workshop-courier-environment.js": "a5d0a0748259f357aa2b9aea33ea336a53350e41cb9c1f443975c137faf50245",
+        "src/workshop-courier-environment.js": "b01ffca53cff8aa71265a9171aaf7b5ce1a772764b0f9d79856fc11fc215c7bd",
         "tests/workshop-courier-environment.test.js": "c5b830306223c1b6ad4e52692eeb01eb0904c85b14050dbba46b316adb620bfc"
       }
     },
@@ -714,7 +714,7 @@
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "1da1f3a3cd311ea9cee80aefee0cd6acce1ad643ce1c15dd3a141fc8179cd011",
+        "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
       }
     },
@@ -727,7 +727,7 @@
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
-        "src/workshop-woven-records.js": "1da1f3a3cd311ea9cee80aefee0cd6acce1ad643ce1c15dd3a141fc8179cd011",
+        "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
       }
     },
@@ -740,7 +740,7 @@
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
-        "src/workshop-task-languages.js": "5c6129d90cb967175e0a3a27fc9be540aeb13a7b268beae05c6ce64a5c999ebd",
+        "src/workshop-task-languages.js": "07103f376a06cea351c4dbbf872246e06642b9837d18f510efb7e9d47002d6de",
         "tests/workshop-task-languages.test.js": "8b7d2856f3aec3c3a8c666e2569b0b842f43e7900da9c8e0c325906462286aeb"
       }
     },
@@ -753,7 +753,7 @@
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
-        "src/workshop-modelled-machines.js": "355c11135669ef686313893087a04e28aee91e06df2dbca6c52e215b774138cb",
+        "src/workshop-modelled-machines.js": "66b98c43bcdf3ee3c173b1c304a2ec909110fcb883502090704eb58617cce406",
         "tests/workshop-modelled-machines.test.js": "2eb594cfcfba8757a94bbc8407264731ee2b32d34815d06d2cf024d8205f3a40"
       }
     },
@@ -766,7 +766,7 @@
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
-        "src/workshop-four-design-questions.js": "da2ef496e4a9922d672b8726ae8f2b186285dd2d3fba10c59306d14208625b69",
+        "src/workshop-four-design-questions.js": "36fea0ecc73d898ace06ae6c3c814eb4bdddc0ff6c5cea5216c186ca5aaa2415",
         "tests/workshop-four-design-questions.test.js": "d0493e6e7e850bd7aad8dc9448c0a9a530bdbb9724638e3cd45d88b9e7474705"
       }
     },
@@ -779,7 +779,7 @@
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
-        "src/workshop-one-binary-two-hosts.js": "229db4bab734dc75b361fb80ddb6bdf83db835e620ecea5e77fea6084520e1a9",
+        "src/workshop-one-binary-two-hosts.js": "654b79931e6e01c7d1f8c012c21a7fd5b071fea8c96ad22942092b188a2df0fc",
         "tests/workshop-one-binary-two-hosts.test.js": "f68c0909bd778fa14697c96e3572bea31b4ca1edd70ffae4a20475241b019354"
       }
     },

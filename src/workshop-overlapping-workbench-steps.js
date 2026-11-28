@@ -34,7 +34,7 @@ const slow={
  rows:[['取り出す','1拍','1拍に1枚'],['検査する','2拍','2拍に1枚'],['仕上げる','1拍','1拍に1枚']],
 };
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

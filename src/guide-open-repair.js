@@ -10,7 +10,7 @@ const maintenance=table('町の道具を修理できるようにする条件',['
  ['共同で作る運用','いろいろな工房が参加する手順、提案を検討する担当、結果の公開'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

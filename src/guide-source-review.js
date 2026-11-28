@@ -20,7 +20,7 @@ const contributions=table('報告で何を伝えるか比べる',['資料','調�
  ['関係のない資料を出典にした記録','考えを実際に得た資料を調べ、その著者が分かる出典に直す'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

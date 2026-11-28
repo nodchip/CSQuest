@@ -11,7 +11,7 @@ const history=table('制度の根拠と実際の条件',['資料','読み取る�
  ['国や地域ごとの法','作者との関係、出願や保護の条件、利用者に残る権利が、法の目的や仕組みで変わる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

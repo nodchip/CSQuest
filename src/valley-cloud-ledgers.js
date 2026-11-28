@@ -8,7 +8,7 @@ const designs=table('使う場所とデータを預ける先',['構成','保存�
  ['遠い保管所の二区画','二つの区画に同じ台帳の主系と待機系','切り替えの基盤は保管所、接続する仕事の復旧と確認は村'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['試す案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

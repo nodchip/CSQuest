@@ -20,7 +20,7 @@ const models={caption:'町で案内が作られ、届く仕組み',columns:['仕
  ['広告で支える掲示','人が見ている時間や表示の機会に対し広告主が支払う','急いで受け取る知らせと広告をどう見せるか'],
 ]};
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

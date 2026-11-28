@@ -11,7 +11,7 @@ const stages=table('使う段階と調べること',['段階','資料や生成�
  ['結果を使い公開する','案内の図を作って利用者へ渡す','似た内容の可能性、確認したこと、作者や質問の窓口'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

@@ -11,7 +11,7 @@ const responses=table('被害の後で調べる対応',['進める人','何を�
  ['損失を受けた人や組織','補償や差し止めを求められる制度があるか調べる','補償を請求する条件、証拠、実際に受け取れることを区別する'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

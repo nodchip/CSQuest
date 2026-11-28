@@ -15,7 +15,7 @@ const work=table('書庫が要約の仕組みを使った場合（架空）',['�
  ['地域独自の資料を残す','既にある文章を探す助けにできる場合がある','言い回しや少ない資料の意味、誰が公開を決めるか'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

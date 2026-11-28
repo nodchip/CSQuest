@@ -7,7 +7,7 @@ const measures=table('仕組みの変更を試したい二つの場',['場','参
  ['行ったことのない島の港','渡し船の予約は通信の速い端末でしか使えず、表示する言葉も一つ','遅い回線、使う言葉、現地での受付、決定に参加する運航者と利用者'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

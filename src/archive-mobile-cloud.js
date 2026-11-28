@@ -10,7 +10,7 @@ const past=table('端末を持ち歩いてできること',['例','何を組み�
  ['ケニアの携帯送金 M-PESA','携帯電話と地域の代理店などで送金を使う仕組み','口座や通信の利用、現金と引き換える場所、地域の使い方'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

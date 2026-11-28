@@ -25,7 +25,7 @@ const staged=table('データを扱う五つの段階',['段階','配達の記�
  [lifecycleStages.destroy,'保存する必要がなくなった対象を、決めた方法で廃棄する'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

@@ -21,7 +21,7 @@ const sources=table('道の案内に使えそうな手がかり',['資料','何�
  ['本人が選んだ表示方法','文字、読み上げなどの希望','周囲の人や位置から障害や希望を決めつけない'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

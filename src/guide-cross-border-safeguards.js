@@ -11,7 +11,7 @@ const actions=table('別の地域にも記録がある場合に調べること',
  ['利用者への影響が分かった','誰にどの範囲の影響があり、どの通知の条件を調べるか','情報を扱う組織と、住民や関係機関に連絡する窓口'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

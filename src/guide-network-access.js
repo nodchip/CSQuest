@@ -12,7 +12,7 @@ const systems=table('道の知らせが届くまでに必要なもの',['何を�
  ['遠くの計算設備と AI の提供者','どの仕事に設備とモデルを使え、何を頼めるか','利用料、契約、他の設備や仕組みに移す条件'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

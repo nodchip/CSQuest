@@ -46,6 +46,10 @@ async page=>{
    await resume();await open();
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
+   const reference=p.locator("#new-reference");
+   if(await reference.getByRole("table").count()!==1)throw Error("reference table missing before selection");
+   if(!await reference.getByRole("rowheader",{name:"似た図をまとめる",exact:true}).isVisible())throw Error("scenario evidence missing");
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error("reference table overflow");
    stage="forms";
    await answer([1]);await mustShow("運びでは一手ずつの正解は渡されません。");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');

@@ -3,7 +3,7 @@ import { recordArrayAddress, recordLayout } from './record-layout.js';
 const scattered = recordLayout('scattered');
 const grouped = recordLayout('grouped');
 function step(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

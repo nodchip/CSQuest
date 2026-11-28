@@ -11,7 +11,7 @@ const comparison=table('同じ帳面を使う場所と手順',['仕事','共用�
  ['保守と保護','専門の係が共用の記録を管理する','各自の更新や控えの取り方、職場で共有する方法も必要になる'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

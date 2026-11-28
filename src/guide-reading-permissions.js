@@ -13,7 +13,7 @@ const copies=table('他の人へ渡す案を比べる',['案','何を渡すか',
  ['買ったファイルを他の装置へ渡す','相手側で新しい写しが作られることがある','所有か利用の許諾か、複製が起きるか、どの地域の制度か'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

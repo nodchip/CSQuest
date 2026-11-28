@@ -10,7 +10,7 @@ const impacts=table('なりすましが起きた場合の三つの影響',['誰�
  ['町の窓口や組織','本物の連絡も届かず、案内が信用されにくくなる','訂正を別の手段で届けられるか、窓口を再開できるか'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる案を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

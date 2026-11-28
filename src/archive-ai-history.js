@@ -12,7 +12,7 @@ export const sharedLoans=[
 const choicesByReaders=table('山の地図を借りた六人の記録（架空）',['巻物','全体で借りた人','山の地図を借りた人のうち、同じ巻物を借りた人'],
  sharedLoans.map(({name,readers,withTrail})=>[name,String(readers),String(withTrail)]));
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一枚選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};

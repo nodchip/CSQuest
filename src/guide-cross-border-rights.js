@@ -12,7 +12,7 @@ const assumptions=table('調査の数字とその範囲',['地区・報告','調
  ['川辺','販売の許可を受けたものがどこで入手できるかを調べた','無断の配布が何件起きたかは調べていない'],
 ]);
 function trial(choices,answer,feedback,plot){
- return {choices,answer,run(selected){
+ return {choices,answer,reference:plot,run(selected){
   if(selected.length!==1||choices[selected[0]]===undefined)return {ok:false,lines:['確かめる札を一つ選びましょう。']};
   return {ok:selected[0]===answer,lines:[feedback[selected[0]]],plot};
  }};
