@@ -1,3 +1,4 @@
+import {WorkshopMaximumLikelihood} from "./workshop-choose-parameters-that-make-the-observed-records-most-likely.js";
 import {WorkshopAttributionAndTrust} from "./workshop-compare-shapley-contributions-with-a-local-model-explanation.js";
 import {WorkshopLearningLicenseTerms} from "./workshop-check-data-and-model-license-conditions-before-using-or-sharing-them.js";
 import {FairLearningAuditCouncil} from "./workshop-explain-fairness-and-privacy-from-sampling-through-reporting.js";
@@ -10745,6 +10746,15 @@ export const newEntrances={
    {...scenario("どの順に記録を足しても公平に寄与を分けると、いくつですか？",WorkshopAttributionAndTrust.shapley.choices,[WorkshopAttributionAndTrust.shapley.answer],"二つの記録を順番に増やしていく"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-shapley"},
    {...scenario("入力２の近くでは、模型をどう説明しますか？",WorkshopAttributionAndTrust.lime.choices,[WorkshopAttributionAndTrust.lime.answer],"一つの予測の周りで、簡単な直線を作る"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-lime"},
    {...scenario("説明を使って何を確かめますか？",WorkshopAttributionAndTrust.trust.choices,[WorkshopAttributionAndTrust.trust.answer],"説明を信頼できるか調べる"),operationTrial:"fpl-workshop-compare-shapley-contributions-with-a-local-model-explanation-trust"},
+  ]},
+ 'workshop-choose-parameters-that-make-the-observed-records-most-likely':{region:'workshop',title:"観測した記録に最も合う確率の値を選んだ",goal:"観測を最もよく説明する確率と測定値の散らばりを選び、記録の量の違いも見てください。",person:'lira',
+  endingAlt:"成功した印を数えた札と、三つの測定値を見比べる記録係",
+  intro:"工房の記録係は、成功した回数と三つの計測値から、記録が生まれた模型の値を求めます。",
+  lesson:"最尤推定では、観測したデータが得られる尤度を最大にするパラメーターを選びます。使う分布で計算は変わり、推定値が同じでも証拠の量や不確かさは異なります。",
+  scenarios:[
+   {...scenario("三つの成功確率の候補のうち、観測に最も合うものはどれですか？",WorkshopMaximumLikelihood.likelihood.choices,[WorkshopMaximumLikelihood.likelihood.answer],"10回のうち６回成功した記録"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-likelihood"},
+   {...scenario("三つの測定値で平均と分散はいくつですか？",WorkshopMaximumLikelihood.gaussian.choices,[WorkshopMaximumLikelihood.gaussian.answer],"三つの測定値から正規分布を当てはめる"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-gaussian"},
+   {...scenario("同じ割合で試行数が変わると何を変えて考えますか？",WorkshopMaximumLikelihood.uncertain.choices,[WorkshopMaximumLikelihood.uncertain.answer],"同じ割合でも記録の量が違う"),operationTrial:"fpl-workshop-choose-parameters-that-make-the-observed-records-most-likely-uncertain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

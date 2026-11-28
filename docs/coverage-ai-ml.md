@@ -72,7 +72,7 @@
 | 16c | KA Core | 公平性 | 検証済み | 実研究の構成と評価区分を読み、集団別の誤り・利用機会とデータ最小化を判断 |
 | 16d | KA Core | 知的財産 | 検証済み | 二つの実資料のライセンス条件を比較し、入力・重み・配布で別に確認 |
 | 16e | KA Core | 説明可能性 | 検証済み | 説明の仮定、元の模型への忠実さ、人の訂正と理解を判定 |
-| 17 | Non-core | 統計的学習とパラメータ推定 | 部分 | 依頼431で４回の二値観測に対する５候補の尤度と最尤推定を比較、497でベータ分布の事後平均を更新。一般のモデルと推定は未評価 |
+| 17 | Non-core | 統計的学習とパラメータ推定 | 検証済み | ベルヌーイの尤度、正規平均と分散の最尤値、標本数と不確かさを判断 |
 | 18 | Non-core | 教師あり学習の諸手法 | 部分 | 550で近傍分類、701・702で決定木、707〜709でロジスティック回帰、903・904で SVM、905で近傍回帰の固定例。ガウス過程や一般の手法・汎化は未評価。 |
 | 18a | Non-core | 決定木 | 検証済み | 実測アヤメの分岐候補を重み付きジニ不純度で比較し、枝をたどって予測し、検証で枝刈りの強さを選ぶ。数値を予測する葉の平均も試す。[検証記録](observatory-decision-tree-audit.md) |
 | 18b | Non-core | 最近傍分類と回帰 | 検証済み | 分類では近傍ラベル、回帰では近傍の数値の平均を用いる。複数件と同距離の例も試す。[検証記録](observatory-lamp-regression-audit.md) |
@@ -279,3 +279,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[学習用の資料、重み、配るものの条件を確かめた](workshop-check-data-and-model-license-conditions-before-using-or-sharing-them-audit.md)を参照。
 
 操作、検証、評価の範囲は[二つの特徴の寄与と、近くでだけ成り立つ説明を調べた](workshop-compare-shapley-contributions-with-a-local-model-explanation-audit.md)を参照。
+
+操作、検証、評価の範囲は[観測した記録に最も合う確率の値を選んだ](workshop-choose-parameters-that-make-the-observed-records-most-likely-audit.md)を参照。
