@@ -1873,10 +1873,10 @@ GIT-Shading:学習成果:KA Core:5,GIT,GIT-Shading,学習成果,KA Core,5,芸術
 GIT-Shading:学習成果:KA Core:6,GIT,GIT-Shading,学習成果,KA Core,6,画像から描画技法を見分ける方法,ゲーム内の代替評価を検証済み,色の帯と輪郭を手掛かりに候補を挙げ、作者の工程までは判定できないことを判断,coverage-git-shading.md,37,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:7,GIT,GIT-Shading,学習成果,KA Core,7,画素単位の描画プログラム,ゲーム内の代替評価を検証済み,各画素で使う分岐と上書きの優先順位を選ぶ,coverage-git-shading.md,38,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:8,GIT,GIT-Shading,学習成果,KA Core,8,BRDF・反射・屈折を用いたレイトレーサ,ゲーム内の代替評価を検証済み,三つの計算を選び、交点での光線分岐を組み立てる,coverage-git-shading.md,39,原典照合結果は監査記録参照
-GIT-Simulation:トピック:KA Core:1,GIT,GIT-Simulation,トピック,KA Core,1,衝突の検出と応答,部分,210・211・723・847・848で検出と応答の固定例。一般の形状・摩擦・３次元は未評価。,coverage-git-simulation.md,9,原典照合結果は監査記録参照・親子重複候補
-GIT-Simulation:トピック:KA Core:1-応答,GIT,GIT-Simulation,トピック,KA Core,1-応答,衝突への応答（親１の補助行）,部分,211で等質量・一次元の跳返りと一体化。一般の形状・摩擦は未評価。原典の独立した子番号ではない。,coverage-git-simulation.md,10,原典照合結果は監査記録参照・番号を要確認
-GIT-Simulation:トピック:KA Core:1a,GIT,GIT-Simulation,トピック,KA Core,1a,符号付き距離場,部分,723で円の距離と内外の固定例。一般の衝突処理は未評価。,coverage-git-simulation.md,11,原典照合結果は監査記録参照
-GIT-Simulation:トピック:KA Core:1b,GIT,GIT-Simulation,トピック,KA Core,1b,球同士,部分,210で二次元の円同士。三次元の球は未評価。,coverage-git-simulation.md,12,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:1,GIT,GIT-Simulation,トピック,KA Core,1,衝突の検出と応答,検証済み,三次元球の接触を検出し、同じ質量の二球の反発を計算,coverage-git-simulation.md,9,原典照合結果は監査記録参照・親子重複候補
+GIT-Simulation:トピック:KA Core:1-応答,GIT,GIT-Simulation,トピック,KA Core,1-応答,衝突への応答（親１の補助行）,検証済み,同じ質量の二球で運動量と反発係数を使って速度を決める,coverage-git-simulation.md,10,原典照合結果は監査記録参照・番号を要確認
+GIT-Simulation:トピック:KA Core:1a,GIT,GIT-Simulation,トピック,KA Core,1a,符号付き距離場,検証済み,三軸の差から中心との距離を求め、半径を引いて内外を判断,coverage-git-simulation.md,11,原典照合結果は監査記録参照
+GIT-Simulation:トピック:KA Core:1b,GIT,GIT-Simulation,トピック,KA Core,1b,球同士,検証済み,三次元の中心間距離と半径の和から接触を判定,coverage-git-simulation.md,12,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:1c,GIT,GIT-Simulation,トピック,KA Core,1c,三角形と点,部分,847で２次元の固定三角形と格子点の内外・辺・頂点を判定。３次元の平面判定、動きや衝突応答は未評価。,coverage-git-simulation.md,13,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:1d,GIT,GIT-Simulation,トピック,KA Core,1d,辺同士,部分,848で２次元の格子上の線分の交差・端点接触・同一直線上の重なり・離れを判定。３次元や動き・応答は未評価。,coverage-git-simulation.md,14,原典照合結果は監査記録参照
 GIT-Simulation:トピック:KA Core:2,GIT,GIT-Simulation,トピック,KA Core,2,ノイズによる手続き型アニメーション,部分,854で固定した基準値の保持・直線・滑らかな補間を時間に沿って再生。乱数生成、勾配ノイズや多次元の動きは未評価。,coverage-git-simulation.md,15,原典照合結果は監査記録参照

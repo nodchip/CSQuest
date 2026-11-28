@@ -1,3 +1,4 @@
+import {roundCargoImpact} from "./workshop-judge-when-round-cargo-touches-and-predict-its-rebound.js";
 import {accessibleMotionSession} from "./workshop-plan-a-motion-recording-that-can-include-each-performer.js";
 import {layerRecordedSteps} from "./workshop-line-up-two-step-recordings-and-add-a-keyframed-flourish.js";
 import {correctiveShapes} from "./workshop-blend-face-shapes-and-correct-an-elbow-by-its-pose.js";
@@ -11370,6 +11371,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("一種類の歩行見本に合わない動きがありました。撮り方をどう変えますか？",accessibleMotionSession.variation.choices,[accessibleMotionSession.variation.answer],"出演者が同じ場面を表す違う動き"),operationTrial:"fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-variation"},
    {...scenario("希望を聞いたあと、収録をどう準備しますか？",accessibleMotionSession.access.choices,[accessibleMotionSession.access.answer],"収録に参加するため、事前に分かった希望"),operationTrial:"fpl-workshop-plan-a-motion-recording-that-can-include-each-performer-access"},
+  ]},
+ 'workshop-judge-when-round-cargo-touches-and-predict-its-rebound':{region:'workshop',title:"丸い荷物が触れたときの跳ね返りを調べよう",goal:"点の距離、球の接触、衝突後の速度を別々に調べます。",person:'lira',
+  endingAlt:"柔らかい台の上を転がる二つの球の接触を調べる工房",
+  intro:"工房の模型では、丸い荷物が台の上で触れると少し跳ね返ります。離れているのか、触れたのか、その後どちらが速くなるのかを計算します。",
+  lesson:"衝突の検出と応答は別の計算です。符号付き距離場で表面との距離と内外を判定し、球同士では中心間の距離と半径の和を比べます。接触した後は、反発係数や質量を使って速度を更新します。速く動く物体では時刻の間に接触する可能性も調べます。",
+  scenarios:[
+   {...scenario("球の表面の内外を区別して、二つの印の符号付き距離を求めてください。",roundCargoImpact.distance.choices,[roundCargoImpact.distance.answer],"球の中心から三方向の差を測る"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-distance"},
+   {...scenario("二つの球は離れていますか、触れていますか、それとも重なっていますか？",roundCargoImpact.contact.choices,[roundCargoImpact.contact.answer],"二つの球の中心と半径"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-contact"},
+   {...scenario("接触後に運動量と離れる速さを満たす速度の組はどれですか？",roundCargoImpact.impulse.choices,[roundCargoImpact.impulse.answer],"同じ質量の二球が一直線上で衝突する"),operationTrial:"fpl-workshop-judge-when-round-cargo-touches-and-predict-its-rebound-impulse"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
