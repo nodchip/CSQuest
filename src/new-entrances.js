@@ -1,3 +1,4 @@
+import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
 import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
 import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
@@ -7209,6 +7210,16 @@ export const newEntrances={
    {...scenario("同じ命令を一刻と二刻で処理すると、何が変わりますか？",oneLongStepTwoShortOnes.versions.choices,[oneLongStepTwoShortOnes.versions.answer],"入力6と13を入れ、刻数と停止後の値を比べます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-versions"},
    {...scenario("一刻の長さが違ったら、どれが早く終わりますか？",oneLongStepTwoShortOnes.timing.choices,[oneLongStepTwoShortOnes.timing.answer],"一刻の長さだけでなく、必要な刻数を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-timing"},
    {...scenario("複数の命令を重ねる場合、どんな確認が増えますか？",oneLongStepTwoShortOnes.plan.choices,[oneLongStepTwoShortOnes.plan.answer],"途中で使う部品と、先の結果がそろう時刻を見ます。"),operationTrial:"fpl-workshop-compare-one-long-step-with-two-short-ones-plan"},
+  ]},
+ 'workshop-wire-the-signals-for-each-command':{region:'workshop',title:"命令の番号で、計算機の信号を切り替える",goal:"演算する値、書き込む場所、分岐の条件に合った信号を選ぼう。",person:'lira',
+  endingAlt:"工房の職人と弟子が、命令の形に応じて別の灯りをつける真鍮の機構を点検している。",
+  intro:"命令の札を入れても、読んだり書いたりする場所を選ぶ信号が出ていません。札の番号を使って配線を直し、決められていない番号が入っても余分な値を変えないようにしましょう。",
+  lesson:"固定回路による制御では、命令の番号や今の状態から、演算器を選ぶ信号や読み書きの許可を回路で作ります。分岐先を選ぶときは、命令の指定に加えて演算した条件を使います。",
+  scenarios:[
+   {...scenario("命令の番号が違うと、どんな信号を出しますか？",signalsForEachCommand.decode.choices,[signalsForEachCommand.decode.answer],"操作が使う値と、最後に書き込む場所を見ます。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-decode"},
+   {...scenario("同じ番地を計算しても、読み込みと書き込みをどう分けますか？",signalsForEachCommand.loadStore.choices,[signalsForEachCommand.loadStore.answer],"番地と、値が進む向きは別に指定します。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-loadStore"},
+   {...scenario("ゼロを見つけたとき、いつ分岐しますか？",signalsForEachCommand.branch.choices,[signalsForEachCommand.branch.answer],"使う命令が実際に分岐を指定しているかを見ます。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-branch"},
+   {...scenario("決めていない番号の札が届いたら、信号をどうしますか？",signalsForEachCommand.invalid.choices,[signalsForEachCommand.invalid.answer],"どこの値も誤って書き換えないようにします。"),operationTrial:"fpl-workshop-wire-the-signals-for-each-command-invalid"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

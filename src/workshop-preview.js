@@ -1,3 +1,4 @@
+import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
 import {oneLongStepTwoShortOnes} from "./workshop-compare-one-long-step-with-two-short-ones.js";
 import {carrierMoveCrates} from "./workshop-let-the-carrier-move-the-crates.js";
 import {cartTurnAtCrossing} from "./workshop-give-every-cart-a-turn-at-the-crossing.js";
@@ -5349,6 +5350,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-wire-the-signals-for-each-command-decode":{button:'workshop-wire-the-signals-for-each-command-trial',label:"番号ごとに出す制御信号を選ぶ",success:"札が示す処理に合う信号が出ました。",run:signalsForEachCommand.decode.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wire-the-signals-for-each-command-loadStore":{button:'workshop-wire-the-signals-for-each-command-trial',label:"棚やレジスタの書込み先を決める",success:"演算結果がどこへ進むかを切り替えられました。",run:signalsForEachCommand.loadStore.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wire-the-signals-for-each-command-branch":{button:'workshop-wire-the-signals-for-each-command-trial',label:"二つの条件を合わせて次のPCを選ぶ",success:"分岐しない命令で余分な変更を止められました。",run:signalsForEachCommand.branch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wire-the-signals-for-each-command-invalid":{button:'workshop-wire-the-signals-for-each-command-trial',label:"未対応の番号の信号を確かめる",success:"命令が有効かどうかも含めて配線を確認できました。",run:signalsForEachCommand.invalid.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-one-long-step-with-two-short-ones-data":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"命令ごとに値が通る道を選ぶ",success:"指定した場所だけを更新する配線ができました。",run:oneLongStepTwoShortOnes.data.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-one-long-step-with-two-short-ones-versions":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"二つの実装の状態を照合する",success:"停止時に同じ答えが出ることを確かめました。",run:oneLongStepTwoShortOnes.versions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-one-long-step-with-two-short-ones-timing":{button:'workshop-compare-one-long-step-with-two-short-ones-trial',label:"二種類の周期と完了時間を比べる",success:"同じ仕事の時間を、数え方をそろえて比べられました。",run:oneLongStepTwoShortOnes.timing.run,draw:drawNoticeLogicTable},
