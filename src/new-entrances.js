@@ -1,3 +1,4 @@
+import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
@@ -6361,6 +6362,16 @@ export const newEntrances={
    {...scenario("同じ利用者から読む依頼と書く依頼が来ると、Windowsの判定はどう変わりましたか？",workshopReadTheCredentialAndCheckThePermissionTrials.access.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.access.answer],"対象の保護設定を変えた結果を比べます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-access"},
    {...scenario("本人だと分かった後に、どんなことを確認しますか？",workshopReadTheCredentialAndCheckThePermissionTrials.identity.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.identity.answer],"誰からの依頼かと、対象や操作の許可を分けます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-identity"},
    {...scenario("配達係が記録係になったら、どんな許可を整理しますか？",workshopReadTheCredentialAndCheckThePermissionTrials.design.choices,[workshopReadTheCredentialAndCheckThePermissionTrials.design.answer],"新しく使う許可と、使わなくなる許可を見ます。"),operationTrial:"fpl-workshop-read-the-credential-and-check-the-permission-design"},
+  ]},
+ 'workshop-who-guards-each-room-of-the-machine':{region:'workshop',title:"工房の中の入口を重ね、どこで何を守るか調べる",goal:"保護リング、仮想化、機械のファームウェアを分けよう。",person:'lira',
+  endingAlt:"石造りの工房のいくつかの入口で、仲間が機械と記録を使える範囲を確認している。",
+  intro:"王城の工房には職人が入る入口と、工房を建物ごと管理する通路があります。さらに、機械を起こす前に点検する係もいます。どの係がどこを守っているかを比べましょう。",
+  lesson:"Multicsやx86には、機械を使える範囲を分ける保護リングがあります。x86では、ゲストの中で使う特権レベルと、仮想化を管理するCPUの区分を分けます。初期の起動や機械の管理を支えるファームウェアと、それを実行する別のハードウェアが使われる場合もあります。",
+  scenarios:[
+   {...scenario("Multicsとx86では、どんな区分を使って機械を守りますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.history.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.history.answer],"使える権限と、その権限を使う機能を見ます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-history"},
+   {...scenario("仮想化された機械のOSは、どこまで管理できますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.guests.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.guests.answer],"ゲストの中と、ゲストそのものを管理する側を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-guests"},
+   {...scenario("リング−1やリング−2と呼ばれることがあるのは、どんな仕組みですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.terms.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.terms.answer],"x86の特権レベル、仮想化、ファームウェアなどの管理を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-terms"},
+   {...scenario("分離や起動の確認がそれぞれ守る範囲はどこまでですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.limits.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.limits.answer],"守りを実行する側の設定、更新、許可も確かめます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

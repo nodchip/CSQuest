@@ -1,3 +1,4 @@
+import {workshopWhoGuardsEachRoomOfTheMachineTrials} from "./workshop-who-guards-each-room-of-the-machine.js";
 import {workshopReadTheCredentialAndCheckThePermissionTrials} from "./workshop-read-the-credential-and-check-the-permission.js";
 import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
@@ -5272,6 +5273,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-who-guards-each-room-of-the-machine-history":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"保護リングの歴史と目的を比べる",success:"機械の区分と使う権限の関係を整理しました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.history.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-who-guards-each-room-of-the-machine-guests":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"ゲスト内と仮想化の管理を分ける",success:"仮想化の二つの管理範囲を確かめました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.guests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-who-guards-each-room-of-the-machine-terms":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"通称と実際のハードウェアの区分を比べる",success:"負の番号の通称と、機械の実際の仕組みを区別しました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.terms.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-who-guards-each-room-of-the-machine-limits":{button:'workshop-who-guards-each-room-of-the-machine-trial',label:"保護が効く範囲と残る問題を選ぶ",success:"工房の各段階で守るものを分けられました。",run:workshopWhoGuardsEachRoomOfTheMachineTrials.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-credential-and-check-the-permission-policy":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"方針と機構を区別する",success:"一つの約束を実現する別々の仕組みを選べました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.policy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-credential-and-check-the-permission-access":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"読み取りと書き込みの許可を照合する",success:"同じ利用者の別の操作を判定できました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.access.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-the-credential-and-check-the-permission-identity":{button:'workshop-read-the-credential-and-check-the-permission-trial',label:"認証、認可、アクセス制御を分ける",success:"頼んだ人に合った許可を選べました。",run:workshopReadTheCredentialAndCheckThePermissionTrials.identity.run,draw:drawNoticeLogicTable},
