@@ -1,3 +1,4 @@
+import {rotateGlazedPigments} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
 import {colorHistogramStretch} from "./workshop-read-color-histograms-and-stretch-contrast-without-using-outliers.js";
 import {emblemOperationOrder} from "./workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters.js";
 import {clothRegionMetrics} from "./workshop-label-the-patches-of-a-cloth-and-measure-their-shapes.js";
@@ -11746,6 +11747,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("甲と乙を区別するには、色をどう数えますか？",colorHistogramStretch.distribution.choices,[colorHistogramStretch.distribution.answer],"二つの色見本。青の値はどれも0"),operationTrial:"fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-distribution"},
    {...scenario("８から200までを広げると、104はどの値になりますか？",colorHistogramStretch.stretch.choices,[colorHistogramStretch.stretch.answer],"暗いところと明るいところの差を広げる"),operationTrial:"fpl-workshop-read-color-histograms-and-stretch-contrast-without-using-outliers-stretch"},
+  ]},
+ 'workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample':{region:'workshop',title:"四色の色相を回し、灰色が変わるか確かめよう",goal:"色相を回してRGBを比べ、どの値が同じか確認します。",person:'lira',
+  endingAlt:"四つの陶器の色を回して、灰色の見本を同じまま残す工房",
+  intro:"工房では、同じ柄を別の色で展示したいそうです。色の種類だけを回し、灰色や彩度も変わるか確かめます。",
+  lesson:"HSVでは色相を角度で表し、彩度とVを別に扱います。色相を回すには各画素の色相に同じ角度を足し、一周したら戻します。彩度0の灰色はそのままです。Vが同じことと、目に同じ明るさに見えることは別に確かめます。",
+  scenarios:[
+   {...scenario("図の色相を120°進めたとき、四つの見本はどの色になりますか？",rotateGlazedPigments.hue.choices,[rotateGlazedPigments.hue.answer],"四色の見本。色相H、彩度S、明るさの値V"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-hue"},
+   {...scenario("色相を一周する場合と、明るさを同じにしたい場合は何を確かめますか？",rotateGlazedPigments.measure.choices,[rotateGlazedPigments.measure.answer],"色を変えた前後を確認する"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-measure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
