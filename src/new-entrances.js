@@ -1,3 +1,4 @@
+import {bridgeExhibitInteraction} from "./workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit.js";
 import {sharedExhibitVersions} from "./workshop-agree-on-a-shared-model-when-two-visitors-act-at-once.js";
 import {branchingFilmBuffers} from "./workshop-prepare-both-branches-before-the-museum-film-reaches-a-fork.js";
 import {motionToPhotonBudget} from "./workshop-measure-a-view-update-from-motion-to-light-and-reduce-its-cost.js";
@@ -11555,6 +11556,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ版を見て二人が別の操作を送りました。回転後に、回転前を前提とした移動が届いたらどうしますか？",sharedExhibitVersions.collision.choices,[sharedExhibitVersions.collision.answer],"二人が同じ模型の版5を見ながら操作する"),operationTrial:"fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-collision"},
    {...scenario("通知の順番が入れ替わり、同じ操作の再送と欠けた差分も届きました。どうそろえますか？",sharedExhibitVersions.delivery.choices,[sharedExhibitVersions.delivery.answer],"その後に来場者へ状態を届ける"),operationTrial:"fpl-workshop-agree-on-a-shared-model-when-two-visitors-act-at-once-delivery"},
+  ]},
+ 'workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit':{region:'workshop',title:"橋の部品を選び、仮想の展示台で動かそう",goal:"つかんで動かす操作を試し、遠くの部品の選び方と、使えるか確かめる条件を選びます。",person:'lira',
+  endingAlt:"仮想の橋の支持台をつかみ、位置や向きを試せる展示室",
+  intro:"工房で橋の仕組みを見せます。来場者が部品を選び、奥へ動かしたり回したりして裏側を見られるようにします。",
+  lesson:"三次元の操作では、選択、位置の移動、回転、手放す操作を分けます。光線で示す、手を近づける、一覧から選ぶなど装置や場面に合わせられます。どの状態で何ができるかを決め、角度と位置を伝え、操作を取り消すか元に戻す手順も確認します。",
+  scenarios:[
+   {...scenario("模型をつかみ、奥へ一回動かして右へ一回回します。記録はどう変わりますか？",bridgeExhibitInteraction.transform.choices,[bridgeExhibitInteraction.transform.answer],"模型をつかんで、位置と向きを調整する"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-transform"},
+   {...scenario("手では届かない奥行きに部品があります。光線を向けたとき、どちらを選びますか？",bridgeExhibitInteraction.select.choices,[bridgeExhibitInteraction.select.answer],"参加者が指す方向に見える、二つの部品"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-select"},
+   {...scenario("展示の操作が正しくできることを確認するには、何を試しますか？",bridgeExhibitInteraction.testApp.choices,[bridgeExhibitInteraction.testApp.answer],"展示の操作を作ってから確かめたい場面"),operationTrial:"fpl-workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit-testApp"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
