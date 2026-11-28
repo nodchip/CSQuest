@@ -1,3 +1,4 @@
+import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
 import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
 import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
 import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
@@ -8609,6 +8610,15 @@ export const newEntrances={
    {...scenario("全条件を満たす候補を二人で調べます。何を分けますか？",parallelSatisfiabilityBranches.branches.choices,[parallelSatisfiabilityBranches.branches.answer],"札Aを選ぶかどうかで候補を分けます。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-branches"},
    {...scenario("Aを使う枝では候補がありません。全体について何を調べますか？",parallelSatisfiabilityBranches.results.choices,[parallelSatisfiabilityBranches.results.answer],"まだ調べていないAを使わない枝があります。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-results"},
    {...scenario("小さな論理の仕事をまとめます。何に気をつけますか？",parallelSatisfiabilityBranches.logic.choices,[parallelSatisfiabilityBranches.logic.answer],"同じ記号は、同じ値で両方の条件を満たせるか見ます。"),operationTrial:"fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-logic"},
+  ]},
+ 'workshop-trace-four-rays-against-the-glass-sphere':{region:'workshop',title:"四本の光が球に触れる場所を確かめられました",goal:"位置を球に合わせてから、各光と球の交差を分けて計算しよう。",person:'lira',
+  endingAlt:"四つの角度から伸びる光を球のそばで測り、触れた場所を照合する工房の係。",
+  intro:"光が球に当たるかを調べます。中心に向かう光と、端に近い光を別々に見て、描く画面の点に結果を渡しましょう。",
+  lesson:"描画で光を追う時は、物体と光を同じ座標にそろえてから交差を調べます。一つの読み取り専用の場面に対して、各光を分けて計算できます。物体の端で一度だけ触れる場合や、近い場所を通る場合は、期待する結果と誤差を確かめます。",
+  scenarios:[
+   {...scenario("球の中心を0として交差を計算します。何をしますか？",parallelRaySphereGeometry.transform.choices,[parallelRaySphereGeometry.transform.answer],"工房内の位置と、球を基準にした位置を区別します。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-transform"},
+   {...scenario("なぜ四本を別々に調べますか？",parallelRaySphereGeometry.hits.choices,[parallelRaySphereGeometry.hits.answer],"中心からの横位置と、球の半径を比べます。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-hits"},
+   {...scenario("四本の光を同時に計算します。正しさはどう確かめますか？",parallelRaySphereGeometry.render.choices,[parallelRaySphereGeometry.render.answer],"それぞれが書く場所と、交差の条件を見ます。"),operationTrial:"fpl-workshop-trace-four-rays-against-the-glass-sphere-render"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

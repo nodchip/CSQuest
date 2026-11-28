@@ -1,3 +1,4 @@
+import {parallelRaySphereGeometry} from "./workshop-trace-four-rays-against-the-glass-sphere.js";
 import {parallelSatisfiabilityBranches} from "./workshop-split-the-guilds-logic-puzzle-into-two-cases.js";
 import {parallelDiffusionBoundary} from "./workshop-share-the-edge-temperatures-before-the-next-tick.js";
 import {parallelGraphFrontiers} from "./workshop-mark-the-next-trail-frontier-without-counting-a-place-twice.js";
@@ -5485,6 +5486,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-trace-four-rays-against-the-glass-sphere-transform":{button:'workshop-trace-four-rays-against-the-glass-sphere-trial',label:"光を物体の座標に移す",success:"球を基準にした値を得られました。",run:parallelRaySphereGeometry.transform.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-four-rays-against-the-glass-sphere-hits":{button:'workshop-trace-four-rays-against-the-glass-sphere-trial',label:"当たる、触れる、外れる光を区別する",success:"四本の交差を分けられました。",run:parallelRaySphereGeometry.hits.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-trace-four-rays-against-the-glass-sphere-render":{button:'workshop-trace-four-rays-against-the-glass-sphere-trial',label:"光を分担し、交差の出力を検算する",success:"すべての光の結果を照合できました。",run:parallelRaySphereGeometry.render.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-branches":{button:'workshop-split-the-guilds-logic-puzzle-into-two-cases-trial',label:"論理の探索を二つに分ける",success:"全部の候補を二人に割り振れました。",run:parallelSatisfiabilityBranches.branches.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-results":{button:'workshop-split-the-guilds-logic-puzzle-into-two-cases-trial',label:"一方の失敗と全体の失敗を区別する",success:"全条件を満たす別の枝を見つけられました。",run:parallelSatisfiabilityBranches.results.run,draw:drawNoticeLogicTable},
  "fpl-workshop-split-the-guilds-logic-puzzle-into-two-cases-logic":{button:'workshop-split-the-guilds-logic-puzzle-into-two-cases-trial',label:"分担する候補と共有する値を区別する",success:"組み合わせる答えの条件も確かめられました。",run:parallelSatisfiabilityBranches.logic.run,draw:drawNoticeLogicTable},
