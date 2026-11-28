@@ -94,7 +94,8 @@ const chains={
   ['follow-the-workshops-quantum-experiments'],
   ['keep-the-workshops-machines-usable-over-time'],
   ['split-and-coordinate-work-in-the-workshop'],
-  ['communicate-between-workshops-and-devices']
+  ['communicate-between-workshops-and-devices'],
+  ['coordinate-the-workshops-parallel-activities']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

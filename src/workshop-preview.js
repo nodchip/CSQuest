@@ -1,3 +1,4 @@
+import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
 import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
 import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
@@ -5444,6 +5445,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-close-only-after-the-last-bench-has-finished-join":{button:'workshop-close-only-after-the-last-bench-has-finished-trial',label:"すべての終了を確認して閉じる",success:"最後の仕事が片づいた時刻を確かめられました。",run:closeAfterAllTasks.join.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-close-only-after-the-last-bench-has-finished-failure":{button:'workshop-close-only-after-the-last-bench-has-finished-trial',label:"失敗を記録して残りの終了を待つ",success:"すべての仕事の結果を確認できました。",run:closeAfterAllTasks.failure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-close-only-after-the-last-bench-has-finished-compare":{button:'workshop-close-only-after-the-last-bench-has-finished-trial',label:"途中の同期と活動の終了を区別する",success:"目的に合う待ち方を選べました。",run:closeAfterAllTasks.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-layout":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"複製して故障に備える構成を選ぶ",success:"一部の停止を想定した配置を決められました。",run:replicatedStoreAfterFailure.layout.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-leader":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"障害後の読取りと更新を確認する",success:"もとの値を保ち、新しい更新も確かめられました。",run:replicatedStoreAfterFailure.leader.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-loss":{button:'workshop-keep-the-warehouse-map-after-the-leader-stops-trial',label:"過半数を失った時の更新を扱う",success:"確認できる結果を約束できました。",run:replicatedStoreAfterFailure.loss.run,draw:drawNoticeLogicTable},

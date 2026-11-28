@@ -1,3 +1,4 @@
+import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
 import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
 import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
 import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
@@ -8199,6 +8200,15 @@ export const newEntrances={
    {...scenario("一か所が止まった後も、帳面を読めるようにします。どの構成を選びますか？",replicatedStoreAfterFailure.layout.choices,[replicatedStoreAfterFailure.layout.answer],"同じ場所の別名より、読み書きに必要な数と置く場所を見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-layout"},
    {...scenario("代表が止まり、残る二つは通信できます。青い荷の数をどう確認しますか？",replicatedStoreAfterFailure.leader.choices,[replicatedStoreAfterFailure.leader.answer],"新しい代表が決まった後の読取りと更新を見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-leader"},
    {...scenario("残りが一つになり、11への更新に応答がありません。利用者にどう伝えますか？",replicatedStoreAfterFailure.loss.choices,[replicatedStoreAfterFailure.loss.answer],"確定を裏づける応答を得たか見ます。"),operationTrial:"fpl-workshop-keep-the-warehouse-map-after-the-leader-stops-loss"},
+  ]},
+ 'workshop-close-only-after-the-last-bench-has-finished':{region:'workshop',title:"三つの仕事が終わってから工房を閉じられました",goal:"同時に始めた仕事の成功・失敗と片づけを確かめ、正しく閉じよう。",person:'lira',
+  endingAlt:"工房の三つの台から作業を終えた係が道具を戻し、受付の担当が最後の終了報告を確かめている。",
+  intro:"札と台車と灯りを別々に確かめます。最初に結果が出た時と、全員が道具を片づけた時を区別しましょう。",
+  lesson:"バリアは、活動が決めた区切りに全員で到達するまで、次へ進むのを待つ仕組みです。全体を閉じる場合は、開始したそれぞれの活動の結果と、必要な片づけを確認します。一人の失敗を受け取った時点で、他の人も終了したとは判断できません。",
+  scenarios:[
+   {...scenario("三つの仕事が異なる刻みに終わります。全員が終わってから工房を閉じるにはいつですか？",closeAfterAllTasks.join.choices,[closeAfterAllTasks.join.answer],"最も遅く終わる仕事も含めます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-join"},
+   {...scenario("台車の点検に失敗しましたが、灯り係はまだ仕事をしています。どうしますか？",closeAfterAllTasks.failure.choices,[closeAfterAllTasks.failure.answer],"失敗の報告と、別の仕事が終わる時を分けます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-failure"},
+   {...scenario("全員が区切りに着くことと、仕事を閉じる条件はどう違いますか？",closeAfterAllTasks.compare.choices,[closeAfterAllTasks.compare.answer],"区切りの後に仕事を続けるか考えます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

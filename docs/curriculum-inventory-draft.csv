@@ -2667,7 +2667,7 @@ PDC-Coordination:トピック:CS Core:1,PDC,PDC-Coordination,トピック,CS Cor
 PDC-Coordination:トピック:CS Core:1a,PDC,PDC-Coordination,トピック,CS Core,1a,依存により競合回避・終了を保証,検証済み,鍵を手にしてから共有札を読む順を試す。別の課題ではすべての完了がそろってから終了する。,coverage-pdc-coordination.md,12,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Core,1b,依存循環の回避・単調条件・不要な依存の除去,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,coverage-pdc-coordination.md,13,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2,PDC,PDC-Coordination,トピック,CS Core,2,制御構造と設計パターン,部分,90・178・629で完了待ち、キュー、条件確認を操作。一般の制御や実装は未評価。,coverage-pdc-coordination.md,14,原典照合結果は監査記録参照・親子重複候補
-PDC-Coordination:トピック:CS Core:2a,PDC,PDC-Coordination,トピック,CS Core,2a,完了に基づくバリア・join・終了制御,部分,90でバリア、628で終了待ちを操作。一般の終了制御は未評価。,coverage-pdc-coordination.md,15,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:2a,PDC,PDC-Coordination,トピック,CS Core,2a,完了に基づくバリア・join・終了制御,検証済み,三つの終了時刻、途中停止と片づけ、中間のバリアと最終の終了制御を区別する。,coverage-pdc-coordination.md,15,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Core,2b,キュー・生産者消費者,部分,178で容量１とセマフォを操作。一般のキューや実装は未評価。,coverage-pdc-coordination.md,16,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Core,2c,条件に基づく再試行・待機・通知等,部分,567で再試行、629で通知後の条件再確認を操作。一般のバックオフ等は未評価。,coverage-pdc-coordination.md,17,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2d,PDC,PDC-Coordination,トピック,CS Core,2d,反応型の継続処理,部分,92で出来事の待機と処理を操作。一般の継続処理は未評価。,coverage-pdc-coordination.md,18,原典照合結果は監査記録参照
@@ -2692,7 +2692,7 @@ PDC-Coordination:トピック:KA Core:4j,PDC,PDC-Coordination,トピック,KA Co
 PDC-Coordination:トピック:KA Core:4k,PDC,PDC-Coordination,トピック,KA Core,4k,予定・並列ループ・パイプライン・入れ子並列,部分,418で４計算を２人に割当。一般の制御構造は未評価。,coverage-pdc-coordination.md,37,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4l,PDC,PDC-Coordination,トピック,KA Core,4l,例外・故障・検出・耐障害性,部分,502でゼロ除算後の中止を操作。一般の例外伝播や障害耐性は未評価。,coverage-pdc-coordination.md,38,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:CS Core:1,PDC,PDC-Coordination,学習成果,CS Core,1,与えられたプログラムの競合を回避・修復,ゲーム内の代替評価を検証済み,同じ鍵で読みと書戻しの全体を守り、二人がどちらから始めても更新を失わない順序を選ぶ。実コードの修復は評価外。,coverage-pdc-coordination.md,44,原典照合結果は監査記録参照
-PDC-Coordination:学習成果:CS Core:2,PDC,PDC-Coordination,学習成果,CS Core,2,並行作業の完了後に正しく終了,部分,90で２人の準備後に集計。実プログラムの終了制御は未評価。,coverage-pdc-coordination.md,45,原典照合結果は監査記録参照
+PDC-Coordination:学習成果:CS Core:2,PDC,PDC-Coordination,学習成果,CS Core,2,並行作業の完了後に正しく終了,ゲーム内の代替評価を検証済み,各作業の完了と片づけを待ち、失敗と残る活動を区別して閉じる操作を選ぶ。実コードは評価外。,coverage-pdc-coordination.md,45,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:3,PDC,PDC-Coordination,学習成果,KA Core,3,イベントを効率的に数える関数を書く,ゲーム内の代替評価を検証済み,[工房の依頼の検証](workshop-count-many-signals-with-fewer-shared-updates-audit.md)。毎回の原子的な更新と局所集約を選択し、更新回数と結果を確認する。コードの記述は評価外。,coverage-pdc-coordination.md,46,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:4,PDC,PDC-Coordination,学習成果,KA Core,4,複数方式で filter/map/reduce を書く,ゲーム内の代替評価を検証済み,[工房の依頼の検証](workshop-let-many-calculators-filter-and-sum-the-tags-audit.md)。逐次と並列の各段階を選んで同じ結果を照合する。自由な記述は評価外。,coverage-pdc-coordination.md,47,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:KA Core:5,PDC,PDC-Coordination,学習成果,KA Core,5,並列動作の完了後に次を実行,部分,90・130で完了後の集計を操作。実プログラムは未評価。,coverage-pdc-coordination.md,48,原典照合結果は監査記録参照
