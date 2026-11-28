@@ -151,7 +151,8 @@ const chains={
   ['curriculum-spd-web'],
   ['curriculum-spd-mobile'],
   ['curriculum-spd-robot'],
-  ['curriculum-spd-embedded']
+  ['curriculum-spd-embedded'],
+  ['curriculum-spd-game']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

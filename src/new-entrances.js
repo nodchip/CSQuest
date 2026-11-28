@@ -1,3 +1,4 @@
+import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
 import {portableAlarmApplicationDesign} from "./workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js";
 import {embeddedFormalDeadlineVerification} from "./workshop-check-a-formal-lantern-deadline-and-interpret-a-counterexample.js";
 import {embeddedSafetyAnalysis} from "./workshop-analyze-failure-cases-and-prioritize-protective-actions-for-a-model-lantern.js";
@@ -14945,6 +14946,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("旅人が頼んだ合図のために、どの状態を記録しますか？",portableAlarmApplicationDesign.observe.choices,[portableAlarmApplicationDesign.observe.answer],"必要な入力と状態"),operationTrial:"fpl-workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests-observe"},
    {...scenario("使う前にどの場面を確かめますか？",portableAlarmApplicationDesign.review.choices,[portableAlarmApplicationDesign.review.answer],"この模型の試験"),operationTrial:"fpl-workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests-review"},
+  ]},
+ 'workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces':{region:'workshop',title:"図形を動かすテレビの道具から、持ち歩いたり遠くで遊べたりする道具まで比べよう",goal:"機器が変わると、計算、入力と、遊べる場所がどう変わるか調べます。",person:'lira',
+  endingAlt:"工房には、テレビで二人が遊ぶ古い試作機、持ち歩く道具、遠くの人と同じ空間を観られる機器の記録があります。",
+  intro:"工房には、テレビで二人が遊ぶ古い試作機、持ち歩く道具、遠くの人と同じ空間を観られる機器の記録があります。",
+  lesson:"ゲームプラットフォームは、表示や入力、CPUとGPU、移動や通信の機能を変えながら発展してきました。同じ遊びでも、画面、使える道具、通信の条件に合わせて設計します。",
+  scenarios:[
+   {...scenario("1967〜68年の Brown Box の試作と後の機器で、何が変わりますか？",gamePlatformEvolution.observe.choices,[gamePlatformEvolution.observe.answer],"遊ぶ装置の変化"),operationTrial:"fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-observe"},
+   {...scenario("今の小さな装置にも同じ遊びを持っていくときに、どんな条件が変わりますか？",gamePlatformEvolution.review.choices,[gamePlatformEvolution.review.answer],"計算と接続の条件"),operationTrial:"fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
