@@ -1,3 +1,4 @@
+import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
 import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
 import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
@@ -9510,6 +9511,15 @@ export const newEntrances={
    {...scenario("負担が2増える候補を、温度4と温度1でそれぞれ採用しますか？",annealingScheduleCases.temperature.choices,[annealingScheduleCases.temperature.answer],"運ぶ負担が2増える候補を調べる"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-temperature"},
    {...scenario("局所最小を離れ、その後は悪化を抑えたいとき、どの温度の使い方が合いますか？",annealingScheduleCases.escape.choices,[annealingScheduleCases.escape.answer],"負担2の谷から、負担0の谷に向かう"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-escape"},
    {...scenario("温度を下げる二つのやり方を、どんな条件で比較しますか？",annealingScheduleCases.compareRuns.choices,[annealingScheduleCases.compareRuns.answer],"温度を下げる案を比較する"),operationTrial:"fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-compareRuns"},
+  ]},
+ 'workshop-test-a-new-lantern-pattern-from-two-parent-patterns':{region:'workshop',title:"灯りの組み合わせから、次に試す模様を選べました",goal:"並びと評価を表し、組み合わせて得た候補を試し、他の探索方法と使える条件を比べましょう。",person:'lira',
+  endingAlt:"工房の見習いが、木の梁に並べた灯りの覆いを変えて、二つの模様を見比べています。",
+  intro:"祭りで四つの灯りを決めた並びにしたいと相談されました。いくつかの並びを残し、部分を組み合わせたり、一つの灯りを変えたりします。",
+  lesson:"遺伝的アルゴリズムでは、候補の表し方と評価を決め、選んだ候補の交叉や変異で新しい候補を作ります。最適を確認できる条件や、変化の向きを使える場合と比べて手法を選びます。",
+  scenarios:[
+   {...scenario("四つの灯りを、ほしい並びへの近さでどう評価しますか？",geneticLanternPatternCases.encode.choices,[geneticLanternPatternCases.encode.answer],"四個の灯りを、明るい1と暗い0にする"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-encode"},
+   {...scenario("交叉や変異でできた並びのうち、何を確かめて次の候補に残しますか？",geneticLanternPatternCases.evolve.choices,[geneticLanternPatternCases.evolve.answer],"二枚を中央で切って入れ替え、必要なら一か所の値を変える"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-evolve"},
+   {...scenario("全列挙、遺伝的な探索、勾配による更新を、どういう問題に使いますか？",geneticLanternPatternCases.select.choices,[geneticLanternPatternCases.select.answer],"別の探索と、かけた仕事を比べる"),operationTrial:"fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-select"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

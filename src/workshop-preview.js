@@ -1,3 +1,4 @@
+import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
 import {expectimaxTideCases} from "./workshop-choose-a-plan-after-the-tide-can-change-it.js";
 import {stoneGameTablebaseCases} from "./workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved.js";
@@ -5573,6 +5574,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-encode":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"四つの灯りの順が保たれ、どの灯りが合ったかを比較できます。",run:geneticLanternPatternCases.encode.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-evolve":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"組み合わせ方で値が変わり、各候補をもう一度評価する必要があります。",run:geneticLanternPatternCases.evolve.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-a-new-lantern-pattern-from-two-parent-patterns-select":{button:'workshop-test-a-new-lantern-pattern-from-two-parent-patterns-trial',label:"この判断を試す",success:"離散の候補を扱うか、連続で変化の向きを使えるかを確かめます。",run:geneticLanternPatternCases.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-temperature":{button:'workshop-let-a-warmer-search-cross-the-ridge-before-cooling-trial',label:"この判断を試す",success:"同じ抽選値でも、温度が高い場合は悪化した候補を受け入れやすくなります。",run:annealingScheduleCases.temperature.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-escape":{button:'workshop-let-a-warmer-search-cross-the-ridge-before-cooling-trial',label:"この判断を試す",success:"固定した抽選では悪化を越えて別の谷に着けます。温度を下げると改善側に残りやすくなります。",run:annealingScheduleCases.escape.run,draw:drawNoticeLogicTable},
  "fpl-workshop-let-a-warmer-search-cross-the-ridge-before-cooling-compareRuns":{button:'workshop-let-a-warmer-search-cross-the-ridge-before-cooling-trial',label:"この判断を試す",success:"温度の変更がもたらす違いと、抽選によるばらつきを分けて見ます。",run:annealingScheduleCases.compareRuns.run,draw:drawNoticeLogicTable},
