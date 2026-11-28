@@ -1,3 +1,4 @@
+import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
@@ -10205,6 +10206,15 @@ export const newEntrances={
    {...scenario("二台の観測をどう地図に反映しますか？",SurveyorsJointCrossing.measure.choices,[SurveyorsJointCrossing.measure.answer],"二台が反対側から同じ通路を調べる"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-measure"},
    {...scenario("三つの同時移動はどれを許せますか？",SurveyorsJointCrossing.conflict.choices,[SurveyorsJointCrossing.conflict.answer],"東口が空いたことを確認した後"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-conflict"},
    {...scenario("片方だけ新しい予約を知るとき、どう出発しますか？",SurveyorsJointCrossing.sync.choices,[SurveyorsJointCrossing.sync.answer],"一台の報告が遅れて届いた"),operationTrial:"fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-sync"},
+  ]},
+ 'workshop-carry-with-a-person-using-space-and-clear-signals':{region:'workshop',title:"人と人形が間を空け、合図を確かめて布を運んだ",goal:"止まるまでの間隔、声や目で見る合図、人と人形で運ぶときの約束を決めてください。",person:'lira',
+  endingAlt:"布を持つ人と補助人形が、手を動かす前に見える停止の合図を確かめる様子",
+  intro:"工房の人と補助人形が一緒に大きな布を運びます。人形同士で使った時刻の約束に加え、一緒に持つ人の動きも確かめます。",
+  lesson:"人とロボットが空間や品を共有するときは、双方の動きと受ける力を見ます。言葉や札で明示した合図と、動きから推測する意図を分け、迷ったら止めて本人に確かめます。",
+  scenarios:[
+   {...scenario("止まるまでは互いにどれだけ近づきますか？",HumanRobotWorkshopCarry.space.choices,[HumanRobotWorkshopCarry.space.answer],"作業通路で人と人形が互いに近づく"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-space"},
+   {...scenario("三つの合図はどう読み分けますか？",HumanRobotWorkshopCarry.signals.choices,[HumanRobotWorkshopCarry.signals.answer],"大きな布を二人で運ぶ合図"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-signals"},
+   {...scenario("二台の人形同士の予約と、人と運ぶときの違いは何ですか？",HumanRobotWorkshopCarry.compare.choices,[HumanRobotWorkshopCarry.compare.answer],"二台の人形で運ぶ場合と比べる"),operationTrial:"fpl-workshop-carry-with-a-person-using-space-and-clear-signals-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

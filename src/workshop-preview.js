@@ -1,3 +1,4 @@
+import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
 import {SurveyorsJointCrossing} from "./workshop-share-which-branch-was-seen-before-two-robots-cross.js";
 import {VisualForgeCentering} from "./workshop-center-a-lantern-with-new-images-after-each-move.js";
 import {WorkshopJointDynamics} from "./workshop-adjust-a-joint-for-inertia-and-speed.js";
@@ -5642,6 +5643,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-space":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"止まるまでに人も進むので、双方の移動を数えます。人形が止まったあとにも、人の動きは変わり得ます。",run:HumanRobotWorkshopCarry.space.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-signals":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"決めて伝えた合図なら、言葉でも札でも明示できます。こちらが推測して読む動きは、本人が伝えた決定と分けます。",run:HumanRobotWorkshopCarry.signals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-carry-with-a-person-using-space-and-clear-signals-compare":{button:'workshop-carry-with-a-person-using-space-and-clear-signals-trial',label:"この判断を試す",success:"人と同じ物を持つと、体の動きや受け取る力にも影響します。時刻の調整に加え、双方が理解した合図と停止を使います。",run:HumanRobotWorkshopCarry.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-measure":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"観測を分担し、場所・時刻も記録すると、同じ場所の古い情報を見分けられます。新しい障害物があるときは横断を始めません。",run:SurveyorsJointCrossing.measure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-conflict":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"一つの時刻の場所と、前の時刻からどの辺を通るかを共同で予約します。逆向きに同じ辺を使う場合も止めます。",run:SurveyorsJointCrossing.conflict.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-which-branch-was-seen-before-two-robots-cross-sync":{button:'workshop-share-which-branch-was-seen-before-two-robots-cross-trial',label:"この判断を試す",success:"観測の分担と行動の調整をつなぎます。受信が遅れたときは、同じ予約が確かめられるまで移動を許可しません。",run:SurveyorsJointCrossing.sync.run,draw:drawNoticeLogicTable},
