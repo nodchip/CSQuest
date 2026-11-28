@@ -1,3 +1,4 @@
+import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
@@ -7495,6 +7496,16 @@ export const newEntrances={
    {...scenario("二つの素子から一刻遅れて届くと、Cはいつ発火しますか？",whenTwoPulsesMeet.propagate.choices,[whenTwoPulsesMeet.propagate.answer],"Cに届く時刻を並べ、二回目に合計が1以上か調べます。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-propagate"},
    {...scenario("信号が少ない時は、どんな処理を減らせますか？",whenTwoPulsesMeet.events.choices,[whenTwoPulsesMeet.events.answer],"確認した回数と、信号が届いた回数は違うことに注意します。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-events"},
    {...scenario("新しい用途で、同じ仕組みが役立つかどう確かめますか？",whenTwoPulsesMeet.ideal.choices,[whenTwoPulsesMeet.ideal.answer],"時刻が答えに関わるか、必要な精度と時間も見ます。"),operationTrial:"fpl-workshop-pass-a-signal-when-the-two-pulses-meet-ideal"},
+  ]},
+ 'workshop-fit-small-calculating-plates-together':{region:'workshop',title:"小さな計算板を組み合わせられました",goal:"計算板を一体、横並び、積層で組み、接続の遅れと熱、良品の費用を比べよう。",person:'lira',
+  endingAlt:"工房の職人が小さな計算板を一つの土台に合わせ、隣の積み重ねた板では真鍮の放熱部品を確かめている。",
+  intro:"大きな計算台を一枚の板から切り出す案と、小さい板を組み合わせる案があります。使える一台をいくらで作れるか、配線が短い時の熱にも注目して選びましょう。",
+  lesson:"チップレットは、役割を分けた小さなダイを一つのパッケージに組み合わせます。3D集積ではダイを上下に重ね、近くつなげる設計ができます。接続、熱、部品の歩留まりと組立て後の歩留まりを確認して、用途に合う構成を選びます。",
+  scenarios:[
+   {...scenario("一体、横並び、積層では、同じ機能をどんな部品で作りますか？",fitCalculatingPlates.assemble.choices,[fitCalculatingPlates.assemble.answer],"別々のダイを作るか、どの向きでつなぐか見ます。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-assemble"},
+   {...scenario("今回の条件で、良品を一台手に入れる費用が少ないのはどれですか？",fitCalculatingPlates.yield.choices,[fitCalculatingPlates.yield.answer],"組む前と組んだ後の合格率を両方見ます。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-yield"},
+   {...scenario("接続を5 ns以内、最も熱い場所を85℃以内にするにはどうしますか？",fitCalculatingPlates.constraints.choices,[fitCalculatingPlates.constraints.answer],"両方の条件を満たす行を探します。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-constraints"},
+   {...scenario("使える一台ができたと確かめるには、いつ何を試しますか？",fitCalculatingPlates.inspect.choices,[fitCalculatingPlates.inspect.answer],"部品の良さと、組んで負荷をかけた時の動きを分けます。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-inspect"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
@@ -5375,6 +5376,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-fit-small-calculating-plates-together-assemble":{button:'workshop-fit-small-calculating-plates-together-trial',label:"三つの組み立て方を比べる",success:"パッケージの中でどのようにつなぐかを選べました。",run:fitCalculatingPlates.assemble.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-small-calculating-plates-together-yield":{button:'workshop-fit-small-calculating-plates-together-trial',label:"良品一つ当たりの費用を比べる",success:"部品と接続を含めた良品の費用を比べられました。",run:fitCalculatingPlates.yield.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-small-calculating-plates-together-constraints":{button:'workshop-fit-small-calculating-plates-together-trial',label:"つないだときの遅れと温度を調べる",success:"接続も温度も条件内に収まりました。",run:fitCalculatingPlates.constraints.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-fit-small-calculating-plates-together-inspect":{button:'workshop-fit-small-calculating-plates-together-trial',label:"組立てと実行の確認を選ぶ",success:"工房に合う構成を、組み立てて確かめられました。",run:fitCalculatingPlates.inspect.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-close":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"二つの時刻の組を比べる",success:"間隔によって発火するかどうかが変わりました。",run:whenTwoPulsesMeet.close.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-propagate":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"三つの素子の発火をたどる",success:"別々に作られた信号が、Cで合わさりました。",run:whenTwoPulsesMeet.propagate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pass-a-signal-when-the-two-pulses-meet-events":{button:'workshop-pass-a-signal-when-the-two-pulses-meet-trial',label:"定期確認と信号の回数を比べる",success:"回数の違いと、実機で調べるものを区別できました。",run:whenTwoPulsesMeet.events.run,draw:drawNoticeLogicTable},
