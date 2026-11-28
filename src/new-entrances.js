@@ -1,3 +1,4 @@
+import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
@@ -14013,6 +14014,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("今読み取りに異常があり、他の窓口にも影響しそうです。最初にどうしますか？",recoverFromProtectedCopies.observe.choices,[recoverFromProtectedCopies.observe.answer],"つながりと証拠"),operationTrial:"fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-observe"},
    {...scenario("同じ種類の事故に備えて、どの備えを試しますか？",recoverFromProtectedCopies.review.choices,[recoverFromProtectedCopies.review.answer],"予防、点検と復旧"),operationTrial:"fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-review"},
+  ]},
+ 'workshop-update-a-verified-ferry-component-and-check-all-installed-versions':{region:'workshop',title:"取り替える部品の来歴を確かめ、港で使う版を調べよう",goal:"直接・間接の利用を調べ、信頼できる配布元で更新した結果を確認します。",person:'lira',
+  endingAlt:"港の道具の部品に、供給元から修正のお知らせが届きました。工房で直接選んだ部品の先にも、その部品を使っている道具があります。",
+  intro:"港の道具の部品に、供給元から修正のお知らせが届きました。工房で直接選んだ部品の先にも、その部品を使っている道具があります。",
+  lesson:"安全に外部の部品を使うには、直接と間接の依存、版、出所、使うときの契約を確かめます。修正は取得から試験、展開、稼働版の確認まで管理します。",
+  scenarios:[
+   {...scenario("修正が必要かを確かめるため、最初に見るものは何ですか？",ferryDependencyLifecycle.observe.choices,[ferryDependencyLifecycle.observe.answer],"部品が使われている場所"),operationTrial:"fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-observe"},
+   {...scenario("正式な新しい版を用意しました。入れたら何を確認しますか？",ferryDependencyLifecycle.review.choices,[ferryDependencyLifecycle.review.answer],"更新の記録"),operationTrial:"fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

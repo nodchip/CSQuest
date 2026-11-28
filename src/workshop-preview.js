@@ -1,3 +1,4 @@
+import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
 import {defensiveAlertThresholds} from "./workshop-review-malware-alert-thresholds-using-synthetic-labeled-records.js";
 import {safeAssessmentScope} from "./workshop-review-authorized-assessment-records-and-retest-the-fixed-guard.js";
@@ -6051,6 +6052,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-observe":{button:'workshop-update-a-verified-ferry-component-and-check-all-installed-versions-trial',label:"この判断を試す",success:"間接の依存でも稼働する構成に含まれます。出所と部品の版を特定します。",run:ferryDependencyLifecycle.observe.run,reference:ferryDependencyLifecycle.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-review":{button:'workshop-update-a-verified-ferry-component-and-check-all-installed-versions-trial',label:"この判断を試す",success:"修正を受け取ること、配ること、運用で使う版を確かめることを分けます。",run:ferryDependencyLifecycle.review.run,reference:ferryDependencyLifecycle.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-observe":{button:'workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial',label:"この判断を試す",success:"広がりを抑え、調査の記録を守りながら必要な案内を続けます。",run:recoverFromProtectedCopies.observe.run,reference:recoverFromProtectedCopies.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-restore-a-harbor-service-from-separately-protected-clean-copies-review":{button:'workshop-restore-a-harbor-service-from-separately-protected-clean-copies-trial',label:"この判断を試す",success:"予防と復旧の両方を用意します。写しを戻せるか、結果が使えるかを試します。",run:recoverFromProtectedCopies.review.run,reference:recoverFromProtectedCopies.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-observe":{button:'workshop-review-malware-alert-thresholds-using-synthetic-labeled-records-trial',label:"この判断を試す",success:"警報の総数は正しい警報と誤報の合計です。中間で警報22件のうち16件が実際の危険で、適合率は約73％です。",run:defensiveAlertThresholds.observe.run,reference:defensiveAlertThresholds.observe.reference,draw:drawNoticeLogicTable},
