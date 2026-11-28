@@ -1,3 +1,4 @@
+import {buffersPermitsPredicates} from "./workshop-keep-the-incoming-work-within-two-open-slots.js";
 import {closeAfterAllTasks} from "./workshop-close-only-after-the-last-bench-has-finished.js";
 import {replicatedStoreAfterFailure} from "./workshop-keep-the-warehouse-map-after-the-leader-stops.js";
 import {optimisticConflictAndProgress} from "./workshop-decide-when-to-wait-and-when-to-retry-an-update.js";
@@ -8209,6 +8210,15 @@ export const newEntrances={
    {...scenario("三つの仕事が異なる刻みに終わります。全員が終わってから工房を閉じるにはいつですか？",closeAfterAllTasks.join.choices,[closeAfterAllTasks.join.answer],"最も遅く終わる仕事も含めます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-join"},
    {...scenario("台車の点検に失敗しましたが、灯り係はまだ仕事をしています。どうしますか？",closeAfterAllTasks.failure.choices,[closeAfterAllTasks.failure.answer],"失敗の報告と、別の仕事が終わる時を分けます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-failure"},
    {...scenario("全員が区切りに着くことと、仕事を閉じる条件はどう違いますか？",closeAfterAllTasks.compare.choices,[closeAfterAllTasks.compare.answer],"区切りの後に仕事を続けるか考えます。"),operationTrial:"fpl-workshop-close-only-after-the-last-bench-has-finished-compare"},
+  ]},
+ 'workshop-keep-the-incoming-work-within-two-open-slots':{region:'workshop',title:"工房の空きに合わせて、すべての依頼を受け渡せました",goal:"列の空きと、次の札が読める条件を別々に扱おう。",person:'lira',
+  endingAlt:"受付係が二つの置き場所を点検し、次の札が届いた方を別の係に知らせている。",
+  intro:"工房の受付には、仕事を二つまで置けます。新しい仕事を渡す人と、次の仕事を取る人が待つ条件を決めましょう。",
+  lesson:"生産者は列に仕事を入れ、消費者は列から読み取ります。セマフォで、使える資源の数を管理できます。条件変数の通知を受けたときは、必要な条件が実際に満たされたかを調べます。列を共有する場合は、札を入れたり取ったりする操作も適切に保護します。",
+  scenarios:[
+   {...scenario("二つの置き場所がAとBで埋まりました。次のCはいつ置けますか？",buffersPermitsPredicates.slots.choices,[buffersPermitsPredicates.slots.answer],"使える場所の数が増える時を探します。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-slots"},
+   {...scenario("読み手が待っていると通知が来ました。最初に何をしますか？",buffersPermitsPredicates.consumer.choices,[buffersPermitsPredicates.consumer.answer],"別の読み手が同じ列を見ている可能性も考えます。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-consumer"},
+   {...scenario("空きの数を管理する方法と、札があることを知らせる方法をどう使い分けますか？",buffersPermitsPredicates.control.choices,[buffersPermitsPredicates.control.answer],"資源の数、通知、列に入っている物を分けます。"),operationTrial:"fpl-workshop-keep-the-incoming-work-within-two-open-slots-control"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

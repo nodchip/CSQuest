@@ -2668,7 +2668,7 @@ PDC-Coordination:トピック:CS Core:1a,PDC,PDC-Coordination,トピック,CS Co
 PDC-Coordination:トピック:CS Core:1b,PDC,PDC-Coordination,トピック,CS Core,1b,依存循環の回避・単調条件・不要な依存の除去,検証済み,循環が残す待ちを試し、完了の条件は一度そろうと保たれることを確かめ、余分な待ちを外す。,coverage-pdc-coordination.md,13,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2,PDC,PDC-Coordination,トピック,CS Core,2,制御構造と設計パターン,部分,90・178・629で完了待ち、キュー、条件確認を操作。一般の制御や実装は未評価。,coverage-pdc-coordination.md,14,原典照合結果は監査記録参照・親子重複候補
 PDC-Coordination:トピック:CS Core:2a,PDC,PDC-Coordination,トピック,CS Core,2a,完了に基づくバリア・join・終了制御,検証済み,三つの終了時刻、途中停止と片づけ、中間のバリアと最終の終了制御を区別する。,coverage-pdc-coordination.md,15,原典照合結果は監査記録参照
-PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Core,2b,キュー・生産者消費者,部分,178で容量１とセマフォを操作。一般のキューや実装は未評価。,coverage-pdc-coordination.md,16,原典照合結果は監査記録参照
+PDC-Coordination:トピック:CS Core:2b,PDC,PDC-Coordination,トピック,CS Core,2b,キュー・生産者消費者,検証済み,空き枠に追加する生産者と、列に札があることを確かめる消費者の固定例。,coverage-pdc-coordination.md,16,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2c,PDC,PDC-Coordination,トピック,CS Core,2c,条件に基づく再試行・待機・通知等,部分,567で再試行、629で通知後の条件再確認を操作。一般のバックオフ等は未評価。,coverage-pdc-coordination.md,17,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:2d,PDC,PDC-Coordination,トピック,CS Core,2d,反応型の継続処理,部分,92で出来事の待機と処理を操作。一般の継続処理は未評価。,coverage-pdc-coordination.md,18,原典照合結果は監査記録参照
 PDC-Coordination:トピック:CS Core:3,PDC,PDC-Coordination,トピック,CS Core,3,原子性,部分,16・567・631で排他や鍵の取得を操作。実装や一般の進行保証は未評価。,coverage-pdc-coordination.md,19,原典照合結果は監査記録参照・親子重複候補
@@ -2688,7 +2688,7 @@ PDC-Coordination:トピック:KA Core:4f,PDC,PDC-Coordination,トピック,KA Co
 PDC-Coordination:トピック:KA Core:4g,PDC,PDC-Coordination,トピック,KA Core,4g,分散ロックと信頼性,部分,817で期限切れの古い要求と保存先での番号検査を、２つの到着順で比較。実サービス、障害・認証や一般の保証は未評価。,coverage-pdc-coordination.md,33,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4h,PDC,PDC-Coordination,トピック,KA Core,4h,時計・カウンター・future 等によるバリアの代替,部分,503で時計推定、130で小計の集約を操作。一般のバリア代替・実装は未評価。,coverage-pdc-coordination.md,34,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4i,PDC,PDC-Coordination,トピック,KA Core,4i,投機・選択・取消しと観測・安全性,部分,502で探索の中止依頼と後片付けを比較。一般の取消し・安全性は未評価。,coverage-pdc-coordination.md,35,原典照合結果は監査記録参照
-PDC-Coordination:トピック:KA Core:4j,PDC,PDC-Coordination,トピック,KA Core,4j,セマフォと条件変数による資源制御,部分,178・629で容量１と条件再確認を操作。実実装は未評価。,coverage-pdc-coordination.md,36,原典照合結果は監査記録参照
+PDC-Coordination:トピック:KA Core:4j,PDC,PDC-Coordination,トピック,KA Core,4j,セマフォと条件変数による資源制御,検証済み,二つの許可の取得・返却、条件変数の通知と述語の確認を区別する。,coverage-pdc-coordination.md,36,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4k,PDC,PDC-Coordination,トピック,KA Core,4k,予定・並列ループ・パイプライン・入れ子並列,部分,418で４計算を２人に割当。一般の制御構造は未評価。,coverage-pdc-coordination.md,37,原典照合結果は監査記録参照
 PDC-Coordination:トピック:KA Core:4l,PDC,PDC-Coordination,トピック,KA Core,4l,例外・故障・検出・耐障害性,部分,502でゼロ除算後の中止を操作。一般の例外伝播や障害耐性は未評価。,coverage-pdc-coordination.md,38,原典照合結果は監査記録参照
 PDC-Coordination:学習成果:CS Core:1,PDC,PDC-Coordination,学習成果,CS Core,1,与えられたプログラムの競合を回避・修復,ゲーム内の代替評価を検証済み,同じ鍵で読みと書戻しの全体を守り、二人がどちらから始めても更新を失わない順序を選ぶ。実コードの修復は評価外。,coverage-pdc-coordination.md,44,原典照合結果は監査記録参照
