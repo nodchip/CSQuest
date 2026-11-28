@@ -1,3 +1,4 @@
+import {workshopWaitForTheApprenticeToFinishTrials} from "./workshop-wait-for-the-apprentice-to-finish.js";
 import {workshopKeepTwoForgesWorkingSafelyTrials} from "./workshop-keep-two-forges-working-safely.js";
 import {workshopGiveTheNextWorkerATurnTrials} from "./workshop-give-the-next-worker-a-turn.js";
 import {workshopKeepBothLedgerIncrementsTrials} from "./workshop-keep-both-ledger-increments.js";
@@ -5264,6 +5265,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-wait-for-the-apprentice-to-finish-life":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"仕事の状態の変化を追う",success:"待機から実行できる状態へ戻す流れを確認しました。",run:workshopWaitForTheApprenticeToFinishTrials.life.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-the-apprentice-to-finish-structure":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"再開するための情報と共有するものを選ぶ",success:"スレッドの状態と共有資源を分けました。",run:workshopWaitForTheApprenticeToFinishTrials.structure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-the-apprentice-to-finish-actual":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"joinの前後の状態を照合する",success:"実験で、待ち時間を決めた場合の動きを確かめました。",run:workshopWaitForTheApprenticeToFinishTrials.actual.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-wait-for-the-apprentice-to-finish-join":{button:'workshop-wait-for-the-apprentice-to-finish-trial',label:"joinとdetachを使う場面を選ぶ",success:"作業の結果と、資源を回収する方法を区別しました。",run:workshopWaitForTheApprenticeToFinishTrials.join.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-forges-working-safely-spin":{button:'workshop-keep-two-forges-working-safely-trial',label:"二つの鍵の取り方を試す",success:"二人が一緒に入る状態を防げました。",run:workshopKeepTwoForgesWorkingSafelyTrials.spin.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-forges-working-safely-waiting":{button:'workshop-keep-two-forges-working-safely-trial',label:"待ちが短いときと長いときを選ぶ",success:"待つ方式がCPUをどのように使うか比べました。",run:workshopKeepTwoForgesWorkingSafelyTrials.waiting.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-two-forges-working-safely-reentrant":{button:'workshop-keep-two-forges-working-safely-trial',label:"共通の札と呼出しごとの記録を比べる",success:"元の道具へ戻ったときの記録を守れました。",run:workshopKeepTwoForgesWorkingSafelyTrials.reentrant.run,draw:drawNoticeLogicTable},

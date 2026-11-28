@@ -2428,8 +2428,8 @@ OS-Concurrency:トピック:CS Core:2,OS,OS-Concurrency,トピック,CS Core,2,�
 OS-Concurrency:トピック:CS Core:3,OS,OS-Concurrency,トピック,CS Core,3,デッドロックと飢餓,検証済み,鍵を持ち合う待ちの輪と、仕事は進むが特定の作業だけ待ち続ける状態を比較する。,coverage-os-concurrency.md,11,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:4,OS,OS-Concurrency,トピック,CS Core,4,複数プロセッサ、スピンロックと再入,検証済み,複数のコアでの原子的な鍵の取得と待機、途中で再び呼ぶ処理が持つ状態、共有記憶を保護する順序を比較する。,coverage-os-concurrency.md,12,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:5,OS,OS-Concurrency,トピック,CS Core,5,複数プロセスと複数スレッド,検証済み,実際のスレッド内の共有・複製と、別プロセスへのパイプの通信を比較する。,coverage-os-concurrency.md,13,原典照合結果は監査記録参照
-OS-Concurrency:トピック:KA Core:6,OS,OS-Concurrency,トピック,KA Core,6,スレッドの生成・状態・構造,部分,628で生成・終了・合流を操作。一般の状態遷移や構造は未評価。,coverage-os-concurrency.md,14,原典照合結果は監査記録参照
-OS-Concurrency:トピック:KA Core:7,OS,OS-Concurrency,トピック,KA Core,7,スレッド API,部分,628で生成・join・detach に対応する模型を操作。実 API とエラー処理は未評価。,coverage-os-concurrency.md,15,原典照合結果は監査記録参照
+OS-Concurrency:トピック:KA Core:6,OS,OS-Concurrency,トピック,KA Core,6,スレッドの生成・状態・構造,検証済み,生成、実行可能、実行、待機、終了を追い、実行状態とプロセスの共有資源を区別する。,coverage-os-concurrency.md,14,原典照合結果は監査記録参照
+OS-Concurrency:トピック:KA Core:7,OS,OS-Concurrency,トピック,KA Core,7,スレッド API,検証済み,実際のPython start、join、is_aliveの結果と失敗を照合し、POSIX pthread_joinとpthread_detachの契約を比べる。,coverage-os-concurrency.md,15,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:8,OS,OS-Concurrency,トピック,KA Core,8,デッドロックと飢餓の条件・緩和,部分,30・631で４条件と取得順・一括取得、177で飢餓を比較。一般の緩和策・公平性は未評価。,coverage-os-concurrency.md,16,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:9,OS,OS-Concurrency,トピック,KA Core,9,セマフォ・ミューテックス・条件変数による安全な実装,部分,16・178・629・832で排他、セマフォ、待機時の鍵の解放と再確認を操作。実装と一般の同期機構は未評価。,coverage-os-concurrency.md,17,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:10,OS,OS-Concurrency,トピック,KA Core,10,共有メモリの競合,部分,15で読取りと書込みの順序を操作。一般の実行や実メモリモデルは未評価。,coverage-os-concurrency.md,18,原典照合結果は監査記録参照
