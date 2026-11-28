@@ -1,3 +1,4 @@
+import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
@@ -5284,6 +5285,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-to-place-the-ledger-pages-allocate":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"連続、連結、索引の割当てを選ぶ",success:"離れた空きも使える配置を見つけました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"割当表のつながりと空きを追う",success:"必要な連結を保ったまま、空いた棚を再利用しました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-place-the-ledger-pages-names":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"名前を探す構造と実体を分ける",success:"名前を付ける場所と、実体を示す情報を区別できました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.names.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-place-the-ledger-pages-design":{button:'workshop-choose-how-to-place-the-ledger-pages-trial',label:"用途に合うファイルシステムの構造を選ぶ",success:"読む順序と伸び方に合う方式を考えられました。",run:workshopChooseHowToPlaceTheLedgerPagesTrials.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-file-behind-the-shared-path-mount":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"書庫をつなぐ前後の道を追う",success:"道から見える本と、手に取った本を区別しました。",run:workshopFindTheFileBehindTheSharedPathTrials.mount.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-file-behind-the-shared-path-permission":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"書庫の探索と台帳の許可を照合する",success:"どの記録や場所を守る許可かを確認しました。",run:workshopFindTheFileBehindTheSharedPathTrials.permission.run,draw:drawNoticeLogicTable},
  "fpl-workshop-find-the-file-behind-the-shared-path-shared":{button:'workshop-find-the-file-behind-the-shared-path-trial',label:"実際に共有した台帳と別の版を比べる",success:"名前と台帳がどう結びつくか整理しました。",run:workshopFindTheFileBehindTheSharedPathTrials.shared.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {workshopChooseHowToPlaceTheLedgerPagesTrials} from "./workshop-choose-how-to-place-the-ledger-pages.js";
 import {workshopFindTheFileBehindTheSharedPathTrials} from "./workshop-find-the-file-behind-the-shared-path.js";
 import {workshopReadTheLedgerWithTheRightModeTrials} from "./workshop-read-the-ledger-with-the-right-mode.js";
 import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
@@ -6494,6 +6495,16 @@ export const newEntrances={
    {...scenario("本文を読んだり、名前を消したりするとき、どこに許可が要りますか？",workshopFindTheFileBehindTheSharedPathTrials.permission.choices,[workshopFindTheFileBehindTheSharedPathTrials.permission.answer],"本文の許可と、名前を持っている親ディレクトリの許可を見ます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-permission"},
    {...scenario("二つの名前から同じ台帳に届くとき、片方で書くとどうなりますか？",workshopFindTheFileBehindTheSharedPathTrials.shared.choices,[workshopFindTheFileBehindTheSharedPathTrials.shared.answer],"本文を変えることと、名前の付け先を変えることを比べます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-shared"},
    {...scenario("みんなが読む報告を更新する場合、どんな手順を選びますか？",workshopFindTheFileBehindTheSharedPathTrials.design.choices,[workshopFindTheFileBehindTheSharedPathTrials.design.answer],"途中の内容を見せるか、完成するまで別に置くかを考えます。"),operationTrial:"fpl-workshop-find-the-file-behind-the-shared-path-design"},
+  ]},
+ 'workshop-choose-how-to-place-the-ledger-pages':{region:'workshop',title:"散らばった棚に、台帳のページを置く",goal:"区画の配置と名前の構造を決め、ページをたどろう。",person:'lira',
+  endingAlt:"工房の仲間が散らばった空き棚に木の台帳の板を置き、つなぐ順番を確かめている。",
+  intro:"書庫で三枚の台帳を置く場所が必要です。空いている棚はありますが、三つ並んだ空きがありません。離れた棚をたどれるようにして、誰でも名前から台帳を見つけられるようにしましょう。",
+  lesson:"区画を連続して置く方法、次の区画をつないで置く方法、索引を持つ方法には異なる費用があります。FATでは連結の情報を割当表に置きます。ファイルの名前から実体を探す仕組みと、実体から保存場所を探す仕組みを分けて考えます。",
+  scenarios:[
+   {...scenario("空きが散らばっている場所に三ページを置くとき、どんな配置が使えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.answer],"連続する場所を探す場合と、離れた場所を結ぶ場合を比べます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-allocate"},
+   {...scenario("つないである二つのファイルのうち、一つだけ削除して使い直せますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.answer],"削除するファイルの先頭からたどった区画を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable"},
+   {...scenario("たくさんの台帳から必要なファイルを探すには、名前と識別子をどう使いますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.names.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.names.answer],"どこで名前が同じでもよいか、実体を識別するものは何か考えます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-names"},
+   {...scenario("台帳を順番に読む場合と、離れた位置をよく読む場合で、割当てをどう変えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.design.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.design.answer],"読取りと書き足しに必要な費用を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
