@@ -3238,7 +3238,7 @@ SEC-Governance:学習成果:KA Core:2,SEC,SEC-Governance,学習成果,KA Core,2,
 SEC-Governance:学習成果:KA Core:3,SEC,SEC-Governance,学習成果,KA Core,3,脅威を軽減する技術対策の説明・実装,ゲーム内の代替評価を検証済み,現在の役による更新、監査記録、失敗時の古い案内の部品を選択して、許可と拒否の結果を照合,coverage-sec-governance.md,22,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:4,SEC,SEC-Governance,学習成果,KA Core,4,プログラム・DB の漏えいリスクの特定・評価,ゲーム内の代替評価を検証済み,出力の個人情報とDBの広い閲覧、集計からの推論を別々に評価して対策を選ぶ,coverage-sec-governance.md,23,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:5,SEC,SEC-Governance,学習成果,KA Core,5,方針に沿うバックアップ戦略の設計・実装,ゲーム内の代替評価を検証済み,保護した写し、復元試験、RPOとRTOの数値、SQLiteを別ファイルへ復元した３行・２行の差を選ぶ,coverage-sec-governance.md,24,原典照合結果は監査記録参照
-SEC-Governance:学習成果:KA Core:6,SEC,SEC-Governance,学習成果,KA Core,6,法的要件に基づく漏えい通知方針の議論・実施,部分,1270で架空の期限と初報・補足を操作。実法令、実際の通知や自由な議論は未評価。,coverage-sec-governance.md,25,原典照合結果は監査記録参照
+SEC-Governance:学習成果:KA Core:6,SEC,SEC-Governance,学習成果,KA Core,6,法的要件に基づく漏えい通知方針の議論・実施,ゲーム内の代替評価を検証済み,GDPR 33条・34条の適用を仮定し、認知時点、監督機関と本人への通知、続報と記録を選ぶ,coverage-sec-governance.md,25,原典照合結果は監査記録参照
 SEC-Governance:学習成果:KA Core:7,SEC,SEC-Governance,学習成果,KA Core,7,クラウド委託のリスクと利点,部分,1269で２契約の担当、設定・控え・停止を比較。実サービス、契約や一般のリスクは未評価。,coverage-sec-governance.md,26,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:1,SEC,SEC-SEP,トピック,CS Core,1,プライバシーの原則と実践,検証済み,目的限定、最小化、通知・閲覧、保存と廃棄を選択,coverage-sec-sep.md,9,原典照合結果は監査記録参照
 SEC-SEP:トピック:CS Core:2,SEC,SEC-SEP,トピック,CS Core,2,安全性・プライバシーの破綻による社会的影響,検証済み,利用不可と間接的な影響、代替手段が届かない割合と未把握を区別,coverage-sec-sep.md,10,原典照合結果は監査記録参照

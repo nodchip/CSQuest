@@ -22,7 +22,7 @@
 | 3 | KA Core | 脅威を軽減する技術対策の説明・実装 | ゲーム内の代替評価を検証済み | 現在の役による更新、監査記録、失敗時の古い案内の部品を選択して、許可と拒否の結果を照合 |
 | 4 | KA Core | プログラム・DB の漏えいリスクの特定・評価 | ゲーム内の代替評価を検証済み | 出力の個人情報とDBの広い閲覧、集計からの推論を別々に評価して対策を選ぶ |
 | 5 | KA Core | 方針に沿うバックアップ戦略の設計・実装 | ゲーム内の代替評価を検証済み | 保護した写し、復元試験、RPOとRTOの数値、SQLiteを別ファイルへ復元した３行・２行の差を選ぶ |
-| 6 | KA Core | 法的要件に基づく漏えい通知方針の議論・実施 | 部分 | 1270で架空の期限と初報・補足を操作。実法令、実際の通知や自由な議論は未評価。 |
+| 6 | KA Core | 法的要件に基づく漏えい通知方針の議論・実施 | ゲーム内の代替評価を検証済み | GDPR 33条・34条の適用を仮定し、認知時点、監督機関と本人への通知、続報と記録を選ぶ |
 | 7 | KA Core | クラウド委託のリスクと利点 | 部分 | 1269で２契約の担当、設定・控え・停止を比較。実サービス、契約や一般のリスクは未評価。 |
 
 353の復旧時間は訓練を選んだ架空の条件であり、実際の復旧時間を保証しない。詳細と [NIST CSF FAQ](https://www.nist.gov/cyberframework/faqs) への参照は[既存調査](sec-governance.md)を参照。
@@ -42,3 +42,5 @@
 操作、検証、評価の範囲は[道具の記録とデータベースの写しで、名簿が広がらないようにしよう](workshop-reduce-data-exposure-in-program-logs-and-database-exports-audit.md)を参照。
 
 操作、検証、評価の範囲は[港の写しを別の場所で開き、いつまでの記録が戻るか確かめよう](workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-audit.md)を参照。
+
+操作、検証、評価の範囲は[漏えいの連絡を、監督する機関と影響を受けた人へ届けよう](workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-audit.md)を参照。

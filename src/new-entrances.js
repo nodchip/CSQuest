@@ -1,3 +1,4 @@
+import {breachNotificationPolicy} from "./workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices.js";
 import {restoreBackupPolicy} from "./workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits.js";
 import {infrastructureDataExposure} from "./workshop-reduce-data-exposure-in-program-logs-and-database-exports.js";
 import {harborPolicyLevels} from "./workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy.js";
@@ -14440,6 +14441,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("13時に止まり、８時の写しから33分で戻しました。二つの目標を満たしますか？",restoreBackupPolicy.observe.choices,[restoreBackupPolicy.observe.answer],"港の復旧訓練"),operationTrial:"fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-observe"},
    {...scenario("データベースの写しを実際に開くと、元と件数が違いました。何を記録しますか？",restoreBackupPolicy.review.choices,[restoreBackupPolicy.review.answer],"写しの照合と保管"),operationTrial:"fpl-workshop-restore-a-harbor-backup-and-check-its-recovery-and-retention-limits-review"},
+  ]},
+ 'workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices':{region:'workshop',title:"漏えいの連絡を、監督する機関と影響を受けた人へ届けよう",goal:"報告先、時間の起点、本人に伝える情報を分けて手続きを選びます。",person:'lira',
+  endingAlt:"港の私営窓口は、この教材では GDPR の対象です。個人データを含む名簿の漏えいを知り、対象者に重大な害が及ぶおそれが高いと判断されました。",
+  intro:"港の私営窓口は、この教材では GDPR の対象です。個人データを含む名簿の漏えいを知り、対象者に重大な害が及ぶおそれが高いと判断されました。",
+  lesson:"漏えい通知の方針には、適用される条件、いつ認知したか、誰に何をいつ知らせるかを定めます。未確認の情報と既知の情報を分け、続報と判断の根拠を残します。",
+  scenarios:[
+   {...scenario("11月16日10時に漏えいを知りました。規則に沿う手続きはどれですか？",breachNotificationPolicy.observe.choices,[breachNotificationPolicy.observe.answer],"この教材で確認した条件"),operationTrial:"fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-observe"},
+   {...scenario("本人に何を知らせ、港では何を保管しますか？",breachNotificationPolicy.review.choices,[breachNotificationPolicy.review.answer],"知らせる情報と根拠"),operationTrial:"fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
