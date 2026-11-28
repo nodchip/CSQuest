@@ -1,3 +1,4 @@
+import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
 import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
@@ -5260,6 +5261,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-share-the-bench-or-send-a-note-thread":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"二つのスレッドと別プロセスを比べる",success:"実行している場所と共有する資源を分けました。",run:workshopShareTheBenchOrSendANoteTrials.thread.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-bench-or-send-a-note-experiment":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"親に残った値を照合する",success:"実際に共有できた値と渡した値を区別しました。",run:workshopShareTheBenchOrSendANoteTrials.experiment.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-bench-or-send-a-note-benefit":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"並行して進む利点と費用を比べる",success:"待つ時間と共有する仕事の費用を区別しました。",run:workshopShareTheBenchOrSendANoteTrials.benefit.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-share-the-bench-or-send-a-note-design":{button:'workshop-share-the-bench-or-send-a-note-trial',label:"三つの仕事に合う分け方を選ぶ",success:"仕事に合った共有の仕方を選べました。",run:workshopShareTheBenchOrSendANoteTrials.design.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-may-change-the-ledger-surface":{button:'workshop-check-who-may-change-the-ledger-trial',label:"三つの受付と守る対象を結びつける",success:"何がどこで守られているか確認しました。",run:workshopCheckWhoMayChangeTheLedgerTrials.surface.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-may-change-the-ledger-grant":{button:'workshop-check-who-may-change-the-ledger-trial',label:"利用者と対象ごとの許可を選ぶ",success:"各係が必要な記録だけを開けるようになりました。",run:workshopCheckWhoMayChangeTheLedgerTrials.grant.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-who-may-change-the-ledger-defenses":{button:'workshop-check-who-may-change-the-ledger-trial',label:"守りの役割と確かめる結果を選ぶ",success:"異なる確認を組み合わせられました。",run:workshopCheckWhoMayChangeTheLedgerTrials.defenses.run,draw:drawNoticeLogicTable},

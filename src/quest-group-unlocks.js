@@ -73,7 +73,8 @@ const chains={
   ['protect-the-workshop-records'],
   ['plan-and-share-the-workshop'],
   ['tools-under-one-operating-system'],
-  ['inside-the-operating-system']
+  ['inside-the-operating-system'],
+  ['work-together-without-losing-count']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

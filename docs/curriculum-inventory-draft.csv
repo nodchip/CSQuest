@@ -2423,18 +2423,18 @@ OS-Advanced-Files:学習成果:KA Core:5,OS,OS-Advanced-Files,学習成果,KA Co
 OS-Advanced-Files:学習成果:Non-core:6,OS,OS-Advanced-Files,学習成果,Non-core,6,分散ファイルシステムの目的と複雑さ,部分,739で遠隔の共有とキャッシュの古さを比較。障害・権限・競合などは未評価。,coverage-os-advanced-files.md,29,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:Non-core:7,OS,OS-Advanced-Files,学習成果,Non-core,7,分散ファイルシステムのプロトコル例,部分,739で NFS の close-to-open を参考にした例。プロトコルの実装や他の方式との比較は未評価。,coverage-os-advanced-files.md,30,原典照合結果は監査記録参照
 OS-Advanced-Files:学習成果:Non-core:8,OS,OS-Advanced-Files,学習成果,Non-core,8,ファイルシステムの耐障害性を高める仕組み,部分,290の写しと736の記録再適用の模型。独立障害、装置故障や実機の保証は未評価。,coverage-os-advanced-files.md,31,原典照合結果は監査記録参照
-OS-Concurrency:トピック:CS Core:1,OS,OS-Concurrency,トピック,CS Core,1,スレッドの抽象と並行性,部分,179で同一プロセス内の２作業の共有を比較。実スレッドの状態や API は未評価。,coverage-os-concurrency.md,9,原典照合結果は監査記録参照
+OS-Concurrency:トピック:CS Core:1,OS,OS-Concurrency,トピック,CS Core,1,スレッドの抽象と並行性,検証済み,実行中の命令やスタックと、同じプロセス内の共有資源を区別する。,coverage-os-concurrency.md,9,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:2,OS,OS-Concurrency,トピック,CS Core,2,競合、クリティカル領域と割込み,部分,15・16で更新喪失と排他を操作。実 OS と割込みの関係は未評価。,coverage-os-concurrency.md,10,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:3,OS,OS-Concurrency,トピック,CS Core,3,デッドロックと飢餓,部分,30・631で循環待ち、177で飢餓と優先度上昇を比較。一般の保証は未評価。,coverage-os-concurrency.md,11,原典照合結果は監査記録参照
 OS-Concurrency:トピック:CS Core:4,OS,OS-Concurrency,トピック,CS Core,4,複数プロセッサ、スピンロックと再入,部分,567で原子的な検査・設定、568で呼出しごとの作業状態を比較。実機のメモリ順序や一般の再入安全性は未評価。,coverage-os-concurrency.md,12,原典照合結果は監査記録参照
-OS-Concurrency:トピック:CS Core:5,OS,OS-Concurrency,トピック,CS Core,5,複数プロセスと複数スレッド,部分,179・627で記録の共有と値の転送を比較。一般の資源管理や通信は未評価。,coverage-os-concurrency.md,13,原典照合結果は監査記録参照
+OS-Concurrency:トピック:CS Core:5,OS,OS-Concurrency,トピック,CS Core,5,複数プロセスと複数スレッド,検証済み,実際のスレッド内の共有・複製と、別プロセスへのパイプの通信を比較する。,coverage-os-concurrency.md,13,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:6,OS,OS-Concurrency,トピック,KA Core,6,スレッドの生成・状態・構造,部分,628で生成・終了・合流を操作。一般の状態遷移や構造は未評価。,coverage-os-concurrency.md,14,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:7,OS,OS-Concurrency,トピック,KA Core,7,スレッド API,部分,628で生成・join・detach に対応する模型を操作。実 API とエラー処理は未評価。,coverage-os-concurrency.md,15,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:8,OS,OS-Concurrency,トピック,KA Core,8,デッドロックと飢餓の条件・緩和,部分,30・631で４条件と取得順・一括取得、177で飢餓を比較。一般の緩和策・公平性は未評価。,coverage-os-concurrency.md,16,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:9,OS,OS-Concurrency,トピック,KA Core,9,セマフォ・ミューテックス・条件変数による安全な実装,部分,16・178・629・832で排他、セマフォ、待機時の鍵の解放と再確認を操作。実装と一般の同期機構は未評価。,coverage-os-concurrency.md,17,原典照合結果は監査記録参照
 OS-Concurrency:トピック:KA Core:10,OS,OS-Concurrency,トピック,KA Core,10,共有メモリの競合,部分,15で読取りと書込みの順序を操作。一般の実行や実メモリモデルは未評価。,coverage-os-concurrency.md,18,原典照合結果は監査記録参照
 OS-Concurrency:トピック:Non-core:11,OS,OS-Concurrency,トピック,Non-core,11,OS オブジェクトの原子的アクセス、鍵の粒度、ロックなしの構造,部分,567で原子的な操作、630で鍵の粒度、814で比較交換と再試行、815で ABA と更新番号を固定模型で比較。一般のロックなしリスト、実 OS のオブジェクトや性能は未評価。,coverage-os-concurrency.md,19,原典照合結果は監査記録参照
-OS-Concurrency:学習成果:CS Core:1,OS,OS-Concurrency,学習成果,CS Core,1,OS の並行処理の利点・欠点,部分,53で待機中の別作業、15で更新喪失を操作。OS 全体での評価は未評価。,coverage-os-concurrency.md,25,原典照合結果は監査記録参照
+OS-Concurrency:学習成果:CS Core:1,OS,OS-Concurrency,学習成果,CS Core,1,OS の並行処理の利点・欠点,ゲーム内の代替評価を検証済み,待機中の別作業、複数コアでの同時実行と、切替え・共有状態の同期費用を判断する。,coverage-os-concurrency.md,25,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:2,OS,OS-Concurrency,学習成果,CS Core,2,アーキテクチャ上の実行と競合の関係,部分,15で読取り・書込みの順序を比較。実命令やメモリ階層との関係は未評価。,coverage-os-concurrency.md,26,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:CS Core:3,OS,OS-Concurrency,学習成果,CS Core,3,複数プロセッサの並行処理の問題,部分,104で単一値のキャッシュ無効化を操作。一般の問題は未評価。,coverage-os-concurrency.md,27,原典照合結果は監査記録参照
 OS-Concurrency:学習成果:KA Core:4,OS,OS-Concurrency,学習成果,KA Core,4,OS の並行処理機構と各機構の利点,部分,16・178で排他と待機・通知を扱う。機構の体系的な比較は未評価。,coverage-os-concurrency.md,28,原典照合結果は監査記録参照

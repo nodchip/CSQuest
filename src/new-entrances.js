@@ -1,3 +1,4 @@
+import {workshopShareTheBenchOrSendANoteTrials} from "./workshop-share-the-bench-or-send-a-note.js";
 import {workshopCheckWhoMayChangeTheLedgerTrials} from "./workshop-check-who-may-change-the-ledger.js";
 import {workshopMeasureTheCostOfCrossingTheGateTrials} from "./workshop-measure-the-cost-of-crossing-the-gate.js";
 import {workshopReturnTheLedgerThroughTheGateTrials} from "./workshop-return-the-ledger-through-the-gate.js";
@@ -6229,6 +6230,16 @@ export const newEntrances={
    {...scenario("普段の仕事に必要な権限を、二人にどう渡しますか？",workshopCheckWhoMayChangeTheLedgerTrials.grant.choices,[workshopCheckWhoMayChangeTheLedgerTrials.grant.answer],"すべての対象について、片方に許可するときにもう片方も必要か考えます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-grant"},
    {...scenario("依頼する人、渡された記録、装置の範囲はどう確かめますか？",workshopCheckWhoMayChangeTheLedgerTrials.defenses.choices,[workshopCheckWhoMayChangeTheLedgerTrials.defenses.answer],"一つの確認でどこまで守るか見ます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-defenses"},
    {...scenario("誰も使えなくしてしまわずに、守りが働くことをどう確かめますか？",workshopCheckWhoMayChangeTheLedgerTrials.evidence.choices,[workshopCheckWhoMayChangeTheLedgerTrials.evidence.answer],"受け付ける依頼、拒否する依頼、変更の記録を見ます。"),operationTrial:"fpl-workshop-check-who-may-change-the-ledger-evidence"},
+  ]},
+ 'workshop-share-the-bench-or-send-a-note':{region:'workshop',title:"机を共有するか、別の部屋に知らせを送るか",goal:"スレッドとプロセスを分け、同じ仕事を進める方法を選ぼう。",person:'lira',
+  endingAlt:"工房の仲間が一つの机で木札を共有し、別の部屋へは筒で木札を送っている。",
+  intro:"工房には共同の机と、壁で仕切った小さな部屋があります。共同の机なら台帳を一緒に使えます。別の部屋へは、必要なことだけを伝えられます。道具がどんな記憶を共有し、何を別に持つかを比べましょう。",
+  lesson:"スレッドは実行している場所やスタックを持ち、同じプロセス内で資源を共有できます。別プロセスの記憶は分けて管理し、通信や明示した共有を使います。並行処理では仕事を待つ時間も使えますが、共有する値の更新や作業の順序を調整する必要があります。",
+  scenarios:[
+   {...scenario("一つのプロセスの二つのスレッドは、どの状態を別々に持ちますか？",workshopShareTheBenchOrSendANoteTrials.thread.choices,[workshopShareTheBenchOrSendANoteTrials.thread.answer],"進めている手順と、共通に使える記憶を分けます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-thread"},
+   {...scenario("4から値を変えたとき、親の値が変わるのはどの実験ですか？",workshopShareTheBenchOrSendANoteTrials.experiment.choices,[workshopShareTheBenchOrSendANoteTrials.experiment.answer],"共有する領域、コピー、パイプの違いを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-experiment"},
+   {...scenario("二つの仕事を並行して行うと、何が良くなり、何を確認する必要がありますか？",workshopShareTheBenchOrSendANoteTrials.benefit.choices,[workshopShareTheBenchOrSendANoteTrials.benefit.answer],"台帳を待つ時間と、同じ記録を変えるときの決まりを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-benefit"},
+   {...scenario("どの仕事を同じプロセス内に置き、どの仕事を別にしますか？",workshopShareTheBenchOrSendANoteTrials.design.choices,[workshopShareTheBenchOrSendANoteTrials.design.answer],"共有、分離、手順の依存を手がかりにします。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-design"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
