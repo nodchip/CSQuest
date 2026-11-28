@@ -1,3 +1,4 @@
+import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
@@ -7778,6 +7779,16 @@ export const newEntrances={
    {...scenario("五つの方式は、何を二つの量子状態として使いますか？",qubitSignalItLeaves.media.choices,[qubitSignalItLeaves.media.answer],"準位、スピン、偏光と操作する道具を見ます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-media"},
    {...scenario("測定では方式ごとに、何を読み取りますか？",qubitSignalItLeaves.read.choices,[qubitSignalItLeaves.read.answer],"共振器の信号、蛍光、電荷、光子の到着を比べます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-read"},
    {...scenario("正しい値を用意しても違う記録が出る時、何を数えますか？",qubitSignalItLeaves.errors.choices,[qubitSignalItLeaves.errors.answer],"誤読の向きと光が届かない時を分けます。"),operationTrial:"fpl-workshop-match-the-qubit-to-the-signal-it-leaves-errors"},
+  ]},
+ 'workshop-read-the-two-checks-before-correcting-the-light':{region:'workshop',title:"光の違いを読んで補正できました",goal:"測定結果で次のゲートを選び、読み取りの緩和と計算中の訂正を比べよう。",person:'lira',
+  endingAlt:"観測の職人が三本の光路の横で二つの確認札を比べ、補正用のレバーを選んでいる。",
+  intro:"観測台の途中に、異なる信号を合図にする装置を置きます。いつ、どんな誤りを調べるか選びましょう。",
+  lesson:"量子処理装置の古典制御では、途中で測った値に応じて次のゲートを選べます。読み取りの緩和は測定した分布を推定し直します。補助測定を使う誤り訂正は、条件を満たす誤りを計算途中で直します。",
+  scenarios:[
+   {...scenario("計算中の補正に測定結果を使うため、どんな制御を選びますか？",twoChecksCorrectLight.control.choices,[twoChecksCorrectLight.control.answer],"測定、判断、操作までの時間を足します。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-control"},
+   {...scenario("読取りの二方向の誤差から、元の分布をどう推定しますか？",twoChecksCorrectLight.mitigate.choices,[twoChecksCorrectLight.mitigate.answer],"55%のうち0から来た分も含めて見ます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-mitigate"},
+   {...scenario("補助の二ビットから、どんな誤りを訂正できますか？",twoChecksCorrectLight.correct.choices,[twoChecksCorrectLight.correct.answer],"一つの反転と、同じ印が出る二つの反転を比べます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-correct"},
+   {...scenario("今より長い計算では、どんな保護が必要ですか？",twoChecksCorrectLight.length.choices,[twoChecksCorrectLight.length.answer],"分布の推定と、途中の誤りを直すことを分けます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-length"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

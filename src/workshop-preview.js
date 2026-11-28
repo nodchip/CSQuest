@@ -1,3 +1,4 @@
+import {twoChecksCorrectLight} from "./workshop-read-the-two-checks-before-correcting-the-light.js";
 import {qubitSignalItLeaves} from "./workshop-match-the-qubit-to-the-signal-it-leaves.js";
 import {markedShelvesEasierToFind} from "./workshop-make-the-marked-shelves-easier-to-find.js";
 import {periodTrialForBoxes} from "./workshop-build-a-period-trial-for-the-boxes.js";
@@ -5402,6 +5403,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-two-checks-before-correcting-the-light-control":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"二つの制御の時間を比べる",success:"期限内の制御を選べました。",run:twoChecksCorrectLight.control.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-two-checks-before-correcting-the-light-mitigate":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"読み取りの確率分布を比べる",success:"集計の補正を確かめました。",run:twoChecksCorrectLight.mitigate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-two-checks-before-correcting-the-light-correct":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"補助測定から訂正を選ぶ",success:"一つの反転を直せる条件が分かりました。",run:twoChecksCorrectLight.correct.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-two-checks-before-correcting-the-light-length":{button:'workshop-read-the-two-checks-before-correcting-the-light-trial',label:"誤りの対策を比べる",success:"長い実行で確認することを選べました。",run:twoChecksCorrectLight.length.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-media":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"媒体と制御を調べる",success:"五つの方法を物理量から区別できました。",run:qubitSignalItLeaves.media.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-read":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"読み出しの違いを比べる",success:"方式ごとの信号を古典の値と結び付けました。",run:qubitSignalItLeaves.read.run,draw:drawNoticeLogicTable},
  "fpl-workshop-match-the-qubit-to-the-signal-it-leaves-errors":{button:'workshop-match-the-qubit-to-the-signal-it-leaves-trial',label:"既知の状態の記録を照合する",success:"二方向の誤りを記録できました。",run:qubitSignalItLeaves.errors.run,draw:drawNoticeLogicTable},

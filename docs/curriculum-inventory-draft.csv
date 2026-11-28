@@ -886,8 +886,8 @@ AR-Quantum:トピック:KA Core:6c,AR,AR-Quantum,トピック,KA Core,6c,Shor �
 AR-Quantum:トピック:KA Core:6d,AR,AR-Quantum,トピック,KA Core,6d,Grover の探索,検証済み,位相反転、振幅の拡散、複数解での反復と過剰反復、問い合わせと準備の費用。,coverage-ar-quantum.md,22,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7,AR,AR-Quantum,トピック,KA Core,7,実装上の観点,部分,1216〜1218で量子ビット方式・読取り・制御の模型を比較。実機と一般の方式は未評価。,coverage-ar-quantum.md,23,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:7a,AR,AR-Quantum,トピック,KA Core,7a,量子ビットの物理的実装,検証済み,五方式の二状態と操作の代表例。,coverage-ar-quantum.md,24,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:7b,AR,AR-Quantum,トピック,KA Core,7b,QPU の古典制御,部分,1218 で補助測定の古典結果に応じて X を選ぶ条件付き制御の固定模型。制御装置、遅延、制御信号や実機は未評価。,coverage-ar-quantum.md,25,原典照合結果は監査記録参照
-AR-Quantum:トピック:KA Core:7c,AR,AR-Quantum,トピック,KA Core,7c,誤りの緩和・制御、NISQ とその先,部分,1217 で読取り誤差を較正・補正し、1218 で３量子ビット反復符号の１個の X と限界を比較。一般の誤り訂正・NISQ 全般や実機は未評価。,coverage-ar-quantum.md,26,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:7b,AR,AR-Quantum,トピック,KA Core,7b,QPU の古典制御,検証済み,途中測定、フィードフォワードと条件付き操作、制御の遅延。,coverage-ar-quantum.md,25,原典照合結果は監査記録参照
+AR-Quantum:トピック:KA Core:7c,AR,AR-Quantum,トピック,KA Core,7c,誤りの緩和・制御、NISQ とその先,検証済み,方向別の較正からの補正、三ビット反転訂正と限界、長い計算の保護。,coverage-ar-quantum.md,26,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:7d,AR,AR-Quantum,トピック,KA Core,7d,測定手法,検証済み,検出の信号、古典の値への変換、方向ごとの誤読と検出損失。,coverage-ar-quantum.md,27,原典照合結果は監査記録参照
 AR-Quantum:トピック:KA Core:8,AR,AR-Quantum,トピック,KA Core,8,新しい応用,部分,839・1219・1220で暗号・量子通信・断熱方式の限定例を操作。実用方式の安全性と実機は未評価。,coverage-ar-quantum.md,28,原典照合結果は監査記録参照・親子重複候補
 AR-Quantum:トピック:KA Core:8a,AR,AR-Quantum,トピック,KA Core,8a,耐量子暗号,部分,依頼839で LWE の小模型の復元と改変を操作し、関連する ML-KEM と模型の違いを確認。実用方式の実装、安全性や量子攻撃への証明は未評価。,coverage-ar-quantum.md,29,原典照合結果は監査記録参照
