@@ -1,3 +1,4 @@
+import {automateBoundedTrialsAndFaultLogging} from "./workshop-automate-bounded-input-tests-and-log-failures-for-replay.js";
 import {compareAnalysisAndFaultIsolationTools} from "./workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools.js";
 import {limitsOfSafetyAndNumericValidation} from "./workshop-check-the-limits-of-tests-for-high-consequence-controls-and-floating-point-results.js";
 import {domainSpecificLatencyAndEventOrderTests} from "./workshop-choose-benchmark-and-event-order-tests-for-different-engineering-domains.js";
@@ -13419,6 +13420,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの道具でどんな種類の根拠を得ますか？",compareAnalysisAndFaultIsolationTools.observe.choices,[compareAnalysisAndFaultIsolationTools.observe.answer],"三つの検査の記録"),operationTrial:"fpl-workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools-observe"},
    {...scenario("実行時の失敗を検出しても、何を別に確かめますか？",compareAnalysisAndFaultIsolationTools.review.choices,[compareAnalysisAndFaultIsolationTools.review.answer],"失敗の影響を閉じ込める"),operationTrial:"fpl-workshop-compare-static-analysis-coverage-and-dynamic-fault-isolation-tools-review"},
+  ]},
+ 'workshop-automate-bounded-input-tests-and-log-failures-for-replay':{region:'workshop',title:"決めた範囲の数を自動で試し、あとで同じ結果を調べられるようにしよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は残席4の予約を、0から8までの架空の数で繰り返して調べます。調べる範囲と、拒否した結果や検査の失敗を区別します。",
+  intro:"工房は残席4の予約を、0から8までの架空の数で繰り返して調べます。調べる範囲と、拒否した結果や検査の失敗を区別します。",
+  lesson:"ファジングなど入力を自動で変える試験では、対象と範囲を決め、想定する結果や保つ性質と比べます。静的な検査と実行を組み合わせ、再調査に必要な入力、版、結果を記録します。",
+  scenarios:[
+   {...scenario("受け付ける数と拒否する数を自動で動かしたとき、何を失敗としますか？",automateBoundedTrialsAndFaultLogging.observe.choices,[automateBoundedTrialsAndFaultLogging.observe.answer],"安全なデータに限定した自動試験"),operationTrial:"fpl-workshop-automate-bounded-input-tests-and-log-failures-for-replay-observe"},
+   {...scenario("違いが見つかった場合、複数の道具の結果をどう記録しますか？",automateBoundedTrialsAndFaultLogging.review.choices,[automateBoundedTrialsAndFaultLogging.review.answer],"調査する人に残すこと"),operationTrial:"fpl-workshop-automate-bounded-input-tests-and-log-failures-for-replay-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
