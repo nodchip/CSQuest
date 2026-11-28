@@ -547,17 +547,19 @@
       }
     },
     "SPD-Game:トピック:KA Core:4a": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-spd-game-scene.md",
-      "row_sha256": "e8e12dd3180a323f0dac53bded57b685b23e53e05dbc3a3745992b849803d4e6",
+      "row_sha256": "b9f0a92e05022090841c2cf38b0683fc5001b47d1f08bba312de09c9db7374e6",
       "files": {
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
-        "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6"
+        "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6",
+        "src/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js": "d3786d7082faf9609132dff4ca033753e2e6d11195e896a396361ed55e9349fe",
+        "tests/workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.test.js": "cf3f795cec6fa898ffa2a16cd55a2996b7adb67579cb5f6e412dc73ab5c7afc7"
       }
     },
     "SPD-Game:トピック:KA Core:4b": {

@@ -1,3 +1,4 @@
+import {gameEngineAndToolChoice} from "./workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js";
 import {gameGraphicsApisAndModel} from "./workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it.js";
 import {gameFragmentShaderComparison} from "./workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader.js";
 import {gameProfileTimeAndMemory} from "./workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures.js";
@@ -15054,6 +15055,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三角形でできた立体を画面へ描くため、何を渡しますか？",gameGraphicsApisAndModel.observe.choices,[gameGraphicsApisAndModel.observe.answer],"描画の入力と状態"),operationTrial:"fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-observe"},
    {...scenario("別の機器へ移すとき、描画の道具をどう選びますか？",gameGraphicsApisAndModel.review.choices,[gameGraphicsApisAndModel.review.answer],"使える機能と環境"),operationTrial:"fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-review"},
+  ]},
+ 'workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game':{region:'workshop',title:"物語を選ぶ遊びと、立体を動かす遊びで、作る道具を選ぼう",goal:"ゲームエンジンと道具を、ジャンル、使う機器、必要な機能と確認の方法で比べます。",person:'lira',
+  endingAlt:"工房では、文章を読んで行き先を選ぶ遊びと、立体を照らして動かす遊びを考えています。どこで遊べるようにするかも先に決めます。",
+  intro:"工房では、文章を読んで行き先を選ぶ遊びと、立体を照らして動かす遊びを考えています。どこで遊べるようにするかも先に決めます。",
+  lesson:"ゲームエンジンは描画、入力、場面、通信などの機能を提供します。作る遊びと対象機器を先に決め、必要な試作、検査、出力と素材の条件に合う道具を選びます。",
+  scenarios:[
+   {...scenario("文章と二つの道を選ぶブラウザーの遊びと、立体の模型が当たる遊びでは何を選びますか？",gameEngineAndToolChoice.observe.choices,[gameEngineAndToolChoice.observe.answer],"必要な機能と作る道具"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-observe"},
+   {...scenario("道具のコードを読め、素材も入手できました。配る前に何を調べますか？",gameEngineAndToolChoice.review.choices,[gameEngineAndToolChoice.review.answer],"選定を確かめる"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

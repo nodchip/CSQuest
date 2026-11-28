@@ -8,3 +8,5 @@
 模型では１更新２歩、位置２の壁とする。衝突無効の１回後は位置２、２回後は位置４であり、有効ではともに位置２になる。これらの値と、予想・履歴の復元を `tests/game-scene-testing.test.js` で検査した。色・歩数・衝突と更新回数の組合せ、既存記録の復元を `tests/game-scene-workshop.test.js` で検査した。画面、途中保存、元の依頼の達成時の保持は `src/app.js` と `src/game-loop-time.js` を確認し、公開版とローカル版での操作結果は [進捗記録](progress.md) に記録している。
 
 両活動は元の依頼の達成条件には含まれず、クリアしたことがこれらの活動を完了した証拠にはならない。上記テストは固定例に限られ、エンジンやゲーム開発一般の正確性を保証しない。
+
+工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-audit.md)を参照。
