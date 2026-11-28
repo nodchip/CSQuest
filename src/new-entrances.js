@@ -1,3 +1,4 @@
+import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
@@ -7000,6 +7001,16 @@ export const newEntrances={
    {...scenario("四つずつ同じ操作をするとき、残りの値はどうしますか？",ordersByHowTheyRun.vector.choices,[ordersByHowTheyRun.vector.answer],"端の一つには、まだ計算が必要です。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-vector"},
    {...scenario("二人の作業者に別々の計算を任せたとき、どんな結果になりますか？",ordersByHowTheyRun.workers.choices,[ordersByHowTheyRun.workers.answer],"各自の手順と、渡した入力を見ます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-workers"},
    {...scenario("どの注文に、どんな並列性を使いますか？",ordersByHowTheyRun.choose.choices,[ordersByHowTheyRun.choose.answer],"値の依存や、同じ手順を使うかを追加で調べます。"),operationTrial:"fpl-workshop-sort-the-orders-by-how-they-run-choose"},
+  ]},
+ 'workshop-keep-the-shared-count-correct':{region:'workshop',title:"二つの計算台で共通の数を正しく更新する",goal:"各台が使う値と共通の値を分け、二人の加算が消えない方法を選ぼう。",person:'lira',
+  endingAlt:"工房の二人の職人が、それぞれの作業台の間に置かれた共通の引き出しを順に確認している。",
+  intro:"計算台を二つ置いたら、二人が合わせて数えたはずの数が一つしか増えていませんでした。どの値を誰が持つか確かめ、すべての作業が終わってから合計を読みましょう。",
+  lesson:"複数のコアは別の命令を実行しながら、共通のメモリを使えます。同じ場所の値を複数の作業が変えるときは、操作の不可分性や、結果を使う前に待つ条件を決めます。一つの命令で値をまとめて処理するSIMDは、個々の作業の中でも使えます。",
+  scenarios:[
+   {...scenario("別のコアから使う値と、それぞれの作業が持つ値は何ですか？",sharedCountCorrect.shared.choices,[sharedCountCorrect.shared.answer],"同じアドレスの値と、各自が今進めている命令を区別します。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-shared"},
+   {...scenario("両方が同じ値を読むと、加算が消えるのはなぜですか？",sharedCountCorrect.order.choices,[sharedCountCorrect.order.answer],"読み出しと書き込みの順番を追います。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-order"},
+   {...scenario("二つのワーカーの合計は、いつ確認しますか？",sharedCountCorrect.measure.choices,[sharedCountCorrect.measure.answer],"参加した人の数と、加算された回数を一緒に見ます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-measure"},
+   {...scenario("命令の実行、同期、SIMDはそれぞれ何をしますか？",sharedCountCorrect.mix.choices,[sharedCountCorrect.mix.answer],"作業の順番、値の共有、同じ演算のまとめ方を比べます。"),operationTrial:"fpl-workshop-keep-the-shared-count-correct-mix"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

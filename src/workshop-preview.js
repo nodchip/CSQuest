@@ -1,3 +1,4 @@
+import {sharedCountCorrect} from "./workshop-keep-the-shared-count-correct.js";
 import {ordersByHowTheyRun} from "./workshop-sort-the-orders-by-how-they-run.js";
 import {instructionThroughTheBench} from "./workshop-follow-an-instruction-through-the-bench.js";
 import {hearthController} from "./workshop-connect-the-hearth-controller.js";
@@ -5330,6 +5331,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-shared-count-correct-shared":{button:'workshop-keep-the-shared-count-correct-trial',label:"コアごとの状態と共有領域を見分ける",success:"計算台ごとの状態を整理できました。",run:sharedCountCorrect.shared.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-shared-count-correct-order":{button:'workshop-keep-the-shared-count-correct-trial',label:"加算が二回とも残る方法を選ぶ",success:"同時に加算を頼まれても二つとも計上できました。",run:sharedCountCorrect.order.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-shared-count-correct-measure":{button:'workshop-keep-the-shared-count-correct-trial',label:"二つの作業が終わってから合計を読む",success:"二人が終えた分をまとめられました。",run:sharedCountCorrect.measure.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-shared-count-correct-mix":{button:'workshop-keep-the-shared-count-correct-trial',label:"三つの仕組みを仕事に当てはめる",success:"共通の値と各台の処理を使い分けられました。",run:sharedCountCorrect.mix.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-the-orders-by-how-they-run-kind":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"命令とデータの流れを分類する",success:"異なる種類の並列性を見分けられました。",run:ordersByHowTheyRun.kind.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-the-orders-by-how-they-run-vector":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"一つの命令で複数の値を処理する",success:"一覧にある値をすべて処理できました。",run:ordersByHowTheyRun.vector.run,draw:drawNoticeLogicTable},
  "fpl-workshop-sort-the-orders-by-how-they-run-workers":{button:'workshop-sort-the-orders-by-how-they-run-trial',label:"作業者ごとの独立した手順を比べる",success:"二人が別の結果を作ることを確認できました。",run:ordersByHowTheyRun.workers.run,draw:drawNoticeLogicTable},

@@ -60,9 +60,10 @@ const groups=[
  {id:'choose-how-to-maintain-the-workshops-tools',title:"工房の道具を長く使うために",quests:['workshop-check-the-public-repair-notice','workshop-maintain-the-host-and-each-guest','workshop-decide-what-maintenance-to-pay-for','workshop-move-before-the-old-support-ends']},
  {id:'build-the-circuits-that-run-the-workshop',title:"信号で動く工房を組み立てる",quests:['workshop-build-a-circuit-that-follows-the-inputs','workshop-build-a-clocked-calculation-bench','workshop-check-the-circuit-after-wiring','workshop-prepare-two-transfers-for-one-clock','workshop-wait-until-the-signal-can-arrive','workshop-share-the-load-without-wasting-power','workshop-follow-the-machines-through-the-ages','workshop-let-different-machines-share-the-work']},
  {id:'read-the-codes-inside-the-workshop',title:"計算台の記憶を読み解く",quests:['workshop-read-the-same-tiles-as-number-or-command','workshop-match-the-bits-to-the-word-width','workshop-find-the-right-scale-for-the-gauge','workshop-keep-small-and-large-readings','workshop-move-a-value-without-changing-it','workshop-keep-a-message-picture-and-chime','workshop-pack-records-so-another-shop-can-read-them']},
- {id:'see-how-the-workshop-runs-its-instructions',title:"計算台が命令を進める仕組みを調べる",quests:['workshop-connect-the-hearth-controller','workshop-follow-an-instruction-through-the-bench','workshop-sort-the-orders-by-how-they-run']},
+ {id:'see-how-the-workshop-runs-its-instructions',title:"計算台が命令を進める仕組みを調べる",quests:['workshop-connect-the-hearth-controller','workshop-follow-an-instruction-through-the-bench','workshop-sort-the-orders-by-how-they-run','workshop-keep-the-shared-count-correct']},
 ];
 const prerequisites={
+ 'workshop-keep-the-shared-count-correct':["workshop-sort-the-orders-by-how-they-run"],
  'workshop-sort-the-orders-by-how-they-run':["workshop-follow-an-instruction-through-the-bench"],
  'workshop-follow-an-instruction-through-the-bench':["workshop-connect-the-hearth-controller"],
  'workshop-connect-the-hearth-controller':["workshop-pack-records-so-another-shop-can-read-them"],
