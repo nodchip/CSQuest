@@ -1,3 +1,4 @@
+import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
 import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
 import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
@@ -10315,6 +10316,15 @@ export const newEntrances={
    {...scenario("指と関節が報告する違いは何ですか？",WorkshopSensoryTransforms.touch.choices,[WorkshopSensoryTransforms.touch.answer],"指先で押した感覚と、関節の位置を比べる"),operationTrial:"fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-touch"},
    {...scenario("触覚の二つの並びをどんな絵にしますか？",WorkshopSensoryTransforms.map.choices,[WorkshopSensoryTransforms.map.answer],"指先の四つの区画を絵にする"),operationTrial:"fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-map"},
    {...scenario("音でも灯の位置が分かるように、どう変換しますか？",WorkshopSensoryTransforms.tone.choices,[WorkshopSensoryTransforms.tone.answer],"灯の位置を音に変える"),operationTrial:"fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-tone"},
+  ]},
+ 'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence':{region:'workshop',title:"感覚を分けて調べ、足りないときは確かめ直した",goal:"センサーの反応を組で読み、別々の特徴を組み合わせ、足りない結果を記録してください。",person:'lira',
+  endingAlt:"丸さと硬さを別の札に記録し、結果を並べて包みを見分ける工房の係",
+  intro:"工房は、匂いの似た品と、丸さが同じ包みを見分けます。一つの感覚で決められない場合もあります。",
+  lesson:"匂いなどにも、複数の観測値を組み合わせる認識があります。感覚に応じて処理を分け、最後に特徴を合わせると、どの手掛かりが足りず判断できないかを記録できます。",
+  scenarios:[
+   {...scenario("三つの香りは二つの反応で区別できますか？",SensoryModuleReports.smell.choices,[SensoryModuleReports.smell.answer],"香りの違いを二つのセンサーで読む"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-smell"},
+   {...scenario("形と硬さをどう使って品を見分けますか？",SensoryModuleReports.modules.choices,[SensoryModuleReports.modules.answer],"工房の手伝い人形が荷を認識する"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-modules"},
+   {...scenario("画像だけが欠けたときはどうしますか？",SensoryModuleReports.failure.choices,[SensoryModuleReports.failure.answer],"形を見る役に渡る像が欠けた"),operationTrial:"fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-failure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

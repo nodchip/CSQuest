@@ -499,8 +499,8 @@ AI-Vision:トピック:Non-core:1c,AI,AI-Vision,トピック,Non-core,1c,動き�
 AI-Vision:トピック:Non-core:1d,AI,AI-Vision,トピック,Non-core,1d,生成モデル,検証済み,拡散型の学習・逆向き生成、条件付き復元で一意に決まらない点を判定,coverage-ai-vision.md,13,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:2,AI,AI-Vision,トピック,Non-core,2,音・音声認識,検証済み,環境音と語列の認識を、区間ごとの特徴や重なりから区別,coverage-ai-vision.md,14,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:3,AI,AI-Vision,トピック,Non-core,3,触覚・固有感覚,検証済み,同じ関節位置と異なる接触を識別し、触覚を格子に写す,coverage-ai-vision.md,15,原典照合結果は監査記録参照
-AI-Vision:トピック:Non-core:4,AI,AI-Vision,トピック,Non-core,4,その他の感覚,部分,934で２つの化学センサーの固定反応を照合し、複数候補と識別の限界を比較。実センサーと一般の嗅覚認識は未評価。,coverage-ai-vision.md,16,原典照合結果は監査記録参照
-AI-Vision:トピック:Non-core:5,AI,AI-Vision,トピック,Non-core,5,認識のモジュール性,部分,932で形と硬さの報告を別々に作り、両者を組み合わせた判断と各報告の誤りの影響を比較。実際の認識器・一般の構成は未評価。,coverage-ai-vision.md,17,原典照合結果は監査記録参照
+AI-Vision:トピック:Non-core:4,AI,AI-Vision,トピック,Non-core,4,その他の感覚,検証済み,嗅覚に相当する多センサーの反応を比較し、識別不能を判断,coverage-ai-vision.md,16,原典照合結果は監査記録参照
+AI-Vision:トピック:Non-core:5,AI,AI-Vision,トピック,Non-core,5,認識のモジュール性,検証済み,特徴取得と統合の責務を区別し、欠測を経過として残す,coverage-ai-vision.md,17,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:6,AI,AI-Vision,トピック,Non-core,6,パターン認識の手法,部分,118・231・661で指標・分類と畳み込みの固定例。一般の手法と実用性能は未評価。,coverage-ai-vision.md,18,原典照合結果は監査記録参照・親子重複候補
 AI-Vision:トピック:Non-core:6a,AI,AI-Vision,トピック,Non-core,6a,分類と品質指標,部分,230で画素の誤検出・見逃し、118で分類指標、936で手書き数字の標本の混同行列を比較。一般の評価は未評価。,coverage-ai-vision.md,19,原典照合結果は監査記録参照
 AI-Vision:トピック:Non-core:6b,AI,AI-Vision,トピック,Non-core,6b,統計的手法,部分,231で固定明るさの２クラスタリングを操作。一般の統計手法は未評価。,coverage-ai-vision.md,20,原典照合結果は監査記録参照

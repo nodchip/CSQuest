@@ -1,3 +1,4 @@
+import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
 import {WorkshopSensoryTransforms} from "./workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones.js";
 import {WorkshopAudioTasks} from "./workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately.js";
 import {MosaicDenoisingModels} from "./workshop-compare-generated-repairs-with-the-details-that-survived.js";
@@ -5653,6 +5654,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-smell":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"匂いなどの受け取り方には、複数の反応の組を使えます。区別できない候補があれば、別の情報も必要です。",run:SensoryModuleReports.smell.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-modules":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"別々の特徴を出す部品と、部品の結果から荷を選ぶ部品を分けます。入力の種類ごとに適した処理を使えます。",run:SensoryModuleReports.modules.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-failure":{button:'workshop-combine-separate-sense-reports-and-keep-conflicting-evidence-trial',label:"この判断を試す",success:"認識を分けると、一方が失敗しても他方の結果を保てます。統合側は足りない特徴を表し、必要なら取り直します。",run:SensoryModuleReports.failure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-touch":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"固有感覚は自分の関節の状態などを表します。触覚は、外の物に触れたことや押された場所を表します。",run:WorkshopSensoryTransforms.touch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-map":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"触覚から二次元の絵に変えるときは、強さに加えて、どの区画が押されたかも移せます。",run:WorkshopSensoryTransforms.map.run,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-tone":{button:'workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones-trial',label:"この判断を試す",success:"触覚を絵にする方法と、視覚を音にする方法では、何を残したいかを先に決めます。使う人に分かるかは別に確かめます。",run:WorkshopSensoryTransforms.tone.run,draw:drawNoticeLogicTable},
