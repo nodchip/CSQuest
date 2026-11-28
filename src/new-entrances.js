@@ -1,3 +1,4 @@
+import {compareQuantumMeasurements} from "./workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation.js";
 import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
 import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
 import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
@@ -15207,6 +15208,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("乗る前に聞き直せて、確定は自分で行える案はどれですか？",designScreenlessGuide.observe.choices,[designScreenlessGuide.observe.answer],"三つの操作"),operationTrial:"fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-observe"},
    {...scenario("時刻の途中で取り消す操作が入りました。何をしますか？",designScreenlessGuide.review.choices,[designScreenlessGuide.review.answer],"途中の変更"),operationTrial:"fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-review"},
+  ]},
+ 'workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation':{region:'workshop',title:"二つの量子ビットで、測るときの組み合わせを調べよう",goal:"操作の順、理想モデルの確率、測る回数で変わる集計を読み取ります。",person:'lira',
+  endingAlt:"学院の計算台で、二つの目盛りが最初はともに０です。最初の目盛りにHを一度かけ、その値で二つ目の反転が決まる操作を試します。",
+  intro:"学院の計算台で、二つの目盛りが最初はともに０です。最初の目盛りにHを一度かけ、その値で二つ目の反転が決まる操作を試します。",
+  lesson:"量子回路ではゲートが振幅を変え、最後の測定は状態から結果を一つ返します。制御操作で結びついた結果や、理想確率と有限回の観測結果を比べられます。",
+  scenarios:[
+   {...scenario("二つの目盛りを00から始め、最初にH、その後に最初の目盛りを制御にした反転を使いました。最後に測ると何が出ますか？",compareQuantumMeasurements.observe.choices,[compareQuantumMeasurements.observe.answer],"ゲートを通る順番"),operationTrial:"fpl-workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-observe"},
+   {...scenario("０の量子ビットに途中で測らずHを二度続けてかけるとどうなりますか？",compareQuantumMeasurements.review.choices,[compareQuantumMeasurements.review.answer],"測らずに続ける操作"),operationTrial:"fpl-workshop-combine-hadamard-and-controlled-not-in-a-small-quantum-simulation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
