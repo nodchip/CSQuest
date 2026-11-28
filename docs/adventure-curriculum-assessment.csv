@@ -1991,3 +1991,7 @@ FPL-Methodologies:トピック:記載なし:7,workshop-witness-in-tests,検証�
 FPL-Methodologies:学習成果:Non-core:4,workshop-witness-in-tests,検証済み,反例の再現・修正・回帰試験・継続する入力生成と制約の検査の順を選び、ツールの結果と照合する。,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,実装時の教材照合
 FPL-Methodologies:トピック:記載なし:9,workshop-choose-a-verification-method,検証済み,有限状態、全入力の計算、実環境の違いで手法を選び、仕様・検証・実装の照合・変更後の検査をつなぐ。,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,実装時の教材照合
 FPL-Methodologies:学習成果:Non-core:5,workshop-choose-a-verification-method,検証済み,違反の影響、模型の範囲、変化への追随、実環境での確認に照らして手法と順を選ぶ。,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1a,workshop-four-design-questions,検証済み,同じ組合せを個別に説明する四規則と、独立して説明する二規則を比較する。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1e,workshop-four-design-questions,検証済み,二つの対象と仕上げを独立して選べる四組を確認する。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1f,workshop-four-design-questions,検証済み,数だけの記述と、意味と単位を明示した記述を、読む人が得られる情報で比べる。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合
+FPL-Design:トピック:Non-core:1g,workshop-four-design-questions,検証済み,対象の仕事に必要な一回の操作、入力に応じた反復、条件付きの処理を表せるか照合する。,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,実装時の教材照合

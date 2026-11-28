@@ -1417,3 +1417,7 @@ FPL-Methodologies:topic:unspecified:7,workshop-witness-in-tests,docs/workshop-wi
 FPL-Methodologies:outcome:non-core:4,workshop-witness-in-tests,docs/workshop-witness-in-tests-audit.md,tests/workshop-witness-in-tests.test.js,docs/workshop-witness-in-tests-audit.md
 FPL-Methodologies:topic:unspecified:9,workshop-choose-a-verification-method,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,docs/workshop-choose-a-verification-method-audit.md
 FPL-Methodologies:outcome:non-core:5,workshop-choose-a-verification-method,docs/workshop-choose-a-verification-method-audit.md,tests/workshop-choose-a-verification-method.test.js,docs/workshop-choose-a-verification-method-audit.md
+FPL-Design:topic:non-core:1.a,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md
+FPL-Design:topic:non-core:1.e,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md
+FPL-Design:topic:non-core:1.f,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md
+FPL-Design:topic:non-core:1.g,workshop-four-design-questions,docs/workshop-four-design-questions-audit.md,tests/workshop-four-design-questions.test.js,docs/workshop-four-design-questions-audit.md

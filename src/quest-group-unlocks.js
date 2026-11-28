@@ -62,7 +62,8 @@ const chains={
   ['advanced-constructs'],
   ['language-choices'],
   ['formal-rules'],
-  ['formal-practice']
+  ['formal-practice'],
+  ['design-principles']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

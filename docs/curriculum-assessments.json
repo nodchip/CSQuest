@@ -730,14 +730,16 @@
       }
     },
     "FPL-Design:トピック:Non-core:1e": {
-      "date": "2026-11-05",
-      "status": "部分",
+      "date": "2026-11-28",
+      "status": "検証済み",
       "document": "docs/curriculum-assessment-fpl-design-orthogonality.md",
-      "row_sha256": "8a974a6167d10361cb3255ae9f9b2ab1fc5feaa5762c8e522d0cbd9bf5828937",
+      "row_sha256": "c0ca675ac1b196e9898c19934c2f4073addccf9f34bb2554d2e5de4a5e14c836",
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
         "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
-        "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e"
+        "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
+        "src/workshop-four-design-questions.js": "da2ef496e4a9922d672b8726ae8f2b186285dd2d3fba10c59306d14208625b69",
+        "tests/workshop-four-design-questions.test.js": "d0493e6e7e850bd7aad8dc9448c0a9a530bdbb9724638e3cd45d88b9e7474705"
       }
     },
     "FPL-Design:学習成果:Non-core:1": {

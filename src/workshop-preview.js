@@ -1,3 +1,4 @@
+import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
@@ -5191,6 +5192,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-four-design-questions-simplicity":{button:'workshop-four-design-questions-trial',label:"必要な規則を少なくまとめる",success:"組合せの意味を保って規則を少なくできました。",run:workshopFourDesignQuestionsTrials.simplicity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-design-questions-orthogonality":{button:'workshop-four-design-questions-trial',label:"独立して使える組を確かめる",success:"四つの組が使えると確認できました。",run:workshopFourDesignQuestionsTrials.orthogonality.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-design-questions-readability":{button:'workshop-four-design-questions-trial',label:"読む人が意味を取れる書き方を選ぶ",success:"値の意味が伝わる書き方を選べました。",run:workshopFourDesignQuestionsTrials.readability.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-design-questions-completeness":{button:'workshop-four-design-questions-trial',label:"必要な仕事の範囲と構成を照合する",success:"規則で必要な仕事を表せるか試せました。",run:workshopFourDesignQuestionsTrials.completeness.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-verification-method-tasks":{button:'workshop-choose-a-verification-method-trial',label:"仕事と確かめたい性質を合わせる",success:"それぞれに合う検査を選べました。",run:workshopChooseAVerificationMethodTrials.tasks.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-verification-method-evidence":{button:'workshop-choose-a-verification-method-trial',label:"得た根拠と残る確認を区別する",success:"結果を使える範囲が分かりました。",run:workshopChooseAVerificationMethodTrials.evidence.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-verification-method-plan":{button:'workshop-choose-a-verification-method-trial',label:"検証を開発の進め方に組み込む",success:"変更後の再確認まで選べました。",run:workshopChooseAVerificationMethodTrials.plan.run,draw:drawNoticeLogicTable},

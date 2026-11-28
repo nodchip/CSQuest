@@ -1,3 +1,4 @@
+import {workshopFourDesignQuestionsTrials} from "./workshop-four-design-questions.js";
 import {workshopChooseAVerificationMethodTrials} from "./workshop-choose-a-verification-method.js";
 import {workshopWitnessInTestsTrials} from "./workshop-witness-in-tests.js";
 import {workshopAllocationWithProofTrials} from "./workshop-allocation-with-proof.js";
@@ -5470,6 +5471,16 @@ export const newEntrances={
    {...scenario("模型の検査と証明が通りました。得た根拠と、残る確認は何ですか？",workshopChooseAVerificationMethodTrials.evidence.choices,[workshopChooseAVerificationMethodTrials.evidence.answer],"定めた範囲や前提を、実際の要件と比べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-evidence"},
    {...scenario("どの段階で仕様、模型、実装、変更を確認しますか？",workshopChooseAVerificationMethodTrials.plan.choices,[workshopChooseAVerificationMethodTrials.plan.answer],"早い段階で性質を決め、後の変更でも調べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-plan"},
    {...scenario("作業時間が限られています。どの性質に、どの手法を使いますか？",workshopChooseAVerificationMethodTrials.effort.choices,[workshopChooseAVerificationMethodTrials.effort.answer],"違反の影響、調べられる範囲、続けて使う手間を比べます。"),operationTrial:"fpl-workshop-choose-a-verification-method-effort"},
+  ]},
+ 'workshop-four-design-questions':{region:'workshop',title:"少ない決まりで、必要な仕事を表せるか比べる",goal:"使える組合せ、読む人に伝わること、必要な仕事の範囲を分けて調べよう。",person:'lira',
+  endingAlt:"二人の職人が異なる操作盤を見て、すべての必要な組が動くか確かめる。",
+  intro:"工房の道具を動かす短い言葉を考えます。覚える規則は少なくしたい一方、必要な仕事や、誰が読んでも分かる情報が欠けると困ります。二つの案を比べましょう。",
+  lesson:"言語設計では、規則の単純さ、独立した構成を組み合わせられる直交性、読む人に伝わる可読性、必要な操作を表せる範囲を考えます。少ない規則で表しても、必要な構成や意味が欠けていないかを確かめます。",
+  scenarios:[
+   {...scenario("二つの対象と二つの仕上げのために、いくつの規則を用意しますか？",workshopFourDesignQuestionsTrials.simplicity.choices,[workshopFourDesignQuestionsTrials.simplicity.answer],"同じ意味を共用できるか調べます。"),operationTrial:"fpl-workshop-four-design-questions-simplicity"},
+   {...scenario("対象と仕上げの選び方は、互いに影響する必要がありますか？",workshopFourDesignQuestionsTrials.orthogonality.choices,[workshopFourDesignQuestionsTrials.orthogonality.answer],"同じ対象で、二つの仕上げを両方選べるかを見ます。"),operationTrial:"fpl-workshop-four-design-questions-orthogonality"},
+   {...scenario("待つ値の5が何を表すか、札だけでどう伝えますか？",workshopFourDesignQuestionsTrials.readability.choices,[workshopFourDesignQuestionsTrials.readability.answer],"名前と単位が読み取れるかを比べます。"),operationTrial:"fpl-workshop-four-design-questions-readability"},
+   {...scenario("件数があとから決まり、破損を飛ばします。用意した規則で必要なことを表せるか調べます。",workshopFourDesignQuestionsTrials.completeness.choices,[workshopFourDesignQuestionsTrials.completeness.answer],"一回の操作以外に、反復と条件が必要かを考えます。"),operationTrial:"fpl-workshop-four-design-questions-completeness"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
