@@ -1,3 +1,4 @@
+import {CouncilInferenceEnergy} from "./workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle.js";
 import {CouncilReleaseOversight} from "./workshop-audit-data-access-and-make-human-supervision-able-to-intervene.js";
 import {IntersectionalCouncilAudit} from "./workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it.js";
 import {SharedFoundationModels} from "./workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone.js";
@@ -10515,6 +10516,15 @@ export const newEntrances={
    {...scenario("学習前と後の情報はどこを調べますか？",CouncilReleaseOversight.exposure.choices,[CouncilReleaseOversight.exposure.answer],"学習前と学習後で、どこに情報が残るか"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-exposure"},
    {...scenario("監督を担当する人に何を用意しますか？",CouncilReleaseOversight.intervene.choices,[CouncilReleaseOversight.intervene.answer],"監督する人に必要なこと"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-intervene"},
    {...scenario("問題に気付いてから、再開までに何をしますか？",CouncilReleaseOversight.report.choices,[CouncilReleaseOversight.report.answer],"問題に気付いた後の運用"),operationTrial:"fpl-workshop-audit-data-access-and-make-human-supervision-able-to-intervene-report"},
+  ]},
+ 'workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle':{region:'workshop',title:"AIの使用回数と、電気や排出の範囲を調べた",goal:"研究の条件を読み、仮の使用回数と電気から排出を試算して、比べる範囲をそろえてください。",person:'lira',
+  endingAlt:"作業回数と電力計の記録を照らし、運用の総量を計算する工房の係",
+  intro:"評議会が、案内や下絵を作るための電気を調べます。公開研究の平均を使って試算し、どんな負担はその範囲に入らないか考えます。",
+  lesson:"AI の環境影響を分析するときは、どの仕事を何回行ったか、どんな設備と電気を使ったかを調べます。推論と学習や設備の負担を区別し、同じ成果に要る総量で比べます。",
+  scenarios:[
+   {...scenario("研究の二つの平均は、何を示していますか？",CouncilInferenceEnergy.inference.choices,[CouncilInferenceEnergy.inference.answer],"AI を使うときの電力量を比べた研究"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-inference"},
+   {...scenario("同じ条件で１万回生成すると電力量と排出はいくつですか？",CouncilInferenceEnergy.carbon.choices,[CouncilInferenceEnergy.carbon.answer],"同じ条件で画像生成を１万回使うと仮定する"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-carbon"},
+   {...scenario("運用全体で、何を同じ条件で調べますか？",CouncilInferenceEnergy.system.choices,[CouncilInferenceEnergy.system.answer],"二つの運用案で測る条件をそろえる"),operationTrial:"fpl-workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-system"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

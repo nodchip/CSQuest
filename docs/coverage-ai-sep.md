@@ -44,7 +44,7 @@
 | 6c | KA Core | 信頼・説明可能性の分析と議論 | 検証済み | 集団別評価、個別説明、忠実度と過信、異議の別々の役割を判断 |
 | 6d | KA Core | 学習データとプライバシーの分析 | 検証済み | 原本、派生資料、モデル出力の情報管理と共有停止を比較 |
 | 6e | KA Core | 自律性・監督・法の分析 | 検証済み | EU AI 規則の監督要件を踏まえ、形式的な配置と実際の変更権限を検討 |
-| 6f | KA Core | 持続可能性の分析 | 部分 | 161で一定電力の模型を比較。AI の実際の環境影響は未評価。 |
+| 6f | KA Core | 持続可能性の分析 | 検証済み | 実測の作業別推論エネルギーから回数・排出を試算し、比較境界と仮定を判断 |
 
 ## 例示学習成果
 
@@ -95,3 +95,5 @@
 操作、検証、評価の範囲は[人の写真を分類する必要と公平さを考えた](workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it-audit.md)を参照。
 
 操作、検証、評価の範囲は[監督する人の操作と、学習資料の管理を点検した](workshop-audit-data-access-and-make-human-supervision-able-to-intervene-audit.md)を参照。
+
+操作、検証、評価の範囲は[AIの使用回数と、電気や排出の範囲を調べた](workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle-audit.md)を参照。
