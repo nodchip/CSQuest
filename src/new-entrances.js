@@ -1,3 +1,4 @@
+import {pairAndSwarmWorkshopRoles} from "./workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work.js";
 import {facilitateTeamDesignConflictResolution} from "./workshop-resolve-a-route-design-conflict-without-attacking-colleagues.js";
 import {formalAndInformalTeamCommunication} from "./workshop-send-an-urgent-update-and-keep-a-written-team-decision.js";
 import {recentExclusionEvidenceAndChanges} from "./workshop-compare-two-recent-documented-cases-of-exclusion-in-design.js";
@@ -12708,6 +12709,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("意見が食い違うとき、どんな違いをはっきりさせますか？",facilitateTeamDesignConflictResolution.observe.choices,[facilitateTeamDesignConflictResolution.observe.answer],"工房から出た主張"),operationTrial:"fpl-workshop-resolve-a-route-design-conflict-without-attacking-colleagues-observe"},
    {...scenario("工房の相談を、決められる小さな試験へどうつなげますか？",facilitateTeamDesignConflictResolution.review.choices,[facilitateTeamDesignConflictResolution.review.answer],"意見が分かれたときに進める手順"),operationTrial:"fpl-workshop-resolve-a-route-design-conflict-without-attacking-colleagues-review"},
+  ]},
+ 'workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work':{region:'workshop',title:"二人や三人で作るとき、操作役を交代して別の目で確かめよう",goal:"工房の状況を読み、仲間と仕事を進めるために次の手順を選びます。",person:'lira',
+  endingAlt:"工房の二人が灯りの予約表を作っています。小さな変更を交代で進め、手が空いた仲間も試験に参加します。",
+  intro:"工房の二人が灯りの予約表を作っています。小さな変更を交代で進め、手が空いた仲間も試験に参加します。",
+  lesson:"ペア作業や群での作業では、同じ課題について操作する役と、意図や端の条件を確認する役を決めます。作業と試験を共有し、参加や負担の偏りを見ながら役割を交代します。",
+  scenarios:[
+   {...scenario("二人で一つの機能を変更するとき、どう作業を分けますか？",pairAndSwarmWorkshopRoles.observe.choices,[pairAndSwarmWorkshopRoles.observe.answer],"二人で進める仕事"),operationTrial:"fpl-workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work-observe"},
+   {...scenario("三人目が別の見落としに気付いた場合、どう試験に取り入れますか？",pairAndSwarmWorkshopRoles.review.choices,[pairAndSwarmWorkshopRoles.review.answer],"三人で一つの問題を直す"),operationTrial:"fpl-workshop-switch-driver-and-reviewer-roles-during-pair-or-swarm-work-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
