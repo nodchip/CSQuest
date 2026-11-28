@@ -1,3 +1,4 @@
+import {forensicEvidenceRules} from "./workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records.js";
 import {harborIncidentResponse} from "./workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service.js";
 import {defendEvidenceIntegrity} from "./workshop-detect-gaps-in-a-harbor-chronicle-by-comparing-independent-records.js";
 import {mobileEvidenceCollectionPlan} from "./workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original.js";
@@ -14368,6 +14369,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("掲示が止まったと連絡を受けました。初めに何をしますか？",harborIncidentResponse.observe.choices,[harborIncidentResponse.observe.answer],"停止と初動"),operationTrial:"fpl-workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service-observe"},
    {...scenario("影響を受けた場所を確認して修理できました。いつ通常の運用へ戻しますか？",harborIncidentResponse.review.choices,[harborIncidentResponse.review.answer],"復旧とその後"),operationTrial:"fpl-workshop-respond-to-a-harbor-incident-while-preserving-evidence-and-restoring-service-review"},
+  ]},
+ 'workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records':{region:'workshop',title:"記録を調べる許可と、証拠として示す条件を分けよう",goal:"取れる範囲、利用目的、証拠の根拠を、適用の規則とともに確かめます。",person:'lira',
+  endingAlt:"港の係は、指定日の運行記録だけを調べる許可を受けました。別の地区の保管庫には、同じ旅人の別の記録もあります。",
+  intro:"港の係は、指定日の運行記録だけを調べる許可を受けました。別の地区の保管庫には、同じ旅人の別の記録もあります。",
+  lesson:"証拠の扱いでは、資料を取得・使用する権限と、提出先で求められる条件を分けて確認します。真正性を示す根拠があっても、他の要件と各法域の規則は別に考えます。",
+  scenarios:[
+   {...scenario("許可の範囲にない別地区の記録を見つけました。どの資料を使いますか？",forensicEvidenceRules.observe.choices,[forensicEvidenceRules.observe.answer],"取得・使用できる範囲"),operationTrial:"fpl-workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records-observe"},
+   {...scenario("取得した写しを証拠として示すとき、何を確認しますか？",forensicEvidenceRules.review.choices,[forensicEvidenceRules.review.answer],"制度によって異なる条件"),operationTrial:"fpl-workshop-check-evidence-authority-scope-and-jurisdiction-before-using-records-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
