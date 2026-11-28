@@ -289,8 +289,8 @@ AI-NLP:トピック:Non-core:3b,AI,AI-NLP,トピック,Non-core,3b,意味役割,
 AI-NLP:トピック:Non-core:3c,AI,AI-NLP,トピック,Non-core,3c,時間の表現,検証済み,前後、時間の重なり、文に指定されない時間関係を選ぶ。,coverage-ai-nlp.md,16,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:3d,AI,AI-NLP,トピック,Non-core,3d,信念・欲求・意図,検証済み,話し手の信念、望み、意図の文を、外の状態や実行済みと区別する。,coverage-ai-nlp.md,17,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:4,AI,AI-NLP,トピック,Non-core,4,コーパスに基づく方法,検証済み,公開試験分の集計単位と正解の用途を判断,coverage-ai-nlp.md,18,原典照合結果は監査記録参照
-AI-NLP:トピック:Non-core:5,AI,AI-NLP,トピック,Non-core,5,N グラムと HMM,部分,120・121で隣接２語、589で２状態 HMM を操作。一般の学習や実コーパスは未評価。,coverage-ai-nlp.md,19,原典照合結果は監査記録参照
-AI-NLP:トピック:Non-core:6,AI,AI-NLP,トピック,Non-core,6,平滑化・バックオフ,部分,121で３語の回数そのままと加算平滑化を比較。バックオフ、未知語や実コーパスは未評価。,coverage-ai-nlp.md,20,原典照合結果は監査記録参照
+AI-NLP:トピック:Non-core:5,AI,AI-NLP,トピック,Non-core,5,N グラムと HMM,検証済み,観測語の二語モデルと、状態の遷移・観測の出力を持つモデルを使用,coverage-ai-nlp.md,19,原典照合結果は監査記録参照
+AI-NLP:トピック:Non-core:6,AI,AI-NLP,トピック,Non-core,6,平滑化・バックオフ,検証済み,加算後の分母と、直前の文脈を捨てた場合の確率を判断,coverage-ai-nlp.md,20,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:7,AI,AI-NLP,トピック,Non-core,7,品詞付け・形態論,検証済み,品詞と形態欄の違い、整数 ID および欠測を判断,coverage-ai-nlp.md,21,原典照合結果は監査記録参照
 AI-NLP:トピック:Non-core:8,AI,AI-NLP,トピック,Non-core,8,情報検索,部分,119・120で固定検索と重みを操作。実文書や一般の検索は未評価。,coverage-ai-nlp.md,22,原典照合結果は監査記録参照・親子重複候補
 AI-NLP:トピック:Non-core:8a,AI,AI-NLP,トピック,Non-core,8a,ベクトル空間モデル,部分,120で固定語の重みを算出。一般のベクトル空間や正規化は未評価。,coverage-ai-nlp.md,23,原典照合結果は監査記録参照・親子重複候補

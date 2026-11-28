@@ -1,3 +1,4 @@
+import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
 import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
 import {weightedCykTelescopeCases} from "./workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence.js";
@@ -9995,6 +9996,15 @@ export const newEntrances={
    {...scenario("三つの班にどの資料を届けますか？",CorpusArchiveLibrary.sources.choices,[CorpusArchiveLibrary.sources.answer],"注釈が示す正解を見てください。"),operationTrial:"fpl-workshop-count-tagged-words-across-language-archives-sources"},
    {...scenario("品詞の表から、どんな比較をしますか？",CorpusArchiveLibrary.tags.choices,[CorpusArchiveLibrary.tags.answer],"語数と数え方も読んでください。"),operationTrial:"fpl-workshop-count-tagged-words-across-language-archives-tags"},
    {...scenario("形態欄の空白はどう扱いますか？",CorpusArchiveLibrary.features.choices,[CorpusArchiveLibrary.features.answer],"空白は言語の性質とは限りません。"),operationTrial:"fpl-workshop-count-tagged-words-across-language-archives-features"},
+  ]},
+ 'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags':{region:'workshop',title:"記録のない語と見えない品詞を扱った",goal:"回数、直前の語、品詞から出る語の確率を使い、三つの判断をしてください。",person:'lira',
+  endingAlt:"言葉の札を数えた表と品詞を示す二本の糸が書庫の机に並ぶ",
+  intro:"書庫で伝言の先を予測する札と、伝言の品詞を見分ける札を用意します。あまり使われない言葉にも備えたいそうです。",
+  lesson:"N グラムでは見えた語の並びを使い、平滑化やバックオフで少ない記録を補います。隠れマルコフモデルでは観測語の奥にある品詞の列を、遷移確率と出力確率から推定します。",
+  scenarios:[
+   {...scenario("観測されなかった「消す」にどう備えますか？",WordSmoothingTrail.counts.choices,[WordSmoothingTrail.counts.answer],"「灯を」の次に出た三つの語"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-counts"},
+   {...scenario("「合図を」の次の記録がないときは何を使いますか？",WordSmoothingTrail.backoff.choices,[WordSmoothingTrail.backoff.answer],"まだ記録のない直前の語"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-backoff"},
+   {...scenario("二語目はどちらの品詞と考えますか？",WordSmoothingTrail.hidden.choices,[WordSmoothingTrail.hidden.answer],"最初の語の品詞が判明した伝言"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-hidden"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

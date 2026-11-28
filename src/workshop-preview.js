@@ -1,3 +1,4 @@
+import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
 import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
 import {weightedCykTelescopeCases} from "./workshop-compare-two-ways-to-attach-the-telescope-in-a-sentence.js";
@@ -5621,6 +5622,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-counts":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"直前の語を使う二語の N グラムです。各回数に 1 を足し、合計も 4 から 7 へ更新します。",run:WordSmoothingTrail.counts.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-backoff":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"ここでは直前の記録がないので、条件を外した一語の分布を使います。これはバックオフの一例です。",run:WordSmoothingTrail.backoff.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-hidden":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"隠れマルコフモデルでは品詞が隠れた状態で、伝言の語が観測です。前の状態からの遷移と語の出力の両方で候補経路を比べます。",run:WordSmoothingTrail.hidden.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-tagged-words-across-language-archives-sources":{button:'workshop-count-tagged-words-across-language-archives-trial',label:"この判断を試す",success:"注釈を目的に合わせると、比較する条件を共有できます。",run:CorpusArchiveLibrary.sources.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-tagged-words-across-language-archives-tags":{button:'workshop-count-tagged-words-across-language-archives-trial',label:"この判断を試す",success:"同じ形式でもジャンル、文の長さ、語の区切りが違います。同じ種類の品詞と分母で比較します。",run:CorpusArchiveLibrary.tags.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-tagged-words-across-language-archives-features":{button:'workshop-count-tagged-words-across-language-archives-trial',label:"この判断を試す",success:"注釈の空白は資料の記録方式を表します。表層形や選んだ注釈の定義に戻ります。",run:CorpusArchiveLibrary.features.run,draw:drawNoticeLogicTable},
