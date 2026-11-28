@@ -2081,3 +2081,4 @@ SF-Reliability:トピック:CS Core:3b,workshop-repair-the-altered-mark,検証�
 SF-Reliability:学習成果:CS Core:3,workshop-repair-the-altered-mark,検証済み,メモリの全体確認、通信の検出とその場の訂正、保存装置の一台分の復元をそれぞれ選ぶ。,docs/workshop-repair-the-altered-mark-audit.md,tests/workshop-repair-the-altered-mark.test.js,実装時の教材照合
 SF-Reliability:学習成果:CS Core:4,workshop-repair-the-altered-mark,検証済み,不一致の組の和から一ビットを戻し、確認を再度行う。残りの記録のXORから一枚を復元するモデルの結果も選ぶ。,docs/workshop-repair-the-altered-mark-audit.md,tests/workshop-repair-the-altered-mark.test.js,実装時の教材照合
 SF-Reliability:トピック:CS Core:3c,workshop-keep-a-spare-ledger,検証済み,装置故障時のミラー切替え、同じ誤更新の伝播、別時点の控え、複製の遅れ、共有の故障原因を比較する。,docs/workshop-keep-a-spare-ledger-audit.md,tests/workshop-keep-a-spare-ledger.test.js,実装時の教材照合
+SF-Reliability:トピック:KA Core:4,workshop-record-before-moving-the-shelf,検証済み,ファイル管理の先行記録を異なる停止点で再適用し、SQLiteで確定前と確定後に突然終了した実測を区別する。,docs/workshop-record-before-moving-the-shelf-audit.md,tests/workshop-record-before-moving-the-shelf.test.js,実装時の教材照合

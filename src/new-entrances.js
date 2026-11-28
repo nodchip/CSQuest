@@ -1,3 +1,4 @@
+import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
@@ -5932,6 +5933,16 @@ export const newEntrances={
    {...scenario("別の控えの後に正しく追加して、その次の更新を間違えました。何を戻せますか？",workshopKeepASpareLedgerTrials.version.choices,[workshopKeepASpareLedgerTrials.version.answer],"控えを取った時刻を思い出します。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-version"},
    {...scenario("遠くの倉庫を本館の代わりにする前に、何を確かめますか？",workshopKeepASpareLedgerTrials.pending.choices,[workshopKeepASpareLedgerTrials.pending.answer],"届いていない更新と、切替え後にどちらが書けるかを見ます。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-pending"},
    {...scenario("二つの倉庫が同じ電源で止まる場合、複製に何が起きますか？",workshopKeepASpareLedgerTrials.domains.choices,[workshopKeepASpareLedgerTrials.domains.answer],"一度に両方が止まる原因を考えます。"),operationTrial:"fpl-workshop-keep-a-spare-ledger-domains"},
+  ]},
+ 'workshop-record-before-moving-the-shelf':{region:'workshop',title:"作業が途中で止まっても、棚のつながりを戻す",goal:"先に変更を記録し、確定の前後で何を戻すか考えよう。",person:'lira',
+  endingAlt:"工房の仲間が作業記録の綴じ込みを確かめ、止まった時点から棚を復元する。",
+  intro:"巻物を新しい棚へ移します。途中で装置が止まると、使っている棚を示す表と巻物の棚番号がずれるかもしれません。どこまでの変更を使うか、作業の前に何を記録するかを選んでください。",
+  lesson:"ジャーナリングは、関連する更新を記録して、中断の後にそろった状態へ戻す方法です。確定済みの更新を再適用する方式や、確定していない変更を以前の値に戻す方式があります。記録する範囲と確定する単位を決め、過去の版や装置故障に必要な控えは別に用意します。",
+  scenarios:[
+   {...scenario("空き表を変えた直後に止まると、巻物の記録はどう見えますか？",workshopRecordBeforeMovingTheShelfTrials.plain.choices,[workshopRecordBeforeMovingTheShelfTrials.plain.answer],"二つの管理情報のどちらまで変えたか確かめます。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-plain"},
+   {...sequence("更新の手順をどう並べれば、止まった後に残りをそろえられますか？",workshopRecordBeforeMovingTheShelfTrials.journal.choices,workshopRecordBeforeMovingTheShelfTrials.journal.answer,"何をするかと、使うと決めた印を実物より先に残します。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-journal"},
+   {...scenario("台帳の二つの値を変える処理を途中と確定後で止めると、何が残りましたか？",workshopRecordBeforeMovingTheShelfTrials.actual.choices,[workshopRecordBeforeMovingTheShelfTrials.actual.answer],"開き直しただけで読める値を二つ合わせて見ます。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-actual"},
+   {...scenario("確定した更新と、以前の台帳を何で守りますか？",workshopRecordBeforeMovingTheShelfTrials.storage.choices,[workshopRecordBeforeMovingTheShelfTrials.storage.answer],"今回の記録でどこまで戻せるかを確かめます。"),operationTrial:"fpl-workshop-record-before-moving-the-shelf-storage"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

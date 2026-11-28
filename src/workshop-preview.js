@@ -1,3 +1,4 @@
+import {workshopRecordBeforeMovingTheShelfTrials} from "./workshop-record-before-moving-the-shelf.js";
 import {workshopKeepASpareLedgerTrials} from "./workshop-keep-a-spare-ledger.js";
 import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
@@ -5233,6 +5234,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-record-before-moving-the-shelf-plain":{button:'workshop-record-before-moving-the-shelf-trial',label:"記録なしで止まった場所を比べる",success:"途中の更新で食い違う場合が分かりました。",run:workshopRecordBeforeMovingTheShelfTrials.plain.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-record-before-moving-the-shelf-journal":{button:'workshop-record-before-moving-the-shelf-trial',label:"更新を記録してから反映する手順を並べる",success:"確定した記録だけで、残りを戻せました。",run:workshopRecordBeforeMovingTheShelfTrials.journal.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-record-before-moving-the-shelf-actual":{button:'workshop-record-before-moving-the-shelf-trial',label:"SQLiteでの中断と再開の記録を見る",success:"一組で変更された前後を確認しました。",run:workshopRecordBeforeMovingTheShelfTrials.actual.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-record-before-moving-the-shelf-storage":{button:'workshop-record-before-moving-the-shelf-trial',label:"目的ごとに記録と控えの役割を選ぶ",success:"復元するものに合う方法を選べました。",run:workshopRecordBeforeMovingTheShelfTrials.storage.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-spare-ledger-mirroring":{button:'workshop-keep-a-spare-ledger-trial',label:"困りごとごとに復旧先を選ぶ",success:"装置の故障と誤った更新を分けました。",run:workshopKeepASpareLedgerTrials.mirroring.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-spare-ledger-version":{button:'workshop-keep-a-spare-ledger-trial',label:"控えとその後の記録を比べる",success:"復元できる時点を確かめられました。",run:workshopKeepASpareLedgerTrials.version.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-a-spare-ledger-pending":{button:'workshop-keep-a-spare-ledger-trial',label:"更新の遅れと切替えを調べる",success:"書ける役割と知らない更新を区別しました。",run:workshopKeepASpareLedgerTrials.pending.run,draw:drawNoticeLogicTable},

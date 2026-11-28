@@ -1507,3 +1507,4 @@ SF-Reliability:topic:cs-core:3.b,workshop-repair-the-altered-mark,docs/workshop-
 SF-Reliability:outcome:cs-core:3,workshop-repair-the-altered-mark,docs/workshop-repair-the-altered-mark-audit.md,tests/workshop-repair-the-altered-mark.test.js,docs/workshop-repair-the-altered-mark-audit.md
 SF-Reliability:outcome:cs-core:4,workshop-repair-the-altered-mark,docs/workshop-repair-the-altered-mark-audit.md,tests/workshop-repair-the-altered-mark.test.js,docs/workshop-repair-the-altered-mark-audit.md
 SF-Reliability:topic:cs-core:3.c,workshop-keep-a-spare-ledger,docs/workshop-keep-a-spare-ledger-audit.md,tests/workshop-keep-a-spare-ledger.test.js,docs/workshop-keep-a-spare-ledger-audit.md
+SF-Reliability:topic:ka-core:4,workshop-record-before-moving-the-shelf,docs/workshop-record-before-moving-the-shelf-audit.md,tests/workshop-record-before-moving-the-shelf.test.js,docs/workshop-record-before-moving-the-shelf-audit.md
