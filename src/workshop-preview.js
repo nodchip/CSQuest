@@ -1,3 +1,4 @@
+import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
 import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
 import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
@@ -5315,6 +5316,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-prepare-two-transfers-for-one-clock-transfer":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"二つの記憶石の更新方法を選ぶ",success:"合図の前にあった値を正しく渡せました。",run:twoTransfersForOneClock.transfer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-prepare-two-transfers-for-one-clock-hdl":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"連続代入とクロック付きの代入を選ぶ",success:"処理に合う記述を選べました。",run:twoTransfersForOneClock.hdl.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-prepare-two-transfers-for-one-clock-allocate":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"演算器と刻の組合せを決める",success:"制約に合う計画ができました。",run:twoTransfersForOneClock.allocate.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-prepare-two-transfers-for-one-clock-limits":{button:'workshop-prepare-two-transfers-for-one-clock-trial',label:"記述と検証の分担を選ぶ",success:"使った前提と残った検査を記録しました。",run:twoTransfersForOneClock.limits.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-circuit-after-wiring-flow":{button:'workshop-check-the-circuit-after-wiring-trial',label:"設計支援ツールを使う順番を選ぶ",success:"各工程で何を確かめるか決まりました。",run:circuitAfterWiring.flow.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-circuit-after-wiring-report":{button:'workshop-check-the-circuit-after-wiring-trial',label:"配線後の結果で合否を判断する",success:"配線の経路も含めて期限を見られました。",run:circuitAfterWiring.report.run,draw:drawNoticeLogicTable},
  "fpl-workshop-check-the-circuit-after-wiring-integrate":{button:'workshop-check-the-circuit-after-wiring-trial',label:"チップ内で受け渡す条件を選ぶ",success:"部品間の約束と全体検査をまとめました。",run:circuitAfterWiring.integrate.run,draw:drawNoticeLogicTable},

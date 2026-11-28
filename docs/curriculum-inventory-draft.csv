@@ -805,8 +805,8 @@ AR-Logic:トピック:KA Core:1a,AR,AR-Logic,トピック,KA Core,1a,基本的�
 AR-Logic:トピック:KA Core:1b,AR,AR-Logic,トピック,KA Core,1b,順序論理の基本要素,検証済み,Dフリップフロップ、同期リセット、シフトレジスタ、カウンターとして働くPCと書き込み先を明示し、決まった立上りの状態を比較。,coverage-ar-logic.md,11,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:2,AR,AR-Logic,トピック,KA Core,2,設計支援ツール,検証済み,HDLの論理確認、合成、配置配線、静的タイミング報告を区別。同じカウンターでYoWASP Yosysとnextpnr-ice40を実行し、25・380 MHzの合否を確認。,coverage-ar-logic.md,12,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:3,AR,AR-Logic,トピック,KA Core,3,高位合成,部分,925で２乗算と加算の依存関係を、乗算器１台・２台の固定模型で割り当てる。実ツールや一般の合成は未評価。,coverage-ar-logic.md,13,原典照合結果は監査記録参照・親子重複候補
-AR-Logic:トピック:KA Core:3a,AR,AR-Logic,トピック,KA Core,3a,レジスタ転送表記,部分,924で A ← B と B ← A を同じ刻で行う模型と順次の上書きを比較。一般の RTL 表記、実記述やタイミング解析は未評価。,coverage-ar-logic.md,14,原典照合結果は監査記録参照
-AR-Logic:トピック:KA Core:3b,AR,AR-Logic,トピック,KA Core,3b,ハードウェア記述言語,部分,928で選んだ Verilog 断片と組合せ出力・クロック付き記憶の固定模型を比較。実言語の記述、シミュレーターや合成は直接評価しない。,coverage-ar-logic.md,15,原典照合結果は監査記録参照
+AR-Logic:トピック:KA Core:3a,AR,AR-Logic,トピック,KA Core,3a,レジスタ転送表記,検証済み,同時転送と順序付き更新を二つの立上りで比較し、更新前の値からの転送を選ぶ。,coverage-ar-logic.md,14,原典照合結果は監査記録参照
+AR-Logic:トピック:KA Core:3b,AR,AR-Logic,トピック,KA Core,3b,ハードウェア記述言語,検証済み,連続代入とクロック付きの代入を選択し、Verilogで記述した2例をYoWASP Yosysの時系列SATで検証。,coverage-ar-logic.md,15,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:4,AR,AR-Logic,トピック,KA Core,4,SoC 設計フロー,検証済み,CPU、メモリ、入出力コントローラーを一つのチップにまとめる固定例で、統合仕様・クロック境界・検証・実装の順と条件を選択。,coverage-ar-logic.md,16,原典照合結果は監査記録参照
 AR-Logic:トピック:KA Core:5,AR,AR-Logic,トピック,KA Core,5,物理的制約,部分,161・268・926・927で遅延、負荷、電力、伝搬の固定例を比較。実回路や一般の物理的設計は未評価。,coverage-ar-logic.md,17,原典照合結果は監査記録参照・親子重複候補
 AR-Logic:トピック:KA Core:5a,AR,AR-Logic,トピック,KA Core,5a,ゲート遅延,部分,268で３段の遅延を操作。実回路のばらつきは未評価。,coverage-ar-logic.md,18,原典照合結果は監査記録参照

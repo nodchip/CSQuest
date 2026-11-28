@@ -1,3 +1,4 @@
+import {twoTransfersForOneClock} from "./workshop-prepare-two-transfers-for-one-clock.js";
 import {circuitAfterWiring} from "./workshop-check-the-circuit-after-wiring.js";
 import {clockedCalculationBench} from "./workshop-build-a-clocked-calculation-bench.js";
 import {workshopBuildACircuitThatFollowsTheInputsTrials} from "./workshop-build-a-circuit-that-follows-the-inputs.js";
@@ -6835,6 +6836,16 @@ export const newEntrances={
    {...scenario("同じ回路を380 MHzで使うには、この報告で十分ですか？",circuitAfterWiring.report.choices,[circuitAfterWiring.report.answer],"配置後と配線後では数字が変わっています。"),operationTrial:"fpl-workshop-check-the-circuit-after-wiring-report"},
    {...scenario("CPUと警報を一つのチップにつなぐには何を決めますか？",circuitAfterWiring.integrate.choices,[circuitAfterWiring.integrate.answer],"同じ値をどの場所・合図・形式で渡すか考えます。"),operationTrial:"fpl-workshop-check-the-circuit-after-wiring-integrate"},
    {...scenario("実際の基板に載せる前に、どの確認が残りますか？",circuitAfterWiring.release.choices,[circuitAfterWiring.release.answer],"ツールが仮に決めた値と、製品が求める条件を区別します。"),operationTrial:"fpl-workshop-check-the-circuit-after-wiring-release"},
+  ]},
+ 'workshop-prepare-two-transfers-for-one-clock':{region:'workshop',title:"二つの記憶石を同じ刻で交換する",goal:"更新前の値を読む順番と、演算器を使う刻を決めよう。",person:'lira',
+  endingAlt:"二つの記憶石を結ぶ交差した導線と、二つの歯車式の演算器を工房の仲間が確かめている。",
+  intro:"二つの記憶石に入った数字を交換し、次は計算を二台で手分けします。どの刻に何を読み、どの刻に結果を置くかを決めましょう。",
+  lesson:"レジスタ転送レベル（RTL）では、データをどこへ送り、いつレジスタを更新するかを記述します。Verilogの非ブロッキング代入を使ったこの例では、両方のレジスタが次の値を立上り前の値から決めます。高位合成では、計算の依存関係や演算器の数から実行する刻と資源を割り当てます。",
+  scenarios:[
+   {...scenario("二つの値を一回の合図で交換するには、どの値を読みますか？",twoTransfersForOneClock.transfer.choices,[twoTransfersForOneClock.transfer.answer],"先に片方を書き換えた場合のBを確認します。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-transfer"},
+   {...scenario("いつ更新するかを記述から見分けられますか？",twoTransfersForOneClock.hdl.choices,[twoTransfersForOneClock.hdl.answer],"クロックを使う記述と、使わない記述を見ます。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-hdl"},
+   {...scenario("二つの積がそろうまでに、何刻かかりますか？",twoTransfersForOneClock.allocate.choices,[twoTransfersForOneClock.allocate.answer],"両方の積ができてから加算します。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-allocate"},
+   {...scenario("回路を変換した後、何を確認しますか？",twoTransfersForOneClock.limits.choices,[twoTransfersForOneClock.limits.answer],"同じ計算ができることと、実装の制約は別に調べます。"),operationTrial:"fpl-workshop-prepare-two-transfers-for-one-clock-limits"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
