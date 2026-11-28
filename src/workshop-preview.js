@@ -1,3 +1,4 @@
+import {gamePipelineAndTiming} from "./workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading.js";
 import {gameCpuGpuArchitecture} from "./workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path.js";
 import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
@@ -6159,6 +6160,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-observe":{button:'workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-trial',label:"この判断を試す",success:"物理で決めた状態から、描画で見る形を決め、画素での処理へ進みます。",run:gamePipelineAndTiming.observe.run,reference:gamePipelineAndTiming.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-review":{button:'workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-trial',label:"この判断を試す",success:"描画方式の違いは、図形を送る順や記憶とのやり取りです。遊びの状態は別に更新します。",run:gamePipelineAndTiming.review.run,reference:gamePipelineAndTiming.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-observe":{button:'workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-trial',label:"この判断を試す",success:"多数の値に似た処理を行う場合は並列に向きます。データと命令の違いも確かめます。",run:gameCpuGpuArchitecture.observe.run,reference:gameCpuGpuArchitecture.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-review":{button:'workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-trial',label:"この判断を試す",success:"GPUの速さは演算のほかに、データの移動や取得のしかたにも影響されます。",run:gameCpuGpuArchitecture.review.run,reference:gameCpuGpuArchitecture.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-observe":{button:'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-trial',label:"この判断を試す",success:"映像を短い単位で取り出せる形にし、端末が状況に合う品質を選べます。",run:gameEventStreaming.observe.run,reference:gameEventStreaming.observe.reference,draw:drawNoticeLogicTable},

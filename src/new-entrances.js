@@ -1,3 +1,4 @@
+import {gamePipelineAndTiming} from "./workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading.js";
 import {gameCpuGpuArchitecture} from "./workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path.js";
 import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
@@ -14990,6 +14991,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("旅人の操作から遊びの状態を決める仕事と、たくさんの画面の色を求める仕事には何を使いますか？",gameCpuGpuArchitecture.observe.choices,[gameCpuGpuArchitecture.observe.answer],"仕事の並びと処理する場所"),operationTrial:"fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-observe"},
    {...scenario("色の計算を減らしても速さが変わりません。何を調べますか？",gameCpuGpuArchitecture.review.choices,[gameCpuGpuArchitecture.review.answer],"部品の間を移るデータ"),operationTrial:"fpl-workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path-review"},
+  ]},
+ 'workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading':{region:'workshop',title:"遊びの物の位置を計算し、三角形から画面の色を作ろう",goal:"物理の状態、描画命令を直ちに処理する方式、画面を区画に分ける方式を比べます。",person:'lira',
+  endingAlt:"工房は小さな珠を転がし、その位置を画面に描きます。珠の物理を更新する仕事と、頂点から画素を決める仕事の順番を考えます。",
+  intro:"工房は小さな珠を転がし、その位置を画面に描きます。珠の物理を更新する仕事と、頂点から画素を決める仕事の順番を考えます。",
+  lesson:"ゲームではシミュレーションが状態を進め、描画がその状態を画面にします。描画パイプラインは、頂点から画素の候補を作り、色や奥行き、合成を処理します。",
+  scenarios:[
+   {...scenario("珠の位置を更新した後、画面へ描く流れはどれですか？",gamePipelineAndTiming.observe.choices,[gamePipelineAndTiming.observe.answer],"画面の点を決める順"),operationTrial:"fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-observe"},
+   {...scenario("同じ珠を描くとき、画面を小さい区画へ分ける構成の目的は何ですか？",gamePipelineAndTiming.review.choices,[gamePipelineAndTiming.review.answer],"描画を行う場所"),operationTrial:"fpl-workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
