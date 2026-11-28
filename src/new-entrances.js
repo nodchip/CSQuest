@@ -1,3 +1,4 @@
+import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
@@ -6791,6 +6792,16 @@ export const newEntrances={
    {...scenario("二時間以内に返事をする約束は、二時間で修理が終わる約束ですか？",workshopDecideWhatMaintenanceToPayForTrials.goals.choices,[workshopDecideWhatMaintenanceToPayForTrials.goals.answer],"最初の連絡、調査、試験、修正の適用を分けます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-goals"},
    {...scenario("誰が問題を調べ、修理した後に何を確認しますか？",workshopDecideWhatMaintenanceToPayForTrials.incentives.choices,[workshopDecideWhatMaintenanceToPayForTrials.incentives.answer],"調査の機会、支払って続ける仕事、更新の届け方を見ます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-incentives"},
    {...scenario("工房の仕事に合う支援を選ぶには、何を比べますか？",workshopDecideWhatMaintenanceToPayForTrials.choose.choices,[workshopDecideWhatMaintenanceToPayForTrials.choose.answer],"実際に使う機械、必要な時間、誰が確かめるかを見ます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-choose"},
+  ]},
+ 'workshop-move-before-the-old-support-ends':{region:'workshop',title:"保守が終わる道具を調べ、次の工房へ仕事を移す",goal:"更新が終わる時期と、移す仕事の依存を確認しよう。",person:'lira',
+  endingAlt:"工房で仲間が台帳と道具を新しい仕事場へ運び、前の仕事が続けられるか確かめている。",
+  intro:"長く使ってきた工房の土台は、もうすぐ修理が届かなくなります。今の道具と記録が、新しい土台で同じように使えるか調べましょう。",
+  lesson:"サポートが終わっても、使っているOSがすぐ止まるとは限りません。更新を受けられる範囲が変わったときは、アプリ、道具、記録の形式、通信にどんな依存があるか調べます。写しを用意し、よく使う手順と権限を新しい環境で確かめます。",
+  scenarios:[
+   {...scenario("普段の更新が終わることは、道具を使えなくなることと同じですか？",workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.choices,[workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.answer],"対象の版と、修正を受け取る条件を調べます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-lifecycle"},
+   {...scenario("道具を移すとき、どんな仕事や記録に古い土台が必要ですか？",workshopMoveBeforeTheOldSupportEndsTrials.dependencies.choices,[workshopMoveBeforeTheOldSupportEndsTrials.dependencies.answer],"アプリだけでなく、記録、装置、他の工房とのやり取りも調べます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-dependencies"},
+   {...scenario("仕事を止めずに新しい環境へ移すには、どんな順で確かめますか？",workshopMoveBeforeTheOldSupportEndsTrials.move.choices,[workshopMoveBeforeTheOldSupportEndsTrials.move.answer],"写しと、実際の仕事を試した結果を見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-move"},
+   {...scenario("記録を保存するときや、使っている状況を調べる機能はどんな情報を扱いますか？",workshopMoveBeforeTheOldSupportEndsTrials.privacy.choices,[workshopMoveBeforeTheOldSupportEndsTrials.privacy.answer],"診断、広告、クラウドの機能を一つずつ見ます。"),operationTrial:"fpl-workshop-move-before-the-old-support-ends-privacy"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

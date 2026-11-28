@@ -1,3 +1,4 @@
+import {workshopMoveBeforeTheOldSupportEndsTrials} from "./workshop-move-before-the-old-support-ends.js";
 import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
@@ -5311,6 +5312,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-move-before-the-old-support-ends-lifecycle":{button:'workshop-move-before-the-old-support-ends-trial',label:"OSの版と保守の期間を照合する",success:"普段の仕事と、更新を受ける条件を区別しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.lifecycle.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-before-the-old-support-ends-dependencies":{button:'workshop-move-before-the-old-support-ends-trial',label:"古い環境に依存するものを選ぶ",success:"移す仕事と保存する情報を確認しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.dependencies.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-before-the-old-support-ends-move":{button:'workshop-move-before-the-old-support-ends-trial',label:"移す前後と問題があったときの手順を選ぶ",success:"同じ仕事を始められる環境を確認しました。",run:workshopMoveBeforeTheOldSupportEndsTrials.move.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-before-the-old-support-ends-privacy":{button:'workshop-move-before-the-old-support-ends-trial',label:"新しい環境の設定と情報の扱いを確認する",success:"必要な機能と送る情報の条件を選べました。",run:workshopMoveBeforeTheOldSupportEndsTrials.privacy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-what-maintenance-to-pay-for-costs":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"配布、支援、検証に払う費用を比べる",success:"仕事ごとの支払いと範囲を確認できました。",run:workshopDecideWhatMaintenanceToPayForTrials.costs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-what-maintenance-to-pay-for-goals":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"対応する時間と修理が終わる時間を分ける",success:"応答と修正の時期を区別しました。",run:workshopDecideWhatMaintenanceToPayForTrials.goals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-decide-what-maintenance-to-pay-for-incentives":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"課金と発見・修正の関係を考える",success:"公開と支援が役立つところを選べました。",run:workshopDecideWhatMaintenanceToPayForTrials.incentives.run,draw:drawNoticeLogicTable},
