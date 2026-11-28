@@ -12,7 +12,7 @@
 | 3a | KA Core | リファクタリングの型 | 検証済み | 共通の検査を抽出し、窓口ごとの料金・拒否を保つ |
 | 3b | KA Core | IDE の整理機能 | 検証済み | 言語サービスで意味のある位置を選び、同名別物と文字を区別 |
 | 3c | KA Core | 静的解析による改善 | 検証済み | 静的な型と参照の診断から確認箇所を選び、実行で検査 |
-| 3d | KA Core | 技術的負債と整理 | 未照合 | 負債の評価と長期の費用を要照合。 |
+| 3d | KA Core | 技術的負債と整理 | 検証済み | 固定の２案で45分と各8分の差を比較し、変更頻度とリスクを判断 |
 | 4a | KA Core | SemVer | 部分 | 236で安定版の３変更。0.x・事前公開版は未評価。 |
 | 4b | KA Core | トランクベース開発 | 未照合 | 分岐と統合の方針を要照合。 |
 | 5a | Non-core | 新旧 API の併存 | 部分 | 237・681で固定の窓口併存。実移行は未評価。 |
@@ -39,3 +39,5 @@
 操作、検証、評価の範囲は[二つの窓口が持つ同じ規則をまとめ、別々の料金はそのまま確かめよう](workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ名前の別物を残して、関数と参照先を揃えよう](workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics-audit.md)を参照。
+
+操作、検証、評価の範囲は[変更のたびに時間が掛かる箇所を、いつ整理するか考えよう](workshop-decide-when-repeated-change-costs-justify-a-small-refactor-audit.md)を参照。

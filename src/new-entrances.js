@@ -1,3 +1,4 @@
+import {technicalDebtChangeCostComparison} from "./workshop-decide-when-repeated-change-costs-justify-a-small-refactor.js";
 import {ideSymbolRenameAndStaticDiagnostics} from "./workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics.js";
 import {extractSharedRuleWithoutChangingPublicBehavior} from "./workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results.js";
 import {relationalCompatibilityOfReservationClients} from "./workshop-judge-compatibility-by-the-contract-and-the-way-each-client-uses-it.js";
@@ -13554,6 +13555,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("名前を変える範囲を、どのように見分けますか？",ideSymbolRenameAndStaticDiagnostics.observe.choices,[ideSymbolRenameAndStaticDiagnostics.observe.answer],"名前を変更する時に見る場所"),operationTrial:"fpl-workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics-observe"},
    {...scenario("エディターと静的な診断を使ったあと、何を実行して確認しますか？",ideSymbolRenameAndStaticDiagnostics.review.choices,[ideSymbolRenameAndStaticDiagnostics.review.answer],"静的な解析と変更後の試験"),operationTrial:"fpl-workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics-review"},
+  ]},
+ 'workshop-decide-when-repeated-change-costs-justify-a-small-refactor':{region:'workshop',title:"変更のたびに時間が掛かる箇所を、いつ整理するか考えよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"案内の規則を変えるたび、三つの窓口の処理を揃えています。手を入れる費用と、今後の変更の負担を比べます。",
+  intro:"案内の規則を変えるたび、三つの窓口の処理を揃えています。手を入れる費用と、今後の変更の負担を比べます。",
+  lesson:"技術的負債は、一度は楽な選択で将来の変更や確認の負担が増えることを考える比喩です。初めの整理費用と今後の変更の負担、使い続ける見通し、既存の約束や試験を比較します。",
+  scenarios:[
+   {...scenario("６回変える場合、二つの費用をどんな前提で比べますか？",technicalDebtChangeCostComparison.observe.choices,[technicalDebtChangeCostComparison.observe.answer],"架空の工数の違い"),operationTrial:"fpl-workshop-decide-when-repeated-change-costs-justify-a-small-refactor-observe"},
+   {...scenario("時間の見積もり以外に、整理するかを何から判断しますか？",technicalDebtChangeCostComparison.review.choices,[technicalDebtChangeCostComparison.review.answer],"整理を判断する別の条件"),operationTrial:"fpl-workshop-decide-when-repeated-change-costs-justify-a-small-refactor-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
