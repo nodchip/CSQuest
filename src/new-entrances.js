@@ -1,3 +1,4 @@
+import {assistFogAlert} from "./workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js";
 import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
 import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
 import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
@@ -13761,6 +13762,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("待ち時間60秒以内、名簿の保存２日以内を両方満たすのはどれですか？",counterTradeoff.observe.choices,[counterTradeoff.observe.answer],"試行の95パーセンタイルと保存日数"),operationTrial:"fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-observe"},
    {...scenario("人が増えて95パーセンタイルが68秒なら、どう見直しますか？",counterTradeoff.review.choices,[counterTradeoff.review.answer],"変更と確かめる値"),operationTrial:"fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-review"},
+  ]},
+ 'workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors':{region:'workshop',title:"霧の見張りの警報を人が確かめられるようにしよう",goal:"比較表から見逃しと誤報を読み、運用中の確認を選びます。",person:'lira',
+  endingAlt:"霧を知らせる道具は、目立つ危険を見つけるのが早い一方、雪の日は見逃しもあります。別の観測と係の確認を足せます。",
+  intro:"霧を知らせる道具は、目立つ危険を見つけるのが早い一方、雪の日は見逃しもあります。別の観測と係の確認を足せます。",
+  lesson:"機械学習の警報は防御の手がかりを増やします。誤報、見逃し、追加の確認時間を測り、環境が変わったときや異なる証拠と食い違うときの動きを決めます。",
+  scenarios:[
+   {...scenario("実際の危険を見逃す件数を減らし、誤報を20件以内に抑える案はどれですか？",assistFogAlert.observe.choices,[assistFogAlert.observe.answer],"既知の危険20件・通常80件"),operationTrial:"fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-observe"},
+   {...scenario("警報が多い日が続いたら、何を調べますか？",assistFogAlert.review.choices,[assistFogAlert.review.answer],"警報は証拠の一つ"),operationTrial:"fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

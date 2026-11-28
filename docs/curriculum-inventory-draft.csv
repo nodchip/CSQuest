@@ -3209,7 +3209,7 @@ SEC-Foundations:トピック:CS Core:3,SEC,SEC-Foundations,トピック,CS Core,
 SEC-Foundations:トピック:CS Core:4,SEC,SEC-Foundations,トピック,CS Core,4,DoS と DDoS,検証済み,観測済みの単一・分散由来の負荷と共有回線を比較し、飽和点ごとの対応を選ぶ,coverage-sec-foundations.md,12,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:5,SEC,SEC-Foundations,トピック,CS Core,5,最小権限・安全な既定値・多層防御など,検証済み,最小権限、安全な既定値、設計公開、多層防御、接続場所に依存しない認可を選ぶ,coverage-sec-foundations.md,13,原典照合結果は監査記録参照
 SEC-Foundations:トピック:CS Core:6,SEC,SEC-Foundations,トピック,CS Core,6,安全性・プライバシー・性能などの兼ね合い,検証済み,制約を満たす案を選び、復旧・待ち時間・収集の影響を比較する,coverage-sec-foundations.md,14,原典照合結果は監査記録参照
-SEC-Foundations:トピック:CS Core:7,SEC,SEC-Foundations,トピック,CS Core,7,AI が防御・攻撃に与える影響,部分,495で学習札の細工と入力変更、496で多数決の固定例を操作。実際の攻防や AI を使った攻撃能力の一般評価は未対応。,coverage-sec-foundations.md,15,原典照合結果は監査記録参照
+SEC-Foundations:トピック:CS Core:7,SEC,SEC-Foundations,トピック,CS Core,7,AI が防御・攻撃に与える影響,検証済み,同条件で誤報と見逃しを比較し、モデルを狙った悪用の可能性に対する第二の証拠を選ぶ,coverage-sec-foundations.md,15,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:8,SEC,SEC-Foundations,トピック,KA Core,8,裁量・強制・役割・属性に基づくアクセス制御,部分,490で２方式による読取り方針の表現を比較。全モデルと実装は未評価。,coverage-sec-foundations.md,16,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:9,SEC,SEC-Foundations,トピック,KA Core,9,セキュリティ制御,検証済み,予防・検出・復旧の制御をそれぞれ失敗状態に対応させる,coverage-sec-foundations.md,17,原典照合結果は監査記録参照
 SEC-Foundations:トピック:KA Core:10,SEC,SEC-Foundations,トピック,KA Core,10,信頼と信頼性,部分,328で各対策の前提を明示し、329で鍵漏出後の対応を比較。一般的な信頼・信頼性の評価は未対応。,coverage-sec-foundations.md,18,原典照合結果は監査記録参照
@@ -3225,7 +3225,7 @@ SEC-Foundations:学習成果:KA Core:3,SEC,SEC-Foundations,学習成果,KA Core,
 SEC-Foundations:学習成果:KA Core:4,SEC,SEC-Foundations,学習成果,KA Core,4,安全性とプライバシー原則を組み込んだシステムを開発,部分,194〜196・328で提示済みの選択肢を操作。実システムの設計・開発は評価しない。,coverage-sec-foundations.md,33,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:5,SEC,SEC-Foundations,学習成果,KA Core,5,アクセス制御モデルの機能と性能を比較,部分,490で２方式の読取り方針を比較。実測性能や全モデルは未評価。,coverage-sec-foundations.md,34,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:6,SEC,SEC-Foundations,学習成果,KA Core,6,機械学習を使った安全性低下の例,部分,495で分類に頼る見張りの見逃しを操作。実システムや一般の攻撃は未評価。,coverage-sec-foundations.md,35,原典照合結果は監査記録参照
-SEC-Foundations:学習成果:KA Core:7,SEC,SEC-Foundations,学習成果,KA Core,7,機械学習を使った防御改善の例,部分,496で学習済みと仮定した見張りの多数決を比較。実データや実際の改善は未評価。,coverage-sec-foundations.md,36,原典照合結果は監査記録参照
+SEC-Foundations:学習成果:KA Core:7,SEC,SEC-Foundations,学習成果,KA Core,7,機械学習を使った防御改善の例,ゲーム内の代替評価を検証済み,同じ標本で補助判断により見逃しを減らす案、監視の追加作業を区別,coverage-sec-foundations.md,36,原典照合結果は監査記録参照
 SEC-Foundations:学習成果:KA Core:8,SEC,SEC-Foundations,学習成果,KA Core,8,ソフトウェアに影響するハードウェアの脆弱性,部分,494で投機実行後の痕跡と測定の模型を比較。実機や自由な説明は未評価。,coverage-sec-foundations.md,37,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:1,SEC,SEC-Governance,トピック,KA Core,1,重要資産の脅威からの保護,部分,328・353で架空の資産と経路・保管を比較。一般の資産と脅威の特定は未評価。,coverage-sec-governance.md,9,原典照合結果は監査記録参照
 SEC-Governance:トピック:KA Core:2,SEC,SEC-Governance,トピック,KA Core,2,組織目標・リスク評価とガバナンス,部分,353で１日以内の目標と保管・訓練を比較。一般の方針策定・監督は未評価。,coverage-sec-governance.md,10,原典照合結果は監査記録参照

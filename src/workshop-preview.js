@@ -1,3 +1,4 @@
+import {assistFogAlert} from "./workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors.js";
 import {counterTradeoff} from "./workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit.js";
 import {independentArchiveDefenses} from "./workshop-protect-the-archive-with-independent-guards-and-safe-defaults.js";
 import {ferryDeskAvailability} from "./workshop-keep-the-ferry-desk-available-during-an-overload.js";
@@ -6023,6 +6024,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-observe":{button:'workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-trial',label:"この判断を試す",success:"別の観測を照合すると条件の両方を満たします。通常時の警報は誤報です。",run:assistFogAlert.observe.run,reference:assistFogAlert.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-review":{button:'workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-trial',label:"この判断を試す",success:"通常の環境変化や意図的に誤らせようとする行為もあり得ます。第二の観測と確認の負担を調べます。",run:assistFogAlert.review.run,reference:assistFogAlert.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-observe":{button:'workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-trial',label:"この判断を試す",success:"決めた条件の両方を確認します。速さだけ・短い保存だけでは決まりません。",run:counterTradeoff.observe.run,reference:counterTradeoff.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-review":{button:'workshop-choose-a-private-ferry-counter-that-meets-the-wait-time-limit-trial',label:"この判断を試す",success:"異なる条件で測った値を分け、実行できる案を評価します。",run:counterTradeoff.review.run,reference:counterTradeoff.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-protect-the-archive-with-independent-guards-and-safe-defaults-observe":{button:'workshop-protect-the-archive-with-independent-guards-and-safe-defaults-trial',label:"この判断を試す",success:"最小権限、安全な既定値、接続場所だけで信頼しない原則を組み合わせます。",run:independentArchiveDefenses.observe.run,reference:independentArchiveDefenses.observe.reference,draw:drawNoticeLogicTable},
