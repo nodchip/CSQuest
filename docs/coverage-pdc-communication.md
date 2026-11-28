@@ -32,7 +32,7 @@
 | 5n | KA Core | ストアの原子性、線形化可能性、因果順序、結果整合性等 | 検証済み | 更新と読取りの実時間、因果の依存、複製と版の解決、複数更新の取引を区別する。 |
 | 5o | KA Core | 分断・部分障害・投票・合意プロトコル | 検証済み | 過半数の共通部分、部分障害での継続、Raft と Paxos で以前の決定を守る規則を比較する。 |
 | 5p | KA Core | 一貫性・可用性・分断への耐性の兼ね合い | 検証済み | 更新が完了してからの分断先の読取りを比較し、線形化と全要求への応答を同時に保証できない条件を選ぶ。 |
-| 5q | KA Core | ビザンチン障害、信頼、proof of work 等 | 部分 | 607で固定難易度の作業証明と有効な枝を比較。実際の分散合意・ビザンチン障害は未評価。 |
+| 5q | KA Core | ビザンチン障害、信頼、proof of work 等 | 検証済み | 停止と矛盾を区別し、4か所のうち3の組の交わり、作業証明と分岐・仕事量の前提を比べる。 |
 
 ## 例示学習成果
 
@@ -135,3 +135,5 @@
 操作、検証、評価の範囲は[記録所の一部が止まっても決めたことを引き継げました](workshop-agree-on-the-entry-after-one-council-room-goes-quiet-audit.md)を参照。
 
 操作、検証、評価の範囲は[橋が使えない間の記録の答え方を決められました](workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-audit.md)を参照。
+
+操作、検証、評価の範囲は[食い違う返事があっても、信頼の条件を区別できました](workshop-compare-confirmations-when-replies-may-disagree-audit.md)を参照。

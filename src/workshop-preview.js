@@ -1,3 +1,4 @@
+import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
@@ -5441,6 +5442,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-confirmations-when-replies-may-disagree-fault":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"停止と矛盾する返信を区別する",success:"違う失敗のしかたを分類できました。",run:trustQuorumsAndWork.fault.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-confirmations-when-replies-may-disagree-quorum":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"矛盾する承認を防ぐ共通部分を調べる",success:"どの一か所が問題でも、共通する規則を守る場所を確認できました。",run:trustQuorumsAndWork.quorum.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-confirmations-when-replies-may-disagree-work":{button:'workshop-compare-confirmations-when-replies-may-disagree-trial',label:"決定の根拠と残る条件を比べる",success:"方式に依る信頼の前提を説明できました。",run:trustQuorumsAndWork.work.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-partition":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"分断時に最新を確かめられない例を判断する",success:"同時に満たせない条件を見つけました。",run:partitionConsistencyAvailability.partition.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-choice":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"用途ごとに一貫性と応答を選ぶ",success:"二つの利用者に合う応答を決められました。",run:partitionConsistencyAvailability.choice.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-scope":{button:'workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-trial',label:"通信が戻るまでの保証を伝える",success:"応答の制限と記録の版を整理できました。",run:partitionConsistencyAvailability.scope.run,draw:drawNoticeLogicTable},

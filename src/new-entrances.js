@@ -1,3 +1,4 @@
+import {trustQuorumsAndWork} from "./workshop-compare-confirmations-when-replies-may-disagree.js";
 import {partitionConsistencyAvailability} from "./workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut.js";
 import {quorumLogsAndElection} from "./workshop-agree-on-the-entry-after-one-council-room-goes-quiet.js";
 import {storeConsistencyOrders} from "./workshop-read-the-latest-entries-and-keep-their-causes.js";
@@ -8169,6 +8170,15 @@ export const newEntrances={
    {...scenario("西の更新は完了し、東には古い7しかありません。東の読取りに何が起きますか？",partitionConsistencyAvailability.partition.choices,[partitionConsistencyAvailability.partition.answer],"読取りが始まる前に更新が完了したところを見ます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-partition"},
    {...scenario("通行札と観光案内で、通信が途切れた時の応答をどう決めますか？",partitionConsistencyAvailability.choice.choices,[partitionConsistencyAvailability.choice.answer],"確定した値が必要か、古い写しだと示しても使えるか見ます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-choice"},
    {...scenario("連絡が戻るまでは、利用者に何を知らせますか？",partitionConsistencyAvailability.scope.choices,[partitionConsistencyAvailability.scope.answer],"保証する範囲と、今できることを分けます。"),operationTrial:"fpl-workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut-scope"},
+  ]},
+ 'workshop-compare-confirmations-when-replies-may-disagree':{region:'workshop',title:"食い違う返事があっても、信頼の条件を区別できました",goal:"停止と矛盾する返事を区別し、何を根拠に決定するか比べよう。",person:'lira',
+  endingAlt:"工房の係が、同じ公開のお知らせについて、複数の確認済みの印と食い違う申告を照合している。",
+  intro:"いくつかの記録所が、同じ知らせを確認します。一つの場所が止まる場合と、相手ごとに違う返事をする場合を考えましょう。",
+  lesson:"参加者が止まる場合と、異なる相手に矛盾した返事をする場合では、必要な規則が変わります。この例では、四つのうち三つの承認の組は二つ以上で交わり、一つまでが規則を破ると仮定します。別の例の作業証明は履歴の仕事量を比べます。分岐が残ることや、何を信頼するかの前提も確認します。",
+  scenarios:[
+   {...scenario("返事が来ない場合と、同じ場所から矛盾する返事が来る場合をどう扱いますか？",trustQuorumsAndWork.fault.choices,[trustQuorumsAndWork.fault.answer],"止まった場所は答えを返しません。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-fault"},
+   {...scenario("四か所のうち三か所ずつの承認を比べます。片方が規則を破っても何が言えますか？",trustQuorumsAndWork.quorum.choices,[trustQuorumsAndWork.quorum.answer],"二組に重なる場所の数を調べます。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-quorum"},
+   {...scenario("身元で投票を数える方式と、作業証明を使う方式をどう比べますか？",trustQuorumsAndWork.work.choices,[trustQuorumsAndWork.work.answer],"履歴を選ぶ根拠と前提を確認します。"),operationTrial:"fpl-workshop-compare-confirmations-when-replies-may-disagree-work"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

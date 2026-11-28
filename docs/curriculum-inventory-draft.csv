@@ -2649,7 +2649,7 @@ PDC-Communication:トピック:KA Core:5m,PDC,PDC-Communication,トピック,KA 
 PDC-Communication:トピック:KA Core:5n,PDC,PDC-Communication,トピック,KA Core,5n,ストアの原子性、線形化可能性、因果順序、結果整合性等,検証済み,更新と読取りの実時間、因果の依存、複製と版の解決、複数更新の取引を区別する。,coverage-pdc-communication.md,32,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5o,PDC,PDC-Communication,トピック,KA Core,5o,分断・部分障害・投票・合意プロトコル,検証済み,過半数の共通部分、部分障害での継続、Raft と Paxos で以前の決定を守る規則を比較する。,coverage-pdc-communication.md,33,原典照合結果は監査記録参照
 PDC-Communication:トピック:KA Core:5p,PDC,PDC-Communication,トピック,KA Core,5p,一貫性・可用性・分断への耐性の兼ね合い,検証済み,更新が完了してからの分断先の読取りを比較し、線形化と全要求への応答を同時に保証できない条件を選ぶ。,coverage-pdc-communication.md,34,原典照合結果は監査記録参照
-PDC-Communication:トピック:KA Core:5q,PDC,PDC-Communication,トピック,KA Core,5q,ビザンチン障害、信頼、proof of work 等,部分,607で固定難易度の作業証明と有効な枝を比較。実際の分散合意・ビザンチン障害は未評価。,coverage-pdc-communication.md,35,原典照合結果は監査記録参照
+PDC-Communication:トピック:KA Core:5q,PDC,PDC-Communication,トピック,KA Core,5q,ビザンチン障害、信頼、proof of work 等,検証済み,停止と矛盾を区別し、4か所のうち3の組の交わり、作業証明と分岐・仕事量の前提を比べる。,coverage-pdc-communication.md,35,原典照合結果は監査記録参照
 PDC-Communication:学習成果:CS Core:1,PDC,PDC-Communication,学習成果,CS Core,1,伝言、共有変数、分散共有 map の類似点と違い,ゲーム内の代替評価を検証済み,`forge-process-communication` で１を渡す伝言、共有変数、非同期複製されたキーの再読と更新反映の違いを選ぶ。自由な説明は評価外。,coverage-pdc-communication.md,43,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:2,PDC,PDC-Communication,学習成果,KA Core,2,データを作業者に分け結果を集約するプログラム,ゲーム内の代替評価を検証済み,重複しない三つの入力範囲と小計12、10、8の集約を選ぶ。コード作成は評価外。,coverage-pdc-communication.md,44,原典照合結果は監査記録参照
 PDC-Communication:学習成果:KA Core:3,PDC,PDC-Communication,学習成果,KA Core,3,複数拠点から取得し集約する並列プログラム,ゲーム内の代替評価を検証済み,離れた二つの受付へ問い合わせ、手元の作業と重ね、返った合計と部分結果を扱う。コードは評価外。,coverage-pdc-communication.md,45,原典照合結果は監査記録参照
