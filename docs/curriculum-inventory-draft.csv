@@ -3743,14 +3743,14 @@ SPD-SEP/Game:学習成果:Non-core:4,SPD,SPD-SEP/Game,学習成果,Non-core,4,e 
 SPD-SEP/Game:学習成果:Non-core:5,SPD,SPD-SEP/Game,学習成果,Non-core,5,登場人物や台詞とステレオタイプの改善,ゲーム内の代替評価を検証済み,集団に固定された役割や台詞を、経験や希望が異なる登場人物の選択に変更,coverage-spd-sep-game.md,29,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:6,SPD,SPD-SEP/Game,学習成果,Non-core,6,人種の表象とオンラインコミュニティでの排除,ゲーム内の代替評価を検証済み,外見や出自を理由とする排除と物語の表象を分け、参加の規則と改善を選ぶ,coverage-spd-sep-game.md,30,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LAN イベントの火災リスク低減策,ゲーム内の代替評価を検証済み,避難路・電源・機器点検、責任者、受付の前に危険を解消する手順を選ぶ,coverage-spd-sep-game.md,31,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:8,SPD,SPD-SEP/Game,学習成果,Non-core,8,啓発ゲームのゲーミフィケーション設計,未照合,対応例を要照合。,coverage-spd-sep-game.md,32,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:8,SPD,SPD-SEP/Game,学習成果,Non-core,8,啓発ゲームのゲーミフィケーション設計,ゲーム内の代替評価を検証済み,気候の学習目標と観測・比較の操作を結びつけ、報酬と理解を別に評価,coverage-spd-sep-game.md,32,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:9,SPD,SPD-SEP/Game,学習成果,Non-core,9,採用方針や支援と社会的流動性,ゲーム内の代替評価を検証済み,同じ評価基準と複数の提出方法、有給枠、継続機会の指標を比較,coverage-spd-sep-game.md,33,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:10,SPD,SPD-SEP/Game,学習成果,Non-core,10,ゲーム機製造業者の適切性の評価,ゲーム内の代替評価を検証済み,同じ使い方のライフサイクルと労働の証拠、改善の監視を調達の判断に結びつける,coverage-spd-sep-game.md,34,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:11,SPD,SPD-SEP/Game,学習成果,Non-core,11,ゲーム開発ツールのオープンソースライセンス比較,ゲーム内の代替評価を検証済み,MITとGPL-3.0で改変したライブラリーを組み込んで配布する場合の主要条件を比較,coverage-spd-sep-game.md,35,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:12,SPD,SPD-SEP/Game,学習成果,Non-core,12,聴覚に障害のある人のアクセスを改善する UI,ゲーム内の代替評価を検証済み,重要な鐘を時点・方向・意味の分かる文字や図にし、音なしで同じ用事を検査,coverage-spd-sep-game.md,36,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:13,SPD,SPD-SEP/Game,学習成果,Non-core,13,ゲームの依存性についての議論,ゲーム内の代替評価を検証済み,時間の長さだけで判断せず、制御、日常への影響、必要な資料と支援への案内を比較,coverage-spd-sep-game.md,37,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:14,SPD,SPD-SEP/Game,学習成果,Non-core,14,女性の表象とプレイヤーの認識,ゲーム内の代替評価を検証済み,人数と意思決定・見せ方を分け、異なるプレイヤーの受け止めを検査,coverage-spd-sep-game.md,38,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:15,SPD,SPD-SEP/Game,学習成果,Non-core,15,気候科学を訴えるゲームの制作,未照合,対応例を要照合。,coverage-spd-sep-game.md,39,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:15,SPD,SPD-SEP/Game,学習成果,Non-core,15,気候科学を訴えるゲームの制作,ゲーム内の代替評価を検証済み,実ブラウザーで模型の条件を切り替えて放出240・234と差0・+6を比べ、気温の短期変動と長期傾向を説明する選択を検査,coverage-spd-sep-game.md,39,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:1,SPD,SPD-SEP/Interactive,トピック,Non-core,1,報道・制作を支援する AI 利用の倫理,部分,依頼397で架空の下書きと原資料の照合、利用表示を扱う。実際の報道倫理の実践は未対応,coverage-spd-sep-interactive.md,9,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:2,SPD,SPD-SEP/Interactive,トピック,Non-core,2,AI 出力への説明責任,部分,依頼397で出典と担当者の確認を記録する固定例。一般の説明責任は未対応,coverage-spd-sep-interactive.md,10,原典照合結果は監査記録参照
 SPD-SEP/Interactive:トピック:Non-core:3,SPD,SPD-SEP/Interactive,トピック,Non-core,3,プロンプト担当者と AI 開発者の行動,未照合,対応例を要照合。,coverage-spd-sep-interactive.md,11,原典照合結果は監査記録参照

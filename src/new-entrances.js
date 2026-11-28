@@ -1,3 +1,4 @@
+import {designClimateSciencePlay} from "./workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations.js";
 import {assessGameCareerAccess} from "./workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress.js";
 import {evaluateGameRepresentation} from "./workshop-review-character-agency-and-community-exclusion-in-a-new-game-story.js";
 import {assessGameDeviceSuppliers} from "./workshop-compare-repairable-game-devices-and-check-worker-protection-before-purchase.js";
@@ -15433,6 +15434,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("技術を学ぶ力があっても無給で通えない人がいます。募集と評価をどう直しますか？",assessGameCareerAccess.observe.choices,[assessGameCareerAccess.observe.answer],"応募の障壁"),operationTrial:"fpl-workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress-observe"},
    {...scenario("翌年に改善が役に立ったかをどう確かめますか？",assessGameCareerAccess.review.choices,[assessGameCareerAccess.review.answer],"受け入れた後の機会"),operationTrial:"fpl-workshop-offer-an-accessible-paid-game-placement-and-review-how-applicants-progress-review"},
+  ]},
+ 'workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations':{region:'workshop',title:"谷の気温の記録から、長い変化を考える遊びを作ろう",goal:"長い記録と短い揺れを見比べ、模型のルールと気づいたことを確かめる課題を組み立てます。",person:'lira',
+  endingAlt:"模型の谷では、年ごとの寒暖が変わりながら、長い期間の平均が動きます。遊んだ人が一日の気温で結論を出さず、何が変化に関わるか調べられる遊びにします。",
+  intro:"模型の谷では、年ごとの寒暖が変わりながら、長い期間の平均が動きます。遊んだ人が一日の気温で結論を出さず、何が変化に関わるか調べられる遊びにします。",
+  lesson:"気候を学ぶ遊びでは、天気の揺れと長い傾向を分け、入るエネルギーと出るエネルギーの釣り合いを模型で動かします。予想し、試し、別の例を説明できたかを確かめます。",
+  scenarios:[
+   {...scenario("最近の５年で寒い年がありましたが、長い記録では気温の平均が高くなっています。遊び手に何を比べてもらいますか？",designClimateSciencePlay.observe.choices,[designClimateSciencePlay.observe.answer],"観測の長さ"),operationTrial:"fpl-workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-observe"},
+   {...scenario("遊び手が目標を理解したか、どんな課題を出しますか？",designClimateSciencePlay.review.choices,[designClimateSciencePlay.review.answer],"遊びと学びを確かめる"),operationTrial:"fpl-workshop-build-a-climate-learning-game-where-observations-and-choices-have-explanations-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
