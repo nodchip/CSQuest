@@ -1690,10 +1690,10 @@ GIT-Immersion:トピック:KA Core:3,GIT,GIT-Immersion,トピック,KA Core,3,36
 GIT-Immersion:トピック:KA Core:4,GIT,GIT-Immersion,トピック,KA Core,4,立体表示,部分,216で左右の投影を比較。実際の装置や両眼視は未評価。,coverage-git-immersion.md,12,原典照合結果は監査記録参照・親子重複候補
 GIT-Immersion:トピック:KA Core:4a,GIT,GIT-Immersion,トピック,KA Core,4a,頭部装着型の立体表示,検証済み,各眼の投影画像を別の光学系へ提示し、視差を確認する,coverage-git-immersion.md,13,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:4b,GIT,GIT-Immersion,トピック,KA Core,4b,立体視眼鏡,検証済み,偏光と交互表示の左右分離、時刻の同期と漏れを確認する,coverage-git-immersion.md,14,原典照合結果は監査記録参照
-GIT-Immersion:トピック:KA Core:5,GIT,GIT-Immersion,トピック,KA Core,5,利用者の追跡,部分,217・1176で視点のずれと目印の見通しを比較。頭・体・手の実追跡や一般の方式は未評価。,coverage-git-immersion.md,15,原典照合結果は監査記録参照・親子重複候補
-GIT-Immersion:トピック:KA Core:5-本体,GIT,GIT-Immersion,トピック,KA Core,5-本体,利用者の位置・姿勢の追跡,部分,217 で古い視点と新しい視点による位置ずれを比較。実追跡は未評価。,coverage-git-immersion.md,16,原典照合結果は監査記録参照・番号を要確認
-GIT-Immersion:トピック:KA Core:5a,GIT,GIT-Immersion,トピック,KA Core,5a,インサイドアウト・アウトサイドインの追跡方式,部分,1176で装着側と外部側の目印の見通しを比較し、1179の冒険で再利用。実際の装置・複数センサーや姿勢推定は未評価。,coverage-git-immersion.md,17,原典照合結果は監査記録参照
-GIT-Immersion:トピック:KA Core:5b,GIT,GIT-Immersion,トピック,KA Core,5b,頭・体・手の追跡,未照合,各対象の追跡と制約は未確認。,coverage-git-immersion.md,18,原典照合結果は監査記録参照
+GIT-Immersion:トピック:KA Core:5,GIT,GIT-Immersion,トピック,KA Core,5,利用者の追跡,検証済み,位置の３成分と回転３自由度、センサーの観測の限界を確認する,coverage-git-immersion.md,15,原典照合結果は監査記録参照・親子重複候補
+GIT-Immersion:トピック:KA Core:5-本体,GIT,GIT-Immersion,トピック,KA Core,5-本体,利用者の位置・姿勢の追跡,検証済み,位置３成分・回転３自由度を別に扱う,coverage-git-immersion.md,16,原典照合結果は監査記録参照・番号を要確認
+GIT-Immersion:トピック:KA Core:5a,GIT,GIT-Immersion,トピック,KA Core,5a,インサイドアウト・アウトサイドインの追跡方式,検証済み,装着側カメラと外部装置の配置、遮蔽、環境の特徴を比較する,coverage-git-immersion.md,17,原典照合結果は監査記録参照
+GIT-Immersion:トピック:KA Core:5b,GIT,GIT-Immersion,トピック,KA Core,5b,頭・体・手の追跡,検証済み,頭と他の部位を区別し、用途と観測量に合わせた記録を選ぶ,coverage-git-immersion.md,18,原典照合結果は監査記録参照
 GIT-Immersion:トピック:KA Core:6,GIT,GIT-Immersion,トピック,KA Core,6,動作から表示までの遅延を考慮した描画,部分,217・1177・889で視点のずれや画像、1179で詳細度と三角形数の固定例を扱う。遅延の実測や分岐映像は未評価。,coverage-git-immersion.md,19,原典照合結果は監査記録参照・親子重複候補
 GIT-Immersion:トピック:KA Core:6-本体,GIT,GIT-Immersion,トピック,KA Core,6-本体,動作から表示までの遅延と時間制約,部分,217 で古い視点に基づくずれを扱う。遅延の実測、時間制約と最適化は未評価。,coverage-git-immersion.md,20,原典照合結果は監査記録参照・番号を要確認
 GIT-Immersion:トピック:KA Core:6a,GIT,GIT-Immersion,トピック,KA Core,6a,複数の詳細度,部分,1179で手前・奥の２つの像の詳細度と三角形数を選ぶ固定例。実レンダリング、処理時間や知覚への影響は未評価。,coverage-git-immersion.md,21,原典照合結果は監査記録参照
@@ -1708,7 +1708,7 @@ GIT-Immersion:トピック:KA Core:11a,GIT,GIT-Immersion,トピック,KA Core,11
 GIT-Immersion:トピック:KA Core:11b,GIT,GIT-Immersion,トピック,KA Core,11b,実世界を見失うことによる転倒等,部分,1179で開始前の障害物と途中の動物への対応を選ぶ。実環境の確認や安全の保証は未評価。,coverage-git-immersion.md,30,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:1,GIT,GIT-Immersion,学習成果,KA Core,1,立体画像を作成,ゲーム内の代替評価を検証済み,指定の投影式と左右配置で実際の二画像を描画し、画素のずれを選ぶ,coverage-git-immersion.md,36,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:2,GIT,GIT-Immersion,学習成果,KA Core,2,AR・VR アプリを設計・作成,未照合,218 の固定模型は実アプリの設計・作成を評価しない。,coverage-git-immersion.md,37,原典照合結果は監査記録参照
-GIT-Immersion:学習成果:KA Core:3,GIT,GIT-Immersion,学習成果,KA Core,3,利用者追跡の各方式の長短,部分,1176で遮蔽物による可視性の違いを比較。一般の方式・精度や実機の長短は未評価。,coverage-git-immersion.md,38,原典照合結果は監査記録参照
+GIT-Immersion:学習成果:KA Core:3,GIT,GIT-Immersion,学習成果,KA Core,3,利用者追跡の各方式の長短,ゲーム内の代替評価を検証済み,光・遮蔽・設置の負担・測れる範囲を条件に合わせて比較する,coverage-git-immersion.md,38,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:4,GIT,GIT-Immersion,学習成果,KA Core,4,幾何ベースと画像ベースの VR を比較,ゲーム内の代替評価を検証済み,視差・隠れた領域・記録される情報の違いで表示方法を選ぶ,coverage-git-immersion.md,39,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:5,GIT,GIT-Immersion,学習成果,KA Core,5,ネットワーク環境の同期・データ一貫性の設計課題を分析,部分,1178で順不同の状態配達と番号による巻戻り防止を比較。欠落、一般の競合処理や実通信は未評価。,coverage-git-immersion.md,40,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:6,GIT,GIT-Immersion,学習成果,KA Core,6,手術室向け AR の仕様を作成,未照合,実用途に関する要件・仕様の作成は未評価。,coverage-git-immersion.md,41,原典照合結果は監査記録参照

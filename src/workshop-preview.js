@@ -1,3 +1,4 @@
+import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
 import {pairedEyeProjection,drawStereoPair} from "./workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights.js";
 import {galleryPanoramaReprojection} from "./workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room.js";
 import {presenceExhibitionFactors} from "./workshop-compare-two-exhibits-and-work-out-what-affects-presence.js";
@@ -5775,6 +5776,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-axes":{button:'workshop-choose-which-sensors-track-a-head-body-and-hand-trial',label:"この判断を試す",success:"位置３成分と回転３自由度で空間の姿勢を表せます。頭、体、手は別々に動くので、観測する対象に合わせます。",run:viewerTrackingFallbacks.axes.run,reference:viewerTrackingFallbacks.axes.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-tradeoffs":{button:'workshop-choose-which-sensors-track-a-head-body-and-hand-trial',label:"この判断を試す",success:"装着カメラの方式は外部装置を置かずに済む場合があります。外から見る方式は設置や範囲の調整が要り、条件が合えば安定した位置を測れます。両方で遮蔽を確認します。",run:viewerTrackingFallbacks.tradeoffs.run,reference:viewerTrackingFallbacks.tradeoffs.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-capture":{button:'workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-trial',label:"この判断を試す",success:"視点の間隔0.06 mを奥行きで割り、焦点距離を掛けると差が出ます。画面中央を同じ位置にそろえると、手前のほうが視差は大きくなります。",run:pairedEyeProjection.capture.run,reference:pairedEyeProjection.capture.reference,draw:drawStereoPair},
  "fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-display":{button:'workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-trial',label:"この判断を試す",success:"片方の目に他の絵が漏れたり、左右が入れ替わったりすると立体感が変わります。表示方式に合わせて左右の写り方を点検します。",run:pairedEyeProjection.display.run,reference:pairedEyeProjection.display.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-panorama":{button:'workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room-trial',label:"この判断を試す",success:"方向90°は、左の−180°から270°進んだ位置です。720×270÷360＝540です。向きを変えてもカメラが撮った位置は同じです。",run:galleryPanoramaReprojection.panorama.run,reference:galleryPanoramaReprojection.panorama.reference,draw:drawNoticeLogicTable},

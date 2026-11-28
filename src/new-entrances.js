@@ -1,3 +1,4 @@
+import {viewerTrackingFallbacks} from "./workshop-choose-which-sensors-track-a-head-body-and-hand.js";
 import {pairedEyeProjection} from "./workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights.js";
 import {galleryPanoramaReprojection} from "./workshop-watch-an-all-around-recording-and-compare-moving-in-a-modeled-room.js";
 import {presenceExhibitionFactors} from "./workshop-compare-two-exhibits-and-work-out-what-affects-presence.js";
@@ -11519,6 +11520,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("左右のカメラで手前と奥の灯りはそれぞれ何画素ずれますか？",pairedEyeProjection.capture.choices,[pairedEyeProjection.capture.answer],"正面を平行に向く二つのカメラ。焦点距離240画素、画面の中心x=80"),operationTrial:"fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-capture"},
    {...scenario("頭部に付ける装置と、画面と眼鏡の組み合わせでは、左右の絵をどう届けますか？",pairedEyeProjection.display.choices,[pairedEyeProjection.display.answer],"２枚の絵を別々の目へ届ける装置"),operationTrial:"fpl-workshop-draw-a-left-and-right-view-and-check-the-depth-of-two-lights-display"},
+  ]},
+ 'workshop-choose-which-sensors-track-a-head-body-and-hand':{region:'workshop',title:"頭と体と手を、必要な場所で追跡できるようにしよう",goal:"対象ごとの測り方と、記録が途切れたときの扱いを決めます。",person:'lira',
+  endingAlt:"装着カメラと舞台の外に置いたカメラを見比べる展示室",
+  intro:"展示の見回し、体を傾ける動き、手に持つ道具をそれぞれ測ります。隠れやすい場所や動かせる範囲が装置によって違います。",
+  lesson:"利用者の追跡は、頭、胴や脚、手の位置と姿勢を必要に応じて測ります。装着側から部屋を見る方式と、部屋の装置から人を見る方式では、設置の手間と遮蔽が異なります。画像や慣性センサーを組み合わせる場合も、ずれや不確実さ、観測できる範囲を確かめます。",
+  scenarios:[
+   {...scenario("頭の向きに合わせて景色を変え、手も操作に使います。何を追跡しますか？",viewerTrackingFallbacks.axes.choices,[viewerTrackingFallbacks.axes.answer],"展示で利用者の位置と姿勢を測る"),operationTrial:"fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-axes"},
+   {...scenario("装着側と部屋に置く側の方式を比べ、どこで記録が途切れやすいか確かめます。",viewerTrackingFallbacks.tradeoffs.choices,[viewerTrackingFallbacks.tradeoffs.answer],"移動の多い展示と狭い舞台の追跡"),operationTrial:"fpl-workshop-choose-which-sensors-track-a-head-body-and-hand-tradeoffs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
