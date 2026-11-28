@@ -1,3 +1,4 @@
+import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
@@ -5527,6 +5528,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-powers-subsets-and-parade-orders-threeHeavier":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"n³、2ⁿ、n! は、それぞれ候補を数える仕組みが異なります。",run:paradeGrowthFamilyCases.threeHeavier.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-powers-subsets-and-parade-orders-smallerFamilies":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"マージソートは各段の全体の仕事を数え、選択ソートは比較回数の合計を数えます。",run:paradeGrowthFamilyCases.smallerFamilies.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-powers-subsets-and-parade-orders-bigger":{button:'workshop-count-powers-subsets-and-parade-orders-trial',label:"この判断を試す",success:"一人追加すると各行列順に挿入できる位置が n+1 個あります。",run:paradeGrowthFamilyCases.bigger.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-shelfCounts":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"仕事はそれぞれ1回ずつ、半分にする回数、枠の数で決まります。",run:threeShelfGrowthCases.shelfCounts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-moreShelves":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"128 = 2⁷ なので、半分を7回取ると1になります。",run:threeShelfGrowthCases.moreShelves.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-indexCost":{button:'workshop-read-one-shelf-half-the-shelves-or-all-of-them-trial',label:"この判断を試す",success:"数え方には棚の構造や位置情報の前提があります。",run:threeShelfGrowthCases.indexCost.run,draw:drawNoticeLogicTable},

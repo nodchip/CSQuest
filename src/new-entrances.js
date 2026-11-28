@@ -1,3 +1,4 @@
+import {paradeGrowthFamilyCases} from "./workshop-count-powers-subsets-and-parade-orders.js";
 import {threeShelfGrowthCases} from "./workshop-read-one-shelf-half-the-shelves-or-all-of-them.js";
 import {matchingWorkBoundsCases} from "./workshop-put-a-ceiling-and-a-floor-on-work.js";
 import {ribbonGridStorageCases} from "./workshop-save-two-rows-or-keep-the-whole-ribbon-grid.js";
@@ -9037,6 +9038,15 @@ export const newEntrances={
    {...scenario("表の三つの作業は、それぞれ何に比例して増えますか？",threeShelfGrowthCases.shelfCounts.choices,[threeShelfGrowthCases.shelfCounts.answer],"番号順の札を用意した棚で数える"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-shelfCounts"},
    {...scenario("128枠で上から順に数えると何回ですか？",threeShelfGrowthCases.moreShelves.choices,[threeShelfGrowthCases.moreShelves.answer],"128枠になったときの仕事を予想する"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-moreShelves"},
    {...scenario("どの速さで棚を調べられるかは何で変わりますか？",threeShelfGrowthCases.indexCost.choices,[threeShelfGrowthCases.indexCost.answer],"番号から何が分かるかを見て手順を選ぶ"),operationTrial:"fpl-workshop-read-one-shelf-half-the-shelves-or-all-of-them-indexCost"},
+  ]},
+ 'workshop-count-powers-subsets-and-parade-orders':{region:'workshop',title:"祭りの下調べで候補が増える速さが分かりました",goal:"何を一回と数えるかを確かめ、増え方をほかの手順と比べましょう。",person:'lira',
+  endingAlt:"祭りの係が、道や行列の候補に使った札を広場で片づけています。",
+  intro:"祭りの係が表を掛け合わせる作業、使う道を全部選び出す作業、行列の並びを全部考える作業を持ち寄りました。",
+  lesson:"同じ規模で始めても、行列の積の n³、部分集合の 2ⁿ、順列の n! では仕事の増え方が違います。一回と数える作業と、候補を列挙する規則を確かめます。",
+  scenarios:[
+   {...scenario("最初の表の三つは、上から順にどんな増え方ですか？",paradeGrowthFamilyCases.threeHeavier.choices,[paradeGrowthFamilyCases.threeHeavier.answer],"祭りの三つの作業で候補を数える"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-threeHeavier"},
+   {...scenario("二つの整列について、表の仕事から何が分かりますか？",paradeGrowthFamilyCases.smallerFamilies.choices,[paradeGrowthFamilyCases.smallerFamilies.answer],"書庫で出た他の増え方を対応づける"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-smallerFamilies"},
+   {...scenario("行列の参加者が一人増えると、すべての行列順を挙げる作業はどう変わりますか？",paradeGrowthFamilyCases.bigger.choices,[paradeGrowthFamilyCases.bigger.answer],"人数や道をさらに増やしたときの見通し"),operationTrial:"fpl-workshop-count-powers-subsets-and-parade-orders-bigger"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
