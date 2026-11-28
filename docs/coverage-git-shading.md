@@ -23,7 +23,7 @@
 | 10 | KA Core | 非写実的描画 | 検証済み | 球の連続的な明暗を三段階に変換し輪郭線を重ねる |
 | 11 | KA Core | リアルタイム描画 | 検証済み | 目標更新周波数からフレーム予算を決め、別場面の測定と区別する |
 | 12 | KA Core | GPU アーキテクチャ | 検証済み | 同じ命令を処理するレーンとメモリ読み取りのまとまりを性能に結び付ける |
-| 13 | KA Core | 視覚順応、ノイズ感度、ちらつき融合 | 部分 | 891で背景条件と検出、892で架空の観察記録からちらつき境界、893で架空の錐体・桿体の暗順応を比較。実際の視覚の測定、一般の順応や画面の見え方は未評価。 |
+| 13 | KA Core | 視覚順応、ノイズ感度、ちらつき融合 | 検証済み | 明るさへの順応、背景ノイズによる輪郭の見づらさ、明滅が連続して見える条件を記録から判断する |
 
 ## 例示学習成果
 
@@ -63,3 +63,5 @@
 操作、検証、評価の範囲は[同じ球を三段階の明暗と輪郭線で描こう](workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-audit.md)を参照。
 
 操作、検証、評価の範囲は[灯りの絵が次の表示に間に合うか調べよう](workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-audit.md)を参照。
+
+操作、検証、評価の範囲は[工房の灯りが変わっても読める案内を選ぼう](workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {lanternVisualPerception} from "./workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark.js";
 import {shaderFrameBudget} from "./workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader.js";
 import {paintInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
 import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
@@ -11255,6 +11256,15 @@ export const newEntrances={
    {...scenario("この大きさで毎秒60枚描くと、色の読み書きに毎秒何バイト分を要求しますか？",shaderFrameBudget.traffic.choices,[shaderFrameBudget.traffic.answer],"一つの画素を描くのに転送する色"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-traffic"},
    {...scenario("計算の回数と、次の絵までの持ち時間を求めてください。",shaderFrameBudget.compute.choices,[shaderFrameBudget.compute.answer],"明るさと色を計算する演算数"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-compute"},
    {...scenario("並列に描くとき、最初にどちらを試し、何を確かめますか？",shaderFrameBudget.gpu.choices,[shaderFrameBudget.gpu.answer],"工房の板に並ぶ画素を多くの実行レーンで処理"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-gpu"},
+  ]},
+ 'workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark':{region:'workshop',title:"工房の灯りが変わっても読める案内を選ぼう",goal:"目が暗さに慣れる過程や、文字の読みやすさ、灯りの変化に関する記録を比べます。",person:'lira',
+  endingAlt:"灯りの異なる二つの工房に、読みやすい静止案内を置いている",
+  intro:"明るい展示室と暗い星見の工房で同じ案内を読んでもらいます。室内の明るさ、紙のむら、灯りの変わり方で見え方がどう変わるか調べます。",
+  lesson:"目は周囲の明るさに合わせて感度を変えます。見分けたい輪郭が細かなノイズや背景のむらに埋もれると、文字や形を読み取りにくくなります。明滅が連続した光に見える境目を臨界融合周波数と呼びます。刺激の輝度と大きさ、見る位置、観察者、測定方法によって変わります。",
+  scenarios:[
+   {...scenario("暗い部屋で同じ案内をもう一度見ます。何に注意しますか？",lanternVisualPerception.adapt.choices,[lanternVisualPerception.adapt.answer],"暗い工房へ移った直後としばらくした後"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-adapt"},
+   {...scenario("紙のまだらな模様があるとき、先に試す案内はどちらですか？",lanternVisualPerception.noise.choices,[lanternVisualPerception.noise.answer],"台に載せる案内の明暗差と背景のばらつき"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-noise"},
+   {...scenario("点滅が続いた灯りに見える境目について、何が分かりますか？",lanternVisualPerception.flicker.choices,[lanternVisualPerception.flicker.answer],"見え方を研究した二つの測定条件。表は数値の説明だけ"),operationTrial:"fpl-workshop-choose-a-still-lantern-display-that-can-be-read-in-light-and-dark-flicker"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

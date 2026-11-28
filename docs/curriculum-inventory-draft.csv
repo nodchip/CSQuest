@@ -1864,7 +1864,7 @@ GIT-Shading:トピック:KA Core:9,GIT,GIT-Shading,トピック,KA Core,9,画像
 GIT-Shading:トピック:KA Core:10,GIT,GIT-Shading,トピック,KA Core,10,非写実的描画,検証済み,球の連続的な明暗を三段階に変換し輪郭線を重ねる,coverage-git-shading.md,23,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:11,GIT,GIT-Shading,トピック,KA Core,11,リアルタイム描画,検証済み,目標更新周波数からフレーム予算を決め、別場面の測定と区別する,coverage-git-shading.md,24,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:12,GIT,GIT-Shading,トピック,KA Core,12,GPU アーキテクチャ,検証済み,同じ命令を処理するレーンとメモリ読み取りのまとまりを性能に結び付ける,coverage-git-shading.md,25,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:13,GIT,GIT-Shading,トピック,KA Core,13,視覚順応、ノイズ感度、ちらつき融合,部分,891で背景条件と検出、892で架空の観察記録からちらつき境界、893で架空の錐体・桿体の暗順応を比較。実際の視覚の測定、一般の順応や画面の見え方は未評価。,coverage-git-shading.md,26,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:13,GIT,GIT-Shading,トピック,KA Core,13,視覚順応、ノイズ感度、ちらつき融合,検証済み,明るさへの順応、背景ノイズによる輪郭の見づらさ、明滅が連続して見える条件を記録から判断する,coverage-git-shading.md,26,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:1,GIT,GIT-Shading,学習成果,KA Core,1,レンダリング方程式の解の推定を説明,ゲーム内の代替評価を検証済み,有限の光路の寄与と選択確率で、積分を推定する仕組みを説明する選択,coverage-git-shading.md,32,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:2,GIT,GIT-Shading,学習成果,KA Core,2,完全性・一致性・不偏性を議論,ゲーム内の代替評価を検証済み,支持の不足、不偏な期待値、独立標本での一致性、有限回の誤差を判断,coverage-git-shading.md,33,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:3,GIT,GIT-Shading,学習成果,KA Core,3,シェーディングの帯域・計算量の分析,ゲーム内の代替評価を検証済み,同じ解像度と表示速度について転送と算術負荷を別々に計算する,coverage-git-shading.md,34,原典照合結果は監査記録参照
