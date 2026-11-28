@@ -1,3 +1,4 @@
+import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
 import {archiveTrustEvidence} from "./workshop-review-evidence-before-trusting-an-external-archive.js";
 import {compareFerryAccessModels} from "./workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js";
@@ -13797,6 +13798,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの場所に、どの設定を選びますか？",harborWebCloudMobile.observe.choices,[harborWebCloudMobile.observe.answer],"三つの使い方"),operationTrial:"fpl-workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-observe"},
    {...scenario("圏外で道具をなくしたら、取り消しはどこまで効きますか？",harborWebCloudMobile.review.choices,[harborWebCloudMobile.review.answer],"紛失に備える"),operationTrial:"fpl-workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-review"},
+  ]},
+ 'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree':{region:'workshop',title:"水門の位置が分からないとき、安全な状態を保とう",goal:"命令の確認に加えて、物理的に安全な動きを選びます。",person:'lira',
+  endingAlt:"教材用の水門では、門が止まると、その場で係が確認できる設計です。積み荷が通る間、二つの位置の測定が食い違いました。",
+  intro:"教材用の水門では、門が止まると、その場で係が確認できる設計です。積み荷が通る間、二つの位置の測定が食い違いました。",
+  lesson:"サイバーフィジカルシステムでは、命令の認証や鮮度と、物理的安全を守る条件の両方が必要です。この模型では止まって確認する構成を使い、安全な状態は対象ごとに決めます。",
+  scenarios:[
+   {...scenario("今の門の状態で、どのように動かしますか？",safeModelFloodgate.observe.choices,[safeModelFloodgate.observe.answer],"動かす前の三つの確認"),operationTrial:"fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-observe"},
+   {...scenario("位置の測定が二つとも同じ電源を使うことには、何の影響がありますか？",safeModelFloodgate.review.choices,[safeModelFloodgate.review.answer],"機器と保護の範囲"),operationTrial:"fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {safeModelFloodgate} from "./workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree.js";
 import {harborWebCloudMobile} from "./workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service.js";
 import {archiveTrustEvidence} from "./workshop-review-evidence-before-trusting-an-external-archive.js";
 import {compareFerryAccessModels} from "./workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands.js";
@@ -6027,6 +6028,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-observe":{button:'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-trial',label:"この判断を試す",success:"命令が正しく届くことと、今動かしても安全なことは別です。",run:safeModelFloodgate.observe.run,reference:safeModelFloodgate.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-review":{button:'workshop-keep-a-model-floodgate-in-a-safe-state-when-sensors-disagree-trial',label:"この判断を試す",success:"共通の故障で両測定が失われます。物理条件と停止時の役割を現地で確認します。",run:safeModelFloodgate.review.run,reference:safeModelFloodgate.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-observe":{button:'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-trial',label:"この判断を試す",success:"表示、サーバーの認可、手元へ送るデータは別です。提供者と利用側の責任も確認します。",run:harborWebCloudMobile.observe.run,reference:harborWebCloudMobile.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-review":{button:'workshop-separate-web-cloud-and-mobile-duties-for-a-harbor-service-trial',label:"この判断を試す",success:"取り消した権限と保存してある情報を分けます。遠隔操作には到達と結果の確認が必要です。",run:harborWebCloudMobile.review.run,reference:harborWebCloudMobile.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-evidence-before-trusting-an-external-archive-observe":{button:'workshop-review-evidence-before-trusting-an-external-archive-trial',label:"この判断を試す",success:"信頼は受け手が置く仮定で、信頼に値する根拠は対象・用途・期限ごとに見ます。",run:archiveTrustEvidence.observe.run,reference:archiveTrustEvidence.observe.reference,draw:drawNoticeLogicTable},
