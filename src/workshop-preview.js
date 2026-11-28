@@ -1,3 +1,4 @@
+import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
 import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
@@ -5376,6 +5377,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-learn-which-orders-suit-each-design-train":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"過去の仕事から境界を選ぶ",success:"新しい注文に試せる規則を選べました。",run:learnOrdersForDesign.train.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-which-orders-suit-each-design-check":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"学習に使わなかった注文を調べる",success:"予測が当たった場合と外れた場合を区別しました。",run:learnOrdersForDesign.check.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-which-orders-suit-each-design-pick":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"時間とエネルギーの予測を比べる",success:"注文の条件ごとに試す台を絞れました。",run:learnOrdersForDesign.pick.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-learn-which-orders-suit-each-design-verify":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"未確認の計算台を試した結果を見る",success:"新しい負荷で確かめてから、次の設計を決められました。",run:learnOrdersForDesign.verify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-small-calculating-plates-together-assemble":{button:'workshop-fit-small-calculating-plates-together-trial',label:"三つの組み立て方を比べる",success:"パッケージの中でどのようにつなぐかを選べました。",run:fitCalculatingPlates.assemble.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-small-calculating-plates-together-yield":{button:'workshop-fit-small-calculating-plates-together-trial',label:"良品一つ当たりの費用を比べる",success:"部品と接続を含めた良品の費用を比べられました。",run:fitCalculatingPlates.yield.run,draw:drawNoticeLogicTable},
  "fpl-workshop-fit-small-calculating-plates-together-constraints":{button:'workshop-fit-small-calculating-plates-together-trial',label:"つないだときの遅れと温度を調べる",success:"接続も温度も条件内に収まりました。",run:fitCalculatingPlates.constraints.run,draw:drawNoticeLogicTable},

@@ -1,3 +1,4 @@
+import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
 import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
 import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
@@ -7506,6 +7507,16 @@ export const newEntrances={
    {...scenario("今回の条件で、良品を一台手に入れる費用が少ないのはどれですか？",fitCalculatingPlates.yield.choices,[fitCalculatingPlates.yield.answer],"組む前と組んだ後の合格率を両方見ます。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-yield"},
    {...scenario("接続を5 ns以内、最も熱い場所を85℃以内にするにはどうしますか？",fitCalculatingPlates.constraints.choices,[fitCalculatingPlates.constraints.answer],"両方の条件を満たす行を探します。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-constraints"},
    {...scenario("使える一台ができたと確かめるには、いつ何を試しますか？",fitCalculatingPlates.inspect.choices,[fitCalculatingPlates.inspect.answer],"部品の良さと、組んで負荷をかけた時の動きを分けます。"),operationTrial:"fpl-workshop-fit-small-calculating-plates-together-inspect"},
+  ]},
+ 'workshop-learn-which-orders-suit-each-design':{region:'workshop',title:"試すべき計算台が絞れました",goal:"過去の仕事の記録から待ちの原因を予測し、時間と消費に合う計算台の候補を選ぼう。",person:'lira',
+  endingAlt:"工房の二人の職人が以前の注文札を分類し、使ったことのない注文を脇に残して、複数の計算台を比べている。",
+  intro:"以前の注文では、手の足りない台と荷が届かず待った台がありました。記録から待ちを見分ける規則を選び、別の注文でどこまで当たるか試しましょう。",
+  lesson:"機械学習を使うと、計算や転送の記録から待ちの原因や構成ごとの費用を予測できます。予測は、時間やエネルギーの条件に合う構成を絞るのに使えます。学習に使っていない仕事で誤りを調べ、選んだ構成を評価します。",
+  scenarios:[
+   {...scenario("以前の記録から、どの境界で待ちの原因を分けますか？",learnOrdersForDesign.train.choices,[learnOrdersForDesign.train.answer],"計算量を転送したバイト数で割った値と、三つの候補の誤りを見ます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-train"},
+   {...scenario("別の注文では、予測はどのくらい当たりましたか？",learnOrdersForDesign.check.choices,[learnOrdersForDesign.check.answer],"以前の学習で使わなかった注文の結果を行ごとに見ます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-check"},
+   {...scenario("二つの締切では、どの台を候補にしますか？",learnOrdersForDesign.pick.choices,[learnOrdersForDesign.pick.answer],"それぞれの締切を守る候補だけで、消費を比べます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-pick"},
+   {...scenario("12 msを目指した台が、追加の試行では13 msだったらどうしますか？",learnOrdersForDesign.verify.choices,[learnOrdersForDesign.verify.answer],"予測の値と、実際に使う条件の試行を分けます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-verify"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
