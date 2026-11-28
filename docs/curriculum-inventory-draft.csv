@@ -3507,7 +3507,7 @@ SF-Overview:トピック:CS Core:1,SF,SF-Overview,トピック,CS Core,1,ゲー�
 SF-Overview:トピック:CS Core:2,SF,SF-Overview,トピック,CS Core,2,論理部品、論理式の簡単化、積和形,検証済み,真理値表から1を出す行を積和形へ変換し、繰り上がり条件を三つの積へ整理する。誤った式も001で照合する。,coverage-sf-overview.md,10,原典照合結果は監査記録参照
 SF-Overview:トピック:CS Core:3,SF,SF-Overview,トピック,CS Core,3,プログラミング抽象化、インターフェース、ライブラリ,検証済み,標準ライブラリのJSON解析を使う在庫読取で、入力・結果の契約、隠蔽する解析の詳細、交換時に維持する意味を区別する。,coverage-sf-overview.md,11,原典照合結果は監査記録参照
 SF-Overview:トピック:CS Core:4,SF,SF-Overview,トピック,CS Core,4,アプリと OS サービスの連携、遠隔手続き呼出し,検証済み,アプリがライブラリとOSの通信を介して相手の手続きを起動し、引数とID、結果とエラーを照合する。,coverage-sf-overview.md,12,原典照合結果は監査記録参照
-SF-Overview:トピック:CS Core:5,SF,SF-Overview,トピック,CS Core,5,パイプラインと段階の重なり,部分,依頼158の３段階と依存の模型。一般の解析と実機は未評価。,coverage-sf-overview.md,13,原典照合結果は監査記録参照
+SF-Overview:トピック:CS Core:5,SF,SF-Overview,トピック,CS Core,5,パイプラインと段階の重なり,検証済み,時刻表で別の品の三段階が重なる様子、一件の待ち時間と仕事率の違い、遅い段階の上限、命令の値依存を照合する。,coverage-sf-overview.md,13,原典照合結果は監査記録参照
 SF-Overview:トピック:CS Core:6,SF,SF-Overview,トピック,CS Core,6,規模と性能のスケーリング,部分,依頼437で固定量と一人あたり固定の規模を比較。一般の性能や実測は未評価。,coverage-sf-overview.md,14,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:1,SF,SF-Overview,学習成果,CS Core,1,計算機の基本部品と歴史を説明,ゲーム内の代替評価を検証済み,部品の役割を説明する札と、リレー、真空管、記憶した命令、集積CPUの変化を結び付ける。,coverage-sf-overview.md,20,原典照合結果は監査記録参照
 SF-Overview:学習成果:CS Core:2,SF,SF-Overview,学習成果,CS Core,2,基本部品から単純な論理回路を設計,ゲーム内の代替評価を検証済み,既存の加算器モデルで部品の異なる候補を実行し、三入力の8通りを期待値と照合する。,coverage-sf-overview.md,21,原典照合結果は監査記録参照

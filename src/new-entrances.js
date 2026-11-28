@@ -1,3 +1,4 @@
+import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
@@ -5635,6 +5636,16 @@ export const newEntrances={
    {...scenario("読取りに失敗したことを、どのように係へ知らせますか？",workshopTraceTheLedgerFailureTrials.propagation.choices,[workshopTraceTheLedgerFailureTrials.propagation.answer],"下の層が分かることと、係が次にできることをつなぎます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-propagation"},
    {...scenario("正しい0が9になった最初の場所はどこですか？",workshopTraceTheLedgerFailureTrials.trace.choices,[workshopTraceTheLedgerFailureTrials.trace.answer],"止めた行ごとに、読んだ値と渡す値を比べます。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-trace"},
    {...scenario("予備の値を使う条件をどう直してから、何を試しますか？",workshopTraceTheLedgerFailureTrials.repairs.choices,[workshopTraceTheLedgerFailureTrials.repairs.answer],"在庫なしの記録と、記録が見つからない場合は別です。"),operationTrial:"fpl-workshop-trace-the-ledger-failure-repairs"},
+  ]},
+ 'workshop-overlapping-workbench-steps':{region:'workshop',title:"違う板を三つの工程に流し、同じ拍に作業する",goal:"一枚にかかる時間と、続けて板を仕上げる速さを比べよう。",person:'lira',
+  endingAlt:"取り出し、検査、仕上げの三つの台に、違う板が一枚ずつ載っている。",
+  intro:"工房に板を取り出す台、検査する台、仕上げる台があります。次の板を早く流しても、正しい順で加工しなければいけません。どの工程を重ねられるかと、前の処理が終わるのを待つ場合を調べてください。",
+  lesson:"パイプラインでは、異なる仕事の段階を重ねて進めます。一件が全部の段階を通る時間と、続けて完了する件数は別です。前の結果に依存する段階は、結果を待つか届いた新しい値を受け取ります。流れの速さは、各段階が仕事を出せる速さにも左右されます。",
+  scenarios:[
+   {...scenario("三つの台の空きを使って、板をどう流しますか？",workshopOverlappingWorkbenchStepsTrials.timeline.choices,[workshopOverlappingWorkbenchStepsTrials.timeline.answer],"台ごとに何枚目を扱うか追います。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-timeline"},
+   {...scenario("工程を重ねたとき、最初の一枚と4枚すべてにかかる時間はどう変わりますか？",workshopOverlappingWorkbenchStepsTrials.performance.choices,[workshopOverlappingWorkbenchStepsTrials.performance.answer],"一枚目の工程数と、入れられる次の板の間隔を分けます。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-performance"},
+   {...scenario("前の命令が作る赤の値を、次の命令が正しく使える方式はどれですか？",workshopOverlappingWorkbenchStepsTrials.hazards.choices,[workshopOverlappingWorkbenchStepsTrials.hazards.answer],"青は赤の新しい値に1を足します。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-hazards"},
+   {...scenario("真ん中の検査だけ2拍かかるとき、長い間に仕上げられる枚数はどこで決まりますか？",workshopOverlappingWorkbenchStepsTrials.slow.choices,[workshopOverlappingWorkbenchStepsTrials.slow.answer],"同じ台で検査を二枚同時にはできません。"),operationTrial:"fpl-workshop-overlapping-workbench-steps-slow"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

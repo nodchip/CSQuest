@@ -1,3 +1,4 @@
+import {workshopOverlappingWorkbenchStepsTrials} from "./workshop-overlapping-workbench-steps.js";
 import {workshopTraceTheLedgerFailureTrials} from "./workshop-trace-the-ledger-failure.js";
 import {workshopRequestsAcrossABridgeTrials} from "./workshop-requests-across-a-bridge.js";
 import {workshopLayersOfAToolTrials} from "./workshop-layers-of-a-tool.js";
@@ -5206,6 +5207,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-overlapping-workbench-steps-timeline":{button:'workshop-overlapping-workbench-steps-trial',label:"違う板の工程を同じ拍に置く",success:"三つの台が同じ拍に動きました。",run:workshopOverlappingWorkbenchStepsTrials.timeline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-overlapping-workbench-steps-performance":{button:'workshop-overlapping-workbench-steps-trial',label:"一枚の時間と全体の時間を比べる",success:"数が増えると工程を重ねる効果が出ました。",run:workshopOverlappingWorkbenchStepsTrials.performance.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-overlapping-workbench-steps-hazards":{button:'workshop-overlapping-workbench-steps-trial',label:"待ちと転送を実行して比べる",success:"速さと最後の値を両方確かめました。",run:workshopOverlappingWorkbenchStepsTrials.hazards.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-overlapping-workbench-steps-slow":{button:'workshop-overlapping-workbench-steps-trial',label:"流れを制限する工程を選ぶ",success:"速くできる場所を見つけました。",run:workshopOverlappingWorkbenchStepsTrials.slow.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-the-ledger-failure-errors":{button:'workshop-trace-the-ledger-failure-trial',label:"三つの場合を検出した層に分ける",success:"正常な0とエラーを分けました。",run:workshopTraceTheLedgerFailureTrials.errors.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-the-ledger-failure-propagation":{button:'workshop-trace-the-ledger-failure-trial',label:"失敗を層の間で伝える",success:"エラーを隠さず役立つ知らせを出せます。",run:workshopTraceTheLedgerFailureTrials.propagation.run,draw:drawNoticeLogicTable},
  "fpl-workshop-trace-the-ledger-failure-trace":{button:'workshop-trace-the-ledger-failure-trial',label:"途中で実行を止め、値をたどる",success:"取り違えた箇所を見つけました。",run:workshopTraceTheLedgerFailureTrials.trace.run,draw:drawNoticeLogicTable},
