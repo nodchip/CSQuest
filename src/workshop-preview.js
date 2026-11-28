@@ -1,3 +1,4 @@
+import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
 import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
@@ -5541,6 +5542,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"JavaScript の後方参照は、捕まえた文字列と同じ並びを読み取ります。",run:ribbonBackreferenceCases.operators.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"捕まえた列と同じ順序・長さが必要です。",run:ribbonBackreferenceCases.examples.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations":{button:'workshop-tell-exactly-which-half-the-pattern-remembers-trial',label:"この判断を試す",success:"記法の機能と、表せる言語の範囲を区別します。w#w は文脈自由の範囲も越えます。",run:ribbonBackreferenceCases.limitations.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-reading-device-has-enough-memory-suffix":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"必要な末尾を三つの状態で追い、最後にAなら受理します。",run:fourMachineCapabilitiesCases.suffix.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-reading-device-has-enough-memory-stack":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"最後に開いた箱から閉じる順を、山札で確かめます。",run:fourMachineCapabilitiesCases.stack.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-reading-device-has-enough-memory-bounded":{button:'workshop-choose-which-reading-device-has-enough-memory-trial',label:"この判断を試す",success:"同じ帯の上で確認済みの印に置き換えれば、端を越えずに調べられます。",run:fourMachineCapabilitiesCases.bounded.run,draw:drawNoticeLogicTable},

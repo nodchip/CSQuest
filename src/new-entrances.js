@@ -1,3 +1,4 @@
+import {ribbonBackreferenceCases} from "./workshop-tell-exactly-which-half-the-pattern-remembers.js";
 import {fourMachineCapabilitiesCases} from "./workshop-choose-which-reading-device-has-enough-memory.js";
 import {apprenticeComplexityBriefingCases} from "./workshop-teach-the-apprentices-how-to-estimate-work.js";
 import {midpointConfigurationMathCases} from "./workshop-reach-the-far-gate-by-reusing-the-middle-check.js";
@@ -9181,6 +9182,15 @@ export const newEntrances={
    {...scenario("開いた箱を正しい順で閉じるには、どの規則を使いますか？",fourMachineCapabilitiesCases.stack.choices,[fourMachineCapabilitiesCases.stack.answer],"開いた箱を閉じる札の順を確認する"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-stack"},
    {...scenario("三色を調べるとき、入力長に収まる帯をどう使いますか？",fourMachineCapabilitiesCases.bounded.choices,[fourMachineCapabilitiesCases.bounded.answer],"三色が順番に並び、色ごとの枚数が等しいか調べる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-bounded"},
    {...scenario("帯の外に写せるこの機械は、二つの入力をそれぞれどう扱いますか？",fourMachineCapabilitiesCases.unbounded.choices,[fourMachineCapabilitiesCases.unbounded.answer],"入力の外へ印を写せる機械に判定を任せる"),operationTrial:"fpl-workshop-choose-which-reading-device-has-enough-memory-unbounded"},
+  ]},
+ 'workshop-tell-exactly-which-half-the-pattern-remembers':{region:'workshop',title:"リボンの後半が前半と同じか確かめられました",goal:"二つの決まりが受け入れる帯を選び、覚えておく必要があるものを区別しましょう。",person:'lira',
+  endingAlt:"書庫の作業台で、二人の職人が織り目の繰り返す帯を並べて確かめています。",
+  intro:"帯の左右の模様を0と1で表し、中央を # の印で区切りました。左右の形を調べる決まりと、左にあったものを右に探す決まりを比べます。",
+  lesson:"理論の正規表現は有限状態で照合できる言語を表します。JavaScript の後方参照は捕まえた内容を照合する機能で、同じ順序を二度繰り返す列も表せます。",
+  scenarios:[
+   {...scenario("左に捕まえた内容を覚えて使うのは、どちらの記法ですか？",ribbonBackreferenceCases.operators.choices,[ribbonBackreferenceCases.operators.answer],"有限状態で読める形と、同じ内容を覚えて照らす形"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators"},
+   {...scenario("01#10 は二つの決まりでどのような結果になりますか？",ribbonBackreferenceCases.examples.choices,[ribbonBackreferenceCases.examples.answer],"左右を捕まえて照らす実際の結果"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples"},
+   {...scenario("後方参照と理論の正規表現、文脈自由文法の関係について言えることは何ですか？",ribbonBackreferenceCases.limitations.choices,[ribbonBackreferenceCases.limitations.answer],"長さが決まっていない左の内容を覚えて照合する"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
