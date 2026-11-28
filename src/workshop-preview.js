@@ -1,3 +1,4 @@
+import {evaluateMobileHealthReminders} from "./workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route.js";
 import {manageNoticeBoundaries} from "./workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js";
 import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
 import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
@@ -6194,6 +6195,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-observe":{button:'workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-trial',label:"この判断を試す",success:"本人に必要な情報と、共有の場所に表示する情報を分けます。",run:evaluateMobileHealthReminders.observe.run,reference:evaluateMobileHealthReminders.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-review":{button:'workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-trial',label:"この判断を試す",success:"予約をしやすいことと医療の効果、自動応答と人が判断する領域を分けて評価します。",run:evaluateMobileHealthReminders.review.run,reference:evaluateMobileHealthReminders.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-observe":{button:'workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-trial',label:"この判断を試す",success:"どの知らせがどの人に急ぐかを決め、静かな時間と緊急の経路を両立します。",run:manageNoticeBoundaries.observe.run,reference:manageNoticeBoundaries.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-review":{button:'workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-trial',label:"この判断を試す",success:"機能の設定と、仕事上の期待や対応の実態を別に確認します。",run:manageNoticeBoundaries.review.run,reference:manageNoticeBoundaries.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-observe":{button:'workshop-make-a-daily-web-ferry-task-completable-with-different-inputs-trial',label:"この判断を試す",success:"日常の作業を先に決めて、どの使い方でも最初から終わりまでできるようにします。",run:evaluateInclusiveFerryWeb.observe.run,reference:evaluateInclusiveFerryWeb.observe.reference,draw:drawNoticeLogicTable},

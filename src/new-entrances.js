@@ -1,3 +1,4 @@
+import {evaluateMobileHealthReminders} from "./workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route.js";
 import {manageNoticeBoundaries} from "./workshop-separate-emergency-notices-from-routine-work-on-pocket-devices.js";
 import {evaluateInclusiveFerryWeb} from "./workshop-make-a-daily-web-ferry-task-completable-with-different-inputs.js";
 import {distributePrivateRouteNotices} from "./workshop-keep-public-route-notices-readable-without-personal-tracking.js";
@@ -15306,6 +15307,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("翌日でよい引き継ぎと今すぐの欠航を、夜に誰へ送りますか？",manageNoticeBoundaries.observe.choices,[manageNoticeBoundaries.observe.answer],"配信条件"),operationTrial:"fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-observe"},
    {...scenario("夜に返信する必要がない運用へ変更しました。何を確認しますか？",manageNoticeBoundaries.review.choices,[manageNoticeBoundaries.review.answer],"仕事と休みの点検"),operationTrial:"fpl-workshop-separate-emergency-notices-from-routine-work-on-pocket-devices-review"},
+  ]},
+ 'workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route':{region:'workshop',title:"通院の知らせを役立てながら、診療の内容を守ろう",goal:"通知に載せる情報、問い合わせの窓口と、自動補助の使い方を決めます。",person:'lira',
+  endingAlt:"診療所が予約を忘れないよう、携帯札に知らせを出します。同じ札を家族と使う人や、通知を読めない人もいます。",
+  intro:"診療所が予約を忘れないよう、携帯札に知らせを出します。同じ札を家族と使う人や、通知を読めない人もいます。",
+  lesson:"携帯を使う医療の案内では、予約確認の助け、機密性、端末を使えない場合、自動返答の範囲を比べます。効果と負担を条件別に調べ、人による対応を残します。",
+  scenarios:[
+   {...scenario("共有の札にも通知を出せます。予約を思い出せて、表示を見た別の人に内容を伝えない案はどれですか？",evaluateMobileHealthReminders.observe.choices,[evaluateMobileHealthReminders.observe.answer],"予約の知らせと確認"),operationTrial:"fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-observe"},
+   {...scenario("自動の補助役が自由な質問に答えます。予約に役立ったかと安全に使えたかを、どう評価しますか？",evaluateMobileHealthReminders.review.choices,[evaluateMobileHealthReminders.review.answer],"効果と自動補助"),operationTrial:"fpl-workshop-evaluate-mobile-appointment-reminders-with-a-human-help-route-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
