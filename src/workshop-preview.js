@@ -1,3 +1,4 @@
+import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
 import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
 import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
@@ -5514,6 +5515,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-a-known-solution-to-answer-a-different-question-lcm":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"別の問いの答えから数を復元する",success:"36を求められました。",run:problemReductionAndRecovery.lcm.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-a-known-solution-to-answer-a-different-question-graph":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"補集合で別の問いの条件を確かめる",success:"同じ地図の別の形に変えられました。",run:problemReductionAndRecovery.graph.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-a-known-solution-to-answer-a-different-question-recover":{button:'workshop-use-a-known-solution-to-answer-a-different-question-trial',label:"元の問いと応答の対応を検査する",success:"元の問いの答えを取り戻せると確認できました。",run:problemReductionAndRecovery.recover.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rearrange-the-list-before-looking-for-matches-simplify":{button:'workshop-rearrange-the-list-before-looking-for-matches-trial',label:"整列で調べる問題を簡単にする",success:"重なりを隣で見つけられました。",run:instanceAndRepresentationTransform.simplify.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rearrange-the-list-before-looking-for-matches-heap":{button:'workshop-rearrange-the-list-before-looking-for-matches-trial',label:"表現を変えて目的の操作をしやすくする",success:"最小値へ直接たどれました。",run:instanceAndRepresentationTransform.heap.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rearrange-the-list-before-looking-for-matches-distinguish":{button:'workshop-rearrange-the-list-before-looking-for-matches-trial',label:"変換費用と調べる回数を比較する",success:"目的と費用をそろえて決められました。",run:instanceAndRepresentationTransform.distinguish.run,draw:drawNoticeLogicTable},

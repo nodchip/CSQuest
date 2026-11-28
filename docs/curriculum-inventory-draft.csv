@@ -723,7 +723,7 @@ AL-Strategies:トピック:CS Core:1d,AL,AL-Strategies,トピック,CS Core,1d,�
 AL-Strategies:トピック:CS Core:1e,AL,AL-Strategies,トピック,CS Core,1e,変換統治,部分,165・337・694などで表現や問題の変換を扱う。一般の設計は未評価。,coverage-al-strategies.md,17,原典照合結果は監査記録参照・親子重複候補
 AL-Strategies:トピック:CS Core:1e-i,AL,AL-Strategies,トピック,CS Core,1e-i,問題例の簡約,検証済み,5値の全対から整列後の隣接比較へ変え、同じ結果と準備費用を比較。,coverage-al-strategies.md,18,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1e-ii,AL,AL-Strategies,トピック,CS Core,1e-ii,表現の変換,検証済み,同じ要素を配列ヒープとして扱い、親子順と最小選択の利点を確認する。,coverage-al-strategies.md,19,原典照合結果は監査記録参照
-AL-Strategies:トピック:CS Core:1e-iii,AL,AL-Strategies,トピック,CS Core,1e-iii,問題の帰着,部分,411・413で頂点被覆と独立集合、部分和と等分割の固定変換を扱う。一般の帰着の構築は未評価。,coverage-al-strategies.md,20,原典照合結果は監査記録参照
+AL-Strategies:トピック:CS Core:1e-iii,AL,AL-Strategies,トピック,CS Core,1e-iii,問題の帰着,検証済み,最大公約数から最小公倍数を求める変換と、頂点被覆と独立集合の補集合の対応を比べる。,coverage-al-strategies.md,20,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1e-iv,AL,AL-Strategies,トピック,CS Core,1e-iv,動的計画法,検証済み,最長共通部分列で小さい問いの組と依存関係を選び、再計算・メモ化・表の順次更新を比べる。337・338の部分和、913の経路表、1198のナップサックにも同じ考え方が現れる。[検証記録](archive-common-work-audit.md),coverage-al-strategies.md,21,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:1f,AL,AL-Strategies,トピック,CS Core,1f,時間と領域のトレードオフ,部分,341で表の保持と再計算を比較。一般の設計・実測は未評価。,coverage-al-strategies.md,22,原典照合結果は監査記録参照
 AL-Strategies:トピック:CS Core:2,AL,AL-Strategies,トピック,CS Core,2,指数的増大への対処,部分,42・49・97で探索と枝刈り、1198で３物資の分枝限定を操作。一般の分析や全手法の比較は未評価。,coverage-al-strategies.md,23,原典照合結果は監査記録参照

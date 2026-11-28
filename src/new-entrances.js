@@ -1,3 +1,4 @@
+import {problemReductionAndRecovery} from "./workshop-use-a-known-solution-to-answer-a-different-question.js";
 import {instanceAndRepresentationTransform} from "./workshop-rearrange-the-list-before-looking-for-matches.js";
 import {greedyCounterexampleAndExchange} from "./workshop-check-whether-the-first-best-choice-stays-best.js";
 import {divideAndConquerMerge} from "./workshop-sort-two-small-piles-before-joining-the-whole-row.js";
@@ -8904,6 +8905,15 @@ export const newEntrances={
    {...scenario("元の順では、二つの3が離れています。同じ番号をどう調べますか？",instanceAndRepresentationTransform.simplify.choices,[instanceAndRepresentationTransform.simplify.answer],"整列した後なら何と何を比べればよいですか？"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-simplify"},
    {...scenario("次に最小値を取り出します。どの形を作ると根から分かりますか？",instanceAndRepresentationTransform.heap.choices,[instanceAndRepresentationTransform.heap.answer],"親とすぐ下の子の順を見ます。"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-heap"},
    {...scenario("最初に変換する利点を、どう比べますか？",instanceAndRepresentationTransform.distinguish.choices,[instanceAndRepresentationTransform.distinguish.answer],"準備と、その後に必要な操作を分けます。"),operationTrial:"fpl-workshop-rearrange-the-list-before-looking-for-matches-distinguish"},
+  ]},
+ 'workshop-use-a-known-solution-to-answer-a-different-question':{region:'workshop',title:"すでに解ける問題を使って、元の答えを求められました",goal:"問いを変え、別の答えから必要な値や条件を取り戻そう。",person:'lira',
+  endingAlt:"歯車の繰り返しを測る係と、選んだ場所から残る地図の点を確かめる係が結果を照合している。",
+  intro:"二つの歯車がそろう位置と、地図の辺を覆う場所を調べます。解けることが分かっている別の問いを使いましょう。",
+  lesson:"問題の帰着では、元の問いを別の問題として解ける形に変えます。最小公倍数では最大公約数を使って値を復元できます。頂点被覆と独立集合の例では、選ぶ場所と残る場所を入れ替え、辺についての条件を保ちます。何を答えから戻すかも確かめます。",
+  scenarios:[
+   {...scenario("12と18が初めてそろう位置を、最大公約数6から求めます。何をしますか？",problemReductionAndRecovery.lcm.choices,[problemReductionAndRecovery.lcm.answer],"二つの値を掛ける時、共通の分を意識します。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-lcm"},
+   {...scenario("BとDで全ての辺を覆いました。残るAとCについて何を確かめますか？",problemReductionAndRecovery.graph.choices,[problemReductionAndRecovery.graph.answer],"両端とも残る辺があれば、その辺は覆われません。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-graph"},
+   {...scenario("別の問題を解く方法を使うとき、どんなつながりを示しますか？",problemReductionAndRecovery.recover.choices,[problemReductionAndRecovery.recover.answer],"入力を渡す時と答えを受け取る時を分けます。"),operationTrial:"fpl-workshop-use-a-known-solution-to-answer-a-different-question-recover"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
