@@ -1,3 +1,4 @@
+import {sensorLoggingMobile} from "./workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once.js";
 import {mobileLocationAndDataApi} from "./workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js";
 import {mobilePowerAndPerformance} from "./workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline.js";
 import {mobileAdaptiveLayout} from "./workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use.js";
@@ -6121,6 +6122,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-observe":{button:'workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-trial',label:"この判断を試す",success:"センサーの種類で測る値が違い、値を比較するために時間と向きが必要です。",run:sensorLoggingMobile.observe.run,reference:sensorLoggingMobile.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-review":{button:'workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-trial',label:"この判断を試す",success:"端末での測定と遠隔の受理は別の状態です。再送を一つの記録として扱う仕組みが必要です。",run:sensorLoggingMobile.review.run,reference:sensorLoggingMobile.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-observe":{button:'workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-trial',label:"この判断を試す",success:"位置の値には不確かさがあります。必要な精度と、許可がない場合にできることを決めます。",run:mobileLocationAndDataApi.observe.run,reference:mobileLocationAndDataApi.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-review":{button:'workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-trial',label:"この判断を試す",success:"必要になるデータと、必要でなくなった情報の範囲を分けます。",run:mobileLocationAndDataApi.review.run,reference:mobileLocationAndDataApi.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-observe":{button:'workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline-trial',label:"この判断を試す",success:"この模型では通信開始の費用が減ります。決めた時点まで待つ場合があります。",run:mobilePowerAndPerformance.observe.run,reference:mobilePowerAndPerformance.observe.reference,draw:drawNoticeLogicTable},

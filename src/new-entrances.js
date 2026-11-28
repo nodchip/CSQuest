@@ -1,3 +1,4 @@
+import {sensorLoggingMobile} from "./workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once.js";
 import {mobileLocationAndDataApi} from "./workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api.js";
 import {mobilePowerAndPerformance} from "./workshop-balance-a-mobile-sensor-upload-budget-against-a-notification-deadline.js";
 import {mobileAdaptiveLayout} from "./workshop-adapt-a-mobile-schedule-to-window-width-text-size-and-changing-device-use.js";
@@ -14647,6 +14648,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("位置を許可しないときと、40m先だが推定した精度が270mとされるときは、どの画面を使いますか？",mobileLocationAndDataApi.observe.choices,[mobileLocationAndDataApi.observe.answer],"位置の許可と距離"),operationTrial:"fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-observe"},
    {...scenario("旅人が港を選びました。時刻の問い合わせに何を渡しますか？",mobileLocationAndDataApi.review.choices,[mobileLocationAndDataApi.review.answer],"案内を読む条件"),operationTrial:"fpl-workshop-choose-a-stop-using-location-permission-accuracy-and-a-ferry-data-api-review"},
+  ]},
+ 'workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once':{region:'workshop',title:"揺れの記録を集め、通信が戻っても同じ組を二度数えないようにしよう",goal:"計測の向きと時点、送ってよい情報、同じ組を一度だけ記録する流れを選びます。",person:'lira',
+  endingAlt:"港の荷車に、揺れを調べる道具を付けました。結果は時間と数を決めて集め、別の窓口へ記録を渡します。",
+  intro:"港の荷車に、揺れを調べる道具を付けました。結果は時間と数を決めて集め、別の窓口へ記録を渡します。",
+  lesson:"センサーの値を使うには、種類、単位、向き、時刻をそろえて扱います。送れる時に必要な情報だけを渡し、同じ組は再送されても一回として記録します。",
+  scenarios:[
+   {...scenario("荷車の動きを比較するには、何を記録しますか？",sensorLoggingMobile.observe.choices,[sensorLoggingMobile.observe.answer],"揺れの計測"),operationTrial:"fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-observe"},
+   {...scenario("同じ測定の組を送り、返事がないため再送しました。どう受け付けますか？",sensorLoggingMobile.review.choices,[sensorLoggingMobile.review.answer],"記録する流れ"),operationTrial:"fpl-workshop-collect-permitted-motion-samples-and-log-each-mobile-batch-once-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
