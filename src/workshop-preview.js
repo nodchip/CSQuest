@@ -1,3 +1,4 @@
+import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
 import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
@@ -5431,6 +5432,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-buffer":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"棚のある場合とない場合で二つの時刻を比べる",success:"棚で短くできた待ちを見つけました。",run:bufferedDispatch.buffer.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-full":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"棚が一杯の時に保留か受付拒否かを使い分ける",success:"伝言Dを保ったまま待てました。",run:bufferedDispatch.full.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-rate":{button:'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-trial',label:"有限の置き場と流量を判断する",success:"送り手の量と受け手の能力を合わせられました。",run:bufferedDispatch.rate.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"バイト順を取り決めに合わせる",success:"受け手が長さ256と読めるようにできました。",run:validatedWireFormats.header.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"圧縮した値と展開した内容を照合する",success:"元と同じ印の並びに戻せました。",run:validatedWireFormats.compression.run,draw:drawNoticeLogicTable},
  "fpl-workshop-pack-the-record-so-the-receiver-can-check-it-validate":{button:'workshop-pack-the-record-so-the-receiver-can-check-it-trial',label:"形式を検査し、通信を保護する",success:"受け入れの条件と保護を区別できました。",run:validatedWireFormats.validate.run,draw:drawNoticeLogicTable},

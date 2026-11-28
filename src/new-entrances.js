@@ -1,3 +1,4 @@
+import {bufferedDispatch} from "./workshop-make-room-for-the-letters-the-clerk-cannot-read-yet.js";
 import {validatedWireFormats} from "./workshop-pack-the-record-so-the-receiver-can-check-it.js";
 import {protectedRecordDelivery} from "./workshop-let-only-the-authorized-guide-read-the-record.js";
 import {crossSiteParallelReduction} from "./workshop-collect-two-depots-reports-without-waiting-in-line.js";
@@ -8069,6 +8070,15 @@ export const newEntrances={
    {...scenario("長さ256を、上の位が先の二バイトで送ります。正しい並びはどれですか？",validatedWireFormats.header.choices,[validatedWireFormats.header.answer],"256は十六進で100です。二バイトの並びにします。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header"},
    {...scenario("同じ印256個を圧縮すると、24バイトになりました。何を確認しますか？",validatedWireFormats.compression.choices,[validatedWireFormats.compression.answer],"圧縮前と展開後で、どの値が同じかを見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression"},
    {...scenario("受け取り側では、どんな条件を調べてから本文を使いますか？",validatedWireFormats.validate.choices,[validatedWireFormats.validate.answer],"長さの数字と実際の内容、展開後の量、通信の守りを別々に見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-validate"},
+  ]},
+ 'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet':{region:'workshop',title:"読み切れない伝言を待たせる方法を選べました",goal:"受付の待ち、処理の速さ、満員になった場合を比べよう。",person:'lira',
+  endingAlt:"手前で伝言を待つ使いと、二段の棚から次の封書を拾って処理する係が、工房の受付にいる。",
+  intro:"一人の係が、立て続けに届く伝言を読みます。置いて待てる棚を用意すると、送り手と読み手でどんな違いが出るでしょう。",
+  lesson:"バッファは、一時的に受け渡しと処理の時刻をずらせます。受け付ける時刻と、処理が完了する時刻を分けて比べます。処理が追いつかない状態が続くと、有限の置き場所はいずれ埋まります。待機、受付の拒否、送り手の流量調整を目的に合わせて選びます。",
+  scenarios:[
+   {...scenario("棚を設けると、送り手の受付時刻と最後の処理時刻はどうなりますか？",bufferedDispatch.buffer.choices,[bufferedDispatch.buffer.answer],"同じ読み手だという条件を見ます。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-buffer"},
+   {...scenario("置ける二通で棚が一杯です。失えない新しい伝言Dをどうしますか？",bufferedDispatch.full.choices,[bufferedDispatch.full.answer],"置く場所と、送り手で保てるかを確かめます。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-full"},
+   {...scenario("差し出す伝言が処理より速く届き続けます。長い間にどうなりますか？",bufferedDispatch.rate.choices,[bufferedDispatch.rate.answer],"一時的な空きと、処理が続けられる速さを区別します。"),operationTrial:"fpl-workshop-make-room-for-the-letters-the-clerk-cannot-read-yet-rate"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
