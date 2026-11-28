@@ -1,3 +1,4 @@
+import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
 import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
 import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
@@ -7560,6 +7561,16 @@ export const newEntrances={
    {...scenario("計算機全体に関わる操作は、誰が確かめますか？",eachWorkroomSeparateMap.rights.choices,[eachWorkroomSeparateMap.rights.answer],"ゲストが任される範囲と、監督役が調べる装置を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-rights"},
    {...scenario("別々のカーネルが必要な二組には、どの仕組みを選びますか？",eachWorkroomSeparateMap.choose.choices,[eachWorkroomSeparateMap.choose.answer],"仮想マシンとコンテナで、何を共有するか比べます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-choose"},
    {...scenario("機能の一覧を見たら、次に何を調べますか？",eachWorkroomSeparateMap.evidence.choices,[eachWorkroomSeparateMap.evidence.answer],"部品の対応と、実際の割当ての確かさは、別の点検です。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-evidence"},
+  ]},
+ 'workshop-recognize-each-seal-without-confusing-their-marks':{region:'workshop',title:"工房に戻った印を照合できました",goal:"同じ装置の測り直しと別の装置の測定を比べ、信頼の起点と識別の条件を確かめよう。",person:'lira',
+  endingAlt:"工房で職人が小さな陶器の印の表面を真鍮の測定器で比べ、以前に登録した控えを箱に保管している。",
+  intro:"工房にはよく似た印が届きます。同じ印でも測るたびに違うところが出るので、最初に登録した印と照合し、どこまで同じと判断するか考えましょう。",
+  lesson:"ハードウェアの信頼の起点は、後に使う部品や証拠を確認する最初の仕組みです。PUFは装置ごとの物理的なばらつきに基づいて応答を作ります。登録した応答との照合では、同じ装置の揺れと、別の装置が似た応答を出す可能性の両方を確認します。",
+  scenarios:[
+   {...scenario("計算機の起動を確かめる時、最初に何を信頼しますか？",recognizeEachSeal.start.choices,[recognizeEachSeal.start.answer],"部品の許可を誰が調べるかと、装置そのものの照合を分けます。"),operationTrial:"fpl-workshop-recognize-each-seal-without-confusing-their-marks-start"},
+   {...scenario("同じ装置を測り直すとき、値が少し変わることはありますか？",recognizeEachSeal.identify.choices,[recognizeEachSeal.identify.answer],"同じ装置で繰り返した場合と、別装置の測定を比べます。"),operationTrial:"fpl-workshop-recognize-each-seal-without-confusing-their-marks-identify"},
+   {...scenario("別の装置を通さず、同じものをできるだけ多く通すには、違いをいくつ認めますか？",recognizeEachSeal.threshold.choices,[recognizeEachSeal.threshold.answer],"許す違いごとに二種類の誤りを比べます。"),operationTrial:"fpl-workshop-recognize-each-seal-without-confusing-their-marks-threshold"},
+   {...scenario("新しい印や測る場所が増えたら、何を確かめ直しますか？",recognizeEachSeal.repeat.choices,[recognizeEachSeal.repeat.answer],"合うべき測定と、通してはいけない測定を別々に集めます。"),operationTrial:"fpl-workshop-recognize-each-seal-without-confusing-their-marks-repeat"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

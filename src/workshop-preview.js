@@ -1,3 +1,4 @@
+import {recognizeEachSeal} from "./workshop-recognize-each-seal-without-confusing-their-marks.js";
 import {eachWorkroomSeparateMap} from "./workshop-give-each-workroom-a-separate-map.js";
 import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
@@ -5381,6 +5382,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-recognize-each-seal-without-confusing-their-marks-start":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"信頼に使う役割を確認する",success:"信頼の起点と、個体の特徴の役割を区別できました。",run:recognizeEachSeal.start.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recognize-each-seal-without-confusing-their-marks-identify":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"登録と似た印を照合する",success:"同じ印を測るときにも揺れがあると分かりました。",run:recognizeEachSeal.identify.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recognize-each-seal-without-confusing-their-marks-threshold":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"照合の境界を比べる",success:"今回の優先条件に合う照合の境界を選べました。",run:recognizeEachSeal.threshold.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recognize-each-seal-without-confusing-their-marks-repeat":{button:'workshop-recognize-each-seal-without-confusing-their-marks-trial',label:"次に調べる測定を選ぶ",success:"工房で装置を確かめる記録を揃えられました。",run:recognizeEachSeal.repeat.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-a-separate-map-map":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"二段の地図で記憶をたどる",success:"同じ番号を使いながら、別々の場所で作業できました。",run:eachWorkroomSeparateMap.map.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-a-separate-map-rights":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"操作ごとに判断する場所を選ぶ",success:"部屋の外に影響する操作を分けられました。",run:eachWorkroomSeparateMap.rights.run,draw:drawNoticeLogicTable},
  "fpl-workshop-give-each-workroom-a-separate-map-choose":{button:'workshop-give-each-workroom-a-separate-map-trial',label:"仮想マシンとコンテナを比べる",success:"二組の仕事を分けられる環境が決まりました。",run:eachWorkroomSeparateMap.choose.run,draw:drawNoticeLogicTable},
