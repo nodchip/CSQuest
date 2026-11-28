@@ -1,3 +1,4 @@
+import {combineEvidenceForReservationReliability} from "./workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability.js";
 import {chooseRedundancyForDifferentRequirements} from "./workshop-design-fault-tolerance-for-two-different-route-services.js";
 import {estimateReliabilityWithMultipleModels} from "./workshop-estimate-reliability-with-observed-rates-and-two-probability-models.js";
 import {failureBudgetAndFaultPrevention} from "./workshop-distinguish-a-service-failure-budget-from-preventing-critical-errors.js";
@@ -13644,6 +13645,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("必要な結果に合う予備と故障時の扱いはどれですか？",chooseRedundancyForDifferentRequirements.observe.choices,[chooseRedundancyForDifferentRequirements.observe.answer],"予備の道具を使う二つのケース"),operationTrial:"fpl-workshop-design-fault-tolerance-for-two-different-route-services-observe"},
    {...scenario("固定の確率と、共通の原因や判断する部品をどう扱いますか？",chooseRedundancyForDifferentRequirements.review.choices,[chooseRedundancyForDifferentRequirements.review.answer],"数字で考える固定例"),operationTrial:"fpl-workshop-design-fault-tolerance-for-two-different-route-services-review"},
+  ]},
+ 'workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability':{region:'workshop',title:"設計の点検、実際の試験、状態の検査を一緒に使おう",goal:"故障や復旧の記録を読み、どの設計と確認が必要かを考えます。",person:'lira',
+  endingAlt:"工房は二席の予約で、残りと受付の合計を二席に保ちます。仕様の見直し、小さなプログラムの試験、状態をたどる検査を比べます。",
+  intro:"工房は二席の予約で、残りと受付の合計を二席に保ちます。仕様の見直し、小さなプログラムの試験、状態をたどる検査を比べます。",
+  lesson:"信頼性を調べるために、レビューで要件や設計を点検し、動く道具を試し、モデル検査で規則内の状態と遷移を探索します。根拠は調べた範囲を示すので、モデルと実際の動作の違いも確かめます。",
+  scenarios:[
+   {...scenario("レビューと試験、モデル検査で何を分けて確かめますか？",combineEvidenceForReservationReliability.observe.choices,[combineEvidenceForReservationReliability.observe.answer],"同じ用件に三つの根拠を使う"),operationTrial:"fpl-workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-observe"},
+   {...scenario("有限のモデルの結果を、実際の道具の検査にどう使いますか？",combineEvidenceForReservationReliability.review.choices,[combineEvidenceForReservationReliability.review.answer],"TLCで確認した固定モデル"),operationTrial:"fpl-workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

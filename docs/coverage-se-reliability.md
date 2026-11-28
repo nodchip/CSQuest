@@ -15,7 +15,7 @@
 | 7 | Non-core | 信頼性モデル | 検証済み | 一定の故障率と直列・並列、独立性のモデルを比較 |
 | 8-本体 | Non-core | 障害許容の技法とモデル | 検証済み | 予備、二対三の照合、代替と計算、共通の原因を比較 |
 | 8a | Non-core | 文脈ごとの障害許容 | 検証済み | 応答を続ける用途と、結果を照合する用途で方法を選ぶ |
-| 9 | Non-core | レビュー・試験・モデル検査 | 部分 | 23・242で有限試験と状態探索。実開発での実践は未評価。 |
+| 9 | Non-core | レビュー・試験・モデル検査 | 検証済み | レビュー、実行の試験、TLCの容量２・３状態で得る根拠を分類 |
 | 10 | Non-core | 依存する故障領域と独立性 | 部分 | 238・241で共通障害と確率の固定例。実際の独立性は未評価。 |
 | 11 | Non-core | 測定・監視・警報 | 未照合 | 実測に基づく分析を要照合。 |
 
@@ -44,3 +44,5 @@
 操作、検証、評価の範囲は[観察の割合と、故障を仮定して計算した確率を比べよう](workshop-estimate-reliability-with-observed-rates-and-two-probability-models-audit.md)を参照。
 
 操作、検証、評価の範囲は[故障したとき何を続けるかに合わせて、道具の予備を選ぼう](workshop-design-fault-tolerance-for-two-different-route-services-audit.md)を参照。
+
+操作、検証、評価の範囲は[設計の点検、実際の試験、状態の検査を一緒に使おう](workshop-combine-reviews-executable-tests-and-model-checking-to-assess-reliability-audit.md)を参照。

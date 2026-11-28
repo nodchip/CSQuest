@@ -2935,7 +2935,7 @@ SE-Reliability:トピック:KA Core:6,SE,SE-Reliability,トピック,KA Core,6,�
 SE-Reliability:トピック:Non-core:7,SE,SE-Reliability,トピック,Non-core,7,信頼性モデル,検証済み,一定の故障率と直列・並列、独立性のモデルを比較,coverage-se-reliability.md,15,原典照合結果は監査記録参照
 SE-Reliability:トピック:Non-core:8-本体,SE,SE-Reliability,トピック,Non-core,8-本体,障害許容の技法とモデル,検証済み,予備、二対三の照合、代替と計算、共通の原因を比較,coverage-se-reliability.md,16,原典照合結果は監査記録参照・番号を要確認
 SE-Reliability:トピック:Non-core:8a,SE,SE-Reliability,トピック,Non-core,8a,文脈ごとの障害許容,検証済み,応答を続ける用途と、結果を照合する用途で方法を選ぶ,coverage-se-reliability.md,17,原典照合結果は監査記録参照
-SE-Reliability:トピック:Non-core:9,SE,SE-Reliability,トピック,Non-core,9,レビュー・試験・モデル検査,部分,23・242で有限試験と状態探索。実開発での実践は未評価。,coverage-se-reliability.md,18,原典照合結果は監査記録参照
+SE-Reliability:トピック:Non-core:9,SE,SE-Reliability,トピック,Non-core,9,レビュー・試験・モデル検査,検証済み,レビュー、実行の試験、TLCの容量２・３状態で得る根拠を分類,coverage-se-reliability.md,18,原典照合結果は監査記録参照
 SE-Reliability:トピック:Non-core:10,SE,SE-Reliability,トピック,Non-core,10,依存する故障領域と独立性,部分,238・241で共通障害と確率の固定例。実際の独立性は未評価。,coverage-se-reliability.md,19,原典照合結果は監査記録参照
 SE-Reliability:トピック:Non-core:11,SE,SE-Reliability,トピック,Non-core,11,測定・監視・警報,未照合,実測に基づく分析を要照合。,coverage-se-reliability.md,20,原典照合結果は監査記録参照
 SE-Reliability:学習成果:KA Core:1,SE,SE-Reliability,学習成果,KA Core,1,必要な信頼性の決定,ゲーム内の代替評価を検証済み,害の違いと試す条件を見て、確認すべき目標と代替を選択,coverage-se-reliability.md,26,原典照合結果は監査記録参照
