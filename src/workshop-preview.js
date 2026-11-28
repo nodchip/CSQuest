@@ -1,3 +1,4 @@
+import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
 import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
 import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
 import {designAccompaniment,drawBellAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
@@ -6182,6 +6183,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-observe":{button:'workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-trial',label:"この判断を試す",success:"音で状況を知り、触って区別できる操作で次の動きを選べます。",run:designScreenlessGuide.observe.run,reference:designScreenlessGuide.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-review":{button:'workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-trial',label:"この判断を試す",success:"音の案内だけで待っている状態と取り消し結果が分かるようにします。",run:designScreenlessGuide.review.run,reference:designScreenlessGuide.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-observe":{button:'workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-trial',label:"この判断を試す",success:"規則から期待値を先に決めると、二つの実装の差を説明できます。",run:compareGeneratedPrograms.observe.run,reference:compareGeneratedPrograms.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-review":{button:'workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-trial',label:"この判断を試す",success:"今回の比較は、試した実装と入力に対する結果です。",run:compareGeneratedPrograms.review.run,reference:compareGeneratedPrograms.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-observe":{button:'workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant-trial',label:"この判断を試す",success:"目的と参照範囲、結果の形式を決めると、次の検査を組み立てられます。",run:validateMockLanguageReply.observe.run,reference:validateMockLanguageReply.observe.reference,draw:drawNoticeLogicTable},

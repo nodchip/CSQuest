@@ -1,3 +1,4 @@
+import {designScreenlessGuide} from "./workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel.js";
 import {compareGeneratedPrograms} from "./workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases.js";
 import {validateMockLanguageReply} from "./workshop-check-a-structured-reply-from-a-mock-guild-notice-assistant.js";
 import {designAccompaniment} from "./workshop-build-a-quiet-accompaniment-aligned-to-an-original-bell-phrase.js";
@@ -15198,6 +15199,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("空欄を除き、同じ番号は一つに数えます。入力 `A、A、空欄、B` の正答と合うのはどちらですか？",compareGeneratedPrograms.observe.choices,[compareGeneratedPrograms.observe.answer],"同じ入力を渡す"),operationTrial:"fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-observe"},
    {...scenario("案２を採用する前に、どんな比較を続けますか？",compareGeneratedPrograms.review.choices,[compareGeneratedPrograms.review.answer],"採用前に残る確認"),operationTrial:"fpl-workshop-compare-two-counter-programs-on-duplicate-and-missing-ticket-cases-review"},
+  ]},
+ 'workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel':{region:'workshop',title:"画面を見ず、音と操作で出航案内を確かめよう",goal:"質問、案内、もう一度聞く操作、途中でやめる操作を一つずつ組み立てます。",person:'lira',
+  endingAlt:"波止場で、荷物を持った人が案内をもう一度聞いたり、選び直したりできます。周りの音が大きいときや、案内を聞きづらい人の助けも考えます。",
+  intro:"波止場で、荷物を持った人が案内をもう一度聞いたり、選び直したりできます。周りの音が大きいときや、案内を聞きづらい人の助けも考えます。",
+  lesson:"画面を使わない対話では、今の状態と次に選べる操作を音や触覚で伝えます。聞き直し、確定前の取り消し、聞けない場面で使える代わりの手段も設計します。",
+  scenarios:[
+   {...scenario("乗る前に聞き直せて、確定は自分で行える案はどれですか？",designScreenlessGuide.observe.choices,[designScreenlessGuide.observe.answer],"三つの操作"),operationTrial:"fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-observe"},
+   {...scenario("時刻の途中で取り消す操作が入りました。何をしますか？",designScreenlessGuide.review.choices,[designScreenlessGuide.review.answer],"途中の変更"),operationTrial:"fpl-workshop-design-a-screenless-ferry-guide-with-repeat-and-cancel-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
