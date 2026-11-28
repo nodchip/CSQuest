@@ -59,9 +59,10 @@ const groups=[
  {id:'keep-the-workshop-running-through-trouble',title:"道具が止まっても仕事を続ける",quests:['workshop-keep-the-harbor-lights-available','workshop-rebuild-one-missing-shelf','workshop-send-the-same-order-without-doubling-it','workshop-check-the-memory-before-the-next-error','workshop-check-the-catalog-before-reopening','workshop-restore-the-record-and-resume-safely','workshop-restart-only-the-stalled-work']},
  {id:'choose-how-to-maintain-the-workshops-tools',title:"工房の道具を長く使うために",quests:['workshop-check-the-public-repair-notice','workshop-maintain-the-host-and-each-guest','workshop-decide-what-maintenance-to-pay-for','workshop-move-before-the-old-support-ends']},
  {id:'build-the-circuits-that-run-the-workshop',title:"信号で動く工房を組み立てる",quests:['workshop-build-a-circuit-that-follows-the-inputs','workshop-build-a-clocked-calculation-bench','workshop-check-the-circuit-after-wiring','workshop-prepare-two-transfers-for-one-clock','workshop-wait-until-the-signal-can-arrive','workshop-share-the-load-without-wasting-power','workshop-follow-the-machines-through-the-ages','workshop-let-different-machines-share-the-work']},
- {id:'read-the-codes-inside-the-workshop',title:"計算台の記憶を読み解く",quests:['workshop-read-the-same-tiles-as-number-or-command','workshop-match-the-bits-to-the-word-width','workshop-find-the-right-scale-for-the-gauge','workshop-keep-small-and-large-readings']},
+ {id:'read-the-codes-inside-the-workshop',title:"計算台の記憶を読み解く",quests:['workshop-read-the-same-tiles-as-number-or-command','workshop-match-the-bits-to-the-word-width','workshop-find-the-right-scale-for-the-gauge','workshop-keep-small-and-large-readings','workshop-move-a-value-without-changing-it']},
 ];
 const prerequisites={
+ 'workshop-move-a-value-without-changing-it':["workshop-keep-small-and-large-readings"],
  'workshop-keep-small-and-large-readings':["workshop-find-the-right-scale-for-the-gauge"],
  'workshop-find-the-right-scale-for-the-gauge':["workshop-match-the-bits-to-the-word-width"],
  'workshop-match-the-bits-to-the-word-width':["workshop-read-the-same-tiles-as-number-or-command"],

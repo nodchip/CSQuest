@@ -1,3 +1,4 @@
+import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
 import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
@@ -5324,6 +5325,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-move-a-value-without-changing-it-bases":{button:'workshop-move-a-value-without-changing-it-trial',label:"三つの基数を読み比べる",success:"同じ整数を三通りで表せました。",run:moveValueWithoutChangingIt.bases.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-a-value-without-changing-it-extend":{button:'workshop-move-a-value-without-changing-it-trial',label:"上位に足すビットを決める",success:"符号に合った変換ができました。",run:moveValueWithoutChangingIt.extend.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-a-value-without-changing-it-fraction":{button:'workshop-move-a-value-without-changing-it-trial',label:"小数を読み戻して新しい形式を選ぶ",success:"同じ値を別の形式へ移せました。",run:moveValueWithoutChangingIt.fraction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-move-a-value-without-changing-it-check":{button:'workshop-move-a-value-without-changing-it-trial',label:"丸めと範囲外の扱いを選ぶ",success:"受け取る側の工房にも、変換時の約束を渡せました。",run:moveValueWithoutChangingIt.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-small-and-large-readings-fields":{button:'workshop-keep-small-and-large-readings-trial',label:"浮動小数点の欄と値を照合する",success:"符号、指数、小数部が何を表すか確認しました。",run:smallAndLargeReadings.fields.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-small-and-large-readings-spacing":{button:'workshop-keep-small-and-large-readings-trial',label:"指数で変わる間隔を比べる",success:"値の大きさで目盛りが変わることが分かりました。",run:smallAndLargeReadings.spacing.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-small-and-large-readings-special":{button:'workshop-keep-small-and-large-readings-trial',label:"端の指数欄が持つ意味を選ぶ",success:"ゼロや非正規数などを見分けました。",run:smallAndLargeReadings.special.run,draw:drawNoticeLogicTable},

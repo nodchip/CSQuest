@@ -914,7 +914,7 @@ AR-Representation:学習成果:CS Core:2,AR,AR-Representation,学習成果,CS Co
 AR-Representation:学習成果:CS Core:3,AR,AR-Representation,学習成果,CS Core,3,負の整数の符号と絶対値・２の補数,部分,36・461で４ビットの固定例を比較。一般の幅や自由な説明は未評価。,coverage-ar-representation.md,24,原典照合結果は監査記録参照
 AR-Representation:学習成果:CS Core:4,AR,AR-Representation,学習成果,CS Core,4,数値を表す異なる形式,ゲーム内の代替評価を検証済み,整数、十進の固定尺度、binary32の用途・精度・範囲を比較し、在庫・代金・計測の条件から選ぶ。,coverage-ar-representation.md,25,原典照合結果は監査記録参照
 AR-Representation:学習成果:CS Core:5,AR,AR-Representation,学習成果,CS Core,5,文字・文字列・レコード・配列等のビット表現,部分,93で文字のバイト列、173で配列とレコードの配置。レコード内の値のビット表現や一般の説明は未評価。,coverage-ar-representation.md,26,原典照合結果は監査記録参照
-AR-Representation:学習成果:CS Core:6,AR,AR-Representation,学習成果,CS Core,6,数値を異なる形式へ変換,部分,36・461で４ビット整数、710で固定小数点の丸めと符号付き・符号なしの読みを比較。一般の変換は未評価。,coverage-ar-representation.md,27,原典照合結果は監査記録参照
+AR-Representation:学習成果:CS Core:6,AR,AR-Representation,学習成果,CS Core,6,数値を異なる形式へ変換,ゲーム内の代替評価を検証済み,二進・十進・十六進表記、符号付き・なしの拡張、固定位からbinary32、整数変換の丸めと狭い固定範囲の拒否を選択式で検査。,coverage-ar-representation.md,27,原典照合結果は監査記録参照
 AR-Representation:学習成果:CS Core:7,AR,AR-Representation,学習成果,CS Core,7,一つの加算器が符号なしと２の補数を扱う仕組み,部分,37で同じ４ビット加算の結果と２つの解釈を比較。一般の幅や自由な説明は未評価。,coverage-ar-representation.md,28,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:1,AR,AR-Security,トピック,KA Core,1,安全なハードウェアの原則,部分,180・1088などで脅威と加速の固定例を比較。実機の安全性は未評価。,coverage-ar-security.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-Security:トピック:KA Core:1a,AR,AR-Security,トピック,KA Core,1a,ハードウェアのリスク分析、資産保護、脅威モデル,部分,180 は固定の脅威と対策の比較。ハードウェア固有の分析は未評価。,coverage-ar-security.md,10,原典照合結果は監査記録参照

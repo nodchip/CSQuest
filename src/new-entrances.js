@@ -1,3 +1,4 @@
+import {moveValueWithoutChangingIt} from "./workshop-move-a-value-without-changing-it.js";
 import {smallAndLargeReadings} from "./workshop-keep-small-and-large-readings.js";
 import {rightScaleForTheGauge} from "./workshop-find-the-right-scale-for-the-gauge.js";
 import {bitsToWordWidth} from "./workshop-match-the-bits-to-the-word-width.js";
@@ -6934,6 +6935,16 @@ export const newEntrances={
    {...scenario("1と16の近くでは、隣り合う値の間隔はどう違いますか？",smallAndLargeReadings.spacing.choices,[smallAndLargeReadings.spacing.answer],"小数部に同じ1を加えた結果を見ます。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-spacing"},
    {...scenario("指数欄が0か255の場合は、どう読みますか？",smallAndLargeReadings.special.choices,[smallAndLargeReadings.special.answer],"ほかの欄も見て、種類を区別します。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-special"},
    {...scenario("在庫、代金、広い範囲の計測値にはどの形式が合いますか？",smallAndLargeReadings.choose.choices,[smallAndLargeReadings.choose.answer],"正確さが必要な単位と、許される近似の範囲を見ます。"),operationTrial:"fpl-workshop-keep-small-and-large-readings-choose"},
+  ]},
+ 'workshop-move-a-value-without-changing-it':{region:'workshop',title:"数字の書き方を変えて値を渡す",goal:"基数や数値形式を変えても、同じ値を渡せる条件を確かめよう。",person:'lira',
+  endingAlt:"工房の仲間が同じ値を示す札を、数を数える小皿から小数用の目盛りへと移している。",
+  intro:"二つの工房で、数字の書き方が違うことが分かりました。受け取った数をどちらにも分かる形に置き換え、形を変えても同じ値が残るか確かめます。",
+  lesson:"変換するには、最初の基数や符号の規則で値を読み、移す先の形式で記録します。同じ値を表せなければ、あらかじめ決めた丸めや範囲外の扱いを適用します。",
+  scenarios:[
+   {...scenario("二進の1011 0101は、十進や十六進でどう書きますか？",moveValueWithoutChangingIt.bases.choices,[moveValueWithoutChangingIt.bases.answer],"同じ値でも、使う基数によって桁の重みが変わります。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-bases"},
+   {...scenario("0xD2の幅を広げるとき、元の値をどう保ちますか？",moveValueWithoutChangingIt.extend.choices,[moveValueWithoutChangingIt.extend.answer],"元が符号付きか、符号なしかを別々に見ます。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-extend"},
+   {...scenario("固定小数点の3.25を浮動小数点に移すにはどうしますか？",moveValueWithoutChangingIt.fraction.choices,[moveValueWithoutChangingIt.fraction.answer],"ビット列そのものと、そこから読んだ値を区別します。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-fraction"},
+   {...scenario("移す先に同じ値を置けない場合は何を確かめますか？",moveValueWithoutChangingIt.check.choices,[moveValueWithoutChangingIt.check.answer],"丸め方を変えた結果と、移す先の上限を見ます。"),operationTrial:"fpl-workshop-move-a-value-without-changing-it-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
