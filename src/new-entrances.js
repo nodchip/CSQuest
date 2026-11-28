@@ -1,3 +1,4 @@
+import {endToEndRealTimeBudget} from "./workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget.js";
 import {embeddedAdapterDebugging} from "./workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value.js";
 import {embeddedDutyCycleAndSynchronization} from "./workshop-reduce-lantern-power-with-sleep-and-coordinate-loosely-timed-readings.js";
 import {embeddedSensorActuatorLantern} from "./workshop-connect-light-sensor-readings-to-a-model-led-with-a-stable-threshold-band.js";
@@ -14873,6 +14874,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("測る部品が2500mVを返し、判断が2500Vとしていると分かりました。どこを直しますか？",embeddedAdapterDebugging.observe.choices,[embeddedAdapterDebugging.observe.answer],"見つかった違い"),operationTrial:"fpl-workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value-observe"},
    {...scenario("修正した後、値が届かない時も確認するのはなぜですか？",embeddedAdapterDebugging.review.choices,[embeddedAdapterDebugging.review.answer],"もう一度試す値"),operationTrial:"fpl-workshop-debug-a-light-controller-by-fixing-the-adapter-units-and-missing-value-review"},
+  ]},
+ 'workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget':{region:'workshop',title:"灯りが応えるまでの時間を足し、いつまでに動くか決めよう",goal:"厳しい締切と少し待てる表示を分け、測るところから結果が出るまでの時間を足します。",person:'lira',
+  endingAlt:"模型の停止表示は、合図から８ms以内に変わらなければなりません。点検用に出す温度は、時折遅れると役立ち方が下がります。",
+  intro:"模型の停止表示は、合図から８ms以内に変わらなければなりません。点検用に出す温度は、時折遅れると役立ち方が下がります。",
+  lesson:"リアルタイムの設計では、いつからいつまでを測るかと、期限に遅れる影響を決めます。厳しい締切では、平均に加えて最も遅い条件での上限の根拠を確かめます。",
+  scenarios:[
+   {...scenario("読取り２、計算３、出力１〜４msとすると、８msの厳しい締切を守れますか？",endToEndRealTimeBudget.observe.choices,[endToEndRealTimeBudget.observe.answer],"一つの合図の反応時間"),operationTrial:"fpl-workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget-observe"},
+   {...scenario("遅れた時の影響が違う温度表示は、どんな検査を加えますか？",endToEndRealTimeBudget.review.choices,[endToEndRealTimeBudget.review.answer],"用途ごとの締切"),operationTrial:"fpl-workshop-design-a-real-time-lantern-response-from-an-end-to-end-latency-budget-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
