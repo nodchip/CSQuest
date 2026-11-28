@@ -1,3 +1,4 @@
+import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
@@ -5289,6 +5290,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-use-the-right-view-of-a-file-mapping":{button:'workshop-use-the-right-view-of-a-file-trial',label:"ファイルを記憶へ対応づける条件を選ぶ",success:"使いたい範囲を選べました。",run:workshopUseTheRightViewOfAFileTrials.mapping.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-view-of-a-file-observable":{button:'workshop-use-the-right-view-of-a-file-trial',label:"対応づけと書戻しの実験結果を確認する",success:"開始位置を確かめ、必要な記録だけを書き換えました。",run:workshopUseTheRightViewOfAFileTrials.observable.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-view-of-a-file-special":{button:'workshop-use-the-right-view-of-a-file-trial',label:"特別なファイルシステムの使い方を選ぶ",success:"必要な期間に合う置き場所を選べました。",run:workshopUseTheRightViewOfAFileTrials.special.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-use-the-right-view-of-a-file-requirements":{button:'workshop-use-the-right-view-of-a-file-trial',label:"仕事の要件とファイルシステムの機能を合わせる",success:"要件を確かめて台帳を扱えました。",run:workshopUseTheRightViewOfAFileTrials.requirements.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-an-older-version-in-a-separate-place-layout":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"連続と分散の費用を照合する",success:"装置が変わると見直す費用を確認しました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.layout.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-an-older-version-in-a-separate-place-structures":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"検索、配置、版を管理する構造を選ぶ",success:"ファイルシステムの三つの役割を分けました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.run,draw:drawNoticeLogicTable},
  "fpl-workshop-save-an-older-version-in-a-separate-place-backup":{button:'workshop-save-an-older-version-in-a-separate-place-trial',label:"保存した値と現在の値を読み直す",success:"別に保存した記録と、今の更新を区別できました。",run:workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.run,draw:drawNoticeLogicTable},

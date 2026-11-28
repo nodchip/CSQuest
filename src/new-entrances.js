@@ -1,3 +1,4 @@
+import {workshopUseTheRightViewOfAFileTrials} from "./workshop-use-the-right-view-of-a-file.js";
 import {workshopSaveAnOlderVersionInASeparatePlaceTrials} from "./workshop-save-an-older-version-in-a-separate-place.js";
 import {workshopOpenDifferentShelvesThroughOnePlaceTrials} from "./workshop-open-different-shelves-through-one-place.js";
 import {workshopFollowANameToTheRightLedgerTrials} from "./workshop-follow-a-name-to-the-right-ledger.js";
@@ -6549,6 +6550,16 @@ export const newEntrances={
    {...scenario("名前を探し、本文を読み、以前の版が必要なとき、どの情報を見ますか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.structures.answer],"名前、実体の位置、版を残す範囲を分けます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-structures"},
    {...scenario("バックアップした後に台帳を更新すると、二つに何が残りますか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.backup.answer],"保存した時点の値と今の値を実験で比べます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-backup"},
    {...scenario("装置が壊れた場合も以前の台帳を使うには、どんな写しが必要ですか？",workshopSaveAnOlderVersionInASeparatePlaceTrials.requirements.choices,[workshopSaveAnOlderVersionInASeparatePlaceTrials.requirements.answer],"同じ装置の版と、別の場所から戻せる写しを分けます。"),operationTrial:"fpl-workshop-save-an-older-version-in-a-separate-place-requirements"},
+  ]},
+ 'workshop-use-the-right-view-of-a-file':{region:'workshop',title:"読む場所と残したい時間に合わせ、台帳の見え方を選ぶ",goal:"ファイルの一部を記憶に結びつけ、一時の棚と保存する棚を使い分けよう。",person:'lira',
+  endingAlt:"工房の仲間が書く台の一部で必要な台帳を読み、仮の紙を一時の棚に、残す紙を保存棚に置く。",
+  intro:"工房の台帳が大きくなり、一部だけを取り出して作業したくなりました。作業途中に使う控えと、次の営業日にも残す控えがあります。どの見え方と置き場所が仕事に合うか確かめましょう。",
+  lesson:"メモリマップトファイルでは、ファイルの一部をアドレス空間で使います。共有して書き込む場合と、自分の写しだけを変える場合があります。OSの状態を表示する特別なファイルシステムや、一時的に使う領域もあり、結果を長く残す用途と使い分けます。",
+  scenarios:[
+   {...scenario("台帳の中の一部を記憶として使うには、どんな情報が必要ですか？",workshopUseTheRightViewOfAFileTrials.mapping.choices,[workshopUseTheRightViewOfAFileTrials.mapping.answer],"元のファイル、位置と長さ、書く許可を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-mapping"},
+   {...scenario("実際に64 KiBから読み書きした台帳には、何が残りましたか？",workshopUseTheRightViewOfAFileTrials.observable.choices,[workshopUseTheRightViewOfAFileTrials.observable.answer],"開始位置と、変更後に読み直した結果を見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-observable"},
+   {...scenario("今の動きを調べる場所、一時の控え、後で残す記録はどこに置きますか？",workshopUseTheRightViewOfAFileTrials.special.choices,[workshopUseTheRightViewOfAFileTrials.special.answer],"使われる期間や、記録がどこから来るかを見ます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-special"},
+   {...scenario("大きな台帳の一部、一時の中間結果、長く残す結果には何を使いますか？",workshopUseTheRightViewOfAFileTrials.requirements.choices,[workshopUseTheRightViewOfAFileTrials.requirements.answer],"使い方と故障の後に必要なことから選びます。"),operationTrial:"fpl-workshop-use-the-right-view-of-a-file-requirements"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
