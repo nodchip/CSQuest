@@ -1,3 +1,4 @@
+import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
 import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
 import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
 import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
@@ -5666,6 +5667,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-parse":{button:'workshop-keep-power-outages-missing-and-build-an-hourly-record-trial',label:"この判断を試す",success:"この検証では同じ１時間の60の値を平均します。記録が欠けた時間は、正しい平均が決められないため見分けます。",run:PowerSeriesCleaned.parse.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-distribution":{button:'workshop-keep-power-outages-missing-and-build-an-hourly-record-trial',label:"この判断を試す",success:"全体の欠測割合が小さくても、特定の時期の記録を失っている場合があります。比較できた件数を残します。",run:PowerSeriesCleaned.distribution.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-population":{button:'workshop-keep-power-outages-missing-and-build-an-hourly-record-trial',label:"この判断を試す",success:"同じ家の記録が多くても家の数は一軒です。どの世帯や時期を含んだかを区別します。",run:PowerSeriesCleaned.population.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-goal":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"同じ電気でも、対象と時間、出力の単位が違えば別の問いです。この記録で答えられる範囲を先に決めます。",run:PowerForecastProblem.goal.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-features":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"前日や前週の同じ時刻を基準にできます。予測する時間の実測は正解として後から比較します。",run:PowerForecastProblem.features.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-cost":{button:'workshop-define-what-the-next-hours-power-forecast-must-answer-trial',label:"この判断を試す",success:"誤差の大きさと、間違う方向による影響を分けて確認します。",run:PowerForecastProblem.cost.run,draw:drawNoticeLogicTable},

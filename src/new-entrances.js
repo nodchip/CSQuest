@@ -1,3 +1,4 @@
+import {PowerSeriesCleaned} from "./workshop-keep-power-outages-missing-and-build-an-hourly-record.js";
 import {PowerForecastProblem} from "./workshop-define-what-the-next-hours-power-forecast-must-answer.js";
 import {CouncilOversightAndEnergy} from "./workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy.js";
 import {CouncilTrainingDataPrivacy} from "./workshop-use-only-the-records-needed-and-protect-the-training-data.js";
@@ -10445,6 +10446,15 @@ export const newEntrances={
    {...scenario("最初にどんな予測に絞りますか？",PowerForecastProblem.goal.choices,[PowerForecastProblem.goal.answer],"『電気をうまく使う』を予測の仕事にする"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-goal"},
    {...scenario("予測時に使ってよい記録はどれですか？",PowerForecastProblem.features.choices,[PowerForecastProblem.features.answer],"時刻までに使える記録を決める"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-features"},
    {...scenario("予測のずれを何で確かめますか？",PowerForecastProblem.cost.choices,[PowerForecastProblem.cost.answer],"灯を増やす時間を考える"),operationTrial:"fpl-workshop-define-what-the-next-hours-power-forecast-must-answer-cost"},
+  ]},
+ 'workshop-keep-power-outages-missing-and-build-an-hourly-record':{region:'workshop',title:"消費記録を時刻でまとめ、欠けた時間を区別した",goal:"正しい単位と時刻を使い、欠測の偏りと一世帯資料の限界を確かめてください。",person:'lira',
+  endingAlt:"１分ずつの記録を一時間に束ね、抜けた場所に印をつける電力係",
+  intro:"一軒の公開電力記録を時刻でそろえます。８月には数字のない時間がまとまって残っていました。",
+  lesson:"時系列の前処理では、時刻と単位を合わせ、欠けた値を別に扱います。同じ場所の測定が多くても他の場所を代表するとは限らず、欠測が集中すると評価できる期間も偏ります。",
+  scenarios:[
+   {...scenario("１時間の値に直すとき、どうそろえますか？",PowerSeriesCleaned.parse.choices,[PowerSeriesCleaned.parse.answer],"１分ごとの記録を１時間ごとにまとめる"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-parse"},
+   {...scenario("月ごとの欠測をどう比較しますか？",PowerSeriesCleaned.distribution.choices,[PowerSeriesCleaned.distribution.answer],"欠けている測定の集まり方を確かめる"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-distribution"},
+   {...scenario("別の世帯にも当てはめられますか？",PowerSeriesCleaned.population.choices,[PowerSeriesCleaned.population.answer],"記録を別の家に使いたいと言われた"),operationTrial:"fpl-workshop-keep-power-outages-missing-and-build-an-hourly-record-population"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
