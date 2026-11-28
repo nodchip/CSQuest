@@ -1,3 +1,4 @@
+import {smokePressureLoop} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
 import {backtraceOrBallistic} from "./workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop.js";
 import {rigidLanternImpulse} from "./workshop-move-a-rigid-lantern-and-calculate-its-twist.js";
 import {valleyBoidSteering} from "./workshop-guide-a-flock-with-three-local-steering-rules.js";
@@ -11445,6 +11446,15 @@ export const newEntrances={
    {...scenario("右に流れた後のx=2に届く霧を、前の時刻のどの場所から求めますか？",backtraceOrBallistic.advect.choices,[backtraceOrBallistic.advect.answer],"格子で右向きの速度を一定とする"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-advect"},
    {...scenario("三つの現象に必要な模型を選びます。どのように使い分けますか？",backtraceOrBallistic.choose.choices,[backtraceOrBallistic.choose.answer],"同じ舞台で二つの現象を描く"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-choose"},
    {...scenario("二つの粒子と格子の方式を比べるとき、粒子に戻すものと、測るものは何ですか？",backtraceOrBallistic.hybrid.choices,[backtraceOrBallistic.hybrid.answer],"格子の速度と粒子の両方を使う水の模型"),operationTrial:"fpl-workshop-follow-a-smoke-grid-backward-and-compare-a-falling-water-drop-hybrid"},
+  ]},
+ 'workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell':{region:'workshop',title:"格子の流れを直し、舞台の煙を動かそう",goal:"煙を入れて流れを進め、圧力を使って各マスの出入りの差を減らします。",person:'lira',
+  endingAlt:"小さな模型の箱で、灯りに照らされた煙を格子に沿って観察する工房",
+  intro:"舞台模型の煙が、壁を抜けたり、一か所で不自然に膨らんだりします。源と風を変えて、計算の各段階を試します。",
+  lesson:"煙の模型では格子の面に速度を置き、マスの中央に煙の濃さを置きます。圧力投影ではマスの流入と流出を調べ、隣の圧力との差で速度を修正します。修正後の速度に沿って濃さを運びます。反復で得た圧力には近似誤差が残るため、出入りのずれも観察します。",
+  scenarios:[
+   {...scenario("煙を入れるボタンを試せます。格子の速度を圧力で直したとき、どの値で改善を見ますか？",smokePressureLoop.inspect.choices,[smokePressureLoop.inspect.answer],"舞台の霧を格子でモデルにする"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-inspect"},
+   {...scenario("二つのマスだけに絞ります。外壁を閉じたまま、中央の流れをいくつにしますか？",smokePressureLoop.project.choices,[smokePressureLoop.project.answer],"二つのマスの箱。外壁の流れは0、中央だけ右へ1流れる"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-project"},
+   {...scenario("煙の位置を前の状態から進める処理は、何をどの順に更新しますか？",smokePressureLoop.order.choices,[smokePressureLoop.order.answer],"一回の更新で使う操作"),operationTrial:"fpl-workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell-order"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
