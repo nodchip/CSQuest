@@ -767,7 +767,7 @@ AR-Assembly:学習成果:KA Core:8,AR,AR-Assembly,学習成果,KA Core,8,割込�
 AR-Assembly:学習成果:KA Core:9,AR,AR-Assembly,学習成果,KA Core,9,文字列・配列を扱うアセンブリプログラムを書く,ゲーム内の代替評価を検証済み,選択式で配列の読み出しと合計、境界検査付き文字列の終端探索を組み、空、途中終端、不足を含む8例の結果に対応づける。,coverage-ar-assembly.md,36,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:1,AR,AR-Heterogeneity,トピック,KA Core,1,SIMD・MIMD と GPU・TPU・NPU 等,検証済み,命令とデータの流れ、GPUのSIMTと分岐、TPUやNPUの積和の例、CPU内のMIMDとSIMD。,coverage-ar-heterogeneity.md,9,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:2,AR,AR-Heterogeneity,トピック,KA Core,2,異種メモリシステム,部分,104・455・873で共有、揮発性、一貫性の固定例を比較。実際の異種構成は未評価。,coverage-ar-heterogeneity.md,10,原典照合結果は監査記録参照・親子重複候補
-AR-Heterogeneity:トピック:KA Core:2a,AR,AR-Heterogeneity,トピック,KA Core,2a,異種メモリ：共有と分散,部分,873で CPU・GPU の別々の記録と論理的に共有する記録、コピーと移動を比較。一般の分散メモリ構成は未評価。,coverage-ar-heterogeneity.md,11,原典照合結果は監査記録参照
+AR-Heterogeneity:トピック:KA Core:2a,AR,AR-Heterogeneity,トピック,KA Core,2a,異種メモリ：共有と分散,検証済み,共有物理メモリ、分離した装置メモリと明示的コピー、統一アドレスとデータの居場所を比較する。,coverage-ar-heterogeneity.md,11,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:2b,AR,AR-Heterogeneity,トピック,KA Core,2b,異種メモリ：揮発性と不揮発性,部分,455 で保存と電源断の模型。異種メモリ構成は未評価。,coverage-ar-heterogeneity.md,12,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:2c,AR,AR-Heterogeneity,トピック,KA Core,2c,異種メモリ：一貫性プロトコル,部分,104 で写しの無効化。実プロトコルと異種構成は未評価。,coverage-ar-heterogeneity.md,13,原典照合結果は監査記録参照
 AR-Heterogeneity:トピック:KA Core:3,AR,AR-Heterogeneity,トピック,KA Core,3,領域特化アーキテクチャ,部分,875〜878で複数の固定模型を操作。実機と一般の設計は未評価。,coverage-ar-heterogeneity.md,14,原典照合結果は監査記録参照・親子重複候補
@@ -782,7 +782,7 @@ AR-Heterogeneity:トピック:KA Core:5a,AR,AR-Heterogeneity,トピック,KA Cor
 AR-Heterogeneity:トピック:KA Core:5b,AR,AR-Heterogeneity,トピック,KA Core,5b,性能と電力効率のための構成最適化,部分,880で時間・消費量ごとに学習し２構成を予測。架空の２構成・有限候補であり、一般の設計空間探索や実機の効率は未評価。,coverage-ar-heterogeneity.md,23,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:1,AR,AR-Heterogeneity,学習成果,KA Core,1,図を分析し SIMD と MIMD の違いを見つける,ゲーム内の代替評価を検証済み,制御からレーンと台への矢印をたどり、共通命令と独立命令を識別する。,coverage-ar-heterogeneity.md,29,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:2,AR,AR-Heterogeneity,学習成果,KA Core,2,マルチプロセッサ固有のメモリ管理と解決策を論じる,部分,104 の一貫性の例。一般の問題と自由な説明は未評価。,coverage-ar-heterogeneity.md,30,原典照合結果は監査記録参照
-AR-Heterogeneity:学習成果:KA Core:3,AR,AR-Heterogeneity,学習成果,KA Core,3,メモリ接続の違いと遅延・性能への影響を示す,部分,873で移動回数と仕事の順序を比較。各移動の遅延・接続帯域・実測や遠隔アクセスは未評価。,coverage-ar-heterogeneity.md,31,原典照合結果は監査記録参照
+AR-Heterogeneity:学習成果:KA Core:3,AR,AR-Heterogeneity,学習成果,KA Core,3,メモリ接続の違いと遅延・性能への影響を示す,ゲーム内の代替評価を検証済み,逐次読込みの接続ごとの待ちを比べ、実GPUで実行した配置と送受信の数を読み取り、再計測条件を選ぶ。,coverage-ar-heterogeneity.md,31,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:4,AR,AR-Heterogeneity,学習成果,KA Core,4,専用アクセラレータと汎用 CPU の使い分け,部分,163 の架空の費用・仕事量を比較。実測、転送の重なりや準備再利用は未評価。,coverage-ar-heterogeneity.md,32,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:5,AR,AR-Heterogeneity,学習成果,KA Core,5,ベクトルとスカラの設計原理の違いを列挙,ゲーム内の代替評価を検証済み,32ビットの入力で一つずつと四つずつを比べ、端の処理、データ並び、演算が独立する条件を選ぶ。,coverage-ar-heterogeneity.md,33,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:6,AR,AR-Heterogeneity,学習成果,KA Core,6,メモリ内処理の利点と欠点を列挙,部分,874で記憶の近傍での集計と外部転送量を比較し、費用・整合性・方式の違いを説明。一般の PIM 構成、実測や自由な説明は未評価。,coverage-ar-heterogeneity.md,34,原典照合結果は監査記録参照

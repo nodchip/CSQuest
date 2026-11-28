@@ -1,3 +1,4 @@
+import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
@@ -7418,6 +7419,16 @@ export const newEntrances={
    {...scenario("32ビットの数字を10,003個足すには、どう並べますか？",ordersToEachBench.width.choices,[ordersToEachBench.width.answer],"128ビットには32ビットが四つ入り、最後は三つ余ります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-width"},
    {...scenario("CPU、GPU、TPUなどにはどんな違いがありますか？",ordersToEachBench.engines.choices,[ordersToEachBench.engines.answer],"一つの装置にも、速く処理できる仕事の違う部分があります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-engines"},
    {...scenario("注文を違う計算台に振り分ける計画をどう確かめますか？",ordersToEachBench.compare.choices,[ordersToEachBench.compare.answer],"同じ数が出ることと、使うレーンや待ちも確かめます。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-compare"},
+  ]},
+ 'workshop-leave-intermediate-work-near-the-bench':{region:'workshop',title:"同じ仕事に必要な受け渡しが減りました",goal:"記憶と計算台の接続を調べ、途中の答えを置く場所を選ぼう。",person:'lira',
+  endingAlt:"離れた工房の作業台を結ぶ木の運搬路で、職人が必要な部品の箱だけを一度送り、途中の部品は手元の棚に置いている。",
+  intro:"三つの加工を続けるたび、途中の品を元の台に戻しています。次の加工をする台でそのまま使えるなら、どの受け渡しを省けるか確かめましょう。",
+  lesson:"異なる計算装置が一つの記憶を共有する構成と、それぞれの記憶を持つ構成があります。同じアドレスで扱える場合も、記憶の物理的な位置と接続で遅延や帯域が変わります。途中の値を利用する装置の近くに置くと、不要なやり取りを減らせる場合があります。",
+  scenarios:[
+   {...scenario("同じ名前で記憶を使えると、必ず一つの場所を共有していますか？",intermediateWorkNearBench.addresses.choices,[intermediateWorkNearBench.addresses.answer],"名前、物理的な位置、別の装置から使う方法を見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-addresses"},
+   {...scenario("三回の計算で、同じ結果のまま送受信を減らすにはどうしますか？",intermediateWorkNearBench.stay.choices,[intermediateWorkNearBench.stay.answer],"CPUへ途中の結果を渡す必要があるか考えます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-stay"},
+   {...scenario("一つずつ六回読む時、遠くに記憶を置くと何が変わりますか？",intermediateWorkNearBench.near.choices,[intermediateWorkNearBench.near.answer],"近い読込みと遠い読込みの費用を足します。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-near"},
+   {...scenario("別の工房の計算機でも、それぞれの接続をどう比べますか？",intermediateWorkNearBench.test.choices,[intermediateWorkNearBench.test.answer],"待つ時間と、一定の時間に送れる量を分けて見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-test"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

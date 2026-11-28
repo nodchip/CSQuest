@@ -1,3 +1,4 @@
+import {intermediateWorkNearBench} from "./workshop-leave-intermediate-work-near-the-bench.js";
 import {ordersToEachBench} from "./workshop-follow-the-orders-to-each-bench.js";
 import {wideAndNarrowNumberSlips} from "./workshop-compare-wide-and-narrow-number-slips.js";
 import {coresTheForgeCanFeed} from "./workshop-light-only-the-cores-the-forge-can-feed.js";
@@ -5368,6 +5369,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-leave-intermediate-work-near-the-bench-addresses":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"三つの記憶構成を調べる",success:"同じ場所を使う場合と、同じ名前で別の場所を使う場合を分けられました。",run:intermediateWorkNearBench.addresses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-leave-intermediate-work-near-the-bench-stay":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"実際のGPUで行った送受信を見る",success:"必要な受け渡しだけを残せました。",run:intermediateWorkNearBench.stay.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-leave-intermediate-work-near-the-bench-near":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"記憶の接続先ごとに待ちを比べる",success:"置く場所で待ち時間が変わると確認できました。",run:intermediateWorkNearBench.near.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-leave-intermediate-work-near-the-bench-test":{button:'workshop-leave-intermediate-work-near-the-bench-trial',label:"接続を比べる条件を選ぶ",success:"接続に応じた記録を取れるようになりました。",run:intermediateWorkNearBench.test.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-orders-to-each-bench-routes":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"制御と作業台の関係を確かめる",success:"同じ命令の配り方と、独立の命令列を区別できました。",run:ordersToEachBench.routes.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-orders-to-each-bench-width":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"ベクトル加算とスカラ加算を比べる",success:"同じ和を、四つずつと一つずつで確かめました。",run:ordersToEachBench.width.run,draw:drawNoticeLogicTable},
  "fpl-workshop-follow-the-orders-to-each-bench-engines":{button:'workshop-follow-the-orders-to-each-bench-trial',label:"三種類の計算機に合う仕事を調べる",success:"計算機の構成と得意な仕事の関係が分かりました。",run:ordersToEachBench.engines.run,draw:drawNoticeLogicTable},
