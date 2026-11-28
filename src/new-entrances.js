@@ -1,3 +1,4 @@
+import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
@@ -5558,6 +5559,16 @@ export const newEntrances={
    {...scenario("同じ日付と数、通貨を別の地域で表示するにはどうしますか？",workshopReadableStructureAndFormatsTrials.formats.choices,[workshopReadableStructureAndFormatsTrials.formats.answer],"値と表示の規則を分けます。"),operationTrial:"fpl-workshop-readable-structure-and-formats-formats"},
    {...scenario("別の速さと確認方法が必要な人にも、どうやって手順を渡しますか？",workshopReadableStructureAndFormatsTrials.pacing.choices,[workshopReadableStructureAndFormatsTrials.pacing.answer],"途中で止まり、前の説明を読めるようにします。"),operationTrial:"fpl-workshop-readable-structure-and-formats-pacing"},
    {...scenario("設計を使って、どのような状況で同じ仕事ができるか試します。どんな条件を変えますか？",workshopReadableStructureAndFormatsTrials.evaluation.choices,[workshopReadableStructureAndFormatsTrials.evaluation.answer],"地域、読み方、進む速さを変えます。"),operationTrial:"fpl-workshop-readable-structure-and-formats-evaluation"},
+  ]},
+ 'workshop-names-and-roles':{region:'workshop',title:"古い名前を調べ、役割が伝わる名前にする",goal:"名前の由来をたどり、誰が何をするか分かる言葉を選び、前の記録も使えるようにしよう。",person:'lira',
+  endingAlt:"工房の係が古い手引きを照合し、新しい役割の札を台帳の絵へ付ける。",
+  intro:"古い仕様に、今では別の名前が使われる役割が書かれています。何を表していたかを調べ、同じ働きを分かりやすく伝える名前を選んでください。",
+  lesson:"用語には歴史があります。技術での役割を知り、先に使われた言葉をそのまま繰り返す必要があるか考えます。包摂的な言語設計では、役割を正確に伝える名前を選び、関係する人と確かめながら、以前の記録との対応も示します。",
+  scenarios:[
+   {...scenario("古い三つの語を見ます。文化や歴史の由来と、技術上で使われた意味をどう調べますか？",workshopNamesAndRolesTrials.history.choices,[workshopNamesAndRolesTrials.history.answer],"文献での役割と、それ以前の言葉の由来を分けます。"),operationTrial:"fpl-workshop-names-and-roles-history"},
+   {...scenario("更新する側と写しを持つ側、機器に指示する側では、どんな名前を選びますか？",workshopNamesAndRolesTrials.names.choices,[workshopNamesAndRolesTrials.names.answer],"実際に行うことが名前から分かるようにします。"),operationTrial:"fpl-workshop-names-and-roles-names"},
+   {...scenario("昔の名前が保存されている記録も使います。どのように移行しますか？",workshopNamesAndRolesTrials.compatibility.choices,[workshopNamesAndRolesTrials.compatibility.answer],"古い名前を読んだ時と、新しい記録を書く時を分けます。"),operationTrial:"fpl-workshop-names-and-roles-compatibility"},
+   {...scenario("新しい名前を決めたら、どのような人や場面で試しますか？",workshopNamesAndRolesTrials.inclusive.choices,[workshopNamesAndRolesTrials.inclusive.answer],"関係する人、説明を翻訳する場合、以前の記録を考えます。"),operationTrial:"fpl-workshop-names-and-roles-inclusive"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

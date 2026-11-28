@@ -1,3 +1,4 @@
+import {workshopNamesAndRolesTrials} from "./workshop-names-and-roles.js";
 import {workshopReadableStructureAndFormatsTrials} from "./workshop-readable-structure-and-formats.js";
 import {workshopLanguagesAndReadingToolsTrials} from "./workshop-languages-and-reading-tools.js";
 import {workshopEnergyAcrossALanguageToolTrials} from "./workshop-energy-across-a-language-tool.js";
@@ -5199,6 +5200,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-names-and-roles-history":{button:'workshop-names-and-roles-trial',label:"用語の由来と技術の意味を照合する",success:"歴史を調べ、古い資料で指していた意味が分かりました。",run:workshopNamesAndRolesTrials.history.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-names-and-roles-names":{button:'workshop-names-and-roles-trial',label:"実際の役割が分かる名前を選ぶ",success:"二つの場面で違う役割を表せました。",run:workshopNamesAndRolesTrials.names.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-names-and-roles-compatibility":{button:'workshop-names-and-roles-trial',label:"前の記録と新しい名前を対応付ける",success:"役割を保って新しい名前に移せました。",run:workshopNamesAndRolesTrials.compatibility.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-names-and-roles-inclusive":{button:'workshop-names-and-roles-trial',label:"包摂的な名前を確認する試験を選ぶ",success:"新しい名前が使えるか調べる条件が分かりました。",run:workshopNamesAndRolesTrials.inclusive.run,draw:drawNoticeLogicTable},
  "fpl-workshop-readable-structure-and-formats-structure":{button:'workshop-readable-structure-and-formats-trial',label:"構文の範囲が伝わる方法を選ぶ",success:"入れ子の情報を受け取りやすくできました。",run:workshopReadableStructureAndFormatsTrials.structure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-readable-structure-and-formats-formats":{button:'workshop-readable-structure-and-formats-trial',label:"同じ値を地域に合う形で表示する",success:"表し方から誤って別の値に読まれないようにできました。",run:workshopReadableStructureAndFormatsTrials.formats.run,draw:drawNoticeLogicTable},
  "fpl-workshop-readable-structure-and-formats-pacing":{button:'workshop-readable-structure-and-formats-trial',label:"読み方や進む速さを選べるようにする",success:"自分の操作を確認しながら進める案にできました。",run:workshopReadableStructureAndFormatsTrials.pacing.run,draw:drawNoticeLogicTable},

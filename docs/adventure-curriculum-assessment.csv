@@ -2010,3 +2010,5 @@ FPL-SEP:トピック:Non-core:2,workshop-languages-and-reading-tools,検証済�
 FPL-SEP:トピック:Non-core:3a,workshop-readable-structure-and-formats,検証済み,字下げや区切り記号で表す範囲を、見える形と支援技術で伝える方法を選ぶ。,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,実装時の教材照合
 FPL-SEP:トピック:Non-core:3b,workshop-readable-structure-and-formats,検証済み,同じ日と数を二地域で表示し、月日、小数点、通貨単位と換算を区別する。,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,実装時の教材照合
 FPL-SEP:トピック:Non-core:3c,workshop-readable-structure-and-formats,検証済み,手順の負担、読む速さ、一貫した手掛かりの異なる状況に合う設計と試験を選ぶ。,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,実装時の教材照合
+FPL-SEP:トピック:Non-core:4,workshop-names-and-roles,検証済み,classと、古い接続仕様のmaster・slaveについて、一般の語の由来と技術で使われた意味を区別する。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合
+FPL-SEP:学習成果:Non-core:1,workshop-names-and-roles,検証済み,役割に合う名前を選ぶ。複数の利用者や言語で意味を確認し、以前の記録を同じ役割として読み取る。,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,実装時の教材照合

@@ -1436,3 +1436,5 @@ FPL-SEP:topic:non-core:2,workshop-languages-and-reading-tools,docs/workshop-lang
 FPL-SEP:topic:non-core:3.a,workshop-readable-structure-and-formats,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,docs/workshop-readable-structure-and-formats-audit.md
 FPL-SEP:topic:non-core:3.b,workshop-readable-structure-and-formats,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,docs/workshop-readable-structure-and-formats-audit.md
 FPL-SEP:topic:non-core:3.c,workshop-readable-structure-and-formats,docs/workshop-readable-structure-and-formats-audit.md,tests/workshop-readable-structure-and-formats.test.js,docs/workshop-readable-structure-and-formats-audit.md
+FPL-SEP:topic:non-core:4,workshop-names-and-roles,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,docs/workshop-names-and-roles-audit.md
+FPL-SEP:outcome:non-core:1,workshop-names-and-roles,docs/workshop-names-and-roles-audit.md,tests/workshop-names-and-roles.test.js,docs/workshop-names-and-roles-audit.md
