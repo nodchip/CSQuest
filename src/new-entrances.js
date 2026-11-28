@@ -1,3 +1,4 @@
+import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
 import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
 import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
 import {combineNoticeChannelsForGroups} from "./workshop-combine-live-and-recorded-notices-with-a-paper-copy.js";
@@ -12193,6 +12194,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("相談を受けたとき、だれが情報を扱い、どう返事をしますか？",moderateAndSignalInVirtualGathering.observe.choices,[moderateAndSignalInVirtualGathering.observe.answer],"広場を使う人からの相談"),operationTrial:"fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-observe"},
    {...scenario("仮想広場の合図を、見え方や接続の違う人にどう届けますか？",moderateAndSignalInVirtualGathering.review.choices,[moderateAndSignalInVirtualGathering.review.answer],"共有空間での案内"),operationTrial:"fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-review"},
+  ]},
+ 'workshop-test-a-conflicting-edit-in-a-shared-route-ledger':{region:'workshop',title:"二人が同時に道の台帳を書き換えたらどうなるか試そう",goal:"資料を見比べ、観察から判断できる範囲で次の行動を決めます。",person:'lira',
+  endingAlt:"工房の台帳は二つの門から変更できます。二人が同じ版を見たままそれぞれ書き換えた場合を確かめます。",
+  intro:"工房の台帳は二つの門から変更できます。二人が同じ版を見たままそれぞれ書き換えた場合を確かめます。",
+  lesson:"複数利用者のシステムでは、同時変更や接続の順序で他の人が見る情報が変わります。元にした版を確かめて衝突を検出し、提案、確認、公開を区別します。参加者が誰か、待たされる人や影響を受ける人が誰かを試験に含めます。",
+  scenarios:[
+   {...scenario("後から届いた案内を、そのまま上書きしてよいでしょうか？",compareMultiUserLedgerEffects.observe.choices,[compareMultiUserLedgerEffects.observe.answer],"第7版を見た二つの担当"),operationTrial:"fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-observe"},
+   {...scenario("利用者が複数いるので、どんな役割と試験を用意しますか？",compareMultiUserLedgerEffects.review.choices,[compareMultiUserLedgerEffects.review.answer],"台帳に関わる役割"),operationTrial:"fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

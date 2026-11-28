@@ -2139,7 +2139,7 @@ HCI-User:トピック:KA Core:5d,HCI,HCI-User,トピック,KA Core,5d,社会的�
 HCI-User:トピック:KA Core:5e,HCI,HCI-User,トピック,KA Core,5e,オンライン協働,検証済み,共通版を基準に衝突を整理し、関係者が内容を確かめる案を選ぶ,coverage-hci-user.md,41,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5f,HCI,HCI-User,トピック,KA Core,5f,社会的調整とオンライン共同体,検証済み,共同体の規則と相談対応の手続を選択,coverage-hci-user.md,42,原典照合結果は監査記録参照
 HCI-User:トピック:KA Core:5g,HCI,HCI-User,トピック,KA Core,5g,アバター・キャラクター・仮想世界,検証済み,アバターの合図・文字・記録と受け手の条件を比較,coverage-hci-user.md,43,原典照合結果は監査記録参照
-HCI-User:トピック:Non-core:6,HCI,HCI-User,トピック,Non-core,6,複数利用者システム,部分,288で２画面と共有台帳の版・競合を扱う固定例。一般のシステム設計や実利用は未評価。,coverage-hci-user.md,44,原典照合結果は監査記録参照
+HCI-User:トピック:Non-core:6,HCI,HCI-User,トピック,Non-core,6,複数利用者システム,検証済み,同じ版からの２人の更新、表示、版管理、権限を選ぶ,coverage-hci-user.md,44,原典照合結果は監査記録参照
 HCI-User:学習成果:CS Core:1,HCI,HCI-User,学習成果,CS Core,1,プロジェクトに統合した利用者中心設計,ゲーム内の代替評価を検証済み,利用場面・試作・評価・修正・再確認を工程全体へ入れ、根拠を記録する手順を選ぶ,coverage-hci-user.md,50,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:2,HCI,HCI-User,学習成果,KA Core,2,利用者と設計者のニーズを比較,ゲーム内の代替評価を検証済み,旅人の情報利用、設計・維持担当の更新の負担と誤りを比べ、両方を試せる案を選ぶ,coverage-hci-user.md,51,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:3,HCI,HCI-User,学習成果,KA Core,3,代表的な利用者と他の影響を受ける人を特定,ゲーム内の代替評価を検証済み,配達人、門番、近隣住民それぞれから必要な根拠を選択,coverage-hci-user.md,52,原典照合結果は監査記録参照
@@ -2149,7 +2149,7 @@ HCI-User:学習成果:KA Core:6,HCI,HCI-User,学習成果,KA Core,6,ニーズ分
 HCI-User:学習成果:KA Core:7,HCI,HCI-User,学習成果,KA Core,7,異なる利用者集団向けに既存案を再設計,ゲーム内の代替評価を検証済み,地図の判断と札の操作を変更し、２条件ずつ試す計画を選ぶ,coverage-hci-user.md,56,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:8,HCI,HCI-User,学習成果,KA Core,8,ニーズ発見の方法を比較,ゲーム内の代替評価を検証済み,理由、現場、割合を調べる方法を比較し、複数の根拠を使う案を選ぶ,coverage-hci-user.md,57,原典照合結果は監査記録参照
 HCI-User:学習成果:KA Core:9,HCI,HCI-User,学習成果,KA Core,9,低技術・非技術の要素の有用性を考察,ゲーム内の代替評価を検証済み,紙の可用性、更新の人手、口頭の確認を比較,coverage-hci-user.md,58,原典照合結果は監査記録参照
-HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,部分,188で旅人と維持担当の事情を確認。実際の複数利用者システムは未評価。,coverage-hci-user.md,59,原典照合結果は監査記録参照
+HCI-User:学習成果:Non-core:10,HCI,HCI-User,学習成果,Non-core,10,複数利用者の状況で設計する影響,ゲーム内の代替評価を検証済み,上書きと責任・閲覧者への影響、並行試験を判断,coverage-hci-user.md,59,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:1,MSF,MSF-Calculus,トピック,KA Core,1,数列・級数・極限,検証済み,二つの数列、数列と関数の極限、部分和の収束と発散、比の極限を操作で比較。,coverage-msf-calculus.md,9,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:2,MSF,MSF-Calculus,トピック,KA Core,2,一変数の導関数、計算規則と応用,検証済み,差商から導関数を作り、両側の極限、和・積・商・連鎖律と三角・指数・対数、速度と加速度を比較。,coverage-msf-calculus.md,10,原典照合結果は監査記録参照
 MSF-Calculus:トピック:KA Core:3,MSF,MSF-Calculus,トピック,KA Core,3,一変数の積分,検証済み,分割の和、原始関数、基本定理、置換・部分積分、道のりと変位、密度の積分を固定例で扱う。,coverage-msf-calculus.md,11,原典照合結果は監査記録参照

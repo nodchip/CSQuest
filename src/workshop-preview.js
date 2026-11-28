@@ -1,3 +1,4 @@
+import {compareMultiUserLedgerEffects} from "./workshop-test-a-conflicting-edit-in-a-shared-route-ledger.js";
 import {moderateAndSignalInVirtualGathering} from "./workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures.js";
 import {relayGraphAndSharedUpdates} from "./workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages.js";
 import {combineNoticeChannelsForGroups} from "./workshop-combine-live-and-recorded-notices-with-a-paper-copy.js";
@@ -5849,6 +5850,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-observe":{button:'workshop-test-a-conflicting-edit-in-a-shared-route-ledger-trial',label:"この判断を試す",success:"同時利用では更新者が見た版を確かめると、変更の上書きを検出できます。どちらが正しいかは現地の確認が必要です。",run:compareMultiUserLedgerEffects.observe.run,reference:compareMultiUserLedgerEffects.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-a-conflicting-edit-in-a-shared-route-ledger-review":{button:'workshop-test-a-conflicting-edit-in-a-shared-route-ledger-trial',label:"この判断を試す",success:"複数利用者のシステムでは、操作の順序、権限、公開前の案内の見え方が別の人の行動に影響します。",run:compareMultiUserLedgerEffects.review.run,reference:compareMultiUserLedgerEffects.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-observe":{button:'workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-trial',label:"この判断を試す",success:"オンライン共同体では相談の入口、情報へのアクセス、確認と見直しを運営の手順に含めます。",run:moderateAndSignalInVirtualGathering.observe.run,reference:moderateAndSignalInVirtualGathering.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-review":{button:'workshop-coordinate-a-shared-gathering-with-text-and-avatar-gestures-trial',label:"この判断を試す",success:"アバターは方向や存在を知らせられます。見える範囲やタイミングが違う人には文字や記録なども必要です。",run:moderateAndSignalInVirtualGathering.review.run,reference:moderateAndSignalInVirtualGathering.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-observe":{button:'workshop-find-a-relay-gap-and-coordinate-edits-from-two-villages-trial',label:"この判断を試す",success:"中央は取り除くと連結成分が増える関節点です。東と西を結ぶと中央停止時も東・西・山の経路があります。",run:relayGraphAndSharedUpdates.observe.run,reference:relayGraphAndSharedUpdates.observe.reference,draw:drawNoticeLogicTable},
