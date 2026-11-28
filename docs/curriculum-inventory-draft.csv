@@ -3816,4 +3816,4 @@ SPD-Web:学習成果:KA Core:2,SPD,SPD-Web,学習成果,KA Core,2,ホスティ�
 SPD-Web:学習成果:KA Core:3,SPD,SPD-Web,学習成果,KA Core,3,Web と汎用プログラミングの比較,ゲーム内の代替評価を検証済み,代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。,coverage-spd-web.md,35,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:4,SPD,SPD-Web,学習成果,KA Core,4,SaaS と従来製品の比較,ゲーム内の代替評価を検証済み,共有、回線断、更新、費用と持出しの前提を確認し、各条件に合う方式を選ぶ,coverage-spd-web.md,36,原典照合結果は監査記録参照
 SPD-Web:学習成果:KA Core:5,SPD,SPD-Web,学習成果,KA Core,5,Web 標準が開発に与える影響,ゲーム内の代替評価を検証済み,ブラウザーや支援技術が標準の要素から得る役割と操作を確認し、実装・試験の違いを判断,coverage-spd-web.md,37,原典照合結果は監査記録参照
-SPD-Web:学習成果:KA Core:6,SPD,SPD-Web,学習成果,KA Core,6,Web アプリを標準に照らし評価,未照合,実アプリへの評価・適合は未確認。,coverage-spd-web.md,38,原典照合結果は監査記録参照
+SPD-Web:学習成果:KA Core:6,SPD,SPD-Web,学習成果,KA Core,6,Web アプリを標準に照らし評価,ゲーム内の代替評価を検証済み,ブラウザー上の見本で文字の対比、キーボードの操作と見分けやすい名前を点検し、検査の範囲と改善を選択,coverage-spd-web.md,38,原典照合結果は監査記録参照

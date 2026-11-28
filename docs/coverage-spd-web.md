@@ -35,7 +35,7 @@
 | 3 | KA Core | Web と汎用プログラミングの比較 | ゲーム内の代替評価を検証済み | 代替評価。端末内の合計と遠隔の予約について、入力、応答、接続がない場合の扱いを比較する。自由な比較は評価外。 |
 | 4 | KA Core | SaaS と従来製品の比較 | ゲーム内の代替評価を検証済み | 共有、回線断、更新、費用と持出しの前提を確認し、各条件に合う方式を選ぶ |
 | 5 | KA Core | Web 標準が開発に与える影響 | ゲーム内の代替評価を検証済み | ブラウザーや支援技術が標準の要素から得る役割と操作を確認し、実装・試験の違いを判断 |
-| 6 | KA Core | Web アプリを標準に照らし評価 | 未照合 | 実アプリへの評価・適合は未確認。 |
+| 6 | KA Core | Web アプリを標準に照らし評価 | ゲーム内の代替評価を検証済み | ブラウザー上の見本で文字の対比、キーボードの操作と見分けやすい名前を点検し、検査の範囲と改善を選択 |
 
 803・804・805は画面と受付、状態、認証の模型で、実ネットワーク・サーバー・本人認証を再現しない。対象の前提と検査は[既存調査](spd-web.md)および `tests/web-three-tier.test.js`、`tests/web-session.test.js`、`tests/session-fixation.test.js` を参照。
 
@@ -58,3 +58,5 @@
 操作、検証、評価の範囲は[離れた窓口でも同じ台帳を使うか、各窓口に道具を置くか考えよう](workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool-audit.md)を参照。
 
 操作、検証、評価の範囲は[形が似た見出しやボタンを、読み上げとキーボードでも使えるようにしよう](workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-audit.md)を参照。
+
+操作、検証、評価の範囲は[港の案内の文字、操作の名前、キーボードでの動きを点検しよう](workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-audit.md)を参照。

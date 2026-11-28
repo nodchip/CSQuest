@@ -1,3 +1,4 @@
+import {webStandardsNoticeReview} from "./workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names.js";
 import {webStandardsAndDocumentMeaning} from "./workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice.js";
 import {saasAndLocalSoftware} from "./workshop-choose-between-a-shared-software-service-and-an-installed-counter-tool.js";
 import {componentAndTimetableApi} from "./workshop-reuse-a-web-component-with-two-timetable-api-responses.js";
@@ -14503,6 +14504,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ大きさに見える二つの文字を、本当の見出しとして使うにはどうしますか？",webStandardsAndDocumentMeaning.observe.choices,[webStandardsAndDocumentMeaning.observe.answer],"画面の形と文書"),operationTrial:"fpl-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-observe"},
    {...scenario("詳しい時刻を開く動きは、どの方法で確かめますか？",webStandardsAndDocumentMeaning.review.choices,[webStandardsAndDocumentMeaning.review.answer],"標準の操作を確かめる"),operationTrial:"fpl-workshop-choose-a-semantic-document-structure-and-a-native-control-for-a-notice-review"},
+  ]},
+ 'workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names':{region:'workshop',title:"港の案内の文字、操作の名前、キーボードでの動きを点検しよう",goal:"実際の点検の結果を読み、確認できた基準と未確認の範囲を記録します。",person:'lira',
+  endingAlt:"港の案内を、標準の一部に照らして点検します。普通の大きさの文字と背景の対比を測り、名前が分かるボタンをキーボードでも試します。",
+  intro:"港の案内を、標準の一部に照らして点検します。普通の大きさの文字と背景の対比を測り、名前が分かるボタンをキーボードでも試します。",
+  lesson:"Web 標準に照らした点検では、例えば文字の対比、キーボード、操作の名前や状態を別々に確認します。基準と結果、対象範囲と未確認の点を記録します。",
+  scenarios:[
+   {...scenario("普通の文字を白い背景に置く見本のうち、WCAG 2.2 AAの文字の対比4.5:1を満たすのはどれですか？",webStandardsNoticeReview.observe.choices,[webStandardsNoticeReview.observe.answer],"文字の対比の点検"),operationTrial:"fpl-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-observe"},
+   {...scenario("見本のボタンと、変わった案内を操作できました。どのように報告しますか？",webStandardsNoticeReview.review.choices,[webStandardsNoticeReview.review.answer],"見本を操作して確かめる範囲"),operationTrial:"fpl-workshop-review-a-web-notice-for-text-contrast-keyboard-focus-and-control-names-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
