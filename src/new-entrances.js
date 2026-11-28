@@ -1,3 +1,4 @@
+import {prioritizeEarlyRequirementRiskReduction} from "./workshop-schedule-early-tests-for-the-riskiest-route-requirements.js";
 import {functionalAndQualityFerryRequirements} from "./workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets.js";
 import {elicitFerryRequirementsFromSources} from "./workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers.js";
 import {checkReservationRequirementProperties} from "./workshop-check-whether-reservation-requirements-are-consistent-and-testable.js";
@@ -12906,6 +12907,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの約束で、機能と品質の条件はどれですか？",functionalAndQualityFerryRequirements.observe.choices,[functionalAndQualityFerryRequirements.observe.answer],"受付の三つの約束"),operationTrial:"fpl-workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets-observe"},
    {...scenario("試験のどの結果が約束を満たし、どれを直しますか？",functionalAndQualityFerryRequirements.review.choices,[functionalAndQualityFerryRequirements.review.answer],"どの条件で合格とするか"),operationTrial:"fpl-workshop-distinguish-a-ferry-reservation-feature-from-its-quality-targets-review"},
+  ]},
+ 'workshop-schedule-early-tests-for-the-riskiest-route-requirements':{region:'workshop',title:"失敗したときの影響が大きい条件を、早めに試そう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"工房は祭りの道を案内します。作る順番には依存があります。危ない案内や、必要以上に情報が残ることを早く確かめます。",
+  intro:"工房は祭りの道を案内します。作る順番には依存があります。危ない案内や、必要以上に情報が残ることを早く確かめます。",
+  lesson:"要件を決めるとき、失敗の条件、影響を受ける人、影響の大きさと不確かさを考えます。依存する作業を先に行い、大きな不確かさを小さな試験で減らします。残る影響の対応と確認を担当に結びつけます。",
+  scenarios:[
+   {...scenario("依存を守りながら、危険な案内を早く確かめるにはどの順番で作業しますか？",prioritizeEarlyRequirementRiskReduction.observe.choices,[prioritizeEarlyRequirementRiskReduction.observe.answer],"予定している作業"),operationTrial:"fpl-workshop-schedule-early-tests-for-the-riskiest-route-requirements-observe"},
+   {...scenario("予想外の記録や通知の影響をどう見つけ、誰が確かめますか？",prioritizeEarlyRequirementRiskReduction.review.choices,[prioritizeEarlyRequirementRiskReduction.review.answer],"別の危うさと扱い方"),operationTrial:"fpl-workshop-schedule-early-tests-for-the-riskiest-route-requirements-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
