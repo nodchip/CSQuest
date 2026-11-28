@@ -1,3 +1,4 @@
+import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
@@ -5623,6 +5624,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-roles":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"「渡した」と「受け取った」では、文頭の人の役割が異なります。品、受け渡し元、受け渡し先を別欄に記録します。",run:CourierExtractionModel.roles.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-statuses":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"否定と予定は別の状態で残します。根拠になった箇所を残して、あとで伝言を見直せるようにします。",run:CourierExtractionModel.statuses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-extract-who-carried-what-and-whether-it-arrived-uncertain":{button:'workshop-extract-who-carried-what-and-whether-it-arrived-trial',label:"この判断を試す",success:"文脈で候補は絞れても、配達者が明示されていません。欄を未確定にすれば、確認後に記録を更新できます。",run:CourierExtractionModel.uncertain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-weights":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"TF はその掲示の回数、IDF は全体から語の珍しさを測る値です。ここでは TF×ln(全枚数 / 語を含む枚数) を使います。",run:NoticeRetrievalModel.weights.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-cosine":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"コサイン類似度は内積を二つの長さの積で割ります。B は 3/√10、C は 1/√2 です。",run:NoticeRetrievalModel.cosine.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-quality":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"適合率は出した枚数のうち正解だった割合、再現率は正解の全枚数のうち見つけた割合です。",run:NoticeRetrievalModel.quality.run,draw:drawNoticeLogicTable},

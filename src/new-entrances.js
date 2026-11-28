@@ -1,3 +1,4 @@
+import {CourierExtractionModel} from "./workshop-extract-who-carried-what-and-whether-it-arrived.js";
 import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
@@ -10015,6 +10016,15 @@ export const newEntrances={
    {...scenario("掲示 A の語の重みはどうなりますか？",NoticeRetrievalModel.weights.choices,[NoticeRetrievalModel.weights.answer],"同じ四枚の知らせから語の重みを作る"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-weights"},
    {...scenario("検索語に近い方向の掲示はどれですか？",NoticeRetrievalModel.cosine.choices,[NoticeRetrievalModel.cosine.answer],"二つの語の重みを方向で比べる"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-cosine"},
    {...scenario("二つの検索方法の適合率と再現率はいくつですか？",NoticeRetrievalModel.quality.choices,[NoticeRetrievalModel.quality.answer],"評判でなく正解表で検索を比べる"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-quality"},
+  ]},
+ 'workshop-extract-who-carried-what-and-whether-it-arrived':{region:'workshop',title:"伝言から品と受け渡しの状況を読み取った",goal:"品と人の役割を記録し、出来事の状態と根拠になる言葉を整理してください。",person:'lira',
+  endingAlt:"配達伝言を見ながら、到着、未着と予定を別欄に書き分ける書庫の記録係",
+  intro:"届け先の記録を早く調べられるよう、自由な書き方の伝言を一覧にします。書庫の係は、確かめた事実だけを完了の欄に入れたいそうです。",
+  lesson:"情報抽出では文から人、場所、品、出来事などを選び、一定の欄に記録します。完了、否定、予定、判断保留を区別し、後から元の表現を確かめられると修正できます。",
+  scenarios:[
+   {...scenario("三つの伝言を受け渡しの表にどう書きますか？",CourierExtractionModel.roles.choices,[CourierExtractionModel.roles.answer],"荷物を動かした記録"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-roles"},
+   {...scenario("どの品を配達済みにしますか？",CourierExtractionModel.statuses.choices,[CourierExtractionModel.statuses.answer],"配達済みの記録を取り出す"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-statuses"},
+   {...scenario("配達者の欄には何を入れますか？",CourierExtractionModel.uncertain.choices,[CourierExtractionModel.uncertain.answer],"主語が二通りに読める伝言"),operationTrial:"fpl-workshop-extract-who-carried-what-and-whether-it-arrived-uncertain"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
