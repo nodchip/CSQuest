@@ -1,3 +1,4 @@
+import {testDrivenManifestTotal} from "./workshop-add-a-failing-empty-manifest-test-before-fixing-a-total.js";
 import {leastPrivilegeAndPsychologicalAcceptability} from "./workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use.js";
 import {measureFerryNoticeDesignQualityTradeoffs} from "./workshop-measure-the-speed-and-outage-tradeoffs-of-two-ferry-notice-designs.js";
 import {traceRequirementsToFerryDesignAndTests} from "./workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests.js";
@@ -13113,6 +13114,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの役割にどこまでアクセスを認めますか？",leastPrivilegeAndPsychologicalAcceptability.observe.choices,[leastPrivilegeAndPsychologicalAcceptability.observe.answer],"役割と操作を比べる"),operationTrial:"fpl-workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use-observe"},
    {...scenario("安全な状態から使う人が無理なく戻るには、どんな案内や手順を試しますか？",leastPrivilegeAndPsychologicalAcceptability.review.choices,[leastPrivilegeAndPsychologicalAcceptability.review.answer],"本人が困ったときの流れ"),operationTrial:"fpl-workshop-restore-service-with-least-access-and-a-recovery-flow-people-can-use-review"},
+  ]},
+ 'workshop-add-a-failing-empty-manifest-test-before-fixing-a-total':{region:'workshop',title:"空の荷物表の試験を先に作り、合計を直してから整理しよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房の合計の道具は、荷物が二つあれば重さを足せました。荷物が無い場合も動くことを、先に試験で決めます。",
+  intro:"工房の合計の道具は、荷物が二つあれば重さを足せました。荷物が無い場合も動くことを、先に試験で決めます。",
+  lesson:"テスト駆動開発では、期待する動作の試験を先に作り、失敗が狙った理由で起きることを確かめます。必要な実装を加え、通った試験を使って意味を保ちながら整理し、境界や通常の動作を再試験します。",
+  scenarios:[
+   {...scenario("空の荷物表で、新しい動作をどのような順番で作りますか？",testDrivenManifestTotal.observe.choices,[testDrivenManifestTotal.observe.answer],"試験を先に決めるとき"),operationTrial:"fpl-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-observe"},
+   {...scenario("二つの試験が通ったあと、処理を整理したことをどう確かめますか？",testDrivenManifestTotal.review.choices,[testDrivenManifestTotal.review.answer],"同じ試験を実際に走らせた記録"),operationTrial:"fpl-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

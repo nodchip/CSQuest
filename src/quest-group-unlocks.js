@@ -135,7 +135,8 @@ const chains={
   ['curriculum-se-teamwork'],
   ['curriculum-se-tools'],
   ['curriculum-se-requirements'],
-  ['curriculum-se-design']
+  ['curriculum-se-design'],
+  ['curriculum-se-construction']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
