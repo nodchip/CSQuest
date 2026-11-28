@@ -1,3 +1,4 @@
+import {timetableBookingMicroservices} from "./workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation.js";
 import {webDataResidencyAndDeletion} from "./workshop-trace-data-residency-access-and-deletion-through-web-service-copies.js";
 import {harborCloudScaleAndCost} from "./workshop-estimate-hosting-capacity-bottlenecks-and-cost-for-a-ferry-rush.js";
 import {harborWebRequirements} from "./workshop-turn-online-and-offline-traveler-needs-into-testable-web-requirements.js";
@@ -14548,6 +14549,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("『主な保管庫は港にある』と分かったとき、他に何を調べますか？",webDataResidencyAndDeletion.observe.choices,[webDataResidencyAndDeletion.observe.answer],"同じ情報が現れる場所"),operationTrial:"fpl-workshop-trace-data-residency-access-and-deletion-through-web-service-copies-observe"},
    {...scenario("保存期限になった記録が、復元した写しにだけ残っています。どうしますか？",webDataResidencyAndDeletion.review.choices,[webDataResidencyAndDeletion.review.answer],"利用できることと削除"),operationTrial:"fpl-workshop-trace-data-residency-access-and-deletion-through-web-service-copies-review"},
+  ]},
+ 'workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation':{region:'workshop',title:"時刻と予約を別々に動かし、一方が止まっても時刻を見られるようにしよう",goal:"分ける仕事、同じ入口で受ける問い合わせ、止まったときの表示を選びます。",person:'lira',
+  endingAlt:"港は時刻の案内と、空席の予約を別の係へ任せます。旅人は同じ入口から使い、予約が止まったときも時刻は読めるようにします。",
+  intro:"港は時刻の案内と、空席の予約を別の係へ任せます。旅人は同じ入口から使い、予約が止まったときも時刻は読めるようにします。",
+  lesson:"マイクロサービスは仕事の境界を分け、各サービスを別に変更・運用できる構成です。どの仕事が他に依存するかを確かめ、画面も一部だけが使えないときの状態を伝えます。",
+  scenarios:[
+   {...scenario("予約を受け付けられなくても時刻を読むには、どの構成ですか？",timetableBookingMicroservices.observe.choices,[timetableBookingMicroservices.observe.answer],"役割と呼出し"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-observe"},
+   {...scenario("予約側が止まった実験結果と、二つの画面部品を組み合わせる案をどう判断しますか？",timetableBookingMicroservices.review.choices,[timetableBookingMicroservices.review.answer],"実際のHTTPと画面の約束"),operationTrial:"fpl-workshop-compose-independent-timetable-and-booking-services-and-check-failure-isolation-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
