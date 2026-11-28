@@ -1,3 +1,4 @@
+import {selectFabricationMethod} from "./workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming.js";
 import {tokenTrayPrototypePlan} from "./workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time.js";
 import {cadInstancesAndAffinePlacement} from "./workshop-rotate-and-place-an-instance-without-copying-its-cad-shape.js";
 import {tokenTrayCadSolid} from "./workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package.js";
@@ -11894,6 +11895,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("十個を作る前に、どんな形で何を試しますか？",tokenTrayPrototypePlan.prototype.choices,[tokenTrayPrototypePlan.prototype.answer],"名札用の小物を入れる台を十個作る前に試作する"),operationTrial:"fpl-workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time-prototype"},
    {...scenario("最初の材料費と時間は、試作後の例でどれだけ変わりましたか？",tokenTrayPrototypePlan.compare.choices,[tokenTrayPrototypePlan.compare.answer],"工房の試作記録の例。材料は１gあたり５円として比較する"),operationTrial:"fpl-workshop-plan-a-token-tray-prototype-and-reconcile-its-cost-and-time-compare"},
+  ]},
+ 'workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming':{region:'workshop',title:"層で作る、削る、型に沿わせる方法を使い分けよう",goal:"それぞれの形に合う製作方法を選び、うまく作れない場所を先に見つけます。",person:'lira',
+  endingAlt:"層のある飾り台、削った溝のある台、型に沿う透明な覆いを並べる工房",
+  intro:"工房は飾り台と溝の台、薄い覆いを頼まれました。材料の変わり方と、できる形が違う三つの作り方を試します。",
+  lesson:"積層造形は材料を加え、切削は不要な部分を取り除き、成形は材料を型に沿わせます。積層では層向きと支え、切削では工具が届く範囲、型では材料の伸びと外し方が制約になります。形と量、精度と材料を合わせて、作り方を選びます。",
+  scenarios:[
+   {...scenario("通路のある複雑な飾り台を、層で作る場合に何を確かめますか？",selectFabricationMethod.additive.choices,[selectFabricationMethod.additive.answer],"複雑な飾り台を一個作る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-additive"},
+   {...scenario("木を削るとき、丸い工具と溝の内側の角をどう扱いますか？",selectFabricationMethod.cut.choices,[selectFabricationMethod.cut.answer],"平らな木の塊から溝つきの台を削る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-cut"},
+   {...scenario("薄い覆いを型に沿わせるとき、厚みや外し方で気を付けることは？",selectFabricationMethod.forming.choices,[selectFabricationMethod.forming.answer],"展示の薄い透明な覆いを何枚か作る"),operationTrial:"fpl-workshop-choose-which-shapes-to-build-by-layering-cutting-or-forming-forming"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
