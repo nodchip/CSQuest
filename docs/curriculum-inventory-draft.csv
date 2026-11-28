@@ -1656,10 +1656,10 @@ GIT-Fundamentals:学習成果:CS Core:12,GIT,GIT-Fundamentals,学習成果,CS Co
 GIT-Fundamentals:学習成果:KA Core:13,GIT,GIT-Fundamentals,学習成果,KA Core,13,色覚特性に対応する UI と代替案の設計,ゲーム内の代替評価を検証済み,代替評価。形と文字を選び、色を消した見本で二つの状態を区別できることを確かめる。自由な設計と実利用者による評価は範囲外。,coverage-git-fundamentals.md,60,原典照合結果は監査記録参照
 GIT-Fundamentals:学習成果:KA Core:14,GIT,GIT-Fundamentals,学習成果,KA Core,14,グラフィックスライブラリによる GUI の構築,ゲーム内の代替評価を検証済み,代替評価。部品と処理順を選び、ボタンで動く Canvas 2D の案内板と連動する文字表示を組み立てる。自由なコードの記述は評価外。,coverage-git-fundamentals.md,61,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1,GIT,GIT-Image,トピック,KA Core,1,形態学的操作,部分,139・140・144・232などの固定例を参照。一般の画像・構造要素や実際の輪郭推定は未評価。,coverage-git-image.md,9,原典照合結果は監査記録参照・親子重複候補
-GIT-Image:トピック:KA Core:1a,GIT,GIT-Image,トピック,KA Core,1a,連結成分,部分,144で４・８近傍を比較。一般の画像は未評価。,coverage-git-image.md,10,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:1a,GIT,GIT-Image,トピック,KA Core,1a,連結成分,検証済み,４近傍と８近傍の探索、未訪問画素、角の接触を照合する,coverage-git-image.md,10,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1b,GIT,GIT-Image,トピック,KA Core,1b,膨張,部分,139・140・728で十字近傍の固定例。一般の構造要素は未評価。,coverage-git-image.md,11,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:1c,GIT,GIT-Image,トピック,KA Core,1c,収縮,部分,139・140・728で十字近傍の固定例。一般の構造要素は未評価。,coverage-git-image.md,12,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:1d,GIT,GIT-Image,トピック,KA Core,1d,面積・周長・重心など,部分,232で画素数・外接矩形、画素の辺を数える周囲と重心を比較。一般の領域や実際の輪郭推定は未評価。,coverage-git-image.md,13,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:1d,GIT,GIT-Image,トピック,KA Core,1d,面積・周長・重心など,検証済み,画素集合の面積・外周・重心を同じ座標と辺の定義で計算する,coverage-git-image.md,13,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:2,GIT,GIT-Image,トピック,KA Core,2,色ヒストグラム,部分,724で灰色値の画素数と伸張、４画素の RGB 各成分の画素数を操作。一般の画像は未評価。,coverage-git-image.md,14,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:2a,GIT,GIT-Image,トピック,KA Core,2a,色ヒストグラムの表現,部分,724で灰色値と、３値の RGB 各成分の画素数を表示。一般の区間、色成分の同時分布や実画像は未評価。,coverage-git-image.md,15,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:2b,GIT,GIT-Image,トピック,KA Core,2b,正規化によるコントラスト強調,部分,724で最小・最大を使う線形な伸張とノイズ・一色の例。カラー、外れ値、実画像は未評価。,coverage-git-image.md,16,原典照合結果は監査記録参照

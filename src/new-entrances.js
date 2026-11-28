@@ -1,3 +1,4 @@
+import {clothRegionMetrics} from "./workshop-label-the-patches-of-a-cloth-and-measure-their-shapes.js";
 import {archiveNaturalLanguageDialog} from "./workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result.js";
 import {eyeTrackingAndArGlasses} from "./workshop-keep-gaze-control-and-augmented-reality-labels-clear-when-tracking-changes.js";
 import {brainSignalAndIntent} from "./workshop-choose-how-to-interpret-and-confirm-a-brain-interface-signal.js";
@@ -11719,6 +11720,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("話から目的と本は決まりますか。候補が複数ならどう案内しますか？",archiveNaturalLanguageDialog.intent.choices,[archiveNaturalLanguageDialog.intent.answer],"書庫で二人が普通のことばで頼みます"),operationTrial:"fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-intent"},
    {...scenario("五つの例で、目的だけ、必要な値だけ、両方が正しい割合を比べます。",archiveNaturalLanguageDialog.score.choices,[archiveNaturalLanguageDialog.score.answer],"五つの固定の発話を評価する"),operationTrial:"fpl-workshop-clarify-what-a-visitor-means-and-check-the-whole-dialogue-result-score"},
+  ]},
+ 'workshop-label-the-patches-of-a-cloth-and-measure-their-shapes':{region:'workshop',title:"布の模様をつながりで分け、形の大きさを調べよう",goal:"近い点をたどって模様を分け、面積、外周、重心を計算します。",person:'lira',
+  endingAlt:"布の上の四角と斜めに触れる点を、画素の表で調べる工房",
+  intro:"布の細かい模様を図に写しました。どこからどこまでを同じ模様と見なすかで、数や大きさが変わります。",
+  lesson:"連結成分は近傍の規則でたどれる画素の集まりです。斜めを近隣に入れるかで、角が触れる図形の成分数が変わります。この例の面積は画素数、外周は空白と接する画素の辺の数、重心は対象画素の中心座標の平均で求めます。",
+  scenarios:[
+   {...scenario("上下左右だけの場合と、斜めもつなぐ場合で、模様の数はどう変わりますか？",clothRegionMetrics.components.choices,[clothRegionMetrics.components.answer],"白い糸で縫った点。左上から右へx、下へy、最初の画素は（0,0）"),operationTrial:"fpl-workshop-label-the-patches-of-a-cloth-and-measure-their-shapes-components"},
+   {...scenario("四角だけと右下の点まで合わせた模様で、面積、外周、重心を比べてください。",clothRegionMetrics.features.choices,[clothRegionMetrics.features.answer],"方形と右下の点の面積、周長、重心を調べる"),operationTrial:"fpl-workshop-label-the-patches-of-a-cloth-and-measure-their-shapes-features"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
