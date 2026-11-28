@@ -1,3 +1,4 @@
+import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
 import {portableAlarmApplicationDesign} from "./workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js";
@@ -6156,6 +6157,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-observe":{button:'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-trial',label:"この判断を試す",success:"操作の目的と、機器で操作する方法を分けます。",run:gamePlatformInputAndHci.observe.run,reference:gamePlatformInputAndHci.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-review":{button:'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-trial',label:"この判断を試す",success:"センサーは測り、コントローラーは操作を受け、出力装置が反応を伝えます。",run:gamePlatformInputAndHci.review.run,reference:gamePlatformInputAndHci.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe":{button:'workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-trial',label:"この判断を試す",success:"容量、演算、画面、電力は別々の制約です。",run:gamePlatformConstraints.observe.run,reference:gamePlatformConstraints.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-review":{button:'workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-trial',label:"この判断を試す",success:"装置の分類に加え、実際にどこで動かし、何を送り、どう見せるかを見ます。",run:gamePlatformConstraints.review.run,reference:gamePlatformConstraints.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-observe":{button:'workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces-trial',label:"この判断を試す",success:"歴史の例ごとに使える入力、表示、場所を確かめます。一つの機器が全てを置き換えるわけではありません。",run:gamePlatformEvolution.observe.run,reference:gamePlatformEvolution.observe.reference,draw:drawNoticeLogicTable},

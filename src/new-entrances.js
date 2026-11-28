@@ -1,3 +1,4 @@
+import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformConstraints} from "./workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
 import {portableAlarmApplicationDesign} from "./workshop-design-a-portable-alarm-from-traveler-needs-clock-state-and-recovery-tests.js";
@@ -14963,6 +14964,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("持ち歩く板では描画用の予算は80MBですが、絵の素材と画面用のバッファの合計が100MBです。何を直しますか？",gamePlatformConstraints.observe.choices,[gamePlatformConstraints.observe.answer],"装置に合わせた予算"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-observe"},
    {...scenario("ブラウザーで遊ぶ案と、遠くで動かした映像を受け取る案は、どこで同じですか？",gamePlatformConstraints.review.choices,[gamePlatformConstraints.review.answer],"描画する場所と通信"),operationTrial:"fpl-workshop-compare-game-platforms-by-memory-heat-display-and-network-budgets-review"},
+  ]},
+ 'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking':{region:'workshop',title:"同じ遊びを、鍵盤、指、体の動きで操作できるようにしよう",goal:"操作の意味を共通に保ちながら、入力、反応、代替を設定します。",person:'lira',
+  endingAlt:"工房の遊びには、選ぶ、取り消す、道を進むという操作があります。使う人と装置で、押せるものや状態が分かる手段が違います。",
+  intro:"工房の遊びには、選ぶ、取り消す、道を進むという操作があります。使う人と装置で、押せるものや状態が分かる手段が違います。",
+  lesson:"ゲームの操作では、選ぶ・戻るなどの意味を保ち、使う道具に合わせた入力と反応を用意します。追跡や振動を使えない場合にも、操作と結果を確認できるようにします。",
+  scenarios:[
+   {...scenario("キーと指の画面で『選ぶ』を使う場合、何が同じで何を確認しますか？",gamePlatformInputAndHci.observe.choices,[gamePlatformInputAndHci.observe.answer],"同じ意味と別の道具"),operationTrial:"fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-observe"},
+   {...scenario("振動を使って『選べた』と知らせる場合、どんな違いを調べますか？",gamePlatformInputAndHci.review.choices,[gamePlatformInputAndHci.review.answer],"入力と反応の出力"),operationTrial:"fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
