@@ -1,3 +1,4 @@
+import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
@@ -7264,6 +7265,16 @@ export const newEntrances={
    {...scenario("7を入れた計算台は、どこで8を記録しますか？",controlAndDataPath.keep.choices,[controlAndDataPath.keep.answer],"分岐する条件と、記憶へ書く命令の位置を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-keep"},
    {...scenario("15を入れて4ビットで1を足すと何が変わりますか？",controlAndDataPath.skip.choices,[controlAndDataPath.skip.answer],"保持できるビットと、分岐で飛ばす命令を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-skip"},
    {...scenario("組み上がった計算機を、何から検査しますか？",controlAndDataPath.check.choices,[controlAndDataPath.check.answer],"停止した結果だけでなく、途中の信号と残す値も見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-check"},
+  ]},
+ 'workshop-count-the-clocks-that-each-order-needs':{region:'workshop',title:"命令にかかった刻を数え、二台の速さを比べる",goal:"命令の基本の刻と追加の待ちを数え、CPIと実際の時間を使い分けよう。",person:'lira',
+  endingAlt:"工房の二つの計算台の係が、砂時計と作業記録を用いてどこで時間が増えたかを照らし合わせている。",
+  intro:"同じ注文を工房の二台に頼みました。一方は多くの刻を使い、もう一方は一刻に時間がかかります。命令の種類と途中の待ちを数え、どちらが早く終わるか調べましょう。",
+  lesson:"CPIは、完了した命令一つ当たりにかかったクロックの平均です。命令ごとの処理時間、キャッシュや分岐による待ちを含めて刻を数え、完了した命令数で割ります。処理全体の時間を比べるときは、一刻の長さも調べます。",
+  scenarios:[
+   {...scenario("100命令に基本で何刻かかりますか？",clocksEachOrderNeeds.base.choices,[clocksEachOrderNeeds.base.answer],"種類ごとの個数と、一つの命令の刻数を掛けて足します。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-base"},
+   {...scenario("途中で発生した待ちに何刻かかりましたか？",clocksEachOrderNeeds.wait.choices,[clocksEachOrderNeeds.wait.answer],"キャッシュにない回数と、一回ごとの追加の刻数を見ます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-wait"},
+   {...scenario("完了した命令一つ当たりの刻数はどれですか？",clocksEachOrderNeeds.average.choices,[clocksEachOrderNeeds.average.answer],"全体の刻数を、命令の種類数でなく完了した数で割ります。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-average"},
+   {...scenario("早く終わるのはどちらの台ですか？",clocksEachOrderNeeds.time.choices,[clocksEachOrderNeeds.time.answer],"CPIと一刻の長さの両方を調べます。"),operationTrial:"fpl-workshop-count-the-clocks-that-each-order-needs-time"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

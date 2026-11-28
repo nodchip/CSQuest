@@ -1,3 +1,4 @@
+import {clocksEachOrderNeeds} from "./workshop-count-the-clocks-that-each-order-needs.js";
 import {controlAndDataPath} from "./workshop-connect-the-control-and-data-path.js";
 import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
@@ -5354,6 +5355,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-count-the-clocks-that-each-order-needs-base":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"命令の種類で基本の刻数を数える",success:"種類の割合を含めて合計を求められました。",run:clocksEachOrderNeeds.base.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-clocks-that-each-order-needs-wait":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"原因ごとの追加の刻を足す",success:"どこで余分な時間がかかったか分かりました。",run:clocksEachOrderNeeds.wait.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-clocks-that-each-order-needs-average":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"二つの計算台のCPIを調べる",success:"同じ仕事のCPIを揃った条件で比べられました。",run:clocksEachOrderNeeds.average.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-count-the-clocks-that-each-order-needs-time":{button:'workshop-count-the-clocks-that-each-order-needs-trial',label:"CPIと完了までの時間を比べる",success:"二つの計算台で、何を測れば速さを比べられるか分かりました。",run:clocksEachOrderNeeds.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-control-and-data-path-parts":{button:'workshop-connect-the-control-and-data-path-trial',label:"命令、制御、値の通り道を選ぶ",success:"どの部品が何をするか決まりました。",run:controlAndDataPath.parts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-control-and-data-path-keep":{button:'workshop-connect-the-control-and-data-path-trial',label:"分岐しない方の命令と値を照合する",success:"指定した時にだけ棚を更新できました。",run:controlAndDataPath.keep.run,draw:drawNoticeLogicTable},
  "fpl-workshop-connect-the-control-and-data-path-skip":{button:'workshop-connect-the-control-and-data-path-trial',label:"分岐する方の命令と値を照合する",success:"余計な書き込みがないことを確認できました。",run:controlAndDataPath.skip.run,draw:drawNoticeLogicTable},
