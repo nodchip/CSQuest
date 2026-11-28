@@ -1,3 +1,4 @@
+import {testDoublesAndIntegrationOrders} from "./workshop-substitute-workshop-components-and-compare-three-integration-orders.js";
 import {structuredReservationLogsAndPrivacy} from "./workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data.js";
 import {exceptionHandlingAndCleanup} from "./workshop-catch-a-reservation-error-and-release-the-desk-in-every-case.js";
 import {secureHandlingOfNoticeData} from "./workshop-separate-user-text-from-its-interpreter-and-protect-managed-records.js";
@@ -13158,6 +13159,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("調査で役立ち、秘密を必要以上に含めない記録はどれですか？",structuredReservationLogsAndPrivacy.observe.choices,[structuredReservationLogsAndPrivacy.observe.answer],"作業の記録に入れる候補"),operationTrial:"fpl-workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-observe"},
    {...scenario("一度失敗してから結果が届いたとき、どう対応づけますか？",structuredReservationLogsAndPrivacy.review.choices,[structuredReservationLogsAndPrivacy.review.answer],"担当が記録を読む場面"),operationTrial:"fpl-workshop-keep-a-structured-log-that-helps-diagnosis-without-exposing-user-data-review"},
+  ]},
+ 'workshop-substitute-workshop-components-and-compare-three-integration-orders':{region:'workshop',title:"部品を代役に換えて試し、どちらから組み立てるか比べよう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  endingAlt:"工房の受付は利用する画面、申し込みの判断、外へ届ける伝令の三つを使います。完成を待たず、どこから合わせて試せるか考えます。",
+  intro:"工房の受付は利用する画面、申し込みの判断、外へ届ける伝令の三つを使います。完成を待たず、どこから合わせて試せるか考えます。",
+  lesson:"テストダブルには、決まった返事、呼ばれ方の確認、簡易な代わりの動作などがあります。依存を渡せる設計なら切り替えられます。上から、下から、両方からの統合は先に確かめる部分が異なります。実部品を組んだ試験も行います。",
+  scenarios:[
+   {...scenario("伝令を変えずに、成功や失敗を試すにはどのように代役を使いますか？",testDoublesAndIntegrationOrders.observe.choices,[testDoublesAndIntegrationOrders.observe.answer],"まだ使えない部品を補う方法"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-observe"},
+   {...scenario("三つの組み立て方で最初に試せる範囲はどう違いますか？",testDoublesAndIntegrationOrders.review.choices,[testDoublesAndIntegrationOrders.review.answer],"三つの組み立て方"),operationTrial:"fpl-workshop-substitute-workshop-components-and-compare-three-integration-orders-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
