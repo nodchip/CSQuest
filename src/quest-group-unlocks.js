@@ -117,7 +117,8 @@ const chains={
   ['curriculum-ai-machine-learning'],
   ['curriculum-git-visualization'],
   ['curriculum-git-rendering'],
-  ['curriculum-git-modeling']
+  ['curriculum-git-modeling'],
+  ['curriculum-git-shading']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

@@ -1847,7 +1847,7 @@ GIT-SEP:トピック:KA Core:4,GIT,GIT-SEP,トピック,KA Core,4,この分野�
 GIT-SEP:学習成果:KA Core:1,GIT,GIT-SEP,学習成果,KA Core,1,位置タグに内在する安全性の問題,部分,352で室内の位置が機微になりうると扱う。位置タグ固有の攻撃や自由な議論は未評価。,coverage-git-sep.md,28,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:2,GIT,GIT-SEP,学習成果,KA Core,2,顔認識の倫理と利用条件,未照合,対応例を要照合。,coverage-git-sep.md,29,原典照合結果は監査記録参照
 GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画像を使う訓練と著作権,未照合,法域や条件を含む議論を要照合。,coverage-git-sep.md,30,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,部分,881で２反射までの４離散経路と等確率標本の平均を比較。連続方向、一般の分布レイトレーシングや実レンダラーは未評価。,coverage-git-shading.md,9,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,検証済み,複数条件の標本と反射光路を区別し、重要度標本の重みを計算,coverage-git-shading.md,9,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,部分,885で固定した光源側の経路を記録し、観察点と半径を変えて平面内の量／面積を比較。実際の光子生成・重み・反射率・放射輝度・画像は未評価。,coverage-git-shading.md,10,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1c,GIT,GIT-Shading,トピック,KA Core,1c,双方向パストレーシング,部分,886で目側・光源側の部分経路を接続し遮蔽を比較、同じ道の重複と例示の重みを扱う。実際の確率密度・MIS・散乱・画像は未評価。,coverage-git-shading.md,11,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1d,GIT,GIT-Shading,トピック,KA Core,1d,メトロポリス光輸送,部分,887で４光路の対称な変化、確率による採用・不採用と定常分布を比較。実際の光路生成、非対称提案、画像の正規化や収束は未評価。,coverage-git-shading.md,12,原典照合結果は監査記録参照
@@ -1865,8 +1865,8 @@ GIT-Shading:トピック:KA Core:10,GIT,GIT-Shading,トピック,KA Core,10,非�
 GIT-Shading:トピック:KA Core:11,GIT,GIT-Shading,トピック,KA Core,11,リアルタイム描画,部分,639で描画段階、870でフラグメント色計算を模型化。リアルタイム実装と性能は未評価。,coverage-git-shading.md,24,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:12,GIT,GIT-Shading,トピック,KA Core,12,GPU アーキテクチャ,部分,162・163で SIMD とアクセラレータ、872で SIMT 分岐の模型。GPU の実描画パイプラインや性能は未評価。,coverage-git-shading.md,25,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:13,GIT,GIT-Shading,トピック,KA Core,13,視覚順応、ノイズ感度、ちらつき融合,部分,891で背景条件と検出、892で架空の観察記録からちらつき境界、893で架空の錐体・桿体の暗順応を比較。実際の視覚の測定、一般の順応や画面の見え方は未評価。,coverage-git-shading.md,26,原典照合結果は監査記録参照
-GIT-Shading:学習成果:KA Core:1,GIT,GIT-Shading,学習成果,KA Core,1,レンダリング方程式の解の推定を説明,部分,881で有限の２反射経路の平均と等確率標本を比較。連続積分、一般の解や自由な説明は未評価。,coverage-git-shading.md,32,原典照合結果は監査記録参照
-GIT-Shading:学習成果:KA Core:2,GIT,GIT-Shading,学習成果,KA Core,2,完全性・一致性・不偏性を議論,部分,733で有限の５点に対する等確率標本と中央固定の期待値・分散を比較。一般の一致性、完全性やレンダラー全体は未評価。,coverage-git-shading.md,33,原典照合結果は監査記録参照
+GIT-Shading:学習成果:KA Core:1,GIT,GIT-Shading,学習成果,KA Core,1,レンダリング方程式の解の推定を説明,ゲーム内の代替評価を検証済み,有限の光路の寄与と選択確率で、積分を推定する仕組みを説明する選択,coverage-git-shading.md,32,原典照合結果は監査記録参照
+GIT-Shading:学習成果:KA Core:2,GIT,GIT-Shading,学習成果,KA Core,2,完全性・一致性・不偏性を議論,ゲーム内の代替評価を検証済み,支持の不足、不偏な期待値、独立標本での一致性、有限回の誤差を判断,coverage-git-shading.md,33,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:3,GIT,GIT-Shading,学習成果,KA Core,3,シェーディングの帯域・計算量の分析,部分,890で固定の明暗計算と１・４回の色読み取りについて、画素数・転送量・算術操作を見積もり予算と比較。キャッシュ・実 GPU・実測や一般のシェーダー分析は未評価。,coverage-git-shading.md,34,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:4,GIT,GIT-Shading,学習成果,KA Core,4,描画 API でシェーディングを実装,部分,186でトゥーン調の明暗を操作。描画 API と実装能力は未評価。,coverage-git-shading.md,35,原典照合結果は監査記録参照
 GIT-Shading:学習成果:KA Core:5,GIT,GIT-Shading,学習成果,KA Core,5,芸術的技法を描画で実現する方法,部分,186で明暗の段階化を選ぶ。一般の技法の設計・自由記述は未評価。,coverage-git-shading.md,36,原典照合結果は監査記録参照

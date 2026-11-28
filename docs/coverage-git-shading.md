@@ -6,7 +6,7 @@
 
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
-| 1a | KA Core | 分布レイトレーシング・パストレーシング | 部分 | 881で２反射までの４離散経路と等確率標本の平均を比較。連続方向、一般の分布レイトレーシングや実レンダラーは未評価。 |
+| 1a | KA Core | 分布レイトレーシング・パストレーシング | 検証済み | 複数条件の標本と反射光路を区別し、重要度標本の重みを計算 |
 | 1b | KA Core | フォトンマッピング | 部分 | 885で固定した光源側の経路を記録し、観察点と半径を変えて平面内の量／面積を比較。実際の光子生成・重み・反射率・放射輝度・画像は未評価。 |
 | 1c | KA Core | 双方向パストレーシング | 部分 | 886で目側・光源側の部分経路を接続し遮蔽を比較、同じ道の重複と例示の重みを扱う。実際の確率密度・MIS・散乱・画像は未評価。 |
 | 1d | KA Core | メトロポリス光輸送 | 部分 | 887で４光路の対称な変化、確率による採用・不採用と定常分布を比較。実際の光路生成、非対称提案、画像の正規化や収束は未評価。 |
@@ -29,8 +29,8 @@
 
 | 番号 | 区分 | 要約 | 状態 | 体験と残る範囲 |
 |---|---|---|---|---|
-| 1 | KA Core | レンダリング方程式の解の推定を説明 | 部分 | 881で有限の２反射経路の平均と等確率標本を比較。連続積分、一般の解や自由な説明は未評価。 |
-| 2 | KA Core | 完全性・一致性・不偏性を議論 | 部分 | 733で有限の５点に対する等確率標本と中央固定の期待値・分散を比較。一般の一致性、完全性やレンダラー全体は未評価。 |
+| 1 | KA Core | レンダリング方程式の解の推定を説明 | ゲーム内の代替評価を検証済み | 有限の光路の寄与と選択確率で、積分を推定する仕組みを説明する選択 |
+| 2 | KA Core | 完全性・一致性・不偏性を議論 | ゲーム内の代替評価を検証済み | 支持の不足、不偏な期待値、独立標本での一致性、有限回の誤差を判断 |
 | 3 | KA Core | シェーディングの帯域・計算量の分析 | 部分 | 890で固定の明暗計算と１・４回の色読み取りについて、画素数・転送量・算術操作を見積もり予算と比較。キャッシュ・実 GPU・実測や一般のシェーダー分析は未評価。 |
 | 4 | KA Core | 描画 API でシェーディングを実装 | 部分 | 186でトゥーン調の明暗を操作。描画 API と実装能力は未評価。 |
 | 5 | KA Core | 芸術的技法を描画で実現する方法 | 部分 | 186で明暗の段階化を選ぶ。一般の技法の設計・自由記述は未評価。 |
@@ -39,3 +39,5 @@
 | 8 | KA Core | BRDF・反射・屈折を用いたレイトレーサ | 部分 | 641・720で固定の交差・可視性を操作。BRDF、反射・屈折や実プログラムは未評価。 |
 
 関連検査は `tests/shadow-rays.test.js`、`tests/shadow-map.test.js`、`tests/ray-bounds.test.js`、`tests/area-light.test.js`、`tests/light-estimator.test.js`、`tests/path-sampling.test.js`、`tests/microfacet-mirrors.test.js`、`tests/subsurface-walk.test.js`、`tests/thin-lens-focus.test.js`、`tests/photon-map.test.js`、`tests/bidirectional-path.test.js`、`tests/metropolis-light.test.js`、`tests/spectral-metamer.test.js`、`tests/toon-shading.test.js`、`tests/render-pipeline.test.js`、`tests/depth-buffer.test.js`、`tests/hierarchical-depth.test.js`、`tests/motion-exposure.test.js`。各模型の範囲に限る。
+
+操作、検証、評価の範囲は[光の道を標本にして、届く光の量を見積もった](workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-audit.md)を参照。

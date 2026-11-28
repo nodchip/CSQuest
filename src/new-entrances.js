@@ -1,3 +1,4 @@
+import {WorkshopPathSampleProperties} from "./workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees.js";
 import {WorkshopLaserReconstruction} from "./workshop-build-a-small-surface-from-real-laser-scan-points.js";
 import {WorkshopModelDetailTradeoffs} from "./workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs.js";
 import {WorkshopProceduralForms} from "./workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system.js";
@@ -11138,6 +11139,15 @@ export const newEntrances={
    {...scenario("異なる方向の観測をどう合わせますか？",WorkshopLaserReconstruction.acquire.choices,[WorkshopLaserReconstruction.acquire.answer],"異なる方向から形の点を測る"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-acquire"},
    {...scenario("12点の結果をどの手順で立体の小さな面にしますか？",WorkshopLaserReconstruction.mesh.choices,[WorkshopLaserReconstruction.mesh.answer],"公開レーザー走査の一部分を三角形で張る"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-mesh"},
    {...scenario("穴や違う奥行きの部分があれば、何を確かめますか？",WorkshopLaserReconstruction.holes.choices,[WorkshopLaserReconstruction.holes.answer],"一つの走査では足りない部分を見つけた"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-holes"},
+  ]},
+ 'workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees':{region:'workshop',title:"光の道を標本にして、届く光の量を見積もった",goal:"どんな道を調べるか選び、選ばれた確率から光を足して、推定の性質を読み分けてください。",person:'lira',
+  endingAlt:"いくつもの光の道から選んで測り、反射の違いを記録する工房",
+  intro:"一枚の図を描くとき、多くの方向から光が届きます。工房には全てを毎回調べる時間はないので、いくつかの道から量を見積もります。",
+  lesson:"描画で光の量を推定するときは、選んだ経路の光を、その経路を選んだ確率で補えます。光路を含む範囲、平均の正しさ、回数を増やしたときの近づき方をそれぞれ確かめます。",
+  scenarios:[
+   {...scenario("光の見え方を得るために、何を標本にしますか？",WorkshopPathSampleProperties.paths.choices,[WorkshopPathSampleProperties.paths.answer],"入ってくる光を、いくつかの経路で分ける"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-paths"},
+   {...scenario("三つの経路の寄与の合計を、どう見積もりますか？",WorkshopPathSampleProperties.average.choices,[WorkshopPathSampleProperties.average.answer],"三つの光路の合計を推定する"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-average"},
+   {...scenario("選ばれない光路や、回数を増やした場合はどうなりますか？",WorkshopPathSampleProperties.properties.choices,[WorkshopPathSampleProperties.properties.answer],"標本の偏りと回数を考える"),operationTrial:"fpl-workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees-properties"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
