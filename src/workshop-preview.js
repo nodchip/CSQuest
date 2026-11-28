@@ -1,3 +1,4 @@
+import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
 import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
 import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
@@ -6203,6 +6204,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-observe":{button:'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-trial',label:"この判断を試す",success:"重大な危険が残る間は受け入れを保留し、避難と設備をそれぞれ確認します。",run:prioritizeTournamentFireRisks.observe.run,reference:prioritizeTournamentFireRisks.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-review":{button:'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-trial',label:"この判断を試す",success:"対策を決めた後も、実施されているかと残る危険を確認します。",run:prioritizeTournamentFireRisks.review.run,reference:prioritizeTournamentFireRisks.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-observe":{button:'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-trial',label:"この判断を試す",success:"道具の位置、姿勢と繰り返す時間を一緒に点検します。",run:reduceGameInjuryRisk.observe.run,reference:reduceGameInjuryRisk.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-review":{button:'workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-trial',label:"この判断を試す",success:"会場の改善を実際に使えたか調べ、健康上の判断は適切な担当につなぎます。",run:reduceGameInjuryRisk.review.run,reference:reduceGameInjuryRisk.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-observe":{button:'workshop-give-a-lantern-game-visual-auditory-and-input-alternatives-trial',label:"この判断を試す",success:"必要な情報を伝えることと、その情報に使う感覚や操作を分けます。",run:designAccessibleLanternGame.observe.run,reference:designAccessibleLanternGame.observe.reference,draw:drawNoticeLogicTable},

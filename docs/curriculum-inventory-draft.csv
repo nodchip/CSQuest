@@ -3730,7 +3730,7 @@ SPD-SEP/Game:トピック:Non-core:1b,SPD,SPD-SEP/Game,トピック,Non-core,1b,
 SPD-SEP/Game:トピック:Non-core:2a,SPD,SPD-SEP/Game,トピック,Non-core,2a,ゲーム UI の要件、使いやすさと評価,検証済み,状態の見え方、操作の意味、取り消しで課題と指標を設計,coverage-spd-sep-game.md,11,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:2b,SPD,SPD-SEP/Game,トピック,Non-core,2b,障害の種類、ゲーム UI のアクセシビリティと評価,検証済み,視覚・聴覚・運動・認知の条件別の障壁と代替操作、参加してもらう評価を選ぶ,coverage-spd-sep-game.md,12,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3a,SPD,SPD-SEP/Game,トピック,Non-core,3a,プレイ時の上半身のけがと緩和,検証済み,繰返し、届きにくさ、姿勢や休みの設計で負担を減らす,coverage-spd-sep-game.md,13,原典照合結果は監査記録参照
-SPD-SEP/Game:トピック:Non-core:3b,SPD,SPD-SEP/Game,トピック,Non-core,3b,イベント・製造における火災、電気などのリスク評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,14,原典照合結果は監査記録参照
+SPD-SEP/Game:トピック:Non-core:3b,SPD,SPD-SEP/Game,トピック,Non-core,3b,イベント・製造における火災、電気などのリスク評価,検証済み,起因、程度、影響を受ける人、対策の後に残る危険を区別,coverage-spd-sep-game.md,14,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:3c,SPD,SPD-SEP/Game,トピック,Non-core,3c,遊ぶ動機、ゲーム心理と精神的健康,部分,依頼398で休憩時の進捗と通知の選択を比較。実際の心理や健康は評価しない,coverage-spd-sep-game.md,15,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:4a,SPD,SPD-SEP/Game,トピック,Non-core,4a,機器の材料・製造・使用・再利用と持続可能性,未照合,対応例を要照合。,coverage-spd-sep-game.md,16,原典照合結果は監査記録参照
 SPD-SEP/Game:トピック:Non-core:4b,SPD,SPD-SEP/Game,トピック,Non-core,4b,調達網での強制労働、労働条件、認証と支援,未照合,対応例を要照合。,coverage-spd-sep-game.md,17,原典照合結果は監査記録参照
@@ -3742,7 +3742,7 @@ SPD-SEP/Game:学習成果:Non-core:3,SPD,SPD-SEP/Game,学習成果,Non-core,3,�
 SPD-SEP/Game:学習成果:Non-core:4,SPD,SPD-SEP/Game,学習成果,Non-core,4,e スポーツでの上半身のけが,ゲーム内の代替評価を検証済み,手首・肩などの負担要因と、休憩・機器位置・操作変更の効果を調べる計画を選ぶ,coverage-spd-sep-game.md,28,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:5,SPD,SPD-SEP/Game,学習成果,Non-core,5,登場人物や台詞とステレオタイプの改善,未照合,対応例を要照合。,coverage-spd-sep-game.md,29,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:6,SPD,SPD-SEP/Game,学習成果,Non-core,6,人種の表象とオンラインコミュニティでの排除,未照合,対応例を要照合。,coverage-spd-sep-game.md,30,原典照合結果は監査記録参照
-SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LAN イベントの火災リスク低減策,未照合,対応例を要照合。,coverage-spd-sep-game.md,31,原典照合結果は監査記録参照
+SPD-SEP/Game:学習成果:Non-core:7,SPD,SPD-SEP/Game,学習成果,Non-core,7,LAN イベントの火災リスク低減策,ゲーム内の代替評価を検証済み,避難路・電源・機器点検、責任者、受付の前に危険を解消する手順を選ぶ,coverage-spd-sep-game.md,31,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:8,SPD,SPD-SEP/Game,学習成果,Non-core,8,啓発ゲームのゲーミフィケーション設計,未照合,対応例を要照合。,coverage-spd-sep-game.md,32,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:9,SPD,SPD-SEP/Game,学習成果,Non-core,9,採用方針や支援と社会的流動性,未照合,対応例を要照合。,coverage-spd-sep-game.md,33,原典照合結果は監査記録参照
 SPD-SEP/Game:学習成果:Non-core:10,SPD,SPD-SEP/Game,学習成果,Non-core,10,ゲーム機製造業者の適切性の評価,未照合,対応例を要照合。,coverage-spd-sep-game.md,34,原典照合結果は監査記録参照

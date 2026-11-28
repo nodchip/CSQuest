@@ -1,3 +1,4 @@
+import {prioritizeTournamentFireRisks} from "./workshop-review-fire-and-electrical-risks-before-a-local-network-game-event.js";
 import {reduceGameInjuryRisk} from "./workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament.js";
 import {designAccessibleLanternGame} from "./workshop-give-a-lantern-game-visual-auditory-and-input-alternatives.js";
 import {runGameUsabilityReview} from "./workshop-find-and-retest-usability-problems-in-an-original-lantern-game.js";
@@ -15387,6 +15388,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("負担を減らすため、会場の準備をどんな順で見直しますか？",reduceGameInjuryRisk.observe.choices,[reduceGameInjuryRisk.observe.answer],"報告された使い方"),operationTrial:"fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-observe"},
    {...scenario("台を調整できるようにして、休憩も加えました。何を記録しますか？",reduceGameInjuryRisk.review.choices,[reduceGameInjuryRisk.review.answer],"調整後の確認"),operationTrial:"fpl-workshop-review-hand-and-shoulder-strain-in-a-local-lantern-tournament-review"},
+  ]},
+ 'workshop-review-fire-and-electrical-risks-before-a-local-network-game-event':{region:'workshop',title:"遊びの会場を開く前に、電気と避難の危険を調べよう",goal:"起きたときの影響と頻度を考え、予防、停止と避難を決めます。",person:'lira',
+  endingAlt:"工房の遊び大会では機器が増え、いくつかの通路に荷物が置かれています。来場者が入る前に会場と設備を点検します。",
+  intro:"工房の遊び大会では機器が増え、いくつかの通路に荷物が置かれています。来場者が入る前に会場と設備を点検します。",
+  lesson:"イベントの安全では、危険の大きさと起きる条件を調べ、受け入れ前に対策します。運営中にも、避難路と機器の状態、異常時の停止と連絡を確かめます。",
+  scenarios:[
+   {...scenario("会場の避難口を荷物がふさぎ、電源は点検されていません。どちらから進めますか？",prioritizeTournamentFireRisks.observe.choices,[prioritizeTournamentFireRisks.observe.answer],"受け入れ前に止める条件"),operationTrial:"fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-observe"},
+   {...scenario("片付けと点検が終わりました。運営中に何を確認しますか？",prioritizeTournamentFireRisks.review.choices,[prioritizeTournamentFireRisks.review.answer],"対策した後の点検"),operationTrial:"fpl-workshop-review-fire-and-electrical-risks-before-a-local-network-game-event-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
