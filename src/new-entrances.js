@@ -1,3 +1,4 @@
+import {embeddedInterruptHandling} from "./workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop.js";
 import {microcontrollerLanternApplication} from "./workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output.js";
 import {embeddedFpgaAndCrossPlatform} from "./workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge.js";
 import {embeddedGpuOffload} from "./workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy.js";
@@ -14837,6 +14838,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("計算機と時計の模型を動かすために、どの部品を対応させますか？",microcontrollerLanternApplication.observe.choices,[microcontrollerLanternApplication.observe.answer],"機器の中の役割"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-observe"},
    {...scenario("ビルドが通りました。何が分かり、何がまだ必要ですか？",microcontrollerLanternApplication.review.choices,[microcontrollerLanternApplication.review.answer],"機器向けビルドと実行の確認"),operationTrial:"fpl-workshop-assemble-a-small-microcontroller-lantern-program-from-state-clock-and-output-review"},
+  ]},
+ 'workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop':{region:'workshop',title:"急な合図をすぐ記録し、時間のかかる仕事は後で行おう",goal:"割込みのきっかけ、短い処理、後で行う処理と復帰を選びます。",person:'lira',
+  endingAlt:"灯りの模型では、合図が届くと、今の仕事を一時止めて短い処理を行います。長い書き込みと、通常の仕事に戻る条件を分けます。",
+  intro:"灯りの模型では、合図が届くと、今の仕事を一時止めて短い処理を行います。長い書き込みと、通常の仕事に戻る条件を分けます。",
+  lesson:"割込みでは、機器からの合図や命令に伴う例外に対応できます。短い処理で必要な観測を残し、時間のかかる仕事を後に回して、保存した状態と復帰の条件を守ります。",
+  scenarios:[
+   {...scenario("短い合図が続くとき、呼ばれた処理で何をしますか？",embeddedInterruptHandling.observe.choices,[embeddedInterruptHandling.observe.answer],"急ぐ処理と後の仕事"),operationTrial:"fpl-workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-observe"},
+   {...scenario("機器からの合図と、命令に合う例外では、何を区別しますか？",embeddedInterruptHandling.review.choices,[embeddedInterruptHandling.review.answer],"割込みを扱うきっかけ"),operationTrial:"fpl-workshop-record-an-interrupt-quickly-and-defer-slower-work-until-the-main-loop-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
