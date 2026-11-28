@@ -1,3 +1,4 @@
+import {WorkshopLaserReconstruction} from "./workshop-build-a-small-surface-from-real-laser-scan-points.js";
 import {WorkshopModelDetailTradeoffs} from "./workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs.js";
 import {WorkshopProceduralForms} from "./workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system.js";
 import {WorkshopSignedConstructive} from "./workshop-classify-points-by-signed-distance-and-combine-solid-shapes.js";
@@ -11128,6 +11129,15 @@ export const newEntrances={
    {...scenario("１画素以内に収めるなら、どの細かさを使いますか？",WorkshopModelDetailTradeoffs.distance.choices,[WorkshopModelDetailTradeoffs.distance.answer],"同じ塔を近くと遠くから見る"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-distance"},
    {...scenario("格子を細かくしたときの記録の数は、二方式でどう違いますか？",WorkshopModelDetailTradeoffs.count.choices,[WorkshopModelDetailTradeoffs.count.answer],"形の表現を細かくしたときの量"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-count"},
    {...scenario("保存、作る時間、画面で見る品質をどう比べますか？",WorkshopModelDetailTradeoffs.choice.choices,[WorkshopModelDetailTradeoffs.choice.answer],"三種類の方法を作業で比べる"),operationTrial:"fpl-workshop-choose-mesh-detail-from-screen-error-and-compare-modeling-costs-choice"},
+  ]},
+ 'workshop-build-a-small-surface-from-real-laser-scan-points':{region:'workshop',title:"実際の走査点をつなぎ、測れなかった場所を残した",goal:"走査を合わせる条件を決め、実測12点から面を張る手順と、測れなかった場所の扱いを選んでください。",person:'lira',
+  endingAlt:"石の彫像の小さな表面を測り、点の間に三角形を張って形を確かめる工房",
+  intro:"工房は、彫像の表面を測った点から形を作ります。公開のレーザー走査から一部分を調べ、どこまでつないでよいか確かめます。",
+  lesson:"走査で得た点から形を作るときは、別の方向の観測を同じ座標へ合わせます。小さな表面なら、点を投影してつなぎ方を求め、元の３次元の頂点で面を作れます。",
+  scenarios:[
+   {...scenario("異なる方向の観測をどう合わせますか？",WorkshopLaserReconstruction.acquire.choices,[WorkshopLaserReconstruction.acquire.answer],"異なる方向から形の点を測る"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-acquire"},
+   {...scenario("12点の結果をどの手順で立体の小さな面にしますか？",WorkshopLaserReconstruction.mesh.choices,[WorkshopLaserReconstruction.mesh.answer],"公開レーザー走査の一部分を三角形で張る"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-mesh"},
+   {...scenario("穴や違う奥行きの部分があれば、何を確かめますか？",WorkshopLaserReconstruction.holes.choices,[WorkshopLaserReconstruction.holes.answer],"一つの走査では足りない部分を見つけた"),operationTrial:"fpl-workshop-build-a-small-surface-from-real-laser-scan-points-holes"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

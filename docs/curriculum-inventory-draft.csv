@@ -1762,12 +1762,12 @@ GIT-Modeling:トピック:KA Core:4,GIT,GIT-Modeling,トピック,KA Core,4,手�
 GIT-Modeling:トピック:KA Core:4a,GIT,GIT-Modeling,トピック,KA Core,4a,フラクタルの手続き表現,検証済み,置換で増えるコッホ曲線の本数と長さを計算,coverage-git-modeling.md,22,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:4b,GIT,GIT-Modeling,トピック,KA Core,4b,L システム,検証済み,並行書き換えと、描画の括弧で位置・向きを保存して戻す処理を選ぶ,coverage-git-modeling.md,23,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:5,GIT,GIT-Modeling,トピック,KA Core,5,多重解像度モデリング,検証済み,投影後の誤差の上限と三角形数から距離別の詳細度を判断,coverage-git-modeling.md,24,原典照合結果は監査記録参照
-GIT-Modeling:トピック:KA Core:6,GIT,GIT-Modeling,トピック,KA Core,6,走査・写真測量などからの復元,未照合,実データからの３次元形状復元は未確認。,coverage-git-modeling.md,25,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:6,GIT,GIT-Modeling,トピック,KA Core,6,走査・写真測量などからの復元,検証済み,レーザー走査と写真の対応、走査どうしの位置合わせ、見えない部分を区別,coverage-git-modeling.md,25,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:1,GIT,GIT-Modeling,学習成果,KA Core,1,陰的・パラメトリックな曲線・曲面の比較,ゲーム内の代替評価を検証済み,曲線と曲面を両表現で読み、生成と点検に使い分ける,coverage-git-modeling.md,31,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:2,GIT,GIT-Modeling,学習成果,KA Core,2,曲面分割による多面体モデルの作成,ゲーム内の代替評価を検証済み,六つの面から三角形、共有頂点・辺と外向き法線を固定選択で組み立てる,coverage-git-modeling.md,32,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:3,GIT,GIT-Modeling,学習成果,KA Core,3,陰的曲面からメッシュを作成,ゲーム内の代替評価を検証済み,四面体の辺から交点を補い、一つの三角形と隣接セルの共有を組み立てる代替,coverage-git-modeling.md,33,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:4,GIT,GIT-Modeling,学習成果,KA Core,4,手続き的手法でフラクタルや地形を作成,ゲーム内の代替評価を検証済み,線の置換と世代、枝の書き換えの結果を固定操作で作る代替,coverage-git-modeling.md,34,原典照合結果は監査記録参照
-GIT-Modeling:学習成果:KA Core:5,GIT,GIT-Modeling,学習成果,KA Core,5,レーザー走査点からメッシュを作成,未照合,実走査点からの再構成は未確認。,coverage-git-modeling.md,35,原典照合結果は監査記録参照
+GIT-Modeling:学習成果:KA Core:5,GIT,GIT-Modeling,学習成果,KA Core,5,レーザー走査点からメッシュを作成,ゲーム内の代替評価を検証済み,実測点の局所投影と三角形の索引、元の３次元頂点への復帰を固定操作で選ぶ代替,coverage-git-modeling.md,35,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:6,GIT,GIT-Modeling,学習成果,KA Core,6,基本立体による CSG モデルを作成,ゲーム内の代替評価を検証済み,基本立体の内外から三つの合成と対応する符号式を選ぶ代替,coverage-git-modeling.md,36,原典照合結果は監査記録参照
 GIT-Modeling:学習成果:KA Core:7,GIT,GIT-Modeling,学習成果,KA Core,7,方式の時間・空間計算量と画像品質を比較,ゲーム内の代替評価を検証済み,表面、密な体積、手続き表現について保存量、生成・描画費用、質と見え方を比較,coverage-git-modeling.md,37,原典照合結果は監査記録参照
 GIT-Physical:トピック:KA Core:1,GIT,GIT-Physical,トピック,KA Core,1,物理世界との相互作用,部分,219〜222と1298の固定模型。実センサー・回路・アクチュエーターは未評価。,coverage-git-physical.md,9,原典照合結果は監査記録参照・親子重複候補
