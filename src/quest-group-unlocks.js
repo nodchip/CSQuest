@@ -114,7 +114,8 @@ const chains={
   ['curriculum-ai-robotics'],
   ['curriculum-ai-vision'],
   ['curriculum-ai-social-effects'],
-  ['curriculum-ai-machine-learning']
+  ['curriculum-ai-machine-learning'],
+  ['curriculum-git-visualization']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],

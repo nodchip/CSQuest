@@ -1,3 +1,4 @@
+import {WorkshopVisualizationPipeline} from "./workshop-show-a-spatial-measurement-and-a-category-count-in-different-views.js";
 import {WorkshopLearningAccelerators} from "./workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer.js";
 import {WorkshopRecommendationAudit} from "./workshop-compare-popularity-and-personalized-recommendations-on-later-movie-ratings.js";
 import {WorkshopLearningTheoryBound} from "./workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers.js";
@@ -10845,6 +10846,16 @@ export const newEntrances={
    {...scenario("三つの装置にどんな計算を任せますか？",WorkshopLearningAccelerators.roles.choices,[WorkshopLearningAccelerators.roles.answer],"三つの計算装置の仕事を分ける"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-roles"},
    {...scenario("作業の量が変わると、どの装置が早く終わりますか？",WorkshopLearningAccelerators.time.choices,[WorkshopLearningAccelerators.time.answer],"小さい仕事と、まとめた仕事の仮の計測"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-time"},
    {...scenario("装置の効果を何をそろえて比較しますか？",WorkshopLearningAccelerators.check.choices,[WorkshopLearningAccelerators.check.answer],"機器を変えて学習の試験を行う"),operationTrial:"fpl-workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer-check"},
+  ]},
+ 'workshop-show-a-spatial-measurement-and-a-category-count-in-different-views':{region:'workshop',title:"場所の測定と、品の集計を別の図で伝えた",goal:"測定と集計に合う図を選び、データの整形、見せる尺度、画面の見方を順に決めてください。",person:'lira',
+  endingAlt:"四つの観測点を置いた地図と、荷物の数を示す図を並べた工房",
+  intro:"工房が観測した場所の値と、受け取り所ごとの荷物を掲示します。見たい違いに合わせて、もとの記録から表示まで整えます。",
+  lesson:"可視化は、元の記録をそろえて、データの特徴を位置や長さや濃さに対応させ、見たい範囲を表示します。位置に意味がある測定と、分類別に比べたい集計では、ふさわしい図が違います。",
+  scenarios:[
+   {...scenario("二種類の記録をどんな図で見せますか？",WorkshopVisualizationPipeline.maps.choices,[WorkshopVisualizationPipeline.maps.answer],"観測点と受け取り所にある二つのデータ"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-maps"},
+   {...scenario("表示する前にどんな形へ整えますか？",WorkshopVisualizationPipeline.structure.choices,[WorkshopVisualizationPipeline.structure.answer],"観測の記録を、表示に使う形にそろえる"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-structure"},
+   {...scenario("図の位置や濃さや長さに何を割り当てますか？",WorkshopVisualizationPipeline.scale.choices,[WorkshopVisualizationPipeline.scale.answer],"手元の値を、図の何に結び付けるか"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-scale"},
+   {...scenario("四つの見たいことに対して、画面をどう操作しますか？",WorkshopVisualizationPipeline.view.choices,[WorkshopVisualizationPipeline.view.answer],"画面に何を見せるかを変える"),operationTrial:"fpl-workshop-show-a-spatial-measurement-and-a-category-count-in-different-views-view"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
