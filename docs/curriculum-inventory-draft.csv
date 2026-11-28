@@ -1932,7 +1932,7 @@ HCI-Accessibility:トピック:CS Core:1,HCI,HCI-Accessibility,トピック,CS C
 HCI-Accessibility:トピック:CS Core:1a,HCI,HCI-Accessibility,トピック,CS Core,1a,社会的・法的支援と義務,検証済み,日本の制度の例と本人との対話、個別の適用を分ける,coverage-hci-accessibility.md,10,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:1b,HCI,HCI-Accessibility,トピック,CS Core,1b,アクセシブルな設計の広い利益,検証済み,風、暗さ、手荷物の場面の複数の利点を説明,coverage-hci-accessibility.md,11,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:2,HCI,HCI-Accessibility,トピック,CS Core,2,アクセシビリティの技法,部分,標準の固定例は子を参照。技法全般は未評価。,coverage-hci-accessibility.md,12,原典照合結果は監査記録参照・親子重複候補
-HCI-Accessibility:トピック:CS Core:2a,HCI,HCI-Accessibility,トピック,CS Core,2a,アクセシビリティ標準,部分,394・575 は WCAG の一部を参照。適合判定全体ではない。,coverage-hci-accessibility.md,13,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:CS Core:2a,HCI,HCI-Accessibility,トピック,CS Core,2a,アクセシビリティ標準,検証済み,WCAG 2.2 の３確認点を実際の操作と照合,coverage-hci-accessibility.md,13,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:3,HCI,HCI-Accessibility,トピック,CS Core,3,アクセシビリティの技術,部分,機能や支援製品の固定例は子を参照。実機と技術全般は未評価。,coverage-hci-accessibility.md,14,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:CS Core:3a,HCI,HCI-Accessibility,トピック,CS Core,3a,包括的開発を支える機能・製品,検証済み,読み上げ、拡大、スイッチと検査用製品を区別,coverage-hci-accessibility.md,15,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:CS Core:4,HCI,HCI-Accessibility,トピック,CS Core,4,包括的設計の枠組み,部分,違いの認識の固定例は子を参照。枠組み全般は未評価。,coverage-hci-accessibility.md,16,原典照合結果は監査記録参照・親子重複候補
@@ -1944,7 +1944,7 @@ HCI-Accessibility:トピック:KA Core:6b,HCI,HCI-Accessibility,トピック,KA 
 HCI-Accessibility:トピック:KA Core:6c,HCI,HCI-Accessibility,トピック,KA Core,6c,障害者への態度,未照合,態度や偏見の検討が必要。,coverage-hci-accessibility.md,22,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:7,HCI,HCI-Accessibility,トピック,KA Core,7,包括性を支える技法,部分,UX と開発実践の固定例は子を参照。実際の調査・開発は未評価。,coverage-hci-accessibility.md,23,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:7a,HCI,HCI-Accessibility,トピック,KA Core,7a,UX 設計と調査,部分,793 は架空の利用者の障壁を観察し、試作品を修正して再評価。実際の調査は行わない。,coverage-hci-accessibility.md,24,原典照合結果は監査記録参照
-HCI-Accessibility:トピック:KA Core:7b,HCI,HCI-Accessibility,トピック,KA Core,7b,包括性を可能にする開発実践,部分,575 のフォーカス操作と 793 の試作品・評価。一般の開発実践は未評価。,coverage-hci-accessibility.md,25,原典照合結果は監査記録参照
+HCI-Accessibility:トピック:KA Core:7b,HCI,HCI-Accessibility,トピック,KA Core,7b,包括性を可能にする開発実践,検証済み,再利用・変更時検査・手動確認・当事者評価を選択,coverage-hci-accessibility.md,25,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:8,HCI,HCI-Accessibility,トピック,KA Core,8,アクセシビリティを可能にする技術,部分,読み上げ等の固定例は子を参照。実際の支援技術は未評価。,coverage-hci-accessibility.md,26,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:トピック:KA Core:8a,HCI,HCI-Accessibility,トピック,KA Core,8a,読み上げ等を可能にする技術,検証済み,名前・役割・状態、ツリー、入力の前提を照合,coverage-hci-accessibility.md,27,原典照合結果は監査記録参照
 HCI-Accessibility:トピック:KA Core:9,HCI,HCI-Accessibility,トピック,KA Core,9,包括的設計の枠組み,部分,参加型プロセスと広い影響の固定例は子を参照。実際の協働は未評価。,coverage-hci-accessibility.md,28,原典照合結果は監査記録参照・親子重複候補
@@ -1958,12 +1958,12 @@ HCI-Accessibility:トピック:Non-core:12,HCI,HCI-Accessibility,トピック,No
 HCI-Accessibility:トピック:Non-core:13,HCI,HCI-Accessibility,トピック,Non-core,13,HCI の批判的アプローチ,未照合,包摂などを含む批判的検討が必要。,coverage-hci-accessibility.md,36,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:1,HCI,HCI-Accessibility,学習成果,CS Core,1,障壁と対応する支援技術の特定,ゲーム内の代替評価を検証済み,固定の３障壁から対応する支援技術と確認方法を選ぶ,coverage-hci-accessibility.md,42,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:2,HCI,HCI-Accessibility,学習成果,CS Core,2,包括的設計の適切な方法を識別,部分,793 で参加と反復を選ぶ。能力に基づく設計等の比較は未評価。,coverage-hci-accessibility.md,43,原典照合結果は監査記録参照
-HCI-Accessibility:学習成果:CS Core:3,HCI,HCI-Accessibility,学習成果,CS Core,3,ソフトウェア指針の理解,部分,575 は操作名とフォーカスの指針に触れる。指針全体は未評価。,coverage-hci-accessibility.md,44,原典照合結果は監査記録参照
+HCI-Accessibility:学習成果:CS Core:3,HCI,HCI-Accessibility,学習成果,CS Core,3,ソフトウェア指針の理解,ゲーム内の代替評価を検証済み,キーによる動作、可視焦点、名前や状態の検証を分類,coverage-hci-accessibility.md,44,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:CS Core:4,HCI,HCI-Accessibility,学習成果,CS Core,4,関係法令・規制の認識,ゲーム内の代替評価を検証済み,標準と、日本の改正法・適用範囲の確認を区別,coverage-hci-accessibility.md,45,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:5,HCI,HCI-Accessibility,学習成果,KA Core,5,枠組みを用いた視覚・音声・タッチ UI 設計,ゲーム内の代替評価を検証済み,同一の用件を伝える３つの方法の設計と確認を選ぶ,coverage-hci-accessibility.md,46,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:6,HCI,HCI-Accessibility,学習成果,KA Core,6,関係法令・規制の理解,ゲーム内の代替評価を検証済み,過重な負担と対話を含む事業者の架空の調整を選択,coverage-hci-accessibility.md,47,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:KA Core:7,HCI,HCI-Accessibility,学習成果,KA Core,7,多様な人と適切に交流する技能,ゲーム内の代替評価を検証済み,本人に方法を尋ね、不要な情報の公開を避け、合意した方法を確かめる,coverage-hci-accessibility.md,48,原典照合結果は監査記録参照
-HCI-Accessibility:学習成果:KA Core:8,HCI,HCI-Accessibility,学習成果,KA Core,8,現行標準によるウェブ・アプリ分析,部分,575 の限定模型に手がかり。実サイト・アプリの総合評価は未評価。,coverage-hci-accessibility.md,49,原典照合結果は監査記録参照
+HCI-Accessibility:学習成果:KA Core:8,HCI,HCI-Accessibility,学習成果,KA Core,8,現行標準によるウェブ・アプリ分析,ゲーム内の代替評価を検証済み,標準の３項目と操作の結果を対応づけ、試した範囲を明示,coverage-hci-accessibility.md,49,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:Non-core:9,HCI,HCI-Accessibility,学習成果,Non-core,9,障害・人種・性別に対する歴史的偏りと技術設計,未照合,具体例とそこからの教訓は子を参照。,coverage-hci-accessibility.md,50,原典照合結果は監査記録参照・親子重複候補
 HCI-Accessibility:学習成果:Non-core:9a,HCI,HCI-Accessibility,学習成果,Non-core,9a,技術設計への偏りの実例,未照合,障害・人種・性別を含む歴史的事例の検討が必要。,coverage-hci-accessibility.md,51,原典照合結果は監査記録参照
 HCI-Accessibility:学習成果:Non-core:9b,HCI,HCI-Accessibility,学習成果,Non-core,9b,その経験から設計への教訓,未照合,個別事例からの考察が必要。,coverage-hci-accessibility.md,52,原典照合結果は監査記録参照

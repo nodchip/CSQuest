@@ -1,3 +1,4 @@
+import {inspectAccessibleGateControl} from "./workshop-inspect-a-keyboard-operated-gate-control-against-web-standards.js";
 import {visualAudioTouchGateWarning} from "./workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning.js";
 import {assistiveToolsForWayfinding} from "./workshop-match-wayfinding-barriers-to-assistive-tools-and-clear-controls.js";
 import {universalRouteNotice} from "./workshop-design-one-route-notice-that-works-in-several-conditions.js";
@@ -12312,6 +12313,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ閉鎖の用件が伝わるように、どの案を試しますか？",visualAudioTouchGateWarning.observe.choices,[visualAudioTouchGateWarning.observe.answer],"知らせを試した条件"),operationTrial:"fpl-workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning-observe"},
    {...scenario("目、耳、操作のそれぞれでどう確かめますか？",visualAudioTouchGateWarning.review.choices,[visualAudioTouchGateWarning.review.answer],"合図や操作を工房で見直す"),operationTrial:"fpl-workshop-provide-visual-audio-and-touch-ways-to-check-a-gate-warning-review"},
+  ]},
+ 'workshop-inspect-a-keyboard-operated-gate-control-against-web-standards':{region:'workshop',title:"門の操作をキーボードで試し、名前と焦点の指針を確かめよう",goal:"旅人と工房の記録を読み、どうすれば同じ用件や操作が届くかを調べます。",person:'lira',
+  endingAlt:"工房が西門の案内を開くボタンと、今の状態を示す表示を見直しました。標準のいくつかの点を操作して確認します。",
+  intro:"工房が西門の案内を開くボタンと、今の状態を示す表示を見直しました。標準のいくつかの点を操作して確認します。",
+  lesson:"技術指針は、コンテンツが複数の方法で利用できるかを具体的に検証する手がかりです。ボタンのキーボード動作、見える焦点、名前・役割・状態を別々に検査し、同じ部品を使う画面も確かめます。",
+  scenarios:[
+   {...scenario("この操作で、三つの指針をどのように確かめますか？",inspectAccessibleGateControl.observe.choices,[inspectAccessibleGateControl.observe.answer],"試験する指針と動作"),operationTrial:"fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-observe"},
+   {...scenario("変更後も使えるように、何を開発に組み込みますか？",inspectAccessibleGateControl.review.choices,[inspectAccessibleGateControl.review.answer],"変更を続けて届ける方法"),operationTrial:"fpl-workshop-inspect-a-keyboard-operated-gate-control-against-web-standards-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
