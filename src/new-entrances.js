@@ -1,3 +1,4 @@
+import {reviewAChangeWithReproductionEvidence} from "./workshop-review-a-route-change-together-using-an-observable-regression.js";
 import {validationToolChoicesCoverageAndData} from "./workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation.js";
 import {opaqueAndTransparentReservationTests} from "./workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check.js";
 import {objectTestsAndMockDependencies} from "./workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators.js";
@@ -13347,6 +13348,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三種類の道具からそれぞれ何が分かりますか？",validationToolChoicesCoverageAndData.observe.choices,[validationToolChoicesCoverageAndData.observe.answer],"三つの道具を使う場面"),operationTrial:"fpl-workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation-observe"},
    {...scenario("道具の結果が後から検討できるよう、何を記録しますか？",validationToolChoicesCoverageAndData.review.choices,[validationToolChoicesCoverageAndData.review.answer],"検査の記録を共有する"),operationTrial:"fpl-workshop-choose-validation-tools-for-branch-evidence-static-checks-and-safe-input-generation-review"},
+  ]},
+ 'workshop-review-a-route-change-together-using-an-observable-regression':{region:'workshop',title:"仲間と変更を読み、試験で見つけた食い違いを伝えよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"工房は古い予約も表示したまま、次の便を表示する変更を加えました。変更の点と失敗した条件を、一緒に読んで確認します。",
+  intro:"工房は古い予約も表示したまま、次の便を表示する変更を加えました。変更の点と失敗した条件を、一緒に読んで確認します。",
+  lesson:"コードレビューでは変更の目的、影響する入出力や既存データを読んで、根拠や確かめ方を相手と共有します。修正後の差分と関連する試験で、問題が直り、既存の動作も保たれたことを調べます。",
+  scenarios:[
+   {...scenario("どの変更と条件を、仲間にどう伝えますか？",reviewAChangeWithReproductionEvidence.observe.choices,[reviewAChangeWithReproductionEvidence.observe.answer],"レビュー中に見た変更"),operationTrial:"fpl-workshop-review-a-route-change-together-using-an-observable-regression-observe"},
+   {...scenario("修正前後の違いと保つべき動作は、何を再試験しますか？",reviewAChangeWithReproductionEvidence.review.choices,[reviewAChangeWithReproductionEvidence.review.answer],"修正の確認"),operationTrial:"fpl-workshop-review-a-route-change-together-using-an-observable-regression-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
