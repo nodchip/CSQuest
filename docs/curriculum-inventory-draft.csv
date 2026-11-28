@@ -3492,7 +3492,7 @@ SF-Foundations:トピック:CS Core:6,SF,SF-Foundations,トピック,CS Core,6,�
 SF-Foundations:トピック:CS Core:7,SF,SF-Foundations,トピック,CS Core,7,状態機械としての計算機とネットワークプロトコル,検証済み,番地と値で変わる命令の遷移と、TCPの開閉の両端の状態を照合する。,coverage-sf-foundations.md,15,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:8,SF,SF-Foundations,トピック,CS Core,8,逐次処理と並列処理,検証済み,一つずつ処理する方法と、別の板を同時に処理して結果を合わせる方法を実行と時刻表で比較する。,coverage-sf-foundations.md,16,原典照合結果は監査記録参照
 SF-Foundations:トピック:CS Core:9,SF,SF-Foundations,トピック,CS Core,9,単一スレッドの逐次処理,検証済み,一つのスレッド内で先の操作を終えて次に進み、各入力から中間の合計を更新する。,coverage-sf-foundations.md,17,原典照合結果は監査記録参照
-SF-Foundations:トピック:CS Core:10,SF,SF-Foundations,トピック,CS Core,10,要求単位の並列・サーバー・スレッド・パイプライン,部分,依頼254の受付、272の区間の重なり。実サーバーやスレッドは未評価。,coverage-sf-foundations.md,18,原典照合結果は監査記録参照
+SF-Foundations:トピック:CS Core:10,SF,SF-Foundations,トピック,CS Core,10,要求単位の並列・サーバー・スレッド・パイプライン,検証済み,一つの受付の一人、複数受付の一人ずつ・複数ずつ、待つ依頼の並行、受付から返事までの段階のパイプラインを比較する。,coverage-sf-foundations.md,18,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:1,SF,SF-Foundations,学習成果,CS Core,1,デジタル・アナログ、離散・連続の違いと例,ゲーム内の代替評価を検証済み,針の位置、指定時刻、離散的な印の違いを説明する候補を選び、事例ごとに失われる情報と測定の変更を選ぶ。,coverage-sf-foundations.md,24,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:2,SF,SF-Foundations,学習成果,CS Core,2,計算を状態と遷移で説明,ゲーム内の代替評価を検証済み,現在状態と入力を対にして次の状態を選び、同じ入力の事例三つを比較する。,coverage-sf-foundations.md,25,原典照合結果は監査記録参照
 SF-Foundations:学習成果:CS Core:3,SF,SF-Foundations,学習成果,CS Core,3,状態を持つ系と持たない系の区別,ゲーム内の代替評価を検証済み,同じ入力でも時計の前後と履歴により記憶の出力が異なる例で、現在の入力で決まるものを区別する。,coverage-sf-foundations.md,26,原典照合結果は監査記録参照

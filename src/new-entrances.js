@@ -1,3 +1,4 @@
+import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
@@ -5723,6 +5724,16 @@ export const newEntrances={
    {...sequence("三人で同じ結果を求めるには、どんな順で仕事を分けますか？",workshopCountTheSamePanelsTrials.distribute.choices,workshopCountTheSamePanelsTrials.distribute.answer,"どの板も一度だけ加工し、最後に結果をまとめます。"),operationTrial:"fpl-workshop-count-the-same-panels-distribute"},
    {...scenario("三人が同じ拍に別の板へ取りかかると、全部で何拍ですか？",workshopCountTheSamePanelsTrials.timeline.choices,[workshopCountTheSamePanelsTrials.timeline.answer],"同じ拍に作業した板と最後のまとめを数えます。"),operationTrial:"fpl-workshop-count-the-same-panels-timeline"},
    {...scenario("板の数を変えた実測から、どのように速さを比べますか？",workshopCountTheSamePanelsTrials.measured.choices,[workshopCountTheSamePanelsTrials.measured.answer],"同じ仕事の件数で、実行時間の比を見ます。"),operationTrial:"fpl-workshop-count-the-same-panels-measured"},
+  ]},
+ 'workshop-four-orders-at-the-counters':{region:'workshop',title:"四件の注文を、いくつかの受付と係でさばく",goal:"独立した依頼を分ける方法と、違う工程を重ねる方法を比べよう。",person:'lira',
+  endingAlt:"四件の依頼を受けた工房で、複数の窓口と工程が同時に仕事を進める。",
+  intro:"四人の旅人から、同じ長さの加工が必要な注文が届きます。一人の係が順に加工する方法と、別の受付や係が引き受ける方法があります。返事を待つ時間と、計算に使う時間も分けて考えてください。",
+  lesson:"サービスでは、別々の依頼を複数のサーバーやスレッドへ割り当てられます。一つのスレッドでも、一件目が通信などを待つ間に別の依頼を扱えます。計算を同時に進める場合は別の実行の枠が必要です。受付、加工、返事などを別の担当にして工程を重ねるパイプラインもあります。",
+  scenarios:[
+   {...scenario("一つの受付所で一人が計算すると、最後の返事は何拍で出ますか？",workshopFourOrdersAtTheCountersTrials.one.choices,[workshopFourOrdersAtTheCountersTrials.one.answer],"依頼一件の加工には4拍かかります。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-one"},
+   {...scenario("受付所の数と一か所あたりの係を増やしたら、4件の終了はどう変わりますか？",workshopFourOrdersAtTheCountersTrials.multiple.choices,[workshopFourOrdersAtTheCountersTrials.multiple.answer],"どの係も別々の注文を担当できます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-multiple"},
+   {...scenario("一つのスレッドで二件が未完了と記録されました。何が重なったのでしょうか？",workshopFourOrdersAtTheCountersTrials.observed.choices,[workshopFourOrdersAtTheCountersTrials.observed.answer],"依頼を受けてから返事を返すまでの期間と、計算する瞬間を分けます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-observed"},
+   {...scenario("受付、加工、返事に別の担当を置くと、4件はどう流れますか？",workshopFourOrdersAtTheCountersTrials.pipeline.choices,[workshopFourOrdersAtTheCountersTrials.pipeline.answer],"加工中の板と、まだ受付する注文が別なら、仕事を重ねられます。"),operationTrial:"fpl-workshop-four-orders-at-the-counters-pipeline"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

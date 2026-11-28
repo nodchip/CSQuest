@@ -1,3 +1,4 @@
+import {workshopFourOrdersAtTheCountersTrials} from "./workshop-four-orders-at-the-counters.js";
 import {workshopCountTheSamePanelsTrials} from "./workshop-count-the-same-panels.js";
 import {workshopMachinesKeepingTheirPlaceTrials} from "./workshop-machines-keeping-their-place.js";
 import {workshopOneStateFromManyTrailsTrials} from "./workshop-one-state-from-many-trails.js";
@@ -5214,6 +5215,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-four-orders-at-the-counters-one":{button:'workshop-four-orders-at-the-counters-trial',label:"一つの係へ順番に依頼を割り当てる",success:"一件ずつ進める時刻を記録しました。",run:workshopFourOrdersAtTheCountersTrials.one.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-orders-at-the-counters-multiple":{button:'workshop-four-orders-at-the-counters-trial',label:"別々の受付所と係で同時に進める",success:"係を配置し、四件の時間を比べました。",run:workshopFourOrdersAtTheCountersTrials.multiple.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-orders-at-the-counters-observed":{button:'workshop-four-orders-at-the-counters-trial',label:"二つのサーバーの実際の返事を比べる",success:"待つ依頼の重なりを区別できました。",run:workshopFourOrdersAtTheCountersTrials.observed.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-four-orders-at-the-counters-pipeline":{button:'workshop-four-orders-at-the-counters-trial',label:"三つの工程を担当に分けて流す",success:"工程を重ねたときの終わる拍を確かめました。",run:workshopFourOrdersAtTheCountersTrials.pipeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-sequential":{button:'workshop-count-the-same-panels-trial',label:"順に板を処理して合計する",success:"一人で処理する順番を組みました。",run:workshopCountTheSamePanelsTrials.sequential.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-distribute":{button:'workshop-count-the-same-panels-trial',label:"分担する、計算する、集める順に並べる",success:"三人の担当をつなげて同じ合計になりました。",run:workshopCountTheSamePanelsTrials.distribute.run,draw:drawNoticeLogicTable},
  "fpl-workshop-count-the-same-panels-timeline":{button:'workshop-count-the-same-panels-trial',label:"二つの方法で操作を時刻表に置く",success:"同じ時刻にできる仕事を見つけました。",run:workshopCountTheSamePanelsTrials.timeline.run,draw:drawNoticeLogicTable},
