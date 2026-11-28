@@ -1,3 +1,4 @@
+import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
 import {warningFeedbackEmergence} from "./workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day.js";
 import {modelBridgeSafetyTiming} from "./workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge.js";
 import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
@@ -14296,6 +14297,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("前日は両方の道で100人中20件の日でした。次の日、道Bは50人で割合が同じだと仮定します。何件を予想しますか？",warningFeedbackEmergence.observe.choices,[warningFeedbackEmergence.observe.answer],"方針の変更と観測数"),operationTrial:"fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-observe"},
    {...scenario("件数の少ない道は安全とみなして案内を変え続けると、何を見落としますか？",warningFeedbackEmergence.review.choices,[warningFeedbackEmergence.review.answer],"次の判断に戻る情報"),operationTrial:"fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-review"},
+  ]},
+ 'workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident':{region:'workshop',title:"原本に手を加えず、港の案内が止まった理由を記録から調べよう",goal:"記録を守って取得し、複数の情報と照合し、言える範囲を報告します。",person:'lira',
+  endingAlt:"港の掲示が変わったと連絡がありました。調べる係には、時刻表の原本と写し、別の受付が残した観測があります。",
+  intro:"港の掲示が変わったと連絡がありました。調べる係には、時刻表の原本と写し、別の受付が残した観測があります。",
+  lesson:"デジタル調査では、許可された範囲で記録を取得・保全し、確認済みの写しから事実を調べます。道具の結果、独立した記録、残る仮説を分けて報告します。",
+  scenarios:[
+   {...scenario("調査に使える原本が届きました。どこから始めますか？",harborInvestigationProcess.observe.choices,[harborInvestigationProcess.observe.answer],"調べる前に決める条件"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe"},
+   {...scenario("写しのハッシュは一致しましたが、二つの窓口で変わった時刻が違います。何を報告しますか？",harborInvestigationProcess.review.choices,[harborInvestigationProcess.review.answer],"道具から得た観測"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {harborInvestigationProcess} from "./workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident.js";
 import {warningFeedbackEmergence} from "./workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day.js";
 import {modelBridgeSafetyTiming} from "./workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge.js";
 import {buildAttestationAndTrustedBoot} from "./workshop-verify-what-a-build-attestation-says-before-trusting-a-startup-chain.js";
@@ -6082,6 +6083,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe":{button:'workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-trial',label:"この判断を試す",success:"範囲と保管を決め、取得した資料とその後の変更を区別できるようにします。",run:harborInvestigationProcess.observe.run,reference:harborInvestigationProcess.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review":{button:'workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-trial',label:"この判断を試す",success:"写しの一致と、事件の原因や時刻の判断は別です。未確認の根拠を報告します。",run:harborInvestigationProcess.review.run,reference:harborInvestigationProcess.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-observe":{button:'workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-trial',label:"この判断を試す",success:"人数を掛けて件数を予測します。条件が同じかは実際の別の観測が必要です。",run:warningFeedbackEmergence.observe.run,reference:warningFeedbackEmergence.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-review":{button:'workshop-predict-how-a-warning-policy-changes-the-data-seen-next-day-trial',label:"この判断を試す",success:"仕組みの判断が利用者を動かし、新しく集まるデータが次の判断を変えます。案内とは別の指標も調べます。",run:warningFeedbackEmergence.review.run,reference:warningFeedbackEmergence.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-observe":{button:'workshop-choose-safe-guard-conditions-and-test-timing-in-a-model-drawbridge-trial',label:"この判断を試す",success:"デジタルの命令と、模型の物理状態の両方を守ります。測定が役立つ時間も確認します。",run:modelBridgeSafetyTiming.observe.run,reference:modelBridgeSafetyTiming.observe.reference,draw:drawNoticeLogicTable},
