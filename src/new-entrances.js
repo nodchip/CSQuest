@@ -1,3 +1,4 @@
+import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
 import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
 import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
 import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
@@ -10355,6 +10356,15 @@ export const newEntrances={
    {...scenario("目的と正解をどう決めますか？",WorkshopReadinessProblem.target.choices,[WorkshopReadinessProblem.target.answer],"同じ記録でも、当てたいものが違う"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-target"},
    {...scenario("何を入力にして候補順位を作りますか？",WorkshopReadinessProblem.pipeline.choices,[WorkshopReadinessProblem.pipeline.answer],"連絡を検討する順を試す"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-pipeline"},
    {...scenario("窓口の制約に合わせて何を測りますか？",WorkshopReadinessProblem.check.choices,[WorkshopReadinessProblem.check.answer],"連絡件数に上限があるときの評価"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-check"},
+  ]},
+ 'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing':{region:'workshop',title:"記録をそろえ、まだ記録されていない人を確かめた",goal:"記録を予測で使える形に整え、誰の記録が足りないかを別に調べてください。",person:'lira',
+  endingAlt:"記録の束を期間ごとに分け、空欄のある地区を確認する窓口の係",
+  intro:"支援の窓口には違う単位の記録が届きました。地区によって、そもそも記録される人の割合も違います。",
+  lesson:"前処理は単位や重複をそろえ、値が不明な場合を記録する作業です。記録に入る人に偏りがあると、同じ割合でも集団全体を表せないため、集まり方から確認します。",
+  scenarios:[
+   {...scenario("単位の違い、空欄、同じ連絡の複製をどう扱いますか？",SupportRecordsPreparation.clean.choices,[SupportRecordsPreparation.clean.answer],"支援の記録を特徴にまとめる"),operationTrial:"fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-clean"},
+   {...scenario("どの時点の記録で処理を決めますか？",SupportRecordsPreparation.split.choices,[SupportRecordsPreparation.split.answer],"予測する日より後には何があるか"),operationTrial:"fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-split"},
+   {...scenario("両地区の記録から、何が分かり、何を別に調べますか？",SupportRecordsPreparation.cover.choices,[SupportRecordsPreparation.cover.answer],"同じ人数の地区で記録の集まり方が違う"),operationTrial:"fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-cover"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

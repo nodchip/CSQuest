@@ -1,3 +1,4 @@
+import {SupportRecordsPreparation} from "./workshop-clean-support-records-and-keep-track-of-whose-data-is-missing.js";
 import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
 import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
 import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
@@ -5657,6 +5658,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-clean":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"同じ単位で比較し、不明と0を分けます。同じ連絡が複数の台帳にあれば照合して重複を除きます。",run:SupportRecordsPreparation.clean.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-split":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"前処理も学習の一部です。未来の情報や試験の情報を混ぜず、実際の時点で使える条件を作ります。",run:SupportRecordsPreparation.split.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-cover":{button:'workshop-clean-support-records-and-keep-track-of-whose-data-is-missing-trial',label:"この判断を試す",success:"記録のある人に限った割合です。集まり方が違うと母集団を代表しない可能性があります。",run:SupportRecordsPreparation.cover.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-target":{button:'workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-trial',label:"この判断を試す",success:"費用を当てる目標と、支援の必要性を捉える目標は違います。必要性を何で確かめるか、あらかじめ窓口と決めます。",run:WorkshopReadinessProblem.target.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-pipeline":{button:'workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-trial',label:"この判断を試す",success:"予測時に使える入力で表現を作り、手短な規則と学習する手法を比べます。後日の確認は評価に使います。",run:WorkshopReadinessProblem.pipeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-check":{button:'workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-trial',label:"この判断を試す",success:"窓口の実際の制約の下で、誰が見逃されるかと、候補の負担を合わせて確かめます。",run:WorkshopReadinessProblem.check.run,draw:drawNoticeLogicTable},

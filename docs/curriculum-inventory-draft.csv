@@ -454,8 +454,8 @@ AI-SEP:トピック:CS Core:1,AI,AI-SEP,トピック,CS Core,1,特定の問題�
 AI-SEP:トピック:CS Core:1a,AI,AI-SEP,トピック,CS Core,1a,特定の応用の問題設定と評価,部分,122は架空の配達予測の工程、549・550は実測 Iris の一部の分類と評価。実際の応用の設定と運用評価は未対応。,coverage-ai-sep.md,10,原典照合結果は監査記録参照・親子重複候補
 AI-SEP:トピック:CS Core:1a-i,AI,AI-SEP,トピック,CS Core,1a-i,仕様不足・不適切な問題への対処,検証済み,費用と支援の必要性を区別し、目的・時間・運用の制約を先に定義,coverage-ai-sep.md,11,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:1b,AI,AI-SEP,トピック,CS Core,1b,データの入手・不足・品質,部分,122で架空の準備工程。実応用での入手と不足は未評価。,coverage-ai-sep.md,12,原典照合結果は監査記録参照・親子重複候補
-AI-SEP:トピック:CS Core:1b-i,AI,AI-SEP,トピック,CS Core,1b-i,データの基本的な整形・前処理,部分,553で実測 Iris の標準化と漏洩を比較。実応用の準備全体は未評価。,coverage-ai-sep.md,13,原典照合結果は監査記録参照
-AI-SEP:トピック:CS Core:1b-ii,AI,AI-SEP,トピック,CS Core,1b-ii,データ集合の偏り,部分,118で架空の２集団の割合を比較。実応用のデータ収集時の偏りは未評価。,coverage-ai-sep.md,14,原典照合結果は監査記録参照
+AI-SEP:トピック:CS Core:1b-i,AI,AI-SEP,トピック,CS Core,1b-i,データの基本的な整形・前処理,検証済み,単位、重複、欠測を扱い、整形の規則を訓練と試験で分ける,coverage-ai-sep.md,13,原典照合結果は監査記録参照
+AI-SEP:トピック:CS Core:1b-ii,AI,AI-SEP,トピック,CS Core,1b-ii,データ集合の偏り,検証済み,記録収集の地区別の選択と観測者に限った割合を区別,coverage-ai-sep.md,14,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:1c,AI,AI-SEP,トピック,CS Core,1c,アルゴリズムの偏り,部分,118の架空例に加え1042で実研究の分類器３種の集団別誤分類率を比較。学習データや原因の断定はしない。,coverage-ai-sep.md,15,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:1d,AI,AI-SEP,トピック,CS Core,1d,評価の偏り,部分,553でテスト混入、1042で全体値と集団別の評価を比較。評価全般や実利用での性能は未評価。,coverage-ai-sep.md,16,原典照合結果は監査記録参照
 AI-SEP:トピック:CS Core:1e,AI,AI-SEP,トピック,CS Core,1e,応用の社会的影響の評価,部分,705で医療予測研究における代理指標と集団の違いを比較。実際の影響の総合分析は未評価。,coverage-ai-sep.md,17,原典照合結果は監査記録参照
