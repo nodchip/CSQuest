@@ -1,3 +1,4 @@
+import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
 import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
 import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
 import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
@@ -6038,6 +6039,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-observe":{button:'workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-trial',label:"この判断を試す",success:"声や絵、検出器の出力だけに頼らず、既知の連絡先から内容を確認します。",run:ferryAlertAuthenticity.observe.run,reference:ferryAlertAuthenticity.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-review":{button:'workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-trial',label:"この判断を試す",success:"判断を保留し、確認の過程で余分に個人情報を広げないようにします。",run:ferryAlertAuthenticity.review.run,reference:ferryAlertAuthenticity.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-observe":{button:'workshop-read-a-useful-path-counter-without-collecting-travel-histories-trial',label:"この判断を試す",success:"必要な情報だけが外に出る経路を初めに決めます。",run:pathCounterPrivacyDesign.observe.run,reference:pathCounterPrivacyDesign.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-review":{button:'workshop-read-a-useful-path-counter-without-collecting-travel-histories-trial',label:"この判断を試す",success:"名前を消しても公開の細かさで行動が分かることがあります。",run:pathCounterPrivacyDesign.review.run,reference:pathCounterPrivacyDesign.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-design-a-harbor-timetable-service-with-security-built-in-observe":{button:'workshop-design-a-harbor-timetable-service-with-security-built-in-trial',label:"この判断を試す",success:"必要な仕事を残しながら、境界、既定の権限、復旧を先に決めます。",run:harborSecurityByDesign.observe.run,reference:harborSecurityByDesign.observe.reference,draw:drawNoticeLogicTable},

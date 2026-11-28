@@ -1,3 +1,4 @@
+import {ferryAlertAuthenticity} from "./workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel.js";
 import {pathCounterPrivacyDesign} from "./workshop-read-a-useful-path-counter-without-collecting-travel-histories.js";
 import {harborSecurityByDesign} from "./workshop-design-a-harbor-timetable-service-with-security-built-in.js";
 import {authorizedDisclosure} from "./workshop-report-a-harbor-archive-weakness-within-the-agreed-scope.js";
@@ -13896,6 +13897,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("道を補修する目的だけなら、どの構成が合いますか？",pathCounterPrivacyDesign.observe.choices,[pathCounterPrivacyDesign.observe.answer],"何を外へ渡すか"),operationTrial:"fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-observe"},
    {...scenario("ある時間帯に一人しか通らなかった場合、公開のしかたをどうしますか？",pathCounterPrivacyDesign.review.choices,[pathCounterPrivacyDesign.review.answer],"集計でも分かること"),operationTrial:"fpl-workshop-read-a-useful-path-counter-without-collecting-travel-histories-review"},
+  ]},
+ 'workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel':{region:'workshop',title:"急な知らせを広める前に、港が出したものか確かめよう",goal:"声や絵の印象と、出所が確かな根拠を比べます。",person:'lira',
+  endingAlt:"聞き慣れた係の声で、荷物係に急なお願いが届きました。既知の港の案内帳で確かめると、同じ知らせはまだ載っていません。",
+  intro:"聞き慣れた係の声で、荷物係に急なお願いが届きました。既知の港の案内帳で確かめると、同じ知らせはまだ載っていません。",
+  lesson:"もっともらしい声や絵からは出所を確定できません。以前から知る独立した経路で確認し、相手が分かるまで個人に関わる情報を渡さないようにします。",
+  scenarios:[
+   {...scenario("案内が本物か確認するには、どの情報を使いますか？",ferryAlertAuthenticity.observe.choices,[ferryAlertAuthenticity.observe.answer],"出所の根拠"),operationTrial:"fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-observe"},
+   {...scenario("確認できるまで、どの記録を扱いますか？",ferryAlertAuthenticity.review.choices,[ferryAlertAuthenticity.review.answer],"確認とプライバシー"),operationTrial:"fpl-workshop-verify-an-urgent-ferry-message-through-a-known-independent-channel-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
