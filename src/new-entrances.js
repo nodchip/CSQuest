@@ -1,3 +1,4 @@
+import {trackAReproducibleReservationDefect} from "./workshop-record-a-repeatable-reservation-defect-and-verify-its-fix.js";
 import {coverageVersusFeedbackTime} from "./workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence.js";
 import {compareChecksBeforeAndAfterCommit} from "./workshop-separate-quick-local-precommit-checks-from-shared-postcommit-tests.js";
 import {automateSmallProjectVerification} from "./workshop-automate-checks-for-a-small-project-and-report-which-stage-failed.js";
@@ -13383,6 +13384,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("10分の枠でまずどこを検査し、何を後で調べますか？",coverageVersusFeedbackTime.observe.choices,[coverageVersusFeedbackTime.observe.answer],"決められた試験と負担"),operationTrial:"fpl-workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence-observe"},
    {...scenario("検査を速くする変更で、どんな範囲や結果を記録しますか？",coverageVersusFeedbackTime.review.choices,[coverageVersusFeedbackTime.review.answer],"時間を減らすとき"),operationTrial:"fpl-workshop-choose-which-tests-to-run-immediately-without-losing-coverage-evidence-review"},
+  ]},
+ 'workshop-record-a-repeatable-reservation-defect-and-verify-its-fix':{region:'workshop',title:"不具合がどんな条件で起きるかを記録し、直ったことを確かめよう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
+  endingAlt:"旅人が以前の予約を開くと、次の案内が出ませんでした。工房は同じ条件を繰り返して、直した後の結果を追います。",
+  intro:"旅人が以前の予約を開くと、次の案内が出ませんでした。工房は同じ条件を繰り返して、直した後の結果を追います。",
+  lesson:"欠陥追跡では、対象、初期条件、操作、期待と観察した結果、影響を記録します。修正に対応する版と再試験をつなぎ、修正済みと検証済みを分け、重大な条件を先に扱います。",
+  scenarios:[
+   {...scenario("不具合を別の係が確かめるため、何を記録しますか？",trackAReproducibleReservationDefect.observe.choices,[trackAReproducibleReservationDefect.observe.answer],"欠陥の記録に入れるもの"),operationTrial:"fpl-workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-observe"},
+   {...scenario("修正した状態と、直ったことが確認された状態をどう区別しますか？",trackAReproducibleReservationDefect.review.choices,[trackAReproducibleReservationDefect.review.answer],"対応した後の記録"),operationTrial:"fpl-workshop-record-a-repeatable-reservation-defect-and-verify-its-fix-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
