@@ -1,3 +1,4 @@
+import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
@@ -8429,6 +8430,15 @@ export const newEntrances={
    {...scenario("同じ仕事を一台で8秒、複数台で3秒で行います。電力量も含めて、どう比べますか？",parallelCostsAndEnergy.time_energy.choices,[parallelCostsAndEnergy.time_energy.answer],"装置の範囲をそろえて、平均電力と時間を合わせます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-time_energy"},
    {...scenario("80枚を渡す時、準備を減らしながら複数に分けるにはどうしますか？",parallelCostsAndEnergy.grain.choices,[parallelCostsAndEnergy.grain.answer],"準備の回数と分けられる数を見ます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-grain"},
    {...scenario("別の記録所と結果がそろってから確定します。何を比べますか？",parallelCostsAndEnergy.agree.choices,[parallelCostsAndEnergy.agree.answer],"通信と確定を待つ時間も考えます。"),operationTrial:"fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-agree"},
+  ]},
+ 'workshop-keep-the-original-order-while-work-finishes-out-of-order':{region:'workshop',title:"作業を分けても、元の掲載順を守れました",goal:"操作が重なる時の順と、公開の順を区別して仕様を選ぼう。",person:'lira',
+  endingAlt:"完了時刻が違う三枚の結果を確認し、もとの並びに戻して掲載する工房の係。",
+  intro:"帳面を読む依頼と、多数の札を変換する仕事があります。どこまで順を変えても、書いた内容と公開の約束を保てるでしょう。",
+  lesson:"逐次仕様がある場合、同時に進む操作でも、各操作の開始から完了の間に一つの順序を置いて結果を説明できるか確かめます。独立した変換の順は選べても、公開する順や全件を一度ずつ載せる約束は保持できます。必要な制約を分けると、分担できる所が分かります。",
+  scenarios:[
+   {...scenario("値2を書く操作と、1を返した二つの読みがあります。どの読取りは順序を決められますか？",parallelSpecAndRealTime.overlap.choices,[parallelSpecAndRealTime.overlap.answer],"それぞれが書込みの完了前後のどちらで始まったかを見ます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-overlap"},
+   {...scenario("独立する依頼を同時に変換します。どの条件を残せばよいですか？",parallelSpecAndRealTime.rewrite.choices,[parallelSpecAndRealTime.rewrite.answer],"変換の順と、利用者に見える結果の順を分けます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-rewrite"},
+   {...scenario("B、C、Aの順に作業が終わりました。結果の公開で何を確認しますか？",parallelSpecAndRealTime.check.choices,[parallelSpecAndRealTime.check.answer],"一回ずつ、元の順で載せる条件を見ます。"),operationTrial:"fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

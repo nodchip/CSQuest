@@ -2706,7 +2706,7 @@ PDC-Evaluation:トピック:CS Core:3,PDC,PDC-Evaluation,トピック,CS Core,3,
 PDC-Evaluation:トピック:CS Core:4,PDC,PDC-Evaluation,トピック,CS Core,4,粒度・オーバーヘッド・合意・エネルギーによる性能への影響,検証済み,束サイズと準備回数、過半数を待つ時間、同じ仕事の時間と電力量を比較する。,coverage-pdc-evaluation.md,12,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:CS Core:5,PDC,PDC-Evaluation,トピック,CS Core,5,拡張性の限界の見積り,検証済み,固定６個を数える場合のアムダールの上限４倍と、荷物が不可分で３刻が下限となる実際の模型を比較する。,coverage-pdc-evaluation.md,13,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6,PDC,PDC-Evaluation,トピック,KA Core,6,評価方法・道具から１つ以上を選ぶ,部分,439・440・1286・1288で時相論理、履歴、計測と状態探索の固定例。一般の実ツールやすべての方法は未評価。,coverage-pdc-evaluation.md,14,原典照合結果は監査記録参照・親子重複候補
-PDC-Evaluation:トピック:KA Core:6a,PDC,PDC-Evaluation,トピック,KA Core,6a,逐次仕様の拡張と線形化可能性,部分,440で３操作・12記録の逐次順序を比較。一般の履歴と実装全体は未評価。,coverage-pdc-evaluation.md,15,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6a,PDC,PDC-Evaluation,トピック,KA Core,6a,逐次仕様の拡張と線形化可能性,検証済み,操作が重なる場合と完了後に始まる場合の実時間を比較し、逐次の説明に合う読取りを選ぶ。,coverage-pdc-evaluation.md,15,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6b,PDC,PDC-Evaluation,トピック,KA Core,6b,プロトコル・セッション・トランザクションの仕様,部分,39で競合順序、451で条件付き更新を比較。一般の仕様の作成・検証は未評価。,coverage-pdc-evaluation.md,16,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6c,PDC,PDC-Evaluation,トピック,KA Core,6c,UML・TLA・プログラム論理等の道具,部分,439で２つの時相論理式を有限表現の循環に適用。実際の TLA ツール、UML や一般の論理の使用は未評価。,coverage-pdc-evaluation.md,17,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6d,PDC,PDC-Evaluation,トピック,KA Core,6d,敵対者・誤動作下の安全性・活性と通信の性質,部分,492で到着集中と送信元別制限を比較。層をまたぐ漏洩、入力検査や一般的な攻撃下の性質は未評価。,coverage-pdc-evaluation.md,18,原典照合結果は監査記録参照
@@ -2715,7 +2715,7 @@ PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6
 PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,部分,15で更新喪失の順序を比較、1243で固定された記録の鍵による競合候補と誤警告を調査。実レース検出器、ロック依存検査、負荷試験や生成器を使う能力は未評価。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6h,PDC,PDC-Evaluation,トピック,KA Core,6h,スループット・待ち・競合・通信等の測定と比較,部分,437・492で模型、1286でブラウザ内の Worker 往復と処理量を実測。実ネットワーク・局所性・資源の分析は未評価。,coverage-pdc-evaluation.md,22,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6i,PDC,PDC-Evaluation,トピック,KA Core,6i,応用分野固有の分析・評価,未照合,特定領域の実システムに対する固有の評価手法は未確認。,coverage-pdc-evaluation.md,23,原典照合結果は監査記録参照
-PDC-Evaluation:学習成果:CS Core:1,PDC,PDC-Evaluation,学習成果,CS Core,1,他の性質を守り並列・分散化できるよう仕様を修正,部分,1104で各記録の一度ずつ・元の順序を守る条件を選び、２通りの到着順と早すぎる公開を比較。一般の仕様設計、分散故障や自由な記述は未評価。,coverage-pdc-evaluation.md,29,原典照合結果は監査記録参照
+PDC-Evaluation:学習成果:CS Core:1,PDC,PDC-Evaluation,学習成果,CS Core,1,他の性質を守り並列・分散化できるよう仕様を修正,ゲーム内の代替評価を検証済み,独立する変換は複数で実行し、各結果を一回、元の順で公開する仕様を選ぶ。自由な仕様記述は評価外。,coverage-pdc-evaluation.md,29,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:2,PDC,PDC-Evaluation,学習成果,CS Core,2,並行性における安全性・活性を説明,ゲーム内の代替評価を検証済み,単独の正しい終了と、並行な操作順・飢餓について、違反状態と繰り返す反例を選ぶ。自由な説明は評価外。,coverage-pdc-evaluation.md,30,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:3,PDC,PDC-Evaluation,学習成果,CS Core,3,各並列段階の不変条件を指定,部分,441で分担と小計の条件を選び修正。一般的な不変条件の導出と自由な記述は未評価。,coverage-pdc-evaluation.md,31,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:4,PDC,PDC-Evaluation,学習成果,CS Core,4,データ競合を検出する試験プログラム,ゲーム内の代替評価を検証済み,順を指定した二人の増分と、ベクトル時計で順序のない競合候補を比較し修正を選ぶ。自由なコード作成は評価外。,coverage-pdc-evaluation.md,32,原典照合結果は監査記録参照

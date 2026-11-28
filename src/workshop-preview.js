@@ -1,3 +1,4 @@
+import {parallelSpecAndRealTime} from "./workshop-keep-the-original-order-while-work-finishes-out-of-order.js";
 import {parallelCostsAndEnergy} from "./workshop-compare-the-time-and-energy-of-many-calculating-benches.js";
 import {busyCounterServiceMetrics} from "./workshop-measure-waiting-and-throughput-at-a-busy-counter.js";
 import {parallelCounterTraceRepair} from "./workshop-test-the-counter-when-two-workers-write-together.js";
@@ -5467,6 +5468,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-overlap":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"読取りと書込みが重なった時間を使う",success:"実時間と順の違いを確かめられました。",run:parallelSpecAndRealTime.overlap.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-rewrite":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"守る性質を残して分担できる仕様を選ぶ",success:"作業の分け方と公開の約束を整理できました。",run:parallelSpecAndRealTime.rewrite.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-original-order-while-work-finishes-out-of-order-check":{button:'workshop-keep-the-original-order-while-work-finishes-out-of-order-trial',label:"元の順と完了した件数に照らして検査する",success:"途中と公開できる結果を区別できました。",run:parallelSpecAndRealTime.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-time_energy":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"速さと電力量を別々に比較する",success:"同じ仕事の二つの費用を求められました。",run:parallelCostsAndEnergy.time_energy.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-grain":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"束の大きさと準備の費用を比べる",success:"束ごとの段取りと分担を決められました。",run:parallelCostsAndEnergy.grain.run,draw:drawNoticeLogicTable},
  "fpl-workshop-compare-the-time-and-energy-of-many-calculating-benches-agree":{button:'workshop-compare-the-time-and-energy-of-many-calculating-benches-trial',label:"合意に必要な待ちと費用を含める",success:"同じ条件を守って処理の費用を比べられました。",run:parallelCostsAndEnergy.agree.run,draw:drawNoticeLogicTable},
