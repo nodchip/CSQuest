@@ -1,3 +1,4 @@
+import {hardwareBoundariesAndTrust} from "./workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety.js";
 import {reviewAiDataAndImpersonation} from "./workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages.js";
 import {fogModelAssurance} from "./workshop-audit-a-fog-model-for-provenance-independent-testing-and-unintended-harm.js";
 import {privatePassRecovery} from "./workshop-restore-a-lost-pass-with-an-accessible-private-help-desk.js";
@@ -13833,6 +13834,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("資料と判定の偏りを調べるとき、どれを区別しますか？",reviewAiDataAndImpersonation.observe.choices,[reviewAiDataAndImpersonation.observe.answer],"作る段階の点検"),operationTrial:"fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-observe"},
    {...scenario("すでに届いた偽の知らせから何を学び、何を確認しますか？",reviewAiDataAndImpersonation.review.choices,[reviewAiDataAndImpersonation.review.answer],"運用中に気づいた兆候"),operationTrial:"fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-review"},
+  ]},
+ 'workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety':{region:'workshop',title:"速い計算の道具を使う前に、記録や鍵をどこで守るか決めよう",goal:"計算を速める役割と、秘密を守る境界の役割を分けます。",person:'lira',
+  endingAlt:"港の保管庫には仕事を分ける仕切りと、暗号の処理を速める道具があります。別の仕事に結果が直接見えなくても、部品を共有する場合があります。",
+  intro:"港の保管庫には仕事を分ける仕切りと、暗号の処理を速める道具があります。別の仕事に結果が直接見えなくても、部品を共有する場合があります。",
+  lesson:"安全なハードウェアでは、処理の加速、権限と隔離、共有資源、更新を分けて考えます。直接読む権限を制限しても間接に伝わる情報を点検する必要があります。",
+  scenarios:[
+   {...scenario("暗号を計算する部品を替えたとき、何を調べますか？",hardwareBoundariesAndTrust.observe.choices,[hardwareBoundariesAndTrust.observe.answer],"同じ名前に見える三つの保護"),operationTrial:"fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-observe"},
+   {...scenario("供給元が共有資源に関わる修正を出しました。何を確認しますか？",hardwareBoundariesAndTrust.review.choices,[hardwareBoundariesAndTrust.review.answer],"保護境界の確認"),operationTrial:"fpl-workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
