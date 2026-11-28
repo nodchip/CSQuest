@@ -1850,7 +1850,7 @@ GIT-SEP:学習成果:KA Core:3,GIT,GIT-SEP,学習成果,KA Core,3,透かし画�
 GIT-Shading:トピック:KA Core:1a,GIT,GIT-Shading,トピック,KA Core,1a,分布レイトレーシング・パストレーシング,検証済み,複数条件の標本と反射光路を区別し、重要度標本の重みを計算,coverage-git-shading.md,9,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1b,GIT,GIT-Shading,トピック,KA Core,1b,フォトンマッピング,検証済み,光源からの記録と密度推定を分け、半径と面積から光量を比較,coverage-git-shading.md,10,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:1c,GIT,GIT-Shading,トピック,KA Core,1c,双方向パストレーシング,検証済み,両側の部分経路、遮蔽、同じ光路での２方法の均衡重みを判定,coverage-git-shading.md,11,原典照合結果は監査記録参照
-GIT-Shading:トピック:KA Core:1d,GIT,GIT-Shading,トピック,KA Core,1d,メトロポリス光輸送,部分,887で４光路の対称な変化、確率による採用・不採用と定常分布を比較。実際の光路生成、非対称提案、画像の正規化や収束は未評価。,coverage-git-shading.md,12,原典照合結果は監査記録参照
+GIT-Shading:トピック:KA Core:1d,GIT,GIT-Shading,トピック,KA Core,1d,メトロポリス光輸送,検証済み,対称提案の採用率、拒否時の保持、目標分布と連続標本の相関を判断,coverage-git-shading.md,12,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2a,GIT,GIT-Shading,トピック,KA Core,2a,時間とモーションブラー,部分,735で動く点の１・２・４時刻の標本平均と、８時刻から選ぶ循環運動の別例を比較。連続露光、実画像や一般の時間積分は未評価。,coverage-git-shading.md,13,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2b,GIT,GIT-Shading,トピック,KA Core,2b,レンズ位置と焦点,部分,64で投影、884で２距離・２映し板位置・２開口の近軸光線を比較。連続開口、回折、実カメラや画像は未評価。,coverage-git-shading.md,14,原典照合結果は監査記録参照
 GIT-Shading:トピック:KA Core:2c,GIT,GIT-Shading,トピック,KA Core,2c,波長と色,部分,515で RGB、888で４波長帯・光源・反射率と架空の受光器を操作し、条件による等色の変化を比較。連続スペクトル、標準観察者や実画像は未評価。,coverage-git-shading.md,15,原典照合結果は監査記録参照

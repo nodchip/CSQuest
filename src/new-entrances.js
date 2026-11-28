@@ -1,3 +1,4 @@
+import {WorkshopMetropolisPathSampling} from "./workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections.js";
 import {WorkshopBidirectionalTransport} from "./workshop-connect-light-and-camera-subpaths-and-weight-shared-routes.js";
 import {WorkshopPhotonDensity} from "./workshop-record-photon-hits-and-compare-two-gather-radii.js";
 import {WorkshopPathSampleProperties} from "./workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees.js";
@@ -11168,6 +11169,15 @@ export const newEntrances={
    {...scenario("部分経路をどのようにつなげますか？",WorkshopBidirectionalTransport.join.choices,[WorkshopBidirectionalTransport.join.answer],"二つの側から経路を作る"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-join"},
    {...scenario("同じ光路を二種類で作れるとき、重みはどうなりますか？",WorkshopBidirectionalTransport.weights.choices,[WorkshopBidirectionalTransport.weights.answer],"同じ光路を作れる二つの方法"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-weights"},
    {...scenario("両方法を使う利点をどう比較しますか？",WorkshopBidirectionalTransport.check.choices,[WorkshopBidirectionalTransport.check.answer],"光源を直接見つけにくい場所"),operationTrial:"fpl-workshop-connect-light-and-camera-subpaths-and-weight-shared-routes-check"},
+  ]},
+ 'workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections':{region:'workshop',title:"明るい光の道を多く調べながら、別の道も残した",goal:"変えた光路を採用する確率と、すぐに移れない場合の記録を決めてください。",person:'lira',
+  endingAlt:"工房に届く光の曲がり道を選び直し、同じ道に戻った記録も残す職人",
+  intro:"光が壁を回り込む道のうち、明るさに強く関わるものを見つけます。同じ道の近くを何度も調べつつ、別の道も見逃さないようにします。",
+  lesson:"メトロポリス光輸送は今の光路から少し変えた道を提案し、寄与の比などで採用します。元の道に留まる回も数え、調べた経路の偏りや、全体の明るさの尺度を確かめます。",
+  scenarios:[
+   {...scenario("二つの変更をどれくらい受け入れますか？",WorkshopMetropolisPathSampling.propose.choices,[WorkshopMetropolisPathSampling.propose.answer],"光が通る道を一箇所だけ変えてみる"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-propose"},
+   {...scenario("提案を受け入れなかったとき、何を記録しますか？",WorkshopMetropolisPathSampling.stay.choices,[WorkshopMetropolisPathSampling.stay.answer],"移る提案を受け入れなかった"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-stay"},
+   {...scenario("長く続けるときに何を確かめますか？",WorkshopMetropolisPathSampling.limit.choices,[WorkshopMetropolisPathSampling.limit.answer],"三つの光路を長く調べる"),operationTrial:"fpl-workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections-limit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
