@@ -1,3 +1,4 @@
+import {gameRotationRecurrence} from "./workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift.js";
 import {gameCollisionAndSimulationLoop} from "./workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid.js";
 import {gamePipelineAndTiming} from "./workshop-order-physics-update-vertex-processing-rasterization-and-fragment-shading.js";
 import {gameCpuGpuArchitecture} from "./workshop-match-cpu-and-gpu-work-in-a-game-frame-and-read-the-memory-path.js";
@@ -15009,6 +15010,14 @@ export const newEntrances={
    {...scenario("画面をゆっくり描く時も、珠の動きを比較できるようにどうしますか？",gameCollisionAndSimulationLoop.observe.choices,[gameCollisionAndSimulationLoop.observe.answer],"遊びと表示の更新"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-observe"},
    {...scenario("合計2,048個の札はすべて一つの区画に収まり、一つの区画に２個ずつで置かれました。何を確認しましたか？",gameCollisionAndSimulationLoop.review.choices,[gameCollisionAndSimulationLoop.review.answer],"同じ札で比較した候補"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-review"},
    {...scenario("札がぶつかった後に離れる確かさは、どこで確認しますか？",gameCollisionAndSimulationLoop.apply.choices,[gameCollisionAndSimulationLoop.apply.answer],"見つけることと処理すること"),operationTrial:"fpl-workshop-keep-game-simulation-consistent-and-reduce-collision-candidates-with-a-grid-apply"},
+  ]},
+ 'workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift':{region:'workshop',title:"同じ角度で回す計算を軽くし、位置のずれを確かめよう",goal:"同じ位置になることを確かめ、計算を替えたあとの時間と誤差を調べます。",person:'lira',
+  endingAlt:"工房の灯りは、輪の上を一回に0.003ラジアンずつ動きます。角度ごとに一から位置を求める方法と、前の位置を少し回す方法があります。",
+  intro:"工房の灯りは、輪の上を一回に0.003ラジアンずつ動きます。角度ごとに一から位置を求める方法と、前の位置を少し回す方法があります。",
+  lesson:"繰り返す数学の計算では、毎回同じ値を先に求めて再利用できる場合があります。出力の精度と処理時間を同じ条件で測り、最適化が合う範囲を確認します。",
+  scenarios:[
+   {...scenario("毎回の角度の正弦・余弦を一から求める代わりに、何を使いますか？",gameRotationRecurrence.observe.choices,[gameRotationRecurrence.observe.answer],"同じ小さい角度の回転"),operationTrial:"fpl-workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-observe"},
+   {...scenario("同じ端末で10万回の計算を９回ずつ行いました。何を報告しますか？",gameRotationRecurrence.review.choices,[gameRotationRecurrence.review.answer],"実行した結果"),operationTrial:"fpl-workshop-accelerate-a-repeated-small-rotation-and-check-its-numerical-drift-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
