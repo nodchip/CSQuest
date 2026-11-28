@@ -1,3 +1,4 @@
+import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
 import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
@@ -5270,6 +5271,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-restore-after-a-maintenance-notice-advisories":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"公開された二件の影響を比較する",success:"実際のOSで問題が起きた場所を確認しました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.advisories.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-after-a-maintenance-notice-path":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"問題の経路と守る方法を選ぶ",success:"経路を分けて守り方を選べました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.path.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-after-a-maintenance-notice-restore":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"三つの写しを復元して比べる",success:"台帳の必要な記録まで戻ることを確認しました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.restore.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-restore-after-a-maintenance-notice-response":{button:'workshop-restore-after-a-maintenance-notice-trial',label:"修正と記録の回復を照合する",success:"必要な仕事を安全に再開する手順を選びました。",run:workshopRestoreAfterAMaintenanceNoticeTrials.response.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-access-paths-safe-goals":{button:'workshop-keep-the-access-paths-safe-trial',label:"守る目的とOSの仕組みを選ぶ",success:"工房の三つの守りを分けられました。",run:workshopKeepTheAccessPathsSafeTrials.goals.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-access-paths-safe-load":{button:'workshop-keep-the-access-paths-safe-trial',label:"足りない資源ごとに対策を選ぶ",success:"必要な仕事のための時間と記憶を考えられました。",run:workshopKeepTheAccessPathsSafeTrials.load.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-the-access-paths-safe-cap":{button:'workshop-keep-the-access-paths-safe-trial',label:"グループの設定の結果を照合する",success:"実機で確認した設定と、残る測定を区別しました。",run:workshopKeepTheAccessPathsSafeTrials.cap.run,draw:drawNoticeLogicTable},

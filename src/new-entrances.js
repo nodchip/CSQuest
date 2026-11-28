@@ -1,3 +1,4 @@
+import {workshopRestoreAfterAMaintenanceNoticeTrials} from "./workshop-restore-after-a-maintenance-notice.js";
 import {workshopKeepTheAccessPathsSafeTrials} from "./workshop-keep-the-access-paths-safe.js";
 import {workshopChooseHowToGuardSharedDrawersTrials} from "./workshop-choose-how-to-guard-shared-drawers.js";
 import {workshopReserveTheLastItemOnceTrials} from "./workshop-reserve-the-last-item-once.js";
@@ -6339,6 +6340,16 @@ export const newEntrances={
    {...scenario("同じ種類の作業が一つの資源を使い続けるとき、別の仕事をどう残しますか？",workshopKeepTheAccessPathsSafeTrials.load.choices,[workshopKeepTheAccessPathsSafeTrials.load.answer],"CPU、記憶、ディスクのどれが不足するか見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-load"},
    {...scenario("上限20％を設定できたとき、どこまで確認できていますか？",workshopKeepTheAccessPathsSafeTrials.cap.choices,[workshopKeepTheAccessPathsSafeTrials.cap.answer],"設定を書いて読んだことと、実際の仕事の状態を分けます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-cap"},
    {...scenario("集計が増えた日も受付を続けるには、何を確かめますか？",workshopKeepTheAccessPathsSafeTrials.review.choices,[workshopKeepTheAccessPathsSafeTrials.review.answer],"台帳の権限と、受付が使う実行時間や空きを見ます。"),operationTrial:"fpl-workshop-keep-the-access-paths-safe-review"},
+  ]},
+ 'workshop-restore-after-a-maintenance-notice':{region:'workshop',title:"保守のお知らせを読み、正常な台帳から仕事を再開する",goal:"公開されたOSの問題を分類し、修正と台帳の復元を選ぼう。",person:'lira',
+  endingAlt:"工房で管理係が作業を見守る中、仲間が正常な写しを取り出して台帳を照合している。",
+  intro:"工房に、記憶の仕組みと印刷の道具に関する二種類の知らせが届きました。別の棚では最新の台帳が壊れています。どの知らせが使っている道具に関係し、どの写しなら作業を再開できるか確かめましょう。",
+  lesson:"公開されている保守情報には、影響するOSや機能、起こり得る影響、修正の適用方法があります。機能を守るための更新と、失った記録を取り戻すためのバックアップは役割が異なります。正常な写しから戻し、記録と仕事の両方を照合します。",
+  scenarios:[
+   {...scenario("二つの保守のお知らせは、どの仕組みと権限に関係していますか？",workshopRestoreAfterAMaintenanceNoticeTrials.advisories.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.advisories.answer],"カーネルが管理する記憶と、印刷の依頼を受けるサービスを分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-advisories"},
+   {...scenario("どこを通る依頼かによって、何を守りますか？",workshopRestoreAfterAMaintenanceNoticeTrials.path.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.path.answer],"使う機能、持っている権限、修正を提供する側を見ます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-path"},
+   {...scenario("いつ取った写しなら、正常な台帳を戻せますか？",workshopRestoreAfterAMaintenanceNoticeTrials.restore.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.restore.answer],"写した時点が更新の前か後か、すでに壊れた後か比べます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-restore"},
+   {...scenario("工房を開き直す前に、どんな確認を続けますか？",workshopRestoreAfterAMaintenanceNoticeTrials.response.choices,[workshopRestoreAfterAMaintenanceNoticeTrials.response.answer],"仕組みの修正と、失った台帳や仕事の回復を分けます。"),operationTrial:"fpl-workshop-restore-after-a-maintenance-notice-response"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
