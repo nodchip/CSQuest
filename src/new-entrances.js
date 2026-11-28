@@ -1,3 +1,4 @@
+import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
 import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
 import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
@@ -7143,6 +7144,16 @@ export const newEntrances={
    {...scenario("IRQ4に対応する処理の入口を、表のどこから読みますか？",bellToAnswerFirst.vector.choices,[bellToAnswerFirst.vector.answer],"外部IRQの番号に、表の先頭までの16を足します。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-vector"},
    {...scenario("対応中に優先する通知が届いたら、どちらを先に扱いますか？",bellToAnswerFirst.priority.choices,[bellToAnswerFirst.priority.answer],"この例では優先度の値1が3より上で、途中から再開できます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-priority"},
    {...scenario("装置へ応答した後、時間のかかる処理をどこで進めますか？",bellToAnswerFirst.respond.choices,[bellToAnswerFirst.respond.answer],"続く通知に対応できるように、すぐ必要な作業を選びます。"),operationTrial:"fpl-workshop-choose-which-bell-to-answer-first-respond"},
+  ]},
+ 'workshop-match-the-devices-to-what-they-sense-and-do':{region:'workshop',title:"見る道具、動かす道具、知らせる道具を選ぶ",goal:"入力と出力を正しくつなぎ、人や装置に結果が届くところまで確かめよう。",person:'lira',
+  endingAlt:"工房の仲間がキーのある台やレンズ、温度計をつなぎ、窓の動きと表示を確認している。",
+  intro:"工房に温度を測って窓を動かす受付を作ります。人が指示に使う道具、装置が感じ取る情報、人に結果を伝える道具を選び、どこをつなぐか決めましょう。",
+  lesson:"入出力装置は、キーや場所、光、温度などを値にしたり、計算した値を画面や音、物の動きに変えたりします。装置の種類ごとに値の形式を決め、取得した値と操作の結果をそれぞれ確かめます。",
+  scenarios:[
+   {...scenario("文字や位置を入れる道具と、目や耳に知らせる道具をどう分けますか？",devicesSenseAndDo.devices.choices,[devicesSenseAndDo.devices.answer],"どんな値を誰に渡す道具か見ます。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-devices"},
+   {...scenario("同じキーを二回押しても、入力された文字が変わるのはなぜですか？",devicesSenseAndDo.events.choices,[devicesSenseAndDo.events.answer],"押した場所の情報と、入力された値を比べます。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-events"},
+   {...scenario("温度を読んで窓を開けるには、どんな道具をつなぎますか？",devicesSenseAndDo.sensor.choices,[devicesSenseAndDo.sensor.answer],"測定、判断、指示、実際に動いた結果を確認します。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-sensor"},
+   {...scenario("装置から新しい値が届かないとき、どう扱いますか？",devicesSenseAndDo.failure.choices,[devicesSenseAndDo.failure.answer],"古い値、今の値、値がない場合を区別します。"),operationTrial:"fpl-workshop-match-the-devices-to-what-they-sense-and-do-failure"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

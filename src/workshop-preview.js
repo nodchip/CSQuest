@@ -1,3 +1,4 @@
+import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
 import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
 import {statusBeforeTakingParcel} from "./workshop-read-the-status-before-taking-the-parcel.js";
 import {parcelThroughHatch} from "./workshop-pass-each-parcel-once-through-the-hatch.js";
@@ -5343,6 +5344,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-match-the-devices-to-what-they-sense-and-do-devices":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"入力と出力の道具を分類する",success:"道具を目的に合う場所へ置けました。",run:devicesSenseAndDo.devices.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-devices-to-what-they-sense-and-do-events":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"キーとポインターの入力を見分ける",success:"人の操作から画面へ届く流れを確かめました。",run:devicesSenseAndDo.events.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-devices-to-what-they-sense-and-do-sensor":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"センサーと動かす装置の役割を選ぶ",success:"指定の条件で装置を使う方法を決めました。",run:devicesSenseAndDo.sensor.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-match-the-devices-to-what-they-sense-and-do-failure":{button:'workshop-match-the-devices-to-what-they-sense-and-do-trial',label:"入力と出力に異常がある時の対応を選ぶ",success:"工房の受付で、入力と結果をそれぞれ確認できるようになりました。",run:devicesSenseAndDo.failure.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-bell-to-answer-first-circuit":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"通知を見てデータを受け取る順を選ぶ",success:"入出力の値と完了の通知を分けられました。",run:bellToAnswerFirst.circuit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-bell-to-answer-first-vector":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"通知番号からベクタ表の位置を求める",success:"別の通知で、別の入口を選べました。",run:bellToAnswerFirst.vector.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-which-bell-to-answer-first-priority":{button:'workshop-choose-which-bell-to-answer-first-trial',label:"保留、割込み、復帰の順を決める",success:"二つの鐘の順と戻り方を調整できました。",run:bellToAnswerFirst.priority.run,draw:drawNoticeLogicTable},
