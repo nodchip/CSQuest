@@ -41,11 +41,11 @@ AI-Introduction:トピック:CS Core:3b,AI,AI-Introduction,トピック,CS Core,
 AI-Introduction:トピック:CS Core:3c,AI,AI-Introduction,トピック,CS Core,3c,知的な振る舞いの模倣,検証済み,語に反応する手書きの規則が、一部で人に似た返答を作る場合と誤る場合を比較する。,coverage-ai-introduction.md,14,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:3d,AI,AI-Introduction,トピック,CS Core,3d,合理的・非合理的な推論,検証済み,与えられた目的で期待値を最小にする判断と、観察された人間の行動をまねる判断を区別する。,coverage-ai-introduction.md,15,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:4,AI,AI-Introduction,トピック,CS Core,4,問題の特性,部分,依頼687で観測・主体・変化などの特性を選択。一般の環境や自由な説明は未評価,coverage-ai-introduction.md,16,原典照合結果は監査記録参照・親子重複候補
-AI-Introduction:トピック:CS Core:4a,AI,AI-Introduction,トピック,CS Core,4a,完全観測と部分観測,部分,依頼109・687の固定環境。一般の観測モデルは未対応,coverage-ai-introduction.md,17,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:4b,AI,AI-Introduction,トピック,CS Core,4b,単一主体と複数主体,部分,依頼687の人形と番人。一般の主体間相互作用は未対応,coverage-ai-introduction.md,18,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:4c,AI,AI-Introduction,トピック,CS Core,4c,決定的と確率的,部分,依頼687で同一条件の分岐を比較。一般の確率モデルは未対応,coverage-ai-introduction.md,19,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:4d,AI,AI-Introduction,トピック,CS Core,4d,静的と動的,部分,依頼687で判断中の番人の移動を比較。一般の動的環境は未対応,coverage-ai-introduction.md,20,原典照合結果は監査記録参照
-AI-Introduction:トピック:CS Core:4e,AI,AI-Introduction,トピック,CS Core,4e,離散と連続,部分,依頼687で離散の２環境と、実数の時刻・位置を持つ川の模型を比較。川の表示は３時点の観測例であり、連続性は模型の定義による。一般の連続環境は未対応,coverage-ai-introduction.md,21,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:4a,AI,AI-Introduction,トピック,CS Core,4a,完全観測と部分観測,検証済み,行動に必要な状態を一回の観測から区別できる例とできない例を比較する。,coverage-ai-introduction.md,17,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:4b,AI,AI-Introduction,トピック,CS Core,4b,単一主体と複数主体,検証済み,二台が独自に行動を選ぶ場合と、動いていても主体として扱わないものを比較する。,coverage-ai-introduction.md,18,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:4c,AI,AI-Introduction,トピック,CS Core,4c,決定的と確率的,検証済み,同じ状態・操作の次状態が一つの場合と、確率で分かれる場合を選ぶ。,coverage-ai-introduction.md,19,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:4d,AI,AI-Introduction,トピック,CS Core,4d,静的と動的,検証済み,主体が判断する間に、別の主体が動く場合を見分ける。,coverage-ai-introduction.md,20,原典照合結果は監査記録参照
+AI-Introduction:トピック:CS Core:4e,AI,AI-Introduction,トピック,CS Core,4e,離散と連続,検証済み,離散の区画化と、位置・時刻・速さに実数を使う模型を区別する。,coverage-ai-introduction.md,21,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5,AI,AI-Introduction,トピック,CS Core,5,主体の性質,部分,依頼688・689で固定方針と人との分担を比較。一般の主体や実環境は未評価,coverage-ai-introduction.md,22,原典照合結果は監査記録参照・親子重複候補
 AI-Introduction:トピック:CS Core:5a,AI,AI-Introduction,トピック,CS Core,5a,自律・半自律・混合主導,部分,依頼689で人・人形の提案と確認を比較。方式全般や実際の人との協働は未評価,coverage-ai-introduction.md,23,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:5b,AI,AI-Introduction,トピック,CS Core,5b,反射・目標・効用に基づく主体,検証済み,反応規則、目的への到達、達成法に対する効用評価の違いを固定された道案内で説明する。,coverage-ai-introduction.md,24,原典照合結果は監査記録参照
@@ -55,7 +55,7 @@ AI-Introduction:トピック:CS Core:5e,AI,AI-Introduction,トピック,CS Core,
 AI-Introduction:トピック:CS Core:5f,AI,AI-Introduction,トピック,CS Core,5f,身体を持つ主体,部分,依頼28・691の人形の移動模型。実機や一般の身体性は未対応,coverage-ai-introduction.md,28,原典照合結果は監査記録参照・親子重複候補
 AI-Introduction:トピック:CS Core:5f.i,AI,AI-Introduction,トピック,CS Core,5f.i,センサー、動力学、動作器,部分,依頼691で観測器・移動方法・消費を選択。連続的な動力学や実機は未対応,coverage-ai-introduction.md,29,原典照合結果は監査記録参照
 AI-Introduction:トピック:CS Core:6,AI,AI-Introduction,トピック,CS Core,6,AI 応用の成長と経済・社会・倫理への影響,部分,依頼118で架空の公平性指標を比較。実在の応用、経済的影響や体系的概説は未照合,coverage-ai-introduction.md,30,原典照合結果は監査記録参照
-AI-Introduction:トピック:KA Core:7,AI,AI-Introduction,トピック,KA Core,7,例で問題の特性を判定,部分,依頼687で３環境の５特性を選択。一般の判定・自由な列挙は未評価,coverage-ai-introduction.md,31,原典照合結果は監査記録参照
+AI-Introduction:トピック:KA Core:7,AI,AI-Introduction,トピック,KA Core,7,例で問題の特性を判定,検証済み,新しい市場の例に五つの軸を同時に当てはめる。,coverage-ai-introduction.md,31,原典照合結果は監査記録参照
 AI-Introduction:トピック:KA Core:8,AI,AI-Introduction,トピック,KA Core,8,主体の性質を例で深める,部分,依頼688・689で方針と提案の分担を比較。追加の深さ全体は未確認,coverage-ai-introduction.md,32,原典照合結果は監査記録参照
 AI-Introduction:トピック:KA Core:9,AI,AI-Introduction,トピック,KA Core,9,AI 応用と経済・社会・倫理・安全上の影響を深める,部分,依頼1279で自動運転試験車の事故報告を読み、認識・制御・監視・組織の各要因を区別。経済・倫理・セキュリティや他の実例は未評価,coverage-ai-introduction.md,33,原典照合結果は監査記録参照
 AI-Introduction:トピック:Non-core:10,AI,AI-Introduction,トピック,Non-core,10,哲学的な問題,部分,依頼686で中国語の部屋と異なる立場に触れる。他の哲学的問題や自由な議論は未評価,coverage-ai-introduction.md,34,原典照合結果は監査記録参照
@@ -63,7 +63,7 @@ AI-Introduction:トピック:Non-core:11,AI,AI-Introduction,トピック,Non-cor
 AI-Introduction:学習成果:未記載:1,AI,AI-Introduction,学習成果,未記載,1,チューリングテストと中国語の部屋を説明,ゲーム内の代替評価を検証済み,対話で外から行う判定と、規則を使う係・仕組み全体の理解を問う思考実験を説明する選択をする。,coverage-ai-introduction.md,41,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:学習成果:未記載:2,AI,AI-Introduction,学習成果,未記載,2,最適・合理的な推論と人間らしい推論を区別,ゲーム内の代替評価を検証済み,所要時間と、架空の選択傾向を再現する問いから目的に合う方針を選ぶ。,coverage-ai-introduction.md,42,原典照合結果は監査記録参照・区分を要確認
 AI-Introduction:学習成果:未記載:3,AI,AI-Introduction,学習成果,未記載,3,AI・機械学習・深層学習を区別,ゲーム内の代替評価を検証済み,規則や記号探索、データによる推定、多層ニューラルネットワークを分類し、混合する例を区別する。,coverage-ai-introduction.md,43,原典照合結果は監査記録参照・区分を要確認
-AI-Introduction:学習成果:未記載:4,AI,AI-Introduction,学習成果,未記載,4,具体的な問題の特性を列挙,部分,依頼687で３環境の特性を選択。自由な列挙や一般の環境の判断は未評価,coverage-ai-introduction.md,44,原典照合結果は監査記録参照・区分を要確認
+AI-Introduction:学習成果:未記載:4,AI,AI-Introduction,学習成果,未記載,4,具体的な問題の特性を列挙,ゲーム内の代替評価を検証済み,新しい市場の五条件と、対応する五つの環境特性を選択する。,coverage-ai-introduction.md,44,原典照合結果は監査記録参照・区分を要確認
 AI-KRR:トピック:CS Core:1,AI,AI-KRR,トピック,CS Core,1,知識表現の種類,部分,682・456・81で記号、学習表現、確率モデルの限定例を操作。一般的な比較と設計は未評価。,coverage-ai-krr.md,9,原典照合結果は監査記録参照・親子重複候補
 AI-KRR:トピック:CS Core:1a,AI,AI-KRR,トピック,CS Core,1a,記号・論理の表現,部分,682で自然言語と論理表現の固定例を比べる。任意の表現設計は未評価。,coverage-ai-krr.md,10,原典照合結果は監査記録参照・親子重複候補
 AI-KRR:トピック:CS Core:1a-i,AI,AI-KRR,トピック,CS Core,1a-i,自然言語から記号・論理表現,部分,682で４文に量化・含意の候補を選び反例を確認。任意の文の翻訳は未評価。,coverage-ai-krr.md,11,原典照合結果は監査記録参照

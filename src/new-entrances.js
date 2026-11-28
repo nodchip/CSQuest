@@ -1,3 +1,4 @@
+import {fiveAgentEnvironmentAxesCases} from "./workshop-read-five-separate-features-of-a-moving-market.js";
 import {agentPolicyAndReasoningCases} from "./workshop-choose-the-gatekeepers-next-action-and-explain-its-goal.js";
 import {messengerImitationAndModalCases} from "./workshop-check-the-messenger-when-words-and-pictures-disagree.js";
 import {aiExhibitionResearchCases} from "./workshop-match-three-ai-research-examples-to-their-tasks.js";
@@ -9344,6 +9345,18 @@ export const newEntrances={
    {...scenario("反射、目標、効用で決めるとき、何を使って行動を選びますか？",agentPolicyAndReasoningCases.policies.choices,[agentPolicyAndReasoningCases.policies.answer],"道案内の依頼に、異なる決め方を当てはめる"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-policies"},
    {...scenario("平均時間を短くしたい場合と、人の以前の選び方を再現したい場合では、どちらを選びますか？",agentPolicyAndReasoningCases.rational.choices,[agentPolicyAndReasoningCases.rational.answer],"川を渡る船と遠回りの道を比べる"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-rational"},
    {...scenario("新しい情報を確認できるとき、行動は何を基に決めますか？",agentPolicyAndReasoningCases.uncertain.choices,[agentPolicyAndReasoningCases.uncertain.answer],"船を待つ間に、新しい知らせが届くことがある"),operationTrial:"fpl-workshop-choose-the-gatekeepers-next-action-and-explain-its-goal-uncertain"},
+  ]},
+ 'workshop-read-five-separate-features-of-a-moving-market':{region:'workshop',title:"市の道を動く荷車が直面する五つの条件を見分けられました",goal:"観測、主体、結果、時間による変化、値の表し方を別々に確認し、新しい場面の性質を選びましょう。",person:'lira',
+  endingAlt:"高い見張り台から、見習いが市の往来とそばを流れる川を観察しています。",
+  intro:"案内の仕事は、札が誰にも動かされない部屋と、他の荷車が動く市場で異なります。行動を選ぶ前に、何が見え、どんな条件が変わるか見分けます。",
+  lesson:"問題の環境を読むときは、状態がどれだけ見えるか、誰が動くか、結果が決まるか、判断中に環境が変わるか、値をどう表すかをそれぞれ確かめます。",
+  scenarios:[
+   {...scenario("奥の扉の状態が大切な門は、どのような観測の環境ですか？",fiveAgentEnvironmentAxesCases.observation.choices,[fiveAgentEnvironmentAxesCases.observation.answer],"風車の見回りで、装置の状態を調べる"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-observation"},
+   {...scenario("交差する台車は、どうして複数の主体だと考えますか？",fiveAgentEnvironmentAxesCases.actors.choices,[fiveAgentEnvironmentAxesCases.actors.answer],"市の台車が狭い道を通る"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-actors"},
+   {...scenario("同じ操作で結果が変わる模型をどう分類しますか？",fiveAgentEnvironmentAxesCases.stochastic.choices,[fiveAgentEnvironmentAxesCases.stochastic.answer],"同じ状態で同じ操作を試す"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-stochastic"},
+   {...scenario("判断している間に周囲が動くかで、二つの環境をどう分けますか？",fiveAgentEnvironmentAxesCases.time.choices,[fiveAgentEnvironmentAxesCases.time.answer],"台車が次の道を考えている間の状況"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-time"},
+   {...scenario("区画の模型と実数の模型を、値の取り方でどう区別しますか？",fiveAgentEnvironmentAxesCases.positions.choices,[fiveAgentEnvironmentAxesCases.positions.answer],"川の台車を、二つの模型で考える"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-positions"},
+   {...scenario("濡れた市場を走る二台の荷車の五つの性質を選んでください。",fiveAgentEnvironmentAxesCases.newScenario.choices,[fiveAgentEnvironmentAxesCases.newScenario.answer],"濡れた市を走る二台の荷車に当てはめる"),operationTrial:"fpl-workshop-read-five-separate-features-of-a-moving-market-newScenario"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
