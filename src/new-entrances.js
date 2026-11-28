@@ -1,3 +1,4 @@
+import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
 import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
 import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
 import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
@@ -10575,6 +10576,15 @@ export const newEntrances={
    {...scenario("この窓ではどんな反応が出ますか？",SharedConvolutionWindows.filter.choices,[SharedConvolutionWindows.filter.answer],"小さな窓で縦に走る境界を調べる"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-filter"},
    {...scenario("線が同じ形のまま近くへずれるとどう扱いますか？",SharedConvolutionWindows.reuse.choices,[SharedConvolutionWindows.reuse.answer],"同じ輪郭が別の場所に移った"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-reuse"},
    {...scenario("いくつかの層を重ねると何を調べられますか？",SharedConvolutionWindows.layers.choices,[SharedConvolutionWindows.layers.answer],"最初と後ろの層で調べるもの"),operationTrial:"fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-layers"},
+  ]},
+ 'workshop-compare-recurrent-memory-causal-attention-and-generative-output':{region:'workshop',title:"順に覚える方法と、離れた札を見る方法を比べた",goal:"再帰で残る状態と attention の参照を計算し、文章を生成する目的とは何が違うかを判断してください。",person:'lira',
+  endingAlt:"巻紙を順にたどる小さな帯と、離れた札に糸が伸びる仕掛けを比べる職人",
+  intro:"違う長さの伝言を読む仕掛けを比べます。前の言葉を記憶に残すものと、過去の言葉を直接参照するものがあります。",
+  lesson:"再帰型では前から順に状態を更新し、attention では必要な位置の値を重み付きで参照します。どちらの構造も、文章の続きなど新しい出力を生成するモデルで使えます。",
+  scenarios:[
+   {...scenario("語順が違うと、どんな記憶が残りますか？",WorkshopArchitectureCompare.recurrent.choices,[WorkshopArchitectureCompare.recurrent.answer],"前の語の表現を次へ渡す"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-recurrent"},
+   {...scenario("どの札の値を、どんな重みで使いますか？",WorkshopArchitectureCompare.attention.choices,[WorkshopArchitectureCompare.attention.answer],"現在の位置から二つの前の札を見る"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-attention"},
+   {...scenario("三つの模型はどんな関係にありますか？",WorkshopArchitectureCompare.architecture.choices,[WorkshopArchitectureCompare.architecture.answer],"三つの網の役割を比べる"),operationTrial:"fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-architecture"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

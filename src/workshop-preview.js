@@ -1,3 +1,4 @@
+import {WorkshopArchitectureCompare} from "./workshop-compare-recurrent-memory-causal-attention-and-generative-output.js";
 import {SharedConvolutionWindows} from "./workshop-read-a-convolution-filter-and-reuse-it-across-an-image.js";
 import {WorkshopLearningEthics} from "./workshop-check-real-handwriting-data-for-bias-at-each-decision-stage.js";
 import {InterpretableNoticeRules} from "./workshop-trace-a-readable-model-and-find-what-it-cannot-see.js";
@@ -5679,6 +5680,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-recurrent":{button:'workshop-compare-recurrent-memory-causal-attention-and-generative-output-trial',label:"この判断を試す",success:"最初の列は2→1→0.5、次は0→2→1です。再帰型では同じ更新を順に使い、過去を状態を通して伝えます。",run:WorkshopArchitectureCompare.recurrent.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-attention":{button:'workshop-compare-recurrent-memory-causal-attention-and-generative-output-trial',label:"この判断を試す",success:"query と key で作る得点から、すでに使える札だけ重みを作ります。4÷4＋8×3/4＝7です。",run:WorkshopArchitectureCompare.attention.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-recurrent-memory-causal-attention-and-generative-output-architecture":{button:'workshop-compare-recurrent-memory-causal-attention-and-generative-output-trial',label:"この判断を試す",success:"どんな構造で情報を運ぶかと、何を出力するかは別の観点です。再帰型や Transformer で続きを生成できます。",run:WorkshopArchitectureCompare.architecture.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-filter":{button:'workshop-read-a-convolution-filter-and-reuse-it-across-an-image-trial',label:"この判断を試す",success:"対応する画素と重みを掛けて足すと4＋8＋4＝16です。このフィルターは左右の濃淡の違いを拾います。",run:SharedConvolutionWindows.filter.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-reuse":{button:'workshop-read-a-convolution-filter-and-reuse-it-across-an-image-trial',label:"この判断を試す",success:"畳み込みでは一つの特徴を探す重みを位置を変えて使えます。まとめ方によって、ごく近い移動の区別が減ります。",run:SharedConvolutionWindows.reuse.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-a-convolution-filter-and-reuse-it-across-an-image-layers":{button:'workshop-read-a-convolution-filter-and-reuse-it-across-an-image-trial',label:"この判断を試す",success:"手作りの小窓は計算の例です。実際の畳み込み網は重みをデータから学び、別の画像で結果を確かめます。",run:SharedConvolutionWindows.layers.run,draw:drawNoticeLogicTable},

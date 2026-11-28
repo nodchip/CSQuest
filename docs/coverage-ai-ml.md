@@ -56,7 +56,7 @@
 | 12a | KA Core | 深い順伝播ネットワークの直感 | 検証済み | 二つの入力から２中間層を順に通り、最終出力を計算する。[検証記録](observatory-learned-features-audit.md) |
 | 12b | KA Core | 畳み込みネットワークの直感 | 検証済み | 局所特徴、重みの共有、広い特徴への組み合わせを直感で判断 |
 | 12c | KA Core | 深層ネットワークで学習された特徴表現の可視化 | 検証済み | ２中間層の活性値を座標とし、訓練前後と段の違いを散布図と数値で確認する。[検証記録](observatory-learned-features-audit.md) |
-| 12d | KA Core | 生成・再帰・Transformer 等の構造 | 部分 | 459で固定 attention、457で固定の語の表。一般の構造と訓練は未評価。 |
+| 12d | KA Core | 生成・再帰・Transformer 等の構造 | 検証済み | 再帰・Transformerの特徴と、生成を構造でなく用途として比較 |
 | 13 | KA Core | 分類・回帰の指標、混同行列、交差検証 | 部分 | 依頼118で分類の４区分と３割合、551で実測資料の４分割交差検証と別のテストを操作。一般の指標や回帰の評価は未対応 |
 | 13a | KA Core | 分類の誤り・適合率・再現率等 | 検証済み | 誤り率、適合率と再現率の分母を区別し、陽性予測がない場合の適合率を確認する。[検証記録](observatory-iris-fieldwork-audit.md) [観測札の検証](endgame-confusion-cards-audit.md) |
 | 13b | KA Core | 回帰の性能指標 | 検証済み | MAE・MSE・RMSE の計算と単位を区別し、取り置いた記録の誤差も比較する。[検証記録](observatory-lamp-regression-audit.md) |
@@ -104,10 +104,10 @@
 | 22b | Non-core | ニューラル接線カーネルと訓練の理解 | 部分 | 1263で２重みの有限模型と初期接線を固定した近似を比較。無限幅極限、一般の訓練や証明は未評価。 |
 | 22c | Non-core | 畳み込みネットワーク | 検証済み | ３×３の画像と窓の積の和とプーリングの情報損失を判定 |
 | 22d | Non-core | オートエンコーダ | 部分 | 900で２値を１値へ線形圧縮・復元し、誤差勾配による共有軸の更新と停留点を比較。非線形や一般の訓練・汎化は未評価。 |
-| 22e | Non-core | 再帰ネットワーク | 部分 | 901で３刻の順伝播、902で同じ重みの各刻の寄与を合計して逆伝播・更新。一般の系列、ネットワークや汎化は未評価。 |
+| 22e | Non-core | 再帰ネットワーク | 検証済み | 固定の再帰更新から順序で変わる状態を計算 |
 | 22f | Non-core | 表現と知識転移 | 検証済み | 学習した中間層を固定し、同じ手本と未使用の８件で二つの分類に使い、正解数を比べる。[検証記録](observatory-learned-features-audit.md) |
 | 22g | Non-core | 敵対的訓練と GAN | 部分 | 1145で生成・識別の理想模型と最善手を比較。敵対的摂動への訓練、ニューラル GAN と一般の収束は未評価。 |
-| 22h | Non-core | アテンション | 部分 | 459で重み付き和の固定模型。一般の attention や訓練は未評価。 |
+| 22h | Non-core | アテンション | 検証済み | 因果マスクと正規化で二つの位置の値を計算 |
 | 23 | Non-core | 表現 | 部分 | 378で手作りの積特徴、897で主成分から得た特徴を比較。一般の設計や深層ネットワークの表現は未評価。 |
 | 23a | Non-core | 手作りの表現 | 検証済み | 面積・幅・高さ・位置を比較し、目的に合わせて同じ模様を見分けるための特徴を選ぶ。[検証記録](observatory-feature-basis-audit.md) |
 | 23b | Non-core | 基底展開 | 検証済み | 二乗や積を追加した基底で係数を学び、曲がり方、組み合わせ効果、別の手本での誤差を比較する。[検証記録](observatory-feature-basis-audit.md) |
@@ -245,3 +245,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[実際の資料で、誤りが生まれた段階と影響を調べた](workshop-check-real-handwriting-data-for-bias-at-each-decision-stage-audit.md)を参照。
 
 操作、検証、評価の範囲は[同じ小窓を使い、絵の線と形の特徴を見つけた](workshop-read-a-convolution-filter-and-reuse-it-across-an-image-audit.md)を参照。
+
+操作、検証、評価の範囲は[順に覚える方法と、離れた札を見る方法を比べた](workshop-compare-recurrent-memory-causal-attention-and-generative-output-audit.md)を参照。
