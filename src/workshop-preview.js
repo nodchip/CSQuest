@@ -1,3 +1,4 @@
+import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
@@ -5241,6 +5242,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-whose-work-may-we-share-subjects":{button:'workshop-whose-work-may-we-share-trial',label:"四つの対象を関係する権利に合わせる",success:"配るものごとに調べる制度を選びました。",run:workshopWhoseWorkMayWeShareTrials.subjects.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-whose-work-may-we-share-form":{button:'workshop-whose-work-may-we-share-trial',label:"表現と計算の手順を見比べる",success:"同じ仕組みに関わる異なる保護を区別できました。",run:workshopWhoseWorkMayWeShareTrials.form.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-whose-work-may-we-share-identity":{button:'workshop-whose-work-may-we-share-trial',label:"配るものの中に含まれる条件を探す",success:"一つの許可だけで済まない場合を確認しました。",run:workshopWhoseWorkMayWeShareTrials.identity.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-whose-work-may-we-share-release":{button:'workshop-whose-work-may-we-share-trial',label:"使う範囲と共有の条件を選ぶ",success:"工房の外へ持ち出すときに必要な確認を決めました。",run:workshopWhoseWorkMayWeShareTrials.release.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-systems-three-jobs-httpd":{button:'workshop-three-systems-three-jobs-trial',label:"Webの接続と応答の役割を追う",success:"HTTPを受け付ける仕事を分けました。",run:workshopThreeSystemsThreeJobsTrials.httpd.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-systems-three-jobs-spark":{button:'workshop-three-systems-three-jobs-trial',label:"分けて数え、色ごとの結果を集める",success:"離れた札から一つの集計結果を得ました。",run:workshopThreeSystemsThreeJobsTrials.spark.run,draw:drawNoticeLogicTable},
  "fpl-workshop-three-systems-three-jobs-vfs":{button:'workshop-three-systems-three-jobs-trial',label:"共通の窓口から二種類のファイルを読む",success:"同じ操作の内側で、異なる仕組みを使えました。",run:workshopThreeSystemsThreeJobsTrials.vfs.run,draw:drawNoticeLogicTable},

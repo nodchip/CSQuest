@@ -1,3 +1,4 @@
+import {workshopWhoseWorkMayWeShareTrials} from "./workshop-whose-work-may-we-share.js";
 import {workshopThreeSystemsThreeJobsTrials} from "./workshop-three-systems-three-jobs.js";
 import {workshopDesignTheSharedDepotTrials} from "./workshop-design-the-shared-depot.js";
 import {workshopWhichGuardNoticesWhatTrials} from "./workshop-which-guard-notices-what.js";
@@ -6020,6 +6021,16 @@ export const newEntrances={
    {...sequence("Sparkで離れた札を色ごとに数えるとき、どの順に処理しますか？",workshopThreeSystemsThreeJobsTrials.spark.choices,workshopThreeSystemsThreeJobsTrials.spark.answer,"変換を用意することと、結果を求めて実行することを分けます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-spark"},
    {...scenario("Linuxでは、普通のファイルと状態を示すファイルを同じ道具でどう読みますか？",workshopThreeSystemsThreeJobsTrials.vfs.choices,[workshopThreeSystemsThreeJobsTrials.vfs.answer],"アプリが開く時に渡すものと、読む時に渡すものを分けます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-vfs"},
    {...scenario("三つの仕組みは、どんな依頼を受けて何を返しますか？",workshopThreeSystemsThreeJobsTrials.systems.choices,[workshopThreeSystemsThreeJobsTrials.systems.answer],"外の入口と、内側で分ける仕事をそれぞれ調べます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-systems"},
+  ]},
+ 'workshop-whose-work-may-we-share':{region:'workshop',title:"工房の道具を分ける前に、どんな権利があるか調べる",goal:"書かれた道具、発明、名前、秘密にしてきた情報を分けよう。",person:'lira',
+  endingAlt:"工房の仲間が、道具、名称の印、調整資料を並べて共有の条件を確認する。",
+  intro:"工房で使う仕掛けを、別の土地の係にも渡します。書いたプログラム、工房を見分ける印、調整のための秘密の記録が入っています。何が誰のもので、どこまで渡せるかを、例に沿って調べてください。",
+  lesson:"計算機のシステムには、プログラムなどの表現を守る著作権、技術の発明に関わる特許、名称や印を扱う商標、有用で秘密として管理された情報を守る制度が関わる場合があります。一つの道具に含まれるものを分け、権利者と利用・共有の条件を確かめます。",
+  scenarios:[
+   {...scenario("工房が作ったプログラム、発明、名称、秘密の調整値で、見る制度は同じですか？",workshopWhoseWorkMayWeShareTrials.subjects.choices,[workshopWhoseWorkMayWeShareTrials.subjects.answer],"それぞれ何を守りたいかと、制度の役割を合わせます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-subjects"},
+   {...scenario("書いたプログラムの表現と、そこで使う計算の手順はどう扱いますか？",workshopWhoseWorkMayWeShareTrials.form.choices,[workshopWhoseWorkMayWeShareTrials.form.answer],"表現として書いたものと、そこで説明された方法を分けます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-form"},
+   {...scenario("別の工房の素材も入っています。コードの利用条件だけ知れば配れますか？",workshopWhoseWorkMayWeShareTrials.identity.choices,[workshopWhoseWorkMayWeShareTrials.identity.answer],"記録に入っている名称、材料、技術ごとに考えます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-identity"},
+   {...scenario("別の土地へ持っていく前に、誰に何を確かめますか？",workshopWhoseWorkMayWeShareTrials.release.choices,[workshopWhoseWorkMayWeShareTrials.release.answer],"見る範囲と、許諾を与えられる人を確かめます。"),operationTrial:"fpl-workshop-whose-work-may-we-share-release"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

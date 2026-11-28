@@ -3562,10 +3562,10 @@ SF-Security:トピック:KA Core:3b,SF,SF-Security,トピック,KA Core,3b,ウ�
 SF-Security:学習成果:CS Core:1,SF,SF-Security,学習成果,CS Core,1,一般的な安全上の問題と例を説明,ゲーム内の代替評価を検証済み,架空の記録から、道具の無断の変更、受付の容量不足、内容を読まれる場合の違いを選び、その影響を説明する。,coverage-sf-security.md,21,原典照合結果は監査記録参照
 SF-Security:学習成果:CS Core:2,SF,SF-Security,学習成果,CS Core,2,対策を説明,ゲーム内の代替評価を検証済み,権限、保存時や通信の暗号、起動時の検証、失敗の監視を、守る対象と目的に合わせて選ぶ。,coverage-sf-security.md,22,原典照合結果は監査記録参照
 SF-Security:学習成果:KA Core:3,SF,SF-Security,学習成果,KA Core,3,代表的な対策システムを説明,ゲーム内の代替評価を検証済み,ファイアウォール、侵入検知、端末のウイルス対策に、利用する情報、判断、運用での役割を割り当てる。,coverage-sf-security.md,23,原典照合結果は監査記録参照
-SF-SEP:トピック:KA Core:1,SF,SF-SEP,トピック,KA Core,1,システムの知的財産権,未照合,ライセンスの固定例はあるが、著作権・特許等の権利そのものの体系的な教材と検証は未確認。,coverage-sf-sep.md,9,原典照合結果は監査記録参照
+SF-SEP:トピック:KA Core:1,SF,SF-SEP,トピック,KA Core,1,システムの知的財産権,検証済み,コードと説明の表現、技術的な発明、出所を示す名称、管理した秘密情報を区別して保護の対象を選ぶ。,coverage-sf-sep.md,9,原典照合結果は監査記録参照
 SF-SEP:トピック:KA Core:2,SF,SF-SEP,トピック,KA Core,2,代表的なソフトウェアライセンス,部分,依頼269は単一ファイルの改変ソース配布で MIT と GPL-3.0 の３条件を比較。他の条項やライセンスは未評価。,coverage-sf-sep.md,10,原典照合結果は監査記録参照
 SF-SEP:トピック:KA Core:3,SF,SF-SEP,トピック,KA Core,3,コンピュータ犯罪,未照合,依頼365は架空のなりすましと別経路確認を扱うが、犯罪の構成や列挙を直接評価しない。,coverage-sf-sep.md,11,原典照合結果は監査記録参照
-SF-SEP:学習成果:KA Core:1,SF,SF-SEP,学習成果,KA Core,1,知的財産権を説明,未照合,権利一般の説明・検証を確認できていない。,coverage-sf-sep.md,17,原典照合結果は監査記録参照
+SF-SEP:学習成果:KA Core:1,SF,SF-SEP,学習成果,KA Core,1,知的財産権を説明,ゲーム内の代替評価を検証済み,複数の権利が関わる固定システムで、それぞれが何を保護しどの条件を調べるか判断する。,coverage-sf-sep.md,17,原典照合結果は監査記録参照
 SF-SEP:学習成果:KA Core:2,SF,SF-SEP,学習成果,KA Core,2,代表的ライセンスを列挙し違いを比較,部分,依頼269で MIT と GPL-3.0 の固定された条件を比較。自由な列挙、一般の解釈や組合せは未評価。,coverage-sf-sep.md,18,原典照合結果は監査記録参照
 SF-SEP:学習成果:KA Core:3,SF,SF-SEP,学習成果,KA Core,3,代表的なコンピュータ犯罪を列挙,未照合,犯罪の類型を列挙する教材と検証を確認できていない。,coverage-sf-sep.md,19,原典照合結果は監査記録参照
 SPD-Common:トピック:CS Core:1-本体,SPD,SPD-Common,トピック,CS Core,1-本体,Web・モバイル・ゲーム・ロボット・組込み・対話型の各開発プラットフォームの概要,検証済み,Web・モバイル、ゲーム・対話型、組込み・ロボットを３組で比べ、６つの用途に合う基盤を選ぶ。,coverage-spd-common.md,9,原典照合結果は監査記録参照・番号を要確認

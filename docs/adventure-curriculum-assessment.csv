@@ -2096,3 +2096,5 @@ SF-Design:学習成果:CS Core:1,workshop-design-the-shared-depot,検証済み,�
 SF-Design:学習成果:CS Core:2,workshop-design-the-shared-depot,検証済み,本人の確認、在庫と台帳をまとめる記録、返事を順序カードで構成し、要件に対応した通常と異常の試験を選ぶ。,docs/workshop-design-the-shared-depot-audit.md,tests/workshop-design-the-shared-depot.test.js,実装時の教材照合
 SF-Design:トピック:KA Core:2,workshop-three-systems-three-jobs,検証済み,ApacheのMPMと要求処理、Sparkの計画と実行、Linux VFSの共通窓口と実装別処理を比較する。,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,実装時の教材照合
 SF-Design:学習成果:KA Core:3,workshop-three-systems-three-jobs,検証済み,Web要求、色別の分散集計、二種のファイル読取りを、各システムの入力・内部の役割・出力に結びつける。,docs/workshop-three-systems-three-jobs-audit.md,tests/workshop-three-systems-three-jobs.test.js,実装時の教材照合
+SF-SEP:トピック:KA Core:1,workshop-whose-work-may-we-share,検証済み,コードと説明の表現、技術的な発明、出所を示す名称、管理した秘密情報を区別して保護の対象を選ぶ。,docs/workshop-whose-work-may-we-share-audit.md,tests/workshop-whose-work-may-we-share.test.js,実装時の教材照合
+SF-SEP:学習成果:KA Core:1,workshop-whose-work-may-we-share,検証済み,複数の権利が関わる固定システムで、それぞれが何を保護しどの条件を調べるか判断する。,docs/workshop-whose-work-may-we-share-audit.md,tests/workshop-whose-work-may-we-share.test.js,実装時の教材照合
