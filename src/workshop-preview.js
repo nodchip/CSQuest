@@ -1,3 +1,4 @@
+import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
 import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
 import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
@@ -6053,6 +6054,8 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-observe":{button:'workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-trial',label:"この判断を試す",success:"境界や違う型の判定が合い、副作用も仕様を守ることを確かめます。",run:finiteInputAssurance.observe.run,reference:finiteInputAssurance.observe.reference,draw:drawNoticeLogicTable},
+ "fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-review":{button:'workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-trial',label:"この判断を試す",success:"試験は選んだ集合を検証します。妥当性の確認では目的に合うかを別に調べます。",run:finiteInputAssurance.review.run,reference:finiteInputAssurance.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-observe":{button:'workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-trial',label:"この判断を試す",success:"特徴には重なりがあります。広がり方、見せかけ、何をするかを分けて調べます。",run:defensiveMalwareTriage.observe.run,reference:defensiveMalwareTriage.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-review":{button:'workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-trial',label:"この判断を試す",success:"見える症状の除去だけでは影響全体を確認できません。証拠と復元結果を確かめます。",run:defensiveMalwareTriage.review.run,reference:defensiveMalwareTriage.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-update-a-verified-ferry-component-and-check-all-installed-versions-observe":{button:'workshop-update-a-verified-ferry-component-and-check-all-installed-versions-trial',label:"この判断を試す",success:"間接の依存でも稼働する構成に含まれます。出所と部品の版を特定します。",run:ferryDependencyLifecycle.observe.run,reference:ferryDependencyLifecycle.observe.reference,draw:drawNoticeLogicTable},

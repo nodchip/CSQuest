@@ -1,3 +1,4 @@
+import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
 import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
 import {ferryDependencyLifecycle} from "./workshop-update-a-verified-ferry-component-and-check-all-installed-versions.js";
 import {recoverFromProtectedCopies} from "./workshop-restore-a-harbor-service-from-separately-protected-clean-copies.js";
@@ -14031,6 +14032,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("報告を分類するとき、どの見方が合っていますか？",defensiveMalwareTriage.observe.choices,[defensiveMalwareTriage.observe.answer],"点検係がすでに観測した特徴"),operationTrial:"fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-observe"},
    {...scenario("掲示が影響を受けたことが分かりました。どう戻しますか？",defensiveMalwareTriage.review.choices,[defensiveMalwareTriage.review.answer],"復旧の順"),operationTrial:"fpl-workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk-review"},
+  ]},
+ 'workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee':{region:'workshop',title:"受付の入力を、境目と値の種類から選んで調べよう",goal:"試す値、期待する結果、試験から言える範囲を分けます。",person:'lira',
+  endingAlt:"一度に予約できる人数は、数値の整数１〜８です。架空の記録だけを入れる受付で、条件を外れた値では何も保存されないかを確認します。",
+  intro:"一度に予約できる人数は、数値の整数１〜８です。架空の記録だけを入れる受付で、条件を外れた値では何も保存されないかを確認します。",
+  lesson:"入力の検査では、正常値、境界、違う型を決め、期待した結果と状態を比較します。確認した範囲と、利用目的に合うかを分けて記録します。",
+  scenarios:[
+   {...scenario("初めの試験にはどの組を使いますか？",finiteInputAssurance.observe.choices,[finiteInputAssurance.observe.answer],"値と規則"),operationTrial:"fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-observe"},
+   {...scenario("用意した19件が通りました。結論はどれですか？",finiteInputAssurance.review.choices,[finiteInputAssurance.review.answer],"実際に照合した値"),operationTrial:"fpl-workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
