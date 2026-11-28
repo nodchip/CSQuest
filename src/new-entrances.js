@@ -1,3 +1,4 @@
+import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
 import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
 import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
@@ -7517,6 +7518,15 @@ export const newEntrances={
    {...scenario("別の注文では、予測はどのくらい当たりましたか？",learnOrdersForDesign.check.choices,[learnOrdersForDesign.check.answer],"以前の学習で使わなかった注文の結果を行ごとに見ます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-check"},
    {...scenario("二つの締切では、どの台を候補にしますか？",learnOrdersForDesign.pick.choices,[learnOrdersForDesign.pick.answer],"それぞれの締切を守る候補だけで、消費を比べます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-pick"},
    {...scenario("12 msを目指した台が、追加の試行では13 msだったらどうしますか？",learnOrdersForDesign.verify.choices,[learnOrdersForDesign.verify.answer],"予測の値と、実際に使う条件の試行を分けます。"),operationTrial:"fpl-workshop-learn-which-orders-suit-each-design-verify"},
+  ]},
+ 'workshop-send-only-the-total-from-the-store-room':{region:'workshop',title:"記録庫から小さな合計が届きました",goal:"元の記録の近くで合計を作り、運ぶ量を減らせる条件を調べよう。",person:'lira',
+  endingAlt:"工房の記録庫で、係が色付きの石を棚から移さず、各棚で数えた小さな合計箱だけを運んでいる。",
+  intro:"たくさんの記録を荷車に載せると時間がかかります。工房が合計だけを知りたい日には、元の記録を持つ場所で先に足せるか試しましょう。",
+  lesson:"メモリ内処理は、データが置かれた場所の中や近くで計算して、移動を減らす考え方です。結果が小さくまとまる仕事で効果を得やすくなります。使える演算、データを更新した時の同期、準備と最後の処理、装置間の通信も確認します。",
+  scenarios:[
+   {...scenario("同じ合計を作るために、記録庫から何を運びますか？",totalFromStoreRoom.payload.choices,[totalFromStoreRoom.payload.answer],"工房が使うのは全ての内訳か、最後の合計だけか見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-payload"},
+   {...scenario("記憶の近くで行う計算にはどんな方法がありますか？",totalFromStoreRoom.where.choices,[totalFromStoreRoom.where.answer],"どこに演算器を置き、使える演算がどう変わるかを見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-where"},
+   {...scenario("どんな時に記録側で足し、何を注意しますか？",totalFromStoreRoom.conditions.choices,[totalFromStoreRoom.conditions.answer],"必要な答えの形、更新された値の範囲、準備にかかる時間を見ます。"),operationTrial:"fpl-workshop-send-only-the-total-from-the-store-room-conditions"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

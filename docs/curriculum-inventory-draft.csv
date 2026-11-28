@@ -785,7 +785,7 @@ AR-Heterogeneity:学習成果:KA Core:2,AR,AR-Heterogeneity,学習成果,KA Core
 AR-Heterogeneity:学習成果:KA Core:3,AR,AR-Heterogeneity,学習成果,KA Core,3,メモリ接続の違いと遅延・性能への影響を示す,ゲーム内の代替評価を検証済み,逐次読込みの接続ごとの待ちを比べ、実GPUで実行した配置と送受信の数を読み取り、再計測条件を選ぶ。,coverage-ar-heterogeneity.md,31,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:4,AR,AR-Heterogeneity,学習成果,KA Core,4,専用アクセラレータと汎用 CPU の使い分け,ゲーム内の代替評価を検証済み,GPUとCPUで同じ計算結果を全件照合した記録と、準備を含む専用機の固定費用から、サイズと再利用に合う道具を選ぶ。,coverage-ar-heterogeneity.md,32,原典照合結果は監査記録参照
 AR-Heterogeneity:学習成果:KA Core:5,AR,AR-Heterogeneity,学習成果,KA Core,5,ベクトルとスカラの設計原理の違いを列挙,ゲーム内の代替評価を検証済み,32ビットの入力で一つずつと四つずつを比べ、端の処理、データ並び、演算が独立する条件を選ぶ。,coverage-ar-heterogeneity.md,33,原典照合結果は監査記録参照
-AR-Heterogeneity:学習成果:KA Core:6,AR,AR-Heterogeneity,学習成果,KA Core,6,メモリ内処理の利点と欠点を列挙,部分,874で記憶の近傍での集計と外部転送量を比較し、費用・整合性・方式の違いを説明。一般の PIM 構成、実測や自由な説明は未評価。,coverage-ar-heterogeneity.md,34,原典照合結果は監査記録参照
+AR-Heterogeneity:学習成果:KA Core:6,AR,AR-Heterogeneity,学習成果,KA Core,6,メモリ内処理の利点と欠点を列挙,ゲーム内の代替評価を検証済み,同じ総和を作る転送量、近くの計算と記憶自体を利用する計算、対応演算、更新・同期、準備・再分配の限界を選ぶ。,coverage-ar-heterogeneity.md,34,原典照合結果は監査記録参照
 AR-IO:トピック:CS Core:1,AR,AR-IO,トピック,CS Core,1,入出力の基礎,部分,454・105で受渡し、ポーリング、割込みの固定例。入出力全般や実装は未評価。,coverage-ar-io.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-IO:トピック:CS Core:1a,AR,AR-IO,トピック,CS Core,1a,ハンドシェイクとバッファ,検証済み,validとreadyの4条件、満杯での保持・再開、同じ立上りで排出と格納、有限の1/2枠を比較。,coverage-ar-io.md,10,原典照合結果は監査記録参照
 AR-IO:トピック:CS Core:1b,AR,AR-IO,トピック,CS Core,1b,プログラムによる入出力,検証済み,CPUが状態ビットを確認してからデータを読み、消費・保存・期限切れを識別する。I/Oの通知とCPU/DMAの転送主体を区別。,coverage-ar-io.md,11,原典照合結果は監査記録参照

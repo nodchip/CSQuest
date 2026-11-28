@@ -1,3 +1,4 @@
+import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
 import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
 import {fitCalculatingPlates} from "./workshop-fit-small-calculating-plates-together.js";
 import {whenTwoPulsesMeet} from "./workshop-pass-a-signal-when-the-two-pulses-meet.js";
@@ -5377,6 +5378,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-only-the-total-from-the-store-room-payload":{button:'workshop-send-only-the-total-from-the-store-room-trial',label:"全て運ぶ場合と部分和を運ぶ場合を比べる",success:"答えを保ったまま、運ぶ記録を小さくできました。",run:totalFromStoreRoom.payload.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-only-the-total-from-the-store-room-where":{button:'workshop-send-only-the-total-from-the-store-room-trial',label:"記憶と計算の三つの置き方を見る",success:"記憶の近くに置くことと、記憶の動作を利用することを区別できました。",run:totalFromStoreRoom.where.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-only-the-total-from-the-store-room-conditions":{button:'workshop-send-only-the-total-from-the-store-room-trial',label:"記録側で行う利点と制約を調べる",success:"記録庫の使い方を、答えと費用を比べて選べました。",run:totalFromStoreRoom.conditions.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-which-orders-suit-each-design-train":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"過去の仕事から境界を選ぶ",success:"新しい注文に試せる規則を選べました。",run:learnOrdersForDesign.train.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-which-orders-suit-each-design-check":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"学習に使わなかった注文を調べる",success:"予測が当たった場合と外れた場合を区別しました。",run:learnOrdersForDesign.check.run,draw:drawNoticeLogicTable},
  "fpl-workshop-learn-which-orders-suit-each-design-pick":{button:'workshop-learn-which-orders-suit-each-design-trial',label:"時間とエネルギーの予測を比べる",success:"注文の条件ごとに試す台を絞れました。",run:learnOrdersForDesign.pick.run,draw:drawNoticeLogicTable},
