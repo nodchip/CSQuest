@@ -1,3 +1,4 @@
+import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
 import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
@@ -7889,6 +7890,15 @@ export const newEntrances={
    {...scenario("二つの台が空いています。最初にどの札を渡しますか？",twoBenchJobs.assign.choices,[twoBenchJobs.assign.answer],"列の先頭から順に割り当てます。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-assign"},
    {...scenario("空くたびに次の札を渡すと、全体はいつ終わりますか？",twoBenchJobs.finish.choices,[twoBenchJobs.finish.answer],"最後に終わる仕事を探します。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-finish"},
    {...scenario("一つの装置でも、複数の仕事を進行中にできます。何を区別しますか？",twoBenchJobs.time.choices,[twoBenchJobs.time.answer],"同じ瞬間に装置が処理できる仕事の数を考えます。"),operationTrial:"fpl-workshop-share-four-jobs-between-two-benches-time"},
+  ]},
+ 'workshop-send-the-count-to-another-workshop':{region:'workshop',title:"離れた工房に荷の数を確かめられました",goal:"通信で依頼を送り、返信が来なかった依頼を確認しよう。",person:'lira',
+  endingAlt:"離れた二つの工房の間で、同じ依頼札を持つ使いが集計の返事を運んでいる。",
+  intro:"離れた工房に荷の集計を頼みます。鐘で知らせても向こうの帳面は見えません。知らせが途切れた場合も、同じ荷を二度数えないようにしましょう。",
+  lesson:"別の場所で進む処理は、依頼や結果を共有できる形式で伝えます。返信が長く来ないとき、受け手の処理が済んだかは確定しません。依頼に同じ識別子を付け、受け手が処理結果を記録すれば、同じ仕事の再送を見分けられる場合があります。記録と実際の処理を一緒に保つ方法も必要です。",
+  scenarios:[
+   {...scenario("離れた工房に荷の集計を頼みます。何を届けますか？",remoteTally.message.choices,[remoteTally.message.answer],"相手が読める情報を選びます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-message"},
+   {...scenario("時間を過ぎても返信がありません。次にどうしますか？",remoteTally.lost.choices,[remoteTally.lost.answer],"依頼が届かなかった場合と、返信が失われた場合を比べます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-lost"},
+   {...scenario("同じ依頼Aが二度届き、記録帳に最初の結果が残っています。何回集計しますか？",remoteTally.retry.choices,[remoteTally.retry.answer],"依頼を送った回数と、仕事をした回数を数えます。"),operationTrial:"fpl-workshop-send-the-count-to-another-workshop-retry"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

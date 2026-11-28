@@ -1,3 +1,4 @@
+import {remoteTally} from "./workshop-send-the-count-to-another-workshop.js";
 import {twoBenchJobs} from "./workshop-share-four-jobs-between-two-benches.js";
 import {workerAddresses} from "./workshop-find-which-worker-and-address-to-use.js";
 import {cartWorkOrder} from "./workshop-load-the-cart-before-everyone-has-finished.js";
@@ -5413,6 +5414,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-send-the-count-to-another-workshop-message":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信する情報と形式を選ぶ",success:"受け手が集計を始められました。",run:remoteTally.message.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-the-count-to-another-workshop-lost":{button:'workshop-send-the-count-to-another-workshop-trial',label:"通信の不確かな結果を区別する",success:"処理の状態を問い合わせられました。",run:remoteTally.lost.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-send-the-count-to-another-workshop-retry":{button:'workshop-send-the-count-to-another-workshop-trial',label:"再送と重複実行を区別する",success:"荷を一度だけ数えて返信できました。",run:remoteTally.retry.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-four-jobs-between-two-benches-assign":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"空いた台へ順に割り当てる",success:"二つの台が作業を始めました。",run:twoBenchJobs.assign.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-four-jobs-between-two-benches-finish":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"条件ごとの完了時刻を求める",success:"最後に終わる台を確認できました。",run:twoBenchJobs.finish.run,draw:drawNoticeLogicTable},
  "fpl-workshop-share-four-jobs-between-two-benches-time":{button:'workshop-share-four-jobs-between-two-benches-trial',label:"並行動作と物理的な同時実行を区別する",success:"進行中と同時に実行中の違いを説明できました。",run:twoBenchJobs.time.run,draw:drawNoticeLogicTable},
