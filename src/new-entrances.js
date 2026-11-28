@@ -1,3 +1,4 @@
+import {mixedRealityPrivacyComparison} from "./workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality.js";
 import {routeNoticeColorLayoutGestalt} from "./workshop-check-text-contrast-and-group-related-parts-of-a-route-notice.js";
 import {recoverAnErroneousRouteNotice} from "./workshop-recover-from-a-wrong-route-notice-with-an-explicit-undo.js";
 import {guideControllerTactileHardware} from "./workshop-design-a-controller-and-redundant-feedback-for-a-guide-device.js";
@@ -12591,6 +12592,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("二色の文字では、どちらが読みやすさの条件を満たしますか？",routeNoticeColorLayoutGestalt.observe.choices,[routeNoticeColorLayoutGestalt.observe.answer],"同じクリーム色の背景で比べた通常サイズの文字"),operationTrial:"fpl-workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-observe"},
    {...scenario("どの状態がどの門のものか、配置をどう変えますか？",routeNoticeColorLayoutGestalt.review.choices,[routeNoticeColorLayoutGestalt.review.answer],"場所と状態の対応を見せる"),operationTrial:"fpl-workshop-check-text-contrast-and-group-related-parts-of-a-route-notice-review"},
+  ]},
+ 'workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality':{region:'workshop',title:"VR・AR・MRの展示で、周りの空間がどこまで記録されるか調べよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"工房は橋の展示を三つの方法で作ります。仮想の図だけを見せる場合と、実際の部屋に図を重ねる場合で必要な情報を分けます。",
+  intro:"工房は橋の展示を三つの方法で作ります。仮想の図だけを見せる場合と、実際の部屋に図を重ねる場合で必要な情報を分けます。",
+  lesson:"XRの展示は、完全に仮想の環境から、実際の空間へ仮想物を重ねて操作する環境まであります。プライバシーを考えるには、表示の名称だけでなく、位置・動き・映像をどこで使い、保持し、共有するかと、周囲の人への影響を見ます。",
+  scenarios:[
+   {...scenario("三つの展示で使う信号と、画面に見せるものは何が違いますか？",mixedRealityPrivacyComparison.observe.choices,[mixedRealityPrivacyComparison.observe.answer],"三つの展示案の仮定"),operationTrial:"fpl-workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality-observe"},
+   {...scenario("展示に必要な体験と、取っておく情報の範囲をどう決めますか？",mixedRealityPrivacyComparison.review.choices,[mixedRealityPrivacyComparison.review.answer],"展示を始める前の設計"),operationTrial:"fpl-workshop-compare-privacy-when-using-simulated-vr-ar-and-mixed-reality-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
