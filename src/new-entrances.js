@@ -1,3 +1,4 @@
+import {windowAndIconSemantics} from "./workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it.js";
 import {lanternEventDispatch} from "./workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions.js";
 import {lanternVoiceEvents} from "./workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike.js";
 import {pointerCardPressFlow} from "./workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll.js";
@@ -11629,6 +11630,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("３０、５０、７０の順に光の値を送ります。灯りはそれぞれどうなりますか？",lanternEventDispatch.sensor.choices,[lanternEventDispatch.sensor.answer],"光の知らせを一つずつ送ります。最初は灯りが消えている"),operationTrial:"fpl-workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-sensor"},
    {...scenario("部品と通信から届く知らせを受けたとき、何を確認してから処理しますか？",lanternEventDispatch.queue.choices,[lanternEventDispatch.queue.answer],"別の部屋から届くメッセージと通信の結果"),operationTrial:"fpl-workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-queue"},
+  ]},
+ 'workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it':{region:'workshop',title:"確認の窓を閉じたあと、元の作業に戻れるようにしよう",goal:"窓を開いた時と閉じた時に操作する場所を決め、印の役割を伝えます。",person:'lira',
+  endingAlt:"保存や取消しの文字を添えた確認窓が開く作業帳",
+  intro:"作業帳に確認の小窓を作ります。小窓を閉じると次に何を押せるのか分からない人がいて、似た印を迷わず押せるかも調べます。",
+  lesson:"ウィンドウは一つの作業や内容を支える領域です。確認のように他の操作を一時停止する窓では、開閉とフォーカスを作業に合わせます。操作を表すアイコンは文字や読み上げる名前をそろえ、飾りと見分けられるようにします。",
+  scenarios:[
+   {...scenario("確認の窓を開き、取り消します。その前後でどこを操作できるようにしますか？",windowAndIconSemantics.window.choices,[windowAndIconSemantics.window.answer],"作業を閉じる前に確かめる小窓"),operationTrial:"fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-window"},
+   {...scenario("見た目が似た二つの印で、操作の違いをどう伝えますか？",windowAndIconSemantics.icon.choices,[windowAndIconSemantics.icon.answer],"作業帳に手入れの道具を置く"),operationTrial:"fpl-workshop-open-a-confirmation-window-and-return-to-the-tool-that-opened-it-icon"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
