@@ -44,9 +44,10 @@ const groups=[
  {id:'clock-state-and-work',title:"信号と状態から計算の動きを調べる",quests:['workshop-signals-and-marks','workshop-a-clock-to-keep-bits','workshop-gate-through-one-shift','workshop-one-state-from-many-trails','workshop-machines-keeping-their-place','workshop-count-the-same-panels','workshop-four-orders-at-the-counters']},
  {id:'shared-workshop-resources',title:"限られた道具と時間を分ける",quests:['workshop-give-each-job-enough','workshop-make-a-clock-for-jobs','workshop-choose-what-the-queue-should-protect']},
  {id:'trust-the-workshop-copy',title:"写しの更新と速さを調べる",quests:['workshop-which-copy-should-we-read','workshop-measures-that-answer-the-question','workshop-benchmarks-from-guild-orders','workshop-follow-the-cycles','workshop-the-work-that-cannot-be-shared','workshop-how-much-more-work','workshop-track-the-slow-path','workshop-listen-for-the-busy-step','workshop-test-one-ledger-setting','workshop-did-we-actually-time-the-work']},
- {id:'keep-the-workshop-running',title:"止まった仕事を見つけて戻す",quests:['workshop-where-the-failure-begins','workshop-which-light-stays-on','workshop-send-the-same-request-once-more']},
+ {id:'keep-the-workshop-running',title:"止まった仕事を見つけて戻す",quests:['workshop-where-the-failure-begins','workshop-which-light-stays-on','workshop-send-the-same-request-once-more','workshop-repair-the-altered-mark']},
 ];
 const prerequisites={
+ 'workshop-repair-the-altered-mark':["workshop-send-the-same-request-once-more"],
  'workshop-send-the-same-request-once-more':["workshop-which-light-stays-on"],
  'workshop-which-light-stays-on':["workshop-where-the-failure-begins"],
  'workshop-where-the-failure-begins':["workshop-did-we-actually-time-the-work"],

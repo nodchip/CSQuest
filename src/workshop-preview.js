@@ -1,3 +1,4 @@
+import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
@@ -5231,6 +5232,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-repair-the-altered-mark-correction":{button:'workshop-repair-the-altered-mark-trial',label:"確認の組から一箇所を直す",success:"一つの印を戻し、もう一度確認に通しました。",run:workshopRepairTheAlteredMarkTrials.correction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-repair-the-altered-mark-extended":{button:'workshop-repair-the-altered-mark-trial',label:"全体の確認で訂正するか判断する",success:"直せる場合と知らせる場合を区別しました。",run:workshopRepairTheAlteredMarkTrials.extended.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-repair-the-altered-mark-network":{button:'workshop-repair-the-altered-mark-trial',label:"CRCの検出と受け手での訂正を比べる",success:"通信に合う二つの使い方を選べました。",run:workshopRepairTheAlteredMarkTrials.network.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-repair-the-altered-mark-storage":{button:'workshop-repair-the-altered-mark-trial',label:"失われた記録の候補を確かめる",success:"復元できる装置数の範囲が分かりました。",run:workshopRepairTheAlteredMarkTrials.storage.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-request-once-more-uncertainty":{button:'workshop-send-the-same-request-once-more-trial',label:"消えた手紙と消えた返事を比べる",success:"返事だけで分からないことを区別しました。",run:workshopSendTheSameRequestOnceMoreTrials.uncertainty.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-request-once-more-recovered":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ番号で送って受け側の記録を見る",success:"届いた回数と実際に渡した回数を分けました。",run:workshopSendTheSameRequestOnceMoreTrials.recovered.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-the-same-request-once-more-effects":{button:'workshop-send-the-same-request-once-more-trial',label:"同じ依頼を送り直して結果を比べる",success:"繰り返しても結果を保つ方法を選びました。",run:workshopSendTheSameRequestOnceMoreTrials.effects.run,draw:drawNoticeLogicTable},

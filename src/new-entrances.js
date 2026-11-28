@@ -1,3 +1,4 @@
+import {workshopRepairTheAlteredMarkTrials} from "./workshop-repair-the-altered-mark.js";
 import {workshopSendTheSameRequestOnceMoreTrials} from "./workshop-send-the-same-request-once-more.js";
 import {workshopWhichLightStaysOnTrials} from "./workshop-which-light-stays-on.js";
 import {workshopWhereTheFailureBeginsTrials} from "./workshop-where-the-failure-begins.js";
@@ -5910,6 +5911,16 @@ export const newEntrances={
    {...scenario("送り直すとき、荷物が二回届かないようにするには？",workshopSendTheSameRequestOnceMoreTrials.recovered.choices,[workshopSendTheSameRequestOnceMoreTrials.recovered.answer],"前の番号と照合してから、確認を返します。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-recovered"},
    {...scenario("点灯、数を増やす、番号で重複を防ぐの三つは、再試行で何が違いますか？",workshopSendTheSameRequestOnceMoreTrials.effects.choices,[workshopSendTheSameRequestOnceMoreTrials.effects.answer],"一回だけ行った結果と、同じ依頼が二回来た結果を比べます。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-effects"},
    {...scenario("異常が見つかってから、利用者が安心して次に進めるまでに何をしますか？",workshopSendTheSameRequestOnceMoreTrials.steps.choices,[workshopSendTheSameRequestOnceMoreTrials.steps.answer],"異常を知ること、問題を抑えること、元に戻すことの順です。"),operationTrial:"fpl-workshop-send-the-same-request-once-more-steps"},
+  ]},
+ 'workshop-repair-the-altered-mark':{region:'workshop',title:"確認用の印を使って、変わった記録を見つけて直す",goal:"検出だけできる場合と、変わった場所を直せる場合を試そう。",person:'lira',
+  endingAlt:"工房の仲間が色の付いた確認用の印から、間違った一つのガラス札の位置を見つける。",
+  intro:"遠くから届いた七つの印で、一つだけ違う色になりました。確認用の印がどの組で合わないか調べ、場所を直してください。通信だけでなく、工房の記憶や、離れた装置に分けて置いた記録も調べます。",
+  lesson:"冗長な情報を加えると、記録が変わったことを検出したり、条件を満たす場合に訂正したりできます。メモリのような記録では単一の誤りを直し二重を検出する符号を使えます。通信のCRCは検出し、訂正できる符号では再送を待たない場合があります。装置に分けた記録では、残ったデータと確認札から失った一枚を復元できます。",
+  scenarios:[
+   {...scenario("確認用の組2と4が合いません。印が一箇所だけ変わったなら、どこを直しますか？",workshopRepairTheAlteredMarkTrials.correction.choices,[workshopRepairTheAlteredMarkTrials.correction.answer],"不一致の組の番号を足して、位置を探します。"),operationTrial:"fpl-workshop-repair-the-altered-mark-correction"},
+   {...scenario("位置を示す確認が同じでも、一箇所と二箇所の誤りをどう区別しますか？",workshopRepairTheAlteredMarkTrials.extended.choices,[workshopRepairTheAlteredMarkTrials.extended.answer],"全体を一つの組にした確認の結果も見ます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-extended"},
+   {...scenario("通信で誤りが見つかったとき、返事ですぐ送り直してもらえないならどうしますか？",workshopRepairTheAlteredMarkTrials.network.choices,[workshopRepairTheAlteredMarkTrials.network.answer],"検出で分かることと、訂正できる符号が持つ情報を分けます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-network"},
+   {...scenario("三つに分けた装置のうち一つか二つが止まりました。何が復元できますか？",workshopRepairTheAlteredMarkTrials.storage.choices,[workshopRepairTheAlteredMarkTrials.storage.answer],"残った記録と、確認札の数を見ます。"),operationTrial:"fpl-workshop-repair-the-altered-mark-storage"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
