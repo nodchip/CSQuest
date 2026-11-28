@@ -1,3 +1,4 @@
+import {implicitOrderingContractAndRisks} from "./workshop-find-an-undocumented-ordering-assumption-before-changing-a-list.js";
 import {verifyDocumentationAndInstructionalArtifacts} from "./workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it.js";
 import {asyncAndConcurrentMessageTestPlan} from "./workshop-plan-tests-for-out-of-order-duplicate-and-missing-route-updates.js";
 import {monotonicTimingForBenchmarks} from "./workshop-measure-elapsed-time-with-a-monotonic-clock-and-repeat-small-operations.js";
@@ -13518,6 +13519,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("手引きの順、名前、結果をどう検証しますか？",verifyDocumentationAndInstructionalArtifacts.observe.choices,[verifyDocumentationAndInstructionalArtifacts.observe.answer],"文書と動作を照合する箇所"),operationTrial:"fpl-workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it-observe"},
    {...scenario("手引きや教材が目的に合うか、どのように使って確かめますか？",verifyDocumentationAndInstructionalArtifacts.review.choices,[verifyDocumentationAndInstructionalArtifacts.review.answer],"教材が目的に合うか"),operationTrial:"fpl-workshop-verify-a-ferry-guide-against-its-interface-and-validate-it-by-following-it-review"},
+  ]},
+ 'workshop-find-an-undocumented-ordering-assumption-before-changing-a-list':{region:'workshop',title:"便の一覧を変える前に、書いていない並び順を誰かが使っていないか確かめよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+  endingAlt:"工房の一覧は、便の番号と時刻を返すと書いてあります。これまでは番号順に並んでいたので、先頭の便を使う人がいました。",
+  intro:"工房の一覧は、便の番号と時刻を返すと書いてあります。これまでは番号順に並んでいたので、先頭の便を使う人がいました。",
+  lesson:"暗黙のインターフェースには、文書にない順序、既定値や副作用があります。使い手が観察した結果から依存が生まれることがあります。公開した約束と使われ方を分け、変更のリスクと移行を考えます。",
+  scenarios:[
+   {...scenario("書いていない順序が変わると、どのような影響が出ますか？",implicitOrderingContractAndRisks.observe.choices,[implicitOrderingContractAndRisks.observe.answer],"文書と、使われ方の違い"),operationTrial:"fpl-workshop-find-an-undocumented-ordering-assumption-before-changing-a-list-observe"},
+   {...scenario("違う使い方と並びの約束を、どう調査して記録しますか？",implicitOrderingContractAndRisks.review.choices,[implicitOrderingContractAndRisks.review.answer],"並びを変える場合の確認"),operationTrial:"fpl-workshop-find-an-undocumented-ordering-assumption-before-changing-a-list-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
