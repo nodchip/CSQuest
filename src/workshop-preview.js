@@ -1,3 +1,4 @@
+import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
 import {turnGlassMeasureQubit} from "./workshop-turn-the-glass-to-measure-a-qubit.js";
 import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
 import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
@@ -5391,6 +5392,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-compare-the-paired-marks-from-two-towers-pairs":{button:'workshop-compare-the-paired-marks-from-two-towers-trial',label:"ZとXの相関を照合する",success:"四つの状態を相関の組で区別できました。",run:pairedMarksTwoTowers.pairs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-paired-marks-from-two-towers-bell":{button:'workshop-compare-the-paired-marks-from-two-towers-trial',label:"四組の相関から勝率を比べる",success:"理想の量子模型で古典の局所的な上限を超えました。",run:pairedMarksTwoTowers.bell.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-compare-the-paired-marks-from-two-towers-alone":{button:'workshop-compare-the-paired-marks-from-two-towers-trial',label:"片側と双方の記録を分けて読む",success:"相関と知らせが届く条件を分けられました。",run:pairedMarksTwoTowers.alone.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-the-glass-to-measure-a-qubit-prepare":{button:'workshop-turn-the-glass-to-measure-a-qubit-trial',label:"水平と垂直の確率を比べる",success:"二つの状態を同じ基底で比べられました。",run:turnGlassMeasureQubit.prepare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-the-glass-to-measure-a-qubit-choose":{button:'workshop-turn-the-glass-to-measure-a-qubit-trial',label:"斜めの二つの結果を比べる",success:"測る向きで分布が変わることを確認しました。",run:turnGlassMeasureQubit.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-turn-the-glass-to-measure-a-qubit-measure":{button:'workshop-turn-the-glass-to-measure-a-qubit-trial',label:"続けて測った場合を比べる",success:"測定の前後でどの状態を使うかが分かりました。",run:turnGlassMeasureQubit.measure.run,draw:drawNoticeLogicTable},

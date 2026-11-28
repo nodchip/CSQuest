@@ -1,3 +1,4 @@
+import {pairedMarksTwoTowers} from "./workshop-compare-the-paired-marks-from-two-towers.js";
 import {turnGlassMeasureQubit} from "./workshop-turn-the-glass-to-measure-a-qubit.js";
 import {patternBehindTwoSlits} from "./workshop-read-the-pattern-behind-two-narrow-slits.js";
 import {oneLightMarkTwoPaths} from "./workshop-send-one-light-mark-through-two-paths.js";
@@ -7667,6 +7668,15 @@ export const newEntrances={
    {...scenario("甲と乙を水平・垂直で測ると、どんな確率になりますか？",turnGlassMeasureQubit.prepare.choices,[turnGlassMeasureQubit.prepare.answer],"振幅が複素数でも、大きさを二乗して考えます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-prepare"},
    {...scenario("位相の違いを見たい時、どの向きで測りますか？",turnGlassMeasureQubit.choose.choices,[turnGlassMeasureQubit.choose.answer],"斜めの測定では、水平と垂直の振幅を組み合わせます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-choose"},
    {...scenario("水平が得られた後は、次の測定をどう予測しますか？",turnGlassMeasureQubit.measure.choices,[turnGlassMeasureQubit.measure.answer],"結果を得た後の状態と、次に使う基底を見ます。"),operationTrial:"fpl-workshop-turn-the-glass-to-measure-a-qubit-measure"},
+  ]},
+ 'workshop-compare-the-paired-marks-from-two-towers':{region:'workshop',title:"離れた二つの塔の記録が揃いました",goal:"二人の量子ビットの記録を比べ、相関が観測できても片側だけでは知らせを読めないことを確かめよう。",person:'lira',
+  endingAlt:"二つの観測塔で職人がそれぞれの測定札を広げ、橋を渡ってきた報告を合わせている。",
+  intro:"二つの観測塔へ、対になった光の記録を分けて送りました。それぞれの観測と、記録を持ち寄った時に分かることを比べましょう。",
+  lesson:"もつれた二量子ビットでは、二人の測定結果を組にした時に、各自の結果だけからは分からない相関が現れます。ベル状態では測る基底によって相関が変わります。片方の人が行う操作で、もう片方だけが見られる分布を変えて知らせを送ることはできません。",
+  scenarios:[
+   {...scenario("四つのベル状態を、どの記録で区別しますか？",pairedMarksTwoTowers.pairs.choices,[pairedMarksTwoTowers.pairs.answer],"同じ基底で両方を測った時、二人の値が同じか見ます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-pairs"},
+   {...scenario("四組の測り方で、古典の規則と量子の模型をどう比べますか？",pairedMarksTwoTowers.bell.choices,[pairedMarksTwoTowers.bell.answer],"それぞれの組で、必要な一致または不一致を数えます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-bell"},
+   {...scenario("相手の報告が来る前に、測り方を知らせることはできますか？",pairedMarksTwoTowers.alone.choices,[pairedMarksTwoTowers.alone.answer],"二人を合わせた記録と、B側だけの数字を分けます。"),operationTrial:"fpl-workshop-compare-the-paired-marks-from-two-towers-alone"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
