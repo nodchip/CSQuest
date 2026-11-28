@@ -1,3 +1,4 @@
+import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
@@ -5337,6 +5338,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-the-way-back-from-two-calls-link":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"呼出しと復帰の番地を追う",success:"内側の台から戻る場所が分かりました。",run:wayBackFromTwoCalls.link.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-way-back-from-two-calls-frame":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"外側の戻り先をスタックに保存する",success:"新しい呼出しの後も、先の戻り先を読めました。",run:wayBackFromTwoCalls.frame.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-way-back-from-two-calls-trace":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"二つの呼出しの実行の順をたどる",success:"元の依頼に、二つの計算を終えた値を返せました。",run:wayBackFromTwoCalls.trace.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-the-way-back-from-two-calls-agreement":{button:'workshop-keep-the-way-back-from-two-calls-trial',label:"呼出し規約で決めることを選ぶ",success:"工房の二つの台が同じ約束で働けるようになりました。",run:wayBackFromTwoCalls.agreement.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-loop-for-tiles-and-letters-array":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"配列を合計する命令の並びを選ぶ",success:"範囲を確認してから値を足せるようになりました。",run:loopForTilesAndLetters.array.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-loop-for-tiles-and-letters-results":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"配列と実行結果を比べる",success:"長さに応じて正しい数を合計できました。",run:loopForTilesAndLetters.results.run,draw:drawNoticeLogicTable},
  "fpl-workshop-build-a-loop-for-tiles-and-letters-text":{button:'workshop-build-a-loop-for-tiles-and-letters-trial',label:"文字列の読み込みと停止を選ぶ",success:"終端の場所が違っても、用意した範囲だけを読めました。",run:loopForTilesAndLetters.text.run,draw:drawNoticeLogicTable},

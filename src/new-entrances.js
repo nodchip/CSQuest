@@ -1,3 +1,4 @@
+import {wayBackFromTwoCalls} from "./workshop-keep-the-way-back-from-two-calls.js";
 import {loopForTilesAndLetters} from "./workshop-build-a-loop-for-tiles-and-letters.js";
 import {rightStartingPointForAddress} from "./workshop-use-the-right-starting-point-for-an-address.js";
 import {ordersForTheShutter} from "./workshop-turn-a-rule-into-orders-for-the-shutter.js";
@@ -7077,6 +7078,16 @@ export const newEntrances={
    {...scenario("同じ並びで、三つの配列の結果はどうなりますか？",loopForTilesAndLetters.results.choices,[loopForTilesAndLetters.results.answer],"何個を足せば停止するか、空の場合も確認します。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-results"},
    {...scenario("終端の0を探しながら、どう範囲を守りますか？",loopForTilesAndLetters.text.choices,[loopForTilesAndLetters.text.answer],"1バイト読むたびに、値と残りの長さを見ます。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-text"},
    {...scenario("読む幅に合う機械語を選べますか？",loopForTilesAndLetters.encode.choices,[loopForTilesAndLetters.encode.answer],"どちらもx10から読んでx6に置きますが、読む幅が違います。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-encode"},
+  ]},
+ 'workshop-keep-the-way-back-from-two-calls':{region:'workshop',title:"二つの依頼を呼び出し、元の仕事へ戻る",goal:"戻る番地を保存し、入れ子の処理を終えたら正しい位置へ戻ろう。",person:'lira',
+  endingAlt:"工房の使いが戻り先を示す印を受け取る前に、先の印を足元の浅い引き出しへ置いている。",
+  intro:"工房の加工台が、途中でもう一つの加工台に仕事を頼みます。頼むたびに戻る札が書き換わるので、二つの戻り先を別々に記録しておきましょう。",
+  lesson:"サブルーチンを呼ぶと、終わったときに戻る番地を記録します。途中で別の処理を呼ぶと、同じ場所に新しい戻り先を書く場合があります。そのときは、元の戻り先をスタックなどへ退避し、元の処理へ戻る前に復元します。",
+  scenarios:[
+   {...scenario("内側の処理を呼んだとき、どの番地を戻り先にしますか？",wayBackFromTwoCalls.link.choices,[wayBackFromTwoCalls.link.answer],"呼ぶ先と、呼出しの次にある命令を区別します。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-link"},
+   {...scenario("二つ目の戻り先に書き換える前に、何をどこへ置きますか？",wayBackFromTwoCalls.frame.choices,[wayBackFromTwoCalls.frame.answer],"raに残っている外側の戻り先とspを見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-frame"},
+   {...scenario("二つの計算が終わったら、どこに戻り、どの値を返しますか？",wayBackFromTwoCalls.trace.choices,[wayBackFromTwoCalls.trace.answer],"内側の復帰と外側の復帰を順にたどります。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-trace"},
+   {...scenario("他の計算台と処理を呼び合うには、何を同じ約束にしますか？",wayBackFromTwoCalls.agreement.choices,[wayBackFromTwoCalls.agreement.answer],"引数と戻り値と、作業前の値へ戻す場所を見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-agreement"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
