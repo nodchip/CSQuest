@@ -1,3 +1,4 @@
+import {rightRoadForEachDevice} from "./workshop-choose-the-right-road-for-each-device.js";
 import {outsideArchives} from "./workshop-choose-how-to-keep-the-outside-archives.js";
 import {devicesSenseAndDo} from "./workshop-match-the-devices-to-what-they-sense-and-do.js";
 import {bellToAnswerFirst} from "./workshop-choose-which-bell-to-answer-first.js";
@@ -5345,6 +5346,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-the-right-road-for-each-device-signals":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"アドレス・制御・データを見分ける",success:"相手と作業と値が決まりました。",run:rightRoadForEachDevice.signals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-right-road-for-each-device-axi":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"読み書きに使う道と応答を決める",success:"要求から完了までを追えました。",run:rightRoadForEachDevice.axi.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-right-road-for-each-device-topology":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"装置の接続に合う方式を選ぶ",success:"工房の各装置へ別の道を使って到達できました。",run:rightRoadForEachDevice.topology.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-the-right-road-for-each-device-decide":{button:'workshop-choose-the-right-road-for-each-device-trial',label:"接続や受け渡しの状態を確かめる",success:"装置が何を返したかを、つながりに沿って確認できました。",run:rightRoadForEachDevice.decide.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-keep-the-outside-archives-physical":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"二種類の記憶装置の部品を比べる",success:"同じ記録を置く二つの仕組みが分かりました。",run:outsideArchives.physical.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-keep-the-outside-archives-time":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"読取りの仕事ごとの所要時間を比べる",success:"倉庫の使い方によって待ち時間が変わると分かりました。",run:outsideArchives.time.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-to-keep-the-outside-archives-choose":{button:'workshop-choose-how-to-keep-the-outside-archives-trial',label:"二つの用途に合う装置を選ぶ",success:"倉庫ごとの条件に合わせて選べました。",run:outsideArchives.choose.run,draw:drawNoticeLogicTable},
