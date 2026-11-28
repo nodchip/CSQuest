@@ -1664,9 +1664,9 @@ GIT-Image:トピック:KA Core:2,GIT,GIT-Image,トピック,KA Core,2,色ヒス�
 GIT-Image:トピック:KA Core:2a,GIT,GIT-Image,トピック,KA Core,2a,色ヒストグラムの表現,検証済み,同じ周辺分布で組の分布が異なることを照合,coverage-git-image.md,15,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:2b,GIT,GIT-Image,トピック,KA Core,2b,正規化によるコントラスト強調,検証済み,端の値の基準、線形伸張、外れ値と範囲外の扱いを判断,coverage-git-image.md,16,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:3,GIT,GIT-Image,トピック,KA Core,3,画像の強調,部分,141・725・808・809等の空間・周波数の固定例。一般の画像やフィルタは未評価。,coverage-git-image.md,17,原典照合結果は監査記録参照・親子重複候補
-GIT-Image:トピック:KA Core:3a,GIT,GIT-Image,トピック,KA Core,3a,畳み込み,部分,141・661で１次元、725で３×３窓と非対称・対称な核の畳み込みと相互相関を比較。一般の画像や核は未評価。,coverage-git-image.md,18,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:3b,GIT,GIT-Image,トピック,KA Core,3b,ガウス等によるぼかし,部分,725で３×３の平均とガウス型重みを比較。一般の尺度、実画像と他の境界条件は未評価。,coverage-git-image.md,19,原典照合結果は監査記録参照
-GIT-Image:トピック:KA Core:3c,GIT,GIT-Image,トピック,KA Core,3c,ラプラシアン等による鮮鋭化,部分,141は１方向の二階差分、725は元画像から離散ラプラシアンを引く固定例。一般の強度と実画像は未評価。,coverage-git-image.md,20,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:3a,GIT,GIT-Image,トピック,KA Core,3a,畳み込み,検証済み,非対称の窓で反転と相互相関を区別し符号を求める,coverage-git-image.md,18,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:3b,GIT,GIT-Image,トピック,KA Core,3b,ガウス等によるぼかし,検証済み,正規化された二次元の窓を一様平均と比較し、二方向に分ける方法を確認,coverage-git-image.md,19,原典照合結果は監査記録参照
+GIT-Image:トピック:KA Core:3c,GIT,GIT-Image,トピック,KA Core,3c,ラプラシアン等による鮮鋭化,検証済み,ラプラシアンの符号と鮮鋭化後の値、ノイズへの影響を判断,coverage-git-image.md,20,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:3d,GIT,GIT-Image,トピック,KA Core,3d,周波数フィルタ,部分,141で空間の高域差分、175で４点変換、808で２×２、809で複素共役を含む４×４画像の成分を選択。一般の画像や連続的なフィルタは未評価。,coverage-git-image.md,21,原典照合結果は監査記録参照
 GIT-Image:トピック:KA Core:4,GIT,GIT-Image,トピック,KA Core,4,画像の復元,部分,458・727・810の固定例。一般の劣化・実画像・スペクトル推定は未評価。,coverage-git-image.md,22,原典照合結果は監査記録参照・親子重複候補
 GIT-Image:トピック:KA Core:4a,GIT,GIT-Image,トピック,KA Core,4a,ノイズ・劣化,部分,458で２値の乱れと候補を比較、724で小さな揺らぎの強調を比較。一般の劣化模型は未評価。,coverage-git-image.md,23,原典照合結果は監査記録参照

@@ -1,3 +1,4 @@
+import {imageKernelStrategies} from "./workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening.js";
 import {rotateGlazedPigments} from "./workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample.js";
 import {colorHistogramStretch} from "./workshop-read-color-histograms-and-stretch-contrast-without-using-outliers.js";
 import {emblemOperationOrder} from "./workshop-clean-a-speck-or-fill-a-hole-by-changing-the-order-of-binary-filters.js";
@@ -11755,6 +11756,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("図の色相を120°進めたとき、四つの見本はどの色になりますか？",rotateGlazedPigments.hue.choices,[rotateGlazedPigments.hue.answer],"四色の見本。色相H、彩度S、明るさの値V"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-hue"},
    {...scenario("色相を一周する場合と、明るさを同じにしたい場合は何を確かめますか？",rotateGlazedPigments.measure.choices,[rotateGlazedPigments.measure.answer],"色を変えた前後を確認する"),operationTrial:"fpl-workshop-rotate-the-hue-of-four-pigments-and-keep-the-gray-sample-measure"},
+  ]},
+ 'workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening':{region:'workshop',title:"絵の窓を反転し、ぼかした場合と輪郭を強めた場合を比べよう",goal:"窓の向きと重み、輪郭の差の計算によって、中央の画素がどう変わるか判断します。",person:'lira',
+  endingAlt:"ぼかした石版と輪郭を強めた石版を並べた工房",
+  intro:"工房に、点の乱れと見えづらい輪郭のある絵が届きました。小さな窓の重みを使い、目的の違う処理を試します。",
+  lesson:"畳み込みは反転した窓を動かして画素を重み付きで足します。ガウス型のぼかしは近い画素を重くし、小さな変化をならします。ラプラシアンによる鮮鋭化は周りと中心の差を強め、輪郭と同時に細かなノイズも強めることがあります。端の処理と値の範囲も確認します。",
+  scenarios:[
+   {...scenario("重みを置いた順と反転した順で、値はどう変わりますか？",imageKernelStrategies.direction.choices,[imageKernelStrategies.direction.answer],"中心の左右を見る３画素。左10、中央20、右30"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-direction"},
+   {...scenario("一様な平均とガウス型では、中心に残る値はいくつですか？",imageKernelStrategies.blur.choices,[imageKernelStrategies.blur.answer],"中心が64、それ以外が0の小さな明るい点"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-blur"},
+   {...scenario("ラプラシアンで輪郭を強めると元の値とノイズはどうなりますか？",imageKernelStrategies.sharp.choices,[imageKernelStrategies.sharp.answer],"中心8の周りに、上下左右の4が並ぶ"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-sharp"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
