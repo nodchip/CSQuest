@@ -1,3 +1,4 @@
+import {elicitFerryRequirementsFromSources} from "./workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers.js";
 import {checkReservationRequirementProperties} from "./workshop-check-whether-reservation-requirements-are-consistent-and-testable.js";
 import {userStoryOrUseCaseTradeoff} from "./workshop-compare-when-to-use-a-user-story-or-a-detailed-use-case.js";
 import {functionalFerryPassRequirements} from "./workshop-turn-a-ferry-pass-user-story-into-a-verifiable-functional-requirement.js";
@@ -12888,6 +12889,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("矛盾と条件が決まっていない箇所を、どう解消して確かめますか？",checkReservationRequirementProperties.observe.choices,[checkReservationRequirementProperties.observe.answer],"相談から書かれた条件"),operationTrial:"fpl-workshop-check-whether-reservation-requirements-are-consistent-and-testable-observe"},
    {...scenario("合意した条件で、どの振る舞いが必要、許される、禁止のどれですか？",checkReservationRequirementProperties.review.choices,[checkReservationRequirementProperties.review.answer],"合意した仕様での振る舞い"),operationTrial:"fpl-workshop-check-whether-reservation-requirements-are-consistent-and-testable-review"},
+  ]},
+ 'workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers':{region:'workshop',title:"旅人、受付係、道具を守る人から、違う用件を集めよう",goal:"相談から動作の条件を決め、どの記録や試験が必要かを選びます。",person:'lira',
+  endingAlt:"工房が船の受付を見直します。何を聞きたいかと、だれから、どう根拠を集めるかを選びます。",
+  intro:"工房が船の受付を見直します。何を聞きたいかと、だれから、どう根拠を集めるかを選びます。",
+  lesson:"要件を集めるには、利用者、運用・管理、問い合わせなど複数の人と資料を調べます。質問紙、面接、行動の観察や集計は得られる情報や偏りが違います。確認した目標と矛盾や未確認の内容を分けます。",
+  scenarios:[
+   {...scenario("船の受付と使う場面から、誰の必要をどんな方法で調べますか？",elicitFerryRequirementsFromSources.observe.choices,[elicitFerryRequirementsFromSources.observe.answer],"必要を知っている人と場面"),operationTrial:"fpl-workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers-observe"},
+   {...scenario("それぞれの方法で得られることと、次に補う証拠は何ですか？",elicitFerryRequirementsFromSources.review.choices,[elicitFerryRequirementsFromSources.review.answer],"方法ごとに得やすいこと"),operationTrial:"fpl-workshop-collect-ferry-requirements-from-travelers-staff-and-maintainers-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
