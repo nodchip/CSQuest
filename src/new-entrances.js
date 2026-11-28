@@ -1,3 +1,4 @@
+import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
@@ -8319,6 +8320,15 @@ export const newEntrances={
    {...scenario("帳面を読む二人と書きたい一人が来ました。誰を同時に通せますか？",readWriteLocksAndAlternatives.readers.choices,[readWriteLocksAndAlternatives.readers.answer],"変更しない読取りと書込みを分けます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-readers"},
    {...scenario("新版を使う方法と、読み直す方法と、同じ鍵を二度取る方法をどう区別しますか？",readWriteLocksAndAlternatives.variant.choices,[readWriteLocksAndAlternatives.variant.answer],"どの人が、どの版をいつ使うか見ます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-variant"},
    {...scenario("番号札、何度も調べる待ち、一時休止はどう組み合わせますか？",readWriteLocksAndAlternatives.wait.choices,[readWriteLocksAndAlternatives.wait.answer],"次に進む人と、待ちの負担を分けます。"),operationTrial:"fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-wait"},
+  ]},
+ 'workshop-choose-how-to-reserve-or-check-a-ledger-update':{region:'workshop',title:"帳面が混み合う時の取引方法を選べました",goal:"書く前に版を確かめる方法と、先に書く権利を取る方法を比べよう。",person:'lira',
+  endingAlt:"二つの窓口の係が、更新用の版を示す札と書き込みを許す鍵を別々に確認している。",
+  intro:"二つの窓口で同じ帳面を更新します。先に読んで後で版を確かめる場合と、始める時に書き手を決める場合を比べましょう。",
+  lesson:"楽観的な取引では、先に仕事を進め、確定する時に読んだ版などが今も有効か確認します。保守的な方法では、ほかの更新を制限する権利を先に取得できます。競合が多ければ再試行が増え、権利を先に取ればほかの活動を待たせる場合があります。",
+  scenarios:[
+   {...scenario("二人が同じ版を読み、西が先に更新しました。東はどう進みますか？",transactionConcurrencyControl.check.choices,[transactionConcurrencyControl.check.answer],"東が期待した版と現在の版を見ます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-check"},
+   {...scenario("西が先に書き込みを予約しました。東はどうしますか？",transactionConcurrencyControl.reserve.choices,[transactionConcurrencyControl.reserve.answer],"確定と、次の書き手が取れる時刻を分けます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-reserve"},
+   {...scenario("競合が増えた場合、何を比べて方法を決めますか？",transactionConcurrencyControl.cost.choices,[transactionConcurrencyControl.cost.answer],"やり直す量と、書ける時まで待つ負担を見ます。"),operationTrial:"fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {transactionConcurrencyControl} from "./workshop-choose-how-to-reserve-or-check-a-ledger-update.js";
 import {readWriteLocksAndAlternatives} from "./workshop-choose-who-may-read-and-who-must-wait-to-write.js";
 import {resourceOwnershipTransfer} from "./workshop-pass-the-instrument-to-one-responsible-workbench.js";
 import {progressAndFairness} from "./workshop-see-who-can-finish-while-the-shared-work-progresses.js";
@@ -5456,6 +5457,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-check":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"確定に使った版を確かめる",success:"古い版で上書きすることを避けられました。",run:transactionConcurrencyControl.check.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-reserve":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"予約を取る時と値を読む時を確かめる",success:"書く権利の取得を調整できました。",run:transactionConcurrencyControl.reserve.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-how-to-reserve-or-check-a-ledger-update-cost":{button:'workshop-choose-how-to-reserve-or-check-a-ledger-update-trial',label:"競合の下での費用を比べる",success:"目的に応じて取引の方法を選べました。",run:transactionConcurrencyControl.cost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-readers":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"読書きロックの使い方を選ぶ",success:"読み手と書き手の通し方を決められました。",run:readWriteLocksAndAlternatives.readers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-variant":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"ロックや公開の方式を読み分ける",success:"方式ごとの動きを整理できました。",run:readWriteLocksAndAlternatives.variant.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-who-may-read-and-who-must-wait-to-write-wait":{button:'workshop-choose-who-may-read-and-who-must-wait-to-write-trial',label:"順番と待つ方法を比較する",success:"工房に合う待つ条件を選べました。",run:readWriteLocksAndAlternatives.wait.run,draw:drawNoticeLogicTable},
