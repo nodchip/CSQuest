@@ -1,3 +1,4 @@
+import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
 import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
 import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
 import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
@@ -10805,6 +10806,15 @@ export const newEntrances={
    {...scenario("矢印の先に重みを一回移すと、三か所がどう変わりますか？",WorkshopRankAndLabels.rank.choices,[WorkshopRankAndLabels.rank.answer],"三か所の案内のつながりを調べる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-rank"},
    {...scenario("二色の印を隣に広げると、どの見込みになりますか？",WorkshopRankAndLabels.spread.choices,[WorkshopRankAndLabels.spread.answer],"印のある棚から、印のない棚へ広げる"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-spread"},
    {...scenario("順位と分類をどう確かめますか？",WorkshopRankAndLabels.check.choices,[WorkshopRankAndLabels.check.answer],"つながりの意味を考える"),operationTrial:"fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-check"},
+  ]},
+ 'workshop-combine-specialists-with-a-gate-and-check-its-routing':{region:'workshop',title:"天気に合わせて二つの予測を混ぜた",goal:"同じ重みと状況別の重みを比べ、得意な条件を読み違えたときにどこを試すか決めてください。",person:'lira',
+  endingAlt:"乾いた道と湿った道の担当が、状況を確認した係から仕事を受け取る工房",
+  intro:"工房には、乾いた道が得意な模型と、湿った道が得意な模型があります。案内係がどちらを重く見るか決めます。",
+  lesson:"ゲート付きアンサンブルは、入力に応じて専門の模型の重みを変えます。個々の模型と、どれに任せるかを決める部分の両方で誤りが起きるため、条件ごとに確かめます。",
+  scenarios:[
+   {...scenario("いつも同じ割合で混ぜる方式と、何が変わりますか？",WorkshopGatedExperts.models.choices,[WorkshopGatedExperts.models.answer],"二人の修理係の見込みを使う"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-models"},
+   {...scenario("重みが3/4と1/4のとき予測はどの値ですか？",WorkshopGatedExperts.mix.choices,[WorkshopGatedExperts.mix.answer],"ゲートが乾いた日だと強く見込んだ"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-mix"},
+   {...scenario("ゲートがいつも同じ答えを出すときは何を調べますか？",WorkshopGatedExperts.drift.choices,[WorkshopGatedExperts.drift.answer],"いつも乾いたと判断するようになった"),operationTrial:"fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-drift"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

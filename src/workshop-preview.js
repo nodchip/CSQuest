@@ -1,3 +1,4 @@
+import {WorkshopGatedExperts} from "./workshop-combine-specialists-with-a-gate-and-check-its-routing.js";
 import {WorkshopRankAndLabels} from "./workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points.js";
 import {WorkshopGraphicalInference} from "./workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types.js";
 import {WorkshopNaiveBayesOdds} from "./workshop-update-a-naive-bayes-decision-and-generate-two-clues-from-a-class.js";
@@ -5702,6 +5703,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-models":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"ゲート付きアンサンブルでは、状況を読む部分が専門の模型の重みを選びます。平均するだけの方式と比べられます。",run:WorkshopGatedExperts.models.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-mix":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"0.8×3/4＋0.2×1/4＝0.65です。重みの合計は１で、入力に応じた組み合わせになります。",run:WorkshopGatedExperts.mix.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-combine-specialists-with-a-gate-and-check-its-routing-drift":{button:'workshop-combine-specialists-with-a-gate-and-check-its-routing-trial',label:"この判断を試す",success:"個々の模型が当たっても、どれを重く見るかが間違えば全体が外れます。入力の条件が変わったときに確認します。",run:WorkshopGatedExperts.drift.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-rank":{button:'workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-trial',label:"この判断を試す",success:"PageRank は入ってくる重みを集めます。一様に配る1/12に、Bは(3/4)×(2/3)、Cは(3/4)×(1/3)を足します。",run:WorkshopRankAndLabels.rank.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-spread":{button:'workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-trial',label:"この判断を試す",success:"半教師あり学習では少数の既知の分類を、関係の強さに沿って広げられます。情報が届かない場所はこの方法では保留です。",run:WorkshopRankAndLabels.spread.run,draw:drawNoticeLogicTable},
  "fpl-workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-check":{button:'workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-trial',label:"この判断を試す",success:"同じ図でも、重みを決める問題と分類を広げる問題は違います。似ている関係とラベルが合うか別の印で確認します。",run:WorkshopRankAndLabels.check.run,draw:drawNoticeLogicTable},

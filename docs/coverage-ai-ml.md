@@ -124,7 +124,7 @@
 | 28a | Non-core | 重み付き多数決 | 検証済み | 同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md) |
 | 28b | Non-core | ブースティング・バギング | 検証済み | 記録を木ごとに復元抽出する方法と、誤りに合わせて手本の重みを更新する逐次学習を実測値で比べる。[検証記録](observatory-tree-votes-audit.md) |
 | 28c | Non-core | ランダムフォレスト | 検証済み | 各節の特徴候補を抽出し直した９本の木を作る。未抽出の札での評価を、取り置いたテストの評価と区別する。[検証記録](observatory-tree-votes-audit.md) |
-| 28d | Non-core | ゲート付きアンサンブル | 部分 | 1160で入力別の２専門家の配分と混合予測を操作。門や専門家の学習、実データと一般化は未評価。 |
+| 28d | Non-core | ゲート付きアンサンブル | 検証済み | 固定平均と入力依存の重み付き合成を計算し、ゲートの誤判断を診断 |
 | 29 | Non-core | 学習理論と汎化 | 部分 | 1025で VC 次元、1026で有限の固定候補と無誤差の手本に関する上限を比較。一般の学習理論は未評価。 |
 | 29a | Non-core | 学習理論の概要 | 部分 | 1025・1026の有限例と1268の独立性の比較。一般の学習可能性や理論全体は未評価。 |
 | 29b | Non-core | VC 次元 | 部分 | 1025で実数直線の片側境界と１区間について、点灯の全組合せと不可能な配置を確認。一般の仮説集合や自由な証明は未評価。 |
@@ -291,3 +291,5 @@ AI-ML 34g は依頼1188の実装と `tests/deep-q-workshop.test.js` を照合し
 操作、検証、評価の範囲は[観測を結ぶ見えない条件を図から推定した](workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types-audit.md)を参照。
 
 操作、検証、評価の範囲は[図のつながりで案内の順位と棚の分類を考えた](workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points-audit.md)を参照。
+
+操作、検証、評価の範囲は[天気に合わせて二つの予測を混ぜた](workshop-combine-specialists-with-a-gate-and-check-its-routing-audit.md)を参照。

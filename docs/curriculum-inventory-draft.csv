@@ -231,7 +231,7 @@ AI-ML:トピック:Non-core:28,AI,AI-ML,トピック,Non-core,28,アンサンブ
 AI-ML:トピック:Non-core:28a,AI,AI-ML,トピック,Non-core,28a,重み付き多数決,検証済み,同じ判定に票を投じても、重みを変えると同数や逆転が起きる。誤りが重なる場合の限界も比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,124,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28b,AI,AI-ML,トピック,Non-core,28b,ブースティング・バギング,検証済み,記録を木ごとに復元抽出する方法と、誤りに合わせて手本の重みを更新する逐次学習を実測値で比べる。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,125,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:28c,AI,AI-ML,トピック,Non-core,28c,ランダムフォレスト,検証済み,各節の特徴候補を抽出し直した９本の木を作る。未抽出の札での評価を、取り置いたテストの評価と区別する。[検証記録](observatory-tree-votes-audit.md),coverage-ai-ml.md,126,原典照合結果は監査記録参照
-AI-ML:トピック:Non-core:28d,AI,AI-ML,トピック,Non-core,28d,ゲート付きアンサンブル,部分,1160で入力別の２専門家の配分と混合予測を操作。門や専門家の学習、実データと一般化は未評価。,coverage-ai-ml.md,127,原典照合結果は監査記録参照
+AI-ML:トピック:Non-core:28d,AI,AI-ML,トピック,Non-core,28d,ゲート付きアンサンブル,検証済み,固定平均と入力依存の重み付き合成を計算し、ゲートの誤判断を診断,coverage-ai-ml.md,127,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:29,AI,AI-ML,トピック,Non-core,29,学習理論と汎化,部分,1025で VC 次元、1026で有限の固定候補と無誤差の手本に関する上限を比較。一般の学習理論は未評価。,coverage-ai-ml.md,128,原典照合結果は監査記録参照・親子重複候補
 AI-ML:トピック:Non-core:29a,AI,AI-ML,トピック,Non-core,29a,学習理論の概要,部分,1025・1026の有限例と1268の独立性の比較。一般の学習可能性や理論全体は未評価。,coverage-ai-ml.md,129,原典照合結果は監査記録参照
 AI-ML:トピック:Non-core:29b,AI,AI-ML,トピック,Non-core,29b,VC 次元,部分,1025で実数直線の片側境界と１区間について、点灯の全組合せと不可能な配置を確認。一般の仮説集合や自由な証明は未評価。,coverage-ai-ml.md,130,原典照合結果は監査記録参照
