@@ -1,3 +1,4 @@
+import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
 import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
 import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
@@ -9077,6 +9078,15 @@ export const newEntrances={
    {...scenario("一つの順を受け取ったとき、その候補をどう確かめますか？",courierTrailProofCases.checkTrail.choices,[courierTrailProofCases.checkTrail.answer],"すべての門をちょうど一度通れる順を確かめる"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-checkTrail"},
    {...scenario("問題がNP完全だというには、どの条件を満たしますか？",courierTrailProofCases.threeSets.choices,[courierTrailProofCases.threeSets.answer],"はい・いいえで答える問題の分類"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-threeSets"},
    {...scenario("あるNP完全問題が多項式時間で判定できたら、何が従いますか？",courierTrailProofCases.consequence.choices,[courierTrailProofCases.consequence.answer],"あるNP完全問題が多項式時間で判定できたら"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-consequence"},
+  ]},
+ 'workshop-turn-clause-tokens-into-a-graph-puzzle':{region:'workshop',title:"条件札を線の問題に写せました",goal:"節の条件を線で表し、線で結ばれていない札を選ぶ問題に写しましょう。",person:'lira',
+  endingAlt:"橋のそばで、職人が作業台の札と札を結ぶひもを確かめています。",
+  intro:"札に書いた x は x が真、¬x は x が偽という条件です。区切ったまとまりを節と呼び、各節の札を少なくとも一枚ずつ真にしたいとします。",
+  lesson:"帰着では、元の問題を多項式時間で写し、答えが同じになることを両方向から確かめます。帰着先がNPなら、NP完全性の条件も揃います。",
+  scenarios:[
+   {...scenario("札を同時に選べない条件は、どの線で表せますか？",clauseTokenGraphCases.tokens.choices,[clauseTokenGraphCases.tokens.answer],"節ごとに、条件の札を一つ選ぶ模型を作る"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-tokens"},
+   {...scenario("各節から一枚選び、どの二枚も線で結ばれなければ何が分かりますか？",clauseTokenGraphCases.set.choices,[clauseTokenGraphCases.set.answer],"線で結ばれた二枚を同時に選べない"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-set"},
+   {...scenario("同じ作り方を節の数が増えても使えるとき、独立集合について何を言えますか？",clauseTokenGraphCases.direction.choices,[clauseTokenGraphCases.direction.answer],"3-SAT から独立集合の判定へ帰着する"),operationTrial:"fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-direction"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -1,3 +1,4 @@
+import {clauseTokenGraphCases} from "./workshop-turn-clause-tokens-into-a-graph-puzzle.js";
 import {courierTrailProofCases} from "./workshop-verify-a-trail-without-searching-for-one.js";
 import {gateBudgetComparisonCases} from "./workshop-plan-an-answer-before-the-gates-open.js";
 import {orchardLookupCostsCases} from "./workshop-shorten-a-lookup-through-the-orchard.js";
@@ -5531,6 +5532,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-tokens":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"線で結ばれていない三枚を選べば、節が重ならず、矛盾する条件も避けられます。",run:clauseTokenGraphCases.tokens.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-set":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"選んだ札の条件を満たす真偽を割り当てれば、節ごとに少なくとも一つ真になります。",run:clauseTokenGraphCases.set.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-turn-clause-tokens-into-a-graph-puzzle-direction":{button:'workshop-turn-clause-tokens-into-a-graph-puzzle-trial',label:"この判断を試す",success:"先に難しさが分かっている問題から写し、両方向の同値と候補検証を確かめます。",run:clauseTokenGraphCases.direction.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-a-trail-without-searching-for-one-checkTrail":{button:'workshop-verify-a-trail-without-searching-for-one-trial',label:"この判断を試す",success:"順の長さ、門の重複、隣り合う門の道を調べれば、与えられた候補を検証できます。",run:courierTrailProofCases.checkTrail.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-a-trail-without-searching-for-one-threeSets":{button:'workshop-verify-a-trail-without-searching-for-one-trial',label:"この判断を試す",success:"NP完全には二つの条件が揃います。NP困難では帰着の条件を使います。",run:courierTrailProofCases.threeSets.run,draw:drawNoticeLogicTable},
  "fpl-workshop-verify-a-trail-without-searching-for-one-consequence":{button:'workshop-verify-a-trail-without-searching-for-one-trial',label:"この判断を試す",success:"変換と判定の両方が多項式時間なので、合わせても多項式時間です。",run:courierTrailProofCases.consequence.run,draw:drawNoticeLogicTable},
