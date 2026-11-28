@@ -1,3 +1,4 @@
+import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
 import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
 import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
@@ -5249,6 +5250,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-protect-the-layer-under-the-system-firmware":{button:'workshop-protect-the-layer-under-the-system-trial',label:"再設置する層と検査の結果を比べる",success:"問題の残る層を切り分けられました。",run:workshopProtectTheLayerUnderTheSystemTrials.firmware.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-layer-under-the-system-guests":{button:'workshop-protect-the-layer-under-the-system-trial',label:"仮想マシンの境界を選ぶ",success:"区切った作業場所で守る範囲が分かりました。",run:workshopProtectTheLayerUnderTheSystemTrials.guests.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-layer-under-the-system-devices":{button:'workshop-protect-the-layer-under-the-system-trial',label:"窓口と装置の記憶の保護を組み合わせる",success:"両方の制限が必要な場合を確認しました。",run:workshopProtectTheLayerUnderTheSystemTrials.devices.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-protect-the-layer-under-the-system-costs":{button:'workshop-protect-the-layer-under-the-system-trial',label:"安全な設定で境界の処理の費用を比べる",success:"対策にかかる時間が仕事によって異なる例を見ました。",run:workshopProtectTheLayerUnderTheSystemTrials.costs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-before-the-gate-starts-working-checkpoints":{button:'workshop-before-the-gate-starts-working-trial',label:"保存と起動の境界を確認する",success:"受付と別に守る場所が見つかりました。",run:workshopBeforeTheGateStartsWorkingTrials.checkpoints.run,draw:drawNoticeLogicTable},
  "fpl-workshop-before-the-gate-starts-working-boot":{button:'workshop-before-the-gate-starts-working-trial',label:"起動する部品と版の検証をたどる",success:"検査で止まる場所を見分けました。",run:workshopBeforeTheGateStartsWorkingTrials.boot.run,draw:drawNoticeLogicTable},
  "fpl-workshop-before-the-gate-starts-working-boundary":{button:'workshop-before-the-gate-starts-working-trial',label:"窓口で依頼者と対象の権限を合わせる",success:"記録を代理で読むときも許可を守れました。",run:workshopBeforeTheGateStartsWorkingTrials.boundary.run,draw:drawNoticeLogicTable},

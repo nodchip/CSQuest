@@ -1,3 +1,4 @@
+import {workshopProtectTheLayerUnderTheSystemTrials} from "./workshop-protect-the-layer-under-the-system.js";
 import {workshopBeforeTheGateStartsWorkingTrials} from "./workshop-before-the-gate-starts-working.js";
 import {workshopKeepAnOldToolWorkingInANewShopTrials} from "./workshop-keep-an-old-tool-working-in-a-new-shop.js";
 import {workshopChooseAPlanForEachMachineTrials} from "./workshop-choose-a-plan-for-each-machine.js";
@@ -6108,6 +6109,16 @@ export const newEntrances={
    {...scenario("起動係と中心の部品を、どの順で確かめますか？",workshopBeforeTheGateStartsWorkingTrials.boot.choices,[workshopBeforeTheGateStartsWorkingTrials.boot.answer],"最初に動くものが信頼できるとき、その後も確認をつなぎます。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-boot"},
    {...scenario("窓口は台帳を読めます。作業係から担当外の台帳を求められたら？",workshopBeforeTheGateStartsWorkingTrials.boundary.choices,[workshopBeforeTheGateStartsWorkingTrials.boundary.answer],"窓口の能力と、頼んだ人の許可は違います。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-boundary"},
    {...scenario("保存、起動、受付で保護をどう組み合わせますか？",workshopBeforeTheGateStartsWorkingTrials.tests.choices,[workshopBeforeTheGateStartsWorkingTrials.tests.answer],"一つの保護が違う境界でも働くか確かめます。"),operationTrial:"fpl-workshop-before-the-gate-starts-working-tests"},
+  ]},
+ 'workshop-protect-the-layer-under-the-system':{region:'workshop',title:"OSの下で動く部品と、分けた作業場所を守る",goal:"起動の前、仮想マシン、装置の動きで、どこまで確認するか決めよう。",person:'lira',
+  endingAlt:"工房の仲間が、共通の機械の基礎と、分けた二つの作業場所の境界を確かめる。",
+  intro:"工房では、一台の機械をいくつかの作業場所に分け、道具が別の記録に触れないようにします。OSより前に動く部分や、装置が直接記憶を使う場所にも確認が必要です。確認に使う時間が増える場合も比べてください。",
+  lesson:"ファームウェアはOSより前から動き、OSだけの再設置ではその状態が変わらない場合があります。仮想マシンではCPUの特権処理、記憶、装置をそれぞれ隔離します。CPUやファームウェアの弱点を抑える対策でOSが追加の仕事を行うことがあり、負担は通る境界と仕事の種類によります。",
+  scenarios:[
+   {...scenario("OSを再設置しても、起動した後に問題が繰り返す場合は何を調べますか？",workshopProtectTheLayerUnderTheSystemTrials.firmware.choices,[workshopProtectTheLayerUnderTheSystemTrials.firmware.answer],"起動する前の部品と、OSを置く記録を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-firmware"},
+   {...scenario("仮想マシンを分けるとき、CPU、記憶、装置をどう扱いますか？",workshopProtectTheLayerUnderTheSystemTrials.guests.choices,[workshopProtectTheLayerUnderTheSystemTrials.guests.answer],"道具自身が使える範囲と、装置が届く範囲も考えます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-guests"},
+   {...scenario("装置が記憶を直接使う場合は、窓口だけで十分ですか？",workshopProtectTheLayerUnderTheSystemTrials.devices.choices,[workshopProtectTheLayerUnderTheSystemTrials.devices.answer],"頼む人にある許可と、道具が到達できる場所を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-devices"},
+   {...scenario("CPUや起動前の部品への対策が、同じ仕事の時間にどう影響しますか？",workshopProtectTheLayerUnderTheSystemTrials.costs.choices,[workshopProtectTheLayerUnderTheSystemTrials.costs.answer],"保護が必要な境界を、何度通るか比べます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-costs"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -2545,9 +2545,9 @@ OS-Purpose:トピック:CS Core:6,OS,OS-Purpose,トピック,CS Core,6,各層で
 OS-Purpose:トピック:CS Core・例:6a,OS,OS-Purpose,トピック,CS Core・例,6a,未暗号化媒体の持出しによるアクセス,検証済み,OSの受付が適用されないオフラインの媒体と、その場で作用する暗号化と鍵の管理を分ける。,coverage-os-purpose.md,15,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6b,OS,OS-Purpose,トピック,CS Core・例,6b,OS 起動前の起動層への侵入,検証済み,OSより前の信頼の起点・起動係・中心部の検証順で、改変や許可していない版を止める境界を選ぶ。,coverage-os-purpose.md,16,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core・例:6c,OS,OS-Purpose,トピック,CS Core・例,6c,API 境界の不十分な認可による分離の迂回,検証済み,窓口のプロセスが持つ権限をそのまま使わず、代わりに動く場合も依頼者と対象に許可があるか照合する。,coverage-os-purpose.md,17,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6d,OS,OS-Purpose,トピック,CS Core・例,6d,ファームウェア脆弱性を通じた迂回,部分,1045で OS 再設置後も起動前の層が残り得る模型と LoJax の研究を比較。実機の脆弱性、検出・復旧は未評価。,coverage-os-purpose.md,18,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6e,OS,OS-Purpose,トピック,CS Core・例,6e,仮想機械の不十分な隔離によるホストへの攻撃,部分,828 は A に割り当てた装置が別のゲストの記憶を読む例。ホストへの攻撃、一般の隔離や実環境の安全性は未評価。,coverage-os-purpose.md,19,原典照合結果は監査記録参照
-OS-Purpose:トピック:CS Core・例:6f,OS,OS-Purpose,トピック,CS Core・例,6f,ハードウェア・ファームウェア脆弱性の緩和と性能への影響,部分,494 は投機後の状態と待機を比較。実対策の安全性や性能測定は未評価。,coverage-os-purpose.md,20,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6d,OS,OS-Purpose,トピック,CS Core・例,6d,ファームウェア脆弱性を通じた迂回,検証済み,起動前とOSの領域の信頼を別々に確認し、再設置だけで起動前の問題が解消しない模型を比較する。,coverage-os-purpose.md,18,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6e,OS,OS-Purpose,トピック,CS Core・例,6e,仮想機械の不十分な隔離によるホストへの攻撃,検証済み,ゲストとホストのCPU、物理メモリ、装置の境界を分け、認可と装置側のメモリ制限を組み合わせる。,coverage-os-purpose.md,19,原典照合結果は監査記録参照
+OS-Purpose:トピック:CS Core・例:6f,OS,OS-Purpose,トピック,CS Core・例,6f,ハードウェア・ファームウェア脆弱性の緩和と性能への影響,検証済み,OSと機器が担う対策をシステムの境界で考え、切替えの多さが追加の費用にどう影響するか比較する。,coverage-os-purpose.md,20,原典照合結果は監査記録参照
 OS-Purpose:トピック:CS Core:7,OS,OS-Purpose,トピック,CS Core,7,シェルとシステムプログラミングでの OS 機能の利用,部分,151〜153 は処理の受渡し、終了状態、環境変数。実シェルや API の記述は未評価。,coverage-os-purpose.md,21,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:1,OS,OS-Purpose,学習成果,CS Core,1,現代の OS の目的と機能を理解,ゲーム内の代替評価を検証済み,用途を決めるアプリと、共通の機能・資源・機器を仲介するOSの役割を、二プロセスのファイル実験や四機能で選ぶ。,coverage-os-purpose.md,27,原典照合結果は監査記録参照
 OS-Purpose:学習成果:CS Core:2,OS,OS-Purpose,学習成果,CS Core,2,用途ごとの設計上の問題を評価,ゲーム内の代替評価を検証済み,リアルタイム・モバイル・サーバーの固定条件から守る設計条件を選び、期限や電力、成功件数と保護を比較する。,coverage-os-purpose.md,28,原典照合結果は監査記録参照
