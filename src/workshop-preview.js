@@ -1,3 +1,4 @@
+import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
@@ -5479,6 +5480,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-local":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"実行主体と用途に合う方式を選ぶ",success:"仕事の要件に合わせて割り振れました。",run:applicationDomainsAndDesigns.local.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-larger":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"管理した設備、クラウド、別拠点の連携を比べる",success:"使える条件を整理できました。",run:applicationDomainsAndDesigns.larger.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-choose-where-to-run-each-kind-of-guild-work-choose":{button:'workshop-choose-where-to-run-each-kind-of-guild-work-trial',label:"必要な制約を満たす構成を選ぶ",success:"工房内で試せる案を選べました。",run:applicationDomainsAndDesigns.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-finish-the-running-total-one-round-at-a-time-level":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"同じ段階の元の値を使う",success:"みんなが同じ段階を読めました。",run:prefixScanSynchronization.level.run,draw:drawNoticeLogicTable},
  "fpl-workshop-finish-the-running-total-one-round-at-a-time-join":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"結果がそろった段階から次を計算する",success:"間隔2で累積和を求められました。",run:prefixScanSynchronization.join.run,draw:drawNoticeLogicTable},
  "fpl-workshop-finish-the-running-total-one-round-at-a-time-correct":{button:'workshop-finish-the-running-total-one-round-at-a-time-trial',label:"同期と段階ごとの参照を選ぶ",success:"二つの段階を混ぜずに計算できました。",run:prefixScanSynchronization.correct.run,draw:drawNoticeLogicTable},

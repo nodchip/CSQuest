@@ -1,3 +1,4 @@
+import {applicationDomainsAndDesigns} from "./workshop-choose-where-to-run-each-kind-of-guild-work.js";
 import {prefixScanSynchronization} from "./workshop-finish-the-running-total-one-round-at-a-time.js";
 import {eventDrivenChannelWork} from "./workshop-start-a-calculation-when-a-message-reaches-the-workshop.js";
 import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
@@ -8549,6 +8550,15 @@ export const newEntrances={
    {...scenario("一段目を計算します。どの状態の入力を各人が読みますか？",prefixScanSynchronization.level.choices,[prefixScanSynchronization.level.answer],"一人が早く書いた場合を考えます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-level"},
    {...scenario("一つ前を足す段階が済みます。次はいつ、何をしますか？",prefixScanSynchronization.join.choices,[prefixScanSynchronization.join.answer],"次の段階で使う間隔と、その元の値を見ます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-join"},
    {...scenario("二人が順を変えても結果を保つために、何を決めますか？",prefixScanSynchronization.correct.choices,[prefixScanSynchronization.correct.answer],"読む値と新しく書く値を分けます。"),operationTrial:"fpl-workshop-finish-the-running-total-one-round-at-a-time-correct"},
+  ]},
+ 'workshop-choose-where-to-run-each-kind-of-guild-work':{region:'workshop',title:"仕事ごとに合う計算の置き場所を決められました",goal:"仕事の始まり方、規模、通信、記録を置く条件を比べよう。",person:'lira',
+  endingAlt:"工房の会議で、近くの仕事場と離れた拠点の地図を開き、仕事を置く場所を相談している。",
+  intro:"工房で扱う仕事が増えました。手元で済む仕事、知らせで始める仕事、別の施設と協力する仕事を分けましょう。",
+  lesson:"分担の設計は、実行する装置、仕事を始める条件、データを持つ場所、通信や障害などの要件に合わせます。マルチコア、反応型、データ並列、クラスタ、クラウド、異なる管理者の拠点間連携は条件が違い、組み合わせる場合もあります。",
+  scenarios:[
+   {...scenario("一つの工房に、異なる三つの仕事が来ました。何を見て分け方を決めますか？",applicationDomainsAndDesigns.local.choices,[applicationDomainsAndDesigns.local.answer],"始めるきっかけと、同じ処理を使えるか見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-local"},
+   {...scenario("いくつかの拠点で協力します。構成を比べるには何を調べますか？",applicationDomainsAndDesigns.larger.choices,[applicationDomainsAndDesigns.larger.answer],"管理の違い、接続や資源の増減の条件を見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-larger"},
+   {...scenario("記録の持ち出しはできません。同じ計算が多い場合は何を選びますか？",applicationDomainsAndDesigns.choose.choices,[applicationDomainsAndDesigns.choose.answer],"早さ以外に、記録の所在と接続の条件を見ます。"),operationTrial:"fpl-workshop-choose-where-to-run-each-kind-of-guild-work-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
