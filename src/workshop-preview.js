@@ -1,3 +1,4 @@
+import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
 import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
@@ -5622,6 +5623,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-weights":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"TF はその掲示の回数、IDF は全体から語の珍しさを測る値です。ここでは TF×ln(全枚数 / 語を含む枚数) を使います。",run:NoticeRetrievalModel.weights.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-cosine":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"コサイン類似度は内積を二つの長さの積で割ります。B は 3/√10、C は 1/√2 です。",run:NoticeRetrievalModel.cosine.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-quality":{button:'workshop-rank-notices-by-rare-words-and-measure-what-was-missed-trial',label:"この判断を試す",success:"適合率は出した枚数のうち正解だった割合、再現率は正解の全枚数のうち見つけた割合です。",run:NoticeRetrievalModel.quality.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-counts":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"直前の語を使う二語の N グラムです。各回数に 1 を足し、合計も 4 から 7 へ更新します。",run:WordSmoothingTrail.counts.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-backoff":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"ここでは直前の記録がないので、条件を外した一語の分布を使います。これはバックオフの一例です。",run:WordSmoothingTrail.backoff.run,draw:drawNoticeLogicTable},
  "fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-hidden":{button:'workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-trial',label:"この判断を試す",success:"隠れマルコフモデルでは品詞が隠れた状態で、伝言の語が観測です。前の状態からの遷移と語の出力の両方で候補経路を比べます。",run:WordSmoothingTrail.hidden.run,draw:drawNoticeLogicTable},

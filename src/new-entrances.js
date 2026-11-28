@@ -1,3 +1,4 @@
+import {NoticeRetrievalModel} from "./workshop-rank-notices-by-rare-words-and-measure-what-was-missed.js";
 import {WordSmoothingTrail} from "./workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags.js";
 import {CorpusArchiveLibrary} from "./workshop-count-tagged-words-across-language-archives.js";
 import {messengerMeaningCases} from "./workshop-read-who-did-what-and-what-a-messenger-only-intends.js";
@@ -10005,6 +10006,15 @@ export const newEntrances={
    {...scenario("観測されなかった「消す」にどう備えますか？",WordSmoothingTrail.counts.choices,[WordSmoothingTrail.counts.answer],"「灯を」の次に出た三つの語"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-counts"},
    {...scenario("「合図を」の次の記録がないときは何を使いますか？",WordSmoothingTrail.backoff.choices,[WordSmoothingTrail.backoff.answer],"まだ記録のない直前の語"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-backoff"},
    {...scenario("二語目はどちらの品詞と考えますか？",WordSmoothingTrail.hidden.choices,[WordSmoothingTrail.hidden.answer],"最初の語の品詞が判明した伝言"),operationTrial:"fpl-workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags-hidden"},
+  ]},
+ 'workshop-rank-notices-by-rare-words-and-measure-what-was-missed':{region:'workshop',title:"役に立つ知らせの順位と見逃しを調べた",goal:"語の重み、検索語との近さ、検索結果に含まれる正解を順に比べてください。",person:'lira',
+  endingAlt:"二つの山の掲示を手に取り、見逃した札にも印をつける書庫の案内役",
+  intro:"雪で通れない道を探したい人がいます。山の掲示を語の重みで並べ、どれだけ見つかるかを調べましょう。",
+  lesson:"TF-IDF は一枚の中の語の回数と、全体でその語が出る掲示の少なさを組み合わせます。類似度は表示順を決めるために使い、適合率と再現率は返した結果を正解表と比べるために使います。",
+  scenarios:[
+   {...scenario("掲示 A の語の重みはどうなりますか？",NoticeRetrievalModel.weights.choices,[NoticeRetrievalModel.weights.answer],"同じ四枚の知らせから語の重みを作る"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-weights"},
+   {...scenario("検索語に近い方向の掲示はどれですか？",NoticeRetrievalModel.cosine.choices,[NoticeRetrievalModel.cosine.answer],"二つの語の重みを方向で比べる"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-cosine"},
+   {...scenario("二つの検索方法の適合率と再現率はいくつですか？",NoticeRetrievalModel.quality.choices,[NoticeRetrievalModel.quality.answer],"評判でなく正解表で検索を比べる"),operationTrial:"fpl-workshop-rank-notices-by-rare-words-and-measure-what-was-missed-quality"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
