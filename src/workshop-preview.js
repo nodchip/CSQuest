@@ -1,3 +1,4 @@
+import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
 import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
@@ -5494,6 +5495,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-direction":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"重み0の片道と存在しない道を分ける",success:"方向と道の有無を正しく記録できました。",run:adjacencyRepresentations.direction.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-persist":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"隣接リストと隣接行列を作り分ける",success:"二つの形で同じ道を持てました。",run:adjacencyRepresentations.persist.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-cost":{button:'workshop-read-the-same-routes-from-a-list-and-a-grid-trial',label:"記憶の量と探索操作を比べる",success:"目的に合う表現を選べました。",run:adjacencyRepresentations.cost.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-collide":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"衝突したキーを別々に保つ",success:"三枚とも失わずに記録できました。",run:hashCollisionsAndTombstones.collide.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-deletion":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"削除後も探索の道を保つ",success:"目印を越えて11に着けました。",run:hashCollisionsAndTombstones.deletion.run,draw:drawNoticeLogicTable},
  "fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-resize":{button:'workshop-keep-finding-keys-after-two-records-choose-the-same-slot-trial',label:"容量を変えてから再ハッシュする",success:"新しい置き場所で札を探せました。",run:hashCollisionsAndTombstones.resize.run,draw:drawNoticeLogicTable},

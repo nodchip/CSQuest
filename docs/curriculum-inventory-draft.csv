@@ -582,7 +582,7 @@ AL-Foundational:トピック:CS Core:6a,AL,AL-Foundational,トピック,CS Core,
 AL-Foundational:トピック:CS Core:7,AL,AL-Foundational,トピック,CS Core,7,ハッシュ表,部分,19・345〜347・1342・1343で衝突と拡張を操作。一般の実装と費用は未評価。,coverage-al-foundational.md,20,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:7a,AL,AL-Foundational,トピック,CS Core,7a,ハッシュ表、衝突処理と計算量,検証済み,連鎖・線形探索での衝突、削除印、容量変更と費用、偏りや高い使用率を比較する。,coverage-al-foundational.md,21,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:8,AL,AL-Foundational,トピック,CS Core,8,グラフの性質,部分,56で有向辺と閉路を操作。一般の性質は未評価。,coverage-al-foundational.md,22,原典照合結果は監査記録参照・親子重複候補
-AL-Foundational:トピック:CS Core:8a,AL,AL-Foundational,トピック,CS Core,8a,グラフの隣接表・隣接行列,部分,56で有向辺と閉路、172で２表現。全性質・一般の費用は未評価。,coverage-al-foundational.md,23,原典照合結果は監査記録参照
+AL-Foundational:トピック:CS Core:8a,AL,AL-Foundational,トピック,CS Core,8a,グラフの隣接表・隣接行列,検証済み,方向と重み0・辺なし、循環と孤立、隣接表と隣接行列の費用の比較。,coverage-al-foundational.md,23,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:9,AL,AL-Foundational,トピック,CS Core,9,木,部分,57・164・348・915で木の限定例を操作。一般の構造と証明は未評価。,coverage-al-foundational.md,24,原典照合結果は監査記録参照・親子重複候補
 AL-Foundational:トピック:CS Core:9a,AL,AL-Foundational,トピック,CS Core,9a,二分・多分木・探索木,部分,57で二分探索木、794で削除の６固定例。一般の多分木や削除・平衡化は未評価。,coverage-al-foundational.md,25,原典照合結果は監査記録参照
 AL-Foundational:トピック:CS Core:9b,AL,AL-Foundational,トピック,CS Core,9b,平衡木・ヒープ,部分,348で AVL 回転、164で最小ヒープ、915で赤黒木の挿入後の３修復例。一般の平衡化・削除や証明は未評価。,coverage-al-foundational.md,26,原典照合結果は監査記録参照

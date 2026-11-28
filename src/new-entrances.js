@@ -1,3 +1,4 @@
+import {adjacencyRepresentations} from "./workshop-read-the-same-routes-from-a-list-and-a-grid.js";
 import {hashCollisionsAndTombstones} from "./workshop-keep-finding-keys-after-two-records-choose-the-same-slot.js";
 import {linkedRecordRepresentations} from "./workshop-unhook-a-card-without-breaking-its-neighbors.js";
 import {arraysMatricesAndText} from "./workshop-read-the-right-value-from-a-row-column-or-string.js";
@@ -8699,6 +8700,15 @@ export const newEntrances={
    {...scenario("異なる札1、6、11が、すべて同じ位置を求めました。どう置きますか？",hashCollisionsAndTombstones.collide.choices,[hashCollisionsAndTombstones.collide.answer],"全部を使えるようにします。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-collide"},
    {...scenario("位置2の札を外しました。位置3にある11をどう探しますか？",hashCollisionsAndTombstones.deletion.choices,[hashCollisionsAndTombstones.deletion.answer],"初めから空いた場所と、後で削除した場所は違います。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-deletion"},
    {...scenario("棚の数を5から7に増やします。札をどう置き直しますか？",hashCollisionsAndTombstones.resize.choices,[hashCollisionsAndTombstones.resize.answer],"次の割り算で余りを求め直します。"),operationTrial:"fpl-workshop-keep-finding-keys-after-two-records-choose-the-same-slot-resize"},
+  ]},
+ 'workshop-read-the-same-routes-from-a-list-and-a-grid':{region:'workshop',title:"同じ道を、一覧と表から探せました",goal:"片道、長さ0、道のない場所を二つの表現で区別しよう。",person:'lira',
+  endingAlt:"谷の案内係が、えんぴつで描いた道の線と、出発地ごとの札と表を照合している。",
+  intro:"谷の四つの窓口を結ぶ片道の地図を記録します。通れる道だけの一覧と、全ての窓口を並べた表を比べましょう。",
+  lesson:"グラフは、地点とそれらを結ぶ辺で表せます。片道の辺は反対向きと別です。重みを付けた場合は、重み0の辺と辺が無い状態を区別します。隣接リストはある辺を並べ、隣接行列は全ての地点の組に一つずつ値を置きます。調べる操作や辺の少なさに合わせて選べます。",
+  scenarios:[
+   {...scenario("A→Bは時間0の道です。B→Aはありません。どう区別しますか？",adjacencyRepresentations.direction.choices,[adjacencyRepresentations.direction.answer],"方向と、道の存在を分けて考えます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-direction"},
+   {...scenario("同じ地図を一覧と表で持ちます。Aからの道はどう表せますか？",adjacencyRepresentations.persist.choices,[adjacencyRepresentations.persist.answer],"実際の道だけを並べるか、全ての欄に記すか考えます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-persist"},
+   {...scenario("道が少ない地図と多い地図を使います。どの方法にするかどう決めますか？",adjacencyRepresentations.cost.choices,[adjacencyRepresentations.cost.answer],"調べる操作と置く情報の数を見ます。"),operationTrial:"fpl-workshop-read-the-same-routes-from-a-list-and-a-grid-cost"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
