@@ -1,3 +1,4 @@
+import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
@@ -5645,6 +5646,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-incident":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"事故調査は、技術や人、組織で何が起きたかを調べ、事故を防ぐための情報を扱います。個々の法的責任の確定とは手続きが違います。",run:WorkshopHumanOversight.incident.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-supervise":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"監督する人が関われるよう、判断に必要な情報と停止・再開の権限を持たせます。",run:WorkshopHumanOversight.supervise.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-ethics":{button:'workshop-keep-human-oversight-and-read-where-responsibility-lies-trial',label:"この判断を試す",success:"ICRC は人道上の影響と責任を理由に、禁止と制限を提案しています。人が起動することと、その後の個別の判断を人が行うことは区別します。",run:WorkshopHumanOversight.ethics.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-study":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"地域と全国では比較と推定が違います。就業割合の差のポイントと、賃金の変化率も区別します。",run:WorkshopRobotImpacts.study.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-workers":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"同じ技術でも、誰が利益を受け、誰に負担が出るかは用途や制度で変わります。導入前後の関係者と現地の記録を確かめます。",run:WorkshopRobotImpacts.workers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-privacy":{button:'workshop-read-robot-employment-research-and-choose-rights-for-workers-trial',label:"この判断を試す",success:"カメラを止めても、距離センサーの地図や時刻から周囲の情報を知れる場合があります。集める前に用途と残す範囲を決めます。",run:WorkshopRobotImpacts.privacy.run,draw:drawNoticeLogicTable},

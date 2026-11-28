@@ -380,9 +380,9 @@ AI-Robotics:トピック:Non-core:14f,AI,AI-Robotics,トピック,Non-core,14f,�
 AI-Robotics:トピック:Non-core:15,AI,AI-Robotics,トピック,Non-core,15,応用と社会・経済・倫理,部分,1275・1278・1279で研究と架空の条件を扱う。社会的影響や法的責任全般は未評価。,coverage-ai-robotics.md,35,原典照合結果は監査記録参照・親子重複候補
 AI-Robotics:トピック:Non-core:15a,AI,AI-Robotics,トピック,Non-core,15a,社会・経済・就労,検証済み,産業ロボットの地域と全国推定、当事者の仕事・訓練・意見の機会を照合,coverage-ai-robotics.md,36,原典照合結果は監査記録参照
 AI-Robotics:トピック:Non-core:15b,AI,AI-Robotics,トピック,Non-core,15b,倫理・プライバシー,検証済み,実際の家庭内ロボットの研究も参考に、画像と非画像記録、最小化と用途の制御を選ぶ,coverage-ai-robotics.md,37,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:15c,AI,AI-Robotics,トピック,Non-core,15c,自律ロボットの責任,部分,1279で米国 NTSB の自動運転試験車事故報告を使い、認識・制御・運転者の監視・組織の安全管理を比較。法的責任と他の事故は未評価。,coverage-ai-robotics.md,38,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:15d,AI,AI-Robotics,トピック,Non-core,15d,自律兵器と倫理,部分,1280で ICRC の2021年の自律兵器に関する見解を読み、遠隔操作との違いと禁止・規制の提案を区別。他の立場・法的判断は未評価。,coverage-ai-robotics.md,39,原典照合結果は監査記録参照
-AI-Robotics:トピック:Non-core:15e,AI,AI-Robotics,トピック,Non-core,15e,人による監督・制御,部分,689で人が出発を確認する固定例。実際の監督や安全性は未評価。,coverage-ai-robotics.md,40,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:15c,AI,AI-Robotics,トピック,Non-core,15c,自律ロボットの責任,検証済み,事故調査の技術・監督・組織の要因と法的な責任確定を区別,coverage-ai-robotics.md,38,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:15d,AI,AI-Robotics,トピック,Non-core,15d,自律兵器と倫理,検証済み,ICRC の人道上の禁止・規制提案と人が行う個別判断を制度・倫理上の観点で読む,coverage-ai-robotics.md,39,原典照合結果は監査記録参照
+AI-Robotics:トピック:Non-core:15e,AI,AI-Robotics,トピック,Non-core,15e,人による監督・制御,検証済み,監督時の情報、停止と再開を決める権限を選ぶ,coverage-ai-robotics.md,40,原典照合結果は監査記録参照
 AI-Robotics:学習成果:未記載:1,AI,AI-Robotics,学習成果,未記載,1,実ロボットの能力・センサー・限界を列挙,ゲーム内の代替評価を検証済み,二機の役割、観測、処理、環境制約を表から選ぶ代替,coverage-ai-robotics.md,46,原典照合結果は監査記録参照・区分を要確認
 AI-Robotics:学習成果:未記載:2,AI,AI-Robotics,学習成果,未記載,2,センサー・作動部・ソフトウェアの統合,ゲーム内の代替評価を検証済み,観測・制御規則・車輪の入出力を固定操作でつなぐ,coverage-ai-robotics.md,47,原典照合結果は監査記録参照・区分を要確認
 AI-Robotics:学習成果:未記載:3,AI,AI-Robotics,学習成果,未記載,3,制御構造を用いてロボットをプログラム,ゲーム内の代替評価を検証済み,単純なセンサー値から車輪の値を求め、停止・再計画・再開順を組む代替,coverage-ai-robotics.md,48,原典照合結果は監査記録参照・区分を要確認

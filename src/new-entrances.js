@@ -1,3 +1,4 @@
+import {WorkshopHumanOversight} from "./workshop-keep-human-oversight-and-read-where-responsibility-lies.js";
 import {WorkshopRobotImpacts} from "./workshop-read-robot-employment-research-and-choose-rights-for-workers.js";
 import {WorkshopAssistiveTrust} from "./workshop-ask-before-helping-and-check-when-old-success-does-not-transfer.js";
 import {HumanRobotWorkshopCarry} from "./workshop-carry-with-a-person-using-space-and-clear-signals.js";
@@ -10235,6 +10236,15 @@ export const newEntrances={
    {...scenario("研究の数値をどう説明しますか？",WorkshopRobotImpacts.study.choices,[WorkshopRobotImpacts.study.answer],"米国の工場へのロボット導入を調べた研究"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-study"},
    {...scenario("仕事の変化について、誰に何を確かめますか？",WorkshopRobotImpacts.workers.choices,[WorkshopRobotImpacts.workers.answer],"同じ用途の機械をこの町に置くとき"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-workers"},
    {...scenario("人形の観測を、何のために、どれだけ残しますか？",WorkshopRobotImpacts.privacy.choices,[WorkshopRobotImpacts.privacy.answer],"機械の観測を作業の記録に使う"),operationTrial:"fpl-workshop-read-robot-employment-research-and-choose-rights-for-workers-privacy"},
+  ]},
+ 'workshop-keep-human-oversight-and-read-where-responsibility-lies':{region:'workshop',title:"自動で動く仕組みに人の確認と停止を残した",goal:"事故調査で挙げられた役割を分け、工房の監督を設計し、自律兵器に関する公開見解の意味を読んでください。",person:'lira',
+  endingAlt:"事故の記録と工房の荷台の停止の仕方を確かめる町の評議会",
+  intro:"町の評議会が、人の見守りが必要な装置について事故調査と公開資料を読みます。工房の荷台を運用するとき、誰が判断し、止められるかを決めます。",
+  lesson:"自律的に動く機器でも、人が判断の理由を知り、介入できる役割を決めます。事故調査で調べる複数の要因と法的責任を区別し、社会が求める制限を資料の位置づけと一緒に読みます。",
+  scenarios:[
+   {...scenario("事故報告は、誰の何を調べていますか？",WorkshopHumanOversight.incident.choices,[WorkshopHumanOversight.incident.answer],"自動走行の試験事故について報告を読む"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-incident"},
+   {...scenario("工房で、人が監督し続けるには何が必要ですか？",WorkshopHumanOversight.supervise.choices,[WorkshopHumanOversight.supervise.answer],"工房の荷台を人が見守る"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-supervise"},
+   {...scenario("この資料は人の判断と規制について何を求めていますか？",WorkshopHumanOversight.ethics.choices,[WorkshopHumanOversight.ethics.answer],"自律兵器に関する見解を資料で読む"),operationTrial:"fpl-workshop-keep-human-oversight-and-read-where-responsibility-lies-ethics"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
