@@ -2714,7 +2714,7 @@ PDC-Evaluation:トピック:KA Core:6e,PDC,PDC-Evaluation,トピック,KA Core,6
 PDC-Evaluation:トピック:KA Core:6f,PDC,PDC-Evaluation,トピック,KA Core,6f,DAG による仕事量・スパン・クリティカルパスの分析,検証済み,４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。,coverage-pdc-evaluation.md,20,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6g,PDC,PDC-Evaluation,トピック,KA Core,6g,テスト・デバッグと各種検査道具,検証済み,容量違反を起こす順を生成・検査・再現し、修正の後も回帰試験で確認する。,coverage-pdc-evaluation.md,21,原典照合結果は監査記録参照
 PDC-Evaluation:トピック:KA Core:6h,PDC,PDC-Evaluation,トピック,KA Core,6h,スループット・待ち・競合・通信等の測定と比較,検証済み,同じWorker計算で送る単位を変え、通信回数・総処理量・最初・p95を比較する。,coverage-pdc-evaluation.md,22,原典照合結果は監査記録参照
-PDC-Evaluation:トピック:KA Core:6i,PDC,PDC-Evaluation,トピック,KA Core,6i,応用分野固有の分析・評価,未照合,特定領域の実システムに対する固有の評価手法は未確認。,coverage-pdc-evaluation.md,23,原典照合結果は監査記録参照
+PDC-Evaluation:トピック:KA Core:6i,PDC,PDC-Evaluation,トピック,KA Core,6i,応用分野固有の分析・評価,検証済み,閉鎖がある道における最短コストを二つの実装で検算し、件数と応答の根拠を区別する。,coverage-pdc-evaluation.md,23,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:1,PDC,PDC-Evaluation,学習成果,CS Core,1,他の性質を守り並列・分散化できるよう仕様を修正,ゲーム内の代替評価を検証済み,独立する変換は複数で実行し、各結果を一回、元の順で公開する仕様を選ぶ。自由な仕様記述は評価外。,coverage-pdc-evaluation.md,29,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:2,PDC,PDC-Evaluation,学習成果,CS Core,2,並行性における安全性・活性を説明,ゲーム内の代替評価を検証済み,単独の正しい終了と、並行な操作順・飢餓について、違反状態と繰り返す反例を選ぶ。自由な説明は評価外。,coverage-pdc-evaluation.md,30,原典照合結果は監査記録参照
 PDC-Evaluation:学習成果:CS Core:3,PDC,PDC-Evaluation,学習成果,CS Core,3,各並列段階の不変条件を指定,ゲーム内の代替評価を検証済み,分担のID、部分結果と入力の対応、確定の条件を各並列段階で選ぶ。自由な仕様記述は評価外。,coverage-pdc-evaluation.md,31,原典照合結果は監査記録参照

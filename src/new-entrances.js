@@ -1,3 +1,4 @@
+import {evaluateRealRouteObjectives} from "./workshop-judge-the-fastest-open-route-before-advising-travelers.js";
 import {diagnoseStoreAvailability} from "./workshop-find-why-the-guild-ledger-stops-answering.js";
 import {workerReuseAndLifecycle} from "./workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order.js";
 import {batchingThroughputAndCommunication} from "./workshop-send-the-same-jobs-in-smaller-or-larger-bundles.js";
@@ -8519,6 +8520,15 @@ export const newEntrances={
    {...scenario("帳面の更新が期限までに終わりません。どの状態を調べますか？",diagnoseStoreAvailability.detect.choices,[diagnoseStoreAvailability.detect.answer],"各記録所の応答と、確定に必要な数を確かめます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-detect"},
    {...scenario("一か所の停止に備えて構成を変更します。何を試しますか？",diagnoseStoreAvailability.repair.choices,[diagnoseStoreAvailability.repair.answer],"もとの値を読むことと、新しい値を安全に書くことを考えます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-repair"},
    {...scenario("修正後は何を記録しますか？",diagnoseStoreAvailability.retest.choices,[diagnoseStoreAvailability.retest.answer],"ふだんと故障した時、確定できなかった操作を含めます。"),operationTrial:"fpl-workshop-find-why-the-guild-ledger-stops-answering-retest"},
+  ]},
+ 'workshop-judge-the-fastest-open-route-before-advising-travelers':{region:'workshop',title:"用途に合う経路の正しさと効率を確かめられました",goal:"到着に必要な時間を比べ、二つの経路検索を同じ基準で調べよう。",person:'lira',
+  endingAlt:"谷の地図に二つの道の候補を並べる係と、早く旅人に案内を出せるように経路の時間を確かめる係。",
+  intro:"旅人が道案内を頼みます。最も早く着ける道を返すため、時間と通れる道を調べ、二つの検索の答えを確かめましょう。",
+  lesson:"応用分野では、何が正しい答えかに合わせて評価します。経路案内では、道の本数と、道の通過時間の合計は異なる目標です。閉じた道を除くなどの条件を守ってから、探索する仕事の量、利用時の応答、複数の依頼がある時に使う資源を比べます。",
+  scenarios:[
+   {...scenario("通ってよい道から一番早く着くものを選びます。どちらを使いますか？",evaluateRealRouteObjectives.route.choices,[evaluateRealRouteObjectives.route.answer],"一つずつの道を通る時間を足します。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-route"},
+   {...scenario("同じ目的地へ、違う方法で経路を調べました。何を照合しますか？",evaluateRealRouteObjectives.check.choices,[evaluateRealRouteObjectives.check.answer],"それぞれの出発地と、同じ条件の答えを使います。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-check"},
+   {...scenario("二つの方式の候補を調べた回数が違います。次に何を確かめますか？",evaluateRealRouteObjectives.speed.choices,[evaluateRealRouteObjectives.speed.answer],"回数が何を数えたものかを見ます。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-speed"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

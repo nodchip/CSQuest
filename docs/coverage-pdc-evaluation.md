@@ -20,7 +20,7 @@
 | 6f | KA Core | DAG による仕事量・スパン・クリティカルパスの分析 | 検証済み | ４作業の時間を合計した８刻と、依存による最長経路７刻を区別する。 |
 | 6g | KA Core | テスト・デバッグと各種検査道具 | 検証済み | 容量違反を起こす順を生成・検査・再現し、修正の後も回帰試験で確認する。 |
 | 6h | KA Core | スループット・待ち・競合・通信等の測定と比較 | 検証済み | 同じWorker計算で送る単位を変え、通信回数・総処理量・最初・p95を比較する。 |
-| 6i | KA Core | 応用分野固有の分析・評価 | 未照合 | 特定領域の実システムに対する固有の評価手法は未確認。 |
+| 6i | KA Core | 応用分野固有の分析・評価 | 検証済み | 閉鎖がある道における最短コストを二つの実装で検算し、件数と応答の根拠を区別する。 |
 
 ## 例示学習成果
 
@@ -81,3 +81,5 @@
 操作、検証、評価の範囲は[計算の準備を繰り返さず、八件を処理できました](workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order-audit.md)を参照。
 
 操作、検証、評価の範囲は[帳面が答えられない原因と、復旧の条件を見つけました](workshop-find-why-the-guild-ledger-stops-answering-audit.md)を参照。
+
+操作、検証、評価の範囲は[用途に合う経路の正しさと効率を確かめられました](workshop-judge-the-fastest-open-route-before-advising-travelers-audit.md)を参照。
