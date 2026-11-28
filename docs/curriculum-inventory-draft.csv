@@ -3641,7 +3641,7 @@ SPD-Game:トピック:KA Core:4a,SPD,SPD-Game,トピック,KA Core,4a,ゲーム�
 SPD-Game:トピック:KA Core:4b,SPD,SPD-Game,トピック,KA Core,4b,発想・試作・反復・ビルド・試験・性能・移植・国際化・通信,検証済み,元の遊びの案・短い試作、仕様の検査、ビルド、表示・言語・通信の変更と反復を選ぶ,coverage-spd-game.md,23,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5a,SPD,SPD-Game,トピック,KA Core,5a,ゲームデザインの語彙・経験モデル,検証済み,MDAのルール・遊びの行動・経験を灯りの規則、手の計画、緊張や発見の観測に対応,coverage-spd-game.md,24,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5b,SPD,SPD-Game,トピック,KA Core,5b,利用者中心の設計・反復,検証済み,参加者の観察、仮説と試作、改善、アルファ・ベータで確認する範囲や運用の意見を選ぶ,coverage-spd-game.md,25,原典照合結果は監査記録参照
-SPD-Game:トピック:KA Core:5c,SPD,SPD-Game,トピック,KA Core,5c,ゲームのジャンル,未照合,ジャンル比較の照合が必要。,coverage-spd-game.md,26,原典照合結果は監査記録参照
+SPD-Game:トピック:KA Core:5c,SPD,SPD-Game,トピック,KA Core,5c,ゲームのジャンル,検証済み,探索や物語、役割、即時の操作、計画と対戦等を、主な行動や目的から比較,coverage-spd-game.md,26,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5d,SPD,SPD-Game,トピック,KA Core,5d,遊び手の多様性と分類,検証済み,分類は傾向を考える補助とし、操作、環境、好み、多様な参加者を重ねて捉える,coverage-spd-game.md,27,原典照合結果は監査記録参照
 SPD-Game:トピック:KA Core:5e,SPD,SPD-Game,トピック,KA Core,5e,娯楽以外へのゲーム技術,未照合,教育等での活用の学習体験を確認する必要がある。,coverage-spd-game.md,28,原典照合結果は監査記録参照
 SPD-Game:学習成果:KA Core:1,SPD,SPD-Game,学習成果,KA Core,1,汎用 GPU アーキテクチャの特性,ゲーム内の代替評価を検証済み,独立な大数の処理、グループと分岐、演算の速さと読み書きの帯域を選択,coverage-spd-game.md,34,原典照合結果は監査記録参照

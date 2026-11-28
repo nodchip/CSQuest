@@ -1,3 +1,4 @@
+import {gameGenreChoices} from "./workshop-classify-game-genres-by-their-dominant-actions-and-player-goals.js";
 import {gameAudienceAndAccessibleIteration} from "./workshop-iterate-a-game-interface-with-different-players-and-accessible-controls.js";
 import {mechanicsDynamicsAndExperience} from "./workshop-connect-game-rules-emerging-play-and-the-experience-players-report.js";
 import {threeTurnLanternPrototype} from "./workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js";
@@ -15090,6 +15091,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("色だけで札を選ぶため、遊べない人がいました。最初の改善はどれですか？",gameAudienceAndAccessibleIteration.observe.choices,[gameAudienceAndAccessibleIteration.observe.answer],"参加する条件"),operationTrial:"fpl-workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-observe"},
    {...scenario("少人数で試し、以前は一人が止まった場所を今回は全員通れました。次は何をしますか？",gameAudienceAndAccessibleIteration.review.choices,[gameAudienceAndAccessibleIteration.review.answer],"反復と確認の範囲"),operationTrial:"fpl-workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-review"},
+  ]},
+ 'workshop-classify-game-genres-by-their-dominant-actions-and-player-goals':{region:'workshop',title:"歩いて見つける遊びと、相談して計画する遊びの違いを考えよう",goal:"遊ぶ人がすること、何を楽しむか、途中で求める判断を比べます。",person:'lira',
+  endingAlt:"工房は、道を歩いて物語を見つける案、人物の役を演じる案、限られた資源で考える案を比べます。似ている遊び方が重なることもあります。",
+  intro:"工房は、道を歩いて物語を見つける案、人物の役を演じる案、限られた資源で考える案を比べます。似ている遊び方が重なることもあります。",
+  lesson:"ゲームのジャンルは、探索・役割・戦略など、遊ぶ人がよく行うことから考えられます。別の種類を組み合わせるときは、目標や操作がいつ変わるかが伝わることを確かめます。",
+  scenarios:[
+   {...scenario("道を探し手がかりで物語を進める遊びと、現場の道具を急いで配る遊びでは、何が中心ですか？",gameGenreChoices.observe.choices,[gameGenreChoices.observe.answer],"遊ぶ人がよくすること"),operationTrial:"fpl-workshop-classify-game-genres-by-their-dominant-actions-and-player-goals-observe"},
+   {...scenario("違う遊び方を合わせる時に、旅人へ何を伝えますか？",gameGenreChoices.review.choices,[gameGenreChoices.review.answer],"組み合わせと入りやすさ"),operationTrial:"fpl-workshop-classify-game-genres-by-their-dominant-actions-and-player-goals-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

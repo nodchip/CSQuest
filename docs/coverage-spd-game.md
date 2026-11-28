@@ -23,7 +23,7 @@
 | 4b | KA Core | 発想・試作・反復・ビルド・試験・性能・移植・国際化・通信 | 検証済み | 元の遊びの案・短い試作、仕様の検査、ビルド、表示・言語・通信の変更と反復を選ぶ |
 | 5a | KA Core | ゲームデザインの語彙・経験モデル | 検証済み | MDAのルール・遊びの行動・経験を灯りの規則、手の計画、緊張や発見の観測に対応 |
 | 5b | KA Core | 利用者中心の設計・反復 | 検証済み | 参加者の観察、仮説と試作、改善、アルファ・ベータで確認する範囲や運用の意見を選ぶ |
-| 5c | KA Core | ゲームのジャンル | 未照合 | ジャンル比較の照合が必要。 |
+| 5c | KA Core | ゲームのジャンル | 検証済み | 探索や物語、役割、即時の操作、計画と対戦等を、主な行動や目的から比較 |
 | 5d | KA Core | 遊び手の多様性と分類 | 検証済み | 分類は傾向を考える補助とし、操作、環境、好み、多様な参加者を重ねて捉える |
 | 5e | KA Core | 娯楽以外へのゲーム技術 | 未照合 | 教育等での活用の学習体験を確認する必要がある。 |
 
@@ -92,3 +92,5 @@
 操作、検証、評価の範囲は[遊びの決まり、そこから起きる行動、遊んだ人の気持ちを分けて考えよう](workshop-connect-game-rules-emerging-play-and-the-experience-players-report-audit.md)を参照。
 
 操作、検証、評価の範囲は[遊ぶ人に試してもらい、操作や進み方を使いやすく変えよう](workshop-iterate-a-game-interface-with-different-players-and-accessible-controls-audit.md)を参照。
+
+操作、検証、評価の範囲は[歩いて見つける遊びと、相談して計画する遊びの違いを考えよう](workshop-classify-game-genres-by-their-dominant-actions-and-player-goals-audit.md)を参照。
