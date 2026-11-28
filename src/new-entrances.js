@@ -1,3 +1,4 @@
+import {manualAndManagedEmbeddedMemory} from "./workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget.js";
 import {embeddedMemoryLocations} from "./workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory.js";
 import {embeddedResourceManagement} from "./workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record.js";
 import {embeddedFixedPrioritySchedule} from "./workshop-schedule-two-periodic-jobs-and-interpret-deadline-misses-and-jitter.js";
@@ -14909,6 +14910,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("計算の途中だけ必要な数と、毎回の観測で使う状態はどう扱いますか？",embeddedMemoryLocations.observe.choices,[embeddedMemoryLocations.observe.answer],"変数の役割と期間"),operationTrial:"fpl-workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory-observe"},
    {...scenario("観測が値を書いている間に表示する仕事が読まないため、何を使いますか？",embeddedMemoryLocations.review.choices,[embeddedMemoryLocations.review.answer],"同じ場所を使う二つの仕事"),operationTrial:"fpl-workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory-review"},
+  ]},
+ 'workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget':{region:'workshop',title:"急ぐ観測のために、記録を置く場所を先に用意しよう",goal:"使える容量、返す責任、仕事が止まる時間を比較します。",person:'lira',
+  endingAlt:"小さな計算機では場所が必要になるたびに取る方法と、あらかじめ同じ箱をいくつか用意する方法があります。使い終わったものを自動で探す方法もあります。",
+  intro:"小さな計算機では場所が必要になるたびに取る方法と、あらかじめ同じ箱をいくつか用意する方法があります。使い終わったものを自動で探す方法もあります。",
+  lesson:"手動のメモリ管理では使い終わる時点と返す責任を明確にします。自動の回収は使われない領域を探す処理を行うため、容量や停止の時間を締切に照らして考えます。",
+  scenarios:[
+   {...scenario("箱が四個の模型で、全部使用中に五件目が来ました。どう扱いますか？",manualAndManagedEmbeddedMemory.observe.choices,[manualAndManagedEmbeddedMemory.observe.answer],"固定の場所を自分で管理する"),operationTrial:"fpl-workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget-observe"},
+   {...scenario("使われなくなったものを自動で回収する方法を、厳しい時間の仕事で使う前に何を確認しますか？",manualAndManagedEmbeddedMemory.review.choices,[manualAndManagedEmbeddedMemory.review.answer],"容量と回収の時間"),operationTrial:"fpl-workshop-choose-a-memory-allocation-method-with-a-known-capacity-and-pause-budget-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
