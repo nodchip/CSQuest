@@ -1,3 +1,4 @@
+import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
@@ -5310,6 +5311,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-decide-what-maintenance-to-pay-for-costs":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"配布、支援、検証に払う費用を比べる",success:"仕事ごとの支払いと範囲を確認できました。",run:workshopDecideWhatMaintenanceToPayForTrials.costs.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-what-maintenance-to-pay-for-goals":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"対応する時間と修理が終わる時間を分ける",success:"応答と修正の時期を区別しました。",run:workshopDecideWhatMaintenanceToPayForTrials.goals.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-what-maintenance-to-pay-for-incentives":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"課金と発見・修正の関係を考える",success:"公開と支援が役立つところを選べました。",run:workshopDecideWhatMaintenanceToPayForTrials.incentives.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-decide-what-maintenance-to-pay-for-choose":{button:'workshop-decide-what-maintenance-to-pay-for-trial',label:"保守を頼める範囲と工房の条件を比べる",success:"工房で修理を使える選択をしました。",run:workshopDecideWhatMaintenanceToPayForTrials.choose.run,draw:drawNoticeLogicTable},
  "fpl-workshop-maintain-the-host-and-each-guest-timeline":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"LinuxとGNUに関する資料を照らし合わせる",success:"公開と配布条件の変化を追えました。",run:workshopMaintainTheHostAndEachGuestTrials.timeline.run,draw:drawNoticeLogicTable},
  "fpl-workshop-maintain-the-host-and-each-guest-distribution":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"公開による開発と配布の役割を選ぶ",success:"公開した設計を活かす仕事を分けられました。",run:workshopMaintainTheHostAndEachGuestTrials.distribution.run,draw:drawNoticeLogicTable},
  "fpl-workshop-maintain-the-host-and-each-guest-host":{button:'workshop-maintain-the-host-and-each-guest-trial',label:"ホストが受け持つ資源を確認する",success:"実機の管理と個別の作業を分けられました。",run:workshopMaintainTheHostAndEachGuestTrials.host.run,draw:drawNoticeLogicTable},

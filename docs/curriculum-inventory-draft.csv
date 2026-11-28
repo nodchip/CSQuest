@@ -2581,13 +2581,13 @@ OS-SEP:トピック:KA Core:1,OS,OS-SEP,トピック,KA Core,1,OS における�
 OS-SEP:トピック:KA Core・例:1-例a,OS,OS-SEP,トピック,KA Core・例,1-例a,公開カーネルの脆弱性の特定,検証済み,公開済み情報から対象の機能・版・配布元を調べ、修正が使われているかを保守の立場から確認する。,coverage-os-sep.md,10,原典照合結果は監査記録参照・番号を要確認
 OS-SEP:トピック:KA Core・例:1-例b,OS,OS-SEP,トピック,KA Core・例,1-例b,オープンソースのゲスト OS,検証済み,仮想機械で使うオープンソースOSと、ゲストごとの配布・版・互換性・更新の必要を照合する。,coverage-os-sep.md,11,原典照合結果は監査記録参照・番号を要確認
 OS-SEP:トピック:KA Core・例:1-例c,OS,OS-SEP,トピック,KA Core・例,1-例c,オープンソースのホスト OS,検証済み,公開カーネルを使うホストの実機管理とゲストの管理、ホスト更新後に確かめる機能を分ける。,coverage-os-sep.md,12,原典照合結果は監査記録参照・番号を要確認
-OS-SEP:トピック:KA Core・例:1-例d,OS,OS-SEP,トピック,KA Core・例,1-例d,更新の有償・無償と収益化,部分,857で無償更新・有償支援・専用版の架空条件を比較。実製品の価格や契約は未評価。,coverage-os-sep.md,13,原典照合結果は監査記録参照・番号を要確認
+OS-SEP:トピック:KA Core・例:1-例d,OS,OS-SEP,トピック,KA Core・例,1-例d,更新の有償・無償と収益化,検証済み,更新の配布、応答や検証への支払い、機器ごとの長期保守を区別する。,coverage-os-sep.md,13,原典照合結果は監査記録参照・番号を要確認
 OS-SEP:トピック:KA Core:2,OS,OS-SEP,トピック,KA Core,2,OS のサポート終了,部分,361で修正提供の終了と互換性・控え・移行を操作。実 OS の期限と移行は未評価。,coverage-os-sep.md,14,原典照合結果は監査記録参照
 OS-SEP:トピック:KA Core・例:例示-プライバシー,OS,OS-SEP,トピック,KA Core・例,例示-プライバシー,独自仕様環境の送信・走査・広告・クラウド,部分,361で架空の任意の利用状況送信を比較。他の項目と実 OS の送信は未評価。,coverage-os-sep.md,15,原典照合結果は監査記録参照・番号を要確認
 OS-SEP:学習成果:KA Core:1,OS,OS-SEP,学習成果,KA Core,1,公開カーネルのバグ発見と対処の長短,ゲーム内の代替評価を検証済み,調査とレビューの機会、修正の検証、配布元ごとの差、適用を確認する必要を区別する。,coverage-os-sep.md,21,原典照合結果は監査記録参照
 OS-SEP:学習成果:KA Core:2,OS,OS-SEP,学習成果,KA Core,2,Linux の歴史とオープンソースの影響,ゲーム内の代替評価を検証済み,GNUの告知、Linux 0.01と0.12の配布条件、複数の配布元による検査と更新を資料で照合する。,coverage-os-sep.md,22,原典照合結果は監査記録参照
 OS-SEP:学習成果:KA Core:3,OS,OS-SEP,学習成果,KA Core,3,サポート終了後の OS 依存の問題,部分,361で修正提供の終了と互換性の固定例。一般の問題の列挙は未評価。,coverage-os-sep.md,23,原典照合結果は監査記録参照
-OS-SEP:学習成果:KA Core:4,OS,OS-SEP,学習成果,KA Core,4,課金方式とバグ発見・対処の違い,部分,846・857で公開による調査機会と、無償更新・有償の応答契約を区別。実際の発見率、修正時間や契約全般は未評価。,coverage-os-sep.md,24,原典照合結果は監査記録参照
+OS-SEP:学習成果:KA Core:4,OS,OS-SEP,学習成果,KA Core,4,課金方式とバグ発見・対処の違い,ゲーム内の代替評価を検証済み,調査できる機会、保守人員、初回応答と修正の時間、保守対象を架空の契約で比較する。,coverage-os-sep.md,24,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:1,OS,OS-Virtualization,トピック,KA Core,1,仮想化と隔離による保護と予測可能な性能,検証済み,別々の名前や記憶・装置への権限を扱い、四つの仕事枠から取り合う負荷シナリオで性能の変化を比べる。,coverage-os-virtualization.md,9,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:2,OS,OS-Virtualization,トピック,KA Core,2,高度なページングと仮想メモリ,検証済み,二段階で番地と許可を確認し、ゲストのページ表と実機側の対応、TLBの再利用を扱う。,coverage-os-virtualization.md,10,原典照合結果は監査記録参照
 OS-Virtualization:トピック:KA Core:3,OS,OS-Virtualization,トピック,KA Core,3,仮想ファイルシステムと仮想装置,検証済み,ゲストのブロック装置やネットワーク機能、VFSの共通操作と、実機で処理する装置やファイルの対応を比較する。,coverage-os-virtualization.md,11,原典照合結果は監査記録参照

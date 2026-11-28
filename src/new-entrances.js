@@ -1,3 +1,4 @@
+import {workshopDecideWhatMaintenanceToPayForTrials} from "./workshop-decide-what-maintenance-to-pay-for.js";
 import {workshopMaintainTheHostAndEachGuestTrials} from "./workshop-maintain-the-host-and-each-guest.js";
 import {workshopCheckThePublicRepairNoticeTrials} from "./workshop-check-the-public-repair-notice.js";
 import {workshopRestartOnlyTheStalledWorkTrials} from "./workshop-restart-only-the-stalled-work.js";
@@ -6780,6 +6781,16 @@ export const newEntrances={
    {...scenario("公開したカーネルを複数の配布元が使うと、何ができますか？",workshopMaintainTheHostAndEachGuestTrials.distribution.choices,[workshopMaintainTheHostAndEachGuestTrials.distribution.answer],"変更を検査できることと、使用する版を管理することを分けます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-distribution"},
    {...scenario("Linuxをホストに使うとき、どんな仕事を受け持ちますか？",workshopMaintainTheHostAndEachGuestTrials.host.choices,[workshopMaintainTheHostAndEachGuestTrials.host.answer],"実機の資源と、ゲストが動く条件を確認します。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-host"},
    {...scenario("Linuxのゲストを更新すると、どこで変化を確かめますか？",workshopMaintainTheHostAndEachGuestTrials.guest.choices,[workshopMaintainTheHostAndEachGuestTrials.guest.answer],"ゲストの版、実際の仕事、ホストの版を別々に見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-guest"},
+  ]},
+ 'workshop-decide-what-maintenance-to-pay-for':{region:'workshop',title:"道具の修理と、保守を頼むための費用を比べる",goal:"公開の更新、保守の支援、修理が届くまでの仕事を区別しよう。",person:'lira',
+  endingAlt:"工房の管理係が修理した道具を渡し、別の利用者と日々の支援について話している。",
+  intro:"同じ土台を使う工房から、更新は無償で受け取れ、作業の相談には契約が要るという知らせが来ました。修理に必要な人の仕事と、何に料金がかかるかを比べましょう。",
+  lesson:"ソフトウェアと更新の配布、利用する場所での検証や支援には異なる費用があります。無償の更新と有償の支援を組み合わせる場合もあります。問題を発見できるか、応答が届く時期、修正が使える時期を別々に確認します。",
+  scenarios:[
+   {...scenario("無償で配る更新と、保守の仕事に払う料金は何が違いますか？",workshopDecideWhatMaintenanceToPayForTrials.costs.choices,[workshopDecideWhatMaintenanceToPayForTrials.costs.answer],"受け取るものと、担当者に頼める仕事を分けます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-costs"},
+   {...scenario("二時間以内に返事をする約束は、二時間で修理が終わる約束ですか？",workshopDecideWhatMaintenanceToPayForTrials.goals.choices,[workshopDecideWhatMaintenanceToPayForTrials.goals.answer],"最初の連絡、調査、試験、修正の適用を分けます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-goals"},
+   {...scenario("誰が問題を調べ、修理した後に何を確認しますか？",workshopDecideWhatMaintenanceToPayForTrials.incentives.choices,[workshopDecideWhatMaintenanceToPayForTrials.incentives.answer],"調査の機会、支払って続ける仕事、更新の届け方を見ます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-incentives"},
+   {...scenario("工房の仕事に合う支援を選ぶには、何を比べますか？",workshopDecideWhatMaintenanceToPayForTrials.choose.choices,[workshopDecideWhatMaintenanceToPayForTrials.choose.answer],"実際に使う機械、必要な時間、誰が確かめるかを見ます。"),operationTrial:"fpl-workshop-decide-what-maintenance-to-pay-for-choose"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
