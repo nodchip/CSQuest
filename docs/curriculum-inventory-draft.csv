@@ -3795,7 +3795,7 @@ SPD-SEP/Web:学習成果:Non-core:5,SPD,SPD-SEP/Web,学習成果,Non-core,5,モ�
 SPD-Web:トピック:KA Core:1,SPD,SPD-Web,トピック,KA Core,1,Web の言語,検証済み,HTMLの意味と組立て、CSSの配置・状態、ブラウザーのJavaScript、サーバー側のPHP等の層と役割を選択,coverage-spd-web.md,9,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:2-本体,SPD,SPD-Web,トピック,KA Core,2-本体,Web プラットフォーム・フレームワーク,検証済み,小さい静的サイト、UIの共通の部品、ルーティングやサーバー出力も提供する枠組みを比較,coverage-spd-web.md,10,原典照合結果は監査記録参照・番号を要確認
 SPD-Web:トピック:KA Core:2a,SPD,SPD-Web,トピック,KA Core,2a,プラットフォームとクラウド,検証済み,ブラウザー、静的ホスティング、サーバー、管理された記録の提供範囲と責任を区別,coverage-spd-web.md,11,原典照合結果は監査記録参照
-SPD-Web:トピック:KA Core:2b,SPD,SPD-Web,トピック,KA Core,2b,API と Web Components,部分,62で受付と再送、803で画面・受付・台帳の役割を操作。実 API と Web Components は未評価。,coverage-spd-web.md,12,原典照合結果は監査記録参照
+SPD-Web:トピック:KA Core:2b,SPD,SPD-Web,トピック,KA Core,2b,API と Web Components,検証済み,二つのネイティブWeb Componentで同じテンプレート・名前付きslot・結果を使い分け、APIとして返された固定の正常・利用不可を選択,coverage-spd-web.md,12,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:3,SPD,SPD-Web,トピック,KA Core,3,SaaS,部分,1290で遠隔の共有サービスと端末導入型の固定条件を比較し、1292で通信断時の村の要件に適用。実サービス、契約・料金や多様な提供方式は未評価。,coverage-spd-web.md,13,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:4,SPD,SPD-Web,トピック,KA Core,4,DOM・アクセシビリティ等の Web 標準,部分,806で形・読み上げ名・キーボードの固定例。実 Web アプリの標準適合は未評価。,coverage-spd-web.md,14,原典照合結果は監査記録参照
 SPD-Web:トピック:KA Core:5,SPD,SPD-Web,トピック,KA Core,5,セキュリティとプライバシー,部分,805でセッション固定・番号交換・失効の模型。実装やプライバシー全般は未評価。,coverage-spd-web.md,15,原典照合結果は監査記録参照

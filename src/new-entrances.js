@@ -1,3 +1,4 @@
+import {componentAndTimetableApi} from "./workshop-reuse-a-web-component-with-two-timetable-api-responses.js";
 import {webFrameworkHostingChoices} from "./workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services.js";
 import {webLanguageRoles} from "./workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer.js";
 import {harborCloudOutsourcing} from "./workshop-compare-the-benefits-and-responsibility-of-outsourcing-a-harbor-archive.js";
@@ -14476,6 +14477,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一枚の案内と、役によって毎回違う受付画面では、同じ構成を使う必要がありますか？",webFrameworkHostingChoices.observe.choices,[webFrameworkHostingChoices.observe.answer],"作り方の比較"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-observe"},
    {...scenario("基盤を外に置く場合、何を任せて何を確かめますか？",webFrameworkHostingChoices.review.choices,[webFrameworkHostingChoices.review.answer],"置き場所と担当"),operationTrial:"fpl-workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services-review"},
+  ]},
+ 'workshop-reuse-a-web-component-with-two-timetable-api-responses':{region:'workshop',title:"同じ案内の部品で、東と西の時刻を表示しよう",goal:"受付が返す約束と、話を表示する部品を分けて確かめます。",person:'lira',
+  endingAlt:"港は二つの受付に同じ案内の枠を置きます。案内の窓口名は画面から渡し、時刻は受付が返す固定の例に従います。",
+  intro:"港は二つの受付に同じ案内の枠を置きます。案内の窓口名は画面から渡し、時刻は受付が返す固定の例に従います。",
+  lesson:"Web Components は画面の構造と操作を再利用する仕組みです。API はデータを提供する側との約束で、応答の項目や使えない時の状態を決めておきます。",
+  scenarios:[
+   {...scenario("二つのボタンを実際に操作したとき、時刻と受付の情報はどう渡りますか？",componentAndTimetableApi.observe.choices,[componentAndTimetableApi.observe.answer],"部品に渡す情報"),operationTrial:"fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-observe"},
+   {...scenario("受付のデータに新しい項目を足すときは、画面のどこを変えますか？",componentAndTimetableApi.review.choices,[componentAndTimetableApi.review.answer],"公開の約束と内部"),operationTrial:"fpl-workshop-reuse-a-web-component-with-two-timetable-api-responses-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
