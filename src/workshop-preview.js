@@ -1,3 +1,4 @@
+import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
 import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
@@ -5352,6 +5353,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-run-the-independent-orders-first-schedule":{button:'workshop-run-the-independent-orders-first-trial',label:"順を変えてよい仕事を選ぶ",success:"二つの演算器で独立した仕事を重ねられました。",run:independentOrdersFirst.schedule.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-independent-orders-first-rename":{button:'workshop-run-the-independent-orders-first-trial',label:"名前の競合と必要な値を区別する",success:"値ができるまで待つ必要がある場所を確認しました。",run:independentOrdersFirst.rename.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-independent-orders-first-model":{button:'workshop-run-the-independent-orders-first-trial',label:"計算の依存とモデルの結果を結びつける",success:"命令が同時に進められる数の違いが分かりました。",run:independentOrdersFirst.model.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-run-the-independent-orders-first-commit":{button:'workshop-run-the-independent-orders-first-trial',label:"結果を正しい順で確定する条件を選ぶ",success:"計算を重ねても、注文に合った答えを返せました。",run:independentOrdersFirst.commit.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-deep-the-calculation-line-goes-stages":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"四段と六段の完了時間を比べる",success:"命令の数が同じでも終わる時刻が違うと分かりました。",run:deepCalculationLine.stages.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-deep-the-calculation-line-goes-branch":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"分岐のやり直しを時間に入れる",success:"分岐の有無で速い構成が変わることを確認しました。",run:deepCalculationLine.branch.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-how-deep-the-calculation-line-goes-dependency":{button:'workshop-choose-how-deep-the-calculation-line-goes-trial',label:"待ちが必要な命令と重ねられる命令を区別する",success:"結果を守りながら進める仕事を選べました。",run:deepCalculationLine.dependency.run,draw:drawNoticeLogicTable},

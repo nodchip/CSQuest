@@ -1,3 +1,4 @@
+import {independentOrdersFirst} from "./workshop-run-the-independent-orders-first.js";
 import {deepCalculationLine} from "./workshop-choose-how-deep-the-calculation-line-goes.js";
 import {controlCardEachStep} from "./workshop-read-a-control-card-at-each-step.js";
 import {signalsForEachCommand} from "./workshop-wire-the-signals-for-each-command.js";
@@ -7242,6 +7243,16 @@ export const newEntrances={
    {...scenario("分岐の予測が三回外れると、どちらが先に終わりますか？",deepCalculationLine.branch.choices,[deepCalculationLine.branch.answer],"それぞれの段で、取り消した後に増える刻を足します。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-branch"},
    {...scenario("先の読込みを待つ仕事と、待たずにできる仕事はどれですか？",deepCalculationLine.dependency.choices,[deepCalculationLine.dependency.answer],"命令が読む値と、その値が使える時刻を見ます。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-dependency"},
    {...scenario("工房の注文に合う作業列は、どんな例で確かめますか？",deepCalculationLine.test.choices,[deepCalculationLine.test.answer],"待ちが少ない注文と、分かれ道や読込みが多い注文を比べます。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-test"},
+  ]},
+ 'workshop-run-the-independent-orders-first':{region:'workshop',title:"待たずに始められる仕事を見つける",goal:"命令の依存を調べ、別の演算器で先に終えられる仕事を選ぼう。",person:'lira',
+  endingAlt:"工房の職人が、一つの部品を待つ台の横で、独立した仕事を別の演算台に先に届けている。",
+  intro:"一つの仕事が遅いために、関係のない注文まで止まっています。どの命令が前の値を待つ必要があるか調べて、空いている台で先に行える仕事を見つけましょう。",
+  lesson:"命令レベル並列性は、一つの命令列の中で複数の命令を重ねられる性質です。先の値を本当に必要とする命令は待ちます。同じレジスタ名を使うことだけで競合する場合は、内部で異なる保存先を使い、プログラムに見える結果を保てます。",
+  scenarios:[
+   {...scenario("二台で同じ刻に始められるのはどの仕事ですか？",independentOrdersFirst.schedule.choices,[independentOrdersFirst.schedule.answer],"前の計算が作った値を使うか見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-schedule"},
+   {...scenario("同じレジスタ名を使う時、どの順が必要ですか？",independentOrdersFirst.rename.choices,[independentOrdersFirst.rename.answer],"後の命令が、前の命令の結果を読むのかを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-rename"},
+   {...scenario("同じ400命令でも、完了までの刻数が違うのはなぜですか？",independentOrdersFirst.model.choices,[independentOrdersFirst.model.answer],"実行モデルの二つの結果と、使うレジスタを見ます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-model"},
+   {...scenario("先に終わった命令は、どの時点で結果にしてよいですか？",independentOrdersFirst.commit.choices,[independentOrdersFirst.commit.answer],"実行した時と、プログラムの結果にする時を分けます。"),operationTrial:"fpl-workshop-run-the-independent-orders-first-commit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
