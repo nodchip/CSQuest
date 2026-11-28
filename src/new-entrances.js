@@ -1,3 +1,4 @@
+import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
 import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
@@ -9670,6 +9671,16 @@ export const newEntrances={
    {...scenario("決めた色を毎回出す場合には、どちらかが別の色へ替える理由はありますか？",twoColorMixedStrategyCases.payoffs.choices,[twoColorMixedStrategyCases.payoffs.answer],"二人が別々に札を選び、同時に表にする"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-payoffs"},
    {...scenario("二人が白を半分の確率で出したら、一人だけが選び方を変えて得をしますか？",twoColorMixedStrategyCases.mixed.choices,[twoColorMixedStrategyCases.mixed.answer],"自分の札の色を確率で選べる"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-mixed"},
    {...scenario("天気のような偶然と、別の人が最善を考えて行動する場合をどう区別しますか？",twoColorMixedStrategyCases.interactive.choices,[twoColorMixedStrategyCases.interactive.answer],"潮の確率と、対戦相手の行動の違いを整理する"),operationTrial:"fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive"},
+  ]},
+ 'workshop-make-clauses-that-keep-the-gate-rules-equivalent':{region:'workshop',title:"門の条件を、対象に合う論理の札にできました",goal:"対象と条件を選び、命題・述語・節がどんな事実を表すか確かめましょう。",person:'lira',
+  endingAlt:"書庫の扉で、見習いが異なる形の留め金と、それぞれに通じる木の札を確認しています。",
+  intro:"門の開閉や灯りについて、どの門にも当てはまる条件と、ある門だけの事実を記録します。条件がいくつも重なるときに、節の形でも意味を保ちます。",
+  lesson:"命題は一つの条件の真偽を表し、述語は対象と性質や関係を結びます。否定や含意を同じ意味の形に直すと、ORで結んだ節を複数組み合わせて扱えます。",
+  scenarios:[
+   {...scenario("一つの命題と、対象を指定して使う述語にはどんな違いがありますか？",firstOrderAndClauseCases.propositions.choices,[firstOrderAndClauseCases.propositions.answer],"門が開いていることと、灯りがあることを記録する"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-propositions"},
+   {...scenario("開いているのに灯りがない門がある、という文を表す式はどれですか？",firstOrderAndClauseCases.quantifier.choices,[firstOrderAndClauseCases.quantifier.answer],"開いているのに灯りがない門がある"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-quantifier"},
+   {...scenario("含意と二つの条件を、どの節の組にしますか？",firstOrderAndClauseCases.cnf.choices,[firstOrderAndClauseCases.cnf.answer],"Pなら、QとRが両方必要という条件を節の組にする"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-cnf"},
+   {...scenario("どの扉にも使う条件を、どのように一つの節にしますか？",firstOrderAndClauseCases.predicateClause.choices,[firstOrderAndClauseCases.predicateClause.answer],"一つの留め金の条件を、どの対象にも使う節にする"),operationTrial:"fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-predicateClause"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

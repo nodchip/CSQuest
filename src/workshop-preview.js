@@ -1,3 +1,4 @@
+import {firstOrderAndClauseCases} from "./workshop-make-clauses-that-keep-the-gate-rules-equivalent.js";
 import {twoColorMixedStrategyCases} from "./workshop-choose-a-mixed-strategy-at-the-two-color-table.js";
 import {supplyLotteryUtilityCases} from "./workshop-ask-what-five-guaranteed-crates-are-worth.js";
 import {twoDayHiddenWeatherCases} from "./workshop-read-the-second-bell-to-reconsider-the-first-days-fog.js";
@@ -5589,6 +5590,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-propositions":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"対象が増えたら、述語の引数を変えて同じ種類の性質を表せます。",run:firstOrderAndClauseCases.propositions.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-quantifier":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"ある一つの対象が、開いている条件と灯りがない条件を同時に満たします。",run:firstOrderAndClauseCases.quantifier.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-cnf":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"各節の中はORで結び、その二節がともに成り立つことを求めます。",run:firstOrderAndClauseCases.cnf.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-make-clauses-that-keep-the-gate-rules-equivalent-predicateClause":{button:'workshop-make-clauses-that-keep-the-gate-rules-equivalent-trial',label:"この判断を試す",success:"節の自由に見える変数を全称と扱う約束の下で、同じ条件を表せます。",run:firstOrderAndClauseCases.predicateClause.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-payoffs":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"色が同じときはBが、色が違うときはAが、手を変えると値を改善できます。",run:twoColorMixedStrategyCases.payoffs.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-mixed":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"相手の混合で、自分のどの手も同じ期待値になる点を使います。",run:twoColorMixedStrategyCases.mixed.run,draw:drawNoticeLogicTable},
  "fpl-workshop-choose-a-mixed-strategy-at-the-two-color-table-interactive":{button:'workshop-choose-a-mixed-strategy-at-the-two-color-table-trial',label:"この判断を試す",success:"環境の偶然と、結果を見越す相手の選択を分けると、どんな推論を使うか判断できます。",run:twoColorMixedStrategyCases.interactive.run,draw:drawNoticeLogicTable},

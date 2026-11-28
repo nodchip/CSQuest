@@ -106,7 +106,8 @@ const chains={
   ['recognize-where-intelligent-tools-can-help'],
   ['find-a-solution-in-a-space-of-possibilities'],
   ['choose-how-to-represent-and-update-knowledge'],
-  ['reason-about-uncertainty-over-time-and-between-people']
+  ['reason-about-uncertainty-over-time-and-between-people'],
+  ['make-claims-and-follow-their-evidence']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
