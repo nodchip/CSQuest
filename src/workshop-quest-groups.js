@@ -52,9 +52,10 @@ const groups=[
  {id:'work-together-without-losing-count',title:"仕事を重ねて、順序を守る",quests:['workshop-share-the-bench-or-send-a-note','workshop-keep-both-ledger-increments','workshop-give-the-next-worker-a-turn','workshop-keep-two-forges-working-safely','workshop-wait-for-the-apprentice-to-finish','workshop-lend-the-tools-in-a-safe-order','workshop-share-the-workbench-slots','workshop-reserve-the-last-item-once','workshop-choose-how-to-guard-shared-drawers']},
  {id:'protect-the-workshop-and-its-records',title:"工房と記録を守る",quests:['workshop-keep-the-access-paths-safe','workshop-restore-after-a-maintenance-notice','workshop-read-the-credential-and-check-the-permission','workshop-who-guards-each-room-of-the-machine']},
  {id:'keep-memory-for-each-job',title:"仕事のための記憶を割り当てる",quests:['workshop-find-where-each-page-is-kept','workshop-keep-only-authorized-pages','workshop-fit-the-busy-ledgers-in-fast-memory','workshop-finish-the-table-with-fewer-page-loads','workshop-copy-a-page-only-when-it-changes']},
- {id:'guide-the-workshop-machines',title:"仕事を装置へつなぐ",quests:['workshop-keep-the-deliveries-moving','workshop-choose-the-shelf-behind-the-storage','workshop-send-one-request-to-different-machines']},
+ {id:'guide-the-workshop-machines',title:"仕事を装置へつなぐ",quests:['workshop-keep-the-deliveries-moving','workshop-choose-the-shelf-behind-the-storage','workshop-send-one-request-to-different-machines','workshop-recover-a-delivery-without-duplicating-it']},
 ];
 const prerequisites={
+ 'workshop-recover-a-delivery-without-duplicating-it':["workshop-send-one-request-to-different-machines"],
  'workshop-send-one-request-to-different-machines':["workshop-choose-the-shelf-behind-the-storage"],
  'workshop-choose-the-shelf-behind-the-storage':["workshop-keep-the-deliveries-moving"],
  'workshop-keep-the-deliveries-moving':["workshop-copy-a-page-only-when-it-changes"],

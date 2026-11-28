@@ -1,3 +1,4 @@
+import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
@@ -5281,6 +5282,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-recover-a-delivery-without-duplicating-it-outcomes":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"四つの状態と回復方法を比べる",success:"装置の状態に合う方法で結果を確認しました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.outcomes.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-a-delivery-without-duplicating-it-repeat":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"途中まで進んだ依頼を照合する",success:"二重に行わないよう、依頼の結果を確かめました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-a-delivery-without-duplicating-it-closing":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"完了する前と後の箱の扱いを選ぶ",success:"依頼が終わるまで使う記憶を残しました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-recover-a-delivery-without-duplicating-it-tests":{button:'workshop-recover-a-delivery-without-duplicating-it-trial',label:"故障の前後で守るものを確認する",success:"復旧と中止の両方を確認できました。",run:workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-request-to-different-machines-layers":{button:'workshop-send-one-request-to-different-machines-trial',label:"装置を操作するまでの層を選ぶ",success:"依頼が通る四つの役割を分けられました。",run:workshopSendOneRequestToDifferentMachinesTrials.layers.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-request-to-different-machines-bridge":{button:'workshop-send-one-request-to-different-machines-trial',label:"二種類の装置の四つの結果を照合する",success:"許可の段階と装置へ届く段階を確認しました。",run:workshopSendOneRequestToDifferentMachinesTrials.bridge.run,draw:drawNoticeLogicTable},
  "fpl-workshop-send-one-request-to-different-machines-lifetime":{button:'workshop-send-one-request-to-different-machines-trial',label:"完了を待って片付ける手順を選ぶ",success:"依頼が使う記憶を守れました。",run:workshopSendOneRequestToDifferentMachinesTrials.lifetime.run,draw:drawNoticeLogicTable},

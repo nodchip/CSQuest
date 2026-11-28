@@ -1,3 +1,4 @@
+import {workshopRecoverADeliveryWithoutDuplicatingItTrials} from "./workshop-recover-a-delivery-without-duplicating-it.js";
 import {workshopSendOneRequestToDifferentMachinesTrials} from "./workshop-send-one-request-to-different-machines.js";
 import {workshopChooseTheShelfBehindTheStorageTrials} from "./workshop-choose-the-shelf-behind-the-storage.js";
 import {workshopKeepTheDeliveriesMovingTrials} from "./workshop-keep-the-deliveries-moving.js";
@@ -6461,6 +6462,16 @@ export const newEntrances={
    {...scenario("同じ依頼を出して点灯しなかったら、どこで止まったか調べられますか？",workshopSendOneRequestToDifferentMachinesTrials.bridge.choices,[workshopSendOneRequestToDifferentMachinesTrials.bridge.answer],"許可がない場合と、担当するドライバーがない場合を比べます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-bridge"},
    {...scenario("装置が外れて依頼を中止しても、受取り箱はいつまで使われますか？",workshopSendOneRequestToDifferentMachinesTrials.lifetime.choices,[workshopSendOneRequestToDifferentMachinesTrials.lifetime.answer],"中止を頼んだ時点と、最後の完了を受け取った時点を見ます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-lifetime"},
    {...scenario("正常な点灯のほかに、どんな状況を試しますか？",workshopSendOneRequestToDifferentMachinesTrials.testing.choices,[workshopSendOneRequestToDifferentMachinesTrials.testing.answer],"許可、対応する装置、切断の前後を見ます。"),operationTrial:"fpl-workshop-send-one-request-to-different-machines-testing"},
+  ]},
+ 'workshop-recover-a-delivery-without-duplicating-it':{region:'workshop',title:"返事のない装置を確認して、品を二度送らずに戻す",goal:"装置が止まった理由に合わせて、安全に作業を再開しよう。",person:'lira',
+  endingAlt:"工房で、作業係が返事の控えを見ながら、直した運搬装置に渡す次の荷物を確認している。",
+  intro:"工房で運搬装置へ依頼を送りましたが、知らせが返ってきません。品を受け取ったのに返事だけ遅れている場合と、まだ何も届いていない場合があります。装置と記録の状態を調べ、次に何をするか決めましょう。",
+  lesson:"装置から返事がないときは、結果がないと判断する前に、作業が終わっているか、装置と通信できるかを確認します。既に書き込まれた依頼を重ねないようにし、再試行する回数を決めます。中止を頼んだ場合も、残る処理を確認してから記憶を解放します。",
+  scenarios:[
+   {...scenario("時間内に知らせが届かないとき、最初に何を調べますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.outcomes.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.outcomes.answer],"終わった場合、続いている場合、外れた場合を見ます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-outcomes"},
+   {...scenario("同じ依頼をもう一度送ると、どんなときに記録が二件になりますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.repeat.answer],"読む操作と、台帳へ一件を追加する操作を比べます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-repeat"},
+   {...scenario("装置の切断後、使っていた箱をいつ片付けますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.closing.answer],"中止の要求と、最後に参照する可能性を考えます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-closing"},
+   {...scenario("装置の回復を試すとき、どんな状況を用意しますか？",workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.choices,[workshopRecoverADeliveryWithoutDuplicatingItTrials.tests.answer],"応答が遅れる場合、同じ依頼がまた届く場合、再び失敗する場合を見ます。"),operationTrial:"fpl-workshop-recover-a-delivery-without-duplicating-it-tests"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
