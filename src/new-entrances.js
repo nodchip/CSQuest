@@ -1,3 +1,4 @@
+import {recentExclusionEvidenceAndChanges} from "./workshop-compare-two-recent-documented-cases-of-exclusion-in-design.js";
 import {immersiveBridgeDataChoices} from "./workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs.js";
 import {trackRouteInformationDownstreamEffects} from "./workshop-track-who-bears-the-material-social-and-privacy-costs-of-route-information.js";
 import {coDesignAccessibleDetourForCommunity} from "./workshop-co-design-an-accessible-detour-with-people-using-different-tools.js";
@@ -12681,6 +12682,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("三つの展示のために、どんな情報や操作が必要になりますか？",immersiveBridgeDataChoices.observe.choices,[immersiveBridgeDataChoices.observe.answer],"同じ橋を説明する案"),operationTrial:"fpl-workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs-observe"},
    {...scenario("周りに人がいるときの影響と、展示を止める方法をどう考えますか？",immersiveBridgeDataChoices.review.choices,[immersiveBridgeDataChoices.review.answer],"現地の説明と選択"),operationTrial:"fpl-workshop-pick-what-data-an-immersive-bridge-exhibit-really-needs-review"},
+  ]},
+ 'workshop-compare-two-recent-documented-cases-of-exclusion-in-design':{region:'workshop',title:"最近の二つの事例を読んで、誰が使えなくなり、何を見直せるか調べよう",goal:"道具で何が変わり、誰に影響するかを確かめます。",person:'lira',
+  endingAlt:"書庫に、道具の設計が一部の人の利用を妨げた二つの事例が届きました。資料が伝えることと、工房が次に試す案を分けます。",
+  intro:"書庫に、道具の設計が一部の人の利用を妨げた二つの事例が届きました。資料が伝えることと、工房が次に試す案を分けます。",
+  lesson:"非包摂的な設計には、必要な操作が使えない場合と、判断の誤りで不利な扱いを受ける場合があります。資料の時期と対象、主張を確認し、使う人への影響、改善と訂正の方法、変更後の検証を考えます。",
+  scenarios:[
+   {...scenario("二つの事例で、利用者のどの作業や扱いに影響があったと資料は述べていますか？",recentExclusionEvidenceAndChanges.observe.choices,[recentExclusionEvidenceAndChanges.observe.answer],"公的に公開された二つの記録"),operationTrial:"fpl-workshop-compare-two-recent-documented-cases-of-exclusion-in-design-observe"},
+   {...scenario("問題に合わせ、どの設計・運用の変更と確認を選びますか？",recentExclusionEvidenceAndChanges.review.choices,[recentExclusionEvidenceAndChanges.review.answer],"工房が検討する改修と運用"),operationTrial:"fpl-workshop-compare-two-recent-documented-cases-of-exclusion-in-design-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

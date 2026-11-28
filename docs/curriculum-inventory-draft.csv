@@ -2101,7 +2101,7 @@ HCI-SEP:トピック:KA Core:7,HCI,HCI-SEP,トピック,KA Core,7,環境、素�
 HCI-SEP:トピック:Non-core:8,HCI,HCI-SEP,トピック,Non-core,8,VR・AR・MR の事例,検証済み,橋を説明する架空の３方式のデータ、環境、安全を比較,coverage-hci-sep.md,16,原典照合結果は監査記録参照
 HCI-SEP:学習成果:CS Core:1,HCI,HCI-SEP,学習成果,CS Core,1,プロジェクトに統合された利用者中心の設計を実施,ゲーム内の代替評価を検証済み,計画、試作、作業の測定、日没・更新の再評価をつなぐ,coverage-hci-sep.md,22,原典照合結果は監査記録参照
 HCI-SEP:学習成果:CS Core:2,HCI,HCI-SEP,学習成果,CS Core,2,設計の社会・共同体への潜在的影響を特定し批判的に検討,ゲーム内の代替評価を検証済み,予約経路での利益、環境・公開範囲・混雑・負担、記録と見直しを比較,coverage-hci-sep.md,23,原典照合結果は監査記録参照
-HCI-SEP:学習成果:KA Core:2,HCI,HCI-SEP,学習成果,KA Core,2,最近の非包摂的設計の実例・社会的影響・改善を論じる,部分,1107 で FTC の2023年の申立てに基づき誤警告の影響と見直しを選ぶ。自由な調査・議論は未評価。,coverage-hci-sep.md,24,原典照合結果は監査記録参照
+HCI-SEP:学習成果:KA Core:2,HCI,HCI-SEP,学習成果,KA Core,2,最近の非包摂的設計の実例・社会的影響・改善を論じる,ゲーム内の代替評価を検証済み,司法省の2024年とFTCの2023年の資料２件を比較し、社会的影響・設計と運用の改善を選択,coverage-hci-sep.md,24,原典照合結果は監査記録参照
 HCI-SEP:学習成果:KA Core:3,HCI,HCI-SEP,学習成果,KA Core,3,設計の影響と波及効果を特定,ゲーム内の代替評価を検証済み,保守の担当、通信や端末、周囲・他の組合に移る影響を識別,coverage-hci-sep.md,25,原典照合結果は監査記録参照
 HCI-SEP:学習成果:Non-core:4,HCI,HCI-SEP,学習成果,Non-core,4,VR・AR・MR のプライバシー影響を評価,ゲーム内の代替評価を検証済み,参加者と同席者の情報、処理・継続、保存・代替を選ぶ,coverage-hci-sep.md,26,原典照合結果は監査記録参照
 HCI-User:トピック:CS Core:1,HCI,HCI-User,トピック,CS Core,1,利用者中心の設計・評価方法,部分,ニーズ発見・形成的調査・面接・質問紙・試験の固定例は子を参照。実調査は未評価。,coverage-hci-user.md,9,原典照合結果は監査記録参照・親子重複候補
