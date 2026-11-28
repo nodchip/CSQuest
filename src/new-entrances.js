@@ -1,3 +1,4 @@
+import {defaultReasoningAndArgumentsCases} from "./workshop-revise-the-bridge-judgment-when-a-new-notice-arrives.js";
 import {semanticWebArchiveQueryCases} from "./workshop-join-two-archives-on-a-shared-place-identifier.js";
 import {guardedArchiveOntologyCases} from "./workshop-give-the-guilds-records-meanings-that-can-be-combined.js";
 import {forwardBackwardResolutionCases} from "./workshop-arrive-at-the-same-gate-from-facts-or-from-a-question.js";
@@ -9712,6 +9713,15 @@ export const newEntrances={
    {...scenario("どの共通の項目で二つの台帳をつなぎますか？",semanticWebArchiveQueryCases.join.choices,[semanticWebArchiveQueryCases.join.answer],"書庫の台帳と、町の地域を管理する台帳を合わせる"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-join"},
    {...scenario("開く時刻を知らない館も、結果を捨てずに出すにはどうしますか？",semanticWebArchiveQueryCases.optional.choices,[semanticWebArchiveQueryCases.optional.answer],"開く時刻が入っていない館も、探した結果に残したい"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-optional"},
    {...scenario("空欄の時刻や、別の識別子から何が言えますか？",semanticWebArchiveQueryCases.semantics.choices,[semanticWebArchiveQueryCases.semantics.answer],"問い合わせが返さなかった項目を読む"),operationTrial:"fpl-workshop-join-two-archives-on-a-shared-place-identifier-semantics"},
+  ]},
+ 'workshop-revise-the-bridge-judgment-when-a-new-notice-arrives':{region:'workshop',title:"橋の知らせが変わったとき、判断を見直せました",goal:"普段の判断を使う条件を選び、例外と反論があるときにどの結論が残るか確かめましょう。",person:'lira',
+  endingAlt:"渡し場の係と案内人が持ち寄った知らせを掲示板に並べ、どの通知が現在のものか比べています。",
+  intro:"橋は普段通れますが、点検の間は通行止めです。知らせが足りないときの判断と、新しい記録が届いたときの反論を考えます。",
+  lesson:"非単調推論では、例外が見つからない間の判断を、新しい証拠が届いたとき見直せます。主張への反論を比べる場合は、どの主張が退けられ、どれが守られるかをたどります。",
+  scenarios:[
+   {...scenario("いつもの通行判断を、新しい例外が届いたらどう扱いますか？",defaultReasoningAndArgumentsCases.defaultRule.choices,[defaultReasoningAndArgumentsCases.defaultRule.answer],"普段は許可札があれば川橋を通れる"),operationTrial:"fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-defaultRule"},
+   {...scenario("単調な推論と非単調な推論を、追加の記録でどう見分けますか？",defaultReasoningAndArgumentsCases.monotonic.choices,[defaultReasoningAndArgumentsCases.monotonic.answer],"説が増えたとき、結論が保たれるかを比較する"),operationTrial:"fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-monotonic"},
+   {...scenario("三つの主張のうち、反論の関係からどの組を採用しますか？",defaultReasoningAndArgumentsCases.arguments.choices,[defaultReasoningAndArgumentsCases.arguments.answer],"橋に関する三つの主張が、互いに反論する"),operationTrial:"fpl-workshop-revise-the-bridge-judgment-when-a-new-notice-arrives-arguments"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
