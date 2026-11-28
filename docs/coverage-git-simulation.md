@@ -25,7 +25,7 @@
 | 5 | KA Core | 高さ場 | 部分 | 215・852で地形の輸送と水面の波の固定例。一般の高さ場や浅水方程式全体は未評価。 |
 | 5a | KA Core | 高さ場の地形輸送・侵食 | 検証済み | 侵食・水による輸送・堆積を閉じた量の移動として計算し、次の地形を判断する |
 | 5b | KA Core | 水面の波紋・浅水 | 検証済み | 波動方程式の１次元差分と、浅水の区画での水の流量保存を区別する |
-| 6 | KA Core | L システム・空間占有・ライフゲーム | 部分 | 212で有限盤面の３初期配置と２世代、845で枝のある固定 L システムを３世代。空間占有や一般の規則系は未評価。 |
+| 6 | KA Core | L システム・空間占有・ライフゲーム | 検証済み | 三つの局所規則をそれぞれ計算し、使う形・近傍・更新法を比較する |
 
 ## 例示学習成果
 
@@ -64,3 +64,5 @@
 操作、検証、評価の範囲は[斜面を削った砂がどこへ移るか調べよう](workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited-audit.md)を参照。
 
 操作、検証、評価の範囲は[波紋が隣へ伝わる高さと、水の出入りを計算しよう](workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-audit.md)を参照。
+
+操作、検証、評価の範囲は[枝と小さな庭が育つ三種類の規則を試そう](workshop-grow-branches-and-step-a-cell-garden-using-local-rules-audit.md)を参照。

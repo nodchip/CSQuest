@@ -1,3 +1,4 @@
+import {workshopGrowthRules} from "./workshop-grow-branches-and-step-a-cell-garden-using-local-rules.js";
 import {shallowPoolRipple} from "./workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells.js";
 import {rainSedimentConservation} from "./workshop-carry-sediment-down-a-heightfield-and-check-what-was-deposited.js";
 import {smokePressureLoop} from "./workshop-move-smoke-through-a-grid-and-correct-the-flow-in-each-cell.js";
@@ -11473,6 +11474,15 @@ export const newEntrances={
   scenarios:[
    {...scenario("更新の規則に沿って、次の時刻の中央と両側の水面を求めてください。",shallowPoolRipple.ripple.choices,[shallowPoolRipple.ripple.answer],"静かな水面からの高さのずれを、左・中央・右の３点で測る"),operationTrial:"fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-ripple"},
    {...scenario("隣と水をやりとりしたあとの中央の量を求めてください。水深のほかに何を記録しますか？",shallowPoolRipple.flux.choices,[shallowPoolRipple.flux.answer],"浅い水槽の格子で水の量を更新"),operationTrial:"fpl-workshop-advance-a-ripple-and-keep-track-of-water-flowing-between-cells-flux"},
+  ]},
+ 'workshop-grow-branches-and-step-a-cell-garden-using-local-rules':{region:'workshop',title:"枝と小さな庭が育つ三種類の規則を試そう",goal:"文字の書き換え、周りの目印、隣の区画の状態を使う三つの規則を動かします。",person:'lira',
+  endingAlt:"芽が目印へ枝を伸ばし、隣に生きた区画の並んだ小さな庭がある工房",
+  intro:"工房で枝の絵や小さな庭を作ろうとしています。出発点が少なくても、規則を繰り返すと違う形ができていきます。",
+  lesson:"規則ベースのシステムでは、局所の規則を繰り返して大きな形を作れます。Lシステムは文字列の同時置換、空間占有による枝の成長は近くの目標への伸長、ライフゲームは隣接する区画の状態に基づく同時更新を使います。初期状態、周囲の条件、更新する順によって形が変わります。",
+  scenarios:[
+   {...scenario("Fの数は世代ごとにどう変わり、枝を描くときは角括弧をどう使いますか？",workshopGrowthRules.rewrite.choices,[workshopGrowthRules.rewrite.answer],"枝を作る文字の書き換え"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-rewrite"},
+   {...scenario("二つの枝はどこへ伸びますか。近くなった目印はどうしますか？",workshopGrowthRules.colonize.choices,[workshopGrowthRules.colonize.answer],"実のなる場所へ近くの枝を伸ばす"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-colonize"},
+   {...scenario("三つの区画には次の刻みに何が起きますか？",workshopGrowthRules.life.choices,[workshopGrowthRules.life.answer],"区画が次の刻みに生きるか決める"),operationTrial:"fpl-workshop-grow-branches-and-step-a-cell-garden-using-local-rules-life"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
