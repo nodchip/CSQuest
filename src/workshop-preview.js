@@ -1,3 +1,4 @@
+import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
 import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
 import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
@@ -5575,6 +5576,9 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-model":{button:'workshop-narrow-the-lantern-towers-colors-before-backtracking-trial',label:"この判断を試す",success:"場所ごとの候補と、候補を同時に選べる条件を分けます。",run:towerArcConsistencyCases.model.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-backtrack":{button:'workshop-narrow-the-lantern-towers-colors-before-backtracking-trial',label:"この判断を試す",success:"Bの候補が尽きたら、前のAの割当てを戻して、別の色を試します。",run:towerArcConsistencyCases.backtrack.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-arc":{button:'workshop-narrow-the-lantern-towers-colors-before-backtracking-trial',label:"この判断を試す",success:"候補に対応できる隣の値がない場合に候補を外し、その変更が前の塔に伝わります。",run:towerArcConsistencyCases.arc.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-select":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"この値は試す候補の優先度です。回数の少ない候補には大きめの加点があります。",run:festivalMctsCases.select.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-rollout":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"模擬対戦の値は、その試行で通った経路に戻します。",run:festivalMctsCases.rollout.run,draw:drawNoticeLogicTable},
  "fpl-workshop-use-another-practice-game-before-picking-the-festival-move-move":{button:'workshop-use-another-practice-game-before-picking-the-festival-move-trial',label:"この判断を試す",success:"木を広げるときは探索のために未確認の手を試し、最後は決めた基準で判断します。",run:festivalMctsCases.move.run,draw:drawNoticeLogicTable},

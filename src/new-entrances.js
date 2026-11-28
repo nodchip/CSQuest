@@ -1,3 +1,4 @@
+import {towerArcConsistencyCases} from "./workshop-narrow-the-lantern-towers-colors-before-backtracking.js";
 import {festivalMctsCases} from "./workshop-use-another-practice-game-before-picking-the-festival-move.js";
 import {geneticLanternPatternCases} from "./workshop-test-a-new-lantern-pattern-from-two-parent-patterns.js";
 import {annealingScheduleCases} from "./workshop-let-a-warmer-search-cross-the-ridge-before-cooling.js";
@@ -9530,6 +9531,15 @@ export const newEntrances={
    {...scenario("平均での成績と試行回数を合わせると、次に調べる手はどれですか？",festivalMctsCases.select.choices,[festivalMctsCases.select.answer],"祭りの盤で、次に試す手を決める。親は20回訪れた"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-select"},
    {...scenario("Bから新しい手を広げて勝った記録を、どこへ戻しますか？",festivalMctsCases.rollout.choices,[festivalMctsCases.rollout.answer],"Bの先でまだ記録していない手を一つ加える"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-rollout"},
    {...scenario("調べる時間が終わったら、次に試す手の評価と本番の手をどう区別しますか？",festivalMctsCases.move.choices,[festivalMctsCases.move.answer],"使える時間に達し、本番の手を選ぶ"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-move"},
+  ]},
+ 'workshop-narrow-the-lantern-towers-colors-before-backtracking':{region:'workshop',title:"塔の色の候補を絞り、戻って試す手間を減らせました",goal:"塔と色と制約を表し、後戻りと、隣の候補から使えない色を外す手順を比べましょう。",person:'lira',
+  endingAlt:"職人が三つの塔の模型に違う色のガラスを入れ、隣の塔の色と照らし合わせています。",
+  intro:"三つの塔につける灯りを選びます。使える色は塔ごとに決まっており、隣には同じ色を使えません。失敗したときにどこまで戻るか、先に候補を絞れるか調べます。",
+  lesson:"制約充足では、変数に値を割り当てて条件を満たします。アーク整合性では、隣の変数のどの候補とも両立しない値を外し、戻って試す仕事を減らせる場合があります。",
+  scenarios:[
+   {...scenario("三つの塔の問題で、変数、値の候補、制約は何ですか？",towerArcConsistencyCases.model.choices,[towerArcConsistencyCases.model.answer],"三つの塔の色を、使える色と隣の条件で表す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-model"},
+   {...scenario("Aを赤にして先に進めなくなったら、どこへ戻りますか？",towerArcConsistencyCases.backtrack.choices,[towerArcConsistencyCases.backtrack.answer],"A、B、Cの順に赤から先に試す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-backtrack"},
+   {...scenario("隣の色で支えられない候補を先に外すと、候補数と探索回数はどう変わりますか？",towerArcConsistencyCases.arc.choices,[towerArcConsistencyCases.arc.answer],"探索前に、隣で支えられる色を調べる"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-arc"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
