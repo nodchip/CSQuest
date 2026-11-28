@@ -1,3 +1,4 @@
+import {shaderFrameBudget} from "./workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader.js";
 import {paintInkBands} from "./workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline.js";
 import {reprojectExistingViews} from "./workshop-synthesize-a-view-and-mark-places-absent-from-both-images.js";
 import {waxAreaLight} from "./workshop-trace-light-inside-wax-and-check-the-edge-of-a-soft-shadow.js";
@@ -11245,6 +11246,15 @@ export const newEntrances={
    {...scenario("二つの球は同じ形と光です。絵札のような見た目を作る処理はどれですか？",paintInkBands.illustrate.choices,[paintInkBands.illustrate.answer],"二つの絵に使った光と形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-illustrate"},
    {...scenario("境目より明るい画素と輪郭上の画素を、どの色で塗りますか？",paintInkBands.fragment.choices,[paintInkBands.fragment.answer],"絵札風に塗る画素の記録"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-fragment"},
    {...scenario("工程が分からない別の衣装札から、どの描画処理を推測できますか？",paintInkBands.recognize.choices,[paintInkBands.recognize.answer],"別の衣装札に見える造形"),operationTrial:"fpl-workshop-paint-a-cel-shaded-ball-with-three-bands-and-an-outline-recognize"},
+  ]},
+ 'workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader':{region:'workshop',title:"灯りの絵が次の表示に間に合うか調べよう",goal:"一枚を描く計算を見積もり、短い間隔で描画を続けるための測り方を選びます。",person:'lira',
+  endingAlt:"工房で灯りの模様と更新時間の記録を並べて調べている",
+  intro:"工房の灯りの模様を何枚も描き、展示でなめらかに切り替えます。ミナは描くまでの時間と、色を読み書きする量を別々に調べます。",
+  lesson:"リアルタイム描画では、目標とする更新間隔内に処理を収めます。GPU は多くの画素を並列に処理します。よく使う値をキャッシュに残したり、同時に走る処理で近いデータを読んだりすると、実際の転送量が変わります。分岐のばらつきや同期の影響は、同じシーンと機器で計測します。",
+  scenarios:[
+   {...scenario("この大きさで毎秒60枚描くと、色の読み書きに毎秒何バイト分を要求しますか？",shaderFrameBudget.traffic.choices,[shaderFrameBudget.traffic.answer],"一つの画素を描くのに転送する色"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-traffic"},
+   {...scenario("計算の回数と、次の絵までの持ち時間を求めてください。",shaderFrameBudget.compute.choices,[shaderFrameBudget.compute.answer],"明るさと色を計算する演算数"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-compute"},
+   {...scenario("並列に描くとき、最初にどちらを試し、何を確かめますか？",shaderFrameBudget.gpu.choices,[shaderFrameBudget.gpu.answer],"工房の板に並ぶ画素を多くの実行レーンで処理"),operationTrial:"fpl-workshop-estimate-the-frame-time-and-memory-traffic-of-a-lantern-shader-gpu"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
