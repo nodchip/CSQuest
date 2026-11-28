@@ -22,7 +22,7 @@
 | 14 | KA Core | マルウェアの種類・解析・防御 | 検証済み | ウイルス・ワーム・トロイの木馬と目的の違い、隔離・証拠保全・復旧を分類。作成は代替評価に含めない |
 | 15 | KA Core | 試験・検証・妥当性確認による保証 | 検証済み | 境界値・生成した安全なデータ・固定の期待結果、検証と妥当性確認の違いを選ぶ |
 | 16 | KA Core | 静的・動的解析 | 検証済み | Clang静的解析の不要な初期値と、実行した３値の結果を比べ、どちらが何を観測するか説明 |
-| 17 | KA Core | 安全なコンパイラとコード生成 | 部分 | 789で限定した翻訳の意味保存を比較。コンパイラ全体の安全性は未評価。 |
+| 17 | KA Core | 安全なコンパイラとコード生成 | 検証済み | 最適化と意味の保存、境界や失敗の観測、他の部品との境界、翻訳検証や共通の規則を区別 |
 
 ## 例示学習成果
 
@@ -110,3 +110,5 @@ C の範囲外・寿命・データ競合の根拠は [C11 委員会草案 N1570
 操作、検証、評価の範囲は[受付の入力を、境目と値の種類から選んで調べよう](workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee-audit.md)を参照。
 
 操作、検証、評価の範囲は[実行前の指摘と、動かして確かめた結果を区別しよう](workshop-compare-a-clang-static-finding-and-three-dynamic-observations-audit.md)を参照。
+
+操作、検証、評価の範囲は[棚を調べる道具が、速くなっても同じ範囲で働くか確かめよう](workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-audit.md)を参照。

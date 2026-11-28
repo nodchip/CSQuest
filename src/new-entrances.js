@@ -1,3 +1,4 @@
+import {safeCompilationReview} from "./workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract.js";
 import {clangStaticDynamicComparison} from "./workshop-compare-a-clang-static-finding-and-three-dynamic-observations.js";
 import {finiteInputAssurance} from "./workshop-test-bounded-reservation-inputs-and-state-what-the-tests-guarantee.js";
 import {defensiveMalwareTriage} from "./workshop-classify-reported-malware-behavior-and-rebuild-an-affected-notice-desk.js";
@@ -14049,6 +14050,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("Clang は実行せずに初めの代入を指摘しました。何を根拠に直しますか？",clangStaticDynamicComparison.observe.choices,[clangStaticDynamicComparison.observe.answer],"二つの結果"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe"},
    {...scenario("実行結果が三件とも同じなら、どこまで確認したと言えますか？",clangStaticDynamicComparison.review.choices,[clangStaticDynamicComparison.review.answer],"確認の範囲"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-review"},
+  ]},
+ 'workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract':{region:'workshop',title:"棚を調べる道具が、速くなっても同じ範囲で働くか確かめよう",goal:"変換後も保つ約束と、部品ごとに確認したいことを選びます。",person:'lira',
+  endingAlt:"工房は、在庫を調べるために書いた計画を、実際に動かせる手順へ変換します。通常の版と、処理を整理した版を用意しました。",
+  intro:"工房は、在庫を調べるために書いた計画を、実際に動かせる手順へ変換します。通常の版と、処理を整理した版を用意しました。",
+  lesson:"安全なコード生成では、翻訳や最適化の後も意味と安全条件が保たれることを考えます。実行した例での一致と、変換全体で条件を保つという検証を区別します。",
+  scenarios:[
+   {...scenario("手順を整理するとき、何が変わらない必要がありますか？",safeCompilationReview.observe.choices,[safeCompilationReview.observe.answer],"実行できる形への変換"),operationTrial:"fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-observe"},
+   {...scenario("二つの版の六件が同じでした。他に何を確認したいですか？",safeCompilationReview.review.choices,[safeCompilationReview.review.answer],"この実行結果と追加の根拠"),operationTrial:"fpl-workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

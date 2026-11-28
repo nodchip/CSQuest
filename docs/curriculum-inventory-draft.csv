@@ -3111,7 +3111,7 @@ SEC-Coding:トピック:KA Core:13,SEC,SEC-Coding,トピック,KA Core,13,外部
 SEC-Coding:トピック:KA Core:14,SEC,SEC-Coding,トピック,KA Core,14,マルウェアの種類・解析・防御,検証済み,ウイルス・ワーム・トロイの木馬と目的の違い、隔離・証拠保全・復旧を分類。作成は代替評価に含めない,coverage-sec-coding.md,22,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:15,SEC,SEC-Coding,トピック,KA Core,15,試験・検証・妥当性確認による保証,検証済み,境界値・生成した安全なデータ・固定の期待結果、検証と妥当性確認の違いを選ぶ,coverage-sec-coding.md,23,原典照合結果は監査記録参照
 SEC-Coding:トピック:KA Core:16,SEC,SEC-Coding,トピック,KA Core,16,静的・動的解析,検証済み,Clang静的解析の不要な初期値と、実行した３値の結果を比べ、どちらが何を観測するか説明,coverage-sec-coding.md,24,原典照合結果は監査記録参照
-SEC-Coding:トピック:KA Core:17,SEC,SEC-Coding,トピック,KA Core,17,安全なコンパイラとコード生成,部分,789で限定した翻訳の意味保存を比較。コンパイラ全体の安全性は未評価。,coverage-sec-coding.md,25,原典照合結果は監査記録参照
+SEC-Coding:トピック:KA Core:17,SEC,SEC-Coding,トピック,KA Core,17,安全なコンパイラとコード生成,検証済み,最適化と意味の保存、境界や失敗の観測、他の部品との境界、翻訳検証や共通の規則を区別,coverage-sec-coding.md,25,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:1,SEC,SEC-Coding,学習成果,CS Core,1,代表的な弱点の原因と回避を説明,ゲーム内の代替評価を検証済み,個別の弱点の原因と修正、再試験の組を選ぶ,coverage-sec-coding.md,31,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:2,SEC,SEC-Coding,学習成果,CS Core,2,入力検証とサニタイズを適用,ゲーム内の代替評価を検証済み,正当な境界、範囲外、別の型の結果と保存の有無を判断,coverage-sec-coding.md,32,原典照合結果は監査記録参照
 SEC-Coding:学習成果:CS Core:3,SEC,SEC-Coding,学習成果,CS Core,3,言語選択とシステムの安全性を説明,ゲーム内の代替評価を検証済み,安全なRustの参照・境界検査と、Cの明示検査、残る業務上の条件を比較,coverage-sec-coding.md,33,原典照合結果は監査記録参照
