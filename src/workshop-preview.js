@@ -1,3 +1,4 @@
+import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
@@ -5373,6 +5374,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-let-the-little-lamp-decide-by-the-water-senses":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"観測から案内灯までの流れを調べる",success:"模型の三つの部品がつながりました。",run:littleLampByTheWater.senses.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-little-lamp-decide-by-the-water-threshold":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"六回の観測で灯りの変化を見る",success:"観測が境目の近くにある時も、灯りが落ち着きました。",run:littleLampByTheWater.threshold.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-little-lamp-decide-by-the-water-deadline":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"手元と塔の合計時間を比べる",success:"案内は手元でできるようになりました。",run:littleLampByTheWater.deadline.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-let-the-little-lamp-decide-by-the-water-fault":{button:'workshop-let-the-little-lamp-decide-by-the-water-trial',label:"古い観測・異常・復帰を試す",success:"正常な新しい観測が届くまで、案内を安全側に保てました。",run:littleLampByTheWater.fault.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-the-reports-at-the-relay-relay":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"中継した場合の件数と答えを見る",success:"同じ合計を一通で届けられました。",run:reportsAtTheRelay.relay.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-the-reports-at-the-relay-round":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"届いた順に合計を確かめる",success:"同じ地点の二通目を数えずに集計できました。",run:reportsAtTheRelay.round.run,draw:drawNoticeLogicTable},
  "fpl-workshop-collect-the-reports-at-the-relay-bounds":{button:'workshop-collect-the-reports-at-the-relay-trial',label:"中継の記録と欠けた報告を調べる",success:"保てる合計と届いた記録を選べました。",run:reportsAtTheRelay.bounds.run,draw:drawNoticeLogicTable},

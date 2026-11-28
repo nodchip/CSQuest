@@ -1,3 +1,4 @@
+import {littleLampByTheWater} from "./workshop-let-the-little-lamp-decide-by-the-water.js";
 import {reportsAtTheRelay} from "./workshop-collect-the-reports-at-the-relay.js";
 import {numberThroughMultiplyGrid} from "./workshop-send-each-number-through-the-multiply-grid.js";
 import {tradeOldCopyForCurrent} from "./workshop-trade-an-old-copy-for-the-current-one.js";
@@ -7473,6 +7474,16 @@ export const newEntrances={
    {...scenario("古い報告や再送が混ざったら、何を足しますか？",reportsAtTheRelay.round.choices,[reportsAtTheRelay.round.answer],"今の回の四地点から一件ずつを数えます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-round"},
    {...scenario("中継に残す状態と、合計の記録の幅はどう選びますか？",reportsAtTheRelay.bounds.choices,[reportsAtTheRelay.bounds.answer],"4地点がすべて最大値を送った場合と、未到着の印を見ます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-bounds"},
    {...scenario("中継に集計を置く案で、どの効果を確かめますか？",reportsAtTheRelay.observe.choices,[reportsAtTheRelay.observe.answer],"荷が減る区間と、四通が集まるまでの時間を見ます。"),operationTrial:"fpl-workshop-collect-the-reports-at-the-relay-observe"},
+  ]},
+ 'workshop-let-the-little-lamp-decide-by-the-water':{region:'workshop',title:"水路の模型が近くで案内できました",goal:"水路の模型に組み込んだ観測器と案内灯をつなぎ、通信が遅い時の判断を確かめよう。",person:'lira',
+  endingAlt:"川辺の職人が水路の小さな実験模型の灯りを確かめ、遠くの塔へ記録を渡す籠を置いている。",
+  intro:"川辺の工房で、水路を見せる模型に案内灯を付けています。遠くの塔から返事を待てない時にも、手元の観測から案内できるようにしましょう。",
+  lesson:"組込みシステムは、装置に組み込んだ計算機で観測や動作を扱います。エッジ計算は、データが生まれる場所の近くに処理を置きます。その場で判断すると通信を待たずに済みます。応答の期限、古い観測、故障からの戻り方、後で送る記録も考えます。",
+  scenarios:[
+   {...scenario("水路の模型が、手元の観測で案内するにはどれをつなぎますか？",littleLampByTheWater.senses.choices,[littleLampByTheWater.senses.answer],"何を測り、どの装置が判断し、何が灯りを変えるかを分けます。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-senses"},
+   {...scenario("細かく水面が揺れた時にも、灯りが忙しく変わらない方法はどれですか？",littleLampByTheWater.threshold.choices,[littleLampByTheWater.threshold.answer],"点ける時と消す時の境目を分けて、間の値でどうするか見ます。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-threshold"},
+   {...scenario("案内を50ミリ秒以内に変えるには、どこで判断しますか？",littleLampByTheWater.deadline.choices,[littleLampByTheWater.deadline.answer],"計算時間に、送信、返事、出力に使う時間を足します。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-deadline"},
+   {...scenario("値を受け取れない、または古い時は、案内をどうしますか？",littleLampByTheWater.fault.choices,[littleLampByTheWater.fault.answer],"古い値と新しい値は、同じ数字でも別の扱いにします。"),operationTrial:"fpl-workshop-let-the-little-lamp-decide-by-the-water-fault"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
