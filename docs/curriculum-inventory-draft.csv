@@ -918,7 +918,7 @@ AR-Representation:学習成果:CS Core:6,AR,AR-Representation,学習成果,CS Co
 AR-Representation:学習成果:CS Core:7,AR,AR-Representation,学習成果,CS Core,7,一つの加算器が符号なしと２の補数を扱う仕組み,部分,37で同じ４ビット加算の結果と２つの解釈を比較。一般の幅や自由な説明は未評価。,coverage-ar-representation.md,28,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:1,AR,AR-Security,トピック,KA Core,1,安全なハードウェアの原則,部分,180・1088などで脅威と加速の固定例を比較。実機の安全性は未評価。,coverage-ar-security.md,9,原典照合結果は監査記録参照・親子重複候補
 AR-Security:トピック:KA Core:1a,AR,AR-Security,トピック,KA Core,1a,ハードウェアのリスク分析、資産保護、脅威モデル,検証済み,資産、権限、信頼境界、起こりやすさと影響、予防・検出・復旧の分担と前提。,coverage-ar-security.md,10,原典照合結果は監査記録参照
-AR-Security:トピック:KA Core:1b,AR,AR-Security,トピック,KA Core,1b,暗号処理のハードウェア加速,部分,1088で専用命令と外付け装置の仮の準備・処理時間を比較。実装・実機の性能や安全性は未評価。,coverage-ar-security.md,11,原典照合結果は監査記録参照
+AR-Security:トピック:KA Core:1b,AR,AR-Security,トピック,KA Core,1b,暗号処理のハードウェア加速,検証済み,CPU専用暗号命令と別装置、固定費と仕事量の比較、暗号と認証の結果の照合、鍵の保護との違い。,coverage-ar-security.md,11,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:1c,AR,AR-Security,トピック,KA Core,1c,仮想化支援と OS 隔離,部分,135 は仮想マシンとコンテナのカーネル共有を比較。ハードウェア支援と隔離の安全性は未評価。,coverage-ar-security.md,12,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:2,AR,AR-Security,トピック,KA Core,2,信頼の起点と PUF,部分,257 で個体差と揺らぎ、383 で信頼された検証器を仮定した起動検証。実装と構築は未評価。,coverage-ar-security.md,13,原典照合結果は監査記録参照
 AR-Security:トピック:KA Core:3,AR,AR-Security,トピック,KA Core,3,ハードウェア乱数生成器,部分,256 は決定的な数列と外部雑音の比較。実際の雑音源や健全性検査は未評価。,coverage-ar-security.md,14,原典照合結果は監査記録参照

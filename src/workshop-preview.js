@@ -1,3 +1,4 @@
+import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
 import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
 import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
@@ -5379,6 +5380,10 @@ function newActivity(id,scenario,selected,index){
  return `<div class="mosaic-preview" aria-live="polite"><strong>作っている花壇の絵</strong><div class="mosaic-row">${positions.map((pos,i)=>{const color=chosen.has(i)?colors[1]:colors[0];return `<span class="mosaic-cell mosaic-${color==='青'?'blue':color==='黄'?'yellow':color==='赤'?'red':'white'}">${pos}<br>${color}</span>`;}).join('')}</div></div>`;
 }
 const operationTrials={
+ "fpl-workshop-seal-the-records-at-the-right-workbench-same":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"同じ鍵と入力で出力を見る",success:"既知の結果と、専用命令の結果を照合できました。",run:sealAtRightWorkbench.same.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-records-at-the-right-workbench-batch":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"仕事量に応じて道具を比べる",success:"工房の注文ごとに、待ちの少ない道具を選べました。",run:sealAtRightWorkbench.batch.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-records-at-the-right-workbench-auth":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"認証が合う場合と合わない場合を見る",success:"認証を確認してから記録を使えました。",run:sealAtRightWorkbench.auth.run,draw:drawNoticeLogicTable},
+ "fpl-workshop-seal-the-records-at-the-right-workbench-compare":{button:'workshop-seal-the-records-at-the-right-workbench-trial',label:"暗号処理の点検を選ぶ",success:"鍵の保護と計算の速さを確かめる準備ができました。",run:sealAtRightWorkbench.compare.run,draw:drawNoticeLogicTable},
  "fpl-workshop-guard-the-assets-that-keep-it-running-assets":{button:'workshop-guard-the-assets-that-keep-it-running-trial',label:"工房の資産と役割を調べる",success:"資産を守る役割と、認める操作が決まりました。",run:assetsThatKeepItRunning.assets.run,draw:drawNoticeLogicTable},
  "fpl-workshop-guard-the-assets-that-keep-it-running-rank":{button:'workshop-guard-the-assets-that-keep-it-running-trial',label:"対策を考える順番を比べる",success:"起動部品から点検する理由を、工房で共有できました。",run:assetsThatKeepItRunning.rank.run,draw:drawNoticeLogicTable},
  "fpl-workshop-guard-the-assets-that-keep-it-running-layers":{button:'workshop-guard-the-assets-that-keep-it-running-trial',label:"予防・検出・復旧を組み合わせる",success:"変更を抑え、見つけて戻せるようにしました。",run:assetsThatKeepItRunning.layers.run,draw:drawNoticeLogicTable},

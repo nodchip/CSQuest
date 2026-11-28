@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | KA Core | 安全なハードウェアの原則 | 部分 | 180・1088などで脅威と加速の固定例を比較。実機の安全性は未評価。 |
 | 1a | KA Core | ハードウェアのリスク分析、資産保護、脅威モデル | 検証済み | 資産、権限、信頼境界、起こりやすさと影響、予防・検出・復旧の分担と前提。 |
-| 1b | KA Core | 暗号処理のハードウェア加速 | 部分 | 1088で専用命令と外付け装置の仮の準備・処理時間を比較。実装・実機の性能や安全性は未評価。 |
+| 1b | KA Core | 暗号処理のハードウェア加速 | 検証済み | CPU専用暗号命令と別装置、固定費と仕事量の比較、暗号と認証の結果の照合、鍵の保護との違い。 |
 | 1c | KA Core | 仮想化支援と OS 隔離 | 部分 | 135 は仮想マシンとコンテナのカーネル共有を比較。ハードウェア支援と隔離の安全性は未評価。 |
 | 2 | KA Core | 信頼の起点と PUF | 部分 | 257 で個体差と揺らぎ、383 で信頼された検証器を仮定した起動検証。実装と構築は未評価。 |
 | 3 | KA Core | ハードウェア乱数生成器 | 部分 | 256 は決定的な数列と外部雑音の比較。実際の雑音源や健全性検査は未評価。 |
@@ -42,3 +42,5 @@
 依頼1091は [Intel のエンクレーブ境界](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sgx-web-based-training.html)と [境界を越えるデータの説明](https://www.intel.com/content/www/us/en/developer/articles/code-sample/intel-software-guard-extensions-developing-a-sample-enclave-application.html)を参考に、外側の値の検査後の変更と内部の写し、外への出力を比較する。`tests/enclave-boundary.test.js` は４操作列・順序・保存と達成を検査。単一値の写しが安定する理想模型で、実 TEE のコピー中の競合やサイドチャネルは未評価。
 
 操作、検証、評価の範囲は[工房を守る分担が決まりました](workshop-guard-the-assets-that-keep-it-running-audit.md)を参照。
+
+操作、検証、評価の範囲は[確認した封印で記録が届きました](workshop-seal-the-records-at-the-right-workbench-audit.md)を参照。

@@ -1,3 +1,4 @@
+import {sealAtRightWorkbench} from "./workshop-seal-the-records-at-the-right-workbench.js";
 import {assetsThatKeepItRunning} from "./workshop-guard-the-assets-that-keep-it-running.js";
 import {totalFromStoreRoom} from "./workshop-send-only-the-total-from-the-store-room.js";
 import {learnOrdersForDesign} from "./workshop-learn-which-orders-suit-each-design.js";
@@ -7538,6 +7539,16 @@ export const newEntrances={
    {...scenario("今回の表では、何を先に点検しますか？",assetsThatKeepItRunning.rank.choices,[assetsThatKeepItRunning.rank.answer],"影響の大きさと起こりやすさの両方を見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-rank"},
    {...scenario("起動部品を守るには、どんな役割を用意しますか？",assetsThatKeepItRunning.layers.choices,[assetsThatKeepItRunning.layers.answer],"あらかじめ防ぐこと、異変を見つけること、作業を戻すことを見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-layers"},
    {...scenario("鍵や担当が変わる時、点検をどう続けますか？",assetsThatKeepItRunning.check.choices,[assetsThatKeepItRunning.check.answer],"最初の検査結果と、使う間に変わる前提を見ます。"),operationTrial:"fpl-workshop-guard-the-assets-that-keep-it-running-check"},
+  ]},
+ 'workshop-seal-the-records-at-the-right-workbench':{region:'workshop',title:"確認した封印で記録が届きました",goal:"同じ暗号の出力を照合し、準備の時間、認証、鍵の保護を別々に調べよう。",person:'lira',
+  endingAlt:"工房の記録係が真鍮の補助具で箱を封じ、別の職人が鍵を持つ箱の外で封印を確認している。",
+  intro:"工房の記録を一度にたくさん封じる道具が届きました。今までと同じように読めることを確かめ、少ない注文と多い注文で使い分けましょう。",
+  lesson:"暗号のハードウェア加速は、CPUの専用命令や外付け装置で、同じ暗号の計算を助けます。準備や転送を含めると、仕事の量で選ぶ装置が変わります。認証を確認する手順と、鍵を守る仕組みは、加速とは別に確かめます。",
+  scenarios:[
+   {...scenario("専用命令を使って封印した記録は、何を確かめますか？",sealAtRightWorkbench.same.choices,[sealAtRightWorkbench.same.answer],"鍵と入力と方式を揃え、決められた出力を調べます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-same"},
+   {...scenario("一個と百個の注文を、どの道具に預けますか？",sealAtRightWorkbench.batch.choices,[sealAtRightWorkbench.batch.answer],"一個ずつの時間に加え、準備と転送を数えます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-batch"},
+   {...scenario("どの記録なら、受け取って内容を使ってよいですか？",sealAtRightWorkbench.auth.choices,[sealAtRightWorkbench.auth.answer],"受け取った認証の情報が合うか、結果で確かめます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-auth"},
+   {...scenario("ほかの工房にも使ってもらうなら、何を点検しますか？",sealAtRightWorkbench.compare.choices,[sealAtRightWorkbench.compare.answer],"計算の速さと、使う鍵をどこに置くか調べます。"),operationTrial:"fpl-workshop-seal-the-records-at-the-right-workbench-compare"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
