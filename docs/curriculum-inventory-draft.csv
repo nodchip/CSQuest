@@ -2006,8 +2006,8 @@ HCI-Design:トピック:CS Core:2a,HCI,HCI-Design,トピック,CS Core,2a,反復
 HCI-Design:トピック:CS Core:2b,HCI,HCI-Design,トピック,CS Core,2b,ユニバーサルデザイン,検証済み,一回で操作する代替、同等の情報、異なる条件での検査を選択,coverage-hci-design.md,16,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:2c,HCI,HCI-Design,トピック,CS Core,2c,インタラクション設計,検証済み,動作・状態・フィードバック・回復を用件に合わせて選択,coverage-hci-design.md,17,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3,HCI,HCI-Design,トピック,CS Core,3,設計上の制約,部分,プラットフォーム・端末・資源とトレードオフは子を参照。一般の設計判断は未評価。,coverage-hci-design.md,18,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:トピック:CS Core:3a,HCI,HCI-Design,トピック,CS Core,3a,プラットフォームの制約,部分,1030で Web の事前保存と通信・初訪問の固定条件を比較。ブラウザーや実端末全般は未評価。,coverage-hci-design.md,19,原典照合結果は監査記録参照
-HCI-Design:トピック:CS Core:3b,HCI,HCI-Design,トピック,CS Core,3b,端末の制約,部分,427 は架空の入出力方法を比較。実端末は未評価。,coverage-hci-design.md,20,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:3a,HCI,HCI-Design,トピック,CS Core,3a,プラットフォームの制約,検証済み,初回・再訪の保存、接続と機能の違いを識別,coverage-hci-design.md,19,原典照合結果は監査記録参照
+HCI-Design:トピック:CS Core:3b,HCI,HCI-Design,トピック,CS Core,3b,端末の制約,検証済み,携帯用と据え置き、画面や入力に合わせた配置と同じ用件を確認,coverage-hci-design.md,20,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3c,HCI,HCI-Design,トピック,CS Core,3c,資源の制約,部分,427 は仮定した予算を比較。実費用は未評価。,coverage-hci-design.md,21,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3d,HCI,HCI-Design,トピック,CS Core,3d,使いやすさ・安全性・プライバシーの均衡,部分,536 は公開範囲と利用条件を比較。一般の設計判断は未評価。,coverage-hci-design.md,22,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:4,HCI,HCI-Design,トピック,KA Core,4,設計パターンと指針,部分,アーキテクチャ・複数プラットフォーム・同期は子を参照。一部未照合。,coverage-hci-design.md,23,原典照合結果は監査記録参照・親子重複候補

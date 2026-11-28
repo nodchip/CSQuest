@@ -1,3 +1,4 @@
+import {platformAndDeviceGuideConstraints} from "./workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal.js";
 import {designOneActionNoticeInteraction} from "./workshop-make-a-notice-usable-with-one-action-and-clear-feedback.js";
 import {iterateAPrototypeForClosedRouteNotices} from "./workshop-repeat-a-route-sign-design-after-observing-its-use.js";
 import {disposableNoticePrototypeScope} from "./workshop-choose-what-to-build-and-discard-after-a-notice-prototype.js";
@@ -12492,6 +12493,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("一回押す操作で道を選ぶとき、どんな返事と戻り方が必要ですか？",designOneActionNoticeInteraction.observe.choices,[designOneActionNoticeInteraction.observe.answer],"地図で同じ仕事をする条件"),operationTrial:"fpl-workshop-make-a-notice-usable-with-one-action-and-clear-feedback-observe"},
    {...scenario("同じ地図がいろいろな人に使えるか、どう試しますか？",designOneActionNoticeInteraction.review.choices,[designOneActionNoticeInteraction.review.answer],"同じ案内が得られるかの試験"),operationTrial:"fpl-workshop-make-a-notice-usable-with-one-action-and-clear-feedback-review"},
+  ]},
+ 'workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal':{region:'workshop',title:"小さな水晶と広場の端末で、地図をどう見せるか決めよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"通信や画面が異なる二つの道具で、旅人に閉鎖と迂回先を知らせます。端末とプラットフォームの条件を一つずつ比べます。",
+  intro:"通信や画面が異なる二つの道具で、旅人に閉鎖と迂回先を知らせます。端末とプラットフォームの条件を一つずつ比べます。",
+  lesson:"プラットフォームの機能とデータが使える条件、端末の画面、入力、出力の制約を分けます。通信や保存が不足している場面には代替を用意し、どの道具でも閉鎖と迂回という用件が伝わることを試します。",
+  scenarios:[
+   {...scenario("初訪問と再訪、オンラインのそれぞれでどの情報を渡せますか？",platformAndDeviceGuideConstraints.observe.choices,[platformAndDeviceGuideConstraints.observe.answer],"使うプラットフォームの条件"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-observe"},
+   {...scenario("小さい道具と広場の端末で、どう配置を変えますか？",platformAndDeviceGuideConstraints.review.choices,[platformAndDeviceGuideConstraints.review.answer],"端末の条件を比べる"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
