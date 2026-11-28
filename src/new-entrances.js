@@ -1,3 +1,4 @@
+import {routeCounterInputOutputPrivacy} from "./workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter.js";
 import {doubleDiamondFestivalDesign} from "./workshop-widen-and-narrow-the-design-questions-in-a-double-diamond.js";
 import {coDesignACommunityRouteNotice} from "./workshop-let-travelers-co-design-a-notice-and-share-decisions.js";
 import {asyncRouteNoticeSynchronization} from "./workshop-keep-a-pending-notice-distinct-from-a-synced-route-update.js";
@@ -12555,6 +12556,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("課題を決める前に、何を広げて何を絞りますか？",doubleDiamondFestivalDesign.observe.choices,[doubleDiamondFestivalDesign.observe.answer],"前半で確かめたこと"),operationTrial:"fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-observe"},
    {...scenario("解決案を作ってから実施するまでに、何を比べますか？",doubleDiamondFestivalDesign.review.choices,[doubleDiamondFestivalDesign.review.answer],"後半で比べる案"),operationTrial:"fpl-workshop-widen-and-narrow-the-design-questions-in-a-double-diamond-review"},
+  ]},
+ 'workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter':{region:'workshop',title:"声、ボタン、画面で道を選ぶとき、周りに何が伝わるかを比べよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"窓口で荷物の受取先を聞くと、人が後ろを通ります。本人の入力、端末が扱う情報、結果を伝える方法を分けて比べます。",
+  intro:"窓口で荷物の受取先を聞くと、人が後ろを通ります。本人の入力、端末が扱う情報、結果を伝える方法を分けて比べます。",
+  lesson:"入力と出力の組合せには、操作しやすさ、周りに届く範囲、記録される内容の違いがあります。GUI、文字や音声などから選べる形にし、結果を確認して取り消せる方法を決めます。",
+  scenarios:[
+   {...scenario("広場で入力するとき、どこに何が伝わるかをどう比べますか？",routeCounterInputOutputPrivacy.observe.choices,[routeCounterInputOutputPrivacy.observe.answer],"窓口で同じ用件を使う案"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-observe"},
+   {...scenario("どの入力と出力なら、使う人が自分で確認して直せますか？",routeCounterInputOutputPrivacy.review.choices,[routeCounterInputOutputPrivacy.review.answer],"入力と出力を選ぶ設計"),operationTrial:"fpl-workshop-compare-voice-and-touch-privacy-at-a-busy-route-counter-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
