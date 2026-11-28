@@ -1,3 +1,4 @@
+import {WorkshopSegmentGeometry} from "./workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor.js";
 import {WorkshopBoundingHierarchy} from "./workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit.js";
 import {WorkshopTextureSampling} from "./workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance.js";
 import {WorkshopRayAndRasterMethods} from "./workshop-find-the-first-ray-hit-and-compare-rendering-directions.js";
@@ -11047,6 +11048,15 @@ export const newEntrances={
    {...scenario("光が通らない箱はどれですか？",WorkshopBoundingHierarchy.boxes.choices,[WorkshopBoundingHierarchy.boxes.answer],"光の筋と、物を囲む箱を比べる"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-boxes"},
    {...scenario("一番近い物を探すとき、残りのどこを省けますか？",WorkshopBoundingHierarchy.prune.choices,[WorkshopBoundingHierarchy.prune.answer],"中央の箱を細かい二つの箱へ分ける"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-prune"},
    {...scenario("箱を使う負担と利点をどんな条件で比べますか？",WorkshopBoundingHierarchy.cost.choices,[WorkshopBoundingHierarchy.cost.answer],"工房の模型が毎回動くとき"),operationTrial:"fpl-workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit-cost"},
+  ]},
+ 'workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor':{region:'workshop',title:"交わる線と、一番近い位置を見つけた",goal:"線分の範囲を使って交点を判定し、近い点と重なる区間を求めてください。",person:'lira',
+  endingAlt:"床に引いた線分と木の棒を重ね、どこが近いか測る職人",
+  intro:"工房の床に棒を置きます。どの印に当たるか、止めるならどこが近いか、線の端を確かめます。",
+  lesson:"２次元の線分では、交点が両方の範囲に入るかを調べます。距離は垂直に下ろした点を使い、それが範囲外なら端を使います。同じ直線では共通する区間を探します。",
+  scenarios:[
+   {...scenario("床の印とどの棒が交わりますか？",WorkshopSegmentGeometry.cross.choices,[WorkshopSegmentGeometry.cross.answer],"二本の短い線がどこで重なるか"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-cross"},
+   {...scenario("二枚の札に最も近い線分上の点はどこですか？",WorkshopSegmentGeometry.closest.choices,[WorkshopSegmentGeometry.closest.answer],"線分から一番近い点を見つける"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-closest"},
+   {...scenario("同じ直線上の二つの長さは、どの範囲で重なりますか？",WorkshopSegmentGeometry.parallel.choices,[WorkshopSegmentGeometry.parallel.answer],"同じ線の上で重なる部分を調べる"),operationTrial:"fpl-workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor-parallel"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

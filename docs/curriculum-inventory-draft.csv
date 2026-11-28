@@ -1746,7 +1746,7 @@ GIT-Interaction:学習成果:KA Core:3,GIT,GIT-Interaction,学習成果,KA Core,
 GIT-Interaction:学習成果:Non-core:4,GIT,GIT-Interaction,学習成果,Non-core,4,複数プラットフォームのタッチ操作の一貫性を評価,部分,1298で同じ移動量が２つの仮想的な閾値で異なる結果になることを予想・比較。実機・実プラットフォーム間の評価は未実施。,coverage-git-interaction.md,43,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:5,GIT,GIT-Interaction,学習成果,Non-core,5,触覚フィードバックのアプリを設計・作成,部分,1298 の完成済み模型で振動の条件と文字案内を比較。実際の触覚出力やアプリの設計・作成は評価しない。,coverage-git-interaction.md,44,原典照合結果は監査記録参照
 GIT-Interaction:学習成果:Non-core:6,GIT,GIT-Interaction,学習成果,Non-core,6,ジェスチャーで制御するプログラムを作る,部分,1298で横方向のジェスチャーと代替ボタンを操作。プログラムの作成能力は直接評価しない。,coverage-git-interaction.md,45,原典照合結果は監査記録参照
-GIT-Modeling:トピック:KA Core:1,GIT,GIT-Modeling,トピック,KA Core,1,二次元図形の交差・近接判定,部分,94で一次元の衝突、720で水平な視線と長方形の交差を操作。一般の２次元形状・近接は未評価。,coverage-git-modeling.md,9,原典照合結果は監査記録参照
+GIT-Modeling:トピック:KA Core:1,GIT,GIT-Modeling,トピック,KA Core,1,二次元図形の交差・近接判定,検証済み,有限線分の交差、不交差、共線区間と、内外の最近点を数値で判断,coverage-git-modeling.md,9,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:2,GIT,GIT-Modeling,トピック,KA Core,2,曲面の表現とモデル,部分,142・145・722・1174の限られた２次元例と空間分割。一般の曲面モデルは未評価。,coverage-git-modeling.md,10,原典照合結果は監査記録参照・親子重複候補
 GIT-Modeling:トピック:KA Core:2a,GIT,GIT-Modeling,トピック,KA Core,2a,曲面の分割,部分,145で平面五角形の耳切り。一般の３次元曲面は未評価。,coverage-git-modeling.md,11,原典照合結果は監査記録参照
 GIT-Modeling:トピック:KA Core:2b,GIT,GIT-Modeling,トピック,KA Core,2b,メッシュ表現・平滑化・生成,部分,145で２次元多角形の三角形分割、723で１マスの等値線と２四面体の三角形を操作。一般の曲面メッシュ、Delaunay・marching cubes と多数セルの marching tetrahedra は未評価。,coverage-git-modeling.md,12,原典照合結果は監査記録参照
