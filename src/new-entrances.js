@@ -1,3 +1,4 @@
+import {WorkshopReadinessProblem} from "./workshop-define-an-ai-assistance-task-around-need-and-check-its-performance.js";
 import {SmallDigitNetwork} from "./workshop-train-and-check-a-convolutional-network-on-written-digits.js";
 import {DigitClassifierEvaluation} from "./workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags.js";
 import {SensoryModuleReports} from "./workshop-combine-separate-sense-reports-and-keep-conflicting-evidence.js";
@@ -10345,6 +10346,15 @@ export const newEntrances={
    {...scenario("部品をどんな順でつなぎますか？",SmallDigitNetwork.network.choices,[SmallDigitNetwork.network.answer],"画像から三種類の数字を読む"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-network"},
    {...scenario("どの資料で重みを変え、どれで確かめますか？",SmallDigitNetwork.fit.choices,[SmallDigitNetwork.fit.answer],"資料を二つに分ける"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-fit"},
    {...scenario("学ぶ前と後、別の方式はどう違いましたか？",SmallDigitNetwork.result.choices,[SmallDigitNetwork.result.answer],"同じ90件で学んだ前後を調べる"),operationTrial:"fpl-workshop-train-and-check-a-convolutional-network-on-written-digits-result"},
+  ]},
+ 'workshop-define-an-ai-assistance-task-around-need-and-check-its-performance':{region:'workshop',title:"支援を届ける仕事の目的と試し方を決めた",goal:"何を予測するかを決め、入力の整形、手法、評価を一続きの計画にしてください。",person:'lira',
+  endingAlt:"支援の窓口で相談した人の希望を聞き、別の台帳で結果の確かめ方を選ぶ係",
+  intro:"町の支援窓口は、連絡を検討する人の順を決めたいそうです。実際の医療支援で費用を予測に使った研究を読み、目的と確かめ方から考えます。",
+  lesson:"実際の問題を AI で扱うには、誰のどんな判断を支援するかを決めます。使える時点の入力と表現、比べる方法、運用に似た評価をそろえると、適切な目的を測れているか確かめられます。",
+  scenarios:[
+   {...scenario("目的と正解をどう決めますか？",WorkshopReadinessProblem.target.choices,[WorkshopReadinessProblem.target.answer],"同じ記録でも、当てたいものが違う"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-target"},
+   {...scenario("何を入力にして候補順位を作りますか？",WorkshopReadinessProblem.pipeline.choices,[WorkshopReadinessProblem.pipeline.answer],"連絡を検討する順を試す"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-pipeline"},
+   {...scenario("窓口の制約に合わせて何を測りますか？",WorkshopReadinessProblem.check.choices,[WorkshopReadinessProblem.check.answer],"連絡件数に上限があるときの評価"),operationTrial:"fpl-workshop-define-an-ai-assistance-task-around-need-and-check-its-performance-check"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

@@ -112,7 +112,8 @@ const chains={
   ['build-agents-that-can-work-with-others'],
   ['read-meaning-in-the-words-and-their-context'],
   ['curriculum-ai-robotics'],
-  ['curriculum-ai-vision']
+  ['curriculum-ai-vision'],
+  ['curriculum-ai-social-effects']
  ],
  archive:[
   ['local','collections','linkedletters','listjourney','stack','expressions','strings','utfmessage','versions','filenames','fileaccess'],
