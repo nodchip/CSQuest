@@ -1,3 +1,4 @@
+import {lanternRegisterArchitectureComparison} from "./workshop-choose-an-architecture-for-two-views-of-a-lantern-register.js";
 import {designGateNoticeTradeoffs} from "./workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice.js";
 import {platformAndDeviceGuideConstraints} from "./workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal.js";
 import {designOneActionNoticeInteraction} from "./workshop-make-a-notice-usable-with-one-action-and-clear-feedback.js";
@@ -12510,6 +12511,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("予算が七枚に変わった場合、どの案をどんな条件付きで選びますか？",designGateNoticeTradeoffs.observe.choices,[designGateNoticeTradeoffs.observe.answer],"案を作り運用する架空の費用"),operationTrial:"fpl-workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice-observe"},
    {...scenario("人手や更新の速さが変わったら、何を調べ直しますか？",designGateNoticeTradeoffs.review.choices,[designGateNoticeTradeoffs.review.answer],"条件がさらに変わった場合"),operationTrial:"fpl-workshop-balance-cost-privacy-and-usability-when-publishing-a-gate-notice-review"},
+  ]},
+ 'workshop-choose-an-architecture-for-two-views-of-a-lantern-register':{region:'workshop',title:"一つの灯りの記録を、二種類の案内に表示できる構成を選ぼう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  endingAlt:"灯りの設定を一つの記録で管理します。広い案内板と携帯用の水晶の見せ方だけを何度も変える予定です。",
+  intro:"灯りの設定を一つの記録で管理します。広い案内板と携帯用の水晶の見せ方だけを何度も変える予定です。",
+  lesson:"ソフトウェアアーキテクチャのパターンは、変更と責任をどこで分けるかを考える道具です。MVCの一例ではモデルに状態、ビューに表示、コントローラーに入力への対応を置きます。必要な変更と試験の費用、状態の整合を比べて選びます。",
+  scenarios:[
+   {...scenario("表示を三回変更する予定ならどの構成が合いますか？",lanternRegisterArchitectureComparison.observe.choices,[lanternRegisterArchitectureComparison.observe.answer],"表示を追加する場合の二つの設計"),operationTrial:"fpl-workshop-choose-an-architecture-for-two-views-of-a-lantern-register-observe"},
+   {...scenario("共通の設定と別々の表示を確かめるには、どの役割を調べますか？",lanternRegisterArchitectureComparison.review.choices,[lanternRegisterArchitectureComparison.review.answer],"例にするモデル・ビュー・コントローラー"),operationTrial:"fpl-workshop-choose-an-architecture-for-two-views-of-a-lantern-register-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);

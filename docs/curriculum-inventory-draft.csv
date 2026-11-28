@@ -2011,7 +2011,7 @@ HCI-Design:トピック:CS Core:3b,HCI,HCI-Design,トピック,CS Core,3b,端末
 HCI-Design:トピック:CS Core:3c,HCI,HCI-Design,トピック,CS Core,3c,資源の制約,検証済み,仮の予算・人手の変化で可能な案と再検証を選ぶ,coverage-hci-design.md,21,原典照合結果は監査記録参照
 HCI-Design:トピック:CS Core:3d,HCI,HCI-Design,トピック,CS Core,3d,使いやすさ・安全性・プライバシーの均衡,検証済み,更新と夜の安全、端末の登録と記録の必要性を比較,coverage-hci-design.md,22,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:4,HCI,HCI-Design,トピック,KA Core,4,設計パターンと指針,部分,アーキテクチャ・複数プラットフォーム・同期は子を参照。一部未照合。,coverage-hci-design.md,23,原典照合結果は監査記録参照・親子重複候補
-HCI-Design:トピック:KA Core:4a,HCI,HCI-Design,トピック,KA Core,4a,ソフトウェアアーキテクチャのパターン,部分,92 で MVC の入力・記録・表示を操作。一般の設計パターンや目的に照らした評価は未評価。,coverage-hci-design.md,24,原典照合結果は監査記録参照
+HCI-Design:トピック:KA Core:4a,HCI,HCI-Design,トピック,KA Core,4a,ソフトウェアアーキテクチャのパターン,検証済み,MVC の役割、一体型との費用と状態の整合を比較,coverage-hci-design.md,24,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:4b,HCI,HCI-Design,トピック,KA Core,4b,複数プラットフォーム向け設計,部分,1030 で機能の対応に応じた文字案内を比較し、1326 で２幅の配置を試す。実機や一般の移植は未評価。,coverage-hci-design.md,25,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:4c,HCI,HCI-Design,トピック,KA Core,4c,同期に関する設計,部分,288 は競合と遅れた通知。一般の分散同期は未評価。,coverage-hci-design.md,26,原典照合結果は監査記録参照
 HCI-Design:トピック:KA Core:5,HCI,HCI-Design,トピック,KA Core,5,設計過程,部分,参加型・共同設計・ダブルダイヤモンドと発散収束は子を参照。実際の共同設計は未評価。,coverage-hci-design.md,27,原典照合結果は監査記録参照・親子重複候補
@@ -2044,7 +2044,7 @@ HCI-Design:学習成果:CS Core:2b,HCI,HCI-Design,学習成果,CS Core,2b,反復
 HCI-Design:学習成果:CS Core:2c,HCI,HCI-Design,学習成果,CS Core,2c,反復過程：増分を評価,ゲーム内の代替評価を検証済み,操作を誘導しない同一の目的で変更を試す計画を選ぶ,coverage-hci-design.md,59,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:2d,HCI,HCI-Design,学習成果,CS Core,2d,反復過程：結果を次の反復に反映,ゲーム内の代替評価を検証済み,昼の所見から暗い条件の改修と再評価を選ぶ,coverage-hci-design.md,60,原典照合結果は監査記録参照
 HCI-Design:学習成果:CS Core:3,HCI,HCI-Design,学習成果,CS Core,3,制約変更とトレードオフの影響を説明,ゲーム内の代替評価を検証済み,十枚から七枚へ変え、残る危険と優先を選ぶ,coverage-hci-design.md,61,原典照合結果は監査記録参照
-HCI-Design:学習成果:KA Core:4,HCI,HCI-Design,学習成果,KA Core,4,目的に照らしてアーキテクチャ設計を評価,部分,92 で展示の変更予定と仮定した作業点に照らし、一体型と MVC の役割分離を比較。実際の計画と一般の評価は未評価。,coverage-hci-design.md,62,原典照合結果は監査記録参照
+HCI-Design:学習成果:KA Core:4,HCI,HCI-Design,学習成果,KA Core,4,目的に照らしてアーキテクチャ設計を評価,ゲーム内の代替評価を検証済み,表示三回の変更という目標で二構成を比較し、整合の試験を選ぶ,coverage-hci-design.md,62,原典照合結果は監査記録参照
 HCI-Design:学習成果:KA Core:5,HCI,HCI-Design,学習成果,KA Core,5,分散環境の同期と利用体験の課題を特定,部分,288 で競合、下書き、古い通知を操作。一般の分散環境は未評価。,coverage-hci-design.md,63,原典照合結果は監査記録参照
 HCI-Design:学習成果:KA Core:6,HCI,HCI-Design,学習成果,KA Core,6,入力方法のプライバシー影響を比較,部分,824 の広場と個室で声・ボタン・撮影等を固定条件で比較。実利用者の意向や実装全般は未評価。,coverage-hci-design.md,64,原典照合結果は監査記録参照
 HCI-Design:学習成果:KA Core:7,HCI,HCI-Design,学習成果,KA Core,7,視覚設計原則に基づく根拠を説明,部分,825 で近接とプログラム上の関係を選択して比較。一般の設計根拠や自由な説明は未評価。,coverage-hci-design.md,65,原典照合結果は監査記録参照
