@@ -3586,7 +3586,7 @@ SPD-Common:学習成果:CS Core:3,SPD,SPD-Common,学習成果,CS Core,3,Web の�
 SPD-Common:学習成果:CS Core:4,SPD,SPD-Common,学習成果,CS Core,4,Web の状態維持を説明,ゲーム内の代替評価を検証済み,代替評価。Cookie と記録、端末での消去と受付の失効、端末の好みと端末をまたぐ予約を比較する。実運用と自由な説明は評価外。,coverage-spd-common.md,29,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:1-本体,SPD,SPD-Embedded,トピック,KA Core,1-本体,組込みシステム固有の特徴の導入,検証済み,機器の中の専用の仕事、入出力、時間・メモリ・電力、現地の更新条件を選ぶ,coverage-spd-embedded.md,9,原典照合結果は監査記録参照・番号を要確認
 SPD-Embedded:トピック:KA Core:1a,SPD,SPD-Embedded,トピック,KA Core,1a,リアルタイム、ソフトリアルタイム、非リアルタイム,検証済み,締切の失敗が許されるか、役立ち方が下がるか、決まった締切がないかを分類,coverage-spd-embedded.md,10,原典照合結果は監査記録参照
-SPD-Embedded:トピック:KA Core:1b,SPD,SPD-Embedded,トピック,KA Core,1b,メモリや期限などの資源制約,部分,依頼133で期限、387で空き領域の割当を別々に操作。組込み機器全体の資源設計は未対応,coverage-spd-embedded.md,11,原典照合結果は監査記録参照
+SPD-Embedded:トピック:KA Core:1b,SPD,SPD-Embedded,トピック,KA Core,1b,メモリや期限などの資源制約,検証済み,"2,048バイトに対して二つのバッファ、状態、スタックの見積りと余裕を計算し、増量時を判断",coverage-spd-embedded.md,11,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:2a,SPD,SPD-Embedded,トピック,KA Core,2a,GPU 技術のための API,部分,依頼871で WebGL による固定立方体を実際に描画。組込み GPU や自由な API 利用は未評価,coverage-spd-embedded.md,12,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:2b,SPD,SPD-Embedded,トピック,KA Core,2b,FPGA のための API,未照合,依頼923で設定可能な LUT の固定模型を操作。FPGA の開発環境や API は未対応,coverage-spd-embedded.md,13,原典照合結果は監査記録参照
 SPD-Embedded:トピック:KA Core:2c,SPD,SPD-Embedded,トピック,KA Core,2c,異なるプラットフォームをまたぐシステム,部分,877で観測点近くと遠方の判断・通信を比較。実プラットフォーム間の連携・実装は未評価。,coverage-spd-embedded.md,14,原典照合結果は監査記録参照

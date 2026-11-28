@@ -1,3 +1,4 @@
+import {embeddedRamBudget} from "./workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller.js";
 import {embeddedSystemTimeClasses} from "./workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline.js";
 import {robotSafetyAndInteraction} from "./workshop-make-a-model-cart-stop-and-communicate-its-state-when-people-share-the-path.js";
 import {softModelGraspAndManipulation} from "./workshop-pick-up-a-light-model-block-and-respond-to-slip-without-squeezing-harder.js";
@@ -14801,6 +14802,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの仕事に、遅れを許せない厳しい締切が必要ですか？",embeddedSystemTimeClasses.observe.choices,[embeddedSystemTimeClasses.observe.answer],"締切と役目"),operationTrial:"fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-observe"},
    {...scenario("同じ計算を机の計算機から時計の中へ移す時、何を変えて調べますか？",embeddedSystemTimeClasses.review.choices,[embeddedSystemTimeClasses.review.answer],"機器に入る条件"),operationTrial:"fpl-workshop-distinguish-embedded-tasks-by-purpose-resource-budget-and-deadline-review"},
+  ]},
+ 'workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller':{region:'workshop',title:"小さな計算機に、測定の札と作業の余裕が収まるか調べよう",goal:"測定の数と一件の大きさ、必要な余裕と時間を考えます。",person:'lira',
+  endingAlt:"灯りの模型のRAMは2,048バイトです。交互に使う二つの測定の表、状態を持つ場所、計算をするときの作業領域を確保します。",
+  intro:"灯りの模型のRAMは2,048バイトです。交互に使う二つの測定の表、状態を持つ場所、計算をするときの作業領域を確保します。",
+  lesson:"組込みでは、限られたRAMをデータ、状態、一時の作業に割り当てます。容量が足りても処理が期限を越えることがあるので、両方の余裕を見ます。",
+  scenarios:[
+   {...scenario("二つの表に各64件、一件２バイト。状態256バイトと作業に512バイトを使うと、何バイト残りますか？",embeddedRamBudget.observe.choices,[embeddedRamBudget.observe.answer],"この設計のRAMの見積り"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe"},
+   {...scenario("各表に512件置くように変更したらどうしますか？",embeddedRamBudget.review.choices,[embeddedRamBudget.review.answer],"増えた容量と応答時間"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
