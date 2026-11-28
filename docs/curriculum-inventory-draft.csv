@@ -1712,7 +1712,7 @@ GIT-Immersion:学習成果:KA Core:3,GIT,GIT-Immersion,学習成果,KA Core,3,�
 GIT-Immersion:学習成果:KA Core:4,GIT,GIT-Immersion,学習成果,KA Core,4,幾何ベースと画像ベースの VR を比較,ゲーム内の代替評価を検証済み,視差・隠れた領域・記録される情報の違いで表示方法を選ぶ,coverage-git-immersion.md,39,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:5,GIT,GIT-Immersion,学習成果,KA Core,5,ネットワーク環境の同期・データ一貫性の設計課題を分析,ゲーム内の代替評価を検証済み,同時操作の前提、順不同、再送、欠けた差分、復帰後の完全状態を判断する,coverage-git-immersion.md,40,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:6,GIT,GIT-Immersion,学習成果,KA Core,6,手術室向け AR の仕様を作成,ゲーム内の代替評価を検証済み,模擬評価用の静的な仕様から、位置合わせ・失効・視界・記録・検証条件を組み立てる,coverage-git-immersion.md,41,原典照合結果は監査記録参照
-GIT-Immersion:学習成果:KA Core:7,GIT,GIT-Immersion,学習成果,KA Core,7,没入型アプリのアクセシビリティを評価,未照合,実環境と多様な利用者による評価は未確認。,coverage-git-immersion.md,42,原典照合結果は監査記録参照
+GIT-Immersion:学習成果:KA Core:7,GIT,GIT-Immersion,学習成果,KA Core,7,没入型アプリのアクセシビリティを評価,ゲーム内の代替評価を検証済み,三人の課題を同じ操作目標に結び付け、入力・字幕・注意・退出について評価案を構成する,coverage-git-immersion.md,42,原典照合結果は監査記録参照
 GIT-Immersion:学習成果:KA Core:8,GIT,GIT-Immersion,学習成果,KA Core,8,酔いの回避で制御すべき技術特性と理由,未照合,条件と根拠の比較は未確認。,coverage-git-immersion.md,43,原典照合結果は監査記録参照
 GIT-Interaction:トピック:KA Core:1,GIT,GIT-Interaction,トピック,KA Core,1,イベント駆動プログラミング,部分,マウス・キーボード・音声・センサー・メッセージ・ネットワークは子を参照。音声入力は未照合。,coverage-git-interaction.md,9,原典照合結果は監査記録参照・親子重複候補
 GIT-Interaction:トピック:KA Core:1a,GIT,GIT-Interaction,トピック,KA Core,1a,マウス・タッチのイベント,部分,351 で方向ボタンの click を操作。タッチ固有の低水準イベントと実機は未評価。,coverage-git-interaction.md,10,原典照合結果は監査記録参照

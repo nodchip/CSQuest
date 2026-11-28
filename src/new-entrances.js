@@ -1,3 +1,4 @@
+import {auditVirtualExhibitAccess} from "./workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task.js";
 import {operatingRoomOverlaySpecification} from "./workshop-write-display-requirements-for-a-healers-synthetic-training-room.js";
 import {bridgeExhibitInteraction} from "./workshop-select-and-move-a-bridge-support-in-a-virtual-exhibit.js";
 import {sharedExhibitVersions} from "./workshop-agree-on-a-shared-model-when-two-visitors-act-at-once.js";
@@ -11575,6 +11576,14 @@ export const newEntrances={
    {...scenario("模擬訓練、避難の練習、橋の理解で、それぞれ何を評価しますか？",operatingRoomOverlaySpecification.applications.choices,[operatingRoomOverlaySpecification.applications.answer],"工房に頼まれた三つの展示"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-applications"},
    {...scenario("目印がずれたときも含めて、表示にはどんな条件を定めますか？",operatingRoomOverlaySpecification.spec.choices,[operatingRoomOverlaySpecification.spec.answer],"手術室を想定した模擬評価で表示を設計する"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-spec"},
    {...scenario("人形の試しでは、成功する場面と失敗する場面をどう確認しますか？",operatingRoomOverlaySpecification.verification.choices,[operatingRoomOverlaySpecification.verification.answer],"合意した仕様を模型で確認する"),operationTrial:"fpl-workshop-write-display-requirements-for-a-healers-synthetic-training-room-verification"},
+  ]},
+ 'workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task':{region:'workshop',title:"座ったままでも、同じ展示を見て操作できるか調べよう",goal:"同じ作業ができる別の方法を選び、変更後に何を確かめるかを決めます。",person:'lira',
+  endingAlt:"座って展示を使う来場者と、別の入力で展示品を選ぶ人がいる工房",
+  intro:"展示に来た人が、同じものをいろいろな姿勢や入力で調べます。見られなかった説明や押せなかったボタンを記録しました。",
+  lesson:"没入型アプリケーションのアクセシビリティは、姿勢や入力、感覚が異なる人も同じ情報や操作を利用できるか、作業ごとに確かめます。届く範囲に合わせた操作、字幕や文章、選択の通知、やめ方を用意し、使った人の体験と、そのときの条件を記録します。",
+  scenarios:[
+   {...scenario("三人が四つの作業をできるように、どんな操作や表示を用意しますか？",auditVirtualExhibitAccess.barriers.choices,[auditVirtualExhibitAccess.barriers.answer],"展示室の操作を三人が試した架空の記録"),operationTrial:"fpl-workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task-barriers"},
+   {...scenario("変更後の展示が使えるか、どの操作で何を試しますか？",auditVirtualExhibitAccess.audit.choices,[auditVirtualExhibitAccess.audit.answer],"変更後に確かめたいこと"),operationTrial:"fpl-workshop-check-whether-each-visitor-can-complete-the-same-exhibit-task-audit"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
