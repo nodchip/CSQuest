@@ -1,3 +1,4 @@
+import {harborSecurityDomains} from "./workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries.js";
 import {testHarborControlEffectiveness} from "./workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions.js";
 import {engineeringProtectionTradeoff} from "./workshop-compare-ferry-safeguards-by-time-cost-and-remaining-risk.js";
 import {harborThreatModel} from "./workshop-build-a-threat-model-from-assets-trust-boundaries-and-verified-observations.js";
@@ -14260,6 +14261,14 @@ export const newEntrances={
   scenarios:[
    {...scenario("変更の権限と、どの変更が行われたかを調べる要件に対し、何を用意しますか？",testHarborControlEffectiveness.observe.choices,[testHarborControlEffectiveness.observe.answer],"要件に対応する仕組み"),operationTrial:"fpl-workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions-observe"},
    {...scenario("最初に試した結果を見て、どの結論を出しますか？",testHarborControlEffectiveness.review.choices,[testHarborControlEffectiveness.review.answer],"設計した試験"),operationTrial:"fpl-workshop-trace-security-controls-to-requirements-and-check-rejected-and-allowed-actions-review"},
+  ]},
+ 'workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries':{region:'workshop',title:"港の問題を、通信、機器、人、部品のどこで守るか考えよう",goal:"すでに得られた所見を分類し、場所に合う防御と確認を決めます。",person:'lira',
+  endingAlt:"港の調査には、正規の係と違う認証の記録、通信が届かない記録、使う部品の出所が確認できないという所見がありました。",
+  intro:"港の調査には、正規の係と違う認証の記録、通信が届かない記録、使う部品の出所が確認できないという所見がありました。",
+  lesson:"攻撃面は通信、物理の設備、人、ソフトウェア、供給元にまたがります。すでに得た所見から、守る性質に合う対策を選び、修正した境界を再点検します。",
+  scenarios:[
+   {...scenario("人と認証の記録、通信の記録を見て、何を別に確認しますか？",harborSecurityDomains.observe.choices,[harborSecurityDomains.observe.answer],"届いた所見の分類"),operationTrial:"fpl-workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries-observe"},
+   {...scenario("保管庫へ運んだ部品、掲示を作る処理、戸口の記録にはどんな修正が合いますか？",harborSecurityDomains.review.choices,[harborSecurityDomains.review.answer],"違う場所にある前提"),operationTrial:"fpl-workshop-map-observed-security-failures-to-defensive-controls-across-harbor-boundaries-review"},
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
