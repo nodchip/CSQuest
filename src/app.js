@@ -2297,12 +2297,19 @@ function questBoardButton(){
  button.onclick=()=>{
   const reachable=availableTravelPlaces(state),openGroups=allQuestGroups(state);
   const ready=new Set(reachable.flatMap(({id})=>availableQuestGroups(id,openGroups[id]).flatMap(group=>group.available)));
+  // Standalone lessons can be taken out of order when the festival is ready.
+  // The regional menus still reveal their regular sequences one at a time.
+  const standalone=new Set(state.storyClimaxComplete&&festivalReady(state.completed)?newEntranceIds.filter(id=>!ready.has(id)):[]);
+  for(const id of standalone)ready.add(id);
   const entries=createQuestCatalog([travelPlaces.find(place=>place.id==='workshop'),...travelPlaces.filter(place=>place.id!=='workshop')],allQuestGroups(state,true),questCatalogTitle,ready);
   openQuestBoard(app,{
    opener:button,entries,
    completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
    visited:new Set(reachable.map(place=>place.id)),
-   onChoose(entry){openRegionalQuest(entry.region,entry.ready?entry.id:null);},
+   onChoose(entry){
+    if(standalone.has(entry.id))startNewQuest(entry.id);
+    else openRegionalQuest(entry.region,entry.ready?entry.id:null);
+   },
   });
  };
  return button;
@@ -6301,9 +6308,10 @@ function fourFestival(){app.innerHTML=`<section class="scene"><img src="./data/a
 const newRegionNames={sky:'空の中継塔',mist:'霧の関所',workshop:'精霊の工房',archive:'森の文庫',mountain:'山の中継所',windmill:'風車の里',valley:'谷の記録所',forge:'星鉄の鍛冶街',station:'風待ちの駅',river:'水辺の村',harbor:'風の港町',garden:'星読みの庭園',guide:'旅人の案内所',observatory:'夢見の観測所'};
 const newRegionTargets={workshop:'choices',archive:'mid-archive',windmill:'mid-windmill'};
 function newButtons(region){return newEntranceIds.filter(id=>newEntrances[id].region===region).map(id=>`<button data-new-quest="${id}">${newEntrances[id].title}${state.completed.includes(id)?'（達成済み）':''}</button>`).join('');}
-function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(button=>button.onclick=()=>{
- const id=button.dataset.newQuest;state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
-});}
+function startNewQuest(id){
+ state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
+}
+function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(button=>button.onclick=()=>startNewQuest(button.dataset.newQuest));}
 function newActivity(id,scenario,selected,index){
  if(id==='garden-nullspace-lights')return gateMatrixMarkup(scenario.operationTrial);
  if(scenario?.operationTrial==='hci-plan-count')return signPlanTallyMarkup();
