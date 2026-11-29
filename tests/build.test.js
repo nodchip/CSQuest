@@ -17,3 +17,16 @@ test('production uses a single adventure bundle and preserves the source and deb
   assert.match(await readFile('dist/debug-gathering.html','utf8'),/\.\/src\/debug-gathering\.js/);
   assert.match(await readFile('dist/src/debug-gathering.js','utf8'),/csquest-debug-gathering-v1/);
 });
+
+test('production includes social sharing metadata and its images',async()=>{
+  const html=await readFile('dist/index.html','utf8');
+  const site='https://nodchip.github.io/CSQuest/';
+  const image=site+'data/art/csquest-social.jpg';
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(html.includes('<meta property="og:url" content="'+site+'">'));
+  assert.ok(html.includes('<meta property="og:image" content="'+image+'">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="'+image+'">'));
+  assert.match(html,/rel="icon" type="image\/png" sizes="64x64" href="\.\/favicon\.png"/);
+  assert.deepEqual(await readFile('dist/favicon.png'),await readFile('favicon.png'));
+  assert.deepEqual(await readFile('dist/data/art/csquest-social.jpg'),await readFile('data/art/csquest-social.jpg'));
+});

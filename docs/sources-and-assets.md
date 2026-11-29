@@ -13,3 +13,15 @@
 | その他 | 現在の追跡対象には画像・音声・動画・フォントのファイルは見当たらない。図は HTML、CSS、インライン SVG で描画する。個別の教材が参照する RFC、仕様、マニュアル等は各対応文書や画面にリンクする。 |
 
 確認範囲は現在のリポジトリのファイル名、HTML/CSS の外部読み込み、上記の原典・ライセンス表示。独立した著作権監査や全文章の類似性調査を完了したことは意味しない。
+
+## 共有カードの画像
+
+2026-11-29 に組み込みの画像生成ツールで制作し、共有カードは1200×630のJPEG、ファビコンは64×64のPNGとして出力した。[共有カード](../data/art/csquest-social.jpg)・[ファビコン](../favicon.png)
+
+- 共有カード用の入力
+
+  > Use case: illustration-story. Generate an original Japanese fantasy browser adventure game's social card illustration. A small dark timber workshop with amber windows sits beside a stone path in an enchanted emerald forest at dusk. A tiny luminous gold leaf spirit lights the path and a little adventurer with a satchel approaches from a distance. Beyond the trees to the right, a distant village, waterfall and mountain tower suggest the journey ahead. Sophisticated storybook gouache with hand-painted texture, warm amber against deep evergreen and blue. Wide horizontal 1200×630 composition. Use the center 65% of height for all important subjects so a 1.9-to-1 crop is safe. Include one large, elegant, highly legible ivory title reading exactly “CS QUEST” in the central-left area on naturally darker forest, with ample clearance around the edges. No additional text, borders, logos, UI, or modern objects.
+
+- ファビコン用の入力
+
+  > Use case: logo-brand. Create a simple square raster favicon for the original Japanese fantasy adventure CS QUEST. One luminous amber-gold four-point lantern spark with a tiny soft green leaf inside, centered and boldly silhouetted on a flat very dark evergreen background. Warm storybook palette, extremely recognizable at 16x16 pixels, strong clean graphic shapes, generous padding, no text, no border, no extra symbols, no ornament beyond the central spark.

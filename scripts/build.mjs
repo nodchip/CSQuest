@@ -8,7 +8,7 @@ for(const path of ['workshop.js','workshop-preview.html','src/workshop-preview.j
   await rm(`${out}/${path}`,{force:true});
 }
 // The in-game sources and audit documents also refer to individual modules.
-for(const path of ['src','docs','data','style.css','CSQUEST_GOAL.md']){
+for(const path of ['src','docs','data','style.css','CSQUEST_GOAL.md','favicon.png']){
   await cp(path,`${out}/${path}`,{recursive:true});
 }
 
