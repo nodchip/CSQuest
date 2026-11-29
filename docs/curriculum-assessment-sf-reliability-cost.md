@@ -7,3 +7,5 @@
 `tests/crc-lab.test.js` は７ビット入力128通りの XOR 回数を独立した整数の割り算と照合し、`tests/secded.test.js` は拡張符号の１・２ビット誤りを検査する。ローカル版の390px幅で入力変更による回数の変化と再開を確認した。これらは実システムの性能や一般の比較能力を証明しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-choose-which-check-to-pay-for-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

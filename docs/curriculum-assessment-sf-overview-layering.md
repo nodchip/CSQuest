@@ -7,3 +7,5 @@
 `tests/read-recovery.test.js` の３テストは成功と失敗、通知と無視、片付けと記録を検査する。ローカル版を390px幅で操作し、失敗を隠す場合と通知する場合、巻物の達成と再読み込みを確認した。これらは一般の開発能力や実 OS の動作を証明しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-requests-across-a-bridge-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

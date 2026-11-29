@@ -7,3 +7,5 @@
 `tests/actual-benchmark.test.js` の５テストは検索結果、注入された時計、測定順、記録復元、表示尺度と測定範囲を検査する。公開版 `1b23b4b7` の390px幅で練習前の拒否、３回の対測定、振り返り、達成後の再読み込みを確認した。最小・最大の表示と再開はローカル版で確認した。測定結果の大小を端末間で一般化していない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-listen-for-the-busy-step-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

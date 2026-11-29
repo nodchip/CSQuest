@@ -4,7 +4,7 @@ shaping: true
 
 # CS Quest：街への旅と今後の開発方針
 
-2026-11-07 の対話で選択された次の区切り。設計であり、街・おすすめ機能が実装済みであることは示さない。実装と検証の設計は [city-breadboard.md](city-breadboard.md)、実行用プロンプトは [CSQUEST_CITY_GOAL.md](../CSQUEST_CITY_GOAL.md)。前の [工房から旅立つ冒険](workshop-journey-shaping.md) は公開済みの前段階を記録する。
+2026-11-07 の対話で選択された次の区切り。設計であり、街・おすすめ機能が実装済みであることは示さない。実装と検証の設計は [city-breadboard.md](city-breadboard.md)、現在の開発目標は [CSQUEST_GOAL.md](../CSQUEST_GOAL.md)。前の [工房から旅立つ冒険](workshop-journey-shaping.md) は公開済みの前段階を記録する。
 
 ## 要件
 

@@ -13,3 +13,5 @@
 現行の「入れ子の箱に合う数え方を選ぶ」では、札１枚、空の箱０枚、子を持つ箱を分け、子へ同じ数え方を適用して親の答えを求める。CS Core トピック3.aは、この範囲をゲーム内で検証済みとした。親項目３は集計対象の子項目と重複するため別に数えない。
 
 `tests/endgame-recursion.test.js` とローカルの Edge（幅213・390・1200px）の `scripts/workshop-recursion-choice.playwright.js` で、空箱を含む構造と答え、誤答、途中の保存と再開を確認した。任意のプログラムを書く能力と自由な説明は評価外。[現行の依頼の記録](workshop-recursion-choice-audit.md)
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

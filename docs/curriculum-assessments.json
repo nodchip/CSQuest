@@ -57,7 +57,6 @@
       "files": {
         "src/transport-needs.js": "57c737c60cf6797942d7a97a75d641c14361360788a64ba187f8d1d1a63daff4",
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/transport-needs.test.js": "38c352ce5c2b7bf87e9d7b14260ecb420abe827c82f254e586547f810c216810",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
@@ -71,7 +70,6 @@
       "files": {
         "src/transport-needs.js": "57c737c60cf6797942d7a97a75d641c14361360788a64ba187f8d1d1a63daff4",
         "src/link-choice.js": "f8af061dafa25b524ede06fce2792f3c07acf10a58472a00f871773a1eb246af",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/transport-needs.test.js": "38c352ce5c2b7bf87e9d7b14260ecb420abe827c82f254e586547f810c216810",
         "tests/link-choice.test.js": "025005acfeee888b4747c9070a877274038f34c51a7c41ace71fa544d7d92794",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
@@ -85,7 +83,6 @@
       "files": {
         "src/validation-boundary.js": "9b9512c326c97dc41492eb127b0f6d1ccd11e8d586bd0f7a5d38edcd1d144c69",
         "src/acid-workshop.js": "c2d6303289d45629abe482994d645a5bacbe8b734dec1cb97676dffb425fd235",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/validation-boundary.test.js": "162da09a99682d0bdb936fc111eff69a1613ef40b5130950eef16e63342d72cb",
         "tests/acid-workshop.test.js": "c622c03e23d4417430d1817d800534a534483c294a7faadf1ac549d8756d2890",
         "src/valley-restore-audit.js": "ffd2fb73808c0551cc2ed133f0d3d1af9f553449428eda48bee4f8c088520662",
@@ -98,7 +95,6 @@
       "document": "docs/curriculum-assessment-dm-unstructured-overview.md",
       "row_sha256": "bd4c0ca90d8fd8fbac578f518a4a770d1e1d1392a294f408b6bd130f944e8f32",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/nosql-models.js": "47617c746b8faa207613bbbdc583c1f80a3565a0152aae551a9e51dcfc21f2f9",
         "src/data-formats.js": "2262a31be5849eaac86fc3e05097913e5cd96d67bdb876e5db2d68b0ed200650",
         "src/document-schema.js": "309277d61a120def08e8e018f5995472f1797e301decd1fa137ce47554eaf7a3",
@@ -116,7 +112,6 @@
       "row_sha256": "bdf4cb4ff391e6656783562af551fc374fa7527140ee691986be3784213ba0d5",
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -128,7 +123,6 @@
       "row_sha256": "b6c7e5479335d49bd37059d09a94667f8370c2c0053e9704bfce4d4eec2b9a30",
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -140,7 +134,6 @@
       "row_sha256": "4278cf0a7d91b62968a69e25bd8e88b76aec5200267f5443b1e068d84097a4dd",
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -152,7 +145,6 @@
       "row_sha256": "cda37263f30cac35e36c471ec0ce645317a0ebb41a5ce6ff1416f41a0feb991c",
       "files": {
         "src/delay-tolerant.js": "7b2533858cfaf60253228b0251caff12c7c32869a9deb775c38208f86985aaf9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delay-tolerant.test.js": "88abdb63950dadb93a4c587710598fe916b70c261e6f3f5521b9e7a9a30e16f6",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -164,7 +156,6 @@
       "row_sha256": "07be8c7b220b6ad0c9498753af618096862b970f24609183545f23c9bdfcf3f9",
       "files": {
         "src/cellular-registration.js": "6368e169f9fb41fac5da4009a80d1c9d6aae78d34d3a27183c847894097d87ba",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/cellular-registration.test.js": "e3f608ee319a2a3c33526f1608cbf4c03265357cef257a8ccaf1be0f8d911ad8",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -176,7 +167,6 @@
       "row_sha256": "8cf6f0a09e73d96f5706c5621fc84bfe15df09b83c4d1027ae87692ad46a5669",
       "files": {
         "src/cellular-registration.js": "6368e169f9fb41fac5da4009a80d1c9d6aae78d34d3a27183c847894097d87ba",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/cellular-registration.test.js": "e3f608ee319a2a3c33526f1608cbf4c03265357cef257a8ccaf1be0f8d911ad8",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -188,7 +178,6 @@
       "row_sha256": "075ff92dbbb10a405c915d0d86bdf77b9c22e5b68c7c2f70424367800d22dbc2",
       "files": {
         "src/wireless-roaming.js": "978c981078b354bd5f5eb8d7f678297ab5ec9acc2bebf7241510d1a692bcafac",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/wireless-roaming.test.js": "796ec674475adf4c1141a316c2f0a4ccba2e54dd3d812f3da8f11647b76db507",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -200,7 +189,6 @@
       "row_sha256": "c6bdacaafee2d0e13c5984060f30fed99e1e4de8826e3f66abb68e517c7a03df",
       "files": {
         "src/wireless-roaming.js": "978c981078b354bd5f5eb8d7f678297ab5ec9acc2bebf7241510d1a692bcafac",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/wireless-roaming.test.js": "796ec674475adf4c1141a316c2f0a4ccba2e54dd3d812f3da8f11647b76db507",
         "tests/new-entrances.test.js": "833602bf723b34266c2824f3e1736f32d3d35b0a533fe935aef40fa626e39fe5"
       }
@@ -214,7 +202,6 @@
         "src/firewall-state.js": "0e6ad1195e1ff58ae6716dcab2f2047ec86f2a0f2b220908ff43233dde628ed0",
         "src/intrusion-threshold.js": "f89af4639de42140815014220f3b4eb7dcff64bc4a381ba6944f8fe864d19c43",
         "src/signature-lab.js": "75b9c671697ba981a9f059b58123fed911d9fecf6b019c58d04c9e0f74c035fd",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/firewall-state.test.js": "b77d388a2e0f162895d39f584a3ff898e0d156bb774dfe06f654c0425ae7085b",
         "tests/intrusion-threshold.test.js": "217a9a3980cc96a64f70effc18b875026efbde075fab40d2688bc6215228f775",
         "tests/signature-lab.test.js": "ceb28b6a9d70177294963911813733d933ae53d2c1306135d3086f4ca8acc094",
@@ -229,7 +216,6 @@
       "files": {
         "src/forwarding.js": "84811ee5e3c0a009149e9e081522f4e621547bba61ee2ec8146e822b203ed6d4",
         "src/prefix.js": "5bdc9b0b68c35120605154499148dc7ba71784ac00050842f57adda769b738f6",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/forwarding.test.js": "563ce5e477703fa6d36f8a8ccd0befca972c2dc28ddecf391164915084bbc7d4",
         "tests/prefix.test.js": "374978f214d17dd8c7188ae76397f1ccb379bcf4c5c010ec3c2b27669d4b3e70",
         "tests/endgame-route-prefix.test.js": "52e6fc1687b08985c27d998e66afa3f5011160351d09429823f861fea2cb68e1"
@@ -243,7 +229,6 @@
       "files": {
         "src/forwarding.js": "84811ee5e3c0a009149e9e081522f4e621547bba61ee2ec8146e822b203ed6d4",
         "src/prefix.js": "5bdc9b0b68c35120605154499148dc7ba71784ac00050842f57adda769b738f6",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/forwarding.test.js": "563ce5e477703fa6d36f8a8ccd0befca972c2dc28ddecf391164915084bbc7d4",
         "tests/prefix.test.js": "374978f214d17dd8c7188ae76397f1ccb379bcf4c5c010ec3c2b27669d4b3e70",
         "tests/endgame-route-prefix.test.js": "52e6fc1687b08985c27d998e66afa3f5011160351d09429823f861fea2cb68e1"
@@ -258,7 +243,6 @@
         "src/os-service.js": "ac474d6be6bfa6f9ac96aed16bc9c3d372bde9be422a792dcb40534c9ac6e20d",
         "src/syscall.js": "6abcafa19874e56f71fc664f77b097b9483dec394e7d8e1c087e07199346979c",
         "src/device-bridge.js": "6329bb8f47d2f8f53353eab20f1745673529d1c9f7a3b11d1094352a8c7bbce9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
@@ -275,7 +259,6 @@
         "src/os-service.js": "ac474d6be6bfa6f9ac96aed16bc9c3d372bde9be422a792dcb40534c9ac6e20d",
         "src/syscall.js": "6abcafa19874e56f71fc664f77b097b9483dec394e7d8e1c087e07199346979c",
         "src/device-bridge.js": "6329bb8f47d2f8f53353eab20f1745673529d1c9f7a3b11d1094352a8c7bbce9",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/os-service.test.js": "9bf981a99cc1e0de629949b43896074054ecc5f1123852129e23d7f18fe4a72c",
         "tests/syscall.test.js": "ae5a802f12cdf121dc19e9f49b3f22ed67c1a2c9be28e364ae95748b6833ba47",
         "tests/device-bridge.test.js": "6526df0024f4f690647d45dee6aaed73bee2feeeb7902732a21a8a039ea4bb7c",
@@ -291,7 +274,6 @@
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
@@ -306,7 +288,6 @@
       "files": {
         "src/address.js": "4482e4987cfd5cfc6edf1a6582b55cd6ba78e6ab972adf35f5f29e1808f1b285",
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
         "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
@@ -319,7 +300,6 @@
       "document": "docs/curriculum-assessment-al-sep-context.md",
       "row_sha256": "3dad46cab4164ba3ee358881206c0b9665a00bace863705b10e2f3de20349e54",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/road-replanning.js": "fae6c79893c06560646797cb5d23869ee20694cf0e3e6e545545eb9dea594f07",
         "tests/road-replanning.test.js": "b4cdccd1e847adc61299d650610d7ba9e342cd6d9b84e60d2965d96dfd97b633",
         "src/workshop-check-when-and-where-the-bridge-report-was-made.js": "ee0a423e31542e76ed79fad515601c268cb2f7070377b4a3135171f9433f6718",
@@ -333,7 +313,6 @@
       "row_sha256": "8bc450b55d3e1d70652536fba69c1542f1d78f55b932a33cb83ce5c01ff806c5",
       "files": {
         "src/library-framework.js": "a47562772de853ceb6ac245fb7e0707d0c856bfb8812f11657b6555fa6909088",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/library-framework.test.js": "e27c3bc44bde92423b16f96728bdde7af28d523dd45eb2a4b91085592c5b62ea",
         "src/workshop-layers-of-a-tool.js": "317ea96d61e97a7aadaee8ba36ddc91afda7d9229cda153920899b6866bf2a02",
         "tests/workshop-layers-of-a-tool.test.js": "52b85df93a90bc47df3b1bda4360da6ff2c44204330daed318503e56a4be4146"
@@ -345,7 +324,6 @@
       "document": "docs/curriculum-assessment-sf-overview-layering.md",
       "row_sha256": "aca1052ff23f105f986a6ec6c94bcfe11ce339e44afdfb12a1c41b4ff8ac1619",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/read-recovery.js": "112aac26a769e1c3e7ed13a50de1f87830a703d5e6fe17c9a9e508fa122b5f03",
         "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589",
         "src/workshop-requests-across-a-bridge.js": "8f5ff03b1d9a21691370b1a6423b85b56fb429f0966964718bce09837a01615b",
@@ -358,7 +336,6 @@
       "document": "docs/curriculum-assessment-sf-reliability-cost.md",
       "row_sha256": "a76cd24cc64bf39c6b035847e5c83baebaeb11f2f1082df5c6591e227165b09d",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/crc-lab.js": "8665f5eb08f0a637643ae16ddad4761d965f824a1cd65b29e7337c56a3ac09a6",
         "src/secded.js": "12601d44d31374053b20175c7c4f7910ff0faf5cbdb51f916c9177558f5ce492",
         "tests/crc-lab.test.js": "2d68dbd187b7b4aca1053eddf4fe0fcca55b483a3439af5e88159f713661a50a",
@@ -374,7 +351,6 @@
       "row_sha256": "9019d91f800b039d8e54cab6a13016171077db235744b12ff975c8aff08a9ecd",
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
         "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
@@ -387,7 +363,6 @@
       "row_sha256": "39d78d52d7dc5bf315a24b852139f9c8208340870da7c48bb7575369934d224d",
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
         "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
@@ -399,7 +374,6 @@
       "document": "docs/curriculum-assessment-ai-nlp-attitudes.md",
       "row_sha256": "cb068db7ec6cd95fe94daca4d7a064ec975fcd7fd42c8cb4d656eadc1a68392d",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/agent-bdi-courier.js": "46ed7893580e71fc86a449c07ba28d35ad7c2ecaf4a6aa2a4ca1f865cd8c4215",
         "tests/agent-bdi-courier.test.js": "e895553a0efcb87b0c9b2615fbed8fed159c21faf89e822466dc827dc4d42205",
         "src/workshop-read-who-did-what-and-what-a-messenger-only-intends.js": "843f631a1468a3a65b1c9bf5abe19a97ff9a13d59f77522d2df3305459ea84ed",
@@ -412,7 +386,6 @@
       "document": "docs/curriculum-assessment-ai-vision-applications.md",
       "row_sha256": "58b2bd5aada1d935b3c9c7538d0dfc47d5e9a345cad534466c7ca09ac0fe6c1c",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/digit-lab.js": "dcb9f2607130597d05b467acde8974fcf9eac3a8942055403e76636d3248a0e7",
         "tests/digit-lab.test.js": "712234a49f63193a61c72603e941719ba3387ca1881c071f74d6b57a27f450ee",
         "src/workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences.js": "8f2584709e1a3c400cda2cbb9479d22977a6fd97cb4a4aca7d3fdd2db7c09909",
@@ -425,7 +398,6 @@
       "document": "docs/curriculum-assessment-ai-search-basics.md",
       "row_sha256": "37d080bebe5205f2550ca6a27545fb9a9f11ce36af0ffab95ac21fd0bff1f0db",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
         "src/iterative-deepening.js": "d60b01c46bd280d737bb39245f1c72cd43226d6bde3c4c89c4cc0b24e4a79988",
         "src/search-budget.js": "3d1ce4a2504d720f44a233c1bbec2156d617e108b07b1f6b48173050c669bd68",
@@ -447,7 +419,6 @@
       "document": "docs/curriculum-assessment-ai-search-basics.md",
       "row_sha256": "e064dd01ee2d58c57445fcc6cce25ef95512d416ff7023180e5748d904552581",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/search.js": "8317f9990804f60909ec39c6dfa3c775b4101ff2c543a9e2039e5f616dc4fce5",
         "src/iterative-deepening.js": "d60b01c46bd280d737bb39245f1c72cd43226d6bde3c4c89c4cc0b24e4a79988",
         "src/search-budget.js": "3d1ce4a2504d720f44a233c1bbec2156d617e108b07b1f6b48173050c669bd68",
@@ -470,7 +441,6 @@
       "row_sha256": "4b5da887ed78f2cb536fbb3a2ddc197596432c5741992ad59d5766d9809963bd",
       "files": {
         "src/left-recursion.js": "ff899a29afd6a6584a3f4e8960f24efd703fca7b1fc02a7af923ff5b34c5a91a",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/left-recursion.test.js": "4b2a91b48b5c69e3a6df526b4c8811ce1150fe2b5efa1a37ffb5a3b9d642ea31",
         "src/workshop-grammar-repair.js": "524caf754b437c6f2a9a987157f814478a237bce6db8c8312fd0693ab732eaa3",
         "tests/workshop-grammar-repair.test.js": "766aeedad8cba538826d315f16cb0ef16376cbbe1bd0c28841a80d8eb6e955fb"
@@ -483,7 +453,6 @@
       "row_sha256": "6fef6ba76a8dc2544a0a4a45a448c501e068dfea2a050b3e74f8944acc138a5a",
       "files": {
         "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
@@ -497,7 +466,6 @@
       "row_sha256": "bf24f83e340e2b1e2dbb646e7eee9b0091ca27f27a8406af46a63d31e3020ca7",
       "files": {
         "src/compiler-stages.js": "0454a6e004ef78605be19ca872dd0eec845c53b6d3c61137542d7f7d836b8cf2",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/compiler-stages.test.js": "ee52d12e7d186fe1eb6f271085bfe21ad6973b398f11448be8dae2e1845edacf",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-attribute-trees.js": "9188ebbf56a687e6e6cc95dc249ae7586281133e2e340c3522a06b84f2204fe2",
@@ -511,7 +479,6 @@
       "row_sha256": "decbf7324d7f75ab45a6223ced5db831ad90eee744b95173e20bffde2598ae0d",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
@@ -525,7 +492,6 @@
       "row_sha256": "97d60fe8e8df0bdc1e3befb6c87e25958dc9f9395e7d61fce68f7b25dd8da11c",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-less-machine-work.js": "16671369a2ff0a148a3425b1243d6b8f616eae7bd0f168b14335b0e88b42296e",
@@ -539,7 +505,6 @@
       "row_sha256": "3ffc221adadf94351c05ddb08e22531696f5238f95b7f0a4747a9f3997c6a8e9",
       "files": {
         "src/instruction-tiles-workshop.js": "1800b0a4e9db3c1128e72f15267f1d3badf4fc23bd58a836269db5b67846c71b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/instruction-tiles-workshop.test.js": "3325fa9e815ba80e074350cf0303d48e02c9dcca9c9c49168c911340a96713b9",
         "tests/app-syntax.test.js": "10868bce5f660948a49a16c8fe51e5b96d7bb38326bb84d548ce05115091010d",
         "src/workshop-reviewed-suggestions.js": "923da518d3a37ba603b2b24f4d95f5cf5e4f796f03b97ba2a878f4bbe708d692",
@@ -552,7 +517,6 @@
       "document": "docs/curriculum-assessment-spd-game-scene.md",
       "row_sha256": "b9f0a92e05022090841c2cf38b0683fc5001b47d1f08bba312de09c9db7374e6",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
@@ -568,7 +532,6 @@
       "document": "docs/curriculum-assessment-spd-game-scene.md",
       "row_sha256": "abe17f46cc7ffec78d032b2b2b1482d9702c11f30e4270cfe10f910082e54142",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-loop-time.js": "3f49165419ed495ba8d8de67595b1ebef9a0922ba212ff7fb682f3ad50e424bb",
         "src/game-scene-workshop.js": "0e707099a5ad1f7acb7b92f6c87472052487f6d20e4c630e3e6bef098fee442f",
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
@@ -584,7 +547,6 @@
       "document": "docs/curriculum-assessment-spd-game-design.md",
       "row_sha256": "6e1fa8ddcf4b891d692861c4220917268f367f5f004dd4672a4e86dae73d8d4b",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
         "src/game-design-rules.js": "23b9bb951ea88fee9327016cd266470fdb1634c70c4ef1903d56ce49349cc6a5",
         "tests/game-design-rules.test.js": "4f6e20c9579d21a5c30cf28d2c6ba0e22a079d03dacbc029195399740f3de895",
@@ -598,7 +560,6 @@
       "document": "docs/curriculum-assessment-spd-game-design.md",
       "row_sha256": "fcf65da0adb694f4e3c6636c41c8117cf2a6a51edd48dc47d48f822196ab4e56",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/game-captions.js": "02d6b98a29237f548cf3d51592e1a7cd70efb68f7d1a6d6f55d1fe4aec4b8af5",
         "src/game-playtest.js": "6802af141df4ffdadf379bcbcea58dc021efc3189abccb7c90e27795ff9ec3a7",
         "tests/game-playtest.test.js": "3b34c9c976896cc18f26d5a059f45573ba439bef49b4b33fab4b1ef06100219b",
@@ -612,7 +573,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-toolchain.md",
       "row_sha256": "a7c6bb011bf26154c760b413914b9da0f71b0deb953974989fbd4621be7c9e1d",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-platform-choice.js": "ded0f2ae2f69afeecad2ef4ec08d17562c9623eee661a993cec49884f9fda354",
         "src/mobile-toolchain.js": "fb8d9545f098d545f35b00d1d4ebc2441be8fe3dfc02ba49110f417136ad5e62",
         "src/mobile-virtual-sensor.js": "b1cd756962460f1b8900d0e6f73f1144e27b044b31f7b6a6665f0cde28feb02f",
@@ -628,7 +588,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-toolchain.md",
       "row_sha256": "0707df20eb5699e0d47184b97844fb05458482d4ade638338f971730eae5fcbd",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-platform-choice.js": "ded0f2ae2f69afeecad2ef4ec08d17562c9623eee661a993cec49884f9fda354",
         "src/mobile-toolchain.js": "fb8d9545f098d545f35b00d1d4ebc2441be8fe3dfc02ba49110f417136ad5e62",
         "src/mobile-virtual-sensor.js": "b1cd756962460f1b8900d0e6f73f1144e27b044b31f7b6a6665f0cde28feb02f",
@@ -644,7 +603,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-comparison.md",
       "row_sha256": "9c27346bc39193d9a92a8c83fc3fefcc6634e91e9d7bea9b013d0db9d4095675",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-platform-choice.js": "ded0f2ae2f69afeecad2ef4ec08d17562c9623eee661a993cec49884f9fda354",
         "src/mobile-general-compare.js": "fad9f882a40fc30d928f95f4e7ec38ab5107b09b435a7815b874aa20c8155ed2",
         "src/mobile-session-recovery.js": "bc02b43bb02a0d07dc793cc94ecf373c406fb28d3ea53ab4f5e20c802da1d2dd",
@@ -660,7 +618,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
       "row_sha256": "f27ca895584a7e66b3d0a673dde77aae07825820aaedcfec1d6c8366ee47f608",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
@@ -675,7 +632,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
       "row_sha256": "a4b9a8f80cac509262fbca2e845a90d9f6c232888d85741e43f4f4fde3a1c4d0",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
@@ -690,7 +646,6 @@
       "document": "docs/curriculum-assessment-spd-mobile-location-api.md",
       "row_sha256": "2d41c8ed8e49a476fcf1fe8bdea4f0ed37c04e470ad2aacf121e276f84089321",
       "files": {
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "src/mobile-location.js": "1f173bbb8ea59a70370751d2cf777321cad24312acbc6bbc0f271451f06f91c9",
         "src/mobile-location-api.js": "ebe7387c2115fd244eac4045597e2100c4a3c4ebf887e7da85eaa6eb2e531771",
         "tests/mobile-location.test.js": "8a84afb2698a8e7d90a9e050d2b36e96a32000dbeb333f9b8d4954ead0540816",
@@ -706,7 +661,6 @@
       "row_sha256": "d23d807825ff6e7531d3a9f1b109d128d16ae1dd7dbda8904b123242e191e1e1",
       "files": {
         "src/event-worlds.js": "5b2b2fc9d3ff9e62f4b810fedbf0cce906a3f138e08f8afbb1b125bcedf18c2b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/event-worlds.test.js": "5c7a87e01798df9ec1a5ff6b6deb4f00bd585a4dff115ca44111ae2efa8cdf0c",
         "src/workshop-brief-signals.js": "14689e71f88687ceba7c1ec8dc9bdfe28302b89645b591edc8fa1d085730b4a0",
         "tests/workshop-brief-signals.test.js": "70bbcc3af2196b0e59c34984c43810a37d31e96e02e65991dc5ac861323194b0"
@@ -719,7 +673,6 @@
       "row_sha256": "39a08e074693777a4eec9dc013826ff54674a42feab009c0531f337a13a739fe",
       "files": {
         "src/environment.js": "256cfa805807a20956820cbd7d53e9de69efa17336c4a8e7c25d2b84804618e7",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/environment.test.js": "6961c0c19a28a6f6a6d65c84af4fbe008a5fcf64eba9804c6b477e9f64e42789",
         "src/workshop-courier-environment.js": "b01ffca53cff8aa71265a9171aaf7b5ce1a772764b0f9d79856fc11fc215c7bd",
         "tests/workshop-courier-environment.test.js": "c5b830306223c1b6ad4e52692eeb01eb0904c85b14050dbba46b316adb620bfc"
@@ -732,7 +685,6 @@
       "row_sha256": "cc2fd9b9464831be1f315613045cb25a2f74f228576001d0dd383fb868954f8e",
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
         "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
@@ -745,7 +697,6 @@
       "row_sha256": "3fbad0073074c870eb53fac7130df67e50cdb18e9dea814a6433c24d2bf71b3b",
       "files": {
         "src/aspect-ledger.js": "9c36f03844f188f0e52b7557d4d31fb84604976cab437b9d0c977fe4fea7042a",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/aspect-ledger.test.js": "590d9db2ed67a571a4b972cfead4d34f80db1628642e0424a3c8d05bb27c3120",
         "src/workshop-woven-records.js": "65f7c555723a33fc70e31ab1d448e6c4fa719a4d92a2ba98bff85f48e6d9f338",
         "tests/workshop-woven-records.test.js": "cd09f6480528b21fb81a3a0a96541ec586e20464fe83d16cea4c7acbbbe088f8"
@@ -758,7 +709,6 @@
       "row_sha256": "9f6f0b6a6a9ca5f500b452033cfad3058a93bcd7ed3952b44a273baf11811fbc",
       "files": {
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
         "src/workshop-task-languages.js": "07103f376a06cea351c4dbbf872246e06642b9837d18f510efb7e9d47002d6de",
         "tests/workshop-task-languages.test.js": "8b7d2856f3aec3c3a8c666e2569b0b842f43e7900da9c8e0c325906462286aeb"
@@ -771,7 +721,6 @@
       "row_sha256": "3187b400e2e7a2e094fae3227224bc081da19d749d9b2666230c4300dbc3b908",
       "files": {
         "src/delivery-language.js": "175fb67c5fbf395f4f704678530f2c4276b3c174afb332637a2fb78f656b4282",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/delivery-language.test.js": "9c47ca747461deb3205d0b11c0ad803097b5e4a05502007776c40ea0861f3fc2",
         "src/workshop-modelled-machines.js": "66b98c43bcdf3ee3c173b1c304a2ec909110fcb883502090704eb58617cce406",
         "tests/workshop-modelled-machines.test.js": "2eb594cfcfba8757a94bbc8407264731ee2b32d34815d06d2cf024d8205f3a40"
@@ -784,7 +733,6 @@
       "row_sha256": "c0ca675ac1b196e9898c19934c2f4073addccf9f34bb2554d2e5de4a5e14c836",
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
         "src/workshop-four-design-questions.js": "36fea0ecc73d898ace06ae6c3c814eb4bdddc0ff6c5cea5216c186ca5aaa2415",
         "tests/workshop-four-design-questions.test.js": "d0493e6e7e850bd7aad8dc9448c0a9a530bdbb9724638e3cd45d88b9e7474705"
@@ -797,7 +745,6 @@
       "row_sha256": "efc034edba27fe031faaaf8323cc9e466820cbbd0ba15bf1b04cb87483c05b58",
       "files": {
         "src/language-orthogonality.js": "ece2ad4005c854974b4cf6cabf6fd7712deba94d9ed38b1e0c48cf7aa53d1aa8",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-orthogonality.test.js": "b33c64cfbf94a479189edd5ae4c41c20df6ecacdb54683deab8acb2c5c87275e",
         "src/workshop-one-binary-two-hosts.js": "654b79931e6e01c7d1f8c012c21a7fd5b071fea8c96ad22942092b188a2df0fc",
         "tests/workshop-one-binary-two-hosts.test.js": "f68c0909bd778fa14697c96e3572bea31b4ca1edd70ffae4a20475241b019354"
@@ -810,7 +757,6 @@
       "row_sha256": "7cb80d740f1f7c7b35bb876eb68764bb1af04b2037f790bef389965ece608a59",
       "files": {
         "src/arena-reuse.js": "a457dccbc81a8317e390c1cf1071151642a95c8871490101c97ac8c5b4cadd15",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/arena-reuse.test.js": "78aedc9126381cdd92531645854b541dd30540e914e3423b2c48fb89cfb63823",
         "src/workshop-memory-rooms.js": "d3638ce4d97403fbf5dfccf8bcfa0becb2ed3809115a76b923ada43c76eae258",
         "tests/workshop-memory-rooms.test.js": "6b6909d780ab2ed2208bdee6089f728e06a63f230734ba95e647da7e763639ff"
@@ -824,7 +770,6 @@
       "files": {
         "src/closure-machine.js": "d5bbe8faf9444a21f36e16409f197ee84fe8b75870a9d868f65450df9bc38934",
         "src/virtual-dispatch.js": "61dff920ab5359e943dc1bf480de518fed34a5c06359f006e220f942210297e4",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/closure-machine.test.js": "93f310a0be8cd6545ead3f0fff3664fd3e3c947ac8b3e4988619bbb7f51ff7d2",
         "tests/virtual-dispatch.test.js": "3a2a53a381a1e5cbedeb20241adb24c7d90afd388a20bda741140dcb90d93a88",
         "src/workshop-runtime-holders.js": "35981a2ae9115ba32293ecc8fbf459bd2a443c18e9a9fda23218f41603023be6",
@@ -838,7 +783,6 @@
       "row_sha256": "2b979188ced29ac993c4258da811798795070b607495f6491ba72a5654820807",
       "files": {
         "src/tree-fold.js": "05b1a0f600355caf4643613d3da5f12e3be69fcbad6e279e62b2416b05d2920b",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/tree-fold.test.js": "37a4918e4c5d9991c3df743c896647688ad04b71c2d8537cbf039c94b9aaf630"
       }
     },
@@ -859,7 +803,6 @@
       "row_sha256": "56caa256c1d21cc5607a4c3d52867e976aa2930591b1dea17b230dd4b916ec5e",
       "files": {
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
         "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
@@ -872,7 +815,6 @@
       "row_sha256": "f9dd496397ebd91175487ce756a4e897f8fba63e0142ff6d228deb836a94f115",
       "files": {
         "src/language-type-check.js": "a6483f94dc9bf2b1ad65486ab96e6bab41d9e4e4d72c1d5b9a16f5c16a7b80f2",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/language-type-check.test.js": "5091f2e2e22b54f415a48f9ffea91c57a2034def527ef504140de5a9b155f9b2",
         "src/workshop-typing-time.js": "0dc244713e4a6a81c65cd02b3db451b5607a52f12ccdb2484ced885092d86ad0",
         "tests/workshop-typing-time.test.js": "d41612d09d28f49fb04f77e5b0bf92661ccca0f0ec0a4bdd0757fbe974577046"
@@ -885,7 +827,6 @@
       "row_sha256": "56dfb2757c325946fa2c13f4976e3aac2aefdde0e74b76aac9f49f3ec8358c4a",
       "files": {
         "src/accessibility-dialogue.js": "85e1a55981f8268fc19623958601f5dd456206c2cb3349de6c7f610fd489186e",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f",
         "src/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js": "158789b7fdb66f31618046772d2cf20c2492e7a6778ac2021e8990a5e8e8fed4",
         "tests/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.test.js": "4bfa2d16c394344d7fcfa5b0c551533950c0157280f960ad0b2eb7f4917f09a5"
@@ -898,7 +839,6 @@
       "row_sha256": "ac8d8e5acac44c9f552b255e31d0040aab70a72b9c472d437f379fbdd9048d63",
       "files": {
         "src/accessibility-dialogue.js": "85e1a55981f8268fc19623958601f5dd456206c2cb3349de6c7f610fd489186e",
-        "src/app.js": "38fb255d23ded2a58cbdad12406391ca95e0ec6975b7aa2c3d7c4efb1c70f71d",
         "tests/accessibility-dialogue.test.js": "a969d8bdec3e175596981f16dbadd6f295858921cfa1b6343cb98b9e1c246a3f",
         "src/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.js": "158789b7fdb66f31618046772d2cf20c2492e7a6778ac2021e8990a5e8e8fed4",
         "tests/workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk.test.js": "4bfa2d16c394344d7fcfa5b0c551533950c0157280f960ad0b2eb7f4917f09a5"

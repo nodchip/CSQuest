@@ -7,3 +7,5 @@
 検証対象は依頼のデータ復元、選択と表示、および既存の分類器のテスト。元の依頼のクリア条件は維持し、既存の保存記録にも対応する。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

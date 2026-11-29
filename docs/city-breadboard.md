@@ -1,6 +1,6 @@
 # CS Quest：街への旅の操作設計
 
-[city-shaping.md](city-shaping.md) の S を実装するための設計。既存の `workshop-preview.html` → `src/workshop-preview.js` の `title` / `render` / `choices` / `travel` / `river` と `src/workshop-journey-data.js` の `unlocked` / `completeQuest` が接点。以下の N は必要な処理であり、特記した既存名以外は新たな関数名を決めるものではない。2026-11-07 時点で V1–V4 をローカルで実装・検証し、V5 の公開と公開先確認は別途行う。
+[city-shaping.md](city-shaping.md) の S を実装するための設計。既存の `index.html` → `src/app.js` の `title` / `render` / `choices` / `travel` / `river` と `src/workshop-journey-data.js` の `unlocked` / `completeQuest` が接点。以下の N は必要な処理であり、特記した既存名以外は新たな関数名を決めるものではない。2026-11-07 時点で V1–V4 をローカルで実装・検証し、V5 の公開と公開先確認は別途行う。
 
 ## Places
 

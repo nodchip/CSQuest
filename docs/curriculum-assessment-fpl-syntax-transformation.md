@@ -19,3 +19,5 @@
 ## 2026-11-28 の再評価
 
 工房の依頼で該当する台帳行を再評価した。操作、判定、評価の範囲は[今回の検証記録](workshop-grammar-repair-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

@@ -1,6 +1,6 @@
 # 工房から旅立つ冒険：操作の設計と実装単位
 
-[選択した方針](workshop-journey-shaping.md) に対する提案。P1–P5 の基本部分は `workshop-preview.html` / `src/workshop-preview.js` に既存。森への出会いと薬草の依頼も存在するが、３件の選択と地域間移動は未実装。以下の N は既存関数名の主張ではなく、必要な処理を示す。
+[選択した方針](workshop-journey-shaping.md) に対する提案。P1–P5 の基本部分は `index.html` / `src/app.js` に既存。森への出会いと薬草の依頼も存在するが、３件の選択と地域間移動は未実装。以下の N は既存関数名の主張ではなく、必要な処理を示す。
 
 ## Places
 

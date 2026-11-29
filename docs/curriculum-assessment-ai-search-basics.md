@@ -23,3 +23,5 @@
 任意のグラフや探索方法の設計、実コード、自由な説明、一般の計算量、実メモリ量・速度は評価していない。項目の十分性や学習効果はこの固定例と操作確認だけでは証明しない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-choose-which-unmarked-trail-to-examine-next-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

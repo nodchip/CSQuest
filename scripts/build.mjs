@@ -1,26 +1,40 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
-import {cp, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 
 const out='dist';
 await mkdir(out,{recursive:true});
-// Keep source URLs available for visitors with the previous HTML cached.
-for(const path of ['src','docs','data','style.css','CSQUEST_GOAL.md']) await cp(path,`${out}/${path}`,{recursive:true});
-const result=await build({entryPoints:['src/app.js'],bundle:true,format:'esm',platform:'browser',write:false,charset:'utf8',minify:true,keepNames:true,logLevel:'warning'});
+for(const path of ['workshop.js','workshop-preview.html','src/workshop-preview.js','src/workshop-preview.css']){
+  await rm(`${out}/${path}`,{force:true});
+}
+// The in-game sources and audit documents also refer to individual modules.
+for(const path of ['src','docs','data','style.css','CSQUEST_GOAL.md']){
+  await cp(path,`${out}/${path}`,{recursive:true});
+}
+
+const result=await build({
+  entryPoints:['src/app.js'],
+  bundle:true,
+  format:'esm',
+  platform:'browser',
+  write:false,
+  charset:'utf8',
+  minify:true,
+  keepNames:true,
+  logLevel:'warning',
+});
 const bundle=result.outputFiles[0].contents;
-const digest=createHash('sha256').update(bundle).digest('hex').slice(0,16);
-const bundleName=`app.js?v=${digest}`;
+const version=content=>createHash('sha256').update(content).digest('hex').slice(0,16);
+const scriptUrl=`./app.js?v=${version(bundle)}`;
 await writeFile(`${out}/app.js`,bundle);
-const workshop=await build({entryPoints:['src/workshop-preview.js'],bundle:true,format:'esm',platform:'browser',write:false,charset:'utf8',minify:true,logLevel:'warning'});
-const workshopBundle=workshop.outputFiles[0].contents;
-const workshopDigest=createHash('sha256').update(workshopBundle).digest('hex').slice(0,16);
-await writeFile(`${out}/workshop.js`,workshopBundle);
-const css=await readFile('style.css');
-const cssName=`style.css?v=${createHash('sha256').update(css).digest('hex').slice(0,16)}`;
-for(const name of ['index.html','sources.html','workshop-preview.html','debug-gathering.html']){
-  let html=await readFile(name,'utf8');
-  html=html.replace('href="style.css"',`href="${cssName}"`);
-  html=html.replace(/src="\.\/src\/workshop-preview\.js\?v=[^"]+"/,`src="./workshop.js?v=${workshopDigest}"`);
+
+const cssUrl=`style.css?v=${version(await readFile('style.css'))}`;
+const adventureCssUrl=`./src/adventure.css?v=${version(await readFile('src/adventure.css'))}`;
+for(const name of ['index.html','sources.html','debug-gathering.html']){
+  const html=(await readFile(name,'utf8'))
+    .replace('src="./src/app.js"',`src="${scriptUrl}"`)
+    .replace('href="style.css"',`href="${cssUrl}"`)
+    .replace('href="./src/adventure.css"',`href="${adventureCssUrl}"`);
   await writeFile(`${out}/${name}`,html);
 }
-console.log(`Built ${bundleName} (${bundle.byteLength} bytes) and ${cssName}`);
+console.log(`Built ${scriptUrl} (${bundle.byteLength} bytes) and stylesheets`);

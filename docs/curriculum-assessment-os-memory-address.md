@@ -10,3 +10,5 @@
 `tests/address.test.js` と `tests/process-pages.test.js` の８テストは固定模型の変換、保護、不在頁の復帰、共有と途中記録を検査し、実 OS の振る舞いや学習者の一般的な理解を保証しない。公開版（コミット `f9bbed74`）を390px幅で操作し、依頼385の両場面の達成と依頼40で頁０の枠を選んだ復帰結果を確認した。住所選択機能はローカル版の390px幅で読取り・保護違反・不在と再開を確認した。２項目とも完了にはしていない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-find-where-each-page-is-kept-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

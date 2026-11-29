@@ -9,3 +9,5 @@
 `tests/accessibility-dialogue.test.js` の２テストで順序違い、各候補、２場面、振り返りと記録のコピーを検査。公開版390pxの独立ブラウザで順序違いと２場面の達成、一般化の限界の表示を確認した。これは学習効果や WCAG 適合の実証ではない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-agree-on-a-reasonable-accommodation-at-the-festival-desk-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

@@ -52,4 +52,4 @@ R0 の全分野完成は今回の範囲外。R2 は面白さを公開後に実�
 
 ## 引き継ぎ
 
-具体的な場所、操作、処理、記録と実装単位は [workshop-journey-breadboard.md](workshop-journey-breadboard.md) に記す。今回の goal 指示は [CSQUEST_WORKSHOP_JOURNEY_GOAL.md](../CSQUEST_WORKSHOP_JOURNEY_GOAL.md) とする。旧体験版の記録を移行するかは必須条件ではないが、既存記録の削除を前提にしない。
+具体的な場所、操作、処理、記録と実装単位は [workshop-journey-breadboard.md](workshop-journey-breadboard.md) に記す。現在の開発目標は [CSQUEST_GOAL.md](../CSQUEST_GOAL.md) に記す。旧体験版の記録を移行するかは必須条件ではないが、既存記録の削除を前提にしない。

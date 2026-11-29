@@ -19,3 +19,5 @@
 | NC-Security:トピック:KA Core:3c | [評価記録](curriculum-assessment-nc-security-monitoring.md) | [教材と検証](endgame-network-watch-audit.md) |
 
 NC-Applications のトピック2の要約は、[CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf#page=199)に例示されたフォグを明記している。原典の照合と目録の再生成後も、対象総数はトピック2,228件、学習成果1,305件で一致した。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

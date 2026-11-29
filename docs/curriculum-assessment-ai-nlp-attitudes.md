@@ -7,3 +7,5 @@
 `tests/agent-bdi-courier.test.js` の３テストは元の再計画と、文・回答の９組合せおよび以前の記録の復元を検査する。ローカル版の390px幅で誤答・３文・元の達成・再読み込みを確認した。これらは一般的な言語理解や実際の人の心を推定する能力を示さない。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-read-who-did-what-and-what-a-messenger-only-intends-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

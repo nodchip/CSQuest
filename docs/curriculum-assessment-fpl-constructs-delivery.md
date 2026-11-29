@@ -9,3 +9,5 @@
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-modelled-machines-audit.md)を参照。
 
 工房の依頼で再評価した。操作と評価の範囲は[検証記録](workshop-task-languages-audit.md)を参照。
+
+画面の確認に用いたコードは[評価時点の画面実装](https://github.com/nodchip/CSQuest/blob/4970cfa94641dcb4d311a3c2b54a21c7477e7763/src/app.js)に記録している。

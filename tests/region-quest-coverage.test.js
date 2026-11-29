@@ -34,7 +34,7 @@ test('地図上の各地域で物語の進行に使う依頼を分類から選�
 
 test('各地域の画面で達成状態を参照する依頼も分類に含む',async()=>{
  const {readFile}=await import('node:fs/promises');
- const source=await readFile(new URL('../src/workshop-preview.js',import.meta.url),'utf8');
+ const source=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const ranges={
   workshop:['choices','flowerLab'],river:['river','city'],city:['cityPerson','cityQuest'],harbor:['harbor','harborQuest'],
   archive:['midRegion','setupMidQuestNavigation'],windmill:['midRegion','setupMidQuestNavigation'],
