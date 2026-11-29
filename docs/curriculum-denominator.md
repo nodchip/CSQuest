@@ -82,3 +82,15 @@ python scripts/coverage_inventory.py --check docs/curriculum-inventory-draft.csv
 
 - HTML `8fc7212255af71eb4458122ccb8a93052601e6a2fff59d7c2f4e2db18081b72e`
 - PDF `c7cc63986e866b7cdda60c3f02dea83099a1d975c628a02b3f8bf50c07f524dd`
+
+
+## 本編の入口を一本化した後の再照合
+
+2026-11-29 に ACM の公式 HTML と IEEE Computer Society の公式 PDF を再取得し、両版から全166知識単位の番号付き項目を抽出し直した。抽出結果を現行の台帳と照合し、[対象目録](curriculum-scope.csv)が再生成した範囲と一致することを確認した。対象は全17分野、トピック2,227件、例示学習成果1,305件で、分野別の内訳と集計基準は上記の表のとおり。
+
+| 原典 | 取得ファイルの SHA-256 |
+| --- | --- |
+| [ACM の HTML](https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm) | `8fc7212255af71eb4458122ccb8a93052601e6a2fff59d7c2f4e2db18081b72e` |
+| [IEEE Computer Society の PDF](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf) | `c7cc63986e866b7cdda60c3f02dea83099a1d975c628a02b3f8bf50c07f524dd` |
+
+抽出には `scripts/coverage_source.py` の `--cross-check` を使い、照合には `scripts/coverage_scope.py` の `--check-manifest` を使った。台帳側だけにある1行は OS-SEP の番号のない説明例として引き続き関連づける。原典の親・子の違いや補足を含む対応は目録に記録している。教材を増やす前に現在の対応を再集計し、すべての対象から依頼と内容、テスト、ブラウザー確認の根拠を参照できることも確かめた。[項目別の検証記録](curriculum-verification.csv)
