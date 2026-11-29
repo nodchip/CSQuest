@@ -1393,6 +1393,7 @@ import {replayCarrySigns,advanceCarrySigns} from './endgame-carry-signs.js';
 import {combinationPairs,replayHerbCombinations,advanceHerbCombinations} from './endgame-herb-combinations.js';
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias} from './endgame-sampling-bias.js';
 import {legacyQuestTitles} from './legacy-quest-titles.js?v=region-navigation84';
+import {createQuestCatalog, openQuestBoard} from './quest-board.js';
 import {workshopQuestGroups} from './workshop-quest-groups.js?v=region-navigation84';
 import {cityQuestGroups} from './city-quest-groups.js?v=region-navigation84';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
@@ -2252,8 +2253,8 @@ try{
   if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on'};}
 }catch{settingsProtected=true;}
 function applySettings(){document.documentElement.dataset.size=settings.size;document.documentElement.dataset.contrast=settings.contrast;document.documentElement.dataset.motion=settings.motion;}
-function allQuestGroups(adventure){
- const done=adventure.completed,endgame=!!adventure.storyClimaxComplete&&festivalReady(done);
+function allQuestGroups(adventure,includeEndgame=false){
+ const done=adventure.completed,endgame=includeEndgame||!!adventure.storyClimaxComplete&&festivalReady(done);
  return {
   workshop:workshopQuestGroups(done,endgame,adventure.executed),city:cityQuestGroups(done,endgame),
   river:riverQuestGroups(done,endgame),harbor:harborQuestGroups(done,endgame),
@@ -2263,6 +2264,41 @@ function allQuestGroups(adventure){
   ...Object.fromEntries(['forge','station'].map(region=>[region,forgeStationQuestGroups(region,done,endgame)])),
   ...Object.fromEntries(fourRegionIds.map(region=>[region,lateRegionQuestGroups(region,done,endgame)]))
  };
+}
+function availableQuestGroups(region,groups){
+ const completed=region==='workshop'&&state.executed?[...state.completed,'workshop-opening']:state.completed;
+ const unlocked=new Set([...unlockedQuestGroups(groups,questGroupPlans[region],completed).map(group=>group.id),...(state.questGroups?.known[region]??[])]);
+ return groups.filter(group=>unlocked.has(group.id));
+}
+
+const firstQuestTitles={
+ 'workshop-opening':'工房に灯りを届ける',
+ 'city-sort':'市場の品札を並べる',
+ 'city-queue':'ギルドの荷物を届ける',
+ 'harbor-message':'知らせを届ける',
+};
+function questCatalogTitle(id){
+ return firstQuestTitles[id]??legacyQuestTitles[id]??fourQuests[id]?.title??expansionQuests[id]?.title??
+  towerGateQuests[id]?.title??forgeStationQuests[id]?.title??midQuests[id]?.title??mountainQuests[id]?.title??newEntrances[id]?.title;
+}
+
+let boardSelection=null;
+function questBoardButton(){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent='学びの掲示板';
+ button.onclick=()=>{
+  const reachable=availableTravelPlaces(state),openGroups=allQuestGroups(state);
+  const ready=new Set(reachable.flatMap(({id})=>availableQuestGroups(id,openGroups[id]).flatMap(group=>group.available)));
+  const entries=createQuestCatalog([travelPlaces.find(place=>place.id==='workshop'),...travelPlaces.filter(place=>place.id!=='workshop')],allQuestGroups(state,true),questCatalogTitle,ready);
+  openQuestBoard(app,{
+   opener:button,entries,
+   completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
+   visited:new Set(reachable.map(place=>place.id)),
+   onChoose(entry){boardSelection=entry;show(entry.region.target);},
+  });
+ };
+ return button;
 }
 function persist(){
   if(state){updateTravelUnlocks(state);updateQuestGroupNotices(state,allQuestGroups(state));}
@@ -2439,6 +2475,7 @@ function travel(){
  const endgameAvailable=!!state.storyClimaxComplete&&festivalReady(state.completed);
  const mapCompletion={windmill:windmillQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),archive:archiveQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),mountain:mountainQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),valley:valleyQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),forge:forgeStationQuestGroups('forge',state.completed,endgameAvailable).every(group=>group.complete),station:forgeStationQuestGroups('station',state.completed,endgameAvailable).every(group=>group.complete),sky:towerGateQuestGroups('sky',state.completed,endgameAvailable).every(group=>group.complete),mist:towerGateQuestGroups('mist',state.completed,endgameAvailable).every(group=>group.complete),tailor:lateRegionQuestGroups('tailor',state.completed,endgameAvailable).every(group=>group.complete),guide:lateRegionQuestGroups('guide',state.completed,endgameAvailable).every(group=>group.complete),garden:lateRegionQuestGroups('garden',state.completed,endgameAvailable).every(group=>group.complete),observatory:lateRegionQuestGroups('observatory',state.completed,endgameAvailable).every(group=>group.complete),harbor:harborQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),river:riverQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),city:cityQuestGroups(state.completed,endgameAvailable).every(group=>group.complete),workshop:workshopQuestGroups(state.completed,endgameAvailable,state.executed).every(group=>group.complete)};
  app.innerHTML=`<section class="scene travel-scene"><h1>地図</h1><p>今いる場所：${fromName}</p><p>地図で場所を選ぶと、その場所の様子が見られます。移動するときは「ここへ移動」を押しましょう。</p>${warning()}<div class="travel-toolbar"><span id="travel-zoom-label" aria-live="polite">地図全体</span><div><button id="travel-zoom-out" disabled>縮小 −</button><button id="travel-zoom-in">拡大 ＋</button></div></div><div id="travel-window" class="travel-window" tabindex="0" aria-label="旅先の地図。拡大時はスクロールできます"><div class="travel-map ${expanded?'is-expanded':''}" role="group" aria-label="行ける場所">${options.map(p=>{const here=p.id===current?.id,news=travelNotice(p.id,state),fresh=!visited.includes(p.id),isNew=(state.travelNew??[]).includes(p.id),complete=!!mapCompletion[p.id],tags=[here?'現在地':'',isNew?'新しい旅先':fresh?'はじめて':'',news?'新しい知らせ':''].filter(Boolean);return `<button class="travel-place ${here?'is-current':''}" style="--x:${p.x}%;--y:${expanded&&!fourRegionIds.includes(p.id)?p.y*.7:p.y}%;--mx:${p.mx}%;--my:${expanded&&!fourRegionIds.includes(p.id)?p.my*.7:p.my}%" data-travel-place="${p.id}" aria-label="${p.name}${complete?'、依頼をすべて達成':''}${tags.length?'、'+tags.join('、'):''}"><img src="./data/art/travel-${p.id}.webp" alt=""><span class="travel-place-name">${complete?'<span aria-hidden="true">✓ </span>':''}${p.name}</span>${tags.length?`<span class="travel-tags">${tags.map(t=>`<span class="travel-tag">${t==='新しい旅先'?'NEW':t}</span>`).join('')}</span>`:''}</button>`}).join('')}</div></div>${Object.values(mapCompletion).some(Boolean)?'<p>✓ は、その場所の依頼をすべて達成した印です。</p>':''}<p>拡大した地図は指やスクロールバーで動かせます。</p><div class="actions"><button id="back">← ${fromName}へ戻る</button></div><dialog id="travel-dialog" aria-labelledby="travel-dialog-title"><div id="travel-detail"></div></dialog></section>`;
+ app.querySelector('#back').before(questBoardButton());
  const map=app.querySelector('.travel-map'),windowEl=app.querySelector('#travel-window'),dialog=app.querySelector('#travel-dialog'),detail=app.querySelector('#travel-detail');let zoom=1;
  const setZoom=value=>{zoom=Math.max(1,Math.min(2,value));map.style.width=`${zoom*100}%`;map.style.zoom=zoom;windowEl.classList.toggle('is-zoomed',zoom>1);app.querySelector('#travel-zoom-label').textContent=zoom===1?'地図全体':`拡大 ${Math.round(zoom*100)}%`;app.querySelector('#travel-zoom-out').disabled=zoom===1;app.querySelector('#travel-zoom-in').disabled=zoom===2;if(zoom===1){windowEl.scrollLeft=0;windowEl.scrollTop=0;}};
  app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);app.querySelector('#back').onclick=()=>show(from);
@@ -2608,9 +2645,7 @@ function setupMidQuestNavigation(region){
  const workshopRegion=region==='workshop',cityRegion=region==='city',riverRegion=region==='river',harborRegion=region==='harbor',late=fourRegionIds.includes(region),mountain=region==='mountain',valley=region==='valley',towerGate=region==='sky'||region==='mist',forgeStation=region==='forge'||region==='station',scene=app.querySelector(mountain||valley||forgeStation||towerGate||late||harborRegion||riverRegion||cityRegion||workshopRegion?'.scene':'.mid-scene'),archive=region==='archive';
  const placeName=late?fourRegions[region].name:workshopRegion?'精霊の工房':cityRegion?'灯花の街':riverRegion?'水辺の村':harborRegion?'風の港町':mountain?'山の中継所':valley?'谷の記録所':region==='sky'?'空の中継塔':region==='mist'?'霧の関所':region==='forge'?'星鉄の鍛冶街':region==='station'?'風待ちの駅':archive?'森の文庫':'風車の里';
  const groups=allQuestGroups(state)[region];
- const completed=workshopRegion&&state.executed?[...state.completed,'workshop-opening']:state.completed;
- const unlocked=new Set([...unlockedQuestGroups(groups,questGroupPlans[region],completed).map(group=>group.id),...(state.questGroups?.known[region]??[])]);
- const availableGroups=groups.filter(group=>unlocked.has(group.id));
+ const availableGroups=availableQuestGroups(region,groups);
  const windmillSource={
   'windmill-lamp':'[data-mid-quest="windmill-lamp"]',
   'windmill-order':'[data-mid-quest="windmill-order"]',
@@ -2686,6 +2721,7 @@ function setupMidQuestNavigation(region){
  const pending=state.questGroups?.pending[region]?.length>0;
  entry.innerHTML=`<h2>依頼</h2>${pending?'<p>新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
  if(allComplete){entry.querySelector('button').setAttribute('aria-label','依頼を見る、すべて達成済み');entry.querySelector('button').classList.add('is-complete');}
+ entry.append(questBoardButton());
  originalHeading.before(entry);
  const bridgeButton=scene.querySelector('#bridge');
  if(bridgeButton){const actions=bridgeButton.parentElement;const heading=actions.previousElementSibling;entry.before(heading,actions);}
@@ -2737,7 +2773,7 @@ function setupMidQuestNavigation(region){
    group.available.forEach(id=>{
     const original=buttons[id],done=id==='workshop-opening'?state.executed:state.completed.includes(id);
     if(!original&&!done)return;
-    const button=document.createElement('button');button.className='quest-nav-card'+(done?' is-complete':'');
+    const button=document.createElement('button');button.className='quest-nav-card'+(done?' is-complete':'');button.dataset.boardQuest=id;
     const fallback=legacyQuestTitles[id]??fourQuests[id]?.title??expansionQuests[id]?.title??newEntrances[id]?.title;
     const questTitle=id==='river'?'水辺の道を照らす':id==='city-sort'?'市場の品札を並べる':id==='city-queue'?'ギルドの荷物を届ける':original?.textContent.replace('（達成済み）','')??fallback;
     const detail=descriptions[id]??'達成した依頼の記録です。';
@@ -2768,7 +2804,13 @@ function setupMidQuestNavigation(region){
   if(state.questGroups?.pending[region]?.length){state.questGroups.pending[region]=[];persist();entry.querySelector('p')?.remove();}
   openMenu();
  };
-
+ if(boardSelection?.region.id===region){
+  const selection=boardSelection;
+  boardSelection=null;
+  const group=availableGroups.find(group=>group.available.includes(selection.id));
+  openMenu(selection.ready?group?.id:undefined);
+  if(selection.ready&&group)panel.querySelector(`[data-board-quest="${selection.id}"]`)?.click();
+ }
 }
 function searchLab(){
  const history=state.searchHistory??[],progress=replaySearch(history),current=searchCases[progress.stage];
