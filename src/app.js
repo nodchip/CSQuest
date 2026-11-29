@@ -1394,6 +1394,7 @@ import {combinationPairs,replayHerbCombinations,advanceHerbCombinations} from '.
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias} from './endgame-sampling-bias.js';
 import {legacyQuestTitles} from './legacy-quest-titles.js?v=region-navigation84';
 import {createQuestCatalog, openQuestBoard} from './quest-board.js';
+import {adventureCompanions, adventurePlan} from './adventure-plan.js';
 import {workshopQuestGroups} from './workshop-quest-groups.js?v=region-navigation84';
 import {cityQuestGroups} from './city-quest-groups.js?v=region-navigation84';
 import {GATHERING_DEBUG_ENABLED,gatheringDebugState} from './debug-gathering-state.js?v=disabled1';
@@ -2246,6 +2247,7 @@ try{
     const storyHeard=saved.storyHeard??[],storyReflectionSeen=saved.storyReflectionSeen??false,storyGatheringSeen=saved.storyGatheringSeen??false,storyKaedeMet=saved.storyKaedeMet??false;
     if(!validStoryHeard(storyHeard)||typeof storyReflectionSeen!=='boolean'||typeof storyGatheringSeen!=='boolean'||typeof storyKaedeMet!=='boolean')throw Error('invalid');
     state.storyHeard=[...storyHeard];state.storyReflectionSeen=storyReflectionSeen;state.storyGatheringSeen=storyGatheringSeen;state.storyKaedeMet=storyKaedeMet;
+    if(adventureCompanions(state).includes(saved.travelCompanion))state.travelCompanion=saved.travelCompanion;
   }
 }catch{state=null;saveProtected=true;}
 try{
@@ -2282,10 +2284,15 @@ function questCatalogTitle(id){
   towerGateQuests[id]?.title??forgeStationQuests[id]?.title??midQuests[id]?.title??mountainQuests[id]?.title??newEntrances[id]?.title;
 }
 
-let boardSelection=null;
+let requestedQuest=null,plannedDestination=null;
+function openRegionalQuest(region,id){
+ requestedQuest={region:region.id,id};
+ show(region.target);
+}
 function questBoardButton(){
  const button=document.createElement('button');
  button.type='button';
+ button.className='open-quest-board';
  button.textContent='学びの掲示板';
  button.onclick=()=>{
   const reachable=availableTravelPlaces(state),openGroups=allQuestGroups(state);
@@ -2295,10 +2302,54 @@ function questBoardButton(){
    opener:button,entries,
    completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
    visited:new Set(reachable.map(place=>place.id)),
-   onChoose(entry){boardSelection=entry;show(entry.region.target);},
+   onChoose(entry){openRegionalQuest(entry.region,entry.ready?entry.id:null);},
   });
  };
  return button;
+}
+function travelJournal(region,entry,readyQuests){
+ const journal=document.createElement('section');
+ journal.className='panel travel-journal';
+ journal.setAttribute('aria-labelledby','travel-journal-title');
+ journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p class="travel-journal-goal" role="status"></p><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite"></p><button type="button" class="primary travel-journal-next"></button>';
+ const reachable=availableTravelPlaces(state),place=travelPlaces.find(item=>item.id===region);
+ const companions=adventureCompanions(state),names={nono:'ノノ',kaede:'カエデ'};
+ const goal=journal.querySelector('.travel-journal-goal'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
+ const options=journal.querySelector('[role="group"]');
+ for(const id of companions){
+  const option=document.createElement('button');
+  option.type='button';option.dataset.companion=id;option.textContent=id==='nono'?'ノノに依頼を相談':'カエデに旅先を相談';
+  option.onclick=()=>{state.travelCompanion=id;persist();update();};
+  options.append(option);
+ }
+ options.hidden=companions.length===1;
+ function update(){
+  const companion=state.travelCompanion??companions.at(-1);
+  const plan=adventurePlan(state,region,reachable,readyQuests,companion);
+  for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
+  const progress=plan.total?`（${plan.count} / ${plan.total}${plan.unit}）`:'';
+  const local=plan.localProgress===2?'。この土地では仲間の協力を得ました':plan.localProgress!==undefined?`。この土地の手伝い ${plan.localProgress} / 2件`:'';
+  goal.textContent=`${plan.goal}${progress}${local}`;
+  advice.textContent=`${names[companion]}「${plan.advice}」`;
+  if(plan.quest){
+   action.textContent=`「${questCatalogTitle(plan.quest)}」を開く`;
+   action.onclick=()=>openRegionalQuest(place,plan.quest);
+  }else if(plan.action==='gathering'){
+   action.textContent='レンの手紙について仲間に相談する';
+   action.onclick=openGathering;
+  }else if(plan.action==='festival'){
+   action.textContent='四つの土地の祭りを見る';
+   action.onclick=()=>{state.fourFestivalSeen=true;state.fourFestivalFrom=fourRegionIds.includes(region)?region:'garden';show('four-festival');};
+  }else if(plan.action==='board'){
+   action.textContent='学びの掲示板で依頼を探す';
+   action.onclick=()=>{const board=entry.querySelector('.open-quest-board');board.focus();board.click();};
+  }else{
+   action.textContent=plan.destination?`地図で${plan.destination.name}を見る`:'地図を開く';
+   action.onclick=()=>{plannedDestination=plan.destination?.id??null;show('travel');};
+  }
+ }
+ update();
+ entry.before(journal);
 }
 function persist(){
   if(state){updateTravelUnlocks(state);updateQuestGroupNotices(state,allQuestGroups(state));}
@@ -2327,7 +2378,7 @@ function settingScreen(){
   size.onchange=update;contrast.onchange=update;motion.onchange=update;app.querySelector('#settings-back').onclick=title;size.focus();
 }
 function world(){
-  app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.png" alt="森のそばにたたずむ精霊の工房"><h1>精霊と人が暮らす世界</h1><p>この世界では、人と精霊が力を合わせて暮らしています。町はずれの工房では、灯りや道具を作り、旅人たちを助けています。</p><p>ある夕暮れ、工房の灯りが消えてしまいました。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></section>`;
+  app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.png" alt="森のそばにたたずむ精霊の工房"><h1>灯りが消えた工房</h1><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></section>`;
   app.querySelector('#next').onclick=()=>show('introduction');
 }
 function introduction(){
@@ -2480,6 +2531,11 @@ function travel(){
  const setZoom=value=>{zoom=Math.max(1,Math.min(2,value));map.style.width=`${zoom*100}%`;map.style.zoom=zoom;windowEl.classList.toggle('is-zoomed',zoom>1);app.querySelector('#travel-zoom-label').textContent=zoom===1?'地図全体':`拡大 ${Math.round(zoom*100)}%`;app.querySelector('#travel-zoom-out').disabled=zoom===1;app.querySelector('#travel-zoom-in').disabled=zoom===2;if(zoom===1){windowEl.scrollLeft=0;windowEl.scrollTop=0;}};
  app.querySelector('#travel-zoom-out').onclick=()=>setZoom(zoom-.5);app.querySelector('#travel-zoom-in').onclick=()=>setZoom(zoom+.5);app.querySelector('#back').onclick=()=>show(from);
  app.querySelectorAll('[data-travel-place]').forEach(button=>button.onclick=()=>{const p=options.find(place=>place.id===button.dataset.travelPlace),here=p.id===current?.id,news=travelNotice(p.id,state);detail.innerHTML=`<img class="travel-detail-image" src="./data/art/${p.image}" alt="${p.name}の風景"><h2 id="travel-dialog-title">${p.name}</h2><p>${p.description}</p>${!visited.includes(p.id)?'<p>初めて訪れる場所です。</p>':''}${news?`<p class="travel-news"><strong>新しい知らせ</strong><br>${news}</p>`:''}<div class="actions">${here?'<p>今いる場所です。</p>':'<button id="travel-depart" class="primary">ここへ移動</button>'}<button id="travel-close">← 地図に戻る</button></div>`;dialog.showModal();detail.querySelector('#travel-depart')?.addEventListener('click',()=>{dialog.close();show(p.target)});detail.querySelector('#travel-close').onclick=()=>dialog.close();});
+ if(plannedDestination){
+  const destination=plannedDestination;
+  plannedDestination=null;
+  app.querySelector(`[data-travel-place="${destination}"]`)?.click();
+ }
 }
 
 function river(){
@@ -2736,6 +2792,7 @@ function setupMidQuestNavigation(region){
   const title=document.createElement('h3');title.textContent=heading.textContent;heading.replaceWith(title);event.append(title);
   let next=event.nextElementSibling;while(next&&next!==entry&&next.tagName!=='H2'&&!next.classList.contains('region-story-event')){const following=next.nextElementSibling;event.append(next);next=following;}
  }
+ travelJournal(region,entry,availableGroups.flatMap(group=>group.available).filter(id=>buttons[id]));
  const panel=document.createElement('section');panel.className='scene windmill-quest-menu';panel.hidden=true;app.append(panel);
  let groupPage=0;
  function openMenu(groupId,page=groupPage){
@@ -2804,12 +2861,12 @@ function setupMidQuestNavigation(region){
   if(state.questGroups?.pending[region]?.length){state.questGroups.pending[region]=[];persist();entry.querySelector('p')?.remove();}
   openMenu();
  };
- if(boardSelection?.region.id===region){
-  const selection=boardSelection;
-  boardSelection=null;
+ if(requestedQuest?.region===region){
+  const selection=requestedQuest;
+  requestedQuest=null;
   const group=availableGroups.find(group=>group.available.includes(selection.id));
-  openMenu(selection.ready?group?.id:undefined);
-  if(selection.ready&&group)panel.querySelector(`[data-board-quest="${selection.id}"]`)?.click();
+  openMenu(group?.id);
+  if(group)panel.querySelector(`[data-board-quest="${selection.id}"]`)?.click();
  }
 }
 function searchLab(){

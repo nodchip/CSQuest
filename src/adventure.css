@@ -325,3 +325,16 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 .quest-board-results li > span { display: block; }
 .quest-board-results button { margin-top: .35rem; }
 :root[data-contrast=high] .adventure-board { background: #fff; border-color: #102719; color: #102719; }
+
+.travel-journal {
+  margin-block: 1rem;
+  border-inline-start: .3rem solid #577761;
+}
+.travel-journal h2 { margin-top: 0; }
+.travel-journal-goal { font-weight: 700; }
+.travel-journal [aria-pressed=true] {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  font-weight: 700;
+}
+.travel-journal button { min-height: 44px; max-width: 100%; }
