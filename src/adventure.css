@@ -331,7 +331,16 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
   border-inline-start: .3rem solid #577761;
 }
 .travel-journal h2 { margin-top: 0; }
-.travel-journal-goal { font-weight: 700; }
+.travel-journal-goal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .6em;
+  margin-block-end: 0;
+  font-weight: 700;
+}
+.travel-journal-goal > :first-child { min-width: 0; text-wrap: balance; }
+.travel-journal-count { white-space: nowrap; }
+.travel-journal-local { margin-block-start: .25rem; }
 .travel-journal [aria-pressed=true] {
   outline: 2px solid currentColor;
   outline-offset: -4px;

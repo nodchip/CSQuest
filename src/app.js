@@ -2318,10 +2318,11 @@ function travelJournal(region,entry,readyQuests){
  const journal=document.createElement('section');
  journal.className='panel travel-journal';
  journal.setAttribute('aria-labelledby','travel-journal-title');
- journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p class="travel-journal-goal" role="status"></p><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite"></p><button type="button" class="primary travel-journal-next"></button>';
+ journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p>旅の目標と、次にできることを確認できます。</p><div role="status"><p class="travel-journal-goal"><span></span><span class="travel-journal-count" hidden></span></p><p class="travel-journal-local" hidden></p></div><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite"></p><button type="button" class="primary travel-journal-next"></button>';
  const reachable=availableTravelPlaces(state),place=travelPlaces.find(item=>item.id===region);
  const companions=adventureCompanions(state),names={nono:'ノノ',kaede:'カエデ'};
- const goal=journal.querySelector('.travel-journal-goal'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
+ const [goal,count]=journal.querySelector('.travel-journal-goal').children;
+ const local=journal.querySelector('.travel-journal-local'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
  const options=journal.querySelector('[role="group"]');
  for(const id of companions){
   const option=document.createElement('button');
@@ -2334,9 +2335,18 @@ function travelJournal(region,entry,readyQuests){
   const companion=state.travelCompanion??companions.at(-1);
   const plan=adventurePlan(state,region,reachable,readyQuests,companion);
   for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
-  const progress=plan.total?`（${plan.count} / ${plan.total}${plan.unit}）`:'';
-  const local=plan.localProgress===2?'。この土地では仲間の協力を得ました':plan.localProgress!==undefined?`。この土地の手伝い ${plan.localProgress} / 2件`:'';
-  goal.textContent=`${plan.goal}${progress}${local}`;
+  goal.textContent=plan.goal;
+  count.hidden=plan.total===undefined;
+  count.textContent=count.hidden?'':`${plan.count} / ${plan.total}${plan.unit}`;
+  local.hidden=plan.localProgress===undefined;
+  if(plan.localProgress===2){
+   local.textContent='この土地では仲間の協力を得ました';
+  }else if(!local.hidden){
+   const localCount=document.createElement('span');
+   localCount.className='travel-journal-count';
+   localCount.textContent=`${plan.localProgress} / 2件`;
+   local.replaceChildren('この土地の手伝い ',localCount);
+  }
   advice.textContent=`${names[companion]}「${plan.advice}」`;
   if(plan.quest){
    action.textContent=`「${questCatalogTitle(plan.quest)}」を開く`;
@@ -2411,7 +2421,7 @@ function quest(){
   if(dialog){app.querySelector('#open-result').onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>{dialog.close();app.querySelector('#open-result').focus();};app.querySelector('#return').onclick=()=>{dialog.close();show('opening-done');};dialog.addEventListener('close',()=>{if(app.contains(dialog))app.querySelector('#open-result')?.focus();});}
 }
 function openingDone(){
-  app.innerHTML=`<section class="scene"><h1>工房に灯りが戻りました</h1><img src="./data/art/result-opening.png" alt="工房で、ノノから灯りのかけらを受け取るリラ">${dialogue('lira','ありがとう！ 灯りが戻って、また工房で仕事ができるわ。')}${dialogue('nono','一緒に道を歩くの、楽しかった！ ほかの道も歩いてみたいな。また一緒に行こうよ！')}${warning()}<button id="back" class="primary">工房へ戻る</button></section>`;
+  app.innerHTML=`<section class="scene"><h1>工房に灯りが戻りました</h1><img src="./data/art/result-opening.png" alt="工房で、ノノから灯りのかけらを受け取るリラ">${dialogue('lira','ありがとう！ 灯りが戻って、また工房で仕事ができるわ。')}${dialogue('nono','一緒に道を歩くの、楽しかった！ ほかの道も歩いてみたいな。また一緒に行こうよ！')}${dialogue('lira','これ、旅に持っていって。次に何を手伝うか迷ったら、この手帳を開いてね。')}${warning()}<button id="back" class="primary">工房へ戻る</button></section>`;
   app.querySelector('#back').onclick=()=>show('choices');
 }
 function choices(){
