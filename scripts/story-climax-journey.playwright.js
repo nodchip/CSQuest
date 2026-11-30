@@ -5,7 +5,8 @@ async page=>{
  try{
   await p.goto(new URL('./',page.url()).href);
   const dismiss=async()=>{for(let i=0;i<8;i++){if(await p.locator('#story-conversation-next').count())await p.locator('#story-conversation-next').click();else if(await p.locator('#unlock-continue').count())await p.locator('#unlock-continue').click();else break;}};
-  const click=async s=>{await dismiss();await p.locator(s).click({timeout:10000});};
+  const waitForLesson=()=>p.locator('#lesson-load-status').waitFor({state:'detached',timeout:15000});
+  const click=async s=>{await dismiss();await p.locator(s).click({timeout:10000});await waitForLesson();};
   const actions=async (attr,values)=>{for(const x of values)await click(`[${attr}="${x}"]`);};
   const choose=async(region,id,selector)=>{
    await dismiss();
@@ -25,7 +26,7 @@ async page=>{
    const pagination=p.getByRole('navigation',{name:'依頼の種類のページ'});
    for(;;){
     const choice=p.getByRole('button',{name:new RegExp(group)});
-    if(await choice.count()){await choice.click();await p.locator('.windmill-quest-menu strong').getByText(title,{exact:true}).click();return;}
+    if(await choice.count()){await choice.click();await p.locator('.windmill-quest-menu strong').getByText(title,{exact:true}).click();await waitForLesson();return;}
     const next=pagination.getByRole('button',{name:'次の種類 →'});
     if(!await next.count())throw Error(`分類が表示されません: ${region} ${group}`);
     const currentPage=await pagination.locator('span').innerText();

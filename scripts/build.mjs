@@ -1,10 +1,13 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
+import {relative} from 'node:path';
+import {newEntrances} from '../src/new-entrances.js';
+import {lessonBundles} from './lesson-bundles.mjs';
 
 const out='dist';
 await mkdir(out,{recursive:true});
-for(const path of ['workshop.js','workshop-preview.html','src/workshop-preview.js','src/workshop-preview.css']){
+for(const path of ['app.js','workshop.js','workshop-preview.html','src/workshop-preview.js','src/workshop-preview.css']){
   await rm(`${out}/${path}`,{force:true});
 }
 // The in-game sources and audit documents also refer to individual modules.
@@ -16,21 +19,50 @@ for(const file of await readdir(`${out}/data/art`,{withFileTypes:true})){
   if(file.isFile()&&!sourceArt.has(file.name))await rm(`${out}/data/art/${file.name}`,{force:true});
 }
 
-const result=await build({
-  entryPoints:['src/app.js'],
+const {entries,plugin}=lessonBundles(await readFile('src/app.js','utf8'),await readFile('src/new-entrances.js','utf8'),newEntrances);
+const {metafile}=await build({
+  entryPoints:[{in:'src/app.js',out:'app'},...entries],
+  outdir:out,
   bundle:true,
   format:'esm',
+  splitting:true,
+  entryNames:'[dir]/[name]-[hash]',
+  chunkNames:'chunks/[name]-[hash]',
   platform:'browser',
-  write:false,
+  metafile:true,
+  plugins:[plugin],
   charset:'utf8',
   minify:true,
   keepNames:true,
   logLevel:'warning',
 });
-const bundle=result.outputFiles[0].contents;
+const outputs=Object.entries(metafile.outputs);
+const appEntry=outputs.find(([,meta])=>meta.entryPoint==='src/app.js')?.[0];
+const outputName=file=>relative(out,file).replaceAll('\\','/');
+const lessonFiles=Object.fromEntries(outputs.filter(([,meta])=>meta.entryPoint?.startsWith('lesson:')||meta.entryPoint?.startsWith('view:'))
+  .map(([file,meta])=>[meta.entryPoint.replace(/^lesson:/,''),outputName(file)]));
+if(!appEntry||Object.keys(lessonFiles).length!==entries.length)throw new Error('Incomplete lesson build');
+await writeFile(`${out}/lesson-modules.json`,JSON.stringify(lessonFiles));
+
+const currentOutputs=new Set(outputs.map(([file])=>outputName(file)));
+for(const dir of ['','chunks/','lessons/','views/']){
+  for(const file of await readdir(`${out}/${dir}`,{withFileTypes:true})){
+    if(file.isFile()&&(dir?file.name.endsWith('.js'):/^app-[A-Z0-9]+\.js$/.test(file.name))&&!currentOutputs.has(dir+file.name)){
+      await rm(`${out}/${dir}${file.name}`,{force:true});
+    }
+  }
+}
+
+const initial=new Set();
+function includeStatic(file){
+  if(initial.has(file))return;
+  initial.add(file);
+  for(const link of metafile.outputs[file].imports)if(!link.external&&link.kind==='import-statement')includeStatic(link.path);
+}
+includeStatic(appEntry);
+const initialBytes=[...initial].reduce((sum,file)=>sum+metafile.outputs[file].bytes,0);
 const version=content=>createHash('sha256').update(content).digest('hex').slice(0,16);
-const scriptUrl=`./app.js?v=${version(bundle)}`;
-await writeFile(`${out}/app.js`,bundle);
+const scriptUrl=`./${outputName(appEntry)}`;
 
 const cssUrl=`style.css?v=${version(await readFile('style.css'))}`;
 const adventureCssUrl=`./src/adventure.css?v=${version(await readFile('src/adventure.css'))}`;
@@ -41,4 +73,5 @@ for(const name of ['index.html','sources.html','debug-gathering.html']){
     .replace('href="./src/adventure.css"',`href="${adventureCssUrl}"`);
   await writeFile(`${out}/${name}`,html);
 }
-console.log(`Built ${scriptUrl} (${bundle.byteLength} bytes) and stylesheets`);
+const views=Object.keys(lessonFiles).filter(key=>key.startsWith('view:')).length;
+console.log(`Built ${scriptUrl}; ${initialBytes} initial JS bytes across ${initial.size} files, ${entries.length-views} on-demand lessons and ${views} on-demand views`);

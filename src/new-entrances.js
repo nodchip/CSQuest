@@ -15517,6 +15517,7 @@ export const newEntrances={
   ]},
 };
 export const newEntranceIds=Object.keys(newEntrances);
+export async function loadNewEntrance(id){return {quest:newEntrances[id],operationTrials:{}};}
 export function checkNewEntrance(id,index,selection){
  const scenario=newEntrances[id]?.scenarios[index];
  if(!scenario||!Array.isArray(selection)||new Set(selection).size!==selection.length)return false;

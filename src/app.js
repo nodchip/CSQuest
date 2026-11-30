@@ -1,4 +1,5 @@
 import {artworkSize} from './artwork-dimensions.js';
+import {loadAdventureView} from './load-lesson-package.js';
 import {communicateAiLimitsAndSafeguards} from "./workshop-show-the-public-what-a-notice-assistant-can-do-and-where-to-challenge-it.js";
 import {assignAiProfessionalDuties} from "./workshop-assign-professional-duties-to-prompt-authors-and-developers-of-a-notice-helper.js";
 import {auditAiAssistedReporting} from "./workshop-trace-an-assisted-news-draft-to-evidence-and-assign-editorial-accountability.js";
@@ -1465,7 +1466,7 @@ import {runBoundedCompare,runBoundedMark,runBoundedRewrite,runBoundedSearch} fro
 import {runMirrorCompare,runMirrorPairs,runMirrorSplit,runMirrorStart} from './archive-mirror-rules.js';
 import {runBridgeCompare,runBridgeEntry,runBridgeLoop,runBridgeShortcut} from './archive-state-elimination.js';
 import {runNestBound,runNestGrammar,runNestRules,runNestTrace} from './archive-nested-work.js';
-import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts} from './new-entrances.js?v=quest-endings1';
+import {newEntrances,newEntranceIds,checkNewEntrance,validNewEntranceDrafts,loadNewEntrance} from './new-entrances.js?v=quest-endings1';
 import {runStopWaitTrials} from './stop-wait-trial.js';
 import {fourRegions,fourRegionIds,fourQuests,fourQuestIds,fourResults,festivalReady,festivalProgress,validFourDrafts,validFourSelections,checkFourAnswer} from './four-regions.js?v=quest-endings1';
 import {gardenBasics,gardenAdvanced,gardenAdvancedIds,gardenAdvancedReady} from './endgame-garden.js';
@@ -1681,7 +1682,7 @@ if(debugGathering){
 }
 let state=null,saveProtected=false,settingsProtected=false,settings={size:'normal',contrast:'normal',motion:'on'},lastSaved=null,saveConflict=false;
 const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','river','city','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
-let statisticsPick=null,requirementsPick=null;
+const labSelection={statistics:null,requirements:null};
 let error='';
 try{
   const raw=localStorage.getItem(saveKey);
@@ -3923,7 +3924,7 @@ function fourRegion(region){
   const ready=['observatory-probability-weather','observatory-probability-draws'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>観測の札を調べる依頼</h2><p>セナと一緒に、確かさの模型を札で調べましょう。</p><div class="actions"><button id="probability-weather">空模様の札を分ける${state.completed.includes('observatory-probability-weather')?'（達成済み）':''}</button><button id="probability-draws">二枚の札で灯りを用意${state.completed.includes('observatory-probability-draws')?'（達成済み）':''}</button>${ready?`<button id="probability-reports">雲の知らせを読み直す${state.completed.includes('observatory-probability-reports')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つのお手伝いを終えると、雲の知らせを調べる相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['weather','draws','reports'])section.querySelector(`#probability-${kind}`)?.addEventListener('click',()=>{const key={weather:'probabilityWeatherHistory',draws:'probabilityDrawsHistory',reports:'probabilityReportsHistory'}[kind];state[key]??=[];show(`observatory-probability-${kind}`);});
  }
  if(region==='observatory'&&state.storyClimaxComplete&&festivalReady(state.completed)){
-  const ready=['observatory-statistics-frequency','observatory-statistics-center'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>観測記録を整理する依頼</h2><p>セナと一緒に、数日間の記録を比べましょう。</p><div class="actions"><button id="statistics-frequency">観測の札を並べる${state.completed.includes('observatory-statistics-frequency')?'（達成済み）':''}</button><button id="statistics-center">いつもの観測数を調べる${state.completed.includes('observatory-statistics-center')?'（達成済み）':''}</button>${ready?`<button id="statistics-spread">記録の広がりを比べる${state.completed.includes('observatory-statistics-spread')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つのお手伝いを終えると、記録を比べる相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['frequency','center','spread'])section.querySelector(`#statistics-${kind}`)?.addEventListener('click',()=>{const key={frequency:'statsFrequencyHistory',center:'statsCenterHistory',spread:'statsSpreadHistory'}[kind];state[key]??=[];statisticsPick=null;show(`observatory-statistics-${kind}`);});
+  const ready=['observatory-statistics-frequency','observatory-statistics-center'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>観測記録を整理する依頼</h2><p>セナと一緒に、数日間の記録を比べましょう。</p><div class="actions"><button id="statistics-frequency">観測の札を並べる${state.completed.includes('observatory-statistics-frequency')?'（達成済み）':''}</button><button id="statistics-center">いつもの観測数を調べる${state.completed.includes('observatory-statistics-center')?'（達成済み）':''}</button>${ready?`<button id="statistics-spread">記録の広がりを比べる${state.completed.includes('observatory-statistics-spread')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つのお手伝いを終えると、記録を比べる相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['frequency','center','spread'])section.querySelector(`#statistics-${kind}`)?.addEventListener('click',()=>{const key={frequency:'statsFrequencyHistory',center:'statsCenterHistory',spread:'statsSpreadHistory'}[kind];state[key]??=[];labSelection.statistics=null;show(`observatory-statistics-${kind}`);});
  }
  if(region==='observatory'&&state.storyClimaxComplete&&festivalReady(state.completed)&&['observatory-statistics-frequency','observatory-statistics-center','observatory-statistics-spread'].filter(id=>state.completed.includes(id)).length>=2){
   const ready=['observatory-variance-deviation','observatory-variance-variance'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>観測のばらつきを調べる依頼</h2><p>記録の平均からの距離を、セナと一緒に調べましょう。</p><div class="actions"><button id="variance-deviation">平均との差を並べる${state.completed.includes('observatory-variance-deviation')?'（達成済み）':''}</button><button id="variance-variance">ばらつきの大きさを求める${state.completed.includes('observatory-variance-variance')?'（達成済み）':''}</button>${ready?`<button id="variance-compare">二組の記録を比べる${state.completed.includes('observatory-variance-compare')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つの依頼を終えると、記録を比べる相談が届きます。</p>'}`;
@@ -3950,7 +3951,7 @@ function fourRegion(region){
   const section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>旅人の記録を守る依頼</h2><p>薬草の受け渡しに必要な記録と、名前を伏せた記録の扱いを考えましょう。</p><div class="actions"><button id="privacy-collection">薬草の受取帳を整える${state.completed.includes('guide-privacy-collection')?'（達成済み）':''}</button><button id="privacy-identity">番号の札を確かめる${state.completed.includes('guide-privacy-identity')?'（達成済み）':''}</button>${['guide-privacy-collection','guide-privacy-identity'].every(id=>state.completed.includes(id))?`<button id="privacy-safeguards">受取帳の公開を考える${state.completed.includes('guide-privacy-safeguards')?'（達成済み）':''}</button>`:''}</div>${['guide-privacy-collection','guide-privacy-identity'].every(id=>state.completed.includes(id))?'':'<p>二つのお手伝いを終えると、受取帳の公開について相談が届きます。</p>'}`;app.querySelector('h2').before(section);section.querySelector('#privacy-safeguards')?.addEventListener('click',()=>{state.privacySafeguardsHistory??=[];show('guide-privacy-safeguards');});section.querySelector('#privacy-collection').onclick=()=>{state.privacyCollectionHistory??=[];show('guide-privacy-collection');};section.querySelector('#privacy-identity').onclick=()=>{state.privacyIdentityHistory??=[];show('guide-privacy-identity');};
  }
  if(region==='guide'&&state.storyClimaxComplete&&festivalReady(state.completed)){
-  const ready=['guide-requirements-interview','guide-requirements-story'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>掲示板の相談</h2><p>マルタと旅人の声を聞き、掲示板の約束を考えましょう。</p><div class="actions"><button id="requirements-interview">旅人の話を集める${state.completed.includes('guide-requirements-interview')?'（達成済み）':''}</button><button id="requirements-story">伝わる約束にする${state.completed.includes('guide-requirements-story')?'（達成済み）':''}</button>${ready?`<button id="requirements-agreement">食い違いをたずねる${state.completed.includes('guide-requirements-agreement')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つのお手伝いを終えると、掲示板について新しい相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['interview','story','agreement'])section.querySelector(`#requirements-${kind}`)?.addEventListener('click',()=>{const key={interview:'requirementsInterviewHistory',story:'requirementsStoryHistory',agreement:'requirementsAgreementHistory'}[kind];state[key]??=[];requirementsPick=null;show(`guide-requirements-${kind}`);});
+  const ready=['guide-requirements-interview','guide-requirements-story'].every(id=>state.completed.includes(id)),section=document.createElement('section');section.className='panel';section.innerHTML=`<h2>掲示板の相談</h2><p>マルタと旅人の声を聞き、掲示板の約束を考えましょう。</p><div class="actions"><button id="requirements-interview">旅人の話を集める${state.completed.includes('guide-requirements-interview')?'（達成済み）':''}</button><button id="requirements-story">伝わる約束にする${state.completed.includes('guide-requirements-story')?'（達成済み）':''}</button>${ready?`<button id="requirements-agreement">食い違いをたずねる${state.completed.includes('guide-requirements-agreement')?'（達成済み）':''}</button>`:''}</div>${ready?'':'<p>二つのお手伝いを終えると、掲示板について新しい相談が届きます。</p>'}`;app.querySelector('h2').before(section);for(const kind of ['interview','story','agreement'])section.querySelector(`#requirements-${kind}`)?.addEventListener('click',()=>{const key={interview:'requirementsInterviewHistory',story:'requirementsStoryHistory',agreement:'requirementsAgreementHistory'}[kind];state[key]??=[];labSelection.requirements=null;show(`guide-requirements-${kind}`);});
  }
  bindNewButtons();app.querySelectorAll('[data-four-quest]').forEach(b=>b.onclick=()=>{state.fourActive=b.dataset.fourQuest;state.fourDrafts??={};state.fourSelections??={};state.fourDrafts[state.fourActive]??=[];state.fourSelections[state.fourActive]??=[];show('four-quest');});
  app.querySelector('#travel').onclick=()=>show('travel');
@@ -5729,7 +5730,7 @@ function requirementsLab(kind){
  let body='',intro='',progress='';
  if(kind==='interview'){
   intro='旅人の発言は、まだ全員で合意した約束ではありません。この依頼では主な観点として、掲示板で「できること」、使うときに満たしたい「条件」、意味や基準を聞き直したい「まだ確かめたいこと」に分けます。文字の拡大やキーボード操作は複数の観点に関わり得ます。２秒という数値がある希望も、実際の測定には開始時点や通信状態などの確認が必要です。';progress=p.done?'６ / ６':`${Object.keys(p.placed).length} / ６`;
-  body=p.done?'<p>曖昧な言葉は基準をたずね、発言をそのまま合意済みの仕様とはしません。</p>':`<h3>発言札を分ける</h3><p>札を選び、分けたい棚を押します。あとから置き直せます。</p><div class="actions">${interviewCards.map(c=>`<button data-requirements-pick="${c.id}" aria-pressed="${requirementsPick===c.id}">${c.text}（${p.placed[c.id]?labels[p.placed[c.id]]:'未分類'}）</button>`).join('')}</div><p>選択：${interviewCards.find(c=>c.id===requirementsPick)?.text??'まだありません'}</p><div class="actions">${['question','function','condition'].map(x=>`<button data-requirements-place="${x}">${labels[x]}の棚</button>`).join('')}</div>`;
+  body=p.done?'<p>曖昧な言葉は基準をたずね、発言をそのまま合意済みの仕様とはしません。</p>':`<h3>発言札を分ける</h3><p>札を選び、分けたい棚を押します。あとから置き直せます。</p><div class="actions">${interviewCards.map(c=>`<button data-requirements-pick="${c.id}" aria-pressed="${labSelection.requirements===c.id}">${c.text}（${p.placed[c.id]?labels[p.placed[c.id]]:'未分類'}）</button>`).join('')}</div><p>選択：${interviewCards.find(c=>c.id===labSelection.requirements)?.text??'まだありません'}</p><div class="actions">${['question','function','condition'].map(x=>`<button data-requirements-place="${x}">${labels[x]}の棚</button>`).join('')}</div>`;
  }else if(kind==='story'){
   intro='話した人の立場・したいこと・理由を合わせた短い文章を利用者物語と呼びます。本人の話から選び、想像した理由を本人の希望と決めつけないようにしましょう。';progress=`${p.scene} / ${stories.length}`;const task=stories[p.scene];
   const field=(name,label,value)=>`<h4>${label}</h4><div class="actions">${task.options[name].map((v,i)=>`<button data-requirements-action="${name}:${i}" aria-pressed="${value===v}">${v}</button>`).join('')}</div>`;
@@ -5741,8 +5742,8 @@ function requirementsLab(kind){
   else{const task=requirementsAccessCases[p.scene-1];body=`<h3>合意した約束を試す：${p.scene} / ${requirementsAccessCases.length}</h3><p>時刻表は誰でも見られ、予約は本人だけが見られます。</p><p>${task.viewer}は「${task.record}」を見られますか？</p><div class="actions"><button data-requirements-action="choose:deny" aria-pressed="${p.choice===false}">見られない</button><button data-requirements-action="choose:allow" aria-pressed="${p.choice===true}">見られる</button></div>`;}
  }
  app.innerHTML=`<h1>${title}</h1>${dialogue('marta','旅人に使いやすい掲示板を作りたいの。一緒に話を聞いてくれる？')}<section class="panel"><h2>目標：${kind==='interview'?'６つの発言を整理する':kind==='story'?'二人の話を組み立てる':'質問して合意を試す'}</h2><p>${kind==='interview'?'配置済み':'進み具合'}：${progress}${kind==='interview'&&!p.done?'（内容は「確かめる」で確認）':''}</p><p>${intro}</p>${body}<p id="requirements-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':'操作してから確かめましょう。'}</p>${p.done?'<button id="requirements-restart">もう一度試す</button>':`<p><button id="requirements-check" class="primary">${kind==='agreement'&&p.scene===0?'答えを聞いて約束を確かめる':'確かめる'}</button></p>`}${warning()}<p><button id="requirements-back">${fourRegions.guide.name}へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="requirements-success"><h2 id="requirements-success">依頼達成<span class="success-detail">${title}</span></h2>${dialogue('marta','旅人の声を大切に考えてくれて、ありがとう！')}<button id="requirements-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],v=replayRequirements(kind,next);if(!v){const status=app.querySelector('#requirements-status');status.textContent=kind==='interview'?'できること、使う条件、具体的な基準を聞きたい発言を比べましょう。':kind==='story'?'本人の話した立場・したいこと・理由を確かめましょう。':p.scene===0?'どんな情報か、だれが見られるかの両方をたずねましょう。':'時刻表と本人の予約について、合意した約束を確かめましょう。';status.focus();return;}state[key]=next;requirementsPick=null;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();requirementsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else if(action==='check'){const status=app.querySelector('#requirements-status');status.textContent=kind==='agreement'&&v.scene===1?'二つの質問の答えを聞きました。約束を試しましょう。':'確かめました。次の場面に進みましょう。';status.focus();}else if(action.startsWith('question:')){const status=app.querySelector('#requirements-status');status.textContent=action==='question:records'?'時刻表と、一人ずつの予約があります。':'時刻表は誰でも、予約は本人だけが見られます。';status.focus({preventScroll:true});}else{const focus=[...app.querySelectorAll('[data-requirements-action]')].find(b=>b.dataset.requirementsAction===action);focus?.focus({preventScroll:true});}};
- app.querySelectorAll('[data-requirements-pick]').forEach(b=>b.onclick=()=>{requirementsPick=b.dataset.requirementsPick;requirementsLab(kind);app.querySelector(`[data-requirements-pick="${requirementsPick}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-place]').forEach(b=>b.onclick=()=>{if(requirementsPick===null){const status=app.querySelector('#requirements-status');status.textContent='先に発言札を選びましょう。';status.focus();return;}act(`place:${requirementsPick}:${b.dataset.requirementsPlace}`);app.querySelector(`[data-requirements-place="${b.dataset.requirementsPlace}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-action]').forEach(b=>b.onclick=()=>act(b.dataset.requirementsAction));app.querySelector('#requirements-check')?.addEventListener('click',()=>act('check'));app.querySelector('#requirements-restart')?.addEventListener('click',()=>{state[key]=[];requirementsPick=null;persist();requirementsLab(kind);app.querySelector('#requirements-status').focus();});app.querySelector('#requirements-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#requirements-back').onclick=()=>{requirementsPick=null;show('guide');};
+ const act=action=>{const next=[...history,action],v=replayRequirements(kind,next);if(!v){const status=app.querySelector('#requirements-status');status.textContent=kind==='interview'?'できること、使う条件、具体的な基準を聞きたい発言を比べましょう。':kind==='story'?'本人の話した立場・したいこと・理由を確かめましょう。':p.scene===0?'どんな情報か、だれが見られるかの両方をたずねましょう。':'時刻表と本人の予約について、合意した約束を確かめましょう。';status.focus();return;}state[key]=next;labSelection.requirements=null;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();requirementsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else if(action==='check'){const status=app.querySelector('#requirements-status');status.textContent=kind==='agreement'&&v.scene===1?'二つの質問の答えを聞きました。約束を試しましょう。':'確かめました。次の場面に進みましょう。';status.focus();}else if(action.startsWith('question:')){const status=app.querySelector('#requirements-status');status.textContent=action==='question:records'?'時刻表と、一人ずつの予約があります。':'時刻表は誰でも、予約は本人だけが見られます。';status.focus({preventScroll:true});}else{const focus=[...app.querySelectorAll('[data-requirements-action]')].find(b=>b.dataset.requirementsAction===action);focus?.focus({preventScroll:true});}};
+ app.querySelectorAll('[data-requirements-pick]').forEach(b=>b.onclick=()=>{labSelection.requirements=b.dataset.requirementsPick;requirementsLab(kind);app.querySelector(`[data-requirements-pick="${labSelection.requirements}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-place]').forEach(b=>b.onclick=()=>{if(labSelection.requirements===null){const status=app.querySelector('#requirements-status');status.textContent='先に発言札を選びましょう。';status.focus();return;}act(`place:${labSelection.requirements}:${b.dataset.requirementsPlace}`);app.querySelector(`[data-requirements-place="${b.dataset.requirementsPlace}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-requirements-action]').forEach(b=>b.onclick=()=>act(b.dataset.requirementsAction));app.querySelector('#requirements-check')?.addEventListener('click',()=>act('check'));app.querySelector('#requirements-restart')?.addEventListener('click',()=>{state[key]=[];labSelection.requirements=null;persist();requirementsLab(kind);app.querySelector('#requirements-status').focus();});app.querySelector('#requirements-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#requirements-back').onclick=()=>{labSelection.requirements=null;show('guide');};
 }
 function varianceLab(kind){
  const key={deviation:'varianceDeviationHistory',variance:'varianceVarianceHistory',compare:'varianceCompareHistory'}[kind],id=`observatory-variance-${kind}`,title={deviation:'平均との差を並べる',variance:'ばらつきの大きさを求める',compare:'二組の記録を比べる'}[kind],history=state[key]??[],p=replayVariance(kind,history),cases=varianceCases[kind],c=cases[p.scene];
@@ -5776,11 +5777,11 @@ function statisticsLab(kind){
   body=`<h3>記録${p.scene+1}：小さい順に札を並べる</h3><p>日ごとの札を小さい順に押します。同じ値でも別の日の札です。</p><p>並べた札：${p.ordered.length?p.ordered.map(i=>records[i]).join('、'):'まだありません'}</p><div class="actions">${records.map((v,i)=>`<button data-statistics-action="pick:${i}" ${p.ordered.includes(i)?'disabled':''}>${i+1}日目：${v}</button>`).join('')}</div><p><button data-statistics-action="undo" ${p.ordered.length?'':'disabled'}>最後の札を戻す</button></p>`;
  }else{
   const values=[...new Set(cases.flat())].sort((a,b)=>a-b),count=v=>Object.values(p.placed).filter(n=>n===v).length;
-  body=`<h3>記録${p.scene+1}：札を棚へ分ける</h3><p>一日分の札を選び、同じ数の棚を押します。置き直すときも札を選べます。</p><div class="actions">${records.map((v,i)=>`<button data-statistics-pick="${i}" aria-pressed="${statisticsPick===i}">${i+1}日目：${v}（${p.placed[i]===undefined?'未分類':`${p.placed[i]}の棚`}）</button>`).join('')}</div><p>選択：${statisticsPick===null?'まだありません':`${statisticsPick+1}日目`}</p><div class="actions">${values.map(v=>`<button data-statistics-shelf="${v}">${v}の棚</button>`).join('')}</div><h4>棚にある札の数</h4><ul>${values.map(v=>`<li>${v}：${count(v)}日 ${'■'.repeat(count(v))}</li>`).join('')}</ul>`;
+  body=`<h3>記録${p.scene+1}：札を棚へ分ける</h3><p>一日分の札を選び、同じ数の棚を押します。置き直すときも札を選べます。</p><div class="actions">${records.map((v,i)=>`<button data-statistics-pick="${i}" aria-pressed="${labSelection.statistics===i}">${i+1}日目：${v}（${p.placed[i]===undefined?'未分類':`${p.placed[i]}の棚`}）</button>`).join('')}</div><p>選択：${labSelection.statistics===null?'まだありません':`${labSelection.statistics+1}日目`}</p><div class="actions">${values.map(v=>`<button data-statistics-shelf="${v}">${v}の棚</button>`).join('')}</div><h4>棚にある札の数</h4><ul>${values.map(v=>`<li>${v}：${count(v)}日 ${'■'.repeat(count(v))}</li>`).join('')}</ul>`;
  }
  app.innerHTML=`<h1>${title}</h1>${dialogue('sena','観測した記録を整理したいの。一緒に調べてくれる？')}<section class="panel"><h2>目標：二つの記録を調べる</h2><p>進み具合：${p.scene} / 2</p><p>${intro}</p>${body}${records?`<p id="statistics-status" role="status" tabindex="-1">操作してから確かめましょう。</p><p><button id="statistics-check" class="primary">確かめる</button></p><p>${textResults}</p>`:''}${warning()}<p><button id="statistics-back">${fourRegions.observatory.name}へ戻る</button></p></section>${p.done?`<dialog id="success-dialog" class="story-success" aria-labelledby="statistics-success"><h2 id="statistics-success">依頼達成<span class="success-detail">${title}</span></h2>${dialogue('sena','記録を一緒に調べてくれてありがとう！')}<button id="statistics-finish" class="primary">結果を見る</button></dialog>`:''}`;
- const act=action=>{const next=[...history,action],v=replayStatistics(kind,next);if(!v){const status=app.querySelector('#statistics-status');status.textContent=p.phase==='answer'?kind==='center'?'合計を日数で割った平均と、並べた中央の値を確かめましょう。':'最大の値から最小の値を引いてみましょう。':kind==='center'?'すべての札を小さい順に並べましょう。':'一日ごとの数と置いた棚を比べましょう。';status.focus();return;}state[key]=next;statisticsPick=null;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();statisticsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else if(action==='check'){const status=app.querySelector('#statistics-status');status.textContent=v.phase==='answer'?'整理できました。数を選びましょう。':'確かめました。次の記録に進みましょう。';status.focus();}else{const focus=[...app.querySelectorAll('[data-statistics-action]')].find(b=>b.dataset.statisticsAction===action);focus?.focus({preventScroll:true});}};
- app.querySelectorAll('[data-statistics-pick]').forEach(b=>b.onclick=()=>{statisticsPick=Number(b.dataset.statisticsPick);statisticsLab(kind);app.querySelector(`[data-statistics-pick="${statisticsPick}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-shelf]').forEach(b=>b.onclick=()=>{if(statisticsPick===null){const status=app.querySelector('#statistics-status');status.textContent='先に一日分の札を選びましょう。';status.focus();return;}act(`place:${statisticsPick}:${b.dataset.statisticsShelf}`);app.querySelector(`[data-statistics-shelf="${b.dataset.statisticsShelf}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-action]').forEach(b=>b.onclick=()=>act(b.dataset.statisticsAction));app.querySelector('#statistics-check')?.addEventListener('click',()=>act('check'));app.querySelector('#statistics-restart')?.addEventListener('click',()=>{state[key]=[];statisticsPick=null;persist();statisticsLab(kind);app.querySelector('#statistics-status').focus();});app.querySelector('#statistics-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#statistics-back').onclick=()=>{statisticsPick=null;show('observatory');};
+ const act=action=>{const next=[...history,action],v=replayStatistics(kind,next);if(!v){const status=app.querySelector('#statistics-status');status.textContent=p.phase==='answer'?kind==='center'?'合計を日数で割った平均と、並べた中央の値を確かめましょう。':'最大の値から最小の値を引いてみましょう。':kind==='center'?'すべての札を小さい順に並べましょう。':'一日ごとの数と置いた棚を比べましょう。';status.focus();return;}state[key]=next;labSelection.statistics=null;if(v.done&&!state.completed.includes(id))state.completed.push(id);persist();statisticsLab(kind);if(v.done)app.querySelector('#success-dialog').showModal();else if(action==='check'){const status=app.querySelector('#statistics-status');status.textContent=v.phase==='answer'?'整理できました。数を選びましょう。':'確かめました。次の記録に進みましょう。';status.focus();}else{const focus=[...app.querySelectorAll('[data-statistics-action]')].find(b=>b.dataset.statisticsAction===action);focus?.focus({preventScroll:true});}};
+ app.querySelectorAll('[data-statistics-pick]').forEach(b=>b.onclick=()=>{labSelection.statistics=Number(b.dataset.statisticsPick);statisticsLab(kind);app.querySelector(`[data-statistics-pick="${labSelection.statistics}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-shelf]').forEach(b=>b.onclick=()=>{if(labSelection.statistics===null){const status=app.querySelector('#statistics-status');status.textContent='先に一日分の札を選びましょう。';status.focus();return;}act(`place:${labSelection.statistics}:${b.dataset.statisticsShelf}`);app.querySelector(`[data-statistics-shelf="${b.dataset.statisticsShelf}"]`)?.focus({preventScroll:true});});app.querySelectorAll('[data-statistics-action]').forEach(b=>b.onclick=()=>act(b.dataset.statisticsAction));app.querySelector('#statistics-check')?.addEventListener('click',()=>act('check'));app.querySelector('#statistics-restart')?.addEventListener('click',()=>{state[key]=[];labSelection.statistics=null;persist();statisticsLab(kind);app.querySelector('#statistics-status').focus();});app.querySelector('#statistics-finish')?.addEventListener('click',()=>app.querySelector('#success-dialog').close());app.querySelector('#statistics-back').onclick=()=>{labSelection.statistics=null;show('observatory');};
 }
 function vectorLab(kind){
  const key={add:'vectorAddHistory',scale:'vectorScaleHistory',basis:'vectorBasisHistory'}[kind],id=`garden-vector-${kind}`,title={add:'灯りの矢印をつなぐ',scale:'同じ向きの道しるべ',basis:'灯り絵を運ぶ'}[kind],history=state[key]??[],p=replayVectors(kind,history),tasks=vectorCases[kind],task=tasks[p.scene],pair=v=>`(${v[0]}, ${v[1]})`;
@@ -6338,6 +6339,51 @@ function startNewQuest(id){
  state.newActive=id;state.newDrafts??={};state.newSelections??={};state.newDrafts[id]??=[];state.newSelections[id]??=[];show('new-quest');
 }
 function bindNewButtons(){app.querySelectorAll('[data-new-quest]').forEach(button=>button.onclick=()=>startNewQuest(button.dataset.newQuest));}
+
+const contentPackages=new Map(), contentRequests=new Map(), contentAttempts=new Map();
+function contentPackage(key,title,readPackage,backLabel,goBack,renderContent){
+ if(contentPackages.has(key))return contentPackages.get(key);
+ const save=state,place=save.place;
+ app.innerHTML=`<section class="scene"><h1>${title}</h1><p id="lesson-load-status" role="status">読み込んでいます……</p><div class="actions"><button type="button" id="lesson-load-retry" hidden>もう一度読み込む</button><button type="button" id="lesson-load-back">${backLabel}</button></div></section>`;
+ const notice=app.querySelector('#lesson-load-status'),retry=app.querySelector('#lesson-load-retry');
+ const stillHere=()=>state===save&&state.place===place&&notice.isConnected;
+ app.querySelector('#lesson-load-back').onclick=goBack;
+ function load(){
+  retry.hidden=true;
+  notice.textContent='読み込んでいます……';
+  let request=contentRequests.get(key);
+  if(!request){
+   const attempt=contentAttempts.get(key)??0;
+   contentAttempts.set(key,attempt+1);
+   request=readPackage(attempt).then(content=>{
+    contentPackages.set(key,content);
+    contentAttempts.delete(key);
+    return content;
+   }).finally(()=>contentRequests.delete(key));
+   contentRequests.set(key,request);
+  }
+  request.then(()=>{if(stillHere()){renderContent();focusNewView();}},()=>{
+   if(!stillHere())return;
+   notice.textContent='読み込めませんでした。通信を確認して、もう一度お試しください。';
+   retry.hidden=false;
+   retry.onclick=load;
+  });
+ }
+ load();
+ return null;
+}
+
+function lessonPackage(renderLesson){
+ const id=state.newActive,{title,region,resultTitle}=newEntrances[id];
+ const heading=state.place==='new-result'?(resultTitle??`${title}：達成`):title;
+ return contentPackage(id,heading,attempt=>loadNewEntrance(id,attempt),`${newRegionNames[region]}へ戻る`,()=>show(newRegionTargets[region]??region),renderLesson);
+}
+
+function renderDeferredView(name,args){
+ const content=contentPackage(`view:${name}`,'冒険の続き',attempt=>loadAdventureView(name,attempt),'工房へ戻る',()=>show('choices'),render);
+ return content?.[name](...args);
+}
+
 function newActivity(id,scenario,selected,index){
  if(id==='garden-nullspace-lights')return gateMatrixMarkup(scenario.operationTrial);
  if(scenario?.operationTrial==='hci-plan-count')return signPlanTallyMarkup();
@@ -11253,10 +11299,12 @@ const operationTrials={
 };
 
 function newQuest(){
- const id=state.newActive,q=newEntrances[id],draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
+ const content=lessonPackage(newQuest);
+ if(!content)return;
+ const id=state.newActive,q=content.quest,draft=state.newDrafts[id]??[],selected=state.newSelections[id]??[],done=draft.length===q.scenarios.length,scenario=q.scenarios[draft.length];
  const canTryRules=id==='tower-datagram-rules'&&(draft.length===1||draft.length===2);
  const canTryFunction=id==='workshop-functions'&&draft.length===1;
- const operationTrial=operationTrials[scenario?.operationTrial];
+ const operationTrial=content.operationTrials[scenario?.operationTrial]??operationTrials[scenario?.operationTrial];
  const reference=operationTrial?.reference;
  const trialName=canTryRules?'規則を試す':canTryFunction?'関数を試す':operationTrial?.label;
  const trialButton=canTryRules?'datagram-trial':canTryFunction?'workshop-function-trial':operationTrial?.button;
@@ -11337,7 +11385,9 @@ function newQuest(){
  if(done){const dialog=app.querySelector('#success-dialog'),open=app.querySelector('#open-result');dialog.addEventListener('close',()=>{if(open.isConnected)open.focus();});open.onclick=()=>dialog.showModal();app.querySelector('#review').onclick=()=>dialog.close();app.querySelector('#finish').onclick=()=>{dialog.close();show('new-result');};}
 }
 function newResult(){
-  const id=state.newActive,q=newEntrances[id];
+  const content=lessonPackage(newResult);
+  if(!content)return;
+  const id=state.newActive,q=content.quest;
   app.innerHTML=`<section class="scene"><h1>${q.resultTitle??`${q.title}：達成`}</h1>${questEndingImage(id,q.endingAlt)}${dialogue(q.person,'一緒に考えてくれてありがとう。')}${dialogue('nono','うれしいね！')}${warning()}<button id="new-back" class="primary">${newRegionNames[q.region]}へ戻る</button></section>`;
   app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
 }
