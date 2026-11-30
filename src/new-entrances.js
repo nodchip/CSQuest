@@ -9375,7 +9375,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("工房が待っている間、計算の依頼が届いたらどうしますか？",eventDrivenChannelWork.event.choices,[eventDrivenChannelWork.event.answer],"どの出来事で計算を始めるか決めます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event"},
    {...scenario("二つの計算が別々に終わりました。どうやって返しますか？",eventDrivenChannelWork.reply.choices,[eventDrivenChannelWork.reply.answer],"必要なのは、どの依頼に対する答えか分かることです。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply"},
-   {...scenario("チャネル、ソケット、遠隔呼出しをどんな条件で使いますか？",eventDrivenChannelWork.transport.choices,[eventDrivenChannelWork.transport.answer],"送り先、区切り、結果の戻り方を比べます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport"},
+   {...scenario("隣の係へ札を渡す筒、離れた作業場とつなぐ窓口、遠くの係に仕事ごと頼む伝令は、どんなときに使いますか？",eventDrivenChannelWork.transport.choices,[eventDrivenChannelWork.transport.answer],"送り先、区切り、結果の戻り方を比べます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-transport"},
   ]},
  'workshop-finish-the-running-total-one-round-at-a-time':{region:'workshop',title:"前の合計を使って次の計算に進む",resultTitle:"同時に計算して、四か所の累積和を求められました",goal:"前段階の値を使い、次の段階へ進む条件を選ぼう。",person:'lira',
   endingAlt:"複数人で札の累積を計算し、一段目の値がそろってから次の台に札を置いている。",
