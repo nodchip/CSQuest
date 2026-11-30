@@ -10694,7 +10694,7 @@ export const newEntrances={
   ]},
  'workshop-count-tagged-words-across-language-archives':{region:'workshop',title:"タグ付きの英語と日本語の資料を比べる",resultTitle:"言語資料の注釈を比べた",goal:"資料の正解欄を読み、英語と日本語で何を比べられるか見極めてください。",person:'lira',
   endingAlt:"文法や翻訳の資料を並べた書庫に二つの結果表が掛かる様子",
-  intro:"書庫の三つの班が、文法・翻訳・評判の調査を同じ条件で行えるように、外の研究者が公開した資料を選んでいます。",
+  intro:"文庫の三つの班は、巻物の言葉の並び、別の言葉への書き直し、品物の評判を調べます。別の書庫が公開した資料から、それぞれの班が同じ条件で調べられるものを選んでください。",
   lesson:"標準のコーパスを使うと、文・語・正解の数え方を共有でき、別の方法を同じ条件で試せます。品詞は語の文法的な役割、形態は時制や数などの情報で、注釈の種類や粒度は資料で変わります。",
   scenarios:[
    {...scenario("三つの班にどの資料を届けますか？",CorpusArchiveLibrary.sources.choices,[CorpusArchiveLibrary.sources.answer],"注釈が示す正解を見てください。"),operationTrial:"fpl-workshop-count-tagged-words-across-language-archives-sources"},
