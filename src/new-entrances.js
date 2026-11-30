@@ -6184,7 +6184,7 @@ export const newEntrances={
    {...scenario('初期化がxを書き、繰返しでもxを書きます。最初に条件を見る場合と、繰返しから戻る場合に、どの定義が届きますか？',workshopFlowRoundsTrials.reach.choices,[workshopFlowRoundsTrials.reach.answer],'初めに入る道と、反復の後で戻る道の両方を見ます。'),operationTrial:'fpl-workshop-flow-rounds-reach'},
    {...scenario('終了でxを使います。条件ではnを読みます。どの値を前の位置で保つ必要があり、初期化の前のxは必要ですか？',workshopFlowRoundsTrials.life.choices,[workshopFlowRoundsTrials.life.answer],'その値が次に読まれるか、読まれる前に上書きされるかを考えます。'),operationTrial:'fpl-workshop-flow-rounds-life'},
    {...scenario('最初の一巡のあとに、繰返しで作られた定義が戻ってきます。どの時点で解析を終えますか？',workshopFlowRoundsTrials.rounds.choices,[workshopFlowRoundsTrials.rounds.answer],'情報が追加されたら、次の場所でも変わる可能性があります。'),operationTrial:'fpl-workshop-flow-rounds-rounds'},
-   {...scenario('到達定義と生存変数では、知りたいことと情報を集める向きがどう違いますか？',workshopFlowRoundsTrials.direction.choices,[workshopFlowRoundsTrials.direction.answer],'先に書いた場所と、後で使う場所を分けます。'),operationTrial:'fpl-workshop-flow-rounds-direction'},
+   {...scenario("ある場所で箱を最後に書いた札を探す調査と、これから中身を読む箱を探す調査では、知りたいことと、指示書をたどる向きがどう違いますか？",workshopFlowRoundsTrials.direction.choices,[workshopFlowRoundsTrials.direction.answer],'先に書いた場所と、後で使う場所を分けます。'),operationTrial:'fpl-workshop-flow-rounds-direction'},
   ]},
  'workshop-possible-branches':{region:'workshop',title:'通れる道だけを調べて、規則を破る入力を探す',goal:'同じ許可の値を経路に残し、どこで条件を外れたか確かめよう。',person:'lira',
   endingAlt:'石の通路の分かれ目で旅人が閉じた戸を確かめ、リラと一緒にくぐれる道を選ぶ。',
