@@ -17,7 +17,7 @@ const variableNamed = (ast, name) => ast.body.flatMap(node => node.type === 'Var
 const coreViews = new Set([
   'title', 'world', 'introduction', 'quest', 'openingDone', 'choices', 'forestEncounter', 'forestQuest', 'forestDone',
   'encounter', 'journeyQuest', 'journeyDone', 'travel', 'storyRegionAt', 'storyConversation', 'travelUnlockScreen',
-  'finaleNotice', 'newQuest', 'newResult',
+  'finaleNotice', 'newQuest', 'newResult', 'renderDedicatedQuest', 'renderRegisteredQuest',
 ]);
 
 function deferredViews(functions) {
@@ -29,6 +29,8 @@ function deferredViews(functions) {
     for (const child of Object.values(node)) visit(child);
   }
   visit(functions.get('renderView'));
+  visit(functions.get('renderDedicatedQuest'));
+  visit(functions.get('renderRegisteredQuest'));
   return selected;
 }
 

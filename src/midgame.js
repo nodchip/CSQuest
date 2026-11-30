@@ -2,10 +2,10 @@ import {gate} from './circuit.js';
 import {estimateTasks} from './estimate-schedule.js';
 
 export const midQuests={
-  'archive-search':{region:'archive',title:'薬草の記録を探そう',short:'番号で記録を探す'},
-  'archive-filter':{region:'archive',title:'山への本を選ぼう',short:'届ける本を選ぶ'},
-  'windmill-lamp':{region:'windmill',title:'風車の安全灯を直そう',short:'安全灯を直す'},
-  'windmill-order':{region:'windmill',title:'橋の道具を準備しよう',short:'橋の準備を進める'},
+  'archive-search':{region:'archive',title:'薬草の記録を探そう',short:'番号で記録を探す',goal:'番号50の記録を見つける'},
+  'archive-filter':{region:'archive',title:'山への本を選ぼう',short:'届ける本を選ぶ',goal:'山へ届ける本だけを選ぶ'},
+  'windmill-lamp':{region:'windmill',title:'風車の安全灯を直そう',short:'安全灯を直す',goal:'橋が丈夫で、向こうから合図が来たときだけ灯る部品を選ぶ'},
+  'windmill-order':{region:'windmill',title:'橋の道具を準備しよう',short:'橋の準備を進める',goal:'橋を調べ、板と灯りの両方を用意してから取り付ける'},
 };
 export const midIds=Object.keys(midQuests);
 export const recordNumbers=[10,20,30,40,50,60,70];
