@@ -7873,7 +7873,7 @@ export const newEntrances={
   lesson:"プログラム内蔵方式では、命令をメモリに置き、CPUがPCの示す場所から読み取ります。数も命令もビット列で表せます。ビット列を数にするか命令にするかは、読み方と使う場所で決まります。",
   scenarios:[
    {...scenario("配線で指示する装置と、記憶から命令を読む装置にはどんな違いがありますか？",sameTilesAsNumberOrCommand.machines.choices,[sameTilesAsNumberOrCommand.machines.answer],"Manchester Babyがどこに手順を置いたか見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-machines"},
-   {...scenario("同じ4バイトを命令と数として読んだ結果を説明できますか？",sameTilesAsNumberOrCommand.read.choices,[sameTilesAsNumberOrCommand.read.answer],"命令として読む行と、符号なし整数として読む行を比べます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-read"},
+   {...scenario("同じ４バイトの印を、指示として読む場合と、数として読む場合では、どんな違いがありますか？",sameTilesAsNumberOrCommand.read.choices,[sameTilesAsNumberOrCommand.read.answer],"命令として読む行と、符号なし整数として読む行を比べます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-read"},
    {...scenario("三つの命令を実行すると、棚にどの値が保存されますか？",sameTilesAsNumberOrCommand.execute.choices,[sameTilesAsNumberOrCommand.execute.answer],"x5に置いた値をx6の計算で使います。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-execute"},
    {...scenario("命令を読む場所と数を読む場所を変えるときに、何を確かめますか？",sameTilesAsNumberOrCommand.boundary.choices,[sameTilesAsNumberOrCommand.boundary.answer],"値の並びだけでなく、許可や使う規則も見ます。"),operationTrial:"fpl-workshop-read-the-same-tiles-as-number-or-command-boundary"},
   ]},
