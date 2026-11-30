@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/曲線と曲面を、点を作る式と条件を調べる式で表した/});
+   const quest=p.locator('[data-board-quest="workshop-represent-the-same-curve-and-surface-with-parameters-or-an-equation"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

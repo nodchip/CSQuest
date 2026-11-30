@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/基準に対する仕事の増え方を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-compare-work-that-outgrows-or-falls-below-a-baseline"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

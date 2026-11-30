@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/支援が届く割合と、判定を見直す方法が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-check-who-can-receive-supplies-and-challenge-a-decision"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

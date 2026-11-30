@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/絵と文章の似た特徴を組み合わせた/});
+   const quest=p.locator('[data-board-quest="workshop-match-a-description-to-a-picture-without-using-a-fixed-image-label"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

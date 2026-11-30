@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/返答が人らしく見える条件と、その限界が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-check-the-messenger-when-words-and-pictures-disagree"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

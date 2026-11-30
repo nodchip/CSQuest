@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二人の見張りの報告を合わせて道を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-let-two-scouts-collect-different-facts-for-one-courier"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

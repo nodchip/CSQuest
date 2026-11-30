@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/実際の電力記録で時期と高い消費の予測を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-test-power-predictions-by-time-and-check-the-cost-of-missed-peaks"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

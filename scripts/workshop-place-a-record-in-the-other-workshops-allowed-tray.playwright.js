@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた工房の決められた場所に記録を置けました/});
+   const quest=p.locator('[data-board-quest="workshop-place-a-record-in-the-other-workshops-allowed-tray"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

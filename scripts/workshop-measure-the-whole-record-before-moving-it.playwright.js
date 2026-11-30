@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札の範囲に収まる記録だけを移せました/});
+   const quest=p.locator('[data-board-quest="workshop-measure-the-whole-record-before-moving-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

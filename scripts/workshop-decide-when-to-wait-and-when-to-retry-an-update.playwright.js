@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ帳面の変更で、待つ場合とやり直す場合を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-decide-when-to-wait-and-when-to-retry-an-update"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

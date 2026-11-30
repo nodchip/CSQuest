@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/公平な評価と、記録を守る報告の両方を考えた/});
+   const quest=p.locator('[data-board-quest="workshop-explain-fairness-and-privacy-from-sampling-through-reporting"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

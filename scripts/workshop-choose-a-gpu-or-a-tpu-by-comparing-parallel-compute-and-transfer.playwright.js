@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな仕事とまとめた計算で、装置の選び方を変えた/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-gpu-or-a-tpu-by-comparing-parallel-compute-and-transfer"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

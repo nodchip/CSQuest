@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/明るい光の道を多く調べながら、別の道も残した/});
+   const quest=p.locator('[data-board-quest="workshop-follow-a-metropolis-chain-of-light-paths-and-count-rejections"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

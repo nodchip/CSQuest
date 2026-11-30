@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/読み切れない伝言を待たせる方法を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-make-room-for-the-letters-the-clerk-cannot-read-yet"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

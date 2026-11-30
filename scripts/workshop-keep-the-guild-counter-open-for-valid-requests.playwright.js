@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/必要な依頼を受け付け、利用者の記録も守れました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-the-guild-counter-open-for-valid-requests"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

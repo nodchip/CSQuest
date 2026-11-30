@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた塔を一つの対で結べました/});
+   const quest=p.locator('[data-board-quest="workshop-join-the-light-pairs-between-three-towers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

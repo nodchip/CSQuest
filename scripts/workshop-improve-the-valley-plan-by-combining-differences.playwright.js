@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/候補を組み替え、谷の案を少しずつ改善できました/});
+   const quest=p.locator('[data-board-quest="workshop-improve-the-valley-plan-by-combining-differences"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

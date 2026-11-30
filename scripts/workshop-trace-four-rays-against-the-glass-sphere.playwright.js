@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/四本の光が球に触れる場所を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-trace-four-rays-against-the-glass-sphere"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

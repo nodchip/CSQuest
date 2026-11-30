@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/頂点とシェーダーをつないで立方体を描いた/});
+   const quest=p.locator('[data-board-quest="workshop-assemble-webgl-buffers-and-shaders-and-rotate-a-model"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

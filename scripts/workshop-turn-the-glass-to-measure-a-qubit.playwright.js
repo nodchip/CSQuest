@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/光子を測る向きを使い分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-turn-the-glass-to-measure-a-qubit"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

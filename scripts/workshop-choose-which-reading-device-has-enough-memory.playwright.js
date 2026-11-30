@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札の規則に合う四つの機械が揃いました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-which-reading-device-has-enough-memory"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

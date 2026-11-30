@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/受け取った帳面を安全に開く条件を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-pack-the-record-so-the-receiver-can-check-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

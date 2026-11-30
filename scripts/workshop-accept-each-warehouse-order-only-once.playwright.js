@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ注文を二度受け付けず、在庫を守れました/});
+   const quest=p.locator('[data-board-quest="workshop-accept-each-warehouse-order-only-once"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

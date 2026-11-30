@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/生成した文章と絵が用途に合うか確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-verify-language-drafts-and-explain-where-image-and-text-generation-fail"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

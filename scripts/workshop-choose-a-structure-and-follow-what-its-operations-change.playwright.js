@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の記録に合う構造と、その操作を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-structure-and-follow-what-its-operations-change"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

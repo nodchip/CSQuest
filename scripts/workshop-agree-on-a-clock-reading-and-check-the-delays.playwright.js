@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた時計を合わせる見積もりができました/});
+   const quest=p.locator('[data-board-quest="workshop-agree-on-a-clock-reading-and-check-the-delays"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

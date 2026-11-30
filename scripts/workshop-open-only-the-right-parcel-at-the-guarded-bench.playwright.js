@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/保護された台から必要な合計が届きました/});
+   const quest=p.locator('[data-board-quest="workshop-open-only-the-right-parcel-at-the-guarded-bench"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

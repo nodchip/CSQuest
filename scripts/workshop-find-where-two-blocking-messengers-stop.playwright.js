@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二人の伝言が止まった理由を突き止められました/});
+   const quest=p.locator('[data-board-quest="workshop-find-where-two-blocking-messengers-stop"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

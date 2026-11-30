@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/条件札を線の問題に写せました/});
+   const quest=p.locator('[data-board-quest="workshop-turn-clause-tokens-into-a-graph-puzzle"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

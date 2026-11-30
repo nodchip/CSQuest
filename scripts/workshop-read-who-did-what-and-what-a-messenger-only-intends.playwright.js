@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/知らせの意味を、役割、時間、話し手の考えに分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-read-who-did-what-and-what-a-messenger-only-intends"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

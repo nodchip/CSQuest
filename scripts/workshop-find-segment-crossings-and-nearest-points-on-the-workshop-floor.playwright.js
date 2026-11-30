@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/交わる線と、一番近い位置を見つけた/});
+   const quest=p.locator('[data-board-quest="workshop-find-segment-crossings-and-nearest-points-on-the-workshop-floor"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

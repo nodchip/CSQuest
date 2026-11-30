@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/隣の灯りの色に合わせて、くじから次の色を引けました/});
+   const quest=p.locator('[data-board-quest="workshop-draw-one-lantern-color-at-a-time-from-its-neighbors"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

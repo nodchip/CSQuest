@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三つの研究の得意な仕事と評価条件が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-match-three-ai-research-examples-to-their-tasks"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三つの学び方と、作る仕掛けの違いを見分けた/});
+   const quest=p.locator('[data-board-quest="workshop-choose-the-learning-style-and-tell-ai-from-deep-learning"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

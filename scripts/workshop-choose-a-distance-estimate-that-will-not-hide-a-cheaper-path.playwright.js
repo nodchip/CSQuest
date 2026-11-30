@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/費用の安い道を候補に残せる見積もりができました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

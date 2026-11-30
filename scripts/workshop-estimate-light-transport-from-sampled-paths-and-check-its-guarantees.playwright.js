@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/光の道を標本にして、届く光の量を見積もった/});
+   const quest=p.locator('[data-board-quest="workshop-estimate-light-transport-from-sampled-paths-and-check-its-guarantees"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/測り違いと車輪の滑りを見分けた/});
+   const quest=p.locator('[data-board-quest="workshop-tell-measurement-noise-from-a-slip-before-moving"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

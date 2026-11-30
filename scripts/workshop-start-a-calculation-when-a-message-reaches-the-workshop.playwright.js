@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/知らせが届いた時に、別の活動を始められました/});
+   const quest=p.locator('[data-board-quest="workshop-start-a-calculation-when-a-message-reaches-the-workshop"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

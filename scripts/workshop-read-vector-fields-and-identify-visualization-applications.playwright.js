@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/風の向きをつないで流れを調べた/});
+   const quest=p.locator('[data-board-quest="workshop-read-vector-fields-and-identify-visualization-applications"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

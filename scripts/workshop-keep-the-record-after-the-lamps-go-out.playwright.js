@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/灯りを消した後も記録が残りました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-the-record-after-the-lamps-go-out"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

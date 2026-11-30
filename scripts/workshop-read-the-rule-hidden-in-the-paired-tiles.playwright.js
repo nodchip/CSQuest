@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二種類の隠れた規則を読み取れました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-rule-hidden-in-the-paired-tiles"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

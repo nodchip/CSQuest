@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/実際の資料で、誤りが生まれた段階と影響を調べた/});
+   const quest=p.locator('[data-board-quest="workshop-check-real-handwriting-data-for-bias-at-each-decision-stage"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

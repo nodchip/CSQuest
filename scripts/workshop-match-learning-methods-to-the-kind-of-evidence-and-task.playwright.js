@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/五つの学習手法を、使う仕事の違いから比べた/});
+   const quest=p.locator('[data-board-quest="workshop-match-learning-methods-to-the-kind-of-evidence-and-task"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

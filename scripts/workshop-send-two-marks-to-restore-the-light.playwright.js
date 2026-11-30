@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた塔で光の状態を復元できました/});
+   const quest=p.locator('[data-board-quest="workshop-send-two-marks-to-restore-the-light"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

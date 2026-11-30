@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/処理の各段階を確かめ、合計を正しく公開できました/});
+   const quest=p.locator('[data-board-quest="workshop-check-what-must-stay-true-before-publishing-the-total"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/伝言から品と受け渡しの状況を読み取った/});
+   const quest=p.locator('[data-board-quest="workshop-extract-who-carried-what-and-whether-it-arrived"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

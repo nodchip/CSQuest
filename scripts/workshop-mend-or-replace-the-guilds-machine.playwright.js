@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三年の仕事に合う修理を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-mend-or-replace-the-guilds-machine"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

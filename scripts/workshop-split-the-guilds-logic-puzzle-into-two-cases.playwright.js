@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/違う枝を別々に試して、三つの条件を満たせました/});
+   const quest=p.locator('[data-board-quest="workshop-split-the-guilds-logic-puzzle-into-two-cases"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

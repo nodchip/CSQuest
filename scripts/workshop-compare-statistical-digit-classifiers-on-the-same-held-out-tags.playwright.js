@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ手書き資料で特徴と分類の方法を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-compare-statistical-digit-classifiers-on-the-same-held-out-tags"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

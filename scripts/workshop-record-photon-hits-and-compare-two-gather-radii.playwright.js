@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/光の記録を近くで集め、漏れた明かりを見積もった/});
+   const quest=p.locator('[data-board-quest="workshop-record-photon-hits-and-compare-two-gather-radii"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

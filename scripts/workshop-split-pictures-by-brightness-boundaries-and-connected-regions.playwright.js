@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/像の特徴に合わせて三つの切り分け方を使った/});
+   const quest=p.locator('[data-board-quest="workshop-split-pictures-by-brightness-boundaries-and-connected-regions"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

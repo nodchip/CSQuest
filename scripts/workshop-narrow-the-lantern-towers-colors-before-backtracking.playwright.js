@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/塔の色の候補を絞り、戻って試す手間を減らせました/});
+   const quest=p.locator('[data-board-quest="workshop-narrow-the-lantern-towers-colors-before-backtracking"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

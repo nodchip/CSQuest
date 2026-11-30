@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/最後の局面から、石取りで選べる手を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-fill-the-endgame-tray-before-claiming-a-game-is-solved"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

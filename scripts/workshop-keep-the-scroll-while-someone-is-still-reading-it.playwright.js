@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/使っている記録を保ち、読み終えてから回収できました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-the-scroll-while-someone-is-still-reading-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

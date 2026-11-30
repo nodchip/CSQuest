@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/値のある箱だけを細かく記録した/});
+   const quest=p.locator('[data-board-quest="workshop-store-point-samples-and-voxels-in-a-sparse-spatial-hierarchy"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

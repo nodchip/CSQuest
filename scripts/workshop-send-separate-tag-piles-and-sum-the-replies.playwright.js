@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷札を三人に分けて、全体の重さが分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-send-separate-tag-piles-and-sum-the-replies"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

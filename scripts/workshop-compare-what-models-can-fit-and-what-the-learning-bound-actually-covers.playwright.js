@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/規則の複雑さから、初めて見る例での誤りを考えた/});
+   const quest=p.locator('[data-board-quest="workshop-compare-what-models-can-fit-and-what-the-learning-bound-actually-covers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

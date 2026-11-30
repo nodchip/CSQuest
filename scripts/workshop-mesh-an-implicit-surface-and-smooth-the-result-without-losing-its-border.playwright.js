@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ値の境目を三角形で張り、輪郭を残した/});
+   const quest=p.locator('[data-board-quest="workshop-mesh-an-implicit-surface-and-smooth-the-result-without-losing-its-border"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

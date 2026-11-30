@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの場所で見つけた花の種類を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-one-entry-for-each-kind-of-flower"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

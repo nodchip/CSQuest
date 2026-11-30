@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/共通の基盤模型を仕事ごとに使い分けた/});
+   const quest=p.locator('[data-board-quest="workshop-adapt-a-shared-foundation-model-without-assuming-its-training-fits-everyone"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

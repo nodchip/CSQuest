@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/使う人と仕事の条件に合う方法を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-pick-an-archive-design-the-next-keeper-can-maintain"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

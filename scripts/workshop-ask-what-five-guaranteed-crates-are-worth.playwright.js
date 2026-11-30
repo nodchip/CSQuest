@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ平均の二つの舟を、運ぶ人の選好から比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-ask-what-five-guaranteed-crates-are-worth"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

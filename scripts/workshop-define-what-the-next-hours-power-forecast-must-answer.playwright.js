@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一軒の、次の１時間の電力を予測する仕事を決めた/});
+   const quest=p.locator('[data-board-quest="workshop-define-what-the-next-hours-power-forecast-must-answer"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

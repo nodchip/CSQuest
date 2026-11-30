@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/配達の記録から、次に試す道と学ぶ値を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-learn-from-the-route-you-chose-before-choosing-again"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

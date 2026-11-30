@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/自己対戦で学ぶ方法と、取引のパターンを調べる方法を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-learn-from-self-play-and-measure-a-retail-association"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

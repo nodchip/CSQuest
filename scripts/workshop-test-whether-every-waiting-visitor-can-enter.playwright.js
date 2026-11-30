@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門を安全に使え、待つ人が進める条件を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-test-whether-every-waiting-visitor-can-enter"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

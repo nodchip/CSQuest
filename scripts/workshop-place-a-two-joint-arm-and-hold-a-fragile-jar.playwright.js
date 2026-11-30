@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/腕の曲げ方と壺を支える力を決めた/});
+   const quest=p.locator('[data-board-quest="workshop-place-a-two-joint-arm-and-hold-a-fragile-jar"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

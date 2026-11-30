@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/深さと幅の違いを使い、探す費用を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-follow-a-tree-path-or-check-every-branch"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

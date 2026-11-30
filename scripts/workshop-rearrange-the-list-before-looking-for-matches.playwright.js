@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/調べる前に並べ替えて、必要な札を見つけられました/});
+   const quest=p.locator('[data-board-quest="workshop-rearrange-the-list-before-looking-for-matches"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

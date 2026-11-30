@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/測定の間を補い、同じ値になる線と面を調べた/});
+   const quest=p.locator('[data-board-quest="workshop-display-a-scalar-field-and-find-where-it-crosses-one-value"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

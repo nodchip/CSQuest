@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/案内の分担を決め、配達の結果を次に生かせました/});
+   const quest=p.locator('[data-board-quest="workshop-share-the-route-decision-and-learn-from-deliveries"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

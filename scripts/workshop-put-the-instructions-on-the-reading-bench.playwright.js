@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一つの読取り機で複数の規則を動かせました/});
+   const quest=p.locator('[data-board-quest="workshop-put-the-instructions-on-the-reading-bench"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

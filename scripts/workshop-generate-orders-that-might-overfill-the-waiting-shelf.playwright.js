@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一つの棚で起きるまれな受付順を見つけられました/});
+   const quest=p.locator('[data-board-quest="workshop-generate-orders-that-might-overfill-the-waiting-shelf"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/描いている場所から、文の必要な語を参照した/});
+   const quest=p.locator('[data-board-quest="workshop-condition-image-generation-on-the-words-that-matter-at-a-location"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

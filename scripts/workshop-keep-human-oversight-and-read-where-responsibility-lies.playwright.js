@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/自動で動く仕組みに人の確認と停止を残した/});
+   const quest=p.locator('[data-board-quest="workshop-keep-human-oversight-and-read-where-responsibility-lies"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

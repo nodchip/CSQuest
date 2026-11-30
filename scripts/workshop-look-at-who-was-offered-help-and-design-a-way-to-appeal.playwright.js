@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/支援の予測が人に与える影響と見直し方を調べた/});
+   const quest=p.locator('[data-board-quest="workshop-look-at-who-was-offered-help-and-design-a-way-to-appeal"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

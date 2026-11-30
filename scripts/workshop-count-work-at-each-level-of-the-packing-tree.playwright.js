@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/箱を分ける各段の手間が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-count-work-at-each-level-of-the-packing-tree"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

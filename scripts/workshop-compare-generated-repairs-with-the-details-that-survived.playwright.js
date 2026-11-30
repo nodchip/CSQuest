@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/残った絵と生成した修復案を区別した/});
+   const quest=p.locator('[data-board-quest="workshop-compare-generated-repairs-with-the-details-that-survived"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

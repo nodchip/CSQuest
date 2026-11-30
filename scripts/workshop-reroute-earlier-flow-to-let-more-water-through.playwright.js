@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/水の流れを組み替え、全体の量を増やせました/});
+   const quest=p.locator('[data-board-quest="workshop-reroute-earlier-flow-to-let-more-water-through"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

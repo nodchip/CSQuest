@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ場所に当たる札も、削除の後に探せました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-finding-keys-after-two-records-choose-the-same-slot"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/近くの谷と、地図全体で一番低い場所を見分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/町の識別子で、別の台帳の記録をつなげられました/});
+   const quest=p.locator('[data-board-quest="workshop-join-two-archives-on-a-shared-place-identifier"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

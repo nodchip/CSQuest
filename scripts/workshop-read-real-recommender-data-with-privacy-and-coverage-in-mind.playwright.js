@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/推薦の実資料で、使う記録と公開する範囲を考えた/});
+   const quest=p.locator('[data-board-quest="workshop-read-real-recommender-data-with-privacy-and-coverage-in-mind"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

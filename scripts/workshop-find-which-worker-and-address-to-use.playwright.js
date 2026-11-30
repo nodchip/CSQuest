@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷物を担当する係に知らせを届けられました/});
+   const quest=p.locator('[data-board-quest="workshop-find-which-worker-and-address-to-use"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

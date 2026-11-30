@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/谷の模型で一番低い答えを見つけました/});
+   const quest=p.locator('[data-board-quest="workshop-change-the-valley-slowly-to-find-the-lowest-place"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

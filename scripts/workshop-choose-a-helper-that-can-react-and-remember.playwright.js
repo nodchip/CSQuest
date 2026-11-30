@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/今すぐ動く人形と、計画を見直す人形を選び分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-helper-that-can-react-and-remember"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

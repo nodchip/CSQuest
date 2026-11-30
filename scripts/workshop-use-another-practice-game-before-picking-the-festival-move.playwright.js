@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/模擬対戦を増やし、広げる枝と本番の手を分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-use-another-practice-game-before-picking-the-festival-move"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

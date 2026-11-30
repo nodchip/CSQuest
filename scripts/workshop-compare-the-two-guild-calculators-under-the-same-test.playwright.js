@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの計算方法を、時間と電力量で評価できました/});
+   const quest=p.locator('[data-board-quest="workshop-compare-the-two-guild-calculators-under-the-same-test"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

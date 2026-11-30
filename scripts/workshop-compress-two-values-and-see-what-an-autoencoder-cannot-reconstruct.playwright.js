@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/像を小さくまとめ、作り直したときに残る形を見た/});
+   const quest=p.locator('[data-board-quest="workshop-compress-two-values-and-see-what-an-autoencoder-cannot-reconstruct"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

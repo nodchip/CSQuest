@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三角形で六つの面を張り、立方体を作った/});
+   const quest=p.locator('[data-board-quest="workshop-tessellate-six-faces-and-orient-the-triangles-outwards"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/途中に保つ条件から三つの仕事を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-a-claim-true-through-each-step"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/回転と移動を、平面と立体に順に使った/});
+   const quest=p.locator('[data-board-quest="workshop-rotate-and-translate-shapes-in-two-and-three-coordinate-dimensions"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

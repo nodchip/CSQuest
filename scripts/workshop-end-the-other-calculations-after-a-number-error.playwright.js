@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/計算の失敗を伝え、残る作業を安全に終えられました/});
+   const quest=p.locator('[data-board-quest="workshop-end-the-other-calculations-after-a-number-error"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

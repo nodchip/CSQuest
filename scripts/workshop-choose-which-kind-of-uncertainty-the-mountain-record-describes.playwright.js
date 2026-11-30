@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/山の連絡が足りないときに、不確かさを表せました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

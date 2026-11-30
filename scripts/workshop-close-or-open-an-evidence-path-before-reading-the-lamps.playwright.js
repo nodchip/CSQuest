@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/どの灯りの記録が別の灯りの手掛かりになるか分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-close-or-open-an-evidence-path-before-reading-the-lamps"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/外した部材の行き先が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-weigh-the-parts-the-guild-takes-back"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

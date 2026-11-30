@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/橋の知らせが変わったとき、判断を見直せました/});
+   const quest=p.locator('[data-board-quest="workshop-revise-the-bridge-judgment-when-a-new-notice-arrives"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二人で数える時に落ちた一件を見つけて直せました/});
+   const quest=p.locator('[data-board-quest="workshop-test-the-counter-when-two-workers-write-together"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/観測に合う操作を選ぶ人形を、Soarの部品で組めました/});
+   const quest=p.locator('[data-board-quest="workshop-assemble-a-soar-style-gate-helper-from-observations-and-rules"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

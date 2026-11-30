@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三つの容器の中身から、次の手を探せるようになりました/});
+   const quest=p.locator('[data-board-quest="workshop-discover-the-jug-puzzle-by-generating-its-next-states"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

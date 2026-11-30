@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道の問いに答える規則と、条件を満たす選択の組を使えました/});
+   const quest=p.locator('[data-board-quest="workshop-ask-for-a-reachable-gate-or-for-a-complete-consistent-plan"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

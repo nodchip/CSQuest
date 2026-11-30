@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/手本に合う規則と、予測が難しい理由を見分けた/});
+   const quest=p.locator('[data-board-quest="workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

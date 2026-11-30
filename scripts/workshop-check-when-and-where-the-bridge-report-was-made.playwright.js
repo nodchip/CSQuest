@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/橋の最新の知らせに合わせて案内できました/});
+   const quest=p.locator('[data-board-quest="workshop-check-when-and-where-the-bridge-report-was-made"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

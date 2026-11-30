@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/実際の走査点をつなぎ、測れなかった場所を残した/});
+   const quest=p.locator('[data-board-quest="workshop-build-a-small-surface-from-real-laser-scan-points"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

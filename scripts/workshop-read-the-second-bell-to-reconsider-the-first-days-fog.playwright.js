@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/今日の鐘から、昨日と今日の霧を推定できました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-second-bell-to-reconsider-the-first-days-fog"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

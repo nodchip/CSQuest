@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/人が見直せる運用と、電気を使う量を確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-leave-a-human-able-to-stop-an-ai-decision-and-count-its-energy"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

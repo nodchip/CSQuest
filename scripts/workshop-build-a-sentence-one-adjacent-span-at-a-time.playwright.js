@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/語をつなぐ規則から、文の形を調べられました/});
+   const quest=p.locator('[data-board-quest="workshop-build-a-sentence-one-adjacent-span-at-a-time"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

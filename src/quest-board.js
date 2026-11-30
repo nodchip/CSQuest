@@ -45,7 +45,7 @@ export function createQuestCatalog(regions, groups, titleFor, available) {
         ids.add(id);
         entries.push({
           id, region, title: titleFor(id), group: group.title,
-          ready: available.has(id),
+          ready: available.has(id), local: group.local === true,
         });
       }
     }
@@ -53,16 +53,28 @@ export function createQuestCatalog(regions, groups, titleFor, available) {
   return entries;
 }
 
-export function searchQuestCatalog(entries, { query = '', area = '', path = '' } = {}, byQuest = new Map()) {
+export function questBoardDetails(entry, { byQuest, completed, discovered }) {
+  const status = completed.has(entry.id) ? 'completed' : entry.ready ? 'ready' : 'locked';
+  const locked = status === 'locked';
+  return {
+    status,
+    title: locked ? '未公開の依頼' : entry.title,
+    region: locked && !discovered.has(entry.region.id) ? 'まだ知らない土地' : entry.region.name,
+    group: locked ? '' : entry.group,
+    areas: [...(byQuest.get(entry.id) ?? [])].map(key => curriculumAreas[key]),
+  };
+}
+
+export function searchQuestCatalog(entries, { query = '', area = '', path = '', statuses = ['ready'] } = {}, context) {
   const words = query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
   const route = learningPaths.find(item => item.id === path);
   const entriesById = new Map(entries.map(entry => [entry.id, entry]));
   const ordered = route ? route.quests.map(id => entriesById.get(id)).filter(Boolean) : entries;
   return ordered.filter(entry => {
-    if (area && !byQuest.get(entry.id)?.has(area)) return false;
+    const details = questBoardDetails(entry, context);
+    if (!statuses.includes(details.status) || (area && !context.byQuest.get(entry.id)?.has(area))) return false;
     if (!words.length) return true;
-    const labels = [...(byQuest.get(entry.id) ?? [])].map(key => curriculumAreas[key]);
-    const text = [entry.title, entry.region.name, entry.group, ...labels].join(' ').normalize('NFKC').toLowerCase();
+    const text = [details.title, details.region, details.group, ...details.areas].join(' ').normalize('NFKC').toLowerCase();
     return words.every(word => text.includes(word));
   });
 }
@@ -79,25 +91,32 @@ function loadQuestAreas() {
   return areaRequest;
 }
 
-export function openQuestBoard(container, { opener, entries, completed, visited, onChoose }) {
+export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board';
   dialog.setAttribute('aria-labelledby', 'quest-board-heading');
   dialog.innerHTML = `
     <h2 id="quest-board-heading">学びの掲示板</h2>
     <form id="quest-board-search" aria-label="依頼を探す">
+      <fieldset class="quest-board-status">
+        <legend>表示する依頼</legend>
+        <div><input type="checkbox" id="quest-board-ready" value="ready" checked> <label for="quest-board-ready">今受けられる依頼</label></div>
+        <div><input type="checkbox" id="quest-board-locked" value="locked"> <label for="quest-board-locked">まだ受けられない依頼</label></div>
+        <div><input type="checkbox" id="quest-board-completed" value="completed"> <label for="quest-board-completed">達成済みの依頼</label></div>
+      </fieldset>
       <div class="quest-board-filters">
         <label for="quest-board-name">名前や地域</label>
         <input autofocus type="search" id="quest-board-name">
         <label for="quest-board-area">CS2023 の分野</label>
         <select id="quest-board-area" disabled><option value="">すべての分野</option></select>
         <label for="quest-board-path">学びの道</label>
-        <select id="quest-board-path"><option value="">すべての依頼</option></select>
+        <select id="quest-board-path"><option value="">指定しない</option></select>
       </div>
       <button type="submit" class="primary">依頼を探す</button>
     </form>
     <p id="quest-board-load" role="status"></p>
     <p id="quest-board-count" role="status"></p>
+    <button type="button" id="quest-board-show-all" hidden>すべての依頼を見る</button>
     <ul id="quest-board-results" class="quest-board-results"></ul>
     <nav class="actions" aria-label="検索結果のページ">
       <button type="button" id="quest-board-previous">前の10件</button>
@@ -114,32 +133,41 @@ export function openQuestBoard(container, { opener, entries, completed, visited,
   const list = find('#quest-board-results');
   const previous = find('#quest-board-previous');
   const next = find('#quest-board-next');
+  const statusGroup = find('.quest-board-status');
+  const statusOptions = [...statusGroup.querySelectorAll('input')];
+  const showAll = find('#quest-board-show-all');
   for (const { id, name } of learningPaths) path.add(new Option(name, id));
 
-  let byQuest = new Map();
+  const context = { byQuest: new Map(), completed, discovered };
   let page = 0;
-  let filters = {};
+  let filters = { statuses: ['ready'] };
   const pageSize = 10;
 
   function update() {
-    const matches = searchQuestCatalog(entries, filters, byQuest);
+    const matches = searchQuestCatalog(entries, filters, context);
     const first = page * pageSize;
     count.textContent = matches.length
       ? `${matches.length}件中 ${first + 1}〜${Math.min(first + pageSize, matches.length)}件`
-      : '条件に合う依頼はありません。';
+      : filters.statuses.length === 0 ? '表示する依頼を選んでください。'
+        : filters.statuses.length === 1 && filters.statuses[0] === 'ready' ? '今受けられる依頼は見つかりません。'
+          : '条件に合う依頼はありません。';
+    showAll.hidden = matches.length > 0 || filters.statuses.length === statusOptions.length;
     const focusedQuest = list.contains(document.activeElement) ? document.activeElement.dataset.questId : null;
     list.replaceChildren();
     for (const entry of matches.slice(first, first + pageSize)) {
       const card = document.createElement('li');
       const title = document.createElement('strong');
-      title.textContent = entry.title;
+      const details = questBoardDetails(entry, context);
+      title.textContent = details.title;
       const detail = document.createElement('span');
-      const areas = [...(byQuest.get(entry.id) ?? [])].map(id => curriculumAreas[id]);
-      const here = visited.has(entry.region.id);
-      const status = completed.has(entry.id) ? '達成済み' : entry.ready ? '受けられます' : here ? '先に地域の依頼を進める' : '旅を進めると訪ねられます';
-      detail.textContent = [entry.region.name, entry.group, status, ...areas].join('・');
+      const status = { ready: '受けられます', locked: '', completed: '達成済み' }[details.status];
+      detail.textContent = [details.region, details.group, status, ...details.areas].filter(Boolean).join('・');
       card.append(title, detail);
-      if (here) {
+      if (details.status === 'locked') {
+        const hint = document.createElement('span');
+        hint.textContent = lockHint(entry);
+        card.append(hint);
+      } else if (discovered.has(entry.region.id)) {
         const action = document.createElement('button');
         action.type = 'button';
         action.dataset.questId = entry.id;
@@ -155,11 +183,20 @@ export function openQuestBoard(container, { opener, entries, completed, visited,
     next.disabled = first + pageSize >= matches.length;
   }
 
-  find('#quest-board-search').onsubmit = event => {
-    event.preventDefault();
-    filters = { query: query.value, area: area.value, path: path.value };
+  function applyFilters() {
+    filters = { query: query.value, area: area.value, path: path.value, statuses: statusOptions.filter(option => option.checked).map(option => option.value) };
     page = 0;
     update();
+  }
+  statusGroup.onchange = applyFilters;
+  showAll.onclick = () => {
+    for (const option of statusOptions) option.checked = true;
+    applyFilters();
+    count.focus();
+  };
+  find('#quest-board-search').onsubmit = event => {
+    event.preventDefault();
+    applyFilters();
   };
   previous.onclick = () => { page--; update(); if (previous.disabled) count.focus(); };
   next.onclick = () => { page++; update(); if (next.disabled) count.focus(); };
@@ -174,7 +211,7 @@ export function openQuestBoard(container, { opener, entries, completed, visited,
   dialog.showModal();
   loadQuestAreas().then(areas => {
     if (!dialog.isConnected) return;
-    byQuest = areas;
+    context.byQuest = areas;
     for (const [id, label] of Object.entries(curriculumAreas)) area.add(new Option(label, id));
     area.disabled = false;
     update();

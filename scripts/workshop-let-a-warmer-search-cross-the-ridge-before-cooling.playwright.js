@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/別の谷を探すときに、温度をどう下げるか分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-let-a-warmer-search-cross-the-ridge-before-cooling"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

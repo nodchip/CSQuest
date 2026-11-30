@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/表の計算を分担し、値を失わない条件を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-check-the-matrix-totals-on-more-than-one-calculator"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

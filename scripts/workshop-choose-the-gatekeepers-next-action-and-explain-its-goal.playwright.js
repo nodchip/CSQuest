@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門番が何を見て動き、何を優先するか分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-the-gatekeepers-next-action-and-explain-its-goal"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門の条件を、対象に合う論理の札にできました/});
+   const quest=p.locator('[data-board-quest="workshop-make-clauses-that-keep-the-gate-rules-equivalent"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

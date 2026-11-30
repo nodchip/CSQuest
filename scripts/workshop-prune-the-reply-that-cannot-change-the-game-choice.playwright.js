@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/相手の返事を先に考え、調べなくてよい手を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-prune-the-reply-that-cannot-change-the-game-choice"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

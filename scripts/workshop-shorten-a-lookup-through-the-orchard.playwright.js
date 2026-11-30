@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/果樹園の札を短い枝で探せるようになりました/});
+   const quest=p.locator('[data-board-quest="workshop-shorten-a-lookup-through-the-orchard"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

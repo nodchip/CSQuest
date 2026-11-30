@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/点検がそろった知らせで、次の作業を始められました/});
+   const quest=p.locator('[data-board-quest="workshop-let-checked-tags-start-the-next-work"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

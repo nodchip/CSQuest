@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/遠くの模様を保ち、近くの画素のつなぎ方を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-sample-a-texture-up-close-and-blend-mipmap-levels-at-a-distance"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

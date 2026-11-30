@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/簡単な規則を繰り返し、細かい曲線と枝を作った/});
+   const quest=p.locator('[data-board-quest="workshop-grow-a-finite-fractal-and-restore-branch-positions-in-an-l-system"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

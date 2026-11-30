@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/AIの使用回数と、電気や排出の範囲を調べた/});
+   const quest=p.locator('[data-board-quest="workshop-compare-inference-energy-emissions-and-the-rest-of-the-lifecycle"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

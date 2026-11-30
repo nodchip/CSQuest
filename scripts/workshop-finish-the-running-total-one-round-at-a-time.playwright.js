@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同時に計算して、四か所の累積和を求められました/});
+   const quest=p.locator('[data-board-quest="workshop-finish-the-running-total-one-round-at-a-time"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二人とも鍵を取って作業を続けられました/});
+   const quest=p.locator('[data-board-quest="workshop-take-both-drawer-keys-in-the-same-order"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/通れる条件を、事実と問いの両方から確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-arrive-at-the-same-gate-from-facts-or-from-a-question"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

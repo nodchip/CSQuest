@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/天気の移り変わりから、二日後の見込みを求められました/});
+   const quest=p.locator('[data-board-quest="workshop-follow-three-weather-states-through-two-ferry-days"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

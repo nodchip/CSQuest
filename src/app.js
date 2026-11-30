@@ -2296,16 +2296,24 @@ function questBoardButton(){
  button.textContent='学びの掲示板';
  button.onclick=()=>{
   const reachable=availableTravelPlaces(state),openGroups=allQuestGroups(state);
+  const discovered=new Set(reachable.map(place=>place.id));
+  const festivalPrepared=state.storyClimaxComplete&&festivalReady(state.completed);
   const ready=new Set(reachable.flatMap(({id})=>availableQuestGroups(id,openGroups[id]).flatMap(group=>group.available)));
   // Standalone lessons can be taken out of order when the festival is ready.
   // The regional menus still reveal their regular sequences one at a time.
-  const standalone=new Set(state.storyClimaxComplete&&festivalReady(state.completed)?newEntranceIds.filter(id=>!ready.has(id)):[]);
+  const standalone=new Set(festivalPrepared?newEntranceIds.filter(id=>!ready.has(id)):[]);
   for(const id of standalone)ready.add(id);
   const entries=createQuestCatalog([travelPlaces.find(place=>place.id==='workshop'),...travelPlaces.filter(place=>place.id!=='workshop')],allQuestGroups(state,true),questCatalogTitle,ready);
   openQuestBoard(app,{
    opener:button,entries,
    completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
-   visited:new Set(reachable.map(place=>place.id)),
+   discovered,
+   lockHint(entry){
+    if(!discovered.has(entry.region.id))return '旅を進めると訪ねられます。';
+    if(!entry.local&&!state.storyClimaxComplete)return '本編を進めると受けられます。';
+    if(!entry.local&&!festivalPrepared)return '四つの土地で各2件のお手伝いを終えると、新しい依頼が届きます。';
+    return 'この土地で受けられる依頼を進めると、新しい依頼が届きます。';
+   },
    onChoose(entry){
     if(standalone.has(entry.id))startNewQuest(entry.id);
     else openRegionalQuest(entry.region,entry.ready?entry.id:null);
@@ -2318,54 +2326,61 @@ function travelJournal(region,entry,readyQuests){
  const journal=document.createElement('section');
  journal.className='panel travel-journal';
  journal.setAttribute('aria-labelledby','travel-journal-title');
- journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p>旅の目標と、次にできることを確認できます。</p><div role="status"><p class="travel-journal-goal"><span></span><span class="travel-journal-count" hidden></span></p><p class="travel-journal-local" hidden></p></div><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite"></p><button type="button" class="primary travel-journal-next"></button>';
+ journal.innerHTML='<h2 id="travel-journal-title">旅の手帳</h2><p>旅の目標と、次にできることを確認できます。</p><div role="status"><p class="travel-journal-goal"><span></span><span class="travel-journal-count" hidden></span></p><p class="travel-journal-local" hidden></p></div><button type="button" class="travel-journal-milestone primary" hidden></button><div class="actions" role="group" aria-label="相談相手"></div><p class="travel-journal-advice" aria-live="polite" aria-atomic="true"></p><button type="button" class="primary travel-journal-next"></button>';
  const reachable=availableTravelPlaces(state),place=travelPlaces.find(item=>item.id===region);
  const companions=adventureCompanions(state),names={nono:'ノノ',kaede:'カエデ'};
  const [goal,count]=journal.querySelector('.travel-journal-goal').children;
  const local=journal.querySelector('.travel-journal-local'),advice=journal.querySelector('.travel-journal-advice'),action=journal.querySelector('.travel-journal-next');
  const options=journal.querySelector('[role="group"]');
+ let companion=state.travelCompanion??(unlocked(state.completed)?companions.at(-1):'nono');
+ const currentPlan=()=>adventurePlan(state,region,reachable,readyQuests,companion);
  for(const id of companions){
   const option=document.createElement('button');
   option.type='button';option.dataset.companion=id;option.textContent=id==='nono'?'ノノに依頼を相談':'カエデに旅先を相談';
-  option.onclick=()=>{state.travelCompanion=id;persist();update();};
+  option.onclick=()=>{companion=id;state.travelCompanion=id;persist();showAdvice(currentPlan());};
   options.append(option);
  }
  options.hidden=companions.length===1;
- function update(){
-  const companion=state.travelCompanion??companions.at(-1);
-  const plan=adventurePlan(state,region,reachable,readyQuests,companion);
+ const plan=currentPlan();
+ goal.textContent=plan.goal;
+ count.hidden=plan.total===undefined;
+ count.textContent=count.hidden?'':`${plan.count} / ${plan.total}${plan.unit}`;
+ local.hidden=plan.localProgress===undefined;
+ if(plan.localProgress===2){
+  local.textContent='この土地では仲間の協力を得ました';
+ }else if(!local.hidden){
+  const localCount=document.createElement('span');
+  localCount.className='travel-journal-count';
+  localCount.textContent=`${plan.localProgress} / 2件`;
+  local.replaceChildren('この土地の手伝い ',localCount);
+ }
+ const milestone=journal.querySelector('.travel-journal-milestone');
+ if(plan.milestone==='gathering'){
+  milestone.textContent='レンの手紙について仲間に相談する';
+  milestone.onclick=openGathering;
+ }else if(plan.milestone==='festival'){
+  milestone.textContent='四つの土地の祭りを見る';
+  milestone.onclick=()=>{state.fourFestivalSeen=true;state.fourFestivalFrom=fourRegionIds.includes(region)?region:'garden';show('four-festival');};
+ }
+ milestone.hidden=!plan.milestone;
+
+ function showAdvice(plan){
   for(const option of options.children)option.setAttribute('aria-pressed',String(option.dataset.companion===companion));
-  goal.textContent=plan.goal;
-  count.hidden=plan.total===undefined;
-  count.textContent=count.hidden?'':`${plan.count} / ${plan.total}${plan.unit}`;
-  local.hidden=plan.localProgress===undefined;
-  if(plan.localProgress===2){
-   local.textContent='この土地では仲間の協力を得ました';
-  }else if(!local.hidden){
-   const localCount=document.createElement('span');
-   localCount.className='travel-journal-count';
-   localCount.textContent=`${plan.localProgress} / 2件`;
-   local.replaceChildren('この土地の手伝い ',localCount);
-  }
-  advice.textContent=`${names[companion]}「${plan.advice}」`;
+  const questTitle=plan.quest?questCatalogTitle(plan.quest):null;
+  advice.textContent=`${names[companion]}「${questTitle?`『${questTitle}』を、ここで手伝えるよ。`:plan.advice}」`;
+  action.hidden=!plan.quest&&!plan.action;
   if(plan.quest){
-   action.textContent=`「${questCatalogTitle(plan.quest)}」を開く`;
+   action.textContent=`「${questTitle}」を開く`;
    action.onclick=()=>openRegionalQuest(place,plan.quest);
-  }else if(plan.action==='gathering'){
-   action.textContent='レンの手紙について仲間に相談する';
-   action.onclick=openGathering;
-  }else if(plan.action==='festival'){
-   action.textContent='四つの土地の祭りを見る';
-   action.onclick=()=>{state.fourFestivalSeen=true;state.fourFestivalFrom=fourRegionIds.includes(region)?region:'garden';show('four-festival');};
   }else if(plan.action==='board'){
    action.textContent='学びの掲示板で依頼を探す';
    action.onclick=()=>{const board=entry.querySelector('.open-quest-board');board.focus();board.click();};
-  }else{
+  }else if(plan.action==='map'){
    action.textContent=plan.destination?`地図で${plan.destination.name}を見る`:'地図を開く';
    action.onclick=()=>{plannedDestination=plan.destination?.id??null;show('travel');};
   }
  }
- update();
+ showAdvice(plan);
  entry.before(journal);
 }
 function persist(){
@@ -11322,7 +11337,7 @@ function newQuest(){
 }
 function newResult(){
   const id=state.newActive,q=newEntrances[id];
-  app.innerHTML=`<section class="scene"><h1>${q.title}：達成</h1>${questEndingImage(id,q.endingAlt)}${dialogue(q.person,'一緒に考えてくれてありがとう。')}${dialogue('nono','うれしいね！')}${warning()}<button id="new-back" class="primary">${newRegionNames[q.region]}へ戻る</button></section>`;
+  app.innerHTML=`<section class="scene"><h1>${q.resultTitle??`${q.title}：達成`}</h1>${questEndingImage(id,q.endingAlt)}${dialogue(q.person,'一緒に考えてくれてありがとう。')}${dialogue('nono','うれしいね！')}${warning()}<button id="new-back" class="primary">${newRegionNames[q.region]}へ戻る</button></section>`;
   app.querySelector('#new-back').onclick=()=>show(newRegionTargets[q.region]??q.region);
 }
 

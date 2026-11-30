@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ仕事に必要な受け渡しが減りました/});
+   const quest=p.locator('[data-board-quest="workshop-leave-intermediate-work-near-the-bench"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/潮で結果が変わるときの運び方を決められました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-plan-after-the-tide-can-change-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

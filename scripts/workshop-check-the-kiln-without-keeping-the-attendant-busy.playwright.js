@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/装置が使えるまで、期限を守って待てました/});
+   const quest=p.locator('[data-board-quest="workshop-check-the-kiln-without-keeping-the-attendant-busy"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

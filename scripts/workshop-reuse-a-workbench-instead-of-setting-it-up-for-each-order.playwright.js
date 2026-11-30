@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/計算の準備を繰り返さず、八件を処理できました/});
+   const quest=p.locator('[data-board-quest="workshop-reuse-a-workbench-instead-of-setting-it-up-for-each-order"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/監督する人の操作と、学習資料の管理を点検した/});
+   const quest=p.locator('[data-board-quest="workshop-audit-data-access-and-make-human-supervision-able-to-intervene"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/探す、並べる、道を選ぶ手順を使い分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-show-how-the-archive-solves-search-sort-and-route-tasks"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

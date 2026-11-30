@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/東西の集計係が別々に伝言を扱えました/});
+   const quest=p.locator('[data-board-quest="workshop-give-each-tally-keeper-a-mailbox"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

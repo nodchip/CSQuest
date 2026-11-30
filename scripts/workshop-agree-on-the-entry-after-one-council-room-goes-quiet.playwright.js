@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録所の一部が止まっても決めたことを引き継げました/});
+   const quest=p.locator('[data-board-quest="workshop-agree-on-the-entry-after-one-council-room-goes-quiet"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

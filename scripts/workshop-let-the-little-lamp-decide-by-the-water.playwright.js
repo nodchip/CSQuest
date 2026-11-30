@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/水路の模型が近くで案内できました/});
+   const quest=p.locator('[data-board-quest="workshop-let-the-little-lamp-decide-by-the-water"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

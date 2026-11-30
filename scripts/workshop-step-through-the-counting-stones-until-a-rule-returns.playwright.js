@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/数を作る規則と、値が返らない探索を区別できました/});
+   const quest=p.locator('[data-board-quest="workshop-step-through-the-counting-stones-until-a-rule-returns"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

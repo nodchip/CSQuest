@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/橋と待避場所を使い、二台の荷車を通せました/});
+   const quest=p.locator('[data-board-quest="workshop-let-one-cart-wait-off-the-bridge-while-the-other-crosses"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

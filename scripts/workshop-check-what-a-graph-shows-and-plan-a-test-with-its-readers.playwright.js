@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/数が正しく伝わる図を作り、読みやすさの試し方を決めた/});
+   const quest=p.locator('[data-board-quest="workshop-check-what-a-graph-shows-and-plan-a-test-with-its-readers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

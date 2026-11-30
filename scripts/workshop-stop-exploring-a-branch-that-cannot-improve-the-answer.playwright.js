@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/答えを見逃さず、よくならない候補を早く除けました/});
+   const quest=p.locator('[data-board-quest="workshop-stop-exploring-a-branch-that-cannot-improve-the-answer"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

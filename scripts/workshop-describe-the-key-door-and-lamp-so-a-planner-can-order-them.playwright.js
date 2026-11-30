@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門の状態に合う計画で、書庫に灯りを運べました/});
+   const quest=p.locator('[data-board-quest="workshop-describe-the-key-door-and-lamp-so-a-planner-can-order-them"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

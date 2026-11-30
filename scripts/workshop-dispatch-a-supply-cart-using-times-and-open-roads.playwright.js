@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/手当てに必要な荷物を送る道が決まりました/});
+   const quest=p.locator('[data-board-quest="workshop-dispatch-a-supply-cart-using-times-and-open-roads"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

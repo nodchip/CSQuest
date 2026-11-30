@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの小さい列を並べ、全体を一つにできました/});
+   const quest=p.locator('[data-board-quest="workshop-sort-two-small-piles-before-joining-the-whole-row"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

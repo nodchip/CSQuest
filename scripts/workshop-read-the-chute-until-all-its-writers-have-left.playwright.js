@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/伝言口から読み終わりまで確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-chute-until-all-its-writers-have-left"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/繰り返す波を小さく分けて計算できました/});
+   const quest=p.locator('[data-board-quest="workshop-combine-the-two-small-patterns-into-one-spectrum"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

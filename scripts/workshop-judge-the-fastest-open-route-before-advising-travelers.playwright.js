@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/用途に合う経路の正しさと効率を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-judge-the-fastest-open-route-before-advising-travelers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

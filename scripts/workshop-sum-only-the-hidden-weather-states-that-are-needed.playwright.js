@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録した関係から、橋の滑りやすさを見積もれました/});
+   const quest=p.locator('[data-board-quest="workshop-sum-only-the-hidden-weather-states-that-are-needed"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

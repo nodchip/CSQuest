@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/必要な前の言葉を選んで重ねた/});
+   const quest=p.locator('[data-board-quest="workshop-use-the-right-earlier-words-with-masked-attention"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

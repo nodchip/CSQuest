@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/本人に聞き、任せる範囲を調整した/});
+   const quest=p.locator('[data-board-quest="workshop-ask-before-helping-and-check-when-old-success-does-not-transfer"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

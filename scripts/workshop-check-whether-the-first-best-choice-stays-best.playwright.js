@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/目の前のよい選択が、全体でもよい条件を確かめました/});
+   const quest=p.locator('[data-board-quest="workshop-check-whether-the-first-best-choice-stays-best"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

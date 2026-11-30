@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ峠を通る人が、どの状況を共有するか表せました/});
+   const quest=p.locator('[data-board-quest="workshop-share-one-mountain-weather-record-between-the-travelers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

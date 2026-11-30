@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/人の写真を分類する必要と公平さを考えた/});
+   const quest=p.locator('[data-board-quest="workshop-evaluate-a-real-facial-classification-audit-and-question-the-need-to-use-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

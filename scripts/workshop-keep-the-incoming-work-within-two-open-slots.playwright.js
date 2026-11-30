@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の空きに合わせて、すべての依頼を受け渡せました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-the-incoming-work-within-two-open-slots"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/仕事を始める場所と人数を決められました/});
+   const quest=p.locator('[data-board-quest="workshop-prepare-the-benches-before-calling-more-workers"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

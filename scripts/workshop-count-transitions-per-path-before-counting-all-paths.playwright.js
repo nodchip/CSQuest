@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/機械がたどる道筋の時間を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-count-transitions-per-path-before-counting-all-paths"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

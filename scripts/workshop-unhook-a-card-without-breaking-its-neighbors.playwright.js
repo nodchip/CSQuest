@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札を外しても、残る札を前後からたどれました/});
+   const quest=p.locator('[data-board-quest="workshop-unhook-a-card-without-breaking-its-neighbors"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

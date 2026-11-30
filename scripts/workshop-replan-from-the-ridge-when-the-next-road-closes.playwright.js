@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道が変わっても、着いた場所から先を組み直せました/});
+   const quest=p.locator('[data-board-quest="workshop-replan-from-the-ridge-when-the-next-road-closes"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

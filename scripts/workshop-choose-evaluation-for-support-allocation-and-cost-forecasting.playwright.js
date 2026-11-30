@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/医療支援と費用の見積もりに合う学習の使い方を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-choose-evaluation-for-support-allocation-and-cost-forecasting"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

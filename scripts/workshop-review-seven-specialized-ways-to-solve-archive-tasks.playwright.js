@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/七つの手法から、例と正しい途中の操作を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-review-seven-specialized-ways-to-solve-archive-tasks"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

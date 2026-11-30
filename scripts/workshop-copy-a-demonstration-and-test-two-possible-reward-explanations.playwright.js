@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/実演をまね、同じ動きに二つの理由があると確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-copy-a-demonstration-and-test-two-possible-reward-explanations"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

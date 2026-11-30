@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/学習のはじめの反応から、その先を近似した/});
+   const quest=p.locator('[data-board-quest="workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

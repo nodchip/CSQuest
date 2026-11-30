@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/書かれた知らせを台帳で確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-choose-how-to-generate-a-notice-and-check-what-it-claims"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

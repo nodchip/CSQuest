@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/書庫の種類と、番人や町との関係を表せました/});
+   const quest=p.locator('[data-board-quest="workshop-give-the-guilds-records-meanings-that-can-be-combined"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

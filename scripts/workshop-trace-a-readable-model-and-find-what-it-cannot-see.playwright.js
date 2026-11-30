@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/判断に使った規則と、落とした情報を見つけた/});
+   const quest=p.locator('[data-board-quest="workshop-trace-a-readable-model-and-find-what-it-cannot-see"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

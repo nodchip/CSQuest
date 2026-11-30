@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/近い測定から予測の値と不確かさを求めた/});
+   const quest=p.locator('[data-board-quest="workshop-predict-nearby-with-uncertainty-and-see-how-dimensions-spread-data"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

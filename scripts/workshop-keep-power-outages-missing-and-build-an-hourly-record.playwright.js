@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/消費記録を時刻でまとめ、欠けた時間を区別した/});
+   const quest=p.locator('[data-board-quest="workshop-keep-power-outages-missing-and-build-an-hourly-record"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

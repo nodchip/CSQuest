@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/訳文が門番に正しい指示を届けるか確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-keep-a-negation-in-translation-even-when-word-overlap-is-high"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

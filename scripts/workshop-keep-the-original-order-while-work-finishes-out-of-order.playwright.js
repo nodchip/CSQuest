@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/作業を分けても、元の掲載順を守れました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-the-original-order-while-work-finishes-out-of-order"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

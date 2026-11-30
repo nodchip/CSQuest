@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/祭りの下調べで候補が増える速さが分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-count-powers-subsets-and-parade-orders"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

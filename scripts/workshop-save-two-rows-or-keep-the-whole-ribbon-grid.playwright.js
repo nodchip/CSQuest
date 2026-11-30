@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帯の模様を覚える表を選び分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-save-two-rows-or-keep-the-whole-ribbon-grid"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

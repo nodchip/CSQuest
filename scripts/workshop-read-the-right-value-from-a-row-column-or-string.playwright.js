@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/数の表と名前の列を、正しい位置から読めました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-right-value-from-a-row-column-or-string"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

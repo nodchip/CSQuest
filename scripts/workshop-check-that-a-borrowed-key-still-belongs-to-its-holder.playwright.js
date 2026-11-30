@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/古くなった鍵の要求から、今の帳面を守れました/});
+   const quest=p.locator('[data-board-quest="workshop-check-that-a-borrowed-key-still-belongs-to-its-holder"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

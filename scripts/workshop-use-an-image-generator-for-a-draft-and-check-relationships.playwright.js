@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/生成した下絵の位置や数を確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-use-an-image-generator-for-a-draft-and-check-relationships"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

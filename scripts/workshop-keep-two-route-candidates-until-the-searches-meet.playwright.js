@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/候補を何本残すかで、道が見つかるか変わると分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-two-route-candidates-until-the-searches-meet"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録のない語と見えない品詞を扱った/});
+   const quest=p.locator('[data-board-quest="workshop-reserve-a-chance-for-an-unseen-word-and-follow-hidden-tags"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

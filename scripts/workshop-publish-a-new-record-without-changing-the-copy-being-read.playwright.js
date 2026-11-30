@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/読む人の版を残しながら、新しい記録を公開できました/});
+   const quest=p.locator('[data-board-quest="workshop-publish-a-new-record-without-changing-the-copy-being-read"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

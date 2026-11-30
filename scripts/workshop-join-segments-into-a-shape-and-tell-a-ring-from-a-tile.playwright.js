@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな線から形を作り、輪のある札を見分けた/});
+   const quest=p.locator('[data-board-quest="workshop-join-segments-into-a-shape-and-tell-a-ring-from-a-tile"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

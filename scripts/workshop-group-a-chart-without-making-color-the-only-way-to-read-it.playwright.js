@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/まとまりが分かり、色を読めなくても使える図にした/});
+   const quest=p.locator('[data-board-quest="workshop-group-a-chart-without-making-color-the-only-way-to-read-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

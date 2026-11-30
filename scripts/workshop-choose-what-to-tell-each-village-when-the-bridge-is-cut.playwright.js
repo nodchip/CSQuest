@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/橋が使えない間の記録の答え方を決められました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-what-to-tell-each-village-when-the-bridge-is-cut"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

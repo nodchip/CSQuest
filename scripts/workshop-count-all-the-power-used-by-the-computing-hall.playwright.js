@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房の仕事を置く施設を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-count-all-the-power-used-by-the-computing-hall"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

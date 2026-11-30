@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/確認した仕事部屋に鍵が届きました/});
+   const quest=p.locator('[data-board-quest="workshop-check-the-room-before-sending-the-key"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/支援を届ける仕事の目的と試し方を決めた/});
+   const quest=p.locator('[data-board-quest="workshop-define-an-ai-assistance-task-around-need-and-check-its-performance"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

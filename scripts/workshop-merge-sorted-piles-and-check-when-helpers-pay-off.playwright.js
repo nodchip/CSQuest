@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札を並行に並べ、検索できる形にまとめられました/});
+   const quest=p.locator('[data-board-quest="workshop-merge-sorted-piles-and-check-when-helpers-pay-off"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

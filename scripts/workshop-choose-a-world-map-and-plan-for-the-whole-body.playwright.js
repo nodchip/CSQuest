@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/人形の向きまで地図に入れて道を見つけた/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-world-map-and-plan-for-the-whole-body"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

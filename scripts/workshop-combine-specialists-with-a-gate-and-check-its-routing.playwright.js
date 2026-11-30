@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/天気に合わせて二つの予測を混ぜた/});
+   const quest=p.locator('[data-board-quest="workshop-combine-specialists-with-a-gate-and-check-its-routing"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

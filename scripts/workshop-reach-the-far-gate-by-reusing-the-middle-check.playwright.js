@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/峠を中継して東へ行けると確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-reach-the-far-gate-by-reusing-the-middle-check"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

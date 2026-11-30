@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/封印の規則と記録から学んだ値を使い分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

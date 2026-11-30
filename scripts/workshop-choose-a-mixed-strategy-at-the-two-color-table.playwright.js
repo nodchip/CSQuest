@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/相手も手を選ぶ祭りの札勝負で、均衡を見つけられました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-mixed-strategy-at-the-two-color-table"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

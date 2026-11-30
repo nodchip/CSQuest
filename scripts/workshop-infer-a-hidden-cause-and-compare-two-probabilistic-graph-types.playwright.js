@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/観測を結ぶ見えない条件を図から推定した/});
+   const quest=p.locator('[data-board-quest="workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

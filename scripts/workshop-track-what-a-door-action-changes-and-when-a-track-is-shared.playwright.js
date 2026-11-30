@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/扉が変わる順と、荷車が道を使う時刻を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-track-what-a-door-action-changes-and-when-a-track-is-shared"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

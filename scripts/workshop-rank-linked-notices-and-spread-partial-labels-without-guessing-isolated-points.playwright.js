@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/図のつながりで案内の順位と棚の分類を考えた/});
+   const quest=p.locator('[data-board-quest="workshop-rank-linked-notices-and-spread-partial-labels-without-guessing-isolated-points"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

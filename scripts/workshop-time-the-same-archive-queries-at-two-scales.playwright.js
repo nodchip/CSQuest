@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/大小二つの書庫の探索を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-time-the-same-archive-queries-at-two-scales"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札の並びを保ちながら、木から取り出せました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-the-branch-and-replace-a-tree-root"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/役に立つ知らせの順位と見逃しを調べた/});
+   const quest=p.locator('[data-board-quest="workshop-rank-notices-by-rare-words-and-measure-what-was-missed"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

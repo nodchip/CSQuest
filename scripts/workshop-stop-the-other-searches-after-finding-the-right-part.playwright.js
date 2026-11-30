@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/部品が見つかり、残る探索を安全に終えられました/});
+   const quest=p.locator('[data-board-quest="workshop-stop-the-other-searches-after-finding-the-right-part"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

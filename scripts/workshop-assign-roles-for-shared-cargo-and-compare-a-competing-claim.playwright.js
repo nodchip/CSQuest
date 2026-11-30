@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷を運ぶ分担と、舟の利用札を競う規則を使い分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-assign-roles-for-shared-cargo-and-compare-a-competing-claim"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

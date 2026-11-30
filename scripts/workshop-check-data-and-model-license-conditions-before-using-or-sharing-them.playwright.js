@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/学習用の資料、重み、配るものの条件を確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-check-data-and-model-license-conditions-before-using-or-sharing-them"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/模型の検査結果から、門の約束を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-checkers-evidence-for-the-guild-gate"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

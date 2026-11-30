@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/鳴った物と話した内容と声の主を分けて聞いた/});
+   const quest=p.locator('[data-board-quest="workshop-hear-an-event-read-spoken-words-and-recognize-a-voice-separately"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

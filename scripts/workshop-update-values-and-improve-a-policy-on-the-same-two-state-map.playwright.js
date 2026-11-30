@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/先の報酬から価値と運び方を選び直した/});
+   const quest=p.locator('[data-board-quest="workshop-update-values-and-improve-a-policy-on-the-same-two-state-map"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

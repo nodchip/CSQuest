@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三つの仕事が終わってから工房を閉じられました/});
+   const quest=p.locator('[data-board-quest="workshop-close-only-after-the-last-bench-has-finished"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

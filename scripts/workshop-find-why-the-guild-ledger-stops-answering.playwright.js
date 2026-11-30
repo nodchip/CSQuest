@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帳面が答えられない原因と、復旧の条件を見つけました/});
+   const quest=p.locator('[data-board-quest="workshop-find-why-the-guild-ledger-stops-answering"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

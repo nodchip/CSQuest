@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/作業と補助マスの上限が分かりました/});
+   const quest=p.locator('[data-board-quest="workshop-put-a-ceiling-and-a-floor-on-work"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

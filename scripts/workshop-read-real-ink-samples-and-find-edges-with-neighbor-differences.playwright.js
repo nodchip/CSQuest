@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/取り込んだ画像から数字の境目を見つけた/});
+   const quest=p.locator('[data-board-quest="workshop-read-real-ink-samples-and-find-edges-with-neighbor-differences"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

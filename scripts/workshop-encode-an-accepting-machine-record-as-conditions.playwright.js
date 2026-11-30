@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/受理までの記録を条件の組にできました/});
+   const quest=p.locator('[data-board-quest="workshop-encode-an-accepting-machine-record-as-conditions"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

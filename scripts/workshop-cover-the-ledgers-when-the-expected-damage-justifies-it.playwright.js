@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷物の結果に合わせて覆いをかけられました/});
+   const quest=p.locator('[data-board-quest="workshop-cover-the-ledgers-when-the-expected-damage-justifies-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

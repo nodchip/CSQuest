@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/質問が多い時と記録が変わる時の費用を比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-running-totals-only-when-the-frequent-questions-pay-for-them"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

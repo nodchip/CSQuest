@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/境目を広く取り、特徴を変えて札を分けた/});
+   const quest=p.locator('[data-board-quest="workshop-use-a-wider-margin-and-separate-cards-with-a-kernel"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

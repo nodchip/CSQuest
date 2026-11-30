@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/大きな箱で光が通らない候補を先に省いた/});
+   const quest=p.locator('[data-board-quest="workshop-skip-enclosed-objects-that-cannot-be-the-first-ray-hit"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

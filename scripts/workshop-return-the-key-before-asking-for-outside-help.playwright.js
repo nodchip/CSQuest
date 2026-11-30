@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/記録を守りながら、外の係に相談できました/});
+   const quest=p.locator('[data-board-quest="workshop-return-the-key-before-asking-for-outside-help"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

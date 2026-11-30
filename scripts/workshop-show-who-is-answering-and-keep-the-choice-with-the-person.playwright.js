@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/案内を任せる範囲と、知らせるべき内容を決められました/});
+   const quest=p.locator('[data-board-quest="workshop-show-who-is-answering-and-keep-the-choice-with-the-person"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

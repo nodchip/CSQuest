@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/手本から知らせを係に分ける仕組みを作った/});
+   const quest=p.locator('[data-board-quest="workshop-fit-word-weights-to-the-training-notices-and-classify-new-ones"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

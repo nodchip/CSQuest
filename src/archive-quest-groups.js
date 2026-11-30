@@ -1,7 +1,7 @@
 const groups = [
  {id:'listjourney',title:'記録の鎖を残す',quests:['archive-listjourney-mutable','archive-listjourney-persistent','archive-listjourney-compare']},
  {id:'bloomjourney',title:'印で巻物を探す',quests:['archive-bloomjourney-register','archive-bloomjourney-absent','archive-bloomjourney-candidate']},
- {id:'local', title:'文庫と橋を手入れする', quests:['archive-search','archive-filter','archive-searches','archive-title-work','archive-algorithm-choice','archive-search-policy','archive-sort-work','archive-run-sorting','archive-heap-work','archive-distribution-work','archive-pattern-work','archive-common-work','archive-regex-work','archive-gate-states','archive-nested-work','archive-state-elimination','archive-mirror-rules','archive-bounded-scroll','archive-copy-tape','archive-list-scrolls','archive-models','archive-pumping','archive-halting-review','archive-reductions','archive-style-handoff']},
+ {id:'local',local:true, title:'文庫と橋を手入れする', quests:['archive-search','archive-filter','archive-searches','archive-title-work','archive-algorithm-choice','archive-search-policy','archive-sort-work','archive-run-sorting','archive-heap-work','archive-distribution-work','archive-pattern-work','archive-common-work','archive-regex-work','archive-gate-states','archive-nested-work','archive-state-elimination','archive-mirror-rules','archive-bounded-scroll','archive-copy-tape','archive-list-scrolls','archive-models','archive-pumping','archive-halting-review','archive-reductions','archive-style-handoff']},
  {id:'utfmessage', title:'文字をバイトで届ける', quests:['archive-utfmessage-ascii','archive-utfmessage-kana','archive-utfmessage-combine']},
  {id:'bst-delete', title:'枝の札を取り除く', quests:['archive-bstd-leaf','archive-bstd-single','archive-bstd-two']},
  {id:'tree', title:'枝分かれ棚で探す', quests:['archive-search-lab','archive-tree-search','archive-tree-insert','archive-tree-compare']},
@@ -57,7 +57,7 @@ const prerequisites={
 export function archiveQuestGroups(completed,endgameAvailable){
  const done=new Set(completed);
  return groups.map(group=>{
-  const available=group.quests.filter(id=>done.has(id)||(group.id==='local'||endgameAvailable)&&(!prerequisites[id]||prerequisites[id].every(id=>done.has(id))));
+  const available=group.quests.filter(id=>done.has(id)||(group.local||endgameAvailable)&&(!prerequisites[id]||prerequisites[id].every(id=>done.has(id))));
   return {...group,available,remaining:available.filter(id=>!done.has(id)).length,complete:group.quests.every(id=>done.has(id))};
  });
 }

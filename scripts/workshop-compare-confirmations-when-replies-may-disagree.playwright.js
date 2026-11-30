@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/食い違う返事があっても、信頼の条件を区別できました/});
+   const quest=p.locator('[data-board-quest="workshop-compare-confirmations-when-replies-may-disagree"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

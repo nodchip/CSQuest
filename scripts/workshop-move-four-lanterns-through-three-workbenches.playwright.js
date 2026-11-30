@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/四組の部品を流れるように仕上げられました/});
+   const quest=p.locator('[data-board-quest="workshop-move-four-lanterns-through-three-workbenches"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

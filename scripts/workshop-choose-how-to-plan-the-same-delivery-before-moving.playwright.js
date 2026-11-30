@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ配達を、地図と行動の条件から計画できました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-how-to-plan-the-same-delivery-before-moving"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

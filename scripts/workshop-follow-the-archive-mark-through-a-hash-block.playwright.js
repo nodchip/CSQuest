@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/三つの文字から照合用の印を計算できました/});
+   const quest=p.locator('[data-board-quest="workshop-follow-the-archive-mark-through-a-hash-block"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

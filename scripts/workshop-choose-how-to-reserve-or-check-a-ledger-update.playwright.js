@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帳面が混み合う時の取引方法を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-how-to-reserve-or-check-a-ledger-update"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

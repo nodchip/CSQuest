@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/順に覚える方法と、離れた札を見る方法を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-compare-recurrent-memory-causal-attention-and-generative-output"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

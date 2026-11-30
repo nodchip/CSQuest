@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/混み合う受付の処理量と待ちを比べられました/});
+   const quest=p.locator('[data-board-quest="workshop-measure-waiting-and-throughput-at-a-busy-counter"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

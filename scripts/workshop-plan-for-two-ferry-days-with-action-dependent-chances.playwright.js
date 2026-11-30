@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/残りの日数に応じて、舟の仕事を選べました/});
+   const quest=p.locator('[data-board-quest="workshop-plan-for-two-ferry-days-with-action-dependent-chances"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/工房どうしで帳面の記録を保てました/});
+   const quest=p.locator('[data-board-quest="workshop-keep-each-workshops-place-in-a-shared-record"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

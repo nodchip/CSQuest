@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/全ての道を覆い、最少個数からの離れ方を確かめました/});
+   const quest=p.locator('[data-board-quest="workshop-cover-every-trail-using-disjoint-pairs-as-a-bound"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

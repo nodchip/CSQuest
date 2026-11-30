@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/届く予定を確かめてから、箱を補充できました/});
+   const quest=p.locator('[data-board-quest="workshop-account-for-the-crates-already-due-before-ordering-more"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

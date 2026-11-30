@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/触れた場所を絵に、灯の位置を音に変えた/});
+   const quest=p.locator('[data-board-quest="workshop-draw-a-touch-map-and-turn-where-a-light-shines-into-tones"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/作業を始める前に必要な置き場所を見積もれました/});
+   const quest=p.locator('[data-board-quest="workshop-estimate-workbench-space-before-running-the-jobs"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

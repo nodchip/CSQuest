@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一つの計測器を次の係に安全に引き継げました/});
+   const quest=p.locator('[data-board-quest="workshop-pass-the-instrument-to-one-responsible-workbench"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

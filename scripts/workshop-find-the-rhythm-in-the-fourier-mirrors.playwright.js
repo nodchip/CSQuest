@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/札の間隔を鏡の山から読み取れました/});
+   const quest=p.locator('[data-board-quest="workshop-find-the-rhythm-in-the-fourier-mirrors"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

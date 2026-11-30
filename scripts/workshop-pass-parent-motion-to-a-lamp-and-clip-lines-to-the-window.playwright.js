@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/親の動きを伝え、窓から見える線だけを残した/});
+   const quest=p.locator('[data-board-quest="workshop-pass-parent-motion-to-a-lamp-and-clip-lines-to-the-window"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

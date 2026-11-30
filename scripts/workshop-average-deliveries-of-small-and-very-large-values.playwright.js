@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな値と大きな値を受け取り、平均を確かめられました/});
+   const quest=p.locator('[data-board-quest="workshop-average-deliveries-of-small-and-very-large-values"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

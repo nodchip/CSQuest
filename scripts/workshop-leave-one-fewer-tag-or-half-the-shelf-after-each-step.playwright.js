@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一枚ずつ進む方法と、候補を半分にする方法を区別できました/});
+   const quest=p.locator('[data-board-quest="workshop-leave-one-fewer-tag-or-half-the-shelf-after-each-step"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの方式で、記録を選ぶ根拠を見分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-compare-two-ways-the-council-accepts-a-ledger"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

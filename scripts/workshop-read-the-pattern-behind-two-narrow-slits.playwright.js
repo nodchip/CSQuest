@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/すき間の先の模様を読み取れました/});
+   const quest=p.locator('[data-board-quest="workshop-read-the-pattern-behind-two-narrow-slits"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/撮る時間、レンズ、光の波長でどう見えるか調べた/});
+   const quest=p.locator('[data-board-quest="workshop-see-what-exposure-focus-and-wavelength-change-in-a-picture"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

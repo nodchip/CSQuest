@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/報酬が増える方向へ、選ぶ確率を調整した/});
+   const quest=p.locator('[data-board-quest="workshop-use-expected-reward-to-improve-a-policy-and-handle-many-states"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

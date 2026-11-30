@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/身ぶりや声が曖昧なとき、確かめてから荷を運べました/});
+   const quest=p.locator('[data-board-quest="workshop-check-what-a-gesture-and-a-companions-expression-can-tell-you"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

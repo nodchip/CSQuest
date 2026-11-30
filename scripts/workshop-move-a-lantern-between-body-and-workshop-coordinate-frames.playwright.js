@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/人形から見た灯の位置を工房の地図に直した/});
+   const quest=p.locator('[data-board-quest="workshop-move-a-lantern-between-body-and-workshop-coordinate-frames"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

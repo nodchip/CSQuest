@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/港と山の両方で予報を使う条件を整理できました/});
+   const quest=p.locator('[data-board-quest="workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

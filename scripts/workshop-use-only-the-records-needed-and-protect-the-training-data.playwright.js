@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/使う記録を絞り、学習後の情報の扱いを確かめた/});
+   const quest=p.locator('[data-board-quest="workshop-use-only-the-records-needed-and-protect-the-training-data"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

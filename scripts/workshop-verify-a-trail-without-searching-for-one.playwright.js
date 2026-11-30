@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/門を巡る順を探す仕事と確かめる仕事を分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-verify-a-trail-without-searching-for-one"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

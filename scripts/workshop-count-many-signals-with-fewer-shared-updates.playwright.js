@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの塔の知らせを効率よく数えられました/});
+   const quest=p.locator('[data-board-quest="workshop-count-many-signals-with-fewer-shared-updates"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/必要な仕事だけを待って出発できました/});
+   const quest=p.locator('[data-board-quest="workshop-load-the-cart-before-everyone-has-finished"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

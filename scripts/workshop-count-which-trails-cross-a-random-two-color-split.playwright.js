@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/無作為に分けた時の平均と、最良の並びを確かめました/});
+   const quest=p.locator('[data-board-quest="workshop-count-which-trails-cross-a-random-two-color-split"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

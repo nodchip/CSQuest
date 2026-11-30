@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/言葉と地面を学び、予測をどう使うか決めた/});
+   const quest=p.locator('[data-board-quest="workshop-learn-from-language-tags-and-marked-rover-terrain-with-care"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

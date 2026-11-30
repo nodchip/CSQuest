@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/立方体と球から、重なる形やくり抜いた形を作った/});
+   const quest=p.locator('[data-board-quest="workshop-classify-points-by-signed-distance-and-combine-solid-shapes"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

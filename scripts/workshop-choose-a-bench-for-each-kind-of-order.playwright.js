@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/注文の種類に合う台が揃いました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-a-bench-for-each-kind-of-order"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
@@ -43,9 +43,19 @@ async page=>{
     if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
    };
    const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
+   const title='注文に合う計算台を選ぶ';
+   await resume();
+   await p.getByRole('button',{name:'学びの掲示板',exact:true}).click();
+   const board=p.getByRole('dialog',{name:'学びの掲示板'});
+   await board.getByLabel('名前や地域').fill(title);
+   await board.getByRole('button',{name:'依頼を探す'}).click();
+   await board.getByText(title,{exact:true}).waitFor();
+   await board.getByRole('button',{name:'掲示板を閉じる'}).click();
+   await open();
+   if(await quest.locator('strong').innerText()!==title)throw Error('regional quest title differs');
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
+   if(await p.locator('h1').innerText()!==title)throw Error('activity title differs');
    stage="choose static instruction bundles and suitable accelerators";
    await answer([0]);await mustShow("XORが読む値は、前の加算で作られます。");await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('incorrect action advanced');
@@ -59,9 +69,11 @@ async page=>{
    await answer([1]);await mustShow("どんな仕事にどんな計算台を選んだか、理由を示せました。");
    await check();
    if(!(await p.locator('#success-dialog').innerText()).includes("データの転送にかかる時間も含めて比べます"))throw Error('lesson missing');
+   if(await p.locator('#new-success .success-detail').innerText()!==title)throw Error('completion identifies a different quest');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
+   if(await p.locator('h1').innerText()!=='注文の種類に合う台が揃いました')throw Error('ending does not describe the outcome');
    const art=p.locator('img[src$="result-workshop-choose-a-bench-for-each-kind-of-order.webp"]');
    await art.evaluate(img=>img.decode());
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');

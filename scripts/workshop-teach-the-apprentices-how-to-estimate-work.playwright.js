@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/初めての仲間に仕事の見積もりを説明できました/});
+   const quest=p.locator('[data-board-quest="workshop-teach-the-apprentices-how-to-estimate-work"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

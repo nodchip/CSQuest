@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/見る側と光の側の道をつなぎ、同じ光を数え直した/});
+   const quest=p.locator('[data-board-quest="workshop-connect-light-and-camera-subpaths-and-weight-shared-routes"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

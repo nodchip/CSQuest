@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/違う道から見つけた地点を一度ずつ調べられました/});
+   const quest=p.locator('[data-board-quest="workshop-mark-the-next-trail-frontier-without-counting-a-place-twice"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/見る側と光の側からたどる描画を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-find-the-first-ray-hit-and-compare-rendering-directions"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/使う記録を計算する場所の近くに置けました/});
+   const quest=p.locator('[data-board-quest="workshop-put-each-kind-of-tag-near-the-work-that-uses-it"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

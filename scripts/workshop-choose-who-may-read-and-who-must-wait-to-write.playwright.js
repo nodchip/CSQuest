@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/帳面の読み手と書き手を無理なく受け入れられました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-who-may-read-and-who-must-wait-to-write"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

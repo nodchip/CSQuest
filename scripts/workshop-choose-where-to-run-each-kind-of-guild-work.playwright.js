@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/仕事ごとに合う計算の置き場所を決められました/});
+   const quest=p.locator('[data-board-quest="workshop-choose-where-to-run-each-kind-of-guild-work"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

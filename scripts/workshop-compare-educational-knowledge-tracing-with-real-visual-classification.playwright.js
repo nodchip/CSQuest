@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/一回の正解から練習を考え、視覚の判断と比べた/});
+   const quest=p.locator('[data-board-quest="workshop-compare-educational-knowledge-tracing-with-real-visual-classification"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

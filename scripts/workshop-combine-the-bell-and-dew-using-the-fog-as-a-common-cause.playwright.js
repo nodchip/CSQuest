@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/鐘と露を合わせ、霧の見込みを調べられました/});
+   const quest=p.locator('[data-board-quest="workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

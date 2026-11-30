@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/模様を作る役と見分ける役の学び方を比べた/});
+   const quest=p.locator('[data-board-quest="workshop-train-a-shape-generator-and-check-its-variety"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

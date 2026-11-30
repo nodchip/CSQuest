@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの箱の境目も含めて温度を計算できました/});
+   const quest=p.locator('[data-board-quest="workshop-share-the-edge-temperatures-before-the-next-tick"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

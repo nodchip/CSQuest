@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/必要な結果だけをそろえて、次の仕事に進めました/});
+   const quest=p.locator('[data-board-quest="workshop-start-the-next-job-with-its-own-results-and-order"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -1,8 +1,8 @@
 const groups=[
- {id:'routes',title:'山道をたどる',quests:['mountain-connect','mountain-hops','mountain-time']},
+ {id:'routes',local:true,title:'山道をたどる',quests:['mountain-connect','mountain-hops','mountain-time']},
  {id:'primroads',title:'集落を道でつなぐ',quests:['mountain-primroads-forest','mountain-primroads-ties','mountain-primroads-compare']},
  {id:'astar',title:'見積もりを使って道を探す',quests:['mountain-astar-uniform','mountain-astar-astar','mountain-astar-compare']},
- {id:'search',title:'道の調べ方を比べる',quests:['search-bfs','search-weighted','search-compare','mountain-route-evidence','mountain-spanning-work']},
+ {id:'search',local:true,title:'道の調べ方を比べる',quests:['search-bfs','search-weighted','search-compare','mountain-route-evidence','mountain-spanning-work']},
  {id:'negativejourney',title:'返礼のある道を調べる',quests:['mountain-negativejourney-greedy','mountain-negativejourney-relax','mountain-negativejourney-compare']},
  {id:'ropegcd',title:'二本の綱を同じ長さに切る',quests:['mountain-ropegcd-first','mountain-ropegcd-second','mountain-ropegcd-third']},
 ];

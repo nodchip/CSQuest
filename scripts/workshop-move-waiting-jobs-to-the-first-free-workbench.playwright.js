@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/空いている台へ仕事を移し、期限のある札も間に合いました/});
+   const quest=p.locator('[data-board-quest="workshop-move-waiting-jobs-to-the-first-free-workbench"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

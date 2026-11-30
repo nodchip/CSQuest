@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/新しい画像を見ながら人形を灯に合わせた/});
+   const quest=p.locator('[data-board-quest="workshop-center-a-lantern-with-new-images-after-each-move"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

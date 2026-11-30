@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/当たりの棚に届きやすくなりました/});
+   const quest=p.locator('[data-board-quest="workshop-make-the-marked-shelves-easier-to-find"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

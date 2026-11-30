@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/機械が解く仕事の変化を、研究の記録からたどれました/});
+   const quest=p.locator('[data-board-quest="workshop-arrange-the-archive-of-ideas-about-intelligent-machines"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

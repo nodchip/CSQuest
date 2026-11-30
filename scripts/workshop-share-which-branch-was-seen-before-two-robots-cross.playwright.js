@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二台の観測を一つの横断計画にまとめた/});
+   const quest=p.locator('[data-board-quest="workshop-share-which-branch-was-seen-before-two-robots-cross"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

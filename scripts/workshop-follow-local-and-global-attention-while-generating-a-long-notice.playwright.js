@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/離れた言葉を見ながら次の語を作る仕組みを調べた/});
+   const quest=p.locator('[data-board-quest="workshop-follow-local-and-global-attention-while-generating-a-long-notice"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

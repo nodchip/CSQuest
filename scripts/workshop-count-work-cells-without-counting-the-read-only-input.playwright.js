@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/入力を読む帯と作業に使う帯を分けられました/});
+   const quest=p.locator('[data-board-quest="workshop-count-work-cells-without-counting-the-read-only-input"]');
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

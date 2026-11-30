@@ -13,30 +13,42 @@ test('the journal introduces the forest and counts distinct local help toward tr
   const first = adventurePlan({ completed: [] }, 'workshop', travelPlaces, ['workshop-opening', 'branch', 'forest'], 'nono');
   assert.equal(first.quest, 'forest');
   assert.equal(first.count, 0);
-  const next = adventurePlan({ completed: ['forest', 'forest'] }, 'workshop', travelPlaces, ['branch', 'forest'], 'kaede');
+  const state = { completed: ['forest', 'forest'] };
+  const next = adventurePlan(state, 'workshop', travelPlaces, ['branch', 'forest'], 'nono');
   assert.equal(next.quest, 'branch');
   assert.equal(next.count, 1);
+  const earlyTravel = adventurePlan(state, 'workshop', travelPlaces, ['branch'], 'kaede');
+  assert.match(earlyTravel.advice, /あと一つ手伝えば/);
+  assert.equal(earlyTravel.quest, undefined);
+  assert.equal(earlyTravel.action, undefined);
 });
 
-test('companions offer a local quest or an available next destination once the current region is helped', () => {
+test('companions offer different actions in a region that still needs help', () => {
   const state = { completed: ['forest', 'branch'], storyKaedeMet: true, mapVisited: ['workshop', 'city'] };
   const unlockedPlaces = travelPlaces.filter(place => ['workshop', 'city', 'river'].includes(place.id));
   assert.deepEqual(adventureCompanions(state), ['nono', 'kaede']);
-  const learning = adventurePlan(state, 'workshop', unlockedPlaces, ['forest', 'loop'], 'nono');
-  assert.equal(learning.quest, 'loop');
-  assert.equal(learning.localProgress, 2);
-  const travel = adventurePlan(state, 'workshop', unlockedPlaces, ['loop'], 'kaede');
+  const learning = adventurePlan(state, 'city', unlockedPlaces, ['city-sort'], 'nono');
+  assert.equal(learning.quest, 'city-sort');
+  assert.equal(learning.localProgress, 0);
+  const travel = adventurePlan(state, 'city', unlockedPlaces, ['city-sort'], 'kaede');
   assert.equal(travel.destination.id, 'river');
   assert.equal(travel.count, 1);
+  assert.equal(travel.quest, undefined);
+  assert.equal(adventurePlan(state, 'city', unlockedPlaces, [], 'nono').action, 'board');
 });
 
 test('the journal follows story, festival and open adventure milestones', () => {
   const plan = state => adventurePlan(state, 'workshop', travelPlaces, [], 'kaede');
-  assert.equal(plan({ completed: completedRegions }).action, 'gathering');
+  const gathering = { completed: completedRegions };
+  assert.equal(plan(gathering).milestone, 'gathering');
+  assert.equal(adventurePlan(gathering, 'workshop', travelPlaces, ['workshop-steps'], 'nono').milestone, 'gathering');
   const storyComplete = { storyClimaxComplete: true, completed: completedRegions };
   assert.equal(plan(storyComplete).count, 0);
   assert.ok(fourRegionIds.includes(plan(storyComplete).destination.id));
   const festivalReady = { ...storyComplete, completed: [...completedRegions, ...completedFestival] };
-  assert.equal(plan(festivalReady).action, 'festival');
-  assert.equal(plan({ ...festivalReady, fourFestivalSeen: true }).action, 'board');
+  assert.equal(plan(festivalReady).milestone, 'festival');
+  assert.equal(adventurePlan(festivalReady, 'workshop', travelPlaces, ['workshop-steps'], 'nono').milestone, 'festival');
+  const openAdventure = { ...festivalReady, fourFestivalSeen: true };
+  assert.equal(plan(openAdventure).action, 'map');
+  assert.equal(adventurePlan(openAdventure, 'workshop', travelPlaces, [], 'nono').action, 'board');
 });
