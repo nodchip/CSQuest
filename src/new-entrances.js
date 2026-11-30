@@ -15261,7 +15261,7 @@ export const newEntrances={
   intro:"工房では、文章を読んで行き先を選ぶ遊びと、立体を照らして動かす遊びを考えています。どこで遊べるようにするかも先に決めます。",
   lesson:"ゲームエンジンは描画、入力、場面、通信などの機能を提供します。作る遊びと対象機器を先に決め、必要な試作、検査、出力と素材の条件に合う道具を選びます。",
   scenarios:[
-   {...scenario("文章と二つの道を選ぶブラウザーの遊びと、立体の模型が当たる遊びでは何を選びますか？",gameEngineAndToolChoice.observe.choices,[gameEngineAndToolChoice.observe.answer],"必要な機能と作る道具"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-observe"},
+   {...scenario("手元の案内板で文章を読み二つの道から選ぶ遊びと、立体の模型を動かし物に当てる遊びでは、どんな道具を選びますか？",gameEngineAndToolChoice.observe.choices,[gameEngineAndToolChoice.observe.answer],"必要な機能と作る道具"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-observe"},
    {...scenario("道具のコードを読め、素材も入手できました。配る前に何を調べますか？",gameEngineAndToolChoice.review.choices,[gameEngineAndToolChoice.review.answer],"選定を確かめる"),operationTrial:"fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-review"},
   ]},
  'workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser':{region:'workshop',title:"三手以内に二つの灯りを点ける遊びを、実際に試そう",goal:"仕様どおりに勝つ場合と時間切れ、再開を試し、別の表示や機器へ移す条件を考えます。",person:'lira',
