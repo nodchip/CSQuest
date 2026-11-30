@@ -15227,7 +15227,7 @@ export const newEntrances={
   intro:"工房の短い場面には、絵の札、立体の模型、音、文章があります。しまうときの大きさと、実際に表示・再生するときの大きさは違う場合があります。",
   lesson:"ゲームの素材には音、画像、立体、文章や触覚などがあります。配る大きさ、表示や再生で使う領域、同じ情報を利用できる方法を媒体ごとに考えます。",
   scenarios:[
-   {...scenario("256×256のRGBA画像を圧縮せずに画面用に置きます。一画素４バイトなら大きさはいくつですか？",gameMediaRepresentations.observe.choices,[gameMediaRepresentations.observe.answer],"素材と表示の領域"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe"},
+   {...scenario("縦横256画素の絵を、色と透け具合も含めてそのまま画面用に置きます。一画素が４バイトなら、絵全体は何バイトですか？",gameMediaRepresentations.observe.choices,[gameMediaRepresentations.observe.answer],"素材と表示の領域"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe"},
    {...scenario("音や振動で知らせる場面を、別の道具でも使えるようにするには何を用意しますか？",gameMediaRepresentations.review.choices,[gameMediaRepresentations.review.answer],"素材ごとの使い方"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review"},
   ]},
  'workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures':{region:'workshop',title:"遊びが重いとき、時間と記録の使い方を調べる",goal:"遊びが遅くなる場所を測る方法を選び、測った結果から分かる範囲を伝える。",person:'lira',
