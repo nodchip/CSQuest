@@ -14476,7 +14476,7 @@ export const newEntrances={
   lesson:"量子鍵配送は光などの量子状態を使い、別の認証経路と検査を組み合わせます。耐量子暗号は量子計算の影響を想定し、通常の計算機で使える鍵共有や署名の仕組みです。",
   scenarios:[
    {...scenario("光を送る側と受ける側が測り方を照合します。次に何を確認しますか？",quantumAndPostQuantum.observe.choices,[quantumAndPostQuantum.observe.answer],"量子鍵配送の模型"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-observe"},
-   {...scenario("通常の計算機で実行した ML-KEM-768 の結果は、何を示していますか？",quantumAndPostQuantum.review.choices,[quantumAndPostQuantum.review.answer],"耐量子の標準の確認"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-review"},
+   {...scenario("光の装置を使わず、普段の計算台で ML-KEM-768 と書いた試験を行いました。その結果から何が分かりますか？",quantumAndPostQuantum.review.choices,[quantumAndPostQuantum.review.answer],"耐量子の標準の確認"),operationTrial:"fpl-workshop-compare-quantum-key-distribution-and-a-post-quantum-key-encapsulation-review"},
   ]},
  'workshop-accept-ledger-transfers-by-checking-signatures-unspent-records-and-history':{region:'workshop',title:"取引の記録を比べ、同じ持ち分を二度渡さないようにしよう",goal:"前の記録とのつながり、取引の資格、皆で履歴を選ぶ決まりを区別します。",person:'lira',
   endingAlt:"三つの取引所には、前の記録の目印を付けた帳面があります。二つの候補の履歴が届き、どこまでの記録を採るかを決めます。",
