@@ -6223,7 +6223,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('どちらの作業台で、次の反復が前の反復の書込みを読みますか？',workshopIndependentIterationsTrials.dependencies.choices,[workshopIndependentIterationsTrials.dependencies.answer],'表の作業欄の番号を比べます。'),operationTrial:'fpl-workshop-independent-iterations-dependencies'},
    {...scenario('初めの値をそろえて逆順にも試すと、どちらの結果が同じですか？',workshopIndependentIterationsTrials.reorder.choices,[workshopIndependentIterationsTrials.reorder.answer],'後の反復が読む時点で、前の結果が入っているかを調べます。'),operationTrial:'fpl-workshop-independent-iterations-reorder'},
-   {...scenario('コンパイラーが反復をまとめるとき、どの判断が元の結果を保ちますか？',workshopIndependentIterationsTrials.compile.choices,[workshopIndependentIterationsTrials.compile.answer],'反復をまたぐ依存を調べた記録と、先ほどの結果を使います。'),operationTrial:'fpl-workshop-independent-iterations-compile'},
+   {...scenario("作業台は、繰り返す指示をまとめて一度に進めたいそうです。元と同じ答えを保てるのは、どのまとめ方ですか？",workshopIndependentIterationsTrials.compile.choices,[workshopIndependentIterationsTrials.compile.answer],'反復をまたぐ依存を調べた記録と、先ほどの結果を使います。'),operationTrial:'fpl-workshop-independent-iterations-compile'},
   ]},
  'workshop-lock-evidence':{region:'workshop',title:'二人が記録に触れた順序を調べる',goal:'同じ記録を守る鍵と、書き終わりを伝える合図を使い分けよう。',person:'lira',
   endingAlt:'二人の職人が記録台で鍵を交わし、隣の台では青い旗で作業の完了を伝える。',
