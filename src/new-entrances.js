@@ -4305,7 +4305,7 @@ export const newEntrances={
    {...scenario('利用しやすくなり、千件だった案内が三千件に増えると想定します。この問いでは全ての負担が件数に比例する模型にします。今までの一日の記録と比べて何が分かりますか？',guideSystemFootprintTrials.scale.choices,[guideSystemFootprintTrials.scale.answer],'一件あたりの違いと、一日全体の違いを分けます。'),operationTrial:'sep-guide-system-footprint-scale'},
    {...scenario('案内所の仕事を家から行う案と、出向いて買っていた品を届けてもらう案が出ました。町の移動が少なくなる前後に何を調べますか？',guideSystemFootprintTrials.modern.choices,[guideSystemFootprintTrials.modern.answer],'減る移動と、家庭の設備、配達の条件の変化を見ます。'),operationTrial:'sep-guide-system-footprint-modern'},
    {...scenario('離れた場所で同じ記録を確かめる方法について、暗号資産などの例を読みます。使う電気を比べるとき、何を調べますか？',guideSystemFootprintTrials.protocols.choices,[guideSystemFootprintTrials.protocols.answer],'どのように記録の合意を得ているかを比べます。'),operationTrial:'sep-guide-system-footprint-protocols'},
-   {...scenario('生成 AI のように、遠くで学習し、求められるたびに計算して返す仕組みがあります。今までの道案内と比べるとき、どこにある負担を分けますか？',guideSystemFootprintTrials.aiCenter.choices,[guideSystemFootprintTrials.aiCenter.answer],'学習したときと使うとき、設備のある場所の条件を区別します。'),operationTrial:'sep-guide-system-footprint-aiCenter'},
+   {...scenario("遠くにあるたくさんの記録から書き方を覚え、頼まれるたびに答えを作る道具があります。今までの道案内と比べるとき、いつどこで使う力や道具を分けて数えますか？",guideSystemFootprintTrials.aiCenter.choices,[guideSystemFootprintTrials.aiCenter.answer],'学習したときと使うとき、設備のある場所の条件を区別します。'),operationTrial:'sep-guide-system-footprint-aiCenter'},
    {...scenario('町の仕事を別の地域に頼み、遠くの人も見られる集まりの掲示を使います。使う場所が増えたときに、どんな影響が起きたかを確かめるには何をしますか？',guideSystemFootprintTrials.shifted.choices,[guideSystemFootprintTrials.shifted.answer],'町の外へ移った負担と、便利さで変わる使い方も調べます。'),operationTrial:'sep-guide-system-footprint-shifted'},
   ]},
  'guide-river-observations':{region:'guide',title:'川の観測を市場と渡し場の知らせに使う',goal:'水位の観測と人からの知らせを比べ、地域で使い続ける方法を考える',person:'marta',
