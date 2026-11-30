@@ -12157,10 +12157,10 @@ export const newEntrances={
  'workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll':{region:'workshop',title:"指で地図の札をめくり、縦にはページを動かそう",goal:"横の移動を札に使い、縦スクロールや操作の取り消しを扱います。",person:'lira',
   endingAlt:"前後のボタンもある小さな地図で、札を指で横へ動かす工房",
   intro:"地図の札は指でめくれます。下に続く案内を読むために、ページもそのまま縦へ動かしたいそうです。",
-  lesson:"タッチやマウスは Pointer Events で共通に扱えます。操作の開始と終了を同じ識別子でつなぎ、移動の距離と向きで処理を決めます。途中で取り消されたときは記録を片付けます。ブラウザーの縦スクロールや拡大を残し、同じ機能を押しボタンでも使えるようにします。",
+  lesson:"タッチやマウスは Pointer Events で共通に扱えます。操作の開始と終了を同じ識別子でつなぎ、移動の距離と向きで処理を決めます。途中で取り消されたときは記録を片付けます。ブラウザーの縦スクロールや拡大を残し、同じ機能を押しボタンでも使えるようにします。ブラウザーから pointercancel が届いた場合にも、続けていると扱っていた操作を終わらせます。",
   scenarios:[
    {...scenario("二つの指の動きのうち、次の札に切り替えるのはどちらですか？",pointerCardPressFlow.gesture.choices,[pointerCardPressFlow.gesture.answer],"横へ札をめくり、縦へはページを動かせるようにする"),operationTrial:"fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-gesture"},
-   {...scenario("指を離す前にブラウザーが操作を取り消したら、何を処理しますか？",pointerCardPressFlow.cancel.choices,[pointerCardPressFlow.cancel.answer],"接触から離すまでに起きること"),operationTrial:"fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel"},
+   {...scenario("旅人が指を離す前に、画面が地図を動かす操作を取りやめました。地図を預かる道具は、残っている何を片づけますか？",pointerCardPressFlow.cancel.choices,[pointerCardPressFlow.cancel.answer],"接触から離すまでに起きること"),operationTrial:"fpl-workshop-turn-a-map-card-with-a-touch-gesture-without-blocking-page-scroll-cancel"},
   ]},
  'workshop-confirm-a-voice-event-when-two-lantern-names-sound-alike':{region:'workshop',title:"名前が似た灯りを、声を聞いた直後に決めないようにしよう",goal:"音声の受け付けから候補、確認、取り消しまでの出来事を扱います。",person:'lira',
   endingAlt:"二つの灯りの名前を声で聞き、候補の札を比べる工房",
