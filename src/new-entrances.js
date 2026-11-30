@@ -4578,7 +4578,7 @@ export const newEntrances={
   intro:'町の読書室で、本に写しを作る条件や、読める人や場所を決める仕組みを使いたいそうです。作者、旅人、図書室の人が、どんなときに助かり、どこで使いづらくなるかを考えます。',
   lesson:'作品を守る技術には、暗号化、透かし、複製と地域の制限などがあります。作者の条件と、読者が使いやすいこと、図書室が保存できることを見ます。法で例外がある場合は、作品と制度、利用の条件を確認し、正規に読める方法を探します。',
   scenarios:[
-   {...sequence('本を守る技術として、暗号化、透かし、写しを扱う制限と、地域による条件があります。この順でどんな働きをするか選んでください。',guideReadingControlsTrials.controls.choices,guideReadingControlsTrials.controls.answer,'何を止めるかと、調べるために印を付けることを分けます。'),operationTrial:'sep-guide-reading-controls-controls'},
+   {...sequence("本を守る四つの決まりを調べます。鍵を持つ人にだけ読めるようにする、出どころの印を付ける、写しを作る操作を限る、地域で扱いを変える、という順で何ができるかを選びましょう。",guideReadingControlsTrials.controls.choices,guideReadingControlsTrials.controls.answer,'何を止めるかと、調べるために印を付けることを分けます。'),operationTrial:'sep-guide-reading-controls-controls'},
    {...scenario('本の透かしには、配った先が分かる印が付いている場合があります。実際に誰が使ったか調べるとき、何を確認しますか？',guideReadingControlsTrials.evaluation.choices,[guideReadingControlsTrials.evaluation.answer],'透かしが入った記録と、誰がコピーを公開したかは別に確かめます。'),operationTrial:'sep-guide-reading-controls-evaluation'},
    {...scenario('作者、購入した読者、図書室では、同じ本を使うために必要なことが違います。道具や提供元が変わった時も考えて、どんな比較をしますか？',guideReadingControlsTrials.interests.choices,[guideReadingControlsTrials.interests.answer],'正規に読める方法、保存、別の使い方や相談先を確かめます。'),operationTrial:'sep-guide-reading-controls-interests'},
    {...scenario('本を開く仕組みのソースを公開していないそうです。秘密を守ることと、長く使えることについてどんな条件を見ますか？',guideReadingControlsTrials.secrecy.choices,[guideReadingControlsTrials.secrecy.answer],'秘密として保護する条件と、仕組みの保守や不具合を分けます。'),operationTrial:'sep-guide-reading-controls-secrecy'},
