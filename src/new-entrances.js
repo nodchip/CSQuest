@@ -4768,7 +4768,7 @@ export const newEntrances={
    {...scenario('担当の台帳を、自分の仕事とは関係なく見たという記録があります。どのような問題を考えますか？',guideAccessLawTrials.purpose.choices,[guideAccessLawTrials.purpose.answer],'見られること、見た目的、本人や組織への影響をそれぞれ考えます。'),operationTrial:'sep-guide-access-law-purpose'},
    {...scenario('別の地域の例として英国の法を調べます。米国の判決を読む場合と、何を区別しますか？',guideAccessLawTrials.different.choices,[guideAccessLawTrials.different.answer],'誰が法律を決め、何を知って行ったことが要件かを読みます。'),operationTrial:'sep-guide-access-law-different'},
    {...scenario('係から、公開できる試作品だけ確認してほしいと頼まれました。作業の許可と起訴方針をどう考えますか？',guideAccessLawTrials.policy.choices,[guideAccessLawTrials.policy.answer],'頼まれた範囲、法と組織の扱い、報告先を別に確かめます。'),operationTrial:'sep-guide-access-law-policy'},
-   {...scenario('米国で2015年に、パスワードに加えて他の認証手段も対象にする案が議論されました。町では提案の利点や課題をどう比べますか？',guideAccessLawTrials.proposals.choices,[guideAccessLawTrials.proposals.answer],'新しい方法に備えることと、権限がある作業まで広く含まない条件を調べます。'),operationTrial:'sep-guide-access-law-proposals'},
+   {...scenario("米国では2015年に、合言葉に加え、本人しか使えない別の証しも法律で扱う案が議論されました。この町では、提案の利点や困る点をどう比べますか？",guideAccessLawTrials.proposals.choices,[guideAccessLawTrials.proposals.answer],'新しい方法に備えることと、権限がある作業まで広く含まない条件を調べます。'),operationTrial:'sep-guide-access-law-proposals'},
    {...scenario('町の会議で台帳の扱いを見直します。どんな内容を住民に伝えますか？',guideAccessLawTrials.decision.choices,[guideAccessLawTrials.decision.answer],'すでに決まっていること、次の案、判断に必要な事実を分けます。'),operationTrial:'sep-guide-access-law-decision'},
   ]},
  'guide-workplace-safeguards':{region:'guide',title:'職員と記録を守る決まりを整える',goal:'職場で使える本人確認の方針と、必要な記録だけを調べる方針を組み立てよう。',person:'marta',
