@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/数を覚える関数を四つの皿で動かす/});
+   const quest=p.getByRole('button',{name:/覚えた数をあとで使う道具を、四つの皿で動かす/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
