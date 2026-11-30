@@ -7261,7 +7261,7 @@ export const newEntrances={
   briefing:"スレッドとプロセスを分け、同じ仕事を進める方法を選ぼう。",
   lesson:"スレッドは実行している場所やスタックを持ち、同じプロセス内で資源を共有できます。別プロセスの記憶は分けて管理し、通信や明示した共有を使います。並行処理では仕事を待つ時間も使えますが、共有する値の更新や作業の順序を調整する必要があります。",
   scenarios:[
-   {...scenario("一つのプロセスの二つのスレッドは、どの状態を別々に持ちますか？",workshopShareTheBenchOrSendANoteTrials.thread.choices,[workshopShareTheBenchOrSendANoteTrials.thread.answer],"進めている手順と、共通に使える記憶を分けます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-thread"},
+   {...scenario("一つの仕事を二人の係で進めます。共有する帳面とは別に、それぞれ手元に持つものは何ですか？",workshopShareTheBenchOrSendANoteTrials.thread.choices,[workshopShareTheBenchOrSendANoteTrials.thread.answer],"進めている手順と、共通に使える記憶を分けます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-thread"},
    {...scenario("4から値を変えたとき、親の値が変わるのはどの実験ですか？",workshopShareTheBenchOrSendANoteTrials.experiment.choices,[workshopShareTheBenchOrSendANoteTrials.experiment.answer],"共有する領域、コピー、パイプの違いを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-experiment"},
    {...scenario("二つの仕事を並行して行うと、何が良くなり、何を確認する必要がありますか？",workshopShareTheBenchOrSendANoteTrials.benefit.choices,[workshopShareTheBenchOrSendANoteTrials.benefit.answer],"台帳を待つ時間と、同じ記録を変えるときの決まりを見ます。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-benefit"},
    {...scenario("どの仕事を同じプロセス内に置き、どの仕事を別にしますか？",workshopShareTheBenchOrSendANoteTrials.design.choices,[workshopShareTheBenchOrSendANoteTrials.design.answer],"共有、分離、手順の依存を手がかりにします。"),operationTrial:"fpl-workshop-share-the-bench-or-send-a-note-design"},
