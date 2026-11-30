@@ -9968,7 +9968,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("左に捕まえた内容を覚えて使うのは、どちらの記法ですか？",ribbonBackreferenceCases.operators.choices,[ribbonBackreferenceCases.operators.answer],"有限状態で読める形と、同じ内容を覚えて照らす形"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-operators"},
    {...scenario("01#10 は二つの決まりでどのような結果になりますか？",ribbonBackreferenceCases.examples.choices,[ribbonBackreferenceCases.examples.answer],"左右を捕まえて照らす実際の結果"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-examples"},
-   {...scenario("後方参照と理論の正規表現、文脈自由文法の関係について言えることは何ですか？",ribbonBackreferenceCases.limitations.choices,[ribbonBackreferenceCases.limitations.answer],"長さが決まっていない左の内容を覚えて照合する"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations"},
+   {...scenario("前に読んだ並びをそのまま覚えて使う札は、短い決まりだけを使う札や、入れ子を作る札でできることと、どう違いますか？",ribbonBackreferenceCases.limitations.choices,[ribbonBackreferenceCases.limitations.answer],"長さが決まっていない左の内容を覚えて照合する"),operationTrial:"fpl-workshop-tell-exactly-which-half-the-pattern-remembers-limitations"},
   ]},
  'workshop-compare-the-same-calculation-on-different-models':{region:'workshop',title:"同じ計算を別々の模型で比べる",resultTitle:"違う道具でできる計算の範囲を考えられました",goal:"同じ答えが出る例と、ある仕事が模型全体でできるかという問いを分けましょう。",person:'lira',
   endingAlt:"作業台を並べた工房で、職人が種類の違う道具で同じ印を作っています。",
