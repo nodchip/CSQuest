@@ -6387,7 +6387,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("2、3、4で足し算と掛け算をする式に二通りの括弧を付けるとどうなりますか？",workshopExpressionRulesTrials.precedence.choices,[workshopExpressionRulesTrials.precedence.answer],"掛け算と足し算を先にまとめた場合を比べます。"),operationTrial:"fpl-workshop-expression-rules-precedence"},
    {...scenario("引き算が二回続く場合、どちらからまとめるとどう変わりますか？",workshopExpressionRulesTrials.associativity.choices,[workshopExpressionRulesTrials.associativity.answer],"括弧に入る数を見ます。"),operationTrial:"fpl-workshop-expression-rules-associativity"},
-   {...scenario("値を返すときに記録する関数は、JavaScriptで何から呼ばれますか？",workshopExpressionRulesTrials.evaluation.choices,[workshopExpressionRulesTrials.evaluation.answer],"演算のまとまりと、値を取る順番を分けます。"),operationTrial:"fpl-workshop-expression-rules-evaluation"},
+   {...scenario("答えを用意できたときに記録する仕事を、指示書にあらかじめ登録します。その仕事を呼ぶのはどの係ですか？",workshopExpressionRulesTrials.evaluation.choices,[workshopExpressionRulesTrials.evaluation.answer],"演算のまとまりと、値を取る順番を分けます。"),operationTrial:"fpl-workshop-expression-rules-evaluation"},
    {...scenario("規則の違いで観測が変わる例を選びます。",workshopExpressionRulesTrials.cases.choices,[workshopExpressionRulesTrials.cases.answer],"答え、呼出し順、途中の更新も比べます。"),operationTrial:"fpl-workshop-expression-rules-cases"},
   ]},
  'workshop-delayed-decisions':{region:'workshop',title:"必要になったときだけ道具を動かす",goal:"値を先に作る場合と、選んだ操作だけを後で動かす場合を比べよう。",person:'lira',
