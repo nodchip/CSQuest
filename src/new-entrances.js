@@ -6413,9 +6413,9 @@ export const newEntrances={
   intro:"工房では、札を数えるために別の工房の道具を借ります。その道具は、札に見える文字を一つずつ数えるのとは違うきまりで動くそうです。借りる方法と渡す札の形を調べましょう。",
   lesson:"外部呼出しは、別の言語やシステムライブラリーにある機能を再利用します。関数を見つけるだけでなく、呼出し規約、引数と戻り値の型、文字の表し方と渡した領域の寿命を合わせます。",
   scenarios:[
-   {...scenario("別の言語の関数を呼ぶには、どんな情報を合わせますか？",workshopSystemLibraryLinksTrials.call.choices,[workshopSystemLibraryLinksTrials.call.answer],"名前と値の受渡しを別々に考えます。"),operationTrial:"fpl-workshop-system-library-links-call"},
+   {...scenario("別の書き方の指示で動く道具へ仕事を頼むには、どんな決まりを合わせますか？",workshopSystemLibraryLinksTrials.call.choices,[workshopSystemLibraryLinksTrials.call.answer],"名前と値の受渡しを別々に考えます。"),operationTrial:"fpl-workshop-system-library-links-call"},
    {...scenario("文字を渡すと、strlenは何を数えますか？",workshopSystemLibraryLinksTrials.representation.choices,[workshopSystemLibraryLinksTrials.representation.answer],"バイトと文字は同じとは限らず、最初のゼロが区切りです。"),operationTrial:"fpl-workshop-system-library-links-representation"},
-   {...scenario("別のOSでも外部の機能を利用したい場合、何を調べますか？",workshopSystemLibraryLinksTrials.portability.choices,[workshopSystemLibraryLinksTrials.portability.answer],"読み込む場所と値の意味、失敗する場合を分けます。"),operationTrial:"fpl-workshop-system-library-links-portability"},
+   {...scenario("別の種類の作業台でも、外の工房の道具を借りたいそうです。動かせるか調べるには何を確認しますか？",workshopSystemLibraryLinksTrials.portability.choices,[workshopSystemLibraryLinksTrials.portability.answer],"読み込む場所と値の意味、失敗する場合を分けます。"),operationTrial:"fpl-workshop-system-library-links-portability"},
   ]},
  'workshop-rules-and-storage':{region:'workshop',title:"札の形と、箱の値が変わる規則を調べる",goal:"名前と箱のつながりから、札がどの値を読み書きするか追おう。",person:'lira',
   endingAlt:"見習いが二つの名前から同じ箱に伸びた線をたどり、次の操作の灯りをつける。",
