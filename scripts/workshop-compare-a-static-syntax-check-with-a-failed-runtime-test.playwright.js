@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/文法の検査が通っても、動かした試験が失敗する例を調べよう/});
+   const quest=p.getByRole('button',{name:/書き方が合っていても動かない指示書を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

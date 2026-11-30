@@ -13241,7 +13241,7 @@ export const newEntrances={
    {...scenario("開発の先端が動いたあと、どの版を検査したかどう確かめますか？",releaseTagAndRollback.observe.choices,[releaseTagAndRollback.observe.answer],"実Gitで目印を読み直した結果"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-observe"},
    {...scenario("次の版をやめて戻る場合、どんな条件を先に試しますか？",releaseTagAndRollback.review.choices,[releaseTagAndRollback.review.answer],"次の版で問題が出たとき"),operationTrial:"fpl-workshop-identify-a-tested-release-by-tag-and-keep-a-rollback-version-review"},
   ]},
- 'workshop-compare-a-static-syntax-check-with-a-failed-runtime-test':{region:'workshop',title:"文法の検査が通っても、動かした試験が失敗する例を調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+ 'workshop-compare-a-static-syntax-check-with-a-failed-runtime-test':{region:'workshop',title:"書き方が合っていても動かない指示書を調べる",goal:"指示書が書き方の決まりを守っていても、動かすと失敗する場面を確かめる",person:'lira',
   endingAlt:"予約できる残りを返す道具が、数をそのまま引いていました。工房は実行せずに調べることと、動かして結果を見ることを組み合わせます。",
   intro:"予約できる残りを返す道具が、数をそのまま引いていました。工房は実行せずに調べることと、動かして結果を見ることを組み合わせます。",
   lesson:"静的な検査は実行せずに、構文、規約、型などの性質を調べられます。動的な検査は特定の入力に対する実行結果を調べます。開発に両方を組み込み、調べた性質、版と条件を記録します。",
