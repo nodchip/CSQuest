@@ -6082,8 +6082,8 @@ export const newEntrances={
   lesson:'注釈は、操作の意味などを追加する目印です。Java の実行時注釈は、読み取る処理がなければ本体の動きを変えません。共通の関数を明示的に呼んだり、IDE で重複を関数へ移したりする方法もあります。どの操作に共通の処理が付くかを確かめます。',
   scenarios:[
    {...scenario('書く操作と修理に @Trace を付けました。直接呼ぶ場合と、目印を調べる係を通す場合で、どこに記録が出ますか？',workshopMarkedToolsTrials.marks.choices,[workshopMarkedToolsTrials.marks.answer],'目印を付けたことと、実際に目印を読んだことを区別します。'),operationTrial:'fpl-workshop-marked-tools-marks'},
-   {...scenario('目印を使う代わりに、既存の記録を一つの共通処理にまとめます。手作業やIDEで、どう呼び出しますか？',workshopMarkedToolsTrials.alternatives.choices,[workshopMarkedToolsTrials.alternatives.answer],'どの処理を共通にし、どこから呼ぶかを決めます。'),operationTrial:'fpl-workshop-marked-tools-alternatives'},
-   {...scenario('修理に記録を足します。読む処理には足しません。関数の呼出しと注釈では、何を見て正しいか確かめますか？',workshopMarkedToolsTrials.changes.choices,[workshopMarkedToolsTrials.changes.answer],'実際の呼出し箇所と、注釈を読んでから動く入口を確かめます。'),operationTrial:'fpl-workshop-marked-tools-changes'},
+   {...scenario("目印で記録を足す代わりに、何度も出る記録の手順を一つにまとめます。手で直す場合と、指示書を直す道具を使う場合で、元の場所からどう呼び出しますか？",workshopMarkedToolsTrials.alternatives.choices,[workshopMarkedToolsTrials.alternatives.answer],'どの処理を共通にし、どこから呼ぶかを決めます。'),operationTrial:'fpl-workshop-marked-tools-alternatives'},
+   {...scenario("修理したときだけ帳面に印を足し、読むだけのときには足しません。手順の呼び出しを使う案と、目印を付ける案では、何を見て確かめますか？",workshopMarkedToolsTrials.changes.choices,[workshopMarkedToolsTrials.changes.answer],'実際の呼出し箇所と、注釈を読んでから動く入口を確かめます。'),operationTrial:'fpl-workshop-marked-tools-changes'},
   ]},
  'workshop-tile-addresses':{region:'workshop',title:'棚の番号を三つの方法で調べる',goal:'配列と記録の置き方から、必要な道具が入った場所を見つけよう。',person:'lira',
   endingAlt:'旅人とリラが二行三列の仕切りの一枚を取り出し、机の参照札を比べる。',
