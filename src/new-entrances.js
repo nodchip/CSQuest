@@ -6737,7 +6737,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("手動と自動のどちらにも共通する許可を、どうまとめますか？",workshopAClockToKeepBitsTrials.gateTrace.choices,[workshopAClockToKeepBitsTrials.gateTrace.answer],"許可が0のときは、どちらを操作しても扉は開きません。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-gateTrace"},
    {...scenario("入力が変わった後で、いつ記憶石の出力が変わりますか？",workshopAClockToKeepBitsTrials.storage.choices,[workshopAClockToKeepBitsTrials.storage.answer],"同じ入力に対し、最初の合図の前と後を比べます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-storage"},
-   {...scenario("左右のビットを一緒に更新するとき、どの時点の値を使いますか？",workshopAClockToKeepBitsTrials.sequential.choices,[workshopAClockToKeepBitsTrials.sequential.answer],"それぞれを更新する前に、同じ時点の二つのビットを読みます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-sequential"},
+   {...scenario("左右の０と１の印を同じ合図で書き換えます。それぞれの次の値を決めるとき、どの時点の印を使いますか？",workshopAClockToKeepBitsTrials.sequential.choices,[workshopAClockToKeepBitsTrials.sequential.answer],"それぞれを更新する前に、同じ時点の二つのビットを読みます。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-sequential"},
    {...scenario("書込み先を変えながら、どうすれば別々の値を保てますか？",workshopAClockToKeepBitsTrials.memory.choices,[workshopAClockToKeepBitsTrials.memory.answer],"番地、許可、合図を一つずつ確認します。"),operationTrial:"fpl-workshop-a-clock-to-keep-bits-memory"},
   ]},
  'workshop-gate-through-one-shift':{region:'workshop',title:"庭の入口で、灯りが変わる決まりを組む",goal:"到着から通過、勤務終了までに必要な状態と、移るきっかけを決めよう。",person:'lira',
