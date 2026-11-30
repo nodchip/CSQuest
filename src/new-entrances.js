@@ -7863,7 +7863,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの計算なら、値を四つずつまとめて進められますか？",differentMachinesShareWork.within.choices,[differentMachinesShareWork.within.answer],"一つ前に出した値が必要かを調べます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-within"},
    {...scenario("出力された命令と試した値から何が分かりますか？",differentMachinesShareWork.compiler.choices,[differentMachinesShareWork.compiler.answer],"命令が何個の値に対応し、出力をどう確かめたか見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-compiler"},
-   {...scenario("CPUとGPUは何を同時に進められますか？",differentMachinesShareWork.across.choices,[differentMachinesShareWork.across.answer],"別の注文を準備する場所と、最初の注文の集計を始める時刻を見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-across"},
+   {...scenario("別々の指示を扱う計算台と、同じ作業をたくさん並べられる計算台があります。二台でどの仕事を同時に進められますか？",differentMachinesShareWork.across.choices,[differentMachinesShareWork.across.answer],"別の注文を準備する場所と、最初の注文の集計を始める時刻を見ます。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-across"},
    {...scenario("小さな注文の計算を、どちらの台に任せますか？",differentMachinesShareWork.decision.choices,[differentMachinesShareWork.decision.answer],"GPUを使うときは、値の受け渡しも時刻表に入っています。"),operationTrial:"fpl-workshop-let-different-machines-share-the-work-decision"},
   ]},
  'workshop-read-the-same-tiles-as-number-or-command':{region:'workshop',title:"同じ石板を、数と命令に読み分ける",goal:"同じ印の並びを、数として読むときと、指示として読むときで比べる",person:'lira',
