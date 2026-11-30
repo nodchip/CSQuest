@@ -11244,7 +11244,7 @@ export const newEntrances={
   intro:"工房には、重みが変わるたびに反応が変わる予測器と、初めの反応だけで追いかける簡単な模型があります。",
   lesson:"ニューラル接線カーネルは、重みを動かしたときの出力の変化を入力間で比べます。初めの反応がほぼ一定なら学習を説明する近似に使えますが、有限の模型は更新で反応が変わることがあります。",
   scenarios:[
-   {...scenario("二つの入力の反応で、接線カーネルの値はどうなりますか？",NeuralTangentWorkshop.kernel.choices,[NeuralTangentWorkshop.kernel.answer],"同じ重みを変えたときの反応を比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-kernel"},
+   {...scenario("二つの入力について、同じ調整つまみを少し動かしたときの反応を測りました。二つの反応がどれだけ同じ向きに動くかを表す値はどうなりますか？",NeuralTangentWorkshop.kernel.choices,[NeuralTangentWorkshop.kernel.answer],"同じ重みを変えたときの反応を比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-kernel"},
    {...scenario("一度の更新で、それぞれの予測はいくつになりますか？",NeuralTangentWorkshop.step.choices,[NeuralTangentWorkshop.step.answer],"一組の実験例で、最初の更新を見比べる"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-step"},
    {...scenario("近似をどのような条件で使いますか？",NeuralTangentWorkshop.limit.choices,[NeuralTangentWorkshop.limit.answer],"近似の使い方を決める"),operationTrial:"fpl-workshop-compare-a-frozen-neural-tangent-with-a-changing-training-path-limit"},
   ]},
