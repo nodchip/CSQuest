@@ -8262,7 +8262,7 @@ export const newEntrances={
    {...scenario("担当番号に応じて、何を読み、どこへ置きますか？",pairsWithoutExtraSlots.definition.choices,[pairsWithoutExtraSlots.definition.answer],"二つの入力でも、出力でも、同じ番号を使います。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-definition"},
    {...scenario("一組128人で10,003要素を計算する時、最後の組はどうしますか？",pairsWithoutExtraSlots.groups.choices,[pairsWithoutExtraSlots.groups.answer],"全要素を覆い、残りの担当には読み書きさせません。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-groups"},
    {...scenario("値と書込みの範囲が合うと、どう確かめますか？",pairsWithoutExtraSlots.values.choices,[pairsWithoutExtraSlots.values.answer],"有効な全要素と、変わるはずのない場所を調べます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-values"},
-   {...scenario("GPUに頼んだ答えは、いつ読むことができますか？",pairsWithoutExtraSlots.read.choices,[pairsWithoutExtraSlots.read.answer],"計算を頼んだ時刻と、読めるようになった時刻を分けます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-read"},
+   {...scenario("横に並んだ作業台へ数の計算を頼みました。頼んだ側はいつ、その答えを読めますか？",pairsWithoutExtraSlots.read.choices,[pairsWithoutExtraSlots.read.answer],"計算を頼んだ時刻と、読めるようになった時刻を分けます。"),operationTrial:"fpl-workshop-add-each-pair-without-touching-extra-slots-read"},
   ]},
  'workshop-keep-the-ledger-while-just-one-worker-holds-it':{region:'workshop',title:"帳面を一人ずつ使い、加算が消えないようにする",goal:"更新が重なった場合を追い、一人だけが帳面を変更できるようにしよう。",person:'lira',
   endingAlt:"工房で二人の職人が共通の台帳を囲み、一人だけが使える留め具を確認している。",
