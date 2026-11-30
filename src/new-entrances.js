@@ -7155,7 +7155,7 @@ export const newEntrances={
   lesson:"シェルでは、OSが提供するファイルやプロセスの機能をコマンドで利用し、出力を次の処理へ渡せます。システムプログラミングでは、ライブラリのAPIなどを通して同じ機能を呼べます。データの出力、処理の終了コード、起動時に渡す環境の設定は別々に扱います。",
   scenarios:[
    {...sequence("台帳から灯油の行を抜き出して数えるには、仕事をどの順につなぎますか？",workshopWorkFromTheCommandLineTrials.pipeline.choices,workshopWorkFromTheCommandLineTrials.pipeline.answer,"まずどこから行が来るか考えます。"),operationTrial:"fpl-workshop-work-from-the-command-line-pipeline"},
-   {...scenario("シェルとプログラムでは、同じファイルをどう読みますか？",workshopWorkFromTheCommandLineTrials.interfaces.choices,[workshopWorkFromTheCommandLineTrials.interfaces.answer],"使う窓口が違っても、同じ記録へ依頼できるか見ます。"),operationTrial:"fpl-workshop-work-from-the-command-line-interfaces"},
+   {...scenario("指示を受け付ける窓口から読む場合と、道具の指示書に書いて読む場合とでは、同じ帳面にどう頼みますか？",workshopWorkFromTheCommandLineTrials.interfaces.choices,[workshopWorkFromTheCommandLineTrials.interfaces.answer],"使う窓口が違っても、同じ記録へ依頼できるか見ます。"),operationTrial:"fpl-workshop-work-from-the-command-line-interfaces"},
    {...scenario("値を受け取ったこと、処理が終わった状態、起動前に渡した設定は同じ情報ですか？",workshopWorkFromTheCommandLineTrials.results.choices,[workshopWorkFromTheCommandLineTrials.results.answer],"どこから結果を受け取ったかを分けます。"),operationTrial:"fpl-workshop-work-from-the-command-line-results"},
    {...scenario("次の道具を動かすとき、何を渡し、何を返してもらいますか？",workshopWorkFromTheCommandLineTrials.boundaries.choices,[workshopWorkFromTheCommandLineTrials.boundaries.answer],"処理の前と後で、使う情報が違います。"),operationTrial:"fpl-workshop-work-from-the-command-line-boundaries"},
   ]},
