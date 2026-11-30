@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/読み取りが止まる文法を組み直す/});
+   const quest=p.getByRole('button',{name:/途中で止まる読み取り機の決まりを直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
