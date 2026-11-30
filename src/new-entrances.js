@@ -6348,7 +6348,7 @@ export const newEntrances={
   lesson:"並列計算では入力を分け、部分結果をまとめます。同じメモリーを読める場合と、別の場所から値を受け取る場合で、必要な処理が変わります。台が増えるときはまとめる段階とやり取りも確かめます。",
   scenarios:[
    {...scenario("二つの台が分けて計算した二乗和はどうまとめますか？",workshopParallelWorkroomsTrials.round.choices,[workshopParallelWorkroomsTrials.round.answer],"両方の部分結果を使います。"),operationTrial:"fpl-workshop-parallel-workrooms-round"},
-   {...scenario("同じ配列を使う場合と、台の間で値を送る場合は何が違いますか？",workshopParallelWorkroomsTrials.infrastructure.choices,[workshopParallelWorkroomsTrials.infrastructure.answer],"どの台が入力を持つかを見ます。"),operationTrial:"fpl-workshop-parallel-workrooms-infrastructure"},
+   {...scenario("二組が同じ棚の並びを使う場合と、それぞれの台から使う値を相手へ渡す場合では、何をそろえる必要がありますか？",workshopParallelWorkroomsTrials.infrastructure.choices,[workshopParallelWorkroomsTrials.infrastructure.answer],"どの台が入力を持つかを見ます。"),operationTrial:"fpl-workshop-parallel-workrooms-infrastructure"},
    {...scenario("8台の答えを直列と木の形で集めます。何が変わりますか？",workshopParallelWorkroomsTrials.networks.choices,[workshopParallelWorkroomsTrials.networks.answer],"足す総数と、同時に足せる組を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-networks"},
    {...scenario("台数を増やした効果を測るとき、仕事の量をどう決めますか？",workshopParallelWorkroomsTrials.scaling.choices,[workshopParallelWorkroomsTrials.scaling.answer],"総量を固定する場合と台ごとの量を保つ場合を分けます。"),operationTrial:"fpl-workshop-parallel-workrooms-scaling"},
   ]},
