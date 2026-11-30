@@ -14444,7 +14444,7 @@ export const newEntrances={
    {...scenario("手紙を受け取る場所で、内容と書き手をどのように確かめますか？",signedDispatchVerification.observe.choices,[signedDispatchVerification.observe.answer],"二つの証拠"),operationTrial:"fpl-workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-observe"},
    {...scenario("同じ署名を、別の本文について検証するとどうなりましたか？",signedDispatchVerification.review.choices,[signedDispatchVerification.review.answer],"RFC 8032 の例を実行"),operationTrial:"fpl-workshop-distinguish-an-integrity-fingerprint-from-a-verified-edwards-curve-signature-review"},
   ]},
- 'workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret':{region:'workshop',title:"秘密を見せずに持っていることを示し、後出しできないようにしよう",goal:"新しい問いの認証、秘密を明かさない証明、選び直せない封印を区別します。",person:'lira',
+ 'workshop-choose-a-fresh-challenge-and-keep-a-proof-from-revealing-the-secret':{region:'workshop',title:"秘密を見せずに持っていることを示し、後出しできないようにしよう",goal:"新しい問いで相手を確かめる、秘密を伏せたまま証しを示す、後から選び直せない封をする方法を選ぶ",person:'lira',
   endingAlt:"工房の扉は、前の通行の返事を使えないようにします。集いでは、後から別の答えへ替えられない札も作ります。",
   intro:"工房の扉は、前の通行の返事を使えないようにします。集いでは、後から別の答えへ替えられない札も作ります。",
   lesson:"認証の問いに新しさを使う方法、証明で秘密の根拠を明かさない方法、決めた内容を後で変えられないようにする方法は、別々の性質を守ります。",
