@@ -5350,9 +5350,9 @@ export const newEntrances={
    {...scenario('(8-3)-2 の括弧を表す札を外しても、先に求める差は変わりません。二種類の木は、それぞれ何を残しますか？',workshopGrammarTreesTrials.trees.choices,[workshopGrammarTreesTrials.trees.answer],'どの文法規則を使ったかと、計算順に必要な情報を比べます。'),operationTrial:'fpl-workshop-grammar-trees-trees'},
    {...scenario("8-、8-true、8/0 が届きました。札の並びを読むとき、計算に使える種類か確かめるとき、実際に計算するときのどこで止まりますか？",workshopGrammarTreesTrials.semantics.choices,[workshopGrammarTreesTrials.semantics.answer],'木ができるか、子の型が合うか、実行して値が出るかを順に確かめます。'),operationTrial:'fpl-workshop-grammar-trees-semantics'},
   ]},
- 'workshop-grammar-routes':{region:'workshop',title:'構文図をたどって文法を作る',goal:'指示書の分かれ道を図でたどり、通れる書き方を規則の札にまとめる',person:'lira',
+ 'workshop-grammar-routes':{region:'workshop',title:"巻物の読み方を地図から札へ写す",goal:'指示書の分かれ道を図でたどり、通れる書き方を規則の札にまとめる',person:'lira',
   endingAlt:'精霊の工房でリラと旅人が、巻物の分かれ道を指でたどり、必要な記号の札を集める。',
-  intro:'工房の奥から、巻物の読み方を道順で示した古い構文図が出てきました。リラが読み取り機に登録できるよう、道順を文法に書き換え、届いた巻物を通してみてください。',
+  intro:"工房の奥で、巻物を読む順を地図にした古い紙を見つけました。読み取り機に使えるよう、地図の道順を書き換えの札に写し、届いた巻物を通してみてください。",
   briefing:'Cの条件文、宣言、反復文を構文図から読み、BNFと拡張BNFで表します。',
   lesson:'構文図は、使える文字や記号の順を矢印で表します。BNFでは、分かれ道を規則の候補に分けます。拡張BNFでは、この巻物の角括弧のように、省略できる部分をまとめて表せます。while の構文図では書く条件とブロックは一組です。実行時には条件を調べ直して処理を繰り返します。',
   scenarios:[
