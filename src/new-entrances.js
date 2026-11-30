@@ -11062,7 +11062,7 @@ export const newEntrances={
    {...scenario("記録を訂正したら何が分かりますか？",ReviewableSupportScore.counter.choices,[ReviewableSupportScore.counter.answer],"本人が記録の誤りを申し出た"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-counter"},
    {...scenario("何を確かめてから予測に任せますか？",ReviewableSupportScore.rely.choices,[ReviewableSupportScore.rely.answer],"人が予測の使い道を決める"),operationTrial:"fpl-workshop-trace-a-candidate-score-and-know-what-its-explanation-proves-rely"},
   ]},
- 'workshop-use-an-image-generator-for-a-draft-and-check-relationships':{region:'workshop',title:"生成した下絵の位置や数を確かめる",resultTitle:"生成した下絵の位置や数を確かめた",goal:"画像生成の使い道を決め、モデルが間違えやすい条件と影響を確認してください。",person:'lira',
+ 'workshop-use-an-image-generator-for-a-draft-and-check-relationships':{region:'workshop',title:"生成した下絵の位置や数を確かめる",resultTitle:"生成した下絵の位置や数を確かめた",goal:"絵を作る道具をどこで使うか決め、描き間違いが起こりやすい条件と、その影響を確かめる",person:'lira',
   endingAlt:"祭りの下絵の候補と実際の道の資料を並べて確認する絵師",
   intro:"祭りの下絵を作る仕掛けが届きました。見た目の整った絵でも、頼んだ位置や数が合っているかを調べます。",
   lesson:"画像生成モデルは、文などを手掛かりに新しい絵を作ります。出力の見た目が自然でも、品の数や位置関係が指示どおりとは限りません。求められる正確さに応じて、確認の方法を選びます。",
