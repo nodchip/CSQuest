@@ -7165,7 +7165,7 @@ export const newEntrances={
   lesson:"OSは一体型、階層型、モジュール型、マイクロカーネル、ユニカーネルなどの考え方で組めます。部品を取り替えやすいこと、異なる権限や記憶の範囲で故障を抑えること、部品の間で情報を渡す費用は別々に比べます。運用で変更や復旧を行うときの約束も決めます。",
   scenarios:[
    {...scenario("基本ソフトの部品は、どこで分けて組みますか？",workshopFitThePiecesOfAnOperatingSystemTrials.designs.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.designs.answer],"部品の開発方法と、動いているときの権限を区別します。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-designs"},
-   {...scenario("同じファイルを読み、結果を返すときの境界の通過はどう違いますか？",workshopFitThePiecesOfAnOperatingSystemTrials.trace.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.trace.answer],"記録を読む係と装置を動かす係が、どこにいるか確かめます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-trace"},
+   {...scenario("同じ帳面を開いて結果を返すとき、どの仕事で、作業台を預かる係に引き継ぎますか？",workshopFitThePiecesOfAnOperatingSystemTrials.trace.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.trace.answer],"記録を読む係と装置を動かす係が、どこにいるか確かめます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-trace"},
    {...scenario("記録の担当が故障した場合、他の作業はどうなりますか？",workshopFitThePiecesOfAnOperatingSystemTrials.repair.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.repair.answer],"部品がどの記憶や権限を共有するか見ます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-repair"},
    {...scenario("部品を替え、再び仕事を始める時に何を試しますか？",workshopFitThePiecesOfAnOperatingSystemTrials.operation.choices,[workshopFitThePiecesOfAnOperatingSystemTrials.operation.answer],"交換する部分と、外から頼む約束を分けます。"),operationTrial:"fpl-workshop-fit-the-pieces-of-an-operating-system-operation"},
   ]},
