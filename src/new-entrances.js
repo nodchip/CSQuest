@@ -7385,7 +7385,7 @@ export const newEntrances={
   lesson:"Multicsやx86には、機械を使える範囲を分ける保護リングがあります。x86では、ゲストの中で使う特権レベルと、仮想化を管理するCPUの区分を分けます。初期の起動や機械の管理を支えるファームウェアと、それを実行する別のハードウェアが使われる場合もあります。",
   scenarios:[
    {...scenario("Multicsとx86では、どんな区分を使って機械を守りますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.history.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.history.answer],"使える権限と、その権限を使う機能を見ます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-history"},
-   {...scenario("仮想化された機械のOSは、どこまで管理できますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.guests.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.guests.answer],"ゲストの中と、ゲストそのものを管理する側を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-guests"},
+   {...scenario("一つの設備に置いた別の作業場では、そこを預かる係はどこまで管理できますか？",workshopWhoGuardsEachRoomOfTheMachineTrials.guests.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.guests.answer],"ゲストの中と、ゲストそのものを管理する側を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-guests"},
    {...scenario("リング−1やリング−2と呼ばれることがあるのは、どんな仕組みですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.terms.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.terms.answer],"x86の特権レベル、仮想化、ファームウェアなどの管理を分けます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-terms"},
    {...scenario("分離や起動の確認がそれぞれ守る範囲はどこまでですか？",workshopWhoGuardsEachRoomOfTheMachineTrials.limits.choices,[workshopWhoGuardsEachRoomOfTheMachineTrials.limits.answer],"守りを実行する側の設定、更新、許可も確かめます。"),operationTrial:"fpl-workshop-who-guards-each-room-of-the-machine-limits"},
   ]},
