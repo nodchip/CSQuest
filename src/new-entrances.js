@@ -6071,10 +6071,10 @@ export const newEntrances={
   intro:'書く仕事には、名前や受け取る値が違うものがあります。書く処理の中でも、指定した形に合うものだけに記録を付けてください。先に組み込む場合と、道具を読み込むときに組み込む場合も比べます。',
   lesson:'ポイントカットは、名前と型などの条件でジョインポイントを選びます。AspectJ では呼出し側の call と、実行する側の execution を区別できます。織り込みはコンパイル時やクラスの読込み時に行えます。組み込んだ処理を条件によって動かすことと、実行中にコードを差し替えることは別です。',
   scenarios:[
-   {...scenario('名前が write で始まり、引数と戻り値が String のメソッドの実行にだけ記録を付けます。どの仕事を選びますか？',workshopWovenRecordsTrials.select.choices,[workshopWovenRecordsTrials.select.answer],'名前だけで選ばず、引数と結果の型を比べます。'),operationTrial:'fpl-workshop-woven-records-select'},
+   {...scenario("名前が write で始まり、文字を受け取って文字を返す仕事を動かしたときだけ、帳面に残します。どの仕事が当てはまりますか？",workshopWovenRecordsTrials.select.choices,[workshopWovenRecordsTrials.select.answer],'名前だけで選ばず、引数と結果の型を比べます。'),operationTrial:'fpl-workshop-woven-records-select'},
    {...scenario('呼出し側の call とメソッドの execution の両方に記録を付けます。本体と合わせてどの順になりますか？',workshopWovenRecordsTrials.points.choices,[workshopWovenRecordsTrials.points.answer],'呼ぶ場所と、呼ばれてから入る場所を区別します。'),operationTrial:'fpl-workshop-woven-records-points'},
-   {...scenario('コンパイル時、JVM が読むとき、実行中に設定だけを変えるときで、組み込む時点はどう違いますか？',workshopWovenRecordsTrials.phases.choices,[workshopWovenRecordsTrials.phases.answer],'コードの組込みと、そのコードを使うかの設定を分けます。'),operationTrial:'fpl-workshop-woven-records-phases'},
-   {...scenario('AspectJ でコンパイル時と読込み時の二通りを実行します。実行ログと元のクラスファイルはどうなりますか？',workshopWovenRecordsTrials.logs.choices,[workshopWovenRecordsTrials.logs.answer],'実行したものと、保存されているファイルを別々に調べます。'),operationTrial:'fpl-workshop-woven-records-logs'},
+   {...scenario("指示を動く形に直すとき、作業台へ読み込むとき、すでに動く道具の設定だけを変えるときでは、記録の仕掛けが入る時点がどう違いますか？",workshopWovenRecordsTrials.phases.choices,[workshopWovenRecordsTrials.phases.answer],'コードの組込みと、そのコードを使うかの設定を分けます。'),operationTrial:'fpl-workshop-woven-records-phases'},
+   {...scenario("同じ仕事に、動かせる形へ直すときと、作業台へ読み込むときの二通りで記録の仕掛けを足します。動いたときの記録と、元からある動作用の巻物は、それぞれどうなりますか？",workshopWovenRecordsTrials.logs.choices,[workshopWovenRecordsTrials.logs.answer],'実行したものと、保存されているファイルを別々に調べます。'),operationTrial:'fpl-workshop-woven-records-logs'},
   ]},
  'workshop-marked-tools':{region:'workshop',title:'記録する道具に目印を付け、確認する係を置く',goal:'目印を読む方法と、共通の処理を明示して呼ぶ方法を比べよう。',person:'lira',
   endingAlt:'旅人とリラが札の角の小さな印を確かめ、印の付いた二つの道具だけを記録する。',
