@@ -10284,7 +10284,7 @@ export const newEntrances={
   intro:"三つの塔につける灯りを選びます。使える色は塔ごとに決まっており、隣には同じ色を使えません。失敗したときにどこまで戻るか、先に候補を絞れるか調べます。",
   lesson:"制約充足では、変数に値を割り当てて条件を満たします。アーク整合性では、隣の変数のどの候補とも両立しない値を外し、戻って試す仕事を減らせる場合があります。",
   scenarios:[
-   {...scenario("三つの塔の問題で、変数、値の候補、制約は何ですか？",towerArcConsistencyCases.model.choices,[towerArcConsistencyCases.model.answer],"三つの塔の色を、使える色と隣の条件で表す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-model"},
+   {...scenario("三つの塔の灯りを決めます。決めるもの、選べる色、守る決まりをそれぞれ挙げましょう。",towerArcConsistencyCases.model.choices,[towerArcConsistencyCases.model.answer],"三つの塔の色を、使える色と隣の条件で表す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-model"},
    {...scenario("Aを赤にして先に進めなくなったら、どこへ戻りますか？",towerArcConsistencyCases.backtrack.choices,[towerArcConsistencyCases.backtrack.answer],"A、B、Cの順に赤から先に試す"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-backtrack"},
    {...scenario("隣の色で支えられない候補を先に外すと、候補数と探索回数はどう変わりますか？",towerArcConsistencyCases.arc.choices,[towerArcConsistencyCases.arc.answer],"探索前に、隣で支えられる色を調べる"),operationTrial:"fpl-workshop-narrow-the-lantern-towers-colors-before-backtracking-arc"},
   ]},
