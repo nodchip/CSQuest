@@ -5473,11 +5473,11 @@ export const newEntrances={
   intro:'精霊は、灯りの箱を二つ受け取って、片方に1、もう片方に2を足すことができます。別々の箱を渡すつもりで同じ箱を二度渡したときや、作業を途中で止めたとき、手元の数がどうなるか試しましょう。',
   lesson:'値渡しは値を写し、参照渡しは呼び出し元の場所を使います。値結果渡しでは、一度局所に写してから正常に戻るときに書き戻す方式があります。局所の値を読む時点も、先に計算する値呼び、使うたび評価する名前呼び、最初の結果を保存する必要呼びで異なります。',
   scenarios:[
-   {...scenario('10の箱を同じ手続きに二回渡します。aを1、bを2増やすと、三つの引数渡しで外側の箱はいくつになりますか？',workshopPassingLanternsTrials.pass.choices,[workshopPassingLanternsTrials.pass.answer],'同じ場所に書くか、別々に写してから書き戻すかを区別します。'),operationTrial:'fpl-workshop-passing-lanterns-pass'},
+   {...scenario("10の箱を同じ道具に二度渡し、手元の a を１、b を２増やします。三通りの渡し方では、外に残した箱がそれぞれいくつになりますか？",workshopPassingLanternsTrials.pass.choices,[workshopPassingLanternsTrials.pass.answer],'同じ場所に書くか、別々に写してから書き戻すかを区別します。'),operationTrial:'fpl-workshop-passing-lanterns-pass'},
    {...scenario('箱を指す参照を値として渡し、元の箱の数を増やしたあと、局所の参照を別の箱に差し替えます。外からはどう見えますか？',workshopPassingLanternsTrials.reference.choices,[workshopPassingLanternsTrials.reference.answer],'参照が指す箱を変えることと、参照を入れていた変数を変えることを分けます。'),operationTrial:'fpl-workshop-passing-lanterns-reference'},
    {...scenario('呼ぶたび次の数を作る式を渡します。その式の値を二回使う場合と、一度も使わない場合を比べてください。',workshopPassingLanternsTrials.delayed.choices,[workshopPassingLanternsTrials.delayed.answer],'渡したとき、使うたび、初めて使うときのどこで式を評価しますか？'),operationTrial:'fpl-workshop-passing-lanterns-delayed'},
    {...scenario('一つ目の箱を1増やしたところで例外が起きました。正常に戻るときだけ書き戻す方式と、直接渡した方式では何が残りますか？',workshopPassingLanternsTrials.exits.choices,[workshopPassingLanternsTrials.exits.answer],'もう外に書き込んだ値と、まだ局所にある値を分けます。'),operationTrial:'fpl-workshop-passing-lanterns-exits'},
-   {...scenario('隣の工房の機能を借りながら、値を伝える場所を決めます。引数・戻り値、非局所、大域、モジュールをどう使い分けますか？',workshopPassingLanternsTrials.interfaces.choices,[workshopPassingLanternsTrials.interfaces.answer],'引数と戻り値で何を見せるか、別の巻物に何を公開するかを考えます。'),operationTrial:'fpl-workshop-passing-lanterns-interfaces'},
+   {...scenario("隣の工房へ仕事を頼みます。頼むときに値を渡す方法、作業場の外にある箱を読む方法、工房全体で数を共有する方法、別にまとめた道具を借りる方法を、どう使い分けますか？",workshopPassingLanternsTrials.interfaces.choices,[workshopPassingLanternsTrials.interfaces.answer],'引数と戻り値で何を見せるか、別の巻物に何を公開するかを考えます。'),operationTrial:'fpl-workshop-passing-lanterns-interfaces'},
   ]},
  'workshop-lantern-meanings':{region:'workshop',title:'灯りの巻物が何をするか四つの見方で調べる',goal:'木を組み、実行の手順、入力と結果、保証する条件、外に見える知らせを比べよう。',person:'lira',
   endingAlt:'木でできた小さな劇場を囲んで、光のついた灯りと三場面の幕、外に届く光を見る職人たち。',
