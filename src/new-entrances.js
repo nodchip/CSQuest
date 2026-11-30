@@ -14391,7 +14391,7 @@ export const newEntrances={
   lesson:"暗号の部品は、内容を隠す、変更を見つける、送り手の鍵を確かめるなど役割が違います。認証付き暗号を正しく使い、正しい記録が再び届く場合は別に扱います。",
   scenarios:[
    {...scenario("隠した手紙の内容と変更の両方に備えるには、何を選びますか？",verifiedCryptographicBlocks.observe.choices,[verifiedCryptographicBlocks.observe.answer],"暗号の部品"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-observe"},
-   {...scenario("認証に成功した同じ手紙が次の日も届きました。どうしますか？",verifiedCryptographicBlocks.review.choices,[verifiedCryptographicBlocks.review.answer],"検証の記録と再送"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-review"},
+   {...scenario("送り手と中身を確かめられた手紙が、翌日も同じ内容で届きました。どう扱いますか？",verifiedCryptographicBlocks.review.choices,[verifiedCryptographicBlocks.review.answer],"検証の記録と再送"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-review"},
   ]},
  'workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions':{region:'workshop',title:"祭りの文字遊びを、字の置換と場所の入替えで解こう",goal:"小さい規則で暗号化・復元し、どんな手がかりが残るか比べます。",person:'lira',
   endingAlt:"集いの遊びでは『ABCD』という四つの印を使います。文字を別の字に変える方法と、位置を変える方法があります。",
