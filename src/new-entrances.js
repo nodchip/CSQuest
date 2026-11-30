@@ -6888,7 +6888,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("二つの巻物を別の棚に置くと、読取りの時間はどう変わりますか？",workshopTrackTheSlowPathTrials.paths.choices,[workshopTrackTheSlowPathTrials.paths.answer],"一度入れた写しが次の読取りまで残るか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-paths"},
    {...scenario("前の命令の結果を使うとき、待つか値をすぐ渡すとどう変わりますか？",workshopTrackTheSlowPathTrials.instructions.choices,[workshopTrackTheSlowPathTrials.instructions.answer],"どの方法でも、正しい青の値が出たか確かめます。"),operationTrial:"fpl-workshop-track-the-slow-path-instructions"},
-   {...scenario("キャッシュにないだけの時と、ページが主記憶にない時はどう違いますか？",workshopTrackTheSlowPathTrials.page.choices,[workshopTrackTheSlowPathTrials.page.answer],"値を書いた場所が、今どの層で使えるか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-page"},
+   {...scenario("近くの棚に控えがない場合と、いま使う記録を置く大棚にも目的の頁がない場合とでは、次にどう調べるかがどう違いますか？",workshopTrackTheSlowPathTrials.page.choices,[workshopTrackTheSlowPathTrials.page.answer],"値を書いた場所が、今どの層で使えるか見ます。"),operationTrial:"fpl-workshop-track-the-slow-path-page"},
    {...scenario("千件のうち一件しかない遅い経路も、全体に影響しますか？",workshopTrackTheSlowPathTrials.cost.choices,[workshopTrackTheSlowPathTrials.cost.answer],"回数だけでなく、一件の費用を掛けます。"),operationTrial:"fpl-workshop-track-the-slow-path-cost"},
   ]},
  'workshop-listen-for-the-busy-step':{region:'workshop',title:"二つの道具で、工房の装置が時間を使う場所を調べる",goal:"板を加工する仕事と集計する仕事を測り、どちらに時間がかかるかを確かめる",person:'lira',
