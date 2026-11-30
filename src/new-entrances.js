@@ -8887,7 +8887,7 @@ export const newEntrances={
   lesson:"パイプなどの入出力では、取得したバイト数、今は何も読めない状態、入力が終わった状態を区別します。読む長さの指定は一度の上限です。読み手が閉じられた入力を判断する前に、すでにバッファにある情報を読み取れる場合があります。",
   scenarios:[
    {...scenario("書き口は一つ開いていて、いま読み口に何もありません。どう判断しますか？",pipeReadStates.empty.choices,[pipeReadStates.empty.answer],"後から書き込まれる可能性を考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-empty"},
-   {...scenario("上限16バイトで、ABCの3バイトが届きました。どう扱いますか？",pipeReadStates.read.choices,[pipeReadStates.read.answer],"上限と、実際の読取りの長さを見ます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-read"},
+   {...scenario("一度に受け取るのは最大16バイトです。届いたのは ABC の３バイトでした。受け手は何を帳面に残しますか？",pipeReadStates.read.choices,[pipeReadStates.read.answer],"上限と、実際の読取りの長さを見ます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-read"},
    {...scenario("最後の書き口が閉じました。すでに届いたABCが残っているときはどうしますか？",pipeReadStates.eof.choices,[pipeReadStates.eof.answer],"残りの情報と、その次の読取りを順に考えます。"),operationTrial:"fpl-workshop-read-the-chute-until-all-its-writers-have-left-eof"},
   ]},
  'workshop-put-each-kind-of-tag-near-the-work-that-uses-it':{region:'workshop',title:"仕事ごとにデータを置く場所を選ぶ",resultTitle:"使う記録を計算する場所の近くに置けました",goal:"荷札を使う作業の近くに置き、運ぶ時間と並べる順を比べる",person:'lira',
