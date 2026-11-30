@@ -7628,7 +7628,7 @@ export const newEntrances={
   lesson:"仮想化の古典的な要件では、実機に近い振る舞い、管理側による資源の制御、効率を考えます。ゲストの中でさらに仮想機械を動かすには、仮想化に要る仕組みを内側へ用意します。ページの入替えが多く仕事が進まないスラッシングは、記憶の割当てなどの問題です。",
   scenarios:[
    {...scenario("二つの工房が三ページずつ使うとき、枠を何個ずつ渡すと使い直せますか？",workshopMakeAWorkroomInsideAWorkroomTrials.pressure.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.pressure.answer],"二枠と三枠で、使いたいページの取寄せが何回起こるか見ます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-pressure"},
-   {...scenario("仮想化して動かす機械について、どんなことを満たす必要がありますか？",workshopMakeAWorkroomInsideAWorkroomTrials.properties.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.properties.answer],"見える振る舞い、管理できる範囲、時間の使い方を分けます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-properties"},
+   {...scenario("一つの設備に別の作業場を置く仕組みは、使う人から見るとどんな条件を満たす必要がありますか？",workshopMakeAWorkroomInsideAWorkroomTrials.properties.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.properties.answer],"見える振る舞い、管理できる範囲、時間の使い方を分けます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-properties"},
    {...scenario("普通の計算と、記憶を割り当てる命令は、同じように実行できますか？",workshopMakeAWorkroomInsideAWorkroomTrials.instructions.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.instructions.answer],"直接進められる操作と、管理側へ通すべき操作を調べます。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-instructions"},
    {...scenario("内側にも工房を作ることと、ページを何度も入れ替えることは同じ問題ですか？",workshopMakeAWorkroomInsideAWorkroomTrials.nested.choices,[workshopMakeAWorkroomInsideAWorkroomTrials.nested.answer],"内側が使う機能と、その仕事が使う記憶を区別します。"),operationTrial:"fpl-workshop-make-a-workroom-inside-a-workroom-nested"},
   ]},
