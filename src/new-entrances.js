@@ -8841,7 +8841,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("四以上を二倍して足すと、合計はいくつですか？",parallelSelectionAndSum.scalar.choices,[parallelSelectionAndSum.scalar.answer],"どの札が合計に含まれるか確認しましょう。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-scalar"},
    {...scenario("複数の札を同時に見ます。条件に合わない札と範囲外の枠はどうしますか？",parallelSelectionAndSum.lanes.choices,[parallelSelectionAndSum.lanes.answer],"足し算の結果を変えない値を考えます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-lanes"},
-   {...scenario("GPUから三つの小計が返りました。CPUの検算とどう比べますか？",parallelSelectionAndSum.reduce.choices,[parallelSelectionAndSum.reduce.answer],"個別の小計から全体の合計を求めます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-reduce"},
+   {...scenario("並んだ計算台から三つの小計が返りました。一台ですべて足した検算と照らし合わせるには、どうしますか？",parallelSelectionAndSum.reduce.choices,[parallelSelectionAndSum.reduce.answer],"個別の小計から全体の合計を求めます。"),operationTrial:"fpl-workshop-let-many-calculators-filter-and-sum-the-tags-reduce"},
   ]},
  'workshop-give-each-tally-keeper-a-mailbox':{region:'workshop',title:"数える係ごとに伝言を振り分ける",resultTitle:"東西の集計係が別々に伝言を扱えました",goal:"伝言、係の手元の記録、返事の順序を分けて考えよう。",person:'lira',
   endingAlt:"東と西の集計係が別々の木箱から伝言を取り出し、それぞれの小さな帳面を更新している。",
