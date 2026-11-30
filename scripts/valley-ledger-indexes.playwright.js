@@ -23,7 +23,7 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#valley-ledger-indexes-trial');
    const report=p.locator('#valley-ledger-indexes-trial-results');
-   const quest=p.getByRole('button',{name:/配達札を探しやすい索引を作る/});
+   const quest=p.getByRole('button',{name:/配達札をすぐに探せる目印を作る/});
    const open=async()=>{
     await click('#valley-open-quests');
     const group=p.getByRole('button',{name:/荷物と届け先を確かめる/});
