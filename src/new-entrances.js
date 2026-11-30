@@ -7620,7 +7620,7 @@ export const newEntrances={
    {...scenario("二つの工房の仮想番地670は、実機のどこを指しますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.address.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.address.answer],"ゲスト内で414になってから、実機の枠を調べます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-address"},
    {...scenario("ゲストが書くことを許したページでも、どこで止まる場合がありますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.rights.answer],"二段階の許可をそれぞれ調べます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-rights"},
    {...scenario("同じ仮想の装置に見える場合、実機では何が仕事を受け持ちますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.devices.answer],"ゲストに見せる操作と、実機が使うものを分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-devices"},
-   {...scenario("CPUや共有のキューが支えると、どの仕事を減らせますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.answer],"そのまま進める操作と、管理が必要な操作を分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-hardware"},
+   {...scenario("計算用の部品や、順番待ちの札を共有する仕掛けを使うと、作業場を管理する係はどの仕事を減らせますか？",workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.choices,[workshopAlignTwoMapsBeforeOpeningABoxTrials.hardware.answer],"そのまま進める操作と、管理が必要な操作を分けます。"),operationTrial:"fpl-workshop-align-two-maps-before-opening-a-box-hardware"},
   ]},
  'workshop-make-a-workroom-inside-a-workroom':{region:'workshop',title:"工房の中にも工房を作り、その仕事に使う記憶を用意する",goal:"ゲストの中にまたゲストを作る条件と、記憶不足の問題を分けよう。",person:'lira',
   endingAlt:"大きな工房の中で、仲間が小さな工房の機械と、その仕事に必要な三枚の台帳を用意している。",
