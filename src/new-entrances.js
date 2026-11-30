@@ -15237,7 +15237,7 @@ export const newEntrances={
   lesson:"ゲームの時間とメモリは、目的に合う道具で別々に測ります。サンプリングと呼出しの記録、配列が持つデータとプロセス全体のメモリの違いを考えます。",
   scenarios:[
    {...scenario("止まる場所を追う仕事、時間を使う場所を見つける仕事、素材の版を残す仕事にどの道具を使いますか？",gameProfileTimeAndMemory.observe.choices,[gameProfileTimeAndMemory.observe.answer],"使う言語、確認と運用"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-observe"},
-   {...scenario("CPUのサンプルに、実行した関数の名前が個別には出ませんでした。何を報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
+   {...scenario("計算台が何をしているかを何度か記録しましたが、個々の手順の名前までは分かりませんでした。測った結果をどう報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
   ]},
  'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader':{region:'workshop',title:"同じ面を、なだらかな色と二段の色で描き比べよう",goal:"頂点を変えずに、画素ごとの色を決める処理を選んで試します。",person:'lira',
   endingAlt:"工房の看板の形はそのままに、色がなだらかに変わる見た目を、暗い色と明るい色の二段に変えます。",
