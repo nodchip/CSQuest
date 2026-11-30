@@ -251,7 +251,7 @@ export const legacyQuestTitles={
   "river-functional-pipeline": "道具を順番に使う",
   "river-type-tools": "札を道具に合わせる",
   "river-type-record": "水門の点検票を作る",
-  "river-type-branch": "型を調べる時を比べる",
+  "river-type-branch": "札を確かめる時を変えて試す",
   "city-depflow-line": "先に必要な準備を進める",
   "city-depflow-branch": "二つの準備をつなぐ",
   "city-depflow-cycle": "進まない約束を調べる",
