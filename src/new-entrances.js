@@ -5206,10 +5206,10 @@ export const newEntrances={
   intro:'リラが、束数から灯りを決める道具を作っています。数字と点灯の記録を間違ってつながないように、道具の入口と出口、値を保管する欄を確かめましょう。',
   lesson:'型は、持てる値と、その値にできる操作の約束です。数や真偽のような基本型から、記録、和、配列、列、関数、参照の型を作れます。変数、引数、結果、記録の欄にはそれぞれ型があります。型を合わせると誤った接続を防げます。希望の動作になったかは、実行する例や別の検査で確かめます。',
   scenarios:[
-   {...scenario('Rustで、0〜255の束数、点灯か消灯か、温度3.5、一文字の灯を表します。どの型に入れますか？',workshopTypedLanternsTrials.scalar.choices,[workshopTypedLanternsTrials.scalar.answer],'整数・小数を扱う型、真偽、文字を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-scalar'},
+   {...scenario("束数０〜255、点灯か消灯か、温度3.5、「灯」の一文字をしまいます。どの値に、どの箱を使いますか？",workshopTypedLanternsTrials.scalar.choices,[workshopTypedLanternsTrials.scalar.answer],'整数・小数を扱う型、真偽、文字を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-scalar'},
    {...scenario('束数と点灯を記録し、別の欄では値がないことも表したいそうです。さらに二つの数を決まった順で持たせます。何を組み合わせますか？',workshopTypedLanternsTrials.built.choices,[workshopTypedLanternsTrials.built.answer],'両方を保つ組、いずれかの状態を表す型、長さも決まった配列を区別します。'),operationTrial:'fpl-workshop-typed-lanterns-built'},
-   {...scenario('束数 count の変数、灯りを決める関数、点灯の記録をつなげます。値を受け渡す場所ごとに型を選びましょう。',workshopTypedLanternsTrials.call.choices,[workshopTypedLanternsTrials.call.answer],'引数は束数です。戻り値は点灯するかどうかです。参照の札にも注目します。'),operationTrial:'fpl-workshop-typed-lanterns-call'},
-   {...scenario('束数の例とは別に、正負のある数で試します。3で点灯し、−2で消灯したいとき、道具の型を合わせれば十分ですか？',workshopTypedLanternsTrials.legal.choices,[workshopTypedLanternsTrials.legal.answer],'型が合う場合でも、出てきた灯りをひっくり返すと結果が変わります。'),operationTrial:'fpl-workshop-typed-lanterns-legal'},
+   {...scenario("束数の箱 count、灯りを決める道具、点灯を残す帳面をつなぎます。受け渡すものは数か、点灯するかどうかの印か、それぞれに合う札を選びましょう。",workshopTypedLanternsTrials.call.choices,[workshopTypedLanternsTrials.call.answer],'引数は束数です。戻り値は点灯するかどうかです。参照の札にも注目します。'),operationTrial:'fpl-workshop-typed-lanterns-call'},
+   {...scenario("別の灯りを、３ではともして、−２では消したいそうです。正負のある数を受け取れる箱を選べば、これだけで希望どおりに動きますか？",workshopTypedLanternsTrials.legal.choices,[workshopTypedLanternsTrials.legal.answer],'型が合う場合でも、出てきた灯りをひっくり返すと結果が変わります。'),operationTrial:'fpl-workshop-typed-lanterns-legal'},
   ]},
  'workshop-typing-time':{region:'workshop',title:'分かれ道の誤りを見つけて直す',goal:'使う前に調べる言語と使うときに調べる言語を比べ、誤りの場所を直そう。',person:'lira',
   endingAlt:'工房でリラと旅人が、別々に分かれた木の道具の通り道を点検する。',
