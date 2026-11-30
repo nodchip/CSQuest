@@ -4443,7 +4443,7 @@ export const newEntrances={
    {...scenario('日本の iモードと、タッチ画面や Web を組み合わせたスマートフォンの資料があります。広がり方を比べるとき、どんな条件を見ますか？',archiveMobileCloudTrials.portable.choices,[archiveMobileCloudTrials.portable.answer],'携帯の道具のほかに、回線やアプリ、用途と地域を見ます。'),operationTrial:'archive-mobile-cloud-portable'},
    {...scenario('ケニアでは携帯電話で送金し、近くの代理店などで現金を扱う仕組みが広まりました。何を見れば、どんな条件で使えたか分かりますか？',archiveMobileCloudTrials.payments.choices,[archiveMobileCloudTrials.payments.answer],'通信と端末だけでなく、お金を使う仕事や持ち込める場所を考えます。'),operationTrial:'archive-mobile-cloud-payments'},
    {...scenario('書庫から離れた場所にある設備を借りられます。一台を決めて借りる方法と、必要なときだけ使う量を増減する方法では、何が違いますか？',archiveMobileCloudTrials.cloud.choices,[archiveMobileCloudTrials.cloud.answer],'共有すること、必要に応じて設備を使えること、利用した量を記録することを考えます。'),operationTrial:'archive-mobile-cloud-cloud'},
-   {...sequence('完成して運用されるアプリを使うこと、自分のアプリを載せること、計算や保存の基盤から使うことの順に、合う説明を並べます。',archiveMobileCloudTrials.models.choices,archiveMobileCloudTrials.models.answer,'どこから自分で用意し、どこまで貸してもらうかを見ます。'),operationTrial:'archive-mobile-cloud-models'},
+   {...sequence("出来上がった道具を借りて使う、自分で作った道具を借りた場所に置く、計算と保管に使う設備から借りる。この順で、合う説明を並べてください。",archiveMobileCloudTrials.models.choices,archiveMobileCloudTrials.models.answer,'どこから自分で用意し、どこまで貸してもらうかを見ます。'),operationTrial:'archive-mobile-cloud-models'},
    {...scenario('書庫から離れると通信が途切れます。持ち歩く道具で開いた帳面について、通信がない時と戻った時に何を確かめますか？',archiveMobileCloudTrials.continuity.choices,[archiveMobileCloudTrials.continuity.answer],'端末にある資料と、遠くにありまだ届いていない資料を区別します。'),operationTrial:'archive-mobile-cloud-continuity'},
    {...scenario('離れていても同じ掲示で交流できます。本人が端末で選ぶ範囲と、遠くの設備を運営する人の仕事について、何を比べますか？',archiveMobileCloudTrials.social.choices,[archiveMobileCloudTrials.social.answer],'いつでも話せることと、写真や位置を誰に渡すかを分けます。'),operationTrial:'archive-mobile-cloud-social'},
   ]},
