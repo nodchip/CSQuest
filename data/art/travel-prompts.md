@@ -32,7 +32,7 @@ One isolated small fantasy wooden windmill for a warm Japanese storybook waterco
 
 # 試作地図の画像
 
-参照：`data/art/world-map.png`。
+参照：`data/art/world-map.webp`。
 
 指示：Create a wide illustrated fantasy world map background for an interactive Japanese adventure game. Use the reference for its inviting storybook watercolor style, an angled overhead view, soft warm daylight, crisp readable terrain. Composition: a coastline and sea at bottom left; rolling green lowlands across bottom; a river running roughly vertically through the right-center lowlands; a broad forest at upper left; a narrow bridge across a stream beside a meadow in the upper middle; a mountain range in the upper middle rising toward a valley at upper right; mist at the far upper right; clouds above the mountains. Leave spacious readable terrain throughout for twelve separately overlaid interactive place icons. No labels, no text, no map pins, no roads connecting unrelated places, no compass, no UI, no large structures or villages. Map extends to all edges; no parchment border.
 

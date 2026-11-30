@@ -1,6 +1,6 @@
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
-import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 
 const out='dist';
 await mkdir(out,{recursive:true});
@@ -10,6 +10,10 @@ for(const path of ['workshop.js','workshop-preview.html','src/workshop-preview.j
 // The in-game sources and audit documents also refer to individual modules.
 for(const path of ['src','docs','data','style.css','CSQUEST_GOAL.md','favicon.png']){
   await cp(path,`${out}/${path}`,{recursive:true});
+}
+const sourceArt=new Set(await readdir('data/art'));
+for(const file of await readdir(`${out}/data/art`,{withFileTypes:true})){
+  if(file.isFile()&&!sourceArt.has(file.name))await rm(`${out}/data/art/${file.name}`,{force:true});
 }
 
 const result=await build({

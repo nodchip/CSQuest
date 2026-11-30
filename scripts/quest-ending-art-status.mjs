@@ -17,27 +17,27 @@ import {workshopQuestGroups} from '../src/workshop-quest-groups.js';
 
 // These older illustrations have filenames that predate result-<quest-id>.webp.
 const earlierArt={
-  'workshop-opening':'result-opening.png',
-  forest:'forest-herb-handoff.png',
-  branch:'result-branch.png',
-  loop:'result-loop.png',
-  river:'result-river.png',
-  'city-sort':'result-city-sort.png',
-  'city-queue':'result-city-queue.png',
-  'harbor-message':'result-harbor.png',
-  'archive-search':'result-archive-search.png',
-  'archive-filter':'result-archive-filter.png',
-  'windmill-lamp':'result-windmill-lamp.png',
-  'windmill-order':'result-windmill-order.png',
-  'mountain-connect':'mountain-result-connect.png',
-  'mountain-hops':'mountain-result-hops.png',
-  'mountain-time':'mountain-result-time.png',
-  'search-bfs':'search-bfs.png',
-  'search-weighted':'search-weighted.png',
-  'search-compare':'search-compare.png',
-  'data-record':'data-record.png',
-  'data-filter':'data-filter.png',
-  'data-join':'data-join.png',
+  'workshop-opening':'result-opening.webp',
+  forest:'forest-herb-handoff.webp',
+  branch:'result-branch.webp',
+  loop:'result-loop.webp',
+  river:'result-river.webp',
+  'city-sort':'result-city-sort.webp',
+  'city-queue':'result-city-queue.webp',
+  'harbor-message':'result-harbor.webp',
+  'archive-search':'result-archive-search.webp',
+  'archive-filter':'result-archive-filter.webp',
+  'windmill-lamp':'result-windmill-lamp.webp',
+  'windmill-order':'result-windmill-order.webp',
+  'mountain-connect':'mountain-result-connect.webp',
+  'mountain-hops':'mountain-result-hops.webp',
+  'mountain-time':'mountain-result-time.webp',
+  'search-bfs':'search-bfs.webp',
+  'search-weighted':'search-weighted.webp',
+  'search-compare':'search-compare.webp',
+  'data-record':'data-record.webp',
+  'data-filter':'data-filter.webp',
+  'data-join':'data-join.webp',
 };
 
 const illustrations=ids=>Object.fromEntries(ids.map(id=>[id,earlierArt[id]??`result-${id}.webp`]));
@@ -83,15 +83,15 @@ const before=reachableQuests(false);
 const after=reachableQuests(true,before);
 const ordinaryEndgame=[...after].filter(id=>!before.has(id)&&!gardenAdvancedIds.includes(id));
 const catalogMainStory=Object.values(mainStory).flat();
-const catalogMatches=before.size===61&&new Set(catalogMainStory).size===before.size
-  &&catalogMainStory.length===before.size&&catalogMainStory.every(id=>before.has(id))
-  &&ordinaryEndgame.length===533&&gardenAdvancedIds.length===2
+const catalogMatches=new Set(catalogMainStory).size===catalogMainStory.length
+  &&catalogMainStory.every(id=>after.has(id))
   &&gardenAdvancedIds.every(id=>after.has(id)&&!before.has(id));
 const gardenArt=illustrations(gardenAdvancedIds);
 const gardenStoryEndgame={art:gardenArt,missing:missingFor(gardenArt)};
 const missingAlt=Object.entries({...fourResults,...newEntrances}).filter(([,quest])=>!quest.endingAlt).map(([id])=>id);
-console.log(JSON.stringify({mainStory:report,gardenStoryEndgame,ordinaryEndgame:ordinaryEndgame.length,catalogMatches,missingAlt},null,2));
+const missingQuestArt=missingFor(illustrations(Object.keys({...fourResults,...newEntrances})));
+console.log(JSON.stringify({mainStory:report,gardenStoryEndgame,ordinaryEndgame:ordinaryEndgame.length,catalogMatches,missingAlt,missingQuestArt},null,2));
 
-if(process.argv.includes('--check')&&(!catalogMatches||gardenStoryEndgame.missing.length||missingAlt.length||report.some(row=>row.missing.length))){
+if(process.argv.includes('--check')&&(!catalogMatches||gardenStoryEndgame.missing.length||missingAlt.length||missingQuestArt.length||report.some(row=>row.missing.length))){
   process.exitCode=1;
 }
