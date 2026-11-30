@@ -6918,7 +6918,7 @@ export const newEntrances={
   intro:"工房の装置に短い試験をかけたら、記録がほぼ0になりました。計算が早かったか、そもそも仕事をしなかったかを調べます。測るための余分な時間や、先に試した装置だけが払う費用も見てください。",
   lesson:"マイクロベンチマークは小さな処理を測ります。結果を捨てるとコンパイラーが計算を取り除く場合があります。時計の読み取り、時計が刻む細かさ、実行の順、最初の準備の影響も見ます。短い試験で速くなった部分と、人が使う全体の時間を分けます。",
   scenarios:[
-   {...scenario("結果を使わない関数は、最適化の後で同じ計算をしましたか？",workshopDidWeActuallyTimeTheWorkTrials.optimized.choices,[workshopDidWeActuallyTimeTheWorkTrials.optimized.answer],"結果を使う版でも同じ設定で、中間の命令を比べます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-optimized"},
+   {...scenario("答えを後で使わない道具を試しました。無駄な仕事を減らすように札を書き直したあとも、同じ計算は行われましたか？",workshopDidWeActuallyTimeTheWorkTrials.optimized.choices,[workshopDidWeActuallyTimeTheWorkTrials.optimized.answer],"結果を使う版でも同じ設定で、中間の命令を比べます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-optimized"},
    {...scenario("測るたびに固定で2拍かかります。10回まとめたら一回あたりの表示はどう変わりますか？",workshopDidWeActuallyTimeTheWorkTrials.clock.choices,[workshopDidWeActuallyTimeTheWorkTrials.clock.answer],"一回の測定の費用を、実際に行った回数で分けます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-clock"},
    {...scenario("その場で一度試す場合と、何度も実行する場合は何をそろえますか？",workshopDidWeActuallyTimeTheWorkTrials.warm.choices,[workshopDidWeActuallyTimeTheWorkTrials.warm.answer],"最初の読み込みや、既に記憶にある材料にも注意します。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-warm"},
    {...scenario("この短い試験から、どの範囲の結果を使えますか？",workshopDidWeActuallyTimeTheWorkTrials.checking.choices,[workshopDidWeActuallyTimeTheWorkTrials.checking.answer],"やりたい仕事が動いたかと、時間に含めた区間を見ます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-checking"},
