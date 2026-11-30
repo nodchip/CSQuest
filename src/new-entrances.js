@@ -8950,8 +8950,8 @@ export const newEntrances={
   intro:"荷の帳面を持ち運ぶ前に、内容を伝言に収めます。送り手と受け手が同じ取り決めで読めるか確かめましょう。",
   lesson:"データを送る形式には、数のバイト順、読み分けるための種類や長さなどを決めます。受け手は実際に届いた内容と長さを検査し、圧縮していれば展開後の上限を考えます。圧縮は量を減らすため、暗号化は内容を保護するために使います。",
   scenarios:[
-   {...scenario("長さ256を、上の位が先の二バイトで送ります。正しい並びはどれですか？",validatedWireFormats.header.choices,[validatedWireFormats.header.answer],"256は十六進で100です。二バイトの並びにします。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header"},
-   {...scenario("同じ印256個を圧縮すると、24バイトになりました。何を確認しますか？",validatedWireFormats.compression.choices,[validatedWireFormats.compression.answer],"圧縮前と展開後で、どの値が同じかを見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression"},
+   {...scenario("本文の長さ256を、１バイトずつの二つの欄で知らせます。上の桁を先に送る場合、何をどの順に並べますか？",validatedWireFormats.header.choices,[validatedWireFormats.header.answer],"256は十六進で100です。二バイトの並びにします。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-header"},
+   {...scenario("同じ印256個の並びが、詰め直すと24バイトになりました。受け取った係は何を確かめますか？",validatedWireFormats.compression.choices,[validatedWireFormats.compression.answer],"圧縮前と展開後で、どの値が同じかを見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-compression"},
    {...scenario("受け取り側では、どんな条件を調べてから本文を使いますか？",validatedWireFormats.validate.choices,[validatedWireFormats.validate.answer],"長さの数字と実際の内容、展開後の量、通信の守りを別々に見ます。"),operationTrial:"fpl-workshop-pack-the-record-so-the-receiver-can-check-it-validate"},
   ]},
  'workshop-make-room-for-the-letters-the-clerk-cannot-read-yet':{region:'workshop',title:"窓口の待ち列に必要な場所を調べる",resultTitle:"読み切れない伝言を待たせる方法を選べました",goal:"受付の待ち、処理の速さ、満員になった場合を比べよう。",person:'lira',
