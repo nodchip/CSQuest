@@ -8391,8 +8391,8 @@ export const newEntrances={
   lesson:"機械学習向けの計算器には、行列の積和に特化したものがあります。シストリック配列では、隣へ送りながら値を再利用します。汎用CPUとの使い分けでは、計算時間と合わせて、入力を移す時間、準備の再利用、仕事の大きさと精度を確かめます。",
   scenarios:[
    {...scenario("格子の右下は、どんな順番で答えを作りますか？",numberThroughMultiplyGrid.multiply.choices,[numberThroughMultiplyGrid.multiply.answer],"右下は左の表の下の行と、右の表の右の列を組にします。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-multiply"},
-   {...scenario("機械学習向けの道具で、同じ値を何度も外から読む量を減らすにはどうしますか？",numberThroughMultiplyGrid.reuse.choices,[numberThroughMultiplyGrid.reuse.answer],"一つの値がいくつの出力に使われるか見ます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-reuse"},
-   {...scenario("CPUとGPUで、どの結果を確かめればよいですか？",numberThroughMultiplyGrid.compare.choices,[numberThroughMultiplyGrid.compare.answer],"小さい表と、処理するかたまりに端ができる表の記録を読みます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-compare"},
+   {...scenario("例をたくさん使う作業台で、同じ値を遠くの棚から何度も取り寄せずに済むよう、どこに置いて使いますか？",numberThroughMultiplyGrid.reuse.choices,[numberThroughMultiplyGrid.reuse.answer],"一つの値がいくつの出力に使われるか見ます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-reuse"},
+   {...scenario("普段の計算台と、同じ仕事を横に並べる計算台を使いました。二つの答えの何を照らし合わせますか？",numberThroughMultiplyGrid.compare.choices,[numberThroughMultiplyGrid.compare.answer],"小さい表と、処理するかたまりに端ができる表の記録を読みます。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-compare"},
    {...scenario("どちらの注文を専用の台に預けますか？",numberThroughMultiplyGrid.choice.choices,[numberThroughMultiplyGrid.choice.answer],"計算以外に、準備と転送がかかります。"),operationTrial:"fpl-workshop-send-each-number-through-the-multiply-grid-choice"},
   ]},
  'workshop-collect-the-reports-at-the-relay':{region:'workshop',title:"中継所で報告をまとめる",resultTitle:"村に合計を記した一通が届きました",goal:"中継で四つの報告を集計し、同じ合計を少ない荷で届けよう。",person:'lira',
