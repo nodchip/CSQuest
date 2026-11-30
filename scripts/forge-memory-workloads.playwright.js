@@ -24,7 +24,7 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=()=>click('#forge-memory-workloads-trial');
    const report=p.locator('#forge-memory-workloads-trial-results');
-   const quest=p.getByRole('button',{name:/命令とデータに合う記憶棚を選ぶ/});
+   const quest=p.getByRole('button',{name:/指示書と記録に合う棚を選ぶ/});
    const open=async()=>{
     await click('#forge-open-quests');
     const group=p.getByRole('button',{name:/計算道具を動かす/});
