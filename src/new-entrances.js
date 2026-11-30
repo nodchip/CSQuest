@@ -8210,7 +8210,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("どの部品へ何を送り、どこで操作を選びますか？",controlAndDataPath.parts.choices,[controlAndDataPath.parts.answer],"命令の番号と、計算する値を分けて見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-parts"},
    {...scenario("7を入れた計算台は、どこで8を記録しますか？",controlAndDataPath.keep.choices,[controlAndDataPath.keep.answer],"分岐する条件と、記憶へ書く命令の位置を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-keep"},
-   {...scenario("15を入れて4ビットで1を足すと何が変わりますか？",controlAndDataPath.skip.choices,[controlAndDataPath.skip.answer],"保持できるビットと、分岐で飛ばす命令を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-skip"},
+   {...scenario("０と１の印を４つまで置ける計算台に15を入れ、１を足します。計算台に残る数や合図はどう変わりますか？",controlAndDataPath.skip.choices,[controlAndDataPath.skip.answer],"保持できるビットと、分岐で飛ばす命令を見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-skip"},
    {...scenario("組み上がった計算機を、何から検査しますか？",controlAndDataPath.check.choices,[controlAndDataPath.check.answer],"停止した結果だけでなく、途中の信号と残す値も見ます。"),operationTrial:"fpl-workshop-connect-the-control-and-data-path-check"},
   ]},
  'workshop-count-the-clocks-that-each-order-needs':{region:'workshop',title:"命令にかかった刻を数え、二台の速さを比べる",goal:"命令にかかる刻と途中の待ちを数え、全体で何秒かかるか比べる",person:'lira',
