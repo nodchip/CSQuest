@@ -6055,7 +6055,7 @@ export const newEntrances={
    {...scenario('用意した列で予約を処理する場合、通知が来て処理する場合、受付の受信箱を使う場合で、仕事を始める条件はどう違いますか？',workshopReservationModelsTrials.modes.choices,[workshopReservationModelsTrials.modes.answer],'処理を始める仕組みと、予約の規則を分けます。'),operationTrial:'fpl-workshop-reservation-models-modes'},
    {...scenario('受け取った予約と今の在庫から、次の在庫と返信を作ります。どの形なら一覧でも通知でも同じ検査を使えますか？',workshopReservationModelsTrials.functional.choices,[workshopReservationModelsTrials.functional.answer],'渡した記録を壊さず、次の記録を返す形を考えます。'),operationTrial:'fpl-workshop-reservation-models-functional'},
    {...scenario('残り1を二人が同時に読み、異なる番号の依頼へ別々に返事します。記録を直接変えない方法なら安全ですか？',workshopReservationModelsTrials.independence.choices,[workshopReservationModelsTrials.independence.answer],'誰が作った次の記録と返信を確定するか考えます。'),operationTrial:'fpl-workshop-reservation-models-independence'},
-   {...scenario('チェックするのは在庫と済んだ番号です。共有メモリを使う案と、メッセージを使う案をそれぞれどう作りますか？',workshopReservationModelsTrials.compare.choices,[workshopReservationModelsTrials.compare.answer],'確認し始めてから、どこまでを一つの更新として扱うか考えます。'),operationTrial:'fpl-workshop-reservation-models-compare'},
+   {...scenario("確かめるのは在庫と、どの注文をすでに済ませたかです。二人で同じ帳面を使う案と、係同士が伝言を送り合う案を、それぞれどう組み立てますか？",workshopReservationModelsTrials.compare.choices,[workshopReservationModelsTrials.compare.answer],'確認し始めてから、どこまでを一つの更新として扱うか考えます。'),operationTrial:'fpl-workshop-reservation-models-compare'},
   ]},
  'workshop-advice-paths':{region:'workshop',title:'道具を使うときの記録を一か所にまとめる',goal:'書くときだけ記録し、成功、例外、保留を見分けよう。',person:'lira',
   endingAlt:'二つの道具台で旅人とリラが木の引出しを確かめ、共通の小さな合図を一つ置く。',
