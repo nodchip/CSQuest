@@ -32,7 +32,7 @@ export function prepareSound() {
 export function playSound(cue) {
   if (!enabled || context?.state !== 'running') return;
   const now = context.currentTime;
-  if (now - lastPlayed < 0.045) return;
+  if (cue === 'select' && now - lastPlayed < 0.045) return;
   lastPlayed = now;
   for (const [index, frequency] of melodies[cue].entries()) {
     const start = now + index * 0.072;
