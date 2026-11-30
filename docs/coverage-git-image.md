@@ -43,7 +43,7 @@
 
 関連検査は `tests/morphology.test.js`、`tests/components.test.js`、`tests/shape-features.test.js`、`tests/image-contrast.test.js`、`tests/image-kernel.test.js`、`tests/image-hue.test.js`、`tests/image-inpaint.test.js`、`tests/emblem-rescue.test.js`、`tests/highpass.test.js`、`tests/convolution.test.js` 等。検査は各教材が定めた模型に限る。
 
-学びの道「遺跡の絵巻を読み解く」は、画素と色から分割、形態操作、フィルタ、補完へ22依頼を案内する。最後の728はしきい値による分割後に収縮と膨張を組み合わせる固定例。道の達成は画像処理全体の網羅を意味しない。
+画像処理に関連する22件の依頼では、画素と色、分割、形態操作、フィルタ、補完を扱う。依頼728は、しきい値による分割後に収縮と膨張を組み合わせる固定例。
 
 依頼232は [scikit-image の領域測定](https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_regionprops.html)を参考に、対象画素の中心座標の平均として重心を求める。周囲は各正方形画素の対象外に接する辺の数として定義し、３画像の周囲は８・８・10、重心は列・行の順で (1.5,1.5)・(3.5,3.5)・(2.5,3)。これは格子の辺の長さであり、同ライブラリが輪郭画素の中心を結ぶ周長など、他の推定方法とは値が異なりうる。実画像の分割誤差や一般的な輪郭推定は扱わない。
 

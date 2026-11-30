@@ -7,14 +7,6 @@ export const curriculumAreas = {
   SF: 'システムの基礎', SPD: '専門プラットフォームの開発',
 };
 
-export const learningPaths = [
-  { id: 'first', name: '精霊と始める', quests: ['workshop-opening', 'forest', 'branch', 'loop'] },
-  { id: 'instructions', name: '工房と街の仕事を整える', quests: ['workshop-flower-lab', 'workshop-steps', 'city-sort', 'city-queue', 'archive-searches'] },
-  { id: 'messages', name: '森と塔のネットワーク', quests: ['harbor-message', 'tower-name-lab', 'tower-http-request', 'tower-network-needs'] },
-  { id: 'records', name: '台帳と観測の記録を読む', quests: ['valley-database-pipeline', 'valley-query-cards', 'observatory-classify', 'observatory-wind-records'] },
-  { id: 'notices', name: '誰にでも案内を届ける', quests: ['river-signals', 'windmill-signals', 'guide-access', 'guide-training-sources'] },
-];
-
 export function readQuestAreas(text) {
   const [header, ...rows] = text.trim().split(/\r?\n/);
   if (!header.startsWith('source_id,quest_ids,')) throw new Error('Unexpected curriculum evidence columns');
@@ -65,12 +57,9 @@ export function questBoardDetails(entry, { byQuest, completed, discovered }) {
   };
 }
 
-export function searchQuestCatalog(entries, { query = '', area = '', path = '', statuses = ['ready'] } = {}, context) {
+export function searchQuestCatalog(entries, { query = '', area = '', statuses = ['ready'] } = {}, context) {
   const words = query.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const route = learningPaths.find(item => item.id === path);
-  const entriesById = new Map(entries.map(entry => [entry.id, entry]));
-  const ordered = route ? route.quests.map(id => entriesById.get(id)).filter(Boolean) : entries;
-  return ordered.filter(entry => {
+  return entries.filter(entry => {
     const details = questBoardDetails(entry, context);
     if (!statuses.includes(details.status) || (area && !context.byQuest.get(entry.id)?.has(area))) return false;
     if (!words.length) return true;
@@ -97,6 +86,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   dialog.setAttribute('aria-labelledby', 'quest-board-heading');
   dialog.innerHTML = `
     <h2 id="quest-board-heading">学びの掲示板</h2>
+    <search>
     <form id="quest-board-search" aria-label="依頼を探す">
       <fieldset class="quest-board-status">
         <legend>表示する依頼</legend>
@@ -109,11 +99,10 @@ export function openQuestBoard(container, { opener, entries, completed, discover
         <input autofocus type="search" id="quest-board-name">
         <label for="quest-board-area">CS2023 の分野</label>
         <select id="quest-board-area" disabled><option value="">すべての分野</option></select>
-        <label for="quest-board-path">学びの道</label>
-        <select id="quest-board-path"><option value="">指定しない</option></select>
       </div>
       <button type="submit" class="primary">依頼を探す</button>
     </form>
+    </search>
     <p id="quest-board-load" role="status"></p>
     <p id="quest-board-count" role="status"></p>
     <button type="button" id="quest-board-show-all" hidden>すべての依頼を見る</button>
@@ -127,7 +116,6 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   const find = selector => dialog.querySelector(selector);
   const query = find('#quest-board-name');
   const area = find('#quest-board-area');
-  const path = find('#quest-board-path');
   const load = find('#quest-board-load');
   const count = find('#quest-board-count');
   const list = find('#quest-board-results');
@@ -136,7 +124,6 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   const statusGroup = find('.quest-board-status');
   const statusOptions = [...statusGroup.querySelectorAll('input')];
   const showAll = find('#quest-board-show-all');
-  for (const { id, name } of learningPaths) path.add(new Option(name, id));
 
   const context = { byQuest: new Map(), completed, discovered };
   let page = 0;
@@ -184,7 +171,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   }
 
   function applyFilters() {
-    filters = { query: query.value, area: area.value, path: path.value, statuses: statusOptions.filter(option => option.checked).map(option => option.value) };
+    filters = { query: query.value, area: area.value, statuses: statusOptions.filter(option => option.checked).map(option => option.value) };
     page = 0;
     update();
   }
@@ -216,7 +203,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
     area.disabled = false;
     update();
   }).catch(() => {
-    if (dialog.isConnected) load.textContent = '分野を読み込めません。名前や学びの道で探せます。';
+    if (dialog.isConnected) load.textContent = '分野を読み込めません。名前や地域、依頼の状態で探せます。';
   });
 }
 

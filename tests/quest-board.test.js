@@ -11,7 +11,7 @@ test('board finds the original areas in the audited curriculum', () => {
   assert.ok(byQuest.get('valley-database-pipeline').has('DM'));
 });
 
-test('board de-duplicates quests and searches by area, learning path and normalized text', () => {
+test('board de-duplicates quests and searches by area and normalized text', () => {
   const region = { id: 'workshop', name: '精霊の工房' };
   const groups = { workshop: [
     { title: '工房の依頼', quests: ['branch', 'forest'] },
@@ -23,7 +23,7 @@ test('board de-duplicates quests and searches by area, learning path and normali
   const context = { byQuest, completed: new Set(), discovered: new Set(['workshop']) };
 
   assert.deepEqual(entries.map(entry => [entry.id, entry.ready]), [['branch', false], ['forest', true], ['workshop-opening', false]]);
-  assert.deepEqual(searchQuestCatalog(entries, { path: 'first', statuses: ['ready', 'locked'] }, context).map(entry => entry.id), ['workshop-opening', 'forest', 'branch']);
+  assert.deepEqual(searchQuestCatalog(entries, { statuses: ['ready', 'locked'] }, context).map(entry => entry.id), ['branch', 'forest', 'workshop-opening']);
   assert.deepEqual(searchQuestCatalog(entries, { area: 'AL', query: '精霊 a' }, context).map(entry => entry.id), ['forest']);
 });
 

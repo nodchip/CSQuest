@@ -43,7 +43,7 @@
 
 関連検査は `tests/keyframe-motion.test.js`、`tests/forward-kinematics.test.js`、`tests/inverse-kinematics.test.js`、`tests/linear-skinning.test.js`、`tests/rotation-interpolation.test.js`、`tests/spline-motion.test.js`、`tests/motion-capture-gap.test.js`、`tests/motion-blend.test.js`、`tests/gimbal-lock.test.js`、`tests/spherical-rotation.test.js`。各検査は限定された模型に限る。
 
-学びの道「精霊の動きを紡ぐ」は、補間・回転から関節、スキニング、形状補正、動作記録・合成まで案内する。道の達成はアニメーション全体の網羅を意味しない。
+アニメーションに関連する依頼では、補間・回転から関節、スキニング、形状補正、動作記録・合成まで扱う。各依頼を確認した範囲は対応表に記す。
 
 依頼182の予備動作は [Microsoft の説明](https://learn.microsoft.com/en-us/windows/win32/lwef/animation-principles)を参考に、灯台に向かう前に一度だけ反対側に動く例を、直接向かう例と比較する。緩急は速度の変化であり、予備動作と組み合わせられる。反対方向への動きは一例であり、すべての予備動作が反対方向という意味ではない。人物の動きや効果の利用者評価、他の原則は扱わない。
 
