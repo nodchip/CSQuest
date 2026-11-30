@@ -14338,7 +14338,7 @@ export const newEntrances={
   intro:"工房の伝票の道具には、読み返さない仮の計算結果がありました。計画を調べる道具の結果と、数を入れて実行した結果を比べます。",
   lesson:"静的解析は実行せずにコードを調べ、動的解析は実行した入力や記録を観測します。道具が使った規則と、確かめた入力をそれぞれ記録します。",
   scenarios:[
-   {...scenario("Clang は実行せずに初めの代入を指摘しました。何を根拠に直しますか？",clangStaticDynamicComparison.observe.choices,[clangStaticDynamicComparison.observe.answer],"二つの結果"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe"},
+   {...scenario("指示書に書いた最初の値について、動かす前に点検台から知らせが来ました。何を確かめてから直しますか？",clangStaticDynamicComparison.observe.choices,[clangStaticDynamicComparison.observe.answer],"二つの結果"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-observe"},
    {...scenario("実行結果が三件とも同じなら、どこまで確認したと言えますか？",clangStaticDynamicComparison.review.choices,[clangStaticDynamicComparison.review.answer],"確認の範囲"),operationTrial:"fpl-workshop-compare-a-clang-static-finding-and-three-dynamic-observations-review"},
   ]},
  'workshop-verify-that-optimized-code-keeps-the-checked-shelf-contract':{region:'workshop',title:"棚を調べる道具が、速くなっても同じ範囲で働くか確かめよう",goal:"変換後も保つ約束と、部品ごとに確認したいことを選びます。",person:'lira',
