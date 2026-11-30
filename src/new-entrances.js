@@ -7294,7 +7294,7 @@ export const newEntrances={
    {...scenario("別々のコアの二人が空きを調べるとき、どんな手順なら片方だけが入れますか？",workshopKeepTwoForgesWorkingSafelyTrials.spin.choices,[workshopKeepTwoForgesWorkingSafelyTrials.spin.answer],"空きを確かめて鍵を取るまでの間を考えます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-spin"},
    {...scenario("鍵が空くまで、待っているコアは何をできますか？",workshopKeepTwoForgesWorkingSafelyTrials.waiting.choices,[workshopKeepTwoForgesWorkingSafelyTrials.waiting.answer],"繰り返し試す方法と、その仕事を休ませる方法を比べます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-waiting"},
    {...scenario("Aの途中でBが同じ道具を使うと、Aの印をどう守れますか？",workshopKeepTwoForgesWorkingSafelyTrials.reentrant.choices,[workshopKeepTwoForgesWorkingSafelyTrials.reentrant.answer],"Bが返った後に残る記録を見ます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-reentrant"},
-   {...scenario("複数のコアと割込みから同じ関数を使うとき、何を確かめますか？",workshopKeepTwoForgesWorkingSafelyTrials.rules.choices,[workshopKeepTwoForgesWorkingSafelyTrials.rules.answer],"呼出しごとに置く記録と、みんなで使うものを分けます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-rules"},
+   {...scenario("いくつもの計算係が使う道具を、急な知らせを受けた係も使います。同時に使うことになったとき、何を確かめますか？",workshopKeepTwoForgesWorkingSafelyTrials.rules.choices,[workshopKeepTwoForgesWorkingSafelyTrials.rules.answer],"呼出しごとに置く記録と、みんなで使うものを分けます。"),operationTrial:"fpl-workshop-keep-two-forges-working-safely-rules"},
   ]},
  'workshop-wait-for-the-apprentice-to-finish':{region:'workshop',title:"見習いが仕事を終えるのを待ち、結果を受け取る",goal:"作業が進める状態を追い、仕事の開始と終了を待つ操作を選ぼう。",person:'lira',
   endingAlt:"工房で見習いが注文を仕上げ、仕事の終わりを待っていた親方に結果を渡している。",
