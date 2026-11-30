@@ -14573,7 +14573,7 @@ export const newEntrances={
   lesson:"デジタル調査では、許可された範囲で記録を取得・保全し、確認済みの写しから事実を調べます。道具の結果、独立した記録、残る仮説を分けて報告します。",
   scenarios:[
    {...scenario("調査に使える原本が届きました。どこから始めますか？",harborInvestigationProcess.observe.choices,[harborInvestigationProcess.observe.answer],"調べる前に決める条件"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-observe"},
-   {...scenario("写しのハッシュは一致しましたが、二つの窓口で変わった時刻が違います。何を報告しますか？",harborInvestigationProcess.review.choices,[harborInvestigationProcess.review.answer],"道具から得た観測"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review"},
+   {...scenario("控えを照らし合わせるための印は一致しましたが、二つの窓口に残った書き換え時刻は違います。分かったことをどう報告しますか？",harborInvestigationProcess.review.choices,[harborInvestigationProcess.review.answer],"道具から得た観測"),operationTrial:"fpl-workshop-examine-a-protected-copy-and-corroborate-a-harbor-incident-review"},
   ]},
  'workshop-design-an-independent-audit-log-with-protected-sequence-and-time':{region:'workshop',title:"変わった時刻と操作した係を、別の帳面で照合できるようにしよう",goal:"集める項目、時刻と番号、保管と閲覧の権限を選びます。",person:'lira',
   endingAlt:"港は掲示を更新した人と、何が起きたかを後から調べられるようにします。変更した係が、記録を手元で消せない作りにしたいと考えています。",
