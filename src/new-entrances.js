@@ -7414,9 +7414,9 @@ export const newEntrances={
   intro:"台帳が増えて、よく使うページを小さな机に置くことにしました。広い机は多く置けますが、探す時間や費用が増えます。道具を速く動かすことと、近くに置ける記録を増やすことのどちらが仕事を早くするか見てみましょう。",
   lesson:"記憶階層では、速く小さい記憶と、より大きく遅い記憶を組み合わせます。平均の読取り時間は、最初に調べる時間と、ミスしたときにかかる追加時間で決まります。OSが仕事を動かすコアやページを置く場所も影響するため、計算時間と記憶を待つ時間を分けて比べます。",
   scenarios:[
-   {...scenario("キャッシュ、主記憶、保存先では、何を置いてどう使いますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"OSが仕事のコアや記憶をどう割り当てるか見ます。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy"},
+   {...scenario("手元の小さな棚、作業中の記録を扱う大棚、あとまで残す保管庫には、何をどのように置きますか？",workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.hierarchy.answer],"OSが仕事のコアや記憶をどう割り当てるか見ます。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-hierarchy"},
    {...scenario("追加の読取りが24 ns、使える費用が4枚のとき、どの設定が速いでしょうか？",workshopFitTheBusyLedgersInFastMemoryTrials.average.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.average.answer],"最初の時間に、ミスする割合に応じた追加時間を足します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-average"},
-   {...scenario("CPUを速くするか容量を増やすか、同じ費用で一つだけ選ぶとどうなりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed"},
+   {...scenario("計算を速くすることと、棚に置ける記録を増やすことに、同じ費用を使えます。一方だけを選ぶ場合、何が変わりますか？",workshopFitTheBusyLedgersInFastMemoryTrials.speed.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.speed.answer],"計算100周期と、主記憶を待つ時間を別に計算します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-speed"},
    {...scenario("同じ表を違う順で読むと、実際の時間は変わりましたか？",workshopFitTheBusyLedgersInFastMemoryTrials.actual.choices,[workshopFitTheBusyLedgersInFastMemoryTrials.actual.answer],"合計を比べて、同じ仕事の時間かを確認します。"),operationTrial:"fpl-workshop-fit-the-busy-ledgers-in-fast-memory-actual"},
   ]},
  'workshop-finish-the-table-with-fewer-page-loads':{region:'workshop',title:"同じ台帳を何度も取り直さずに合計する",goal:"枠の配分とページを外す方法を選び、使う順番を工夫しよう。",person:'lira',
