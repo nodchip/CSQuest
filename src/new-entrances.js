@@ -7219,8 +7219,8 @@ export const newEntrances={
   lesson:"タイマー割込みは、長い仕事をいったん止め、OSが別の仕事を選ぶ機会を作ります。装置の入出力割込みは、入出力を待っていた仕事を実行できる状態に戻すきっかけになります。頻繁に割込みを処理する費用もあり、仕事の量に応じて通知をまとめる方法も使われます。",
   scenarios:[
    {...scenario("長い仕事の時間枠を使い切ったら、Bをどのように始めますか？",workshopLetTheBellReturnTheWorkTrials.timer.choices,[workshopLetTheBellReturnTheWorkTrials.timer.answer],"時計は知らせを出します。次の仕事を決める側を考えます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-timer"},
-   {...scenario("装置が仕事を終えるまで、CPUの三刻は何に使われますか？",workshopLetTheBellReturnTheWorkTrials.wait.choices,[workshopLetTheBellReturnTheWorkTrials.wait.answer],"毎刻確認する方法と、終わるまで待てる方法を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-wait"},
-   {...scenario("装置の割込みを受けたら、OSはどうしますか？",workshopLetTheBellReturnTheWorkTrials.handler.choices,[workshopLetTheBellReturnTheWorkTrials.handler.answer],"起きたことを確認し、待機と実行できる状態を分けます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-handler"},
+   {...scenario("装置に仕事を頼んでから終わるまで、計算台には三刻あります。その間を何に使えますか？",workshopLetTheBellReturnTheWorkTrials.wait.choices,[workshopLetTheBellReturnTheWorkTrials.wait.answer],"毎刻確認する方法と、終わるまで待てる方法を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-wait"},
+   {...scenario("装置から、いまの仕事を中断する合図が届きました。作業台を預かる係は何をしますか？",workshopLetTheBellReturnTheWorkTrials.handler.choices,[workshopLetTheBellReturnTheWorkTrials.handler.answer],"起きたことを確認し、待機と実行できる状態を分けます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-handler"},
    {...scenario("一件ずつの通知に2刻かかる場合、頻繁な通知にはどんな費用がかかりますか？",workshopLetTheBellReturnTheWorkTrials.overhead.choices,[workshopLetTheBellReturnTheWorkTrials.overhead.answer],"20刻のうち、知らせへの対応に使う合計を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-overhead"},
   ]},
  'workshop-return-the-ledger-through-the-gate':{region:'workshop',title:"工房の入口を通して台帳を読み、元の仕事へ戻る",goal:"台帳をすぐ読める日と待つ日で、元の仕事に戻るまでの流れを比べる",person:'lira',
