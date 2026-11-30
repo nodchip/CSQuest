@@ -7198,7 +7198,7 @@ export const newEntrances={
   lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。",
   scenarios:[
    {...scenario("台帳を読む間に次の仕事を進めるには、何を組み合わせますか？",workshopAClockThatReturnsTheBenchTrials.batch.choices,[workshopAClockThatReturnsTheBenchTrials.batch.answer],"一件ずつ預かるか、別の仕事を動かせるかを見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-batch"},
-   {...scenario("仕事が自分から譲らない場合に、OSへどう戻りますか？",workshopAClockThatReturnsTheBenchTrials.clock.choices,[workshopAClockThatReturnsTheBenchTrials.clock.answer],"時間を知らせる機能と、実行順を決める役割を分けます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-clock"},
+   {...scenario("仕事を進めている係が自分から台を譲らない場合、どうやって作業台を預かる係に番を戻しますか？",workshopAClockThatReturnsTheBenchTrials.clock.choices,[workshopAClockThatReturnsTheBenchTrials.clock.answer],"時間を知らせる機能と、実行順を決める役割を分けます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-clock"},
    {...scenario("System/360 Model 67では、どんな機能が時分割を支えましたか？",workshopAClockThatReturnsTheBenchTrials.history.choices,[workshopAClockThatReturnsTheBenchTrials.history.answer],"機種をまたぐ互換性と、番地の変換は別です。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-history"},
    {...scenario("機械にコアやIOMMUが加わったら、システムはどんな仕事をしますか？",workshopAClockThatReturnsTheBenchTrials.modern.choices,[workshopAClockThatReturnsTheBenchTrials.modern.answer],"機械が可能にする操作と、使ってよい範囲を決める側を見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-modern"},
   ]},
