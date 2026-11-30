@@ -4151,7 +4151,7 @@ export const newEntrances={
   lesson:'エンドツーエンド暗号化は、途中で本文を開かず端末どうしで内容を守ります。宛先や時刻、開いた端末での扱いも考えます。差分プライバシーでは、一人の情報が変わるときの出力確率の変化を抑えます。集計の誤差と、繰り返し公開で増える影響を確かめます。',
   scenarios:[
    {...scenario('旅人が案内係に、ほかの人に見せたくない伝言を送ります。中継は宛先へ渡す仕事だけをし、本文を開けないようにしたいです。どの方法を選びますか？',guidePrivateReportTrials.endpoints.choices,[guidePrivateReportTrials.endpoints.answer],'本文を開くための鍵はどこにあるか、順に見てみます。'),operationTrial:'sep-guide-private-endpoints'},
-   {...scenario('端末どうしで本文を暗号化して送れました。中継の帳面、旅人の端末、受け取ったあとの控えについて、ほかに何を確かめますか？',guidePrivateReportTrials.limits.choices,[guidePrivateReportTrials.limits.answer],'本文の鍵とは別に、配送の記録と受け取り後の扱いがあります。'),operationTrial:'sep-guide-private-limits'},
+   {...scenario("旅人の道具から受け手の道具まで、本文を途中で読めないようにして送りました。中継所の帳面、旅人の道具、届いたあとに残す控えについて、ほかに何を確かめますか？",guidePrivateReportTrials.limits.choices,[guidePrivateReportTrials.limits.answer],'本文の鍵とは別に、配送の記録と受け取り後の扱いがあります。'),operationTrial:'sep-guide-private-limits'},
    {...scenario('手紙の秘密を守るほかに、通路への希望を集計して広く伝えたいそうです。集計の出力で一人の答えを推測しにくくするには、何が違うでしょうか？',guidePrivateReportTrials.goals.choices,[guidePrivateReportTrials.goals.answer],'どこで本文が見えるかと、一人の参加で公開の出力がどれだけ変わるかを分けます。'),operationTrial:'sep-guide-private-goals'},
    {...scenario('通路の希望を「はい」「いいえ」で答えます。各旅人は四枚から等しい確率で一枚引きます。三枚は元と同じ答え、一枚は反対を出す札です。「はい」を送る確率は、実際の答えでどう変わりますか？',guidePrivateReportTrials.response.choices,[guidePrivateReportTrials.response.answer],'実際がはいの場合といいえの場合に、同じ出力となる札を数えます。'),operationTrial:'sep-guide-private-response'},
    {...scenario('札を引いた結果、集めた報告の 65％が「はい」です。実際の答えがはいなら 3/4、いいえなら 1/4 で「はい」が届きます。元の全体の割合を知るには、何を推定できますか？',guidePrivateReportTrials.estimates.choices,[guidePrivateReportTrials.estimates.answer],'届いた割合は、元がはいの人たちと、元がいいえの人たちの両方からできます。'),operationTrial:'sep-guide-private-estimates'},
