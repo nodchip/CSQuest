@@ -4934,7 +4934,7 @@ export const newEntrances={
    {...scenario('村が持つ記録を一つに集めると、何が変わりますか？',valleyCollectionEffectsTrials.scale.choices,[valleyCollectionEffectsTrials.scale.answer],'数が増えるほかに、資料を結びつけることや、記録に載りにくい人を考えます。'),operationTrial:'dm-valley-collection-effects-scale'},
    {...scenario('大勢の記録を集めるときに起き得る社会の課題を三つ選んでください。',valleyCollectionEffectsTrials.social.choices,valleyCollectionEffectsTrials.social.answer,'信頼、参加しづらさ、記録が広がる相手を考えます。'),operationTrial:'dm-valley-collection-effects-social'},
    {...scenario('EUの一般データ保護規則が適用されるとします。確認する法的な論点を三つ選んでください。',valleyCollectionEffectsTrials.legal.choices,valleyCollectionEffectsTrials.legal.answer,'何を伝え、どの目的で、どの範囲の情報を扱うかが関係します。'),operationTrial:'dm-valley-collection-effects-legal'},
-   {...scenario('現実の例を確認します。米国の連邦取引委員会（FTC）が調べた、Facebook のデータを使うアプリで起きたことを三つ選んでください。',valleyCollectionEffectsTrials.caseStudy.choices,valleyCollectionEffectsTrials.caseStudy.answer,'収集した情報と利用先を確認し、投票結果への影響と区別します。'),operationTrial:'dm-valley-collection-effects-caseStudy'},
+   {...scenario("米国の連邦取引委員会（FTC）が、Facebook に預けた記録を別の道具が使った事例を調べました。報告にある出来事を三つ選びましょう。",valleyCollectionEffectsTrials.caseStudy.choices,valleyCollectionEffectsTrials.caseStudy.answer,'収集した情報と利用先を確認し、投票結果への影響と区別します。'),operationTrial:'dm-valley-collection-effects-caseStudy'},
   ]},
  'valley-harvest-reports':{region:'valley',title:'畑の集計を直し、元の記録をたどる',goal:'違う版の記録から報告を作り、信頼できるか見直そう。',person:'yuno',
   endingAlt:'ユノと旅人が、畑の係から届いた訂正の札と二つの報告を並べて確認している。',
