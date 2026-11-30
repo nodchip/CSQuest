@@ -5735,9 +5735,9 @@ export const newEntrances={
   briefing:'Python と Rust で、どの道具にも必要な操作と、必要な道具だけに組み合わせる操作を試します。',
   lesson:'抽象基底クラスの抽象メソッドは、具体的なクラスで実装してから使います。ミックスインは鈴のような処理を必要なクラスに加えられます。Rust のトレイトは型が実装すべき操作を定め、一部に既定の処理も置けます。二つのトレイトの操作名が同じときは、呼ぶ側からどちらを使うか指定できます。',
   scenarios:[
-   {...scenario('Python の Light は light() を必須にします。Lamp と Tower は実装済みで、Unfinished は鈴だけを持ちます。どのクラスから道具を作れますか？',workshopSharedPromisesTrials.abstract.choices,[workshopSharedPromisesTrials.abstract.answer],'抽象メソッドを具体化したか確かめます。'),operationTrial:'fpl-workshop-shared-promises-abstract'},
-   {...scenario('小型の Lamp にだけ鈴を付けたいです。Python のミックスイン Chime をどう使いますか？',workshopSharedPromisesTrials.mixin.choices,[workshopSharedPromisesTrials.mixin.answer],'点灯の約束を変えずに鈴の操作を追加します。'),operationTrial:'fpl-workshop-shared-promises-mixin'},
-   {...scenario('Rust の Light トレイトには処理のない light と、light を呼ぶ既定の status があります。それぞれの型で何を書きますか？',workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
+   {...scenario("Light の約束では light() が必要です。Lamp と Tower は灯をともせますが、Unfinished は鈴しか持ちません。そのまま道具を作れるのはどれですか？",workshopSharedPromisesTrials.abstract.choices,[workshopSharedPromisesTrials.abstract.answer],'抽象メソッドを具体化したか確かめます。'),operationTrial:'fpl-workshop-shared-promises-abstract'},
+   {...scenario("小型の Lamp だけに、鈴を鳴らす仕掛け Chime を足したいそうです。どの指示札を使えばできますか？",workshopSharedPromisesTrials.mixin.choices,[workshopSharedPromisesTrials.mixin.answer],'点灯の約束を変えずに鈴の操作を追加します。'),operationTrial:'fpl-workshop-shared-promises-mixin'},
+   {...scenario("Rust の Light には、必ず用意する light と、すでに light を使う手順がある status が載っています。使う道具ごとに何を書き足しますか？",workshopSharedPromisesTrials.trait.choices,[workshopSharedPromisesTrials.trait.answer],'処理が書いてあるメソッドには既定の実装があります。'),operationTrial:'fpl-workshop-shared-promises-trait'},
    {...scenario('Rust で Lamp は Light と Record を実装し、両方が status を持ちます。二つを使い分けるにはどう呼びますか？',workshopSharedPromisesTrials.names.choices,[workshopSharedPromisesTrials.names.answer],'呼ぶトレイトを指定できる書き方を探します。'),operationTrial:'fpl-workshop-shared-promises-names'},
   ]},
  'workshop-labeled-lamps':{region:'workshop',title:'灯りに貼った札と実際の道具を見分ける',goal:'呼べる操作、実際に動く操作、値を持つ場所を確かめよう。',person:'lira',
