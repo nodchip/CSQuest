@@ -5848,7 +5848,7 @@ export const newEntrances={
    {...scenario('巻物を読んだ結果を、並べ替えてから行数を数えたいです。どの出力を何につなぎますか？',workshopPipeStatusTrials.pipeline.choices,[workshopPipeStatusTrials.pipeline.answer],'行を出す道具と、行を受け取る道具を順につなぎます。'),operationTrial:'fpl-workshop-pipe-status-pipeline'},
    {...scenario('読み込みは二行のデータと、一行の診断を出します。標準出力だけをつなぐ場合と、標準エラーもつなぐ場合で何行になりますか？',workshopPipeStatusTrials.streams.choices,[workshopPipeStatusTrials.streams.answer],'データと診断は最初は別の出力先です。'),operationTrial:'fpl-workshop-pipe-status-streams'},
    {...scenario('最初の道具は行を出した後に7で終了し、後の二つは0で終了しました。通常の Bash と pipefail を設定した Bash の結果はどうなりますか？',workshopPipeStatusTrials.statuses.choices,[workshopPipeStatusTrials.statuses.answer],'表示された行数と、各段階の終了状態は別に見ます。'),operationTrial:'fpl-workshop-pipe-status-statuses'},
-   {...scenario('同じ bash のプログラムを二回別々に起動します。OS は二回の実行をどう見分けますか？',workshopPipeStatusTrials.processes.choices,[workshopPipeStatusTrials.processes.answer],'実行ファイルと、その一回の実行を見分けます。'),operationTrial:'fpl-workshop-pipe-status-processes'},
+   {...scenario("同じ指示書を使い、別々に二つの仕事を始めます。作業台を預かる仕組みは、同じ指示書を使う二つの仕事をどう見分けますか？",workshopPipeStatusTrials.processes.choices,[workshopPipeStatusTrials.processes.answer],'実行ファイルと、その一回の実行を見分けます。'),operationTrial:'fpl-workshop-pipe-status-processes'},
   ]},
  'workshop-courier-environment':{region:'workshop',title:'届け先ごとに違う設定を一回だけ渡す',goal:'案内係の子の仕事に、必要な値だけを渡そう。',person:'lira',
   endingAlt:'旅人が二つの受付窓へ異なる色の小袋を渡し、リラが工房に残った元の小袋を見守る。',
