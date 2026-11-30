@@ -1396,6 +1396,8 @@ import {combinationPairs,replayHerbCombinations,advanceHerbCombinations} from '.
 import {samplePairs,sampleValues,replaySamplingBias,advanceSamplingBias} from './endgame-sampling-bias.js';
 import {legacyQuestTitles} from './legacy-quest-titles.js?v=region-navigation84';
 import {createQuestCatalog, openQuestBoard} from './quest-board.js';
+import {playSound, prepareSound, setSoundEnabled} from './adventure-sound.js';
+import {openAdventureRecord} from './adventure-record.js';
 import {adventureCompanions, adventurePlan} from './adventure-plan.js';
 import {workshopQuestGroups} from './workshop-quest-groups.js?v=region-navigation84';
 import {cityQuestGroups} from './city-quest-groups.js?v=region-navigation84';
@@ -1663,6 +1665,11 @@ titleReturn.type='button';
 titleReturn.textContent='タイトルへ戻る';
 titleReturn.hidden=true;
 adventureHeader.append(titleReturn);
+const soundToggle=document.createElement('button');
+soundToggle.id='sound-toggle';
+soundToggle.type='button';
+soundToggle.setAttribute('aria-label','効果音');
+adventureHeader.append(soundToggle);
 titleReturn.onclick=()=>{
   if(error&&!window.confirm('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
   title();
@@ -1680,9 +1687,10 @@ if(debugGathering){
  link.href=location.pathname;link.textContent='デバッグを終了して通常の冒険へ';header.append(reset,link,status);
  new MutationObserver(()=>{for(const dialog of document.querySelectorAll('dialog[open]'))if(!dialog.querySelector('[data-debug-reset]')){const button=document.createElement('button');button.type='button';button.dataset.debugReset='';button.textContent=reset.textContent;button.onclick=reset.onclick;dialog.append(button);}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 }
-let state=null,saveProtected=false,settingsProtected=false,settings={size:'normal',contrast:'normal',motion:'on'},lastSaved=null,saveConflict=false;
+let state=null,saveProtected=false,settingsProtected=false,settings={size:'normal',contrast:'normal',motion:'system',sound:true},lastSaved=null,saveConflict=false;
 const travelOrigins=[...fourRegionIds,'four-result','four-festival','choices','talk','river','city','harbor','harbor-result','mid-archive','mid-windmill','mid-result','mid-bridge','mountain','mountain-result','mountain-ending','mountain-crossing','valley','valley-ending','expansion-result','sky','mist','tower-gate-result','tower-gate-ending','forge','station','forge-station-result','forge-station-ending'];
 const labSelection={statistics:null,requirements:null};
+let animatedPlace=null;
 let error='';
 try{
   const raw=localStorage.getItem(saveKey);
@@ -2254,9 +2262,45 @@ try{
 }catch{state=null;saveProtected=true;}
 try{
   const raw=localStorage.getItem(settingsKey);
-  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on'};}
+  if(raw!==null){const value=JSON.parse(raw);if(!value||!['normal','large'].includes(value.size)||!['normal','high'].includes(value.contrast)||!['off','system','on'].includes(value.motion??'on'))throw Error('invalid');settings={...value,motion:value.motion??'on',sound:value.sound!==false};}
 }catch{settingsProtected=true;}
-function applySettings(){document.documentElement.dataset.size=settings.size;document.documentElement.dataset.contrast=settings.contrast;document.documentElement.dataset.motion=settings.motion;}
+function applySettings(){
+ const root=document.documentElement;
+ root.dataset.size=settings.size;root.dataset.contrast=settings.contrast;root.dataset.motion=settings.motion;
+ setSoundEnabled(settings.sound);
+ soundToggle.setAttribute('aria-pressed',String(settings.sound));
+ soundToggle.textContent=settings.sound?'効果音 ON':'効果音 OFF';
+}
+function saveSettings(){
+ applySettings();
+ if(!settingsProtected)try{localStorage.setItem(settingsKey,JSON.stringify(settings));}catch{settingsProtected=true;}
+}
+soundToggle.onclick=()=>{
+ settings.sound=!settings.sound;
+ saveSettings();
+ prepareSound()?.then(()=>playSound('select'));
+};
+function soundMilestones(){
+ const groups=Object.values(state?.questGroups?.pending??{}).reduce((total,items)=>total+items.length,0);
+ return {
+  completed:(state?.completed.length??0)+Number(!!state?.executed),
+  unlocks:(state?.travelKnown?.length??0)+groups,
+  story:Number(!!state?.storyClimaxComplete)+Number(!!state?.fourFestivalSeen),
+  place:state?.place,
+ };
+}
+document.addEventListener('click',event=>{
+ if(!event.isTrusted||!settings.sound||!event.target.closest?.('button, summary')||soundToggle.contains(event.target))return;
+ const before=soundMilestones(),audio=prepareSound();
+ if(!audio)return;
+ setTimeout(()=>{
+  const after=soundMilestones();
+  const cue=after.story>before.story?'story':after.completed>before.completed?'complete':
+   after.unlocks>before.unlocks&&before.place?'unlock':after.place!==before.place?'travel':'select';
+  audio.then(()=>playSound(cue));
+  if(cue==='complete'&&after.unlocks>before.unlocks)setTimeout(()=>playSound('unlock'),280);
+ },0);
+},true);
 function allQuestGroups(adventure,includeEndgame=false){
  const done=adventure.completed,endgame=includeEndgame||!!adventure.storyClimaxComplete&&festivalReady(done);
  return {
@@ -2291,6 +2335,16 @@ function openRegionalQuest(region,id){
  requestedQuest={region:region.id,id};
  show(region.target);
 }
+function showAdventureRecord(opener){
+ const discovered=new Set(availableTravelPlaces(state).map(place=>place.id));
+ const visited=travelPlaces.filter(place=>discovered.has(place.id)&&(state.mapVisited??[]).includes(place.id)).map(place=>place.name);
+ const milestones=[];
+ if(state.executed)milestones.push('工房に灯りを届けた');
+ if(state.storyClimaxComplete)milestones.push('仲間と力を合わせてレンの手紙を届けた');
+ if(state.fourFestivalSeen)milestones.push('四つの土地の祭りを見届けた');
+ const completed=new Set(state.executed?[...state.completed,'workshop-opening']:state.completed);
+ openAdventureRecord(app,{opener,visited,milestones,completed});
+}
 function questBoardButton(){
  const button=document.createElement('button');
  button.type='button';
@@ -2310,6 +2364,7 @@ function questBoardButton(){
    opener:button,entries,
    completed:new Set(state.executed?[...state.completed,'workshop-opening']:state.completed),
    discovered,
+   onProgress:showAdventureRecord,
    lockHint(entry){
     if(!discovered.has(entry.region.id))return '旅を進めると訪ねられます。';
     if(!entry.local&&!state.storyClimaxComplete)return '本編を進めると受けられます。';
@@ -2324,6 +2379,24 @@ function questBoardButton(){
  };
  return button;
 }
+const regionReactions={
+ workshop:['リラ','工房の灯りを見て、森から帰ってきた旅人がほっとしていたよ。'],
+ river:['ミズホ','水かさが違う日にも、川沿いを通る人が安心できるね。'],
+ city:['ミナ','市場とギルドの仕事に、少し余裕ができたよ。'],
+ harbor:['レン','知らせを待つ家族のことを、船のみんなも気にかけてくれているよ。'],
+ archive:['アオイ','棚の間で本を探す旅人から、見つけやすくなったと言われたよ。'],
+ windmill:['ゲン','風車のそばで、村の人たちが次の仕事を相談しているよ。'],
+ mountain:['ソラ','荷物を運ぶ仲間が、次に通る道をみんなで確かめているよ。'],
+ valley:['ユノ','記録がそろって、前の出来事も探し直せるようになったよ。'],
+ sky:['アルト','塔へ届く知らせを、次の当番にも引き継げるようになったよ。'],
+ mist:['シノ','霧の中で立ち止まっていた人に、落ち着いて案内できたよ。'],
+ forge:['アカリ','道具のことを、次の作業をする人にも伝えておいたよ。'],
+ station:['ハル','次の便を待つ人に、今の様子を伝えられたよ。'],
+ garden:['ナギ','庭に来た子どもたちが、一緒に整えた飾りを眺めていたよ。'],
+ observatory:['セナ','雲の話を聞きに来た人が、帰る前に空を見上げていたよ。'],
+ tailor:['ダリオ','旅人の願いを思い出しながら、祭りの贈り物を用意しているよ。'],
+ guide:['マルタ','はじめて来た旅人も、案内を確かめて歩き出せたわ。'],
+};
 function travelJournal(region,entry,readyQuests){
  const journal=document.createElement('section');
  journal.className='panel travel-journal';
@@ -2356,6 +2429,12 @@ function travelJournal(region,entry,readyQuests){
   localCount.textContent=`${plan.localProgress} / 2件`;
   local.replaceChildren('この土地の手伝い ',localCount);
  }
+ if(plan.localProgress===2&&regionReactions[region]){
+  const [speaker,line]=regionReactions[region],reaction=document.createElement('p');
+  reaction.className='travel-journal-reaction';
+  reaction.textContent=`${speaker}「${line}」`;
+  local.after(reaction);
+ }
  const milestone=journal.querySelector('.travel-journal-milestone');
  if(plan.milestone==='gathering'){
   milestone.textContent='レンの手紙について仲間に相談する';
@@ -2383,6 +2462,10 @@ function travelJournal(region,entry,readyQuests){
   }
  }
  showAdvice(plan);
+ const record=document.createElement('button');
+ record.type='button';record.className='travel-journal-record';record.textContent='冒険と学びの記録';
+ record.onclick=()=>showAdventureRecord(record);
+ journal.append(record);
  entry.before(journal);
 }
 function persist(){
@@ -2397,6 +2480,7 @@ function focusNewView(){if(document.activeElement!==document.body)return;const h
 function show(place){if(place==='outside')state.storyKaedeMet=true;if(place==='travel'){const origin=state.place==='world-finale'?(state.worldFinaleFrom==='travel'?state.travelFrom:state.worldFinaleFrom):state.place;state.travelFrom=travelOrigins.includes(origin)?origin:'choices';}const destination=travelPlaces.find(p=>p.target===place);if(destination){state.mapVisited??=[];if(!state.mapVisited.includes(destination.id))state.mapVisited.push(destination.id);state.travelNew=(state.travelNew??[]).filter(id=>id!==destination.id);}state.place=place;persist();render();focusNewView();window.scrollTo(0,0);}
 function dialogue(id,line){const who={lira:'リラ',nono:'ノノ',kaede:'カエデ',mizuho:'ミズホ',mina:'ミナ',sara:'サラ',ren:'レン',aoi:'アオイ',toma:'ゲン',sora:'ソラ',yuno:'ユノ',alto:'アルト',shino:'シノ',akari:'アカリ',haru:'ハル',nagi:'ナギ',sena:'セナ',dario:'ダリオ',marta:'マルタ'}[id];return `<div class="speech"><span class="portrait ${id}" role="img" aria-label="${who}の顔"></span><p class="dialogue"><strong>${who}</strong><br>「${line}」</p></div>`;}
 function title(){
+  animatedPlace=null;
   titleReturn.hidden=true;
   document.documentElement.dataset.region='workshop';
   adventureHeader.querySelector('small').textContent='はじまりの工房';
@@ -2408,7 +2492,7 @@ function title(){
 function settingScreen(){
   app.innerHTML=`<section class="panel"><h1>表示設定</h1><label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option></select></label><label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label><label>依頼達成の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label><p role="status">${settingsProtected?'表示設定を保存できません。':''}</p><button id="settings-back">タイトルへ戻る</button></section>`;
   const size=app.querySelector('#size'),contrast=app.querySelector('#contrast'),motion=app.querySelector('#motion');size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;
-  const update=()=>{settings={size:size.value,contrast:contrast.value,motion:motion.value};applySettings();if(!settingsProtected)try{localStorage.setItem(settingsKey,JSON.stringify(settings));}catch{settingsProtected=true;}app.querySelector('[role=status]').textContent=settingsProtected?'表示設定を保存できません。':'';};
+  const update=()=>{settings={...settings,size:size.value,contrast:contrast.value,motion:motion.value};saveSettings();app.querySelector('[role=status]').textContent=settingsProtected?'表示設定を保存できません。':'';};
   size.onchange=update;contrast.onchange=update;motion.onchange=update;app.querySelector('#settings-back').onclick=title;size.focus();
 }
 function world(){
@@ -2809,7 +2893,7 @@ function setupMidQuestNavigation(region){
  const entry=document.createElement('section');
  const allComplete=groups.every(g=>g.complete),remaining=availableGroups.reduce((n,g)=>n+g.remaining,0);
  const pending=state.questGroups?.pending[region]?.length>0;
- entry.innerHTML=`<h2>依頼</h2>${pending?'<p>新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
+ entry.innerHTML=`<h2>依頼</h2>${pending?'<p class="quest-unlock-message">新しい相談が届いています。</p>':''}<button class="quest-nav-card" id="${region}-open-quests">${allComplete?'✓ ':''}依頼を見る${allComplete?'<span>すべて達成済み</span>':remaining?`<span>今受けられる依頼：${remaining}件</span>`:'<span>今受けられる依頼はありません</span>'}</button>`;
  if(allComplete){entry.querySelector('button').setAttribute('aria-label','依頼を見る、すべて達成済み');entry.querySelector('button').classList.add('is-complete');}
  entry.append(questBoardButton());
  originalHeading.before(entry);
@@ -11318,7 +11402,7 @@ function newQuest(){
   choiceOrder.push(...choiceOrder.splice(0,seed%choiceOrder.length));
  }
  let trialsPassed=false;
- app.innerHTML=`<h1>${q.title}</h1>${dialogue(q.person,q.intro)}<section class="panel"><h2>目標：${q.goal}</h2><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div></section>${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p><dialog id="success-dialog" class="story-success" aria-labelledby="new-success"><h2 id="new-success">依頼達成<span class="success-detail">${q.title}</span></h2>${questLearning(q.lesson)}${dialogue(q.person,'手伝ってくれてありがとう！')}${dialogue('nono','やったね！')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div></dialog>`:''}`;
+ app.innerHTML=`<h1>${q.title}</h1>${dialogue(q.person,q.intro)}<section class="panel"><h2>目標：${q.goal}</h2><h3 id="new-step" tabindex="-1">${done?'すべての場面を終えました':`場面 ${draft.length+1} / ${q.scenarios.length}`}</h3>${done?'':`${scenario.instructions?`<h4>命令札</h4><ol id="new-instructions">${scenario.instructions.map(()=>'<li></li>').join('')}</ol>`:''}<p id="new-prompt"></p>${reference?`<div id="${trialResults}"><div id="new-reference"></div><div id="new-trial-feedback"></div></div>`:''}${newActivity(id,scenario,selected,draft.length)}${fourActivity(id,scenario,selected)}<p>${scenario.mode==='sequence'?'作業を行う順番に選び、「確かめる」を押してください。':'当てはまるものを選び、「確かめる」を押してください。'} 選んだものはもう一度押すと外せます。</p><div class="actions">${choiceOrder.map(i=>`<button data-new-choice="${i}" aria-pressed="${selected.includes(i)}"></button>`).join('')}</div>${trialName?`<div class="actions"><button id="${trialButton}" aria-controls="${trialResults}">${trialName}</button>`:'<p>'}<button id="new-check" class="primary">確かめる</button>${trialName?'</div>':'</p>'}<details><summary>手がかりを聞く</summary><p id="new-hint"></p></details>`}<p id="new-status" role="status" tabindex="-1">${done?'目標を達成しました！':'選んだものを確かめながら進めましょう。'}</p>${trialName&&!reference?`<div id="${trialResults}"></div>`:''}${warning()}<div class="actions"><button id="new-undo" ${draft.length?'':'disabled'}>前の場面に戻る</button><button id="new-back">${newRegionNames[q.region]}へ戻る</button></div></section>${done?`<p><button id="open-result" class="primary">達成の場面を見る</button></p><dialog id="success-dialog" class="story-success" aria-labelledby="new-success"><h2 id="new-success">依頼達成<span class="success-detail">${q.title}</span></h2>${questLearning(q.lesson)}${dialogue(q.person,'一緒に最後まで確かめられてよかった。手伝ってくれてありがとう！')}${q.person==='nono'?'':dialogue('nono',state.completed.length<5?'できたね！ 工房に戻ったら、リラにも話そう。':'また一つ、この土地のことが分かったね。手帳を開けば、今日の足跡も残っているよ。')}<div class="actions"><button id="finish" class="primary">結果を見届ける</button><button id="review">操作を見直す</button></div></dialog>`:''}`;
  if(!done){
   app.querySelector('#new-prompt').textContent=scenario.prompt;
   if(reference)operationTrial.draw(app.querySelector('#new-reference'),reference);
@@ -11501,10 +11585,18 @@ function storyConversation(kind,region){
  if(kind==='clue'){const detail=storyClueDetails[region];heading='旅先で聞いた話';speaker=detail.speaker;line=detail.line;}
  else if(kind==='reflection'){heading='道と知らせを思い返す';speaker='nono';line='道しるべや荷物、便りの話……別々の土地でも、行き違いが起きているみたい。ほかの人たちにも話を聞いてみよう。';}
  else {heading='カエデからの知らせ';speaker='kaede';line=((state.storyKaedeMet||state.completed.includes('forest'))?'久しぶり。':'はじめまして、配達人のカエデです。')+'レンが家族へ送った手紙が、まだ届いていないんだ。各地で聞いた話と関係があるかもしれない。一緒に仲間へ相談してくれないかな。';}
- app.innerHTML=`<section class="scene"><h1>${heading}</h1>${dialogue(speaker,line)}${kind==='gathering'?dialogue('nono','みんなに相談して、手紙を届けよう！'):''}<p>${kind==='gathering'?'あとから地域の「知らせ・出来事」からも向かえます。':'聞いた話は、これまでの出来事から振り返れます。'}</p>${warning()}${kind==='gathering'?'<div class="actions"><button id="story-gathering-open" class="primary">仲間に相談する</button><button id="story-conversation-next">あとで</button></div>':'<button id="story-conversation-next" class="primary">続きを見る</button>'}</section>`;
+ app.innerHTML=`<section class="scene story-conversation"><h1>${heading}</h1>${dialogue(speaker,line)}${kind==='gathering'?dialogue('nono','レンはずっと返事を待っていたんだね。みんなが知っていることを合わせてみよう！'):kind==='clue'&&speaker!=='nono'?dialogue('nono','今の話、手帳に覚えておこう。別の土地で似た話を聞いたら、思い出せるね。'):''}<p>${kind==='gathering'?'あとから地域の「知らせ・出来事」からも向かえます。':'聞いた話は、これまでの出来事から振り返れます。'}</p>${warning()}${kind==='gathering'?'<div class="actions"><button id="story-gathering-open" class="primary">仲間に相談する</button><button id="story-conversation-next">あとで</button></div>':'<button id="story-conversation-next" class="primary">続きを見る</button>'}</section>`;
  app.querySelector('#story-conversation-next').onclick=()=>{if(kind==='clue'){state.storyHeard??=[];if(!state.storyHeard.includes(region))state.storyHeard.push(region);}else if(kind==='reflection')state.storyReflectionSeen=true;else state.storyGatheringSeen=true;persist();render();};app.querySelector('#story-gathering-open')?.addEventListener('click',openGathering);app.querySelector(kind==='gathering'?'#story-gathering-open':'#story-conversation-next').focus({preventScroll:true});
 }
-function render(){titleReturn.hidden=!state;renderView();focusNewView();}
+function render(){
+ titleReturn.hidden=!state;
+ renderView();
+ if(state&&state.place!==animatedPlace&&!app.querySelector('#lesson-load-status')){
+  animatedPlace=state.place;
+  app.firstElementChild?.classList.add('scene-arrival');
+ }
+ focusNewView();
+}
 function renderView(){
   if(state&&!state.storyClimaxComplete){const place=state.place,atHub=[...travelPlaces.map(p=>p.target),'travel'].includes(place),region=atHub?storyRegionAt(place):null,progress=worldRegionProgress(state.completed),heard=state.storyHeard??[];
    if(region&&storyClueDetails[region]&&!heard.includes(region)&&(region==='workshop'?state.completed.includes('forest'):progress[region]>=1)){storyConversation('clue',region);return;}

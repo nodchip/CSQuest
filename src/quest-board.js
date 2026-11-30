@@ -7,10 +7,11 @@ export const curriculumAreas = {
   SF: 'システムの基礎', SPD: '専門プラットフォームの開発',
 };
 
-export function readQuestAreas(text) {
+function readCurriculum(text) {
   const [header, ...rows] = text.trim().split(/\r?\n/);
   if (!header.startsWith('source_id,quest_ids,')) throw new Error('Unexpected curriculum evidence columns');
   const byQuest = new Map();
+  const items = [];
   for (const row of rows) {
     // The first two columns are identifiers; evidence paths in later columns are unused here.
     const [sourceId, ids] = row.split(',', 2);
@@ -19,12 +20,32 @@ export function readQuestAreas(text) {
     if (!Object.hasOwn(curriculumAreas, area) || !questIds?.every(id => /^[a-z0-9-]+$/.test(id))) {
       throw new Error('Invalid curriculum evidence identifiers');
     }
+    items.push({area, sourceId, questIds});
     for (const id of questIds) {
       if (!byQuest.has(id)) byQuest.set(id, new Set());
       byQuest.get(id).add(area);
     }
   }
-  return byQuest;
+  return {byQuest, items};
+}
+
+export function readQuestAreas(text) {
+  return readCurriculum(text).byQuest;
+}
+
+export function curriculumProgress(items, completed) {
+  const progress = Object.fromEntries(Object.keys(curriculumAreas).map(area => [area, {
+    topic: {total: 0, done: 0},
+    outcome: {total: 0, done: 0},
+  }]));
+  for (const {area, sourceId, questIds} of items) {
+    const kind = sourceId.split(':')[1];
+    const count = progress[area][kind];
+    if (!count) continue;
+    count.total++;
+    if (questIds.every(id => completed.has(id))) count.done++;
+  }
+  return progress;
 }
 
 export function createQuestCatalog(regions, groups, titleFor, available) {
@@ -69,18 +90,18 @@ export function searchQuestCatalog(entries, { query = '', area = '', statuses = 
 }
 
 let areaRequest;
-function loadQuestAreas() {
+export function loadQuestCurriculum() {
   areaRequest ??= fetch('./docs/curriculum-verification.csv')
     .then(response => {
       if (!response.ok) throw new Error('Curriculum evidence unavailable');
       return response.text();
     })
-    .then(readQuestAreas)
+    .then(readCurriculum)
     .catch(error => { areaRequest = undefined; throw error; });
   return areaRequest;
 }
 
-export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose }) {
+export function openQuestBoard(container, { opener, entries, completed, discovered, lockHint, onChoose, onProgress }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'adventure-board';
   dialog.setAttribute('aria-labelledby', 'quest-board-heading');
@@ -111,6 +132,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
       <button type="button" id="quest-board-previous">前の10件</button>
       <button type="button" id="quest-board-next">次の10件</button>
     </nav>
+    <button type="button" id="quest-board-progress">冒険と学びの記録</button>
     <form method="dialog"><button type="submit">掲示板を閉じる</button></form>
   `;
   const find = selector => dialog.querySelector(selector);
@@ -124,6 +146,7 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   const statusGroup = find('.quest-board-status');
   const statusOptions = [...statusGroup.querySelectorAll('input')];
   const showAll = find('#quest-board-show-all');
+  find('#quest-board-progress').onclick=event=>onProgress(event.currentTarget);
 
   const context = { byQuest: new Map(), completed, discovered };
   let page = 0;
@@ -196,9 +219,9 @@ export function openQuestBoard(container, { opener, entries, completed, discover
   container.append(dialog);
   update();
   dialog.showModal();
-  loadQuestAreas().then(areas => {
+  loadQuestCurriculum().then(({byQuest}) => {
     if (!dialog.isConnected) return;
-    context.byQuest = areas;
+    context.byQuest = byQuest;
     for (const [id, label] of Object.entries(curriculumAreas)) area.add(new Option(label, id));
     area.disabled = false;
     update();

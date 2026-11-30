@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { createQuestCatalog, curriculumAreas, questBoardDetails, readQuestAreas, searchQuestCatalog } from '../src/quest-board.js';
+import { createQuestCatalog, curriculumAreas, curriculumProgress, questBoardDetails, readQuestAreas, searchQuestCatalog } from '../src/quest-board.js';
 
 test('board finds the original areas in the audited curriculum', () => {
   const evidence = readFileSync(new URL('../docs/curriculum-verification.csv', import.meta.url), 'utf8');
@@ -9,6 +9,21 @@ test('board finds the original areas in the audited curriculum', () => {
   assert.deepEqual(new Set([...byQuest.values()].flatMap(areas => [...areas])), new Set(Object.keys(curriculumAreas)));
   assert.ok(byQuest.get('tower-name-lab').has('NC'));
   assert.ok(byQuest.get('valley-database-pipeline').has('DM'));
+});
+
+test('curriculum progress counts every audited item and requires all its quests', () => {
+  const evidence = readFileSync(new URL('../docs/curriculum-verification.csv', import.meta.url), 'utf8');
+  const items = evidence.trim().split(/\r?\n/).slice(1).map(row => {
+    const [sourceId, ids] = row.split(',', 2);
+    return {sourceId, area: sourceId.split('-')[0], questIds: ids.split(';').map(id => id.trim())};
+  });
+  const progress = curriculumProgress(items, new Set(items.flatMap(item=>item.questIds)));
+  assert.equal(Object.keys(progress).length,17);
+  assert.equal(Object.values(progress).reduce((sum, item)=>sum+item.topic.done,0),2227);
+  assert.equal(Object.values(progress).reduce((sum, item)=>sum+item.outcome.done,0),1305);
+  const shared = [{area:'AL', sourceId:'AL-Test:topic:cs-core:1', questIds:['branch','forest']}];
+  assert.deepEqual(curriculumProgress(shared, new Set(['forest'])).AL.topic,{total:1,done:0});
+  assert.deepEqual(curriculumProgress(shared, new Set(['branch','forest'])).AL.topic,{total:1,done:1});
 });
 
 test('board de-duplicates quests and searches by area and normalized text', () => {

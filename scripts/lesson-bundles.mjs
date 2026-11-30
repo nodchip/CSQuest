@@ -81,6 +81,7 @@ export function lessonBundles(appSource, entranceSource, quests) {
     catalog[id] = {
       title: quest.title,
       region: quest.region,
+      goal: quest.goal,
       resultTitle: quest.resultTitle,
       scenarios: quest.scenarios.map(({ choices, answer, alternateAnswers, mode }) => ({ choices: { length: choices.length }, answer, alternateAnswers, mode })),
     };
