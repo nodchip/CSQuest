@@ -14916,7 +14916,7 @@ export const newEntrances={
   lesson:"モバイルの仕様には、画面の変更、端末の許可、通信断、開き直した時の期待を含めます。計算、画面、実際の端末を、確認する内容に応じて使います。",
   scenarios:[
    {...scenario("『途中から続けられる』という仕様をどう確かめますか？",mobileSpecificationsAndTests.observe.choices,[mobileSpecificationsAndTests.observe.answer],"使う人が見る状態"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-observe"},
-   {...scenario("試験を繰り返す時に、どの実行環境を使いますか？",mobileSpecificationsAndTests.review.choices,[mobileSpecificationsAndTests.review.answer],"試す条件と道具"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review"},
+   {...scenario("同じ試験をもう一度行うとき、どの道具や動かし方を選びますか？",mobileSpecificationsAndTests.review.choices,[mobileSpecificationsAndTests.review.answer],"試す条件と道具"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review"},
   ]},
  'workshop-ignore-a-stale-mobile-callback-and-test-current-failure-and-view-close':{region:'workshop',title:"答えが順不同で戻っても、今選んだ港の案内だけを出そう",goal:"待ち時間に操作を続け、古い応答、今の失敗、画面を閉じた後の状態を確かめます。",person:'lira',
   endingAlt:"旅人は東の時刻を頼み、すぐ西へ切り替えました。西の結果が先に届いた後に、東の古い結果が届きます。",
