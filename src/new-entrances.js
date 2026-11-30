@@ -5306,7 +5306,7 @@ export const newEntrances={
    {...scenario("αが数でもあり灯りでもある、または、αが中に自分と同じ種類の袋を入れる、という二つの決まりを調べます。書き方がいつか終わる種類だけを使う場合、それぞれどうなりますか？",workshopTypeEquationsTrials.errors.choices,[workshopTypeEquationsTrials.errors.answer],'基本型の食い違いと、自分を繰り返し含む場合を分けます。'),operationTrial:'fpl-workshop-type-equations-errors'},
    {...sequence('この小さな式の推論器が行う三つの仕事を、最初から順に並べましょう。',workshopTypeEquationsTrials.order.choices,workshopTypeEquationsTrials.order.answer,'式と等式を調べた後、結果の型に置換を適用します。'),operationTrial:'fpl-workshop-type-equations-order'},
   ]},
- 'workshop-proofs-as-tools':{region:'workshop',title:'証明と道具を同じ手順で組み立てる',goal:'前提から結論を作り、組や印付きの箱で命題と型の対応を確かめよう。',person:'lira',
+ 'workshop-proofs-as-tools':{region:'workshop',title:'証明と道具を同じ手順で組み立てる',goal:"前提を受け取って結論を返し、組にした証しや目印付きの箱で確かめる",person:'lira',
   endingAlt:'工房でリラがつなぐ道具を旅人に手渡し、灯りの組と印付きの箱を見比べる。',
   intro:'鏡に証明の札を映すと、工房で使える道具の形が見えます。二つの品を組にする札、片方を示す印、材料から別の品を作る札を使い、鏡と手元の両方で同じ組み立てを確かめましょう。',
   lesson:'命題を型として読む構成的な対応では、含意は関数、連言は積、選言はタグ付きの和に対応します。証明があることは、対応する型の値を作れることです。前提から値を作る、組の両方を使う、二つの場合を扱う手順が、証明の規則にも対応します。',
