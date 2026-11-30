@@ -10968,7 +10968,7 @@ export const newEntrances={
   intro:"工房の古い壁絵に、欠けた色を補います。明るさを合わせるだけだと二つの候補を区別できず、どこを生成したかも記録したいそうです。",
   lesson:"画像の生成モデルは、学んだ像の特徴から候補を作れます。拡散型では乱れを加える過程を使って学び、作るときは逆の向きに進めます。自然に見える補いも、元の像を直接観測した結果とは区別します。",
   scenarios:[
-   {...scenario("拡散型の生成では、どんな方向に学び、画像を作りますか？",MosaicDenoisingModels.learn.choices,[MosaicDenoisingModels.learn.answer],"絵の乱れを少しずつ作る"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-learn"},
+   {...scenario("絵に少しずつ乱れを足して作った見本から、新しい絵を描く仕掛けです。どちら向きの手順を覚え、どう使って絵を作りますか？",MosaicDenoisingModels.learn.choices,[MosaicDenoisingModels.learn.answer],"絵の乱れを少しずつ作る"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-learn"},
    {...scenario("二組の値だけから、どちらが元の絵か決められますか？",MosaicDenoisingModels.ambiguous.choices,[MosaicDenoisingModels.ambiguous.answer],"残った二つの色の明るさを合わせる"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-ambiguous"},
    {...scenario("展示するとき、現存する部分と生成した案をどう示しますか？",MosaicDenoisingModels.mark.choices,[MosaicDenoisingModels.mark.answer],"修復した絵と現存する部分を展示する"),operationTrial:"fpl-workshop-compare-generated-repairs-with-the-details-that-survived-mark"},
   ]},
