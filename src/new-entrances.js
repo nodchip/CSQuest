@@ -8130,7 +8130,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("場所、操作、値はそれぞれどの信号で渡しますか？",rightRoadForEachDevice.signals.choices,[rightRoadForEachDevice.signals.answer],"例の位置0x20と、返った値0x2Aを区別します。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-signals"},
    {...scenario("AXIで読み書きの要求を出す時、値と応答はどこを通りますか？",rightRoadForEachDevice.axi.choices,[rightRoadForEachDevice.axi.answer],"読み取りと書き込みは違う道に分けられています。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-axi"},
-   {...scenario("I²C、USB、PCIe、メモリは装置をどうつなぎますか？",rightRoadForEachDevice.topology.choices,[rightRoadForEachDevice.topology.answer],"同じ線を共有する場合と、枝やリンクで分かれる場合を見ます。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-topology"},
+   {...scenario("工房には I²C、USB、PCIe と書いた道と、記録棚へ直接つながる道があります。どの道で、どんな道具をつなぎますか？",rightRoadForEachDevice.topology.choices,[rightRoadForEachDevice.topology.answer],"同じ線を共有する場合と、枝やリンクで分かれる場合を見ます。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-topology"},
    {...scenario("値が違う場所に届いたとき、どこを調べますか？",rightRoadForEachDevice.decide.choices,[rightRoadForEachDevice.decide.answer],"起きた場所で使う規則から調べます。"),operationTrial:"fpl-workshop-choose-the-right-road-for-each-device-decide"},
   ]},
  'workshop-give-every-cart-a-turn-at-the-crossing':{region:'workshop',title:"一本の道で、次に通る荷車を決める",goal:"同時に来た要求から使う順を決め、待ち時間との違いを確かめよう。",person:'lira',
