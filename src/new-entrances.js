@@ -8069,8 +8069,8 @@ export const newEntrances={
   lesson:"計算機では、命令を置くコード領域、実行中ずっとある静的なデータ、呼出しのためのスタック、必要な分を確保するヒープなどを使います。値がどこに置かれるかと、いつまで使えるかは、言語の規則や実装に従って確かめます。",
   scenarios:[
    {...scenario("計算台の値を、どの場所にどのくらい置きますか？",whereEachWorkpieceLives.areas.choices,[whereEachWorkpieceLives.areas.answer],"命令、設定、一時的な値、途中で必要な領域を比べます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-areas"},
-   {...scenario("コンパイルした部品の中に、命令や定数はどこにありますか？",whereEachWorkpieceLives.object.choices,[whereEachWorkpieceLives.object.answer],"初期値が入っている欄と、ゼロで始まる欄を区別します。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-object"},
-   {...scenario("作った関数の外からも伝票を使うとき、どうしますか？",whereEachWorkpieceLives.lifetime.choices,[whereEachWorkpieceLives.lifetime.answer],"あとで使う間、記憶が有効であることを確かめます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-lifetime"},
+   {...scenario("機械が読める形に直した部品を調べます。することを示す指示と、後から変えない値は、どこに置かれていますか？",whereEachWorkpieceLives.object.choices,[whereEachWorkpieceLives.object.answer],"初期値が入っている欄と、ゼロで始まる欄を区別します。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-object"},
+   {...scenario("一つの道具を動かし終えたあとも、別の場所からその伝票を使いたいそうです。どうしますか？",whereEachWorkpieceLives.lifetime.choices,[whereEachWorkpieceLives.lifetime.answer],"あとで使う間、記憶が有効であることを確かめます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-lifetime"},
    {...scenario("今回確認した配置から、どこまで他の計算台について分かりますか？",whereEachWorkpieceLives.confirm.choices,[whereEachWorkpieceLives.confirm.answer],"どの環境でどのファイルを調べ、何を実行したか見ます。"),operationTrial:"fpl-workshop-choose-where-each-workpiece-lives-confirm"},
   ]},
  'workshop-pass-each-parcel-once-through-the-hatch':{region:'workshop',title:"合図をそろえて、荷物を一つずつ渡す",goal:"送り手と受け手の合図を合わせ、空きができるまで荷物を順番に保とう。",person:'lira',
