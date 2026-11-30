@@ -5541,7 +5541,7 @@ export const newEntrances={
    {...scenario("一方の指示書では glow は値を５倍、pump は２倍にします。別の作業台でも同じ仕事になるように、名前、受け取る値、計算のうち何を引き継ぎますか？",workshopCrossTargetsTrials.sources.choices,[workshopCrossTargetsTrials.sources.answer],'入力の名前、掛ける数、結果を収める範囲を、二枚とも確かめます。'),operationTrial:'fpl-workshop-cross-targets-sources'},
    {...scenario("０と１を32個並べて負でない数を表します。表せる最大の数を５倍したとき、もう一方の作業台でも同じ結果にするには、計算のあとに何を足しますか？",workshopCrossTargetsTrials.overflow.choices,[workshopCrossTargetsTrials.overflow.answer],'大きい整数をそのまま返す場合と、下位32ビットだけを返す場合を試します。'),operationTrial:'fpl-workshop-cross-targets-overflow'},
   ]},
- 'workshop-runtime-holders':{region:'workshop',title:'機械が呼ぶ手順と覚えている値を調べる',goal:'実物が選ぶ処理と、返された関数が覚えている値を比べよう。',person:'lira',
+ 'workshop-runtime-holders':{region:'workshop',title:'機械が呼ぶ手順と覚えている値を調べる',goal:"実物によって選ばれる仕事と、受け取った道具が覚えている値を比べる",person:'lira',
   endingAlt:'旅人とリラが、道具ごとに手順が変わる木製の装置と、覚えた数を小さな袋に入れて運ぶ装置を比べる。',
   intro:'同じ名前の操作を頼んでも、灯りの道具によって返る数が違います。また、人に貸した計算の巻物は、作ったときに入れた数を覚えています。機械がどの手順を呼び、どの値を使ったか調べましょう。',
   lesson:'メソッド表を使う実装では、受け手が実際にどの型の物かに応じて、使う処理への参照を選びます。クロージャは、呼べるコードと定義した環境で捕捉した情報を組にします。ほかへ渡したり返したりしたあとも、持っている環境を使って実行できます。',
