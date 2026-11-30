@@ -8482,7 +8482,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("部屋AとBで同じ番号が使われる時、外の記憶はどう割り当てますか？",eachWorkroomSeparateMap.map.choices,[eachWorkroomSeparateMap.map.answer],"内側と外側の地図を順に見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-map"},
    {...scenario("計算機全体に関わる操作は、誰が確かめますか？",eachWorkroomSeparateMap.rights.choices,[eachWorkroomSeparateMap.rights.answer],"ゲストが任される範囲と、監督役が調べる装置を見ます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-rights"},
-   {...scenario("別々のカーネルが必要な二組には、どの仕組みを選びますか？",eachWorkroomSeparateMap.choose.choices,[eachWorkroomSeparateMap.choose.answer],"仮想マシンとコンテナで、何を共有するか比べます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-choose"},
+   {...scenario("土台の決まりが違う二組の道具を使います。どちらも動かし、仕事が混ざらないようにするには、どの作業場の組み合わせにしますか？",eachWorkroomSeparateMap.choose.choices,[eachWorkroomSeparateMap.choose.answer],"仮想マシンとコンテナで、何を共有するか比べます。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-choose"},
    {...scenario("機能の一覧を見たら、次に何を調べますか？",eachWorkroomSeparateMap.evidence.choices,[eachWorkroomSeparateMap.evidence.answer],"部品の対応と、実際の割当ての確かさは、別の点検です。"),operationTrial:"fpl-workshop-give-each-workroom-a-separate-map-evidence"},
   ]},
  'workshop-recognize-each-seal-without-confusing-their-marks':{region:'workshop',title:"装置ごとの印を照合する",resultTitle:"工房に戻った印を照合できました",goal:"同じ装置の測り直しと別の装置の測定を比べ、信頼の起点と識別の条件を確かめよう。",person:'lira',
