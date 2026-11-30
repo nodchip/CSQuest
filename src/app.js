@@ -4317,7 +4317,7 @@ function routePrefixLab(kind){
 function congestionBridgeLab(kind){
  const key={grow:'congestionGrowHistory',loss:'congestionLossHistory',recover:'congestionRecoverHistory'}[kind],id=`tower-congestion-${kind}`,title={grow:'送る数を少しずつ増やす',loss:'混雑したら数を減らす',recover:'混雑の後の送信枠を調べる'}[kind],history=state[key]??[],p=replayCongestionBridge(kind,history),task=congestionBridgeCases[kind],summary=p.results.map((r,i)=>`${['１','２','３','４'][i]}回目：${r.sent}通を送り、${r.delivered}通が到着。次の枠${r.next}通。`).join(' ');
  const signal=p.comparing?congestionSignalSteps[p.signalIndex]:null;
- const lesson='送信側は損失を手がかりに混雑を推定できます。ECN を使える場合は、橋で IP パケットに CE を付け、受信側が確認応答で混雑を知らせられます。届いたパケットがあっても、混雑の通知を受ければ送信量を調整します。';
+ const lesson='送信側は損失を手がかりに混雑を推定できます。ECN を使える場合は、橋で IP パケットに CE を付け、受信側が TCP の確認応答に ECE を付けて混雑を知らせられます。届いたパケットがあっても、混雑の通知を受ければ送信量を調整します。';
  let body='';
  if(signal)body=`<h3 id="congestion-heading" tabindex="-1">${p.signalIndex+1} / ${congestionSignalSteps.length}　${signal.title}</h3>
   <p>${signal.situation}</p><div id="congestion-signal-actions" class="actions">
