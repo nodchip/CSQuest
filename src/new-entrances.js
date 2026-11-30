@@ -7073,7 +7073,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("同じ指示書を配る場合でも、四つの許諾では守る条件がどう違いますか？",workshopShareWithTheRightTermsTrials.licenses.choices,[workshopShareWithTheRightTermsTrials.licenses.answer],"どの部分に条件が残るか見ます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-licenses"},
    {...scenario("手元で使う場合と、変更した版を渡す場合には何を分けて考えますか？",workshopShareWithTheRightTermsTrials.use.choices,[workshopShareWithTheRightTermsTrials.use.answer],"使うことと、他の人に写しを渡すことを分けます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-use"},
-   {...scenario("特許の許可と、対象ファイルごとの条件をどう調べますか？",workshopShareWithTheRightTermsTrials.notices.choices,[workshopShareWithTheRightTermsTrials.notices.answer],"ApacheとMPLで、どれが対象か読みます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-notices"},
+   {...scenario("発明を使う許可と、指示書の一枚一枚に付いた条件は、どう調べ分けますか？",workshopShareWithTheRightTermsTrials.notices.choices,[workshopShareWithTheRightTermsTrials.notices.answer],"ApacheとMPLで、どれが対象か読みます。"),operationTrial:"fpl-workshop-share-with-the-right-terms-notices"},
    {...scenario("工房が実際に渡す前に、何を照合しますか？",workshopShareWithTheRightTermsTrials.release.choices,[workshopShareWithTheRightTermsTrials.release.answer],"部品名と一緒に、版や配り方も見ることが必要です。"),operationTrial:"fpl-workshop-share-with-the-right-terms-release"},
   ]},
  'workshop-read-the-incident-before-naming-it':{region:'workshop',title:"工房に届いた被害の知らせを、調べる種類ごとに分ける",goal:"起きたこと、許されていた範囲、影響を見て、何を確かめるか決めよう。",person:'lira',
