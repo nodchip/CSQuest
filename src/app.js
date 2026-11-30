@@ -3634,7 +3634,7 @@ function nameLab(){
  const scene=nameScenes[progress.scene];
  const step=dnsTrace[progress.trace];
  const heading=scene?`${progress.scene+1}つ目：${scene.name}`:
-  step?`DNS ${progress.trace+1} / ${dnsTrace.length}　${step.title}`:'名前から宛先を調べました';
+  step?`名前帳の調べ方 ${progress.trace+1} / ${dnsTrace.length}　${step.title}`:'名前から宛先を調べました';
  const controls=options=>`<div class="actions">${options.map(([action,label])=>`<button data-name-action="${action}">${label}</button>`).join('')}</div>`;
 
  let activity;
@@ -3669,7 +3669,7 @@ function nameLab(){
   <h3 id="name-heading" tabindex="-1">${heading}</h3>${activity}
   <p id="name-status" role="status" tabindex="-1"></p>
   ${warning()}<button id="name-back">空の中継塔へ戻る</button>`,after:`
-  ${progress.done?`${questSuccessDialog({headingId:"name-success",title:`名前から宛先を調べる`,lesson:"DNS のリゾルバーは、必要に応じて案内をたどり、名前に対応する情報を取得します。控えを再利用できる期間の上限を TTL と呼びます。",body:`
+  ${progress.done?`${questSuccessDialog({headingId:"name-success",title:`名前から宛先を調べる`,lesson:"DNS の再帰リゾルバーは、ルートから紹介をたどり、名前を管理する権威サーバーから答えを得ます。A は IPv4、AAAA は IPv6 のアドレスを表し、TTL は控えを再利用できる期間の上限です。",body:`
   ${dialogue('alto','紹介をたどって宛先を見つけられたね。控えの期限も確かめられたよ。')}
   <button id="name-finish" class="primary">結果を見る</button>`})}`:''}`});
 

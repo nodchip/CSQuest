@@ -31,7 +31,7 @@ async page=>{
    await p.locator('[data-name-action="lookup"]').click();await p.locator('[data-name-action="address:48"]').click();
    stage='dns';
    const actionFor=id=>p.locator('[data-name-action="dns:'+id+'"]');
-   if(!(await p.locator('#name-heading').innerText()).includes('端末から問い合わせる'))throw Error('DNS trace did not open');
+   if(!(await p.locator('#name-heading').innerText()).includes('書庫から問い合わせる'))throw Error('DNS trace did not open');
    if(width===1200){
     await p.evaluate(()=>{
      const key='csquest-workshop-journey-story-v2',saved=JSON.parse(localStorage.getItem(key));
@@ -48,7 +48,7 @@ async page=>{
    await p.reload();await p.locator('#continue').click();
    if(!(await p.locator('#name-heading').innerText()).includes('書庫の名前を管理する'))throw Error('DNS progress not restored');
    await actionFor('authority').click();await actionFor('a').click();await actionFor('expiry').click();
-   await p.locator('#success-dialog').getByText(/DNS のリゾルバーは/).waitFor();
+   await p.locator('#success-dialog').getByText(/DNS の再帰リゾルバーは/).waitFor();
    await p.locator('#name-finish').click();
    if(await p.evaluate(()=>document.activeElement.id)!=='name-heading')throw Error('result heading lacks focus');
    const text=await p.locator('body').innerText();if(!text.includes('3つ目 登録なし')||!text.includes('5つ目 48番')||!text.includes('権威サーバーから得た答え'))throw Error('results missing');
