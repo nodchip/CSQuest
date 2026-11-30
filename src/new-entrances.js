@@ -12297,7 +12297,7 @@ export const newEntrances={
   lesson:"畳み込みは反転した窓を動かして画素を重み付きで足します。ガウス型のぼかしは近い画素を重くし、小さな変化をならします。ラプラシアンによる鮮鋭化は周りと中心の差を強め、輪郭と同時に細かなノイズも強めることがあります。端の処理と値の範囲も確認します。",
   scenarios:[
    {...scenario("重みを置いた順と反転した順で、値はどう変わりますか？",imageKernelStrategies.direction.choices,[imageKernelStrategies.direction.answer],"中心の左右を見る３画素。左10、中央20、右30"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-direction"},
-   {...scenario("一様な平均とガウス型では、中心に残る値はいくつですか？",imageKernelStrategies.blur.choices,[imageKernelStrategies.blur.answer],"中心が64、それ以外が0の小さな明るい点"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-blur"},
+   {...scenario("周りの値をすべて同じ重さで平均する場合と、中央近くを重くする場合では、真ん中に残る値はいくつですか？",imageKernelStrategies.blur.choices,[imageKernelStrategies.blur.answer],"中心が64、それ以外が0の小さな明るい点"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-blur"},
    {...scenario("ラプラシアンで輪郭を強めると元の値とノイズはどうなりますか？",imageKernelStrategies.sharp.choices,[imageKernelStrategies.sharp.answer],"中心8の周りに、上下左右の4が並ぶ"),operationTrial:"fpl-workshop-flip-a-filter-kernel-and-compare-blur-with-sharpening-sharp"},
   ]},
  'workshop-separate-broad-stripes-and-a-fine-checker-pattern-by-frequency':{region:'workshop',title:"大きな縞と細かい市松を、周波数で分けよう",goal:"フーリエ変換で明度を分け、残した成分と絵の明るさの関係を確かめます。",person:'lira',
