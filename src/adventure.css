@@ -358,17 +358,20 @@ main{max-width:58rem;margin:0 auto;padding:0 1.2rem 3rem}h1{font-size:clamp(1.7r
 }
 .travel-journal button { min-height: 44px; max-width: 100%; }
 
-#sound-toggle {
+#settings {
   width: auto;
   min-height: 44px;
   margin-inline-start: auto;
   padding: .35rem .65rem;
-  background: transparent;
-  color: inherit;
-  font-size: .85rem;
   white-space: nowrap;
 }
-#sound-toggle[aria-pressed=false] { border-style: dashed; }
+.settings-dialog { width: min(28rem, calc(100% - 1.5rem)); }
+.settings-dialog h1 { margin: 0 0 .75rem; font-size: 1.4rem; }
+.settings-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.settings-fields { display: grid; gap: .65rem; }
+.settings-fields label { display: grid; gap: .2rem; }
+.settings-fields .settings-sound { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.settings-fields select { min-height: 44px; width: 100%; font: inherit; }
 .quest-unlock-message {
   border-inline-start: .2rem solid currentColor;
   padding-inline-start: .65rem;

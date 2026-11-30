@@ -1665,11 +1665,13 @@ titleReturn.type='button';
 titleReturn.textContent='タイトルへ戻る';
 titleReturn.hidden=true;
 adventureHeader.append(titleReturn);
-const soundToggle=document.createElement('button');
-soundToggle.id='sound-toggle';
-soundToggle.type='button';
-soundToggle.setAttribute('aria-label','効果音');
-adventureHeader.append(soundToggle);
+const settingsButton=document.createElement('button');
+settingsButton.id='settings';
+settingsButton.type='button';
+settingsButton.textContent='設定';
+settingsButton.setAttribute('aria-haspopup','dialog');
+settingsButton.onclick=openSettings;
+adventureHeader.append(settingsButton);
 titleReturn.onclick=()=>{
   if(error&&!window.confirm('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
   title();
@@ -2268,18 +2270,11 @@ function applySettings(){
  const root=document.documentElement;
  root.dataset.size=settings.size;root.dataset.contrast=settings.contrast;root.dataset.motion=settings.motion;
  setSoundEnabled(settings.sound);
- soundToggle.setAttribute('aria-pressed',String(settings.sound));
- soundToggle.textContent=settings.sound?'効果音 ON':'効果音 OFF';
 }
 function saveSettings(){
  applySettings();
  if(!settingsProtected)try{localStorage.setItem(settingsKey,JSON.stringify(settings));}catch{settingsProtected=true;}
 }
-soundToggle.onclick=()=>{
- settings.sound=!settings.sound;
- saveSettings();
- prepareSound()?.then(()=>playSound('select'));
-};
 function soundMilestones(){
  const groups=Object.values(state?.questGroups?.pending??{}).reduce((total,items)=>total+items.length,0);
  return {
@@ -2290,7 +2285,7 @@ function soundMilestones(){
  };
 }
 document.addEventListener('click',event=>{
- if(!event.isTrusted||!settings.sound||!event.target.closest?.('button, summary')||soundToggle.contains(event.target))return;
+ if(!event.isTrusted||!settings.sound||!event.target.closest?.('button, summary'))return;
  const before=soundMilestones(),audio=prepareSound();
  if(!audio)return;
  setTimeout(()=>{
@@ -2484,16 +2479,36 @@ function title(){
   titleReturn.hidden=true;
   document.documentElement.dataset.region='workshop';
   adventureHeader.querySelector('small').textContent='はじまりの工房';
-  app.innerHTML=`<section class="scene title-screen"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" fetchpriority="high" alt="森のそばの精霊の工房"><h1>CS QUEST<span class="title-subtitle">～はじまりの工房～</span></h1><p>森の工房から、精霊とともに各地を巡る冒険へ。<br>依頼を解決しながら、情報科学の考え方を学びます。</p>${warning()}<div class="actions"><button class="${state?'':'primary'}" id="new">冒険を始める</button><button id="continue" ${state?'':'disabled'}>続きから</button><button id="settings">設定</button></div><details><summary>このゲームについて</summary><p>学習内容は、情報科学のカリキュラム指針 <a href="https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm">Computer Science Curricula 2023</a> の全17分野を扱います。</p><p>風景や人物のイラストは、CS QUEST のために画像生成ツールを使って制作しました。</p></details></section>`;
+  app.innerHTML=`<section class="scene title-screen"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" fetchpriority="high" alt="森のそばの精霊の工房"><h1>CS QUEST<span class="title-subtitle">～はじまりの工房～</span></h1><p>森の工房から、精霊とともに各地を巡る冒険へ。<br>依頼を解決しながら、情報科学の考え方を学びます。</p>${warning()}<div class="actions"><button class="${state?'':'primary'}" id="new">冒険を始める</button><button id="continue" ${state?'':'disabled'}>続きから</button></div><details><summary>このゲームについて</summary><p>学習内容は、情報科学のカリキュラム指針 <a href="https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm">Computer Science Curricula 2023</a> の全17分野を扱います。</p><p>風景や人物のイラストは、CS QUEST のために画像生成ツールを使って制作しました。</p></details></section>`;
   app.querySelector('#new').onclick=()=>{if(state&&!window.confirm('保存した冒険の記録を上書きして、最初から始めますか？'))return;state={mapVisited:['workshop'],legacyUnlocked:[],place:'world',program:[],executed:false,forestProgram:[],forestExecuted:false,completed:[],drafts:{},activeQuest:null,citySort:[],cityQueue:[],cityQuest:null,cityFrom:'city-guild',announced:[],harborRoute:[],midActive:null,midDrafts:{},bridgeOpen:false,bridgeFrom:'archive',mountainActive:null,mountainRoutes:{},expansionActive:null,expansionDrafts:{}};persist();render();focusNewView();};
   app.querySelector('#continue').onclick=()=>{render();focusNewView();};
-  app.querySelector('#settings').onclick=settingScreen;
 }
-function settingScreen(){
-  app.innerHTML=`<section class="panel"><h1>表示設定</h1><label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option></select></label><label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label><label>依頼達成の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label><p role="status">${settingsProtected?'表示設定を保存できません。':''}</p><button id="settings-back">タイトルへ戻る</button></section>`;
-  const size=app.querySelector('#size'),contrast=app.querySelector('#contrast'),motion=app.querySelector('#motion');size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;
-  const update=()=>{settings={...settings,size:size.value,contrast:contrast.value,motion:motion.value};saveSettings();app.querySelector('[role=status]').textContent=settingsProtected?'表示設定を保存できません。':'';};
-  size.onchange=update;contrast.onchange=update;motion.onchange=update;app.querySelector('#settings-back').onclick=title;size.focus();
+function openSettings(){
+ const dialog=document.createElement('dialog');
+ dialog.className='adventure-board settings-dialog';
+ dialog.setAttribute('aria-labelledby','settings-heading');
+ dialog.innerHTML=`
+  <h1 id="settings-heading">設定</h1>
+  <div class="settings-fields">
+   <label class="settings-sound"><input type="checkbox" id="settings-sound" autofocus> 効果音を鳴らす</label>
+   <label>文字の大きさ <select id="size"><option value="normal">標準</option><option value="large">大きめ</option></select></label>
+   <label>コントラスト <select id="contrast"><option value="normal">標準</option><option value="high">強め</option></select></label>
+   <label>画面の演出 <select id="motion"><option value="off">動かさない</option><option value="system">端末の設定に従う</option><option value="on">動かす</option></select></label>
+  </div>
+  <p role="status">${settingsProtected?'設定を保存できません。':''}</p>
+  <form method="dialog"><button class="primary">設定を閉じる</button></form>`;
+ const sound=dialog.querySelector('#settings-sound'),size=dialog.querySelector('#size');
+ const contrast=dialog.querySelector('#contrast'),motion=dialog.querySelector('#motion');
+ sound.checked=settings.sound;size.value=settings.size;contrast.value=settings.contrast;motion.value=settings.motion;
+ dialog.addEventListener('change',event=>{
+  settings={...settings,sound:sound.checked,size:size.value,contrast:contrast.value,motion:motion.value};
+  saveSettings();
+  dialog.querySelector('[role=status]').textContent=settingsProtected?'設定を保存できません。':'';
+  if(event.target===sound&&sound.checked)prepareSound()?.then(()=>playSound('select'));
+ });
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.append(dialog);
+ dialog.showModal();
 }
 function world(){
   app.innerHTML=`<section class="scene"><img src="./data/art/spirit-workshop.webp" width="1440" height="810" decoding="async" alt="森のそばにたたずむ精霊の工房"><h1>灯りが消えた工房</h1><p>日が暮れると、森の工房は灯りをともします。旅人が暗い森で道に迷わないようにするためです。</p><p>今夜は窓が真っ暗です。扉のそばで、光の精霊があなたを呼んでいます。</p>${warning()}<button class="primary" id="next">工房を訪ねる</button></section>`;
