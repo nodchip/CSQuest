@@ -8896,9 +8896,9 @@ export const newEntrances={
   briefing:"装置間の転送、記録の並べ方、キャッシュの共有範囲を比べよう。",
   lesson:"同じメモリを共有する場合と、別の装置のメモリに明示的に転送する場合があります。近い値を続けて使うときは、値の配置も負担に関わります。共有キャッシュ行に別々の変数を置くと、異なる値への書込みでも写しの更新が重なる場合があります。必要な転送を減らし、独立した計算と転送を重ねる設計も考えられます。",
   scenarios:[
-   {...scenario("別の記憶を持つ GPU で同じ入力への処理を続けます。入力をどこに置きますか？",layoutNearWork.memory.choices,[layoutNearWork.memory.answer],"必要な時に、どの装置から読めるか確認します。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory"},
+   {...scenario("自分用の記録棚を持つ別の計算台で、同じ入力を使う仕事を続けます。入力をどこに置きますか？",layoutNearWork.memory.choices,[layoutNearWork.memory.answer],"必要な時に、どの装置から読めるか確認します。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-memory"},
    {...scenario("得たいのは重さだけです。四件の重さを連続して読みたいなら、どちらの配置にしますか？",layoutNearWork.layout.choices,[layoutNearWork.layout.answer],"重さだけの列を作った場合と比べます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-layout"},
-   {...scenario("二人が別々の値を書きます。どちらの位置なら同じキャッシュ行に書きますか？",layoutNearWork.lines.choices,[layoutNearWork.lines.answer],"値の位置を64バイトごとの範囲に分けます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-lines"},
+   {...scenario("二人がそれぞれ別の値を書きます。どこに置くと、別々の値でも手元に運ぶ同じひとまとまりに入りますか？",layoutNearWork.lines.choices,[layoutNearWork.lines.answer],"値の位置を64バイトごとの範囲に分けます。"),operationTrial:"fpl-workshop-put-each-kind-of-tag-near-the-work-that-uses-it-lines"},
   ]},
  'workshop-check-when-the-other-bench-can-see-the-writing':{region:'workshop',title:"別の計算台から値が見える順序を調べる",resultTitle:"二つの台で記録の見える順番を確かめられました",goal:"二人の操作順と、他の活動に値が見える条件を調べよう。",person:'lira',
   endingAlt:"別々の台にいる二人が、木箱に保管した品と掲げた目印を順に確認している。",
