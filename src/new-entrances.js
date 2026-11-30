@@ -6989,7 +6989,7 @@ export const newEntrances={
   briefing:"どこまで誤りに対応したいかに合わせ、追加のビットと処理時間を比べよう。",
   lesson:"誤り検出・訂正の方式は、元のデータに加えるビット、仕組みの複雑さ、符号化・検出・訂正にかかる時間で比べられます。結果の読み直しや再送が可能かによっても選ぶ方式が変わります。時間は実装・入力・環境・誤りの出方によって変わります。",
   scenarios:[
-   {...scenario("同じ4ビットを扱うなら、確認にどれだけ領域が増えますか？",workshopChooseWhichCheckToPayForTrials.space.choices,[workshopChooseWhichCheckToPayForTrials.space.answer],"合計から元の4ビットを除きます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-space"},
+   {...scenario("同じ四つの０と１の印を扱います。間違いを見つけるために印を足すと、置く場所がどれだけ増えますか？",workshopChooseWhichCheckToPayForTrials.space.choices,[workshopChooseWhichCheckToPayForTrials.space.answer],"合計から元の4ビットを除きます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-space"},
    {...scenario("同じ誤りを調べるにも、三つの方式の処理はどう違いますか？",workshopChooseWhichCheckToPayForTrials.rules.choices,[workshopChooseWhichCheckToPayForTrials.rules.answer],"一つの確認、複数の組、変わった位置を使う処理を分けます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-rules"},
    {...scenario("実際に測った記録から、検出と直す時間をどう比べますか？",workshopChooseWhichCheckToPayForTrials.measured.choices,[workshopChooseWhichCheckToPayForTrials.measured.answer],"一つの列を別の処理の時間として読まないようにします。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-measured"},
    {...scenario("送り直せる場合と、受け手だけで直す場合は、何を重く見ますか？",workshopChooseWhichCheckToPayForTrials.choice.choices,[workshopChooseWhichCheckToPayForTrials.choice.answer],"必要な対応と、時間や領域を使える範囲を見ます。"),operationTrial:"fpl-workshop-choose-which-check-to-pay-for-choice"},
