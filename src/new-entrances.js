@@ -7143,10 +7143,10 @@ export const newEntrances={
   briefing:"起動前に働く部品、同じ機械を分けて使う仮想マシン、装置が直接記憶を使う場合を調べます。OSより前に動く部分にも確認が必要です。確認にかかる時間も比べます。",
   lesson:"ファームウェアはOSより前から動き、OSだけの再設置ではその状態が変わらない場合があります。仮想マシンではCPUの特権処理、記憶、装置をそれぞれ隔離します。CPUやファームウェアの弱点を抑える対策でOSが追加の仕事を行うことがあり、負担は通る境界と仕事の種類によります。",
   scenarios:[
-   {...scenario("OSを再設置しても、起動した後に問題が繰り返す場合は何を調べますか？",workshopProtectTheLayerUnderTheSystemTrials.firmware.choices,[workshopProtectTheLayerUnderTheSystemTrials.firmware.answer],"起動する前の部品と、OSを置く記録を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-firmware"},
-   {...scenario("仮想マシンを分けるとき、CPU、記憶、装置をどう扱いますか？",workshopProtectTheLayerUnderTheSystemTrials.guests.choices,[workshopProtectTheLayerUnderTheSystemTrials.guests.answer],"道具自身が使える範囲と、装置が届く範囲も考えます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-guests"},
+   {...scenario("作業台を預かる仕組みを入れ直しても、動き始めたあとに同じ問題が起きます。次はどこを調べますか？",workshopProtectTheLayerUnderTheSystemTrials.firmware.choices,[workshopProtectTheLayerUnderTheSystemTrials.firmware.answer],"起動する前の部品と、OSを置く記録を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-firmware"},
+   {...scenario("一つの設備に別々の作業場を置きます。計算する時間、記録を置く場所、作業に使う道具をそれぞれどう分けますか？",workshopProtectTheLayerUnderTheSystemTrials.guests.choices,[workshopProtectTheLayerUnderTheSystemTrials.guests.answer],"道具自身が使える範囲と、装置が届く範囲も考えます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-guests"},
    {...scenario("装置が記憶を直接使う場合は、窓口だけで十分ですか？",workshopProtectTheLayerUnderTheSystemTrials.devices.choices,[workshopProtectTheLayerUnderTheSystemTrials.devices.answer],"頼む人にある許可と、道具が到達できる場所を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-devices"},
-   {...scenario("CPUや起動前の部品への対策が、同じ仕事の時間にどう影響しますか？",workshopProtectTheLayerUnderTheSystemTrials.costs.choices,[workshopProtectTheLayerUnderTheSystemTrials.costs.answer],"保護が必要な境界を、何度通るか比べます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-costs"},
+   {...scenario("計算する部品や作業台が動く前に働く部品に対策をしました。同じ仕事にかかる時間は、どう確かめますか？",workshopProtectTheLayerUnderTheSystemTrials.costs.choices,[workshopProtectTheLayerUnderTheSystemTrials.costs.answer],"保護が必要な境界を、何度通るか比べます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-costs"},
   ]},
  'workshop-work-from-the-command-line':{region:'workshop',title:"灯油の記録を選び、道具から道具へ渡す",goal:"台帳から灯油の行を選び、次の道具への渡し方と作業結果を確かめる",person:'lira',
   endingAlt:"工房の仲間が二つの装置を小さな通路でつなぎ、渡した札と作業が終わった印を別々に見る。",
