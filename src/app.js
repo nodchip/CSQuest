@@ -1659,19 +1659,19 @@ import {expansionQuests,expansionIds,searchIds,searchButtonOrder,recordNames,roa
 
 const app=document.querySelector('#app');
 const adventureHeader=document.querySelector('header');
+const headerActions=adventureHeader.querySelector('.header-actions');
 const titleReturn=document.createElement('button');
 titleReturn.id='title-return';
 titleReturn.type='button';
 titleReturn.textContent='タイトルへ戻る';
 titleReturn.hidden=true;
-adventureHeader.append(titleReturn);
 const settingsButton=document.createElement('button');
 settingsButton.id='settings';
 settingsButton.type='button';
 settingsButton.textContent='設定';
 settingsButton.setAttribute('aria-haspopup','dialog');
 settingsButton.onclick=openSettings;
-adventureHeader.append(settingsButton);
+headerActions.append(titleReturn,settingsButton);
 titleReturn.onclick=()=>{
   if(error&&!window.confirm('このタブの進行を保存できていません。タイトルへ戻りますか？'))return;
   title();
