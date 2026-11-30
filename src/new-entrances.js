@@ -6044,7 +6044,7 @@ export const newEntrances={
    {...scenario('混む受付、工房同士の大きな計算、量子回路、周囲の光でつく灯りでは、何を考えて計算の方式を選びますか？',workshopComputePlacesTrials.use.choices,[workshopComputePlacesTrials.use.answer],'必要な資源、連携、使う状態、置く場所を分けます。'),operationTrial:'fpl-workshop-compute-places-use'},
    {...scenario('一人の受付は3件ずつ処理します。時刻ごとに4、7、2件が届きます。この模型では、必要な人数をすぐに変えられます。どうしますか？',workshopComputePlacesTrials.elastic.choices,[workshopComputePlacesTrials.elastic.answer],'仕事の数が、選んだ人数の処理能力を超えないようにします。'),operationTrial:'fpl-workshop-compute-places-elastic'},
    {...scenario('準備4と作業8です。二人で作業を半分にし、最後に合流します。合流が2と5の場合に終了時刻はどう変わりますか？',workshopComputePlacesTrials.costs.choices,[workshopComputePlacesTrials.costs.answer],'分けられない時間と通信・合流の費用も残ります。'),operationTrial:'fpl-workshop-compute-places-costs'},
-   {...scenario('量子ビットは0から始めます。Hだけ、Hの後にH、Hの後にZとHの三つでは、0と1をそれぞれどんな確率で観測しますか？',workshopComputePlacesTrials.quantum.choices,[workshopComputePlacesTrials.quantum.answer],'Hで半々になったあと、Zは一方の位相を反転します。最後のHで干渉が起きます。'),operationTrial:'fpl-workshop-compute-places-quantum'},
+   {...scenario("灯は０の状態から始めます。Ｈだけ、ＨのあとにＨ、ＨのあとにＺとＨを順に使う三つの場合に、０と１をそれぞれどんな確率で観測しますか？",workshopComputePlacesTrials.quantum.choices,[workshopComputePlacesTrials.quantum.answer],'Hで半々になったあと、Zは一方の位相を反転します。最後のHで干渉が起きます。'),operationTrial:'fpl-workshop-compute-places-quantum'},
    {...scenario('遠い受付と通信できない間も、道の灯りを動かします。明るさの判断と、点灯回数の共有はそれぞれどこで行いますか？',workshopComputePlacesTrials.local.choices,[workshopComputePlacesTrials.local.answer],'すぐ決める処理と、通信が戻ってから送れる情報を分けます。'),operationTrial:'fpl-workshop-compute-places-local'},
   ]},
  'workshop-reservation-models':{region:'workshop',title:'作り方を変えても予約を一度だけ確定する',goal:'届く順に処理し、在庫と済んだ依頼の約束を守ろう。',person:'lira',
