@@ -4890,7 +4890,7 @@ export const newEntrances={
   lesson:'保管中の暗号化、正しい相手との通信、処理中の権限や値の扱いは、それぞれ別の危険に備えます。誰がどんな用途で扱うかを決め、当てはまる法令と委託の条件、保管期間、復旧や事故への対応まで確かめます。',
   scenarios:[
    {...scenario('記録が保存され、送られ、処理されます。三つの段階それぞれに合う保護を選んでください。',valleyRecordProtectionTrials.stages.choices,valleyRecordProtectionTrials.stages.answer,'持ち運ぶ媒体、通信の途中、使う人や処理の権限を別々に守ります。'),operationTrial:'dm-valley-record-protection-stages'},
-   {...scenario('通信も台帳の媒体も暗号化しました。記録を使うときに何を調べますか？',valleyRecordProtectionTrials.gap.choices,[valleyRecordProtectionTrials.gap.answer],'受け取った先が値を開いて仕事を行う場面を考えます。'),operationTrial:'dm-valley-record-protection-gap'},
+   {...scenario("伝える知らせと、預けた台帳の中身は、鍵を持つ人だけが読めるようにしました。実際に記録を使うときは、何をさらに確かめますか？",valleyRecordProtectionTrials.gap.choices,[valleyRecordProtectionTrials.gap.answer],'受け取った先が値を開いて仕事を行う場面を考えます。'),operationTrial:'dm-valley-record-protection-gap'},
    {...scenario('ある窓口にはEUの規則、別の窓口には日本の法律が適用されるとします。どの点を確認しますか？',valleyRecordProtectionTrials.rules.choices,[valleyRecordProtectionTrials.rules.answer],'同じ種類の情報でも、事業者の役割や委託の条件を調べます。'),operationTrial:'dm-valley-record-protection-rules'},
    {...scenario('保管所と窓口で使う記録の計画をまとめます。どの期間の、何を決めますか？',valleyRecordProtectionTrials.review.choices,[valleyRecordProtectionTrials.review.answer],'最初に必要な情報を選ぶところから、役目が終わって廃棄するまで考えます。'),operationTrial:'dm-valley-record-protection-review'},
   ]},
