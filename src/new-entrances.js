@@ -5890,10 +5890,10 @@ export const newEntrances={
  'workshop-brief-signals':{region:'workshop',title:'見回りの間に消えた合図を受け取る',goal:'短い合図が来たときに知らせてくれる係を置こう。',person:'lira',
   endingAlt:'旅人とリラが川の見張り役とともに、船が去ったあとに一瞬だけ光った浮標を確かめる。',
   intro:'渡し場には、短く点いて消える合図があります。二回見回る手順と、合図が変わったときに係が呼ばれる手順でどんな違いがあるか試してください。画面や道具、受付では外から何が届くかも考えます。',
-  lesson:'手続きの中で決まった時刻に状態を読むと、間に起きて消えた変化を見落とす場合があります。イベント駆動では変化を知らせる側と、知らせを受けて動く側を登録でつなげます。必要な変化だけ通知する仕組みや、過ぎた知らせを保つ記録など、目的に合う方法を選びます。',
+  lesson:"手続きの中で決まった時刻に状態を読むと、間に起きて消えた変化を見落とす場合があります。イベント駆動では変化を知らせる側と、知らせを受けて動く側を登録でつなげます。必要な変化だけ通知する仕組みや、過ぎた知らせを保つ記録など、目的に合う方法を選びます。イベント駆動では、画面の入力、携帯端末の状態、自動機械の観測、サーバーの要求など、それぞれの出来事を受けて処理を実行します。",
   scenarios:[
    {...scenario('0と2で見回ります。灯りが1で点いて2の見回り前に消える場合と、2でも点いている場合を比べます。前から登録した通知は何を受け取りますか？',workshopBriefSignalsTrials.compare.choices,[workshopBriefSignalsTrials.compare.answer],'見回りで読んだ状態と、変化の時刻を比べます。'),operationTrial:'fpl-workshop-brief-signals-compare'},
-   {...scenario('画面、携帯地図、ロボット、サーバーは、それぞれ何が起きたときに処理を始めますか？',workshopBriefSignalsTrials.use.choices,[workshopBriefSignalsTrials.use.answer],'操作する人や装置、外部の要求を探します。'),operationTrial:'fpl-workshop-brief-signals-use'},
+   {...scenario("掲示板、手持ちの地図、自動人形、離れた案内窓口は、それぞれ何をきっかけに動き始めますか？",workshopBriefSignalsTrials.use.choices,[workshopBriefSignalsTrials.use.answer],'操作する人や装置、外部の要求を探します。'),operationTrial:'fpl-workshop-brief-signals-use'},
    {...scenario('決まった時刻の値だけが欲しい場合、短い合図を知りたい場合、過去の合図を後で見たい場合があります。どの仕組みが向いていますか？',workshopBriefSignalsTrials.choose.choices,[workshopBriefSignalsTrials.choose.answer],'見る時刻、通知を受ける条件、過去の情報を保つことを分けます。'),operationTrial:'fpl-workshop-brief-signals-choose'},
   ]},
  'workshop-two-news-sources':{region:'workshop',title:'外の鐘と予約の知らせを一つの係へ届ける',goal:'発生源の違いを保ち、同じ形の知らせへそろえよう。',person:'lira',
