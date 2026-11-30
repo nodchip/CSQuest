@@ -9492,7 +9492,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("Aの数量を4にし、Bを消します。後でBを探した結果はどうなりますか？",dictionaryOperationsAndRepresentation.operations.choices,[dictionaryOperationsAndRepresentation.operations.answer],"同じ札の値を置き換えることと、札を外すことを分けます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-operations"},
    {...scenario("Cは記録があり、値が未記入です。Dは登録されていません。どう区別しますか？",dictionaryOperationsAndRepresentation.presence.choices,[dictionaryOperationsAndRepresentation.presence.answer],"札の存在と値をそれぞれ確かめます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-presence"},
-   {...scenario("札を配列で持つ方法と、置き場所を計算する方法では、何が共通ですか？",dictionaryOperationsAndRepresentation.abstract.choices,[dictionaryOperationsAndRepresentation.abstract.answer],"利用者が使う操作を見ます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract"},
+   {...scenario("札を番号順に並べて置く案と、番号から置き場所を求める案では、どんな操作が共通ですか？",dictionaryOperationsAndRepresentation.abstract.choices,[dictionaryOperationsAndRepresentation.abstract.answer],"利用者が使う操作を見ます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract"},
   ]},
  'workshop-read-the-right-value-from-a-row-column-or-string':{region:'workshop',title:"表と文字の列から、指定された場所を読む",resultTitle:"数の表と名前の列を、正しい位置から読めました",goal:"数と文字列の配列を区別し、二次元の表の置き方を選ぼう。",person:'lira',
   endingAlt:"列と行に並べた荷の札を、別の配置で保管した札と照合する工房の係。",
