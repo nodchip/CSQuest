@@ -5032,7 +5032,7 @@ export const newEntrances={
   intro:'冒険者の受付で、名前と所属先の名前だけを知りたい人がいます。所属先にはいくつかの欄があり、所属先がない旅人もいます。返す欄を選んで、どんな形で結果が返るか確かめましょう。',
   lesson:'GraphQL では、型で返せる欄を決め、問い合わせで欲しい欄を選びます。オブジェクトの中からも必要な欄を指定します。選んだ欄の値がないときに null が返る場合と、選ばなかった欄が結果にない場合を区別します。対象を選ぶ引数や、誰に返してよいかも確かめます。',
   scenarios:[
-   {...scenario('冒険者の名前と、所属先の名前・設立年は、どんな型の記録にすると調べられますか？',valleyObjectRequestsTrials.types.choices,[valleyObjectRequestsTrials.types.answer],'一つの値と、いくつかの欄を持つ記録を区別します。'),operationTrial:'dm-valley-object-requests-types'},
+   {...scenario("冒険者の名前と、その人の所属先の名前・設立年を調べます。どんな決まりで帳面を作れば、知りたいものを読めますか？",valleyObjectRequestsTrials.types.choices,[valleyObjectRequestsTrials.types.answer],'一つの値と、いくつかの欄を持つ記録を区別します。'),operationTrial:'dm-valley-object-requests-types'},
    {...scenario('所属先の情報がある場合、ない場合、欄を選ばない場合を比べます。中の欄が必要な要求では、それも選んだ三つの要求を試してください。',valleyObjectRequestsTrials.query.choices,valleyObjectRequestsTrials.query.answer,'所属先が組織なら、その中から必要な欄を選びます。名前だけを要求する場合、所属先の欄は選びません。'),operationTrial:'dm-valley-object-requests-query'},
    {...scenario('どの冒険者を探すかは、どう指定しますか？　番号がない場合、該当する人がいない場合、人が見つかった場合を確かめます。',valleyObjectRequestsTrials.ids.choices,[valleyObjectRequestsTrials.ids.answer],'番号を条件に指定してから、欲しい欄を選びます。'),operationTrial:'dm-valley-object-requests-ids'},
    {...scenario('同じ名前の欄が返りました。所属先の欄がない場合と、値が空の場合をどう読みますか？',valleyObjectRequestsTrials.reflect.choices,[valleyObjectRequestsTrials.reflect.answer],'要求した欄に所属先があったか、誰がその欄を見られるかを考えます。'),operationTrial:'dm-valley-object-requests-reflect'},
