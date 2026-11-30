@@ -5756,7 +5756,7 @@ export const newEntrances={
   lesson:'継承では子が親の点灯の規則を再利用できます。合成では別々の処理を接続できます。点灯の処理を受け取り、色や記録を加えた処理を返すのは高階関数です。どの方式でも油がないときは灯りを作りません。合成するときは、記録する内容や部品のつなぎ方を決めます。',
   scenarios:[
    {...scenario('色と記録の組合せが四つあります。それぞれの灯りで同じ油の規則を使うには、継承と合成でどう組み立てますか？',workshopSwappableToolsTrials.base.choices,[workshopSwappableToolsTrials.base.answer],'四つの道具で、最初の油と油切れの条件をそろえます。'),operationTrial:'fpl-workshop-swappable-tools-base'},
-   {...scenario('点灯、色、記録を関数で重ねます。記録には最終的な色を残したいです。どの順に処理しますか？',workshopSwappableToolsTrials.order.choices,[workshopSwappableToolsTrials.order.answer],'前の処理が返す灯りを次に渡します。'),operationTrial:'fpl-workshop-swappable-tools-order'},
+   {...scenario("灯りをともす道具、色を決める道具、記録する道具の三つを重ねます。帳面には最後に決まった色を残すには、どの順で仕事をしますか？",workshopSwappableToolsTrials.order.choices,[workshopSwappableToolsTrials.order.answer],'前の処理が返す灯りを次に渡します。'),operationTrial:'fpl-workshop-swappable-tools-order'},
    {...scenario('青い灯りを一回使った後、赤い色を付けてもう二回使います。油の残りとこれまでの記録を保つにはどうしますか？',workshopSwappableToolsTrials.swap.choices,[workshopSwappableToolsTrials.swap.answer],'取り替える色の処理と、そのままにする状態を分けます。'),operationTrial:'fpl-workshop-swappable-tools-swap'},
    {...scenario('新しく赤色を追加します。この例のクラス案と合成案で、どこに変更が入り、何を決める必要がありますか？',workshopSwappableToolsTrials.tradeoff.choices,[workshopSwappableToolsTrials.tradeoff.answer],'組合せ別のクラスと、部品をつなぐ順番を比較します。'),operationTrial:'fpl-workshop-swappable-tools-tradeoff'},
   ]},
