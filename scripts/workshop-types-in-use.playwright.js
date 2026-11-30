@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/型の約束を決め、実行用の道具にする/});
+   const quest=p.getByRole('button',{name:/受け取れる品を決め、作業台で使える道具にする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
