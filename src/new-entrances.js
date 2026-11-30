@@ -5198,7 +5198,7 @@ export const newEntrances={
    {...scenario('窓口はBの配達の束数をすぐ直します。報告係は北村の束数を合わせて調べます。それぞれ台帳で何をしますか？',valleyLedgerWorkloadsTrials.needs.choices,[valleyLedgerWorkloadsTrials.needs.answer],'一件を選ぶ仕事と、複数の記録を読んでまとめる仕事を考えます。'),operationTrial:'dm-valley-ledger-workloads-needs'},
    {...scenario('全村でA2・B3・C1・D4束です。Bを4に更新し、Eの2束を追加し、Cを削除したときの合計を追いましょう。',valleyLedgerWorkloadsTrials.changes.choices,[valleyLedgerWorkloadsTrials.changes.answer],'各操作が加えた値と減らした値を順に数えます。'),operationTrial:'dm-valley-ledger-workloads-changes'},
    {...scenario('その場で集計すると12束、最後に作った控えは10束です。控えを使う理由と、確かめることを選びましょう。',valleyLedgerWorkloadsTrials.summary.choices,[valleyLedgerWorkloadsTrials.summary.answer],'すぐ読み出せることと、その数がどの時点のものかを分けます。'),operationTrial:'dm-valley-ledger-workloads-summary'},
-   {...scenario('一つの値を読む、文書の束数を更新する、分析のため配列を行に広げる。それぞれどの製品の機能で試せますか？',valleyLedgerWorkloadsTrials.products.choices,[valleyLedgerWorkloadsTrials.products.answer],'例の命令と、値を返すのか保存内容を変えるのかを確認します。'),operationTrial:'dm-valley-ledger-workloads-products'},
+   {...scenario("値を一つ読む、文書にある束数を書き直す、まとめて調べるため並んだ項目を一つずつ行にする。この三つをそれぞれどの道具の働きで試せますか？",valleyLedgerWorkloadsTrials.products.choices,[valleyLedgerWorkloadsTrials.products.answer],'例の命令と、値を返すのか保存内容を変えるのかを確認します。'),operationTrial:'dm-valley-ledger-workloads-products'},
    {...scenario('窓口では記録の書換えも多く、報告は繰り返し読まれます。何を調べて、索引や集計の控えを持つか決めますか？',valleyLedgerWorkloadsTrials.decision.choices,[valleyLedgerWorkloadsTrials.decision.answer],'読む回数、書く回数、控えを最新に保つ手間を考えます。'),operationTrial:'dm-valley-ledger-workloads-decision'},
   ]},
  'workshop-typed-lanterns':{region:'workshop',title:'灯りの道具が受け取る値をそろえる',goal:'数字と灯りの値を区別し、何を入れて何が返るか確かめよう。',person:'lira',
