@@ -15618,7 +15618,7 @@ export const newEntrances={
   lesson:"判断の偏りを減らすには、差が出る条件を調べ、対策の効果と新たな失敗を別の検査で確かめます。公開研究でも、どの方式と環境を調べたかを読み、使う環境で追加の検証をします。",
   scenarios:[
    {...scenario("改良前と後を同じ件数で試しました。すぐ運行を広げてよいでしょうか？",evaluateRobotBiasMitigation.observe.choices,[evaluateRobotBiasMitigation.observe.answer],"改良の条件別集計"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-observe"},
-   {...scenario("現物にも使える仕分け方式を、Hundtらが仮想のロボット腕で検査しました。どんな判断ができますか？",evaluateRobotBiasMitigation.review.choices,[evaluateRobotBiasMitigation.review.answer],"公開研究で調べた範囲"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-review"},
+   {...scenario("Hundt らは、実際にも使える仕分けの手順を、模型の中で動く腕で試しました。この結果から、どこまで判断できますか？",evaluateRobotBiasMitigation.review.choices,[evaluateRobotBiasMitigation.review.answer],"公開研究で調べた範囲"),operationTrial:"fpl-workshop-compare-condition-specific-robot-tests-and-interpret-a-published-bias-audit-review"},
   ]},
  'workshop-review-clearances-stopping-margins-and-a-safe-pause-for-a-public-service-cart':{region:'workshop',title:"見通せない角で、荷車と歩く人が安全に待てるようにしよう",goal:"危険が起きる条件を探し、停止、安全の間隔と、係に任せる場所を決めます。",person:'lira',
   endingAlt:"市場の荷車は荷を運ぶ途中で、子どもや買い物の人が通る細い角を曲がります。角の向こうを観測できない場面では、止まる時間と余裕を考えます。",
