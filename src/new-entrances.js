@@ -5686,7 +5686,7 @@ export const newEntrances={
   scenarios:[
    {...sequence('準備済みの最初の一件だけを使い、東と西の数を出したいです。四つの処理をどの順に並べますか？',workshopGatheredLanternsTrials.order.choices,workshopGatheredLanternsTrials.order.answer,'まだ準備中の札が、あとで準備済みになって届く場合を考えます。'),operationTrial:'fpl-workshop-gathered-lanterns-order'},
    {...scenario('bは最初は未準備で、あとから準備済みになります。IDの重複を先に除くと、どの結果が変わりますか？',workshopGatheredLanternsTrials.sequences.choices,[workshopGatheredLanternsTrials.sequences.answer],'最初に来たbと、あとから来たbのうち何を残すか確かめます。'),operationTrial:'fpl-workshop-gathered-lanterns-sequences'},
-   {...scenario('最初に一件だけ読む場合と、全件の合計を作る場合があります。JavaScriptとPythonでは、処理をどんな形にしますか？',workshopGatheredLanternsTrials.styles.choices,[workshopGatheredLanternsTrials.styles.answer],'配列を一度に調べる方法と、次の値を頼むたび進める方法を比べます。'),operationTrial:'fpl-workshop-gathered-lanterns-styles'},
+   {...scenario("最初の一件だけ欲しい場合と、すべての合計が欲しい場合があります。工房の二種類の作業台では、どんな指示書でそれぞれの仕事をさせますか？",workshopGatheredLanternsTrials.styles.choices,[workshopGatheredLanternsTrials.styles.answer],'配列を一度に調べる方法と、次の値を頼むたび進める方法を比べます。'),operationTrial:'fpl-workshop-gathered-lanterns-styles'},
    {...scenario('IDが既出か、場所ごとの合計、次に読む札を覚えるには、どの道具を使い分けますか？',workshopGatheredLanternsTrials.containers.choices,[workshopGatheredLanternsTrials.containers.answer],'一つの値の集合と、値をキーに対応づける表を分けます。'),operationTrial:'fpl-workshop-gathered-lanterns-containers'},
   ]},
  'workshop-shared-mailbox':{region:'workshop',title:'送る仕事と読む仕事で同じ箱を使う',goal:'容量がいっぱいになった時、どちらが動けば次の札が届くか確かめよう。',person:'lira',
