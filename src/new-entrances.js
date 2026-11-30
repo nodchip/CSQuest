@@ -12333,7 +12333,7 @@ export const newEntrances={
   lesson:"画像の冗長性には、近くの画素が同じ値になる、特定の色や変化がよく出るなどがあります。連長は同じ値と回数をまとめ、ハフマン符号はよく出る値へ短い符号を割り当てます。元の値を戻せる符号化と、値を丸めて情報を減らす処理を区別し、対応表の費用も調べます。",
   scenarios:[
    {...scenario("同じ色が続く二つの列で、回数を使う方法はいつ短くなりますか？",imageRedundancyPacking.runs.choices,[imageRedundancyPacking.runs.answer],"並んだ８画素。色はＡ、Ｂ、Ｃ、Ｄの４種類"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-runs"},
-   {...scenario("色の回数と符号の長さを掛け合わせると、本体は何ビットですか？",imageRedundancyPacking.huffman.choices,[imageRedundancyPacking.huffman.answer],"色の頻度から短い符号を作る"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-huffman"},
+   {...scenario("色の出る回数に、その色を表す印の長さを掛けて足します。絵の本体は、０と１の印をいくつ並べると表せますか？",imageRedundancyPacking.huffman.choices,[imageRedundancyPacking.huffman.answer],"色の頻度から短い符号を作る"),operationTrial:"fpl-workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook-huffman"},
   ]},
  'workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns':{region:'workshop',title:"三つの変換で、布の模様がどの成分に現れるか比べよう",goal:"余弦の大きさ、段階ごとの差、周期的な波を別々に計算します。",person:'lira',
   endingAlt:"大きな織り目と細かな織り目を別々に見せる布の工房",
