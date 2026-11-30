@@ -6002,9 +6002,9 @@ export const newEntrances={
   lesson:'逐次一貫では、各スレッドの順を保つ一つの全体順で、操作の結果を説明できます。通常の共有アクセスで同期を欠く場合は、言語の保証を確認します。release で準備完了を書き、その書込みを acquire で読めば、それより前の値を書いた結果を受け取れます。コンパイラは対象の命令で、必要な順を保ちます。',
   scenarios:[
    {...scenario('x と y は0です。Aはxを書いてからyを読み、Bはyを書いてからxを読みます。書く値は両方1です。各自の順を保つと、二人とも0を読めますか？',workshopOrderedMemoryTrials.sequential.choices,[workshopOrderedMemoryTrials.sequential.answer],'どちらも0なら、相手の書込みより前に読んだことになります。'),operationTrial:'fpl-workshop-ordered-memory-sequential'},
-   {...scenario('C の通常の共有変数に同期なく競合する場合、逐次一貫の原子操作を使う場合、relaxed の原子操作を使う場合で何が違いますか？',workshopOrderedMemoryTrials.conflicts.choices,[workshopOrderedMemoryTrials.conflicts.answer],'原子的にアクセスできることと、全体の順を保証することを分けます。'),operationTrial:'fpl-workshop-ordered-memory-conflicts'},
+   {...scenario("二人が何も取り決めず同じ箱を読み書きする場合、一つずつ決めた順で読み書きする場合、各読み書きは一度に行うものの箱を使う順は決めない場合では、どんな違いがありますか？",workshopOrderedMemoryTrials.conflicts.choices,[workshopOrderedMemoryTrials.conflicts.answer],'原子的にアクセスできることと、全体の順を保証することを分けます。'),operationTrial:'fpl-workshop-ordered-memory-conflicts'},
    {...scenario('準備完了を読んだあと、その前に書いた値も読めるようにします。値と準備完了をどの順と方法で書き、どう読みますか？',workshopOrderedMemoryTrials.publish.choices,[workshopOrderedMemoryTrials.publish.answer],'値を書いたあとに合図を送り、その書込みを受け取ります。'),operationTrial:'fpl-workshop-ordered-memory-publish'},
-   {...scenario('同じソースを Clang で AArch64 と x86-64 向けに出力したものを比べます。どの命令が使われ、順の保証はどう扱われますか？',workshopOrderedMemoryTrials.targets.choices,[workshopOrderedMemoryTrials.targets.answer],'対象にある命令ごとの規則を使います。'),operationTrial:'fpl-workshop-ordered-memory-targets'},
+   {...scenario("同じ指示書を、二種類の作業台向けに組み直した見本を比べます。どんな指示が使われ、指示の順を守る決まりはどうなっていますか？",workshopOrderedMemoryTrials.targets.choices,[workshopOrderedMemoryTrials.targets.answer],'対象にある命令ごとの規則を使います。'),operationTrial:'fpl-workshop-ordered-memory-targets'},
   ]},
  'workshop-joined-batches':{region:'workshop',title:'二つの作業場で灯りの強さを計算する',goal:'範囲を分けて計算し、両方がそろってから合計しよう。',person:'lira',
   endingAlt:'旅人とリラが別々の作業場で灯りをそろえ、奥の一つの台に両方の結果を運ぶ。',
