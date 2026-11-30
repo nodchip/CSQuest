@@ -15031,7 +15031,7 @@ export const newEntrances={
   briefing:"RAMは2,048バイトです。二つの測定用バッファ、状態を保持する場所、計算の作業領域を確保します。",
   lesson:"組込みでは、限られたRAMをデータ、状態、一時の作業に割り当てます。容量が足りても処理が期限を越えることがあるので、両方の余裕を見ます。",
   scenarios:[
-   {...scenario("二つの表に各64件、一件２バイト。状態256バイトと作業に512バイトを使うと、何バイト残りますか？",embeddedRamBudget.observe.choices,[embeddedRamBudget.observe.answer],"この設計のRAMの見積り"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe"},
+   {...scenario("二つの表には各64件あり、一件に２バイト必要です。道具の状態に256バイト、途中の作業に512バイト使うと、あと何バイト置けますか？",embeddedRamBudget.observe.choices,[embeddedRamBudget.observe.answer],"この設計のRAMの見積り"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-observe"},
    {...scenario("各表に512件置くように変更したらどうしますか？",embeddedRamBudget.review.choices,[embeddedRamBudget.review.answer],"増えた容量と応答時間"),operationTrial:"fpl-workshop-fit-two-sampling-buffers-and-stack-headroom-into-a-small-controller-review"},
   ]},
  'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy':{region:'workshop',title:"同じ色の計算をまとめて任せる時、移す時間まで比べよう",goal:"色の計算を別の装置へ頼むとき、材料を渡して結果を受け取るまでの時間を比べる",person:'lira',
