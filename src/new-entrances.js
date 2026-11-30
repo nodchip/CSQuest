@@ -7789,7 +7789,7 @@ export const newEntrances={
   intro:"工房で、二つの数字と前の桁から届く繰上がりを、一桁ずつ足すことになりました。入力を変えたら二つの灯りがどう変わるかを調べましょう。",
   lesson:"組合せ回路の出力は今の入力から決まります。入力の一つを選ぶ回路、番号で出力を決める回路、足し算を行う回路があります。FPGAでは、小さなルックアップ表と配線を設定して、必要な組合せを作れます。",
   scenarios:[
-   {...scenario("一桁で足す三つのビットから、今の桁と次へ渡す値をどう決めますか？",workshopBuildACircuitThatFollowsTheInputsTrials.adder.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.adder.answer],"1がいくつあると、どの灯りがつくか見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-adder"},
+   {...scenario("一つの桁に入る三つの０と１を足します。今の桁に書く値と、隣の桁へ渡す値をどう決めますか？",workshopBuildACircuitThatFollowsTheInputsTrials.adder.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.adder.answer],"1がいくつあると、どの灯りがつくか見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-adder"},
    {...scenario("二つの信号から一つを選ぶ場合と、番号で一つの灯りを選ぶ場合では何を使いますか？",workshopBuildACircuitThatFollowsTheInputsTrials.shapes.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.shapes.answer],"入力のどれを出力に使うかを見ます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-shapes"},
    {...scenario("二つの入力表をつなぐと、三つの信号からどんな値を作れますか？",workshopBuildACircuitThatFollowsTheInputsTrials.lut.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.lut.answer],"最初の表の出力を次の表が使います。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-lut"},
    {...scenario("作った加算回路を検査し、合成した後にどんなことが残りますか？",workshopBuildACircuitThatFollowsTheInputsTrials.check.choices,[workshopBuildACircuitThatFollowsTheInputsTrials.check.answer],"すべての入力が合うことと、装置が決められた時間で動くことを分けます。"),operationTrial:"fpl-workshop-build-a-circuit-that-follows-the-inputs-check"},
