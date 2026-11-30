@@ -5675,7 +5675,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('箱は1個から始まり、容量は5です。2個、4個、1個と頼みます。三つの作り方で何個になり、どこで状態が変わりますか？',workshopThreeStylesTrials.study.choices,[workshopThreeStylesTrials.study.answer],'受け取れなければ状態を保ち、その状態から次の指示を考えます。'),operationTrial:'fpl-workshop-three-styles-study'},
    {...scenario('先に数えた値を残す場合と、使う側に箱の数を直接変えさせない場合があります。三つの作り方はどう対応しますか？',workshopThreeStylesTrials.safety.choices,[workshopThreeStylesTrials.safety.answer],'前の値を変えない方法と、値を変える窓口を限る方法を分けます。'),operationTrial:'fpl-workshop-three-styles-safety'},
-   {...scenario('箱の操作 add で、値を確かめてから数を増やします。オブジェクトの操作の中に、順に行う書き換えの命令を置けますか？',workshopThreeStylesTrials.imperative.choices,[workshopThreeStylesTrials.imperative.answer],'箱の内側で行う仕事と、使う側が呼ぶ操作を分けます。'),operationTrial:'fpl-workshop-three-styles-imperative'},
+   {...scenario("箱の仕事 add は、入っている値を確かめてから数を増やします。一つの箱の仕事の中に、順番を決めて数を書き換える札を並べられますか？",workshopThreeStylesTrials.imperative.choices,[workshopThreeStylesTrials.imperative.answer],'箱の内側で行う仕事と、使う側が呼ぶ操作を分けます。'),operationTrial:'fpl-workshop-three-styles-imperative'},
    {...scenario('ある日は5まで使い、別の日は2個を予備に残します。箱の変更のしくみを保ちながら、どの規則を交換すればよいですか？',workshopThreeStylesTrials.integration.choices,[workshopThreeStylesTrials.integration.answer],'容量の判断をする計算と、判断したあとに箱を更新する所を分けます。'),operationTrial:'fpl-workshop-three-styles-integration'},
   ]},
  'workshop-gathered-lanterns':{region:'workshop',title:'届いた灯りを場所ごとに集める',goal:'準備ができた記録を選び、重複を避け、場所ごとの数を足そう。',person:'lira',
