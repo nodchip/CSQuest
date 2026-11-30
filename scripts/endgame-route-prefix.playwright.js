@@ -12,7 +12,7 @@ async page=>{
    stage='fallback';await p.getByRole('button',{name:/既定の道を選ぶ/}).click();await sequence(['toggle:default','check','route:R']);await p.locator('#route-prefix-finish').click();await p.locator('#route-prefix-back').click();await open();
    stage='compare';await p.getByRole('button',{name:/四つの宛先を送り分ける/}).click();await act('route:A');if(!(await p.locator('#route-prefix-status').innerText()).includes('確かめ'))throw Error('wrong route hint');await sequence(['route:B','route:A','route:C','route:R']);
    stage='ipv4';const heading=p.locator('#route-prefix-heading');
-   if(!(await heading.innerText()).includes('IPv4 1 / 5'))throw Error('IPv4 exercises not opened');
+   if(!(await heading.innerText()).includes('番地の送り分け 1 / 5'))throw Error('IPv4 exercises not opened');
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    if(width===1200){
     await p.evaluate(()=>{
@@ -20,7 +20,7 @@ async page=>{
      saved.completed.push('tower-routeprefix-compare');localStorage.setItem(key,JSON.stringify(saved));
     });
     await resume();
-    if(!(await heading.innerText()).includes('IPv4 1 / 5'))throw Error('legacy save did not open IPv4');
+    if(!(await heading.innerText()).includes('番地の送り分け 1 / 5'))throw Error('legacy save did not open IPv4');
    }
    await act('ipv4:net');
    if(!(await p.locator('#route-prefix-status').innerText()).includes('/26'))throw Error('longest match hint missing');
@@ -34,7 +34,7 @@ async page=>{
    await act('ipv4:no-route');await act('ipv4:quarter');
    if(!(await p.locator('#route-prefix-status').innerText()).includes('０になる'))throw Error('TTL hint missing');
    await act('ipv4:expired');
-   if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#route-prefix-finish').click();await p.waitForFunction(()=>document.activeElement.id==='route-prefix-heading',null,{timeout:3000});await resume();let body=await p.locator('body').innerText();if(!body.includes('1011 → B')||!body.includes('1110 → R')||!body.includes('IPv4 の転送結果'))throw Error('result missing');if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');await p.locator('#route-prefix-back').click();await p.reload();await p.locator('#continue').click();await open();if(!(await p.getByRole('button',{name:/四つの宛先を送り分ける/}).getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion lost');
+   if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#route-prefix-finish').click();await p.waitForFunction(()=>document.activeElement.id==='route-prefix-heading',null,{timeout:3000});await resume();let body=await p.locator('body').innerText();if(!body.includes('1011 → B')||!body.includes('1110 → R')||!body.includes('番地ごとの送り分けの結果'))throw Error('result missing');if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('horizontal overflow');await p.locator('#route-prefix-back').click();await p.reload();await p.locator('#continue').click();await open();if(!(await p.getByRole('button',{name:/四つの宛先を送り分ける/}).getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion lost');
    results.push({width,ok:errors.length===0,errors});
   }catch(e){results.push({width,ok:false,stage,error:String(e),errors});}finally{await c.close();}
  }

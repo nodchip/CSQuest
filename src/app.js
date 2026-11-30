@@ -4293,21 +4293,21 @@ function routePrefixLab(kind){
  const lesson='ルーターはパケットの宛先 IP と転送表を照らし合わせます。一致する最長の接頭辞に従って次の区間を選び、TTL を減らします。経路がなく、次の区間を選べない場合や、TTL が０になる場合は捨てます。';
  let body='';
  if(exercise){
-  body=`<h3 id="route-prefix-heading" tabindex="-1">IPv4 ${p.ipv4Results.length+1} / ${ipv4ForwardingCases.length}　${exercise.title}</h3>
-   <p>宛先 ${exercise.address}。最後の８ビットは ${exercise.lastBits}。TTL は ${exercise.ttl} です。</p>
-   <p>/ の後の数字は、左端から一致するビットの数です。/0 は既定経路で、どの宛先にも一致します。この模型では転送するときに TTL を１減らし、０になる場合は捨てます。</p>
+  body=`<h3 id="route-prefix-heading" tabindex="-1">番地の送り分け ${p.ipv4Results.length+1} / ${ipv4ForwardingCases.length}　${exercise.title}</h3>
+   <p>宛先 ${exercise.address}。最後の８つの０と１は ${exercise.lastBits}。中継できる残り回数は ${exercise.ttl} です。</p>
+   <p>/ の後の数字は、左端から同じ印がいくつ続けば通れるかを示します。/0 はどの宛先にも合う道です。中継するたびに残り回数を１減らし、０になる知らせは次へ送りません。</p>
    <p>今の転送表</p><ul>${exercise.rows.map(row=>`<li>${row.label} → ${row.next}</li>`).join('')}</ul>
-   <p>このパケットをどう扱いますか？</p>
+   <p>この知らせをどう扱いますか？</p>
    <div id="route-prefix-choices" class="actions">
    ${exercise.rows.map(row=>`<button data-route-prefix-action="ipv4:${row.id}">${row.label} で${row.next}へ送る</button>`).join('')}
    <button data-route-prefix-action="ipv4:no-route">経路がないので捨てる</button>
    <button data-route-prefix-action="ipv4:expired">TTL が０になるので捨てる</button></div>`;
  }else if(ipv4){
-  body=`<h3 id="route-prefix-heading" tabindex="-1">IPv4 の転送結果</h3><ol>${ipv4ForwardingCases.map((item,index)=>`<li>${item.title}。${routePrefixLesson(ipv4ForwardingCase(index))}</li>`).join('')}</ol><button id="route-prefix-restart">もう一度試す</button>`;
+  body=`<h3 id="route-prefix-heading" tabindex="-1">番地ごとの送り分けの結果</h3><ol>${ipv4ForwardingCases.map((item,index)=>`<li>${item.title}。${routePrefixLesson(ipv4ForwardingCase(index))}</li>`).join('')}</ol><button id="route-prefix-restart">もう一度試す</button>`;
  }else if(p.done)body=`<p>送り先：${summary}。</p><p>一致する印の中で最も長い印を使いました。</p><button id="route-prefix-restart">もう一度試す</button>`;
  else if(p.phase==='match')body=`<p>宛先：${address}。先頭に一致する印をすべて選びましょう。既定はどの宛先にも一致します。</p><p>選んだ印：${routePrefixTable.filter(r=>p.selected.includes(r.id)).map(name).join('、')||'なし'}。</p><div class="actions">${routePrefixTable.map(r=>`<button data-route-prefix-action="toggle:${r.id}" aria-pressed="${p.selected.includes(r.id)}">${name(r)}</button>`).join('')}</div><button data-route-prefix-action="check">一致を確かめる</button>`;
  else body=`<p>宛先：${address}。一致する印：${matchingPrefix(address).map(k=>name(routePrefixTable.find(r=>r.id===k))).join('、')}。</p><p>最も長い印に対応する出口を選びましょう。</p><div class="actions">${['A','B','C','R'].map(x=>`<button data-route-prefix-action="route:${x}">${x}出口</button>`).join('')}</div>`;
- app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','宛先の先頭を見て、知らせの出口を選ぼう。')}`,goal:`${kind==='compare'?'架空の宛先と IPv4 の転送を確かめる':'一致する印と出口を確かめる'}`,body:`${ipv4?'':`<p>この模型の宛先は０と１の４桁です。印は左端からの並びです。既定の印は空で、すべての宛先に一致します。複数の印が一致するときは、最も長い印の出口を使います。</p><h3>塔の道しるべ</h3><ul>${routePrefixTable.map(r=>`<li>${name(r)} → ${r.to}出口</li>`).join('')}</ul>`}${body}${summary?`<p>確かめた送り先：${summary}。</p>`:''}<p id="route-prefix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':ipv4?'':'先頭の印と長さを確かめましょう。'}</p>${!p.done&&!ipv4?'<button data-route-prefix-action="reset">この宛先を最初から</button>':''}${warning()}<p><button id="route-prefix-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"route-prefix-success",title:`${title}`,lesson:ipv4?lesson:"宛先と表の先頭部分を照合し、一致する範囲のうち最も長いものを選びます。範囲が重なっていても、より具体的な行き先を使えます。",body:`${ipv4?'':`<p>${summary}。</p>`}${dialogue('alto','道しるべを確かめてくれてありがとう！')}<button id="route-prefix-finish" class="primary">結果を見る</button>`})}`:''}`});
+ app.innerHTML=questActivityLayout({title:`${title}`,speech:`${dialogue('alto','宛先の先頭を見て、知らせの出口を選ぼう。')}`,goal:`${kind==='compare'?'短い宛先の札で練習し、実際の番地の書き方でも出口を選ぶ':'一致する印と出口を確かめる'}`,body:`${ipv4?'':`<p>この模型の宛先は０と１の４桁です。印は左端からの並びです。既定の印は空で、すべての宛先に一致します。複数の印が一致するときは、最も長い印の出口を使います。</p><h3>塔の道しるべ</h3><ul>${routePrefixTable.map(r=>`<li>${name(r)} → ${r.to}出口</li>`).join('')}</ul>`}${body}${summary?`<p>確かめた送り先：${summary}。</p>`:''}<p id="route-prefix-status" role="status" tabindex="-1">${p.done?'目標を達成しました！':ipv4?'':'先頭の印と長さを確かめましょう。'}</p>${!p.done&&!ipv4?'<button data-route-prefix-action="reset">この宛先を最初から</button>':''}${warning()}<p><button id="route-prefix-back">空の中継塔へ戻る</button></p>`,after:`${p.done?`${questSuccessDialog({headingId:"route-prefix-success",title:`${title}`,lesson:ipv4?lesson:"宛先と表の先頭部分を照合し、一致する範囲のうち最も長いものを選びます。範囲が重なっていても、より具体的な行き先を使えます。",body:`${ipv4?'':`<p>${summary}。</p>`}${dialogue('alto','道しるべを確かめてくれてありがとう！')}<button id="route-prefix-finish" class="primary">結果を見る</button>`})}`:''}`});
  const status=app.querySelector('#route-prefix-status');
  app.querySelector('#route-prefix-choices')?.before(status);
  const focusHeading=()=>(app.querySelector('#route-prefix-heading')??app.querySelector('#route-prefix-status')).focus();

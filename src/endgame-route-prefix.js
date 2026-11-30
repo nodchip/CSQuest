@@ -7,7 +7,7 @@ export const ipv4ForwardingCases=[
  {title:'最も詳しい経路を外す',packet:'east',specific:false,defaultRoute:true,ttl:5},
  {title:'別の網に既定経路を使う',packet:'other',specific:true,defaultRoute:true,ttl:5},
  {title:'既定経路も外す',packet:'other',specific:true,defaultRoute:false,ttl:5},
- {title:'TTL が１のパケット',packet:'east',specific:true,defaultRoute:true,ttl:1}
+ {title:'残りの中継回数が１の知らせ',packet:'east',specific:true,defaultRoute:true,ttl:1}
 ];
 
 export function ipv4ForwardingCase(index){
