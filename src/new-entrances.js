@@ -8340,7 +8340,7 @@ export const newEntrances={
   lesson:"量子化は、値を決まった刻みに近づけて記録します。8ビットの入力で転送する量を減らせる一方、丸めと範囲を越えたときの誤差が出ます。エネルギーは同じ仕事を揃え、測定区間全体の電力と時間、完了した回数から見積もります。",
   scenarios:[
    {...scenario("二つの記録方式を比べる前に、何を確かめますか？",wideAndNarrowNumberSlips.sameSum.choices,[wideAndNarrowNumberSlips.sameSum.answer],"出力の件数と、二種類の処理で答えが一致するかを見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-sameSum"},
-   {...scenario("GPUの実行時間とボード全体の平均電力を、どう記録しますか？",wideAndNarrowNumberSlips.samples.choices,[wideAndNarrowNumberSlips.samples.answer],"一つの値にまとめる前に、二回分の数値を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-samples"},
+   {...scenario("横に並んだ計算台で作業にかかった時間と、台全体が使った力の平均を、それぞれどう記録しますか？",wideAndNarrowNumberSlips.samples.choices,[wideAndNarrowNumberSlips.samples.answer],"一つの値にまとめる前に、二回分の数値を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-samples"},
    {...scenario("測定区間全体から一回分を見積もると、どんな結論になりますか？",wideAndNarrowNumberSlips.energy.choices,[wideAndNarrowNumberSlips.energy.answer],"同じ加算一回の推定値を二回分とも比べます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-energy"},
    {...scenario("小数も扱う注文では、何を追加で確かめますか？",wideAndNarrowNumberSlips.accuracy.choices,[wideAndNarrowNumberSlips.accuracy.answer],"刻みの細かさと、記録で表せる範囲を見ます。"),operationTrial:"fpl-workshop-compare-wide-and-narrow-number-slips-accuracy"},
   ]},
