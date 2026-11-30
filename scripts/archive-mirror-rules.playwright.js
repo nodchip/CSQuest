@@ -23,7 +23,7 @@ async page=>{
    const check=()=>click('#new-check');
    const trial=p.locator('#archive-mirror-rules-trial');
    const report=p.locator('#archive-mirror-rules-trial-results');
-   const quest=p.getByRole('button',{name:/鏡合わせの門から文法を作る/});
+   const quest=p.getByRole('button',{name:/鏡合わせの門の決まりを札に書き直す/});
    const open=async()=>{
     await click('#archive-open-quests');
     const group=p.getByRole('button',{name:/文庫と橋を手入れする/});
