@@ -10005,7 +10005,7 @@ export const newEntrances={
   lesson:"不変条件は、処理の最初に成り立ち、操作のたびに保たれ、終了時に求める結果を示す性質です。終了することは、残りが減ることなどから別に確かめます。",
   scenarios:[
    {...scenario("初期の合計から一つずつ進めるとき、何を保ちますか？",threeProofInvariantsCases.iteration.choices,[threeProofInvariantsCases.iteration.answer],"品を順に調べて長さの合計を出す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-iteration"},
-   {...scenario("二つの列を合わせるとき、再帰で短い問題へ進めても順序が保たれるのはどの操作ですか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
+   {...scenario("二つの並びを合わせます。少し短くした並びを同じ方法で処理しても順番を保つには、どの札を選びますか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
    {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"二分探索木で、境界を保って札を探す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
   ]},
  'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に束縛された名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
