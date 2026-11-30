@@ -5282,8 +5282,8 @@ export const newEntrances={
   scenarios:[
    {...scenario('四枚の巻物には、数の道、通らない灯りの道、通る灯りの道、回り続けた先の灯りの道があります。書かれた操作を全部検査する鏡と、実行はどう違いますか？',workshopAnalysisLimitsTrials.trace.choices,[workshopAnalysisLimitsTrials.trace.answer],'書かれているだけの操作と、実行する経路上にある操作を分けます。'),operationTrial:'fpl-workshop-analysis-limits-trace'},
    {...scenario('条件を調べるもう一枚の鏡で、数の道しか通らないと確かめられました。灯りの道の候補はどう扱いますか？',workshopAnalysisLimitsTrials.flow.choices,[workshopAnalysisLimitsTrials.flow.answer],'必ず通らないと分かる場合と、まだ条件が分からない場合を比べます。'),operationTrial:'fpl-workshop-analysis-limits-flow'},
-   {...sequence('任意の巻物の型の誤りを正確に判定する道具があれば、一般の停止も判定できることを示します。三つの手順を並べましょう。',workshopAnalysisLimitsTrials.order.choices,workshopAnalysisLimitsTrials.order.answer,'機械をまねて、それが停止した場合だけ、型が合わない操作を行うことにします。'),operationTrial:'fpl-workshop-analysis-limits-order'},
-   {...scenario('停止問題の結果から、型検査や一部の経路を調べることについて何が言えますか？',workshopAnalysisLimitsTrials.limits.choices,[workshopAnalysisLimitsTrials.limits.answer],'限られた規則に従うかと、任意の計算の実際の経路を正確に当てることを区別します。'),operationTrial:'fpl-workshop-analysis-limits-limits'},
+   {...sequence("どんな巻物でも、値の種類が合わない間違いを必ず見つけられると仮定します。その道具があれば任意の手順が止まるかどうかも分かることを示す、三つの札を並べましょう。",workshopAnalysisLimitsTrials.order.choices,workshopAnalysisLimitsTrials.order.answer,'機械をまねて、それが停止した場合だけ、型が合わない操作を行うことにします。'),operationTrial:'fpl-workshop-analysis-limits-order'},
+   {...scenario("どんな手順でも止まるかどうかを必ず当てられる道具は作れないと分かりました。渡す値の種類が合うかや、一部の道で何が起きるかを調べることについて、何が言えますか？",workshopAnalysisLimitsTrials.limits.choices,[workshopAnalysisLimitsTrials.limits.answer],'限られた規則に従うかと、任意の計算の実際の経路を正確に当てることを区別します。'),operationTrial:'fpl-workshop-analysis-limits-limits'},
   ]},
  'workshop-safe-transform':{region:'workshop',title:'変身しても型が保たれる理由を組む',goal:'型の付いた式が値になるか先へ進めることを、式の形ごとに確かめよう。',person:'lira',
   endingAlt:'工房でリラと旅人が、途中の状態を示す灯りを一列に置き、最後の灯りが正しく作られたことを確かめる。',
