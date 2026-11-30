@@ -5500,9 +5500,9 @@ export const newEntrances={
    {...sequence("枝を読むための札に、名前の決まり、名前や数が示す値の種類、足し算を終えたときの答えの種類を書きます。どの順に札を埋めますか？",workshopAttributeTreesTrials.order.choices,workshopAttributeTreesTrials.order.answer,'各規則が先に必要とする属性に注目します。'),operationTrial:'fpl-workshop-attribute-trees-order'},
    {...scenario('別の巻物の式も「名前 + 数」の形です。この形だけで同じ意味の診断を出してよいですか？',workshopAttributeTreesTrials.context.choices,[workshopAttributeTreesTrials.context.answer],'同じ形でも、名前の宣言が違う場合を比べます。'),operationTrial:'fpl-workshop-attribute-trees-context'},
   ]},
- 'workshop-nullable-lanterns':{region:'workshop',title:'空の灯りを読まないよう約束を添える',goal:'空でない場所を調べ、別の関数にもその情報が届くようにしよう。',person:'lira',
+ 'workshop-nullable-lanterns':{region:'workshop',title:'空の灯りを読まないよう約束を添える',goal:"灯りが置いてあると確かめたあとで、別の道具も安全に油を数えられるようにする",person:'lira',
   endingAlt:'工房で旅人とリラが空の台座と油の入った灯りを確かめ、使える灯りだけをともす。',
-  intro:'灯りが置かれていない台から、油の数を読もうとすると作業が止まります。リラは、灯りが置いてあるかを調べる役目を別の関数に任せたいそうです。どんな約束を添え、何を試せば安全に読めるか確かめてください。',
+  intro:"灯りがない台から油の数を読もうとすると作業が止まります。リラは、灯りがあるか調べる役を別の道具に任せたいそうです。どんな約束を添えれば、油の数を安全に読めるか試してください。",
   lesson:'C#の静的解析は、どの条件を通った場所かを使って、値が null かもしれないかを調べます。関数の注釈で、真が返ったときに空でなくなる条件も知らせられます。注釈で表した約束は、実装が守る必要があります。警告の有無に加え、空の入力を渡したときの動きも確かめます。',
   scenarios:[
    {...scenario('Lamp? と宣言した灯りを、確認せずに読む場所と、lamp is not null が真の枝で読む場所があります。警告は同じですか？',workshopNullableLanternsTrials.flow.choices,[workshopNullableLanternsTrials.flow.answer],'宣言の型に加えて、どんな条件を通ってきたかを確かめます。'),operationTrial:'fpl-workshop-nullable-lanterns-flow'},
