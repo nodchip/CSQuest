@@ -5463,7 +5463,7 @@ export const newEntrances={
   intro:'隣の工房も、予備の灯りを取り出す道具を使いたいそうです。中の保管方法を変えても同じ手順で使え、修理を途中で中断しても作業台が片付くように、道具と使い方を整えてください。',
   lesson:'モジュールは、外から使える名前を選んで公開します。データの内部を隠し、同じ働きの操作を公開すれば、保管方法が変わっても使い方を保てます。変える作業を関数で渡し、前後の手順をまとめると、同じ流れを別の作業に使えます。例外で中断しても必要な片付けは finally で行えます。',
   scenarios:[
-   {...scenario('予備の置き場を作る機能は、別の工房に貸します。最初の品数の変数も、どこからでも読めるようにしますか？',workshopModuleBoundariesTrials.api.choices,[workshopModuleBoundariesTrials.api.answer],'使う工房に必要な操作と、その道具だけが使う記録を分けます。'),operationTrial:'fpl-workshop-module-boundaries-api'},
+   {...scenario("予備の置き場を作る道具は別の工房にも貸します。最初の品数を入れた箱も、どこからでも読めるようにしますか？",workshopModuleBoundariesTrials.api.choices,[workshopModuleBoundariesTrials.api.answer],'使う工房に必要な操作と、その道具だけが使う記録を分けます。'),operationTrial:'fpl-workshop-module-boundaries-api'},
    {...scenario('品数の一覧を、名前で引く表に取り替えます。貸した道具の使い方を保つには、何をそろえますか？',workshopModuleBoundariesTrials.representation.choices,[workshopModuleBoundariesTrials.representation.answer],'外から渡した札と、操作が返す結果に注目します。'),operationTrial:'fpl-workshop-module-boundaries-representation'},
    {...scenario('違う修理作業の日も、台を開き、作業して、閉じたいです。どこをまとめれば、どの作業でも同じ片付けをできますか？',workshopModuleBoundariesTrials.control.choices,[workshopModuleBoundariesTrials.control.answer],'いつも行う前後の処理と、日により変わる修理を分けます。'),operationTrial:'fpl-workshop-module-boundaries-control'},
    {...scenario('予備がない場合と、材質の札が読めない場合があります。どこで何を知らせ、作業台はどの状態で返しますか？',workshopModuleBoundariesTrials.recover.choices,[workshopModuleBoundariesTrials.recover.answer],'原因が分かる場合だけ処理し、どの結果でも片付ける手順を考えます。'),operationTrial:'fpl-workshop-module-boundaries-recover'},
