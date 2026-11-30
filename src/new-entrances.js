@@ -15041,7 +15041,7 @@ export const newEntrances={
   lesson:"GPUは多数の似た処理を並列で行う助けになります。組込み機器で使うときは、領域の構成、処理を提出する方法、完了の確認、転送や開始を含む時間を見ます。",
   scenarios:[
    {...scenario("画面の小さい領域と、大きい領域で同じ処理をします。どの計測を使いますか？",embeddedGpuOffload.observe.choices,[embeddedGpuOffload.observe.answer],"この模型の処理時間"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe"},
-   {...scenario("GPUを使うAPIで提出した後に、どの状態で結果を読みますか？",embeddedGpuOffload.review.choices,[embeddedGpuOffload.review.answer],"処理の入出力"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review"},
+   {...scenario("横に並んだ作業台の窓口に仕事を預けました。どんな知らせが返ったら結果を読みますか？",embeddedGpuOffload.review.choices,[embeddedGpuOffload.review.answer],"処理の入出力"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-review"},
   ]},
  'workshop-choose-between-an-fpga-pipeline-and-software-and-specify-the-bridge':{region:'workshop',title:"同じ周期の処理と、あとから規則が変わる処理を、どこで動かすか決めよう",goal:"計算機で命令を実行する処理と、再構成できる回路、接続の約束を比べます。",person:'lira',
   endingAlt:"灯りの計測値を毎回同じ形に整える作業があります。後から手順が変わる仕事は別の部品で扱い、二つの間で数値と時点を渡します。",
