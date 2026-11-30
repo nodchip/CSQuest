@@ -5516,10 +5516,10 @@ export const newEntrances={
   briefing:'命令の読み方、各バイトの形、計算中の値の置き場を比べよう。',
   lesson:'アセンブリは機械の命令を人が読める形で表し、機械は決められたバイトを読み取ります。WebAssemblyは仮想機械の命令セットを定めています。Windows x86-64のネイティブ命令はCPUが読み、呼出規約に従ってレジスタで引数や結果を扱います。',
   scenarios:[
-   {...scenario('元の式は n*5 です。WebAssemblyとWindows x86-64への翻訳後で、命令とそのバイトはどうなりますか？',workshopMachineRunesTrials.code.choices,[workshopMachineRunesTrials.code.answer],'16進数と2進数で表しても、同じバイトなら値は同じです。命令の読み方は機械で異なります。'),operationTrial:'fpl-workshop-machine-runes-code'},
-   {...scenario('WebAssemblyで n が3のとき、local.get 0、i32.const 5、i32.mul の順に何がスタックに残りますか？',workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},
+   {...scenario("元の式は n*5 です。同じ式を二つの作業台がそれぞれ読める形にすると、指示の順や印の並びはどうなりますか？",workshopMachineRunesTrials.code.choices,[workshopMachineRunesTrials.code.answer],'16進数と2進数で表しても、同じバイトなら値は同じです。命令の読み方は機械で異なります。'),operationTrial:'fpl-workshop-machine-runes-code'},
+   {...scenario("n が3のとき、local.get 0、i32.const 5、i32.mul をこの順に試します。一時的に数を積む山に、何が残りますか？",workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},
    {...scenario('Windows x86-64の lea eax, [rcx+4*rcx] と ret を通ります。3から求めた結果が、どこに残りますか？',workshopMachineRunesTrials.native.choices,[workshopMachineRunesTrials.native.answer],'入力に使うレジスタと、結果を返すレジスタに注目します。'),operationTrial:'fpl-workshop-machine-runes-native'},
-   {...scenario('0、3、7と、32ビットの最大の数で試しました。同じ値になる二台は、同じバイトをそのまま実行できますか？',workshopMachineRunesTrials.execution.choices,[workshopMachineRunesTrials.execution.answer],'同じ関数の動作と、どの実行環境が命令を読めるかを分けます。'),operationTrial:'fpl-workshop-machine-runes-execution'},
+   {...scenario("0、3、7と、32個の０と１で表せる最大の数で試しました。同じ答えが出た二台で、指示を表す印の並びもそのまま使い回せますか？",workshopMachineRunesTrials.execution.choices,[workshopMachineRunesTrials.execution.answer],'同じ関数の動作と、どの実行環境が命令を読めるかを分けます。'),operationTrial:'fpl-workshop-machine-runes-execution'},
   ]},
  'workshop-execution-plans':{region:'workshop',title:'巻物をいつ機械の命令に直すか選ぶ',goal:'一度だけ使う場合と繰り返して使う場合を比べ、実行中の翻訳が戻る条件も調べよう。',person:'lira',
   endingAlt:'旅人が、先に写した命令の板、読むたび使う巻物、何度も使う所だけ写した板を木の机で比べている。',
