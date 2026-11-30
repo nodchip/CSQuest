@@ -5616,9 +5616,9 @@ export const newEntrances={
   lesson:'OSがプロセスを起動すると、言語のランタイムが使う記憶、入出力、実行する関数などを準備します。アプリは与えられた引数や環境を使い、結果や診断を別の流れへ返せます。ランタイムは実行中の記憶、呼び出しと例外、処理系によっては回収や実行時の翻訳も扱います。',
   scenarios:[
    {...sequence('Cの道具を起動します。プロセスの準備、mainを実行するための準備、実際の処理と終了をどう並べますか？',workshopStartingToolsTrials.order.choices,workshopStartingToolsTrials.order.answer,'OSとローダー、ランタイム、道具自身の順に持ち場を考えます。'),operationTrial:'fpl-workshop-starting-tools-order'},
-   {...scenario('同じ数5を引数で渡し、部屋の設定 quiet を渡す場合と省く場合を比べます。どこから数と設定を受け取りますか？',workshopStartingToolsTrials.input.choices,[workshopStartingToolsTrials.input.answer],'回ごとに渡す数と、起動時に受け継ぐ設定を分けます。'),operationTrial:'fpl-workshop-starting-tools-input'},
+   {...scenario("どちらの作業でも５を渡します。部屋の設定 quiet を一方には添え、もう一方には添えません。道具は数と設定をどこから受け取りますか？",workshopStartingToolsTrials.input.choices,[workshopStartingToolsTrials.input.answer],'回ごとに渡す数と、起動時に受け継ぐ設定を分けます。'),operationTrial:'fpl-workshop-starting-tools-input'},
    {...scenario('この道具は0から8の数を受け取ります。9を渡したとき、結果はどの流れに出て、終了値は何になりますか？',workshopStartingToolsTrials.result.choices,[workshopStartingToolsTrials.result.answer],'成功したときの値と、問題を伝える知らせを分けます。'),operationTrial:'fpl-workshop-starting-tools-result'},
-   {...scenario('道具が動く前、動いている間、終わるときに、言語のランタイムはどんな仕事を受け持ちますか？',workshopStartingToolsTrials.services.choices,[workshopStartingToolsTrials.services.answer],'OSから使うしくみと、言語や実装によって変わる働きを分けます。'),operationTrial:'fpl-workshop-starting-tools-services'},
+   {...scenario("道具が動く前、動いている間、仕事を終えるときに、裏で作業を支える仕組みは何を引き受けますか？",workshopStartingToolsTrials.services.choices,[workshopStartingToolsTrials.services.answer],'OSから使うしくみと、言語や実装によって変わる働きを分けます。'),operationTrial:'fpl-workshop-starting-tools-services'},
   ]},
  'workshop-recompiling-tools':{region:'workshop',title:'よく使う処理を作り直す時を決める',goal:'観測して翻訳し、条件が変わった場合に、いつ作り直せばよいか試そう。',person:'lira',
   endingAlt:'旅人が何度も使う型を木箱に合わせ、形が変わるとリラが元の手順書を取り出す。',
