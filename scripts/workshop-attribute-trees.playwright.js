@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/木の枝に名前の情報を渡して型を調べる/});
+   const quest=p.getByRole('button',{name:/名前の札を木の枝へ届け、答えの種類を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
