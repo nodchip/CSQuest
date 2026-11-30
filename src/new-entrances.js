@@ -6614,7 +6614,7 @@ export const newEntrances={
   briefing:"説明、プログラムの名前、支援技術へ伝える情報を確かめよう。",
   lesson:"英語を中心としたプログラミング環境では、構文に加えて説明や共同作業の言葉が学びやすさに関わります。翻訳、使える名前、支援技術に伝える名前や役割をそれぞれ確かめます。アクセシビリティには、キー操作や状態の説明も必要です。",
   scenarios:[
-   {...scenario("手引き、関数の名前、言語の予約語で、どこを使う人の言葉にできますか？",workshopLanguagesAndReadingToolsTrials.languages.choices,[workshopLanguagesAndReadingToolsTrials.languages.answer],"処理系が受け付ける決まりと、説明を分けます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-languages"},
+   {...scenario("手引き、仕事の名前、特別な意味が決まっている印を見比べます。どの部分を使う人の言葉にできますか？",workshopLanguagesAndReadingToolsTrials.languages.choices,[workshopLanguagesAndReadingToolsTrials.languages.answer],"処理系が受け付ける決まりと、説明を分けます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-languages"},
    {...scenario("初めて言葉を使う人に、どんな説明と例を渡しますか？",workshopLanguagesAndReadingToolsTrials.audiences.choices,[workshopLanguagesAndReadingToolsTrials.audiences.answer],"使いたい言葉で同じ操作ができるか考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-audiences"},
    {...scenario("手順を開くボタンの名前を、画面と支援技術にどう伝えますか？",workshopLanguagesAndReadingToolsTrials.names.choices,[workshopLanguagesAndReadingToolsTrials.names.answer],"何を開くのかを、同じ名前で伝えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-names"},
    {...scenario("誰かがキーと支援技術で使うとき、何を確認しますか？",workshopLanguagesAndReadingToolsTrials.access.choices,[workshopLanguagesAndReadingToolsTrials.access.answer],"名前、選ぶ順、今の状態、誤りへの対処を考えます。"),operationTrial:"fpl-workshop-languages-and-reading-tools-access"},
