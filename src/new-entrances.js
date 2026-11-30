@@ -8877,7 +8877,7 @@ export const newEntrances={
   briefing:"バイト列、作業集団のメッセージ、遠隔の処理呼出しを使い分けよう。",
   lesson:"ソケットで TCP を使うと、通信は順序付きのバイト列として読めます。何を一つの依頼にするかは、上の取り決めで決めます。MPIはグループや相手を区別したメッセージのやりとりを提供し、RPCは遠くの処理に引数を渡し、結果を受け取ります。利用できる仕組みは装置、接続、言語と実行環境に依存します。",
   scenarios:[
-   {...scenario("TCP から読み取った最初の塊は、依頼Aの途中まででした。次にどうしますか？",networkInterfaceLayers.stream.choices,[networkInterfaceLayers.stream.answer],"読む塊の終わりと、依頼の終わりを区別します。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-stream"},
+   {...scenario("つながった窓口から最初に読めた印は、依頼Ａの途中まででした。続けて何をしますか？",networkInterfaceLayers.stream.choices,[networkInterfaceLayers.stream.answer],"読む塊の終わりと、依頼の終わりを区別します。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-stream"},
    {...scenario("青の集団にいる番号1に、タグ12の札を届けます。送り方を選びましょう。",networkInterfaceLayers.mpi.choices,[networkInterfaceLayers.mpi.answer],"同じ番号はどの範囲で使われますか？"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-mpi"},
    {...scenario("別の工房の二倍の処理を呼びます。対応する結果を受け取るにはどうしますか？",networkInterfaceLayers.rpc.choices,[networkInterfaceLayers.rpc.answer],"引数と依頼IDが何に使われるか考えます。"),operationTrial:"fpl-workshop-choose-an-interface-for-a-distant-calculation-rpc"},
   ]},
