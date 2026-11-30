@@ -11190,7 +11190,7 @@ export const newEntrances={
   lesson:"教師あり学習は正解付きの例、強化学習は選んだ行動への報酬、教師なし学習はラベルのないデータを使います。AI は探索なども含む分野で、深層学習は多層の表現を学ぶ機械学習の一部です。",
   scenarios:[
    {...scenario("三つの仕事にはどの学び方を使いますか？",WorkshopLearningForms.forms.choices,[WorkshopLearningForms.forms.answer],"三つの仕事にある手掛かりを比べる"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-forms"},
-   {...scenario("AI、機械学習、深層学習をどう区別しますか？",WorkshopLearningForms.families.choices,[WorkshopLearningForms.families.answer],"工房にある三つの仕掛け"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-families"},
+   {...scenario("工房に三つの仕掛けがあります。道筋を自分で探すもの、例から決まりを学ぶもの、学ぶ決まりを何段にも重ねたものは、どう関係していますか？",WorkshopLearningForms.families.choices,[WorkshopLearningForms.families.answer],"工房にある三つの仕掛け"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-families"},
    {...scenario("言語を生成する網は、分類の網とどう違いますか？",WorkshopLearningForms.generate.choices,[WorkshopLearningForms.generate.answer],"文章を出す網を使う"),operationTrial:"fpl-workshop-choose-the-learning-style-and-tell-ai-from-deep-learning-generate"},
   ]},
  'workshop-test-competing-hypotheses-and-know-when-a-prediction-cannot-be-guaranteed':{region:'workshop',title:"手本に合う規則と予測の限界を見分ける",resultTitle:"手本に合う規則と、予測が難しい理由を見分けた",goal:"仮説の候補を比べ、データ・探索の原因と、どの手続きにも解けない問いを分けてください。",person:'lira',
