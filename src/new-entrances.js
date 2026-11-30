@@ -7325,7 +7325,7 @@ export const newEntrances={
    {...scenario("一つの台帳、二つの作業枠、届く記録には何を使いますか？",workshopShareTheWorkbenchSlotsTrials.tools.choices,[workshopShareTheWorkbenchSlotsTrials.tools.answer],"一人だけ使う部分、残数、待つ条件を分けます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-tools"},
    {...scenario("二つの枠を二人が使うと、三人目はいつ借りられますか？",workshopShareTheWorkbenchSlotsTrials.slots.choices,[workshopShareTheWorkbenchSlotsTrials.slots.answer],"誰かが返す前後の残りを見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-slots"},
    {...scenario("棚を使う鍵を持っている人が、記録を待っているときはどうしますか？",workshopShareTheWorkbenchSlotsTrials.predicate.choices,[workshopShareTheWorkbenchSlotsTrials.predicate.answer],"知らせの後に実際の棚の状態を見ます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-predicate"},
-   {...scenario("鍵と条件変数を使い、作業枠をどう貸し出しますか？",workshopShareTheWorkbenchSlotsTrials.build.choices,[workshopShareTheWorkbenchSlotsTrials.build.answer],"残数を誰が、いつ変えられるかを考えます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-build"},
+   {...scenario("枠が一つ空くまで待つ札と、一度に一人だけ作業できる鍵を使います。どんな順で作業枠を貸し出しますか？",workshopShareTheWorkbenchSlotsTrials.build.choices,[workshopShareTheWorkbenchSlotsTrials.build.answer],"残数を誰が、いつ変えられるかを考えます。"),operationTrial:"fpl-workshop-share-the-workbench-slots-build"},
   ]},
  'workshop-reserve-the-last-item-once':{region:'workshop',title:"棚にある最後の一つを、二人に渡さない",goal:"小さなコードの順番を追い、二人が同じ品を確保する競合を直そう。",person:'lira',
   endingAlt:"工房で二人が注文の控えを照らし合わせ、最後の品は一人の分だけを台帳に記録している。",
