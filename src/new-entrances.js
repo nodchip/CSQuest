@@ -9494,7 +9494,7 @@ export const newEntrances={
    {...scenario("Cは記録があり、値が未記入です。Dは登録されていません。どう区別しますか？",dictionaryOperationsAndRepresentation.presence.choices,[dictionaryOperationsAndRepresentation.presence.answer],"札の存在と値をそれぞれ確かめます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-presence"},
    {...scenario("札を番号順に並べて置く案と、番号から置き場所を求める案では、どんな操作が共通ですか？",dictionaryOperationsAndRepresentation.abstract.choices,[dictionaryOperationsAndRepresentation.abstract.answer],"利用者が使う操作を見ます。"),operationTrial:"fpl-workshop-find-a-record-without-knowing-which-shelf-holds-it-abstract"},
   ]},
- 'workshop-read-the-right-value-from-a-row-column-or-string':{region:'workshop',title:"表と文字の列から、指定された場所を読む",resultTitle:"数の表と名前の列を、正しい位置から読めました",goal:"数と文字列の配列を区別し、二次元の表の置き方を選ぼう。",person:'lira',
+ 'workshop-read-the-right-value-from-a-row-column-or-string':{region:'workshop',title:"表と文字の列から、指定された場所を読む",resultTitle:"数の表と名前の列を、正しい位置から読めました",goal:"数の並びと文字の並びを見分け、縦横の表を棚に置く方法を選ぶ",person:'lira',
   endingAlt:"列と行に並べた荷の札を、別の配置で保管した札と照合する工房の係。",
   intro:"工房では品名の列と、数を並べた表を使います。表示される文字と、値を並べる場所を間違えずに探しましょう。",
   briefing:"表の行・列と文字列に対して、指定した位置の値を取り出します。",
