@@ -8370,7 +8370,7 @@ export const newEntrances={
   lesson:"揮発性メモリは給電がなくなると値を保てません。不揮発性の媒体に確定したデータは給電が戻った後も使えます。異種の記憶をまたぐ時は、どこまで書かれたかと保存順を確認し、途中で中断しても再開できる記録を選びます。",
   scenarios:[
    {...scenario("電源を止めたあとに必要な値は、どこに置きますか？",recordAfterLamps.layer.choices,[recordAfterLamps.layer.answer],"どこから読めるかに加え、そこで給電なしに残るか見ます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-layer"},
-   {...scenario("別の処理が保存したファイルを読んだ時、何が分かりますか？",recordAfterLamps.restart.choices,[recordAfterLamps.restart.answer],"今回実際に止めたのは、もとの処理です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-restart"},
+   {...scenario("別の係が保管庫に残した帳面を読みました。帳面から、作業のどこまでが終わったと分かりますか？",recordAfterLamps.restart.choices,[recordAfterLamps.restart.answer],"今回実際に止めたのは、もとの処理です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-restart"},
    {...scenario("途中で作業が止まった時、古い値と新しい値のどちらを選びますか？",recordAfterLamps.commit.choices,[recordAfterLamps.commit.answer],"新しい値を使うには、記録と確定の印の両方が必要です。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-commit"},
    {...scenario("次の注文で計算と再開の両方を考えると、どんな記憶を使いますか？",recordAfterLamps.design.choices,[recordAfterLamps.design.answer],"よく使う値と、処理の続きに必要な値の場所を分けます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-design"},
   ]},
