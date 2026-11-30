@@ -9013,7 +9013,7 @@ export const newEntrances={
   intro:"別の工房に記録を届けます。向こうが書いてよい場所を決めており、書いた後には担当者にも知らせる必要があります。",
   lesson:"RDMA は、登録して許可を受けた別の機械のメモリへ、対応する装置を使ってデータを転送する仕組みです。許可する操作と、メモリの範囲を確かめます。転送の完了と受け手による処理は別です。分散共有メモリでは別の機械の記憶を共有しているように使えますが、更新が見える条件は方式に従います。",
   scenarios:[
-   {...scenario("棚Aの40〜47に書く許可があります。4バイトをどこに置けますか？",remoteRegisteredMemory.registered.choices,[remoteRegisteredMemory.registered.answer],"最初だけでなく最後の位置まで見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-registered"},
+   {...scenario("棚Ａでは40番から47番までに書く許可があります。続けて４バイト置ける場所はどこですか？",remoteRegisteredMemory.registered.choices,[remoteRegisteredMemory.registered.answer],"最初だけでなく最後の位置まで見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-registered"},
    {...scenario("転送の完了が送り手に表示されました。受け手の係にも処理してもらうには？",remoteRegisteredMemory.notice.choices,[remoteRegisteredMemory.notice.answer],"装置が値を置くことと、人がそれを処理することを比べます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-notice"},
    {...scenario("別の機械が一つの記憶を共有しているように見えます。何が保証されるかはどう判断しますか？",remoteRegisteredMemory.replicas.choices,[remoteRegisteredMemory.replicas.answer],"写しや直接転送をいつ読めるか見ます。"),operationTrial:"fpl-workshop-place-a-record-in-the-other-workshops-allowed-tray-replicas"},
   ]},
