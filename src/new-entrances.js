@@ -10023,7 +10023,7 @@ export const newEntrances={
   lesson:"原始再帰では初期値と次の値の規則から、指定の回数だけ計算します。µ最小化では条件を満たす最小の番号を順に探し、値が定まらない場合があります。",
   scenarios:[
    {...scenario("二つの入力のうち二番目を一つ増やすには、どの部品を合わせますか？",recursiveMinimizationCases.building.choices,[recursiveMinimizationCases.building.answer],"数を使う四つの小さな規則"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-building"},
-   {...scenario("自然数二つの加算を、原始再帰でどう作りますか？",recursiveMinimizationCases.recursion.choices,[recursiveMinimizationCases.recursion.answer],"自然数に対する加算を、後者関数の繰り返しで作る"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-recursion"},
+   {...scenario("０から始める札と、一つ進んだ答えを作る札があります。この二つを使って、０以上の整数二つをどう足しますか？",recursiveMinimizationCases.recursion.choices,[recursiveMinimizationCases.recursion.answer],"自然数に対する加算を、後者関数の繰り返しで作る"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-recursion"},
    {...scenario("最小化で番号が返る場合と、値が返らない場合をどう区別しますか？",recursiveMinimizationCases.minimize.choices,[recursiveMinimizationCases.minimize.answer],"最初に判定の値が0になる番号を探す"),operationTrial:"fpl-workshop-step-through-the-counting-stones-until-a-rule-returns-minimize"},
   ]},
  'workshop-dispatch-a-supply-cart-using-times-and-open-roads':{region:'workshop',title:"通れる道から物資を早く運べる経路を選ぶ",resultTitle:"手当てに必要な荷物を送る道が決まりました",goal:"道の記録と時間を比べる手順を選び、通れる道の中で到着が早い経路を説明しましょう。",person:'lira',
