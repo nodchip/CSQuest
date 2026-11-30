@@ -2,7 +2,7 @@ const groups = [
  {id:'listjourney',title:'記録の鎖を残す',quests:['archive-listjourney-mutable','archive-listjourney-persistent','archive-listjourney-compare']},
  {id:'bloomjourney',title:'印で巻物を探す',quests:['archive-bloomjourney-register','archive-bloomjourney-absent','archive-bloomjourney-candidate']},
  {id:'local',local:true, title:'文庫と橋を手入れする', quests:['archive-search','archive-filter','archive-searches','archive-title-work','archive-algorithm-choice','archive-search-policy','archive-sort-work','archive-run-sorting','archive-heap-work','archive-distribution-work','archive-pattern-work','archive-common-work','archive-regex-work','archive-gate-states','archive-nested-work','archive-state-elimination','archive-mirror-rules','archive-bounded-scroll','archive-copy-tape','archive-list-scrolls','archive-models','archive-pumping','archive-halting-review','archive-reductions','archive-style-handoff']},
- {id:'utfmessage', title:'文字をバイトで届ける', quests:['archive-utfmessage-ascii','archive-utfmessage-kana','archive-utfmessage-combine']},
+ {id:'utfmessage', title:'文字を印にして届ける', quests:['archive-utfmessage-ascii','archive-utfmessage-kana','archive-utfmessage-combine']},
  {id:'bst-delete', title:'枝の札を取り除く', quests:['archive-bstd-leaf','archive-bstd-single','archive-bstd-two']},
  {id:'tree', title:'枝分かれ棚で探す', quests:['archive-search-lab','archive-tree-search','archive-tree-insert','archive-tree-compare']},
  {id:'complexity', title:'探し方を比べる', quests:['archive-complexity-linear','archive-complexity-binary','archive-complexity-compare']},

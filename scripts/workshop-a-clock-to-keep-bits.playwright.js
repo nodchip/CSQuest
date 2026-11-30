@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/クロックの合図でビットを覚える棚を動かす/});
+   const quest=p.getByRole('button',{name:/鐘の合図で、灯りの状態を覚える棚を動かす/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

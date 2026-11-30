@@ -11,7 +11,7 @@ async page=>{
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
    const check=()=>click('#new-check');
-   const quest=p.getByRole('button',{name:/花を数える装置をビルドして直す/});
+   const quest=p.getByRole('button',{name:/赤い花札を数える装置を直す/});
    const report=p.locator('#workshop-build-trial-results');
    const open=async()=>{
     await click('#workshop-open-quests');
@@ -19,6 +19,8 @@ async page=>{
    };
    for(const selector of ['#new','#next','#accept','[data-command="forward"]','[data-command="forward"]','#execute','#return','#back'])await click(selector);
    await open();await quest.click();
+   if(!(await p.locator('#new-briefing').innerText()).includes('ビルド'))throw Error('the workshop terminology is missing before the task');
+   if((await p.locator('.speech .dialogue').innerText()).includes('ビルド'))throw Error('build terminology leaked into dialogue');
    await choose([0]);await check();
    if(await p.evaluate(()=>document.activeElement.id)!=='new-step')throw Error('next heading lacks focus');
    await choose([0]);

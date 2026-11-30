@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/似た予約の操作を同じ規則で使えるよう、二つのAPIを比べよう/});
+   const quest=p.getByRole('button',{name:/木札と荷物の予約を受ける窓口を比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

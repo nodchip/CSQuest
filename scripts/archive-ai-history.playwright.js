@@ -28,7 +28,7 @@ async page=>{
     }
     throw Error('archive-ai-history group missing');
    };
-   const quest=p.getByRole('button',{name:/AI ができる仕事の違いを展示する/});
+   const quest=p.getByRole('button',{name:/ものを選び、勧め、書く道具を展示する/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

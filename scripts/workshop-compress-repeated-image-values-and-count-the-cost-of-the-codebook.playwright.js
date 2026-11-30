@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/繰り返す色をまとめ、絵の記録を何ビット減らせるか調べよう/});
+   const quest=p.getByRole('button',{name:/同じ色をまとめ、絵の記録を短くする/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

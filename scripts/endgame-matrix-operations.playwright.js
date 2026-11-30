@@ -26,7 +26,7 @@ async page=>{
         while(!await group.count())await p.getByRole('button',{name:'次の種類 →'}).click();
         await group.click();
       };
-      const quest=p.getByRole('button',{name:/庭の配置を行列で計算する/});
+      const quest=p.getByRole('button',{name:/数の表を使って庭の配置を決める/});
       await openGroup();
       if(await quest.count())throw Error('matrix operations unlocked early');
       stage='unlock';
@@ -41,7 +41,7 @@ async page=>{
       await p.locator('#matrix-finish').click();
       await p.locator('#matrix-back').click();
       await openGroup();
-      const productQuest=p.getByRole('button',{name:/二つの行列を掛けられるか調べる/});
+      const productQuest=p.getByRole('button',{name:/掛け合わせられる二枚の表を選ぶ/});
       if(await productQuest.count())throw Error('product shape exercise unlocked early');
       await quest.click();
       stage='answer and resume';

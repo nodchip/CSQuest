@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ棚を調べる道具を、安全な Rust の部品に組み直そう/});
+   const quest=p.getByRole('button',{name:/棚の在庫を調べる道具を組み直す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

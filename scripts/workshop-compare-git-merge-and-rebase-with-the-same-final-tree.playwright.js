@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/出来上がった案内が同じでも、マージとリベースで履歴がどう違うか調べよう/});
+   const quest=p.getByRole('button',{name:/二人が直した案内と、直した跡を比べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

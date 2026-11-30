@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/OSの下で動く部品と、分けた作業場所を守る/});
+   const quest=p.getByRole('button',{name:/機械の起動と作業場の仕切りを確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

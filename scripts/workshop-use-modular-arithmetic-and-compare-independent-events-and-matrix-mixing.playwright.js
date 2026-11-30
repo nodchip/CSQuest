@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/封印の計算で、余りと行列と確率を使い分けよう/});
+   const quest=p.getByRole('button',{name:/封印の印を作る計算を使い分ける/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

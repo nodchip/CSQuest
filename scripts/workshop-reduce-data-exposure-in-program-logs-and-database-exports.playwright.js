@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/道具の記録とデータベースの写しで、名簿が広がらないようにしよう/});
+   const quest=p.getByRole('button',{name:/台帳の写しから、渡す必要のない名前を外す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

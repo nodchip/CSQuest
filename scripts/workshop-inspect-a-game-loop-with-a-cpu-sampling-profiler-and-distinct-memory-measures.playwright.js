@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/遊びが重いとき、計算の場所と使うメモリを別々に調べよう/});
+   const quest=p.getByRole('button',{name:/遊びが重いとき、時間と記録の使い方を調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

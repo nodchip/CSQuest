@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/二つの量子ビットで、測るときの組み合わせを調べよう/});
+   const quest=p.getByRole('button',{name:/二つの灯りを測って、得られる組み合わせを調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

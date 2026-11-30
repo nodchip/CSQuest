@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/VR・AR・MRの展示で、周りの空間がどこまで記録されるか調べよう/});
+   const quest=p.getByRole('button',{name:/三つの展示で、見た場所がどこまで記録されるか調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/作業をつなぐシェルと、OSへ頼む道具を使う/});
+   const quest=p.getByRole('button',{name:/灯油の記録を選び、道具から道具へ渡す/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

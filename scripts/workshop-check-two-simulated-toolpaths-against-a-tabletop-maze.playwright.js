@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/迷路の溝に沿う経路を、CADとCAMの記録で確かめよう/});
+   const quest=p.getByRole('button',{name:/迷路の溝をたどれるよう、削る道筋を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
