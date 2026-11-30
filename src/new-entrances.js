@@ -7893,7 +7893,7 @@ export const newEntrances={
   intro:"港から、微かな振れと大きな振れを同じ計測器で記録したいと頼まれました。数字を入れる札の枚数と、目盛りの間隔をどう決めればよいでしょうか。",
   lesson:"固定小数点では、格納する整数に決めた倍率を掛けて値を読みます。小数に使うビットが多いと刻みを細かくできます。同じ総ビット数で細かくすると、表せる範囲は狭くなります。実際に測った値が目盛りの間にあれば、記録する値は丸め方で決まります。",
   scenarios:[
-   {...scenario("同じ8ビットで小数の欄を増やすと、何が変わりますか？",rightScaleForTheGauge.scale.choices,[rightScaleForTheGauge.scale.answer],"隣り合う値の差と、最小・最大を比べます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-scale"},
+   {...scenario("使える０と１の印はどちらも８個です。そのうち小数の部分に使う印を増やすと、どう変わりますか？",rightScaleForTheGauge.scale.choices,[rightScaleForTheGauge.scale.answer],"隣り合う値の差と、最小・最大を比べます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-scale"},
    {...scenario("隣り合う目盛りの真ん中にある値をどう記録しますか？",rightScaleForTheGauge.round.choices,[rightScaleForTheGauge.round.answer],"格納する整数の偶数と奇数を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-round"},
    {...scenario("丸めた結果が上限を越えたらどうしますか？",rightScaleForTheGauge.boundary.choices,[rightScaleForTheGauge.boundary.answer],"値を入れる整数の最小と最大を見ます。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-boundary"},
    {...scenario("−3から3を、0.02以下の刻みで記録するにはどれを使いますか？",rightScaleForTheGauge.choose.choices,[rightScaleForTheGauge.choose.answer],"必要な範囲と目盛りの間隔を両方確認します。"),operationTrial:"fpl-workshop-find-the-right-scale-for-the-gauge-choose"},
