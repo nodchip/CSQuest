@@ -14393,7 +14393,7 @@ export const newEntrances={
    {...scenario("隠した手紙の内容と変更の両方に備えるには、何を選びますか？",verifiedCryptographicBlocks.observe.choices,[verifiedCryptographicBlocks.observe.answer],"暗号の部品"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-observe"},
    {...scenario("送り手と中身を確かめられた手紙が、翌日も同じ内容で届きました。どう扱いますか？",verifiedCryptographicBlocks.review.choices,[verifiedCryptographicBlocks.review.answer],"検証の記録と再送"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-review"},
   ]},
- 'workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions':{region:'workshop',title:"祭りの文字遊びを、字の置換と場所の入替えで解こう",goal:"小さい規則で暗号化・復元し、どんな手がかりが残るか比べます。",person:'lira',
+ 'workshop-encipher-and-read-a-village-puzzle-with-shifts-and-transpositions':{region:'workshop',title:"祭りの文字遊びを、字の置換と場所の入替えで解こう",goal:"知らせの印をずらしたり並べ替えたりして、元の知らせに戻す手がかりを比べる",person:'lira',
   endingAlt:"集いの遊びでは『ABCD』という四つの印を使います。文字を別の字に変える方法と、位置を変える方法があります。",
   intro:"集いの遊びでは『ABCD』という四つの印を使います。文字を別の字に変える方法と、位置を変える方法があります。",
   lesson:"古典暗号は、文字を置き換える方法や位置を入れ替える方法があります。一定の規則では繰返しや文字数などの特徴が残り、小さい候補を照合できます。",
