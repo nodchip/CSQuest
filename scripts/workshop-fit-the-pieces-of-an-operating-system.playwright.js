@@ -22,7 +22,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
-    const group=p.getByRole('button',{name:/OSの中を組み、境界を見守る/});
+    const group=p.getByRole('button',{name:/作業台を分け、仕事を渡す仕組みを作る/});
     for(let i=0;i<40;i++){
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});

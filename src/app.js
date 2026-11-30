@@ -3664,7 +3664,7 @@ function nameLab(){
  const overview=scene?'<p>塔では名前帳で分かった番号を二分間控えます。０分に調べた控えは１分では有効で、２分に期限が切れます。</p>'
   :step?'<p>塔で練習した名前解決と控えを、今度は複数のサーバーが分担する DNS の例で確かめましょう。ここで使う名前とアドレスは練習用です。</p>':'';
  app.innerHTML=questActivityLayout({title:`名前から宛先を調べる`,speech:`
-  ${dialogue('alto','知らせの宛先を調べよう。塔で練習したあと、コンピューターが名前を調べる道筋をたどってみよう。')}
+  ${dialogue('alto','届け先の名前は分かるけど、何番に送ればいいか分からないんだ。塔の名前帳や、各地の帳面をたどって探してくれる？')}
   `,goal:`名前から宛先を見つける`,body:`${overview}
   <h3 id="name-heading" tabindex="-1">${heading}</h3>${activity}
   <p id="name-status" role="status" tabindex="-1"></p>

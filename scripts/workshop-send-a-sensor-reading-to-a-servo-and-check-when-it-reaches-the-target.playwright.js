@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/センサーの値で旗を回し、目標へ着いたか確かめよう/});
+   const quest=p.getByRole('button',{name:/明るさに合わせて旗を回し、決めた向きに届いたか確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

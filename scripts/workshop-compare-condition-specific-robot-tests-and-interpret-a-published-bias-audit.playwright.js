@@ -22,7 +22,7 @@ async page=>{
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
-    const group=p.getByRole('button',{name:/人のそばで動くロボットを見守る工房/});
+    const group=p.getByRole('button',{name:/人のそばで働く自動仕掛けを見守る/});
     for(let i=0;i<40;i++){
      if(await group.count()){await group.click();return;}
      const next=p.getByRole('button',{name:'次の種類 →'});
@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/荷車を改良した後の記録と、公開されたロボットの調査を読もう/});
+   const quest=p.getByRole('button',{name:/荷車の見落としが減ったか、試験と学院の記録から調べる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
