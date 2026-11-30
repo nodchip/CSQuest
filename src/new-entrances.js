@@ -5216,8 +5216,8 @@ export const newEntrances={
   intro:'灯りの仕掛けに、数と文字を足す分かれ道が残っていました。ふだんはその道を使いません。二つの言語で検査する時点を比べ、点灯に必要な数が得られるように直してください。',
   lesson:'Rust の例は静的に型を調べるので、通らない分岐の型が合わなくても止まります。Python では使う値の種類に合わない操作を試した時点で TypeError が出ます。静的な検査で値の約束を守りやすくしても、動いた結果が目的に合うかは試します。いろいろな値を試すときは、どの値をどう使うかも決めます。',
   scenarios:[
-   {...scenario('分岐が真のときだけ数6に文字列「2」を足します。偽でその加算を通らない例を、Rust と Python で比べましょう。',workshopTypingTimeTrials.timing.choices,[workshopTypingTimeTrials.timing.answer],'実行しない式でもコンパイル時に型を調べるか、式を使ったときに調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-timing'},
-   {...scenario('型の不一致は、数6に文字列「2」を足す式で起きています。求めたいのは整数8です。どの式に直しますか？',workshopTypingTimeTrials.repair.choices,[workshopTypingTimeTrials.repair.answer],'何を渡した操作で失敗したかを確認します。文字をつなぐ方法では答えの型が変わります。'),operationTrial:'fpl-workshop-typing-time-repair'},
+   {...scenario("条件に当てはまるときだけ、数の６に文字で書いた「2」を足す指示書があります。今回の見本では条件に当てはまらず、その行を通りません。二つの作業台はいつ、どんな違いに気づきますか？",workshopTypingTimeTrials.timing.choices,[workshopTypingTimeTrials.timing.answer],'実行しない式でもコンパイル時に型を調べるか、式を使ったときに調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-timing'},
+   {...scenario("数の６に文字で書いた「2」を足すと、うまく使えません。数の８を得るには、どの指示に直しますか？",workshopTypingTimeTrials.repair.choices,[workshopTypingTimeTrials.repair.answer],'何を渡した操作で失敗したかを確認します。文字をつなぐ方法では答えの型が変わります。'),operationTrial:'fpl-workshop-typing-time-repair'},
    {...scenario('数だけの束数の記録と、試作で数と文字の両方をためる列を使い分けます。二つの言語で選べる方法は何ですか？',workshopTypingTimeTrials.mix.choices,[workshopTypingTimeTrials.mix.answer],'許す要素の型を決める利点と、値が異なるときに使う操作を考えます。'),operationTrial:'fpl-workshop-typing-time-mix'},
    {...scenario('adjust という調整の名前をまだ定義していません。定義がないまま呼ぶ経路と、呼ばない経路はどうなりますか？',workshopTypingTimeTrials.holes.choices,[workshopTypingTimeTrials.holes.answer],'構文は書けています。名前の定義が見つかるか、いつ調べるかを考えます。'),operationTrial:'fpl-workshop-typing-time-holes'},
    {...scenario('道具の後で仕様を変えます。静的な検査の利点と、実行で調べる必要があることを選びましょう。',workshopTypingTimeTrials.evidence.choices,[workshopTypingTimeTrials.evidence.answer],'型の約束を守れることと、仕様どおりの答えになることを分けます。'),operationTrial:'fpl-workshop-typing-time-evidence'},
