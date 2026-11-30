@@ -1437,7 +1437,8 @@ export const newEntrances={
    scenario('ノノは南向き。「右を向く、一歩進む」とお願いすると、始めの場所からどこへ着く？',['西に１マス','東に１マス','南に１マス'],[0],'南を向いているノノが右を向くと西向きになります。')]},
  'workshop-expressions':{region:'workshop',title:'灯りの在庫を式で確かめる',goal:'名前・値・演算子を見分けて、式の結果を選ぶ',person:'lira',
   endingAlt:'リラが工房の入口に油を入れた灯りを並べ、ノノが棚の上に浮かんでいる',
-  intro:'箱の中の油の数や、灯りが使えるかを帳面に記します。値を参照する名前を識別子、計算や判断を指示する記号を演算子、その対象をオペランドと呼びます。この帳面の式は JavaScript の決まりで読みます。',
+  intro:'棚ごとに油が何本あるか、帳面につけたいの。灯りがすぐ使えるかも、一緒に確かめてくれる？',
+  briefing:'この依頼では JavaScript の規則で式を読みます。値を参照する名前を識別子、計算や判断を指示する記号を演算子、その対象をオペランドと呼びます。',
   lesson:'識別子は変数などを指す名前です。変数の値と式が計算した値を区別し、演算子がどのオペランドに働くかを確かめました。数値・文字列・真偽値など、値の型によって演算の結果が変わります。同じ記号でも意味や型の規則は言語によって異なります。',
   scenarios:[
    scenario('油の本数を変数 oil に記録し、oil の値は 5 です。式 oil + 3 の名前、演算子、オペランドについて当てはまるものをすべて選びましょう。',[
@@ -1483,7 +1484,8 @@ export const newEntrances={
   ]},
  'workshop-functions':{region:'workshop',title:'給油の計算を関数にまとめる',goal:'必要数と在庫数を受け取る関数を作り、給油器の操作を決める',person:'lira',
   endingAlt:'リラが工房の中庭で給油器を試し、ノノが別の作業台の給油器を見守る',
-  intro:'いくつもの棚で、足りない油の本数を調べます。同じ計算を関数にすると、棚ごとに値を渡して使えます。関数が受け取る名前を仮引数、呼び出すときに渡す値を引数、関数から受け取る結果を戻り値と呼びます。',
+  intro:'棚がいくつもあって、足りない油の本数を何度も数えるのは大変ね。棚ごとの数を渡すだけで答えが出る道具を作ってくれる？',
+  briefing:'関数は、同じ計算を異なる値で使い回せるようにします。関数が値を受け取るための名前を仮引数、呼び出すときに渡す値を引数、関数から返る結果を戻り値と呼びます。',
   lesson:'関数は、決めた引数を受け取り、共通の処理と結果を呼び出し元に提供します。局所変数はその関数の中で使い、呼び出しごとに値を持ちます。給油器をクラスで定義すると、共通のメソッドを個体ごとの在庫に対して使えます。公開する操作で条件を守り、内部の記録方法を隠すのがカプセル化です。',
   scenarios:[
    scenario('不足数(必要数, 在庫数) を 不足数(7, 3) と呼びます。仮引数や戻り値について、当てはまるものをすべて選びましょう。',[
@@ -1574,7 +1576,8 @@ export const newEntrances={
   ]},
  'workshop-recursion-choice':{region:'workshop',title:'入れ子の箱に合う数え方を選ぶ',goal:'再帰で小さな問題に分け、繰り返しで数える方法と比べる',person:'lira',
   endingAlt:'リラが小さな木箱を手に取り、ノノが数え終えた配達札のそばに浮かぶ',
-  intro:'配達札は、箱の中の箱にも入っています。関数が自分自身を呼び出すのが再帰です。ここでは、呼び出すたびに小さな問題に進み、基底条件に当てはまったら呼び出さずに結果を返します。',
+  intro:'配達札が箱の中の小箱にも入っているの。どの箱まで開ければ、札を数え残さずに済むかしら？',
+  briefing:'関数が自分自身を呼び出すことを再帰と呼びます。ここでは呼び出すたびに小さな問題へ進み、基底条件に当てはまったら、次の呼び出しをせずに結果を返します。',
   lesson:'再帰では、基底条件、基底に向かう変化、戻った結果をどう使うかを決めます。子に同じ形の問題がある箱では、この方法で深さの違う枝を扱えます。長い一列を走査するだけなら、位置と合計を更新する繰り返しも選べます。深い箱を扱うときは、途中の情報を呼び出しの記録に任せるか、自分の作業リストに置くかを考えます。',
   scenarios:[
    scenario('箱は有限で、中には札か別の箱が入ります。中の札をすべて数えるために、同じ関数をどこで使う？',[
@@ -1634,7 +1637,8 @@ export const newEntrances={
   ]},
  'valley-ledger-io':{region:'valley',title:'薬草の記録を保存し、窓口から確かめる',goal:'ファイルの保存と再読込、API の取得と更新を試す',person:'yuno',
   endingAlt:'ユノが記録所で巻物を棚に戻し、水晶に別の記録所の係が映る',
-  intro:'作業中の帳面の数と、ファイルに書いた数は別です。窓口の API は、決められた方法で別の記録所に読み取りや更新を頼む仕組みです。どちらも成功したか確かめましょう。',
+  intro:'薬草の束数を書き直したの。帳面に残ったか、別の記録所からも新しい数を読めるか、見てくれる？',
+  briefing:'作業中の値とファイルに保存された値は別です。窓口の API を使うと、決められた方法で別の記録所に読み取りや更新を頼めます。保存と、窓口に頼んだ操作の両方が成功したか確認します。',
   lesson:'ファイルへの書込みと、次の実行での読込みを組み合わせると、終了を挟んで値を使えます。読込の失敗と数が０の場合は区別します。API の GET は指定した記録の取得、ここで使う PUT はその記録に指定した値を設定する操作です。応答で成功を確かめ、必要なら再度読み取ります。手元のファイルと別の記録所の値は、それぞれに操作しなければ変わりません。',
   scenarios:[
    {...sequence('ファイルに薬草１個と保存されています。この帳場は起動するたび作業中の数を０にします。２個へ変更し、次の実行で２個を読み戻す順を選び、試しましょう。',
@@ -1748,7 +1752,8 @@ export const newEntrances={
   ]},
  'archive-style-handoff':{region:'archive',title:'石の重さを量る指示書を整える',goal:'命名・コメント・字下げを整え、動作を比べる',person:'aoi',
   endingAlt:'書庫でアオイが石の重さを量る指示書を開き、小さな天秤のそばに置く',
-  intro:'工房から、石の重さを合計する指示書を預かりました。石の個数と重さを取り違えない名前にし、空のときもどう動くか伝えましょう。ここでは Python の字下げの決まりに沿って、処理に含まれる行を読みます。',
+  intro:'石の重さを合計する指示書を工房から預かりました。個数と重さがすぐ見分けられて、石がない日にも迷わず使えるようにしてくれませんか？',
+  briefing:'この依頼では、Python の字下げの規則に沿って、どの行が同じ処理のまとまりに含まれるかを読みます。',
   lesson:'読みやすい名前は、値の役割を伝えます。量は単位も分かると取り違えを防げます。コメントには外から見える約束や、この手順を選んだ理由を残し、手順が変わったら見直します。Python では字下げが処理のまとまりを決めます。空白４つずつは PEP 8 の書き方の指針です。名前を参照先も含めてそろえたり、正確なコメントを書き直したりしても、この手順の計算結果は変わりません。返す行を別のまとまりへ移すと、実際の動作が変わります。',
   scenarios:[
    scenario('同じ指示書に石の個数と合計重量が出てきます。Python で定義する量の名前として、意味と単位をそれぞれ伝える組は？',[
@@ -1769,7 +1774,8 @@ export const newEntrances={
   ]},
  'archive-algorithm-choice':{region:'archive',title:'文庫の調べ方を比べる',goal:'探索・整列・走査の手順と、それぞれにかかる手間を比べる',person:'aoi',
   endingAlt:'文庫の地図室でアオイと見習いが、二つの手順で見つけた本と札の列を見比べる',
-  intro:'同じ本を探すときも、どの順で調べるかで手間が変わります。入力から答えを出す手順をアルゴリズムと呼びます。手順が使える条件と、何回調べるかを先に考えましょう。',
+  intro:'旅人が待っているので、なるべく少ない手間で本を見つけたいんです。本の並び方に合う探し方を考えてくれませんか？',
+  briefing:'入力から答えを出す手順をアルゴリズムと呼びます。ここでは、探す手順が使える条件と、何回調べる必要があるかを比べます。',
   lesson:'アルゴリズムは入力から結果を得る手順です。同じ仕事でも、入力の条件、結果の同値の順序、比較回数、途中で覚えておく情報が異なります。探索は目的を見つける手順、整列は順に並べる手順、走査は木やグラフを一定の順で訪ねる手順です。',
   scenarios:[
    scenario('番号から本を探すプログラムを作ります。番号の並びが違う入力にも繰り返し使える手順は？',[
@@ -2068,7 +2074,8 @@ export const newEntrances={
   ]},
  'valley-query-cards':{region:'valley',title:'問い合わせの札を組み立てる',goal:'配達台帳で探したい行を、SQL の札をつないで取り出す',person:'yuno',
   endingAlt:'薬草の絵が付いた配達札を整理し、ユノが旅人に見せる',
-  intro:'村の名前は村の表、薬草と束数は配達の表に書いてあるの。探したいものが変わるたびに、台帳係への注文も変わるでしょう。注文を伝える SQL の札を組み合わせて、どんな答えが返るか確かめよう。',
+  intro:'村の名前は村の表に、薬草の種類と束数は配達の表にあるの。欲しい答えが返ってくるように、台帳係への注文札を組み合わせてくれる？',
+  briefing:'注文札には、表に問い合わせるための SQL の語句が書いてあります。必要な表や条件に合う札を組み合わせ、返る結果を確認します。',
   lesson:'SQL では探し方の手順を指示せず、ほしい結果を指定します。結合で表の行を組にし、選択で条件に合う行を選び、射影で列を取り出します。表の和、共通部分、差や「必要なものがすべてそろう」という条件も表せます。',
   scenarios:[
    {...sequence('10束以上の配達について、村名と束数を取り出しましょう。SELECT（返す列）、FROM（元の表）、JOIN（結ぶ条件）、WHERE（残す条件）の順に札を置きます。',queryJoinCards,[2,1,3,0],'村番号が一致する配達を結びます。10束ちょうどの配達も残しましょう。'),operationTrial:'sql-join-cards'},
@@ -2765,7 +2772,8 @@ export const newEntrances={
     [2],'AS は外向けの経路方針を共通にする網のまとまりです。各 AS は、その方針に従う複数のルーターを持てます。')]},
  'tower-network-devices':{region:'sky',title:'知らせをつなぐ機器を見分ける',goal:'同じ LAN の通信と、別のネットワークへの通信を区別する',person:'alto',
   endingAlt:'中継塔の作業台でアルトが光る灯りを見守る。窓の向こうでも中継の灯りがともる',
-  intro:'端末Ａが、塔の端末Ｂや、別の網にいる端末Ｃへ知らせを送るよ。区間ごとの届け先には MAC アドレスを使い、最終届け先は IP アドレスで表す。機器によって、どの情報を見て届けるかが違うんだ。',
+  intro:'塔の中の仲間にも、別の網にいる仲間にも知らせを届けたいんだ。途中の送り先と最後の届け先を、道具がどう見分けるか確かめよう。',
+  briefing:'この模型の端末Aから塔内の端末B、または別のネットワークの端末Cへ送ります。区間ごとの届け先は MAC アドレス、最終届け先は IP アドレスで表します。機器によって参照する情報が違います。',
   lesson:`端末は知らせを作ったり受け取ったりし、アクセスポイントは無線の端末を LAN につなぎます。ハブは信号をほかの口へ繰り返し、スイッチは MAC アドレスを見てフレームを転送します。別の網へ送るときはルーターが宛先 IP アドレスを見て次の区間を決めます。この例の IPv4 パケットはルーターで TTL が５から${forwardedTtl}に変わり、新しいフレームで先へ進みました。`,
   scenarios:[
    scenario('無線で通信する端末Ａと有線の端末Ｂを同じ LAN につなぎたい。Ａから有線 LAN への入り口を用意する機器は？',
@@ -2810,7 +2818,8 @@ export const newEntrances={
     [0,2],'クライアント・サーバーは要求と応答の役割、クラウドは計算資源の使い方を表します。P2P で地図を共有しながら、仲間を探す一覧を別のサービスに置くこともできます。')]},
  'tower-socket-exchange':{region:'sky',title:'塔の窓口と伝令をつなぐ',goal:'TCP と UDP で要求を送り、返事を受け取る手順を組み立てる',person:'alto',
   endingAlt:'中継塔でアルトが返事の札を手にし、伝令の前の台に依頼と返事が並ぶ',
-  intro:'伝令の端末と塔の受付をつなごう。ソケットは、アプリが通信に使う窓口だよ。TCP で地図を頼む手順と、UDP で短い合図に返事する手順を、操作の札から組み立てよう。',
+  intro:'塔の受付と伝令をつなぎたいんだ。地図を頼むときと短い合図に返事をするとき、それぞれどんな順番になるか試そう。',
+  briefing:'ソケットはアプリが通信に使う窓口です。操作の札を使い、TCP で地図を頼む手順と、UDP で短い合図に返事する手順を組み立てます。',
   lesson:'TCP の受付は接続を待ち、accept が返す別のソケットで送受信します。TCP は順番のあるバイト列を渡すので、アプリで長さを読み、要求の区切りを決めます。UDP の例では recvfrom で１個のデータグラムと送信元を受け取り、sendto でその送信元へ返事を送ります。UDP は到着や順序を保証しません。',
   scenarios:[
    sequence('地図の受付は TCP のポート5000を使います。伝令は受付が待ち受けてから接続します。受付が接続を受け入れるまでの操作を順に選んでください。',
@@ -4415,7 +4424,8 @@ export const newEntrances={
   ]},
  'archive-ai-history':{region:'archive',title:'AI ができる仕事の違いを展示する',goal:'規則、推奨、分類と生成を比べ、人が確かめる仕事を選ぶ',person:'aoi',
   endingAlt:'アオイたちが規則の札、関連して借りられた本と、元の記録を調べるための巻物を並べる',
-  intro:'書庫に、規則で部品を選ぶ機械、よく一緒に読まれた本から勧める道具、文章を書く道具の記録が届きました。同じ AI の名があっても、何をして何が残るでしょうか。',
+  intro:'部品を選ぶ機械、本を勧める道具、文章を書く道具の記録が書庫に届きました。それぞれ何ができるのか、見に来た人に伝わるように並べてくれませんか？',
+  briefing:'同じ「AI」と呼ばれる道具でも、扱う情報、使う仕組み、できることは異なります。三つの例で、何をして何が残るかを比べます。',
   lesson:'規則を人が作る方法、使った記録から勧める方法、例から学び分類や生成をする方法では、できることと確認することが違います。どんな目的で作り、何で確かめたかを資料で調べ、人が確かめる役割を考えます。',
   scenarios:[
    {...scenario('AI を研究しようとした提案、規則を使う仕組み、画像の研究、文章を扱う仕組みの資料が並んでいます。どう説明すると仕事の違いが伝わりますか？',archiveAiHistoryTrials.tracks.choices,[archiveAiHistoryTrials.tracks.answer],'提案、発表と実際に評価したことを分けます。'),operationTrial:'archive-ai-history-tracks'},
@@ -5637,7 +5647,8 @@ export const newEntrances={
   ]},
  'workshop-gathered-lanterns':{region:'workshop',title:'届いた灯りを場所ごとに集める',goal:'準備ができた記録を選び、重複を避け、場所ごとの数を足そう。',person:'lira',
   endingAlt:'旅人とリラが短い木の盆を順に動かして、重複した札を横へよけ、二つの場所の灯りをそろえる。',
-  intro:'工房に灯りの記録が続けて届きます。まだ準備中の札や、同じ番号の札があるので、準備済みの最初の一件ずつを集めたいそうです。JavaScriptとPythonで、先に全件を調べる場合と、一件ずつ読み進める場合を選んでください。',
+  intro:'灯りの札が次々と届くの。準備中の札はよけて、同じ番号なら準備が済んだ最初の一枚を集めてくれる？',
+  briefing:'JavaScript と Python で、先に全件を調べる方法と、一件ずつ取り出しながら調べる方法を比べます。',
   lesson:'反復子は次の記録を順に取り出します。条件で選ぶ処理、必要な情報に写す処理、まとまった値を作る処理を順に使えます。集合で見た番号を覚え、対応表で場所ごとの数を残します。全件を使わないときは、必要な所まで返すジェネレータも選べます。',
   scenarios:[
    {...sequence('準備済みの最初の一件だけを使い、東と西の数を出したいです。四つの処理をどの順に並べますか？',workshopGatheredLanternsTrials.order.choices,workshopGatheredLanternsTrials.order.answer,'まだ準備中の札が、あとで準備済みになって届く場合を考えます。'),operationTrial:'fpl-workshop-gathered-lanterns-order'},
@@ -5687,7 +5698,8 @@ export const newEntrances={
   ]},
  'workshop-shared-promises':{region:'workshop',title:'点灯の約束と付け足せる鈴を選ぶ',goal:'全ての照明が守る決まりと、一部だけに付ける機能を分けよう。',person:'lira',
   endingAlt:'旅人とリラが、鈴を付けた小さな銅の灯りと高い木の灯りを並べ、両方が点灯するのを確かめる。',
-  intro:'小型の灯りと塔の灯りを作ります。どちらも灯りの強さを知らせます。小型の道具にだけ鈴も付けてください。Python と Rust で、必ず作る操作と、必要なときに組み合わせる操作を試しましょう。',
+  intro:'小さな灯りも塔の灯りも、どのくらい明るいか知らせてほしいの。鈴は小さな灯りだけに付けられるかしら？',
+  briefing:'Python と Rust で、どの道具にも必要な操作と、必要な道具だけに組み合わせる操作を試します。',
   lesson:'抽象基底クラスの抽象メソッドは、具体的なクラスで実装してから使います。ミックスインは鈴のような処理を必要なクラスに加えられます。Rust のトレイトは型が実装すべき操作を定め、一部に既定の処理も置けます。二つのトレイトの操作名が同じときは、呼ぶ側からどちらを使うか指定できます。',
   scenarios:[
    {...scenario('Python の Light は light() を必須にします。Lamp と Tower は実装済みで、Unfinished は鈴だけを持ちます。どのクラスから道具を作れますか？',workshopSharedPromisesTrials.abstract.choices,[workshopSharedPromisesTrials.abstract.answer],'抽象メソッドを具体化したか確かめます。'),operationTrial:'fpl-workshop-shared-promises-abstract'},
@@ -5920,7 +5932,8 @@ export const newEntrances={
   ]},
  'workshop-waiting-results':{region:'workshop',title:'届け物を待つ間に、別の仕事を進める',goal:'結果を待つ部分だけを止め、届いた値や失敗を受け取ろう。',person:'lira',
   endingAlt:'旅人が巻物が着くのを待つ間、リラは独立した荷物の整理を続ける。',
-  intro:'別の係に修理を頼みます。修理の結果を使う仕事と、先にできる仕事を分けてください。JavaScript と Python で、結果がまだ届かない場合、成功する場合、失敗する場合も試しましょう。',
+  intro:'修理を別の係に頼んだの。返事が来るまでに進められる仕事と、返事を聞いてから取りかかる仕事を分けてくれる？',
+  briefing:'JavaScript と Python で、結果がまだ届かない場合、成功する場合、失敗する場合を試します。',
   lesson:'JavaScript の Promise は将来の結果を表します。await すると非同期関数の続きが待ち、値が決まればその値を使い、拒否なら例外を扱います。Python の concurrent.futures.Future も作業の結果を表しますが、result() は未完了なら呼んだスレッドを待たせます。どこで待つかを使う機能ごとに確かめます。',
   scenarios:[
    {...scenario('作業を呼んだら終わるまで待つ手順と、まだ結果が決まっていないものを受け取る手順を比べます。別の仕事はいつ進められますか？',workshopWaitingResultsTrials.timing.choices,[workshopWaitingResultsTrials.timing.answer],'何を受け取った時点で、次の指示を出せるか考えます。'),operationTrial:'fpl-workshop-waiting-results-timing'},
@@ -6216,7 +6229,8 @@ export const newEntrances={
   ]},
  'workshop-reviewed-suggestions':{region:'workshop',title:'生成された道具を使う前に確かめる',goal:'受付に必要な条件を伝え、三つの提案を試して選ぼう。',person:'lira',
   endingAlt:'工房で見習いが三つの仕掛けに同じ札を入れ、結果の並びを見比べる。',
-  intro:'ギルドの受付で、同じ名前の札をまとめる道具が必要です。生成AIが作った三つの提案には、空白を残すものや名前順に並べるものがあります。受付で必要な条件を選び、実際に試してから使う提案を決めましょう。',
+  intro:'ギルドの受付から、同じ名前の札をまとめる道具を頼まれたの。仕掛けが考えた案が三つあるから、受付の仕事に合うか一つずつ試してくれる？',
+  briefing:'三つの案は生成AIが作ったものです。空白を残す案や名前順に並べる案があるので、必要な条件を決め、実際に試してから使う案を選びます。',
   lesson:'生成AIに処理を作らせるときは、入力と期待する出力、保つべき順序などを具体的に伝えます。提案を選ぶときは、間違いが現れる入力を用意し、処理の手順と試験の両方を確かめます。扱う範囲は、決めた条件と確かめた例に合わせて記録します。',
   scenarios:[
    {...scenario('受付に必要な処理を提案してもらいます。何を伝えますか？',workshopReviewedSuggestionsTrials.request.choices,[workshopReviewedSuggestionsTrials.request.answer],'何を捨てるか、どの順で返すか、元の記録を変更してよいかを考えます。'),operationTrial:'fpl-workshop-reviewed-suggestions-request'},
@@ -6539,7 +6553,8 @@ export const newEntrances={
   ]},
  'workshop-one-binary-two-hosts':{region:'workshop',title:"違う言葉の部品を、別々の場所で動かす",goal:"数を受け渡す約束をそろえ、同じ部品が二つの場所で動くか確かめよう。",person:'lira',
   endingAlt:"同じ部品を二つの工房へ運び、異なる作業台で返る数を比べる。",
-  intro:"ある工房で作ったCの部品を、二つの場所でJavaScriptから呼びます。名前と数の約束をそろえて、同じ部品に同じ入力を渡してみましょう。",
+  intro:"別の工房が作った部品を、二つの作業場で使いたいの。同じ数を渡したら同じように動くか、受け渡しの約束から確かめてくれる？",
+  briefing:"C で作った同じ部品を、二つの環境で JavaScript から呼びます。名前と数の受け渡しの約束をそろえ、同じ入力を渡します。",
   lesson:"相互運用性は違う言語の部品が名前や型、値の約束をそろえて連携することです。移植性は同じプログラムや変換済みの部品を別の環境で使える性質です。WebAssemblyを動かせる環境でも、必要な外部機能がある場合は別に確かめます。",
   scenarios:[
    {...scenario("この部品が受け取るのは決めた範囲の整数です。どんな値を選ぶと確かめられますか？",workshopOneBinaryTwoHostsTrials.boundary.choices,[workshopOneBinaryTwoHostsTrials.boundary.answer],"型に合わない値は、呼ぶ前に判定します。"),operationTrial:"fpl-workshop-one-binary-two-hosts-boundary"},
@@ -6839,7 +6854,8 @@ export const newEntrances={
   ]},
  'workshop-listen-for-the-busy-step':{region:'workshop',title:"二つの道具で、工房の装置が時間を使う場所を調べる",goal:"待ち時間を測る方法と、CPUで動いていた関数を調べる方法を使おう。",person:'lira',
   endingAlt:"工房の係が、機械のどの部品が長く動いていたか測定の道具で見る。",
-  intro:"装置は板の加工と、加工した板の集計をします。どちらに時間がかかったか、全体にかかる時間だけでは分かりません。装置の二つの区間を測り、CPUでどの関数が動いていたかを記録した結果と照らし合わせてください。",
+  intro:"板を加工する仕事と、できた板を数える仕事があるの。装置が遅くなったけれど、どちらに時間がかかっているのか見てくれる？",
+  briefing:"加工と集計の二つの区間を測り、CPUでどの関数が動いていたかを記録した結果と照らし合わせます。",
   lesson:"時間を測る道具は、処理の始めと終わりから経過時間を知るのに使います。CPUプロファイラーは、一定間隔で実行場所を記録し、時間を占める処理を探します。待ちの時間を含むか、短い仕事を観察できるかは道具によって異なります。",
   scenarios:[
    {...scenario("待つ長さと、CPUを多く使った場所をどう調べますか？",workshopListenForTheBusyStepTrials.purposes.choices,[workshopListenForTheBusyStepTrials.purposes.answer],"二つの問いで残したい記録が違います。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-purposes"},
@@ -6849,7 +6865,8 @@ export const newEntrances={
   ]},
  'workshop-test-one-ledger-setting':{region:'workshop',title:"台帳を探す速さを、設定を一つずつ変えて測る",goal:"同じ台帳を使い、アプリから見た時間と台帳を読む計画を比べよう。",person:'lira',
   endingAlt:"工房の仲間が検索用の控えのある台帳ともう一つを並べ、同じ注文に答える時間を比べる。",
-  intro:"依頼の品を探すため、アプリは二つの台帳から同じ印の行を組にします。データベースには検索用の索引を自動で作れる設定があります。設定が時間に影響するか、何をそろえ、どこで時計を読むかを決めてください。",
+  intro:"二つの台帳から同じ印の行を探して組にするの。目印を作る設定だけを変えると、品を見つける時間が変わるかしら？",
+  briefing:"データベースには検索用の索引を自動で作る設定があります。設定の影響を比べるため、ほかのどの条件をそろえ、どこで時間を測るかを決めます。",
   lesson:"階層のあるシステムでは、アプリで見える時間と、内部の実行計画は別の記録です。負荷と答えをそろえ、設定を一つ変えて繰り返します。実行計画が複数箇所で変わった場合は、設定の効果を測ったと言えますが、その中の一つだけの効果を知るには別の試験が必要です。",
   scenarios:[
    {...scenario("自動索引の設定で速さが変わったと判断するには、何をそろえますか？",workshopTestOneLedgerSettingTrials.tests.choices,[workshopTestOneLedgerSettingTrials.tests.answer],"変更する設定と、同じにする仕事を分けます。"),operationTrial:"fpl-workshop-test-one-ledger-setting-tests"},
@@ -6989,7 +7006,8 @@ export const newEntrances={
   ]},
  'workshop-three-systems-three-jobs':{region:'workshop',title:"受付、分けた計算、書庫の入口を作る設計を比べる",goal:"Apache HTTP Server、Spark、Linuxが、どの仕事を引き受けるかを追おう。",person:'lira',
   endingAlt:"工房の仲間が、受付、分かれた作業台、同じ入口で扱う二つの書庫を見比べる。",
-  intro:"ギルドには旅人からの依頼を受ける受付、別々の場所にある札を集計する係、二種類の記録を同じ入口から扱う書庫があります。三つの仕組みを、現実のWebサーバー、分散処理、OSの設計になぞらえて調べてください。",
+  intro:"ギルドには旅人を迎える受付、別の場所の札を集計する係、二種類の記録を預かる書庫があるの。それぞれ、どんな仕組みなら仕事がうまく回るかしら？",
+  briefing:"受付、複数の場所での集計、共通の入口を持つ書庫を、それぞれ現実のWebサーバー、分散処理、OSの設計になぞらえます。",
   lesson:"Apache HTTP ServerはHTTPの接続を受け付け、要求を処理して応答を返します。Sparkは変換の計画と、分割されたデータを扱う実行側の仕事を分けます。LinuxのVFSは異なるファイルシステムに共通の窓口を用意します。何の依頼をどこへ渡すかが、設計を比べる手がかりです。",
   scenarios:[
    {...scenario("Apache HTTP Serverでは、つながりを待つ仕事と、要求を処理する仕事をどう分けますか？",workshopThreeSystemsThreeJobsTrials.httpd.choices,[workshopThreeSystemsThreeJobsTrials.httpd.answer],"接続を受ける部品と、返す内容を作る係を見ます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-httpd"},
@@ -7079,7 +7097,8 @@ export const newEntrances={
   ]},
  'workshop-protect-the-layer-under-the-system':{region:'workshop',title:"OSの下で動く部品と、分けた作業場所を守る",goal:"起動の前、仮想マシン、装置の動きで、どこまで確認するか決めよう。",person:'lira',
   endingAlt:"工房の仲間が、共通の機械の基礎と、分けた二つの作業場所の境界を確かめる。",
-  intro:"工房では、一台の機械をいくつかの作業場所に分け、道具が別の記録に触れないようにします。OSより前に動く部分や、装置が直接記憶を使う場所にも確認が必要です。確認に使う時間が増える場合も比べてください。",
+  intro:"一台の機械をいくつかの作業場で使っているの。道具が別の作業場の記録に触れないか、機械を動かし始めるところから確かめてくれる？",
+  briefing:"OSより前に動く部分と、装置が直接記憶を使う部分にも確認が必要です。確認にかかる時間が増える場合も比べます。",
   lesson:"ファームウェアはOSより前から動き、OSだけの再設置ではその状態が変わらない場合があります。仮想マシンではCPUの特権処理、記憶、装置をそれぞれ隔離します。CPUやファームウェアの弱点を抑える対策でOSが追加の仕事を行うことがあり、負担は通る境界と仕事の種類によります。",
   scenarios:[
    {...scenario("OSを再設置しても、起動した後に問題が繰り返す場合は何を調べますか？",workshopProtectTheLayerUnderTheSystemTrials.firmware.choices,[workshopProtectTheLayerUnderTheSystemTrials.firmware.answer],"起動する前の部品と、OSを置く記録を分けます。"),operationTrial:"fpl-workshop-protect-the-layer-under-the-system-firmware"},
@@ -7109,7 +7128,8 @@ export const newEntrances={
   ]},
  'workshop-refer-to-a-shared-resource':{region:'workshop',title:"同じ棚を使う二つの道具が、どこから読み続けるか調べる",goal:"道具に見える記録と、OSが管理する実行や資源を分けよう。",person:'lira',
   endingAlt:"工房の仲間が別の作業机で、同じ棚を開く別々の道具と共有する参照を比べる。",
-  intro:"工房では、台帳を読む人と品を数える人が同じ機械を使います。二人が同じ棚を読む場合でも、どこまで読んだかを別々に持てます。何をOSが管理し、何を自分の道具で計算するかを考えてください。",
+  intro:"台帳を読む係と品を数える係が、同じ棚を使うの。途中まで読んだ場所をそれぞれ覚えておけるよう、どの道具が何を受け持つか考えてくれる？",
+  briefing:"同じ棚を二人で読んでも、読み進めた位置は別々に持てます。何をOSが管理し、何をそれぞれの道具で計算するかを考えます。",
   lesson:"OSは、プロセス、アドレス空間、開いたファイル、通信口といった使いやすい形で資源を扱います。異なる仕事の途中の状態と、実際に使う時間や記憶を管理します。すでにある値の計算はアプリででき、ファイルを開くことなどはOSの窓口を使います。",
   scenarios:[
    {...scenario("アプリで見えるプロセスやファイルには、OSがどんな資源を割り当てますか？",workshopReferToASharedResourceTrials.abstractions.choices,[workshopReferToASharedResourceTrials.abstractions.answer],"使う人に見える取り扱いと、その裏の記録を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-abstractions"},
@@ -7119,7 +7139,8 @@ export const newEntrances={
   ]},
  'workshop-ask-the-system-through-its-interface':{region:'workshop',title:"違う窓口へ、工房の台帳を読むよう頼む",goal:"ファイルを読む呼び方を比べ、OSに何を頼むか分類しよう。",person:'lira',
   endingAlt:"工房の仲間が三つの窓口の札を比べながら、小さな台帳を受け取っている。",
-  intro:"別の工房から持ってきた道具で台帳を開きます。どの道具も台帳を読めますが、受け取る値や、失敗を知らせる方法が違います。窓口で約束されることと、資源を使うためにOSへ頼むことを調べましょう。",
+  intro:"別の工房から借りた道具でも台帳を開けるそうなの。何を返してくれるか、うまくいかなかったらどう知らせてくれるか、試してみてくれる？",
+  briefing:"道具の窓口で約束している値や失敗の扱いと、資源を使うためにOSへ頼む操作を区別します。",
   lesson:"APIはアプリやライブラリが使う呼び出しの約束です。システムコールはカーネルに仕事を頼む入口です。一つのAPIの呼び出しがどんなシステムコールを使うかは、OSや実行環境、操作によって変わります。OSへの依頼は、ファイル、プロセス、記憶、通信など、主な目的で分類できます。",
   scenarios:[
    {...scenario("別々の窓口で同じ台帳を読むとき、何を確かめますか？",workshopAskTheSystemThroughItsInterfaceTrials.layers.choices,[workshopAskTheSystemThroughItsInterfaceTrials.layers.answer],"頼むときに渡すものと、返ってくるものを見ます。"),operationTrial:"fpl-workshop-ask-the-system-through-its-interface-layers"},
@@ -7129,7 +7150,8 @@ export const newEntrances={
   ]},
  'workshop-a-clock-that-returns-the-bench':{region:'workshop',title:"古い工房と新しい工房で、機械の仕事を分ける",goal:"機械に増えた機能と、OSが引き受ける仕事を結びつけよう。",person:'lira',
   endingAlt:"古い作業機と新しい作業機の間で、仲間が時計と複数の作業机を使っている。",
-  intro:"工房が小さかったころは、一つの注文が終わるまで次を待たせていました。注文が増え、台帳が来ない間にも別の仕事を進めたくなりました。機械とOSのどちらが何を助けるようになったか調べましょう。",
+  intro:"工房が小さかったころは、一つの注文が終わるまで次を待たせていたの。今は注文が多くてね。台帳を待つ間にも、別の仕事を進められないかしら？",
+  briefing:"昔と今の例で、機械とOSがそれぞれどんな仕事を受け持ち、待ち時間の使い方がどう変わったかを考えます。",
   lesson:"バッチ処理では仕事をまとめて扱い、多重プログラミングでは待っている間に別の仕事を進めます。時分割を支える保護されたタイマーや動的アドレス変換などをOSが利用します。複数コアや仮想化支援、IOMMUでも、機械が支える操作とシステムが決める配分を分けて考えます。",
   scenarios:[
    {...scenario("台帳を読む間に次の仕事を進めるには、何を組み合わせますか？",workshopAClockThatReturnsTheBenchTrials.batch.choices,[workshopAClockThatReturnsTheBenchTrials.batch.answer],"一件ずつ預かるか、別の仕事を動かせるかを見ます。"),operationTrial:"fpl-workshop-a-clock-that-returns-the-bench-batch"},
@@ -7149,7 +7171,8 @@ export const newEntrances={
   ]},
  'workshop-let-the-bell-return-the-work':{region:'workshop',title:"鐘を使って、止まっていた仕事を再開する",goal:"時計と装置の知らせで仕事を切り替え、通知の費用を見積もろう。",person:'lira',
   endingAlt:"工房で、作業用の時計と完成した部品を知らせる鐘に応じて、仲間が別々の仕事を進めている。",
-  intro:"工房の鐘には、同じ作業を長く続けたときに鳴る時計と、装置の仕事が終わったときに鳴るものがあります。鐘が鳴ったとき、OSがどの仕事を次に進めるかを確かめましょう。",
+  intro:"長く作業を続けたときに鳴る鐘と、道具の仕事が終わったときに鳴る鐘があるの。どちらが鳴ったか聞いて、次に進める仕事を見てくれる？",
+  briefing:"時計や装置の合図を受けて、OSがどの仕事を次に進めるかを確認します。",
   lesson:"タイマー割込みは、長い仕事をいったん止め、OSが別の仕事を選ぶ機会を作ります。装置の入出力割込みは、入出力を待っていた仕事を実行できる状態に戻すきっかけになります。頻繁に割込みを処理する費用もあり、仕事の量に応じて通知をまとめる方法も使われます。",
   scenarios:[
    {...scenario("長い仕事の時間枠を使い切ったら、Bをどのように始めますか？",workshopLetTheBellReturnTheWorkTrials.timer.choices,[workshopLetTheBellReturnTheWorkTrials.timer.answer],"時計は知らせを出します。次の仕事を決める側を考えます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-timer"},
@@ -7159,7 +7182,8 @@ export const newEntrances={
   ]},
  'workshop-return-the-ledger-through-the-gate':{region:'workshop',title:"工房の入口を通して台帳を読み、元の仕事へ戻る",goal:"読み取りを頼む引数と、OSに入って戻る流れを追おう。",person:'lira',
   endingAlt:"工房の仲間が低い柵の向こうの管理係から台帳を受け取り、それぞれの作業机へ戻る。",
-  intro:"仕分け係が台帳の読み取りを頼むと、短い依頼は同じ係にすぐ結果を返せます。別の日には、台帳を待つ間にほかの係が仕事を進めました。OSへ入ることと、実行する係が交代することを比べます。",
+  intro:"仕分け係が台帳を頼んだとき、すぐ受け取れた日もあれば、待つ間に別の係が仕事をした日もあったの。二つの日を比べてみてくれる？",
+  briefing:"OSへ処理を頼むための切り替えと、実行する仕事そのものの交代を区別します。",
   lesson:"システムコールでは決められた入口に、機能の番号や引数を渡します。CPUはより特権のある処理に制御を移し、OSは必要な状態を保存し、権限と引数を確認します。モードが変わっても同じ仕事へ戻る場合があります。読み取りをまとめるなど、保護を維持したまま入口を使う回数を減らせます。",
   scenarios:[
    {...scenario("台帳を読む道具が、OSへ依頼するときは何を守りますか？",workshopReturnTheLedgerThroughTheGateTrials.modes.choices,[workshopReturnTheLedgerThroughTheGateTrials.modes.answer],"アプリができる操作と、OSだけに任せる操作を分けます。"),operationTrial:"fpl-workshop-return-the-ledger-through-the-gate-modes"},
@@ -7169,7 +7193,8 @@ export const newEntrances={
   ]},
  'workshop-measure-the-cost-of-crossing-the-gate':{region:'workshop',title:"入口を通って仕事へ戻る時間を測る",goal:"OSの入口、記憶の再利用、CPUの保護にかかる費用を分けよう。",person:'lira',
   endingAlt:"工房の仲間が二つの作業机を使い、記録の札と砂時計で作業が終わるまでを比べている。",
-  intro:"台帳を作る係は、同じ量でも小分けに頼むたびにOSの入口を往復します。途中の仕事へ戻るときは、前に使った記録が手元からなくなっている場合があります。時間に何が影響したか、一つずつ確かめてください。",
+  intro:"台帳をまとめて頼む日と、小分けに頼む日で、かかる時間が違うの。同じ量なのにどこで差がつくのか、一緒に測ってみない？",
+  briefing:"小分けに依頼すると、そのたびにOSの入口を往復します。元の仕事に戻る際、以前使った記録が手元に残っていない場合もあります。二つの影響を一つずつ確かめます。",
   lesson:"OSの境界を通る処理と、別の作業の状態を保存して復元する処理には費用がかかります。仕事に戻ったときは、データキャッシュや番地の変換を覚えておくTLBの状態も影響します。Spectreへの緩和策の費用は、CPUやOS、負荷、選んだ緩和策で変わります。",
   scenarios:[
    {...scenario("境界を一往復するのに2刻、ほかの仕事に30刻かかるとき、頼み方を変えると何刻になりますか？",workshopMeasureTheCostOfCrossingTheGateTrials.cost.choices,[workshopMeasureTheCostOfCrossingTheGateTrials.cost.answer],"10往復と4往復を比べます。"),operationTrial:"fpl-workshop-measure-the-cost-of-crossing-the-gate-cost"},
@@ -10037,7 +10062,8 @@ export const newEntrances={
   ]},
  'workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port':{region:'workshop',title:"港でAIの予報を使う条件を決める",resultTitle:"港と山の両方で予報を使う条件を整理できました",goal:"予報の導入条件、費用と便益、影響の違いと安全な運用を選びましょう。",person:'lira',
   endingAlt:"港の案内所で、予報を受け取った係と住民がそれぞれの作業机で知らせを確認しています。",
-  intro:"港と山の係が予報を活用したいと考えています。実際に機械学習の予報を導入した記録を読み、町で誰のどんな仕事が変わるか、予報が誤ったとき何をするかを考えます。",
+  intro:"港と山の係が、新しい予報を使ってみたいんだって。役に立つ仕事と、予報が外れたときに備えておくことを考えてくれる？",
+  briefing:"機械学習による予報を実際に導入した事例を読み、誰のどんな仕事が変わったかと、誤った予報への対応を考えます。",
   lesson:"AIの応用が広がると、計算や確認の費用、知らせを受け取る機会、誤った判断の影響が場所や人によって変わります。情報源の確認と、運用中に対応できる担当を用意します。",
   scenarios:[
    {...scenario("実際に予報を運用した記録から、新しい町で使うために何を考えますか？",forecastSystemImpactCases.growth.choices,[forecastSystemImpactCases.growth.answer],"運用を始めた天気予報の記録から、町で使う場面を考える"),operationTrial:"fpl-workshop-decide-how-to-rely-on-an-ai-forecast-at-the-port-growth"},
@@ -10548,7 +10574,8 @@ export const newEntrances={
   ]},
  'workshop-show-who-is-answering-and-keep-the-choice-with-the-person':{region:'workshop',title:"誰が答えているか示し本人が選べるようにする",resultTitle:"案内を任せる範囲と、知らせるべき内容を決められました",goal:"支援の目的と人への影響を整理し、資料が示す開示と、人が選ぶために必要な情報を区別しましょう。",person:'lira',
   endingAlt:"公共の案内所で、機械の案内役のそばにいる係が住民と話し、用件を聞いています。",
-  intro:"町は、通れる道を調べる道具、予定を手伝う道具、人のように話す案内人形を使います。利用者が何を任せるかを選べるように、情報の扱いとAIだと伝える条件を考えます。",
+  intro:"道案内や予定の手伝いをする道具が町に増えたの。旅人が、誰が答えていて何を任せられるか、自分で分かるようにしたいわ。",
+  briefing:"AIが応答していることを知らせる条件、情報の扱い、人に代わって道具に何を任せるかを本人が選べるようにする方法を考えます。",
   lesson:"人と関わるAIは、勧める理由や使う情報を分かるようにし、利用者が確認して選べる形にします。AIとのやり取りを伝える規定は、地域、用途、役割ごとに条文を確認します。",
   scenarios:[
    {...scenario("三つの支援では、使う人にそれぞれどんな確認や選択を残しますか？",agentEthicsAndDisclosureCases.roles.choices,[agentEthicsAndDisclosureCases.roles.answer],"三つの仕組みが、人の仕事を手伝う"),operationTrial:"fpl-workshop-show-who-is-answering-and-keep-the-choice-with-the-person-roles"},
@@ -13102,7 +13129,8 @@ export const newEntrances={
   ]},
  'workshop-compare-git-merge-and-rebase-with-the-same-final-tree':{region:'workshop',title:"出来上がった案内が同じでも、マージとリベースで履歴がどう違うか調べよう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
   endingAlt:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
-  intro:"一方は営業時間を、もう一方は進む道を変更しました。Gitで二つの方法を試すと、できたファイルは同じでも履歴が違いました。",
+  intro:"二人が同じ案内を直してくれたの。一人は開いている時間を、もう一人は通る道を直したのよ。出来上がりが同じでも、直した跡がどう残るか見てみよう。",
+  briefing:"Gitでマージとリベースを試し、最終的なファイルが同じ場合でも、履歴に違いがあることを確かめます。",
   lesson:"マージとリベースは変更を合わせる方法ですが、履歴の親とコミットの識別子が異なります。マージで二つの流れを結ぶ方法と、未共有の変更を別の基点へ作り直す方法を、共有と方針に合わせて選びます。結果は試験します。",
   scenarios:[
    {...scenario("二つの方法で、ファイルと履歴はそれぞれどうなりましたか？",compareMergeAndRebaseHistory.observe.choices,[compareMergeAndRebaseHistory.observe.answer],"実Gitで二通りを試した結果"),operationTrial:"fpl-workshop-compare-git-merge-and-rebase-with-the-same-final-tree-observe"},
@@ -14126,7 +14154,8 @@ export const newEntrances={
   ]},
  'workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations':{region:'workshop',title:"同じ棚を調べる道具を、安全な Rust の部品に組み直そう",goal:"読む位置の型、境界の検査、失敗の返し方を選び、実行結果を比べます。",person:'lira',
   endingAlt:"棚ごとの在庫を読み出す C の道具を、同じ結果を返す Rust の道具へ組み直します。棚が見つからない場合と、在庫が足りない場合も返せます。",
-  intro:"棚ごとの在庫を読み出す C の道具を、同じ結果を返す Rust の道具へ組み直します。棚が見つからない場合と、在庫が足りない場合も返せます。",
+  intro:"棚の在庫を調べる道具を作り直してほしいの。棚が見つからないときや、頼まれた数に足りないときも、今と同じように知らせてね。",
+  briefing:"棚ごとの在庫を読み出す C の処理を、同じ結果を返す Rust の処理へ組み直します。棚が見つからない場合と在庫が足りない場合も扱います。",
   lesson:"安全な Rust の型と境界付きの操作は、メモリを安全に扱う助けになります。書換えでは、呼び手が受け取る結果と、在庫を越えないといった業務の規則も保ちます。",
   scenarios:[
    {...scenario("Cの確認を残す動作を、Rustではどのように組みますか？",safeRustShelfRewrite.observe.choices,[safeRustShelfRewrite.observe.answer],"棚は３つ、棚番号は０から始まる"),operationTrial:"fpl-workshop-preserve-a-shelf-check-while-choosing-safe-rust-operations-observe"},
@@ -14255,7 +14284,8 @@ export const newEntrances={
   ]},
  'workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash':{region:'workshop',title:"封じた手紙が変わっていないか、受け取る前に確かめよう",goal:"暗号化、ハッシュ、認証を使い分け、照合に失敗したときの動きを選びます。",person:'lira',
   endingAlt:"港は小さな封印例で、内容を隠す方式と、変わっていないかを確かめる方法を比べます。工房では実際の標準暗号と認証の結果を照合しました。",
-  intro:"港は小さな封印例で、内容を隠す方式と、変わっていないかを確かめる方法を比べます。工房では実際の標準暗号と認証の結果を照合しました。",
+  intro:"港から預かった手紙は、中身を隠して届けたいそうなの。封をしたあとで、手紙が変わっていないかも確かめてくれる？",
+  briefing:"小さな封印の例で、内容を隠す方式と、変更されていないことを確かめる方法を比べます。標準暗号と認証の検証結果も参照します。",
   lesson:"暗号の部品は、内容を隠す、変更を見つける、送り手の鍵を確かめるなど役割が違います。認証付き暗号を正しく使い、正しい記録が再び届く場合は別に扱います。",
   scenarios:[
    {...scenario("隠した手紙の内容と変更の両方に備えるには、何を選びますか？",verifiedCryptographicBlocks.observe.choices,[verifiedCryptographicBlocks.observe.answer],"暗号の部品"),operationTrial:"fpl-workshop-verify-a-sealed-message-with-authenticated-encryption-and-distinguish-mac-from-hash-observe"},
@@ -14354,7 +14384,8 @@ export const newEntrances={
   ]},
  'workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench':{region:'workshop',title:"同じ大きさの手紙で、封印にかかる時間と出来上がる長さを比べよう",goal:"処理時間と送る長さを分け、何が測れて何が未確認かを選びます。",person:'lira',
   endingAlt:"工房は同じ長さの手紙を、二つの認証付き暗号で封じました。一回の時間だけではばらつくので、同じ計測を繰り返しています。",
-  intro:"工房は同じ長さの手紙を、二つの認証付き暗号で封じました。一回の時間だけではばらつくので、同じ計測を繰り返しています。",
+  intro:"同じ長さの手紙を、二通りのやり方で封じてみたの。どれだけ時間がかかって、封じた手紙の長さがどうなったか、一緒に比べてくれる？",
+  briefing:"同じ長さの入力に対して、二つの認証付き暗号方式を比べます。測定時間は一回ごとにばらつくため、同じ条件で繰り返し測ります。",
   lesson:"暗号の性能を比べるときは、同じ端末と入力の大きさ、反復回数とばらつき、出力や別に送る値の長さを記録します。出力長と処理中のメモリ使用量は別に測ります。",
   scenarios:[
    {...scenario("この端末の１KiBの試験で、処理時間と長さをどう比べますか？",authenticatedEncryptionBenchmark.observe.choices,[authenticatedEncryptionBenchmark.observe.answer],"１KiB、100回の暗号化を７回"),operationTrial:"fpl-workshop-compare-encryption-time-and-serialized-size-on-the-same-workbench-observe"},
@@ -14562,7 +14593,8 @@ export const newEntrances={
   ]},
  'workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices':{region:'workshop',title:"漏えいの連絡を、監督する機関と影響を受けた人へ届けよう",goal:"報告先、時間の起点、本人に伝える情報を分けて手続きを選びます。",person:'lira',
   endingAlt:"港の私営窓口は、この教材では GDPR の対象です。個人データを含む名簿の漏えいを知り、対象者に重大な害が及ぶおそれが高いと判断されました。",
-  intro:"港の私営窓口は、この教材では GDPR の対象です。個人データを含む名簿の漏えいを知り、対象者に重大な害が及ぶおそれが高いと判断されました。",
+  intro:"港の窓口で、預かっていた名簿が漏れたそうなの。名簿に載っている人がひどく困るかもしれない。誰に知らせるべきか、一緒に考えてくれる？",
+  briefing:"この教材では、港の私営窓口を GDPR の対象とします。窓口は個人データを含む名簿の漏えいを知り、対象者に重大な害が及ぶおそれが高いと判断した、という設定です。",
   lesson:"漏えい通知の方針には、適用される条件、いつ認知したか、誰に何をいつ知らせるかを定めます。未確認の情報と既知の情報を分け、続報と判断の根拠を残します。",
   scenarios:[
    {...scenario("11月16日10時に漏えいを知りました。規則に沿う手続きはどれですか？",breachNotificationPolicy.observe.choices,[breachNotificationPolicy.observe.answer],"この教材で確認した条件"),operationTrial:"fpl-workshop-choose-an-incident-notification-policy-with-separate-authority-and-user-notices-observe"},
@@ -14891,7 +14923,8 @@ export const newEntrances={
   ]},
  'workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy':{region:'workshop',title:"同じ色の計算をまとめて任せる時、移す時間まで比べよう",goal:"CPUとGPUの役割、APIで渡すデータ、処理が終わるまでの時間を比べます。",person:'lira',
   endingAlt:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
-  intro:"工房は小さな画面の色を変えます。たくさんの場所で同じ計算をする仕事をGPUへ渡すと、先にデータを渡し、後で結果を使います。",
+  intro:"小さな画面の色を一度に変えたいの。別の道具にまとめて頼めるけれど、材料を渡して結果を受け取る時間も入れると、いつ早くなるかしら？",
+  briefing:"多数の独立した色の計算をGPUへまとめて渡す場合を調べます。計算時間に加え、データを渡す時間と結果を受け取る時間を含めて比べます。",
   lesson:"GPUは多数の似た処理を並列で行う助けになります。組込み機器で使うときは、領域の構成、処理を提出する方法、完了の確認、転送や開始を含む時間を見ます。",
   scenarios:[
    {...scenario("画面の小さい領域と、大きい領域で同じ処理をします。どの計測を使いますか？",embeddedGpuOffload.observe.choices,[embeddedGpuOffload.observe.answer],"この模型の処理時間"),operationTrial:"fpl-workshop-choose-when-offloading-many-independent-operations-to-a-gpu-is-worth-the-copy-observe"},

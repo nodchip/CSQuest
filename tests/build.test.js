@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {access, readFile} from 'node:fs/promises';
-import {newEntranceIds} from '../src/new-entrances.js';
+import {newEntrances, newEntranceIds} from '../src/new-entrances.js';
 
 test('production separates the adventure entry, lessons, and later views',async()=>{
   execFileSync(process.execPath,['scripts/build.mjs']);
@@ -20,6 +20,12 @@ test('production separates the adventure entry, lessons, and later views',async(
   assert.match(view,/^views\/fourRegion-[A-Z0-9]+\.js$/);
   assert.ok(!app.includes(lesson) && !app.includes(view));
   assert.match(await readFile(`dist/${lesson}`,'utf8'),/お願いを順番にたどって目的地を確かめる/);
+  const expressions=await readFile(`dist/${manifest['workshop-expressions']}`,'utf8');
+  const {intro,briefing}=newEntrances['workshop-expressions'];
+  assert.match(briefing,/JavaScript/);
+  assert.doesNotMatch(intro,/JavaScript|オペランド/);
+  assert.ok(expressions.includes(intro) && expressions.includes(briefing));
+  assert.ok(!app.includes(briefing));
   assert.match(await readFile(`dist/${view}`,'utf8'),/掲示板の相談/);
   await assert.rejects(access('dist/app.js'),{code:'ENOENT'});
   assert.ok((await readFile('dist/src/app.js','utf8')).includes('csquest-workshop-journey-story-v2'));
