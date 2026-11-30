@@ -8627,7 +8627,7 @@ export const newEntrances={
   lesson:"複製不能定理により、任意の未知の量子状態を完全に複製する一つの操作は作れません。量子テレポーテーションは、もつれた対と二つの古典ビットを使います。受け手が古典ビットに合わせて補正すると、最初の量子状態を復元できます。",
   scenarios:[
    {...scenario("0と＋を同じ操作で完全に複製できますか？",restoreLightTwoMarks.copy.choices,[restoreLightTwoMarks.copy.answer],"操作の前後で同じになるべき値を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-copy"},
-   {...scenario("二ビットの記録が届いたら、何をしますか？",restoreLightTwoMarks.correct.choices,[restoreLightTwoMarks.correct.answer],"測った値ごとの補正を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-correct"},
+   {...scenario("０と１の印を二つ書いた知らせが届きました。受け手は灯りに何をしますか？",restoreLightTwoMarks.correct.choices,[restoreLightTwoMarks.correct.answer],"測った値ごとの補正を見ます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-correct"},
    {...scenario("元の状態はどこに残りますか？",restoreLightTwoMarks.deliver.choices,[restoreLightTwoMarks.deliver.answer],"送り手の測定と、受け手の補正を分けます。"),operationTrial:"fpl-workshop-send-two-marks-to-restore-the-light-deliver"},
   ]},
  'workshop-read-the-rule-hidden-in-the-paired-tiles':{region:'workshop',title:"測定の記録から二種類の規則を見つける",resultTitle:"二種類の隠れた規則を読み取れました",goal:"偶奇を返す道具と入力を組にする道具の規則を、それぞれの測定から見つけよう。",person:'lira',
