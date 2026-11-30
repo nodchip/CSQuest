@@ -7637,10 +7637,10 @@ export const newEntrances={
   intro:"山の向こうの職人から、見たことのない符で書いた作業の手順が届きました。工房でその手順を使いながら、隣の職人の台帳を誤って開かないようにします。何を読み替え、何を分けるか考えましょう。",
   lesson:"仮想化は、機械、OSの環境、サービス、通信路などを、利用者に別のものとして見せられます。エミュレーションは別の機械や命令の働きを再現し、隔離は使える資源を制限します。移植できるかは、実行する命令と使える外部の機能に依存します。",
   scenarios:[
-   {...scenario("仮想化するとき、使う人へどんなものを見せることができますか？",workshopRunTheSamePlanWithDifferentToolsTrials.layers.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.layers.answer],"機械、OSの範囲、サービス、通信路を分けて見ます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-layers"},
+   {...scenario("別の作業場を動かすとき、使う人には、元の道具のどんな働きや環境を見せられますか？",workshopRunTheSamePlanWithDifferentToolsTrials.layers.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.layers.answer],"機械、OSの範囲、サービス、通信路を分けて見ます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-layers"},
    {...scenario("違う符を動かしながら、隣の箱には入れないようにするには何が必要ですか？",workshopRunTheSamePlanWithDifferentToolsTrials.independent.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.independent.answer],"符を読み替える場合と、箱を別に守る場合を比べます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-independent"},
    {...scenario("同じWebAssemblyの部品をNode.jsとEdgeで動かすと、どんな結果になりましたか？",workshopRunTheSamePlanWithDifferentToolsTrials.portable.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.portable.answer],"入力と結果を見て、別に必要な機能があるか考えます。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-portable"},
-   {...scenario("違う機械や実行環境へ手順を移す場合、何を確かめますか？",workshopRunTheSamePlanWithDifferentToolsTrials.select.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.select.answer],"命令、ファイルと通信、使う窓口を分けて用意します。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-select"},
+   {...scenario("同じ指示書を別の機械や違う決まりの作業場へ移します。そのまま使えるか、何を確かめますか？",workshopRunTheSamePlanWithDifferentToolsTrials.select.choices,[workshopRunTheSamePlanWithDifferentToolsTrials.select.answer],"命令、ファイルと通信、使う窓口を分けて用意します。"),operationTrial:"fpl-workshop-run-the-same-plan-with-different-tools-select"},
   ]},
  'workshop-measure-what-the-virtual-workroom-adds':{region:'workshop',title:"別の工房として動かしたときに増える時間を測る",goal:"計算、記憶、装置を分け、同じ仕事で増える費用を比べよう。",person:'lira',
   endingAlt:"工房の仲間が作業を終えた品をそろえながら、砂時計で手順ごとにかかる時間を見ている。",
