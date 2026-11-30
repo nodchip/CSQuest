@@ -7883,9 +7883,9 @@ export const newEntrances={
   briefing:"ビット、バイト、レジスタの幅を区別し、同じ数になるように値を受け渡そう。",
   lesson:"ビットが表す値は0と1です。この例の1バイトには8ビットが入ります。ワードには機械や命令セットごとの意味があります。数を別の台に渡す場合は、機械の呼び方に頼らず、何バイトでどの順番かを指定します。",
   scenarios:[
-   {...scenario("32ビットの値を置くには、8ビットの箱がいくつ必要ですか？",bitsToWordWidth.sizes.choices,[bitsToWordWidth.sizes.answer],"一つの箱に入るビット数を調べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-sizes"},
+   {...scenario("０と１の印が32個ある数を、印が８個ずつ入る箱へ置きます。箱はいくつ必要ですか？",bitsToWordWidth.sizes.choices,[bitsToWordWidth.sizes.answer],"一つの箱に入るビット数を調べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-sizes"},
    {...scenario("同じ四つの札が違う整数になるのはなぜですか？",bitsToWordWidth.bytes.choices,[bitsToWordWidth.bytes.answer],"低い番地の札が、数のどの場所に入るかを見ます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-bytes"},
-   {...scenario("64ビットの機械で、数の型の幅をどう調べますか？",bitsToWordWidth.words.choices,[bitsToWordWidth.words.answer],"同じ整数レジスタ幅の二つの設定で、Cのlongの幅を比べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-words"},
+   {...scenario("０と１の印を64個まとめて扱う機械です。数の種類ごとに、実際にはいくつの印を使うか、どう確かめますか？",bitsToWordWidth.words.choices,[bitsToWordWidth.words.answer],"同じ整数レジスタ幅の二つの設定で、Cのlongの幅を比べます。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-words"},
    {...scenario("違う計算台で同じ値を読むため、どんな取り決めが必要ですか？",bitsToWordWidth.exchange.choices,[bitsToWordWidth.exchange.answer],"送り側と受け取り側が同じ規則を使います。"),operationTrial:"fpl-workshop-match-the-bits-to-the-word-width-exchange"},
   ]},
  'workshop-find-the-right-scale-for-the-gauge':{region:'workshop',title:"値を記す目盛りを選び直す",goal:"測った値を丸め、必要な細かさと範囲を両方満たす形式を選ぼう。",person:'lira',
