@@ -22,11 +22,11 @@ async page=>{
    const repairQuest=()=>p.getByRole('button',{name:/返事の違いを調べ直す/});
    const act=async a=>{await p.locator(`[data-http-action="${a}"]`).click();if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error(`horizontal overflow after ${a}`);},seq=async xs=>{for(const a of xs)await act(a);},finish=async()=>{if(!await p.locator('#success-dialog').isVisible())throw Error('success missing');await p.locator('#http-finish').click();await p.locator('#http-back').click();await open();};
    const get=x=>[`path:${x}`,'method:GET','send','check'],request=[...get('river'),...get('hill'),...get('missing')];
-   stage='request';await open();await requestQuest().focus();await p.keyboard.press('Enter');await seq(['path:hill','method:GET','send','path:river','check']);if(!(await p.locator('#http-status').innerText()).includes('目標'))throw Error('wrong response accepted');await p.reload();await p.locator('#continue').click();if(!(await p.locator('body').innerText()).includes('丘の道は通れます'))throw Error('response not restored');await seq(['send','check',...get('hill'),'path:missing','method:GET','send']);if(!(await p.locator('body').innerText()).includes('状態 404'))throw Error('404 not displayed');await act('check');await finish();if(await repairQuest().count())throw Error('advanced opened after one');
+   stage='request';await open();await requestQuest().focus();await p.keyboard.press('Enter');await seq(['path:hill','method:GET','send','path:river','check']);if(!(await p.locator('#http-status').innerText()).includes('目標'))throw Error('wrong response accepted');await p.reload();await p.locator('#continue').click();await p.locator('#http-status').waitFor();if(!(await p.locator('body').innerText()).includes('丘の道は通れます'))throw Error('response not restored');await seq(['send','check',...get('hill'),'path:missing','method:GET','send']);if(!(await p.locator('body').innerText()).includes('状態 404'))throw Error('404 not displayed');await act('check');await finish();if(await repairQuest().count())throw Error('advanced opened after one');
    stage='replay';await requestQuest().click();await p.locator('#http-restart').click();await seq(request);await finish();if(await repairQuest().count())throw Error('replay opened advanced');
    stage='compare';await compareQuest().click();await seq(['path:river','method:HEAD','send','check']);if(!(await p.locator('#http-status').innerText()).includes('両方'))throw Error('premature comparison accepted');await seq(['method:GET','send']);if(!(await p.locator('body').innerText()).includes('本文：送られていない'))throw Error('HEAD body absent not shown');await seq(['check','path:hill','method:GET','send','method:HEAD','send','check']);
    stage='uri';const heading=p.locator('#http-uri-heading');
-   if(!(await heading.innerText()).includes('ホストの名前'))throw Error('URI practice did not open');
+   if(!(await heading.innerText()).includes('地図を預かる書庫の名前'))throw Error('URI practice did not open');
    const resume=async()=>{await p.reload();await p.locator('#continue').click();};
    if(width===1200){
     await p.evaluate(()=>{
@@ -34,14 +34,14 @@ async page=>{
      saved.completed.push('tower-http-compare');localStorage.setItem(key,JSON.stringify(saved));
     });
     await resume();
-    if(!(await heading.innerText()).includes('ホストの名前'))throw Error('legacy comparison did not reopen in URI practice');
+    if(!(await heading.innerText()).includes('地図を預かる書庫の名前'))throw Error('legacy comparison did not reopen in URI practice');
    }
    await act('uri:scheme');
    if(!(await p.locator('#http-status').innerText()).includes('library.example'))throw Error('DNS host hint missing');
    await p.locator('[data-http-action="uri:host"]').focus();await p.keyboard.press('Space');
    if(await p.evaluate(()=>document.activeElement.id)!=='http-uri-heading')throw Error('next URI heading lost focus');
    await act('uri:reuse');await resume();
-   if(!(await heading.innerText()).includes('相対参照'))throw Error('URI progress not restored');
+   if(!(await heading.innerText()).includes('今いる頁から地図の場所をたどる'))throw Error('URI progress not restored');
    await act('uri:resolved');await act('uri:fragment');
    if(!(await p.locator('#http-status').innerText()).includes('要求行から外します'))throw Error('request target hint missing');
    await seq(['uri:target','uri:browser']);
