@@ -7435,7 +7435,7 @@ export const newEntrances={
   lesson:"書込み時の複製は、ページの保護を使って、変更する必要がある時点で記憶を分けます。仮想機械では、ゲスト内の番地を変換し、さらにゲストの物理番地を実機の記憶に結びつけます。CPUの支援や大きいページによって、変換を何度も求める費用を減らせる場合があります。",
   scenarios:[
    {...scenario("二人で読むページを片方が書き換えるとき、いつ新しい枠を用意しますか？",workshopCopyAPageOnlyWhenItChangesTrials.copy.choices,[workshopCopyAPageOnlyWhenItChangesTrials.copy.answer],"読むだけのページと、変更が必要なページを分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-copy"},
-   {...scenario("複製する表示を変更すると、元のファイルの値も変わりますか？",workshopCopyAPageOnlyWhenItChangesTrials.mapping.choices,[workshopCopyAPageOnlyWhenItChangesTrials.mapping.answer],"Windowsで同じファイルを開いた二つの表示の結果を見ます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-mapping"},
+   {...scenario("自分だけが使う台帳の写しを書き換えたとき、もとの帳面の値も変わりますか？",workshopCopyAPageOnlyWhenItChangesTrials.mapping.choices,[workshopCopyAPageOnlyWhenItChangesTrials.mapping.answer],"Windowsで同じファイルを開いた二つの表示の結果を見ます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-mapping"},
    {...scenario("仮想機械の中で使う番地は、実機でどこに届きますか？",workshopCopyAPageOnlyWhenItChangesTrials.nested.choices,[workshopCopyAPageOnlyWhenItChangesTrials.nested.answer],"ゲストの中の対応を調べる表と、実機の枠へ変える表を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-nested"},
    {...scenario("同じ記憶を使う仕事で複製や変換を減らすには、どんな条件を見ますか？",workshopCopyAPageOnlyWhenItChangesTrials.trade.choices,[workshopCopyAPageOnlyWhenItChangesTrials.trade.answer],"読む場合、書く場合、広い領域を変換する場合を分けます。"),operationTrial:"fpl-workshop-copy-a-page-only-when-it-changes-trade"},
   ]},
