@@ -5363,7 +5363,7 @@ export const newEntrances={
   ]},
  'workshop-parser-directions':{region:'workshop',title:'二台の読み取り機で同じ巻物を読む',goal:'次の札を一つ読み、根から広げる方法と、読んだ部品から根を作る方法を比べよう。',person:'lira',
   endingAlt:'工房の机でリラと旅人が、同じ括弧の巻物を二台の木製の解析機に通し、札の山を比べる。',
-  intro:'リラが同じ文法を二台の読み取り機に渡しました。使う規則は S → ( S )、S → a、S → 空です。次に見える札と札の山を手がかりに、二台がどの順で木を組み立てるかを確かめましょう。',
+  intro:"リラは二台の読み取り機に同じ決まりを渡しました。S は ( S ) にも a にも、中身のない並びにも置き換えられます。目の前の印と札の山を手がかりに、二台がどの順で枝を組むか確かめましょう。",
   lesson:'トップダウンのLLは、まだ読んでいない部分の規則を先に選びます。山の先頭にある記号と次の札から、先読み表を引きます。ボトムアップのLRは、読んだ札を山に移し、規則の右辺がそろったときに左辺へ還元します。状態と次の札が、還元できる時点を決めます。',
   scenarios:[
    {...scenario('読み取り機の山の先頭が S です。次の札が (、a、)、巻物の末尾のとき、それぞれどう展開しますか？',workshopParserDirectionsTrials.table.choices,[workshopParserDirectionsTrials.table.answer],'次に読める最初の札を確かめます。S を空にできるかは、その直後に何が来られるかで決まります。'),operationTrial:'fpl-workshop-parser-directions-table'},
