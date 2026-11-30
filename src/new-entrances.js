@@ -7749,7 +7749,7 @@ export const newEntrances={
   lesson:"公開されたカーネルのソースは、開発者以外も調べ、修正を検証する機会を増やします。その機会が実際の修正につながるには、報告、検査、配布、使用する機械での適用と確認が必要です。",
   scenarios:[
    {...scenario("公開されたソースと修正から、何を調べられますか？",workshopCheckThePublicRepairNoticeTrials.visible.choices,[workshopCheckThePublicRepairNoticeTrials.visible.answer],"誰が調べられるかと、修理がすでに届いたかを分けます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-visible"},
-   {...scenario("工房で使うカーネルに関係する修正は、どんな情報で確認しますか？",workshopCheckThePublicRepairNoticeTrials.evidence.choices,[workshopCheckThePublicRepairNoticeTrials.evidence.answer],"配布元の知らせと、実際に動く版を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-evidence"},
+   {...scenario("工房の作業台を支える土台に修理が出たそうです。修理が自分たちの道具に関係するか、何を確かめますか？",workshopCheckThePublicRepairNoticeTrials.evidence.choices,[workshopCheckThePublicRepairNoticeTrials.evidence.answer],"配布元の知らせと、実際に動く版を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-evidence"},
    {...scenario("まだ知られていない問題かもしれないときは、誰に伝えますか？",workshopCheckThePublicRepairNoticeTrials.response.choices,[workshopCheckThePublicRepairNoticeTrials.response.answer],"公開されている情報と、担当する窓口を調べます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-response"},
    {...scenario("公開されていることの長所と、続けるために要る仕事は何ですか？",workshopCheckThePublicRepairNoticeTrials.balance.choices,[workshopCheckThePublicRepairNoticeTrials.balance.answer],"調べる人、確認、使う人への配布を見ます。"),operationTrial:"fpl-workshop-check-the-public-repair-notice-balance"},
   ]},
