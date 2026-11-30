@@ -8544,7 +8544,7 @@ export const newEntrances={
    {...scenario("集計の後、外で使う係へ何を渡しますか？",parcelAtGuardedBench.out.choices,[parcelAtGuardedBench.out.answer],"目的に必要な値と、外で使う許可がある値を比べます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-out"},
    {...scenario("容器と小さな保護区画を使う時、どんな点検を残しますか？",parcelAtGuardedBench.scope.choices,[parcelAtGuardedBench.scope.answer],"どこが守られるかと、そこを通る値を見ます。"),operationTrial:"fpl-workshop-open-only-the-right-parcel-at-the-guarded-bench-scope"},
   ]},
- 'workshop-add-the-records-without-opening-their-seals':{region:'workshop',title:"封を開けずに記録の合計を求める",resultTitle:"封を開けずに集めた答えが届きました",goal:"暗号化された二つの記録を使って合計を作り、復号できる人と出す情報を選ぼう。",person:'lira',
+ 'workshop-add-the-records-without-opening-their-seals':{region:'workshop',title:"封を開けずに記録の合計を求める",resultTitle:"封を開けずに集めた答えが届きました",goal:"二通の封を開けずに合計を作り、誰が結果を読めるか、どこまで知らせるかを選ぶ",person:'lira',
   endingAlt:"工房の三人が封印を開けずに二つの記録箱を集め、合計の箱だけを復号の鍵を持つ係に渡している。",
   intro:"二つの工房では、自分の帳面を見せず、合計だけを知りたいそうです。帳面を閉じたまま計算を頼み、答えを読める係を決めましょう。",
   lesson:"準同型暗号では、暗号文を使って計算し、復号すると元の値を計算した答えを得られます。使える演算と、正しく計算できる値の範囲や回数は方式や設定に左右されます。暗号文の容量や計算費用に加え、答えを誰にどこまで見せるかも考えます。",
