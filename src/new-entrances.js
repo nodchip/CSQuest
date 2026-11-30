@@ -5484,7 +5484,7 @@ export const newEntrances={
   intro:'工房では、油が足りたら灯りをつけ、足りなければ待機を知らせます。別の職人も同じ巻物を守れるように、どの条件で計算するか、何が起きるか、受け取る人から違いが見えるかを示してください。',
   lesson:'意味論は、巻物が何をするかを定めます。操作的意味論は途中の手順を追い、表示的意味論は入力と結果の数学的な対応を表します。公理的意味論は前後の条件を結びます。外から見える振る舞いを比べるときは、最後の数だけでなく、何がどの順で見えたかを確かめます。',
   scenarios:[
-   {...sequence('if (oil >= 2) のあとに二つの枝が続きます。具体構文の括弧や区切りを読んで、実行に使う抽象構文木の部品を順に組みましょう。',workshopLanternMeaningsTrials.trees.choices,workshopLanternMeaningsTrials.trees.answer,'選択の根に、条件、条件が真の枝、条件が偽の枝をつなぎます。'),operationTrial:'fpl-workshop-lantern-meanings-trees'},
+   {...sequence("指示書の if (oil >= 2) のあとに、二つの枝が続きます。括弧や区切りから読み取った、道具が動くのに必要な枝や札を、順に組みましょう。",workshopLanternMeaningsTrials.trees.choices,workshopLanternMeaningsTrials.trees.answer,'選択の根に、条件、条件が真の枝、条件が偽の枝をつなぎます。'),operationTrial:'fpl-workshop-lantern-meanings-trees'},
    {...scenario('油が2なら、条件、油の書き換え、知らせはどの順で起きますか。1から始める例と比べましょう。',workshopLanternMeaningsTrials.steps.choices,[workshopLanternMeaningsTrials.steps.answer],'最初に比較の結果を出し、その結果で読む枝が決まります。'),operationTrial:'fpl-workshop-lantern-meanings-steps'},
    {...scenario('途中の操作を一つずつ記録せず、始めに入れた油から巻物全体が表す結果を求めます。どう表せますか？',workshopLanternMeaningsTrials.mapping.choices,[workshopLanternMeaningsTrials.mapping.answer],'入力が同じとき最終的な数と知らせが一つ決まるかを考えます。'),operationTrial:'fpl-workshop-lantern-meanings-mapping'},
    {...scenario('油を0以上に保つ約束と、油が足りる場合に残る量の約束を示したいです。どんな初めの条件で何を保証できますか？',workshopLanternMeaningsTrials.conditions.choices,[workshopLanternMeaningsTrials.conditions.answer],'各枝で油が減るか、変わらないかを別々に考えます。'),operationTrial:'fpl-workshop-lantern-meanings-conditions'},
