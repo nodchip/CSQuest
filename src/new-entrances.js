@@ -5165,7 +5165,7 @@ export const newEntrances={
   lesson:'配列型は値と位置の対応を保ち、複数の次元で範囲を切り出せます。配列データベースでは範囲に合わせた区画から読み出す設計もあります。可変長のリストは値を一列にして境界で分け、有効性の印で空と欠測を区別できます。同じ値が多いときは辞書と番号で保存する方法があります。',
   scenarios:[
    {...scenario('1日目の行1〜2・列2〜3は、上が4と6、下が欠測と5です。取り出した値とその形はどうなりますか？',valleyArrayAndListsTrials.crop.choices,[valleyArrayAndListsTrials.crop.answer],'元の行と列の対応を保ち、分かる値と欠測を分けます。'),operationTrial:'dm-valley-array-and-lists-crop'},
-   {...scenario('広い観測地図でも一部の矩形を読みたいとき、配列のできることと保存の工夫は何ですか？',valleyArrayAndListsTrials.shape.choices,[valleyArrayAndListsTrials.shape.answer],'どの区画が行と列の範囲に重なるか考えます。'),operationTrial:'dm-valley-array-and-lists-shape'},
+   {...scenario("広い観測地図のうち、四角く囲んだ場所だけを開きたいそうです。札を縦横に並べたとき、一部を読むにはどんな置き方が役立ちますか？",valleyArrayAndListsTrials.shape.choices,[valleyArrayAndListsTrials.shape.answer],'どの区画が行と列の範囲に重なるか考えます。'),operationTrial:'dm-valley-array-and-lists-shape'},
    {...scenario('赤・青、空、記録なし、緑の四つを一列にします。二番目と三番目を分けて戻すには何が必要ですか？',valleyArrayAndListsTrials.nulls.choices,[valleyArrayAndListsTrials.nulls.answer],'二番目も三番目も値の数は0です。有効かどうかを別に残せます。'),operationTrial:'dm-valley-array-and-lists-nulls'},
    {...scenario('赤が0、青が1の辞書で色の列を保存しました。辞書の順を逆にするときに、何を更新しますか？',valleyArrayAndListsTrials.codes.choices,[valleyArrayAndListsTrials.codes.answer],'番号と色を対応させます。リストの区切りを表す記録も確認します。'),operationTrial:'dm-valley-array-and-lists-codes'},
   ]},
