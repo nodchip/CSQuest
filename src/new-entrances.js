@@ -5972,9 +5972,9 @@ export const newEntrances={
   lesson:'JavaScript の Promise は将来の結果を表します。await すると非同期関数の続きが待ち、値が決まればその値を使い、拒否なら例外を扱います。Python の concurrent.futures.Future も作業の結果を表しますが、result() は未完了なら呼んだスレッドを待たせます。どこで待つかを使う機能ごとに確かめます。',
   scenarios:[
    {...scenario('作業を呼んだら終わるまで待つ手順と、まだ結果が決まっていないものを受け取る手順を比べます。別の仕事はいつ進められますか？',workshopWaitingResultsTrials.timing.choices,[workshopWaitingResultsTrials.timing.answer],'何を受け取った時点で、次の指示を出せるか考えます。'),operationTrial:'fpl-workshop-waiting-results-timing'},
-   {...scenario('JavaScript で await に到着し、別の仕事のあとで resolve(3) を呼びます。どこで続きが実行されますか？',workshopWaitingResultsTrials.await.choices,[workshopWaitingResultsTrials.await.answer],'resolve を呼ぶ処理と、再開する処理の順番を追います。'),operationTrial:'fpl-workshop-waiting-results-await'},
+   {...scenario("指示書は await の所でいったん待ち、別の作業のあとで resolve(3) を呼びます。待っていた指示書の続きは、いつ、どこで動きますか？",workshopWaitingResultsTrials.await.choices,[workshopWaitingResultsTrials.await.answer],'resolve を呼ぶ処理と、再開する処理の順番を追います。'),operationTrial:'fpl-workshop-waiting-results-await'},
    {...scenario('まだ何も決まっていない場合、3が届いた場合、エラーが届いた場合は、待っている処理に何が伝わりますか？',workshopWaitingResultsTrials.states.choices,[workshopWaitingResultsTrials.states.answer],'結果の値、理由、未確定を区別します。'),operationTrial:'fpl-workshop-waiting-results-states'},
-   {...scenario('Python で別のスレッドに仕事を頼み、Future の result() を使います。仕事が終わる前と後の動作を比べます。',workshopWaitingResultsTrials.futures.choices,[workshopWaitingResultsTrials.futures.answer],'結果を求める関数が、呼んだ側のスレッドを待たせるかに注意します。'),operationTrial:'fpl-workshop-waiting-results-futures'},
+   {...scenario("別の係へ仕事を頼み、受け取った控えの result() で答えを取り寄せます。仕事が済む前と済んだあとで、頼んだ側はどう動きますか？",workshopWaitingResultsTrials.futures.choices,[workshopWaitingResultsTrials.futures.answer],'結果を求める関数が、呼んだ側のスレッドを待たせるかに注意します。'),operationTrial:'fpl-workshop-waiting-results-futures'},
   ]},
  'workshop-confirmed-parcels':{region:'workshop',title:'返信が届かなくても荷物は一度だけ予約する',goal:'受信箱で伝言を受け、同じ依頼には同じ返信を返そう。',person:'lira',
   endingAlt:'橋の受付で旅人とリラが同じ封印の二通を照合し、一つの荷物だけ取り置く。',
