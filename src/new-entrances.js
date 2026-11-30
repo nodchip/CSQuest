@@ -8694,7 +8694,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("計算中の補正に測定結果を使うため、どんな制御を選びますか？",twoChecksCorrectLight.control.choices,[twoChecksCorrectLight.control.answer],"測定、判断、操作までの時間を足します。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-control"},
    {...scenario("読取りの二方向の誤差から、元の分布をどう推定しますか？",twoChecksCorrectLight.mitigate.choices,[twoChecksCorrectLight.mitigate.answer],"55%のうち0から来た分も含めて見ます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-mitigate"},
-   {...scenario("補助の二ビットから、どんな誤りを訂正できますか？",twoChecksCorrectLight.correct.choices,[twoChecksCorrectLight.correct.answer],"一つの反転と、同じ印が出る二つの反転を比べます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-correct"},
+   {...scenario("調べるために添えた二つの印が返りました。照らし合わせると、どんな間違いを直せますか？",twoChecksCorrectLight.correct.choices,[twoChecksCorrectLight.correct.answer],"一つの反転と、同じ印が出る二つの反転を比べます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-correct"},
    {...scenario("今より長い計算では、どんな保護が必要ですか？",twoChecksCorrectLight.length.choices,[twoChecksCorrectLight.length.answer],"分布の推定と、途中の誤りを直すことを分けます。"),operationTrial:"fpl-workshop-read-the-two-checks-before-correcting-the-light-length"},
   ]},
  'workshop-choose-the-new-seal-for-each-message':{region:'workshop',title:"用途に合う新しい封印を選ぶ",resultTitle:"用途に合う封印で記録を運べました",goal:"鍵の準備と署名を分けて確認し、新しい暗号へ移る順を選ぼう。",person:'lira',
