@@ -3744,10 +3744,10 @@ export const newEntrances={
  'observatory-forecast-tools':{region:'observatory',title:'確率を使って塔の組を選ぶ',goal:'記録から確率の模型を作り、札で塔を分ける手順を確かめる',person:'sena',
   endingAlt:'セナと仲間が観測所で、色の異なる旗を四つの塔の模型に立てる',
   intro:'山の知らせをもっと早く書いて、記録を片づけたいんだ。確率でどのくらい見通しが立つかを調べたら、札を使って四つの塔の組み分けも決めてみよう。',
-  lesson:'確率は模型の仮定から結果の見込みを計算します。統計は観測した記録から割合や模型を確かめます。乱択アルゴリズムでは偶然を利用して候補を選び、候補ごとの結果を調べます。平均が分かっていても一回の結果は変わります。',
+  lesson:"確率は模型の仮定から結果の見込みを計算します。統計は観測した記録から割合や模型を確かめます。乱択アルゴリズムでは偶然を利用して候補を選び、候補ごとの結果を調べます。平均が分かっていても一回の結果は変わります。ハッシュ関数で名前を箱へ割り振る模型では、違う名前が同じ箱へ入ることを衝突と呼びます。少なくとも一度衝突する確率は、すべて異なる箱に入る確率を１から引いて求められます。",
   scenarios:[
    {...scenario('過去の知らせでは「晴れ」の次に「朝」が６回、「午後」が４回でした。この記録から割合を推定し、次に書く言葉の候補を確率で示します。二つの手順はどう違いますか？',forecastToolTrials.prediction.choices,[forecastToolTrials.prediction.answer],'実際の記録から模型を作る手順と、模型を使って結果を予測する手順を考えます。'),operationTrial:'msf-tools-prediction'},
-   {...scenario('異なる名前の観測帳三冊を使います。名前をハッシュ関数で箱の番号に変え、八つの箱に振り分けます。模型では三冊が入る箱は独立で、どの箱も同じ確率と仮定します。少なくとも二冊が同じ箱に入る確率を、どのように求めますか？',forecastToolTrials.collision.choices,[forecastToolTrials.collision.answer],'三冊がすべて違う箱に入る確率を求め、その反対の事象を考えます。'),operationTrial:'msf-tools-collision'},
+   {...scenario("名前の異なる観測帳三冊を、名前から決まる番号で八つの箱に振り分けます。この模型では、それぞれの帳面がどの箱に入るかはほかの帳面に左右されず、どの箱にも同じ確率で入ります。二冊以上が同じ箱に入る確率をどう求めますか？",forecastToolTrials.collision.choices,[forecastToolTrials.collision.answer],'三冊がすべて違う箱に入る確率を求め、その反対の事象を考えます。'),operationTrial:'msf-tools-collision'},
    {...scenario('実際の仕分け器で調べると、番号の付け方によってはすべての帳面を箱１へ入れることがあります。この装置に、八つの箱へ均等に入る模型をそのまま使えますか？',forecastToolTrials.model.choices,[forecastToolTrials.model.answer],'模型が使う仮定と、調べた仕分け器の振り分け方を照らし合わせます。'),operationTrial:'msf-tools-model'},
    {...scenario('四つの塔 A、B、C、D を赤と青に分けます。橋は A–B、B–C、C–A、C–D。色が異なる塔を結ぶ橋を３本にできる組はどれですか？',forecastToolTrials.assignment.choices,[forecastToolTrials.assignment.answer],'各橋で、両端が別の色になっているかを一本ずつ調べます。'),operationTrial:'msf-tools-assignment'},
    {...scenario('四つの塔それぞれについて、独立に同じ確率で赤か青を選びます。異なる色の塔を結ぶ橋は平均で何本になりますか？',forecastToolTrials.expectation.choices,[forecastToolTrials.expectation.answer],'一つの橋の両端が赤青または青赤になる確率を求め、四本分の期待値を足します。'),operationTrial:'msf-tools-expectation'},
