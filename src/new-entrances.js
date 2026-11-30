@@ -7760,7 +7760,7 @@ export const newEntrances={
   lesson:"Linuxでは初期のソースが公開され、配布の条件を見直した歴史があります。カーネルを利用する配布元は、構成や更新をそれぞれ管理します。LinuxをホストOSとして使う場合と、ゲストOSとして動かす場合には、異なる更新と確認が必要です。",
   scenarios:[
    {...scenario("GNU計画の告知、Linuxの初期の公開、配布条件の見直しは、どの順に起きましたか？",workshopMaintainTheHostAndEachGuestTrials.timeline.choices,[workshopMaintainTheHostAndEachGuestTrials.timeline.answer],"公開された資料が、それぞれ何を述べているかを見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-timeline"},
-   {...scenario("公開したカーネルを複数の配布元が使うと、何ができますか？",workshopMaintainTheHostAndEachGuestTrials.distribution.choices,[workshopMaintainTheHostAndEachGuestTrials.distribution.answer],"変更を検査できることと、使用する版を管理することを分けます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-distribution"},
+   {...scenario("同じ土台の指示書が公開され、数か所の配り手がそれを使います。配り手は、それぞれどんな仕事ができますか？",workshopMaintainTheHostAndEachGuestTrials.distribution.choices,[workshopMaintainTheHostAndEachGuestTrials.distribution.answer],"変更を検査できることと、使用する版を管理することを分けます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-distribution"},
    {...scenario("Linuxをホストに使うとき、どんな仕事を受け持ちますか？",workshopMaintainTheHostAndEachGuestTrials.host.choices,[workshopMaintainTheHostAndEachGuestTrials.host.answer],"実機の資源と、ゲストが動く条件を確認します。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-host"},
    {...scenario("Linuxのゲストを更新すると、どこで変化を確かめますか？",workshopMaintainTheHostAndEachGuestTrials.guest.choices,[workshopMaintainTheHostAndEachGuestTrials.guest.answer],"ゲストの版、実際の仕事、ホストの版を別々に見ます。"),operationTrial:"fpl-workshop-maintain-the-host-and-each-guest-guest"},
   ]},
