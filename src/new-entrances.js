@@ -7102,7 +7102,7 @@ export const newEntrances={
   intro:"同じ工房が、庭を動かす小さな装置、記録を渡す受付、音を出す道具を作ります。起動の前は使う部品を確かめます。動き始めた後は、用途ごとに必要な機能と、どの装置にも使える頼み方を分けてください。",
   lesson:"OSと周りの仕組みには、組込み制御、ファイルやWebのサービス、音声や映像、起動の機能があります。共通の窓口を使うと道具を扱いやすく、完了の通知は待つ間に他の仕事を進める助けになります。同じ窓口を保つと、新しい装置へ対応を広げられます。",
   scenarios:[
-   {...scenario("庭の制御、ファイルやWebの受付、再生する道具に何が要りますか？",workshopTheSameSystemInDifferentPlacesTrials.specialized.choices,[workshopTheSameSystemInDifferentPlacesTrials.specialized.answer],"仕事の時間と、装置や通信に求めることを分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-specialized"},
+   {...scenario("庭の装置を動かす道具、帳面を預かって外からの問い合わせに答える道具、音や絵を再生する道具には、どんな働きが必要ですか？",workshopTheSameSystemInDifferentPlacesTrials.specialized.choices,[workshopTheSameSystemInDifferentPlacesTrials.specialized.answer],"仕事の時間と、装置や通信に求めることを分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-specialized"},
    {...scenario("工房の装置が起動する前に、どの部品をどんな順で確かめますか？",workshopTheSameSystemInDifferentPlacesTrials.startup.choices,[workshopTheSameSystemInDifferentPlacesTrials.startup.answer],"先に使う仕組みは、信頼できない部品に頼らないようにします。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-startup"},
    {...scenario("三刻かかる装置を待つ間に、ほかの仕事を進めるには？",workshopTheSameSystemInDifferentPlacesTrials.efficiency.choices,[workshopTheSameSystemInDifferentPlacesTrials.efficiency.answer],"いつ終わったかを知らせる仕組みと、進む作業を見ます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-efficiency"},
    {...scenario("新しい装置Bに替えても、古い道具が同じ方法で点灯を頼むには？",workshopTheSameSystemInDifferentPlacesTrials.devices.choices,[workshopTheSameSystemInDifferentPlacesTrials.devices.answer],"使う人との約束と、装置に合わせる仕事を分けます。"),operationTrial:"fpl-workshop-the-same-system-in-different-places-devices"},
