@@ -3900,8 +3900,8 @@ export const newEntrances={
   intro:'つまみを動かして、レンズのずれが一番小さくなる位置を探そう。支えの腕の長さを合わせる必要があるときは、動かし方も変わるよ。',
   lesson:'最適化では、近くで最良の点と全体で最良の点を区別します。勾配降下は負の勾配に沿って進み、刻み幅で結果が変わります。制約がある場合は許された向きと境界を調べ、等式制約の内部候補を未定乗数法で求めます。',
   scenarios:[
-   {...scenario('二つのつまみの誤差を J(x,y)=(x−4)² + 2(y−2)² で表します。二つの調整点を結ぶ線に沿って部品を動かしたとき、凸関数なら途中の誤差にはどんな性質がありますか？',lensBalanceTrials.convex.choices,[lensBalanceTrials.convex.answer],'両端の誤差の値を直線で結び、途中で実際に取る値と比べます。'),operationTrial:'msf-lens-balance-convex'},
-   {...scenario('別の調整台の高さを横に切ると、g(x)=x⁴/4 − x³/3 − x² です。導関数が０になる x=−1、0、2 で、近くの最小点と全体の最小点を見分けます。どの結果になりますか？',lensBalanceTrials.minima.choices,[lensBalanceTrials.minima.answer],'三つの点の前後で、導関数の符号がどう変わるかを見ます。谷の深さも比較します。'),operationTrial:'msf-lens-balance-minima'},
+   {...scenario("二つのつまみのずれを J(x,y)=(x−4)² + 2(y−2)² で表します。谷のような形になるこの模型で、二つの調整点を直線で結んだ途中のずれには、どんな決まりがありますか？",lensBalanceTrials.convex.choices,[lensBalanceTrials.convex.answer],'両端の誤差の値を直線で結び、途中で実際に取る値と比べます。'),operationTrial:'msf-lens-balance-convex'},
+   {...scenario("別の調整台の高さは g(x)=x⁴/4 − x³/3 − x² です。傾きが０になる x=−1、0、2 を調べ、近くだけ見れば最低の場所と、全体で最低の場所を見分けましょう。",lensBalanceTrials.minima.choices,[lensBalanceTrials.minima.answer],'三つの点の前後で、導関数の符号がどう変わるかを見ます。谷の深さも比較します。'),operationTrial:'msf-lens-balance-minima'},
    {...scenario('再び凸な調整台で、出発点 (0,0) から誤差を小さくします。勾配で次の位置を決め、刻み幅 1/4 と 3/4 を比べると、どうなりますか？',lensBalanceTrials.descent.choices,[lensBalanceTrials.descent.answer],'負の勾配を足すと低い方へ向きます。次の位置が谷をどれだけ飛び越すかも調べます。'),operationTrial:'msf-lens-balance-descent'},
    {...scenario('次は二つの腕の長さ x、y を合わせて６にし、どちらも０以上に保ちます。費用は K=x²+2y² です。途中の位置で費用が最小なら、どの方向の微分が０になりますか？',lensBalanceTrials.feasible.choices,[lensBalanceTrials.feasible.answer],'x を少し増やしたとき、合計を保つには y をどう動かすか考えます。'),operationTrial:'msf-lens-balance-feasible'},
    {...scenario('同じ費用で、x+y=6、x と y は０以上です。未定乗数 λ を使うと候補はどこになりますか。端点とも比べてみましょう。',lensBalanceTrials.lagrange.choices,[lensBalanceTrials.lagrange.answer],'費用の勾配を、合計が一定の線に垂直な (1,1) の倍数にします。'),operationTrial:'msf-lens-balance-lagrange'},
