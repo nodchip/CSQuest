@@ -10010,11 +10010,11 @@ export const newEntrances={
   ]},
  'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に束縛された名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
   endingAlt:"製本工房で職人が、ひもで結ぶ印と外から持ち込む札を分けて作業しています。",
-  intro:"書庫では引数に札を入れて動く規則を記録します。同じ名前で別の札を指すことがあり、引数を入れる場所を慎重に選びます。",
+  intro:"書庫では、値を一つ渡すと動く決まりを記録します。同じ名前が別の札を指すことがあるので、渡した値を入れる場所を確かめましょう。",
   lesson:"ラムダ計算では引数を代入する β 簡約で計算を進めます。束縛変数を新しい名前へ変える α 変換を使うと、代入で自由な名前が束縛されるのを防げます。",
   scenarios:[
    {...scenario("外から来る y が自由なままになる操作は何ですか？",captureAvoidingSelectorCases.capture.choices,[captureAvoidingSelectorCases.capture.answer],"式 (λx. λy. x) y で、自由な y を保つ"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-capture"},
-   {...scenario("同じ名前の引数を入れる場所はどう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"引数を、結び付いた場所だけに代入する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
+   {...scenario("別の札を入れて試すとき、同じ名前がいくつかあります。どこに札を入れるか、どう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"引数を、結び付いた場所だけに代入する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
    {...scenario("二つの適用を一つずつ進めたあと、どの札が残りますか？",captureAvoidingSelectorCases.choose.choices,[captureAvoidingSelectorCases.choose.answer],"二つから最初を選ぶ規則を、二回適用する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-choose"},
   ]},
  'workshop-step-through-the-counting-stones-until-a-rule-returns':{region:'workshop',title:"数え石で加算と条件に合う番号の探索を試す",resultTitle:"数を作る規則と、値が返らない探索を区別できました",goal:"小さな規則で加算を作り、最初に0になる番号を探す手順と比べましょう。",person:'lira',
