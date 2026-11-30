@@ -7303,7 +7303,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("台帳を待っている作業が、知らせを受けた後にどの状態へ移りますか？",workshopWaitForTheApprenticeToFinishTrials.life.choices,[workshopWaitForTheApprenticeToFinishTrials.life.answer],"実行可能になった時間と、実際に始まった時間を分けます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-life"},
    {...scenario("作業がいったん止まっても続けられるように、何を持たせますか？",workshopWaitForTheApprenticeToFinishTrials.structure.choices,[workshopWaitForTheApprenticeToFinishTrials.structure.answer],"作業ごとの記録と、プロセス全体の資源を分けます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-structure"},
-   {...scenario("Pythonで終了を短い時間だけ待つと、作業は終わっていますか？",workshopWaitForTheApprenticeToFinishTrials.actual.choices,[workshopWaitForTheApprenticeToFinishTrials.actual.answer],"期限で先に戻った例と、結果が出た後の例を見ます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-actual"},
+   {...scenario("仕事が終わるのを短い時間だけ待つ札を使いました。時間が来たとき、頼んだ仕事は終わったと言えますか？",workshopWaitForTheApprenticeToFinishTrials.actual.choices,[workshopWaitForTheApprenticeToFinishTrials.actual.answer],"期限で先に戻った例と、結果が出た後の例を見ます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-actual"},
    {...scenario("いつ結果を待ち、いつ終了時に資源を回収する指定を使いますか？",workshopWaitForTheApprenticeToFinishTrials.join.choices,[workshopWaitForTheApprenticeToFinishTrials.join.answer],"POSIXで結果が要る場合と、終わりを待つ必要がない場合を比べます。"),operationTrial:"fpl-workshop-wait-for-the-apprentice-to-finish-join"},
   ]},
  'workshop-lend-the-tools-in-a-safe-order':{region:'workshop',title:"みんなが仕事を終えられるように、工具を貸す",goal:"みんなが互いを待って止まらないように、工具を貸す順番を決める",person:'lira',
