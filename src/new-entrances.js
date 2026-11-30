@@ -14459,7 +14459,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("選んだ一つの品を受け取り、受け渡す人にどれか知られない方法と、元の記録を渡さず合計だけ得る方法はどれですか？",privateComputationAndSharing.observe.choices,[privateComputationAndSharing.observe.answer],"伝えるものを限る二つの目的"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-observe"},
    {...scenario("法11で作った札 (1,7) と (2,10) から、元の数を選びます。二つの値の差は３です。",privateComputationAndSharing.review.choices,[privateComputationAndSharing.review.answer],"二枚から切片を求める"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-review"},
-   {...scenario("ハッシュの値や、一枚だけの札から何を言えますか？",privateComputationAndSharing.apply.choices,[privateComputationAndSharing.apply.answer],"照合と復元の違い"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-apply"},
+   {...scenario("照らし合わせ用の短い印を見たときと、分けて渡した札を一枚だけ見たときでは、それぞれどこまで分かりますか？",privateComputationAndSharing.apply.choices,[privateComputationAndSharing.apply.answer],"照合と復元の違い"),operationTrial:"fpl-workshop-choose-private-computation-tools-and-reconstruct-a-toy-secret-from-two-shares-apply"},
   ]},
  'workshop-evaluate-cryptographic-failure-records-and-hold-unverified-results':{region:'workshop',title:"封印から出た結果を、外から見える情報や部品の異常と合わせて確かめよう",goal:"暗号の計算だけでなく、ログに残る外からの観測と異常時の扱いを調べます。",person:'lira',
   endingAlt:"工房では署名の履歴、短い目印の重なり、故障した時の記録を比べます。検査に通らない結果は渡さず、何を根拠に信用できるかを考えます。",
