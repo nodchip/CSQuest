@@ -11,7 +11,7 @@ async page=>{
    const choice=index=>p.locator(`[data-new-choice="${index}"]`);
    const choose=async indices=>{for(const index of indices)await choice(index).click();};
    const check=()=>click('#new-check');
-   const quest=p.getByRole('button',{name:/給油の計算を関数にまとめる/});
+   const quest=p.getByRole('button',{name:/給油に足りない本数を数える道具を作る/});
    const report=p.locator('#workshop-function-trial-results');
    const open=async()=>{
     await click('#workshop-open-quests');
