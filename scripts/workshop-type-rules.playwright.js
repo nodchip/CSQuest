@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/小さな規則で式の型を組み立てる/});
+   const quest=p.getByRole('button',{name:/つないだ指示に合う値の種類を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
