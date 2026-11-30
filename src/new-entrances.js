@@ -6899,7 +6899,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("待っていた長さと、装置が実際に仕事をしていた場所を、どうやって調べますか？",workshopListenForTheBusyStepTrials.purposes.choices,[workshopListenForTheBusyStepTrials.purposes.answer],"二つの問いで残したい記録が違います。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-purposes"},
    {...scenario("板の処理と集計の長さを分けて測るにはどうしますか？",workshopListenForTheBusyStepTrials.measure.choices,[workshopListenForTheBusyStepTrials.measure.answer],"二つの区間に境目を置きます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-measure"},
-   {...scenario("CPUの標本の表から、先に調べる処理はどれですか？",workshopListenForTheBusyStepTrials.profile.choices,[workshopListenForTheBusyStepTrials.profile.answer],"どの関数で実行が見えたかを比べます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-profile"},
+   {...scenario("計算台が何をしているか、途中で何度か印を付けた表があります。遅い理由を探すには、どの仕事から調べますか？",workshopListenForTheBusyStepTrials.profile.choices,[workshopListenForTheBusyStepTrials.profile.answer],"どの関数で実行が見えたかを比べます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-profile"},
    {...scenario("通信を待つ工程も長いとき、どの記録を合わせて見ますか？",workshopListenForTheBusyStepTrials.interpretation.choices,[workshopListenForTheBusyStepTrials.interpretation.answer],"CPUが働く時間と、機械が待つ時間を分けます。"),operationTrial:"fpl-workshop-listen-for-the-busy-step-interpretation"},
   ]},
  'workshop-test-one-ledger-setting':{region:'workshop',title:"台帳を探す速さを、設定を一つずつ変えて測る",goal:"同じ台帳を使い、窓口で返事を待つ時間と、係が台帳を調べる手順を比べる。",person:'lira',
