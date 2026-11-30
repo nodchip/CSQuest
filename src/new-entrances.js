@@ -7506,8 +7506,8 @@ export const newEntrances={
   lesson:"区画を連続して置く方法、次の区画をつないで置く方法、索引を持つ方法には異なる費用があります。FATでは連結の情報を割当表に置きます。ファイルの名前から実体を探す仕組みと、実体から保存場所を探す仕組みを分けて考えます。",
   scenarios:[
    {...scenario("空きが散らばっている場所に三ページを置くとき、どんな配置が使えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.allocate.answer],"連続する場所を探す場合と、離れた場所を結ぶ場合を比べます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-allocate"},
-   {...scenario("つないである二つのファイルのうち、一つだけ削除して使い直せますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.answer],"削除するファイルの先頭からたどった区画を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable"},
-   {...scenario("たくさんの台帳から必要なファイルを探すには、名前と識別子をどう使いますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.names.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.names.answer],"どこで名前が同じでもよいか、実体を識別するものは何か考えます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-names"},
+   {...scenario("同じ中身につながる二つの名前があります。一つの名前だけを消し、その名前を別の帳面に使えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.fileTable.answer],"削除するファイルの先頭からたどった区画を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-fileTable"},
+   {...scenario("何冊もある台帳から目的の帳面を開きます。使う人が知っている名前と、保管係が付けた番号は、それぞれ何に使いますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.names.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.names.answer],"どこで名前が同じでもよいか、実体を識別するものは何か考えます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-names"},
    {...scenario("台帳を順番に読む場合と、離れた位置をよく読む場合で、割当てをどう変えますか？",workshopChooseHowToPlaceTheLedgerPagesTrials.design.choices,[workshopChooseHowToPlaceTheLedgerPagesTrials.design.answer],"読取りと書き足しに必要な費用を見ます。"),operationTrial:"fpl-workshop-choose-how-to-place-the-ledger-pages-design"},
   ]},
  'workshop-make-room-for-the-next-ledger':{region:'workshop',title:"次の大きな台帳のために、使える空きを作る",goal:"区画の余りと散らばった空きを分け、空きの記録を選ぼう。",person:'lira',
