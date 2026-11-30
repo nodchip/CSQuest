@@ -7284,7 +7284,7 @@ export const newEntrances={
    {...scenario("AとBはどうして先に進めませんか？",workshopGiveTheNextWorkerATurnTrials.blocked.choices,[workshopGiveTheNextWorkerATurnTrials.blocked.answer],"それぞれが持つ鍵と、待つ鍵を見ます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-blocked"},
    {...scenario("二つの鍵を使う仕事を止めないために、どんな受取り方ができますか？",workshopGiveTheNextWorkerATurnTrials.orders.choices,[workshopGiveTheNextWorkerATurnTrials.orders.answer],"逆順、同じ順、まとめて取るときの待ち方を見ます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-orders"},
    {...scenario("急ぎの手紙だけを選んでいると、修理はどうなりますか？",workshopGiveTheNextWorkerATurnTrials.priority.choices,[workshopGiveTheNextWorkerATurnTrials.priority.answer],"手紙が何通進み、修理が何回選ばれたか比べます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-priority"},
-   {...scenario("CPU、記憶装置、セマフォで待ち続ける仕事に共通するものは何ですか？",workshopGiveTheNextWorkerATurnTrials.compare.choices,[workshopGiveTheNextWorkerATurnTrials.compare.answer],"仕事を選ぶ条件に、待った時間や順番をどう加えるか考えます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-compare"},
+   {...scenario("計算台、記録を読む道具、使用できる枠が空くのを待つ三つの仕事には、どんな共通点がありますか？",workshopGiveTheNextWorkerATurnTrials.compare.choices,[workshopGiveTheNextWorkerATurnTrials.compare.answer],"仕事を選ぶ条件に、待った時間や順番をどう加えるか考えます。"),operationTrial:"fpl-workshop-give-the-next-worker-a-turn-compare"},
   ]},
  'workshop-keep-two-forges-working-safely':{region:'workshop',title:"二つの炉で一度に作業して、途中の仕事を守る",goal:"空いている鍵を安全に取り、同じ道具を途中で呼ぶときの記録を守ろう。",person:'lira',
   endingAlt:"二つの炉が動く工房で、二人が一枚の札を使って一つの戸棚を順番に使う。",
