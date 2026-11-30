@@ -5806,7 +5806,7 @@ export const newEntrances={
   intro:'灯りの計算を何度も尋ねると、同じ作業が増えます。毎回の札を残す場合に必要な場所と、答えを記録して再利用する場合を比べましょう。費用の上限がある計画では、途中で止めても答えが残るかも確かめます。',
   lesson:'毎回違う変数の組をコピーして残すと、同時に保持する場所が増えます。同じ問い合わせの答えを表に残すと、繰返す計算を省けます。枝刈りは、条件を満たせないと分かった枝の先を調べない方法です。どの情報を持ち続けるかと、何を探索しなくてよいかは別に決めます。',
   scenarios:[
-   {...scenario('一回に二つの変数を使う仕事を四回行います。毎回の組をコピーして残す場合と、処理後に同じ場所を使う場合を比べます。',workshopReusedRecordsTrials.copy.choices,[workshopReusedRecordsTrials.copy.answer],'現在使う一組と、あとで読む全ての組が必要とする場所を数えます。'),operationTrial:'fpl-workshop-reused-records-copy'},
+   {...scenario("一度に二つの値を置く仕事を四回行います。毎回その組の写しを残す場合と、仕事の後に同じ場所を使い回す場合を比べましょう。",workshopReusedRecordsTrials.copy.choices,[workshopReusedRecordsTrials.copy.answer],'現在使う一組と、あとで読む全ての組が必要とする場所を数えます。'),operationTrial:'fpl-workshop-reused-records-copy'},
    {...scenario('F(5) の答えを二回求めます。表に残した部分計算がある場合、何回計算し、何を保持しますか？',workshopReusedRecordsTrials.reuse.choices,[workshopReusedRecordsTrials.reuse.answer],'同じ n の値が表に残っていたら使います。'),operationTrial:'fpl-workshop-reused-records-reuse'},
    {...scenario('使える費用は5までです。どの段階でも追加の費用が負になることはありません。どのときに途中で止められますか？',workshopReusedRecordsTrials.pruned.choices,[workshopReusedRecordsTrials.pruned.answer],'残っている費用で、今の部分合計を下げられるかを考えます。'),operationTrial:'fpl-workshop-reused-records-pruned'},
    {...scenario('計算結果の保存と、条件から枝を止める工夫は、それぞれどんな仕事を減らしますか？',workshopReusedRecordsTrials.compare.choices,[workshopReusedRecordsTrials.compare.answer],'同じ問いを繰り返す場合と、一つの枝が成立しない場合を比べます。'),operationTrial:'fpl-workshop-reused-records-compare'},
