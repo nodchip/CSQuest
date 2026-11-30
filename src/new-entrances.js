@@ -8350,8 +8350,8 @@ export const newEntrances={
   lesson:"SIMDは一つの命令で複数のデータを扱います。MIMDは各処理装置が別々の命令列を進めます。スカラ演算は一つの値を処理し、ベクトル演算は複数の値を並べて処理します。一台の機械に独立したコアとベクトル演算器が共存する場合もあります。",
   scenarios:[
    {...scenario("命令が通る図で、SIMDとMIMDはどれですか？",ordersToEachBench.routes.choices,[ordersToEachBench.routes.answer],"矢印を、命令を決める場所から演算する場所へたどります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-routes"},
-   {...scenario("32ビットの数字を10,003個足すには、どう並べますか？",ordersToEachBench.width.choices,[ordersToEachBench.width.answer],"128ビットには32ビットが四つ入り、最後は三つ余ります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-width"},
-   {...scenario("CPU、GPU、TPUなどにはどんな違いがありますか？",ordersToEachBench.engines.choices,[ordersToEachBench.engines.answer],"一つの装置にも、速く処理できる仕事の違う部分があります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-engines"},
+   {...scenario("０と１の印を32個ずつ使う数が10,003個あります。すべてを足すには、仕事をどのように作業台へ配りますか？",ordersToEachBench.width.choices,[ordersToEachBench.width.answer],"128ビットには32ビットが四つ入り、最後は三つ余ります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-width"},
+   {...scenario("順に仕事を進める台、同じ仕事をたくさん並べられる台、掛け算を格子状に行う台などには、どんな違いがありますか？",ordersToEachBench.engines.choices,[ordersToEachBench.engines.answer],"一つの装置にも、速く処理できる仕事の違う部分があります。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-engines"},
    {...scenario("注文を違う計算台に振り分ける計画をどう確かめますか？",ordersToEachBench.compare.choices,[ordersToEachBench.compare.answer],"同じ数が出ることと、使うレーンや待ちも確かめます。"),operationTrial:"fpl-workshop-follow-the-orders-to-each-bench-compare"},
   ]},
  'workshop-leave-intermediate-work-near-the-bench':{region:'workshop',title:"途中の答えを置く場所を選ぶ",resultTitle:"同じ仕事に必要な受け渡しが減りました",goal:"記憶と計算台の接続を調べ、途中の答えを置く場所を選ぼう。",person:'lira',
