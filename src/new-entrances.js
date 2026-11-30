@@ -15116,7 +15116,7 @@ export const newEntrances={
    {...scenario("急ぐ仕事が動く前に、何を用意しますか？",embeddedResourceManagement.observe.choices,[embeddedResourceManagement.observe.answer],"決めた資源の範囲"),operationTrial:"fpl-workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record-observe"},
    {...scenario("急ぐ仕事が、低い優先の仕事が持つ記録を待っています。ほかの仕事が低い優先の仕事を止めているとき、何を調べますか？",embeddedResourceManagement.review.choices,[embeddedResourceManagement.review.answer],"優先順位と実際の待ち"),operationTrial:"fpl-workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record-review"},
   ]},
- 'workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory':{region:'workshop',title:"一時の値、次も使う値、二つの仕事で使う値の置き場を決めよう",goal:"変数が必要な期間、置く場所、共有して読む順番を選びます。",person:'lira',
+ 'workshop-distinguish-variable-lifetime-and-protect-shared-measurement-memory':{region:'workshop',title:"一時の値、次も使う値、二つの仕事で使う値の置き場を決めよう",goal:"測った値をいつまで残すか、どこに置くか、二人で読むときの順番を決める",person:'lira',
   endingAlt:"灯りの計算機には、読む間だけ使う数と、次の観測の時にも覚えておく数があります。観測する仕事と表示する仕事が同じ場所を使うこともあります。",
   intro:"灯りの計算機には、読む間だけ使う数と、次の観測の時にも覚えておく数があります。観測する仕事と表示する仕事が同じ場所を使うこともあります。",
   lesson:"変数を置く場所は、どれだけ値を保つか、処理の中でどう使うか、機器やコンパイラーの前提で決まります。共有する場合は完全な値を読むために同期します。",
