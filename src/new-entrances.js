@@ -7649,7 +7649,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("一回40 nsのやり取りが八回の場合と二回の場合で、どれだけ違いますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.exits.answer],"仕事の計算はどちらも1000 nsとします。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-exits"},
    {...scenario("同じ計算を進める部品で、命令を毎回調べると何が変わりましたか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.emulation.answer],"二つの実行で答えが同じか、時間がどれだけ違うか見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-emulation"},
-   {...scenario("仮想化にかかる費用を、どんな仕事別に測りますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.answer],"CPU、記憶、入出力が持つ違う費用を見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-paths"},
+   {...scenario("設備の中に別の作業場を設けると、何に時間や手間が増えるかを仕事別に調べます。どんな分け方で測りますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.paths.answer],"CPU、記憶、入出力が持つ違う費用を見ます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-paths"},
    {...scenario("依頼をまとめる方法で、どんな結果を確かめますか？",workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.choices,[workshopMeasureWhatTheVirtualWorkroomAddsTrials.compare.answer],"仕事全体で終わる数と、一件の待ち時間を比べます。"),operationTrial:"fpl-workshop-measure-what-the-virtual-workroom-adds-compare"},
   ]},
  'workshop-keep-the-host-and-each-guest-protected':{region:'workshop',title:"作業場を分けて、管理室への鍵を守る",goal:"仮想の工房に必要な資源だけを渡し、管理と共有の境界を確かめよう。",person:'lira',
