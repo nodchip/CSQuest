@@ -5748,7 +5748,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('Tool a = new Lamp(2) としました。Lamp だけが Adjust を持ちます。a で Adjust を呼ぶにはどうしますか？',workshopLabeledLampsTrials.access.choices,[workshopLabeledLampsTrials.access.answer],'変数を宣言した型と、実際に作った型を分けます。'),operationTrial:'fpl-workshop-labeled-lamps-access'},
    {...scenario('Tool の仮想 Display を Lamp が上書きします。Stamp は仮想を使わず、Lamp が同名の定義を持ちます。a から呼ぶとどの定義を使いますか？',workshopLabeledLampsTrials.calls.choices,[workshopLabeledLampsTrials.calls.answer],'仮想メソッドの上書きと同じ名前を隠すメソッドを比べます。'),operationTrial:'fpl-workshop-labeled-lamps-calls'},
-   {...scenario('最初の灯りは2、二番目は4です。最初だけ明るさを一つ上げ、型が持つ道具数も読みます。どの値になりますか？',workshopLabeledLampsTrials.storage.choices,[workshopLabeledLampsTrials.storage.answer],'作った台数と、明るさを置く場所は別です。'),operationTrial:'fpl-workshop-labeled-lamps-storage'},
+   {...scenario("一つ目の灯りは２、二つ目は４です。一つ目だけ明るさを一つ上げ、同じ設計で作った道具の総数も読みます。それぞれどんな値になりますか？",workshopLabeledLampsTrials.storage.choices,[workshopLabeledLampsTrials.storage.answer],'作った台数と、明るさを置く場所は別です。'),operationTrial:'fpl-workshop-labeled-lamps-storage'},
   ]},
  'workshop-swappable-tools':{region:'workshop',title:'灯りの色だけをあとから取り替える',goal:'灯りの色と記録を組み合わせ、付け替えたあとも油の残りと記録を保とう。',person:'lira',
   endingAlt:'旅人とリラが祭りの作業台で青色の覆いと記録箱を取り付け、並んだ灯りから必要な部品を選ぶ。',
