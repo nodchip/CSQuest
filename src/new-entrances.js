@@ -7671,7 +7671,7 @@ export const newEntrances={
    {...scenario("二つのゲストが同じ実機を使うと、誰がそれぞれの状態と資源を管理しますか？",workshopChooseWhoRunsTheVirtualMachineTrials.roles.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.roles.answer],"CPU、メモリ、装置をそれぞれのゲストにどう見せるか考えます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-roles"},
    {...scenario("仮想機械を構成する層は、いつも同じ場所で動きますか？",workshopChooseWhoRunsTheVirtualMachineTrials.architectures.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.architectures.answer],"実機に近い層、ホストのカーネル、装置の模型を見ます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-architectures"},
    {...scenario("QEMUは、KVMがあるときとないときにどうゲストを動かしますか？",workshopChooseWhoRunsTheVirtualMachineTrials.qemu.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.qemu.answer],"命令を変換する方法と、対応したCPUを使う方法を比べます。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-qemu"},
-   {...scenario("WindowsのAPIで機能を調べると、どこまで確認できますか？",workshopChooseWhoRunsTheVirtualMachineTrials.host.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.host.answer],"OSが見える機能と、仮想機械を実際に起動することは別です。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-host"},
+   {...scenario("作業台が機能の一覧を返す窓口を使いました。返ってきた一覧だけで、どこまで確かめられますか？",workshopChooseWhoRunsTheVirtualMachineTrials.host.choices,[workshopChooseWhoRunsTheVirtualMachineTrials.host.answer],"OSが見える機能と、仮想機械を実際に起動することは別です。"),operationTrial:"fpl-workshop-choose-who-runs-the-virtual-machine-host"},
   ]},
  'workshop-keep-the-harbor-lights-available':{region:'workshop',title:"灯りが消えても、港の仕事を続けられるようにする",goal:"使える時間、中断を防ぐこと、故障しても仕事を続けることを分けよう。",person:'lira',
   endingAlt:"港を見渡す仲間が一列の灯りと受付の記録を見比べ、船が安全に入れることを確かめている。",
