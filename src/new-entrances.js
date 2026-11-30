@@ -6584,8 +6584,8 @@ export const newEntrances={
   scenarios:[
    {...scenario("配達のたびに決めるものと、いつも四つの動きで行うものを分けます。何を指定しますか？",workshopDesignADeliveryLanguageTrials.tasks.choices,[workshopDesignADeliveryLanguageTrials.tasks.answer],"品と村、よく行う動きを分けます。"),operationTrial:"fpl-workshop-design-a-delivery-language-tasks"},
    {...scenario("どの札をこの言語の文として受け付けますか？",workshopDesignADeliveryLanguageTrials.grammar.choices,[workshopDesignADeliveryLanguageTrials.grammar.answer],"書く順番と、必要な品と村を調べます。"),operationTrial:"fpl-workshop-design-a-delivery-language-grammar"},
-   {...scenario("文法に合う札に、どんな動きの規則を与えますか？",workshopDesignADeliveryLanguageTrials.rule.choices,[workshopDesignADeliveryLanguageTrials.rule.answer],"品を取って渡すまでの順を見ます。"),operationTrial:"fpl-workshop-design-a-delivery-language-rule"},
-   {...scenario("文法に合う二つの札を実行し、川の村の依頼と比べます。何が違いますか？",workshopDesignADeliveryLanguageTrials.trace.choices,[workshopDesignADeliveryLanguageTrials.trace.answer],"札の形と、品が頼まれたものと同じかは別です。"),operationTrial:"fpl-workshop-design-a-delivery-language-trace"},
+   {...scenario("書き方の決まりに合った札で、道具をどんな順に動かしますか？",workshopDesignADeliveryLanguageTrials.rule.choices,[workshopDesignADeliveryLanguageTrials.rule.answer],"品を取って渡すまでの順を見ます。"),operationTrial:"fpl-workshop-design-a-delivery-language-rule"},
+   {...scenario("書き方の決まりに合う二枚の札を試し、川の村の頼みに合うか確かめます。二枚はどう違いますか？",workshopDesignADeliveryLanguageTrials.trace.choices,[workshopDesignADeliveryLanguageTrials.trace.answer],"札の形と、品が頼まれたものと同じかは別です。"),operationTrial:"fpl-workshop-design-a-delivery-language-trace"},
   ]},
  'workshop-one-binary-two-hosts':{region:'workshop',title:"違う言葉の部品を、別々の場所で動かす",goal:"数を受け渡す約束をそろえ、同じ部品が二つの場所で動くか確かめよう。",person:'lira',
   endingAlt:"同じ部品を二つの工房へ運び、異なる作業台で返る数を比べる。",
