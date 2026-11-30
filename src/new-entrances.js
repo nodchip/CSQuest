@@ -3842,7 +3842,7 @@ export const newEntrances={
   lesson:'導関数は、各点で差商の極限を取って得る関数です。和、積、商、合成のそれぞれに微分の規則があります。位置の導関数は速度、速度の導関数は加速度なので、同じ動きについて異なる量を説明できます。',
   scenarios:[
    {...sequence('光の精霊の位置は p(t)=t²。どの時刻 t でも使える変化率を求めます。時間の差 h で位置の差を割り、幅を０に近づける手順を順番に選んでください。',pulseRateTrials.derive.choices,pulseRateTrials.derive.answer,'先に位置の差を展開します。h が０でないうちに約分してから、極限を取ります。'),operationTrial:'msf-pulse-rate-derive'},
-   {...scenario('同じ位置 p(t)=t² の精霊を、時刻１と３で観察します。二つの時刻の位置と傾きは別の値です。導関数を使って、それぞれの時刻の傾きをどう求めますか？',pulseRateTrials.graph.choices,[pulseRateTrials.graph.answer],'時刻ごとの変化率を、その式で求めてみましょう。'),operationTrial:'msf-pulse-rate-graph'},
+   {...scenario("精霊の位置を p(t)=t² で表します。時刻１と３で、位置そのものとは別に、その瞬間の道の傾きを求めます。どう求めますか？",pulseRateTrials.graph.choices,[pulseRateTrials.graph.answer],'時刻ごとの変化率を、その式で求めてみましょう。'),operationTrial:'msf-pulse-rate-graph'},
    {...scenario('次の精霊の位置は p(t)=|t−2|。時刻２で向きを変えます。前からと後から差商を作ると、その二つの傾きは同じ値に近づくでしょうか？',pulseRateTrials.corner.choices,[pulseRateTrials.corner.answer],'時間の差を負にしたときと正にしたときで、差商の符号がどう変わるか比べます。'),operationTrial:'msf-pulse-rate-corner'},
    {...scenario('二つの装置を合わせると、明るさの模型は t² eᵗ + sin t になりました。各装置が時間で変化するとき、明るさが増減する率はどの式ですか？',pulseRateTrials.product.choices,[pulseRateTrials.product.answer],'掛け合わせた二つの値はどちらも変化します。片方ずつ微分し、残りの項の変化も足します。'),operationTrial:'msf-pulse-rate-product'},
    {...scenario('温度を灯りの数で割った目安を作ります。分子 u=t²+1、分母 v=t+1 のどちらも変化します。商の変化率を求める手順は？',pulseRateTrials.quotient.choices,[pulseRateTrials.quotient.answer],'分子の変化と分母の変化は、商をそれぞれ反対の向きに動かします。'),operationTrial:'msf-pulse-rate-quotient'},
