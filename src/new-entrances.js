@@ -4617,7 +4617,7 @@ export const newEntrances={
    {...scenario('案内の下書きが三十件あり、職人が一人六件ずつ確かめます。人数や道具が変わるとどうなりますか？',guideWorkforceAccessTrials.capacity.choices,[guideWorkforceAccessTrials.capacity.answer],'道具がある例では、二人が一人九件ずつ確認します。'),operationTrial:'sep-guide-workforce-access-capacity'},
    {...scenario('似た仕事が増え、案内の正しさを確認できる人が足りない時は、何を調べますか？',guideWorkforceAccessTrials.skills.choices,[guideWorkforceAccessTrials.skills.answer],'仕事を待つ時間と実際の見落としを分けて考えます。'),operationTrial:'sep-guide-workforce-access-skills'},
    {...scenario('都市部と農村部の利用を比べた記録から、何が分かりますか？',guideWorkforceAccessTrials.access.choices,[guideWorkforceAccessTrials.access.answer],'世界の利用者の割合と、町の工房や集落の事情を分けて読みます。'),operationTrial:'sep-guide-workforce-access-access'},
-   {...scenario('生成 AI の影響を受けうる仕事があるという推計を、町ではどう受け止めますか？',guideWorkforceAccessTrials.exposure.choices,[guideWorkforceAccessTrials.exposure.answer],'できそうな仕事と、実際に起きたことは分けて調べます。'),operationTrial:'sep-guide-workforce-access-exposure'},
+   {...scenario("文章や絵を作る道具によって、一部の仕事が変わるという見積もりが発表されました。この町で、どこまでを見積もりから読み取りますか？",guideWorkforceAccessTrials.exposure.choices,[guideWorkforceAccessTrials.exposure.answer],'できそうな仕事と、実際に起きたことは分けて調べます。'),operationTrial:'sep-guide-workforce-access-exposure'},
    {...scenario('新しい道具を作る人と案内を使う人は、それぞれ何ができるとよいですか？',guideWorkforceAccessTrials.roles.choices,[guideWorkforceAccessTrials.roles.answer],'間違いに気づいてから、直すまでの流れも確かめます。'),operationTrial:'sep-guide-workforce-access-roles'},
    {...scenario('町でこの道具を試す時は、どんな条件にしますか？',guideWorkforceAccessTrials.plan.choices,[guideWorkforceAccessTrials.plan.answer],'同じ期間の案内を比べ、使いにくい人と職人への影響も調べます。'),operationTrial:'sep-guide-workforce-access-plan'},
   ]},
