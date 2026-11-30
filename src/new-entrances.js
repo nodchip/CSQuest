@@ -13890,7 +13890,7 @@ export const newEntrances={
    {...scenario("同じところをまとめるなら、利用者とのどの約束を残しますか？",extractSharedRuleWithoutChangingPublicBehavior.observe.choices,[extractSharedRuleWithoutChangingPublicBehavior.observe.answer],"二つの窓口の動き"),operationTrial:"fpl-workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results-observe"},
    {...scenario("修正の前後で、どんな入力と結果を比べますか？",extractSharedRuleWithoutChangingPublicBehavior.review.choices,[extractSharedRuleWithoutChangingPublicBehavior.review.answer],"実Nodeで確認した条件"),operationTrial:"fpl-workshop-refactor-a-shared-reservation-rule-while-preserving-fees-and-results-review"},
   ]},
- 'workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics':{region:'workshop',title:"同じ名前の別物を残して、関数と参照先を揃えよう",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
+ 'workshop-rename-a-bound-symbol-with-editor-support-and-check-static-diagnostics':{region:'workshop',title:"同じ名の別の道具を残し、頼み先の名をそろえる",goal:"変えてよい内部と、使う人が期待する動作を比べます。",person:'lira',
   endingAlt:"工房は残りを読む処理の名前を変えます。別の場所に同じ綴りがあるので、意味で結びつく場所を調べます。",
   intro:"工房は残りを読む処理の名前を変えます。別の場所に同じ綴りがあるので、意味で結びつく場所を調べます。",
   lesson:"IDEの名前変更や抽出は参照の関係を使えます。静的解析で型や使い方の不整合を見つけ、改善する箇所を決めます。差分を読み、公開の契約や動作が保たれたことを検査します。",

@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/同じ名前の別物を残して、関数と参照先を揃えよう/});
+   const quest=p.getByRole('button',{name:/同じ名の別の道具を残し、頼み先の名をそろえる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{
