@@ -7407,6 +7407,11 @@ export const newEntrances={
    {...scenario("一件ずつの通知に2刻かかる場合、頻繁な通知にはどんな費用がかかりますか？",workshopLetTheBellReturnTheWorkTrials.overhead.choices,[workshopLetTheBellReturnTheWorkTrials.overhead.answer],"20刻のうち、知らせへの対応に使う合計を比べます。"),operationTrial:"fpl-workshop-let-the-bell-return-the-work-overhead"},
   ]},
  'workshop-return-the-ledger-through-the-gate':{region:'workshop',title:"工房の入口を通して台帳を読み、元の仕事へ戻る",goal:"台帳をすぐ読める日と待つ日で、元の仕事に戻るまでの流れを比べる",person:'lira',
+  choiceLabels:{
+   0:{"1":"読み出しは作業台の管理役の決めた入口を使い、管理役側で権限と渡す値を確かめます。"},
+   1:{"1":"読み取る量には、必ず100を渡すように作業台の管理役が決めています。","2":"使う人の道具から渡された記憶の位置は、作業台の管理役が調べる前にすべて使ってよいことにします。"},
+   2:{"0":"管理役の窓口に正式に頼んだあとは、元の仕事に戻れません。","1":"管理役だけが持つ権限のある状態に変わると、作業台の管理役は必ず別の作業を実行します。","2":"管理役の窓口に正式に頼んだあと、同じ仕事へ戻る場合と、別の仕事へ交代する場合を分けます。"},
+  },
   endingAlt:"工房の仲間が低い柵の向こうの管理係から台帳を受け取り、それぞれの作業机へ戻る。",
   intro:"仕分け係が台帳を頼んだとき、すぐ受け取れた日もあれば、待つ間に別の係が仕事をした日もあったの。二つの日を比べてみてくれる？",
   briefing:"OSへ処理を頼むための切り替えと、実行する仕事そのものの交代を区別します。",
