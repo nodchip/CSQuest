@@ -18,7 +18,7 @@ const order={
  rows:list.map((item,i)=>[String(i+1),item,sorted[i]]),
 };
 const totals={
- caption:'連想配列で、色を名前として件数を足す',
+ caption:'色の名前ごとに、何件あったかを数える',
  columns:['色','数えた枚数','繰り返しの扱い'],
  rows:[...counts].map(([color,n])=>[color,String(n),'同じ札が複数あれば枚数分']),
 };
@@ -26,7 +26,7 @@ const summaries={
  caption:'同じ受取り記録から必要なものを作る',
  columns:['目的','操作','結果'],
  rows:[
-  ['形式を検査','正規表現と行頭・行末','四行を残し、三行を除く'],
+  ['形式を検査','行の先頭から末尾までを確かめる決まり','四行を残し、三行を除く'],
   ['届け先順に並べる','札番号を取り出し、記録を並べ替える',sorted.join('、')],
   ['色の使用枚数','色をキーに数える',[...counts].map(([key,n])=>key+' '+n).join('、')],
  ],
