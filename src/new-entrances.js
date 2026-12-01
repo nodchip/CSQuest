@@ -5771,6 +5771,9 @@ export const newEntrances={
    {...sequence('反復子から2、0、3の順で札が届きます。値が0の札も扱って、列の終わりで止まる手順を組んでください。',workshopLanternProceduresTrials.iterator.choices,workshopLanternProceduresTrials.iterator.answer,'値を読むたびに、反復子の done にも注目します。'),operationTrial:'fpl-workshop-lantern-procedures-iterator'},
   ]},
  'workshop-module-boundaries':{region:'workshop',title:'工房の道具を貸せるようにする',goal:'公開する道具を選び、中の箱を入れ替えても使え、途中で止まっても片付くようにしよう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"最初の数を置く箱を、どの巻物からでも読んで書けるようにします。","1":"予備の置き場を作る手順と、作業を進める手順を公開します。最初の数を置く箱は内側に残します。"},
+  },
   endingAlt:'工房の境に立つ二人の職人が道具を受け渡し、小さな精霊が修理を終えた箱を閉じる。',
   intro:'隣の工房も、予備の灯りを取り出す道具を使いたいそうです。中の保管方法を変えても同じ手順で使え、修理を途中で中断しても作業台が片付くように、道具と使い方を整えてください。',
   lesson:'モジュールは、外から使える名前を選んで公開します。データの内部を隠し、同じ働きの操作を公開すれば、保管方法が変わっても使い方を保てます。変える作業を関数で渡し、前後の手順をまとめると、同じ流れを別の作業に使えます。例外で中断しても必要な片付けは finally で行えます。',
