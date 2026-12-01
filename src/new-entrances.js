@@ -5355,7 +5355,7 @@ export const newEntrances={
    {...sequence('この試行を、目的を決めてから現場で役に立つか調べるところまで並べてください。',valleyAnalysisPilotTrials.order.choices,valleyAnalysisPilotTrials.order.answer,'この例では、目的、集めた記録の確認、準備、試す方法づくり、評価、現場の順に進めます。必要なら途中の準備に戻ります。'),operationTrial:'dm-valley-analysis-pilot-order'},
    {...scenario('大きな市と離れた村に記録を求めました。どこが集まりにくく、何を見直しますか？',valleyAnalysisPilotTrials.coverage.choices,[valleyAnalysisPilotTrials.coverage.answer],'届いた数を、もともと頼んだ数と比べます。'),operationTrial:'dm-valley-analysis-pilot-coverage'},
    {...scenario('学習に使わなかった資料で、不足を見つけられた割合を調べます。何を伝えますか？',valleyAnalysisPilotTrials.evaluate.choices,[valleyAnalysisPilotTrials.evaluate.answer],'場所ごとに実際に不足した件数と、当てられた件数を分けて比べます。'),operationTrial:'dm-valley-analysis-pilot-evaluate'},
-   {...scenario('この結果で、すぐ谷全体に予測を使ってもらいますか？',valleyAnalysisPilotTrials.acceptance.choices,[valleyAnalysisPilotTrials.acceptance.answer],'実際に受取をする人、別の方法で困りごとを伝えること、見直す担当を考えます。'),operationTrial:'dm-valley-analysis-pilot-acceptance'},
+   {...scenario('薬草の不足を当てられた割合を、町と離れた村で比べました。谷全体に知らせを広げる前に、誰と何を確かめますか？',valleyAnalysisPilotTrials.acceptance.choices,[valleyAnalysisPilotTrials.acceptance.answer],'実際に受取をする人、別の方法で困りごとを伝えること、見直す担当を考えます。'),operationTrial:'dm-valley-analysis-pilot-acceptance'},
   ]},
  'valley-archive-storage':{region:'valley',title:'地図と台帳を入れる倉庫を整える',goal:'番号で探す控えと、地図や資料を保つ場所を分けよう。',person:'yuno',
   choiceLabels:{
