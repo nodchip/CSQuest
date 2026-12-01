@@ -7728,6 +7728,10 @@ export const newEntrances={
    {...scenario("仕分け所でも、記録を守りながら同時に作業するにはどうしますか？",workshopGuardTheToolsAndTheirMapsTrials.transfer.choices,[workshopGuardTheToolsAndTheirMapsTrials.transfer.answer],"記録の置き場、確定する役、並行してできる仕事を選びます。"),operationTrial:"fpl-workshop-guard-the-tools-and-their-maps-transfer"},
   ]},
  'workshop-let-the-bell-return-the-work':{region:'workshop',title:"鐘を使って、止まっていた仕事を再開する",goal:"時計と装置の知らせで仕事を切り替え、通知の費用を見積もろう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"時計の合図で作業を止めたら、管理役が A の続きに必要なものを控え、B に交代するか決めます。","1":"時計の合図が B の指示を直接動かすので、A の続きに必要なものは残しません。"},
+   2:{"1":"必要な処理を行って待機を解除し、次に何を実行するかは作業台の管理役が決めます。"},
+  },
   endingAlt:"工房で、作業用の時計と完成した部品を知らせる鐘に応じて、仲間が別々の仕事を進めている。",
   intro:"長く作業を続けたときに鳴る鐘と、道具の仕事が終わったときに鳴る鐘があるの。どちらが鳴ったか聞いて、次に進める仕事を見てくれる？",
   briefing:"時計や装置の合図を受けて、OSがどの仕事を次に進めるかを確認します。",
