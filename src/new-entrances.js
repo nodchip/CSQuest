@@ -5583,9 +5583,12 @@ export const newEntrances={
    {...scenario("どんな手順でも止まるかどうかを必ず当てられる道具は作れないと分かりました。渡す値の種類が合うかや、一部の道で何が起きるかを調べることについて、何が言えますか？",workshopAnalysisLimitsTrials.limits.choices,[workshopAnalysisLimitsTrials.limits.answer],'限られた規則に従うかと、任意の計算の実際の経路を正確に当てることを区別します。'),operationTrial:'fpl-workshop-analysis-limits-limits'},
   ]},
  'workshop-safe-transform':{region:'workshop',title:"形の変わる札で、答えの種類が保たれる理由を調べる",goal:"使える値の種類をそろえたとき、札が答えになるか次へ進めることを、一つずつ確かめる",person:'lira',
+  choiceLabels:{
+   3:{"1":"一手で名札や値の形が変わるたびに、扱う値の種類も必ず変えます"},
+  },
   endingAlt:'工房でリラと旅人が、途中の状態を示す灯りを一列に置き、最後の灯りが正しく作られたことを確かめる。',
   intro:"修理した道具を試すと、使えるはずの札でも止まるものと、一手進むと答えの種類が変わるものがありました。ふつうに動く道具も一手ずつ試し、長い指示書でも答えの種類を保てる決まりを考えましょう。",
-  lesson:'進行は、型の付いた閉じた式が値であるか、一手進めるという性質です。保存は、一手進めても同じ型が付くという性質です。式の型付けの導出に沿って両方を示すと、計算の途中でも型が付き、値でないのに動けなくなる事態を防げます。これだけで必ず停止するとは言えません。',
+  lesson:'進行は、型の付いた閉じた式が値であるか、一手進めるという性質です。保存は、一手進めても同じ型が付くという性質です。式の型付けの導出に沿って両方を示すと、計算の途中でも型が付き、値でないのに動けなくなる事態を防げます。これだけで必ず停止するとは言えません。式中で変数を別の式に置き換える場合も、型の合うものを代入すると型を保てます。',
   scenarios:[
    {...scenario("点灯なら０、消灯なら１を返す指示に、さらに１を足します。正しく動く道具は、どの順で進み、どんな種類の答えを保ちますか？",workshopSafeTransformTrials.step.choices,[workshopSafeTransformTrials.step.answer],'条件が値なら、一方の枝を選んだ後に1を足せます。'),operationTrial:'fpl-workshop-safe-transform-step'},
    {...scenario("正しい数を渡しても足し算が動かない故障と、足し算の答えが灯りの印に変わる故障があります。「答えでなければ次へ進める」「進んでも答えの種類は同じ」のどちらを破りますか？",workshopSafeTransformTrials.faults.choices,[workshopSafeTransformTrials.faults.answer],'値ではないのに一手がない場合と、一手の前後で型が変わる場合を区別します。'),operationTrial:'fpl-workshop-safe-transform-faults'},
