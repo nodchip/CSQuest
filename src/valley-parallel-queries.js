@@ -134,7 +134,7 @@ export function runShelfArchitecture(choice){
   ...arrangements.map((arrangement,index)=>architectureCards[index]+'。他の担当のメモリに'+
    (dbArchDirect(arrangement,'memory')?'直接届く':'直接届かない')+'。共通の保存棚に'+
    (dbArchDirect(arrangement,'disk')?'直接届く':'直接届かない')+'。'),
-  '別々のメモリを使いながら同じ台帳を読むなら共有ディスクです。共有なしでは、必要な札をネットワークで渡します。',
+  '別々のメモリを使いながら同じ台帳を読むなら共有ディスクです。共有なしでは、必要な札を通信の道で渡します。',
  ]};
 }
 
