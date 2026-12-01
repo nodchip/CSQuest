@@ -55,7 +55,7 @@ async page=>{
    if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('declarative grammar choice not saved');
    await trial();await mustShow('S → WORD ／ S → WORD EQ NUM');await check();
    await answer([2]);await mustShow('候補が衝突');await check();
-   await answer([1]);await mustShow('字句の誤り @');await mustShow('必要な札がない');await check();
+   await answer([1]);await mustShow('札にできない文字 @');await mustShow('必要な札がない');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('宣言的仕様'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');

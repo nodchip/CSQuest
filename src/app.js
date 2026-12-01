@@ -9914,10 +9914,10 @@ const operationTrials={
  'fpl-workshop-grammar-repair-parse':{button:'workshop-grammar-repair-trial',label:'入力を先に読む解析機にする',success:'札を読まずに規則を広げ続ける状態を解消しました。',run:workshopGrammarRepairTrials.parse.run,draw:drawNoticeLogicTable},
  'fpl-workshop-grammar-repair-meaning':{button:'workshop-grammar-repair-trial',label:'元の数を出すよう木を組む',success:'式の並びと、式を計算する順の両方を保てました。',run:workshopGrammarRepairTrials.meaning.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-parser-plates-scanner':{button:'workshop-parser-plates-trial',label:'字句規則から読み取り機を作る',success:'長い名前と、同じ長さなら優先される予約語を確かめました。',run:workshopParserPlatesTrials.scanner.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-plates-scanner':{button:'workshop-parser-plates-trial',label:'文字の決まりから札を切り出す道具を作る',success:'長い名前と、同じ長さなら優先される予約語を確かめました。',run:workshopParserPlatesTrials.scanner.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-plates-conflict':{button:'workshop-parser-plates-trial',label:'生成した表の衝突を直す',success:'共通の先頭をまとめ、次の札で使う規則を分けました。',run:workshopParserPlatesTrials.conflict.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-parser-plates-generate':{button:'workshop-parser-plates-trial',label:'ことばの規則を変えて解析器を作り直す',success:'字句規則を保ち、値が必須の文法から先読み表を作りました。',run:workshopParserPlatesTrials.generate.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-parser-plates-verify':{button:'workshop-parser-plates-trial',label:'生成した二台を続けて試す',success:'字句と構文のどちらの規則で止まるかを確かめました。',run:workshopParserPlatesTrials.verify.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-plates-generate':{button:'workshop-parser-plates-trial',label:'ことばの規則を変えて解析器を作り直す',success:'文字を札に分ける決まりは保ち、値を必ず書く決まりで表を作り直せました。',run:workshopParserPlatesTrials.generate.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-parser-plates-verify':{button:'workshop-parser-plates-trial',label:'生成した二台を続けて試す',success:'札にできない文字がある場合と、札の並びが合わない場合を見分けました。',run:workshopParserPlatesTrials.verify.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-parser-directions-table':{button:'workshop-parser-directions-trial',label:'次の札を見て案内表を引く',success:'各規則の最初の札と、空にできる記号の後ろの札を使い分けました。',run:workshopParserDirectionsTrials.table.run,draw:drawNoticeLogicTable},
  'fpl-workshop-parser-directions-top':{button:'workshop-parser-directions-trial',label:'空の部分を先読みで選ぶ',success:'内側の S を空にしたあと、閉じ括弧を読み進められました。',run:workshopParserDirectionsTrials.top.run,draw:drawNoticeLogicTable},
