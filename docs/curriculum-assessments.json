@@ -326,8 +326,8 @@
       "files": {
         "src/read-recovery.js": "112aac26a769e1c3e7ed13a50de1f87830a703d5e6fe17c9a9e508fa122b5f03",
         "tests/read-recovery.test.js": "1acc5bb6c41c5d0b3557a05831a917ffad72450063f6db95af27ef9d54075589",
-        "src/workshop-requests-across-a-bridge.js": "ee732b61aaa3a30c9bb5adb80a9003a64bea9e3fee370ea992619ea3378a1b3d",
-        "tests/workshop-requests-across-a-bridge.test.js": "bb3311920f3a846c8a1d7f932bc1d5cc55c86239bf1ab476d2964dbc824b5f56"
+        "src/workshop-requests-across-a-bridge.js": "649d400fd3ea1ae4a6a4b57f71c24fbe1ee4b6fcf1a009c99a3d5119c61f4d1a",
+        "tests/workshop-requests-across-a-bridge.test.js": "d1a36f5658055fd2edc1cfe785c85cd996ccf407ef852291fa61236cb3ed8e9e"
       }
     },
     "SF-Reliability:学習成果:KA Core:5": {

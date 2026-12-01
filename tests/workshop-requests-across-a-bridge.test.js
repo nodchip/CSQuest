@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopRequestsAcrossABridgeTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,[1,2,0,3],2,0]);
  assert.deepEqual(trials.calls.run([trials.calls.answer].flat()).plot.rows.map(r=>r[3]),["幅4","幅2","エラー -32601","エラー -32602"]);
- assert.deepEqual(trials.steps.run([trials.steps.answer].flat()).plot.rows.map(r=>r[2]),["手続きに渡す橋の名","手続き名、引数、要求ID","同じIDの返事","幅の値または失敗時の案内"]);
+ assert.deepEqual(trials.steps.run([trials.steps.answer].flat()).plot.rows.map(r=>r[2]),["手続きに渡す橋の名","手続き名、渡す値、要求ID","同じIDの返事","幅の値または失敗時の案内"]);
  assert.deepEqual(trials.handling.run([trials.handling.answer].flat()).plot.rows.map(r=>r[2]),["北の橋の幅は4","橋の指定を確認してください","北の橋の幅としては表示しない","幅を確認できませんでした"]);
  assert.deepEqual(trials.ending.run([trials.ending.answer].flat()).plot.rows.map(r=>r[0]),["有効な橋名","存在しない橋","期限切れ"]);
 });
