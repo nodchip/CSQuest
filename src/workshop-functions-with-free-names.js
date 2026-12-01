@@ -53,7 +53,7 @@ const capture=app(lam('x',lam('y',v('x'))),v('y'));
 const applyTwice=lam('f',lam('x',app(v('f'),app(v('f'),v('x')))));
 const twice=app(app(applyTwice,lam('z',v('z'))),v('a'));
 const bindings={
- caption:'渡す引数の自由な名前を、別の束縛に取り込まない',
+ caption:'渡すものの中にある自由な名前が、別の目印に結び付かないようにする',
  columns:['段階','式'],
  rows:[
   ['最初',format(capture)],

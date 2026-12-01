@@ -7086,7 +7086,7 @@ export const newEntrances={
   lesson:"ラムダ計算は変数・関数の抽象・適用から式を作ります。束縛名の変更は自由な名前を保ち、関数へ引数を渡すときの捕捉を避けます。適用を簡約し、これ以上縮められない形を正規形と呼びます。",
   scenarios:[
    {...scenario("自由なyを渡す前に、内側ですでに使う名前yをどう扱いますか？",workshopFunctionsWithFreeNamesTrials.bindings.choices,[workshopFunctionsWithFreeNamesTrials.bindings.answer],"自由なyを、内側の別の意味に結び付けないようにします。"),operationTrial:"fpl-workshop-functions-with-free-names-bindings"},
-   {...scenario("受け取った値 x に同じ道具 f を二度使う札を選びます。",workshopFunctionsWithFreeNamesTrials.construction.choices,[workshopFunctionsWithFreeNamesTrials.construction.answer],"一度目の値を二度目の引数にします。"),operationTrial:"fpl-workshop-functions-with-free-names-construction"},
+   {...scenario("受け取った値 x に同じ道具 f を二度使う札を選びます。",workshopFunctionsWithFreeNamesTrials.construction.choices,[workshopFunctionsWithFreeNamesTrials.construction.answer],"一度目の答えを、二度目に手順へ渡します。"),operationTrial:"fpl-workshop-functions-with-free-names-construction"},
    {...scenario("渡したものをそのまま返す道具を二度使う札に a を渡します。もう書き換えられなくなると、何が残りますか？",workshopFunctionsWithFreeNamesTrials.evaluation.choices,[workshopFunctionsWithFreeNamesTrials.evaluation.answer],"簡約できる関数の適用がまだ残っているかを見ます。"),operationTrial:"fpl-workshop-functions-with-free-names-evaluation"},
   ]},
  'workshop-induction-through-trees':{region:'workshop',title:"葉から組み上げて、すべての式の性質を調べる",goal:"一つの数で調べた性質を、左右に結び付けた式にも確かめよう。",person:'lira',
