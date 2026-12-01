@@ -8365,6 +8365,9 @@ export const newEntrances={
    {...scenario("同じ場所で誤りが繰り返されたら、どんな対応をしますか？",workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.choices,[workshopCheckTheMemoryBeforeTheNextErrorTrials.policy.answer],"記録した回数、使っている仕事、復元方法を確認します。"),operationTrial:"fpl-workshop-check-the-memory-before-the-next-error-policy"},
   ]},
  'workshop-check-the-catalog-before-reopening':{region:'workshop',title:"書庫を開き直す前に、空き棚と台帳の場所を照合する",goal:"途中の更新から復旧し、どの区画にも矛盾がないか確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"帳面に割り当てた区画と空きの表を別々に調べ、使っているのに空きと書かれた区画などを見つけます。"},
+  },
   endingAlt:"二人の書庫係が棚の区画と台帳が指している位置を照らし合わせている。",
   intro:"止まった書庫を開いたところ、使っている棚に空きの札が付いていました。先に確定した変更を戻し、台帳の位置と空きの記録が揃ったかを確かめましょう。",
   lesson:"ファイルシステムを復旧するときは、ジャーナルやチェックポイントで使える状態を取り戻し、台帳が指す区画と空きの記録が矛盾しないか調べます。管理情報が揃った後に、必要な本文が読めることも確かめます。",
