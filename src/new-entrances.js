@@ -12669,9 +12669,12 @@ export const newEntrances={
    {...scenario("右へ3離れた棚に、長さ1の腕を二つ使って届きますか？",lanternArmKinematics.reach.choices,[lanternArmKinematics.reach.answer],"届くかどうかを先に調べる"),operationTrial:"fpl-workshop-position-a-lantern-arm-by-solving-its-two-hinge-angles-reach"},
   ]},
  'workshop-build-bind-and-export-a-small-leaf-spirit-rig':{region:'workshop',title:"芽の精霊に骨を通し、別の舞台で動くか確かめよう",goal:"形、親子の骨、重み、姿勢を作る順を決め、書き出し後の点検を選びます。",person:'lira',
+  choiceLabels:{
+   2:{"0":"書き出した記録を開けたというだけで、動きも部品の引かれ方も正しいと判断する"},
+  },
   endingAlt:"職人が芽の精霊に胴と葉の二本の骨を通し、曲がり方を調べている",
   intro:"芽の精霊を別の工房の舞台にも持って行きます。面の形に骨をつなぎ、動きも渡せる形式にします。",
-  lesson:"リギングでは、静止姿勢に骨や操作点を用意して親子関係と頂点の重みを設定します。スキニングではその重みで関節の姿勢を面の変形に伝えます。制作ソフトでは姿勢をキーに記録し、書き出したモデルを読み直して関節、重み、アニメーションが使えることを確かめます。",
+  lesson:"リギングでは、静止姿勢に骨や操作点を用意して親子関係と頂点の重みを設定します。スキニングではその重みで関節の姿勢を面の変形に伝えます。制作ソフトでは姿勢をキーに記録し、書き出したモデルを読み直して関節、重み、アニメーションが使えることを確かめます。書き出したモデルファイルを開いて、ファイルの中の骨と重みで狙った動きが出るかも確認します。",
   scenarios:[
    {...scenario("胴の動きが葉へ伝わるように、形と関節をどう用意しますか？",bindBudArmature.rig.choices,[bindBudArmature.rig.answer],"芽の精霊のリグを作る工程"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-rig"},
    {...scenario("観測と同じ位置へ動くには、どの重みにしますか？",bindBudArmature.captureWeights.choices,[bindBudArmature.captureWeights.answer],"一つの点で観測した位置に合う重みを求める"),operationTrial:"fpl-workshop-build-bind-and-export-a-small-leaf-spirit-rig-captureWeights"},
