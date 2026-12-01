@@ -5950,7 +5950,7 @@ export const newEntrances={
   endingAlt:'リラと旅人が二台の小さな歯車の機械から同じ数の灯りがともる様子を見比べる。',
   intro:'同じ数の灯りをともす巻物が、二台の機械では違う印の列になります。片方は仮想の機械に渡す命令、もう片方は工房の機械が読む命令です。各命令を追って、同じ数になるか確かめましょう。',
   briefing:'命令の読み方、各バイトの形、計算中の値の置き場を比べよう。',
-  lesson:'アセンブリは機械の命令を人が読める形で表し、機械は決められたバイトを読み取ります。WebAssemblyは仮想機械の命令セットを定めています。Windows x86-64のネイティブ命令はCPUが読み、呼出規約に従ってレジスタで引数や結果を扱います。',
+  lesson:'アセンブリは機械の命令を人が読める形で表し、機械は決められたバイトを読み取ります。WebAssemblyは仮想機械の命令セットを定めています。Windows x86-64のネイティブ命令はCPUが読み、呼出規約に従ってレジスタで引数や結果を扱います。 x86 の LEA は、メモリを読まずに実効アドレスの計算式を評価します。この例ではその結果を EAX に置きます。',
   scenarios:[
    {...scenario("元の式は n*5 です。同じ式を二つの作業台がそれぞれ読める形にすると、指示の順や印の並びはどうなりますか？",workshopMachineRunesTrials.code.choices,[workshopMachineRunesTrials.code.answer],'16進数と2進数で表しても、同じバイトなら値は同じです。命令の読み方は機械で異なります。'),operationTrial:'fpl-workshop-machine-runes-code'},
    {...scenario("n が3のとき、local.get 0、i32.const 5、i32.mul をこの順に試します。一時的に数を積む山に、何が残りますか？",workshopMachineRunesTrials.stack.choices,[workshopMachineRunesTrials.stack.answer],'積む命令と、上の二つを消費する命令を分けます。'),operationTrial:'fpl-workshop-machine-runes-stack'},

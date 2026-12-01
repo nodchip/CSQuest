@@ -5,7 +5,7 @@ const wasm=[
  {name:'end',bytes:[0x0b],effect:'関数本体の末尾。積が残る'},
 ];
 const native=[
- {name:'lea eax, [rcx+4*rcx]',bytes:[0x8d,0x04,0x89],effect:'アドレス用の加算式で n の5倍の下位32ビットを EAX に置く'},
+ {name:'lea eax, [rcx+4*rcx]',bytes:[0x8d,0x04,0x89],effect:'番地を求めるときの書き方で、n の5倍の下位32ビットを EAX に置く'},
  {name:'ret',bytes:[0xc3],effect:'呼び出した所へ戻る。この呼出規約で EAX が結果'},
 ];
 const bits=n=>n.toString(2).padStart(8,'0');
@@ -83,7 +83,7 @@ export const workshopMachineRunesTrials={
   'ネイティブの呼び出しでも、先に3と5をWebAssemblyのスタックへ積みます。',
   'このx86-64の命令は n + 4*n の数を作って EAX に置きます。呼出規約でそこが結果の場所です。',
  ],2,[
-  'この命令はアドレスの形をした計算を行いますが、メモリは読みません。',
+  'この指図は番地を求める形で計算します。番地にある値を読む仕事はしません。',
   'このバイト列はWindows x86-64用です。CPUのレジスタを使って結果を渡します。',
   '関数を呼ぶ側と呼ばれる側が、引数と結果のレジスタを同じ決まりで使います。',
  ],machine),
