@@ -4520,6 +4520,9 @@ export const newEntrances={
    {...scenario('受付を修正して終わりにせず、町で手続きが使えるかを続けて調べます。どんな方法で確認し、困ったときに何を残しますか？',guideAccessibleServicesTrials.access.choices,[guideAccessibleServicesTrials.access.answer],'いろいろな道具で目的を果たせるか、相談や別の手段も確かめます。'),operationTrial:'sep-guide-accessible-services-access'},
   ]},
  'guide-civic-review':{region:'guide',title:'町の申込みと投票を確かめられるようにする',goal:'町の手続を比べ、機械の結果を人が確認し、直せる方法を選ぶ',person:'marta',
+  choiceLabels:{
+   4:{"1":"集計を道具に任せる場合も、自分の票を確かめられる記録、投票の秘密、使いやすさ、道具と別に点検して数え直せる仕組みを確かめる"},
+  },
   endingAlt:'町の広間で住民が申込みの確認を受け、別の台では複数の当番が投票の記録と集計を照合する',
   intro:'町は、支援の申込みと、広場の使い方を決める投票に、新しい道具を使う案を考えています。便利なところを取り入れて、申込みや票を確かめられるようにするにはどうすればよいでしょうか。',
   lesson:'公の知らせ、住民同士の相談、本人の手続、投票には、それぞれ守る条件があります。AI や生体情報を使うときは、誤りを調べ、機械とは別の証拠で人が確かめ、異議や他の手段を用意します。投票の秘密と、票を本人や監査する人が確かめられることも考えます。',
