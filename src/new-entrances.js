@@ -13909,9 +13909,12 @@ export const newEntrances={
    {...scenario("仮想の相談で接続が切れたら、どう続けて何を学びますか？",teamModeRiskAndRecoveryPlan.review.choices,[teamModeRiskAndRecoveryPlan.review.answer],"仮想空間で相談中に接続が途切れた"),operationTrial:"fpl-workshop-prepare-a-recovery-plan-for-on-site-remote-hybrid-and-virtual-teams-review"},
   ]},
  'workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs':{region:'workshop',title:"同じ道案内を、別の工房でも同じ材料から作ろう",goal:"工房で使う道具と、その結果が正しいかを確かめます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"結果が一致したので、使った作業台の管理役、時刻、外部から取る材料はどんな場合も影響しないとする"},
+  },
   endingAlt:"二つの工房が閉鎖の案内を組み立てます。数日後も同じ版の道具を作れるよう、どの材料・設定・道具を共有するか決めます。",
   intro:"二つの工房が閉鎖の案内を組み立てます。数日後も同じ版の道具を作れるよう、どの材料・設定・道具を共有するか決めます。",
-  lesson:"構成管理ではコード、設定、入力と依存の版、生成手順を記録します。再現できるかを調べるには、指定した入力と環境で作り直して結果を照合します。入力や道具を変えたときにどこが変わるかも確かめます。",
+  lesson:"構成管理ではコード、設定、入力と依存の版、生成手順を記録します。再現できるかを調べるには、指定した入力と環境で作り直して結果を照合します。入力や道具を変えたときにどこが変わるかも確かめます。OS、時計の値、外部依存も入力の一部になり得ます。",
   scenarios:[
    {...scenario("同じ成果物を作れるようにするため、何を版管理しますか？",versionedRecipeBuildReproducibility.observe.choices,[versionedRecipeBuildReproducibility.observe.answer],"構成項目にできるもの"),operationTrial:"fpl-workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs-observe"},
    {...scenario("二回の生成と、データを変えて作った結果をどう記録しますか？",versionedRecipeBuildReproducibility.review.choices,[versionedRecipeBuildReproducibility.review.answer],"二回に分けて作った結果"),operationTrial:"fpl-workshop-reproduce-a-build-from-a-versioned-recipe-and-declared-inputs-review"},
