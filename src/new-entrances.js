@@ -9183,6 +9183,9 @@ export const newEntrances={
    {...scenario("三つの観測を調べる時、同じ対処でよいですか？",tradeOldCopyForCurrent.diagnose.choices,[tradeOldCopyForCurrent.diagnose.answer],"古い写し、失った更新、増えたやり取りを分けます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-diagnose"},
   ]},
  'workshop-send-each-number-through-the-multiply-grid':{region:'workshop',title:"格子の計算台で二枚の数表を掛ける",resultTitle:"計算台の格子から積が届きました",goal:"数表を格子に通して掛け合わせ、どの注文を計算台に預けるか選ぶ",person:'lira',
+  choiceLabels:{
+   3:{"0":"小さい積は中央の計算台、大きい積は専用機。実際には入力の形と精度、準備を繰り返すかを測る","2":"どちらも中央の計算台。同じ準備を複数の計算に使っても時間は減らないから"},
+  },
   endingAlt:"職人が二行二列の真鍮の計算台に数の札を送り、隣の汎用の木の作業台と使い分けている。",
   intro:"四つ並んだ計算台は、近くの台へ数字を送れます。工房でよく使う表の計算を送ってみて、どの注文を専用の台に預けるか決めましょう。",
   briefing:"二つの行列の積を、行と列を組み合わせて計算します。",
