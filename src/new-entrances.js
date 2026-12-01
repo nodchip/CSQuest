@@ -16630,6 +16630,9 @@ export const newEntrances={
    {...scenario("計算台が何をしているかを何度か記録しましたが、個々の手順の名前までは分かりませんでした。測った結果をどう報告しますか？",gameProfileTimeAndMemory.review.choices,[gameProfileTimeAndMemory.review.answer],"Inspector の記録とメモリ"),operationTrial:"fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review"},
   ]},
  'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader':{region:'workshop',title:"同じ面を、なだらかな色と二段の色で描き比べよう",goal:"頂点を変えずに、画素ごとの色を決める処理を選んで試します。",person:'lira',
+  choiceLabels:{
+   0:{"0":"場所は同じまま、一点ずつ塗る色を決める指示を変え、境目の左右を違う色で塗る"},
+  },
   endingAlt:"工房の看板の形はそのままに、色がなだらかに変わる見た目を、暗い色と明るい色の二段に変えます。",
   intro:"工房の看板の形はそのままに、色がなだらかに変わる見た目を、暗い色と明るい色の二段に変えます。",
   lesson:"シェーダーを書き換えると、同じ形のまま画面に出す色を変えられます。頂点や他の設定を揃えて、変えたい効果が出たかを実際の値や表示から確かめます。",
