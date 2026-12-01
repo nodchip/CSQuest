@@ -11178,12 +11178,12 @@ export const newEntrances={
  'workshop-keep-a-claim-true-through-each-step':{region:'workshop',title:"手順の各段階で守る条件を確かめる",resultTitle:"途中に保つ条件から三つの仕事を確かめられました",goal:"繰り返す作業、小さく分ける作業、枝をたどる作業で、各段階の約束が最後まで守られるか確かめる",person:'lira',
   endingAlt:"果樹園の職人が、順に置いた籠と、枝ごとに付けた札を見比べています。",
   intro:"工房では、荷物の長さを足す、並んだ品を合わせる、木から札を探すという三つの仕事を確認します。どの仕事も途中で何を保つか、何が減るかを調べます。",
-  briefing:"反復、再帰、木の探索それぞれで、毎回保つ条件から結末までたどりましょう。",
-  lesson:"不変条件は、処理の最初に成り立ち、操作のたびに保たれ、終了時に求める結果を示す性質です。終了することは、残りが減ることなどから別に確かめます。",
+  briefing:"一つの台で繰り返すときも、残りを別の台に任せるときも、枝をたどるときも、どの段階で何を保てば答えに着くか考えます。",
+  lesson:"不変条件は、処理の最初に成り立ち、操作のたびに保たれ、終了時に求める結果を示す性質です。終了することは、残りが減ることなどから別に確かめます。二分探索木で値を探すときの不変条件は、探す値が存在するなら候補として残した部分木にあることです。",
   scenarios:[
    {...scenario("初期の合計から一つずつ進めるとき、何を保ちますか？",threeProofInvariantsCases.iteration.choices,[threeProofInvariantsCases.iteration.answer],"品を順に調べて長さの合計を出す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-iteration"},
    {...scenario("二つの並びを合わせます。少し短くした並びを同じ方法で処理しても順番を保つには、どの札を選びますか？",threeProofInvariantsCases.recursive.choices,[threeProofInvariantsCases.recursive.answer],"二つの並んだ品の列を一つに合わせる"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-recursive"},
-   {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"二分探索木で、境界を保って札を探す"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
+   {...scenario("空の枝で札がないと判断できるのはなぜですか？",threeProofInvariantsCases.tree.choices,[threeProofInvariantsCases.tree.answer],"小さい番号は左、大きい番号は右にある棚で、探す範囲を見失わないようにします。"),operationTrial:"fpl-workshop-keep-a-claim-true-through-each-step-tree"},
   ]},
  'workshop-rename-the-tied-mark-before-substituting':{region:'workshop',title:"置き換える前に束縛された名前を付け替える",resultTitle:"札が指すものを保って計算できました",goal:"束縛されている名前と外から来た名前を分け、置き換えで二つの札のうち一つを選びましょう。",person:'lira',
   choiceLabels:{
