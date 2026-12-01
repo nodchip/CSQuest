@@ -5942,7 +5942,7 @@ export const newEntrances={
  'workshop-lantern-meanings':{region:'workshop',title:'灯りの巻物が何をするか四つの見方で調べる',goal:'木を組み、実行の手順、入力と結果、保証する条件、外に見える知らせを比べよう。',person:'lira',
   endingAlt:'木でできた小さな劇場を囲んで、光のついた灯りと三場面の幕、外に届く光を見る職人たち。',
   intro:'工房では、油が足りたら灯りをつけ、足りなければ待機を知らせます。別の職人も同じ巻物を守れるように、どの条件で計算するか、何が起きるか、受け取る人から違いが見えるかを示してください。',
-  lesson:'意味論は、巻物が何をするかを定めます。操作的意味論は途中の手順を追い、表示的意味論は入力と結果の数学的な対応を表します。公理的意味論は前後の条件を結びます。外から見える振る舞いを比べるときは、最後の数だけでなく、何がどの順で見えたかを確かめます。',
+  lesson:'意味論は、巻物が何をするかを定めます。操作的意味論は途中の手順を追い、表示的意味論は入力と結果の数学的な対応を表します。公理的意味論は前後の条件を結びます。外から見える振る舞いを比べるときは、最後の数だけでなく、何がどの順で見えたかを確かめます。 具体構文木は、決まりで読んだ札を残します。抽象構文木は、条件を見て行き先を選ぶ分岐など、実際の動きに対応する関係を残します。',
   scenarios:[
    {...sequence("指示書の if (oil >= 2) のあとに、二つの枝が続きます。括弧や区切りから読み取った、道具が動くのに必要な枝や札を、順に組みましょう。",workshopLanternMeaningsTrials.trees.choices,workshopLanternMeaningsTrials.trees.answer,'選択の根に、条件、条件が真の枝、条件が偽の枝をつなぎます。'),operationTrial:'fpl-workshop-lantern-meanings-trees'},
    {...scenario('油が2なら、条件、油の書き換え、知らせはどの順で起きますか。1から始める例と比べましょう。',workshopLanternMeaningsTrials.steps.choices,[workshopLanternMeaningsTrials.steps.answer],'最初に比較の結果を出し、その結果で読む枝が決まります。'),operationTrial:'fpl-workshop-lantern-meanings-steps'},

@@ -9860,7 +9860,7 @@ const operationTrials={
  'fpl-workshop-attribute-trees-order':{button:'workshop-attribute-trees-trial',label:'属性の依存をたどる手順を組む',success:'環境が葉に届き、葉から得た型を使って親の型を求められました。',run:workshopAttributeTreesTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-attribute-trees-context':{button:'workshop-attribute-trees-trial',label:'構文と宣言を合わせて調べる',success:'木の形に周りの宣言の情報を加えると、診断を区別できました。',run:workshopAttributeTreesTrials.context.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-lantern-meanings-trees':{button:'workshop-lantern-meanings-trial',label:'選択の抽象構文木を組む',success:'具体構文の記号をたどり、実行に必要な条件と二つの枝を組めました。',run:workshopLanternMeaningsTrials.trees.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-lantern-meanings-trees':{button:'workshop-lantern-meanings-trial',label:'行き先の分かれ方を表す木を組む',success:'具体構文の記号をたどり、実行に必要な条件と二つの枝を組めました。',run:workshopLanternMeaningsTrials.trees.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-steps':{button:'workshop-lantern-meanings-trial',label:'操作の順を一手ずつ追う',success:'油の量に合わせて選んだ枝と、書き換えや知らせの順を追えました。',run:workshopLanternMeaningsTrials.steps.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-mapping':{button:'workshop-lantern-meanings-trial',label:'初めの値と結果を対応づける',success:'入力から結果を返す関数と、手順を実行した結果が一致しました。',run:workshopLanternMeaningsTrials.mapping.run,draw:drawNoticeLogicTable},
  'fpl-workshop-lantern-meanings-conditions':{button:'workshop-lantern-meanings-trial',label:'実行前の条件から実行後を確かめる',success:'初めの数に応じて、最後に保証できる条件を選べました。',run:workshopLanternMeaningsTrials.conditions.run,draw:drawNoticeLogicTable},
