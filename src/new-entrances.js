@@ -16626,7 +16626,7 @@ export const newEntrances={
  'workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record':{region:'workshop',title:"締切のある仕事の時間と記録の置き場所を、先に確保しよう",goal:"締切までの時間と記録を置く場所を取り分け、共同で使うときの待ちを見積もる",person:'lira',
   endingAlt:"模型の急ぐ合図と、後で集計する仕事が、同じ短い記録を扱います。集計で先に場所を使っている時も、合図が長く待たない設計が必要です。",
   intro:"模型の急ぐ合図と、後で集計する仕事が、同じ短い記録を扱います。集計で先に場所を使っている時も、合図が長く待たない設計が必要です。",
-  briefing:"時間とメモリを割り当て、共有する時の待ちを考えます。",
+  briefing:"作業に使う時間と机の広さを割り当てます。同じ記録を使う人が重なったときにどれだけ待つかも考えます。",
   lesson:"リアルタイム資源管理では、計算時間とメモリを決め、共有のために待つ時間や資源が足りない場合を確認します。優先順位だけで共有の待ちがなくなるわけではありません。",
   scenarios:[
    {...scenario("急ぐ仕事が動く前に、何を用意しますか？",embeddedResourceManagement.observe.choices,[embeddedResourceManagement.observe.answer],"決めた資源の範囲"),operationTrial:"fpl-workshop-reserve-real-time-resources-and-limit-blocking-from-a-shared-record-observe"},
