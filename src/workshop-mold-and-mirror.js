@@ -25,7 +25,7 @@ function query(receiver){
 const plain=new Lamp(),decorated=new Bright();
 const info={
  caption:'渡された実物によって、使える操作の情報が変わる',
- columns:['種類','調べた操作','何個の引数を受け取るか'],
+ columns:['種類','調べた操作','受け取る数はいくつか'],
  rows:[plain,decorated].map(receiver=>{
   const entry=query(receiver);
   return [entry.type,entry.method.name,String(entry.arity)];
@@ -36,7 +36,7 @@ function call(receiver,entry,args){
 }
 const revising={
  caption:'実物を交換したら、操作札も情報を取り直す',
- columns:['実物と使う札','渡す引数','始める前の確認と結果'],
+ columns:['実物と使う札','最初に渡す数','始める前の確認と結果'],
  rows:[
   ['Lampの札とLamp',plain,[3]],
   ['Lampのときの一枚の引数札をBrightにも使う',decorated,[3]],
@@ -47,7 +47,7 @@ const phases={
  caption:'処理を作る情報と、実行する物から調べる情報',
  columns:['機能','いつ使うか','例'],
  rows:[
-  ['メタプログラミング','プログラム自体を作ったり変えたりする','Rustのコンパイルで、ひな型から関数を二つ作る'],
+  ['別の手順を作ったり調べたりする仕事','プログラム自体を作ったり変えたりする','Rustのコンパイルで、ひな型から関数を二つ作る'],
   ['リフレクション','プログラムや物の種類・構造・操作の情報を調べる','Pythonでは実物から取った関数の引数をinspect.signatureで調べる'],
   ['組み合わせ','得た情報から、その物に合う操作を用意する','引数の数に従って札を変え、足りないときは呼ぶ前に知らせる'],
  ],

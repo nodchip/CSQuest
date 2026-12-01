@@ -9752,9 +9752,9 @@ const operationTrials={
  'fpl-workshop-waiting-equations-solutions':{button:'workshop-waiting-equations-trial',label:'条件を満たす種を全部調べる',success:'種が見つかる場合と、この規則では見つからない場合を区別できました。',run:workshopWaitingEquationsTrials.solutions.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-mold-and-mirror-generated':{button:'workshop-mold-and-mirror-trial',label:'ひな型から二つの関数を作る',success:'同じ形から違う計算を作り、それぞれの結果を確かめました。',run:workshopMoldAndMirrorTrials.generated.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-info':{button:'workshop-mold-and-mirror-trial',label:'使う道具から操作の情報を得る',success:'まだ実行していなくても、引数がいくつ要るか確かめられました。',run:workshopMoldAndMirrorTrials.info.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-revising':{button:'workshop-mold-and-mirror-trial',label:'変わった相手に合わせて札を作る',success:'古い札のまま動かさず、今の引数をそろえて使えました。',run:workshopMoldAndMirrorTrials.revising.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-mold-and-mirror-phases':{button:'workshop-mold-and-mirror-trial',label:'処理の生成と実物の調査を区別する',success:'処理の作成と、種類や引数の調査を区別し、使い分けられました。',run:workshopMoldAndMirrorTrials.phases.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-info':{button:'workshop-mold-and-mirror-trial',label:'使う道具から操作の情報を得る',success:'まだ仕事を始めていない手順でも、渡す数がいくつ要るか確かめられました。',run:workshopMoldAndMirrorTrials.info.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-revising':{button:'workshop-mold-and-mirror-trial',label:'変わった相手に合わせて札を作る',success:'今の手順に合わせて、渡す数をそろえられました。',run:workshopMoldAndMirrorTrials.revising.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-mold-and-mirror-phases':{button:'workshop-mold-and-mirror-trial',label:'処理の生成と実物の調査を区別する',success:'手順を作る仕事と、その手順がどんなものをいくつ受け取るか調べる仕事を使い分けられました。',run:workshopMoldAndMirrorTrials.phases.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-shared-mailbox-wait':{button:'workshop-shared-mailbox-trial',label:'容量がいっぱいの箱から一件読む',success:'Aが出るまでCを待たせ、空いた場所にCを入れられました。',run:workshopSharedMailboxTrials.wait.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-mailbox-schedules':{button:'workshop-shared-mailbox-trial',label:'一つの順と、二つの仕事の動きを比べる',success:'一人なら順を変え、二つの仕事なら受け手を進めて三件を届けられました。',run:workshopSharedMailboxTrials.schedules.run,draw:drawNoticeLogicTable},
