@@ -11232,6 +11232,9 @@ export const newEntrances={
    {...scenario("調べる時間が終わったら、次に試す手の評価と本番の手をどう区別しますか？",festivalMctsCases.move.choices,[festivalMctsCases.move.answer],"使える時間に達し、本番の手を選ぶ"),operationTrial:"fpl-workshop-use-another-practice-game-before-picking-the-festival-move-move"},
   ]},
  'workshop-narrow-the-lantern-towers-colors-before-backtracking':{region:'workshop',title:"後戻りする前に塔の色の候補を絞る",resultTitle:"塔の色の候補を絞り、戻って試す手間を減らせました",goal:"塔と色と制約を表し、後戻りと、隣の候補から使えない色を外す手順を比べましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"塔ごとにどの色を置くか決める欄を作り、使える色の候補と、隣の塔と違う色にする決まりを書く"},
+  },
   endingAlt:"職人が三つの塔の模型に違う色のガラスを入れ、隣の塔の色と照らし合わせています。",
   intro:"三つの塔につける灯りを選びます。使える色は塔ごとに決まっており、隣には同じ色を使えません。失敗したときにどこまで戻るか、先に候補を絞れるか調べます。",
   lesson:"制約充足では、変数に値を割り当てて条件を満たします。アーク整合性では、隣の変数のどの候補とも両立しない値を外し、戻って試す仕事を減らせる場合があります。",
