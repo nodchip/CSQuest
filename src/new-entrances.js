@@ -16379,6 +16379,10 @@ export const newEntrances={
    {...scenario("音や振動で知らせる場面を、別の道具でも使えるようにするには何を用意しますか？",gameMediaRepresentations.review.choices,[gameMediaRepresentations.review.answer],"素材ごとの使い方"),operationTrial:"fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review"},
   ]},
  'workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures':{region:'workshop',title:"遊びが重いとき、時間と記録の使い方を調べる",goal:"遊びが遅くなる場所を測る方法を選び、測った結果から分かる範囲を伝える。",person:'lira',
+  choiceLabels:{
+   0:{"0":"ゲームの言語と遊ぶ道具に合わせて、食い違いの調べ方、時間の測り方、絵や音の置き場の管理を分ける"},
+   1:{"2":"サンプルで見えた時間と実行を確認した箇所を分け、名前がなくても実行しなかったとは言い切らない。作業棚も範囲を区別する"},
+  },
   endingAlt:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
   intro:"工房は札が当たるか計算する模型を繰り返します。処理が動いている所を記録する道具と、データが占める大きさを測る道具があります。",
   briefing:"CPUのサンプリングで時間を使う処理を調べ、メモリの指標を別に確かめます。",
