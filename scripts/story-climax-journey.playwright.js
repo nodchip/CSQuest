@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-follow-three-weather-states-through-two-ferry-days":[["days:1", "run", "days:2", "run"], ["via:0", "run", "via:1", "run", "via:2", "run"], ["start:sunny", "run", "start:mix", "run"]],
+  "workshop-update-the-iris-estimate-after-measuring-a-petal":[["mark:45", "run", "mark:50", "run", "mark:55", "run"], ["first:silver", "run", "first:long", "run"], ["garden:0.5", "run", "garden:0.2", "run"]],
+  "workshop-keep-symbolic-seals-and-learned-numbers-for-different-jobs":[["store:north", "tower:none", "run", "tower:south", "run"], ["north:store", "south:tower", "run", "north:both", "south:none", "run"], ["gate:1", "river:0", "run", "river:1", "run", "gate:3", "river:3", "run"]],
   "workshop-combine-the-bell-and-dew-using-the-fog-as-a-common-cause":[["bell:yes", "dew:yes", "run", "bell:no", "dew:no", "run"], ["sky:all", "run", "sky:fog", "run", "sky:clear", "run"], ["dew:any", "run", "dew:yes", "run", "dew:no", "run"]],
   "workshop-draw-one-lantern-color-at-a-time-from-its-neighbors":[["same:1", "run", "same:3", "run"], ["order:left", "run", "order:right", "run"], ["hold:free", "start:white", "count:8", "run", "start:blue", "run", "count:64", "run", "hold:white", "run"]],
   "workshop-count-shared-coin-outcomes-only-once":[["heads:0", "run", "heads:1", "run", "heads:2", "run"], ["set:any", "run", "set:both", "run"], ["partner:right", "run", "partner:reverse", "run"]],
