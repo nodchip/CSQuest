@@ -15988,6 +15988,9 @@ export const newEntrances={
    {...scenario("台帳の新しい設定が、組織の共有の原則と合わなかったらどうしますか？",harborPolicyLevels.review.choices,[harborPolicyLevels.review.answer],"例外と見直し"),operationTrial:"fpl-workshop-assign-a-harbor-requirement-to-the-right-level-of-security-policy-review"},
   ]},
  'workshop-reduce-data-exposure-in-program-logs-and-database-exports':{region:'workshop',title:"台帳の写しから、渡す必要のない名前を外す",goal:"不要な開示が起きる場所、受け取れる人と影響、修正する順を選びます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"台帳を外に書き出すのを止めれば、道具の働きを控えた記録にも名前は一切出なくなる"},
+  },
   endingAlt:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
   intro:"港は集計を渡すつもりで、氏名と連絡先を含む写しを作っていました。別の工房が受ける記録にも、案内には不要な氏名が混じります。",
   briefing:"プログラムのログとデータベースから作る写しを確認し、目的に不要な個人情報が渡る箇所と対処の順を選びます。",
