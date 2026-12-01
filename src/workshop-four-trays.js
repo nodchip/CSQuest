@@ -94,7 +94,7 @@ const machine={
  ],
 };
 const nested={
- caption:'引数3で関数を作り、それを4に適用する',
+ caption:'3を渡して手順を作り、その手順に4を渡す',
  columns:['行った命令','残ったSの値','E','次のC','Dの数'],
  rows:result.trace.map(e=>[e.action,e.stack,e.environment,e.control,e.dump]),
 };
