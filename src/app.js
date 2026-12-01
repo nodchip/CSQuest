@@ -10059,7 +10059,7 @@ const operationTrials={
  'dm-valley-recovery-twice-redo':{button:'valley-recovery-twice-trial',label:'同じ頁の二重の反映を避ける',success:'頁ごとに既に反映した変更を区別できました。',run:valleyRecoveryTwiceTrials.redo.run,draw:drawNoticeLogicTable},
  'dm-valley-recovery-twice-repeat':{button:'valley-recovery-twice-trial',label:'補償ログを使って続ける',success:'確定した甲の記録を守り、未確定の乙だけを取り消せました。',run:valleyRecoveryTwiceTrials.repeat.run,draw:drawNoticeLogicTable},
 
- 'dm-valley-before-page-policy':{button:'valley-before-page-trial',label:'バッファの四つの方針を比べる',success:'頁がいつ保存されるかで、必要な復旧処理が変わると分かりました。',run:valleyBeforePageTrials.policy.run,draw:drawNoticeLogicTable},
+ 'dm-valley-before-page-policy':{button:'valley-before-page-trial',label:'手元の控えを使う四つの決まりを比べる',success:'頁がいつ保存されるかで、必要な復旧処理が変わると分かりました。',run:valleyBeforePageTrials.policy.run,draw:drawNoticeLogicTable},
  'dm-valley-before-page-writeAhead':{button:'valley-before-page-trial',label:'ログと頁を保存する順を試す',success:'頁の更新や確定の返事に必要なログを先に保存できます。',run:valleyBeforePageTrials.writeAhead.run,draw:drawNoticeLogicTable},
  'dm-valley-before-page-recover':{button:'valley-before-page-trial',label:'残った台帳とログから戻す',success:'確認できた確定の記録に従って二つの口座を戻せました。',run:valleyBeforePageTrials.recover.run,draw:drawNoticeLogicTable},
  'dm-valley-before-page-scope':{button:'valley-before-page-trial',label:'復旧で使える記録を見分ける',success:'書庫に残る記録で戻せる範囲と、独立した控えが必要な場合を見分けました。',run:valleyBeforePageTrials.scope.run},
