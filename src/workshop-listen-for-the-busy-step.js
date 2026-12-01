@@ -76,7 +76,7 @@ export const workshopListenForTheBusyStepTrials={
    if(selected.length!==1||measureChoices[selected[0]]===undefined)return {ok:false,lines:['一つ選んでから試しましょう。']};
    if(selected[0]!==1)return {ok:false,lines:['各区間の開始時刻と終了時刻をそれぞれ取ると内訳が出ます。']};
    return {ok:true,lines:['この端末で二つの区間の時間と計算結果を確かめました。'],
-    plot:{caption:'ブラウザーで今測った二つの区間',columns:['操作','経過時間','計算結果'],rows:measureHere()},
+    plot:{caption:'閲覧の道具で今測った二つの区間',columns:['操作','経過時間','計算結果'],rows:measureHere()},
    };
   },
  },

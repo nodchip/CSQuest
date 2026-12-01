@@ -352,7 +352,7 @@
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
+        "src/workshop-listen-for-the-busy-step.js": "f3b557f3c52ccbc721cd86385c44276f381c6270184440add798b32ea519f9eb",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
       }
     },
@@ -364,7 +364,7 @@
       "files": {
         "src/actual-benchmark.js": "28e0d4396feee767d4e0d1383c5f7f24e5207595078e7c2578af57076a0ce61c",
         "tests/actual-benchmark.test.js": "c9f7bd26523741f2bc770a535676e866722d31f97aa9010559194f4ecc474673",
-        "src/workshop-listen-for-the-busy-step.js": "6b250dce59161ea56ffb88c1d9f035056d7905222f13b38d3b362508c99e22e2",
+        "src/workshop-listen-for-the-busy-step.js": "f3b557f3c52ccbc721cd86385c44276f381c6270184440add798b32ea519f9eb",
         "tests/workshop-listen-for-the-busy-step.test.js": "fae8b1fbcfb678d25ddb97a1b723ba509ef7dc577a67dd39c5f92ae79403e3e2"
       }
     },
