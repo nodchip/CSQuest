@@ -10136,7 +10136,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("西から東へ4歩以内で行けることを確かめる中継点はどこですか？",midpointConfigurationMathCases.middle.choices,[midpointConfigurationMathCases.middle.answer],"西→森→峠→谷→東を結ぶ一方向の道"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-middle"},
    {...scenario("中継を一つずつ試すには、どれだけの作業領域を置きますか？",midpointConfigurationMathCases.reuse.choices,[midpointConfigurationMathCases.reuse.answer],"同じ判定を、構成の数が M 個の機械に使う"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-reuse"},
-   {...scenario("停止する決定性機械の構成数から、どのクラスの包含が従いますか？",midpointConfigurationMathCases.containment.choices,[midpointConfigurationMathCases.containment.answer],"同じ入力で、決定性の機械が同じ構成に戻る"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment"},
+   {...scenario("次の動きが一つに決まり、最後に止まる機械が取れる状態の数から、どの問題のまとまりが別のまとまりに含まれると分かりますか？",midpointConfigurationMathCases.containment.choices,[midpointConfigurationMathCases.containment.answer],"同じ入力で、決定性の機械が同じ構成に戻る"),operationTrial:"fpl-workshop-reach-the-far-gate-by-reusing-the-middle-check-containment"},
   ]},
  'workshop-teach-the-apprentices-how-to-estimate-work':{region:'workshop',title:"見習いが作業を見積もるための説明を選ぶ",resultTitle:"初めての仲間に仕事の見積もりを説明できました",goal:"六枚の説明から、初めて手伝う人が条件と見積もりを区別できるものを選びましょう。",person:'lira',
   endingAlt:"書庫の閲覧室で、案内役と見習いたちが表や計測の道具を見ながら話しています。",
