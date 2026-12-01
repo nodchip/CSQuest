@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=reservationTestMatrixAndDataGeneration;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
- assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["新規、途中から再開","空きあり、ちょうど、満員、許可しない形式","狭い／広い、ポインター／キーボード"]);
+ assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["新規、途中から再開","空きあり、ちょうど、満員、許可しない形式","狭い画面と広い画面、場所を指す操作とキーでの操作"]);
  assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["残席2・希望2、確認して残席0","以前の受付を読み、残席の重複変更をしない","残席0、受付なし。次の便を案内"]);
 });
 
