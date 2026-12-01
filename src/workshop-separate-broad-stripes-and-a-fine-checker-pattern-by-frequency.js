@@ -32,15 +32,18 @@ function transformClothGrid(values,sign){
   });
 }
 
-export function clothFrequencyImages(){
-  const original=transformClothGrid(clothInput.map(re=>({re,im:0})),-1);
+export function clothFrequencyImages(input=clothInput){
+  const original=transformClothGrid(input.map(re=>({re,im:0})),-1);
   const zero={re:0,im:0};
   const distance=index=>Math.min(index,clothSide-index);
   const closeToOrigin=k=>Math.hypot(distance(k%clothSide),distance(Math.floor(k/clothSide)))<=2;
   const low=original.map((value,k)=>closeToOrigin(k)?value:zero);
   const high=original.map((value,k)=>closeToOrigin(k)?zero:value);
   const recover=values=>transformClothGrid(values,1).map(value=>value.re/clothArea);
-  return {original:clothInput,low:recover(low),high:recover(high),spectrum:original};
+  const unpaired=transformClothGrid(original.map((value,k)=>k===1?value:zero),1);
+  return {original:input,low:recover(low),high:recover(high),spectrum:original,
+    unpaired:unpaired.map(value=>value.re/clothArea),
+    unpairedImaginaryPeak:Math.max(...unpaired.map(value=>Math.abs(value.im/clothArea)))};
 }
 
 import {drawNoticeLogicTable} from "./garden-notice-logic.js";

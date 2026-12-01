@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,44 +31,79 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/欠けたモザイクの九つのマスを、周りから補おう/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="solve";
-   const lab=p.locator('#new-reference figure');
-   const pixels=()=>lab.locator('canvas').evaluate(canvas=>[[77,77],[5,5]].map(([x,y])=>canvas.getContext('2d').getImageData(x,y,1,1).data[0]).join(','));
-   if(await pixels()!=='0,20')throw Error('initial mask or valid boundary incorrect');
-   await lab.getByRole('button',{name:'8\u56de\u88dc\u5b8c',exact:true}).focus();await p.keyboard.press('Space');
-   if(await pixels()!=='73,20')throw Error('masked update did not propagate');
-   await lab.getByRole('button',{name:'32\u56de\u88dc\u5b8c',exact:true}).click();
-   if(await pixels()!=='80,20'||!(await lab.getByRole('status').innerText()).includes('80.00'))throw Error('32 Poisson iterations failed to complete the expected image');
-   await answer([1]);await mustShow("観測済みのマスは未知の領域の条件として固定します。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("既知の境界を保ち、欠けたマスだけを更新します。最初の１回では中央の近くも初期値0なので、中央は変わりません。値は繰り返すうちに周りから伝わります。");await check();
-   await choice(1).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(1).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("周囲の平均は、右辺が0のポアソン方程式です。残したい勾配があれば右辺に反映し、外側の値と両立するように内部を求めます。");await check();
-   await answer([0]);await mustShow("見本が分かる例なら同じマスを隠して誤差を測れます。実物は欠けた元の値を知らないので、つながり方や別の証拠を調べます。");
-   await check();
-   if(!(await p.locator('#success-dialog').innerText()).includes("右辺が0の離散ポアソン方程式"))throw Error('lesson missing');
+   const quest=p.locator('[data-board-quest="workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["passes:0","run"],"中央の明るさ 0"],[["passes:1","run"],"色が変わった外側の石 0"],[["passes:8","run"],"中央の明るさ 72.5"],[["passes:32","run"],"中央の明るさ 79.9982"]],
+    [[["mode:smooth","run"],"中央の明るさ 79.9982"],[["mode:guide","run"],"中央の明るさ 99.998"]],
+    [[["passes:8","reference:known","run"],"元の石からの平均的なずれ 4.8591"],[["passes:32","run"],"元の石からの平均的なずれ 0.0012"],[["reference:missing","run"],"見本がないため測れない"]]
+   ];
+   const illustrated=[0, 1];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
+   });
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0){
+       const shades=await canvas.evaluate(c=>{
+        const ctx=c.getContext('2d');
+        const center=[Math.floor(c.width/2),Math.floor(c.height/2)];
+        return [ctx.getImageData(5,5,1,1).data[0],ctx.getImageData(...center,1,1).data[0]];
+       });
+       const expectedShade=[0,0,73,80][j];
+       if(shades[0]!==20||shades[1]!==expectedShade)throw Error('unexpected image sample '+shades);
+      }
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===2&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
+   if(!(await p.locator('#success-dialog').innerText()).includes("インペインティングは"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-restore-missing-mosaic-cells-by-solving-a-discrete-poisson-problem.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("中央の明るい印も戻せます"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');

@@ -19,14 +19,19 @@ const damagedTile=Array.from({length:tileSize**2},(_,i)=>{
 });
 const intactTile=Array.from({length:tileSize**2},(_,i)=>20+12*(i%tileSize)+8*Math.floor(i/tileSize));
 
-export function repairWorkshopTile(iterations) {
-  let pixels=intactTile.map((value,i)=>damagedTile[i]?0:value);
+export function repairWorkshopTile(iterations,{guide=false,raisedCenter=false}={}) {
+  const sample=intactTile.map((value,i)=>raisedCenter&&i===24?value+20:value);
+  const laplacian=(values,i)=>values[i-1]+values[i+1]+values[i-tileSize]+values[i+tileSize]-4*values[i];
+  const guidance=sample.map((_,i)=>guide&&damagedTile[i]?laplacian(sample,i):0);
+  let pixels=sample.map((value,i)=>damagedTile[i]?0:value);
   for(let step=0;step<iterations;step++) {
     pixels=pixels.map((value,i)=>damagedTile[i]?
-      (pixels[i-1]+pixels[i+1]+pixels[i-tileSize]+pixels[i+tileSize])/4:value);
+      (pixels[i-1]+pixels[i+1]+pixels[i-tileSize]+pixels[i+tileSize]-guidance[i])/4:value);
   }
-  const squared=pixels.reduce((sum,value,i)=>sum+(damagedTile[i]?(value-intactTile[i])**2:0),0);
-  return {pixels,error:Math.sqrt(squared/9)};
+  const squared=pixels.reduce((sum,value,i)=>sum+(damagedTile[i]?(value-sample[i])**2:0),0);
+  const boundaryChanges=pixels.filter((value,i)=>!damagedTile[i]&&value!==sample[i]).length;
+  const residual=Math.max(...pixels.map((_,i)=>damagedTile[i]?Math.abs(laplacian(pixels,i)-guidance[i]):0));
+  return {pixels,error:Math.sqrt(squared/9),boundaryChanges,residual};
 }
 
 export function drawMissingTile(container,plot) {
