@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=mobileLanguagesAndToolchains;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["固定の入力で返す時刻と、空の結果を検査","KotlinやSwiftで使うOSのAPI、画面が隠れる・戻る場合を確認","対象OSのバージョンでビルドし、試験できる構成を用意"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["画面の大きさやOS版、設定の組合せを繰り返す","実際のセンサーの変動、電力や動作、使う人の操作を確認","ログ、デバッガー、試験の記録を条件とともに残す"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["画面の大きさやOS版、設定の組合せを繰り返す","実際のセンサーの変動、電力や動作、使う人の操作を確認","動いた記録、途中で止めて調べた結果、試験の記録を、条件とともに残す"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
