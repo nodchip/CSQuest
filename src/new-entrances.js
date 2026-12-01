@@ -10668,11 +10668,11 @@ export const newEntrances={
  'workshop-choose-what-a-balanced-tree-must-keep-true':{region:'workshop',title:"木の形を保つ条件を比べる",resultTitle:"三つの木で、保つ順序と形を見分けられました",goal:"札を探す木と、いちばん小さい札をすぐ取り出せる木の約束を比べる",person:'lira',
   endingAlt:"工房の係が枝の高さがそろった棚と、先に使う小さい札を置く木枠を見比べる。",
   intro:"探す札を早く見つける木と、いちばん小さい札を早く出す木を比べます。木が片側に伸びたときと、色の約束を調べるときの違いを確かめましょう。",
-  briefing:"AVL木、赤黒木、ヒープで確認する条件を比べよう。",
+  briefing:"枝ごとの高さをそろえる棚、色で枝を分ける棚、先に取り出す札を決めておく棚で、それぞれの決まりを比べよう。",
   lesson:"AVL木は節の左右の高さの差を抑え、必要な時に探索の大小順を保って回転します。赤黒木は赤い節の連続と黒い節の数などの条件で高さを抑えます。最小ヒープは親が子以下という順を保ち、最小を見つけやすくします。探索木の左右の大小とは違う条件です。",
   scenarios:[
    {...scenario("30、20、10が左に続きました。順序を保ち、高さの差を直すには？",balancedTreesAndHeapOrder.avl.choices,[balancedTreesAndHeapOrder.avl.answer],"真ん中の値と、両側の値に注目します。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-avl"},
-   {...scenario("赤黒木で、色によって確認するのはどの条件ですか？",balancedTreesAndHeapOrder.colors.choices,[balancedTreesAndHeapOrder.colors.answer],"隣り合う色と、一つの道にある黒い節を分けます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors"},
+   {...scenario("赤と黒の札で枝を分ける棚では、色を見てどんな決まりを確かめますか？",balancedTreesAndHeapOrder.colors.choices,[balancedTreesAndHeapOrder.colors.answer],"隣り合う色と、一つの道にある黒い節を分けます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-colors"},
    {...scenario("左に7、右に4がある最小ヒープです。どこが条件ですか？",balancedTreesAndHeapOrder.heap.choices,[balancedTreesAndHeapOrder.heap.answer],"各節とすぐ下の子を見ます。"),operationTrial:"fpl-workshop-choose-what-a-balanced-tree-must-keep-true-heap"},
   ]},
  'workshop-keep-one-entry-for-each-kind-of-flower':{region:'workshop',title:"花の種類を重複させずに数える",resultTitle:"二つの場所で見つけた花の種類を比べられました",goal:"同じ種類を一回ずつ数え、共通する種類と片側だけの種類を求めよう。",person:'lira',
