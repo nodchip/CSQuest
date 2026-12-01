@@ -15393,6 +15393,9 @@ export const newEntrances={
    {...scenario("すでに届いた偽の知らせから何を学び、何を確認しますか？",reviewAiDataAndImpersonation.review.choices,[reviewAiDataAndImpersonation.review.answer],"運用中に気づいた兆候"),operationTrial:"fpl-workshop-review-ai-data-rights-and-protect-confirmation-from-false-messages-review"},
   ]},
  'workshop-separate-hardware-boundaries-from-claims-about-speed-and-safety':{region:'workshop',title:"速い計算の道具を使う前に、記録や鍵をどこで守るか決めよう",goal:"計算を速める役割と、秘密を守る境界の役割を分けます。",person:'lira',
+  choiceLabels:{
+   1:{"1":"使う人に見える画面が変わらなければ、機械の部品の違いは何の影響もない"},
+  },
   endingAlt:"港の保管庫には仕事を分ける仕切りと、暗号の処理を速める道具があります。別の仕事に結果が直接見えなくても、部品を共有する場合があります。",
   intro:"港の保管庫に、仕事を分ける仕切りと、手紙に早く封をする道具があるの。仕切った仕事同士が同じ部品を使うなら、何を確かめれば安心かしら？",
   briefing:"仕事を隔てる仕組みと暗号処理を速める装置を例に、共有部品が残る条件を考えます。",
