@@ -10834,6 +10834,10 @@ export const newEntrances={
    {...scenario("XとYに次の候補があります。ここまでと残りの値でどう考えますか？",exponentialSearchAndBounds.priority.choices,[exponentialSearchAndBounds.priority.answer],"ここまでに使った量と、残りの下限を合わせます。"),operationTrial:"fpl-workshop-stop-exploring-a-branch-that-cannot-improve-the-answer-priority"},
   ]},
  'workshop-find-the-same-product-by-repeating-or-calling-smaller-steps':{region:'workshop',title:"同じ掛け算を、二通りの手順で確かめる",resultTitle:"二つのやり方で、同じ積を求められました",goal:"同じ積を出す二つの手順で、途中の数と終わる条件を比べる",person:'lira',
+  choiceLabels:{
+   1:{"2":"残りを同じ手順に頼むとき、先に使った4を途中の値として覚えておく必要はない"},
+   2:{"1":"残りの計算を同じ手順に頼む方法は、どの言語のどの呼び方でも、続きを覚える置き場が要らない"},
+  },
   endingAlt:"工房の係が一つの計算台で値を順に更新し、別の係は小さい問いの札を重ねて待つ様子を確かめている。",
   intro:"一から四までの数を掛けます。途中の値をその場で更新する場合と、小さい問いの結果を待つ場合を試しましょう。",
   briefing:"繰り返しと、より小さな問題を呼び出す再帰で同じ積を求めます。",
