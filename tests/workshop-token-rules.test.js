@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopTokenRulesTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,0,2,1]);
- assert.deepEqual(trials.pieces.run([1]).plot.rows.map(r=>r[2]),['文として受け取る','文として受け取る','構文の規則に合わない','構文の規則に合わない','字句の誤り @']);
+ assert.deepEqual(trials.pieces.run([1]).plot.rows.map(r=>r[2]),['文として受け取る','文として受け取る','構文の規則に合わない','構文の規則に合わない','札に分けるところで止まる @']);
  assert.match(trials.pieces.run([1]).plot.rows[0][1],/^名前 ifx/);
  assert.match(trials.pieces.run([1]).plot.rows[1][1],/^予約語 if ／ 名前 x/);
  assert.deepEqual(trials.grammar.run([1]).plot.rows,[['(())','拒否','受理'],['()()','受理','受理'],['(()','拒否','拒否']]);

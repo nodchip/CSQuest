@@ -54,7 +54,7 @@ async page=>{
    await trial();await mustShow('予約語 if ／ 名前 x');await check();
    await answer([0]);await mustShow('^[0-9]+');await check();
    await answer([0]);await mustShow('文字、区切り');await check();
-   await answer([2]);await mustShow('字句の誤り @');await mustShow('構文の規則に合わない');
+   await answer([2]);await mustShow('札に分けるところで止まる @');await mustShow('構文の規則に合わない');
    if(await report.getByRole('table',{name:'文字の列から種類の付いた札へ'}).getByRole('rowheader').count()!==5)throw Error('token cases missing');
    await check();await answer([1]);await mustShow('(())');await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('字句解析'))throw Error('lesson missing');

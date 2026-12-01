@@ -9938,8 +9938,8 @@ const operationTrials={
  'fpl-workshop-token-rules-pieces':{button:'workshop-token-rules-trial',label:'文字の列を種類の付いた札にする',success:'空白と最長一致で、名前と予約語を区別できました。',run:workshopTokenRulesTrials.pieces.run,draw:drawNoticeLogicTable},
  'fpl-workshop-token-rules-patterns':{button:'workshop-token-rules-trial',label:'札を抜き出すための文字の決まりを選ぶ',success:'最長の名前、複数桁の数、等号の札を区別して読めました。',run:workshopTokenRulesTrials.patterns.run,draw:drawNoticeLogicTable},
  'fpl-workshop-token-rules-vocabulary':{button:'workshop-token-rules-trial',label:'巻物を読む段階を確かめる',success:'文字から文がする仕事まで、呼び方を区別できました。',run:workshopTokenRulesTrials.vocabulary.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-handoff':{button:'workshop-token-rules-trial',label:'字句の誤りと構文の誤りを探す',success:'読めない文字と、読むことはできても合わない順を区別できました。',run:workshopTokenRulesTrials.handoff.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-token-rules-grammar':{button:'workshop-token-rules-trial',label:'文脈自由文法で入れ子を読む',success:'平らな繰返しと、内側にも組を置ける文法を区別できました。',run:workshopTokenRulesTrials.grammar.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-token-rules-handoff':{button:'workshop-token-rules-trial',label:'文字を札に分け、どこで読めなくなるか調べる',success:'読めない文字と、読むことはできても合わない順を区別できました。',run:workshopTokenRulesTrials.handoff.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-token-rules-grammar':{button:'workshop-token-rules-trial',label:'括弧が何重にもなる巻物を読む',success:'平らな繰返しと、内側にも組を置ける文法を区別できました。',run:workshopTokenRulesTrials.grammar.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-counted-vectors-pi':{button:'workshop-counted-vectors-trial',label:'数によって結果の型を変える',success:'渡した値に応じて、違う長さの列を作れました。',run:workshopCountedVectorsTrials.pi.run,draw:drawNoticeLogicTable},
  'fpl-workshop-counted-vectors-sigma':{button:'workshop-counted-vectors-trial',label:'添える数と列の長さを合わせる',success:'二つの石の列に、その長さを表す数を添えられました。',run:workshopCountedVectorsTrials.sigma.run,draw:drawNoticeLogicTable},
