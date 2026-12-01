@@ -1,4 +1,4 @@
-# 霧を確かめてから道を選ぶ価値が分かりました
+# 霧の知らせを聞いてから道を選ぼう
 
 CS2023 の AI-Agents を扱う。状態に応じた手を選ぶ価値と、必要な情報を得る費用を比較した。
 
@@ -8,6 +8,11 @@ CS2023 の AI-Agents を扱う。状態に応じた手を選ぶ価値と、必�
 
 観測が正確な固定模型。観測誤差、一般の MDP の証明、任意の情報収集の設計は評価しない。
 
+## 操作型での確認
+
+霧の日6割に対し、確認前に道を固定すると近道6、遠回り5。完全な観測に応じて道を変えると平均3で、手間代1を加えると4。毎回遠回り、または手間代3で観測する場合は6になり、確認しない方が少ない。二日間の舟でも、今日の仕事と明日の観測で仕事を変えるかを操作して比較する。予報の誤りや観測費用の不確実性は扱わない。
+
 - [CS2023 原典](https://ieeecs-media.computer.org/media/education/reports/CS2023.pdf)
 - [AI-Agents 対応表](coverage-ai-agents.md)
 - [渡し舟の有限のMDPの検証](workshop-plan-for-two-ferry-days-with-action-dependent-chances-audit.md)
+- [Howard の情報価値の論文](https://ieeexplore.ieee.org/document/4082064)

@@ -47,6 +47,7 @@ import {workshopLanternChanceExperiments} from './workshop-lantern-chance-experi
 import {workshopFerryRecordExperiments} from './workshop-ferry-record-experiments.js';
 import {workshopProcessPlanningExperiments} from './workshop-process-planning-experiments.js';
 import {workshopRoutePlansExperiments} from './workshop-route-plans-experiments.js';
+import {workshopFerryHelperExperiments} from './workshop-ferry-helper-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -256,6 +257,7 @@ const experiments = {
   ...workshopFerryRecordExperiments,
   ...workshopProcessPlanningExperiments,
   ...workshopRoutePlansExperiments,
+  ...workshopFerryHelperExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
