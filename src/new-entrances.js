@@ -10646,10 +10646,15 @@ export const newEntrances={
    {...scenario("規則a(b|c)*dで札の全体を調べます。どの結果になりますか？",reviewCoreAlgorithmExamples.regex.choices,[reviewCoreAlgorithmExamples.regex.answer],"繰り返しの0回と、最後の文字を見ます。"),operationTrial:"fpl-workshop-review-seven-specialized-ways-to-solve-archive-tasks-regex"},
   ]},
  'workshop-follow-the-archive-mark-through-a-hash-block':{region:'workshop',title:"三つの文字から文庫の照合印を作る",resultTitle:"三つの文字から照合用の印を計算できました",goal:"文字に長さの記録を加え、順に計算して文庫の照合印を確かめる",person:'lira',
+  choiceLabels:{
+   0:{"2":"中身から作った照合の印を、元の文字の末尾にそのまま付ける"},
+   1:{"2":"元の abc に同じ方法で64回封をし、できたものを返す"},
+   2:{"0":"渡した文字の並びが3バイトなら、出来上がる照合の印も3バイトになる","1":"中身から作った照合の印には、元の abc をそのまま取り出す鍵が含まれる"},
+  },
   endingAlt:"書庫の係が三文字の短い札と、処理の途中で並べ直した印を照らし合わせている。",
   intro:"書庫の札に照合用の印を付けます。同じ三文字から決まった印を作る途中で、どんな値を使うか見ましょう。",
   briefing:"同じ入力から決まった長さの照合値を求める計算を、ここではハッシュと呼びます。入力の整え方、次の計算に使う値、最後の照合値を順に確かめます。",
-  lesson:"SHA-256では、長さに関する情報を添えてブロックを作り、32ビットの語を広げます。各ブロックで定められた64回の状態更新を行います。同じ入力は同じ256ビットの結果に変わります。結果の一致は、送った人の身元まで示すものではありません。",
+  lesson:"SHA-256では、長さに関する情報を添えてブロックを作り、32ビットの語を広げます。各ブロックで定められた64回の状態更新を行います。同じ入力は同じ256ビットの結果に変わります。結果の一致は、送った人の身元まで示すものではありません。SHA-256はハッシュ関数で、平文を鍵で暗号化して復号できる形にする処理とは異なります。",
   scenarios:[
    {...scenario("abcに長さの情報を添えます。どう加工しますか？",sha256AlgorithmStages.pad.choices,[sha256AlgorithmStages.pad.answer],"入力は3バイトです。末尾の長さはビットで表します。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-pad"},
    {...scenario("はじめの16語から何をしますか？",sha256AlgorithmStages.words.choices,[sha256AlgorithmStages.words.answer],"定められた規則で次の語を広げます。"),operationTrial:"fpl-workshop-follow-the-archive-mark-through-a-hash-block-words"},
