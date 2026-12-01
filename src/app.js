@@ -9992,7 +9992,7 @@ const operationTrials={
  'fpl-workshop-shared-pouch-design':{button:'workshop-shared-pouch-trial',label:'三つの袋で品を試す',success:'一つの袋の設計を二種類の品に使えました。',run:workshopSharedPouchTrials.design.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-pouch-contract':{button:'workshop-shared-pouch-trial',label:'列の先頭と結果の型を照合する',success:'列に渡す型から、結果の型を決められました。',run:workshopSharedPouchTrials.contract.run,draw:drawNoticeLogicTable},
  'fpl-workshop-shared-pouch-collection':{button:'workshop-shared-pouch-trial',label:'型を指定した列に値を入れる',success:'異なる型の列を同じ設計で作り、別々の値を取り出せました。',run:workshopSharedPouchTrials.collection.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-shared-pouch-bound':{button:'workshop-shared-pouch-trial',label:'道具が必要とする型の条件を選ぶ',success:'条件がない型変数と、比較する条件を付けた型変数を使い分けられました。',run:workshopSharedPouchTrials.bound.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-shared-pouch-bound':{button:'workshop-shared-pouch-trial',label:'道具が必要とする型の条件を選ぶ',success:'そのまま入れられる札と、比べる約束が要る札を使い分けられました。',run:workshopSharedPouchTrials.bound.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-typing-time-timing':{button:'workshop-typing-time-trial',label:'二つの言語と二つの経路を比べる',success:'検査する時点と、実行中に通る経路を区別できました。',run:workshopTypingTimeTrials.timing.run,draw:drawNoticeLogicTable},
  'fpl-workshop-typing-time-repair':{button:'workshop-typing-time-trial',label:'式の札を入れ替えて試す',success:'誤りが出た式を直し、整数8を得られました。',run:workshopTypingTimeTrials.repair.run,draw:drawNoticeLogicTable},
