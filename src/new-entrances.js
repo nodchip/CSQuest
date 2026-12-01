@@ -11130,7 +11130,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("長さnの札の並びを読む偶奇の機械は、何回遷移しますか？",machineTimeLanguageCases.parity.choices,[machineTimeLanguageCases.parity.answer],"左から一つずつ見て、印1の偶奇を切り替える"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-parity"},
    {...scenario("候補を選ぶ枝がある場合、非決定性機械の時間をどう数えますか？",machineTimeLanguageCases.branches.choices,[machineTimeLanguageCases.branches.answer],"四つの候補を表す2ビットを、枝で1ビットずつ選ぶ"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-branches"},
-   {...scenario("多項式時間で止まる非決定性の判定は、決定性の機械でどのように判定できますか？",machineTimeLanguageCases.timeFamilies.choices,[machineTimeLanguageCases.timeFamilies.answer],"長さ n の入力を扱う判定の時間クラス"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies"},
+   {...scenario("多項式時間で止まる非決定性の判定は、決定性の機械でどのように判定できますか？",machineTimeLanguageCases.timeFamilies.choices,[machineTimeLanguageCases.timeFamilies.answer],"長さ n の札を受け取ったとき、判定にかかる時間がどのように増えるかを見る"),operationTrial:"fpl-workshop-count-transitions-per-path-before-counting-all-paths-timeFamilies"},
   ]},
  'workshop-encode-an-accepting-machine-record-as-conditions':{region:'workshop',title:"機械の受理記録を条件に置き換える",resultTitle:"受理までの記録を条件の組にできました",goal:"最初の記録から機械が受け入れるまで、隣り合う行が守る条件を並べる",person:'lira',
   endingAlt:"記録係が、作業机に三列に並んだ色付きの陶板を確かめています。",
