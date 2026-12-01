@@ -7609,9 +7609,12 @@ export const newEntrances={
    {...scenario("受付の安全と使いやすさを保って、どう性能を見直しますか？",workshopChooseAPlanForEachMachineTrials.tradeoffs.choices,[workshopChooseAPlanForEachMachineTrials.tradeoffs.answer],"守りたい条件を残したまま測る方法を考えます。"),operationTrial:"fpl-workshop-choose-a-plan-for-each-machine-tradeoffs"},
   ]},
  'workshop-keep-an-old-tool-working-in-a-new-shop':{region:'workshop',title:"古い道具を使い続けながら、新しい仕事にも対応する",goal:"用途が求める機能を増やし、以前から使う窓口をどこまで保つか調べよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"どんな用途でも、残す記録の数を同じように増やせば解決します。","2":"速い中央の計算台があれば、権限、通信、時刻を扱う機能は必要なくなります。"},
+  },
   endingAlt:"工房の仲間が新しい装置につないだ後も、以前の道具が同じ持ち方で使えることを試す。",
   intro:"新しい工房で通信、音の再生、二人で使う台帳を動かします。以前の道具も持ってきた人がいます。用途に合わせて仕組みを変えながら、以前の道具で続けられることと、守るために変えることを決めてください。",
-  lesson:"安全、通信、マルチメディア、並列や分散の仕事は、OSが必要とする仕組みに影響します。使い続けられる窓口は利用者の仕事を守り、新しい仕組みは機能や安全の改善を助けます。古い動きをどこまで保つか決め、新旧と変更した場合を分けて試します。",
+  lesson:"安全、通信、マルチメディア、並列や分散の仕事は、OSが必要とする仕組みに影響します。使い続けられる窓口は利用者の仕事を守り、新しい仕組みは機能や安全の改善を助けます。古い動きをどこまで保つか決め、新旧と変更した場合を分けて試します。扱えるファイルの数だけでは、通信や時間を守る仕事で必要なOSの機能は判断できません。CPUの性能を上げることとは別に、必要な権限や通信、時刻を扱うOSの機能を確かめます。",
   scenarios:[
    {...scenario("秘密の保管、通信、音、共同の記録を扱うとき、作業台を預かる仕組みに何を任せますか？",workshopKeepAnOldToolWorkingInANewShopTrials.uses.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.uses.answer],"同じ機械で動いても、使う機能は異なります。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-uses"},
    {...scenario("通信口や音の準備、二人の記録を、どう扱うと結果が変わりますか？",workshopKeepAnOldToolWorkingInANewShopTrials.responses.choices,[workshopKeepAnOldToolWorkingInANewShopTrials.responses.answer],"各場面で同じ条件を使い、別の仕組みを試します。"),operationTrial:"fpl-workshop-keep-an-old-tool-working-in-a-new-shop-responses"},
