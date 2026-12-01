@@ -5915,7 +5915,7 @@ export const newEntrances={
   intro:'リラは、灯りの箱を順に調べ、必要な数と、手入れした記録を分けて残したいそうです。どの名前を作るか、どの条件で命令を続けるかを選び、すべての札を読み切ってください。',
   lesson:'宣言は名前の結びつきを作り、代入は変数の値を書き換えます。式は値を求め、命令は処理を行います。関数に値を求める計算を任せ、手続きに帳面の更新を任せることができます。回数が決まった反復と、条件で終わる反復を使い分けます。反復子は次の値があるかを知らせます。',
   scenarios:[
-   {...scenario("外には値が変わらない札 limit と、数を書き換えられる箱 total があります。内側には同じ名前の別の箱 total を用意しました。内側から数を書いたときと、外側から書いたときは、どの箱が変わりますか？",workshopLanternProceduresTrials.names.choices,[workshopLanternProceduresTrials.names.answer],'同じ名前でも、その場で一番近い宣言に結びつきます。'),operationTrial:'fpl-workshop-lantern-procedures-names'},
+   {...scenario("工房の壁の黒板には「total：1」、奥の作業室の黒板には「total：2」と書いてあります。壁には書き換えない札 limit もあります。作業室の板に1を足し、工房に戻って壁の板に2を足します。どの板にいくつ残るでしょう？",workshopLanternProceduresTrials.names.choices,[workshopLanternProceduresTrials.names.answer],'黒板は二枚です。作業室の板に数を書いても、壁の板の数は変わりません。'),operationTrial:'fpl-workshop-lantern-procedures-names'},
    {...scenario("灯りごとに必要な数を求め、点灯を確かめた印を帳面に一行足します。答えを返す道具と、帳面に印を残す道具は、それぞれどう使いますか？",workshopLanternProceduresTrials.commands.choices,[workshopLanternProceduresTrials.commands.answer],'使う数を返す処理と、変化を起こすために呼ぶ処理を分けます。'),operationTrial:'fpl-workshop-lantern-procedures-commands'},
    {...scenario('札が5枚ある作業と、準備ができるまで続ける作業があります。どちらも回数を先に決められますか？',workshopLanternProceduresTrials.repeat.choices,[workshopLanternProceduresTrials.repeat.answer],'0回で終わる場合や、途中で条件が変わる場合も試します。'),operationTrial:'fpl-workshop-lantern-procedures-repeat'},
    {...sequence('反復子から2、0、3の順で札が届きます。値が0の札も扱って、列の終わりで止まる手順を組んでください。',workshopLanternProceduresTrials.iterator.choices,workshopLanternProceduresTrials.iterator.answer,'値を読むたびに、反復子の done にも注目します。'),operationTrial:'fpl-workshop-lantern-procedures-iterator'},

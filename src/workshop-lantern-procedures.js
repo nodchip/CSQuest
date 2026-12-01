@@ -13,9 +13,9 @@ function declarations(){
  return [String(limit),String(outside),String(inner),String(before),String(total)];
 }
 const names={
- caption:'宣言と代入で見える値を比べる',
- columns:['場面','limit','外の開始時の total','内の代入後の total','外へ出た直後','外の代入後'],
- rows:[['外側に total=1、内側に別の total=2',...declarations()]],
+ caption:'壁と作業室の黒板に残る数を比べる',
+ columns:['試したこと','決まった上限（limit）','壁の板（開始時）','作業室の板（作業後）','壁の板（戻った直後）','壁の板（作業後）'],
+ rows:[['壁の板は1、作業室の板は2から始める',...declarations()]],
 };
 const requirement=lamp=>lamp.ready?lamp.count*2:0;
 function report(lamp,ledger){ledger.push(lamp.name+' を確認');}
@@ -72,13 +72,13 @@ function single(choices,answer,feedback,plot){
 }
 export const workshopLanternProceduresTrials={
  names:single([
-  '内側で total を新しく宣言するので、内の代入後は3、外へ出た直後は1です。外への次の代入で3になります。',
-  '内側で同じ名前を使ったので、外の total も同時に3になります。',
-  'limit と total をどちらも宣言したので、後でどちらも同じように代入できます。',
+  '作業室の板は3。工房に戻った直後、壁の板は1のまま。壁の板に2を足すと3になる。',
+  '板の名前がどちらも total なので、作業室の板に書くと壁の板も3になる。',
+  '壁と作業室の板が別々なので、上限の limit も自由に書き換えられる。',
  ],0,[
-  '宣言で結びつきを作ります。同じ名前の内側と外側を分け、最も近い変数へ代入します。',
-  '内側で新しく作った total が外側を隠しています。内側の代入では外側は変わりません。',
-  '例の limit は定数です。値を読むことはできますが、再代入できません。',
+  'どちらも total ですが、奥の作業室ではそこで用意した板を使います。壁の板が変わるのは、工房に戻ってからです。',
+  '工房の壁と奥の作業室には別々の板があります。作業室で1を足したとき、壁の板は変わりません。',
+  '上限を示す札の limit は、読むだけの決まりです。黒板の数とは違い、書き換えられません。',
  ],names),
  commands:single([
   '帳面に書く命令も 0 または灯りの数を返す式として使います。',
