@@ -14841,7 +14841,7 @@ export const newEntrances={
   intro:"工房は四つの便を保存します。番号で一つ読む場合と、門を指定して出発時刻順に読む場合を調べます。",
   lesson:"APIが必要とする検索、並べ方、更新を考えてデータ構造と保存方法を決めます。索引は問い合わせの道筋を変えられます。保存後に読み直せること、同じ結果が出ること、更新や性能の費用を分けて調べます。",
   scenarios:[
-   {...scenario("二つの呼び出しを用意するにはどんな記録と索引を使いますか？",tripApiDataStructuresAndPersistentIndex.observe.choices,[tripApiDataStructuresAndPersistentIndex.observe.answer],"APIで使う二つの読み方"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-observe"},
+   {...scenario("二つの呼び出しを用意するにはどんな記録と索引を使いますか？",tripApiDataStructuresAndPersistentIndex.observe.choices,[tripApiDataStructuresAndPersistentIndex.observe.answer],"予約を受け付ける窓口が使う二通りの読み方"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-observe"},
    {...scenario("SQLiteで出た計画と、閉じて開き直した結果から何が分かりますか？",tripApiDataStructuresAndPersistentIndex.review.choices,[tripApiDataStructuresAndPersistentIndex.review.answer],"SQLiteの短い記録で比較"),operationTrial:"fpl-workshop-choose-data-structures-and-a-storage-index-for-a-trip-api-review"},
   ]},
  'workshop-trace-which-ferry-requirements-are-covered-by-a-design-and-tests':{region:'workshop',title:"要件と設計と試験を並べ、確かめていない経路を見つけよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
