@@ -4770,6 +4770,9 @@ export const newEntrances={
    {...scenario('修正する報告と、表示が適切だった報告を区別しました。公開前に何を確かめ、相談はどう受けますか？',guideSourceReviewTrials.assure.choices,[guideSourceReviewTrials.assure.answer],'実際の出典と貢献、利用許諾、結果を調べ直す手段を考えます。'),operationTrial:'sep-guide-source-review-assure'},
   ]},
  'guide-training-sources':{region:'guide',title:'案内図を作る仕組みが学ぶ資料を選ぶ',goal:'学習や公開で使う資料の条件と、できた図について確かめることを決める',person:'marta',
+  choiceLabels:{
+   4:{"0":"米国の著作権とフェアユースの資料と、EU で幅広い用途向けに判断や生成をする仕組みの提供者が、著作権を守る方針や学んだ内容の概要を示す義務を分ける"},
+  },
   endingAlt:'マルタと絵を描く人たちが学習用に届けた絵を分け、できた案内図を元になる絵と比べる',
   intro:'案内図を作る道具には、いろいろな絵や記録を使って学んでもらいます。だれの何を使えるか、できた案内図はどう調べるかを、作者たちと一緒に考えます。',
   lesson:'資料を集めて保存すること、学習に使うこと、できた案内を配ることは、別々に条件を確かめます。どこから得たか、許された用途、似た表現をどう確認するかを残します。作者の声や利用者の役に立つ方法も考えます。',
