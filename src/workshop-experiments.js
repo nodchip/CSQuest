@@ -11,6 +11,8 @@ import {workshopLampExperiments} from './workshop-lamp-experiments.js';
 import {workshopConnectedToolsExperiments} from './workshop-connected-tools-experiments.js';
 import {workshopTrayExperiment} from './workshop-tray-experiment.js';
 import {workshopFabricationExperiments} from './workshop-fabrication-experiments.js';
+import {workshopMazeExperiment} from './workshop-maze-experiment.js';
+import {workshopDeliveryLinksExperiments} from './workshop-delivery-links-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -184,6 +186,8 @@ const experiments = {
   ...workshopConnectedToolsExperiments,
   'workshop-model-a-token-tray-with-a-pocket-and-reopen-it-in-a-cad-package':workshopTrayExperiment,
   ...workshopFabricationExperiments,
+  'workshop-check-two-simulated-toolpaths-against-a-tabletop-maze':workshopMazeExperiment,
+  ...workshopDeliveryLinksExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;

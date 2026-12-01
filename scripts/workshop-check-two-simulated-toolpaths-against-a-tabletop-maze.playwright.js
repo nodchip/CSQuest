@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [213,390,1200,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -31,50 +31,70 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/迷路の溝をたどれるよう、削る道筋を確かめる/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
-   const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-check-two-simulated-toolpaths-against-a-tabletop-maze-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage="pathMode";
-   const lab=p.locator('#new-reference figure');
-   const frame=()=>lab.locator('canvas').evaluate(canvas=>canvas.toDataURL());
-   const original=await frame();
-   const shortcut=lab.getByRole('button',{name:'\u59cb\u70b9\u304b\u3089\u7d42\u70b9\u3078\u307e\u3063\u3059\u3050\u9032\u3080',exact:true});
-   await shortcut.focus();await p.keyboard.press('Space');
-   if(await frame()===original||!(await lab.getByRole('status').innerText()).includes('168.73'))throw Error('shortcut was not drawn with the measured excess volume');
-   const cadPresent=await p.evaluate(async()=>{
-     const response=await fetch('./docs/csquest-wooden-maze.FCStd');
-     if(!response.ok)return false;
-     const data=new Uint8Array(await response.arrayBuffer());
-     return data.length>4000&&data[0]===80&&data[1]===75&&data[2]===3&&data[3]===4;
+   const quest=p.locator('[data-board-quest="workshop-check-two-simulated-toolpaths-against-a-tabletop-maze"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const status=p.locator('#experiment-status');
+   await resume();await open();await quest.click();
+   const run=p.locator('[data-experiment-action="run"]');
+   await p.locator('[data-experiment-action]').first().waitFor();
+   stage='operate and paint and compare experiment pictures';
+   if(await p.locator('#new-check').count())throw Error('the untried scene can advance');
+   const trials=[
+    [[["path:groove","radius:1","run"],"目安 0 mm³"],[["path:straight","run"],"目安 168.375 mm³"],[["path:groove","radius:3","run"],"目安 326.5 mm³"]],
+    [[["origin:origin","ready:high","run"],"最後に向かう所 50、34 mm"],[["origin:previous","run"],"途中で台の外を指す"],[["origin:origin","ready:low","run"],"最初の移動で刃が台に触れるか 触れる"]],
+    [[["record:units","run"],"元の道順と一致"],[["record:turn","run"],"元の道順と違う"]]
+   ];
+   const illustrated=[0];
+   const next=p.locator('#experiment-next');
+   const summary=next.locator('summary');
+   if(await next.locator('li').count()!==trials[0].length)throw Error('incorrect initial remaining trials');
+   await summary.focus();
+   await p.keyboard.press('Space');
+   if(await next.getAttribute('open')===null)throw Error('keyboard could not open the hint');
+   const canvas=p.locator('#experiment-picture canvas');
+   if(await canvas.count())throw Error('a result was shown before an experiment');
+   const picture=()=>canvas.evaluate(c=>{
+    const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    return bytes.reduce((hash,value)=>(Math.imul(hash,31)+value)|0,0);
    });
-   if(!cadPresent)throw Error('original FreeCAD document missing');
-   await answer([1]);await mustShow("途中の経路が違うと、取り除く場所が変わります。");await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 3'))throw Error('incorrect action advanced');
-   await choice(1).click();
-   await answer([0]);await mustShow("工具が通った立体と溝の形を比べます。甲では外へ出た体積0、直線の乙では約168.73 mm³を予定外に削る計算でした。");await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('selection was not saved');
-   await trial();await mustShow("指令の種類と順を分け、工具を上げる移動、深さを変える移動、溝に沿う移動、終了が設計と合うか比較します。");await check();
-   await answer([2]);await mustShow("保存後も動きに関係する座標や順と、設計する形が合うかを確認します。この模型では単位の扱いが変わり、動く指令は残りました。");
-   await check();
+   let firstPicture;
+   for(const [i,comparisons] of trials.entries()){
+    for(const [j,[actions,expected]] of comparisons.entries()){
+     for(const action of actions){
+      if(action==='run'){
+       await run.focus();
+       await p.keyboard.press('Space');
+      }else await act(action);
+     }
+     if(!(await status.innerText()).includes(expected))throw Error('missing result '+expected+' in '+await status.innerText());
+     if(illustrated.includes(i)){
+      await canvas.waitFor();
+      const painted=await picture();
+      if(i===0&&j===0)firstPicture=painted;
+      if(i===0&&j===2&&painted===firstPicture)throw Error('the changed condition did not repaint the image');
+     }
+     if(j===0&&await p.locator('#new-check').count())throw Error('scene advanced after one observation');
+     if(i===0&&j===0){
+      if(await next.getAttribute('open')===null)throw Error('the hint closed while working');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('a measured condition did not clear');
+      await resume();
+      await p.locator('[data-experiment-action]').first().waitFor();
+      if(!(await status.innerText()).includes(expected))throw Error('the saved observation was lost');
+      if(await picture()!==firstPicture)throw Error('the saved picture did not reappear');
+      if(await next.locator('li').count()!==comparisons.length-1)throw Error('the remaining conditions did not survive reload');
+     }
+    }
+    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('horizontal overflow');
+    if(await next.count())throw Error('the hint still lists conditions after completion');
+    await p.locator('#new-check').click();
+   }
    if(!(await p.locator('#success-dialog').innerText()).includes("CAMはCADの形から"))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
    await p.locator('#open-result').click();await p.locator('#finish').click();await resume();
    const art=p.locator('img[src$="result-workshop-check-two-simulated-toolpaths-against-a-tabletop-maze.webp"]');
    await art.evaluate(img=>img.decode());
+   if(!(await p.locator("#app").innerText()).includes("刃を上げてから最初の印へ向かう"))throw Error("quest-specific conclusion missing");
    if(await art.evaluate(img=>img.naturalWidth)<1000)throw Error('ending art missing');
    await p.locator('#new-back').click();await open();
    if(!(await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('completion missing');
