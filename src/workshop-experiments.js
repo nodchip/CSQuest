@@ -6,6 +6,8 @@ import {workshopLightExperiments} from './workshop-light-experiments.js';
 import {workshopImageFilterExperiments} from './workshop-image-filter-experiments.js';
 import {workshopImageRestorationExperiments} from './workshop-image-restoration-experiments.js';
 import {workshopImageRecordExperiments} from './workshop-image-record-experiments.js';
+import {digitCardExperiment} from './workshop-digit-experiment.js';
+import {workshopLampExperiments} from './workshop-lamp-experiments.js';
 import {workshopSparseGrowthExperiments} from './workshop-sparse-growth-experiments.js';
 import {workshopImplicitExperiments} from './workshop-implicit-experiments.js';
 import {workshopModelingExperiments} from './workshop-modeling-experiments.js';
@@ -174,6 +176,8 @@ const experiments = {
   ...workshopImageFilterExperiments,
   ...workshopImageRestorationExperiments,
   ...workshopImageRecordExperiments,
+  'workshop-follow-the-image-operations-of-a-trained-digit-recognition-model':digitCardExperiment,
+  ...workshopLampExperiments,
 };
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;

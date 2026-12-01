@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-follow-the-image-operations-of-a-trained-digit-recognition-model":[["digit:3", "part:input", "run", "part:filtered", "window:0", "run", "window:1", "run", "part:pooled", "run", "digit:8", "run"], ["practice:before", "digit:3", "run", "practice:after", "run", "digit:5", "run", "digit:8", "run"]],
+  "workshop-read-light-with-a-voltage-divider-and-control-the-lantern-brightness":[["light:dark", "side:upper", "run", "light:sun", "run", "side:lower", "run", "light:dark", "run"], ["sample:steady", "interval:1", "smooth:off", "run", "sample:moving", "run", "interval:2", "run", "interval:1", "smooth:on", "run"]],
+  "workshop-read-a-turning-dial-and-map-its-voltage-to-a-lamp-setting":[["stop:low", "run", "stop:center", "run", "stop:high", "run"], ["stop:low", "method:whole", "smooth:off", "run", "stop:high", "run", "stop:low", "method:adjusted", "run", "stop:high", "run", "stop:loose", "run", "stop:shaky", "run", "smooth:on", "run"]],
   "workshop-compress-repeated-image-values-and-count-the-cost-of-the-codebook":[["row:plain", "run", "row:bands", "run", "row:mixed", "run"], ["rows:1", "run", "rows:10", "run"]],
   "workshop-compare-cosine-wavelet-and-fourier-coefficients-for-small-patterns":[["patch:top", "run", "patch:left", "run", "patch:corners", "run"], ["patch:top", "run", "patch:left", "run"], ["start:crest", "run", "start:next", "run"]],
   "workshop-prevent-false-stripes-and-test-whether-a-small-authorship-mark-survives":[["count:8", "cycles:2", "soften:off", "run", "cycles:6", "run", "count:16", "run", "count:8", "soften:on", "run"], ["embed:off", "copy:exact", "run", "embed:on", "run", "copy:four", "run"]],
