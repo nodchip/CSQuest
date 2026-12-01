@@ -5815,11 +5815,15 @@ export const newEntrances={
    {...scenario('同じ工房でCを呼ぶ場合と、遠くへ箱の内容を伝える場合があります。箱の場所をそのまま渡して読めますか？',workshopExchangedTilesTrials.transfer.choices,[workshopExchangedTilesTrials.transfer.answer],'呼ぶ側と呼ばれた側が同じ記憶を使うかどうかを確かめます。'),operationTrial:'fpl-workshop-exchanged-tiles-transfer'},
   ]},
  'workshop-guest-machines':{region:'workshop',title:'届いた道具を囲いの中で試す',goal:'命令を調べ、別々の仕事の枠を用意し、外にできることを絞ろう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"道具の設計を探す前に、すべての仕事を済ませ、最初の値を決めます。","1":"設計を読み込み、決められた段階で指示の形や値の種類を調べ、最初に使うときなどに初めの値をそろえます。"},
+   2:{"1":"二つの作業が別々でも、必ず同じ机の手元の箱を上書きします。"},
+  },
   endingAlt:'旅人とリラが小さく囲った舞台に灯りを渡し、必要な入口だけ開けて動きを確かめる。',
   intro:'旅先の工房から、灯りを試せる部品が届きました。何をする命令か、安全に使える形かを先に調べます。部品が必要な知らせだけを届けられるようにし、工房のほかの仕事と分けて試してください。',
-  lesson:'仮想機械は、コードを読み込み、命令が準備できる形かを検査します。実行の流れごとに枠があっても、共有の値には同期が必要なときがあります。外から届いたコードはサンドボックスへ置き、外に対して使える操作を必要なものだけにできます。実行時間や記憶の上限も別に考えます。',
+  lesson:'Java 仮想機械では、ローディングでクラスを読み込み、リンクで命令の検証や準備を行い、初期化で最初に必要な値を設定します。実行の流れごとに枠があっても、共有の値には同期が必要なときがあります。外から届いたコードはサンドボックスへ置き、外に対して使える操作を必要なものだけにできます。実行時間や記憶の上限も別に考えます。実行の流れごとにフレームを持ち、各フレームの局所変数を別々に扱います。',
   scenarios:[
-   {...scenario('Lampのクラスを使います。ロード、命令を検査するリンク、初期化はいつどんな仕事をしますか？',workshopGuestMachinesTrials.loading.choices,[workshopGuestMachinesTrials.loading.answer],'定義を読み、使える準備をし、必要なときに最初の値を用意します。'),operationTrial:'fpl-workshop-guest-machines-loading'},
+   {...scenario('Lamp の設計を使います。設計を読み込み、命令を点検して部品をつなぎ、最初の値をそろえるのは、それぞれいつですか？',workshopGuestMachinesTrials.loading.choices,[workshopGuestMachinesTrials.loading.answer],'定義を読み、使える準備をし、必要なときに最初の値を用意します。'),operationTrial:'fpl-workshop-guest-machines-loading'},
    {...scenario('この仮想機械の足し算にはIntが二つ要ります。IntとInt、IntとRef、Int一つの札は検査に通りますか？',workshopGuestMachinesTrials.check.choices,[workshopGuestMachinesTrials.check.answer],'動かす前に、命令が必要な値の種類と個数を調べます。'),operationTrial:'fpl-workshop-guest-machines-check'},
    {...scenario('仕事AとBは別々の枠に2と3を持ちます。二人が同じ箱の数に足すには、どう進めますか？',workshopGuestMachinesTrials.threads.choices,[workshopGuestMachinesTrials.threads.answer],'各仕事だけが使う枠と、二つの仕事が触れる箱を分けます。'),operationTrial:'fpl-workshop-guest-machines-threads'},
    {...scenario('届いた部品は emit で知らせを出します。元の工房にある道具をどれだけ使えるようにしますか？',workshopGuestMachinesTrials.access.choices,[workshopGuestMachinesTrials.access.answer],'部品が実行に必要とする操作と、元の工房だけが使う操作を分けます。'),operationTrial:'fpl-workshop-guest-machines-access'},
