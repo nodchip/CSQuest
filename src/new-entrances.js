@@ -11573,7 +11573,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("共通の原因や途中にある値が分かったとき、道筋はどう変わりますか？",lampIndependencePathsCases.fork.choices,[lampIndependencePathsCases.fork.answer],"二つの灯りの観測を、道筋に沿って見る"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-fork"},
    {...scenario("二つの矢印が集まる地点や、その先の値が分かったときはどうですか？",lampIndependencePathsCases.collider.choices,[lampIndependencePathsCases.collider.answer],"二つの原因 A と B から X に矢印が集まる"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-collider"},
-   {...scenario("Xをほかの節から隔てるマルコフ毛布は、どの節からなりますか？",lampIndependencePathsCases.blanket.choices,[lampIndependencePathsCases.blanket.answer],"Xについて知るために、先に条件として置く節を選ぶ"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-blanket"},
+   {...scenario("X の様子を判断するため、周りのどの場所が分かれば、さらに離れた場所を調べずに済みますか？",lampIndependencePathsCases.blanket.choices,[lampIndependencePathsCases.blanket.answer],"Xについて知るために、先に条件として置く節を選ぶ"),operationTrial:"fpl-workshop-close-or-open-an-evidence-path-before-reading-the-lamps-blanket"},
   ]},
  'workshop-draw-one-lantern-color-at-a-time-from-its-neighbors':{region:'workshop',title:"隣の色を手がかりに灯りの色を引き直す",resultTitle:"隣の灯りの色に合わせて、くじから次の色を引けました",goal:"重みを確率に直し、片方を条件にして引き直す順を選びましょう。",person:'lira',
   endingAlt:"工房の見習いが二つの灯りの片方を残し、袋から色の石を一つ取り出しています。",
