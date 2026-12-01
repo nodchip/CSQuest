@@ -11163,7 +11163,7 @@ export const newEntrances={
   ]},
  'workshop-verify-a-trail-without-searching-for-one':{region:'workshop',title:"経路を探す時間と確かめる時間を比べる",resultTitle:"門を巡る順を探す仕事と確かめる仕事を分けられました",goal:"候補を確かめる方法と、同じ速さで判定できたら何が分かるかを選びましょう。",person:'lira',
   endingAlt:"案内所で、使者が木の地図に照らして門を通った順を確かめています。",
-  intro:"地図にある道だけで全ての門を一度ずつ訪れられるか、案内所が調べています。候補の順を確かめるときと、地図から判定を始めるときの違いを整理します。",
+  intro:"地図にある道だけで全ての門を一度ずつ訪れられるか、案内所が調べています。門を回る順番をすでに教えてもらったときと、地図だけを見て順番があるか調べるときで、必要な作業を比べましょう。",
   lesson:"Pは多項式時間で判定でき、NPは受理の証拠を多項式時間で検証できます。NP完全な問題が一つでも多項式時間で判定できると、帰着を通してPとNPが等しくなります。",
   scenarios:[
    {...scenario("一つの順を受け取ったとき、その候補をどう確かめますか？",courierTrailProofCases.checkTrail.choices,[courierTrailProofCases.checkTrail.answer],"すべての門をちょうど一度通れる順を確かめる"),operationTrial:"fpl-workshop-verify-a-trail-without-searching-for-one-checkTrail"},
