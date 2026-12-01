@@ -12320,7 +12320,7 @@ export const newEntrances={
   intro:"支援窓口に、よく当たると言われる予測が届きました。評議会は実際の医療支援の研究を読み、何を正解にしていたかと、誰が見逃されるかを確認します。",
   lesson:"アルゴリズムが選ぶ目的によって、ある人に不利な結果が生じることがあります。評価でも、全体の成績と集団ごとの見逃しを分け、支援の必要性に合う正解で公平さを確かめます。",
   scenarios:[
-   {...scenario("費用の予測が合っていれば、支援の必要性も公平に測れていますか？",AssistanceBiasAudit.proxy.choices,[AssistanceBiasAudit.proxy.answer],"医療支援プログラムを調べた研究"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-proxy"},
+   {...scenario("費用の予測が合っていれば、支援の必要性も公平に測れていますか？",AssistanceBiasAudit.proxy.choices,[AssistanceBiasAudit.proxy.answer],"医療で誰を支援するか決める道具を調べた研究"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-proxy"},
    {...scenario("全体と二群の再現率をどう読みますか？",AssistanceBiasAudit.measure.choices,[AssistanceBiasAudit.measure.answer],"後日確認した、支援が必要だった人の見逃し"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-measure"},
    {...scenario("どんな条件をそろえて次の評価をしますか？",AssistanceBiasAudit.remedy.choices,[AssistanceBiasAudit.remedy.answer],"結果の読み方を選ぶ"),operationTrial:"fpl-workshop-check-the-prediction-target-and-measure-whose-need-was-missed-remedy"},
   ]},
