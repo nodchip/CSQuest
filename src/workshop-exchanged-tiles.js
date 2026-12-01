@@ -20,7 +20,7 @@ const agreement={
 };
 const layout={
  caption:'行を続けて並べたときの位置と値',
- columns:['行と列（0始まり）','先頭からのバイト数','値','バイト列の表記'],
+ columns:['行と列（0始まり）','先頭からのバイト数','値','小さな印を並べた書き方'],
  rows:cells.flatMap((row,r)=>row.map((value,c)=>{
   const offset=(r*columns+c)*elementWidth;
   return [r+'、'+c,String(offset),String(value),bytes(representation.slice(offset,offset+elementWidth))];
