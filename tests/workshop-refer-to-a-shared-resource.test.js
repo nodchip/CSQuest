@@ -8,7 +8,7 @@ import {questGroupPlans,unlockedQuestGroups} from '../src/quest-group-unlocks.js
 test('各場面の根拠と選択結果を照合する',()=>{
  const trials=workshopReferToASharedResourceTrials;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[1,0,2,1]);
- assert.deepEqual(trials.abstractions.run([trials.abstractions.answer].flat()).plot.rows.map(r=>r[0]),["プロセス","アドレス空間","開いたファイル","通信口"]);
+ assert.deepEqual(trials.abstractions.run([trials.abstractions.answer].flat()).plot.rows.map(r=>r[0]),["プロセス","仕事ごとの番地表","開いたファイル","通信口"]);
  assert.deepEqual(trials.work.run([trials.work.answer].flat()).plot.rows.map(r=>r[1]),["台帳係","集計係","あとで台帳係へ交代"]);
  assert.deepEqual(trials.descriptors.run([trials.descriptors.answer].flat()).plot.rows.map(r=>r[2]),["A","B","A","C"]);
  assert.deepEqual(trials.boundaries.run([trials.boundaries.answer].flat()).plot.rows.map(r=>r[1]),["アプリ","OSへ依頼","OSへ依頼","アプリ"]);
