@@ -10371,7 +10371,7 @@ const operationTrials={
 
  'sep-guide-open-repair-freedoms':{button:'guide-open-repair-trial',label:'利用・改変・再配布の自由を比べる',success:'読むことと協力して使うための条件を区別できました',run:guideOpenRepairTrials.freedoms.run,reference:guideOpenRepairTrials.freedoms.reference,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-definition':{button:'guide-open-repair-trial',label:'公開したコードの条件を定義から読む',success:'公開の有無と自由に利用できる範囲を確認できました',run:guideOpenRepairTrials.definition.run},
- 'sep-guide-open-repair-library':{button:'guide-open-repair-trial',label:'ライブラリの条件と一緒に使う案内を区別する',success:'利用する人が部品を変更する条件を調べられました',run:guideOpenRepairTrials.library.run,reference:guideOpenRepairTrials.library.reference,draw:drawNoticeLogicTable},
+ 'sep-guide-open-repair-library':{button:'guide-open-repair-trial',label:'借りものの部品を使う条件と、一緒に配る案内を分ける',success:'利用する人が部品を変更する条件を調べられました',run:guideOpenRepairTrials.library.run,reference:guideOpenRepairTrials.library.reference,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-network':{button:'guide-open-repair-trial',label:'遠くから変更版を使う人への条件を確かめる',success:'ネットワーク越しに使う場合の条件に気づけました',run:guideOpenRepairTrials.network.run,reference:guideOpenRepairTrials.network.reference,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-governance':{button:'guide-open-repair-trial',label:'直し方を共有し、変更を確かめる手順を選ぶ',success:'他の工房も参加しながら改善できるようになりました',run:guideOpenRepairTrials.governance.run,reference:guideOpenRepairTrials.governance.reference,draw:drawNoticeLogicTable},
  'sep-guide-open-repair-repair':{button:'guide-open-repair-trial',label:'修理に必要な資料、部品と試し方を考える',success:'道具を長く使うために共有することを選べました',run:guideOpenRepairTrials.repair.run,reference:guideOpenRepairTrials.repair.reference,draw:drawNoticeLogicTable},
