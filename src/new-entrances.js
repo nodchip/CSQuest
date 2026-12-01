@@ -16058,7 +16058,7 @@ export const newEntrances={
   lesson:"通信の調査では、許可された接続と記録する範囲を決めます。受信したメッセージの順や長さを調べ、どの層の観測から何が分かるかを分けます。アプリケーションが受信したメッセージ数から、ネットワーク上のパケット数は直接分かりません。",
   scenarios:[
    {...scenario("運航の試験のため、どの通信を調べますか？",reviewOwnedLoopbackTraffic.observe.choices,[reviewOwnedLoopbackTraffic.observe.answer],"試験の対象"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-observe"},
-   {...scenario("受け取る道具に残った値から、何を確認できますか？",reviewOwnedLoopbackTraffic.review.choices,[reviewOwnedLoopbackTraffic.review.answer],"工房内のTCPで実際に受けた三件"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review"},
+   {...scenario("受け取る道具に残った値から、何を確認できますか？",reviewOwnedLoopbackTraffic.review.choices,[reviewOwnedLoopbackTraffic.review.answer],"工房の中だけを通した TCP の試し便を三件調べる"),operationTrial:"fpl-workshop-record-the-length-and-order-of-owned-loopback-ferry-messages-review"},
   ]},
  'workshop-plan-a-limited-mobile-evidence-export-without-changing-the-original':{region:'workshop',title:"持ち歩く道具の記録を、許された方法で保全しよう",goal:"端末と外の保管庫、端末の状態と同期時刻を分けて取り扱います。",person:'lira',
   endingAlt:"見回り係の道具には、端末内の記録と、外の保管庫へ同期する記録があります。調べる範囲と、端末を変えずに記録を保つ条件を確認します。",
