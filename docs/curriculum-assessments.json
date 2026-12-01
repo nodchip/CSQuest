@@ -537,7 +537,9 @@
         "src/game-scene-testing.js": "84190429e030b04515a057d82a89556b553f7ed357d417173669852cda8b407f",
         "tests/game-scene-workshop.test.js": "75d30a4389d6e1ecdce82d6dcd5f27e6d579f6a4bdfeb17dff16a7483ec8bab6",
         "tests/game-scene-testing.test.js": "a2d4d674c6730f2ea02454aaed09c0eecda0b50ad41247083e5b33f522f7e8d6",
-        "src/workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js": "1597cf46a272bfbc9a05ec6bd693c4329add4778c0b839637482a5d424babe63",
+        "src/workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js": "7e226c8b6836f2193a108aa5425892653d2f088ec2454ffeaeec0bb36aefcab0",
+        "src/workshop-lantern-play-experiments.js": "d5489d0de1c8632bff43a79daadb6bf63e76f902f26f7da700f0f45dbc746e6a",
+        "tests/workshop-lantern-play-experiments.test.js": "bfc857eb5cf96eb96256c2a3cceb9ce2692e21ead24b173e091ab8696d3543e9",
         "tests/workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.test.js": "bd2f716cbcefec46d5f70cfb5981dabcc94aabc4e009013c1997d75e34ade356"
       }
     },
