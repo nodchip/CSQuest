@@ -9169,9 +9169,13 @@ export const newEntrances={
    {...scenario("次の注文で計算と再開の両方を考えると、どんな記憶を使いますか？",recordAfterLamps.design.choices,[recordAfterLamps.design.answer],"よく使う値と、処理の続きに必要な値の場所を分けます。"),operationTrial:"fpl-workshop-keep-the-record-after-the-lamps-go-out-design"},
   ]},
  'workshop-trade-an-old-copy-for-the-current-one':{region:'workshop',title:"計算台どうしで記録の写しを更新する",resultTitle:"二つの台で同じ記録を読めました",goal:"記録の写しがいつ使えるかをたどり、別の計算台へ新しい値を渡そう。",person:'lira',
+  choiceLabels:{
+   1:{"1":"二つの台が別々の記録棚を持っていても、中央で書き換えた瞬間、もう一方の古い写しも必ず変わる。","2":"一つのまとまりについて手元の控えがそろうなら、別の場所を読む順も自由に入れ替えられる"},
+   2:{"0":"二人が別々の値を使うなら、値を運ぶときは同じまとまりでも、手元の控えを交換しなくてよい"},
+  },
   endingAlt:"二人の職人が木の記録台で古い写しを脇に置き、現在の記録が刻まれた同じ棚を確認している。",
   intro:"別の作業台で更新したはずの注文が、こちらでは古いままです。写しを持つ場合と、別の計算機に記録を送る場合で、新しい値が届く条件を調べましょう。",
-  lesson:"キャッシュ一貫性の規則は、同じ記憶位置について、どの写しが有効かを管理します。MESIの一例をたどると、片方が更新した後に古い写しを無効にする流れが分かります。装置間の別コピーや、異なる場所への操作順、同時に合計を変える操作には、それぞれに合う同期が必要です。",
+  lesson:"キャッシュ一貫性の規則は、同じ記憶位置について、どの写しが有効かを管理します。MESIの一例をたどると、片方が更新した後に古い写しを無効にする流れが分かります。装置間の別コピーや、異なる場所への操作順、同時に合計を変える操作には、それぞれに合う同期が必要です。CPUとGPUが別々のメモリに写しを持つ場合は、古い写しが自動で更新されるか、コピーや同期が必要かを確かめます。",
   scenarios:[
    {...scenario("台Aが14を書いたあと、台Bはどうやって新しい値を読みますか？",tradeOldCopyForCurrent.copies.choices,[tradeOldCopyForCurrent.copies.answer],"右の台の写しがSのままか、Iに変わるかをたどります。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-copies"},
    {...scenario("記録が別の装置の記憶にある時は、何を待ってから使いますか？",tradeOldCopyForCurrent.handoff.choices,[tradeOldCopyForCurrent.handoff.answer],"更新した値が何によってコピー先に届くかを見ます。"),operationTrial:"fpl-workshop-trade-an-old-copy-for-the-current-one-handoff"},
