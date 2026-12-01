@@ -15072,7 +15072,7 @@ export const newEntrances={
   intro:"二つの種類の札配りが同じ操作を受け付けます。内部の実装や届け方は異なるので、共通の約束と別々の動作を調べます。",
   lesson:"オブジェクト指向の試験では、共通の契約、実体ごとの状態、異なる実装と失敗を区別します。依存を選べる形にし、代役で結果や呼ばれ方を試し、本物との連携は別に確かめます。",
   scenarios:[
-   {...scenario("同じ操作を持つ違う実体で、何を共通に、何を別に試しますか？",objectTestsAndMockDependencies.observe.choices,[objectTestsAndMockDependencies.observe.answer],"インターフェースを同じにした二つの実体"),operationTrial:"fpl-workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators-observe"},
+   {...scenario("同じ操作を持つ違う実体で、何を共通に、何を別に試しますか？",objectTestsAndMockDependencies.observe.choices,[objectTestsAndMockDependencies.observe.answer],"同じ頼み方で使える二つの道具を試す"),operationTrial:"fpl-workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators-observe"},
    {...scenario("伝令を外から渡せると、どの動きを検査できますか？",objectTestsAndMockDependencies.review.choices,[objectTestsAndMockDependencies.review.answer],"伝令を入れ替えて試す"),operationTrial:"fpl-workshop-test-two-implementations-of-a-public-interface-with-injected-collaborators-review"},
   ]},
  'workshop-compare-opaque-box-and-transparent-box-tests-for-a-ticket-check':{region:'workshop',title:"外から分かる約束と、中の分岐から別の試験を選ぼう",goal:"試験の結果を読み、どの約束をどう確かめたかを選びます。",person:'lira',
