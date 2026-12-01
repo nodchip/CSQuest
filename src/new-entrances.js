@@ -2691,7 +2691,7 @@ export const newEntrances={
   scenarios:[
    {...scenario('水晶を照らしてから何時間たったかが分かっています。まだ測っていない明るさを、目盛の数で知りたいとき、入力と出力を２つ選びましょう。',lampTaskCards,[0,2],'新しい時間について、暗い・明るいの区分より細かい値を一つ予測します。'),operationTrial:'lamp-regression-task'},
    {...scenario('時間と明るさの関係を直線で表します。最初の手本と、３時間の値だけが大きく変わった手本で比べます。直線の決め方と誤差について正しい説明を３つ選びましょう。',lampFitCards,[0,1,3],'予測より多かった分と少なかった分をそのまま足すと、打ち消し合うことがあります。'),operationTrial:'lamp-regression-fit'},
-   {...scenario('傾きと切片は０から始めます。平均二乗誤差を小さくする勾配降下について、正しい説明を３つ選びましょう。',lampGradientCards,[0,2,3],'勾配は、その場所で誤差が増える方向を示します。大きく動きすぎたときも試してみましょう。'),operationTrial:'lamp-regression-gradient'},
+   {...scenario('線の傾きと高さは０から始めます。観測と予想のずれを二乗して平均し、その値を下げるように線を調整します。合っている説明を３つ選びましょう。',lampGradientCards,[0,2,3],'勾配は、その場所で誤差が増える方向を示します。大きく動きすぎたときも試してみましょう。'),operationTrial:'lamp-regression-gradient'},
    {...scenario('別の水晶では、照らした時間が近い記録を使います。３時間の明るさを数値で出す近傍回帰の手順を２つ選びましょう。',lampNeighborCards,[0,1],'種類を答える分類と違い、ここでは手本の目盛から数値を見積もります。'),operationTrial:'lamp-regression-neighbor'},
    {...scenario('明るさが０・０・９だった３回に対し、毎回０か、毎回３を予測します。どのようにずれを数えるか、正しい説明を３つ選びましょう。',lampErrorCards,[0,1,2],'二乗すると、たとえば３のずれは９、９のずれは81になります。'),operationTrial:'lamp-regression-error'},
    {...scenario('直線を作ったときには見なかった４件で、予測を確かめます。４時間の例は、手本の０〜３時間より先です。成績と、次に何を調べるかについて正しい説明を３つ選びましょう。',lampHoldoutCards,[0,1,3],'直線の傾きは手本の範囲から決めています。範囲の外のことは、別の観測で確かめましょう。'),operationTrial:'lamp-regression-holdout'},
