@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=objectTestsAndMockDependencies;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,2]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[2]),["直接に渡す","持ち運ぶ担当に依頼する","呼ばれる先と失敗時の戻り方を分ける"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["受理のあとに必要な返事","引数、回数や同じ依頼を繰り返さないこと","途中の失敗を伝え、受付を安全に扱う"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["受理のあとに必要な返事","渡す値、回数や同じ依頼を繰り返さないこと","途中の失敗を伝え、受付を安全に扱う"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
