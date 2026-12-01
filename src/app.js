@@ -1127,7 +1127,6 @@ import {workshopBriefSignalsTrials} from './workshop-brief-signals.js';
 import {workshopTwoNewsSourcesTrials} from './workshop-two-news-sources.js';
 import {replayWorkshopExperiment,workshopExperimentLimit,workshopExperimentIds} from './workshop-experiments.js';
 import {workshopSignalSubscriptionsTrials} from './workshop-signal-subscriptions.js';
-import {workshopOrderedCraftsTrials} from './workshop-ordered-crafts.js';
 import {workshopQuietRelaysTrials} from './workshop-quiet-relays.js';
 import {workshopTwoTowerAccordTrials} from './workshop-two-tower-accord.js';
 import {workshopWaitingResultsTrials} from './workshop-waiting-results.js';
@@ -9666,10 +9665,6 @@ const operationTrials={
  'fpl-workshop-quiet-relays-waiting':{button:'workshop-quiet-relays-trial',label:'先へ進めない場合と終了を分ける',success:'待ちが循環する場合には仕事が残ると確かめられました。',run:workshopQuietRelaysTrials.waiting.run,reference:workshopQuietRelaysTrials.waiting.reference,draw:drawNoticeLogicTable},
  'fpl-workshop-quiet-relays-cancel':{button:'workshop-quiet-relays-trial',label:'中止から片付けまでの時点を追う',success:'担当の終了を確認してから、全体が終わったと記録できました。',run:workshopQuietRelaysTrials.cancel.run,reference:workshopQuietRelaysTrials.cancel.reference,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-ordered-crafts-access':{button:'workshop-ordered-crafts-trial',label:'実行前に必要な成果を調べる',success:'先に結果が必要な仕事と、別に進められる仕事を選べました。',run:workshopOrderedCraftsTrials.access.run,reference:workshopOrderedCraftsTrials.access.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-crafts-dependency':{button:'workshop-ordered-crafts-trial',label:'読書きから作業の依存をつなぐ',success:'作業間の依存を共有する記録から見つけられました。',run:workshopOrderedCraftsTrials.dependency.run,reference:workshopOrderedCraftsTrials.dependency.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-crafts-effects':{button:'workshop-ordered-crafts-trial',label:'可換性と独立性を結果から比べる',success:'同じ値を使う加算と、別々の作業を区別できました。',run:workshopOrderedCraftsTrials.effects.run,reference:workshopOrderedCraftsTrials.effects.reference,draw:drawNoticeLogicTable},
- 'fpl-workshop-ordered-crafts-control':{button:'workshop-ordered-crafts-trial',label:'条件分岐と繰返しで実行順を追う',success:'どの検査と納品に進むかを結果からたどれました。',run:workshopOrderedCraftsTrials.control.run,reference:workshopOrderedCraftsTrials.control.reference,draw:drawNoticeLogicTable},
 
 
  'fpl-workshop-signal-subscriptions-contract':{button:'workshop-signal-subscriptions-trial',label:'反応型の仕組みの決まりを選ぶ',success:'同じ決まりを使って別々の板を扱えるようになりました。',run:workshopSignalSubscriptionsTrials.contract.run,reference:workshopSignalSubscriptionsTrials.contract.reference,draw:drawNoticeLogicTable},
@@ -11437,7 +11432,7 @@ function workshopExperimentMarkup(experiment){
  return `<p>${prompt}</p><dl>${readings.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join('')}</dl>
  <div class="actions" role="group" aria-label="作業">${Object.entries(controls).map(([action,label])=>`<button type="button" data-experiment-action="${action}" ${history.length>=workshopExperimentLimit?'disabled':''}>${label}</button>`).join('')}</div>
  <p id="experiment-status" role="status">${observations.at(-1)??'まだ試していません。'}${history.length>=workshopExperimentLimit&&!done?' 初めから試すと、もう一度操作できます。':''}</p>
- ${observations.length?`<details><summary>試した記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
+ ${observations.length?`<details><summary>作業の記録</summary><ol>${observations.map(text=>`<li>${text}</li>`).join('')}</ol></details>`:''}
  <div class="actions"><button type="button" id="experiment-reset" ${history.length?'':'disabled'}>初めから試す</button>${done?'<button type="button" id="new-check" class="primary">結果を記録する</button>':''}</div>`;
 }
 

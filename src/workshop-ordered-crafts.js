@@ -4,7 +4,7 @@ const tasks={
  hook:{reads:['wire'],writes:['hook'],perform:state=>state.hook=state.wire},
 };
 const names={heat:'加熱',cool:'冷却',hook:'留め具'};
-function arrange(order){
+export function arrange(order){
  const state={raw:2,wire:1};
  return order.map(id=>{
   const task=tasks[id];
@@ -40,7 +40,7 @@ const effects={
    arrange(['heat','hook']).toReversed().map(r=>r[3]).join(' と '),'同じ'],
  ],
 };
-function inspect(pieces){
+export function inspect(pieces){
  const checked=[];
  for(const [index,pass] of pieces.entries()){
   checked.push(String(index+1));

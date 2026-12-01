@@ -1,3 +1,5 @@
+import {workshopWorkOrder} from './workshop-work-order.js';
+
 const cisternControls = {pour: '水を注ぐ', release: '水を抜く', latch: '水槽を閉じる'};
 const cistern = {
   prompts: [
@@ -110,7 +112,11 @@ const counter = {
   },
 };
 
-const experiments = {'workshop-cistern-views': cistern, 'workshop-shared-counter': counter};
+const experiments = {
+  'workshop-cistern-views': cistern,
+  'workshop-shared-counter': counter,
+  'workshop-ordered-crafts': workshopWorkOrder,
+};
 export const workshopExperimentIds = Object.keys(experiments);
 export const workshopExperimentLimit = 24;
 
@@ -130,7 +136,7 @@ export function replayWorkshopExperiment(id, stage, actions) {
   return {
     prompt: experiment.prompts[stage], controls, history,
     observations: traces.map(trace => trace.text),
-    readings: experiment.view(state),
+    readings: experiment.view(state, stage),
     done: experiment.complete(stage, state, traces),
   };
 }

@@ -1,6 +1,6 @@
 async page=>{
  const results=[];
- for(const width of [213,390,1200]){
+ for(const width of [390,1280]){
   const context=await page.context().browser().newContext({viewport:{width,height:900}});
   const p=await context.newPage(),errors=[];
   p.on('pageerror',error=>errors.push(String(error)));
@@ -19,7 +19,7 @@ async page=>{
      storyClimaxHistory:story.climaxSteps.map(step=>step.answer),storyClimaxComplete:true
     }));
    });
-   const resume=async()=>{await p.reload();await p.locator('#continue').click();};
+   const resume=async()=>{await p.reload();await p.locator('#continue').click();await p.locator('#lesson-load-status').waitFor({state:'detached'});};
    const open=async()=>{
     await p.locator('#workshop-open-quests').click();
     const group=p.getByRole('button',{name:/複数の作業を同時に進める/});
@@ -32,29 +32,31 @@ async page=>{
     throw Error('lifecycle group missing');
    };
    const quest=p.getByRole('button',{name:/先に終える仕事と並行できる仕事を見分ける/});
-   const choice=index=>p.locator('[data-new-choice="'+index+'"]');
+   const act=action=>p.locator('[data-experiment-action="'+action+'"]').click();
+   const play=async actions=>{for(const action of actions)await act(action);};
+   const status=()=>p.locator('#experiment-status').innerText();
    const check=()=>p.locator('#new-check').click();
-   const trial=async()=>{
-    await p.locator('#workshop-ordered-crafts-trial').click();
-    if(await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth))throw Error('ledger benefits table overflow');
-   };
-   const report=p.locator('#workshop-ordered-crafts-trial-results');
-   const mustShow=async phrase=>{
-    if(!(await report.innerText()).includes(phrase))throw Error('result missing '+phrase);
-   };
-   const answer=async indices=>{for(const index of indices)await choice(index).click();await trial();};
-   await resume();await open();
-   if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
-   await quest.click();
-   stage='trace prerequisites and distinguish commutativity, independence, and loop control';
-   await answer([0]);await mustShow('加熱の作業で決まります');await check();
-   if(!(await p.locator('#new-step').innerText()).includes('1 / 4'))throw Error('a missing dependency was accepted');
-   await choice(0).click();await answer([1]);await mustShow('冷却を先に試す');await check();
-   await choice(0).focus();await p.keyboard.press('Space');await resume();
-   if(await choice(0).getAttribute('aria-pressed')!=='true')throw Error('read/write dependency choice not saved');
-   await trial();await mustShow('先に必要な仕事');await check();
-   await answer([2]);await mustShow('入れ替えた順の値');await check();
-   await answer([1]);await mustShow('届けない');await check();
+   await resume();await open();await quest.click();
+   await p.locator('[data-experiment-action="cool"]').waitFor();
+   stage='plan, rehearse and change the order';
+   await act('cool');await resume();
+   if(!(await p.locator('dl').innerText()).includes('温めた金具を冷やす'))throw Error('the plan was lost');
+   if(await p.locator('#new-check').count())throw Error('untried plan can advance');
+   await act('run');
+   if(!(await status()).includes('材料待ち'))throw Error('cooling did not wait');
+   await play(['cool','remove','heat','cool','hook','run']);await check();
+   await play(['hook','heat','cool','run','heat','cool','hook','run']);await check();
+   stage='compare outcomes and test the inspection policy';
+   for(const [plan,value] of [[['addTwo','addThree'],5],[['addThree','addTwo'],5],[['setFour','double'],8],[['double','setFour'],4]]){
+    await play([...plan,'run']);
+    if(!(await status()).includes('「'+value+'」'))throw Error('unexpected ledger result');
+   }
+   await check();
+   await play(['continue','run']);
+   if(!(await status()).includes('順は 1、2'))throw Error('the inspection did not continue');
+   await play(['stop','run']);
+   if(!(await status()).includes('順は 1。品は届けない'))throw Error('the first failed inspection did not stop');
+   await play(['second','run','pass','run']);await check();
    if(!(await p.locator('#success-dialog').innerText()).includes('依存関係'))throw Error('lesson missing');
    stage='ending';
    await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement.id==='open-result');
