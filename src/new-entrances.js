@@ -7746,7 +7746,7 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が、受付、分かれた作業台、同じ入口で扱う二つの書庫を見比べる。",
   intro:"ギルドには旅人を迎える受付、別の場所の札を集計する係、二種類の記録を預かる書庫があるの。それぞれ、どんな仕組みなら仕事がうまく回るかしら？",
-  briefing:"依頼の受付、離れた場所での集計、共通の窓口を持つ書庫を比べます。Apache HTTP Server、Spark、Linux の資料で、それぞれ誰がどの仕事を受け持つかを確かめましょう。",
+  briefing:"依頼の受付、離れた場所での集計、共通の窓口を持つ書庫を比べます。三つの見本で、それぞれ誰がどの仕事を受け持つか確かめましょう。",
   lesson:"Apache HTTP ServerはHTTPの接続を受け付け、要求を処理して応答を返します。Sparkは変換の計画と、分割されたデータを扱う実行側の仕事を分けます。LinuxのVFSは異なるファイルシステムに共通の窓口を用意します。何の依頼をどこへ渡すかが、設計を比べる手がかりです。Apache HTTP Server は接続の待受けと要求処理を分けられます。Linux は通常ファイルと状態を表す特別なファイルを、共通するファイル操作で読めます。Apache HTTP Server の event MPM では、待機している接続にワーカースレッドを占有され続けないようにできます。",
   scenarios:[
    {...scenario("最初の受付の記録では、つながりを待つ係と、届いた注文を処理する係をどう分けていますか？",workshopThreeSystemsThreeJobsTrials.httpd.choices,[workshopThreeSystemsThreeJobsTrials.httpd.answer],"接続を受ける部品と、返す内容を作る係を見ます。"),operationTrial:"fpl-workshop-three-systems-three-jobs-httpd"},
