@@ -379,7 +379,7 @@ export const legacyQuestTitles={
   "forge-lampneg-counter": "違いが出る状態を探す",
   "forge-carrysigns-signed": "７と１を足す",
   "forge-carrysigns-unsigned": "15と１を足す",
-  "forge-carrysigns-compare": "範囲の違いを比べる",
+  "forge-carrysigns-compare": "同じ桁数で表せる数の範囲を比べる",
   "forge-signedlamps-minus": "負の３を表す",
   "forge-signedlamps-zero": "同じ灯りを読み比べる",
   "forge-signedlamps-limit": "負の８を表せるか調べる",
