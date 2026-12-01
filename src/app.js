@@ -9844,8 +9844,8 @@ const operationTrials={
  'fpl-workshop-execution-plans-jit':{button:'workshop-execution-plans-trial',label:'実行時に使った前提と戻り方を確かめる',success:'最適化の前提が変わっても、決まった計算の値を保てました。',run:workshopExecutionPlansTrials.jit.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-machine-runes-code':{button:'workshop-machine-runes-trial',label:'命令の名前と二進の表現を比べる',success:'二台に対応する命令とバイトを区別できました。',run:workshopMachineRunesTrials.code.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-runes-stack':{button:'workshop-machine-runes-trial',label:'仮想機械のスタックを追う',success:'二つの値から積を求め、結果の15が残りました。',run:workshopMachineRunesTrials.stack.run,draw:drawNoticeLogicTable},
- 'fpl-workshop-machine-runes-native':{button:'workshop-machine-runes-trial',label:'CPUのレジスタを追う',success:'この呼出規約で、入力の3から結果の15をレジスタに置けました。',run:workshopMachineRunesTrials.native.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-runes-stack':{button:'workshop-machine-runes-trial',label:'模型の道具が札を積んだり取り出したりする順を追う',success:'二つの値から積を求め、結果の15が残りました。',run:workshopMachineRunesTrials.stack.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-machine-runes-native':{button:'workshop-machine-runes-trial',label:'計算台の手元の箱の中身を追う',success:'この呼出規約で、入力の3から結果の15をレジスタに置けました。',run:workshopMachineRunesTrials.native.run,draw:drawNoticeLogicTable},
  'fpl-workshop-machine-runes-execution':{button:'workshop-machine-runes-trial',label:'動く環境と計算結果を比べる',success:'二つの表現で、下位32ビットの計算結果がそろいました。',run:workshopMachineRunesTrials.execution.run,draw:drawNoticeLogicTable},
 
  'fpl-workshop-nullable-lanterns-flow':{button:'workshop-nullable-lanterns-trial',label:'分岐で空の可能性を絞る',success:'通った条件によって、同じ名前でも空の可能性が変わると分かりました。',run:workshopNullableLanternsTrials.flow.run,draw:drawNoticeLogicTable},
