@@ -9443,7 +9443,7 @@ export const newEntrances={
   lesson:"異なる計算装置が一つの記憶を共有する構成と、それぞれの記憶を持つ構成があります。同じアドレスで扱える場合も、記憶の物理的な位置と接続で遅延や帯域が変わります。途中の値を利用する装置の近くに置くと、不要なやり取りを減らせる場合があります。GPUだけで続けて使う途中の結果はGPU側に残し、CPUが使う最後の結果だけを戻せる場合があります。装置間の性能を比べるときは、キャッシュや同期の条件もそろえます。",
   scenarios:[
    {...scenario("同じ名前で記憶を使えると、必ず一つの場所を共有していますか？",intermediateWorkNearBench.addresses.choices,[intermediateWorkNearBench.addresses.answer],"名前、物理的な位置、別の装置から使う方法を見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-addresses"},
-   {...scenario("三回の計算で、同じ結果のまま送受信を減らすにはどうしますか？",intermediateWorkNearBench.stay.choices,[intermediateWorkNearBench.stay.answer],"CPUへ途中の結果を渡す必要があるか考えます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-stay"},
+   {...scenario("三回の計算で、同じ結果のまま送受信を減らすにはどうしますか？",intermediateWorkNearBench.stay.choices,[intermediateWorkNearBench.stay.answer],"手元で出した途中の答えを、元の計算役に送り返す必要があるか考えます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-stay"},
    {...scenario("一つずつ六回読む時、遠くに記憶を置くと何が変わりますか？",intermediateWorkNearBench.near.choices,[intermediateWorkNearBench.near.answer],"近い読込みと遠い読込みの費用を足します。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-near"},
    {...scenario("別の工房の計算機でも、それぞれの接続をどう比べますか？",intermediateWorkNearBench.test.choices,[intermediateWorkNearBench.test.answer],"待つ時間と、一定の時間に送れる量を分けて見ます。"),operationTrial:"fpl-workshop-leave-intermediate-work-near-the-bench-test"},
   ]},
