@@ -8649,9 +8649,13 @@ export const newEntrances={
    {...scenario("期限とエネルギー上限の両方を満たすには、何を変えますか？",loadWithoutWastingPower.decision.choices,[loadWithoutWastingPower.decision.answer],"長い準備の仕事に期限10 s、上限50 Jが指定されています。"),operationTrial:"fpl-workshop-share-the-load-without-wasting-power-decision"},
   ]},
  'workshop-follow-the-machines-through-the-ages':{region:'workshop',title:"真空管から倉庫規模まで、計算機の記録をたどる",goal:"計算機の部品と装置全体がどう変わったか、資料をもとに展示を作ろう。",person:'lira',
+  choiceLabels:{
+   1:{"0":"VLSI は、離れた場所にある何台もの受付を線でつなぐ技術を指す"},
+   2:{"0":"違う機種で同じ指示を使えるだけで、いくつもの受付が一つの窓口のように仕事を分担する"},
+  },
   endingAlt:"工房の広間で、職人が真空管の装置、小さな集積回路、計算機が並ぶ棚の模型を展示している。",
   intro:"工房で、古い計算機から新しい設備までを紹介する展示を作ります。資料を年代順に並べ、部品を小さくまとめる工夫と、多くの装置を協調させる工夫を説明しましょう。",
-  lesson:"真空管や個別のトランジスターから、多数の回路を一つのチップに載せるVLSIへと、部品の集積方法が変わりました。システム全体を見ると、互換性を重視したメインフレームの製品群や、計算機を多数つないで協調させる倉庫規模の設計があります。",
+  lesson:"真空管や個別のトランジスターから、多数の回路を一つのチップに載せるVLSIへと、部品の集積方法が変わりました。システム全体を見ると、互換性を重視したメインフレームの製品群や、計算機を多数つないで協調させる倉庫規模の設計があります。VLSIはチップの集積に関する用語です。ネットワークでつないだ多数のサーバーを協調させる設計とは別の規模の話です。",
   scenarios:[
    {...scenario("四つの記録を、年の古い順に並べるとどうなりますか？",machinesThroughTheAges.eras.choices,[machinesThroughTheAges.eras.answer],"公開・発表・刊行といった記録に示された時点を見ます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-eras"},
    {...scenario("部品の作り方には、どんな変化がありましたか？",machinesThroughTheAges.chip.choices,[machinesThroughTheAges.chip.answer],"取り付ける部品と、一つのチップにまとめられる回路を比べます。"),operationTrial:"fpl-workshop-follow-the-machines-through-the-ages-chip"},
