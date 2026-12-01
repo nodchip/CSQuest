@@ -5955,7 +5955,7 @@ export const newEntrances={
   intro:'隣の工房から、別の機械で灯りをともしたいと頼まれました。もう一人は、命令の箱ではなく、別の言語で読める巻物を必要としています。何を渡すかを選び、同じ灯りの数になるか確かめましょう。',
   lesson:'クロスコンパイルは、コンパイラを動かす環境と、成果物を使う環境を別々に指定します。ソース間翻訳は、高水準の言語から別の高水準の言語のソースへ変換します。変換先で数の扱いが異なっても、必要な処理を足して元の約束を保てます。対象のCPUが同じでも、オブジェクトファイルの形式やOSの呼出し規約まで同じとは限りません。この演習では、C の関数名、引数、掛ける数を拾って Python のソースを作り、元の32ビットの演算結果を保ちました。',
   scenarios:[
-   {...scenario("手元の作業台で、別の種類の作業台を使う工房に届ける部品を作ります。指示書を作り直す道具には、どちらの作業台の決まりを伝えますか？",workshopCrossTargetsTrials.target.choices,[workshopCrossTargetsTrials.target.answer],'コンパイラが動く環境と、出来上がる部品を使う環境を分けます。'),operationTrial:'fpl-workshop-cross-targets-target'},
+   {...scenario("手元の作業台で、別の種類の作業台を使う工房に届ける部品を作ります。指示書を作り直す道具には、どちらの作業台の決まりを伝えますか？",workshopCrossTargetsTrials.target.choices,[workshopCrossTargetsTrials.target.answer],'手順を道具の読める形に直す場所と、出来上がった部品を使う場所を分けます。'),operationTrial:'fpl-workshop-cross-targets-target'},
    {...scenario("ある工房は組み合わせて使う部品を、別の職人は読み書きできる指示書を頼みました。それぞれに何を渡しますか？",workshopCrossTargetsTrials.stages.choices,[workshopCrossTargetsTrials.stages.answer],'出来上がったものを読んで処理する次の道具に注目します。'),operationTrial:'fpl-workshop-cross-targets-stages'},
    {...scenario("一方の指示書では glow は値を５倍、pump は２倍にします。別の作業台でも同じ仕事になるように、名前、受け取る値、計算のうち何を引き継ぎますか？",workshopCrossTargetsTrials.sources.choices,[workshopCrossTargetsTrials.sources.answer],'入力の名前、掛ける数、結果を収める範囲を、二枚とも確かめます。'),operationTrial:'fpl-workshop-cross-targets-sources'},
    {...scenario("０と１を32個並べて負でない数を表します。表せる最大の数を５倍したとき、もう一方の作業台でも同じ結果にするには、計算のあとに何を足しますか？",workshopCrossTargetsTrials.overflow.choices,[workshopCrossTargetsTrials.overflow.answer],'大きい整数をそのまま返す場合と、下位32ビットだけを返す場合を試します。'),operationTrial:'fpl-workshop-cross-targets-overflow'},

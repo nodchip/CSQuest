@@ -12,8 +12,8 @@ function transpile({name,argument,scale}){
  return ['def '+name+'('+argument+'):','return ('+argument+' * '+scale+') & 0xffffffff'].join(' ／ ');
 }
 const target={
- caption:'Windowsで動くコンパイラに指定した対象',
- columns:['指定したターゲット','得られたオブジェクト','整数の命令','どこへ渡すか'],
+ caption:'Windows の作業場から、どこで使う道具を組むか',
+ columns:['指定したターゲット','組み上がった部品','整数の命令','どこへ渡すか'],
  rows:[
   ['x86_64-w64-windows-gnu','COFF x86-64','lea eax, [rcx+4*rcx] ／ ret','Windowsのx86-64向けの道具'],
   ['aarch64-unknown-linux-gnu','ELF64 AArch64','add w0, w0, w0, lsl #2 ／ ret','LinuxのAArch64向けの道具'],
@@ -28,7 +28,7 @@ const stages={
  ],
 };
 const sources={
- caption:'Cの関数を読み取り、Pythonのソースを作る',
+ caption:'C の手順を読み、同じ仕事をする Python の見本を作る',
  columns:['Cの入力','取り出した情報','Pythonの出力（／は改行）'],
  rows:inputs.map(source=>{
   const tree=read(source);
