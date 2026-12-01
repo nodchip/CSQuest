@@ -5032,6 +5032,9 @@ export const newEntrances={
    {...scenario('次の更新を考えるために、前の記録から何を調べ、誰と見直しますか？',guideReleaseSafeguardsTrials.evaluate.choices,[guideReleaseSafeguardsTrials.evaluate.answer],'件数のほかに、困った人が相談し、どれだけで案内を使えたかも考えます。'),operationTrial:'sep-guide-release-safeguards-evaluate'},
   ]},
  'guide-cross-border-safeguards':{region:'guide',title:'離れた地域とも記録を守って対応する',goal:'どこの法がどの処理に関わるか調べ、別の地域と安全に協力する方法を決めよう。',person:'marta',
+  choiceLabels:{
+   0:{"1":"EU にある拠点の活動に伴う扱いか、EU にいる人への提供や行動を追うことに伴う扱いかを分ける。保管所の場所や国籍だけで結論を出さない","2":"保管所や組織が EU の外にあれば、どこにいる人に提供したり行動を追ったりしても、GDPR に関わらない"},
+  },
   endingAlt:'花の町の橋のたもとで、マルタと二つの地域の係が閉じた帳簿から必要な書類だけを確かめている',
   intro:'離れた案内所と予約を共有していた町に、記録を確かめてほしいと知らせが来ました。マルタと、情報を扱う組織と人、行い、場所を分けて、使う規則や連絡先を調べましょう。',
   lesson:'二つの地域の窓口は、どの記録をどこで扱うかを整理し、正規の機関を通して協力する手順を確かめました。旅人には、安心して状況と相談先を確かめられる案内を届けます。',
