@@ -47,9 +47,15 @@ async page=>{
    if((await quest.getAttribute('aria-label'))?.includes('達成済み'))throw Error('quest was already complete');
    await quest.click();
    stage='observe value, reference, copy-back, and delayed calls';
+   await choice(0).waitFor({state:'visible'});
+   const firstPrompt=await p.locator('body').innerText();
+   if(!firstPrompt.includes('あなたの箱は一つで、中の数は10です。')||
+      !firstPrompt.includes('A と B の二つの受け取り口')||
+      !firstPrompt.includes('作業後に元の箱に残る数'))throw Error('the shared box setup is unclear');
    await answer([0]);await mustShow('別々に変えます');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('copy-back confused with aliasing');
-   await choice(0).click();await answer([1]);await mustShow('b、a の順に書き戻す');
+   await choice(0).click();await answer([1]);await mustShow('B、A の順に書き戻す');
+   await mustShow('精霊が見る数（A ／ B）');await mustShow('元の箱の数');
    if(/値渡し|参照渡し|値結果渡し/.test(await report.innerText()))throw Error('formal passing modes shown during trial');
    await check();
    await answer([2]);await mustShow('持ち替えた札が指す箱');await check();
