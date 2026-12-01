@@ -7386,9 +7386,13 @@ export const newEntrances={
    {...scenario("この短い試験から、どの範囲の結果を使えますか？",workshopDidWeActuallyTimeTheWorkTrials.checking.choices,[workshopDidWeActuallyTimeTheWorkTrials.checking.answer],"やりたい仕事が動いたかと、時間に含めた区間を見ます。"),operationTrial:"fpl-workshop-did-we-actually-time-the-work-checking"},
   ]},
  'workshop-where-the-failure-begins':{region:'workshop',title:"門の約束が破れたとき、原因と結果をたどる",goal:"原因、内部で起きた誤り、利用する人に起きる障害を分けよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"利用する人が気づいていなければ、道具の指示書にも間違いはありません。","2":"指示の書き間違い、途中で値が違うこと、使う人から見て答えが違うことはすべて同じです。"},
+   3:{"1":"実装の間違い、記憶の問題、作業台の管理役の前提、例外が出る条件を分けて調べます。","2":"途中の値や作業台の管理役の返事を無視し、すべて利用する人が操作を間違えたことにします。"},
+  },
   endingAlt:"工房の仲間が作業台で、間違った設定、割れた部品、案内の灯りを順に確かめる。",
   intro:"門の仕掛けに正しい札を入れても、通れないことがありました。条件の書き方と、途中で読む記憶とでは調べる場所が違います。装置が処理を止めたときに案内を返せるかも、門の約束に沿って確かめてください。",
-  lesson:"バグや部品の故障などの原因が働くと、処理の内側で誤った状態になることがあります。外から見たサービスが約束と違うときに障害が起きます。異常を検出して扱えば、内部で例外や誤りが起きても、利用する人に約束した案内を返せる場合があります。",
+  lesson:"バグや部品の故障などの原因が働くと、処理の内側で誤った状態になることがあります。外から見たサービスが約束と違うときに障害が起きます。異常を検出して扱えば、内部で例外や誤りが起きても、利用する人に約束した案内を返せる場合があります。原因を調べるときは、アプリケーションがOSに期待した動作と、OSが実際に返した結果も照合します。",
   scenarios:[
    {...scenario("門が開かなかった場合、原因と内部で起きたことと結果をどう分けますか？",workshopWhereTheFailureBeginsTrials.concepts.choices,[workshopWhereTheFailureBeginsTrials.concepts.answer],"門の中の値と、札を持つ人が経験したことを分けます。"),operationTrial:"fpl-workshop-where-the-failure-begins-concepts"},
    {...scenario("同じ書き間違いや破損があれば、利用する人はいつも通れませんか？",workshopWhereTheFailureBeginsTrials.chain.choices,[workshopWhereTheFailureBeginsTrials.chain.answer],"違う入力と、別の判断に切り替えた場合で試します。"),operationTrial:"fpl-workshop-where-the-failure-begins-chain"},
