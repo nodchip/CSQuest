@@ -9314,7 +9314,7 @@ export const newEntrances={
   ]},
  'workshop-choose-how-deep-the-calculation-line-goes':{region:'workshop',title:"計算を分ける段数で、待ち時間が変わる",goal:"段数と周期、分岐のやり直しの回数を比べ、注文に合う作業列を選ぼう。",person:'lira',
   endingAlt:"工房の長い作業列で、職人が途中まで加工した枠を次の台へ送り、別の職人が不足した部品を待っている。",
-  intro:"工房に、もっと細かく段を分ければ速くなるという案が届きました。待たずに進む注文と、道を選び直す注文で、段の数による違いを比べましょう。",
+  intro:"工房に、もっと細かく段を分ければ速くなるという案が届きました。待たずに進む注文と、途中で道を選び直す注文で、作業の段を増やすと速さがどう変わるか比べましょう。",
   lesson:"パイプラインは命令の処理をいくつかの段に分け、別々の命令が各段を同時に使えるようにします。段を増やすと周期を短くできる場合があります。分岐が確定するまでに進んだ命令の取り消しや、先の結果を待つ時間も、仕事全体の所要時間に影響します。",
   scenarios:[
    {...scenario("待ちがない八つの命令は、どちらが先に終わりますか？",deepCalculationLine.stages.choices,[deepCalculationLine.stages.answer],"必要な刻数と、一刻の長さを確認します。"),operationTrial:"fpl-workshop-choose-how-deep-the-calculation-line-goes-stages"},
