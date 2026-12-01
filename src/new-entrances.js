@@ -10293,9 +10293,12 @@ export const newEntrances={
    {...scenario("二つの方式の候補を調べた回数が違います。次に何を確かめますか？",evaluateRealRouteObjectives.speed.choices,[evaluateRealRouteObjectives.speed.answer],"回数が何を数えたものかを見ます。"),operationTrial:"fpl-workshop-judge-the-fastest-open-route-before-advising-travelers-speed"},
   ]},
  'workshop-start-a-calculation-when-a-message-reaches-the-workshop':{region:'workshop',title:"知らせが届いたら計算して返事を送る",resultTitle:"知らせが届いた時に、別の活動を始められました",goal:"依頼を受け取る処理を用意し、到着時に計算して返事を届けよう。",person:'lira',
+  choiceLabels:{
+   1:{"2":"仕事に必要な値を伝えず、すべて同じ答えを返す"},
+  },
   endingAlt:"届いた伝言を受付係が受け取り、別の台が答えを計算している工房。",
   intro:"工房に二つの計算が頼まれました。受付の仕事を止めず、知らせが届いた時に別の係に計算を頼みましょう。",
-  lesson:"送り手が明示的に伝言を送る一方で、受け手は到着に反応して処理を始められます。入力を読み、必要なら別の活動を作ります。使うチャネルやソケット、遠隔呼出しによって、データの区切りや送り先、結果を対応づける方法が変わります。",
+  lesson:"送り手が明示的に伝言を送る一方で、受け手は到着に反応して処理を始められます。入力を読み、必要なら別の活動を作ります。使うチャネルやソケット、遠隔呼出しによって、データの区切りや送り先、結果を対応づける方法が変わります。遠隔手続き呼出しでは、手続きに必要な引数を受け手が読み取れる形で伝えます。",
   scenarios:[
    {...scenario("工房が待っている間、計算の依頼が届いたらどうしますか？",eventDrivenChannelWork.event.choices,[eventDrivenChannelWork.event.answer],"どの出来事で計算を始めるか決めます。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-event"},
    {...scenario("二つの計算が別々に終わりました。どうやって返しますか？",eventDrivenChannelWork.reply.choices,[eventDrivenChannelWork.reply.answer],"必要なのは、どの依頼に対する答えか分かることです。"),operationTrial:"fpl-workshop-start-a-calculation-when-a-message-reaches-the-workshop-reply"},
