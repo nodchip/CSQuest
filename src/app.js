@@ -4604,7 +4604,7 @@ function sharingJourneyLab(kind){
  const keys={value:'sharingJourneyValueHistory',name:'sharingJourneyNameHistory',need:'sharingJourneyNeedHistory'},titles={value:'先に値を計算する',name:'使うたびに計算する',need:'必要になってから計算を分け合う'},key=keys[kind],id=`workshop-sharingjourney-${kind}`,history=state[key]??[],p=replaySharingJourney(kind,history),t=p.trial;
  const wording={
   value:['先に数を用意してから、道具に足し算を頼もう。','先に出した答えを二度使って６を作る','道具を呼ぶ前に答えを出し、その数を二度使う。'],
-  name:['今度は、数が欲しくなるたびに計算する道具を試そう。','必要になるたびに計算し、二つの答えを足して６を作る','道具の中で数が要るたびに計算する。'],
+  name:['今度は、数が欲しくなるたびに計算する道具を試そう。','必要になるたびに計算し、二つの答えを足して６を作る','道具の中で数を使うたびに、３を求め直す。'],
   need:['最初の答えを残しておけば、同じ計算を二度しなくて済むかしら？','必要になってから数を求め、答えを使い回して６を作る','最初に数が要るまで待ち、そのとき出た答えを次にも使う。'],
  }[kind];
  const detail={value:'値呼びは道具に入る前に引数を１回計算し、その値を２回使います。',name:'名前呼びは引数を参照するたびに計算し、この例では２回計算します。',need:'必要呼びは最初の参照で１回計算し、その結果を２回目にも使います。'}[kind];
