@@ -48,7 +48,7 @@ function traceReport(mix){
    '命令とデータの平均をそのまま半分ずつにしません。それぞれの回数で重み付けした平均は、全体の時間を全回数で割った値です。',
   ],
   plot:{
-   caption:'キャッシュ構成ごとの平均アクセス時間',
+   caption:'手元の控え構成ごとの平均アクセス時間',
    headers:['参照','共通','別々'],
    rows:[...['I','D'].map(kind=>[labels[kind],...results.map(([,result])=>ns(result.samples[kind].mean))]),
     ['全体',...results.map(([,result])=>ns(result.mean))]],
@@ -83,7 +83,7 @@ export const memoryWorkloadTrials={
  ],0,()=>({
   lines:[
    '小さくて速い SRAM を手元に置き、容量を求める主記憶には１枠当たりの費用が小さい DRAM を使う構成です。',
-   '電源を切っても残す控えには SSD を使います。キャッシュや主記憶は通常、電源を切ると内容を失います。',
+   '電源を切っても残す控えには SSD を使います。手元の控えや主記憶は通常、電源を切ると内容を失います。',
   ],
  })),
  address:select([
