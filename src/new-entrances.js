@@ -6170,6 +6170,9 @@ export const newEntrances={
    {...scenario('41の返信はまだ来ず、42の返信だけ届きました。どの依頼を確認できたと扱いますか？',workshopConfirmedParcelsTrials.correlation.choices,[workshopConfirmedParcelsTrials.correlation.answer],'行われたかどうか分からない話と、返信で確認した話を分けます。'),operationTrial:'fpl-workshop-confirmed-parcels-correlation'},
   ]},
  'workshop-guarded-tray':{region:'workshop',title:'部品が届くまで道具箱の鍵を放す',goal:'知らせを受けたら鍵を取り直し、部品を確かめよう。',person:'lira',
+  choiceLabels:{
+   3:{"0":"Thread を用意するだけで、今の仕事の一部として最後まで動きます。","2":"join は仕事を起こす指示なので、箱が空でも、その仕事を必ず動かします。"},
+  },
   endingAlt:'旅人が箱のそばで待ち、リラが部品を置いてから鍵を渡す。',
   intro:'二人で同じ道具箱を使います。箱が空なら、待つ間に鍵を放してください。知らせだけが先に来ても、部品があると確かめるまでは取り出しません。最後に、担当が確実に仕事を終えたことを確認します。',
   lesson:'モニタでは共有する状態を鍵で保護し、条件を待つ間に鍵を放します。通知されても、鍵を取り直してガードを再確認します。部品の条件を待つ wait と、スレッドが終了するまで待つ join は目的が異なります。',
