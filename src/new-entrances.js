@@ -8134,11 +8134,15 @@ export const newEntrances={
    {...scenario("電源を入れ直すとき、何を読み直しますか？",hearthController.restart.choices,[hearthController.restart.answer],"残った設定と、その時の測定で必要な値を見ます。"),operationTrial:"fpl-workshop-connect-the-hearth-controller-restart"},
   ]},
  'workshop-follow-an-instruction-through-the-bench':{region:'workshop',title:"計算台が命令を一つずつ進めるところを見る",goal:"命令の取り出し・解読・実行を順に追い、入力ごとの分かれ道を予測しよう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"番地6の値は、命令を取り出した時点で手元の箱に入る","1":"最初に0番地の命令を取り出し、読込みと分かってから番地6の値を手元の箱に入れる","2":"LOAD 6の数字6を、いつもそのまま手元の箱に入れる"},
+   1:{"0":"JZ 4は、手元の箱が0なら順に並ぶ位置2の代わりに位置4を選ぶ","1":"JZの後は、手元の箱の値に関係なく毎回次に読む番地が4になる","2":"JZは番地4の内容を常に手元の箱へ読み込む"},
+  },
   endingAlt:"工房の職人が列に並んだ命令の札の位置を指し、隣で弟子が計算台に入った値を確かめている。",
   intro:"命令の札が合っているのに、二つの伝票が同じ手順で進まないと相談がありました。どの札を取ったか、何の命令だと分かったか、終わったらどの値が変わったかを追いましょう。",
-  lesson:"CPUはPCが示す場所から命令を取り出し、どの操作をするかと対象を解読し、命令を実行します。分岐では、条件によって次に取り出す場所を変えます。実装によっては、複数の命令の段階を重ねて進めます。",
+  lesson:"CPUはPCが示す場所から命令を取り出し、どの操作をするかと対象を解読し、命令を実行します。分岐では、条件によって次に取り出す場所を変えます。実装によっては、複数の命令の段階を重ねて進めます。読込み命令は対象の番地から値を取り出し、レジスタに書きます。条件分岐は値を読み込む操作とは異なります。",
   scenarios:[
-   {...scenario("いつ番地6の値をレジスタに入れますか？",instructionThroughTheBench.fetch.choices,[instructionThroughTheBench.fetch.answer],"命令を取り出すことと、命令が指す値を読むことを分けます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-fetch"},
+   {...scenario("番地6の値は、いつ計算台の手元の箱に入れますか？",instructionThroughTheBench.fetch.choices,[instructionThroughTheBench.fetch.answer],"命令を取り出すことと、命令が指す値を読むことを分けます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-fetch"},
    {...scenario("入力が0の時と3の時、次の命令はどこにありますか？",instructionThroughTheBench.branch.choices,[instructionThroughTheBench.branch.answer],"ゼロなら分かれ道を使う命令です。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-branch"},
    {...scenario("止まるまでに読む札と、最後に保存した値を確かめますか？",instructionThroughTheBench.trace.choices,[instructionThroughTheBench.trace.answer],"実際に通った番地を順に見ます。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-trace"},
    {...scenario("この計算台の段階は、他の計算台でも同じ時間で動きますか？",instructionThroughTheBench.compare.choices,[instructionThroughTheBench.compare.answer],"働きの説明と、実装ごとの速さを区別します。"),operationTrial:"fpl-workshop-follow-an-instruction-through-the-bench-compare"},
