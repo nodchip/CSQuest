@@ -14055,9 +14055,12 @@ export const newEntrances={
    {...scenario("同じ地図がいろいろな人に使えるか、どう試しますか？",designOneActionNoticeInteraction.review.choices,[designOneActionNoticeInteraction.review.answer],"同じ案内が得られるかの試験"),operationTrial:"fpl-workshop-make-a-notice-usable-with-one-action-and-clear-feedback-review"},
   ]},
  'workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal':{region:'workshop',title:"小さな水晶と広場の端末で、地図をどう見せるか決めよう",goal:"作業を試し、何を確かめる設計かを考えます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"閲覧の道具が対応していれば、初めて開くときも、通信なしで必ず最新の地図を見られる"},
+  },
   endingAlt:"通信や画面が異なる二つの道具で、旅人に閉鎖と迂回先を知らせます。それぞれの道具で、どこで知らせを受け取れ、どう読むことができるか比べましょう。",
   intro:"通信や画面が異なる二つの道具で、旅人に閉鎖と迂回先を知らせます。それぞれの道具で、どこで知らせを受け取れ、どう読むことができるか比べましょう。",
-  lesson:"プラットフォームの機能とデータが使える条件、端末の画面、入力、出力の制約を分けます。通信や保存が不足している場面には代替を用意し、どの道具でも閉鎖と迂回という用件が伝わることを試します。",
+  lesson:"プラットフォームの機能とデータが使える条件、端末の画面、入力、出力の制約を分けます。通信や保存が不足している場面には代替を用意し、どの道具でも閉鎖と迂回という用件が伝わることを試します。ブラウザーで通信なしに見せるには、表示に必要なデータを先に取得・保存できたかを確かめます。",
   scenarios:[
    {...scenario("初訪問と再訪、オンラインのそれぞれでどの情報を渡せますか？",platformAndDeviceGuideConstraints.observe.choices,[platformAndDeviceGuideConstraints.observe.answer],"使うプラットフォームの条件"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-observe"},
    {...scenario("小さい道具と広場の端末で、どう配置を変えますか？",platformAndDeviceGuideConstraints.review.choices,[platformAndDeviceGuideConstraints.review.answer],"端末の条件を比べる"),operationTrial:"fpl-workshop-compare-a-route-guide-on-a-small-device-and-a-shared-terminal-review"},
