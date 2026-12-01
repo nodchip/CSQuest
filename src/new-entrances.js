@@ -8231,9 +8231,12 @@ export const newEntrances={
    {...scenario("読む幅に合う機械語を選べますか？",loopForTilesAndLetters.encode.choices,[loopForTilesAndLetters.encode.answer],"どちらもx10から読んでx6に置きますが、読む幅が違います。"),operationTrial:"fpl-workshop-build-a-loop-for-tiles-and-letters-encode"},
   ]},
  'workshop-keep-the-way-back-from-two-calls':{region:'workshop',title:"二つの依頼を呼び出し、元の仕事へ戻る",goal:"戻る番地を保存し、入れ子の処理を終えたら正しい位置へ戻ろう。",person:'lira',
+  choiceLabels:{
+   3:{"1":"渡す値と返る値、計算台の手元で控える値、使った置き場をどう扱うか確かめる","2":"呼出し規約は命令の長さを決めるだけで、手元の箱の役割には関係しない"},
+  },
   endingAlt:"工房の使いが戻り先を示す印を受け取る前に、先の印を足元の浅い引き出しへ置いている。",
   intro:"工房の加工台が、途中でもう一つの加工台に仕事を頼みます。頼むたびに戻る札が書き換わるので、二つの戻り先を別々に記録しておきましょう。",
-  lesson:"サブルーチンを呼ぶと、終わったときに戻る番地を記録します。途中で別の処理を呼ぶと、同じ場所に新しい戻り先を書く場合があります。そのときは、元の戻り先をスタックなどへ退避し、元の処理へ戻る前に復元します。",
+  lesson:"サブルーチンを呼ぶと、終わったときに戻る番地を記録します。途中で別の処理を呼ぶと、同じ場所に新しい戻り先を書く場合があります。そのときは、元の戻り先をスタックなどへ退避し、元の処理へ戻る前に復元します。呼出し規約は、引数や戻り値を置く位置、保存が必要なレジスタ、使った領域を片付ける責任も定めます。",
   scenarios:[
    {...scenario("内側の処理を呼んだとき、どの番地を戻り先にしますか？",wayBackFromTwoCalls.link.choices,[wayBackFromTwoCalls.link.answer],"呼ぶ先と、呼出しの次にある命令を区別します。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-link"},
    {...scenario("二つ目の戻り先に書き換える前に、何をどこへ置きますか？",wayBackFromTwoCalls.frame.choices,[wayBackFromTwoCalls.frame.answer],"raに残っている外側の戻り先とspを見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-frame"},
