@@ -4437,9 +4437,12 @@ export const newEntrances={
    {...scenario('行政が試行を進めることになりました。技術者から結果が届いたあと、誰の声を聞き、どんな条件で方針を変えられるようにしますか？',guideEwastePolicyTrials.decision.choices,[guideEwastePolicyTrials.decision.answer],'回収だけでなく処理や保管の結果と、参加する人の負担も調べます。'),operationTrial:'sep-guide-ewaste-policy-decision'},
   ]},
  'guide-lantern-lifecycle':{region:'guide',title:'案内の灯りを修理するか比べる',goal:'同じ働きで材料、製造、使用、使い終わった後の負担を比べる',person:'marta',
+  choiceLabels:{
+   5:{"0":"装置や通信、提供する働きの環境への負担を調べる指針を使う。比べる対象と範囲、共用部分の分け方、期間と使った値、調べられなかった段階を説明する"},
+  },
   endingAlt:'修理した灯りを案内台に戻し、案内係と職人が道具の電力量と部品の記録を確かめる',
   intro:'案内所に、省電力の新しい灯りが届きました。今の灯りは部品を交換すると使えます。三年間同じ案内を続けるために、何をどう比べればよいでしょうか。',
-  lesson:'同じ働きと期間をそろえる機能単位を決め、材料・製造、使用、使用後の範囲を示して比べます。電力の条件が変わると温室効果ガスの換算量も変わります。遠隔の設備や地域の資源、修理や廃棄の行き先も調べ、結果から案を見直します。',
+  lesson:'同じ働きと期間をそろえる機能単位を決め、材料・製造、使用、使用後の範囲を示して比べます。電力の条件が変わると温室効果ガスの換算量も変わります。遠隔の設備や地域の資源、修理や廃棄の行き先も調べ、結果から案を見直します。ICTの機器・ネットワーク・サービスの環境評価では、比較する対象や範囲、共用部分の配分、期間と測定値を明記します。',
   scenarios:[
    {...scenario('新しい灯りは使う電力量が少なく、今の灯りは製造済みです。ここから三年使う二つの案について、同じ働きで比べるには何をそろえますか？',guideLanternLifecycleTrials.sameService.choices,[guideLanternLifecycleTrials.sameService.answer],'期間と届ける案内、数える段階を決めます。'),operationTrial:'sep-guide-lantern-lifecycle-sameService'},
    {...scenario('ここでは、電力1 kWhを使うと0.2 kg CO₂eの温室効果ガスが発生すると仮定します。材料から製造・輸送、使用、使用後の値を合わせたとき、全体を表すことができる説明はどれですか？',guideLanternLifecycleTrials.totals.choices,[guideLanternLifecycleTrials.totals.answer],'電力量を先に温室効果ガスの換算量にしてから足します。'),operationTrial:'sep-guide-lantern-lifecycle-totals'},
