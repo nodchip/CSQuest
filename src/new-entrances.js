@@ -14525,9 +14525,12 @@ export const newEntrances={
    {...scenario("二つの試験が通ったあと、処理を整理したことをどう確かめますか？",testDrivenManifestTotal.review.choices,[testDrivenManifestTotal.review.answer],"同じ試験を実際に走らせた記録"),operationTrial:"fpl-workshop-add-a-failing-empty-manifest-test-before-fixing-a-total-review"},
   ]},
  'workshop-validate-a-pickup-count-before-making-a-persistent-change':{region:'workshop',title:"荷物の数を先に確かめ、受け付けられなければ記録を保とう",goal:"作る手順と試験の結果を比べ、次に残す動きを選びます。",person:'lira',
+  choiceLabels:{
+   1:{"0":"何が起きたか伝わる返事を選び、記録が壊れないようにする。返事と記録の両方を確かめる"},
+  },
   endingAlt:"港の工房は荷物を受け取る数を指定します。入力できたことと、その数を本当に受け付けてよいことを区別します。",
   intro:"港の工房は荷物を受け取る数を指定します。入力できたことと、その数を本当に受け付けてよいことを区別します。",
-  lesson:"防御的な実装では、入力の形と意味、利用できる範囲を確かめます。状態を変える直前でも必要な条件を検査します。拒否で正式な状態を保ち、次の操作が分かる結果を伝えます。",
+  lesson:"防御的な実装では、入力の形と意味、利用できる範囲を確かめます。状態を変える直前でも必要な条件を検査します。拒否で正式な状態を保ち、次の操作が分かる結果を伝えます。戻り値で拒否の理由が伝わり、拒否したときに永続データが書き換わらないことを両方確かめます。",
   scenarios:[
    {...scenario("どんな入力を受け付け、どの段階で条件を確かめますか？",defensivePickupInputValidation.observe.choices,[defensivePickupInputValidation.observe.answer],"引き渡せる荷物が4個あるとき"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-observe"},
    {...scenario("拒否する場合、利用者と正式な記録には何が起きるべきですか？",defensivePickupInputValidation.review.choices,[defensivePickupInputValidation.review.answer],"拒否したときの返事と試験"),operationTrial:"fpl-workshop-validate-a-pickup-count-before-making-a-persistent-change-review"},
