@@ -32,18 +32,19 @@ export function bridgeExpression(order,graph=initial){
 }
 
 function formatExpression(expr){
+ const noMark='印なし',noPath='道なし';
  if(expr.kind==='literal')return expr.character;
  if(expr.kind==='star'){
   const label=formatExpression(expr.part);
-  if(label==='ε'||label==='∅')return 'ε';
+  if(label===noMark||label===noPath)return noMark;
   return (expr.part.kind==='literal'?label:'('+label+')')+'*';
  }
- if(expr.kind==='either')return expr.parts.length?expr.parts.map(formatExpression).join(' | '):'∅';
+ if(expr.kind==='either')return expr.parts.length?expr.parts.map(formatExpression).join(' | '):noPath;
  const parts=expr.parts.map(part=>{
   const label=formatExpression(part);
   return part.kind==='either'&&part.parts.length>1?'('+label+')':label;
- }).filter(label=>label!=='ε');
- return parts.join('')||'ε';
+ }).filter(label=>label!==noMark);
+ return parts.join('')||noMark;
 }
 
 const throughB=sequence(b,again(a),b);
@@ -62,7 +63,7 @@ export const bridgeLoopCards=expressions.map(formatExpression);
 export const bridgeCompareCards=[
  'B と A を消す順番を変えても、通れる並びは同じ',
  '最初と最後を分けることで、A が開始と受理を兼ねる場合も同じ手順で扱える',
- 'ε は印を読まずに進める道。∅ は進める道がないことを表す',
+ '印を読まずに通れる道と、通れる印の並びが一つもない場合を分ける',
  '同じ並びを通すなら、消した後の式は必ず同じ見た目になる',
 ];
 
