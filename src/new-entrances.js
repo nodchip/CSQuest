@@ -16791,7 +16791,7 @@ export const newEntrances={
   },
   endingAlt:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
   intro:"工房の立体の模型は、点と三角形のつなぎ方を持ちます。ゲームの画面では見る向きを変え、近い面が前に見えるようにします。",
-  briefing:"形、描く命令、頂点と色を、対象の描画APIで使う仕組みを試します。",
+  briefing:"形のどの点をつないで色を塗るかを決め、絵を描く道具に頼むときの指示を試します。",
   lesson:"描画APIを使うときは、形、つながり、見る向き、色や奥行きの設定を指定します。移す先の機器で使えるAPIや他の入力の条件を確認します。",
   scenarios:[
    {...scenario("三角形でできた立体を画面へ描くため、何を渡しますか？",gameGraphicsApisAndModel.observe.choices,[gameGraphicsApisAndModel.observe.answer],"描画の入力と状態"),operationTrial:"fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-observe"},
