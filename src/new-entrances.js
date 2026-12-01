@@ -8319,7 +8319,7 @@ export const newEntrances={
    {...scenario("台帳の名前、大きさ、本文、開いた位置は、何を示していますか？",workshopReadTheLedgerWithTheRightModeTrials.parts.choices,[workshopReadTheLedgerWithTheRightModeTrials.parts.answer],"記録した値と、探したり操作したりするための情報を分けます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-parts"},
    {...scenario("古い内容を残したい場合、どんな開き方を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.modes.choices,[workshopReadTheLedgerWithTheRightModeTrials.modes.answer],"開いた時点に既存の内容がどうなるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-modes"},
    {...scenario("帳面の表紙の名前を変えました。試した結果、名前を変えたことで何が変わりましたか？",workshopReadTheLedgerWithTheRightModeTrials.actual.choices,[workshopReadTheLedgerWithTheRightModeTrials.actual.answer],"名前、管理情報、本文のうち、どれが変わるかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-actual"},
-   {...scenario("変更せずに読む、書き足す、同名を防いで新しく作る場合、何を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.choose.choices,[workshopReadTheLedgerWithTheRightModeTrials.choose.answer],"する操作と、既存のファイルをどう扱うかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-choose"},
+   {...scenario("変更せずに読む、書き足す、同名を防いで新しく作る場合、何を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.choose.choices,[workshopReadTheLedgerWithTheRightModeTrials.choose.answer],"今する仕事と、すでにある巻物の中身をどう扱うか見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-choose"},
   ]},
  'workshop-find-the-file-behind-the-shared-path':{region:'workshop',title:"書庫をつないで、同じ道と別の名前が指す台帳を確かめる",goal:"書庫をつないだときの道、台帳の共有、操作の許可を分けよう。",person:'lira',
   choiceLabels:{
