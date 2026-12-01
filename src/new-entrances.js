@@ -9069,7 +9069,7 @@ export const newEntrances={
   scenarios:[
    {...scenario("装置が仕事を終えたことを、どの方法で知りますか？",bellAndResumeWork.notice.choices,[bellAndResumeWork.notice.answer],"状態を読み直す場合と、装置側から知らせる場合を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-notice"},
    {...scenario("割込みに対応してから元の作業を再開するには、何をしますか？",bellAndResumeWork.resume.choices,[bellAndResumeWork.resume.answer],"割込みの理由、再開する場所、途中で使っていた値を見ます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-resume"},
-   {...scenario("別の作業を先にし、その後に完了通知を受け取れますか？",bellAndResumeWork.observe.choices,[bellAndResumeWork.observe.answer],"試験で使ったOSのイベントの状態と、戻り値を比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-observe"},
+   {...scenario("別の作業を先にし、その後に完了通知を受け取れますか？",bellAndResumeWork.observe.choices,[bellAndResumeWork.observe.answer],"試した仕事場の合図がどうなったかと、返された答えを比べます。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-observe"},
    {...scenario("通知を受け取った後に何を調べますか？",bellAndResumeWork.separate.choices,[bellAndResumeWork.separate.answer],"通知を受けたことと、作業の結果を確認したことは別です。"),operationTrial:"fpl-workshop-answer-the-bell-and-resume-the-work-separate"},
   ]},
  'workshop-choose-where-each-workpiece-lives':{region:'workshop',title:"仕事中だけ使うものと、あとから使うものを分ける",goal:"命令や値の場所を調べ、いつまで使うかに合う記憶を選ぼう。",person:'lira',
