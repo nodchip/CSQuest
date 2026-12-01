@@ -108,7 +108,7 @@ export function runForgePipeline(choice){
  const model=compileForgeExpression('2 + 3 * 4');
  const bad=compileForgeExpression('2 +');
  return {ok:choice[0]===1,lines:[
-  '字句　'+model.tokens.join('・')+'。構文では３と４を先に掛ける形になります。',
+  '文字を札に分ける　'+model.tokens.join('・')+'。構文では３と４を先に掛ける形になります。',
   '２＋の形は '+(bad.error==='syntax'?'構文で止まります。':'成立します。')+' 数と真偽値の足し算は形が合っても '+
    (attributeExpected('bad','root')==='error'?'型の検査で止まります。':'型が合います。'),
   '生成した命令　'+showBytecode(model.bytecode)+'。',
