@@ -51,9 +51,6 @@ import {mechanicsDynamicsAndExperience} from "./workshop-connect-game-rules-emer
 import {threeTurnLanternPrototype,drawThreeTurnLanternGame} from "./workshop-implement-and-test-an-original-three-turn-lantern-game-in-the-browser.js";
 import {gameEngineAndToolChoice} from "./workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game.js";
 import {gameGraphicsApisAndModel,drawGameModelScene} from "./workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it.js";
-import {gameFragmentShaderComparison,drawGameFragmentShaders} from "./workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader.js";
-import {gameProfileTimeAndMemory} from "./workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures.js";
-import {gameMediaRepresentations} from "./workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs.js";
 import {gameEventStreaming} from "./workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches.js";
 import {gamePlatformInputAndHci} from "./workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking.js";
 import {gamePlatformEvolution} from "./workshop-compare-early-television-games-portable-devices-and-shared-virtual-spaces.js";
@@ -6581,12 +6578,6 @@ const operationTrials={
  "fpl-workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-review":{button:'workshop-select-an-engine-and-development-tools-for-a-story-or-three-dimensional-game-trial',label:"この判断を試す",success:"エンジンや部品、素材には異なる条件があります。機能と権利、出力をそれぞれ確認します。",run:gameEngineAndToolChoice.review.run,reference:gameEngineAndToolChoice.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-observe":{button:'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-trial',label:"この判断を試す",success:"描く窓口に点、点を結ぶ番号、描き方を渡すと、同じ立体を違う角度から描けます。",run:gameGraphicsApisAndModel.observe.run,reference:gameGraphicsApisAndModel.observe.reference,draw:drawGameModelScene},
  "fpl-workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-review":{button:'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it-trial',label:"この判断を試す",success:"どの機器で何をできるかと、アプリが扱う条件や入力を確かめます。",run:gameGraphicsApisAndModel.review.run,reference:gameGraphicsApisAndModel.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-observe":{button:'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-trial',label:"この判断を試す",success:"頂点で位置を扱う部分と、各画素の色を選ぶ部分を分けます。",run:gameFragmentShaderComparison.observe.run,reference:gameFragmentShaderComparison.observe.reference,draw:drawGameFragmentShaders},
- "fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-review":{button:'workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-trial',label:"この判断を試す",success:"色の出力を、変更前の仕組みと、境目で分ける方法で比べます。",run:gameFragmentShaderComparison.review.run,reference:gameFragmentShaderComparison.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-observe":{button:'workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-trial',label:"この判断を試す",success:"言語には異なる使い方があります。ゲームの機能、拡張の言語、試験用の言語に対し、環境と道具を選びます。",run:gameProfileTimeAndMemory.observe.run,reference:gameProfileTimeAndMemory.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-review":{button:'workshop-inspect-a-game-loop-with-a-cpu-sampling-profiler-and-distinct-memory-measures-trial',label:"この判断を試す",success:"サンプルの間や最適化で個別の呼出しが観測されないことがあります。計測の種類を記録します。",run:gameProfileTimeAndMemory.review.run,reference:gameProfileTimeAndMemory.review.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-observe":{button:'workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-trial',label:"この判断を試す",success:"画素数と一画素の容量から計算します。表示や再生の途中で別の領域も使う場合があります。",run:gameMediaRepresentations.observe.run,reference:gameMediaRepresentations.observe.reference,draw:drawNoticeLogicTable},
- "fpl-workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-review":{button:'workshop-select-media-representations-and-check-a-games-uncompressed-memory-needs-trial',label:"この判断を試す",success:"素材と再生方法のほか、内容がいつどのように伝わるかを考えます。",run:gameMediaRepresentations.review.run,reference:gameMediaRepresentations.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-observe":{button:'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-trial',label:"この判断を試す",success:"映像を短い単位で取り出せる形にし、端末が状況に合う品質を選べます。",run:gameEventStreaming.observe.run,reference:gameEventStreaming.observe.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-review":{button:'workshop-distribute-a-guild-tournament-stream-with-segments-variants-and-edge-caches-trial',label:"この判断を試す",success:"大勢へ届ける量と、拠点が元から取得する量を分けます。映像の遅れや操作の条件も確かめます。",run:gameEventStreaming.review.run,reference:gameEventStreaming.review.reference,draw:drawNoticeLogicTable},
  "fpl-workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-observe":{button:'workshop-adapt-the-same-game-actions-to-keys-touch-controllers-and-tracking-trial',label:"この判断を試す",success:"操作の目的と、機器で操作する方法を分けます。",run:gamePlatformInputAndHci.observe.run,reference:gamePlatformInputAndHci.observe.reference,draw:drawNoticeLogicTable},
@@ -11242,7 +11233,7 @@ function newQuest(){
  }
  if(experiment){
   if(experiment.picture){
-   const {width,height,pixels,caption}=experiment.picture;
+   const {width,height,pixels,caption,readPixels}=experiment.picture;
    const figure=app.querySelector('#experiment-picture');
    const canvas=figure.querySelector('canvas');
    canvas.width=width;
@@ -11251,7 +11242,7 @@ function newQuest(){
    const context=canvas.getContext('2d');
    if(context){
     const frame=context.createImageData(width,height);
-    frame.data.set(pixels);
+    frame.data.set(readPixels?.(canvas.ownerDocument)??pixels);
     context.putImageData(frame,0,0);
    }else canvas.remove();
   }
