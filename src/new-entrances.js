@@ -3638,7 +3638,7 @@ export const newEntrances={
    {...scenario('紋章は背景へ重ねるため、半透明を含めて元の画素を正確に保ちます。100 KB以下で、用意した三つの形式を受取側で開けます。どれを送りますか？',mediaTrials.logo.choices,[mediaTrials.logo.answer],'半透明と各画素の値を保つ見本を選びます。今回は静止 PNG が80 KBです。'),operationTrial:'git-media-logo'},
    {...scenario('４色の旗が動く絵を、音声なしで届けます。背景を完全に透かす箇所が必要で、半透明は使いません。候補の中で、絵が動いて背景も透ける見本は？',mediaTrials.banner.choices,[mediaTrials.banner.answer],'見本の GIF は、色数が少ない動く絵と、透ける箇所を表せます。'),operationTrial:'git-media-banner'},
    {...scenario('歌だけを届けます。受取側の道具は MP3 に対応しています。用意された100 KB以下の見本からどれを送りますか？',mediaTrials.song.choices,[mediaTrials.song.answer],'映像のない歌の記録を、相手が再生できる音声形式で届けます。'),operationTrial:'git-media-song'},
-   {...scenario('祭りの物語には動く絵と語り声があります。500 KB以下で両方が入り、受取側は候補の MP4 の映像・音声方式に対応します。どの見本を送りますか？',mediaTrials.story.choices,[mediaTrials.story.answer],'用意した MP4 は映像と音声を同じファイルに入れられ、受取側で両方を使えます。'),operationTrial:'git-media-story'},
+   {...scenario('祭りの物語には動く絵と語り声があります。500 KB以下で両方が入り、受取側は候補の MP4 の映像・音声方式に対応します。どの見本を送りますか？',mediaTrials.story.choices,[mediaTrials.story.answer],'見本の MP4 は映像と音を一つの巻物に収め、受け取る人が両方使えるようにしています。'),operationTrial:'git-media-story'},
    {...scenario('小さな三角の印を大きな旗にも描きます。傾いた辺の位置を保ち、細かな画素で作り直せる記録を残すには？',mediaTrials.vector.choices,[mediaTrials.vector.answer],'三角の位置と線を残すと、大きくした先の画素の位置から描けます。'),operationTrial:'git-media-vector'},
    {...scenario("横128×縦128画素の色の絵を12枚映します。１画素は３バイト、棚は96,000バイトまでで、１枚に使える時間は10ミリ秒までです。二つの置き方を試して、どちらを使いますか？",mediaTrials.capacity.choices,[mediaTrials.capacity.answer],'今回は絵の材料とコマごとの位置だけを保存して描き直せば、容量にも時間にも収まります。'),operationTrial:'git-media-capacity'},
    {...scenario("別の窓で同じ12枚を映します。棚は1,000,000バイトまで広がりましたが、１枚に使える時間は４ミリ秒までです。どちらの置き方を使いますか？",mediaTrials.time.choices,[mediaTrials.time.answer],'全部の絵を先に描いておくと、表示の際に形から描く時間を省けます。'),operationTrial:'git-media-time'},
