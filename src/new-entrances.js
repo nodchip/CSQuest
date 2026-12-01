@@ -7003,9 +7003,12 @@ export const newEntrances={
    {...scenario("道具が品の種類によって置き場所の大きさを調べられる場合、どちらを選び続けると言えるか確かめるには、何を調べますか？",workshopSameChoiceAfterMappingTrials.limits.choices,[workshopSameChoiceAfterMappingTrials.limits.answer],"型引数の形と、関数内で実際に使える情報を分けます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-limits"},
   ]},
  'workshop-one-worker-at-a-time':{region:'workshop',title:"二人が使う作業台の仕様を調べる",goal:"最初の状態と出入りの決まりから、二人同時に入れないか確かめよう。",person:'lira',
+  choiceLabels:{
+   3:{"2":"箱に付けた名前が同じなら、何が入るかや操作の結果は確かめなくてよいです。"},
+  },
   endingAlt:"二人の職人が入口を使い、安全を表す一つだけの鍵を順に受け取る。",
   intro:"北と南の職人が同じ作業台を使います。使えるのは一人ずつです。空きから始め、どんな出入りで二人が中に入ってしまうかを調べ、実際に使う担当の記録と比べます。",
-  lesson:"形式仕様では、状態、状態を変える決まり、保つ性質を明示します。モデル検査で到達できる状態を探し、破れる場合は反例となる操作の列を調べます。実装に移すときは、具体的な記録と仕様の状態の対応を確かめます。",
+  lesson:"形式仕様では、状態、状態を変える決まり、保つ性質を明示します。モデル検査で到達できる状態を探し、破れる場合は反例となる操作の列を調べます。実装に移すときは、具体的な記録と仕様の状態の対応を確かめます。仕様の状態を表す変数と実装の変数は、名前だけでなく意味と操作の結果を対応させます。",
   scenarios:[
    {...scenario("作業台の状態と出入りから、どんな仕様を書きますか？",workshopOneWorkerAtATimeTrials.specification.choices,[workshopOneWorkerAtATimeTrials.specification.answer],"最初の状態、操作の条件、保つ性質を分けます。"),operationTrial:"fpl-workshop-one-worker-at-a-time-specification"},
    {...scenario("空きが必要な案と、空いていなくても入れる案で到達する状態はどう違いますか？",workshopOneWorkerAtATimeTrials.states.choices,[workshopOneWorkerAtATimeTrials.states.answer],"最初から各操作を試して、新しい状態を探します。"),operationTrial:"fpl-workshop-one-worker-at-a-time-states"},
