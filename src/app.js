@@ -9793,7 +9793,7 @@ const operationTrials={
  'fpl-workshop-recompiling-tools-costs':{button:'workshop-recompiling-tools-trial',label:'前提の変化と翻訳の費用を数える',success:'同じ形が続く仕事と、翻訳してすぐ戻る仕事の費用を区別できました。',run:workshopRecompilingToolsTrials.costs.run,draw:drawNoticeLogicTable},
  'fpl-workshop-recompiling-tools-strategies':{button:'workshop-recompiling-tools-trial',label:'戻る時に残す状態を選ぶ',success:'途中までの計算を保ち、作り直すかどうかを別に決められました。',run:workshopRecompilingToolsTrials.strategies.run,draw:drawNoticeLogicTable},
 
- 'fpl-workshop-starting-tools-order':{button:'workshop-starting-tools-trial',label:'道具を始める手順を組む',success:'OSとランタイムが順に準備し、指定された仕事を実行できました。',run:workshopStartingToolsTrials.order.run,draw:drawNoticeLogicTable},
+ 'fpl-workshop-starting-tools-order':{button:'workshop-starting-tools-trial',label:'道具を始める手順を組む',success:'工房の管理役と道具の世話役が順に支度し、指定した仕事を動かせました。',run:workshopStartingToolsTrials.order.run,draw:drawNoticeLogicTable},
  'fpl-workshop-starting-tools-input':{button:'workshop-starting-tools-trial',label:'その場で渡す値と、作業場の設定を別々に渡す',success:'同じ道具へ数と設定を別に渡し、設定を省いた場合も確認しました。',run:workshopStartingToolsTrials.input.run,draw:drawNoticeLogicTable},
  'fpl-workshop-starting-tools-result':{button:'workshop-starting-tools-trial',label:'標準出力・標準エラー・終了値を確認する',success:'呼んだ側が、結果と診断のほかに終了値も使えると分かりました。',run:workshopStartingToolsTrials.result.run,draw:drawNoticeLogicTable},
  'fpl-workshop-starting-tools-services':{button:'workshop-starting-tools-trial',label:'言語の実行環境がする仕事を選ぶ',success:'起動から記憶や例外の管理、終了まで、使う仕組みを区別できました。',run:workshopStartingToolsTrials.services.run,draw:drawNoticeLogicTable},
