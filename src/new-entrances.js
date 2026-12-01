@@ -7913,13 +7913,13 @@ export const newEntrances={
   },
   endingAlt:"工房の仲間が別の作業机で、同じ棚を開く別々の道具と共有する参照を比べる。",
   intro:"台帳を読む係と品を数える係が、同じ棚を使うの。途中まで読んだ場所をそれぞれ覚えておけるよう、どの道具が何を受け持つか考えてくれる？",
-  briefing:"同じ棚を二人で読んでも、読み進めた位置は別々に持てます。何をOSが管理し、何をそれぞれの道具で計算するかを考えます。",
+  briefing:"同じ棚を二人で読んでも、どこまで読んだかは別々に覚えられます。作業台の管理役が預かるものと、それぞれの道具が計算するものを分けます。",
   lesson:"OSは、プロセス、アドレス空間、開いたファイル、通信口といった使いやすい形で資源を扱います。異なる仕事の途中の状態と、実際に使う時間や記憶を管理します。すでにある値の計算はアプリででき、ファイルを開くことなどはOSの窓口を使います。一つのプロセスが入出力の完了を待つ間に、その状態を保ったまま別のプロセスへCPUを割り当てられます。",
   scenarios:[
    {...scenario("道具を使う側からは、いま動いている仕事や名前の付いた帳面が見えます。作業台を預かる係は、それぞれに何を割り当てていますか？",workshopReferToASharedResourceTrials.abstractions.choices,[workshopReferToASharedResourceTrials.abstractions.answer],"使う人に見える取り扱いと、その裏の記録を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-abstractions"},
    {...scenario("台帳係が待っているとき、別の係は同じ機械で働けますか？",workshopReferToASharedResourceTrials.work.choices,[workshopReferToASharedResourceTrials.work.answer],"何を保っていれば元の仕事へ戻れるか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-work"},
    {...scenario("同じ引換札の写しを作った場合と、同じ帳面を別の札で開き直した場合では、どの位置から読みますか？",workshopReferToASharedResourceTrials.descriptors.choices,[workshopReferToASharedResourceTrials.descriptors.answer],"どちらが最初の読取り位置を共有したか見ます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-descriptors"},
-   {...scenario("手元の値を足す操作と、記録を開く操作は、どこが引き受けますか？",workshopReferToASharedResourceTrials.boundaries.choices,[workshopReferToASharedResourceTrials.boundaries.answer],"アプリで扱える情報と、OSへ新しく依頼する操作を分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-boundaries"},
+   {...scenario("手元の値を足す操作と、記録を開く操作は、どこが引き受けますか？",workshopReferToASharedResourceTrials.boundaries.choices,[workshopReferToASharedResourceTrials.boundaries.answer],"手元の道具だけで分かることと、仕事場の管理役へ新しく頼むことを分けます。"),operationTrial:"fpl-workshop-refer-to-a-shared-resource-boundaries"},
   ]},
  'workshop-ask-the-system-through-its-interface':{region:'workshop',title:"違う窓口へ、工房の台帳を読むよう頼む",goal:"別の工房の道具でも台帳を読めるか、返事や失敗の知らせ方を比べる",person:'lira',
   choiceLabels:{
