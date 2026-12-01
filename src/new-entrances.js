@@ -8083,6 +8083,9 @@ export const newEntrances={
    {...scenario("変更せずに読む、書き足す、同名を防いで新しく作る場合、何を選びますか？",workshopReadTheLedgerWithTheRightModeTrials.choose.choices,[workshopReadTheLedgerWithTheRightModeTrials.choose.answer],"する操作と、既存のファイルをどう扱うかを見ます。"),operationTrial:"fpl-workshop-read-the-ledger-with-the-right-mode-choose"},
   ]},
  'workshop-find-the-file-behind-the-shared-path':{region:'workshop',title:"書庫をつないで、同じ道と別の名前が指す台帳を確かめる",goal:"書庫をつないだときの道、台帳の共有、操作の許可を分けよう。",person:'lira',
+  choiceLabels:{
+   2:{"1":"元の名前の場所に別の帳面を置いても、二つの名前はいつも同じ帳面を指します。"},
+  },
   endingAlt:"二つの書庫をつなぐ入口で、仲間が同じ台帳にたどり着く道と使う許可を確かめている。",
   intro:"工房の「地図」の場所に、遠くの書庫をつなぎました。新しい道から見える本と、すでに開いていた本を比べましょう。二人が読む台帳には別々の名前を付け、変更がどう伝わるかを確かめます。",
   lesson:"マウントでは、ファイルシステムを接続した場所から、名前をたどって参照できます。名前を探す許可と内容を読む許可は分けて確認します。二つの名前が同じ実体を指す場合は同じ内容を読みます。一方の名前だけ別の実体へ入れ替えることもできます。",
