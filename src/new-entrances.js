@@ -15734,7 +15734,7 @@ export const newEntrances={
   lesson:"素材と開発道具の利用には、許諾の名前に加え、改変と配布で必要なことを確認します。表示や対応するソースを配れるか調べ、許諾とは別の例外や権利者からの連絡も扱います。",
   scenarios:[
    {...scenario("CC BYの旧港の絵と、CC BY-NCの北の絵があります。販売する作品に使うならどちらをどう確かめますか？",compareGameReuseLicenses.observe.choices,[compareGameReuseLicenses.observe.answer],"絵を販売する作品に使う"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-observe"},
-   {...scenario("改変したライブラリーを作品に組み込んで実行形を配布する場合、どこを比べますか？",compareGameReuseLicenses.review.choices,[compareGameReuseLicenses.review.answer],"二つのライセンスの着目点"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review"},
+   {...scenario("手を加えた借りものの部品を作品に組み込んで、遊べる形で配る場合は、どんな条件を比べますか？",compareGameReuseLicenses.review.choices,[compareGameReuseLicenses.review.answer],"二つのライセンスの着目点"),operationTrial:"fpl-workshop-compare-permission-and-distribution-obligations-for-game-art-and-libraries-review"},
   ]},
  'workshop-find-and-retest-usability-problems-in-an-original-lantern-game':{region:'workshop',title:"灯りの遊びで、いま何が起きて次に何をできるか確かめよう",goal:"用事、起きた問題、直したこと、同じ用事での再試験を対応させます。",person:'lira',
   endingAlt:"試作を遊んだ人は、灯りがついたのか分からず同じ操作を繰り返しました。やめたいときに、どこから戻るかも見つけられませんでした。",
