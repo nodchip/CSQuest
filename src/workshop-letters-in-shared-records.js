@@ -21,7 +21,7 @@ function decode(data){
 }
 const transport={
  caption:'保存先と読む側で、同じUTF-8を使う',
- columns:['内容','バイト列の処理','読み直した結果'],
+ columns:['内容','印の列の扱い','読み直した結果'],
  rows:[
   ['日本語の名前','UTF-8で書き、UTF-8として読む',decode(encoder.encode('灯花'))],
   ['アクセント付きの名前','UTF-8で書き、UTF-8として読む',decode(encoder.encode('café'))],
