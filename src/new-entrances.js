@@ -11415,12 +11415,16 @@ export const newEntrances={
    {...scenario("タブー探索では、どんなときに一時的な悪化や禁止した動きを許しますか？",ridgeLocalSearchCases.tabu.choices,[ridgeLocalSearchCases.tabu.answer],"局所探索に、しばらく禁止する動きを加える"),operationTrial:"fpl-workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge-tabu"},
   ]},
  'workshop-search-again-when-the-small-workbench-fills':{region:'workshop',title:"小さな作業台に収まる探索の記録を選ぶ",resultTitle:"狭い机でも、候補の記録を使って道を探せました",goal:"三つの探索手順で、次の候補や上限の値、机に残す記録を選びましょう。",person:'lira',
+  choiceLabels:{
+   0:{"0":"前の上限を超えた値のうち一番小さいものを、次の上限にする。前に調べた小さい範囲も調べ直す"},
+   1:{"0":"机に入る分だけ枝先を残し、外した枝先をもう一度調べられるよう、分かれ道に控えを置く"},
+  },
   endingAlt:"山道の書庫で、係が小さな机にある道の札を並べ直し、一部を袋に戻しています。",
   intro:"地図の候補を広げ続けると、机に置ける札の数を越えます。経路を調べ直す場合と、外した候補の値を覚える場合で何を記録するか比べます。",
   lesson:"IDA*は費用の上限を広げながら再探索します。SMA*は記憶の上限の中で候補を残し、RBFSは競合する枝の評価を上限にします。記憶を節約すると、開き直す候補が増える場合があります。",
   scenarios:[
-   {...scenario("IDA*は一度の探索で目標に着けなかったら、次の上限をどう選びますか？",memoryBoundedAStarCases.ida.choices,[memoryBoundedAStarCases.ida.answer],"机が小さいため、一本の経路を調べて戻る"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-ida"},
-   {...scenario("SMA*では机に収まらなくなった候補を、どう扱いますか？",memoryBoundedAStarCases.sma.choices,[memoryBoundedAStarCases.sma.answer],"候補を記憶に置き続ける場所がなくなった"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-sma"},
+   {...scenario("払った費用と残りの見積もりの合計に上限を置きます。一度で行き先に着けなかったら、次の上限をどう決めますか？",memoryBoundedAStarCases.ida.choices,[memoryBoundedAStarCases.ida.answer],"机が小さいため、一本の経路を調べて戻る"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-ida"},
+   {...scenario("候補を書き留める机がいっぱいになったら、どの候補を残し、置けない候補をどう扱いますか？",memoryBoundedAStarCases.sma.choices,[memoryBoundedAStarCases.sma.answer],"候補を記憶に置き続ける場所がなくなった"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-sma"},
    {...scenario("RBFSで今の枝を続けるかを、どう判断しますか？",memoryBoundedAStarCases.rbfs.choices,[memoryBoundedAStarCases.rbfs.answer],"今の道を進むか、根元で残した別の道に替えるか"),operationTrial:"fpl-workshop-search-again-when-the-small-workbench-fills-rbfs"},
   ]},
  'workshop-prune-the-reply-that-cannot-change-the-game-choice':{region:'workshop',title:"対戦の答えを変えない枝の探索を省く",resultTitle:"相手の返事を先に考え、調べなくてよい手を選べました",goal:"一手と二手の評価を比べ、答えを変えないことが分かった枝を選びましょう。",person:'lira',
