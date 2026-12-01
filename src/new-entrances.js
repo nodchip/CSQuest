@@ -15621,10 +15621,13 @@ export const newEntrances={
    {...scenario("目印が隠れたり、撮影の許可がなかったりしたら、どう知らせますか？",mobileAugmentedRealityGuidance.review.choices,[mobileAugmentedRealityGuidance.review.answer],"追跡と案内の代替"),operationTrial:"fpl-workshop-keep-a-mobile-ar-route-marker-aligned-and-offer-a-non-camera-guide-review"},
   ]},
  'workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart':{region:'workshop',title:"画面を回し、閉じて開き直しても、同じ案内が使えるか点検しよう",goal:"条件ごとの見える結果と、使う試験を対応づけます。",person:'lira',
+  choiceLabels:{
+   1:{"2":"何を試すかに合わせて道具を選び、試した管理役と手元の機器、通信の条件と結果を書き残す"},
+  },
   endingAlt:"港のアプリは時刻を読めます。画面の向き、通信、端末の許可が変わると使える情報が違います。途中の予約が受理されたかも確かめます。",
   intro:"港の小さな案内板で時刻を見られるの。向きを変えたり、知らせが届かなくなったりしても、旅人が予約の続きを確かめられるか試してくれる？",
   briefing:"スマートフォン向けアプリで、画面の向き、通信、端末の許可を変えたときに使える情報と、途中の予約が受理されたかを確かめます。",
-  lesson:"モバイルの仕様には、画面の変更、端末の許可、通信断、開き直した時の期待を含めます。計算、画面、実際の端末を、確認する内容に応じて使います。",
+  lesson:"モバイルの仕様には、画面の変更、端末の許可、通信断、開き直した時の期待を含めます。計算、画面、実際の端末を、確認する内容に応じて使います。試したOSと版、端末、通信条件を記録すると、再現の条件が分かります。",
   scenarios:[
    {...scenario("『途中から続けられる』という仕様をどう確かめますか？",mobileSpecificationsAndTests.observe.choices,[mobileSpecificationsAndTests.observe.answer],"使う人が見る状態"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-observe"},
    {...scenario("同じ試験をもう一度行うとき、どの道具や動かし方を選びますか？",mobileSpecificationsAndTests.review.choices,[mobileSpecificationsAndTests.review.answer],"試す条件と道具"),operationTrial:"fpl-workshop-test-a-mobile-slip-after-rotation-permission-changes-and-process-restart-review"},
