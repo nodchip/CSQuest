@@ -31,7 +31,7 @@ async page=>{
     }
     throw Error('lifecycle group missing');
    };
-   const quest=p.getByRole('button',{name:/呪文の枝を組んで意味を確かめる/});
+   const quest=p.getByRole('button',{name:/呪文の枝を組み、計算する順番を確かめる/});
    const choice=index=>p.locator('[data-new-choice="'+index+'"]');
    const check=()=>p.locator('#new-check').click();
    const trial=async()=>{

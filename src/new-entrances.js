@@ -5772,7 +5772,7 @@ export const newEntrances={
    {...scenario('名前・等号一つ・数が並べば文になります。x==12 と x=12@ は、それぞれどの段階で誤りになりますか？',workshopTokenRulesTrials.handoff.choices,[workshopTokenRulesTrials.handoff.answer],'等号は何枚でも読むことができます。文に何枚置けるかは別の規則です。'),operationTrial:'fpl-workshop-token-rules-handoff'},
    {...scenario('括弧の組をいくつも横に並べる巻物と、組の中に任意の深さで括弧を重ねる巻物を比べます。どう書き分けますか？',workshopTokenRulesTrials.grammar.choices,[workshopTokenRulesTrials.grammar.answer],'括弧の間に、同じ規則を再び使える場所を残すと入れ子ができます。'),operationTrial:'fpl-workshop-token-rules-grammar'},
   ]},
- 'workshop-grammar-trees':{region:'workshop',title:'呪文の枝を組んで意味を確かめる',goal:"巻物の読み方を比べ、どの順で計算するといくつになるか確かめる",person:'lira',
+ 'workshop-grammar-trees':{region:'workshop',title:'呪文の枝を組み、計算する順番を確かめる',goal:"巻物の読み方を比べ、どの順で計算するといくつになるか確かめる",person:'lira',
   choiceLabels:{
    1:{"0":"左に残った印から組む手順と、右に残った印から組む手順があれば、読み方は必ず二通りになる"},
    3:{"0":"計算のまとまりを残す木に括弧の札を残し、読んだ札を残す木から括弧を消す","1":"読んだ札を残す木には括弧と使った決まりが残る。計算の木では左の枝が引き算になるので、括弧の札がなくてもまとまりが分かる","2":"計算のまとまりを残す木には、計算が終わったあとの値だけを残す"},
