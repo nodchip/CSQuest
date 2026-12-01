@@ -3,7 +3,7 @@ const productions=['(S)S','[S]S','','([S)]'];
 const standard=productions.slice(0,3);
 export const nestRuleCards=['開く印は山札の一番上に積む','閉じる印に合う開き印が一番上なら取り出す',
  '入力を全部読んで山札が空なら通す','閉じる印に合う開き印が山札の途中にあれば取り出す'];
-export const nestGrammarCards=productions.map(part=>`S → ${part||'ε（空）'}`);
+export const nestGrammarCards=productions.map(part=>part?`S → ${part}`:'S には何も置かない');
 export const nestTraceCards=['山札の一番上が S なら、文法の規則で置き換える','一番上が記号なら、入力の次の記号と一致した場合だけ取り除く',
  '入力を読み終えたとき、山札にも読むものが残っていなければ通す','入力と記号が違ったら、入力だけを飛ばして進む'];
 export const nestBoundCards=['同じ種類の開き印が続いても、必要なだけ積める山札なら覚えられる',
@@ -69,16 +69,16 @@ export function runNestGrammar(choice){
  const rules=choice.map(i=>productions[i]);
  return {ok:selected(choice,[0,1,2]),lines:[
   ...['([])[]','[()]','()[]','([)]',''].map(word=>`${named(word)} は${verdict(traceNestedGrammar(word,rules).accepted)}。`),
-  '規則 S → (S)S の最初の S は括弧の中を表し、最後の S はその後に続く並びを表します。S → ε なら何も置きません。',
+  'S → (S)S では、最初の S が括弧の中、最後の S がその後の並びです。何も置かない決まりを選べば、その S は消えます。',
  ]};
 }
 
 export function runNestTrace(choice){
  const trial=traceNestedGrammar('([])[]');
  return {ok:selected(choice,[0,1,2]),lines:[
-  `入力 ([])[] を読む試行です。置き換えの順は ${trial.steps.map(({right})=>right||'ε').join(' → ')}。`,
-  '開き括弧を出す規則は、右辺を逆順に積めば左端の記号から照合できます。ε なら一番上の S を取り除くだけです。',
-  '終端記号は入力の次の一文字と合えば取り除きます。入力と山札が両方とも空になれば通ります。',
+  `入力 ([])[] を読む試行です。置き換えの順は ${trial.steps.map(({right})=>right||'何も置かない').join(' → ')}。`,
+  '開き括弧を出すときは、右側の札を逆順に積むと左端から照らし合わせられます。何も置かない場合は、一番上の S を取るだけです。',
+  '実際に読む印の札は、巻物の次の一文字と合えば取り除きます。巻物も山札も空なら通ります。',
  ]};
 }
 
