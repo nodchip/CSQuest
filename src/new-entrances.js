@@ -9054,7 +9054,7 @@ export const newEntrances={
    {...scenario("内側の処理を呼んだとき、どの番地を戻り先にしますか？",wayBackFromTwoCalls.link.choices,[wayBackFromTwoCalls.link.answer],"呼ぶ先と、呼出しの次にある命令を区別します。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-link"},
    {...scenario("二つ目の戻り先に書き換える前に、何をどこへ置きますか？",wayBackFromTwoCalls.frame.choices,[wayBackFromTwoCalls.frame.answer],"raに残っている外側の戻り先とspを見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-frame"},
    {...scenario("二つの計算が終わったら、どこに戻り、どの値を返しますか？",wayBackFromTwoCalls.trace.choices,[wayBackFromTwoCalls.trace.answer],"内側の復帰と外側の復帰を順にたどります。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-trace"},
-   {...scenario("他の計算台と処理を呼び合うには、何を同じ約束にしますか？",wayBackFromTwoCalls.agreement.choices,[wayBackFromTwoCalls.agreement.answer],"引数と戻り値と、作業前の値へ戻す場所を見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-agreement"},
+   {...scenario("他の計算台と処理を呼び合うには、何を同じ約束にしますか？",wayBackFromTwoCalls.agreement.choices,[wayBackFromTwoCalls.agreement.answer],"渡すもの、返される答え、作業前の値を戻す場所を見ます。"),operationTrial:"fpl-workshop-keep-the-way-back-from-two-calls-agreement"},
   ]},
  'workshop-answer-the-bell-and-resume-the-work':{region:'workshop',title:"装置からの知らせに応じ、元の仕事に戻る",goal:"装置を何度も見に行く方法と、鐘を待つ方法を比べ、知らせの後に元の仕事へ戻る手順を選ぶ。",person:'lira',
   choiceLabels:{
