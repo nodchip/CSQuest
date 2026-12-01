@@ -10822,7 +10822,7 @@ const operationTrials={
  'msf-inference-gaussian':{button:'observatory-brightness-inference-trial',label:'二つの直線の残差を比べる',success:'正規誤差の尤度を最小二乗の計算につなげられました',run:inferenceTrials.gaussian.run},
  'msf-inference-known':{button:'observatory-brightness-inference-trial',label:'母標準偏差から区間を求める',success:'既知の母標準偏差で区間を求められました',run:inferenceTrials.known.run},
  'msf-inference-unknown':{button:'observatory-brightness-inference-trial',label:'標本標準偏差から区間を求める',success:'t 分布の係数で区間を求められました',run:inferenceTrials.unknown.run},
- 'msf-inference-meaning':{button:'observatory-brightness-inference-trial',label:'何度も調べる場合を考える',success:'区間に付く95％の意味を確かめられました',run:inferenceTrials.meaning.run},
+ 'msf-inference-meaning':{button:'observatory-brightness-inference-trial',label:'何度も調べる場合を考える',success:'観測から区間を作る手順を繰り返したとき、95％が何を指すか分かりました',run:inferenceTrials.meaning.run},
  'msf-wind-population':{button:'observatory-wind-records-trial',label:'知りたい日と測った日を比べる',success:'母集団と標本を見分けられました',run:summaryTrials.population.run},
  'msf-wind-boundaries':{button:'observatory-wind-records-trial',label:'区間ごとに記録を数える',success:'区間の境目を含めて度数表を作れました',run:summaryTrials.boundaries.run,draw:drawWindFrequency},
  'msf-wind-equal':{button:'observatory-wind-records-trial',label:'同じ幅の棒を描く',success:'同じ幅のヒストグラムに観測を表せました',run:summaryTrials.equal.run,draw:drawWindHistogram},
