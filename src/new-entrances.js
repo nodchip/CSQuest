@@ -6289,9 +6289,13 @@ export const newEntrances={
    {...scenario('別に翻訳したコードが catalog_count を使います。コードやデータを置く場所を決めるとき、何をつなぎ、結果をどう検証しますか？',workshopTravellingCodeTrials.linkage.choices,[workshopTravellingCodeTrials.linkage.answer],'翻訳した時点で、外部の名前がどの記録を指すか分かるかを確かめます。'),operationTrial:'fpl-workshop-travelling-code-linkage'},
   ]},
  'workshop-machine-trays':{region:'workshop',title:'作業の呼出しを重ね、別の箱で数える',goal:'呼出しの枠と、別に確保した箱を片付ける時点を分けよう。',person:'lira',
+  choiceLabels:{
+   1:{"0":"頼むたび、2、1、0を渡した仕事の机を順に積みます。0の仕事から逆順で戻り、終えた机を外します。","1":"同じ手順に残りの仕事を頼むときは前に渡した値を書き換え、最後まで机を一つだけ使います。"},
+   2:{"0":"最初の指示を読んだときに借りた棚の箱が2になり、残りの仕事を何度頼むかには関係しません。","2":"用意した箱は0から始まる。2と1を渡された二つの仕事で値が増え、0の仕事では増やさず戻る。"},
+  },
   endingAlt:'旅人が積んだ作業台から道具を返し、リラが別に置いた箱の中身を数える。',
   intro:"作業台は途中でほかの台に小さな仕事を頼めます。渡す数と帰る先を今の机に置き、別に用意した箱の数を増やしてください。仕事が終わった順と、箱を片づける時を確かめます。",
-  lesson:'抽象機械はコード上の命令を読み、呼出しスタック、ヒープ、大域のデータを扱います。呼出しごとの値と戻り先は枠に置きます。枠を戻すとその局所データの寿命が終わります。別に確保した箱は枠とは別に管理します。大域の参照と参照先を、それぞれ片付けます。',
+  lesson:'抽象機械はコード上の命令を読み、呼出しスタック、ヒープ、大域のデータを扱います。呼出しごとの値と戻り先は枠に置きます。枠を戻すとその局所データの寿命が終わります。別に確保した箱は枠とは別に管理します。大域の参照と参照先を、それぞれ片付けます。再帰呼出しの引数が2、1、0と変わる例では、それぞれを別のフレームに置きました。',
   scenarios:[
    {...scenario("することを書いた指示札、その仕事に渡した値と帰る先、いつも使う札、別に用意する箱は、どこに置きますか？",workshopMachineTraysTrials.areas.choices,[workshopMachineTraysTrials.areas.answer],'処理中だけ使うものと、呼出しが変わっても持つものを分けます。'),operationTrial:'fpl-workshop-machine-trays-areas'},
    {...scenario("２を受け取った仕事は１を渡して別の仕事を頼み、その仕事は０を渡します。机を積む順と、片づける順を答えましょう。",workshopMachineTraysTrials.call.choices,[workshopMachineTraysTrials.call.answer],'後から呼ばれた仕事を先に終えます。'),operationTrial:'fpl-workshop-machine-trays-call'},
