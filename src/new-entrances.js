@@ -15487,6 +15487,9 @@ export const newEntrances={
    {...scenario("警報が多い日が続いたら、何を調べますか？",assistFogAlert.review.choices,[assistFogAlert.review.answer],"警報は証拠の一つ"),operationTrial:"fpl-workshop-combine-an-ai-alert-with-a-second-signal-and-compare-errors-review"},
   ]},
  'workshop-compare-four-access-models-when-a-ferry-ledger-changes-hands':{region:'workshop',title:"名簿を読む許可を四つの決め方で比べよう",goal:"四方式の違いを見つけ、運用と判定に必要な作業を比べます。",person:'lira',
+  choiceLabels:{
+   0:{"0":"中央が台帳に付けた区分で決める方式と、地区や時刻などの条件で決める方式"},
+  },
   endingAlt:"港の台帳を川の係へ引き継ぐことになりました。持ち主が分ける権限、中央で決めた区分、仕事の役、時間と担当地区の条件が使えます。",
   intro:"港の台帳を川の係へ引き継ぐことになりました。持ち主が分ける権限、中央で決めた区分、仕事の役、時間と担当地区の条件が使えます。",
   lesson:"アクセス制御は裁量、中央が定めた区分、役割、属性などを根拠にします。同じ要求を表せるかと、誰が更新し、何を毎回読み込むかを比べます。",

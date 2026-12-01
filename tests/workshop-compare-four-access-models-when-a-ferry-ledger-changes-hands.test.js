@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=compareFerryAccessModels;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["持ち主が期限付きで読む権限を渡せる","中央の区分規則が所有者の共有の判断にも優先","運行係の役を持つ者に日程の更新を許す","依頼者と名簿の地区、時刻、操作が条件に一致する場合に許す"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["名簿と利用者に対する１照会","所属と役割の権限で２照会","依頼者の地区、対象の地区、時刻で３照会。キャッシュなしの想定"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["名簿と利用者に対する１照会","所属と役割の権限で２照会","頼んだ人の地区、対象の地区、時刻の３件を調べる。手元の控えは使わない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
