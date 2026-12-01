@@ -13972,9 +13972,12 @@ export const newEntrances={
    {...scenario("別の活動に連絡先を使うとき、今の説明のままでよいでしょうか？",evaluateSocialImpactAndConsent.review.choices,[evaluateSocialImpactAndConsent.review.answer],"案内を別の活動に活用したいという相談"),operationTrial:"fpl-workshop-check-whom-a-signup-design-excludes-and-what-people-consented-to-review"},
   ]},
  'workshop-test-who-can-view-shared-kiosk-information-after-a-visit':{region:'workshop',title:"共同の案内端末で、次の人に何が見えるか調べよう",goal:"工房の試験記録から、何を測り、どこまで判断できるかを考えます。",person:'lira',
+  choiceLabels:{
+   0:{"1":"記録に封をしたので、前の画面を開いたままでも中身は守られると考える"},
+  },
   endingAlt:"祭りの案内端末は何人も順に使います。旅人が離れたあと、記録が必要な人と、見える範囲を確かめます。",
   intro:"祭りの案内端末は何人も順に使います。旅人が離れたあと、記録が必要な人と、見える範囲を確かめます。",
-  lesson:"セキュリティの評価では、許可された人の操作と不適切な参照・変更の防止を検証します。プライバシーの評価では、必要な情報か、目的と公開範囲に合うかを調べます。共用端末では手続後と再開時も同じ条件が保たれるか確かめます。",
+  lesson:"セキュリティの評価では、許可された人の操作と不適切な参照・変更の防止を検証します。プライバシーの評価では、必要な情報か、目的と公開範囲に合うかを調べます。共用端末では手続後と再開時も同じ条件が保たれるか確かめます。暗号化した記録でも、開いた内容が共用端末に表示されたままなら次の人に見られます。",
   scenarios:[
    {...scenario("手続を終えた後の共用端末では、どの情報を確認しますか？",evaluateSharedKioskSecurityAndPrivacy.observe.choices,[evaluateSharedKioskSecurityAndPrivacy.observe.answer],"旅人が申し込みを終えた場面"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-observe"},
    {...scenario("セキュリティとプライバシーの確認票に、どの違いを残しますか？",evaluateSharedKioskSecurityAndPrivacy.review.choices,[evaluateSharedKioskSecurityAndPrivacy.review.answer],"確認票に残す内容"),operationTrial:"fpl-workshop-test-who-can-view-shared-kiosk-information-after-a-visit-review"},
