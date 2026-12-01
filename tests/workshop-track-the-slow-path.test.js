@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(trials.paths.run([trials.paths.answer].flat()).plot.rows.map(r=>r[3]),["12","20","12"]);
  assert.deepEqual(trials.instructions.run([trials.instructions.answer].flat()).plot.rows.map(r=>r[2]),["4","5","4"]);
  assert.deepEqual(trials.instructions.run([trials.instructions.answer].flat()).plot.rows.map(r=>r[3]),["1","3","3"]);
- assert.deepEqual(trials.page.run([trials.page.answer].flat()).plot.rows.map(r=>r[1]),["そのキャッシュ","下のキャッシュや主記憶","OSがページを読み、割当てを更新"]);
+ assert.deepEqual(trials.page.run([trials.page.answer].flat()).plot.rows.map(r=>r[1]),["その手元の控え","下の手元の控えや主記憶","OSがページを読み、割当てを更新"]);
  assert.deepEqual(trials.cost.run([trials.cost.answer].flat()).plot.rows.map(r=>r[3]),["9980","200","1000000","1010180"]);
 });
 
