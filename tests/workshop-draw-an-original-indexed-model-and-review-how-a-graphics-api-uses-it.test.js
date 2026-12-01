@@ -9,7 +9,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  const trials=gameGraphicsApisAndModel;
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,0]);
  assert.deepEqual(trials.observe.run([trials.observe.answer].flat()).plot.rows.map(r=>r[1]),["立体の形と、必要なら色などの値","どの頂点をつなぐかを指定","見る向き、色を計算する処理、重なりの深さの条件"]);
- assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["描画のAPI。使える機器やデータ、準備する状態や仕組みが違う","入力や窓など、描画の外の働きも扱う選択がある","描画の機能と、素材、入力、表示できない場合も確かめる"]);
+ assert.deepEqual(trials.review.run([trials.review.answer].flat()).plot.rows.map(r=>r[1]),["描画の窓口。使える機器やデータ、準備する状態や仕組みが違う","入力や窓など、描画の外の働きも扱う選択がある","描画の機能と、素材、入力、表示できない場合も確かめる"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{
