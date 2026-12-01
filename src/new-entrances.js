@@ -8224,7 +8224,7 @@ export const newEntrances={
  'workshop-find-where-each-page-is-kept':{region:'workshop',title:"台帳の番号で、記憶のどこに届くか調べる",goal:"仮想番地を変換し、同じ番号の二つの頁を使い分けよう。",person:'lira',
   endingAlt:"工房で地図を作る仲間が、木の板の番号と決められた棚の場所を照らし合わせている。",
   intro:"二人の職人がどちらも「一枚目の台帳」を使っています。呼び方が同じでも、場所も中身も違うことがあります。仕事ごとの番号が機械のどの場所に届き、誰に読み書きを許すかを調べましょう。",
-  lesson:"アプリの使う仮想番地を、OSが用意したページ表などで物理番地に変換します。別のプロセスで同じ番号でも、対応する物理枠を分けられます。TLBに記憶する番地の変換と、データキャッシュが持つデータは役割が異なります。",
+  lesson:"アプリの使う仮想番地を、OSが用意したページ表などで物理番地に変換します。別のプロセスで同じ番号でも、対応する物理枠を分けられます。TLBに記憶する番地の変換と、データキャッシュが持つデータは役割が異なります。 アドレス空間は、各プロセスから見える記憶の範囲と対応関係を表します。",
   scenarios:[
    {...scenario("仮想番地291を、ページを置いた枠と枠内の位置から探せますか？",workshopFindWhereEachPageIsKeptTrials.map.choices,[workshopFindWhereEachPageIsKeptTrials.map.answer],"一ページ256バイトで分け、ページ1を枠3に対応させます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-map"},
    {...scenario("AとBが同じページ番号を使うと、どんなときに変更を共有できますか？",workshopFindWhereEachPageIsKeptTrials.visibility.choices,[workshopFindWhereEachPageIsKeptTrials.visibility.answer],"別々の物理枠に置く場合と、同じ枠を共有する場合を見ます。"),operationTrial:"fpl-workshop-find-where-each-page-is-kept-visibility"},

@@ -11,7 +11,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(trials.map.run([trials.map.answer].flat()).plot.rows.map(r=>r[1]),["291","ページ1、位置35","ページ1→枠3","803"]);
  assert.deepEqual(trials.visibility.run([trials.visibility.answer].flat()).plot.rows.map(r=>r[2]),["7","3"]);
  assert.deepEqual(trials.runtime.run([trials.runtime.answer].flat()).plot.rows.map(r=>r[2]),["4096バイト・読書き可","4096バイト・読取り専用"]);
- assert.deepEqual(trials.hardware.run([trials.hardware.answer].flat()).plot.rows.map(r=>r[0]),["TLB","CPUのデータキャッシュ","ページが主記憶にない、またはアクセスが許可されない"]);
+ assert.deepEqual(trials.hardware.run([trials.hardware.answer].flat()).plot.rows.map(r=>r[0]),["TLB","CPUの値の手元の控え","ページが主記憶にない、またはアクセスが許可されない"]);
 });
 
 test('依頼の開放条件とゲームの全判定を照合する',()=>{

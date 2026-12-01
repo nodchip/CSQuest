@@ -276,8 +276,8 @@
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
-        "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
-        "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
+        "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
+        "tests/workshop-find-where-each-page-is-kept.test.js": "57128acd0a180f9cc952cf584c446112354b151963e56f4c4fd8574bb2e9f216"
       }
     },
     "OS-Memory:トピック:KA Core:3": {
@@ -290,8 +290,8 @@
         "src/process-pages.js": "818e22f4e3f25b450edf26857f1c232f3adb7dd68bc51c34294d6a7afa6a0a37",
         "tests/address.test.js": "fb4c2063c7cbabf615a70ccc257b1f961661acd63b3d7a35060ca3ba0acfb8ab",
         "tests/process-pages.test.js": "6fc23539dfcd6345659cacd634a26662ca240b57269eb2de6e38fdaf18fcf565",
-        "src/workshop-find-where-each-page-is-kept.js": "acf57ea02800997cf21972ccefa30c5c08dbae167c15aeaadbec9eea9c6bf85c",
-        "tests/workshop-find-where-each-page-is-kept.test.js": "3461a8507db99878e878c12ea078fe2c311a27f124fe994db4b29343a4e850a0"
+        "src/workshop-find-where-each-page-is-kept.js": "1a2c3771d2f561aa08fa85fdbac1da9a09d3a40f3f6a57447548c3eb76670efc",
+        "tests/workshop-find-where-each-page-is-kept.test.js": "57128acd0a180f9cc952cf584c446112354b151963e56f4c4fd8574bb2e9f216"
       }
     },
     "AL-SEP:トピック:KA Core:8": {
