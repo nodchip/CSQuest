@@ -15589,9 +15589,12 @@ export const newEntrances={
    {...scenario("現用の封印を選ぶとき、どの説明が合っていますか？",symmetricRoundsAndStandards.review.choices,[symmetricRoundsAndStandards.review.answer],"解析で見る性質と現行の方式"),operationTrial:"fpl-workshop-compare-symmetric-round-structure-and-choose-a-current-standard-review"},
   ]},
  'workshop-confirm-key-agreement-and-authenticate-the-other-station':{region:'workshop',title:"離れた港と同じ鍵ができても、話し相手を確かめよう",goal:"離れた窓口と同じ合図ができることと、相手が名乗った本人だと確かめることを分けて調べる",person:'lira',
+  choiceLabels:{
+   0:{"2":"共通の値が一つできたので、署名や封をする鍵など、どの役割にもその値を直接使う"},
+  },
   endingAlt:"東と西の係は、互いに公開の札を一枚渡します。双方で同じ秘密の値を得られる方法と、確かに相手の札を受け取ったことを確認する方法があります。",
   intro:"東と西の係は、互いに公開の札を一枚渡します。双方で同じ秘密の値を得られる方法と、確かに相手の札を受け取ったことを確認する方法があります。",
-  lesson:"鍵の合意で同じ秘密を得ることと、相手を認証することは別です。公開鍵の方式を選ぶときは、用途、計算の前提、鍵導出、相手とのやり取りの確認をまとめて考えます。",
+  lesson:"鍵の合意で同じ秘密を得ることと、相手を認証することは別です。公開鍵の方式を選ぶときは、用途、計算の前提、鍵導出、相手とのやり取りの確認をまとめて考えます。鍵共有で得た値はそのまま署名や暗号化などに使い回さず、鍵導出と用途の区別を行います。",
   scenarios:[
    {...scenario("両方の窓口で、32バイトの同じ合図ができました。そこから、何が確かめられますか？",authenticatedKeyAgreement.observe.choices,[authenticatedKeyAgreement.observe.answer],"実際の X25519 の照合"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-observe"},
    {...scenario("RSA と Diffie–Hellman 系の方式を比べると、どの説明が合っていますか？",authenticatedKeyAgreement.review.choices,[authenticatedKeyAgreement.review.answer],"用途と前提"),operationTrial:"fpl-workshop-confirm-key-agreement-and-authenticate-the-other-station-review"},
