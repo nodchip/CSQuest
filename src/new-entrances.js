@@ -16179,10 +16179,10 @@ export const newEntrances={
   },
   endingAlt:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
   intro:"旅人が読む時刻表と、予約の結果を届ける窓口があります。案内の文書、色と配置、読む人の操作、台帳を扱う側の処理を別々に考えます。",
-  briefing:"HTML、CSS、JavaScript、PHPなどを、必要な役割に合わせて選びます。",
+  briefing:"文書の中身、見え方、触れたときの動き、受付で行う仕事を分けます。それぞれに合う道具を、見本から選びます。",
   lesson:"Web では、文書の意味、表示、操作、サーバー側の処理を分けて考えます。JavaScriptはブラウザーとサーバーの両方で使われることがあり、PHPのような言語も受付側の処理に使えます。HTMLで見出しやボタンなどを記し、CSSで表示を整え、JavaScriptで操作に応じた処理を追加できます。",
   scenarios:[
-   {...scenario("見出しを作り、広さに合わせて配置を変え、ボタンで表示する便を変えるときに何を使いますか？",webLanguageRoles.observe.choices,[webLanguageRoles.observe.answer],"ブラウザーで使う材料"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe"},
+   {...scenario("見出しを作り、広さに合わせて配置を変え、ボタンで表示する便を変えるときに何を使いますか？",webLanguageRoles.observe.choices,[webLanguageRoles.observe.answer],"閲覧する人の手元で使う材料を分ける"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-observe"},
    {...scenario("旅人が人数を選んで送りました。空席を確定する処理はどこで行いますか？",webLanguageRoles.review.choices,[webLanguageRoles.review.answer],"画面と受付"),operationTrial:"fpl-workshop-assign-document-style-interaction-and-server-processing-to-the-right-web-layer-review"},
   ]},
  'workshop-select-a-web-framework-and-hosting-boundary-for-two-notice-services':{region:'workshop',title:"案内の規模に合う作り方と、どこに置くかを選ぼう",goal:"作る枠組みと、データや実行を置く場所を分けて比べます。",person:'lira',
