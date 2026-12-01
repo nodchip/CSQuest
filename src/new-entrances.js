@@ -6180,9 +6180,13 @@ export const newEntrances={
    {...scenario('担当を Thread で作り、条件を待たせ、仕事を終えたことを確認します。start、wait、join をどう使いますか？',workshopGuardedTrayTrials.life.choices,[workshopGuardedTrayTrials.life.answer],'何を待つ処理かをそれぞれ考えます。'),operationTrial:'fpl-workshop-guarded-tray-life'},
   ]},
  'workshop-ordered-memory':{region:'workshop',title:'準備の札が届いてから中身を受け取る',goal:'二人の読み書きの順を並べ、合図でデータを渡そう。',person:'lira',
+  choiceLabels:{
+   0:{"0":"どちらも0を読めます。それぞれの仕事で、書き込んでから読む順を守る必要はありません。","1":"それぞれ書いてから読む順を守り、二つの仕事を一列に並べると、少なくとも一方は1を読みます。"},
+   1:{"1":"共同の箱を使う係の順番をそろえなくても、各係の順を守った一つの全体の順番が必ずあります。"},
+  },
   endingAlt:'旅人とリラが二つの作業台の間で銅の合図を確かめ、中身がそろった荷物を受け取る。',
   intro:'二人が同時に記録を取り、片方のしるしを読んでから中身を受け取ります。全員が同じ順で記録を見られる場合と、準備完了の合図で情報を渡す場合を試してください。道具が異なると、命令の書き方も変わります。',
-  lesson:'逐次一貫では、各スレッドの順を保つ一つの全体順で、操作の結果を説明できます。通常の共有アクセスで同期を欠く場合は、言語の保証を確認します。release で準備完了を書き、その書込みを acquire で読めば、それより前の値を書いた結果を受け取れます。コンパイラは対象の命令で、必要な順を保ちます。',
+  lesson:'逐次一貫では、各スレッドの順を保つ一つの全体順で、操作の結果を説明できます。通常の共有アクセスで同期を欠く場合は、言語の保証を確認します。release で準備完了を書き、その書込みを acquire で読めば、それより前の値を書いた結果を受け取れます。コンパイラは対象の命令で、必要な順を保ちます。共有変数を同期なしで読み書きしても、すべての観測を逐次一貫な順で説明できるとは限りません。',
   scenarios:[
    {...scenario('x と y は0です。Aはxを書いてからyを読み、Bはyを書いてからxを読みます。書く値は両方1です。各自の順を保つと、二人とも0を読めますか？',workshopOrderedMemoryTrials.sequential.choices,[workshopOrderedMemoryTrials.sequential.answer],'どちらも0なら、相手の書込みより前に読んだことになります。'),operationTrial:'fpl-workshop-ordered-memory-sequential'},
    {...scenario("二人が何も取り決めず同じ箱を読み書きする場合、一つずつ決めた順で読み書きする場合、各読み書きは一度に行うものの箱を使う順は決めない場合では、どんな違いがありますか？",workshopOrderedMemoryTrials.conflicts.choices,[workshopOrderedMemoryTrials.conflicts.answer],'原子的にアクセスできることと、全体の順を保証することを分けます。'),operationTrial:'fpl-workshop-ordered-memory-conflicts'},
