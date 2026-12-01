@@ -13533,7 +13533,7 @@ export const newEntrances={
  'workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions':{region:'workshop',title:"光を測った部品と通信の知らせで、表示を変えよう",goal:"光の値を送り、点灯の規則と、古い知らせや失敗した通信の扱いを選びます。",person:'lira',
   endingAlt:"光を測る石と、届いた知らせの内容で点いたり消えたりする灯り",
   intro:"工房の灯りは光の値を見て点いたり消えたりします。部品間の便りや外からの返答でも、受け取ったものに応じて別の処理をします。",
-  lesson:"イベント駆動では、センサー、部品間のメッセージ、通信などが状態を変えるきっかけになります。種類、順番や対応する操作、内容を調べて処理を選びます。センサーの値に応じて状態を保つ範囲を設けたり、通信で受け取った状態と本文を両方確認したりできます。",
+  lesson:"イベント駆動では、センサー、部品間のメッセージ、通信などが状態を変えるきっかけになります。種類、順番や対応する操作、内容を調べて処理を選びます。センサーの値に応じて状態を保つ範囲を設けたり、通信で受け取った状態と本文を両方確認したりできます。 Fetch では HTTP のエラー応答でもレスポンスを受け取れるため、通信自体の失敗とは分け、HTTP の状態コードと本文を確かめます。",
   scenarios:[
    {...scenario("３０、５０、７０の順に光の値を送ります。灯りはそれぞれどうなりますか？",lanternEventDispatch.sensor.choices,[lanternEventDispatch.sensor.answer],"光の知らせを一つずつ送ります。最初は灯りが消えている"),operationTrial:"fpl-workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-sensor"},
    {...scenario("部品と通信から届く知らせを受けたとき、何を確認してから処理しますか？",lanternEventDispatch.queue.choices,[lanternEventDispatch.queue.answer],"別の部屋から届くメッセージと通信の結果"),operationTrial:"fpl-workshop-route-sensor-messages-and-network-results-to-the-right-lantern-actions-queue"},
