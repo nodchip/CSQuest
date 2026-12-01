@@ -10849,7 +10849,7 @@ const operationTrials={
  'msf-clock-exponential':{button:'observatory-clock-waits-trial',label:'二つの時刻の累積値を比べる',success:'指数分布の区間の確率を求められました',run:clockTrials.exponential.run,draw:drawLampCdf},
  'msf-clock-normal':{button:'observatory-clock-waits-trial',label:'正負の誤差を比べる',success:'正規分布の対称性と一点の確率を確かめられました',run:clockTrials.normal.run,draw:drawLampCdf},
  'msf-clock-moments':{button:'observatory-clock-waits-trial',label:'平均とばらつきの計算を比べる',success:'期待値と分散の求め方を確かめられました',run:clockTrials.moments.run},
- 'msf-clock-discrete-moments':{button:'observatory-clock-waits-trial',label:'確率を掛けて足す',success:'離散変数の平均と分散を求められました',run:clockTrials.discreteMoments.run},
+ 'msf-clock-discrete-moments':{button:'observatory-clock-waits-trial',label:'確率を掛けて足す',success:'取り得る待ち時間から、平均と散らばりを求められました',run:clockTrials.discreteMoments.run},
  'msf-clock-continuous-moments':{button:'observatory-clock-waits-trial',label:'密度を使って区間で積分する',success:'待ち時間の平均と分散を求められました',run:clockTrials.continuousMoments.run},
  'msf-count-uniform':{button:'observatory-lamp-counts-trial',label:'番号ごとの確率を比べる',success:'四つの番号が等しい確率になることを確かめられました',run:countTrials.uniform.run,draw:drawCountDistribution},
  'msf-count-bernoulli':{button:'observatory-lamp-counts-trial',label:'一回の点灯を調べる',success:'一回の成功と失敗の分布を見分けられました',run:countTrials.bernoulli.run,draw:drawCountDistribution},
