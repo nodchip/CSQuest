@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-choose-which-kind-of-uncertainty-the-mountain-record-describes":[["sheet:past", "run", "sheet:clues", "run"], ["subset:fogOrLookout", "run", "subset:time", "run"], ["distance:60", "run", "distance:20", "run"]],
+  "workshop-close-or-open-an-evidence-path-before-reading-the-lamps":[["shape:fork", "seen:none", "run", "seen:middle", "run", "shape:chain", "run", "seen:none", "run"], ["seen:none", "run", "seen:X", "run", "seen:C", "run"], ["child:shut", "other:shut", "run", "child:open", "run", "other:open", "run"]],
+  "workshop-infer-a-hidden-cause-and-compare-two-probabilistic-graph-types":[["sky:all", "run", "sky:rain", "run", "sky:dry", "run"], ["wet:unknown", "misted:unknown", "run", "wet:found", "run", "misted:found", "run"], ["middle:covered", "left:gold", "run", "left:blue", "run", "middle:gold", "run", "left:gold", "run"]],
   "workshop-make-clauses-that-keep-the-gate-rules-equivalent":[["gate:north", "run", "gate:west", "run", "gate:south", "run"], ["south:dark", "run", "south:light", "run"], ["shape:weak", "run", "shape:inverse", "run", "shape:split", "run"], ["scope:first", "lock:off", "run", "scope:all", "run", "lock:on", "run"]],
   "workshop-arrive-at-the-same-gate-from-facts-or-from-a-question":[["kit:both", "run", "kit:lamp", "run"], ["kit:both", "query:pass", "run", "kit:lamp", "run", "kit:both", "query:message", "run"], ["kit:both", "run", "kit:lamp", "run"]],
   "workshop-diagnose-the-mill-with-a-rule-a-case-and-a-component-model":[["fault:supply", "run", "fault:joint", "run", "fault:stone", "run"], ["fix:joint", "run", "fix:stone", "run"], ["fault:supply", "run", "fault:joint", "run", "fault:stone", "run"]],
