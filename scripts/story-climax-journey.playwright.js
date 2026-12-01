@@ -53,6 +53,9 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-set-a-festival-time-and-format-it-for-each-reader":[["zone:tokyo", "language:ja", "run", "zone:la", "run", "language:gb", "run", "language:us", "run"], ["label:short", "order:dayFirst", "run", "order:monthFirst", "run", "label:named", "run"]],
+  "workshop-check-what-a-route-symbol-means-to-each-traveler":[["person:carpenter", "run", "person:riverside", "run", "person:keeper", "run"], ["person:carpenter", "sign:alone", "run", "person:riverside", "run", "person:carpenter", "sign:explained", "run", "person:riverside", "run"]],
+  "workshop-review-a-small-sample-and-design-route-information-for-more-people":[["recruit:early", "run", "recruit:many", "run", "recruit:broader", "run"], ["design:color", "run", "design:separate", "run", "design:accessible", "run"]],
   "workshop-compare-reach-and-target-size-at-a-trail-control":[["placement:narrow", "run", "placement:near", "run", "placement:far", "run"], ["height:high", "gap:tight", "run", "height:low", "run", "gap:spaced", "run"]],
   "workshop-design-for-resumption-and-review-a-default-choice":[["interruption:after", "cue:none", "run", "cue:color", "run", "cue:labels", "run", "interruption:during", "run"], ["preset:yes", "run", "preset:no", "run"]],
   "workshop-redesign-a-map-for-two-different-travel-conditions":[["style:color", "spacing:tight", "run", "style:marked", "run", "spacing:wide", "run"], ["view:glare", "hand:gloves", "run", "view:inside", "run", "hand:bare", "run"]],
