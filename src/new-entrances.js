@@ -8359,7 +8359,7 @@ export const newEntrances={
    {...scenario("計算台が自分で運ぶと、一単位に１刻かかります。運び係に任せるには準備と終わりの確認に合わせて７刻かかります。どの仕事を運び係に任せますか？",workshopKeepTheDeliveriesMovingTrials.dma.choices,[workshopKeepTheDeliveriesMovingTrials.dma.answer],"4単位と64単位で、計算役が手を動かす時間を比べます。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-dma"},
    {...scenario("荷を運ぶ途中で装置が使う一時置き場は、誰が使ってよいですか？",workshopKeepTheDeliveriesMovingTrials.policy.choices,[workshopKeepTheDeliveriesMovingTrials.policy.answer],"始める前と、完了を確認した後で使える人を区別します。"),operationTrial:"fpl-workshop-keep-the-deliveries-moving-policy"},
   ]},
- 'workshop-choose-the-shelf-behind-the-storage':{region:'workshop',title:"記録の種類に合わせ、どの棚のどこへ届くか調べる",goal:"磁気とフラッシュの違いを知り、二つの保存先を一つの装置に割り当てよう。",person:'lira',
+ 'workshop-choose-the-shelf-behind-the-storage':{region:'workshop',title:"記録の種類ごとに、どの棚に移され、どの場所に置かれるか調べる",goal:"磁気とフラッシュの違いを知り、二つの保存先を一つの装置に割り当てよう。",person:'lira',
   endingAlt:"工房の仲間が古い回転装置と別々の記録箱を見比べ、四つの注文を順に揃えている。",
   intro:"工房に昔の回転する記録台と、新しい記録箱が届きました。同じ順で記録を読むときでも、場所を探す時間が異なります。仲間に見せる棚の番号と、本当の記録場所も確かめましょう。",
   lesson:"磁気ディスクでは、読み取り部が目的の位置に届くまでの時間がかかります。フラッシュを使うSSDでは、空きページへ書いて場所の対応を変え、まとめて消します。OSが一つの物理装置の別々の範囲を、複数の仮想装置として用意する場合があります。",
