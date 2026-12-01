@@ -11245,7 +11245,7 @@ export const newEntrances={
   lesson:"ラムダ計算では引数を代入する β 簡約で計算を進めます。束縛変数を新しい名前へ変える α 変換を使うと、代入で自由な名前が束縛されるのを防げます。",
   scenarios:[
    {...scenario("外から来る y が自由なままになる操作は何ですか？",captureAvoidingSelectorCases.capture.choices,[captureAvoidingSelectorCases.capture.answer],"式 (λx. λy. x) y で、自由な y を保つ"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-capture"},
-   {...scenario("別の札を入れて試すとき、同じ名前がいくつかあります。どこに札を入れるか、どう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"引数を、結び付いた場所だけに代入する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
+   {...scenario("別の札を入れて試すとき、同じ名前がいくつかあります。どこに札を入れるか、どう決めますか？",captureAvoidingSelectorCases.substitute.choices,[captureAvoidingSelectorCases.substitute.answer],"手順に渡されたものを、その目印が指す場所だけに入れる"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-substitute"},
    {...scenario("二つの適用を一つずつ進めたあと、どの札が残りますか？",captureAvoidingSelectorCases.choose.choices,[captureAvoidingSelectorCases.choose.answer],"二つから最初を選ぶ規則を、二回適用する"),operationTrial:"fpl-workshop-rename-the-tied-mark-before-substituting-choose"},
   ]},
  'workshop-step-through-the-counting-stones-until-a-rule-returns':{region:'workshop',title:"数え石で加算と条件に合う番号の探索を試す",resultTitle:"数を作る規則と、値が返らない探索を区別できました",goal:"小さな規則で加算を作り、最初に0になる番号を探す手順と比べましょう。",person:'lira',
