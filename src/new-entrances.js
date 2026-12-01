@@ -2018,6 +2018,9 @@ export const newEntrances={
     distributionCostCards,[0,1,2],'使わない番号の欄や桁を調べる回数、箱の中を整える回数も数えましょう。'),operationTrial:'cost-distribution'},
   ]},
  'archive-heap-work':{region:'archive',title:'宝石の最大値を末尾から確定する',goal:'宝石を別の箱に移さず、小さい順に並べる',person:'aoi',
+  choiceLabels:{
+   3:{"3":"親子の順を守って一つの箱に札を置く方法でも、並べ終えた札は別の箱へ移さなければならない"},
+  },
   endingAlt:'アオイと見習いが、最大の赤い宝石を奥に置いた箱を閉める',
   intro:'宝石を別の箱へ移さず、同じ箱の中で整列しましょう。箱の位置を０から数えると、位置 i の子は 2i+1 と 2i+2 です。箱の外に出る位置に子はありません。',
   briefing:'最大ヒープを作り、同じ配列の中で宝石を小さい順に整列する',
