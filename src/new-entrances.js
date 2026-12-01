@@ -11457,7 +11457,7 @@ export const newEntrances={
   intro:"前の物までの距離を測れる荷車を試しています。止まるよう指示しても少し進むので、今の速さと路面に合わせて動きを変えます。",
   lesson:"身体を持つ主体は、センサーで環境を測り、動作器を使って働きかけます。指示した動きと実際の動きは、速さや地面の条件で変わるため、次の観測から調整します。",
   scenarios:[
-   {...scenario("荷車で道の様子を測るもの、動くときのきまり、力を加えて動かすものは、それぞれどれですか？",embodiedCartFeedbackCases.components.choices,[embodiedCartFeedbackCases.components.answer],"小さな運搬人形に、近づく物を見つけて止まる仕組みをつける"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-components"},
+   {...scenario("荷車が安全に止まれるようにします。道の様子を測る部品、止まると判断する仕組み、車輪を動かしたり止めたりする部品を選びましょう。",embodiedCartFeedbackCases.components.choices,[embodiedCartFeedbackCases.components.answer],"小さな運搬人形に、近づく物を見つけて止まる仕組みをつける"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-components"},
    {...scenario("前方2 mで物を見つけたら、二つの速さでどう違いますか？",embodiedCartFeedbackCases.motion.choices,[embodiedCartFeedbackCases.motion.answer],"止まる指示から実際に止まるまでの距離を比べる"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-motion"},
    {...scenario("路面や視界が変わったら、何を観測し直しますか？",embodiedCartFeedbackCases.loop.choices,[embodiedCartFeedbackCases.loop.answer],"人形が進んだあと、また前を見て動きを選ぶ"),operationTrial:"fpl-workshop-leave-enough-room-for-the-little-cart-to-stop-loop"},
   ]},
