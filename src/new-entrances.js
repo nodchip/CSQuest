@@ -2522,7 +2522,7 @@ export const newEntrances={
    {...scenario("琥珀の炉の３頁目は手元にあり、読むことだけ許されています。４頁目も読むことはできますが、まだ取り寄せていません。３頁目に書こうとしたときと、４頁目を読もうとしたときは、どう扱いますか？",forgeVirtualTrials.protect.choices,[forgeVirtualTrials.protect.answer],'主記憶にあるかと、その操作が許されるかは別の条件です。頁４を用意できる場合もあります。'),operationTrial:'sf-virtual-protect'},
    {...sequence("頁４が手元になく、読む指示が途中で止まりました。知らせを受けた作業台の係が、元の指示で頁を読めるようにする手順を並べましょう。",faultSteps,faultAnswer,'番地と権限を確認し、枠を用意して内容を読み込みます。対応表を更新してから、止まった命令を再開します。'),operationTrial:'sf-virtual-fault'},
    {...scenario("二つの仕事では同じ番号を使います。ふだんは別々の記録を守り、必要なものだけを共有し、手元に置ききれない分も扱いたいそうです。番地と置き場所を取り持つ係の役目をすべて選びましょう。",managementCards,managementAnswer,'番地の対応、権限、アクセスに必要な頁、物理枠の割当てと入替えを確かめます。'),operationTrial:'sf-virtual-management'},
-   {...scenario("古い道具は土台１の決まりで、新しい道具は土台２の決まりで動きます。工房の作業台で直接使えるのは土台２だけです。両方を動かせる作業場の組み合わせを選びましょう。",forgeVirtualTrials.machines.choices,[forgeVirtualTrials.machines.answer],'カーネルを共有する構成と、別のカーネルをゲストとして起動できる構成を区別します。'),operationTrial:'sf-virtual-machines'},
+   {...scenario("古い道具は土台１の決まりで、新しい道具は土台２の決まりで動きます。工房の作業台で直接使えるのは土台２だけです。両方を動かせる作業場の組み合わせを選びましょう。",forgeVirtualTrials.machines.choices,[forgeVirtualTrials.machines.answer],'管理の土台を共用する作業場と、その中で独自の管理役を動かせる作業場を分けます。'),operationTrial:'sf-virtual-machines'},
    {...scenario('炉は１刻に４個まで処理できます。Ａは毎回４個の仕事を頼み、Ｂは休むか３個を頼みます。Ｂを優先して４個を共用する場合と、各自が２個までの枠を持つ場合を試します。Ｂが忙しくてもＡが２個を終えられる割当ては？',forgeVirtualTrials.budgets.choices,[forgeVirtualTrials.budgets.answer],'Ｂから頼まれた数を先に引く場合と、Ｂへの割当てを２個までにする場合で、Ａが使える枠を比べます。'),operationTrial:'sf-virtual-budgets'},
   ]},
  'workshop-function-seals':{region:'workshop',title:'二つの魔法を封印にまとめる',goal:'作業を受け取って新しい封印を作り、札や窓口から使えるようにする',person:'lira',
