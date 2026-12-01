@@ -14831,7 +14831,7 @@ export const newEntrances={
   lesson:"構造のモデルはクラスや保存する実体の関係を表し、振る舞いのモデルは部品がどんな順にやりとりするかを表します。目的に応じてクラス図、ER図、シーケンス図を使い、言葉から対象、関係する数、操作を確認します。",
   scenarios:[
    {...scenario("図によって何を伝え、どの情報を別の図にしますか？",designModelsForFerryReservations.observe.choices,[designModelsForFerryReservations.observe.answer],"図が表すこと"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-observe"},
-   {...scenario("説明された便と予約の関係を、どの部品と数で表せますか？",designModelsForFerryReservations.review.choices,[designModelsForFerryReservations.review.answer],"説明からクラスの部品を選ぶ"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-review"},
+   {...scenario("説明された便と予約の関係を、どの部品と数で表せますか？",designModelsForFerryReservations.review.choices,[designModelsForFerryReservations.review.answer],"説明を読み、道具に何を持たせるか選ぶ"),operationTrial:"fpl-workshop-choose-class-entity-and-sequence-diagrams-for-a-ferry-reservation-review"},
   ]},
  'workshop-choose-data-structures-and-a-storage-index-for-a-trip-api':{region:'workshop',title:"便を番号で探したり、東門の便を時刻順に並べたりできる記録を設計しよう",goal:"設計の記録と動きを比べ、どこに何を任せるか決めます。",person:'lira',
   choiceLabels:{
