@@ -50,7 +50,7 @@ function single(choices,answer,feedback,plot){
 }
 export const workshopModuleBoundariesTrials={
  api:single([
-  '初めの数を入れた変数を大域に置き、どの巻物からも直接書けるようにします。',
+  '最初の数を工房全体の棚に置き、どの巻物からも直接書けるようにする',
   '予備の置き場を作る関数と、作業を進める関数を公開します。最初の数を記録する変数は内側に残します。',
   '他の巻物が公開関数を使うには、その関数と内部の全データを必ず写します。',
  ],1,[
