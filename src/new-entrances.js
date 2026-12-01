@@ -16885,7 +16885,7 @@ export const newEntrances={
    {...scenario("形を変えずに色だけを二段にする場合、何を変えますか？",gameFragmentShaderComparison.observe.choices,[gameFragmentShaderComparison.observe.answer],"どの段階で色と形を決めるか"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-observe"},
    {...scenario("どちらの描画で、暗部と明部を二段の色にしましたか？",gameFragmentShaderComparison.review.choices,[gameFragmentShaderComparison.review.answer],"左右二か所の緑の成分"),operationTrial:"fpl-workshop-replace-a-smooth-game-fragment-shader-with-a-two-band-shader-review"},
   ]},
- 'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it':{region:'workshop',title:"立体を描くために、形と色と見る向きをそろえよう",goal:"三角形のつなぎ方と色を渡し、見る向きによって立体がどう見えるか試す",person:'lira',
+ 'workshop-draw-an-original-indexed-model-and-review-how-a-graphics-api-uses-it':{region:'workshop',title:"立体を描くために、形と色と見る向きをそろえよう",goal:"どの点を結んで三角形を作るかと、面の色を決めます。見る向きを変え、立体の見え方を試します。",person:'lira',
   choiceLabels:{
    1:{"1":"絵を描く道具への頼み方はどれも同じなので、設定や渡す値の約束を調べず入れ替えられる"},
   },
