@@ -10,7 +10,7 @@ test('各場面の根拠と選択結果を照合する',()=>{
  assert.deepEqual(Object.values(trials).map(t=>t.answer),[0,1,2,0]);
  assert.deepEqual(trials.map.run([trials.map.answer].flat()).plot.rows.map(r=>r[3]),["H12・読み書き","H29・読み取り専用","利用を止める"]);
  assert.deepEqual(trials.rights.run([trials.rights.answer].flat()).plot.rows.map(r=>r[2]),["認められた範囲で直接進められる","他の部屋への影響を制限","割り当てた記憶にだけ届くようにする"]);
- assert.deepEqual(trials.choose.run([trials.choose.answer].flat()).plot.rows.map(r=>r[2]),["同じOSの仕組みでアプリの実行環境を分ける","別々のゲストカーネルを運用する","何を信頼するかを決めて使う"]);
+ assert.deepEqual(trials.choose.run([trials.choose.answer].flat()).plot.rows.map(r=>r[2]),["同じOSの仕組みでアプリの実行環境を分ける","作業場ごとに別々の管理の土台を手入れする","何を信頼するかを決めて使う"]);
  assert.deepEqual(trials.evidence.run([trials.evidence.answer].flat()).plot.rows.map(r=>r[2]),["実際の機器とファームウェアの構成","実際の監督役の運用、装置を使う設定","復元時の分離、記録と監視"]);
 });
 
