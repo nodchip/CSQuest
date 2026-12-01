@@ -7130,7 +7130,7 @@ export const newEntrances={
    {...scenario("品の種類を調べず、どちらか一つを返す道具です。受け渡しの約束を手がかりに、この道具が何を返すか考えるには、どんな条件が必要ですか？",workshopSameChoiceAfterMappingTrials.assumptions.choices,[workshopSameChoiceAfterMappingTrials.assumptions.answer],"型固有の情報、外の状態、返す値について決めます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-assumptions"},
    {...scenario("値を先に変換する場合と、選んだ後に変換する場合で、結果はどうなりますか？",workshopSameChoiceAfterMappingTrials.mappings.choices,[workshopSameChoiceAfterMappingTrials.mappings.answer],"二つの道具で、どちらを選ぶかを別々に追います。"),operationTrial:"fpl-workshop-same-choice-after-mapping-mappings"},
    {...scenario("手本で左を選ぶと分かりました。対応する任意の二つの値では何が言えますか？",workshopSameChoiceAfterMappingTrials.theorem.choices,[workshopSameChoiceAfterMappingTrials.theorem.answer],"手本の左・右を、その組の左・右へ写します。"),operationTrial:"fpl-workshop-same-choice-after-mapping-theorem"},
-   {...scenario("道具が品の種類によって置き場所の大きさを調べられる場合、どちらを選び続けると言えるか確かめるには、何を調べますか？",workshopSameChoiceAfterMappingTrials.limits.choices,[workshopSameChoiceAfterMappingTrials.limits.answer],"型引数の形と、関数内で実際に使える情報を分けます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-limits"},
+   {...scenario("道具が品の種類によって置き場所の大きさを調べられる場合、どちらを選び続けると言えるか確かめるには、何を調べますか？",workshopSameChoiceAfterMappingTrials.limits.choices,[workshopSameChoiceAfterMappingTrials.limits.answer],"入口で受け取れる形と、手順の中で実際に読み取れることを分けます。"),operationTrial:"fpl-workshop-same-choice-after-mapping-limits"},
   ]},
  'workshop-one-worker-at-a-time':{region:'workshop',title:"二人が使う作業台の仕様を調べる",goal:"最初の状態と出入りの決まりから、二人同時に入れないか確かめよう。",person:'lira',
   choiceLabels:{
