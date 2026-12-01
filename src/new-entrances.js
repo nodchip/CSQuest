@@ -16439,7 +16439,7 @@ export const newEntrances={
   },
   endingAlt:"工房は、一定の間隔で指示を出す車と、道の図で計算を試す仕事を進めます。異なる装置の観測と指示をつなぐ道具も選べます。",
   intro:"工房は、一定の間隔で指示を出す車と、道の図で計算を試す仕事を進めます。異なる装置の観測と指示をつなぐ道具も選べます。",
-  briefing:"期限、装置との接続、試験のしやすさを、言語やライブラリで比べます。",
+  briefing:"時間の約束、装置とのつなぎ方、試しやすさを見て、どの言葉で指示を書き、どの部品を借りるかを比べます。",
   lesson:"ロボットに使う言語やライブラリは、機器、時間の制約、通信、試験する役割を考えて選びます。汎用の計算が正しく動いても、観測の単位や遅れ、実機との接続は別に確認します。締切のある制御では、OSのスケジューリングやほかの処理による待ち時間も確認します。",
   scenarios:[
    {...scenario("短い締切で端末に指示する処理と、道の模型で試す処理はどのように選びますか？",robotLanguageLibraryFit.observe.choices,[robotLanguageLibraryFit.observe.answer],"道具だけで期限は決まらない"),operationTrial:"fpl-workshop-choose-robotics-languages-and-libraries-for-control-simulation-and-observation-observe"},
