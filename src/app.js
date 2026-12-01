@@ -11011,7 +11011,7 @@ const operationTrials={
  'ar-processing-or':{button:'forge-memory-processing-trial',label:'作業行の多数決でどちらかの模様を調べる',success:'どちらかに１がある列を残せました',run:memoryProcessingPlans.or.run},
  'ar-processing-traffic':{button:'forge-memory-processing-trial',label:'記憶と計算器の間を通る行を数える',success:'処理する場所で運ぶ内容が変わることを確かめました',run:memoryProcessingTrials.traffic.run},
  'ar-processing-penalty':{button:'forge-memory-processing-trial',label:'同じ読取りで待ち時間を変える',success:'１回の追加時間が全体にどう効くか確かめました',run:memoryProcessingTrials.penalty.run},
- 'ar-processing-sample':{button:'forge-memory-processing-trial',label:'このブラウザーで二つの読み方を測る',success:'同じ件数を読み、二つの所要時間を記録しました',run:memoryProcessingTrials.sample.run},
+ 'ar-processing-sample':{button:'forge-memory-processing-trial',label:'手元の閲覧画面で二つの読み方を測る',success:'同じ件数を読み、二つの所要時間を記録しました',run:memoryProcessingTrials.sample.run},
  'ar-processing-limits':{button:'forge-memory-processing-trial',label:'時計が記録した時間の範囲を確かめる',success:'時間に含まれる処理と測定の限界を確かめました',run:memoryProcessingTrials.limits.run},
  'ar-recovery-encode':{button:'forge-memory-recovery-trial',label:'４つのデータに確認用の札を加える',success:'各組と全体の１を偶数個にできました',run:forgeRecoveryTrials.encode.run},
  'ar-recovery-correct':{button:'forge-memory-recovery-trial',label:'選んだ位置を直して検査する',success:'１ビットを直して不一致がなくなりました',run:forgeRecoveryTrials.correct.run},
