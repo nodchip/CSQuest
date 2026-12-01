@@ -6833,9 +6833,13 @@ export const newEntrances={
    {...scenario("共通料金が台帳の内側に依存しないようにするにはどうしますか？",workshopModularWorkbenchesTrials.boundary.choices,[workshopModularWorkbenchesTrials.boundary.answer],"利用側で持っている値だけを渡せるか考えます。"),operationTrial:"fpl-workshop-modular-workbenches-boundary"},
   ]},
  'workshop-system-library-links':{region:'workshop',title:"工房の外にある道具を呼び出す",goal:"外の道具を見つけ、渡す文字の形と返ってくる値を確かめよう。",person:'lira',
+  choiceLabels:{
+   0:{"1":"借りる手順を見つけ、渡す値の種類、作業棚での値の並び、答えの種類を合わせてから頼みます。","2":"借りられる部品と呼びたい手順の名前が違っていても、動かし始めれば同じ手順が自動で作られます。"},
+   2:{"0":"外の働きを借りつつ、別の作業場では部品の場所、渡す値の約束、うまくいかなかったときの扱いを確かめます。","1":"一度呼べれば、どの作業台の管理役のもとでも、共用の部品を同じ名前で呼べると分かります。"},
+  },
   endingAlt:"工房の係が、外から借りた道具へ包んだ札を入れて長さを確かめる。",
   intro:"工房では、札を数えるために別の工房の道具を借ります。その道具は、札に見える文字を一つずつ数えるのとは違うきまりで動くそうです。借りる方法と渡す札の形を調べましょう。",
-  lesson:"外部呼出しは、別の言語やシステムライブラリーにある機能を再利用します。関数を見つけるだけでなく、呼出し規約、引数と戻り値の型、文字の表し方と渡した領域の寿命を合わせます。",
+  lesson:"外部呼出しは、別の言語やシステムライブラリーにある機能を再利用します。関数を見つけるだけでなく、呼出し規約、引数と戻り値の型、文字の表し方と渡した領域の寿命を合わせます。OSが異なると、共用ライブラリーの名前や、呼び出せる機能の名前も異なる場合があります。",
   scenarios:[
    {...scenario("別の書き方の指示で動く道具へ仕事を頼むには、どんな決まりを合わせますか？",workshopSystemLibraryLinksTrials.call.choices,[workshopSystemLibraryLinksTrials.call.answer],"名前と値の受渡しを別々に考えます。"),operationTrial:"fpl-workshop-system-library-links-call"},
    {...scenario("文字を渡すと、strlenは何を数えますか？",workshopSystemLibraryLinksTrials.representation.choices,[workshopSystemLibraryLinksTrials.representation.answer],"バイトと文字は同じとは限らず、最初のゼロが区切りです。"),operationTrial:"fpl-workshop-system-library-links-representation"},
