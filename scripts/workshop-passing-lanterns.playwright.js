@@ -51,7 +51,7 @@ async page=>{
    const firstPrompt=await p.locator('body').innerText();
    if(!firstPrompt.includes('小さな黒板にチョークで「10」')||
       !firstPrompt.includes('どちらの欄にも机の上の同じ黒板')||
-      !firstPrompt.includes('作業後に元の黒板'))throw Error('the shared box setup is unclear');
+      !firstPrompt.includes('作業後、元の黒板には何と書いてあるでしょう？'))throw Error('the shared blackboard setup is unclear');
    await answer([0]);await mustShow('別々に変えます');await check();
    if(!(await p.locator('#new-step').innerText()).includes('1 / 5'))throw Error('copy-back confused with aliasing');
    await choice(0).click();await answer([1]);await mustShow('B、A の順に書き戻す');
