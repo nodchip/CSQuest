@@ -53,6 +53,8 @@ async page=>{
    if(await step.innerText()===before)throw Error('場面が進みません '+before);
   };
   const newQuest=async id=>{const q=await p.evaluate(async id=>(await import('./src/new-entrances.js')).newEntrances[id],id);await choose(q.region,id,`[data-new-quest="${id}"]`);const experiment={
+  "workshop-search-again-when-the-small-workbench-fills":[["policy:single", "run", "policy:minimum", "run", "policy:maximum", "run"], ["room:2", "mark:lose", "run", "mark:keep", "run", "room:3", "run"], ["bound:open", "run", "bound:use", "run"]],
+  "workshop-prune-the-reply-that-cannot-change-the-game-choice":[["response:friendly", "run", "response:counter", "run"], ["depth:1", "run", "depth:2", "run"], ["first:left", "cut:all", "replyOrder:forward", "run", "cut:skip", "run", "first:right", "run", "first:left", "replyOrder:reverse", "run"]],
   "workshop-walk-past-the-first-valley-to-check-the-rest-of-the-ridge":[["mode:lower", "run", "mode:free", "run"], ["site:ridge", "bearing:both", "run", "site:saddle", "bearing:east", "run", "bearing:both", "run", "site:bowl", "run"], ["mode:free", "run", "mode:memory", "run"]],
   "workshop-keep-two-route-candidates-until-the-searches-meet":[["notes:first", "run", "notes:replace", "run"], ["limit:one", "run", "limit:two", "run", "limit:all", "run"], ["back:out", "run", "back:incoming", "run"]],
   "workshop-choose-a-distance-estimate-that-will-not-hide-a-cheaper-path":[["fence:middle", "by:direct", "run", "by:detour", "run", "fence:top", "by:direct", "run"], ["marks:first", "method:sum", "run", "method:estimate", "run", "marks:high", "method:sum", "run"], ["marks:first", "run", "marks:high", "run"]],
