@@ -4671,6 +4671,9 @@ export const newEntrances={
    {...scenario('今の書庫では、机の道具でも遠くの設備でも計算ができます。道具や指示の出し方、人々の仕事の移り変わりから、これから何を使うか考えましょう。',archiveHistoryPerspectivesTrials.trends.choices,[archiveHistoryPerspectivesTrials.trends.answer],'どこで何が役立ち、どんな人が使えるかを含めて考えます。'),operationTrial:'archive-history-perspectives-trends'},
   ]},
  'guide-rights-exhibit':{region:'guide',title:'案内の絵・仕組み・印を守る方法を調べる',goal:'何を守る権利かを分け、展示や配布の条件を作品ごとに確かめる',person:'marta',
+  choiceLabels:{
+   0:{"0":"地図の絵、案内道具の指示書、録音、町の目録にどんな権利や契約が関わるかを別々に調べ、保存に使う道具と区別する"},
+  },
   endingAlt:'旅人とマルタが工房の展示で地図の複製、発明した道具と工房の印を別々に並べる',
   intro:'工房の展示に、描いた地図、案内装置、工房の印が届きました。見せること、同じ物を作ること、持ち帰れるように配ることでは、必要な許可も違いそうです。何を誰が調べるか考えましょう。',
   lesson:'同じ品にも、創作した表現、発明、商品などの出所、秘密の情報を守る仕組みがそれぞれ関わります。記録する道具を持つこと、読んで使うこと、コピーを配ることを分け、権利、期間と地域、許諾の条件を確認します。',
